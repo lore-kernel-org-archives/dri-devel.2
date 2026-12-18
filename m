@@ -2,119 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42449606A333
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFAE606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvpJBcc+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P17WETHi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1052C113B4F;
-	Fri, 18 Dec 2026 23:14:15 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D06F113ADC;
- Fri, 18 Dec 2026 23:12:43 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 12A7E46065;
- Fri, 18 Dec 2026 23:12:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635562;
- b=TLjeUOFPcdyXZ2kHdOBheHFZ41eb0VnKhtGClqWSmEXk0/75PKJ/QG+Cxa9BZajVZLZu
- EOrDej1Fua/Ja9T3h81/7qILKUTaX+3nBlCxYC7clWecQSGIUAWM7qvipZCHtI/kcPotq
- zB/uELtfF5BLeIfQ5y0oFtUamevVZglCjnMPC6jCq0IIq3lXKeQY1ZWR9EcftGaImRIsg
- SyS54spN7JazvA5Cy50aD5ssrbfTlskgRnYrWYy4yf5rlrrwIDpb5bkr3WEAvLEOl+/CZ
- M0Db5DX4wS4B1vD1WswXhtwJK7EKt4h55z8RHF6UwsEQsQer/VpC5RJFfmm4PGg4/qg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635562;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=uEzP/iMxQFOP/4HHtJLJOkSXYTXt3L+3HZ7IUg0tFIs=;
- b=Sm4IkXy26DjsieeuHTtRjYGC3yRU3vw0cOPkJetxeK3xNVPeVCHYE58qHDMUSfUt+aLy
- r+wp+KDsaeLJXePb14OSBQ8WFsBwK9SglakiRU3Co9of1J83mRkPODVggwOaGiiOg29bn
- /M9UpIsmVWmwEKPFmdxVmPmF8PF3Dnl8aUI4PGX/V6HdH/3FEqCsW+Wb2PiD+dir31rjJ
- 47dgJyJQxlpLIHSrdvRQrTocmr7ZpT0hYP0EcNSqfSD2aZMoUT25VrKjM7JhSMdS2a8ZO
- ySrtmAJ8lt734PWpDcUdc/0e1GCCyKzpvIB78x4kaSoxyUmP1YLu1E4VKa9cG5114+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 89C531F01541;
- Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635562;
- bh=uEzP/iMxQFOP/4HHtJLJOkSXYTXt3L+3HZ7IUg0tFIs=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=KvpJBcc+NiRgBGCuQFclEQrzV5ECoinb1ILEqlkgitX/SlxjAEJVwcUPvSy0FnAsr
- 2lX54Bgau1psTMd7qhkVas/S7hsTR8r54YZWyCw5gP3X1ZB/K8x3/EMoUXeTMTxvof
- pbnH8+JO/KmW4SvTn2o0v4eCvvTpl8nefuL7JLc5C0fH52Ccrb9c3Lz/ojRMSTrCrj
- mqggNA/LzoHo+jsaK8Gzbq3guSuYiN4RylqfYm5IM5fBSc76lKDh2ErwCy/lazDu6B
- r1Eyo5Cf5YWUAXwFczIrKCSlgJFZ5HjxZIFa4MBq3d1UtBM2rmxCuA9s5QLzViZwFQ
- LRwSIhiQqKfDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 97C0C5557C;
- Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:45 +0200
-Subject: [PATCH v16 19/70] pmdomain: qcom: cpr: Move common functions to
- new file
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35BF210EB78;
+	Fri, 18 Dec 2026 23:20:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A50E210E19D;
+ Fri, 18 Dec 2026 23:19:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797635997; x=1829171997;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=fmsArzzcl8D6xN783DJJ7wUICwrjQ0khb1ZsbZ9XSj0=;
+ b=P17WETHiF9zfO//85aVCNM/mh9YzrI1axU0FxX4ae87zQ0EZV5XRFZxt
+ 58jsk5GvFIgAyEp1aZHWwp5AeB8b0P3x7ixAYv60EoEtUvLiHsN4Ds+hW
+ RVKo4D42MigeQVa7HOXdXUyeNyffn50sSb06onAPrB2yZLbbkSOB4ivK0
+ AcmYtp4CD1WsYDjBXLd3E3BS4Amsr9+WLcLuAgfOo+AYbvLwEcGclB+DY
+ fgIwjLiSBAG8A61q7HQtlnuKHN1wCJiZpLugU7TsJvicApQVNPDqJ1dDp
+ QasXSXK62UhqmtMsGndeTI0hPB5hC+BVaQew0MdvDTS4hDNVPLBufjkpl Q==;
+X-CSE-ConnectionGUID: JOuufQq0SMK56QieUoqAYA==
+X-CSE-MsgGUID: KBoHoaciTiWJ9nSmbDuRRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6803919"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6803919"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 15:19:56 -0800
+X-CSE-ConnectionGUID: ENvHrBRDQsuhog87+nS7gA==
+X-CSE-MsgGUID: KKdw/G7LTwuW9gOL7PjQDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="20114378"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 15:19:56 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 15:19:55 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 15:19:55 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.15) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 15:19:54 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D8YiqqLwV5Lq6zn6wUbrub5sBlYXfX8knmfj7RWq1YQhp5KwUs8TVjFwYfM+HczOpKVaqELwVzv1Y4nDAbXRkBsMRbuVqIhx7agvtku8DL4OUTkFuVnV318erkyMgcAgdaPTJ0B4qec900f5hY02ntx6ZTO7sGysVrLWB71yiCJMLI0YA6nIlM7+c4GFwQ4AMBJmtXF74creLRSD8nufgm6m8eO5OUH95lV/xKF9u2OzRaJpyzfy6HwdU/hqn8x/h4w5pWtool6cpNbBWtLmALigrL1reS0xDRLg8Iwu3pLwMhcGxhtNMlM9hfUclKqfL3IaGuxbELO0WUcyTjZDMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fmsArzzcl8D6xN783DJJ7wUICwrjQ0khb1ZsbZ9XSj0=;
+ b=S1UNcjphNb57h9IasDcshE30NOxSimQ5q7kweePDfhvZZequUBzkKtLXm0aHIfXzJz881FM2ncrZ9eN5QX2EvpfkkfUYKpzF8X11NayFGgbwqf1V5wlBbIR7ipWIgjg0ZiM8RuxkS5rt1skusAM0wsFuA+sCAg4QB0rMccXRN5oiq4GWufFATMSPFO++CzDIadNUUxQ4N4F8IQGU556nN0fogUbIsXPfcFXWFq9ZOmqq/v1AI7YSfdFLIvYxMU9dpY3O9iy8tHQlBg05w4hzL4tbDkUEG+5etJQMKOI4r2hRswOGjORgdwlKqEHQTKzWTtfR1ycPnCA8JMyk5Jx9Mw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by BL3PR11MB6460.namprd11.prod.outlook.com (2603:10b6:208:3bf::21)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 23:19:51 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 23:19:51 +0000
+Date: Fri, 18 Dec 2026 15:19:49 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <thomas.hellstrom@linux.intel.com>, <rodrigo.vivi@intel.com>,
+ <himal.prasad.ghimiray@intel.com>, <arvind.yadav@intel.com>,
+ <matthew.auld@intel.com>, <airlied@gmail.com>, <simona@ffwll.ch>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH] drm/xe: Fix NULL sg table dereference when binding a
+ DONTNEED VMA
+Message-ID: <ayW/lZRhpux6laKY@gsse-cloud1.jf.intel.com>
+References: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+ <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+ <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+X-ClientProxiedBy: MW4PR03CA0249.namprd03.prod.outlook.com
+ (2603:10b6:303:b4::14) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-19-34de6f321794@oss.qualcomm.com>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jordan Crouse <jordan@cosmicpenguin.net>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
- Jon Hunter <jonathanh@nvidia.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
- Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
- Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
- Yassine Oudjana <y.oudjana@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=28553;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=EaFDJpGHOaNoACtV29KbFNjQ5WJnd049AJebB8oqgJU=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2tx7uR3fib7+X2Amcye7h8XPIHdIGaaTX7G
- UzXOQ9a222JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9rQAKCRCLPIo+Aiko
- 1YWBB/9Yc82YTbR0rtq/DWaQ5RXehli++OxsEshgkW39uoRkgGNucr7PYVIyQeFvLihyqPIBZVm
- AzX4Fh96u7gOB08l3+RG86zDOD3bYGMmza39oXBWeW51qiPZQFh73KqwAN/OLMvLvRz2whpKWiI
- ldEOpwhukCjB1HxP/ziRPnLciO2syw2+xJqUwrg2UIV39Brgx+xLAa7RDLJDmY4h5EQxaK8jSBl
- Qnfr01FXe9RiBcDgjmbOYTLgJqod5itNfw+ZlTkePQw7BrukjUGiy9NjgqtqMHhbL42Q4cRif51
- sVlIDh8W3AjYeGXbrk/+2qKf5XXS+Edz1ySnFe3RJgGYS08U
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BL3PR11MB6460:EE_
+X-MS-Office365-Filtering-Correlation-Id: d20d1622-2d19-46e5-0f25-08df5d5d6aae
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021135927099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|6133799003|56012099006|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: JkXv5rd3cy+TdLGCVsBTA0emJaIbIhqEpYm76Sf/dj9Ca5DoqSeDsmraU5HPKiHZPm65Zmsa3Y/Y0P+1FmT1d9Xn4IBn9Lvue/a56p+AZaQo6LekWXtt291vOTHFd7jZtZaXPBn7l2q8NK1KDCJeNRopDFT/TGDCX7/j4McVNUzmV1Ry6MZGX8qu79zSS+Gn+EqR3adoCaySGWT9oiRdv4x/KIDxceHns8A1bLauFJarEfVvqgwGIrmyEHu8N+HgjSrpwW9D6PU47SVtUOfB8HbcRGnzES5f2MUc4b/tpm/WmNcKQDmvx6BzejroqoZI0jJFBjO+amIFwqBSdGjZvLDlTFO8/VpD0bbYiuZWGY3LTOnHtHplLjqzvXd0AW7VLTBnztRqLwdppNJTX63QBbnZlgWrsW4jtG/nxgLSvgzL/btzCk97b26+9TnDsPPhN04403j88eGkLK3guDzeFlV/1zeozVtRiuQHeBwOvL7NXhcDowNwlwv1HPjktdUq22eUGikposxqtK6yMFwhBCZoW0g1jBQuxc3kneJ2XjRfL+pzHmZqngOQDoqKS91ftfUoBa+bPCSRMZPi4w5s193WPCR3bs6heyAmcYg0U9WomXWZ3Q6+dIX84pKcpxRg0QE1LCxOJnjHP5nSmaLT0rpzoikLiR8PpCjbXDBeoS4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021135927099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(6133799003)(56012099006)(5023799004)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QlE4a2JoVkxhN3FoMk0yVFRvTzUrMkQ0QWw4YXVURUZubEduNkFucXlFYVhn?=
+ =?utf-8?B?b0loeGhFQWJaR2d6SGQ3aXZSZWJCTTB6OElRbk9Ea0Q1VXRQOExlbWtZQnZJ?=
+ =?utf-8?B?TEk1WTZpajh2dTMrR3o4QThhT2ZMdTltbHEyN3JYMGVnSHVQbHNiWmZYTTM0?=
+ =?utf-8?B?ZFlxTDFkYTVHVzB5eEFtZVZaWE9Ed2xtWVVKZ0U1ZVZTcHYyamRhTmt6ZGJ2?=
+ =?utf-8?B?eHAyTEQxRi9CMzNob3lJY2lwdUM0YTRRNjJlcWJLOSs3aEozbncxT3BJem9q?=
+ =?utf-8?B?U2Uwb1NXOEFCSmtDazg0bW9aa2tMNTRBKytncFcwc01KdHYzeFJMdmV1UU9W?=
+ =?utf-8?B?M3NqZEpoR2tPUlU1NmxKZ1pRTVdvVVp4M3VEc05vZU5semQ5cGRTYW1sTEJD?=
+ =?utf-8?B?N21iUVJ4OEFrU1M1Z0JEZ2tPTjRCOFV4ellZK0p6RSs2eTc0U1VtbVM2RENE?=
+ =?utf-8?B?ZWdEWDgxMU9LNGphcVEzUUthZ1VSOUJRd1Y5TFFSdUNmaURDL2g4R2h1bXdh?=
+ =?utf-8?B?VjBUR0FPMjJsY0ROVEFPZnh1WVVVWitvRlZuZjhLL2huVElrQ0pRNENkbkIx?=
+ =?utf-8?B?Y0VmM0hJcmVISUxHeUcxakg4dnJWUGkzZHVWNmo3N1hNazJHMjIzVnQ0WWhZ?=
+ =?utf-8?B?OGpPZmR2aWVWSFVCTFpjaEVHWGxnaTlrZUxneUFxYmhuSHpzcHArWjI1MEd1?=
+ =?utf-8?B?bm50Q01aNmI3b1ZqSTZsWWVIUmZ0L0drNFQ4emN4WlNxcWJRZG5mQXlQMjgv?=
+ =?utf-8?B?MFQvYW1YQkxOb1UyRFZFNXIxR1BkczB4S1lmTkgzWmRDWXVRUyttRGRtUXN5?=
+ =?utf-8?B?UG12bjlCcmZwWi9XWTZKV2FTelMyVzZmbW1MeUFiMG9xQTRmeVJOeURHMER2?=
+ =?utf-8?B?TWVITHduYXl3b0xXd1crbml0RFNHT2JKL2xKQ2hSaTdGcHpmWHdMS3BJZkww?=
+ =?utf-8?B?MXlXSWVUd0djYTlVamQ0d2o2WHM5UWZEOGo4a2dQVkVZbkNRcmVCUFRFT1Er?=
+ =?utf-8?B?cU1jTlhKeUVPL3ZYUkJUWkE3RFJzcXBiUERFOUplL21kUGloUlYrR1Y5OWZM?=
+ =?utf-8?B?LzVZRjk1SUdpaEcxelAySlNsMm1kdmdZenFPbUdPd2I1WENEci9XSUtvcmRs?=
+ =?utf-8?B?WlVWRDZxcnlXeVcxT1MvVDNYMTlWWHdtT1VXam9GUzZ3RXpNUjdQTmxxTDZx?=
+ =?utf-8?B?SnF0WVFQTzk4UUpMOHRqRTlnRTI3S29VWVAwVjdFWXFzMHlRazBjakZnbHA0?=
+ =?utf-8?B?alk1UjFwSE4yZ2RwVTZsUS9naWlJY1VCQ2pnQ0h2Wkd3QzUrekNwNDhJbVY5?=
+ =?utf-8?B?SmI1emM5NXRPMjBMVDNnS3NWTVk0bHdsTXQyRnlXU1c5TTZna0NNRXpheDYr?=
+ =?utf-8?B?dTdjS0Rmd2FGbXlOc0NXVHZhNy9nV2R4SVJDNXhMR3FqbmErZzc0TFNpSEp2?=
+ =?utf-8?B?WXpFUUFNOW0vY3BsUHZOQzFXUlNDRFRFdWVDc05VNHB1UVlIb1FLVmFsd1Rm?=
+ =?utf-8?B?R1VneTFvdEhoVkh2Q1dJVFVSN2xmVWN1MHlvSUtISzFBMGc5VmFURFhMRjlo?=
+ =?utf-8?B?dGRIdGtZeGVoNjFZVTFmM3B6dkV4c1JXeFdSRktnTnVzWkxTVy9DTm9JVzd1?=
+ =?utf-8?B?b3cwdjYrTkRoeXB3VVcrazBSNE5uSjJhVlV3ZkNIalByaGltbTc1a1k5aDZM?=
+ =?utf-8?B?UEd5S1I0c2xjTENhM0Q2Qi8zVjZ0NWhMdjdTc2VnVkFFUWVyWXcyYWV6TnZa?=
+ =?utf-8?B?SFpkbmJqemtEVFZSalRUZnhsQUxzN3hpZWdkL0JNZmk0V2lEcEg0amNna0Rv?=
+ =?utf-8?B?bUdHNVcwNE04ZWhQR0ZMMG93TkpXbU1vdlh6UHZKb1pqb2xKeDNGR3pJaFc4?=
+ =?utf-8?B?VUhKb1E0SnVoT1NoMWMrTWFlaGdSclVHR0ZyYi9MRmwwNVJRaVlwNFU3U0hT?=
+ =?utf-8?B?RkN4TW1kbmRESnlYK1poZlN4SEpUeTNmQWpUSVBYRWZBWWpDeWVrNWxpakRY?=
+ =?utf-8?B?SzlYdXY2eHlWTWZqTUxrS2wrRjFhTjZVR1VVQ0gyNHl1akVRMmRhd0JKd3hD?=
+ =?utf-8?B?aUFMUXAzVW1yaXBTOXhuYnRoekpjM3B2RzNqUHdLNHR0L1poa3czbnR0d2Fp?=
+ =?utf-8?B?anNITGJGNDFBYjk5MTJRbnJ4UjNrN2RncUxuc3p2Vlpram55QlNWN1ExTkZM?=
+ =?utf-8?B?RjBRQzJmaUZpeWZMRjNyMlN2NDlGbzJpMzlQSFgxR0FWUzU1N1hVRFRPT2FB?=
+ =?utf-8?B?TlM1TWZHd1BlQTNkYzFzWkdod3hTMDRaWWYzcEhTSDhKOWhablRTY2xkRHEx?=
+ =?utf-8?B?Mkd0ckY2SWsyWkxxZUdNaGNySnc3Z2h6YW1ENmtVV2sxcUp6c0g5UT09?=
+X-Exchange-RoutingPolicyChecked: gbeZ11c8eZBAm9tk3PHwq1ZG7AAaZPZssi028ekcBniKOl7uKKjDCsLBWGaTTL1CFrb1OcOF6e9DJvSPjXSkLkpg8IPL/KE89uqqa09fLwfOmbPcVRQtu3Q4bsa47CxNBM/uw2khW9+yE8oMq/5For1pgmtmdERkNide1Bq5C1YUq+kCdVW77umlUte/91N5gNuU6CJgaKEcwbBDjsmtVxkinXojLW5ut7ut6fG/HdKieHiCUWwAuUJzpzBDQDN/jp/2cPWgZKxB451BgoM1n2ncwNqTjGtYClDugzA1JJ6quqlz0a8BrP19uRio5t1s2mrpVRftPmm5zRdHKeXapw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d20d1622-2d19-46e5-0f25-08df5d5d6aae
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 23:19:51.4803 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: c+ILH4q43FGGn3gnmUmyyQ9VbSHREH60CkiYB1L3alm2HYkaApi4GeE57x6XdyHC6eFWFyrNUMlypkZqYPV4eg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR11MB6460
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -125,1036 +169,263 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+On Fri, Dec 18, 2026 at 01:35:14PM +0800, Zhang, Baoli wrote:
+> 
+> On 12/18/2026 8:34 AM, Matthew Brost wrote:
+> > On Thu, Dec 17, 2026 at 09:32:24AM +0800, Baoli Zhang wrote:
+> > > Syzkaller hit a WARNING followed by a NULL pointer dereference in
+> > > xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+> > > by binding a system memory BO, running the shrinker with
+> > > "echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+> > > with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+> > > 
+> > >    WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+> > >    ...
+> > >    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+> > >    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+> > >    RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+> > >    Call Trace:
+> > >     bind_op_prepare+0x345/0xae0 [xe]
+> > >     op_prepare+0x941/0xab0 [xe]
+> > >     xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+> > >     ops_execute.part.0+0x2cf/0x1cc0 [xe]
+> > >     ops_execute+0x2f0/0x470 [xe]
+> > >     vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+> > >     xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+> > > 
+> > Can we get an IGT for this?
+> Sure， will have that.
+> > > The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+> > > its sg table. The partial unbind is a remap, and the new prev and next
+> > > VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+> > > ("drm/xe/madvise: Track purgeability with BO-local counters"),
+> > > vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+> > > WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+> > > xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+> > > the NULL sg table to xe_res_first_sg().
+> > > 
+> > > vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+> > > state, so this also happens when another VMA keeps the BO itself
+> > > WILLNEED.
+> > > 
+> > > Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+> > > not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+> > > purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+> > > evicted, so these VMAs are rebound to its pages once it is validated
+> > > again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+> > > XE_PTE_NULL only for a purged BO.
+> > > 
+> > > Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+> > > Cc: stable@vger.kernel.org # v7.2+
+> > > Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> > > ---
+> > > Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+> > > kernel: without this patch, the reproducer below hits the WARNING and
+> > > the oops above every time. A variant that also maps the BO at a second
+> > > address and leaves that VMA WILLNEED, so that the BO itself stays
+> > > WILLNEED, hits them too. With this patch, both pass three runs each, and
+> > > so does the reproducer on a fault-mode VM.
+> > > 
+> > > Also with this patch: a test that marks the remnants WILLNEED again
+> > > after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+> > > value at the right offset in the BO, so the cleared range is rebound to
+> > > the BO's pages on the next exec. 960 runs of the reproducers and that
+> > > test in 4 parallel loops passed with nothing in dmesg. The IGT
+> > > xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+> > > xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+> > > all; xe_evict skips on this GPU) give the same results with and without
+> > > this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+> > > 
+> > > Reproducer, run as root (error handling trimmed):
+> > > 
+> > > 	int fd = open("/dev/dri/renderD128", O_RDWR);
+> > > 	struct drm_xe_vm_create vc = {};
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+> > > 
+> > > 	struct drm_xe_gem_create gc = {
+> > > 		.size = 0x10000,
+> > > 		.placement = 1 << 0,		/* system memory */
+> > > 		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+> > > 
+> > > 	struct drm_xe_vm_bind b = {
+> > > 		.vm_id = vc.vm_id, .num_binds = 1,
+> > > 		.bind = { .obj = gc.handle, .range = 0x10000,
+> > > 			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> > > 
+> > > 	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+> > > 	sleep(1);
+> > > 	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+> > > 	write(dc, "2", 1);
+> > > 
+> > > 	__u32 retained = 0;
+> > > 	struct drm_xe_madvise ma = {
+> > > 		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+> > > 		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+> > > 		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+> > > 		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+> > > 
+> > > 	/* Unbind the middle: the prev/next remnants get bound */
+> > > 	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+> > > 		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> > Please convert this into an IGT.
+> Yes, copy that.
+> > >   drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+> > >   1 file changed, 13 insertions(+)
+> > > 
+> > > diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> > > index aeeac0f1ab83e..fc1b36f49f55c 100644
+> > > --- a/drivers/gpu/drm/xe/xe_pt.c
+> > > +++ b/drivers/gpu/drm/xe/xe_pt.c
+> > > @@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+> > >   	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+> > >   	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
+> > Shouldn't we just treat this like if the BO is purged, either way the BO
+> > isn't validated...
+> > 
+> > e.g., rough patch (I'd make is_purged_or_dontneed a proper helper in
+> > xe_bo.h though).
+> > 
+> I tried that today, but it keys off the BO's state, and the bug depends on
+> something else: whether the VMA skipped  the validation, and whether the BO
+> has pages:
+> 
+> 1. vma_locak_and_validate() skips validation based on the VMA's
+> purgeable_state. If the BO is also mapped at another address that stays
+> WILLNEED, the BO itself is WILLNEED, xe_bo_madv_is_dontneed() is false, and
+> we still call xe_res_first_sg() with a NULL sg table.
+> 
+> 2.A DONTNEED BO that is still in TT has its pages. Treating it as purged
+> clears the remnant PTEs (or, on a scratch  VM, writes PRESENT PTEs to
+> address 0, since pte_encode_vma() sets XE_PTE_NULL onlyuu for purged BOs).
+> Nothing  rebinds them: madvise(WILLNEED) does not, and the BO was never
+> evicted. so after WILLNEED returns retained with 1, GPU access to the
+> remnants faults.
+> 
 
-In preparation for implementing new drivers that will be handling
-CPRv3, CPRv4 and CPR-Hardened, format out common functions to a new
-file.
+Ah, yes. I had condition wrong but change in structure I'm suggesting
+should work with the right condition...
 
-Update cpr_get_fuses in preparation for CPR3 implementation, change
-parameters where necessary to not take cpr.c private data structures.
+e.g.,
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-[Konrad: rebase, apply review comments, improve msg, split]
-Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-[db: return the corner from cpr_find_initial_corner(), drop the quotient
- read left duplicated in cpr.c]
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/pmdomain/qcom/Makefile     |   2 +-
- drivers/pmdomain/qcom/cpr-common.c | 344 ++++++++++++++++++++++++++++++++
- drivers/pmdomain/qcom/cpr-common.h | 103 ++++++++++
- drivers/pmdomain/qcom/cpr.c        | 395 +++----------------------------------
- 4 files changed, 474 insertions(+), 370 deletions(-)
+static bool xe_bo_is_no_dma(struct xe_bo *bo)
+{
+       return bo && (xe_bo_is_purged(bo) ||
+                     xe_bo_is_mem_type(bo, XE_PL_SYSTEM));
+}
 
-diff --git a/drivers/pmdomain/qcom/Makefile b/drivers/pmdomain/qcom/Makefile
-index 403dfc5af095..b28c8d9128c4 100644
---- a/drivers/pmdomain/qcom/Makefile
-+++ b/drivers/pmdomain/qcom/Makefile
-@@ -1,4 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0
--obj-$(CONFIG_QCOM_CPR)		+= cpr.o
-+obj-$(CONFIG_QCOM_CPR)		+= cpr-common.o cpr.o
- obj-$(CONFIG_QCOM_RPMPD)	+= rpmpd.o
- obj-$(CONFIG_QCOM_RPMHPD)	+= rpmhpd.o
-diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
-new file mode 100644
-index 000000000000..d10cfc8cf56f
---- /dev/null
-+++ b/drivers/pmdomain/qcom/cpr-common.c
-@@ -0,0 +1,344 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2013-2015, The Linux Foundation. All rights reserved.
-+ * Copyright (c) 2019, Linaro Limited
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/clk.h>
-+#include <linux/debugfs.h>
-+#include <linux/err.h>
-+#include <linux/init.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/list.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/nvmem-consumer.h>
-+#include <linux/of_device.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
-+#include <linux/pm_opp.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#include "cpr-common.h"
-+
-+int cpr_populate_ring_osc_idx(struct device *dev,
-+			      struct fuse_corner *fuse_corner,
-+			      const struct cpr_fuse *cpr_fuse,
-+			      int num_fuse_corners)
-+{
-+	struct fuse_corner *end = fuse_corner + num_fuse_corners;
-+	u32 data;
-+	int ret;
-+
-+	for (; fuse_corner < end; fuse_corner++, cpr_fuse++) {
-+		ret = nvmem_cell_read_variable_le_u32(dev, cpr_fuse->ring_osc, &data);
-+		if (ret)
-+			return ret;
-+		fuse_corner->ring_osc_idx = data;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cpr_populate_ring_osc_idx);
-+
-+static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
-+			    int step_volt, const char *init_v_efuse,
-+			    struct device *dev)
-+{
-+	int steps, uV;
-+	u32 bits = 0;
-+	int ret;
-+
-+	ret = nvmem_cell_read_variable_le_u32(dev, init_v_efuse, &bits);
-+	if (ret)
-+		return ret;
-+
-+	steps = bits & ~BIT(init_v_width - 1);
-+	/* Not two's complement.. instead highest bit is sign bit */
-+	if (bits & BIT(init_v_width - 1))
-+		steps = -steps;
-+
-+	uV = ref_uV + steps * step_size_uV;
-+
-+	return DIV_ROUND_UP(uV, step_volt) * step_volt;
-+}
-+
-+const struct cpr_fuse *cpr_get_fuses(struct device *dev,
-+				     unsigned int num_fuse_corners)
-+{
-+	struct cpr_fuse *fuses;
-+	int i;
-+
-+	fuses = devm_kzalloc_objs(dev, *fuses, num_fuse_corners);
-+	if (!fuses)
-+		return ERR_PTR(-ENOMEM);
-+
-+	for (i = 0; i < num_fuse_corners; i++) {
-+		char tbuf[32];
-+
-+		snprintf(tbuf, 32, "cpr_ring_osc%d", i + 1);
-+		fuses[i].ring_osc = devm_kstrdup(dev, tbuf, GFP_KERNEL);
-+		if (!fuses[i].ring_osc)
-+			return ERR_PTR(-ENOMEM);
-+
-+		snprintf(tbuf, 32, "cpr_init_voltage%d", i + 1);
-+		fuses[i].init_voltage = devm_kstrdup(dev, tbuf, GFP_KERNEL);
-+		if (!fuses[i].init_voltage)
-+			return ERR_PTR(-ENOMEM);
-+
-+		snprintf(tbuf, 32, "cpr_quotient%d", i + 1);
-+		fuses[i].quotient = devm_kstrdup(dev, tbuf, GFP_KERNEL);
-+		if (!fuses[i].quotient)
-+			return ERR_PTR(-ENOMEM);
-+
-+		snprintf(tbuf, 32, "cpr_quotient_offset%d", i + 1);
-+		fuses[i].quotient_offset = devm_kstrdup(dev, tbuf, GFP_KERNEL);
-+		if (!fuses[i].quotient_offset)
-+			return ERR_PTR(-ENOMEM);
-+	}
-+
-+	return fuses;
-+}
-+EXPORT_SYMBOL_GPL(cpr_get_fuses);
-+
-+int cpr_populate_fuse_common(struct device *dev,
-+			     struct fuse_corner_data *fdata,
-+			     const struct cpr_fuse *cpr_fuse,
-+			     struct fuse_corner *fuse_corner,
-+			     int step_volt, int init_v_width,
-+			     int init_v_step)
-+{
-+	int uV, ret;
-+
-+	/* Populate uV */
-+	uV = cpr_read_fuse_uV(init_v_width, init_v_step,
-+			      fdata->ref_uV, step_volt,
-+			      cpr_fuse->init_voltage, dev);
-+	if (uV < 0)
-+		return uV;
-+
-+	/*
-+	 * Update SoC voltages: platforms might choose a different
-+	 * regulators than the one used to characterize the algorithms
-+	 * (ie, init_voltage_step).
-+	 */
-+	fdata->min_uV = roundup(fdata->min_uV, step_volt);
-+	fdata->max_uV = roundup(fdata->max_uV, step_volt);
-+
-+	fuse_corner->min_uV = fdata->min_uV;
-+	fuse_corner->max_uV = fdata->max_uV;
-+	fuse_corner->uV = clamp(uV, fuse_corner->min_uV, fuse_corner->max_uV);
-+
-+	/* Populate target quotient by scaling */
-+	ret = nvmem_cell_read_variable_le_u32(dev, cpr_fuse->quotient, &fuse_corner->quot);
-+	if (ret)
-+		return ret;
-+
-+	fuse_corner->quot *= fdata->quot_scale;
-+	fuse_corner->quot += fdata->quot_offset;
-+	fuse_corner->quot += fdata->quot_adjust;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cpr_populate_fuse_common);
-+
-+struct corner *cpr_find_initial_corner(struct device *dev, struct clk *cpu_clk,
-+				       struct corner *corners, int num_corners)
-+{
-+	unsigned long rate;
-+	struct corner *iter, *corner = NULL;
-+	const struct corner *end;
-+	unsigned int i = 0;
-+
-+	if (!cpu_clk) {
-+		dev_err(dev, "cannot get rate from NULL clk\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	end = &corners[num_corners - 1];
-+	rate = clk_get_rate(cpu_clk);
-+
-+	/*
-+	 * Some bootloaders set a CPU clock frequency that is not defined
-+	 * in the OPP table. When running at an unlisted frequency,
-+	 * cpufreq_online() will change to the OPP which has the lowest
-+	 * frequency, at or above the unlisted frequency.
-+	 * Since cpufreq_online() always "rounds up" in the case of an
-+	 * unlisted frequency, this function always "rounds down" in case
-+	 * of an unlisted frequency. That way, when cpufreq_online()
-+	 * triggers the first ever call to cpr_set_performance_state(),
-+	 * it will correctly determine the direction as UP.
-+	 */
-+	for (iter = corners; iter <= end; iter++) {
-+		if (iter->freq > rate)
-+			break;
-+		i++;
-+		if (iter->freq == rate) {
-+			corner = iter;
-+			break;
-+		}
-+		if (iter->freq < rate)
-+			corner = iter;
-+	}
-+
-+	if (!corner) {
-+		dev_err(dev, "boot up corner not found\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	dev_dbg(dev, "boot up perf state: %u\n", i);
-+
-+	return corner;
-+}
-+EXPORT_SYMBOL_GPL(cpr_find_initial_corner);
-+
-+unsigned int cpr_get_fuse_corner(struct dev_pm_opp *opp)
-+{
-+	struct device_node *np;
-+	unsigned int fuse_corner = 0;
-+
-+	np = dev_pm_opp_get_of_node(opp);
-+	if (of_property_read_u32(np, "qcom,opp-fuse-level", &fuse_corner))
-+		pr_err("%s: missing 'qcom,opp-fuse-level' property\n",
-+		       __func__);
-+
-+	of_node_put(np);
-+
-+	return fuse_corner;
-+}
-+EXPORT_SYMBOL_GPL(cpr_get_fuse_corner);
-+
-+unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
-+				     struct device *cpu_dev)
-+{
-+	struct device_node *ref_np __free(device_node) = NULL;
-+	struct device_node *desc_np __free(device_node) =
-+		dev_pm_opp_of_get_opp_desc_node(cpu_dev);
-+
-+	if (!desc_np)
-+		return 0;
-+
-+	ref_np = dev_pm_opp_get_of_node(ref);
-+	if (!ref_np)
-+		return 0;
-+
-+	for_each_available_child_of_node_scoped(desc_np, child_np) {
-+		struct device_node *child_req_np __free(device_node) =
-+			of_parse_phandle(child_np, "required-opps", 0);
-+
-+		if (child_req_np == ref_np) {
-+			u64 rate = 0;
-+
-+			of_property_read_u64(child_np, "opp-hz", &rate);
-+			return (unsigned long) rate;
-+		}
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cpr_get_opp_hz_for_req);
-+
-+int cpr_calculate_scaling(struct device *dev,
-+			  const char *quot_offset,
-+			  const struct fuse_corner_data *fdata,
-+			  const struct corner *corner)
-+{
-+	u32 quot_diff = 0;
-+	unsigned long freq_diff;
-+	int scaling;
-+	const struct fuse_corner *fuse, *prev_fuse;
-+	int ret;
-+
-+	fuse = corner->fuse_corner;
-+	prev_fuse = fuse - 1;
-+
-+	if (quot_offset) {
-+		ret = nvmem_cell_read_variable_le_u32(dev, quot_offset, &quot_diff);
-+		if (ret)
-+			return ret;
-+
-+		quot_diff *= fdata->quot_offset_scale;
-+		quot_diff += fdata->quot_offset_adjust;
-+	} else {
-+		quot_diff = fuse->quot - prev_fuse->quot;
-+	}
-+
-+	freq_diff = fuse->max_freq - prev_fuse->max_freq;
-+	freq_diff /= 1000000; /* Convert to MHz */
-+	scaling = 1000 * quot_diff / freq_diff;
-+	return min(scaling, fdata->max_quot_scale);
-+}
-+EXPORT_SYMBOL_GPL(cpr_calculate_scaling);
-+
-+int cpr_interpolate(const struct corner *corner, int step_volt,
-+		    const struct fuse_corner_data *fdata)
-+{
-+	unsigned long f_high, f_low, f_diff;
-+	int uV_high, uV_low, uV;
-+	u64 temp, temp_limit;
-+	const struct fuse_corner *fuse, *prev_fuse;
-+
-+	fuse = corner->fuse_corner;
-+	prev_fuse = fuse - 1;
-+
-+	f_high = fuse->max_freq;
-+	f_low = prev_fuse->max_freq;
-+	uV_high = fuse->uV;
-+	uV_low = prev_fuse->uV;
-+	f_diff = fuse->max_freq - corner->freq;
-+
-+	/*
-+	 * Don't interpolate in the wrong direction. This could happen
-+	 * if the adjusted fuse voltage overlaps with the previous fuse's
-+	 * adjusted voltage.
-+	 */
-+	if (f_high <= f_low || uV_high <= uV_low || f_high <= corner->freq)
-+		return corner->uV;
-+
-+	temp = (u64)f_diff * (uV_high - uV_low);
-+	temp = div64_ul(temp, f_high - f_low);
-+
-+	/*
-+	 * max_volt_scale has units of uV/MHz while freq values
-+	 * have units of Hz.  Divide by 1000000 to convert to.
-+	 */
-+	temp_limit = (u64)f_diff * fdata->max_volt_scale;
-+	do_div(temp_limit, 1000000);
-+
-+	uV = uV_high - min(temp, temp_limit);
-+	return roundup(uV, step_volt);
-+}
-+EXPORT_SYMBOL_GPL(cpr_interpolate);
-+
-+int cpr_check_vreg_constraints(struct device *dev, struct regulator *vreg,
-+			       struct fuse_corner *f)
-+{
-+	int ret;
-+
-+	ret = regulator_is_supported_voltage(vreg, f->min_uV, f->min_uV);
-+	if (!ret) {
-+		dev_err(dev, "min uV: %d not supported by regulator\n",
-+			f->min_uV);
-+		return -EINVAL;
-+	}
-+
-+	ret = regulator_is_supported_voltage(vreg, f->max_uV, f->max_uV);
-+	if (!ret) {
-+		dev_err(dev, "max uV: %d not supported by regulator\n",
-+			f->max_uV);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cpr_check_vreg_constraints);
-+
-+MODULE_DESCRIPTION("Core Power Reduction (CPR) common");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-new file mode 100644
-index 000000000000..5cdfc6e80336
---- /dev/null
-+++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -0,0 +1,103 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#include <linux/clk.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_opp.h>
-+#include <linux/regulator/consumer.h>
-+
-+enum voltage_change_dir {
-+	NO_CHANGE,
-+	DOWN,
-+	UP,
-+};
-+
-+struct cpr_fuse {
-+	char *ring_osc;
-+	char *init_voltage;
-+	char *quotient;
-+	char *quotient_offset;
-+};
-+
-+struct fuse_corner_data {
-+	int ref_uV;
-+	int max_uV;
-+	int min_uV;
-+	int max_volt_scale;
-+	int max_quot_scale;
-+	/* fuse quot */
-+	int quot_offset;
-+	int quot_scale;
-+	int quot_adjust;
-+	/* fuse quot_offset */
-+	int quot_offset_scale;
-+	int quot_offset_adjust;
-+};
-+
-+struct fuse_corner {
-+	int min_uV;
-+	int max_uV;
-+	int uV;
-+	int quot;
-+	int step_quot;
-+	const struct reg_sequence *accs;
-+	int num_accs;
-+	unsigned long max_freq;
-+	u8 ring_osc_idx;
-+};
-+
-+struct corner {
-+	int min_uV;
-+	int max_uV;
-+	int uV;
-+	int last_uV;
-+	int quot_adjust;
-+	u32 save_ctl;
-+	u32 save_irq;
-+	unsigned long freq;
-+	struct fuse_corner *fuse_corner;
-+};
-+
-+struct corner_data {
-+	unsigned int fuse_corner;
-+	unsigned long freq;
-+};
-+
-+struct acc_desc {
-+	unsigned int	enable_reg;
-+	u32		enable_mask;
-+
-+	const struct reg_sequence	*config;
-+	const struct reg_sequence	*settings;
-+	int			num_regs_per_fuse;
-+};
-+
-+struct cpr_acc_desc {
-+	const struct cpr_desc *cpr_desc;
-+	const struct acc_desc *acc_desc;
-+};
-+
-+int cpr_populate_ring_osc_idx(struct device *dev,
-+			      struct fuse_corner *fuse_corner,
-+			      const struct cpr_fuse *cpr_fuse,
-+			      int num_fuse_corners);
-+const struct cpr_fuse *cpr_get_fuses(struct device *dev,
-+				     unsigned int num_fuse_corners);
-+int cpr_populate_fuse_common(struct device *dev,
-+			     struct fuse_corner_data *fdata,
-+			     const struct cpr_fuse *cpr_fuse,
-+			     struct fuse_corner *fuse_corner,
-+			     int step_volt, int init_v_width,
-+			     int init_v_step);
-+struct corner *cpr_find_initial_corner(struct device *dev, struct clk *cpu_clk,
-+				       struct corner *corners, int num_corners);
-+u32 cpr_get_fuse_corner(struct dev_pm_opp *opp);
-+unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
-+				     struct device *cpu_dev);
-+int cpr_calculate_scaling(struct device *dev,
-+			  const char *quot_offset,
-+			  const struct fuse_corner_data *fdata,
-+			  const struct corner *corner);
-+int cpr_interpolate(const struct corner *corner, int step_volt,
-+		    const struct fuse_corner_data *fdata);
-+int cpr_check_vreg_constraints(struct device *dev, struct regulator *vreg,
-+			       struct fuse_corner *f);
-diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
-index d49bb286d7c2..5a679bb16f1c 100644
---- a/drivers/pmdomain/qcom/cpr.c
-+++ b/drivers/pmdomain/qcom/cpr.c
-@@ -26,6 +26,8 @@
- #include <linux/clk.h>
- #include <linux/nvmem-consumer.h>
- 
-+#include "cpr-common.h"
-+
- /* Register Offsets for RB-CPR and Bit Definitions */
- 
- /* RBCPR Version Register */
-@@ -124,45 +126,12 @@
- 
- #define FUSE_REVISION_UNKNOWN		(-1)
- 
--enum voltage_change_dir {
--	NO_CHANGE,
--	DOWN,
--	UP,
--};
--
--struct cpr_fuse {
--	char *ring_osc;
--	char *init_voltage;
--	char *quotient;
--	char *quotient_offset;
--};
--
--struct fuse_corner_data {
--	int ref_uV;
--	int max_uV;
--	int min_uV;
--	int max_volt_scale;
--	int max_quot_scale;
--	/* fuse quot */
--	int quot_offset;
--	int quot_scale;
--	int quot_adjust;
--	/* fuse quot_offset */
--	int quot_offset_scale;
--	int quot_offset_adjust;
--};
--
- struct cpr_fuses {
- 	int init_voltage_step;
- 	int init_voltage_width;
- 	struct fuse_corner_data *fuse_corner_data;
- };
- 
--struct corner_data {
--	unsigned int fuse_corner;
--	unsigned long freq;
--};
--
- struct cpr_desc {
- 	unsigned int num_fuse_corners;
- 	int min_diff_quot;
-@@ -184,44 +153,6 @@ struct cpr_desc {
- 	bool reduce_to_corner_uV;
- };
- 
--struct acc_desc {
--	unsigned int	enable_reg;
--	u32		enable_mask;
--
--	const struct reg_sequence	*config;
--	const struct reg_sequence	*settings;
--	int			num_regs_per_fuse;
--};
--
--struct cpr_acc_desc {
--	const struct cpr_desc *cpr_desc;
--	const struct acc_desc *acc_desc;
--};
--
--struct fuse_corner {
--	int min_uV;
--	int max_uV;
--	int uV;
--	int quot;
--	int step_quot;
--	const struct reg_sequence *accs;
--	int num_accs;
--	unsigned long max_freq;
--	u8 ring_osc_idx;
--};
--
--struct corner {
--	int min_uV;
--	int max_uV;
--	int uV;
--	int last_uV;
--	int quot_adjust;
--	u32 save_ctl;
--	u32 save_irq;
--	unsigned long freq;
--	struct fuse_corner *fuse_corner;
--};
--
- struct cpr_drv {
- 	unsigned int		num_corners;
- 	unsigned int		ref_clk_khz;
-@@ -797,50 +728,6 @@ static int cpr_set_performance_state(struct generic_pm_domain *domain,
- 	return 0;
- }
- 
--static int
--cpr_populate_ring_osc_idx(struct cpr_drv *drv)
--{
--	struct fuse_corner *fuse = drv->fuse_corners;
--	struct fuse_corner *end = fuse + drv->desc->num_fuse_corners;
--	const struct cpr_fuse *fuses = drv->cpr_fuses;
--	u32 data;
--	int ret;
--
--	for (; fuse < end; fuse++, fuses++) {
--		ret = nvmem_cell_read_variable_le_u32(drv->dev, fuses->ring_osc, &data);
--		if (ret)
--			return ret;
--		fuse->ring_osc_idx = data;
--	}
--
--	return 0;
--}
--
--static int cpr_read_fuse_uV(const struct cpr_desc *desc,
--			    const struct fuse_corner_data *fdata,
--			    const char *init_v_efuse,
--			    int step_volt,
--			    struct cpr_drv *drv)
--{
--	int step_size_uV, steps, uV;
--	u32 bits = 0;
--	int ret;
--
--	ret = nvmem_cell_read_variable_le_u32(drv->dev, init_v_efuse, &bits);
--	if (ret)
--		return ret;
--
--	steps = bits & ~BIT(desc->cpr_fuses.init_voltage_width - 1);
--	/* Not two's complement.. instead highest bit is sign bit */
--	if (bits & BIT(desc->cpr_fuses.init_voltage_width - 1))
--		steps = -steps;
--
--	step_size_uV = desc->cpr_fuses.init_voltage_step;
--
--	uV = fdata->ref_uV + steps * step_size_uV;
--	return DIV_ROUND_UP(uV, step_volt) * step_volt;
--}
--
- static int cpr_fuse_corner_init(struct cpr_drv *drv)
- {
- 	const struct cpr_desc *desc = drv->desc;
-@@ -850,7 +737,6 @@ static int cpr_fuse_corner_init(struct cpr_drv *drv)
- 	unsigned int step_volt;
- 	struct fuse_corner_data *fdata;
- 	struct fuse_corner *fuse, *end;
--	int uV;
- 	const struct reg_sequence *accs;
- 	int ret;
- 
-@@ -866,23 +752,14 @@ static int cpr_fuse_corner_init(struct cpr_drv *drv)
- 	fdata = desc->cpr_fuses.fuse_corner_data;
- 
- 	for (i = 0; fuse <= end; fuse++, fuses++, i++, fdata++) {
--		/*
--		 * Update SoC voltages: platforms might choose a different
--		 * regulators than the one used to characterize the algorithms
--		 * (ie, init_voltage_step).
--		 */
--		fdata->min_uV = roundup(fdata->min_uV, step_volt);
--		fdata->max_uV = roundup(fdata->max_uV, step_volt);
--
--		/* Populate uV */
--		uV = cpr_read_fuse_uV(desc, fdata, fuses->init_voltage,
--				      step_volt, drv);
--		if (uV < 0)
--			return uV;
-+		ret = cpr_populate_fuse_common(drv->dev, fdata, fuses,
-+					       fuse, step_volt,
-+					       desc->cpr_fuses.init_voltage_width,
-+					       desc->cpr_fuses.init_voltage_step);
-+		if (ret)
-+			return ret;
- 
--		fuse->min_uV = fdata->min_uV;
--		fuse->max_uV = fdata->max_uV;
--		fuse->uV = clamp(uV, fuse->min_uV, fuse->max_uV);
-+		fuse->step_quot = desc->step_quot[fuse->ring_osc_idx];
- 
- 		if (fuse == end) {
- 			/*
-@@ -894,16 +771,6 @@ static int cpr_fuse_corner_init(struct cpr_drv *drv)
- 			end->max_uV = max(end->max_uV, end->uV);
- 		}
- 
--		/* Populate target quotient by scaling */
--		ret = nvmem_cell_read_variable_le_u32(drv->dev, fuses->quotient, &fuse->quot);
--		if (ret)
--			return ret;
--
--		fuse->quot *= fdata->quot_scale;
--		fuse->quot += fdata->quot_offset;
--		fuse->quot += fdata->quot_adjust;
--		fuse->step_quot = desc->step_quot[fuse->ring_osc_idx];
--
- 		/* Populate acc settings */
- 		fuse->accs = accs;
- 		fuse->num_accs = acc_desc->num_regs_per_fuse;
-@@ -920,25 +787,9 @@ static int cpr_fuse_corner_init(struct cpr_drv *drv)
- 		else if (fuse->uV < fuse->min_uV)
- 			fuse->uV = fuse->min_uV;
- 
--		ret = regulator_is_supported_voltage(drv->vdd_apc,
--						     fuse->min_uV,
--						     fuse->min_uV);
--		if (!ret) {
--			dev_err(drv->dev,
--				"min uV: %d (fuse corner: %d) not supported by regulator\n",
--				fuse->min_uV, i);
--			return -EINVAL;
--		}
--
--		ret = regulator_is_supported_voltage(drv->vdd_apc,
--						     fuse->max_uV,
--						     fuse->max_uV);
--		if (!ret) {
--			dev_err(drv->dev,
--				"max uV: %d (fuse corner: %d) not supported by regulator\n",
--				fuse->max_uV, i);
--			return -EINVAL;
--		}
-+		ret = cpr_check_vreg_constraints(drv->dev, drv->vdd_apc, fuse);
-+		if (ret)
-+			return ret;
- 
- 		dev_dbg(drv->dev,
- 			"fuse corner %d: [%d %d %d] RO%hhu quot %d squot %d\n",
-@@ -949,120 +800,6 @@ static int cpr_fuse_corner_init(struct cpr_drv *drv)
- 	return 0;
- }
- 
--static int cpr_calculate_scaling(const char *quot_offset,
--				 struct cpr_drv *drv,
--				 const struct fuse_corner_data *fdata,
--				 const struct corner *corner)
--{
--	u32 quot_diff = 0;
--	unsigned long freq_diff;
--	int scaling;
--	const struct fuse_corner *fuse, *prev_fuse;
--	int ret;
--
--	fuse = corner->fuse_corner;
--	prev_fuse = fuse - 1;
--
--	if (quot_offset) {
--		ret = nvmem_cell_read_variable_le_u32(drv->dev, quot_offset, &quot_diff);
--		if (ret)
--			return ret;
--
--		quot_diff *= fdata->quot_offset_scale;
--		quot_diff += fdata->quot_offset_adjust;
--	} else {
--		quot_diff = fuse->quot - prev_fuse->quot;
--	}
--
--	freq_diff = fuse->max_freq - prev_fuse->max_freq;
--	freq_diff /= 1000000; /* Convert to MHz */
--	scaling = 1000 * quot_diff / freq_diff;
--	return min(scaling, fdata->max_quot_scale);
--}
--
--static int cpr_interpolate(const struct corner *corner, int step_volt,
--			   const struct fuse_corner_data *fdata)
--{
--	unsigned long f_high, f_low, f_diff;
--	int uV_high, uV_low, uV;
--	u64 temp, temp_limit;
--	const struct fuse_corner *fuse, *prev_fuse;
--
--	fuse = corner->fuse_corner;
--	prev_fuse = fuse - 1;
--
--	f_high = fuse->max_freq;
--	f_low = prev_fuse->max_freq;
--	uV_high = fuse->uV;
--	uV_low = prev_fuse->uV;
--	f_diff = fuse->max_freq - corner->freq;
--
--	/*
--	 * Don't interpolate in the wrong direction. This could happen
--	 * if the adjusted fuse voltage overlaps with the previous fuse's
--	 * adjusted voltage.
--	 */
--	if (f_high <= f_low || uV_high <= uV_low || f_high <= corner->freq)
--		return corner->uV;
--
--	temp = (u64)f_diff * (uV_high - uV_low);
--	temp = div64_ul(temp, f_high - f_low);
--
--	/*
--	 * max_volt_scale has units of uV/MHz while freq values
--	 * have units of Hz.  Divide by 1000000 to convert to.
--	 */
--	temp_limit = (u64)f_diff * fdata->max_volt_scale;
--	do_div(temp_limit, 1000000);
--
--	uV = uV_high - min(temp, temp_limit);
--	return roundup(uV, step_volt);
--}
--
--static unsigned int cpr_get_fuse_corner(struct dev_pm_opp *opp)
--{
--	struct device_node *np;
--	unsigned int fuse_corner = 0;
--
--	np = dev_pm_opp_get_of_node(opp);
--	if (of_property_read_u32(np, "qcom,opp-fuse-level", &fuse_corner))
--		pr_err("%s: missing 'qcom,opp-fuse-level' property\n",
--		       __func__);
--
--	of_node_put(np);
--
--	return fuse_corner;
--}
--
--static unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
--					    struct device *cpu_dev)
--{
--	struct device_node *ref_np __free(device_node) = NULL;
--	struct device_node *desc_np __free(device_node) =
--		dev_pm_opp_of_get_opp_desc_node(cpu_dev);
--
--	if (!desc_np)
--		return 0;
--
--	ref_np = dev_pm_opp_get_of_node(ref);
--	if (!ref_np)
--		return 0;
--
--	for_each_available_child_of_node_scoped(desc_np, child_np) {
--		struct device_node *child_req_np __free(device_node) =
--			of_parse_phandle(child_np, "required-opps", 0);
--
--		if (child_req_np == ref_np) {
--			u64 rate = 0;
--
--			of_property_read_u64(child_np, "opp-hz", &rate);
--			return (unsigned long) rate;
--		}
--	}
--
--	return 0;
--}
--
- static int cpr_corner_init(struct cpr_drv *drv)
- {
- 	const struct cpr_desc *desc = drv->desc;
-@@ -1175,7 +912,7 @@ static int cpr_corner_init(struct cpr_drv *drv)
- 		corner->uV = fuse->uV;
- 
- 		if (prev_fuse && cdata[i - 1].freq == prev_fuse->max_freq) {
--			scaling = cpr_calculate_scaling(quot_offset, drv,
-+			scaling = cpr_calculate_scaling(drv->dev, quot_offset,
- 							fdata, corner);
- 			if (scaling < 0)
- 				return scaling;
-@@ -1213,46 +950,6 @@ static int cpr_corner_init(struct cpr_drv *drv)
- 	return 0;
- }
- 
--static const struct cpr_fuse *cpr_get_fuses(struct cpr_drv *drv)
--{
--	const struct cpr_desc *desc = drv->desc;
--	struct cpr_fuse *fuses;
--	int i;
--
--	fuses = devm_kzalloc_objs(drv->dev, struct cpr_fuse,
--				  desc->num_fuse_corners);
--	if (!fuses)
--		return ERR_PTR(-ENOMEM);
--
--	for (i = 0; i < desc->num_fuse_corners; i++) {
--		char tbuf[32];
--
--		snprintf(tbuf, 32, "cpr_ring_osc%d", i + 1);
--		fuses[i].ring_osc = devm_kstrdup(drv->dev, tbuf, GFP_KERNEL);
--		if (!fuses[i].ring_osc)
--			return ERR_PTR(-ENOMEM);
--
--		snprintf(tbuf, 32, "cpr_init_voltage%d", i + 1);
--		fuses[i].init_voltage = devm_kstrdup(drv->dev, tbuf,
--						     GFP_KERNEL);
--		if (!fuses[i].init_voltage)
--			return ERR_PTR(-ENOMEM);
--
--		snprintf(tbuf, 32, "cpr_quotient%d", i + 1);
--		fuses[i].quotient = devm_kstrdup(drv->dev, tbuf, GFP_KERNEL);
--		if (!fuses[i].quotient)
--			return ERR_PTR(-ENOMEM);
--
--		snprintf(tbuf, 32, "cpr_quotient_offset%d", i + 1);
--		fuses[i].quotient_offset = devm_kstrdup(drv->dev, tbuf,
--							GFP_KERNEL);
--		if (!fuses[i].quotient_offset)
--			return ERR_PTR(-ENOMEM);
--	}
--
--	return fuses;
--}
--
- static void cpr_set_loop_allowed(struct cpr_drv *drv)
- {
- 	drv->loop_disabled = false;
-@@ -1284,54 +981,6 @@ static int cpr_init_parameters(struct cpr_drv *drv)
- 	return 0;
- }
- 
--static int cpr_find_initial_corner(struct cpr_drv *drv)
--{
--	unsigned long rate;
--	const struct corner *end;
--	struct corner *iter;
--	unsigned int i = 0;
--
--	if (!drv->cpu_clk) {
--		dev_err(drv->dev, "cannot get rate from NULL clk\n");
--		return -EINVAL;
--	}
--
--	end = &drv->corners[drv->num_corners - 1];
--	rate = clk_get_rate(drv->cpu_clk);
--
--	/*
--	 * Some bootloaders set a CPU clock frequency that is not defined
--	 * in the OPP table. When running at an unlisted frequency,
--	 * cpufreq_online() will change to the OPP which has the lowest
--	 * frequency, at or above the unlisted frequency.
--	 * Since cpufreq_online() always "rounds up" in the case of an
--	 * unlisted frequency, this function always "rounds down" in case
--	 * of an unlisted frequency. That way, when cpufreq_online()
--	 * triggers the first ever call to cpr_set_performance_state(),
--	 * it will correctly determine the direction as UP.
--	 */
--	for (iter = drv->corners; iter <= end; iter++) {
--		if (iter->freq > rate)
--			break;
--		i++;
--		if (iter->freq == rate) {
--			drv->corner = iter;
--			break;
--		}
--		if (iter->freq < rate)
--			drv->corner = iter;
--	}
--
--	if (!drv->corner) {
--		dev_err(drv->dev, "boot up corner not found\n");
--		return -EINVAL;
--	}
--
--	dev_dbg(drv->dev, "boot up perf state: %u\n", i);
--
--	return 0;
--}
--
- static const struct cpr_desc qcs404_cpr_desc = {
- 	.num_fuse_corners = 3,
- 	.min_diff_quot = CPR_FUSE_MIN_QUOT_DIFF,
-@@ -1433,6 +1082,7 @@ static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
- {
- 	struct cpr_drv *drv = container_of(domain, struct cpr_drv, pd);
- 	const struct acc_desc *acc_desc = drv->acc_desc;
-+	struct corner *corner;
- 	int ret;
- 
- 	guard(mutex)(&drv->lock);
-@@ -1508,9 +1158,12 @@ static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
- 	if (ret)
- 		return ret;
- 
--	ret = cpr_find_initial_corner(drv);
--	if (ret)
--		return ret;
-+	corner = cpr_find_initial_corner(drv->dev, drv->cpu_clk, drv->corners,
-+					 drv->num_corners);
-+	if (IS_ERR(corner))
-+		return PTR_ERR(corner);
-+
-+	drv->corner = corner;
- 
- 	if (acc_desc->config)
- 		regmap_multi_reg_write(drv->tcsr, acc_desc->config,
-@@ -1590,6 +1243,7 @@ static int cpr_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct cpr_drv *drv;
-+	const struct cpr_desc *desc;
- 	int irq, ret;
- 	const struct cpr_acc_desc *data;
- 	struct device_node *np;
-@@ -1606,6 +1260,7 @@ static int cpr_probe(struct platform_device *pdev)
- 	drv->dev = dev;
- 	drv->desc = data->cpr_desc;
- 	drv->acc_desc = data->acc_desc;
-+	desc = drv->desc;
- 
- 	np = of_parse_phandle(dev->of_node, "acc-syscon", 0);
- 	if (!np)
-@@ -1639,11 +1294,13 @@ static int cpr_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	drv->cpr_fuses = cpr_get_fuses(drv);
-+	drv->cpr_fuses = cpr_get_fuses(drv->dev, desc->num_fuse_corners);
- 	if (IS_ERR(drv->cpr_fuses))
- 		return PTR_ERR(drv->cpr_fuses);
- 
--	ret = cpr_populate_ring_osc_idx(drv);
-+	ret = cpr_populate_ring_osc_idx(drv->dev, drv->fuse_corners,
-+					drv->cpr_fuses,
-+					desc->num_fuse_corners);
- 	if (ret)
- 		return ret;
- 
+Then... s/bo && xe_bo_is_purged(bo)/xe_bo_is_no_dma(bo) in xe_pt.c 
 
--- 
-2.47.3
+> I tested my patch and  your proposals with the new xe_madvise subteste:
+> 
 
+Thanks for the test! I tested by suggestion above and it seems to work.
 
+Matt
+
+>   subtest                      stock       v1         your diff
+>   rebind                       pass         pass       FAIL: page fault, CAT
+> error [18]
+>   rebind-scratch         pass         pass       FAIL: CAT error [33]
+>   shrunk                       oops        pass       pass
+>   shrunk-mixed           oops        pass       oops (same WARN + KASAN
+> null-ptr-deref)
+> 
+> this patch checks the VMA's state, like vma_lock_and_validate(), plus
+> XE_PL_SYSTEM, so it only clears PTEs that have no pages behind them. The
+> move to SYSTEM marked the BO evicted, so the next exec rebinds them.
+> 
+> Welcome more comments, thanks Matt.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> > index 42b3fb544861..a2b14b581075 100644
+> > --- a/drivers/gpu/drm/xe/xe_pt.c
+> > +++ b/drivers/gpu/drm/xe/xe_pt.c
+> > @@ -445,6 +445,11 @@ xe_pt_insert_entry(struct xe_pt_stage_bind_walk *xe_walk, struct xe_pt *parent,
+> >          return 0;
+> >   }
+> > 
+> > +static bool is_purged_or_dontneed(struct xe_bo *bo)
+> > +{
+> > +       return bo && (xe_bo_is_purged(bo) || xe_bo_madv_is_dontneed(bo));
+> > +}
+> > +
+> >   static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+> >                                     struct xe_pt_stage_bind_walk *xe_walk)
+> >   {
+> > @@ -459,7 +464,7 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+> >                  return false;
+> > 
+> >          /* null VMA's and purged BO's do not have dma addresses */
+> > -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> > +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+> >                  return true;
+> > 
+> >          /* if we are clearing page table, no dma addresses*/
+> > @@ -494,7 +499,7 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+> >                  return false;
+> > 
+> >          /* null VMA's and purged BO's do not have dma addresses */
+> > -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> > +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+> >                  return true;
+> > 
+> >          xe_res_next(&curs, addr - xe_walk->va_curs_start);
+> > @@ -594,7 +599,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+> >                  struct xe_res_cursor *curs = xe_walk->curs;
+> >                  struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+> >                  bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+> > -                                        (bo && xe_bo_is_purged(bo));
+> > +                                        is_purged_or_dontneed(bo);
+> >                  bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+> > 
+> >                  XE_WARN_ON(xe_walk->va_curs_start != addr);
+> > @@ -818,7 +823,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+> >           * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+> >           * zero instead of creating a PRESENT mapping to physical address 0.
+> >           */
+> > -       if (bo && xe_bo_is_purged(bo)) {
+> > +       if (is_purged_or_dontneed(bo)) {
+> >                  is_purged = true;
+> > 
+> >                  /*
+> > 
+> > Matt
+> > 
+> > > +
+> > > +	/*
+> > > +	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
+> > > +	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
+> > > +	 * eviction moved the BO to system memory, it has no pages to map:
+> > > +	 * clear the PTEs.
+> > > +	 */
+> > > +	if (bo && !is_purged &&
+> > > +	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
+> > > +	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
+> > > +		clear_pt = true;
+> > > +
+> > >   	if (clear_pt) {
+> > >   		xe_assert(xe, !range);
+> > > +		xe_walk.clear_pt = true;
+> > >   		curs.size = xe_vma_size(vma);
+> > >   		goto walk_pt;
+> > >   	}
+> > > 
+> > > base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> > > -- 
+> > > 2.43.0
+> > > 
