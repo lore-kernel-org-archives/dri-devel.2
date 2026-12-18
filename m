@@ -2,93 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2339606A334
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A840606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eesXlI1Q
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dfir4lfj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D610D10E22F;
-	Fri, 18 Dec 2026 19:18:47 +0000 (UTC)
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com
- [209.85.160.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1959D113A1A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:31 +0000 (UTC)
-Received: by mail-qt1-f175.google.com with SMTP id
- d75a77b69052e-55eba406428so25736281cf.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621510; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A51F113A1B;
+	Fri, 18 Dec 2026 19:18:53 +0000 (UTC)
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
+ [209.85.222.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 909C0113A1B
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:38 +0000 (UTC)
+Received: by mail-qk1-f180.google.com with SMTP id
+ af79cd13be357-949589c1495so204713285a.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621517; cv=none;
  d=google.com; s=arc-20260327;
- b=cGBvt/w9cUfLpHSYbXJ8yjMonxlfB02j6jlM9PbLeZGrc79g3ijHItCxkMJLn+CQaX
- Gk9xGVumdwxQGvSKaZrqqFMRneMWCJPWlK2eKwsUMQyb5zpKpb5r5ZK9upF308W59W/A
- nFwUW01Dpmpim7vs7GPf0a82/ip2DYBb12U5foIcgD5X3zFYTgkzkmIbKpYTWAAcSgas
- k7hqsvo3gN0f9URggQBskvvuydUSPJ/nMid/lA2Rl/AyyiVBom4jkZEwQU/C/YW2Ox6A
- tbSJUCscHztU0P4JzQJFfKllnOUWWjDk/sfdOnZ0SbmBGB2AGEEfkRPZ15GTUdxM9Jlx
- uBvw==
+ b=hHsEIse63CuIxNlJRlLI7cf2YNrLMCjnkLTWbWcoigTAG5BrCxUEi5/C501nwBFfeE
+ XHdU5YSr8F0B0vcBBdGQ61i2/9CHvZ8cSPR1RRuxHbNA22Gu9t0LU2i7cOAgWp53Jk9W
+ E3Ou+0+U/ZtM7j1pzh1hd0SSqUOpWVggYIZ4+sdumqClNSziOKQjvJWKw27oiQR0v+4g
+ FGKGDHWCIhngfcCuxKRblJQXBdxeea7/2N7Qe3rSt4ijBh2Gi08tp6Eq9ktfwsAS19OU
+ Huk3/QcRAFH7sFMGv2F/ODjo4HI0fAlecV+jegNuUQ1VzFkhr3AhPOMVqi69FS6r4gDU
+ BMuw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=h6XlkdwHzcQV7DxnC1OOJ+/oYRPIdphDN9fn7zZg0NI=;
- fh=5J5V/jxRmHE4KS+gAFXhl98y3FOPl8c+ln2fN7gcC9w=;
- b=CdyToZ3zfpsT1yl1MXXUaRtGY+W0VC/zNzGsOhFeNf81QSM5Vgp7m2M3bQdl309dAJ
- 9smNFQs4dfpEuAnklqXSajuuQ+fbuwmiKPOmvw4uQEcDhhqyHcleYAn1hvu6sdx/wgLN
- QnhPskWYRlkKVk9YoAioPW1FJVUCuMhhV4pn9hof0fTejPgt2h1sPBHvnixSrRjeGv+5
- Q+P+ZdzQacTzglBbrv+84Qtg44EWxHr3EOJTfVwJbbpeYjss2LM2PMX9c2Lo+CJd2kfJ
- wJyQ4Igw/pjZl7zgvwFJx38fQfr0q09LLRm8DzmSPY6snOqo7BDNxIg9zqklsYj1c9r0
- eTtg==; darn=lists.freedesktop.org
+ bh=zXo78Y6tfQeWuD9T6QzYH8WXT48uKX5MwpTPEs95TY0=;
+ fh=OsRqJ3stq2dzxGjOpPapIQ2LtWvdHMMoMlSU9Q1jd4U=;
+ b=IKBCw3vxqdAWykw+cIj/BDOGWXMWAYONJyvbK/bqCLnjqNPHLVDL9cM2/ok/lNlwhQ
+ QW2HVAr4uAAqvLl47T5uL+/zVZc/GsURFZbZxjwAGEo0BBWXPt6hVmRHBNsGExDxOvho
+ OVynXT3FUVIGL3Srv1VdICJQufNMBc9Bxtu82WOfzCOMPfarR4JNfVNw+HO828v77LrM
+ ARAyBdP2jBsaFmDO4MQF+CJrwYP7XEYHN4VrOi+0aBR2lVlKMPigJZTJMFc935YWz4LN
+ eqSY77iF7baQKv6O+ywTya5CUBc7LKNLfeMPdH5D2OpI5FVIPhNfx6yeMxzExHsyQMJS
+ GDjA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797621510; x=1798226310;
+ d=google.com; s=20260707; t=1797621517; x=1798226317;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=h6XlkdwHzcQV7DxnC1OOJ+/oYRPIdphDN9fn7zZg0NI=;
- b=eesXlI1Q+83z15CpK2UltBaAHcroGo62OwDNGy2bI3zTGSxmdsUVBIcBwKxIGTyGwM
- 9fnvPXcUsOuQLAJawVqp14qv8o8iJmn0FAIV5RNVRhTHv5CoCO9/HsNG6aUvgzYqZ4EV
- FIxOtwXM2UgSiX/pB2kITMAKIQsvQOukDSk01oJVnorTuWoaz0IC3au55ApsgsMBxSPg
- sp8kY5eh+49Fa+WFSkWOGY9xmgvvc+sRotmmfSj/hg72yXVP6THepUflTIUOy7hpG1Zw
- nvhwvSBckSLd6cyeirL3CcwNkL6DOBwGYfXCjOycDPK0bow8GrIKBzMtZHUC+WO+fX5G
- gh3A==
+ :content-type; bh=zXo78Y6tfQeWuD9T6QzYH8WXT48uKX5MwpTPEs95TY0=;
+ b=Dfir4lfj2dSZ6oDy03A26ILWCTo0igc1QhYgzBquJDcWg6VIDhM2xmR6TU2XaeaGm+
+ aGtxhp7yWBCvaO6UMxfBqju0UAxKJ2cTrKjBtgrchj4vj79ddOtQH8t+ibjRZMUA8zdo
+ 4oUV5obw+jKj3qWAQkyUHabMllz6/VgQXTwQEhifYrtns75h19fdD8Wg5991ADSkiTGM
+ qi3VGuCJkkRfEke1sdw5yHCvyq7axrmiprPHw2kB/Cbu1aryLbaW7g/9qYHIClYAG2XR
+ JSrp8+p21eUSTVeU2KYffH/lkVk/txhez7GPkCaRh+20aEagA7ns/1Z3gh9KhEW0wFAn
+ PVKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621510; x=1798226310;
+ d=1e100.net; s=20260707; t=1797621517; x=1798226317;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=h6XlkdwHzcQV7DxnC1OOJ+/oYRPIdphDN9fn7zZg0NI=;
- b=FvLc2SgO1APn0h4837KoM6+5lzx4oV6tN7amk3wxjkJcyMaAgzqiIWrkBmivsqDzwn
- HX93wSsXLwTaliUNg749/ORWobhhMbofRNjkGLJ4XLejDRbN5QRi/ogdD50suJdWHpXI
- t9SP1MWKatWFRtIVGsxizrx30H0488TDiOyUmZ0pFg9TIDnTrJAsYDaj4KU0R+C1hdMa
- yATS9RWuR5bQneI6Q3kYbgSC4LEv5OpmfyN1hU4hPNoRUEzCEzjyRQOIaxgohRgqD0KD
- CZRwk0D3qft5xncsR897D6xMHp/wMPXUqY0LJ5j4B1UWIIyiYm3zp+aTSGDPdDzjv/Xz
- VPEA==
+ bh=zXo78Y6tfQeWuD9T6QzYH8WXT48uKX5MwpTPEs95TY0=;
+ b=bapY8lwQdpbL+e0wjNkj1mS7qc0DlpPriFI67E4pz+uMoRhPF5ln2FWu545ydVDTTD
+ +sL+TvIeue34XrJejSFYGAueMCkiIJHgjmOTuH0pH+FB3Usg/JCqdSlE2Ti4ihx6Ofh/
+ jxcwJIGw9sajYZUSVCwvKH5nImkZTdgz4p3hTuWqTlbqeZqzXW5I32yCVUwKOz5IbH9P
+ zKTErutmJnNxV5I9I/fLM/TKDrLkPI8QH2YCvImz+cJ+82cZV6/72cgflEj2/XD/ADiN
+ PHHPdRVdPMWDk+0l2v+Gun1kw8uQSEVDQVUQRCWL2gEHTk/zgBMkCYm54rbf31QXkfVr
+ ToMA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHce1kpxba9a2C3b8tdQWL42ganm75/hi6t8H7p6e2FdBMuhFDBRwpsfHjryIXvxUBqiFrReSzh1Yc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEbEE9kBomFg+n2fIVWDVr2fB5e/4FbJgaTLynnJV5Wj7QYWF8J
- Qgg0bWeKwPTWs8FWNa2uEm2A777dJKNWEYcpBmZoDypgu1g38uTGe3IRZfOhr5p6M7I18+toe/V
- OmtdoRghw8sBpYc623UmOTGqApTCQLSi8Ilgqf6H0
-X-Gm-Gg: AZFdTZcE0ETPyyt6Z1n+HLhzEorOKowuKX/w89tHiZID5BQvc5N/M7ntapEV22rGKOk
- ztukdwWPY5WqlvFvRDrDUludwlVbdgqP29sS4cj9sgBwjuNZAGIvlFspNOYS4CR5n26Oy6KusLa
- 6FSAb8XIny5dmAEUfvACre43JRRBZfhKwdHlfiULiLBD/R8GbVQNMuNUhI5krHM4ldxUl+IDJzQ
- gilu/vmKGGX3r7TDZib9wOhaCuOMR8CJDo/C7okO59Gk1BRQrZUxJq2CBW++4gCYGLm33S0gm7R
- 2HWpFf4J0imHpH3GZX7TwctaJjOGIM3qebbCG1LJIyQMbPc9uJ/lKAtOEYBN8ahgi2Xa3gF8N+T
- +ZzMjFSrhy6x3e3lborDjzItjheDMyrYWYk0sOMKZJAvJv2ApXzRek1FbdVoTVf1+tSbTyUtqkX
- xan+kVNURpzg==
-X-Received: by 2002:a05:622a:1b89:b0:560:2999:ed6b with SMTP id
- d75a77b69052e-56050adf542mr103259101cf.58.1797621509142; Fri, 18 Dec 2026
- 11:18:29 -0800 (PST)
+ AL+hErHHLG8VKt+CCGNDFgmYqKNWeyQObv1oJG6Yxd0i4LB7nQA0yTBpqnyC8x+3Wj9COu2lRdjHO0DQlS8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFAjjYpFhpxDBseRIOWmlXybbmPvP9Pnyp9MxgzyNZ/eANP43ko
+ nYjcNZU50ClBEw9Rm4NvQA7RyglgU62a2Fks5GGTyoGqb2CzGPyFRiOMeVKoiaLpKsp9sxLydFx
+ IbzP8dft7nccj7Jf3PdJn2ceJi1O7l7QrBAAj62Zj
+X-Gm-Gg: AZFdTZcK+qFn9m9ng721/h2YTTGDfyezZgMkY44mp3xkslmXLXEcSKXZVf8rCs/AZtU
+ fgfjuhAtgrPv1zDBFxgGtQCRLrLDI2QFgyn5cs8lp7AXRBGal5K543t5i6/NqYjZO58ouhndcz3
+ LWYIEjPl5utUFGo1GUQCSMcjjWeC9GAaUhDApNzqBXCNiDOTP8RtiwjCiXGajvRocqWb4MLEW0v
+ u95OtBklHnhFTCATBc+HicHhGtGG36Sgtz6K6kWi2ZjzuyTiRJfTqWQmwxs4Dxgx6c468ofXoQN
+ 9yzxCNhBXEdZfT2ZjHcrM/evx/2Db/V5F5ksILVGald87eN5cFMkLdPUjFqnKRqq1xKXkP94vGZ
+ 8HSyaEeHw0EsnXg1zjR48rOm8d5QEngmm2QajReGXOXImkxaPh2rexOeM/9RKsnhZp5REK4+W+C
+ oU9ISuxzvX4Q==
+X-Received: by 2002:a05:620a:28ce:b0:94d:817a:353d with SMTP id
+ af79cd13be357-94f0f233d2emr1245832285a.5.1797621516792; Fri, 18 Dec 2026
+ 11:18:36 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:18:28 -0800
-In-Reply-To: <20261218-vkms-all-config-v8-34-009c1c59b71a@bootlin.com>
+ HTTPREST; Fri, 18 Dec 2026 11:18:36 -0800
+In-Reply-To: <20261218-vkms-all-config-v8-36-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-34-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-36-009c1c59b71a@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 11:18:28 -0800
-X-Gm-Features: Aa3M54qowUK_Lq64MhKs9QdOdcHY3bM1-uMgNM6NtRvns8t631rJqL6Ztk3Qeqs
-Message-ID: <CAC0gqY663LvrXG7gz7Q+eQTDhPeJdYceU4dgG0+06+b1u8Mz=g@mail.gmail.com>
-Subject: Re: [PATCH v8 34/42] drm/vkms: Introduce configfs for connector
- supported colorspace
+Date: Fri, 18 Dec 2026 11:18:36 -0800
+X-Gm-Features: Aa3M54pL5CmyJ3ftbqe4IXxlUwhrBSNcubFdg9oDvKsmXNexorpSe8C71bka-mk
+Message-ID: <CAC0gqY5okXQLfXYJwXT4KKxGvs61vsxZK94M2--UR_aEaWYayA@mail.gmail.com>
+Subject: Re: [PATCH v8 36/42] drm/vkms: Introduce configfs for connector EDID
 To: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -132,22 +131,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Louis,
 
-On Fri, Dec 18, 2026 at 19:28:23 +0100 Louis Chauvet
+On Fri, Dec 18, 2026 at 19:28:25 +0100 Louis Chauvet
 <louis.chauvet@bootlin.com> wrote:
-> Add the attribute supported_colorspaces to configure the supported
-> colorspace of a connector. It will allows emulating some HDR features of
-> displays. This feature is only supported for HDMI, DP and eDP connectors.
+> +CONFIGFS_ATTR(connector_, edid);
 
-Two doc/message mismatches here:
-- The commit message says `supported_colorspaces` is added to configure the
-  connector's colorspaces, whereas the attribute is read-only
-  (`CONFIGFS_ATTR_RO`), derived from connector `type`.
-- `Documentation/gpu/vkms.rst` says `HDR_OUTPUT_METADATA` is only created
-  when `supported_colorspaces` is non-zero, whereas patch 33 attaches it
-  unconditionally (patch 42 fixes this; best to fix it right here).
+Using a standard `CONFIGFS_ATTR` for binary EDID hits three real issues in
+`fs/configfs/file.c`:
 
-Nit: `colorspaces` in `connector_supported_colorspaces_show()` should be
-`u32` (not `int`), and indent the line inside `scoped_guard`.
+1. `SIMPLE_ATTR_SIZE` is hardcoded to 4096 and `fill_write_buffer()` only
+   reads up to `SIMPLE_ATTR_SIZE - 1` (4095 bytes). Writing a 4096-byte
+   (32-block) EDID splits into 4095 + 1, so the second `store()` call
+   overwrites the EDID with 1 garbage byte. Multi-chunk writes from shell
+   pipes or buffered writers break the same way since `CONFIGFS_ATTR` has
+   no offset parameter.
+2. `configfs-vkms` states that writing zero bytes clears the EDID, which
+   is impossible here: `vfs_write()` short-circuits 0-byte writes without
+   calling `.write_iter()`, and `fill_write_buffer()` returns `-EFAULT` on
+   `copied == 0`.
+3. On 16K/64K page kernels (such as 16K arm64 Android), `connector_edid_show()`
+   clamps `copy_len` to `PAGE_SIZE`, whereas `fill_read_buffer()` rejects
+   `count > SIMPLE_ATTR_SIZE` (4096) with `WARN_ON_ONCE` and `-EIO`.
+
+Using `CONFIGFS_BIN_ATTR(connector_, edid, NULL, 256 * EDID_LENGTH)` avoids
+the 4095-byte cap, handles offsets cleanly across multi-block EDIDs, and
+sidesteps `PAGE_SIZE > 4096` warnings. Also update `configfs-vkms` to match
+how clearing works (e.g. via `edid_enabled=0`).
+
+Note for Android Cuttlefish: our EDID tests currently write only to
+`edid` without setting `edid_enabled=1`, so we will adapt userspace on our
+side to set `edid_enabled=1` too.
+
+Nit: commit message typos `edid_enable` (the attribute is `edid_enabled`)
+and cites `PAGE_SIZE` instead of `SIMPLE_ATTR_SIZE - 1`.
 
 Thanks,
 Mark
