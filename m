@@ -2,48 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFDE606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2901E606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 17:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfBfk7GN
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KYwlk0rZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0C6210E753;
-	Fri, 18 Dec 2026 16:57:35 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C76101138DE;
- Fri, 18 Dec 2026 16:57:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DE5AC61F7E;
- Fri, 18 Dec 2026 16:57:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAA21F000E7;
- Fri, 18 Dec 2026 16:57:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797613048;
- bh=h+O132wYUxNTIsQqqPfYf9VUCsstNSCqeqpLZ7MCa0A=;
- h=Date:From:To:Cc:Subject;
- b=HfBfk7GNqLXlfm3UeHbPQ1Lr3s45vuM8WUunEMoC+EqM1PS1Cu5NoW8vj+oawkCEK
- UnH+3NvO4sifgFvB3FTvmKRzMCka0FoPF+POCUwqwrE6anQ4GHLJHepiywwDkg0tRn
- CD6rWVHMzotnUPryMUg6X6NkRr4d2KKBDWNcnM1xzY4ATopPYgk/gU/xRER9bClUnf
- dI/XNblW9i3Px2+iZhVON8RAgefWksr44G8HnnFszerVnPDyH2YtcyM62/S8WwQE3X
- mw2/6ZaFlreVzDOu8AuQrXzrs5AkYN/eWZYP+QO5CTjNvD8aF9tsbuRASl9KzkRESs
- WjAvoe/2QMJWg==
-Date: Fri, 18 Dec 2026 16:57:24 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- DRM XE List <intel-xe@lists.freedesktop.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
- DRI <dri-devel@lists.freedesktop.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Soham Purkait <soham.purkait@intel.com>
-Subject: linux-next: manual merge of the drm-xe tree with the drm-tip tree
-Message-ID: <ayVl9N0g0vZWv2zt@sirena.org.uk>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D9FA1138E7;
+	Fri, 18 Dec 2026 17:00:43 +0000 (UTC)
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
+ [209.85.214.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 796861138E8
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 17:00:37 +0000 (UTC)
+Received: by mail-pl1-f200.google.com with SMTP id
+ d9443c01a7336-2f02c63901aso21131365ad.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:00:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797613237; x=1798218037;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
+ b=KYwlk0rZXkfNWICQiTM/3FuBTvcB3hiAdfemil1oqhj8LknuQMGskyt4VALbq3PXuc
+ O6rllbaasBrwfZZdNplkcEVwocETXrRlfbK+Mj3CUZUyGBlKgHanvJ8L+Pkk24bWYC/A
+ 6msmj2gdvkIR0FI+layZ3bycBgVxkaiD0X95xEF/H4gS5lkWW8Gl36BKCf2pCv/J4wfY
+ BzVVuQM5RXrY2qpJESidrV6g4jx9dlyBiQoinZFyG/Z8F0eQpr5W4iX8iptGa758bVqO
+ pbAD28ihdg6IBTWGyyFF4WFyUfFC2UYHDW+EDwpXHnYwb/uZjXNRtAoOsmohBvsNJoWD
+ Lskw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797613237; x=1798218037;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
+ b=P29CsSnDPCU9IRfzJ2/wCGY4b8b8oWXSJMvAFsbVqUH1KHjBRIYd/kNCvcF79s9N7g
+ 6QJ1Mi5UPRD+DeQ/xAqiOXH3H4jxN1L1dDkN0rjR4br1jzUJyvx/ZZ1lMakN/8GMcZhg
+ 7KfgM8yN9uHhypnzbX0haZZlYY+ozztpv867mjrmnIxUKPFBMxsSOlmS7Ey0yjTGxXY/
+ VgDmusUCKgdVeEvklNo+lXBjykj/oZyI1/POYUoNopB5MbzjEqAcJE3YPUEIMDB9T+XX
+ IPXXtLaAdbTESV1XWYFHttmvThSfx59Wfytu1j1bP7hzcOLeFP2Z7hip4gMAuOoezCGV
+ ZfwA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFVhDp9GfvmC2wwybLhBde0Zdv36c0RS18jnZx+p1lvmPSMiu0BBgjhssmPRzkNxa0GoHaGW0SKfyU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHYbeSgt0w8LXqi4EOHbknQlNnU5diXbe0Xeh5c0vuwtmBe8pDt
+ TU4yjFPpDiDZBWgn5k2OTc95m2hEeGk/oT5+Hd6Bp5vk5TjdPKcagGWb3isx29ekZAkwIN0Ic2J
+ kfZGYkEw+oaNVWJ/S1AcBFxoxNgPWBGoHjw==
+X-Received: from plrx20.prod.google.com ([2002:a17:902:b414:b0:2f4:1500:9ada])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:e88b:b0:2f5:6ea3:162b with SMTP id
+ d9443c01a7336-2f56ea316dcmr25980745ad.10.1797613236749; 
+ Fri, 18 Dec 2026 09:00:36 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:00:36 +0000
+In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="aSfk3PCaez7QW+u3"
-Content-Disposition: inline
+Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218170036.1261217-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, 
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,86 +83,45 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hey Ryan,
 
---aSfk3PCaez7QW+u3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thanks for v2. I'm holding off on a Reviewed-by for now since Sashiko
+flagged a few real issues in `pcie_pme_runtime_resume()` that need fixing:
 
-Hi all,
+- Taking `down_read(&pci_bus_sem)` inside `runtime_resume` can deadlock
+  with `pcie_do_recovery()`, which already holds `pci_bus_sem` across
+  `pci_walk_bridge(..., pci_pm_runtime_get_sync, ...)` (and unlike
+  `pci_pm_bridge_power_up_actions()`, this runs on D3hot resumes too).
+- During D3cold resume, downstream bridges haven't restored config space
+  yet (and failed link-ups mark children disconnected), so
+  `pcie_pme_walk_bus()` -> `pci_check_pme_status()` can read 0xffff and
+  treat it as an active PME since `pci_check_pme_status()` doesn't check
+  `PCI_POSSIBLE_ERROR()`.
+- If clearing the stale PME promotes a queued downstream PCIe PME
+  (non-port Requester ID), or if `PCI_EXP_RTSTA_PME` stays set after 10
+  passes, the loop breaks out and leaves `PCI_EXP_RTSTA_PME` asserted.
+  Checking `PCI_EXP_RTSTA_PENDING` instead of unconditionally doing
+  `udelay(1)` under `spin_lock_irq()`, and queuing `data->work` (with
+  PMEIE disabled) when a non-port PME / pending bit remains or a bus
+  walk is needed, would cover both the spec timing and the `pci_bus_sem`
+  / downstream PME gaps.
 
-Today's linux-next merge of the drm-xe tree got a conflict in:
+On Krishna's points: `pme_poll` only polls `PCI_PM_CTRL_PME_STATUS` on
+suspended devices not in D3cold so it wouldn't clear `PCI_EXP_RTSTA_PME`
+on the Root Port, and a `DECLARE_PCI_FIXUP_RESUME` quirk would affect all
+systems using that Root Port VID/DID (or bring back a DMI list) without
+synchronizing against `data->lock`.
 
-  drivers/gpu/drm/xe/xe_ras.c
+Note also a small pre-existing edge case now exposed in
+`pcie_pme_probe()`: if `request_irq()` fails, `data` is freed without
+calling `set_service_data(srv, NULL)`.
 
-between commit:
-
-  364c28ac3339f ("drm/xe/ras: Skip page offline processing if page offline =
-policy is disabled")
-
-=66rom the drm-tip tree and commits:
-
-  a9da8a6d742ed ("drm/xe/ras: Skip page offline processing if page offline =
-policy is disabled")
-  aafec03208f05 ("drm/xe/ras: Fail probe if page offline list is full")
-
-=66rom the drm-xe tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/gpu/drm/xe/xe_ras.c
-index e1a25b2c0e00b,b759fb11de6df..0000000000000
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@@ -1544,11 -1594,16 +1594,18 @@@ int xe_ras_init(struct xe_device *xe
-  		return ret;
- =20
-  	/* Fetch the offline list before queue to avoid duplication */
-- 	get_offline_list(xe);
-- 	get_offline_queue(xe);
-+ 	ret =3D get_offline_list(xe);
-+ 	if (ret)
-+ 		return ret;
-+=20
-+ 	ret =3D get_offline_queue(xe);
-+ 	if (ret)
-+ 		return ret;
-+=20
-+ 	xe_drm_ras_register_retired_pages(xe);
- =20
- +	xe_drm_ras_register_retired_pages(xe);
- +
-  	/*
-  	 * During probe, process and log any errors detected by firmware while t=
-he driver was not
-  	 * loaded. Critical errors such as Punit and CSC are reported through Pc=
-ode init failure,
-
---aSfk3PCaez7QW+u3
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslZfMACgkQJNaLcl1U
-h9AGuQf+NruCH4vzO99u52qKv8dpFwla10Gc9fYIraFBGmVjYW7uGARP5skIV6Ws
-7Hulv7b2i4ymMDy9MR8hLLB3Tu3y5khdMYzb0/xD9g4aNp2Ho8cfFWLw6W9d3Q7Q
-IbshaVvTBgPTFK5Kn7tI+PR3H9zorWwJ5ex/SbbWANW/fGbH0xfJcXdPip5oSRAo
-ewMRGjx+HKvktrsJ0/+zghtnxJ+AfVeqVnvMvFiF6dk+3obNUQjJdMEumwdj9KLP
-p2BfV7pEC2IDzJhFuQ2hI1d4xG1W/XZ2DAiRAz8HuO6d5YUY+nypASKjMCvOcCnc
-3aK6fp+w6Bxn+jUCiXEN9m9rsQ+CYw==
-=uUv0
------END PGP SIGNATURE-----
-
---aSfk3PCaez7QW+u3--
+Thanks,
+Priyank
