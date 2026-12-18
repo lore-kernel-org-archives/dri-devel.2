@@ -2,45 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0328D606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEAC606A681
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGKVYV/B
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g5tNMPF8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6829E10E355;
-	Fri, 18 Dec 2026 09:53:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A68F10F06E
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:53:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D9FB861EF2
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:53:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81A4D1F000D9;
- Fri, 18 Dec 2026 09:53:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797587598;
- bh=gWmqLMMMovG4GRtOOg32Pc6/FEjcKuEX7YgBRJdEsa4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=AGKVYV/BiEKBONNeRlAXBODQUoh+59s2hrCScw8JFPgwaxNCgS/zKGsVWQlnxxIUW
- 08SwTtZZb52PlmLU2DNgAh//2oHrJsv+OT/h6MHtnA/b6BM/LG5A+qiiEK+qYLeXet
- IWfpk8n2TEAYXCj/uRzomFebUHaXOXs/9gLhf0FBs1TVlnr7iWFjXawjVdqr/EV0Ft
- a9v8aCsMmoEJy4xEOH8boD6KUqDf/9DalSV1bnIEsbhwhIt6FU3oGMJvszyuzi6+xN
- pQH3s4jCJG2/g8zY9ySbV0jlxMlOEgX/K9Ak/oQn/NzZ0zNjCd0JEfqb5jZkQ3n9iE
- 2RnAtjB4FY0LQ==
-Message-ID: <sashiko-outbox-277240@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH DO NOT MERGE v12 29/29] drm/tidss: oldi: Implement
- hardware state readout
-To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-drm-state-readout-v12-29-fa96143f4e5b@kernel.org>
-References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
- <20261218-drm-state-readout-v12-29-fa96143f4e5b@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C0C910F0BC;
+	Fri, 18 Dec 2026 09:57:28 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011067.outbound.protection.outlook.com
+ [40.93.194.67])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BD31310F06E;
+ Fri, 18 Dec 2026 09:57:16 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xDhQRzUkovOKzR5a7PpuThLGju+/hPZCkTBSvVOlh4tz2kjt6Sdj0BZ0f2Y+MdD9/DNQ11+lzmG3VuON0W4wJfqEeV8bztM5fl+2oTaM5Wmfbgaj2J1ky1rj4oplV46rm4foRkqX8ZSIbYWY6Id9D8z4mu+eHDZRKOGwu8Cl9NCV1aUin+Bw1eRzUuY3k8T1zZGvyqLCnrZuNIMUil+Uo4/2UIjq2qA2YwBBoShWso2Re5Z0lguWI19EA9FWFevHQzvJ5C7tcZX8v++fGMgcV2ylrrWuVe2wlxB+tTbqkWAJV5aCuPe84IgJ2yCSXwi1A3Pee8B9h1CzsDAVY2j5bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TINhssjfERZSvVHLNvz5zh5GFbLMQGtw1NVpy9+i79A=;
+ b=dLqidJ8bWAtTcRr+EbmjBQLT6vq2NGWaCNkahhzb1alyll+S9pOq/I3Zl7LkpoOjdH2RBjnDIskOkexTrVIt2jU9bBMLzwnL9P6O45zscPjvJJU88wFpqMN/mCElxy1VzIBl0QK7C0tWoPATQVwxm/KTHw2eWcjDhda+RNO5aDzj/qO7YCQfOmz+8S8rwtoq6SGoZCalvjamQPaqs/YTgYBdcvHEDO0Cz8kRCd8QKiRZb/fzDiXQX7SUP0L4kTNh0WWu8no4b2+iyzTyQh+TotHWi8tyQHliQDf2mnUcLQHn5AI8bJiihWlb+96Aqt09f8rUrM+o7mW6pxm83zbuNQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TINhssjfERZSvVHLNvz5zh5GFbLMQGtw1NVpy9+i79A=;
+ b=g5tNMPF8AXLHNwTtLnHfD8+HCVWLidbIoQGDwXSF2Lzp7evdWgWD8xSH7Gj07ZvmOKkMWlKCCvMe46gEuPzeUXPfrRrtpNqTw7p2BOWTPV3TyP5Auc4/WBUriN4VIovkHKJhL6uHwK627dCg4tuo9ErUgeAOuz3r6wlHxYFPINE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SA1PR12MB7412.namprd12.prod.outlook.com (2603:10b6:806:2b2::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
+ 2026 09:57:11 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 09:57:11 +0000
+Message-ID: <7e2ee444-5450-4f31-808b-710f974e37bc@amd.com>
+Date: Fri, 18 Dec 2026 10:57:07 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdgpu: release the isolation reference taken by
+ begin_use
+To: Sasha Levin <sashal@kernel.org>, Alex Deucher <alexander.deucher@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
+References: <20261218011024.1678754-1-sashal@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261218011024.1678754-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0340.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ea::19) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:53:18 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SA1PR12MB7412:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27348622-29b1-4cd3-f77b-08df5ced491c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261009223027099003|261021121427099003|261021123027099003|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: fKdsTz0iUnFXzBxFG+rXtu6Ng6XGCJxdKaxY3yJRS13PHEnc24rSYnGj4pNj6jypT0Lq0vKjN3SPai35fqLY3T7YUzb0U7AHbPeQXRBNHu9td1Rhk4y2BhzjkxK8PY9VRzGkwEjpaN7doZFrgV8IF+Rsl8I65+tv2n1NdT8GS626kqJcNxyVmKnI/L3zsoaaCyz49A7Ve/EepCUkTRE9xvCiXJ75DCydc/PCtkwiiB40TgJzsZx0YsP8L1GHle7KjRWwjMcScC6Ou54SqEk+6HbXLBSlw3XLaiB4JqywxqD99XxnyrDcK2wJ4s/QExK6GOghaG9XK+ojDmsWKuhpzkbckoKUQH0587ImP89q8EOBrrhLUBoN2ZVE5OqvLhOBYyNfgRSInbWFL6kQZ6zk7wN42YFIVBhfXm6/x0IQkcRU3B3kqcLioDcYkDXSWSq+ZfSLLy8RQ1e5DjGxtdABUuZMFgky9RFD1ck+x2qWogS3wn3iOJESuVPxgDBHSXVT77S2iJdVLAaGn8ZnqhUG7QLFJkMZZEY8N2BPgSBlK6DFbtRF0B3T1n3nI22qxEiR65fOVN7o6Us9+gEkZp4a+WU7J3nO6g3PKRIwDlRPYmkT1D8K7PLyDojnxFzvxyOizrFi20naeMoqU0UwDvxtlH7DeUHWfHpIvWRPAiTYL0M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?amhtVGFBNGNWR1k5NWFtSGU3YmtXWWdwL2JGdkdmY3JQQ1JMUW5vSm1kS2Fh?=
+ =?utf-8?B?U2x2Tng3elFVVXI5OVFHMnNEeXNyS3ZQemFQbll3QWpOZWorYTV6M20rblZQ?=
+ =?utf-8?B?anJGVk5OeU5qNUFsZVlnaDJ2U0FSZXhIdG96TXRpc2lEQkMvaWtRUjlrYysz?=
+ =?utf-8?B?US9sQU5hdUJHYlVab3hPbkxSY3R6N2cybElGbTJHbnp0bTEvdkJzSllxaXlU?=
+ =?utf-8?B?TW1wVllycFVPMFZQTXliQ0pEVVhJbTBZL0t1SWdCZlVsM0Z1eHMvNFhtKzMv?=
+ =?utf-8?B?ZnNoTTdYVHZGdGpGTjlYdm9hVk55eGRwYlp0bGcyUHh2YkFoNk04Vy81NUNC?=
+ =?utf-8?B?MEtCVjBETk5SaU1mMVgxbjRsTGVDVVVueEJEK3ducmJOWHFLS1IwNFlMb1BO?=
+ =?utf-8?B?cE9tNmk4RERZZ0JrT0lra3RmUlBBVmZTdjhrT09xdVV0NjhyTWExVHQ3Q1lS?=
+ =?utf-8?B?N3BzdWZRT3J4SWh6ZEI2ZWpTNHhyajJ5WTdvYXpBYXpHUnQ0QlpyRnB6amhX?=
+ =?utf-8?B?KzZpZS9MMWJpWDdCN0lib2g4NHRQdjJ1NmQ3ejFQaVhGZzljUXpoQTkzMEE5?=
+ =?utf-8?B?a1dYSUhkSEZ6Wk5PazRnUGhyaHlueG9Yb282c1dvM2R2UDJ1Q0JnY0l1NTVz?=
+ =?utf-8?B?bTVXa1Q5dG5sN0VyQVlaVDZid0xZa2swZ2xYdVRKeWFkZzlONkhWTW05NnlN?=
+ =?utf-8?B?N2ExQTh0WWxvNFNaWExkZ1R5MnpxTmxIR3B0bUFFSm1BenVEdTlxY2ltOHg4?=
+ =?utf-8?B?dDNiQTUxOUpVai84L25HTHZYVUY0ekV6SmpWQ2ZmZi9HcXgrSWdkTUdqRDBO?=
+ =?utf-8?B?YmRudm5pU29tZlFHaGg2Wmt0NjdPNy9TSHhpRVVnNTNMTktZV0lvMncwNXFu?=
+ =?utf-8?B?dldzVy82Vjkydms3RFQ1L2JUU1hpTkFycG44UU9Mbm82T3p2UVlKeEhrRm5m?=
+ =?utf-8?B?ak9tb1lWbFh2KzlrenBsUGNlRFpobGJaZldIU0ZUWVdxd0hxdnUxZVRKaGkr?=
+ =?utf-8?B?SEF4K3Z0ekw5ZXBtOEVubVBJV2hZS04xaDRiK2M5dVpIRmc3UGE1cWtMeWhR?=
+ =?utf-8?B?cmFaemNPZTdSRG5Pd25Bck5Za0ZrcGR1NU9CMjhWZEtEZDN2Wk5WRzBFK01R?=
+ =?utf-8?B?R2ZTSUdEZ2Q1VzJIWVE3dDB1MFdESE15RUdDMld4SEliVTFDUmdFcExDcXFo?=
+ =?utf-8?B?VGxiWHdPdG02dUtIWTdQZ0JnTDdmakNYSWRSNUlnZjBzaGtNMmJJWFBBWS93?=
+ =?utf-8?B?QzFLbVl3M2twV1Jxdk5naUdoTWFGaEM3dStFTy9QZUFwTU5ldGVWQ3R6bkJo?=
+ =?utf-8?B?c3U0aDRnT2hINTg3MWczaVR1VWJseVh5bEFYS0hGdzZ5UXB5ZXFjZi82TXNt?=
+ =?utf-8?B?TUJjSS9jbTYxNm5RbmxMc1B4NDRVcHVtd1F0Yy9XWk02c1hocnVUQ1gySkF4?=
+ =?utf-8?B?WVM3bGdzVXFzaXU4b2ZSeG5EUUpsUXQ3VDJrekdmMXJhTjlWTlB3M1NHdWE3?=
+ =?utf-8?B?WkNaWXpPc045NzJ6NW9JQkdpSGQzNVAxUzFwVFp1QVlNQmM4QS9TTXA3Q1Fs?=
+ =?utf-8?B?MExZWHpRT1Z2c3VEMC80ejNIbVlUUUFjS2RLV0k5NDkzV01mQU00WXRoUVcv?=
+ =?utf-8?B?QTQycFJJYnJTeGlUNG5vWnk2R3NsdTRvT00wRWdUTlpiOGlobGtrb2NPZENz?=
+ =?utf-8?B?cHMrSE5HL1daV0F5V2M5QTlWWFZuejRuaHhDdkI2NVlMK1N6cHM4d1BqcVls?=
+ =?utf-8?B?R1pUUm14RFAwNnRGSUNTT2JGeEpzL1R6V1dYL09ham50UHRCTTdBd1ZEYnBz?=
+ =?utf-8?B?NlZBNVo2aXJPVW9RdTh5VHcvSDlucFRRT3RQd0Y4K3AzTVRNT0l0QW5oVThZ?=
+ =?utf-8?B?YkJTVTRrVG9KWEtGbkdNdnZmYWpHTVJHUC95aGRHa0dORll5ODkxMTFyanpy?=
+ =?utf-8?B?dVd5aDNoOVlZNy9YdXZ1c0U2R0ROQUFlVXJ2Y1RXaUlsdVEyVVVtSXZqU2s2?=
+ =?utf-8?B?OHl5STFsQUVldCt2MmZqdDh0WFZvRXZNWTd1bXlYY1RWOFdOYmhyOTYrQndU?=
+ =?utf-8?B?T0gvZ2h5UnlFMU9uTitkYkRlbEtGR0ZHZ2xYd3czNkpPOFV3ekRZcGJqTHVL?=
+ =?utf-8?B?eUNvVndjT29FNjN3RlZVbFhoVURPTmh3K1ErVnllYWowNzFKNU92L05TcHlj?=
+ =?utf-8?B?Mm50b3FWQWtYdXBBZWZJWENPc2FEUlFWTjBBRjZvV0FQWDhaOCtFbWFNb2ZM?=
+ =?utf-8?B?THlqQTFhakJ2U09pZlU5c1ZlemMvK3FHcXhKU3M2b09ZUFhBYVlxVS9GZmxG?=
+ =?utf-8?Q?m2LcG71huX/wKIhiPZ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27348622-29b1-4cd3-f77b-08df5ced491c
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:57:11.5050 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: esZgiZ6VlayMKTLRTj8IEneoT1Z7EI5zXIy65bUhM33lMrUu4jLTzVJ0jWI3SsRL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7412
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,192 +131,122 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/tidss: unchecked tidss_runtime_get() in
-  tidss_oldi_read_config()
-- [Medium] drm/tidss: OLDI readout omits link-mode validation against
-  link_type
-- [Medium] drm/tidss: OLDI readout ignores OLDI_PD_CTRL IO and bandgap
-  power state
-- [Medium] drm/tidss: tidss_oldi_atomic_check() misses mode_changed on
-  bus change
-- [Low] drm/tidss: commit message inaccurately claims AM65x uses
-  tidss_oldi bridge
-- [Low] drm/tidss: unused bitfield.h and drm_panel.h includes in
-  tidss_oldi.c
---
+On 12/18/26 02:10, Sasha Levin wrote:
+> Writing to the enforce_isolation sysfs file while a gfx or compute
+> submission is between amdgpu_ring_alloc() and amdgpu_ring_commit()
 
-commit db0fce6776bbf77b723099fdd8a92e2eb72ecb04
-Author: Maxime Ripard <mripard@kernel.org>
+At least the last time I looked the enforce_isolation sysfs file made sure that this couldn't happen by stopping the gfx and compute schedulers for changing anything.
 
-drm/tidss: oldi: Implement hardware state readout
+So all of that here shouldn't be necessary.
 
-This commit adds hardware state readout and connector readout hooks to
-the tidss OLDI bridge driver so pipelines left enabled by firmware can
-be matched against the first atomic commit.
+Regards,
+Christian.
 
-> On the AM65x and the AM625, an OLDI transmitter sits between a video
-> port and the panel or the bridge it drives. Without a readout of the
-> transmitter, the bridge chain of a pipeline the firmware left running
-> has no state for it, and the first commit can't be matched against what
-> is programmed.
-
-[Severity: Low]
-Is mentioning AM65x accurate here?
-
-On AM65x the OLDI TX is modeled as part of DSS VP0 (see
-dispc_vp_is_am65x_oldi()) with no oldi-transmitters DT node, so
-tidss_oldi_init() returns early without registering a bridge and AM65x
-OLDI readout is already handled in dispc_vp_get_bus_format().
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
-idss_oldi.c
-> index f767b0c115ac3..0ad4ef34ba640 100644
-> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
-> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-> @@ -5,6 +5,7 @@
->   * Aradhya Bhatia <a-bhatia1@ti.com>
->   */
-> =20
-> +#include <linux/bitfield.h>
->  #include <linux/clk.h>
->  #include <linux/of.h>
->  #include <linux/of_graph.h>
-> @@ -13,8 +14,12 @@
->  #include <linux/regmap.h>
-> =20
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
->  #include <drm/drm_bridge.h>
-> +#include <drm/drm_connector.h>
->  #include <drm/drm_of.h>
-> +#include <drm/drm_panel.h>
-
-[Severity: Low]
-Are linux/bitfield.h and drm/drm_panel.h used anywhere in this file?
-Neither header appears to have any symbols referenced in tidss_oldi.c.
-
-[ ... ]
-
-> @@ -350,6 +355,154 @@ tidss_oldi_mode_valid(struct drm_bridge *bridge,
->  	return MODE_OK;
+> can
+> leave the KFD and user queue schedulers of that partition halted. On a
+> GPU with the cleaner shader enabled, with the setting at 1 for the
+> partition and KFD initialised, the ring begin_use hook takes a reference
+> in userq_sch_req_count and halts the schedulers if they are running, and
+> the end_use hook drops the reference; dropping the last one queues the
+> work that restarts them. Each hook decides on its own, from the value of
+> adev->enforce_isolation[] it reads at that moment, and the sysfs store
+> can change that value in between.
+> 
+> If the setting changes from 1 (enabled) to another value during the
+> submission, end_use does not drop the reference that begin_use took.
+> userq_sch_req_count stays above zero, so the restart work is not queued
+> again and the isolation code does not restart the KFD compute queues and
+> the gfx and compute user queues of that partition. If it changes to 1
+> during the submission, end_use releases a reference that begin_use never
+> took. If no other submission holds one, the count is already zero and
+> this hits the WARN_ON_ONCE() in amdgpu_gfx_kfd_sch_ctrl(). Otherwise the
+> count reaches zero too early, the restart work can be queued while that
+> other submission still holds its reference, and a later end_use can find
+> the count at zero and hit the WARN_ON_ONCE().
+> 
+> Record in the ring which partition begin_use took a reference on, if
+> any, and have end_use release exactly that reference, whatever the
+> current setting and the current partition index of the ring are. The
+> field is written only from amdgpu_ring_alloc() and from
+> amdgpu_ring_commit() or amdgpu_ring_undo(), and relies on the same
+> serialization of the ring's writer as ring->wptr_old.
+> 
+> Found while reviewing a fix for a report from slockdep.
+> 
+> Fixes: afefd6f24502 ("drm/amdgpu: Implement Enforce Isolation Handler for KGD/KFD serialization")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c  | 26 +++++-------------------
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 ++
+>  2 files changed, 7 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+> index 0ae6e990c3102..bcf6a3262a05b 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+> @@ -2848,6 +2848,7 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
+>  	}
+>  	mutex_unlock(&adev->enforce_isolation_mutex);
+>  
+> +	ring->enforce_isolation_ref = sched_work ? idx + 1 : 0;
+>  	if (sched_work)
+>  		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
 >  }
-> =20
-> +static u32 tidss_oldi_read_config(struct tidss_oldi *oldi)
-> +{
-> +	u32 cfg;
-> +
-> +	tidss_runtime_get(oldi->tidss);
-> +	cfg =3D tidss_get_oldi_config(oldi->tidss, oldi->parent_vp);
-> +	tidss_runtime_put(oldi->tidss);
-> +
-> +	return cfg;
-> +}
+> @@ -2863,30 +2864,13 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
+>   */
+>  void amdgpu_gfx_enforce_isolation_ring_end_use(struct amdgpu_ring *ring)
+>  {
+> -	struct amdgpu_device *adev = ring->adev;
+> -	u32 idx;
+> -	bool sched_work = false;
+> -
+> -	if (!adev->gfx.enable_cleaner_shader)
+> -		return;
+> -
+> -	if (ring->xcp_id == AMDGPU_XCP_NO_PARTITION)
+> -		idx = 0;
+> -	else
+> -		idx = ring->xcp_id;
+> +	u8 ref = ring->enforce_isolation_ref;
+>  
+> -	if (idx >= MAX_XCP)
+> +	if (!ref)
+>  		return;
+>  
+> -	mutex_lock(&adev->enforce_isolation_mutex);
+> -	if (adev->enforce_isolation[idx] == AMDGPU_ENFORCE_ISOLATION_ENABLE) {
+> -		if (adev->kfd.init_complete)
+> -			sched_work = true;
+> -	}
+> -	mutex_unlock(&adev->enforce_isolation_mutex);
+> -
+> -	if (sched_work)
+> -		amdgpu_gfx_kfd_sch_ctrl(adev, idx, true);
+> +	ring->enforce_isolation_ref = 0;
+> +	amdgpu_gfx_kfd_sch_ctrl(ring->adev, ref - 1, true);
+>  }
+>  
+>  void amdgpu_gfx_profile_idle_work_handler(struct work_struct *work)
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> index 6224a9f94826a..52a4c8f85b8fa 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> @@ -417,6 +417,8 @@ struct amdgpu_ring {
+>  	bool			has_compute_vm_bug;
+>  	bool			no_scheduler;
+>  	bool			no_user_submission;
+> +	/* xcp index + 1 of the reference begin_use took, 0 for none */
+> +	u8			enforce_isolation_ref;
+>  	int			hw_prio;
+>  	unsigned 		num_hw_submission;
+>  	atomic_t		*sched_score;
 
-[Severity: Medium]
-Can this underflow dev->power.usage_count and read an unpowered register
-if tidss_runtime_get() fails?
-
-tidss_runtime_get() wraps pm_runtime_resume_and_get(), which drops its
-usage reference on error.  Ignoring a negative return here still calls
-tidss_get_oldi_config() while the DSS may be suspended and then calls
-tidss_runtime_put() without a matching get.
-
-Returning an int error code (with cfg via an out-parameter) would also
-let callers abort state readout on failure, matching
-tidss_crtc_readout_state().
-
-> +static int
-> +tidss_oldi_bridge_readout_state(struct drm_bridge *bridge,
-> +				struct drm_atomic_sro_state *state,
-> +				struct drm_bridge_state *bridge_state,
-> +				struct drm_crtc_state *crtc_state,
-> +				struct drm_connector_state *conn_state)
-> +{
-> +	struct tidss_oldi *oldi =3D drm_bridge_to_tidss_oldi(bridge);
-> +	const struct oldi_bus_format *bus_fmt =3D NULL;
-> +	unsigned int i;
-> +	u32 cfg, map, flags;
-> +
-> +	cfg =3D tidss_oldi_read_config(oldi);
-> +
-> +	/* The transmitter is off, there is nothing to read out. */
-> +	if (!(cfg & OLDI_ENABLE))
-> +		return 0;
-
-[Severity: Medium]
-Should this and tidss_oldi_bridge_connector_readout() also check
-OLDI_PD_CTRL in oldi->io_ctrl?
-
-tidss_oldi_atomic_pre_enable() clears the active-low TX lane and bandgap
-power-down bits in OLDI_PD_CTRL via tidss_oldi_tx_power().  If firmware
-set OLDI_ENABLE with those bits still asserted, a matching first commit
-skips tidss_oldi_atomic_pre_enable() and leaves the LVDS lanes off.
-
-> +	/*
-> +	 * The most significant bit of the data mapping field carries
-> +	 * the dual-link flag rather than the LVDS mapping: mask it out
-> +	 * before looking for the bus format the mapping corresponds
-> +	 * to.
-> +	 */
-> +	map =3D cfg & (OLDI_MAP & ~BIT(3));
-
-[Severity: Medium]
-Should readout validate the link-mode bits in cfg (BIT(3),
-OLDI_DUALMODESYNC, OLDI_CLONE_MODE, OLDI_MASTERSLAVE, and OLDI_SRC)
-against oldi->link_type instead of just masking out BIT(3)?
-
-If firmware left a mismatched link mode programmed (such as dual-link on
-a single-link board), accepting it here lets the first commit skip
-tidss_oldi_atomic_pre_enable() instead of returning -EINVAL to trigger a
-hardware reset.
-
-Disabling a single-link instance later would also only power down
-oldi->oldi_instance, leaving the companion TX lane powered on.
-
-[ ... ]
-
-> +	bridge_state->input_bus_cfg.format =3D bus_fmt->input_bus_fmt;
-> +	bridge_state->output_bus_cfg.format =3D bus_fmt->bus_fmt;
-
-[ ... ]
-
-> +	flags =3D conn_state->connector->display_info.bus_flags;
-> +
-> +	if (cfg & OLDI_DEPOL) {
-> +		flags &=3D ~DRM_BUS_FLAG_DE_HIGH;
-> +		flags |=3D DRM_BUS_FLAG_DE_LOW;
-> +	} else if (flags & DRM_BUS_FLAG_DE_LOW) {
-> +		flags &=3D ~DRM_BUS_FLAG_DE_LOW;
-> +		flags |=3D DRM_BUS_FLAG_DE_HIGH;
-> +	}
-> +
-> +	bridge_state->output_bus_cfg.flags =3D flags;
-
-[Severity: Medium]
-Does tidss_oldi_atomic_check() need to set crtc_state->mode_changed when
-the negotiated bus format or DE polarity differs from the readout state?
-
-If firmware left the OLDI active at the panel's native timings with a
-different LVDS mapping (such as JEIDA_24 instead of SPWG_24) or opposite
-OLDI_DEPOL, the first matching commit updates the bridge state in
-drm_atomic_bridge_chain_check() without setting mode_changed.
-
-tidss_oldi_atomic_pre_enable() is then skipped, leaving
-DISPC_VP_DSS_OLDI_CFG misprogrammed and causing post-commit readout
-comparison to report a mismatch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
-readout-v12-0-fa96143f4e5b@kernel.org?part=3D29
