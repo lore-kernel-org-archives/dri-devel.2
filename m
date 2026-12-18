@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CC9606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9365606A333
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UastfkKG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEyqjP8w
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48C3410E338;
-	Fri, 18 Dec 2026 08:43:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41B4910E338
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 584FE113393;
+	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E0F5E113393
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B93CC605D2;
- Fri, 18 Dec 2026 08:43:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80041F000D9;
- Fri, 18 Dec 2026 08:43:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C882243DC8;
+ Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287F41F000DA;
+ Fri, 18 Dec 2026 08:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583388;
- bh=qAHMP35dOR77xSGv8kC4MeRMhGjNWGL0sArnQF3OL/U=;
+ s=k20260515; t=1797583410;
+ bh=EuYGqNImxLj65w6+1sMz//l5SboYaR0ZKsE5MYeZleY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=UastfkKGikqqZqPEtXoLeXU4EInk9pMX9+JhdF/1rtxfAoB88oehXDve74BY6z7Yl
- kR1LHtdKpjGXwyeaV9YeIIE3G3IDX2krW0jt06VXTkxRE3HZiSzDu/ToUiyNMqTNP8
- H5cNR6LexvS8cam8cies8iqfQVBGnEamudhcXecELWOgyjvd1AgBn/16/yowmMWjSe
- GhDkUg+mOOc6YcNh0Cxmtkvibqpbpv/b+YpX4fQkharNSoQYG8ZDrQErYu4y675O0Y
- JBwAcC1MCXs1sFSE2gHRqjX/Lti58gq1zBYzMkgDZy7tDlLRvLqGBk7vUODn5PTSoz
- 2JQa8lV8GZHhw==
+ b=nEyqjP8wic06TjPC0Dvl5bd6G6CYJDNFVfN1Ac9feUmkcn9hbOeurui+HYtgqZGSg
+ 71L6q7HttvAl2RrTtQ65TdZaZFn0fuM00kGFBgj+fQpqyZemfzxtQ430ZahgovHoyo
+ 8JQBNhO+DxsaQzTCR07aFNChB98QpMyVhOznN7WpuqsOL8SBwJwIyew0pnf8KlMYgj
+ n5eoCTAahpWDaEEh9j7brI0kmFXxV/MdvJuBOqdEWsB74WFIf3Roskv5zNbeI+Tza8
+ 3GRiimZxG6O1AVPvGXa5gRISVTvyoMBgBzn/sV+emZISfBVU0B/ScbrifYKVCJE5x3
+ WCSq3uZIYJzfA==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:00 +0100
-Subject: [PATCH v12 17/29] drm/bridge_connector: Implement hw readout for
- connector
+Date: Fri, 18 Dec 2026 09:42:07 +0100
+Subject: [PATCH v12 24/29] drm/tidss: plane: Implement hardware state readout
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-17-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-24-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9509; i=mripard@kernel.org;
- h=from:subject:message-id; bh=y5ceElO1Z0rbXHXSk5gNvxm4dEwTTrQlNxdrm5WDQjs=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+8+7tZtjpEv7ZF/emu7j898OaZwRpELM4/eeXRv8
- 3fl6MiWjqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJpAhDFycAjCRQl7GhrX/vxr7/Tvw33bK
- xM83inkWMR7Nnlh9RKGLK+yeDEd2Z9dP1tl+f2fe/HzoWJ6heUPCbMb68ClXVd9xNkV6PDvL6yB
- 5RnnBWv7MqasWz7209WhYs8NuyzPfj8vYLsr+pn9AQLN7ZewpAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10594; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=4LdfJ2gheQPBI9vFp4it7Q6BZJ6msi7xeMQCbxwe5w8=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx+azQtW2aql6x7OuqywZuWOqTazFjZJWG/SFz1w+
+ vmKH5qVHVNZGIQ5GWTFFFmeyISdXt6+uMrBfuUPmDmsTCBDGLg4BWAiusaM9ZVf1gt9Ez4+u8Rw
+ n2wVk9CbTeIFMaKqG6Zt4Zr5ZMdU3X9SW1clyi6Tm54iGivdtsHLjLGhkVPkRNT5XF1jTaea3Pl
+ LzVNWMSZcTCnimvkwkTk38vL2lDrXlRaahx1CPs/myvllvxEA
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,257 +74,327 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_bridge_connector allows to create a generic connector from a list of
-bridges.
+When the firmware leaves a video port running, the planes feeding it
+have to be read out too, otherwise the first commit sees them as
+disabled and has to reprogram the whole pipeline.
 
-However, it's a somewhat virtual connector, and relies on the bridges to
-implement its various capabilities.
+Implement the atomic_sro_readout_state hook for the tidss planes. A
+plane is read out as disabled if its VID pipeline isn't enabled, if
+it isn't routed to an overlay layer, or if its CRTC is inactive. The
+latter two matter because tidss_crtc_atomic_disable() and a disabled
+video port leave the VID pipeline of their planes enabled.
 
-What we actually want though is for the last bridge implementing
-hardware readout to fill the connector state from its own state.
+Otherwise, the CRTC, source and destination rectangles, zpos, alpha and
+blend mode are read from the registers. The zpos is the index of the
+overlay layer the plane is routed to, which is the normalized zpos it
+was committed with. The alpha is the 8-bit global alpha replicated in
+both bytes of the 16-bit property, the only inverse that maps full
+opacity back to 0xffff.
 
-Thus, implement a new op for bridge_connector to allow just
-that.
+The framebuffer is reconstructed from the format, picture size and
+increments. It can only be rebuilt when the planes aren't YUV, aren't
+multiplanar and don't use horizontal decimation, and the readout fails
+otherwise so that the core falls back to the regular initialization.
+The offset into the buffer, and thus the source origin, isn't recovered
+yet.
 
-Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Since the firmware allocated the buffer, its GEM object is created with
+drm_atomic_helper_sro_create_gem_dma_object() from the DMA address the
+plane fetches from. The buffer is thus never accessible from the CPU,
+but the framebuffer can go through the regular framebuffer helpers, and
+dispc_plane_setup() keeps programming the address that
+drm_fb_dma_get_gem_addr() returns.
+
+Use drm_atomic_helper_plane_compare_state() to compare the readout
+state with the committed one.
+
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 65 +++++++++++++++++++++++++-
- include/drm/drm_bridge.h                       | 32 +++++++++++++
- 2 files changed, 95 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/tidss/tidss_plane.c | 245 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 245 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..c1c208abf75c 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -9,10 +9,11 @@
- #include <linux/of.h>
- #include <linux/property.h>
- #include <linux/slab.h>
+diff --git a/drivers/gpu/drm/tidss/tidss_plane.c b/drivers/gpu/drm/tidss/tidss_plane.c
+index b0d5d6959b88..a9b4005d1d60 100644
+--- a/drivers/gpu/drm/tidss/tidss_plane.c
++++ b/drivers/gpu/drm/tidss/tidss_plane.c
+@@ -4,16 +4,20 @@
+  * Author: Tomi Valkeinen <tomi.valkeinen@ti.com>
+  */
  
- #include <drm/drm_atomic_state_helper.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
++#include <drm/drm_atomic_state_readout.h>
 +#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_connector.h>
- #include <drm/drm_device.h>
- #include <drm/drm_edid.h>
-@@ -65,10 +66,18 @@ struct drm_bridge_connector {
- 	 * @encoder:
- 	 *
- 	 * The encoder at the start of the bridges chain.
- 	 */
- 	struct drm_encoder *encoder;
-+	/**
-+	 * @bridge_connector_hw_readout:
-+	 *
-+	 * The last bridge in the chain (closest to the connector) that
-+	 * provides hardware state readout support, if any (see
-+	 * &DRM_BRIDGE_OP_CONNECTOR_HW_READOUT).
-+	 */
-+	struct drm_bridge *bridge_connector_hw_readout;
- 	/**
- 	 * @bridge_edid:
- 	 *
- 	 * The last bridge in the chain (closest to the connector) that provides
- 	 * EDID read support, if any (see &DRM_BRIDGE_OP_EDID).
-@@ -242,10 +251,30 @@ drm_bridge_connector_create_state(struct drm_connector *connector)
- 							      connector);
+ #include <drm/drm_blend.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_fb_dma_helper.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_gem_atomic_helper.h>
++#include <drm/drm_gem_dma_helper.h>
++#include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_panic_helper.h>
  
- 	return conn_state;
- }
- 
-+static int
-+drm_bridge_connector_readout_state(struct drm_connector *connector,
-+				   struct drm_atomic_sro_state *state,
-+				   struct drm_connector_state *conn_state)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *readout =
-+		bridge_connector->bridge_connector_hw_readout;
-+	int ret;
-+
-+	if (readout) {
-+		ret = readout->funcs->atomic_sro_connector_readout(readout, state, conn_state);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static enum drm_connector_color_format
- drm_bridge_connector_color_format(const struct drm_connector_state *conn_state)
- {
- 	struct drm_bridge_connector *bridge_connector =
- 		to_drm_bridge_connector(conn_state->connector);
-@@ -275,10 +304,22 @@ static const struct drm_connector_funcs drm_bridge_connector_funcs = {
- 	.debugfs_init = drm_bridge_connector_debugfs_init,
- 	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
- 	.color_format = drm_bridge_connector_color_format,
+ #include "tidss_crtc.h"
+ #include "tidss_dispc.h"
+ #include "tidss_drv.h"
+@@ -174,15 +178,256 @@ static const struct drm_plane_helper_funcs tidss_primary_plane_helper_funcs = {
+ 	.atomic_enable = tidss_plane_atomic_enable,
+ 	.atomic_disable = tidss_plane_atomic_disable,
+ 	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
  };
  
-+static const struct drm_connector_funcs drm_bridge_connector_sro_funcs = {
-+	.fill_modes = drm_helper_probe_single_connector_modes,
-+	.atomic_create_state = drm_bridge_connector_create_state,
-+	.atomic_sro_readout_state = drm_bridge_connector_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_connector_compare_state,
-+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-+	.debugfs_init = drm_bridge_connector_debugfs_init,
-+	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
-+	.color_format = drm_bridge_connector_color_format,
++static const struct drm_framebuffer_funcs tidss_plane_readout_fb_funcs = {
++	.destroy	= drm_gem_fb_destroy,
 +};
 +
- /* -----------------------------------------------------------------------------
-  * Bridge Connector Helper Functions
-  */
- 
- static int drm_bridge_connector_detect_ctx(struct drm_connector *connector,
-@@ -825,10 +866,11 @@ static const struct drm_connector_hdmi_cec_funcs drm_bridge_connector_hdmi_cec_f
- 
- static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
- {
- 	struct drm_bridge_connector *bridge_connector = (struct drm_bridge_connector *)data;
- 
-+	drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
- 	drm_bridge_put(bridge_connector->bridge_edid);
- 	drm_bridge_put(bridge_connector->bridge_hpd);
- 	drm_bridge_put(bridge_connector->bridge_detect);
- 	drm_bridge_put(bridge_connector->bridge_modes);
- 	drm_bridge_put(bridge_connector->bridge_hdmi);
-@@ -855,10 +897,11 @@ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
-  * pointer otherwise.
-  */
- struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 						struct drm_encoder *encoder)
- {
-+	const struct drm_connector_funcs *connector_funcs;
- 	struct drm_bridge_connector *bridge_connector;
- 	struct drm_connector *connector;
- 	struct i2c_adapter *ddc = NULL;
- 	struct drm_bridge *panel_bridge __free(drm_bridge_put) = NULL;
- 	bool support_hdcp = false;
-@@ -894,10 +937,17 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 		if (!bridge->interlace_allowed)
- 			connector->interlace_allowed = false;
- 		if (!bridge->ycbcr_420_allowed)
- 			connector->ycbcr_420_allowed = false;
- 
-+		if (bridge->ops & DRM_BRIDGE_OP_CONNECTOR_HW_READOUT) {
-+			if (!bridge->funcs->atomic_sro_connector_readout)
-+				return ERR_PTR(-EINVAL);
++static struct drm_framebuffer *tidss_plane_readout_fb(struct drm_plane *plane)
++{
++	struct drm_device *ddev = plane->dev;
++	struct tidss_device *tidss = to_tidss(ddev);
++	struct dispc_device *dispc = tidss->dispc;
++	struct tidss_plane *tplane = to_tidss_plane(plane);
++	const struct drm_format_info *info;
++	struct drm_gem_dma_object *dma_obj;
++	struct drm_framebuffer *fb;
++	dma_addr_t dma_addr;
++	size_t size;
++	int ret;
 +
-+			drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
-+			bridge_connector->bridge_connector_hw_readout = drm_bridge_get(bridge);
-+		}
- 		/*
- 		 * Ensure the last bridge declares OP_EDID or OP_MODES or both.
- 		 */
- 		if (bridge->ops & DRM_BRIDGE_OP_EDID || bridge->ops & DRM_BRIDGE_OP_MODES) {
- 			drm_bridge_put(bridge_connector->bridge_edid);
-@@ -1026,10 +1076,21 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 	}
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_Unknown)
- 		return ERR_PTR(-EINVAL);
- 
++	fb = kzalloc_obj(*fb);
++	if (!fb)
++		return ERR_PTR(-ENOMEM);
++
++	fb->dev = plane->dev;
++
++	info = dispc_plane_get_current_format(dispc, tplane->hw_plane_id);
++	if (IS_ERR(info)) {
++		ret = PTR_ERR(info);
++		goto err_free_fb;
++	}
++
++	// TODO: Figure out YUV and multiplanar formats, along with
++	// the color encoding and range
++	if (info->is_yuv) {
++		ret = -EINVAL;
++		goto err_free_fb;
++	}
++
++	fb->format = info;
++
++	dispc_plane_get_picture_size(dispc, tplane->hw_plane_id, &fb->width,
++				     &fb->height);
++
 +	/*
-+	 * Only expose the hardware state readout hooks when a bridge in
-+	 * the chain provides a connector readout implementation.
-+	 * Otherwise, the readout would silently succeed with a
-+	 * pristine, disconnected connector state.
++	 * A pixel increment of 1 means that the DMA engine fetches every
++	 * pixel of the source buffer. Any other value means that
++	 * horizontal decimation is enabled, and the buffer geometry
++	 * cannot be reconstructed from the registers.
 +	 */
-+	if (bridge_connector->bridge_connector_hw_readout)
-+		connector_funcs = &drm_bridge_connector_sro_funcs;
-+	else
-+		connector_funcs = &drm_bridge_connector_funcs;
++	if (dispc_plane_get_pixel_inc(dispc, tplane->hw_plane_id) != 1) {
++		ret = -EINVAL;
++		goto err_free_fb;
++	}
 +
- 	if (bridge_connector->bridge_hdmi) {
- 		bridge_connector->hdmi_funcs = drm_bridge_connector_hdmi_funcs;
- 
- 		bridge_connector->hdmi_funcs.vendor = bridge_connector->bridge_hdmi->vendor;
- 		bridge_connector->hdmi_funcs.product = bridge_connector->bridge_hdmi->product;
-@@ -1072,18 +1133,18 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 			bridge_connector->hdmi_funcs.scrambler_disable =
- 				drm_bridge_connector_scrambler_disable;
- 		}
- 
- 		ret = drmm_connector_hdmi_init(drm, connector,
--					       &drm_bridge_connector_funcs,
-+					       connector_funcs,
- 					       &bridge_connector->hdmi_funcs,
- 					       connector_type, ddc);
- 		if (ret)
- 			return ERR_PTR(ret);
- 	} else {
- 		ret = drmm_connector_init(drm, connector,
--					  &drm_bridge_connector_funcs,
-+					  connector_funcs,
- 					  connector_type, ddc);
- 		if (ret)
- 			return ERR_PTR(ret);
- 	}
- 
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index c021c649ce2b..ba59318d9d63 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -979,10 +979,35 @@ struct drm_bridge_funcs {
- 	 */
- 	int (*dp_audio_mute_stream)(struct drm_bridge *bridge,
- 				    struct drm_connector *connector,
- 				    bool enable, int direction);
- 
-+	/**
-+	 * @atomic_sro_connector_readout:
-+	 *
-+	 * This optional hook initializes the &struct drm_connector_state
-+	 * based on hardware state.
-+	 *
-+	 * It is implemented by bridges that set the
-+	 * %DRM_BRIDGE_OP_CONNECTOR_HW_READOUT flag in their
-+	 * &drm_bridge.ops. When using drm_bridge_connector, the last
-+	 * bridge in the chain with this flag set will have its hook
-+	 * called to fill the connector state.
-+	 *
-+	 * Drivers are expected to return a negative error code if the
-+	 * hardware was programmed with a configuration they don't
-+	 * support. The framework will then abort the readout and fall
-+	 * back to the regular initialization path.
-+	 *
-+	 * RETURNS:
-+	 *
-+	 * 0 on success, a negative error code otherwise.
++	/*
++	 * The row increment register holds the extra bytes between the
++	 * end of a row of the picture and the beginning of the next one,
++	 * which includes any padding the firmware might have programmed.
 +	 */
-+	int (*atomic_sro_connector_readout)(struct drm_bridge *bridge,
++	fb->pitches[0] = fb->width * (drm_format_info_bpp(info, 0) / 8) +
++			 dispc_plane_get_row_inc(dispc, tplane->hw_plane_id) - 1;
++
++	/*
++	 * TODO: The DMA base address has the offsets baked in, and there
++	 * is no backing buffer to recover them from.
++	 */
++	fb->offsets[0] = 0;
++
++	/*
++	 * The firmware allocated the buffer, so the best we can do is
++	 * to wrap the region the DMA engine fetches from, starting at
++	 * its base address.
++	 */
++	dma_addr = dispc_plane_get_dma_addr(dispc, tplane->hw_plane_id);
++	size = (size_t)fb->pitches[0] * (fb->height - 1) +
++	       drm_format_info_min_pitch(info, 0, fb->width);
++	dma_obj = drm_atomic_helper_sro_create_gem_dma_object(ddev, dma_addr,
++							      size);
++	if (IS_ERR(dma_obj)) {
++		ret = PTR_ERR(dma_obj);
++		goto err_free_fb;
++	}
++
++	fb->obj[0] = &dma_obj->base;
++
++	ret = drm_framebuffer_init(plane->dev, fb, &tidss_plane_readout_fb_funcs);
++	if (ret)
++		goto err_put_obj;
++
++	return fb;
++
++err_put_obj:
++	drm_gem_object_put(fb->obj[0]);
++err_free_fb:
++	kfree(fb);
++	return ERR_PTR(ret);
++}
++
++static struct drm_crtc *tidss_plane_readout_crtc(struct drm_plane *plane,
++						 int *crtc_x, int *crtc_y,
++						 u32 *normalized_zpos)
++{
++	struct drm_device *dev = plane->dev;
++	struct tidss_device *tidss = to_tidss(dev);
++	struct tidss_plane *tplane = to_tidss_plane(plane);
++	struct drm_crtc *crtc;
++	u32 hw_videoport, layer;
++	int ret;
++
++	ret = dispc_ovr_get_plane(tidss->dispc, tplane->hw_plane_id,
++				  &hw_videoport, crtc_x, crtc_y, &layer);
++	if (ret)
++		return ERR_PTR(ret);
++
++	*normalized_zpos = layer;
++
++	drm_for_each_crtc(crtc, dev) {
++		if (to_tidss_crtc(crtc)->hw_videoport == hw_videoport)
++			return crtc;
++	}
++
++	return ERR_PTR(-ENODEV);
++}
++
++static int tidss_plane_atomic_readout_state(struct drm_plane *plane,
 +					    struct drm_atomic_sro_state *state,
-+					    struct drm_connector_state *conn_state);
++					    struct drm_plane_state *plane_state)
++{
++	struct drm_device *ddev = plane->dev;
++	struct tidss_device *tidss = to_tidss(ddev);
++	struct dispc_device *dispc = tidss->dispc;
++	struct tidss_plane *tplane = to_tidss_plane(plane);
++	struct drm_crtc_state *crtc_state;
++	struct drm_framebuffer *fb;
++	struct drm_crtc *crtc;
++	unsigned int in_w, in_h;
++	int crtc_x, crtc_y;
++	u32 normalized_zpos;
++	int ret;
 +
- 	/**
- 	 * @debugfs_init:
- 	 *
- 	 * Allows bridges to create bridge-specific debugfs files.
- 	 */
-@@ -1119,10 +1144,17 @@ enum drm_bridge_ops {
- 	 * @DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME: The bridge supports
- 	 * &drm_bridge_funcs->hdmi_write_spd_infoframe and
- 	 * &drm_bridge_funcs->hdmi_clear_spd_infoframe callbacks.
- 	 */
- 	DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME = BIT(10),
-+	/**
-+	 * @DRM_BRIDGE_OP_CONNECTOR_HW_READOUT: The bridge supports the
-+	 * &drm_bridge_funcs.atomic_sro_connector_readout callback to
-+	 * fill the connector state from the bridge's own hardware state
-+	 * during state readout.
++	ret = tidss_runtime_get(tidss);
++	if (ret < 0)
++		return ret;
++
++	if (!dispc_plane_is_enabled(dispc, tplane->hw_plane_id))
++		goto out;
++
++	crtc = tidss_plane_readout_crtc(plane, &crtc_x, &crtc_y,
++					&normalized_zpos);
++	if (IS_ERR(crtc)) {
++		ret = PTR_ERR(crtc);
++
++		/*
++		 * tidss_crtc_atomic_disable() disables the overlay layers of
++		 * the video port, but the planes on a CRTC being disabled
++		 * aren't disabled in the VID pipeline. A plane that isn't
++		 * routed to any layer is thus disabled.
++		 */
++		if (ret == -ENODEV)
++			goto out;
++
++		goto err_runtime_pm;
++	}
++
++	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
++	if (!crtc_state) {
++		ret = -ENODEV;
++		goto err_runtime_pm;
++	}
++
++	/*
++	 * K2G has no overlay manager to tell us whether the plane is
++	 * routed, and the planes of a disabled video port are left
++	 * enabled: a plane on an inactive CRTC isn't scanned out.
 +	 */
-+	DRM_BRIDGE_OP_CONNECTOR_HW_READOUT = BIT(11),
++	if (!crtc_state->active)
++		goto out;
++
++	fb = tidss_plane_readout_fb(plane);
++	if (IS_ERR(fb)) {
++		ret = PTR_ERR(fb);
++		goto err_runtime_pm;
++	}
++
++	plane_state->fb = fb;
++	plane_state->crtc = crtc;
++	plane_state->visible = true;
++
++	dispc_plane_get_picture_size(dispc, tplane->hw_plane_id, &in_w, &in_h);
++	plane_state->src_w = in_w << 16;
++	plane_state->src_h = in_h << 16;
++
++	dispc_plane_get_size(dispc, tplane->hw_plane_id, &plane_state->crtc_w,
++			     &plane_state->crtc_h);
++
++	plane_state->crtc_x = crtc_x;
++	plane_state->crtc_y = crtc_y;
++
++	/*
++	 * The overlay layer index a plane is routed to is its
++	 * normalized zpos, as that is what the atomic update uses as
++	 * the layer index. The raw zpos property userspace set
++	 * cannot be recovered from the hardware.
++	 */
++	plane_state->normalized_zpos = normalized_zpos;
++	plane_state->zpos = normalized_zpos;
++
++	// TODO: Handle src_x/src_y, see DISPC_VID_BA_0
++
++	plane_state->src.x1 = 0;
++	plane_state->src.x2 = plane_state->src_w;
++	plane_state->src.y1 = 0;
++	plane_state->src.y2 = plane_state->src_h;
++	plane_state->dst.x1 = crtc_x;
++	plane_state->dst.x2 = crtc_x + plane_state->crtc_w;
++	plane_state->dst.y1 = crtc_y;
++	plane_state->dst.y2 = crtc_y + plane_state->crtc_h;
++
++	/*
++	 * The global alpha register is 8 bits wide and is programmed
++	 * from the high byte of the 16 bits alpha property.
++	 * Replicating the byte is the only inverse that preserves the
++	 * fraction of full opacity (0x00 -> 0x0000, 0xff -> 0xffff)
++	 * and round-trips through a program-then-readout cycle.
++	 */
++	plane_state->alpha =
++		dispc_plane_get_global_alpha(dispc, tplane->hw_plane_id) * 0x0101;
++	plane_state->pixel_blend_mode =
++		dispc_plane_get_blend_mode(dispc, tplane->hw_plane_id);
++
++	crtc_state->plane_mask |= drm_plane_mask(plane);
++
++out:
++	tidss_runtime_put(tidss);
++	return 0;
++
++err_runtime_pm:
++	tidss_runtime_put(tidss);
++	return ret;
++}
++
+ static const struct drm_plane_funcs tidss_plane_funcs = {
+ 	.update_plane = drm_atomic_helper_update_plane,
+ 	.disable_plane = drm_atomic_helper_disable_plane,
+ 	.destroy = drm_plane_destroy,
+ 	.atomic_create_state = drm_atomic_helper_plane_create_state,
++	.atomic_sro_readout_state = tidss_plane_atomic_readout_state,
++	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
+ 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
+ 	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
+ 	DRM_PANIC_PLANE_FUNCS,
  };
  
- /**
-  * struct drm_bridge - central DRM bridge control structure
-  */
 
 -- 
 2.56.1
