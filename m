@@ -2,65 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0181B606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0482606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqx61Kqn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fygKeIaV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E5F6112967;
-	Fri, 18 Dec 2026 09:02:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2BD8D10F125;
+	Fri, 18 Dec 2026 09:05:23 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29039112F47
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:02:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D057110F125
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:05:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A028261367;
- Fri, 18 Dec 2026 09:02:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21B71F008B4;
- Fri, 18 Dec 2026 09:02:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B099662333
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:05:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C2B1F008B0;
+ Fri, 18 Dec 2026 09:05:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797584528;
- bh=6gVoXYkca4lTnRqhgNMN2XR6JBEGnqklfLrUTk1kWsk=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=kqx61KqniNUisoQ7/T7tR+BVtXC9mOmRvVdKS+RJZBgE8WrIq9Na856gG6XXvg164
- ZiClDnLvOsVSZ6iHXz9wdaQxBfoZYfoIwiKm9k3uUgEufhi7jk+SQ5TX1yJWk4HraR
- 5yQ3AmX6qNAumti3uxSu3FURBjqeKuJIJrBXf4u91pafPaWqjtAZ90EaEGxi7PrZGx
- 2jfJsL1A4LA+1p4UzEaBZvZNQl1+kbY5Vy2qmSiilW9pmLYqkrjS+3wjNtgVZrgCuB
- SikWdQkQlbNWGWfwq5rOUoGLvQUWIxta9/yg2KGc0ZOGOuILxfG+CJT6RUoFeV9j7H
- zanz3Yv1uZb9w==
-From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:40 +0100
-Subject: [PATCH v15 8/9] drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
+ s=k20260515; t=1797584715;
+ bh=cCKzhBsCYopOwdo2sWGFCSDL68IB+55Ifem8/+yl/g0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fygKeIaVF8abJ6u8i4sI+FmJKgd9BAHsTGrctJXgABiIc5f/NeS9JR/NeZTBnexg6
+ /HWBigCywHMjHeZqhz47/WdBxsCiaM/vX/CZqkLAGvb6ylhopCMwDYTvyReYyq87EW
+ H27CXgE5Vi+fUaapOefS2h1A8GPFilwPLk20Im3auOHw54/Nv3ygUYBCKv0P2Hzwgf
+ 9mpl+JJztra3eyIuBpVRUqHXRbFNB78iJEhXHi2Y5kdTrVMS98mUtLo+b5Xr34RRTi
+ W+VDzVUC16WX0o9otrDB6M4v/ZPe5l3yuGmT2XreIgJmZ59ZhSDFrTFVLtQW8xXz6r
+ 2hACRKyvGPLoQ==
+Message-ID: <sashiko-outbox-277089@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 09/29] drm/modeset-helper: Add
+ drm_mode_config_helper_hw_reset()
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-drm-state-readout-v12-9-fa96143f4e5b@kernel.org>
+References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
+ <20261218-drm-state-readout-v12-9-fa96143f4e5b@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-reset-state-flag-v15-8-3e176d137240@kernel.org>
-References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
-In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Jocelyn Falempe <jfalempe@redhat.com>, 
- =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
- =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
- Victoria Brekenfeld <victoria@system76.com>, 
- Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9390; i=mripard@kernel.org;
- h=from:subject:message-id; bh=JxLWmA7Q6zcKOg+z9VmpGdZ6sLhed9f4Dzz7lSGP4h4=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34rd7xyb96k9cXXjvWdVMT0mWTmf5O/F6R4JnNAW2
- m3H/ORax1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZhItBpjw6WbK1xn3JlR/vjy
- FJn7V/LXd3J/D5Y4zbX872SlkufTzIxtzoUvuzm7KNFfyvbIpks/RRlr5Y782cjJkJy9Y+fsulP
- Z7TpzjctsD4dOdPHMvhEQXsq3ezP7trUSWp+1mv7Zqj2b+zgFAA==
-X-Developer-Key: i=mripard@kernel.org; a=openpgp;
- fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
+Date: Fri, 18 Dec 2026 09:05:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,278 +51,119 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sebastian Wick <sebastian.wick@redhat.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/modeset-helper: hw_reset docs omit that encoders are skipped
+- [Low] drm/modeset-helper: missing locking docs for
+  drm_mode_config_helper_hw_reset()
+--
 
-Userspace currently has no atomic way to reset all KMS object states
-to their defaults. To bring a display pipeline to a known state, a
-compositor must explicitly set every property on every object, which
-requires tracking which properties exist and what their defaults are.
+commit f717cb5a5467b1c2e447992d0a1f59d502d7f8bb
+Author: Maxime Ripard <mripard@kernel.org>
 
-Introduce DRM_MODE_ATOMIC_RESET (0x0800) which, when passed to the
-atomic ioctl, fills the commit with default states for all KMS
-objects before applying the properties supplied in the request.
-Properties not explicitly included in the commit remain at their
-defaults (CRTCs inactive, planes disabled, connectors unbound, and
-so on).
+drm/modeset-helper: Add drm_mode_config_helper_hw_reset()
 
-The flag cannot be combined with DRM_MODE_PAGE_FLIP_ASYNC, since a
-full state reset is incompatible with an async flip.
+This commit adds drm_mode_config_helper_hw_reset() as a default
+implementation of drm_mode_config_funcs.hw_reset and documents it in
+drm_mode_config.h.
 
-Since the commit contains every CRTC of the device or lease, including
-the ones that are disabled before and after it, no page flip event is
-attached to those: they can't report a flip, and drm_atomic_crtc_check()
-would reject the whole commit. Such a CRTC doesn't count towards the
-CRTCs that can signal either, so a commit that leaves them all disabled
-while asking for an event is still rejected instead of waiting for an
-event that would never come.
+> diff --git a/drivers/gpu/drm/drm_modeset_helper.c b/drivers/gpu/drm/drm_m=
+odeset_helper.c
+> index cca623eb23e53..1a49ab8a0e415 100644
+> --- a/drivers/gpu/drm/drm_modeset_helper.c
+> +++ b/drivers/gpu/drm/drm_modeset_helper.c
+> @@ -262,3 +262,34 @@ int drm_mode_config_helper_resume(struct drm_device =
+*dev)
+>  	return ret;
+>  }
+>  EXPORT_SYMBOL(drm_mode_config_helper_resume);
+> +
+> +/**
+> + * drm_mode_config_helper_hw_reset - default &drm_mode_config_funcs.hw_r=
+eset implementation
+> + * @dev: DRM device
+> + *
+> + * Resets all KMS objects that provide a hardware reset hook to a
+> + * known-good state, without touching the software state.
+> + *
+> + * Drivers can assign this function as their
+> + * &drm_mode_config_funcs.hw_reset implementation.
+> + */
+> +void drm_mode_config_helper_hw_reset(struct drm_device *dev)
+> +{
+> +	struct drm_crtc *crtc;
+> +
+> +	drm_for_each_crtc(crtc, dev) {
+> +		const struct drm_crtc_helper_funcs *helper_funcs =3D
+> +			crtc->helper_private;
+> +
+> +		if (helper_funcs && helper_funcs->hw_reset)
+> +			helper_funcs->hw_reset(crtc);
+> +	}
+> +
+> +	/*
+> +	 * TODO: Reset encoders once the semantics of
+> +	 * encoder->funcs->reset have been clarified. Some drivers
+> +	 * (e.g. i915) reset both hardware and software state, while
+> +	 * others (e.g. loongson) only reset hardware registers.
+> +	 */
+> +}
+> +EXPORT_SYMBOL(drm_mode_config_helper_hw_reset);
 
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Signed-off-by: Sebastian Wick <sebastian.wick@redhat.com>
-Co-developed-by: Maxime Ripard <mripard@kernel.org>
-Signed-off-by: Maxime Ripard <mripard@kernel.org>
----
- drivers/gpu/drm/drm_atomic.c      |  3 +++
- drivers/gpu/drm/drm_atomic_uapi.c | 44 ++++++++++++++++++++++++++++++++++++---
- drivers/gpu/drm/drm_ioctl.c       |  5 +++++
- include/uapi/drm/drm.h            | 10 +++++++++
- include/uapi/drm/drm_mode.h       | 22 +++++++++++++++++++-
- 5 files changed, 80 insertions(+), 4 deletions(-)
+[Severity: Low]
+Should drm_mode_config_helper_hw_reset() document its locking
+requirements and assert them with drm_modeset_lock_assert_held()?
 
-diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-index d2a3c4104960..7f6905787e06 100644
---- a/drivers/gpu/drm/drm_atomic.c
-+++ b/drivers/gpu/drm/drm_atomic.c
-@@ -1683,10 +1683,13 @@ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
-  * the current state.
-  *
-  * Color operations are not checked because they always use
-  * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
-  *
-+ * This is used to report the %DRM_CAP_ATOMIC_RESET capability to userspace,
-+ * and as a precondition in drm_atomic_commit_fill_with_defaults().
-+ *
-  * Returns:
-  * True if all objects implement atomic_create_state, false otherwise.
-  */
- bool drm_atomic_implements_create_state(struct drm_device *dev)
- {
-diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
-index 139210b093e8..cdfcc551cb5c 100644
---- a/drivers/gpu/drm/drm_atomic_uapi.c
-+++ b/drivers/gpu/drm/drm_atomic_uapi.c
-@@ -1438,24 +1438,43 @@ static int prepare_signaling(struct drm_device *dev,
- 	if (arg->flags & DRM_MODE_ATOMIC_TEST_ONLY)
- 		return 0;
- 
- 	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
- 		s32 __user *fence_ptr;
-+		bool page_flip_event;
- 
- 		fence_ptr = get_out_fence_for_crtc(crtc_state->state, crtc);
- 
--		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT || fence_ptr) {
-+		page_flip_event = arg->flags & DRM_MODE_PAGE_FLIP_EVENT;
-+
-+		/*
-+		 * A commit with the DRM_MODE_ATOMIC_RESET flag contains
-+		 * every CRTC of the device or lease, even the ones that are
-+		 * disabled before and after the commit. Those can't report
-+		 * a page flip, and drm_atomic_crtc_check() would reject the
-+		 * whole commit, so don't attach any event to them.
-+		 */
-+		if (page_flip_event && !fence_ptr &&
-+		    (arg->flags & DRM_MODE_ATOMIC_RESET) &&
-+		    !crtc_state->active) {
-+			struct drm_crtc_state *old_crtc_state;
-+
-+			old_crtc_state = drm_atomic_get_old_crtc_state(state, crtc);
-+			page_flip_event = old_crtc_state->active;
-+		}
-+
-+		if (page_flip_event || fence_ptr) {
- 			struct drm_pending_vblank_event *e;
- 
- 			e = create_vblank_event(crtc, arg->user_data);
- 			if (!e)
- 				return -ENOMEM;
- 
- 			crtc_state->event = e;
- 		}
- 
--		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT) {
-+		if (page_flip_event) {
- 			struct drm_pending_vblank_event *e = crtc_state->event;
- 
- 			ret = drm_event_reserve_init(dev, file_priv, &e->base,
- 						     &e->event.base);
- 			if (ret) {
-@@ -1492,11 +1511,12 @@ static int prepare_signaling(struct drm_device *dev,
- 			}
- 
- 			crtc_state->event->base.fence = fence;
- 		}
- 
--		c++;
-+		if (page_flip_event)
-+			c++;
- 	}
- 
- 	for_each_new_connector_in_state(state, conn, conn_state, i) {
- 		struct drm_out_fence_state *f;
- 		struct dma_fence *fence;
-@@ -1669,10 +1689,17 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
- 		drm_dbg_atomic(dev,
- 			       "commit failed: page-flip event requested with test-only commit\n");
- 		return -EINVAL;
- 	}
- 
-+	if ((arg->flags & DRM_MODE_ATOMIC_RESET) &&
-+	    (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC)) {
-+		drm_dbg_atomic(dev,
-+			       "commit failed: reset cannot be combined with async flip\n");
-+		return -EINVAL;
-+	}
-+
- 	state = drm_atomic_commit_alloc(dev);
- 	if (!state)
- 		return -ENOMEM;
- 
- 	drm_modeset_acquire_init(&ctx, DRM_MODESET_ACQUIRE_INTERRUPTIBLE);
-@@ -1684,10 +1711,21 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
- 	copied_objs = 0;
- 	copied_props = 0;
- 	fence_state = NULL;
- 	num_fences = 0;
- 
-+	if (arg->flags & DRM_MODE_ATOMIC_RESET) {
-+		if (!drm_atomic_implements_create_state(dev)) {
-+			ret = -EOPNOTSUPP;
-+			goto out;
-+		}
-+
-+		ret = drm_atomic_commit_fill_with_defaults(file_priv, state);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	for (i = 0; i < arg->count_objs; i++) {
- 		uint32_t obj_id, count_props;
- 		struct drm_mode_object *obj;
- 
- 		if (get_user(obj_id, objs_ptr + copied_objs)) {
-diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.c
-index 9039a39c4324..f666a13da6bf 100644
---- a/drivers/gpu/drm/drm_ioctl.c
-+++ b/drivers/gpu/drm/drm_ioctl.c
-@@ -31,10 +31,11 @@
- #include <linux/export.h>
- #include <linux/nospec.h>
- #include <linux/pci.h>
- #include <linux/uaccess.h>
- 
-+#include <drm/drm_atomic.h>
- #include <drm/drm_auth.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_drv.h>
- #include <drm/drm_file.h>
- #include <drm/drm_ioctl.h>
-@@ -302,10 +303,14 @@ static int drm_getcap(struct drm_device *dev, void *data, struct drm_file *file_
- 		break;
- 	case DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP:
- 		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
- 			     dev->mode_config.async_page_flip;
- 		break;
-+	case DRM_CAP_ATOMIC_RESET:
-+		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
-+			     drm_atomic_implements_create_state(dev);
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
- 	return 0;
- }
-diff --git a/include/uapi/drm/drm.h b/include/uapi/drm/drm.h
-index bc7ef7684099..b6e2f2edd122 100644
---- a/include/uapi/drm/drm.h
-+++ b/include/uapi/drm/drm.h
-@@ -793,10 +793,20 @@ struct drm_gem_change_handle {
-  * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for atomic
-  * commits.
-  */
- #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP	0x15
- 
-+/**
-+ * DRM_CAP_ATOMIC_RESET
-+ *
-+ * If set to 1, the driver supports the &DRM_MODE_ATOMIC_RESET flag in
-+ * &DRM_IOCTL_MODE_ATOMIC commits. When supported, userspace can pass that
-+ * flag to reset all KMS object states to their defaults before applying
-+ * property changes.
-+ */
-+#define DRM_CAP_ATOMIC_RESET	0x16
-+
- /* DRM_IOCTL_GET_CAP ioctl argument type */
- struct drm_get_cap {
- 	__u64 capability;
- 	__u64 value;
- };
-diff --git a/include/uapi/drm/drm_mode.h b/include/uapi/drm/drm_mode.h
-index ed1a660a3dfd..ef55f75d7bd4 100644
---- a/include/uapi/drm/drm_mode.h
-+++ b/include/uapi/drm/drm_mode.h
-@@ -1326,10 +1326,29 @@ struct drm_mode_destroy_dumb {
-  * To the best of the driver's knowledge, visual artifacts are guaranteed to
-  * not appear when this flag is not set. Some sinks might display visual
-  * artifacts outside of the driver's control.
-  */
- #define DRM_MODE_ATOMIC_ALLOW_MODESET 0x0400
-+/**
-+ * DRM_MODE_ATOMIC_RESET
-+ *
-+ * Reset all KMS object states (CRTCs, planes, connectors, color operations)
-+ * to their default values before applying the properties in this commit.
-+ * Properties not explicitly included in the commit will remain at their
-+ * defaults (CRTCs inactive, planes disabled, connectors unbound, etc.).
-+ *
-+ * CRTCs that are disabled before and after the commit won't send any
-+ * &DRM_MODE_PAGE_FLIP_EVENT.
-+ *
-+ * On a lease, only the objects part of that lease are reset. Partial
-+ * pipelines aren't supported: if one of the leased planes or connectors
-+ * is bound to a CRTC that isn't leased, or if a leased CRTC drives a
-+ * plane or a connector that isn't, the commit fails with -EACCES.
-+ *
-+ * This flag cannot be combined with &DRM_MODE_PAGE_FLIP_ASYNC.
-+ */
-+#define DRM_MODE_ATOMIC_RESET 0x0800
- 
- /**
-  * DRM_MODE_ATOMIC_FLAGS
-  *
-  * Bitfield of flags accepted by the &DRM_IOCTL_MODE_ATOMIC IOCTL in
-@@ -1338,11 +1357,12 @@ struct drm_mode_destroy_dumb {
- #define DRM_MODE_ATOMIC_FLAGS (\
- 		DRM_MODE_PAGE_FLIP_EVENT |\
- 		DRM_MODE_PAGE_FLIP_ASYNC |\
- 		DRM_MODE_ATOMIC_TEST_ONLY |\
- 		DRM_MODE_ATOMIC_NONBLOCK |\
--		DRM_MODE_ATOMIC_ALLOW_MODESET)
-+		DRM_MODE_ATOMIC_ALLOW_MODESET |\
-+		DRM_MODE_ATOMIC_RESET)
- 
- struct drm_mode_atomic {
- 	__u32 flags;
- 	__u32 count_objs;
- 	__u64 objs_ptr;
+Unlike drm_atomic_helper_sro_readout_state(), this exported helper does
+not document that callers must hold all modeset locks, and does not check
+drm_modeset_lock_assert_held(&crtc->mutex) before calling
+helper_funcs->hw_reset(crtc).
 
--- 
-2.56.1
+drm_crtc_helper_funcs.hw_reset in include/drm/drm_modeset_helper_vtables.h
+also still states only that drm_mode_config_reset() calls it, without
+noting that drm_mode_config_helper_hw_reset() invokes it with all modeset
+locks held and before software state is created.
 
+> diff --git a/include/drm/drm_mode_config.h b/include/drm/drm_mode_config.h
+> index 9bf38632cff97..0ae8598631989 100644
+> --- a/include/drm/drm_mode_config.h
+> +++ b/include/drm/drm_mode_config.h
+> @@ -136,6 +136,11 @@ struct drm_mode_config_funcs {
+>  	 * state is created should implement this hook, whether they
+>  	 * implement state readout or not.
+>  	 *
+> +	 * drm_mode_config_helper_hw_reset() resets all the objects
+> +	 * that require it, and can be used as the implementation of
+> +	 * this hook, or called from it once the device specific reset
+> +	 * is done.
+> +	 *
+>  	 * This hook is optional. If not provided, the fallback path
+>  	 * will create software state without resetting the hardware
+>  	 * first.
+
+[Severity: Low]
+Is it accurate for this documentation (and the kernel-doc for
+drm_mode_config_helper_hw_reset()) to say that all objects requiring a
+reset are handled, when encoders are currently skipped?
+
+The paragraph above names both drm_crtc_helper_funcs.hw_reset and
+drm_encoder_funcs.reset, while drm_mode_config_helper_hw_reset() only
+iterates over CRTCs and leaves encoders in an internal comment.
+
+A driver migrating from drm_mode_config_reset() that relies on
+encoder->funcs->reset for hardware register setup (such as loongson's
+ls7a1000_pipe0_encoder_reset()) would silently skip encoder reset if it
+adopts this helper based on the documented contract.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
+readout-v12-0-fa96143f4e5b@kernel.org?part=3D9
