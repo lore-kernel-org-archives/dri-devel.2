@@ -2,136 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3114606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18320606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SXzHYejA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF5aqsCt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECCCA11330A;
-	Fri, 18 Dec 2026 08:45:44 +0000 (UTC)
-Received: from AM0PR02CU008.outbound.protection.outlook.com
- (mail-westeuropeazon11013003.outbound.protection.outlook.com [52.101.72.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F08511330A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:45:38 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NwQzhJIZMnRwZGcGE7w2IsSOFRa18oia7fI172Of6YA1zdUXFzRdG0nEGdzRsO3/FPeVt+e+YsuxBjQQ7ca3YrZPgW/rBvAjqMRI4CciKYkdupU1scd/BPFfu0GrtDfgok2U72dS4IMeWtkP66V12HjH23fTJRe1cYos9HaQl3e9ySUi9O1iFKCVTJ7p8NtIpIwN4YVw6gm+LUzBiu8uAKeUu19CO5THyN+Kbl+JcM8W0O+grGJHwyPoNJJTrblL+OcmD/X6iso29++wlToIaDsAfyxXfWwuF4hBUUssm0NnEI7x1RygQg+1PH4W6fp1FcdlOwn6dOQl/oUQsaO90w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pVoz3WW7o2cPOUdiHjZT6Ha1nVdMXXB1zpilknfbOMA=;
- b=CYHK4JdTtdptxLg43WyZojFl87CPxmBA3Ki3hXQY4vnTj2c4BPBC6EEI1r/7HzgXn+va58tjAb3OEjS+EEEOUyyzoPRwF7pfR93Ew4kukGC4sXJzSmzcuT2WuT0b1K+U6cCKpYq36mQPiq7pDklg6+7H8ZSP7EvzCiwo8+3zYPLZPg0AhBOYbXY6hlWEtZADeYyjuHq/2ItSFgbP9MjdJjaBKAVbRWlDUX3vDHA23pf5Ljx1Emp1sdsyrceEOMbGeGRP6Bs1qkRGbigDdf0WsNB8SrLZmrlXI28e4kvojoA79KA6AUSv4soS2vvGwS7PnB7ARvPaHrdUKp/wQDv2Mg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pVoz3WW7o2cPOUdiHjZT6Ha1nVdMXXB1zpilknfbOMA=;
- b=SXzHYejA5M/Wye6OIHxuEjLDvKmccy6UelHYiZtV8sGtqvJGYWdsJSfaCvHKogcDTyx8vWmPqv5NMg+R8mmhAQTAzU0TDAkK2wMRz57394PTEFEaQwzCWWeGqEpMX9BGOd7eBVyeiMaJk0q4GLG5gLlGGCTT5nEWAwZCYGZBxGFAdVBTCRCS1Y/OiM+mlWEL9y4INtEJMqzaPcLsMKQBG7/I4LCQKd98fmSaYAzIAfLf8UkEZR2IgKiUd9bBn9m7F2Ku9Ijz6IjHjl1dibEAhnlTAZ9Y4EMLvW+OhKKVteS1T5jLVqnT+IvW9HiP89USs/JsN513FXcS8w/JhommJw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DU4PR04MB12327.eurprd04.prod.outlook.com (2603:10a6:10:631::12)
- by VI0PR04MB12351.eurprd04.prod.outlook.com with HTTP via P2P;
- Fri, 18 Dec 2026 08:45:33 +0000
-Received: from DU4PR04MB12327.eurprd04.prod.outlook.com
- ([fe80::7dca:7a16:4167:a139]) by DU4PR04MB12327.eurprd04.prod.outlook.com
- ([fe80::7dca:7a16:4167:a139%7]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 08:45:33 +0000
-Date: Fri, 18 Dec 2026 10:45:28 +0200
-From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?B?TsOtY29sYXMgRi4gUi4gQS4=?= Prado <nfraprado@collabora.com>,
- Jagan Teki <jagan@amarulasolutions.com>, 
- Liu Ying <victor.liu@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>,
- Manikandan Muralidharan <manikandan.m@microchip.com>, 
- Dharma Balasubiramani <dharma.b@microchip.com>,
- Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, Douglas Anderson <dianders@chromium.org>, 
- Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 12/23] drm/bridge: nwl-dsi: stop using
- devm_drm_of_get_bridge(), handle bridge refcounting
-Message-ID: <ayTyl5_snpR3ZBUE@vm>
-References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
- <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-12-ef065e26b301@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-12-ef065e26b301@bootlin.com>
-X-ClientProxiedBy: FR4P281CA0348.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f4::7) To DU4PR04MB12327.eurprd04.prod.outlook.com
- (2603:10a6:10:631::12)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 76C9610E273;
+	Fri, 18 Dec 2026 08:47:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA7C710E273
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:47:30 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7F70140052;
+ Fri, 18 Dec 2026 08:47:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BD11F000D9;
+ Fri, 18 Dec 2026 08:47:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797583650;
+ bh=JjwQW62YWTraqHX7RT5Alrg8q1ruDdBul/+6yBFtDB8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KF5aqsCtcQSOVr90MAhGb6EJKxaHRkTezPsjOrm1LCDHCG6NLJc78exSZYmQX2yow
+ mv9pJ36LRMEEl1VtQUjC9brzdGmsjmiBVHRk6WpratrYaaPhsQ1EjYxnqXlAEfRk3Z
+ McPYbMScmgX8nQRZ6BNrQZwg8ie+KF2PyzCt6/tb4c/MZ3fp6GbXNA96bTxb+OQ1+V
+ iYtKslS7bk86OxW52/TTp2OeXoMu4pwPr33Rzc9K3JaRQjIRlpm8ZdktAzWRaMybXq
+ 9jDIcT1YEZvgU3+yOU1ZpK2uCwQoWFIdLHv9nSiB2NMyel5mqhpPegYF0Ss0C5t389
+ 0dTfP1IQPfwvQ==
+Message-ID: <sashiko-outbox-277034@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/etnaviv: validate perfmon result offsets
+To: "Shawn Shao" <shawnq1@163.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217145646.3923510-1-shawnq1@163.com>
+References: <20261217145646.3923510-1-shawnq1@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DU4PR04MB12327:EE_|VI0PR04MB12351:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 84ac0ba1-96be-4507-a891-8f7db2793985
-request-id: 8f68b44b-fc41-445b-b8c8-08df5ce34742
-X-MS-Office365-Filtering-Correlation-Id: 8f68b44b-fc41-445b-b8c8-08df5ce34742
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|18002099003|22082099003|10067099003|56012099006|261026121527099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: qWjy1pTwqZXhla+Omio2lfOxGlBEhUFsuxrd2oYJs29b6KxFmTRds9Dv4y0Gu+O9vYTmUUo4PhKUwlSp8hUGFNujvwZdE4csjqcBVrzsYnnB56K+fQHq9zYlXKHr/iYGWTkloQDV7dhZfHCEyq8N4i4+f3Ugr6ygb+6jzx13CAcUCtfGEqjng6879yN+sj3hrsg4DOWT0SYCbSus7b8YOizSDLb4st2GwG4S2h7MQeFHGN/6oQPgKpaawwTr5ZVMZrZcP4tr5GiJGPunvEBPiA7ukrsb/5etgScJQgWrUjr6lDWpWMb0P5x0ca8YMJGVvo/jwss+EuX5qBYbnCArhnmM4BsOLtJWKsOFmOkcHEz7DBh1+W6qxAkssI4dQZW+gQ7UnC1p8PC0kVTOXv8CdEnv+0ZtWtVAM/Srns1MzxFP++36dcKMk7e4HAnMkJm0MbshOkVItwYZkgTKsZnJ1iShTNfboRRwvvqfOySLEbWRoFszWyXOiy3UkkznEnPdUOOGLnNRkGQv0wRpAqb+X8qDqgTt0QmTuVvl33gXfUptdtDhrD9oDNWoJhJGPFIORHVRXUrsC6sGzME4etufW05cdZ23hWWyrsiGCpHy8TqPh8JkQ3H/e7MskWQ8SGsfXR+sY0kYcHXqdxq22Z6iJVQwAceKWdnk1DAZeQED/4s=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261009223027099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?DMlvlXSKIJ/w53gCqgASSHrfp4i9RVtYBs+fLbPRTyq3rUyyBydMDkO2BvBx?=
- =?us-ascii?Q?13DHtB/0Asq1T8uq9Mu2l6Q0a58YnavmzTpT7qvUt97LBUCjnPsCFS07Mb79?=
- =?us-ascii?Q?x8PlJmA8xh5lW7amWpaubUrarnacfuXkIzb0+Z9iWMAQmXzBsPTxf+RSLIOG?=
- =?us-ascii?Q?u3ksTHIbWbh+2F131VVXOafxPJUGY5GgIVGTs/ZwsPZmX6l+FLenEl0A3+1Y?=
- =?us-ascii?Q?Z6QgdUjv0GIDbvWZ+k2JOZKCdTYRzedJp84ryLoGsf8eZ2EZcCfua+sxrP9a?=
- =?us-ascii?Q?SCG7HJ+hFdKd5QPRkgQ1c2vlame5aGhGHH/kK/HK6Zij/PfqY1xvM33GDd1+?=
- =?us-ascii?Q?x2rLYN5Ob080tsTJtvSwcTIkWwjBV7LTYJuZRyhUS5qVwXg30IjvnPHW0foi?=
- =?us-ascii?Q?vrjS0M/cxnLgZDWhPst66+XmhNRNSrD9Aw7W0s6rvMyMoKzwd6CP/SHtNnMt?=
- =?us-ascii?Q?CQWPdtErJxaCpvZ4P8NCBSIbeet5fKI1QeIx/H6YO6ZGb3bqiSonysPNIXkR?=
- =?us-ascii?Q?VnvTj/dYLl6LpaZptq5WUtvovMjiGODiE868HszdkT8fZI3Rb5abj4sTm547?=
- =?us-ascii?Q?oNT/Jd/xmXKu7pIR6QgqzF8SVQreln8Y9ufnhID1B149F9RbDbhP0AOIj3/A?=
- =?us-ascii?Q?a3TyE18PBluybXKzQkg0Qw9GSZQ8H5s+KShfYLAm0uTz07PtnZNZIKSJtZ6Q?=
- =?us-ascii?Q?GuLoPbBf+7HCPgJXFcOGl5HEm3AWS6JxZGBOHkg0NklCQNs6REvSnnJLDOdS?=
- =?us-ascii?Q?CM19rJlBGlnwb96MrVDUXouBiYFUgx8+gD3UqiL1/TBxB35ydMhqk26U0o4K?=
- =?us-ascii?Q?4nNb7E4r9vvHWwrDxb8cvD7MmUZpfwE6+bstGIuzmgDQiwQoRNGvdv0TWyRv?=
- =?us-ascii?Q?xSk8p4Ww6L2GiqoZQatiXaMIFbYf07xEhMUX4LQl41fMr8GYWMPqrO6p2aQO?=
- =?us-ascii?Q?f/tn+FqrPqNxKoYW7zp0iOPAhEufC41A0srSQtAksCk04YuPHlxgjfaTFiu5?=
- =?us-ascii?Q?IKcdvQTm9+kCtNaWB+lbbnXIv35v/4TpBiYNEBJ31X6p+1QwrZ8KdXOJ09w9?=
- =?us-ascii?Q?QcDUCvLKyCYnTOvCZYaCkPtNmXe7NbFu62pOjcLBwaahws6YYR2f/X14SG4n?=
- =?us-ascii?Q?mZ+Ur4CDzPaD5cV9eXexcLRLCK/mh5Ri79Xf0/KxH3ZK5MEVqbmZpXaoNouM?=
- =?us-ascii?Q?hNOFt4GWIzXyLyoVVGgIoHbgoGHBprLBWvXdySMz4PZimEAPzpat+d2vRNIA?=
- =?us-ascii?Q?u46a+BXF9bNwSjE9vLWGU69lYz5wxIrv5wXT5L5VI73hx5xYUGzVhO/3UkE8?=
- =?us-ascii?Q?ysep07GAGWCBr2TBunZ4lcE9V3ATZoddqqRfqLFO6ftm2JDrH1FeBFXADoMA?=
- =?us-ascii?Q?f/NuM7US/RChffPHKCslk/JchxFMyOk2eP313a+CGbNipk2sgkjCVnauuYD9?=
- =?us-ascii?Q?qwPFtV8DPKUcjOxuo1oekPAX0vSXptLmFfSfthVvolVgNwkrS4ItGhikkoZ/?=
- =?us-ascii?Q?5vy5jbHejKFDcZdMULSfbfUYzIKmxGp/rby1WShdsXGkwr3KZ84eIowHXQ1O?=
- =?us-ascii?Q?Qs06a/SMZRJDJ6tZBqQhdz1f9U5/NSnSLrH6JhX1e/5ResNpr/lAJs3dr3za?=
- =?us-ascii?Q?Ea9KoCZFP0xh08yQxT4Ht8kzxIMNQWJRiBMsOBxjev9V97HWDzG3IHRVnL0/?=
- =?us-ascii?Q?T5ilgExQM11pQJoypXj7ynMpkohYOOgZvg9Sc87ImvAL6oma0xCy0tRCNY8N?=
- =?us-ascii?Q?SOEGIZoUGw=3D=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f68b44b-fc41-445b-b8c8-08df5ce34742
-X-MS-Exchange-CrossTenant-AuthSource: DU4PR04MB12327.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:45:33.4068 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K0YiZVOJE32AVt1fwH8feltoOmaMGzaisVjtFAfHlztsSrxswIJt7MQk+2IgLH7ajORQCX+2TMNXejBvXHV2vA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12351
+Date: Fri, 18 Dec 2026 08:47:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -142,24 +49,90 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 03:21:31PM +0100, Luca Ceresoli wrote:
-> devm_drm_of_get_bridge() is deprecated and does not get a reference to the
-> returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
-> returned bridge is put, which can be done simply using a cleanup action
-> because the bridge pointer is just a local variable.
-> 
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/etnaviv: modular KUnit build fails on
+  copy_to_kernel_nofault() and license
+- [Medium] drm/etnaviv: missing MODULE_LICENSE() and
+  MODULE_DESCRIPTION() in KUnit test
+- [Low] drm/etnaviv: Fixes tag cites wrong commit for
+  submit_perfmon_validate()
+--
 
-Reviewed-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+commit c7e25546118b8585eadd4cb55ee00eaa15f11bad
+Author: Shawn Shao <shawnq1@163.com>
 
--- 
-Thanks,
-Laurentiu
+> drm/etnaviv: validate perfmon result offsets
+>
+> The perfmon request's read_offset is an index into a u32 result buffer, b=
+ut
+> submit_perfmon_validate() compares it with the BO size in bytes. For a 4 =
+KiB
+> BO, read_offset 1024 passes validation. etnaviv_perfmon_process() uses the
+> value as a u32 index, so the store is at byte offset 4096, immediately be=
+yond
+> the mapped object. Etnaviv creates the mapping with VM_MAP, so sampling t=
+his
+> request faults on the guard page.
+>
+> Compare read_offset with the number of u32 slots in the BO. Keep the sepa=
+rate
+> zero-offset rejection because that slot is reserved for the sequence numb=
+er.
+>
+> Fixes: 249300c740e5 ("drm/etnaviv: add performance monitor request proces=
+sing")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+[Severity: Low]
+Does the Fixes tag point to the wrong commit?  Commit 249300c740e5
+("drm/etnaviv: add performance monitor request processing") only added
+etnaviv_perfmon_process().  The byte-size bounds check and error log in
+submit_perfmon_validate() were introduced in:
+
+  Fixes: c8e4a7fdea98 ("drm/etnaviv: copy pmrs from userspace")
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_perfmon_test.c b/drivers/gpu=
+/drm/etnaviv/etnaviv_perfmon_test.c
+> new file mode 100644
+> index 0000000000000..128d573e2d0e5
+> --- /dev/null
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_perfmon_test.c
+
+[ ... ]
+
+> +	ret =3D copy_to_kernel_nofault((u32 *)vaddr + offset, &value, sizeof(va=
+lue));
+
+[Severity: Medium]
+Can this build when CONFIG_DRM_ETNAVIV_KUNIT_TEST=3Dm?
+
+DRM_ETNAVIV_KUNIT_TEST is tristate and defaults to KUNIT_ALL_TESTS, so
+allmodconfig builds etnaviv_perfmon_test.o as a loadable module.
+copy_to_kernel_nofault() in mm/maccess.c is not exported, so modpost
+fails with an undefined symbol error.
+
+[ ... ]
+
+> +kunit_test_suite(etnaviv_perfmon_test_suite);
+
+[Severity: Medium]
+Does this file need MODULE_LICENSE() and MODULE_DESCRIPTION() (along with
+linux/module.h) for modular builds?  When CONFIG_DRM_ETNAVIV_KUNIT_TEST=3Dm,
+modpost fails the build on the missing MODULE_LICENSE() and warns on the
+missing MODULE_DESCRIPTION().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145646.3923=
+510-1-shawnq1@163.com?part=3D1
