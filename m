@@ -2,44 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33B5606A68D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590F1606A33B
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brMtBXvZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWJ5jCv9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 690F810E6BE;
-	Fri, 18 Dec 2026 01:10:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 99DD510EAD5;
- Fri, 18 Dec 2026 01:10:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8610310F16A;
+	Fri, 18 Dec 2026 01:10:37 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFEC610F16D;
+ Fri, 18 Dec 2026 01:10:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1BE5661829;
- Fri, 18 Dec 2026 01:10:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111331F000DE;
- Fri, 18 Dec 2026 01:10:09 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C776245B73;
+ Fri, 18 Dec 2026 01:10:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E602A1F000D9;
+ Fri, 18 Dec 2026 01:10:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797556210;
- bh=ciB95c37TEtmu6VUSbZkytkVfMX8zQAdp07XPs5XjcM=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=brMtBXvZA4pJ9gbCLcrZEA61gw+tc1xn/0x5mIexWWTCoO4T2WxvpYA+TDkekVUQ9
- A06s3PCzRN7rhzzqR+8e8nOOq3mnjS5MyOwBnNFs1j967+TAWw50cQpWSxpFNGNS/s
- BmylQqkMj7TehQTb9rMPynosvjpN1lge78Cj5GiklEkxiGKXAG9PdbPvxpJoYNpink
- k6nqILz+qDcdAD/vsouE3pjMw9sgrjTNPzh9+KfG7+Wy+CqTvytfna+drrSCvqwBv8
- Op7tXkg0krVOS5J7vIq9pYw0MmzMOr0OEQmyWX4EGkv1Onv2EEaZkrlZbyde4QMIWh
- Vpa50IlEJ2GMw==
+ s=k20260515; t=1797556226;
+ bh=yZLe7i3jPhQNwgaO6BVDKV+BR1muatyKPCRbbC3uPm0=;
+ h=From:To:Cc:Subject:Date;
+ b=FWJ5jCv9y/joQ00umV4ZNSnUqCpKGdfh7W7JOn/zzVykx+VITqYJKjLKRBPnxjD1D
+ qaEPY0/MQxKqYSf94YYE8n6gCV7eWq8vN51Q9FobCM7o4CdNeiaQPwm611uaS5Rbvi
+ 7+2dDr7joQavz8xMUr9Of3MiSQTtCbY7SPDJUO1/g8IbzAtTzB21DkbHaFCo1KMgtw
+ jOENg3tjxjNUcybS1uGE7wXHLTQfqgoXreHby6G3x446EoyrJg/xcirrNXCfqexESa
+ TFmqX+pgoYDG4CRsL28E3bVgvrDRsoAZQBtvU3T3P9/N7r5SAl8fem7MQR8+S5L548
+ KZLhIR7oMzdsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Subject: [PATCH v2 2/2] drm/amdgpu/gfx9: don't run isolation hooks under
- spinlocks
-Date: Thu, 17 Dec 2026 20:10:07 -0500
-Message-ID: <20261218011007.1667543-2-sashal@kernel.org>
+Subject: [PATCH] drm/amdgpu: release the isolation reference taken by begin_use
+Date: Thu, 17 Dec 2026 20:10:24 -0500
+Message-ID: <20261218011024.1678754-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218011007.1667543-1-sashal@kernel.org>
-References: <20261218011007.1667543-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -62,140 +59,105 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Vega, Raven and Renoir with recent CP firmware and MCBP enabled
-(amdgpu.mcbp=1, or any SR-IOV VF), gfx submissions take a mutex with a
-spinlock held, and any process that can open the render node triggers
-it. This gives "sleeping function called from invalid context"
-warnings, and when the mutex is contended or enforce_isolation makes
-the hook msleep(), the task schedules while atomic. The muxer also
-replays preempted work from a timer, where the same happens in softirq
-context. With MCBP off, root can reach the same through the
-amdgpu_preempt_ib debugfs file.
+Writing to the enforce_isolation sysfs file while a gfx or compute
+submission is between amdgpu_ring_alloc() and amdgpu_ring_commit() can
+leave the KFD and user queue schedulers of that partition halted. On a
+GPU with the cleaner shader enabled, with the setting at 1 for the
+partition and KFD initialised, the ring begin_use hook takes a reference
+in userq_sch_req_count and halts the schedulers if they are running, and
+the end_use hook drops the reference; dropping the last one queues the
+work that restarts them. Each hook decides on its own, from the value of
+adev->enforce_isolation[] it reads at that moment, and the sysfs store
+can change that value in between.
 
-On these parts the cleaner shader is enabled, so the gfx ring's
-begin_use and end_use hooks always take enforce_isolation_mutex, and
-with enforce_isolation on they can also msleep() or stop the KFD
-scheduler. These two paths call them on the real gfx ring with a
-spinlock held:
+If the setting changes from 1 (enabled) to another value during the
+submission, end_use does not drop the reference that begin_use took.
+userq_sch_req_count stays above zero, so the restart work is not queued
+again and the isolation code does not restart the KFD compute queues and
+the gfx and compute user queues of that partition. If it changes to 1
+during the submission, end_use releases a reference that begin_use never
+took. If no other submission holds one, the count is already zero and
+this hits the WARN_ON_ONCE() in amdgpu_gfx_kfd_sch_ctrl(). Otherwise the
+count reaches zero too early, the restart work can be queued while that
+other submission still holds its reference, and a later end_use can find
+the count at zero and hit the WARN_ON_ONCE().
 
- - With MCBP, the software ring muxer copies gfx submissions to the
-   real ring under mux->lock, and resubmits preempted work from a
-   timer callback.
+Record in the ring which partition begin_use took a reference on, if
+any, and have end_use release exactly that reference, whatever the
+current setting and the current partition index of the ring are. The
+field is written only from amdgpu_ring_alloc() and from
+amdgpu_ring_commit() or amdgpu_ring_undo(), and relies on the same
+serialization of the ring's writer as ring->wptr_old.
 
- - gfx_v9_0_ring_preempt_ib() allocates space on the gfx ring while
-   holding the KIQ ring_lock with interrupts off. The muxer calls it
-   under mux->lock, and root can call it through the amdgpu_preempt_ib
-   debugfs file.
+Found while reviewing a fix for a report from slockdep.
 
-With MCBP the real ring only receives what the muxer copies from the
-software rings, plus kernel internal setup, test and preemption
-packets. The copies made in process context already run inside the
-software ring's own hooks. Skip the hooks on the real ring in that
-case, so the timer replay no longer runs them at all. In
-gfx_v9_0_ring_preempt_ib(), allocate the gfx ring space before taking
-the KIQ lock, and undo it if the KIQ allocation fails.
-
-The amdgpu_preempt_ib debugfs file has one more such path: when the
-ring still has unsignaled fences after the preemption, it runs the
-scheduler's pending jobs again while holding the scheduler's
-job_list_lock. With MCBP off this can run the real ring's hooks, and
-amdgpu_vm_flush() takes a mutex there regardless of the hooks. This
-change does not touch that path.
-
-The timer replay is the one copy that does not run inside a software
-ring's hooks. Before this change, with enforce_isolation on, the real
-ring's hooks made it stop the KFD scheduler, or keep it stopped, from
-softirq context, through mutex_lock() and possibly msleep() and
-cancel_delayed_work_sync(). With the previous patch, the isolation
-handler counts the fences of the software rings, and the muxer only
-arms the replay while the preempted job still has fences emitted. So
-if enforce_isolation stays enabled from the preempted job's submission
-to the replay, the begin_use hook of that job's software ring stopped
-the KFD scheduler, or kept it stopped, if KFD is initialized, and the
-handler does not restart it before those fences signal, which normally
-happens when the replayed packets complete. In that case, skipping the
-hooks on the real ring does not let the KFD scheduler restart while
-the preempted job's fences are outstanding.
-
-Found with slockdep.
-
-Fixes: 99808926d0ea ("drm/amdgpu/gfx9: Add Cleaner Shader Support for GFX9.x GPUs")
+Fixes: afefd6f24502 ("drm/amdgpu: Implement Enforce Isolation Handler for KGD/KFD serialization")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Changes in v2:
- - Code unchanged.
- - New paragraph on the timer replay and the KFD scheduler, which 1/2
-   keeps stopped while the preempted job's fences are outstanding, as
-   long as enforce_isolation stays enabled.
- - New paragraph on the job recovery in the amdgpu_preempt_ib debugfs
-   file, which runs jobs under job_list_lock and is not changed here;
-   "Two paths" is now "These two paths".
- - "every gfx submission" is now "gfx submissions", since the muxer
-   skips some copies; the real ring's input also lists preemption
-   packets; the preempt_ib sentence no longer compares with
-   gfx_v9_0_reset_kgq(), which allocates after dropping the KIQ lock.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c  | 26 +++++-------------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 ++
+ 2 files changed, 7 insertions(+), 21 deletions(-)
 
-v1: https://lore.kernel.org/all/20261217130408.2741153-1-sashal@kernel.org/
-
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-index 411aa5e6d280a..0208fde432363 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -5840,10 +5840,13 @@ static int gfx_v9_0_ring_preempt_ib(struct amdgpu_ring *ring)
- 	if (!kiq->pmf || !kiq->pmf->kiq_unmap_queues)
- 		return -EINVAL;
- 
-+	amdgpu_ring_alloc(ring, 13);
-+
- 	spin_lock_irqsave(&kiq->ring_lock, flags);
- 
- 	if (amdgpu_ring_alloc(kiq_ring, kiq->pmf->unmap_queues_size)) {
- 		spin_unlock_irqrestore(&kiq->ring_lock, flags);
-+		amdgpu_ring_undo(ring);
- 		return -ENOMEM;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index 0ae6e990c3102..bcf6a3262a05b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -2848,6 +2848,7 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
  	}
+ 	mutex_unlock(&adev->enforce_isolation_mutex);
  
-@@ -5851,7 +5854,6 @@ static int gfx_v9_0_ring_preempt_ib(struct amdgpu_ring *ring)
- 	amdgpu_ring_set_preempt_cond_exec(ring, false);
++	ring->enforce_isolation_ref = sched_work ? idx + 1 : 0;
+ 	if (sched_work)
+ 		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
+ }
+@@ -2863,30 +2864,13 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
+  */
+ void amdgpu_gfx_enforce_isolation_ring_end_use(struct amdgpu_ring *ring)
+ {
+-	struct amdgpu_device *adev = ring->adev;
+-	u32 idx;
+-	bool sched_work = false;
+-
+-	if (!adev->gfx.enable_cleaner_shader)
+-		return;
+-
+-	if (ring->xcp_id == AMDGPU_XCP_NO_PARTITION)
+-		idx = 0;
+-	else
+-		idx = ring->xcp_id;
++	u8 ref = ring->enforce_isolation_ref;
  
- 	ring->trail_seq += 1;
--	amdgpu_ring_alloc(ring, 13);
- 	gfx_v9_0_ring_emit_fence(ring, ring->trail_fence_gpu_addr,
- 				 ring->trail_seq, AMDGPU_FENCE_FLAG_EXEC | AMDGPU_FENCE_FLAG_INT);
+-	if (idx >= MAX_XCP)
++	if (!ref)
+ 		return;
  
-@@ -7577,6 +7579,18 @@ static void gfx_v9_0_ring_end_use_compute(struct amdgpu_ring *ring)
- 	amdgpu_gfx_enforce_isolation_ring_end_use(ring);
+-	mutex_lock(&adev->enforce_isolation_mutex);
+-	if (adev->enforce_isolation[idx] == AMDGPU_ENFORCE_ISOLATION_ENABLE) {
+-		if (adev->kfd.init_complete)
+-			sched_work = true;
+-	}
+-	mutex_unlock(&adev->enforce_isolation_mutex);
+-
+-	if (sched_work)
+-		amdgpu_gfx_kfd_sch_ctrl(adev, idx, true);
++	ring->enforce_isolation_ref = 0;
++	amdgpu_gfx_kfd_sch_ctrl(ring->adev, ref - 1, true);
  }
  
-+static void gfx_v9_0_ring_begin_use_gfx(struct amdgpu_ring *ring)
-+{
-+	if (!ring->adev->gfx.mcbp)
-+		amdgpu_gfx_enforce_isolation_ring_begin_use(ring);
-+}
-+
-+static void gfx_v9_0_ring_end_use_gfx(struct amdgpu_ring *ring)
-+{
-+	if (!ring->adev->gfx.mcbp)
-+		amdgpu_gfx_enforce_isolation_ring_end_use(ring);
-+}
-+
- static const struct amd_ip_funcs gfx_v9_0_ip_funcs = {
- 	.name = "gfx_v9_0",
- 	.early_init = gfx_v9_0_early_init,
-@@ -7648,8 +7662,8 @@ static const struct amdgpu_ring_funcs gfx_v9_0_ring_funcs_gfx = {
- 	.emit_mem_sync = gfx_v9_0_emit_mem_sync,
- 	.emit_cleaner_shader = gfx_v9_0_ring_emit_cleaner_shader,
- 	.reset = gfx_v9_0_reset_kgq,
--	.begin_use = amdgpu_gfx_enforce_isolation_ring_begin_use,
--	.end_use = amdgpu_gfx_enforce_isolation_ring_end_use,
-+	.begin_use = gfx_v9_0_ring_begin_use_gfx,
-+	.end_use = gfx_v9_0_ring_end_use_gfx,
- };
- 
- static const struct amdgpu_ring_funcs gfx_v9_0_sw_ring_funcs_gfx = {
+ void amdgpu_gfx_profile_idle_work_handler(struct work_struct *work)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+index 6224a9f94826a..52a4c8f85b8fa 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+@@ -417,6 +417,8 @@ struct amdgpu_ring {
+ 	bool			has_compute_vm_bug;
+ 	bool			no_scheduler;
+ 	bool			no_user_submission;
++	/* xcp index + 1 of the reference begin_use took, 0 for none */
++	u8			enforce_isolation_ref;
+ 	int			hw_prio;
+ 	unsigned 		num_hw_submission;
+ 	atomic_t		*sched_score;
 -- 
 2.53.0
 
