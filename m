@@ -2,52 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67DB606A331
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACEB606A33D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:34:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rXH/L3mf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04E40112C00;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C263C112AD1;
 	Fri, 18 Dec 2026 08:34:37 +0000 (UTC)
-X-Greylist: delayed 301 seconds by postgrey-1.36 at gabe;
- Fri, 18 Dec 2026 08:11:04 UTC
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5628F10F09C
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:11:04 +0000 (UTC)
-Received: from [127.0.1.1] (10.18.11.241) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 00:05:57 -0800
-From: Ao Xu <ao.xu@amlogic.com>
-Subject: [PATCH 0/5] drm/meson: Add RDMA channel support
-Date: Fri, 18 Dec 2026 08:05:51 +0000
-Message-ID: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
+Received: from mail-244104.protonmail.ch (mail-244104.protonmail.ch
+ [109.224.244.104])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C90B210E524
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797563177; x=1797822377;
+ bh=HrO17wQXdEcUYWMD/Miga4wvqqFZOGD3sLrMsIN2K0o=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=rXH/L3mfvgc58BVvC/OkE8HyENkJmFxwOySqP6o47i0Bt/qQWROdaw45PuqlnUSy1
+ JsUxqzk9O5xaXcPqPa5JwN+yniU3+g2ruK1Up3hOcH7UeKUS31N/d78eA/4pTaFcMu
+ Nh50S1aTMJL4h2QwkhMOaXJrj+1flVk0COEyuJ07oJilIWxslwUZo6hvqdJP0Se3qX
+ SZ6y1u45DWhsIMVOsWxcNYZZJcjDZNDQe0MSmZcKQPR8+p4QoF/vURmsRPeJSOH9Xk
+ pbW4VoDMJvdV1BTjUYaplQci0Re2+qPyQE7Yl+UAChGCXz6KGuKqd4vARfFteQo30i
+ ZWJ9L+lVVnQCw==
+Date: Fri, 18 Dec 2026 03:06:12 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>
+From: Justin Frodsham <justin.frodsham@protonmail.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+Subject: [PATCH] drm/amd/display: Don't overwrite verified link caps on forced
+ connectors
+Message-ID: <pkBzET-qrRbN4kl0_fXQtywarwnvAPE4HNq-mbWF5cBJx6mMlzGJyhEiZcujLGmu1YzwcXVi6-nz17spmz1vRJSRbXniiki4nvQUX7lnxi0=@protonmail.com>
+Feedback-ID: 8934744:user:proton
+X-Pm-Message-ID: b9e0e7ca6bad0736d778abfc80bf8690e43767d2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAF/pJGsC/x2MQQqAIBAAvyJ7TmiVIvpKdDBdaw9qKEQg/j3pO
- AMzFQplpgKrqJDp4cIpdsBBgL1MPEmy6wxqVDMqXGSgkqLMLhjpu9BoSU8HQg/uTJ7ff7btrX2
- tCXKhXAAAAA==
-X-Change-ID: 20261218-meson-rdma-f12131ce35b1
-To: Neil Armstrong <neil.armstrong@linaro.org>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-CC: <dri-devel@lists.freedesktop.org>, <linux-amlogic@lists.infradead.org>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, Ao Xu
- <ao.xu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581156; l=1482;
- i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=pB0iKC48pPIDWuevnewzTBJxODyAIevXk5kCir5nXiI=;
- b=x2xw0L2P8vpmODR3tsOOjCWOEVmJNCj1J2l57sCyhbVgVKFtfQjJLtR8MikUBe0JfnezqQ9bG
- TgfYlLx/iQ3CUZ4G3MAqZDBNw7qj5knmfO2nFvW8flfD0ZFmLbIlzUw
-X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
- pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Fri, 18 Dec 2026 08:34:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,46 +53,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+[Why]
+A connector forced on with drm.edid_firmware and video=3D<conn>:...e has
+handle_edid_mgmt() seed verified_link_cap with a 4 lane HBR2 placeholder
+on the first mode_valid call. This runs after the boot-time
+dc_link_detect() and replaces the link caps that detection verified.
+On a USB-C DP alt mode link limited to 2 lanes, the first modeset then
+trains at 4 lanes HBR2, fails four times with CR fail on lanes 2/3, and
+the display stays black until a re-detect (for example a KVM flip).
 
-This series adds RDMA (Register DMA) channel management support for the
-Amlogic Meson VPU driver, along with the necessary device tree bindings
-and DTS updates.
+[How]
+Seed the placeholder only when no sink has been detected, i.e.
+link->type =3D=3D dc_connection_none, which is what detection and
+amdgpu_dm_emulated_link_detect() leave for an absent sink. Headless
+forced connectors keep the placeholder, and a detected link keeps its
+verified caps. A later real detection (HPD when the sink returns)
+re-verifies the caps through verify_link_capability().
 
-The Amlogic VPU embeds a Register DMA engine that can replay register
-writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
-is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
-interrupt (SPI 3). The current binding restricts the VPU node to a single
-interrupt, and the driver has no infrastructure to manage RDMA channels.
+Signed-off-by: Justin Frodsham <justin.frodsham@protonmail.com>
 
-Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
-Ao Xu (5):
-      dt-bindings: display: meson-vpu: allow RDMA interrupt
-      drm/meson: Add RDMA channel management
-      drm/meson: Add RDMA register buffer management
-      drm/meson: Add RDMA channel hardware configuration
-      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
- arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
- drivers/gpu/drm/meson/meson_drv.h                  |   2 +
- drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
- drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
- 6 files changed, 652 insertions(+), 4 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-meson-rdma-f12131ce35b1
-
-Best regards,
--- 
-Ao Xu <ao.xu@amlogic.com>
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/=
+drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index e50c1bc0c..fc5a69ece 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -2167,7 +2167,8 @@ STATIC_IFN_KUNIT void handle_edid_mgmt(struct amdgpu_=
+dm_connector *aconnector)
+ =09 * In case of headless boot with force on for DP managed connector
+ =09 * Those settings have to be !=3D 0 to get initial modeset
+ =09 */
+-=09if (link->connector_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT) {
++=09if (link->connector_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT &&
++=09    link->type =3D=3D dc_connection_none) {
+ =09=09link->verified_link_cap.lane_count =3D LANE_COUNT_FOUR;
+ =09=09link->verified_link_cap.link_rate =3D LINK_RATE_HIGH2;
+ =09}
 
