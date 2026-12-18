@@ -2,100 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6164F606A331
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C34606A696
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EweZ7rk4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bQOmuT77
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SyYNAo+y;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LI+LnNuH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 044E810F27B;
-	Fri, 18 Dec 2026 23:06:15 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13F1710F260
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:06:00 +0000 (UTC)
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id C12DC10F276;
+	Fri, 18 Dec 2026 23:06:24 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E0EAB10EB67
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:06:05 +0000 (UTC)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIJXFqu3158576
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:05:59 GMT
+ 6BIJR6FP106560
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:06:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 4PfG/JnY0mRDCfkQVombpBnIGuAUCd3i69E+iLVe3Fg=; b=EweZ7rk48iwvltPT
- /SQrHKc28I8W3GeBjFcZwvcB6F+SS32GOUNJtWX0GTvq1DWHXUAyttFlNtz8SA7j
- J0PYgIlfcXkduI8z4kAk6Sj3woEUlar8YxU2P1P9kYxoRgFZK6eOYs4oK3opqGYe
- kYvdr6EvmXE8YuBqb6QrCbpdPn5jZV3ZkChqFKF7SKZhq4tPfsvqV4CPWmXE6Toe
- hPzdB5b2xuC+u5r3PeZ09N3oLL8uPg/ARdNkLUUjflijiIywyg8NO+B1K3CRG84p
- szmoGjmJMmigUZYOXZwYdEJwMmxLVptXRvJjzcD6P+fD/aB56ICSV3HnW7PhCKod
- bQnM2w==
+ ayKMWe5dB2jJPYGR/1WDzhH8i345KSy1s149jtkD2o4=; b=SyYNAo+yajiCPANb
+ omieqsnCOPHGJdOIY16tFw3tEeQkAcJU8YYBGS4TZmTvMUm8yoRDXxehYtLyf5dH
+ Vg3X0Hq1oauTNBPw/LyxdCQ9H8yO4r8BmPuFtY7DnX38sxgwISX34Wb1W57I6mVH
+ ogOvb+PYp/c8hnnJ8JC3J4WQeC4L22kyTp7nTZF0dpJd9quQyu5RknXh9eeo1yri
+ eDvKagw79/43DyzOlTBc9dGm1kbzA/L+hikdrr/Sc8WqWel9E5ncyxqKxhWzmQjH
+ Sh+GHjP32Eei696c6W4/wsJ7GfoD5/aEuzM5/926Gv+czQlzgE1jyJiBbspELeen
+ UR+aVQ==
 Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com
  [209.85.222.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnb3c8kwg-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryjum1-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:05:59 +0000 (GMT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:06:04 +0000 (GMT)
 Received: by mail-ua1-f71.google.com with SMTP id
- a1e0cc1a2514c-9a1840dc0f2so358459241.2
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:05:59 -0800 (PST)
+ a1e0cc1a2514c-9a18b54d56bso396867241.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:06:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797635159; x=1798239959;
+ d=oss.qualcomm.com; s=google; t=1797635164; x=1798239964;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=4PfG/JnY0mRDCfkQVombpBnIGuAUCd3i69E+iLVe3Fg=;
- b=bQOmuT77TASsMA4Sio/mBM6UdztYjEncqEnK1uIiQ0gWbVdx3m5qD1QkLd+LsoIdmD
- 92DBDns4RYLqoId9lZIljMmM2i2U8SmGg8hp2c36nYYaiUM48X5niJz01cdXgwIGVnx4
- dJof/LD35oNlePuyOxKvLuM2AVRMqCMkDTbCFPYgTWr1+BF/bCFsODJsqxcpE5tFTyCI
- MAcGDlVn69Hi9eES+dVRQB38GMqcuxzOdorbWvVU1PcJ0XKTvMdfHpsLs0eNuTc+q9ce
- cMmu0SNKZIK7xhDOLzMGCeEouj8gRu0COkr3NZuyXxMq5WGDy+Lpy4aN8PItS7PKoPGu
- USiA==
+ bh=ayKMWe5dB2jJPYGR/1WDzhH8i345KSy1s149jtkD2o4=;
+ b=LI+LnNuHuBOqKmG2TDlWrfrBrA2V0cKszObbb6sS3DJ6yqWxgW0N4Nc5bVDfmM8GCm
+ raZGXm7Pvkde5pnDUVtmH9G7tTxlvfFENV9L7dQRQpPEqMAcaiwFJm2NHCf/RSl0h7Zx
+ ld1/AIiCzIWjnULTmcJXJrINOIeIxO2PefUHZUP1odrUTrYGNprf9Qy9dYVjMuHDtKYC
+ S+0G8Ub7uic1kQBe34q/Oz02jk+SgKdx6iQFW+eO3h9mzhr8cxd4VhUq3IyRLU1yknS2
+ Qv8cEOrlQJzrPvsljnyGF7qpnl36hHkDUZC0WOnHAFnqpGBuWMXQOYo01+nOuOO/x7Hb
+ Fv/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797635159; x=1798239959;
+ d=1e100.net; s=20260707; t=1797635164; x=1798239964;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=4PfG/JnY0mRDCfkQVombpBnIGuAUCd3i69E+iLVe3Fg=;
- b=m2Axs+fXFro3awNOP+7W28bmWDVi3TDiI2N5Autm+4L//YfZLzFbpxKii2zMEWWJdI
- u6YdI8JF1p0zF88gvuYXmWuujpOT5GnOk6ZtqUIoFVMYChdyehU6/dSC+AO5K+MqYz/Y
- DlNlySdwVQUMjYGp6rctO6DsnatuOiwq+16g1n6XLr20fjZyigx8qiSf82kOgebj+KOG
- OH5A9PlFJUd6eLWAr8TPDkxdQIozaHNFn2VzGZzKVYc1DpMbhg/E0Ky3bBTYt6zQtRz4
- gkLUmfzqhGWQffNF4+UdOvL8/wvNPSBeyc4dDfHZLjwzNH9U6hAeuxoBEGhgJpywcPB6
- 6YFw==
+ bh=ayKMWe5dB2jJPYGR/1WDzhH8i345KSy1s149jtkD2o4=;
+ b=HIw4OhjpJ593CB5KkkTYqsD0JLqzH20RmPkpUk0y5u9kfJBL5gyy0iaSjXK7F2va//
+ eG8SizHuVw/xhV/W71s7yyKW/Rh5wT1zvy7OWNLHdeb+WUMdKoVuCiXgu3HDZfUP2+FO
+ QEu9OBCJYY600ODcTSjoqmL9aMwaRTaht0t4eGKJC6uGrspdJU9Yl8TQFMOXDeHdruzv
+ CVVJPKqMkFlBugiCLAHSKf6uQMcS0kKc+A7iHCGeOo3aatwKqoMX3xyltbGsjf2kxWWi
+ u5mLhl3A3lCH37AJEEbFf6pTMeEQcaz+Ce/Bo9lpeacUZ8R1Rrd9seAOkGtT7+jCUmdB
+ JBOQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFX1O/6/1jtsdqj1G2Ar/UttLUt/jOj6h5kJPYw/b9fsdBa9XPyaEiCHbGvVdLe0/Q7uAPGRcIwo34=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFPPFgTtl4tjOAjO2DdrAr4aurX2i9fH65sgvGo5+rA8GNuJ3XC
- Z7aECqLzI30mCqwczd/K9kH5aGohqzP+oQ/R3GfWroFkn0svaomDz8OrPBXUsGC3m0tOo0dEct4
- t1ZP0UzqfxzK64ELuYDJesO7aEOcrPL0PmWoxsU3gB8LxeXTo5PBetNvkkjyEPbg1SN0V+Ek=
-X-Gm-Gg: AZFdTZfolY0/HGRsgj4m2VsIFmVbcD3QZPD3QlZpysuy8dbM0RwMbIuofmYSt/GxdpS
- NDWYXZIz7K87MZY0iwoFKdx40cgXE4fImsSBNWTzLqNYIZMVyY2FNVA3wGQKmzQbVw5qMdqNcnQ
- i2ImA1zksKbzUg4p4WnnbLQhqBXO4W1VWM825mvvTJ8nvz6m7yxDBAsP4232sXPR1eyiQESLRwM
- tqQOx4mxuw2yD+XwnBjnxMGPHeVjmqKx3R9Auzo90zEvKtZmmGnRH1mtQ6h5RUol4+zEn6WKG6i
- nsKqfqjqUrHI+VoI1ThYFO4hBAzx3jxNqa/mIgftZz9kqEkcfQJD8FPPsfgRsec9mKOc/Na8+95
- oKzMEnZcqzLCi1e9VPrHwJKeg8YyZ+CayFTIdhE6N4kTk+aAjBdPee0q5gTBEsQoFVojY1i8jn9
- hWeNen+sbZv5Yrr988il6MVMZIJdO7D/6N70mIkJz+Mg7f7v011JV1Xa9W/H+Hhez9Lhy36/3/
-X-Received: by 2002:a05:6102:512c:b0:7d2:d45e:5c9d with SMTP id
- ada2fe7eead31-7dd90868d36mr56458137.13.1797635158501; 
- Fri, 18 Dec 2026 15:05:58 -0800 (PST)
-X-Received: by 2002:a05:6102:512c:b0:7d2:d45e:5c9d with SMTP id
- ada2fe7eead31-7dd90868d36mr56367137.13.1797635158051; 
- Fri, 18 Dec 2026 15:05:58 -0800 (PST)
+ AL+hErFMtjhsVJp6LgL1FqOZ7z5V0sW1U5QyN/tBUP4qgdWEyrFt+fx0Yqb7qiXPJ/5+/1bWb+FajovX9LY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEar3B3Ci85UdguOSUERYA6gOFhz6Li2MLQUQC2SqONJ9AXf1oZ
+ I0blJ42mxViYtWdM3rSCLJf2pWXOXPQCkzabi9RC0j06a+znfnlRFv13mucmR8wpwNvIbGS0DcB
+ GezfH3WRfOGJjlBcencWEdDAbLigKC13KRYSyhF01l2Ejz3ErcVrmSrOC77ixFuIof/C5p+4=
+X-Gm-Gg: AZFdTZchb+pCILJ3ArR5C30ewrjjU4mhTT4bdpZTDCk6e/eM9/BbR2dncwhD3bwEnv6
+ lYdDvHXjYTfDQZ2QkiMZ4Jtfdl4UkJmS21rgIbdhAr3j1Daf+FFv5y4CtyhuuxrZU1uM+zAz3zf
+ rtFnhgw7GpwOb1ivxdKhJk//7MkJRnQ66uNgxm1rhX0EJq5nRBj5u4dgKwziRDFFbKw2CvJrXSQ
+ e+pC93UOESDdFcKn7UV2ewaFFuKkXMcsc7lXHEs90aDmSDwvPzDZRWOgoFq16dS8k/GC7vmyCQ7
+ ps/kdhpC+LmBKsg2sr94BsEDX1OGWl0UAx3EWIZ9t2HWPebWIXahmRTimPoE88a3og3Z2YbyUrq
+ FQJu6fHrRQ+mmQB2Xtf8EyK+DGPMaLgrZwY/nhXrkZpzjdLFHuyWZQUsgOZteYd68NH15fROKPw
+ Vpe8HtIsOyNbT8wMGfaSB8EwwXKVyW9qJpcJuqRWtThWox6oZ1pZb8jBttXQ3YqLko5yIhBXmh
+X-Received: by 2002:a05:6102:161f:b0:7db:58dd:b9cc with SMTP id
+ ada2fe7eead31-7dd908c4c18mr61842137.31.1797635163690; 
+ Fri, 18 Dec 2026 15:06:03 -0800 (PST)
+X-Received: by 2002:a05:6102:161f:b0:7db:58dd:b9cc with SMTP id
+ ada2fe7eead31-7dd908c4c18mr61787137.31.1797635163163; 
+ Fri, 18 Dec 2026 15:06:03 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.05.56
+ 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.05.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 15:05:56 -0800 (PST)
+ Fri, 18 Dec 2026 15:06:01 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:04:49 +0200
-Subject: [PATCH v16 05/70] regulator: core: drop the supply event
- forwarding when registration fails
+Date: Sat, 19 Dec 2026 01:04:51 +0200
+Subject: [PATCH v16 07/70] regulator: dt-bindings: qcom,spmi: document the
+ regulator modes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-5-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-7-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -132,42 +132,42 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org,
  Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1476;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2284;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=uWyssFfwPyE4ZNyjTAcmA/vwmbpaafpkMM3D2c5JCvI=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bqHvnGR9z3da6sUzO92HL7wvFTrsE8evvncj5a8XDNf
- GU+Vc2VnYzGLAyMXAyyYoosPgUtU2M2JYd92DG1HmYQKxPIFAYuTgGYyGUz9v9Z2XEKnBast6cs
- +uAf5vfeZcKKtbc9Hhx/o+36TdZ5weKumL2cn4yj55gJS66cKrSpeIP3uqVxSd2p7OxqxbKCPxL
- /mMdUu/j8CMjOuNgsF60d1Pt0GYvza4dGWa51svkT6kyTi9PrrzCb+glkc9ocLK6+yJCXkef0/n
- toYujs/1ZLz7TNktrG6/vtUu7N2sXT2h7MOlNR5JyfX/HVmWvBpw9H/FfwLC4InJylGmaq3ffHb
- e+rkL/qDNxhL82nBTkcOfTg5IvjnxNLGVjmVzXbCLXOzZv/lU3trP1vrXPieefiS6pT2x/OeqP0
- 8CZjbNKio46SCo6zZKVuPeGt3Fcavst2QfyC5QzXW9iTAQ==
+ bh=SPn8kifcOqVqEhGS8cGyVyMu7Gq7GPQQ7KBR9PDh0RM=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bqHoUGxvD67pnP7dIuPWtxF9i6OFsvk+tFi5fujY9lz
+ /9MUFPrZDRmYWDkYpAVU2TxKWiZGrMpOezDjqn1MINYmUCmMHBxCsBEKlM4GJqPnL/R3tylNKHr
+ 1ez9BbWPwvS+Rmtar7D2DeZ5LmEi2Ds1vOO/8WfuB0/3/F4Ypu7P2pBr4PSmvOnSio16BrwLt1T
+ +4Bb5ucVS7vqGByq/Z/84ceFv4c9XkW1yu6Q3tlwPM1kpuSJgq09rfVVLVMnkhqcWU4LnZ7Mvmr
+ f/xYPmgv4NJVbvZ24sL6465nIt9VCu43W3wNZbwTqp1851/0pwmzCDYU7er8IcZbauE3rtR5qjC
+ qUfh7PaJq7LZM+7KurIetvUWXd2Wk375oNMPEyVrFlfuxO/1bKbiF4QTjV9YxlgLKe05Z/XhuMX
+ tBRZzXVdzFd3f1pSvuBavmlEp8VEz+lzlzC0WHzwKU0FAA==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: WJx3IaJBpQDiztXG_PbWA4N9G46cIhw4
-X-Authority-Analysis: v=2.4 cv=Sa9i5fRu c=1 sm=1 tr=0 ts=6b25bc57 cx=c_pps
+X-Proofpoint-GUID: K7x5uP0V5qgSXj_ck92ftY_goYEOai53
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX/yG+5m7KSp83
+ rMxfcCuHM5y0lCKYEm2znStInQd14HXN2OuMx+L7p/e23dafeSntYgOzVwdLbXmbhMgH0x49wKI
+ 3Ge496D0LggVXxVBWIeINTTu8zSD8gBRRoVPmK+fuuShVL9Qpr2WH/cL8fAPit/HTVlkQXbRQff
+ yJdCwA21JCnxuSfwPW2j5DgqjppQeT+daYyC1KCwMV6YuyzoAHIpNcKl/qb8UHI8psfd49Nf8zD
+ qoE4XYNl2f6kw41n6BXrbW44m0nzi9E2rcFIibTo8mzMqYpUDycbG4LdkzHFuAPdqCKx+f6RqlQ
+ cBq77cpUCpF0PtZj9V6mnwQv/N7B/M54yuV4UjgJNrkUpjoTOiA+UedlqZggrUOpXxf1vA69ZTq
+ 7T12aMePQ3dlaSsCeqsFZoZkBV4DdY5ao7q4/HiXkshEtB2fX20AaVWbLHfPv/uQEPn/KVMGmFJ
+ LpoWJz+TXb0NUdySeUQ==
+X-Proofpoint-ORIG-GUID: K7x5uP0V5qgSXj_ck92ftY_goYEOai53
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfXytl0XuxeHkPA
+ hNTAvwRTgcOwY7Fl3iwGtSXn4YZ0K4pzI5LM7G+QPqDx87jgmqKNj3xsCo4rVAMAPDZpl+KaL9N
+ cPpeqhofQJI6wAaMKF4MfRLoEhKWUd8=
+X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b25bc5c cx=c_pps
  a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=y_Mdrpg5IuBuByT15vYA:9 a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-GUID: WJx3IaJBpQDiztXG_PbWA4N9G46cIhw4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX2a7KLZgzZViV
- XS0lFgEuhC9ExjOXty9jLoGGSJ0ynFKtaatYlezVFKFbeI+gQTOMdNdE1Qq1l8qXWN7X+ktAkGb
- vg2W4DR8o4yO8TJZiTd7Wyg4pbyynMo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX4iROPQxhOSKM
- 6nYeq5mevNTyxl7MggLkET5SE/iFRK33Ffg/5DIrVxcfmd7pb2Pe13XLrmwjj029NoutxlVigQ1
- fGhvIwRoB+GuUJmDl1vAF1DAlY0CLIxoXZpdtHLkbS4Jv5UCcdc+dtD8YF+VawoV+Kh/o+WB7PZ
- rHF6nLbFZhXFIpDR1XKkukC0gkMYyKotIgMPWKu61tKCORehN/BrxUyhFLzByB3Hi+r3dRflcnZ
- goD6R1dEGZUMnrydDIkzSyLvVxx35GidM4Yq0D924XI5QeceSJOYfxPjSpuZWIR1SbL9hF8tfyR
- K6Jq1PnKV43qhhzRCtO6t4b1lEOitemBH5mFz7ws01uhId2VnMbEzWbN5S7Yui+ihVEvr0H1Ryr
- 6/Aq8Qd7yNJz1mTRoD5u+9iKOv5P0PPFZlKaUjE6sNx5nB/QQFnM5X0LDO5PYBfkKlSlByK++d8
- hA+DLujdEHXJu5fMlig==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=9bCsQruBRjYJu1ijA2AA:9 a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 malwarescore=0 bulkscore=0 lowpriorityscore=0
- priorityscore=1501 suspectscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -189,38 +189,62 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A regulator that needs its supply to set its constraints, such as one
-in bypass, resolves the supply early in regulator_register(), which
-also registers its event forwarding notifier on the supply. If setting
-the constraints then fails, the error path puts the supply but leaves
-the notifier on the supply's chain, and frees the regulator with it.
+The driver maps regulator-initial-mode and regulator-allowed-modes
+values to the PMIC modes, but the binding never said which values
+exist, so a board wanting to restrict the modes has to write bare
+numbers.
 
-The chain then points into freed memory. The next regulator allocated
-at the same address and supplied by the same regulator - typically the
-dummy one - finds its notifier "already registered" and fails with
--EEXIST, along with a warning from notifier_chain_register(); any
-forwarded event would touch the freed regulator.
+Add constants for the three modes and document both properties.
 
-Unregister the event forwarding before putting the supply.
-
-Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/regulator/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../devicetree/bindings/regulator/qcom,spmi-regulator.yaml  | 13 +++++++++++++
+ include/dt-bindings/regulator/qcom,spmi-regulator.h         | 13 +++++++++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..d65b75c48006 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -6392,6 +6392,7 @@ regulator_register(struct device *dev,
- 	regulator_remove_coupling(rdev);
- 	mutex_unlock(&regulator_list_mutex);
- wash:
-+	unregister_regulator_event_forwarding(rdev);
- 	regulator_put(rdev->supply);
- 	kfree(rdev->coupling_desc.coupled_rdevs);
- 	mutex_lock(&regulator_list_mutex);
+diff --git a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
+index aea849e8eadf..c6299233ea69 100644
+--- a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
++++ b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
+@@ -43,6 +43,19 @@ patternProperties:
+     unevaluatedProperties: false
+ 
+     properties:
++      regulator-initial-mode:
++        enum: [ 0, 1, 2 ]
++        description:
++          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
++          For switching regulators HPM is forced PWM and AUTO lets the
++          regulator choose between PWM and PFM by load.
++
++      regulator-allowed-modes:
++        items:
++          enum: [ 0, 1, 2 ]
++        description:
++          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
++
+       qcom,ocp-max-retries:
+         description:
+           Maximum number of times to try toggling a voltage switch off and
+diff --git a/include/dt-bindings/regulator/qcom,spmi-regulator.h b/include/dt-bindings/regulator/qcom,spmi-regulator.h
+new file mode 100644
+index 000000000000..0566fc9e67bb
+--- /dev/null
++++ b/include/dt-bindings/regulator/qcom,spmi-regulator.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
++#define _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
++
++#define QCOM_SPMI_REGULATOR_MODE_LPM	0
++#define QCOM_SPMI_REGULATOR_MODE_HPM	1
++#define QCOM_SPMI_REGULATOR_MODE_AUTO	2
++
++#endif
 
 -- 
 2.47.3
