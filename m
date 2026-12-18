@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41506606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C03606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=Jd1c1y1x
+	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=sfwSHSlr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C17511358D;
-	Fri, 18 Dec 2026 10:50:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B756910F102;
+	Fri, 18 Dec 2026 10:50:37 +0000 (UTC)
 Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 736B411358D
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:50:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8814C10F102
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:50:31 +0000 (UTC)
 Received: from fencepost.gnu.org ([2001:470:142:3::e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <j@gnu.org>)
- id 1xeVXT-0008At-Gl; Fri, 18 Dec 2026 05:50:18 -0500
+ id 1xeVXe-0000XF-Ll; Fri, 18 Dec 2026 05:50:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
  s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
- From; bh=UBUH55ugl7rxwyJFDvZDyeE9E4WOsugVAhH+sCBFUxs=; b=Jd1c1y1xktQD6NP1IfTg
- 8LC9C1+8+bbmiiQuIELdOIW1bJ8G8zXAdTq847o4AZBF2drqzQWRVbLinMuPtaku3do/cpO1V7W7k
- 8Lo5xcJr8U/ac/yCocjTVmDbb8N0G9saz37tn51JP9y9ds0cQDNvP1YMXe0iyD4JO95FA5f8GTewT
- w2E86kKgSlj4LwPy4CKITtpMOEm0aDLQ1P6YkUJYzMceN8PRB8A4MeJxnbF2CJdd+8zJ1ARGQfcRR
- NoiTPvxWBzZGGq6MVmd6ApfKU9dafmZ3HP7xykmlhn4CxzbnJqtZgBc5Bl7ZJmI4WjyGZSdFZGA3L
- MLKryfXBjwxpcA==;
+ From; bh=TktLgPL0gntYuugmL0sEm892IW1txiCQgZ3/UjjxRZ8=; b=sfwSHSlr9SgyrXGE6KnA
+ ep4NYmE+stzEBiqWYq3zGoc4yfBPy1pVtFVxNvmTmYXbOClzEw6Mq9osBUv0czecOU8r/cXKqiqm6
+ HfN699BCQziggPcE4GPbuKo6raPng9P48bOx8qPOXzR0Z0W93s8oX2MDz2hF1NuxJdA2hpQ0fUUVq
+ 8hvRmsWztxX3DRXno/4PjpyMvaZpUgewdzBxxVoP/XDDCHlVZRXjHSaHeAYpBOhznG64bPF02nrUN
+ FlBtgISeZ0BGdbW0uEvufVseZWnNNSNSymDmsCzilpnTXyzt87a/oSAczxV3qc8nBw/tH16wFKvPs
+ 7RPqYfCyGv1E3w==;
 From: Anush Veeranala <j@gnu.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -32,11 +32,10 @@ Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Rob Clark <robin.clark@oss.qualcomm.com>,
  Scott Wells <gscottwells@protonmail.com>, dri-devel@lists.freedesktop.org,
  linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/3] fbcon: Keep a framebuffer's blank state in step with
- the console
+Subject: [PATCH v5 2/3] drm/fb-helper: Keep blanked outputs off across restores
 In-Reply-To: <cover.1797587418.git.j@gnu.org>
-Date: Fri, 18 Dec 2026 16:15:13 +0530
-Message-ID: <70c1e3d40cb8a88a1df81b41bd9b3366c6242e62.1797587418.git.j@gnu.org>
+Date: Fri, 18 Dec 2026 16:17:02 +0530
+Message-ID: <ee6630267681ba7259bd15a0ab30f7bbc7c01f7f.1797587418.git.j@gnu.org>
 References: <cover.1797587418.git.j@gnu.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
@@ -61,54 +60,148 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fbcon blanks and unblanks only the framebuffer of the console in front,
-and ignores a blank made through sysfs or FBIOBLANK of any other. So a
-framebuffer can stay blanked under an unblanked console: after an
-unblank while another framebuffer's console is in front or while the
-framebuffer is suspended during a resume, after such a blank, or after
-fbcon gives the framebuffer up and takes it back. fbcon_switch()
-doesn't unblank it when its console comes to the front, and a key press
-doesn't either.
+When fbdev is blanked, drm_fb_helper_blank() commits the fbdev client's
+modeset with the CRTCs inactive. A restore commits it again with them
+active: drm_lastclose() runs one when the device's last user closes it,
+and a hotplug event ends in one. fbcon isn't told and still counts the
+console as blanked, so the display stays lit until a key is pressed.
+Opening and closing the DRM device, as fwupd does, or plugging in a
+display is enough.
 
-On atomic DRM drivers, the switch's fb_set_par() and pan light it
-anyway, but in the first case fbcon still counts it blanked and skips
-it at the next blank, so it stays lit. On a driver that keeps a blank
-across those, it stays dark on a console no key press wakes.
+Remember the DPMS mode of the last blank request, and on atomic drivers
+have unforced restores commit in that mode. Forced restores, from
+fbcon's switch back to text mode and from sysrq, still light the
+outputs, and set the mode back to on. Have a hotplug event restore
+unforced rather than through drm_fb_helper_set_par(), which forces the
+restore while a switch to text mode has left FB_ACTIVATE_KD_TEXT set.
+Legacy drivers keep committing with the outputs on, as their DPMS
+wouldn't apply a configuration that a hotplug changed.
 
-Unblank the framebuffer in fbcon_switch() when the console isn't
-blanked but fbcon's state or fb_info's blank says the framebuffer is.
+This depends on "fbcon: Keep a framebuffer's blank state in step with
+the console", without which a restore can leave an unblanked console's
+display dark.
 
-Claude Code (Claude Opus 5.5) helped me write this patch and its description.
+Claude Code (Claude Opus 5.5) helped me identify the cause and write
+this patch and its description, in a session I started to find out why
+a blanked laptop panel stayed lit.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: bbb1e52402b2 ("drm/fb-helper: atomic restore_fbdev_mode()..")
+Link: https://lore.kernel.org/r/jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com
 Signed-off-by: Anush Veeranala <j@gnu.org>
 ---
- drivers/video/fbdev/core/fbcon.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/gpu/drm/clients/drm_fbdev_helper.c | 40 +++++++++++++++++++---
+ include/drm/clients/drm_fbdev_helper.h     | 12 +++++++
+ 2 files changed, 48 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 7720dfc80..cd438a9e3 100644
---- a/drivers/video/fbdev/core/fbcon.c
-+++ b/drivers/video/fbdev/core/fbcon.c
-@@ -2189,6 +2189,18 @@ static bool fbcon_switch(struct vc_data *vc)
- 			fbcon_del_cursor_work(old_info);
+diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
+index 415764ee0..63bc96cff 100644
+--- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
++++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
+@@ -105,6 +105,22 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
+ 		 * racing here, see drm_fb_helper_set_par().
+ 		 */
+ 		ret = drm_client_modeset_commit_locked(&fb_helper->client);
++		/*
++		 * Forced restores light the outputs, blanked or not: fbcon
++		 * forces one when switching back to text mode and then
++		 * unblanks, and sysrq forces one to show the console. Later
++		 * restores, such as the delayed hotplug's below, keep them on.
++		 */
++		fb_helper->dpms_mode = DRM_MODE_DPMS_ON;
++	} else if (fb_helper->dpms_mode != DRM_MODE_DPMS_ON &&
++		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
++		/*
++		 * Keep blanked outputs off. Legacy DPMS doesn't commit the
++		 * configuration, so legacy drivers keep committing it with the
++		 * outputs on.
++		 */
++		ret = drm_client_modeset_dpms(&fb_helper->client,
++					      fb_helper->dpms_mode);
+ 	} else {
+ 		ret = drm_client_modeset_commit(&fb_helper->client);
  	}
+@@ -130,7 +146,9 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
+  *
+  * This helper should be called from fbdev emulation's &drm_client_funcs.restore
+  * callback. It ensures that the user isn't greeted with a black screen when the
+- * userspace compositor releases the display device.
++ * userspace compositor releases the display device. On atomic drivers, if
++ * fbdev is blanked, the outputs stay off unless @force is set, which turns them
++ * on until the next blank request.
+  *
+  * Returns:
+  * 0 on success, or a negative errno code otherwise.
+@@ -146,6 +164,12 @@ static void drm_fb_helper_dpms(struct fb_info *info, int dpms_mode)
+ 	struct drm_fb_helper *fb_helper = info->par;
  
+ 	mutex_lock(&fb_helper->lock);
 +	/*
-+	 * fbcon blanks and unblanks only the framebuffer of the console in
-+	 * front, and doesn't count a blank of another one made through sysfs
-+	 * or FBIOBLANK, so this one can be blanked while the console isn't.
++	 * Record the mode even when a DRM master makes the commit fail: fbcon
++	 * counts the console blanked or unblanked all the same, and the next
++	 * restore applies it.
 +	 */
-+	if (!console_blanked && fbcon_is_active(vc, info) &&
-+	    (par->blank_state != FB_BLANK_UNBLANK ||
-+	     info->blank != FB_BLANK_UNBLANK)) {
-+		par->blank_state = FB_BLANK_UNBLANK;
-+		fb_blank(info, FB_BLANK_UNBLANK);
-+	}
++	fb_helper->dpms_mode = dpms_mode;
+ 	drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
+ 	mutex_unlock(&fb_helper->lock);
+ }
+@@ -372,6 +396,7 @@ void drm_fb_helper_prepare(struct drm_device *dev, struct drm_fb_helper *helper,
+ 	helper->funcs = funcs;
+ 	helper->dev = dev;
+ 	helper->preferred_bpp = preferred_bpp;
++	helper->dpms_mode = DRM_MODE_DPMS_ON;
+ }
+ EXPORT_SYMBOL(drm_fb_helper_prepare);
+ 
+@@ -1193,8 +1218,7 @@ EXPORT_SYMBOL(drm_fb_helper_check_var);
+  * @info: fbdev registered by the helper
+  *
+  * This will let fbcon do the mode init and is called at initialization time by
+- * the fbdev core when registering the driver, and later on through the hotplug
+- * callback.
++ * the fbdev core when registering the driver.
+  */
+ int drm_fb_helper_set_par(struct fb_info *info)
+ {
+@@ -1826,7 +1850,15 @@ int drm_fb_helper_hotplug_event(struct drm_fb_helper *fb_helper)
+ 	drm_setup_crtcs_fb(fb_helper);
+ 	mutex_unlock(&fb_helper->lock);
+ 
+-	drm_fb_helper_set_par(fb_helper->info);
++	/*
++	 * Not drm_fb_helper_set_par(), which forces the restore while
++	 * FB_ACTIVATE_KD_TEXT is set in info->var.activate. fbcon clears it
++	 * only when it next draws, so a switch to text mode while fbcon is
++	 * suspended leaves it set, and a forced restore lights blanked
++	 * outputs.
++	 */
++	if (!oops_in_progress)
++		__drm_fb_helper_restore_fbdev_mode_unlocked(fb_helper, false);
+ 
+ 	return 0;
+ }
+diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
+index 7575aaf34..7f598d9d2 100644
+--- a/include/drm/clients/drm_fbdev_helper.h
++++ b/include/drm/clients/drm_fbdev_helper.h
+@@ -187,6 +187,18 @@ struct drm_fb_helper {
+ 	 */
+ 	bool deferred_setup;
+ 
++	/**
++	 * @dpms_mode:
++	 *
++	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
++	 * forced restore. On atomic drivers, restores that aren't forced keep
++	 * the outputs in this mode, as nothing tells fbcon that they turned
++	 * them on.
++	 *
++	 * Protected by @lock.
++	 */
++	int dpms_mode;
 +
- 	if (!fbcon_is_active(vc, info) || par->blank_state != FB_BLANK_UNBLANK)
- 		fbcon_del_cursor_work(info);
- 	else
+ 	/**
+ 	 * @preferred_bpp:
+ 	 *
 -- 
 2.47.3
 
