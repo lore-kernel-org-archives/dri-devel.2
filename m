@@ -2,100 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE89C606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65493606A334
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRJk1B5Y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OEbpnC6h
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gzYiqzHt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N9OeAphm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A822113945;
-	Fri, 18 Dec 2026 23:08:06 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6928810F2B0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:29 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96693113A33;
+	Fri, 18 Dec 2026 23:08:09 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9BA7010F2BE
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:35 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIJa9dn1558368
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:29 GMT
+ 6BIJQUrQ3678699
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=; b=nRJk1B5YJsKNdEPL
- +NMKDG0/VjpmjgZ7x2yFLUWQF6n9re1W0tEoP0RipKv9kiuPPbTYkFKHgfnWvAs7
- YDlSLTW1USDyRtoN4EDGgAFHwHLhHsBpM/c0Ky1Ties3+tZ7HgPol+rk5JlhxbTV
- LM91URTYinwyshpNeoktSuLuBrS69+j5XdtEDt+1+QGB03GRKA8oCrPYGoOm3HTB
- j2N9P7PkAvMWqUAQnEqiAYLm8exT0mddQaOE9LAxuDTdweCVtw0bhVBeq8nHofoq
- RNMx3OCUVZOZlhkTlaMmCjeXDAf/kmgeF7uNdcfBqPAIGWMHJO1qKSrl/5ZPcNoG
- kn0Yug==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnb4r0ksy-1
+ nqudcQB7uUJ8zGuOk9xK9a5w0Vw9Npr+XUnM297xUks=; b=gzYiqzHtZMa+Ozqh
+ 54lCKSVYEBG4g53cbQfSJyTk4k3BFPKIlbvRL8VWZu1HcmqdfrEXf+PQzNkzsK0P
+ Wg/F/aLoQm1SLMp/ykFCTvePwjp0T/37ypy/I3ii/XqYD1NyLo2uCxTfl19nEG+x
+ YuAQugACCObQX2xqgSTes72EH4QmbTAagN8kg/VJlnU4Igmh0BEvJ6hpkfPQDiCP
+ LDSjj0Re7BzT3TL25BDSZgWpcFAEoqQIdjgfj69S8VVJHbaItX5Bl+VEBJBmGv+A
+ +kIMuBVFwoFYv1IW1UXWc+CDoVAg9obXyKp/jRFyhMLqb0cXOpVR0rtAca8SPyzz
+ zDj/Jg==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn8hf1897-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:28 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-55db3f05536so43085211cf.3
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:07:28 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:07:34 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-9495c71055bso550211685a.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:07:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797635248; x=1798240048;
+ d=oss.qualcomm.com; s=google; t=1797635254; x=1798240054;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=;
- b=OEbpnC6hLn7bKDHVDBH3w/K58bHJKr8WCM6h7nYgd52kovoNNB14+YngIICPgBcxal
- OA/HnHftcCKlJEP7KdIi/l1dxYM1lDbzSStrYwPvKWdauDebtRoiHykHp2pXIHdmOHpc
- daYLDaM8ytZhW2OYVwgD0mZJeJ6NrJOv1pRQm2/aDN0m3jFX1X9LU28J90Cb/8E04loq
- 0qnXQyEWxWoFz+O9SiNmYkdEjiTdu76r9EYDmR1kmtPUk4ZYvanPDGISsst/H2BY9AB9
- Fzo90ur7wzkpkxIlMSyfAZc+G4o/wQlbHhB6pEEeUMuqc4uGGienoyove+JMJLVHDdzy
- AglA==
+ bh=nqudcQB7uUJ8zGuOk9xK9a5w0Vw9Npr+XUnM297xUks=;
+ b=N9OeAphmaSD/M8kG2baDl50/o+QpQrlrp9B2xDM3oK3SOBXHDTaJqWNEGQQqw9zqoX
+ k6ACYBZGgdxFnWZ6JCQ54YRZhF9/xocPM/PptRoZU9s/6pYQ1uDAM8k3mBWr1mipm3lF
+ 5MVNaW92KrmLnnvC3Bqh4Ucfq44QjtsMR/2AvNjYbqmFeUru8Zy396iZL7mBC7zZ+l5y
+ yo/KhfuS7w8MAncVJ/scCu833MKiBJlL+9uSSH8Qi2FBNY9/kYvzMKb3AUY6C+eoDmIR
+ h2/zvjS8zoQcA78l+1uHL1MCMRXZo0HVv3b9aKgbwE6qYOYpuMad+Qnub/MfMswTzxkw
+ wMQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797635248; x=1798240048;
+ d=1e100.net; s=20260707; t=1797635254; x=1798240054;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=;
- b=2c9bxmMR2lIN4bZdqH8SiE2bpEZn2hoUjavjhWblKhAQkWyw5n5VZh7tXQ4x2SL77s
- sbFVxd9k1FkbVnSrFxeix4hv6Ylpx/VI5BBWbIcPz+hN9duyqduWf4eZTd5b4XepsLzR
- 19AkpqaH9fH1wbAxJgVMZr+5nMcASUFmiCQYvbGKqBIiQzccxXWAYQkJhmAsimhfCzOZ
- Rxq/+MgEBpH/2ezLtC7EU5jTBJNNd9CqGwNbUGUAGdZQL1SaGD8eKeiViK3UaA9Lv+uF
- YuiiMXHhD9h4icyZj6lv/Uclu0pYuTa5ZtGQBf5z8c+Si68UYO0nYwlEkg7sUcAORaAX
- UqdQ==
+ bh=nqudcQB7uUJ8zGuOk9xK9a5w0Vw9Npr+XUnM297xUks=;
+ b=Tqi++q/bG0L6qtL+iMiFXepOUBbTJ/rvVTVZuICEzdyFRJfAGEkRE24fsPH58TuZ78
+ aidyeglM/9uNZ+czhG/O+DCyC8TkZ2RjX2Qb3ZjIXE+EbpLQ0lVIKfEskH8yL2ccFj7o
+ wIN3SmB2v1v1YN4Yor+mv44Ql9z789C8iPvJg5dg8Umz1AJcfmp9SSd9dDhWjTZJzoZA
+ Lpbx9I9/orJvi3LRkLdkjNwYQh0Kso6vmniob1GobiSr/MX73h1UGu+TV4AQsLYN+yeB
+ CDY+25cUR3lCvZbydJpTxMJ7VxyBd7pd2wT0lZo5aMHeTjsBaeciqFK08hOqlqjA5xoF
+ w8CQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGwYggtq8iCdjv8YThDYecmLCptBYRFyHKaBqDJw56gkJfiA6LXWJmoGdLaFs1fHdnJli/r8cMgHqc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGJjfFo2WcdOdMAu1ZeBTCrQGRxfgiO/MmnfPsYeT2+XADppSgx
- H19vNLjDeTQ0QHNmDGuv57OKRDr2ONCtrWc8LE/GqzDmcKqMd+DVklnr8CUkP8tuOL1201mV6bV
- gavyd14cktoqz2JsybIxBIMqrYvDofegiTWR9tdpR+MD2pSuKN+IPDYwBnXhNOikpJ0+utZw=
-X-Gm-Gg: AZFdTZfU5JugKINtPxVppPGC50BGp1h/WtLOjJgPsW7IETEQJM9ZiS09c1lnzf5p1wa
- RZYsQggpAjOoUEV9sdyV5lqoaSMfikUvn/CgUhJJ2qxJuQ1uteNbwxFWez3fkMOC+NmFpu1648K
- 5OVbPthe4sPt/YZxf2YgnJ8VWRBs0OqWkASuGwB0NVj7YeQ+p0LlYfpqC/SwcKlvIVFHdZaZqAJ
- myizsP5lGBQe+PwPvtxIpliVQ90MVRZ5uJfRfdgMtCtiHZFiT+JdNGBPsUOg0XVZnf+PAHunmOy
- a8zdHGqD48QiCWjvAzUejewhQHQnZbj8xeUqGVxROyrM3l2kxz9CRHuqjNX+1qhiSAFJn6b3llS
- evG6YK5FLqPR3uTnChbvKUQ8DjuxKDDI3U0bFJETKEE5vttLwM/UL+06RKGd0AYVCsXhLIkIsa+
- sMhNTAt8FDp2tceXwRGTHmG0mWEPceGncMPr6DebZk1SlCF/WIRqwTXsFf2aXdVk/o5Na5p3ia
-X-Received: by 2002:a05:622a:652:b0:55d:be45:fc8b with SMTP id
- d75a77b69052e-5606a48999emr1226251cf.8.1797635247526; 
- Fri, 18 Dec 2026 15:07:27 -0800 (PST)
-X-Received: by 2002:a05:622a:652:b0:55d:be45:fc8b with SMTP id
- d75a77b69052e-5606a48999emr1225291cf.8.1797635246939; 
- Fri, 18 Dec 2026 15:07:26 -0800 (PST)
+ AL+hErHjCufJoyRVELuA+ufU/JCmOU2LDoO+GLYVnV+p1M2taruT3zVFE/39i39exv8hm9fxiQ43R80X12U=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEr65kUdLh68XfgpuO+X0+LSab5QkgUCyR17W9DRbJ1J3k3/JpT
+ 8TCQ6ZnPX27Xi16rcAlh8nHzxAyUbFBjSkSE+xZnexbp3rIljNYhVWhE41hxKelnqpbaU6Fv8P5
+ eK7mRW36CoIR8jmsM6DUm8yCeWIDKlwAOLwmp9Nib8LwX9PKDem2rOL9bUR5j6sy7+jKdTQ0=
+X-Gm-Gg: AZFdTZeY0nBmdMdSvjV5x1CHafYI0WU3A0EIbrudY5YtS6JbX2fRCG5jl+UZA5qtrOj
+ Ro++jdkvTTm3LLTT5piYyZfScSo0SogV8aFbN3bojmrcMI76pTTBFJddOru+bLmFHQIOcV4SAOz
+ jTfMXankGiBODlibUx1w9Zlr8dmk7X8jHP781rDaFtuZ5XA7uJ94jIUERc8QbuXOqQmycgbLWED
+ k6Z9I1VRxgeL3m/zMs9oaDQtrwciucMK+566GMi1e+70QZ3kCAi8pDt/RQEVLtgR2x3BFKaDTyD
+ e1tjLKGCj5R1t3U+PHg2gFOY4pZkKCL3UWMDrfhBlam8H2nx6CE+pneFd9KwoBlNVnHDdtU7DSB
+ SkJwAZogKQsNgCscxzSzPRyNoEoXmRU4de5rMIL9Xj2cpFHMqRuODRepvP2wNpTr/+r3R7jftU0
+ VHUPPt381mG0t1mh5qdjS7LktB6zNb5fy1qMdUSSzg2KqD+7FP2ZvB9WeACUXD2G0AuuCF2OGk
+X-Received: by 2002:a05:620a:28ce:b0:94d:3f5a:f95 with SMTP id
+ af79cd13be357-951e1e42093mr1710485a.53.1797635253107; 
+ Fri, 18 Dec 2026 15:07:33 -0800 (PST)
+X-Received: by 2002:a05:620a:28ce:b0:94d:3f5a:f95 with SMTP id
+ af79cd13be357-951e1e42093mr1699885a.53.1797635252210; 
+ Fri, 18 Dec 2026 15:07:32 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.24
+ 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 15:07:25 -0800 (PST)
+ Fri, 18 Dec 2026 15:07:31 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:15 +0200
-Subject: [PATCH v16 31/70] pmdomain: qcom: cpr-common: add the CPR3 aging
- measurement
+Date: Sat, 19 Dec 2026 01:05:18 +0200
+Subject: [PATCH v16 34/70] pmdomain: qcom: cpr3-gfx: Add MSM8996 GFX CPR3
+ driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-31-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-34-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -132,42 +132,43 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org,
  Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10774;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=29087;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=GDljfCEv+bDdffP0nkc5YL7ZaMo9HBCNV2T+9fUQPnk=;
- b=owEBbAGT/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwu9W6T3lMiXb3g5IIcIogoC5+Jr5YjAMQqV
- Rp7smECbD6JATIEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8LgAKCRCLPIo+Aiko
- 1aT0B/j6/MNCpQ5dCCvp0v07iW6k+ihR+mw1upQQm1dAuIwhiqVgUN4M9/NRU40awSSb7MvMhv5
- JVbihS1zlzxkPX16sjm0NA0QvivvUkXp2F11iVRwp0vowYabmDCHpjiVP7sEcipWhQtQRkIv+9r
- /9rRznd8RJ3j6hg0yKrJ7DGjOM62gJ4Gtp4wtI0Z+CaHShZd6n1+Pe/qCCbTRKCEUOzQXFwsKN2
- WMkm1s75weCSZ7DgnrvrznvZG7cB2SnB6NRqyAS1oPVshmi6dwmoOIbLy6qcQ7QNbZKCMhuMkaf
- 4FbZlCd5dsuq2FlezMY8wt+RmGjzjPZCE67OzQcLdVoaA7Q=
+ bh=K67GI7IdbhtwGNVuBochdoVfzMy6T5YeJHxNFeFRlSQ=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwwlhqun3roPROTD/vmC4z7/3LzVu1jQwYkZ
+ 42j7QeqCXaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8MAAKCRCLPIo+Aiko
+ 1deWB/sHZfU7SbALtzVNwb0WHwSTydM9obj17Vj/DVlI7VxKwCgZY7QdXTUqLaiO+83xwo3KAEW
+ ScqvVGAheCzIuVcrvfa+xAaBlT4JqLfqoViHDuboL4ei4IAgUVgFx+aoQ7eyMyD61VC4Kw9hMdA
+ aT5/e9WozEOlgtBY/970qOIMLBwBaRD9+kzP1uKEdMFjmXNtKWITJO2HEDJJ61avjYBwfnNSR/y
+ qa5OjszqKjnMHlPfiHNVK748bUY5nNchAWscIQYlGkoWuLWjvuuhjxyBosidRdJKPM9W/u+ZXML
+ T3nxvI4+TBEAZwGVFjfQUqOLgOu80DgL2iea1zwGvkKYNjbn
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX0ZBPQsQ32sPi
- nJuGx5awz2cF0UGPNpGXJzXeKSHO2aDW5q8MYLmddFmytbbMtS2ufv/DxRmcSzPbmHY/7gtLttB
- vd/CypyzduiBS2Nv+5uXxde++aTloWs=
-X-Proofpoint-GUID: hpypwEZ9gH5JDVKSbyorqzGbi25vdh4_
-X-Authority-Analysis: v=2.4 cv=VIVIDNPX c=1 sm=1 tr=0 ts=6b25bcb0 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=J7Q/fwnS c=1 sm=1 tr=0 ts=6b25bcb6 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=3UzXQf8IRuRqeTsLwW8A:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX2SuKevlRDVvp
- Fr3B+FUrqkEe/8kllYgCnM6RbWbkgVJowNEfuBxncD7uAiFYLR60RTukhEorhPE71VlF5Ak1tAx
- nCB+2FMMC0bW36cBSL1l/18Wx8XfsprClUn1lEHbt2M1MJUa3/6+s8/cS/tJHQUYKf7O0v4olst
- bnWQ8KVUw04WIyL0s3av4jZgYTNAqY4C991fA3reZm9jqiVCmFyxxW4INKJm388QYCwdq/xgaJ8
- zxX6oq5e5jJnmkPCu4YvnfuiwiClwqmaUkVDMs09laK7mFnAY+nezLU6R/XD7/jN/CeSsWS2mpI
- otlomcKZwZAN6Ic9ppvx81REHFEA+EvHlgbpUpKuM69PdtmISk0sdeVck5HQGOfSrkyQORioeFk
- 3d+LsCJ41978/UZyVHafGPWEgTnNUlcVbi4sxyep5hGDDKy35A5sG+AQ74JLg2JIomd5j9zztT4
- Nz+F895UmzYC/gAcfmg==
-X-Proofpoint-ORIG-GUID: hpypwEZ9gH5JDVKSbyorqzGbi25vdh4_
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=tVI0ZWmoAAAA:8 a=LHxMbT_boiSXn0cB01EA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=-BPWgnxRz2uhmvdm1NTO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX1eU3HCJgKAvV
+ ILgqMPLDHPU+5mPtW2WlwFWDowUWp5rY1zYwPT6564CBXprJs+C8fAiEsm9rmbtGcJFxlsaSqLP
+ +kMFWmV/KQ8Bu7yfaOPx3p4vRO1cbrk=
+X-Proofpoint-ORIG-GUID: R9aKQkQMP5-87lXd_2VNfNprqxDH6DtZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX9xlHteMamcTO
+ TU/ZM0G5Obr2WO3doq960dmwhB4W8Dera7Y73UBYpdwTE+B+FkIIrfQHmv1JGLSDZ4rrUQPSPp0
+ KY/BGS70gP32rLEVPbuHAxBT4TDbJiwZu0GiETRY2QSdfBhelDWMzsdYVDztzbIy+yGBI7VCiXt
+ wIUJ8Vd97jzySU3jt1mP7Jc1rIxJN59lxLcKMOdj6JNOaNrSy+ABzDsS0HAkwhH+/ddt8vF9g2T
+ cw1OOS7BTfllxWzdHIfHuWkT7R5bMlzZzxIa6ttW9doan1WdVZ9+D+Dby+Eh3qoZIlLmrKHj3Fy
+ 267lDFWUb8BCgi7wNT/5pAI/NhmE07hrOCkptGeZXb/O4KR+SPqh22scVa+w3uSB42w4XaV6ons
+ 9V5RoTMNIZYUkLx+x5R2DGvPtA78TK7jhvcggD9WX8QmoPWPQd6pzTtLNQHGVIa/rk4splySl8c
+ VLyM+A+U0f3bnQuy28w==
+X-Proofpoint-GUID: R9aKQkQMP5-87lXd_2VNfNprqxDH6DtZ
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501 bulkscore=0
- malwarescore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 adultscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -189,307 +190,1013 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Silicon slows down as it ages, and the CPR ring oscillators do not age
-like the critical paths, so the closed loop gradually loses margin.
-CPR3 controllers carry an aging sensor to measure it.
+The GPU rail on MSM8996 is factory characterised. Its fuses hold an
+open-loop voltage for each fuse corner, which the vendor kernel applies
+through its CPR3 driver. Upstream instead runs the rail at a single
+board-fixed voltage for every GPU frequency.
 
-Add the measurement the vendor driver does, for the GFX and CPU CPR3
-drivers that follow: route the aging sensor alone to thread 0, run
-sixteen measurements in the aging count mode at a scaled gate count,
-drop the three lowest and three highest results and average the rest,
-then restore the loop configuration. The quotient difference is scaled
-back to the gate count of the fused value.
+Add a driver for the GFX CPR3. It is a genpd provider with one
+performance state per corner. Each corner runs at the open-loop voltage
+of its fuse corner: the fused value plus the fusing-revision adjustment,
+kept non-decreasing and within the fuse corner limits. The mapping from
+performance level to fuse corner is fixed per SoC, so it lives in the
+driver. The corners are built on the first attach, because their
+frequencies come from the GPU OPP table.
+
+The GFX memory accelerator selector sits in the TCSR. It is switched
+before the voltage when the voltage goes down and after it otherwise,
+so it always matches the lower of the two voltages. It is also written
+on the first vote, whatever the bootloader left there. A vdd supply is
+mandatory: with a dummy regulator the selector would follow corners the
+rail never reaches.
+
+Like the vendor driver, refuse parts whose limitation fuse marks them
+as unsupported. The GPU keeps voting while it is powered, so the driver
+cannot be unbound or unloaded.
+
+The tables are for MSM8996 v3.1. v3.0 has different data downstream,
+so older parts are refused, using the SoC version from SMEM. This also
+refuses an MSM8996Pro booted with the MSM8996 compatible, since it
+reports version 1.x.
+
+MSM8996Pro (APQ8096SG) shares the MSM8996 fuse layout and mem-acc
+wiring, but it runs one more corner (652.8 MHz), fuses a 1065 mV top
+reference voltage and uses one open-loop adjustment for all fusing
+revisions, so it gets its own compatible and descriptor.
+
+The driver builds on cpr-common and is derived from the CPR3 work by
+AngeloGioacchino Del Regno and Konrad Dybcio, and from the prototype
+shipped on the Linaro qcomlt-5.15 release branch.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr-common.c | 191 +++++++++++++++++++++++++++++++++++++
- drivers/pmdomain/qcom/cpr-common.h |  19 ++++
- drivers/pmdomain/qcom/cpr3-regs.h  |   4 +
- 3 files changed, 214 insertions(+)
+ drivers/pmdomain/qcom/Kconfig    |  16 +
+ drivers/pmdomain/qcom/Makefile   |   1 +
+ drivers/pmdomain/qcom/cpr3-gfx.c | 917 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 934 insertions(+)
 
-diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
-index d028dadabef7..107bc3fe3c40 100644
---- a/drivers/pmdomain/qcom/cpr-common.c
-+++ b/drivers/pmdomain/qcom/cpr-common.c
-@@ -12,6 +12,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mfd/syscon.h>
-@@ -25,6 +26,7 @@
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-+#include <linux/sort.h>
- #include <linux/string.h>
+diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
+index 04ea5b918afd..df91739064fe 100644
+--- a/drivers/pmdomain/qcom/Kconfig
++++ b/drivers/pmdomain/qcom/Kconfig
+@@ -21,6 +21,22 @@ config QCOM_CPR
+ 	  To compile this driver as a module, choose M here: the module will
+ 	  be called qcom-cpr
  
- #include "cpr-common.h"
-@@ -446,6 +448,7 @@ void cpr3_loop_init(struct cpr3_loop *loop, void __iomem *base,
- 	/* GCNT == 0 means one reference clock cycle */
- 	temp = (u64)desc->clock_rate * desc->sensor_time;
- 	gcnt = DIV_ROUND_UP_ULL(temp, NSEC_PER_SEC) - 1;
-+	loop->gcnt = gcnt;
- 	for (i = 0; i < CPR3_RO_COUNT; i++)
- 		if (ro_used & BIT(i))
- 			cpr3_write(loop, CPR3_REG_GCNT(i), gcnt);
-@@ -628,5 +631,193 @@ void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
- }
- EXPORT_SYMBOL_GPL(cpr3_loop_ack);
- 
-+#define CPR3_AGING_ITERATIONS		16
-+#define CPR3_AGING_FILTER		3
-+#define CPR3_AGING_TIMEOUT_US		5000
++config QCOM_CPR3_GFX
++	tristate "Qualcomm Core Power Reduction v3 (GFX) driver"
++	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
++	depends on QCOM_SMEM
++	default MSM_MMCC_8996
++	select MFD_SYSCON
++	select PM_GENERIC_DOMAINS
++	select PM_GENERIC_DOMAINS_OF
++	select PM_OPP
++	select QCOM_CPR_COMMON
++	help
++	  Say Y here to enable support for the CPR3 controller of the GPU
++	  rail on MSM8996 and MSM8996Pro. It sets the GFX supply voltage of
++	  each GPU performance level from the open-loop voltages fused into
++	  the part, keeping the memory accelerator setting in step with it.
 +
-+static int cpr3_loop_wait_idle(struct cpr3_loop *loop)
+ config QCOM_CPRH
+ 	tristate "Qualcomm Core Power Reduction Hardened (CPRh) support"
+ 	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
+diff --git a/drivers/pmdomain/qcom/Makefile b/drivers/pmdomain/qcom/Makefile
+index 2bb1bddec0dc..91a5576b1fde 100644
+--- a/drivers/pmdomain/qcom/Makefile
++++ b/drivers/pmdomain/qcom/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_QCOM_CPR_COMMON)	+= cpr-common.o
+ obj-$(CONFIG_QCOM_CPR)		+= cpr.o
++obj-$(CONFIG_QCOM_CPR3_GFX)	+= cpr3-gfx.o
+ obj-$(CONFIG_QCOM_CPRH)		+= cprh.o
+ obj-$(CONFIG_QCOM_RPMPD)	+= rpmpd.o
+ obj-$(CONFIG_QCOM_RPMHPD)	+= rpmhpd.o
+diff --git a/drivers/pmdomain/qcom/cpr3-gfx.c b/drivers/pmdomain/qcom/cpr3-gfx.c
+new file mode 100644
+index 000000000000..e40fe35be936
+--- /dev/null
++++ b/drivers/pmdomain/qcom/cpr3-gfx.c
+@@ -0,0 +1,917 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2013-2020, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019 Linaro Limited
++ * Copyright (c) 2021, AngeloGioacchino Del Regno
++ *                     <angelogioacchino.delregno@somainline.org>
++ * Copyright (c) 2022, Linaro Limited
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/module.h>
++#include <linux/err.h>
++#include <linux/string.h>
++#include <linux/kernel.h>
++#include <linux/init.h>
++#include <linux/bitops.h>
++#include <linux/slab.h>
++#include <linux/of.h>
++#include <linux/of_device.h>
++#include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/pm_opp.h>
++#include <linux/regmap.h>
++#include <linux/mfd/syscon.h>
++#include <linux/regulator/consumer.h>
++#include <linux/clk.h>
++#include <linux/nvmem-consumer.h>
++#include <linux/soc/qcom/smem.h>
++#include <linux/soc/qcom/socinfo.h>
++#include "cpr-common.h"
++
++struct gfx_fuse_corner_data {
++	struct fuse_corner_data fcd;
++};
++
++struct cpr_corner {
++	struct corner corner;
++	int last_uV;
++};
++
++/**
++ * struct cpr_thread_desc - per-thread CPR parameters
++ * @init_voltage_step:  voltage in uV per step of the fused initial voltage
++ * @init_voltage_width: bit-width of the fused initial voltage values
++ * @num_fuse_corners:   number of entries in @fuse_corner_data
++ * @fuse_corner_data:   per fuse corner reference data
++ * @level_fuse_corner:  fuse corner of each performance level, starting from 1
++ * @num_levels:         number of entries in @level_fuse_corner
++ */
++struct cpr_thread_desc {
++	int		init_voltage_step;
++	int		init_voltage_width;
++	unsigned int	num_fuse_corners;
++	struct gfx_fuse_corner_data *fuse_corner_data;
++	const u8	*level_fuse_corner;
++	unsigned int	num_levels;
++};
++
++#define CPR_GFX_NUM_FUSE_CORNERS	4
++#define CPR_GFX_NUM_FUSE_REVS		8
++
++#define CPR_GFX_LIMITATION_UNSUPPORTED		2
++
++/**
++ * struct cpr_desc - CPR controller description
++ * @min_soc_version:      lowest SoC version the parameters apply to, 0 for any
++ * @num_threads:          number of threads (power domains) on the controller
++ * @cpr_base_voltage:     lowest voltage in uV this rail may use
++ * @cpr_max_voltage:      highest voltage in uV this rail may use
++ * @vreg_step_fixed:      regulator step in uV when it cannot be queried
++ * @threads:              per-thread parameters
++ * @oloop_adjust:         per fusing-revision-group open-loop adjustments
++ * @rev_group:            fusing revision to @oloop_adjust row
++ */
++struct cpr_desc {
++	u32			min_soc_version;
++	unsigned int		num_threads;
++	const int		(*oloop_adjust)[CPR_GFX_NUM_FUSE_CORNERS];
++	u8			rev_group[CPR_GFX_NUM_FUSE_REVS];
++	u32			cpr_base_voltage;
++	u32			cpr_max_voltage;
++	u16			vreg_step_fixed;
++	const struct cpr_thread_desc **threads;
++};
++
++struct cpr_drv;
++struct cpr_thread {
++	int			num_corners;
++	int			id;
++	struct cpr_corner		*corner;
++	struct cpr_corner		*corners;
++	struct fuse_corner	*fuse_corners;
++	struct cpr_drv		*drv;
++	struct gfx_fuse_corner_data *fdata;
++	struct generic_pm_domain pd;
++	struct device		*attached_gpu_dev;
++
++	const struct cpr_fuse	*cpr_fuses;
++	const struct cpr_thread_desc *desc;
++};
++
++struct cpr_drv {
++	struct device		*dev;
++	struct mutex		lock; /* protects voltage/corner state */
++	struct regulator	*vreg;
++	struct regmap		*tcsr;
++	u32			fusing_rev;
++	u32			limitation;
++	u32			last_uV;
++	int			fuse_level_set;
++	unsigned int		vreg_step;
++
++	struct cpr_thread	*threads;
++
++	const struct cpr_desc	*desc;
++	const struct acc_desc	*acc_desc;
++};
++
++/**
++ * cpr_set_acc() - Set fuse level to the mem-acc
++ * @drv: Main driver structure
++ * @f:   Fuse level
++ */
++static void cpr_set_acc(struct cpr_drv *drv, int f)
 +{
-+	u32 sts;
++	const struct acc_desc *desc = drv->acc_desc;
++	const struct reg_sequence *s = desc->settings;
++	int n = desc->num_regs_per_fuse;
 +
-+	return read_poll_timeout(readl, sts, !(sts & CPR3_CPR_STATUS_BUSY),
-+				 100, CPR3_AGING_TIMEOUT_US, true,
-+				 loop->base + CPR3_REG_CPR_STATUS);
++	if (!s || f == drv->fuse_level_set)
++		return;
++
++	regmap_multi_reg_write(drv->tcsr, s + (n * f), n);
++	drv->fuse_level_set = f;
 +}
 +
-+static int cpr3_cmp_int(const void *a, const void *b)
++static int cpr_pre_voltage(struct cpr_thread *thread,
++			   enum voltage_change_dir dir,
++			   int fuse_level)
 +{
-+	return *(const int *)a - *(const int *)b;
++	struct cpr_drv *drv = thread->drv;
++
++	if (drv->tcsr && dir == DOWN)
++		cpr_set_acc(drv, fuse_level);
++
++	return 0;
 +}
 +
-+static unsigned int cpr3_loop_num_sensors(const struct cpr3_loop_desc *desc)
++static int cpr_post_voltage(struct cpr_thread *thread,
++			    enum voltage_change_dir dir,
++			    int fuse_level)
 +{
-+	unsigned int t, n = 0;
++	struct cpr_drv *drv = thread->drv;
 +
-+	for (t = 0; t < desc->num_threads; t++)
-+		n = max_t(unsigned int, n, desc->threads[t].sensor_last + 1);
-+
-+	return n;
-+}
-+
-+static unsigned int cpr3_loop_sensor_owner(const struct cpr3_loop_desc *desc,
-+					   unsigned int sensor)
-+{
-+	unsigned int t;
-+
-+	for (t = 0; t < desc->num_threads; t++)
-+		if (sensor >= desc->threads[t].sensor_first &&
-+		    sensor <= desc->threads[t].sensor_last)
-+			return t;
++	if (drv->tcsr && dir == UP)
++		cpr_set_acc(drv, fuse_level);
 +
 +	return 0;
 +}
 +
 +/**
-+ * cpr3_loop_measure_aging() - measure the aging of the silicon
-+ * @loop:      loop state, with the loop stopped
-+ * @aging:     aging sensor parameters
-+ * @quot_diff: measured quotient difference of the aging sensor ROs
++ * cpr_commit_state() - apply the currently selected corner
++ * @thread: CPR thread
 + *
-+ * The aging sensor compares a stressed RO with a reference one. Each
-+ * CONT_CMD NACK runs one measurement on thread 0 with only the aging sensor
-+ * left, and the extremes of the results are dropped before averaging them,
-+ * like the vendor driver does. The rail must be at the aging reference
-+ * voltage. The loop is left stopped, with its configuration restored.
++ * Program the mem-acc setting and the voltage for the corner the thread
++ * points at: when the voltage goes down the ACC is switched before it,
++ * otherwise after it.
 + *
-+ * Return: 0 on success, -EAGAIN if the sensor is masked, -EBUSY if too few
-+ * measurements completed, or another negative error code
++ * Return: Zero for success or negative number on errors.
 + */
-+int cpr3_loop_measure_aging(struct cpr3_loop *loop,
-+			    const struct cpr3_aging_desc *aging, int *quot_diff)
++static int cpr_commit_state(struct cpr_thread *thread)
 +{
-+	const struct cpr3_loop_desc *desc = loop->desc;
-+	unsigned int bank = aging->sensor / 32, nbanks, i, count = 0;
-+	unsigned int sensors = cpr3_loop_num_sensors(desc);
-+	int results[CPR3_AGING_ITERATIONS];
-+	u32 gcnt, gcnt_restore[2], val;
-+	int sum = 0, ret;
++	struct cpr_drv *drv = thread->drv;
++	struct cpr_corner *corner = thread->corner;
++	enum voltage_change_dir dir;
++	int fuse_level, new_uV, ret;
 +
-+	if (cpr3_read(loop, CPR3_REG_SENSOR_MASK_READ(bank)) &
-+	    BIT(aging->sensor % 32))
-+		return -EAGAIN;
++	fuse_level = corner->corner.fuse_corner - &thread->fuse_corners[0];
++	new_uV = corner->last_uV;
 +
-+	nbanks = DIV_ROUND_UP(sensors, 32);
-+	gcnt = loop->gcnt * aging->gcnt_scale / 1000;
-+	gcnt_restore[0] = cpr3_read(loop, CPR3_REG_GCNT(0));
-+	gcnt_restore[1] = cpr3_read(loop, CPR3_REG_GCNT(1));
++	dev_vdbg(drv->dev, "new uV: %d, last uV: %d\n", new_uV, drv->last_uV);
 +
-+	cpr3_write(loop, CPR3_REG_IRQ_EN,
-+		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
-+	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor), 0);
-+	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt);
-+	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt);
-+	cpr3_write(loop, CPR3_REG_RO_MASK(0), 0);
-+
-+	for (i = 0; i < nbanks; i++) {
-+		u32 mask = GENMASK(min(31U, sensors - 1 - i * 32), 0);
-+
-+		if (i == bank)
-+			mask &= ~BIT(aging->sensor % 32);
-+		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), mask);
-+		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i),
-+			   i < CPR3_AGING_BANKS ? aging->bypass_mask[i] : 0);
++	/*
++	 * Safety measure: if the voltage is out of the globally allowed
++	 * range, then go out and warn the user. This should never happen.
++	 */
++	if (new_uV > drv->desc->cpr_max_voltage ||
++	    new_uV < drv->desc->cpr_base_voltage) {
++		dev_warn(drv->dev, "voltage (%d uV) out of range\n", new_uV);
++		return -EINVAL;
 +	}
 +
-+	if (desc->up_down_delay) {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, 0);
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT, 0);
-+	} else {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, 0);
-+	}
++	if (new_uV == drv->last_uV && fuse_level == drv->fuse_level_set)
++		return 0;
 +
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
-+			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
-+	cpr3_loop_enable(loop, true);
++	dir = new_uV < drv->last_uV ? DOWN : UP;
 +
-+	ret = cpr3_loop_wait_idle(loop);
++	ret = cpr_pre_voltage(thread, dir, fuse_level);
 +	if (ret)
-+		goto restore;
++		return ret;
 +
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~CPR3_CPR_CTL_COUNT_MODE;
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
-+			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_AGE);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
++	ret = regulator_set_voltage(drv->vreg, new_uV, new_uV);
++	if (ret) {
++		int now_uV = regulator_get_voltage(drv->vreg);
 +
-+	for (i = 0; i < CPR3_AGING_ITERATIONS; i++) {
-+		u32 res, qmin, qmax;
-+
-+		cpr3_write(loop, CPR3_REG_CONT_CMD, CPR3_CONT_CMD_NACK);
-+		ret = cpr3_loop_wait_idle(loop);
-+		if (ret)
-+			goto restore;
-+
-+		if (!(cpr3_read(loop, CPR3_REG_CPR_STATUS) &
-+		      CPR3_CPR_STATUS_PAGE_IS_AGE))
-+			continue;
-+
-+		/* Scale the quotients to the gate count of the fused value */
-+		res = cpr3_read(loop, CPR3_REG_RESULT1(0));
-+		qmin = FIELD_GET(CPR3_RESULT1_QUOT_MIN, res) *
-+		       (loop->gcnt + 1) / (gcnt + 1);
-+		qmax = FIELD_GET(CPR3_RESULT1_QUOT_MAX, res) *
-+		       (loop->gcnt + 1) / (gcnt + 1);
-+
-+		if (FIELD_GET(CPR3_RESULT1_RO_MAX, res) == 1)
-+			results[count++] = qmax - qmin;
-+		else
-+			results[count++] = qmin - qmax;
++		dev_err_ratelimited(drv->dev, "failed to set voltage %d: %d\n",
++				    new_uV, ret);
++		if (now_uV > 0)
++			drv->last_uV = now_uV;
++		return ret;
 +	}
 +
-+	if (count <= 2 * CPR3_AGING_FILTER) {
-+		ret = -EBUSY;
-+		goto restore;
++	ret = cpr_post_voltage(thread, dir, fuse_level);
++	if (ret)
++		return ret;
++
++	drv->last_uV = new_uV;
++
++	return 0;
++}
++
++static unsigned int cpr_get_cur_perf_state(struct cpr_thread *thread)
++{
++	return thread->corner ? thread->corner - thread->corners + 1 : 0;
++}
++
++static int cpr_set_performance_state(struct generic_pm_domain *domain,
++				     unsigned int state)
++{
++	struct cpr_thread *thread = container_of(domain, struct cpr_thread, pd);
++	struct cpr_drv *drv = thread->drv;
++	struct cpr_corner *corner, *end, *old;
++	int ret = 0;
++
++	mutex_lock(&drv->lock);
++	old = thread->corner;
++
++	dev_dbg(drv->dev, "setting perf state: %u (prev state: %u)\n",
++		state, cpr_get_cur_perf_state(thread));
++
++	if (!state) {
++		thread->corner = NULL;
++		goto unlock;
 +	}
 +
-+	sort(results, count, sizeof(*results), cpr3_cmp_int, NULL);
-+	for (i = CPR3_AGING_FILTER; i < count - CPR3_AGING_FILTER; i++)
-+		sum += results[i];
-+	*quot_diff = sum / (int)(count - 2 * CPR3_AGING_FILTER);
-+
-+restore:
-+	cpr3_loop_enable(loop, false);
-+	cpr3_write(loop, CPR3_REG_IRQ_EN, loop->irq_en);
-+	cpr3_write(loop, CPR3_REG_RO_MASK(0), loop->ro_mask[0]);
-+	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt_restore[0]);
-+	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt_restore[1]);
-+
-+	val = div_u64((u64)desc->clock_rate * desc->loop_time, NSEC_PER_SEC);
-+	if (desc->up_down_delay) {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, val);
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT,
-+			   div_u64((u64)desc->clock_rate * desc->up_down_delay,
-+				   NSEC_PER_SEC));
-+	} else {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, val);
++	/* The lowest performance state is 1 */
++	corner = thread->corners + state - 1;
++	end = &thread->corners[thread->num_corners - 1];
++	if (corner > end || corner < thread->corners) {
++		ret = -EINVAL;
++		goto unlock;
 +	}
 +
-+	for (i = 0; i < nbanks; i++) {
-+		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), 0);
-+		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i), 0);
++	thread->corner = corner;
++
++	ret = cpr_commit_state(thread);
++	if (ret) {
++		thread->corner = old;
++		if (old && cpr_commit_state(thread))
++			dev_err(drv->dev, "cannot restore the previous corner\n");
 +	}
 +
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE, desc->count_mode) |
-+	       FIELD_PREP(CPR3_CPR_CTL_COUNT_REPEAT, desc->count_repeat);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
-+
-+	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor),
-+		   cpr3_loop_sensor_owner(desc, aging->sensor));
-+	cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
-+		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
++unlock:
++	mutex_unlock(&drv->lock);
 +
 +	return ret;
 +}
-+EXPORT_SYMBOL_GPL(cpr3_loop_measure_aging);
-+
- MODULE_DESCRIPTION("Core Power Reduction (CPR) common");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-index f01bf0dd8358..7ec82b9a099b 100644
---- a/drivers/pmdomain/qcom/cpr-common.h
-+++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -206,10 +206,12 @@ struct cpr3_loop_desc {
-  * @irq_en:  armed step requests
-  * @ro_mask: per thread programmed RO mask
-  * @quot:    per thread programmed target quotients
-+ * @gcnt:    gate count of the measurements
-  */
- struct cpr3_loop {
- 	void __iomem *base;
- 	const struct cpr3_loop_desc *desc;
-+	u32 gcnt;
- 	bool on;
- 	u32 irq_en;
- 	u32 ro_mask[CPR3_LOOP_MAX_THREADS];
-@@ -231,3 +233,20 @@ void cpr3_loop_arm(struct cpr3_loop *loop, bool can_up, bool can_down);
- enum cpr3_loop_request cpr3_loop_request(struct cpr3_loop *loop);
- void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
- 		   bool can_up, bool can_down);
-+
-+#define CPR3_AGING_BANKS	2
 +
 +/**
-+ * struct cpr3_aging_desc - CPR3 aging sensor parameters
-+ * @sensor:      the aging sensor
-+ * @bypass_mask: per bank sensors to bypass while measuring
-+ * @gcnt_scale:  per mille scaling of the gate count while measuring
++ * cpr_fuse_corner_init() - Calculate fuse corner table
++ * @thread: Structure holding CPR thread-specific parameters
++ *
++ * Populate the fuse corner table from the fused initial voltages and
++ * check them against the vdd regulator constraints.
++ *
++ * Return: Zero for success, negative number on error
 + */
-+struct cpr3_aging_desc {
-+	unsigned int sensor;
-+	u32 bypass_mask[CPR3_AGING_BANKS];
-+	unsigned int gcnt_scale;
++static int cpr_fuse_corner_init(struct cpr_thread *thread)
++{
++	struct cpr_drv *drv = thread->drv;
++	const struct cpr_thread_desc *desc = thread->desc;
++	const struct cpr_fuse *cpr_fuse = thread->cpr_fuses;
++	struct gfx_fuse_corner_data *gfx_fdata;
++	struct fuse_corner_data *fdata;
++	struct fuse_corner *fuse, *prev_fuse, *end;
++	int i, ret;
++
++	/* Populate fuse_corner members */
++	fuse = thread->fuse_corners;
++	prev_fuse = &fuse[0];
++	end = &fuse[desc->num_fuse_corners - 1];
++	gfx_fdata = thread->fdata;
++
++	for (i = 0; fuse <= end; fuse++, cpr_fuse++, i++, gfx_fdata++) {
++		fdata = &gfx_fdata->fcd;
++
++		ret = cpr_populate_fuse_common(drv->dev, fdata, cpr_fuse,
++					       fuse, drv->vreg_step,
++					       desc->init_voltage_width,
++					       desc->init_voltage_step);
++		if (ret)
++			return ret;
++
++		/* Re-check if corner voltage range is supported by regulator */
++		ret = cpr_check_vreg_constraints(drv->dev, drv->vreg, fuse);
++		if (ret)
++			return ret;
++
++		/* Open-loop voltages must not decrease with the corner */
++		if (fuse->uV < prev_fuse->uV)
++			fuse->uV = prev_fuse->uV;
++
++		prev_fuse = fuse;
++
++		dev_dbg(drv->dev, "fuse corner %d: [%d %d %d]\n",
++			i, fuse->min_uV, fuse->uV, fuse->max_uV);
++	}
++
++	return 0;
++}
++
++static int cpr3_corner_init(struct cpr_thread *thread)
++{
++	struct cpr_drv *drv = thread->drv;
++	struct fuse_corner *fuse;
++	struct cpr_corner *corner, *prev_corner, *end;
++	struct corner_data *cdata;
++	const struct cpr_thread_desc *tdesc = thread->desc;
++	struct dev_pm_opp *opp;
++	unsigned long freq;
++	unsigned int fnum;
++	int i, level;
++
++	corner = thread->corners;
++	prev_corner = &thread->corners[0];
++	end = &corner[thread->num_corners - 1];
++
++	cdata = devm_kcalloc(drv->dev, thread->num_corners,
++			     sizeof(struct corner_data), GFP_KERNEL);
++	if (!cdata)
++		return -ENOMEM;
++
++	for (level = 1; level <= thread->num_corners; level++) {
++		opp = dev_pm_opp_find_level_exact(&thread->pd.dev, level);
++		if (IS_ERR(opp))
++			return -EINVAL;
++
++		if (level > tdesc->num_levels) {
++			dev_err(drv->dev, "no fuse corner for level %d\n", level);
++			dev_pm_opp_put(opp);
++			return -EINVAL;
++		}
++		fnum = tdesc->level_fuse_corner[level - 1];
++
++		freq = cpr_get_opp_hz_for_req(opp, thread->attached_gpu_dev);
++		if (!freq) {
++			thread->num_corners = max(level - 1, 0);
++			end = &thread->corners[thread->num_corners - 1];
++			dev_pm_opp_put(opp);
++			break;
++		}
++
++		cdata[level - 1].fuse_corner = fnum;
++		cdata[level - 1].freq = freq;
++
++		fuse = &thread->fuse_corners[fnum];
++		if (freq > fuse->max_freq)
++			fuse->max_freq = freq;
++
++		dev_dbg(drv->dev, "freq: %lu level: %u fuse level: %u\n",
++			freq, dev_pm_opp_get_level(opp) - 1, fnum);
++		dev_pm_opp_put(opp);
++
++		/* The algorithm below needs an ascending frequency table */
++		if (level > 1 && cdata[level - 2].freq > freq) {
++			dev_err(drv->dev, "frequency table not in ascending order\n");
++			return -EINVAL;
++		}
++	}
++
++	if (thread->num_corners < 2) {
++		dev_err(drv->dev, "need at least 2 OPPs to use CPR\n");
++		return -EINVAL;
++	}
++
++	for (i = 0; corner <= end; corner++, i++) {
++		fnum = cdata[i].fuse_corner;
++		fuse = &thread->fuse_corners[fnum];
++
++		corner->corner.fuse_corner = fuse;
++		corner->corner.freq = cdata[i].freq;
++		corner->corner.uV = fuse->uV;
++
++		corner->corner.max_uV = fuse->max_uV;
++		corner->corner.min_uV = fuse->min_uV;
++		corner->corner.uV = clamp(corner->corner.uV,
++					  corner->corner.min_uV,
++					  corner->corner.max_uV);
++
++		/* Open-loop voltages must not decrease with the corner */
++		if (corner->corner.uV < prev_corner->corner.uV)
++			corner->corner.uV = prev_corner->corner.uV;
++
++		corner->last_uV = corner->corner.uV;
++
++		dev_dbg(drv->dev, "corner %d: [%d %d %d] freq %llu fuse %u\n",
++			i, corner->corner.min_uV, corner->corner.uV,
++			corner->corner.max_uV, cdata[i].freq, fnum);
++
++		prev_corner = corner;
++	}
++
++	return 0;
++}
++
++/*
++ * Per fuse-corner open-loop voltage adjustments, keyed by the fusing
++ * revision (downstream qcom,cpr-open-loop-voltage-fuse-adjustment):
++ * rows: fusing rev 0, revs 1-2, revs 3+.
++ */
++static const int msm8996_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
++	{      0,      0,  30000, -10000 },
++	{ -30000, -30000,      0, -10000 },
++	{ -70000,      0,      0,      0 },
 +};
 +
-+int cpr3_loop_measure_aging(struct cpr3_loop *loop,
-+			    const struct cpr3_aging_desc *aging, int *quot_diff);
-diff --git a/drivers/pmdomain/qcom/cpr3-regs.h b/drivers/pmdomain/qcom/cpr3-regs.h
-index 0ae220076af1..bdd9c0c1af4a 100644
---- a/drivers/pmdomain/qcom/cpr3-regs.h
-+++ b/drivers/pmdomain/qcom/cpr3-regs.h
-@@ -25,6 +25,7 @@
- 
- #define CPR3_REG_CPR_STATUS			0x8
- #define CPR3_CPR_STATUS_BUSY			BIT(0)
-+#define CPR3_CPR_STATUS_PAGE_IS_AGE		BIT(1)
- 
- /* Absent on controllers supporting HW closed loop, but for CPR4 APSS */
- #define CPR3_REG_CPR_TIMER_AUTO_CONT		0xc
-@@ -34,7 +35,10 @@
- #define CPR3_CPR_STEP_QUOT_MAX			GENMASK(11, 6)
- 
- #define CPR3_REG_GCNT(ro)			(0xa0 + 0x4 * (ro))
-+#define CPR3_REG_SENSOR_BYPASS_WRITE(bank)	(0xe0 + 0x4 * (bank))
- #define CPR3_REG_PD_THROTTLE			0xe8
-+#define CPR3_REG_SENSOR_MASK_WRITE(bank)	(0x120 + 0x4 * (bank))
-+#define CPR3_REG_SENSOR_MASK_READ(bank)		(0x140 + 0x4 * (bank))
- #define CPR3_REG_SENSOR_OWNER(sensor)		(0x200 + 0x4 * (sensor))
- 
- #define CPR3_REG_LAST_MEASUREMENT		0x7f8
++static const int msm8996pro_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
++	{ -85000, -15000, -15000, -40000 },
++};
++
++static const u8 msm8996_gfx_level_fuse_corner[] = { 0, 1, 1, 2, 2, 3, 3 };
++
++static const struct cpr_thread_desc msm8996_gfx_thread_gfx = {
++	.level_fuse_corner = msm8996_gfx_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(msm8996_gfx_level_fuse_corner),
++	.init_voltage_step = 10000,
++	.init_voltage_width = 5,
++	.num_fuse_corners = 4,
++	.fuse_corner_data = (struct gfx_fuse_corner_data[]){
++		/* fuse corner 0 */
++		{
++		.fcd = {
++			.ref_uV = 670000,
++			.max_uV = 670000,
++			.min_uV = 520000,
++			.range_uV = 70000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 1 */
++		{
++		.fcd = {
++			.ref_uV = 745000,
++			.max_uV = 745000,
++			.min_uV = 520000,
++			.range_uV = 75000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 2 */
++		{
++		.fcd = {
++			.ref_uV = 905000,
++			.max_uV = 905000,
++			.min_uV = 520000,
++			.range_uV = 90000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 3 */
++		{
++		.fcd = {
++			.ref_uV = 1015000,
++			.max_uV = 1015000,
++			.min_uV = 520000,
++			.range_uV = 100000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++	},
++
++};
++
++static const struct cpr_desc msm8996_gfx_cpr_desc = {
++	.min_soc_version = SOCINFO_VERSION(3, 1),
++	.num_threads = 1,
++	.cpr_base_voltage = 400000,
++	.cpr_max_voltage = 1015000,
++	.vreg_step_fixed = 5000,
++	.oloop_adjust = msm8996_gfx_oloop_adjust,
++	.rev_group = { 0, 1, 1, 2, 2, 2, 2, 2 },
++	.threads = (const struct cpr_thread_desc *[]) {
++		&msm8996_gfx_thread_gfx,
++	},
++};
++
++/* One TCSR selector bit, set below the 745/825 mV threshold */
++static const struct reg_sequence msm8996_gfx_acc_settings[] = {
++	{ 0xf004, 0x1 },	/* fuse corner 0 */
++	{ 0xf004, 0x1 },	/* fuse corner 1 */
++	{ 0xf004, 0x0 },	/* fuse corner 2 */
++	{ 0xf004, 0x0 },	/* fuse corner 3 */
++};
++
++static const struct acc_desc msm8996_gfx_acc_desc = {
++	.settings = msm8996_gfx_acc_settings,
++	.num_regs_per_fuse = 1,
++};
++
++static const struct cpr_acc_desc msm8996_gfx_cpr_acc_desc = {
++	.cpr_desc = &msm8996_gfx_cpr_desc,
++	.acc_desc = &msm8996_gfx_acc_desc,
++};
++
++static const u8 msm8996pro_gfx_level_fuse_corner[] = { 0, 1, 1, 2, 2, 3, 3, 3 };
++
++static const struct cpr_thread_desc msm8996pro_gfx_thread_gfx = {
++	.level_fuse_corner = msm8996pro_gfx_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(msm8996pro_gfx_level_fuse_corner),
++	.init_voltage_step = 10000,
++	.init_voltage_width = 5,
++	.num_fuse_corners = 4,
++	.fuse_corner_data = (struct gfx_fuse_corner_data[]){
++		/* fuse corner 0 */
++		{
++		.fcd = {
++			.ref_uV = 670000,
++			.max_uV = 670000,
++			.min_uV = 520000,
++			.range_uV = 70000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 1 */
++		{
++		.fcd = {
++			.ref_uV = 745000,
++			.max_uV = 745000,
++			.min_uV = 520000,
++			.range_uV = 75000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 2 */
++		{
++		.fcd = {
++			.ref_uV = 905000,
++			.max_uV = 905000,
++			.min_uV = 520000,
++			.range_uV = 90000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++		/* fuse corner 3 */
++		{
++		.fcd = {
++			.ref_uV = 1065000,
++			.max_uV = 1065000,
++			.min_uV = 520000,
++			.range_uV = 100000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++		},
++		},
++	},
++};
++
++static const struct cpr_desc msm8996pro_gfx_cpr_desc = {
++	.num_threads = 1,
++	.cpr_base_voltage = 400000,
++	.cpr_max_voltage = 1065000,
++	.vreg_step_fixed = 5000,
++	.oloop_adjust = msm8996pro_gfx_oloop_adjust,
++	.threads = (const struct cpr_thread_desc *[]) {
++		&msm8996pro_gfx_thread_gfx,
++	},
++};
++
++static const struct cpr_acc_desc msm8996pro_gfx_cpr_acc_desc = {
++	.cpr_desc = &msm8996pro_gfx_cpr_desc,
++	.acc_desc = &msm8996_gfx_acc_desc,
++};
++
++static void cpr_pd_detach_dev(struct generic_pm_domain *domain,
++			      struct device *dev)
++{
++	struct cpr_thread *thread = container_of(domain, struct cpr_thread, pd);
++	struct cpr_drv *drv = thread->drv;
++
++	mutex_lock(&drv->lock);
++
++	dev_dbg(drv->dev, "detach callback for: %s\n", dev_name(dev));
++	thread->attached_gpu_dev = NULL;
++
++	mutex_unlock(&drv->lock);
++}
++
++static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
++			     struct device *dev,
++			     const struct of_phandle_args *genpdspec)
++{
++	struct cpr_thread *thread = container_of(domain, struct cpr_thread, pd);
++	struct cpr_drv *drv = thread->drv;
++	const struct acc_desc *acc_desc = drv->acc_desc;
++	int ret = 0;
++
++	mutex_lock(&drv->lock);
++
++	dev_dbg(drv->dev, "attach callback for: %s\n", dev_name(dev));
++
++	/* Corners are initialized once, on the first attach */
++	if (thread->attached_gpu_dev)
++		goto unlock;
++
++	thread->attached_gpu_dev = dev;
++
++	/*
++	 * Everything related to (virtual) corners has to be initialized
++	 * here, when attaching to the power domain, since the highest
++	 * frequency associated with each fuse corner is only known once
++	 * the consumer OPP table is available.
++	 */
++	ret = dev_pm_opp_get_opp_count(&thread->pd.dev);
++	if (ret < 0) {
++		dev_err(drv->dev, "could not get OPP count\n");
++		thread->attached_gpu_dev = NULL;
++		goto unlock;
++	}
++	thread->num_corners = ret;
++
++	if (!thread->corners)
++		thread->corners = devm_kcalloc(drv->dev, thread->num_corners,
++					       sizeof(*thread->corners),
++					       GFP_KERNEL);
++	if (!thread->corners) {
++		ret = -ENOMEM;
++		thread->attached_gpu_dev = NULL;
++		goto unlock;
++	}
++
++	ret = cpr3_corner_init(thread);
++	if (ret) {
++		thread->attached_gpu_dev = NULL;
++		goto unlock;
++	}
++
++	if (acc_desc->config)
++		regmap_multi_reg_write(drv->tcsr, acc_desc->config,
++				       acc_desc->num_regs_per_fuse);
++
++	/* Enable ACC if required */
++	if (acc_desc->enable_mask)
++		regmap_update_bits(drv->tcsr, acc_desc->enable_reg,
++				   acc_desc->enable_mask,
++				   acc_desc->enable_mask);
++
++	dev_dbg(drv->dev, "initialized with %u OPPs\n", thread->num_corners);
++
++unlock:
++	mutex_unlock(&drv->lock);
++
++	return ret;
++}
++
++/*
++ * The GFX rail fuses only the per-corner initial voltages: there are no
++ * ring oscillator or quotient fuses to name.
++ */
++static const struct cpr_fuse *cpr_get_gfx_fuses(struct device *dev,
++						unsigned int num_fuse_corners)
++{
++	struct cpr_fuse *fuses;
++	unsigned int i;
++
++	fuses = devm_kcalloc(dev, num_fuse_corners, sizeof(*fuses),
++			     GFP_KERNEL);
++	if (!fuses)
++		return ERR_PTR(-ENOMEM);
++
++	for (i = 0; i < num_fuse_corners; i++) {
++		fuses[i].init_voltage = devm_kasprintf(dev, GFP_KERNEL,
++						       "cpr_init_voltage%d",
++						       i + 1);
++		if (!fuses[i].init_voltage)
++			return ERR_PTR(-ENOMEM);
++	}
++
++	return fuses;
++}
++
++/**
++ * cpr_thread_init() - Initialize CPR thread related parameters
++ * @drv: Main driver structure
++ * @tid: Thread ID
++ *
++ * Return: Zero for success, negative number on error
++ */
++static int cpr_thread_init(struct cpr_drv *drv, int tid)
++{
++	const struct cpr_desc *desc = drv->desc;
++	const struct cpr_thread_desc *tdesc = desc->threads[tid];
++	struct cpr_thread *thread = &drv->threads[tid];
++	int ret;
++
++	struct gfx_fuse_corner_data *fdata;
++	int rev_group, i;
++
++	thread->id = tid;
++	thread->drv = drv;
++	thread->desc = tdesc;
++
++	/*
++	 * The open-loop voltage adjustments depend on the fusing revision;
++	 * apply them to a copy of the reference data.
++	 */
++	fdata = devm_kmemdup(drv->dev, tdesc->fuse_corner_data,
++			     tdesc->num_fuse_corners * sizeof(*fdata),
++			     GFP_KERNEL);
++	if (!fdata)
++		return -ENOMEM;
++
++	rev_group = desc->rev_group[min_t(u32, drv->fusing_rev,
++					  CPR_GFX_NUM_FUSE_REVS - 1)];
++	for (i = 0; i < tdesc->num_fuse_corners; i++)
++		fdata[i].fcd.volt_oloop_adjust =
++			desc->oloop_adjust[rev_group][i];
++
++	thread->fdata = fdata;
++	thread->fuse_corners = devm_kcalloc(drv->dev,
++					    tdesc->num_fuse_corners,
++					    sizeof(*thread->fuse_corners),
++					    GFP_KERNEL);
++	if (!thread->fuse_corners)
++		return -ENOMEM;
++
++	thread->cpr_fuses = cpr_get_gfx_fuses(drv->dev,
++					      tdesc->num_fuse_corners);
++	if (IS_ERR(thread->cpr_fuses))
++		return PTR_ERR(thread->cpr_fuses);
++
++	ret = cpr_fuse_corner_init(thread);
++	if (ret)
++		return ret;
++
++	thread->pd.name = devm_kasprintf(drv->dev, GFP_KERNEL,
++					 "%s_thread%d",
++					 drv->dev->of_node->full_name,
++					 thread->id);
++	if (!thread->pd.name)
++		return -EINVAL;
++
++	thread->pd.attach_dev = cpr_pd_attach_dev;
++	thread->pd.detach_dev = cpr_pd_detach_dev;
++
++	thread->pd.set_performance_state = cpr_set_performance_state;
++	thread->pd.flags = GENPD_FLAG_ALWAYS_ON;
++
++	ret = pm_genpd_init(&thread->pd, NULL, false);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int cpr_check_soc_version(struct device *dev, u32 min_version)
++{
++	u32 version;
++	int ret;
++
++	if (!min_version)
++		return 0;
++
++	ret = qcom_smem_get_soc_version(&version);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read the SoC version\n");
++
++	if (version < min_version)
++		return dev_err_probe(dev, -ENODEV, "unsupported SoC version %u.%u\n",
++				     SOCINFO_MAJOR(version), SOCINFO_MINOR(version));
++
++	return 0;
++}
++
++static int cpr_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cpr_drv *drv;
++	const struct cpr_desc *desc;
++	const struct cpr_acc_desc *data;
++	struct device_node *np;
++	unsigned int i;
++	int ret;
++
++	data = of_device_get_match_data(dev);
++	if (!data || !data->cpr_desc)
++		return -EINVAL;
++
++	desc = data->cpr_desc;
++
++	if (!data->acc_desc)
++		return -EINVAL;
++
++	ret = cpr_check_soc_version(dev, desc->min_soc_version);
++	if (ret)
++		return ret;
++
++	drv = devm_kzalloc(dev, sizeof(*drv), GFP_KERNEL);
++	if (!drv)
++		return -ENOMEM;
++
++	drv->dev = dev;
++	drv->desc = desc;
++	drv->threads = devm_kcalloc(dev, desc->num_threads,
++				    sizeof(*drv->threads), GFP_KERNEL);
++	if (!drv->threads)
++		return -ENOMEM;
++
++	drv->acc_desc = data->acc_desc;
++	drv->fuse_level_set = -1;
++
++	mutex_init(&drv->lock);
++
++	np = of_parse_phandle(dev->of_node, "acc-syscon", 0);
++	if (!np)
++		return -ENODEV;
++
++	drv->tcsr = syscon_node_to_regmap(np);
++	of_node_put(np);
++	if (IS_ERR(drv->tcsr))
++		return PTR_ERR(drv->tcsr);
++
++	drv->vreg = devm_regulator_get_optional(dev, "vdd");
++	if (IS_ERR(drv->vreg))
++		return dev_err_probe(dev, PTR_ERR(drv->vreg),
++				     "failed to get the vdd supply\n");
++
++	/* Regulators of some CPR revisions cannot report their step */
++	if (desc->vreg_step_fixed)
++		drv->vreg_step = desc->vreg_step_fixed;
++	else
++		drv->vreg_step = regulator_get_linear_step(drv->vreg);
++
++	if (!drv->vreg_step)
++		return -EINVAL;
++
++	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_fuse_revision", &drv->fusing_rev);
++	if (ret)
++		return ret;
++
++	dev_dbg(dev, "Fusing revision %d\n", drv->fusing_rev);
++
++	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_limitation", &drv->limitation);
++	if (ret && ret != -ENOENT)
++		return ret;
++
++	if (drv->limitation == CPR_GFX_LIMITATION_UNSUPPORTED)
++		return dev_err_probe(dev, -EPERM, "unsupported part\n");
++
++	/* Initialize all threads */
++	for (i = 0; i < desc->num_threads; i++) {
++		ret = cpr_thread_init(drv, i);
++		if (ret)
++			goto err_remove_genpd;
++	}
++
++	ret = of_genpd_add_provider_simple(dev->of_node, &drv->threads[0].pd);
++	if (ret)
++		goto err_remove_genpd;
++
++	return 0;
++
++err_remove_genpd:
++	while (i--)
++		pm_genpd_remove(&drv->threads[i].pd);
++
++	return ret;
++}
++
++static const struct of_device_id cpr3_match_table[] = {
++	{ .compatible = "qcom,msm8996-cpr3-gfx", .data = &msm8996_gfx_cpr_acc_desc },
++	{ .compatible = "qcom,msm8996pro-cpr3-gfx", .data = &msm8996pro_gfx_cpr_acc_desc },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, cpr3_match_table);
++
++static struct platform_driver cpr3_driver = {
++	.probe		= cpr_probe,
++	.driver		= {
++		.name	= "qcom-cpr3-gfx",
++		.of_match_table = cpr3_match_table,
++		.suppress_bind_attrs = true,
++	},
++};
++
++static int __init cpr3_init(void)
++{
++	return platform_driver_register(&cpr3_driver);
++}
++arch_initcall(cpr3_init);
++
++MODULE_DESCRIPTION("MSM8996 GFX Core Power Reduction (CPR3) driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.47.3
