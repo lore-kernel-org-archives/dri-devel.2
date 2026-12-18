@@ -2,78 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703F1606A332
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AA6606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJLsUUBY
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JSiHK7rX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A41610E64B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77F2C10E68C;
 	Sun, 20 Dec 2026 11:04:23 +0000 (UTC)
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B093910F302
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:09:45 +0000 (UTC)
-Received: by mail-dl1-f47.google.com with SMTP id
- a92af1059eb24-1a2761c69fbso5554928c88.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:09:45 -0800 (PST)
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
+ [209.85.216.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3174911387E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:11:09 +0000 (UTC)
+Received: by mail-pj1-f49.google.com with SMTP id
+ 98e67ed59e1d1-3b439e37813so1339383a91.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:11:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797638985; x=1798243785; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=NdiBkK3KpXB/YccnDYBgRmFOuI4ZvgxhDCqCtnu9fZE=;
- b=EJLsUUBYbiQ8pFuj2IrKJYMvO3ZaCblEWIlqmmjCz1u2hREIpK3q//ST9DrSyW6oCC
- P1jh82sNquo0a+Kr6MmLxKRg78qu3Dz6euvisahgUPynMGZOdx1xrYjluT5yY+VSlgKz
- nnedmSOAVyNpjMADX1AwYCp8WfcsGGI9SsS6Vi5pgZB6XZmfqZhTa3spZm2DrzRfSqn7
- OR+toFPJFw3DCvKfUReMCEyv+3S4KMr2nMvTDS0UsfXPv0ZsO+/h4+O074s/Fp8JpOc4
- hoWuu7SLTItf+ZoI8OwqN00un+fIHOh0XZ4uUqCLIQm+U/aHTr9E48Um1HHB2KOD3YDe
- bVTw==
+ d=baylibre.com; s=google; t=1797621069; x=1798225869;
+ darn=lists.freedesktop.org; 
+ h=content-type:mime-version:message-id:date:references:in-reply-to
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=WOrREr6oKKNct44oalpNbldyhF449SSlSAjTjsNM6Io=;
+ b=JSiHK7rXvkYTTqaXt6dlyx471cLICAy6QS9VF4+KnzGY5b8FG31BAlh+59Ysev6gKp
+ nhfueHWmToZZVpyulXppMLiMSC1AwL7bhhFPijhYNJY1cTHEwCD/7biS9lipJOV5PkAX
+ iP2BhP8Tvz84vig/ueybXDyRBdj3dkWYGhAO03vi1KTsxssEob/7Y7R2i8MEsel7IdUB
+ PWUyze+zXxjP/fLlM8QZObGegVdKNdF9hsH1vu3e+IzMZTy7fSG+LtHTkvyytTuZO+RV
+ N73tT/3OxeFD2hDWqKHucJZLY5F4LOd8FgrWnQ1NG6drRRD4vZaDMZTosOtV/10zvywp
+ +9Xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797638985; x=1798243785;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=NdiBkK3KpXB/YccnDYBgRmFOuI4ZvgxhDCqCtnu9fZE=;
- b=UaaT5Dwg+K4SMcAw2nGxEY2L0iePaY5FxKljpJXXpTWi50zPae9RJuCvFUuQjdrWFz
- RA9L9/c6XTWgO1LrforrbzR3gk8/sntOtl9ptIsTbDDkD84fh7TqgY4/7upcuI/u9Kpe
- 6tjX8sT7hRbQ/HpL/mXGHb2pAVe+D3t4wz5y6T6kW9pTeEefU85397YE6rp9hzhJSkXR
- nk4DPWm3kvDPBYjc3Ujsr4bISHi7BGc8YoSffLZYUIJc18jvpLOU6chJeid6ADp+UBvY
- WiTbNfl18XmEtXzoBEEdaFTUkAraaQ5rWMBGTF3E/fWV3JfOXOiNTzS3YACnuWbMMjs8
- DfXQ==
+ d=1e100.net; s=20260707; t=1797621069; x=1798225869;
+ h=content-type:mime-version:message-id:date:references:in-reply-to
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=WOrREr6oKKNct44oalpNbldyhF449SSlSAjTjsNM6Io=;
+ b=q6a6SMEOfoR178qCDAai/hZrvgoDQcwp/aUpxcz7g+7ctoBAUEyhVIftvhS/vzRDps
+ HSNGPdnyJfhQ1y5ZcRoIzSRo2GByyCxuWvoTAxD0su47S6y7ByR7oxUZX9IRxOgZRnOt
+ dbPmTuJMQ3JQOXOfDuqTfcfeP9O+msbqgKUIIcciofT/A03n3b6QRjtj8nV2zpZ917W6
+ 0KNDUzpGQbXXyZ1S5q4wVgGAiYEUJ4ekQP6M/n3MXWUS27yx66CCRWC47L2B/HwjpQ5r
+ QVndWYrslC54Y0Fo8dLqZ1SJVO4gGMWZqGFpM+3km1zdheTn3US3aMo4pCs/RuJjQMBg
+ gkqg==
 X-Forwarded-Encrypted: i=1;
- AL+hErF5aoFoL2s1hLkgKWuevOeuZUrQ93l11xkoPkSLW0I7XirykLTl/7+fwgzCCkzjl83fo3QXCj3Djbs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE4bRyEWhK5mtPykJxaLcbQuYou95sotpaYCG4Hwsq+DuWCjWmQ
- p6fyiaFEVDDD7/RguWLeocZ+59gY64GRv8PnaMzI7oqwS2tvx4+lYSDC
-X-Gm-Gg: AZFdTZfhlYLkWm7ZKbK/b6AiTzzex+2dAZXLXtC3+H+9N+C2ZVgY3PQLC1rFtkt8wTR
- c4sj0snAy5S5bkEtaRh751nBnFRvxBP+olx9FZrb7T6DQqVEdybPAU6exV25WES/f9Bh4GLMIsi
- 8mNdoldyu4dXDI/CDMwTFultyCUJ5IOjdcLeTae/cWRIfihPmT5lKdbO6vT5+WWv+N86BxDuShU
- 1CP25OAeo2z0ow5zbUKBWwc6mWiH19kfaFIkJW7+TPu9EGazUtP9ujSEVpeFOb+ORVD5/STw+EB
- dO6y10PKBxgmHpVeZzpJJcqES5YOJMewQP030Bjd/9r5pRwMWEG7E2vkxFkWx3Bb0FgIo+N7r+F
- BobaoNXimPZjXp/LXApDXN1Mi+jkUUDvECtHNf8wZm+3tKtFdtOoVBSLBjlvXyWduZAjIGDGUsg
- 0RSZ8MWzvMEzWe0+uwMRn/875tlo8zKy/J2dCK/l1+FcHTSSjrEwgQ+frzLM/jZ4qW7zJEZVq86
- YX3dfMy4NHIntLBoQ62AgxhiDqsRn2T7ian0qUS720f35+ol1TcpyX4py9yRYTCnUMTZq+mivyB
- piBMBpCkjeTg6lrKEa2FxPj5xRhvcDxXUK6yV/AXICJuzg3w0xaq7tZOc1InEHlDY9I0ledZC7C
- ycOJo5cBXwXE=
-X-Received: by 2002:a05:701a:6949:20b0:196:e2d0:129 with SMTP id
- a92af1059eb24-1c1498d58f8mr339414c88.2.1797638984748; 
- Fri, 18 Dec 2026 16:09:44 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac0:1000:dd7::198:ee])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f6d75a8sm602382c88.9.2026.12.18.16.09.43
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 16:09:44 -0800 (PST)
-From: Clemens Zangl <clemens.zangl@gmail.com>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Clemens Zangl <clemens.zangl@gmail.com>
-Subject: [PATCH 2/2] fbdev: tdfxfb: Boot unbooted Banshee cards too
-Date: Sat, 19 Dec 2026 09:09:24 +0900
-Message-ID: <20261219000924.53230-3-clemens.zangl@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261219000924.53230-1-clemens.zangl@gmail.com>
-References: <20261219000924.53230-1-clemens.zangl@gmail.com>
+ AL+hErEDqNpXv/GTKnfDVZR0K4p6X80F1ns15G+O5v0thNsXqvuHi+pX8k1DFRFK5/TTW+5C0mIylYqnFQM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHkvkp5y/Pnj4wHH9V4vYLsri0qlprhI0olLeQx6TTqNcjagDhf
+ d9ladEtu7zvZh89q3onO/a8acv4FnQclofjNYjJygK5OUNk332yXBMT2347Hk09NlEg=
+X-Gm-Gg: AZFdTZf9d9bXZUR/ai5k3zpJig7HtXUFdUed0Jv2NG/InFxkmKkWLRO4N2S58xTHlLY
+ xK/V5/EuTPVsam7ueksURxfNZHnVuprrO3tH/MhU695IOumgyHFJnzKvs+8WGORQZOeC6VKj40c
+ +7H4kDIlD2J+/lcmP9PA5QuuYKN+VWwGD1a12Cb1fnjMos0fmIm+bH4+diFtBDCoStTt0pE1ZQv
+ 2OvoEhN1EpSABjM2dB91sYMmyRdQZ5OgWCL0d0wXbC6zQG4tMBQitvSJlDAzOVJpVsN4XvExH2S
+ bbg16nQHgguZApptBPkuxuYrJVyykzCiIZzR8emx2JKjzleKSOKHk2gzTIpQmnO9vYE+x+/62ik
+ wvGZa83iQXxO7p9nUreHNu+HMH4JJOFkOs2qlo86tapCe41dYNdAzaMpQHjg5payU+9gXjFmDV6
+ kQKUObhQ4KZinwrm7Nxxz0IOP76RM1CgWfH7ax6Xkem06Pd9s50lpjt8PVVntA4yL3vIn/kczfn
+ pIdVXtqil+/vHLHNQYCYr+4ykuFBRy23TfT8LguGpCKBZPws25+AaQRcTeg1AQGIomAqSKq7edc
+ fF/2B4Ur2wWwnjIlckRiRDu9wkJ1HOu1/kXM/YoO0znnOcDp
+X-Received: by 2002:a17:90b:1d05:b0:3b8:ba9b:d4ce with SMTP id
+ 98e67ed59e1d1-3b98f6e5511mr2090267a91.58.1797621069281; 
+ Fri, 18 Dec 2026 11:11:09 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+ by smtp.gmail.com with UTF8SMTPSA id
+ 98e67ed59e1d1-3b9893a2793sm3300055a91.1.2026.12.18.11.11.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 11:11:08 -0800 (PST)
+From: Kevin Hilman (TI) <khilman@baylibre.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
+Cc: Andreas Kemnade <andreas@kemnade.info>, dri-devel@lists.freedesktop.org,
+ linux-omap@vger.kernel.org
+Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
+ suspend/resume
+In-Reply-To: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+Date: Fri, 18 Dec 2026 11:11:08 -0800
+Message-ID: <7h4icajtf7.fsf@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,48 +91,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BIOS of the Voodoo Banshee has the same OEM config table as the one
-of the Voodoo 3, at the same place. Use it to boot a Banshee whose BIOS
-didn't run, e.g. on UEFI machines.
+On Fri, 18 Dec 2026, "Kevin Hilman (TI)" <khilman@baylibre.com> wrote:
+> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
+> but not omapdrm's global state.  Suspend's disable commit releases the
+> planes' hw overlays from the global overlay map; resume restores the
+> saved plane states, which still point at those overlays, and
+> omap_plane_atomic_check() keeps them since nothing seems to have
+> changed.  The map now says the overlays are free while planes use them,
+> and the next suspend warns when it releases them again:
+>
+>   WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
+>
+> Drop the hw overlays from the saved plane states before resuming, so
+> that the resume commit assigns overlays to the visible planes again.
+>
+> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
+> Reported-by: Andreas Kemnade <andreas@kemnade.info>
+> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
 
-Signed-off-by: Clemens Zangl <clemens.zangl@gmail.com>
----
- drivers/video/fbdev/tdfxfb.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oops, I forgot:
 
-diff --git a/drivers/video/fbdev/tdfxfb.c b/drivers/video/fbdev/tdfxfb.c
-index b50a2a4..376be2d 100644
---- a/drivers/video/fbdev/tdfxfb.c
-+++ b/drivers/video/fbdev/tdfxfb.c
-@@ -348,7 +348,7 @@ static u32 tdfx_pll_to_khz(u32 pll)
- 		(((pll >> 2) & 0x3f) + 2)) >> (pll & 3);
- }
- 
--/* Layout of the "OEM config" table in voodoo 3 BIOS */
-+/* Layout of the "OEM config" table in Banshee and Voodoo 3 BIOS */
- struct tdfx_bios_cfg {
- 	__le32 pciinit0;	/* 0x00 */
- 	__le32 miscinit0;	/* 0x04 */
-@@ -372,8 +372,9 @@ static bool tdfxfb_get_bios_cfg(struct pci_dev *pdev,
- 	u8 *image;
- 	u32 khz;
- 
--	/* This only works for the Voodoo 3 for now */
--	if (pdev->device != PCI_DEVICE_ID_3DFX_VOODOO3)
-+	/* This only works for the Banshee and the Voodoo 3 for now */
-+	if (pdev->device != PCI_DEVICE_ID_3DFX_BANSHEE &&
-+	    pdev->device != PCI_DEVICE_ID_3DFX_VOODOO3)
- 		return false;
- 
- 	rom = pci_map_rom(pdev, &romsize);
--- 
-2.56.0
-
+Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
