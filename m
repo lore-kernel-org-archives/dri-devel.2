@@ -2,125 +2,156 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEAC606A681
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9422606A697
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g5tNMPF8
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P2i9nLJp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O0ohT3ut
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C0C910F0BC;
-	Fri, 18 Dec 2026 09:57:28 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011067.outbound.protection.outlook.com
- [40.93.194.67])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD31310F06E;
- Fri, 18 Dec 2026 09:57:16 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xDhQRzUkovOKzR5a7PpuThLGju+/hPZCkTBSvVOlh4tz2kjt6Sdj0BZ0f2Y+MdD9/DNQ11+lzmG3VuON0W4wJfqEeV8bztM5fl+2oTaM5Wmfbgaj2J1ky1rj4oplV46rm4foRkqX8ZSIbYWY6Id9D8z4mu+eHDZRKOGwu8Cl9NCV1aUin+Bw1eRzUuY3k8T1zZGvyqLCnrZuNIMUil+Uo4/2UIjq2qA2YwBBoShWso2Re5Z0lguWI19EA9FWFevHQzvJ5C7tcZX8v++fGMgcV2ylrrWuVe2wlxB+tTbqkWAJV5aCuPe84IgJ2yCSXwi1A3Pee8B9h1CzsDAVY2j5bA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TINhssjfERZSvVHLNvz5zh5GFbLMQGtw1NVpy9+i79A=;
- b=dLqidJ8bWAtTcRr+EbmjBQLT6vq2NGWaCNkahhzb1alyll+S9pOq/I3Zl7LkpoOjdH2RBjnDIskOkexTrVIt2jU9bBMLzwnL9P6O45zscPjvJJU88wFpqMN/mCElxy1VzIBl0QK7C0tWoPATQVwxm/KTHw2eWcjDhda+RNO5aDzj/qO7YCQfOmz+8S8rwtoq6SGoZCalvjamQPaqs/YTgYBdcvHEDO0Cz8kRCd8QKiRZb/fzDiXQX7SUP0L4kTNh0WWu8no4b2+iyzTyQh+TotHWi8tyQHliQDf2mnUcLQHn5AI8bJiihWlb+96Aqt09f8rUrM+o7mW6pxm83zbuNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TINhssjfERZSvVHLNvz5zh5GFbLMQGtw1NVpy9+i79A=;
- b=g5tNMPF8AXLHNwTtLnHfD8+HCVWLidbIoQGDwXSF2Lzp7evdWgWD8xSH7Gj07ZvmOKkMWlKCCvMe46gEuPzeUXPfrRrtpNqTw7p2BOWTPV3TyP5Auc4/WBUriN4VIovkHKJhL6uHwK627dCg4tuo9ErUgeAOuz3r6wlHxYFPINE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SA1PR12MB7412.namprd12.prod.outlook.com (2603:10b6:806:2b2::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
- 2026 09:57:11 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 09:57:11 +0000
-Message-ID: <7e2ee444-5450-4f31-808b-710f974e37bc@amd.com>
-Date: Fri, 18 Dec 2026 10:57:07 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: release the isolation reference taken by
- begin_use
-To: Sasha Levin <sashal@kernel.org>, Alex Deucher <alexander.deucher@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-References: <20261218011024.1678754-1-sashal@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261218011024.1678754-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0340.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ea::19) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5AB25113524;
+	Fri, 18 Dec 2026 09:58:25 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 77E41113523
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:58:14 +0000 (UTC)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BI7Q7JP479530
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:58:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=cOQ8nAoWY5fey3W+nvk1ut
+ k2q+gtJ6p0E4OsmpPy6tU=; b=P2i9nLJptz5+ahnJaaWb6JWFo6HTTy6TwpUTSu
+ 2WdREuLjP1wiYP/EM0IOfYSvO3bPEJiN+Kou8STxoqLKH/6xXjlTMDMSkgGJVcgA
+ DN3t7DDF/RaqJZfzYnk9hlmClPwvz4o9iZWZzPUo0s4y8zyBIqw7HJFd5K/oSemz
+ DyyQi4s4ociaAqVk3iU2l1kbZAnBkTMtRAy2pzxRW0BqOFh+nvKFb7RzDdGqLWy1
+ 37buwmT1O2oc1DIYsQIl4NVYuQMpQal8XW0D64US9ueOxn6Z7ngOK+s4ptO8YM9w
+ E574SpQr31hPqQzC/86tnjj64pDRWT1fEWvU82KUzHSEY0Ng==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hb34w-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:58:13 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-94a37bdbae0so371325385a.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 01:58:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797587893; x=1798192693;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=cOQ8nAoWY5fey3W+nvk1utk2q+gtJ6p0E4OsmpPy6tU=;
+ b=O0ohT3utO+AA+myfdwe+nvoOx69iX3eA+kQuFDch6HL4BDSrJltNx9CDyJd4F16ems
+ HDJPU5KKiAxJUZgjiPkvqR7CSlhLc6Y6AKeoq3SdDRfH9LHE8ocw7sHMS3cJYaEcOYeE
+ LDRvoqWfXo2nmaODq2cHJ7yJk6zIvrcyALB1b7imDrOCKPUvLPzEZZI3w/Qf1P+DgqpK
+ d6RXLX6zlCcb1wuwPzQiw5H5ZtRZX2rc1UCMs1FwkwDJUXAqLJLXLZ59RwN8Rb02MBz4
+ HS/sCh6OqoNu+wyb5M7q56B5HqJariIuodmMiyt9JZ4q2QcGekacKgc5cR563dVjQ6cs
+ bexw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797587893; x=1798192693;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=cOQ8nAoWY5fey3W+nvk1utk2q+gtJ6p0E4OsmpPy6tU=;
+ b=bHlqOCIGJhl3lx7t7NhVD5LZx59IRcpSt85TXCVHA9ErdfaOB63TSdGSWntOEp6eKq
+ xrXdQHz+LFROxFtrNeW5g+W4YaKuOPnO8gkiO5vPJITKMAfAIVE064ooZZdnGy8YHffu
+ /PYldFahNG8w+4iHoCrWvxGy/4SySuT0LLA6IomFkkBmP7qUcJ/0rxupXF+5MNjpf+WS
+ hg3tdHMvE7kQZlXTuVdrwX3xNMHvJj1ZHn04sKPYC5BcemnJLh0qAqpztWW7GMbNC+Oz
+ FqrMUEyFZBBwHSV5hK8NALjggw9ViEGW7KIySnjANT5VySDuX3tNzvNsD8OXsUguHyEc
+ eCXQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGrTluXx+3Awu5s1GEB7oGOMF7x9L6xeK4QZlcma8euw864U+Hx/QdQqlPTJzAPpHBSTK7r7u/bn20=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEyAdKFm6h9720Z0OfaMrilauN8IiWoBdXPR6rICRbnw62bRtDO
+ JlKBfKjDR5wRdPsFVJCqEBUlXOvlNhyykgbinEr2AD/g3UgPDljMdU3fXTk7hHbnSA9u74VbQ76
+ qXbLf36XFf17aPr7dtPIjovxl2UViYrJyxf/8D3q3gHkWC3yAN5Bo+rI2WuoOOuznO89R+GM=
+X-Gm-Gg: AZFdTZc768CpLYe1bT4gZDip1Qsg19XKdPFH/CCLW6IcsoEbWje5ytPVQWqYCRbfWDF
+ hHJFfuLSVtqRwUJNjQzhlWizR7MyclNSRPB8Wb12VrJOCQ+22BL/1IAxmAwH704bYiSbKK8KoHv
+ 8HM1GMYDnUMPlyxU7+8PfxIOhkN6+gW5go6RlxHA2es0kchTaPpAAhB83Yqj27JQCFvZkdGnYf4
+ LmvjceaOkV28q2uH4EUbR8ojn0nOb70MLfcPa3seMJmHFFhliuliV9Ezo6Ezz6ujoRlnswm/PzG
+ 5xr13fTnFf1LG/WhscBjqOVirP1wdZBD0+FoyJPKg06MShRQJplSh/fxlkAlSNnu088w+MZHaBZ
+ kItz8BgfjEXq3D7gh7E2GjCbagnZz36T/3peMW2cHwPEWO67b6u0gwQCglPnj0EWrYXSbcnWJxl
+ onzblUsB0w5/kF
+X-Received: by 2002:a05:620a:4005:b0:94e:49e3:a01b with SMTP id
+ af79cd13be357-94f0e97a19amr891788985a.5.1797587892675; 
+ Fri, 18 Dec 2026 01:58:12 -0800 (PST)
+X-Received: by 2002:a05:620a:4005:b0:94e:49e3:a01b with SMTP id
+ af79cd13be357-94f0e97a19amr891786685a.5.1797587892204; 
+ Fri, 18 Dec 2026 01:58:12 -0800 (PST)
+Received: from brgl-qcom.local ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ecab643c23sm7349222f8f.12.2026.12.18.01.58.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 01:58:11 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v3 0/2] misc: fastrpc: hold a user reference for exported
+ DMA buffers
+Date: Fri, 18 Dec 2026 10:58:07 +0100
+Message-Id: <20261218-fastrpc-uaf-v3-0-9715b602b5fd@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SA1PR12MB7412:EE_
-X-MS-Office365-Filtering-Correlation-Id: 27348622-29b1-4cd3-f77b-08df5ced491c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261009223027099003|261021121427099003|261021123027099003|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: fKdsTz0iUnFXzBxFG+rXtu6Ng6XGCJxdKaxY3yJRS13PHEnc24rSYnGj4pNj6jypT0Lq0vKjN3SPai35fqLY3T7YUzb0U7AHbPeQXRBNHu9td1Rhk4y2BhzjkxK8PY9VRzGkwEjpaN7doZFrgV8IF+Rsl8I65+tv2n1NdT8GS626kqJcNxyVmKnI/L3zsoaaCyz49A7Ve/EepCUkTRE9xvCiXJ75DCydc/PCtkwiiB40TgJzsZx0YsP8L1GHle7KjRWwjMcScC6Ou54SqEk+6HbXLBSlw3XLaiB4JqywxqD99XxnyrDcK2wJ4s/QExK6GOghaG9XK+ojDmsWKuhpzkbckoKUQH0587ImP89q8EOBrrhLUBoN2ZVE5OqvLhOBYyNfgRSInbWFL6kQZ6zk7wN42YFIVBhfXm6/x0IQkcRU3B3kqcLioDcYkDXSWSq+ZfSLLy8RQ1e5DjGxtdABUuZMFgky9RFD1ck+x2qWogS3wn3iOJESuVPxgDBHSXVT77S2iJdVLAaGn8ZnqhUG7QLFJkMZZEY8N2BPgSBlK6DFbtRF0B3T1n3nI22qxEiR65fOVN7o6Us9+gEkZp4a+WU7J3nO6g3PKRIwDlRPYmkT1D8K7PLyDojnxFzvxyOizrFi20naeMoqU0UwDvxtlH7DeUHWfHpIvWRPAiTYL0M=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?amhtVGFBNGNWR1k5NWFtSGU3YmtXWWdwL2JGdkdmY3JQQ1JMUW5vSm1kS2Fh?=
- =?utf-8?B?U2x2Tng3elFVVXI5OVFHMnNEeXNyS3ZQemFQbll3QWpOZWorYTV6M20rblZQ?=
- =?utf-8?B?anJGVk5OeU5qNUFsZVlnaDJ2U0FSZXhIdG96TXRpc2lEQkMvaWtRUjlrYysz?=
- =?utf-8?B?US9sQU5hdUJHYlVab3hPbkxSY3R6N2cybElGbTJHbnp0bTEvdkJzSllxaXlU?=
- =?utf-8?B?TW1wVllycFVPMFZQTXliQ0pEVVhJbTBZL0t1SWdCZlVsM0Z1eHMvNFhtKzMv?=
- =?utf-8?B?ZnNoTTdYVHZGdGpGTjlYdm9hVk55eGRwYlp0bGcyUHh2YkFoNk04Vy81NUNC?=
- =?utf-8?B?MEtCVjBETk5SaU1mMVgxbjRsTGVDVVVueEJEK3ducmJOWHFLS1IwNFlMb1BO?=
- =?utf-8?B?cE9tNmk4RERZZ0JrT0lra3RmUlBBVmZTdjhrT09xdVV0NjhyTWExVHQ3Q1lS?=
- =?utf-8?B?N3BzdWZRT3J4SWh6ZEI2ZWpTNHhyajJ5WTdvYXpBYXpHUnQ0QlpyRnB6amhX?=
- =?utf-8?B?KzZpZS9MMWJpWDdCN0lib2g4NHRQdjJ1NmQ3ejFQaVhGZzljUXpoQTkzMEE5?=
- =?utf-8?B?a1dYSUhkSEZ6Wk5PazRnUGhyaHlueG9Yb282c1dvM2R2UDJ1Q0JnY0l1NTVz?=
- =?utf-8?B?bTVXa1Q5dG5sN0VyQVlaVDZid0xZa2swZ2xYdVRKeWFkZzlONkhWTW05NnlN?=
- =?utf-8?B?N2ExQTh0WWxvNFNaWExkZ1R5MnpxTmxIR3B0bUFFSm1BenVEdTlxY2ltOHg4?=
- =?utf-8?B?dDNiQTUxOUpVai84L25HTHZYVUY0ekV6SmpWQ2ZmZi9HcXgrSWdkTUdqRDBO?=
- =?utf-8?B?YmRudm5pU29tZlFHaGg2Wmt0NjdPNy9TSHhpRVVnNTNMTktZV0lvMncwNXFu?=
- =?utf-8?B?dldzVy82Vjkydms3RFQ1L2JUU1hpTkFycG44UU9Mbm82T3p2UVlKeEhrRm5m?=
- =?utf-8?B?ak9tb1lWbFh2KzlrenBsUGNlRFpobGJaZldIU0ZUWVdxd0hxdnUxZVRKaGkr?=
- =?utf-8?B?SEF4K3Z0ekw5ZXBtOEVubVBJV2hZS04xaDRiK2M5dVpIRmc3UGE1cWtMeWhR?=
- =?utf-8?B?cmFaemNPZTdSRG5Pd25Bck5Za0ZrcGR1NU9CMjhWZEtEZDN2Wk5WRzBFK01R?=
- =?utf-8?B?R2ZTSUdEZ2Q1VzJIWVE3dDB1MFdESE15RUdDMld4SEliVTFDUmdFcExDcXFo?=
- =?utf-8?B?VGxiWHdPdG02dUtIWTdQZ0JnTDdmakNYSWRSNUlnZjBzaGtNMmJJWFBBWS93?=
- =?utf-8?B?QzFLbVl3M2twV1Jxdk5naUdoTWFGaEM3dStFTy9QZUFwTU5ldGVWQ3R6bkJo?=
- =?utf-8?B?c3U0aDRnT2hINTg3MWczaVR1VWJseVh5bEFYS0hGdzZ5UXB5ZXFjZi82TXNt?=
- =?utf-8?B?TUJjSS9jbTYxNm5RbmxMc1B4NDRVcHVtd1F0Yy9XWk02c1hocnVUQ1gySkF4?=
- =?utf-8?B?WVM3bGdzVXFzaXU4b2ZSeG5EUUpsUXQ3VDJrekdmMXJhTjlWTlB3M1NHdWE3?=
- =?utf-8?B?WkNaWXpPc045NzJ6NW9JQkdpSGQzNVAxUzFwVFp1QVlNQmM4QS9TTXA3Q1Fs?=
- =?utf-8?B?MExZWHpRT1Z2c3VEMC80ejNIbVlUUUFjS2RLV0k5NDkzV01mQU00WXRoUVcv?=
- =?utf-8?B?QTQycFJJYnJTeGlUNG5vWnk2R3NsdTRvT00wRWdUTlpiOGlobGtrb2NPZENz?=
- =?utf-8?B?cHMrSE5HL1daV0F5V2M5QTlWWFZuejRuaHhDdkI2NVlMK1N6cHM4d1BqcVls?=
- =?utf-8?B?R1pUUm14RFAwNnRGSUNTT2JGeEpzL1R6V1dYL09ham50UHRCTTdBd1ZEYnBz?=
- =?utf-8?B?NlZBNVo2aXJPVW9RdTh5VHcvSDlucFRRT3RQd0Y4K3AzTVRNT0l0QW5oVThZ?=
- =?utf-8?B?YkJTVTRrVG9KWEtGbkdNdnZmYWpHTVJHUC95aGRHa0dORll5ODkxMTFyanpy?=
- =?utf-8?B?dVd5aDNoOVlZNy9YdXZ1c0U2R0ROQUFlVXJ2Y1RXaUlsdVEyVVVtSXZqU2s2?=
- =?utf-8?B?OHl5STFsQUVldCt2MmZqdDh0WFZvRXZNWTd1bXlYY1RWOFdOYmhyOTYrQndU?=
- =?utf-8?B?T0gvZ2h5UnlFMU9uTitkYkRlbEtGR0ZHZ2xYd3czNkpPOFV3ekRZcGJqTHVL?=
- =?utf-8?B?eUNvVndjT29FNjN3RlZVbFhoVURPTmh3K1ErVnllYWowNzFKNU92L05TcHlj?=
- =?utf-8?B?Mm50b3FWQWtYdXBBZWZJWENPc2FEUlFWTjBBRjZvV0FQWDhaOCtFbWFNb2ZM?=
- =?utf-8?B?THlqQTFhakJ2U09pZlU5c1ZlemMvK3FHcXhKU3M2b09ZUFhBYVlxVS9GZmxG?=
- =?utf-8?Q?m2LcG71huX/wKIhiPZ?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27348622-29b1-4cd3-f77b-08df5ced491c
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:57:11.5050 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: esZgiZ6VlayMKTLRTj8IEneoT1Z7EI5zXIy65bUhM33lMrUu4jLTzVJ0jWI3SsRL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7412
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAK8DJWsC/23MQQ6CMBCF4auQrh3SzpQSXXkP46KWIk3EYguNh
+ nB3CytN2EzyT/K+mUUbnI3sVMws2OSi888cdCiY6fTzbsE1uRlyVAKFhFbHMQwGJt1CVUlUNUn
+ FibO8GIJt3XvTLtfcnYujD58NT2L97jtJgAAiJZGMaZSis4+xfE36YXzfl/mwlUv4S9T/BAIHi
+ 5oL4uoozW2HWJblCww8hrfwAAAA
+X-Change-ID: 20261214-fastrpc-uaf-554267346030
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
+ Thierry Escande <thierry.escande@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1278;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=+AdMY5TAtVQ5qBoCZOO9Qa+kGJxNSEUbHCgppls/3T4=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJQOxSgevBngwmdmfoEm/qDmJdAK0pvFrztHzg
+ EU1p6jjHOaJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayUDsQAKCRAFnS7L/zaE
+ w5B3D/0Qu71HzNrAchlyqMsu5dwAJ9OeDL0Klo7h/F0BKZoAmGPtdn2bakuAh3XTERgnfNptiwX
+ AQRpI/oAWn8ZkBsbZmtHXUQXMqClcOU5nWDVl5eyfgLR/GZqpVcpuOm+qZzdsNDqES/EBXI3DhV
+ ReUEWz6Nu27Mbkrc7wauPOVaDyL8gSXwROVXqNPQlOpS/CLgi2mYDu6XnAR8H0kakc9oCBfk3DF
+ 9z24yBX+/Ror43SZk+KoWC2grtBI4eLWEsftU+f/vC4e9dC1dDSzUjITPo8AwH2R1IiF3GGocCg
+ gPeIBK0mRIgObrcIErCNNeBrh5MTnp6v/KpEOnmpS9erIfF64DFMszKNsKcZ6D/pPuq3JyfigpF
+ YvY7mN9FD6uti3GLS3ALslvWcdEOvmqX34WtKouybxmUaRcg6TA6k51GDPfI/h6uhUid2qK1IHO
+ DUGj4NQjqm5Q2wBK/x/VaBVQbmiKKMnUHZmNtftgqYoi0q7GxxlkDjRCJXTs7qXez0Dc6xy87De
+ TNTXzBf568MMA1fZ49/nCKGjOy+HZ5JyRKo7Zm+2YLgRNvss8v82mQU7cnAsqTsUPxaeq3K9ji0
+ intCYCWTQPfaVXty1Ro05vXwgTNwRkFqdffsPCyFRmcHnwcXg6jqyMtTxE9akb2mg8xCnCf4tv2
+ P1tSE4+qS8xWyvw==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfXx9gtSEqKC+Od
+ KeLNP4PL3zJvHULXwz+rMzxyJqsmHAcW0DM+dQYLbKGAp18fZQEhCdD/sXtne34xb2bfhPchXPv
+ xB13TtXj+PAPSvPvzi453FXj1uher+IWVYas2F6P5EpNPKAJfbEJKm9EYb7ndTxCzfU8vNIE/tW
+ PjNiTyVcQvZ+76Kl4PxTO72wBuI9ljwgAODhnn5YsB8SWYXVNkoh869fYIWImDUZPMxXjiQOxIg
+ 7A73eQ8WzO02kTcUv5iktACpyrVLp3xMQwZDg6c20jPwuF4TrI1SGA5BXlzqAfIHO1xNj4aVD/Y
+ BUvRDpCVY5zHPUUQcyWvTPKYRB7wIU+TJ/xlx2hafjZIT9osSbN/PxUPqNuGhahwhm+0w82OrxT
+ txgcLid3sZx52xXJl6mwITGGhJv2REKr9E2+neIlDZdD9Z4+4EjE+BP5PAFZpD6gWI0kSde2LHF
+ 36kLoyTsPFkxEY2tMig==
+X-Proofpoint-ORIG-GUID: KabGFmvhpvPC36AVTKL8pjtd5eKP2e8R
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b2503b5 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=HnW26SmT9QO_DAj2Gb8A:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX5sIvNxyZ0TYc
+ kcI8JO/YLmn01ObVwlmpKUX++PkmHmxU+HbcrOsC07OzZI7QXixc1uoc7B8UfJAjhBzoOptqOgM
+ ZNXx7ekzZEC09MPpXGvBvQrj/d8iNdA=
+X-Proofpoint-GUID: KabGFmvhpvPC36AVTKL8pjtd5eKP2e8R
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,121 +163,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 02:10, Sasha Levin wrote:
-> Writing to the enforce_isolation sysfs file while a gfx or compute
-> submission is between amdgpu_ring_alloc() and amdgpu_ring_commit()
+Fix two lifetime bugs in fastrpc found during the Qualcomm Seca bringup.
 
-At least the last time I looked the enforce_isolation sysfs file made sure that this couldn't happen by stopping the gfx and compute schedulers for changing anything.
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Changes in v3:
+- remove the fl field from struct fastrpc_buf as it's no longer used
+- Link to v2: https://patch.msgid.link/20261217-fastrpc-uaf-v2-0-e2a0130694cb@oss.qualcomm.com
 
-So all of that here shouldn't be necessary.
+Changes in v2:
+- Don't take a reference to the user for every exported buffer, it
+  creates a refcount cycle when the user maps its own exported buffer
+  (Sashiko)
+- Store the raw DMA API handle in struct fastrpc_buf instead and drop
+  fastrpc_ipa_to_dma_addr(), which becomes unused
+- Add a patch pinning the module for as long as the fastrpc device file
+  is open
+- Link to v1: https://patch.msgid.link/20261214-fastrpc-uaf-v1-1-336423ccd663@oss.qualcomm.com
 
-Regards,
-Christian.
+---
+Bartosz Golaszewski (2):
+      misc: fastrpc: don't dereference the user from dma-buf callbacks
+      misc: fastrpc: pin the module while a device file is open
 
-> can
-> leave the KFD and user queue schedulers of that partition halted. On a
-> GPU with the cleaner shader enabled, with the setting at 1 for the
-> partition and KFD initialised, the ring begin_use hook takes a reference
-> in userq_sch_req_count and halts the schedulers if they are running, and
-> the end_use hook drops the reference; dropping the last one queues the
-> work that restarts them. Each hook decides on its own, from the value of
-> adev->enforce_isolation[] it reads at that moment, and the sysfs store
-> can change that value in between.
-> 
-> If the setting changes from 1 (enabled) to another value during the
-> submission, end_use does not drop the reference that begin_use took.
-> userq_sch_req_count stays above zero, so the restart work is not queued
-> again and the isolation code does not restart the KFD compute queues and
-> the gfx and compute user queues of that partition. If it changes to 1
-> during the submission, end_use releases a reference that begin_use never
-> took. If no other submission holds one, the count is already zero and
-> this hits the WARN_ON_ONCE() in amdgpu_gfx_kfd_sch_ctrl(). Otherwise the
-> count reaches zero too early, the restart work can be queued while that
-> other submission still holds its reference, and a later end_use can find
-> the count at zero and hit the WARN_ON_ONCE().
-> 
-> Record in the ring which partition begin_use took a reference on, if
-> any, and have end_use release exactly that reference, whatever the
-> current setting and the current partition index of the ring are. The
-> field is written only from amdgpu_ring_alloc() and from
-> amdgpu_ring_commit() or amdgpu_ring_undo(), and relies on the same
-> serialization of the ring's writer as ring->wptr_old.
-> 
-> Found while reviewing a fix for a report from slockdep.
-> 
-> Fixes: afefd6f24502 ("drm/amdgpu: Implement Enforce Isolation Handler for KGD/KFD serialization")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c  | 26 +++++-------------------
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 ++
->  2 files changed, 7 insertions(+), 21 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> index 0ae6e990c3102..bcf6a3262a05b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> @@ -2848,6 +2848,7 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
->  	}
->  	mutex_unlock(&adev->enforce_isolation_mutex);
->  
-> +	ring->enforce_isolation_ref = sched_work ? idx + 1 : 0;
->  	if (sched_work)
->  		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
->  }
-> @@ -2863,30 +2864,13 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
->   */
->  void amdgpu_gfx_enforce_isolation_ring_end_use(struct amdgpu_ring *ring)
->  {
-> -	struct amdgpu_device *adev = ring->adev;
-> -	u32 idx;
-> -	bool sched_work = false;
-> -
-> -	if (!adev->gfx.enable_cleaner_shader)
-> -		return;
-> -
-> -	if (ring->xcp_id == AMDGPU_XCP_NO_PARTITION)
-> -		idx = 0;
-> -	else
-> -		idx = ring->xcp_id;
-> +	u8 ref = ring->enforce_isolation_ref;
->  
-> -	if (idx >= MAX_XCP)
-> +	if (!ref)
->  		return;
->  
-> -	mutex_lock(&adev->enforce_isolation_mutex);
-> -	if (adev->enforce_isolation[idx] == AMDGPU_ENFORCE_ISOLATION_ENABLE) {
-> -		if (adev->kfd.init_complete)
-> -			sched_work = true;
-> -	}
-> -	mutex_unlock(&adev->enforce_isolation_mutex);
-> -
-> -	if (sched_work)
-> -		amdgpu_gfx_kfd_sch_ctrl(adev, idx, true);
-> +	ring->enforce_isolation_ref = 0;
-> +	amdgpu_gfx_kfd_sch_ctrl(ring->adev, ref - 1, true);
->  }
->  
->  void amdgpu_gfx_profile_idle_work_handler(struct work_struct *work)
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> index 6224a9f94826a..52a4c8f85b8fa 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> @@ -417,6 +417,8 @@ struct amdgpu_ring {
->  	bool			has_compute_vm_bug;
->  	bool			no_scheduler;
->  	bool			no_user_submission;
-> +	/* xcp index + 1 of the reference begin_use took, 0 for none */
-> +	u8			enforce_isolation_ref;
->  	int			hw_prio;
->  	unsigned 		num_hw_submission;
->  	atomic_t		*sched_score;
+ drivers/misc/fastrpc.c | 26 +++++++++-----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261214-fastrpc-uaf-554267346030
+
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
