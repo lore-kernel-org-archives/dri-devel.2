@@ -2,146 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF01606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 07:04:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8D6606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 07:08:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQsJIxy/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gXrnyWVS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8240F10E0E4;
-	Fri, 18 Dec 2026 07:04:21 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4521B10E0E4
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 07:04:10 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BI3bmAL4144787
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 07:04:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- RG1VLiaKDhBB1GGJ5WutOgwqYsNvC36xrDglq9d6ahA=; b=GQsJIxy/xp7L6dO5
- qd14MG6FDsVhi/B67N1bOnb46FIoniOWUk2JFcVx2uEtpqKY7KN/e/5YUhsEnKb3
- jPBnJe8mlHo6h1bQufqZNBbKG7xPidB/QiZIOBuXWQfdrKclHYGt3CJa1Lga7xNj
- groKKVkEIJReXwEI1Ki3y8wqSA9zEUCW0wiqZBsorF5vDIQgxpD+YRutH1O510OC
- WmrouuP9GLMSZKIRdGZaa2jAAivXnOd34g7/KlMe8vIGayYftZMDQYkeTLN6fie/
- Tjq7tyg5bVORDn+3F5E7ucOCSgnmuSVVRCYBku2RVwrOC71oPYXzDlOgH3CwuWun
- 40oL3Q==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7habng-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 07:04:08 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-386a65fca25so2002940eec.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 23:04:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797577448; x=1798182248;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RG1VLiaKDhBB1GGJ5WutOgwqYsNvC36xrDglq9d6ahA=;
- b=gXrnyWVSqKRiJaCSGKba4HVhjstOvV5JP0cQ7gvi5/J0OABQdTLDZbFxblUMdheLLY
- lk2D5ZcYNXcK86uNmwdA+2Qh10O9tavWrDZvPoyACiJRC6E9xCT4JLuROgza+bQ29CS1
- 8xW8VZ2U28NP6MNULXtrA0BSDYGXhNP4c30p9AyO3OzQeatuHdLcwiLOlaatNri3UZdD
- FTL/tiw6boFFFKcf6ErFEn4GNSKHO0rem28IXWfZdo1wBb026d1RerPJkkrGAAMsX0kk
- X0kLdDPQzwRpoPeon94mUM9RDmBbGJ8ZGTcMzl67UGFkSApOylkCamtbUK4wyg4U5RA4
- Y0Tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797577448; x=1798182248;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=RG1VLiaKDhBB1GGJ5WutOgwqYsNvC36xrDglq9d6ahA=;
- b=oAzchW8pueEsw5eBhw2YcfI4QFXD/o9VBh+wdJcjeotRKZ2N1EzlzRabWkUCzcfg0D
- dI00+5VdOMAw4sSCV2i/vL/cMv2yyFr3cZZt4L9UlWb+vNcylmPxOitOg4CZejO1YyXK
- 3t7A2/Da05sE5STVmnmhdOwABeAjvwk7cryozprafwbKahDbcgvkEBgZIWNufxiphxUG
- 0x68VhHK8BCVlE1eE2DhK+WLJ4swd6UTKKQdbOeqns66zMnX2BAHpMyI11oIJKV2Qw8i
- Q25+A0MU0pj91N6zC25BCm/r/+V99m7XCXymQQao8BinJSRHdWsjueKyxNFqMWd9OBI2
- gkNg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEIdavqPPROVCeNnk+fQVpagA6c+cQxZP8sti41n0elujp9MwzdXjj0m5fopvCTA7DpQS3krc2Su1c=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEipyGbuAZR7CERg8WYdUkGrtVZaYme2MF7ycT/YUNDNXjIvkhX
- K0MAtkd/JXg72uVtZNLnV7R3t14+fJ9W2EdWqexa5YOza64zeIcdbfT/b3jBV1R8Nvv5kVhKwEF
- M9SFP7R+5KvJYSTk0YYjsda9V+OUYe1BVskZColj2PDgjJfWIFMtJdlAB4uAirKMJZ0OwZiQ=
-X-Gm-Gg: AZFdTZdN3DvfhWdpM1TkJhkQnlzZm4vpib5nHEgQ0kgMzuZ5PQnfOx1YjQ47xxC2Boi
- uIbAs4L1TOBX+DwkFmAtaN4D8CQgPsQJMQDdQHAAe9uJhkVuUwzSMW3hcnPRhZB8vGM8KByDYdL
- WRCPRMZ9OCaCVp38DO8/qHkhtAn7aty9jjyfqFDw153bOtRhUDHZYQxxmLzNuncUpDLn6V+De3c
- 2SrVRLmVyc84ukc5/IFjRVUU8khdQspCZTp4L790GLn2zM7XuTqwgKk2RsNTEr8rgPsYAQWTgID
- mfm3nhWf6Xg+OEfxW6sXYGlwLg8sAX/tq5DuCmJyM5rguLF4OrWo1+d0hiWyZv/85MyUpqVYOkm
- pIvu4OzBj8p52UvKo0ZOLlfFz2WlshtmiZw97P5wZGRhS2eVFcnfXazS4l7jAjQKNO+qKs0TdIh
- QKlIXqiqnatQ==
-X-Received: by 2002:a05:7301:1f13:b0:386:bc40:1508 with SMTP id
- 5a478bee46e88-38a725d17a1mr5594141eec.14.1797577447319; 
- Thu, 17 Dec 2026 23:04:07 -0800 (PST)
-X-Received: by 2002:a05:7301:1f13:b0:386:bc40:1508 with SMTP id
- 5a478bee46e88-38a725d17a1mr5594078eec.14.1797577446610; 
- Thu, 17 Dec 2026 23:04:06 -0800 (PST)
-Received: from hu-mdsor-hyd.qualcomm.com ([202.46.22.19])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a4bf343b5sm24930386eec.15.2026.12.17.23.04.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 23:04:06 -0800 (PST)
-Date: Fri, 18 Dec 2026 12:33:56 +0530
-From: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
- Jessica Zhang <jesszhan0024@gmail.com>, Sunyun Yang <syyang@lontium.com>
-Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
- to HDMI driver
-Message-ID: <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
- <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
- <179312387051.631593.2688359681409940856.b4-review@b4>
- <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
- <179727073298.265576.18304638759878635869.b4-reply@b4>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AFD1B10E170;
+	Fri, 18 Dec 2026 07:08:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC92210E170
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9A7C0457F7;
+ Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639151F000D9;
+ Fri, 18 Dec 2026 07:07:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797577691;
+ bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
+ h=Subject:From:To:Cc:In-Reply-To:References:Date;
+ b=UsWNU2d3avG0Y8OG1HepkNAUUXro8It1u//t4xlNIr/5BkDu7F8Og+jnoKQh5NAyx
+ UIj260rPYnVUtQqcXjgf3+BgLXyO2GiQFf34I8wY6Irw+rNf7MZVjZjxdHbvs2EoTa
+ 0T95F6GC8MjqMGR86CYyYuRSvZtnbrHx2qAHHxjqbjq+DvwNo9c6dnqXDK+OSgYuD8
+ 7HmRPTQE+mYAUCRiLte5junWhvDL75hft9N9xs5zx9/ftLpF8nJR0oNbhEevSGaFTz
+ tpV3kolHA75XT4TJG99nv1EsAgPDatG4X7orxzKXki4QZ0z9HBx4np4/oM4cC1I+mT
+ 0oVsbbe9HNvyg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179727073298.265576.18304638759878635869.b4-reply@b4>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX0vmTPCTKstbs
- n61CcfEuvVJuSXtONqdEZKRs1GyV4fbXEkkAJCnjmJf0ScRlo+lcUgvHw4CUfroslTI+YYaHghm
- nMYHQaBpkf21FWZYIqJu4fdrplFDo6ZHODxzV1TgWV1jmWGg350TDxY2W64UlKT3c1OHv9a8Wbs
- gpLufSNZit6zcgoEvmg29b5sLxCJoRWRkOvwF3I7Q4MJKCUyEXKFqayvXi2EUnR+TCREXRuzfID
- 1FMw7R+RUItHSC7gT9yb5xfHA3s6EImvGzN8N1+/X8abVHqFFFqscogD0E/7h4wnHr1k42tJSbl
- b9JnC6Nnyqc3XXmDRdnWvnN55j5BtiHjU7vbF9iIbYYU//bI2iJ67Ugm/kAfkHDmMZ4kzMcTr8T
- 5U9a8s2de0NiV0hKTfdHUKpbmkFPhARaxwadQWCKIx8X52H+bHAgOTlnBIaxD7zePVTr9nzNmRK
- /oM2J7815Fhx4ki32yg==
-X-Proofpoint-ORIG-GUID: bTarZPJoQu5uy0I3GryJG4QWvrP17qam
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b24dae8 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=Kz8-B0t5AAAA:8 a=EUspDBNiAAAA:8 a=FR80wcXoVNK13sH0kZUA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22 a=RuZk68QooNbwfxovefhk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfXw6vOG6khFAw6
- i8agxzggcwYCsGdRz1roEA2sYh3FANxWB7VHil274JS9PYwf3pJZzhq1HI6Oucy39iTn7URA6Oj
- 4VogsQn98IBJSqurTYMdFItWICAFmeU=
-X-Proofpoint-GUID: bTarZPJoQu5uy0I3GryJG4QWvrP17qam
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180027
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 2/7] dma-heap: charge dma-buf memory via explicit memcg
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>, 
+ "T.J. Mercier" <tjmercier@google.com>, 
+ Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+ Philipp Stanner <phasta@kernel.org>, airlied@gmail.com, 
+ cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
+ linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, echanude@redhat.com, mripard@kernel.org
+In-Reply-To: <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+References: <20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com>
+ <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+Date: Fri, 18 Dec 2026 12:37:51 +0530
+Message-Id: <179757767120.126338.6845410529077089945.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10307;
+ i=sumit.garg@kernel.org; h=from:subject:message-id;
+ bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVbp96mDQ1evd0nvj3QVtVOI488mMNTPtx1ufdv3ca2
+ 7we39ia01HKwiDGxSArpsiS+vXbtG1C/2pDrU7wwMxhZQIZwsDFKQATMZZlZLjrkn5Fe9ptH65r
+ XYc0GK42xrt+i+dyWJS0XG3hyuyaKU2MDA/39TK84vyg4MUWF3/p7TSlInbpDXfYtq35vb7/dKv
+ kNWYA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -153,90 +84,278 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
-> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
-> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
-> > > Hello,
-> > >
-> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
-> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
-> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
-> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
-> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
-> > > >
-> > > > The driver supports:
-> > > > - EDID read and mode filtering via custom MCU command protocol
-> > > > - HPD detection and interrupt handling
-> > > > - HDMI audio output via I2S
-> > > > - Firmware upgrade via sysfs
-> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
-> > > >
-> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
-> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > > >
-> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
-> > > > new file mode 100644
-> > > > index 000000000000..8700933ba0f0
-> > > > --- /dev/null
-> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
-> > > > @@ -0,0 +1,10 @@
-> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
-> > > > +Date:		July 2026
-> > > > +KernelVersion:	7.3
-> > >
-> > > This should be 7.5 now.
-> > Will be fixed in v19
-> > >
-> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > > > +Description:
-> > > > +		Read: Returns the current firmware version loaded on the
-> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
-> > > > +
-> > > > +		Write: Triggers a firmware upgrade of the chip using the
-> > > > +		firmware file loaded via the firmware loader.
-> > >
-> > > Other then debugging, what is the use case for triggering a firmware
-> > > upgrade? It seems to creates lots of complications in the code and exposes
-> > > and race conditions (see sashiko-reported issues). Maybe starting with a
-> > > simpler driver which loads only at probe time would help reviewing.
-> > >
-> > > In case that was discussed previously: sorry, I didn't find the discussion
-> > > after a quick look at the (many!) previous iterations, can you point me to
-> > > the exact thread?
-> > The LT9611UXD ships with factory-flashed firmware that may contain bugs fixed in later Lontium releases. The sysfs trigger allows platform integrators to upgrade
-> > firmware post-deployment (e.g. via a distro package shipping a new .bin file).
+> On embedded platforms a central process often allocates dma-buf
+> memory on behalf of client applications. Without a way to
+> attribute the charge to the requesting client's cgroup, the
+> cost lands on the allocator, making per-cgroup memory limits
+> ineffective for the actual consumers.
 > 
-> Sorry about the delay, but I'm still not sure about the use case.
+> Add charge_fd to struct dma_heap_allocation_data. When set to
+> a valid pidfd or cgroupfd, DMA_HEAP_IOCTL_ALLOC resolves the target
+> task's or cgroup's memcg and charges the buffer there via
+> obj_cgroup_reserve_dmabuf() inside heap's allocate() callback.
+> In the system heap, the object cgroup is passed through
+> dma_buf_export_info so that dma_buf_export() stores it and updates
+> the MEMCG_DMABUF stat. Without charge_fd, and with the mem_accounting
+> module parameter enabled, the buffer is charged to the allocator's own
+> cgroup. The __GFP_ACCOUNT flag is removed from system heap allocations
+> to avoid double counting. CMA and TEE heaps accept the objcg in the
+> callback but ignore it.
 > 
-> Can't the probe function just get the firmware from /lib/firmware as usual
-> and send it to the device, at probe time, before the device starts being
-> used?
+> Resolving a charge target outside the caller's own memcg subtree
+> requires CAP_SYS_RESOURCE. Without it, any process could charge the
+> root cgroup to escape its own limits, or push reclaim and OOM onto
+> unrelated cgroups. Charging within the caller's subtree cannot escape
+> limits, since descendant usage counts toward the ancestor, and needs
+> no privilege.
 > 
-> The distros do take care of upgrading the linux-firmware packages.
+> Usage examples:
 > 
-> What am I missing here?
-The LT9611C MCU has internal flash memory — the firmware is written permanently into the chip's onboard flash, not loaded to
-RAM at each boot. So request_firmware() here is not the typical "load firmware before device is used" pattern — it's a
-flash-write operation.
+>   1. Central allocator charging to a client at allocation time.
+>      The allocator knows the client's PID (e.g., from binder's
+>      sender_pid) and uses pidfd to attribute the charge:
+> 
+>        pid_t client_pid = txn->sender_pid;
+>        int pidfd = pidfd_open(client_pid, 0);
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len         = buffer_size,
+>            .fd_flags    = O_RDWR | O_CLOEXEC,
+>            .charge_fd   = pidfd,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        close(pidfd);
+>        /* alloc.fd is now charged to client's cgroup */
+> 
+>   2. Default allocation (no pidfd, mem_accounting=1).
+>      When charge_fd is not set and the mem_accounting module
+>      parameter is enabled, the buffer is charged to the allocator's
+>      own cgroup:
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len      = buffer_size,
+>            .fd_flags = O_RDWR | O_CLOEXEC,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        /* charged to current process's cgroup */
+> 
+> Current limitations:
+> 
+>  - Single-owner model: a dma-buf carries one memcg charge regardless of
+>    how many processes share it. Means only the first owner (and exporter)
+>    of the shared buffer bears the charge.
+>  - Only memcg accounting supported. While this makes sense for system
+>    heap buffers, other heaps (e.g., CMA heaps) will require selectively
+>    charging also for the dmem controller.
+> 
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+> index f1f6808c5600..c6bf2e435d74 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1667,8 +1667,10 @@ The following nested keys are defined.
+>  		structures.
+>  
+>  	  dmabuf (npn)
+> -		Amount of memory used for exported DMA buffers allocated by the cgroup.
+> -		Stays with the allocating cgroup regardless of how the buffer is shared.
+> +		Amount of memory used for exported DMA buffers allocated by or on
+> +		behalf of the cgroup, this currently includes system heap
+> +		allocations. Stays with the cgroup regardless of how the buffer
+> +		is shared.
+>  
+>  	  workingset_refault_anon
+>  		Number of refaults of previously evicted anonymous pages.
+> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
+> index 945438b88fab..3184e31d9e4c 100644
+> --- a/drivers/dma-buf/dma-buf.c
+> +++ b/drivers/dma-buf/dma-buf.c
+> @@ -750,6 +750,7 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  	dmabuf->size = exp_info->size;
+>  	dmabuf->exp_name = exp_info->exp_name;
+>  	dmabuf->owner = exp_info->owner;
+> +	dmabuf->objcg = exp_info->objcg;
+>  	spin_lock_init(&dmabuf->name_lock);
+>  	init_waitqueue_head(&dmabuf->poll);
+>  	dmabuf->cb_in.poll = dmabuf->cb_out.poll = &dmabuf->poll;
+> @@ -771,6 +772,8 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  
+>  	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
+>  
+> +	mem_cgroup_commit_dmabuf(dmabuf);
+> +
+>  	return dmabuf;
+>  
+>  err_file:
+> diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
+> index 8a6c2b6e0cc6..2f53bc95a45a 100644
+> --- a/drivers/dma-buf/dma-heap.c
+> +++ b/drivers/dma-buf/dma-heap.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/device.h>
+>  #include <linux/dma-buf.h>
+>  #include <linux/dma-heap.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/err.h>
+>  #include <linux/export.h>
+>  #include <linux/list.h>
+> @@ -78,6 +79,7 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	struct dma_heap_allocation_data *heap_allocation = data;
+>  	struct dma_heap *heap = file->private_data;
+>  	struct dma_buf *dmabuf;
+> +	struct obj_cgroup *objcg = NULL;
+>  	int fd;
+>  	size_t len;
+>  
+> @@ -90,15 +92,34 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	if (heap_allocation->heap_flags & ~DMA_HEAP_VALID_HEAP_FLAGS)
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	if (heap_allocation->__padding != 0)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	if (heap_allocation->charge_fd) {
+> +		objcg = get_obj_cgroup_from_fd(heap_allocation->charge_fd);
+> +		if (IS_ERR(objcg))
+> +			return ERR_CAST(objcg);
+> +	}
+> +
+> +	if (!objcg && mem_accounting && !mem_cgroup_disabled())
+> +		objcg = get_obj_cgroup_from_current();
+> +
+>  	len = PAGE_ALIGN(heap_allocation->len);
+> -	if (!len)
+> +	if (!len) {
+> +		obj_cgroup_put(objcg);
+>  		return ERR_PTR(-EINVAL);
+> +	}
+>  
+>  	dmabuf = heap->ops->allocate(heap, len, heap_allocation->fd_flags,
+> -				     heap_allocation->heap_flags);
+> +				     heap_allocation->heap_flags, objcg);
+>  
+> -	if (IS_ERR(dmabuf))
+> +	if (IS_ERR(dmabuf)) {
+> +		obj_cgroup_put(objcg);
+>  		return dmabuf;
+> +	}
+> +
+> +	if (!dmabuf->objcg)
+> +		obj_cgroup_put(objcg);
+>  
+>  	fd = get_unused_fd_flags(heap_allocation->fd_flags);
+>  	if (fd < 0) {
+> diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
+> index 3fb4b946c91a..6c08dc25b177 100644
+> --- a/drivers/dma-buf/heaps/cma_heap.c
+> +++ b/drivers/dma-buf/heaps/cma_heap.c
+> @@ -281,7 +281,8 @@ static const struct dma_buf_ops cma_heap_buf_ops = {
+>  static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
+>  					 unsigned long len,
+>  					 u32 fd_flags,
+> -					 u64 heap_flags)
+> +					 u64 heap_flags,
+> +					 struct obj_cgroup *objcg)
+>  {
+>  	struct cma_heap *cma_heap = dma_heap_get_drvdata(heap);
+>  	struct cma_heap_buffer *buffer;
+> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+> index c8959eadc71d..ad94bb5be736 100644
+> --- a/drivers/dma-buf/heaps/system_heap.c
+> +++ b/drivers/dma-buf/heaps/system_heap.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/err.h>
+>  #include <linux/highmem.h>
+>  #include <linux/mem_encrypt.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/mm.h>
+>  #include <linux/set_memory.h>
+>  #include <linux/module.h>
+> @@ -388,8 +389,6 @@ static struct page *alloc_largest_available(unsigned long size,
+>  		if (max_order < orders[i])
+>  			continue;
+>  		flags = order_flags[i];
+> -		if (mem_accounting)
+> -			flags |= __GFP_ACCOUNT;
+>  		page = alloc_pages(flags, orders[i]);
+>  		if (!page)
+>  			continue;
+> @@ -401,11 +400,13 @@ static struct page *alloc_largest_available(unsigned long size,
+>  static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  					    unsigned long len,
+>  					    u32 fd_flags,
+> -					    u64 heap_flags)
+> +					    u64 heap_flags,
+> +					    struct obj_cgroup *objcg)
+>  {
+>  	struct system_heap_buffer *buffer;
+>  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+>  	unsigned long size_remaining = len;
+> +	unsigned long nr_pages = PAGE_ALIGN(len) >> PAGE_SHIFT;
+>  	unsigned int max_order = orders[0];
+>  	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
+>  	bool cc_shared = priv->cc_shared;
+> @@ -416,10 +417,15 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	struct page *page, *tmp_page;
+>  	int i, ret = -ENOMEM;
+>  
+> -	buffer = kzalloc_obj(*buffer);
+> -	if (!buffer)
+> +	if (!obj_cgroup_reserve_dmabuf(objcg, GFP_KERNEL, nr_pages))
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	buffer = kzalloc_obj(*buffer);
+> +	if (!buffer) {
+> +		ret = -ENOMEM;
+> +		goto cancel_charge;
+> +	}
+> +
+>  	INIT_LIST_HEAD(&buffer->attachments);
+>  	mutex_init(&buffer->lock);
+>  	buffer->heap = heap;
+> @@ -473,6 +479,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	exp_info.size = buffer->len;
+>  	exp_info.flags = fd_flags;
+>  	exp_info.priv = buffer;
+> +	exp_info.objcg = objcg;
+>  	dmabuf = dma_buf_export(&exp_info);
+>  	if (IS_ERR(dmabuf)) {
+>  		ret = PTR_ERR(dmabuf);
+> @@ -498,6 +505,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+>  		__free_pages(page, compound_order(page));
+>  	kfree(buffer);
+> +cancel_charge:
+> +	obj_cgroup_cancel_dmabuf(objcg, nr_pages);
+>  
+>  	return ERR_PTR(ret);
+>  }
+> diff --git a/drivers/tee/tee_heap.c b/drivers/tee/tee_heap.c
+> index 007c00156520..83fd14a0aaec 100644
+> --- a/drivers/tee/tee_heap.c
+> +++ b/drivers/tee/tee_heap.c
+> @@ -167,7 +167,8 @@ static const struct dma_buf_ops tee_heap_buf_ops = {
+>  
+>  static struct dma_buf *tee_dma_heap_alloc(struct dma_heap *heap,
+>  					  unsigned long len, u32 fd_flags,
+> -					  u64 heap_flags)
+> +					  u64 heap_flags,
+> +					  struct obj_cgroup *objcg)
 
-At probe, the driver checks the version stored in the chip's flash:
-- If version == 0 (factory-blank flash), it provisions the chip from the file in /lib/firmware.
-- If version != 0, the chip is already running firmware and there's no need to reflash — doing so unconditionally would add
-  significant probe latency and risk disrupting an already-functional chip.
+FWIW, for the TEE heap change:
 
-The sysfs firmware attribute exists for the upgrade-after-provision case: when a distro ships a newer linux-firmware package
-with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash via the sysfs attribute. The driver intentionally
-does not auto-upgrade at probe because comparing file version vs chip version would add I2C reads and complicate error
-handling, with the upgrade being a disruptive flash-erase/write cycle.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
 
-> 
-> Luca
-> 
+-Sumit
+
+-- 
+Sumit Garg <sumit.garg@kernel.org>
