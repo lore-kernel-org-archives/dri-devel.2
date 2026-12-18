@@ -2,39 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126F5606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CC9606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlNjdAKc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UastfkKG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3FA61133DE;
-	Fri, 18 Dec 2026 08:43:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48C3410E338;
+	Fri, 18 Dec 2026 08:43:37 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7092E112A1C
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 41B4910E338
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A38A5611A4;
- Fri, 18 Dec 2026 08:43:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D911F000D9;
- Fri, 18 Dec 2026 08:43:23 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B93CC605D2;
+ Fri, 18 Dec 2026 08:43:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80041F000D9;
+ Fri, 18 Dec 2026 08:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583404;
- bh=rRPwfCddy4m/kWDBw2pfG0e/E3PpdAIO1MAvXL9/DsI=;
+ s=k20260515; t=1797583388;
+ bh=qAHMP35dOR77xSGv8kC4MeRMhGjNWGL0sArnQF3OL/U=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=nlNjdAKcL/rtP7umZPgDku6afs/XX7bhqfkebU4dY/8kk8/nr6PIXc1AqYbs/nUGw
- PL4DyP6ZEbdyZdnj9sGDgJZlPnERJf3xN4S7GP1Aql919ybsZhukIqSm2IbqB/F+hX
- N8Z7DkS7HvVbGwLrEhnaAPH7ztmHvbvRaOGy2VuDWiH1zv2Gt7fA+fHLe48CJQBCYa
- wXm5D9o2ui5VbI8lfUWA9xKenn8OqB2+xeQcvx9wQka59jAEb7oHaVnfkI1zfxPsSw
- Ak8Gh+iHLqhIoIrtx5hwZrvuaTalACPb417fjoQii0UrLqUiSXyIoiNHYejqxO7m3w
- KgEhzpQAu+qGg==
+ b=UastfkKGikqqZqPEtXoLeXU4EInk9pMX9+JhdF/1rtxfAoB88oehXDve74BY6z7Yl
+ kR1LHtdKpjGXwyeaV9YeIIE3G3IDX2krW0jt06VXTkxRE3HZiSzDu/ToUiyNMqTNP8
+ H5cNR6LexvS8cam8cies8iqfQVBGnEamudhcXecELWOgyjvd1AgBn/16/yowmMWjSe
+ GhDkUg+mOOc6YcNh0Cxmtkvibqpbpv/b+YpX4fQkharNSoQYG8ZDrQErYu4y675O0Y
+ JBwAcC1MCXs1sFSE2gHRqjX/Lti58gq1zBYzMkgDZy7tDlLRvLqGBk7vUODn5PTSoz
+ 2JQa8lV8GZHhw==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:05 +0100
-Subject: [PATCH v12 22/29] drm/tidss: encoder: Implement hardware state readout
+Date: Fri, 18 Dec 2026 09:42:00 +0100
+Subject: [PATCH v12 17/29] drm/bridge_connector: Implement hw readout for
+ connector
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-22-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-17-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,12 +49,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4118; i=mripard@kernel.org;
- h=from:subject:message-id; bh=IemACu0sfXJSvoasyPZjcgKAXLs5KOYHTwE7GpTkueI=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx/83zXP8sDT1geOZ3JPWmsmzJ/3gJVL+Ywcg7rB1
- CNXLUIrOqayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEtMQY68uYF0hscd9ss3bp
- e47HGj+Mzs6f8Zax8deUYqF3EXFCEZqlRalNqbsPHxbO434r0fRnJ2N9VlvB1DWnV9Re8l9Vm7b
- 5GO/y2VnL5F8YHFMVuXVZjUlZcu9mtXsWpw8nu9juOL96dYAyAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9509; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=y5ceElO1Z0rbXHXSk5gNvxm4dEwTTrQlNxdrm5WDQjs=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+8+7tZtjpEv7ZF/emu7j898OaZwRpELM4/eeXRv8
+ 3fl6MiWjqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJpAhDFycAjCRQl7GhrX/vxr7/Tvw33bK
+ xM83inkWMR7Nnlh9RKGLK+yeDEd2Z9dP1tl+f2fe/HzoWJ6heUPCbMb68ClXVd9xNkV6PDvL6yB
+ 5RnnBWv7MqasWz7209WhYs8NuyzPfj8vYLsr+pn9AQLN7ZewpAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -74,105 +75,257 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tidss encoder is backed by a bridge that sits first in the bridge
-chain, between the CRTC and the next bridge. Its state holds the bus
-configuration that the atomic helpers negotiate when checking a commit.
+drm_bridge_connector allows to create a generic connector from a list of
+bridges.
 
-However, drm_atomic_bridge_chain_select_bus_fmts() and
-drm_atomic_bridge_propagate_bus_flags() don't run during a state
-readout, so each bridge has to reconstruct its own bus configuration.
+However, it's a somewhat virtual connector, and relies on the bridges to
+implement its various capabilities.
 
-Implement the atomic_sro_readout_state hook for the tidss bridge,
-taking the CRTC state as its source since the CRTCs are read out before
-the bridges. The output bus format and the bus flags are taken from the
-CRTC state, which tidss_bridge_atomic_check() sets from the format the
-next bridge negotiated. The input bus format is MEDIA_BUS_FMT_FIXED
-since the bridge doesn't implement atomic_get_input_bus_fmts.
+What we actually want though is for the last bridge implementing
+hardware readout to fill the connector state from its own state.
 
-Use drm_atomic_helper_bridge_compare_state() to compare the readout
-state with the committed one.
+Thus, implement a new op for bridge_connector to allow just
+that.
 
+Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_encoder.c | 42 +++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 65 +++++++++++++++++++++++++-
+ include/drm/drm_bridge.h                       | 32 +++++++++++++
+ 2 files changed, 95 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_encoder.c b/drivers/gpu/drm/tidss/tidss_encoder.c
-index 10dbcc6cdf6a..5034e601ac86 100644
---- a/drivers/gpu/drm/tidss/tidss_encoder.c
-+++ b/drivers/gpu/drm/tidss/tidss_encoder.c
-@@ -3,12 +3,14 @@
-  * Copyright (C) 2018 Texas Instruments Incorporated - https://www.ti.com/
-  * Author: Tomi Valkeinen <tomi.valkeinen@ti.com>
-  */
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 2202e6044444..c1c208abf75c 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -9,10 +9,11 @@
+ #include <linux/of.h>
+ #include <linux/property.h>
+ #include <linux/slab.h>
  
- #include <linux/export.h>
-+#include <linux/media-bus-format.h>
- 
- #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_atomic_state_helper.h>
 +#include <drm/drm_atomic_state_readout_helper.h>
  #include <drm/drm_bridge.h>
  #include <drm/drm_bridge_connector.h>
- #include <drm/drm_encoder.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_modeset_helper_vtables.h>
-@@ -71,16 +73,56 @@ static int tidss_bridge_atomic_check(struct drm_bridge *bridge,
- 	}
+ #include <drm/drm_connector.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_edid.h>
+@@ -65,10 +66,18 @@ struct drm_bridge_connector {
+ 	 * @encoder:
+ 	 *
+ 	 * The encoder at the start of the bridges chain.
+ 	 */
+ 	struct drm_encoder *encoder;
++	/**
++	 * @bridge_connector_hw_readout:
++	 *
++	 * The last bridge in the chain (closest to the connector) that
++	 * provides hardware state readout support, if any (see
++	 * &DRM_BRIDGE_OP_CONNECTOR_HW_READOUT).
++	 */
++	struct drm_bridge *bridge_connector_hw_readout;
+ 	/**
+ 	 * @bridge_edid:
+ 	 *
+ 	 * The last bridge in the chain (closest to the connector) that provides
+ 	 * EDID read support, if any (see &DRM_BRIDGE_OP_EDID).
+@@ -242,10 +251,30 @@ drm_bridge_connector_create_state(struct drm_connector *connector)
+ 							      connector);
  
- 	return 0;
+ 	return conn_state;
  }
  
-+static int tidss_readout_state(struct drm_bridge *bridge,
-+			       struct drm_atomic_sro_state *state,
-+			       struct drm_bridge_state *bridge_state,
-+			       struct drm_crtc_state *crtc_state,
-+			       struct drm_connector_state *conn_state)
++static int
++drm_bridge_connector_readout_state(struct drm_connector *connector,
++				   struct drm_atomic_sro_state *state,
++				   struct drm_connector_state *conn_state)
 +{
-+	struct tidss_crtc_state *tcrtc_state = to_tidss_crtc_state(crtc_state);
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *readout =
++		bridge_connector->bridge_connector_hw_readout;
++	int ret;
 +
-+	/*
-+	 * Reconstruct the bridge bus configuration from the CRTC readout state.
-+	 *
-+	 * During normal atomic check,
-+	 * drm_atomic_bridge_chain_select_bus_fmts() and
-+	 * drm_atomic_bridge_propagate_bus_flags() walk the bridge chain to
-+	 * negotiate formats and propagate flags. During SRO readout, those
-+	 * functions do not run, so each bridge must reconstruct its own
-+	 * state.
-+	 *
-+	 * This bridge is the first in the chain, so the CRTC state (read out
-+	 * before bridges) is used as the source. The output bus format is
-+	 * taken from the CRTC's bus_format, which during normal atomic check
-+	 * is set by tidss_bridge_atomic_check() to the next bridge's
-+	 * negotiated input format. The input bus format is
-+	 * MEDIA_BUS_FMT_FIXED since this bridge does not implement
-+	 * atomic_get_input_bus_fmts. Bus flags are taken from the CRTC
-+	 * state, which reads them from hardware registers during its own
-+	 * readout.
-+	 */
-+
-+	bridge_state->input_bus_cfg.format = MEDIA_BUS_FMT_FIXED;
-+	bridge_state->output_bus_cfg.format = tcrtc_state->bus_format;
-+
-+	bridge_state->output_bus_cfg.flags = tcrtc_state->bus_flags;
-+	bridge_state->input_bus_cfg.flags = tcrtc_state->bus_flags;
++	if (readout) {
++		ret = readout->funcs->atomic_sro_connector_readout(readout, state, conn_state);
++		if (ret)
++			return ret;
++	}
 +
 +	return 0;
 +}
 +
- static const struct drm_bridge_funcs tidss_bridge_funcs = {
- 	.attach				= tidss_bridge_attach,
- 	.atomic_check			= tidss_bridge_atomic_check,
- 	.atomic_create_state			= drm_atomic_helper_bridge_create_state,
- 	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
- 	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
-+	.atomic_sro_readout_state	= tidss_readout_state,
-+	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
+ static enum drm_connector_color_format
+ drm_bridge_connector_color_format(const struct drm_connector_state *conn_state)
+ {
+ 	struct drm_bridge_connector *bridge_connector =
+ 		to_drm_bridge_connector(conn_state->connector);
+@@ -275,10 +304,22 @@ static const struct drm_connector_funcs drm_bridge_connector_funcs = {
+ 	.debugfs_init = drm_bridge_connector_debugfs_init,
+ 	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
+ 	.color_format = drm_bridge_connector_color_format,
  };
  
- static const struct drm_encoder_funcs tidss_encoder_funcs = {
- 	.destroy = drm_encoder_cleanup,
++static const struct drm_connector_funcs drm_bridge_connector_sro_funcs = {
++	.fill_modes = drm_helper_probe_single_connector_modes,
++	.atomic_create_state = drm_bridge_connector_create_state,
++	.atomic_sro_readout_state = drm_bridge_connector_readout_state,
++	.atomic_sro_compare_state = drm_atomic_helper_connector_compare_state,
++	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
++	.debugfs_init = drm_bridge_connector_debugfs_init,
++	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
++	.color_format = drm_bridge_connector_color_format,
++};
++
+ /* -----------------------------------------------------------------------------
+  * Bridge Connector Helper Functions
+  */
+ 
+ static int drm_bridge_connector_detect_ctx(struct drm_connector *connector,
+@@ -825,10 +866,11 @@ static const struct drm_connector_hdmi_cec_funcs drm_bridge_connector_hdmi_cec_f
+ 
+ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
+ {
+ 	struct drm_bridge_connector *bridge_connector = (struct drm_bridge_connector *)data;
+ 
++	drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
+ 	drm_bridge_put(bridge_connector->bridge_edid);
+ 	drm_bridge_put(bridge_connector->bridge_hpd);
+ 	drm_bridge_put(bridge_connector->bridge_detect);
+ 	drm_bridge_put(bridge_connector->bridge_modes);
+ 	drm_bridge_put(bridge_connector->bridge_hdmi);
+@@ -855,10 +897,11 @@ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
+  * pointer otherwise.
+  */
+ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 						struct drm_encoder *encoder)
+ {
++	const struct drm_connector_funcs *connector_funcs;
+ 	struct drm_bridge_connector *bridge_connector;
+ 	struct drm_connector *connector;
+ 	struct i2c_adapter *ddc = NULL;
+ 	struct drm_bridge *panel_bridge __free(drm_bridge_put) = NULL;
+ 	bool support_hdcp = false;
+@@ -894,10 +937,17 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 		if (!bridge->interlace_allowed)
+ 			connector->interlace_allowed = false;
+ 		if (!bridge->ycbcr_420_allowed)
+ 			connector->ycbcr_420_allowed = false;
+ 
++		if (bridge->ops & DRM_BRIDGE_OP_CONNECTOR_HW_READOUT) {
++			if (!bridge->funcs->atomic_sro_connector_readout)
++				return ERR_PTR(-EINVAL);
++
++			drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
++			bridge_connector->bridge_connector_hw_readout = drm_bridge_get(bridge);
++		}
+ 		/*
+ 		 * Ensure the last bridge declares OP_EDID or OP_MODES or both.
+ 		 */
+ 		if (bridge->ops & DRM_BRIDGE_OP_EDID || bridge->ops & DRM_BRIDGE_OP_MODES) {
+ 			drm_bridge_put(bridge_connector->bridge_edid);
+@@ -1026,10 +1076,21 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 	}
+ 
+ 	if (connector_type == DRM_MODE_CONNECTOR_Unknown)
+ 		return ERR_PTR(-EINVAL);
+ 
++	/*
++	 * Only expose the hardware state readout hooks when a bridge in
++	 * the chain provides a connector readout implementation.
++	 * Otherwise, the readout would silently succeed with a
++	 * pristine, disconnected connector state.
++	 */
++	if (bridge_connector->bridge_connector_hw_readout)
++		connector_funcs = &drm_bridge_connector_sro_funcs;
++	else
++		connector_funcs = &drm_bridge_connector_funcs;
++
+ 	if (bridge_connector->bridge_hdmi) {
+ 		bridge_connector->hdmi_funcs = drm_bridge_connector_hdmi_funcs;
+ 
+ 		bridge_connector->hdmi_funcs.vendor = bridge_connector->bridge_hdmi->vendor;
+ 		bridge_connector->hdmi_funcs.product = bridge_connector->bridge_hdmi->product;
+@@ -1072,18 +1133,18 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			bridge_connector->hdmi_funcs.scrambler_disable =
+ 				drm_bridge_connector_scrambler_disable;
+ 		}
+ 
+ 		ret = drmm_connector_hdmi_init(drm, connector,
+-					       &drm_bridge_connector_funcs,
++					       connector_funcs,
+ 					       &bridge_connector->hdmi_funcs,
+ 					       connector_type, ddc);
+ 		if (ret)
+ 			return ERR_PTR(ret);
+ 	} else {
+ 		ret = drmm_connector_init(drm, connector,
+-					  &drm_bridge_connector_funcs,
++					  connector_funcs,
+ 					  connector_type, ddc);
+ 		if (ret)
+ 			return ERR_PTR(ret);
+ 	}
+ 
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index c021c649ce2b..ba59318d9d63 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -979,10 +979,35 @@ struct drm_bridge_funcs {
+ 	 */
+ 	int (*dp_audio_mute_stream)(struct drm_bridge *bridge,
+ 				    struct drm_connector *connector,
+ 				    bool enable, int direction);
+ 
++	/**
++	 * @atomic_sro_connector_readout:
++	 *
++	 * This optional hook initializes the &struct drm_connector_state
++	 * based on hardware state.
++	 *
++	 * It is implemented by bridges that set the
++	 * %DRM_BRIDGE_OP_CONNECTOR_HW_READOUT flag in their
++	 * &drm_bridge.ops. When using drm_bridge_connector, the last
++	 * bridge in the chain with this flag set will have its hook
++	 * called to fill the connector state.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_connector_readout)(struct drm_bridge *bridge,
++					    struct drm_atomic_sro_state *state,
++					    struct drm_connector_state *conn_state);
++
+ 	/**
+ 	 * @debugfs_init:
+ 	 *
+ 	 * Allows bridges to create bridge-specific debugfs files.
+ 	 */
+@@ -1119,10 +1144,17 @@ enum drm_bridge_ops {
+ 	 * @DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME: The bridge supports
+ 	 * &drm_bridge_funcs->hdmi_write_spd_infoframe and
+ 	 * &drm_bridge_funcs->hdmi_clear_spd_infoframe callbacks.
+ 	 */
+ 	DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME = BIT(10),
++	/**
++	 * @DRM_BRIDGE_OP_CONNECTOR_HW_READOUT: The bridge supports the
++	 * &drm_bridge_funcs.atomic_sro_connector_readout callback to
++	 * fill the connector state from the bridge's own hardware state
++	 * during state readout.
++	 */
++	DRM_BRIDGE_OP_CONNECTOR_HW_READOUT = BIT(11),
  };
+ 
+ /**
+  * struct drm_bridge - central DRM bridge control structure
+  */
 
 -- 
 2.56.1
