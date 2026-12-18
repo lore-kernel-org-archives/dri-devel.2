@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E98D606A6A2
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07F2606A682
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhXugEFf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMDlomSQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 95B2D113686;
-	Fri, 18 Dec 2026 12:47:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5586610E230;
+	Fri, 18 Dec 2026 12:49:37 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90EAC10E5EB
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B707E10E230
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:49:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 79BEC44885;
- Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030321F000D9;
- Fri, 18 Dec 2026 12:47:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 81035406FD;
+ Fri, 18 Dec 2026 12:49:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076471F000D9;
+ Fri, 18 Dec 2026 12:49:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797598068;
- bh=0AF8j3BTkdGdgsOGrQrfJtBBKgIJpSBVjz95+l79SrQ=;
+ s=k20260515; t=1797598170;
+ bh=YL76mkGWThdEeJyaAf3kz0zRpaqOJau/W6q4tC9MnGY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dhXugEFf3VauZ5ESyrYSHcT3VILZ6vYAvXKxnvK9zGh0PdzBE1UrIncb8hYH8gQqd
- lyPszWHGNdzVxk0APH1K4EzHu5ChYXvY3o7YktDaB5uoXkFloTgAGUkQt+sGR37n1N
- cqeKZu2D7tHZR+5BPTZ1GALnuyAHHknJej7/d3o//6fG2lufmZtWXLCYHnnGQUiTuN
- Jk/yBOHpRGtgkm2pp2ze/79oxjiux663QdZhqpj1KJa7HLF3VPYR3uBEYT8uFy0iQW
- Fp0pvN/Ypa2OdIc+T4I5Zl5E2haL+Fp+sqCjLF7+CLu+HwxrRScTeCSkSxR9EDppjQ
- HSb7+chBOpt0A==
-Message-ID: <sashiko-outbox-277663@kernel.org>
+ b=XMDlomSQLnpf0Tm3SnUA4mYZaZ/TcWVrXz5BTH6alaAW46ylW2qNfqhWMF9E3BPLG
+ 8mj6mti/euMEsvrA2vvzqJZlFC/ExvX8l07TmOIWbJzF3ciY80dLt1iwe5kXzN2T1Y
+ Q5KalxFtHZBwvyf21VrTtqCJ3f/eOvs6YZvO6/4fxjJ80V721tUCWZGpm8dY6lIz42
+ 3YhIgfhZnKthlhopcZrTu0oStjWA7+WlTGMTscJafrBHHRFNckCs+r/qjYwrv+amUh
+ OCgxEUScm4uUB5TECBLA2guRuaQ+9gbPEzR/SD1tSXVhp/5pUETouj1LcviZeO+6ra
+ 1vSqBZZTT5bTA==
+Message-ID: <sashiko-outbox-277668@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 04/10] dt-bindings: display/msm: Document Nord MDSS
+Subject: Re: [PATCH v6 06/10] drm/msm/dpu: Add support for DPU 12.1 on Nord
 To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261218-nord-drv-dt-v6-4-ee40272a9c80@oss.qualcomm.com>
+In-Reply-To: <20261218-nord-drv-dt-v6-6-ee40272a9c80@oss.qualcomm.com>
 References: <20261218-nord-drv-dt-v6-0-ee40272a9c80@oss.qualcomm.com>
- <20261218-nord-drv-dt-v6-4-ee40272a9c80@oss.qualcomm.com>
+ <20261218-nord-drv-dt-v6-6-ee40272a9c80@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:47:47 +0000
+Date: Fri, 18 Dec 2026 12:49:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,72 +63,58 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: display/msm: non-canonical property order in Nord
-  MDSS example
+- [Medium] drm/msm/dpu: intf_9 and intf_10 intr_underrun use INTR2
+  instead of INTR
 --
 
-commit d37e86cd2a0f77cb17e7b5e72d5730c299f10c62
+commit 8e1c78f79fe8c524e5d42657a960a878bbfb69b6
 Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-dt-bindings: display/msm: Document Nord MDSS
+drm/msm/dpu: Add support for DPU 12.1 on Nord
 
-This commit adds the Device Tree binding schema for the Qualcomm Nord
-display subsystem (MDSS), including an example covering the MDSS, DPU,
-DisplayPort controllers, and PHYs.
+This commit adds the DPU 12.1 hardware catalog entry for the Qualcomm Nord
+SoC and registers the qcom,nord-dpu compatible string in dpu_kms.
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss=
-.yaml b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h b/driv=
+ers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
 > new file mode 100644
-> index 0000000000000..db4379008c58a
+> index 0000000000000..17dc873e959d9
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
-> @@ -0,0 +1,409 @@
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
 
 [ ... ]
 
-> +    display-subsystem@ae00000 {
-> +        compatible =3D "qcom,nord-mdss";
-> +        reg =3D <0x0ae00000 0x1000>;
-> +        reg-names =3D "mdss";
+> +	}, {
+> +		.name =3D "intf_9", .id =3D INTF_9,
+> +		.base =3D 0x3d000, .len =3D 0x4bc,
+> +		.type =3D INTF_DP,
+> +		.controller_id =3D MSM_DP_CONTROLLER_1,
+> +		.prog_fetch_lines_worst_case =3D 24,
+> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 5),
+> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 6),
+> +	}, {
+> +		.name =3D "intf_10", .id =3D INTF_10,
+> +		.base =3D 0x3e000, .len =3D 0x4bc,
+> +		.type =3D INTF_DP,
+> +		.controller_id =3D MSM_DP_CONTROLLER_1,
+> +		.prog_fetch_lines_worst_case =3D 24,
+> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 2),
+> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 3),
+> +	},
+> +};
 
-[ ... ]
+[Severity: Medium]
+As reported by Konrad Dybcio on v5 [1], should intr_underrun for intf_9 and
+intf_10 use MDP_SSPP_TOP0_INTR instead of MDP_SSPP_TOP0_INTR2?
 
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <1>;
-> +        ranges;
-> +
-> +        display-controller@ae01000 {
-> +            compatible =3D "qcom,nord-dpu";
-> +            reg =3D <0x0ae01000 0x8f000>,
-> +                  <0x0aeb0000 0x3000>;
-> +            reg-names =3D "mdp", "vbif";
-> +
-> +            interrupt-parent =3D <&mdss>;
-> +            interrupts =3D <0>;
-> +
-> +            clocks =3D <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-> +            clock-names =3D "nrt_bus", "iface", "lut", "core", "vsync";
-> +
-> +            assigned-clocks =3D <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-> +            assigned-clock-rates =3D <19200000>;
-> +
-> +            operating-points-v2 =3D <&mdp_opp_table>;
-> +            power-domains =3D <&rpmhpd RPMHPD_MMCX>;
+All other interfaces in nord_intf[] pair intr_underrun and intr_vsync on
+adjacent bits of MDP_SSPP_TOP0_INTR.  With MDP_SSPP_TOP0_INTR2, enabling
+intf_9 or intf_10 registers the underrun IRQ on the wrong bank, missing real
+underruns and risking spurious underrun callbacks.
 
-[Severity: Low]
-Should interrupt-parent and interrupts in display-controller@ae01000 be
-moved after clocks, clock-names, assigned-clocks, and
-assigned-clock-rates (and before power-domains) to match the canonical
-DT property ordering?
-
-Also, in display-subsystem@ae00000, ranges should be placed right after
-reg and reg-names rather than after the standard properties, per
-Documentation/devicetree/bindings/dts-coding-style.rst.
+[1] https://lore.kernel.org/r/dfc66bd7-8ff5-4275-a7f0-b18c216c2849@oss.qual=
+comm.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nord-drv-d=
-t-v6-0-ee40272a9c80@oss.qualcomm.com?part=3D4
+t-v6-0-ee40272a9c80@oss.qualcomm.com?part=3D6
