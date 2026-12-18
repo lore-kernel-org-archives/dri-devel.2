@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C10606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FBD606A332
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxHBkxG/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ll3Z9wn7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 445321136F8;
-	Fri, 18 Dec 2026 13:48:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 183C310F1F1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39C3410F1FE;
+	Fri, 18 Dec 2026 13:48:16 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E7BA10F1FD
  for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:48:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 82E8860CDF;
- Fri, 18 Dec 2026 13:48:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 806D345A7A;
+ Fri, 18 Dec 2026 13:48:08 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797601687;
- b=fJ/IfoP3q/tFYxb9UXMCHJQXxgVH1ir0BvamHTbkpSOo59Ho7ubGzh33rB2oHgatCgAU
- 8IGKK6pjlTYfcBuJXzAAhS4kO9IV1P3gKIlWMNjm+8E0tUkFyyIoRxuEZhX/f/bKjfcoq
- EV9Ddx43+bkLjXek7EyxDsOec1mIbO9iYIVZK9bQCpF2V2T9twRJvPKVJr8fZW6d7BWVB
- pdhV2ScrqtM5qB3I6fM2HSNeQAdX3Za0xu9t2IVgJ4/vR+kf2oDPghGCL8vcDgnFp/Ea1
- AGPk6XyfWVlcx2rtaeY9Q/aUnshKuCVMB/7thrOaYqCbPwVYKxTIYYsamQ2qHNfM+tw==
+ t=1797601688;
+ b=TK5+5jEwihPCQ+X2IOs5XcQcFwhUXduc2pO91A2CtdvbMsk2/OOoSFK6SCbqILKmkafv
+ n5cdPW2duB4bAdSVkOB4io85qhcgAiYNzN4l0C2y9kroTURE2pYfm+cWK+YfiliyDz1pu
+ ruEXymMO8dp6SvJ2Q5kqgkEtohuHejheAzQK21Ere2wqgErZGwa2qwD0uvc9bCOwRlHEw
+ TbNUtWzT7VWa83PpzMZapp2qn4R9fU+B7L53va1O/hPIhLtn0zv+UF7I8kQqJkPKi4i5C
+ yoZOdBL3xsVTlIVc7neq3UC3WLQAuW931N9XLJ4cQY5a0vXIHySzb/lx8Ydan7Ren5A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797601687;
+ c=relaxed/relaxed; t=1797601688;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=b8EhsyDV4D9uhCBwb//JHwer/CyK2hxMDEm1XnEAmR8=;
- b=BlwzuyNkr8FhLc99tjL7MoU5y16IuxpEIMTQP7yTnW+CghMWBpxvnyIKPKjAtv7wlq5Z
- BTs+qkJVYiC5rPFniyIWJtdKIeNcn09i/O1RhR3COKi73JEOQtc90DVrxACtHwhczZTyp
- OkM62FVlevY684INUPL3c81rGnakF4KMh80ksgPre0QD8VQpPjXSkaKGE4ydDX1rTP+mY
- Gwr9Hfg2R6FtNaElctHo/GTAOGVyC6IQA8bEpSgUBzjvdKJKWh8Jd6+4tzbtKp/5F8KPC
- AjHY10KlVNEmyTIQrbmmpVfcKLTCtNLL+Qzk1lYmr9lsHUWFHfsQX9hS6aaSl0D4YAw==
+ bh=Ta/xf2JPf4b7G0ji8hmyQ9zMHM1mkWBzzloRZGydElE=;
+ b=Hx8chnofpdTuRveXKWOs/DWofNPAJfYGuxKDYcloLWOCbVrViueRqI8fYMW8yJXh89JW
+ oo7YKsScgxfCZJJ1Bled7CA8B0hL9EqQ4VKtaNDa2LQ3qaJPrib3+jaswtOi2zq50Etbh
+ MLmz4dhpS7i+tPauFphBDHDzs6+1o903JO9FbB8WrMsAA1hx7EqL3oPA9GzZgdkkrFHr9
+ 6/rGyy/zYoM9wcC/jSOf8bckHOVL+zt4dGrCAsL0274iL2jXVXG5zH4S40eT9g2Ft9A7B
+ sugtVfRjokmL6G1V/aYj6DKiJA0QPgi52dwuFJF7Z243MmjOllGXN+XVprEULEWnCVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 63D8F1F00AF1;
+ by smtp.kernel.org (Postfix) with ESMTPS id 5858F1F00AEE;
  Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797601687;
- bh=b8EhsyDV4D9uhCBwb//JHwer/CyK2hxMDEm1XnEAmR8=;
+ s=k20260515; t=1797601688;
+ bh=Ta/xf2JPf4b7G0ji8hmyQ9zMHM1mkWBzzloRZGydElE=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=DxHBkxG/03zST0Y+2VLq8eqNrP5ounlnaCH4b0m+XnRUz+C1idvtWef4yImJiHhs6
- oP9+S9Qh6KDjGdG6U7KMrk/s5pw3sfm3oxZcucnPU38Otv1X+HCU3UPglTt/Xs81mH
- a6usedRJe+LlHc9dRju9CoCkBM+nSyZAjOUHt8j7ZMcFVKkn3VW/x2WFqRF5JQKiyt
- 6KIeCqtLqyR35NTsMkCUe4Q1ZJUbmt/VZz1utIU+dMUZSIOF2u7Qo2m2kg4ZpHhpgd
- teXGmCIWifWAG7tgCyLUZl6Wr6k+nY4SbitD7dPdY/13db1Ag0Vgqd4EtbXfb4fhhj
- wgOzFUGv0D7iw==
+ b=ll3Z9wn7KMImVEMlMpPL+3to+t/2aWe0SauVYZwlQbrc3ox/m/rjp6qz6Oksg0cqW
+ iXLh6/AL9F7+DJbtA+KZb/GIDw/bll3BZ9NR5V2BT1wSK8GzthhHN01/GfVu0S1WSt
+ 7ut2VgJTuIjmvQWe54E6cUkYRwFi4ZViLfc4jblWURRwXMAQwIoeEUmdJ50LyUVvoh
+ FwYbq19BBOoB9ZXDypoq3rvGd8dKagTtXP1saxX6/kCkWdFD+Upthx6ZgqeA/rAlrv
+ OI1VuClEjtrwTOvKPCQtdK/roWwtkwSbeG6fLtuOBZIhSvCtsTbbqw7U9KP2PaJvAU
+ R7MufZLv+VueQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id DF32455330;
+ by lkml.kernel.org (Postfix) with ESMTP id A804F5532D;
  Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:48:03 +0000
-Subject: [PATCH 12/20] drm/meson: add OSD scaler block
+Date: Fri, 18 Dec 2026 13:48:02 +0000
+Subject: [PATCH 11/20] drm/meson: add OSD AFBC block
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-12-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-11-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -77,11 +77,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=9361;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=14483;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=CBD3S179u/Lnctlq01j16SdYc3uoKys3V2ReMOxu76k=;
- b=fVs6CN/QW9aVjDkQcVXs0Qb4lOjvjcglVkxSKGK6J3AGgEYncvKiRKQ3NXFwhBiMCYlybeSOh
- 3HCcNdNAax7CNd2N8xLMbR9+mWy26Y7j1Wvi2azc9m3GRLrib0kQapF
+ bh=uW8UnUWHy5lQgUhw8SUe5mnJ+F52vpT/Rzw5zmTLxAQ=;
+ b=3LRDrxRtM6zLs7XjbYhH1+D+57i+yc6CoMGKd5r24Trp4DIdtqhfIpoMGYDG+7pUFUz70h39Z
+ +azt2Ecsu9BAiojXkKQqE9aIzCxYiRIM1Fk4CMVMBQKbLJ2MMFCIA2B
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -109,25 +109,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-Introduce the OSD scaler hardware block.
+Introduce the OSD AFBC decoder block.
 
-Move OSD scaling filter configuration, initialization and hardware setup
-into a dedicated block implementation.
+Move the GXM and G12A AFBC initialization, format configuration and
+hardware control operations into a dedicated block.
 
-Keep scaling configuration independent from the OSD memory interface and
-blending blocks.
+Keep SoC-specific AFBC implementations behind a common block
+operation interface.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/blocks/meson_osd_scaler.c | 254 ++++++++++++++++++++++++
- 1 file changed, 254 insertions(+)
+ drivers/gpu/drm/meson/blocks/meson_osd_afbc.c | 426 ++++++++++++++++++++++++++
+ 1 file changed, 426 insertions(+)
 
-diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c b/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c
+diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_afbc.c b/drivers/gpu/drm/meson/blocks/meson_osd_afbc.c
 new file mode 100644
-index 000000000000..921e09a688c8
+index 000000000000..4d6fc4e5a048
 --- /dev/null
-+++ b/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c
-@@ -0,0 +1,254 @@
++++ b/drivers/gpu/drm/meson/blocks/meson_osd_afbc.c
+@@ -0,0 +1,426 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +#include <linux/array_size.h>
 +#include <linux/soc/amlogic/meson-canvas.h>
@@ -140,247 +140,419 @@ index 000000000000..921e09a688c8
 +
 +#include "meson_block_common.h"
 +
-+static const uint32_t vpp_filter_coefs_4point_bspline[] = {
-+	0x15561500, 0x14561600, 0x13561700, 0x12561800,
-+	0x11551a00, 0x11541b00, 0x10541c00, 0x0f541d00,
-+	0x0f531e00, 0x0e531f00, 0x0d522100, 0x0c522200,
-+	0x0b522300, 0x0b512400, 0x0a502600, 0x0a4f2700,
-+	0x094e2900, 0x084e2a00, 0x084d2b00, 0x074c2c01,
-+	0x074b2d01, 0x064a2f01, 0x06493001, 0x05483201,
-+	0x05473301, 0x05463401, 0x04453601, 0x04433702,
-+	0x04423802, 0x03413a02, 0x03403b02, 0x033f3c02,
-+	0x033d3d03
-+};
-+
-+static const uint32_t vpp_filter_coefs_bicubic[] = {
-+	0x00800000, 0x007f0100, 0xff7f0200, 0xfe7f0300,
-+	0xfd7e0500, 0xfc7e0600, 0xfb7d0800, 0xfb7c0900,
-+	0xfa7b0b00, 0xfa7a0dff, 0xf9790fff, 0xf97711ff,
-+	0xf87613ff, 0xf87416fe, 0xf87218fe, 0xf8701afe,
-+	0xf76f1dfd, 0xf76d1ffd, 0xf76b21fd, 0xf76824fd,
-+	0xf76627fc, 0xf76429fc, 0xf7612cfc, 0xf75f2ffb,
-+	0xf75d31fb, 0xf75a34fb, 0xf75837fa, 0xf7553afa,
-+	0xf8523cfa, 0xf8503ff9, 0xf84d42f9, 0xf84a45f9,
-+	0xf84848f8
-+};
-+
-+static void meson_scaling_filter_coefs(struct meson_rdma_channel *rdma_channel,
-+				       const unsigned int *coefs,
-+				       bool is_horizontal)
++static int meson_gxm_afbcd_pixel_fmt(u64 modifier, uint32_t format)
 +{
-+	int i;
++	switch (format) {
++	case DRM_FORMAT_XBGR8888:
++	case DRM_FORMAT_ABGR8888:
++		return OSD1_AFBCD_RGB32;
++	/* TOFIX support mode formats */
++	default:
++		DRM_DEBUG("unsupported afbc format[%08x]\n", format);
++		return -EINVAL;
++	}
++}
++
++static void gxm_osd_afbc_init(struct meson_vpu_block *block,
++			      struct meson_vpu_pipeline *pipe)
++{
++	meson_rdma_write_register(pipe->rdma_handle, OSD1_AFBCD_ENABLE, 0);
++}
++
++static void gxm_osd_afbc_enable(struct meson_vpu_block *block,
++				struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *channel;
++	struct meson_vpu_plane_info *plane_info = &pipe_st->plane_info[0];
++	struct drm_framebuffer *fb = plane_info->fb;
++
++	if (!plane_info->enable || !fb ||
++	    !(fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS)))
++		return;
++
++	channel = pipe_st->pipeline->rdma_handle;
++
++	meson_rdma_write_register(channel, OSD1_AFBCD_ENABLE,
++				  FIELD_PREP(OSD1_AFBCD_ID_FIFO_THRD, 0x40) |
++				  OSD1_AFBCD_DEC_ENABLE);
++}
++
++static void gxm_osd_afbc_disable(struct meson_vpu_block *block,
++				 struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *channel;
++
++	channel = pipe_st->pipeline->rdma_handle;
++
++	/* disable_osd1_afbc start */
++	/* Disable AFBCD path for OSD1 */
++	meson_rdma_write_register(channel, OSD1_AFBCD_ENABLE, 0);
++}
++
++static void gxm_osd_afbc_setup(struct meson_vpu_block *block,
++			       struct meson_vpu_pipeline_state *pipe_st)
++{
++	u32 conv_lbuf_len, mode;
++	struct meson_rdma_channel *channel;
++	struct meson_vpu_plane_info *plane_info = &pipe_st->plane_info[0];
++	struct drm_framebuffer *fb = plane_info->fb;
++
++	if (!(fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
++	    || !plane_info->enable)
++		return;
++
++	mode = FIELD_PREP(OSD1_AFBCD_MIF_URGENT, 3) |
++		   FIELD_PREP(OSD1_AFBCD_HOLD_LINE_NUM, 4) |
++		   FIELD_PREP(OSD1_AFBCD_RGBA_EXCHAN_CTRL, 0x34) |
++		   meson_gxm_afbcd_pixel_fmt(fb->modifier,
++					     fb->format->format);
++	if (fb->modifier & AFBC_FORMAT_MOD_SPARSE)
++		mode |= OSD1_AFBCD_HREG_HALF_BLOCK;
++
++	if (fb->modifier & AFBC_FORMAT_MOD_SPLIT)
++		mode |= OSD1_AFBCD_HREG_BLOCK_SPLIT;
++
++	channel = pipe_st->pipeline->rdma_handle;
++
++	/* Enable Mali AFBC Unpack */
++	meson_rdma_write_register(channel, OSD1_AFBCD_MODE, mode);
++	meson_rdma_write_register(channel, OSD1_AFBCD_SIZE_IN,
++				FIELD_PREP(OSD1_AFBCD_HREG_VSIZE_IN,
++				  fb->width) |
++				FIELD_PREP(OSD1_AFBCD_HREG_HSIZE_IN,
++				  fb->height));
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_HDR_PTR,
++				  plane_info->phy_addr >> 4);
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_FRAME_PTR,
++				  plane_info->phy_addr >> 4);
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_CHROMA_PTR,
++				  (0xe4 << 24) | (plane_info->phy_addr & 0xffffff));
++	if (fb->width <= 128)
++		conv_lbuf_len = 32;
++	else if (fb->width <= 256)
++		conv_lbuf_len = 64;
++	else if (fb->width <= 512)
++		conv_lbuf_len = 128;
++	else if (fb->width <= 1024)
++		conv_lbuf_len = 256;
++	else if (fb->width <= 2048)
++		conv_lbuf_len = 512;
++	else
++		conv_lbuf_len = 1024;
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_CONV_CTRL,
++				  conv_lbuf_len);
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_PIXEL_HSCOPE,
++				  FIELD_PREP(OSD1_AFBCD_DEC_PIXEL_BGN_H, 0) |
++				  FIELD_PREP(OSD1_AFBCD_DEC_PIXEL_END_H,
++				  fb->width - 1));
++	meson_rdma_write_register(channel,
++				  OSD1_AFBCD_PIXEL_VSCOPE,
++				  FIELD_PREP(OSD1_AFBCD_DEC_PIXEL_BGN_V, 0) |
++				  FIELD_PREP(OSD1_AFBCD_DEC_PIXEL_END_V,
++				  fb->height - 1));
++}
++
++/* osd afbc operation for g12a/g12b/sm1 */
++static int meson_g12a_afbcd_pixel_fmt(u64 modifier, uint32_t format)
++{
++	switch (format) {
++	case DRM_FORMAT_XRGB8888:
++	case DRM_FORMAT_ARGB8888:
++		/* YTR is forbidden for non XBGR formats */
++		if (modifier & AFBC_FORMAT_MOD_YTR)
++			return -EINVAL;
++		fallthrough;
++	case DRM_FORMAT_XBGR8888:
++	case DRM_FORMAT_ABGR8888:
++		return MAFBC_FMT_RGBA8888;
++	case DRM_FORMAT_RGB888:
++		/* YTR is forbidden for non XBGR formats */
++		if (modifier & AFBC_FORMAT_MOD_YTR)
++			return -EINVAL;
++		return MAFBC_FMT_RGB888;
++	case DRM_FORMAT_RGB565:
++		/* YTR is forbidden for non XBGR formats */
++		if (modifier & AFBC_FORMAT_MOD_YTR)
++			return -EINVAL;
++		return MAFBC_FMT_RGB565;
++	/* TOFIX support mode formats */
++	default:
++		DRM_DEBUG("unsupported afbc format[%08x]\n", format);
++		return -EINVAL;
++	}
++}
++
++static int meson_g12a_afbcd_bpp(uint32_t format)
++{
++	switch (format) {
++	case DRM_FORMAT_XRGB8888:
++	case DRM_FORMAT_ARGB8888:
++	case DRM_FORMAT_XBGR8888:
++	case DRM_FORMAT_ABGR8888:
++		return 32;
++	case DRM_FORMAT_RGB888:
++		return 24;
++	case DRM_FORMAT_RGB565:
++		return 16;
++	/* TOFIX support mode formats */
++	default:
++		DRM_ERROR("unsupported afbc format[%08x]\n", format);
++		return 0;
++	}
++}
++
++static void g12a_osd_afbc_init(struct meson_vpu_block *block,
++			       struct meson_vpu_pipeline *pipe)
++{
++	struct meson_rdma_channel *rdma_channel;
++
++	rdma_channel = pipe->rdma_handle;
++
++	meson_rdma_write_register_bits(rdma_channel,
++				       MALI_AFBCD_MANUAL_RESET,
++				       MALI_AFBCD_MANUAL_RESET,
++				       MALI_AFBCD_TOP_CTRL);
++
++	meson_rdma_write_register_bits(rdma_channel,
++				       OSD_PATH_OSD_AXI_SEL_OSD1_AFBCD, 0,
++				       OSD_PATH_MISC_CTRL);
++	meson_rdma_write_register_bits(rdma_channel, VIU_OSD1_MALI_UNPACK_EN, 0,
++				       VIU_OSD1_MALI_UNPACK_CTRL);
++	meson_rdma_write_register(rdma_channel, VIU_SW_RESET,
++				  VIU_SW_RESET_G12A_AFBC_ARB |
++				  VIU_SW_RESET_G12A_OSD1_AFBCD);
++	meson_rdma_write_register(rdma_channel, VIU_SW_RESET, 0);
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_SURFACE_CFG, 0);
++}
++
++static void g12a_osd_afbc_enable(struct meson_vpu_block *block,
++				 struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *rdma_channel;
++	struct drm_framebuffer *fb = pipe_st->plane_info[0].fb;
++
++	if (!(fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
++	    || !pipe_st->plane_info->enable)
++		return;
++
++	rdma_channel = pipe_st->pipeline->rdma_handle;
++
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_IRQ_MASK,
++				  VPU_MAFBC_IRQ_SURFACES_COMPLETED |
++				  VPU_MAFBC_IRQ_CONFIGURATION_SWAPPED |
++				  VPU_MAFBC_IRQ_DECODE_ERROR |
++				  VPU_MAFBC_IRQ_DETILING_ERROR);
++
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_SURFACE_CFG,
++				  VPU_MAFBC_S0_ENABLE);
++
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_COMMAND,
++				  VPU_MAFBC_DIRECT_SWAP);
++}
++
++static void g12a_osd_afbc_disable(struct meson_vpu_block *block,
++				  struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *rdma_channel;
++
++	rdma_channel = pipe_st->pipeline->rdma_handle;
++
++	/* disable_osd1_afbc start */
++	/* Disable AFBCD path for OSD1 */
++	meson_rdma_write_register_bits(rdma_channel,
++				       OSD_PATH_OSD_AXI_SEL_OSD1_AFBCD, 0,
++				       OSD_PATH_MISC_CTRL);
++
++	/* Disable AFBCD unpack */
++	meson_rdma_write_register_bits(rdma_channel, VIU_OSD1_MALI_UNPACK_EN, 0,
++				       VIU_OSD1_MALI_UNPACK_CTRL);
++	/* disable_osd1_afbc end */
++	meson_rdma_write_register_bits(rdma_channel, VPU_MAFBC_S0_ENABLE, 0,
++				       VPU_MAFBC_SURFACE_CFG);
++}
++
++static void g12a_osd_afbc_setup(struct meson_vpu_block *block,
++				struct meson_vpu_pipeline_state *pipe_st)
++{
++	int format;
++	u32 afbc_order = OSD1_MALI_ORDER_ARGB;
++	struct meson_vpu_plane_info *plane_info = &pipe_st->plane_info[0];
++	struct drm_framebuffer *fb = plane_info->fb;
++	struct meson_rdma_channel *rdma_channel = pipe_st->pipeline->rdma_handle;
++
++	if (!(fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
++	    || !plane_info->enable) {
++		meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_SURFACE_CFG, 0x0);
++		return;
++	}
++
++	format = meson_g12a_afbcd_pixel_fmt(fb->modifier, fb->format->format);
++
++	/* Enable Mali AFBC Unpack */
++	meson_rdma_write_register_bits(rdma_channel, VIU_OSD1_MALI_UNPACK_EN,
++				       VIU_OSD1_MALI_UNPACK_EN,
++				       VIU_OSD1_MALI_UNPACK_CTRL);
++
++	switch (fb->format->format) {
++	case DRM_FORMAT_XBGR8888:
++	case DRM_FORMAT_ABGR8888:
++		afbc_order = OSD1_MALI_ORDER_ABGR;
++		break;
++	}
++
++	/* Setup RGBA Reordering */
++	meson_rdma_write_register_bits(rdma_channel,
++				       VIU_OSD1_MALI_AFBCD_A_REORDER |
++				       VIU_OSD1_MALI_AFBCD_B_REORDER |
++				       VIU_OSD1_MALI_AFBCD_G_REORDER |
++				       VIU_OSD1_MALI_AFBCD_R_REORDER,
++				       afbc_order,
++				       VIU_OSD1_MALI_UNPACK_CTRL);
++
++	/* Select AFBCD path for OSD1 */
++	meson_rdma_write_register_bits(rdma_channel,
++				       OSD_PATH_OSD_AXI_SEL_OSD1_AFBCD,
++				       OSD_PATH_OSD_AXI_SEL_OSD1_AFBCD,
++				       OSD_PATH_MISC_CTRL);
++
++	if (fb->modifier & AFBC_FORMAT_MOD_YTR)
++		format |= VPU_MAFBC_YUV_TRANSFORM;
++
++	if (fb->modifier & AFBC_FORMAT_MOD_SPLIT)
++		format |= VPU_MAFBC_BLOCK_SPLIT;
++
++	if (fb->modifier & AFBC_FORMAT_MOD_TILED)
++		format |= VPU_MAFBC_TILED_HEADER_EN;
++
++	if ((fb->modifier & AFBC_FORMAT_MOD_BLOCK_SIZE_MASK) ==
++	    AFBC_FORMAT_MOD_BLOCK_SIZE_32x8)
++		format |= FIELD_PREP(VPU_MAFBC_SUPER_BLOCK_ASPECT, 1);
 +
 +	meson_rdma_write_register(rdma_channel,
-+				  VPP_OSD_SCALE_COEF_IDX,
-+				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
++				  VPU_MAFBC_FORMAT_SPECIFIER_S0, format);
 +
-+	for (i = 0; i < 33; i++)
-+		meson_rdma_append_register(rdma_channel, VPP_OSD_SCALE_COEF,
-+					   coefs[i]);
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_HEADER_BUF_ADDR_LOW_S0,
++				  plane_info->phy_addr);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_HEADER_BUF_ADDR_HIGH_S0, 0);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BUFFER_WIDTH_S0,
++				  fb->width);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BUFFER_HEIGHT_S0,
++				  ALIGN(fb->height, 32));
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BOUNDING_BOX_X_START_S0, 0);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BOUNDING_BOX_X_END_S0,
++				  fb->width - 1);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BOUNDING_BOX_Y_START_S0, 0);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_BOUNDING_BOX_Y_END_S0,
++				  fb->height - 1);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_OUTPUT_BUF_ADDR_LOW_S0,
++				  MESON_G12A_AFBCD_OUT_ADDR);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_OUTPUT_BUF_ADDR_HIGH_S0, 0);
++
++	meson_rdma_write_register(rdma_channel,
++				  VPU_MAFBC_OUTPUT_BUF_STRIDE_S0, fb->width *
++				  (meson_g12a_afbcd_bpp(fb->format->format) /
++				  8));
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_IRQ_MASK,
++				  VPU_MAFBC_IRQ_SURFACES_COMPLETED |
++				  VPU_MAFBC_IRQ_CONFIGURATION_SWAPPED |
++				  VPU_MAFBC_IRQ_DECODE_ERROR |
++				  VPU_MAFBC_IRQ_DETILING_ERROR);
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_SURFACE_CFG,
++				  VPU_MAFBC_S0_ENABLE);
++	meson_rdma_write_register(rdma_channel, VPU_MAFBC_COMMAND, 1);
++
 +}
 +
-+static void meson_vpp_write_vd_scaling_filter_coefs(struct meson_rdma_channel *rdma_channel,
-+						    const unsigned int *coefs,
-+						    bool is_horizontal)
++static int meson_osd_afbc_init(struct meson_vpu_block *block,
++				struct meson_vpu_pipeline *pipe)
 +{
-+	int i;
-+
-+	meson_rdma_write_register(rdma_channel, VPP_SCALE_COEF_IDX,
-+				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
-+
-+	for (i = 0; i < 33; i++)
-+		meson_rdma_append_register(rdma_channel, VPP_SCALE_COEF,
-+					   coefs[i]);
-+}
-+
-+static int meson_osd_scaler_init(struct meson_vpu_block *block,
-+				  struct meson_vpu_pipeline *pipe)
-+{
-+	struct meson_rdma_channel *rdma_channel = pipe->rdma_handle;
-+	/* Set horizontal/vertical bank length and enable video scale out */
-+	meson_rdma_write_register(rdma_channel, VPP_SC_MISC,
-+				  VPP_VSC_BANK_LENGTH(4) |
-+				  VPP_HSC_BANK_LENGTH(4) |
-+				  VPP_SC_VD_EN_ENABLE);
-+
-+	/* Enable minus black level for vadj1 */
-+	meson_rdma_write_register(rdma_channel, VPP_VADJ_CTRL,
-+				  VPP_MINUS_BLACK_LVL_VADJ1_ENABLE);
-+
-+	/* Write in the proper filter coefficients. */
-+	meson_scaling_filter_coefs(rdma_channel,
-+				   vpp_filter_coefs_4point_bspline, false);
-+	meson_scaling_filter_coefs(rdma_channel,
-+				   vpp_filter_coefs_4point_bspline, true);
-+
-+	/* Write the VD proper filter coefficients. */
-+	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-+						vpp_filter_coefs_bicubic,
-+						false);
-+	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-+						vpp_filter_coefs_bicubic,
-+						true);
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_GXM))
++		gxm_osd_afbc_init(block, pipe);
++	else if (block->variant->caps & BIT(CAP_OSD_AFBCD_G12A))
++		g12a_osd_afbc_init(block, pipe);
 +	return 0;
 +}
 +
-+static void meson_osd_scaler_enable(struct meson_vpu_block *block,
-+				    struct meson_vpu_pipeline_state *pipe_st)
++static void meson_osd_afbc_enable(struct meson_vpu_block *block,
++				  struct meson_vpu_pipeline_state *pipe_st)
 +{
-+	/* setup_block writes the scaler control registers and enable bits. */
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_GXM))
++		gxm_osd_afbc_enable(block, pipe_st);
++	else if (block->variant->caps & BIT(CAP_OSD_AFBCD_G12A))
++		g12a_osd_afbc_enable(block, pipe_st);
 +}
 +
-+static void meson_osd_scaler_disable(struct meson_vpu_block *block,
-+				     struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *rdma_channel = pipe_st->pipeline->rdma_handle;
-+	/* Disable Scalers */
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_SC_CTRL0, 0);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_VSC_CTRL0, 0);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_HSC_CTRL0, 0);
-+}
-+
-+static void meson_osd_scaler_setup(struct meson_vpu_block *block,
++static void meson_osd_afbc_disable(struct meson_vpu_block *block,
 +				   struct meson_vpu_pipeline_state *pipe_st)
 +{
-+	u32 osd_sc_ctrl0;
-+	u32 osd_sc_i_wh_m1;
-+	u32 osd_sc_o_h_start_end, osd_sc_o_v_start_end;
-+	u32 osd_sc_v_ini_phase, osd_sc_h_ini_phase;
-+	u32 osd_sc_v_phase_step, osd_sc_h_phase_step;
-+	u32 osd_sc_h_ctrl0, osd_sc_v_ctrl0;
-+	struct meson_rdma_channel *rdma_channel;
-+	u32 dst_y, dst_h;
-+	u32 vsc_bot_rcv_num, vsc_bot_rpt_p0_num;
-+	u32 hf_bank_len, vf_bank_len;
-+	u32 hsc_ini_rcv_num, vsc_ini_rcv_num;
-+	u32 hsc_ini_rpt_p0_num, vsc_ini_rpt_p0_num;
-+	u32 hf_phase_step, vf_phase_step;
-+	u32 bot_ini_phase;
-+	struct drm_rect dest;
-+	struct meson_vpu_plane_info *plane_info;
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_GXM))
++		gxm_osd_afbc_disable(block, pipe_st);
++	else if (block->variant->caps & BIT(CAP_OSD_AFBCD_G12A))
++		g12a_osd_afbc_disable(block, pipe_st);
++}
 +
-+	plane_info = &pipe_st->plane_info[0];
-+	rdma_channel = pipe_st->pipeline->rdma_handle;
++static void meson_osd_afbc_setup(struct meson_vpu_block *block,
++				 struct meson_vpu_pipeline_state *pipe_st)
++{
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_GXM))
++		gxm_osd_afbc_setup(block, pipe_st);
++	else if (block->variant->caps & BIT(CAP_OSD_AFBCD_G12A))
++		g12a_osd_afbc_setup(block, pipe_st);
++}
 +
-+	/* Default scaler parameters */
-+	vsc_bot_rcv_num = 0;
-+	vsc_bot_rpt_p0_num = 0;
-+	hf_bank_len = 4;
-+	vf_bank_len = 4;
++static bool meson_osd_afbc_format_mod_supported(struct meson_vpu_block *block,
++						u32 format, u64 modifier)
++{
++	if (modifier & ~DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
++		return false;
 +
-+	if (plane_info->interlace) {
-+		dst_y = plane_info->dst_y >> 1;
-+		dst_h = plane_info->dst_h >> 1;
-+		vsc_bot_rcv_num = 6;
-+		vsc_bot_rpt_p0_num = 2;
-+	} else {
-+		dst_y = plane_info->dst_y;
-+		dst_h = plane_info->dst_h;
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_GXM)) {
++		if ((modifier & AFBC_FORMAT_MOD_BLOCK_SIZE_MASK) ==
++		    AFBC_FORMAT_MOD_BLOCK_SIZE_32x8)
++			return false;
++		if (!(modifier & AFBC_FORMAT_MOD_YTR))
++			return false;
++		return meson_gxm_afbcd_pixel_fmt(modifier, format) >= 0;
 +	}
 +
-+	hsc_ini_rcv_num = hf_bank_len;
-+	vsc_ini_rcv_num = vf_bank_len;
-+	hsc_ini_rpt_p0_num = (hf_bank_len / 2) - 1;
-+	vsc_ini_rpt_p0_num = (vf_bank_len / 2) - 1;
++	if (block->variant->caps & BIT(CAP_OSD_AFBCD_G12A))
++		return meson_g12a_afbcd_pixel_fmt(modifier, format) >= 0;
 +
-+	hf_phase_step = ((plane_info->src_w << 18) / plane_info->dst_w) << 6;
-+	vf_phase_step = (plane_info->src_h << 20) / plane_info->dst_h;
-+
-+	if (plane_info->interlace)
-+		bot_ini_phase = ((vf_phase_step / 2) >> 4);
-+	else
-+		bot_ini_phase = 0;
-+
-+	vf_phase_step = (vf_phase_step << 4);
-+
-+	dest.x1 = plane_info->dst_x;
-+	dest.y1 = dst_y;
-+	dest.x2 = plane_info->dst_x + plane_info->dst_w;
-+	dest.y2 = dst_y + dst_h;
-+
-+	/* In interlaced mode, scaler is always active */
-+	if (plane_info->src_h != plane_info->dst_h ||
-+		plane_info->src_w != plane_info->dst_w) {
-+		osd_sc_i_wh_m1 = SCI_WH_M1_W(plane_info->src_w - 1) |
-+						SCI_WH_M1_H(plane_info->src_h - 1);
-+		osd_sc_o_h_start_end = SCO_HV_START(dest.x1) |
-+						SCO_HV_END(dest.x2 - 1);
-+		osd_sc_o_v_start_end = SCO_HV_START(dest.y1) |
-+						SCO_HV_END(dest.y2 - 1);
-+		/* Enable OSD Scaler */
-+		osd_sc_ctrl0 = SC_CTRL0_PATH_EN | SC_CTRL0_SEL_OSD1;
-+	} else {
-+		osd_sc_i_wh_m1 = 0;
-+		osd_sc_o_h_start_end = 0;
-+		osd_sc_o_v_start_end = 0;
-+		osd_sc_ctrl0 = 0;
-+	}
-+
-+	/* In interlaced mode, vertical scaler is always active */
-+	if (plane_info->src_h != plane_info->dst_h) {
-+		osd_sc_v_ctrl0 =
-+					VSC_BANK_LEN(vf_bank_len) |
-+					VSC_TOP_INI_RCV_NUM(vsc_ini_rcv_num) |
-+					VSC_TOP_RPT_L0_NUM(vsc_ini_rpt_p0_num) |
-+					VSC_VERTICAL_SCALER_EN;
-+
-+		if (plane_info->interlace)
-+			osd_sc_v_ctrl0 |=
-+					VSC_BOT_INI_RCV_NUM(vsc_bot_rcv_num) |
-+					VSC_BOT_RPT_L0_NUM(vsc_bot_rpt_p0_num) |
-+					VSC_PROG_INTERLACE;
-+
-+		osd_sc_v_phase_step = SC_PHASE_STEP(vf_phase_step);
-+		osd_sc_v_ini_phase = VSC_INI_PHASE_BOT(bot_ini_phase);
-+	} else {
-+		osd_sc_v_ctrl0 = 0;
-+		osd_sc_v_phase_step = 0;
-+		osd_sc_v_ini_phase = 0;
-+	}
-+
-+	/* Horizontal scaler is only used if width does not match */
-+	if (plane_info->src_w != plane_info->dst_w) {
-+		osd_sc_h_ctrl0 =
-+					HSC_BANK_LENGTH(hf_bank_len) |
-+					HSC_INI_RCV_NUM0(hsc_ini_rcv_num) |
-+					HSC_RPT_P0_NUM0(hsc_ini_rpt_p0_num) |
-+					HSC_HORIZ_SCALER_EN;
-+		osd_sc_h_phase_step = SC_PHASE_STEP(hf_phase_step);
-+		osd_sc_h_ini_phase = 0;
-+	} else {
-+		osd_sc_h_ctrl0 = 0;
-+		osd_sc_h_phase_step = 0;
-+		osd_sc_h_ini_phase = 0;
-+	}
-+
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_SC_CTRL0,
-+				  osd_sc_ctrl0);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_SCI_WH_M1,
-+				  osd_sc_i_wh_m1);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_SCO_H_START_END,
-+				  osd_sc_o_h_start_end);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_SCO_V_START_END,
-+				  osd_sc_o_v_start_end);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_VSC_INI_PHASE,
-+				  osd_sc_v_ini_phase);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_VSC_PHASE_STEP,
-+				  osd_sc_v_phase_step);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_HSC_INI_PHASE,
-+				  osd_sc_h_ini_phase);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_HSC_PHASE_STEP,
-+				  osd_sc_h_phase_step);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_HSC_CTRL0,
-+				  osd_sc_h_ctrl0);
-+	meson_rdma_write_register(rdma_channel, VPP_OSD_VSC_CTRL0,
-+				  osd_sc_v_ctrl0);
++	return false;
 +}
 +
 +/* osd scaler operation for g12a/g12b/sm1 */
-+const struct meson_vpu_block_ops meson_osd_scaler_ops = {
-+	.init_block = meson_osd_scaler_init,
-+	.enable_block = meson_osd_scaler_enable,
-+	.disable_block = meson_osd_scaler_disable,
-+	.setup_block = meson_osd_scaler_setup,
++const struct meson_vpu_block_ops meson_osd_afbc_ops = {
++	.init_block = meson_osd_afbc_init,
++	.enable_block = meson_osd_afbc_enable,
++	.disable_block = meson_osd_afbc_disable,
++	.setup_block = meson_osd_afbc_setup,
++	.format_mod_supported = meson_osd_afbc_format_mod_supported,
 +};
 
 -- 
