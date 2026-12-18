@@ -2,100 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC23B606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B8D606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oFjmU8ML
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/I9oM82
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 537DE10EA36;
-	Fri, 18 Dec 2026 00:21:43 +0000 (UTC)
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com
- [209.85.214.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6D33210EA36
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 00:21:37 +0000 (UTC)
-Received: by mail-pl1-f173.google.com with SMTP id
- d9443c01a7336-2f0e8bbc7a4so24565ad.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:21:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797553297; x=1798158097;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
- b=oFjmU8MLZFqZGdOLhMQ0SHhLDCzM355+2waqRZ15bhVwpUfUC41wnVCn8lxShqQf9t
- reqcOupPTlSq9iy5PqK6jJt3Y2ytYd4/GjTFFB7XmPy06xrJ6f4aOy8iwtv1unyBLudl
- wYYOkv8Hrurq/62+pwFP2zmtvr4USFE1Igd5RY7ANa6hU0yajN+JF2vx5bBOo5iDlCtM
- KmJwY7leB0r6wIeHuYzmp+YQYK2Ks9uJcEHT2oqRslezDkz6numSRKRsXVlsuvZLNnMS
- zfjbajz2eZG4qtN85pHYK7XCrG+1Phvbi7SaEdtgjHVQpoTz8cBRvILU5nhBmFBQnYih
- +/8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797553297; x=1798158097;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
- b=qpJoWwd0r19i150q1sIy7bu37+W9SmmXEvGNIb2PtJxpoGx6pCBwdkTT1CND59njuP
- qXsu+AS1Z7bXTDNmtcaENmd6/vzF12fCEijNGBnlf8iBcH2ggmoUTF8iN6Q7GLImLvwI
- pGij7hFHv5odb3+Q5D0Y2hI287DzZ+8GWbot2LXyR/Hachw1cYtG6I8xNxrzMaJmnySw
- bgMUPVQIxHPNRCN4LFIttUigP6R8ESabfjeFfLa1vRw3ewc8qkrwcuyChEV8O4wvTcXZ
- AyTg/nL9M9hdvxdORc4hxQF070A2e+JJXx8VKQ0g76G1nxeZbmJ7UC+OVyxBKHOh/5Tk
- p9rg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFK/Q4ChJQ2+I3+dN04J0vJpiD6ByqnOdBTKnmiFpLmtdWumNvLLRLsaqfdYOjZZmJr4ypmEaDorBs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG3AH5iltTeZ+GRNJA33G/i4k2sWjzwOMLKDoaQX8ApRnY9XtjT
- IqODMSQY2ybW2WglltiR7enF4Ffi3+tcVkJz3UMA4+gksY61MabKnMA6OaP3ZJGypA==
-X-Gm-Gg: AZFdTZcBUY0BUxTKrFpTw8HyU8EF4S8dqni/Wc4ay2oY4psxqTqm8UgRkLuO9EFtLlS
- D57YMTMz0CoHzPHSEdT5IOHfgJqgG+azRhfqYkXF6Qo9beSCFBjUyBe42gHQ7oCHT+2fohnQxr/
- Bz3itNbanuCBlWua3JGUL7z8lWZBrfyOxBpRC50iAU/FFny03xmYEPpHlCIzKAn0+Nt6yjRaZfc
- klOyuSuSCZsAuZ8Fk7zkYwEr3pcbEykYMhTBtCgsb9qswXTeph6/u7Dnhp0Xq0hYsqcIcYUNN+e
- sp/Ilb315OFUY651zF3PnglJs1NdpPV2RpA3ZHrPIs/m6wNBueNYlSj9zUihgq+aLRvdAp3TfS7
- MbGnrH17szTCUSHPxqjGj8VX79LlTuAln+XlyH9KT1quafyc+pHIPZoSJp/TNHINeuCWegs7opZ
- HMEWRUcShqDyD9/lnn8tAT0t2iW8bt9oM0jMBRqwgosk/jaSRghnWVzxKzz6WNZLfzRsZdH4T0g
- oeV5JQt7MT9dpyMVL7xW2zLJOBeGGI5YjPZ2Ycqp5OFLb2fT5Z8sOnuzhanXP9mYGaDoBxdqU1W
- Cx01LEJvlbZXsr0IboQtoU0uuZ100E0tGd2rHCSLwdPvsSY2TwJOGOSp7xBd3eQsOboiyjc2qY9
- CNjGGi3vv1f+V
-X-Received: by 2002:a17:903:38c5:b0:2f1:b890:506e with SMTP id
- d9443c01a7336-2f56cffab20mr249065ad.21.1797553296242; 
- Thu, 17 Dec 2026 16:21:36 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com.
- [34.105.13.176]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9893b2baasm853756a91.1.2026.12.17.16.21.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 16:21:35 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:21:30 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-scsi@vger.kernel.org, 
- liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
- Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
- Bjorn Helgaas <bhelgaas@google.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
- Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
- Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
- Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pasha Tatashin <tatashin@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 01/20] scsi: stex: Don't use
- pci_dev.saved_config_space as a scratch buffer
-Message-ID: <20261218001952.GA3725165.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-2-dmatlack@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C1AF10F162;
+	Fri, 18 Dec 2026 00:27:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE47210EA50;
+ Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 8713E401E2;
+ Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3571F00ACA;
+ Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797553670;
+ bh=TLTv0d8gTf6kclub4Rzq8XZIywLH2WBBpTSaMWJ/sp8=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=Q/I9oM82Cfpix6LHGV7uZ1g2mzUGdHBW/FzB3gAKbdrtfEJlYstWIIr2unqGAoFiN
+ EPpsSG9iKwfeKnupigpq9eYhkDKjQGhlLAbX1kJak5E43PQUZmXDGuOb1A2FdXnAJp
+ 7emthHwfiGvOLOTFtvQ0TIpcZg6jP8vfvPKbPm8elOzMhszjkYyz8q+wQRUjS8b1BT
+ tzrunGRIdD+RijQ7aswMn2AguPrdvcFbiZJlUW6gwbbvP/qR5BQaGrYYvm+ioMRXqJ
+ 4nw+rG6lbUhnm52g351KuZnA7JnPlS1IEtidVsmrMROBbET60zbuFxYzqq2k/rRDKm
+ n//Md2Awv5F8w==
+Date: Thu, 17 Dec 2026 16:27:49 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: <dri-devel@lists.freedesktop.org>, <netdev@vger.kernel.org>,
+ <intel-xe@lists.freedesktop.org>, <linux-doc@vger.kernel.org>, "Donald
+ Hunter" <donald.hunter@gmail.com>, "Riana Tauro" <riana.tauro@intel.com>,
+ Simona Vetter <simona@ffwll.ch>, Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH 1/3] tools: ynl: apply display-hint to uint and sint
+Message-ID: <20261217162749.3aaa221b@kernel.org>
+In-Reply-To: <20261211195431.3860301-6-rodrigo.vivi@intel.com>
+References: <20261211195431.3860301-5-rodrigo.vivi@intel.com>
+ <20261211195431.3860301-6-rodrigo.vivi@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-2-dmatlack@google.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,67 +55,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 09:53:47PM +0000, David Matlack wrote:
-> Save the configuration space header in a local buffer around the
-> secondary bus reset in stex_hard_reset(), instead of in
-> pci_dev.saved_config_space.
+On Fri, 11 Dec 2026 14:54:33 -0500 Rodrigo Vivi wrote:
+> The display-hint of an attribute is applied to the fixed width scalars
+> when decoding, but not to the variable width uint and sint ones, which
+> are still printed as plain integers. Encoding already accepts the
+> formatted string for them.
 > 
-> saved_config_space holds the header that the PCI core saved with
-> pci_save_state() and restores with pci_restore_state().
-> stex_hard_reset() only needs somewhere to keep the header while the bus
-> is reset, but borrowing saved_config_space overwrites the PCI core's
-> saved copy and ties the driver to a field that the PCI core is about to
-> replace.
+> Apply the display-hint to uint and sint too, so for instance an address
+> with display-hint: hex is shown in hex.
 > 
-> The device sees the same configuration accesses as before.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 > ---
->  drivers/scsi/stex.c | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
-> index d4899816f7dc..7f14eeab6d18 100644
-> --- a/drivers/scsi/stex.c
-> +++ b/drivers/scsi/stex.c
-> @@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
->  
->  static void stex_hard_reset(struct st_hba *hba)
->  {
-> +	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
->  	struct pci_bus *bus;
->  	int i;
->  	u16 pci_cmd;
->  	u8 pci_bctl;
->  
-> -	for (i = 0; i < 16; i++)
-> -		pci_read_config_dword(hba->pdev, i * 4,
-> -			&hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
->  
->  	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
->  	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
-> @@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
->  	}
->  
->  	ssleep(5);
-> -	for (i = 0; i < 16; i++)
-> -		pci_write_config_dword(hba->pdev, i * 4,
-> -			hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_write_config_dword(hba->pdev, i * 4, config[i]);
->  }
->  
->  static int stex_yos_reset(struct st_hba *hba)
+>  tools/net/ynl/pyynl/lib/ynl.py | 2 ++
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+patches to YNL itself need to go via networking trees, please
 
+Could you split this out and post separately to netdev?
+The series doesn't apply for us as is due to conflicts on the DRM
+side so our CI couldn't gobble patch 1 up.
