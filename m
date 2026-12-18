@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72578606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95ED606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOGsKkas
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3IG0mSX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E102910F10B;
-	Fri, 18 Dec 2026 11:40:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41FEF113606
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:40:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57C7A113606;
+	Fri, 18 Dec 2026 11:42:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 19B81113606
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:42:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D986641272;
- Fri, 18 Dec 2026 11:40:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7835C1F000D9;
- Fri, 18 Dec 2026 11:40:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 48241605C3;
+ Fri, 18 Dec 2026 11:42:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB4F1F000DA;
+ Fri, 18 Dec 2026 11:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797594017;
- bh=/VXnGoybCceAJ49cp8bbCvTGUj7Jz+VrULNeVjiTWZ4=;
+ s=k20260515; t=1797594159;
+ bh=46Y3E4umyZL4f1az5URvEHM/PKiQDfJJVnNb+AwlEk0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=EOGsKkasWLXrWO5spvZdnk41Gl/TNS+brPPUm96NZbtEIKJOa4bNmhZStmKYd/mnZ
- ZbnJ3uEFMxlpXv7vZNg4iw89jjhc+FdQD2+x2wSoaME7+nC3/uykQrTuRBPQTn8/hA
- 2YYDAnAUiMhDGaTRo4f0F40LOJm9JE/G6g07C/E3ARSPu/cBBJJBiBF/C+/EFijRKv
- gZB8fEW+rV18hFEq5wd2UZIUzG2KZiIBG1J0RzjpqmIpakYGAkyf01s4Eq9IaVj7tK
- UYhsiVzz3JTABNMugiYPEp7pK1zgX/VNzfMT/lUqHAAaysdVppJW1A2hav+hmgemSP
- 4H3w02cJLfpmA==
-Message-ID: <sashiko-outbox-277472@kernel.org>
+ b=m3IG0mSXgZeQyhf8Y1I4e2YDFF++8Uli7mEwZnlvg8Z7psh1rqz0LzGPtcjDeQUxo
+ 9hIK/Nu1UqYBSyiL8+K20P8BjVkkAAzz8PSjnI4dcPAjNZMqKQs+E7JPWbNxaQ4mtI
+ fWowgorM/yhJ3gjcT/sNXfFgDgaHZeewnu8WlCtluWuj4TQ1RWRgsa+60DsuYAn74W
+ DT16cnfZe00Q9dN2jTnGCRMgAXGlrEmvtYAtNZEoQZ6MZFa2IFCe01p+T5g8ldY/nq
+ YAi9h9igILoWVZmQl6iJeN6CrJ9V9mqrlqBUMY04L1Bbt6qsrBIiq54h21QhZxng/V
+ AzgQcNhX11icQ==
+Message-ID: <sashiko-outbox-277482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/5] dt-bindings: gpu: Add CIX Sky1 Mali support
-To: "Cunyuan Liu" <cunyuan.liu@cixtech.com>
+Subject: Re: [PATCH v11 01/13] drm: renesas: rz-du: Count all registered
+ encoders for the possible clones
+To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261218113245.3008548-4-cunyuan.liu@cixtech.com>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
- <20261218113245.3008548-4-cunyuan.liu@cixtech.com>
+ robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <ca0bdf17f0a92b10e1a1bf5dabeacfd630c7f56e.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <ca0bdf17f0a92b10e1a1bf5dabeacfd630c7f56e.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:40:17 +0000
+Date: Fri, 18 Dec 2026 11:42:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,56 +63,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: gpu: non-canonical property order in CIX Sky1
-  example
+- [Medium] drm/renesas: rz-du: possible_clones masks missing
+  failed-encoder cleanup
 --
 
-commit ce8e37d7f8502dce7905fb2006dfdd7860aa07c8
-Author: Cunyuan Liu <cunyuan.liu@cixtech.com>
+commit d0777090ef1b5cf5e16e9660011fdac7436a7b52
+Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-dt-bindings: gpu: Add CIX Sky1 Mali support
+drm: renesas: rz-du: Count all registered encoders for the possible clones
 
-This commit adds the cix,sky1-mali compatible string, a resets property,
-Sky1 resource constraints, and an example node to the ARM Mali Valhall CSF
-binding.
+This patch changes rzg2l_du_modeset_init() to compute the encoder
+possible_clones bitmask from dev->mode_config.num_encoder instead of the
+return value of rzg2l_du_encoders_init().
 
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.y=
-aml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> index 8eccd4338a2b2..a93acc6d91ec8 100644
-> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-
-[ ... ]
-
-> @@ -196,4 +228,23 @@ examples:
->          power-domains =3D <&gpufreq>;
->      };
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/d=
+rm/renesas/rz-du/rzg2l_du_kms.c
+> index 07171f2f3052f..7d2a8b2cd739e 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> @@ -455,7 +455,7 @@ int rzg2l_du_modeset_init(struct rzg2l_du_device *rcd=
+u)
+>  		return -EINVAL;
+>  	}
 > =20
-> +  - |
-> +    #include <dt-bindings/clock/cix,sky1.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
-> +
-> +    gpu@15010000 {
-> +        compatible =3D "cix,sky1-mali", "arm,mali-valhall-csf";
-> +        reg =3D <0x15010000 0x480000>;
-> +        interrupts =3D <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names =3D "job", "mmu", "gpu";
-> +        clocks =3D <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-> +                 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-> +        clock-names =3D "core", "stacks";
-> +        resets =3D <&s5_syscon SKY1_GPU_RESET_N>;
-> +        power-domains =3D <&smc_devpd 21>;
-> +    };
+> -	num_encoders =3D ret;
+> +	num_encoders =3D dev->mode_config.num_encoder;
+> =20
+>  	/*
+>  	 * Set the possible CRTCs and possible clones. There's always at least
 
-[Severity: Low]
-Should clocks and clock-names be listed before interrupts and
-interrupt-names here?  DT binding examples follow the canonical property
-order (compatible, reg, clocks, clock-names, interrupts, interrupt-names,
-power-domains), as in the adjacent mediatek,mt8196-mali example.
+[Severity: Medium]
+Does using dev->mode_config.num_encoder here mask missing cleanup of failed
+encoders in rzg2l_du_encoder_init()?
+
+When drm_bridge_attach() or drm_bridge_connector_init() fails on one output,
+drmm_encoder_alloc() leaves the encoder on encoder_list.  Widening
+possible_clones silences drm_mode_config_validate(), but still exposes the
+connector-less encoder to userspace and advertises it as cloneable.
+
+If drm_bridge_connector_init() fails, the attached bridge chain also stays
+pinned to that orphaned encoder until DRM device release.  Using
+drm_encoder_init() and calling drm_encoder_cleanup() on the error path in
+rzg2l_du_encoder_init() would remove the encoder and detach its bridges.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218113245.3008=
-548-1-cunyuan.liu@cixtech.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797591758.gi=
+t.tommaso.merciai.xr@bp.renesas.com?part=3D1
