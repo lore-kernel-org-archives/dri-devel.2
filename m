@@ -2,70 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7D8606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FC7606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=Iq2k7sAi;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=QL/vvAA5
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W41TnGSz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KzDYhYL4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD4CB113501;
-	Fri, 18 Dec 2026 10:00:49 +0000 (UTC)
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 99C43113501
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:00:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
- References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
- CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be; t=1797588038;
- bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
- b=Iq2k7sAiOIsUjZnSQJ0s9S7rXB2e+mxhScVDwk72XkwjIMMrWX4tm+T1gvBmxwZYOlNiDLVnN
- ecd1h4STXq94MRBLRspV2JvSx681vhGdE07EAGznY6DHFw/KLGU5yYnLAZul2tVYeyOf+B0BdL8
- ltM6oUdn4Vg+uw1ZZmIbei1KJ/QABfglVmQb0/Crsgx9jjyKdWo3I21jIITDFVkjSXcC6rkBtVF
- lqdun7kIHYjgLe9jTnR/qJakUtk73DcOzD4sSn1f81/daiTgDlAHBXriUKAfH+iC8ScMLmDsGZ9
- p13bRAfifuARww1MHKUctNCoIU9XxYD52QwEiuM8SUIg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
- References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
- CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default; t=1797588038;
- bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
- b=QL/vvAA50Roe1ZRS5U4oI0a10zslBbS7BkVvASNBfNt2pmkQhBwUpnj1LwnHTla9CUifxxnus
- AbeU6T7sHISsypRf1fn2KPLy48eI6+W+njMApMMsiyyz8mF+cHiCMbpjevX/LAuK0wa0k/ZwrY2
- PvZ9mLeA5T7wszbEQAIvfKA=
-CFBL-Feedback-ID: 6b250440df8466ac8c243df2:afc1016b4b48432709a3ad597e6a016e
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b250440df8466ac8c243df2
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-Date: Fri, 18 Dec 2026 11:00:28 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id EAAAA10E4F0;
+	Fri, 18 Dec 2026 10:06:02 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F38B10E4F0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:05:51 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BI7Q7nK3189162
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:05:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 3x4ElRuuNRFBQ6DrGOQc2vuiCu+o3MGZTZ1mMQafgHs=; b=W41TnGSzEDlMkKuq
+ YDdSaWZ2SYwWqAZAHj5vJZJjJ9KMgono6w4UuuG4Pe6Za9QXufYRwTA64+DCnjk8
+ 4wWNw8amg126smUQWYdDb+Gv7f74UUJx3cI3parI5l/Li2Cfs3TMR4yb6l6yEA0C
+ hqcrXOR4x8W0RErzGL0ezapheEv+FqrZVmkjPp3SPv34lcgTaEskdKBUtjmIvam7
+ LDdkl4sT/6F9+IYOQUOSG0DAI4pQXbsT1v5AiD66+3G75/478z1SkXWpRhJyKGyC
+ 1ICgH9KRu4JTXigfC7ZhuzS9UL8VboSzWjL+QPCNua8wlTO4wsQ4sQVVY6Pr1OfF
+ d98Q7g==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com
+ [209.85.215.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm313nrp-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:05:50 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id
+ 41be03b00d2f7-cdb8c46e240so1330582a12.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 02:05:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797588350; x=1798193150;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3x4ElRuuNRFBQ6DrGOQc2vuiCu+o3MGZTZ1mMQafgHs=;
+ b=KzDYhYL4RdeLy/C91yC8nVdt1T/AdXIksh0JuMddGxNc2InXaUfyzGILO1UW24fhpg
+ W6nE2/awRe7O5DRaYxCm+kQKt0vF4lbL6cSSncrDexlzy3quRdPrEwFP8TtQZH1GXYB7
+ BazAX2Hs36yBwfSaDAeLMQbweIq2jWSziTiALGBz8O9usxAV4XTUVkt29ZBpDreeqHk1
+ J5WQk/RSMSwH6Af49wtGdwemSYo6WQY12YFqv2+56acbvHL759dftBt/SWmypJShRsnH
+ 97jHErar20iF06DvIYHV9IpHG5Ho4APSZdt+4Qc7JD0nurJT8CIp3apiW736mWOZ9rSF
+ jr1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797588350; x=1798193150;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3x4ElRuuNRFBQ6DrGOQc2vuiCu+o3MGZTZ1mMQafgHs=;
+ b=Ln/FVOhsnWSXLGwpqp7JRVnDwEdak+nf9gSw4FmcPjr/8Y6MGx01afKgXhVm5E9FhQ
+ ticPA+ZGDiAjIqrXdMmo31Jp7pUZWi//xxqKkOrXgrLatVSgDEZiu5qLq8SuMF1S3NzN
+ VhfoseNgqxQ4c8+xS35M4TeZOjABbZV9HUztYSQOS+fVEuzDZrWvSBY4jXR/HzSqrj5S
+ yI5DobGwJF3umN/lGbAv1subXXwr8lyiCzF3bhbnjI4vjVv3N55cmYS5oELBIP1rwNuG
+ anTv3FCmYcCdOmymrkTDulvhjFGg/OvEpBk9mQ63J4Y7CHCux+tm1A1ix/osnx+TTlGq
+ u9nQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFdvnN0q/wu3a8XwXJyTakq5vbsNJi5UuwfTr+Cxcadv2wSjxlxdr75TB5izEomPPsfGbW3N+xFV1U=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF810VlGmZev1pU+CnRpQdR8JmAVloZOvSAdiDlWABKGAZSJN70
+ 2smQ+oqcagDAar2FI9cl84W/v2SZUcvpfw9a0YpxoV0FpX1uGw321Ir4a71kazRaLhwGI9GH/WT
+ /nX/0VD05VDVqixw/HsGhAgELju7yeCmqKM+S4WtsVaEBRWhGz0+6iNDqrDnUKKHQLO6147iV6q
+ RbwYw=
+X-Gm-Gg: AZFdTZdxYzsv7hoWiTffjVMYYtIAGw3h1zg6OWafESw1dFuF0DF3ibcJMFBjUtKNb8y
+ MoVua5a8bBtg7upZ6/k+9zkJxSJF+7aLivkegjuI/Khsp/y6oQ983qLuYhTjTSZMLX+J8zcbDsp
+ MdhDdJAEPYKVMshSMnl1o93xJnB+NpG56E327uuhRpIfHAHeDEEtXvejH7i2kKlzt/NekQldam4
+ 1vU6Jz3tUdyNSv+BFssSzx/ajAdVVsNpuYLQOABqyc1xT485GymGlATr+BU5KWdY+MfWmdamlMK
+ rwV9d99ux/dlqJAll+Ps2z23GMLR1SWxTx8jGzNlX+ierdWaFGKlgRmLnTDv0R3PixhqOP8TEUA
+ qGZH1fWNeWJcuS48fXTSdoBRCPYoCswRwF7aF+bHbqj1SMm3hSilAADwMwou6uG3NbnyJ6QFRN0
+ 1178Cg3CT5Sw==
+X-Received: by 2002:a17:90b:1fc8:b0:3b9:4cab:8d4f with SMTP id
+ 98e67ed59e1d1-3b96faddf39mr3847809a91.3.1797588349606; 
+ Fri, 18 Dec 2026 02:05:49 -0800 (PST)
+X-Received: by 2002:a17:90b:1fc8:b0:3b9:4cab:8d4f with SMTP id
+ 98e67ed59e1d1-3b96faddf39mr3847779a91.3.1797588349066; 
+ Fri, 18 Dec 2026 02:05:49 -0800 (PST)
+Received: from [10.217.216.99] ([202.46.22.19])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b934e35153sm21066768a91.1.2026.12.18.02.05.38
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 02:05:48 -0800 (PST)
+Message-ID: <87679c9f-7e22-47cc-b60e-57de9bbda4e5@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 15:35:36 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-From: Jonas Karlman <jonas@kwiboo.se>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
- <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+Subject: Re: [PATCH v2 01/17] dt-bindings: clock: qcom: Update Hawi GXCLKCTL
+ compatible
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-1-25da554ab8bb@oss.qualcomm.com>
+ <20261216-enchanted-taupe-finch-ba0ea1@quoll>
 Content-Language: en-US
-In-Reply-To: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+In-Reply-To: <20261216-enchanted-taupe-finch-ba0ea1@quoll>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXxGFu2UJLzk9T
+ 6ooADyZnMZwXB8zLfCYtWgpBhS8wL4V9KHqzliIr0jEu2h8NleWMgxtfswIedGdFgVAy6P0xQhf
+ Se0pjZdDrFu8biVRC4FrFgNEzLEmqDY=
+X-Proofpoint-GUID: n-ohwQ_-XRec0hqHiAvg5Sd2AR3xdiqG
+X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b25057e cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=c9U245X7f-HVncaA38YA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXzJlUTlfUPy7p
+ yG2MJNDjWXxKvXc0OaZiSoiuEHcsek4pGcAtcH56AaGw6Z+lyfbhfoJMhKH9++5ZlBt/qgxYV8T
+ /UG656KgYfH+6157c1QKPoS/kRNx353JvpgB99LU4aKHcfVimNNgZzdV/8V1G0CclVBuQH7GHG0
+ v5YPNcnY9GyiH66Y6HH1qYBNZk/rDKGqF3FK3kB/K+mPtShA5ujBoKIHGuG2zTo25MF/kVhHFl4
+ BrxR28lxxBsKnYDOM1Adc+GizVFdGGKPU2ulr1YIFmpSzmEQU6Gwh/GNcCAVMnb1w105ROx13v4
+ RUkvwP10vJe3cPhWW+/ZoBNSdN0CI4oVCruWAxVqnP/rr+KqRWCjseKlfAcQmiRAHPjPW5XzRVP
+ VB3MQ/TmjriuQaZY76H/8ZVEVCrTPkc0j1Fgq2DTx1KVb4tFoJmi0phT6fcjx4y6UQTbcXREE4z
+ 5mOLivEDk9XHs96RdCQ==
+X-Proofpoint-ORIG-GUID: n-ohwQ_-XRec0hqHiAvg5Sd2AR3xdiqG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
+ clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180040
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,113 +172,45 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi again,
 
-On 12/18/2026 10:26 AM, Jonas Karlman wrote:
-> Hi Midgy,
-> 
-> On 12/17/2026 1:17 AM, Midgy BALON wrote:
->> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
->> bus, so the page tables themselves must live below 4 GiB; with the
->> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
->> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
->> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
->> allocation and the DMA mask need constraining.
-> 
-> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
-> revisions. One that does not have this limitation (i.e. VOP) and a
-> different revision that have this limitation (i.e. NPU).
-> 
-> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
-> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
 
-I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
-does not seem to have the issue you describe here.
-
-  IOMMU			DMA addr	DTE reg
-  fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
-  fdea0800 (VPU)	0x1_059f_d000	0x059fd101
-
-Fluster video decoding test suites all come back as expected, e.g.
-JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
-limitation.
-
-A new compatible for the IOMMUs that have the 32-bit DTE limit should
-likely be added, and current rockchip,rk3568-iommu should stay as-is.
-
-Regards,
-Jonas
-
+On 12/16/2026 2:32 PM, Krzysztof Kozlowski wrote:
+> On Tue, Dec 15, 2026 at 07:00:26PM +0530, Akhil P Oommen wrote:
+>> From: Taniya Das <taniya.das@oss.qualcomm.com>
 > 
-> The rockchip,rk3568-iommu compatible is for the revision that support
-> 40-bit DTE/PT. What you likely want is to add a new compatible to
-> describe the iommu revision that has the limitation you describe here.
+> Subject - everything is update, be specific.
 > 
-> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
-> 
-> Regards,
-> Jonas
-> 
+
+Sure, will take care in next patch.
+
 >>
->> Select the ops through the match table instead of overriding them in
->> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
->> fallback compatible, so an of_device_is_compatible() check in probe
->> would downgrade those SoCs to the RK3568 ops as well.  List
->> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
->> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
->> a 32-bit DMA mask): of_match_device() picks the highest-specificity
->> compatible, so each SoC gets the right ops.  Matching on the IOMMU
->> node's own compatible also covers RK3566 boards, which share the
->> rk356x device tree nodes.
+>> Hawi GXCLKCTL has a different register layout from Kaanapali and cannot
+>> use qcom,kaanapali-gxclkctl as a fallback compatible. Describe the Hawi
+>> compatible as standalone and add its GX Malu power-domain ID.
 >>
->> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
->> Signed-off-by: Midgy BALON <midgy971@gmail.com>
->> ---
->>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->>  1 file changed, 27 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
->> index 1fa3110b1..53f74fbec 100644
->> --- a/drivers/iommu/rockchip-iommu.c
->> +++ b/drivers/iommu/rockchip-iommu.c
->> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->>  	.gfp_flags = 0,
->>  };
->>  
->> +/*
->> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
->> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
->> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
->> + * still carry a 40-bit PA (see rk_mk_pte_v2).
->> + */
->> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
->> +	.pt_address = &rk_dte_pt_address_v2,
->> +	.mk_dtentries = &rk_mk_dte_v2,
->> +	.mk_ptentries = &rk_mk_pte_v2,
->> +	.dma_bit_mask = DMA_BIT_MASK(32),
->> +	.gfp_flags = GFP_DMA32,
->> +};
->> +
->>  static const struct of_device_id rk_iommu_dt_ids[] = {
->>  	{	.compatible = "rockchip,iommu",
->>  		.data = &iommu_data_ops_v1,
->>  	},
->> -	{	.compatible = "rockchip,rk3568-iommu",
->> +	/*
->> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
->> +	 * compatible.  of_match_device() picks the highest-specificity
->> +	 * match, so listing the SoC-specific compatibles explicitly keeps
->> +	 * them on the plain v2 ops.
->> +	 */
->> +	{	.compatible = "rockchip,rk3576-iommu",
->>  		.data = &iommu_data_ops_v2,
->>  	},
->> +	{	.compatible = "rockchip,rk3588-iommu",
->> +		.data = &iommu_data_ops_v2,
->> +	},
->> +	{	.compatible = "rockchip,rk3568-iommu",
->> +		.data = &iommu_data_ops_v2_rk3568,
->> +	},
->>  	{ /* sentinel */ }
->>  };
->>  
+>> Fixes: c25898eb51eb ("dt-bindings: clock: qcom: Add Hawi GPU clock controllers")
+>> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+>> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+> 
+> ...
+> 
+>>    power-domains:
+>> diff --git a/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h b/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+>> index f32dade67cf2..1d7de06fa0c5 100644
+>> --- a/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+>> +++ b/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+>> @@ -9,5 +9,6 @@
+>>  /* GX_CLKCTL power domains */
+>>  #define GX_CLKCTL_GX_GDSC				0
+>>  #define GX_CLKCTL_GX_SLICE_GDSC				1
+>> +#define GX_CLKCTL_GX_MALU_GDSC				2
+> 
+> So you should have a new header for hawi.
+> 
+
+Sure.
+
+-- 
+Thanks,
+Taniya Das
+
