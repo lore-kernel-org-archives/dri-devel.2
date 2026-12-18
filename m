@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D23606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A417606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:01:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHY8gwcW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVV42X/v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FCDE113791;
-	Fri, 18 Dec 2026 14:59:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A79F910F0C1;
+	Fri, 18 Dec 2026 15:01:52 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0364B113791
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:59:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 735261137A0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:01:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B308D41533;
- Fri, 18 Dec 2026 14:59:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84DA01F000DB;
- Fri, 18 Dec 2026 14:59:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2F02845AAC;
+ Fri, 18 Dec 2026 15:01:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B831F008B4;
+ Fri, 18 Dec 2026 15:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797605956;
- bh=vE9R4P4AAD7f+RfdC7Ub0u+ZlJFKdsNbwJakud/o3Vc=;
+ s=k20260515; t=1797606106;
+ bh=TWn/GD96EFUBDvkeXky7l6oMvGOaf0N8M7paxisS+mQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=IHY8gwcWDjvZQ1fbO/PChopYXxWbskwFWNmtWKRLVi02hInFKHcqQX0xPb7TWlAIq
- 9pLrSf9k2KOCwsz9C+/pWLVRtR3o6lazHQsgn/Tz1VQSgwjcrANptjut/7HhdlKzSa
- yHLgusycgoARPhsshOwkF9kUt9VKesOlLqXy28fHUHGr+hjZCHjEJJqVp8UeJoS0Fu
- rDvtKGw9Cg/XQL1okHIiFVAYaf0ksaLqBXuMlNceIwcimBGmZvY1HwODZpP1hVvyQN
- gQhcc53+8Ip+vEUEDB5vgWBTMRQ+Il3WQrG7A3svTi9dTHFlXbwVrjREiH+1ZgD1kc
- zdYp2C94cxjJw==
-Message-ID: <sashiko-outbox-277973@kernel.org>
+ b=AVV42X/v0n0mvTEQqHzUVpZCDQWL0YngR8Lh1WAJkrKI2ry5NIc5JhlF7HKlSINtm
+ 5e2357il0Y7SiP5e2lsytG+Lx+fy/WvMvxX2F4ofcrGXfm3GboqK7ZUCXB0dMP4D55
+ CvXvgLZYCSVU8EmTxNvO7YsqLCQAAyAkez98aNeUk2qh7kE/8yUSKFDsSRZBvTPcXo
+ AFsJCVuIrbLSVJEtkFA7w8IilfDNvUHBTWcsTS/zVK3Wl3KLWk9pcA3Q4QvFIm+QyK
+ 83EvL7Jqk1B80783ELBzAyYDeiJYWUjpGpwcIcBP/eq1Fr1Dclki3BvwIQQTPFjJeC
+ rPiu0JKEEtmTQ==
+Message-ID: <sashiko-outbox-277974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/8] drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG1
- against clock driver
+Subject: Re: [PATCH 2/8] drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG0
+ updated from driver side
 To: "Luca Weiss" <luca.weiss@fairphone.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-10nm-phy-fixes-v1-3-d1cf48dbd918@fairphone.com>
+In-Reply-To: <20261218-10nm-phy-fixes-v1-2-d1cf48dbd918@fairphone.com>
 References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
- <20261218-10nm-phy-fixes-v1-3-d1cf48dbd918@fairphone.com>
+ <20261218-10nm-phy-fixes-v1-2-d1cf48dbd918@fairphone.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:59:14 +0000
+Date: Fri, 18 Dec 2026 15:01:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,24 +62,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/msm: missing Fixes tag for dsi_phy_10nm CLK_CFG1 locking fix
+- [Low] drm/msm/dsi_phy_10nm: missing Fixes trailer for CLK_CFG0 race
+  fix
 --
 
-commit dc872c5b4012a9297c530f43aef094b33561db8a
+commit c2ec60cb5399f31b7423232f6ab4e49857ad1c0d
 Author: Luca Weiss <luca.weiss@fairphone.com>
 
-> drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG1 against clock driver
+> drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG0 updated from driver side
 >
-> PHY_CMN_CLK_CFG1 register is updated by the PHY driver and by a mux
-> clock from Common Clock Framework:
-> devm_clk_hw_register_mux_parent_hws().  There could be a path leading to
-> concurrent and conflicting updates between PHY driver and clock
-> framework, e.g. changing the mux and enabling PLL clocks.
+> PHY_CMN_CLK_CFG0 register is updated by the PHY driver and by two
+> divider clocks from Common Clock Framework:
+> devm_clk_hw_register_divider_parent_hw().  Concurrent access by the
+> clocks side is protected with spinlock, however driver's side in
+> restoring state is not.  Restoring state is called from
+> msm_dsi_phy_enable(), so there could be a path leading to concurrent and
+> conflicting updates with clock framework.
 >
-> Add dedicated spinlock to be sure all PHY_CMN_CLK_CFG1 updates are
-> synchronized.
+> Add missing lock usage on the PHY driver side, encapsulated in its own
+> function so the code will be still readable.
 >
-> While shuffling the code, define and use PHY_CMN_CLK_CFG1 bitfields to
+> While shuffling the code, define and use PHY_CMN_CLK_CFG0 bitfields to
 > make the code more readable and obvious.
 >
 > Inspired by a change for dsi_phy_7nm by Krzysztof Kozlowski.
@@ -87,11 +90,12 @@ Author: Luca Weiss <luca.weiss@fairphone.com>
 > Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 
 [Severity: Low]
-This fixes a concurrency bug on REG_DSI_10nm_PHY_CMN_CLK_CFG1 between the
-PHY driver and the clock framework mux.  Should this include:
+This looks like a bug fix for the unlocked write to
+REG_DSI_10nm_PHY_CMN_CLK_CFG0 in dsi_10nm_pll_restore_state(), which
+was introduced alongside postdiv_lock.  Should this include:
 
   Fixes: 28e4309ab9c2 ("drm/msm/dsi: Populate PLL 10nm clock ops")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-10nm-phy-f=
-ixes-v1-0-d1cf48dbd918@fairphone.com?part=3D3
+ixes-v1-0-d1cf48dbd918@fairphone.com?part=3D2
