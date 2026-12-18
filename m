@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744AE606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD23606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceunwjGt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9b1x4Us
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D004911370A;
-	Fri, 18 Dec 2026 14:01:28 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EF5DB11370A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:01:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A51F11370C;
+	Fri, 18 Dec 2026 14:02:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8691411370C
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:02:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7356860CBA;
- Fri, 18 Dec 2026 14:01:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D291F000DB;
- Fri, 18 Dec 2026 14:01:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4D0C344888;
+ Fri, 18 Dec 2026 14:02:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D7F1F000DB;
+ Fri, 18 Dec 2026 14:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797602482;
- bh=E4aIsDBAgWCQ5yxmV/6r/1Pq6TwpfTXyDtSJT9ZSERY=;
+ s=k20260515; t=1797602543;
+ bh=jNqNC9KdJ4nOZZa/7o9WLSkM3ZqQ9p+DHu7VbTyQe1c=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ceunwjGt1vG30dsP0BHo+1qPPfEz18IJAfDJCLD/wm787ID1oBOI3nOHJ2omxINUK
- T1eV7z84aORgEcSZA6zsq/8bUZuN4+xl6AuLbHSYiKjAfJx8Yx651lpz2NkASKQBBV
- LjXvFTyuhFO7u4DUbKFDl0oXAb9w71/17XZzO3OyRYslwTJ2GvHRz4rZyGj5zUDeDB
- cKSGNmqw4ELY2ek5HjmnMW1k+gLmC8bJ/tQUt5Z2MEe0iKZj9AZiMBC+0edHd6nxiu
- lIB9gNrxceQ7937HMBTRwJzMRoCKadJ5/bZy84cCxuHqx54Vd8BUdYLPP0ZoSbKB+F
- +7h9bZNtoh/EA==
-Message-ID: <sashiko-outbox-277832@kernel.org>
+ b=f9b1x4UswXLzrSDDPGUuRiGipQP7eBtLAknc4l5qnxhevkIo/tRTy49isLDUxFKjx
+ 7LXf0LWoyBfRYcH93GvwAU6WFGIXpqeDhwBcvpXS7YgQGSlrX09BJR8e6PCLWGHryD
+ D3GKWR7Em9whSXlu70/xnHl3Uzsj+U0hzq4CgKzSMyy3j0tK2pPGYMsCQoTgESTP3U
+ Y4o6dOabH3e5/KITuxZPoUVh49cyn8dsCM3ykOFuSV+2Jph78h6i4b9i6NTe3LV7hh
+ TIaezlFSP8B6E5I03l2zGpmzjlyrwXgLVEYb9yZf+67gy/zjOA9DjlD91wepYJ8JXU
+ avYaeXhvH93WQ==
+Message-ID: <sashiko-outbox-277849@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/20] drm/meson: introduce VPU pipeline framework
+Subject: Re: [PATCH 02/20] drm/meson: Add RDMA channel management
 To: "Ao Xu" <ao.xu@amlogic.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-2-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-2-f693ed1dc1d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:01:21 +0000
+Date: Fri, 18 Dec 2026 14:02:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,231 +61,347 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] drm/meson: unlocked plane->state read causes UAF in
-  rebuild_plane_mask()
-- [High] drm/meson: ignored RDMA errors wedge channel in
-  pipeline_atomic_commit()
-- [High] drm/meson: VSYNC trigger enum 0 programs
-  RDMA_ACCESS_TRIGGER_STOP
-- [Medium] drm/meson: rebuild_plane_mask() ignores plane visibility and
-  CRTC active state
-- [Medium] drm/meson: pipeline_destroy() runs fini_block() before
-  stopping RDMA and IRQ
-- [Medium] drm/meson: UAF in meson_rdma_irq() during
-  meson_rdma_channel_unregister()
+- [High] drm/meson: undefined meson_rdma_channel_stop_locked() breaks
+  compilation
+- [High] drm/meson: meson_rdma_manager_init() breaks legacy DTBs
+- [High] drm/meson: enum meson_rdma_trigger_type uses bit indices
+  instead of masks
+- [Medium] drm/meson: UAF in meson_rdma_irq() from channel unregister
+  ordering
+- [Medium] drm/meson: xa_destroy() on uninitialized reg_map in error
+  path
+- [Medium] drm/meson: meson_rdma_irq() returns IRQ_HANDLED on unhandled
+  bits
+- [Medium] drm/meson: rdma_dev leaked across init errors and unbind
+  cycles
+- [Medium] drm/meson: unordered publication of rdma_dev->channels[id]
+  races with IRQ
+- [Medium] drm/meson: meson_rdma_manager_init() enables IRQ before
+  quiescing RDMA
 --
 
-commit 9f2436aa03f2e35a60b583b16434871a37b4a271
+commit 62f94f5b3119a260af97921847bc57913e5922e3
 Author: Ao Xu <ao.xu@amlogic.com>
 
-drm/meson: introduce VPU pipeline framework
+drm/meson: Add RDMA channel management
 
-This commit introduces the VPU pipeline framework to manage display
-hardware blocks through unified initialization, teardown, atomic check,
-and atomic commit paths.
+This commit introduces an RDMA device and channel management framework for
+the Meson VPU, including channel allocation, IRQ handling, and completion
+callbacks.
 
-> diff --git a/drivers/gpu/drm/meson/meson_pipeline.c b/drivers/gpu/drm/mes=
-on/meson_pipeline.c
-> new file mode 100644
-> index 0000000000000..df766a4f15354
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/meson_pipeline.c
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
+eson_rdma.c
+> index 130382178c631..853df0aea9f67 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.c
+> +++ b/drivers/gpu/drm/meson/meson_rdma.c
 
 [ ... ]
 
-> +static void
-> +meson_vpu_pipeline_rebuild_plane_mask(struct meson_vpu_pipeline_state *p=
-ipe_state,
-> +				      struct drm_atomic_commit *state,
-> +				      struct drm_crtc *crtc)
+> +struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm =
+*priv)
 > +{
-> +	struct drm_plane *plane;
+> +	struct meson_rdma_channel *ch;
+> +	int i, id;
+> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
 > +
-> +	pipe_state->plane_mask =3D 0;
-> +	list_for_each_entry(plane, &crtc->dev->mode_config.plane_list, head) {
-> +		struct drm_plane_state *plane_state;
-> +		unsigned int index =3D drm_plane_index(plane);
+> +	id =3D find_next_zero_bit(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS, =
+0);
+> +	if (id >=3D MAX_RDMA_CHANNELS)
+> +		return ERR_PTR(-ENOSPC);
 > +
-> +		if (index >=3D MESON_MAX_PLANES)
-> +			continue;
+> +	ch =3D kzalloc_obj(*ch, GFP_KERNEL);
+> +	if (!ch)
+> +		return ERR_PTR(-ENOMEM);
 > +
-> +		plane_state =3D drm_atomic_get_new_plane_state(state, plane);
-> +		if (!plane_state)
-> +			plane_state =3D plane->state;
+> +	set_bit(id, rdma_dev->channel_bitmap);
+> +	spin_lock_init(&ch->lock);
 > +
-> +		if (plane_state && plane_state->crtc =3D=3D crtc && plane_state->fb) {
-> +			pipe_state->plane_mask |=3D BIT(index);
-> +			pipe_state->plane_info[index].enable =3D true;
-> +			pipe_state->plane_info[index].fb =3D plane_state->fb;
-> +		} else {
-> +			pipe_state->plane_info[index].enable =3D false;
-> +			pipe_state->plane_info[index].fb =3D NULL;
-> +		}
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_init(&ch->buf[i].reg_map);
+> +		ch->buf[i].entry =3D dma_alloc_coherent(rdma_dev->dev,
+> +						      RDMA_BUFFER_SIZE,
+> +						      &ch->buf[i].dma_addr,
+> +						      GFP_KERNEL);
+> +		if (!ch->buf[i].entry)
+> +			goto err;
+> +		ch->buf[i].max_entries =3D RDMA_BUFFER_SIZE / sizeof(struct rdma_entry=
+);
 > +	}
-> +}
-
-[Severity: High]
-Can reading plane->state here without holding plane->mutex cause a
-use-after-free?
-
-When drm_atomic_get_new_plane_state() returns NULL, the plane is not part
-of state and plane->mutex is not held.  A concurrent DRM_IOCTL_MODE_ATOMIC
-commit updating a disabled plane acquires only plane->mutex (not
-crtc->mutex), swaps plane->state, and frees the old drm_plane_state
-immediately via kfree():
-
-CPU0                                 CPU1
-meson_vpu_pipeline_rebuild_plane_mask()
-  plane_state =3D plane->state
-                                     drm_mode_atomic_ioctl()
-                                       drm_atomic_get_plane_state()
-                                         lock(&plane->mutex)
-                                       drm_atomic_helper_swap_state()
-                                       unlock(&plane->mutex)
-                                       drm_atomic_helper_plane_destroy_stat=
-e()
-                                         kfree(old_plane_state)
-  if (plane_state->crtc =3D=3D crtc ...)
-    <-- use-after-free
-
-This also copies an unreferenced plane_state->fb pointer into
-pipe_state->plane_info[index].fb.  Acquiring the plane state through
-drm_atomic_get_plane_state() (or deriving active planes from locked CRTC
-state) would ensure plane->mutex protects the read.
+> +
+> +	ch->id =3D id;
+> +	ch->pending =3D 1;
+> +	ch->active =3D 0;
+> +	ch->rdma_dev =3D rdma_dev;
+> +
+> +	rdma_dev->channels[id] =3D ch;
+> +
+> +	return ch;
 
 [Severity: Medium]
-Should this check also account for plane_state->visible and the CRTC's
-active state?
+Can meson_rdma_irq() observe rdma_dev->channels[id] before ch is fully
+initialized?
 
-When a positionable plane is clipped completely offscreen,
-drm_atomic_helper_check_plane_state() sets plane_state->visible to false
-while leaving crtc and fb populated.  Similarly, meson_crtc_atomic_check()
-runs when crtc_state->enable is true even if crtc_state->active is false
-(DPMS off).
+meson_rdma_manager_init() requests the shared IRQ before any channel is
+registered, and set_bit() exposes id in channel_bitmap before ch->lock,
+ch->id, and ch->rdma_dev are set up.  On weakly-ordered ARM64, the plain
+store to rdma_dev->channels[id] can become visible to a concurrent IRQ
+handler before those field stores, causing spinlock corruption or a NULL
+ch->rdma_dev dereference in hardirq context.
 
-Leaving those planes set in plane_mask and block_mask causes
-meson_vpu_pipeline_atomic_commit() to keep configuring and enabling
-hardware blocks for offscreen geometry or an inactive CRTC instead of
-disabling them.
+Setting channel_bitmap after initialization and pairing
+smp_store_release() here with smp_load_acquire() in meson_rdma_irq() (or
+protecting channels[] with a spinlock) would order publication safely.
+
+> +
+> +err:
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		if (ch->buf[i].entry)
+> +			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +					  ch->buf[i].entry,
+> +					  ch->buf[i].dma_addr);
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +	}
+
+[Severity: Medium]
+Does the error path call xa_destroy() on an uninitialized reg_map when
+the first dma_alloc_coherent() fails?
+
+If the allocation fails on i =3D=3D 0, xa_init() has not run on
+ch->buf[1].reg_map, so xa_destroy() locks a zeroed xa_lock.  Initializing
+all reg_map xarrays before the allocation loop or only destroying the
+ones that were initialized would avoid this.
 
 [ ... ]
 
-> +void meson_vpu_pipeline_destroy(struct meson_vpu_pipeline *pipe)
+> +void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
 > +{
 > +	int i;
+> +	struct meson_rdma_dev *rdma_dev;
 > +
-> +	if (!pipe->blocks)
+> +	if (!ch)
 > +		return;
 > +
-> +	for (i =3D pipe->num_blocks - 1; i >=3D 0; i--) {
-> +		struct meson_vpu_block *block =3D &pipe->blocks[i];
+> +	rdma_dev =3D ch->rdma_dev;
 > +
-> +		if (block->initialized && block->ops && block->ops->fini_block)
-> +			block->ops->fini_block(block);
-> +		block->initialized =3D false;
+> +	meson_rdma_channel_stop(ch);
+> +	synchronize_irq(rdma_dev->irq);
+> +	rdma_dev->channels[ch->id] =3D NULL;
+> +
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +				  ch->buf[i].entry, ch->buf[i].dma_addr);
 > +	}
 > +
-> +	if (!IS_ERR_OR_NULL(pipe->rdma_handle)) {
-> +		meson_rdma_channel_unregister(pipe->rdma_handle);
-> +		pipe->rdma_handle =3D NULL;
-> +	}
+> +	clear_bit(ch->id, rdma_dev->channel_bitmap);
+> +	kfree(ch);
 > +}
 
 [Severity: Medium]
-Should pipe->rdma_handle be unregistered before running
-block->ops->fini_block()?
+Can meson_rdma_irq() use-after-free ch because synchronize_irq() runs
+before rdma_dev->channels[ch->id] is cleared?
 
-During driver unbind, drm_atomic_helper_shutdown() can leave the RDMA
-channel armed for the next VSYNC without waiting for completion.  Calling
-fini_block() first frees OSD and VD canvas IDs back to the shared
-meson-canvas pool while the RDMA channel and its IRQ are still active,
-allowing a VSYNC-triggered transfer to write registers for torn-down
-blocks or reallocated canvases.
-
-[Severity: Medium]
-Can meson_rdma_channel_unregister() free the channel while
-meson_rdma_irq() is still accessing it?
-
-meson_rdma_channel_unregister() stops the channel and calls
-synchronize_irq() before clearing rdma_dev->channels[ch->id] and
-channel_bitmap, then calls kfree(ch) with no further synchronize_irq().
-Because meson_rdma_channel_stop() only disables future triggers and
-meson_rdma_irq() is registered with IRQF_SHARED, an in-flight RDMA burst
-completing (or a shared interrupt firing) after synchronize_irq() can race
-with teardown:
-
-CPU0                                 CPU1 (<hardirq>)
+CPU0                                  CPU1
 meson_rdma_channel_unregister()
   meson_rdma_channel_stop(ch)
   synchronize_irq(rdma_dev->irq)
-                                     meson_rdma_irq()
-                                       test_bit(id, rdma->channel_bitmap)
-                                       ch =3D rdma->channels[id]
+                                      meson_rdma_irq()
+                                        ch =3D rdma->channels[id]
   rdma_dev->channels[ch->id] =3D NULL
-  clear_bit(ch->id, ...)
   kfree(ch)
-                                       spin_lock_irqsave(&ch->lock, flags)
-                                         <-- use-after-free
+                                        spin_lock_irqsave(&ch->lock, ...)
+                                          <-- use-after-free
 
-Clearing rdma_dev->channels[ch->id] (using WRITE_ONCE() paired with
-READ_ONCE() in meson_rdma_irq()) and channel_bitmap before calling
-synchronize_irq() would prevent the handler from picking up a channel that
-is being freed.
+Because the IRQ is shared and stays registered until after the channel
+teardown loop in meson_rdma_manager_remove(), an interrupt arriving
+after synchronize_irq() returns can still load ch before it is nulled
+and freed.  Clearing rdma_dev->channels[ch->id] before calling
+synchronize_irq() (and freeing the IRQ before unregistering channels in
+meson_rdma_manager_remove()) prevents this race.
 
 [ ... ]
 
-> +void meson_vpu_pipeline_atomic_commit(struct meson_vpu_pipeline *pipe,
-> +				      struct meson_vpu_pipeline_state *old_st,
-> +				      struct meson_vpu_pipeline_state *new_st)
+> +static irqreturn_t meson_rdma_irq(int irq, void *data)
 > +{
-> +	u64 disable_mask, enable_mask;
-> +	int i;
-> +	struct meson_vpu_block *block;
+> +	struct meson_rdma_dev *rdma =3D data;
+> +	struct meson_rdma_channel *ch;
+> +	void (*done_cb)(void *data);
+> +	void *cb_data;
+> +	unsigned long flags;
+> +	u32 status, ch_mask;
+> +	int id;
 > +
-> +	disable_mask =3D old_st->block_mask & ~new_st->block_mask;
-> +	enable_mask =3D new_st->block_mask & ~old_st->block_mask;
+> +	status =3D readl(rdma->base + _REG(RDMA_STATUS));
+> +	ch_mask =3D (status >> 24) & 0xff;
+> +	if (!ch_mask)
+> +		return IRQ_NONE;
 > +
-> +	meson_rdma_start(pipe->rdma_handle);
+> +	while (ch_mask) {
+> +		id =3D __ffs(ch_mask);
+> +		ch_mask &=3D ch_mask - 1;
 > +
+> +		if (id >=3D MAX_RDMA_CHANNELS ||
+> +		    !test_bit(id, rdma->channel_bitmap))
+> +			continue;
+> +
+> +		ch =3D rdma->channels[id];
+> +		if (!ch)
+> +			continue;
+> +
+> +		spin_lock_irqsave(&ch->lock, flags);
+> +		/* Stop and acknowledge before publishing IDLE. */
+> +		meson_rdma_channel_stop_locked(ch);
+
+[Severity: High]
+Does this break compilation and bisectability because
+meson_rdma_channel_stop_locked() is not yet declared or defined?
+
+meson_rdma.o is built unconditionally under CONFIG_DRM_MESON, and only
+meson_rdma_channel_stop() exists as a stub in this commit.
+meson_rdma_channel_stop_locked() is not introduced until commit
+"drm/meson: Add RDMA channel hardware configuration".
+
 [ ... ]
-> +	meson_rdma_channel_config(pipe->rdma_handle, MESON_RDMA_TRIGGER_VIU1_VS=
-YNC,
-> +				  true, false);
+
+> +		if (done_cb)
+> +			done_cb(cb_data);
+> +	}
+> +
+> +	return IRQ_HANDLED;
 > +}
 
+[Severity: Medium]
+Should meson_rdma_irq() return IRQ_NONE when no managed channel was
+serviced?
+
+The handler is registered with IRQF_SHARED, yet if ch_mask only has bits
+set for reserved channel 0 or an unregistered channel, the loop skips
+them without clearing their RDMA_STATUS bits and still returns
+IRQ_HANDLED.  Tracking whether at least one channel was handled (and
+acknowledging any unexpected status bits if appropriate) avoids breaking
+shared IRQ handling.
+
+> +
+> +int meson_rdma_manager_init(struct meson_drm *priv)
+> +{
+> +	int ret;
+> +	struct meson_rdma_dev *rdma_dev;
+> +	struct device *dev =3D priv->dev;
+> +	struct platform_device *pdev =3D to_platform_device(dev);
+> +
+> +	rdma_dev =3D devm_kzalloc(dev, sizeof(*rdma_dev), GFP_KERNEL);
+> +	if (!rdma_dev)
+> +		return -ENOMEM;
+
+[ ... ]
+
+> +	ret =3D platform_get_irq_byname(pdev, "rdma");
+> +	if (ret < 0)
+> +		return ret;
+> +	rdma_dev->irq =3D ret;
+
 [Severity: High]
-What happens here if meson_rdma_start() or meson_rdma_channel_config()
-fails?
+Does requiring the named "rdma" IRQ here break existing DTBs?
 
-On any commit that queues zero RDMA entries (such as when both
-old_st->block_mask and new_st->block_mask are 0), meson_rdma_start() moves
-ch->state to RDMA_PENDING, and meson_rdma_channel_config() returns -EINVAL
-on !buf->write_ptr without resetting ch->state back to RDMA_IDLE.  Because
-the error is ignored and meson_rdma_channel_stop() is not called, the
-channel stays wedged in RDMA_PENDING and every subsequent
-meson_rdma_start() fails with -EBUSY, blocking all further display updates.
+The DT binding in commit "dt-bindings: display: meson-vpu: allow RDMA
+interrupt" keeps the second interrupt and interrupt-names optional so
+existing DTBs with only the single unnamed VSYNC interrupt remain valid.
+Calling platform_get_irq_byname() fails with -ENXIO on those DTBs, which
+aborts display initialization instead of falling back cleanly via
+platform_get_irq_byname_optional().
 
-Separately, if meson_rdma_start() returns -EBUSY because the prior commit
-is still RDMA_RUNNING awaiting VSYNC, continuing anyway appends writes
-into an unreset pending buffer and silently drops the commit while DRM
-advances to new_st, desynchronizing later block_mask transitions from
-hardware.
+> +
+> +	writel_relaxed(RDMA_CTRL_SW_RESET,
+> +		       priv->io_base + _REG(RDMA_CTRL));
+> +	writel_relaxed(RDMA_DEFAULT_CONFIG |
+> +		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
+> +		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
+> +		       priv->io_base + _REG(RDMA_CTRL));
+> +
+> +	ret =3D devm_request_irq(dev, rdma_dev->irq, meson_rdma_irq,
+> +					IRQF_SHARED, "meson-rdma", rdma_dev);
+
+[Severity: Medium]
+Can premature or stale RDMA interrupts fire right after
+devm_request_irq() here?
+
+On ARM64, writel_relaxed() does not order the RDMA_CTRL writes ahead of
+unmasking the interrupt at the GIC, and neither the RDMA_ACCESS_AUTO /
+RDMA_ACCESS_AUTO3 triggers nor the RDMA_IRQ_CLEAR_CHAN* bits are cleared
+before requesting the IRQ.  Using writel() (or reading back RDMA_CTRL)
+and quiescing any pre-existing triggers and status bits before enabling
+the IRQ would prevent spurious interrupts before channels are
+registered.
+
+[ ... ]
+
+> +void meson_rdma_manager_remove(struct meson_drm *priv)
+> +{
+> +	int i;
+> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
+> +
+> +	if (!rdma_dev)
+> +		return;
+> +
+> +	for (i =3D 0; i < MAX_RDMA_CHANNELS; i++)
+> +		meson_rdma_channel_unregister(rdma_dev->channels[i]);
+> +
+> +	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
+> +	priv->rdma_dev =3D NULL;
+> +}
+
+[Severity: Medium]
+Does meson_rdma_manager_init() leak rdma_dev on init errors and across
+component unbind/rebind cycles?
+
+meson_drv uses component bind/unbind, which can run repeatedly while the
+parent platform device stays bound, so attaching rdma_dev with
+devm_kzalloc() without freeing it in meson_rdma_manager_remove() or on
+error paths accumulates allocations until platform device removal.
+Using kzalloc()/kfree() and request_irq()/free_irq() would match the
+component lifecycle and vsync_irq in meson_drv.c.
+
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/m=
+eson_rdma.h
+> index 3870bff7b47fa..ffcf720ac7188 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.h
+> +++ b/drivers/gpu/drm/meson/meson_rdma.h
+> @@ -7,7 +7,21 @@
+>  #ifndef __MESON_RDMA_H
+>  #define __MESON_RDMA_H
+> =20
+> -#include "meson_drv.h"
+> +#include <linux/types.h>
+> +
+> +struct meson_drm;
+> +struct meson_rdma_channel;
+> +
+> +enum meson_rdma_trigger_type {
+> +	MESON_RDMA_TRIGGER_VIU1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
+> +	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_POST_IRQ,
+> +	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
+> +};
 
 [Severity: High]
-Does passing MESON_RDMA_TRIGGER_VIU1_VSYNC program
-RDMA_ACCESS_TRIGGER_STOP into RDMA_ACCESS_AUTO?
+Should enum meson_rdma_trigger_type use bitmasks instead of sequential
+bit indices?
 
-In enum meson_rdma_trigger_type, MESON_RDMA_TRIGGER_VIU1_VSYNC is 0 (a bit
-index), whereas the hardware trigger field in RDMA_ACCESS_AUTO is a
-bitmask where 0 is RDMA_ACCESS_TRIGGER_STOP and 1 is
-RDMA_ACCESS_TRIGGER_VSYNC.  meson_rdma_channel_config() sets ch->state to
-RDMA_RUNNING and passes trig directly to meson_rdma_set_trigger() without
-converting via BIT(trig), so the first commit programs stop, never
-triggers on VSYNC, never fires the completion IRQ, and leaves the channel
-stuck in RDMA_RUNNING for all later commits.
+The hardware trigger fields in RDMA_ACCESS_AUTO and RDMA_ACCESS_AUTO3
+are 8-bit masks (RDMA_ACCESS_TRIGGER_STOP is 0, VSYNC is 1, LINE is 32),
+not 0-based indices.  Because later commits ("drm/meson: Add RDMA
+channel hardware configuration" and "drm/meson: integrate VPU pipeline
+with CRTC") pass MESON_RDMA_TRIGGER_VIU1_VSYNC (0) directly into the
+hardware field without BIT(), every atomic commit writes STOP instead of
+arming VSYNC, so the RDMA channel never fires and subsequent commits
+fail with -EBUSY.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D9
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D2
