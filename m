@@ -2,45 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB93606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52754606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0tWUzkC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uvFOkqMY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B2C3811354A;
-	Fri, 18 Dec 2026 10:10:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54A7111354E;
- Fri, 18 Dec 2026 10:10:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A7D0062451;
- Fri, 18 Dec 2026 10:10:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41C621F000DC;
- Fri, 18 Dec 2026 10:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797588613;
- bh=xkH4+QkBBzSd+EF+uJINtYbiOYdQNWvdn700honhZPY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=P0tWUzkCGYJYLV3xEkheOyzKL7pn46XILHx5KVFVkNBiGnl+rLx5ej0Nd6Lnm6oJM
- EuYUahy7FoSicP+Ipi9AHAS3Xjvy78gqv0wkOptCmjz9LHde0v/DmPpsnMkPegOpEQ
- FCiO+znjqgxhP2GeQJsqhCp3pfjZvZh7AvZjCmeitTdPHsDNuqX48U5XIp5u/9t6Xo
- hQrrNP3mZsMFhKWrtsx2vqONWtPBAVnHvNpTFJZ01f36b1z1BPJKrXTORWOw5RHI7t
- brfKMHwA29tPpz9YH4bY1fiox45EtJ+ndaPViuBnAf4w//WY9BD3HCN37KP3B6CYl2
- aeYdq6SydMxbw==
-Message-ID: <sashiko-outbox-277270@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 5/9] drm/amd/display: Take over the current stream
- and dc_state
-To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218-drm-reset-state-flag-v15-5-3e176d137240@kernel.org>
-References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
- <20261218-drm-reset-state-flag-v15-5-3e176d137240@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B27BB10E53E;
+	Fri, 18 Dec 2026 10:13:17 +0000 (UTC)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com
+ [209.85.218.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BFB410E53E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:13:11 +0000 (UTC)
+Received: by mail-ej1-f50.google.com with SMTP id
+ a640c23a62f3a-c55995a9ca3so237990866b.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 02:13:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797588788; x=1798193588; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+ b=uvFOkqMYijZr/oZ3APKNhCtJ8tLiQWgr1hImklTA48/eyTGqs4axz2MiHQrt7bWdoA
+ uXgPzcjBLMRjjaUYoVVKiMtkCQNRt68I/a478QH1JuyvoMgWhXAHCrYG6RpqMzzFrMo3
+ JOHur5KI6LyUkpWuwQz+tsqVu9rtnr+6oZdq5FpDwsmkqruK2wWUBbxIy8N8AIBYd/7Y
+ 7xXGMCA1NTkpAkisa+sDE4Tq3I/zbmCqNyyPzyMy0ufkzkwsuddfjumY8+8DSzokTGOz
+ MyQVrG8xVBK7hP3SK/l5heEFNdSBzRMbJMMpivvQWNVi3mMYAAIea8F+MkFGJ69nvMzT
+ DjCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797588788; x=1798193588;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+ b=w3zRtC+IRwCuSKfD8TeN0YCVlZwvk40PwU/E0fq7uxndIYQ9Q6V0zATK6vm9ItXqKa
+ QTobyP+TtwHLToVbMe8/eBHTopI2ToTDZQPVo9D8zn3pnkL8tPwrmAAyyzdPPmaY4bBq
+ dgU5ZC5bF5sPhi0rgdpqQbhQD3SN+mGLJFFK8Z/ln3lVF5/MYDeBSKLW9MVqmg3FSP3t
+ cw8LniP4OIncyXOI18JW/YsEVvtEYTrU6+7Bp6Mhyoxn+ZTolrkUFaysTS5+VP4UWhcS
+ JerQ+tFca3+W7OirlTXUHJw73o6KXEw93EMYdQglXcg2WpsQI27riPbfslGrI0NQIb7D
+ L4jA==
+X-Gm-Message-State: AB4q+uHF4kKbc2He3eU2X0bq4ug+ABvr6BEIxiWMj8tSML1qzx8Gmh9B
+ 2AwRFuLqwcVC/NNryzMY8a/U2J8oVHpSx52oWCPJ1BXyKi+cekygD2ob
+X-Gm-Gg: AZFdTZcq3leE279sYfhRXrVChCCrOmtMhQpFtf/uuonCxxne8p5Iu4jrtnmaidKlN8Y
+ 3r5WFA/1+UUX1z7Ybu+KYo/5f5DgoTMvqkNAD/MIH7doI18+SN7njuvCNxFreC23h09oJoM00X1
+ UfJtBAIUuhVZQVnn7jNPppXevQAClIR1mByl0HOFvdUM1Chy4LOHq9Q3yGwusHakG6y5hCcmxhA
+ V+89IlwmNJSyKK4YbsOYWMWg0YSVUUg5qyc9Y69wGGO6tSfq8PU1T7c6Ij/P0u3Py9OmPdlzRrc
+ i0Y/bwrkIFB0g+luePiqYjc70nfRklrWZXs5DRoClP4EWyyGOj5w5hCowEdgscU8OSubyO5mkUj
+ trgmefGQYEd52RnGeuSgbpZmdRRonGFWExZi399fISLzT+6KWtZaip1DKwhLAj2ZT2doDIwylUH
+ 5N1AWyriF9ae+/HAByru9InPkw1ZvgERNMFeE3IFWwp0DxDhrNAVOBnrnS5UyNY+HrSiRHZ5hhY
+ a5su7XpmcvzV/pEj6iv2b2YJKDuA0YaQwQV2nuaB6Eifq0VdJZS3usMrjte9mcSGMZ9Ej0cfVL6
+ TsTmbdGc1QwnGKNuP5xYf909u8Xh5JD8tUzfhCdbX2NvKmr9WC3klY4rTX8=
+X-Received: by 2002:a17:907:3f1e:b0:c56:7855:1f42 with SMTP id
+ a640c23a62f3a-c56a3532fcamr331578566b.14.1797588787511; 
+ Fri, 18 Dec 2026 02:13:07 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eb84ef5ae2sm13568852f8f.34.2026.12.18.02.13.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 02:13:06 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Date: Fri, 18 Dec 2026 11:12:55 +0100
+Subject: [PATCH] drm/vkms: fix CPU lockup when a commit spans two CRTCs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:10:12 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgopjiVaSLGic6Wo1kqgji3
+ Y26/Hi8fwehwCRQJjsEWlnYTxHqlYDtvlNLyE006FQXSqs3rsMo+PN2QLF+JjTGmdzpTMUV4ms
+ O5Hi7i9XnsSx1T/Z/ZeA4TpBLbzJzAAAA
+X-Change-ID: 20261218-vkms-lock-scope-77f74f231121
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,230 +93,101 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/amd/display: amdgpu_dm_atomic_check() clobbers S3 resume
-  state
-- [High] drm/amd/display: NULL stream deref on DPMS-off reset commit
-- [High] drm/amd/display: missing abm_level carryover causes NULL stream
-  deref
-- [Medium] drm/amd/display: amdgpu_dm_atomic_check() drops connector
-  update_hdcp
-- [Medium] drm/amd/display: amdgpu_dm_atomic_check() drops sysfs eDP
-  abm_level
-- [Low] drm/amd/display: commit message omits added runtime state copies
-- [Low] drm/amd/display: amdgpu_dm_atomic_check() drops CRTC
-  vrr_infopacket
-- [Low] drm/amd/display: regamma_tf reset leaves color_mgmt_changed
-  false
---
+Move vkms_output->lock from vkms_crtc_atomic_begin() to the
+composer_state update in vkms_crtc_atomic_flush(), and drop the now
+empty atomic_begin hook.  With two CRTCs in one commit, the old
+begin/flush pairing re-enabled interrupts while the second output lock
+was still held and the vblank hrtimer could deadlock on it.
 
-commit 73688794f67cd65c4c0838174a0515fccc8c14c7
-Author: Maxime Ripard <mripard@kernel.org>
+Also take event_lock with spin_lock_irq()/spin_unlock_irq() in
+atomic_flush(), as it is no longer acquired with interrupts disabled.
 
-> drm/amd/display: Take over the current stream and dc_state
->
-> drm_atomic_commit_fill_with_defaults() builds its commits out of
-> states created through atomic_create_state() instead of duplicating
-> the current state. A created state comes with no stream nor dc_state,
-> while a duplicated state carries the ones in use, with their
-> reference.
->
-> The update passes of amdgpu_dm_atomic_check() release the stream and
-> dc_state in use and clear the pointer of the new state, on top of the
-> reference the current state drops when it gets destroyed. Those
-> releases are only balanced if the new state brought a reference of
-> its own, so a commit that disables or reconfigures a live CRTC or
-> plane through a created state over-releases and frees the stream
-> early, leading to a use-after-free when the current state gets
-> destroyed. The paths that keep a CRTC or a plane enabled without a
-> modeset also work on the stream and dc_state through the new state,
-> and hit BUG_ON(dm_new_crtc_state->stream =3D=3D NULL) since it never had
-> one.
->
-> Take the stream and dc_state of the current state over, with a
-> reference, at the beginning of amdgpu_dm_atomic_check(), like a
-> duplicated state would have carried them. This has to happen before
-> the update passes clear the stream of the new states: past that
-> point, a state whose stream was cleared can't be told apart from a
-> created one.
->
-> Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
+Cc: stable@vger.kernel.org # v6.19+
+Reported-by: Joel Winarske <joel.winarske@gmail.com>
+Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+Joel's reproducer creates a two-CRTC vkms device through configfs.
+Lockdep reports the nested vkms_output->lock acquisition as possible
+recursive locking; without lockdep the CPU stalls in the vblank hrtimer
+interrupt.
 
-[Severity: Low]
-Should the commit message also mention the six CRTC and connector runtime
-fields being copied?
+Stable backport note: v6.19 uses struct drm_atomic_state * in
+atomic_flush(), so context adaptation is needed there.
+---
+ drivers/gpu/drm/vkms/vkms_crtc.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-The subject and body only describe taking over stream and dc_state when
-NULL, while the diff also unconditionally copies mpo_requested,
-freesync_config, crc_skip_count, freesync_capable, vcpi_slots, and pbn on
-every atomic check.
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index ab8ef23d93c4..3aa6d4f59bda 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -159,45 +159,32 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 	return 0;
+ }
+ 
+-static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
+-				   struct drm_atomic_commit *state)
+-	__acquires(&vkms_output->lock)
+-{
+-	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+-
+-	/* This lock is held across the atomic commit to block vblank timer
+-	 * from scheduling vkms_composer_worker until the composer is updated
+-	 */
+-	spin_lock_irq(&vkms_output->lock);
+-}
+-
+ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+ 				   struct drm_atomic_commit *state)
+-	__releases(&vkms_output->lock)
+ {
+ 	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+ 
+ 	if (crtc->state->event) {
+-		spin_lock(&crtc->dev->event_lock);
++		spin_lock_irq(&crtc->dev->event_lock);
+ 
+ 		if (drm_crtc_vblank_get(crtc) != 0)
+ 			drm_crtc_send_vblank_event(crtc, crtc->state->event);
+ 		else
+ 			drm_crtc_arm_vblank_event(crtc, crtc->state->event);
+ 
+-		spin_unlock(&crtc->dev->event_lock);
++		spin_unlock_irq(&crtc->dev->event_lock);
+ 
+ 		crtc->state->event = NULL;
+ 	}
+ 
++	/* Publish composer_state under the same lock the vblank timer takes. */
++	spin_lock_irq(&vkms_output->lock);
+ 	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
+-
+ 	spin_unlock_irq(&vkms_output->lock);
+ }
+ 
+ static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
+ 	.atomic_check	= vkms_crtc_atomic_check,
+-	.atomic_begin	= vkms_crtc_atomic_begin,
+ 	.atomic_flush	= vkms_crtc_atomic_flush,
+ 	.atomic_enable	= drm_crtc_vblank_atomic_enable,
+ 	.atomic_disable	= drm_crtc_vblank_atomic_disable,
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index db626c08edf42..628f00015cf76 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -6282,6 +6282,86 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct=
- drm_device *dev,
+---
+base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+change-id: 20261218-vkms-lock-scope-77f74f231121
 
-[ ... ]
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
-> +	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_sta=
-te, i) {
-> +		dm_old_crtc_state =3D to_dm_crtc_state(old_crtc_state);
-> +		dm_new_crtc_state =3D to_dm_crtc_state(new_crtc_state);
-> +
-> +		if (!dm_new_crtc_state->stream && dm_old_crtc_state->stream) {
-> +			dm_new_crtc_state->stream =3D dm_old_crtc_state->stream;
-> +			dc_stream_retain(dm_new_crtc_state->stream);
-> +		}
-> +
-> +		/*
-> +		 * Like the stream, the runtime state below is carried over
-> +		 * by amdgpu_dm_crtc_duplicate_state(), isn't a property
-> +		 * userspace can set, and isn't recomputed when a commit
-> +		 * keeps the CRTC as it is. A created state comes with it
-> +		 * zeroed, which would disable FreeSync Video Mode, make
-> +		 * the CRC capture drop frames, and skip the MPO dirty
-> +		 * rectangles and the PSR-SU handling.
-> +		 */
-> +		dm_new_crtc_state->mpo_requested =3D dm_old_crtc_state->mpo_requested;
-> +		dm_new_crtc_state->freesync_config =3D dm_old_crtc_state->freesync_con=
-fig;
-> +		dm_new_crtc_state->crc_skip_count =3D dm_old_crtc_state->crc_skip_coun=
-t;
-> +	}
-
-[Severity: High]
-Can omitting abm_level here cause a NULL pointer dereference on a DPMS-off
-eDP CRTC?
-
-When an eDP CRTC is put into DPMS-off (enable =3D true, active =3D false), =
-its
-committed state has stream =3D=3D NULL and a non-zero abm_level.  A subsequ=
-ent
-DRM_MODE_ATOMIC_RESET commit keeping that DPMS-off state leaves
-dm_new_crtc_state->abm_level zeroed, and dm_update_crtc_state() returns
-early for inactive CRTCs without updating it.
-
-In amdgpu_dm_atomic_commit_tail(), the non-modeset path then sees
-abm_changed as true and dereferences dm_new_crtc_state->stream->abm_level
-while stream is NULL.
-
-[Severity: High]
-Does amdgpu_dm_connector_atomic_create_state() make this abm_level mismatch
-reachable by default on eDP panels?
-
-Because amdgpu_dm_connector_atomic_create_state() initializes eDP
-connector abm_level to ABM_LEVEL_IMMEDIATE_DISABLE (255), a
-DRM_MODE_ATOMIC_RESET commit keeps connector abm_level unchanged and
-leaves connectors_changed false, while dm_new_crtc_state->abm_level is 0.
-Carrying over dm_old_crtc_state->abm_level for created states avoids
-dereferencing a NULL dm_new_crtc_state->stream in
-amdgpu_dm_atomic_commit_tail().
-
-[Severity: Low]
-Should this loop also carry over vrr_infopacket from dm_old_crtc_state?
-
-amdgpu_dm_crtc_duplicate_state() copies vrr_infopacket, while a created
-state leaves it zeroed.  On a VRR-active CRTC, the memcmp() in
-amdgpu_dm_update_freesync_state_on_stream() then spuriously sets
-freesync_vrr_info_changed and forces a redundant infoframe stream update
-in amdgpu_dm_commit_planes().
-
-[Severity: Low]
-Can resetting regamma_tf through drm_atomic_commit_fill_with_defaults()
-leave new_crtc_state->color_mgmt_changed false under AMD_PRIVATE_COLOR?
-
-drm_atomic_commit_fill_with_defaults() only compares standard color
-properties, and amdgpu_dm_atomic_crtc_set_property() compares against the
-created state's already-zeroed regamma_tf.  Without a modeset,
-amdgpu_dm_commit_planes() then skips submitting
-stream_update.out_transfer_func, leaving the stale regamma transfer
-function in hardware.
-
-Propagating (dm_old_crtc_state->regamma_tf !=3D dm_new_crtc_state->regamma_=
-tf)
-into new_crtc_state->color_mgmt_changed here would keep hardware in sync.
-
-> +	/*
-> +	 * The same goes for the connector state: the FreeSync capability
-> +	 * comes from the sink EDID, and the MST allocation is only
-> +	 * recomputed by dm_encoder_helper_atomic_check() when the connector
-> +	 * or the mode changed. Both are carried over by
-> +	 * amdgpu_dm_connector_atomic_duplicate_state(), but zeroed in a
-> +	 * created state.
-> +	 */
-> +	for_each_oldnew_connector_in_state(state, connector, old_con_state, new=
-_con_state, i) {
-> +		struct dm_connector_state *dm_old_con_state =3D to_dm_connector_state(=
-old_con_state);
-> +		struct dm_connector_state *dm_new_con_state =3D to_dm_connector_state(=
-new_con_state);
-> +
-> +		dm_new_con_state->freesync_capable =3D dm_old_con_state->freesync_capa=
-ble;
-> +		dm_new_con_state->vcpi_slots =3D dm_old_con_state->vcpi_slots;
-> +		dm_new_con_state->pbn =3D dm_old_con_state->pbn;
-> +	}
-
-[Severity: High]
-Will these unconditional copies in the CRTC and connector loops clobber
-saved pre-suspend state during S3 resume?
-
-dm_destroy_cached_state() -> drm_atomic_helper_resume() calls
-drm_mode_config_reset() before drm_atomic_helper_commit_duplicated_state(),
-so old_state is a freshly zeroed state while new_state holds the saved
-pre-suspend state with state->duplicated set.
-
-Overwriting dm_new_con_state->pbn and vcpi_slots with 0 causes
-dm_encoder_helper_atomic_check() (which skips PBN recalculation when
-state->duplicated is true) to pass pbn =3D=3D 0 to
-drm_dp_atomic_find_time_slots(), breaking DP MST resume on non-DSC sinks.
-Overwriting freesync_capable and freesync_config also disables
-FreeSync/VRR and FreeSync Video Mode after resume since connector
-detection ran before drm_mode_config_reset().
-
-Skipping these runtime-field copies for state->duplicated commits would
-avoid this regression.
-
-[Severity: Medium]
-Does omitting update_hdcp here drop pending HDCP re-authentication on a
-created connector state?
-
-handle_hpd_irq_helper() sets update_hdcp on connector->state after
-hdcp_reset_display() so the next commit restarts HDCP.  Because
-amdgpu_dm_connector_atomic_create_state() leaves update_hdcp false, a
-non-modeset DRM_MODE_ATOMIC_RESET commit with Content Protection set to
-DESIRED causes is_content_protection_different() to skip re-authentication
-and lose the flag after state swap.
-
-[Severity: Medium]
-Does this connector loop drop a sysfs-configured eDP abm_level?
-
-When the abm level property is at ABM_SYSFS_CONTROL
-(!abm_sysfs_forbidden), panel_power_savings_store() writes the active
-level into connector->state->abm_level, while
-amdgpu_dm_connector_atomic_create_state() resets it to
-ABM_LEVEL_IMMEDIATE_DISABLE.  The check below then sees abm_level changed
-and sets new_crtc_state->connectors_changed =3D true, rejecting commits
-without DRM_MODE_ATOMIC_ALLOW_MODESET or forcing a spurious eDP modeset
-that wipes the sysfs setting.
-
-Carrying over dm_old_con_state->abm_level when
-!dm_new_con_state->abm_sysfs_forbidden would preserve it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-reset-=
-state-flag-v15-0-3e176d137240@kernel.org?part=3D5
