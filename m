@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27802606A33E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C388606A33B
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ykc1uJSO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLK9rtIi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F92F1138D7;
-	Fri, 18 Dec 2026 16:50:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 903A51138D8;
+	Fri, 18 Dec 2026 16:51:02 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 029751138C5;
- Fri, 18 Dec 2026 16:47:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D4D21138D3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:50:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2C3E062A17;
- Fri, 18 Dec 2026 16:47:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEE41F000DD;
- Fri, 18 Dec 2026 16:47:49 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8ECD660E81;
+ Fri, 18 Dec 2026 16:50:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04D791F000DD;
+ Fri, 18 Dec 2026 16:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797612470;
- bh=QfrPEtQKavTvjZ6L2kUT/Cs1LmZUvawU6zdn4ydFHIg=;
- h=From:To:Cc:Subject:Date;
- b=Ykc1uJSOTTH9ZPv/IjXr7Yxt6QKvvXf4elmdEFUmuaXs88EbsZO9y3WbHRtWbohNc
- +1xycoByuriRTKJa+up2ByIYQMeIGjER30s2DdepgH3aqWD5+iH5tIqhstdejHAa3n
- p/3r0Io+4FEdjT26LfOuO14MGIS4GeRl3GnoYrNjnVV/78OBSJpG7kErogaLNdjd9Y
- eKPMFGRF3tbWQq0sItAUMGTegZNdvs7+srweAR9AaXgJY8t6nQ0cji3mowUFpu9YlT
- vo72E16chb/mqxV8rqeQ3qC9rLZEHbiMbH9PtLweW07VHVD9ymYiFiq7eCgs2AxRFs
- OBM1BSWQbEDJQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vitaly Prosyak <vitaly.prosyak@amd.com>,
- Tom St Denis <tom.stdenis@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH 1/2] drm/amdgpu/gfx7: take srbm_mutex before grbm_idx_mutex in
- gfx_v7_0_constants_init()
-Date: Fri, 18 Dec 2026 11:47:47 -0500
-Message-ID: <20261218164748.3544072-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+ s=k20260515; t=1797612618;
+ bh=D0JDpY3OaJt9mk9AqiKHU1gvb8JWP/teQR2X46zNScM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=LLK9rtIiLiARseZd2hefx18PO734PQWpLWE9l/ZsbeaGz8PyUnBAXMpfM0Y36XmuI
+ xjqPvYqHhfRZCVSyyRv0xnWaw1NJv0dwBcc8IMywqi2jHqYbjBMSuHhCqngd8DPG88
+ n0xgyMh8xp1muKpqsBqmJyfGqn6PbsuDg/QFaH7ENvTP3BsJqWhkR44CGu3nQT42xU
+ uk0im41C3xEhwfNMY/zBhE7zRfFHK1g8bBkkMm0vwqFzOp+S5BOzVkm1laykyyJ45Z
+ U6hGAashLb2UyrKjhCblO8woPq4yerwRR1oivmICq4rUj78KnqFZnsba1wSjmAFdXo
+ ek5ydFusiSuKw==
+Message-ID: <sashiko-outbox-278206@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/8] arm64: dts: qcom: qcm6490-fairphone-fp5: Add
+ Pixelworks PX8618 bridge
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
+ lee@kernel.org
+In-Reply-To: <20261218-px8618-v1-7-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-7-ec6569ea3b1c@fairphone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 16:50:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,85 +53,114 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-gfx_v7_0_constants_init() takes srbm_mutex while holding grbm_idx_mutex,
-once directly and once in gfx_v7_0_init_compute_vmid(). That's the
-reverse of the srbm_mutex -> grbm_idx_mutex order amdgpu_lockdep_init()
-records at module load, so with lockdep enabled gfx hw_init on a CIK
-GPU triggers a circular locking report.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: dsi_bind() defers on defconfig lacking
+  SPMI_PMIC_CLKDIV
+- [Medium] arm64: dts: qcom: missing vreg_px8618_1p8 supply in
+  simple-framebuffer
+--
 
-Take srbm_mutex before grbm_idx_mutex for the whole section and drop
-the nested srbm_mutex lock/unlock pairs. The register writes don't
-change.
+commit ead16522fe826467a486832541c311dc3e20a6ad
+Author: Luca Weiss <luca.weiss@fairphone.com>
 
-Found while reviewing a fix for a slockdep report.
+arm64: dts: qcom: qcm6490-fairphone-fp5: Add Pixelworks PX8618 bridge
 
-Fixes: 1d0f5838b126 ("drm/amdgpu: Add lockdep annotations for lock ordering validation")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+This commit adds the 1.8V fixed regulator, enables the PMK8350 clkdiv1
+clock, and wires the Pixelworks PX8618 bridge between mdss_dsi0_out and
+the display panel on Fairphone 5.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
-index 3c9e478d5f6e7..2c8b80eeee870 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
-@@ -1836,7 +1836,6 @@ static void gfx_v7_0_init_compute_vmid(struct amdgpu_device *adev)
- 	sh_mem_config = SH_MEM_ALIGNMENT_MODE_UNALIGNED <<
- 			SH_MEM_CONFIG__ALIGNMENT_MODE__SHIFT;
- 	sh_mem_config |= MTYPE_NONCACHED << SH_MEM_CONFIG__DEFAULT_MTYPE__SHIFT;
--	mutex_lock(&adev->srbm_mutex);
- 	for_each_uq_gfx_vmid(i, adev) {
- 		cik_srbm_select(adev, 0, 0, 0, i);
- 		/* CP and shaders */
-@@ -1846,7 +1845,6 @@ static void gfx_v7_0_init_compute_vmid(struct amdgpu_device *adev)
- 		WREG32(mmSH_MEM_BASES, sh_mem_bases);
- 	}
- 	cik_srbm_select(adev, 0, 0, 0, 0);
--	mutex_unlock(&adev->srbm_mutex);
- 
- 	/* Initialize all compute VMIDs to have no GDS, GWS, or OA
- 	   access. These should be enabled by FW for target VMIDs. */
-@@ -1912,6 +1910,7 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
- 	       (0x30 << CP_MEQ_THRESHOLDS__MEQ1_START__SHIFT) |
- 	       (0x60 << CP_MEQ_THRESHOLDS__MEQ2_START__SHIFT));
- 
-+	mutex_lock(&adev->srbm_mutex);
- 	mutex_lock(&adev->grbm_idx_mutex);
- 	/*
- 	 * making sure that the following register writes will be broadcasted
-@@ -1937,7 +1936,6 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
- 				   INDEX_STRIDE, 3);
- 	WREG32(mmSH_STATIC_MEM_CONFIG, sh_static_mem_cfg);
- 
--	mutex_lock(&adev->srbm_mutex);
- 	for_each_vmid_and_zero(i, adev, 0) {
- 		if (i == 0)
- 			sh_mem_base = 0;
-@@ -1951,7 +1949,6 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
- 		WREG32(mmSH_MEM_BASES, sh_mem_base);
- 	}
- 	cik_srbm_select(adev, 0, 0, 0, 0);
--	mutex_unlock(&adev->srbm_mutex);
- 
- 	gfx_v7_0_init_compute_vmid(adev);
- 	gfx_v7_0_init_gds_vmid(adev);
-@@ -2017,6 +2014,7 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
- 	WREG32(mmSPI_ARB_PRIORITY, tmp);
- 
- 	mutex_unlock(&adev->grbm_idx_mutex);
-+	mutex_unlock(&adev->srbm_mutex);
- 
- 	udelay(50);
- }
--- 
-2.53.0
+> diff --git a/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts b/arch/ar=
+m64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
+> index 2758f1f57ac00..e2ac546cf26bb 100644
+> --- a/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
+> +++ b/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
+> @@ -180,6 +180,23 @@ vreg_oled_vci: regulator-oled-vci {
+>  		regulator-boot-on;
+>  	};
+> =20
+> +	vreg_px8618_1p8: regulator-px8618-1p8 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VDD_PX8618_1P8";
+> +		regulator-min-microvolt =3D <1800000>;
+> +		regulator-max-microvolt =3D <1800000>;
+> +
+> +		gpio =3D <&tlmm 42 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		vin-supply =3D <&vreg_bob>;
+> +
+> +		regulator-boot-on;
+> +
+> +		pinctrl-0 =3D <&px8618_1p8_en_default>;
+> +		pinctrl-names =3D "default";
+> +	};
 
+[Severity: Medium]
+Does adding vreg_px8618_1p8 without referencing it in chosen/framebuffer
+blank simple-framebuffer after regulator_late_cleanup() runs?
+
+Because vreg_px8618_1p8 is regulator-boot-on and px8618_bridge_probe()
+does not enable vdd until modeset, its use_count remains zero while
+simple-framebuffer is active.  regulator_late_cleanup() then disables
+the regulator, cutting 1.8V power to the bridge.
+
+Adding vreg_px8618_1p8 to chosen/framebuffer alongside vreg_oled_vci and
+vreg_oled_dvdd (as done in 3d4142cac46b ("arm64: dts: qcom:
+qcm6490-fairphone-fp5: Add supplies to simple-fb node")) would keep the
+continuous splash powered.
+
+[ ... ]
+
+> @@ -885,7 +902,44 @@ vreg_l7p: ldo7 {
+>  		};
+>  	};
+> =20
+> -	/* Pixelworks @ 26 */
+> +	bridge@26 {
+> +		compatible =3D "pixelworks,px8618";
+> +		reg =3D <0x26>;
+> +
+> +		clocks =3D <&pmk8350_clkdiv1 1>;
+> +		assigned-clocks =3D <&pmk8350_clkdiv1 1>;
+> +		assigned-clock-rates =3D <19200000>;
+
+[ ... ]
+
+> @@ -1043,7 +1097,7 @@ panel_in: endpoint {
+> =20
+>  &mdss_dsi0_out {
+>  	data-lanes =3D <0 1 2 3>;
+> -	remote-endpoint =3D <&panel_in>;
+> +	remote-endpoint =3D <&px8618_bridge_in>;
+>  };
+
+[Severity: High]
+Does rewiring mdss_dsi0_out to bridge@26 break display bring-up on arm64
+defconfig?
+
+bridge@26 depends on pmk8350_clkdiv1 (CONFIG_SPMI_PMIC_CLKDIV), which
+has no Kconfig default and remains disabled in defconfig even after
+commit "arm64: defconfig: Enable Pixelworks PX8618 DRM bridge".
+
+Without that clock provider, px8618_bridge_probe() defers indefinitely,
+so dsi_bind() propagates -EPROBE_DEFER from devm_drm_of_get_bridge() and
+the MSM DRM display pipeline (both DSI and DisplayPort) never binds.
+
+This change also breaks DT backwards compatibility on older kernels or
+configs lacking CONFIG_DRM_PIXELWORKS_PX8618 or CONFIG_SPMI_PMIC_CLKDIV.
+Enabling CONFIG_SPMI_PMIC_CLKDIV in arch/arm64/configs/defconfig would
+resolve the defconfig regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
+0-ec6569ea3b1c@fairphone.com?part=3D7
