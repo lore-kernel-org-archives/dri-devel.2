@@ -2,41 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E7A606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A115606A684
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nI7PFH6W
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JwMzER7D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29981113991;
-	Fri, 18 Dec 2026 18:29:48 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 30026113991
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:29:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 912CC1139A3;
+	Fri, 18 Dec 2026 18:29:58 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6419411399F
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:29:52 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 01D611A1B38;
- Fri, 18 Dec 2026 18:29:41 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 947FAC0A2A6;
+ Fri, 18 Dec 2026 18:30:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id C1D016044E;
- Fri, 18 Dec 2026 18:29:40 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6A05F6044E;
+ Fri, 18 Dec 2026 18:29:50 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 325B1103C1ACF; Fri, 18 Dec 2026 19:29:29 +0100 (CET)
+ with ESMTPSA id D745E103C1B7B; Fri, 18 Dec 2026 19:29:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618574; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618583; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=dRhXxxdJADV5F3ldwlDbVdIhGeBllfJJOjxTAFOTlY8=;
- b=nI7PFH6WVaWgB+mASCFFZdOA6wusi+ViGrcR8o7LJPU3sI+6fuSJtSQedjVeCNr1EXCz/Y
- yQ5zLLq0/txoWUjXNLglekPpW5XuvE6g3bri6/g+S4nr0anGXy0KR783nYHpr5MxizcdTj
- Umc+GzzLmRpzBMMmuoqRZuiyq7fuD3zZiVyktCqL/rBPh63Y/bJus+KSNLTN8eVfH8gvud
- c85V/ZQ5s41BE3UAXYUqch1I9JgXZJcdKdwGY5yBGllLoaC1oXXJn9ehcxBdNaqYCHfeJ8
- uFPiTvXMiSja5yvA9MCHKuYo4WnMdJEYkZnzF60XAQv+OIGpaHmplH23TzzkdQ==
+ bh=I6HH6cVx06J36WyK2x6ww3toCzm2i5yLJjtLoDdqjjE=;
+ b=JwMzER7DVT36Z/0wgFi9dCCkT6c6eRtYh3o2uW77WYXpQigaAKLVBW+/Gv6/3woy4qzrEa
+ gWnKxq7jHup9ZPst58mf8Q7OvTyviqFrjKlVOPJuVORq6YxLw44uDoe3GzJCC5HRXYIQyZ
+ ur/k+hLJLXGdokMi2ucizG9+kk2lUlqObyrX4p33YpWBKxIiQikud6mjTaopnurgEH1g7W
+ 44yK0evKVXg7dlmQO7+a+Eb3N5HYJY4TdaKozRrCCaWg/XenrmNXOpp27ozDgLPo/aAGhQ
+ he+vioSiXP9UaJB79BvoW8dEwYglW1LJKFi11WD+ox1wTKbwYs4nLApWyXLwNg==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:27:59 +0100
-Subject: [PATCH v8 10/42] list: Pass const pointer to list_count_node
+Date: Fri, 18 Dec 2026 19:28:00 +0100
+Subject: [PATCH v8 11/42] drm/vkms: Use const pointer in
+ vkms_config_get_num_crtcs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-10-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-11-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -62,21 +63,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=736;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=895;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=p0X5HOV0pVegTPSMZ87ck1Idzxjpxrc8Mt5hz6dAJK4=;
- b=kA0DAAgBIK0uxlsQLOIByyZiAGslezah7ZhcReTm0E2ieDyfz6x8+IE0rQgU2c4oBJEa3SuMk
- 4kCTwQAAQgAORYhBE+PuD++eDwxDFBZBCCtLsZbECziBQJrJXs2GxSAAAAAAAQADm1hbnUyLDIu
- NSsxLjEyLDIsMgAKCRAgrS7GWxAs4v3wEADJih+i79O4cQ4c4SZFyFTnalFihpixgTMU4v7u/zI
- KSENqKG23oLE8Hi9U+mcYmRRJfToJLAfLExRcuYDO38R2q+jdf+jky+J6d4RF6l/KbXv42anqAC
- y04D5OX15FaRyqu6l8QjZmMu2xBf94DGKQlBYSy61uk74eIMKlpGSCbGkiIaGm0B8T+m5pRrwRg
- qkMOxeivGut2jzLNaBgsFsZ9jCCorWLaaCklypXDr3igCpvL1r+50A7FN9TD6sZ5JVfP8jqMpp2
- EQbN8+o6rUHRsYer6fPzCNgbih7RIYhM5jSp5rC9AvpLUWnl8eJbOvommF14jslkWVsLQONl2lh
- nXwyzOoG9N/SbM/2tS9U/ocUjFr/5g+O+hbljNTKWm9AszN1e7/rkzblDgZnixlqxfzs2cnBQG9
- qUJWIRErwcbQUya5Rihg5Jk4eTLi3Ojc9ItafhJ09bZDZOqTAOFVNg6aLRSaFQwZrw7xUBDn6iS
- JEeJb6H+LXje9qm83ei2YrtcyrZrJNo+dZ7Zc1r9vpvIYlH5NXJ9LcGTbFAn410944Hxboaj2UF
- GH5tL+7xiHkYzKv+ASmqjzE+US27n2wFGAsVJxcqnpUQJRHL4gRYrcNjhXoyLKoLNpdo4jFvEZf
- doy+9ZCA2kYGoRuJCkoo+pkTTBxKKaXJvb8o0l/l6nA==
+ bh=R4Fr+ovXkE8zsppJC+JqndYrMWoEozf9Id1/OTRnnqs=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3JJW/w65sD7Sh/fxTvcIX6XKKZqzzRIwQx
+ rNSEXRpuA2JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIW1Q/+MDql0Zle41ZaO7wpxm1JcK+rACyUMyv
+ 9xyNfPAYbNgWt7pdFZnqklk6k/7yWwY/6MBuJBcgAbouklwjFmX5MjOsGTpSWP+hVCEr7RvAqbn
+ Xkugj+np5VhfJQ3sZItE8i2OXNMOs+tQTuRniBCbeR97+A1kzlNvfByxBA1/ZFgZnJowiA/HqOJ
+ rGHVDDBTSwKcPt0Uc7FahYbjycb/K3FJlpERJcBRy5HZ1UupikoUbi5c5tDHpaWWMEuSMSS9Yly
+ C4C0rppsnX0oAHZANBVkicGhc/n2mXKa07aPF4rdpimnPRV5YfELj31PWvNyilRByH8/kf8PHqs
+ u9sbuihVxPWoKK3f1RQahptp66IMKzFSkl1KtVtf+O9XLln4BmCWouxJ6mkhAsiYaOLTurwHp4/
+ j4JNqC88GqKkTGoonv+Y10Gtx46pyGK3caIgZCftTsxIpR0J3l4NhUFPJhtSkEd9dlXa+oTEJD8
+ wI2IykaXS7QZ6ny2NkTN5tLMlQ2Jbsz6MkmPru1Fy7GUpFHoB7RYIVxT8uuuQ2a9GIpW7No/3KZ
+ bmN5gzr15Ufe8c29/kAEhmfjz97IdC5oLP6ikxdiJYraf5hSj16VHCDGTsa6GSI96tGu8muF8Kj
+ 4D0N+u/Bz0oZkX2o59js23u3kZYhmz5KD4oqpL4OHveY5vqiaYGI=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -99,26 +100,26 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no need for a non-const pointer in this function.
+There is no need for a non-const pointer, use a const pointer instead.
 
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- include/linux/list.h | 2 +-
+ drivers/gpu/drm/vkms/vkms_config.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/list.h b/include/linux/list.h
-index e3753695e76c..8448d34b6242 100644
---- a/include/linux/list.h
-+++ b/include/linux/list.h
-@@ -805,7 +805,7 @@ static inline void list_splice_tail_init(struct list_head *list,
-  * list_count_nodes - count nodes in the list
-  * @head:	the head for your list.
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index bd74a8e27917..f2654457f651 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -250,7 +250,7 @@ vkms_config_get_device_name(struct vkms_config *config)
+  * vkms_config_get_num_crtcs() - Return the number of CRTCs in the configuration
+  * @config: Configuration to get the number of CRTCs from
   */
--static inline size_t list_count_nodes(struct list_head *head)
-+static inline size_t list_count_nodes(const struct list_head *head)
+-static inline size_t vkms_config_get_num_crtcs(struct vkms_config *config)
++static inline size_t vkms_config_get_num_crtcs(const struct vkms_config *config)
  {
- 	struct list_head *pos;
- 	size_t count = 0;
+ 	return list_count_nodes(&config->crtcs);
+ }
 
 -- 
 2.56.0
