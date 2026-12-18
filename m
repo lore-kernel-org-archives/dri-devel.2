@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09034606A68F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1317B606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=on5yBcaz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ady4PYcu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 62C9911341E;
-	Fri, 18 Dec 2026 08:44:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E23711330A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D941113471;
+	Fri, 18 Dec 2026 08:44:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D208B10E338
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 702DC62171;
- Fri, 18 Dec 2026 08:43:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1D31F000D9;
- Fri, 18 Dec 2026 08:43:45 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BA24C45266;
+ Fri, 18 Dec 2026 08:43:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2508C1F000DB;
+ Fri, 18 Dec 2026 08:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583426;
- bh=H+q2FnyhjtBhlefTRTUJUjBUfAbxkIkbsgm7LBrETW8=;
+ s=k20260515; t=1797583394;
+ bh=k3Kxrl0rXzCBcLrlA3aTQc14nAzSh7gGfvIwwdyWIMk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=on5yBcazVKDWAw+Z5ztEREQk3LUSj5orW9HOiNI86UiJQVASfukO9WCWQ5o5da9qO
- 3xpZbdgKn5jIFW0gGjJjM5EGnL9KJCMQ8wTgC/yo9Rz2ByPQozjlClNjl9g0p46+c8
- zKjsX1V4sieNSBwzJBCj+3RioaiKr18HZ8+LOgvYtU0XjQ09sBilQ2GUpZCruJTy7G
- qnzv7OH75yijSYbauN6i51W/SfQG30xfU+hL3L6l2NiaeXXCs6+C11I6tL6B1MIyGq
- hJ9x6tk5P+nCcumRq+ryuJeIiC1fRVecdV51Y4yXT04x0+kIoLp6qdgBbYHZkK0llr
- jeCCXzLCzoJig==
+ b=ady4PYcuOaHkUJ1iVPzPjvr/6l1IEJzqZJdFKTKG1IHpJ0oAom5Cw+WoRMkJvj23I
+ pohg4UbxyF6t6o14jxeZhrqaUFuIdQGmRjOwUjqpJcPWuAmG5FjyLAOCBNYXnQYyZw
+ sD8VfEnEvCsPsXg2TccZhH2U/4HNIUqJ61RegEViWocRwcDxA0vFkckKtMKu1fBh/f
+ ydD6qNHD0zxHN2FZ0Cnmajd0cZeZAPusToHAytv0lZJKywkJghUuVeQ841sw8ob137
+ SbNZYsC4BlNpdl4tRXhNUwar4b3V8uzN7uPwf6g4locZdDvEkOY4tLd04ZrE7CvYGu
+ K+rDZtyQGjpjA==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:12 +0100
-Subject: [PATCH DO NOT MERGE v12 29/29] drm/tidss: oldi: Implement hardware
- state readout
+Date: Fri, 18 Dec 2026 09:42:02 +0100
+Subject: [PATCH v12 19/29] drm/tidss: Implement hw_reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-29-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-19-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8753; i=mripard@kernel.org;
- h=from:subject:message-id; bh=sGYoRbNcPMnwwDvBAXI1gZ8lEdOsoZynUdNp3i7rz3E=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx9HFU6/nbu4wFj51ofr2hu37P24kb1CJ63E5Q9P1
- Y0nHQ/4OqayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBE9vEy1nve/3sk/VtB7qzp
- Ln+3nYs3e7vCeNMTx/lKk8N1L7I+nHolSlRq5sc57dVbE79d7dq8ipux4d7vw2wfL0bVfjf8kaR
- vzZ5/8fTLX++XPfU/LB9wZVXIwy3tJ7ne3BPYtv6GVe5WRtE/CgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5906; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=jrfpajdirlp3jaVLEgk53jahjAR3q1S3LooSrsthqak=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+/d2GV+vE3TSuvfSsVJzZOndYd/+W1nEyoQMpXXT
+ Pg7m5hMx1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZiIz0nGOrv6zOI8H8epoSWx
+ bvdLedXt1seqTWCRinJeOye1dN9Pt2NpLelHS653h6+ZccFnsdERxoYOtQW8Mx/PU3l5dfaMb/f
+ W39v2I9hW9OfceYyxyz9rLDdeY81qdnbv47/qgeUcbjdvXvoJAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,255 +74,192 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the AM65x and the AM625, an OLDI transmitter sits between a video
-port and the panel or the bridge it drives. Without a readout of the
-transmitter, the bridge chain of a pipeline the firmware left running
-has no state for it, and the first commit can't be matched against what
-is programmed.
+The dispc hardware needs to be put in a known-good state when the
+driver starts. This was previously done unconditionally during
+dispc_init(), but it should only be performed on the reset path when
+implementing state readout.
 
-Implement the state readout hooks of the OLDI bridge. The
-atomic_sro_readout_state hook reads the transmitter configuration
-register through tidss_get_oldi_config(), and does nothing if the
-transmitter is disabled. Otherwise, it looks up the bus format the LVDS
-mapping and the width flag correspond to, since the most significant
-bit of the mapping field carries the dual-link flag rather than the
-mapping, and reconstructs the bus configuration the atomic helpers
-negotiate: the transmitter takes the parallel RGB output of the video
-port and serializes it. The DE polarity is the only flag the
-transmitter stores, the sampling edges being hardcoded. The readout
-fails when the mapping isn't recognized, so that the core falls back to
-the regular initialization.
+Rename dispc_init_hw() to dispc_reset_hw(), export it, and remove
+the call from dispc_init(). Implement &drm_mode_config_funcs.hw_reset
+through tidss_hw_reset() which performs the dispc soft reset and then
+calls drm_mode_config_helper_hw_reset() to reset the rest of the
+objects.
 
-The atomic_sro_connector_readout hook binds the connector to the CRTC
-the encoder is currently connected to, and takes the connector reference
-that drm_atomic_set_crtc_for_connector() would have taken. Set
-DRM_BRIDGE_OP_CONNECTOR_HW_READOUT so that drm_bridge_connector uses
-it.
+The reset now runs from drm_mode_config_create_initial_state(), once
+runtime PM has been enabled, so it can't use pm_runtime_set_active()
+anymore and has to take a regular runtime PM reference instead.
+However, the runtime resume programs the initial dispc configuration
+and the interrupt enable registers, which the soft reset then wipes.
+Program them again once the reset is done.
 
-Use drm_atomic_helper_bridge_compare_state() to compare the readout
-state with the committed one.
-
-This hasn't been tested yet.
-
+Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 157 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 157 insertions(+)
+ drivers/gpu/drm/tidss/tidss_dispc.c | 56 ++++++++++++++-----------------------
+ drivers/gpu/drm/tidss/tidss_dispc.h |  1 +
+ drivers/gpu/drm/tidss/tidss_kms.c   | 14 ++++++++++
+ 3 files changed, 36 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f767b0c115ac..0ad4ef34ba64 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -3,20 +3,25 @@
-  * Copyright (C) 2025 - Texas Instruments Incorporated
-  *
-  * Aradhya Bhatia <a-bhatia1@ti.com>
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/mfd/syscon.h>
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index 8c4d7e148eb0..36aeab0b1789 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -15,11 +15,10 @@
  #include <linux/media-bus-format.h>
+ #include <linux/module.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+-#include <linux/pm_runtime.h>
  #include <linux/regmap.h>
+ #include <linux/sys_soc.h>
  
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
-+#include <drm/drm_connector.h>
- #include <drm/drm_of.h>
-+#include <drm/drm_panel.h>
- 
- #include "tidss_dispc.h"
- #include "tidss_dispc_regs.h"
- #include "tidss_oldi.h"
- 
-@@ -348,20 +353,171 @@ tidss_oldi_mode_valid(struct drm_bridge *bridge,
- 		return MODE_CLOCK_RANGE;
- 
- 	return MODE_OK;
- }
- 
-+static u32 tidss_oldi_read_config(struct tidss_oldi *oldi)
-+{
-+	u32 cfg;
-+
-+	tidss_runtime_get(oldi->tidss);
-+	cfg = tidss_get_oldi_config(oldi->tidss, oldi->parent_vp);
-+	tidss_runtime_put(oldi->tidss);
-+
-+	return cfg;
-+}
-+
-+static int
-+tidss_oldi_bridge_readout_state(struct drm_bridge *bridge,
-+				struct drm_atomic_sro_state *state,
-+				struct drm_bridge_state *bridge_state,
-+				struct drm_crtc_state *crtc_state,
-+				struct drm_connector_state *conn_state)
-+{
-+	struct tidss_oldi *oldi = drm_bridge_to_tidss_oldi(bridge);
-+	const struct oldi_bus_format *bus_fmt = NULL;
-+	unsigned int i;
-+	u32 cfg, map, flags;
-+
-+	cfg = tidss_oldi_read_config(oldi);
-+
-+	/* The transmitter is off, there is nothing to read out. */
-+	if (!(cfg & OLDI_ENABLE))
-+		return 0;
-+
-+	/*
-+	 * The most significant bit of the data mapping field carries
-+	 * the dual-link flag rather than the LVDS mapping: mask it out
-+	 * before looking for the bus format the mapping corresponds
-+	 * to.
-+	 */
-+	map = cfg & (OLDI_MAP & ~BIT(3));
-+
-+	for (i = 0; i < ARRAY_SIZE(oldi_bus_formats); i++) {
-+		if (oldi_bus_formats[i].oldi_mode_reg_val << 1 != map)
-+			continue;
-+
-+		if ((cfg & OLDI_MSB) ?
-+		    oldi_bus_formats[i].data_width != 24 :
-+		    oldi_bus_formats[i].data_width != 18)
-+			continue;
-+
-+		bus_fmt = &oldi_bus_formats[i];
-+		break;
-+	}
-+
-+	if (!bus_fmt) {
-+		dev_err(oldi->dev,
-+			"OLDI%u: unrecognised mapping in the config register\n",
-+			oldi->oldi_instance);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Reconstruct the bus configuration the atomic helpers
-+	 * negotiate: the OLDI transmitter takes the parallel RGB
-+	 * output of the video port and serialises it with the LVDS
-+	 * mapping found in the config register.
-+	 */
-+	bridge_state->input_bus_cfg.format = bus_fmt->input_bus_fmt;
-+	bridge_state->output_bus_cfg.format = bus_fmt->bus_fmt;
-+
-+	/*
-+	 * The transmitter only stores the DE polarity: OLDI_DEPOL is
-+	 * set when the DE is active low, and the sampling edges are
-+	 * hardcoded, the transmitter cannot configure them. TODO:
-+	 * read them back from the hardware registers if a variant
-+	 * makes them configurable.
-+	 *
-+	 * Everything else in the bus flags can't be read back, but the
-+	 * atomic check leaves it untouched: the output flags are those
-+	 * the next element of the chain expects, which are the display
-+	 * info flags when the elements after the transmitter forward
-+	 * them unmodified, and tidss_oldi_atomic_check() only replaces
-+	 * the sampling edges of the input flags. Start from the display
-+	 * info flags and only reconcile the DE polarity with what the
-+	 * hardware reports, so that a DE polarity left unspecified is
-+	 * not reported as an explicit one.
-+	 */
-+	flags = conn_state->connector->display_info.bus_flags;
-+
-+	if (cfg & OLDI_DEPOL) {
-+		flags &= ~DRM_BUS_FLAG_DE_HIGH;
-+		flags |= DRM_BUS_FLAG_DE_LOW;
-+	} else if (flags & DRM_BUS_FLAG_DE_LOW) {
-+		flags &= ~DRM_BUS_FLAG_DE_LOW;
-+		flags |= DRM_BUS_FLAG_DE_HIGH;
-+	}
-+
-+	bridge_state->output_bus_cfg.flags = flags;
-+
-+	flags &= ~(DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE |
-+		   DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE);
-+	flags |= DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+		 DRM_BUS_FLAG_SYNC_SAMPLE_POSEDGE;
-+	bridge_state->input_bus_cfg.flags = flags;
-+
-+	return 0;
-+}
-+
-+static int
-+tidss_oldi_bridge_connector_readout(struct drm_bridge *bridge,
-+				    struct drm_atomic_sro_state *state,
-+				    struct drm_connector_state *conn_state)
-+{
-+	struct tidss_oldi *oldi = drm_bridge_to_tidss_oldi(bridge);
-+	struct drm_connector *connector = conn_state->connector;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_encoder *encoder;
-+	struct drm_crtc *crtc;
-+
-+	/* The transmitter is off, there is nothing to read out. */
-+	if (!(tidss_oldi_read_config(oldi) & OLDI_ENABLE))
-+		return 0;
-+
-+	encoder = bridge->encoder;
-+	if (!encoder->funcs || !encoder->funcs->atomic_sro_get_current_crtc)
-+		return -ENODEV;
-+
-+	crtc = encoder->funcs->atomic_sro_get_current_crtc(encoder);
-+	if (!crtc)
-+		return -ENODEV;
-+
-+	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
-+	if (!crtc_state)
-+		return -ENODEV;
-+
-+	crtc_state->encoder_mask |= drm_encoder_mask(encoder);
-+	crtc_state->connector_mask |= drm_connector_mask(connector);
-+
-+	/*
-+	 * drm_atomic_set_crtc_for_connector() takes a connector
-+	 * reference when setting the crtc pointer, which is later
-+	 * released by __drm_atomic_helper_connector_destroy_state().
-+	 * The readout bypasses that path, so take the reference
-+	 * explicitly.
-+	 */
-+	drm_connector_get(connector);
-+	conn_state->crtc = crtc;
-+	conn_state->best_encoder = encoder;
-+
-+	return 0;
-+}
-+
- static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
- 	.attach = tidss_oldi_bridge_attach,
- 	.atomic_check = tidss_oldi_atomic_check,
- 	.atomic_pre_enable = tidss_oldi_atomic_pre_enable,
- 	.atomic_post_disable = tidss_oldi_atomic_post_disable,
- 	.atomic_get_input_bus_fmts = tidss_oldi_atomic_get_input_bus_fmts,
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
- 	.mode_valid = tidss_oldi_mode_valid,
-+	.atomic_sro_readout_state = tidss_oldi_bridge_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_bridge_compare_state,
-+	.atomic_sro_connector_readout = tidss_oldi_bridge_connector_readout,
- };
- 
- static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- {
- 	struct device_node *companion;
-@@ -610,10 +766,11 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ #include <drm/drm_blend.h>
+ #include <drm/drm_fourcc.h>
+@@ -2853,49 +2852,40 @@ static int dispc_softreset(struct dispc_device *dispc)
  	}
  
- 	/* Register the bridge. */
- 	oldi->bridge.of_node = oldi_tx;
- 	oldi->bridge.driver_private = oldi;
-+	oldi->bridge.ops |= DRM_BRIDGE_OP_CONNECTOR_HW_READOUT;
+ 	return 0;
+ }
  
- 	tidss->oldis[tidss->num_oldis++] = oldi;
- 	tidss->is_ext_vp_clk[oldi->parent_vp] = true;
- 	oldi->tidss = tidss;
+-static int dispc_init_hw(struct dispc_device *dispc)
++int dispc_reset_hw(struct dispc_device *dispc)
+ {
+-	struct device *dev = dispc->dev;
++	struct tidss_device *tidss = dispc->tidss;
+ 	int ret;
  
+-	ret = pm_runtime_set_active(dev);
+-	if (ret) {
+-		dev_err(dev, "Failed to set DSS PM to active\n");
++	/*
++	 * The reset runs from drm_mode_config_create_initial_state(), so
++	 * after the driver has enabled runtime PM. As
++	 * pm_runtime_set_active() is only allowed while runtime PM is
++	 * disabled, rely on the regular runtime PM references to power
++	 * the device up for the reset instead.
++	 */
++	ret = tidss_runtime_get(tidss);
++	if (ret < 0)
+ 		return ret;
+-	}
+-
+-	ret = clk_prepare_enable(dispc->fclk);
+-	if (ret) {
+-		dev_err(dev, "Failed to enable DSS fclk\n");
+-		goto err_runtime_suspend;
+-	}
+ 
+ 	ret = dispc_softreset(dispc);
+ 	if (ret)
+-		goto err_clk_disable;
++		goto out;
+ 
+-	clk_disable_unprepare(dispc->fclk);
+-	ret = pm_runtime_set_suspended(dev);
+-	if (ret) {
+-		dev_err(dev, "Failed to set DSS PM to suspended\n");
+-		return ret;
+-	}
++	/*
++	 * The runtime PM resume above has programmed the initial
++	 * configuration and the interrupt enable registers, and the
++	 * soft reset just wiped them: program them again.
++	 */
++	dispc_initial_config(dispc);
++	tidss_irq_resume(tidss);
+ 
+-	return 0;
+-
+-err_clk_disable:
+-	clk_disable_unprepare(dispc->fclk);
+-
+-err_runtime_suspend:
+-	ret = pm_runtime_set_suspended(dev);
+-	if (ret) {
+-		dev_err(dev, "Failed to set DSS PM to suspended\n");
+-		return ret;
+-	}
++out:
++	tidss_runtime_put(tidss);
+ 
+ 	return ret;
+ }
+ 
+ int dispc_init(struct tidss_device *tidss)
+@@ -3001,13 +2991,9 @@ int dispc_init(struct tidss_device *tidss)
+ 	dev_dbg(dev, "DSS fclk %lu Hz\n", clk_get_rate(dispc->fclk));
+ 
+ 	of_property_read_u32(dispc->dev->of_node, "max-memory-bandwidth",
+ 			     &dispc->memory_bandwidth_limit);
+ 
+-	r = dispc_init_hw(dispc);
+-	if (r)
+-		return r;
+-
+ 	tidss->dispc = dispc;
+ 
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.h b/drivers/gpu/drm/tidss/tidss_dispc.h
+index d07352f7b2bd..dcd4d3b18ef4 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc.h
+@@ -142,9 +142,10 @@ void dispc_plane_setup(struct dispc_device *dispc, u32 hw_plane,
+ 		       struct drm_plane_state *state,
+ 		       u32 hw_videoport);
+ void dispc_plane_enable(struct dispc_device *dispc, u32 hw_plane, bool enable);
+ const u32 *dispc_plane_formats(struct dispc_device *dispc, unsigned int *len);
+ 
++int dispc_reset_hw(struct dispc_device *dispc);
+ int dispc_init(struct tidss_device *tidss);
+ void dispc_remove(struct tidss_device *tidss);
+ 
+ #endif
+diff --git a/drivers/gpu/drm/tidss/tidss_kms.c b/drivers/gpu/drm/tidss/tidss_kms.c
+index cf79051cb57c..3c652ada45d4 100644
+--- a/drivers/gpu/drm/tidss/tidss_kms.c
++++ b/drivers/gpu/drm/tidss/tidss_kms.c
+@@ -8,10 +8,11 @@
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
++#include <drm/drm_print.h>
+ #include <drm/drm_vblank.h>
+ 
+ #include "tidss_crtc.h"
+ #include "tidss_dispc.h"
+ #include "tidss_drv.h"
+@@ -114,14 +115,27 @@ static int tidss_atomic_check(struct drm_device *ddev,
+ 	}
+ 
+ 	return 0;
+ }
+ 
++static void tidss_hw_reset(struct drm_device *dev)
++{
++	struct tidss_device *tidss = to_tidss(dev);
++	int ret;
++
++	ret = dispc_reset_hw(tidss->dispc);
++	if (ret)
++		drm_warn(dev, "Couldn't reset dispc: %d\n", ret);
++
++	drm_mode_config_helper_hw_reset(dev);
++}
++
+ static const struct drm_mode_config_funcs mode_config_funcs = {
+ 	.fb_create = drm_gem_fb_create,
+ 	.atomic_check = tidss_atomic_check,
+ 	.atomic_commit = drm_atomic_helper_commit,
++	.hw_reset = tidss_hw_reset,
+ };
+ 
+ static const char * const tidss_internal_bridge_compatibles[] = {
+ 	"ti,j721e-dsi",
+ };
 
 -- 
 2.56.1
