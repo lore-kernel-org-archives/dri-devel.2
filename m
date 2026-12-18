@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369B7606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A52B606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kPeroEqr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F4tqVv+o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D373113A23;
-	Fri, 18 Dec 2026 19:19:08 +0000 (UTC)
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com
- [209.85.160.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46450113A23
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:50 +0000 (UTC)
-Received: by mail-qt1-f178.google.com with SMTP id
- d75a77b69052e-5365d26ccbdso26708321cf.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621529; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7F995113A27;
+	Fri, 18 Dec 2026 19:19:13 +0000 (UTC)
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com
+ [209.85.160.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 089EC113A1B
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:46 +0000 (UTC)
+Received: by mail-qt1-f181.google.com with SMTP id
+ d75a77b69052e-537548b811aso15648751cf.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621525; cv=none;
  d=google.com; s=arc-20260327;
- b=sqnrDBZ3Y8MkDnXVrGmsDnUVAKfP5oBVmRKfOyI6gxZIG8jrRND3YQrrjh+5cn1wIQ
- ucB7KaarA2nDPWAqY/ovhNXhzk78KArkGe41A9aPZ+YMT28IS9jM4zHiO/OxPoFh2EpF
- DPR7jYpbu49PPt/+xH90FFNnMCnSLrZjPv1U05JiNCYzp8tVz78+gXN1/megb8We+lkw
- M9MlIOXO96sweLB4TJV599Jt/uj18Trrl6LACqgUCcmBktheqVfYCtbYqYoKVNgS4eWC
- P+XU8Dwn6+67EYNPEH2IWr5O0CF/r1bxgDWuHINg+/dVqAMDof1ABxOt44VPfGTeY5Ef
- DexQ==
+ b=S5bQ7tLFBvnzekBnuI80O7CnkGeOoc0nFY5ImI707ahIsxaCdIUc0mlYRRvYIJhbad
+ d47JRrt/3f6tURubqVgMsAJl3Giwh6/iAC7fCiSgHlntM3pdyzEs14jz+Cs73tD6S+uE
+ cUcTTH8Gd/TviIOj/SKT7aOqxH9+leW380O1ZufaYlCl8QR3xPw4+YyaPZnWvwu7ptsS
+ MIxf4MQwu20TkL8cfHcwaLWn9hAs8cBWv9pmS506XSVKG+YE1R8Yd5qqw9dG8KEmHEd+
+ WwYEMuZ5VowoiW+3rKO9IdvYMF1OhBesIUIjdna8HChntpLjVs7M7sPuT+uFHtpNzGvY
+ HstA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=kqAbs1XgQqd4nAmvSFcbgJPkCgvAjXq6UIhU+p1Yf7U=;
- fh=R04op3vz4UtzKKPXHCU99/NCctPDXBU50a8QNj/nQxE=;
- b=RWMBpg3Lql7/QxfXrm3xI0jcIOLuCf4vOqF2KAmDTc2Jo46mX6RFnuv1PDrvf6Q7v1
- fGMZ/14YYSLt39ceRi0ZOIBE/mufL9UteyppCVfF78FVpCg1YCEQ+Bx9Qni5BhWU73Ay
- AnCXW7QDbEWzmO+xeORm1szYunSguG2rUH8Q7BsJMtiwIGEfb9keVB39rxqvsYVV5/4f
- 7jXYxFwbn2QHbREsFpIQz8xVyV+umPBErfQMZtimu19c9qsaNLDrsxQF9NgDOmZ+SAuS
- tAuTiS2J4ftEYhbjk4Czb47nIqt1MLPFVZP2Sy6P+hUdYzdsbEpvTFFzURTKBZbGfbhL
- wwcA==; darn=lists.freedesktop.org
+ bh=4HkHZ7BMRrJoGVu41iIeWOD5g79ujNDbb5eW/622O4c=;
+ fh=TLAJJ8eqLQHXg1uuWuY5WKHNWgnVc954aIl2GhjImSI=;
+ b=ZYx3argJ1fPTpNcWhoJNbrfinO2ZKhdTOBvly2eLPC36yevtxuzXPujNxWliPjGXyZ
+ 6yxoB6nVVabsD09r4vP9T5NLM0PRPvXLzw5/+B5DWTMOhLOgKXMyySqeam378r4tJuFn
+ C3a0rFRF8EsGYoGo8cllKL7QNcIAtMRNdhl0GjxlTWURFHUVzhP4MTmVEb2D3gfJChlO
+ 6gLTrRjXgxnDanHRXi9S73t8RoV4XPKwM/atthvMYh8Cr9HvcPTM92682+dS6gxI4jO6
+ UYNBvAcex881dsPMK/V2Y01D5w6ewB2R2c7np4EfBQBxZ6Kxr4jmXlyNZUxiSbD7iYd1
+ JaCA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797621529; x=1798226329;
+ d=google.com; s=20260707; t=1797621525; x=1798226325;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kqAbs1XgQqd4nAmvSFcbgJPkCgvAjXq6UIhU+p1Yf7U=;
- b=kPeroEqr7sDPS5NcIW+IDrovTihBXwYOiBQOZIOYJML5UW/CEWSsGy4u18OLublMe+
- jSpXV7xAeGF64uci9iCrzyEKCErturB/41/nCPgq10ec5dR5XxjSJg7VjHXCQSOeDcBC
- bzOC8M1cB5CmSwZxp/nHSdVH9EypN9iqzTm3T1OPZQ0JNRrCnmQ5UVX77wxoqkSLRBBQ
- 7J1km1HvDdPpLfFEuhobxiARJ9NOgyHu8c9JAm53W8EncTanCX01azfMpAVuOHShuMA+
- 2da9nkrEZEusuCp5SLuAmrzIM7I6IQwNFq/+XQ5frHXx3RtyACjOszsuk9WmD/Iflc2e
- Yvgw==
+ :content-type; bh=4HkHZ7BMRrJoGVu41iIeWOD5g79ujNDbb5eW/622O4c=;
+ b=F4tqVv+o2RvqURO998Iwu5guNoJFtAVkhBZt/VI4baGIJA7/2qLB9BDqmkHc1pCYEr
+ 2o8MlPpGQbccqbSVyVzC3BSVX7hqMf8I4GbLZMnqZKrLHlKAS4R7GL/YY9lZItK9PwSp
+ VwqutNneVRJ2fm3WUSEZCf5a3QVT2SLsFweSMItMeHyvuOQaLsxxTq+FHBjpGDsa7i6h
+ MuLpCDovU4yj/TUduCLaONRmJIjCFjGUGi0vbKQUm8m1GLobUKnOjTBdrozukGnfow9+
+ apO6SBHm60nfH2Xnk/s/4P5be1xAVFCpMKWVa6MhlmYsWRh4IwQVMHh2NvJmEsXyeh9q
+ OWHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621529; x=1798226329;
+ d=1e100.net; s=20260707; t=1797621525; x=1798226325;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=kqAbs1XgQqd4nAmvSFcbgJPkCgvAjXq6UIhU+p1Yf7U=;
- b=i5dqNb3QywRuvAe/gBI9CJECxka6C2jKLod1HBL+SghyQo8aV1eDZkoIhSlVlYiAkb
- dCLBOYhfKRWewJgfDpPIrDhK9NYBOjdh+FtA13pHNlm9hPyIbWdy7jquDWZXLBkOs74B
- nqls9L615zWhQcucMkRQS09iBzg7Vlg8MFbdsQR9WUeE/1Wo8DUzlJioKM3fvshIKou+
- wVSlSfhciBkuZJu8dJZDrf6afdtRjHeEX2wHgdr457MK6Qis0jhcclP613C23LKG+7ji
- dwGxV6qkWUPfhArE//eTHWqYFzHhvOPvhVteIPPk/LPxSorTvFunzw7urWC1L9CPO3+s
- FINQ==
+ bh=4HkHZ7BMRrJoGVu41iIeWOD5g79ujNDbb5eW/622O4c=;
+ b=N+IN/0iJ94FI6xjtIFWY3uwKFEvFyvl/raU5RO/63x1tv8MwKh0WfR1rb4eETG2KYm
+ hoNCaaw0DcXNqkYO8z4Gq+DNLcrvzeUL+Q7FqR6F0HR8BmPpGyrQAvfJmQleWlIpHs3f
+ tqW7HlaFBHbathzTW2u4EVrx5FOkpqUO7Y3YiyoD4e8De9fYKLel5KnxiCe5HYEsFqHN
+ PCmImw4+7Qkhb5ndu3zU5LrBoheP2Vhi1RFwbVTF839NC0WCK+E6mstPEY4mRd389oPu
+ 1DDRJwaSaqZhYHMyYo/Gp8PzlMsA/WNmRqVuPWxsr89acMXb6b1qLpSqX3JaoXWeorvQ
+ 06dQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHDs77uLzS8Pi1k8poRoqo9lxAxcR7NmrnpEoz3RRJBnAKgzCgTJpqdW5ZLvr8Chn8Fs3hh7+sUxfE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFTSmJ50R8o/xKAEKCvOtev0N3hAvQlSs7TOKR6C9KgRy6THUvy
- Dpg/UeEhyRCVPxrA/D37zPl8M5BEbk3NI6RKfm0T6l7sVDZb91/w7BYQg58QFa9p+yeetFqehXi
- KkWM8QJ70qVv4eIClVzdcYyJ3umvCTB7HDhOpMX7k
-X-Gm-Gg: AZFdTZf24SGz4vrwkQJBayTOgISqaY1AdvCcdU6xPIkQENws4kPG9yN36tOoeRsrAnk
- H9JK1OpT+3mGXCdUbMInKqGpEjEaSjJ3EU4AVd7voEsENpLhSMJgPMdfKzd/p95fL7YHW7zhjFA
- uUxlWBPUb6zzawmjyeIQiNVQB33pO2Ijm3X9MVnPqQEkIkgQ69wRy3M7q+Ovq8/OCyi8lpjEb3Q
- lFvwwp+onHViAkD3u121d3oB5YxPzq84nSCQ/ia+ZSMF25BP/QKe23QFhTBsAJGTveXhBEJboSP
- TUuMVHHLUutfw52jN2F9BJ3YlzzB05hu3mlvLbiZiNlTOGi3oXfh6rIsLOfEJZVfQjerb/y6Wnw
- NVgfmgL5kabt3Oxtl9n4g0z/p0virfzfcAsWvCbSVf32+U1ZN3SanD5xy93/YOXnxctyk6wlLCQ
- dik+OiXzWk9FI=
-X-Received: by 2002:a05:622a:34f:b0:55f:4ae0:e06d with SMTP id
- d75a77b69052e-56050a51608mr104998221cf.53.1797621528408; Fri, 18 Dec 2026
- 11:18:48 -0800 (PST)
+ AL+hErF4NuCi44tZZBllRFALJs73jTzzp0KikngC+uy66+qydEOhEd+1lk5g5MFg5dBOIngadP8QmTmPbfo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHy76VpGf6SlWKkOnJ/EhT7azytVVnyfqWh6KErne1xnDYOKCZA
+ +SUFoKpMuTQzkw70zaZ/17bVaUQjQn2VaWVd9+WhHfl6COssRkmc9VALONcN1TFFLshBeBMNzUE
+ 3dxKdoAl9NBGbGBTDrgnr1r9ItKa/KxlqgDaAMbBE
+X-Gm-Gg: AZFdTZeOa2rdFJe2Yw86Xs63EQ8uGkIwCvyo/uuW/dtYCLnFafm1WbGWvHl9MrLBiOF
+ zCXs9KtAOwUo88QF+ZE6qjKMR180GSKSZTDRLY4OAyMz2jtBBuRCv4aEUaTpNB2fE87WU1Eh1qo
+ yTWNxwMv/6ieKfMpXY0TP7K2BZHao/n34lZIAbZNPic67OsV97dcPKb9nj9f86uktTvLVeIpr2D
+ vVAVSDJxgzpegeUQcVVc8u7UxCReuWP7Q745CdH0pCgmiBmX2PETPs2hhCoPU5MyBCfhRd3wuru
+ Ur7u5BX+GrWfOlSx5R+N1p+6Nf7jckEIcmegy1vOMRfatMwWQz3u0pxydKdMxUY2h3wFJSOuOP3
+ OquCNcHS2Vk8HXNKVEs0Lt3cN1JWYFoey5znrpPFQaIT+h9E+sjIRsFDoL2Lx04ezZ4WSELf2Qa
+ 20RI0IzyKD6A==
+X-Received: by 2002:a05:622a:a946:10b0:560:3d60:c7e3 with SMTP id
+ d75a77b69052e-56050af2d2dmr96884821cf.57.1797621524316; Fri, 18 Dec 2026
+ 11:18:44 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:18:47 -0800
-In-Reply-To: <20261218-vkms-all-config-v8-39-009c1c59b71a@bootlin.com>
+ HTTPREST; Fri, 18 Dec 2026 11:18:43 -0800
+In-Reply-To: <20261218-vkms-all-config-v8-38-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-39-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-38-009c1c59b71a@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 11:18:47 -0800
-X-Gm-Features: Aa3M54oZWyxpDeyb4Q61oRxSR7ZVHB2wUEDVVoECuS3wtJWHzAAtUhf6kYA_0s4
-Message-ID: <CAC0gqY41SBrzUXRsecdK90skeL2tj6ZnJ4XfEjHasF+tAmY0QQ@mail.gmail.com>
-Subject: Re: [PATCH v8 39/42] drm/vkms: Allow to hot-add connectors
+Date: Fri, 18 Dec 2026 11:18:43 -0800
+X-Gm-Features: Aa3M54rYTPEIy-myGSCU3gWD7pIfo8QG0ZIPvvsaLFpoS0cWFbhgD4nIy1XDPHI
+Message-ID: <CAC0gqY6_HAMvT+ezcb+WdibqZXwBi9o5UVD6uOD8AJftL3gDTA@mail.gmail.com>
+Subject: Re: [PATCH v8 38/42] drm/connector: Add a way to detach encoders
 To: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -131,47 +131,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Louis,
 
-On Fri, Dec 18, 2026 at 19:28:28 +0100 Louis Chauvet
+On Fri, Dec 18, 2026 at 19:28:27 +0100 Louis Chauvet
 <louis.chauvet@bootlin.com> wrote:
-> +	scoped_guard(mutex, &connector->base.dev->mode_config.mutex)
-> +		ret = drm_connector_dynamic_register(&connector->base);
+> +	/*
+> +	 * The caller must hold dev->mode_config.mutex (or run before the
+> +	 * device is registered, when no modeset can be in flight):
+> +	 * connector->encoder is written by the atomic path under the same
+> +	 * lock (drm_atomic_helper_update_legacy_modeset_state()), so these
+> +	 * plain accesses are serialized against it.
+> +	 */
+> +	if (connector->encoder == encoder)
+> +		connector->encoder = NULL;
 
-There are several locking and lifecycle issues here:
+I think we should drop this patch and keep `possible_encoders` immutable
+while a connector is enabled (returning -EBUSY in ConfigFS instead).
 
-1. Holding `mode_config.mutex` around `drm_connector_dynamic_register()`
-   creates a 3-lock cycle with `connector->mutex` and sysfs/kernfs:
-   `vkms_connector_hot_add()` takes `mode_config.mutex -> connector->mutex
-   -> sysfs`, `drm_connector_unregister()` takes `connector->mutex ->
-   kernfs_drain`, and DRM sysfs `modes_show()`/`status_store()` take
-   `kernfs -> mode_config.mutex`. Since `drm_connector_dynamic_init()` does
-   not expose the connector in `connector_list` or the mode-object IDR until
-   `drm_connector_dynamic_register()`, dropping the `mode_config.mutex`
-   guard around registration is safe and avoids the cycle.
-2. `vkms_output_init()` holds `config->lock` while calling
-   `vkms_connector_hot_add()`, which takes `mode_config.mutex`. That
-   inverts the `mode_config.mutex -> config->lock` order taken in
-   `detect()`, `get_modes()`, and `vkms_connector_hot_remove()`. Snapshot
-   or collect dynamic connectors under `config->lock`, release it, and then
-   call `vkms_connector_hot_add()`.
-3. `vkms_connector_hot_remove()` does not call
-   `drm_kms_helper_hotplug_event(dev)`. When a compositor holds an active
-   atomic state referencing the connector, `drm_connector_put()` will not
-   drop the refcount to 0, so `drm_connector_cleanup()` never emits a
-   hotplug uevent and userspace never tears down the dead connector
-   (compare `drm_dp_delayed_destroy_work()`). Also worth calling
-   `drm_kms_helper_hotplug_event()` after `vkms_connector_hot_add()` so
-   DRM clients like fbdev get notified.
-4. `vkms_connector_dynamic_destroy()` frees `vkms_connector` without
-   clearing `vkms_connector->cfg->connector = NULL`. Toggling device
-   `enabled` 1 -> 0 -> 1 leaves a stale `cfg->connector` pointer (which
-   becomes a UAF in patch 41's `vkms_connector_update_path_properties()`).
-5. Per patch 38, please drop `vkms_connector_hot_attach_encoder()` and
-   `vkms_connector_hot_detach_encoder()` (note also that the hunk in
-   `vkms_configfs.c` here calls `hot_detach_encoder()` while holding
-   `config->lock`, breaking bisection until patch 40).
+The locking assumption here does not hold in atomic drivers: per its own
+kerneldoc (`drivers/gpu/drm/drm_atomic_helper.c`),
+`drm_atomic_helper_update_legacy_modeset_state()` is not serialized by
+`dev->mode_config.mutex` (nonblocking commits run `commit_work` without
+modeset locks). Clearing `connector->encoder = NULL` can race
+`connector->encoder->crtc = NULL` and leave `encoder->crtc` and
+`connector->state->best_encoder` stale.
 
-Nit: lines 147-153 of `vkms_connector.c` in this diff accidentally
-re-indent the `drm_connector_attach_colorspace_property()` error block.
+More importantly, `drm_mode_getconnector()` (`drm_connector.c`) reads
+`connector->possible_encoders` twice outside `mode_config.mutex`: first
+`hweight32()` to check `out_resp->count_encoders >= encoders_count`, and
+then looping `drm_connector_for_each_possible_encoder()` to `put_user()`
+into userspace. Mutating `possible_encoders` at runtime lets a concurrent
+attach overflow the userspace `encoders_ptr` buffer.
+
+Requiring userspace to disable a dynamic connector, update
+`possible_encoders`, and re-enable it avoids both races cleanly and lets
+us drop this helper.
 
 Thanks,
 Mark
