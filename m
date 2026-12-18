@@ -2,85 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF84606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40E8606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5agYk/U
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oUtK0OYS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 69FE510E675;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7759510E5DB;
 	Sun, 20 Dec 2026 11:04:11 +0000 (UTC)
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com
- [209.85.222.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 468A9113A4A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 20:22:51 +0000 (UTC)
-Received: by mail-qk1-f179.google.com with SMTP id
- af79cd13be357-949589c1495so210022785a.3
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:22:51 -0800 (PST)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F8B510EAE5
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:57:42 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bd8c5f3c53so12311825e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 01:57:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797625370; x=1798230170; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=JBumVA1wDF3GlnEiUk+bbvEXL9uSnmXM7U9o7pIim2I=;
- b=v5agYk/UNd+5B7cg1IjF0UU8xolkY+XdZuBjC0rezLyOoh2WaGJ9drRkgxsYiUNsPK
- 32/P2gufkJFMkglt6lI5T1jPcWmK7n5loQQF16aKupUQXZcI/LrXKcJ+9oDb7t31pg7A
- 41KfAT2J0+0nExxLRZVdn/DQZLtkUvl1EC1fi5uodnx0muqg65QXc9wjU+TLGwJu6YR+
- E9QIWUaTiLoNTJgteVikPRdemorBujwIG1Ktdsf9NGjVUCa5IlUjlSp2CsoM15DcLl4i
- iYDnpU10fZyFzbOMSVt8yBMprQPF2S5trX4zBSI9ZUbNvLUd6/cLmoE3g0jd050flN4R
- M1/Q==
+ d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797587861; x=1798192661;
+ darn=lists.freedesktop.org; 
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=od/4TNxcQuFmXUtH61L39MAHq0k8LtET1YiUmSnBzN8=;
+ b=oUtK0OYShqJAdgoKDuESWLTzJPJ1H7OD+XP3+WMaGozCg9KMgmQfuvxmZ7ZoUisGAI
+ 1vzqMu3fSd5GnNqcm6mEEIxtem97BcDzHS6vJRsrsA2bMOOrlRDjvgRzsjCSDiaAWMuH
+ j+KrseS5p+RTwN4Ctm+6qLLL5oLEBLqq5+Q78BtslHcTbE8wl0UO45AOeHjQQ3dJdd5A
+ VCtjYUXJK6U2Gf5eEMzbSwmnzXYlirSIlLLRAfWjGyURGkt8AHB43kGGw6RRoBaBrhKj
+ iZKAn/RyyghSy92fqZUx+R+C+QTXgzjkm3r5xbDvoGCF3Oy/6SPwyF5UAmcLncoWVntJ
+ wFgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797625370; x=1798230170;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1797587861; x=1798192661;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=JBumVA1wDF3GlnEiUk+bbvEXL9uSnmXM7U9o7pIim2I=;
- b=tBKJ362KAjD4OCMN2iMqldlqU9r3k4WEbpCa5abeMnRYpqQSabP8bSv5tiWSGEgt7Z
- tFS7utq8URhsuWthKmbxK9qNW9vw8PHm44FQdHRFe05vuzb1nqyIiqbzxzt/7CWUxpGG
- piC77Rp182ebupKlJYW0aMAzwaLf+e2EIuIWWzCAi/pCedeF1RVV6m5Nko7PvTPx86Nz
- Z0vYNvxTA978EQAiodSmIyoxPrilBN8lQDUePiim61VtsatOMIfU0LsLphanAWTRdvnx
- Si+U8fhP0CkQSjd1RaYQ6gAT2mgg5NdRnO7adzD1byq7NwTOX/KmQS3OfVkDqz1K1Z4N
- GKyA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEos1sqjPlUVSC262Aswubxli2KwoJgc4pl8Nm0Fmz2RMjvGu8zhYWUcVNJkXLFPWg0bFTAtaL2qZ8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHX3AqqbVR5T9jpBZroXJrxdqiT95lYkehe9iPjDP8nqhyt8Qhn
- 5niWFjNEgpP5Oqxdg60A8Ranna91sFBk8xscHwhaee6LDcrn8VUqhvl3
-X-Gm-Gg: AZFdTZdChdS7peM0YD5EF5XIKIPWbf/mXMRoqv2pPok/FgzFw+DGESVazPSDxDVZ5Zq
- GAYBjwBM3a9ekpHuv9YR3ioqrF5Btt/ZxrwetTc8sfuXqw8x9/4tWntv31MCVaOgbgc6DzXz0pu
- JYsJlGjye5rSLy2Bc5jCpEQzbratahZeaHLi4eX0YtWsiFlmWgsOy12AgJrk3IyxbWkcjBtg4qF
- ZrOLpuhPrgejKhouQ9S2qBRwWajylESlAA02nCaNzYHeLSH+CCUPHDSMsnX33klEnnJJug43mUx
- SLAZDQPFvLW/7zYyXPCbFeh7y9hSbEzmDPQRAerOR1Oc/lAQh2La0g/uj5gai7pV7+l8vunUMqq
- Rx5Icnpbzdl1aFvSF9Hs0myyKq6iTbgKoRwaOGvBZOK/1jwlaGeVh5PV60qtU3Rwe1skmpGKm/a
- spdKYcmv7+vO+GMdejdHhHq9wVdp0Hdf4f2PMLJ43hiUaCU/sdqiohbOwV/Z3GqkRY3UQkOBgaj
- CLiSox4FbMZMRD4+2FcZV+CBZSBFvMk1TqnFVmmI+8OlnsdhMLLRRZiGorHXkWKNrs3hF5QPbhb
- d1wHYRDb1+mqlmI0fUD8rMh6DVcglOdJ0rY3Fajfw5JfPqeR9b7uB6a3PDHAVN1EttMtcz/uYO4
- fNaQkQPuAgPyR0S5dZ4k62ROrU4Vwl+vtDItSPLIqMUK0jUK/RdxGt2ovrHZl3e8Dy1tKCg==
-X-Received: by 2002:a05:620a:4147:b0:93e:c12c:9b6d with SMTP id
- af79cd13be357-94f13944e01mr1264621085a.72.1797625370126; 
- Fri, 18 Dec 2026 12:22:50 -0800 (PST)
-Received: from server01.dyck.services
- (hlfxns016cw-156-57-141-101.dhcp-dynamic.fibreop.ns.bellaliant.net.
- [156.57.141.101]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d3df63e14sm741566485a.13.2026.12.18.12.22.49
+ bh=od/4TNxcQuFmXUtH61L39MAHq0k8LtET1YiUmSnBzN8=;
+ b=T2yFxk7ZMm8BYIw8DXoY2UB2cGCM/ivv6yUyAzzAlygLKsvTZ5zKKoUtdsdgqbNSWD
+ 0eR0MneHbKi/sj0jsTTQ6t/AQDV3pkmil3pBOfzLRUdEz1X1UWDd9liKaWl1rBejArbw
+ K/YvNfN+UXvey9C+Iho2rI/8eGqhkfU1DnPopGwW+NrMc1BumpIcMl/RBaxtppKNS9sf
+ cC+hNvP860rYdG3h+VrdgNTTuQquLsSmU7a7G4OCkoKGB+kkAgXRFPBDnfGrjkgf5+wR
+ De2y4oZ2EpbOHAsIMhWv3fukUgYd0ctgXSfqaSdtV1sn2F+fwgeJuRCIZdvb/16yZxax
+ eA0w==
+X-Gm-Message-State: AB4q+uFxzu1mV5ZVHZMsxgvIo5d33ovKKHj5XLxWKkBmH1ArZBz15pRJ
+ Uo/DUzzQFvxb/KL5oH5T64c3Yoot6PjvLQGnmTM+1XAy8X6hHVetb7JZYCN83yuJMOA8DOmxaW9
+ DP8O7x7xf
+X-Gm-Gg: AZFdTZes/2e/WDsC8eltluF40zzyzXk004vKlVbaQhlcuTfMnncXNyKskvfGsjZunlI
+ uvgjol5Q0YTi8RN6DZBM03MguAqKKWqWqN6B972rNlJHRQQPpWnJzQcJOMe5e32rXrbfZexEw6S
+ Qk67OqdLpd8An8tVLYgdQtvSxs081aW8L4R/8BiquiG9V5w3y8qYSrinDb6rEErDiM5qY7P2ISm
+ dOIQtgVbB5wDpcNfdIaXd44s/QUaKxGZR6c+ecDT2STyR9H1tyB9jVZ6ln2cx6mFzDRyjdygT8h
+ NVSjLlWBx1t32WaCtrEOrocWjahfgflbeZz3ZzXe+GAvJFdP/bUiddxFO2v5JuzaVsduWXvFhgm
+ 7OCuHKOo0CL5xQ6LJDz+z3hxeNpCAR1JgXuL/si8zOzjC0bF1oVei/ZJj0l4gp2HR6dVVVwlwMP
+ ySNuWdo496W1EMR5Y0IvSn93Y8LV6Nx9cJgGUyX+qmiTZBRsLCIc/Ljic/o2K44YQRNxnaRDQOe
+ Tjax85ZAjuUnYE8plcd2WZNcgvORMM32fkcfpRiwGIRadS4f7IZx11pjVpS/I/GcRV4AVPgw9ar
+ gymmow+2CeEfMQfmGFzxU86HAEjsnOv/S5f3qJEXQ5JGhQJWqG8ygBGDaSK+BZNEp5CmDesd7MQ
+ ncl4RsQqH
+X-Received: by 2002:a05:600c:1d07:b0:4bb:6c71:b269 with SMTP id
+ 5b1f17b1804b1-4bd9e0dc30emr85246655e9.28.1797587860552; 
+ Fri, 18 Dec 2026 01:57:40 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com.
+ [80.187.74.49]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c41d11dsm21599203f8f.44.2026.12.18.01.57.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 12:22:49 -0800 (PST)
-From: Aaron Dyck <aaron.p.dyck@gmail.com>
-To: alexander.deucher@amd.com, christian.koenig@amd.com,
- amd-gfx@lists.freedesktop.org
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- matthew.brost@intel.com, phasta@kernel.org, dakr@kernel.org,
- dri-devel@lists.freedesktop.org, Aaron Dyck <aaron.p.dyck@gmail.com>
-Subject: [RFC PATCH v2 4/5] drm/amdgpu: keep user work off a device whose GPU
- recovery failed
-Date: Fri, 18 Dec 2026 16:22:31 -0400
-Message-ID: <20261218202232.1584120-5-aaron.p.dyck@gmail.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
-References: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
+ Fri, 18 Dec 2026 01:57:40 -0800 (PST)
+Message-ID: <2eaeb2a0716b3b6ccfc6147501503c8105b3c6b2.camel@amutable.com>
+Subject: Re: [PATCH] accel/ivpu: store the user id as a kuid_t
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Josef Bacik <josef@bacik.io>, Karol Wachowski
+ <karol.wachowski@linux.intel.com>, Andrzej Kacprowski
+ <andrzej.kacprowski@linux.intel.com>, Dawid Osuchowski
+ <dawid.osuchowski@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 10:57:38 +0100
+In-Reply-To: <20261215-b4-ivpu-kuid-v1-1-5171ee0e741b@bacik.io>
+References: <20261215-b4-ivpu-kuid-v1-1-5171ee0e741b@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,316 +91,140 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_device_gpu_recover() stores its result in reset_res of the reset
-domain, but nothing reads it except the debugfs recovery file. After a
-failed recovery, user submissions are accepted and their jobs reach
-hardware that did not come back, and every job timeout starts another
-reset attempt on it. On a Raphael iGPU whose VCN failed a MODE2 reset,
-the ring reset that the next timeout started against the failed VCN
-spun in a register poll (soft lockup).
+On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> ivpu_user_limits_get() stores the raw value of a kuid_t in a uid_t,
+> and
+> takes 0 for root.=C2=A0 If somebody makes kuid_t bigger, that cuts it off=
+,
+> and
+> other users could get the limits of root.
+>=20
+> Use kuid_t and its helpers instead.=C2=A0 No functional change.
+>=20
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-Treat a nonzero reset_res as "the last recovery of this reset domain
-failed" until a recovery succeeds:
+LGTM, please feel free to add:
 
- - amdgpu_cs_ioctl() returns -ENODEV. -ENODEV and not -ECANCELED:
-   -ECANCELED reports a lost context (guilty or VRAM lost), which
-   userspace answers by creating a new context and submitting again,
-   which would fail the same way. -ENODEV reports that the device cannot
-   take work.
- - amdgpu_job_run() completes user jobs with -ENODEV without running
-   them. This covers the jobs queued before the failure. User jobs are
-   marked in amdgpu_cs_pass1(), because job->vm does not identify them:
-   the UVD and VCE physical mode clears it.
- - Kernel jobs (buffer moves, clears, page table updates) are not
-   skipped. TTM and the VM code do not check the error of their fences,
-   so completing them without running would leave stale or uncleared
-   memory in use.
- - amdgpu_job_timedout() does not try a soft, ring or full reset. The
-   job stays pending, as with amdgpu.gpu_recovery=0. Without this, a
-   kernel job on an engine that failed but whose ring is still marked
-   ready (for example SDMA, which keeps sched.ready over a suspend) would
-   start one reset attempt per timeout against the failed device, and
-   each attempt would force-complete the job with -ETIME. A recovery
-   started through debugfs still runs, and if it succeeds, it clears the
-   state.
- - The failure sends a wedged uevent with the rebind recovery method,
-   and for a dGPU also bus reset, for each device of the reset domain:
-   an XGMI hive shares reset_res. An APU gets no bus reset: its bus is
-   shared with other functions of the SoC (audio, PSP/CCP, USB). The
-   event with DRM_WEDGE_RECOVERY_NONE is not sent while reset_res is
-   set, which a recovery without a hardware reset leaves in place. The
-   prerequisites that Documentation/gpu/drm-uapi.rst lists for the
-   event are not all met: kernel jobs keep running or stay pending
-   (their fences are not signaled), and only command submission is
-   rejected (GEM, VA and mmap ioctls still work). The device is not
-   fully stopped because a later recovery, for example through debugfs,
-   can still bring it back.
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-reset_res is now stored before the reset lock is released, so a recovery
-that starts after the unlock cannot be overwritten by the result of this
-one. The health check failure stores it on its own path, so a device
-whose health check failed also rejects user work until a recovery
-succeeds. The emergency path and a guilty job that already signaled do
-not reset the hardware, so they keep the stored result instead of
-clearing it. amdgpu_device_sched_resume() stores the result before it
-restarts the schedulers: 0 when every device was reset, so that jobs run
-as soon as a recovery after a failed one restarts them, and -ENODEV when
-a device failed. The PCI error recovery calls
-amdgpu_device_sched_resume() too, so a successful PCI error recovery
-also clears the state.
+Kind regards,
+Alex
 
-A suspend to RAM and resume does not clear reset_res. After a failed
-recovery the device rejects user work until a recovery succeeds or the
-driver is reloaded.
-
-Syncobj waits do not report fence errors, so userspace that waits
-through a syncobj on a queued job completed with -ENODEV sees it as
-completed.
-
-If the failed engine is one that kernel jobs use, those jobs stay
-pending and processes that wait for them, such as amdgpu_vm_fini() at
-process exit, wait until a recovery succeeds or the machine reboots. A
-later successful recovery force-completes these jobs, as any recovery
-does with the jobs on its rings, so the buffer moves, clears and page
-table updates they carried are then taken as done although they did not
-run. This is the existing reset behavior; this patch only delays it.
-
-This patch alone does not change the observed hang: the schedulers that
-the failed recovery stopped are restarted in the next patch.
-
-Testing: the series was tested as a backport to RHEL 9
-(5.14.0-741.29.1.el9_9), not on mainline or amd-staging, on a Ryzen 5
-7600X (Raphael iGPU, VCN 3.1.2), single runs. The backport sets
-DRM_GPU_SCHED_STAT_NO_HANG explicitly in amdgpu_job_timedout(), where
-5.14 returns the reset status at its exit label.
-
- - Real failure: a test-only patch skipped the per-ring reset, so a full
-   MODE2 reset ran and failed on the hardware (vcn_dec_0 ring test,
-   -110). One recovery ran, no second ring reset and no lockup followed,
-   and encodes were rejected. A 64 MiB VRAM buffer allocated as cleared
-   after the failure read back as all zero, and a 64 MiB pattern stayed
-   intact across eviction (whether by SDMA or by the CPU was not
-   recorded). A reboot from the failed state worked. After a suspend to
-   RAM and resume, command submission still returned -ENODEV; the next
-   recovery succeeded and an encode ran.
- - A failure injected by a test-only patch: command submission returned
-   -ENODEV and one wedged uevent (WEDGED=rebind) was sent.
- - sdma0 kept stalled by a test-only patch after an injected failure,
-   the ring still marked ready: no soft, ring or full reset started in
-   60 s. A recovery through debugfs cleared the state, and a VRAM pattern
-   stayed intact. Meanwhile, a CPU move of a BO waited 15 s in
-   ttm_bo_wait_free_node(), returned -EBUSY and hit the WARN_ON(ret) in
-   ttm_bo_move_sync_cleanup() (two WARNINGs, from amdgpu_evict_vram()).
-   A dead SDMA engine with a pending kernel job would do the same.
-
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
-Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c     |  5 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 62 ++++++++++++++++++++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c    | 23 ++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.h    |  2 +
- 4 files changed, 88 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index 71e2b83fa..0bf6e328b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -311,6 +311,7 @@ static int amdgpu_cs_pass1(struct amdgpu_cs_parser *p,
- 				       GFP_KERNEL, &p->jobs[i]);
- 		if (ret)
- 			goto free_all_kdata;
-+		p->jobs[i]->user_submission = true;
- 		switch (p->adev->enforce_isolation[fpriv->xcp_id]) {
- 		case AMDGPU_ENFORCE_ISOLATION_DISABLE:
- 		default:
-@@ -1467,6 +1468,10 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- 	if (!adev->accel_working)
- 		return -EBUSY;
- 
-+	/* The last GPU recovery of the device failed */
-+	if (atomic_read(&adev->reset_domain->reset_res))
-+		return -ENODEV;
-+
- 	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(dev->dev, lock);
- 
- 	r = PM_RUNTIME_ACQUIRE_ERR(&lock);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 0a1579986..0453a5e80 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5789,8 +5789,34 @@ static int amdgpu_device_sched_resume(struct list_head *device_list,
- 			      bool   job_signaled)
- {
- 	struct amdgpu_device *tmp_adev = NULL;
-+	bool reset_failed = false;
- 	int i, r = 0;
- 
-+	list_for_each_entry(tmp_adev, device_list, reset_list)
-+		if (tmp_adev->asic_reset_res)
-+			reset_failed = true;
-+
-+	/*
-+	 * amdgpu_job_run() and amdgpu_cs_ioctl() reject user submissions while
-+	 * reset_res is set. Store the result of this reset before the
-+	 * schedulers restart: a successful reset clears the error of an earlier
-+	 * failed one, a failed reset keeps user jobs off the device. Without a
-+	 * hardware reset (job_signaled), keep the stored result.
-+	 */
-+	if (!job_signaled) {
-+		list_for_each_entry(tmp_adev, device_list, reset_list)
-+			atomic_set(&tmp_adev->reset_domain->reset_res,
-+				   reset_failed ? -ENODEV : 0);
-+		/*
-+		 * Order the store before the write of pause_submit in
-+		 * drm_sched_wqueue_start(). A run_job work item queued by
-+		 * drm_sched_wakeup() on another CPU, which reads pause_submit
-+		 * and then calls queue_work(), then sees it too; the barrier of
-+		 * our own queue_work() does not cover that work item.
-+		 */
-+		smp_wmb();
-+	}
-+
- 	/* Post ASIC reset for all devs .*/
- 	list_for_each_entry(tmp_adev, device_list, reset_list) {
- 
-@@ -5902,6 +5928,23 @@ static void amdgpu_device_gpu_resume(struct amdgpu_device *adev,
-  * Returns 0 for success or an error on failure.
-  */
- 
-+/*
-+ * User work is rejected until a recovery succeeds: tell userspace that each
-+ * device of the reset domain needs a rebind. No bus reset for an APU: its bus
-+ * is shared with other functions of the SoC (audio, PSP/CCP, USB).
-+ */
-+static void amdgpu_device_wedged_event(struct list_head *device_list)
-+{
-+	struct amdgpu_device *tmp_adev;
-+
-+	list_for_each_entry(tmp_adev, device_list, reset_list)
-+		drm_dev_wedged_event(adev_to_drm(tmp_adev),
-+				     (tmp_adev->flags & AMD_IS_APU) ?
-+				     DRM_WEDGE_RECOVERY_REBIND :
-+				     DRM_WEDGE_RECOVERY_REBIND |
-+				     DRM_WEDGE_RECOVERY_BUS_RESET, NULL);
-+}
-+
- int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- 			      struct amdgpu_job *job,
- 			      struct amdgpu_reset_context *reset_context)
-@@ -5961,8 +6004,10 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- 
- 	if (!amdgpu_sriov_vf(adev)) {
- 		r = amdgpu_device_health_check(&device_list);
--		if (r)
-+		if (r) {
-+			atomic_set(&adev->reset_domain->reset_res, r);
- 			goto end_reset;
-+		}
- 	}
- 
- 	/* Cannot be called after locking reset domain */
-@@ -6004,12 +6049,22 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- 	if (r)
- 		goto reset_unlock;
- reset_unlock:
-+	/*
-+	 * Store the result before another recovery can run. The emergency path
-+	 * and a guilty job that has signaled did not reset the hardware: keep
-+	 * the result of the last reset.
-+	 */
-+	if (r || !(job_signaled || need_emergency_restart))
-+		atomic_set(&adev->reset_domain->reset_res, r);
- 	if (r)
- 		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
- 	amdgpu_device_display_reset_failed(&device_list);
- 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
- 	amdgpu_ras_post_reset(adev, &device_list);
- end_reset:
-+	/* Under hive_lock, which protects the device list of a hive */
-+	if (r)
-+		amdgpu_device_wedged_event(&device_list);
- 	if (hive) {
- 		mutex_unlock(&hive->hive_lock);
- 		amdgpu_put_xgmi_hive(hive);
-@@ -6018,9 +6073,8 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- 	if (r)
- 		dev_info(adev->dev, "GPU reset end with ret = %d\n", r);
- 
--	atomic_set(&adev->reset_domain->reset_res, r);
--
--	if (!r) {
-+	/* A recovery that did not reset the hardware keeps an earlier failure */
-+	if (!r && !atomic_read(&adev->reset_domain->reset_res)) {
- 		struct amdgpu_task_info *ti = NULL;
- 
- 		/*
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-index 8689a3c93..bcf0e0428 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-@@ -102,6 +102,20 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
- 		return DRM_GPU_SCHED_STAT_ENODEV;
- 	}
- 
-+	/*
-+	 * The last GPU recovery of this reset domain failed. Do not try another
-+	 * reset from a job timeout: it would run against the failed device, and
-+	 * the reset would force-complete the job, whose fence TTM and the VM
-+	 * code then treat as done. Leave the job pending, as with
-+	 * amdgpu.gpu_recovery=0. A recovery started through debugfs still runs.
-+	 */
-+	if (atomic_read(&adev->reset_domain->reset_res)) {
-+		dev_err_ratelimited(adev->dev,
-+				    "ring %s timeout after a failed GPU recovery, not resetting\n",
-+				    s_job->sched->name);
-+		goto exit;
-+	}
-+
- 	/*
- 	 * Do the coredump immediately after a job timeout to get a very
- 	 * close dump/snapshot/representation of GPU's current error status
-@@ -439,6 +453,15 @@ static struct dma_fence *amdgpu_job_run(struct drm_sched_job *sched_job)
- 	    (job->job_run_counter && job->gang_submit))
- 		dma_fence_set_error(finished, -ECANCELED);
- 
-+	/*
-+	 * The last GPU recovery of this reset domain failed: do not run user
-+	 * command submissions on the device. Kernel jobs (buffer moves, clears,
-+	 * page table updates) still run, because TTM and the VM code do not
-+	 * check the error of their fences.
-+	 */
-+	if (job->user_submission && atomic_read(&adev->reset_domain->reset_res))
-+		dma_fence_set_error(finished, -ENODEV);
-+
- 	if (finished->error < 0) {
- 		dev_dbg(adev->dev, "Skip scheduling IBs in ring(%s)",
- 			ring->name);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-index 18e788f0e..6684331ac 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-@@ -99,6 +99,8 @@ struct amdgpu_job {
- 	/* enforce isolation */
- 	bool			enforce_isolation;
- 	bool			run_cleaner_shader;
-+	/* created by amdgpu_cs_ioctl() */
-+	bool			user_submission;
- 
- 	uint32_t		num_ibs;
- 	struct amdgpu_ib	ibs[];
--- 
-2.52.1
-
+> ---
+> =C2=A0drivers/accel/ivpu/ivpu_drv.c | 16 ++++++++--------
+> =C2=A0drivers/accel/ivpu/ivpu_drv.h |=C2=A0 2 +-
+> =C2=A0drivers/accel/ivpu/ivpu_job.c |=C2=A0 2 +-
+> =C2=A03 files changed, 10 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/drivers/accel/ivpu/ivpu_drv.c
+> b/drivers/accel/ivpu/ivpu_drv.c
+> index 247ed6b2ff62a..f1bab656841a0 100644
+> --- a/drivers/accel/ivpu/ivpu_drv.c
+> +++ b/drivers/accel/ivpu/ivpu_drv.c
+> @@ -109,7 +109,7 @@ static int ivpu_ip_gen_init(struct ivpu_device
+> *vdev)
+> =C2=A0	return 0;
+> =C2=A0}
+> =C2=A0
+> -static struct ivpu_user_limits *ivpu_user_limits_alloc(struct
+> ivpu_device *vdev, uid_t uid)
+> +static struct ivpu_user_limits *ivpu_user_limits_alloc(struct
+> ivpu_device *vdev, kuid_t uid)
+> =C2=A0{
+> =C2=A0	struct ivpu_user_limits *limits;
+> =C2=A0
+> @@ -123,7 +123,7 @@ static struct ivpu_user_limits
+> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
+> =C2=A0	limits->uid =3D uid;
+> =C2=A0
+> =C2=A0	/* Allow root user to allocate all contexts */
+> -	if (uid =3D=3D 0) {
+> +	if (uid_eq(uid, GLOBAL_ROOT_UID)) {
+> =C2=A0		limits->max_ctx_count =3D
+> ivpu_get_context_count(vdev);
+> =C2=A0		limits->max_db_count =3D
+> ivpu_get_doorbell_count(vdev);
+> =C2=A0	} else {
+> @@ -131,7 +131,7 @@ static struct ivpu_user_limits
+> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
+> =C2=A0		limits->max_db_count =3D ivpu_get_doorbell_count(vdev)
+> / 2;
+> =C2=A0	}
+> =C2=A0
+> -	hash_add(vdev->user_limits, &limits->hash_node, uid);
+> +	hash_add(vdev->user_limits, &limits->hash_node,
+> __kuid_val(uid));
+> =C2=A0
+> =C2=A0	return limits;
+> =C2=A0}
+> @@ -139,15 +139,15 @@ static struct ivpu_user_limits
+> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
+> =C2=A0static struct ivpu_user_limits *ivpu_user_limits_get(struct
+> ivpu_device *vdev)
+> =C2=A0{
+> =C2=A0	struct ivpu_user_limits *limits;
+> -	uid_t uid =3D current_uid().val;
+> +	kuid_t uid =3D current_uid();
+> =C2=A0
+> =C2=A0	guard(mutex)(&vdev->user_limits_lock);
+> =C2=A0
+> -	hash_for_each_possible(vdev->user_limits, limits, hash_node,
+> uid) {
+> -		if (limits->uid =3D=3D uid) {
+> +	hash_for_each_possible(vdev->user_limits, limits, hash_node,
+> __kuid_val(uid)) {
+> +		if (uid_eq(limits->uid, uid)) {
+> =C2=A0			if (kref_read(&limits->ref) >=3D limits-
+> >max_ctx_count) {
+> -				ivpu_dbg(vdev, IOCTL, "User %u
+> exceeded max ctx count %u\n", uid,
+> -					 limits->max_ctx_count);
+> +				ivpu_dbg(vdev, IOCTL, "User %u
+> exceeded max ctx count %u\n",
+> +					 from_kuid(&init_user_ns,
+> uid), limits->max_ctx_count);
+> =C2=A0				return ERR_PTR(-EMFILE);
+> =C2=A0			}
+> =C2=A0
+> diff --git a/drivers/accel/ivpu/ivpu_drv.h
+> b/drivers/accel/ivpu/ivpu_drv.h
+> index a713f3645bfd1..d3b7f5ee6d51b 100644
+> --- a/drivers/accel/ivpu/ivpu_drv.h
+> +++ b/drivers/accel/ivpu/ivpu_drv.h
+> @@ -131,7 +131,7 @@ struct ivpu_user_limits {
+> =C2=A0	struct kref ref;
+> =C2=A0	u32 max_ctx_count;
+> =C2=A0	u32 max_db_count;
+> -	u32 uid;
+> +	kuid_t uid;
+> =C2=A0	atomic_t db_count;
+> =C2=A0};
+> =C2=A0
+> diff --git a/drivers/accel/ivpu/ivpu_job.c
+> b/drivers/accel/ivpu/ivpu_job.c
+> index 3d1ba1aa7eeae..033ad13124571 100644
+> --- a/drivers/accel/ivpu/ivpu_job.c
+> +++ b/drivers/accel/ivpu/ivpu_job.c
+> @@ -219,7 +219,7 @@ static int ivpu_register_db(struct ivpu_file_priv
+> *file_priv, struct ivpu_cmdq *
+> =C2=A0
+> =C2=A0	if (atomic_inc_return(&limits->db_count) > limits-
+> >max_db_count) {
+> =C2=A0		ivpu_dbg(vdev, IOCTL, "Maximum number of %u
+> doorbells for uid %u reached\n",
+> -			 limits->max_db_count, limits->uid);
+> +			 limits->max_db_count,
+> from_kuid(&init_user_ns, limits->uid));
+> =C2=A0		ret =3D -EBUSY;
+> =C2=A0		goto err_dec_db_count;
+> =C2=A0	}
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261215-b4-ivpu-kuid-e67f2cf6b1d7
