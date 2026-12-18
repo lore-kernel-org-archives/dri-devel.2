@@ -2,93 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780EE606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D07606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKP0My64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeoTvL/r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DDFE410F1B8;
-	Fri, 18 Dec 2026 01:30:49 +0000 (UTC)
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com
- [209.85.210.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A11AE10F1B8
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 01:30:43 +0000 (UTC)
-Received: by mail-ot1-f49.google.com with SMTP id
- 46e09a7af769-86473d9d91eso662067a34.3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:30:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797557443; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1489A10F1C0;
+	Fri, 18 Dec 2026 01:31:41 +0000 (UTC)
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com
+ [209.85.210.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A3F910F1C0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 01:31:34 +0000 (UTC)
+Received: by mail-ot1-f42.google.com with SMTP id
+ 46e09a7af769-8652e4a214bso107864a34.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:31:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797557494; cv=none;
  d=google.com; s=arc-20260327;
- b=JgTtuLJEOnDEHq7Ho7Kq7CBUW8wEKlOQlagCUPV9YSOsXzInOlZnhkvwoowLsEBfWm
- Y0dwhL9dYuZzo5AGglR32rV/uodPxTtcbk572ZTaFo7+oD7sgdLAMQxhLR3FQ6lWLbIO
- /qlrAzd2GJPHAWX0ldS4b9zMU1T8PO604CvLc95yWxGMkWlKezbjs+up/6PGHAnni3zA
- 9JA3JlyEE5QyVM24oaBr4I5TNJ8thPNfN6ZtOihi4PzdBW/uBTccC3BNk3Ho9v186/TZ
- 3R/8O+zguzvLZ5WjF+GuuOJOVMdb+lTPR4mHPiG1bjnKBTl7dD5M3KArJxTUgT2YxH4Y
- 8joA==
+ b=ejYTAfmIw/O31rB4N4kgVM76vxyPUeuQslvC3f8v+x5x6ykwrjlHA2YSYMk+ivY9kx
+ InwiplRu2duAYzz/ns8qgInjLRMi+8cngFlJ8giEsdzeI28wGjzRCFSRD5rCax6Swwhv
+ /8e0901lq29ok/mSAuYkZ/2LPUwsSo6BILpYJ9SGPfYsthiD9bXygoo3dkVvAVTxPf/e
+ M0xi3XnwInZtB0kVrAzIbni9ROx1YoZchrCWTHSpnlghUdWF97HoMJSlhTshstUzYCpW
+ 2roJLSJAiTmbrUfunAlBUH877IDIk8z2RrHgAnalgUkqiM3Lnr0qDszlBYyw8w/rIq9S
+ mALA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=BbKlCioDG+g7Om7PI9OmEeNVUSRKyDcmyHYlGBXnK8k=;
- fh=0x5ci1NfwjSpwMKEdi8Qd3iQKOdTys7b0G3kcMO8Cqw=;
- b=O6UwTlQsZ7RUrT7iyAcbtlu0ZHPc6DZ3MUySM3zsNoUDjpHZIpnoe+c42DKWxbvUs/
- nQlg7thKiPztakZ10hSRxnmImwmoO4tv6I3wUr7QxP3cyYyz93mY2k4cqqUQXA2T3cyD
- pJCAS3dGMZJmzR7LiRsreAIYXR5Emv5XkD9U76KjUMHll8IlQhN0FEcYw8+Ft7oP9I45
- kzTzAwlRVQZUdVyYKAlwrTFYIXeYb3pYiAhIend0qA8yGlvgoxCTOO4F0bA8aItnFwWA
- uhWNLwunDKCDci/tN7mxNUDETVi5sjmEPGz8B9FR5BhCraHQh24l6/zJpNjTORAP4ID5
- ctnQ==; darn=lists.freedesktop.org
+ bh=hW1gboe/ad5pcpwW0Ndxp+lr1Yo9thzXL43o0MJGoJA=;
+ fh=CZAakdDhA0T3XxNSLeGAvk0ksMuQRlVnTk7PXPtSu5Y=;
+ b=CCMXceMx0jyHRS4c3TpGTumhjvhNHZ39Ti3vBI1WelL1TL4efU+/vcTemealwL4g0L
+ KskC//aqiEvEByoP0StXk3P+2mP7OIUFEFvsD88/U8Pgh9KkxpvL453J08tUluaaj6h9
+ 1omETTh57i+H2Vj8sTmVDU+FIVxYohkIXtVTPFFwiEuYLEGc1lu9kewNZ439Zj9OBnm9
+ ijQtBk5UTdFYK5KCXJGYJZ6WB/i7+jx5Ok//W2+heh+IigBBYiilH8Zs2Hl7z+WKD37q
+ LjuG4IkQvZUyXVcyezqExlDYKTuBHHSjA5FuOuMVNsAa4DlJxI7vZZw05swnXQK1lwiQ
+ alWA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797557443; x=1798162243; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797557494; x=1798162294; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=BbKlCioDG+g7Om7PI9OmEeNVUSRKyDcmyHYlGBXnK8k=;
- b=nKP0My64wc4ozvIfPXNevTs2E+JpfzkXcpa+2/7j1+PRKzvWy/5Xc0A0d4rXKpc3mE
- HszIpNd7sJc2uIoU1zRSSZm7LJtlfPjIwAEl4vpbRTuikhT3uJtQse1zL0ug9XuCQyet
- 9CXbx+VomYe+1esmieCaNmH/fAtqUpUX8aT8O+h/x0cXLvzFI/fBrXHT5ISbAgpFgri0
- Jac1840VLo1YsfjI6cCGw4SfUZJIYaJa78xx4ZtVIawdysDfYczFw1NJ3VScPa/8JBLq
- Y8fGyyCOjARqAZxAog+z9xlDtyB4x1L/wASoDIED2KrRjC41xx4n4SIiW68/nDQfvKIb
- GAXg==
+ bh=hW1gboe/ad5pcpwW0Ndxp+lr1Yo9thzXL43o0MJGoJA=;
+ b=KeoTvL/rm3CkXY+4oWJvJpLsihlRAFNCZe9LBf/cx5uK6s6kp0bUudrYQZsq0mk9RC
+ taxoNOoYfKa/ZLl2f/kTT9LLfMXxF+cOFqpXd2jdfACBqA9c5ZM2+ZhMMRdD7zQJFwdr
+ fBO6ndPrRYuCsfgNxpWnUDSJcQpxM8rYc1fp42Vadx+MjwKodM1WWGQHYqP6r/ItMjpO
+ Jf0isHseNtyUuUTuf21oCmVxEiFJaM+iyyGQCYMAl6Ns7uHxfuIxcZlqyl8GTt7HEptI
+ MGCXOLjbva0eJ1T30e6C6DlZnJvvN8WOvBKtrEC08v/egcZoz7VvyWjAQdPBauptK1MV
+ frjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797557443; x=1798162243;
+ d=1e100.net; s=20260707; t=1797557494; x=1798162294;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=BbKlCioDG+g7Om7PI9OmEeNVUSRKyDcmyHYlGBXnK8k=;
- b=KbwlUzQf/aBuOnqACLf1NY0ULhFSs0gjKK8FjyNCmMnFYjgsqVbnrSlQIZ+0qc/pAX
- 5ay0a0ZfxtxOBsDMOHPWBXDjOb5Lq+TGTX6RR9Bn9VUeXdUPQ2zXrY+m0YN79XLGXfmX
- xjxuqWSwz/dv9GLLC7cGrZcJxEs0kqzJ5XLnUX/3yiWKSiPwHtzLHhQj72h9dcwngOld
- u03LH+HtapqGcO2z2tXhsbf+6o2HXqyK//JLn86NHthMs2e5qhaExKCZdzgFYoobHh8C
- 8Tn/SWcq+/TYTg5qQZbTcPrnOvPWH69Xv0e44ld7Ysvx9TQnVWFR80f4eFBMsyclSn7Z
- Vm1A==
+ bh=hW1gboe/ad5pcpwW0Ndxp+lr1Yo9thzXL43o0MJGoJA=;
+ b=gyoTKSP20pa2spgem9ZrTrmhKk4OWrY8bFfuoViSIBuwC+TbwHoRkAsUAgaJi1ejJl
+ DoQfuOVqXlneIGF5trRTQOJNjJePxj9VVmO1Fu+B/hwt82YfoMhTODO76YsMDQlZgPrq
+ u2GOurKmJVi8qWhAjARoKUbnbFV6WGPELNZncO5id+E3iaadWmNI+JjVbiCJBhhbOZXx
+ WEK4BaRToCRRrB0/466MBRrMHV4f+KmOaICZ8qrKy0RFKxZvJysrNrInaV4UEs8TZU7m
+ g2FVgUfbqxvzp82cP+p2NMHgdLKdYXYgGkq3d78qTPW4BFZFOvMkIfUiAbfVnbRjdJv5
+ nfVQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFI2MGKWmCFL+Yre5F7FehtP/liVrfG0T8zKY+MYiFLD3t1bw3ZIYTCvkyCKmQYxcOGaMgzfWKTdYo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF5gts9P4SmcHZ1ACUiuU1Pdd9JlABHw6a+uLWtTrjHWjtuapoP
- 64npBYYbIkyZ497r/h6lg1M9MJYKa8zIfEuWIB0arjBpBtmzwk3WDnzDG5WorZWvzduMfTp6yA6
- h5e+c6ZB+prUdP2ptruZPEfJ5JG4IY8Q=
-X-Gm-Gg: AZFdTZft5IzHejA/GrjhADb2/EEPF9OWJDY2RJFENg8s3E9HRS1RUeGW0BmiLxTMCIy
- 2evUYmZgMBFE+YYkAGNpkvuW71MO6dY/eE0DZDMAcHqlvU40j7lu9nvSIlpdL/SIxkHGpV9/xH4
- 7CFeo/VWNitV7pw7WHX3t23tpbSNdBIdNIKZ3zSrXVFdCU9jddrEZhVKf1M1y/7JbULb2NYElZf
- /vbwa2eTZF/1YHuFT/OiDlltKr2J6Igt8Z0USX0Y/zJBfeWx+wcc2vfQbxt7I9SyT+yUn/TDnWM
- esMjEW1ltpXpOSM0+UtfCmpzBr3Ty4P1D1UvyHHBN2OLgxWHDuY5yEmXmcrkpPzaYCjLS1FQpWy
- H5VF0dwxuPaFRpM0ld4gGaa/hdLOTV2WhBaouHTbg7MDVgFN3kg3+tUC4IWxUDac+Im/KBSF5X4
- Ef31qnCcfnSOr8TwcwJj/9jRHxx8qKS6+dii+rNm+q9oizcOKblA==
-X-Received: by 2002:a05:6830:681c:b0:861:5b84:4fab with SMTP id
- 46e09a7af769-866304ac26fmr2861524a34.27.1797557442472; Thu, 17 Dec 2026
- 17:30:42 -0800 (PST)
+ AL+hErHZBiu9im2naVMoTTeqHdaetArxULp296o2E5jyp/cnVpOqn5zpeIpSIqGHFm3U1dfaKYCTiOB8Emc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHfql01fOkH9DYBE86qK2Li54AVu2K3wYnoCduWtkqGIndQMVfp
+ 3grpil9iTLYrrPptQG/FbAbBPY6i3BqFxAtagTELMlI15PVqU8+4KRAnPloKQDwJ/+ZImrG6MWR
+ xSqUkJVdwaQZ3lSQcxlMTjXajb5++duQ=
+X-Gm-Gg: AZFdTZdkXIOcayGqPO4D2Ohp/1dFz5GDEkT2HO+gEbpy0BHHBVsXRl1q9gYHKiKXpQK
+ 0OcVzAw2beddAxHPeSlYRDFkpIHhUdW6uAKoVAQpPvOT35ap+Xyk2WcoBGN3sWFGsZRBT0BMHoX
+ M/SmY04dYhdqX1IPUJIliNpkQEbyAvIefSEzOPPheqhGHMYw+HuuDyKdrxg4dM1gm36hHM1xLi8
+ ox71rRCWM60ieljpMUsX2IBdJfQ5GdQSO353zrPXsQ6K4VNBceTETnA4Zy6+lJh499dZXgqlrcY
+ tA6cSic5wsxfuhpg2P9FEmzBoy+VgIdmHnHXM64dXuq3PouKIsHp9C+Zd9udOzwdlugijdGTfFw
+ TKsnYyBpy+hdBQhtTL+5cXE55JEzGGicAmgEK06aJhaSiA+ICcsecTUVTwPwkkgptXQCaEOGP14
+ mgyGjbE/MaYmv78DoSCQU=
+X-Received: by 2002:a05:6830:2705:b0:863:43a6:244d with SMTP id
+ 46e09a7af769-866304f1d28mr2362116a34.5.1797557493230; Thu, 17 Dec 2026
+ 17:31:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208085104.2881023-1-wirsbf@gmail.com>
- <20261208095633.2973963-1-wirsbf@gmail.com>
- <179748699816.117346.71334272489562196@gmail.com>
-In-Reply-To: <179748699816.117346.71334272489562196@gmail.com>
+References: <20261208095822.2975972-1-wirsbf@gmail.com>
+ <179748700107.117346.8557648641275144343@gmail.com>
+In-Reply-To: <179748700107.117346.8557648641275144343@gmail.com>
 From: Qiang Yu <yuq825@gmail.com>
-Date: Fri, 18 Dec 2026 09:30:31 +0800
-X-Gm-Features: Aa3M54pjamvgIvN3_x78mvXhqeS4bqEQQ4Usbn-DsyT9460bY9Uu5kq54YoNO-g
-Message-ID: <CAKGbVbtf_g7oH0BETtcRSArcBDAxFuX-0iS9NiH1vf5kL4dw_Q@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] drm/lima: fix crashes and overflow in error task
- dump
+Date: Fri, 18 Dec 2026 09:31:16 +0800
+X-Gm-Features: Aa3M54pJy41HY0w2Sn0WCqEBaIPtusvDez1dhiXQzNqtsN3uDKVgRI_Gk08blj4
+Message-ID: <CAKGbVbv8DvwFa4nw+B81sXRfYuYz9HDCSxsTE4nrwyt98NdLHQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/lima: serialize heap buffer expansion with bo->lock
 To: Li Sheng <wirsbf@gmail.com>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, 
@@ -116,14 +114,14 @@ X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry, I didn't receive the patch 2. Could you resend it or this serial?
+I didn't receive this patch either. Could you resend it?
 
 On Thu, Dec 17, 2026 at 1:56=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
 >
 > Hi Qiang,
 >
-> Gentle ping on this v2 series. Please let me know if any changes or
-> further testing are needed.
+> Gentle ping on this patch. Please let me know if you have any feedback
+> or if anything needs to be adjusted.
 >
 > Thanks,
 > Li Sheng
