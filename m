@@ -2,83 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C9B606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A00E606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cHpoY2gd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hyL8GfHZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BB8410E67F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FE0610E668;
 	Sun, 20 Dec 2026 11:04:11 +0000 (UTC)
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com
- [209.85.215.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B00C1138B9
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:42:46 +0000 (UTC)
-Received: by mail-pg1-f178.google.com with SMTP id
- 41be03b00d2f7-ce3ecf37de5so1617000a12.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:46 -0800 (PST)
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com
+ [74.125.224.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6613510E4C9
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 17:18:45 +0000 (UTC)
+Received: by mail-yx1-f43.google.com with SMTP id
+ 956f58d0204a3-680bbcc9b6dso1754643d50.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:18:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797614324; cv=none;
+ d=google.com; s=arc-20260327;
+ b=YZgrj3uBJzjTtIItt/MZ58/MTZ1hRJGFZKLM/XQJPvLluZWs/aaP/WzYmGhq5XzvCI
+ gBgU6SRXSdC8wvdtT+XzUv6oKPx6ZJSa8XsWvGYyvpsQ4OadCdZaegL/xVe2VeL+PQHL
+ XSY5KE3NX3tAhado5cONBmpy3xK7ALem6SLIosTMMhIZWLM9w6ROy3qy3vwf2PbN/emu
+ cmRB6XsiXRT6bj/qZW+Wpdzwcdyl/+A8n70n9HwQBpe/Nyc3K7oGe0VKNGXvnIZYByJY
+ 2s8NXenaHPjmcoSypq+RhCwjYn0RgAwIVdDGNNhTjxXydZRqpkfxkpuOUB9ksOrGukol
+ G6nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
+ fh=kSiJ8bG06/83cLQMOnEIDfvGb4DXOLeU8+FDaJypH0E=;
+ b=rDZLMBLFrSkvVV/GK/O13K0ZwP842eF9XREKUYGoumX4OZq8SGeMyqjvUzF8Lfh4xK
+ 01gYLd/rRulBSu3FINJdsuheikiysygBRdw1/KFgSp5Da2aJCAe8fV9Y3uF4Ihd/S7fz
+ saORW4M3wFeDvG166pjaiJ/W/8xPhGMkD0X7T9/Am7YTzDXlhuUXusYk/Ajq31aK4oz7
+ pawgOwwvWQWnjuFyWrVqOKLC7qEq2F3bazSOpxMMIEgicZOkaPdrRQar6o4QLpvjQ/oe
+ TFaWM4NswpI+7jKgMsnSNL4wXKJ6mDvOtv8D57oimaLn3jgIZo3AZElXR6mDuRAlpOZe
+ rHBA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797612166; x=1798216966;
- darn=lists.freedesktop.org; 
- h=content-type:mime-version:message-id:date:references:in-reply-to
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=SEnsDE8ALR1ggfU6DwTj/sVIZJXse2IQYfib4rh1plY=;
- b=cHpoY2gdfbqCZwNGbhMvj4VSqHofHxqMyI/YxUQlyWcnfITRIvopEoPIQOBUbtymEx
- 3J4LLe28RoIQHS+TBzMnetUQcqOvnaSPKUeqbXp2dFzHnXD2Q0SraOReT3Cc0e7MWNpT
- jqVuktWt193zN2VtbURGGKFw6Rem3cTLC39wOnS6qJ5Fdtbu34yGqhROIOsxDrvlsy7J
- Y4nk4M5JIHWwvVHgeV9j9az29lAaunYuDj5FtbXJajb1+GmUG3XCBWsjceclZSvXdbu2
- m8Ijli105cl8Ms2k6v/zuB5xH4B4FJ3b8W35MmaXTXuPJc7eiDXuBlhAkVk1vEeXpkoI
- 0xWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797612166; x=1798216966;
- h=content-type:mime-version:message-id:date:references:in-reply-to
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797614324; x=1798219124; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=SEnsDE8ALR1ggfU6DwTj/sVIZJXse2IQYfib4rh1plY=;
- b=bU7DPGpfGXJWccM52X1B9/6qG3Aej1/MNxxfAROWibpKyzjrq7RvPjp70CGUUdpWOh
- hi4YpSrJlH0RPHC8yZt/Ciljkj6ZOdIVcqXe4mSVWHEisSbcnDa0yIi3NvCHuTHmMTbH
- /0TP8Aw6jb7wEjXBtIHn0Tr2R+MrB2fhEeWnSkJe7WpIrScr86e9ObH0r8sJb+Kg1pVa
- JylT+wv4snhbm+fg3r94EN6lkbBzeiMsQKUDaTWjQ9x9ZLCfehtBo7RngF0GlzBovbxj
- ygEo1zJJAlcme7+wAPkp0iO+tHSgqcnc4cX9rwivOL0le5dH3QXSDvOS5GKEYgdkCgYB
- Vf6A==
-X-Gm-Message-State: AB4q+uG0k9TwVhvKCgsfHOY+lGUFqs0LRUuqW0NwGTFxpdwXiixnxF0d
- P6tWKWAzpONQlIJQK+jQspL0zEZxUQFrdhD8R/uBjW6pvOioZIpgk/0hpoH05qjKhYI=
-X-Gm-Gg: AZFdTZfEQfm5hSmxUIDIp/C5NiqyGmWv3MPUOYX2OxydZJGIwsmo8ozFy6W5hEwvQ23
- 9A5s1TpojuFQz1TzLM6+37YrcOwK96E0oSi7Kbtsxm6TdiHDLrBzswGh0j1cZ0rFysgx6utrhL/
- TlY/nO02NacyaWiLbakT9GfM9fXE6pJvK8ncCr46kkOYiFGFBv9eF3EhbA4L3leVkmxvn3RR7gh
- jppxh1xasiYrl3sLwdWuzlh44Vi1soDKApuUsqo31MT/jcCrh9kSyFHN7thxl7xBpp89COcpnpB
- noO8XxQxHoffFNtUlS8VbBMuWsjseAmPnYqAH+EQklif4r+YMsxV9dg37+MOfq0X6y33SuRXj9x
- kJLM3lJyMAr1NIHoBX+g2AnXSXsauy6TwKQ2hiW38aS7RfbkoNhGx5guTB5xS0TIiUZWMhGlYRQ
- vg8xWckYnX/WAsDJ6k86CDX9HjeeJJhBZh4m9CNf9oquQ2aLmjOqS6JNJHGx9BnjefWTQrQ7WPn
- h9vmpMl4hT0nhOUeDDqAQ0B9PLZ1d+Be/S8NUwxKVnUeMOkVUefW356hpY4H5qh+tWvH1GoZMKR
- rbpusAvgM0BgsjwnQL90fU02f7RqyGvAH+A5fNpiIYH8VaU=
-X-Received: by 2002:a05:6a21:4ea2:b0:3e1:d13f:5fa9 with SMTP id
- adf61e73a8af0-429ea498541mr5769484637.73.1797612165748; 
- Fri, 18 Dec 2026 08:42:45 -0800 (PST)
-Received: from localhost ([71.212.200.170])
- by smtp.gmail.com with UTF8SMTPSA id
- 41be03b00d2f7-ce3e1323b1asm8910221a12.13.2026.12.18.08.42.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 08:42:45 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Andreas Kemnade
- <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, bparrot@ti.com
-Subject: Re: [PATCH] drm/omap: reassign hw overlays left stale by
- suspend/resume
-In-Reply-To: <289ec1f2-63e5-4233-b255-c0581a3e6b24@ideasonboard.com>
-References: <20261111224015.2003c9ba@kemnade.info>
- <7hld5ql626.fsf@baylibre.com>
- <29b8f72c-f6db-4e76-8a8e-a838088e974a@ideasonboard.com>
- <20261217133941.499fd198@kemnade.info>
- <289ec1f2-63e5-4233-b255-c0581a3e6b24@ideasonboard.com>
-Date: Fri, 18 Dec 2026 08:42:44 -0800
-Message-ID: <7hik0qk0aj.fsf@baylibre.com>
+ bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
+ b=hyL8GfHZbjFSzJfD2ziA7QtLkH3fmB5986jc2iBcojCecw6jXTHxaFjHk+9TypDN/y
+ s/QV0q7PIr51CX8+siqoclLj9eXIiKjJA4R/hHNaFNoBNXBh9XdC21/OQihziDl74MD7
+ Er/PmnR0daoqp9aeQ57ZrH2GKZpiCY6/Lq2EuyLqFVxvimMQPrc505O1N4qY6RK6CA3x
+ 6DDvgMPc2YBe3hV4OrZ40TahiEmozU6Q3RnZ4zSdbzC3hGch2AXRaUO0Q/x6AjhrU7fJ
+ WgLycuyCLyg14DH+lPySaYgm6R08rBYy89/SHk95UkHOv+6pjDHnn22y+53z5uztQsq8
+ qmOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797614324; x=1798219124;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
+ b=FVU+MHzPviBdu0zt0F7lpAAhxaGk6QRUOdaBn9rcdKC8bAG1bImr0Vlvxhfb494uHV
+ MUxiIwbFtkcpDsiYkcBGqRc4c78B0kaNmMnvm31DZNfmycwQ+VfHfGo66/mdMS7Xev5d
+ ZTd9CqAE4woTHorvdZDJYGGtu+qRG3Wx2Tx+ZrBqxez/pSD9MvCscr5MSX7OK2Ts4leC
+ ZMzrPNu/W0nAA7kxAm8I747eGyCCgoDUaLLzpN2t79i9bNP10efE+T7PYFeMyOk0eJYq
+ g+Zfavxzbf7tSQ+0k8N1XH89Mtc4KDTfnRXUsWSRHiT0MNglcLXwKiYrIjgC9YErDBmG
+ ZhqA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGPjvIG98eslkTKUKG7TPXiCTchZ/Nxl6snPPLIp79DaGOOIlZxkZfo3NMy6AMKWRjPZ6n3KqIDuS8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFnpSSMKRvVgvCQjY2BjTjZpYunbqXBrXLxO69HlAPAfTv9t6+k
+ bXosYI7kd8T1vacJlLbYWXbLfEuokhbKVkQozPxIiayZEfdAGVU5JzVoXXFbGDufGKJ2X+Z7+oW
+ RyJuMmvsaiWoafyhln18kALOp1CRgIf0=
+X-Gm-Gg: AZFdTZcKajLdz+KJCUp9Ak6jgYXXY6qZJ4JMjZQiGbf+EGSqV0Y/rSDfJb/VxhglXbw
+ Bk9Ydx+Oy5ovi4y1MnsPzYM6CU3wzGcq+rbQqQBrKM5vzw/xCECOlLBqxgtQymwcpFiXdZSpvdx
+ OCgxOqc+IjavKcfGeyT5H6PWPbZpOMFgZIhkgdBvUWOgT/N0+1F/z3CNnHEDE6G/fUfmtrXNoJy
+ dnV8bzdgI5I2/HacgU80nakud/BU6suGQGz6LVBG/CXCCcE69QIdRrCkyb1lzHcdVwwXHjuSOew
+ 80t7amgz8OtfhfAEa+E2IOqvcjLsWiE209k72Y+0Mkk8QkWBeeFPeWTndvjNuUwUt92t1LuqGqk
+ 9qfjmMv0wMRgSQbsKyTQTKPHoA1NLiAEIo6k4w49BXmFulep1WmXDMtRiBOZ/8JhmuiamLHhA4w
+ GlfdgUrCvYFm3SR5asJ1IXb9/sWQDYfj/6uWO1ZHApmgEPJ0El3rWnzNzJOUwhej3yLQah
+X-Received: by 2002:a05:690e:118b:b0:67c:3484:f8e6 with SMTP id
+ 956f58d0204a3-680bd5c153bmr2608701d50.38.1797614323897; Fri, 18 Dec 2026
+ 09:18:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+From: Joel Winarske <joel.winarske@gmail.com>
+Date: Fri, 18 Dec 2026 09:18:32 -0800
+X-Gm-Features: Aa3M54oCmb-hLomRgbotAmVWnxZLyZt24zEYla0-d9iEwOVw9MO56Y2-tXYR2RI
+Message-ID: <CABKMkPKrTXy6TkHyEBe_Wz9WGS0CqJA8jgjqhX=d-dXrdVSccA@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two CRTCs
+To: Oarora Etimis <oaroraetimis@gmail.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,59 +111,126 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tomi,
+Hi Oarora,
 
-Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> writes:
+Thanks for the quick fix.  I tested v2 in a QEMU VM on Fedora's
+7.3.9-200.fc44, building vkms out of tree with and without the patch.
 
-> On 17/12/2026 14:39, Andreas Kemnade wrote:
->> On Thu, 17 Dec 2026 14:10:24 +0200
->> Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
->> 
->>> Hi,
->>>
->>> On 15/12/2026 21:03, Kevin Hilman wrote:
->>>> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
->>>> but not omapdrm's global state.  Suspend's disable commit releases the
->>>> planes' hw overlays from the global overlay map; resume restores the
->>>> saved plane states, which still point at those overlays, and
->>>> omap_plane_atomic_check() keeps them since nothing seems to have
->>>> changed.  The map now says the overlays are free while planes use them,
->>>> and the next suspend warns when it releases them again:
->>>>
->>>>     WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
->>>>
->>>> Drop a plane's overlays in atomic_check when the global map doesn't
->>>> assign them to the plane, so that a visible plane gets overlays assigned
->>>> again.
->>>
->>> This sounds a bit odd to me. If the issue is that suspend/resume messes
->>> up the state, shouldn't the fix then be at suspend/resume? Why does it
->>> have to be in atomic_check? So why not clear the overlay and r_overlay
->>> at omap_drm_suspend (or resume).
->>>
->> I think the issue is that the overlay does not come back after resume, because
->> at some point an old state is restored and the overlay is not moved around.
->> Do not find my logs at the moment.
->> But with this odd fix this all seems to work with OMAP3 + DPI/SPI Panel.
+- Debug kernel (lockdep), two-CRTC configfs device, 600 flips per
+round: without the patch, the recursive locking report on
+vkms_out->lock on the first round.  With it, no lockdep report in 8
+rounds, with CRC capture running on both CRTCs.
+- Non-debug kernel: the unmodified reproducer did not hang this time,
+with or without the patch, so I widened the window.  I added mdelay(1)
+after the spin_unlock_irq() in atomic_flush() in both modules, and a
+random sleep before each flip in the reproducer.  Without the patch, 6
+of 6 VMs locked up in the first round.  With it, 6 of 6 finished all
+1600 flips.
+
+Tested-by: Joel Winarske joel.winarske@gmail.com
+
+Thanks,
+Joel
+
+On Fri, Dec 18, 2026 at 5:26=E2=80=AFAM Oarora Etimis <oaroraetimis@gmail.c=
+om> wrote:
 >
-> Yes, I didn't mean the fix doesn't help. I meant how the fix is 
-> implemented didn't look good (as in, what I'd try) to me.
-
-Thanks for the feedback and suggested approach.
-
-I'll fully admit to vibe-coding this since I don't fully understand the
-architeture of omapdrm.  I'm simply working on getting suspend/resume
-stable on some of these legacy OMAP devices, and this "worked for me" :)
-
-I'll submit a v2 based on your suggested approach.
-
-Kevin
-
-
+> Hold vkms_output->lock across event handling and the composer_state
+> update in vkms_crtc_atomic_flush(), drop the now empty
+> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
+> lock.  With two CRTCs in one commit this avoids the old begin/flush
+> split re-enabling interrupts while the second output lock was held and
+> deadlocking the vblank hrtimer.
+>
+> Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders v=
+ia configfs")
+> Cc: stable@vger.kernel.org # v6.19+
+> Reported-by: Joel Winarske <joel.winarske@gmail.com>
+> Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLr=
+Mk9E5V8jMf5Q@mail.gmail.com/
+> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+> ---
+> Joel's configfs two-CRTC reproducer triggers lockdep on
+> vkms_output->lock, or a CPU stall in the vblank hrtimer without lockdep.
+>
+> Stable backport note: v6.19 uses struct drm_atomic_state * in
+> atomic_flush(), so context adaptation is needed there.
+> ---
+> Changes in v2:
+> - Also hold vkms_output->lock across event handling in atomic_flush(),
+>   keeping event_lock under it.
+> - Link to v1: https://patch.msgid.link/20261218-vkms-lock-scope-v1-1-f013=
+90694a12@gmail.com
+> ---
+>  drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++--------------
+>  1 file changed, 2 insertions(+), 14 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms=
+_crtc.c
+> index ab8ef23d93c4..42c278760f4b 100644
+> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
+> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+> @@ -159,23 +159,13 @@ static int vkms_crtc_atomic_check(struct drm_crtc *=
+crtc,
+>         return 0;
+>  }
+>
+> -static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
+> +static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+>                                    struct drm_atomic_commit *state)
+> -       __acquires(&vkms_output->lock)
+>  {
+>         struct vkms_output *vkms_output =3D drm_crtc_to_vkms_output(crtc)=
+;
+>
+> -       /* This lock is held across the atomic commit to block vblank tim=
+er
+> -        * from scheduling vkms_composer_worker until the composer is upd=
+ated
+> -        */
+> +       /* Keep event handling and composer_state update atomic for vblan=
+k. */
+>         spin_lock_irq(&vkms_output->lock);
+> -}
+> -
+> -static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+> -                                  struct drm_atomic_commit *state)
+> -       __releases(&vkms_output->lock)
+> -{
+> -       struct vkms_output *vkms_output =3D drm_crtc_to_vkms_output(crtc)=
+;
+>
+>         if (crtc->state->event) {
+>                 spin_lock(&crtc->dev->event_lock);
+> @@ -191,13 +181,11 @@ static void vkms_crtc_atomic_flush(struct drm_crtc =
+*crtc,
+>         }
+>
+>         vkms_output->composer_state =3D to_vkms_crtc_state(crtc->state);
+> -
+>         spin_unlock_irq(&vkms_output->lock);
+>  }
+>
+>  static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs =3D {
+>         .atomic_check   =3D vkms_crtc_atomic_check,
+> -       .atomic_begin   =3D vkms_crtc_atomic_begin,
+>         .atomic_flush   =3D vkms_crtc_atomic_flush,
+>         .atomic_enable  =3D drm_crtc_vblank_atomic_enable,
+>         .atomic_disable =3D drm_crtc_vblank_atomic_disable,
+>
+> ---
+> base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+> change-id: 20261218-vkms-lock-scope-77f74f231121
+>
+> Best regards,
+> --
+> Oarora Etimis <oaroraetimis@gmail.com>
+>
