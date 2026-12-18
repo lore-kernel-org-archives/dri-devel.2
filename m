@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144B8606A33A
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 04:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAFE606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 04:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYPzH8x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zh9v/xDs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F0F710F0EB;
-	Fri, 18 Dec 2026 04:44:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C932B10F09C;
- Fri, 18 Dec 2026 04:44:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 734EC10F0E8;
+	Fri, 18 Dec 2026 04:44:59 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E67510F0AE;
+ Fri, 18 Dec 2026 04:44:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 99CDB41861;
+ by tor.source.kernel.org (Postfix) with ESMTP id 1ECD3612AB;
+ Fri, 18 Dec 2026 04:44:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC971F000DB;
  Fri, 18 Dec 2026 04:44:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E37C1F000DB;
- Fri, 18 Dec 2026 04:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797569090;
- bh=WwjbUkZUg3rfRxoGJYRk0gV6b9YiU78td0imVrl8Q5A=;
+ s=k20260515; t=1797569091;
+ bh=xU8lBSXPGQWUDjaAvxxa/cg4ABP5/EYZ8FbK5fXtyJc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZYYPzH8xyRf885ffv7BglVFqhHcR46F5UxiyW75GzmaK5NA+Yx5YVi6/7grhs9FI+
- WiZS2lcDzWE0IVWPX/RVutS6EFvc5dine0V9sePFa82dPZH16KvNrYnVSeKgh9hSzC
- j3lymOnHSt/hotce+JkNJhV+ZfdcGaNF9i+WeQt1S0v1AROHgAIIceU4dPB3Jp67bV
- GyAJPsXRHteU510qpYEXZIRMgSC6Bf4CXQyzbjljXayaEhfqdND0vMq2ynNPjcpD1J
- pjnB+wxaBlWO+0pIRS7Mh/gEGEJXZRqEHcD27PAEt8LqnH+b+o/ot8bW0lNlhoFdcb
- LhZ0YVdNPp5wg==
-Message-ID: <sashiko-outbox-276723@kernel.org>
+ b=Zh9v/xDsI00ZSVnAW83SmllsoaM5upgkceNvMoXicbH+nWD5aeYQYwaEIPrdXUZBk
+ JeEoTlUQ7oJN7MzgDm1pcAr/pooMuOs1AKkB4ZGzX06WYIqL6veW/Zx+jDAZN3uyuN
+ zit0EhMziTG7jCp/4WOzY2jLQwjvt02UqDgwh12vYq7ECFdkpypbNLEIPc0TsXaymi
+ AFU8Vm3FrKS8znLmMALv86GaqjTbbh1CMlnTQmfdL7pGDPdjCNW73zuVuuU8hXYE9C
+ FDXejnKS/TBcFvaOCdJQmMwejf3co06gwUqGeqVCAeJXztV183rt0YmMx9RI2GQQ3W
+ xmMuy7Yh96kCw==
+Message-ID: <sashiko-outbox-276729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own
- MIGRATE invalidations
+Subject: Re: [PATCH v19 17/19] drm/nouveau/dmem: commit migrate_to_ram()
+ only after the copy is confirmed
 To: mpenttil@redhat.com, linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
  Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>, "Leon
@@ -43,14 +43,14 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
  "Lyude Paul" <lyude@redhat.com>, "Danilo
  Krummrich" <dakr@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
  Khan" <shuah@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
-In-Reply-To: <20261217044208.3464597-12-mpenttil@redhat.com>
+In-Reply-To: <20261217044208.3464597-18-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
- <20261217044208.3464597-12-mpenttil@redhat.com>
+ <20261217044208.3464597-18-mpenttil@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:44:49 +0000
+Date: Fri, 18 Dec 2026 04:44:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,75 +65,89 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] lib/test_hmm: uninterruptible ioctl_mutex held across copies
-  and uffd
+- [Medium] drm/nouveau: unbounded folio and DMA leak in
+  nouveau_dmem_migrate_abort()
 --
 
-commit 91351e489d4b90819a907122f344974d2d2dfbfe
+commit 9c1168da5ddeb287b6e798d13b249b09bef4cd2e
 Author: Mika Penttil=C3=A4 <mpenttil@redhat.com>
 
-lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
+drm/nouveau/dmem: commit migrate_to_ram() only after the copy is confirmed
 
-This commit records the task running a migration in struct dmirror so
-that only that dmirror's own MMU_NOTIFY_MIGRATE invalidations are
-skipped, serializes ioctls per dmirror with a new ioctl_mutex, and maps
-the backing page for device private pages in dmirror_do_fault().
+This commit pre-allocates the migration fence, holds the copy channel lock
+across queuing the copy and emitting the fence, and waits for the fence to
+confirm the copy before committing the migration in
+nouveau_dmem_migrate_to_ram().  If the copy cannot be confirmed, it aborts
+the migration so the device-private PTE is restored.
 
-> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-> index 545e4d39e6214..914dc212f53e2 100644
-> --- a/lib/test_hmm.c
-> +++ b/lib/test_hmm.c
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nou=
+veau/nouveau_dmem.c
+> index ec6332d7d5b3c..218e016475f07 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
 
 [ ... ]
 
-> @@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file=
- *filp,
->  	cmd.cpages =3D 0;
->  	cmd.faults =3D 0;
-> =20
-> +	mutex_lock(&dmirror->ioctl_mutex);
->  	switch (command) {
->  	case HMM_DMIRROR_READ:
->  		ret =3D dmirror_read(dmirror, &cmd);
-> @@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file=
- *filp,
->  		ret =3D dmirror_read_unlocked(dmirror, &cmd, 0);
->  		break;
->  	default:
-> -		return -EINVAL;
-> +		ret =3D -EINVAL;
->  	}
-> +	mutex_unlock(&dmirror->ioctl_mutex);
->  	if (ret)
->  		return ret;
+> +static void nouveau_dmem_migrate_abort(struct nouveau_drm *drm,
+> +				       struct migrate_vma *args)
+> +{
+> +	unsigned long i;
+> +
+> +	for (i =3D 0; i < args->npages; i++) {
+> +		struct page *dpage =3D migrate_pfn_to_page(args->dst[i]);
+> +
+> +		if (dpage) {
+> +			folio_unlock(page_folio(dpage));
+> +			args->dst[i] =3D 0;
+> +		}
+> +	}
+> +	NV_ERROR_ONCE(drm, "svm: copy not confirmed, migration aborted\n");
+> +}
+
+[ ... ]
+
+> +	/*
+> +	 * Commit the migration only once the copy is confirmed. Without a
+> +	 * fence the copy can't be confirmed: treat it as failed.
+> +	 */
+> +	fret =3D nouveau_fence_emit(fence);
+> +	mutex_unlock(&drm->ttm.chan_lock);
+> +	if (fret)
+> +		nouveau_fence_unref(&fence);
+> +	if (!fret)
+> +		fret =3D nouveau_dmem_fence_confirm(&fence);
+> +	if (fret) {
+> +		/* finalize restores the device private pte, data intact */
+> +		nouveau_dmem_migrate_abort(drm, &args);
+> +		ret =3D VM_FAULT_SIGBUS;
+> +	} else {
+> +		dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
+> +			       DMA_BIDIRECTIONAL);
+> +	}
 
 [Severity: Medium]
-Can holding an uninterruptible dmirror->ioctl_mutex across the entire
-ioctl switch cause unkillable hangs or a deadlock?
+Can this leak destination folios and active DMA mappings without bound?
 
-dmirror_read_unlocked() passes a zero timeout to
-hmm_range_fault_unlocked_timeout(), which can wait indefinitely on a
-userfaultfd handler, and copy_from_user()/copy_to_user() in other ioctls
-can similarly stall on userfaultfd-backed memory.
+When nouveau_fence_emit() fails or nouveau_dmem_fence_confirm() times out,
+nouveau_dmem_migrate_abort() clears args->dst[] without freeing the folio
+or recording it for teardown, and dma_unmap_page() is skipped.
 
-While that thread holds dmirror->ioctl_mutex, any other thread calling an
-ioctl on the same fd blocks in uninterruptible sleep, cannot be killed,
-and can trigger hung-task warnings.  If the userfaultfd handler itself
-issues an ioctl on that fd, it deadlocks permanently.
+Because neither failure sets dmem->migrate.chan->killed, a process catching
+SIGBUS and re-faulting the restored device-private PTE can repeat this
+indefinitely, leaking up to 2 MiB of host memory and an active DMA mapping
+per fault and leaving dangling mappings on device unbind.
 
-Since only dmirror_migrate_to_device() sets dmirror->migrating, an
-exclusive mutex around the whole switch also unnecessarily serializes
-concurrent non-migrating ioctls on the same fd.  Using a killable
-rw_semaphore (write-locked only for migrations) or keeping the lock out
-of user copies and unbounded waits would avoid both issues.
+Could the abort path latch a failure state so later faults bail out before
+allocating new destinations, and track aborted entries for cleanup on
+device teardown?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217044208.3464=
-597-1-mpenttil@redhat.com?part=3D11
+597-1-mpenttil@redhat.com?part=3D17
