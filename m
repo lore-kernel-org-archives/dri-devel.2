@@ -2,75 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF58E606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DC8606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=NKiDFJ7l
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mAm227nT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4FDD11135E1;
-	Fri, 18 Dec 2026 11:15:41 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B06610E4CF
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:15:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=1HB+9FZYqyYvv2hYHc1384k8JiAsGTWx/KfzuXDoT3U=; t=1797592534; x=2112952534; 
- b=NKiDFJ7lgBfNcHUmUINloDqA62oCKwbs/5cV0bnpDgxRx3pz7IN6fiYRTB0k7mZ9lO4lM/HNzg0
- zhrX2QOp/zTVycnY0Kv5DSFEcwVyjr+fmNs+IrLiqAbZT/U6JfQUxtujLPsmv6RScMGLQW08lPoO5
- 2NWcWPL6lyG16j1xzJtYW29jqL1geWR4VH+h7aEV/r70V5ZGcIU0uqqDIxWKil4VWXGwY2+2YdacR
- vqAXQPtQkapFZiX5wADUIcZVcBWg9yVWjcLViUfkO3JhlzKdni0/BK0AbQTIcXqlqMwMJ3wpnJXGg
- vFBGyA1LQlnSXDbmJhy3iYjib2KPrHQrl1hw==;
-Received: from [179.105.94.163] (helo=[192.168.0.4])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- (envelope-from <mcanal@igalia.com>) id 1xeVvt-00000007jRy-0d5E;
- Fri, 18 Dec 2026 12:15:29 +0100
-Message-ID: <49c04c33-6f10-478a-841b-d46695f81ee2@igalia.com>
-Date: Fri, 18 Dec 2026 08:15:24 -0300
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9D24711359D;
+	Fri, 18 Dec 2026 11:16:15 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D33B011359D
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:16:09 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bd8494ac86so5369385e9.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:16:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797592568;
+ x=1798197368; darn=lists.freedesktop.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=EHNBPjH/8bvoEwO4R11aKdrqfgMBnKq5wQNiTWhZuYQ=;
+ b=mAm227nToDH7urcxXiXAEkS8allUt/6g+MWXBdnhi9w6ANpU5ujFwR84eW1FNEK5PV
+ G39M3VLXNDRKDEvQ8cf1DhVhD5VliSOol5aibo5HrI5XRW9G49wPanBS+KHcH2u+ceDE
+ BGOZALWGzsIvmM++na5pVW2YwBCggh+izAdUX0LRwwm0DIM57fjq+RAnL8ED1VfTmLvl
+ KUwfTY/Tj7fRtklG0QMg3qSjtMan/VQzq87U1R2SCV7EBUAQMCP4RinXjH08uyzKqXhQ
+ bRgJNQrAvDHOWBDXkB+IZID5BuLmhY3mYxRQN7O4c2GxRLQtXbCTR+qdBCnJr0ZI18Cx
+ h2zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797592568; x=1798197368;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=EHNBPjH/8bvoEwO4R11aKdrqfgMBnKq5wQNiTWhZuYQ=;
+ b=asyqeE7x0CASfMBXSHvmqLj6hozC+t/JNJbPKm26R6Dec6lkzVnT/fo58N1dATLEU3
+ uuDkcXl2MKSwaLmtjlhmGw+E44nt5aW/PKmPxo7w8E5UhT1pHUPBOOmvB4nsLNJxYMKr
+ DelG4UyNJdMIusK49rSQr98K6AWB9bzsq7hS5U5sxOUIz64wNo7NGX7V94JnbqK99Uf4
+ jAOlHclKylwoNuqb9f+xcJKxMKNfXHw1pm7Rby0P2hl2gyuGrACL45WV+B8n7oVM0TTe
+ VAgCI7PR6jpNZJ0o7qgTG+0s+3ZnU+gvlOR4l1byL7OGalxWu9VIGwMutnT7NyeH1Jw3
+ gGIw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErErWeFrwPI+rBg8Y3097u0/ldusptT9rP7ku1E+4uYE2U/z7/IT6Mx/1oamaBjKjt+6jW40Y5sNNJ8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH1BNbrBfffNqupeE0mCiJ0qEzIz/DGfROzuH4l44LneGyQLBum
+ BfUjY0ndtDWK/v94oAEz8k/3mKfl7bEHv5eMWRKmZMIt14V4/ryO/tWHg9Bly/H8XB8=
+X-Gm-Gg: AZFdTZfBL1AZKz2LMT0IShuD/J3v1KFsO5KhQsk875svKrWFkuCvqGjsUJ4U3lqSj86
+ Hm0OcRY3B4U1PDKwM7ZHqe6fhkBCmUav1hfNTcEBRlZEUNAZ5ccEqStvjM8D2wODxYsLoiYO7Ak
+ MquZ0PIKsyQnSlWj4am+2h7iUBgHhOoEHg+zVsKW/3vkb995RJ3EsmgsUlvL5vCZru0l9eom6Fm
+ gEeuONfGFqHaRzS2M1uLXUmo4YlfU7FMZGe1ycjjLyhHELteR1YqmO2lXnhG56cnHv95Gq15ls6
+ p5+SzsmnX3bwBwQ0gdboo+1jCWTwkIksk3uMrR2Et/lX2UVygWlU/s/LpMr/ffK/30AGgkgvFJV
+ bEARdk/HDjWlIiNaX9OLL1Z9+SwL5g9suZzO49wFXnQqsV6XOoiucbvlSjP1pLqjqCEvKZYgHGt
+ MCFdM3c7HNixH8gC0jm+4afa0xAG7RSkMiZezfZVWIdxkgRKQh1ipY+rPxPJESR25AO6RAZg9/z
+ eesJID2IB9o5KPIF+iVU87g9zXr6Ed9ItH6gu3pLEvsSlUahHJCMfd4HlR9QKG9EtSzB8xaeS2u
+ pkUm4kidugLXNOD3Bm/gMW+vzZD+4rhfWG9vKIfjIGk/d5SpiXX7laqG
+X-Received: by 2002:a05:600c:a301:b0:4bd:8fa0:17f3 with SMTP id
+ 5b1f17b1804b1-4bd9902323cmr115357495e9.17.1797592567642; 
+ Fri, 18 Dec 2026 03:16:07 -0800 (PST)
+Received: from localhost ([2a09:bac6:37aa:ebe::178:1e])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ecab643c23sm7763819f8f.12.2026.12.18.03.16.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 03:16:06 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:16:05 +0000
+From: Matt Fleming <matt@readmodwrite.com>
+To: Alexander Potapenko <glider@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Marco Elver <elver@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
+ Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
+ Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
+ Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>,
+ linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
+ dri-devel@lists.freedesktop.org, kernel-team@cloudflare.com
+Subject: Re: [PATCH v5 08/10] stackdepot: Remove stack_depot_fetch()
+Message-ID: <ayUV3AZzXCac6Wzh@mfleming-Dell-Pro-Max-14-Premium-MA14250>
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
+ <20261207133807.3175503-9-matt@readmodwrite.com>
+ <CAG_fn=X_Y1B9Te8AftBi678xYxFphs+R9xoEXQMWOGdOT2Gi0w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/vc4: plane: Don't log LBM and UPM allocation failures
- as errors
-To: Roy <rongh7426@gmail.com>, Maxime Ripard <mripard@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261126103709.655707-1-rongh7426@gmail.com>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <20261126103709.655707-1-rongh7426@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAG_fn=X_Y1B9Te8AftBi678xYxFphs+R9xoEXQMWOGdOT2Gi0w@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,78 +105,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Roy,
+On Thu, Dec 17, 2026 at 03:25:06PM +0100, Alexander Potapenko wrote:
+> On Mon, Dec 7, 2026 at 2:38 PM Matt Fleming <matt@readmodwrite.com> wrote:
+> >
+> > From: Matt Fleming <mfleming@cloudflare.com>
+> >
+> > All callers now use stack_depot_fetch_into(), stack_depot_print() or
+> > stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
+> > depot storage, which leaks how frames are stored internally by
+> > stackdepot. This will be undesirable when compressed frame support
+> > lands in a later patch.
+> 
+> The stackdepot changes look good to me.
+ 
+Thanks for the review!
 
-I'm not quite fond of this change. I still believe that this error
-provides useful information. Maybe drm_err_ratelimited()?
+> >
+> > Add a KUnit test that stack_depot_snprint() output and return value
+> > match stack_trace_snprint(), including truncation.
+> 
+> Sashiko's finding below makes sense, please consider fixing it.
+> 
+> >
+> > Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+> 
+> 
+> With that KUnit fix:
+> 
+> Reviewed-by: Alexander Potapenko <glider@google.com>
 
-Best regards,
-- Maíra
-
-On 26/11/26 07:37, Roy wrote:
-> vc4_plane_allocate_lbm() and vc6_plane_allocate_upm() run from the
-> plane's atomic_check. When the line buffer memory or the BCM2712's
-> unified pixel memory can't fit a new state, they return -ENOSPC, which
-> is the expected way to reject a configuration that needs more of a
-> limited resource than is free. They also print it with drm_err().
-> 
-> That lets the DRM master fill the kernel log with error messages just
-> by testing configurations with DRM_MODE_ATOMIC_TEST_ONLY, as a
-> compositor or an igt test probing plane limits does. On a Raspberry
-> Pi 5, 1000 TEST_ONLY commits of 18 full-screen planes add 1000
-> "*ERROR* Failed to allocate UPM entry: -28" records, and the same with
-> the planes upscaled 2x adds 1000 "Failed to allocate LBM entry: -28"
-> records.
-> 
-> Use drm_dbg_kms() for both, as is already done for running out of UPM
-> handles in the same function. The messages are still there with
-> drm.debug=0x04.
-> 
-> Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
-> change applied to its vc4 driver), counting /dev/kmsg records around
-> 1000 TEST_ONLY commits that fail with -ENOSPC:
-> - UPM: 1000 records before, 0 after
-> - LBM: 1000 records before, 0 after
-> - with drm.debug=0x04, both messages are printed from
->    vc4_plane_atomic_check
-> 
-> This change and its description were written with the help of an AI
-> coding assistant (Claude); the testing above was done on real
-> hardware.
-> 
-> Signed-off-by: Roy <rongh7426@gmail.com>
-> ---
->   drivers/gpu/drm/vc4/vc4_plane.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
-> index 20c9fc9..81df567 100644
-> --- a/drivers/gpu/drm/vc4/vc4_plane.c
-> +++ b/drivers/gpu/drm/vc4/vc4_plane.c
-> @@ -958,7 +958,7 @@ static int vc4_plane_allocate_lbm(struct drm_plane_state *state)
->   		spin_unlock_irqrestore(&vc4->hvs->mm_lock, irqflags);
->   
->   		if (ret) {
-> -			drm_err(drm, "Failed to allocate LBM entry: %d\n", ret);
-> +			drm_dbg_kms(drm, "Failed to allocate LBM entry: %d\n", ret);
->   			return ret;
->   		}
->   	} else {
-> @@ -1028,7 +1028,7 @@ static int vc6_plane_allocate_upm(struct drm_plane_state *state)
->   							 0, 0);
->   			spin_unlock_irqrestore(&hvs->mm_lock, irqflags);
->   			if (ret) {
-> -				drm_err(drm, "Failed to allocate UPM entry: %d\n", ret);
-> +				drm_dbg_kms(drm, "Failed to allocate UPM entry: %d\n", ret);
->   				refcount_set(&refcount->refcount, 0);
->   				ida_free(&hvs->upm_handles, upm_handle);
->   				vc4_state->upm_handle[i] = 0;
-
+Thanks, will fix the sashiko finding in v6.
