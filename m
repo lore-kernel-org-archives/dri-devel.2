@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2AA606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED3A606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lTyCSHSf
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ifnsimHb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92DBC113988;
-	Fri, 18 Dec 2026 18:29:00 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 110F7113991
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:28:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D489711398A;
+	Fri, 18 Dec 2026 18:29:06 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D854A11398A
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:29:00 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id CFD164E41A28;
- Fri, 18 Dec 2026 18:28:52 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id AA87B1A1B38;
+ Fri, 18 Dec 2026 18:28:59 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 9D9116044E;
- Fri, 18 Dec 2026 18:28:52 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 7CA3E6044E;
+ Fri, 18 Dec 2026 18:28:59 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 11ADD103C1006; Fri, 18 Dec 2026 19:28:43 +0100 (CET)
+ with ESMTPSA id 0E406103C1ACF; Fri, 18 Dec 2026 19:28:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618530; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618537; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=1VVU48t07NRx/9APZGTFI/XtSeEqhJNKJz6uwdiL7vs=;
- b=lTyCSHSfr7vszzPC9tduJiqfIDz4J645SPwsISK7PHZ9BuCwMjjpt1dULDknrH/NlFoibW
- 6+VpQmnug7G3uhIuPWWol6oPgAUHmAdMUHuvFztvwVg+NanlcVPvD9sOJQDqLKGLOUC9su
- kXWcqhX5B2wsYmnOb4pv8WRpBIUEa+4a7JlqU4Uw/GrnbvsZCHyxT+tUGanBf81KVnBNQe
- /KXthxaHZij+ZETEvK7rA3Q+Eqp6w1RQyu4Dgq10dZ6Wx+Z34A2e0bw86+tx/9RiZxGKnH
- hcLGDU3DZDnjQ2/wBpkBeQETYcCQdr6FjFWo3Z8wfxV+DA/7ZOC7r2X0xsm7MQ==
+ bh=P6rNn4aFEjEcZ1z3GBKAStHU3x0wgmSWhq3PX6FCzYU=;
+ b=ifnsimHbzsN1d3xeVl+KGxiytGCzauu1EdHB1bgHG8bx6QGCoMJZecvGpsfZB/QOs8KDmi
+ hMvgZ39YMN9kFcyNde0G8SdQLrZeIyASq7F1zb3B34Q2Nx5rRx1Pa9AIVzwWlKPlB9ja0Z
+ PwejM6P0PaaZtjIt71TapSJHbZhZq0T8Yhb30lzpwDcgmFsfN8gX5IqP28GNk6JfsC1laV
+ aJ4TqSGOkqckLKhFpB4ZuDAV+XaSm996PUdbnGid3Rm3JXerI4ffB3ylgXGg5ykhTDyqtG
+ dzekczymPGhuv8AcjS2SvFYHcF/neIgRLK0rjf3Xdw1wZrLpKhMPsjN38myI7Q==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:27:53 +0100
-Subject: [PATCH v8 04/42] drm/blend: Get a rotation name from its bitfield
+Date: Fri, 18 Dec 2026 19:27:54 +0100
+Subject: [PATCH v8 05/42] drm/tests: Add test cases for DRM rotation name
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-4-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-5-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -62,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2004;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3919;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=pbL1bEIHMCIXflB7IgOmfzPAXdSaJsN8AWMc9xUucXM=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs2FBZ+o2RbwOdqDgf4BvmyWRZwknBQkR/DP
- 80Nni2hqpOJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIm2g//Ydh/UbbmktbYckzAFF04+xHOFv2415X
- Y70TuAPv8nB7Wfn82Yaf6NnEqMFCo08fizN7z/4SxXD0Cjj0ouqbZnebhv/r4+/cNp535pUt2LR
- hF3vP3meof0LApSFmliL91/oRr1xZrpADSI1T8qoPE57iexE6bAzU0u9qX6nr14cr7TDPsATI8i
- Gt8IxMCbn+S/nPJfYS1RW4rrD69Uy63nAGK1/roeKwBtALLEQbpqSrhmCZ6BnbDZwfy729OGqij
- rfG+Hyrh+kAnMi8a4aMYp5Cdl0Ape38NrUMYlBZ/0brZJ3VRsNiSZNUjIBdFLnbyVxZy7X5EXyu
- YFMpaTZlDgv5rl+gV64KQVz9ksnk6LPHyX9LVGrXHXBMsPPbawjx1kk+MfJ5U68RjHwdo98f+cK
- gmCE2Ofr+udYsyz8l7LpY5wdzLUBs3Ta/VvfOVQzpcOksUdLtICU0UK7YwYbdlC3mSiLfk8MbHE
- Q24hXO04qOrzjAvbkC8VhMZes98TMH1VhEd5JiAFVsITS0Fi4cd4pCNnNn89O6sNn0xfTcfuUMr
- NlaszFndJDgqPATeWCUs/6FMZMkmQimSsqdXmA8DptRy+N+KdMmxLiZlFCSJin3pwa0AmDs9/+b
- wioMtUdCaGeKNnZN95OLiIBKqbkMq3c1mhqKeJr+XPhJGQLH2VmY=
+ bh=BXqQFMg6+f/20tauUnvzrXYa5FovSyynRdAwZ/ar0l0=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs2NHXgtmq8pynZ/DP2wG8KdKKks+qsSX1Iz
+ G4SHXgPn1OJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIt5A//W1z1AqUEBYuz9z5/Db4qLrwzj4TDDiR
+ nD1dMpbx0v45C5jMSbCRnfAuxkIfWRZsQwMaf6Baq5oa33G30lMRdZk+cMhi23wjoZIkGXaxon2
+ UEqai+3gqmGiHgoHXIf5CXcKh4fHXieLwIRfPmgDVSe+wFjeknzEEaTwwp++lqjRAEKM8sN9KJX
+ w3MYIxQ2J1U0IsAAvIcS9SYHjyP+GLiii4PrHZOu+d/dtDFkUNlNjw9iBEOru/JC840RxhR4/Dw
+ LTJohxqMnoapfQoW2R9wThCEoYt71hvbSJmYDPe8cBykUjApEBo5A8OPHgArYzn2RKHaTVF6reW
+ ZISV7KasAWwcbeQzVS/NaqlmhndUc1D1Wu279nf19vDK8iZ6inViVN9LGatS+Oi4Ydvp6aK0Q1p
+ pFoZvwfPVBkPDQMz8g9rflxWd3oKreG3Qv/LgwhimQ+5K7VoFhwwAOovSD1Pkp+94wpFuxZ4o3G
+ VKSs6R9O7bhfFfWZ4FgcXHbzgVuzrb4Cl9d8K41w3hA2RL7KwhBA6ZjmfuwTHRpkmVhFbFbfAzk
+ A/RXSNaf7JEV/FHMFcHdXCq1gPdi9EAdZQhFqwYzEKuPxQ2GZ1k/xlhmqp/Sk+PRcxaNIMyWeSC
+ 3ZJR1so/GYvNEsmf08JhxBpI7Oc/e+Quen5y2Ajjgl7gulTuDM7s=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -99,59 +99,110 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create DRM_ROTATION_FMT()/DRM_ROTATION_FMT_ARGS() helpers to print a
-human-readable rotation mask.
+Verify the DRM_ROTATION_FMT()/DRM_ROTATION_FMT_ARGS() helpers.
 
+Tested-by: Oarora Etimis <oaroraetimis@gmail.com>
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- include/drm/drm_blend.h | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ drivers/gpu/drm/tests/Makefile            |  1 +
+ drivers/gpu/drm/tests/drm_rotation_test.c | 76 +++++++++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+)
 
-diff --git a/include/drm/drm_blend.h b/include/drm/drm_blend.h
-index bebbb77a8f21..f000b10a16e7 100644
---- a/include/drm/drm_blend.h
-+++ b/include/drm/drm_blend.h
-@@ -43,6 +43,40 @@ static inline bool drm_rotation_90_or_270(unsigned int rotation)
- 
- #define DRM_BLEND_ALPHA_OPAQUE		0xffff
- 
-+/**
-+ * DRM_ROTATION_FMT - printf format string describing a rotation bitmask
+diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
+index 42207df1d1c8..c10bd6a97f5b 100644
+--- a/drivers/gpu/drm/tests/Makefile
++++ b/drivers/gpu/drm/tests/Makefile
+@@ -24,6 +24,7 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
+ 	drm_plane_helper_test.o \
+ 	drm_probe_helper_test.o \
+ 	drm_rect_test.o \
++	drm_rotation_test.o \
+ 	drm_sysfb_modeset_test.o \
+ 	drm_fixp_test.o \
+ 	drm_kunit_edid.o
+diff --git a/drivers/gpu/drm/tests/drm_rotation_test.c b/drivers/gpu/drm/tests/drm_rotation_test.c
+new file mode 100644
+index 000000000000..c537e7ca35b9
+--- /dev/null
++++ b/drivers/gpu/drm/tests/drm_rotation_test.c
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test cases for DRM rotation functions and macros
 + *
-+ * To be used together with DRM_ROTATION_FMT_ARGS(), e.g.:
-+ *
-+ *	seq_printf(m, "rotation=" DRM_ROTATION_FMT "\n",
-+ *		   DRM_ROTATION_FMT_ARGS(state->rotation));
-+ *
-+ * The result names every set bit, separated by single spaces, and ends
-+ * with the raw value in parentheses, e.g.:
-+ *
-+ *	rotate-90 reflect-x (0x00000012)
-+ *
-+ * The trailing raw value ensures the output is never empty and never
-+ * ends with a space, even when no bit is set.
++ * Tests DRM_ROTATION_FMT_ARGS()
 + */
-+#define DRM_ROTATION_FMT "%s%s%s%s%s%s(0x%08x)"
 +
-+/**
-+ * DRM_ROTATION_FMT_ARGS - printf arguments for DRM_ROTATION_FMT
-+ * @rot: rotation bitmask (DRM_MODE_ROTATE_* | DRM_MODE_REFLECT_*)
-+ *
-+ * Evaluates @rot several times: only pass a variable or an expression
-+ * without side effects.
-+ */
-+#define DRM_ROTATION_FMT_ARGS(rot) \
-+	((rot) & DRM_MODE_ROTATE_0)   ? "rotate-0 "   : "", \
-+	((rot) & DRM_MODE_ROTATE_90)  ? "rotate-90 "  : "", \
-+	((rot) & DRM_MODE_ROTATE_180) ? "rotate-180 " : "", \
-+	((rot) & DRM_MODE_ROTATE_270) ? "rotate-270 " : "", \
-+	((rot) & DRM_MODE_REFLECT_X)  ? "reflect-x "  : "", \
-+	((rot) & DRM_MODE_REFLECT_Y)  ? "reflect-y "  : "", \
-+	(rot)
++#include <kunit/test.h>
++#include <drm/drm_blend.h>
 +
- int drm_plane_create_alpha_property(struct drm_plane *plane);
- int drm_plane_create_rotation_property(struct drm_plane *plane,
- 				       unsigned int rotation,
++static void drm_test_rotation_fmt_args(struct kunit *test)
++{
++	char buf[128];
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(0));
++	KUNIT_EXPECT_STREQ(test, buf, "(0x00000000)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_ROTATE_0));
++	KUNIT_EXPECT_STREQ(test, buf, "rotate-0 (0x00000001)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_ROTATE_90));
++	KUNIT_EXPECT_STREQ(test, buf, "rotate-90 (0x00000002)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_ROTATE_180));
++	KUNIT_EXPECT_STREQ(test, buf, "rotate-180 (0x00000004)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_ROTATE_270));
++	KUNIT_EXPECT_STREQ(test, buf, "rotate-270 (0x00000008)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_REFLECT_X));
++	KUNIT_EXPECT_STREQ(test, buf, "reflect-x (0x00000010)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(DRM_MODE_REFLECT_Y));
++	KUNIT_EXPECT_STREQ(test, buf, "reflect-y (0x00000020)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT,
++		 DRM_ROTATION_FMT_ARGS(DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90 |
++				       DRM_MODE_REFLECT_X));
++	KUNIT_EXPECT_STREQ(test, buf, "rotate-0 rotate-90 reflect-x (0x00000013)");
++
++	unsigned int all = DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90 | DRM_MODE_ROTATE_180 |
++			   DRM_MODE_ROTATE_270 | DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y;
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT, DRM_ROTATION_FMT_ARGS(all));
++	KUNIT_EXPECT_STREQ(test, buf,
++			   "rotate-0 rotate-90 rotate-180 rotate-270 reflect-x reflect-y (0x0000003f)");
++
++	memset(buf, 0, sizeof(buf));
++	snprintf(buf, sizeof(buf), DRM_ROTATION_FMT,
++		 DRM_ROTATION_FMT_ARGS(DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y));
++	KUNIT_EXPECT_STREQ(test, buf, "reflect-x reflect-y (0x00000030)");
++}
++
++static struct kunit_case drm_rotation_tests[] = {
++	KUNIT_CASE(drm_test_rotation_fmt_args),
++	{}
++};
++
++static struct kunit_suite drm_rotation_test_suite = {
++	.name = "drm_rotation",
++	.test_cases = drm_rotation_tests,
++};
++
++kunit_test_suite(drm_rotation_test_suite);
++
++MODULE_DESCRIPTION("Test cases for DRM rotation functions and macros");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
