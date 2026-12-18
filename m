@@ -2,44 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6488606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF317606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYo5yoYw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhU0KK6t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2856310EB6F;
-	Fri, 18 Dec 2026 23:55:34 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE95F10EB6D;
- Fri, 18 Dec 2026 23:55:27 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 88E7D43631;
- Fri, 18 Dec 2026 23:55:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F9671F000D9;
- Fri, 18 Dec 2026 23:55:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797638127;
- bh=N0b16Ks4slREKUpSKbn/M4sSZFDwsPP1s6pbX5hhB6w=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DYo5yoYw/e1p8nmpB4+DpHZ5T+EgqGvGQLpOs5KISdLnGsz1zTt1T5c9bUc3gBEKH
- KFJ3aGZrYdc7Z6cuxVCjav6fQISrf+xFVylYelololwHLea/grrLLYiYdoqlI9779x
- Cq+gu3BHrUYCCLmhP++N+Sluoh0c8uEt4QTYIE5WMfBVkMVTrLxZ15oCRKeCWjgZlK
- RRabGLIBBMgJ0tJHtbQjWqdqGYX6pQ2EEUCADyJAzZtfC6bpRLRsqCZIdz6mGSP6ms
- gMjpxOB29tsBA+3tX8uPKTQZKV6jA32tekYzthGnqLprEWq0y7Q1H9x4N3GMIIVTVL
- P8znXF2EIknCg==
-Message-ID: <sashiko-outbox-278842@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/prime: Limit segments in drm_prime_pages_to_sg()
- to 2 GiB - 4 KiB
-To: "Bagus Hanindhito" <hanindhito@bagus.my.id>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261218-drm-prime-max-seg-v2-1-3d82ced087ca@bagus.my.id>
-References: <20261218-drm-prime-max-seg-v2-1-3d82ced087ca@bagus.my.id>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AE9C10F2E5;
+	Fri, 18 Dec 2026 23:57:11 +0000 (UTC)
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
+ [209.85.214.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4931810F2E5
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:57:04 +0000 (UTC)
+Received: by mail-pl1-f172.google.com with SMTP id
+ d9443c01a7336-2f146d5607aso31725ad.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:57:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797638224; x=1798243024;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+ b=OhU0KK6tOKEbvQWoEoRk9u7CFsWvdbbfVXu+S250ybIX9HrJaH4G5iOattsKLd24uh
+ PXRyljqkKobLGslCHgcBBpbZtn9y0yei/dy0tiWjPvB41zeGBUC8I/He+h6RYbQBn9F+
+ R1cgGYnS/439JwtWsWEqfYfKANL7jbtHSfKneJ/4HkFzRHDD6okxkrKy/q+5HwOGzid9
+ Oje94ejdyZMkxQY4NilJu/Kvi+VAS7We3EvZjRLbBbET5TH2NtHW10/Wp1BTVR1nmuq7
+ wf2O4qYrPCOS73XBQfNLr+v3i3KKiY3rTmNHFTDrYbUzIyvAOUhYuTijoKUtiISz5F1k
+ SKTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797638224; x=1798243024;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+ b=auLfEZgIEPirBtzkQtigN3UYT5Htr0dhudbCnMQrbZfpqlYv/pCrFqMqSyTkZij4zH
+ IFXDGd/42xYy41PYarnvmuTwe9GDvC7+tRDJJFayAM7xkNS0rD6yL2o7DfuXmuxeb030
+ KOFB/U6ocAkQWZU+GNgFGmtg2ZLOxFc/E8UDzycsRsajsW1x+Sj4ZBc16DJ/YAsB4P03
+ UaRtgcw6CL4flMi3JsTzdXvQZ1+N3CPw8rBjVCbsvzS1iXSdgiOvxMajyYUhDDniFRLK
+ 0DwiXRGyYK6ulMrLShWfJ4t1tQ6zbjuQJAuXlFX7Y5F8ZdOzyx/wrS4NEHnB+zCbi1ZT
+ Oung==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG+McpUwwsisPjs2Tjbi4Sxhz+HpadpjLD8wL9px+ULBLKEKKaTJNxjLTh9mvO8PZjWktEFIoZuXPk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEvHaEKF7Uff1Sbk4tUMs/DfNaBCN42VVyHuG0hNYypnPnaNqsJ
+ fyReImLaS9mJniOLhlHL5NzxMm/l2k3j8aa+zyGeCUeIC/NG/gBh5oAduVjAq3WVMQ==
+X-Gm-Gg: AZFdTZel1cEi3T9zUxNKjcGe9IhUlutBMWJNOmzO44VzC9IL4zj0WP0exhsb7+ic+4S
+ YU3e0bpMQgRjnR235jPF8XXG+9SqMSaHund9QhgH6k269oTVDLv49q3S6DNXZoU8v1woTy+fzEm
+ /5FQT9VMEms7GDZRMP+IP1kzkunVL0XVNtfKx0RaIS5ET3oLdfMps8FCpl9/NwFKBnNnLQPa/kc
+ yJl/7jXUZzMjRJ2Bxm61ksaSLfdcXDaAE0CrbkAhXX2cIKiaeqvOcPk2bDxZ/JKEJlStLCXxXGJ
+ MAXoE8b0IXENo2gw/tujwamD75/rLXzSIXrYcaxptYsIlcydTVEPe/wLhJ9WxsJU0MxBsCsZXTJ
+ vMj/pW2YAXblm53rSUEytQUDGwVyJJdNa8OJLordDih5uUPbEhZkLk61KyP2/Aa4YnMLhYIPGXJ
+ m70IZZN2zXLSRImsciqipxeU75Bs8MKuc3isfE47k13G09Yi4UCXhQyO0WGt2stpEASHgpdUenO
+ HH4PvRNmDE5HxGlZK7HDJiFhMWy4+nUyeEgicm2iZuRt+B6WqGJDtlTUkdG8Zw3HNu9tCZARMkR
+ Nk3wJd14xfeRrYfk5Yz2UKPGRU1nA5kXJt7INkzK+6gL4vVyfN6dIEHxlRpBEt5ZLRSYlE2EMse
+ jN6vexJeCk7wnSpZHV9qNuQRfb+66Fo1D
+X-Received: by 2002:a17:903:1a2c:b0:2dd:8958:f8d5 with SMTP id
+ d9443c01a7336-2f581c84eadmr1105065ad.6.1797638223152; 
+ Fri, 18 Dec 2026 15:57:03 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com.
+ [35.247.89.60]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9b060bc78sm321506a91.6.2026.12.18.15.57.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 15:57:02 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:56:57 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-scsi@vger.kernel.org, 
+ liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+ Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+ Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pasha Tatashin <tatashin@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>,
+ Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
+ space header
+Message-ID: <20261218235326.GA2113214.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-3-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:55:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,91 +106,111 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/prime: SZ_2G - PAGE_SIZE limit demotes IOMMU and GPU
-  hugepages to 4 KiB
-- [Low] drm/prime: commit message contradicts PAGE_SIZE limit and
-  -EINVAL error code
---
+On Tue, Dec 15, 2026 at 09:53:48PM +0000, David Matlack wrote:
+> Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
+> and change the configuration space header that pci_save_state() saved,
+> and use pci_saved_config_set_dword() in pci_std_update_resource() instead
+> of writing pci_dev.saved_config_space[] directly.
+> 
+> The PCI core is about to change how it stores a device's saved
+> configuration space, so code outside the PCI core must stop accessing
+> saved_config_space[] directly. Export pci_saved_config_get_dword() for
+> amdgpu, which writes the saved header back by hand after a reset.
+> pci_saved_config_set_dword() is only needed inside the PCI core.
+> 
+> For now, both accept only DWORD-aligned offsets within the header and
+> are backed by saved_config_space[].
+> 
+> No functional change intended.
+> 
+> Signed-off-by: David Matlack <dmatlack@google.com>
+> ---
+>  drivers/pci/Makefile       |  3 +-
+>  drivers/pci/pci.h          |  2 ++
+>  drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
+>  drivers/pci/setup-res.c    |  4 +--
+>  include/linux/pci.h        |  1 +
+>  5 files changed, 63 insertions(+), 3 deletions(-)
+>  create mode 100644 drivers/pci/saved-config.c
+> 
+> diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
+> index e8d003cb6757..55a32db2566f 100644
+> --- a/drivers/pci/Makefile
+> +++ b/drivers/pci/Makefile
+> @@ -5,7 +5,8 @@
+>  obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
+>  				   remove.o pci.o pci-driver.o search.o \
+>  				   rebar.o rom.o setup-res.o irq.o vpd.o \
+> -				   setup-bus.o vc.o mmap.o devres.o
+> +				   setup-bus.o vc.o mmap.o devres.o \
+> +				   saved-config.o
+>  
+>  obj-$(CONFIG_PCI)		+= msi/
+>  obj-$(CONFIG_PCI)		+= pcie/
+> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> index 8fc4b18738bf..f703a00a3e41 100644
+> --- a/drivers/pci/pci.h
+> +++ b/drivers/pci/pci.h
+> @@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+>  struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+>  						   u16 cap);
+>  
+> +void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
+> +
+>  #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+>  #define PCI_PM_D3HOT_WAIT       10	/* msec */
+>  #define PCI_PM_D3COLD_WAIT      100	/* msec */
+> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+> new file mode 100644
+> index 000000000000..8c0addc496c4
+> --- /dev/null
+> +++ b/drivers/pci/saved-config.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Saved configuration space.
+> + *
+> + * pci_save_state() saves a device's configuration space header, and
+> + * pci_restore_state() writes it back. Code that needs to read or change the
+> + * saved values in between uses the accessors below, so that it does not
+> + * depend on how the PCI core stores them.
+> + */
+> +
+> +#include <linux/pci.h>
+> +
+> +#include "pci.h"
+> +
+> +static bool pci_saved_config_valid_off(unsigned int off)
+> +{
+> +	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
+> +			     !IS_ALIGNED(off, sizeof(u32)));
+> +}
+> +
 
-commit ee1f11df4e90bce8e6f43e50ab6cc4b1bee5119a
-Author: Bagus Hanindhito <hanindhito@bagus.my.id>
+Nit: the triple negation 
 
-drm/prime: Limit segments in drm_prime_pages_to_sg() to 2 GiB - 4 KiB
+ if (!pci_saved_config_valid_off()) -> !WARN_ON_ONCE(...|| !IS_ALIGNED(...)))
 
-This commit caps max_segment in drm_prime_pages_to_sg() at
-SZ_2G - PAGE_SIZE so scatterlist segments do not overflow sg->length
-when iommu_dma_map_sg() adds boundary padding or exceed importer
-max_seg_size limits.
+is a bit hard to read. Also, hiding WARN_ON_ONCE() inside the helper
+shares a single once-latch between get and set.
 
-> drm/prime: Limit segments in drm_prime_pages_to_sg() to 2 GiB - 4 KiB
+Making pci_saved_config_valid_off() a positive check 
 
-[ ... ]
+  (off < PCI_STD_HEADER_SIZEOF && IS_ALIGNED(off, sizeof(u32)))
 
-> With segments that large the sum can overflow the 32-bit sg->length,
-> and the mapping fails with -EOVERFLOW.
+and calling WARN_ON_ONCE(!pci_saved_config_valid_off(off)) at the two
+call sites would be easier to follow.
 
-[ ... ]
+Also +1 on Sashiko's note to include <linux/export.h> for
+EXPORT_SYMBOL_GPL().
 
-> Limit the segments to 2 GiB - 4 KiB.
-
-[Severity: Low]
-Are the error code and page size in the commit message accurate?
-
-iommu_dma_map_sg() sets ret =3D -EOVERFLOW on overflow, but the out label
-converts any error other than -ENOMEM and -EREMOTEIO to -EINVAL before
-returning, so the mapping fails with -EINVAL rather than -EOVERFLOW.
-
-The code also uses SZ_2G - PAGE_SIZE rather than a fixed 2 GiB - 4 KiB,
-so on architectures with 16 KiB or 64 KiB pages the actual limit is
-2 GiB - PAGE_SIZE.
-
-> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-> index e27bda3423ed0..12425711fe3ee 100644
-> --- a/drivers/gpu/drm/drm_prime.c
-> +++ b/drivers/gpu/drm/drm_prime.c
-
-[ ... ]
-
-> @@ -851,17 +852,25 @@ struct sg_table *drm_prime_pages_to_sg(struct drm_d=
-evice *dev,
->  				       struct page **pages, unsigned int nr_pages)
->  {
->  	struct sg_table *sg;
-> -	size_t max_segment =3D 0;
-> +	size_t max_segment =3D SZ_2G - PAGE_SIZE;
-
-[Severity: Medium]
-Does capping max_segment at SZ_2G - PAGE_SIZE demote IOMMU and GPU
-hugepages to 4 KiB PTEs on multi-GiB contiguous buffers?
-
-On a physically contiguous buffer larger than 4 GiB behind a PCI IOMMU,
-two SZ_2G - PAGE_SIZE segments total 4 GiB - 8 KiB, so
-iommu_dma_map_sg() inserts an 8 KiB padding hole at the 4 GiB boundary.
-
-That shifts subsequent IOVAs out of phase with physical addresses by
-8 KiB, so iommu_pgsize() falls back to 4 KiB IOMMU PTEs across the
-entire 4 GiB+ window instead of using 1 GiB or 2 MiB hugepages.
-
-The same 8 KiB shift between GPU VA and DMA address defeats 1 GiB,
-2 MiB, and 64 KiB GPU PTEs in xe_pt_hugepte_possible() and
-xe_pt_scan_64K(), increasing page-table memory and TLB pressure.
-Splitting at 2 GiB - PAGE_SIZE also breaks hugepages on 2-4 GiB runs.
-
-Using a hugepage-aligned divisor of 4 GiB such as SZ_1G avoids boundary
-padding on contiguous runs, stays within xe's max_seg_size, and
-preserves IOMMU and GPU hugepage alignment.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-prime-=
-max-seg-v2-1-3d82ced087ca@bagus.my.id?part=3D1
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
