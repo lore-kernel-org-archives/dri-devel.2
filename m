@@ -2,45 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C0A606A680
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC23B606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=telenet.be header.i=@telenet.be header.a=rsa-sha256 header.s=r26 header.b=Tqrtfdos
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oFjmU8ML
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 405AF10E4F2;
-	Fri, 18 Dec 2026 00:05:56 +0000 (UTC)
-Received: from andre.telenet-ops.be (andre.telenet-ops.be [195.130.132.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 927D010E4F2
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 00:05:49 +0000 (UTC)
-Received: from smtpclient.apple ([94.224.4.152])
- by andre.telenet-ops.be with cmsmtp
- id i05m2J0063Gng6u0105mW5; Fri, 18 Dec 2026 01:05:47 +0100
-From: Jef ibens <jef.ibens@telenet.be>
-Message-Id: <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
-Content-Type: multipart/alternative;
- boundary="Apple-Mail=_96790D39-7F75-4E50-9F8F-FE75824EE2B7"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 537DE10EA36;
+	Fri, 18 Dec 2026 00:21:43 +0000 (UTC)
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com
+ [209.85.214.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D33210EA36
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 00:21:37 +0000 (UTC)
+Received: by mail-pl1-f173.google.com with SMTP id
+ d9443c01a7336-2f0e8bbc7a4so24565ad.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:21:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797553297; x=1798158097;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
+ b=oFjmU8MLZFqZGdOLhMQ0SHhLDCzM355+2waqRZ15bhVwpUfUC41wnVCn8lxShqQf9t
+ reqcOupPTlSq9iy5PqK6jJt3Y2ytYd4/GjTFFB7XmPy06xrJ6f4aOy8iwtv1unyBLudl
+ wYYOkv8Hrurq/62+pwFP2zmtvr4USFE1Igd5RY7ANa6hU0yajN+JF2vx5bBOo5iDlCtM
+ KmJwY7leB0r6wIeHuYzmp+YQYK2Ks9uJcEHT2oqRslezDkz6numSRKRsXVlsuvZLNnMS
+ zfjbajz2eZG4qtN85pHYK7XCrG+1Phvbi7SaEdtgjHVQpoTz8cBRvILU5nhBmFBQnYih
+ +/8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797553297; x=1798158097;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
+ b=qpJoWwd0r19i150q1sIy7bu37+W9SmmXEvGNIb2PtJxpoGx6pCBwdkTT1CND59njuP
+ qXsu+AS1Z7bXTDNmtcaENmd6/vzF12fCEijNGBnlf8iBcH2ggmoUTF8iN6Q7GLImLvwI
+ pGij7hFHv5odb3+Q5D0Y2hI287DzZ+8GWbot2LXyR/Hachw1cYtG6I8xNxrzMaJmnySw
+ bgMUPVQIxHPNRCN4LFIttUigP6R8ESabfjeFfLa1vRw3ewc8qkrwcuyChEV8O4wvTcXZ
+ AyTg/nL9M9hdvxdORc4hxQF070A2e+JJXx8VKQ0g76G1nxeZbmJ7UC+OVyxBKHOh/5Tk
+ p9rg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFK/Q4ChJQ2+I3+dN04J0vJpiD6ByqnOdBTKnmiFpLmtdWumNvLLRLsaqfdYOjZZmJr4ypmEaDorBs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG3AH5iltTeZ+GRNJA33G/i4k2sWjzwOMLKDoaQX8ApRnY9XtjT
+ IqODMSQY2ybW2WglltiR7enF4Ffi3+tcVkJz3UMA4+gksY61MabKnMA6OaP3ZJGypA==
+X-Gm-Gg: AZFdTZcBUY0BUxTKrFpTw8HyU8EF4S8dqni/Wc4ay2oY4psxqTqm8UgRkLuO9EFtLlS
+ D57YMTMz0CoHzPHSEdT5IOHfgJqgG+azRhfqYkXF6Qo9beSCFBjUyBe42gHQ7oCHT+2fohnQxr/
+ Bz3itNbanuCBlWua3JGUL7z8lWZBrfyOxBpRC50iAU/FFny03xmYEPpHlCIzKAn0+Nt6yjRaZfc
+ klOyuSuSCZsAuZ8Fk7zkYwEr3pcbEykYMhTBtCgsb9qswXTeph6/u7Dnhp0Xq0hYsqcIcYUNN+e
+ sp/Ilb315OFUY651zF3PnglJs1NdpPV2RpA3ZHrPIs/m6wNBueNYlSj9zUihgq+aLRvdAp3TfS7
+ MbGnrH17szTCUSHPxqjGj8VX79LlTuAln+XlyH9KT1quafyc+pHIPZoSJp/TNHINeuCWegs7opZ
+ HMEWRUcShqDyD9/lnn8tAT0t2iW8bt9oM0jMBRqwgosk/jaSRghnWVzxKzz6WNZLfzRsZdH4T0g
+ oeV5JQt7MT9dpyMVL7xW2zLJOBeGGI5YjPZ2Ycqp5OFLb2fT5Z8sOnuzhanXP9mYGaDoBxdqU1W
+ Cx01LEJvlbZXsr0IboQtoU0uuZ100E0tGd2rHCSLwdPvsSY2TwJOGOSp7xBd3eQsOboiyjc2qY9
+ CNjGGi3vv1f+V
+X-Received: by 2002:a17:903:38c5:b0:2f1:b890:506e with SMTP id
+ d9443c01a7336-2f56cffab20mr249065ad.21.1797553296242; 
+ Thu, 17 Dec 2026 16:21:36 -0800 (PST)
+Received: from google.com (176.13.105.34.bc.googleusercontent.com.
+ [34.105.13.176]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9893b2baasm853756a91.1.2026.12.17.16.21.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 16:21:35 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:21:30 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-scsi@vger.kernel.org, 
+ liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+ Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+ Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pasha Tatashin <tatashin@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>,
+ Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 01/20] scsi: stex: Don't use
+ pci_dev.saved_config_space as a scratch buffer
+Message-ID: <20261218001952.GA3725165.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-2-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [RFC] drm/i915/display: Allow per-connector HDMI SPD source
- identification
-Date: Fri, 18 Dec 2026 01:05:36 +0100
-In-Reply-To: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com,
- dri-devel@lists.freedesktop.org
-To: intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-References: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=telenet.be; s=r26;
- t=1797552347; bh=RXLutQjSqlS8KAei1K79iIq2CKCzM00/eKPPjY1J8s8=;
- h=From:Message-Id:Content-Type:Mime-Version:Subject:Date:
- In-Reply-To:Cc:To:References:From;
- b=TqrtfdosnCzfEmnjfk24/+EddQON1b1YgwrybTasnW+/CyPh1P+BJPWVHE9c3Z1Mi
- kOr+5IZjrCCG/eXN5R1XkWZqb9LWIrg/rdK/QksjfV9QF0d88E/lHanMxQQDxJ2xxt
- glFtYD6b0ymSSJXJ3au5zE+X+Ym+r+pvha8b6Z6ADk4aYx2fwfYBWV5zh6HaBpsW5N
- u5dUseVHjQaB8uTJHcOvGXeXJx5aioqGb7OCyPpqq7xq9msyfGBeysHblhCQoeXj9l
- g7RsS1RJGUdwSsx4+ePVdsz5rlTgQBK4J3PP+XMU+5Zu/lCW+dN1ujk+yDDqFIrPCE
- uVRK/Nfn8q1bA==
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-2-dmatlack@google.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,305 +107,67 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 15, 2026 at 09:53:47PM +0000, David Matlack wrote:
+> Save the configuration space header in a local buffer around the
+> secondary bus reset in stex_hard_reset(), instead of in
+> pci_dev.saved_config_space.
+> 
+> saved_config_space holds the header that the PCI core saved with
+> pci_save_state() and restores with pci_restore_state().
+> stex_hard_reset() only needs somewhere to keep the header while the bus
+> is reset, but borrowing saved_config_space overwrites the PCI core's
+> saved copy and ties the driver to a field that the PCI core is about to
+> replace.
+> 
+> The device sees the same configuration accesses as before.
+> 
+> Signed-off-by: David Matlack <dmatlack@google.com>
+> ---
+>  drivers/scsi/stex.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
+> index d4899816f7dc..7f14eeab6d18 100644
+> --- a/drivers/scsi/stex.c
+> +++ b/drivers/scsi/stex.c
+> @@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
+>  
+>  static void stex_hard_reset(struct st_hba *hba)
+>  {
+> +	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
+>  	struct pci_bus *bus;
+>  	int i;
+>  	u16 pci_cmd;
+>  	u8 pci_bctl;
+>  
+> -	for (i = 0; i < 16; i++)
+> -		pci_read_config_dword(hba->pdev, i * 4,
+> -			&hba->pdev->saved_config_space[i]);
+> +	for (i = 0; i < ARRAY_SIZE(config); i++)
+> +		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
+>  
+>  	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
+>  	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
+> @@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
+>  	}
+>  
+>  	ssleep(5);
+> -	for (i = 0; i < 16; i++)
+> -		pci_write_config_dword(hba->pdev, i * 4,
+> -			hba->pdev->saved_config_space[i]);
+> +	for (i = 0; i < ARRAY_SIZE(config); i++)
+> +		pci_write_config_dword(hba->pdev, i * 4, config[i]);
+>  }
+>  
+>  static int stex_yos_reset(struct st_hba *hba)
 
---Apple-Mail=_96790D39-7F75-4E50-9F8F-FE75824EE2B7
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=us-ascii
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
 
-Hi all,
-
-I would like to follow up on my RFC of December 7 regarding configurable =
-HDMI SPD source identification.
-
-Patchwork registered the proposal, but automatic CI was blocked because =
-my email address is not on the allowlist. I understand this is a =
-procedural restriction. If appropriate, could a project maintainer =
-trigger the retest?
-
-Since my original submission, an Ubuntu kernel update has provided =
-further evidence of the practical maintenance problem.
-
-The previously tested, signed i915 module with the single SPD =
-modification was working on kernel 7.0.0-44. Following an update to =
-7.0.0-48 and a subsequent reboot, the system reverted to the stock i915 =
-driver as designed by our fallback mechanism.
-
-The LG television's picture-processing restrictions returned. Manually =
-changing the HDMI input classification to Blu-ray Player immediately =
-restored access to TruMotion.
-
-Maintaining a custom signed graphics driver across kernel updates, =
-solely to change one HDMI identification byte, represents a considerable =
-maintenance burden for an otherwise standard Linux-based media =
-appliance.
-
-I would particularly appreciate feedback on whether the maintainers =
-would be open to an upstream solution that:
-
-Preserves the existing PC identification by default.
-Allows an explicit opt-in to UNKNOWN identification.
-Supports configuration before the first HDMI activation at boot.
-Leaves AVI content-type signalling and all other HDMI metadata =
-unchanged.
-The submitted one-line change is intended only as a reproducer. I am =
-primarily seeking feedback on the preferred upstream approach before =
-pursuing a complete implementation.
-
-I remain available to perform hardware validation on the ASUS NUC and LG =
-G4, including cold boots, multiple refresh rates and HDR playback.
-
-Thank you for your time and consideration.
-
-Kind regards,
-
-Jef ibens
-
-
-
-
-> On 7 Dec 2026, at 22:05, Jef ibens <jef.ibens@telenet.be> wrote:
->=20
-> On an LG G4, the Source Device Information (SDI) byte in the HDMI =
-Source
-> Product Description (SPD) InfoFrame affects which picture controls the
-> TV offers. Native Intel HDMI sets this byte to HDMI_SPD_SDI_PC in
-> intel_hdmi_compute_spd_infoframe(). A PC running a TV playback
-> application can consequently lose access to the TV's motion =
-processing.
->=20
-> The source is an ASUS NUC 15 Pro NUC15CRKU5 with an Intel Core Ultra 5
-> 225H processor and Intel Arc graphics (8086:7d51), connected directly
-> to HDMI1 on an LG OLED83G45LW (G4 series). The comparison used i915 on
-> Ubuntu 7.0.0-44-generic. The LG's own HDMI diagnostics showed:
->=20
->                        Stock i915          One-line experiment
-> SPD Source Info        PC                  UNKNOWN
-> AVI Content Type       GRAPHICS            GRAPHICS
-> Automatic input label  PC                  HDMI1
-> TruMotion control      Unavailable         Available immediately
->=20
-> I have repeatedly observed that manually reclassifying the LG input
-> as a non-PC source works only until the next reboot. With the stock
-> Intel driver, every reboot of the ASUS NUC causes the LG to classify
-> HDMI1 as PC again. The picture-processing restrictions return,
-> including the loss of TruMotion.
->=20
-> The system is intended to operate as a dedicated, unattended photo
-> and video playback appliance, rather than as a conventional desktop
-> PC. Having to manually reclassify the HDMI input after every reboot
-> makes this configuration unnecessarily difficult to maintain.
->=20
-> With the experimental module, the TV offered TruMotion without manual
-> input reclassification. The source-side i915 InfoFrame dumps =
-corroborated
-> the SPD and AVI fields. The only driver edit changed the SPD SDI byte
-> from PC (9) to UNKNOWN (0). The SPD vendor and product strings =
-remained
-> "Intel" and "Integrated gfx".
->=20
-> The signed module ran with Secure Boot and integrity lockdown enabled.
-> Physical playback completed at 3840x2160 progressive at 50, 60000/1001
-> and 60 Hz. At each timing, i915 reported SPD UNKNOWN and AVI GRAPHICS,
-> KMS reported HLG/BT.2020, and the 48 kHz stereo HDMI PCM hardware
-> pointer advanced. After playback the PCM closed, DRM release completed
-> and the SDR idle console returned. The input label and TruMotion =
-results
-> above were observed on the TV.
->=20
-> Would you accept an opt-in, per-connector choice of PC or UNKNOWN for
-> native HDMI outputs where the driver generates the SPD InfoFrame? PC
-> would remain the initial value and preserve the output seen by =
-existing
-> userspace. The appliance could select UNKNOWN for its TV connector
-> without affecting another attached display.
->=20
-> The proposed setting would change only the SPD SDI byte. The existing
-> InfoFrame path would program the selected value when the connector
-> state changes and reprogram it when the connector is enabled again.
-> The vendor and product strings and the separate AVI content-type =
-control
-> would keep their current semantics. Regression coverage should check
-> the default, opt-in and return to PC, independent connectors, and
-> reprogramming after disable/re-enable.
->=20
-> Ideally the selected SPD identification would take effect at the first
-> HDMI activation after boot. By the time the playback application =
-starts,
-> the TV may already have classified the input as PC. Could a DRM
-> connector property be set early enough for the first driver-generated
-> SPD InfoFrame, including when the boot console enables the output?
-> Would an additional boot-time configuration mechanism be appropriate?
-> Which approach would maintainers prefer?
->=20
-> Thank you for considering this use case. I would be happy to provide
-> additional diagnostic information or test a proposed implementation
-> on this hardware.
->=20
-> Kind regards,
->=20
-> Jef ibens
->=20
->=20
->=20
-> Reproducer only, for discussion. This is the complete one-line code
-> change used for the physical comparison, shown against the Intel
-> drm-intel-next-2026-12-04 tag. It forces UNKNOWN on native HDMI.
-> The proposed upstream interface would retain PC by default.
->=20
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c =
-b/drivers/gpu/drm/i915/display/intel_hdmi.c
-> --- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-> @@ -813,7 +813,7 @@ intel_hdmi_compute_spd_infoframe(struct =
-intel_encoder *encoder,
-> 	if (drm_WARN_ON(encoder->base.dev, ret))
-> 		return false;
->=20
-> -	frame->sdi =3D HDMI_SPD_SDI_PC;
-> +	frame->sdi =3D HDMI_SPD_SDI_UNKNOWN;
->=20
-> 	ret =3D hdmi_spd_infoframe_check(frame);
-> 	if (drm_WARN_ON(encoder->base.dev, ret))
-
-
---Apple-Mail=_96790D39-7F75-4E50-9F8F-FE75824EE2B7
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html;
-	charset=us-ascii
-
-<html aria-label=3D"message body"><head><meta http-equiv=3D"content-type" =
-content=3D"text/html; charset=3Dus-ascii"></head><body =
-style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; =
-line-break: after-white-space;"><p>Hi all,</p><p>I would like to follow =
-up on my RFC of December 7 regarding configurable HDMI SPD source =
-identification.</p><p>Patchwork registered the proposal, but automatic =
-CI was blocked because my email address is not on the allowlist. I =
-understand this is a procedural restriction. If appropriate, could a =
-project maintainer trigger the retest?</p><p>Since my original =
-submission, an Ubuntu kernel update has provided further evidence of the =
-practical maintenance problem.</p><p>The previously tested, signed i915 =
-module with the single SPD modification was working on kernel 7.0.0-44. =
-Following an update to 7.0.0-48 and a subsequent reboot, the system =
-reverted to the stock i915 driver as designed by our fallback =
-mechanism.</p><p>The LG television's picture-processing restrictions =
-returned. Manually changing the HDMI input classification to Blu-ray =
-Player immediately restored access to TruMotion.</p><p>Maintaining a =
-custom signed graphics driver across kernel updates, solely to change =
-one HDMI identification byte, represents a considerable maintenance =
-burden for an otherwise standard Linux-based media appliance.</p><p>I =
-would particularly appreciate feedback on whether the maintainers would =
-be open to an upstream solution that:</p><ul><li>Preserves the existing =
-PC identification by default.</li><li>Allows an explicit opt-in to =
-UNKNOWN identification.</li><li>Supports configuration before the first =
-HDMI activation at boot.</li><li>Leaves AVI content-type signalling and =
-all other HDMI metadata unchanged.</li></ul><p>The submitted one-line =
-change is intended only as a reproducer. I am primarily seeking feedback =
-on the preferred upstream approach before pursuing a complete =
-implementation.</p><p>I remain available to perform hardware validation =
-on the ASUS NUC and LG G4, including cold boots, multiple refresh rates =
-and HDR playback.</p><p>Thank you for your time and =
-consideration.</p><p>Kind regards,</p><p>Jef =
-ibens</p><p><br></p><div><br><blockquote type=3D"cite"><div>On 7 Dec =
-2026, at 22:05, Jef ibens &lt;jef.ibens@telenet.be&gt; wrote:</div><br =
-class=3D"Apple-interchange-newline"><div><div>On an LG G4, the Source =
-Device Information (SDI) byte in the HDMI Source<br>Product Description =
-(SPD) InfoFrame affects which picture controls the<br>TV offers. Native =
-Intel HDMI sets this byte to HDMI_SPD_SDI_PC =
-in<br>intel_hdmi_compute_spd_infoframe(). A PC running a TV =
-playback<br>application can consequently lose access to the TV's motion =
-processing.<br><br>The source is an ASUS NUC 15 Pro NUC15CRKU5 with an =
-Intel Core Ultra 5<br>225H processor and Intel Arc graphics (8086:7d51), =
-connected directly<br>to HDMI1 on an LG OLED83G45LW (G4 series). The =
-comparison used i915 on<br>Ubuntu 7.0.0-44-generic. The LG's own HDMI =
-diagnostics showed:<br><br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Stock =
-i915 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;One-line =
-experiment<br>SPD Source Info =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PC =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;UNKNOWN<br>AVI Content Type =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GRAPHICS =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GRAPHICS=
-<br>Automatic input label &nbsp;PC =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;HDMI1<br>TruMotion control =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Unavailable =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Available =
-immediately<br><br>I have repeatedly observed that manually =
-reclassifying the LG input<br>as a non-PC source works only until the =
-next reboot. With the stock<br>Intel driver, every reboot of the ASUS =
-NUC causes the LG to classify<br>HDMI1 as PC again. The =
-picture-processing restrictions return,<br>including the loss of =
-TruMotion.<br><br>The system is intended to operate as a dedicated, =
-unattended photo<br>and video playback appliance, rather than as a =
-conventional desktop<br>PC. Having to manually reclassify the HDMI input =
-after every reboot<br>makes this configuration unnecessarily difficult =
-to maintain.<br><br>With the experimental module, the TV offered =
-TruMotion without manual<br>input reclassification. The source-side i915 =
-InfoFrame dumps corroborated<br>the SPD and AVI fields. The only driver =
-edit changed the SPD SDI byte<br>from PC (9) to UNKNOWN (0). The SPD =
-vendor and product strings remained<br>"Intel" and "Integrated =
-gfx".<br><br>The signed module ran with Secure Boot and integrity =
-lockdown enabled.<br>Physical playback completed at 3840x2160 =
-progressive at 50, 60000/1001<br>and 60 Hz. At each timing, i915 =
-reported SPD UNKNOWN and AVI GRAPHICS,<br>KMS reported HLG/BT.2020, and =
-the 48 kHz stereo HDMI PCM hardware<br>pointer advanced. After playback =
-the PCM closed, DRM release completed<br>and the SDR idle console =
-returned. The input label and TruMotion results<br>above were observed =
-on the TV.<br><br>Would you accept an opt-in, per-connector choice of PC =
-or UNKNOWN for<br>native HDMI outputs where the driver generates the SPD =
-InfoFrame? PC<br>would remain the initial value and preserve the output =
-seen by existing<br>userspace. The appliance could select UNKNOWN for =
-its TV connector<br>without affecting another attached =
-display.<br><br>The proposed setting would change only the SPD SDI byte. =
-The existing<br>InfoFrame path would program the selected value when the =
-connector<br>state changes and reprogram it when the connector is =
-enabled again.<br>The vendor and product strings and the separate AVI =
-content-type control<br>would keep their current semantics. Regression =
-coverage should check<br>the default, opt-in and return to PC, =
-independent connectors, and<br>reprogramming after =
-disable/re-enable.<br><br>Ideally the selected SPD identification would =
-take effect at the first<br>HDMI activation after boot. By the time the =
-playback application starts,<br>the TV may already have classified the =
-input as PC. Could a DRM<br>connector property be set early enough for =
-the first driver-generated<br>SPD InfoFrame, including when the boot =
-console enables the output?<br>Would an additional boot-time =
-configuration mechanism be appropriate?<br>Which approach would =
-maintainers prefer?<br><br>Thank you for considering this use case. I =
-would be happy to provide<br>additional diagnostic information or test a =
-proposed implementation<br>on this hardware.<br><br>Kind =
-regards,<br><br>Jef ibens<br><br><br><br>Reproducer only, for =
-discussion. This is the complete one-line code<br>change used for the =
-physical comparison, shown against the =
-Intel<br>drm-intel-next-2026-12-04 tag. It forces UNKNOWN on native =
-HDMI.<br>The proposed upstream interface would retain PC by =
-default.<br><br>diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c =
-b/drivers/gpu/drm/i915/display/intel_hdmi.c<br>--- =
-a/drivers/gpu/drm/i915/display/intel_hdmi.c<br>+++ =
-b/drivers/gpu/drm/i915/display/intel_hdmi.c<br>@@ -813,7 +813,7 @@ =
-intel_hdmi_compute_spd_infoframe(struct intel_encoder *encoder,<br><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>if =
-(drm_WARN_ON(encoder-&gt;base.dev, ret))<br><span class=3D"Apple-tab-span"=
- style=3D"white-space:pre">	</span><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>return false;<br><br>-<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span>frame-&gt;sdi =3D HDMI_SPD_SDI_PC;<br>+<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span>frame-&gt;sdi =3D HDMI_SPD_SDI_UNKNOWN;<br><br><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>ret =3D =
-hdmi_spd_infoframe_check(frame);<br><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>if =
-(drm_WARN_ON(encoder-&gt;base.dev, =
-ret))</div></div></blockquote></div><br></body></html>=
-
---Apple-Mail=_96790D39-7F75-4E50-9F8F-FE75824EE2B7--
