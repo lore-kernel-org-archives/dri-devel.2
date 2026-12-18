@@ -2,100 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFFC606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F4B606A332
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mkpFCdIE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WARzYDnK
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZHksgHBY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MgRh1bZS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D92B113813;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C83B8113950;
 	Fri, 18 Dec 2026 23:08:16 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2B3B10F2E3
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:00 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 70A4110F2AC
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:05 +0000 (UTC)
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIJQH9E3499854
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:00 GMT
+ 6BIKqqvO786841
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 7TRCp+2VmkhRuxqCB7gbUxTT8orfSfk9gEs25F6qoHg=; b=mkpFCdIE3GaqvYcb
- 4jPXzTvLAjU3cyhJmY/9eekVtcYF9+XCIPdQ6Hcu/+UNg8gvPVTK7kxN9P5rgZld
- DcxSBxiz+LjSxmOmWS8TM6ft4hc7zGN9dGXV5wWicyyI9Mad7xJeBPhYn/9ZrZvc
- cqYpsx4ge2/5A2nRcBBH6EQbhbd5qXUy40DAI3Ew2Q0oWOBfKYB90VYbEy68TQj6
- Rao88KVkkEwBGI2EUuWLXqkMV/s2wLXPa8dkz0Yney+7cGxKE/sXy2RxRVwfPb9P
- Isu9gAm/Nv36LU1OaJMdsPnYE4KW8qVPS3e6WKDlrRl86Q0urnNlcD0bSLfaDkZh
- P2YG8w==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com
- [209.85.217.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jna2yrw1b-1
+ 69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=; b=ZHksgHBYXTqfhiiE
+ KsyGhYpPUBdbqjDGABEBvBKVYlKsL58llpiJNNDTNvLgIvIpkl+SXKb1bscFTOu6
+ FYW7vZUXztBEgNtdVFuYIrrahCAP1JvQH1dcz5fghbiZqXKIwW6ZdbqwPL/oiAoE
+ HeLIA40YP8MmcgXAVMFOfqNsxouia9KUtAJOv3xzKvajqGkYr0Vvn8TGom9qyvzt
+ I8hAQuzR9bll9AZNxC6iX6dw2wCHKPPrugqR9GMD5Fi4hKbctLDCQAyc+xeggqfk
+ lhh0jiIKE/EOzHWnaHAuDEjYTz4qI8jGQ6Ow4AMWlI1x5WzwakHxcmgywvCNMST0
+ JAjc5A==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnc8m0crq-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:00 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id
- ada2fe7eead31-7dd82e1a896so137222137.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:08:00 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:08:04 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-94d50bd21f9so539521585a.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:08:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797635279; x=1798240079;
+ d=oss.qualcomm.com; s=google; t=1797635284; x=1798240084;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7TRCp+2VmkhRuxqCB7gbUxTT8orfSfk9gEs25F6qoHg=;
- b=WARzYDnKrO4lhMMGKfYFDfzkitAZocghp433GwEgpJU/pCDPWtwCfuLT0cd1FSTvFE
- Fj4dE3K6DyHWptpVLux/Jk4/WckMI+TCHvie0JGnl5k4CHJC69oZLzYxDyWO/Lr/C7SJ
- +RTOMrwi2NNDA6gYIS0zYXsgIA+XdFHoCzswYzqZqtKu8uMyNw8auAgiPHdw9qmrOd6A
- pz5py6GPJ9Q3LiHEBhU33HnQ/FqpjaDK4+u+6xayzxY/OrqH8jiAgaiyHHMN7LrT+nmP
- yJIomSwO6XtNrg+zD6wBlRCQs9+znPMrtJuQbbfO5fMvFuGOjhAxJKhS62C+e4CZO8eM
- Rc4Q==
+ bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
+ b=MgRh1bZSCBruxWm6UU7M368gnVsg5gmbhCtrZDq2wy4Zg0l5kTubax1RH8amX1sAoJ
+ VRu4zpmBWGG19NWOb4n4vjBJjqqXcCWAl3O0A7D22LExMjX5TdMbJF2pYai62QVP0acK
+ 12lR5y2IlFET8V5aRHspq4e9Ik3yPuu7+FuLTpBYo1N3CO0fHB5rAnaLCB3C8Ww4JKe+
+ PWjUOj7gCWTnqpj82zmSbJnfpphAAS8Syv6b/0cOggf1vx1I7xAGFe4o9K9jXLBQ8BiT
+ Olyzo0NppJJ0ZFF/FF+JRG4EDxo8qIww3EqRZ6sQnrw2pSlGOA7mh9KVagTXCqeQH5kw
+ 8Ngw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797635279; x=1798240079;
+ d=1e100.net; s=20260707; t=1797635284; x=1798240084;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7TRCp+2VmkhRuxqCB7gbUxTT8orfSfk9gEs25F6qoHg=;
- b=XSUzUkxOPnCBrwPvx4RVphHAaom+3pV/S1Z6rrx+qNpI5t5M3bEvRJkhj7DgmXPe5C
- 8eJsEGMBOBhfH08JyLrGvn1vJgJ65T6ctXK3kGz7kk/mrAt1fvRD+zp1gExuhug6D1cl
- a+17OIfBxyX/wAHW+6DSh01lNxIRzXiiT+qu30qruQNnEaaSyPDdvHgzUFOcJUgqdjoE
- E1Is7YUM9wL9GuMh4BOObrFqwBMtt7ktv2Ny9IMxKR3saz6Ilr2hqfOMQILEa+ANoYZ/
- h03CARZEU4p8+IRomXmDfdDAdVKJ92sOYXESficWqjylz8rfGipE5vVzuJ9RZNwT3Sgn
- 5+Rw==
+ bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
+ b=h9QiQ6gSVcX5BrIYL9sWj0uc/hMRh5/JXsgUQUOoi8a9nn/z3CaRo1yAmOyS7IuDkV
+ wifLNLKPgcjMdHnoJFuIQXqJYplqoHGr3FxW8pyLTrZFZ6MVJkJcSsMiL3UxypiXLIdY
+ UiBpE7sef/9lnhFmwTQpqqq/5c/BuRajISXh0L4U6UzxtI1uFR6GwNk+D/XBLJTQpulS
+ KcU0vCXJZ26SaT6earEmgjzQWPNyNkjEuRO5nlsseuLMLVro9qJH0nPJo5v/xTeP75sD
+ +U7n8uhhV1w8ekfF363oSi8bDkIkQOWQHKB5Owl6GMkuPNwMs+d7PTCHEYWFlOULYAK5
+ GmIA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFonmq1/IcrtjpdjsSpdyFqfJByWXrRM3guhbihMbPha3VLbSPpvwtLTEYyrl6/iLEhQALwW6sZ6Do=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEkjKvZ9hQQidYN/+NystHA4vt51Qxbg/fp5ZZ33njZmZy5GFdw
- u+2zjOHpZBLvd2ccB1GnMCdseqTHXniYwDF/unwqtZaxuhuOoo8DFF9Xk9ms4O8P6KMBr0cJTZP
- jRFiQz7QQgCq6TYDxnZxCUlYoAd3Xpy4PrqbFBS92BVhvX2ZdrX5D+XMU4zd9+NKfQk59wxY=
-X-Gm-Gg: AZFdTZeZnrZ8KRe9YXNQfF8sCTB/FhK+8fvs8VDqJDcaco7tlqHdHXzVDzC8fcePrKL
- P09WSoEwcTZcBbFdW3TZiDk8ciFWg622nVzPT1eBVoJCmugh+lfegVnRqU/3MbfjgrROcGCFJhq
- gIXJMgu5/QATsmd85Qqak8IH/PkYlajwgIUCHVxQL89HtDxkuiJ4Y2bxskJucmCerzYwIC7SRKZ
- wM4H3MIAtXy1pl4X3xSVec7yJxnpVpi/0LxcIWwOpGWVIcd1X1rB3f+krgbjuZKKw5EuvzGi+Wh
- kfPyzzMaWYByfsX8QVVSnVwWSNrXHM3JeqIa6FdFm7NOjr+yexgcefdkaHP2szotmLw0xlW8wqF
- 1xDX00cI/jvBGPBCRM85Ud+ok/HIYjDgmwSwBPNaMsJvaSaILJxqRgflSlthwLyqxLpUWITer+o
- 0GqKryASjY6AGuNcaFA79tJz1d0zpw1Dan1P74eI3IdvbxhRoJLM8EZkRGruDR8MoHOEKAsZ4m
-X-Received: by 2002:a05:6102:688e:b0:7db:2005:4c14 with SMTP id
- ada2fe7eead31-7dd90909887mr62628137.33.1797635279310; 
- Fri, 18 Dec 2026 15:07:59 -0800 (PST)
-X-Received: by 2002:a05:6102:688e:b0:7db:2005:4c14 with SMTP id
- ada2fe7eead31-7dd90909887mr62586137.33.1797635278815; 
- Fri, 18 Dec 2026 15:07:58 -0800 (PST)
+ AL+hErF6zxBmof8R2n+LdYuampnS2OpKfyFVg0yDVpPn09KQyUP4ceAl2QjoPH9NtiT9qm4y/KaGlQFvzu8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGnt/ohyi9BcmrR7rMkGtS1cE5HTEwmNgy2dlp3FuUxIB0wPN5Q
+ 85oVmhqk8IoXi2It5Bv3ecp/p/kFjIh++MT0LlENNVUtyCxDCKqOweLCRlpM5aatu7DVaP8s5bX
+ 4xe8qbLFZjbnOY+1FhVQ8vSKEHVqWCnLQG/RPnV6QXxzZHpg7cixA/AlSXpGXuy1C9k8k1+k=
+X-Gm-Gg: AZFdTZdgzAP2Mu5Ttp+Gjei3dU0ppygPEBg3Z/K0YWW4CWE0Ij56SbRNM8YpH5Ehfuc
+ qlPN8l0g0L1hsuRFo9EU8nj5BQFBk2qWy3YwACgTAaQ9OD79pWKtH6KZeeEaRJHqbQ0uC9swubF
+ IhZwufGjXmyE4DP3xd4jumBBPqU8Vkg3tHq0u/TpZS2ob4QU6pDkksOzUXoatJBVHA6vq0hTs3G
+ wxcyu0uf/k8riO+JObMkzR5YWf24aFDX7+R5hhsnRnldJwjcxdwd2zQ5KeNkHMsMvWkShrX8sou
+ Sxh29ySGmNq+JUlzV1SkUOKTQHKHDPHJedg7oq4IVghSkYzWf9HM9mbaX4E0MzpKYq7M+2mbQRR
+ b7wRrdwgYu2N1mGFQgkLHeKXF8fxvKC+i72ocgn2UGVChdcOtcW35P5KJaPl3supfd/F0wFwOQG
+ w8R8eRlwfQKE0k5hdhPD7K6YakTm5o0qWaYYgY2iJ2+gkqyT+/QbcV1c6VsV5/Vm62yx+5btF9
+X-Received: by 2002:a05:620a:c42:b0:94a:7cd6:a0cf with SMTP id
+ af79cd13be357-951de5824e8mr8389485a.81.1797635283665; 
+ Fri, 18 Dec 2026 15:08:03 -0800 (PST)
+X-Received: by 2002:a05:620a:c42:b0:94a:7cd6:a0cf with SMTP id
+ af79cd13be357-951de5824e8mr8383485a.81.1797635283035; 
+ Fri, 18 Dec 2026 15:08:03 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.57
+ 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.08.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 15:07:57 -0800 (PST)
+ Fri, 18 Dec 2026 15:08:01 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:30 +0200
-Subject: [PATCH v16 46/70] MAINTAINERS: Include new Qualcomm CPR drivers in
- the file list
+Date: Sat, 19 Dec 2026 01:05:32 +0200
+Subject: [PATCH v16 48/70] cpufreq: qcom-hw: Add kerneldoc to some
+ functions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-46-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-48-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -131,49 +131,47 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org,
  Krzysztof Kozlowski <krzk@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1268;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4124;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=2Dr1j3PoD14ai6BVn1IbGo6xj2IvutukedjdfoHOKgk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbw39n81t2XhNaaLr0ccQcyQHS4COrDBKkWg4
- Evi9pFSKIKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8NwAKCRCLPIo+Aiko
- 1UkuB/9PZNDyVtlHx8XUdBll3RMNY/2syVqu6dvlusDdZSk5AFJzd+5EI+4lNvswrA1ewsvRu8s
- 0CtI50Q/VgYcE1Of/ZZqAldSDiVZvAQXv7WNJqxIl92MAljhyoyEVUVGaimO+buluPBhYJpUssZ
- zE2B98OZWo1tQH5nfHVTKRa+MXs8BQwtpTzVRewMjrV2mn1ThE8Yf5c2GVoxRwHEJy8hTYJfp2L
- sBybEDjhGEv4TcUItcK+Z1cTSHdYQwvfHGJ9qYsR7vezcHmKVd23XByDZwglQAc11regNW24GKS
- bmBFKZEePVohVLW6oQ2AqmR6YDepGWhIw2wFQ2MRI6Tg2Nu5
+ bh=wQ9rb64se82SWAFVEyZiojJvCj9UtZwNs0ZwnfJCnys=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbw4LdRBhn6svQ8npa+k2qkqGKhmoj7kL1/o2
+ rLKL6GXTAiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8OAAKCRCLPIo+Aiko
+ 1daXB/9SfCcpvO3mWkw5srfNHnwtciHttcMWfRDtjYnWdp0i2w8Q5JCdvno/yVz7ajnvxjRTxen
+ RsaOxbdIdNEyCY/uHHVttqx8F2/yVMhQtacO+7P1ivT/wXCDYPBjV9qbPipmVRjD33u5kCqrHvG
+ mXRir0jvd8XQNfNwstDoIdr0dDWYKJyYGZRmhZNpI9wdJkTwD9+VTjM2U0cU0kvzPJujfJcVQTE
+ nIeXDOF6otkuio+yc6gZ8O1X2rLCW1H6+pB4+oZFMuoRYg/1wHPCPfMHrIp4xlnYXATQRcSK5d1
+ kDZlx8KQrJ1YzmkPdy29WXzGqAc/jo9Z2fVIkbqtM5e2vji7
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX+AKCiwoXhtbG
- hhAFkBfJwuRIehtJTtg9xujMW+APLB3kCavDIWZWvpTiFJ0ObzmFsHd8C6Oh0ZymuyGAIy/H6HV
- Pc693y2wsld/ZhNPPxggMlI0/XlXOGE=
-X-Proofpoint-GUID: kDBftyl4AdOUSrGvBSEZ_VlWUYcA80VO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX9rM21g9Pm2Q2
- a4eFFXFIpnSwpFNRhDNjptsmV5wPBFyj+6mormD7u04ehvEVYn0a+UVSY+F7ED7cAYsXJXPFgT1
- 0DRrSN1lXzE4rWl2SsIJKYrK91wBCyPyCy8ijcNS1p1SJldm1oytnJIgmlg+4H7DXe8Wdcd0Z17
- aSVLZM/+iYN9RPqyOnw9ZenQWm35GNJxuVslxPlZTk5h8Ug9cYImVi2rH4Mu7113nv/JNItjE6H
- XUA/qhy2eFytoaIW5wlek2KiHJrp45d4EnBC5Tw8v2dXgR822umre6Pu27lq/WQa4efjZFRjk01
- yRmKwYj0eMav3RHhMygFVbLHDVfmQ6M94IE1VW/s0oWg977O9GlZ6hEwOSt/vv3mf3V9EuF6xYI
- AF+GzJeFFK5Xm9sJc7abFDhXOmU8iqflS3zDCqfJYmmgdBTJ5MgXVVRFPzb8B5rDxXjXDXuTRa8
- wuak1tsB1rOJndm8n0Q==
-X-Authority-Analysis: v=2.4 cv=H7dOUOYi c=1 sm=1 tr=0 ts=6b25bcd0 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=Pp8G/AM3 c=1 sm=1 tr=0 ts=6b25bcd4 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=KKAkSRfTAAAA:8
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=9JzLZ8vFzxP9H69fwZ8A:9
- a=0bXxn9q0MV6snEgNplNhOjQmxlI=:19 a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: kDBftyl4AdOUSrGvBSEZ_VlWUYcA80VO
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=tVI0ZWmoAAAA:8
+ a=EUspDBNiAAAA:8 a=FVDAJTKge8yKgaQ3V54A:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=-BPWgnxRz2uhmvdm1NTO:22
+X-Proofpoint-GUID: jHZvLIyXxksAIYfdNrhcU1rFVbfxj3PV
+X-Proofpoint-ORIG-GUID: jHZvLIyXxksAIYfdNrhcU1rFVbfxj3PV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX+yPm4BYPnMhM
+ jSgfiuuX1KpFLna+Qn1lY+DACsQpIj9A1siP3X9FGybJ5w8J5r/kyiztSfgOauzLJ9H9vgtW54u
+ Rex+UaacW23+yi8ImAmh6s+wLA3vR1mxP/ifOHhq+klrCCsmUW+DQnegR4tXzL8JFNYfkzs3haj
+ z5mVxKSyAZbHUy+jwdN+2Z9sbsuRvVHeRPaKmKNe3B55veNwfLvSnNgrHLPoPBuJG/TgbGeEFCd
+ 4ZF1nnXu9DQndRb6wGdhrEYhV2Xp46lOEg6AcXWUJDl3YhiUv5/3rtZTeCFjeFOyGsOP5McUqWE
+ wcJFXxELBKyntil4gcZ8PKEu9Cjw6xBKq9a3k/VT4WHGlKLb/KOuywdZiB0+QoThi/k5KEagrEI
+ 4NhHgKOGv4+bTJQQKHmDX7jSalOz4o0Jafi+5DPKsp64bEqN/7OvysY7Am5FsV4BvdapUgOlctn
+ hkU3fskMpUfXmYLHXsg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX1pwSZ3KXF/Ex
+ kP9oF0BLtJ/BwFoxkLc6KTTMKq4uhgZ4SToykhyTLu+m61JdvT6uMRw+6wO4Bsx6vARxix+hN2w
+ eczmAWRary381iaZfH8HmCXC+iDwBm0=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 spamscore=0
- malwarescore=0 impostorscore=0 adultscore=0 bulkscore=0 phishscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180092
+ malwarescore=0 phishscore=0 suspectscore=0 clxscore=1015 impostorscore=0
+ spamscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -193,42 +191,119 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Konrad Dybcio <konrad.dybcio@linaro.org>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
 
-Expand the Qualcomm Core Power Reduction section to include the files
-concerning CPR3+ support.
+Some functions may not be very straightforward to understand:
+add kerneldoc to some ones in order to improve readability.
 
-Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+[db: document the cpu_dev parameter of qcom_cpufreq_update_opp()]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- MAINTAINERS | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/cpufreq/qcom-cpufreq-hw.c | 55 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index fa56305fd424..42255b0ee9c0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23444,7 +23444,7 @@ F:	Documentation/accel/qaic/
- F:	drivers/accel/qaic/
- F:	include/uapi/drm/qaic_accel.h
+diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
+index 2f731ec31774..3f420677f5c2 100644
+--- a/drivers/cpufreq/qcom-cpufreq-hw.c
++++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+@@ -71,6 +71,13 @@ static struct {
+ static unsigned long cpu_hw_rate, xo_rate;
+ static bool icc_scaling_enabled;
  
--QUALCOMM CORE POWER REDUCTION (CPR) AVS DRIVER
-+QUALCOMM CORE POWER REDUCTION (CPR) AVS DRIVERS
- M:	Bjorn Andersson <andersson@kernel.org>
- M:	Konrad Dybcio <konradybcio@kernel.org>
- L:	linux-pm@vger.kernel.org
-@@ -23452,8 +23452,10 @@ L:	linux-arm-msm@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
- F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
--F:	drivers/pmdomain/qcom/cpr.c
-+F:	Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-+F:	drivers/pmdomain/qcom/cpr*
- F:	drivers/regulator/qcom-kryo-ldo.c
-+F:	include/soc/qcom/cpr.h
++/**
++ * qcom_cpufreq_set_bw() - Set interconnect bandwidth
++ * @policy:   CPUFreq policy structure
++ * @freq_khz: CPU Frequency in KHz
++ *
++ * Returns: Zero for success, otherwise negative value on errors
++ */
+ static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
+ 			       unsigned long freq_khz)
+ {
+@@ -92,6 +99,20 @@ static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
+ 	return ret;
+ }
  
- QUALCOMM CPUCP MAILBOX DRIVER
- M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
++/**
++ * qcom_cpufreq_update_opp() - Update CPU OPP tables
++ * @cpu_dev:  CPU device
++ * @freq_khz: CPU Frequency for OPP entry in KHz
++ * @volt:     CPU Voltage for OPP entry in microvolts
++ *
++ * The CPU frequencies and voltages are being read from the Operating
++ * State Manager (OSM) and the related OPPs, read from DT, need to be
++ * updated to reflect what the hardware will set for each p-state.
++ * If there is no OPP table specified in DT, then this function will
++ * add dynamic ones.
++ *
++ * Returns: Zero for success, otherwise negative value on errors
++ */
+ static int qcom_cpufreq_update_opp(struct device *cpu_dev,
+ 				   unsigned long freq_khz,
+ 				   unsigned long volt)
+@@ -112,6 +133,17 @@ static int qcom_cpufreq_update_opp(struct device *cpu_dev,
+ 	return dev_pm_opp_enable(cpu_dev, freq_hz);
+ }
+ 
++/**
++ * qcom_cpufreq_hw_target_index() - Set frequency/voltage
++ * @policy:   CPUFreq policy structure
++ * @index:    Performance state index to be set
++ *
++ * This function sends a request to the Operating State Manager
++ * to set a Performance State index, so, to set frequency and
++ * voltage for the target CPU/cluster.
++ *
++ * Returns: Always zero
++ */
+ static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
+ 					unsigned int index)
+ {
+@@ -163,6 +195,13 @@ static unsigned int qcom_cpufreq_get_freq(struct cpufreq_policy *policy)
+ 	return policy->freq_table[index].frequency;
+ }
+ 
++/**
++ * __qcom_cpufreq_hw_get() - Get current Performance State from OSM
++ *                           (after throttling, if supported)
++ * @policy:   cpufreq policy of the CPU/cluster to query
++ *
++ * Returns: Current CPU/Cluster frequency or zero
++ */
+ static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
+ {
+ 	struct qcom_cpufreq_data *data;
+@@ -201,6 +240,17 @@ static unsigned int qcom_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
+ 	return policy->freq_table[index].frequency;
+ }
+ 
++/**
++ * qcom_cpufreq_hw_read_lut() - Read Lookup Table from the OSM
++ * @cpu_dev:   CPU device
++ * @policy:    CPUFreq policy structure
++ *
++ * The Operating State Manager Lookup Table can always be read, even
++ * in case it was pre-programmed by the bootloader or by TrustZone.
++ * Read the LUT from it in order to build OPPs containing DVFS info.
++ *
++ * Returns: Zero for success, otherwise negative number on errors.
++ */
+ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
+ 				    struct cpufreq_policy *policy)
+ {
+@@ -302,6 +352,11 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
+ 	return 0;
+ }
+ 
++/*
++ * qcom_get_related_cpus - Get mask of CPUs in the same frequency domain
++ * @index: CPU number
++ * @m:     Returned CPU mask
++ */
+ static void qcom_get_related_cpus(int index, struct cpumask *m)
+ {
+ 	struct device_node *cpu_np;
 
 -- 
 2.47.3
