@@ -2,64 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56085606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 299A1606A332
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CC+GC35i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFvD/Bl4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C17D110F0DB;
-	Fri, 18 Dec 2026 10:27:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4592F10E540;
- Fri, 18 Dec 2026 10:27:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797589644; x=1829125644;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=8H1zBcMToABF/wXIeNirdDk1pFHw3s5FNCOyOjvaxXY=;
- b=CC+GC35iljSd4YI5SKNg6Ug6wyfkGwKviRObzC+BfJHGcCyGu+PnxJZX
- J1MYqOZindlndhowkR0eN8NU1v7WFNThcQOs2s/Bg9pkDND0tM4uDJbHn
- YhKUhh6IvjfZN6Tq7UKtt+zYQRN5AzYa5q1ARYE67qtXE3kiSvkBl8yyl
- 1mvqFzmsbvUh8f8FJtVKVefrPXv6+c2r2PMvR+XpIRdWyURer/YijUXuy
- 43vxZMe4cggzLfE7wqNejhTzZPGLA/Z7s3t4R0GDBogm/n4A0cUYmxasM
- OoHLOh1h1wKClv1KQFYeW46zHpaw9IF1a634cQfnoi1LbLtfE7+LM64pv w==;
-X-CSE-ConnectionGUID: dbP6FW+RTWaPLG4LYGroHA==
-X-CSE-MsgGUID: 7Ne08T8XQseMVVjfcCRYgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6878656"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6878656"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 02:27:24 -0800
-X-CSE-ConnectionGUID: ZqFWElyAQwWEcbPEbOPB6A==
-X-CSE-MsgGUID: ohBtI1Y4QiKpSadZj5ClTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="9488746"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.124])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 02:27:21 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Jef ibens <jef.ibens@telenet.be>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com,
- dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>
-Subject: Re: [RFC] drm/i915/display: Allow per-connector HDMI SPD source
- identification
-In-Reply-To: <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
- <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
-Date: Fri, 18 Dec 2026 12:27:18 +0200
-Message-ID: <54ff52e7d90fbdfe43038177907c4946ef331222@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 736D5113579;
+	Fri, 18 Dec 2026 10:29:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 03623113579
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:29:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9E6A844FBD;
+ Fri, 18 Dec 2026 10:29:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC2A1F000D9;
+ Fri, 18 Dec 2026 10:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797589791;
+ bh=lhoF6Dp6U6vTBr2BHtm5HBJwI4ZEm3ldjBGk58dq/1Q=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=iFvD/Bl4KCdtzw6MqYClmUZHiVfP06S9ppjJjrLaoC7ETI/PVFWlRY4sUFEgHY1sd
+ fs7IQwDXhAj6hotuuinkVc2527zMHvZjhjAUlrC4W6Icku5umBeACuXq5X+H3W7LWn
+ FPM2TDcwmwmMf/FvHq3rtMh1td86wk8GS8B/JLg3HhtI2lDsPyAjJL1DMVKLPEb+Ek
+ DR09Rqu/iw44GOvIxKB9GLB+plXgGwuPYyF26xVenpsqQXhLdC+kTrluxDBXV/5k03
+ k0Md00bXIxIShCMncqWlgbBHn29OF0yT9jbPzT/5dWdi0lZkBzSn8a/5rDAuGizQCa
+ z4Wz0YGzcHHyA==
+Message-ID: <sashiko-outbox-277318@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120
+ Hz pixel clock
+To: "Jialin Yang" <zeshimengxin71453@gmail.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
+References: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Fri, 18 Dec 2026 10:29:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,59 +50,71 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026, Jef ibens <jef.ibens@telenet.be> wrote:
-> I would particularly appreciate feedback on whether the maintainers would be open to an upstream solution that:
->
-> Preserves the existing PC identification by default.
-> Allows an explicit opt-in to UNKNOWN identification.
-> Supports configuration before the first HDMI activation at boot.
-> Leaves AVI content-type signalling and all other HDMI metadata unchanged.
-> The submitted one-line change is intended only as a reproducer. I am primarily seeking feedback on the preferred upstream approach before pursuing a complete implementation.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/panel: nt36523: DIV_ROUND_UP clock biases elish_csot_modes
+  for userspace
+--
 
-There are a number of factors here.
+commit 4f73ed24a4cfb6b457af3c91bcf577a4ff7dae29
+Author: Jialin Yang <zeshimengxin71453@gmail.com>
 
-I think any configuration of this should be a DRM subsystem wide
-interface, not driver specific. It should be bolted to the generic code,
-so it can be made to work with any driver.
+drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120 Hz pixel clock
 
-The configuration should not be, say, a module parameter. You should be
-able to have two displays with different identification.
+This commit changes the pixel clock calculations for the xiaomi,elish BOE
+and CSOT 120 Hz display modes from integer division to DIV_ROUND_UP().
 
-Preserving the state across boots is something the kernel alone can't
-handle. (Unless the option is provided through a module parameter, which
-I've already said shouldn't be done.) Which means the kernel should
-provide the mechanism, and userspace should provide the policy.
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/=
+drm/panel/panel-novatek-nt36523.c
+> index 34b9123d3fd75..6937a2a5129fd 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
 
-"Configuration before the first HDMI activation at boot" is
-interesting. It's a pre-existing problem to provide/change options for a
-driver during module probe or device bind. Module parameters can handle
-this driver wide, but it's not device nor connector specific. They can
-also be cumbersome for users to change. Feels like there should be a
-mechanism for userspace to provide configuration like this during
-probe/bind after the connector shows up but before there's a modeset.
+[ ... ]
 
-What if the BIOS/GOP or whatever pre-os already enabled the output with
-whatever infoframes? Does it require a full modeset to change the
-identification? What happens if the identification is changed sometime
-after boot? If that is possible, it would be the easiest, and dodge all
-the cumbersome parts about "before the first HDMI activation". Mind you,
-it still requires both kernel and userspace changes.
+> @@ -889,7 +890,7 @@ static int j606f_boe_init_sequence(struct panel_info =
+*pinfo)
+> =20
+>  static const struct drm_display_mode elish_boe_modes[] =3D {
+>  	{
+> -		.clock =3D (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000,
+> +		.clock =3D DIV_ROUND_UP((1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) *=
+ 120, 1000),
+>  		.hdisplay =3D 1600,
+>  		.hsync_start =3D 1600 + 60,
+>  		.hsync_end =3D 1600 + 60 + 8,
+> @@ -903,7 +904,7 @@ static const struct drm_display_mode elish_boe_modes[=
+] =3D {
+> =20
+>  static const struct drm_display_mode elish_csot_modes[] =3D {
+>  	{
+> -		.clock =3D (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000,
+> +		.clock =3D DIV_ROUND_UP((1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168)=
+ * 120, 1000),
 
-Cc drm-misc maintainers for input.
+[Severity: Low]
+Should this work around userspace truncation by biasing the pixel clock
+upward with DIV_ROUND_UP()?
 
+In the kernel, drm_mode_vrefresh() already uses DIV_ROUND_CLOSEST_ULL() and
+reports 120 Hz for both modes.  For elish_csot_modes, the exact 120 Hz
+clock is 626176.320 kHz, so DIV_ROUND_UP() selects 626177 kHz (+680 Hz)
+instead of 626176 kHz (-320 Hz), more than doubling the clock error.
 
-BR,
-Jani.
+Per-board DIV_ROUND_UP() workarounds also stay inconsistent across DRM:
+even j606f_boe_modes in this driver still truncates 167983.200 kHz to
+167983 kHz (59.999929 Hz).  This belongs in userspace, or if kHz rounding
+is wanted in mode tables, DIV_ROUND_CLOSEST() avoids biasing clocks upward.
 
-
-
--- 
-Jani Nikula, Intel
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nt36523-el=
+ish-clock-v2-1-76fba4ca4a74@gmail.com?part=3D1
