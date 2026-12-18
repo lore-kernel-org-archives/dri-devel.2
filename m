@@ -2,51 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F371606A683
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E482606A68B
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBzN5rom
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPwwzr8r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AC44E1138BC;
-	Fri, 18 Dec 2026 16:44:45 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id F33C31138BA
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:44:21 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C07D21476;
- Fri, 18 Dec 2026 08:44:18 -0800 (PST)
-Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2D8013F86F;
- Fri, 18 Dec 2026 08:44:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797612261; bh=1XSglhHen6BWFZLJ/XWo7sxVtcYFQ4OC6Ny5yjBCg/I=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=JBzN5rom4K/qB9stnRORJ7Q9SbivN4u6qKOtpRDvl1vsEtAEs2AsAhkVljohY59P/
- AWYJrCTI+Mrwq7+Js8B2SKByaBrL7JTFjBf3mnPbhKUo9oefr1zyQo/sUx4S6U0Jfi
- VcOxr53mrX0vkZ8xqH0jF0s7VGLqgcfdWv4zDPsg=
-Message-ID: <89956de2-73e3-4aa3-8957-bb39e128f32e@arm.com>
-Date: Fri, 18 Dec 2026 16:44:17 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E8671138BB;
+	Fri, 18 Dec 2026 16:45:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9CB9E1138BB
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:45:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5F06744805;
+ Fri, 18 Dec 2026 16:45:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14E11F000DB;
+ Fri, 18 Dec 2026 16:45:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797612302;
+ bh=f1U6p8XQlZzFSf6KU7BTgWA4dcD0F5Hnjz4Zhca10po=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=jPwwzr8rEvwDLGwId0qWAFX0nt+s8unClDCyC43wwMJFE+U//7wK99CKaT4ypkNW1
+ gdofO04tTCMZvkGpEUwkxguK1cwj3tslGVEzp7gwJVZjnZURCALrFZT1nO77Q9Q7b4
+ 357FziTzL1KQOr22zFz6XAftEdCG7feZy3CNzTYJ4I1YNUjcM290Iia4QF4ptuB7wQ
+ dJ/tWRwhe06Mz8Cq41iENVp70o+jA1qSAtHZZjqYGqttQ8zjALywiojUwDOgR09Y0t
+ hiNJwOCll1eaemoSOFxf6Td7p73U6N+V2ViV2zITkH0bfIRWpkR69J/7ssnlCwSOdO
+ 7x7AtdsUJtoKA==
+Message-ID: <sashiko-outbox-278199@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 8/8] arm64: defconfig: Enable Pixelworks PX8618 DRM bridge
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
+ lee@kernel.org
+In-Reply-To: <20261218-px8618-v1-8-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-8-ec6569ea3b1c@fairphone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/panthor: Let devfreq report the OPP frequency
-To: Weihong Guan <weihong.guan@gmail.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Liviu Dudau <liviu.dudau@arm.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Karunika Choo <karunika.choo@arm.com>, Akash Goel <akash.goel@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261216022125.2109695-1-weihong.guan@gmail.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261216022125.2109695-1-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 16:45:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,137 +52,54 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 02:21, Weihong Guan wrote:
-> Since commit 3dd4844ba04b ("drm/panthor: call into devfreq for current
-> frequency"), panthor_devfreq_get_cur_freq() reports clk_get_rate() to
-> devfreq. Before it, panthor had no get_cur_freq() and devfreq kept the
-> OPP frequency it had set. The clock does not always run at the OPP's
-> exact rate: on RK3588 six of the eight GPU OPPs miss it (400, 600, 700,
-> 800, 900 and 1000 MHz run at 396, 594, 594, 786.43, 850 and 850 MHz).
-> 
-> Each time the GPU is runtime-resumed, devfreq_monitor_resume() takes
-> that rate as previous_freq. The next devfreq_update_status() can't find
-> it in the frequency table, so the transition and the time spent since
-> are lost from trans_stat, and the log fills with
-> 
->   devfreq fb000000.gpu: Couldn't update frequency transition information.
-> 
-> (237 times in one desktop boot).
-> 
-> Drop get_cur_freq() again. Without it, devfreq reports previous_freq,
-> the OPP frequency it last set, in sysfs cur_freq and its statistics.
-> panthor_devfreq_get_freq() now reads the core clock itself, so fdinfo's
-> drm-curfreq keeps showing the rate the GPU runs at, also when something
-> other than panthor changes it, which is what the commit above was for.
-> 
-> Fixes: 3dd4844ba04b ("drm/panthor: call into devfreq for current frequency")
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: defconfig: missing CONFIG_SPMI_PMIC_CLKDIV breaks
+  PX8618 display probe
+--
 
-Reviewed-by: Steven Price <steven.price@arm.com>
+commit 35c9e07dd02408c3894c3d839db78a0fa893c8c6
+Author: Luca Weiss <luca.weiss@fairphone.com>
 
-Thanks,
-Steve
+arm64: defconfig: Enable Pixelworks PX8618 DRM bridge
 
-> ---
-> 
-> v2:
-> - Drop get_cur_freq() and let devfreq report its previous_freq, instead
->   of caching the OPP frequency in panthor (Sashiko's review of v1:
->   devfreq already keeps it). No new field; 23 lines out, one in.
->   https://lore.kernel.org/all/sashiko-outbox-270099@kernel.org/
-> - Subject was "Report the OPP frequency to devfreq".
-> - v1: https://lore.kernel.org/all/20261215065505.2002257-1-weihong.guan@gmail.com/
-> 
-> Based on drm-misc-next 49f94d85d7, where it is build-tested only. On
-> 7.4-rc6, which is what ran on hardware, panthor_devfreq_get_freq() has
-> no devfreq-disabled branch, so there it keeps returning 0 without
-> devfreq and reads the clock otherwise; the rest is the same.
-> 
-> Tested on an RK3588 laptop (YourLand CodeBook), 7.4-rc6 plus its board
-> patches and this one, simple_ondemand and the userspace governor:
-> 
->   "Couldn't update frequency transition information"  0
->       (boot, glmark2, idle, pinning; 237 in one desktop boot without)
->   sysfs cur_freq under glmark2               1000000000
->   fdinfo drm-curfreq under glmark2           850000000 Hz
->   trans_stat                                 8 transitions across load
->                                              and idle (runtime suspend
->                                              and resume between)
->   each of the 8 OPPs pinned                  cur_freq = the OPP
-> 
-> Not run: the devfreq_disabled path; there is no devfreq device then, and
-> drm-curfreq reads the clock as before.
-> 
-> Left alone on purpose: get_dev_status() still gives the clock rate to
-> the governor and to devfreq_cooling, whose power lookups want an exact
-> OPP (get_perf_idx(), get_voltage()); with the power allocator they miss
-> at the six OPPs above. That is the same before and after this patch and
-> would be a follow-up. The 900 MHz and 1 GHz OPPs running at 850 MHz is
-> a separate clock question; drm-curfreq keeps showing it.
-> 
-> Build-tested: drm-misc-next on x86_64 (COMPILE_TEST, panthor =m, W=1,
-> no warnings); arm64 on 7.4-rc6.
-> 
-> Claude Code (Claude Opus 5.5) helped me find the bug, wrote the code
-> change (the removal Sashiko suggested) and drafted the text, and ran the
-> tests with me; I checked the code against the devfreq core and the
-> measurements on the board.
-> 
->  drivers/gpu/drm/panthor/panthor_devfreq.c | 24 +----------------------
->  1 file changed, 1 insertion(+), 23 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
-> index 8b215e24b0..9a8e399ee3 100644
-> --- a/drivers/gpu/drm/panthor/panthor_devfreq.c
-> +++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
-> @@ -114,21 +114,11 @@ static int panthor_devfreq_get_dev_status(struct device *dev,
->  	return 0;
->  }
->  
-> -static int panthor_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
-> -{
-> -	struct panthor_device *ptdev = dev_get_drvdata(dev);
-> -
-> -	*freq = clk_get_rate(ptdev->clks.core);
-> -
-> -	return 0;
-> -}
-> -
->  static struct devfreq_dev_profile panthor_devfreq_profile = {
->  	.timer = DEVFREQ_TIMER_DELAYED,
->  	.polling_ms = 50, /* ~3 frames */
->  	.target = panthor_devfreq_target,
->  	.get_dev_status = panthor_devfreq_get_dev_status,
-> -	.get_cur_freq = panthor_devfreq_get_cur_freq,
->  };
->  
->  int panthor_devfreq_init(struct panthor_device *ptdev)
-> @@ -323,17 +313,5 @@ void panthor_devfreq_record_idle(struct panthor_device *ptdev)
->  
->  unsigned long panthor_devfreq_get_freq(struct panthor_device *ptdev)
->  {
-> -	struct panthor_devfreq *pdevfreq = ptdev->devfreq;
-> -	unsigned long freq = 0;
-> -	int ret;
-> -
-> -	if (!pdevfreq->devfreq)
-> -		ret = panthor_devfreq_get_cur_freq(ptdev->base.dev, &freq);
-> -	else
-> -		ret = pdevfreq->devfreq->profile->get_cur_freq(ptdev->base.dev, &freq);
-> -
-> -	if (ret)
-> -		return 0;
-> -
-> -	return freq;
-> +	return clk_get_rate(ptdev->clks.core);
->  }
+This commit enables the Pixelworks PX8618 DRM bridge driver as a module
+in arm64 defconfig so the display pipeline can probe on boards such as
+the Fairphone 4 and Fairphone 5.
 
+> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+> index b1d57aa26cff1..5b96c852b4d9d 100644
+> --- a/arch/arm64/configs/defconfig
+> +++ b/arch/arm64/configs/defconfig
+> @@ -995,6 +995,7 @@ CONFIG_DRM_LONTIUM_LT8713SX=3Dm
+>  CONFIG_DRM_ITE_IT66121=3Dm
+>  CONFIG_DRM_NWL_MIPI_DSI=3Dm
+>  CONFIG_DRM_PARADE_PS8640=3Dm
+> +CONFIG_DRM_PIXELWORKS_PX8618=3Dm
+>  CONFIG_DRM_SII902X=3Dm
+>  CONFIG_DRM_SIMPLE_BRIDGE=3Dm
+>  CONFIG_DRM_THINE_THC63LVD1024=3Dm
+
+[Severity: Medium]
+Does this also need to enable CONFIG_SPMI_PMIC_CLKDIV?
+
+On Fairphone 4 and Fairphone 5, the PX8618 bridge node references
+pmk8350_clkdiv1 (qcom,spmi-clkdiv) for clocks and assigned-clocks, and
+px8618_bridge_probe() requires that clock via devm_clk_get().
+
+CONFIG_SPMI_PMIC_CLKDIV has no default and is not selected anywhere, so
+it stays disabled in arm64 defconfig.  Without it, the PX8618 bridge
+defers probe indefinitely and the display pipeline still fails to probe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
+0-ec6569ea3b1c@fairphone.com?part=3D8
