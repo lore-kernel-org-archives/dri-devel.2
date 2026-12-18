@@ -2,93 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E27606A697
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A586606A69B
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LGw2bLwS
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=etKsBaHx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 96874113A1D;
-	Fri, 18 Dec 2026 19:19:06 +0000 (UTC)
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com
- [209.85.160.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C221C113A23
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:56 +0000 (UTC)
-Received: by mail-qt1-f178.google.com with SMTP id
- d75a77b69052e-5365f9a04c5so27065801cf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621536; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C3AA4113A1E;
+	Fri, 18 Dec 2026 19:19:07 +0000 (UTC)
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com
+ [209.85.160.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E1AB113A1D
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:18:53 +0000 (UTC)
+Received: by mail-qt1-f169.google.com with SMTP id
+ d75a77b69052e-53664b4860bso22917441cf.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:18:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621532; cv=none;
  d=google.com; s=arc-20260327;
- b=LoMYLdMk/iNnPyhucsKJPktkgxI9uJiHBd1qRadFOvwQBG3WnGjkOGLWzI1HSs93ac
- GUl4mmZSN9ECPnfJITKoUMvkk4kPHHXdbZlCfgZ6GxJtrPUR+IZoNMX+6iGDuNQbEQ1k
- p/VG9YYkOdutFya6fkXd1xq19ySbEQA2Q2cKHE3w0Q7VuYILs2biGlvNsFObwHENypEI
- ZTOjgyPLpdr6xwM6XjiwKLt5Btq6rEJiKVRVteGfRudm6k7l2KrHxaeeYM9AeGL4OJc4
- ClqAx8+qMtHicPhR36EBPWarmT2G/s9HjbYS+uZpDP6Igr0gN4lnH143YlYaYGMNPyFJ
- Kq4A==
+ b=WYdaex/1oKbsp0KMkgRh9fWknyYH3X+Smy/715eUIzTlCYQ+UzrO+w6gIimMgb343q
+ 4L6oZACdHUIjK0vLeIxYsts39InnuH8NlW0fglzXf7d8SOx7oC/mmQWvCVaBQMiVIlWL
+ ZCRURgo1CJikd5bRLd5Y3D4H7LaQTOEBK9sr+fZhb18EFDCUmXvs+e/TLz/xCa6mvkAa
+ WFpYsYMW/w5QU20VVxZnp/1rJl3I1xgE6oNdICYN8Y5oGetBi9C1z8OgGYhT7AsF8ahy
+ mHr1J4UJYrsSFuBd+XkSnV7W757ki53uVcIi12UPKZzN55h5W7JUXE07YEFg6NnJJc2s
+ +oRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=F9WyJqiHTBFYghRPH82RDowBpnK8VyNb3NsF8MpEBDw=;
- fh=5uFftKGLlR/Vjn4Cb3Spe0zvk6v4w6ayV0yJfRSsGyk=;
- b=MLtxPAKopj6bMcm22ioFp7HQ9S5BR85ajO1ObCQoAVEOnP+Yj4ccbJ+GneXo3rkI4E
- poQU1YsLOJhoQ7ypo02ptr0AS1IIAZ0auAGt3Zq83MskYyt9AwpkfGu2gi50HQZoT2K/
- 2AQdk6sLLuVYtZ/smE4wqEl30WRBDZHM/y0JQws5XvnT3qnYLOTNXJsvxSt8awSuoM4l
- pvrw+u4gd80cvt406gBMv50Tick3dPX8YVzaDjLs9YQEcjoYbwez6BeZtggCPg0Iry0x
- G3eSz+UKYSmVTLU0shD4VdmtYyFyTEVux4wZZhSb/Qmv2e5oADbRjNm4+l7qr31WVcH+
- bClw==; darn=lists.freedesktop.org
+ bh=hEs+2+SfRMxQU6Yg5d146em1Rh/tmM66pyfqBaJFzUw=;
+ fh=AuOiC4T9GDyW4/YGK7Q0C1bVaeU28gtkx6zKGbh+WaM=;
+ b=P01/hdspGABT8OBhaW2ESjhpacd7JhjSvQ0HC6QR7tHD2gEZXR+PR0qr4bvA2CqZyb
+ AUHp6WJT06B9B2gpF6JT6TpiwkCTeH+90sY6DkcZ0zthKWB15z0lqNvVGTGN4OJOAmQK
+ 8pCbFu1m/GMjK/tGhmH5nxQLMdNdpXw2FV2b+8sRhO7P3ckbpup6ZNkrKLF7DXNJSFne
+ YK30Xgy8PVxpshycSwys8fImrYOXJuKoLhwjqHfIeW+Rb6UD97kpdzpo3ub1qgVewu/r
+ ICHdko1WhrtnujRwC2sDfb7oTmHJKkRvxITCc/FzQX9bZRm8YJDv2BQP9EJWYgYALbBy
+ Fvzw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797621536; x=1798226336;
+ d=google.com; s=20260707; t=1797621532; x=1798226332;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=F9WyJqiHTBFYghRPH82RDowBpnK8VyNb3NsF8MpEBDw=;
- b=LGw2bLwSBDu4MkgMnS/QoGIqvCQOVRe3jvl5D89U56YhXRfW7XA9+whmdrfeOVxiNe
- ZG4kq06drwV/naRqu9dneA3m2FCn3mMPw9n5Bwp0365vOnZdXXWsMTOoBqslZodogED9
- mNGDWQhgF27pmUXweWlAKMCGyX+Rcm1L8s1uK1VelOvQIdxPaAI0F9XjFuHPwSAGXXkf
- Vu3vVeXagU9K4U0Ig0jzTvdlAHYSlRnjZL2qsGBwthPqjtFcVfTucWdcRIM1eRhwOyk7
- qY9uC4WoqynmVHtrg8u6i9DEkW4PQ3BPi2bMRfO9YEpCDrXTX5N51KTOmg/jYVGYLQ4t
- B5VA==
+ :content-type; bh=hEs+2+SfRMxQU6Yg5d146em1Rh/tmM66pyfqBaJFzUw=;
+ b=etKsBaHxIZQaOgyNfiyAXQazminAKMODKVzC1Hrz309h787DDjMeIlCVLvt3WM6Jow
+ QVVPB/b8+hiuRsSi/pHhTkBmlyNSiruNKn4lTQ2DQSHg/5MXXN/aq8A9TA37aYfvlNkV
+ Q/l5jgR079UFFt/g4z4VlHa9+CMGusE5xYt0hOPJAV/cF0/wNpAxFbMVXEWPsSOzY+vD
+ u/dwqggo2Cn58qahTMQVpqHeR+5F6DT+KI9TW/imKNPlt4ytkFP9LweQye/nbennYx96
+ MwdKoCJvms9UR26d56T237/9+OCS+/uteHwZVfVq5qnLmJI5cK7FiOkeV43xlYyb/ets
+ dTxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621536; x=1798226336;
+ d=1e100.net; s=20260707; t=1797621532; x=1798226332;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=F9WyJqiHTBFYghRPH82RDowBpnK8VyNb3NsF8MpEBDw=;
- b=tTxACzqEnmDj4y00+8JSL9YFfbMEDs0m52p2/AwckcVPjFfnbCbzYMa7GwIf3a/4F4
- 7jAsDji53P+ootaGCtY8TjH9hPOlv4CJcW/33xSA6SjoDzWjRKJzf6gW2qbRJ4Zpduh+
- UKvDP84ikV4RsXTrYew+Iv1Mz9WAGGWcBJxmPjZpwtZluQp+jJZOByaY6jwWEyxlvj4Y
- lONTVZNKz3PQWuCh/W/Mj1hUPH17Xds+4420tIPEAlffvXSFBoD5RBqnDFeTuGtsbXfw
- HgdLm777IEADnW/dagg00OMjTcCBiZMMy2/j+TWxh0xBm/H+TmZ2k1OsOvxK3It7ESzw
- nWsw==
+ bh=hEs+2+SfRMxQU6Yg5d146em1Rh/tmM66pyfqBaJFzUw=;
+ b=EjRmIRzy6OqCDO7NFPyXeM5Fw7bc725Houp04rw5J0dUyoLBHU4n2ezNBH+uGOYp/9
+ ZbgLOU6BgIfX3remrgsPHOE4TDDM1B83lSoICgDEZvZCmlU2juIs/IR+wMztQqaLAnHR
+ cj8GpAL6Nv33asaKkIZgAQcYglBQgfDzZ90/5XR6iHngJyTRlvIuBS/JirObYJdfeYf9
+ +bb3s+N3n4ZjSvIzsfpxZY/SNA4lMR1uS32cs8WhqpqtRNL4JvUIdpczr3YP3IC5KBS2
+ 3C8uZi0LGNRD5+85JUNaIQekQYDCk8wHunwHPqM0lWUtZxIL9xBUedikW7YJ0LvM5vh4
+ KRuw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF9vEZlDFO6Z1HwXBu2dMBkbSC/1OAW1AcezJhYdZc695VnEywKKt6rNpr5Ip9CDwENa9Bp492u8zk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF2ogcEV2VDIkbQFalRLso+J7AFT5wQECw0qYAOD7P28dUDShuj
- 4l83LCxJfELuGQ0PrJYdfdoFyJixm2gtR5F2cJ0RePZKjArzNeyJs9N24kNIS7FKYteIYaHbfhH
- 2kwPoYumHtRIUJmkQW2dwrPROTrXO7h1ij37skigy
-X-Gm-Gg: AZFdTZd8Kq1kXhajgMT7dybmlzIXS44+41RgrWTde/lEwjes+rAt/IWie+bDOvosibS
- Nfkf3hlIDLaI7C9L9eIUWP3Jd2afyQdhytdqPYu60uu1oOfROKDAhyQWBcR3mTQfQo3TnDemJ5P
- k41d/3757BiQFtAr/B2ewBjTZaFTL13MQ57YV7rlnzo5bmf3R9LGoc/mjElTFDkbdHDI+l2Obd7
- yuksSoCvhWMr0j6DkWKaKXA9KRviSo6EELu/HGzmdYjn2NCZawR+ALIal0eCQ2RFy1pdZvCx5/R
- 4RZq2GO36409Evm2QdicUYfNa50V+ExItf/grxcRbuRxHJJ/HNS4tkgFkXeEMRBGlypAar7bD6T
- 6Bfq8PtnxMvMCXx2ccRKQRV5VlcAn6zOjFGL/8wJc2ogVp3eUEQhoMkksE3RxF2ce2heeKjOe98
- cn09xmEXjyFw==
-X-Received: by 2002:ac8:5c8f:0:b0:55d:30e6:8d8e with SMTP id
- d75a77b69052e-56050b36620mr107540091cf.62.1797621535025; Fri, 18 Dec 2026
- 11:18:55 -0800 (PST)
+ AL+hErHuQhs05sx32haals3KZJ6vywWH2w6Uq6v5Hg8Om+85Yh47wqYH3R5BmRUcInzqTNAYBJ2tz+0Ok7I=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGITS7qIkt0kQVNYMkJKm2uTjiz0E6K0AheCrZ7kbQM1MuLdyte
+ OF9ZpNOVLolCzc6MejSRDX8cPLi/Ldl2+SW1TrfNgX55lfhw3OJtGdwKlmfkmWBqOKae/h1DHdo
+ wNUcJmOrzkcM/OKrSH5SERLPfZMLDYCkX5yjsbKvK
+X-Gm-Gg: AZFdTZeHQyygEIVsvp8Z+apHR1eXIzAlREmRJUnSC/RDvvp8lJNilxeQMBFwpSrO64x
+ JxkCKWnlrSQuHXYlUfwDE8zrUEkb769nEEPXdo8MCXppa9CbxjHhfYfkKvX+sCCwehPZffCOJUt
+ l9AMTBVvOa/hvbJ+gM/C1rT2G+TV0OT2fw2XiMBrLsdvwx9A9fTuTBr8M7EfkM+KT7GCwm+5eAr
+ L56ldkY/s58Bf43J10BDBROF9X8/AKdoSM2tpW43RkM8qgwy0U/nARFm4j7dDmdXTqMpkvHuuFZ
+ q5sBEvgME39l0Ds0BH+z+obh6xWOg0J+9FgSZlMpvfetVq+XFtIZz8r2x96dXOpE8PjDqk8ZwS/
+ ZWVOJXYwG1b9y8GRIESvKgKAI6SuQ5vPn2UXK6HyiqaSmtVvtW2cpYL/CNeeh2TJiIq1wk0nH7C
+ W60bJ65aYnWQ==
+X-Received: by 2002:ac8:5a48:0:b0:536:97a0:cce1 with SMTP id
+ d75a77b69052e-56050af36e8mr111805941cf.52.1797621531356; Fri, 18 Dec 2026
+ 11:18:51 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:18:54 -0800
-In-Reply-To: <20261218-vkms-all-config-v8-41-009c1c59b71a@bootlin.com>
+ HTTPREST; Fri, 18 Dec 2026 11:18:50 -0800
+In-Reply-To: <20261218-vkms-all-config-v8-40-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-41-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-40-009c1c59b71a@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 11:18:54 -0800
-X-Gm-Features: Aa3M54roQLS5nVMuChopT2bwuMwH4GlKqazdzA0Kf82TEV1sQEZNjNcCE5JPSGo
-Message-ID: <CAC0gqY6a6kJHaLjE6b=78j6gpvzLJv-aED1YT3=C5k2-TYd2Yw@mail.gmail.com>
-Subject: Re: [PATCH v8 41/42] drm/vkms: Add connector parent configuration in
- vkms_config
+Date: Fri, 18 Dec 2026 11:18:50 -0800
+X-Gm-Features: Aa3M54o0wK1tW2gcJbyEyJ11DeCeGZoSj5e6EKjuJHtGB58KcT4-PJ8x5cKtUEw
+Message-ID: <CAC0gqY4bhzJK=bbbX8wAUGGDMsXW62kPxV=hy-LUmE6=aXSDNA@mail.gmail.com>
+Subject: Re: [PATCH v8 40/42] drm/vkms: Introduce configfs for dynamic
+ connector creation
 To: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -132,60 +132,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Louis,
 
-On Fri, Dec 18, 2026 at 19:28:30 +0100 Louis Chauvet
+On Fri, Dec 18, 2026 at 19:28:29 +0100 Louis Chauvet
 <louis.chauvet@bootlin.com> wrote:
-> +					scoped_guard(mutex, &dev->mode_config.mutex)
-> +						ret = drm_connector_attach_encoder(
-> +							&connector_cfg->connector->base,
-> +							possible_encoder->encoder);
+> Fixes: e822da2d6a205b79429509e111415a0a04864c05 ("drm/vkms: Add dev_lock to protect creation/deletion of vkms devices")
 
-1. Even before the device is registered, lockdep tracks lock-class order
-   globally: taking `dev->mode_config.mutex` here inside `config->lock`
-   registers `config->lock -> mode_config.mutex`, and `drm_client_setup()`
-   immediately probes fbdev taking `mode_config.mutex -> config->lock`, so
-   `modprobe vkms` will trip lockdep's circular locking detector. Dropping
-   `mode_config.mutex` here during pre-registration `vkms_output_init()`
-   (just as before) avoids that edge.
+As on patches 02 and 12, please drop this intra-series Fixes tag placed
+after Signed-off-by.
 
->  	ret = drmm_add_action_or_reset(dev, vkms_connector_static_cfg_release,
->  				       connector);
-> +	if (ret) {
-> +		/* The release action was not registered: drop the kref here */
-> +		connector->cfg = NULL;
-> +		vkms_config_connector_put(connector_cfg);
->  		return ERR_PTR(ret);
-> +	}
+> +			if (!connector->dev->enabled) {
+> +				vkms_config_connector_set_enabled(connector_cfg, enabled);
+> +				return count;
+> +			}
 
-2. When `drmm_add_action_or_reset()` fails, it runs
-   `vkms_connector_static_cfg_release()` right away. That callback takes
-   `config->lock` (which `vkms_output_init()` already holds, causing a
-   self-deadlock) and drops `connector->cfg`'s kref, so the `if (ret)`
-   branch also puts `connector_cfg` a second time.
-3. Also in `vkms_connector_static_cfg_release()`, unconditionally setting
-   `connector->cfg->connector = NULL` can clobber a newer device's
-   `connector_cfg->connector` if an old `/dev/dri/cardN` fd stayed open
-   across a `1 -> 0 -> 1` toggle and closes later (silently breaking MST
-   `PATH` for children of that static root). Checking `if
-   (connector->cfg->connector == connector)` and clearing all
-   `connector_cfg->connector` pointers in `__vkms_destroy()` fixes both
-   (or under the snapshot model, `cfg->connector` goes away).
-4. `vkms_output.c` checks raw `connector_cfg->enabled` for static
-   connectors while `valid_connector_parents()` checks `(!dynamic ||
-   enabled)`; if a static root had `enabled=0`, its MST children pass
-   validation with an unset `PATH`.
-5. `valid_connector_parents()` allows nesting deeper than 16 connectors,
-   then `vkms_connector_build_path_property()` stops at `port_ids[16]`,
-   logs `"possible loop"`, and leaves `PATH` empty; enforce the same depth
-   cap in `valid_connector_parents()`.
+While `!connector->dev->enabled`, this lets userspace set `enabled=0` on
+a static connector (`dynamic == 0`), which conflicts with
+`connector_is_enabled()` (`!dynamic || enabled`) and leaves
+`vkms_output_init()` skipping the static connector or creating a
+0-connector device. Rejecting `0` when `!connector_cfg->dynamic` (and
+resetting `enabled=true` when `dynamic` changes `1 -> 0`) keeps the two
+in sync.
 
-Minor cleanups:
-- Check `connector_cfg->config != parent->config` in
-  `vkms_config_connector_attach_parent()`.
-- In `vkms_config_connector_release()`, drop `parent` before dropping
-  `connector_cfg->config`.
-- Include `port_id` and `parent` in `vkms_config_show()`.
-- Use `%u` instead of `%d` for `root_connector->base.base.id` (`u32`), and
-  check the return value of `drm_connector_set_path_property()`.
+A few other edge cases in `vkms_configfs.c`:
+- `connector_edid_enabled_store()` was missed when adding
+  `connector_is_enabled()` to `trigger_hotplug`, so writing `edid_enabled`
+  on a disabled dynamic connector still fires a hotplug uevent.
+- In `connector_enabled_store()`, the disable error branch (`if (to_remove)
+  { if (!vkmsdev) return -ENODEV; }`) returns without rolling back
+  `vkms_config_connector_set_enabled(connector_cfg, was_enabled)`.
+- In `connector_status_store()`, status is modified before checking `if
+  (!vkmsdev) return -ENODEV;`, changing state and then returning an error.
+- Per patch 38, `connector_possible_encoders_allow_link()` should return
+  `-EBUSY` whenever `connector->dev->enabled &&
+  connector_is_enabled(connector_cfg)`, including for dynamic connectors
+  (it also currently checks raw `connector_cfg->enabled` instead of
+  `connector_is_enabled()`, letting encoders be linked to static
+  connectors while enabled).
 
 Thanks,
 Mark
