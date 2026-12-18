@@ -2,39 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D31606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0A0606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NivuRcQ1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzhYXAI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7266E11311E;
-	Fri, 18 Dec 2026 08:42:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CFB6611334A;
+	Fri, 18 Dec 2026 08:43:03 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 399CC112C52
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B22C112EF1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A3AA162234;
- Fri, 18 Dec 2026 08:42:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5E3D1F000DA;
- Fri, 18 Dec 2026 08:42:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0E3A762234;
+ Fri, 18 Dec 2026 08:42:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370651F000DB;
+ Fri, 18 Dec 2026 08:42:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583369;
- bh=aOpKAZmeO2Ad8UpLQ7xjxniTg4vis5TQkyVkR/JQuik=;
+ s=k20260515; t=1797583362;
+ bh=LxU/35DNJaTVJRJe6IlQt0yeBn/BBDO1h6F8D47ImBs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=NivuRcQ1iYkFbtrvYDg1R2RU4mTcVxxxy+zEbMsnMpiRGll15ED1zDwoKe1LDgp5L
- TZFiJbQQvKH/UORZmE3VykesncIBpFmTFj2kbUqr9HZUH8qyw1wZt0tY9eIEv4izK1
- dXN7P914FBDkxvIk48pma4LqwnQO/bYJwUnfINTnr78YDzeAFYjQVJaeGSpu6TrYZq
- NNbCbqrHb7m9vWpv7/P7BP2gCjtrie35Iig0lByFpMFV8k64O40Ybna8SG7RNibDcD
- d7LAMWFnMWhtTvqAX2MFIw5LP8WX0uIm/3gHs0rRMRnMyDrrlrWKJw0OfGl8X0mRdx
- pjZ7NxwZrD7zA==
+ b=cEzhYXAIVDNaxT174JZDt/qPKSQ/v5XIl7VkJtjObhn/yIdM+50a8q0TIXPvLo9p/
+ ob0ZUeB5kzunrmPS6vFRJ/5MIWbNzpqIjMqrEB25wJsOv0D467Rdq6q1Md7mKsiaBc
+ YJVvwchM/7QuY1hbCosuzgN88oDPe/eYNefB4o27L0D2Q5i1VX9BUGf0vVNdJm3yQn
+ yT1YzgFaOXghGP3ybGzmCs92O2PJBhJVL68SvN6PtvbwDOpU/5AUuyPp+eJ0TaAwcs
+ kQCEFiUeWH38natt6cZcb0RectU/9c9C5XZaeSLoaz6dytwBH6qV1/rhmQUfOe0vpj
+ UrzgMP9/BIh3w==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:41:54 +0100
-Subject: [PATCH v12 11/29] drm/atomic-state-helper: Provide comparison macros
+Date: Fri, 18 Dec 2026 09:41:52 +0100
+Subject: [PATCH v12 09/29] drm/modeset-helper: Add
+ drm_mode_config_helper_hw_reset()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-11-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-9-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,12 +49,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11893; i=mripard@kernel.org;
- h=from:subject:message-id; bh=+9nSIKXNjPv6rAk2aEj9cPMAXyKAgku309f1iXk8/eM=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH2/PagqNuXe1LbqqJmvhyUtL8rczbTV6LHbzYmWJx
- v5suUd8HVNZGIQ5GWTFFFmeyISdXt6+uMrBfuUPmDmsTCBDGLg4BWAipzczNrxbaukU0e/HeHC/
- mNeyfwdyz0RkWFq++vX6eWbFyp9TN9g/+Cjcv+ROz5VOty93HkmsnMlYZ/SpqHDtwylPFycEVxn
- d6BedbLTK0PfFvOdPIn/tb9mVJBl0XHTGy7s+l/fYrWk8Zna+AAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3528; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=UT4RRJKiunh+pIZdciBmqHHy2TgTIXnyEuUWQxubjWk=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH2/dM39Ytmgb57PG74Jfbhxe+fCl8UN/X7VJj1lb2
+ 5n/lyjKdUxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJvJjAWGcuwrPd3uDWndPZ
+ 11fFGh8Jdpi28Pxcr7WM7TNDrt87e/r1t72Vthavrrdovn5QvipRRoWx3o13+WfNvac7WG/8453
+ 463qnx10GxdnxrLzv417120w9Ocs08nWx3hf9RxZTbBr++nOKAAA=
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -74,336 +75,97 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In order to make the implementation of atomic_sro_compare_state easier
-and reduce the boilerplate, introduce a set of STATE_CHECK_* macros to
-compare state field values depending on their type.
+drm_mode_config_create_initial_state() calls
+&drm_mode_config_funcs.hw_reset when the hardware state readout fails,
+to put the hardware in a known-good state before creating pristine
+software state.
+
+Provide drm_mode_config_helper_hw_reset() as a default implementation of
+&drm_mode_config_funcs.hw_reset that resets all the objects requiring
+it.
 
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/drm_atomic_state_readout_helper.c |  30 +++
- include/drm/drm_atomic_state_readout_helper.h     | 251 ++++++++++++++++++++++
- 2 files changed, 281 insertions(+)
+ drivers/gpu/drm/drm_modeset_helper.c | 31 +++++++++++++++++++++++++++++++
+ include/drm/drm_mode_config.h        |  5 +++++
+ include/drm/drm_modeset_helper.h     |  1 +
+ 3 files changed, 37 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-index d7200e955d8b..a8514c141ab4 100644
---- a/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-@@ -1211,5 +1211,35 @@ void drm_atomic_helper_sro_install_state(struct drm_atomic_sro_state *state)
- 		if (obj_funcs->atomic_sro_install_state)
- 			obj_funcs->atomic_sro_install_state(obj, obj_state);
- 	}
+diff --git a/drivers/gpu/drm/drm_modeset_helper.c b/drivers/gpu/drm/drm_modeset_helper.c
+index cca623eb23e5..1a49ab8a0e41 100644
+--- a/drivers/gpu/drm/drm_modeset_helper.c
++++ b/drivers/gpu/drm/drm_modeset_helper.c
+@@ -260,5 +260,36 @@ int drm_mode_config_helper_resume(struct drm_device *dev)
+ 		drm_kms_helper_poll_enable(dev);
+ 
+ 	return ret;
  }
- EXPORT_SYMBOL(drm_atomic_helper_sro_install_state);
+ EXPORT_SYMBOL(drm_mode_config_helper_resume);
 +
 +/**
-+ * drm_atomic_helper_print_state_mismatch - report a state comparison mismatch
-+ * @p: printer to report through
-+ * @name: human-readable name of the object (e.g. plane or CRTC name)
-+ * @field: name of the mismatching field
-+ * @format: printf-style format string describing the mismatch
++ * drm_mode_config_helper_hw_reset - default &drm_mode_config_funcs.hw_reset implementation
++ * @dev: DRM device
 + *
-+ * Helper used by atomic_sro_compare_state implementations and the
-+ * STATE_CHECK_* macros to report a field-level mismatch between the
-+ * committed state and the state read back from hardware.
++ * Resets all KMS objects that provide a hardware reset hook to a
++ * known-good state, without touching the software state.
++ *
++ * Drivers can assign this function as their
++ * &drm_mode_config_funcs.hw_reset implementation.
 + */
-+void __printf(4, 5)
-+drm_atomic_helper_print_state_mismatch(struct drm_printer *p,
-+				       const char *name,
-+				       const char *field,
-+				       const char *format, ...)
++void drm_mode_config_helper_hw_reset(struct drm_device *dev)
 +{
-+	struct va_format vaf;
-+	va_list args;
++	struct drm_crtc *crtc;
 +
-+	va_start(args, format);
-+	vaf.fmt = format;
-+	vaf.va = &args;
++	drm_for_each_crtc(crtc, dev) {
++		const struct drm_crtc_helper_funcs *helper_funcs =
++			crtc->helper_private;
 +
-+	drm_printf(p, "%s configuration mismatch in %s %pV\n", name, field, &vaf);
++		if (helper_funcs && helper_funcs->hw_reset)
++			helper_funcs->hw_reset(crtc);
++	}
 +
-+	va_end(args);
++	/*
++	 * TODO: Reset encoders once the semantics of
++	 * encoder->funcs->reset have been clarified. Some drivers
++	 * (e.g. i915) reset both hardware and software state, while
++	 * others (e.g. loongson) only reset hardware registers.
++	 */
 +}
-+EXPORT_SYMBOL(drm_atomic_helper_print_state_mismatch);
-diff --git a/include/drm/drm_atomic_state_readout_helper.h b/include/drm/drm_atomic_state_readout_helper.h
-index 0a5d3083342c..7eac80b8ff0b 100644
---- a/include/drm/drm_atomic_state_readout_helper.h
-+++ b/include/drm/drm_atomic_state_readout_helper.h
-@@ -1,16 +1,26 @@
- /* SPDX-License-Identifier: GPL-2.0-or-later */
++EXPORT_SYMBOL(drm_mode_config_helper_hw_reset);
+diff --git a/include/drm/drm_mode_config.h b/include/drm/drm_mode_config.h
+index 9bf38632cff9..0ae859863198 100644
+--- a/include/drm/drm_mode_config.h
++++ b/include/drm/drm_mode_config.h
+@@ -134,10 +134,15 @@ struct drm_mode_config_funcs {
+ 	 *
+ 	 * Drivers that need a hardware reset before their initial
+ 	 * state is created should implement this hook, whether they
+ 	 * implement state readout or not.
+ 	 *
++	 * drm_mode_config_helper_hw_reset() resets all the objects
++	 * that require it, and can be used as the implementation of
++	 * this hook, or called from it once the device specific reset
++	 * is done.
++	 *
+ 	 * This hook is optional. If not provided, the fallback path
+ 	 * will create software state without resetting the hardware
+ 	 * first.
+ 	 *
+ 	 * It is called with all the modeset locks held, so it must
+diff --git a/include/drm/drm_modeset_helper.h b/include/drm/drm_modeset_helper.h
+index 7e3d4c5a7f66..bd4193fbd907 100644
+--- a/include/drm/drm_modeset_helper.h
++++ b/include/drm/drm_modeset_helper.h
+@@ -40,7 +40,8 @@ void drm_helper_mode_fill_fb_struct(struct drm_device *dev,
+ int drm_crtc_init(struct drm_device *dev, struct drm_crtc *crtc,
+ 		  const struct drm_crtc_funcs *funcs);
  
- #ifndef DRM_ATOMIC_SRO_HELPER_H_
- #define DRM_ATOMIC_SRO_HELPER_H_
+ int drm_mode_config_helper_suspend(struct drm_device *dev);
+ int drm_mode_config_helper_resume(struct drm_device *dev);
++void drm_mode_config_helper_hw_reset(struct drm_device *dev);
  
-+#include <linux/build_bug.h>
-+#include <linux/hdmi.h>
-+#include <linux/string.h>
-+#include <linux/string_choices.h>
-+#include <linux/stringify.h>
- #include <linux/types.h>
- 
-+#include <drm/drm_fourcc.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_property.h>
-+
- struct drm_atomic_commit;
- struct drm_atomic_sro_state;
- struct drm_device;
- struct drm_gem_dma_object;
-+struct drm_printer;
- 
- struct drm_gem_dma_object *
- drm_atomic_helper_sro_create_gem_dma_object(struct drm_device *dev,
- 					    dma_addr_t dma_addr, size_t size);
- 
-@@ -39,6 +49,247 @@ drm_atomic_helper_sro_build_state(struct drm_device *dev,
- 				  struct drm_atomic_commit *commit);
- int drm_atomic_helper_sro_check_state(struct drm_atomic_sro_state *state);
- int drm_atomic_helper_sro_readout_state(struct drm_device *dev);
- void drm_atomic_helper_sro_install_state(struct drm_atomic_sro_state *state);
- 
-+void __printf(4, 5)
-+drm_atomic_helper_print_state_mismatch(struct drm_printer *p,
-+				       const char *name,
-+				       const char *field,
-+				       const char *format, ...);
-+
-+#define STATE_CHECK_BOOL(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, bool),			\
-+			      __stringify(f) " is not a bool");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %s, got %s", \
-+							       str_yes_no(sa->f), \
-+							       str_yes_no(sb->f)); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+/*
-+ * The picture aspect ratio and the 3D flags of a mode aren't stored in
-+ * the timing registers of the hardware, and can't be read back. Only
-+ * compare the timings, the clock and the flags of the modes.
-+ */
-+#define STATE_CHECK_DISPLAY_MODE(r, p, n, sa, sb, f)			\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, struct drm_display_mode), \
-+			      __stringify(f) " is not a drm_display_mode structure"); \
-+		if (!drm_mode_match(&sa->f, &sb->f,			\
-+				    DRM_MODE_MATCH_TIMINGS |		\
-+				    DRM_MODE_MATCH_CLOCK |		\
-+				    DRM_MODE_MATCH_FLAGS)) {		\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected " DRM_MODE_FMT ", got " DRM_MODE_FMT, \
-+							       DRM_MODE_ARG(&sa->f), \
-+							       DRM_MODE_ARG(&sb->f)); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_INFOFRAME(r, p, n, sa, sb, f)			\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, union hdmi_infoframe), \
-+			      __stringify(f) " is not an hdmi_infoframe union"); \
-+		if (memcmp(&sa->f, &sb->f, sizeof(union hdmi_infoframe))) { \
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "infoframes don't match"); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_FORMAT_INFO(r, p, n, sa, sb, f)			\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, const struct drm_format_info *), \
-+			      __stringify(f) " is not a drm_format_info pointer"); \
-+		if (sa->f != sb->f) {			\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %p4cc, got %p4cc", \
-+							       sa->f ? &sa->f->format : NULL, \
-+							       sb->f ? &sb->f->format : NULL); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_PROPERTY_BLOB(r, p, n, sa, sb, f)			\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, struct drm_property_blob *), \
-+			      __stringify(f) " is not a drm_property_blob pointer"); \
-+		if (sa->f != sb->f &&					\
-+		    (!sa->f || !sb->f ||				\
-+		     sa->f->length != sb->f->length ||			\
-+		     memcmp(sa->f->data, sb->f->data, sa->f->length))) { \
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "blobs don't match"); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_PTR(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %p, got %p",	\
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_S32(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (s32)0),		\
-+			      __stringify(f) " is not an s32");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %d, got %d", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_S32_X(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (s32)0),		\
-+			      __stringify(f) " is not an s32");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %x, got %x", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U8(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u8)0),		\
-+			      __stringify(f) " is not a u8");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %u, got %u", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U16(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u16)0),		\
-+			      __stringify(f) " is not a u16");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %u, got %u", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U32(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u32)0),		\
-+			      __stringify(f) " is not a u32");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %u, got %u", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U32_16_16(r, p, n, sa, sb, f)			\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u32)0),		\
-+			      __stringify(f) " is not a u32");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %d.%06u, got %d.%06u", \
-+							       sa->f >> 16, ((sa->f & 0xffff) * 15625) >> 10, \
-+							       sb->f >> 16, ((sb->f & 0xffff) * 15625) >> 10); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U32_X(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u32)0),		\
-+			      __stringify(f) " is not a u32");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %08x, got %08x", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
-+#define STATE_CHECK_U64(r, p, n, sa, sb, f)				\
-+	do {								\
-+		static_assert(__same_type(sa->f, sb->f),		\
-+			      __stringify(f) " field types don't match"); \
-+		static_assert(__same_type(sa->f, (u64)0),		\
-+			      __stringify(f) " is not a u64");		\
-+		if (sa->f != sb->f) {					\
-+			drm_atomic_helper_print_state_mismatch(p,	\
-+							       n,	\
-+							       __stringify(f), \
-+							       "expected %llu, got %llu", \
-+							       sa->f, sb->f); \
-+			r = false;					\
-+		}							\
-+	} while (0)
-+
- #endif /* DRM_ATOMIC_SRO_HELPER_H_ */
+ #endif
 
 -- 
 2.56.1
