@@ -2,47 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46938606A680
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFB0606A337
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilhsl32Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A493210E227;
-	Sun, 20 Dec 2026 11:04:05 +0000 (UTC)
-X-Greylist: delayed 59564 seconds by postgrey-1.36 at gabe;
- Sat, 19 Dec 2026 04:17:34 UTC
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A9F5010E165
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 04:17:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Cj
- ANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=; b=Rmlet1sYIhAlz1isZy
- 1RAl/Y1q46HMQUXkT5rXblBERgvDb9xndyw0UaW8Bza1MAtzFjzb/YU6rTd8FAcl
- y0Bpp3o8B3HR0sX7+tZ0+WFRb96UrZyNNqPWeVL98MCKGq9ZoSSsycmhdGYLDyQr
- h362xb0jVpc6GN2oJm3STEERs=
-Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
- by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id
- _____wD33wRMBSZrQqw0Qw--.21548S2; 
- Sat, 19 Dec 2026 12:17:19 +0800 (CST)
-From: Ziyue Luo <yyymoon3@163.com>
-To: mamin506@gmail.com, lizhi.hou@amd.com, ogabbay@kernel.org, kees@kernel.org
-Cc: gustavoars@kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Ziyue Luo <yyymoon3@163.com>, stable@vger.kernel.org
-Subject: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in
- aie2_config_cu()
-Date: Sat, 19 Dec 2026 12:16:44 +0800
-Message-ID: <20261219041644.2148-1-yyymoon3@163.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A908210E2DA;
+	Sun, 20 Dec 2026 11:04:06 +0000 (UTC)
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com
+ [209.85.208.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2ABD910E176
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:39 +0000 (UTC)
+Received: by mail-ed1-f53.google.com with SMTP id
+ 4fb4d7f45d1cf-6b86fcbd647so1624784a12.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:51:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797630697; x=1798235497; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
+ b=ilhsl32ZXwqZI9nach6AEBBpC5RKPY4OC2Y3rxWyiNmIRMMLZAKeRMivmCzor7PgoL
+ tg2p3EHhbv0NOdpeMA+7CEc8DiyHUjdyEmwVaw6VdVd2W4YN7QiC2lMKtAY31PjDQtGd
+ MM+6IP6t9ZT22Z1RP3/k+InT9LnAx6IKA6xnzg2YU57qOYosz16l+NeKx4LyXXYLcqa8
+ GljYoHhdaHAW2NozVth1C4UeS/KnrlenvNxOisKTCa85rMwsrEakXv5xRSjxDiqLNETH
+ h/FpbC6yv3sO0NQ9NpHGpKiCyxFuWDKM7lQjxduAvTW+tf6jv3IwHqww7G4Y8l3PbhYt
+ sd3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797630697; x=1798235497;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
+ b=1jronR5kFNeUa4sPZY+2/1qnD9YpX5JTThe7vCSkmnr2rN/K7TzvTaNCHuyPe5ytY6
+ uEgTOAPwxwopgAItGmhsHFY5iVC6/SuQ1Y6g48YKbyql14+X8IZ1sc8u+e9lYkStf7Bj
+ vo3bWy1c+iHTn0vYbBx7mrv8uTWS/sZ7zYPeXGzthYYcXEiaqOHnSYwemrJzeBUZnM9R
+ bhr5Dp/gJUfm8fGTtwiXMm2jA86jiV2crJPuSHv/pwbeXXOpWTNd/LQH1Fioj9uY6F5r
+ hUoBNv0DGdTYQgK5Az7zeS9N3lVHLos8tl5cggu8o0D0QIQHeJdtZBiVI827hunHCDTJ
+ 7k1Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHWUoqDfwWnR7l60pC3hJSetWIlX7XKvvW0ub6DwPhtxilEG6Ze5Wdk3PyaDqndm3hrs6h+BH5VL84=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFDbk6SJDD6kQSgteVHoX+0YWyB9jo818DGs2GqyC18xH0jqdyA
+ zK9E7qncUlnfoK5j3mHietsOuDC4UeGO27MWQwUe0iEb/5rUtSPvJsCX
+X-Gm-Gg: AZFdTZfUQ2n29SYrTZfWQV9QkdSOV1Ymr/aR6UjIZDME0oP7azXzMM+j4QBNFvHZwAE
+ OUp6kMdsLL5PauqlFW/2+Yfg/HBQaNBF28VvgeYvuKrqaGKtayDM+yY77ahMFqUfYmLMEwUBQbN
+ RXHtc+msZZ/ISiaQUofgeM9+cyjHW/Xh+MpIhezhTrdvPvickVTjjW+PoArJWmEMWGYn3TH3oQn
+ n2UtGJuZZ/nLDfyGC0k2XLjwqs64OXdzif3jnBo9Yvxzc2PrPid12TXH4T54iMlYq9saHGh8cQ5
+ QsOnwhvjHgKvCch46TbaIz9lZ5jnsuW2agIHvUL4RLT64vAxHle356gtQ5bgEZS5SUXsaHe3cdZ
+ VH73hDCNm/R9OVaNY6U/FxQSVueP3U8OagwV/ez47CxFA+bht/CYfCuCIVGMtnYsFSdCrfGBHuv
+ ID4181Bkc8A8EpgGCufTT7UPH25Su0zlY9UA0i34aQ8aMob53BpS5QIv7AT/pEdfLVF4zCiHoW4
+ fWK0y4lcUQ2enkTc4RZBlUbD7Ifos0n4W9qheiLMA69Ilv5jwpgDsu4btKdtav8U36NGqfMtHt4
+ DBZchbb1o7H/i5wF8Ito1kJs/GnImkCs5J+NGdgg3CGRfEOljTtFQwstMECmz3nlTDDoUb0Lthi
+ U82gOCpz1eHCW9HEdBgWV1pXAWIPMpLHwv2hqvShyZl8Flg2eEAzRO73F1mtw8qfWdW0D9NFi3e
+ AOdesMVKxQR78FJ2rublX/Vwtbsg+Qlj9DzA==
+X-Received: by 2002:a05:6402:548c:b0:6a9:8863:ada4 with SMTP id
+ 4fb4d7f45d1cf-6cdb43a8ef7mr763634a12.3.1797630697480; 
+ Fri, 18 Dec 2026 13:51:37 -0800 (PST)
+Received: from MacBookPro.lan ([2a10:3781:41a3:0:1d35:2350:642b:1849])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 13:51:36 -0800 (PST)
+From: Jan van der Lugt <janlugt@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
+ nouveau@lists.freedesktop.org
+Cc: Ben Skeggs <bskeggs@nvidia.com>, Dave Airlie <airlied@redhat.com>,
+ David Airlie <airlied@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Timur Tabi <ttabi@nvidia.com>,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ Jan van der Lugt <janlugt@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH 3/4] drm/nouveau: don't wait for idle when a BO gets its first
+ backing
+Date: Fri, 18 Dec 2026 22:50:26 +0100
+Message-ID: <20261218215027.21486-4-janlugt@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261218215027.21486-1-janlugt@gmail.com>
+References: <20261218215027.21486-1-janlugt@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD33wRMBSZrQqw0Qw--.21548S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW7Jryrtw4UJrW5urWfXwb_yoW3XrWrpF
- srAry3GrZ8Xa47WF4jqw1kuF4ayFyfK345WwnxXw4a9FyUuFyUury5JryfJFWUKas7ArnF
- yrZ5KFy5WFyqyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRijjhUUUUU=
-X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9Q+42msmBU+EWgAA3B
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -58,226 +99,63 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aie2_hwctx_cu_config() saves the raw userspace CU configuration
-(containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
-resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
-cu->cu_bo).
+Since commit b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI"),
+buffers created with NOUVEAU_GEM_DOMAIN_NO_SHARE use the VM's
+reservation object, which also holds the fences of all GPU work
+submitted in that VM. nouveau_bo_move() calls ttm_bo_wait_ctx()
+unconditionally, so moving such a buffer waits for all outstanding GPU
+work in the VM, even when nothing on the GPU can be using the buffer:
+when it has no backing memory yet, or when it moves from SYSTEM to TT.
 
-While the initial call from aie2_hwctx_cu_config() runs synchronously
-inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
-asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
-worker (aie2_sched_job_timedout()) and from device resume
-(aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
-xdna->dev_lock.
+ttm_bo_wait_ctx() gives up after 15 seconds and returns -EBUSY. While a
+long-running job is in flight, creating a new buffer therefore fails,
+and userspace sees an out-of-memory error (VK_ERROR_OUT_OF_DEVICE_MEMORY
+in NVK).
 
-When userspace closes the DRM file concurrently, drm_file_free() calls
-drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
-drm_gem_release() walks file->object_idr, drops GEM references, and
-calls idr_destroy(&file->object_idr) without holding file->table_lock,
-and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
-result, aie2_config_cu() can call drm_gem_object_lookup() on a
-client->filp whose object_idr is concurrently being destroyed or has
-already been destroyed, causing a use-after-free.
+Skip the wait when the buffer has no previous placement, or when it
+moves out of SYSTEM placement into TT or has no pages allocated yet. In
+those cases the GPU cannot have pending accesses to the buffer's memory.
 
-Validate the CU configuration and resolve each CU BO's device address
-synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
-store only the resolved device addresses and CU functions in an internal
-struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
-without accessing client->filp.
+Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: a llama.cpp
+benchmark whose compute jobs run for more than 15 seconds failed with
+VK_ERROR_OUT_OF_DEVICE_MEMORY; with this patch it completes.
 
-Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+The cause was found and this patch and commit message were written with
+the help of an AI coding assistant; the testing above was done on real
+hardware.
+
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Cc: stable@vger.kernel.org # v6.6+
+Signed-off-by: Jan van der Lugt <janlugt@gmail.com>
 ---
-v2:
-- Move the MAX_NUM_CUS check before struct_size() in aie2_hwctx_cu_config()
-  and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
-  (Lizhi Hou)
+ drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Note: This issue was identified during an AI-assisted static code audit.
-The full call chains and preconditions (including drm_file_free() calling
-drm_gem_release() without file->table_lock before postclose,
-amdxdna_drm_close() blocking on xdna->dev_lock held by
-aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
-backing heaps remaining held by client->dev_heap_xa until after
-amdxdna_hwctx_remove_all()) were manually traced and verified against
-drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
-checked with Sparse (C=2); no hardware runtime testing was performed.
-
- drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
- drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
- drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
- 3 files changed, 52 insertions(+), 36 deletions(-)
-
-diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
-index 9c6b7353c..84bf9bff9 100644
---- a/drivers/accel/amdxdna/aie2_ctx.c
-+++ b/drivers/accel/amdxdna/aie2_ctx.c
-@@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- {
- 	struct amdxdna_hwctx_param_config_cu *config = buf;
- 	struct amdxdna_dev *xdna = hwctx->client->xdna;
--	u32 total_size;
-+	struct amdxdna_hwctx_cus *cus;
-+	u32 total_size, i;
- 	int ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb92575eb4..a5bfeac0870b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -1162,9 +1162,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
  
- 	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
-@@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- 		return -EINVAL;
- 	}
- 
-+	if (config->num_cus > MAX_NUM_CUS) {
-+		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
-+		return -EINVAL;
+ 	drm_gpuvm_bo_gem_evict(obj, evict);
+ 	nouveau_bo_move_ntfy(bo, new_reg);
+-	ret = ttm_bo_wait_ctx(bo, ctx);
+-	if (ret)
+-		goto out_ntfy;
++	if (old_reg && !(old_reg->mem_type == TTM_PL_SYSTEM &&
++			 (!bo->ttm || new_reg->mem_type == TTM_PL_TT))) {
++		ret = ttm_bo_wait_ctx(bo, ctx);
++		if (ret)
++			goto out_ntfy;
 +	}
-+
- 	total_size = struct_size(config, cu_configs, config->num_cus);
- 	if (total_size > size) {
- 		XDNA_ERR(xdna, "CU config larger than size");
- 		return -EINVAL;
- 	}
  
--	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
--	if (!hwctx->cus)
-+	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
-+	if (!cus)
- 		return -ENOMEM;
- 
-+	cus->num_cus = config->num_cus;
-+	for (i = 0; i < config->num_cus; i++) {
-+		struct amdxdna_cu_config *cu = &config->cu_configs[i];
-+		struct amdxdna_gem_obj *abo;
-+
-+		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
-+			ret = -EINVAL;
-+			goto free_cus;
-+		}
-+
-+		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
-+		if (!abo) {
-+			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
-+			ret = -EINVAL;
-+			goto free_cus;
-+		}
-+
-+		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
-+		cus->cfgs[i].func = cu->cu_func;
-+		amdxdna_gem_put_obj(abo);
-+	}
-+
-+	hwctx->cus = cus;
- 	ret = amdxdna_pm_resume_get(xdna);
- 	if (ret)
--		goto free_cus;
-+		goto clear_cus;
- 
- 	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
- 	if (ret) {
-@@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- 
- pm_suspend_put:
- 	amdxdna_pm_suspend_put(xdna);
--free_cus:
--	kfree(hwctx->cus);
-+clear_cus:
- 	hwctx->cus = NULL;
-+free_cus:
-+	kfree(cus);
- 	return ret;
- }
- 
-diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
-index 56b919b35..5dc2140d6 100644
---- a/drivers/accel/amdxdna/aie2_message.c
-+++ b/drivers/accel/amdxdna/aie2_message.c
-@@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
- 	u32 shift = xdna->dev_info->dev_mem_buf_shift;
- 	struct config_cu_req req = { 0 };
- 	struct xdna_mailbox_msg msg;
--	struct drm_gem_object *gobj;
--	struct amdxdna_gem_obj *abo;
--	int i;
-+	u32 i;
- 
- 	if (!chann)
- 		return -ENODEV;
-@@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
- 	if (!hwctx->cus)
- 		return 0;
- 
--	if (hwctx->cus->num_cus > MAX_NUM_CUS) {
--		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
--		return -EINVAL;
--	}
--
- 	for (i = 0; i < hwctx->cus->num_cus; i++) {
--		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
--
--		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
--			return -EINVAL;
--
--		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
--		if (!gobj) {
--			XDNA_ERR(xdna, "Lookup GEM object failed");
--			return -EINVAL;
--		}
--		abo = to_xdna_obj(gobj);
--
--		if (abo->type != AMDXDNA_BO_DEV) {
--			drm_gem_object_put(gobj);
--			XDNA_ERR(xdna, "Invalid BO type");
--			return -EINVAL;
--		}
-+		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
- 
- 		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
--					 amdxdna_gem_dev_addr(abo) >> shift);
--		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
-+					 cu->dev_addr >> shift);
-+		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
- 		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
--			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
--		drm_gem_object_put(gobj);
-+			 cu->dev_addr, req.cfgs[i]);
- 	}
- 	req.num_cus = hwctx->cus->num_cus;
- 
-diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
-index 6e78bab8a..0ae1d9693 100644
---- a/drivers/accel/amdxdna/amdxdna_ctx.h
-+++ b/drivers/accel/amdxdna/amdxdna_ctx.h
-@@ -92,6 +92,16 @@ struct amdxdna_cmd {
- 
- #define INVALID_CU_IDX		(~0U)
- 
-+struct amdxdna_cu_cfg {
-+	u64				dev_addr;
-+	u8				func;
-+};
-+
-+struct amdxdna_hwctx_cus {
-+	u32				num_cus;
-+	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
-+};
-+
- struct amdxdna_hwctx {
- 	struct amdxdna_client		*client;
- 	struct amdxdna_hwctx_priv	*priv;
-@@ -112,7 +122,7 @@ struct amdxdna_hwctx {
- 	u32				last_attached_heap;
- 
- 	struct amdxdna_qos_info		     qos;
--	struct amdxdna_hwctx_param_config_cu *cus;
-+	struct amdxdna_hwctx_cus	*cus;
- 	u32				syncobj_hdl;
- 
- 	atomic64_t			job_submit_cnt;
+ 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+ 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
 -- 
-2.53.0
+2.50.1 (Apple Git-155)
 
