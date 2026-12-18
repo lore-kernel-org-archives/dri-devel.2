@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5BA606A33B
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:01:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744AE606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KayMqKxd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceunwjGt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A3265113702;
-	Fri, 18 Dec 2026 14:01:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D004911370A;
+	Fri, 18 Dec 2026 14:01:28 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB71C113702
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:01:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF5DB11370A
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:01:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0415760CBA;
- Fri, 18 Dec 2026 14:01:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673291F000DB;
- Fri, 18 Dec 2026 14:01:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7356860CBA;
+ Fri, 18 Dec 2026 14:01:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D291F000DB;
+ Fri, 18 Dec 2026 14:01:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797602465;
- bh=20rwGHftzQa/U6NUw4bgIunyERSOpmQ5Cm0YFXTVqls=;
+ s=k20260515; t=1797602482;
+ bh=E4aIsDBAgWCQ5yxmV/6r/1Pq6TwpfTXyDtSJT9ZSERY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KayMqKxdQzOT1K0tdxO2AZwjDa4TEFTwbP8GAvdGi0bpPf8Bj/BxeO6/AgMvPuXTb
- m1C7xaUOPg228tXWKN2ZTmdSJsXtOpUzyiScMAOD4FniOuSkpzvy4Gaf2HnDYDWCbd
- c/LCg6qVqidx/Mra1Lg1kTudIpQPCuhfsdlsSUmBK5nk97l/Sjhq+8dtffM90sVOe+
- +C5OdJ0POHB0uN/bCL8csjz28Ww+WMlvb4fsQsh205muplCV6E9b42ArkS54L6UM4n
- u1A7TnWQ5UJbtDQcmzBtv/08odI4LEJ/FzgdfpqXogg+e/VRuLjwFmhNKHeDJ4vm8/
- CdK6BNYkm5ICw==
-Message-ID: <sashiko-outbox-277830@kernel.org>
+ b=ceunwjGt1vG30dsP0BHo+1qPPfEz18IJAfDJCLD/wm787ID1oBOI3nOHJ2omxINUK
+ T1eV7z84aORgEcSZA6zsq/8bUZuN4+xl6AuLbHSYiKjAfJx8Yx651lpz2NkASKQBBV
+ LjXvFTyuhFO7u4DUbKFDl0oXAb9w71/17XZzO3OyRYslwTJ2GvHRz4rZyGj5zUDeDB
+ cKSGNmqw4ELY2ek5HjmnMW1k+gLmC8bJ/tQUt5Z2MEe0iKZj9AZiMBC+0edHd6nxiu
+ lIB9gNrxceQ7937HMBTRwJzMRoCKadJ5/bZy84cCxuHqx54Vd8BUdYLPP0ZoSbKB+F
+ +7h9bZNtoh/EA==
+Message-ID: <sashiko-outbox-277832@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/20] drm/meson: add OSD scaler block
+Subject: Re: [PATCH 09/20] drm/meson: introduce VPU pipeline framework
 To: "Ao Xu" <ao.xu@amlogic.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-12-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-12-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:01:05 +0000
+Date: Fri, 18 Dec 2026 14:01:21 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,285 +61,231 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/meson: meson_osd_scaler_setup() uses unhalved dst_h in
-  interlaced mode
-- [High] drm/meson: RDMA write overwrites scaler filter coef index in
-  place
-- [High] drm/meson: meson_osd_scaler_init() RDMA writes discarded before
-  commit
-- [High] drm/meson: divide-by-zero on zero dst_w/dst_h in
-  meson_osd_scaler_setup()
-- [High] drm/meson: ignored RDMA errors drop or wedge pipeline atomic
-  commits
-- [Medium] drm/meson: meson_osd_scaler_init() ignores RDMA write/append
-  errors
-- [Medium] drm/meson: meson_osd_scaler_init() omits disabling OSD scaler
-  registers
-- [Low] drm/meson: meson_osd_scaler_init() programs VD1 scaler and VPP
-  registers
+- [High] drm/meson: unlocked plane->state read causes UAF in
+  rebuild_plane_mask()
+- [High] drm/meson: ignored RDMA errors wedge channel in
+  pipeline_atomic_commit()
+- [High] drm/meson: VSYNC trigger enum 0 programs
+  RDMA_ACCESS_TRIGGER_STOP
+- [Medium] drm/meson: rebuild_plane_mask() ignores plane visibility and
+  CRTC active state
+- [Medium] drm/meson: pipeline_destroy() runs fini_block() before
+  stopping RDMA and IRQ
+- [Medium] drm/meson: UAF in meson_rdma_irq() during
+  meson_rdma_channel_unregister()
 --
 
-commit 7cbede581b16e435e0fa044e1e1d0b225dfd0f30
+commit 9f2436aa03f2e35a60b583b16434871a37b4a271
 Author: Ao Xu <ao.xu@amlogic.com>
 
-drm/meson: add OSD scaler block
+drm/meson: introduce VPU pipeline framework
 
-This commit adds the OSD scaler VPU block implementation, covering filter
-coefficient setup, block initialization, and per-frame scaler register
-programming via RDMA.
+This commit introduces the VPU pipeline framework to manage display
+hardware blocks through unified initialization, teardown, atomic check,
+and atomic commit paths.
 
-> diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c b/drivers/gp=
-u/drm/meson/blocks/meson_osd_scaler.c
+> diff --git a/drivers/gpu/drm/meson/meson_pipeline.c b/drivers/gpu/drm/mes=
+on/meson_pipeline.c
 > new file mode 100644
-> index 0000000000000..921e09a688c8b
+> index 0000000000000..df766a4f15354
 > --- /dev/null
-> +++ b/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c
+> +++ b/drivers/gpu/drm/meson/meson_pipeline.c
 
 [ ... ]
 
-> +static void meson_scaling_filter_coefs(struct meson_rdma_channel *rdma_c=
-hannel,
-> +				       const unsigned int *coefs,
-> +				       bool is_horizontal)
+> +static void
+> +meson_vpu_pipeline_rebuild_plane_mask(struct meson_vpu_pipeline_state *p=
+ipe_state,
+> +				      struct drm_atomic_commit *state,
+> +				      struct drm_crtc *crtc)
+> +{
+> +	struct drm_plane *plane;
+> +
+> +	pipe_state->plane_mask =3D 0;
+> +	list_for_each_entry(plane, &crtc->dev->mode_config.plane_list, head) {
+> +		struct drm_plane_state *plane_state;
+> +		unsigned int index =3D drm_plane_index(plane);
+> +
+> +		if (index >=3D MESON_MAX_PLANES)
+> +			continue;
+> +
+> +		plane_state =3D drm_atomic_get_new_plane_state(state, plane);
+> +		if (!plane_state)
+> +			plane_state =3D plane->state;
+> +
+> +		if (plane_state && plane_state->crtc =3D=3D crtc && plane_state->fb) {
+> +			pipe_state->plane_mask |=3D BIT(index);
+> +			pipe_state->plane_info[index].enable =3D true;
+> +			pipe_state->plane_info[index].fb =3D plane_state->fb;
+> +		} else {
+> +			pipe_state->plane_info[index].enable =3D false;
+> +			pipe_state->plane_info[index].fb =3D NULL;
+> +		}
+> +	}
+> +}
+
+[Severity: High]
+Can reading plane->state here without holding plane->mutex cause a
+use-after-free?
+
+When drm_atomic_get_new_plane_state() returns NULL, the plane is not part
+of state and plane->mutex is not held.  A concurrent DRM_IOCTL_MODE_ATOMIC
+commit updating a disabled plane acquires only plane->mutex (not
+crtc->mutex), swaps plane->state, and frees the old drm_plane_state
+immediately via kfree():
+
+CPU0                                 CPU1
+meson_vpu_pipeline_rebuild_plane_mask()
+  plane_state =3D plane->state
+                                     drm_mode_atomic_ioctl()
+                                       drm_atomic_get_plane_state()
+                                         lock(&plane->mutex)
+                                       drm_atomic_helper_swap_state()
+                                       unlock(&plane->mutex)
+                                       drm_atomic_helper_plane_destroy_stat=
+e()
+                                         kfree(old_plane_state)
+  if (plane_state->crtc =3D=3D crtc ...)
+    <-- use-after-free
+
+This also copies an unreferenced plane_state->fb pointer into
+pipe_state->plane_info[index].fb.  Acquiring the plane state through
+drm_atomic_get_plane_state() (or deriving active planes from locked CRTC
+state) would ensure plane->mutex protects the read.
+
+[Severity: Medium]
+Should this check also account for plane_state->visible and the CRTC's
+active state?
+
+When a positionable plane is clipped completely offscreen,
+drm_atomic_helper_check_plane_state() sets plane_state->visible to false
+while leaving crtc and fb populated.  Similarly, meson_crtc_atomic_check()
+runs when crtc_state->enable is true even if crtc_state->active is false
+(DPMS off).
+
+Leaving those planes set in plane_mask and block_mask causes
+meson_vpu_pipeline_atomic_commit() to keep configuring and enabling
+hardware blocks for offscreen geometry or an inactive CRTC instead of
+disabling them.
+
+[ ... ]
+
+> +void meson_vpu_pipeline_destroy(struct meson_vpu_pipeline *pipe)
 > +{
 > +	int i;
 > +
-> +	meson_rdma_write_register(rdma_channel,
-> +				  VPP_OSD_SCALE_COEF_IDX,
-> +				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
+> +	if (!pipe->blocks)
+> +		return;
 > +
-> +	for (i =3D 0; i < 33; i++)
-> +		meson_rdma_append_register(rdma_channel, VPP_OSD_SCALE_COEF,
-> +					   coefs[i]);
+> +	for (i =3D pipe->num_blocks - 1; i >=3D 0; i--) {
+> +		struct meson_vpu_block *block =3D &pipe->blocks[i];
+> +
+> +		if (block->initialized && block->ops && block->ops->fini_block)
+> +			block->ops->fini_block(block);
+> +		block->initialized =3D false;
+> +	}
+> +
+> +	if (!IS_ERR_OR_NULL(pipe->rdma_handle)) {
+> +		meson_rdma_channel_unregister(pipe->rdma_handle);
+> +		pipe->rdma_handle =3D NULL;
+> +	}
 > +}
-> +
-> +static void meson_vpp_write_vd_scaling_filter_coefs(struct meson_rdma_ch=
-annel *rdma_channel,
-> +						    const unsigned int *coefs,
-> +						    bool is_horizontal)
+
+[Severity: Medium]
+Should pipe->rdma_handle be unregistered before running
+block->ops->fini_block()?
+
+During driver unbind, drm_atomic_helper_shutdown() can leave the RDMA
+channel armed for the next VSYNC without waiting for completion.  Calling
+fini_block() first frees OSD and VD canvas IDs back to the shared
+meson-canvas pool while the RDMA channel and its IRQ are still active,
+allowing a VSYNC-triggered transfer to write registers for torn-down
+blocks or reallocated canvases.
+
+[Severity: Medium]
+Can meson_rdma_channel_unregister() free the channel while
+meson_rdma_irq() is still accessing it?
+
+meson_rdma_channel_unregister() stops the channel and calls
+synchronize_irq() before clearing rdma_dev->channels[ch->id] and
+channel_bitmap, then calls kfree(ch) with no further synchronize_irq().
+Because meson_rdma_channel_stop() only disables future triggers and
+meson_rdma_irq() is registered with IRQF_SHARED, an in-flight RDMA burst
+completing (or a shared interrupt firing) after synchronize_irq() can race
+with teardown:
+
+CPU0                                 CPU1 (<hardirq>)
+meson_rdma_channel_unregister()
+  meson_rdma_channel_stop(ch)
+  synchronize_irq(rdma_dev->irq)
+                                     meson_rdma_irq()
+                                       test_bit(id, rdma->channel_bitmap)
+                                       ch =3D rdma->channels[id]
+  rdma_dev->channels[ch->id] =3D NULL
+  clear_bit(ch->id, ...)
+  kfree(ch)
+                                       spin_lock_irqsave(&ch->lock, flags)
+                                         <-- use-after-free
+
+Clearing rdma_dev->channels[ch->id] (using WRITE_ONCE() paired with
+READ_ONCE() in meson_rdma_irq()) and channel_bitmap before calling
+synchronize_irq() would prevent the handler from picking up a channel that
+is being freed.
+
+[ ... ]
+
+> +void meson_vpu_pipeline_atomic_commit(struct meson_vpu_pipeline *pipe,
+> +				      struct meson_vpu_pipeline_state *old_st,
+> +				      struct meson_vpu_pipeline_state *new_st)
 > +{
+> +	u64 disable_mask, enable_mask;
 > +	int i;
+> +	struct meson_vpu_block *block;
 > +
-> +	meson_rdma_write_register(rdma_channel, VPP_SCALE_COEF_IDX,
-> +				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
+> +	disable_mask =3D old_st->block_mask & ~new_st->block_mask;
+> +	enable_mask =3D new_st->block_mask & ~old_st->block_mask;
 > +
-> +	for (i =3D 0; i < 33; i++)
-> +		meson_rdma_append_register(rdma_channel, VPP_SCALE_COEF,
-> +					   coefs[i]);
+> +	meson_rdma_start(pipe->rdma_handle);
+> +
+[ ... ]
+> +	meson_rdma_channel_config(pipe->rdma_handle, MESON_RDMA_TRIGGER_VIU1_VS=
+YNC,
+> +				  true, false);
 > +}
 
 [Severity: High]
-Does meson_rdma_write_register() overwrite the vertical coefficient index
-entry in place here?
+What happens here if meson_rdma_start() or meson_rdma_channel_config()
+fails?
 
-meson_osd_scaler_init() calls each helper with is_horizontal false and then
-true into the same RDMA buffer.  Because meson_rdma_write_register() looks
-up the register in buf->reg_map and updates the existing slot in place, the
-second call overwrites the first VPP_OSD_SCALE_COEF_IDX (and
-VPP_SCALE_COEF_IDX) entry from 0 to VPP_SCALE_HORIZONTAL_COEF.
+On any commit that queues zero RDMA entries (such as when both
+old_st->block_mask and new_st->block_mask are 0), meson_rdma_start() moves
+ch->state to RDMA_PENDING, and meson_rdma_channel_config() returns -EINVAL
+on !buf->write_ptr without resetting ch->state back to RDMA_IDLE.  Because
+the error is ignored and meson_rdma_channel_stop() is not called, the
+channel stays wedged in RDMA_PENDING and every subsequent
+meson_rdma_start() fails with -EBUSY, blocking all further display updates.
 
-When RDMA replays the buffer, vertical filter coefficients are never
-programmed and 66 writes overflow the 33-entry horizontal coefficient port.
-Using meson_rdma_append_register() (or direct MMIO writes in init_block)
-would preserve both index writes.
-
-> +static int meson_osd_scaler_init(struct meson_vpu_block *block,
-> +				  struct meson_vpu_pipeline *pipe)
-> +{
-> +	struct meson_rdma_channel *rdma_channel =3D pipe->rdma_handle;
-> +	/* Set horizontal/vertical bank length and enable video scale out */
-> +	meson_rdma_write_register(rdma_channel, VPP_SC_MISC,
-> +				  VPP_VSC_BANK_LENGTH(4) |
-> +				  VPP_HSC_BANK_LENGTH(4) |
-> +				  VPP_SC_VD_EN_ENABLE);
-> +
-> +	/* Enable minus black level for vadj1 */
-> +	meson_rdma_write_register(rdma_channel, VPP_VADJ_CTRL,
-> +				  VPP_MINUS_BLACK_LVL_VADJ1_ENABLE);
-> +
-> +	/* Write in the proper filter coefficients. */
-> +	meson_scaling_filter_coefs(rdma_channel,
-> +				   vpp_filter_coefs_4point_bspline, false);
-> +	meson_scaling_filter_coefs(rdma_channel,
-> +				   vpp_filter_coefs_4point_bspline, true);
-> +
-> +	/* Write the VD proper filter coefficients. */
-> +	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-> +						vpp_filter_coefs_bicubic,
-> +						false);
-> +	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-> +						vpp_filter_coefs_bicubic,
-> +						true);
-> +	return 0;
-> +}
+Separately, if meson_rdma_start() returns -EBUSY because the prior commit
+is still RDMA_RUNNING awaiting VSYNC, continuing anyway appends writes
+into an unreset pending buffer and silently drops the commit while DRM
+advances to new_st, desynchronizing later block_mask transitions from
+hardware.
 
 [Severity: High]
-Are all RDMA writes queued by meson_osd_scaler_init() silently discarded
-before reaching hardware?
+Does passing MESON_RDMA_TRIGGER_VIU1_VSYNC program
+RDMA_ACCESS_TRIGGER_STOP into RDMA_ACCESS_AUTO?
 
-meson_vpu_pipeline_init_block() calls init_block without starting or
-flushing the RDMA channel, and the first meson_vpu_pipeline_atomic_commit()
-calls meson_rdma_start(), which resets ch->buf[ch->pending] and wipes all
-unflushed entries.
-
-Because meson_rdma_channel_config() only supports hardware IRQ triggers
-such as VSYNC, probe-time initialization before VSYNC cannot be flushed
-synchronously through RDMA and needs direct MMIO writes or a synchronous
-commit path.
-
-[Severity: Medium]
-Should meson_osd_scaler_init() and its filter-coefficient helpers check the
-return values of meson_rdma_write_register() and
-meson_rdma_append_register()?
-
-Both functions can return -ENOMEM on buffer exhaustion or GFP_ATOMIC xarray
-allocation failure.  If a mid-loop append fails, that tap is rolled back
-and dropped while later taps keep writing to the auto-incrementing
-coefficient register, shifting the remaining coefficients instead of
-propagating -ENOMEM to meson_vpu_pipeline_init_block().
-
-[Severity: Medium]
-Should meson_osd_scaler_init() disable VPP_OSD_SC_CTRL0, VPP_OSD_VSC_CTRL0,
-and VPP_OSD_HSC_CTRL0 before loading the filter coefficients?
-
-meson_vpp_init() previously cleared all three registers during init.
-Without clearing them here, a bootloader-configured OSD scaler stays
-enabled while coefficients are updated and remains active if the first
-atomic commit does not use OSD1, because meson_vpu_pipeline_atomic_commit()
-only calls disable_block for blocks in old_st->block_mask &
-~new_st->block_mask.
-
-[Severity: Low]
-Should VPP_SC_MISC, VPP_VADJ_CTRL, and the VD1 bicubic filter coefficients
-(VPP_SCALE_COEF_IDX and VPP_SCALE_COEF) be programmed here rather than in
-the MESON_VD1_SCALER block?
-
-The VPU framework separates MESON_OSD1_SCALER from MESON_VD1_SCALER, so
-programming VD1 and VPP registers inside meson_osd_scaler_init() conflicts
-with meson_vd_scaler_ops and leaves VD1 uninitialized on any pipeline
-without MESON_OSD1_SCALER.
-
-[ ... ]
-
-> +	if (plane_info->interlace) {
-> +		dst_y =3D plane_info->dst_y >> 1;
-> +		dst_h =3D plane_info->dst_h >> 1;
-> +		vsc_bot_rcv_num =3D 6;
-> +		vsc_bot_rpt_p0_num =3D 2;
-> +	} else {
-> +		dst_y =3D plane_info->dst_y;
-> +		dst_h =3D plane_info->dst_h;
-> +	}
-> +
-> +	hsc_ini_rcv_num =3D hf_bank_len;
-> +	vsc_ini_rcv_num =3D vf_bank_len;
-> +	hsc_ini_rpt_p0_num =3D (hf_bank_len / 2) - 1;
-> +	vsc_ini_rpt_p0_num =3D (vf_bank_len / 2) - 1;
-> +
-> +	hf_phase_step =3D ((plane_info->src_w << 18) / plane_info->dst_w) << 6;
-> +	vf_phase_step =3D (plane_info->src_h << 20) / plane_info->dst_h;
-
-[Severity: High]
-Can plane_info->dst_w or plane_info->dst_h be zero here and cause a
-divide-by-zero?
-
-When userspace submits an OSD1 update with crtc_w =3D=3D 0 or crtc_h =3D=3D=
- 0,
-drm_atomic_helper_check_plane_state() sets plane_state->visible =3D false a=
-nd
-returns 0.  meson_vpu_pipeline_rebuild_plane_mask() adds OSD1 to plane_mask
-without checking plane_state->visible, and meson_osd_scaler_ops has no
-atomic_check callback to reject zero dimensions, triggering a kernel
-divide-by-zero on ARM32 or under CONFIG_UBSAN_DIV_ZERO (as well as unsigned
-underflow on src_w - 1 and dest.x2 - 1).
-
-Once interlaced mode divides by halved dst_h, plane_info->dst_h =3D=3D 1 wi=
-ll
-also yield dst_h =3D=3D 0.
-
-> +	if (plane_info->interlace)
-> +		bot_ini_phase =3D ((vf_phase_step / 2) >> 4);
-> +	else
-> +		bot_ini_phase =3D 0;
-> +
-> +	vf_phase_step =3D (vf_phase_step << 4);
-> +
-> +	dest.x1 =3D plane_info->dst_x;
-> +	dest.y1 =3D dst_y;
-> +	dest.x2 =3D plane_info->dst_x + plane_info->dst_w;
-> +	dest.y2 =3D dst_y + dst_h;
-> +
-> +	/* In interlaced mode, scaler is always active */
-> +	if (plane_info->src_h !=3D plane_info->dst_h ||
-> +		plane_info->src_w !=3D plane_info->dst_w) {
-> +		osd_sc_i_wh_m1 =3D SCI_WH_M1_W(plane_info->src_w - 1) |
-> +						SCI_WH_M1_H(plane_info->src_h - 1);
-> +		osd_sc_o_h_start_end =3D SCO_HV_START(dest.x1) |
-> +						SCO_HV_END(dest.x2 - 1);
-> +		osd_sc_o_v_start_end =3D SCO_HV_START(dest.y1) |
-> +						SCO_HV_END(dest.y2 - 1);
-> +		/* Enable OSD Scaler */
-> +		osd_sc_ctrl0 =3D SC_CTRL0_PATH_EN | SC_CTRL0_SEL_OSD1;
-> +	} else {
-> +		osd_sc_i_wh_m1 =3D 0;
-> +		osd_sc_o_h_start_end =3D 0;
-> +		osd_sc_o_v_start_end =3D 0;
-> +		osd_sc_ctrl0 =3D 0;
-> +	}
-> +
-> +	/* In interlaced mode, vertical scaler is always active */
-> +	if (plane_info->src_h !=3D plane_info->dst_h) {
-
-[Severity: High]
-Should vf_phase_step and both vertical scaler enable checks use the halved
-local dst_h instead of plane_info->dst_h?
-
-When plane_info->interlace is true, dst_h is halved to the per-field
-height, but vf_phase_step and the plane_info->src_h !=3D plane_info->dst_h
-checks still use plane_info->dst_h.  On 1:1 interlaced modes such as 1080i,
-both checks evaluate to false and leave VPP_OSD_SC_CTRL0 and
-VPP_OSD_VSC_CTRL0 (including VSC_PROG_INTERLACE) disabled despite the
-comments; on scaled interlaced modes, vf_phase_step and bot_ini_phase are
-halved.
-
-[ ... ]
-
-> +	meson_rdma_write_register(rdma_channel, VPP_OSD_SC_CTRL0,
-> +				  osd_sc_ctrl0);
-> +	meson_rdma_write_register(rdma_channel, VPP_OSD_SCI_WH_M1,
-> +				  osd_sc_i_wh_m1);
-
-[Severity: High]
-Can ignored RDMA errors in meson_vpu_pipeline_atomic_commit() cause
-meson_osd_scaler_setup() to write into an unreset buffer and drop frame
-updates?
-
-meson_vpu_pipeline_atomic_commit() ignores the return values of
-meson_rdma_start() and meson_rdma_channel_config().  Because
-meson_crtc_irq() signals flip_done on VSYNC independently of
-meson_rdma_irq(), the next atomic commit can run while the RDMA channel is
-still RDMA_RUNNING:
-
-CPU0 (atomic commit)              <hardirq>
-                                  meson_crtc_irq() [VSYNC]
-                                    complete flip_done
-meson_vpu_pipeline_atomic_commit()
-  meson_rdma_start() -> -EBUSY    (ch->state still RDMA_RUNNING)
-  meson_osd_scaler_setup()
-    meson_rdma_write_register()   <-- writes to unreset pending buf
-                                  meson_rdma_irq()
-                                    ch->state =3D RDMA_IDLE
-  meson_rdma_channel_config()
-    -> -EBUSY                     <-- frame update dropped
-
-In addition, if VSYNC stops after meson_crtc_atomic_disable() before the
-armed RDMA transfer fires, meson_rdma_irq() never runs and the channel
-stays stuck in RDMA_RUNNING.  On an empty commit with no register writes,
-meson_rdma_channel_config() returns -EINVAL while leaving ch->state in
-RDMA_PENDING, wedging subsequent commits in meson_rdma_start().
+In enum meson_rdma_trigger_type, MESON_RDMA_TRIGGER_VIU1_VSYNC is 0 (a bit
+index), whereas the hardware trigger field in RDMA_ACCESS_AUTO is a
+bitmask where 0 is RDMA_ACCESS_TRIGGER_STOP and 1 is
+RDMA_ACCESS_TRIGGER_VSYNC.  meson_rdma_channel_config() sets ch->state to
+RDMA_RUNNING and passes trig directly to meson_rdma_set_trigger() without
+converting via BIT(trig), so the first commit programs stop, never
+triggers on VSYNC, never fires the completion IRQ, and leaves the channel
+stuck in RDMA_RUNNING for all later commits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D12
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D9
