@@ -2,56 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8606B606A337
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66128606A69C
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Zx7d6PHF
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S2v9i0EI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X4QIJKLv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBC8510F138;
-	Fri, 18 Dec 2026 13:07:06 +0000 (UTC)
-Received: from mail-m60213.netease.com (mail-m60213.netease.com
- [210.79.60.213])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0C9A1136B1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:07:00 +0000 (UTC)
-Received: from [172.16.12.90] (unknown [58.22.7.114])
- by smtp.qiye.163.com (Hmail) with ESMTP id 717493ef4;
- Fri, 18 Dec 2026 21:06:55 +0800 (GMT+08:00)
-Message-ID: <1086c77a-b254-44e2-9564-f967c5cbc565@rock-chips.com>
-Date: Fri, 18 Dec 2026 21:06:53 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA77910F172;
+	Fri, 18 Dec 2026 13:08:58 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E29E10E659
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:08:47 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BIBfvB02436850
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:08:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=6IXq5FnoFHF9Xb+FdiBxVK
+ F5x3yaGpjC8ksUeZIVtCE=; b=S2v9i0EICghzxXImyp53xGtTnKkIjD+s4IV4cQ
+ /q6qpX2aCmWv98IujOGTkoxMGrBGnc4pSkhtVGazYUAM+HJoUIEjAcNTQ6oWcPBR
+ Ga+a/Gzc2E3wvziV/j0mtaWHcltKtsRwwgeBgoMhSzKlv75qMimYaFKygu+6uBdO
+ /5gUmHSPM4sTOrKPj/uzMgL8a2OuYP07GFUEuCcHy1JNU/fTscrtXOWxR77l7Dj4
+ rPDPpMOepxdC0oRB1nH8fv7PkauoURig9PIGHtF5g4frGUn1+adYj7lhZMomQ98Z
+ /bgn3JdJ3vKvXEr8JS10OU+eY4K/aHKnncL9bQLpnW7Ib78Q==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2rkm-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:08:46 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id
+ 98e67ed59e1d1-3b95ced7c93so2335171a91.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 05:08:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797599326; x=1798204126;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=6IXq5FnoFHF9Xb+FdiBxVKF5x3yaGpjC8ksUeZIVtCE=;
+ b=X4QIJKLv4u6LTGG/BLDtawfp3o2LNGHbu2jWhHta1cokcYWF6To5UO5lv7F7E8vUbh
+ UBDmCILqMiQifbphdhD2oF+gKF8Dvf7X6ezyDk2cOFmdursleVn5X/FydTc/a035ylqX
+ gT7Q8aRn09WaWcY9jvIq2fCL/vT9goXjFDm79gQWrJWGc8tyiGz5iuRcAz/ENJQ8GD5V
+ K954wE01Dtjc5ZyNoxWZlH4iMbH/Nlqopl06HBiITZyc72tLwhA8/asHS4VpcumUBS38
+ cWWVn5hIb8zT0XtKRFbjlBHk2TwHJ6EL94GWvVgO2zrGD3k2uZPof9o65MBNNZRQCzpE
+ FG5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797599326; x=1798204126;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=6IXq5FnoFHF9Xb+FdiBxVKF5x3yaGpjC8ksUeZIVtCE=;
+ b=a3Ep5QwqDqo+vFRJh/NwlJJoC20Dk5j3oy+V/7Y9ROj3CUmOVETjnXA4tEpcubiUma
+ RxAqKb0E5Y6TZDLYHF1ZUZz0GoyncYizlD9jkYQ7J5XJbZGqMgrWjxLA1xqpx7s50xu0
+ Sg0EPcWQp1fXmhS38Qi6wsZuyTiCeGg3dtumhRXGAN6136luiyBBINkr8ZIJ1fZrAxYk
+ /kz4r/8pdViS7Km/ToBjiN/v3E42IgJEDtJFFHlwHAol9aL7290zX8vTFNNh9uagRHlb
+ BqHQui0dHOCuvSE7sENPpiT/4LInWhvfUaiAmePERCXCg4wPagOBjAw+uTctuunndqB3
+ juow==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFG0WT93bEY5NreYozQIQ9jQYDD9S/RFtmHjvhr2NWRYiumZDNFJJJrLbysrHBjQNG8DOQW5CsIabs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG17QZvCOt+3tQvIlC7y76saGZZWoGRaDQNQsazLsUZ9v+Dubdc
+ 8U+aphy9zk1IjEepXy28sQ3qo6yk00Spzlw1cbfDf52MYeu9uzpc70qx4DLV5YxApvkG+uDebel
+ qvS+/VpUuFpOd6pfdKw/aVE9MJkwPXtTYJweL+EPa+X30nrEzizsGe95p8K08daCtpX70lLM=
+X-Gm-Gg: AZFdTZfrwFV8M3HGf3TES3sK9pQVBWSs32gpdlHl16klfiY1zjtoQhewD3Pljt0jO3y
+ py4BmlTQCPq3rVRUjFNypvm0sWH+UhCSmAEShRm6yVl/xgTJ32lJm0x8sChKQFq3qO8AHlVHPYY
+ WaVhgmklBa0gaWVV2nILc+lIqcbk0smOLC9ggzAHCLC+WpUJn2h5gwD1ZOxHIULRRXdw7xUeYDy
+ 0h6ZJerAq+JCztK8zOSlwXEY1LqHZpkibfidAbB4TlUSOEw95twXO8ympjT5c0KbLtv/68JQuxq
+ fMdJ1Y7oEpUFNUszp19otxCUpEqQJNUrGcbgojhC87orO2acvIhq+Gc7MflzEo3JwXMYwOkuJTu
+ ZLqHz3Cceq8hIK6vLOLjBIQyjY7GlIVGY2RGmSvYoG6LLyzed4eiFfOtS3APPVZ7TZRDXaHNrm3
+ AJpoJLMN455Kg=
+X-Received: by 2002:a17:90b:1c08:b0:3b1:2810:dfd6 with SMTP id
+ 98e67ed59e1d1-3b97002c96cmr4548221a91.64.1797599325918; 
+ Fri, 18 Dec 2026 05:08:45 -0800 (PST)
+X-Received: by 2002:a17:90b:1c08:b0:3b1:2810:dfd6 with SMTP id
+ 98e67ed59e1d1-3b97002c96cmr4548167a91.64.1797599325386; 
+ Fri, 18 Dec 2026 05:08:45 -0800 (PST)
+Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef7970363csm11031645b3a.10.2026.12.18.05.08.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 05:08:44 -0800 (PST)
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Subject: [PATCH v7 00/10] Add Qualcomm Nord display and eDP PHY support
+Date: Fri, 18 Dec 2026 18:38:31 +0530
+Message-Id: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
- <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
- <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa289433e0403a7kunm7254680e12030e
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQx8YT1ZKHh1OHkJIGU
- 5OGEtWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
- tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=Zx7d6PHFQe37lDms/sKxyJqrayYcqbVyUE7RNvUc7f1yg2o67gBpeELj66otjhClBL9tvsezNb/2dV0Y4oWR8wGN7cFy2Sk5HOCTZzWT5afZOB3zPf8m7EtqdkvyJD9zprmsmv25IOC03Sfw+ky2ck0/lDyCyFWjkAq+RgS5fK0=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=nCpFFXWCrsiZL6gqiSjdmGmlOUOcslPf+orAAhfUJfQ=;
- h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAE8wJWsC/3XQTWrDMBAF4KsEraswGtmS1VXvEbIY66dRaexWc
+ kxL8N1rudDEJd4IHoy+ecyVZZ+iz+x5d2XJjzHHvpuDftoxe6Lu1fPo5swQUIERgnd9ctylkbu
+ BOzAtiiA1ecPmHx/Jh/i1aIfjb86X9s3boRBl4hTz0KfvZd0oytxjeRQcuMfagpY2iFa99DnvP
+ y/0bvvzeT8/rCwY8Y8QIHBN4EwQUmsomLpyuEHIGyGEWhOytJBOtgE82spsENWNQJBroiotGmM
+ cSgqgaYOo74j/t6iXFpIapSVY2iLUPdGsCVUIXwFqJGMbeEBM0/QD/KPUFA4CAAA=
+X-Change-ID: 20260911-nord-drv-dt-d09b21f37ae9
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kuogee Hsieh <quic_khsieh@quicinc.com>,
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+ Nabige Aala <nabige.aala@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+X-Mailer: b4 0.16-dev-d5d98
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599316; l=5920;
+ i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
+ bh=QNmCZCZmEQeEuEsbwV8UNfW4kGinCZeGQOik7V90wbo=;
+ b=3vQZfGBtbuGRNko0X5VoO85pvAaGu9iDQvXMKy/vA0hZn/P/Zh81A2x/4S55M2SpuL3I6SRUM
+ 7lDWZpOwethChkUzwur0QUhisxieYAytkbfVQaXbqnY5yQ8+8zz/11q
+X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
+ pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b25305e cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
+ a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8 a=COk6AnOGAAAA:8
+ a=JfrnYn6hAAAA:8 a=e5mUnYsNAAAA:8 a=by-Nl0hLMZG5j3vKSU8A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=TjNXssC_j7lpFel5tvFf:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX687nd2iGpXMo
+ 6rk5DoB7rjAOcOUNeYNamHrfBByFzCQGdY4TQtFTjS/ZR22vDBOIRTcsw9XjpcGagBETg2KXcP/
+ 3NbkjAxC9urjTx8/IfCb3+K5U0wbIiavPlSakPS06c8XE1thdd/yLbvf2t1w+Kw6lugs4ljNVmL
+ x1qp+sReJ+yWEsOin4CtwHKy+5CO/2JwHp91Bjj4mVrZx/vbqPJ/mze0bH3MW7G1YMnLJm+JWqD
+ pF3esMRY+rFwktD3XUYHUcc9t3JbnI7e3/o2igQJ9oXWTtcTo3rbJY5Y+/5NFKHTGGRD7I+//2I
+ 1zWnwx8KEVXG6hFLcpb6e9FRx0E8RQR2EDNa/z8S/C+f/0odeIaKJGyosvRyyU3VaFef4RcjDGL
+ V3s0nVyDlgky5Gw9cnGM9AFYWsS6lA/bwvSiomp9zISVLsMgg79hzrtWvTU3oDsAW+I450BsCg0
+ zk/ltH3Qp/L3tYXVh6Q==
+X-Proofpoint-ORIG-GUID: SzJz2ImLFEDeB2VYgDcAtX6rj5j9zq9I
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfXyzAWL9WSx6zs
+ 20vNxJmINZ3odMVTQK+JlzdqNdJ4SP3Kqj3RpZrOYCBBK7h5BgdE+xj/hXSCIjkIjh/IvA2QWRv
+ qn2N+8qcM+fUUEmBG2qyXA821ZKTyBM=
+X-Proofpoint-GUID: SzJz2ImLFEDeB2VYgDcAtX6rj5j9zq9I
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180052
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,180 +171,139 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Heiko,
+Nord is a Qualcomm SoC with a DP-only display subsystem
+(MDSS 12.1 / DPU 1499A) and two independent DP controllers
+backed by eDP PHY.  The PHY uses a different register layout,
+PLL/SSC coefficients and TX signal parameters compared to
+all existing SoCs supported by the qcom-edp driver.
 
-On 12/18/2026 7:18 PM, Heiko Stübner wrote:
-> Am Freitag, 18. Dezember 2026, 11:22:47 Mitteleuropäische Normalzeit schrieb Chaoyi Chen:
->> Hi Jonas, Midgy,
->>
->> On 12/18/2026 6:00 PM, Jonas Karlman wrote:
->>> Hi again,
->>>
->>> On 12/18/2026 10:26 AM, Jonas Karlman wrote:
->>>> Hi Midgy,
->>>>
->>>> On 12/17/2026 1:17 AM, Midgy BALON wrote:
->>>>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
->>>>> bus, so the page tables themselves must live below 4 GiB; with the
->>>>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
->>>>> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
->>>>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
->>>>> allocation and the DMA mask need constraining.
->>>>
->>>> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
->>>> revisions. One that does not have this limitation (i.e. VOP) and a
->>>> different revision that have this limitation (i.e. NPU).
->>>>
->>>> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
->>>> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
->>>
->>> I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
->>> does not seem to have the issue you describe here.
->>>
->>>   IOMMU			DMA addr	DTE reg
->>>   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
->>>   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
->>>
->>> Fluster video decoding test suites all come back as expected, e.g.
->>> JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
->>> limitation.
->>>
->>> A new compatible for the IOMMUs that have the 32-bit DTE limit should
->>> likely be added, and current rockchip,rk3568-iommu should stay as-is.
->>>
->>
->> It appears that only the IOMMUs for the NPU and ISP are unique (i.e. version 1.0).
->> The IOMMUs for the VOP/VPU and other components are the same[2].
->>
->> So, yes, it is necessary to add a new compatible.
-> 
-> But then I guess it isn't necessary to limit all iommus of the rk3568
-> to that? I.e. this patch right now assigns this constraint to all rk3568
-> iommus.
-> 
-> I guess the "most interesting" part will be the naming here, as we'll
-> need two iommu types.
-> 
-> @Chaoyi is the "v1", v2" part of the Rockchip-naming of the iommu block?
-> If so, I guess all the already used iommus on rk3568 are of the 40bit v2
-> type, so the way forward would be to introduce a new
-> "rockchip,rk3568-iommu-v1" compatible for the "old" ones.
-> 
+This series enables the display pipeline on Nord by adding
+DT bindings for the MDSS, DP controller and eDP PHY, DPU
+catalog and driver entries for MDSS and DP, and full eDP
+PHY support.
 
-I've seen that the downstream kernel tends to use v1, v2, v3 for naming[3].
+Tested on Nord Ride SX board with one DPU. Both MDSS and
+DP controllers probe cleanly and panels render correctly.
 
-In short, I think the biggest difference is that mainline uses
-"rockchip,rk3568-iommu" to refer to iommu_data_op_v2, while 
-downstream tends to use "rockchip,iommu-v2" to refer to
-iommu_data_op_v2.
+---
+Changes in v7:
+- Corrected the underrun interrupt mapping for intf_9 and intf_10.
+- Link to v6: https://patch.msgid.link/20261218-nord-drv-dt-v6-0-ee40272a9c80@oss.qualcomm.com
 
-Based on Simon's reply in[2], the NPU IOMMU here seems to be some kind of 
-v1 + v2 hybrid. For compatibility reasons, I think use "rockchip-rk3568-iommu-v1"
-for "old" ones makes sense.
+Changes in v6:
+- Corrected the WB_1 base address 0x64800 => 0x64000. 
+- Corrected the interrupt mapping for intf_9 and intf_10 from MDP_SSPP_TOP0_INTR2 to MDP_SSPP_TOP0_INTR
+- Unify TX_BAND setup before resets while preserving legacy sequencing.
+- Link to v5: https://patch.msgid.link/20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com
 
-[3]: https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/iommu/rockchip-iommu.c#L1853
+Changes in v5:
+- Addressed and fixed all the sashiko comments.
+- Sort the msm_dp_desc_sa8775p table as per IO address.
+- Fix Nord DPU IRQ mapping by correcting WB_1 done bit and remapping INTF_6-10 underrun/vsync
+interrupts to their hardware-accurate indices.
+- Update Nord DCC calibration to correctly handle 1-lane mode.
+- Use the existing function definition instead of adding new one for Nord.
+  - qcom_edp_phy_com_resetsm_cntrl_nord => qcom_edp_phy_com_resetsm_cntrl_v6
+  - edp_phy_vco_div_cfg_nord => edp_phy_vco_div_cfg_v8
+- Link to v4: https://patch.msgid.link/20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com
 
-> A reasoning then being:
-> "Most IOMMUs on the RK3568 use the newer v2-type of the IOMMU block,
->  while a few still use the older v1 type with 32bit address mask"
-> 
-> 
-> Heiko
-> 
-> 
->>
->> [2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
->>
->>
->>> Regards,
->>> Jonas
->>>
->>>>
->>>> The rockchip,rk3568-iommu compatible is for the revision that support
->>>> 40-bit DTE/PT. What you likely want is to add a new compatible to
->>>> describe the iommu revision that has the limitation you describe here.
->>>>
->>>> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
->>>>
->>>> Regards,
->>>> Jonas
->>>>
->>>>>
->>>>> Select the ops through the match table instead of overriding them in
->>>>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
->>>>> fallback compatible, so an of_device_is_compatible() check in probe
->>>>> would downgrade those SoCs to the RK3568 ops as well.  List
->>>>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
->>>>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
->>>>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
->>>>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
->>>>> node's own compatible also covers RK3566 boards, which share the
->>>>> rk356x device tree nodes.
->>>>>
->>>>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
->>>>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
->>>>> ---
->>>>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->>>>>  1 file changed, 27 insertions(+), 1 deletion(-)
->>>>>
->>>>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
->>>>> index 1fa3110b1..53f74fbec 100644
->>>>> --- a/drivers/iommu/rockchip-iommu.c
->>>>> +++ b/drivers/iommu/rockchip-iommu.c
->>>>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->>>>>  	.gfp_flags = 0,
->>>>>  };
->>>>>  
->>>>> +/*
->>>>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
->>>>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
->>>>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
->>>>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
->>>>> + */
->>>>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
->>>>> +	.pt_address = &rk_dte_pt_address_v2,
->>>>> +	.mk_dtentries = &rk_mk_dte_v2,
->>>>> +	.mk_ptentries = &rk_mk_pte_v2,
->>>>> +	.dma_bit_mask = DMA_BIT_MASK(32),
->>>>> +	.gfp_flags = GFP_DMA32,
->>>>> +};
->>>>> +
->>>>>  static const struct of_device_id rk_iommu_dt_ids[] = {
->>>>>  	{	.compatible = "rockchip,iommu",
->>>>>  		.data = &iommu_data_ops_v1,
->>>>>  	},
->>>>> -	{	.compatible = "rockchip,rk3568-iommu",
->>>>> +	/*
->>>>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
->>>>> +	 * compatible.  of_match_device() picks the highest-specificity
->>>>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
->>>>> +	 * them on the plain v2 ops.
->>>>> +	 */
->>>>> +	{	.compatible = "rockchip,rk3576-iommu",
->>>>>  		.data = &iommu_data_ops_v2,
->>>>>  	},
->>>>> +	{	.compatible = "rockchip,rk3588-iommu",
->>>>> +		.data = &iommu_data_ops_v2,
->>>>> +	},
->>>>> +	{	.compatible = "rockchip,rk3568-iommu",
->>>>> +		.data = &iommu_data_ops_v2_rk3568,
->>>>> +	},
->>>>>  	{ /* sentinel */ }
->>>>>  };
->>>>>  
->>>
->>
->>
-> 
+Changes in v4:
+- Add Nord DCC calibration.
+- Program AUX_CFG2 and TX band based on link rate.
+- Drop the Nord specific header file and used QSERDES_V6_COM_* existing header.
+- Drop the R-by from patch "phy: qcom: edp: Generalize power-on path for per-SoC overrides" as
+  the patch has been updated to add the voltage and dcc hooks.
+- Link to v3: https://patch.msgid.link/20261116-nord-drv-dt-v3-0-e3d3bf0e2c49@oss.qualcomm.com
 
--- 
-Best, 
-Chaoyi
+Changes in v3:
+- Used the SA8775p desc table instead of adding new for Nord (Krzysztof)
+- Add the bindings for Nord DPU (Krzysztof)
+- Split the patch "Add support for DPU 12.1 on Nord" (Dmitry)
+- Squash the edp patches into 3 patches. (Dmitry)
+- Link to v2: https://patch.msgid.link/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com
+
+Changes in v2:
+- Reduced the PHY patches from 11 to 7. (Dmitry)
+- Removed redundent comments. (Dmitry)
+- Addressed review feedback from v1.
+- Link to v1: https://patch.msgid.link/20260911-nord-drv-dt-v1-0-e25c073cf1b6@oss.qualcomm.com
+
+Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kuogee Hsieh <quic_khsieh@quicinc.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+
+---
+Mahadevan P (6):
+      dt-bindings: phy: qcom,edp-phy: Add DP PHY compatible for Nord
+      dt-bindings: display: msm: dp-controller: Document Nord DisplayPort Controller
+      dt-bindings: display/msm: Document Nord MDSS
+      drm/msm/dpu: Add support for DPU 12.1 on Nord
+      drm/msm: mdss: Add support for MDSS on Nord
+      drm/msm/dp: Add support for DP controllers on Nord
+
+Nabige Aala (2):
+      dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+      drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+
+Ritesh Kumar (2):
+      phy: qcom: edp: Generalize power-on path for per-SoC overrides
+      phy: qcom: edp: Add Nord DP PHY support
+
+ .../bindings/display/msm/dp-controller.yaml        |   1 +
+ .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 ++++++++++++++++
+ .../bindings/display/msm/qcom,sm8650-dpu.yaml      |   1 +
+ .../devicetree/bindings/phy/qcom,edp-phy.yaml      |   2 +
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c  |  20 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h  |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h        |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
+ drivers/gpu/drm/msm/dp/dp_display.c                |   2 +
+ drivers/gpu/drm/msm/msm_mdss.c                     |   1 +
+ drivers/phy/qualcomm/phy-qcom-edp.c                | 410 +++++++++++++++-
+ 14 files changed, 1376 insertions(+), 21 deletions(-)
+---
+base-commit: 3d66c899971f47afb76e64507a9db656c00dc012
+change-id: 20260911-nord-drv-dt-d09b21f37ae9
+
+Best regards,
+--  
+Nabige Aala <nabige.aala@oss.qualcomm.com>
+
