@@ -2,146 +2,141 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0267606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 03:13:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE6C606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 03:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hZlzRiGt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YfMv9cXs
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WNClisGk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JHTO7IXo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0053E10ECD8;
-	Fri, 18 Dec 2026 03:13:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 58AB310E493;
+	Fri, 18 Dec 2026 03:42:24 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C687810E174
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:13:05 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BE3F10E6C6
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:42:12 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BHNtuJU1821407
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:13:04 GMT
+ 6BI3bPl31483528
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:42:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=0dRs0di3tCfETKBIb2J6cFUo
- aWB3QRhcYHtdL7z+sGs=; b=hZlzRiGtKb0RermkZu50v6kmXXFCkkEA1ZCzxyAl
- phEKXXkCAerBrZxI49bxi6DbZh+yg568O9f3AgmifA7IJgA7SUI4mX+hVYKR8m3A
- BNrfEea1eOWxsMbfwRXrhipxjoZieaf2DFZGhfIUHpa+Vxa7LMjk1AsGbmV5IF4a
- L5S3Cj84h7xT/SBOPackDcWYA2esqpj8rYwH6OPYLlG+zt3sSNB0CLWnVJ3YtwHu
- FuRfhMgUUqXvZvDSmaczlGUljAZ9wfd7WJflGsV3A2b1nqexLVBVFQAjg7uIsD3A
- jkb242unP+GU2i27NmjB3xPZRxEPadM/RLE/cmGrTJNk1Q==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s3sf2-1
+ :references:subject:to; s=qcppdkim1; bh=EjpPqBwK66amVw+3gspNt9/0
+ S/JGdI854u3FZsMFGuo=; b=WNClisGkIH6PuJzW9ua0hZRs5H6UKDuzb4p5uWMQ
+ cw9VIlaCnmgO7oTm8ihLJCYEryFBDfaVDDPCagNhJlnamkju4vY0PS+Z6Mgk4rj7
+ s5Cx7yDSJMYHieBObkDaeNIW6rRfIZ6rZULqyO2TRdLjlkJNdRHD7Ht3hVOugQbH
+ KH997skRUsqkSTzAqc9JMb/jKfFcosDKOZmiIYjDJSfdxuSAE7eXbuxHO2BUfV4Y
+ ucK9wxZXg6zOUWFdGPtmUT5PMklhKak2GJTl5cNX7+xBRsaVut87OpTgylUuRkAp
+ DHya9RBHQeJk6fIuhkrFoN2EhH/yHAiIQpGHQwLYnCWXng==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7a9m7j-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:13:04 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-923e2003705so6671006d6.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 19:13:04 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 03:42:11 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-94b03c45677so312262785a.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 19:42:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797563584; x=1798168384;
+ d=oss.qualcomm.com; s=google; t=1797565331; x=1798170131;
  darn=lists.freedesktop.org; 
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=0dRs0di3tCfETKBIb2J6cFUoaWB3QRhcYHtdL7z+sGs=;
- b=YfMv9cXsYpzyWyETZAB7IdzMB9qE4YihlgIGNRJ1DtyeSVoVmMMpUt5ijbhgDNOMhN
- HMEhCPxS+kpUBgSWswC3NXkLVfeRUjcLQ4G9G6lFeZMem7H26+dg9sBOFawOSWhNQMYB
- gNuCExFRYSaBoOkxDoeeau5pLBVYVIKfy+2cTOnKjCtYeVzELYtmrA3tZOTU8NHs22gY
- tPDvyopsyq4TRbn2RbCI3e38Z29hWsjCbewEeiD2GiU/PAvYMfcUqw0mV7p0O0f2NCrK
- +dU7wVf6KqDLxlnw3gMhGNZTpXsS/F0EZat9ndc30ymMwmTT43Pp25m8jgQ+vJQRtslf
- FoeQ==
+ bh=EjpPqBwK66amVw+3gspNt9/0S/JGdI854u3FZsMFGuo=;
+ b=JHTO7IXo+yw1/r7sXHNxr+ZusSaYMzzfEhbkHK+qokJpPQShwLqw8SB6/ZDLRdmYsZ
+ 6LuzfdZTt3mBLYsrcu32/GprkTbShHK2i95HwINYfQtqoANQh6qZiWiunwBxs/amFJpC
+ D+VYEnZNUqaBvn4OO9PvPnXv3VT89GVqmzKozJ59ryx94UgQsepnqVNMfzT9ByJPqMcV
+ rNmhrV/uS0OrLhVj16BRvox/4dUAiiVSC4RQ+PxJjgNJ8auXe4vOBkEJOhPWfxffuOXk
+ E99Xv4+GSIVNgBzWdZkCahsh2rnt2FdUVWuLgvrGv5IwFVcF/5K0Zi1IBiQBo46HOP+T
+ SXvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797563584; x=1798168384;
+ d=1e100.net; s=20260707; t=1797565331; x=1798170131;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=0dRs0di3tCfETKBIb2J6cFUoaWB3QRhcYHtdL7z+sGs=;
- b=GFHfZXWYEnxyNRId4Pu6kxeNtl/Q0PZB7WS9nJ5TTWVWuvUtQl7ZdlYR2LdSEBKVwG
- H9FxSJKPvTBsNWcUF4pl8+dD28ZgJetoIjoJ9TlwJ+HQqbWCmh3uUKAlUmIhaX0ZU74z
- LPQhP+EMeYW/n/if8JbJS3EtpqG6AjB1ixMTuCcvkO1X60bWukIODsB3vF/pi54GjIcu
- QTsXkKZEgPqdf5WM3L1Alg2a8GFXcZcEFOdon03gOgLCG/jwgOVpLfMwOHemcoP0GExO
- eMRxjQvhyM+xITkuUJL0+6VY4sqt9adPQWwfw0i9KXgQoXs442+aktd8SnfhgwkuDz9C
- WZlQ==
+ bh=EjpPqBwK66amVw+3gspNt9/0S/JGdI854u3FZsMFGuo=;
+ b=o2XdD9DyldBT2iOuMd822T4Lqw4LYC2dqEnYYktziUTLvZqfndTCpeb1GjIKcG4k+a
+ XW1YbyROzx26yX6jGCgM7eZStjl7wTGHlT0XhfQuf98gBxFbQoj4ts09uGIna47ogCwL
+ 3IAo50vVEWSAoLn6cDOrOudqFaT+sdr5kTrfUZ58ppxmu5jWxqugqH2eHI6qCQJE8y+e
+ tSDiQ9kBDX1jdi54weRASj8gBNb0+2oy71CajHtwOQ329df9YlEv+RGjXdnOZOyBsEdD
+ JkQCkO4PQyWVkjEF6fH/TV3X+1IoNWnGf6kZYQtmjZvMoX/0zBkoXZfa79Uf8mGvSJ2r
+ knrg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEF1vu9Evp60Sza5T423nV1uJDBYZD0UnwlnSjeEXwDALZO5JoEz2mAceRScS+EDryPB7rIApQ9Lho=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGBW+gBy3MjFaN49IFGukF36JlqnR8MbhPH70KjCaG5mYnCS6Lz
- xR0wa9K76lyp4QbWvebm/oGCeGMxe3uNEJwgjc4SnNQB1LpmEG9U8QiISe9sfol2MtD+xllF9ul
- u89xNMPis6bgrzCcNd65OBhC/fuQtWr/wO/rrNjfOO7zsY3rvTicGDIg0WpTkmP2odwrxJhmkXh
- 25qP0=
-X-Gm-Gg: AZFdTZf+d/Xw9f+nLhOFiree7qenXgq2CYEHIGIH+GtCZ0u1M8RF8SR3k3EEWxaLXxb
- 1zY6Pz4DLBlIVxSxmHqw8wI8EhrAKufhe3aPPy16uwdY2hNrOuQ9RqkirTGMHjujP1Y7EFtXzeH
- WJZEuWthCpYt5W8DeLG3ysPvH0kVtApP5lXG7FofK8pq1BqIP9PzQwBVWAdTlpEm470xM/2kwem
- RhryGPuk7EauVchSrJdUgHoQS/CDKJw1zpQn1X5QHHgw3zdyrGtr8K6PRY2DzLyKaZtVfmQum/d
- vzK8nSCEjrLYvrgt9K9A1Zce9WMAKujrWLhm5S5dwaQdFJeuFzr4vhe7FnFKrhe9ox1BjKlB1FO
- rxb1EfA66eakOZ2xw5cv8mBVmTNK1vviO6FtCl5Sm8olUHAF7OoExUU27pNN2sv4XgdDjf4fz10
- QWJdHwqXjJEbMcQEsaVjB25pAQC0gRP6HxXV72/dbBnUbbrl5PAMYVAR9jDUEMLjxd3dyU2k2m
-X-Received: by 2002:a05:6214:76a:b0:923:d391:e113 with SMTP id
- 6a1803df08f44-924535db3bdmr74106656d6.26.1797563584037; 
- Thu, 17 Dec 2026 19:13:04 -0800 (PST)
-X-Received: by 2002:a05:6214:76a:b0:923:d391:e113 with SMTP id
- 6a1803df08f44-924535db3bdmr74106276d6.26.1797563583495; 
- Thu, 17 Dec 2026 19:13:03 -0800 (PST)
+ AL+hErF+WRxqI9Hz52wV8GpErjYgAz9F3apVeveH32X+O682Cg8jAXBU3a9AMnO65P05hWBMtsk6qmr5fSc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE2+tGG4JhQP07XPhIFBwMcKKXPgLiqR0Dsc2rCiBqZJ6wpMGVL
+ X4TI+8RiiTFsnOGDnySetYgC+0iEEb9+N3URNqgVKGrcIOudEs1inxCtojEdBD9GvAsbT1Bx1h1
+ g+KsESU11jD7IWWxwBTE/YYT8WCcUjGpCcPWz2FitaIC4yW0iWCUnAlGwRigH+kj/7V+VlW4=
+X-Gm-Gg: AZFdTZfZk/NCy+OtO2NA6GyJBOCpMSmuNrJUcnwrnYirWiohAXrnzmlRr4IDVwIZeZO
+ KrEo4YyBelNPS96ee/v+5D2qIWr16KSkCIUxT+iEWzI2C7U4s+g6SmhST8OL3YWrk2TlOP9Dc6q
+ EW3pIM95dZ50if4F0gJao4DH0+nw8VGpBMicuzIVN9bawv0AU2swSEvfg/J1a7p23kjt2d8QTPe
+ 50KW92E+WBPdbxhSr1XmVwpqw2w/e35MO2lOM362w4U7JS+7p1Tld2MojUckursdqOgcBDzydk7
+ CCgi9H0o1ALIxVq/8SCdip7+1JPWNwxvPliBYvZCRFSKSualMbAdYYt9FwsHeoDIno4DglzCL/w
+ RsIP+kaou8uAhCSeV3djtSB4P2ZD/7X46/kfgEzbaHn+iDdxd6YOaQrNrT2mM1VgBoG5QSTXZnu
+ 9cFFYRR3Zq6t1KSkoDb4W+xUxxyJIybV+hn5/ySmXsmiiDO5dW+zabGMqJeDD8/tzgXcKMX3bd
+X-Received: by 2002:a05:620a:40c6:b0:94a:7cd6:a0cf with SMTP id
+ af79cd13be357-94f1346392bmr775546985a.81.1797565330659; 
+ Thu, 17 Dec 2026 19:42:10 -0800 (PST)
+X-Received: by 2002:a05:620a:40c6:b0:94a:7cd6:a0cf with SMTP id
+ af79cd13be357-94f1346392bmr775542485a.81.1797565330146; 
+ Thu, 17 Dec 2026 19:42:10 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54d8b541dsm1418643e87.71.2026.12.17.19.13.00
+ 2adb3069b0e04-5c5476b6acdsm1888122e87.61.2026.12.17.19.42.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 19:13:01 -0800 (PST)
-Date: Fri, 18 Dec 2026 05:12:59 +0200
+ Thu, 17 Dec 2026 19:42:07 -0800 (PST)
+Date: Fri, 18 Dec 2026 05:42:04 +0200
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
- Kiran Gunda <quic_kgunda@quicinc.com>,
- Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Bharath Kumar <bkumar@qti.qualcomm.com>,
+ Chenna Kesava Raju <chennak@qti.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <w6aipi2y6uyyzkzv6dpzcqxkzypzren6kjn6vnsrfwiniah6pj@zmleuauhcgjx>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
- <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
- <4hfjpprl4k632op5y3lr2qoykkqdyialfcg5qq4dqh26xdz4is@u5wllvvcqw2v>
- <aySi-B5VE4TuSU1M@umbar.lan>
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: misc: qcom, fastrpc: add iommu-ranges
+ support for context bank
+Message-ID: <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
+References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
+ <20261007-extended-mapping-v2-1-5dca3aa2c2d3@oss.qualcomm.com>
+ <rhxwm4kgyel3avii2przixvayml2klaeapc42jbxc7a4eivgdc@cggaeh7pdcve>
+ <ayPA3FHymeT3nvnt@hu-vkatoch-hyd.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aySi-B5VE4TuSU1M@umbar.lan>
-X-Proofpoint-ORIG-GUID: qyJ1IqfgAyrYSh2JCyik27T3Wjt4MeD6
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b24a4c0 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+In-Reply-To: <ayPA3FHymeT3nvnt@hu-vkatoch-hyd.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24ab93 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=WaJMy8BZJBJIDuFmuO0A:9
- a=CjuIK1q_8ugA:10 a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-GUID: qyJ1IqfgAyrYSh2JCyik27T3Wjt4MeD6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMiBTYWx0ZWRfX30V09QpJsVxa
- 4/zE54Uo8qtTvvEdqJWerut1GOHWqkZjtN/pu1Kv8x4xB3z1gkiBRbgl82p1usfTuzR3NpHJ3Ux
- pPycfGFzdMcTKWbH/hPk3hEcNFn0PReuBI0/tP1rdLUNFuLAopoeED4+Ubev3orv0IGEyAQOB7S
- mgL2sP1Q7x57tHSQzHq2AYxq0NiL5aiRmynr03Ypockprod755SW5F21/Gz4Tu6bulwavLb8xGA
- d91pRBF+6uMum3egukN0NucPlhx+gICdmQXk0ensQ0/5J0QK1BASjSYTGBjQe9g+DWt6Nau5YPv
- l6K8cMM63IbQuM5it6JztLzIJlfIJjte+bMJK95jWxU5ZqbOHWeZaAF/m84ey6/g1BTLv5AnMfH
- FJ3Btu5pXk4ZeOaD4sF/6vgOVzMqYrSDlrkhGsYTccP6mSt9CY0p1HvSs+ixUlBNd72ugDAxBcx
- lKyDCymMBPPGI+SerYA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMiBTYWx0ZWRfXwbk3VYyUuXni
- 6eEETo3Il5J++8AmwQYt3q2twxQ2jAvKW9M/oAl1yrPII1BrY3s7md5NMtxFFYFyR0kXQ5/Uc45
- WVGnsaTCT8jYSvHITph79yRzDOKlhm4=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=poA-x5fWhN7Hkbmk2BIA:9 a=CjuIK1q_8ugA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNCBTYWx0ZWRfXxTU7gn7OsMZk
+ jo95RoXAt90j51GUFF7tQ5PdigEqWMbOYcwaS8SIDObCLii7DkkOPPYgOtGD3JFBLHO4HbbytBt
+ QgXbBwzv+hswrWVqvxgWsNOsNyVikd8=
+X-Proofpoint-GUID: s_mqTe06u94iljNgFwKL2yDz-RBHRwdK
+X-Proofpoint-ORIG-GUID: s_mqTe06u94iljNgFwKL2yDz-RBHRwdK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNCBTYWx0ZWRfX/597k5FEZO7L
+ Inl32f0FZ5N/TUg8LZdfHWjQTTcp6BqYxEKk8GyL/BezB+TfsOgw/y8kTXYsIOfc4jdJLEFsyvd
+ pmfsk5Cn4iovzixOS4EI2x1UoWqEOEZDARCmynPL1s2wwQ7GJ7KqhD6fllw5c4BnugJwETJ1qfQ
+ WNvtPs1DN7Xpdj0Radx+geKLe1BdDDjfkRul0SgL+ASG4mCAgRUU0lzjWKawIs44r2/vI5TNr/1
+ 35kTnef7/LREtM4nu7OA/kEP9kVgTsIAHwnVKi8iFRJiHA3nw/dYgolTY1dNZ1BXi/+yzTJRsz/
+ b9nh7NzaBeB50G7bH+OluR2n4OalLekJQ8m0oXQtJEs4r0t52UgbEJNjodILtyJ3/vNAx3OdQk3
+ /2g8nYtuZ1fQF5wTxKvcf5HjwDkjpYNTv879cBMq/AGemVTEcHnKQGDvxyhc5bGhZPCR+klsjfX
+ 0hkA8ZEs2U5ddABcGVQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180012
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180014
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -153,41 +148,89 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 05:05:33AM +0200, Dmitry Baryshkov wrote:
-> On Fri, Dec 18, 2026 at 05:03:53AM +0200, Dmitry Baryshkov wrote:
-> > On Thu, Dec 17, 2026 at 12:51:39PM +0000, Mark Brown wrote:
-> > > On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
-> > > > The short-circuit handler is meant to restart the module up to ten
-> > > > times within a second and keep the outputs off after that. However the
-> > > > window start is moved to the time of every fault, so the handler only
-> > > > looks at the gap since the previous fault: occasional faults coming
-> > > > less than a second apart, e.g. one every 0.8s, never reset the counter
-> > > > and eventually turn the outputs off for good. On top of that the limit
-> > > > is checked with a '>' before the counter is incremented, allowing
-> > > > eleven restarts.
-> > > > 
-> > > > Start the window at the first fault only and stop at ten restarts.
+On Thu, Dec 17, 2026 at 04:30:44PM +0530, Vinayak Katoch wrote:
+> On Wed, Dec 16, 2026 at 02:29:24PM +0200, Dmitry Baryshkov wrote:
+> > On Wed, Oct 07, 2026 at 05:07:48PM +0530, Vinayak Katoch wrote:
+> > > The driver uses the presence of iommu-ranges on a context bank node to
+> > > identify it as dedicated for extended IOVA mapping. iommu-ranges lists
+> > > the IOVA ranges the IOMMU allocator may use for that device; any range
+> > > not listed is left unused.
 > > > 
-> > > This looks like a random fix that's mixed in with this series for some
-> > > reason, is there a dependency I'm missing?
+> > > Add iommu-ranges to the compute-cb subnode properties so the DT
+> > > validator accepts it on context bank nodes.
+> > > 
+> > > Relax #address-cells to enum: [1, 2] and #size-cells to enum: [0, 2] to
+> > > allow platforms that require 64-bit values in iommu-ranges to pass
+> > > binding validation.
+> > > 
+> > > Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+> > > ---
+> > >  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 6 ++++--
+> > >  1 file changed, 4 insertions(+), 2 deletions(-)
+> > > 
+> > > diff --git a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > index e945c8ba75e3..f4ca9a767255 100644
+> > > --- a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > +++ b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > @@ -73,10 +73,10 @@ properties:
+> > >      $ref: /schemas/types.yaml#/definitions/uint32-array
+> > >  
+> > >    "#address-cells":
+> > > -    const: 1
+> > > +    enum: [1, 2]
 > > 
-> > Sorry for the confusion. The LCDB is used by this panel and it was a
-> > part of the series. You merged the version from v2, but later I checked
-> > the Sashiko comment and implemented the fix. I have been testing it with
-> > this panel, so for me it was easier to post it as a part of the series.
-> > If you prefer, I can send it separately.
+> > What do the '2' address cells mean here? The context bank nodes are not
+> > directly addressable, so having a <0x0 0x1 0x0 0x0> doesn't really
+> > matter anything here.
+> > 
+> You're right, they don't mean anything for the context banks; reg is
+> only the context bank ID.
 > 
-> And FWIW note that Sashiko has flagged an issue in the fixup, so I'd
-> need to send another iteration.
+> I bumped the cells only because iommu-ranges is currently defined in
+> dt-schema as being encoded with the parent's #address-cells 
+> and #size-cells. The extended window starts at 16 GiB, so it needs two
+> address cells, and a 1/0 parent has no size cell at all.
+> 
+> Would it be acceptable to fix the core instead: change the iommu-ranges
+> definition in dt-schema so that its encoding does not depend on the 
+> parent's cells (fixed <start-hi start-lo size-hi size-lo> entries)? 
+> If so, I'll post that to devicetree-spec and link it from the
+> next revision of this series.
 
-... Or not
+I think that's a better approach rather than writing zeroes just because
+the tool or the code wants them.
+
+> > >  
+> > >    "#size-cells":
+> > > -    const: 0
+> > > +    enum: [0, 2]
+> > >  
+> > >  patternProperties:
+> > >    "(compute-)?cb@[0-9]*$":
+> > > @@ -98,6 +98,8 @@ patternProperties:
+> > >          minItems: 1
+> > >          maxItems: 10
+> > >  
+> > > +      iommu-ranges: true
+> > > +
+> > >        qcom,nsessions:
+> > >          $ref: /schemas/types.yaml#/definitions/uint32
+> > >          default: 1
+> > > 
+> > > -- 
+> > > 2.34.1
+> > > 
+> > 
+> > -- 
+> > With best wishes
+> > Dmitry
 
 -- 
 With best wishes
