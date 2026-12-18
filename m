@@ -2,61 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF5F606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C73606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHjJ0m75
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeeRUHve
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E1BD310E2B1;
-	Fri, 18 Dec 2026 08:53:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B885010E543
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:53:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797584025; x=1829120025;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=GyeACJ15KvGiqE4jTe2sVytIn6sfr1QJGbxSlpHBtDA=;
- b=GHjJ0m75aiUffiWbLY5v/d/moRKW+xSDNqch8Tpe/6Fga/6HczC/btjJ
- iW1t+3m5EnSIG9Kk1Ax1M2tsKZdTL+ca4H34STSVTj3bJs200sJ3CvLdf
- e5l/vzLlYx+H08uFs2HVplNrzQhNNdD+K9dDNL9MJX0iRrPeDRZ6WSxrg
- MfruRf7/sBrsgzAepFXur3Cq3Yjr11QV5EjoY90yvn3dLY+Kt0HcXN+bf
- m/QhjsmUG5u7qLCbMKdDUs5sYWTQU9t20xeIih5rGgz3WjPy57deYvsZ5
- zNz7cUtfOYlWNq8eAF0/YAqK/Vz7McwLtJifGZrHGwyEhOSNGt8Vr/i/Y w==;
-X-CSE-ConnectionGUID: 5lW7qkHhSEqwqBlPQ/4EDQ==
-X-CSE-MsgGUID: DzeYgeRpTfm7RyiBd0Kziw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6744906"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6744906"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 00:53:45 -0800
-X-CSE-ConnectionGUID: QE0Db0TfSMqnnUcR1QNm8Q==
-X-CSE-MsgGUID: bR5fP4NWT2evpWiGVug6eA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19907076"
-Received: from soc-pf6038af.clients.intel.com (HELO [10.217.180.59])
- ([10.217.180.59])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 00:53:42 -0800
-Message-ID: <7eb01aa6-38f1-4828-993f-3b41edfed8ec@linux.intel.com>
-Date: Fri, 18 Dec 2026 09:53:40 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41E5310E543;
+	Fri, 18 Dec 2026 08:57:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C991510E47D
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:57:22 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9A61C45363
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:57:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696821F000DE;
+ Fri, 18 Dec 2026 08:57:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797584242;
+ bh=0N/64dTktgCjUmy9FVAyDDQzssrR/W71+Eug90Rgr20=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GeeRUHvenFpMTAGtE1DfkWcYK1mBeraE/4C6MvA3liogmy35tU6PZVdZed0qK4uQR
+ yX+hGlGUEhvRtFJ4WjcBhwtKf7G6GJzRh7k1n++if9pBeJaZbUzgkE7kjdamUhwNLi
+ +mKq5eZkQNtGg5/VBY4cGTIiywp6LSZVCP8igoI/RSEF606nyoo/dWiO1BNTWGkh9W
+ 9nGv857WlDtY7nkM67+5iiHnJ63DzZSRBAKkggTTtzHt1UGujWEgIC3y7NYdUC8cpv
+ FQ/OMhVxZZY3L6nhK31PkLi7Twkd5IzJyS3CN+GNnIWsYc86iyP0R6cV0TdZVbn6gN
+ i0IZ1X4v7FnCw==
+Message-ID: <sashiko-outbox-277076@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 05/29] drm/bridge: Handle bridges with hardware
+ state readout
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-drm-state-readout-v12-5-fa96143f4e5b@kernel.org>
+References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
+ <20261218-drm-state-readout-v12-5-fa96143f4e5b@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] accel/ivpu: Add Quality of Service (QoS) support
-To: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Cc: oded.gabbay@gmail.com, jeff.hugo@oss.qualcomm.com, lizhi.hou@amd.com,
- andrzej.kacprowski@linux.intel.com
-References: <20261217122204.3062905-1-dawid.osuchowski@linux.intel.com>
- <20261217122204.3062905-4-dawid.osuchowski@linux.intel.com>
-Content-Language: en-US
-From: Karol Wachowski <karol.wachowski@linux.intel.com>
-In-Reply-To: <20261217122204.3062905-4-dawid.osuchowski@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 08:57:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,73 +51,131 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17-Dec-26 13:22, Dawid Osuchowski wrote:
-> Allow to set Quality of Service level per command queue. This
-> functionality is supported starting from NPU 60XX.
-> 
-> The level is passed to the firmware, whose QoS-based DVFS governor uses
-> it to choose the NPU frequency scaling policy for the queue's jobs, from
-> performance-oriented (HIGH) to power-efficient (ECO, UTILITY).
-> 
-> Signed-off-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
-> ---
->   drivers/accel/ivpu/ivpu_drv.c     |   8 ++
->   drivers/accel/ivpu/ivpu_job.c     | 141 ++++++++++++++++++++++++++++--
->   drivers/accel/ivpu/ivpu_job.h     |   5 ++
->   drivers/accel/ivpu/ivpu_jsm_msg.c |   3 +-
->   drivers/accel/ivpu/ivpu_jsm_msg.h |   2 +-
->   drivers/accel/ivpu/vpu_jsm_api.h  |  34 +++++--
->   include/uapi/drm/ivpu_accel.h     |  38 ++++++++
->   7 files changed, 215 insertions(+), 16 deletions(-)
-> 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/bridge: incomplete downstream bridge rollback in
+  drm_bridge_attach()
+- [Low] drm/bridge: commit message contradicts atomic_sro_install_state
+  timing
+- [Low] drm/bridge: undocumented SRO connector/CRTC before privobj
+  ordering
+--
 
-...
+commit fc1ec3114271276115b3958cf7794be6e705de7a
+Author: Maxime Ripard <mripard@kernel.org>
 
-> +static_assert(DRM_IVPU_JOB_QOS_DEFAULT == VPU_JOB_QOS_DEFAULT);
-> +static_assert(DRM_IVPU_JOB_QOS_HIGH == VPU_JOB_QOS_HIGH);
-> +static_assert(DRM_IVPU_JOB_QOS_MEDIUM == VPU_JOB_QOS_MEDIUM);
-> +static_assert(DRM_IVPU_JOB_QOS_LOW == VPU_JOB_QOS_LOW);
-> +static_assert(DRM_IVPU_JOB_QOS_ECO == VPU_JOB_QOS_ECO);
-> +static_assert(DRM_IVPU_JOB_QOS_UTILITY == VPU_JOB_QOS_UTILITY);
-> +
-> +static inline u8 ivpu_job_to_jsm_qos(u8 qos)
-> +{
-> +	return qos;
-> +}
-> +
-> +static inline u8 ivpu_jsm_to_job_qos(u8 qos)
-> +{
-> +	return qos;
-> +}
-> +
+drm/bridge: Handle bridges with hardware state readout
 
-Both helpers just return their argument unchanged. I'd suggest
-dropping them unless there's a reason to keep the conversion explicit.
+This patch adds state readout and installation wrappers for bridges via
+drm_private_state_funcs, introduces drm_bridge_funcs.atomic_sro_install_sta=
+te,
+and selects the SRO-capable vtable in drm_bridge_attach().
 
-Karol
+> The same applies when installing the state. Add an
+> atomic_sro_install_state hook to drm_bridge_funcs, and a
+> drm_bridge_atomic_install_priv_state() wrapper in that vtable that
+> calls it before the state of the bridge is replaced.
 
->   static void ivpu_cmdq_destroy(struct ivpu_file_priv *file_priv, struct ivpu_cmdq *cmdq)
->   {
->   	lockdep_assert_held(&file_priv->lock);
-> @@ -349,7 +369,7 @@ static struct ivpu_cmdq *ivpu_cmdq_acquire_legacy(struct ivpu_file_priv *file_pr
->   			break;
->   
->   	if (!cmdq) {
-> -		cmdq = ivpu_cmdq_create(file_priv, priority, 0);
-> +		cmdq = ivpu_cmdq_create(file_priv, priority, VPU_JOB_QOS_DEFAULT, 0);
->   		if (!cmdq)
->   			return NULL;
->   		cmdq->is_legacy = true;
-> @@ -967,6 +987,27 @@ static int ivpu_submit(struct drm_file *file, struct ivpu_file_priv *file_priv,
->   	return ret;
->   }
->
+[Severity: Low]
+Does the commit message describe the wrong call order here?
+
+Both the new kernel-doc for drm_bridge_funcs.atomic_sro_install_state and
+drm_mode_config_helper_funcs.atomic_sro_install_state state that the hook
+is called right after the object's state is replaced, not before.
+
+> diff --git a/drivers/gpu/drm/drm_bridge.c b/drivers/gpu/drm/drm_bridge.c
+> index b6cdbc172f689..2afd28d29f19e 100644
+> --- a/drivers/gpu/drm/drm_bridge.c
+> +++ b/drivers/gpu/drm/drm_bridge.c
+
+[ ... ]
+
+> @@ -677,11 +800,23 @@ int drm_bridge_attach(struct drm_encoder *encoder, =
+struct drm_bridge *bridge,
+>  			goto err_reset_bridge;
+>  	}
+> =20
+> -	drm_atomic_private_obj_init(bridge->dev, &bridge->base, bridge->name,
+> -				    &drm_bridge_priv_state_funcs);
+> +	if ((bridge->funcs->atomic_sro_readout_state ||
+> +	     (drm_atomic_sro_status >=3D DRM_ATOMIC_SRO_SKIP_MISSING_READOUT)))
+> +		ret =3D drm_atomic_private_obj_init(bridge->dev, &bridge->base,
+> +						  bridge->name,
+> +						  &drm_bridge_priv_state_funcs_with_sro);
+> +	else
+> +		ret =3D drm_atomic_private_obj_init(bridge->dev, &bridge->base,
+> +						  bridge->name,
+> +						  &drm_bridge_priv_state_funcs);
+> +	if (ret)
+> +		goto err_detach_bridge;
+> =20
+>  	return 0;
+> =20
+> +err_detach_bridge:
+> +	if (bridge->funcs->detach)
+> +		bridge->funcs->detach(bridge);
+>  err_reset_bridge:
+>  	bridge->dev =3D NULL;
+>  	bridge->encoder =3D NULL;
+
+[Severity: Medium]
+Can err_detach_bridge leave downstream bridges orphaned on the encoder
+when drm_atomic_private_obj_init() fails?
+
+Intermediate bridge .attach callbacks (such as ps8640_bridge_attach() or
+tfp410_attach()) recursively attach downstream bridges, while .detach
+callbacks never detach them.
+
+If drm_atomic_private_obj_init() fails with -ENOMEM afterwards,
+err_detach_bridge unlinks only the current bridge.  Downstream bridges
+remain on encoder->bridge_chain and dev->mode_config.privobj_list with
+leaked references and non-NULL dev/encoder pointers.
+
+Calling drm_atomic_private_obj_init() before bridge->funcs->attach() and
+calling drm_atomic_private_obj_fini(&bridge->base) on .attach failure
+would avoid this incomplete rollback.
+
+[ ... ]
+
+> diff --git a/include/drm/drm_modeset_helper_vtables.h b/include/drm/drm_m=
+odeset_helper_vtables.h
+> index a2d97afb76599..f08c47e215f59 100644
+> --- a/include/drm/drm_modeset_helper_vtables.h
+> +++ b/include/drm/drm_modeset_helper_vtables.h
+> @@ -1649,7 +1649,8 @@ struct drm_mode_config_helper_funcs {
+>  	 * atomic_sro_install_state hook, so that drivers can acquire
+>  	 * the resources needed to keep the hardware state active.
+>  	 *
+> -	 * This hook cannot fail.
+> +	 * This hook is called with all the modeset locks held, and
+> +	 * cannot fail.
+>  	 *
+>  	 * This hook is mandatory for drivers implementing SRO, since
+>  	 * the read out states are dropped without it.
+
+[Severity: Low]
+Should the documentation for atomic_sro_install_state (and
+atomic_sro_build_state) also require CRTC and connector states to be
+handled before private objects?
+
+Both drm_bridge_atomic_install_priv_state() and
+drm_bridge_atomic_readout_priv_state() look up the connector and CRTC
+states and silently skip the bridge callbacks if they are not populated
+yet.
+
+Because drm_mode_config_create_initial_state() iterates private objects
+first, a custom SRO implementation could easily use the wrong order
+unless the vtable contract states it explicitly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
+readout-v12-0-fa96143f4e5b@kernel.org?part=3D5
