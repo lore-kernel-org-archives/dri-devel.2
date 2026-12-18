@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A261606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B76606A339
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9HdJwu8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrT9ZyjU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3239E10F1CE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A240D10F205;
 	Fri, 18 Dec 2026 13:48:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F4E910F1E9
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:48:01 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E972510F1C2
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:48:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A09DE60A7F;
- Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D00C14438F;
+ Fri, 18 Dec 2026 13:48:05 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797601680;
- b=JjBfbJalLBnRyqc5yX6+Sc/JfWJtiF4YNLxHr9KafBSw37X4WGs7UxKTAom6FgmNRAL2
- xUGOYC/j/mNeIFLa6/ndO4Wqhzn4NV9hixrwHO2C7NjkOZuEWfQDAyTe9JeIJKZnH+x27
- 8rOsem48lncgH5rp0i3lsoJyJ+Lkb8Y8YGaD0py3TqH4+TanZJT0Joyyxid8dZLx04WZT
- 4VRCqdjEgINYFZDap6/jLtQMfTO70PHzckiWe598g44HloGhG380awi1Dkr/DFNYX6zsz
- EcH9tJ+X0TWZYPjS1FxklxDHPTlPOYqYHzJfFbrmRsH/4Ejf51M49eJeBRlE4WfETrA==
+ t=1797601685;
+ b=N47xNvtYGAuPM0T3QCKJcOyOEhZ66mLFMaMigkSNRIgL64wecttl/krVxvro7x5m9+Ty
+ Wme8fpXXr3uqSoLEB0OK4zsypziEE0/uM/Ke5pNBSVkqpHKLcSEkyxB02lwnJ3P5/ulDG
+ FrMyWEkJxxiNSSKd7tlDROyHND9O6g3lEW+20DifwZyGWSHeGwJVQNJq9OiIvwQtme7bT
+ NK9ZTI+/FyO1+Mxqlj9vQlyTImruVtP4Id3VdVHShE+1uYfaqT+F8d7hTFpsEKwYJtCi1
+ bW+OZJYsvDPlJ9oiwNM2gCpm4p4P9KRtFGFhOa0jd9vA3ah+F3y89Y1uiG+nN5SzO8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797601680;
+ c=relaxed/relaxed; t=1797601685;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
- b=cHstI31xoUN3vXBqcSgjNWrS0wn95Z1h6RhSjPcr7FjKokS+SSQxHNIZKtpTFaBhZMUN
- gYwE7FV4EMqtnFX4QMkeQnX4Sd789/Uyp2mglZjNIyJGYemd+Rxl4E5+SjLuq849gzMi0
- eRYe88tentJrNFpkjWWCEX+F0FuTLqdFpgiNBdHROdXkHFO0UiiKnXjv3sbaRrME8vxr+
- 8DBtua0F/QeTV7PjaPxBw2FZajMdS3uMgomwCK7rnp4WZjI0NFbCN9WzaE9vrBujMTRDb
- 0RmKfSJHmiItFSmMMFmK7NU6x9Rf1x/0jgqcU6wTRnLkIbykLqHQVFjya9qcAfm6M9w==
+ bh=AZqaxf0D8hum/5dJD7p+y2EifnV7P6J+K2qArlarkSM=;
+ b=wDMeia6uuS8FLfrmdJt2PZB8VX3wYYfiBxqnrLoQ4Njn51hGdDsWuAoAm7v0LZM3Ovrr
+ F63W/sg5XrZLxVzxCX9aRW3I/Vr/9MG2gV0VXsORn45jDNbHXmreuj24ac0ziN0+osiul
+ pY59aecOMa5scaqCXFk1/AzBLLMfYviTQQ4vVvOc5Tx8qNYo30LYPiFpIIkD6q/fW7rrG
+ wPC0MakeSNJdAdkKbMoPjMdem/1kue3UuH4LOALsbekrOOh0gdrdZYK6WQSi9sVPBjzfL
+ LY0hReQUQkK5z8QA9x+o6i8p+//zrvgsIiMZLHDOf/VKkxYuwtaBkGUk4QRuxp0271Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id DBC341F000E8;
- Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 108071F00AF0;
+ Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797601680;
- bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
+ s=k20260515; t=1797601685;
+ bh=AZqaxf0D8hum/5dJD7p+y2EifnV7P6J+K2qArlarkSM=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=U9HdJwu8MtKD4+LbJuMGRK66mr9YsBUiH7LI4on2itsIzYJYadZQhX7lG8KdIBH3s
- KGTIT2qgSxPZc4QTBWKMk1SZapPaK9nQt+FbzuzGsSgoNC6zi9VI/mNKWqvWNkIN1U
- +hVu7xTTUrnw2zlOcy3UHF1A/CnZva5+UpEduqiRjlrvNMQCFilDcxDmUxjNsN6IKx
- gfxF/wdcdieUzVHOt2YvP9I7EvvxXHOCXNhFKjD3Mr8n2lgbbppdEp9QFpBzG+MuuY
- yt+DglZGc9XZ14M5qmxnU3i6CobAIpAX//kaeRFLBYZO9hKgJ6KWSBtUFo2sxmd1SO
- 7PgY0v7dNQMUg==
+ b=QrT9ZyjUDq8GUK19l5mU0ro1bmM0I6ZRhKtEfWOnXNhwcwld27/vOHKHy5kxEFYWh
+ xnypTu3aPqS3no5Bl0TU0Uy7kSt2z1cSwZic5+yuKshygz2hl0w7SHgJrs8GkKCWbL
+ 6Khm5u8ADvfEANo5exl0iyEAx0X7dFKMinPthUJ5kWLEIvxTTxaOrYmkc1iz3ne8ok
+ aG3zD89m0HrzGMrBxFAHMVfcSURZaJLwsKpxc8TKIiNDD43+YXka/tC9X9ZEr/dD7m
+ 4EBmo79iBwn8UpLMbO/JYRmPIbVsHIXnNFUIXNNe5WHsOHRk+XJcBXvhTo12RiKYwX
+ os1KClgEdwzYg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 4B4CD55317;
- Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 3C45655326;
+ Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:47:56 +0000
-Subject: [PATCH 05/20] arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+Date: Fri, 18 Dec 2026 13:48:00 +0000
+Subject: [PATCH 09/20] drm/meson: introduce VPU pipeline framework
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -77,11 +77,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=2005;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=9338;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=hIOBSOnOHs8ehMI1+3cqoU0ObDAPosobUKHOUHr+KTE=;
- b=3yZX5WkoQ0hvo2HsKj5YilkiBO+8NqJyVrzzrbISAmsyFV8UORL+azn3h4KiDsPAZa+mo3IR2
- ENO5OcKxl3YDLELW0xlvagHATLCgVNPCkGG2ajNm5s5PJ+xS71F+d65
+ bh=Z8252E7FpIkDBkXa/O61fiwEWYTX7BS4eGQu1xwhCCo=;
+ b=5lGGPQ6H7+mhgSomCuU1q1lcghEp0BgPM9qXNVVTVJwl5lP/TPn1GlIORIGbsv0mrxIwYTW9t
+ Xn2Y/YG4gDyAYJlJ31p9OP7RmM86MKKowloQSPZKc7rSCAEGT2WFRYt
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -109,50 +109,344 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-The Amlogic VPU has a Register DMA (RDMA) that can automatically replay
-register writes on VSYNC events. The RDMA completion interrupt is routed
-to GIC SPI 89, separate from the VENC VSYNC interrupt on SPI 3.
+Introduce the VPU pipeline framework to manage hardware blocks as a
+unified display processing pipeline.
 
-Add the RDMA interrupt to the VPU nodes for G12 and GX SoC families and
-name both interrupts, so the DRM driver can request the RDMA interrupt
-by name when RDMA support is enabled.
+Implement pipeline initialization, destruction, atomic checking and
+commit handling.
+
+Provide helpers for updating and disabling plane states, as well as
+managing canvas resources.
+
+The framework allows individual hardware blocks to participate in the
+atomic display update through their operation callbacks.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 4 +++-
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi         | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/meson/meson_pipeline.c | 315 +++++++++++++++++++++++++++++++++
+ 1 file changed, 315 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-index 434df25f6247..7c852a0df90f 100644
---- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-@@ -2172,7 +2172,9 @@ vpu: vpu@ff900000 {
- 			reg = <0x0 0xff900000 0x0 0x100000>,
- 			      <0x0 0xff63c000 0x0 0x1000>;
- 			reg-names = "vpu", "hhi";
--			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
-+			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "vsync", "rdma";
- 			#address-cells = <1>;
- 			#size-cells = <0>;
- 			amlogic,canvas = <&canvas>;
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-index c1d8e81d95cb..b8f87b3a19c7 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-@@ -655,7 +655,9 @@ vpu: vpu@d0100000 {
- 			reg = <0x0 0xd0100000 0x0 0x100000>,
- 			      <0x0 0xc883c000 0x0 0x1000>;
- 			reg-names = "vpu", "hhi";
--			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
-+			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "vsync", "rdma";
- 			#address-cells = <1>;
- 			#size-cells = <0>;
- 			amlogic,canvas = <&canvas>;
+diff --git a/drivers/gpu/drm/meson/meson_pipeline.c b/drivers/gpu/drm/meson/meson_pipeline.c
+new file mode 100644
+index 000000000000..df766a4f1535
+--- /dev/null
++++ b/drivers/gpu/drm/meson/meson_pipeline.c
+@@ -0,0 +1,315 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Copyright (c) 2026 Amlogic, Inc. All rights reserved.
++ * Author: Ao Xu <ao.xu@amlogic.com>
++ */
++
++#include <linux/bitops.h>
++#include <linux/slab.h>
++#include <linux/soc/amlogic/meson-canvas.h>
++
++#include <drm/drm_atomic.h>
++#include <drm/drm_crtc.h>
++#include <drm/drm_plane.h>
++
++#include "meson_pipeline.h"
++#include "meson_block.h"
++#include "meson_rdma.h"
++
++int meson_alloc_canvases(struct meson_canvas *canvas, u8 *ids, int count)
++{
++	int ret, i;
++
++	for (i = 0; i < count; i++) {
++		ret = meson_canvas_alloc(canvas, &ids[i]);
++		if (ret) {
++		/* rollback */
++			while (--i >= 0)
++				meson_canvas_free(canvas, ids[i]);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++void meson_free_canvases(struct meson_canvas *canvas, u8 *ids, int count)
++{
++	int i;
++
++	for (i = 0; i < count; i++)
++		meson_canvas_free(canvas, ids[i]);
++}
++
++static struct meson_vpu_block *
++meson_vpu_pipeline_get_block(struct meson_vpu_pipeline *pipe,
++			     enum meson_vpu_block_id id)
++{
++	int i;
++
++	for (i = 0; i < pipe->num_blocks; i++)
++		if (pipe->blocks[i].desc->id == id)
++			return &pipe->blocks[i];
++
++	return NULL;
++}
++
++static void
++meson_vpu_pipeline_add_block(struct meson_vpu_pipeline *pipe,
++			     struct meson_vpu_pipeline_state *pipe_state,
++			     enum meson_vpu_block_id id)
++{
++	if (meson_vpu_pipeline_get_block(pipe, id))
++		pipe_state->block_mask |= BIT_ULL(id);
++}
++
++static void
++meson_vpu_pipeline_build_block_mask(struct meson_vpu_pipeline *pipe,
++				    struct meson_vpu_pipeline_state *pipe_state)
++{
++	const struct meson_vpu_pipeline_desc *desc = pipe->desc;
++	int i, j;
++
++	pipe_state->block_mask = 0;
++
++	for (i = 0; i < desc->num_planes; i++) {
++		const struct meson_vpu_plane_desc *plane = &desc->planes[i];
++
++		if (!(pipe_state->plane_mask & BIT(plane->plane_index)))
++			continue;
++
++		for (j = 0; j < plane->num_blocks; j++)
++			meson_vpu_pipeline_add_block(pipe, pipe_state,
++						     plane->blocks[j]);
++	}
++
++	if (pipe_state->plane_mask)
++		for (j = 0; j < desc->num_common_blocks; j++)
++			meson_vpu_pipeline_add_block(pipe, pipe_state,
++						     desc->common_blocks[j]);
++}
++
++static void
++meson_vpu_pipeline_rebuild_plane_mask(struct meson_vpu_pipeline_state *pipe_state,
++				      struct drm_atomic_commit *state,
++				      struct drm_crtc *crtc)
++{
++	struct drm_plane *plane;
++
++	pipe_state->plane_mask = 0;
++	list_for_each_entry(plane, &crtc->dev->mode_config.plane_list, head) {
++		struct drm_plane_state *plane_state;
++		unsigned int index = drm_plane_index(plane);
++
++		if (index >= MESON_MAX_PLANES)
++			continue;
++
++		plane_state = drm_atomic_get_new_plane_state(state, plane);
++		if (!plane_state)
++			plane_state = plane->state;
++
++		if (plane_state && plane_state->crtc == crtc && plane_state->fb) {
++			pipe_state->plane_mask |= BIT(index);
++			pipe_state->plane_info[index].enable = true;
++			pipe_state->plane_info[index].fb = plane_state->fb;
++		} else {
++			pipe_state->plane_info[index].enable = false;
++			pipe_state->plane_info[index].fb = NULL;
++		}
++	}
++}
++
++/* ------------------------------------------------------------------------- */
++/* Pipeline lifecycle                                                        */
++/* ------------------------------------------------------------------------- */
++int meson_vpu_pipeline_init(struct device *dev, struct meson_vpu_pipeline *pipeline,
++			    const struct meson_vpu_pipeline_desc *desc,
++			    const struct meson_vpu_data *data)
++{
++	int i;
++	struct meson_vpu_block *block;
++	enum meson_vpu_block_id id;
++
++	pipeline->desc = desc;
++	pipeline->num_blocks = desc->num_blocks;
++
++	pipeline->blocks = devm_kcalloc(dev, desc->num_blocks,
++					sizeof(*pipeline->blocks), GFP_KERNEL);
++	if (!pipeline->blocks)
++		return -ENOMEM;
++
++	for (i = 0; i < pipeline->num_blocks; i++) {
++		id = desc->blocks[i];
++		block = &pipeline->blocks[i];
++
++		if (id >= MESON_MAX_BLOCK || !data->variants)
++			return -EINVAL;
++
++		block->pipeline = pipeline;
++		block->desc = &meson_blocks[id];
++		block->ops = block->desc->ops;
++		block->variant = &data->variants[id];
++	}
++
++	return 0;
++}
++
++void meson_vpu_pipeline_destroy(struct meson_vpu_pipeline *pipe)
++{
++	int i;
++
++	if (!pipe->blocks)
++		return;
++
++	for (i = pipe->num_blocks - 1; i >= 0; i--) {
++		struct meson_vpu_block *block = &pipe->blocks[i];
++
++		if (block->initialized && block->ops && block->ops->fini_block)
++			block->ops->fini_block(block);
++		block->initialized = false;
++	}
++
++	if (!IS_ERR_OR_NULL(pipe->rdma_handle)) {
++		meson_rdma_channel_unregister(pipe->rdma_handle);
++		pipe->rdma_handle = NULL;
++	}
++}
++
++int meson_vpu_pipeline_atomic_check(struct meson_vpu_pipeline *pipe,
++				    struct meson_vpu_pipeline_state *pipe_state,
++				    struct drm_atomic_commit *state)
++{
++	int i;
++
++	meson_vpu_pipeline_rebuild_plane_mask(pipe_state, state, pipe->crtc);
++	meson_vpu_pipeline_build_block_mask(pipe, pipe_state);
++
++	for (i = 0; i < pipe->num_blocks; i++) {
++		struct meson_vpu_block *block = &pipe->blocks[i];
++		int ret;
++
++		if (!(pipe_state->block_mask & BIT_ULL(block->desc->id)))
++			continue;
++
++		if (block->ops && block->ops->atomic_check) {
++			ret = block->ops->atomic_check(block, pipe_state);
++			if (ret)
++				return ret;
++		}
++	}
++
++	return 0;
++}
++
++int meson_vpu_pipeline_init_block(struct meson_vpu_pipeline *pipe)
++{
++	int i, ret;
++	struct meson_vpu_block *block;
++
++	for (i = 0; i < pipe->num_blocks; i++) {
++		block = &pipe->blocks[i];
++
++		if (block->ops && block->ops->init_block) {
++			ret = block->ops->init_block(block, pipe);
++			if (ret)
++				goto err_fini;
++		}
++		block->initialized = true;
++	}
++
++	return 0;
++
++err_fini:
++	while (i--) {
++		block = &pipe->blocks[i];
++		if (block->initialized && block->ops && block->ops->fini_block)
++			block->ops->fini_block(block);
++		block->initialized = false;
++	}
++
++	return ret;
++}
++
++void meson_vpu_pipeline_plane_update(struct meson_vpu_pipeline_state *pipe_state,
++				     unsigned int plane_index)
++{
++	if (plane_index < MESON_MAX_PLANES)
++		pipe_state->updated_planes |= BIT(plane_index);
++}
++
++void meson_vpu_pipeline_plane_disable(struct meson_vpu_pipeline_state *pipe_state,
++				      unsigned int plane_index)
++{
++	if (plane_index < MESON_MAX_PLANES)
++		pipe_state->disabled_planes |= BIT(plane_index);
++}
++
++bool meson_vpu_pipeline_format_mod_supported(struct meson_vpu_pipeline *pipe,
++					     u32 format, u64 modifier)
++{
++	int i;
++	struct meson_vpu_block *block;
++
++	for (i = 0; i < pipe->num_blocks; i++) {
++		block = &pipe->blocks[i];
++
++		if (block->desc->type != MESON_BLOCK_OSD_AFBC)
++			continue;
++
++		if (block->ops && block->ops->format_mod_supported)
++			return block->ops->format_mod_supported(block, format,
++							modifier);
++	}
++
++	return false;
++}
++
++void meson_vpu_pipeline_atomic_commit(struct meson_vpu_pipeline *pipe,
++				      struct meson_vpu_pipeline_state *old_st,
++				      struct meson_vpu_pipeline_state *new_st)
++{
++	u64 disable_mask, enable_mask;
++	int i;
++	struct meson_vpu_block *block;
++
++	disable_mask = old_st->block_mask & ~new_st->block_mask;
++	enable_mask = new_st->block_mask & ~old_st->block_mask;
++
++	meson_rdma_start(pipe->rdma_handle);
++
++	/* Disable consumers before their upstream producers. */
++	for (i = pipe->num_blocks - 1; i >= 0; i--) {
++		block = &pipe->blocks[i];
++
++		if (!(disable_mask & BIT_ULL(block->desc->id)))
++			continue;
++
++		if (block->ops && block->ops->disable_block)
++			block->ops->disable_block(block, new_st);
++	}
++
++	/* Configure all active blocks in pipeline topology order. */
++	for (i = 0; i < pipe->num_blocks; i++) {
++		block = &pipe->blocks[i];
++
++		if (!(new_st->block_mask & BIT_ULL(block->desc->id)))
++			continue;
++
++		if (block->ops && block->ops->setup_block)
++			block->ops->setup_block(block, new_st);
++	}
++
++	/* Enable producers before consumers. */
++	for (i = 0; i < pipe->num_blocks; i++) {
++		block = &pipe->blocks[i];
++
++		if (!(enable_mask & BIT_ULL(block->desc->id)))
++			continue;
++
++		if (block->ops && block->ops->enable_block)
++			block->ops->enable_block(block, new_st);
++	}
++
++	meson_rdma_channel_config(pipe->rdma_handle, MESON_RDMA_TRIGGER_VIU1_VSYNC,
++				  true, false);
++}
 
 -- 
 2.53.0
