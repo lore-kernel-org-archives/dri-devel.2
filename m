@@ -2,53 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B699606A333
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 17:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6A5606A334
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 17:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kruUQ+si
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYGpPIq+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEFFC1138F4;
-	Fri, 18 Dec 2026 17:04:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E30E41138F0;
+	Fri, 18 Dec 2026 17:04:25 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39FD11138FE
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 17:04:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A3161138F0;
+ Fri, 18 Dec 2026 17:04:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 21DC0417CE;
- Fri, 18 Dec 2026 17:04:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CA11F000DE;
- Fri, 18 Dec 2026 17:04:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 32C1A410C6;
+ Fri, 18 Dec 2026 17:04:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB30B1F000DD;
+ Fri, 18 Dec 2026 17:04:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797613446;
- bh=YYfghgsNygfq40zy4DRSd3bulvz8olxepTgClo5r2Dk=;
- h=Date:From:To:Cc:Subject;
- b=kruUQ+si5ia1MbsgfBS9Cb9XzYynSMyPCkBME9EXpCodFiM8Tux30VhuI5k4GAd1N
- /qX991t6Qq8Kqr18QdxLSX6JhQzgPvTWYC4ODON9FemLAaFENZiyZGGvcJCv+UMv7k
- p351DP0PTZxt9yD78eMG7uy9msUpin59/PfHnu+Osa6N8lj2ubjsj+I10M7LlC2Vwp
- vY8IKA3SjaC4iCR0a8Fh7ewgZAAlOADaz+hkTXciFFXa1dRIlSpwVTP7Vh4ghodlMb
- YQ3RS8bq+Z+1qMawwG1VzMEIZNKUHu7pPr0xZPTrkdF777hJqTVM/r4eQuYpafMBKW
- /P1rARJ80FGLw==
-Date: Fri, 18 Dec 2026 17:04:00 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Alistair Popple <apopple@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
- DRI <dri-devel@lists.freedesktop.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dom Cobley <popcornmix@gmail.com>, Phil Elwell <phil@raspberrypi.com>,
- Alexander Winkowski <dereference23@outlook.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Juerg Haefliger <juerg.haefliger@canonical.com>,
- Jai Luthra <jai.luthra@ideasonboard.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the drm-tip tree
-Message-ID: <ayVngMPIe8zUVzpa@sirena.org.uk>
+ s=k20260515; t=1797613460;
+ bh=+HCdud6Plj6MLVNbPtIArUBYcvXSOghOSI5Ch83ll8I=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KYGpPIq+Xudh60/AfmErqamHJ3uUjAzO+2S0n+AFx4ZhyXC+9eBc9+711py5IKxce
+ pLW1004n+Zh+GBD+T81NbsoPSFTpbgcaZwRTIZAVA92oYjlLzBN1x8NtrJTRti8vCn
+ ycsnuJFsJF5X7izdH9jv0z8J0xbcgNbhTE/+6dz14m5+fA5lBlwW+ki2aIL1h+pm4H
+ nR1DEQl3SZyZBB3I1Qt5pANzV/DSd2bQpQy5Bd6Ji/tk372JNPNCXe2Cje6SFRHlmL
+ n+Uus8oLMRF8BCBWCfqdgwbY07p52VTmTimM4eXtQSAp0jJS//04WEsN0ZTnHU5KLZ
+ Z1tp9A04kZrkw==
+Message-ID: <sashiko-outbox-278258@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/amdgpu: release the reset lock when PCI error
+ recovery fails
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218164728.3543810-1-sashal@kernel.org>
+References: <20261218164728.3543810-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="dWrZS3SZIsVaK9GE"
-Content-Disposition: inline
+Date: Fri, 18 Dec 2026 17:04:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,150 +50,89 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: perm_failure unlock leaves stale occurs_dpc and
+  halted hive state
+- [Medium] drm/amdgpu: amdgpu_device_gpu_recover() clears no_hw_access
+  after perm_failure
+--
 
---dWrZS3SZIsVaK9GE
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 0950b74f4bbd65c45f382fb50c1e2d0302952a6b
+Author: Sasha Levin <sashal@kernel.org>
 
-Hi all,
+drm/amdgpu: release the reset lock when PCI error recovery fails
 
-After merging the drm-tip tree, today's linux-next build (x86_64
-allmodconfig) failed like this:
+This commit sets adev->no_hw_access and unlocks adev->reset_domain in
+amdgpu_pci_error_detected() under pci_channel_io_perm_failure when
+reset_prepared is still set from an earlier pci_channel_io_frozen pass.
 
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:217:3: error=
-: call to undeclared function 'dma_buf_unmap_attachment_unlocked'; ISO C99 =
-and later do not support implicit function declarations [-Wimplicit-functio=
-n-declaration]
-  217 |                 dma_buf_unmap_attachment_unlocked(buffer->attach,
-      |                 ^
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:217:3: note:=
- did you mean 'dma_buf_unmap_sgt_unlocked'?
-/tmp/next/build/include/linux/dma-buf.h:587:6: note: 'dma_buf_unmap_sgt_unl=
-ocked' declared here
-  587 | void dma_buf_unmap_sgt_unlocked(struct dma_buf_attachment *attach,
-      |      ^
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:438:8: error=
-: call to undeclared function 'dma_buf_map_attachment_unlocked'; ISO C99 an=
-d later do not support implicit function declarations [-Wimplicit-function-=
-declaration]
-  438 |         sgt =3D dma_buf_map_attachment_unlocked(attach, DMA_BIDIREC=
-TIONAL);
-      |               ^
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:438:8: note:=
- did you mean 'dma_buf_map_sgt_unlocked'?
-/tmp/next/build/include/linux/dma-buf.h:585:1: note: 'dma_buf_map_sgt_unloc=
-ked' declared here
-  585 | dma_buf_map_sgt_unlocked(struct dma_buf_attachment *attach,
-      | ^
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:438:6: error=
-: incompatible integer to pointer conversion assigning to 'struct sg_table =
-*' from 'int' [-Wint-conversion]
-  438 |         sgt =3D dma_buf_map_attachment_unlocked(attach, DMA_BIDIREC=
-TIONAL);
-      |             ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
-~~~~~
-/tmp/next/build/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c:553:3: error=
-: call to undeclared function 'dma_buf_unmap_attachment_unlocked'; ISO C99 =
-and later do not support implicit function declarations [-Wimplicit-functio=
-n-declaration]
-  553 |                 dma_buf_unmap_attachment_unlocked(attach, sgt,
-      |                 ^
-4 errors generated.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index b12da3d50be9d..4c164b0d325fe 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> @@ -6356,6 +6356,15 @@ pci_ers_result_t amdgpu_pci_error_detected(struct =
+pci_dev *pdev, pci_channel_sta
+>  	case pci_channel_io_perm_failure:
+>  		/* Permanent error, prepare for device removal */
+>  		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", stat=
+e);
+> +		/*
+> +		 * Still set if the recovery failed and neither slot_reset() nor
+> +		 * resume() released the reset lock taken in the frozen case.
+> +		 */
+> +		if (adev->pcie_reset_ctx.reset_prepared) {
+> +			adev->no_hw_access =3D true;
+> +			amdgpu_device_unlock_reset_domain(adev->reset_domain);
+> +			adev->pcie_reset_ctx.reset_prepared =3D false;
+> +		}
 
-Caused by commit
+[Severity: Medium]
+Can unlocking adev->reset_domain here expose XGMI hive peers with stale
+mp1_state and halted activities?
 
-   b67867ec7ed54 (platform/raspberrypi: Add VideoCore shared memory support)
+Non-VF GPUs in an XGMI hive share hive->reset_domain, and the frozen
+path's amdgpu_device_halt_activities() stops schedulers and sets
+tmp_adev->mp1_state on every peer.  Unlike amdgpu_pci_slot_reset(),
+this path unlocks without clearing mp1_state across the hive.
 
-interacting with
+Healthy peers remain halted with no_hw_access false, so a later suspend
+in amdgpu_device_ip_suspend_phase2() sends that stale mp1_state to peer
+MP1 firmware.
 
-   77e0b2d2f4f37 (treewide: Rename dma_buf_(un)map_attachment() to dma_buf_=
-(un)map_sgt())
+This also leaves adev->pcie_reset_ctx.occurs_dpc set, causing a later
+recovery on the unlocked reset domain to skip amdgpu_dpm_link_reset() in
+amdgpu_device_link_reset() and VCN VCPU BO saving in amdgpu_vcn_suspend().
 
-There is a good, solid reason why treewide API changes like this one are
-generally done at -rc1...  I have fixed this up and can carry, see
-below:
+[Severity: Medium]
+Can a subsequent amdgpu_device_gpu_recover() clear adev->no_hw_access
+and issue MMIO to the unconfigured device?
 
-=46rom 6726ec593cf8c68d115c83f68d9e0be1598bef4c Mon Sep 17 00:00:00 2001
-=46rom: Mark Brown <broonie@kernel.org>
-Date: Fri, 18 Dec 2026 15:47:59 +0000
-Subject: [PATCH] platform/raspberrypi: vc-sm-cma: Use the renamed DMA-BUF S=
-GT
- helpers
+When pcie_do_recovery() resets subordinates and fails (as with an HDMI
+audio function lacking an AER driver), the device answers config reads
+with PCI_COMMAND 0x0000 and zeroed BARs.  amdgpu_device_bus_status_check()
+only rejects PCI_POSSIBLE_ERROR(status), so recovery proceeds.
 
-Commit b67867ec7ed5 ("platform/raspberrypi: Add VideoCore shared memory
-support") added vc-sm-cma in parallel with commit 77e0b2d2f4f3 ("treewide:
-Fix this up.
+In amdgpu_device_mode1_reset(), amdgpu_device_cache_pci_state() then
+overwrites the cached PCI state with the wiped registers, the SMU/PSP
+mode1 reset calls return 0 early while no_hw_access is true, and
+adev->no_hw_access is cleared back to false before MMIO resumes.
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+On non-mode1 paths, amdgpu_device_reinit_after_reset() also clears
+no_hw_access via amdgpu_reset_set_dpc_status(tmp_adev, false) before
+amdgpu_device_asic_init().  Checking pci_channel_io_perm_failure in
+amdgpu_device_gpu_recover() would prevent re-enabling hardware access.
 
-diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c b/drivers/platf=
-orm/raspberrypi/vc-sm-cma/vc_sm.c
-index 2d9bb5f957a37..7ba6e1f2aa6aa 100644
---- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-+++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-@@ -214,9 +214,8 @@ static void vc_sm_clean_up_dmabuf(struct vc_sm_buffer *=
-buffer)
- {
- 	/* Handle cleaning up imported dmabufs */
- 	if (buffer->sgt) {
--		dma_buf_unmap_attachment_unlocked(buffer->attach,
--						  buffer->sgt,
--						  DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt_unlocked(buffer->attach, buffer->sgt,
-+					   DMA_BIDIRECTIONAL);
- 		buffer->sgt =3D NULL;
- 	}
- 	if (buffer->attach) {
-@@ -435,7 +434,7 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_bu=
-f,
- 		goto error;
- 	}
-=20
--	sgt =3D dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
-+	sgt =3D dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret =3D PTR_ERR(sgt);
- 		goto error;
-@@ -550,8 +549,7 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_bu=
-f,
- 		free_kernel_id(import.kernel_id);
- 	kfree(buffer);
- 	if (sgt)
--		dma_buf_unmap_attachment_unlocked(attach, sgt,
--						  DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
- 	if (attach)
- 		dma_buf_detach(dma_buf, attach);
- 	dma_buf_put(dma_buf);
 --=20
-2.47.3
-
-
---dWrZS3SZIsVaK9GE
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslZ38ACgkQJNaLcl1U
-h9BPkQf/cxRP9FeihNi6tnYFGrIF/3N4xTEokv4CQCulnjzFZMeca6w/LqoVP4n0
-37ZHDs1MxvWf5HMNlVlzng2KzSdqt60b2/6XQxPqUIVYZl1lpORy9hmCAdrH5L8P
-0btr2XTNTDlzN+SCozR+mGh6j9nNGf0+ZX1QF/PRSuVcPfpScYfo814Dukq9HQxU
-gWZlPJI+Hbx1qLaY0IB8BagPS7NKshc3nxUG2q8ZxS4/JRF2NMKY+kPhljOWC1eu
-DqnFxpw8ngJZ3zwajcVYfX32RkDh81obsvWRIwf0gUbML1I+HElYQf3gdRFk+M/7
-ly8vQZ1VTbmefXWxXSy/sXyOjy1T9A==
-=DWv+
------END PGP SIGNATURE-----
-
---dWrZS3SZIsVaK9GE--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218164728.3543=
+810-1-sashal@kernel.org?part=3D1
