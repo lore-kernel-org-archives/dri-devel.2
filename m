@@ -2,41 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD89606A336
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23467606A684
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RzV6IoDc
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NIn/9t7K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E7E41139C7;
-	Fri, 18 Dec 2026 18:32:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 804361139C6;
+	Fri, 18 Dec 2026 18:33:01 +0000 (UTC)
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1FE91139C6
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:32:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFD2D1139CA
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:32:54 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id B97E9C0A2A6;
- Fri, 18 Dec 2026 18:33:02 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 9EF77C0A2A6;
+ Fri, 18 Dec 2026 18:33:11 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id A17B76044E;
- Fri, 18 Dec 2026 18:32:44 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 891FF6044E;
+ Fri, 18 Dec 2026 18:32:53 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A0095103C1006; Fri, 18 Dec 2026 19:32:34 +0100 (CET)
+ with ESMTPSA id CCF5C103C1A89; Fri, 18 Dec 2026 19:32:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618758; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618767; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=IJRjP16vhTjiJnTZ1Qv/YmYBmzwEnGS8Or1RMZfsYMU=;
- b=RzV6IoDcT4cZM13wRMyErFpw8X1zuOW+rGtB3Ifzgu8Bthq1ce1g+firM4ZDCRQyuYMCmK
- DP1sB3KPP+ak9nFi71q1I+Og/zqYu9HAS28GqWwR368/lSqrPVp4x8vvVymuNUGVV7xTMd
- EPBz8TyGKbzAzdhdGdhhOFuL6PcVh8sQFZ2jxNS5vkhdMXw3rshVO2gInppW8QuiZFl9qS
- I5fzf/p4zPCNO7TOEePgK0EOz7yNip0O341DfqXiL7qK2bZSPrdoxfuemu7ewPOeQ7DLA9
- nRqBr7lEMS4Q/hOd7xXMY6KfEBNlxZvQIOfRC4Ijj8D4ueswkh25y0biKmilNQ==
+ bh=GU+qhQEc74eHoatDsWIjo192YWazSeZBajog4IWNg/Y=;
+ b=NIn/9t7KlQ+lkFQkinlIzpbjfQEx2D+AM50rk257iV6N/xGGRtiinzIa2/BzRXRjqDEiCC
+ HvQNpbbPH9MW5elglvBQ7tz4lKDRnvj20Cg1ei2aP4KFSDw9/yQwvhBNknIV5Y3JPprQb2
+ zloiBaRwahfPlRftz4ywORaW9LhsTPUSM+UJI9zvNdxddpwoYfYdedmBD6hpjlPFD1aXRv
+ EqNJA6dIViL69aQBWvoYto0oQou85+PT2c0RcCZZrtyCXGtTXfNIm2tBwAy6WCRPQXCY1d
+ X2D00ITQd66OQhWlM0LsE+Vxll3Pw8tp6zCqCUPqAwAJOVyDxoN6w/WItahdTA==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:25 +0100
-Subject: [PATCH v8 36/42] drm/vkms: Introduce configfs for connector EDID
+Date: Fri, 18 Dec 2026 19:28:26 +0100
+Subject: [PATCH v8 37/42] drm/vkms: Store the enabled/disabled status for
+ connector
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-36-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-vkms-all-config-v8-37-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -62,21 +63,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7233;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7744;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=BPyRNjUGlDKcbmNeSKkGGdA9r2i+Pd+2dHmpi9Igd+I=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs60o65Rw0vLJBJgDxmN6voJpQnZ9hLOUTJ8
- T5es7M+EjCJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKnXBAAj85lazGFD3nktJCSDbht/ffQED/CATF
- gSdvWyE7O7KO8nx1PoYIPXyt+IXBIH2Mae6X2nzLb0Nt0tbJ8+CR7mkwy7ay/7UwBz9DTeX+vtg
- CAtu2R1vK3uPSbWz5/n14Er0WrsPlYUSL29v45eeeowkyDje+97COlsEY/yek2A06W7Alykhzos
- xuxPbjY3Ryo+kVTYEbmDqjNqsTnKMWfRcezP+z56sNWmpFYnCLYk5NzffZDjEV3cBdY5a/0alPg
- +yZ60uqe3009BuXV45NLrIQsRng2VYXXsfT1TWs9b1/ufebt3kOztHizvuGeamYg52U4SO0e7LM
- a1iOynVro7/QESunst4lZeHxm6CVZlqts8CHIOgS9DrcGljnNNwlsHIEnfaXg4kfTpJk5RqxBCK
- hGKVqwLfLRqF8KXfWZHJs4zUVmrPfJ/yjOpRCbj3siwIz333JZVse9lzNXBfLb2z1kpNWBRjGg6
- jdVhXyNH8h74gS6yNlEsCfDaTtyaN7AvJAjTZrKPT92u0CcvM0yCqRFp5nZ30I/udy/8h0JiGiC
- 2o35wKJt3qQYC/gca7CbrbWt9kUzSJXX9FzHzK29IYFv/zVy7nO0S9bxWfZ3B3AgarITfYrkWxx
- bS3o/j+FH8qXF79v2i3TZao84iLXOBqe6gVRmZtq7VLmkv6KcLfY=
+ bh=Hb0QWBr78X3HJzS0g8ghsDFmTiA2GhPzKfvF4fCnUqA=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs6APa5nuouPIGZxs0GSS6AGDuTETG2H+1ll
+ qJOKUfgf2SJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJLqQ/9HuULYAWM4QX/+5WybuXphNsRuNu5K8E
+ LnGY0XrPgcwDOGUHJfGGab7/p1D32xW1schOc0GPoN3AWhFxBxYLcd+oqCEXvKxPalZAuLdcAoh
+ 28nGlcD4PnXX0G992eJMCOVUnuK0osSZn4y4VRUsRC/m/CRSWVM2TE3bt/aLpcrIujsDCsF98rO
+ i7VBBKb9bX8EqpikvvZauBFz73fOGnoJfzEqSf2w7+sVwqAgV11I0woex0raFerzdXfSyD3N6Ce
+ xSzL60kqhysAK+9JnphbTfOSo+QWcXVx7Ytoduy7HIPFmcQu4IdbqzGF3phduioUUzCbyC/PFqv
+ 2hwfKNr+h+chTs4th8fcw6SbTO4d199bd81p2l844+ioRswlwgwC4aFIBEUWYZ0LH1ZfxKuuS/N
+ UWVh6C1C7apAnGC3YPDqum3wSiVUhmJlTwDJyLRUb+hvU3eMAFOmgSv2CbXGCGj/bDwMe/cGGRc
+ q+G0tk8UyPZfh+Oatm6pB8fyFUmevRm/aAhqORVMX8tagHQSqR7gGgKJGlXORyIGA6XpCKwDEeJ
+ hAH8I1JNbtduOb3bt966NPUzOvd1hZwv49LPBLv5QhBtMu2K71bqZ+rsEuCVeBRwAd1elDnWQ9a
+ 6qYfA9JwQA4QcWQk8idcGlIX21kU3QPhQ2eGJVj+Rzgg2WWAtxuI=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -99,218 +100,196 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce new attributes to configure EDID of a connector:
-- edid_enable - chose if the connector will have an EDID or not
-- edid - raw edid content
+In order to prepare for dynamic connector configuration, we need to store
+if a connector is dynamic and if it is enabled.
 
-Due to limitation of ConfigFS, the max len of EDID is PAGE_SIZE (4kB on
-x86), it should be sufficient for many tests. One possible evolution is
-using a ConfigFS blob to allow bigger EDID.
+The two new vkms_config_connector fields will help for that.
 
+Co-developed-by: José Expósito <jose.exposito89@gmail.com>
+Signed-off-by: José Expósito <jose.exposito89@gmail.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- Documentation/ABI/testing/configfs-vkms |  21 ++++++
- Documentation/gpu/vkms.rst              |   5 +-
- drivers/gpu/drm/vkms/vkms_configfs.c    | 117 ++++++++++++++++++++++++++++++++
- 3 files changed, 142 insertions(+), 1 deletion(-)
+ .clang-format                                 |  2 +
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c |  4 ++
+ drivers/gpu/drm/vkms/vkms_config.c            |  6 +++
+ drivers/gpu/drm/vkms/vkms_config.h            | 70 +++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_output.c            |  2 +-
+ 5 files changed, 83 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-index 672fe57effba..2e16053d518c 100644
---- a/Documentation/ABI/testing/configfs-vkms
-+++ b/Documentation/ABI/testing/configfs-vkms
-@@ -62,6 +62,27 @@ Description:
- 	writing fails with -EACCES. See enum drm_colorspace for
- 	the full list.
+diff --git a/.clang-format b/.clang-format
+index 395292ab2ac6..ca8e16e39c15 100644
+--- a/.clang-format
++++ b/.clang-format
+@@ -726,6 +726,8 @@ ForEachMacros:
+   - 'v4l2_m2m_for_each_src_buf_safe'
+   - 'virtio_device_for_each_vq'
+   - 'vkms_config_for_each_connector'
++  - 'vkms_config_for_each_connector_static'
++  - 'vkms_config_for_each_connector_dynamic'
+   - 'vkms_config_for_each_crtc'
+   - 'vkms_config_for_each_encoder'
+   - 'vkms_config_for_each_plane'
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index c41bf65fe653..afa77e947d06 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -243,6 +243,10 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 					0);
+ 			KUNIT_EXPECT_EQ(test, vkms_config_connector_get_edid_enabled(connector_cfg),
+ 					false);
++			KUNIT_EXPECT_EQ(test, vkms_config_connector_is_enabled(connector_cfg),
++					true);
++			KUNIT_EXPECT_EQ(test, vkms_config_connector_is_dynamic(connector_cfg),
++					false);
+ 		}
+ 	}
  
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/edid_enabled
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Enable or disable EDID for this connector. Value:
-+	1 - enabled, 0 - disabled. Changing it triggers a
-+	connector hotplug if the device is enabled and the
-+	connector status is not disconnected.
-+
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/edid
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Raw content of the EDID for this connector. Writing stores
-+	the given bytes and triggers a connector hotplug if the
-+	device is enabled and the connector status is not
-+	disconnected; writing zero bytes clears the EDID. Reading
-+	returns up to PAGE_SIZE bytes of the stored EDID. The EDID
-+	is only used to generate connector modes when edid_enabled
-+	is set.
-+
- What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
- Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index 11058b6e6250..2a3e175bf67b 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -137,7 +137,7 @@ Last but not least, create one or more connectors::
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index 753c7179a1a5..a238405a7c9c 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -683,6 +683,8 @@ static int vkms_config_show(struct seq_file *m, void *data)
  
-   sudo mkdir /config/vkms/my-vkms/connectors/connector0
+ 		vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
+ 			seq_puts(m, "connector:\n");
++			seq_printf(m, "\tenabled=%s\n",
++				   str_enabled_disabled(vkms_config_connector_is_enabled(connector_cfg)));
+ 			seq_printf(m, "\tstatus=%s\n",
+ 				   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
+ 			seq_printf(m, "\ttype=%s\n",
+@@ -697,6 +699,8 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 				   edid ? (int)edid->edid_len : 0
+ 			);
+ 			vkms_config_edid_put(edid);
++			seq_printf(m, "\tdynamic=%s\n",
++				   str_true_false(vkms_config_connector_is_dynamic(connector_cfg)));
+ 		}
+ 	}
  
--Connectors have 3 configurable attribute:
-+Connectors have 5 configurable attribute:
+@@ -1056,6 +1060,8 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
+ 	connector_cfg->config = config;
+ 	connector_cfg->status = connector_status_connected;
+ 	vkms_config_connector_set_type(connector_cfg, DRM_MODE_CONNECTOR_VIRTUAL);
++	vkms_config_connector_set_dynamic(connector_cfg, false);
++	vkms_config_connector_set_enabled(connector_cfg, true);
+ 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
+ 	/* refcnt starts at 1: this reference is owned by config->connectors */
+ 	kref_init(&connector_cfg->refcnt);
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index be9fbecb1c39..3e9fc95de681 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -176,6 +176,8 @@ struct vkms_config_edid {
+  * @rcu: RCU head for deferred freeing of this object
+  * @type: Store the type of connector using DRM_MODE_CONNECTOR_* values
+  * @config: The vkms_config this connector belongs to
++ * @dynamic: Store if a connector should be created with drm_connector_dynamic_init
++ * @enabled: If @dynamic, this means that the connector is currently registered in drm
+  * @status: Status (connected, disconnected...) of the connector
+  * @supported_colorspaces: Bitmask of all the supported colorspaces. Values
+  *                         are the sames as ones accepted by
+@@ -201,6 +203,8 @@ struct vkms_config_connector {
+ 	struct vkms_config *config;
  
- - status: Connection status: 1 connected, 2 disconnected, 3 unknown (same values
-   as those exposed by the "status" property of a connector)
-@@ -146,6 +146,9 @@ Connectors have 3 configurable attribute:
-   If supported_colorspaces is not 0, the HDR_OUTPUT_METADATA will also be created.
-   Value is a bitfield, 0x1 = NO_DATA, 0x2 = SMPTE_170M_YCC... see enum drm_colorspace
-   for full list.
-+- edid_enabled: Enable or not EDID for this connector. Some connectors may not have an
-+  EDID but just a list of modes, this attribute allows to disable EDID property.
-+- edid: Content of the EDID. Ignored if edid_enabled is not set
- 
- 
- To finish the configuration, link the different pipeline items::
-diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-index 5b1409665692..3fb3c9f350bb 100644
---- a/drivers/gpu/drm/vkms/vkms_configfs.c
-+++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-@@ -2,6 +2,7 @@
- #include <linux/cleanup.h>
- #include <linux/configfs.h>
- #include <linux/mutex.h>
-+#include <linux/rcupdate.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- 
-@@ -1166,14 +1167,130 @@ static ssize_t connector_supported_colorspaces_show(struct config_item *item, ch
- 	return sprintf(page, "%u\n", colorspaces);
- }
- 
-+static ssize_t connector_edid_enabled_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_connector *connector;
+ 	int type;
 +	bool enabled;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	scoped_guard(mutex, &connector->dev->config->lock)
-+		enabled = vkms_config_connector_get_edid_enabled(connector->config);
-+
-+	return sprintf(page, "%d\n", enabled);
-+}
-+
-+static ssize_t connector_edid_enabled_store(struct config_item *item,
-+					    const char *page, size_t count)
-+{
-+	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
-+	struct vkms_device *vkmsdev;
-+	bool enabled;
-+	bool trigger_hotplug;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+	connector_cfg = connector->config;
-+
-+	if (kstrtobool(page, &enabled))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			vkms_config_connector_set_edid_enabled(connector_cfg, enabled);
-+
-+			trigger_hotplug = connector->dev->enabled &&
-+				vkms_config_connector_get_status(connector_cfg) !=
-+				connector_status_disconnected;
-+			vkmsdev = connector->dev->config->dev;
-+		}
-+
-+		if (trigger_hotplug) {
-+			if (!vkmsdev)
-+				return -ENODEV;
-+
-+			vkms_trigger_connector_hotplug(vkmsdev);
-+		}
-+	}
-+
-+	return count;
-+}
-+
-+static ssize_t connector_edid_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_connector *connector;
-+	ssize_t ret = 0;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	scoped_guard(mutex, &connector->dev->config->lock)
-+	{
-+		struct vkms_config_edid *edid;
-+		size_t copy_len;
-+
-+		/*
-+		 * Pin the EDID blob while copying it to the userspace page;
-+		 * the reference keeps the data alive even if it is replaced
-+		 * concurrently.
-+		 */
-+		edid = vkms_config_connector_get_edid(connector->config);
-+		if (edid && edid->edid_len > 0) {
-+			copy_len = min_t(size_t, edid->edid_len, PAGE_SIZE);
-+			memcpy(page, edid->edid, copy_len);
-+			ret = copy_len;
-+		}
-+		vkms_config_edid_put(edid);
-+	}
-+
-+	return ret;
-+}
-+
-+static ssize_t connector_edid_store(struct config_item *item,
-+				    const char *page, size_t count)
-+{
-+	struct vkms_configfs_connector *connector;
-+	struct vkms_device *vkmsdev;
-+	bool trigger_hotplug = false;
-+	int ret;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	scoped_guard(mutex, &connector->dev->config->dev_lock)
-+	{
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			ret = vkms_config_connector_set_edid(connector->config, page, count);
-+			if (ret)
-+				return ret;
-+
-+			trigger_hotplug = connector->dev->enabled &&
-+					  vkms_config_connector_get_status(connector->config) !=
-+					  connector_status_disconnected;
-+			vkmsdev = connector->dev->config->dev;
-+		}
-+
-+		if (trigger_hotplug) {
-+			if (!vkmsdev)
-+				return -ENODEV;
-+
-+			vkms_trigger_connector_hotplug(vkmsdev);
-+		}
-+	}
-+
-+	return count;
-+}
-+
- CONFIGFS_ATTR(connector_, status);
- CONFIGFS_ATTR(connector_, type);
- CONFIGFS_ATTR_RO(connector_, supported_colorspaces);
-+CONFIGFS_ATTR(connector_, edid_enabled);
-+CONFIGFS_ATTR(connector_, edid);
++	bool dynamic;
+ 	enum drm_connector_status status;
+ 	u32 supported_colorspaces;
+ 	bool edid_enabled;
+@@ -250,6 +254,28 @@ struct vkms_config_connector {
+ 	list_for_each_entry_rcu((connector_cfg), &(config)->connectors, link, \
+ 				      lockdep_is_held(&(config)->lock))
  
- static struct configfs_attribute *connector_item_attrs[] = {
- 	&connector_attr_status,
- 	&connector_attr_type,
- 	&connector_attr_supported_colorspaces,
-+	&connector_attr_edid_enabled,
-+	&connector_attr_edid,
- 	NULL,
- };
++/**
++ * vkms_config_for_each_connector_static - Iterate over the static vkms_config connectors
++ * @config: &struct vkms_config pointer
++ * @connector_cfg: &struct vkms_config_connector pointer used as cursor
++ */
++#define vkms_config_for_each_connector_static(config, connector_cfg) \
++	vkms_config_for_each_connector((config), (connector_cfg)) \
++		if ((connector_cfg)->dynamic) \
++			; \
++		else
++
++/**
++ * vkms_config_for_each_connector_dynamic - Iterate over the dynamic vkms_config connectors
++ * @config: &struct vkms_config pointer
++ * @connector_cfg: &struct vkms_config_connector pointer used as cursor
++ */
++#define vkms_config_for_each_connector_dynamic(config, connector_cfg) \
++	vkms_config_for_each_connector((config), (connector_cfg)) \
++		if (!(connector_cfg)->dynamic) \
++			; \
++		else
++
+ /**
+  * vkms_config_plane_for_each_possible_crtc - Iterate over the vkms_config_plane
+  * possible CRTCs
+@@ -541,6 +567,50 @@ vkms_config_connector_get_type(const struct vkms_config_connector *connector_cfg
+ void vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
+ 				    int type);
+ 
++/**
++ * vkms_config_connector_set_enabled() - If the connector is part of the device
++ * @connector_cfg: Target connector
++ * @enabled: Add or remove the connector
++ */
++static inline void
++vkms_config_connector_set_enabled(struct vkms_config_connector *connector_cfg,
++				  bool enabled)
++{
++	connector_cfg->enabled = enabled;
++}
++
++/**
++ * vkms_config_connector_is_enabled() - If the connector is part of the device
++ * @connector_cfg: The connector
++ */
++static inline bool
++vkms_config_connector_is_enabled(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->enabled;
++}
++
++/**
++ * vkms_config_connector_set_dynamic() - If the connector is dynamic
++ * @connector_cfg: Target connector
++ * @dynamic: Enable or disable the dynamic status
++ */
++static inline void
++vkms_config_connector_set_dynamic(struct vkms_config_connector *connector_cfg,
++				  bool dynamic)
++{
++	connector_cfg->dynamic = dynamic;
++}
++
++/**
++ * vkms_config_connector_is_dynamic() - If the connector is dynamic
++ * @connector_cfg: The connector
++ */
++static inline bool
++vkms_config_connector_is_dynamic(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->dynamic;
++}
++
+ /*
+  * vkms_config_plane_get_default_rotation() - Get the default rotation for a plane
+  * @plane_cfg: Plane to get the default rotation from
+diff --git a/drivers/gpu/drm/vkms/vkms_output.c b/drivers/gpu/drm/vkms/vkms_output.c
+index 7dd06d8cb2ed..11c3d8f6103c 100644
+--- a/drivers/gpu/drm/vkms/vkms_output.c
++++ b/drivers/gpu/drm/vkms/vkms_output.c
+@@ -96,7 +96,7 @@ int vkms_output_init(struct vkms_device *vkmsdev)
+ 			}
+ 		}
+ 
+-		vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
++		vkms_config_for_each_connector_static(vkmsdev->config, connector_cfg) {
+ 			struct vkms_config_encoder *possible_encoder;
+ 			unsigned long idx = 0;
  
 
 -- 
