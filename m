@@ -2,58 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C2C606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF58E606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxZYuufc
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=NKiDFJ7l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7761C1135DB;
-	Fri, 18 Dec 2026 11:11:17 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A7521135DF
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:11:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 110E3408FE;
- Fri, 18 Dec 2026 11:11:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 121511F000D9;
- Fri, 18 Dec 2026 11:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797592270;
- bh=eaTgEu1tFzHR0bx0x69eCelPwkvnwR8UZ2plWXkASas=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HxZYuufcIV41lhNF6Kkb70Fwb0LgzDZnRX8ioZQCW9Z9RpXc0/nyfmyj1+sywT4Xo
- 7znHaI4+tcDYY+KPTINKXkHJhX0I/UQZYVyX4M243r+d9mbOXTpYKu021+Jw7ZGPGD
- 8xylZi6lBzdqvUFnO09dHdFxEefJhpB3HK4cMAkd2gmWJh+NKIEhSU/hlzdSWV42Jn
- GkeBkP4N0XrKy1PSBA1B9FAOuWfJAvsRd+reSV5aiWmqUlcRU/U9HXs/3LIsAn/Hto
- 21DqwyxwMyaGpLfR3fFjACstpGggQhaeEJj0MnuAlAkTfhU2Z1JjWiUi1zKNhLMUOu
- uIdpDazpdXiew==
-Message-ID: <sashiko-outbox-277418@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/6] drm: client: add splash client
-To: =?utf-8?b?TcOgeGltIFBlZHJhemEgUGFkaWxsYQ==?= <maximpedraza@gmail.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Ard Biesheuvel" <ardb@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, "Helge Deller" <deller@gmx.de>,
- "Peter Jones" <pjones@redhat.com>
-Cc: "Francesco Valla" <francesco@valla.it>,
- "Jani Nikula" <jani.nikula@linux.intel.com>, "Mario
- Limonciello" <mario.limonciello@amd.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Jocelyn
- Falempe" <jfalempe@redhat.com>, "Sam Ravnborg" <sam@ravnborg.org>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, dri-devel@lists.freedesktop.org,
- linux-efi@vger.kernel.org
-In-Reply-To: <20261218105200.1179158-5-maximpedraza@gmail.com>
-References: <20261218105200.1179158-1-maximpedraza@gmail.com>
- <20261218105200.1179158-5-maximpedraza@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4FDD11135E1;
+	Fri, 18 Dec 2026 11:15:41 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B06610E4CF
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=1HB+9FZYqyYvv2hYHc1384k8JiAsGTWx/KfzuXDoT3U=; t=1797592534; x=2112952534; 
+ b=NKiDFJ7lgBfNcHUmUINloDqA62oCKwbs/5cV0bnpDgxRx3pz7IN6fiYRTB0k7mZ9lO4lM/HNzg0
+ zhrX2QOp/zTVycnY0Kv5DSFEcwVyjr+fmNs+IrLiqAbZT/U6JfQUxtujLPsmv6RScMGLQW08lPoO5
+ 2NWcWPL6lyG16j1xzJtYW29jqL1geWR4VH+h7aEV/r70V5ZGcIU0uqqDIxWKil4VWXGwY2+2YdacR
+ vqAXQPtQkapFZiX5wADUIcZVcBWg9yVWjcLViUfkO3JhlzKdni0/BK0AbQTIcXqlqMwMJ3wpnJXGg
+ vFBGyA1LQlnSXDbmJhy3iYjib2KPrHQrl1hw==;
+Received: from [179.105.94.163] (helo=[192.168.0.4])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <mcanal@igalia.com>) id 1xeVvt-00000007jRy-0d5E;
+ Fri, 18 Dec 2026 12:15:29 +0100
+Message-ID: <49c04c33-6f10-478a-841b-d46695f81ee2@igalia.com>
+Date: Fri, 18 Dec 2026 08:15:24 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:11:09 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/vc4: plane: Don't log LBM and UPM allocation failures
+ as errors
+To: Roy <rongh7426@gmail.com>, Maxime Ripard <mripard@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261126103709.655707-1-rongh7426@gmail.com>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <20261126103709.655707-1-rongh7426@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,328 +81,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] drm/client: unconditional memunmap()/memremap() breaks
-  !HAS_IOMEM linking
-- [Medium] drm/client: unplugging last display leaves CRTC active and
-  old_scanout pinned
-- [Medium] drm/client: drm_splash_work() blits and commits after
-  background fill fails
-- [Medium] drm/client: NULL deref of connector->tile_group in
-  drm_splash_tile_group_id()
-- [Medium] drm/client: unregister waits on firmware fallback timeout up
-  to 60s
-- [Medium] drm/client: full-frame vmalloc and per-pixel MMIO writes in
-  drm_splash
-- [Medium] drm/client: drm_splash_fill_solid_color() fails permanently
-  on -ENOSYS flush
-- [Medium] drm/client: drm_splash_work() flushes buffers without holding
-  DRM master
-- [Low] drm/client: drm_splash_init_client() returns -ENODEV on
-  krealloc() OOM
-- [Low] drm/client: %d format specifier used for unsigned scanout
-  dimensions
-- [Low] drm/client: drm_splash_blit() writes host-endian pixels to
-  system memory
---
+Hi Roy,
 
-commit 27b0621f114586fa83c87e86e25dea848f771fda
-Author: Francesco Valla <francesco@valla.it>
+I'm not quite fond of this change. I still believe that this error
+provides useful information. Maybe drm_err_ratelimited()?
 
-drm: client: add splash client
+Best regards,
+- Maíra
 
-This commit adds an in-kernel DRM splash client capable of displaying a
-solid background color, an EFI BGRT image, or a static 24bpp BMP loaded
-via the firmware loader.
+On 26/11/26 07:37, Roy wrote:
+> vc4_plane_allocate_lbm() and vc6_plane_allocate_upm() run from the
+> plane's atomic_check. When the line buffer memory or the BCM2712's
+> unified pixel memory can't fit a new state, they return -ENOSPC, which
+> is the expected way to reject a configuration that needs more of a
+> limited resource than is free. They also print it with drm_err().
+> 
+> That lets the DRM master fill the kernel log with error messages just
+> by testing configurations with DRM_MODE_ATOMIC_TEST_ONLY, as a
+> compositor or an igt test probing plane limits does. On a Raspberry
+> Pi 5, 1000 TEST_ONLY commits of 18 full-screen planes add 1000
+> "*ERROR* Failed to allocate UPM entry: -28" records, and the same with
+> the planes upscaled 2x adds 1000 "Failed to allocate LBM entry: -28"
+> records.
+> 
+> Use drm_dbg_kms() for both, as is already done for running out of UPM
+> handles in the same function. The messages are still there with
+> drm.debug=0x04.
+> 
+> Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
+> change applied to its vc4 driver), counting /dev/kmsg records around
+> 1000 TEST_ONLY commits that fail with -ENOSPC:
+> - UPM: 1000 records before, 0 after
+> - LBM: 1000 records before, 0 after
+> - with drm.debug=0x04, both messages are printed from
+>    vc4_plane_atomic_check
+> 
+> This change and its description were written with the help of an AI
+> coding assistant (Claude); the testing above was done on real
+> hardware.
+> 
+> Signed-off-by: Roy <rongh7426@gmail.com>
+> ---
+>   drivers/gpu/drm/vc4/vc4_plane.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
+> index 20c9fc9..81df567 100644
+> --- a/drivers/gpu/drm/vc4/vc4_plane.c
+> +++ b/drivers/gpu/drm/vc4/vc4_plane.c
+> @@ -958,7 +958,7 @@ static int vc4_plane_allocate_lbm(struct drm_plane_state *state)
+>   		spin_unlock_irqrestore(&vc4->hvs->mm_lock, irqflags);
+>   
+>   		if (ret) {
+> -			drm_err(drm, "Failed to allocate LBM entry: %d\n", ret);
+> +			drm_dbg_kms(drm, "Failed to allocate LBM entry: %d\n", ret);
+>   			return ret;
+>   		}
+>   	} else {
+> @@ -1028,7 +1028,7 @@ static int vc6_plane_allocate_upm(struct drm_plane_state *state)
+>   							 0, 0);
+>   			spin_unlock_irqrestore(&hvs->mm_lock, irqflags);
+>   			if (ret) {
+> -				drm_err(drm, "Failed to allocate UPM entry: %d\n", ret);
+> +				drm_dbg_kms(drm, "Failed to allocate UPM entry: %d\n", ret);
+>   				refcount_set(&refcount->refcount, 0);
+>   				ida_free(&hvs->upm_handles, upm_handle);
+>   				vc4_state->upm_handle[i] = 0;
 
-> diff --git a/drivers/gpu/drm/clients/drm_splash.c b/drivers/gpu/drm/clien=
-ts/drm_splash.c
-> new file mode 100644
-> index 0000000000000..e90e441c820f3
-> --- /dev/null
-> +++ b/drivers/gpu/drm/clients/drm_splash.c
-> @@ -0,0 +1,1049 @@
-
-[ ... ]
-
-> +/* An EDID update can change or free the tile group under mode_config.mu=
-tex */
-> +static int drm_splash_tile_group_id(struct drm_connector *connector)
-> +{
-> +	guard(mutex)(&connector->dev->mode_config.mutex);
-> +	return connector->has_tile ? connector->tile_group->id : -1;
-> +}
-
-[Severity: Medium]
-Can this dereference a NULL connector->tile_group?
-
-In drivers/gpu/drm/drm_edid.c, drm_parse_tiled_block() sets
-connector->has_tile =3D true before calling drm_mode_create_tile_group(),
-and returns early without clearing has_tile if allocation fails.  If
-_drm_edid_connector_property_update() also fails before
-drm_connector_set_tile_property(), connector->has_tile stays true while
-connector->tile_group is NULL, causing a NULL pointer dereference here.
-Checking connector->has_tile && connector->tile_group avoids the crash.
-
-[ ... ]
-
-> +static int drm_splash_fill_solid_color(struct drm_client_buffer *buffer,
-> +				       u32 color)
-> +{
-> +	struct drm_client_dev *client =3D buffer->client;
-> +	struct drm_framebuffer *fb =3D buffer->fb;
-> +	struct drm_rect r =3D DRM_RECT_INIT(0, 0, fb->width, fb->height);
-> +	struct iosys_map map;
-> +	int ret;
-> +
-> +	ret =3D drm_client_buffer_vmap_local(buffer, &map);
-> +	if (ret) {
-> +		drm_err(client->dev, "splash: cannot vmap buffer: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	drm_splash_fill(&map, fb->pitches[0], drm_rect_height(&r),
-> +			drm_rect_width(&r), fb->format, color);
-> +
-> +	drm_client_buffer_vunmap_local(buffer);
-> +
-> +	return drm_client_buffer_flush(buffer, &r);
-> +}
-
-[Severity: Medium]
-Does propagating drm_client_buffer_flush() here leave scanout->bg_drawn
-permanently false on drivers whose .dirty callback returns -ENOSYS?
-
-drm_client_buffer_flush() passes a non-NULL buffer->client->file to
-fb->funcs->dirty(), unlike the drm_fbdev helpers which pass NULL.  On
-atomic amdgpu, amdgpu_dirtyfb() unconditionally returns -ENOSYS whenever
-file is non-NULL, so drm_splash_work() keeps scanout->bg_drawn false and
-resets scanout->img_drawn on every subsequent pass (firmware arrival,
-restore, resume), repeatedly redrawing the solid background over the live
-framebuffer and re-blitting the BMP image while never flushing damage.
-
-[ ... ]
-
-> +		case 16:
-> +			for (x =3D 0; x < width; x++, off +=3D 2) {
-> +				c =3D drm_draw_color_from_xrgb8888(*src++, format->format);
-> +				iosys_map_wr(map, off, u16, c);
-> +			}
-> +			break;
-
-[ ... ]
-
-> +		case 32:
-> +			for (x =3D 0; x < width; x++, off +=3D 4) {
-> +				c =3D drm_draw_color_from_xrgb8888(*src++, format->format);
-> +				iosys_map_wr(map, off, u32, c);
-> +			}
-> +			break;
-
-[Severity: Low]
-Will 16bpp and 32bpp BMP pixels end up byte-swapped in system-memory
-buffers on big-endian hosts?
-
-All formats accepted by drm_draw_can_convert_from_xrgb8888() are
-little-endian, and iosys_map_wr() swaps to little-endian on I/O memory
-via writew()/writel() but uses WRITE_ONCE() with native host byte order
-when map->is_iomem is false.  Converting pixels with
-cpu_to_le16()/cpu_to_le32() before writing (as drm_format_helper.c does)
-keeps both paths consistent.
-
-[ ... ]
-
-> +	/* First the image upright in XRGB8888, then into the buffer's format */
-> +	img =3D kvmalloc_array(bmp_width, bmp_height * sizeof(*img), GFP_KERNEL=
-);
-> +	if (!img)
-> +		return -ENOMEM;
-> +	drm_splash_bmp_decode(img, image_data, bmp_pitch, bmp_width, bmp_height,
-> +			      bmp_invert_y);
-
-[Severity: Medium]
-Can the BMP decode and blit stream one scanline at a time instead of
-allocating a full-frame XRGB8888 buffer and issuing per-pixel MMIO writes?
-
-For a 1080p or 4K splash, kvmalloc_array() allocates 8.3 MB to 33.2 MB
-per scanout (with vfree() TLB shootdowns) while holding splash->lock.  In
-addition, drm_splash_blit() calls out-of-line
-drm_draw_color_from_xrgb8888() and iosys_map_wr() for every pixel, and
-drm_splash_fill_solid_color() likewise fills pixel-by-pixel via
-iosys_map_wr() even for color 0.  On I/O-memory framebuffers such as
-simpledrm or PCI VRAM, each iosys_map_wr() emits a write barrier (for
-example dma_wmb() on arm64) and breaks write-combining bursts, adding
-boot-to-splash latency.  Converting one scanline into a small buffer and
-copying it with iosys_map_memcpy_to() (like __drm_fb_xfrm_toio()) avoids
-both the large allocation and the per-pixel barriers.
-
-[ ... ]
-
-> +/* At unregister, once nothing else can use the image */
-> +static void drm_splash_image_cleanup(struct drm_splash *splash)
-> +{
-> +	memunmap(splash->map_data);
-> +	splash->map_data =3D NULL;
-> +	release_firmware(splash->fw);
-> +	splash->fw =3D NULL;
-> +}
-
-[Severity: Medium]
-Does this unconditional memunmap() break linking when CONFIG_HAS_IOMEM is
-disabled?
-
-memremap() and memunmap() are only compiled into kernel/iomem.o under
-CONFIG_HAS_IOMEM and have no stubs in include/linux/io.h.  On
-configurations with CONFIG_HAS_DMA=3Dy and CONFIG_HAS_IOMEM=3Dn (such as s3=
-90
-with CONFIG_PCI=3Dn), virtual drivers like DRM_VKMS can select
-DRM_CLIENT_SELECTION and enable DRM_CLIENT_SPLASH without HAS_IOMEM,
-causing an undefined reference to memunmap (and memremap in
-drm_splash_bgrt_load(), which is also outside an
-#if IS_ENABLED(CONFIG_DRM_CLIENT_SPLASH_SRC_BGRT) guard).  Guarding both
-BGRT mapping paths with #if IS_ENABLED(CONFIG_DRM_CLIENT_SPLASH_SRC_BGRT)
-avoids referencing iomem symbols when BGRT is disabled.
-
-[ ... ]
-
-> +	/* A restore commits even with no scanouts: it switches the outputs off=
- */
-> +	if (!splash->n_scanout && !restore)
-> +		return;
-
-[Severity: Medium]
-When the last connected display is unplugged, does returning early here
-leave the CRTC active and splash->old_scanout pinned indefinitely?
-
-In drm_splash_rebuild(), unplugging the last display moves the active
-buffers into splash->old_scanout and clears client->modesets, then
-drm_splash_init_client() returns -ENODEV with splash->n_scanout =3D=3D 0.
-Because restore is false, drm_splash_work() exits here without calling
-drm_splash_commit(), which is the only non-unregister path that turns the
-CRTC off and frees splash->old_scanout.  Distinguishing -ENODEV from
-transient allocation failures so drm_splash_work() still commits the off
-state would release the old scanout buffers when all displays are gone.
-
-[ ... ]
-
-> +		if (!scanout->bg_drawn) {
-> +			u32 rgb =3D CONFIG_DRM_CLIENT_SPLASH_BACKGROUND_COLOR;
-> +			u32 color =3D drm_draw_color_from_xrgb8888(rgb, scanout->format);
-> +
-> +			/* Only success marks it done: a later pass retries */
-> +			ret =3D drm_splash_fill_solid_color(scanout->buffer, color);
-> +			scanout->bg_drawn =3D !ret;
-> +			/* The fill covers the image too */
-> +			scanout->img_drawn =3D false;
-> +		}
-> +
-> +		if (img_loaded && !scanout->img_drawn) {
-> +			/*
-> +			 * A failure leaves the background alone. Only a lack of
-> +			 * memory can go away: anything else, the image or where
-> +			 * it goes, would fail the same way on every pass.
-> +			 */
-> +			ret =3D drm_splash_bmp_to_scanout(splash, scanout, img_data,
-> +							img_data_len);
-> +			scanout->img_drawn =3D ret !=3D -ENOMEM;
-> +		}
-
-[Severity: Medium]
-Can drm_splash_fill_solid_color() and drm_splash_bmp_to_scanout() invoke
-fb->funcs->dirty() while a userspace compositor holds DRM master?
-
-Both helpers call drm_client_buffer_flush() before drm_splash_commit()
-checks master ownership.  If userspace acquires DRM master before
-drm_splash_work() or drm_splash_fw_callback() runs, driver .dirty()
-callbacks such as omap_framebuffer_dirty() or drm_atomic_helper_dirtyfb()
-will still flush CRTCs or submit atomic commits without holding DRM
-master.  In addition, because drm_splash_bmp_to_scanout() returns
-drm_client_buffer_flush() directly, a transient non-ENOMEM flush error
-such as -EBUSY or -EIO marks scanout->img_drawn true and drops the retry.
-
-> +	}
-> +
-> +	/*
-> +	 * With another master, the display is not the splash's to show; the
-> +	 * buffers stay drawn for when restore hands it back.
-> +	 */
-> +	ret =3D drm_splash_commit(splash, force);
-
-[Severity: Medium]
-Should drm_splash_work() skip blitting the BMP and committing when
-drm_splash_fill_solid_color() fails?
-
-Right now, if drm_splash_fill_solid_color() fails (for example on a
-transient drm_client_buffer_vmap_local() error), scanout->bg_drawn stays
-false, but the loop still runs drm_splash_bmp_to_scanout() over an
-undrawn background and still calls drm_splash_commit().  That puts the
-unfilled framebuffer on screen and deletes splash->old_scanout, with
-nothing requeuing the work to retry if no firmware request is pending.
-
-[ ... ]
-
-> +		tmp =3D krealloc(splash->scanout,
-> +			       (splash->n_scanout + 1) * sizeof(*splash->scanout),
-> +			       GFP_KERNEL);
-> +		if (!tmp) {
-> +			drm_warn(client->dev,
-> +				 "splash: can't reallocate the scanout array\n");
-> +			break;
-> +		}
-
-[Severity: Low]
-Should this set err =3D -ENOMEM before breaking out?  When krealloc() fails
-on the first usable modeset, fb_count is 0 so drm_splash_init_client()
-returns the initial -ENODEV, causing drm_splash_rebuild() to log a debug
-"no usable modeset" message instead of an init error.
-
-[ ... ]
-
-> +			drm_warn(client->dev,
-> +				 "splash: can't create dumb buffer %d %d %p4cc: %pe\n",
-> +				 scanout->width, scanout->height, &scanout->format,
-> +				 buffer);
-> +			continue;
-> +		}
-> +
-> +		drm_dbg(client->dev, "splash: created dumb buffer %d %d %p4cc\n",
-> +			scanout->width, scanout->height, &scanout->format);
-
-[Severity: Low]
-scanout->width and scanout->height are unsigned int, so these format
-strings should use %u instead of %d.
-
-[ ... ]
-
-> +	if (splash->fw_requested) {
-> +		wait_for_completion(&splash->fw_done);
-> +		cancel_work_sync(&splash->work);
-> +	}
-
-[Severity: Medium]
-Can this stall early boot for up to 60 seconds during sysfb-to-native GPU
-handover?
-
-drm_splash_fw_request() calls request_firmware_nowait() without
-FW_OPT_NOFALLBACK_SYSFS.  With CONFIG_FW_LOADER_USER_HELPER_FALLBACK=3Dy
-and the BMP absent from built-in firmware and initramfs, evicting
-simpledrm or efidrm via aperture_detach_devices() calls
-drm_splash_client_unregister() while holding apertures_lock and
-dev->clientlist_mutex, blocking here for the 60-second sysfs fallback
-timeout before userspace can start to answer the uevent.  Using
-request_firmware_direct() from the worker (or refcounting the callback
-context) avoids blocking unregister on the fallback timeout.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218105200.1179=
-158-1-maximpedraza@gmail.com?part=3D4
