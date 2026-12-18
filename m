@@ -2,77 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C83D606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E6606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=wZ+rDmoe
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=vhd6IXp2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70736113778;
-	Fri, 18 Dec 2026 14:52:02 +0000 (UTC)
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com
- [209.85.218.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C91A113762
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:51:51 +0000 (UTC)
-Received: by mail-ej1-f45.google.com with SMTP id
- a640c23a62f3a-c530a7692bcso295350166b.2
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 06:51:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F5D4113781;
+	Fri, 18 Dec 2026 14:52:04 +0000 (UTC)
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com
+ [209.85.218.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC91B113786
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:51:54 +0000 (UTC)
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c56c646b924so97582666b.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 06:51:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=fairphone.com; s=fair; t=1797605510; x=1798210310; darn=lists.freedesktop.org;
+ d=fairphone.com; s=fair; t=1797605513; x=1798210313; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+l6MlRDRPL/3CPZeZJA7EKd9hjXfPCXVxUdRAkxsPPQ=;
- b=wZ+rDmoejGP4Eou/oqW2OhfCkM3ovBrCJtsGzbChJesxWOFO3NPeDnG0VVDpv9DA/s
- 113ZHk2YcMFmYaye/Hgrp9GnrdNmsIxYS0KBRGF5eELU+vI1tordmjoo6oBdGkIqYPsb
- GC7id0CDuvIHLtfok9OP2UOXQRC0DVnyGfEOdOqkEvvw7IAgI+MM5pq9oGS8Oc9c9pf0
- 6XSOVuEeNyBhK+zX6dja11V1CNau1D5/y9TdEMz0N72jcl1BYG8md94ONJdoYxns5J1d
- grTscP3bnrpCiuOTMPGJk/r+hcYF0Nb7PvymU5enu7xVtzBoffQ2almbhN+FItgcNCus
- UcWw==
+ bh=JiejHtP7aKUJHHcfXInPuFrw1RjOKhwtFdpaK6CvTto=;
+ b=vhd6IXp23NvJWMO0Ukj10A0uzJEYGxIs255Md6oVwzUlck0Vfb5hvYAJoLHefqNWO9
+ 03OwmCKyI1qM8qYnDmSQGo7hHfMWvUuNrjtOGzwHnKw22S6T61OfBbUpnKw9H4+Plpzi
+ Wwj2yLoSS4TFPUTwoIQ7VqQh84UXQfgDD8XjI4/ZrQph8x4aIGKowBIbKW2bn0UA+1NF
+ xEnBgWGjzQ7JUeTSfo6XRYqbG40xe1M9WjymPAumXM5CqppLzou+mw5V0U2qLVNVJfQR
+ 4lSB6LNWfP+SF+JXqgLAGEmsMJfuncjysoTVbuJeVJQbRNCQVizDMj0KOr+jFFRAqS9V
+ C2wA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797605510; x=1798210310;
+ d=1e100.net; s=20260707; t=1797605513; x=1798210313;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=+l6MlRDRPL/3CPZeZJA7EKd9hjXfPCXVxUdRAkxsPPQ=;
- b=qlHm6znyuGm9d9vz8U6kT1ZFZWSC/GaDq0XJvIrSEoADZRVSuHnzYYR/F7fzA4yKEb
- PSh5Ia6QVm0gGkhB+ZR8zyOq5zDnNsuDGG2hd6RJoGLHR6LWFcF+csEXbCQnm+Of3dRt
- jyR/K/GeqN5kdPDzTTBTKsdsuAxeGjTJccWP2WhSbzPaurB/V+F41sZviOz4+FFrCkjE
- bpb7jL5l4vsAy3nw/scyczRaFG63zE4+iVjeL6bLCqVyP4k0Lq05/HXHWbdJyrYSHsYe
- CL0Coj4XWmR4lXPZc8gCvGAbQMP8Th+JBLKvjuU9CVTT40aUOo+LrMerJWfEuoF7gDyv
- A2xg==
+ bh=JiejHtP7aKUJHHcfXInPuFrw1RjOKhwtFdpaK6CvTto=;
+ b=YDohqbuO3Wga5Pt1nVfRCxEfSZHdYsTQ3dOQqfZOadqcZu4d7z8lhgRDL6y38ZcrZb
+ 2LGm96Ijdwwkaw3wgITjlFYDd//qQ6EDwfG8ZaAe+8nOqgZozv5xNAOx+90HCCCg7Nvu
+ QGHK8fZV3/8KfodLtujOevEdHKAh86sseQzFJYVpmQISBNA2dNIGAohZ89UurPMBldiu
+ CX48y5JEyl+nj9sOU74WMEqPCbFLe8taJ0Lcsyn8KW3gMsp6yLHhBvinJDoKpD4/IxOI
+ x/xOcjsMlii4AmW4cMC+JtZA+BQT7qKLHRoJ3hSW8+qYEURZZT1/mE3FLexOGtNRs72q
+ vRNA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEnmcxEfAzmy+nLV98z0NTCPGY6ObrDk/ZWwYXnkj42sLi0PVSgSC0sNjhkmdXJ8MLS8ltiRJYlcdk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uENaCRKjGnE7LSTOy/IzC48k8J6Jd+eVgceMVouo3B+wsLgoGRV
- FXN+vL2XYK/+8rtz/8TL0Qs3Kotpen+S9qpNbGsZBYWeHxrowh891+S+4vwDGZlIwDaCPoaSR1X
- 1687nbkfCMA==
-X-Gm-Gg: AZFdTZfcKAYAmrucaJ8ywpY1Ok7nurmrqfmlEaFitJojNgaDUwoxYO2/2Xg9obtY5qy
- 7/jSHlCvRHvMuQEJzfwZdFxBG/viZb0gYXwOUrbtocGl2+SvNmFe0iVSNs08sfgGh/LIY8gMnzW
- Qvz4cEzU67AaGzNl7aZMkYZaIsY3SpBGwiDD/omVFJ8crnWykH9YuVspBKCIBKsCtoLAEjvR5eI
- OMxv9GeQXguX03YkyqFYLLVSTZe+0XzNEKgutHxS3NDFJjwh9UNmWwqEitZMQyMN6zFnDUKOkaP
- tRoWXBBYpIHOvlgbVJ+u7sN+C7A15uhMuPQ/c/pRn2zisHVvFAWaNk0N7kZLm7a+8hjO2KjNhzZ
- ugdH+E/Clb1ygj82MxIWyXXBHkOVXq2u8s0lNTkOeWnccPCKasJclHc4e5AXPRGzSqjoJrrcNgG
- ntkcimyMWgf+ZvLs2U1yGghtp0h895Cv/4tNoij3LWm6T75nm600NbQJ8ZRZ3Y5zQdAtFLbeE8S
- vB2MrCbL6WYj3tfZYJjqlCFqBr3xblD7ZXmYdwM4ylnFaUIqLB90miOBKmkt9rLyRl8+HZxvlDx
- 72ZCH3140xsfQmzMyP5iXLJMY3W9A84dSd9E8DFZrMc5HdDRKSXKP5qva8lUFzDcgA63hqaEpkn
- hs8d7LrkxdDcg3XFUgbCTb9XQ+koA
-X-Received: by 2002:a17:907:7b93:b0:c55:6192:70f4 with SMTP id
- a640c23a62f3a-c56a378c1e7mr439103066b.38.1797605509831; 
- Fri, 18 Dec 2026 06:51:49 -0800 (PST)
+ AL+hErHLyR7QWsMvPy13lmveD4wTuY/tbXq3n8bUzymBtpf/Fw6A+sDA4+wxRO96cOxlwnS1BLQ8qvH9yc8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHeucECktNfMVYt72W9H7t+tRbUPOH/50LONb2fHha56+fTEaRt
+ om9LDuzX3BCgZbXtqyU6w6HeGbxiw/TQ70VTG4YY1wU+BQ+LRygkkncuI9+h6ddGsprcU0K+oF/
+ b8p8IOMpefg==
+X-Gm-Gg: AZFdTZfcyeVPGczw8+1VnsJe2OfZt8Bx+Naw6Dr66d5D+NowgEN3ktGW/3W0iEDEp73
+ 4lQaP61sWim+UwKx29sk2+dNG0c6UGt4XiQ/OSnORWcxbuPZJkYzsZBhvWYku+p9lZi3jKZNa73
+ 7hBNlxhLWn6UF1/pgGNfy3jBhXzRDdlV8uenyyNaWSOBEE1Xyy09FOr3aWdFkhD5IgAqugM/P/c
+ /PZ7wJacoEtQ+gy84CyAdTzVVwzPRAfgpWHLcGmKPhRkKs9IGE7yJ3K9bnjB7v3wu0t7TMkyFyj
+ YVZfqnv72naPJHAdYrv4a/4sx/h0B4mMdn0lqVLoKjKkZAGRUt+qsiP+FnCob2QKlwgJYTz5j2h
+ 77qrv4Kix3epoQWwVWOd74074XEYwwsUpnKHfkmxafEGwbpOHU5NeNaOxLCLrLD9Y66TrD7EEiu
+ LxSh4BqRjWIPWCnvF5xTgGty8gQxY8rGvL3st3YJxIwDcH2bqGV86qufKSEVw9/UHXIpmMpzXbm
+ HGQpdVzIzHgLO9c6mtuhTFIpE3fdWULP6DWoMFLKQG2tNAnUg4A+QbGY+9I3owPx4tVKModZa4m
+ 4dA7e0d3Zbh8EpO5TbvpLc1pMbIuksYKhc4RP0k0AwgejGeDmlFDwx2J7e0j7ea1J1BsGo/lj0N
+ SPC/NOZH1Dc1uJzsfX/xtfz2cOGtFcg==
+X-Received: by 2002:a17:907:c23:b0:c59:90be:188d with SMTP id
+ a640c23a62f3a-c5990be21cdmr16335766b.3.1797605513315; 
+ Fri, 18 Dec 2026 06:51:53 -0800 (PST)
 Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl.
  [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.49
+ a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 06:51:49 -0800 (PST)
+ Fri, 18 Dec 2026 06:51:53 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Fri, 18 Dec 2026 15:51:48 +0100
-Subject: [PATCH 2/8] drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG0 updated
- from driver side
+Date: Fri, 18 Dec 2026 15:51:53 +0100
+Subject: [PATCH 7/8] drm/msm/dsi_phy_10nm: Fix reading zero as PLL rates
+ when unprepared
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-10nm-phy-fixes-v1-2-d1cf48dbd918@fairphone.com>
+Message-Id: <20261218-10nm-phy-fixes-v1-7-d1cf48dbd918@fairphone.com>
 References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
 In-Reply-To: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -88,11 +88,11 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Luca Weiss <luca.weiss@fairphone.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=3182;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=7856;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=sHjIKg0O06ER5SlJ30IUEHgV9GESygjS4tTMrR7XPts=;
- b=jt5R9RVB4j6lBi4SssqlzEp6XRToeIn2eF29uHWX+IaFmS820KfKPn/Pa72Ys/AWVzGUcWgSO
- XmewT63N8CgBhMxRErov/ZPshSwf3keSBT4Chgr8LQrB0+Y2JydGgQy
+ bh=7WFTJGvMsrURcIoYLlYgedCCTjw+3uedFZVG5wq/Y0E=;
+ b=ZH9g4JoHku6UaCAI9Wa9TTpDd/mD5ZVxI7czKCYQ0tcoNR5Cf7RLg702yjG/ausFzWUgR6tSb
+ 24+DErhkmmgAWJ5BBy44+gIZCOeUG9efvJ651FH5XF1Oi748DLgiFi5
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,76 +114,220 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PHY_CMN_CLK_CFG0 register is updated by the PHY driver and by two
-divider clocks from Common Clock Framework:
-devm_clk_hw_register_divider_parent_hw().  Concurrent access by the
-clocks side is protected with spinlock, however driver's side in
-restoring state is not.  Restoring state is called from
-msm_dsi_phy_enable(), so there could be a path leading to concurrent and
-conflicting updates with clock framework.
+Hardware Programming Guide for DSI PHY says that PLL_SHUTDOWNB and
+DIGTOP_PWRDN_B have to be asserted for any PLL register access.
+Whenever dsi_pll_10nm_vco_recalc_rate() or dsi_pll_10nm_vco_set_rate()
+were called on unprepared PLL, driver read values of zero leading to all
+sort of further troubles, like failing to set pixel and byte clock
+rates.
 
-Add missing lock usage on the PHY driver side, encapsulated in its own
-function so the code will be still readable.
+Asserting the PLL shutdown bit is done by dsi_pll_enable_pll_bias() (and
+corresponding dsi_pll_disable_pll_bias()) which are called through the
+code, including from PLL .prepare() and .unprepare() callbacks.
 
-While shuffling the code, define and use PHY_CMN_CLK_CFG0 bitfields to
-make the code more readable and obvious.
+The .set_rate() and .recalc_rate() can be called almost anytime from
+external users including times when PLL is or is not prepared, thus
+driver should not interfere with the prepare status.
 
-Inspired by a change for dsi_phy_7nm by Krzysztof Kozlowski.
+Implement simple reference counting for the PLL bias, so
+set_rate/recalc_rate will not change the status of prepared PLL.
+
+And program PLL_SYSTEM_MUXES on the first PHY enable then as well.
+
+Inspired by a change for dsi_phy_7nm by Krzysztof Kozlowski, with Xu
+Qianhui's "program PLL_SYSTEM_MUXES on the first PHY enable" squashed
+in.
 
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c             | 14 ++++++++++++--
- drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml |  5 ++++-
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c | 54 ++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
 diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-index 12dac309f3af..fa6e8ec90810 100644
+index d82da58bb644..686f3a02199f 100644
 --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
 +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-@@ -316,6 +316,15 @@ static void dsi_pll_enable_pll_bias(struct dsi_pll_10nm *pll)
+@@ -81,6 +81,13 @@ struct dsi_pll_10nm {
+ 	/* protects REG_DSI_10nm_PHY_CMN_CLK_CFG1 register */
+ 	spinlock_t pclk_mux_lock;
+ 
++	/*
++	 * protects REG_DSI_10nm_PHY_CMN_CTRL_0 register and pll_enable_cnt
++	 * member
++	 */
++	spinlock_t pll_enable_lock;
++	int pll_enable_cnt;
++
+ 	struct pll_10nm_cached_state cached_state;
+ 
+ 	struct dsi_pll_10nm *slave;
+@@ -106,6 +113,9 @@ struct dsi_phy_10nm_tuning_cfg {
+  */
+ static struct dsi_pll_10nm *pll_10nm_list[DSI_MAX];
+ 
++static void dsi_pll_enable_pll_bias(struct dsi_pll_10nm *pll);
++static void dsi_pll_disable_pll_bias(struct dsi_pll_10nm *pll);
++
+ static void dsi_pll_setup_config(struct dsi_pll_config *config)
+ {
+ 	config->ssc_freq = 31500;
+@@ -258,6 +268,7 @@ static int dsi_pll_10nm_vco_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	struct dsi_pll_10nm *pll_10nm = to_pll_10nm(hw);
+ 	struct dsi_pll_config config;
+ 
++	dsi_pll_enable_pll_bias(pll_10nm);
+ 	DBG("DSI PLL%d rate=%lu, parent's=%lu", pll_10nm->phy->id, rate,
+ 	    parent_rate);
+ 
+@@ -275,6 +286,7 @@ static int dsi_pll_10nm_vco_set_rate(struct clk_hw *hw, unsigned long rate,
+ 
+ 	dsi_pll_ssc_commit(pll_10nm, &config);
+ 
++	dsi_pll_disable_pll_bias(pll_10nm);
+ 	/* flush, ensure all register writes are done*/
+ 	wmb();
+ 
+@@ -304,25 +316,48 @@ static int dsi_pll_10nm_lock_status(struct dsi_pll_10nm *pll)
+ 
+ static void dsi_pll_disable_pll_bias(struct dsi_pll_10nm *pll)
+ {
++	unsigned long flags;
+ 	u32 data;
+ 
++	spin_lock_irqsave(&pll->pll_enable_lock, flags);
++	--pll->pll_enable_cnt;
++	if (pll->pll_enable_cnt < 0) {
++		spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
++		DRM_DEV_ERROR_RATELIMITED(&pll->phy->pdev->dev,
++					  "bug: imbalance in disabling PLL bias\n");
++		return;
++	} else if (pll->pll_enable_cnt > 0) {
++		spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
++		return;
++	} /* else: == 0 */
++
+ 	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 	data &= ~DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
+ 
+ 	writel(0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
+ 	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
  	ndelay(250);
  }
  
-+static void dsi_pll_cmn_clk_cfg0_write(struct dsi_pll_10nm *pll, u32 val)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&pll->postdiv_lock, flags);
-+	writel(val, pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG0);
-+	spin_unlock_irqrestore(&pll->postdiv_lock, flags);
-+}
-+
- static void dsi_pll_disable_global_clk(struct dsi_pll_10nm *pll)
+ static void dsi_pll_enable_pll_bias(struct dsi_pll_10nm *pll)
  {
++	unsigned long flags;
  	u32 data;
-@@ -503,8 +512,9 @@ static int dsi_10nm_pll_restore_state(struct msm_dsi_phy *phy)
- 	val |= cached->pll_out_div;
- 	writel(val, pll_10nm->phy->pll_base + REG_DSI_10nm_PHY_PLL_PLL_OUTDIV_RATE);
  
--	writel(cached->bit_clk_div | (cached->pix_clk_div << 4),
--	       phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG0);
-+	dsi_pll_cmn_clk_cfg0_write(pll_10nm,
-+				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(cached->bit_clk_div) |
-+				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4(cached->pix_clk_div));
++	spin_lock_irqsave(&pll->pll_enable_lock, flags);
++	if (pll->pll_enable_cnt++) {
++		spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
++		WARN_ON(pll->pll_enable_cnt == INT_MAX);
++		return;
++	}
++
+ 	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 	data |= DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
+ 	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
  
- 	val = readl(phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
- 	val &= ~0x3;
-diff --git a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
-index 874c3db3e126..e13c2bf07a20 100644
---- a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
-+++ b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
-@@ -9,7 +9,10 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
- 	<reg32 offset="0x00004" name="REVISION_ID1"/>
- 	<reg32 offset="0x00008" name="REVISION_ID2"/>
- 	<reg32 offset="0x0000c" name="REVISION_ID3"/>
--	<reg32 offset="0x00010" name="CLK_CFG0"/>
-+	<reg32 offset="0x00010" name="CLK_CFG0">
-+		<bitfield name="DIV_CTRL_3_0" low="0" high="3" type="uint"/>
-+		<bitfield name="DIV_CTRL_7_4" low="4" high="7" type="uint"/>
-+	</reg32>
- 	<reg32 offset="0x00014" name="CLK_CFG1"/>
- 	<reg32 offset="0x00018" name="GLBL_CTRL"/>
- 	<reg32 offset="0x0001c" name="RBUF_CTRL"/>
+ 	writel(0xc0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
++	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
+ 	ndelay(250);
+ }
+ 
+@@ -447,6 +482,7 @@ static unsigned long dsi_pll_10nm_vco_recalc_rate(struct clk_hw *hw,
+ 	u32 dec;
+ 	u64 pll_freq, tmp64;
+ 
++	dsi_pll_enable_pll_bias(pll_10nm);
+ 	dec = readl(base + REG_DSI_10nm_PHY_PLL_DECIMAL_DIV_START_1);
+ 	dec &= 0xff;
+ 
+@@ -471,6 +507,8 @@ static unsigned long dsi_pll_10nm_vco_recalc_rate(struct clk_hw *hw,
+ 	DBG("DSI PLL%d returning vco rate = %lu, dec = %x, frac = %x",
+ 	    pll_10nm->phy->id, (unsigned long)vco_rate, dec, frac);
+ 
++	dsi_pll_disable_pll_bias(pll_10nm);
++
+ 	return (unsigned long)vco_rate;
+ }
+ 
+@@ -504,6 +542,7 @@ static void dsi_10nm_pll_save_state(struct msm_dsi_phy *phy)
+ 	void __iomem *phy_base = pll_10nm->phy->base;
+ 	u32 cmn_clk_cfg0, cmn_clk_cfg1;
+ 
++	dsi_pll_enable_pll_bias(pll_10nm);
+ 	cached->pll_out_div = readl(pll_10nm->phy->pll_base +
+ 			REG_DSI_10nm_PHY_PLL_PLL_OUTDIV_RATE);
+ 	cached->pll_out_div &= 0x3;
+@@ -515,6 +554,7 @@ static void dsi_10nm_pll_save_state(struct msm_dsi_phy *phy)
+ 	cmn_clk_cfg1 = readl(phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
+ 	cached->pll_mux = FIELD_GET(DSI_10nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK, cmn_clk_cfg1);
+ 
++	dsi_pll_disable_pll_bias(pll_10nm);
+ 	DBG("DSI PLL%d outdiv %x bit_clk_div %x pix_clk_div %x pll_mux %x",
+ 	    pll_10nm->phy->id, cached->pll_out_div, cached->bit_clk_div,
+ 	    cached->pix_clk_div, cached->pll_mux);
+@@ -717,8 +757,10 @@ static int dsi_pll_10nm_init(struct msm_dsi_phy *phy)
+ 
+ 	spin_lock_init(&pll_10nm->postdiv_lock);
+ 	spin_lock_init(&pll_10nm->pclk_mux_lock);
++	spin_lock_init(&pll_10nm->pll_enable_lock);
+ 
+ 	pll_10nm->phy = phy;
++	phy->pll_data = pll_10nm;
+ 
+ 	ret = pll_10nm_register(pll_10nm, phy->provided_clocks->hws);
+ 	if (ret) {
+@@ -824,7 +866,9 @@ static int dsi_10nm_phy_enable(struct msm_dsi_phy *phy,
+ 	u32 const delay_us = 5;
+ 	u32 const timeout_us = 1000;
+ 	struct msm_dsi_dphy_timing *timing = &phy->timing;
++	struct dsi_pll_10nm *pll = phy->pll_data;
+ 	void __iomem *base = phy->base;
++	unsigned long flags;
+ 	struct dsi_phy_10nm_tuning_cfg *tuning_cfg = phy->tuning_cfg;
+ 	u32 data;
+ 
+@@ -848,10 +892,14 @@ static int dsi_10nm_phy_enable(struct msm_dsi_phy *phy,
+ 		return -EINVAL;
+ 	}
+ 
++	spin_lock_irqsave(&pll->pll_enable_lock, flags);
++	pll->pll_enable_cnt = 1;
+ 	/* de-assert digital and pll power down */
+ 	data = DSI_10nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
+ 	       DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
+ 	writel(data, base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	writel(0xc0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
++	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
+ 
+ 	/* Assert PLL core reset */
+ 	writel(0x00, base + REG_DSI_10nm_PHY_CMN_PLL_CNTRL);
+@@ -914,7 +962,9 @@ static int dsi_10nm_phy_enable(struct msm_dsi_phy *phy,
+ 
+ static void dsi_10nm_phy_disable(struct msm_dsi_phy *phy)
+ {
++	struct dsi_pll_10nm *pll = phy->pll_data;
+ 	void __iomem *base = phy->base;
++	unsigned long flags;
+ 	u32 data;
+ 
+ 	DBG("");
+@@ -930,8 +980,12 @@ static void dsi_10nm_phy_disable(struct msm_dsi_phy *phy)
+ 	writel(data, base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 	writel(0, base + REG_DSI_10nm_PHY_CMN_LANE_CTRL0);
+ 
++	spin_lock_irqsave(&pll->pll_enable_lock, flags);
++	pll->pll_enable_cnt = 0;
+ 	/* Turn off all PHY blocks */
+ 	writel(0x00, base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
++
+ 	/* make sure phy is turned off */
+ 	wmb();
+ 
 
 -- 
 2.56.1
