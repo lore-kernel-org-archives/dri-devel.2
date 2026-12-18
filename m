@@ -2,48 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4486A606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF7606A334
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Sx35f+SR
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MjFqqnr2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F189113986;
-	Fri, 18 Dec 2026 18:28:34 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 36443113984
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:28:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 99E86113989;
+	Fri, 18 Dec 2026 18:28:41 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E397D113989
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:28:33 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id C51BA4E41A26;
- Fri, 18 Dec 2026 18:28:26 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id B31721A1B3B;
+ Fri, 18 Dec 2026 18:28:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 85A746044E;
- Fri, 18 Dec 2026 18:28:26 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 860876044E;
+ Fri, 18 Dec 2026 18:28:32 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 7CA0E103C1945; Fri, 18 Dec 2026 19:28:12 +0100 (CET)
+ with ESMTPSA id A0497103C1006; Fri, 18 Dec 2026 19:28:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618504; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding; bh=o1ohNjLE4IhjndJ9KL6Nc0DYTSfRc9I1AIJZ62sgM4E=;
- b=Sx35f+SRAeVSInMS365tMnP1UQpFPdxKYFhxWhYlbLKNkjsnqMZTEtqvFNseQvqmWATs37
- U6dRMqLQJLb4HnRNVWUco1fpHe49TIt+bgTehOe1lZ20i+jxgzqEypaqRqI/GJqWbwku9Z
- oURTMLKcnx7ZVSTuSMqGomjCGjy9ToZrax3f9W0o/AwWStAVp5WTy1U4kirKDF+wlebAID
- YsJVxLZq1071uzXFNJJWfSKN/rErRsh7NVjSJbFi8Um03C23L/uP62S6aLlwhrvqWCt+32
- OI1fJfoTXUShEFt9lUQTs23G62V9cNdFBdIa4vfVsHbR83+53Gi2F7aul2XyiA==
+ t=1797618510; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=QKSvNCqZsbf8+f9cycPjR0uA86nyDx171VMYqvhU/tI=;
+ b=MjFqqnr268UKh2JmHzu/PAS+O6wkHsqikUiSeNeRQbNWYVl/uiLjnZOfUEO/1Pzyp7ZH5U
+ C1L9x35hpibmrkCIK6AejMJuDaXKk/X03DYGfdTsIyAVbEGiDBqoJacdl9gPefFCpnolUq
+ GlEUN/KrWglg4ympowG9jI+2dtlo2pEjiQ1W4r9DovTTWQ4RXrf9g5uydEWQbfDEBg1ihN
+ 6rjSEztC3oJmCExM92WExJDC/eV26llTr2ONRFO7cy3Jzse0zFf5+ph/uBWbCC65+HpfUv
+ pX9dRntY8Bga8Z8UfbaFUwRSXtrP2VRRF0i+bC/YFZwsS3ZzdP1IyAyVMg03YQ==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Subject: [PATCH v8 00/42] VKMS: Fix ConfigFS and introduce multiple
- configFS attributes
-Date: Fri, 18 Dec 2026 19:27:49 +0100
-Message-Id: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+Date: Fri, 18 Dec 2026 19:27:50 +0100
+Subject: [PATCH v8 01/42] drm/vkms: Move lock to vkms_config
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIACZ7JWsC/23Ry04DIRgF4FeZsBaFf7h25XsYFzBAS5xLhXFS0
- 8y7S6fWanDHITkfJ+GMsk/RZ7Rrzij5JeY4jSWohwZ1BzPuPY6uZAQEOCVU4uVtyNj0Pe6mMcQ
- 9to50YAhVTARUWsfkQzxt4svrNSf//lHg+XqJrMm+tIchzrvGpQEPMXdPtwMe/WlGl+Yh5nlKn
- 9u0hW7V7xWqWrFQTLCRUhDJudPgnu00zX0cH8tDm7bALwF0LUARrAditQ2UCV8L7V0AgFpoL4J
- h4Lo2WB1CLbCbIAj7T2BFcNZy8NqYwtQCvwsC6t9YeBEUZ8YQxYgGUQvyR6AURC3IIgClmnXOA
- BPqr7Cu6xcOUkcnNAIAAA==
-X-Change-ID: 20251017-vkms-all-config-bd0c2a01846f
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-1-009c1c59b71a@bootlin.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -65,24 +60,23 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  victoria@system76.com, thomas.petazzoni@bootlin.com, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, markyacoub@google.com, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito@redhat.com>
+ Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11879;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11473;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=TNCrlUyEqj1MZYcs1Kr+eqxJ73xVqAEEWw5fajQLQ/0=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs15yCcOlG+axiAqKa/YkpK8jmft716Mj9VI
- aC3M+vJrZuJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIliw//bLsuP9RVnax6xKpJW0SBjPM99iL1NsM
- YjgXER7GnwfXy+zb7rtxNGPQ3KzNfH5GfDPFtfJfeP/UPuzgqa6tcSV47B65w0PdFGE1OGPX7xo
- tXOGWclUWNmo65galpShheweuFUuJKYPWr7C0c5DUK+PUFQr+d6aZPLH73k0rwCC+VOE+9vWl1x
- EchBOhmLZeIsdXQBgqGc1gRj+b55R2B+6ABORpLTcVfk263+gqvg0Hs3qGMD+nvvnFkCKIhO920
- AnsVJIef3TSK3DKtfw3q0uuFdTuRcpaT7lLWK+6mu3Vw2tQKLogpyt3S/ZQiDJEe/OrEe5KEmeK
- gf2fs5sdEmJpWwGE5JecmUl32VUM+KZrIDNksN6kt5lF7EVO8jRMhd2KSp4J1dUp0iP4MdbpjGr
- Ubflyr3qaNtztYo0tuSEJtX4g4kGj1/BfPITSlkK83nIdEBvQ4Z3yq1iDrvcupiwdFlTqBIC0fS
- FuJQ11pdkZWW3AlxSG0kqs7usCdg3pspHxjRcBAcQUyxtNV2F31NmzHPdglTjK8RNZbcnoJ7Yuw
- OrhPiYbdlvrdaCh6MY4n4dDNrVjckueV2DIAnqc7eY4Ytc4aO1Vd1OxENVFKFNg9mOZFZ0IbKXb
- eQMoTDFQTy/yQH/vt3fja1KTqboNsecvjNLRqcx8eCJQv5IjVE4w=
+ bh=Xaq18r61ZcwOW0eNvTHokCRlWv4FCYsAUU9sD6PKLa4=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs1CM10gJ/Z++vdEKZtKefAJGFLNIfT7iiWb
+ h2gejZ5R7KJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOLETg//VBcAdk4U/GMrpIzlHzug3o6Ho25rr4s
+ M9k3oEWzaim53aoFfnQ7pRSJI/aaAC3YK18/J6p5Zqlw0ghsyEqDKf7XTQgWiq+fn6Gw0sPzUUz
+ 2V6+To43jhnpalOqOfKQJJCxqIuF7BuAY9v69aUMaB64R16yKpDeySohxO+xM1SscnZ3MvY+MHC
+ eYrYBWkF3juB02WGC1leu+exuZBM/U03ULjnzu3bW9NY6dnQKKMX4gS9aaEQmFpqfMXphVaNSVv
+ gozRpqn5O7FHbWnKWIyhlEX/4/HDjsJcVoClW4v5czai9YDRgAQ67Ie9H8Aug77Xf8N87rBx8Eb
+ 3GolLKaI4skR9X+MEwfPF7E5wdgIxv4h9dTYHgIFnCWX1uSuUaH9aiWYw8Szx9UpszY98WITHni
+ oqYbj+0kQgUGrjpaMBMBVC21gINJ9sDSi+GK3ct1jwNqy0ff8mpd0xJ2oe+0qprTlT+LaPRHLk0
+ 3MZU5qnhKjvHFe0GpGDTzLqa2FZUGrzrCOT8nIqTCF3t53rBSjPj5VWAC/4xepBqyT4yoG20FeC
+ SRPb/ClSXyHyp4fQaqSo5RqVKh8I+B6/aNlVG/1LHzTCtvGrVuq/y456ZNTrRyVhfUj3MHhmhHC
+ aJ9H3/KDEMKE6gIFxo/TlFEHVZfej2lQU4tQLgZcwjgmv8qAlxYA=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -97,252 +91,315 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Given its size, the next iteration will split this series into smaller,
-easier-to-review parts.
-
-This iteration adds a series of configfs fixes. Two or three weeks of
-locking, RCU, mutex and refcounting work later, I am no longer sure the
-current approach is the simplest one and I am questioning my sanity.
-
-I know that the series is not ready for application (I already found
-issues), but I would like to have an external point of view about the
-issues and the way I am (trying) to solve them.
-
-For context: current upstream vkms+configfs has a few race conditions that
-may lead to crashes/deadlocks, my previous attempt tried to solve them, but
-Sashiko found many more issues.
-
-For reference, I have a bunch of igt tests at [1] (LLM generated with a
-prompt "this may be an issue, write a reproducer"; the code is
-probably badly written and only useful for my debugging).
-
-Can someone take a look and tell me if there could be an easier solution?
-
-[1]:https://github.com/Fomys/igt
-
-Thanks a lot,
-Louis Chauvet
+Have all users of the configuration share the same protection, to avoid
+concurrency issues between the configfs store/rmdir callbacks and the
+debugfs config dump readers as well as the DRM device paths.
 
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
-Changes in v8:
-- Rebased onto a newer drm-misc-next
-- Locking rework: the lock now lives in vkms_config and is shared by all
-  configuration users (configfs store/rmdir, debugfs dump, DRM paths); in
-  v7 only the config dump took it
-- Add dev_lock to serialize vkms_create()/vkms_destroy() against races via
-  the configfs enabled attribute
-- Protect the configuration lists under RCU
-  (list_add_tail_rcu/list_del_rcu, kfree_rcu), fixing use-after-free
-  between configfs callbacks and debugfs readers (Fixes: 64229b846a7e)
-- Refcounting: connectors now pin their parent vkms_config (get/put) and
-  vkms_config is freed with kfree_rcu()
-- EDID: the blob is now a refcounted object (vkms_config_edid_get()/put())
-  instead of an RCU-protected raw pointer plus length
-- Hotplug: fire the connector hotplug outside the configuration lock, and
-  report disconnected in detect() for unregistered connectors
-- Validate supported colorspaces per connector type using the newly exposed
-  DRM_MODE_HDMI_COLORSPACES/DRM_MODE_DP_COLORSPACES masks
-- Config validation: only enabled connectors are required to have at least
-  one possible encoder
-- KUnit tests: run config validation inside RCU read-side sections
-  (scoped_guard(rcu)); lifecycle test drops the static-drmm-release case
-  and trims .kunitconfig (no more
-  KASAN_INLINE/KASAN_VMALLOC/KUNIT_ALL_TESTS=n)
-- ABI documentation: drop the standalone documentation commit, its content
-  is now folded into the attribute patches (final content identical to v7)
-- Dropped patches: plane-type-name helper and plane type display,
-  config->dev reset on creation failure (still done, now under dev_lock),
-  plane-config error handling, plane_release simplification
-- New helpers: list_count_nodes() and vkms_config_get_num_crtcs() now take
-  const pointers
-- Link to v7: https://patch.msgid.link/20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com
+ drivers/gpu/drm/vkms/vkms_config.c   |  2 ++
+ drivers/gpu/drm/vkms/vkms_config.h   |  4 +++
+ drivers/gpu/drm/vkms/vkms_configfs.c | 54 +++++++++++++++++-------------------
+ 3 files changed, 31 insertions(+), 29 deletions(-)
 
-Changes in v7:
-- add refcount on vkms_config/vkms_config_connector
-- fix issues reported by Oarora
-- rebased on drm-misc-next
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index 76e74e351ad5..3b177331e94b 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -27,6 +27,7 @@ struct vkms_config *vkms_config_create(const char *dev_name)
+ 	INIT_LIST_HEAD(&config->crtcs);
+ 	INIT_LIST_HEAD(&config->encoders);
+ 	INIT_LIST_HEAD(&config->connectors);
++	mutex_init(&config->lock);
+ 
+ 	return config;
+ }
+@@ -130,6 +131,7 @@ void vkms_config_destroy(struct vkms_config *config)
+ 	list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link)
+ 		vkms_config_destroy_connector(connector_cfg);
+ 
++	mutex_destroy(&config->lock);
+ 	kfree_const(config->dev_name);
+ 	kfree(config);
+ }
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index a227477d6192..3a5ee1929525 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -4,6 +4,7 @@
+ #define _VKMS_CONFIG_H_
+ 
+ #include <linux/list.h>
++#include <linux/mutex.h>
+ #include <linux/types.h>
+ #include <linux/xarray.h>
+ 
+@@ -19,6 +20,8 @@
+  * @crtcs: List of CRTCs configured for the device
+  * @encoders: List of encoders configured for the device
+  * @connectors: List of connectors configured for the device
++ * @lock: Protects the whole configuration (lists and item fields) against
++ *        concurrent access from the configfs, debugfs and DRM paths
+  * @dev: Used to store the current VKMS device. Only set when the device is instantiated.
+  */
+ struct vkms_config {
+@@ -27,6 +30,7 @@ struct vkms_config {
+ 	struct list_head crtcs;
+ 	struct list_head encoders;
+ 	struct list_head connectors;
++	struct mutex lock;
+ 	struct vkms_device *dev;
+ };
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
+index 91e0a96fc9ef..a7ddcfd4e86e 100644
+--- a/drivers/gpu/drm/vkms/vkms_configfs.c
++++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+@@ -21,10 +21,9 @@ static bool is_configfs_registered;
+  * @crtcs_group: Default subgroup of @group at "/config/vkms/crtcs"
+  * @encoders_group: Default subgroup of @group at "/config/vkms/encoders"
+  * @connectors_group: Default subgroup of @group at "/config/vkms/connectors"
+- * @lock: Lock used to project concurrent access to the configuration attributes
+- * @config: Protected by @lock. Configuration of the VKMS device
+- * @enabled: Protected by @lock. The device is created or destroyed when this
+- * option changes
++ * @config: Configuration of the VKMS device. Its @lock field protects it
++ * against concurrent access
++ * @enabled: The device is created or destroyed when this option changes
+  */
+ struct vkms_configfs_device {
+ 	struct config_group group;
+@@ -33,7 +32,6 @@ struct vkms_configfs_device {
+ 	struct config_group encoders_group;
+ 	struct config_group connectors_group;
+ 
+-	struct mutex lock;
+ 	struct vkms_config *config;
+ 	bool enabled;
+ };
+@@ -141,7 +139,7 @@ static ssize_t crtc_writeback_show(struct config_item *item, char *page)
+ 
+ 	crtc = crtc_item_to_vkms_configfs_crtc(item);
+ 
+-	scoped_guard(mutex, &crtc->dev->lock)
++	scoped_guard(mutex, &crtc->dev->config->lock)
+ 		writeback = vkms_config_crtc_get_writeback(crtc->config);
+ 
+ 	return sprintf(page, "%d\n", writeback);
+@@ -158,7 +156,7 @@ static ssize_t crtc_writeback_store(struct config_item *item, const char *page,
+ 	if (kstrtobool(page, &writeback))
+ 		return -EINVAL;
+ 
+-	scoped_guard(mutex, &crtc->dev->lock) {
++	scoped_guard(mutex, &crtc->dev->config->lock) {
+ 		if (crtc->dev->enabled)
+ 			return -EBUSY;
+ 
+@@ -181,7 +179,7 @@ static void crtc_release(struct config_item *item)
+ 	struct mutex *lock;
+ 
+ 	crtc = crtc_item_to_vkms_configfs_crtc(item);
+-	lock = &crtc->dev->lock;
++	lock = &crtc->dev->config->lock;
+ 
+ 	scoped_guard(mutex, lock) {
+ 		vkms_config_destroy_crtc(crtc->dev->config, crtc->config);
+@@ -208,7 +206,7 @@ static struct config_group *make_crtc_group(struct config_group *group,
+ 
+ 	dev = child_group_to_vkms_configfs_device(group);
+ 
+-	scoped_guard(mutex, &dev->lock) {
++	scoped_guard(mutex, &dev->config->lock) {
+ 		if (dev->enabled)
+ 			return ERR_PTR(-EBUSY);
+ 
+@@ -253,7 +251,7 @@ static int plane_possible_crtcs_allow_link(struct config_item *src,
+ 	plane = plane_possible_crtcs_item_to_vkms_configfs_plane(src);
+ 	crtc = crtc_item_to_vkms_configfs_crtc(target);
+ 
+-	scoped_guard(mutex, &plane->dev->lock) {
++	scoped_guard(mutex, &plane->dev->config->lock) {
+ 		if (plane->dev->enabled)
+ 			return -EBUSY;
+ 
+@@ -272,7 +270,7 @@ static void plane_possible_crtcs_drop_link(struct config_item *src,
+ 	plane = plane_possible_crtcs_item_to_vkms_configfs_plane(src);
+ 	crtc = crtc_item_to_vkms_configfs_crtc(target);
+ 
+-	scoped_guard(mutex, &plane->dev->lock)
++	scoped_guard(mutex, &plane->dev->config->lock)
+ 		vkms_config_plane_detach_crtc(plane->config, crtc->config);
+ }
+ 
+@@ -293,7 +291,7 @@ static ssize_t plane_type_show(struct config_item *item, char *page)
+ 
+ 	plane = plane_item_to_vkms_configfs_plane(item);
+ 
+-	scoped_guard(mutex, &plane->dev->lock)
++	scoped_guard(mutex, &plane->dev->config->lock)
+ 		type = vkms_config_plane_get_type(plane->config);
+ 
+ 	return sprintf(page, "%u\n", type);
+@@ -314,7 +312,7 @@ static ssize_t plane_type_store(struct config_item *item, const char *page,
+ 	    type != DRM_PLANE_TYPE_CURSOR)
+ 		return -EINVAL;
+ 
+-	scoped_guard(mutex, &plane->dev->lock) {
++	scoped_guard(mutex, &plane->dev->config->lock) {
+ 		if (plane->dev->enabled)
+ 			return -EBUSY;
+ 
+@@ -335,7 +333,7 @@ static void plane_release(struct config_item *item)
+ {
+ 	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
+ 
+-	scoped_guard(mutex, &plane->dev->lock) {
++	scoped_guard(mutex, &plane->dev->config->lock) {
+ 		vkms_config_destroy_plane(plane->config);
+ 		kfree(plane);
+ 	}
+@@ -360,7 +358,7 @@ static struct config_group *make_plane_group(struct config_group *group,
+ 
+ 	dev = child_group_to_vkms_configfs_device(group);
+ 
+-	scoped_guard(mutex, &dev->lock) {
++	scoped_guard(mutex, &dev->config->lock) {
+ 		if (dev->enabled)
+ 			return ERR_PTR(-EBUSY);
+ 
+@@ -411,7 +409,7 @@ static int encoder_possible_crtcs_allow_link(struct config_item *src,
+ 	encoder = encoder_possible_crtcs_item_to_vkms_configfs_encoder(src);
+ 	crtc = crtc_item_to_vkms_configfs_crtc(target);
+ 
+-	scoped_guard(mutex, &encoder->dev->lock) {
++	scoped_guard(mutex, &encoder->dev->config->lock) {
+ 		if (encoder->dev->enabled)
+ 			return -EBUSY;
+ 
+@@ -430,7 +428,7 @@ static void encoder_possible_crtcs_drop_link(struct config_item *src,
+ 	encoder = encoder_possible_crtcs_item_to_vkms_configfs_encoder(src);
+ 	crtc = crtc_item_to_vkms_configfs_crtc(target);
+ 
+-	scoped_guard(mutex, &encoder->dev->lock)
++	scoped_guard(mutex, &encoder->dev->config->lock)
+ 		vkms_config_encoder_detach_crtc(encoder->config, crtc->config);
+ }
+ 
+@@ -450,7 +448,7 @@ static void encoder_release(struct config_item *item)
+ 	struct mutex *lock;
+ 
+ 	encoder = encoder_item_to_vkms_configfs_encoder(item);
+-	lock = &encoder->dev->lock;
++	lock = &encoder->dev->config->lock;
+ 
+ 	scoped_guard(mutex, lock) {
+ 		vkms_config_destroy_encoder(encoder->dev->config, encoder->config);
+@@ -476,7 +474,7 @@ static struct config_group *make_encoder_group(struct config_group *group,
+ 
+ 	dev = child_group_to_vkms_configfs_device(group);
+ 
+-	scoped_guard(mutex, &dev->lock) {
++	scoped_guard(mutex, &dev->config->lock) {
+ 		if (dev->enabled)
+ 			return ERR_PTR(-EBUSY);
+ 
+@@ -522,7 +520,7 @@ static ssize_t connector_status_show(struct config_item *item, char *page)
+ 
+ 	connector = connector_item_to_vkms_configfs_connector(item);
+ 
+-	scoped_guard(mutex, &connector->dev->lock)
++	scoped_guard(mutex, &connector->dev->config->lock)
+ 		status = vkms_config_connector_get_status(connector->config);
+ 
+ 	return sprintf(page, "%u\n", status);
+@@ -544,7 +542,7 @@ static ssize_t connector_status_store(struct config_item *item,
+ 	    status != connector_status_unknown)
+ 		return -EINVAL;
+ 
+-	scoped_guard(mutex, &connector->dev->lock) {
++	scoped_guard(mutex, &connector->dev->config->lock) {
+ 		vkms_config_connector_set_status(connector->config, status);
+ 
+ 		if (connector->dev->enabled)
+@@ -567,7 +565,7 @@ static void connector_release(struct config_item *item)
+ 	struct mutex *lock;
+ 
+ 	connector = connector_item_to_vkms_configfs_connector(item);
+-	lock = &connector->dev->lock;
++	lock = &connector->dev->config->lock;
+ 
+ 	scoped_guard(mutex, lock) {
+ 		vkms_config_destroy_connector(connector->config);
+@@ -598,7 +596,7 @@ static int connector_possible_encoders_allow_link(struct config_item *src,
+ 	connector = connector_possible_encoders_item_to_vkms_configfs_connector(src);
+ 	encoder = encoder_item_to_vkms_configfs_encoder(target);
+ 
+-	scoped_guard(mutex, &connector->dev->lock) {
++	scoped_guard(mutex, &connector->dev->config->lock) {
+ 		if (connector->dev->enabled)
+ 			return -EBUSY;
+ 
+@@ -618,7 +616,7 @@ static void connector_possible_encoders_drop_link(struct config_item *src,
+ 	connector = connector_possible_encoders_item_to_vkms_configfs_connector(src);
+ 	encoder = encoder_item_to_vkms_configfs_encoder(target);
+ 
+-	scoped_guard(mutex, &connector->dev->lock) {
++	scoped_guard(mutex, &connector->dev->config->lock) {
+ 		vkms_config_connector_detach_encoder(connector->config,
+ 						     encoder->config);
+ 	}
+@@ -643,7 +641,7 @@ static struct config_group *make_connector_group(struct config_group *group,
+ 
+ 	dev = child_group_to_vkms_configfs_device(group);
+ 
+-	scoped_guard(mutex, &dev->lock) {
++	scoped_guard(mutex, &dev->config->lock) {
+ 		if (dev->enabled)
+ 			return ERR_PTR(-EBUSY);
+ 
+@@ -689,7 +687,7 @@ static ssize_t device_enabled_show(struct config_item *item, char *page)
+ 
+ 	dev = device_item_to_vkms_configfs_device(item);
+ 
+-	scoped_guard(mutex, &dev->lock)
++	scoped_guard(mutex, &dev->config->lock)
+ 		enabled = dev->enabled;
+ 
+ 	return sprintf(page, "%d\n", enabled);
+@@ -707,7 +705,7 @@ static ssize_t device_enabled_store(struct config_item *item, const char *page,
+ 	if (kstrtobool(page, &enabled))
+ 		return -EINVAL;
+ 
+-	scoped_guard(mutex, &dev->lock) {
++	scoped_guard(mutex, &dev->config->lock) {
+ 		if (!dev->enabled && enabled) {
+ 			if (!vkms_config_is_valid(dev->config))
+ 				return -EINVAL;
+@@ -741,7 +739,6 @@ static void device_release(struct config_item *item)
+ 	if (dev->enabled)
+ 		vkms_destroy(dev->config);
+ 
+-	mutex_destroy(&dev->lock);
+ 	vkms_config_destroy(dev->config);
+ 	kfree(dev);
+ }
+@@ -777,7 +774,6 @@ static struct config_group *make_device_group(struct config_group *group,
+ 	}
+ 
+ 	config_group_init_type_name(&dev->group, name, &device_item_type);
+-	mutex_init(&dev->lock);
+ 
+ 	config_group_init_type_name(&dev->planes_group, "planes",
+ 				    &plane_group_type);
 
-Changes in v6:
-- disable cfi check for show_bitfield
-- Rebased on drm-misc-next
-- The ABI documentation is now distributed: each patch introducing an
-  attribute adds its own documentation section
-- vkms_config and vkms_config_connector are now reference counted,
-  fixing use-after-free and races when destroying connectors
-- Lock the config dump against concurrent configfs changes
-- Add a KUnit test for the device lifecycle
-- Link to v5: https://lore.kernel.org/r/20260627-vkms-all-config-v5-0-854aa0840926@bootlin.com
-
-Changes in v5:
-- Fixed missing property creation for PATH
-- Use the folder name instead of a new attribute for plane
-- Rebased on drm-misc-next
-- Link to v4: https://patch.msgid.link/20260422-vkms-all-config-v4-0-dbb52e9aadc3@bootlin.com
-
-Changes in v4:
-- Introduced a way to change the PATH property
-- Reordered drm-only patches to the front of the series.
-- Fixed a bug when dynamic connector are allocated/freed (drmm instead of
-  kzalloc)
-- Properly handle errors in vkms_connector_init
-- Only parse formats one by one (no more complex algorithm, you will have
-  to write multiple times for multiple formats)
-- Use sysfs_emit instead of sprintf
-- Fix rotate property default value
-- Link to v3: https://lore.kernel.org/r/20251222-vkms-all-config-v3-0-ba42dc3fb9ff@bootlin.com
-
-Changes in v3:
-- Added Documentation/ABI (Thomas Petazzoni)
-- PATCH 2: Clarify return value
-- PATCH 6,7: Avoid passing null to printf
-- PATCH 7: Restrict plane name to A-Za-z0-9
-- PATCH 12: Fix missing s
-- PATCH 13: Add macro to avoid repetition, fix missing s, make code
-  consistent, remove wrong comment, properly check bit values
-- PATCH 15: Fix missing s
-- PATCH 16: Fix missing s, make code consistent, remove wrong comments,
-  properly check value and fix default_color_range value
-- PATCH 17: Create function to reduce code complexity, fix missing s
-- PATCH 18: Fix parsing, rename data, reject strings > 4 chars
-- PATCH 20: Remove duplicated lines, fix test comments simplify conditions,
-  remove useless documentation,
-- PATCH 21: {Min,Max}imal -> {Min,Max}imum, simplify commit log
-- PATCH 25: Fix wrong comment
-- PATCH 26: Rename type to colorspaces
-- PATCH 27: Improve comment, avoid useless iterations
-- PATCH 28: Fix typo in commit log
-- PATCH 29: Fix typo in commit log
-- PATCH 30: Remove useless include and move it to proper commit
-- PATCH 32: Clarify documentation
-- PATCH 33: Simplify code and use better variable names
-- PATCH *: Fix EINVAL/EBUSY
-- Link to v2: https://lore.kernel.org/r/20251029-vkms-all-config-v2-0-be20b9bf146e@bootlin.com
-
-Changes in v2:
-- PATCH 1: reorder includes (José)
-- PATCH 2: use name property instead of folder name (José)
-- PATCH 3: Fix default rotations (José)
-- PATCH 3,5,7,12: Add tests and extract validation for planes (José)
-- PATCH 3,5: Do not create color range/encoding properties if not set
-- PATCH 5,6,7,8: Set plural form for vkms_config_plane fields (José)
-- PATCH 4,6,8,13: Remove checking for default in supported (José)
-- PATCH 9: Add break in vkms_config_plane_add_format (José)
-- PATCH 12: fix zpos_enabled typo (José)
-- PATCH 13: fix documentation (José)
-- Add debug display (José)
-- PATCH 20: use drmm_kzalloc instead of kzalloc (José)
-- PATCH 22: simplify the code (José)
-- Link to v1: https://lore.kernel.org/r/20251018-vkms-all-config-v1-0-a7760755d92d@bootlin.com
-
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>
-To: Melissa Wen <melissa.srw@gmail.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>
-To: Nick Desaulniers <nick.desaulniers+lkml@gmail.com>
-To: Bill Wendling <morbo@google.com>
-To: Justin Stitt <justinstitt@google.com>
-Cc: thomas.petazzoni@bootlin.com
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: llvm@lists.linux.dev
-
----
-Louis Chauvet (42):
-      drm/vkms: Move lock to vkms_config
-      drm/vkms: Add dev_lock to protect creation/deletion of vkms devices
-      drm/vkms: Protect configurations lists under RCU
-      drm/blend: Get a rotation name from its bitfield
-      drm/tests: Add test cases for DRM rotation name
-      drm/color-mgmt: Expose drm_get_color_encoding_name
-      drm/color-mgmt: Expose drm_get_color_range_name
-      drm/connector: Export drm_get_colorspace_name
-      drm/atomic-state-helper: Properly load default value for rotation
-      list: Pass const pointer to list_count_node
-      drm/vkms: Use const pointer in vkms_config_get_num_crtcs
-      drm/vkms: Reference-count vkms_config and vkms_config_connector
-      drm/vkms: Add KUnit test for device lifecycle
-      drm/vkms: Use enabled/disabled instead of 1/0 for debug
-      drm/vkms: Introduce config for plane name
-      drm/vkms: Use plane folder name as plane name
-      drm/vkms: Introduce config for plane rotation
-      drm/vkms: Introduce configfs for plane rotation
-      drm/vkms: Introduce config for plane color encoding
-      drm/vkms: Introduce configfs for plane color encoding
-      drm/vkms: Introduce config for plane color range
-      drm/vkms: Introduce configfs for plane color range
-      drm/vkms: Introduce config for plane format
-      drm/vkms: Introduce configfs for plane format
-      drm/vkms: Properly render plane using their zpos
-      drm/vkms: Introduce config for plane zpos property
-      drm/vkms: Introduce configfs for plane zpos property
-      drm/vkms: Introduce back pointer to connector
-      drm/vkms: Introduce connector type
-      drm/vkms: Introduce configfs for connector type
-      drm/vkms: Rename vkms_connector_init to vkms_connector_init_static
-      drm/connector: Expose DRM_MODE_*_COLORSPACES
-      drm/vkms: Introduce config for connector supported colorspace
-      drm/vkms: Introduce configfs for connector supported colorspace
-      drm/vkms: Introduce config for connector EDID
-      drm/vkms: Introduce configfs for connector EDID
-      drm/vkms: Store the enabled/disabled status for connector
-      drm/connector: Add a way to detach encoders
-      drm/vkms: Allow to hot-add connectors
-      drm/vkms: Introduce configfs for dynamic connector creation
-      drm/vkms: Add connector parent configuration in vkms_config
-      drm/vkms: Add ConfigFS interface for connector parent and port_id
-
- .clang-format                                    |    2 +
- Documentation/ABI/testing/configfs-vkms          |  212 ++-
- Documentation/gpu/vkms.rst                       |   54 +-
- drivers/gpu/drm/drm_atomic_state_helper.c        |    6 +
- drivers/gpu/drm/drm_color_mgmt.c                 |    4 +-
- drivers/gpu/drm/drm_connector.c                  |   75 +-
- drivers/gpu/drm/drm_crtc_internal.h              |    6 -
- drivers/gpu/drm/tests/Makefile                   |    1 +
- drivers/gpu/drm/tests/drm_rotation_test.c        |   76 +
- drivers/gpu/drm/vkms/tests/Makefile              |    3 +-
- drivers/gpu/drm/vkms/tests/vkms_config_test.c    | 1094 ++++++++++++---
- drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c |  264 ++++
- drivers/gpu/drm/vkms/vkms_composer.c             |   15 +-
- drivers/gpu/drm/vkms/vkms_config.c               |  791 ++++++++++-
- drivers/gpu/drm/vkms/vkms_config.h               |  769 +++++++++-
- drivers/gpu/drm/vkms/vkms_configfs.c             | 1621 ++++++++++++++++++----
- drivers/gpu/drm/vkms/vkms_connector.c            |  368 ++++-
- drivers/gpu/drm/vkms/vkms_connector.h            |  128 +-
- drivers/gpu/drm/vkms/vkms_crtc.c                 |   16 +-
- drivers/gpu/drm/vkms/vkms_drv.c                  |  100 +-
- drivers/gpu/drm/vkms/vkms_drv.h                  |   28 +
- drivers/gpu/drm/vkms/vkms_output.c               |  209 ++-
- drivers/gpu/drm/vkms/vkms_plane.c                |   88 +-
- include/drm/drm_blend.h                          |   34 +
- include/drm/drm_color_mgmt.h                     |    3 +
- include/drm/drm_connector.h                      |   40 +
- include/linux/list.h                             |    2 +-
- 27 files changed, 5348 insertions(+), 661 deletions(-)
----
-base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
-base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-change-id: 20251017-vkms-all-config-bd0c2a01846f
-
-Best regards,
---  
-Louis Chauvet <louis.chauvet@bootlin.com>
+-- 
+2.56.0
 
