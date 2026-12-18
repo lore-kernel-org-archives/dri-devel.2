@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04BD606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BF5606A683
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inzkIPjV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cF4o5/aS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 443A010E36F;
-	Fri, 18 Dec 2026 09:13:12 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A39E10FDE6
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E2AC10E330;
+	Fri, 18 Dec 2026 09:13:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92D5F10E330
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B08684390D
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83C451F000DB;
- Fri, 18 Dec 2026 09:13:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 17132613F1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2DCE1F000D9;
+ Fri, 18 Dec 2026 09:13:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797585185;
- bh=cztsKaLPcHI3uS5+vmhnt0FXbvfgEBJK2WP3W/WYTjo=;
+ s=k20260515; t=1797585226;
+ bh=Q26V98Ja3k9jjJYLoz0KfkpF2OitozO7ogMUb/AqZms=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=inzkIPjVwj8fqmGkZGz2McPugOSPHvbKU/LFvN6zG2A1eKb1/zktuSDWQBHHK+Kcf
- a5NxKDdfWCMqJzygF6Itmndzl4i8OH/j3+w0Yfr10ZxX1O1q6De8bZW5yRkFGPNgC4
- D2vn0BoItgGIdOVoEr/nZUvllswBYmso8BDmK/gZ7ZM9d3pg8CDkABbU8yYh1VnBYg
- F+T1ttK8CNUZAa+TX9u2IgGUO+M/Va1viaGiKt54Bsup7xg5lMLewygnS6PzNZqzCK
- AY9IePIbS7IW0BjR4XzaD/PkuSLgLOQ36GL5QIyvISgqxi3TXqiu2n9Hd9szIIhCBd
- AywaaYtcvzCjA==
-Message-ID: <sashiko-outbox-277119@kernel.org>
+ b=cF4o5/aSFlSUH3+rN6vaYjgDdt30N0yNQ6FQzcNqPMOkbn7NwPJwvYN03KIk7F94o
+ GRr8Y5eugK0bz2vOhrQ7Lh3dElTzEgmtrGjrWemKZDDPYnbyWIBbZaxZaNvml2l6qJ
+ rbwNIxENudy9kIn/7gwi0p/NRPOHWCYdZ8sDPzuui7vR2alltlxJnltboX3JTq1FYM
+ +Nl8zFQ52QNeiFVJjJ4TOmj7KokhC1gMi2KegOJqw2foLawYITtdpmr+4kXn5cLidi
+ L6xiQyrBxg0bkFaxu+ojnQE2sBz43aDC8BAaSHDWQKY1ZYJabHfGEc4pF8uKunkejI
+ K6SbcEQ2GnCCw==
+Message-ID: <sashiko-outbox-277120@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 07/29] drm/atomic_sro: Provide helpers to implement
- hardware state readout
+Subject: Re: [PATCH v12 11/29] drm/atomic-state-helper: Provide comparison
+ macros
 To: "Maxime Ripard" <mripard@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-drm-state-readout-v12-7-fa96143f4e5b@kernel.org>
+In-Reply-To: <20261218-drm-state-readout-v12-11-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
- <20261218-drm-state-readout-v12-7-fa96143f4e5b@kernel.org>
+ <20261218-drm-state-readout-v12-11-fa96143f4e5b@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:13:05 +0000
+Date: Fri, 18 Dec 2026 09:13:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,152 +60,144 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/atomic_sro: drm_atomic_helper_sro_readout_state() ignores
-  NULL install hook
-- [Medium] drm/atomic_sro: unbound connectors keep DRM_MODE_DPMS_ON on
-  install
-- [Medium] drm/atomic_sro: crtc->mode copied after
-  atomic_sro_install_state()
-- [Low] drm/atomic_sro: commit message and docs invert
-  atomic_sro_install_state() order
-- [Low] drm/atomic_sro: missing string_choices.h include for
-  str_enabled_disabled()
-- [Low] drm/atomic_sro: single-pass encoder link update clobbers
-  encoder->crtc
+- [Low] drm: unprefixed STATE_CHECK_* macros pollute public header
+  namespace
+- [Low] drm: unparenthesized args and multiple evaluation in
+  STATE_CHECK_* macros
+- [Low] drm: duplicated boilerplate across seven scalar STATE_CHECK_*
+  macros
 --
 
-commit f83197685915dcb3da03dccfb737b0f131074db3
+commit 80040e9d4d3a04a505f074be0a945cbaca8bf0bb
 Author: Maxime Ripard <mripard@kernel.org>
 
-drm/atomic_sro: Provide helpers to implement hardware state readout
+drm/atomic-state-helper: Provide comparison macros
 
-This patch adds default DRM atomic state readout (SRO) helpers to build,
-check, and install hardware-readout KMS object states, along with a helper
-to wrap firmware-allocated DMA framebuffers in a non-mappable GEM object.
+This commit adds drm_atomic_helper_print_state_mismatch() and a set of
+STATE_CHECK_* comparison macros to simplify atomic_sro_compare_state
+implementations.
 
-> Provide drm_atomic_helper_sro_install_state(), a default
-> &drm_mode_config_helper_funcs.atomic_sro_install_state implementation
-> that resets the vblank state of the CRTCs, calls the
-> atomic_sro_install_state hook of each object, and replaces the state of
-> the object with the one that was read out.
+> diff --git a/include/drm/drm_atomic_state_readout_helper.h b/include/drm/=
+drm_atomic_state_readout_helper.h
+> index 0a5d3083342c6..7eac80b8ff0b1 100644
+> --- a/include/drm/drm_atomic_state_readout_helper.h
+> +++ b/include/drm/drm_atomic_state_readout_helper.h
+
+[ ... ]
+
+> @@ -41,4 +51,245 @@ int drm_atomic_helper_sro_check_state(struct drm_atom=
+ic_sro_state *state);
+>  int drm_atomic_helper_sro_readout_state(struct drm_device *dev);
+>  void drm_atomic_helper_sro_install_state(struct drm_atomic_sro_state *st=
+ate);
+> =20
+> +void __printf(4, 5)
+> +drm_atomic_helper_print_state_mismatch(struct drm_printer *p,
+> +				       const char *name,
+> +				       const char *field,
+> +				       const char *format, ...);
+> +
+> +#define STATE_CHECK_BOOL(r, p, n, sa, sb, f)				\
 
 [Severity: Low]
-Does this invert the order in drm_atomic_helper_sro_install_state()?  The
-implementation destroys the old state and assigns obj->state before
-calling the per-object atomic_sro_install_state() hook, matching the
-vtable documentation in drm_modeset_helper_vtables.h.  The overview
-comment in drivers/gpu/drm/drm_atomic_state_readout.c has the same
-inversion ("Before doing so").
+Should these 14 STATE_CHECK_* macros carry a DRM_ prefix?  Because
+include/drm/drm_atomic_state_readout_helper.h is a public header, generic
+unprefixed names stay active across every translation unit that includes it
+and risk preprocessor collisions with drivers or other headers.
 
-> diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/=
-gpu/drm/drm_atomic_state_readout_helper.c
-> new file mode 100644
-> index 0000000000000..1f88afa048a0e
-> --- /dev/null
-> +++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
+Prefixing them (for example DRM_STATE_CHECK_* or DRM_SRO_STATE_CHECK_*)
+would avoid collisions and match other public macros in include/drm/.
+
+> +	do {								\
+> +		static_assert(__same_type(sa->f, sb->f),		\
+> +			      __stringify(f) " field types don't match"); \
+> +		static_assert(__same_type(sa->f, bool),			\
+> +			      __stringify(f) " is not a bool");		\
+> +		if (sa->f !=3D sb->f) {					\
+> +			drm_atomic_helper_print_state_mismatch(p,	\
+> +							       n,	\
+> +							       __stringify(f), \
+> +							       "expected %s, got %s", \
+> +							       str_yes_no(sa->f), \
+> +							       str_yes_no(sb->f)); \
+> +			r =3D false;					\
+> +		}							\
+> +	} while (0)
 
 [ ... ]
 
-> +		if (crtc_state->enable !=3D !!crtc_state->connector_mask) {
-> +			drm_warn(dev, "[CRTC:%d:%s] Read out as %s with connector mask %x\n",
-> +				 crtc->base.id, crtc->name,
-> +				 str_enabled_disabled(crtc_state->enable),
-> +				 crtc_state->connector_mask);
-> +			return -EINVAL;
-> +		}
+> +		if (!drm_mode_match(&sa->f, &sb->f,			\
+> +				    DRM_MODE_MATCH_TIMINGS |		\
+> +				    DRM_MODE_MATCH_CLOCK |		\
+> +				    DRM_MODE_MATCH_FLAGS)) {		\
+> +			drm_atomic_helper_print_state_mismatch(p,	\
+> +							       n,	\
+> +							       __stringify(f), \
+> +							       "expected " DRM_MODE_FMT ", got " DRM_MODE_FMT, \
+> +							       DRM_MODE_ARG(&sa->f), \
+> +							       DRM_MODE_ARG(&sb->f)); \
 
 [Severity: Low]
-Should this file include <linux/string_choices.h> for
-str_enabled_disabled()?  Currently it relies on a transitive include.
+Can the unparenthesized sa, sb, and r arguments in all 14 STATE_CHECK_*
+macros misparse caller expressions or evaluate sa and sb multiple times?
+
+Because -> binds tighter than casts or unary &, passing (struct foo *)a
+parses as (struct foo *)(a->f), and passing &a->sub to &sa->f in
+STATE_CHECK_DISPLAY_MODE expands to &&a->sub->f.
+
+Every macro also evaluates sa and sb repeatedly, up to 14 times in
+STATE_CHECK_DISPLAY_MODE via DRM_MODE_ARG().  Capturing (sa) and (sb) once
+in typed locals inside the do { ... } while (0) block and parenthesizing
+(r) =3D false would avoid both problems.
 
 [ ... ]
 
-> +	if (funcs->atomic_sro_install_state)
-> +		funcs->atomic_sro_install_state(state);
-> +
-> +	drm_atomic_sro_state_free(state);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-If a driver omits helper_private->atomic_sro_install_state, can this free
-every read-out state and still return 0?  drm_atomic_sro_can_readout()
-only checks atomic_sro_build_state, and a 0 return causes
-drm_mode_config_create_initial_state() to skip the fallback
-drm_mode_config_create_state(), leaving crtc->state and the other object
-states NULL for a later NULL pointer dereference.  Checking
-atomic_sro_install_state in drm_atomic_sro_can_readout() or returning a
-negative error here would let the fallback path run.
+> +#define STATE_CHECK_S32(r, p, n, sa, sb, f)				\
+> +	do {								\
+> +		static_assert(__same_type(sa->f, sb->f),		\
+> +			      __stringify(f) " field types don't match"); \
+> +		static_assert(__same_type(sa->f, (s32)0),		\
+> +			      __stringify(f) " is not an s32");		\
+> +		if (sa->f !=3D sb->f) {					\
+> +			drm_atomic_helper_print_state_mismatch(p,	\
+> +							       n,	\
+> +							       __stringify(f), \
+> +							       "expected %d, got %d", \
+> +							       sa->f, sb->f); \
+> +			r =3D false;					\
+> +		}							\
+> +	} while (0)
 
 [ ... ]
 
-> +		if (drm_dev_has_vblank(dev)) {
-> +			drm_crtc_vblank_reset(crtc);
-> +
-> +			if (crtc_state->enable)
-> +				drm_calc_timestamping_constants(crtc,
-> +								&crtc_state->adjusted_mode);
-> +		}
-> +
-> +		if (crtc_funcs->atomic_sro_install_state)
-> +			crtc_funcs->atomic_sro_install_state(crtc, crtc_state);
-> +
-> +		drm_mode_copy(&crtc->mode, &crtc_state->mode);
-> +		crtc->enabled =3D crtc_state->enable;
-
-[Severity: Medium]
-Should crtc->mode and crtc->enabled be updated before calling
-crtc_funcs->atomic_sro_install_state()?  When a driver using
-DRM_CRTC_VBLANK_TIMER_FUNCS calls drm_crtc_vblank_on() from that hook
-with drm.vblankoffdelay=3D0, drm_crtc_vblank_start_timer() recomputes the
-timestamping constants from the still-zeroed crtc->mode.  That resets
-vblank->framedur_ns to 0 and starts a 0-ns hrtimer that stops
-immediately while vblank->enabled remains true, stalling later vblank
-waits.
-
-[ ... ]
-
-> +		if (conn->encoder) {
-> +			conn->encoder->crtc =3D NULL;
-> +			conn->encoder =3D NULL;
-> +		}
-> +
-> +		if (conn_state->crtc && conn_state->best_encoder) {
-> +			conn->encoder =3D conn_state->best_encoder;
-> +			conn->encoder->crtc =3D conn_state->crtc;
-> +		}
+> +#define STATE_CHECK_U64(r, p, n, sa, sb, f)				\
+> +	do {								\
+> +		static_assert(__same_type(sa->f, sb->f),		\
+> +			      __stringify(f) " field types don't match"); \
+> +		static_assert(__same_type(sa->f, (u64)0),		\
+> +			      __stringify(f) " is not a u64");		\
+> +		if (sa->f !=3D sb->f) {					\
+> +			drm_atomic_helper_print_state_mismatch(p,	\
+> +							       n,	\
+> +							       __stringify(f), \
+> +							       "expected %llu, got %llu", \
+> +							       sa->f, sb->f); \
+> +			r =3D false;					\
+> +		}							\
+> +	} while (0)
 
 [Severity: Low]
-Can updating conn->encoder and encoder->crtc in a single pass clobber a
-newly assigned encoder->crtc?  If an existing state is replaced and an
-encoder moves from a higher-indexed connector to a lower-indexed one,
-the later iteration clears encoder->crtc back to NULL, triggering
-WARN_ON(!connector->encoder->crtc) in
-drm_atomic_helper_update_legacy_modeset_state() on the next modeset.
-Clearing existing links in a first pass before assigning new ones avoids
-this.
+Could the seven scalar macros (STATE_CHECK_S32, STATE_CHECK_S32_X,
+STATE_CHECK_U8, STATE_CHECK_U16, STATE_CHECK_U32, STATE_CHECK_U32_X, and
+STATE_CHECK_U64) share a single internal helper macro?
 
-> +
-> +		/*
-> +		 * The CRTCs are installed first, so the CRTC state
-> +		 * already reflects whether its atomic_sro_install_state
-> +		 * hook took it over.
-> +		 */
-> +		if (conn_state->crtc && conn_state->crtc->state)
-> +			conn->dpms =3D conn_state->crtc->state->active ?
-> +				DRM_MODE_DPMS_ON : DRM_MODE_DPMS_OFF;
-
-[Severity: Medium]
-Does this leave conn->dpms set to DRM_MODE_DPMS_ON (0) for unbound
-connectors?  Zero-allocated connectors start with conn->dpms =3D=3D 0
-because drm_connector_init_only() does not initialize it, so without an
-else branch setting DRM_MODE_DPMS_OFF, unused connectors report On in
-sysfs dpms_show() and through the DPMS connector property until a later
-modeset.
+They repeat the same comparison and mismatch-reporting block, differing only
+in the integer type, type description string, and format specifier.
+Factoring them through one helper parameterized by those three would drop
+the duplicated boilerplate and keep future updates in one place.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
-readout-v12-0-fa96143f4e5b@kernel.org?part=3D7
+readout-v12-0-fa96143f4e5b@kernel.org?part=3D11
