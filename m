@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E609606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E6E606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTrWoD0t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVzjS60k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 058C710EB91;
-	Fri, 18 Dec 2026 23:32:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69B0510EB91
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:32:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0F4810F2DB;
+	Fri, 18 Dec 2026 23:32:47 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 255E210F273
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:32:41 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 52F6741714;
- Fri, 18 Dec 2026 23:32:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C9B1F000DD;
- Fri, 18 Dec 2026 23:32:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 66ABB61403;
+ Fri, 18 Dec 2026 23:32:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57FD1F000D9;
+ Fri, 18 Dec 2026 23:32:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797636745;
- bh=UPBSAJWklMuNK5kX/ErOdxlfBb7Rj4IaQTKPaX3tinI=;
+ s=k20260515; t=1797636760;
+ bh=9A9UomshiwkujcWhqzT9joRTlGHQd2TnvmYgkXlJ2fE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CTrWoD0tdpNJlU7tLbOCmRKCw93yH4fhiOI2oUS+QKqCf8BjgWnjfjXsJCFPTturk
- /M6no2Hgr8/JKSiok0d3Ljx9TMqi7Ge+wfUEf6QXFxaXeCSaRvqAIAWR8PqUbbov/b
- UR8cA02QfTzeXereLNBVHjbfdZQNDidCvwSJG6xnsVkgzfrjwPusvLoPP847bpb1YM
- urTZtrR6z9FIQzfk9M3kieiEdTXwhmvj1FZKReWL8L04iPugqPvtG4hT/51U5CupYx
- fG1p2ThjqMmiDdJxeHlgU9CcWUcMnsHQ0hEZZCCUsMVFsSmq3OZC55l0WdmyXwxGwk
- YMZ2/Xh6NGP7Q==
-Message-ID: <sashiko-outbox-278797@kernel.org>
+ b=JVzjS60kFEOKIz5zJLLXwsQq3n3/zLOu2GLoI8bmmFnApKQxAYy6nIt61em66yktW
+ oG28PdpJ20H99Fj+qeTIiqceKyGnmUgeRZxgVazVnSnakcciUnwBOlw1UlbbWG3ECz
+ NfOtQmH+s56w1FurttVww4QGHwYNn/VGe/IkHabVvM0SLUQdpUqDfjbsU2q05eHbL/
+ PPrb+KsXUuUmlNIc0yaMCsIY6la+jt0Mj9LUqjeryOxeQkAKYcakad3dZWySDd1Eev
+ e0X5oEPbupDBsOy/i+L6LW+y8RLj5FonX3KV0ZC0v8JbLvLfMQF0FZlUUscUXzrdlr
+ tetOsk0Jz7asg==
+Message-ID: <sashiko-outbox-278798@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 44/70] pmdomain: qcom: cpr3-cpu: add MSM8996Pro support
+Subject: Re: [PATCH v16 47/70] dt-bindings: cpufreq: Add MSM8998 and
+ SDM630/SDM660 CPUFREQ HW
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-44-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-47-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-44-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-47-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:32:24 +0000
+Date: Fri, 18 Dec 2026 23:32:39 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,87 +62,85 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pmdomain: qcom: leaked bypass_count in cpr3_cpu_ldo_init()
-  error paths
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: cpufreq: mandates assigned-clocks with hardcoded
+  300 MHz rate
+- [Low] dt-bindings: cpufreq: #clock-cells omitted from required and
+  examples
 --
 
-commit a452803fd0d0cea066c653d610a952d6d51000b0
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit bc05652d2b6114780220a82c2b5f93e4b9368ba2
+Author: Konrad Dybcio <konradybcio@kernel.org>
 
-pmdomain: qcom: cpr3-cpu: add MSM8996Pro support
+dt-bindings: cpufreq: Add MSM8998 and SDM630/SDM660 CPUFREQ HW
 
-This commit adds MSM8996Pro support to the Qualcomm CPU CPR3 driver,
-including the Pro corner and fuse adjustment tables, fused voltage
-offsets for the CPU bus fabric, and hardware clock recalibration delay
-programming.
+This commit adds a Device Tree binding schema for the first-generation
+Qualcomm CPUFREQ HW engine on MSM8998, SDM630, and SDM660, describing the
+frequency domain, OSM, RCG, and ACD register regions along with its clocks
+and speed bin nvmem cell.
 
-> diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr=
-3-cpu.c
-> index af7799d58047f..f27b66e925e4e 100644
-> --- a/drivers/pmdomain/qcom/cpr3-cpu.c
-> +++ b/drivers/pmdomain/qcom/cpr3-cpu.c
-
-[ ... ]
-
-> @@ -1979,8 +2070,227 @@ static const struct cpr3_cpu_desc msm8996_cpu_des=
-c =3D {
+> diff --git a/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufr=
+eq-hw.yaml b/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufreq=
+-hw.yaml
+> new file mode 100644
+> index 0000000000000..118d00e1b1833
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufreq-hw.y=
+aml
 
 [ ... ]
 
-> +static const struct cpr3_cpu_domain_desc msm8996pro_cpu_domains[] =3D {
-> +	/* Power cluster */
-> +	{
-> +		.thread =3D 0,
+> +  assigned-clocks:
+> +    items:
+> +      - description: 300MHz LUT[0] entry clock source (CPU SMUX clock)
+> +
+> +  assigned-clock-rates:
+> +    items:
+> +      - const: 300000000
+
+[Severity: Low]
+Does this schema need to constrain and require assigned-clocks and
+assigned-clock-rates?
+
+Core dtschema already allows assigned-clock-* properties on any node with
+clocks.  Hardcoding const: 300000000 and requiring a single assigned-clocks
+entry locks an OS clock-rate policy into the DT ABI for a clock already
+supplied as the alternate clock in clocks.
+
+This also prevents DTS files from omitting assigned-clocks or adding other
+assigned clocks.  Dropping both from properties and required would let core
+dtschema handle them as optional properties.
 
 [ ... ]
 
-> +		.ldo_supply =3D "pwrcl-ldo",
-> +		.ldo_min_headroom_uV =3D 80000,
-> +		.cluster =3D 0,
-> +		.mem_acc_mask =3D GENMASK(1, 0),
-> +		.mem_acc_low =3D 2,
-> +	},
-> +	/* Performance cluster */
-> +	{
-> +		.thread =3D 1,
+> +  '#freq-domain-cells':
+> +    const: 1
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - clocks
+> +  - clock-names
+> +  - assigned-clocks
+> +  - assigned-clock-rates
+> +  - nvmem-cells
+> +  - nvmem-cell-names
+> +  - '#freq-domain-cells'
 
-[ ... ]
+[Severity: Low]
+Should '#clock-cells' also be listed in required and shown in the example?
 
-> +		.ldo_supply =3D "perfcl-ldo",
-> +		.ldo_min_headroom_uV =3D 130000,
-> +		.cluster =3D 1,
-> +		.mem_acc_mask =3D GENMASK(3, 2),
-> +		.mem_acc_low =3D 2 << 2,
-> +	},
-
-[Severity: Medium]
-Can cpr3_cpu_ldo_init() (added in commit "pmdomain: qcom: cpr3-cpu: run the
-CPU clusters from their LDOs") leak rdev->bypass_count on the cluster LDO
-regulators when probe fails or defers?
-
-If devm_regulator_get_optional() returns -EPROBE_DEFER for perfcl-ldo after
-pwrcl-ldo has already called regulator_allow_bypass(ldo, true), neither
-cpr3_cpu_ldo_init() nor cpr3_cpu_ldo_remove() calls
-regulator_allow_bypass(ldo, false) before devres releases the regulator.
-
-destroy_regulator() in drivers/regulator/core.c decrements rdev->open_count
-without decrementing rdev->bypass_count when regulator->bypass is still set,
-so on a later successful probe rdev->bypass_count becomes 2 while
-rdev->open_count is 1.
-
-When cpr3_cpu_ldo_enter() later calls regulator_allow_bypass(dom->ldo, fals=
-e),
-rdev->bypass_count drops to 1 (matching rdev->open_count), so
-kryo_ldo_set_bypass() is skipped while returning 0.  The driver then sets
-dom->ldo_on =3D true and updates APCC_MEM_ACC while the cluster stays in BH=
-S.
-
-Calling regulator_allow_bypass(ldo, false) on the error paths in
-cpr3_cpu_ldo_init() and in cpr3_cpu_ldo_remove() (or via a devm action)
-would keep rdev->bypass_count balanced.
+This is a new binding with no legacy DTBs to preserve, and the hardware acts
+as a CPU clock provider.  Leaving '#clock-cells' optional lets DTS nodes om=
+it
+#clock-cells =3D <1> without dtbs_check flagging it, which prevents clock
+consumers from referencing the provider without updating the DTS.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D44
+16-0-34de6f321794@oss.qualcomm.com?part=3D47
