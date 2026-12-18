@@ -2,46 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBC3606A331
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF15606A337
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ2qGFy2
+	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=F53HSI1G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B85310E339;
-	Fri, 18 Dec 2026 11:49:09 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6DB9610E339
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:49:03 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1C18345994;
- Fri, 18 Dec 2026 11:49:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93EE1F008B0;
- Fri, 18 Dec 2026 11:49:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797594543;
- bh=QCSMvVj1CPO+1Q7j3JyrGe9XQMBjtws9WAMtu7uL1u0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=lQ2qGFy2f835ujH6HIKoRY+dI8P8a4G3O+RTdZl7bNyCbYwi7aWxX264976jMSMCP
- WdjshEuypRZnv4seTyjj7n0PgXQ51em/XnWPxn/llfdEAVpIJNAhPKww1DYBnhrtt2
- mOMBjTD1OqkK+LsY5vAagO9X67EQxoeWbkKNBScHAQlw0yFiyexvH2HbJiw56ZzILO
- ycmVXr7/OqWWs0YSM26o050cmeB8KOM+HuaEIcLgBaogm5ouhyUZXo51BvTtsgQINQ
- oJM+kkcgk51sng0SNWr0uTGuuAMG3OpjOnE/OPHjDpHzvNmjfOtVWBL01dQUSOQ8R2
- fAsCSNgU2OFmg==
-Message-ID: <sashiko-outbox-277505@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
- output driven by several DUs
-To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67C7B10F111;
+	Fri, 18 Dec 2026 11:49:29 +0000 (UTC)
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20BA310F111
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:49:22 +0000 (UTC)
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <j@gnu.org>)
+ id 1xeWSe-0006NU-OJ; Fri, 18 Dec 2026 06:49:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+ s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+ From; bh=InB0ZLMZ4770ji8UMNJq5JIWWkCGGojI2A7ryYQ8ymY=; b=F53HSI1Gkxmh1W0HrUK0
+ tErNBGbdSungX+6Ta3A6reslJyYWvEKNodOXMxgEQigNSZMBUcSFdHy3HawCtPD7oIqILxDUxjOly
+ 9SCEVjlsXDAeCGHhikR+q/h8+E/KlLVK08hc8ztWkuzVU43B4OHcgwEuMGR6q+KPATtL3G6Yfb6Xw
+ jaX5qI/rGV5c0OtGvTEO4y+GxM9FWE+X0HmnSP5lVBXulEGh4UOuckMbApdse6aZpjc54q1LZkRA2
+ XL2Af9yK6wf9dqK0ePcKAOubJ7Y4QMjVlBdlB81UzBNAv9EJLf0vnTTsFbFz73NhNW6qZA39EVG/F
+ q81YUfzmcisWnw==;
+From: Anush V <j@gnu.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v5 1/3] fbcon: Keep a framebuffer's blank state in step
+ with the console
+In-Reply-To: <sashiko-outbox-277414@kernel.org>
+Date: Fri, 18 Dec 2026 17:18:45 +0530
+Message-ID: <874icaajxe.fsf@gnu.org>
+References: <cover.1797587418.git.j@gnu.org>
+ <70c1e3d40cb8a88a1df81b41bd9b3366c6242e62.1797587418.git.j@gnu.org>
+ <sashiko-outbox-277414@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:49:02 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,98 +49,29 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/rz-du: rzg2l_du_encoder_init() reuses failed
-  connector-less encoder
-- [Medium] drm: rz-du: rzg2l_du_modeset_init_finish() sets all encoders
-  as clones
---
+> From: sashiko-bot@kernel.org
+> Date: Fri, 18 Dec 2026 11:10:01 +0000
+>
+> [Severity: High]
+> Can this leak backlight_device.use_count across framebuffer
+> unregistration?
 
-commit bae6f9f0ee84db09c02985f4d6d722232c3ff7d6
-Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Yes, and it comes from reading fb_info's blank: register_framebuffer()
+marks a framebuffer with an fb_blank powered down, so fbcon_switch()
+unblanks it when fbcon takes it over, which fbcon didn't do before. The
+ep93xx-fb, ssd1307fb and au1200fb findings and the extra commit come from
+the same call, and recording the unblank before fb_blank() succeeds
+leaves the two states out of step when it fails.
 
-drm: renesas: rz-du: Share the encoder of an output driven by several DUs
+I'll rework this patch for v6 so that a takeover calls no fb_blank(), and
+fbcon's state follows fb_blank()'s result.
 
-This commit allows multiple DU instances sharing a DRM device to share an
-encoder when they connect to the same drm_bridge, adding the second
-instance's CRTC to possible_crtcs instead of trying to attach the bridge
-again.
-
-> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/g=
-pu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> index 9bbeea9403d2f..e147db784785a 100644
-> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> @@ -129,6 +129,20 @@ int rzg2l_du_encoder_init(struct rzg2l_du_device  *r=
-cdu,
->  			return -EPROBE_DEFER;
->  	}
-> =20
-> +	/*
-> +	 * A bridge can only be attached to one encoder. If another DU instance
-> +	 * has already attached it, add this instance's CRTC to that encoder and
-> +	 * reuse its connector. bridge->dev and bridge->encoder are set by
-> +	 * drm_bridge_attach() and stay valid until the DRM device is released.
-> +	 */
-> +	if (bridge->dev =3D=3D rcdu->ddev && bridge->encoder) {
-> +		const struct rzg2l_du_output_routing *route =3D
-> +			&rcdu->info->routes[output];
-> +
-> +		bridge->encoder->possible_crtcs |=3D route->possible_outputs << rcdu->=
-index;
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Can this reuse an encoder whose connector creation failed on the first DU
-instance?
-
-If drm_bridge_connector_init() fails after drm_bridge_attach() succeeds on
-the first DU, bridge->dev and bridge->encoder remain set and
-rzg2l_du_encoders_init() skips non-EPROBE_DEFER errors.
-
-The second DU then matches this check, extends possible_crtcs on the
-connector-less encoder, and returns 0.  That increments num_encoders and
-can let rzg2l_du_modeset_init_du() succeed instead of failing with -EINVAL
-when the shared output is the second DU's only enabled output.
-
-> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/d=
-rm/renesas/rz-du/rzg2l_du_kms.c
-> index ab99c17edf58c..ec2b7eb6d3c07 100644
-> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> @@ -481,7 +481,7 @@ int rzg2l_du_modeset_init_finish(struct drm_device *d=
-ev)
->  		const struct rzg2l_du_output_routing *route =3D
->  			&rcdu->info->routes[renc->output];
-> =20
-> -		encoder->possible_crtcs =3D route->possible_outputs << rcdu->index;
-> +		encoder->possible_crtcs |=3D route->possible_outputs << rcdu->index;
->  		encoder->possible_clones =3D (1 << num_encoders) - 1;
-
-[Severity: Medium]
-Does setting encoder->possible_clones to all encoders still hold once a
-DRM device has multiple DU instances?
-
-On multi-DU SoCs such as RZ/G3E, exclusive outputs on different DUs have
-disjoint possible_crtcs masks and cannot clone a CRTC together.
-DRM_IOCTL_MODE_GETENCODER exposes possible_clones to userspace, so this
-advertises impossible clone pairings against the drm_encoder contract.
-
-Populating possible_crtcs for all encoders first and only setting clone
-bits for encoders that share a CRTC (or leaving possible_clones as 0 if
-cloning is not supported) would keep the UAPI accurate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797591758.gi=
-t.tommaso.merciai.xr@bp.renesas.com?part=3D8
+Anush
