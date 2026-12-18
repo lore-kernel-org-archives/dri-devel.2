@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16706606A686
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D63606A33D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sECxGFI5
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NFwJfTyj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2361B1139B2;
-	Fri, 18 Dec 2026 18:30:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1EFC211399F;
+	Fri, 18 Dec 2026 18:30:29 +0000 (UTC)
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8F491139AB
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:30:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6705B1139A2
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:30:13 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id ABFED4E41A28;
- Fri, 18 Dec 2026 18:29:59 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 26A7E4E41A28;
+ Fri, 18 Dec 2026 18:30:12 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 78712608AB;
- Fri, 18 Dec 2026 18:29:59 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id E27386044E;
+ Fri, 18 Dec 2026 18:30:11 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 83DA7103C1006; Fri, 18 Dec 2026 19:29:48 +0100 (CET)
+ with ESMTPSA id 59019103C1945; Fri, 18 Dec 2026 19:29:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618594; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618603; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=47PGCUaPQd58I9RmdZJSnMmgeT1sipkPtrRQ8v9zTeM=;
- b=sECxGFI5nnRW0RtEDqIZsOrC/1jFSfKNCl8WJOiRFJg9IJFpSYq2DAwzcxeP5c0PqNQ2RP
- B8htzt/9OReeSJF3rRJuDBkduor6mREqick/JVW24MbE2Yw5bx0hzZwTJF11TY084TyY/w
- g7dKkKOVmhpbADAGNErahGGwLdJ0FD04v8b4NNR8nxqy/RrpOf/K780IcNV9/ZDkeikqAv
- NiQXNIZlD2jofvfaVkG13vssNvebRwWtW45cby65x3V/gM4XTP/a32zo4EUorjGKbijGu4
- aqvmE57nOrgdEfSvOFXGYXcaDmE7Wq1/3142vEeDFYhJp10/4iVJ0bzoQQCEtw==
+ bh=QLmUMxtJN28kM3TcKoh42si9Aevf7hrXUq9SL6GlbF8=;
+ b=NFwJfTyjHyFB4kaIcFHbPE9q+TA2v4cgPCV2ebBEd6MfkouVd3B7EFp8YAJIwQ7oE1fdq8
+ kY7aUCmR/OIvO6/UEQ7T+mVqTHt041uPri659fZtRcbP1MNMvSlIWv6T/cb4bxTsa8FJEM
+ kCAOC+qYFg7i0YbCAhbxHweiZIg4RS4/0w490oyoPTIqT4uSjKOJtffrHbyFo1ICWMWXCO
+ XvCmPRjKxn1FuD2FLv3mqiq1iXIvW0hq7FKbXpOt/M+puuedyTaCQNndg7uZmAnGAgug6b
+ 1Dmi37ywfjhCyNjzjrxM1kwMcLHyQ5DsaOU16NYUhUnOivmKLqOOqL+w+jQ7Dw==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:01 +0100
-Subject: [PATCH v8 12/42] drm/vkms: Reference-count vkms_config and
- vkms_config_connector
+Date: Fri, 18 Dec 2026 19:28:02 +0100
+Subject: [PATCH v8 13/42] drm/vkms: Add KUnit test for device lifecycle
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-12-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-13-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -63,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12779;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9913;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=1W/gSv0IfG0K9aggaBh25WulUKZJm1MujPtjd6L3wBs=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs38yPtj+MW5j1f7DUS2ypezXeGZu+AiJXAq
- CUxhA3ghI+JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOK4NxAAprVJTEwB+kYT5JogFWb8VY9wUCWPpl8
- paqCRSqCqy1FbiDscPjtGD9crPj19I7GcvXAfi/EtbLLv+e1K/QCZ7FeYzNbn0JGz1immnMApvq
- 1y5p36eMVYvkZSjqAeW3I+WBfZb6kqp6wle2qUizsunyKhi0G89/eTGw1viTmm4Kxe4AEUVDpVI
- AyeNnfm8YOP2umbWkjqSq6bV6B0E2KN7sRJEQ4pmC0U5aAqwn6YIIQxs3wPXTNqm0UKWmF9MMW0
- DMCOm/HV30Cgw37BF6BQT+daDAqGvmI2BolTmCkoBjdMCXsLm4EiSeXDLkAxOrQoNoz9ViYwvDS
- Sr+rLFZXR8m8OxH3p4U/NwLim6YM7LtXFZ2+RbjcB84x4Wec6069xGl7MUZJsoZywrp9+FkqTFo
- 7uobOjs9W2t0lwKqgVXM1lms0QxNzbIvDHr11Oqu7Zt435O/6oJBDjcUaTaGRoNUe+k7Hyw7sft
- TFUXqSekfvGuO54Sbx2S+RrpHcSb/oOj0WH38s/MnexHd9Et5aQeYdlT8cvykJmsciJgToPqAE3
- snrYvQrfPXHXaDwPyLsG7sCUVyMtuOKzpMyzbqCWUrYyFZU8jIiKxYErpSm6FDWudN5BOovzXtP
- Q7CKbtiyHBHJB8LPJmS+6WFjfHDcoIVl9BdkBmPgCopiVMlgZtAY=
+ bh=ISUqhlYcikNVDrwhc0gtghkTF/Wp5jPBHKjf/zo9JbM=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3tzlijK14F5lzbkiowKpl7XytAfmVJyRqT
+ zaqM+epM1mJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIYPw//ZRnL652bA4JLtVmLpNGYoIqtoAL3m4t
+ 1jCwffBecU7ogKakRkLIEqPEODokvcuGLTwFpGwT+bp22ru2jGkajpWeir/FSjix+BSfCHMsHTV
+ vKrMJAQVU77VQM51r2Q5pVb9K+uxrc1fsrg8hXesw4UDFRHx8pO+FsE0iQa1tMDqJ6CcN5CgvAn
+ KiPydJaAXaXaf5ANg1Qw7e0wXSdzNA76HB5JTHlPMSUl7hcacKb/6G7/OmxOeJdPMQXjsymVk31
+ jyqFOoHSyylTYbWPPX9d87Hv9oUtqqRbfjnZSRd+b22+RT17b8k8PvXecNY6YH170SM391kVwZf
+ ezPyUjJQqATQZkrNn2v7A/kBBy+fNBTZKsxiwRiLEVg07zIUqti/+5OA2RxHUs34cJgxlzm6fmy
+ DYFkKjZB5Zd/B27O68x5Je+RqKbiOcxKWRBM2ZoXp2PGaZbUaialB6BshesUVeYq+xnlQu9jl3D
+ 1mvM08UshxjFoM4AAgzctu2Mb8S69M2+Fx0yfAoB75kNBM55XDerK3bwUsFJgNTaOQF81zUhyXF
+ tSKZDXXGvoGBdtTerJy9mTV1prZuvknPt7p0lIRn/tDmaveAMO9DtZvaHGWdYPnH3XV8ipA8Zjz
+ LACVm8BsQAnhQ8f2SB5E6R1ryifsEbv+ucJhoIG5XtM/O8ei9WTk=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -100,354 +99,328 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The configuration objects are referenced from places with independent
-lifetimes: connectors keep a pointer to their vkms_config_connector, the
-DRM device outlives the configfs view, and userspace can delete a
-configfs directory while the device is still running. Freeing a
-configuration when its configfs representation disappears can therefore
-lead to use-after-free.
-
-Add explicit get/put references to vkms_config and vkms_config_connector:
-a configuration destroyed while still referenced is detached and kept
-alive until its last reference is dropped.
-
-The connectors list owns the initial reference of each connector (taken by
-kref_init() in vkms_config_create_connector()). A connector does not take
-a reference on its configuration at creation time: the configuration
-already owns the connector through config->connectors, so the opposite
-reference would create a cycle that plain krefs cannot reclaim. Instead,
-vkms_config_destroy_connector() pins the configuration when the connector
-is detached, so a connector which outlives its configuration keeps it
-alive until its own last put.
+The configuration objects are now reference-counted and their lifetime is
+driven by explicit get/put calls. Add tests aiming to spot UAF and leaks
+using KASAN.
 
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-Fixes: e822da2d6a205b79429509e111415a0a04864c05 ("drm/vkms: Add dev_lock to protect creation/deletion of vkms devices")
 ---
- drivers/gpu/drm/vkms/vkms_config.c | 70 ++++++++++++++++++++++++++++++++++----
- drivers/gpu/drm/vkms/vkms_config.h | 49 +++++++++++++++++++++++++-
- drivers/gpu/drm/vkms/vkms_drv.c    | 32 +++++++++++------
- 3 files changed, 134 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/vkms/tests/Makefile              |   3 +-
+ drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c | 264 +++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_drv.c                  |   3 +
+ 3 files changed, 269 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 31671dc09223..cccb5e0dc800 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -9,6 +9,8 @@
+diff --git a/drivers/gpu/drm/vkms/tests/Makefile b/drivers/gpu/drm/vkms/tests/Makefile
+index d4d9ba8d4c54..a7810a12c9c8 100644
+--- a/drivers/gpu/drm/vkms/tests/Makefile
++++ b/drivers/gpu/drm/vkms/tests/Makefile
+@@ -3,6 +3,7 @@
+ vkms-kunit-tests-y := \
+ 	vkms_config_test.o \
+ 	vkms_format_test.o \
+-	vkms_color_test.o
++	vkms_color_test.o \
++	vkms_lifecycle_test.o \
  
- #include "vkms_config.h"
- 
-+static void vkms_config_connector_release(struct kref *ref);
+ obj-$(CONFIG_DRM_VKMS_KUNIT_TEST) += vkms-kunit-tests.o
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+new file mode 100644
+index 000000000000..acfee0a6361f
+--- /dev/null
++++ b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+@@ -0,0 +1,264 @@
++// SPDX-License-Identifier: GPL-2.0+
 +
- struct vkms_config *vkms_config_create(const char *dev_name)
- {
- 	struct vkms_config *config;
-@@ -27,6 +29,7 @@ struct vkms_config *vkms_config_create(const char *dev_name)
- 	INIT_LIST_HEAD(&config->crtcs);
- 	INIT_LIST_HEAD(&config->encoders);
- 	INIT_LIST_HEAD(&config->connectors);
-+	kref_init(&config->refcnt);
- 	mutex_init(&config->lock);
- 	mutex_init(&config->dev_lock);
- 
-@@ -113,8 +116,9 @@ struct vkms_config *vkms_config_default_create(bool enable_cursor,
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_default_create);
- 
--void vkms_config_destroy(struct vkms_config *config)
-+static void vkms_config_release(struct kref *ref)
- {
-+	struct vkms_config *config = container_of(ref, struct vkms_config, refcnt);
- 	struct vkms_config_plane *plane_cfg, *plane_tmp;
- 	struct vkms_config_crtc *crtc_cfg, *crtc_tmp;
- 	struct vkms_config_encoder *encoder_cfg, *encoder_tmp;
-@@ -130,14 +134,33 @@ void vkms_config_destroy(struct vkms_config *config)
- 		list_for_each_entry_safe(encoder_cfg, encoder_tmp, &config->encoders, link)
- 			vkms_config_destroy_encoder(config, encoder_cfg);
- 
--		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link)
--			vkms_config_destroy_connector(connector_cfg);
-+		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link) {
-+			/* The config is dying: drop the list's reference on each connector */
-+			vkms_config_connector_put(connector_cfg);
++#include <kunit/test.h>
++#include <linux/string.h>
++
++#include "../vkms_config.h"
++#include "../vkms_drv.h"
++
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
++
++#define LIFECYCLE_ITERATIONS 50
++#define STRESS_ITERATIONS    500
++
++/*
++ * vkms_init() may already have registered a device named DEFAULT_DEVICE_NAME,
++ * so give each test configuration its own name: vkms_create() fails with
++ * -EEXIST otherwise.
++ */
++static void vkms_lifecycle_test_set_unique_name(struct kunit *test,
++						struct vkms_config *config,
++						const char *name)
++{
++	const char *new_name = kstrdup_const(name, GFP_KERNEL);
++
++	KUNIT_ASSERT_NOT_NULL(test, new_name);
++	kfree_const(config->dev_name);
++	config->dev_name = new_name;
++}
++
++static void vkms_lifecycle_test_create_destroy_default(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_with_overlay(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_with_pipeline(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, true);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_minimal(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(false, false, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_writeback(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(false, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_stress_many_cycles(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < STRESS_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_interleaved_create_destroy(struct kunit *test)
++{
++	struct vkms_config *configs[5];
++	char name[64];
++	int ret, i, j;
++
++	for (j = 0; j < 20; j++) {
++		for (i = 0; i < 5; i++) {
++			configs[i] = vkms_config_default_create(i & 1, i & 2, i & 4, false);
++			KUNIT_ASSERT_NOT_ERR_OR_NULL(test, configs[i]);
++
++			snprintf(name, sizeof(name), "%s-%d", test->name, i);
++			vkms_lifecycle_test_set_unique_name(test, configs[i], name);
++
++			ret = vkms_create(configs[i]);
++			KUNIT_ASSERT_EQ(test, ret, 0);
 +		}
- 	}
- 
- 	mutex_destroy(&config->lock);
- 	mutex_destroy(&config->dev_lock);
- 	kfree_const(config->dev_name);
--	kfree(config);
-+	kfree_rcu(config, rcu);
++
++		for (i = 4; i >= 0; i--) {
++			vkms_destroy(configs[i]);
++			vkms_config_destroy(configs[i]);
++		}
++	}
 +}
 +
-+void vkms_config_get(struct vkms_config *config)
++static void vkms_lifecycle_test_destroy_uncreated_device(struct kunit *test)
 +{
-+	kref_get(&config->refcnt);
++	struct vkms_config *config;
++
++	config = vkms_config_default_create(true, true, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++
++	KUNIT_ASSERT_NULL(test, config->dev);
++
++	vkms_config_destroy(config);
 +}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_get);
 +
-+void vkms_config_put(struct vkms_config *config)
++static void vkms_lifecycle_test_double_destroy(struct kunit *test)
 +{
-+	kref_put(&config->refcnt, vkms_config_release);
++	struct vkms_config *config;
++	int ret;
++
++	config = vkms_config_default_create(true, true, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++	vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++	ret = vkms_create(config);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	vkms_destroy(config);
++	KUNIT_ASSERT_NULL(test, config->dev);
++
++	vkms_config_destroy(config);
 +}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_put);
 +
-+void vkms_config_destroy(struct vkms_config *config)
++static void vkms_lifecycle_test_create_after_destroy(struct kunit *test)
 +{
-+	vkms_config_put(config);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy);
- 
-@@ -613,19 +636,54 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
- 	connector_cfg->config = config;
- 	connector_cfg->status = connector_status_connected;
- 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
-+	/* refcnt starts at 1: this reference is owned by config->connectors */
-+	kref_init(&connector_cfg->refcnt);
- 
-+	vkms_config_get(config);
- 	list_add_tail_rcu(&connector_cfg->link, &config->connectors);
- 
- 	return connector_cfg;
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_connector);
- 
--void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
-+static void vkms_config_connector_release(struct kref *ref)
- {
-+	struct vkms_config_connector *connector_cfg =
-+		container_of(ref, struct vkms_config_connector, refcnt);
- 	xa_destroy(&connector_cfg->possible_encoders);
--	list_del_rcu(&connector_cfg->link);
-+	if (!connector_cfg->unlinked)
-+		list_del_init(&connector_cfg->link);
-+	vkms_config_put(connector_cfg->config);
- 	kfree_rcu(connector_cfg, rcu);
- }
++	struct vkms_config *config;
++	int ret, i;
 +
-+struct vkms_config_connector *vkms_config_connector_get(struct vkms_config_connector *connector_cfg)
-+{
-+	kref_get(&connector_cfg->refcnt);
-+	return connector_cfg;
++	for (i = 0; i < 20; i++) {
++		config = vkms_config_default_create(true, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
 +}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_get);
 +
-+void vkms_config_connector_put(struct vkms_config_connector *connector_cfg)
++static void vkms_lifecycle_test_connector_ref_outlives_config(struct kunit *test)
 +{
-+	kref_put(&connector_cfg->refcnt, vkms_config_connector_release);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_put);
++	struct vkms_config_connector *connector_cfg;
++	struct vkms_config *config;
 +
-+void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
-+{
-+	/*
-+	 * Pin the config, then unlink and drop the list's reference. If this
-+	 * was the last connector reference the release callback runs right
-+	 * here, so it must not walk config->connectors (already unlinked)
-+	 * nor free the config (pinned). list_del_rcu() because a concurrent
-+	 * dump may still be walking this connector.
-+	 */
-+	vkms_config_get(connector_cfg->config);
-+	list_del_rcu(&connector_cfg->link);
-+	connector_cfg->unlinked = true;
++	config = vkms_config_default_create(false, false, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++	KUNIT_ASSERT_FALSE(test, list_empty(&config->connectors));
++
++	connector_cfg = list_first_entry(&config->connectors,
++					 struct vkms_config_connector, link);
++
++	/* Simulate the rmdir while DRM hold the device */
++	vkms_config_connector_get(connector_cfg);
++	vkms_config_destroy_connector(connector_cfg);
++	vkms_config_destroy(config);
++
++	/* The connector must survive, detached from the configuration. */
++	KUNIT_EXPECT_EQ(test, kref_read(&connector_cfg->refcnt), 1);
++	KUNIT_EXPECT_TRUE(test, connector_cfg->unlinked);
++
++	/* Last reference: connector and configuration are freed here. */
 +	vkms_config_connector_put(connector_cfg);
 +}
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_connector);
- 
- int __must_check vkms_config_connector_attach_encoder(struct vkms_config_connector *connector_cfg,
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index f2654457f651..86e7bd6a268f 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -3,9 +3,13 @@
- #ifndef _VKMS_CONFIG_H_
- #define _VKMS_CONFIG_H_
- 
-+#include <linux/cleanup.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
--#include <linux/rculist.h>
- #include <linux/mutex.h>
-+#include <linux/rculist.h>
-+#include <linux/rcupdate.h>
-+#include <linux/string.h>
- #include <linux/types.h>
- #include <linux/xarray.h>
- 
-@@ -26,6 +30,8 @@
-  * @dev_lock: Serializes vkms_create and vkms_destroy without locking the whole
-  *            configuration. Mandatory lock order: @dev_lock then @lock.
-  * @dev: Used to store the current VKMS device. Only set when the device is instantiated.
-+ * @refcnt: Reference counter, starts at 1 (owned by the creator)
-+ * @rcu: RCU head for deferred freeing of this object
-  */
- struct vkms_config {
- 	const char *dev_name;
-@@ -36,6 +42,8 @@ struct vkms_config {
- 	struct mutex lock;
- 	struct mutex dev_lock;
- 	struct vkms_device *dev;
-+	struct kref refcnt;
-+	struct rcu_head rcu;
- };
- 
- /**
-@@ -119,10 +127,14 @@ struct vkms_config_encoder {
-  * @config: The vkms_config this connector belongs to
-  * @status: Status (connected, disconnected...) of the connector
-  * @possible_encoders: Array of encoders that can be used with this connector
-+ * @unlinked: Set when the connector was unlinked from config->connectors
-+ *            by vkms_config_destroy_connector()
-  * @connector: Internal usage. This pointer should never be considered as valid.
-  *             It can be used to store a temporary reference to a VKMS connector
-  *             during device creation. This pointer is not managed by the
-  *             configuration and must be managed by other means.
-+ * @refcnt: Reference counter, starts at 1 (owned by config->connectors). The
-+ *          object is freed only after an RCU grace period
-  */
- struct vkms_config_connector {
- 	struct list_head link;
-@@ -131,9 +143,12 @@ struct vkms_config_connector {
- 
- 	enum drm_connector_status status;
- 	struct xarray possible_encoders;
-+	bool unlinked;
- 
- 	/* Internal usage */
- 	struct vkms_connector *connector;
 +
-+	struct kref refcnt;
- };
- 
- /**
-@@ -227,6 +242,23 @@ struct vkms_config *vkms_config_default_create(bool enable_cursor,
- 					       bool enable_overlay,
- 					       bool enable_plane_pipeline);
- 
-+/**
-+ * vkms_config_get() - Acquire a reference to a VKMS configuration
-+ * @config: vkms_config to acquire a reference to
-+ */
-+void vkms_config_get(struct vkms_config *config);
++static struct kunit_case vkms_lifecycle_test_cases[] = {
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_default),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_overlay),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_pipeline),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_minimal),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_writeback),
++	KUNIT_CASE(vkms_lifecycle_test_stress_many_cycles),
++	KUNIT_CASE(vkms_lifecycle_test_interleaved_create_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_destroy_uncreated_device),
++	KUNIT_CASE(vkms_lifecycle_test_double_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_create_after_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_connector_ref_outlives_config),
++	{}
++};
 +
-+/**
-+ * vkms_config_put() - Release a reference to a VKMS configuration
-+ * @config: vkms_config to release the reference from
-+ *
-+ * When the last reference is released, the configuration and all its
-+ * sub-components are freed.
-+ */
-+void vkms_config_put(struct vkms_config *config);
++static struct kunit_suite vkms_lifecycle_test_suite = {
++	.name = "vkms-lifecycle",
++	.test_cases = vkms_lifecycle_test_cases,
++};
 +
-+DEFINE_FREE(vkms_config_put, struct vkms_config *, if (_T) vkms_config_put(_T));
++kunit_test_suite(vkms_lifecycle_test_suite);
 +
- /**
-  * vkms_config_destroy() - Free a VKMS configuration
-  * @config: vkms_config to free
-@@ -462,6 +494,21 @@ void vkms_config_encoder_detach_crtc(struct vkms_config_encoder *encoder_cfg,
-  */
- struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *config);
- 
-+/**
-+ * vkms_config_connector_get() - Acquire a reference to a connector configuration
-+ * @connector_cfg: Connector configuration to acquire a reference to
-+ */
-+struct vkms_config_connector *
-+vkms_config_connector_get(struct vkms_config_connector *connector_cfg);
-+
-+/**
-+ * vkms_config_connector_put() - Release a reference to a connector configuration
-+ * @connector_cfg: Connector configuration to release the reference from
-+ *
-+ * When the last reference is released, the connector configuration is freed.
-+ */
-+void vkms_config_connector_put(struct vkms_config_connector *connector_cfg);
-+
- /**
-  * vkms_config_destroy_connector() - Remove and free a connector configuration
-  * @connector_cfg: Connector configuration to destroy
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("KUnit test for VKMS device lifecycle, aiming to catch UAF and memory issues");
 diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index d25fb0d63bbf..7e4ae3ac0841 100644
+index 7e4ae3ac0841..acce85230544 100644
 --- a/drivers/gpu/drm/vkms/vkms_drv.c
 +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -160,8 +160,12 @@ static int __vkms_create(struct vkms_config *config)
- 	struct vkms_device *vkms_device;
- 	const char *dev_name;
- 	size_t num_crtcs;
-+	/* The device keeps the config alive for its whole lifetime */
-+	struct vkms_config *cfg __free(vkms_config_put) = config;
- 
--	dev_name = vkms_config_get_device_name(config);
-+	vkms_config_get(cfg);
-+
-+	dev_name = vkms_config_get_device_name(cfg);
- 	fdev = faux_device_create(dev_name, NULL, NULL);
- 	if (!fdev)
- 		return -ENODEV;
-@@ -178,8 +182,9 @@ static int __vkms_create(struct vkms_config *config)
- 		goto out_devres;
- 	}
- 	vkms_device->faux_dev = fdev;
--	vkms_device->config = config;
--	config->dev = vkms_device;
-+	vkms_device->config = no_free_ptr(cfg);
-+	scoped_guard(mutex, &config->lock)
-+		config->dev = vkms_device;
- 
- 	ret = dma_coerce_mask_and_coherent(vkms_device->drm.dev,
- 					   DMA_BIT_MASK(64));
-@@ -214,7 +219,8 @@ static int __vkms_create(struct vkms_config *config)
- 
- out_devres:
- 	devres_release_group(&fdev->dev, NULL);
--	config->dev = NULL;
-+	scoped_guard(mutex, &config->lock)
-+		config->dev = NULL;
- out_unregister:
+@@ -18,6 +18,7 @@
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_colorop.h>
++#include <kunit/visibility.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_fbdev_shmem.h>
+ #include <drm/drm_file.h>
+@@ -225,6 +226,7 @@ static int __vkms_create(struct vkms_config *config)
  	faux_device_destroy(fdev);
  	return ret;
-@@ -261,21 +267,27 @@ static int __init vkms_init(void)
- 
- static void __vkms_destroy(struct vkms_config *config)
- {
-+	struct vkms_device *vkms_device;
- 	struct faux_device *fdev;
- 
--	if (!config->dev) {
-+	scoped_guard(mutex, &config->lock) {
-+		vkms_device = config->dev;
-+		config->dev = NULL;
-+	}
-+
-+	if (!vkms_device) {
- 		DRM_INFO("vkms_device is NULL.\n");
- 		return;
- 	}
- 
--	fdev = config->dev->faux_dev;
-+	fdev = vkms_device->faux_dev;
- 
--	drm_dev_unregister(&config->dev->drm);
--	drm_atomic_helper_shutdown(&config->dev->drm);
-+	drm_dev_unregister(&vkms_device->drm);
-+	drm_atomic_helper_shutdown(&vkms_device->drm);
- 	devres_release_group(&fdev->dev, NULL);
- 	faux_device_destroy(fdev);
- 
--	config->dev = NULL;
-+	vkms_config_put(config);
  }
++EXPORT_SYMBOL_IF_KUNIT(vkms_create);
+ 
+ int vkms_create(struct vkms_config *config)
+ {
+@@ -289,6 +291,7 @@ static void __vkms_destroy(struct vkms_config *config)
+ 
+ 	vkms_config_put(config);
+ }
++EXPORT_SYMBOL_IF_KUNIT(vkms_destroy);
  
  void vkms_destroy(struct vkms_config *config)
-@@ -297,7 +309,7 @@ static void __exit vkms_exit(void)
- 		return;
- 
- 	vkms_destroy(default_config);
--	vkms_config_destroy(default_config);
-+	vkms_config_put(default_config);
- 	rcu_barrier();
- }
- 
+ {
 
 -- 
 2.56.0
