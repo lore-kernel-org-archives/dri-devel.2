@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351D160A3825
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:13:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465AC606A686
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf+FRX+h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKo0QeLz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27E46113B00;
-	Fri, 18 Dec 2026 23:13:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98164113ADC;
+	Fri, 18 Dec 2026 23:13:13 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B2E5113AC8;
- Fri, 18 Dec 2026 23:12:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 40389113AE3;
+ Fri, 18 Dec 2026 23:12:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C388A46089;
- Fri, 18 Dec 2026 23:12:38 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BCCC2460FA;
+ Fri, 18 Dec 2026 23:12:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635558;
- b=kD69U5mokXa4ExQTBZB7uWpM1+eI5+wKc3PYLFPtyUbnh5TRVEVWJEis6iEuLuemNfiD
- mbpY/yE9I7heCQHVrS14bm9jA/CyOHMZ/8aDIN+H8RNwdxII3GlfDWOqz3Bkr+ojVHa9Q
- qLFpPwM4eefEmcsxXlyIfT8JEJ9+wqt1ik+uKrdBVPYSHdvM18VUAEbXpnfPwxyYgov5T
- itSc8JwTWKJZ1XnEFv4OatKYRBOmTuV0wDINETNRKgDkPHNRKxuo/0sbHmVutPsLJo957
- Cmp6P8UXX7KkykKZiyll//ODug2STjNU11CgDa0aJOcAPRWWgXWzUPG/adDqdsTS7AA==
+ t=1797635569;
+ b=Rr935OLkZml4OXOBy3uMZAipDlzKoFiztCq7umakL+q9/KnuM/fYtaTPtPn3z+wbyqka
+ knME3zYocP1N7AU5sNLn3IA+W2AipZfjmjb1aW9PAgq39vVlyRDuJwIwBpElgfIXqyzWl
+ zjldAirvoaJitYsHJ5fY5ifKo7AGJMdocqITpkXpbTpp3o/IY464dTLycuyZl6KIr5eKq
+ pG++lokEoxYuvrqQDyfWjd0LgKEVRkREEC71MRbj/VRoG9kFVvoa4rbLb5MZGUv0S7Oop
+ oQppDIACnG8R1NSwPPTI0BBvUuv7JPvTkY3FncAREij6RZBrOzxrFHUZ5ZlD/LymgHQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635558;
+ c=relaxed/relaxed; t=1797635569;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=w13baWduZsE0lsdoXZANXqZDxdiCjLFW01+yrcPoOX0=;
- b=TPv9pajjaiRBAQAInqEzhHscqB6A+OANqzz4/0kn33WkWBaVYEcO+yDbBUPYVGAQB5jD
- 4YyKat2m5TSMtSARpRUfQJwNpBiQFYXrZaktI9+gGPeqK+2GMUGHQ56jvEQ9z9LShpY8/
- ybrwxmOcPwRlhuv78zyRxARXOC7/4Zpbh+7Rexl2UeQ+sKDq2wrF4BJE6LkcNiLS1SX+D
- jdfYYRkbvu2p6XFSMXJuAczsC+U99MLWZrXK6QDC/HXS3h2DiLaJKgf4XBbNDlss2in5s
- YUY7oREwc7u2yZxxVQBDaokMPxY3KOu5zg4S4nDcC/CI7p1SotzUxMrnm42Y2W2b9og==
+ bh=xQXsuHcdam4+zGm6WpX3HJIjvtneJBIc2fIq0/yKDAA=;
+ b=jL80AWxfLzaq8BmGA3/grJ1hES+KMtZmFUjZ6zBl0VZFKB1oTr5zu7GjSSzk9LS7XdSk
+ ZbmlzWCD0Cgzw84tt8KwpzpDeACmf6HyOB/OPS/v6xlzmo9Sl18Qxx9x6nuQQRzIFQGIj
+ wRKHypo6RmKHbk8exKpMufKj90G8jrZCqkSDi6yd1y/bOrwP1SP0nAMpCmj5WBi+MdRPP
+ Uj2TXVTpETteKGT2uXblf0dcrTESUMzfUvKqJ5tbX1YxLhAqonTKypFBdepePGdtG0wQe
+ eiR+STtO9aJhnXNkDDebTgivoLwLuuInIvJz+MCs7CYeAU6QlTizKjDB0elPRiO6lDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id E573E1F000DD;
- Fri, 18 Dec 2026 23:12:32 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 77FAB1F00AF3;
+ Fri, 18 Dec 2026 23:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635558;
- bh=w13baWduZsE0lsdoXZANXqZDxdiCjLFW01+yrcPoOX0=;
+ s=k20260515; t=1797635569;
+ bh=xQXsuHcdam4+zGm6WpX3HJIjvtneJBIc2fIq0/yKDAA=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Kf+FRX+hrA/ysmn5GYtCToZ8IRUpUJ1wgN431779I9i1EeizzWB0OsLzYpQOkWONP
- f0MblTgDBYR6JVVJ18LhZo8rVrUpPT2e5cMiKOfX61PuGybOAuiXWloU11M0TC4/TP
- X1jb5DtAIy5FbcTyL8+qY/Nv49pPQUQm/F43xQNreMdCy+xd2yiFrQYuTl7R8YBsin
- Jsggqe03UqGbS8K8u1DRE0EhlHSdtjHKN3oJgFsR7rPD326OKf4YOuZ2Zk+zMns1cA
- iV1j7n4rWniBU835EFRviUynCIQOOFwbMRAMttUTZa5u1xqsI1bG99oAPu9wB5PFCQ
- 5cwLvBwdHl6kQ==
+ b=BKo0QeLzFL9/z493ST03ewZYM7b+ZsghY7Ven73JkNB6b5IAwxDzj9vIhInIMjkEa
+ Weq3oQJhc1bRUdb5+D+c7F7bQy1t2PyZvvcMoWeuX87v4CmeSUvdKD2Hrdl/1wkF6o
+ LAPodgybXSXr15wFXEw1aoJTbkMdtKd7xPIJtJ2SXDP50F+KDUAnKrzyn76iyRFt+a
+ CFw+m7UH0WHFZTsBMTMWJQrioXjjU01lXIlWFBtCwDDXNwamxKBvcSOgNXaoGQSmTr
+ 1K6vXQBV/AoEvuqZlXzOWmZTE4ACfT52U4kqzlIFT51ZxzZ3BbuklOJ8quF5eg+/Er
+ HP+NI+7VqZPdQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 98158555CB;
- Fri, 18 Dec 2026 23:12:23 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 8583A555FD;
+ Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:06 +0200
-Subject: [PATCH v16 40/70] pmdomain: qcom: cpr3-gfx: interpolate the
- MSM8996 open-loop voltages
+Date: Sat, 19 Dec 2026 01:12:19 +0200
+Subject: [PATCH v16 53/70] dt-bindings: arm: qcom: move the OnePlus 3T to
+ the MSM8996 Pro list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-40-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -97,16 +97,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2308;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1163;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ZHpuTdWUEWSvOTssEkaLAtYdDobOrYVB/S56gkGcxQk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb25y+1MhXLYtf3IkAZS0oZ0puLy631NkmbPf
- aRC6+egu12JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9uQAKCRCLPIo+Aiko
- 1XVfB/0XhnztIloqsY6gvYFbZSHFc+9d02sukZ7GHxMvUqiE1AYJQA81vBj76KjSX+d9UPBipIf
- 3AtEH9p/H55mtoeML7Reb+dpqjndH7DW9p3LgPLESRvOByVvUeNROapPiOILdaeL7ez57J08aLX
- HUxuZgil1qTn/+YKi20y8FeARCaq3vOhBAw4nbsBkM2YefwsZP4IbfyKPbFhWAYKc8exqWkDTw8
- 1YwiTMRFb/3IdWDMxaO2NjlNX3COMxwJy05zskaWTFNZDS7HPUIpI2V/Uv0EMR/jNzpFROGIAjI
- z4BCAP4lVS0tmGGBSfsdeSPk8fH5B7yWflU7ItcL0aM68oFN
+ bh=nH0NymkwrF65KdTcuxBDl5yoJ0Wqd37YlIlJHEAt3pw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3AImIhVJ+66OoqXJJ09FxpkVoJywJXxgf+r
+ 1UE5HmcLEWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wAAKCRCLPIo+Aiko
+ 1a4xB/9etNgaOwx8Sf/oVN/uPl1Z/QS1tQubZj+O6WUpU1S5DIXYYWYVEssYqRGb1GE+MF9jkZe
+ yDshDAzj/bBRbGyKReM0TH23Ig/GIYmtM/lGZJbznseR8LEO+2MVOW4PqxsYOtKgFNiMNMlkn/W
+ JIeuW/NSesKD8xW3KxYIzvmUyYcflc7FMiKoEMsud0D9iOFC8UfRsUUDVQJ/BuJ1UMvmKHDAjAg
+ 2Sm0xn/4weuGcIRmLD+8zXMnyKfjzmZX6oQy18jsy0R/NDgHv92L5ed4VyekWw+gQxRkLlAeFNK
+ eM7ca/g3oDsa4an95384L5RIAqfaDXSBqSPn1fva/ljlhjJP
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -134,63 +134,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-MSM8996 and MSM8996Pro run every corner at the open-loop voltage of the
-highest corner of its fuse corner, with the fuse corner limit as the
-ceiling. The corners below the top of a fuse corner run too high: at
-214 MHz the voltage may reach 745 mV, where the vendor kernel never
-goes above 670 mV.
+The OnePlus 3T is built on the Snapdragon 821, which is MSM8996 Pro
+(MSM8996SG) silicon, but its compatible is listed with the plain
+MSM8996 boards, so it cannot carry the qcom,msm8996pro fallback.
 
-The vendor kernel interpolates the open-loop voltages between the fuse
-corners on both, and caps each corner with its own ceiling, the same as
-on MSM8998. Do the same, with the vendor ceilings.
+List it with the other MSM8996 Pro devices.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr3-gfx.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ Documentation/devicetree/bindings/arm/qcom.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/qcom/cpr3-gfx.c b/drivers/pmdomain/qcom/cpr3-gfx.c
-index d0322ac87121..e45c3fed4984 100644
---- a/drivers/pmdomain/qcom/cpr3-gfx.c
-+++ b/drivers/pmdomain/qcom/cpr3-gfx.c
-@@ -928,6 +928,17 @@ static const int msm8996_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
- 	{ -70000,      0,      0,      0 },
- };
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..0026812d8678 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -429,7 +429,6 @@ properties:
+       - items:
+           - enum:
+               - oneplus,oneplus3
+-              - oneplus,oneplus3t
+               - qcom,msm8996-mtp
+               - sony,dora-row
+               - sony,kagura-row
+@@ -439,6 +438,7 @@ properties:
  
-+/* One row per fusing revision group */
-+static const int msm8996_gfx_ceiling[] = {
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
-+};
-+
-+static const int msm8996pro_gfx_ceiling[] = {
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000, 1065000,
-+};
-+
- static const int msm8996pro_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
- 	{ -85000, -15000, -15000, -40000 },
- };
-@@ -1098,6 +1109,9 @@ static const struct cpr_desc msm8996_gfx_cpr_desc = {
- 	.vreg_step_fixed = 5000,
- 	.oloop_adjust = msm8996_gfx_oloop_adjust,
- 	.rev_group = { 0, 1, 1, 2, 2, 2, 2, 2 },
-+	.num_corners = ARRAY_SIZE(msm8996_gfx_level_fuse_corner),
-+	.ceiling = msm8996_gfx_ceiling,
-+	.interpolate = true,
- 	.cl = &msm8996_gfx_cl_desc,
- 	.aging = {
- 		.sensor = {
-@@ -1202,6 +1216,9 @@ static const struct cpr_desc msm8996pro_gfx_cpr_desc = {
- 	.cpr_max_voltage = 1065000,
- 	.vreg_step_fixed = 5000,
- 	.oloop_adjust = msm8996pro_gfx_oloop_adjust,
-+	.num_corners = ARRAY_SIZE(msm8996pro_gfx_level_fuse_corner),
-+	.ceiling = msm8996pro_gfx_ceiling,
-+	.interpolate = true,
- 	.cl = &msm8996pro_gfx_cl_desc,
- 	.aging = {
- 		.sensor = {
+       - items:
+           - enum:
++              - oneplus,oneplus3t
+               - xiaomi,natrium
+               - xiaomi,scorpio
+           - const: qcom,msm8996pro
 
 -- 
 2.47.3
