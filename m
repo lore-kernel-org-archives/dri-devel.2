@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0230606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04BD606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXgt2Q0b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inzkIPjV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 259621134F8;
-	Fri, 18 Dec 2026 09:13:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 521B510E330
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:12:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 443A010E36F;
+	Fri, 18 Dec 2026 09:13:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A39E10FDE6
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 50BA362333
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:12:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED2811F000DD;
- Fri, 18 Dec 2026 09:12:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B08684390D
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:13:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83C451F000DB;
+ Fri, 18 Dec 2026 09:13:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797585175;
- bh=lW8aTWuNLggDVGm0lkHysFWiuNTg+5as4mIP5FcTtL4=;
+ s=k20260515; t=1797585185;
+ bh=cztsKaLPcHI3uS5+vmhnt0FXbvfgEBJK2WP3W/WYTjo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gXgt2Q0bN/5Upkew0qQPE+3ja6PSTZx59hRDPpdipuN3FI4YLOdgKRvbGGz7tTih2
- KY93t/DLz48Ar2RRGN7KjQzDgIBDJrVhu5PYyzh5NVkYV+U5Vfhd1/lvefnh/BM/4Z
- fhCANtaC0Id9KN4pa07CtbvOJzvrnywH6MbJ8JOFWX+QjywBUiX71UMfrO11c1t4Az
- 6meoImpjLfnigjryqjNUVebY5G8lKQFQAQQpWausUkscUy4dRMkEgqaiMoIC8C/LUf
- l88VlkKPFvHi6/yyW4S2RVXVWnJnwdBDO9CycGsXhzUUvAszvRhXC0YxG6YnaSCth2
- kOwsrs+BlVdKw==
-Message-ID: <sashiko-outbox-277118@kernel.org>
+ b=inzkIPjVwj8fqmGkZGz2McPugOSPHvbKU/LFvN6zG2A1eKb1/zktuSDWQBHHK+Kcf
+ a5NxKDdfWCMqJzygF6Itmndzl4i8OH/j3+w0Yfr10ZxX1O1q6De8bZW5yRkFGPNgC4
+ D2vn0BoItgGIdOVoEr/nZUvllswBYmso8BDmK/gZ7ZM9d3pg8CDkABbU8yYh1VnBYg
+ F+T1ttK8CNUZAa+TX9u2IgGUO+M/Va1viaGiKt54Bsup7xg5lMLewygnS6PzNZqzCK
+ AY9IePIbS7IW0BjR4XzaD/PkuSLgLOQ36GL5QIyvISgqxi3TXqiu2n9Hd9szIIhCBd
+ AywaaYtcvzCjA==
+Message-ID: <sashiko-outbox-277119@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 10/29] drm/atomic_helper: Compare actual and readout
- states once the commit is done
+Subject: Re: [PATCH v12 07/29] drm/atomic_sro: Provide helpers to implement
+ hardware state readout
 To: "Maxime Ripard" <mripard@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-drm-state-readout-v12-10-fa96143f4e5b@kernel.org>
+In-Reply-To: <20261218-drm-state-readout-v12-7-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
- <20261218-drm-state-readout-v12-10-fa96143f4e5b@kernel.org>
+ <20261218-drm-state-readout-v12-7-fa96143f4e5b@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:12:54 +0000
+Date: Fri, 18 Dec 2026 09:13:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,132 +60,152 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] drm/atomic: unconditional post-commit SRO readout and scans
-  in commit_tail()
-- [Medium] drm/atomic: skipped plane and connector SRO comparisons mask
-  hw mismatches
+- [Medium] drm/atomic_sro: drm_atomic_helper_sro_readout_state() ignores
+  NULL install hook
+- [Medium] drm/atomic_sro: unbound connectors keep DRM_MODE_DPMS_ON on
+  install
+- [Medium] drm/atomic_sro: crtc->mode copied after
+  atomic_sro_install_state()
+- [Low] drm/atomic_sro: commit message and docs invert
+  atomic_sro_install_state() order
+- [Low] drm/atomic_sro: missing string_choices.h include for
+  str_enabled_disabled()
+- [Low] drm/atomic_sro: single-pass encoder link update clobbers
+  encoder->crtc
 --
 
-commit 700bd88e3fe476b7a1e84a487683cab8b13d5ed7
+commit f83197685915dcb3da03dccfb737b0f131074db3
 Author: Maxime Ripard <mripard@kernel.org>
 
-drm/atomic_helper: Compare actual and readout states once the commit is done
+drm/atomic_sro: Provide helpers to implement hardware state readout
 
-This commit adds atomic_sro_compare_state hooks for KMS objects and calls
-drm_atomic_sro_readout_and_compare() at the end of commit_tail() to read ba=
-ck
-and compare the hardware state after blocking commits.
+This patch adds default DRM atomic state readout (SRO) helpers to build,
+check, and install hardware-readout KMS object states, along with a helper
+to wrap firmware-allocated DMA framebuffers in a non-mappable GEM object.
 
-> diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_at=
-omic_helper.c
-> index ccfe3840d5052..bd7f3eea38db6 100644
-> --- a/drivers/gpu/drm/drm_atomic_helper.c
-> +++ b/drivers/gpu/drm/drm_atomic_helper.c
+> Provide drm_atomic_helper_sro_install_state(), a default
+> &drm_mode_config_helper_funcs.atomic_sro_install_state implementation
+> that resets the vblank state of the CRTCs, calls the
+> atomic_sro_install_state hook of each object, and replaces the state of
+> the object with the one that was read out.
+
+[Severity: Low]
+Does this invert the order in drm_atomic_helper_sro_install_state()?  The
+implementation destroys the old state and assigns obj->state before
+calling the per-object atomic_sro_install_state() hook, matching the
+vtable documentation in drm_modeset_helper_vtables.h.  The overview
+comment in drivers/gpu/drm/drm_atomic_state_readout.c has the same
+inversion ("Before doing so").
+
+> diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/=
+gpu/drm/drm_atomic_state_readout_helper.c
+> new file mode 100644
+> index 0000000000000..1f88afa048a0e
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
+
 [ ... ]
-> @@ -2087,6 +2088,55 @@ static void commit_tail(struct drm_atomic_commit *=
-state, bool nonblock)
-> =20
->  	drm_atomic_helper_commit_cleanup_done(state);
-> =20
+
+> +		if (crtc_state->enable !=3D !!crtc_state->connector_mask) {
+> +			drm_warn(dev, "[CRTC:%d:%s] Read out as %s with connector mask %x\n",
+> +				 crtc->base.id, crtc->name,
+> +				 str_enabled_disabled(crtc_state->enable),
+> +				 crtc_state->connector_mask);
+> +			return -EINVAL;
+> +		}
+
+[Severity: Low]
+Should this file include <linux/string_choices.h> for
+str_enabled_disabled()?  Currently it relies on a transitive include.
+
 [ ... ]
-> +	if (!nonblock && !state->legacy_cursor_update)
-> +		drm_atomic_sro_readout_and_compare(state);
+
+> +	if (funcs->atomic_sro_install_state)
+> +		funcs->atomic_sro_install_state(state);
 > +
->  	drm_atomic_commit_put(state);
->  }
+> +	drm_atomic_sro_state_free(state);
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Should post-commit state readout and comparison run unconditionally on every
-blocking commit?
+If a driver omits helper_private->atomic_sro_install_state, can this free
+every read-out state and still return 0?  drm_atomic_sro_can_readout()
+only checks atomic_sro_build_state, and a 0 return causes
+drm_mode_config_create_initial_state() to skip the fallback
+drm_mode_config_create_state(), leaving crtc->state and the other object
+states NULL for a later NULL pointer dereference.  Checking
+atomic_sro_install_state in drm_atomic_sro_can_readout() or returning a
+negative error here would let the fallback path run.
 
-Because drm_atomic_sro_status defaults to DRM_ATOMIC_SRO_ENABLED with no
-separate debug toggle, synchronous drm_mode_atomic_ioctl() calls on an
-SRO-capable driver perform hardware and bridge readouts while holding all
-modeset locks, delaying complete_signaling() and stalling concurrent commit=
-s.
-
-Every blocking commit also re-scans all private objects, planes, CRTCs, and
-connectors twice in drm_atomic_sro_device_can_readout() (taking
-connector_list_lock per connector) and allocates device-wide arrays in
-drm_atomic_sro_state_init().
-
-Gating post-commit verification behind a debug Kconfig or separate opt-in
-knob and caching device SRO capability would keep boot-time readout free of
-this per-commit overhead.
-
-> diff --git a/drivers/gpu/drm/drm_atomic_state_readout.c b/drivers/gpu/drm=
-/drm_atomic_state_readout.c
-> index 1e764c6ada8e0..a01ed0e7596e6 100644
-> --- a/drivers/gpu/drm/drm_atomic_state_readout.c
-> +++ b/drivers/gpu/drm/drm_atomic_state_readout.c
 [ ... ]
-> +	for_each_new_plane_in_state(commit, plane, new_plane_state, i) {
-> +		const struct drm_plane_funcs *plane_funcs =3D
-> +			plane->funcs;
-> +		struct drm_plane_state *readout_plane_state;
+
+> +		if (drm_dev_has_vblank(dev)) {
+> +			drm_crtc_vblank_reset(crtc);
 > +
-> +		/*
-> +		 * A plane can be left attached to a framebuffer and a
-> +		 * CRTC without being scanned out, either because its
-> +		 * CRTC was turned off by a DPMS off commit, or because
-> +		 * it was clipped off-screen. The hardware plane is then
-> +		 * disabled and its readout is pristine, so there is
-> +		 * nothing to compare. A plane left on in hardware after
-> +		 * its CRTC was turned off is caught by the CRTC
-> +		 * comparison below.
-> +		 */
-> +		if (new_plane_state->crtc &&
-> +		    (!new_plane_state->visible ||
-> +		     !drm_atomic_sro_crtc_is_active(commit, new_plane_state->crtc)))
-> +			continue;
-[ ... ]
-> +	for_each_new_connector_in_state(commit, conn, new_conn_state, i) {
-> +		const struct drm_connector_funcs *conn_funcs =3D
-> +			conn->funcs;
-> +		struct drm_connector_state *readout_conn_state;
+> +			if (crtc_state->enable)
+> +				drm_calc_timestamping_constants(crtc,
+> +								&crtc_state->adjusted_mode);
+> +		}
 > +
-> +		/*
-> +		 * The connector routing and its negotiated properties
-> +		 * can't be read out of a pipeline that isn't driving a
-> +		 * picture anymore. A connector left on in hardware
-> +		 * after the commit turned its CRTC off is caught by the
-> +		 * CRTC comparison above.
-> +		 */
-> +		if (!drm_atomic_sro_crtc_is_active(commit, new_conn_state->crtc))
-> +			continue;
+> +		if (crtc_funcs->atomic_sro_install_state)
+> +			crtc_funcs->atomic_sro_install_state(crtc, crtc_state);
+> +
+> +		drm_mode_copy(&crtc->mode, &crtc_state->mode);
+> +		crtc->enabled =3D crtc_state->enable;
 
 [Severity: Medium]
-Can skipping these plane and connector comparisons hide hardware that was
-left enabled?
+Should crtc->mode and crtc->enabled be updated before calling
+crtc_funcs->atomic_sro_install_state()?  When a driver using
+DRM_CRTC_VBLANK_TIMER_FUNCS calls drm_crtc_vblank_on() from that hook
+with drm.vblankoffdelay=3D0, drm_crtc_vblank_start_timer() recomputes the
+timestamping constants from the still-zeroed crtc->mode.  That resets
+vblank->framedur_ns to 0 and starts a 0-ns hrtimer that stops
+immediately while vblank->enabled remains true, stalling later vblank
+waits.
 
-Both comments rely on CRTC comparison to catch planes or connectors left on
-in hardware, but drm_atomic_helper_sro_readout_commit_crtcs_state() merges
-the committed masks into the readout CRTC state beforehand:
+[ ... ]
 
-drivers/gpu/drm/drm_atomic_state_readout_helper.c:drm_atomic_helper_sro_rea=
-dout_commit_crtcs_state() {
-	...
-		readout_crtc_state =3D drm_atomic_sro_get_crtc_state(state, crtc);
-		if (readout_crtc_state) {
-			readout_crtc_state->plane_mask |=3D new_crtc_state->plane_mask;
-			readout_crtc_state->connector_mask |=3D new_crtc_state->connector_mask;
-			readout_crtc_state->encoder_mask |=3D new_crtc_state->encoder_mask;
-		}
-	...
-}
+> +		if (conn->encoder) {
+> +			conn->encoder->crtc =3D NULL;
+> +			conn->encoder =3D NULL;
+> +		}
+> +
+> +		if (conn_state->crtc && conn_state->best_encoder) {
+> +			conn->encoder =3D conn_state->best_encoder;
+> +			conn->encoder->crtc =3D conn_state->crtc;
+> +		}
 
-Because clipped-off-screen planes and DPMS-off objects remain in those mask=
-s,
-leaving one enabled in hardware produces the same CRTC masks and passes
-verification silently.
+[Severity: Low]
+Can updating conn->encoder and encoder->crtc in a single pass clobber a
+newly assigned encoder->crtc?  If an existing state is replaced and an
+encoder moves from a higher-indexed connector to a lower-indexed one,
+the later iteration clears encoder->crtc back to NULL, triggering
+WARN_ON(!connector->encoder->crtc) in
+drm_atomic_helper_update_legacy_modeset_state() on the next modeset.
+Clearing existing links in a first pass before assigning new ones avoids
+this.
 
-In addition, the connector check omits a new_conn_state->crtc guard, so a
-detached connector (new_conn_state->crtc =3D=3D NULL) is skipped as well an=
-d a
-connector left routed in hardware goes undetected.
+> +
+> +		/*
+> +		 * The CRTCs are installed first, so the CRTC state
+> +		 * already reflects whether its atomic_sro_install_state
+> +		 * hook took it over.
+> +		 */
+> +		if (conn_state->crtc && conn_state->crtc->state)
+> +			conn->dpms =3D conn_state->crtc->state->active ?
+> +				DRM_MODE_DPMS_ON : DRM_MODE_DPMS_OFF;
+
+[Severity: Medium]
+Does this leave conn->dpms set to DRM_MODE_DPMS_ON (0) for unbound
+connectors?  Zero-allocated connectors start with conn->dpms =3D=3D 0
+because drm_connector_init_only() does not initialize it, so without an
+else branch setting DRM_MODE_DPMS_OFF, unused connectors report On in
+sysfs dpms_show() and through the DPMS connector property until a later
+modeset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
-readout-v12-0-fa96143f4e5b@kernel.org?part=3D10
+readout-v12-0-fa96143f4e5b@kernel.org?part=3D7
