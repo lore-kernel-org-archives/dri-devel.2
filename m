@@ -2,66 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152C9606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C1A606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=slHXksga
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CdmapsKM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 699E810F239;
-	Fri, 18 Dec 2026 18:02:32 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 89BA410F239
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:02:25 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 3B847C072BE;
- Fri, 18 Dec 2026 18:02:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 22BD36044E;
- Fri, 18 Dec 2026 18:02:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 6F7DF103C1B92; Fri, 18 Dec 2026 19:02:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797616941; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=4rI93aZDu+QiZVh/Ebu+k+VFHdW6hbzBIe7+liNt6vI=;
- b=slHXksgadO9iYWi7aqfo1khRkkHywwKeQV7aXbx0mgws/5OkjSFfdA00vZ/j+wsxgt9yap
- T1opcuV6tf61WeDzKRVQX7wQnemi6PiUYQgKfcupesM9yrgqscBApZ7a8Q7ESlxAZQnBEc
- FXRDxttA5QEtmlbLTiy+RJPUkvHgofyTRucHZhL4BxyOEBrk9Hubwt8zgNSiCmDjD01zmJ
- j1/8veK+nGhmWTablVwExk8iNqGyb+fZtNuTOEEsqPjJhNTns8cflOJTD4uN5jQ+haz44T
- pOtcvlViUz4AJtzLmqbs+6DjjmUGE6OKcgbmQ4LhPQWlz+NH5OaYmDeNYNKmWA==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8764F10F23C;
+	Fri, 18 Dec 2026 18:02:42 +0000 (UTC)
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com
+ [165.173.182.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DDD7410F23C
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:02:28 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797616942; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=SMR4XSVVDNr9rnTkGopX+xD2gQ9/s/EQi4pkylEbt90jWiCd3cOrxWcCOOgAUzm7+HZO1hWTyf9je9wDVcdCRWxSnK4UT8cQKB/e547pX64XPYrHyjqKEtf4rXyEZWidX5YdrOPjslO2ofQNnMtKyiw52vM4aWju4+AgGhkFdnU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797616942;
+ h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=auxvQzkwYksXNnUprdlufs3Wxh8uNRJf3kHR/kXKQOc=; 
+ b=V4hQlJS5R3tetyZ0CalMgLo2oWfOdahTKqXdafp0IbpBh0l0BZm5Qaqk4FCCTuni7sfn+Fj08FT6ewC4r32gay6sLELgxy/tGvh+ChxElUvg0pcRjc6kqIR87Py2jsi+Sew4b9jN3JB6/LXbHvDHcdMndQOcdSOixq7lmIXfHRE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
+ dmarc=pass header.from=<adrian.larumbe@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=CdmapsKMaWnyOUuob9YlbA2au9RbZ1rBmU593MQ7fjSQ0Oj0GaeFODDEUj0RphU3muhajMiqDcFMVX3/9ZZ9CU5roOSvhvF4jealum1iURI3sHH8nHREeFNdJjNJJtJ8et7jjszEvPzEMP0uNGFjsnRLN9TGXbvj2e3C0ySDy7M=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=auxvQzkwYksXNnUprdlufs3Wxh8uNRJf3kHR/kXKQOc=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179761694115913.771230141583032; 
+ Fri, 18 Dec 2026 10:02:21 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:02:17 +0000
+From: =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>
+To: Yash <_@y4sh.dev>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ bobmcd@tuta.io
+Subject: Re: [PATCH] drm/panfrost: fix kernel-doc of the shrinker init/fini
+ functions
+Message-ID: <ayV038DHew-cphT5@sobremesa>
+References: <20261203-fix-h2-panfrost-shrinker-doc-v1-1-7a54a0986f4b@tuta.io>
+ <XQhJxjSD2DkaGEYWRKn6mt3vfwgDG8sPIcHy@y4sh.dev>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 19:02:09 +0100
-Message-Id: <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
-Cc: "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Vinod Koul" <vkoul@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <venkata.valluru@oss.qualcomm.com>,
- "Jessica Zhang" <jesszhan0024@gmail.com>, "Sunyun Yang"
- <syyang@lontium.com>
-To: "Mohit Dsor" <mohit.dsor@oss.qualcomm.com>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
- DSI to HDMI driver
-X-Mailer: aerc 0.22.0
-References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
- <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
- <179312387051.631593.2688359681409940856.b4-review@b4>
- <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
- <179727073298.265576.18304638759878635869.b4-reply@b4>
- <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-In-Reply-To: <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <XQhJxjSD2DkaGEYWRKn6mt3vfwgDG8sPIcHy@y4sh.dev>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.605.65
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,117 +64,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
-> On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
->> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
->> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
->> > > Hello,
->> > >
->> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or =
-dual
->> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
->> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
->> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
->> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
->> > > >
->> > > > The driver supports:
->> > > > - EDID read and mode filtering via custom MCU command protocol
->> > > > - HPD detection and interrupt handling
->> > > > - HDMI audio output via I2S
->> > > > - Firmware upgrade via sysfs
->> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
->> > > >
->> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
->> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > >
->> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Do=
-cumentation/ABI/testing/sysfs-lontium-firmware
->> > > > new file mode 100644
->> > > > index 000000000000..8700933ba0f0
->> > > > --- /dev/null
->> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
->> > > > @@ -0,0 +1,10 @@
->> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
->> > > > +Date:		July 2026
->> > > > +KernelVersion:	7.3
->> > >
->> > > This should be 7.5 now.
->> > Will be fixed in v19
->> > >
->> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > +Description:
->> > > > +		Read: Returns the current firmware version loaded on the
->> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
->> > > > +
->> > > > +		Write: Triggers a firmware upgrade of the chip using the
->> > > > +		firmware file loaded via the firmware loader.
->> > >
->> > > Other then debugging, what is the use case for triggering a firmware
->> > > upgrade? It seems to creates lots of complications in the code and e=
-xposes
->> > > and race conditions (see sashiko-reported issues). Maybe starting wi=
-th a
->> > > simpler driver which loads only at probe time would help reviewing.
->> > >
->> > > In case that was discussed previously: sorry, I didn't find the disc=
-ussion
->> > > after a quick look at the (many!) previous iterations, can you point=
- me to
->> > > the exact thread?
->> > The LT9611UXD ships with factory-flashed firmware that may contain bug=
-s fixed in later Lontium releases. The sysfs trigger allows platform integr=
-ators to upgrade
->> > firmware post-deployment (e.g. via a distro package shipping a new .bi=
-n file).
->>
->> Sorry about the delay, but I'm still not sure about the use case.
->>
->> Can't the probe function just get the firmware from /lib/firmware as usu=
-al
->> and send it to the device, at probe time, before the device starts being
->> used?
->>
->> The distros do take care of upgrading the linux-firmware packages.
->>
->> What am I missing here?
-> The LT9611C MCU has internal flash memory =E2=80=94 the firmware is writt=
-en permanently into the chip's onboard flash, not loaded to
-> RAM at each boot. So request_firmware() here is not the typical "load fir=
-mware before device is used" pattern =E2=80=94 it's a
-> flash-write operation.
->
-> At probe, the driver checks the version stored in the chip's flash:
-> - If version =3D=3D 0 (factory-blank flash), it provisions the chip from =
-the file in /lib/firmware.
-> - If version !=3D 0, the chip is already running firmware and there's no =
-need to reflash =E2=80=94 doing so unconditionally would add
->   significant probe latency and risk disrupting an already-functional chi=
-p.
->
-> The sysfs firmware attribute exists for the upgrade-after-provision case:=
- when a distro ships a newer linux-firmware package
-> with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash=
- via the sysfs attribute. The driver intentionally
-> does not auto-upgrade at probe because comparing file version vs chip ver=
-sion would add I2C reads and complicate error
-> handling, with the upgrade being a disruptive flash-erase/write cycle.
+Hi Yash,
 
-I see, thanks for the clarification. I'm not sure I have read it in the
-commit message, ,so maybe it's worth a mention.
+I already reviewed the patch, but just realised I had forgotten to answer you here.
 
-I took note of your v20 to review it.
+I think you have push permissions for drm-misc-next, then it's fine for you to do it.
 
-Luca
+Cheers,
+Adrian
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+On 15.12.2026 17:41, Yash wrote:
+> Hi,
+> 
+> Gentle ping on this kernel-doc fix. Is it OK to go through
+> drm-misc-next, or should I rebase/resend?
+> 
+> (Writing from my other address; the patch was sent from bobmcd@tuta.io.)
+> 
+> Thanks,
+> Yashvardhan
