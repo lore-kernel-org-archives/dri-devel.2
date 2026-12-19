@@ -2,92 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9976606A337
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AF5606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMfydog0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ju5uk1b9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F45A10E670;
-	Sat, 19 Dec 2026 07:40:01 +0000 (UTC)
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
- [209.85.214.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C209B10E677
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:39:36 +0000 (UTC)
-Received: by mail-pl1-f175.google.com with SMTP id
- d9443c01a7336-2f47a86637fso15058065ad.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:39:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797665976; x=1798270776; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dnHkXT7sFmnHrdaQKhJTqOYtcTvsPr3pkR+uz3IC9fo=;
- b=NMfydog0l/tepTv6h3xqpEz6YDrsVSPQ/pQ2iVnQeHhpQ/Jj91LLDAu8MsuYFFEwnq
- pLu5+rgXDQekM4l09zoMQR04ygIIhK4kOk3a8N70K1y+C+zuwhKhzWPEqCJ6FynkIO5m
- KU+3Uf+2mCvpaXWDMtW3ZRbXBnGbePyvfNCPEOaNxE0brNnVGs1FbHB8FjA8Lb3jf+Hd
- VzEqojJ5AOQ/HT4LNkkfXZOh62KzT4opj92ld4Mzzae9gi2BKBzV4mf0tEWW82JeZQe6
- BMAB/zRJN3yiZ9ZxZ00ZXtR/0Gy7UEZqqIANfHdDBCfNgejD2FOJ1DzprLT4TGNcpLWw
- 8jNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797665976; x=1798270776;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=dnHkXT7sFmnHrdaQKhJTqOYtcTvsPr3pkR+uz3IC9fo=;
- b=r2SR4dWyBm5jtIaINAfj1HG5slyIk4wHDDIr1ngaKhEMsIsinOxbtfEYxJFFnwvDty
- zAGkZxzB+vMpVUxiPi9I8iSA/ds0Yr1LQ0Tg4tzCfA7sVTqpqgv4RMjqvLoGsM+miJZu
- EBkdgpgNsWl5uuGaLyICJz5ywbHkfoLdx0fFXBnduzcMBH31S/uRHsRaUe7NQqUA6nwR
- 6eh/o8kYKKRh4x3MwKE/1D1QAfUzdZ+BWYe+tGgPy6vuy2Ux9xxWW3jaJsyVsHQ13uEg
- CKnJBkbN4yVe768pTkhPMSPgP4HYRoAX7e/zYKk7P3vAayXwYXp9iiuTYzUFkPhE5SEV
- CP0A==
-X-Forwarded-Encrypted: i=1;
- AL+hErGpS8426UlkNVjdGgVQhbAQXaPLmR1qtmxVtLucBn+ysHUi9aFFyi1++T1hLNxkEczABdt+R6LGBYc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGJPGncEoy7wKiOH0bOQZZczwbS4TDbU02FPu+rBZIiVEaugepZ
- Wo+ubOIS25Y9He0qW6yFClzkrJ9Lng8/MSD6un45yPE9gm5yu81EJB4f
-X-Gm-Gg: AZFdTZcZ9UKDRv+2CcegElTQ0BuoxBUQxSPY/Nr++xsmSstgyB/JDRbAjwqjVnjoJeG
- 3/jUn4dfkqH+vcoPYkeahVcqo/U2CcSJnY+pHoakvTxGNFHsqRe9dFVjRYJriTyo8/r2J52pr0N
- boh0M83NS3P7Y3BkARNZZ4zQxE2Di/Ux4s1VVlfyKTvwgj1AwwoUlcmE2QnrYlpx3wjLC4G/u2g
- Sbr4Eso3k2YGHM9XJOgEXbQ9l7LIipD/Osa7HyxLyVsw7VYQbaMJxR25pzMsdTxzhkEFfCb8R1P
- ScywHyzCOWIyaIGNdm3qAQB3hOSjQcz5IPI5DXbxlqEbyN6a87Wo2q/ZzoHNVXUGlWCVSNQctEQ
- t5ajMFfKH8w41ZVd+DUICYaT7zse7qZPeflPij0LtrPrhaSiuQ/E4DCvLDKQiWcc4fm1MVqURR+
- 1uAclyeu6+adasBddfsl/Bt2IUrlWLsD6+8aGXeHljdovhVyfXuYz67+7hKPEuObpv312PIr9m5
- ToBeZF5teYWcXnS5f2/iUU3X2Gd5ad/VckuHZIIBXOmiE95UWNIZEj3FJdfWXGCZKysheWlfPtv
- IoeUcK6mSs9hqPd4QKGaMWGlM8TEs3vXSiJgQvHikWw4Yiw=
-X-Received: by 2002:a17:902:ea01:b0:2f1:9311:2da5 with SMTP id
- d9443c01a7336-2f590f21d80mr7331365ad.45.1797665976305; 
- Fri, 18 Dec 2026 23:39:36 -0800 (PST)
-Received: from [127.0.1.1] ([121.125.115.175])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 23:39:36 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 16:36:11 +0900
-Subject: [PATCH 6/7] drm/imagination: Fix pvr_vm_unmap_all() hang on unmap
- failure
+	by gabe.freedesktop.org (Postfix) with ESMTP id 14FB110E14C;
+	Sat, 19 Dec 2026 07:46:00 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E420810E14C
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:45:53 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 95ABE42E1B;
+ Sat, 19 Dec 2026 07:45:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639C01F000D9;
+ Sat, 19 Dec 2026 07:45:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797666353;
+ bh=bvo+In7pjT6opyDt7N91ZJ4cEFeeIieo9hVhRbuGRWE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ju5uk1b9kQMkVwMExNVV/UR0NIIAyEfLMU6L3KKH/tOLMQq6ZtKh2nGmeAqjbNoPS
+ BhWOLvsyi9Y5950QG0OueR6vvrrycUZLdpdrrog7f3X7deryJ4YmMLOYn82vVkxTNB
+ xjKMvmA+7q8rFf8io+KkMeuI0ygzdC5YE6kwD/irac0MD8QBCMqZ4Jw/AWuST52/sE
+ bPJ3yVKPLmw+a9ZTemtsamimDIy8KHCFAGQnl7KwTlcfZDDmGeD00YcyMHEZcFpbQa
+ rJSzwum9fEYSUyC2uJ53nfSHDJgh7U2jKuOr3kCXF1yfZNqHBG57hJj1VYhScznOEW
+ trDOPIoKiWWtw==
+Message-ID: <sashiko-outbox-279199@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
+To: "Chaoyi Chen" <kernel@airkyi.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
+ <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-6-fc2a400f9e83@gmail.com>
-References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
-In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matt Coster <opensource@mtcoster.net>, 
- Sarah Walker <sarah.walker@imgtec.com>, 
- Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
- Gyeyoung Baek <gye976@gmail.com>
-X-Mailer: b4 0.15.1
+Date: Sat, 19 Dec 2026 07:45:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,96 +50,135 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pvr_vm_unmap_all() repeatedly looks up the first VA and unmaps it. If
-the unmap fails (e.g. on an allocation failure), the same VA is found
-again, and if the failure persists, the loop never terminates and the
-task hangs.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/rockchip: uninitialized stack reads in
+  rk3588_get_dclk_rate()
+- [Low] drm/rockchip: duplicated dclk_div logic in
+  rk3576_get_dclk_rate()
+- [Low] drm/rockchip: missing kernel-doc for get_dclk_rate in struct
+  vop2_ops
+- [Low] drm/rockchip: rk3576_get_dclk_rate() truncates 500 Hz on odd kHz
+  clocks
+--
 
-Unmap the whole range with a single op instead. No VA is split and no
-new page table is needed then, so nothing is allocated and it cannot
-fail.
+commit d66d268abfae351bedfac953f8feb38bcb4cdeb0
+Author: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Fixes: a5c4c3ba95a5 ("drm/imagination: Hold drm_gem_gpuva lock for unmap")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-167146@kernel.org/
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
----
-This supersedes "drm/imagination: Don't retry a failed unmap in
-pvr_vm_unmap_all()" [1]. Instead of dropping a failed unmap in
-software, which left either a leak or a GPU use-after-free, the unmap
-can no longer fail.
+drm/rockchip: vop2: Add get_dclk_rate callback
 
-[1] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com/
----
- drivers/gpu/drm/imagination/pvr_vm.c | 38 ++++++++++++++++++------------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+This commit adds a get_dclk_rate() callback to struct vop2_ops and implemen=
+ts
+it for RK3568, RK3576, and RK3588, refactoring rk3588_calc_cru_cfg() to take
+a drm_crtc_state pointer.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
-index 286934e294da4..43f0f5786a23f 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm.c
-@@ -881,32 +881,32 @@ pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size)
-  * pvr_vm_unmap_all() - Unmap all mappings associated with a VM context.
-  * @vm_ctx: Target VM context.
-  *
-- * This function ensures that no mappings are left dangling by unmapping them
-- * all in order of ascending device-virtual address.
-+ * Unmaps the whole device-virtual address space at once.
-  */
- void
- pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
- {
--	mutex_lock(&vm_ctx->lock);
--
--	for (;;) {
--		struct pvr_gem_object *pvr_obj;
--		struct drm_gpuva *va;
--
--		va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr,
--					  vm_ctx->gpuvm_mgr.mm_start,
--					  vm_ctx->gpuvm_mgr.mm_range);
--		if (!va)
--			break;
--
--		pvr_obj = gem_to_pvr_gem(va->gem.obj);
--
--		WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj,
--						va->va.addr, va->va.range));
--	}
-+	struct pvr_mmu_op_context mmu_op_ctx;
-+	struct pvr_vm_bind_op bind_op = {
-+		.type = PVR_VM_BIND_TYPE_UNMAP,
-+		.vm_ctx = vm_ctx,
-+		.mmu_op_ctx = &mmu_op_ctx,
-+		.device_addr = vm_ctx->gpuvm_mgr.mm_start,
-+		.size = vm_ctx->gpuvm_mgr.mm_range,
-+		.unlink_vas = LIST_HEAD_INIT(bind_op.unlink_vas),
-+	};
-+
-+	/* The full VM range cannot split a VA or require new page tables. */
-+	pvr_mmu_op_context_init(&mmu_op_ctx, vm_ctx->mmu_ctx);
- 
-+	mutex_lock(&vm_ctx->lock);
-+	WARN_ON(pvr_vm_bind_op_exec(&bind_op));
-+	pvr_vm_bind_op_sync(&bind_op);
- 	mutex_unlock(&vm_ctx->lock);
- 
-+	pvr_mmu_op_context_fini(&mmu_op_ctx);
-+	bind_op.mmu_op_ctx = NULL;
-+	pvr_vm_bind_op_fini(&bind_op);
- 	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
- }
- 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/d=
+rm/rockchip/rockchip_drm_vop2.h
+> index 1c2d7d97a6c27..a2909896ab287 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+> @@ -270,6 +270,8 @@ struct vop2_video_port {
+>   * implement the proper behaviour of different variants.
+>   */
+>  struct vop2_ops {
+> +	unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int ep_id,
+> +				       struct drm_crtc_state *crtc_state);
+>  	unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, int ep_id, =
+u32 polflags);
+>  	void (*setup_bg_dly)(struct vop2_video_port *vp);
+>  	void (*setup_overlay)(struct vop2_video_port *vp);
 
--- 
-2.43.0
+[Severity: Low]
+Should @get_dclk_rate be documented in the kernel-doc comment above
+struct vop2_ops?  Adding a member to a kernel-doc documented struct without
+a matching entry will introduce a new scripts/kernel-doc warning.
 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
+rm/rockchip/rockchip_vop2_reg.c
+> index c44648e1bc0d6..d17bfa54b5162 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+
+[ ... ]
+
+> +static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp, in=
+t ep_id,
+> +					  struct drm_crtc_state *crtc_state)
+> +{
+> +	struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_mode;
+> +	struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(crtc_sta=
+te);
+> +	int dclk_div;
+> +
+> +	if (vcstate->output_mode =3D=3D ROCKCHIP_OUT_MODE_YUV420 ||
+> +	    adjusted_mode->crtc_clock > 600000)
+> +		dclk_div =3D 2;
+> +	else
+> +		dclk_div =3D 1;
+
+[Severity: Low]
+Could this share a helper with rk3576_set_intf_mux() instead of duplicating
+the dclk_div threshold and YUV420 check?  Keeping two copies makes it easy
+for get_dclk_rate() and setup_intf_mux() to diverge if RK3576 clock rules
+change.
+
+> +
+> +	return adjusted_mode->crtc_clock / dclk_div * 1000LL;
+> +}
+
+[Severity: Low]
+Does dividing crtc_clock before multiplying by 1000LL truncate 500 Hz when
+dclk_div is 2 and crtc_clock is odd, such as 3840x2160@59.94Hz (593407 kHz)
+in YUV420?  Multiplying by 1000LL before dividing by dclk_div here and in
+rk3576_set_intf_mux() would preserve 500 Hz resolution while keeping both
+functions aligned.
+
+> +
+> +static unsigned long rk3588_get_dclk_rate(struct vop2_video_port *vp, in=
+t ep_id,
+> +					  struct drm_crtc_state *crtc_state)
+> +{
+> +	int dclk_core_div, dclk_out_div, if_pixclk_div, if_dclk_div;
+> +
+> +	return rk3588_calc_cru_cfg(vp, ep_id, crtc_state, &dclk_core_div,
+> +				   &dclk_out_div, &if_pixclk_div, &if_dclk_div);
+> +}
+
+[Severity: Medium]
+Can this pass uninitialized stack variables into ilog2() and drm_dbg()
+inside rk3588_calc_cru_cfg()?
+
+No interface branch in rk3588_calc_cru_cfg() assigns all four divider
+outputs (for example, HDMI leaves *dclk_out_div unassigned and DP leaves
+*if_pixclk_div and *if_dclk_div unassigned), yet the end of the function
+reads all four unconditionally:
+
+drivers/gpu/drm/rockchip/rockchip_vop2_reg.c:rk3588_calc_cru_cfg() {
+    ...
+	*if_pixclk_div =3D ilog2(*if_pixclk_div);
+	*if_dclk_div =3D ilog2(*if_dclk_div);
+	*dclk_core_div =3D ilog2(*dclk_core_div);
+	*dclk_out_div =3D ilog2(*dclk_out_div);
+
+	drm_dbg(vop2->drm, "dclk: %ld, pixclk_div: %d, dclk_div: %d\n",
+		dclk_rate, *if_pixclk_div, *if_dclk_div);
+    ...
+}
+
+Every call to rk3588_get_dclk_rate() therefore triggers KMSAN
+uninitialized-value reads and logs uninitialized stack bits under drm.debug
+on DP, MIPI, and DPI paths.  Initializing all four divider outputs to 1 at
+the start of rk3588_calc_cru_cfg() would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-vop2-check=
+-dclk-v2-0-9b60655e3cd6@rock-chips.com?part=3D1
