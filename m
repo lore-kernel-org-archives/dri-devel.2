@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0AF606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 19:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF8A606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 20:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=aYkQA6vg
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=S7oBvpJQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D90D10E326;
-	Sat, 19 Dec 2026 19:48:29 +0000 (UTC)
-X-Greylist: delayed 2283 seconds by postgrey-1.36 at gabe;
- Sat, 19 Dec 2026 19:48:22 UTC
-Received: from outbound.ms.icloud.com (ms-2004e-snip4-3.eps.apple.com
- [57.103.74.194])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7F58210E18F
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 19:48:22 +0000 (UTC)
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-west-3a-60-percent-5 (Postfix) with ESMTPS id
- D77401800359; Sat, 19 Dec 2026 19:10:17 +0000 (UTC)
-X-ICL-RepId: 01a28fb6-48d3-72d2-8253-8a838b7f7fb6
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7A0E10E8B7;
+	Sat, 19 Dec 2026 20:20:28 +0000 (UTC)
+X-Greylist: delayed 1800 seconds by postgrey-1.36 at gabe;
+ Sat, 19 Dec 2026 20:20:21 UTC
+Received: from outbound.st.icloud.com (st-2001l-snip4-11.eps.apple.com
+ [57.103.76.63])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D99C410E83A
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 20:20:21 +0000 (UTC)
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPS id
+ 96921180019B; Sat, 19 Dec 2026 19:42:50 +0000 (UTC)
+X-ICL-RepId: 01a28fd4-1495-7cf0-b479-72498de7ee2b
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai;
- t=1797707418; x=1829243418; bh=aVxJYZRh5QFrQj7wQYojIX5jYDNUksic45fFOo1Niwg=;
+ t=1797709373; x=1829245373; bh=uawdL8t2gzKQ5bdMy+k0fYvwLuNNxy2pD/AFIhrwXgs=;
  h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=aYkQA6vgk9bwv2EuGWw713Vlydkw6zRQQvveWaVhHOyCiYrkL6BYGjoW9+x2HEIX9A+QROaTZWf/p2/bIAHXBOqgbr8ik2sJm4onWRVHSijQSplNL+eqDjGoJB6Zyfz4cpPrLNp2/vUYV+Jhyg48QjHi8CiNO/ZudT9uj1MdNR2c2rNPnrrkPal2FiRyxJ1JbUTQ6peENXflc1v21An+JXc1xYq4waZPw/hhx7MgMe1Q1d4KoO+hCLxZpCWoNMA1Oo/3Nv6AlWtPsim67aGnQEheMy2CyeLY9lmkWrbZv8LnmeRbRMo52vrk13FuK17/eRCoq4s7cf9oJQwoEtkdBg==
-Received: from smtpclient.apple (unknown [17.156.208.39])
- by p00-icloudmta-asmtp-us-west-3a-60-percent-5 (Postfix) with ESMTPSA id
- C498D18001E3; Sat, 19 Dec 2026 19:10:16 +0000 (UTC)
+ b=S7oBvpJQeDStneJbww4m2BAvWMSfiwnTlyo967j0p1OliIe8BWiZ2RhXNxuh2GHJwz4nfBvpIxtDZrZaMytE7c+B+A7PCwTENzCehEzMLspI4bhyDvRIPfn6cRdILByzyXod71LH4IFNQIqDwCfJX1NviEguJHHHk+S8j6/Tb/vmuSxGvX1heuKr4mnktvnlTVD+ZFnf5IU3T+cA0U4KiE3jSukJuu3MZ6bJDzKb510+jU603lDa2lC3lS1JmPPUXr5HJYPsRPqgFULHUQpkHjBNf1/FSBIK024t4o0EqpB8bR7I2TM6UqvvufyEKIaVtgIVIwILAWFZtdlYDpIHnw==
+Received: from smtpclient.apple (unknown [17.156.216.30])
+ by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPSA id
+ 89BD6180011C; Sat, 19 Dec 2026 19:42:49 +0000 (UTC)
 Content-Type: text/plain;
 	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
@@ -34,52 +34,52 @@ Subject: Re: [PATCH 1/6] drm/atomic-helper: Limit run-ahead of fake commit
  only commits
 From: Yoonsik Park <park.yoonsik@icloud.com>
 In-Reply-To: <20261117200253.27078-2-ville.syrjala@linux.intel.com>
-Date: Sat, 19 Dec 2026 14:10:14 -0500
+Date: Sat, 19 Dec 2026 14:42:48 -0500
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <BC5410E7-D4C7-4A9A-898C-9166BDED1829@icloud.com>
+Message-Id: <648CEDEE-9366-45B9-A5C1-8CEBBDF419A8@icloud.com>
 References: <20261117200253.27078-1-ville.syrjala@linux.intel.com>
  <20261117200253.27078-2-ville.syrjala@linux.intel.com>
 To: Ville Syrjala <ville.syrjala@linux.intel.com>
 X-Mailer: Apple Mail (2.3826.700.81.1.12)
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA3NiBTYWx0ZWRfX7Qsju6f89P2c
- cRtqquhd6im4ayU1LE+olRx7pUSzPH1rP4vH07q4a/pFN8M5XlQXQ+6Z6YpWLq3A7UGT1R1HMN7
- A+5L/NmfXK45aCUwyXSztEomR5pLTnk=
-X-Authority-Info-Out: v=2.4 cv=B/MsQ+tM c=1 sm=1 tr=0 ts=6b26d69a
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Authority-Info-Out: v=2.4 cv=Caydd7rl c=1 sm=1 tr=0 ts=6b26de3b
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=x7bEGLp0ZPQA:10 a=vw4Rg2YmKaMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=hnSFvG8eRDSKuwTuik2m:22 a=QyXUC8HyAAAA:8
+ a=wbbCu9YnSpm8ZdSLOl1R:22 a=-FrFFRAKu6jp7n_x08k1:22 a=QyXUC8HyAAAA:8
  a=mLClBUS7IhewhFa-g-wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: d47n8P5V6trlOEEUEJsDb_l8ayAJYpgy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA3NiBTYWx0ZWRfX4JVr8b7OOS2T
- OfIUyPYCZAMhLquZ4xJKMSaLbvdQwJ/1sTHC5z9Fy2xMsr4eXLBAj23SDjQPk1TdkvWcDc+1ykI
- hzOiyRKW3kxBXA8SWMRBj2xn9KvIK2GBnp8JSHr1wVy6vdtsTyS6yPyEOZdEdbEmKxBh1GqopIQ
- rvkc9IdO7KsJ1nxdDTNqV+pwJNob6hgG0eY+8wM+8Hf8J2dlD1NvH8Zd/agTdwidsgUVZJ7O8lI
- AnI9zrogy5z5OblnK+l/Bjut8bawdEYDd7Rsc5wQ16iqirBW2iugBfKFFrqRXSG/Qaqv+S4APNx
- HtY2VZfmC3YwSmOHFLxyuxWxnYsp4dSAtB1VnqLfXCOfqmeFL/VnnBJrJCoT0Y=
-X-Proofpoint-ORIG-GUID: d47n8P5V6trlOEEUEJsDb_l8ayAJYpgy
-X-JNJ: AAAAAAABFjwrs0yh8Ws+fykrio9g4veTOoE3DwFlh5UAoNXDzYIr+e/Xq5H64WO7Z2xGyi
- 9oZPnNpgqKsq7IIKJpReYSAHn1lHoqqsKefCYC+YY2I07/9MISsYL7kMdEJ5iDX/kMzyGN
- UzaoZtohwxyUS7imvDsWv9/H+wpmctGkoU5dD7CHP4Rg9N3bb9ZT4GTqXBFqSDIGvDfEzM
- kL6Jqxz5kuTDcM8e5Ufy4m6spBs7Rex5nxTCS24fRPPweW5gyAXGIoYshcUPmWjdloHnb4
- fK2vuh3z5of+9dxSEeMyN8EtDU1607Dge7U1MaUbwGXSSV9zdo0epazuul4iaUOlqwkSeq
- TKvhC1MEy3fZpRqptKAURC2cuc8L7buc421uLYgZYHgOCt7rrvcdPWum/5/vhDiEKsSrZ2
- p6YUNnYP0RtV976XwlY0QW5vy+axiMW1/vTXfwszcjldkByzD/LCFG12tDj188CwkgUKa/
- mXfv0MnzkqTolzF8vWk1WxJ50547q1foYpxQvdy8mdyhH+N1XHBIxGCjR29mWY52PMscVy
- 5+GYH2OEonqCYLW2QgF0cPLT4BDx8s/IekJBE9436rtqiB5DE7gB0pWnLj/uVgcalBTNaY
- MbwBFWFpsTGhLRJdaMsmODZBVm7ABUuxroBsnd70KeIuemIRmUN3Ks4J+H/N84v6m4cKLC
- TEKNWMmXxYmozW8c/0OPWukLHjjil5EK3lzsvuLAV8jhjN1Pxxv8stoxNlW9iBsv5fOJvN
- imQI6b2XwQUW5q9cc0yF2EYvbtLX9Le6KwntIQO+e4sOSdHlJlDk7VHAgWxdy2knrpYBMW
- /F0nK3ig66YO+SX879hvIOsb8JK8nxcdjFqeFGLLTnMzpZwskoqEXaA51GfaCDNHCOGhT/
- TD4LE21Ht2rWhKdRaCNtnsbFjLBH/tWkiGQXHB6nOLmsRrja7jqlArbzVdlyc5dmDxP6oj
- 2nm37u/lsgZMxnofPDcBdveE4CdmswL//4qsL5fi2c8a1c2aEPr5x9QHitisrw3hT3gise
- GBFkTYTZDYLlUfy7ILj5dnGKMPyMg+U19KwgMb047IFPgSRM18uOYwNAj/1SRJd0fJXQ7A
- x9UYegiRMyhSZHPn8UMztW+rbyDchIMZi65cGCOm292FD7kHY6WM5R6b4ucTIvkTqwMIbo
- a2ctxIdobm9XV8n+2oPz7qJii1wpd3pA7j7sZ0S3Z2f+3VK4Zu2OMkZks9Pu+n8kCFrWCs
- dYl1m95Ap+8=
+X-Proofpoint-GUID: e9-DXLGYkwc5GBsrvNuK0E4oiTLxnHqd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA3OCBTYWx0ZWRfX3vBv2V3Lr0DP
+ tEZVRsEv984c7s10G6NPdsoR2tDAn26nEhOIdEmrNUGEuCLpF99cVS3I0flbeS6BpcVzAgJgqD6
+ lLk+4vUkiZgFJaaaRAhnwsxbxPdtGAU=
+X-Proofpoint-ORIG-GUID: e9-DXLGYkwc5GBsrvNuK0E4oiTLxnHqd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA3OCBTYWx0ZWRfX06w1eIEoLVSF
+ 3tUju783zHBzwM5fgVnMKxr6PC82pTcUScYAIq6+a3zFN51yOrq2TV6byl+E3jr2r4ba7N+CAmD
+ i3AA4yVLqhcTbpo8pRncu0G2yVIn3v1XM/hT2pKzGVCm7HDAVAJ+Ga61U4RLwk3XezB1+yuNUwz
+ NbLwfYL78yyyMR6b2wf7DQwLJ9qGMzpHEmoETr8YrgI63IASMGzb64Jv7uSkVjB+vgZYWFpuhAD
+ I9dmBZtg56IAJoX5MhnxfBnHhlZ4NefG9BXSM2E9X0aFk/QPcICuq84mxxlxhOtlblafBT0ZVDk
+ bm8CWje15rtcaqqFKX4g7oxanPQ9awGAM1ihU9RKp02wYyjcuRe5Oat2UYz8wU=
+X-JNJ: AAAAAAAB+QHY0xqbe+koEdEwyMCEwg4JZgRnB4fqqmQifLS+ZN0bKANiy3RPm1zFeBn3P+
+ alM3kwFxsGqz+8TDVIzJ0750dn886vL2fVjkouYkjgxrhNtvaqzbEoJFm2YK5PDAM9ZNHt
+ p8GexLafEiGzGJyPteyX+0YyOE+NEtQn/UbO+OY+pcdMLnhUGhyEkOJiQCks7k8vHrlAWI
+ Db1GtvMJ2yVAB/90CEBTjHPLst4Wc/kSn4X2F1P5FqYlWh2fGFDdipbAERlmriBa0TGBht
+ POs64KtoCTBi9UKIzGRgWfCJ+vHwFcDtjDfrlNK18pWsFRldgJqY9zCNH8yGhKfu4RUcc3
+ k9h+kTZYDQO3Z3IC7FP17Mh3vJDYaPArxXlncEu6lMhFWwTgdnpFACYUKfkNTvIM/lG1CE
+ 9j8A2dwWFpG/4na4pUnQoIPCx9PF39pVTyE4XnvKXGYVR/blbd1cHWo+MULZ8kTv21KJNa
+ jLRCHJsBk/6tHtusZjxoPpDRNYFH1ac+zZ/WvRidQpGBbo3PCOKBvCIhuyIaE0XoU+8/on
+ iHSyrhdLKQpxL1+aJ0OALocwR3zRQDEOFtJgVmEd/Ik4VH/yFbLlJcyfmKG11ePeWbmpm9
+ 0n0cccE+A3GMYgffkLxCocmjZ9evzcAAcwWklHDiBCA4ZoEayy+v4kL91xEGl1sY0IwRpn
+ rlAWvKjyJduQIX9MkknNHbsTyZ/qx4KMjuMZF93Uyp0MTlu4kG25GowOdIsxpDPloAqDiV
+ Y959N8ujX4wGE1IhpFXH2oJxS1vYYa750F70ACSvaLmZIGnnrwxKS5pU3Nzhr3CisNmchy
+ IiMRNQMqmo3XJlMPiBlIgt36Zkijsr+8zOjYYX96lfj5Ci7gaq1IKebMpPjYyiD8gXCa6I
+ eub4D/LpfQSU2KFTLE/EOncltISms7f2O424hRS9G0fDGiVl07q2UbmVZupZz7MBb+Nq3b
+ StDWbKEik7iT/ANoumFeWSoChgmSDUoDmCwb9b+J8bS6WcrpVSuURdtt73DPPsIuZsf26z
+ /7efJ+rao0rDx+/7IJ81gYmIFM4Q23e6PBFx0LdW++ugNQ92OGm7k3lFEFGzpFhJJ6QL4w
+ pDw+fZT3OP8K+85ejSrVSAMj6nALyVrDy1NCiq9+FfFzdGybSjXZ1nWPjugl/8BVBmA9C/
+ CRFM9BW1wIOjyQkCAdMRkYyL5iIsQFmT2TEC9J0yzwte1ytoLoBAX0HsxUUhPjAEmIPWcO
+ e10NWD6031wKe8dPgoeG689O
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,4 +136,4 @@ for fake-only admission behaviour, which I can share if useful.
 
 
 Thanks,
-Yoonsik Park
+Yoonsik Park=
