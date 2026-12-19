@@ -2,87 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522FD606A332
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8ADD606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:53:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KDLhAhgC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbhfA0zW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 93CAE10EC65;
-	Sat, 19 Dec 2026 21:40:02 +0000 (UTC)
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
- [209.85.128.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B67710EC5A
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:39:38 +0000 (UTC)
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bc1c346855so28377765e9.1
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:39:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797716377; x=1798321177; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TmCFXKlWfseYF/rqFJ4oEovKIh8A32rgGaGZeWyK7w4=;
- b=KDLhAhgCvAObmtGOFfSSjC6bqfUcP0501to2IqyC2gZeyvX1njlms8r89u0/BslvCv
- DCoJVi+FX4i1QpbOX0AWhk0elqjPDzwsFO/qtVovPsnK0tvvkDYnQSeRJltRNuodPJB1
- opUfC63sMql23lbl0tH0vLCdtBV9lUOSRyUCZw+kMUzyDlkexYiySPrJq/0XaYh0A35y
- avkZIECEU97RuTzwruy6BKjnUKr4SpiBRPbPCVrCiluBzgHr++EnLugrg5ykzEeqUs9k
- xmTZ34Dz8eGQyvbzrW5v3Uu37lBm/choz9zXDerq/VWMNOqoT4xWrg1HEcjw6tBf+zMx
- mMLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797716377; x=1798321177;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=TmCFXKlWfseYF/rqFJ4oEovKIh8A32rgGaGZeWyK7w4=;
- b=g7YDwNDfUmFow9UwW/FYOVWLWQ0U4s9/3thcnZ0vCHhPYy5OM3lgHU84iPaM/8bX1U
- l15udT3Wb/DG+KKoEY+0hiSMxZ3oGjliI1h1sWDledJfyMKrZ3Z3/fx/Yg19uMD0J/BM
- oJVrAEd6qRIsZGZ6y/ia7zCrfIwFAsAy9AajjadIsgsm+2004+pDjGjHVaOYAfZ2wdwZ
- vMde9JqxjdRrYf7UIkc7PpOnKhj741Jc0NimgwiVk7h6HbEIDgAMMEYMQAbT0qyzTQtn
- JyznEFPfgyKj5udPVJimvRuNuYWIfuVc8jSZk+Zp9t7LiyrMOY658Rfg1CZCrRVRtEpw
- 9nDQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErExGghCL1uJHtNZXlCszE8PfRnrhnYkrtSzYsVMz2XNXevpwloEPGJNBWj/dELxVQW1FRssatOqnk0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF9pw2MrzHxH5k4OiI/6LesW48FR3ER/ZBqOup1WWLHqU4sxdLL
- iTLPRVVcg6nWRR9t/A31ZwBTMiQCsexFuZ0O/S58ob/TiCkgyREDSVMD
-X-Gm-Gg: AZFdTZfN9InJs2ljEYvmBhB6GcFho3LqVXEbOqbrTBO21diyCBRTPW4vc7jAmB45y/I
- 3CjmgolJZnoPCLEiTal5n61Xuy5Oe/NdRBkeTUHw/+nGR+gsGJ7ARltZOrvc2z0M+zKqqKn7bQV
- Edup2BBfA9w+6w4sknTItztfpzWFk92A1WLqg4HNvr3dJvPhzzanqs+2NDruB+11XHXab5RNZav
- 2zwxrRmhg1e7Py0W5TygW7TGDwYHskCn9ZqG1MWsi5AjRgkWxzuRO8MmmGtmWM3cfMSB8am7IA1
- x7KEjMQpaei6e0Q0q8MN1Oj75gd827IFG+KFge1jOeAE/DzZCa1aBM4A/hVSUXwRgGk/djNtRCT
- wGcfcZ6SLCNpVec99tOqMI1n6/8Aq6hk+mFK/RgE8Eee/xQyuFRzZZbtYf+KRf4Kur0ljkY1HIU
- NKByeW5frvK2PN7eyN9BdskoCLfJLsjT0Fqc3+BiugJ/PYRuoab6spQoNuqPeS06RrxfA5bqhts
- ZkF1d3lo6qAY2lsXnVv/zZEGrb1ZpR9kvK8eyRpXq827W55ycSlm1yPBXxRIhr89p496HsZ4xW6
- C5mRCxMqjh/qKDPmupynqv160+1nhnUGBGSp53ygBdZD0GJQH/cEPOJqRlWAPgT6VdcJOkY1UgD
- ywdm6a7RYEy9LAQkfrNuV2or8bgaxQAodt6nZyxIDayOM0B5SyVdk5TZwgG1clVdQ/qOYw3vN
-X-Received: by 2002:a05:600c:4e54:b0:4bb:7757:fe6d with SMTP id
- 5b1f17b1804b1-4bdb254090cmr45924315e9.11.1797716376574; 
- Sat, 19 Dec 2026 13:39:36 -0800 (PST)
-Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at.
- [80.108.121.211]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4ed232sm85790225e9.10.2026.12.19.13.39.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 13:39:34 -0800 (PST)
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sat, 19 Dec 2026 22:39:17 +0100
-Subject: [PATCH v2 6/7] drm/etnaviv: Add a GPU clock change trace event
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C5B910ECA5;
+	Sat, 19 Dec 2026 21:53:27 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3AAC110ECA5
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:53:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 078C843674;
+ Sat, 19 Dec 2026 21:53:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA551F000D9;
+ Sat, 19 Dec 2026 21:53:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797717200;
+ bh=TwLUBgCcFZjsCaHamH92PP6Hxt75PeI6fijWrfP9V0w=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=CbhfA0zWZCzg+81RfCSwUgsMK9chBz3l6ddpxgft6pg1hbAqBroylVNi8T5iOjHai
+ PBSleyPdMdYWstsZt65pC58sBD9YRcOwY44J18mlsNdhiPj5uEULBYn/gnkmZsMJHd
+ aZbp5lFYysuZlmG6gVuk8EYsHvT0kzvzi818jqFcDNwNYmC+NnHH5MqD/F4lx7cHat
+ TuC0/5I94nQBMIuVXOj8g7nKCGJqL9HgM+Y+rMQDt1J4arJKK9HobHjEhJprgSoII4
+ zBTftMJcttnEiZbWz9IDpFDf085HuhJC8QRqouMVg4KFwH2SvGHDH/qU9ZTzn4dB//
+ gedrOJMu6DY8A==
+Message-ID: <sashiko-outbox-279846@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 6/7] drm/etnaviv: Add a GPU clock change trace event
+To: "Christian Gmeiner" <christian.gmeiner@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-6-3cbae1b35172@igalia.com>
+References: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
+ <20261219-etnaviv-gpu-freq-trace-v2-6-3cbae1b35172@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-etnaviv-gpu-freq-trace-v2-6-3cbae1b35172@igalia.com>
-References: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
-In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
-To: Lucas Stach <l.stach@pengutronix.de>, 
- Russell King <linux+etnaviv@armlinux.org.uk>, 
- Christian Gmeiner <christian.gmeiner@gmail.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Christian Gmeiner <cgmeiner@igalia.com>
-X-Mailer: b4 0.14.3
+Date: Sat, 19 Dec 2026 21:53:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,295 +50,201 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christian Gmeiner <cgmeiner@igalia.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/etnaviv: ignored clk_set_rate() error leaves core_rate
+  stale
+- [Medium] drm/etnaviv: unreverted freq_scale on event_alloc() failure
+- [Medium] drm/etnaviv: TOCTOU race on gpu->state between rpm_resume and
+  unbind
+- [Low] drm/etnaviv: FSCALE core_rate calculation truncates
+  base_rate_core
+--
 
-The GPU core clock changes via the thermal cooling device, on runtime
-resume and after a GPU reset. Userspace that converts GPU cycle counts
-to time (like the Mesa GPU tracepoints) does not see these changes.
+commit 35dcdd94dc2941d5cd5a2965e8d6bd6cab960c7e
+Author: Christian Gmeiner <cgmeiner@igalia.com>
 
-Add a trace event to etnaviv_gpu_update_clock(..), which all three
-paths use. It fires when the rate changes and has the old and the new
-rate, the time right before and after the switch, and flags. The
-clk_set_rate trace events do not cover this: they do not fire on the
-FSCALE path and they do not tell the reason for a change.
+drm/etnaviv: Add a GPU clock change trace event
 
-The flags tell where the change was applied: on resume, on reset, or
-without a flag on a running GPU.
+This commit adds an etnaviv_gpu_clock_change trace event emitted from
+etnaviv_gpu_update_clock() when the GPU core clock rate changes via
+thermal cooling, runtime resume, or GPU reset.
 
-Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
----
- drivers/gpu/drm/etnaviv/Makefile               |  5 +-
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c          | 38 ++++++++++++---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.h          |  2 +
- drivers/gpu/drm/etnaviv/etnaviv_trace.h        | 67 ++++++++++++++++++++++++++
- drivers/gpu/drm/etnaviv/etnaviv_trace_points.c |  9 ++++
- 5 files changed, 113 insertions(+), 8 deletions(-)
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.c
+> index 505caa3749eae..ef4c463814393 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 
-diff --git a/drivers/gpu/drm/etnaviv/Makefile b/drivers/gpu/drm/etnaviv/Makefile
-index 903101e8751a..4fb9b83f2808 100644
---- a/drivers/gpu/drm/etnaviv/Makefile
-+++ b/drivers/gpu/drm/etnaviv/Makefile
-@@ -15,6 +15,9 @@ etnaviv-y := \
- 	etnaviv_mmu.o \
- 	etnaviv_perfmon.o \
- 	etnaviv_flop_reset.o \
--	etnaviv_sched.o
-+	etnaviv_sched.o \
-+	etnaviv_trace_points.o
- 
- obj-$(CONFIG_DRM_ETNAVIV)	+= etnaviv.o
-+
-+CFLAGS_etnaviv_trace_points.o := -I$(src)
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 505caa3749ea..ef4c46381439 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -25,6 +25,7 @@
- #include "etnaviv_mmu.h"
- #include "etnaviv_perfmon.h"
- #include "etnaviv_sched.h"
-+#include "etnaviv_trace.h"
- #include "common.xml.h"
- #include "state.xml.h"
- #include "state_hi.xml.h"
-@@ -505,14 +506,24 @@ static void etnaviv_gpu_load_clock(struct etnaviv_gpu *gpu, u32 clock)
- 	gpu_write(gpu, VIVS_HI_CLOCK_CONTROL, clock);
- }
- 
--static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu)
-+/* begin_ns is when the switch, or the restart that includes it, began */
-+static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu, u32 flags,
-+				     u64 begin_ns)
- {
-+	unsigned long rate_before = gpu->core_rate;
-+	bool scaled = gpu->freq_scale != gpu->applied_scale;
-+	u64 end_ns;
-+
- 	if (gpu->identity.minor_features2 &
- 	    chipMinorFeatures2_DYNAMIC_FREQUENCY_SCALING) {
- 		clk_set_rate(gpu->clk_core,
- 			     gpu->base_rate_core >> gpu->freq_scale);
-+		end_ns = ktime_get_ns();
- 		clk_set_rate(gpu->clk_shader,
- 			     gpu->base_rate_shader >> gpu->freq_scale);
-+		/* a rate read back may call firmware, do it only on a change */
-+		if (!gpu->core_rate || scaled)
-+			gpu->core_rate = clk_get_rate(gpu->clk_core);
- 	} else {
- 		unsigned int fscale = 1 << (6 - gpu->freq_scale);
- 		u32 clock = gpu_read(gpu, VIVS_HI_CLOCK_CONTROL);
-@@ -520,7 +531,15 @@ static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu)
- 		clock &= ~VIVS_HI_CLOCK_CONTROL_FSCALE_VAL__MASK;
- 		clock |= VIVS_HI_CLOCK_CONTROL_FSCALE_VAL(fscale);
- 		etnaviv_gpu_load_clock(gpu, clock);
-+		end_ns = ktime_get_ns();
-+		gpu->core_rate = gpu->base_rate_core / 64 * fscale;
- 	}
-+	gpu->applied_scale = gpu->freq_scale;
-+
-+	if (rate_before != gpu->core_rate)
-+		trace_etnaviv_gpu_clock_change(gpu->dev, flags, begin_ns,
-+					       end_ns, rate_before,
-+					       gpu->core_rate);
- 
- 	/*
- 	 * Choose number of wait cycles to target a ~30us (1/32768) max latency
-@@ -536,9 +555,11 @@ static int etnaviv_hw_reset(struct etnaviv_gpu *gpu)
- 	u32 control, idle;
- 	unsigned long timeout;
- 	bool failed = true;
-+	u64 reset_ns;
- 
- 	/* We hope that the GPU resets in under one second */
- 	timeout = jiffies + msecs_to_jiffies(1000);
-+	reset_ns = ktime_get_ns();
- 
- 	while (time_is_after_jiffies(timeout)) {
- 		unsigned int fscale = 1 << (6 - gpu->freq_scale);
-@@ -638,7 +659,7 @@ static int etnaviv_hw_reset(struct etnaviv_gpu *gpu)
- 	}
- 
- 	/* We rely on the GPU running, so program the clock */
--	etnaviv_gpu_update_clock(gpu);
-+	etnaviv_gpu_update_clock(gpu, ETNA_CLOCK_RESET, reset_ns);
- 
- 	gpu->state = ETNA_GPU_STATE_RESET;
- 	gpu->exec_state = -1;
-@@ -1741,7 +1762,7 @@ static void etnaviv_gpu_hw_suspend(struct etnaviv_gpu *gpu)
- 	gpu->exec_state = -1;
- }
- 
--static int etnaviv_gpu_hw_resume(struct etnaviv_gpu *gpu)
-+static int etnaviv_gpu_hw_resume(struct etnaviv_gpu *gpu, u64 resume_ns)
- {
- 	int ret;
- 
-@@ -1749,7 +1770,7 @@ static int etnaviv_gpu_hw_resume(struct etnaviv_gpu *gpu)
- 	if (ret)
- 		return ret;
- 
--	etnaviv_gpu_update_clock(gpu);
-+	etnaviv_gpu_update_clock(gpu, ETNA_CLOCK_RESUME, resume_ns);
- 	etnaviv_gpu_hw_init(gpu);
- 
- 	mutex_unlock(&gpu->lock);
-@@ -1761,7 +1782,7 @@ static void sync_point_clock_change(struct etnaviv_gpu *gpu,
- 				    struct etnaviv_event *event)
- {
- 	mutex_lock(&gpu->lock);
--	etnaviv_gpu_update_clock(gpu);
-+	etnaviv_gpu_update_clock(gpu, 0, ktime_get_ns());
- 	mutex_unlock(&gpu->lock);
- }
- 
-@@ -1808,7 +1829,7 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
- 	 * hang the GPU.
- 	 */
- 	if (gpu->state == ETNA_GPU_STATE_INITIALIZED)
--		etnaviv_gpu_update_clock(gpu);
-+		etnaviv_gpu_update_clock(gpu, 0, ktime_get_ns());
- 	if (gpu->state != ETNA_GPU_STATE_RUNNING) {
- 		mutex_unlock(&gpu->lock);
- 		return 0;
-@@ -1936,6 +1957,8 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 	gpu->drm = NULL;
- 	xa_destroy(&gpu->user_fences);
- 
-+	gpu->core_rate = 0;
-+
- 	mutex_unlock(&gpu->lock);
- }
- 
-@@ -2080,6 +2103,7 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
- static int etnaviv_gpu_rpm_resume(struct device *dev)
- {
- 	struct etnaviv_gpu *gpu = dev_get_drvdata(dev);
-+	u64 resume_ns = ktime_get_ns();
- 	int ret;
- 
- 	ret = etnaviv_gpu_clk_enable(gpu);
-@@ -2088,7 +2112,7 @@ static int etnaviv_gpu_rpm_resume(struct device *dev)
- 
- 	/* Re-initialise the basic hardware state */
- 	if (gpu->state == ETNA_GPU_STATE_IDENTIFIED) {
--		ret = etnaviv_gpu_hw_resume(gpu);
-+		ret = etnaviv_gpu_hw_resume(gpu, resume_ns);
- 		if (ret) {
- 			etnaviv_gpu_clk_disable(gpu);
- 			return ret;
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-index e89d591d7404..eb2c4a5427be 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-@@ -162,8 +162,10 @@ struct etnaviv_gpu {
- 	struct reset_control *rst;
- 
- 	unsigned int freq_scale;
-+	unsigned int applied_scale;
- 	unsigned int fe_waitcycles;
- 	unsigned long base_rate_core;
-+	unsigned long core_rate;
- 	unsigned long base_rate_shader;
- };
- 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_trace.h b/drivers/gpu/drm/etnaviv/etnaviv_trace.h
-new file mode 100644
-index 000000000000..1232e2378bbb
---- /dev/null
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_trace.h
-@@ -0,0 +1,67 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2026 Mecha Systems Pvt Ltd
-+ */
-+
-+#if !defined(_ETNAVIV_TRACE_H_) || defined(TRACE_HEADER_MULTI_READ)
-+#define _ETNAVIV_TRACE_H_
-+
-+#include <linux/device.h>
-+#include <linux/tracepoint.h>
-+#include <linux/types.h>
-+
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM etnaviv
-+#define TRACE_INCLUDE_FILE etnaviv_trace
-+
-+/*
-+ * The event fires on every core clock rate change: a new cooling state, or
-+ * the first clock setup after the GPU is bound. RESUME and RESET are set if
-+ * the change was applied while the GPU was resumed or reset, without them it
-+ * was applied to a running GPU between two jobs. A resume or reset that keeps
-+ * the rate does not fire.
-+ *
-+ * begin_ns and end_ns are CLOCK_MONOTONIC. The record itself carries the
-+ * trace clock, which can differ from it by the time spent in suspend.
-+ */
-+#define ETNA_CLOCK_RESUME	0x0001
-+#define ETNA_CLOCK_RESET	0x0002
-+
-+TRACE_EVENT(etnaviv_gpu_clock_change,
-+	    TP_PROTO(struct device *dev, u32 flags, u64 begin_ns, u64 end_ns,
-+		     unsigned long rate_before, unsigned long rate_after),
-+	    TP_ARGS(dev, flags, begin_ns, end_ns, rate_before, rate_after),
-+
-+	    TP_STRUCT__entry(
-+			     __string(dev, dev_name(dev))
-+			     __field(u32, flags)
-+			     __field(u64, begin_ns)
-+			     __field(u64, end_ns)
-+			     __field(unsigned long, rate_before)
-+			     __field(unsigned long, rate_after)
-+			     ),
-+
-+	    TP_fast_assign(
-+			   __assign_str(dev);
-+			   __entry->flags = flags;
-+			   __entry->begin_ns = begin_ns;
-+			   __entry->end_ns = end_ns;
-+			   __entry->rate_before = rate_before;
-+			   __entry->rate_after = rate_after;
-+			   ),
-+
-+	    TP_printk("dev=%s flags=%s begin_ns=%llu end_ns=%llu rate_before=%lu rate_after=%lu",
-+		      __get_str(dev),
-+		      __print_flags(__entry->flags, "|",
-+				    { ETNA_CLOCK_RESUME, "RESUME" },
-+				    { ETNA_CLOCK_RESET, "RESET" }),
-+		      __entry->begin_ns, __entry->end_ns,
-+		      __entry->rate_before, __entry->rate_after)
-+);
-+
-+#endif /* _ETNAVIV_TRACE_H_ */
-+
-+/* This part must be outside protection */
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH .
-+#include <trace/define_trace.h>
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_trace_points.c b/drivers/gpu/drm/etnaviv/etnaviv_trace_points.c
-new file mode 100644
-index 000000000000..bd039899252c
---- /dev/null
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_trace_points.c
-@@ -0,0 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Mecha Systems Pvt Ltd
-+ */
-+
-+#ifndef __CHECKER__
-+#define CREATE_TRACE_POINTS
-+#include "etnaviv_trace.h"
-+#endif
+[ ... ]
 
--- 
-2.56.1
+> @@ -505,14 +506,24 @@ static void etnaviv_gpu_load_clock(struct etnaviv_g=
+pu *gpu, u32 clock)
+>  	gpu_write(gpu, VIVS_HI_CLOCK_CONTROL, clock);
+>  }
+> =20
+> -static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu)
+> +/* begin_ns is when the switch, or the restart that includes it, began */
+> +static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu, u32 flags,
+> +				     u64 begin_ns)
+>  {
+> +	unsigned long rate_before =3D gpu->core_rate;
+> +	bool scaled =3D gpu->freq_scale !=3D gpu->applied_scale;
+> +	u64 end_ns;
+> +
+>  	if (gpu->identity.minor_features2 &
+>  	    chipMinorFeatures2_DYNAMIC_FREQUENCY_SCALING) {
+>  		clk_set_rate(gpu->clk_core,
+>  			     gpu->base_rate_core >> gpu->freq_scale);
+> +		end_ns =3D ktime_get_ns();
+>  		clk_set_rate(gpu->clk_shader,
+>  			     gpu->base_rate_shader >> gpu->freq_scale);
+> +		/* a rate read back may call firmware, do it only on a change */
+> +		if (!gpu->core_rate || scaled)
+> +			gpu->core_rate =3D clk_get_rate(gpu->clk_core);
+>  	} else {
+>  		unsigned int fscale =3D 1 << (6 - gpu->freq_scale);
+>  		u32 clock =3D gpu_read(gpu, VIVS_HI_CLOCK_CONTROL);
+> @@ -520,7 +531,15 @@ static void etnaviv_gpu_update_clock(struct etnaviv_=
+gpu *gpu)
+>  		clock &=3D ~VIVS_HI_CLOCK_CONTROL_FSCALE_VAL__MASK;
+>  		clock |=3D VIVS_HI_CLOCK_CONTROL_FSCALE_VAL(fscale);
+>  		etnaviv_gpu_load_clock(gpu, clock);
+> +		end_ns =3D ktime_get_ns();
+> +		gpu->core_rate =3D gpu->base_rate_core / 64 * fscale;
+>  	}
 
+[Severity: Low]
+Does dividing base_rate_core by 64 before multiplying by fscale truncate
+the lower bits of gpu->core_rate?
+
+Since fscale is 1 << (6 - gpu->freq_scale), base rates not divisible by 64
+(such as 500000000 Hz) lose up to 63 Hz even at freq_scale 0.  Using
+gpu->base_rate_core >> gpu->freq_scale, matching the DFS branch above,
+preserves the exact rate.
+
+> +	gpu->applied_scale =3D gpu->freq_scale;
+> +
+> +	if (rate_before !=3D gpu->core_rate)
+> +		trace_etnaviv_gpu_clock_change(gpu->dev, flags, begin_ns,
+> +					       end_ns, rate_before,
+> +					       gpu->core_rate);
+
+[Severity: Medium]
+Can an ignored clk_set_rate() failure leave gpu->core_rate stale and drop
+trace events?
+
+If clk_set_rate(gpu->clk_core, ...) fails transiently when freq_scale
+changes, clk_get_rate() reads back the unchanged rate, yet applied_scale
+still advances to freq_scale.  When a later resume or reset retries
+clk_set_rate() and succeeds at the same freq_scale, scaled is false and
+gpu->core_rate is non-zero, so clk_get_rate() is skipped.
+
+gpu->core_rate then stays at the old frequency and
+trace_etnaviv_gpu_clock_change() is dropped for both the throttle and the
+later return to the original rate.  Checking the return value of
+clk_set_rate(gpu->clk_core, ...) and only updating gpu->applied_scale on
+success would avoid this.
+
+[ ... ]
+
+> @@ -1808,7 +1829,7 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_co=
+oling_device *cdev,
+>  	 * hang the GPU.
+>  	 */
+>  	if (gpu->state =3D=3D ETNA_GPU_STATE_INITIALIZED)
+> -		etnaviv_gpu_update_clock(gpu);
+> +		etnaviv_gpu_update_clock(gpu, 0, ktime_get_ns());
+>  	if (gpu->state !=3D ETNA_GPU_STATE_RUNNING) {
+>  		mutex_unlock(&gpu->lock);
+>  		return 0;
+
+[Severity: Medium]
+If event_alloc() fails below this hunk, does gpu->freq_scale stay updated
+to the requested state without throttling the GPU?
+
+drivers/gpu/drm/etnaviv/etnaviv_gpu.c:etnaviv_gpu_cooling_set_cur_state() {
+	...
+	if (state =3D=3D gpu->freq_scale) {
+		mutex_unlock(&gpu->lock);
+		return 0;
+	}
+
+	gpu->freq_scale =3D state;
+	...
+	ret =3D event_alloc(gpu, 1, &event);
+	if (ret)
+		return ret;
+	...
+}
+
+When the thermal core or sysfs retries the same state after an
+event_alloc() error, the early state =3D=3D gpu->freq_scale check returns 0
+without queuing sync_point_clock_change(), leaving the hardware at the old
+frequency until a later suspend or reset.
+
+[ ... ]
+
+> @@ -2080,6 +2103,7 @@ static int etnaviv_gpu_rpm_suspend(struct device *d=
+ev)
+>  static int etnaviv_gpu_rpm_resume(struct device *dev)
+>  {
+>  	struct etnaviv_gpu *gpu =3D dev_get_drvdata(dev);
+> +	u64 resume_ns =3D ktime_get_ns();
+>  	int ret;
+> =20
+>  	ret =3D etnaviv_gpu_clk_enable(gpu);
+> @@ -2088,7 +2112,7 @@ static int etnaviv_gpu_rpm_resume(struct device *de=
+v)
+> =20
+>  	/* Re-initialise the basic hardware state */
+>  	if (gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED) {
+> -		ret =3D etnaviv_gpu_hw_resume(gpu);
+> +		ret =3D etnaviv_gpu_hw_resume(gpu, resume_ns);
+>  		if (ret) {
+>  			etnaviv_gpu_clk_disable(gpu);
+>  			return ret;
+
+[Severity: Medium]
+Can this unlocked gpu->state check race with etnaviv_gpu_unbind() and
+resume an unbound GPU?
+
+component_unbind_all() does not hold device_lock(gpu->dev), and
+etnaviv_gpu_unbind() leaves runtime PM enabled in ETNA_GPU_STATE_IDENTIFIED
+between pm_runtime_put_sync_suspend() and acquiring gpu->lock.  A
+concurrent sysfs power/control write can interleave as follows:
+
+CPU0                              CPU1
+etnaviv_gpu_unbind()              control_store()
+  pm_runtime_put_sync_suspend()     pm_runtime_forbid()
+                                      etnaviv_gpu_rpm_resume()
+                                        gpu->state =3D=3D IDENTIFIED
+                                        etnaviv_gpu_hw_resume()
+  mutex_lock(&gpu->lock)                  mutex_lock_killable(&gpu->lock)
+  gpu->state =3D UNKNOWN
+  gpu->core_rate =3D 0
+  mutex_unlock(&gpu->lock)
+                                          etnaviv_gpu_update_clock()
+                                            <-- overwrites core_rate
+                                          etnaviv_gpu_hw_init()
+                                            <-- WARN_ON, state=3DINITIALIZED
+
+Because etnaviv_gpu_hw_resume() does not re-check gpu->state after taking
+gpu->lock, it clobbers gpu->core_rate back to non-zero (emitting a spurious
+trace event), trips WARN_ON in etnaviv_gpu_hw_init(), re-enables GPU
+interrupts, and leaves the unbound GPU in ETNA_GPU_STATE_INITIALIZED.
+Re-checking gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED under gpu->lock in
+etnaviv_gpu_hw_resume() would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-etnaviv-gp=
+u-freq-trace-v2-0-3cbae1b35172@igalia.com?part=3D6
