@@ -2,119 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D14606A331
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307D8606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j3GqsrDC
+	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=VcNXDOHP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 09D0D10E08C;
-	Sat, 19 Dec 2026 07:24:53 +0000 (UTC)
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com
- [209.85.160.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 79DE410E13D
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:24:46 +0000 (UTC)
-Received: by mail-qt1-f171.google.com with SMTP id
- d75a77b69052e-5364d86f7f0so33555991cf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:24:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797665085; cv=none;
- d=google.com; s=arc-20260327;
- b=g4e0wP7AYajxNd0E8ghsEqCOi+FuOYSyECBuxsCZXTjhZbG/3rx4gn6zH2XCjSiPbt
- uTzOTHWZrY9itu50czgRMV33lwux5TfvgE0s948i0Oi9lr5ERdDw/g2xdmdBQjbx+/84
- 8WHYp33D8jsalwxc/wnxODZ6n5ZDTIBFxnmBrvcmCroI9CDL1RAz3vlP7ECOGATGRgH4
- 8vNwZ+8yXfBS+WOxDqUegz1PirvQaIYVNBlpIb12jZlx5jxIaLEOxvhpEVvDUv10vFvX
- q15s5odH5grs1KwYhYAd/lbvEyM3MZxxbNocVdG7tp8aSKApph3NMiVZ4r2T/s+7p+4o
- oSXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:references
- :in-reply-to:dkim-signature;
- bh=kbQqVK1LrbqzinZ9+xKRwUjVsBNvRFxrCp6Bi/8A78k=;
- fh=VxvxJScOLI3RmEbDTvffQGvV/VLPxae8Xbx2ju6KZos=;
- b=BhBdJYhwP16alJ7H3XXSv6cGgf7bfmPsceIo7LgqAnncxqhBKduHR1w1h9ypiQ8z2/
- w9cuaFzdaLlL9UZ7wC6EVcyqxCDrVrKAKC9Y6PO/MAT0yHbCVhFmINtD+DLH871pymY6
- SvdMXpV0cwXSUriaXp0DfHlUVFRNPCf9AB8urDQKIvq4Zn3rU9bgluIHMe7joreEQpiu
- f7cD4yxD44NOXu2Uvy1BUvbcSEgcZg4jNFpMUoFySt0F3KM4Iq1mbeJPPagQrhfS6fJj
- djBTVfgCvTNURPHo1GHHZjpPamw1OIdoLPyt10/b469X6fysV083ibAcPLS+22by/W+m
- je6Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797665085; x=1798269885;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kbQqVK1LrbqzinZ9+xKRwUjVsBNvRFxrCp6Bi/8A78k=;
- b=j3GqsrDCrdpLYQTguNKuxqvlLj43Y/6mBiwBPXXP1h65NBpVM7rr6+AWIZ9iiHmBIR
- +57SDSJzaRpnRBaibdDEPEov7thjVrZAQ9a/N7QpO3adlPzK7TtINBgB21Ch2lM+rNPD
- q0dalHb35h/8VYfU1592X+rSWZdmJiwpX8nM4yMHgT5vLk4Uo/dEhNBzBNy71vtdo7Xd
- LYaRh7nP/zLbEXzitVkq8GYp2qfLt5XxTIbURHeJKoMNrLfWJBIina651OYTuva4y7ci
- xTXpgu4gZxOBUu93DuFcS28k6TtzlFW4ToareX9lWjJglGi86V03LcpioXFvA4m2oSUO
- /VXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797665085; x=1798269885;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=kbQqVK1LrbqzinZ9+xKRwUjVsBNvRFxrCp6Bi/8A78k=;
- b=dVrfgpO2FBp4mb/Qnwb801RrBhVs5gQPcW098C5lk9XBzZBPhUYuR6H9AmsqETR2Ay
- SjLhwNxTYgGewovZmDelO8NGc679ztGCC0+eXVtLUNNEkCpNfas63QDckC0bXdJdlZ0M
- q03OdGpYTirLVxuV2SLkvLKp/bf3ULbSGCxeGE0eGMyzjifK6HXWC/2fvJhSAcHa6iRA
- qr0+SWiNZgiPq6UO5k5vgLjVssZPuVRsy1XIhysEedQobiitjuRHi2irwH79grBs4dWI
- L2LyK+FsDC4gXxt+WVUR6PTmh/SLVM3smQZMRa+Xf5bTmclIxiEZQ+jAqFv8uPXX6+nk
- cTYw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFRbdKBHV8+qaM14mw7ptkX2i3Fu8T5/Fk1J0BM7RzxO1gjUsW/gGFf1xH0EDOy1sY2OkGLTM2e5l4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGbEtNU5V9v2N/qeLr4lQ7ygNzlUF5Uq+gyqzHI1wwphm2B1GKg
- RqbPYuycQgI+B4cXfnBlbf4xupY7wgJFJ2kbf5eSsNEPl5TqGavKmDAy6m0Np/SjzvigVgOB3HY
- vhneGlLjxE/zglxDcOI3B4e++xfkKvUdUVSNMN1rX
-X-Gm-Gg: AZFdTZftAKpVLC3ibSxZe8U4PzKpc2yN5myQrcH52cabx9fSbho7t5o2M1GZyxebUkC
- ssGyTH/DhUu0KtVeb1vHKe89G3uH9u97FtPCp+SGmRQWIrMX/jLluwqoF/BOH7Vun6BPBJNXD3J
- lMQ8p7Zas8kC5gd+PaKBAfW5bFDuBxlIs00Wi3yEAURJj1+oDuOSe6IOJGMBf4REtG3be/DbiHn
- bR+xbgf6ENK9cAud8CUh5CbWzBsNhCpm4bcOXVoxLEjfHHoVPL5c/05XYshrZoO1L25dii25nMO
- fGRKsTz6YVQj3Q+sIq/EGoppTlOtfwUq+lZ7NQHqUJbKdGolXUv6gxA8w4sywpMnvhMooX3gHeZ
- 60toyhWOEj/cc5EotUNHsmt3+G9M9qPUYXqfcTnm9FXKkQsryUpVWhQINxsZ8tTMBZRmbrkxod6
- 2iSoNZIHQJHQ==
-X-Received: by 2002:a05:622a:1baa:b0:560:2430:f975 with SMTP id
- d75a77b69052e-5606c4a8b84mr9223071cf.69.1797665084795; Fri, 18 Dec 2026
- 23:24:44 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 23:24:42 -0800
-In-Reply-To: <ayYItNsuTvvbVrTa@Oarora>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <CAC0gqY5bBbv3drBRraNSBwOpbm7QT2XR-mOz_O8hOaeFqu7JnQ@mail.gmail.com>
- <ayYItNsuTvvbVrTa@Oarora>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94FDD10E13D;
+	Sat, 19 Dec 2026 07:34:17 +0000 (UTC)
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.155.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B72F10E13D
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:34:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+ s=altu2504; t=1797665611;
+ bh=WhN7siZwibFeHpF2j4c+lN+FSvS2c5VvkPauekrAJcg=;
+ h=From:Subject:Date:Message-Id:MIME-Version:To;
+ b=VcNXDOHPXInnmrlJaaChTToPmPx0zn8pRLJnCy4uZ6ZcDI+S9MU4oXEogQhRYDYMZ
+ KP32KQnJ4/qc1XM2xFUN6sUeZqK+vrN1bx50h3FNpJaxJyNllHnrLCy80TiCtffQuL
+ IhUAMPfpm8wFDnTWGCc6fygTHKmSmjpRlXTi5kAI=
+X-QQ-mid: esmtpgz14t1797665609t6c0f0dee
+X-QQ-Originating-IP: kdUO7vrEnnSE7PQcE7msGVtx9YGRIRAzB8Zn2EH2Qmo=
+Received: from [127.0.1.1] ( [61.154.14.86]) by bizesmtp.qq.com (ESMTP) with 
+ id ; Sat, 19 Dec 2026 15:33:25 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 8076764135765386460
+From: Chaoyi Chen <kernel@airkyi.com>
+Subject: [PATCH v2 0/3] drm/rockchip: vop2: Check dclk rate in
+ vop2_crtc_atomic_check()
+Date: Sat, 19 Dec 2026 15:33:18 +0800
+Message-Id: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 23:24:42 -0800
-X-Gm-Features: Aa3M54odxvKwC4uu55GzDfJV7IXEZDTL-ly_iXUsEoY471BWZ2qKSv_605p-of0
-Message-ID: <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
-Subject: Re: [PATCH v8 00/42] VKMS: Fix ConfigFS and introduce multiple
- configFS attributes
-To: Oarora Etimis <oaroraetimis@gmail.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- jose.exposito89@gmail.com, 
- Jonathan Corbet <corbet@lwn.net>, Harry Wentland <harry.wentland@amd.com>, 
- Lucas De Marchi <demarchi@kernel.org>,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>, 
- Randy Dunlap <rdunlap@infradead.org>,
- Nick Desaulniers <ndesaulniers@google.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Kory Maincent <kory.maincent@bootlin.com>, 
- sebastian.wick@redhat.com, victoria@system76.com, 
- thomas.petazzoni@bootlin.com, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev, 
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4XM2hpaBYIr/sOwkOnUjg/atNhoC
+ P9uwbWbSU7uvWdmiBSYIpyKGQIljuzGDGpXANrLeCXBOjOoUtVSyUok55VAS3gXGh/5mGNlhqH
+ BsiXIKx/I8Hsznvsfx9dwI5xWzdqwHCcXPtvLJNfef3uSQgo0NbaNlgfdqi64nKFlH/fontAvy
+ /IFQ2NbgMUAAAA=
+X-Change-ID: 20261215-vop2-check-dclk-df45fbb7c09e
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: Of7gKfsrYI5Af9XFP8TUhZUVgYA5PvULWIVLPqrNL+JFklnU64Ng+yVV
+ lonE3fbe/e1K9HMpJzj5sVO5klZNgZLiDuKD8NjZezWUisEh2XxgUZw4UhF0n8+LxFqFdMN
+ gD/WJzrouNhsaejScIS65q5oa3Ifd7066wUxV2P0qqhLlBW85903pgEgiOHoxqTJUQMnGgR
+ I8Oyg5IQUWLpT5j9b5fNdndrRrCR0PSKeGhcC0G2LmCJ3iyf/M+JwbG5ZgS00VZ9aX8ZTi6
+ nBG09Q0ddo09btRsWTiPv9kFwlOaFZdV0iOJa9+8mfZkx4r6/Gj9xQZJGTntDStFyzbzigE
+ aXyUPNG3Aq2FjOlM+cUmMhDLTqygH9heqW3Qv8gbmeKkLZMinsojyAbQ1kzU07f1pu6Ph75
+ oXNRoy4+v2UwdTlX7P56XfD6Y7KaRQPqrGSK/TWWB/zetIUBBz+zLoGmZCf5GjqvaM4Tno2
+ JVGSIapnt+2wDHwnAzjoNxb5PoxJMLAPbLxvbrKtM26haIbQVM2Rnv9/ahMyxaoPq/AC6WS
+ pjbMajP0Iw2Ho8To66qfRoCd8PyEBWuP5IMNTcbfuXxQZTCcsxUKN8vg76sTXfKiYyprqo7
+ H14IedD33n2GZB5vnhRhlDBuPR068xzJu5hxUZjM+/0RZucsobtzmO2g6DfyoJWP9pv8ncs
+ frh2dgqPdQC7ojcDsfZR+yINIExcI/57d+zVlhltssydb6exojBu4LewgxOFiVJVJWP5xtg
+ jODJe7iFLw4PoOl9LVGEJNmV5Dxfq6A5LlqX8deFHG3+xpNMOM8j3wlEETH8A+oSDieAY/D
+ 95DBXpdq7cc3nR/EIdw3INCwZzVnCEh3DHvVoS05++EwpgqgqNTNHs/4l50kd4/yNB9wb+c
+ ptHnVGUtfz2kCF5mb+nwM1pYixScDNaXUqHjAY3ohBzCliShBq2Fk8AqSVjAxxlsbYAKEsP
+ Lebo7gmwG1HPzUoCCZDsTbm6QqjJFy4Xz8QM5kKUzwqs6deN40MMBYzIlns706eHn807AMp
+ OOVbtOOZIq2Kk+O2YqcpCwIA5sl7cy5w80R7kz9OeV4m1eXV/U
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,44 +81,42 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Oarora, Louis,
+HDMI and DP generally require an accurate pixel clock, otherwise it
+may cause display glitches.
 
-On Sat, Dec 19, 2026 at 05:47:21 +0100 Oarora Etimis
-<oaroraetimis@gmail.com> wrote:
-> I'd like us to start by laying the foundation for VKMS: separate the
-> ConfigFS lifetime from the drm_device lifetime. The device owns its
-> runtime state, ConfigFS only builds the configuration, and ownership is
-> handed over once at the enable boundary.
+Let's check it in vop2_crtc_atomic_check().
 
-That is a fair point on avoiding two mutable copies of the same fields.
-Having the drm_device be the single owner of runtime state once enabled is
-cleaner.
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+---
+Changes in v2:
+- Relax the frequency tolerance to 0.5%(Alexey).
+- Try to get real frequency of dclk(sashiko).
+- Use drm_dbg() instead of drm_warn()(sashiko).
+- Link to v1: https://patch.msgid.link/20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com
 
-Two questions on how you picture that working with VKMS's runtime paths:
+---
+Chaoyi Chen (3):
+      drm/rockchip: vop2: Add get_dclk_rate callback
+      drm/rockchip: vop2: Extract HDMI PHY PLL parent selection helper
+      drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
 
-1. Runtime ConfigFS updates: `connectors/<c>/status` is already upstream
-   ConfigFS ABI while the device is enabled, and live EDID swaps plus
-   dynamic connector hot-add/remove are core use cases for us. If
-   ownership moves to drm_device at enable, would ConfigFS forward those
-   stores directly into the running drm_device (guarded by
-   drm_dev_enter()/drm_dev_exit()) without keeping a duplicate runtime
-   copy, or did you have a different interface in mind?
-2. Teardown with an open fd: even with one-time handoff at enable,
-   `echo 0 > enabled` or `rmdir` still has to tear down a live device
-   while userspace may hold `/dev/dri/cardN` open. Holding a standard
-   drm_dev_get() reference from ConfigFS and calling drm_dev_unplug() +
-   drm_dev_put() on disable/rmdir handles that overlap cleanly without
-   any custom kref or RCU.
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 103 ++++++++++++++++++++++-----
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |   2 +
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c |  44 ++++++++++--
+ 3 files changed, 128 insertions(+), 21 deletions(-)
+---
+base-commit: a9083f011185065cf8a5118ee16750175cf130a3
+change-id: 20261215-vop2-check-dclk-df45fbb7c09e
 
-Does forwarding runtime attrs into a drm_dev_get()-referenced device
-(instead of keeping two copies) match what you had in mind?
+Best regards,
+--  
+Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Thanks,
-Mark
