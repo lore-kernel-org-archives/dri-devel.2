@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164C3606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA58D606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsF+F+j6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+QhCQry
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8546010E867;
-	Sat, 19 Dec 2026 15:29:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4401210EBFF;
+	Sat, 19 Dec 2026 15:34:32 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 020D010E867
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:29:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4526F10EBF9
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:34:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DE018442D5;
- Sat, 19 Dec 2026 15:29:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB87D1F000D9;
- Sat, 19 Dec 2026 15:29:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DDB5F44FB6;
+ Sat, 19 Dec 2026 15:34:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADFEB1F000D9;
+ Sat, 19 Dec 2026 15:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797694179;
- bh=PwRqYxGR+xHjdZxLWTa6fejy1kJwSWYZPNGCZ8h23WM=;
+ s=k20260515; t=1797694465;
+ bh=z4KwKoK4gVK/EUheQWx0y0/bXsxeSIJBJxoNHCQh2r4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZsF+F+j6lXBSx9NYRcBVLPTW+OATz0sluKvRXnB9gHI2G/pcvNVJWd9T4GQFK6nWw
- ly32K12u7+i5o81ubUFYJnXpsPq+jk9DU9Q/ryCd37Mdd/Qpr/lT4+Z8hVX9YmOV/O
- uowUWTO0tNTQXVG4eqXf9i7phB52Py9jp8TREPyaDX4bF1+w60fHbvsKgSK67IpwWc
- 2x3Zs5P15U7WJNUj4VJHwh0xu+VZM5oZzmO8q9KCCZOzBJQXq6ezFpITPSFA0TwVKE
- Rc3yWpaJxTtmr+ektGBzHPK0pz6Yt1AZP1KMYcM0g0DX2sKwX+8httCxVhOEHZkNIj
- zSZPMfxjAzNFg==
-Message-ID: <sashiko-outbox-279602@kernel.org>
+ b=Y+QhCQryDaHmiyUYy1yUbvU45AaR9UMNr5A1dzutfIrqDTLY/YfwKZnYwpKqgitRc
+ 33vnt9lZxUclsheWUlxIGKWr/a2Io/gZSpq71diympVrblVRfBeqYvSLuoiAODHpAo
+ F4GEpuYLAbFnP0b4Pa69FcePbsDwl2Ol1wqqCqyNjmNoA9UxaerqqQMIR95+2BccEC
+ 9m1TeVVNmrDp0OELwFu1CGPZGe/6tw+DCdAsOoPVp7jl7igp++iyZ5K3igF2JlTAVt
+ tSoausGjNk6ORTzc7t9uFmb5XH2uyXK7sjuA9TMat3qqEuVb2Yf/51X/DDDuY9pgVe
+ Yk+DxNxo9KYdA==
+Message-ID: <sashiko-outbox-279606@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] drm/msm/dpu: don't reassign resources on color
- management changes
+Subject: Re: [PATCH v4 1/3] drm/msm/dpu: clear stale mixer state when
+ reassigning CRTC resources
 To: "Beat M. Liechti" <beat@softbase.tech>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-2-bc2ca86ca387@softbase.tech>
+In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech>
 References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
- <20261219-dpu-no-resource-swap-v3-v4-2-bc2ca86ca387@softbase.tech>
+ <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:29:39 +0000
+Date: Sat, 19 Dec 2026 15:34:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,60 +62,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/msm/dpu: DSPP PCC and GC hardware remain enabled after
-  modeset or disable
+- [Medium] drm/msm/dpu: zeroing mixers skips disabling DSPP PCC/GC in
+  hardware
 --
 
-commit 55e16f385df764880790cb1c40791bfeac49bc54
+commit 1d7ceccfc6f55bc1762345035e9650df4a0e742d
 Author: Beat M. Liechti <beat@softbase.tech>
 
-drm/msm/dpu: don't reassign resources on color management changes
+drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
 
-This commit stops reassigning CRTC hardware resources on bare
-color_mgmt_changed commits and instead forces a modeset in
-dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT is enabled without
-reserved DSPPs.
+This commit zeros cstate->mixers before repopulating it with the newly
+reserved hardware blocks in dpu_crtc_assign_resources().
 
 > diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
 sm/disp/dpu1/dpu_crtc.c
-> index 0860f7bd8e91f..620cf2fb0da02 100644
+> index 42d0a529b4d51..0860f7bd8e91f 100644
 > --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
 > +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-
-[ ... ]
-
-> @@ -1536,8 +1542,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *c=
-rtc,
->  	bool needs_dirtyfb =3D dpu_crtc_needs_dirtyfb(crtc_state);
+> @@ -1461,6 +1461,7 @@ static int dpu_crtc_assign_resources(struct drm_crt=
+c *crtc,
+>  		return ret;
 > =20
->  	/* don't reallocate resources if only ACTIVE has beeen changed */
-> -	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
-> -	    crtc_state->color_mgmt_changed) {
-> +	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
->  		rc =3D dpu_crtc_assign_resources(crtc, crtc_state);
->  		if (rc < 0)
->  			return rc;
+>  	cstate =3D to_dpu_crtc_state(crtc_state);
+> +	memset(cstate->mixers, 0, sizeof(cstate->mixers));
+> =20
+>  	num_ctl =3D dpu_rm_get_assigned_resources(&dpu_kms->rm, global_state,
+>  						crtc_state->crtc,
 
 [Severity: Medium]
-Can clearing CTM or GAMMA_LUT during a modeset leave the DSPP PCC and GC
-blocks enabled in hardware?
+Does zeroing cstate->mixers prevent _dpu_crtc_setup_cp_blocks() from
+disabling PCC and GC in hardware when userspace clears CTM and GAMMA_LUT?
 
-With commit "drm/msm/dpu: clear stale mixer state when reassigning CRTC
-resources", dpu_crtc_assign_resources() clears hw_dspp to NULL when a modes=
-et
-drops the DSPP reservation.  _dpu_crtc_setup_cp_blocks() then skips the mix=
-er
-and dpu_encoder_helper_phys_cleanup() never disables PCC or GC.
+When both properties are cleared on a CRTC that previously had either
+enabled, dpu_crtc_get_topology() sets num_dspp to 0 and dpu_rm_reserve()
+can re-reserve the same layer mixer without reserving its inline DSPP.
 
-On a multi-display setup where another active CRTC prevents DPU power
-collapse, the inline DSPP behind the reused Layer Mixer keeps applying the
-stale color matrix or gamma LUT to scanout.
+With hw_dspp now NULL, _dpu_crtc_setup_cp_blocks() skips the mixer instead
+of calling setup_pcc(dspp, NULL), setup_gc(dspp, NULL), and
+update_pending_flush_dspp().
 
-Commit "drm/msm: drop the CTM modeset hack from msm_atomic_check()" avoids
-forcing a modeset on a bare CTM clear, but a concurrent modeset still hits
-this.  Disabling PCC and GC during pipeline teardown before releasing the
-DSPP blocks would prevent stale color state from remaining enabled.
+Because _dpu_crtc_setup_cp_blocks() is the only place that writes PCC_DIS
+and GC_DIS, and dpu_kms_enable_commit() keeps MDSS powered across the
+commit, the old color correction stays active in hardware until a full
+MDSS power collapse.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-dpu-no-res=
-ource-swap-v3-v4-0-bc2ca86ca387@softbase.tech?part=3D2
+ource-swap-v3-v4-0-bc2ca86ca387@softbase.tech?part=3D1
