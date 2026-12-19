@@ -2,71 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5D6606A331
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E586A606A332
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=kCorMffT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PI8X8bGr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C57DC10E3A4;
-	Sat, 19 Dec 2026 07:34:39 +0000 (UTC)
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1106210E464
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:34:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
- s=altu2504; t=1797665624;
- bh=uI3wKwqQkTtpgDKPqsK8Wj8gIJsnq7k/OV/KKZHFQRw=;
- h=From:Date:Subject:MIME-Version:Message-Id:To;
- b=kCorMffTs7degp+1FwLEFm6tbT4efM1aPXapSvWlury3axEpzrjaCd+MyRKMWXGLe
- 7TdJT/Ye8Vbt26m8d0qI2y7kW9lHfcVO+VoX9OhsbFCTpUq5Kte7YCnn+5Fj5ka3LK
- 5KwSAGbmmb6DKIPOOhO/uQh4q6BHQ9oiQXzAZ92A=
-X-QQ-mid: esmtpgz14t1797665622td214f0a8
-X-QQ-Originating-IP: kyXoeUgfJBrOSjmpWZuw1BR0TVBGEAOgWkDCRC02Aqs=
-Received: from [127.0.1.1] ( [61.154.14.86]) by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 15:33:39 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3758991930617527627
-From: Chaoyi Chen <kernel@airkyi.com>
-Date: Sat, 19 Dec 2026 15:33:21 +0800
-Subject: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EBB010E58C;
+	Sat, 19 Dec 2026 07:39:20 +0000 (UTC)
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
+ [209.85.214.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D3DBB10E58C
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:39:13 +0000 (UTC)
+Received: by mail-pl1-f175.google.com with SMTP id
+ d9443c01a7336-2f052ae3c86so14466335ad.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:39:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797665953; x=1798270753; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
+ b=PI8X8bGrY6YmepHfUabK/5SGI+n4xb5XIswh5YtCd/kcxDufF/fL0LWWqt1ZKA9Qa4
+ +7HOSuCmwVO4NhctY0ZL2n3W/0bX/9tUfYgeQoHHKNyDblyzhzImlTag1eJK3Fc1qSS7
+ LvoyEeRW97/TRfbQ/DqQOEquqAVegiPWB56PQEbz0a4lkDAqT8/0JlZxexCfmNZna/vd
+ /JbBFhsJ88R2OywJtecv8qtfd2w1rXOtnL39vl7SH7TJd6iBg5wn0l9MV84mcrl5BjMi
+ pZTfYpUUaihSgzE2jBgl9VNk5PHWg2qbykikvqV2ERPxSlmIF4eRgl9Su/SbBTisjhOg
+ /Hxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797665953; x=1798270753;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
+ b=E9e2P5yopZg1BeAPdyn+NUHg/BiDGfM7H4UR913ST18i9Sbmrpkk1ua/Gx0rhgaj8l
+ 7bcawcQvaI4NDcsDf+riCMvRpKnRjHIE8vcAr1y+ifa4zyS9VT8EDQx1OhQWXwiLoKsY
+ vDTQr3QbksBT2KuAQS0yhJuKIZUutCh5l+E6QPgWAz7Y1JNZ434cc9hRPLYY8WuXAyBX
+ onTHda0fw2NUPw2ntdNSwPyStIRwEsqPanpcSqQimsM0hVqRdCTrvjmt+8OASFDTFOJS
+ 3hYz079rkVIyvMqksybeHbmN8nLxLU2NTU5Rl4RRDpw9nDfweSIhc+UQ/IrxJVS74qH0
+ 4/dw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFN5DPPFNf/FMp5j4sQuEY6HqKM7IQyBjCClHXFwyfcmzI7fjj9UUSdotWc5VXLS2MCu/jySbXlmWU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE5gttByhH1piPm1AcfZjbicDEpCnUFlCjbBgcta2n/Tf7/+Y0F
+ E7t98H7XBVhSoXrXgC0k88/A0NXcLhguN6+O8aL+0C6Vk4nrY3/H+m1E
+X-Gm-Gg: AZFdTZeeyGXZuTvna2ogSEV8FMeBxmvHSOuczqO4z9xEff3s7OyB/O14b/txQGRuMNp
+ on5HRFf9MXZBITEkDBO+WmgcpAlvm/G2gAYCQDWRSsmOgRAD8WPaPWjLL2zCnvpzphMpRSZb71c
+ IwaPaUkrpzZPkqkxOGloekYbjTgxIIru2Gt0GeZ12QTdiCqf/6bgWEwO8VwKmq2BRdk54LnXCbF
+ tal9kaxg3pcAcYf17KRk3abbMDw11TXjYGQQT5tks+bSwkV4OrC8+jTpkvEu92fYUd1zeW/SzK3
+ RjansrL7X9mjyroxH8OwloUNOozhWVBuN79Mjz4iKVuP6w9mtLygHiWyzhYMDheqoNiTEFmWTZY
+ G462hbWT85USIseYkPgaPgFvSbe/wIxRlvEJDRimndM0bXIFosHbt+MsaTM0blxkzIKCd/oM0LE
+ nyEgOK5YCJBo3dHR9+TUyPXHqrEB81x7wvN/21HZ1ZHHe6syCupka/rB3nIKKaIVfRLoh9X7Z4M
+ knRi/r1EfDBvG3FzwFK9OHrTi3yC2ywudVPYsqqEjRmyd5sxynxcAYHu+oJ0o35lBWRI2pvA/Ke
+ bEWZQMNeetRvks5FsVA7BakBJCdFL71MtOpXKQFNNOilgcU=
+X-Received: by 2002:a17:902:ecca:b0:2f5:96ef:d09 with SMTP id
+ d9443c01a7336-2f596ef0e16mr4208685ad.4.1797665953254; 
+ Fri, 18 Dec 2026 23:39:13 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 23:39:12 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Subject: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
+Date: Sat, 19 Dec 2026 16:36:05 +0900
+Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
-In-Reply-To: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+X-B4-Tracking: v=1; b=H4sIAOUzJmsC/zWMwQrCMBBEf6Xs2UWTQor+injIJlu7QmJJ2lAo/
+ XcTxdu8YebtkDkJZ7h1OyQukuUdK6hTB26y8ckovjLoizZKqyvOJWEJSBI9lh7nxDPSYMiPgzK
+ 98lCftRxl+1rvjx/nlV7slqZqC7KZkZKNbmqVTwGDZHf+B4y8LXAcHxpSP4WgAAAA
+X-Change-ID: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>
-X-Mailer: b4 0.16.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MKBlamCdrQXMywTJ0HbWMeg1KP8iH8bWQBmsmhY5g2XLzq/WSo+hg9r8
- uXwoUkvMoKk83EGVPGONP9o2yeCFvG0nQvJ5DdpEFzfCjoi4xj/KdlT/rwCN7p+HjtbGhXR
- nS/l6do+DYhPCdV8f1J9MVh1gImoNZnW1mCzgFfgH4bECX5ZWLYp3Mb1xXKG6GV5EAJiu/m
- i9s/6X1tpFqEIiXMgmwWlJvzrPo6HTHrPHZaFFVAn5QSQ6FLPailhipY8xG+8pdLRCB26xo
- QFtqMyLiLiT8CoHdKBvVKw3TH35/wwmFweb1Js9lPZkXTEMdrk4TX+pNNAqOqqgTmQEF5un
- nOiiEKwEBb0lTIpRpbzORAfHlQF3fC4/wt6EVBQgtOhBipgSzNNu3+PoZLBYsZyPEQ75W2Q
- bmx9x1Y6xt3kNEibCn7HPmHfEJzqSwESkpQd9KfJAjsNeBK2auLWVPLhgvpt1Wb9OMSgngQ
- ooH7bIyy9zzsWl4aGZ7NipW21QHpVtmewnJclhwmme1tZZEhgqUXXoE5jLyjicGzY+Yrt4j
- Jo5cC0yPB70Fxdu1S8XPAFOVyDNERY8+++DrMMdLodY0IQSk2a2VqqCPrdFzZUaVnM2rZjw
- uOH9JFUcfDUqVUqkKmI+xY04Z1z934ewj+DdCI/tZ6wVWt8xyXpSXsLsTsFv2KKFA3UNely
- sbKiIkot2Pct19kp1GPyeBkwoieC1P3TFyWWGlnorjnQV5/uXpSoE2cgHHMmwuYgGS1c8tX
- 0IDNsdvHiuIznuPSR4SAy3rgPtnmHIqcWMN/aTmxdiPJYHvDDe8mk19FbQcDdpeO2kJvlaP
- A5EWz92DzOJVRtl65Bu8Kb2T5xsy3noBnvBu/0sAN24sGbvreGGyiZ3Z9JrMvtkLzygZeAR
- 5FLiZYndei7ef8kJRcorJ6AGxtk8ePl/enft4BRKdGYN4RdCLVAJgEyoIv/Pht1LSdG3iIo
- yJJO33LhpLy7uYAMkRLMd0rOA/XbAKU6mY4HD72FY38dlgKDkjS6AIifQfNwsOHMAg+IXK5
- b9I0mrMcNtKsJw2dY+oPNtxGRkHPY=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, 
+ Sarah Walker <sarah.walker@imgtec.com>, 
+ Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
+ Gyeyoung Baek <gye976@gmail.com>, Jiwoo Kim <arpe1618@gmail.com>
+X-Mailer: b4 0.15.1
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,109 +99,98 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+The current bind paths do not separate allocation, application and
+release; the three are mixed together. This causes the following
+problems:
 
-HDMI and DP generally require an accurate pixel clock, otherwise it
-may cause display glitches.
+- Bugs:
+  - pvr_vm_unmap_all() endless loop (hang): it allocates on a path that
+    cannot fail, so an allocation failure makes the unmap fail. The same
+    VA is then found again, and the loop never terminates.
+  - Three UAFs: a page table sync outside the lock, an MMU flush after
+    release, and a VA unlink before the flush. The GPU can reach freed
+    pages through its TLB.
+  - Others: a missing flush for maps that overwrite existing mappings,
+    and an unlocked GPUVA list update when a map fails.
+- No asynchronous VM_BIND: its upcoming run_job() is in the fence
+  signalling path, so it cannot allocate, release or take a dma_resv,
+  but the current apply stage is mixed with all of these.
 
-Let's check it in vop2_crtc_atomic_check().
+This series moves allocation to the front and release to the end,
+leaving only the application itself in the apply stage:
+- create: does all the allocation up front.
+- apply: only updates the page tables, syncs them and flushes the MMU.
+- fini: only releases, after the flush.
 
-Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Patches 1-6 separate the mixed parts on each path, fixing the bugs
+above, and patch 7 routes every path through a single pvr_vm_bind()
+with these three stages.
+
+- Patch 1 separates the sync and the flush from the release and moves
+  them under the lock. (two UAFs)
+- Patches 2-3 switch the GPUVM to immediate mode, so that map and unmap
+  no longer take a dma_resv. This also fixes the unlocked GPUVA list
+  update. They are taken unchanged from [2].
+- Patch 4 defers unlinking removed VAs until after the flush (UAF), and
+  flushes maps that overwrite existing mappings right away as well.
+- Patch 5 splits MMU op context init and fini from allocation.
+  (no functional change)
+- Patch 6 turns pvr_vm_unmap_all() into a single op that does not
+  allocate. (endless loop; supersedes [3])
+- Patch 7 routes every bind path through pvr_vm_bind().
+  The only userspace-visible change: VM_UNMAP returns -EINVAL instead
+  of -ENOENT for an invalid address or size.
+
+The VM_BIND ioctl, the asynchronous mode and sparse mappings will be
+sent separately on top.
+
+[1] https://lore.kernel.org/r/20261108-pvr-vm-bind-v2-0-730103d2cc9a@gmail.com
+[2] https://lore.kernel.org/r/20261011-pvr-gpuvm-immediate-v2-0-744ddc6644c3@gmail.com
+[3] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com
+
 ---
-Changes in v2:
-- Relax the frequency tolerance to 0.5%(Alexey).
-- Try to get real frequency of dclk(sashiko).
-- Use drm_dbg() instead of drm_warn()(sashiko).
+Changes since VM_BIND v2 [1]:
+- Drop the VM_BIND ioctl, async and sparse patches (v2 4-6/6); keep
+  only the preparatory patches.
+- New patches 1 and 4: fix the bugs Sashiko reported on v2.
+- New patches 5-6: fix the pvr_vm_unmap_all() endless loop (5 is
+  preparation); supersede [3].
+- Patch 7 (v2 3/6):
+  - Move the sync and the flush into the apply stage, under the lock.
+  - Route pvr_vm_unmap_all() through the same apply and fini too.
+  - Drop cond_resched() from the op creation loop.
+- Patches 2-3: rebased only; no logic changes; Reviewed-by tags kept.
+
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+Gyeyoung Baek (7):
+      drm/imagination: Sync and flush the MMU before releasing bind resources
+      drm/imagination: Switch the GPUVM to immediate mode
+      drm/imagination: Stop locking reservations around map and unmap
+      drm/imagination: Fix UAF of removed VAs before the MMU flush
+      drm/imagination: Split MMU op context init and fini from allocation
+      drm/imagination: Fix pvr_vm_unmap_all() hang on unmap failure
+      drm/imagination: Route map and unmap through pvr_vm_bind()
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index c7e68981707d..75389b190af5 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
- 	return 0;
- }
- 
-+static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
-+				       struct drm_crtc *crtc,
-+				       struct drm_atomic_commit *state,
-+				       struct drm_crtc_state *crtc_state)
-+{
-+	struct vop2 *vop2 = vp->vop2;
-+	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
-+	struct drm_encoder *encoder;
-+	long request_rate = 0, round_rate;
-+
-+	if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_state))
-+		return 0;
-+
-+	if (vcstate->output_type != DRM_MODE_CONNECTOR_HDMIA &&
-+	    vcstate->output_type != DRM_MODE_CONNECTOR_DisplayPort)
-+		return 0;
-+
-+	/*
-+	 * When the HDMI PLL is available, we assumed that any frequencies can be obtained.
-+	 * Otherwise, use the system CRU and check if the frequency is available.
-+	 */
-+	if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
-+		struct clk *pll_hdmiphy;
-+
-+		pll_hdmiphy = vop2_hdmi_phy_get_parent(vop2, crtc, state, crtc_state);
-+		if (pll_hdmiphy)
-+			return 0;
-+	}
-+
-+	drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
-+		struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
-+
-+		request_rate = vop2->ops->get_dclk_rate(vp, rkencoder->crtc_endpoint_id,
-+							crtc_state);
-+	}
-+
-+	if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
-+		request_rate *= 2;
-+
-+	if (!request_rate)
-+		return -EINVAL;
-+
-+	round_rate = clk_round_rate(vp->dclk, request_rate);
-+	if (round_rate < 0)
-+		return -EINVAL;
-+	if (abs(round_rate - request_rate) > request_rate / 200) {
-+		drm_dbg(vp->vop2->drm,
-+			"round rate %ld differs from request rate %ld by more than 0.5%%\n",
-+			round_rate, request_rate);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 				  struct drm_atomic_commit *state)
- {
-@@ -2074,6 +2129,10 @@ static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
- 	int ret;
- 
-+	ret = vop2_crtc_atomic_check_dclk(vp, crtc, state, crtc_state);
-+	if (ret)
-+		return ret;
-+
- 	ret = vop2_crtc_atomic_check_gamma(vp, crtc, state, crtc_state);
- 	if (ret)
- 		return ret;
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
+ drivers/gpu/drm/imagination/pvr_mmu.c      | 165 +++--------
+ drivers/gpu/drm/imagination/pvr_mmu.h      | 123 +++++++-
+ drivers/gpu/drm/imagination/pvr_vm.c       | 447 ++++++++++++++++-------------
+ drivers/gpu/drm/imagination/pvr_vm.h       |  46 ++-
+ 6 files changed, 455 insertions(+), 338 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
 
--- 
-2.53.0
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
 
