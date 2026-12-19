@@ -2,84 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1A3606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E9C606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=an6JQUj7
+	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=LhrHI1DN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E239110E5DC;
-	Sun, 20 Dec 2026 11:04:17 +0000 (UTC)
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com
- [209.85.208.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54ADE10E78B
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:23 +0000 (UTC)
-Received: by mail-ed1-f41.google.com with SMTP id
- 4fb4d7f45d1cf-6c93c3accdaso1281454a12.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:51:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797630682; x=1798235482; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=0IT/EmhDSz1JoFkFhYcfMHPaNOGg4H0CvUfH/Qvos3A=;
- b=an6JQUj7/fUkDYg6JbDnpOR6s7kp3asCc56kCoa/Y1l9Bd4e7fKpHjmoLg1gkmvkef
- 3ppbj9BnJtH98IMo6JE0IwTBtp8wLxN2gua70Vs3lBhVfJr/6d9GzKwHpxefciPquQyr
- s9FdRMP0YrfbRGrcaEzz46ElAv8W7/xugOrYoGpdMgY2vBU+Kgnp0KARF6f2pW25Q+ug
- uosEV3T9cUV1pIW0eKd92HAe/Jr/w9k+x9dSH0wsKUdxDYZDXEyODHEJFfUJWEXsF4bo
- KRNzX70qXKjJoTyzpJbTrSZk2LPZut655e8Dd/wdqNZv841UeBPotz3dGGt/2SX7ZN6g
- UqjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797630682; x=1798235482;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0IT/EmhDSz1JoFkFhYcfMHPaNOGg4H0CvUfH/Qvos3A=;
- b=OuSBBX4B+RLpVjJXKA7YZI9VKVLqGorB1zTA4cDxgbpG6pytlYmp07pul1mcIFr//D
- fB8VoWtqVWm3Dzzxh0ylUAa2CyQeUstsV4YMzOTHcpQ0dAIXYGYBY3vIVpUlSIWzxmv/
- DgD+yo9HqfpjQxC3NIFPNzzW76f1CjUDSjI7ClOc8ojNAB+zm64OXlsa42z9TadGLhvc
- 5K5llBPU468QR/1R5ONWQNWsezkFNCA96SeqfIoXaCPDQVgRPUm9gueBtc+HTOhN/rCq
- UM4A9CkRxDlmP63gzuETeOat6sHMaA49bvEgFZTmJi6xsTgu962o5TuiLIhwTvCSex5X
- +8+g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHq+a37OFeBYuE/HD5AT4yds42dBoJoe/kl7sxKsVQB8dxRUbyzkeGsH4ahNaWj9ByHU93SRO26rHE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHcY5qCndpN2HYPLoqaLleHDL9YYvDdhXla/0LQ4++adyxJ0wJx
- oU1bgKenvVqCBnlPf6u56Pk8Hzs8eMJ90CdL55q1dBOoVevyWQ0m4MVn
-X-Gm-Gg: AZFdTZfQjOyFHpyMX8sYDb+aAR4RAL7U+yWpp/KxJInfvZYro/FpyWFhs7hVjN1pc0O
- HnXfV+fXfe42PDSWcPUy6A3m3sIeAj3zTqLP20211hpXSc8DPaRf3EO8oN9q42+yw+5sEbfZrsd
- T/C7NKZimx53d08p4ZMD2ePpvjaUgxNO/KCSZWZ9KHcqiEq3x8QWRA1TDSKAhUq3BwA/7gXpCBX
- 46WEdRMykQEmXQsblys473JQ+ldc+HqD24ekAFZ9WiF9FVbQ2d5QF74Q6g2Z/b8IyNK/NLp8B+F
- 6eqCFWd+z/iQyz9S5FhApFmM8qOd2StH2bwijKZ2tkRvUHKJThbHw7sR/5S/C08dRBFEEb/vrpM
- Cr82NLnN1imhXL5owweBKKJQYpI7JQTMHGbut+OnLG+S2njOOB8WKdRYq+FDF7Ym/khsHYVYcJG
- wQOqSEuiGR6XDwjFKfKgnrwNmoCT8mHacBSONILAX6mtkFxfhAR/lPLwVitjuslTnsCyoVLk/O1
- C9QRVXy9hOWgNA5zgBqL+y7WqPCstxf9sesrplJX5vpftWdedfsyJPgECyB5Pxr5qKV/k4GE/iu
- pDnHjIO+Mw2+xngbh3f4juploJVbd8V9k3Qz903BCI0T8uJHIcFdhIxOByGaxowzGkakGCRO0MI
- RWgDNny07f8PuO6WBzobNIrSsjUyBhkguAozhDvAtGCq7wG3K+s3hQJH3GdRlfUsaZXll+dEQBu
- uc2fuIbv2koqtSFX41Notxej9CUh7WLZXqIA==
-X-Received: by 2002:a05:6402:5165:b0:6b8:968e:a07b with SMTP id
- 4fb4d7f45d1cf-6cdb6856794mr585518a12.10.1797630681361; 
- Fri, 18 Dec 2026 13:51:21 -0800 (PST)
-Received: from MacBookPro.lan ([2a10:3781:41a3:0:1d35:2350:642b:1849])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.19
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 13:51:20 -0800 (PST)
-From: Jan van der Lugt <janlugt@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
- nouveau@lists.freedesktop.org
-Cc: Ben Skeggs <bskeggs@nvidia.com>, Dave Airlie <airlied@redhat.com>,
- David Airlie <airlied@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id F081410E5CB;
+	Sun, 20 Dec 2026 11:04:22 +0000 (UTC)
+Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9800B10E123
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:46:47 +0000 (UTC)
+Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
+ by smtpauth.rollernet.us (Postfix) with ESMTP id 01C482802803;
+ Fri, 18 Dec 2026 16:46:40 -0800 (PST)
+Received: from irrational.integralblue.com
+ (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (Client did not present a certificate)
+ by smtpauth.rollernet.us (Postfix) with ESMTPSA;
+ Fri, 18 Dec 2026 16:46:39 -0800 (PST)
+Received: by irrational.integralblue.com (Postfix, from userid 1000)
+ id BA8CA5C5E3B; Fri, 18 Dec 2026 19:46:24 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
+ s=s202612; t=1797641186;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=69eaK6mkaG2JFuqLkY4uZTvccbnZ40s+k4IqdRWlap8=;
+ b=LhrHI1DNVySgnMyMz56RMr1VNU6WLDF/bC+bOdJLnbGiqnWqV5H5RLxHsYrfVQEpVYYJjE
+ EW80z0Y1Oy8vgMtDbrW7cyudYhY2kAKxhYEXbZXDo7iNHNw6TcfLqm167kQvUvJMlqM+Kv
+ M6apO/G3mLgRJ693FT87gBgcIEiJk1eoxkVcZS2QxdodeJ9k+x5DemnOtDrnMyjQuOYnvL
+ 55ZkqRbi7xol3LYDZGYXugsBAkxyVJ062Hu6dajig2CqcYCxlhw47Re2+VCkcldx8mkRib
+ 9afXudm9PkQaF+YAZOq8rTJwky4BLvaI5lNpD5GWvTTyAgckHoTG9C87BO7I7SR8IUbr8n
+ Mk4lGhs+c67d2SdvnIEkPd1kkAjEvJERO4QVAC368GEUkHpqwnTCp67il8okqmliN/v40g
+ +uh3lXr00tdjC/Ie0MmrFBsv/rKAOUOhCti9oVD6boRS9uSSRIMhEpHaDtNwGChNGcaSn1
+ cg0DjxUE1ulwAcoT4mAFqWzralBnH8CQLT9tYgQCvCqZoBJIYHp52CUDEFx88DKZTpPoKn
+ 7g98v93XlZ6FwLOIVqYFzlLsqU33A655dehJ45HjhblHD4mQ6R3bG3jF4iwCUa5NYYg/lq
+ Z23Id6c6Jh/wQj8AS0bhLAH4/20bwH64E+jQpWO1OpzXuOBIXlQKw=
+From: Craig Andrews <candrews@integralblue.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Craig Andrews <candrews@integralblue.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thierry Reding <thierry.reding@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Timur Tabi <ttabi@nvidia.com>,
- dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- Jan van der Lugt <janlugt@gmail.com>
-Subject: [PATCH 0/4] drm/nouveau: fixes for Tegra186 (Jetson TX2)
-Date: Fri, 18 Dec 2026 22:50:23 +0100
-Message-ID: <20261218215027.21486-1-janlugt@gmail.com>
-X-Mailer: git-send-email 2.50.1
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/fb-helper: Don't unblank the fbdev console on lastclose
+ restore
+Date: Fri, 18 Dec 2026 19:46:22 -0500
+Message-ID: <20261219004622.269963-2-candrews@integralblue.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219004622.269963-1-candrews@integralblue.com>
+References: <20261219004622.269963-1-candrews@integralblue.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
+X-Rollernet-Submit: Submit ID 1b7b5d.6b25d3ef.ec72e.0
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,69 +72,134 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi there,
+When the last open file of a DRM device is closed, drm_lastclose() calls
+drm_client_dev_restore(), and the fbdev client restores its mode
+configuration with every CRTC active. This happens even when the fbdev is
+blanked, so the displays turn back on behind fbcon's back. fbcon still
+considers the console blanked, so its blank timer never blanks it again
+and the displays stay lit until the next keypress.
 
-I've been trying to run a mainline kernel on an NVIDIA Jetson TX2 for GPU
-compute (llama.cpp with Vulkan backend). These four patches were
-needed to make that work. I'm still working on making the performance
-competitive with the latest L4T kernel for this board (4.9). I can contribute
-patches related to that later.
+dev->open_count also counts render-node files, so any render-only client
+that happens to close the device last triggers this. Examples are a Vulkan
+compute job exiting, a VA-API transcode, or a GPU monitoring tool such as
+rocm-smi that is run every few seconds. On a headless amdgpu machine with
+monitors showing only the console, this kept the displays (and the GPU's
+memory clock) up continuously, at a cost of about 21 W.
 
-<AI>
-1. The channel semaphore that nouveau uses to track GPU progress is read
-   through the CPU cache, which isn't coherent with the GPU on Tegra.
-   With many queued submits the ring appears full forever and the
-   channel is killed. This is a regression from v6.16.
+Honor the fbdev blank state in the non-forced restore path: if
+info->blank says the display is blanked, restore the configuration with
+the CRTCs inactive (atomic), or restore and then apply the matching DPMS
+mode (legacy). Forced restores, used by SysRq and drm_fb_helper_set_par(),
+keep their current behavior.
 
-2. GETPARAM GRAPH_UNITS returns 0 to the first process after the driver
-   is loaded, because GR hasn't been initialised yet. NVK then sizes
-   shader local memory as 0 and shaders that use it trap.
+Factor the FB_BLANK_* to DPMS mapping out of drm_fb_helper_blank() so both
+paths use it.
 
-3. Buffers that share the VM's reservation object (NO_SHARE) wait for
-   all GPU work in the VM whenever they are moved, even when they are
-   brand new. During a long compute job, allocations then time out after
-   15 seconds and userspace gets an out-of-memory error. This isn't
-   Tegra-specific, but slow GPUs hit it first.
+Signed-off-by: Craig Andrews <candrews@integralblue.com>
+---
+ drivers/gpu/drm/drm_fb_helper.c | 72
+ 1 file changed, 49 insertions(+), 23 deletions(-)
 
-4. A job_timeout_ms module parameter, since long compute jobs can exceed
-   the fixed 10 second job timeout. This one is more of a feature than a
-   fix; I'm happy to drop it or change the approach if there's a better
-   way to handle long-running compute jobs.
-</AI>
-
-All four were tested on a Jetson TX2 with Linux 7.3.9 and Mesa 26.1.6.
-The patches are rebased onto the current master. I didn't re-run them on
-master, but I can do that if requested.
-
-AI disclosure: I'm not a kernel developer. These patches were written
-by an LLM. It's been a back-and-forth, where I've focused on minimising
-the patches.
-
-Kind regards,
-Jan van der Lugt
-
-Jan van der Lugt (4):
-  drm/nouveau: sync channel semaphore before CPU reads on Tegra
-  drm/nouveau: start GR before reporting GRAPH_UNITS
-  drm/nouveau: don't wait for idle when a BO gets its first backing
-  drm/nouveau: add job_timeout_ms module parameter
-
- drivers/gpu/drm/nouveau/include/nvif/chan.h |  5 +++++
- drivers/gpu/drm/nouveau/nouveau_abi16.c     | 16 ++++++++++++++--
- drivers/gpu/drm/nouveau/nouveau_bo.c        |  9 ++++++---
- drivers/gpu/drm/nouveau/nouveau_chan.c      | 11 +++++++++++
- drivers/gpu/drm/nouveau/nouveau_sched.c     |  6 +++++-
- drivers/gpu/drm/nouveau/nvif/chan906f.c     |  4 ++++
- 6 files changed, 45 insertions(+), 6 deletions(-)
-
--- 
-2.50.1 (Apple Git-155)
-
+--- a/drivers/gpu/drm/drm_fb_helper.c
++++ b/drivers/gpu/drm/drm_fb_helper.c
+@@ -113,6 +113,28 @@
+  * mmap page writes.
+  */
+ 
++static int drm_fb_helper_blank_to_dpms(int blank)
++{
++	switch (blank) {
++	/* Display: On; HSync: On, VSync: On */
++	case FB_BLANK_UNBLANK:
++		return DRM_MODE_DPMS_ON;
++	/* Display: Off; HSync: On, VSync: On */
++	case FB_BLANK_NORMAL:
++		return DRM_MODE_DPMS_STANDBY;
++	/* Display: Off; HSync: Off, VSync: On */
++	case FB_BLANK_HSYNC_SUSPEND:
++		return DRM_MODE_DPMS_STANDBY;
++	/* Display: Off; HSync: On, VSync: Off */
++	case FB_BLANK_VSYNC_SUSPEND:
++		return DRM_MODE_DPMS_SUSPEND;
++	/* Display: Off; HSync: Off, VSync: Off */
++	case FB_BLANK_POWERDOWN:
++	default:
++		return DRM_MODE_DPMS_OFF;
++	}
++}
++
+ static int
+ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
+ 					    bool force)
+@@ -135,7 +157,28 @@
+ 		 */
+ 		ret = drm_client_modeset_commit_locked(&fb_helper->client);
+ 	} else {
+-		ret = drm_client_modeset_commit(&fb_helper->client);
++		int dpms_mode = DRM_MODE_DPMS_ON;
++
++		/*
++		 * Don't undo blanking. The last DRM file being closed, e.g. a
++		 * render-node client exiting, must not turn the outputs back on
++		 * while the fbdev (and thus fbcon) considers itself blanked.
++		 * Otherwise the displays stay lit until the next unblank, as
++		 * fbcon does not blank an already blanked console again.
++		 */
++		if (fb_helper->info)
++			dpms_mode = drm_fb_helper_blank_to_dpms(READ_ONCE(fb_helper->info->blank));
++
++		if (dpms_mode == DRM_MODE_DPMS_ON) {
++			ret = drm_client_modeset_commit(&fb_helper->client);
++		} else if (drm_drv_uses_atomic_modeset(fb_helper->dev)) {
++			/* Restores the full configuration, with the CRTCs inactive. */
++			ret = drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
++		} else {
++			ret = drm_client_modeset_commit(&fb_helper->client);
++			if (!ret)
++				ret = drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
++		}
+ 	}
+ 
+ 	do_delayed = fb_helper->delayed_hotplug;
+@@ -189,28 +232,11 @@
+ 	if (oops_in_progress)
+ 		return -EBUSY;
+ 
+-	switch (blank) {
+-	/* Display: On; HSync: On, VSync: On */
+-	case FB_BLANK_UNBLANK:
+-		drm_fb_helper_dpms(info, DRM_MODE_DPMS_ON);
+-		break;
+-	/* Display: Off; HSync: On, VSync: On */
+-	case FB_BLANK_NORMAL:
+-		drm_fb_helper_dpms(info, DRM_MODE_DPMS_STANDBY);
+-		break;
+-	/* Display: Off; HSync: Off, VSync: On */
+-	case FB_BLANK_HSYNC_SUSPEND:
+-		drm_fb_helper_dpms(info, DRM_MODE_DPMS_STANDBY);
+-		break;
+-	/* Display: Off; HSync: On, VSync: Off */
+-	case FB_BLANK_VSYNC_SUSPEND:
+-		drm_fb_helper_dpms(info, DRM_MODE_DPMS_SUSPEND);
+-		break;
+-	/* Display: Off; HSync: Off, VSync: Off */
+-	case FB_BLANK_POWERDOWN:
+-		drm_fb_helper_dpms(info, DRM_MODE_DPMS_OFF);
+-		break;
+-	}
++	if (blank < FB_BLANK_UNBLANK || blank > FB_BLANK_POWERDOWN)
++		return 0;
++
++	drm_fb_helper_dpms(info, drm_fb_helper_blank_to_dpms(blank));
++
+ 	return 0;
+ }
+ EXPORT_SYMBOL(drm_fb_helper_blank);
