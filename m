@@ -2,75 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BE2606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF303606A325
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qHK98+v8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=if1t2Qmr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 448AC10E5B7;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 354AE10E4D5;
 	Sun, 20 Dec 2026 11:04:17 +0000 (UTC)
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1160310F2F5
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:09:44 +0000 (UTC)
-Received: by mail-dl1-f42.google.com with SMTP id
- a92af1059eb24-1b5ffcf1681so3301149c88.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:09:44 -0800 (PST)
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8E96810E1DB
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:20:44 +0000 (UTC)
+Received: by mail-pi2-f7.google.com with SMTP id
+ 41be03b00d2f7-ce1babedddaso1141657a12.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:20:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797638983; x=1798243783; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=C8x2crPRzkqvwGYpHzp/tVrfoZCw+435kvYfh60zBQI=;
- b=qHK98+v8bBpiQGnqHLEZardgAbbTK5DBTSfGzdmFRvel+EAJactoF5YbwpSjqFr2Zt
- B7vWts0qCwOlpTYDFKk5eALUWoCqe2VeF6T0sV6g5I0VskOqf6MOjgmlsccYJeg5RWnK
- DCAR6nikXFffZtA7aLqqYvfQOrsUplXhXFRWg1xYLWtT8ThOqFmDbBGuUuC9b3NIaQQx
- eng/tW6fGjb3mWKNSNi3RjtqsD6vpPSUzfPqbgls6o4prcbqpzSWv3ffgSvWrPzOA7g0
- UpoDl1BsKPv9441TlrdaxvoKWdz69kjdNylJDQL3uwc/UG8Y9jeOGMJeDxRKQp4tqVlW
- DItw==
+ d=gmail.com; s=20260707; t=1797686444; x=1798291244; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yWnFCX91KvwFpU9rq54p3G9pL2jU0z5mW/kWPk3an5Q=;
+ b=if1t2Qmr5w+VbnjuSelH9MPsHoseJWRqyiKM9/DZl2G06BLHdEeyXi8m/o4osjzNqi
+ sT9mwOIv4mi/lKI2QPuj2gn3ZSpzQtAGiqV5a4VFVmGoYiSPjjP1WF2qi5xNXVQkKyL/
+ sqFYhBhWm05bGGQVD2AdHweHmKNN2+z6gJwMePYS3gNkWCo69dtmVLeIcYnMsX4flJTT
+ Kb5gj2FFXb+HLVcmv61oQrKfOmHAj38k/rdlE5U0+F/ut3oycdg01OF+vv1QhAaPGOJH
+ 0Bk3Gkww7BsG3QlHtBFqn6L48I23qcIT5rcvkajf4zeL+fizN5L3kQx2YXz1AjxZnVmQ
+ 4ObQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797638983; x=1798243783;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=C8x2crPRzkqvwGYpHzp/tVrfoZCw+435kvYfh60zBQI=;
- b=c21Pdo9NRQ623htxLsdBMiq3IMgj3JwHvYBSM5QJYhhHf+VMdr+WwAs9B+rKomJHKk
- X0D3C3Dwf/25PP6mEiRh94RUjLV/IBOA7QOq1sckb26fcDytdW6Xr0ZwfC1mllpfRA7c
- MtbvN1O+ZoWjtiXmi74CymBuNyz1wovcotsgFFe32O96xrX1vHIThTSe+bSo+l1c88yq
- rnbPG1W9riQbnhhIYiuIyXE0NZrf4rzRUKWE3lP0xcRxPDdawHP1ji/o9grfkbm0dJgu
- v2NaYFEWg/KaybfkiZqU7BclRdS66DoffGJkpSsn65FmTNGHXId/63pGwxynd81qzVxR
- bCeA==
+ d=1e100.net; s=20260707; t=1797686444; x=1798291244;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yWnFCX91KvwFpU9rq54p3G9pL2jU0z5mW/kWPk3an5Q=;
+ b=T1S04NYeTixPiI7PF86U+G7F8Blk3TwNEchIaWrm5WnOxSE6oBYKCohdZjyRA6ZJ/7
+ F5FCa+oV9qrY+1XvFXP8amALYffaZWZKN2RPDLA+07ub6Vd6zWbQGgQeyEM+vYdlou0X
+ IGUEdRzqia4JQ97rZ/vmpqM2VYHahyCPHGhGe1IghTrMnFdLFN1hF2cKgOy4A5aWE74R
+ T+z0fjf42EPINvQuGKa9YfdmJoJeDPdMCFyMEt4apFMcRxYCD/wmuseB7ztNowkIPqKW
+ CQ/B+MjzSLHztUYvXQvvCvaUg+mCCRD1pTbQVQhwJKjyYqs7LbPjzYmEamRMzP88Jjxf
+ fwHg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGsOQlJEqsgc7WBB6rHewliu8lsAj28XsspqvnmICXGVBcJe9M6rYOIMQ/nSwplusYP2+EbCjuLl4A=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF96m3vyJasD1sjxtZAis7XWlqhly+rkVKYGJZl8ZaKhzmyOhUY
- XeJBs1AckaVy1jX7LlFmsTY5aw/vztR9yaT0sepHUtmbVbRdPyfEX2Cl
-X-Gm-Gg: AZFdTZfG+pc20S75JT2eAm3TsSVFDk9khPBQFUnsD5wArs6n0JJOyUEW6prFga66oVT
- +mdeUdRN4vQZY7y8mYCakYxQuM4EEUPzsYMNzqG4VZDQBC/DG93dIROwcLbcseVNrFM/v57gzGm
- lKSRa6iVsMjRdeb9snx0t77vXcOSqUXRYlh+seEbn9zT51Jh1GgCXsmKcNAmYVb6hNJJx2Wr71h
- hEm7XTqQ+wEXTSVqNDbCsSj9Aeh0GWh0LAjwlSSGvyV6hKmBsK3VtUYlGfhifr0o/4ETKO11XF1
- EszAxoNIbz0Jv0ivpbp6tzOh2I3PCs2HRYal0n/3L4rbKmaiAsBmXBZX7jKWKnVs6eozjSPqldh
- tsSzS4P+OLazTWb9TreSIV/yLF6P4ELqW8cZgBXu1qKgVmXg6ekQ63P11eC7gDo/TeSYBTggbxs
- Skmj/71F9iYritcCo+G6RRANDnFaS9YwtYYMeyNtDVm8KV3Y2uD8WqUaee+YjLyYXLj1BL/xrE5
- RyU2dy4OM0YKtVhKVxjqhaQNOYSkCC7FAQCPR5qcpF4x82oZO1nU98ITJrodyWajlrgeJ/gJ7/y
- B6eVlekatW5SSeIOnCErIfE5PNQVVsFg7je49hba2bbudD+HZYNTMTZXMikCzbd8AsVa5cJd4fa
- 0c39XpaUm3qY=
-X-Received: by 2002:a05:7023:c9e2:10b0:1ba:9ee4:112b with SMTP id
- a92af1059eb24-1c14ef97258mr354479c88.17.1797638983034; 
- Fri, 18 Dec 2026 16:09:43 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac0:1000:dd7::198:ee])
+ AL+hErHGonqjFCIq2YZ4QuTLBMRDw0c+6YdnodfIiAS/dcinqJtZ5Mgz6XZhJbrrRBld7u8gSxJeurwi5e4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE5HO7iriAyFLkVM8/Z30GoptydTt+E24eb+GMkoSMUM+qc6iMT
+ vvNwz7qTEXbW+fjYi71rVDSQ3k/9PSMvnxqbFL9uiX0saK2pdQ+uqy8P
+X-Gm-Gg: AZFdTZcu18TutbPlxW8AHD1YObUcYbFk3H9HaHIkXveM2c33oiijgxJdMwazG9hIW+a
+ 6G07MP6EA3nSYyLtk/Apc9ycQGojX78kAQkLn8hBoHgAtJfoAz3nizPWpvj8Q5DqxeyLiQXsL+7
+ 7L2LIaMGZUj1j3SeXDbPsnOeS3OyjKiMLLPxOu94bRJ2aufXra2j7G2281MmLSsSoTewx9jEti6
+ OXttFxBa5CafPTfX/mRxrGteV0sl9lClrt+dor91C2kBWwDQeSvLMq4MFV9mOOI6+TH0HoaStaK
+ z/lC0G6dRbz4mQ/BWSIHXQjOPPYxaI5bZ/0CXlkWtIVMxSN4Mbe242Fs39FqGNds2FdRELCx0Su
+ tPSyh91zKgO6a7cwtD73smTeInBDhhys9Yfnj/tuYVYCoWtMHkNpjS9bh34BeE7AETVL22KY2MS
+ xylBgb1xq6kxGrnRCOnHTmxDV8gjGoJXjZn/TkriM4md8+lRvrq/lxFhheuZ7iUrvf074Jvq6Oi
+ T/0b2cXrINk6CHeFXtewbAqQcIjr+zBRA8COhvQupDXqcJrqjEI756qkcwrI4oQ/8jGDRFShZKH
+ 3mzIZ8FKGrA8Na6H5CqH9zqiadsHckrEv7S8ZUhe9E0/Oov1CgUCa4wx0Lk=
+X-Received: by 2002:a05:6a21:ed0d:b0:42a:36fe:7377 with SMTP id
+ adf61e73a8af0-42cd19959c9mr1524007637.27.1797686443941; 
+ Sat, 19 Dec 2026 05:20:43 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f6d75a8sm602382c88.9.2026.12.18.16.09.41
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 16:09:42 -0800 (PST)
-From: Clemens Zangl <clemens.zangl@gmail.com>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Clemens Zangl <clemens.zangl@gmail.com>
-Subject: [PATCH 1/2] fbdev: tdfxfb: Keep the strap bits when booting a card
-Date: Sat, 19 Dec 2026 09:09:23 +0900
-Message-ID: <20261219000924.53230-2-clemens.zangl@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261219000924.53230-1-clemens.zangl@gmail.com>
-References: <20261219000924.53230-1-clemens.zangl@gmail.com>
+ 41be03b00d2f7-ce41d34aec5sm1540019a12.22.2026.12.19.05.20.40
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 19 Dec 2026 05:20:43 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: deller@gmx.de
+Cc: zenghongling@kylinos.cn, kees@kernel.org, linux-omap@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Haocheng Yu <l1za0.sec@gmail.com>,
+ Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: [PATCH] fbdev: omapfb: account each mmap only once
+Date: Sat, 19 Dec 2026 21:20:35 +0800
+Message-Id: <20261219132035.2168821-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -94,109 +92,41 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The number and size of the memory chips in DRAMINIT0, the memory type in
-DRAMINIT1 (SDRAM or SGRAM) and the PCI configuration in MISCINIT1 are
-configured using physical resistors on the PCB (straps) and latched at
-power-on.
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-The OEM config table of the BIOS is generic and does not provide the
-board's hardware memory configuration. On a Voodoo Banshee with 16 MiB of
-SGRAM, the table has DRAMINIT0 = 0x001798e9, while the memory strap bits
-are set in the register after power-on.
+The region is already pinned before vm_iomap_memory(). The second
+increment on success is never balanced by VMA close, leaving the region
+permanently busy. Remove the duplicate increment.
 
-Writing the values from the BIOS config table as-is clears these bits,
-and do_lfb_size() then reports 8 MiB instead of 16 MiB. Comparing
-DRAMINIT0 with the table directly also fails for a card whose straps are
-set, so such a card is booted again even though its BIOS already ran.
+This issue was identified by a tool developed by our research group,
+which combines static analysis with LLM-based analysis to identify
+potential bugs in the Linux kernel.
 
-Keep the strap bits when booting, and ignore them when checking whether
-the card was already booted.
+The issue was identified through analysis only and has not been
+triggered or reproduced at runtime. The described failure scenario
+and impact are theoretical; we have no observed runtime symptoms or
+corresponding kernel logs to report.
 
-Reference: 3dfx Napalm (VSA-100) Datasheet Rev. 1.12, Section 4,
-Table 4.1 (Configuration Strapping: strapInfo0, pp. 50-51):
-  - dramInit0[26]    (Number Chipsets) <- strapInfo0[5] (VMI_HD5)
-  - dramInit0[29:27] (Device Size)     <- strapInfo0[15,14,6]
-                                          (TV_DATA3, TV_DATA2, VMI_HD6)
-  - dramInit1[30]    (SGRAM/SDRAM)     <- strapInfo0[10] (VMI_HA2)
-  - miscInit1[28:24] (PCI DEVSEL, BIOS size, 66 MHz, AGP, device type)
-                                       <- strapInfo0[4:0] (VMI_HD[4:0])
-
-The datasheet is for Napalm (VSA-100) as no Banshee datasheet is
-available, but testing on a real Voodoo Banshee confirms the strap
-layout is identical and the board comes up with the full 16 MiB of SGRAM.
-
-Signed-off-by: Clemens Zangl <clemens.zangl@gmail.com>
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- drivers/video/fbdev/tdfxfb.c | 29 +++++++++++++++++++++++++----
- include/video/tdfx.h         |  1 +
- 2 files changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/video/fbdev/tdfxfb.c b/drivers/video/fbdev/tdfxfb.c
-index 2819875..997fb2b 100644
---- a/drivers/video/fbdev/tdfxfb.c
-+++ b/drivers/video/fbdev/tdfxfb.c
-@@ -415,6 +415,19 @@ out:
- 	return false;
- }
+diff --git a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
+--- a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
++++ b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
+@@ -1119,9 +1119,6 @@
+ 	if (r)
+ 		goto error;
  
-+/*
-+ * Bits that are latched from the board's strapping resistors at power
-+ * on. The BIOS config table doesn't hold them, so booting must not
-+ * clear them: do_lfb_size() works out the memory size from the DRAM ones.
-+ */
-+#define DRAMINIT0_STRAPS	(DRAMINIT0_SGRAM_NUM | DRAMINIT0_SGRAM_TYPE_MASK)
-+#define DRAMINIT1_STRAPS	DRAMINIT1_MEM_SDRAM
-+
-+static u32 tdfx_keep_straps(u32 val, u32 cur, u32 straps)
-+{
-+	return (val & ~straps) | (cur & straps);
-+}
-+
- /*
-  * Try to work out if the card was booted or not, just checks if
-  * one of the dram config registers matches what is in the config
-@@ -437,8 +450,11 @@ static int tdfxfb_hw_init(struct fb_info *info, struct pci_dev *pdev)
- 	if (!have_cfg)
- 		return 0;
+-	/* vm_ops.open won't be called for mmap itself. */
+-	atomic_inc(&rg->map_count);
+-
+ 	omapfb_put_mem_region(rg);
  
-+	draminit0 = tdfx_inl(par, DRAMINIT0);
-+
- 	/* Card is, probably, already configured. */
--	if (tdfx_inl(par, DRAMINIT0) == le32_to_cpu(cfg.draminit0))
-+	if ((draminit0 & ~DRAMINIT0_STRAPS) ==
-+	    (le32_to_cpu(cfg.draminit0) & ~DRAMINIT0_STRAPS))
- 		return 0;
- 
- 	dev_info(&pdev->dev,
-@@ -446,9 +462,14 @@ static int tdfxfb_hw_init(struct fb_info *info, struct pci_dev *pdev)
- 
- 	mempll = le32_to_cpu(cfg.pllctrl1);
- 	gfxpll = le32_to_cpu(cfg.pllctrl2);
--	draminit0 = le32_to_cpu(cfg.draminit0);
--	draminit1 = le32_to_cpu(cfg.draminit1);
--	miscinit1 = le32_to_cpu(cfg.miscinit1);
-+	draminit0 = tdfx_keep_straps(le32_to_cpu(cfg.draminit0), draminit0,
-+				     DRAMINIT0_STRAPS);
-+	draminit1 = tdfx_keep_straps(le32_to_cpu(cfg.draminit1),
-+				     tdfx_inl(par, DRAMINIT1),
-+				     DRAMINIT1_STRAPS);
-+	miscinit1 = tdfx_keep_straps(le32_to_cpu(cfg.miscinit1),
-+				     tdfx_inl(par, MISCINIT1),
-+				     MISCINIT1_PCI_STRAPS);
- 	dram_mode = le32_to_cpu(cfg.sgrammode);
- 	tdfx_outl(par, PCIINIT0, le32_to_cpu(cfg.pciinit0));
- 	tdfx_outl(par, AGPINIT, le32_to_cpu(cfg.agpinit0));
-diff --git a/include/video/tdfx.h b/include/video/tdfx.h
-index 6144633..d6669b9 100644
---- a/include/video/tdfx.h
-+++ b/include/video/tdfx.h
-@@ -104,6 +104,7 @@
- #define DRAMINIT0_SGRAM_TYPE_MASK       (BIT(27) | BIT(28) | BIT(29))
- #define DRAMINIT0_SGRAM_TYPE_SHIFT      27
- #define DRAMINIT1_MEM_SDRAM		BIT(30)
-+#define MISCINIT1_PCI_STRAPS		GENMASK(28, 24)
- #define VGAINIT0_VGA_DISABLE		BIT(0)
- #define VGAINIT0_EXT_TIMING		BIT(1)
- #define VGAINIT0_8BIT_DAC		BIT(2)
+ 	return 0;
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-2.56.0
+2.43.0
