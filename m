@@ -2,104 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E91606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 08:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB044606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 08:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7AOEH5E
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXMtZZrK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A68AF10E180;
-	Sat, 19 Dec 2026 08:28:28 +0000 (UTC)
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com
- [209.85.128.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB72310E086
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 08:28:22 +0000 (UTC)
-Received: by mail-yw1-f179.google.com with SMTP id
- 00721157ae682-8b4f4095a7aso26120827b3.0
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:28:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797668902; cv=none;
- d=google.com; s=arc-20260327;
- b=RHbFUqQTqA1xtHfRKF1mrFSpnciuIKRCBesm6PE0S+6KhvOocnumjeTyFLR926221M
- ZpWQ/E3BJ5eIf5TRnB4BBzXJoMu9D/C90MB1FKR6bC+VKG4ASDJlcgIlmKQYFHLinFnM
- rsIvpenJBBy5skCajTheobHpmPferzn3uz/VwmWlaFtG5f7245TW9DgHsyOvm5PE3DQm
- MyqOXhPkcOTC8HHHP3e+9h+VFYsReXKaSn5IuopCAxZq0QUaxOishfj6f0+5VE3fnzFu
- WC981liJKLvumbObRj16Z8GLsEm0rWOGakwsbSZUC8lbzW3/tfpcgLiwyPhfCjReMUg8
- Awrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
- fh=qN14cY/r+NcHukvCmLy0YiWmfUfSEL3IXxxnUmHrRMI=;
- b=KcigyMhvbWSAAnwe/d5pt1ENxEGw5/QA2G4mnY5qTgdd3tD5PFDOSAZmphuYTRg0ko
- VC44sr0XriRLyYjinvHdz3VKfL1tw5NBH1sOJsLSzyLl2jLbK5/46pNjo1BrcdPOjxF5
- L3ajnnZb4SanPdJNW9TQ1IFIqx7Q5rOg0bm+HFJnJi20nhaD7hpqLUd1+igjb1jdbhR0
- t4kvRVHMMI/Fu3c+Fmv1Z03+6iAi2l6P9eqHZqb/qq7AwNywxG9qNMLx7cPAHm1LSF9j
- QZ04SOYj5qxEbU72cJ17hqy1sKHBO9o/92wogSp07EGa7H4YyTz5q19x5nRDcQodgbQ7
- 8d/Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC1B310EBB6;
+	Sat, 19 Dec 2026 08:38:11 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A4EB10E108
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 08:38:05 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4ba013938d7so23445385e9.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:38:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797668902; x=1798273702; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
- b=H7AOEH5EHNKcOqKgcyyMtYdq2ba+JR8SEhjUjHcPBTzqVe9CBt3gIrVvTZnto7mIk6
- N3tjtTcdHG0CSPgBT/eDAvoIIopiRgbD7EMAwrzn9ZMEKWR+YD/biimWPUj1Eo5keZEo
- jSNeg2bvi1izeb5Xcrv/lKTnJiicYOYu349XribHltPzOruWTiUlFdgR6d2uhTXJ6H/+
- HJZa1LEGQbyS5CUySLAvHOOO4QvYEbBpvXr8vleNKjgm8CIRM7VWzRDSOdQQREQqS8tN
- fnPqsscIrr2eGM7fcatfJX50JYg0pRHObMpMdHLFR/gh/U1wagiPIT6Ymespvaujwygq
- MNtw==
+ d=gmail.com; s=20260707; t=1797669483; x=1798274283; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
+ b=IXMtZZrKrrk+Qalj1ZsPA6I7AJYvRL+OUWLGIn3JVOBqpEo59aSMhM2EZ8W51EsT1/
+ 98S53cEFNDDfLrvi9a6m3UppIDPC4BshIb7fCVJ94e7onJodz38EO+/Etu6g+53wcnVH
+ X6pfVZGOXTUGNb4uQx73wTXZUfBsY5le180yKSpakXP4B8yKkN5guvA4IBqj+2oxY3jz
+ eG4Q032CoWYqVm7rU9AQTQbL76JQVLpLJfhUXvD83Y3H7TAIVb/b8WHuKziwzOsQMkka
+ WBhCh6izRSUkzBv1P+DSSWyBMEAT/bzxdZEUfh9ZxXrs3SE2uAzaqrQNbIVxntwDDhyL
+ /aSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797668902; x=1798273702;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
- b=eV7KatGP1POOcGuJW57E6XtHsibBMW8MZiyhH1WE5PAgkCcLFFx4i6QCD531DMXhNe
- 0jPTK6EyZxNVzCK3XLL68O3D44wiKlyW787A89ywNz02CcOIH11q5iLL4R6Q7EYfYl0C
- woE42DWN4Xbkz1I7x6Fjm0Qs7Oa8/Dq5HvJqbge1NLzWE/G71OTYP7vnKE8n4/qvrYP3
- Jd9AZaSmgxCxuIsKEW3Rq0FPmIvtBEOOT9kBXhUFpliTJakNppRv2VdTv3u0pqObcaHk
- ZEgNhOGloSdpXfsYOOoo6ioHIQJ8i+FTb2bppx1vB45WbEMyHjz+czCwA8ajBrxDdwC5
- NJvA==
+ d=1e100.net; s=20260707; t=1797669483; x=1798274283;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
+ b=km4siCAS45TNmGkYnT17yUK0n0VMsVD2I9Rp6+e+itvuOo0kjkmbv9VEyHjdW2bNNb
+ 0Q9ENem+mx76nE6leJQLVHr8R3HwqYMKqT+MDvqXk0BLh8TL20lGHdBfQ8meiWR++XrB
+ zDdCqoRY4+uL7ZZbx0lPDzNmGuOkW0tS/FJlPQqj/lB1z2PPRwgeYTZrkQ0LBbu/UzNa
+ OqiJXl6uNMDhySW5ruT6c2UY7le2d0aJ1mmfGXWijbpgDlUumqo5aJOeRNcQ9uRgM1g+
+ tWdtmxzJ+R/cORtPniuaCL4eflXduZuuIbRpiiF89FSEEx4J8ce6oYaz9gx71UXyhuQs
+ Ieeg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGxeekbM6yruHogqAO3R4q8qYs7/1KKgiz5YWKpjL2I/cgJxj9F2ddkc49a17pdJGUI0jicIsIGY7U=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFKzNg/IlVfyyx8Y6tzmQ8gfPW8nAPqadKFV2onYE3iMNT9MZHm
- AV6xnGhrAB76Mb0TYvlpF+aXlB2BkZpy8wXbkP7+u/sdzjlDL4iwFyZzqVQ3TwQNUqvTEGmPJ8T
- xX5BILjeUXn9S5rPKzknEmYfDTVvWXfA=
-X-Gm-Gg: AZFdTZcVHqLPoseMBJ+t5XUYQLvbbgxpOYPvPsXuokTW3QDM3Th3pUZIrXDiqLMGMZv
- we8I+8iJpxASc2qJWQlJcvT2v/U0T7QCkmLfP4DcNjPwsBS69vk6Rwyp+cvgtQ5nDDNnbhBC2Kb
- n7uNRXGTatpQi0Fkg1Rn2GYS+gRgLAweIBek8jjm6VxxirNbUVTjD0NSnaPD2ZTx3qETEG7U2fy
- o647YFMvPXyPkl7oD5xIf/aU1E40HtY9gdg4QsAsZQkc738zZronwQr8cB3G7w63ZhcW9w2d7/W
- 9CtyJo0/DUrjU8zVntNJ1WvP+x892SxbCLeZnB34+SLW7bd2zAGhDCtzpsAvrqzHmA09EmQ8TMu
- z6eipTK0nPTCXPh1ZoDi4aaO1DtbZqNctBXMQeQlfWXfxljM7yahtG/R+Jzvsu1ESGLujWHS7JF
- RGDSwkbg==
-X-Received: by 2002:a05:690e:47dd:20b0:67d:bd3b:3b63 with SMTP id
- 956f58d0204a3-681d9e968bbmr229984d50.30.1797668901886; Sat, 19 Dec 2026
- 00:28:21 -0800 (PST)
+ AL+hErH9gDwPRhJDPFjJGYHC6GeQ/DrHHgRjmlR5fwVfHNw/kQNgJU85q/3KExrHzN10+6lKuYIyEfrb9Ss=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHhLfY/OyG3uEblRdGHdI60JAIBjbsd2e5m9vLOb2uRtxYxYHpb
+ 6FwT7yUSjCIW24GM4/NljkoEsIBDiESzPIgV9DZAotuaygV1BSwInvjW
+X-Gm-Gg: AZFdTZecT9C2RNvbUGgb0KaiueluoTbeTfgooHt38iWH58iTGJZCJU3V4VDmwmOwfUr
+ CflYORk4a/WTR9mRY7y1AHQMPp3gRXXAStFXWBfv+J1xzvIOO0O/COX5AjkYroXi6P3slOfp++X
+ 9Ob96Qm0guvf1oyqwapf5V2HQ75JpC+s1nv5OJKjPKGCZfVEwpZC7MRetB15XGOxzgG6zoIYvYj
+ IBxtvlbipzvnz5cwaShxecnUPy5HtzgsgzSrvvCb4fT0N4fel4m47t51MzseBSdwH0Ns294U3R2
+ LNETc9LJ0o8ju+dkt5De7LwRMJGkJelbTJ9ZWUZpYaVqqnK4kOzbc1SGj7ZRvVqk51aSlFTGG5p
+ w/0TqmZkiQces5D+Csr9bxXQyF2HNFN/uESyecvgBFfXkfkIxuw0aDHMDABNoKNnWDJDA22xa+G
+ ef4Jn3MDaxOtkdyW++7BVXNNUMe2owGiDg9Ns5ldlJZzfxtEev4xfuM0Kgo6STrZkPEWiYm2a+y
+ mavvTF7G4VYjcdYTjnsxKqFmFtDiQlBjMABuR+gYcDLhTXQQ4F9UK09nuOdj3lq0FDO+DKnLGeM
+ YBW0o1XeTEv06T4qWGHcLBQ+9/GVm5PW+h+TsiuaRg6ea6zYbNEn
+X-Received: by 2002:a05:600c:4e53:b0:4bd:94ff:c1e3 with SMTP id
+ 5b1f17b1804b1-4bdb28dae42mr13051605e9.32.1797669482661; 
+ Sat, 19 Dec 2026 00:38:02 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda37132a1sm94826405e9.2.2026.12.19.00.37.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 19 Dec 2026 00:38:01 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Mark Yacoub <markyacoub@google.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ jose.exposito89@gmail.com, Jonathan Corbet <corbet@lwn.net>,
+ Harry Wentland <harry.wentland@amd.com>,
+ Lucas De Marchi <demarchi@kernel.org>,
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Nick Desaulniers <ndesaulniers@google.com>,
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
+ victoria@system76.com, thomas.petazzoni@bootlin.com,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Simona Vetter <simona.vetter@ffwll.ch>,
+ llvm@lists.linux.dev,
+ =?utf-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
+Subject: Re: [PATCH v8 00/42] VKMS: Fix ConfigFS and introduce multiple
+ configFS attributes
+Date: Sat, 19 Dec 2026 09:37:51 +0100
+Message-ID: <ayY-W-aasU11IsyI@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+ <CAC0gqY5bBbv3drBRraNSBwOpbm7QT2XR-mOz_O8hOaeFqu7JnQ@mail.gmail.com>
+ <ayYItNsuTvvbVrTa@Oarora>
+ <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261114062448.1513-1-arpe1618@gmail.com>
-In-Reply-To: <20261114062448.1513-1-arpe1618@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 17:28:11 +0900
-X-Gm-Features: Aa3M54oiGD1mv8wRB3H_s-yb0aMN-lswpI7zqzYYraNyP18Xk_2pOlqttVM6GPg
-Message-ID: <CAKbEznuogFvBj1zys3R-DkGP+D3O0N8mTWq_1=f0ptfkSpzzwA@mail.gmail.com>
-Subject: Re: [PATCH] drm/imagination: Flush the MMU caches after unmaps done
- by a map
-To: Jiwoo Kim <arpe1618@gmail.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>,
- Donald Robson <donald.robson@imgtec.com>, 
- Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,59 +112,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jiwoo,
+Hi Mark, Louis,
 
-On Sat, Nov 14, 2026 at 3:24=E2=80=AFPM Jiwoo Kim <arpe1618@gmail.com> wrot=
-e:
->
-> pvr_mmu_op_context_destroy() flushes the MMU caches right away for
-> unmap operations, but defers the flush for map operations, which it
-> tells apart by op_ctx->map.sgt being set.
->
-> A DRM_IOCTL_PVR_VM_MAP over a range that overlaps existing mappings
-> unmaps those through the gpuva unmap and remap callbacks, with the op
-> context of the map operation. The flush for these unmaps is then
-> deferred like for a plain map, although the page tables that the
-> unmaps emptied are freed in pvr_mmu_op_context_destroy(), and a mapping
-> that is replaced entirely no longer holds a reference to its BO. Until
-> the next call to pvr_mmu_flush_exec(), the MMU caches can still refer
-> to the freed page tables and to the pages that were mapped there.
->
-> Record in the op context that pvr_mmu_unmap() was called with it, and
-> flush the caches right away in that case as well, before the emptied
-> page tables are freed, as is already done for unmap operations and as
-> the comment of pvr_mmu_flush_exec() requires for unmaps.
->
-> This was found with an AI coding assistant, which also drafted this
-> patch and its changelog. It has not been reproduced, and the change
-> has only been compile-tested.
+On Fri, Dec 18, 2026 at 11:24:42PM -0800, Mark Yacoub wrote:
+> Hi Oarora, Louis,
+> 
+> On Sat, Dec 19, 2026 at 05:47:21 +0100 Oarora Etimis
+> <oaroraetimis@gmail.com> wrote:
+> > I'd like us to start by laying the foundation for VKMS: separate the
+> > ConfigFS lifetime from the drm_device lifetime. The device owns its
+> > runtime state, ConfigFS only builds the configuration, and ownership is
+> > handed over once at the enable boundary.
+> 
+> That is a fair point on avoiding two mutable copies of the same fields.
+> Having the drm_device be the single owner of runtime state once enabled is
+> cleaner.
+> 
+> Two questions on how you picture that working with VKMS's runtime paths:
+> 
+> 1. Runtime ConfigFS updates: `connectors/<c>/status` is already upstream
+>    ConfigFS ABI while the device is enabled, and live EDID swaps plus
+>    dynamic connector hot-add/remove are core use cases for us. If
+>    ownership moves to drm_device at enable, would ConfigFS forward those
+>    stores directly into the running drm_device (guarded by
+>    drm_dev_enter()/drm_dev_exit()) without keeping a duplicate runtime
+>    copy, or did you have a different interface in mind?
+> 2. Teardown with an open fd: even with one-time handoff at enable,
+>    `echo 0 > enabled` or `rmdir` still has to tear down a live device
+>    while userspace may hold `/dev/dri/cardN` open. Holding a standard
+>    drm_dev_get() reference from ConfigFS and calling drm_dev_unplug() +
+>    drm_dev_put() on disable/rmdir handles that overlap cleanly without
+>    any custom kref or RCU.
+> 
+> Does forwarding runtime attrs into a drm_dev_get()-referenced device
+> (instead of keeping two copies) match what you had in mind?
+> 
 
-My understanding of the context is:
+I agree with this!
 
-- Unlike a map, an unmap must be flushed right away. Otherwise, the GPU
-  can reach the freed page tables and pages through stale translations
-  in its MMU caches (UAF).
-- A VM_MAP also unmaps the parts of existing mappings it overlaps.
-  However, the flush condition only checks whether the op is a map
-  (op_ctx->map.sgt), so the flush is deferred in that case.
+ConfigFS becomes the command interface and the drm_device owns the single copy of runtime state. Runtime stores forward into device-owned state guarded by drm_dev_enter() / drm_dev_exit(). Teardown uses the standard ConfigFS-held drm_dev_get() reference with drm_dev_unplug() + drm_dev_put() on disable/rmdir, so open fds keep the device alive without a custom kref or RCU.
 
-So this makes sense to me.
+One refinement: the attribute classes are different and cannot share one handler. Construction-time attributes (plane topology, encoder topology, static connector configuration) determine how the device is created and return -EBUSY while enabled, the same pattern the XE configfs attributes use once the driver is bound. Runtime attributes (connector status, EDID, dynamic connector state) describe the device's current state and remain writable while enabled.
 
-Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
+How each runtime attribute is locked, when hotplug is sent, and how the existing faux_device/devres teardown maps onto the final drm_dev_put() are open implementation questions for the series; Louis knows the current code best.
 
-FYI, patch 4 of my series [1] fixes the same issue while reworking the
-bind paths. If this one lands first, I'll rebase on top of it.
+> Thanks,
+> Mark
 
-[1] https://lore.kernel.org/r/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e8=
-3@gmail.com
-
---=20
 Thanks,
-Gyeyoung
+Oarora
