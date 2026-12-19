@@ -2,66 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF23606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C59F606A333
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:38:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=axmNMRHl
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Vu3Vn/A6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7549010E364;
-	Sat, 19 Dec 2026 15:38:31 +0000 (UTC)
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
- [209.85.216.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 63F1210E364
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:38:25 +0000 (UTC)
-Received: by mail-pj1-f53.google.com with SMTP id
- 98e67ed59e1d1-3b542b4d7bcso1307423a91.0
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:38:25 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD0BC10F30B;
+	Sat, 19 Dec 2026 15:38:37 +0000 (UTC)
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
+ [209.85.216.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8573D10F2D4
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:38:31 +0000 (UTC)
+Received: by mail-pj1-f48.google.com with SMTP id
+ 98e67ed59e1d1-3b9b78c0fffso297107a91.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:38:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tle.id.au; s=google; t=1797694705; x=1798299505; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=yDBndH3TMMysYy8qI75iSGTR9oENkoftLiTw1b0gsLg=;
- b=axmNMRHlGpT8mN9/CkGJBp16NLsv9aBCplA0zLj2XBLYsW2MmzMcH6lSxPRBCx7XM3
- YSCXz2ewRnVQUChLW+I1GVXLwGzSZ2m3T+S3UohoqxU9OCUlJfI3MkwQzNb+LC/gpfKD
- 77xTKns0Ss9Qutlc+Wv6DzrJ9bZnJbb/GInSdGvJ6qKwaUO+b0JNhDdE+YFRAyazLC43
- zdOil6cmFkZVujkbAov+eYBhkZsyiRnoF9+KmWJKB/5MqysVjC5vEGAlY5lrinsDiyDu
- oWX5lXsuZLkeVPSAAzKjlUX4KvlvDpRrTER5d+h/UXiGahIVpQxbukLHJY15W0QVu2Om
- rKrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797694705; x=1798299505;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=tle.id.au; s=google; t=1797694711; x=1798299511; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=yDBndH3TMMysYy8qI75iSGTR9oENkoftLiTw1b0gsLg=;
- b=bZ4847RTghw8YoH6PaqLxhBXaGJ0f2iBPIKO/6jUW1eP5QQAdyeEx5oU4dj1oKXvqL
- aqgoLDxPkurg2RQ7s2dCToKLUJl66wcAPjhyJsRIkmZM8q1LsMYkBJAJlr3b0R2BK3V8
- cWydGi7C9HbPG8Sexh//VK/DXdOWN/eTREeu8DmJ14I/LpO/YdH9Cm9CgQIxNw0RLhk6
- 9z6+/VB3TdD8qAfbSD51S4V8c/MfhpK9oRkcpyR2LMFgx/PrliSjhKguhMu0YKgZ3GW+
- nUar+KZmmFf+2qz7hs5UOjuPdzUXQN7/encj7EmufWOJoUZ1d9qrZxbfhut1mEWLFosF
- TtCQ==
-X-Gm-Message-State: AB4q+uFSVATLKQqkkiCNhJ+u5jusBYN6iAIligPW1zd4LjSyp85CtdzX
- +bqO3X1RVvKs9A1YO89RNZMgWOl00RBnIIzFN2MuWiedy1wXusONAyoKWfBlwvoPe8g=
-X-Gm-Gg: AZFdTZeByOH2tzFVpUt0WQm7nd3LoLGdxkvh1YTfZ6T1dS8xmNs/huq/qfB5jYvZ12O
- TchoLON18DOuqzp41Uf8413J1pm+7bUJ5xjLo7r2IONLoIywJ+XSZiY9AR55869iVfJNmwNy9Xc
- JymrOnXdaijtXxIkiU4uS44TGaOZUoxZq9RCLUPGeQn4HHRB8XP2I2PKd+cZRgPD3jG2A5yg7jV
- iRSVUVGQ2P84XijjyH3vGke7Hmd6NV5aJrnl2SPBeEXlk4kx2L4lWl50P5VNp6O58SWPnu36g1l
- ZpxvetUxx6Rc4Q4MQlvBRSv/Q/pQOtwyRInip9v7sC3hFfSbpoOM6jIFcmNwRUV/w2UnC5g2CNU
- bMcvv6JtIuETKRpx2mfrahYe8z26Pv5mlH8JmTMrvAW1IOTG0JTPC943k/BUksiK+GdlFxtXWRt
- rfqMPVyu6Y4wQR5i7ko1pF2r6ucNIKe6l3Om24O8kKbgRMqrk9lsjKfMFS1Nu8AQtqG83IIbVHd
- 27r/26b0IlSmpm5bP7oA+/c0FiE56OH/fgsm5mpeKYXPZ9n6e19DYAmbpN8ivejcJZLpsApI5Ry
- 2eRqyQKS5pdJgPwSUcu0TBjSxDr5euO1LFRrdiAFLECueM05cs3AzFjkaADJ5J/4IdSX1N+lvbk
- OhVuogq5472UxIQ1cDAC5jwcsFy8EPEzcyQvvlhSuSAjcJxH6GRZhDBAMrIoyt22TxEzTMJF8La
- rVE+Ogp3SnotOCETaAHaRxdvHQP2Sq2c53SvhG
-X-Received: by 2002:a17:90b:2885:b0:3b3:a421:7e00 with SMTP id
- 98e67ed59e1d1-3b9b41851f6mr1654903a91.16.1797694704548; 
- Sat, 19 Dec 2026 07:38:24 -0800 (PST)
+ bh=xT5vwytJ8krIwHRSIpVcfQMlkgVBvbYbblDweJAi1o0=;
+ b=Vu3Vn/A6eFIrXdw/ks+r1f40XSfYNZSzuQ691KnHqrze7HrO5eMRcqxcNdhqObrHGV
+ XJMINxpgMIl9GNvQ+k/j2aKtg7FH4ti7Trni3eYNQ6OCTSjhsKWWCA5D8er/0QDyFkmC
+ LgvpTkHQn/WCSlek2N8jZ3aB+CYtCZepCtCj4rVgBc4cyeZVN7nQ5dYY8/tytc07FEYv
+ Lc4svBNCkdyDMFrfm7fz5/Ym+xUQVfvUR3aHja2x6d6mBXWn5TJEFMfXz7fQVd5H2vzZ
+ fCZN74JUiAC8SbmX7YixRwU0uQ8hpslVYFdrY9phH7w5D4HrbmiduyMDC8H+TKLU+8NZ
+ l7YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797694711; x=1798299511;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=xT5vwytJ8krIwHRSIpVcfQMlkgVBvbYbblDweJAi1o0=;
+ b=eGvGCk8x+kcaue5fiwYf0E0yAgt3zNCJkjK+fhxaHIgipMp4NwrYN+eYq6VHTVYfGO
+ xayyrz8ynnUiyw6XZzfvBQHpG8doFbUdUGQBC/OVDtYJNOHY9aHDOpTagPbewGR0F9mJ
+ jmZiLmSnWnCp8KCKcL9bZKoagoAQas1/XmUzDM6i6g47VfxWv9EkhC8Pz1koxEXLXXBc
+ GrIKMZcdUfoxjQgPtmioy8y2Y5Dc/deY9oT6JbzIYPNGTpP6TotuxemUC75cHKlS/4oL
+ xsm8U0HcXCwn+ZUowhipSUphRcgYWmO51c17ktHbtZWQuaFm7u6sjUZDGUW20PugC5CC
+ ZMzQ==
+X-Gm-Message-State: AB4q+uFpcoDMGp/h9he7Fy6bGMEPG2odizznXgKEkklc/Eztj64tFX4P
+ rWP1HSEW8WX4PXiBitHrocGfonJowrWN2Fn+bl4YicdWqbk5/QzAJRqQqGvj8Az4IQE=
+X-Gm-Gg: AZFdTZet7DFqJPYspxvcGwUoj2wbb2gjdkgpgLGzrW1/5+GC3vAXrP1CfHDeIiS+T9N
+ RYgXfC3gwEkbqTlLmX0yqI29Z29p1w2LtsNu4t9jRIPBG6wlmd4aPLqM1I6lWaEwRBDjJI9dzUT
+ AJcfE5zAM9hXXStQTkgkIOef0bP2BtqLHX0Y9j30OL4VHbN4AdVWbujh1JoIwfiF3JWsKh123rf
+ +oIMCt8x5QuvFPWYid8xUSB0416e4OvQiNPonIeF4ghVeii+i1q2qyeGTkXGxCD/lE5YVWLpens
+ olnZp8Xua3tVg+Qd6igZ1PsxWe5NkiMivWx1JWgtPKFI09bIzEk+RxpRC7tFvIx9oTWzFwXKnDQ
+ Af7oa19MrC2RVbWDGj7hkwi15gpCG77nq7rvw/5/9G3egjkt1bWzgDKFV1KnQOAFKpb7IhjS/7g
+ xx1bzYa+qet47ZVRc7PV/5BIAWtVn+/O87jLCGhoNs4wYhzKJuMnYEU+2KHt5mUpoRrbut0igAB
+ 4JNrNw1M/k7SqZMi/+Ij7Aoa5nR9tt7th80IvZve6QO5521jGjk9YMVZh8Fn9eEnwINPAiHEUgH
+ FDVcnQCi93E2AnKviQPyNjjLituvptFyWjVGSDuEQC5dXnKOOsnAJhetk+VYGbleZDZw93xz5N1
+ o0b32P0oSu6yTFmO7L7cRIKbwETRNC+1ywpNNWpooWLVUY2CR08uv5Vjy6+4syBR6PutVkY3MPA
+ GtSn6QL6KGz9yw3zM=
+X-Received: by 2002:a17:90b:4485:b0:3b4:fcba:8f7d with SMTP id
+ 98e67ed59e1d1-3b9b3af6ceamr1641572a91.29.1797694711037; 
+ Sat, 19 Dec 2026 07:38:31 -0800 (PST)
 Received: from MacBookPro.lan
  (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au.
  [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.20
+ d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.26
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 19 Dec 2026 07:38:24 -0800 (PST)
+ Sat, 19 Dec 2026 07:38:30 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: Dave Airlie <airlied@redhat.com>, Thomas Zimmermann <tzimmermann@suse.de>,
  Jocelyn Falempe <jfalempe@redhat.com>,
@@ -70,11 +72,13 @@ To: Dave Airlie <airlied@redhat.com>, Thomas Zimmermann <tzimmermann@suse.de>,
  Simona Vetter <simona@ffwll.ch>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 0/2] drm/ast: EDID and hotplug for the IT66121 on the Raptor
- Blackbird
-Date: Sun, 20 Dec 2026 02:38:13 +1100
-Message-ID: <20261219153815.78015-1-8@tle.id.au>
+Subject: [PATCH 1/2] drm/ast: Do not use a slower mode-table entry than the
+ display mode
+Date: Sun, 20 Dec 2026 02:38:14 +1100
+Message-ID: <20261219153815.78015-2-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261219153815.78015-1-8@tle.id.au>
+References: <20261219153815.78015-1-8@tle.id.au>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -90,66 +94,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Raptor Blackbird has an HDMI connector that is driven by the
-AST2500 through an ITE IT66121 transmitter. The monitor's DDC lines end
-at the transmitter, so ast never sees an EDID and the output is stuck at
-1024x768. Patch 2 reads the EDID and the hotplug state through the
-transmitter, which sits on the DDC bus at 0x4c.
+The CRTC is programmed from the VBIOS mode tables. For a display mode,
+ast_vbios_find_mode() returns the entry of the mode's resolution with
+the highest refresh rate that does not exceed the mode's refresh rate.
+A mode with a refresh rate above all entries, or in between two of
+them, is therefore accepted and then displayed with the timings of a
+slower entry.
 
-Patch 1 is a fix I ran into on the way. With an EDID, the monitor's
-1920x1080 mode at 120 Hz ended up first in the mode list and was
-displayed at 60 Hz, because the CRTC picks a slower mode-table entry for
-refresh rates it does not have. Patch 2 relies on it to keep the 120 Hz
-mode out of the list.
+A monitor's 1920x1080 mode at 120 Hz passes mode_valid and is displayed
+at 60 Hz, while userspace assumes 120 Hz. In the same way, 640x480 at
+67 Hz from the established timings is displayed at 60 Hz. On a 4K
+monitor, the 120 Hz mode even comes first in the connector's mode list.
 
-Patch 1 affects all outputs. Besides 1920x1080 at 100 and 120 Hz, it
-drops 640x480 at 67 Hz, the DMT modes at 75 and 85 Hz for 1280x800,
-1440x900 and 1680x1050, and the ones from 65 to 85 Hz for 1600x1200.
-All of these were displayed at 60 Hz so far. The mode list without a
-monitor does not change, as it only has modes up to 61 Hz.
+Only return an entry with the mode's refresh rate. Allow for a
+difference of 1 Hz, as some entries are 1 Hz below the refresh rate
+that DRM calculates for the same mode. That's the 72 Hz entry for
+640x480 at 73 Hz and the 84 Hz entries for modes at 85 Hz. Modes
+without such an entry now fail the CRTC's mode_valid and no longer
+show up in the connector's mode list.
 
-A few things I'm not sure about and would like opinions on:
+Signed-off-by: Trung Lê <8@tle.id.au>
+---
+ drivers/gpu/drm/ast/ast_vbios.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
- - The probe for the transmitter runs on every device with a VGA
-   output. It is a single read from address 0x4c and the result has to
-   match the chip's four ID bytes. I did not find anything that
-   identifies the board from the driver's side.
-
- - The connector is still a VGA connector with a DAC encoder, although
-   it carries a digital signal. I kept it so that existing setups with
-   video=VGA-1:... keep working. I can change it to HDMI-A or DVI-D and
-   move the code into its own file with a transmitter type, like
-   sil164 and dp501, if that is preferred.
-
- - The driver still prints "Using analog VGA" before it finds the
-   transmitter.
-
- - I don't know what configures the transmitter before Linux starts.
-   Neither the BMC's nor the host's device tree mentions it. The patch
-   does not depend on it, but it leaves the configuration untouched.
-
-Tested on a Blackbird with a 4K monitor: all modes, cable unplug and
-replug, cold boot, reboot and boot without a monitor. The retry and
-recovery paths were tested by making transfers fail on purpose.
-
-Trung Lê (2):
-  drm/ast: Do not use a slower mode-table entry than the display mode
-  drm/ast: Read EDID and hotplug state from IT66121 HDMI transmitter
-
- drivers/gpu/drm/ast/ast_drv.h   |   3 +
- drivers/gpu/drm/ast/ast_vbios.c |  11 ++
- drivers/gpu/drm/ast/ast_vga.c   | 251 +++++++++++++++++++++++++++++++-
- 3 files changed, 263 insertions(+), 2 deletions(-)
-
-
-base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
+diff --git a/drivers/gpu/drm/ast/ast_vbios.c b/drivers/gpu/drm/ast/ast_vbios.c
+index 0953e6dd3..36c53b3d7 100644
+--- a/drivers/gpu/drm/ast/ast_vbios.c
++++ b/drivers/gpu/drm/ast/ast_vbios.c
+@@ -237,5 +237,16 @@ const struct ast_vbios_enhtable *ast_vbios_find_mode(const struct ast_device *as
+ 			best_vmode = vmode;
+ 	}
+ 
++	/*
++	 * The CRTC gets programmed with the timings of the table entry. Don't
++	 * return an entry that is slower than the display mode. The mode would
++	 * be displayed at a lower refresh rate than the one that userspace
++	 * selected. Entries can be 1 Hz below the refresh rate that DRM
++	 * calculates for the same mode, such as 72 Hz for 73 Hz or 84 Hz for
++	 * 85 Hz.
++	 */
++	if (best_vmode && refresh_rate > best_vmode->refresh_rate + 1)
++		return NULL;
++
+ 	return best_vmode;
+ }
 -- 
 2.56.1
 
