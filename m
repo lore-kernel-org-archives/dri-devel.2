@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936BB606A32D
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD04F606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJJ8ca1A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acJbWkA2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04B2810E599;
-	Sat, 19 Dec 2026 05:45:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2155910E599
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:45:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D3C410E5C9;
+	Sat, 19 Dec 2026 05:45:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8275910E72A
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:45:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 01F52600FD;
- Sat, 19 Dec 2026 05:45:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984771F000D9;
- Sat, 19 Dec 2026 05:45:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4DE68417DD;
+ Sat, 19 Dec 2026 05:45:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CEEB1F000D9;
+ Sat, 19 Dec 2026 05:45:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797659133;
- bh=S1JSLLywVgDXYxxLc4eL+GJ8oBqdtnBD9Av/N0gYBsw=;
+ s=k20260515; t=1797659150;
+ bh=8KfAm7Hh9+FZ51i936iPQLqDc1Yr287NtFQBUcFsxgU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QJJ8ca1AZSvU/sYQvArCZ9AZxYu28dbhtFKsT9BnTSaOTSmTpOyFfSrndTuRI+ZwF
- BeqKz402h7k4uzC47EVx0plwhC1OG5Rgxvce4NvSCCqf+sVU8+BFXW1ckJai6uOPel
- 6+FdVe8GQPmMY0tQPH2H1hDq179J4W6QWyAo4jBQAnVlbXwYvxmx4h+z6E7mQUnqmN
- XhNQWWhkvtf/2Upiac8DqqhfM+2doZXjt1LEQDI/XG1u0wWvIMXEgT+KzZ2kJ7VfW+
- Q19q/XIBErCldRLJh3lrEMjOwezk7TFAkRbGWEUO5tjGkTKGc6IMGr28a9Wi/O7EWO
- uc554HRl1xvHg==
-Message-ID: <sashiko-outbox-279061@kernel.org>
+ b=acJbWkA2ISgNOqHSQ0e0xeSb35e2FUWOvqwoxuJWwdrLYIHIvP0/ZbX0R0+dqWwEO
+ qaF4sh6tn/6urrYNk2RFsDuPZ7WWbl8t3+LFgRX/J8dm8Cx7NCcwv0IkJewVl7fvSJ
+ gGVdH413OpUYTa0MDOK6qD0lDxbybuqle5tP0dMwbZQqCzV2hBC9Qpu/dPmPhrK61F
+ wxMi5aYt2x1y07H/U46B+WgoYcs7qEukaEAWC9sJNHEg8bOSWeRS03R7eQSqfH5eh9
+ hdx340U0HY9JyrnikFtl2jwSU0jkjZ9FdzDhzmAqaSf1UUpp/F2dnRH9mvZEpCVes+
+ 9ZzGw4qOpu0TA==
+Message-ID: <sashiko-outbox-279062@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] drm/imagination: Release jobs and free lists
- from a work item
+Subject: Re: [PATCH v2 4/4] drm/imagination: Do the FW-requested soft reset
+ outside the IRQ thread
 To: "Ryan Brue" <ryanbrue.dev@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-1-eb74ddfaa7a7@gmail.com>
+In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-4-eb74ddfaa7a7@gmail.com>
 References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
- <20261218-rbrue-suez-pvr-pre-reset-lock-v2-1-eb74ddfaa7a7@gmail.com>
+ <20261218-rbrue-suez-pvr-pre-reset-lock-v2-4-eb74ddfaa7a7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 05:45:33 +0000
+Date: Sat, 19 Dec 2026 05:45:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,207 +53,203 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/imagination: pvr_remove() flush_workqueue() races teardown
-  with releases
-- [High] drm/imagination: drmm LIFO and post-remove UAF/NULL deref on
-  late job release
-- [Medium] drm/imagination: sched_wq amplification in unconditional
-  pvr_job_release()
-- [Medium] drm/imagination: drain_workqueue() drops concurrent late job
-  releases
-- [Medium] drm/imagination: drain_workqueue() in pvr_queue_device_fini()
-  drops work
-- [Low] drm/imagination: missing Fixes trailer for IRQ-thread free list
-  release
+- [High] drm/imagination: async fw_restart_work breaks
+  pvr_free_list_release() flush
+- [Medium] drm/imagination: unbalanced disable_irq() in
+  pvr_device_irq_fini()
+- [Medium] drm/imagination: fw_restart_work can resume GPU after
+  pm_runtime_suspend()
+- [Medium] drm/imagination: pvr_free_list_release() can requeue
+  fw_restart_work on remove
+- [Medium] drm/imagination: fw_restart_work runs stale reset after
+  concurrent hard reset
 --
 
-commit a668d6c2771fedc3e452940177d28f5468744666
+commit 497a9c41629bb42972c41c6e14e44eae008774af
 Author: Ryan Brue <ryanbrue.dev@gmail.com>
 
-> drm/imagination: Release jobs and free lists from a work item
->
-> Releasing a job or a free list takes reset_sem and waits for a firmware
-> reply. Neither works in the IRQ thread, and a job can also be released
-> with reset_sem held. Use a work item on sched_wq instead, and keep that
-> workqueue until the DRM device is released, as jobs can live that long.
->
-> Fixes: eaf01ee5ba28 ("drm/imagination: Implement job submission and sched=
-uling")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+drm/imagination: Do the FW-requested soft reset outside the IRQ thread
 
-[Severity: Low]
-This patch also fixes IRQ-thread free list releases in
-pvr_free_list_process_grow_req() and pvr_free_list_reconstruct().  Should
-this also include:
+This commit moves firmware-requested GPU soft resets out of the threaded
+IRQ handler into a work item on sched_wq, and switches soft resets in
+pvr_power_reset() back from disable_irq_nosync() to disable_irq().
 
-  Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT creat=
-e and destroy ioctls")
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imag=
-ination/pvr_drv.c
-> index 5c965ef0274ff..9d5696a7b536a 100644
-> --- a/drivers/gpu/drm/imagination/pvr_drv.c
-> +++ b/drivers/gpu/drm/imagination/pvr_drv.c
-> @@ -1469,6 +1469,9 @@ static void pvr_remove(struct platform_device *plat=
-_dev)
->  	struct drm_device *drm_dev =3D platform_get_drvdata(plat_dev);
->  	struct pvr_device *pvr_dev =3D to_pvr_device(drm_dev);
+> diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imag=
+ination/pvr_ccb.c
+> index e408df74853d4..67b6e39645cc1 100644
+> --- a/drivers/gpu/drm/imagination/pvr_ccb.c
+> +++ b/drivers/gpu/drm/imagination/pvr_ccb.c
+> @@ -143,7 +143,8 @@ process_fwccb_command(struct pvr_device *pvr_dev, str=
+uct rogue_fwif_fwccb_cmd *c
 > =20
-> +	/* Let finished jobs be released. */
-> +	flush_workqueue(pvr_dev->sched_wq);
-> +
->  	WARN_ON(!xa_empty(&pvr_dev->job_ids));
->  	WARN_ON(!xa_empty(&pvr_dev->free_list_ids));
+>  	switch (cmd->cmd_type) {
+>  	case ROGUE_FWIF_FWCCB_CMD_REQUEST_GPU_RESTART:
+> -		pvr_power_reset(pvr_dev, false);
+> +		/* A hard reset waits for this handler with reset_sem held. */
+> +		queue_work(pvr_dev->sched_wq, &pvr_dev->fw_restart_work);
+>  		break;
+> =20
+>  	case ROGUE_FWIF_FWCCB_CMD_FREELISTS_RECONSTRUCTION:
 
 [Severity: High]
-Can deferred release workers still run after flush_workqueue() returns and
-race with pvr_remove() teardown?
+Does queuing fw_restart_work asynchronously break pvr_free_list_release()?
 
-flush_workqueue() does not wait for chained work items queued onto sched_wq
-by already-running workers, and it runs before pvr_device_fini() frees the
-IRQ and before drm_dev_unplug() blocks new userspace entries.
+When pvr_fw_structure_cleanup() returns -EBUSY, pvr_free_list_release()
+calls pvr_fwccb_process() to drain any pending HWR or freelist
+reconstruction request and then immediately retries
+pvr_fw_structure_cleanup().  Because process_fwccb_command() now returns
+before pvr_power_reset(pvr_dev, false) runs, the retry can acquire
+reset_sem ahead of pvr_fw_restart_worker(), fail again, hit WARN_ON(err),
+and unconditionally free the freelist's backing GEM pages and fw_obj while
+the firmware still references them, causing a firmware/DMA use-after-free.
 
-CPU0                              kworker (sched_wq)
-pvr_remove()
-  flush_workqueue(sched_wq)
-                                  drm_sched_free_job_work()
-                                    pvr_queue_free_job()
-                                      pvr_job_put()
-                                        queue_work(sched_wq, &release_work)
-  xa_destroy(&pvr_dev->job_ids)
-  pvr_device_fini()
-    pvr_fw_fini()                 /* tears down fw_mm, nulls kernel_vm_ctx =
-*/
-                                  pvr_job_release_worker()
-                                    xa_erase(&pvr_dev->job_ids, ...)
-                                    pvr_context_put()
-                                      pvr_fw_object_destroy()  <-- NULL der=
-ef
+Flushing fw_restart_work before the retry in pvr_free_list_release() would
+restore the synchronous expectation.
 
-In addition to spurious WARN_ON(!xa_empty()) splats and xa_erase() racing
-xa_destroy(), a late pvr_fw_object_destroy() -> pvr_fw_object_fw_unmap() can
-hit a NULL pointer dereference or use-after-free once pvr_fw_fini() tears
-down fw_mm and clears kernel_vm_ctx or mips_data.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_job.c b/drivers/gpu/drm/imag=
-ination/pvr_job.c
-> index b8a58d817009b..f7fda0be3b462 100644
-> --- a/drivers/gpu/drm/imagination/pvr_job.c
-> +++ b/drivers/gpu/drm/imagination/pvr_job.c
-
-[ ... ]
-
-> +/*
-> + * Releasing a job takes reset_sem and waits for the FW. The IRQ thread =
-can't
-> + * do that, nor can anyone holding reset_sem, so leave it to a work item.
-> + */
-> +static void pvr_job_release(struct kref *kref)
+> diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/i=
+magination/pvr_device.c
+> index 35eaa54f75edf..d54189e357bb1 100644
+> --- a/drivers/gpu/drm/imagination/pvr_device.c
+> +++ b/drivers/gpu/drm/imagination/pvr_device.c
+> @@ -272,6 +272,14 @@ static void pvr_device_safety_irq_init(struct pvr_de=
+vice *pvr_dev)
+>  		num_ecc_rams > 0 || PVR_HAS_FEATURE(pvr_dev, watchdog_timer);
+>  }
+> =20
+> +static void
+> +pvr_fw_restart_worker(struct work_struct *work)
 > +{
-> +	struct pvr_job *job =3D container_of(kref, struct pvr_job, ref_count);
+> +	struct pvr_device *pvr_dev =3D container_of(work, struct pvr_device, fw=
+_restart_work);
 > +
-> +	INIT_WORK(&job->release_work, pvr_job_release_worker);
-> +	queue_work(job->pvr_dev->sched_wq, &job->release_work);
+> +	pvr_power_reset(pvr_dev, false);
 > +}
+> +
+>  /**
+>   * pvr_device_irq_init() - Initialise IRQ required by a PowerVR device
+>   * @pvr_dev: Target PowerVR device.
 
 [Severity: Medium]
-Does unconditionally queueing job->release_work onto pvr_dev->sched_wq add
-unnecessary workqueue overhead on the normal job completion path?
+Can pvr_fw_restart_worker() run an obsolete soft reset after a concurrent
+hard reset has already completed?
 
-drm_sched_free_job_work() already runs in a batched worker loop on sched_wq
-without reset_sem held, and pvr_queue_free_job() drops both job->paired_job
-and job.  Queueing a separate WQ_UNBOUND work item per job de-batches
-completion and competes for sched_wq slots with submission, timeouts, and t=
-he
-watchdog.
+CPU0 (hard reset)                  CPU1 (IRQ thread / kworker)
+pvr_power_reset(pvr_dev, true)
+  down_write(&pvr_dev->reset_sem)
+  disable_irq(pvr_dev->irq)
+                                   pvr_device_irq_thread_handler()
+                                     queue_work(..., &fw_restart_work)
+  pvr_fw_hard_reset()
+  up_write(&pvr_dev->reset_sem)
+                                   pvr_fw_restart_worker()
+                                     pvr_power_reset(pvr_dev, false)
+                                       <-- stale soft reset
 
-Deferring only IRQ/reset-path puts (as pvr_free_list.c does) or only the
-final context/HWRT teardown would avoid this per-job overhead.
+In the race this patch addresses, the hard reset reinitializes firmware
+and clears hwr_state_flags without cancelling fw_restart_work.  When
+pvr_fw_restart_worker() then runs pvr_power_reset(pvr_dev, false) on the
+freshly reset GPU, new jobs may be active and cause pvr_power_request_idle()
+to time out, escalating to a second hard reset that marks healthy contexts
+faulty in pvr_queue_start().
+
+Additionally, unlike pvr_watchdog_worker(), pvr_fw_restart_worker() does
+not check pvr_dev->lost before calling pvr_power_reset().  If the device
+was marked lost and unplugged while runtime-suspended,
+pvr_power_get_clear() fails with -EIO (hitting WARN_ON()) and the
+err_up_write path still calls pvr_power_put(), decrementing the runtime PM
+usage count without a matching increment.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/im=
-agination/pvr_queue.c
-> index 24a8645aa9130..15eb42326fd57 100644
-> --- a/drivers/gpu/drm/imagination/pvr_queue.c
-> +++ b/drivers/gpu/drm/imagination/pvr_queue.c
-
-[ ... ]
-
-> @@ -1497,7 +1502,9 @@ int pvr_queue_device_init(struct pvr_device *pvr_de=
-v)
->  	if (!pvr_dev->sched_wq)
->  		return -ENOMEM;
-> =20
-> -	return 0;
-> +	/* Jobs can be released until the last file is closed. */
-> +	return drmm_add_action_or_reset(from_pvr_device(pvr_dev), pvr_queue_des=
-troy_wq,
-> +					pvr_dev->sched_wq);
->  }
-
-[Severity: High]
-Can a late job release on last file close hit use-after-destroy and a NULL
-pointer dereference here?
-
-In pvr_probe(), pvr_queue_device_init() registers pvr_queue_destroy_wq()
-before pvr_device_init() -> pvr_fw_init() registers drmm_mutex_init() for
-fw_dev->fw_objs.lock and pvr_ccb->lock and drmm_kzalloc() for mips_data.
-Because drm_managed_release() runs in LIFO order, those mutexes are destroy=
-ed
-and mips_data is freed before pvr_queue_destroy_wq() drains sched_wq.
-
-Also, if pvr_remove() already ran while a DRM file remained open, it
-destroyed job_ids and ran pvr_fw_fini(), which clears pvr_dev->kernel_vm_ctx
-(or mips_data).  When the last file closes via pvr_drm_driver_postclose() ->
-pvr_destroy_contexts_for_file() -> pvr_job_put(), pvr_job_release_worker()
-will lock the destroyed fw_objs.lock and dereference NULL kernel_vm_ctx in
-pvr_vm_unmap_obj() (or NULL mips_data in pvr_vm_mips_unmap()).
-
-> @@ -1508,5 +1515,5 @@ int pvr_queue_device_init(struct pvr_device *pvr_de=
-v)
->   */
->  void pvr_queue_device_fini(struct pvr_device *pvr_dev)
+> @@ -317,6 +326,9 @@ pvr_device_irq_init(struct pvr_device *pvr_dev)
+>  static void
+>  pvr_device_irq_fini(struct pvr_device *pvr_dev)
 >  {
-> -	destroy_workqueue(pvr_dev->sched_wq);
-> +	drain_workqueue(pvr_dev->sched_wq);
+> +	/* The IRQ handler queues fw_restart_work, so stop it first. */
+> +	disable_irq(pvr_dev->irq);
+> +	cancel_work_sync(&pvr_dev->fw_restart_work);
+>  	free_irq(pvr_dev->irq, pvr_dev);
 >  }
+> =20
 
 [Severity: Medium]
-Can drain_workqueue() silently drop concurrent job releases from a closing
-DRM file?
+Does this disable_irq() leave the IRQ depth permanently unbalanced on a
+shared interrupt line?
 
-drain_workqueue() sets __WQ_DRAINING on pvr_dev->sched_wq.  If an open DRM
-file closes concurrently via pvr_drm_driver_postclose() ->
-pvr_destroy_contexts_for_file() -> pvr_queue_free_job() -> pvr_job_put(),
-the non-worker caller hits WARN_ONCE in __queue_work() and job->release_work
-is dropped, permanently leaking the pvr_job and its references.  Using
-flush_workqueue() avoids setting __WQ_DRAINING.
+pvr_device_irq_init() registers pvr_dev->irq with IRQF_SHARED |
+IRQF_ONESHOT, and __free_irq() does not decrement desc->depth when another
+shared handler remains registered.  Calling disable_irq() without a
+matching enable_irq() permanently disables interrupts for all other
+devices sharing the line on pvr_remove() or a pvr_probe() error rollback.
+
+Calling free_irq() before cancel_work_sync() already stops and
+synchronizes both the hardirq and threaded IRQ handlers without an
+unbalanced disable_irq().
 
 [Severity: Medium]
-Can drain_workqueue() also drop external pvr_queue_fence releases queued
-while __WQ_DRAINING is set?
+Can fw_restart_work resume the GPU after pm_runtime_suspend() during
+pvr_remove() and leave firmware running across pvr_fw_fini()?
 
-If an external holder of an exported sync_file or drm_syncobj calls
-dma_fence_put() -> pvr_queue_fence_release() -> queue_work(pvr_dev->sched_w=
-q,
-&fence->release_work) during pvr_queue_device_fini(), __queue_work() rejects
-the non-chained work with WARN_ONCE and drops it, leaking the pvr_queue_fen=
-ce
-and its pvr_context reference.
+CPU0 (pvr_remove)                CPU1 (IRQ thread / kworker)
+flush_workqueue(sched_wq)
+                                 pvr_device_irq_thread_handler()
+                                   queue_work(..., &fw_restart_work)
+pm_runtime_suspend(...)
+pvr_device_irq_fini()
+  disable_irq(pvr_dev->irq)
+                                 pvr_fw_restart_worker()
+                                   pvr_power_reset(pvr_dev, false)
+                                     pvr_power_get_clear()  <-- resumes GPU
+                                     pvr_power_fw_enable()
+                                     pvr_power_put()  <-- async autosuspend
+  cancel_work_sync(...)
+pvr_fw_fini()  <-- frees FW BOs while FW is still running
+
+Because pvr_remove() ignores the return value of pm_runtime_suspend() and
+does not call drm_dev_unplug() or pvr_watchdog_fini() until after
+pvr_device_fini(), a restart queued between flush_workqueue() and
+disable_irq() can power the GPU back on, boot firmware, and re-arm
+watchdog.work.  pvr_fw_fini() then unmaps and frees all firmware
+structures, CCBs, and BOs without stopping the firmware processor, causing
+live firmware DMA use-after-free and potential host use-after-free in
+pvr_watchdog_worker() or runtime-PM idle checks.
+
+[Severity: Medium]
+Can pvr_free_list_release() re-queue fw_restart_work after
+pvr_device_irq_fini() has cancelled it and freed the IRQ?
+
+CPU0 (pvr_remove)                CPU1 (pvr_free_list_release)
+pvr_device_irq_fini()
+  disable_irq(pvr_dev->irq)
+  cancel_work_sync(...)
+  free_irq(pvr_dev->irq, ...)
+                                 pvr_fwccb_process()
+                                   queue_work(..., &fw_restart_work)
+pvr_fw_fini()
+  ... frees FW structures/BOs
+drm_dev_unplug(drm_dev)
+pvr_queue_device_fini()
+  drain_workqueue(sched_wq)
+    pvr_fw_restart_worker()
+      pvr_power_reset(..., false)  <-- use-after-free
+
+The IRQ handler is not the only caller of pvr_fwccb_process():
+pvr_free_list_release() also calls it on its -EBUSY retry path.  Since
+pvr_remove() runs pvr_device_fini() before drm_dev_unplug() and
+pvr_queue_device_fini(), never sets pvr_dev->lost, and pvr_power_reset()
+does not check drm_dev_enter(), the re-queued worker can call
+disable_irq() on the freed IRQ and write to unmapped/freed firmware memory
+(power_sync, kccb, and fwif_sysdata).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rbrue-suez=
--pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com?part=3D1
+-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com?part=3D4
