@@ -2,130 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A73606A6A5
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 04:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E9B606A331
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 04:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=orga8i54
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FBS/t/pi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DB1A910E109;
-	Sat, 19 Dec 2026 04:08:23 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010056.outbound.protection.outlook.com [52.101.46.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32C9A10E109
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 04:08:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5389310E165;
+	Sat, 19 Dec 2026 04:17:51 +0000 (UTC)
+Received: from OS0P286CU010.outbound.protection.outlook.com
+ (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CCC7A10E165
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 04:17:44 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DZAUXkGky4EJRYHAMlVZvsowsXVSgBxcQ/n4SMGAW21HX5Y05t67ZUIdx2WzCUF+9wcsz8QHfUJ5fvMosSBkflkwUNk8Ti9kDePcxdfWOtdmE5TAHmuFyE9yTeZUpo1AKX1ax6FrJk595Ra8ch+h9WRSM/bp0J6yo/IuLWeruFlj0TZsahewMqihAdHAtDi803zYd2HdYC8iRQabvrNpRpCKq3T0Bob/xETZjawh3yn+dT49f2dam+pLwsloByjWRSrP9rsAxWFjC3E3TDdzrV9utL/nO1sgvx5VrmQL4LeJF3fQqCviBPFuXECBLnap8oJXUKXlgdWfnTpYhSLCVA==
+ b=MATUqGhyBvjA+8mpeNcUQhgoe9GvgrLRFrXwPcTbVmKuIpXe2f7BEB8RiJFiECJ2cofHIn7XhJG0qVEZ3XpFwRgE6We5aav2SWJ1kTn57NqMu2prH4NviCskcZrEvPGKk8KMXgaTqr0kZnmq0bzeN+gPMA2uZQBATWWjl1z+pOFQWULOoxK2RQi9Mf7p8z6CAJ8YzfJGGkKHkNImqsF73QLA0pcgbvZcS+WOBVA2zAQfQ8acpI4Z7XsE8A4aTPPpJ4/YQtVq2x/QvsavJIWHDKlPQNy8MG876rBA9ExUdt58ok9HwtCb4EUvh9OernMbIiljhd2EDU0bcmZgst3RKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=uS2QPruQDwKvq8IaTifh41ZRUrzc3tYaq9bFjsML+50q+OS8huJOckHWgabB/o7mYrU8PbGxAz65aLuwQkpoJPwnLEKJBDYgNeciI7gIaghynFgv/R/uLxLB3HyPgoihqAjIs/EululR25nfSE0AvxtxwDkVswtPhQDosrQ0DRb9mj3REBAexympiUbZZyBjkmeTd5XrqE3+I7g2tQ+C4bunr/C3eny2UEebRcGjWkxNrkDfO62lY6gXR7UmrcBXx/oGYPLJPpAGfTKJhQFc9Ac1Tpo4I8RkG4nkw65UlhgyBnKgS6l5QX1ah8ced4oe53Sf6Dms0cdZvwioiUbMTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
+ b=iG3LDDk99fxC6+4JPp2OXZ+w1HsdR8UN01/z5qiU09nD5LiCm9GiWQOEoRvRuImrB/5y641NABk7Y1z/SnuL0K7yMxvA23sg8DyDMZrjAtqErgZzXHOC81FqDrhQOuTDjgjbami8P4dXYJET6BmJZS4JbAb6kYs9Pv9azItGZfrJWYF4YNorikEfTAig6mgFSFgGX0Yu25suPCnkt4UsBCwZmvUOMXvKUySGQINDnOSdNXnWu8rtXzVuN2lFWfwgqOrmGnKlIryRX5+OG4bVkzCRcEqS48apTobWc3ef2uHJK8J++IXh7tcSGubdd5WXXpvj2mm4LRbCspIDu8zATw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=orga8i54scIfh2qPeYejgcHQowhY13M9arE3on23XnHFwGabuVL3Hx5an4tyUiTDZLWrPcTqK4bOzCMro0VQZpuHkXl09kUl3RC+BYxfF96PBC0GRmu++mhqr3ZLyBz4DAUW1/mO4vPowlnQLw2Ly2oUiRrJSVUiSsdHjg8rjkhPQgq2JPoV2VUpKAmHZTyH8LGabrmglI1BfMucaUThXfgvvemLTxYveI29HHbi67DAkK+yJbfnYxUaPemWIlg4lNIu6XPYSsovpa0jVx7tg4DLiYxtTg8KJyqbykKSH9R/aP0E10EE/joEcLfB4lFj/s30Pz/m33vdW5FD1GnbLQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by CH1PR12MB9574.namprd12.prod.outlook.com (2603:10b6:610:2ae::16)
+ bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
+ b=FBS/t/piMRVCsaUq6oyQv4C35P5WBgrJiQtPL4/6p2kROhhGJQMkRaOn8kS9VNSwa0p7d6cd1ozslFxqDiz4Q21Er3qkqrShjU1tGdu32QW+0cjkBFpZe7v+fVNzRRxud5fwQEraKtzKPBPga50fKxma4nuaQkYMR4EzNCaxbcCRe17RQziTG5MPXDGZFe9ZvyKa0BnAsH5k9InlAIyum61kiKEKYpG/WF2VjQ7tR8m9JUhkPx1wm9aEUKpZ08Ai3ILj/wx3j77cs617DsCEPyBtmsYUsvECbOnatqkch3RkbJjgF/HrS67Qc9XXKD/yy2UT7NKUL9c2QhEY1xxKJA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY5PR01MB18371.jpnprd01.prod.outlook.com (2603:1096:405:3e3::7)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
- 2026 04:08:12 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
- 04:08:12 +0000
-Message-ID: <58eaca47-4fa1-4cd8-a0fe-995676f63bf9@nvidia.com>
-Date: Fri, 18 Dec 2026 20:08:11 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/8] gpu: nova-core: gsp: boot: ignore events that are
- not load-and-execute
-To: Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY5PR13CA0026.namprd13.prod.outlook.com
- (2603:10b6:a03:180::42) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Sat, 19 Dec
+ 2026 04:17:34 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
+ 04:17:34 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
+ memory
+Message-ID: <OS3PR01MB10251222A3F95BD099CA23FB6E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <graf@amazon.de>
+Cc: <fan.jiaming@hotmail.com>, <jaspwise@amazon.co.uk>, 
+ <mst@redhat.com>, <jasowangio@gmail.com>, 
+ <eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
+ <virtualization@lists.linux.dev>, <nh-open-source@amazon.com>, 
+ <stefanha@redhat.com>, <pbonzini@redhat.com>, 
+ <parav@nvidia.com>, <pasic@linux.ibm.com>, 
+ <linux-kernel@vger.kernel.org>, <airlied@redhat.com>, 
+ <kraxel@redhat.com>, <dmitry.osipenko@collabora.com>, 
+ <gurchetansingh@chromium.org>, <olvaffe@gmail.com>, 
+ <maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>, 
+ <tzimmermann@suse.de>, <simona@ffwll.ch>, 
+ <dri-devel@lists.freedesktop.org>, <axboe@kernel.dk>, 
+ <linux-block@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, 
+ <nvdimm@lists.linux.dev>, <rusty@rustcorp.com.au>
+In-Reply-To: <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+ <OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
+Date: Sat, 19 Dec 2026 04:17:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0002.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::11) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID: <2efe4348-9051-4341-890d-c1942daa7e35@milk.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CH1PR12MB9574:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY5PR01MB18371:EE_
+X-MS-Office365-Filtering-Correlation-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|4143699003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: b8b9gj5ARgHCnFZ31a27lPFCdljBABXeYYSSvN4Tj8M9cXntwHNcJIn2HrzpUWpsPR7lrAijMwv1bX0R/dhxWCHCFzim3/Bdb6nTWLMg/Gx1LXQgtV3N8NhCWWiaLiY3gMpcE0yAf7hSvP6AQFkGmi+dynnBwKtoMQc1+V8fZK3nvQcHkpXu0yfe+zwFq01UV8nQdwKmCszjIP4fBcruBjgH2mQlxVvlIi4otq0RtEQ/xgoJUp+mR7nfuiHuSPLig9P7bfTzfU96sO+F+O6zTs5I/3XGoS+G4BjlMMKrpM6dnk5CoKwzNsdixO6ugo7CCLM8I7KM/M4LYXKplrm3JWOXwyYWpMufUIFuPiNpyMlQvZAMHRSMuXfYOpX3NOxiNVhMJsy/Re3U8lPmYf1VDGBWShlmgepADuuBVD0JDbVQMTom1lTUUvB8/00mNF/0/edboO7DVdgKvkBbxXK5grpgVSmcr64eywvnUewqa3goSpzZryC4cBBeg7RP3siqGauBB9HOjY31NTp4zbpFweK2cO4AwKD6gq6OHpsxZDoA7A/rb9bbZUgOYLt0exb1kkK+h9iqBWwOcfeTFjWjHtao7ibUEK5amJhVLtlYVqlzJriOQb/Lt/mZ6GJS22SrerAGd+k7+HQneKTSXA/N2L8Tz+Gpi3alty5gs9D2rm8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR12MB5614.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(10067099003);
- DIR:OUT; SFP:1101; 
+ ARA:14566002|55001999006|51005399006|24021099003|25010399006|8060799015|19110799012|6090799003|15080799012|5072599009|41001999006|22091999003|25031999004|24121999003|23021999003|12091999003|40105399003|1602099012|10035399007|56899033|440099028|3412199025|4302099013|1710799026;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?cTh2cFZtTjFvSjhlSndOdUtKbGQvN2x3NFJiYXJXV3pvV0MrNXAvaXRORTNk?=
+ =?utf-8?B?MmNBYTlNS1V6YzQ2Wng1cVVvSU9CV25CbXlaWk5JLzljMEVmRjZQNHZKditE?=
+ =?utf-8?B?WFVkNVhyVHEySDFCaVRwSms5SWdMRUNZM0ZRY0Q2ZDJrSE1XamJacS9ON0dQ?=
+ =?utf-8?B?K1A4M3RyaFR3SWxQQkZ1UTFWWWNKUTgzZklFVzNQcjI2cUFuajJ2MWxVT3Mz?=
+ =?utf-8?B?cWZiM3h1MmVIeTdOckxOMk1lSXhrM2s1eldreGJMOEF3WUk1TXhlRXBaMS9S?=
+ =?utf-8?B?eHNpcy9COEhPb3VnRDA2V3hNL283SUFoejdoSVlHeVY0TXN2V0IyazdUa2Ro?=
+ =?utf-8?B?MVpvbXhRUGZ6d3RpNTU1YXhHNVNpZFNaWkxtUEZTZDdKczMrUkR4ZmplTmE4?=
+ =?utf-8?B?WFFMM2t1TXFHaWg5aEhBVEhIU3dIYzdYMVJ6cU14U1ZWMkVydUtOWTFxbWZU?=
+ =?utf-8?B?aDBVUzAxRmJTaHhLcFBJdXBpakZDQSt2c2hBV3pJaXFGd2w4Qk5XVFUvdjNB?=
+ =?utf-8?B?bWd0bEZRcGs4UGFyNUNiZUpMSjhuYWhnaU05Z3B5dVU4bzRHckdzNUF0dFU3?=
+ =?utf-8?B?SFBqTkdkWWlFZnMzQlg1U1E4QWZ6dGRXeFZuZTM1S2FiK1NjR3hNbXA2WDJR?=
+ =?utf-8?B?M1ZhMWRiVmR1Y2hUYXBkcGNkVzc2T05Qc25NcDZCaWttYmZhRGxQTVZZUEJo?=
+ =?utf-8?B?UVo1RHVQUXN6Zk56bWE3VFVYMzZxMWZzN0kwMHJISlhPaFQvZXUzNlRaRHE3?=
+ =?utf-8?B?cmdxUStXTEdKaXJuSERHNGFqV1FDK1kvc2dYSjM0WW52SWEva0MramhDYjlY?=
+ =?utf-8?B?Q1Btb1YreEZWN3Q4dHVpZFdML083d0c4MElPTlAvSWw3UE1PaFNhdzFZd2gr?=
+ =?utf-8?B?bnBCd0xra0pVT0VXSk4wVEFISzltUDJadjI1Zng3ZHpMMzByS1REYk1HTmRj?=
+ =?utf-8?B?bzNtNWVVQXhhV3ZGYXZIUzdqY0lzVHVnbS8xUFJKc1B4dllrWGhyNkJvcWxQ?=
+ =?utf-8?B?bzZ6eUw3Q3Z1blRIYjlZTFI0L2NoY05vSnpMVHUyR1IzODBveDN1bmVxZW9J?=
+ =?utf-8?B?dDRLZE9PU2IzalZKa2N0MG9hdEpibFF6cjFPY2pWQ0tRbnU5clo4bitVTmpp?=
+ =?utf-8?B?S1F1RXpzallLdFBkeWFzaHQvcTBoeXFUK1JMVEVWaWZpRW5Oa3JNZWVxczRT?=
+ =?utf-8?B?Q0RabndkcnNPVzM4U3pHUndwbzZ0VFAxenloZVRha2lQR1VXQlFteUZCd2tm?=
+ =?utf-8?B?STk0SkU0REY5SHVOaTB2a0tnRFAweHYvazZHVmR6OVd3OGNDbjhTczd6dUNF?=
+ =?utf-8?B?Q1pTem42RzdIdDZuSUgrWFJsb1N0bFh2eVdNU3lvc3lVOXNHd0NIQVV1UmxB?=
+ =?utf-8?B?NWIyTXB5SDk3MmxQOEFsZUpRSkFNcWRQMjNSb3FEaThGRTFJY2lwRG1ZQldZ?=
+ =?utf-8?B?ZVJVbUwvaHFNQVh1TElmcUVXbTVrUno3VFdQTTc3UytoLzZBNU1KMmJ6QnVw?=
+ =?utf-8?B?N254MW8vanVRcUZlQUR1QzZrRC9xU3Q3dEphd1BERVBzVWhkTHZJdFNMR2dQ?=
+ =?utf-8?B?RlpablYrUlUrODJhdTNTdkRxRE9QUHhDQ25USXpnd3BmazVpMzFEV0dDMXF2?=
+ =?utf-8?Q?dl0LcEGRXx+ICHwUr+rShc8ORlaJotJYCzFvVp37CoJI=3D?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UFVKZHIwQnRpU3lwQWtmTU1CdUJsMThHbVd2RFNtd1Z4VUIrNzBJcE92cXpj?=
- =?utf-8?B?NFhVQklicjU0ZUxrQjB2bHZGc0ZoSlpLTXd4NHo2Q3NVS0RQVXJmeXJxRS9n?=
- =?utf-8?B?UDdWWVlRTEpmQnIzaXd4amRDZG15ZnZSNklqcG9Zcm1MdUNrYTIzbHVyWFVl?=
- =?utf-8?B?S0I4Zkp5TmJlTmZaSWs3dmVYLyttTTM4TmVqT3AvSU5ReVpUQllHenk5dE5F?=
- =?utf-8?B?aTBlamdja2NWWlptWElCRE5sZmJUTTZZYlM5anozQ2Q4M25SaGp2Q1g1VVlK?=
- =?utf-8?B?YkxvQ3M2UXh1UFRDbDZ2c2l2bW5vaWFRK1ZZeDBUaW1VcEJTQmxtQlBjME9G?=
- =?utf-8?B?bVhyUFlMUzNPQVpwb2U3ampNUFpzWElGV2J5K0dNbGZBOVdEVFhXRHFoaDNG?=
- =?utf-8?B?QmdMcXNtUHVNYnNvaC94SFVvKzlqclZVVlR6YTBZQVhRbW5oSmdUbUFLSEli?=
- =?utf-8?B?VmhqYW9TMXhFUlZlTk9KL2gyUTNYUmUyTlc4Vk9EbmhBZk5FUndlRUpRbTJD?=
- =?utf-8?B?N21RcTFNbjhWSEJhTDN4YS9UekZRdEpOOEpnbTg2QUg5cnBBdjJBZWJOdVJ5?=
- =?utf-8?B?N2xGL1ZLSmtYVmlQU1hPRFBQQzF5Y3NZd21xeVYzMENHSXlpRDdqWTRDSU9Q?=
- =?utf-8?B?ZDJwRy9pUW4vNnVuWUxrdFF4dklDZEhMK1BUUHpETEFvNXVFOWgwYnNhTXdC?=
- =?utf-8?B?eGQ1TXAwdVF1STA4OStQRVBDY0duUCtzVWthYTg1cjhDTFR2WmZhSWpoZGkz?=
- =?utf-8?B?NUtjdVFxelhaVWNpaXJFeXNZdy9VV1B6RTFsR1FRRTVxUnFkcSs3SlhvRUh4?=
- =?utf-8?B?WSt5MGtZbEVuMHpMSExZK1V3cVVVWTBXaHJRcFRSTXJzQXhwNzZKaU5vV3hU?=
- =?utf-8?B?SFJYN3ZQUCtOUTA1ZmxLYkF2OEJ4UVZVKzlGSCtCamNjTCs4RU9TUFJFYU5J?=
- =?utf-8?B?OENVcXRrbzFORTJsRExrWEw5T2NwaXFIMkxtekJPbWRSc1JLTmU4R0tGTlUy?=
- =?utf-8?B?a2JHdGRyY3ZTdzdyWDd4YmdCelpvNSsvcXUrRTBHRVdXNGFjZ1ZWNFZXYWVm?=
- =?utf-8?B?TG1VNktxSEtlYjRFanNsU3B3TjZTckw1b3p4M2J2RUZHM0IzSnlWcDR3dlBB?=
- =?utf-8?B?YXBwU1ZKTFZrM2c4cUNSRDFjcDNqNDl4OUhaZHZ0OG5paDhEemNERHBJKzd2?=
- =?utf-8?B?UHFFbzQ2N0ZCMm1QMjBld1gxZldWS3VNTzVTL0x3YnYzYVhBaEhJclppdGFZ?=
- =?utf-8?B?TEJqSHlvN1N4RWoxL0I1K2FWd0ZzNmFuMVpkZlV0dis0YW9KZ2JLRkR5SWFw?=
- =?utf-8?B?KzRCVGFUWE0yTFBFeHA1Z3FnU0lvdlI0cWE4bG9vdDFzZWxPQlZpWGVOMXVw?=
- =?utf-8?B?dlZjbkxsNWpKRUtjZEFHNGlUSHlLQUdWLzdSd2JRRjhoS21wbkY0bUlCRFlI?=
- =?utf-8?B?TUxJOHJ1MWtQY2REMWJGVkVWYmxRKzdkUTlqNlg2OE9CRUlrRkoxYWF6YlJT?=
- =?utf-8?B?cG9LUWlIWXhzYVFsNlJjNm5icVJkeG1uUHB6aDUwZTIrMVNIRTNEeEJ1bnVq?=
- =?utf-8?B?RDRaUVQ0L3Q2T09wYXdSZFhWVFpxL0FLSmV0VTc4a0FnSEdrbGM4VWltZC8r?=
- =?utf-8?B?NFQyQTU0NE83VVRHbWNuY3huaTJZdUVzSDRqWkFZNzU2Q3RqaWJyN05VYU5K?=
- =?utf-8?B?aVB2VjViaDFQcWVvM3BiQmxRakg5Z2M2eEJhZnFrK3U4TndXVnQrcjFwTnVz?=
- =?utf-8?B?UlFiRU5mUkw0MERsWHBmRFZkWEI3UW9LR05ianpDdTRUQ2EvVmJndSttMi9s?=
- =?utf-8?B?bkl0Q296U0Q5UWRPNE1VdC9xRGhTa0x0TkxJemVtNnQ3ZmlmdjA0bWVWclhh?=
- =?utf-8?B?cDdGM2lQMUIweHpLcko2WHdIY2NOZnp5R2lvejNMa3A5dE02NmN3UllMd1JC?=
- =?utf-8?B?S0ZDNEl2TGsxRllZRTVBdUgxbnJLYWp6aVJTUXlvQjRpK1VneDhRZjYyNDVK?=
- =?utf-8?B?VktpdldlWFp1WFAvSVU5T2hPVGdwcllIUkxqb1JNdmNOVmNYL002M3FMMVl2?=
- =?utf-8?B?TjFBcm1nenlVbzJlL3k3OWZUYlVBbG5GUUNCOUVRZjkyQ1dlT05FT2VFendu?=
- =?utf-8?B?aExPVkk0Y0R4TlN0YkdmZXliNzNnN0ppN0FyNjJkbk92N2dScXNLd1o3MXV0?=
- =?utf-8?B?K0NBSkdDVWNEa1BOMlZwMytWbGt3eDhBSVg2Y3dpZ2FVT1VZWXNuYUF3MStk?=
- =?utf-8?B?eGxTSEUxMzZGbzVzeit0MHlFVG4yaTRFTTJrTmxIbHVjQjc3SnVIRExLcVJr?=
- =?utf-8?B?KzR3dEQ5OHhweHdzcFhockhodVBUbTBXTUlTOHdDWXZqYXZUTkhDdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnJ5RzNyWllUYTVtVklzQTl1ay9Bdlh0TlR6dVZVNTRCcFUyV3VZd21OZ25h?=
+ =?utf-8?B?bDdLMytDZktFbTk1bFhPQ0djWWZLajB1WTg4dVk2Y0lVZjhUQldKTnhHWWlD?=
+ =?utf-8?B?Q29GR2tvNUZtOXdiVW0ydFBVOWJXY0UzQmU4dWphM1k0WTNjSjJOWjVEN1gv?=
+ =?utf-8?B?WFNudWxBNmpDb0VNekpMU3BrWVVNdlBKQUMrVHFYYTNzNEpjeWZ1ZU1IM1gz?=
+ =?utf-8?B?ZEtkQjlBMmtzcG5hZEVCTmJ5SUFBeW8zL01aZHdwRFVtbUpqS1pMVHJzLzdI?=
+ =?utf-8?B?ZFdFOXY5WHBWdGFGRktWMUdZMnlWNzh6WjRhdTZCbW1xT1NTNGtxR0Yyekw1?=
+ =?utf-8?B?RldDclNPN0ZNd0NValZ1OXNBcjY5OXhOSHVKZ0g0c1RuK2ZZVFRWT29mOFZ6?=
+ =?utf-8?B?WWNFN3BBWkMzSC9JZkpaTlYzdzVIRmtHNHlsRGp5S1hhRFhWbHkyTU96U29m?=
+ =?utf-8?B?Q2pLUUlmTEdPRWdYT0dwVjM0My9Lai9EOWxJWURjai9EK1J5eXhLOURzY013?=
+ =?utf-8?B?V1QwT1V0UmZHdGt0ckJpR2MvNmdFTE9FVktQNU83c2hCNUlwTTBPdW5HMDdz?=
+ =?utf-8?B?MzBWMGpoVGwzUWw1d21vTERTcC9KSWxHZkdHMGJ5eXIxTENlcHVSU0M4VmxE?=
+ =?utf-8?B?cnhOMkhLOEVtaWNJcU5Ocy9GeDYzOWVtdFJMaTV5NHI4Rm5hUzFENWVZY0Jj?=
+ =?utf-8?B?NFR4YlRGdTdwWkJKY2xDRk5xVlRTV0FVbEptOFdPc05NYllqSHptelJYRWVy?=
+ =?utf-8?B?c3duU3NoeEpIZnRaV0E1cXMwa0dYQVFIM1BZLzR2OENmNjBEWU8zQnpjTWI4?=
+ =?utf-8?B?S1lhbm1VcmpibDNMVkZGT2UyRWpaMFJDbHFSYVpQNE5Xak5neXpGSVJ6c1lv?=
+ =?utf-8?B?M3lYQmJOYWEyaVdGQndPY1ZtazJWYTZWVFFLT3Flc1ZzRm1BeGUxb0xXUmJr?=
+ =?utf-8?B?aTB6NXNKN1Q5bFMzcDJnZEoyQ1BYcEsyeHhoYWZmRHFER2tHaVk5SXRIZmJt?=
+ =?utf-8?B?Y040UnpEcHJmZ0R0eFpxSmozNWNOMkpKN3UrdWZuS0FnVGFZMVgxMS95RTUv?=
+ =?utf-8?B?RTdtZE1pUW1KOTNaL3djRmUzUXd1YnhZcXlZQ0JZZU9kTkhjWURwcGJhWHM2?=
+ =?utf-8?B?cGUxOUxBeXJRTldYSHhYVGdzd0xHdEZLTG40d3dHcVlsRlpTNnRPRnZGdmVy?=
+ =?utf-8?B?RjdHUTYyZHcvTFZzdTZCcmVXaHl1d0xTdnhWTVRKMzUyVmFRd1lhYUxMdUxr?=
+ =?utf-8?B?RWt2NWkxc2RJREdCaURPOC82UmoxRWoxWVI0S2k5NjNBbllsenR3SGRHcnYw?=
+ =?utf-8?B?b21SVy9rWitiTGE5OTlGK3JTcVlmUng2ek9DS3pYdGZaalNCdGJpVmI0b3hI?=
+ =?utf-8?B?aGtuWThZTXk2QkJQdUlDQTNxTTlXd21pZ2NaWDFmdno3QmVubkEyaEIvSXdT?=
+ =?utf-8?B?YW9jT0NycmNCa05yd3FxcUhGbUFqY0FsQSsxaDhaUXJvemFPdkpqcitlSzFq?=
+ =?utf-8?B?TVYrcVZ0ZllTWm45SHRyUFRJUjhkN1d6cGtlbVY5eWFndWJETm1FRWRqUWRU?=
+ =?utf-8?B?MVR4QVh2Sk1JaDRoZHlKaWYzYnlWcUtxSmpNTWdyN0w4a3Y1dmNVS3NqaG13?=
+ =?utf-8?B?QVo3c3k2ajVOcW1SZmprZjBWYTdxeHZHbkFQWHFVT1puQWtZenorL3R1c2l1?=
+ =?utf-8?B?WXJGbzFKMEd3ZTUxanlnR2ZVemtXeWF1UEQzV3hteDdyRTZGM3ZoOWtXVnBY?=
+ =?utf-8?B?VEptMTR0NFZHZ1F6TW83alpaLzhVdDR6bGVMRlNJSURsSFpFRVU4N25OZm83?=
+ =?utf-8?B?WkdIR2hQcWs2dU1NeWd0ZWhPQTMxUTA1b3M5eEo0aGI4L2wrMVNZckdCYlBV?=
+ =?utf-8?B?bTZ4aSt5QVRrNmVFbzJpZy92dW9qZnlSY29PeHIrNVNpd2c9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:08:12.7941 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:17:34.4924 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SqfnKruTGsan/cLLjayHH3TK0Y9E/5bF7UkJnfH6qGDY4JLyejKKlkbB08yQYGd2vLuh+1WPm127iS3xBsIRJQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9574
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18371
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,100 +155,185 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 4:37 AM, Alexandre Courbot wrote:
-> Every GMC event received while waiting for the GSP_INIT reply currently
-> goes to the load-and-execute dispatcher, which rejects anything else
-> with EINVAL. An unrelated event thus fails the boot, where OpenRM
-> carries on.
-> 
-> Make the dispatcher ignore unrelated events, and log them instead by
-> unconditionally calling `log` on all incoming GMC events. A failing
-> load-and-execute handler remains fatal, as it leaves the GSP halted.
-> 
-> Fixes: f22436b834a7 ("gpu: nova-core: switch to the r000 GSP firmware")
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  3 ++-
->  drivers/gpu/nova-core/gsp/load_exec.rs | 13 ++++++-------
->  2 files changed, 8 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> index d38cd1af751e..c0945652a7d7 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> @@ -440,8 +440,9 @@ fn await_gmc_reply<C: CommandToGsp>(
->                      );
->                      return Ok(None);
->                  }
-> -                // Regular event, pass to handler.
-> +                // Regular event, log (if unknown) and pass to handler.
+> Hi Jiaming,
+>
+> On 18.12.26 15:53, Jiaming Fan wrote:
+> >> Virtio drivers use guest memory to back virtqueues and their buffers.
+> >> That means a VMM needs to be able to map guest memory. That is ok in t=
+he
+> >> normal virt case. It gets icky with confidential computing (where we u=
+se
+> >> swiotlb as workaround) and it defeats the purpose of isolated vhost-us=
+er
+> >> backing devices, because they end up with full RAM access to the guest=
+.
+> >>
+> >> So instead, this series proposes an extension to virtio which allows i=
+t
+> >> to give each virtio device its own dedicated memory region to communic=
+ate
+> >> with the host, called DMB (Device Memory Buffer). A trusted hypervisor
+> >> can force DMB to be present, which then enables safer, more isolated a=
+nd
+> >> resilient communication between guest and host.
+> >>
+> >> With DMB, the device provides a shared memory region that both parties
+> >> agree is the full memory map both have access to. All memory offsets
+> >> that previously would have been into guest RAM, are then offsets into
+> >> this shared memory buffer region. One nice property of this is that it
+> >> is a generic mechanism in the virtio transport layer, so higher level
+> >> drivers work unmodified.
+> >>
+> >> The one exception is virtio-gpu, which attaches guest pages to a resou=
+rce
+> >> as its backing. v6 of the specification requires that memory to lie in
+> >> the region, so patch 11 has the driver decline the feature.
+> >>
+> >> Swiotlb could be used instead to create individual pools. But that
+> >> approach has multiple downsides:
+> >>
+> >> 1. Swiotlb is an OS primitive which is not available in all Operating
+> >> Systems. DMB however lives in the virtio transport layer, which means =
+we
+> >> can add support for it in any OS independent of generic layers. This
+> >> helps with Windows support.
+> >>
+> >> 2. We munge DMA space together. DMB provides a separate DMA space per
+> >> virtio device. This means we can for example implement a device in
+> >> vhost-user and give the implementing process only visibility to the DM=
+B
+> >> region, not all of guest memory. That reduces the exposure the
+> >> vhost-user provider has, improving security.
+> >>
+> >> 3. Devices can opt-in. A hypervisor can choose to use standard virtio
+> >> semantics for self-implemented devices (e.g. NSM), while requiring DMB
+> >> for devices implemented by less trustworthy providers. The
+> >> non-trustworthy devices do not get any visibility into the trustworthy
+> >> ones, even with DMB in place for both.
+> >>
+> >> Another option is virtio-iommu. To restrict DMA visibility, virtio-iom=
+mu
+> >> allows the guest to open specific windows into guest memory to the
+> >> device, but it comes with its own bag of problems, such as dynamic
+> >> allocations and complicated device <-> iommu connections that need to =
+be
+> >> represented reliably.
+> >>
+> >> =3D=3D Limitations =3D=3D
+> >>
+> >>    - Only PCI is wired up.
+> >>    - Feature bit 44 and the two registers at offsets 0x40 and 0x42 of =
+the
+> >>      PCI common configuration are provisional: the OASIS technical
+> >>      committee has the specification and has allocated none of them.
+> >>
+> >>    https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspw=
+ise@amazon.co.uk/
+> >>
+> >> =3D=3D Testing =3D=3D
+> >>
+> >> This was run against devices that offer DMB and not
+> >> VIRTIO_F_ACCESS_PLATFORM, with a 16 MiB region on each device. A kerne=
+l
+> >> without patch 12 finds the region and then hangs with nothing in the l=
+og;
+> >> with it, 1536 MiB of O_DIRECT block reads and 160 MiB of TCP traffic
+> >> between two virtio-net devices go through the regions with no allocati=
+on
+> >> failure.
+> >>
+> >> With patch 11 reverted, virtio-gpu accepts the feature on such a devic=
+e
+> >> and the device then fails every resource command; with it, the driver
+> >> declines the feature.
+> >>
+> >> Patches 1 to 5 do not need the rest of the series. Patch 1 makes
+> >> virtio-pci report the capability length it actually mapped, and patche=
+s 2
+> >> to 5 remove an API no driver calls and a stale worked example in a vdp=
+a
+> >> comment. Patch 1 and patch 5 carry Fixes:; patch 5's are older than th=
+is
+> >> series, a failed mapping arriving from a packed ring as -EIO, which fa=
+ils
+> >> an I/O that on a split ring is only back-pressure.
+> >>
+> >> This series was written with an AI coding assistant, which drafted the
+> >> code, the changelogs and this cover letter. All of it was reviewed and
+> >> reworked, and every commit carries an Assisted-by: trailer.
+> >>
+> >> Jasper
+> >>
+> >> v2: https://lore.kernel.org/all/20260818211425.91009-1-graf@amazon.com=
+/
+> >> v1: https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com=
+/
+> >>
+> >> v2 -> v3:
+> >>
+> >>    - Add Acked-by on patches 2 to 5 (Eugenio)
+> >>    - Drop the Fixes: from the vdpa comment patch (Eugenio)
+> >>    - Report the capability length actually mapped (Sashiko)
+> >>    - Decline VIRTIO_F_DMB in virtio-gpu
+> >>    - Update comments and messages to v6 of the specification
+> >>    - Retitle the DMA quirk patch, v6 making the two features independe=
+nt
+> >>    - Reset the high-water mark to zero, as swiotlb does (Sashiko)
+> >>    - Skip removing dmb/ once the device's debugfs directory is gone
+> >>
+> >> v1 -> v2:
+> >>
+> >>    - Remove the unused map sync API (Michael)
+> >>    - Drop the sync operations from virtio_map_ops (Michael)
+> >>    - Drop the stale mask expansion instead of correcting it (Michael)
+> >>    - Treat VIRTIO_F_DMB as implying VIRTIO_F_ACCESS_PLATFORM
+> >>    - Read the region's memory type and accept only a coherent one
+> >>    - Rewrite the region allocator over gen_pool
+> >>    - Return -ENOMEM instead of -EIO from a failed packed ring mapping
+> >>    - Drop the patch validating premapped addresses through the map
+> >>    - Drop the patch reporting a bounded pool's exhaustion as -ENOSPC
+> >>    - Drop the range withheld for a virtqueue's first descriptor chain
+> >>    - Drop the .rst and describe the region in the headers instead
+> > The v1 cover letter reported a livelock and starvation without these tw=
+o patches.
+> > https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com/
+> >
+> > But it seems these two patches were dropped?
+> >
+> > so, what prevents that from happening in v3?
+>
+>
+> These fixes were only necessary when the DMB region was sized too small,
+> but we then try to prefill more target buffers inside that region than
+> it can hold. The net effect is "device is not functional", with or
+> without the patches. Since they only changed the failure mode, we
+> dropped the patches. (see the "Drop the ..." lines above on v1 -> v2). I
+> expect you should see the same type of behavior with a too small sized
+> SWIOTLB without DMB.
 
-I think you can just revert the above change to the comment, and let
-the code say it (what is happening with logging) instead. And it
-avoids the confusing "log (if unknown)" part, that way.
+Ah, I see. I agree that the patches don't solve the underlying problem.
 
-Anyway,
+DMB adds another reason for allocation failures, but virtio-net still retri=
+es as before.
 
-Reviewed-by: John Hubbard <jhubbard@nvidia.com>
+> There are probably ways to handle this case more gracefully. But I also
+> don't know if this is a real world problem?
 
+Maybe whether this is a real problem depends on the capacity of the DMB?
 
-thanks,
--- 
-John Hubbard
+So, how is the device supposed to know how much memory the driver needs?
 
->                  None => {
-> +                    gmc_message.log(dev);
->                      on_event(&gmc_message)?;
->                      return Ok(None);
->                  }
-> diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-> index 624f314af8f2..1ac6b415e35a 100644
-> --- a/drivers/gpu/nova-core/gsp/load_exec.rs
-> +++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-> @@ -120,17 +120,18 @@ fn resume_gsp_rm(
->  }
->  
->  impl GspBootContext<'_, '_> {
-> -    /// Runs the handler of the load-and-execute event `event`.
-> +    /// Runs the handler of `event` if it is a load-and-execute event.
->      ///
->      /// The command ID of `event` selects the handler, and the payload of `event`
->      /// holds the parameters of that handler. Each handler is followed by
->      /// [`resume_gsp_rm`], which receives `libos_dma_address` and
->      /// `bootloader_app_version`.
->      ///
-> +    /// Returns `Ok(())` if `event` is not a load-and-execute event.
-> +    ///
->      /// # Errors
->      ///
-> -    /// - `EINVAL` if the command ID of `event` is not that of a load-and-execute
-> -    ///   event, or if the payload of `event` is shorter than the parameters of
-> +    /// - `EINVAL` if the payload of `event` is shorter than the parameters of
->      ///   the handler.
->      /// - `EIO` if the binary did not start or reported a non-zero status in
->      ///   `MAILBOX0`.
-> @@ -159,10 +160,8 @@ pub(super) fn handle_load_exec_event(
->                  HsBinaryParams::read(&mut payload)
->                      .and_then(|params| self.handle_hs_binary(&params)),
->              ),
-> -            _ => {
-> -                dev_err!(dev, "Not a load-and-execute event: {:?}\n", command);
-> -                return Err(EINVAL);
-> -            }
-> +            // Unhandled event; just keep going.
-> +            _ => return Ok(()),
->          };
->  
->          result
-> 
+It seems this was discussed in V1, but it looks like it=E2=80=99s been remo=
+ved in V2
 
+The device determines the DMB capacity, but memory requirements depend on t=
+he guest driver=EF=BC=8Cnot device
 
-
+> Alex
