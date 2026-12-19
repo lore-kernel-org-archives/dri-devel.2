@@ -2,148 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E9B606A331
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 04:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A371606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 04:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FBS/t/pi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrhD/aBW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5389310E165;
-	Sat, 19 Dec 2026 04:17:51 +0000 (UTC)
-Received: from OS0P286CU010.outbound.protection.outlook.com
- (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCC7A10E165
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 04:17:44 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MATUqGhyBvjA+8mpeNcUQhgoe9GvgrLRFrXwPcTbVmKuIpXe2f7BEB8RiJFiECJ2cofHIn7XhJG0qVEZ3XpFwRgE6We5aav2SWJ1kTn57NqMu2prH4NviCskcZrEvPGKk8KMXgaTqr0kZnmq0bzeN+gPMA2uZQBATWWjl1z+pOFQWULOoxK2RQi9Mf7p8z6CAJ8YzfJGGkKHkNImqsF73QLA0pcgbvZcS+WOBVA2zAQfQ8acpI4Z7XsE8A4aTPPpJ4/YQtVq2x/QvsavJIWHDKlPQNy8MG876rBA9ExUdt58ok9HwtCb4EUvh9OernMbIiljhd2EDU0bcmZgst3RKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
- b=iG3LDDk99fxC6+4JPp2OXZ+w1HsdR8UN01/z5qiU09nD5LiCm9GiWQOEoRvRuImrB/5y641NABk7Y1z/SnuL0K7yMxvA23sg8DyDMZrjAtqErgZzXHOC81FqDrhQOuTDjgjbami8P4dXYJET6BmJZS4JbAb6kYs9Pv9azItGZfrJWYF4YNorikEfTAig6mgFSFgGX0Yu25suPCnkt4UsBCwZmvUOMXvKUySGQINDnOSdNXnWu8rtXzVuN2lFWfwgqOrmGnKlIryRX5+OG4bVkzCRcEqS48apTobWc3ef2uHJK8J++IXh7tcSGubdd5WXXpvj2mm4LRbCspIDu8zATw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
- b=FBS/t/piMRVCsaUq6oyQv4C35P5WBgrJiQtPL4/6p2kROhhGJQMkRaOn8kS9VNSwa0p7d6cd1ozslFxqDiz4Q21Er3qkqrShjU1tGdu32QW+0cjkBFpZe7v+fVNzRRxud5fwQEraKtzKPBPga50fKxma4nuaQkYMR4EzNCaxbcCRe17RQziTG5MPXDGZFe9ZvyKa0BnAsH5k9InlAIyum61kiKEKYpG/WF2VjQ7tR8m9JUhkPx1wm9aEUKpZ08Ai3ILj/wx3j77cs617DsCEPyBtmsYUsvECbOnatqkch3RkbJjgF/HrS67Qc9XXKD/yy2UT7NKUL9c2QhEY1xxKJA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY5PR01MB18371.jpnprd01.prod.outlook.com (2603:1096:405:3e3::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Sat, 19 Dec
- 2026 04:17:34 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
- 04:17:34 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
- memory
-Message-ID: <OS3PR01MB10251222A3F95BD099CA23FB6E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <graf@amazon.de>
-Cc: <fan.jiaming@hotmail.com>, <jaspwise@amazon.co.uk>, 
- <mst@redhat.com>, <jasowangio@gmail.com>, 
- <eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
- <virtualization@lists.linux.dev>, <nh-open-source@amazon.com>, 
- <stefanha@redhat.com>, <pbonzini@redhat.com>, 
- <parav@nvidia.com>, <pasic@linux.ibm.com>, 
- <linux-kernel@vger.kernel.org>, <airlied@redhat.com>, 
- <kraxel@redhat.com>, <dmitry.osipenko@collabora.com>, 
- <gurchetansingh@chromium.org>, <olvaffe@gmail.com>, 
- <maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>, 
- <tzimmermann@suse.de>, <simona@ffwll.ch>, 
- <dri-devel@lists.freedesktop.org>, <axboe@kernel.dk>, 
- <linux-block@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, 
- <nvdimm@lists.linux.dev>, <rusty@rustcorp.com.au>
-In-Reply-To: <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
- <OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
-Date: Sat, 19 Dec 2026 04:17:28 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0002.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:9::11) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID: <2efe4348-9051-4341-890d-c1942daa7e35@milk.local>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1C7A10E17F;
+	Sat, 19 Dec 2026 04:30:36 +0000 (UTC)
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com
+ [209.85.208.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7B9B110E17F
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 04:30:30 +0000 (UTC)
+Received: by mail-lj1-f177.google.com with SMTP id
+ 38308e7fff4ca-3b035644debso24767961fa.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 20:30:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797654628; cv=none;
+ d=google.com; s=arc-20260327;
+ b=JNdE7BRvyUGkEtGElq3MZ+eqIe9TsnCCMK04X0R6uZljb+FN1O4F4xllkZaHDUaNw+
+ lQ0UGVxNd/eExUNEiDWeTt4mSSuRifiPSAQzK8TzbtfibzGVSlHLr7MBVLlZJnqCY9ua
+ R+SbcvvQKAdONXD1VBmuwLU79w68D+rPPmBFDsZ86YFmElpZ5lHKBSLc0mp5hHYD+wTZ
+ 9fIVFVObL7Yp9QuIbrJllXPHgG8aDD5oev4IIMv9zM/zC5ySbGw1Z+PCsZ/N8EMHCn8U
+ +Jbj/2SQaBnt1USYeQAfaFUN5b8l5lJaF7AlFZcJJcOhS7bPK9VN24zulzHucU5qsFuI
+ RmnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=7y5TKxC3761BUmjd1AzfDtFtK8UQ1lF87ldSQCVlCsY=;
+ fh=FrZ64yCvRZWu90HDWBrG+zaCs3bUoJS4Ry4wH1k95m0=;
+ b=CBPeXLsgPu8QRKm58RRPnG6asuPfjtV9QCIFpbObNvizt0NnGK0/qkoT+K56d3pZA2
+ Zy+qwLC/IaePOzUP2bM/OxLGzR579vyfpK/C7mqiGB5u/r4uc4627dqRgpdjXoHlAq+A
+ mGLlTgcjwY3dBsKiFXHEH2+Zdq1hFg4FHOt4zx28hThrSMvOLlOU5j0SXkQt4LaTdy2x
+ Qn2ECZAhCDmUO522FXQzbR9muKVqt5iglWHNBYW5B1D/RshF8VRaZbnDTi13XfnTTISa
+ rRxTHZJMXoEEU/k2P65/xV6SwAeJL7DwpASr7rRaVjP1y53IcmYGWX2kHbuAjROanbV2
+ ey3A==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797654628; x=1798259428; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=7y5TKxC3761BUmjd1AzfDtFtK8UQ1lF87ldSQCVlCsY=;
+ b=UrhD/aBWkLcGjR0EU/YQU2veH1ll1oGqjUmUbdHqpkrvbZmBWW4wJYDEkh/k23Mb5x
+ Cg/Luxyc/RQoUuP47JPMams9UPTNWdDbl44rvYOKZpeJ9roQ8E3sWfvdTPlAcmQMOAO2
+ G7b7RVtWNHTTPcvBrLJMZYANfIsRNuR1e4zHbeuMhowBGtcrxUDgfGzVr189n6rWSOqk
+ VKmYbQst7D8VoNvbzVGuzpEeC//RaIXSlmb17qRI5pc0E1KWo9MpCOZs/rGgaHb/9MeF
+ nTDsiU7TNn4I8LbQlB4P7ZwpEClKpv6uKrQbJDZ/3Q54FVUo0QL9tcS6/g+pwtXjX1KY
+ r1tQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797654628; x=1798259428;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=7y5TKxC3761BUmjd1AzfDtFtK8UQ1lF87ldSQCVlCsY=;
+ b=hks3+p0L+pQsXQuPARfiCtpnuQ5Q2xgcnAqkUbevfEdUQQ3gDVeydcxvz5e8rosrDA
+ B9KuBqHvfPQgeOLFkWRmwJBnX26amGBIXGW/Fqt4oMSdIS7ZIW6jI4lMgbMv74XFcYNq
+ 5c8dtHoFQHMI/YpSrwcrncnsuk+wpvCyfo/Q5hW1IKeUhVaB0cEo8De2CMn37qC1HghQ
+ viVLKJ4WL555OHtkqGmlvjxm0jbkPW6AgRolH2JJP8e9WOUUvfio0ejiaK/fg0ohLh8c
+ +HiP/4AH6C4jN+Ey/tnLe1sp7GL9P6Lbt5cfDoheosSYdlCaoTvpr00g5Ur73Q997OBa
+ l2yw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFIbvO3W+Zx/lnFs5eSaW+/7HhCWqujDWF9kuQlzXVzD8oit0ZjC1kl/m03x091B/mns/nLDXi9MAY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGIE/etlfHjZnSuninDRPPz3kek1G6Wb759bKtD/VKPzv/0uL4b
+ +VQKu78OlOxsSWRr5Nf0FBg3uPJvAR8vHyoSCPzKSxJ9Q2L1nOqVp7PXVKw89lU5Eu7feN4Agqa
+ S+vzrMqTRGvAObts6vc2Gtdh+635x+/U=
+X-Gm-Gg: AZFdTZeL/sigI/l9PWosS4bDOBlGb0aWBbbeLAksyj7QQFD4qno6IjXOOAoJD3sOjTj
+ YfvHLnBQQ820aq5hSTR9KH9m3EPt9FU/C0jGQr0gskpqsU7jEHtPuMqnO4J6oHseq7RdjdgDIxT
+ d0XHK+ZyekNquhyF9oHTbYhMU7g+vh98vX0YMYzmR6QVRhjVgiVrEfhMHtqQZ+dUGJ6SmO6Nrsk
+ +Ck1i4PB7vFf49StlOgUJzg/ALUzjH3pL9MjQ7iqr3OZ4+N3E/wJah4z1gX1TQkITz1knzUwZaK
+ k2wXXPjpHjj459ZWJbMugGkZ46H1CYxmDFFQ2VPPAHezQp8OKQBFhpqg4+VR22IdMtqIDe7A3WP
+ 5r6u+Ho5jhD9cyf3FdEQ2kN1cW1eHCwdhM24O9KJwxFVZSzQhsVtStczLWDbjg3CmXUly1vBTKh
+ CjGEFFfi7rt86fF+RMGA==
+X-Received: by 2002:a2e:a813:0:b0:3b0:2810:8c45 with SMTP id
+ 38308e7fff4ca-3be7cf8d763mr816981fa.10.1797654628253; Fri, 18 Dec 2026
+ 20:30:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY5PR01MB18371:EE_
-X-MS-Office365-Filtering-Correlation-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
-X-Microsoft-Antispam: BCL:0;
- ARA:14566002|55001999006|51005399006|24021099003|25010399006|8060799015|19110799012|6090799003|15080799012|5072599009|41001999006|22091999003|25031999004|24121999003|23021999003|12091999003|40105399003|1602099012|10035399007|56899033|440099028|3412199025|4302099013|1710799026;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?cTh2cFZtTjFvSjhlSndOdUtKbGQvN2x3NFJiYXJXV3pvV0MrNXAvaXRORTNk?=
- =?utf-8?B?MmNBYTlNS1V6YzQ2Wng1cVVvSU9CV25CbXlaWk5JLzljMEVmRjZQNHZKditE?=
- =?utf-8?B?WFVkNVhyVHEySDFCaVRwSms5SWdMRUNZM0ZRY0Q2ZDJrSE1XamJacS9ON0dQ?=
- =?utf-8?B?K1A4M3RyaFR3SWxQQkZ1UTFWWWNKUTgzZklFVzNQcjI2cUFuajJ2MWxVT3Mz?=
- =?utf-8?B?cWZiM3h1MmVIeTdOckxOMk1lSXhrM2s1eldreGJMOEF3WUk1TXhlRXBaMS9S?=
- =?utf-8?B?eHNpcy9COEhPb3VnRDA2V3hNL283SUFoejdoSVlHeVY0TXN2V0IyazdUa2Ro?=
- =?utf-8?B?MVpvbXhRUGZ6d3RpNTU1YXhHNVNpZFNaWkxtUEZTZDdKczMrUkR4ZmplTmE4?=
- =?utf-8?B?WFFMM2t1TXFHaWg5aEhBVEhIU3dIYzdYMVJ6cU14U1ZWMkVydUtOWTFxbWZU?=
- =?utf-8?B?aDBVUzAxRmJTaHhLcFBJdXBpakZDQSt2c2hBV3pJaXFGd2w4Qk5XVFUvdjNB?=
- =?utf-8?B?bWd0bEZRcGs4UGFyNUNiZUpMSjhuYWhnaU05Z3B5dVU4bzRHckdzNUF0dFU3?=
- =?utf-8?B?SFBqTkdkWWlFZnMzQlg1U1E4QWZ6dGRXeFZuZTM1S2FiK1NjR3hNbXA2WDJR?=
- =?utf-8?B?M1ZhMWRiVmR1Y2hUYXBkcGNkVzc2T05Qc25NcDZCaWttYmZhRGxQTVZZUEJo?=
- =?utf-8?B?UVo1RHVQUXN6Zk56bWE3VFVYMzZxMWZzN0kwMHJISlhPaFQvZXUzNlRaRHE3?=
- =?utf-8?B?cmdxUStXTEdKaXJuSERHNGFqV1FDK1kvc2dYSjM0WW52SWEva0MramhDYjlY?=
- =?utf-8?B?Q1Btb1YreEZWN3Q4dHVpZFdML083d0c4MElPTlAvSWw3UE1PaFNhdzFZd2gr?=
- =?utf-8?B?bnBCd0xra0pVT0VXSk4wVEFISzltUDJadjI1Zng3ZHpMMzByS1REYk1HTmRj?=
- =?utf-8?B?bzNtNWVVQXhhV3ZGYXZIUzdqY0lzVHVnbS8xUFJKc1B4dllrWGhyNkJvcWxQ?=
- =?utf-8?B?bzZ6eUw3Q3Z1blRIYjlZTFI0L2NoY05vSnpMVHUyR1IzODBveDN1bmVxZW9J?=
- =?utf-8?B?dDRLZE9PU2IzalZKa2N0MG9hdEpibFF6cjFPY2pWQ0tRbnU5clo4bitVTmpp?=
- =?utf-8?B?S1F1RXpzallLdFBkeWFzaHQvcTBoeXFUK1JMVEVWaWZpRW5Oa3JNZWVxczRT?=
- =?utf-8?B?Q0RabndkcnNPVzM4U3pHUndwbzZ0VFAxenloZVRha2lQR1VXQlFteUZCd2tm?=
- =?utf-8?B?STk0SkU0REY5SHVOaTB2a0tnRFAweHYvazZHVmR6OVd3OGNDbjhTczd6dUNF?=
- =?utf-8?B?Q1pTem42RzdIdDZuSUgrWFJsb1N0bFh2eVdNU3lvc3lVOXNHd0NIQVV1UmxB?=
- =?utf-8?B?NWIyTXB5SDk3MmxQOEFsZUpRSkFNcWRQMjNSb3FEaThGRTFJY2lwRG1ZQldZ?=
- =?utf-8?B?ZVJVbUwvaHFNQVh1TElmcUVXbTVrUno3VFdQTTc3UytoLzZBNU1KMmJ6QnVw?=
- =?utf-8?B?N254MW8vanVRcUZlQUR1QzZrRC9xU3Q3dEphd1BERVBzVWhkTHZJdFNMR2dQ?=
- =?utf-8?B?RlpablYrUlUrODJhdTNTdkRxRE9QUHhDQ25USXpnd3BmazVpMzFEV0dDMXF2?=
- =?utf-8?Q?dl0LcEGRXx+ICHwUr+rShc8ORlaJotJYCzFvVp37CoJI=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnJ5RzNyWllUYTVtVklzQTl1ay9Bdlh0TlR6dVZVNTRCcFUyV3VZd21OZ25h?=
- =?utf-8?B?bDdLMytDZktFbTk1bFhPQ0djWWZLajB1WTg4dVk2Y0lVZjhUQldKTnhHWWlD?=
- =?utf-8?B?Q29GR2tvNUZtOXdiVW0ydFBVOWJXY0UzQmU4dWphM1k0WTNjSjJOWjVEN1gv?=
- =?utf-8?B?WFNudWxBNmpDb0VNekpMU3BrWVVNdlBKQUMrVHFYYTNzNEpjeWZ1ZU1IM1gz?=
- =?utf-8?B?ZEtkQjlBMmtzcG5hZEVCTmJ5SUFBeW8zL01aZHdwRFVtbUpqS1pMVHJzLzdI?=
- =?utf-8?B?ZFdFOXY5WHBWdGFGRktWMUdZMnlWNzh6WjRhdTZCbW1xT1NTNGtxR0Yyekw1?=
- =?utf-8?B?RldDclNPN0ZNd0NValZ1OXNBcjY5OXhOSHVKZ0g0c1RuK2ZZVFRWT29mOFZ6?=
- =?utf-8?B?WWNFN3BBWkMzSC9JZkpaTlYzdzVIRmtHNHlsRGp5S1hhRFhWbHkyTU96U29m?=
- =?utf-8?B?Q2pLUUlmTEdPRWdYT0dwVjM0My9Lai9EOWxJWURjai9EK1J5eXhLOURzY013?=
- =?utf-8?B?V1QwT1V0UmZHdGt0ckJpR2MvNmdFTE9FVktQNU83c2hCNUlwTTBPdW5HMDdz?=
- =?utf-8?B?MzBWMGpoVGwzUWw1d21vTERTcC9KSWxHZkdHMGJ5eXIxTENlcHVSU0M4VmxE?=
- =?utf-8?B?cnhOMkhLOEVtaWNJcU5Ocy9GeDYzOWVtdFJMaTV5NHI4Rm5hUzFENWVZY0Jj?=
- =?utf-8?B?NFR4YlRGdTdwWkJKY2xDRk5xVlRTV0FVbEptOFdPc05NYllqSHptelJYRWVy?=
- =?utf-8?B?c3duU3NoeEpIZnRaV0E1cXMwa0dYQVFIM1BZLzR2OENmNjBEWU8zQnpjTWI4?=
- =?utf-8?B?S1lhbm1VcmpibDNMVkZGT2UyRWpaMFJDbHFSYVpQNE5Xak5neXpGSVJ6c1lv?=
- =?utf-8?B?M3lYQmJOYWEyaVdGQndPY1ZtazJWYTZWVFFLT3Flc1ZzRm1BeGUxb0xXUmJr?=
- =?utf-8?B?aTB6NXNKN1Q5bFMzcDJnZEoyQ1BYcEsyeHhoYWZmRHFER2tHaVk5SXRIZmJt?=
- =?utf-8?B?Y040UnpEcHJmZ0R0eFpxSmozNWNOMkpKN3UrdWZuS0FnVGFZMVgxMS95RTUv?=
- =?utf-8?B?RTdtZE1pUW1KOTNaL3djRmUzUXd1YnhZcXlZQ0JZZU9kTkhjWURwcGJhWHM2?=
- =?utf-8?B?cGUxOUxBeXJRTldYSHhYVGdzd0xHdEZLTG40d3dHcVlsRlpTNnRPRnZGdmVy?=
- =?utf-8?B?RjdHUTYyZHcvTFZzdTZCcmVXaHl1d0xTdnhWTVRKMzUyVmFRd1lhYUxMdUxr?=
- =?utf-8?B?RWt2NWkxc2RJREdCaURPOC82UmoxRWoxWVI0S2k5NjNBbllsenR3SGRHcnYw?=
- =?utf-8?B?b21SVy9rWitiTGE5OTlGK3JTcVlmUng2ek9DS3pYdGZaalNCdGJpVmI0b3hI?=
- =?utf-8?B?aGtuWThZTXk2QkJQdUlDQTNxTTlXd21pZ2NaWDFmdno3QmVubkEyaEIvSXdT?=
- =?utf-8?B?YW9jT0NycmNCa05yd3FxcUhGbUFqY0FsQSsxaDhaUXJvemFPdkpqcitlSzFq?=
- =?utf-8?B?TVYrcVZ0ZllTWm45SHRyUFRJUjhkN1d6cGtlbVY5eWFndWJETm1FRWRqUWRU?=
- =?utf-8?B?MVR4QVh2Sk1JaDRoZHlKaWYzYnlWcUtxSmpNTWdyN0w4a3Y1dmNVS3NqaG13?=
- =?utf-8?B?QVo3c3k2ajVOcW1SZmprZjBWYTdxeHZHbkFQWHFVT1puQWtZenorL3R1c2l1?=
- =?utf-8?B?WXJGbzFKMEd3ZTUxanlnR2ZVemtXeWF1UEQzV3hteDdyRTZGM3ZoOWtXVnBY?=
- =?utf-8?B?VEptMTR0NFZHZ1F6TW83alpaLzhVdDR6bGVMRlNJSURsSFpFRVU4N25OZm83?=
- =?utf-8?B?WkdIR2hQcWs2dU1NeWd0ZWhPQTMxUTA1b3M5eEo0aGI4L2wrMVNZckdCYlBV?=
- =?utf-8?B?bTZ4aSt5QVRrNmVFbzJpZy92dW9qZnlSY29PeHIrNVNpd2c9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:17:34.4924 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18371
+References: <20261029205751.3513474-1-holofermes@gmail.com>
+ <20261029205751.3513474-3-holofermes@gmail.com>
+ <xlv1zevcsyy4.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+In-Reply-To: <xlv1zevcsyy4.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+From: Fabio Piparo <holofermes@gmail.com>
+Date: Fri, 18 Dec 2026 23:30:01 -0500
+X-Gm-Features: Aa3M54rziLyb3RPbYr0Ak6zQiW6-KV-pFkpIZ1b5Ao30h2HSyYkgkvraiiLv-eM
+Message-ID: <CAB3Lz5Y3ibArF33ro3-L9bNmtRbic9qgVAM90JkDKLq_UeN2=g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] drm/ssd130x: Add SSD1322_FAMILY and move the SSD1322
+ to it
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, 
+ Amit Barzilai <amit.barzilai22@gmail.com>,
+ Mario Limonciello <mario.limonciello@amd.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -155,185 +110,49 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Hi Jiaming,
+Hi Javier,
+
+Thanks for the detailed review, much appreciated.
+
+On Fri, Nov 13, 2026 at 7:22 AM Javier Martinez Canillas
+<javierm@redhat.com> wrote:
+> Instead, what about adding an .init and .set_contrast function pointers
+> to struct ssd130x_deviceinfo ? That way, you could for example use the
+> same ssd132x_encoder_atomic_enable() and just lookup the deviceinfo's
+> .init, instead of unconditionally call to the ssd132x_init() helper.
 >
-> On 18.12.26 15:53, Jiaming Fan wrote:
-> >> Virtio drivers use guest memory to back virtqueues and their buffers.
-> >> That means a VMM needs to be able to map guest memory. That is ok in t=
-he
-> >> normal virt case. It gets icky with confidential computing (where we u=
-se
-> >> swiotlb as workaround) and it defeats the purpose of isolated vhost-us=
-er
-> >> backing devices, because they end up with full RAM access to the guest=
-.
-> >>
-> >> So instead, this series proposes an extension to virtio which allows i=
-t
-> >> to give each virtio device its own dedicated memory region to communic=
-ate
-> >> with the host, called DMB (Device Memory Buffer). A trusted hypervisor
-> >> can force DMB to be present, which then enables safer, more isolated a=
-nd
-> >> resilient communication between guest and host.
-> >>
-> >> With DMB, the device provides a shared memory region that both parties
-> >> agree is the full memory map both have access to. All memory offsets
-> >> that previously would have been into guest RAM, are then offsets into
-> >> this shared memory buffer region. One nice property of this is that it
-> >> is a generic mechanism in the virtio transport layer, so higher level
-> >> drivers work unmodified.
-> >>
-> >> The one exception is virtio-gpu, which attaches guest pages to a resou=
-rce
-> >> as its backing. v6 of the specification requires that memory to lie in
-> >> the region, so patch 11 has the driver decline the feature.
-> >>
-> >> Swiotlb could be used instead to create individual pools. But that
-> >> approach has multiple downsides:
-> >>
-> >> 1. Swiotlb is an OS primitive which is not available in all Operating
-> >> Systems. DMB however lives in the virtio transport layer, which means =
-we
-> >> can add support for it in any OS independent of generic layers. This
-> >> helps with Windows support.
-> >>
-> >> 2. We munge DMA space together. DMB provides a separate DMA space per
-> >> virtio device. This means we can for example implement a device in
-> >> vhost-user and give the implementing process only visibility to the DM=
-B
-> >> region, not all of guest memory. That reduces the exposure the
-> >> vhost-user provider has, improving security.
-> >>
-> >> 3. Devices can opt-in. A hypervisor can choose to use standard virtio
-> >> semantics for self-implemented devices (e.g. NSM), while requiring DMB
-> >> for devices implemented by less trustworthy providers. The
-> >> non-trustworthy devices do not get any visibility into the trustworthy
-> >> ones, even with DMB in place for both.
-> >>
-> >> Another option is virtio-iommu. To restrict DMA visibility, virtio-iom=
-mu
-> >> allows the guest to open specific windows into guest memory to the
-> >> device, but it comes with its own bag of problems, such as dynamic
-> >> allocations and complicated device <-> iommu connections that need to =
-be
-> >> represented reliably.
-> >>
-> >> =3D=3D Limitations =3D=3D
-> >>
-> >>    - Only PCI is wired up.
-> >>    - Feature bit 44 and the two registers at offsets 0x40 and 0x42 of =
-the
-> >>      PCI common configuration are provisional: the OASIS technical
-> >>      committee has the specification and has allocated none of them.
-> >>
-> >>    https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspw=
-ise@amazon.co.uk/
-> >>
-> >> =3D=3D Testing =3D=3D
-> >>
-> >> This was run against devices that offer DMB and not
-> >> VIRTIO_F_ACCESS_PLATFORM, with a 16 MiB region on each device. A kerne=
-l
-> >> without patch 12 finds the region and then hangs with nothing in the l=
-og;
-> >> with it, 1536 MiB of O_DIRECT block reads and 160 MiB of TCP traffic
-> >> between two virtio-net devices go through the regions with no allocati=
-on
-> >> failure.
-> >>
-> >> With patch 11 reverted, virtio-gpu accepts the feature on such a devic=
-e
-> >> and the device then fails every resource command; with it, the driver
-> >> declines the feature.
-> >>
-> >> Patches 1 to 5 do not need the rest of the series. Patch 1 makes
-> >> virtio-pci report the capability length it actually mapped, and patche=
-s 2
-> >> to 5 remove an API no driver calls and a stale worked example in a vdp=
-a
-> >> comment. Patch 1 and patch 5 carry Fixes:; patch 5's are older than th=
-is
-> >> series, a failed mapping arriving from a packed ring as -EIO, which fa=
-ils
-> >> an I/O that on a split ring is only back-pressure.
-> >>
-> >> This series was written with an AI coding assistant, which drafted the
-> >> code, the changelogs and this cover letter. All of it was reviewed and
-> >> reworked, and every commit carries an Assisted-by: trailer.
-> >>
-> >> Jasper
-> >>
-> >> v2: https://lore.kernel.org/all/20260818211425.91009-1-graf@amazon.com=
-/
-> >> v1: https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com=
-/
-> >>
-> >> v2 -> v3:
-> >>
-> >>    - Add Acked-by on patches 2 to 5 (Eugenio)
-> >>    - Drop the Fixes: from the vdpa comment patch (Eugenio)
-> >>    - Report the capability length actually mapped (Sashiko)
-> >>    - Decline VIRTIO_F_DMB in virtio-gpu
-> >>    - Update comments and messages to v6 of the specification
-> >>    - Retitle the DMA quirk patch, v6 making the two features independe=
-nt
-> >>    - Reset the high-water mark to zero, as swiotlb does (Sashiko)
-> >>    - Skip removing dmb/ once the device's debugfs directory is gone
-> >>
-> >> v1 -> v2:
-> >>
-> >>    - Remove the unused map sync API (Michael)
-> >>    - Drop the sync operations from virtio_map_ops (Michael)
-> >>    - Drop the stale mask expansion instead of correcting it (Michael)
-> >>    - Treat VIRTIO_F_DMB as implying VIRTIO_F_ACCESS_PLATFORM
-> >>    - Read the region's memory type and accept only a coherent one
-> >>    - Rewrite the region allocator over gen_pool
-> >>    - Return -ENOMEM instead of -EIO from a failed packed ring mapping
-> >>    - Drop the patch validating premapped addresses through the map
-> >>    - Drop the patch reporting a bounded pool's exhaustion as -ENOSPC
-> >>    - Drop the range withheld for a virtqueue's first descriptor chain
-> >>    - Drop the .rst and describe the region in the headers instead
-> > The v1 cover letter reported a livelock and starvation without these tw=
-o patches.
-> > https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com/
-> >
-> > But it seems these two patches were dropped?
-> >
-> > so, what prevents that from happening in v3?
+> The same comment applies for the rest of your logic, I really think that
+> you could make extend the other ssd132x helpers to accommodate for the
+> SSD1322 differences.
 >
+> For example, having a device_info .nibble_hi_first, .segment_width and
+> .needs_write_ram fields for ssd132x_update_rect(), etc.
 >
-> These fixes were only necessary when the DMB region was sized too small,
-> but we then try to prefill more target buffers inside that region than
-> it can hold. The net effect is "device is not functional", with or
-> without the patches. Since they only changed the failure mode, we
-> dropped the patches. (see the "Drop the ..." lines above on v1 -> v2). I
-> expect you should see the same type of behavior with a too small sized
-> SWIOTLB without DMB.
+> I believe doing it this way would make the driver more organized. But
+> maybe I'm missing subtleties, so I want to know your thoughts on this.
 
-Ah, I see. I agree that the patches don't solve the underlying problem.
+This approach makes sense, and I'll rework v2 along those lines.
 
-DMB adds another reason for allocation failures, but virtio-net still retri=
-es as before.
+My understanding is that on SSD1325 and SSD1327, one column address is
+2 pixels and 1 byte. However on SSD1322, one column address is 4 pixels
+and 2 bytes, while each byte still holds 2 pixels. My direction would be
+to use segment_width for column addressing and alignment, while buffer
+sizing, pitch, and the packing loop need to stay at 2 pixels per byte.
+But, since v2 touches the shared ssd132x path and the init and contrast
+dispatch for existing variants, I'll only be able to test it on SSD1322
+hardware here and not on SSD1325 or SSD1327.
 
-> There are probably ways to handle this case more gracefully. But I also
-> don't know if this is a real world problem?
+Finally, before I re-spin: Mario's connector luminance v12 rewrites
+the same contrast and backlight dispatch as the .set_contrast prep
+patch. Should I base v2 on current drm-misc-next ahead of it, or wait
+for his series to land first? I'm not sure what's the proper etiquette.
 
-Maybe whether this is a real problem depends on the capacity of the DMB?
-
-So, how is the device supposed to know how much memory the driver needs?
-
-It seems this was discussed in V1, but it looks like it=E2=80=99s been remo=
-ved in V2
-
-The device determines the DMB capacity, but memory requirements depend on t=
-he guest driver=EF=BC=8Cnot device
-
-> Alex
+Thanks,
+Fabio/
