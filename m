@@ -2,45 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8972E606A331
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043A4606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 08:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTGKt/bl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdNjAqgf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D475810E6CB;
-	Sat, 19 Dec 2026 07:54:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D455510E6CB
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A19F64196C;
- Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669B91F000D9;
- Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797666880;
- bh=tvYB2EAeUsXs5jlX/1ajRZ/9Bx8E4Wzkkgt7pPN21Qs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BTGKt/bl8Gl8esEAt684EdRafnP1ypOw5oCMjUEL1cwHi8ivet+XoRIFLrTmYDsOp
- z/88n+qX2qozI/8bJhgw1GhQ74WMEiniUPuImtr1wn5hs1USBaye92ZLhOLkYw7QRd
- G1FEsvfk3UDbWJ0cx72TLs/RAAw89YoTgS5SUBBcCVzGFfXddzoLc9olrybfIHKJpM
- 6s0RvE3KAAaWTP1FaAZEtmqLziypOfIcu7EvfR06Z2qlFTZDGgcGHItfONfGbR6xjK
- l4e0hO9UJ/GH7st8tOlhSwoOWZlPrbNVJSmhnkY+WdyjEnWX2EKRhPXAjeyMjohtTI
- 5r6ugSlEuVyaA==
-Message-ID: <sashiko-outbox-279209@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] drm/imagination: Route map and unmap through
- pvr_vm_bind()
-To: "Gyeyoung Baek" <gye976@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-7-fc2a400f9e83@gmail.com>
-References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
- <20261219-pvr-vm-bind-v3-prep-v1-7-fc2a400f9e83@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 69F1610E0AB;
+	Sat, 19 Dec 2026 08:02:32 +0000 (UTC)
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com
+ [74.125.224.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8103110E0AB
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 08:02:26 +0000 (UTC)
+Received: by mail-yx1-f46.google.com with SMTP id
+ 956f58d0204a3-68025ff7ea2so2161997d50.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:02:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797667345; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Bzo1w/5N702JRs8W6zusK4XsaaGgb+dnPEXLi8OUR26nIzdk4qbIl2P4Q4479AtBeV
+ L8rpMHw5nlP4LSkkCJYy3OmffV4e8yxTPBy04FWn6nztb0Sy5x4bjvan6lAVPiAK2pI+
+ 5AMyGqyTvhAYk9U7eGE2ROI5dD4rD1eO8+/sFV4zyYX1GwNjkmAQ7fTt1+NJ0I/fKP0c
+ V5F3bjpwy3mILhbs2daRRoa9sRODjORd4fXGUXYs/eRk7nYgG1x+PMka9zhBugoiAXX3
+ r0aYDV/rnTk2gJxVOje4DK+tlR0GzqMq6omIlT4llvtqcA8relk6Ot19V7TWm5JsKpbu
+ yqgg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=4Srg2tO5LDMHzDlkpWFab1gFHqQabFLnPvLNzJ3yEck=;
+ fh=xfU/Y6D9h2pLrQS1mx5UxG/VPTsFvswH4MWGtVElAck=;
+ b=bDZjxYiC+ZB0fWV+2fikXn2TKcfzdAxzgpyGcoiHMhMhP381p9d2km/aNucyajvFIE
+ 1t7MxcYMlWpPv4mANz9wfhmA2pLxwNPxCzyUd/pryoh2fcO/r+aYrhMqS1BFQipRpvqt
+ qjxEW9okCp6rw6sjKiecyBsXnAIkT4P6CNR2spZMyIluQQhtD0t3f4DdD0YuV906df63
+ nVqAc/vilwkJV+cgcTZ4fQXCYd4+QlFyInDL48dh4S+4wFawx+OEMV1UFUyQIemKPmTk
+ qtajDaH237L4ojGU/qBi9k5A8/3JFYFDUREyjLO2vI5SnCsMbttY8sj7IGxm4ElqTgqz
+ Irbg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797667345; x=1798272145; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=4Srg2tO5LDMHzDlkpWFab1gFHqQabFLnPvLNzJ3yEck=;
+ b=cdNjAqgfXBi8qS0SezEnEWEnzkhYCE13xYJfKNGGe+4HftAe27E1RjUJvb2jgMloPF
+ EXR2yWLxcEACYhnziFQOOI0hFXAgphfUtxD1a/7Yb5+uPN/jb7rNMOfFpEESF5KXytb6
+ Mk5cd8niV200jKVw7Yh/O7TFSB7XzaWf6rZn2yQx7gNIaC+qQfbSoNrdUmMg7uQIlc7E
+ HWUxW9Zy2WxVCfTQxKpvnOYpdbJqqAedgmGDGL9uvqHBgV/9Fa41Gl0BO/APqFeZVx6b
+ aaxYmoURm9uFRMrDDsewEcGeOuurfxh1Su7JtI12OZwSEnwSKJsjlqkz2Jm0TRv3pzAA
+ ObFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797667345; x=1798272145;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=4Srg2tO5LDMHzDlkpWFab1gFHqQabFLnPvLNzJ3yEck=;
+ b=KQOaPywnLw4lO9QAkmMLdzWwI7CL70ko5+hGVnkte8y35QjujtJYs9fDiZginaSLNv
+ S+V3o2OIsnNydAUtYq32VccgGxVjUhZTvf3TUS2dplNuNS4YYSZjCoAVdg0XRTubVLH0
+ xGjJHv5ykqNG04vOuY6E9tPJAYy5dQ8z0pWDlL9KDSV1LmsJ0yfGmpPyy6f9O58gNLjo
+ 0TF9jcYMa6FVAadD5d8Ve8XXn0eiTXtM6aTb43qaSROKJofAfkH4K1ilW+gWCfGdyWWd
+ bakwP3/WdH5YHAA1T3BbsU5n1mVnXNIheDemHx56CbUB6hC9Cwb95kIAkYohzIq3bPbk
+ lJgA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF7lH/hgxVIZWC3neEmuQFqPV7zsFONu9Eib0GyT+0uUEHsdXoC9eAJS1ozHNVRbkQxC8xxPrpig2w=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEz6Mk+S5aclUb/ruSbZzeXuzW8MZ693VF7dzueTUKhcqtghXF7
+ 0Wm1cOTU+GBt4PmpUa8RGLen3WOT0mdyoAXDhs1KMRatfvL5beaugB3rZSmsn5glrfVS2ugeJr+
+ 5zD6/I9RVoUH8iJH3qbgDTmR9w44AH5k=
+X-Gm-Gg: AZFdTZc49h9XFaLUqsrbkf30StVOkm8oU+xPCPYjc9xWA7FGXWd1a1LZz4oTdZjLS9G
+ CkpgFCyOXudGNncOmY56uGaP3/XczFnszX5I5Z3pFls/63IxkV5C8LoiPSGpZ/PetT2dJ72Feej
+ P3Y0c2yBW9DzBRiU8mhonp64CYnrE8t4TpfhMCiwec1AoFJzhoGstp+TPPQpTtGO0C1FylMDBdK
+ JTeyvNZGME7xlZ/Vzntll6D53m25Xk0CWcK0gbmOzqopuZE0aiH+MtQRCLoF5XFdvLfuYUCo88X
+ aoAxcZE58NeRnqt3hjvUaz076uhou02AjmNqXAgbA6H436GCDjz4+zYZN5w/F8KvAEZurJXWCbS
+ DfCSOix+KJc1zWwXw1teesCEwa1tPc9D3sizZ1XFTpTnqnTAgPbAU+C57W5RHfSgEFvOwpgEvuI
+ wK6ub1Fsg=
+X-Received: by 2002:a05:690e:23d1:b0:680:ab94:103e with SMTP id
+ 956f58d0204a3-681d9e81fb1mr219643d50.25.1797667345244; Sat, 19 Dec 2026
+ 00:02:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 07:54:39 +0000
+References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+ <20261219-pvr-vm-bind-v3-prep-v1-4-fc2a400f9e83@gmail.com>
+In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-4-fc2a400f9e83@gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 19 Dec 2026 17:02:12 +0900
+X-Gm-Features: Aa3M54pCgRimdw28gK2ly23-nVvNzZRwOJwepuIKZ1nwJ1ELMQTrmuQ9O_JpbnA
+Message-ID: <CAKbEznubEXDKxWGcF-NrtMT0wBJk1soC1fjz-ZdwLeHVv=_Gfg@mail.gmail.com>
+Subject: Re: [PATCH 4/7] drm/imagination: Fix UAF of removed VAs before the
+ MMU flush
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
+ Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
+ Jiwoo Kim <arpe1618@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,186 +111,50 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/imagination: GFP_KERNEL_ACCOUNT in pvr_vm_bind_ops_create()
-  breaks unmaps
-- [Medium] drm/imagination: pvr_vm_bind_ops_apply() violates
-  fence-signalling contract
-- [Medium] drm/imagination: per-op and ENOENT MMU flushes in
-  pvr_vm_bind_ops_apply()
-- [Low] drm/imagination: pvr_vm_bind_ops_fini() doc falsely allows
-  unprepared ops
-- [Low] drm/imagination: unused linux/sched.h include added in pvr_vm.c
---
+Hi all,
 
-commit 07984fab766c459302c309388fafd3103ff1c871
-Author: Gyeyoung Baek <gye976@gmail.com>
-
-drm/imagination: Route map and unmap through pvr_vm_bind()
-
-This commit consolidates VM map and unmap paths into pvr_vm_bind() with
-separate create, apply, and fini stages so that allocations happen outside
-vm_ctx->lock and the apply stage can be shared with a future asynchronous
-VM_BIND path.
-
-> - apply (under the lock): executes, syncs and flushes. It does not
->   allocate, release or take a dma_resv.
-> - fini (outside the lock): only releases.
+> The unmap and remap callbacks unlink the removed VA right away. The
+> problem is when that VA holds the last reference to its vm_bo: the vm_bo
+> and the GEM pages can be freed as soon as it is unlinked. But the
+> callbacks run before the MMU flush, so the GPU TLB still holds
+> translations to those pages. The GPU can therefore reach the freed pages
+> (use-after-free). Defer the unlink to fini(), the release stage after
+> the flush: collect the VAs on a per-op list in the callbacks and unlink
+> them all in fini().
 >
-> The run_job() of the upcoming asynchronous VM_BIND is in the fence
-> signalling path, where it cannot allocate, release or take a dma_resv.
-> Allocation therefore goes to create and release to fini, and apply
-> keeps only what is allowed there.
+> Also fix a missing flush for maps that overwrite existing mappings. A
+> map can also need an immediate flush: when it overlaps existing
+> mappings, the overlapped parts are removed. However, the flush
+> condition only checked for unmaps, so the flush of such a map was
+> deferred until the next job submission. In the meantime, the GPU could
+> hit a use-after-free. Flush such maps immediately as well.
 
-[Severity: Medium]
-Does pvr_vm_bind_ops_apply() actually stay within the fence-signalling
-contract described here?
+Sorry, I missed polishing the commit message of this patch.
+The message I intended is as follows:
 
-pvr_vm_bind_ops_apply() calls pvr_vm_bind_op_sync(), which invokes
-pvr_mmu_flush_exec() for unmaps and overlapping maps.  On a flush failure,
-pvr_mmu_flush_exec() escalates to pvr_power_reset().
+The unmap and remap callbacks unlink removed VAs right away, before the
+MMU flush. This unlink can cause a chain of frees:
 
-pvr_power_reset() calls pvr_fw_hard_reset() -> pvr_fw_object_vmap() ->
-pvr_gem_object_vmap(), which takes dma_resv_lock() and allocates via
-drm_gem_shmem_vmap_locked().  It also calls pvr_queue_device_pre_reset(),
-which would deadlock if invoked from a drm_sched run_job() worker.
+  unlink
+    -> if it drops the last reference to the vm_bo, the vm_bo is freed
+      -> if the vm_bo held the last reference to the GEM, the GEM is
+         freed
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagi=
-nation/pvr_vm.c
-> index 43f0f5786a23f..14e7075b7b484 100644
-> --- a/drivers/gpu/drm/imagination/pvr_vm.c
-> +++ b/drivers/gpu/drm/imagination/pvr_vm.c
-> @@ -21,6 +21,8 @@
->  #include <linux/gfp_types.h>
->  #include <linux/kref.h>
->  #include <linux/mutex.h>
-> +#include <linux/sched.h>
-> +#include <linux/slab.h>
->  #include <linux/stddef.h>
+As this happens before the flush, the GPU can still access the freed GEM.
+So, defer the unlink to fini(), after the flush.
 
-[Severity: Low]
-Is <linux/sched.h> needed here?  No symbols from it appear to be used in
-pvr_vm.c; kvzalloc_objs() and kvfree() come from <linux/slab.h>, and
-GFP_KERNEL_ACCOUNT comes from <linux/gfp_types.h>.
+However, maps defer their flush, so a map that removes VAs by
+overlapping existing mappings reaches fini() without a flush. Therefore,
+flush an op that removed VAs right away, even if it is a map.
 
-[ ... ]
-
-> @@ -232,6 +238,23 @@ static void pvr_vm_bind_op_sync(struct pvr_vm_bind_o=
-p *op)
->  		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
->  }
-> =20
-> +static int pvr_vm_bind_ops_apply(struct pvr_vm_context *vm_ctx,
-> +				 struct pvr_vm_bind_op *ops, u32 count)
-> +{
-> +	lockdep_assert_held(&vm_ctx->lock);
-> +
-> +	for (u32 i =3D 0; i < count; i++) {
-> +		int err =3D pvr_vm_bind_op_exec(&ops[i]);
-> +
-> +		/* A failed op may already have changed page tables. */
-> +		pvr_vm_bind_op_sync(&ops[i]);
-> +		if (err)
-> +			return err;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should pvr_mmu_flush_exec() be coalesced after the loop rather than called
-on every iteration of pvr_vm_bind_ops_apply()?
-
-Because removed VAs and freed page tables stay alive until
-pvr_vm_bind_ops_fini() runs after vm_ctx->lock is released, flushing
-inside the loop performs O(N) synchronous firmware KCCB round-trips while
-holding vm_ctx->lock instead of a single flush for the batch.
-
-Calling pvr_vm_bind_op_sync() unconditionally also causes a failing exact
-unmap (-ENOENT) to flush the MMU when prior deferred maps left flags in
-pvr_dev->mmu_flush_cache_flags, since pvr_vm_bind_op_sync() checks
-op->type =3D=3D PVR_VM_BIND_TYPE_UNMAP even when no page tables changed.
-
-[ ... ]
-
-> @@ -249,29 +272,42 @@ static void pvr_vm_bind_op_unlink_vas(struct pvr_vm=
-_bind_op *bind_op)
->  	}
->  }
-> =20
-> -static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
-> +/**
-> + * pvr_vm_bind_ops_fini() - Release what an array of bind ops holds.
-> + * @bind_ops: Array of bind ops, prepared or not.
-> + * @count: Number of entries in @bind_ops.
-> + *
-> + * Release prepared and executed ops alike. The apply stage must finish
-> + * syncing all modified tables under the VM lock before dropping it.
-> + * Does not free @bind_ops itself, which can be a single op on the stack.
-> + */
-> +static void pvr_vm_bind_ops_fini(struct pvr_vm_bind_op *bind_ops, u32 co=
-unt)
->  {
-> -	pvr_vm_bind_op_unlink_vas(bind_op);
-> +	for (u32 i =3D 0; i < count; i++) {
-> +		struct pvr_vm_bind_op *bind_op =3D &bind_ops[i];
-> +
-> +		pvr_vm_bind_op_unlink_vas(bind_op);
-
-[Severity: Low]
-Can pvr_vm_bind_ops_fini() really accept unprepared ops as documented?
-
-pvr_vm_bind_op_unlink_vas() unconditionally traverses bind_op->unlink_vas,
-which dereferences a NULL next pointer on a zero-initialized op before
-INIT_LIST_HEAD() has run.  Either the doc should require initialized ops,
-or pvr_vm_bind_op_unlink_vas() should guard against a NULL unlink_vas.next.
-
-[ ... ]
-
-> +static struct pvr_vm_bind_op *
-> +pvr_vm_bind_ops_create(struct pvr_vm_context *vm_ctx,
-> +		       const struct pvr_vm_bind_desc *descs, u32 desc_count)
->  {
-> -	struct pvr_vm_bind_op bind_op =3D {0};
-> -
-> -	int err =3D pvr_vm_bind_op_map_init(&bind_op, vm_ctx, pvr_obj,
-> -					  pvr_obj_offset, device_addr,
-> -					  size);
-> -
-> -	if (err)
-> -		return err;
-> +	struct pvr_vm_bind_op *bind_ops;
-> +	int err;
-> =20
-> -	pvr_gem_object_get(pvr_obj);
-> +	bind_ops =3D kvzalloc_objs(*bind_ops, desc_count, GFP_KERNEL_ACCOUNT);
-> +	if (!bind_ops)
-> +		return ERR_PTR(-ENOMEM);
-
-[Severity: High]
-Can GFP_KERNEL_ACCOUNT here break unmaps and firmware object teardown when
-a process hits its memcg limit?
-
-When a client hits memory.max or exits as a memcg OOM victim,
-kvzalloc_objs() fails with -ENOMEM.  pvr_meta_vm_unmap() and
-pvr_riscv_vm_unmap() now call pvr_vm_unmap() and discard its error, so
-pvr_fw_object_fw_unmap() removes fw_obj->fw_mm_node and returns 0.
-
-That bypasses the guard in pvr_fw_object_destroy(), leaving stale page
-table entries and a leaked fw_obj->gem reference in kernel_vm_ctx while
-the firmware VA range is freed back to fw_dev->fw_mm.  Userspace
-DRM_IOCTL_PVR_VM_UNMAP calls also fail with -ENOMEM at the cgroup limit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-pvr-vm-bin=
-d-v3-prep-v1-0-fc2a400f9e83@gmail.com?part=3D7
+-- 
+Thanks,
+Gyeyoung
