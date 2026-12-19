@@ -2,96 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB975606A32D
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76634606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqRw+mC0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRxK+lcs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4148810E04F;
-	Sat, 19 Dec 2026 05:33:05 +0000 (UTC)
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com
- [74.125.231.138])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A14A10E31C
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:32:50 +0000 (UTC)
-Received: by mail-oo2-f10.google.com with SMTP id
- 006d021491bc7-6f9b24c99b6so885886eaf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 21:32:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797658370; x=1798263170; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=DOxwO276dHmRJaBvYrZm36QFJpGur+w5BtsN17qyOeA=;
- b=nqRw+mC0jj0tpd739mXBfVIlWHty+vT7OqCD2O3b8JexAlheJ5lymQ0v0ROY9lRdrF
- Bm0VvfFsQ5rFttH8lXHA+bjCz2bJ02uLcZI+MsFqKyrRZpU4e5Ahqua/uhF81A7kifhe
- bkTDGIg3IlvJzREbadkxXYAp/SlUijCkQRpRSYKu1l/1UIctsahbvcPzc9svYxQ7gw3x
- acsqRQ/OcHYm2h/xhJK9TX+Qxg67IyShE/qNm5QzzL3Ys6cK5XgxdPWJVYfwJybwFF/u
- l5jZ4q10d+Uujhi61E5dRBGg+tXUlh0tAJ3CRH0cl5I2a77ShVfgN22Pozd0VMPT32fY
- u+ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797658370; x=1798263170;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=DOxwO276dHmRJaBvYrZm36QFJpGur+w5BtsN17qyOeA=;
- b=R8dt0akctwoGbzAeqioITnTQk6El5qqQ49OuRboAxE1D6EJ5UrEZjWpQTP0M5H5nUG
- PK7osIWHa7xRy8HmUBNGmsyv+DaQNLJVtvyqZD2S/ykzeMlcgqpKu7BEHLPRgaAWxeAB
- qrt2njMPU2F8701ld2cOYRRdt/Cix3Z9lkhoTZGtlwAgxCkNTh7ex5793YCXlhM63kVk
- d/1XUgjPORBHs68DeY3xWbVtOYRTv/lOA0HVMSduZDdqVR2DwJ4e7Y2xlp0fbNKHevVp
- VVdBQmNCyNK8ieg7e1EiBCqJb3DQK4Ac2/q9wgdMjykmdzFGU69tptlXL4W4Z32FKe57
- 1Y+A==
-X-Forwarded-Encrypted: i=1;
- AL+hErGZvnLu+WHeTyayKcgDmvSx1ndFSuxLpOkh0dPulxfhTQr6DK3fFDY/7mZf0LUHV9jge5kOayngw+M=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG4ldPj6g6xr+gjRVbbKpJUzg4ihBTWLzG9UvW4quek4CRS/BrC
- cz0Cxg/k3hO0pPZjeHandvZzIe0Xevxo7LJ2g+6JAuQSdOBxSB1Nyv6N
-X-Gm-Gg: AZFdTZcx2nsh6I4Vn85AMo984oiucKLyd9pWPcrEZvH7FlnrDMyT0A5ssP/Cwm3k/rO
- bHQE2bl5JRMzCxs2DC4vaijl+QDr+RCX6uR2JfGqaVORmSkVqPZeG7I/KAAgJBwGOh6VM8DF5eE
- N5DPM6bc88RU+rX+8NNodlrnzSNPzC/yylwpsdInW9b/S2bG25sZmTTMC23+eZ6zg2dyqV7N/+1
- xbxLemIZALjeaNV1uDVIHmvEyv78kePKHbFGYtMy8YOzsJIXDMezSs+RQmUkX+QfUh4FFdM1CvN
- 50YtzK01AcFNsyupBOTFLHh4Gjhn87rcqB5GMsFXu/jhNwWDcmgHSXtxrvulJeVxw2vwMkRNbZn
- I3VsitwL+y2yls3Xwizp4cO7Rld76kYi7lPJDkHKQwcIed90SG5D98yWmhy4caN4cj9C6VnnE0+
- dCmN8qZTiiY71vhiE8V24ODQQuAb3mb8oYh8iFRu1AlrrzvHfVq3Cq7Nrr8egBGpJA7KP9IOMD2
- i/Rsjn6Ga2zfFz0JPtb0p8jER5YOq9g6EmrJGGme8fxjjLP5MS0BmnQUjytGPxvmNOifv0om3GA
- lrd/s30ZCN4ILN9CP6pSIJOU/xuCnAg7HRKt2Q9K03gZPkAAiPPyv1Qroz6/ucO063M=
-X-Received: by 2002:a05:6820:1354:b0:71a:fa06:4dd7 with SMTP id
- 006d021491bc7-72ec55dae93mr351160eaf.28.1797658369671; 
- Fri, 18 Dec 2026 21:32:49 -0800 (PST)
-Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
- by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 21:32:48 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:32:39 -0600
-Subject: [PATCH v2 3/4] drm/imagination: Don't hold queues.lock across
- drm_sched_stop() on reset
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9170A10E358;
+	Sat, 19 Dec 2026 05:44:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8253F10E358
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:44:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 300B3411ED;
+ Sat, 19 Dec 2026 05:44:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDBEA1F000D9;
+ Sat, 19 Dec 2026 05:44:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797659088;
+ bh=VuPkRfRolTpm4VVVaxdUD+13wJyne9urCh2vIQMbFLE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KRxK+lcsS6qcQFE/yRuIppaGzYZzHsrOiA32ATe+magxwuIrmOKHZyiL6KtvLVmGg
+ /FPcJwdh+YQOwedC1wvFMQGleZB6K+Yq0saCrzFdoofr79GdkS+jbQ6Qveg8Bfo+7U
+ hIxDyCtJGmA/5h9WqENZ5iTTHZ3F3QT4jHymzQZ6rmKrfIGRp6hd+YEI5jZXY59d15
+ wVf12EQ12ynAXy9TaGWXNtbvVYTDRBdNJ6tKoFPzcSxi3stxsPSEfv+0mB633nuCTH
+ KIIniFGD/mYcgWpH6A2vgLf7GQbQkQ/tEo6wVi5IhZPURH+3n4BfSJOFLxaBGVENgA
+ TCxu8615pXd0Q==
+Message-ID: <sashiko-outbox-279060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/imagination: Let running jobs finish before
+ unmapping on file close
+To: "Ryan Brue" <ryanbrue.dev@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-rbrue-sheldon-upstreaming-pvr-close-drain-v1-1-f4f3afa696de@gmail.com>
+References: <20261218-rbrue-sheldon-upstreaming-pvr-close-drain-v1-1-f4f3afa696de@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-3-eb74ddfaa7a7@gmail.com>
-References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sarah Walker <sarah.walker@imgtec.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Donald Robson <donald.robson@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=5026;
- i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=NxOKEdHI0M0Do1AawaWiF5y+NqV4bALGGaF3coJxWOk=;
- b=uQersnoZFFoKfnQcUJlxN/dwTAqnAgEFS5ilV3aziRb/cbkvtGYDFIp/5ccn1CBlYcx6uBKIV
- X+4wwi3VTxsAxW/MpZ2YDcN1Rtbqwn4huvAabpHjVaoO8zJdBLhEcfd
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
+Date: Sat, 19 Dec 2026 05:44:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,154 +50,155 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pvr_queue_device_pre_reset() calls drm_sched_stop() with queues.lock
-held. That waits for the run_job work, which takes queues.lock, so a hard
-reset during a job submission can deadlock. Stop the queues after
-dropping the lock, and take reset_sem in pvr_queue_destroy() so that none
-is freed meanwhile.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/imagination: 500 ms close wait still unmaps active jobs
+  exceeding timeout
+- [Medium] drm/imagination: 1 ms spinlock polling loop and private queue
+  access on close
+- [Medium] drm/imagination: pvr_context_has_running_jobs() misses
+  post-reset jobs
+- [Low] drm/imagination: missing lost-device check stalls file close for
+  500 ms
+--
 
-Fixes: eaf01ee5ba28 ("drm/imagination: Implement job submission and scheduling")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260630095216.498D61F000E9@smtp.kernel.org
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
- drivers/gpu/drm/imagination/pvr_device.h |  6 +++++
- drivers/gpu/drm/imagination/pvr_queue.c  | 40 ++++++++++++++++++++++++--------
- drivers/gpu/drm/imagination/pvr_queue.h  |  3 +++
- 3 files changed, 39 insertions(+), 10 deletions(-)
+commit 3536cd308f8c3e527d315e520e8b0d689acaceca
+Author: Ryan Brue <ryanbrue.dev@gmail.com>
 
-diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
-index 86de00658cda..80a112944028 100644
---- a/drivers/gpu/drm/imagination/pvr_device.h
-+++ b/drivers/gpu/drm/imagination/pvr_device.h
-@@ -236,6 +236,12 @@ struct pvr_device {
- 		/** @queues.lock: Lock protecting access to the active/idle
- 		 *  lists. */
- 		struct mutex lock;
-+
-+		/**
-+		 * @queues.resetting: Queues stopped by a hard reset. Protected
-+		 *  by @reset_sem, held for writing.
-+		 */
-+		struct list_head resetting;
- 	} queues;
- 
- 	/**
-diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/imagination/pvr_queue.c
-index 6cf8081e2a1b..09ec3692f6ff 100644
---- a/drivers/gpu/drm/imagination/pvr_queue.c
-+++ b/drivers/gpu/drm/imagination/pvr_queue.c
-@@ -1395,6 +1395,8 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
- 	if (err)
- 		goto err_sched_fini;
- 
-+	INIT_LIST_HEAD(&queue->reset_node);
-+
- 	mutex_lock(&pvr_dev->queues.lock);
- 	list_add_tail(&queue->node, &pvr_dev->queues.idle);
- 	mutex_unlock(&pvr_dev->queues.lock);
-@@ -1422,28 +1424,38 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
- 
- void pvr_queue_device_pre_reset(struct pvr_device *pvr_dev)
- {
-+	struct list_head *resetting = &pvr_dev->queues.resetting;
- 	struct pvr_queue *queue;
- 
-+	lockdep_assert_held_write(&pvr_dev->reset_sem);
-+
-+	/*
-+	 * drm_sched_stop() waits for the run_job work, which takes
-+	 * queues.lock, so only collect the queues here.
-+	 */
- 	mutex_lock(&pvr_dev->queues.lock);
- 	list_for_each_entry(queue, &pvr_dev->queues.idle, node)
--		pvr_queue_stop(queue, NULL);
-+		list_add_tail(&queue->reset_node, resetting);
- 	list_for_each_entry(queue, &pvr_dev->queues.active, node)
--		pvr_queue_stop(queue, NULL);
-+		list_add_tail(&queue->reset_node, resetting);
- 	mutex_unlock(&pvr_dev->queues.lock);
- 
-+	list_for_each_entry(queue, resetting, reset_node)
-+		pvr_queue_stop(queue, NULL);
-+
- 	pvr_dev->reset_count++;
- }
- 
- void pvr_queue_device_post_reset(struct pvr_device *pvr_dev)
- {
--	struct pvr_queue *queue;
-+	struct pvr_queue *queue, *tmp;
- 
--	mutex_lock(&pvr_dev->queues.lock);
--	list_for_each_entry(queue, &pvr_dev->queues.active, node)
--		pvr_queue_start(queue);
--	list_for_each_entry(queue, &pvr_dev->queues.idle, node)
-+	lockdep_assert_held_write(&pvr_dev->reset_sem);
-+
-+	list_for_each_entry_safe(queue, tmp, &pvr_dev->queues.resetting, reset_node) {
- 		pvr_queue_start(queue);
--	mutex_unlock(&pvr_dev->queues.lock);
-+		list_del_init(&queue->reset_node);
-+	}
- }
- 
- /**
-@@ -1472,12 +1484,19 @@ void pvr_queue_kill(struct pvr_queue *queue)
-  */
- void pvr_queue_destroy(struct pvr_queue *queue, bool cleanup_queue_entity)
- {
-+	struct pvr_device *pvr_dev;
-+
- 	if (!queue)
- 		return;
- 
--	mutex_lock(&queue->ctx->pvr_dev->queues.lock);
-+	pvr_dev = queue->ctx->pvr_dev;
-+
-+	/* A hard reset uses the queue without queues.lock held. */
-+	down_read(&pvr_dev->reset_sem);
-+	mutex_lock(&pvr_dev->queues.lock);
- 	list_del_init(&queue->node);
--	mutex_unlock(&queue->ctx->pvr_dev->queues.lock);
-+	mutex_unlock(&pvr_dev->queues.lock);
-+	up_read(&pvr_dev->reset_sem);
- 
- 	drm_sched_fini(&queue->scheduler);
- 	if (cleanup_queue_entity)
-@@ -1516,6 +1535,7 @@ int pvr_queue_device_init(struct pvr_device *pvr_dev)
- 
- 	INIT_LIST_HEAD(&pvr_dev->queues.active);
- 	INIT_LIST_HEAD(&pvr_dev->queues.idle);
-+	INIT_LIST_HEAD(&pvr_dev->queues.resetting);
- 	err = drmm_mutex_init(from_pvr_device(pvr_dev), &pvr_dev->queues.lock);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/imagination/pvr_queue.h b/drivers/gpu/drm/imagination/pvr_queue.h
-index 149cc6d124bf..67f1dfcf7fd3 100644
---- a/drivers/gpu/drm/imagination/pvr_queue.h
-+++ b/drivers/gpu/drm/imagination/pvr_queue.h
-@@ -90,6 +90,9 @@ struct pvr_queue {
- 	/** @node: Used to add the queue to the active/idle queue list. */
- 	struct list_head node;
- 
-+	/** @reset_node: Used to add the queue to the resetting queue list. */
-+	struct list_head reset_node;
-+
- 	/**
- 	 * @in_flight_job_count: Number of jobs submitted to the CCCB that
- 	 * have not been processed yet.
+drm/imagination: Let running jobs finish before unmapping on file close
 
--- 
-2.56.1
+This patch waits up to 500 ms in pvr_destroy_contexts_for_file() for
+in-flight jobs to finish before unmapping VM contexts on file close.
 
+> diff --git a/drivers/gpu/drm/imagination/pvr_context.c b/drivers/gpu/drm/=
+imagination/pvr_context.c
+> index 406e0758e860f..bcea56104a2b1 100644
+> --- a/drivers/gpu/drm/imagination/pvr_context.c
+> +++ b/drivers/gpu/drm/imagination/pvr_context.c
+
+[ ... ]
+
+> @@ -433,6 +435,44 @@ pvr_context_destroy(struct pvr_file *pvr_file, u32 h=
+andle)
+>  	return 0;
+>  }
+> =20
+> +#define PVR_CONTEXT_CLOSE_TIMEOUT_MS 500
+> +
+> +static bool pvr_context_has_running_jobs(struct pvr_context *ctx)
+> +{
+> +	/* A hard reset has stopped its jobs. */
+> +	if (atomic_read(&ctx->faulty))
+> +		return false;
+
+[Severity: Medium]
+Does ctx->faulty guarantee no jobs are still running on the GPU for this
+context?
+
+After a hard reset, pvr_queue_start() sets ctx->faulty and restarts the
+scheduler via drm_sched_start().  For any job still queued in queue->entity,
+drm_sched_entity_pop_job() sets -ECANCELED on s_fence->finished but still
+returns the job to drm_sched_run_job_work().
+
+pvr_queue_run_job() does not check finished.error or ctx->faulty, so those
+jobs are still submitted to the CCCB and kicked to the restarted firmware,
+including jobs drained by pvr_context_destroy() -> drm_sched_entity_destroy=
+()
+right before this wait.
+
+Returning false on ctx->faulty skips waiting for those post-reset jobs, so
+pvr_vm_unmap_all() can unmap their memory while they execute and trigger
+another GPU reset.
+
+> +	switch (ctx->type) {
+> +	case DRM_PVR_CTX_TYPE_RENDER:
+> +		return atomic_read(&ctx->queues.geometry->in_flight_job_count) ||
+> +		       atomic_read(&ctx->queues.fragment->in_flight_job_count);
+> +	case DRM_PVR_CTX_TYPE_COMPUTE:
+> +		return atomic_read(&ctx->queues.compute->in_flight_job_count);
+> +	case DRM_PVR_CTX_TYPE_TRANSFER_FRAG:
+> +		return atomic_read(&ctx->queues.transfer->in_flight_job_count);
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +static bool pvr_file_has_running_jobs(struct pvr_file *pvr_file)
+> +{
+> +	struct pvr_device *pvr_dev =3D pvr_file->pvr_dev;
+> +	struct pvr_context *ctx;
+> +	bool running =3D false;
+> +
+> +	spin_lock(&pvr_dev->ctx_list_lock);
+> +	list_for_each_entry(ctx, &pvr_file->contexts, file_link) {
+> +		running =3D pvr_context_has_running_jobs(ctx);
+> +		if (running)
+> +			break;
+> +	}
+> +	spin_unlock(&pvr_dev->ctx_list_lock);
+> +
+> +	return running;
+> +}
+
+[Severity: Low]
+Should this also return false when pvr_dev->lost is set or the DRM device is
+unplugged?
+
+If pvr_mmu_flush_exec() fails its retry after pvr_power_reset(), it calls
+pvr_device_lost(), which sets pvr_dev->lost and calls drm_dev_unplug()
+without setting ctx->faulty.  Jobs submitted after pvr_power_reset() leave
+in_flight_job_count non-zero, stalling each closing file for the full 500 m=
+s.
+
+[ ... ]
+
+> @@ -449,6 +490,11 @@ void pvr_destroy_contexts_for_file(struct pvr_file *=
+pvr_file)
+>  	xa_for_each(&pvr_file->ctx_handles, handle, ctx)
+>  		pvr_context_destroy(pvr_file, handle);
+> =20
+> +	/* Contexts can share a VM, so wait for all of them before unmapping. */
+> +	timeout =3D jiffies + msecs_to_jiffies(PVR_CONTEXT_CLOSE_TIMEOUT_MS);
+> +	while (pvr_file_has_running_jobs(pvr_file) && time_before(jiffies, time=
+out))
+> +		fsleep(USEC_PER_MSEC);
+
+[Severity: Medium]
+Will a hardcoded 500 ms cap still unmap active jobs that run longer?
+
+pvr_queue.c permits jobs up to MAX_DEADLINE_MS (30 s) and
+SCHED_TIMEOUT_PERIOD (60 s), and pvr_context_destroy() flushes queued jobs
+onto the GPU right before this wait.  After 500 ms, pvr_vm_unmap_all()
+flushes GPU MMU caches and causes remaining jobs to fault and reset the GPU.
+
+The reference loop from b04ce1e718bd ("drm/imagination: Break an object
+reference loop") exists because pvr_queue_fence_init() holds the context
+reference until fence release rather than signaling.  Dropping it on fence
+signaling or deferring pvr_vm_unmap_all() would avoid the timeout limit.
+
+[Severity: Medium]
+Can this wait be event-driven in pvr_queue.c instead of polling under
+ctx_list_lock every 1 ms?
+
+fsleep(USEC_PER_MSEC) maps to usleep_range(1000, 1250), adding a 1 ms floor
+even for short jobs and up to ~500 hrtimer wakeups per closing file.  Each
+tick acquires the device-wide pvr_dev->ctx_list_lock and walks
+pvr_file->contexts, contending with context creation and release.
+
+pvr_context_has_running_jobs() also reaches into struct
+pvr_queue::in_flight_job_count, otherwise internal to pvr_queue.c.  A
+pvr_queue helper waiting on job->done_fence or a completion signaled from
+pvr_queue_signal_done_fences() would wake immediately without polling.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rbrue-shel=
+don-upstreaming-pvr-close-drain-v1-1-f4f3afa696de@gmail.com?part=3D1
