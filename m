@@ -2,43 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD303606A32D
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD18E606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3RJYUZm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvEfdo1+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 340F810E4CB;
-	Sat, 19 Dec 2026 01:28:49 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92BB010E6FB
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 445DC40E01;
- Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155611F000D9;
- Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797643723;
- bh=pHJJqr28qpn1rxsrwa/VKm3YNM5ipAGV8HPL5OHcGAE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=V3RJYUZmamyLFPlwQh5iB7REBh5EeUJ8pZMV0WvTOWfHt0ss56n+jMLCTEEdsIOmn
- QLqct4c6ThsSNi80xzotXfnd218qb/2xDeZDSh/diFZ1k7MhjmjBCzrL6oANfcJ7In
- 8pc3IA1nyfh5cH7aLH3j3zUfoZMo51Z2GcES1Mhm74BXR2/qB3IffFPhM5l9nISdJv
- gUoRooxZIx0GMyDIv6XlGjZbXxDfVhZch8OcmDa02Iu4pcCmdf68xpk2bqlPIYOVjk
- PcEH28hitZUvgnGwfRhvnOmV7ot7ZSoRe6xhgzDakEpgN416Vpmgd/2RAAjlxUf2Bx
- A40a3NXoh1Vng==
-Message-ID: <sashiko-outbox-278892@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] accel/ivpu: Add PCI shutdown callback
-To: "Javid Rzayev" <javid.rzyv@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261219011055.6522-1-javid.rzyv@gmail.com>
-References: <20261219011055.6522-1-javid.rzyv@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E63E10E831;
+	Sat, 19 Dec 2026 01:54:53 +0000 (UTC)
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
+ [209.85.216.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0C9E310E831
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 01:54:46 +0000 (UTC)
+Received: by mail-pj1-f53.google.com with SMTP id
+ 98e67ed59e1d1-3b564fe29cfso1349772a91.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 17:54:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797645286; x=1798250086; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=kJkfursq7Qor2ujlhe7hJ/qAvZYFXWPHqfpQUJT88Gc=;
+ b=CvEfdo1+xSuU5dNiIMhgga/t0bPN/JqGJeFwznJYtT03qDXd+K0rCd7XKe/k/Dn74Z
+ W9LH/aZAqhzHjOg8rOGaup/K7p/CQaw5OFuMpE6iEijjjci59gddrh8qanJKfiHJZUbx
+ ZLMf0oDZqUWpL5zBPIAgooohPmmARme0X0CbsM2N0lVsVBZ43CrI8HYJbkd0Rxruquo8
+ ly/mP1JrF3z75jjJSza3IRH4shJV0j9mEQc17+NDl5EorCIvUkRjbRGAvm8gaD8IrTdG
+ 0WO8DFlcskZSe8jeAugkSuQqPYjdp1i+5VXGOXjuCrIbBNoT3BFKiky0qly+gSP3Amrf
+ 2bXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797645286; x=1798250086;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=kJkfursq7Qor2ujlhe7hJ/qAvZYFXWPHqfpQUJT88Gc=;
+ b=v0ubem7FKEbKvoZunu770PVvQFtKZeFLISAQKZ7t7Fc3nFE95sUKqhJ+1qI9Uods8l
+ gYXNaxZvIAQgo7ABFDHXwChO+kbqwTcXyzY/RyIUtoCIp482Hchli5FLJejway+pZO/O
+ z9ZnEsA3/q7X+HJf9zuBMV+EDmaSfh9XlrhpCt4QBVCHiERWvgLPRlPB+SXRiM4RjpYo
+ zRiTwQAUSIVX9SAgSTIxlf083Ob5V10ED31UMlRTtcIb2O+G9Lu9azGqcuMiM+EnxVoB
+ fGhEe+4KzFGQ7qRTHhly3kilmDS7nAA251LYxE7evuNVe6dCo/nW0j4cJTxBf4BCI54M
+ wV1g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFSAog2Xg5KuDyz0kQC8rTsCu4jdnTEVxO36M6t02X5BF5QnYhlGv78vasfcpcUuckjiMD7cwaOTgQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEU7ml7BnNWL08gALwggpc6nie8DH92ofbqUGlPS4zfFRGimLSb
+ bbyYe/ZtbM5FA5u9OYwWgi0M98A50JNt6fihZxA2fQSR5LbT1IXGkM2z
+X-Gm-Gg: AZFdTZdBHwg2H4w/+F2fFloiYgWEdnfVuN4IwaHl0pMg7KY8CcWkAhcG2CuKMg4UOru
+ E/3L1V1M6MjkLIA0Qsw2iihHTjvmgHjJI716NwsyZAhYYP3iBud4Gpv1vW8fnCB6LfFVOReDmx7
+ 739wqFKK/u//k4maeWcti8HqGGoRPFjCzReT3lLRrlkEMjM+kpAdit5EamL7iEf/GokWn0/Ve/f
+ zutwwhDYdDSHH7O83jfXJirMJqc7k9BR2zxzuucRcYefrsyTeW6tHX2Bnif012xS6IXeQLfk+FY
+ 1KVc9MDqy0ZcpiGkIqgRu0yPEgmDcArW0InLxiXMqTX+tLn6WQZKDKS/vHoDpK2IUZs95S4GLt7
+ nXZKl25kr0eDSy+CA4Es83Jsj6FNpcmZ9bmBxHO1G+32Xk56PcdfU6pPdnVNh5TK4n31eji5Phc
+ aowIjBveg+ZIQ/jNPE1hX5Oz2pEX/FlMOv4WiM7A4uveuaq23jfeYUsMAi4mq1WCGoZk9dy/oTr
+ Zw+ySXxsIWfu8eju3emUM+7QOh77uPdxctu4bAQsuvTglawAPZZislfQx3PfIa/FfubOwJ0F+oY
+ LLQP48fJsHn+va/XmoicSu85qGZBldQ/FKmy51wFz6OaOcPfWZx8MPrmnXiTUT6L4wV4
+X-Received: by 2002:a17:90b:5343:b0:3ab:3437:554f with SMTP id
+ 98e67ed59e1d1-3b9b691616fmr166026a91.29.1797645286379; 
+ Fri, 18 Dec 2026 17:54:46 -0800 (PST)
+Received: from MacBookAir.realtek ([175.142.72.21])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9a6b5f6cfsm1599325a91.17.2026.12.18.17.54.43
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 18 Dec 2026 17:54:45 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Dracen W <dracen1111@gmail.com>
+Subject: [PATCH] drm/mediatek: gamma: Disable LUT when gamma_lut is NULL
+Date: Sat, 19 Dec 2026 09:53:24 +0800
+Message-ID: <20261219015324.18783-1-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 01:28:42 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,145 +86,70 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] accel/ivpu: ivpu_pci_shutdown() omits drm_dev_unplug() and
-  reset_lock
-- [High] accel/ivpu: ivpu_pci_shutdown() aborts jobs before halting NPU
-  DMA
-- [Medium] accel/ivpu: ivpu_pci_shutdown() leaves runtime PM RPM_ACTIVE
-  in PCI_D3hot
-- [Medium] accel/ivpu: ivpu_pci_shutdown() accesses D3hot hardware after
-  failed resume
-- [Medium] accel/ivpu: ivpu_pci_shutdown() skips
-  pm_runtime_status_suspended() check
---
+When userspace clears the CRTC GAMMA_LUT property (setting state->gamma_lut
+to NULL, e.g. when resetting software dimming or night light back to 100%),
+mtk_gamma_set() currently returns early without updating DISP_GAMMA_CFG.
+As a result, GAMMA_LUT_EN remains set and the previously programmed LUT
+stays active in hardware indefinitely.
 
-commit 3388059cd5dd152b6bc50d8a72484ca1cefd4b4c
-Author: Javid Rzayev <javid.rzyv@gmail.com>
+Clear GAMMA_LUT_EN when state->gamma_lut is NULL, and re-enable
+GAMMA_RELAY_MODE unless dithering is active in the same block (MT8173,
+where BIT(2) is GAMMA_DITHERING and setting GAMMA_RELAY_MODE would bypass
+dithering as well). On SoCs without integrated dithering, also clear
+GAMMA_LUT_TYPE so DISP_GAMMA_CFG returns cleanly to relay mode.
 
-accel/ivpu: Add PCI shutdown callback
+Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
+Signed-off-by: Dracen W <dracen1111@gmail.com>
+---
+Tested on MediaTek MT6768 (compatible = "mediatek,mt8183-disp-gamma",
+!has_dither path): dimming via GAMMA_LUT and resetting back to 100%
+(GAMMA_LUT = 0) now immediately restores full brightness, including
+across DPMS off/on cycles, with no dmesg errors.
 
-This commit adds ivpu_pci_shutdown() as the PCI driver's .shutdown
-callback to abort jobs, disable PM recovery and runtime PM, prepare for
-reset, and power down the NPU on system shutdown or reboot.
+Note: I do not have MT8173 hardware locally, so the has_dither guard
+preserving GAMMA_DITHERING is based on mtk_gamma_config() /
+mtk_dither_set_common() inspection. mtk_aal_gamma_set() in
+mtk_disp_aal.c appears to have a similar early return when
+state->gamma_lut is NULL, left untouched here as I cannot test it on
+MT8173 hardware.
 
-> diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-> index 2c761a6aa6cad..571855922ff6e 100644
-> --- a/drivers/accel/ivpu/ivpu_drv.c
-> +++ b/drivers/accel/ivpu/ivpu_drv.c
-> @@ -954,11 +954,23 @@ static const struct pci_error_handlers ivpu_drv_pci=
-_err =3D {
->  	.reset_done =3D ivpu_pm_reset_done_cb,
->  };
-> =20
-> +static void ivpu_pci_shutdown(struct pci_dev *pdev)
-> +{
-> +	struct ivpu_device *vdev =3D pci_get_drvdata(pdev);
+ drivers/gpu/drm/mediatek/mtk_disp_gamma.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-[Severity: High]
-Can userspace ioctls race with ivpu_pci_shutdown() because it omits
-drm_dev_unplug(&vdev->drm) and vdev->pm->reset_lock?
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
+index 787f68e..51937b7 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
+@@ -124,9 +124,18 @@ void mtk_gamma_set(struct device *dev, struct drm_crtc_state *state)
+ 	struct drm_color_lut *lut;
+ 	unsigned int i;
+ 
+-	/* If there's no gamma lut there's nothing to do here. */
+-	if (!state->gamma_lut)
++	if (!state->gamma_lut) {
++		cfg_val = readl(gamma->regs + DISP_GAMMA_CFG);
++		cfg_val &= ~GAMMA_LUT_EN;
++		if (!gamma->data->has_dither) {
++			cfg_val &= ~GAMMA_LUT_TYPE;
++			cfg_val |= GAMMA_RELAY_MODE;
++		} else if (!(cfg_val & GAMMA_DITHERING)) {
++			cfg_val |= GAMMA_RELAY_MODE;
++		}
++		writel(cfg_val, gamma->regs + DISP_GAMMA_CFG);
+ 		return;
++	}
+ 
+ 	num_lut_banks = gamma->data->lut_size / gamma->data->lut_bank_size;
+ 	lut = (struct drm_color_lut *)state->gamma_lut->data;
+-- 
+2.54.0 (Apple Git-157)
 
-Unlike ivpu_remove(), which calls drm_dev_unplug() before ivpu_dev_fini(),
-ivpu_pci_shutdown() does not block or drain in-flight drm_dev_enter()
-sections.  Since device_shutdown() does not freeze userspace, a concurrent
-ivpu_submit() on an already-registered command queue still passes
-drm_dev_enter(), reset_lock, and ivpu_rpm_get():
-
-CPU0                                CPU1
-ivpu_pci_shutdown()
-  ivpu_jobs_abort_all()
-                                    ivpu_submit()
-                                      drm_dev_enter()
-                                      down_read(&pm->reset_lock)
-                                      ivpu_job_submit()
-                                        ivpu_start_job_timeout_detection()
-                                        ivpu_cmdq_ring_db()
-  ivpu_pm_disable_recovery()
-    drm_WARN_ON(delayed_work_pending(...))  <-- warning, work left armed
-  ...
-  ivpu_shutdown() (PCI_D3hot)
-                                    ivpu_submit()
-                                      ivpu_cmdq_ring_db()  <-- MMIO in D3hot
-
-This triggers drm_WARN_ON() in ivpu_pm_disable_recovery(), leaves
-job_timeout_work armed, and allows doorbell MMIO writes against the
-PCI_D3hot device.  Calling drm_dev_unplug(&vdev->drm) before stopping the
-device would block new ioctls and wait for active ones to finish.
-
-> +
-> +	ivpu_jobs_abort_all(vdev);
-
-[Severity: High]
-Should ivpu_jobs_abort_all() run after ivpu_prepare_for_reset() and
-ivpu_shutdown() have halted the NPU?
-
-ivpu_jobs_abort_all() signals job->done_fence and calls ivpu_job_destroy(),
-which drops GEM BO and file_priv references while NPU engines are still
-running.  If that drops the last reference to a BO, ivpu_bo_unbind_locked()
-unmaps it from the NPU MMU and DMA/IOMMU layer and frees its backing pages
-during active DMA, risking IOMMU faults or memory corruption.
-
-In ivpu_pm_recovery_work(), ivpu_suspend() halts and powers down the NPU
-before ivpu_pm_reset_complete() calls ivpu_jobs_abort_all().
-
-> +	ivpu_pm_disable_recovery(vdev);
-> +	ivpu_pm_disable(vdev);
-
-[Severity: Medium]
-Does ivpu_pm_disable() leave runtime PM enabled in RPM_ACTIVE after
-ivpu_shutdown() puts the device into PCI_D3hot?
-
-ivpu_pm_disable() only calls pm_runtime_get_noresume() and
-pm_runtime_forbid(), and PCI shutdown leaves sysfs attached.  Reading
-current_freq enters current_freq_show() without a drm_dev_enter() guard,
-passes pm_runtime_get_if_active(), and reads BAR MMIO in PCI_D3hot.
-
-Likewise, writing debugfs force_recovery passes ivpu_rpm_get() and, with
-vdev->pm->reset_pending still 0, runs ivpu_hw_diagnose_failure() and
-ivpu_hw_irq_disable() in PCI_D3hot.  Calling pm_runtime_disable() and
-pm_runtime_set_suspended() after ivpu_shutdown() would block these paths.
-
-> +	ivpu_prepare_for_reset(vdev);
-
-[Severity: Medium]
-Can ivpu_prepare_for_reset() run on an already-suspended PCI_D3hot device
-if runtime resume fails before shutdown?
-
-pci_device_shutdown() calls pm_runtime_resume() and ignores its return
-value.  If ivpu_resume() fails, its err_power_down path leaves the device
-in PCI_D3hot with vdev->irq disabled and runtime_status at RPM_SUSPENDED.
-
-Calling ivpu_prepare_for_reset() without checking
-!pm_runtime_status_suspended(vdev->drm.dev) then writes BAR MMIO in D3hot
-and double-disables vdev->irq.
-
-> +	ivpu_shutdown(vdev);
-
-[Severity: Medium]
-Should ivpu_shutdown() also be skipped when
-pm_runtime_status_suspended(vdev->drm.dev) is true?
-
-If ivpu_pm_recovery_work() races with shutdown, ivpu_pm_reset_begin()
-disables runtime PM so pci_device_shutdown()'s pm_runtime_resume() fails.
-If ivpu_pm_reset_complete() then fails ivpu_resume(), it leaves the device
-in PCI_D3hot and RPM_SUSPENDED when disable_work_sync() returns.
-
-Running ivpu_shutdown() in PCI_D3hot saves D3hot config state and stalls
-for ~1.8 seconds in ivpu_hw_power_down() polls.  Guarding teardown with
-!pm_runtime_status_suspended(vdev->drm.dev), as in commit 41a2d8286c90
-("accel/ivpu: Fix error handling in recovery/reset"), avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219011055.6522=
--1-javid.rzyv@gmail.com?part=3D1
