@@ -2,84 +2,136 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF8A606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 20:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA740606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=S7oBvpJQ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ij2/x2MN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FO32uapK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7A0E10E8B7;
-	Sat, 19 Dec 2026 20:20:28 +0000 (UTC)
-X-Greylist: delayed 1800 seconds by postgrey-1.36 at gabe;
- Sat, 19 Dec 2026 20:20:21 UTC
-Received: from outbound.st.icloud.com (st-2001l-snip4-11.eps.apple.com
- [57.103.76.63])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D99C410E83A
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 20:20:21 +0000 (UTC)
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPS id
- 96921180019B; Sat, 19 Dec 2026 19:42:50 +0000 (UTC)
-X-ICL-RepId: 01a28fd4-1495-7cf0-b479-72498de7ee2b
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai;
- t=1797709373; x=1829245373; bh=uawdL8t2gzKQ5bdMy+k0fYvwLuNNxy2pD/AFIhrwXgs=;
- h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=S7oBvpJQeDStneJbww4m2BAvWMSfiwnTlyo967j0p1OliIe8BWiZ2RhXNxuh2GHJwz4nfBvpIxtDZrZaMytE7c+B+A7PCwTENzCehEzMLspI4bhyDvRIPfn6cRdILByzyXod71LH4IFNQIqDwCfJX1NviEguJHHHk+S8j6/Tb/vmuSxGvX1heuKr4mnktvnlTVD+ZFnf5IU3T+cA0U4KiE3jSukJuu3MZ6bJDzKb510+jU603lDa2lC3lS1JmPPUXr5HJYPsRPqgFULHUQpkHjBNf1/FSBIK024t4o0EqpB8bR7I2TM6UqvvufyEKIaVtgIVIwILAWFZtdlYDpIHnw==
-Received: from smtpclient.apple (unknown [17.156.216.30])
- by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPSA id
- 89BD6180011C; Sat, 19 Dec 2026 19:42:49 +0000 (UTC)
-Content-Type: text/plain;
-	charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1083110E1B5;
+	Sat, 19 Dec 2026 21:28:46 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A492A10E1B5
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:28:34 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BJJbsbC3730303
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:28:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 34qvV5wK1mSCIw4+3P3NyCXblcYYtzYAdU0igrAwcBk=; b=Ij2/x2MNdWPX67PF
+ MLsZYLlNAgnbRjJDfeJ9Yu+uXEjHC8+Vnn/AAt3sJgKJ05SJ9fJBMzJbPWAatjYl
+ Nwmvo377le48/d/LEHm8CdOxFWDwJKI5CX44Q7fXZXsOy96iqbwPFceNBqm28Orx
+ pyqr2pqVx41rwh9PUBd9RQDSct6Yn0MrhH+wfFe+j/dDuGSFPSmz9agkGnMh5Coy
+ 1XkD7HzINqRn78JmOXbirID3io3IpbYx3sCELB+muAnnvHFlHz5Hp2BLc6EdKntC
+ TNf5ObnsSdmai5RoqEbOgxVCQuhI5Bvjcar4iPKHujXUCHQaoy5E3/Nma8xKucJW
+ Lq5EWA==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnf9nt7mb-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:28:33 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id
+ 00721157ae682-8b8eb69a206so6111707b3.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:28:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797715713; x=1798320513;
+ darn=lists.freedesktop.org; 
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=34qvV5wK1mSCIw4+3P3NyCXblcYYtzYAdU0igrAwcBk=;
+ b=FO32uapKbKBwNZtZWKZNWONkOokB3+mg6H8KTd7We0m0FCBCh2OYVsPC4SSLRhqjwZ
+ pirp1JtlVr6uqEwkea+MEuF8kzcjO8mlbaxaZLIEjgREZv3p1EX5Ofs/6E2VUMlC1WOm
+ ZVwn+FU9VrzFhPuQnGL04tKVFUAvZgS3xYlmGemeS3mhkdFbGtw9udDEw9ZBXgcLshvt
+ oq3wkwXv+0s1NTGx6vDq02kgqd+cAt9Z2Mu8HOjFRgnZ3R2/KFxXs4cvukW95uDuS2Ur
+ li60rZwAzxlIspv78wFrXuZZoObOLn3lXsfTi52gNn2RpD/RpN7pbsh39IdP9glKBWZ4
+ i3TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797715713; x=1798320513;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=34qvV5wK1mSCIw4+3P3NyCXblcYYtzYAdU0igrAwcBk=;
+ b=Wff1swvhZZ6YYbt0ngqenQwimGYed7TMxQ6rgSByhMAjaeWLc4R8UkfJc63UVSzcCA
+ kRz3KPkwubnSII3/+bPnHZMfAwaien18F+3B14GNc1ImLXzB0Rf2uyzepqT3KngtKDCN
+ dtPl4AE0AD5b3bO4ssEqP7YeeYgoWLhPAzuM7GKrhEQ787dIj1GNK6KxhiYJvKp3+0pr
+ 4cCYhBfW2lmUv3BYD7eVtXALBDXPqXh8yfyl2nIKKm7V7gP7K6A4zMttjS84WUZHe5B4
+ D77jfBQoJfr0y6Pcn8NmUrXP+4jUxZOMj+HqdIXl0+ZrdrDVtZGW1rDh8ji4vIVr5hhf
+ r7QA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFXHgXDHtjVT5Ux/Y2FcDyb+5F1YDz3dxqn0vMZTfHAB0RmNdFJSywlbRizAAisPVGJsdPByCTqVgk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHlVkPOQDENOnkW2+f5z7+J41PSO9KbtAv6eyH7UYU4DsCAO8mw
+ yp95nKeiXMiBp693aIQoNsJ8JGXColt2hC1+VlsMLsiB4o8v09fsnf9fuk1x+xmXtZKLu4hLzLh
+ 7ymhCYEmYeOiLb45+L1AiwbGNjqeFo1hn4/vJ1CLztDPOJ+5++AjmwpqneIQ03dC7bvBA8Oo=
+X-Gm-Gg: AZFdTZcf0gxI78izry61a70vs9G8D5PViBou8LWsO+TUFaaN4GhaZACxpNlczWlIgkT
+ rT0IsMQqTtuzunWstqLRz5Lc21y+roD/AkvK23KVv6VxtfZKWaHVMdA/p44ObcNJP642wViIPAb
+ Pji9lkC71wOAQHgUCWWm7spv9tEJsPq44HY2RNLRAE5G+E6gyyT4xAJuArddU7MSA7L4fPXIz9b
+ wF55+mffZAijfZVlpPOAJPTHQAEehF7wrDZiM6ut057zao3K/bR4i6dkOqc8WrN4cp2QaGt3/Ro
+ PSxV1zWmqBRfPrj9JKdlwlBXii8Td16awSvS/nW0ro/HmuZCjzW416uvOqpbc5B0AEpB+0Zxedk
+ Q+qO+4gcqsza9ezcYf6y9xMwXidfcMA05njnxF+rKgiU1vSeSXu/6dKrWX0P8/o9/nswY8mxPlQ
+ iDdlHwhzAz5iEXDbYoQy13oIa83n543nl+LwRSKVTGG9Cc1ai5RBmMsDA=
+X-Received: by 2002:a05:690c:31a:b0:8b4:c3e0:e175 with SMTP id
+ 00721157ae682-8b8e342d33emr8836987b3.68.1797715712949; 
+ Sat, 19 Dec 2026 13:28:32 -0800 (PST)
+X-Received: by 2002:a05:690c:31a:b0:8b4:c3e0:e175 with SMTP id
+ 00721157ae682-8b8e342d33emr8836897b3.68.1797715712325; 
+ Sat, 19 Dec 2026 13:28:32 -0800 (PST)
+Received: from x2e.localdomain
+ (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b8e2d3d4c6sm12940627b3.1.2026.12.19.13.28.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 19 Dec 2026 13:28:31 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: Keep compute-cb devices across
+ channel removal
+Date: Sat, 19 Dec 2026 16:28:30 -0500
+Message-ID: <179771571044.86765.13883014140548494683@oss.qualcomm.com>
+In-Reply-To: <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+References: <20261213144138.99522-1-shengchao.guo@oss.qualcomm.com>
+ <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.12\))
-Subject: Re: [PATCH 1/6] drm/atomic-helper: Limit run-ahead of fake commit
- only commits
-From: Yoonsik Park <park.yoonsik@icloud.com>
-In-Reply-To: <20261117200253.27078-2-ville.syrjala@linux.intel.com>
-Date: Sat, 19 Dec 2026 14:42:48 -0500
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <648CEDEE-9366-45B9-A5C1-8CEBBDF419A8@icloud.com>
-References: <20261117200253.27078-1-ville.syrjala@linux.intel.com>
- <20261117200253.27078-2-ville.syrjala@linux.intel.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>
-X-Mailer: Apple Mail (2.3826.700.81.1.12)
-X-Authority-Info-Out: v=2.4 cv=Caydd7rl c=1 sm=1 tr=0 ts=6b26de3b
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=vw4Rg2YmKaMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=wbbCu9YnSpm8ZdSLOl1R:22 a=-FrFFRAKu6jp7n_x08k1:22 a=QyXUC8HyAAAA:8
- a=mLClBUS7IhewhFa-g-wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: e9-DXLGYkwc5GBsrvNuK0E4oiTLxnHqd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA3OCBTYWx0ZWRfX3vBv2V3Lr0DP
- tEZVRsEv984c7s10G6NPdsoR2tDAn26nEhOIdEmrNUGEuCLpF99cVS3I0flbeS6BpcVzAgJgqD6
- lLk+4vUkiZgFJaaaRAhnwsxbxPdtGAU=
-X-Proofpoint-ORIG-GUID: e9-DXLGYkwc5GBsrvNuK0E4oiTLxnHqd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA3OCBTYWx0ZWRfX06w1eIEoLVSF
- 3tUju783zHBzwM5fgVnMKxr6PC82pTcUScYAIq6+a3zFN51yOrq2TV6byl+E3jr2r4ba7N+CAmD
- i3AA4yVLqhcTbpo8pRncu0G2yVIn3v1XM/hT2pKzGVCm7HDAVAJ+Ga61U4RLwk3XezB1+yuNUwz
- NbLwfYL78yyyMR6b2wf7DQwLJ9qGMzpHEmoETr8YrgI63IASMGzb64Jv7uSkVjB+vgZYWFpuhAD
- I9dmBZtg56IAJoX5MhnxfBnHhlZ4NefG9BXSM2E9X0aFk/QPcICuq84mxxlxhOtlblafBT0ZVDk
- bm8CWje15rtcaqqFKX4g7oxanPQ9awGAM1ihU9RKp02wYyjcuRe5Oat2UYz8wU=
-X-JNJ: AAAAAAAB+QHY0xqbe+koEdEwyMCEwg4JZgRnB4fqqmQifLS+ZN0bKANiy3RPm1zFeBn3P+
- alM3kwFxsGqz+8TDVIzJ0750dn886vL2fVjkouYkjgxrhNtvaqzbEoJFm2YK5PDAM9ZNHt
- p8GexLafEiGzGJyPteyX+0YyOE+NEtQn/UbO+OY+pcdMLnhUGhyEkOJiQCks7k8vHrlAWI
- Db1GtvMJ2yVAB/90CEBTjHPLst4Wc/kSn4X2F1P5FqYlWh2fGFDdipbAERlmriBa0TGBht
- POs64KtoCTBi9UKIzGRgWfCJ+vHwFcDtjDfrlNK18pWsFRldgJqY9zCNH8yGhKfu4RUcc3
- k9h+kTZYDQO3Z3IC7FP17Mh3vJDYaPArxXlncEu6lMhFWwTgdnpFACYUKfkNTvIM/lG1CE
- 9j8A2dwWFpG/4na4pUnQoIPCx9PF39pVTyE4XnvKXGYVR/blbd1cHWo+MULZ8kTv21KJNa
- jLRCHJsBk/6tHtusZjxoPpDRNYFH1ac+zZ/WvRidQpGBbo3PCOKBvCIhuyIaE0XoU+8/on
- iHSyrhdLKQpxL1+aJ0OALocwR3zRQDEOFtJgVmEd/Ik4VH/yFbLlJcyfmKG11ePeWbmpm9
- 0n0cccE+A3GMYgffkLxCocmjZ9evzcAAcwWklHDiBCA4ZoEayy+v4kL91xEGl1sY0IwRpn
- rlAWvKjyJduQIX9MkknNHbsTyZ/qx4KMjuMZF93Uyp0MTlu4kG25GowOdIsxpDPloAqDiV
- Y959N8ujX4wGE1IhpFXH2oJxS1vYYa750F70ACSvaLmZIGnnrwxKS5pU3Nzhr3CisNmchy
- IiMRNQMqmo3XJlMPiBlIgt36Zkijsr+8zOjYYX96lfj5Ci7gaq1IKebMpPjYyiD8gXCa6I
- eub4D/LpfQSU2KFTLE/EOncltISms7f2O424hRS9G0fDGiVl07q2UbmVZupZz7MBb+Nq3b
- StDWbKEik7iT/ANoumFeWSoChgmSDUoDmCwb9b+J8bS6WcrpVSuURdtt73DPPsIuZsf26z
- /7efJ+rao0rDx+/7IJ81gYmIFM4Q23e6PBFx0LdW++ugNQ92OGm7k3lFEFGzpFhJJ6QL4w
- pDw+fZT3OP8K+85ejSrVSAMj6nALyVrDy1NCiq9+FfFzdGybSjXZ1nWPjugl/8BVBmA9C/
- CRFM9BW1wIOjyQkCAdMRkYyL5iIsQFmT2TEC9J0yzwte1ytoLoBAX0HsxUUhPjAEmIPWcO
- e10NWD6031wKe8dPgoeG689O
+MIME-Version: 1.0
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b26f701 cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=u6Py0tYC9dqGaUU-lAQA:9 a=QEXdDO2ut3YA:10
+ a=WgItmB6HBUc_1uVUp3mg:22
+X-Proofpoint-GUID: FNCvwy_J0Ez_a8lkK6y4pakBxWqlKL6d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA4NSBTYWx0ZWRfXx2jiOh3+Kn/L
+ OPiHr3HPaMhk+wBSlg+b1wMVZxMylAGtxf89R9Lqk7EEUTkuerkUkvkOZgqDwZ/Smth3obUmREv
+ UQ3lsCPIvyDNst3/5lqk+Lo5H/NLCXoD3TOm0C3mFz3zdkQ9IzTqL/Tu02skXRaxTHrCfegYlEH
+ +GFmWaczGhy+CDYkU94TxFOY9xYzjClti/9QIM/U+z1JWN8WR9vz6tM7pjOaunV/00q3619jOkv
+ hkJiJMPCK9gDektrvvPwFpdXLj8SgRZ0aQalXvCTEQIx1Wyy5nrsMOBtf1woJBSYGjTBWW1dson
+ e3rcqzqTMqlniLn7EnEHY//MABjXKPBou6ycuRJ2UzG9npvraNfdSZ3KXooUjIFCX1FLXFkKXiz
+ t1J1JuzuKqle4VGlVKGeA5wJu0ky4zUaltXG0p0Huk1NqooJXuR4Z6tN3TRV9ACd/rI9RTMPWSF
+ g84gziW9A/3/MzSKsAw==
+X-Proofpoint-ORIG-GUID: FNCvwy_J0Ez_a8lkK6y4pakBxWqlKL6d
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA4NSBTYWx0ZWRfX5nzBLNfsHHFQ
+ /g9bhV/dA/TzBHN+PBnXH+feEhVk0D/E6BZnyVyBD1cmwfmPpmocwfcWM9IjkB75PJGSzzj0rjz
+ bM1FX0MGGSn7i3yKQU+LbuOwPTrr4fA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 spamscore=0 bulkscore=0 malwarescore=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190085
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,49 +143,17 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Ville,
+Tested on Hawi MTP, backported to a v7.4-rc4 based kernel, by crashing
+the CDSP during an HTP inference. Without this patch the kernel hits a
+BUG in iommu_pgsize when the client frees its fastrpc buffer after the
+crash, and the client hangs; with it applied there is no BUG and the
+client gets an error back.
 
-
-I ran into the same spurious -EBUSY issue on Apollo Lake running
-Sway/wlroots, particularly when the cursor plane was disabled.
-A single spurious -EBUSY can stall rendering indefinitely, as no
-subsequent page-flip event is generated to drive the next repaint.
-
-My initial workaround skipped the flip_done admission check for
-planes that remained disabled across commits, but your early
-completion of fake flip_done addresses the issue more generally.
-
-On Nov 17, 2026, at 3:02=E2=80=AFPM, Ville Syrjala =
-<ville.syrjala@linux.intel.com> wrote:
-
-> So wait (interruptibly, with the usual 10 s timeout) for the previous
-> fake commit's hw_done in drm_atomic_helper_setup_commit(). This limits
-> the depth of fake commit only commits to one, without relying on
-> -EBUSY. CRTC commits are left to stall_checks(). Do it in
-> setup_commit() rather than swap_state() so that it does not depend on
-> the driver's stall choice, and so that an interrupted wait is cheap to
-> unwind.
-
-Would it make sense to return -EBUSY instead of waiting for hw_done
-here for fake-only nonblocking commits? This would preserve the
-existing nonblocking admission semantics for fake-only commits while
-avoiding an additional synchronous wait in the ioctl path.
-
-For commits containing a CRTC, throttling would remain handled by
-stall_checks(), with hw_done ordering enforced by the existing
-dependency waits.
-
-I've tested this approach on Apollo Lake with Sway and observed no
-further commit refusals. I've also prepared KUnit regression tests
-for fake-only admission behaviour, which I can share if useful.
-
-
-Thanks,
-Yoonsik Park=
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Hawi MTP
