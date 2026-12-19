@@ -2,81 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F931606A337
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5EA606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtwbG2yq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBOPSQLz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5E0410E5D7;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F28E610E5E3;
 	Sun, 20 Dec 2026 11:04:17 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C603910E4CB
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 01:11:03 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bc287e4799so25304185e9.3
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 17:11:03 -0800 (PST)
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com
+ [209.85.219.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C853410E6EB
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 14:13:33 +0000 (UTC)
+Received: by mail-qv1-f45.google.com with SMTP id
+ 6a1803df08f44-91e7af9a67fso17360106d6.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 06:13:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797689613; cv=none;
+ d=google.com; s=arc-20260327;
+ b=TiNUWfguei7Bu9r8d++43HEmizoEAqWOSp4eY6aDoSaKu9ki/mIWtM44nBLu1dAi6B
+ s8SiLTRPYFvWfmWdKly4sCz2xD/ob5aM46bLFdkQoqcZmDt8BaXqLvG7RNPqJ+VlQO8c
+ JJpp/dTjK7JgAl74JQkx2rgo7hxjQhOkaSAuqX3h3VIQxMvzzVEXU40yBYEPMk/srV11
+ voP8fKW5SR0jHotoqA5hmU0BsjvL7WQsyGM0t+sKUU1O8NQ/bPvfG+qv6pRg05JSSCQQ
+ 5V+a21j3x+YCINCnJZpO55zhu3Dt5kCT7Vb0cZRVk0nCgGny3JCFyuVZAVZk/BYcW6nO
+ aSTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=YA1gPGKezfuc/kdhlFrZ7PVpVL2EDtp/ZwAjx7XOezQ=;
+ fh=AtBjqzWb9uiY9DD3jGwjH92fPr6Ott5FsE0iGiAfu1w=;
+ b=ELhsvPIcOmu4kPNInPfuLUxC/+jVvr1IrcIYyUkdwXhGn59kLGdydiWdI9deTi3zOt
+ Zlxd0d+hQnp6XyFQVgb5vXWOE7C6gN4K9yoKu2IIEw65m6SoPm7NaHvCPg8NRp0AR2yS
+ 10FTqg9WmxRp+co+/1eWmmeCEaCFr+AmJr4p3hVjMSoll/H0eglYsqRBtZSImT50PNHO
+ fi+NlglD9E6TOm2ujmRZsE+JTysj9PxYIandjbiyIK6PlBjIRvk1wJyTGiSlokqSCk4b
+ SrnynIWYBKR946vuOd15hOH0IIS1t3nyTe2Z1wBT8zFPXpHmaZtGEZeDOFRWj95EeGX4
+ bATA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797642662; x=1798247462; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
- b=jtwbG2yqBZ3gHYdbCjoacQkvXBGx3B1k++FdNvtL1M799BNfJGJeMu1SyogQR8c+4/
- zliZGm2U79P2V1lU3nChHBgKoKc/Wkva569ncn045iB/WXfrmoV7CVvOp7EuWuwIuNcy
- yhZjAP+q3IFmDwldthK6qtWbFSFKyUW7QdAOUyTe9nCYG6UdVTapLsYcmpTEJyjK6loi
- ryaRnwCkMBD+P6VYZPDLEixtmr3Dcyi1xSQLH88zvBVnYhnuq3Z5OW0ZffkRmQbEYvE7
- fOJhGPpk0EabyKj0eaWKN0z4Oa+Jj5qngM0RjmPRwxn2WMad24i8ta+DAgDbGuUsU+IX
- Ja0A==
+ d=gmail.com; s=20260707; t=1797689613; x=1798294413; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=YA1gPGKezfuc/kdhlFrZ7PVpVL2EDtp/ZwAjx7XOezQ=;
+ b=TBOPSQLzIqkNvI6/kDM/lfyVGW6QaPEd1GoSfFtC4fEChEwAXHqKqew6NaCPZ7Xmyp
+ 1gVVc9awNju2kfHDd+bfETlBB/PLyLfAY7UDxGKrTqx3ykxxDetIaJF/FKhE/Ppky9Sf
+ 0E8BbD17oBRP3XYVGuJJysAmTv054OXKDg+jX5RAfZsF75tdiuvJ5gS5YELIhWSWegXu
+ 5kOIAuixmNwjPJN9Ak96eyi/MMfp51n4DDEzgQYPOV/JyR9p67snW9bnUNOp8HXrxVb0
+ sQmUnAzVFrsaAjXs/JuGkIJwSY/mE88TW9By+aucORzzLU+KH8smgRYaz1ikUjxkm+wJ
+ eDig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797642662; x=1798247462;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
- b=AUfpbITHSSynchZOy26F9o0zsn/nYFUvy5owJNeEIHD7WoUbHn5yxVofVLt/hRfy12
- RkE+O6FpzUZ3cCgiDYgg8pid2TNdl6UKErLBeZTE7P+LeJ1DTy/Zo3mbLt0OQDtj3eB+
- QDSZHCILOWZCdjnjsFkvfWysWtv8+bu+5qV/a2KJHizG05hn0ckQCChWRnirFwCZ1tWS
- 3r1N/84+F5oT6q1SVkzKSmEay7vfPSG71D8YiXHrIvyM9vL+DgN1Fw92lbAzc9CskuVO
- EAp3Qmloh0iBwvyBfWG+Hq1BiuN2pnPmcjB/27AYAAS0DqpAZPAU2TG2D3yhwdRR1QcY
- vfLQ==
+ d=1e100.net; s=20260707; t=1797689613; x=1798294413;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=YA1gPGKezfuc/kdhlFrZ7PVpVL2EDtp/ZwAjx7XOezQ=;
+ b=aA1bkqRHBLpb8fTXaKn/+ZezWgeII7ZEVB6zk2mHTOArBzO2aMGUhZoHCgNtCcJr1M
+ kt74dgoaSM7OE07J/IbaLc2U/FT0SzngpFJELw12KuhuARHsq/VnD4c/cx3mIOw7+cxm
+ QcLwJCqAKugPqnQN6MbAkSgPa8Lcf/RLOh1fqhLwbwvykdFzseTzjycJIyfpvaUZH9vH
+ RuB9ZQCHL8gIz9siRvfnJrW59CvmURpeMPBqQlZnM9ZlMXrf66g1a7eXUP8mqmdW27mB
+ SVTQGyIKBIH8QJovdq00oux6LsikgLYr91xWZDu/8e3+2cLy/LUjouA61vBgZYs8XiT5
+ 4u0g==
 X-Forwarded-Encrypted: i=1;
- AL+hErEzruJkKZ+f9b/Jz6iVKNVMtbfXPCWwFSMAerIweU62WEcSo4oAs1VW/WYaRsrC+L+p8vH8lO00Bec=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFtM9xESWHE6/sVZ8Q4eV0o3GBcOZdhxwZk5p0f+pm+seFhv+Sz
- 0l7lk8Ypywet3tKckUhmMat0k8eWsRMCEBcvUXozvD3WkOHTUPokrBbU
-X-Gm-Gg: AZFdTZejhAJixuNaRZHdfq3yv27Pvdtg1qjV9OtxhYbkhE3BGZ7NPrzA1Mma3xc15PZ
- 3nji78A1CMpKYcclahVG7swn5pCOhTSDVdm4Ohsz2yYCxVWaNu1OZfwZ1qLQbpwFHoQqhJ24/2J
- w0sAMN2GMTIxvi6GI2hwRaXGVJoswXQ8W270kRVY9NHp6TYx9hlJoY43gabBo93DIWZnHbPiW6M
- ExFGyOTa7966gAQagAlXBHxGRICaIHjtOcoza6wCEGBWhx3X6ohOmQ5u3gA4Lrbjm1MEGxON/5j
- esFV1zcDmd/V0w3WE46hAPdBNDtVnmw71AGAYQ5VHOBvtxkvtRDvLutaNBiQU99cX84L5svOOmW
- BHMWkhXbAHXlJ7g7qWLArMSeWZjR0k2MvRwuoQ6IPJ1QeGRvkBIAgF4hWBorM6HwYS7vOGZkT+5
- npoqywYAnwQS2Dc1sin1zftxz094kNF6NF4CjesrDmm6+/tSnZ3l8u37NFqOc3KPqmMn8WA3H7b
- 24WKHpTdHQKVHCLBzkezNhnxsfhtKuY+6Bxc9blUukjgnzlzzsJz8AhK8mMwGCL+O8WpF6OHIi3
- FEpcjeROXVBQqL0OGI20PW3+yd+AXk2KhnNO5uBLtqqiLE8prDBUa7nF1+TBXk4X211xpK4eUgA
- 9JZGiNja8U4jdpcF/PCDFPF3DitLGp++c/08oeGVpdGSXoav5+zH0fdVeLssWDJ5ug5jkiyMVl4
- 2Yx7+5dwI=
-X-Received: by 2002:a05:600c:698d:b0:4bd:93a4:5101 with SMTP id
- 5b1f17b1804b1-4bdb2565f7bmr785235e9.28.1797642662095; 
- Fri, 18 Dec 2026 17:11:02 -0800 (PST)
-Received: from fre3dom.speedport.ip
- (p200300e37f167ad328c929402e3bbe82.dip0.t-ipconnect.de.
- [2003:e3:7f16:7ad3:28c9:2940:2e3b:be82])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee0f4612fsm328363f8f.9.2026.12.18.17.11.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 17:11:01 -0800 (PST)
-From: Javid Rzayev <javid.rzyv@gmail.com>
-To: karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
- dawid.osuchowski@linux.intel.com
-Cc: ogabbay@kernel.org, jacek.lawrynowicz@linux.intel.com,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Javid Rzayev <javid.rzyv@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH] accel/ivpu: Add PCI shutdown callback
-Date: Sat, 19 Dec 2026 02:10:55 +0100
-Message-ID: <20261219011055.6522-1-javid.rzyv@gmail.com>
-X-Mailer: git-send-email 2.47.3
+ AL+hErHIU5nBuwGpspZWbxuuDe3ZVKJPQQQXok7+UEm90xaQD13sjXGw2C5tPSoYzfh3qDym98U7GGqrjAw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEDBuYL/rycr+3UttM/QDu+xx2yoBJ393YmPILU3EZOKkj3+SUW
+ gTEZm+xQKzu0AQfWe+QUhKlJiKqWAularI3wm16kHI5ZJThL3YqDQpxCZYKS83ZgxYlO8qQ24Ek
+ tDmYHzR0KIyWhgRSzUzBYueW7rDGs4hU=
+X-Gm-Gg: AZFdTZfMgl58iwhLvUITowSBZSmh8qtqI38wE8RlIxXtpp5S68BYuDG4gsPhMF9+xJW
+ n8mGmIuOqWyjCz2IlKQNKs6xM0kTwmOWWp8iLTi3ffvEnsIA5qUklGc/WqhlIKIb2rn8MNO6Zib
+ pG9Z1d0+qp5KSr2yqz0folumcTBuEj/Dc27bmhEPEGpvcSOyqkgOONE9iGYyD6pDEbLK9BDi18Z
+ tUdhgaXT88hTeKadDTT62tPHVzylYBTEaJ1F30lmlNBADsyizOV1B8fpimdamGntNuMLpwagR62
+ Wuu3bcQWeE4ANcLL8MKFcjJY8aqRck1TpYZeSeKOlW+2kpSs0XDYW+MXnj5TJuBOIyWXHCew7FH
+ YJrCSPvt7iC6fsVT8UJtPO8VbP1QnIR8zKBEvGzTHIphnunC5/Giq+FXuUhgQJ50N5IaX7Htum+
+ KsEg==
+X-Received: by 2002:a05:6214:f2b:b0:924:329f:3c88 with SMTP id
+ 6a1803df08f44-9246edad1aamr33026196d6.56.1797689612593; Sat, 19 Dec 2026
+ 06:13:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com>
+ <CAPVz0n0X7385BMjPerbSm8kbL7vyH+y940QK15_+D56mTxn0vA@mail.gmail.com>
+ <CAL5cOWt3J0nTrA3HJE3VAMp58iwMT7D5J2ciKpV1YP_sCwn5Dw@mail.gmail.com>
+ <CAPVz0n1yQR0AU5gSHN-WUcjizFJgUXjzTMLdfSMLa29DmHx46w@mail.gmail.com>
+In-Reply-To: <CAPVz0n1yQR0AU5gSHN-WUcjizFJgUXjzTMLdfSMLa29DmHx46w@mail.gmail.com>
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Date: Sat, 19 Dec 2026 21:13:21 +0700
+X-Gm-Features: Aa3M54p-30euvuid12HiY81gf0Hy0DjuZZp_GKoYAay9s1RFdyIQXxTgu16SL6c
+Message-ID: <CAL5cOWs4e9FNzycqF+=FK7OU8x1vRZZtVjfEtZ-W+Y8_grNpEw@mail.gmail.com>
+Subject: Re: [PATCH] gpu: host1x: mipi: Release the clock on power down
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Thierry Reding <treding@nvidia.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,86 +109,116 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver has no shutdown callback so
-when system shuts down or reboots NPU
-stays running and PCI core even wakes it first.
-So when NPU attached in to VM, after virsh
-shutdown or a clean poweroff inside the VM,
-the host's FLR on the NPU freezes the whole host.
+I understand that the role of reviewers is not to handhold
+contributors, who are expected to be fully aware of and in control of
+their submission. This is even more true given the kernel's welcoming
+public position towards LLM-assisted development. I respect your
+position and point of vue.
 
-Add a new PCI shutdown with the same
-stopping steps like ivpu_dev_fini, without freeing
-memory. First aborting current jobs, disabling PM
-recovery, disabling PM, preparing for reset,
-and doing shutdown.
 
-Fixes: 35b137630f08 ("accel/ivpu: Introduce a new DRM driver for Intel VPU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Javid Rzayev <javid.rzyv@gmail.com>
----
-During the testing tool which I created for monitoring
-in kubernetes NPU usage in my local Hardware Arrow Lake
-NPU 8086:ad1d, host kernel 7.4-rc7 I noticed when KVM guest
-shuts down or poweroff it hangs host itself which only
-I can restore with hard reset. I tried to check logs
-including dmesg but it was not give much info and only way
-I found to catch when it happening was video recording.
-I did almost 15-20 tests but here exactly last tests with all logs
-where with the same kernel without this patch (base bc1673beace7),
-the host hangs; with the patch, alive 6 out of 6
-(4 with poweroff, 2 with virsh shutdown).
-
-Before writing this I checked how other drivers do shutdown.
-habanalabs and qaic call their full remove, i915 and xe have a
-separate lighter shutdown. I followed i915/xe and used only the
-stopping steps from ivpu_dev_fini, without freeing memory.
-If you prefer to call ivpu_remove instead, I can send v2.
-
-How to reproduce: the NPU passed to a KVM guest, then in
-the guest npuload (a small program that opens /dev/accel/accel0
-and creates buffers in a loop) followed by poweroff right away.
-
- drivers/accel/ivpu/ivpu_drv.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-index 2c761a6aa6ca..571855922ff6 100644
---- a/drivers/accel/ivpu/ivpu_drv.c
-+++ b/drivers/accel/ivpu/ivpu_drv.c
-@@ -954,11 +954,23 @@ static const struct pci_error_handlers ivpu_drv_pci_err = {
- 	.reset_done = ivpu_pm_reset_done_cb,
- };
- 
-+static void ivpu_pci_shutdown(struct pci_dev *pdev)
-+{
-+	struct ivpu_device *vdev = pci_get_drvdata(pdev);
-+
-+	ivpu_jobs_abort_all(vdev);
-+	ivpu_pm_disable_recovery(vdev);
-+	ivpu_pm_disable(vdev);
-+	ivpu_prepare_for_reset(vdev);
-+	ivpu_shutdown(vdev);
-+}
-+
- static struct pci_driver ivpu_pci_driver = {
- 	.name = KBUILD_MODNAME,
- 	.id_table = ivpu_pci_ids,
- 	.probe = ivpu_probe,
- 	.remove = ivpu_remove,
-+	.shutdown = ivpu_pci_shutdown,
- 	.driver = {
- 		.pm = &ivpu_drv_pci_pm,
- 	},
-
-base-commit: bc1673beace7c40712458c6811c2a44363e57333
--- 
-2.47.3
-
+On Sat, Dec 19, 2026 at 9:09=E2=80=AFPM Svyatoslav Ryhel <clamor95@gmail.co=
+m> wrote:
+>
+> =D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 16=
+:02 Alexandre Hamamdjian
+> <azkali.limited@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+> >
+> >
+> >
+> > On Sat, Dec 19, 2026 at 8:38=E2=80=AFPM Svyatoslav Ryhel <clamor95@gmai=
+l.com> wrote:
+> >>
+> >> =D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE=
+ 13:58 Alexandre Hamamdjian via B4 Relay
+> >> <devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5=
+:
+> >> >
+> >> > From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> >> >
+> >> > tegra114_mipi_power_down() enables the calibration clock to write th=
+e
+> >> > pad registers and never disables it again. Every power down leaks on=
+e
+> >> > enable and the clock stays on for good.
+> >> >
+> >> > Fixes: 15372d4be7f0 ("gpu: host1x: mipi: Power down regulators when =
+unused")
+> >> > Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> >> > ---
+> >> > Found on the NVIDIA SHIELD Portable (Tegra114) by watching the enabl=
+e
+> >> > count of the mipi-cal clock in clk_summary: it went up by one on eve=
+ry
+> >> > panel power down. With this change it is back to 0 after boot and af=
+ter
+> >> > each panel off/on cycle, and the panel still comes back.
+> >> >
+> >> > Nobody noticed so far as mipi-cal sits under clk_m on Tegra114. A
+> >> > separate patch for the clock driver moves it under PLL_P_OUT3, which=
+ then
+> >> > stays on because of this leak.
+> >> >
+> >> > Tested on top of v7.4-rc7, build tested on linux-next.
+> >> >
+> >> > I wrote the change. The Claude AI assistant spotted the growing enab=
+le
+> >> > count while testing, drafted this commit message and ran the builds =
+and
+> >> > the tests on the device.
+> >> > ---
+> >> >  drivers/gpu/host1x/tegra114-mipi.c | 2 ++
+> >> >  1 file changed, 2 insertions(+)
+> >> >
+> >> > diff --git a/drivers/gpu/host1x/tegra114-mipi.c b/drivers/gpu/host1x=
+/tegra114-mipi.c
+> >> > index 49ed05d1a623..06130d453b9e 100644
+> >> > --- a/drivers/gpu/host1x/tegra114-mipi.c
+> >> > +++ b/drivers/gpu/host1x/tegra114-mipi.c
+> >> > @@ -197,6 +197,8 @@ static int tegra114_mipi_power_down(struct tegra=
+_mipi *mipi)
+> >> >         value |=3D MIPI_CAL_BIAS_PAD_PDVCLAMP;
+> >> >         tegra_mipi_writel(mipi, value, MIPI_CAL_BIAS_PAD_CFG0);
+> >> >
+> >> > +       clk_disable(mipi->clk);
+> >> > +
+> >> >         return 0;
+> >> >  }
+> >> >
+> >> >
+> >> > ---
+> >> > base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> >> > change-id: 20261219-tegra-mipi-clk-leak-069460561ad1
+> >> >
+> >> > Best regards,
+> >> > --
+> >> > Alexandre Hamamdjian <azkali.limited@gmail.com>
+> >> >
+> >> >
+> >>
+> >> NAK
+> >>
+> >> Existing patch sent 25th of Oct 2026:
+> >> https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v1-1-6b=
+c6e755b4cb@tsv-stahl-riesa.de/
+> >>
+> >> Reviewed by me and Mikko.
+> >>
+> >> Maybe you should consider checking LKML before sending your AI slop?
+> >
+> >
+> > I will be more careful. My goal is to upstream some fixes (mixed of AIa=
+nd hand made) for T114.
+> > I hope to submit without too much friction. Sorry for the duplicated wo=
+rkload this was not my intention.
+>
+> Please do not take this personally, but this is like 4th or 5th report
+> of same issue. Integrating patches may take quite some time
+> unfortunately.
