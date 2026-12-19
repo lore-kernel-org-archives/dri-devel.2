@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42520606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B786C606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhMaOo/Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avyN5V4f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9A6E410F47A;
-	Sat, 19 Dec 2026 21:55:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0483210F47A
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:55:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A03B10F47D;
+	Sat, 19 Dec 2026 21:56:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDBC210F47D
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:55:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 167AC60924;
- Sat, 19 Dec 2026 21:55:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB3C1F000D9;
- Sat, 19 Dec 2026 21:55:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 775B844614;
+ Sat, 19 Dec 2026 21:55:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4708C1F000D9;
+ Sat, 19 Dec 2026 21:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797717343;
- bh=FHeR0iGfpE4mGsIC41zQWzNJt8VcILyqNHSyVKhwa7c=;
+ s=k20260515; t=1797717359;
+ bh=qoJrBPVQGPd6HneZwtGjGWe9ip0JmyECpVv94ONv+Wc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nhMaOo/Zz2AXlG73h/PzDCYF0EWjK9bmMIs6U3vsfGa+Bep5z52hSKb2r2W+dqtnx
- k7/2FvX9ewlv5KsufbjrFuiNcLlsFFFgPwWTHXeVfVpzTd+kfkmJ28JpKEMYztmoue
- tujEfB9emh0ec4nLSNeEBTUEZgEoRO/MYM+OSL41qv8FwcKP6y8FfD/4i/vwV9bVz5
- m/7J/rXAjZZJxwcmpoJSMXfHKrIrlSVjCbeuTgmgW4C2aIUQOWVscamEtkPCGV1teQ
- 3zANcK35rv79grJR7qV1/FDtxq3D7MdkLqAqxg3SGspklbo8l8xGFY0nuZs6z5pig7
- Rlwbjc9AmZq5Q==
-Message-ID: <sashiko-outbox-279848@kernel.org>
+ b=avyN5V4fjaBCbMcwN3LZ4ss8IBkrcuPqkHsYkmkuw/gXaG6XJCDFqFxw8r3UXTIlU
+ 09e5jRRFoxObD4u0PzIzT1alLa0ht8vfsmTsrEogFfCQXZTfpLUg1rzx1V/QP2Tkw+
+ pcibPyiziWdClEi/2Vrx5qMlEBxKM7XYEPwiajFK7Mati7vMC1gCjB9IC+B1SXqPhe
+ pMC/p7e/aKa6B7ZNHeFtZ3KjANiFD7oeoZ00f9hrpEblyPg8BsGwZyDFJvvXtIXWQR
+ XLqnHtr9mUHZCd6KWKfucnKdsSnm+K5wwyP4XW+LVNiAINBJ6Guh15b4ViDIxH94NY
+ D8yrECIYEwvpQ==
+Message-ID: <sashiko-outbox-279849@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] drm/etnaviv: Change the GPU clock between jobs
+Subject: Re: [PATCH v2 4/7] drm/etnaviv: Don't change the clock of a
+ suspended GPU
 To: "Christian Gmeiner" <christian.gmeiner@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-5-3cbae1b35172@igalia.com>
+In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-4-3cbae1b35172@igalia.com>
 References: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
- <20261219-etnaviv-gpu-freq-trace-v2-5-3cbae1b35172@igalia.com>
+ <20261219-etnaviv-gpu-freq-trace-v2-4-3cbae1b35172@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 21:55:43 +0000
+Date: Sat, 19 Dec 2026 21:55:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,191 +60,140 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/etnaviv: event_alloc() in cooling callback races with hang
-  recovery
-- [Medium] drm/etnaviv: etnaviv_gpu_unbind() destroys gpu->wq with
-  pending sync point
-- [Medium] drm/etnaviv: cooling skips clock update when stuck in
-  ETNA_GPU_STATE_FAULT
-- [Medium] drm/etnaviv: cooling leaves gpu->freq_scale mutated on
-  event_alloc() error
-- [Medium] drm/etnaviv: cooling callback queues sync points outside
-  drm_sched
-- [Medium] drm/etnaviv: uncoalesced clock sync points and blocking wait
-  under thermal lock
-- [Low] drm/etnaviv: cooling callback resets autosuspend and wakes idle
-  GPUs
+- [Medium] drm/etnaviv: irq_handler() fault write races with
+  etnaviv_gpu_rpm_suspend()
+- [Medium] drm/etnaviv: unlocked state check in rpm_resume() races with
+  gpu_unbind()
 --
 
-commit 2df91a71b732b6fba174164e6574eaf583d01fbe
+commit 4c61a8e22c82a9f92720b7f4b5432fe14f639831
 Author: Christian Gmeiner <cgmeiner@igalia.com>
 
-drm/etnaviv: Change the GPU clock between jobs
+drm/etnaviv: Don't change the clock of a suspended GPU
 
-This commit moves thermal clock updates on a running GPU into a sync point
-so the core clock is not changed while a job is executing.  It also moves
-etnaviv_submit_put() into the perfmon sync point callbacks so
-sync_point_worker() can handle events without a submit.
+This commit replaces the pm_runtime_suspended() check in
+etnaviv_gpu_cooling_set_cur_state() with a gpu->state >=3D ETNA_GPU_STATE_R=
+ESET
+check under gpu->lock, and extends gpu->lock coverage across
+etnaviv_gpu_init(), etnaviv_gpu_unbind(), and etnaviv_gpu_rpm_suspend().
 
 > diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
 viv/etnaviv_gpu.c
-> index eacc497e6b363..505caa3749eae 100644
+> index 3e35516c870e5..eacc497e6b363 100644
 > --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 > +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 
 [ ... ]
 
-> @@ -1787,9 +1800,34 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_c=
-ooling_device *cdev,
+> @@ -1873,7 +1877,11 @@ static void etnaviv_gpu_unbind(struct device *dev,=
+ struct device *master,
+>  	if (IS_ENABLED(CONFIG_PM)) {
+>  		pm_runtime_get_sync(gpu->dev);
+>  		pm_runtime_put_sync_suspend(gpu->dev);
+> -	} else {
+> +	}
+> +
+> +	mutex_lock(&gpu->lock);
+> +
+> +	if (!IS_ENABLED(CONFIG_PM)) {
+>  		etnaviv_gpu_hw_suspend(gpu);
+>  		etnaviv_gpu_clk_disable(gpu);
+>  	}
+> @@ -1889,6 +1897,8 @@ static void etnaviv_gpu_unbind(struct device *dev, =
+struct device *master,
+> =20
+>  	gpu->drm =3D NULL;
+>  	xa_destroy(&gpu->user_fences);
+> +
+> +	mutex_unlock(&gpu->lock);
+>  }
+
+[Severity: Medium]
+Can etnaviv_gpu_rpm_resume() race with etnaviv_gpu_unbind() and re-initiali=
+ze
+an unbound GPU?
+
+Runtime PM stays enabled across component unbind (pm_runtime_disable() only
+runs later in etnaviv_gpu_platform_remove()), so a sysfs write to
+power/control can trigger etnaviv_gpu_rpm_resume() right after
+pm_runtime_put_sync_suspend() returns.
+
+etnaviv_gpu_rpm_resume() checks gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED
+without holding gpu->lock, and etnaviv_gpu_hw_resume() acquires gpu->lock
+without re-checking gpu->state:
+
+CPU0                                  CPU1
+etnaviv_gpu_unbind()
+  pm_runtime_put_sync_suspend()
+                                      etnaviv_gpu_rpm_resume()
+                                        if (gpu->state =3D=3D
+                                            ETNA_GPU_STATE_IDENTIFIED)
+  mutex_lock(&gpu->lock)
+  gpu->state =3D ETNA_GPU_STATE_UNKNOWN
+  ... (tear down resources) ...
+  mutex_unlock(&gpu->lock)
+                                        etnaviv_gpu_hw_resume()
+                                          mutex_lock_killable(&gpu->lock)
+                                          etnaviv_gpu_hw_init()  <-- WARN_ON
+
+etnaviv_gpu_hw_init() then hits WARN_ON on ETNA_GPU_STATE_UNKNOWN, re-enabl=
+es
+interrupts via VIVS_HI_INTR_ENBL, and sets gpu->state back to
+ETNA_GPU_STATE_INITIALIZED after GPU resources have been torn down.  Taking
+gpu->lock before checking gpu->state in etnaviv_gpu_rpm_resume() (or
+re-checking it inside etnaviv_gpu_hw_resume() under gpu->lock) would close
+this race.
+
+[ ... ]
+
+> @@ -2020,10 +2030,11 @@ static int etnaviv_gpu_rpm_suspend(struct device =
+*dev)
+>  		return -EBUSY;
 >  	}
 > =20
->  	gpu->freq_scale =3D state;
-> -	/* a suspended or not yet reset GPU picks up freq_scale later */
-> -	if (gpu->state >=3D ETNA_GPU_STATE_RESET)
-> +
-> +	/*
-> +	 * A suspended, not yet reset or faulted GPU picks up freq_scale with
-> +	 * the next resume or reset. A running GPU changes the clock in a sync
-> +	 * point between jobs, as a job that runs across a clock change can
-> +	 * hang the GPU.
-> +	 */
-> +	if (gpu->state =3D=3D ETNA_GPU_STATE_INITIALIZED)
->  		etnaviv_gpu_update_clock(gpu);
-> +	if (gpu->state !=3D ETNA_GPU_STATE_RUNNING) {
-> +		mutex_unlock(&gpu->lock);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Can returning early here silently disable thermal throttling if gpu->state
-stays stuck in ETNA_GPU_STATE_FAULT?
-
-In irq_handler(), VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION sets gpu->state to
-ETNA_GPU_STATE_FAULT and calls drm_sched_fault(&gpu->sched).  If the
-faulting job still completes and signals its fence before
-drm_sched_job_timedout() runs, etnaviv_sched_timedout_job() returns
-DRM_GPU_SCHED_STAT_NO_HANG and etnaviv_gpu_recover_hang() is never called.
-
-Subsequent etnaviv_gpu_submit() calls keep queuing jobs without clearing
-ETNA_GPU_STATE_FAULT, so later cooling updates record gpu->freq_scale and
-return 0 without ever changing the hardware clock until a runtime suspend
-or genuine hang reset happens.
-
-> +	mutex_unlock(&gpu->lock);
-> +
-> +	/* can wait for a sync point or a runtime suspend, both take the lock */
-> +	ret =3D event_alloc(gpu, 1, &event);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Does returning here leave gpu->freq_scale set to the failed target state?
-
-If event_alloc() fails (for example with -EBUSY on timeout or -EINTR from
-pm_runtime_resume_and_get()), gpu->freq_scale already equals state.
-etnaviv_gpu_cooling_get_cur_state() then reports the unapplied state, and
-later retries requesting the same state hit the early
-(state =3D=3D gpu->freq_scale) check and return 0 without updating the cloc=
-k.
-
-[Severity: Medium]
-Is calling event_alloc() directly from the thermal cooling callback safe
-given that thermal_zone_device_update() and thermal_cdev_update() hold
-tz->lock and cdev->lock across set_cur_state()?
-
-Because this path runs outside drm_gpu_scheduler, it lacks the scheduler's
-serialization against hang recovery and teardown, and event_alloc() can
-sleep in wait_for_completion_timeout() for up to 100 seconds while holding
-thermal zone locks if event slots are exhausted, stalling all cooling
-devices in the same thermal zone.
-
-Keeping etnaviv_gpu_cooling_set_cur_state() non-blocking under gpu->lock
-and deferring the sync point to etnaviv_gpu_submit() before the next job
-would avoid both the long thermal-lock stall and the races below.
-
-[Severity: Low]
-Will calling event_alloc() whenever gpu->state =3D=3D ETNA_GPU_STATE_RUNNING
-keep an idle GPU awake or wake a just-suspended GPU?
-
-After jobs finish, gpu->state stays ETNA_GPU_STATE_RUNNING during the
-200 ms runtime autosuspend window, so a cooling update queues a sync point,
-triggers pm_runtime_mark_last_busy() in irq_handler(), and restarts the
-200 ms timer in event_free().  If etnaviv_gpu_rpm_suspend() runs while
-gpu->lock is dropped, event_alloc() calls pm_runtime_resume_and_get() and
-synchronously resumes the GPU only to discard the event once gpu->lock is
-reacquired.
-
 > +	mutex_lock(&gpu->lock);
-> +	if (gpu->state =3D=3D ETNA_GPU_STATE_RUNNING) {
-> +		gpu->event[event].sync_point =3D &sync_point_clock_change;
-> +		etnaviv_sync_point_queue(gpu, event);
+>  	etnaviv_gpu_hw_suspend(gpu);
+> -
+>  	if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
+>  		gpu->state =3D ETNA_GPU_STATE_IDENTIFIED;
+> +	mutex_unlock(&gpu->lock);
+> =20
+>  	return etnaviv_gpu_clk_disable(gpu);
+>  }
 
 [Severity: Medium]
-Should repeated cooling-state changes coalesce into a single pending clock
-sync point instead of queuing a new one every time?
+Can an in-flight irq_handler() overwrite gpu->state to ETNA_GPU_STATE_FAULT
+after etnaviv_gpu_rpm_suspend() lowers it and disables clocks?
 
-Because sync_point_clock_change() reads the latest gpu->freq_scale when it
-runs, queuing another sync point while one is already pending adds
-redundant FE stops, IRQs, and clock updates.  During a slow or hung job,
-repeated cooling updates also drain the 30-slot ETNA_NR_EVENTS pool until
-event_alloc() blocks under tz->lock and cdev->lock for up to 100 seconds.
+Neither etnaviv_gpu_hw_suspend() nor etnaviv_gpu_rpm_suspend() masks
+VIVS_HI_INTR_ENBL or calls synchronize_irq(gpu->irq), and irq_handler() sets
+gpu->state =3D ETNA_GPU_STATE_FAULT without holding gpu->lock:
 
-[Severity: Medium]
-Can etnaviv_gpu_unbind() destroy gpu->wq while a queued
-sync_point_clock_change event is still in flight?
-
-CPU0 (unbind)                     CPU1 (<hardirq>)
-etnaviv_gpu_unbind()
-  thermal_cooling_device_unregister()
-  destroy_workqueue(gpu->wq)
-                                  irq_handler()
-                                    queue_work(gpu->wq, ...)
-                                      <-- use-after-free
-
-thermal_cooling_device_unregister() stops new callbacks but does not drain
-already-queued clock sync points, and the IRQ is not freed until devm
-cleanup runs later.  The in-flight event also retains its runtime PM
-reference from event_alloc(), so pm_runtime_put_sync_suspend() does not
-suspend the GPU before etnaviv_gpu_unbind() frees gpu->mmu_context,
-gpu->buffer, and the IOMMU tables.
-
-> +	} else {
-> +		/* a resume or reset since the unlock has applied freq_scale */
-> +		event_free(gpu, event);
-> +	}
->  	mutex_unlock(&gpu->lock);
-
-[Severity: High]
-Can event_alloc() here race with etnaviv_gpu_recover_hang() and cause a
-double event_free() or corrupt a live job's event slot?
-
-Previously, etnaviv_gpu_submit() was the only caller of event_alloc() and
-etnaviv_sched_timedout_job() serialized it against hang recovery with
-drm_sched_stop().  Because the cooling callback is not serialized by
-drm_sched and drops gpu->lock across event_alloc(), hang recovery can free
-the newly allocated bit from gpu->event_bitmap before gpu->lock is
-reacquired:
-
-CPU0 (thermal)                    CPU1 (hang recovery)
-etnaviv_gpu_cooling_set_cur_state()
+CPU0                                  CPU1 (<hardirq>)
+etnaviv_gpu_rpm_suspend()             irq_handler()
+  mutex_lock(&gpu->lock)                dump_mmu_fault(gpu)
+  etnaviv_gpu_hw_suspend(gpu)
+  gpu->state =3D ETNA_GPU_STATE_IDENTIFIED
   mutex_unlock(&gpu->lock)
-  event_alloc(gpu, 1, &event)
-                                  etnaviv_gpu_recover_hang()
-                                    mutex_lock(&gpu->lock)
-                                    ...
-                                    event_free(gpu, event)
-                                    mutex_unlock(&gpu->lock)
-  mutex_lock(&gpu->lock)
-  event_free(gpu, event)  <-- double free / PM refcount underflow
+  etnaviv_gpu_clk_disable(gpu)
+                                        gpu->state =3D ETNA_GPU_STATE_FAULT
+                                          <-- clocks off, state >=3D RESET
 
-Because event_free() unconditionally calls pm_runtime_put_autosuspend(), a
-double free underflows the runtime PM usage count and can cut clocks while
-the GPU is active.  If drm_sched_resubmit_jobs() reallocated that event bit
-before CPU0 acquires gpu->lock, CPU0 either frees the resubmitted job's
-active event or overwrites its gpu->event[event].sync_point callback.
+Because ETNA_GPU_STATE_FAULT is >=3D ETNA_GPU_STATE_RESET, a subsequent
+etnaviv_gpu_cooling_set_cur_state() calls etnaviv_gpu_update_clock() on a
+clock-gated GPU, which can cause a bus abort or hang.  On the next resume,
+etnaviv_gpu_rpm_resume() also skips etnaviv_gpu_hw_resume() because
+gpu->state is no longer ETNA_GPU_STATE_IDENTIFIED.
+
+Commit "drm/etnaviv: Change the GPU clock between jobs" later removes the
+cooling clock write in ETNA_GPU_STATE_FAULT, but the unlocked state overwri=
+te
+and skipped resume remain.  Masking VIVS_HI_INTR_ENBL and calling
+synchronize_irq(gpu->irq) before lowering gpu->state and disabling clocks
+would prevent irq_handler() from racing with suspend.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-etnaviv-gp=
-u-freq-trace-v2-0-3cbae1b35172@igalia.com?part=3D5
+u-freq-trace-v2-0-3cbae1b35172@igalia.com?part=3D4
