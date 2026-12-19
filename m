@@ -2,75 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7174A606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74556606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sS3J/jOs
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YXkCIsza
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C033010E4DE;
-	Sat, 19 Dec 2026 05:32:54 +0000 (UTC)
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com
- [74.125.231.139])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97A9C10E31C
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:32:44 +0000 (UTC)
-Received: by mail-oo2-f11.google.com with SMTP id
- 006d021491bc7-71baaabbbb1so863839eaf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 21:32:44 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC4D610E31C;
+	Sat, 19 Dec 2026 05:33:04 +0000 (UTC)
+Received: from mail-oi2-f6.google.com (mail-oi2-f6.google.com [74.125.231.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCC0910E04F
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:32:52 +0000 (UTC)
+Received: by mail-oi2-f6.google.com with SMTP id
+ 5614622812f47-545a4fb8d5dso701157b6e.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 21:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797658364; x=1798263164; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797658372; x=1798263172; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=s4mUDxq+rHWeMdlqBnNcNayg5P9lHiPVWQW7Dr7ILpk=;
- b=sS3J/jOsu1YZoh8e/6kRWCmZrlnt3LaNnFJTPWEigkEpw947PCRLxYI5op2YY2IBjX
- 77J44TgS5qx31iPRqEkx/9GqR43QPd/HtDZUpFDRYbbkJuNYKz5w2IkOb8ip5BiTGB5I
- lR57MC5f8AEpgBHen2mmVeXrF02+JA1W8K8eUN6xaLEVXify0qW+rV2hzXNppddP2DP8
- hAwrR159x2ugF9IsbBzNEe7czis6p8ybrasJw6xzCDl1UigCXBIDAvDNgxdVQAq2TTIa
- W8sQ3o21+wO8F0fybprlsHnLHMEE5xEsOAgYfzyUy6+sfdnyaII/63h6XPm54J7hp5fE
- QR+g==
+ bh=vg/iPz02gVgYQUFvMW8nRXjUWE6uEaSLMOHH0OCbmk8=;
+ b=YXkCIszaRWfD0UGe02YPga5yDuqxJHXC60jUSPhmN5IJCkpNKrAtyxFR2K6ep4TKi/
+ 7t0j7zCDphkZbnPDm/1FMo5rGk5v/8oa8K6qrf6ed0eqHYaNZXwByHnquFLN/5qsU7li
+ LFQZ8fW4WBNyHpK98lHo5MNpLwl9UHvFS8funJBAqLG/wYhRVQhGy3OOqosNbs75pizu
+ pLN9C68MfqVyAqF7xkVyeDWC8d0gpH7KCoPtH5FExyixYu7FgSV9zS0L82C+cVYNLMNN
+ aFiygDFhJPJjxUNKo1ri0OjbDMmgzkXc4mFpjt8MImnju6cc4jlaGXIAe16SV+/FuD8u
+ v7Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797658364; x=1798263164;
+ d=1e100.net; s=20260707; t=1797658372; x=1798263172;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=s4mUDxq+rHWeMdlqBnNcNayg5P9lHiPVWQW7Dr7ILpk=;
- b=n9AcWyS9N8pHuhNHivo/qPo14nzk7AsBdi5iqg1usHwXfiZp6y8grn9XjPlUusm1aj
- ebZaS7oB7up6yEFviAjolGCOAkhZ/zC/ZK30v8Y/gprbFlApAsdWEBxTLiGBlroXqHb2
- WFanOiZC+K3ohlRH3TihNEmSG/a4s4hqxbE0AoxoHlpN4zTowUCYoFZBv/cWweX5ajVT
- 7u9G966WYYtxAmaFCj79jzRJaY8FyWXwiTCokYPBKKe5qSDDWkg/s0jie+A2/nQ8Wt1d
- eV6VSqMZg+b9qR/rqSru7y0U1ikQhc7EVsZ6oOIfMxIwp4joRn/8cvA8XVJw2XDdJ/Zm
- zYKw==
+ bh=vg/iPz02gVgYQUFvMW8nRXjUWE6uEaSLMOHH0OCbmk8=;
+ b=VCTz/uMGpC4FbZk9Cl2mzZCuUrKVOZKewcmFnLW/UkOEhjW093ZigKN3alNa49JhIs
+ oCHZl29r7b9jd/MxSzJaArhwpvKel4hIjAMQxTXNqLXRyxqzXVponHSUGpcDiTH0+5dN
+ J9zt4YrzL6HogZPuPk9wQCKRTsgN/aYPl65GXASM9vSA5wi/n8cnrplFpoD5Q+z0myG2
+ wHSMTd+c0rfOOyAqZ9uQlfjceHe2TgyrwiWMidwDEnXGxfMH6oo4DXerdrH+nqDWzd8n
+ Nctz6B6SpIH/5Iqw81rNFVutmflz1FEpPipU36Em72kydyXYLIrBrLRSpIjvVjOfjVLP
+ Vi8w==
 X-Forwarded-Encrypted: i=1;
- AL+hErGr1iyjhsvnoLq8bYD/+lWHLnmzH6n1WGEboTMxD3AYbitCVTm+LyDkc3Y+Q+i3nfPLYA0b6moVDfs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFIoOo1sBlgKKjDjxBbi2+uNzWaWCw8R/XzgqBowksUv7+yR4W4
- 3/xgWXygIJA4r7cDQKRDnoJd0EqOB1bD6Zvmitl/rvP3gHalMpLIK85f
-X-Gm-Gg: AZFdTZdXKRteMi5HIRSVdPEAzvfkjhV+P8fM7RfG14N11Yv2sXGd+uXeDM2F65rhqBn
- pH1b30g7qGE7lstX5LWfw4JKS8fZdYZNjga1UCc3Yj9YFpf3Yydlhp+aKiTiJrfFBWiUlcSN+4h
- TT6zPqUUv4ZtQ4YTSvxp3ZjoVBMFvLwFk5NIJPurhyyOAMWM747Dwsaji6HBF4U2EuZOxkh8A3A
- fopnPdlZI+/zo4wjrqV31/HrSrzpBuZJPvxf2+ib0l8/DqbhsVyEU9fPNXN8R7WaKl617wxtcbw
- uheRBjQ3n48OIsSo74TdNKDqB5+zWuUcu6i5po/EqzNbfe2fCyeN6vySYwsdConZnbOlYoUKb9f
- 1asrng+rMr2IzNRwvJy/8z1YLLGQhznUbMtrj5mQ7jNOYKPlqXXbTesGgEjZftZUJw2kkqTSWKn
- 9CQAmorpPheqEYjxe6GOjs9MK6UkvDl3x3bqw/ELwdMArCtFcinihoCgLjraDZq7cryUxtgN8oG
- dyt+hDipPDLPtcgAraoIkaJwzP2yCMDt2Yp3F2qOTgrr7r5WrzX2i/fNCumv4BAw1iyDgeSSCmm
- ghJgF1aLKtms1CA7gkTLmzgpD7ip8rSr/ot4he+pa5bSXg==
-X-Received: by 2002:a05:6820:2d09:b0:72f:5928:e2fa with SMTP id
- 006d021491bc7-72f59291b7fmr118440eaf.38.1797658363592; 
- Fri, 18 Dec 2026 21:32:43 -0800 (PST)
+ AL+hErGtZhLDGvJNTrXZM/ammde+6tcvjE4OwaSm3Vhz63moFMWOF0RsEZim7zB+fBCHZhqjBqrtymsXiV0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHb3O4Shh0L9Q8BWaSH3n+B8guF7d6v/H9Ef/eb+Ydy2j+dX2lI
+ Qenv5HHJlUfAPcOwWuCnP60cGT52zgyar1n097H0Cgnz4AjtUSzCR9BO
+X-Gm-Gg: AZFdTZc0N+u9C1AM0owDJNwLilGlSPlfbuCtjCvK8Qj7QNxh0dD8p8IUjE2XlsNENrF
+ AkKhshchM/g++d6CnE1sk6l8+wzZxGfFa1dtyMtAxhfTQJzs+A+bRRlyAnj647xLYSzJsoCTKvn
+ EXJMfRg6ckHSHmWZMPbfVZUPwRlD9D70snOOIj3PAXsJ5EhgPMRfC1/dja5qfQSe8h/EO9U0800
+ DiUjhJQTsxnn4JvWABr5yavebvnFnhxT/SLkXTOpEooYosrcMZT4pg74/CtsEzTqfqEQS97VTOE
+ S3vfOtuZBqk7ZLzFdUIcT/W5kARN/kcMi/2OZ7OAQKhyU4o0HF04Rgx9Cti9HMRPy0aGYUBn66z
+ FfTHnpiWGEDA8NU9MJvwB1Q0avBbU2i/WAdfGUTmEcWvibOUZx7+vstxaWrcuMoW4LDUIOoTjSo
+ 03cc2kG/sSv9XR3JKwIj24rtj72VwGsPQpXr0Xo33qysK09u7hsCWIls+nBSXjthhTRQG5Q4uVs
+ ka+A7eEAP6LjNIJNoPPXqAclyKYN0AmJERNF2pwMn93M06g+rVyLmlIWyxvhdPylqc8AZsAVOsy
+ tx4sjozBSo8IOmkO8VfscL4LjevxEFZOw4ubwRO98yfo0Dg=
+X-Received: by 2002:a05:6808:1b90:b0:4d6:9283:1dec with SMTP id
+ 5614622812f47-5856de4c21amr389839b6e.58.1797658371840; 
+ Fri, 18 Dec 2026 21:32:51 -0800 (PST)
 Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.41
+ 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 21:32:43 -0800 (PST)
+ Fri, 18 Dec 2026 21:32:51 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:32:37 -0600
-Subject: [PATCH v2 1/4] drm/imagination: Release jobs and free lists from a
- work item
+Date: Fri, 18 Dec 2026 23:32:40 -0600
+Subject: [PATCH v2 4/4] drm/imagination: Do the FW-requested soft reset
+ outside the IRQ thread
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-1-eb74ddfaa7a7@gmail.com>
+Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-4-eb74ddfaa7a7@gmail.com>
 References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
 In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
 To: Alessio Belle <alessio.belle@imgtec.com>, 
@@ -85,11 +84,11 @@ Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=7084;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=4080;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=EG20tOi7aNnipYqblonW+NZldGGMChXsGLripcLses8=;
- b=eMdayPzjaT5QUcXFV4zWAyQ+6yDsG4xwefckYHmzLl3ID96o94alYu1o66Hfdvh+19Iw5JZCj
- Nzsu1jfTH/FCj4l/26iiVGI+AlTflQyOxIv8PnuguAFO1pOArV/dyKb
+ bh=f0s/glbJmjN+feuKhb9AY+C9jNIXEV2NQe7F3xHPH5M=;
+ b=cq+2wy81MJfhEkQZnTT1H77kfAg6ztGCXX0B5bQ5niamJj+ej5CNQDbrR04mt2ssMDUtO8CSN
+ 9go5fd+jFY1DqV56Nx5l36+gouaX5LnVdkFwQ/0Mn+KchBiIyA0Ligj
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,201 +110,108 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Releasing a job or a free list takes reset_sem and waits for a firmware
-reply. Neither works in the IRQ thread, and a job can also be released
-with reset_sem held. Use a work item on sched_wq instead, and keep that
-workqueue until the DRM device is released, as jobs can live that long.
+The threaded IRQ handler runs the soft reset the firmware asks for, which
+takes reset_sem. A hard reset holds reset_sem while disable_irq() waits
+for that handler, so the two can deadlock. Run the soft reset from a work
+item, where it can wait for the handler.
 
-Fixes: eaf01ee5ba28 ("drm/imagination: Implement job submission and scheduling")
+Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_drv.c       |  3 +++
- drivers/gpu/drm/imagination/pvr_free_list.c | 26 ++++++++++++++++++++++++--
- drivers/gpu/drm/imagination/pvr_free_list.h |  4 ++++
- drivers/gpu/drm/imagination/pvr_job.c       | 16 ++++++++++++++--
- drivers/gpu/drm/imagination/pvr_job.h       |  4 ++++
- drivers/gpu/drm/imagination/pvr_queue.c     | 11 +++++++++--
- 6 files changed, 58 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/imagination/pvr_ccb.c    |  3 ++-
+ drivers/gpu/drm/imagination/pvr_device.c | 12 ++++++++++++
+ drivers/gpu/drm/imagination/pvr_device.h |  3 +++
+ drivers/gpu/drm/imagination/pvr_power.c  | 11 +----------
+ 4 files changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
-index 5c965ef0274f..9d5696a7b536 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.c
-+++ b/drivers/gpu/drm/imagination/pvr_drv.c
-@@ -1469,6 +1469,9 @@ static void pvr_remove(struct platform_device *plat_dev)
- 	struct drm_device *drm_dev = platform_get_drvdata(plat_dev);
- 	struct pvr_device *pvr_dev = to_pvr_device(drm_dev);
+diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
+index e408df74853d..67b6e39645cc 100644
+--- a/drivers/gpu/drm/imagination/pvr_ccb.c
++++ b/drivers/gpu/drm/imagination/pvr_ccb.c
+@@ -143,7 +143,8 @@ process_fwccb_command(struct pvr_device *pvr_dev, struct rogue_fwif_fwccb_cmd *c
  
-+	/* Let finished jobs be released. */
-+	flush_workqueue(pvr_dev->sched_wq);
-+
- 	WARN_ON(!xa_empty(&pvr_dev->job_ids));
- 	WARN_ON(!xa_empty(&pvr_dev->free_list_ids));
+ 	switch (cmd->cmd_type) {
+ 	case ROGUE_FWIF_FWCCB_CMD_REQUEST_GPU_RESTART:
+-		pvr_power_reset(pvr_dev, false);
++		/* A hard reset waits for this handler with reset_sem held. */
++		queue_work(pvr_dev->sched_wq, &pvr_dev->fw_restart_work);
+ 		break;
  
-diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
-index faf5e586d8dc..67607e22037a 100644
---- a/drivers/gpu/drm/imagination/pvr_free_list.c
-+++ b/drivers/gpu/drm/imagination/pvr_free_list.c
-@@ -357,6 +357,28 @@ pvr_free_list_grow(struct pvr_free_list *free_list, u32 num_pages)
- 	return err;
+ 	case ROGUE_FWIF_FWCCB_CMD_FREELISTS_RECONSTRUCTION:
+diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
+index 35eaa54f75ed..d54189e357bb 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.c
++++ b/drivers/gpu/drm/imagination/pvr_device.c
+@@ -272,6 +272,14 @@ static void pvr_device_safety_irq_init(struct pvr_device *pvr_dev)
+ 		num_ecc_rams > 0 || PVR_HAS_FEATURE(pvr_dev, watchdog_timer);
  }
  
-+static void pvr_free_list_release(struct kref *ref_count);
-+
 +static void
-+pvr_free_list_release_worker(struct work_struct *work)
++pvr_fw_restart_worker(struct work_struct *work)
 +{
-+	struct pvr_free_list *free_list =
-+		container_of(work, struct pvr_free_list, release_work);
++	struct pvr_device *pvr_dev = container_of(work, struct pvr_device, fw_restart_work);
 +
-+	pvr_free_list_release(&free_list->ref_count);
-+}
-+
-+/* As for a job, the IRQ thread can't release a free list. */
-+static void
-+pvr_free_list_release_async(struct kref *ref_count)
-+{
-+	struct pvr_free_list *free_list =
-+		container_of(ref_count, struct pvr_free_list, ref_count);
-+
-+	INIT_WORK(&free_list->release_work, pvr_free_list_release_worker);
-+	queue_work(free_list->pvr_dev->sched_wq, &free_list->release_work);
-+}
-+
- void pvr_free_list_process_grow_req(struct pvr_device *pvr_dev,
- 				    struct rogue_fwif_fwccb_cmd_freelist_gs_data *req)
- {
-@@ -386,7 +408,7 @@ void pvr_free_list_process_grow_req(struct pvr_device *pvr_dev,
- 	resp->delta_pages = grow_pages;
- 	resp->new_pages = free_list->current_pages + free_list->ready_pages;
- 	resp->ready_pages = free_list->ready_pages;
--	pvr_free_list_put(free_list);
-+	kref_put(&free_list->ref_count, pvr_free_list_release_async);
- 
- 	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
- }
-@@ -601,7 +623,7 @@ pvr_free_list_reconstruct(struct pvr_device *pvr_dev, u32 freelist_id)
- 
- 	mutex_unlock(&free_list->lock);
- 
--	pvr_free_list_put(free_list);
-+	kref_put(&free_list->ref_count, pvr_free_list_release_async);
- }
- 
- void
-diff --git a/drivers/gpu/drm/imagination/pvr_free_list.h b/drivers/gpu/drm/imagination/pvr_free_list.h
-index bfb4f5fc622c..427dd4dfeaeb 100644
---- a/drivers/gpu/drm/imagination/pvr_free_list.h
-+++ b/drivers/gpu/drm/imagination/pvr_free_list.h
-@@ -9,6 +9,7 @@
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/types.h>
-+#include <linux/workqueue.h>
- #include <linux/xarray.h>
- #include <uapi/drm/pvr_drm.h>
- 
-@@ -48,6 +49,9 @@ struct pvr_free_list {
- 	/** @ref_count: Reference count of object. */
- 	struct kref ref_count;
- 
-+	/** @release_work: Work item for a release from the IRQ thread. */
-+	struct work_struct release_work;
-+
- 	/** @pvr_dev: Pointer to device that owns this object. */
- 	struct pvr_device *pvr_dev;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_job.c b/drivers/gpu/drm/imagination/pvr_job.c
-index b8a58d817009..f7fda0be3b46 100644
---- a/drivers/gpu/drm/imagination/pvr_job.c
-+++ b/drivers/gpu/drm/imagination/pvr_job.c
-@@ -21,9 +21,9 @@
- #include <linux/types.h>
- #include <uapi/drm/pvr_drm.h>
- 
--static void pvr_job_release(struct kref *kref)
-+static void pvr_job_release_worker(struct work_struct *work)
- {
--	struct pvr_job *job = container_of(kref, struct pvr_job, ref_count);
-+	struct pvr_job *job = container_of(work, struct pvr_job, release_work);
- 
- 	xa_erase(&job->pvr_dev->job_ids, job->id);
- 
-@@ -39,6 +39,18 @@ static void pvr_job_release(struct kref *kref)
- 	kfree(job);
- }
- 
-+/*
-+ * Releasing a job takes reset_sem and waits for the FW. The IRQ thread can't
-+ * do that, nor can anyone holding reset_sem, so leave it to a work item.
-+ */
-+static void pvr_job_release(struct kref *kref)
-+{
-+	struct pvr_job *job = container_of(kref, struct pvr_job, ref_count);
-+
-+	INIT_WORK(&job->release_work, pvr_job_release_worker);
-+	queue_work(job->pvr_dev->sched_wq, &job->release_work);
++	pvr_power_reset(pvr_dev, false);
 +}
 +
  /**
-  * pvr_job_put() - Release reference on job
-  * @job: Target job.
-diff --git a/drivers/gpu/drm/imagination/pvr_job.h b/drivers/gpu/drm/imagination/pvr_job.h
-index 0ca003c5c475..3f237d4f47d9 100644
---- a/drivers/gpu/drm/imagination/pvr_job.h
-+++ b/drivers/gpu/drm/imagination/pvr_job.h
-@@ -8,6 +8,7 @@
+  * pvr_device_irq_init() - Initialise IRQ required by a PowerVR device
+  * @pvr_dev: Target PowerVR device.
+@@ -288,6 +296,7 @@ pvr_device_irq_init(struct pvr_device *pvr_dev)
+ 	struct platform_device *plat_dev = to_platform_device(drm_dev->dev);
  
- #include <linux/kref.h>
- #include <linux/types.h>
-+#include <linux/workqueue.h>
+ 	init_waitqueue_head(&pvr_dev->kccb.rtn_q);
++	INIT_WORK(&pvr_dev->fw_restart_work, pvr_fw_restart_worker);
  
- #include <drm/drm_gem.h>
- #include <drm/gpu_scheduler.h>
-@@ -34,6 +35,9 @@ struct pvr_job {
- 	/** @ref_count: Refcount for job. */
- 	struct kref ref_count;
+ 	pvr_device_safety_irq_init(pvr_dev);
  
-+	/** @release_work: Work item releasing the job. */
-+	struct work_struct release_work;
-+
- 	/** @type: Type of job. */
- 	enum drm_pvr_job_type type;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/imagination/pvr_queue.c
-index 24a8645aa913..15eb42326fd5 100644
---- a/drivers/gpu/drm/imagination/pvr_queue.c
-+++ b/drivers/gpu/drm/imagination/pvr_queue.c
-@@ -1473,6 +1473,11 @@ void pvr_queue_destroy(struct pvr_queue *queue, bool cleanup_queue_entity)
- 	kfree(queue);
- }
- 
-+static void pvr_queue_destroy_wq(struct drm_device *drm_dev, void *wq)
-+{
-+	destroy_workqueue(wq);
-+}
-+
- /**
-  * pvr_queue_device_init() - Device-level initialization of queue related fields.
-  * @pvr_dev: The device to initialize.
-@@ -1497,7 +1502,9 @@ int pvr_queue_device_init(struct pvr_device *pvr_dev)
- 	if (!pvr_dev->sched_wq)
- 		return -ENOMEM;
- 
--	return 0;
-+	/* Jobs can be released until the last file is closed. */
-+	return drmm_add_action_or_reset(from_pvr_device(pvr_dev), pvr_queue_destroy_wq,
-+					pvr_dev->sched_wq);
- }
- 
- /**
-@@ -1508,5 +1515,5 @@ int pvr_queue_device_init(struct pvr_device *pvr_dev)
-  */
- void pvr_queue_device_fini(struct pvr_device *pvr_dev)
+@@ -317,6 +326,9 @@ pvr_device_irq_init(struct pvr_device *pvr_dev)
+ static void
+ pvr_device_irq_fini(struct pvr_device *pvr_dev)
  {
--	destroy_workqueue(pvr_dev->sched_wq);
-+	drain_workqueue(pvr_dev->sched_wq);
++	/* The IRQ handler queues fw_restart_work, so stop it first. */
++	disable_irq(pvr_dev->irq);
++	cancel_work_sync(&pvr_dev->fw_restart_work);
+ 	free_irq(pvr_dev->irq, pvr_dev);
  }
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
+index 80a112944028..c117a9936bb0 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.h
++++ b/drivers/gpu/drm/imagination/pvr_device.h
+@@ -337,6 +337,9 @@ struct pvr_device {
+ 	/** @sched_wq: Workqueue for schedulers. */
+ 	struct workqueue_struct *sched_wq;
+ 
++	/** @fw_restart_work: Work item for the soft reset requested by the FW. */
++	struct work_struct fw_restart_work;
++
+ 	/**
+ 	 * @ctx_list_lock: Lock to be held when accessing the context list in
+ 	 *  struct pvr_file.
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index c7c160913d7c..594302bfcef7 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -529,16 +529,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
+ 	}
+ 
+ 	/* Disable IRQs for the duration of the reset. */
+-	if (hard_reset) {
+-		disable_irq(pvr_dev->irq);
+-	} else {
+-		/*
+-		 * Soft reset is triggered as a response to a FW command to the Host and is
+-		 * processed from the threaded IRQ handler. This code cannot (nor needs to)
+-		 * wait for any IRQ processing to complete.
+-		 */
+-		disable_irq_nosync(pvr_dev->irq);
+-	}
++	disable_irq(pvr_dev->irq);
+ 
+ 	do {
+ 		if (hard_reset) {
 
 -- 
 2.56.1
