@@ -2,69 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF317606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5976E606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 00:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OhU0KK6t
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=matbfj0n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0AE9C10F2E5;
-	Fri, 18 Dec 2026 23:57:11 +0000 (UTC)
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
- [209.85.214.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4931810F2E5
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:57:04 +0000 (UTC)
-Received: by mail-pl1-f172.google.com with SMTP id
- d9443c01a7336-2f146d5607aso31725ad.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:57:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B793510F2EB;
+	Sat, 19 Dec 2026 00:06:53 +0000 (UTC)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2984410F302
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:06:47 +0000 (UTC)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2f429e7f22eso21155ad.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:06:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797638224; x=1798243024;
+ d=google.com; s=20260707; t=1797638807; x=1798243607;
  darn=lists.freedesktop.org; 
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
- b=OhU0KK6tOKEbvQWoEoRk9u7CFsWvdbbfVXu+S250ybIX9HrJaH4G5iOattsKLd24uh
- PXRyljqkKobLGslCHgcBBpbZtn9y0yei/dy0tiWjPvB41zeGBUC8I/He+h6RYbQBn9F+
- R1cgGYnS/439JwtWsWEqfYfKANL7jbtHSfKneJ/4HkFzRHDD6okxkrKy/q+5HwOGzid9
- Oje94ejdyZMkxQY4NilJu/Kvi+VAS7We3EvZjRLbBbET5TH2NtHW10/Wp1BTVR1nmuq7
- wf2O4qYrPCOS73XBQfNLr+v3i3KKiY3rTmNHFTDrYbUzIyvAOUhYuTijoKUtiISz5F1k
- SKTA==
+ bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
+ b=matbfj0no48KG0ZVNugVv7vlOwwaZGu1q+rfORzBwZl93KvelhgQC+0woSLdVfn+DO
+ 2Sp/971qTSOne/B59J8rnbRfoAf2Hr3H0mhFXd9SMk/j+mh/kjR6Oitwf/aEVRZe5V4b
+ geHkTIlKlFPpvMXNa47t0lLAazsgLZdzMQoCzIzowji7d94NetvAfi2u9hLmzrLcravm
+ TkNfRtBu1SSLLArCOtlDWo6n6M3huHGYheffj23wyhoB8I4Ic6II4XQzdAtwmnVwHVLB
+ vqh66Kcb9TGNUjmcEE59OdtyD/XFbzI9rBOGnLHSVzCQgXj0NQFrshpEhsO73sC/hwPh
+ qwBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797638224; x=1798243024;
+ d=1e100.net; s=20260707; t=1797638807; x=1798243607;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
- b=auLfEZgIEPirBtzkQtigN3UYT5Htr0dhudbCnMQrbZfpqlYv/pCrFqMqSyTkZij4zH
- IFXDGd/42xYy41PYarnvmuTwe9GDvC7+tRDJJFayAM7xkNS0rD6yL2o7DfuXmuxeb030
- KOFB/U6ocAkQWZU+GNgFGmtg2ZLOxFc/E8UDzycsRsajsW1x+Sj4ZBc16DJ/YAsB4P03
- UaRtgcw6CL4flMi3JsTzdXvQZ1+N3CPw8rBjVCbsvzS1iXSdgiOvxMajyYUhDDniFRLK
- 0DwiXRGyYK6ulMrLShWfJ4t1tQ6zbjuQJAuXlFX7Y5F8ZdOzyx/wrS4NEHnB+zCbi1ZT
- Oung==
+ bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
+ b=Nxk4yZoKJfD8OIzVQEkgM2Bgm7nmQm7H3njQd/u7JFc8ftgtJdAnY9lVCDlGRebQWk
+ aqyGXF3rPlSpc70EEcmHnmsUNh/UXkEhYBpkfTAplkcW+8hwXQ095IF/YZIIS2OZOHHw
+ 4dJuI/pJ4HpGP26xrvcCPKwIeOxy+IO75SPjtAngZLqY+0cJTwUOMky6zlk4GtKBegCW
+ S/oONIkDJuN6QXVSCnte09R6Jx99l1pO/q4HkVYfka77PzrZg/4nTgtz14sSkJX0OGVD
+ m+rPWM2qfMYTA/O3Kj2UtBWbDkzerHOU/5SyNF8y82KubGsrLe+/iIxaiGNQPWufdpJB
+ D3hA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG+McpUwwsisPjs2Tjbi4Sxhz+HpadpjLD8wL9px+ULBLKEKKaTJNxjLTh9mvO8PZjWktEFIoZuXPk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEvHaEKF7Uff1Sbk4tUMs/DfNaBCN42VVyHuG0hNYypnPnaNqsJ
- fyReImLaS9mJniOLhlHL5NzxMm/l2k3j8aa+zyGeCUeIC/NG/gBh5oAduVjAq3WVMQ==
-X-Gm-Gg: AZFdTZel1cEi3T9zUxNKjcGe9IhUlutBMWJNOmzO44VzC9IL4zj0WP0exhsb7+ic+4S
- YU3e0bpMQgRjnR235jPF8XXG+9SqMSaHund9QhgH6k269oTVDLv49q3S6DNXZoU8v1woTy+fzEm
- /5FQT9VMEms7GDZRMP+IP1kzkunVL0XVNtfKx0RaIS5ET3oLdfMps8FCpl9/NwFKBnNnLQPa/kc
- yJl/7jXUZzMjRJ2Bxm61ksaSLfdcXDaAE0CrbkAhXX2cIKiaeqvOcPk2bDxZ/JKEJlStLCXxXGJ
- MAXoE8b0IXENo2gw/tujwamD75/rLXzSIXrYcaxptYsIlcydTVEPe/wLhJ9WxsJU0MxBsCsZXTJ
- vMj/pW2YAXblm53rSUEytQUDGwVyJJdNa8OJLordDih5uUPbEhZkLk61KyP2/Aa4YnMLhYIPGXJ
- m70IZZN2zXLSRImsciqipxeU75Bs8MKuc3isfE47k13G09Yi4UCXhQyO0WGt2stpEASHgpdUenO
- HH4PvRNmDE5HxGlZK7HDJiFhMWy4+nUyeEgicm2iZuRt+B6WqGJDtlTUkdG8Zw3HNu9tCZARMkR
- Nk3wJd14xfeRrYfk5Yz2UKPGRU1nA5kXJt7INkzK+6gL4vVyfN6dIEHxlRpBEt5ZLRSYlE2EMse
- jN6vexJeCk7wnSpZHV9qNuQRfb+66Fo1D
-X-Received: by 2002:a17:903:1a2c:b0:2dd:8958:f8d5 with SMTP id
- d9443c01a7336-2f581c84eadmr1105065ad.6.1797638223152; 
- Fri, 18 Dec 2026 15:57:03 -0800 (PST)
-Received: from google.com (60.89.247.35.bc.googleusercontent.com.
- [35.247.89.60]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9b060bc78sm321506a91.6.2026.12.18.15.57.02
+ AL+hErGmzrXh+2GE90S0ijnTUVcB7lONiqCJpI8h83W0XQmq5NAY60HJwO6sQmapVZcz9CwgbsJSfaU5Erk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFvPDzvjmLnzprpf/sTIN2ZcAAaAry3/RJb0icNiSUNBtJBH7Zn
+ yf6sNIysyPaFpH3h4A277+mMq7fK/LfES1DpMOBtNR7bnz42lw+VAZFrkL1GTOxbJtC4lFmZavv
+ Kc0yvu3SO
+X-Gm-Gg: AZFdTZdtmNyjnnySleT2fksj4pLXisaBaSfOqMpODNRCcQyEZH4IlZLX1Nh0aVKqEXA
+ fRsBEUPHpHTDhTnc43aNFoqy4Ma6z9YzTBmFRqqiWIBJXHncwA5BisXe6YzDlldOuDSUNNViwPb
+ WX3ylUkYx4baMaNN9R7fV6WnT5ZIy/5mXLI1CibvqUTDAUy4TLIlRHvmp0NB88+z6hLpO7H1XFX
+ yIUdKyNNqbBORvgesTHJdH6aDhb1NFxBkNKl/XFZVa98gpHYXItfC7XjZJYgjRXj+q5Sk90ykKp
+ gBLwopfM9CEoPuKPrhXlD3naOPkLOHPr66Hb5ItvHh7NN5zB5sWlGERFYLG5k89Ro2+n5J1wg+n
+ kM9pHfNKF799XyJijcMG5hLLEHOP93Feft7Xa8fL35zQp1Yd5SU8MkfV0XvMQAqfwhshV1K07j+
+ Z2PntRt9QXNe5SVTalHowKDilHmXdXVzF9Z6xx2KL9K+K1wW4SM1lZmq3oeUzT/4s+Y4X8wwibc
+ 9Z5y1TSyS35SFz1dRyLNK5fEmv/0gvysJwcIBHVw2/HFXXP7Ahdzp6mxCt/ZykmLspiaFVcyLNP
+ +lQ+YcWTjawSD2I7fTK9g3aiUqGYfBGbVABa7WUYB9mIkHTWuzhZJBgBCplDQIUJIxlCZx+FiKH
+ sLnTAvC4DgO2V
+X-Received: by 2002:a17:902:ef09:b0:2f1:b88d:c4a7 with SMTP id
+ d9443c01a7336-2f5858606a3mr943815ad.33.1797638805966; 
+ Fri, 18 Dec 2026 16:06:45 -0800 (PST)
+Received: from google.com (176.13.105.34.bc.googleusercontent.com.
+ [34.105.13.176]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9b086e607sm337062a91.7.2026.12.18.16.06.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 15:57:02 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:56:57 -0800
+ Fri, 18 Dec 2026 16:06:45 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:06:42 -0800
 From: Vipin Sharma <vipinsh@google.com>
 To: David Matlack <dmatlack@google.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
@@ -86,16 +87,16 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>,
  Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
- space header
-Message-ID: <20261218235326.GA2113214.vipinsh@google.com>
+Subject: Re: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
+ restore config space
+Message-ID: <20261219000622.GA2160699.vipinsh@google.com>
 References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-3-dmatlack@google.com>
+ <20261215215406.985352-4-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
+In-Reply-To: <20261215215406.985352-4-dmatlack@google.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,110 +108,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 09:53:48PM +0000, David Matlack wrote:
-> Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
-> and change the configuration space header that pci_save_state() saved,
-> and use pci_saved_config_set_dword() in pci_std_update_resource() instead
-> of writing pci_dev.saved_config_space[] directly.
-> 
-> The PCI core is about to change how it stores a device's saved
-> configuration space, so code outside the PCI core must stop accessing
-> saved_config_space[] directly. Export pci_saved_config_get_dword() for
-> amdgpu, which writes the saved header back by hand after a reset.
-> pci_saved_config_set_dword() is only needed inside the PCI core.
-> 
-> For now, both accept only DWORD-aligned offsets within the header and
-> are backed by saved_config_space[].
-> 
+On Tue, 15 Dec 2026 21:53:49 +0000, David Matlack wrote:
+> Read the configuration space header saved by the PCI core with
+> pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
+> instead of reading pci_dev.saved_config_space[] directly.
+>
+> The PCI core is changing how it stores a device's saved configuration
+> space, and saved_config_space[] is going away.
+>
 > No functional change intended.
-> 
+>
 > Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  drivers/pci/Makefile       |  3 +-
->  drivers/pci/pci.h          |  2 ++
->  drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
->  drivers/pci/setup-res.c    |  4 +--
->  include/linux/pci.h        |  1 +
->  5 files changed, 63 insertions(+), 3 deletions(-)
->  create mode 100644 drivers/pci/saved-config.c
-> 
-> diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
-> index e8d003cb6757..55a32db2566f 100644
-> --- a/drivers/pci/Makefile
-> +++ b/drivers/pci/Makefile
-> @@ -5,7 +5,8 @@
->  obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
->  				   remove.o pci.o pci-driver.o search.o \
->  				   rebar.o rom.o setup-res.o irq.o vpd.o \
-> -				   setup-bus.o vc.o mmap.o devres.o
-> +				   setup-bus.o vc.o mmap.o devres.o \
-> +				   saved-config.o
->  
->  obj-$(CONFIG_PCI)		+= msi/
->  obj-$(CONFIG_PCI)		+= pcie/
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index 8fc4b18738bf..f703a00a3e41 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
->  struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
->  						   u16 cap);
->  
-> +void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
-> +
->  #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
->  #define PCI_PM_D3HOT_WAIT       10	/* msec */
->  #define PCI_PM_D3COLD_WAIT      100	/* msec */
-> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
-> new file mode 100644
-> index 000000000000..8c0addc496c4
-> --- /dev/null
-> +++ b/drivers/pci/saved-config.c
-> @@ -0,0 +1,56 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Saved configuration space.
-> + *
-> + * pci_save_state() saves a device's configuration space header, and
-> + * pci_restore_state() writes it back. Code that needs to read or change the
-> + * saved values in between uses the accessors below, so that it does not
-> + * depend on how the PCI core stores them.
-> + */
-> +
-> +#include <linux/pci.h>
-> +
-> +#include "pci.h"
-> +
-> +static bool pci_saved_config_valid_off(unsigned int off)
-> +{
-> +	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
-> +			     !IS_ALIGNED(off, sizeof(u32)));
-> +}
-> +
-
-Nit: the triple negation 
-
- if (!pci_saved_config_valid_off()) -> !WARN_ON_ONCE(...|| !IS_ALIGNED(...)))
-
-is a bit hard to read. Also, hiding WARN_ON_ONCE() inside the helper
-shares a single once-latch between get and set.
-
-Making pci_saved_config_valid_off() a positive check 
-
-  (off < PCI_STD_HEADER_SIZEOF && IS_ALIGNED(off, sizeof(u32)))
-
-and calling WARN_ON_ONCE(!pci_saved_config_valid_off(off)) at the two
-call sites would be easier to follow.
-
-Also +1 on Sashiko's note to include <linux/export.h> for
-EXPORT_SYMBOL_GPL().
 
 Reviewed-by: Vipin Sharma <vipinsh@google.com>
