@@ -2,45 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA58D606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF23606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+QhCQry
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=axmNMRHl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4401210EBFF;
-	Sat, 19 Dec 2026 15:34:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4526F10EBF9
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:34:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DDB5F44FB6;
- Sat, 19 Dec 2026 15:34:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADFEB1F000D9;
- Sat, 19 Dec 2026 15:34:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797694465;
- bh=z4KwKoK4gVK/EUheQWx0y0/bXsxeSIJBJxoNHCQh2r4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Y+QhCQryDaHmiyUYy1yUbvU45AaR9UMNr5A1dzutfIrqDTLY/YfwKZnYwpKqgitRc
- 33vnt9lZxUclsheWUlxIGKWr/a2Io/gZSpq71diympVrblVRfBeqYvSLuoiAODHpAo
- F4GEpuYLAbFnP0b4Pa69FcePbsDwl2Ol1wqqCqyNjmNoA9UxaerqqQMIR95+2BccEC
- 9m1TeVVNmrDp0OELwFu1CGPZGe/6tw+DCdAsOoPVp7jl7igp++iyZ5K3igF2JlTAVt
- tSoausGjNk6ORTzc7t9uFmb5XH2uyXK7sjuA9TMat3qqEuVb2Yf/51X/DDDuY9pgVe
- Yk+DxNxo9KYdA==
-Message-ID: <sashiko-outbox-279606@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/3] drm/msm/dpu: clear stale mixer state when
- reassigning CRTC resources
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech>
-References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
- <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7549010E364;
+	Sat, 19 Dec 2026 15:38:31 +0000 (UTC)
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
+ [209.85.216.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 63F1210E364
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:38:25 +0000 (UTC)
+Received: by mail-pj1-f53.google.com with SMTP id
+ 98e67ed59e1d1-3b542b4d7bcso1307423a91.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tle.id.au; s=google; t=1797694705; x=1798299505; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=yDBndH3TMMysYy8qI75iSGTR9oENkoftLiTw1b0gsLg=;
+ b=axmNMRHlGpT8mN9/CkGJBp16NLsv9aBCplA0zLj2XBLYsW2MmzMcH6lSxPRBCx7XM3
+ YSCXz2ewRnVQUChLW+I1GVXLwGzSZ2m3T+S3UohoqxU9OCUlJfI3MkwQzNb+LC/gpfKD
+ 77xTKns0Ss9Qutlc+Wv6DzrJ9bZnJbb/GInSdGvJ6qKwaUO+b0JNhDdE+YFRAyazLC43
+ zdOil6cmFkZVujkbAov+eYBhkZsyiRnoF9+KmWJKB/5MqysVjC5vEGAlY5lrinsDiyDu
+ oWX5lXsuZLkeVPSAAzKjlUX4KvlvDpRrTER5d+h/UXiGahIVpQxbukLHJY15W0QVu2Om
+ rKrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797694705; x=1798299505;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=yDBndH3TMMysYy8qI75iSGTR9oENkoftLiTw1b0gsLg=;
+ b=bZ4847RTghw8YoH6PaqLxhBXaGJ0f2iBPIKO/6jUW1eP5QQAdyeEx5oU4dj1oKXvqL
+ aqgoLDxPkurg2RQ7s2dCToKLUJl66wcAPjhyJsRIkmZM8q1LsMYkBJAJlr3b0R2BK3V8
+ cWydGi7C9HbPG8Sexh//VK/DXdOWN/eTREeu8DmJ14I/LpO/YdH9Cm9CgQIxNw0RLhk6
+ 9z6+/VB3TdD8qAfbSD51S4V8c/MfhpK9oRkcpyR2LMFgx/PrliSjhKguhMu0YKgZ3GW+
+ nUar+KZmmFf+2qz7hs5UOjuPdzUXQN7/encj7EmufWOJoUZ1d9qrZxbfhut1mEWLFosF
+ TtCQ==
+X-Gm-Message-State: AB4q+uFSVATLKQqkkiCNhJ+u5jusBYN6iAIligPW1zd4LjSyp85CtdzX
+ +bqO3X1RVvKs9A1YO89RNZMgWOl00RBnIIzFN2MuWiedy1wXusONAyoKWfBlwvoPe8g=
+X-Gm-Gg: AZFdTZeByOH2tzFVpUt0WQm7nd3LoLGdxkvh1YTfZ6T1dS8xmNs/huq/qfB5jYvZ12O
+ TchoLON18DOuqzp41Uf8413J1pm+7bUJ5xjLo7r2IONLoIywJ+XSZiY9AR55869iVfJNmwNy9Xc
+ JymrOnXdaijtXxIkiU4uS44TGaOZUoxZq9RCLUPGeQn4HHRB8XP2I2PKd+cZRgPD3jG2A5yg7jV
+ iRSVUVGQ2P84XijjyH3vGke7Hmd6NV5aJrnl2SPBeEXlk4kx2L4lWl50P5VNp6O58SWPnu36g1l
+ ZpxvetUxx6Rc4Q4MQlvBRSv/Q/pQOtwyRInip9v7sC3hFfSbpoOM6jIFcmNwRUV/w2UnC5g2CNU
+ bMcvv6JtIuETKRpx2mfrahYe8z26Pv5mlH8JmTMrvAW1IOTG0JTPC943k/BUksiK+GdlFxtXWRt
+ rfqMPVyu6Y4wQR5i7ko1pF2r6ucNIKe6l3Om24O8kKbgRMqrk9lsjKfMFS1Nu8AQtqG83IIbVHd
+ 27r/26b0IlSmpm5bP7oA+/c0FiE56OH/fgsm5mpeKYXPZ9n6e19DYAmbpN8ivejcJZLpsApI5Ry
+ 2eRqyQKS5pdJgPwSUcu0TBjSxDr5euO1LFRrdiAFLECueM05cs3AzFjkaADJ5J/4IdSX1N+lvbk
+ OhVuogq5472UxIQ1cDAC5jwcsFy8EPEzcyQvvlhSuSAjcJxH6GRZhDBAMrIoyt22TxEzTMJF8La
+ rVE+Ogp3SnotOCETaAHaRxdvHQP2Sq2c53SvhG
+X-Received: by 2002:a17:90b:2885:b0:3b3:a421:7e00 with SMTP id
+ 98e67ed59e1d1-3b9b41851f6mr1654903a91.16.1797694704548; 
+ Sat, 19 Dec 2026 07:38:24 -0800 (PST)
+Received: from MacBookPro.lan
+ (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au.
+ [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.20
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sat, 19 Dec 2026 07:38:24 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: Dave Airlie <airlied@redhat.com>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Jocelyn Falempe <jfalempe@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH 0/2] drm/ast: EDID and hotplug for the IT66121 on the Raptor
+ Blackbird
+Date: Sun, 20 Dec 2026 02:38:13 +1100
+Message-ID: <20261219153815.78015-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:34:25 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,61 +89,67 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm/dpu: zeroing mixers skips disabling DSPP PCC/GC in
-  hardware
---
+The Raptor Blackbird has an HDMI connector that is driven by the
+AST2500 through an ITE IT66121 transmitter. The monitor's DDC lines end
+at the transmitter, so ast never sees an EDID and the output is stuck at
+1024x768. Patch 2 reads the EDID and the hotplug state through the
+transmitter, which sits on the DDC bus at 0x4c.
 
-commit 1d7ceccfc6f55bc1762345035e9650df4a0e742d
-Author: Beat M. Liechti <beat@softbase.tech>
+Patch 1 is a fix I ran into on the way. With an EDID, the monitor's
+1920x1080 mode at 120 Hz ended up first in the mode list and was
+displayed at 60 Hz, because the CRTC picks a slower mode-table entry for
+refresh rates it does not have. Patch 2 relies on it to keep the 120 Hz
+mode out of the list.
 
-drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
+Patch 1 affects all outputs. Besides 1920x1080 at 100 and 120 Hz, it
+drops 640x480 at 67 Hz, the DMT modes at 75 and 85 Hz for 1280x800,
+1440x900 and 1680x1050, and the ones from 65 to 85 Hz for 1600x1200.
+All of these were displayed at 60 Hz so far. The mode list without a
+monitor does not change, as it only has modes up to 61 Hz.
 
-This commit zeros cstate->mixers before repopulating it with the newly
-reserved hardware blocks in dpu_crtc_assign_resources().
+A few things I'm not sure about and would like opinions on:
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
-sm/disp/dpu1/dpu_crtc.c
-> index 42d0a529b4d51..0860f7bd8e91f 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> @@ -1461,6 +1461,7 @@ static int dpu_crtc_assign_resources(struct drm_crt=
-c *crtc,
->  		return ret;
-> =20
->  	cstate =3D to_dpu_crtc_state(crtc_state);
-> +	memset(cstate->mixers, 0, sizeof(cstate->mixers));
-> =20
->  	num_ctl =3D dpu_rm_get_assigned_resources(&dpu_kms->rm, global_state,
->  						crtc_state->crtc,
+ - The probe for the transmitter runs on every device with a VGA
+   output. It is a single read from address 0x4c and the result has to
+   match the chip's four ID bytes. I did not find anything that
+   identifies the board from the driver's side.
 
-[Severity: Medium]
-Does zeroing cstate->mixers prevent _dpu_crtc_setup_cp_blocks() from
-disabling PCC and GC in hardware when userspace clears CTM and GAMMA_LUT?
+ - The connector is still a VGA connector with a DAC encoder, although
+   it carries a digital signal. I kept it so that existing setups with
+   video=VGA-1:... keep working. I can change it to HDMI-A or DVI-D and
+   move the code into its own file with a transmitter type, like
+   sil164 and dp501, if that is preferred.
 
-When both properties are cleared on a CRTC that previously had either
-enabled, dpu_crtc_get_topology() sets num_dspp to 0 and dpu_rm_reserve()
-can re-reserve the same layer mixer without reserving its inline DSPP.
+ - The driver still prints "Using analog VGA" before it finds the
+   transmitter.
 
-With hw_dspp now NULL, _dpu_crtc_setup_cp_blocks() skips the mixer instead
-of calling setup_pcc(dspp, NULL), setup_gc(dspp, NULL), and
-update_pending_flush_dspp().
+ - I don't know what configures the transmitter before Linux starts.
+   Neither the BMC's nor the host's device tree mentions it. The patch
+   does not depend on it, but it leaves the configuration untouched.
 
-Because _dpu_crtc_setup_cp_blocks() is the only place that writes PCC_DIS
-and GC_DIS, and dpu_kms_enable_commit() keeps MDSS powered across the
-commit, the old color correction stays active in hardware until a full
-MDSS power collapse.
+Tested on a Blackbird with a 4K monitor: all modes, cable unplug and
+replug, cold boot, reboot and boot without a monitor. The retry and
+recovery paths were tested by making transfers fail on purpose.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-dpu-no-res=
-ource-swap-v3-v4-0-bc2ca86ca387@softbase.tech?part=3D1
+Trung Lê (2):
+  drm/ast: Do not use a slower mode-table entry than the display mode
+  drm/ast: Read EDID and hotplug state from IT66121 HDMI transmitter
+
+ drivers/gpu/drm/ast/ast_drv.h   |   3 +
+ drivers/gpu/drm/ast/ast_vbios.c |  11 ++
+ drivers/gpu/drm/ast/ast_vga.c   | 251 +++++++++++++++++++++++++++++++-
+ 3 files changed, 263 insertions(+), 2 deletions(-)
+
+
+base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
+-- 
+2.56.1
+
