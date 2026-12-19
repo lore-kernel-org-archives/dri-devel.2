@@ -2,60 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA9F606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4EB606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=garrettmesmer.com header.i=@garrettmesmer.com header.a=rsa-sha256 header.s=s755781 header.b=NuNdpY74
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 232B810EFEA;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 54AB410F006;
 	Mon, 21 Dec 2026 08:36:46 +0000 (UTC)
-Received: from mail-106110.protonmail.ch (mail-106110.protonmail.ch
- [79.135.106.110])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E1C010E2E2
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 18:51:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797792683; x=1798051883;
- bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
- UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
- gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
- VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
- ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
- Rqh2uwJdA2VHQ==
-Date: Sun, 20 Dec 2026 18:51:13 +0000
-To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-From: Gary Dotzler <geldot@protonmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
- =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
- Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>,
- Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio
- endpoints
-Message-ID: <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
-In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
- <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-Feedback-ID: 219410145:user:proton
-X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
+X-Greylist: delayed 86446 seconds by postgrey-1.36 at gabe;
+ Sun, 20 Dec 2026 18:25:54 UTC
+Received: from a4i603.smtp2go.com (a4i603.smtp2go.com [158.120.82.91])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 058E610E04D
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 18:25:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=garrettmesmer.com; i=@garrettmesmer.com; q=dns/txt; s=s755781;
+ t=1797704743; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=81iQ87NdUHC/NyYUcNFNlBUmvFtzMRjM6LyAAMn5TU0=;
+ b=NuNdpY74kc71UWXYeI6pPvB26aVfQrMo7y8CWPpAgyNcBg848N8UsePzokMP1szDF6Q4g
+ rtqSQagsGBNSH0Gv9D02+fl3QBTgezgY797qXqdMk/23d1WxhwVN+pOhgtG3014Yz0sdhUP
+ jKaXZSde5HLJfwSUuysnpmiJW4NXcFsiPWF895k7Sw+pfxIuzqbVMMGQ5GqvDoa9bfkekrM
+ uzR1t+tcWXgcCaGkjxEKZ2FZ2zEL9WWPYAjyO0M3KcBNPDqSrxw46uUbdGbKz9lk53IUP9W
+ JD60diQLKqUhKWs4fLseQSvVxR0hfpGVAZwLY2eI7bx7A3bvKe+wWxQ0iylw==
+Received: from [10.215.242.251] (helo=garrett-desktop..)
+ by smtpcorp.com with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+ (Exim 4.100.3) (envelope-from <dev@garrettmesmer.com>)
+ id 1xez71-FnQW0hPyH6x-wW9l; Sat, 19 Dec 2026 18:24:56 +0000
+From: Garrett Mesmer <dev@garrettmesmer.com>
+To: richardlanedev@gmail.com,
+	alexander.deucher@amd.com
+Cc: airlied@gmail.com, amd-gfx@lists.freedesktop.org, christian.koenig@amd.com,
+ dri-devel@lists.freedesktop.org, harry.wentland@amd.com,
+ linux-kernel@vger.kernel.org, mario.limonciello@amd.com, simona@ffwll.ch,
+ siqueira@igalia.com, sunpeng.li@amd.com
+Subject: Re: [PATCH v5 0/3] drm/amd: Enable 2x1 tiled display support on Apple
+ Intel Retina iMacs (S3 resume leaves the secondary tile unlatched)
+Date: Sat, 19 Dec 2026 13:24:50 -0500
+Message-ID: <20261219182450.216488-1-dev@garrettmesmer.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <b8af5c86-09e4-4d00-a48d-2955922d13a8@gmail.com>
+References: <b8af5c86-09e4-4d00-a48d-2955922d13a8@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers,
+ to <abuse-report@smtp2go.com>
+Feedback-ID: 755781m:755781aEzQDjJ:755781spEQWyBtaj
+X-smtpcorp-track: eQosjLLJbB-c.TuedGFwnHu4R.dYt1NQaRm-b
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,92 +62,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
-tel.com> wrote:
->=20
-> > Pipewire added support for "Port_ID" in merge request:
-> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
->=20
-> a friendly ping on this series. Patches 1-2 have reviews from=20
-> sound and xe/i915 maintainers. No comments from other GPU drivers.
->=20
-> Is the common bit ok for drm-misc?
->=20
-> To clarify the merge path: would drm-misc maintainers be okay with acking=
-=20
-> patch 1 so the whole series can go through drm-intel-next (or should I=20
-> split patch 1 out for drm-misc-next)?
->=20
+Hi Richard,
 
-Hi Kai,
+> I think you are triggering suspend from the terminal as when I use
+> echo mem | sudo tee /sys/power/state to suspend I can reproduce your
+> problem.
 
-I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
-en AI 9 HX 370, Radeon 890M) under Fedora 45.
+Yes. My earlier tests all used "rtcwake -m mem" over SSH, which writes to
+/sys/power/state and bypasses the desktop. I should have said so.
 
-This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
-ach have their HDMI and DP audio routed to their respective seats via their=
- display cables, which allowed us to decommission ageing workstations with =
-a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
+> However the normal user behaviour of allowing Ubuntu to automatically
+> suspend, or selecting suspend from Quick Settings brings up both tiles
+> correctly on wake.
 
-Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
-with the initial patch.
+I see the same with on Kubuntu (KDE Plasma 6.6.7): without my change, its
+Sleep button resumes with both tiles correct. KDE turns both displays off
+before the kernel suspends.
 
+> I think your patch should be considered as a follow up to support
+> desktops /compositors that don't DPMS-off monitors before suspend.
 
--- >8 --
-From: Gary Dotzler <geldot@protonmail.com>
-Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+Its also necessary for text consoles. Running "systemctl suspend" from one
+reproduces the same issue.
 
-Populate ELD Port_ID to allow userspace to associate audio endpoints
-with their DRM connectors. Handle partial reads without modifying the
-cached ELD.
+Does the patch from my earlier report seem like an appropriate way to
+handle this? I've never submitted a MR to the kernel before so this is a
+first for me. Feel free to submit it yourself and assign co-authorship or
+similar.
 
-Signed-off-by: Gary Dotzler <geldot@protonmail.com>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-index 199f339839b2..c495b8182c49 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
-e *kdev, int port,
- =09struct drm_connector *connector;
- =09struct drm_connector_list_iter conn_iter;
- =09struct amdgpu_dm_connector *aconnector;
--=09int ret =3D 0;
-+=09int len, ret =3D 0;
-=20
- =09*enabled =3D false;
-=20
-@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
-ce *kdev, int port,
- =09=09*enabled =3D true;
- =09=09mutex_lock(&connector->eld_mutex);
- =09=09ret =3D drm_eld_size(connector->eld);
--=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
-+=09=09len =3D min(max_bytes, ret);
-+=09=09memcpy(buf, connector->eld, len);
-+=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
-+=09=09    len > DRM_ELD_PORT_ID) {
-+=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
-+
-+=09=09=09/* A short read may end in the middle of Port_ID. */
-+=09=09=09drm_eld_set_port_id(eld, connector);
-+=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
-+=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
-+=09=09}
- =09=09mutex_unlock(&connector->eld_mutex);
-=20
- =09=09break;
-
+Thanks,
+Garrett
