@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170E8606A32D
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64346606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUvhSzz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Coh9UaL5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B08410E5E6;
-	Sat, 19 Dec 2026 05:46:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD9D910E357;
+	Sat, 19 Dec 2026 05:46:53 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98BA810E5E2
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:46:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 335E810E5E2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 05:46:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1B075600FD;
- Sat, 19 Dec 2026 05:46:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3CF31F000D9;
- Sat, 19 Dec 2026 05:46:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A9889600FD;
+ Sat, 19 Dec 2026 05:46:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFA91F000D9;
+ Sat, 19 Dec 2026 05:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797659175;
- bh=BJca6LRFw+NydRJIrglEDhW1FTkyUAC2otm9MwjI7fc=;
+ s=k20260515; t=1797659206;
+ bh=22MGh3IywZRhBfJ+6YW6K8V/VXZP7HMoavldDTu0uiA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ghUvhSzzX7gArDK4afFEVc2mCH/C5MMVOTkhUhnWjD7Sv89yvV9pv/Ty7QdDdcuH8
- xmIh/S14MQS1aesehF0qpzPFG/R63G5QgqLaJVJrpfZH+5VPgbv79T3orxSLqcZhO0
- 4pKu983+HwMHJLH10pEy4q+3IM13mLp8eSI7GOkERh7i2PLS3Wk0W3VBebUTpBMKUo
- RFQ/+H8dGYFHMpuc95EnzGlXv/dmycTd+9mJMHtbwuvNLGHysuoqbUC9q0STS+CKh7
- 9Rn4vf6qmPaXLzuSsZYSXbElEMwy4O65EbUzq1PbbD3F8WnGNZ9P/Uy14FmpCMbIW1
- 0FpBtep1rfQ6A==
-Message-ID: <sashiko-outbox-279063@kernel.org>
+ b=Coh9UaL5V6QBwbSuvsD9xjdvQFVXUYA9I4otjNINuDBRkMv2kNTNxAJsnmnYpfI6j
+ 5IQwFT1S0e1O+mZuYW2e0n0160Xur0gV6K3NQ4dGql9IGQXCvr4uTQJiUSKuZek3hc
+ sLDaIK8/6hwueZwRB8X5sVnRWtCc2rVmf0bLFCS3Z6Ry82PFbi+LhGHWm81Afl5qft
+ /RHqtwH5+LopGtfeAQENCFRyOCmovKC35iId4MWf7bG0kFkS8V7zGyR4maYbmOv8ik
+ MDhFOa3tIkJYnv2nohCD4rwAsZ4Hwy3iRpUrXBDOvLqrew1rJJtES6Jz2V8e6l8dex
+ 0KEhR7qzTXtJQ==
+Message-ID: <sashiko-outbox-279065@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] drm/imagination: Don't hold queues.lock across
- drm_sched_stop() on reset
+Subject: Re: [PATCH v2 2/4] drm/imagination: Serialise the job timeout
+ handler with hard resets
 To: "Ryan Brue" <ryanbrue.dev@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-3-eb74ddfaa7a7@gmail.com>
+In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-2-eb74ddfaa7a7@gmail.com>
 References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
- <20261218-rbrue-suez-pvr-pre-reset-lock-v2-3-eb74ddfaa7a7@gmail.com>
+ <20261218-rbrue-suez-pvr-pre-reset-lock-v2-2-eb74ddfaa7a7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 05:46:15 +0000
+Date: Sat, 19 Dec 2026 05:46:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,84 +60,128 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/imagination: AB-BA deadlock in pvr_queue_destroy() on
-  reset_sem
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/imagination: pvr_queue_timedout_job() still races with hard
+  resets
+- [Medium] drm/imagination: leaked in_flight_job_count in
+  pvr_queue_timedout_job()
+- [Medium] drm/imagination: reset_count data race with newly created
+  queues
 --
 
-commit 3541286454166a2cea8c3f993c87e642bd8daada
+commit 47056b486c7c169c07ce308a3d282a00c2f8b7bf
 Author: Ryan Brue <ryanbrue.dev@gmail.com>
 
-drm/imagination: Don't hold queues.lock across drm_sched_stop() on reset
+drm/imagination: Serialise the job timeout handler with hard resets
 
-This commit moves drm_sched_stop() outside queues.lock during hard reset by
-collecting queues onto a resetting list protected by reset_sem, and takes
-reset_sem for reading in pvr_queue_destroy() to keep queues alive across
-reset.
+This commit adds a reset_count field to pvr_device and pvr_job, takes
+reset_sem for reading in pvr_queue_timedout_job(), and fails the timed-out
+job with -ECANCELED if a hard reset ran before the semaphore was acquired.
 
 > diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/im=
 agination/pvr_queue.c
-> index 6cf8081e2a1b8..09ec3692f6ffc 100644
+> index 15eb42326fd57..6cf8081e2a1b8 100644
 > --- a/drivers/gpu/drm/imagination/pvr_queue.c
 > +++ b/drivers/gpu/drm/imagination/pvr_queue.c
 
 [ ... ]
 
-> @@ -1472,12 +1484,19 @@ void pvr_queue_kill(struct pvr_queue *queue)
->   */
->  void pvr_queue_destroy(struct pvr_queue *queue, bool cleanup_queue_entit=
-y)
->  {
-> +	struct pvr_device *pvr_dev;
-> +
->  	if (!queue)
->  		return;
+> @@ -875,6 +877,22 @@ pvr_queue_timedout_job(struct drm_sched_job *s_job)
 > =20
-> -	mutex_lock(&queue->ctx->pvr_dev->queues.lock);
-> +	pvr_dev =3D queue->ctx->pvr_dev;
-> +
-> +	/* A hard reset uses the queue without queues.lock held. */
+>  	dev_err(sched->dev, "Job timeout\n");
+> =20
+> +	/* Keep a hard reset from stopping or starting the queue meanwhile. */
 > +	down_read(&pvr_dev->reset_sem);
-> +	mutex_lock(&pvr_dev->queues.lock);
->  	list_del_init(&queue->node);
-> -	mutex_unlock(&queue->ctx->pvr_dev->queues.lock);
-> +	mutex_unlock(&pvr_dev->queues.lock);
-> +	up_read(&pvr_dev->reset_sem);
-> =20
->  	drm_sched_fini(&queue->scheduler);
->  	if (cleanup_queue_entity)
+> +
+> +	if (bad_job->reset_count !=3D pvr_dev->reset_count) {
+> +		/*
+> +		 * The job is lost, but the reset didn't see it: the scheduler
+> +		 * had already taken it off pending_list.
+> +		 */
+> +		atomic_set(&queue->ctx->faulty, 1);
+> +		dma_fence_set_error(bad_job->done_fence, -ECANCELED);
+> +		dma_fence_signal(bad_job->done_fence);
+
+[Severity: Medium]
+Does this path leak queue->in_flight_job_count?
+
+pvr_queue_submit_job_to_cccb() increments in_flight_job_count and adds the
+queue to pvr_dev->queues.active.  pvr_queue_signal_done_fences() only
+decrements it for jobs whose done_fence is not yet signaled.
+
+Signaling bad_job->done_fence here without decrementing in_flight_job_count
+or calling pvr_queue_update_active_state() pins the queue on queues.active
+until context destruction, so every GPU IRQ re-processes it under
+queues.lock and a later timeout trips the in_flight_job_count WARN_ON.
+
+> +		up_read(&pvr_dev->reset_sem);
+> +
+> +		return DRM_GPU_SCHED_STAT_NO_HANG;
+> +	}
 
 [Severity: High]
-Can taking reset_sem for reading here cause an ABBA deadlock with
-drm_unplug_srcu?
+Can pvr_queue_timedout_job() still race with a hard reset before taking
+reset_sem and after dropping it?
 
-pvr_ioctl_create_context() holds drm_unplug_srcu via drm_dev_enter() across
-pvr_context_create().  If init_fw_objs() fails after queues are created
-(e.g. invalid static_context_state from userspace), the unwind path calls
-pvr_queue_destroy() and takes reset_sem while drm_unplug_srcu is held.
+drm_sched_stop(sched, NULL) walks pending_list without job_list_lock,
+clears s_fence->parent or frees signaled jobs, and only calls non-sync
+cancel_delayed_work(&sched->work_tdr) afterward, so work_tdr can pop
+bad_job concurrently before pvr_queue_timedout_job() takes reset_sem:
 
-Conversely, pvr_power_reset() holds reset_sem for writing and calls
-pvr_device_lost() -> drm_dev_unplug() -> synchronize_srcu(&drm_unplug_srcu)
-when a hard reset fails at err_device_lost:
+CPU0 (hard reset)                 CPU1 (work_tdr)
+pvr_queue_device_pre_reset()
+  drm_sched_stop(sched, NULL)     drm_sched_job_timedout()
+    walk pending_list (unlocked)    list_del_init(&job->list)
+    free_job(s_job) -> kfree()
+                                    pvr_queue_timedout_job(s_job)
+                                      dma_fence_is_signaled(
+                                        s_job->s_fence->parent)
+                                        <-- use-after-free
 
-CPU0                              CPU1
-----                              ----
-lock(&drm_unplug_srcu)
-                                  lock(&pvr_dev->reset_sem)
-lock(&pvr_dev->reset_sem)
-                                  lock(&drm_unplug_srcu)
+If drm_sched_stop() clears s_fence->parent and detaches s_job->cb instead
+of freeing s_job, pvr_queue_timedout_job() either dereferences NULL before
+down_read() or signals done_fence with no callback attached, leaving
+s_fence->finished unsignaled and bad_job leaked.
 
- *** DEADLOCK ***
+Dropping reset_sem before returning DRM_GPU_SCHED_STAT_NO_HANG also lets
+drm_sched_job_timedout() reinsert bad_job onto pending_list unlocked.  A
+hard reset in that window makes pvr_queue_start() overwrite the non-NULL
+s_fence->parent (leaking done_fence) and double-complete bad_job.
 
-CPU0: pvr_ioctl_create_context() -> pvr_context_create() ->
-      pvr_context_destroy_queues() -> pvr_queue_destroy()
-CPU1: pvr_power_reset() -> pvr_device_lost() -> drm_dev_unplug() ->
-      drm_dev_synchronize_unplug()
+[ ... ]
 
-Both the ioctl thread and the GPU reset thread then hang in uninterruptible
-sleep, wedging reset_sem and blocking device unplug.
+> @@ -1410,6 +1430,8 @@ void pvr_queue_device_pre_reset(struct pvr_device *=
+pvr_dev)
+>  	list_for_each_entry(queue, &pvr_dev->queues.active, node)
+>  		pvr_queue_stop(queue, NULL);
+>  	mutex_unlock(&pvr_dev->queues.lock);
+> +
+> +	pvr_dev->reset_count++;
+>  }
+
+[Severity: Medium]
+Can pvr_dev->reset_count++ race with a newly created queue submitting a
+job?
+
+pvr_queue_create() does not hold reset_sem, so a concurrent context
+creation can add a running queue to queues.idle after
+pvr_queue_device_pre_reset() drops queues.lock:
+
+CPU0 (hard reset)                 CPU1 (create_context + submit)
+pvr_queue_device_pre_reset()
+  stop queues; unlock(queues.lock)
+                                  pvr_queue_create()
+                                    add running queue to queues.idle
+  pvr_dev->reset_count++          pvr_queue_submit_job_to_cccb()
+                                    job->reset_count =3D
+                                      pvr_dev->reset_count  <-- data race
+
+Besides the data race on reset_count, a job submitted before
+pvr_fw_hard_reset() can capture the post-reset reset_count, defeating the
+mismatch check in pvr_queue_timedout_job().  Taking reset_sem for reading
+in pvr_queue_create() would prevent new queues from starting mid-reset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rbrue-suez=
--pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com?part=3D3
+-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com?part=3D2
