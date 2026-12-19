@@ -2,76 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC80606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 18:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C944E606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 18:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJpAa5up
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=volbbUEM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8BA5310E7B9;
-	Sat, 19 Dec 2026 18:32:04 +0000 (UTC)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40E2A10EC29
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 18:31:58 +0000 (UTC)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b970c6b56eso1454557a91.1
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 10:31:58 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C8AA10E7AA;
+	Sat, 19 Dec 2026 18:32:11 +0000 (UTC)
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com
+ [209.85.215.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A62510E7AA
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 18:32:03 +0000 (UTC)
+Received: by mail-pg1-f176.google.com with SMTP id
+ 41be03b00d2f7-cc751eddf25so2194230a12.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 10:32:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797705118; x=1798309918; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797705123; x=1798309923; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QrfwWXMaMsXZ3ZCOYRMQ3SM4ePqjsG8N8cBBtepjaTA=;
- b=gJpAa5upnV3pzxTsT0eMZJPsjf8+x4yfJFpUUgpHAxW+oyf8OaPfnaAuYxEnXitj54
- uwBgw0a3pWIYn1IUcRrwF/z04scB0EVIyzjXPi+cxWgcNe4B7VIhcJk4Um+1omzUqwc5
- klOhtMi0fSe2COrUHkU3KjjqEPIWo3rKNVam08govEt+O7VITzJsVFYmEaXhBd2tLZtj
- MtwuT8ooGN7WOrYpRt0fR8PGemPzyqZGklIiKMHa/D5GdZ+fa7Ge13SHrmesSbvSNI80
- z+2vx06Uk/KvF63M8CoDsKblKBjjUnky7qnhd4Hs4yF0Ug+yQ4DbR5DDHazd/LdxDP6X
- FePA==
+ bh=kdcOdWpmBsWUb6EMW6NCH7cSbr8R4nubujLjZ4f/Dws=;
+ b=volbbUEMOpHqN8r1gOkMcOxrLKcGiCDb+/ft8CdQoEIH4G0pDChX/2sug79yz6GYDT
+ aJxhnl7V2xTGdKj5Zk+6YZJ7avGtx1X1/iWUmQM9qTDbJ4ZqExG6yYNa5xzPlZJOj9l+
+ uNiTbHsNzJ+XzZvnv40czV60FjnGlFcgh/NipkzLCFvCzOQDwWzNStbOR253PMd55KH5
+ wr4TwuKkDoQrHpJGKmC4BNYrvWENuM0XjArAJXyjfSHu34KU4zUfrpvAdiVUSJZ1ecp0
+ XsAImk0Nx5vttX4C0fInTX51G6UW68DsIF63r4HCHkBAIOFkv6qmTbU909T2LTZTQPiD
+ LDSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797705118; x=1798309918;
+ d=1e100.net; s=20260707; t=1797705123; x=1798309923;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QrfwWXMaMsXZ3ZCOYRMQ3SM4ePqjsG8N8cBBtepjaTA=;
- b=vPs+MIYpAE+reS6WtPVqvR7r9GfrrKKxmg3oP8zCsU3CCEbK3QAkjujiMHaqcZmIC7
- RReGY1xc9TIjDbTVbR7IHPuwQmistiEr8em8gg6xIF1SqO39R0731MNsBh2cInWAFXuL
- Rt03fzdgYSV68Zikla8vSp4pDJVCxFUL19PErzxiZm2bdpHd3jHK5XOgtMxl5sHUUJYD
- 4bIviAcxQ2Tkgg3esY99AZIfOa5/emtUh+BhJENVAnWIgvYHBFQB7aU+ze8Z++mjES3s
- /oRzld0Kt0BQa2DptmVUb7xaqZot8Pkut4oEnjtXboc0ysXXrsvXjifHatX8oI1dxl+/
- qqGg==
+ bh=kdcOdWpmBsWUb6EMW6NCH7cSbr8R4nubujLjZ4f/Dws=;
+ b=DCrO6Q58f/6jQ4GoxJVSWIksII47n0R8O7+DjC28CV4nyTiNRP5ujphjtsjm/STQGv
+ gIIyeXooop87XH7YRVDSODEUii1//cNOeMQnXVK+TSBmRyyP2tLCeiNKG7cZksPVIYd+
+ EWl9XqSCev6k/EV2r4Sbdk2XNOW5PIrudJjdVI73s10t6jQzdaW4wIJJeYwrV1QjdDnl
+ w4i1gqfypLAcYj3ZlEGijxdBWXMuE9yOuNLUvvkKzG6TGrEwz7N0oCuqE8QFByEMGheY
+ S6jDWbKJia//huGh2AWm9oYGi1Zt++I8IYGmvy2cbEx7C5rsOLFPTAP+lMsL2mhK3HPL
+ 8ACw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH8EWC/iPoozcc5cVSUmdP6HeBR6ieiigxA8ricHcywlzKkAq4lmeQcPc8/OBQ/Crm88URrEJfdxYc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEEsSF5RXgxwcCbSr1J2BGD1s4p+T86sFXcJSE2bHH8hZP7JY22
- A8QUVfJhvf2xuV6yrskhutHzaRKek4zCXoC3JaeGSrrbGMEJvszquOkgfhL/bAQp
-X-Gm-Gg: AZFdTZf/U4pgKQOCvrZ70ysMet0h/qdo9whlCNq2Gx3DC9pdkRrn9XyNwjcIc+hF8jn
- uQNlQ2cw7YuH42LsScy7xUHqcTq5x30F/WNZhM33A884rfni9FGm07tYYDNCZi/h33S2RJioRqt
- 9NusiPQtl6w48hCuWFwFm9iSk7kpK33HOQDNi/pcCWkP1B8cP28E8gz4fqfO6o0miuryWQ7kZnm
- n6tpqntInVbQvTyQgbkQar2NtDvdGoslf+kWmCwWGM6tMbDSB+OZJPH9u5LaD/RbJTI0WxVAS0B
- K+o51CtcGAF/n0swbGU0a0N4Nx/gNHwJSAdKu26JUD6AoPFCYTcB92k6d27K+TEbBXVu+ENpBGd
- jHvtEyHbaQyDddZHKd0BBe94lfrP5+gMNcxVgRC7f0hcZdQMAk+DVqZIPlroIVcMHRlrK7BVNvE
- in/TTguQp6OsWvrYy2JJml0OKZ3HBkT9uCjz1H71NfibdK8UD6C4CGotnoJBAURBgczCMKd4gja
- hru1JoXB9VKgdP0Ms8wv3NI2N7PBOr7nGTF185LMFT6kspa7W0cEWRoCuLo+AQdBqHHSnVC0s3G
- 9IQBQh1YoSiKJ4nKHdMmAiZc0bOpTKxMM4Mjk7sfnM3b0eSajIDrFmm2fPFH3DmgK7hsmDpVeA=
+ AL+hErEIThjt44Odc1cbNqAuDRFPCHmmAxAFiiixv39/IJlXb4jBEW5GVQmNEQqmR31C+w7fUoxb66WtUnc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHiTGy9wzrTdg575uVU0pvRZ0EOXV45woSwrBj5EYfu/U0TohGU
+ eh/M9hGHRg5TUvYFbsqgLJnhrggqDdjkZPx/m5Q/awfOKCUBHX5b+rDp
+X-Gm-Gg: AZFdTZdFhNGBwIaaqr3n/HrSTAhFdk6thmleiFfI9y9Zlz+T7XbLXbtzc4v5CLtSh8C
+ iQWgEwQX7X6gXoXe6tfIwRnwau2GuRRYd2p4zZTppc/XXM80REFn3zoflI2rumnLu8+rXzHnh+7
+ fHkZHs9h/pcBL9ee0PULS0/jPkkVQ0QSUmcBrhs2S14MRaIthcmoyZx56hmes/f7qkcG3wqV6GT
+ 0AH9G0oa40N1yl7R9TSbS0fQFuhvekvO6L7SK79BIydmqnJ6Nj0HmqGuap8BCp7uWOX27VdgDsr
+ tb/WH9BZDYfzU+f9w8l7VoKNGxb+o4wi+N8G6iksGeYPEJqU9DYCAyp11BFJ2ORSKilZbQJglK9
+ HJ8MZxralA3WWT0erO2UVDDwXE5gmpFjhKPX5GdPW3wzlcno9WsvgJMDUMppL01kTXEY89oGAtb
+ cWJSJR6iQg1LSNECJASjf7qIktB+Za2ezpWzMQnCwaoHriPpWGXWp74yTpyeawhnTqWLz2Ozv4w
+ F7ElQWPcT8FqnNC0LxZF40FedKtJ6Wf7+G83GJia3nwLrhhD9ZsOULZwNXZKokAtjCutgHGcYxw
+ s9KyPDFq/eAettI9DADIBc4NfqP4P3ftxi29Vlt0NxelLh9dRA7i4l7EDJHupX8RDxinYZecig=
  =
-X-Received: by 2002:a17:90b:5903:b0:3b9:7cd0:2eac with SMTP id
- 98e67ed59e1d1-3b9b3878b13mr1956614a91.9.1797705117552; 
- Sat, 19 Dec 2026 10:31:57 -0800 (PST)
+X-Received: by 2002:a17:90b:2d84:b0:3b9:5a39:fd2b with SMTP id
+ 98e67ed59e1d1-3b9b34b854amr1807450a91.9.1797705122802; 
+ Sat, 19 Dec 2026 10:32:02 -0800 (PST)
 Received: from IdeaPad.tailceb3a3.ts.net
  ([2401:4900:1c52:7e2d:ae38:cc9:dee9:6aea])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9bd24664csm1524579a91.2.2026.12.19.10.31.55
+ 98e67ed59e1d1-3b9bd24664csm1524579a91.2.2026.12.19.10.31.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 10:31:57 -0800 (PST)
+ Sat, 19 Dec 2026 10:32:02 -0800 (PST)
 From: Daksh Sahni <swizzguy76@gmail.com>
 To: karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
  ogabbay@kernel.org
 Cc: lizhi.hou@amd.com, dri-devel@lists.freedesktop.org,
  linux-api@vger.kernel.org, Daksh Sahni <swizzguy76@gmail.com>
-Subject: [PATCH v2 2/3] accel/ivpu: Restore DRM_IVPU_BO_MAPPABLE enforcement
- for mmap
-Date: Sun, 20 Dec 2026 00:00:14 +0530
-Message-ID: <20261219183015.155097-3-swizzguy76@gmail.com>
+Subject: [PATCH v2 3/3] accel/ivpu: Reject imported BOs as preemption buffers
+Date: Sun, 20 Dec 2026 00:00:15 +0530
+Message-ID: <20261219183015.155097-4-swizzguy76@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219183015.155097-1-swizzguy76@gmail.com>
 References: <20261219183015.155097-1-swizzguy76@gmail.com>
@@ -97,55 +96,38 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The uapi documents DRM_IVPU_BO_MAPPABLE as "Buffer object can be mapped
-using mmap()" and the mmap_offset returned by DRM_IOCTL_IVPU_BO_INFO as
-"0 in case the BO is not mappable". The driver used to implement this
-by creating an mmap offset only for BOs with the flag.
+DRM_IOCTL_IVPU_CMDQ_SUBMIT requires a user-supplied preemption buffer
+to be non-mappable and enforces it by checking DRM_IVPU_BO_MAPPABLE.
+Imported BOs never carry the flag, yet they stay CPU accessible: a
+dma-buf from another driver is mapped through its exporter, and a BO
+from DRM_IOCTL_IVPU_BO_CREATE_FROM_USERPTR is backed by the caller's
+own memory. Both pass the check.
 
-Commit 8d88e4cdce4f ("accel/ivpu: Use GEM shmem helper for all
-buffers") moved BO allocation to drm_gem_shmem_create(), which always
-creates an mmap offset, and replaced ivpu_bo_mmap() with
-drm_gem_shmem_object_mmap(), which does not look at the flag. Since
-then every BO can be mmapped, both through DRM_IOCTL_IVPU_BO_INFO and
-through a dma-buf exported from it, and BO_INFO never returns 0.
+Reject imported BOs, which include userptr BOs, as preemption buffers
+so that the documented requirement holds for every BO type.
 
-Commit 0bf37f45d5c4 ("accel/ivpu: Add support for user-managed
-preemption buffer") relies on the flag: a preemption buffer passed to
-DRM_IOCTL_IVPU_CMDQ_SUBMIT is rejected if it has DRM_IVPU_BO_MAPPABLE
-set. A BO created without the flag passes that check and can still be
-mmapped. This does not cross a privilege boundary: the preemption
-buffer is mapped read-write in the submitter's own NPU context, so the
-submitter's jobs can already write to it with VPU_CMD_MEMORY_FILL or
-VPU_CMD_COPY. The flag is simply not doing what the uapi says.
-
-Treat a native ivpu BO created without DRM_IVPU_BO_MAPPABLE as not
-mappable: refuse mmap and report mmap_offset 0 for it, as the driver
-did before the switch to the shmem helpers. Imported BOs keep going
-through the exporter, which owns their CPU access policy.
-
-User space that mmaps a BO created without DRM_IVPU_BO_MAPPABLE now
-gets -EINVAL. The Level Zero NPU driver only mmaps BOs it created with
-the flag.
-
-Fixes: 8d88e4cdce4f ("accel/ivpu: Use GEM shmem helper for all buffers")
+Fixes: 0bf37f45d5c4 ("accel/ivpu: Add support for user-managed preemption buffer")
 Signed-off-by: Daksh Sahni <swizzguy76@gmail.com>
 ---
- drivers/accel/ivpu/ivpu_gem.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/accel/ivpu/ivpu_job.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
-index b62c9dd00504..009af74b7382 100644
---- a/drivers/accel/ivpu/ivpu_gem.c
-+++ b/drivers/accel/ivpu/ivpu_gem.c
-@@ -353,7 +353,7 @@ static bool ivpu_gem_is_mmappable(struct drm_gem_object *obj)
- 	if (drm_gem_is_imported(obj))
- 		return obj->dma_buf;
+diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
+index 3d1ba1aa7eea..8a866a5b9860 100644
+--- a/drivers/accel/ivpu/ivpu_job.c
++++ b/drivers/accel/ivpu/ivpu_job.c
+@@ -874,6 +874,11 @@ ivpu_job_prepare_bos_for_submit(struct drm_file *file, struct ivpu_job *job, u32
+ 			ivpu_dbg(vdev, IOCTL, "Preemption buffer cannot be mappable\n");
+ 			return -EINVAL;
+ 		}
++		/* Imported and userptr BOs stay CPU accessible regardless of BO flags */
++		if (drm_gem_is_imported(&preempt_bo->base.base)) {
++			ivpu_dbg(vdev, IOCTL, "Preemption buffer cannot be imported\n");
++			return -EINVAL;
++		}
+ 		job->primary_preempt_buf = preempt_bo;
+ 	}
  
--	return true;
-+	return ivpu_bo_is_mappable(to_ivpu_bo(obj));
- }
- 
- static int ivpu_gem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
 -- 
 2.53.0
 
