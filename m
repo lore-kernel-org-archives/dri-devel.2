@@ -2,53 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7585A606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9B2606A32F
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 15:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=RfVT1ZQu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laZBjcFD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D0BA710EB84;
-	Sat, 19 Dec 2026 15:21:33 +0000 (UTC)
-Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0F3210EB84;
- Sat, 19 Dec 2026 15:21:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
- s=key1; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject
- :Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=s8glJvA8qCeFv5bPAceQIJveF8oiH8DbrDGFYDNVp7E=; b=RfVT1ZQuAOrFWaBWlatdYnPL7a
- ZNHWMTunIrrGcyUbHGWRj5IEHLSK5OgIN/3GeXLsEPFXWrJb9/oMgJ+qijUI73ymtzNdxq3vS4IAH
- HuIQvqpxynREFXD+jUZigc9csA3CqVW+A/gxRWxN64So+36gUZydw4Z76CxDNRV+gOA3ln+/WCaxR
- 3uR0PAxoQVIv8fd34g7u3g/uKlUWsM2iR3nsM4y0pDHw+SaAPAEpi53qFD7yM2qCWlsFPbIP/TPJg
- 1BNLVATTgOBjPCoI2B6or1ILEhlUjacxUHoY3xIUjf9dQXSgAF6H6lm3EzyJBlz2y6vAMV0DQ/kjY
- 0ZTSwfzQ==;
-Received: (helo=countzero) by io.pong.be with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xewFR-00000001ktq-3noZ; Sat, 19 Dec 2026 15:21:25 +0000
-Date: Sat, 19 Dec 2026 10:21:24 -0500
-From: Ward Vandewege <ward@jhvc.com>
-To: "Belgaumkar, Vinay" <vinay.belgaumkar@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- badal.nilawar@intel.com, daniele.ceraolospurio@intel.com,
- rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, uma.shankar@intel.com
-Subject: Re: [PATCH] drm/i915/gsc: re-enable GSCCS idle messaging on reset
- and S3 resume
-Message-ID: <ayag9I8duURFKpbc@countzero.vandewege.net>
-References: <20261213230650.8363-1-ward@jhvc.com>
- <1522be42-dce9-4e36-8b7b-bdde1826e277@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id F1E3D10E1B6;
+	Sat, 19 Dec 2026 15:28:47 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C39B810E1B6
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 15:28:41 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7E6B840644;
+ Sat, 19 Dec 2026 15:28:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DB8E1F000D9;
+ Sat, 19 Dec 2026 15:28:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797694121;
+ bh=mejJXa+7vpnZOxhlKLlKAlRvjkrnL5rXhZfQAQt748Y=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=laZBjcFDGCYTWPLAdadqnnCqTrV5yKubIgFRuoJsOeUfxP2mbUpb1RSWj5e3ZjWuH
+ MjfCziUIAXiFtVT5KeGNiEQWHHxJWj70al3p4eBIMFXh3Zmpc2DvgSrj60X0imonVi
+ GjiuSmRWuQoJH4A812stF7KANNvUmfI5Sicb/0JVgWQn1vwYpy+MIHaAB0DqTUG91t
+ yGuJMG9WjsJU6mzgWyjWabYCpxFuo9rqBQevnptMXE58l8tBzFKMuwHN5pFYv33Bt9
+ 1oUkd75ju8hxriP6bz3juhrKbKQi8HuudqPyy25RBA5BslESQqWjv6s9DoM5amLbWv
+ TSeDgii9klaTg==
+Message-ID: <sashiko-outbox-279601@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] drm/msm: drop the CTM modeset hack from
+ msm_atomic_check()
+To: "Beat M. Liechti" <beat@softbase.tech>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-3-bc2ca86ca387@softbase.tech>
+References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
+ <20261219-dpu-no-resource-swap-v3-v4-3-bc2ca86ca387@softbase.tech>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1522be42-dce9-4e36-8b7b-bdde1826e277@intel.com>
-X-URL: http://jhvc.com/
-User-Agent: Mutt/2.2.13 (2024-03-09)
-X-detected-kernel: by mail.pong.be: No match
-X-Clacks-Overhead: GNU Terry Pratchett
+Date: Sat, 19 Dec 2026 15:28:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,43 +51,83 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 09:26:45AM -0800, Belgaumkar, Vinay wrote:
-> > diff --git a/drivers/gpu/drm/i915/gt/intel_workarounds.c b/drivers/gpu/drm/i915/gt/intel_workarounds.c
-> > index a2f00fc8589d..86b4df3ec725 100644
-> > --- a/drivers/gpu/drm/i915/gt/intel_workarounds.c
-> > +++ b/drivers/gpu/drm/i915/gt/intel_workarounds.c
-> > @@ -2227,6 +2227,17 @@ engine_fake_wa_init(struct intel_engine_cs *engine, struct i915_wa_list *wal)
-> >   				    CMD_CCTL_MOCS_MASK,
-> >   				    CMD_CCTL_MOCS_OVERRIDE(mocs_w, mocs_r));
-> >   	}
-> > +
-> > +	/*
-> > +	 * To allow the GSC engine to go idle on MTL we need to enable
-> > +	 * idle messaging and set the hysteresis value (0xA = 5us as
-> > +	 * recommended in spec). Program these via the engine WA list so
-> > +	 * they are re-applied across engine resets and S3 resume.
-> > +	 */
-> > +	if (MEDIA_VER(engine->i915) >= 13 && engine->id == GSC0) {
-> > +		wa_masked_dis(wal, RC_PSMI_CTRL_GSCCS, IDLE_MSG_DISABLE);
-> > +		wa_write_clr_set(wal, PWRCTX_MAXCNT_GSCCS, IDLE_TIME_MASK, 0xA);
-> > +	}
-> 
-> Thanks for the patch. This is not a WA, so does not feel appropriate to move
-> the programming here. We can keep the call in engine_init__pm() as is and
-> just call additionally from intel_engine_resume() as well. That should fix
-> the S3 path (we will need to make intel_gsc_idle_msg_enable() non static).
-> We don't need to worry about the runtime D3Cold path, I believe.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/msm/dpu: DSPP PCC and GC left enabled in hardware when
+  DSPPs are released
+--
 
-Thanks for the review! I just sent v2 keeping intel_gsc_idle_msg_enable() in
-intel_engine_pm.c, exporting it, and calling it from intel_engine_resume().
+commit 6db3292e9306ae662b420fc381bc57bc919ab47f
+Author: Beat M. Liechti <beat@softbase.tech>
 
-Thanks,
-Ward.
+drm/msm: drop the CTM modeset hack from msm_atomic_check()
+
+This commit removes the CTM modeset check and allow_modeset override from
+msm_atomic_check(), leaving DSPP modeset decisions to
+dpu_crtc_check_mode_changed().
+
+> diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_a=
+tomic.c
+> index a8babf1dbe0d3..7b480981becc5 100644
+> --- a/drivers/gpu/drm/msm/msm_atomic.c
+> +++ b/drivers/gpu/drm/msm/msm_atomic.c
+> @@ -185,22 +185,7 @@ int msm_atomic_check(struct drm_device *dev, struct =
+drm_atomic_commit *state)
+>  {
+>  	struct msm_drm_private *priv =3D dev->dev_private;
+>  	struct msm_kms *kms =3D priv->kms;
+> -	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+> -	struct drm_crtc *crtc;
+> -	int i, ret =3D 0;
+> -
+> -	/*
+> -	 * FIXME: stop setting allow_modeset and move this check to the DPU
+> -	 * driver.
+> -	 */
+> -	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
+> -				      new_crtc_state, i) {
+> -		if ((old_crtc_state->ctm && !new_crtc_state->ctm) ||
+> -		    (!old_crtc_state->ctm && new_crtc_state->ctm)) {
+> -			new_crtc_state->mode_changed =3D true;
+> -			state->allow_modeset =3D true;
+> -		}
+> -	}
+> +	int ret =3D 0;
+> =20
+>  	if (kms && kms->funcs && kms->funcs->check_mode_changed)
+>  		ret =3D kms->funcs->check_mode_changed(kms, state);
+
+[Severity: Medium]
+Can releasing a CRTC's DSPP blocks during a modeset leave PCC and GC
+enabled in hardware?
+
+When an active CRTC with CTM or GAMMA_LUT enabled performs a modeset that
+clears both properties, dpu_crtc_assign_resources() releases the DSPP and,
+after commit "drm/msm/dpu: clear stale mixer state when reassigning CRTC
+resources", zeroes cstate->mixers so hw_dspp becomes NULL.
+
+_dpu_crtc_setup_cp_blocks() is the only caller of setup_pcc() and
+setup_gc(), and it skips the mixer when hw_dspp is NULL. Neither
+dpu_crtc_disable() nor dpu_encoder_helper_phys_cleanup() disables PCC/GC
+or stages a DSPP flush on teardown.
+
+Because each DSPP sits directly downstream of its paired Layer Mixer, the
+stale color matrix or gamma LUT stays active and corrupts displayed colors
+until DPU power-collapses or another commit reserves and reprograms that
+DSPP.
+
+Disabling PCC and GC and staging a DSPP flush during CRTC teardown while
+the old hw_dspp is still known would avoid leaving them active.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-dpu-no-res=
+ource-swap-v3-v4-0-bc2ca86ca387@softbase.tech?part=3D3
