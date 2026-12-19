@@ -2,79 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54501606A33C
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBB5606A69C
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 21:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSJP2F81
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFE6Ntgr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B41910E771;
-	Sat, 19 Dec 2026 21:39:28 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D57010E708
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:39:22 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bd8494ac86so17081035e9.1
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:39:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 849E710EC4A;
+	Sat, 19 Dec 2026 21:39:35 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7CB8010E7CF
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 21:39:25 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bd85564de9so24503865e9.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:39:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797716360; x=1798321160; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=ke60B+Z5PQ9xJByI3lLUY1nAbLDVeLRL20I+y3KPsCA=;
- b=BSJP2F81sztCZpHNtPoiL8LUO4bYRS2hH+sxfHvoKDIRDqaUOxfgnYmSzKR6NTTt+Z
- w2/HZ1ZsPCLQj2IAJVoSzUQqHc0OKRCJFugIRW1F/c9/SVMWb/IZSJQHSehmjTCmh9oG
- yJ0c2+gXZAwfAMiGdoUUaibBcYPxDr1REus0k00nlKPDU+ZqmGdm/WyVyKak5KMzq8d4
- BIaACYKyRMm2y0e94TrwglKvEDHqKGcIpt2InabaqgON9OT4W1V8ga1TKpXraiXrLnGr
- ksE41uk1Cmf/CpVFov0HwBiStnpboJNQiiTCMr9vPXNYDB71vG22PhP1Dr0y8z06T3kS
- nZ0g==
+ d=gmail.com; s=20260707; t=1797716364; x=1798321164; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uFqAlXK5HcaA6yeq04JnNBs6dwi4fPgkL54CsVhYBEg=;
+ b=yFE6Ntgr2dwq7V3gxbUwL94EDm8CDSrWX9GquiihUrfZa7CpQ/VYK/pu+3oq5ls8MZ
+ 129jw7umMcLyLOkyGB/p5I1Bj7GiH3vklhRVOhyIRvq3gfswc4Ojke4CAUPUlEgSPCVl
+ oYbyobQnELFyziqF11OI3Qs5kNQoIBRoKbUs0NEZja9LhwRQhivbEFtrUXFcSnPfUJMi
+ s8rTmEWWw3pggxt+6vOKS5NPATg5TGZG+9R9brC2FoZ0aRwn02CiJQRKPbMCVIrREcsg
+ LB9Zjf8D/YT70X0r0eqQ/GXp4/0laBzq6u0nLSGNdpIG82qc6Gg6EEjSJydd0fG2rp5q
+ mWfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797716360; x=1798321160;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ke60B+Z5PQ9xJByI3lLUY1nAbLDVeLRL20I+y3KPsCA=;
- b=rU9QC6s5kNnIcdxz66oLKyAjev0JjQ4b4b7Dw3TxeI+H17x7BVJyuacz3IOqrIYvdS
- nZe5ju88pRoxbXeEbBH56K12SpopNxOpCsu9O2+KcCFAt3bEov2QBUZcWemWoYgNeIoV
- 3QAPuUmtYZKlbXpCWVA0whK6PeUR+Fo+ffKHNlC5J8uAbWTNDW98VSBkPQk+KqNdlFeb
- 4IJv9Ke6VtbFGAk9TldJ/tdCIUkAZlwUn35xMUnnxFNOFMn6Gkgo5VC6XNZqldYY+nZ9
- j1lrroRfYfxbAPKG0Drag/aq8sGGSm+CHqfUIS3WOyzfj8nYFqh0U+JadKMsjgxMMWJe
- uXjw==
+ d=1e100.net; s=20260707; t=1797716364; x=1798321164;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=uFqAlXK5HcaA6yeq04JnNBs6dwi4fPgkL54CsVhYBEg=;
+ b=v0WRmk2uiwcs61HmX4pCn/cJBQek6nCFZSh+5VLEy/jAWsP0/TgYuklshf1EXpYysA
+ DhrvEnRY+5aR3kqYRxfvQX/Gyc+RarNSwLTazr2GLB5rhXIDtkDMmj4QCYx7snCa+3rh
+ pgF4klEJ5MGr48DWheEpR+/NoVnSwS44tlr7Q9fPq8dk06KGuFZ0HD2oqKYyn8tcfMZV
+ 5/fOuU6P5bh3hbt8CR+I/1aY9ZLopBShOeR/yiBmjE+XJb52RKz2zui1k52syi2oKT60
+ tkMNH31PuKoBjeo/8BaEIqv/ZZ4guZqDgswPByeWsBDdHZRqUUnaK+4KEyU6sVGWZgjb
+ BBsg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFSTeRe/8s2y3Jw6WpNLrWIgb8dee02dWJly/pzjUf9kHdlQx3Jq0eauTjAn47tTNs62b652LksiLw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGghyyDmQ9633+jo3WJHfdRpbqPMl7+tdxkDKP+6bjiZ5WRy0Z2
- 87fedNogjyZCGKnRGQjPJW6rFkvivsoKra+DoRIy2hbn0f6ZMEinCqj1
-X-Gm-Gg: AZFdTZf5/ysvbapwixIZc5vA3+6RHbMWYyoT3JFZBvhyKC7fA1iEIF91PcGA1rswSwM
- aos49F2CWX2lIGUfR/CbMkLeBwi8U6t5VNMGZk48rNan/eMqCEmCM6HZ1bV7Fs+OJ+Y21dD4hDm
- Atkasal7iqiopAH1BmuGcccBE8Nf0JxCeTLloQhx+sONJqct2uZWoGtzOExe2c0PwsDPnCKiChv
- xjFDl6DJuj8UfZ9IjgPnfek12AxOTxNC13u345z9ritZbjsO4aBRa0ybeXAzgRgKe89H3848JUB
- fcdj4MTY+47jkg/Nx/tynLzu6c5AQTew+RKg+ktujqrPOLHYlre8j/QuOWTvc7vgJVC454764K2
- C4jRCBFv7L0q/T1lyV8J4eG8zwpt9BFImsQMd/teRambg3nFvpHbZssN4t41959/ks3NAQdS1XH
- 2On26qsjSyPwqGzFW5TgJ4wER/ZgFRv6YiwIQBlyQioZf4z9fuSjL25lOaCNIrh67KdQT4DvR2b
- HtchNxzxtHMsVNz0Tal8Av/bXWywvPiQJkfgjAzS4xm7bRTfRlEJqP9610o9j2DKhNNm3s9Nka8
- I228mA5o9t6Ww2FDGLiHyYef5WZY38Q9U+A/a89eOWr6AS4oOF8SmHC818j+ouRs+QncilwyUXL
- rE9ksA4pYmieel80+8fWU1vOZvC92EQuYeYSuLnalPFH7V27j4oTaV2vckrQgTXt+PUF+sOgt
-X-Received: by 2002:a05:600c:34cc:b0:4bc:6f51:e8cd with SMTP id
- 5b1f17b1804b1-4bdb24eeea0mr43854965e9.1.1797716360312; 
- Sat, 19 Dec 2026 13:39:20 -0800 (PST)
+ AL+hErH0kbfYETcPGu61SDAzSO9DQXdWZJaVDW+TahtcoRQg8ijT6fDSO8x2NDi/i6WpUjrf6FbRSykGEDo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHDh9maEMQ1P2oFCWieQIyMFPsa6SwS5rIQCiLaB8HuyllB7ZC3
+ Q0+q/0YqTxkHdEg4BmhmdcRJmH8NeEChEFXsBWccqiajK9SokQNMuBtE
+X-Gm-Gg: AZFdTZeKYsEZpTLGvafPBXW44J0wP0guwJ39llf/USVLpbzPeR5nB2hRkYXMUD3gEJZ
+ bvfbhO582BJ3D7OZKACWxv/p34wQN6FdbBPTbLA5eSzNh4d6QG+UyjIRI5btrNuH33dkRI0qYOw
+ tnM0A3dKW+sPJudqjZfxcEmP9Y17YMvju3awjMxOLyFnpOAOxmAxlfkX9fFejeSzfg9LC7PaqFv
+ cJEbFe3oClsYf9Kiev5JCkh15DJhkiHvzJcETarg6qazVm35Jn0tAa+qNNug9hDH5JmaGztZRJH
+ N9AVT1Ish8AtWEHXA7Plv1ksXCxUPvipdXCGS5y/W52UuZ1cjrJEMkLlqxVFDjjx/Ch4FAVORT8
+ FjoYWIljyJfDnU9f0aJX/GomphigZKZwwger3lOXcmwnkZoqcNSaVorzWTMR/Ht0j8bnZ96f5+s
+ 32CWISLOe7gMjms0veTaoMxiCyUzZleFdI/BMDbfzha//xG7aYxWHXnQfWwGMv407aCUKAcuqV0
+ IiRX9QLa2o6ZLJHCory2ulhVyR8xXtF23hOuA8QmrXhl8ruETdbpF41xva6GXWQ43Y0Qnsdbql4
+ 9zFknLovn7flTmLz+RoTSSKIuxe0nTqY6NjO2cuJ7Ph2uiiwNa/j5RcRwSNULChbeA5iAambKqV
+ ryZFOr+gKAHE5N8YcrHowYnD9OtkBfOrYgzpTB7oEqor1UUWiosEpUBc6odA6iPc0QXODh+nD
+X-Received: by 2002:a05:600d:82c4:b0:4bd:a234:fc32 with SMTP id
+ 5b1f17b1804b1-4bdb253d3cemr46885115e9.6.1797716363789; 
+ Sat, 19 Dec 2026 13:39:23 -0800 (PST)
 Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at.
  [80.108.121.211]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4ed232sm85790225e9.10.2026.12.19.13.39.18
+ 5b1f17b1804b1-4bdae4ed232sm85790225e9.10.2026.12.19.13.39.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 13:39:19 -0800 (PST)
+ Sat, 19 Dec 2026 13:39:22 -0800 (PST)
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Subject: [PATCH v2 0/7] drm/etnaviv: Report GPU clock changes to userspace
-Date: Sat, 19 Dec 2026 22:39:11 +0100
-Message-Id: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
+Date: Sat, 19 Dec 2026 22:39:12 +0100
+Subject: [PATCH v2 1/7] drm/etnaviv: Don't set up a GPU on resume that is
+ not initialized
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TV0BUw8+R+GQ223sImCtqXRE
- P7diiaePL7JzLwZAnvhAIdiBs9JgoxDBtoUYHo9dIxiMwOV1CilGuQ46CQJu9uEzvMdo9eGsSa
- uSJ13bk8W8vjm2cljPT61H87lKf/HX9hLiKN/rvKk3unXQ+U/T1JYYlXVzjSsjbXuKJ2+iN6a8
- QrtsiwvMqid6NIAAAA=
-X-Change-ID: 20261116-etnaviv-gpu-freq-trace-52e421b3f72d
+Message-Id: <20261219-etnaviv-gpu-freq-trace-v2-1-3cbae1b35172@igalia.com>
+References: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
+In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
 To: Lucas Stach <l.stach@pengutronix.de>, 
  Russell King <linux+etnaviv@armlinux.org.uk>, 
  Christian Gmeiner <christian.gmeiner@gmail.com>, 
@@ -104,83 +103,65 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Userspace that converts GPU cycle counts to time, like Mesa, needs the
-core clock rate a job ran at. The thermal cooling device can change
-this rate at any time, and userspace has no way to learn about it.
+From: Christian Gmeiner <cgmeiner@igalia.com>
 
-This series adds a JOB_HISTORY ioctl that returns the last jobs of a
-file that are done, each with its fence and the core clock rate it ran
-at. A trace event reports the clock changes.
+etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
+which is ignored on purpose. The device stays bound and is runtime
+suspended and resumed later.
 
-For this a job must run at a single rate. Today the cooling device
-changes the clock while a job is running, which can also hang the GPU.
-On a GC7000 rev 6009 I toggled the cooling state every 200 ms during
-glmark2 runs and got 25 hang recoveries in 24 runs. So the first
-patches fix the cooling device:
+etnaviv_gpu_rpm_suspend(..) sets the state to identified without
+looking at the old state. So the next resume programs the clock and
+runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
+unbound GPU keeps the identified state as well, so the next bind sets
+it up before it is reset.
 
-- Patch 1 fixes the GPU state after a failed init and after unbind.
-  Patch 4 uses this state to decide if the clock can be changed.
-- Patches 2-4 change the order of the cooling device registration,
-  skip requests that keep the clock and close a race with runtime
-  suspend.
-- Patch 5 changes the clock of a running GPU in a sync point between
-  jobs.
-- Patch 6 adds the trace event.
-- Patch 7 keeps the last 256 jobs of a file and pipe in a ring buffer
-  and adds the ioctl to read them.
+Go back to the unknown state when etnaviv_gpu_init(..) fails and in
+etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
 
-Tested on GC7000 rev 6214 (i.MX8MQ), and with backports to 6.6 on
-GC7000 rev 6009 (i.MX8QM) and to 6.12 on GC2000 rev 5108 (i.MX6Q,
-FSCALE path).
+Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
+bind after the first.
 
-Link to the Mesa MR implementing the userspace side:
-https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46538
-
+Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
+Cc: stable@vger.kernel.org # 6.6+
 Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
 ---
-Changes in v2:
-- Patch 1: treat the GPU as in an unknown state after a failed init,
-  compare the states with > (Lucas)
-- Patches 2, 3: add the R-b of Lucas
-- Patch 4: take gpu->lock for the whole init, for the hardware suspend
-  in the runtime suspend and for the unbind after the runtime suspend
-  (Lucas)
-- Patch 5: change the clock in a sync point instead of holding back
-  submits (Lucas)
-- Patch 5: the perfmon sync points drop their own submit reference
-- Patch 6: drop ETNA_CLOCK_BUSY, move the flags out of the uAPI header
-- Patch 7: replace the clock history with a per-file job history
-  (Lucas)
-- Link to v1: https://lore.kernel.org/r/20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-Christian Gmeiner (7):
-      drm/etnaviv: Don't set up a GPU on resume that is not initialized
-      drm/etnaviv: Register the cooling device last and unregister it first
-      drm/etnaviv: Skip cooling requests that keep the clock
-      drm/etnaviv: Don't change the clock of a suspended GPU
-      drm/etnaviv: Change the GPU clock between jobs
-      drm/etnaviv: Add a GPU clock change trace event
-      drm/etnaviv: Add an ioctl to read back the clock rate of jobs
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+index 2744a2b6e74e..3a1a81fcf6d2 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+@@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+ 	return 0;
+ 
+ fail:
++	/* the init failed, treat the GPU as in an unknown state */
++	gpu->state = ETNA_GPU_STATE_UNKNOWN;
+ 	pm_runtime_mark_last_busy(gpu->dev);
+ pm_put:
+ 	pm_runtime_put_autosuspend(gpu->dev);
+@@ -1866,6 +1868,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+ 		etnaviv_gpu_clk_disable(gpu);
+ 	}
+ 
++	/* an unbound GPU is in an unknown state */
++	gpu->state = ETNA_GPU_STATE_UNKNOWN;
++
+ 	if (gpu->mmu_context)
+ 		etnaviv_iommu_context_put(gpu->mmu_context);
+ 
+@@ -2011,7 +2016,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
+ 
+ 	etnaviv_gpu_hw_suspend(gpu);
+ 
+-	gpu->state = ETNA_GPU_STATE_IDENTIFIED;
++	if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
++		gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+ 
+ 	return etnaviv_gpu_clk_disable(gpu);
+ }
 
- drivers/gpu/drm/etnaviv/Makefile               |   6 +-
- drivers/gpu/drm/etnaviv/etnaviv_drv.c          |  21 ++-
- drivers/gpu/drm/etnaviv/etnaviv_drv.h          |   2 +
- drivers/gpu/drm/etnaviv/etnaviv_gem.h          |   1 +
- drivers/gpu/drm/etnaviv/etnaviv_gem_submit.c   |   4 +
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c          | 183 ++++++++++++++++++++-----
- drivers/gpu/drm/etnaviv/etnaviv_gpu.h          |   5 +
- drivers/gpu/drm/etnaviv/etnaviv_job_history.c  | 152 ++++++++++++++++++++
- drivers/gpu/drm/etnaviv/etnaviv_job_history.h  |  24 ++++
- drivers/gpu/drm/etnaviv/etnaviv_trace.h        |  67 +++++++++
- drivers/gpu/drm/etnaviv/etnaviv_trace_points.c |   9 ++
- include/uapi/drm/etnaviv_drm.h                 |  48 ++++++-
- 12 files changed, 486 insertions(+), 36 deletions(-)
----
-base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
-change-id: 20261116-etnaviv-gpu-freq-trace-52e421b3f72d
-
-Best regards,
 -- 
-Christian Gmeiner <cgmeiner@igalia.com>
+2.56.1
 
