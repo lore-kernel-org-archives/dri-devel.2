@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B941606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8972E606A331
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 07:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS7pRaZE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTGKt/bl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D816E10E548;
-	Sat, 19 Dec 2026 07:52:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D475810E6CB;
+	Sat, 19 Dec 2026 07:54:46 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDE9E10E6B1
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:52:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D455510E6CB
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A800942F3C;
- Sat, 19 Dec 2026 07:52:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C051F000D9;
- Sat, 19 Dec 2026 07:52:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A19F64196C;
+ Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669B91F000D9;
+ Sat, 19 Dec 2026 07:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797666723;
- bh=ewdptOnsdeOGV3i6I6lpev/0oKUnZZoUy3NeCBGJzxU=;
+ s=k20260515; t=1797666880;
+ bh=tvYB2EAeUsXs5jlX/1ajRZ/9Bx8E4Wzkkgt7pPN21Qs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bS7pRaZEad2A/g+0bosTn2Bo5PMBFjI19No0h1WAZrJnSujTQztxMAzmuQfURxBLg
- ULxfgukDGJTTkYQP6j+D+544akJ3ep0+ULH82kDEnUij3LhfQUOdP0IqHU42Y1HdEH
- joFmskiRTLF/UR0YSoTv629N2ZLRMeJe+jJBrEOmMwPun1FzBn5f4icdiwtUtyUBgm
- xsKV/V4/O08YqBF7pLvCzDRow6BognnEy1MUhjj0hd6wzZz0sD9QuJGKTrsC3W+mNK
- IFa4+t04ToLa2Qzgxrp/MBv09Z5akPBps9myPrPYTZIHYHjLcmoKuloqIlkNNuGGxv
- 8V2y1lh3SBMpg==
-Message-ID: <sashiko-outbox-279208@kernel.org>
+ b=BTGKt/bl8Gl8esEAt684EdRafnP1ypOw5oCMjUEL1cwHi8ivet+XoRIFLrTmYDsOp
+ z/88n+qX2qozI/8bJhgw1GhQ74WMEiniUPuImtr1wn5hs1USBaye92ZLhOLkYw7QRd
+ G1FEsvfk3UDbWJ0cx72TLs/RAAw89YoTgS5SUBBcCVzGFfXddzoLc9olrybfIHKJpM
+ 6s0RvE3KAAaWTP1FaAZEtmqLziypOfIcu7EvfR06Z2qlFTZDGgcGHItfONfGbR6xjK
+ l4e0hO9UJ/GH7st8tOlhSwoOWZlPrbNVJSmhnkY+WdyjEnWX2EKRhPXAjeyMjohtTI
+ 5r6ugSlEuVyaA==
+Message-ID: <sashiko-outbox-279209@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/7] drm/imagination: Sync and flush the MMU before
- releasing bind resources
+Subject: Re: [PATCH 7/7] drm/imagination: Route map and unmap through
+ pvr_vm_bind()
 To: "Gyeyoung Baek" <gye976@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-1-fc2a400f9e83@gmail.com>
+In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-7-fc2a400f9e83@gmail.com>
 References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
- <20261219-pvr-vm-bind-v3-prep-v1-1-fc2a400f9e83@gmail.com>
+ <20261219-pvr-vm-bind-v3-prep-v1-7-fc2a400f9e83@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 07:52:03 +0000
+Date: Sat, 19 Dec 2026 07:54:39 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,109 +60,177 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/imagination: pvr_vm_bind_op_sync() under
-  drm_gpuvm_exec_lock() deadlocks
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/imagination: GFP_KERNEL_ACCOUNT in pvr_vm_bind_ops_create()
+  breaks unmaps
+- [Medium] drm/imagination: pvr_vm_bind_ops_apply() violates
+  fence-signalling contract
+- [Medium] drm/imagination: per-op and ENOENT MMU flushes in
+  pvr_vm_bind_ops_apply()
+- [Low] drm/imagination: pvr_vm_bind_ops_fini() doc falsely allows
+  unprepared ops
+- [Low] drm/imagination: unused linux/sched.h include added in pvr_vm.c
 --
 
-commit 717d73f1f002a1720ed852e22566e7aaf6a8e6c1
+commit 07984fab766c459302c309388fafd3103ff1c871
 Author: Gyeyoung Baek <gye976@gmail.com>
 
-drm/imagination: Sync and flush the MMU before releasing bind resources
+drm/imagination: Route map and unmap through pvr_vm_bind()
 
-This commit moves page-table DMA syncing and synchronous MMU flushing out
-of pvr_mmu_op_context_destroy() into a new pvr_vm_bind_op_sync() helper,
-called right after pvr_vm_bind_op_exec() in pvr_vm_map() and
-pvr_vm_unmap_obj_locked().
+This commit consolidates VM map and unmap paths into pvr_vm_bind() with
+separate create, apply, and fini stages so that allocations happen outside
+vm_ctx->lock and the apply stage can be shared with a future asynchronous
+VM_BIND path.
+
+> - apply (under the lock): executes, syncs and flushes. It does not
+>   allocate, release or take a dma_resv.
+> - fini (outside the lock): only releases.
+>
+> The run_job() of the upcoming asynchronous VM_BIND is in the fence
+> signalling path, where it cannot allocate, release or take a dma_resv.
+> Allocation therefore goes to create and release to fini, and apply
+> keeps only what is allowed there.
+
+[Severity: Medium]
+Does pvr_vm_bind_ops_apply() actually stay within the fence-signalling
+contract described here?
+
+pvr_vm_bind_ops_apply() calls pvr_vm_bind_op_sync(), which invokes
+pvr_mmu_flush_exec() for unmaps and overlapping maps.  On a flush failure,
+pvr_mmu_flush_exec() escalates to pvr_power_reset().
+
+pvr_power_reset() calls pvr_fw_hard_reset() -> pvr_fw_object_vmap() ->
+pvr_gem_object_vmap(), which takes dma_resv_lock() and allocates via
+drm_gem_shmem_vmap_locked().  It also calls pvr_queue_device_pre_reset(),
+which would deadlock if invoked from a drm_sched run_job() worker.
 
 > diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagi=
 nation/pvr_vm.c
-> index 7b9701466c1fd..7640867ed276a 100644
+> index 43f0f5786a23f..14e7075b7b484 100644
 > --- a/drivers/gpu/drm/imagination/pvr_vm.c
 > +++ b/drivers/gpu/drm/imagination/pvr_vm.c
-> @@ -212,6 +212,15 @@ static int pvr_vm_bind_op_exec(struct pvr_vm_bind_op=
- *bind_op)
->  	return -EINVAL;
->  }
-> =20
-> +static void pvr_vm_bind_op_sync(struct pvr_vm_bind_op *op)
-> +{
-> +	pvr_mmu_op_context_sync(op->mmu_op_ctx);
-> +
-> +	/* Unmaps should be flushed immediately. Map flushes can be deferred. */
-> +	if (op->type =3D=3D PVR_VM_BIND_TYPE_UNMAP)
-> +		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
-> +}
-> +
->  static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
->  {
->  	drm_gpuvm_bo_put(bind_op->gpuvm_bo);
+> @@ -21,6 +21,8 @@
+>  #include <linux/gfp_types.h>
+>  #include <linux/kref.h>
+>  #include <linux/mutex.h>
+> +#include <linux/sched.h>
+> +#include <linux/slab.h>
+>  #include <linux/stddef.h>
+
+[Severity: Low]
+Is <linux/sched.h> needed here?  No symbols from it appear to be used in
+pvr_vm.c; kvzalloc_objs() and kvfree() come from <linux/slab.h>, and
+GFP_KERNEL_ACCOUNT comes from <linux/gfp_types.h>.
 
 [ ... ]
 
-> @@ -733,6 +742,7 @@ pvr_vm_map(struct pvr_vm_context *vm_ctx, struct pvr_=
-gem_object *pvr_obj,
->  		goto err_cleanup;
+> @@ -232,6 +238,23 @@ static void pvr_vm_bind_op_sync(struct pvr_vm_bind_o=
+p *op)
+>  		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
+>  }
 > =20
->  	err =3D pvr_vm_bind_op_exec(&bind_op);
-> +	pvr_vm_bind_op_sync(&bind_op);
+> +static int pvr_vm_bind_ops_apply(struct pvr_vm_context *vm_ctx,
+> +				 struct pvr_vm_bind_op *ops, u32 count)
+> +{
+> +	lockdep_assert_held(&vm_ctx->lock);
+> +
+> +	for (u32 i =3D 0; i < count; i++) {
+> +		int err =3D pvr_vm_bind_op_exec(&ops[i]);
+> +
+> +		/* A failed op may already have changed page tables. */
+> +		pvr_vm_bind_op_sync(&ops[i]);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should pvr_mmu_flush_exec() be coalesced after the loop rather than called
+on every iteration of pvr_vm_bind_ops_apply()?
+
+Because removed VAs and freed page tables stay alive until
+pvr_vm_bind_ops_fini() runs after vm_ctx->lock is released, flushing
+inside the loop performs O(N) synchronous firmware KCCB round-trips while
+holding vm_ctx->lock instead of a single flush for the batch.
+
+Calling pvr_vm_bind_op_sync() unconditionally also causes a failing exact
+unmap (-ENOENT) to flush the MMU when prior deferred maps left flags in
+pvr_dev->mmu_flush_cache_flags, since pvr_vm_bind_op_sync() checks
+op->type =3D=3D PVR_VM_BIND_TYPE_UNMAP even when no page tables changed.
+
+[ ... ]
+
+> @@ -249,29 +272,42 @@ static void pvr_vm_bind_op_unlink_vas(struct pvr_vm=
+_bind_op *bind_op)
+>  	}
+>  }
 > =20
->  	drm_gpuvm_exec_unlock(&vm_exec);
+> -static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
+> +/**
+> + * pvr_vm_bind_ops_fini() - Release what an array of bind ops holds.
+> + * @bind_ops: Array of bind ops, prepared or not.
+> + * @count: Number of entries in @bind_ops.
+> + *
+> + * Release prepared and executed ops alike. The apply stage must finish
+> + * syncing all modified tables under the VM lock before dropping it.
+> + * Does not free @bind_ops itself, which can be a single op on the stack.
+> + */
+> +static void pvr_vm_bind_ops_fini(struct pvr_vm_bind_op *bind_ops, u32 co=
+unt)
+>  {
+> -	pvr_vm_bind_op_unlink_vas(bind_op);
+> +	for (u32 i =3D 0; i < count; i++) {
+> +		struct pvr_vm_bind_op *bind_op =3D &bind_ops[i];
+> +
+> +		pvr_vm_bind_op_unlink_vas(bind_op);
+
+[Severity: Low]
+Can pvr_vm_bind_ops_fini() really accept unprepared ops as documented?
+
+pvr_vm_bind_op_unlink_vas() unconditionally traverses bind_op->unlink_vas,
+which dereferences a NULL next pointer on a zero-initialized op before
+INIT_LIST_HEAD() has run.  Either the doc should require initialized ops,
+or pvr_vm_bind_op_unlink_vas() should guard against a NULL unlink_vas.next.
+
+[ ... ]
+
+> +static struct pvr_vm_bind_op *
+> +pvr_vm_bind_ops_create(struct pvr_vm_context *vm_ctx,
+> +		       const struct pvr_vm_bind_desc *descs, u32 desc_count)
+>  {
+> -	struct pvr_vm_bind_op bind_op =3D {0};
+> -
+> -	int err =3D pvr_vm_bind_op_map_init(&bind_op, vm_ctx, pvr_obj,
+> -					  pvr_obj_offset, device_addr,
+> -					  size);
+> -
+> -	if (err)
+> -		return err;
+> +	struct pvr_vm_bind_op *bind_ops;
+> +	int err;
 > =20
-> @@ -789,6 +799,7 @@ pvr_vm_unmap_obj_locked(struct pvr_vm_context *vm_ctx,
->  		goto err_cleanup;
-> =20
->  	err =3D pvr_vm_bind_op_exec(&bind_op);
-> +	pvr_vm_bind_op_sync(&bind_op);
-> =20
->  	drm_gpuvm_exec_unlock(&vm_exec);
+> -	pvr_gem_object_get(pvr_obj);
+> +	bind_ops =3D kvzalloc_objs(*bind_ops, desc_count, GFP_KERNEL_ACCOUNT);
+> +	if (!bind_ops)
+> +		return ERR_PTR(-ENOMEM);
 
 [Severity: High]
-Can calling pvr_vm_bind_op_sync() before drm_gpuvm_exec_unlock() deadlock
-with the GPU IRQ thread on a free-list BO's dma_resv?
+Can GFP_KERNEL_ACCOUNT here break unmaps and firmware object teardown when
+a process hits its memcg limit?
 
-pvr_device_irq_thread_handler() runs pvr_fwccb_process() before
-pvr_kccb_wake_up_waiters().  When a free-list BO is unmapped while the
-firmware sends a freelist grow or reconstruction command:
+When a client hits memory.max or exits as a memcg OOM victim,
+kvzalloc_objs() fails with -ENOMEM.  pvr_meta_vm_unmap() and
+pvr_riscv_vm_unmap() now call pvr_vm_unmap() and discard its error, so
+pvr_fw_object_fw_unmap() removes fw_obj->fw_mm_node and returns 0.
 
-CPU0                          irq thread
-----                          ----------
-pvr_vm_unmap_obj_locked()
-  drm_gpuvm_exec_lock()
-    lock(free_list->obj->resv)
-  pvr_mmu_flush_exec()
-    pvr_kccb_wait_for_completion()
-                              pvr_device_irq_thread_handler()
-                                pvr_fwccb_process()
-                                  ...
-                                    pvr_gem_object_vmap(free_list->obj)
-                                      dma_resv_lock(obj->resv) <-- blocks
-    (times out)
-    pvr_power_reset(..., true)
-      disable_irq(pvr_dev->irq) <-- waits for irq thread
-
-This hangs the IRQ thread with reset_sem held for writing, wedging GPU
-operations and system suspend or shutdown.
-
-On any KCCB error or timeout, pvr_power_reset() also calls
-pvr_fw_hard_reset() -> pvr_fw_object_vmap() -> dma_resv_lock(..., NULL)
-while drm_gpuvm_exec_lock() already holds reservation locks, violating
-ww_mutex nesting and inverting lock order with reset_sem and fw_objs.lock.
-
-Holding the reservation locks across pvr_vm_bind_op_sync() also stalls
-concurrent dma_resv waiters across the blocking KCCB round-trip (and
-across page-table DMA sync in pvr_vm_map()).
-
-Later in this series, commit "drm/imagination: Stop locking reservations
-around map and unmap" removes drm_gpuvm_exec_lock() from both functions,
-but this patch introduces the deadlock across intermediate commits and
-carries a Fixes tag that could backport it without that change.
-
-Calling pvr_vm_bind_op_sync() right after drm_gpuvm_exec_unlock() (still
-under vm_ctx->lock and before pvr_vm_bind_op_fini()) avoids holding the
-reservation locks across the sync and flush.
+That bypasses the guard in pvr_fw_object_destroy(), leaving stale page
+table entries and a leaked fw_obj->gem reference in kernel_vm_ctx while
+the firmware VA range is freed back to fw_dev->fw_mm.  Userspace
+DRM_IOCTL_PVR_VM_UNMAP calls also fail with -ENOMEM at the cgroup limit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-pvr-vm-bin=
-d-v3-prep-v1-0-fc2a400f9e83@gmail.com?part=3D1
+d-v3-prep-v1-0-fc2a400f9e83@gmail.com?part=3D7
