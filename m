@@ -2,93 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CEF606A32D
-	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 00:32:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD303606A32D
+	for <dri-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h6Xpbhbk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3RJYUZm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6172710F2EE;
-	Sat, 19 Dec 2026 00:32:37 +0000 (UTC)
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
- [74.125.82.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2925F10EF33
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:32:31 +0000 (UTC)
-Received: by mail-dy1-f172.google.com with SMTP id
- 5a478bee46e88-3874cf7625cso3436017eec.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:32:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797640350; x=1798245150;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=6nn8lP87v6ILfmks5I0WxYs+YnyJXPQNxsPMWJhTvDs=;
- b=h6XpbhbkxF9NIw/U797G4WzUoU3QewDNQJUGjcTH0WDfqQ9s0g7XZWK8UJ/5uj8KpP
- mHYSMHI3EnKYudrch4JnU7+QM5P0k1ohoirM564lLm2h4pEgl/Wg5X3lolnqRALVIolp
- 73iAxMO9oWKI42jIHQD+EZh+WriIs7EUdTzdSAGkaGURbeHDS23zcPg7uzPpoySDGCYl
- FDDipuYO6aofBBIfQ4eaMY9CeG0c2RgcaAkhi6FUeTfjPsAZ5zCSsxqrvjzTPJjEDUxQ
- iIeYWND654p6Q098gGW5h1Xf8mYhJYn/hG3frIoqVke4lpJHxkBmgIeWN414JneXQ9Jd
- yWNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797640350; x=1798245150;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=6nn8lP87v6ILfmks5I0WxYs+YnyJXPQNxsPMWJhTvDs=;
- b=cIpjdZIGgDFgAEufzHMT/XeTqVu95FmkzrEPQ5VOhdZcEyGpqS16jQZum0OpOIoc5V
- HWEt55TaZ/8hqVFYU0GgQjcZ65YZoinCxUm1p3VKEQo/Fh6PCI/1peuFK23LU4Pz81Zy
- rcw7Sr1kYZEnJ0AIztkEK0rVDDTY9ByQ9YaBTLuE1R2zTMZmBfX4ULvh4lx7LWTgPu+a
- E8He4XuYA3FYn9ptbKGcqb3Jb+wCuX8+/8vpun8PEZwXYu7EzvCooUdOvvWbAaFpqYq5
- yt5FCp0wICPjk+ne+IlJV8IOgFh0CiaRr+n4nTFILsPPTy1jDpUjf9n+g/nsRUNlzJ0N
- 9MdQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErH05qluTndL7ddNTFkDIxYNqiRUh8BdIXEdbVdSJ1t/V07o4+IWJCns0F9KrGvml3MHgtkdHyS0Pyc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHPAdOPOarxlw+7U6ZKzdQ/26zJHnFGib5LoQtd+7O6aSr7mol9
- sKf1TXsJRERf0nLMqBzuvdXKYFc5kw9DTi6R0/QCDuaJs1gDN7S+kDT++7RqzzWd8g==
-X-Gm-Gg: AZFdTZeZqiJ4GZdeX9lIzcRnaNOLuUXd9Ua6D/3/3njfKt7A9TtmVh9vz7CW2U9Wz6Y
- MFKGDKmN7R2lopfVuPo9bcWS35DhJApSnoTpSN0fyjO2UJWaVS3Yt1TX6Zbk8DI/gmKIXYC6aqw
- 8cwCp88pZaFELCTeB8Zcu6TYDjXCvGo82raCmzrTLwkw/wVrwb7gMq1t7lNNmZFnibtmxCC8yvX
- kzYvNsWsEve6boY4CeXoDbc1OGjuKnBbJht0qwOd4tq5VXZGnxys6/VCSZVda44xklaezv2P3iy
- Q2/DVQuqlEjpgg+dIhXhPHgF1iKIBxSE8aAoLTJuRRGORjYfFunXurMK3jylhFuDCmH0KCGdkFG
- y8hTz2OI7KIHjL+zOCI42TLdkJgwuTR56LWAYuCWeEO1su5wkk0yeCUqWpKJkSNwoQNzwEoPUIw
- CmDSpAmTCpjsilz1oIUJ2BpC1n7sF9Qkro8flTO2L5FtDOxZiGmbIzQXiORJoZay4EC2GvzQM1+
- 4o58Z0DWkUYL34ceNA7LQsZSiasruUaVJRGIrCEvsl3fc/JdViFonQtAKLKQLG1GcNodwl7lGws
- /Xn3aqLjTcsRjmwuJyeGufoe/JjVXIy3vOyMufJWsvwXE0cmnUjfGEGsY8XqhcnV9f8OhNAUjDa
- 1z2MF9VzU/XD82rDucrOiLMjfWs1XOg==
-X-Received: by 2002:a05:7300:50a:b0:379:f7aa:1013 with SMTP id
- 5a478bee46e88-38a9a36253dmr298576eec.15.1797640349369; 
- Fri, 18 Dec 2026 16:32:29 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:e8ce:d07a:7401:ca32])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a30051csm561280eec.5.2026.12.18.16.32.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 16:32:28 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:32:22 -0800
-From: Ryan Neph <ryanneph@google.com>
-To: Dave Airlie <airlied@gmail.com>
-Cc: Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- dri-devel@lists.freedesktop.org, tj@kernel.org, christian.koenig@amd.com, 
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org,
- Waiman Long <longman@redhat.com>, 
- simona@ffwll.ch, intel-xe@lists.freedesktop.org, 
- Albert Esteve <aesteve@redhat.com>,
- Pranjal Arya <pranjal.arya@oss.qualcomm.com>, 
- "T.J. Mercier" <tjmercier@google.com>, Matthew Brost <matthew.brost@intel.com>
-Subject: Re: drm/ttm/memcg/lru: enable memcg tracking for ttm, xe and amdgpu
- driver (part 2) (v2).
-Message-ID: <ayXIbwgDY47gAHcg@google.com>
-References: <20260706052330.1110909-1-airlied@gmail.com>
- <02ba25604e746fefa1a0ba54a76ad486154954ef.camel@linux.intel.com>
- <CAPM=9txH=ZMJB84YJ26UqVrD8JM8foNY4qd_s-d5trigz5tDNw@mail.gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 340F810E4CB;
+	Sat, 19 Dec 2026 01:28:49 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92BB010E6FB
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 445DC40E01;
+ Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155611F000D9;
+ Sat, 19 Dec 2026 01:28:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797643723;
+ bh=pHJJqr28qpn1rxsrwa/VKm3YNM5ipAGV8HPL5OHcGAE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=V3RJYUZmamyLFPlwQh5iB7REBh5EeUJ8pZMV0WvTOWfHt0ss56n+jMLCTEEdsIOmn
+ QLqct4c6ThsSNi80xzotXfnd218qb/2xDeZDSh/diFZ1k7MhjmjBCzrL6oANfcJ7In
+ 8pc3IA1nyfh5cH7aLH3j3zUfoZMo51Z2GcES1Mhm74BXR2/qB3IffFPhM5l9nISdJv
+ gUoRooxZIx0GMyDIv6XlGjZbXxDfVhZch8OcmDa02Iu4pcCmdf68xpk2bqlPIYOVjk
+ PcEH28hitZUvgnGwfRhvnOmV7ot7ZSoRe6xhgzDakEpgN416Vpmgd/2RAAjlxUf2Bx
+ A40a3NXoh1Vng==
+Message-ID: <sashiko-outbox-278892@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] accel/ivpu: Add PCI shutdown callback
+To: "Javid Rzayev" <javid.rzyv@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261219011055.6522-1-javid.rzyv@gmail.com>
+References: <20261219011055.6522-1-javid.rzyv@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAPM=9txH=ZMJB84YJ26UqVrD8JM8foNY4qd_s-d5trigz5tDNw@mail.gmail.com>
+Date: Sat, 19 Dec 2026 01:28:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,63 +49,145 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave, all,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] accel/ivpu: ivpu_pci_shutdown() omits drm_dev_unplug() and
+  reset_lock
+- [High] accel/ivpu: ivpu_pci_shutdown() aborts jobs before halting NPU
+  DMA
+- [Medium] accel/ivpu: ivpu_pci_shutdown() leaves runtime PM RPM_ACTIVE
+  in PCI_D3hot
+- [Medium] accel/ivpu: ivpu_pci_shutdown() accesses D3hot hardware after
+  failed resume
+- [Medium] accel/ivpu: ivpu_pci_shutdown() skips
+  pm_runtime_status_suspended() check
+--
 
-On Sun, Jul 26, 2026 at 05:13:45PM +1000, Dave Airlie wrote:
-> > 3) IIRC I noticed a patch for dma-heaps where dmemcg was suggested for
-> > android, since it separates GPU memory and system memory. Do we plan
-> > simething similar here, based on config options?
-> 
-> I think that is Christian's concern, that we shouldn't do this at all
-> here, and we should do it with dmemcg instead, but it seemed a bit
-> handwavy and I'm not sure how to turn it into a concrete way forward.
-> 
-> Dave.
+commit 3388059cd5dd152b6bc50d8a72484ca1cefd4b4c
+Author: Javid Rzayev <javid.rzyv@gmail.com>
 
-Hoping to revive this thread to share some interest from the Android side
-and check on the status.
+accel/ivpu: Add PCI shutdown callback
 
-I'm looking forward to seeing this series land to provide the core memcg
-GPU accounting helpers ({charge,uncharge,move}_gpu_page), memory.stat
-gauges and the TTM/Xe integration.
+This commit adds ivpu_pci_shutdown() as the PCI driver's .shutdown
+callback to abort jobs, disable PM recovery and runtime PM, prepare for
+reset, and power down the NPU on system shutdown or reboot.
 
-For Android's use, I see the per-process private GPU sysmem accounting in
-memcg as a useful stepping stone on its own to complement the shared
-dma-buf/heap memcg accounting work of [1]. Having a standard memcg API for
-GPU system memory gets TTM-backed drivers (like Xe) and others converged on
-a single accounting interface that fits in well with Android's recent
-adoption for non-GPU use-cases [2].
+> diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
+> index 2c761a6aa6cad..571855922ff6e 100644
+> --- a/drivers/accel/ivpu/ivpu_drv.c
+> +++ b/drivers/accel/ivpu/ivpu_drv.c
+> @@ -954,11 +954,23 @@ static const struct pci_error_handlers ivpu_drv_pci=
+_err =3D {
+>  	.reset_done =3D ivpu_pm_reset_done_cb,
+>  };
+> =20
+> +static void ivpu_pci_shutdown(struct pci_dev *pdev)
+> +{
+> +	struct ivpu_device *vdev =3D pci_get_drvdata(pdev);
 
-I'll be happy to help move this forward any way I can.
-A few questions to kick things off again:
+[Severity: High]
+Can userspace ioctls race with ivpu_pci_shutdown() because it omits
+drm_dev_unplug(&vdev->drm) and vdev->pm->reset_lock?
 
-1. Dave, are you still planning a respin/revive for this? I can help
-   with Xe-focused testing if that is a bottleneck.
+Unlike ivpu_remove(), which calls drm_dev_unplug() before ivpu_dev_fini(),
+ivpu_pci_shutdown() does not block or drain in-flight drm_dev_enter()
+sections.  Since device_shutdown() does not freeze userspace, a concurrent
+ivpu_submit() on an already-registered command queue still passes
+drm_dev_enter(), reset_lock, and ivpu_rpm_get():
 
-2. Perhaps we can focus first on the memcg helper API. Should we get the
-   cgroups/mm maintainers to take a look at the shape of those in this v2
-   and make any adjustments?
+CPU0                                CPU1
+ivpu_pci_shutdown()
+  ivpu_jobs_abort_all()
+                                    ivpu_submit()
+                                      drm_dev_enter()
+                                      down_read(&pm->reset_lock)
+                                      ivpu_job_submit()
+                                        ivpu_start_job_timeout_detection()
+                                        ivpu_cmdq_ring_db()
+  ivpu_pm_disable_recovery()
+    drm_WARN_ON(delayed_work_pending(...))  <-- warning, work left armed
+  ...
+  ivpu_shutdown() (PCI_D3hot)
+                                    ivpu_submit()
+                                      ivpu_cmdq_ring_db()  <-- MMIO in D3hot
 
-3. Regarding Pranjal's earlier question [3] about per-memcg TTM pool
-   partitioning vs. keeping the pool memcg-agnostic:
-   What are your feelings on whether pooled pages should stay charged to
-   the giving cgroup?
+This triggers drm_WARN_ON() in ivpu_pm_disable_recovery(), leaves
+job_timeout_work armed, and allows doorbell MMIO writes against the
+PCI_D3hot device.  Calling drm_dev_unplug(&vdev->drm) before stopping the
+device would block new ioctls and wait for active ones to finish.
 
-We're still working out exactly what the story should be regarding memcg
-and GPU shrinkers. But until then, I think the _accounting_ aspect here
-holds a lot of value on its own.
+> +
+> +	ivpu_jobs_abort_all(vdev);
 
-[1] https://lore.kernel.org/all/20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com/
-[2] https://source.android.com/docs/core/perf/memory-limiter
-[3] https://lore.kernel.org/all/b8234908-56da-45e9-9e80-0e28f770646e@oss.qualcomm.com/
+[Severity: High]
+Should ivpu_jobs_abort_all() run after ivpu_prepare_for_reset() and
+ivpu_shutdown() have halted the NPU?
 
-Ryan Neph
+ivpu_jobs_abort_all() signals job->done_fence and calls ivpu_job_destroy(),
+which drops GEM BO and file_priv references while NPU engines are still
+running.  If that drops the last reference to a BO, ivpu_bo_unbind_locked()
+unmaps it from the NPU MMU and DMA/IOMMU layer and frees its backing pages
+during active DMA, risking IOMMU faults or memory corruption.
+
+In ivpu_pm_recovery_work(), ivpu_suspend() halts and powers down the NPU
+before ivpu_pm_reset_complete() calls ivpu_jobs_abort_all().
+
+> +	ivpu_pm_disable_recovery(vdev);
+> +	ivpu_pm_disable(vdev);
+
+[Severity: Medium]
+Does ivpu_pm_disable() leave runtime PM enabled in RPM_ACTIVE after
+ivpu_shutdown() puts the device into PCI_D3hot?
+
+ivpu_pm_disable() only calls pm_runtime_get_noresume() and
+pm_runtime_forbid(), and PCI shutdown leaves sysfs attached.  Reading
+current_freq enters current_freq_show() without a drm_dev_enter() guard,
+passes pm_runtime_get_if_active(), and reads BAR MMIO in PCI_D3hot.
+
+Likewise, writing debugfs force_recovery passes ivpu_rpm_get() and, with
+vdev->pm->reset_pending still 0, runs ivpu_hw_diagnose_failure() and
+ivpu_hw_irq_disable() in PCI_D3hot.  Calling pm_runtime_disable() and
+pm_runtime_set_suspended() after ivpu_shutdown() would block these paths.
+
+> +	ivpu_prepare_for_reset(vdev);
+
+[Severity: Medium]
+Can ivpu_prepare_for_reset() run on an already-suspended PCI_D3hot device
+if runtime resume fails before shutdown?
+
+pci_device_shutdown() calls pm_runtime_resume() and ignores its return
+value.  If ivpu_resume() fails, its err_power_down path leaves the device
+in PCI_D3hot with vdev->irq disabled and runtime_status at RPM_SUSPENDED.
+
+Calling ivpu_prepare_for_reset() without checking
+!pm_runtime_status_suspended(vdev->drm.dev) then writes BAR MMIO in D3hot
+and double-disables vdev->irq.
+
+> +	ivpu_shutdown(vdev);
+
+[Severity: Medium]
+Should ivpu_shutdown() also be skipped when
+pm_runtime_status_suspended(vdev->drm.dev) is true?
+
+If ivpu_pm_recovery_work() races with shutdown, ivpu_pm_reset_begin()
+disables runtime PM so pci_device_shutdown()'s pm_runtime_resume() fails.
+If ivpu_pm_reset_complete() then fails ivpu_resume(), it leaves the device
+in PCI_D3hot and RPM_SUSPENDED when disable_work_sync() returns.
+
+Running ivpu_shutdown() in PCI_D3hot saves D3hot config state and stalls
+for ~1.8 seconds in ivpu_hw_power_down() polls.  Guarding teardown with
+!pm_runtime_status_suspended(vdev->drm.dev), as in commit 41a2d8286c90
+("accel/ivpu: Fix error handling in recovery/reset"), avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219011055.6522=
+-1-javid.rzyv@gmail.com?part=3D1
