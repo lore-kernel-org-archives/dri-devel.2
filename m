@@ -2,83 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713CB606A33C
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B32606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBmvUqyq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3xHeGeD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AE96210E282;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BA62E10E29B;
 	Sun, 20 Dec 2026 11:04:05 +0000 (UTC)
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
- [209.85.222.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1405E10E569
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 20:22:48 +0000 (UTC)
-Received: by mail-qk1-f180.google.com with SMTP id
- af79cd13be357-94caa6bc4d1so316609085a.1
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:22:48 -0800 (PST)
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
+ [209.85.219.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 271BD10E797
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 14:02:03 +0000 (UTC)
+Received: by mail-qv1-f48.google.com with SMTP id
+ 6a1803df08f44-9244388f85cso30206766d6.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 06:02:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797688922; cv=none;
+ d=google.com; s=arc-20260327;
+ b=fLrxC7EhJlst3D5Vej1mkr53I+WLu+E1/lLHiB/WEXuw3i2fyEwEdEb023JVzGJAv+
+ Of8Q3kwFGUQL+b3yStKxaCO2na5sdrqECRFJ7gXDsH2QHDjzCQsEkQtjz6tqBhrS8phN
+ y6F9jePHcj+VAbUD+H4vb6bRY0pfgYaghyXznLg1rq+3BkVZO48Zs8YtHtrly9+4Qs7j
+ yZTVQ5XLc3varylW7o1+LFfvmsDZV+X23I8BsuFb2aMcnni+Em2XrSYj8id+eDW/TT1F
+ RX9VMAIM3eP4AG4VupIyklucWcCDxqdO1T0N4ColMGSr6S19wZIAfCkQQPB+nOWsTEI+
+ 52pQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=Gg3Uc+fuK+XYstKobwwlfgCjWPpzMMdOsFvQzQ38UfM=;
+ fh=qHWTn6C4w1ExQRUBKRn/EIz+Z3JrckMKZ/vqNmIaTX8=;
+ b=LdGKg8Lgk5jYljvMu7H+QZ9H53+lff4l5VtcROC+VzYjlRQOIYr16B29Sw1BQyZa1z
+ 3NHK4G3qxUakQtfEx68tHkYlyiVLJAC7vhV81Kf8YX+9V7RNSqPsCcto+GIOGmGrVwfg
+ 5nUHCDAGo9C6X9yTf8OJotlmO9yK/2ULE2n2pxehYw52hBD3LIMGmMRbETVXeyQaMLtg
+ z4xF3r+LOXet47cyYSw4CyK1TNYQ3nROjEuvj2NmKl54H0UZsD2mJMtMtp/h6qAmFK1O
+ wzek7EUy+y7omZbIAHJrKxWpSziVgCBCJX4qiw9AMRvLM3ZERRqKTTcjiTd0nYK0nHwq
+ HumQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797625367; x=1798230167; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=h2GvXsc9ffl4Z7DIVOmAvMrOgLpGKmg5zJC+IwLF6sk=;
- b=kBmvUqyqUva2FDonO113+YEPJIofVAMmHcY2kp/E96Ym28zHBfe6Cqnp0fLJvVRixK
- KRzGOxeIhiZ2ebnYy5FV1oEvXUzrysfGkxadLfsG7tW6Dgtlid/BhLrvOPFGSQbUE5Xm
- C11o3EEybONCeuInWPOoN2E66lrJQYN/1VuFqNp/vxzboDm6PbsRM/+Yt0BQ+Zp7+gZo
- MkXZBFbA8RH5/oooZZtq9XCCPpOPcjIHl046Y1lZmLSGiWSVicQPxvbZ759hSRGALiXw
- DdNC6T0vILxzUGYXMmWlNg+APrm5XXxUpHl/E3W9AGLej2wxSiH0/1+6tSMp90CBHFSu
- aFyw==
+ d=gmail.com; s=20260707; t=1797688922; x=1798293722; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Gg3Uc+fuK+XYstKobwwlfgCjWPpzMMdOsFvQzQ38UfM=;
+ b=u3xHeGeDuKR+4e3w0q6isSdNHiglQW+sCt6+NX2iZ+MDPO/ODQ9BQbfv5A4Lln5A+s
+ 0FvB6AZUhGxkuFj+S4ikS9O6nNA9CdKD70SkjGrdYge68lgVDH9Gp2l2cHuMNjreI8sg
+ A2WHNFyVlyISNfVHBq9cvoheq4mVSotDQVmMUdDsp9AU9Rot8n/YraOKFqFdXIOWowOs
+ VjFOrn9ktJCy2J0li3D8Z7QFuLtCQTpSkRFiqZvA1OA2nMKrHUtumaiixnmAk/XknxoT
+ gK7AtNvb0fnXXLMOpKloe07EdmrYJzsJwmtYGMTYn29k0nNmm6TF4PzoNBHMrNdTLBeA
+ 0eOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797625367; x=1798230167;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=h2GvXsc9ffl4Z7DIVOmAvMrOgLpGKmg5zJC+IwLF6sk=;
- b=VrWsDhGui01pqr82idSfDN92tsBNul+ZLjGIhx3IssNB6F54U/j37tlbTbyNMc9UgS
- wKMOJLxpBYjetCnoyOdoU+Vdd2nNXbiGbZc/O0C+qgV5QI6via7+j/y+yqCSm2vJ3y0R
- WNSCDZCU1y4rqDcyGw4/MlK6jtCIDIeNdV57nt5QiWjerxEJXPfeRC1iPTowr25buOl3
- K1TWvCSzFH8/hNvmHPUZK+3AKisKi8hoAFTGO3lHtdKF+CE48+zcVvpt6102pW3DtC/Q
- LsFf0xBpOJj0LTwl2mn8UOQHRu99ntwNX0DiILWF7JBX7vmnJEl3VXT6lWJUkPeEE1t0
- ixxg==
+ d=1e100.net; s=20260707; t=1797688922; x=1798293722;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Gg3Uc+fuK+XYstKobwwlfgCjWPpzMMdOsFvQzQ38UfM=;
+ b=0Av08wq8ie340PMGv9p8oHl1d7It8jbpoLqGKYjvA+lH9zJeBQdGDStOc018VJ9qef
+ b/KZSsvRJLq8KPR3JKMJWpeUeCVCwQhUw4TW0DFigYeRL9bRYAEOviib0j3Jile2YsQw
+ Iy7q0hhVjT0aH5SPgngapk2dVHkVcyiqp4lnGHi+yCY45vijqp305mxW2OK8NkablwNd
+ Gzu2DZSp9ClX5JpvFgPYcXj62dwx5GvghuS0tijZXa+6GmgkusmCkdcjGOdWsZWfj3v4
+ HIyWdaHb9UggwHVTJDrfdlZglVqmwgszzUKhFrXxIu17saO1jm/JsUcnYyPTHtYuXFOt
+ 3s8A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGfjIw2tBMHYKdB8KbxVYK9DfkSYDtKr1mKhvTxbCYXGdtetEbD7+Ypg0z1kNF0gnsgcHzC8Nr9eAE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGMAW9GplU2THR8VfMkRlsApyExRYUX3ng3h1zDBQo1Ss+6Jtet
- fQ4ZXRG/RY6zM+cWE6+k29yhCqODre4L/vxXWWDm88FH8zTXNY1pfx3w
-X-Gm-Gg: AZFdTZfVPFw4a/RW9N1hvHpMqwHtOn6zP3Murw8A0qKlQ/13Q+ECGYb6+HrgMVn6Mfd
- AweSI/hf2w8P0EP9G/riVJC8LkC1lENXygLoDW1GLodjFtInxlPQsHbbNLfvrFXU8xvPtpS1Bpd
- ghQMjQptIRkdoCbemhuSelMX0enfYsguzNAmmJkezxk45a0AL6DeW3lqRdYz80MUtGguzsjQJPC
- twI+t8J0lrgrSLQnX4eaA5+qqTkLSBNCHX0rflDTKeOUTRn905EDcCluXOXsaXfHzJ/44FfdxlB
- TzuXbuTHEZybQn/vcslRQoIaEp8wN7TBVDBfkZP66h97EvIQy1fxVx628euK8sGbW55gD/7qbMv
- 6Xbd4fH26ZfiY+5AMF3hciPv5d1Jh6PcLCyCfTD0iLM5CmSav234EfjSVZBDysN+1Hfp+7mRr7d
- Eun0UO6Dg2fWIkmG6408IjOxnpbxAFqrq35wgiR8EX9KMFsKjVXqgwcVOgbOMnuwGLDPnAi651M
- /cgfuEMqclT9WbvYhZ6gDlFZVCZePDSE6atjOohbCaGks7+LHgSBmToZZzDzsRSTmiEABYISBqR
- nBO8PPNX2XLc0n+9gEswpt7Tf9uQtCjE0u9AxzLFiGWYFmUiBawi8tZ9fLvy+z+USv5waQWHrok
- IpZOYquLoUKWBwONIiKTGtavra/6SLKJq5EtLwS8RCR+x9yIChhl5+teOMFu5n2GTDdcdhw==
-X-Received: by 2002:a05:620a:a813:b0:93e:7dfa:2f3f with SMTP id
- af79cd13be357-94f13654c90mr1068684285a.62.1797625366855; 
- Fri, 18 Dec 2026 12:22:46 -0800 (PST)
-Received: from server01.dyck.services
- (hlfxns016cw-156-57-141-101.dhcp-dynamic.fibreop.ns.bellaliant.net.
- [156.57.141.101]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d3df63e14sm741566485a.13.2026.12.18.12.22.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 12:22:46 -0800 (PST)
-From: Aaron Dyck <aaron.p.dyck@gmail.com>
-To: alexander.deucher@amd.com, christian.koenig@amd.com,
- amd-gfx@lists.freedesktop.org
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- matthew.brost@intel.com, phasta@kernel.org, dakr@kernel.org,
- dri-devel@lists.freedesktop.org, Aaron Dyck <aaron.p.dyck@gmail.com>
-Subject: [RFC PATCH v2 1/5] drm/amdgpu: clear asic_reset_res when a GPU reset
- fails
-Date: Fri, 18 Dec 2026 16:22:28 -0400
-Message-ID: <20261218202232.1584120-2-aaron.p.dyck@gmail.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
-References: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
+ AL+hErGckfA69cvl6QifEaxh54x14olmMB7X411AVxzlF/IPf+WmqBLwIxAiZgkNqsZmd7atk5Z+OPjldkE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGBiMevjGX2cF25Sviyp3pfT0oQrxwIwxF/K2yVOQD8GL3Ib+if
+ /nvgcgTToUYplJfsVsGjiLPeCjLdfW5FszKEUo+CEggMxb3599+5Ql+EzuRG1NViZXTopdsg13j
+ rJbXlZ0Ho05VFQtiIZ8Z89npj3XDURKM=
+X-Gm-Gg: AZFdTZdKUAvyHZOnbGKrTxsMXG+atVeExUuP941HCi5c4uFSJi8QOUeFPkg4y376uN1
+ 2zTzPVO/AsVp5eN7iKnTldZBbBFo+EzrNBDdP4T1PwASyDkAU2PIY9FaWraENBWJuQaKG2BiCzN
+ kwgUC7SMMJgY4/8ubCsf4SdCU8vsU7teeqyckC6QyJQnvSB8CVMo5cCIYyAewoElMEciGA+f5LC
+ BSBfLHj0wsbwlrejdDoaKis/a0CACCg3dka92Kl2ym/88QjtPuklPGrIwRMVQJ2FWOb1iZ+R/3w
+ a1rl7NtFzwoe7/4k/dPULWKuw3IkSpuAKUiQNx7mv7nSuBxiAOo2YNwegib1vV3jojBxeVzoSYg
+ FnL9ea+5TtcI7l4hvQ4Gi+g6x5G7E1vYUhpLQj5iMFBLcyZgN+YqotbcxuQ==
+X-Received: by 2002:a05:6214:3d99:b0:921:1dd0:f0f with SMTP id
+ 6a1803df08f44-92471bc89d4mr26691896d6.23.1797688921906; Sat, 19 Dec 2026
+ 06:02:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com>
+ <CAPVz0n0X7385BMjPerbSm8kbL7vyH+y940QK15_+D56mTxn0vA@mail.gmail.com>
+In-Reply-To: <CAPVz0n0X7385BMjPerbSm8kbL7vyH+y940QK15_+D56mTxn0vA@mail.gmail.com>
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Date: Sat, 19 Dec 2026 21:01:48 +0700
+X-Gm-Features: Aa3M54rWrK7N7sVWwvU2tP7kXAIbCjxZ2PxczLm9BlETXKbT_iwRp-UtyRIjns8
+Message-ID: <CAL5cOWt3J0nTrA3HJE3VAMp58iwMT7D5J2ciKpV1YP_sCwn5Dw@mail.gmail.com>
+Subject: Re: [PATCH] gpu: host1x: mipi: Release the clock on power down
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Thierry Reding <treding@nvidia.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
+Content-Type: multipart/alternative; boundary="0000000000009b62af0662fd116c"
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,140 +103,194 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_device_asic_reset() and amdgpu_device_reinit_after_reset() store
-the error of a failed reset in adev->asic_reset_res for each device. The
-field is reported and cleared only in amdgpu_device_sched_resume(). When
-the ASIC reset fails, amdgpu_device_gpu_recover() goes to reset_unlock
-without calling amdgpu_device_sched_resume(), so the field keeps the
-error.
+--0000000000009b62af0662fd116c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The next recovery of the device then reaches amdgpu_device_sched_resume()
-with the stale value. The function logs "GPU reset(...) failed" and
-returns the old error, even when that recovery's reset succeeded, and the
-recovery takes the failure path.
+On Sat, Dec 19, 2026 at 8:38=E2=80=AFPM Svyatoslav Ryhel <clamor95@gmail.co=
+m> wrote:
 
-Before commit 11bb33766f66 ("drm/amdgpu: refactor
-amdgpu_device_gpu_recover"), a failed ASIC reset fell through to the
-scheduler restart, which read the field and cleared it.
+> =D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 13=
+:58 Alexandre Hamamdjian via B4 Relay
+> <devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> >
+> > From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> >
+> > tegra114_mipi_power_down() enables the calibration clock to write the
+> > pad registers and never disables it again. Every power down leaks one
+> > enable and the clock stays on for good.
+> >
+> > Fixes: 15372d4be7f0 ("gpu: host1x: mipi: Power down regulators when
+> unused")
+> > Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> > ---
+> > Found on the NVIDIA SHIELD Portable (Tegra114) by watching the enable
+> > count of the mipi-cal clock in clk_summary: it went up by one on every
+> > panel power down. With this change it is back to 0 after boot and after
+> > each panel off/on cycle, and the panel still comes back.
+> >
+> > Nobody noticed so far as mipi-cal sits under clk_m on Tegra114. A
+> > separate patch for the clock driver moves it under PLL_P_OUT3, which th=
+en
+> > stays on because of this leak.
+> >
+> > Tested on top of v7.4-rc7, build tested on linux-next.
+> >
+> > I wrote the change. The Claude AI assistant spotted the growing enable
+> > count while testing, drafted this commit message and ran the builds and
+> > the tests on the device.
+> > ---
+> >  drivers/gpu/host1x/tegra114-mipi.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/drivers/gpu/host1x/tegra114-mipi.c
+> b/drivers/gpu/host1x/tegra114-mipi.c
+> > index 49ed05d1a623..06130d453b9e 100644
+> > --- a/drivers/gpu/host1x/tegra114-mipi.c
+> > +++ b/drivers/gpu/host1x/tegra114-mipi.c
+> > @@ -197,6 +197,8 @@ static int tegra114_mipi_power_down(struct
+> tegra_mipi *mipi)
+> >         value |=3D MIPI_CAL_BIAS_PAD_PDVCLAMP;
+> >         tegra_mipi_writel(mipi, value, MIPI_CAL_BIAS_PAD_CFG0);
+> >
+> > +       clk_disable(mipi->clk);
+> > +
+> >         return 0;
+> >  }
+> >
+> >
+> > ---
+> > base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> > change-id: 20261219-tegra-mipi-clk-leak-069460561ad1
+> >
+> > Best regards,
+> > --
+> > Alexandre Hamamdjian <azkali.limited@gmail.com>
+> >
+> >
+>
+> NAK
+>
+> Existing patch sent 25th of Oct 2026:
+>
+> https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v1-1-6bc6e=
+755b4cb@tsv-stahl-riesa.de/
+>
+> Reviewed by me and Mikko.
+>
+> Maybe you should consider checking LKML before sending your AI slop?
+>
 
-On the failure path, report the error of each device whose
-asic_reset_res is set and clear the field before the reset lock is
-released. The report moves into a helper that both places use: it logs
-the error, unless a RAS recovery reports the bad page threshold instead,
-and passes it to the host of a virtual function. It logs with dev_err()
-instead of dev_info(), and it accepts the NULL reset_context that
-amdgpu_pci_resume() passes to amdgpu_device_sched_resume().
+I will be more careful. My goal is to upstream some fixes (mixed of AIand
+hand made) for T114.
+I hope to submit without too much friction. Sorry for the duplicated
+workload this was not my intention.
 
-Testing: the series was tested as a backport to RHEL 9
-(5.14.0-741.29.1.el9_9), not on mainline or amd-staging, on a Ryzen 5
-7600X (Raphael iGPU, VCN 3.1.2), single runs. A test-only patch skipped
-the per-ring reset, so a full MODE2 reset ran and failed on the hardware
-(vcn_dec_0 ring test, -110). After a suspend to RAM and resume, which
-power-cycles the VCN, a recovery started through debugfs logged "GPU
-reset(2) succeeded!" and an encode ran again. Recoveries after failures
-injected by a test-only patch also reported success.
+--0000000000009b62af0662fd116c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: 11bb33766f66 ("drm/amdgpu: refactor amdgpu_device_gpu_recover")
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
-Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 54 ++++++++++++++++------
- 1 file changed, 39 insertions(+), 15 deletions(-)
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sat, Dec 19,=
+ 2026 at 8:38=E2=80=AFPM Svyatoslav Ryhel &lt;<a href=3D"mailto:clamor95@gm=
+ail.com">clamor95@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
+204,204);padding-left:1ex">=D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=
+=E2=80=AF=D1=80. =D0=BE 13:58 Alexandre Hamamdjian via B4 Relay<br>
+&lt;<a href=3D"mailto:devnull%2Bazkali.limited.gmail.com@kernel.org" target=
+=3D"_blank">devnull+azkali.limited.gmail.com@kernel.org</a>&gt; =D0=BF=D0=
+=B8=D1=88=D0=B5:<br>
+&gt;<br>
+&gt; From: Alexandre Hamamdjian &lt;<a href=3D"mailto:azkali.limited@gmail.=
+com" target=3D"_blank">azkali.limited@gmail.com</a>&gt;<br>
+&gt;<br>
+&gt; tegra114_mipi_power_down() enables the calibration clock to write the<=
+br>
+&gt; pad registers and never disables it again. Every power down leaks one<=
+br>
+&gt; enable and the clock stays on for good.<br>
+&gt;<br>
+&gt; Fixes: 15372d4be7f0 (&quot;gpu: host1x: mipi: Power down regulators wh=
+en unused&quot;)<br>
+&gt; Signed-off-by: Alexandre Hamamdjian &lt;<a href=3D"mailto:azkali.limit=
+ed@gmail.com" target=3D"_blank">azkali.limited@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt; Found on the NVIDIA SHIELD Portable (Tegra114) by watching the enable<=
+br>
+&gt; count of the mipi-cal clock in clk_summary: it went up by one on every=
+<br>
+&gt; panel power down. With this change it is back to 0 after boot and afte=
+r<br>
+&gt; each panel off/on cycle, and the panel still comes back.<br>
+&gt;<br>
+&gt; Nobody noticed so far as mipi-cal sits under clk_m on Tegra114. A<br>
+&gt; separate patch for the clock driver moves it under PLL_P_OUT3, which t=
+hen<br>
+&gt; stays on because of this leak.<br>
+&gt;<br>
+&gt; Tested on top of v7.4-rc7, build tested on linux-next.<br>
+&gt;<br>
+&gt; I wrote the change. The Claude AI assistant spotted the growing enable=
+<br>
+&gt; count while testing, drafted this commit message and ran the builds an=
+d<br>
+&gt; the tests on the device.<br>
+&gt; ---<br>
+&gt;=C2=A0 drivers/gpu/host1x/tegra114-mipi.c | 2 ++<br>
+&gt;=C2=A0 1 file changed, 2 insertions(+)<br>
+&gt;<br>
+&gt; diff --git a/drivers/gpu/host1x/tegra114-mipi.c b/drivers/gpu/host1x/t=
+egra114-mipi.c<br>
+&gt; index 49ed05d1a623..06130d453b9e 100644<br>
+&gt; --- a/drivers/gpu/host1x/tegra114-mipi.c<br>
+&gt; +++ b/drivers/gpu/host1x/tegra114-mipi.c<br>
+&gt; @@ -197,6 +197,8 @@ static int tegra114_mipi_power_down(struct tegra_m=
+ipi *mipi)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0value |=3D MIPI_CAL_BIAS_PAD_PDVCLAMP=
+;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tegra_mipi_writel(mipi, value, MIPI_C=
+AL_BIAS_PAD_CFG0);<br>
+&gt;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0clk_disable(mipi-&gt;clk);<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
+&gt;=C2=A0 }<br>
+&gt;<br>
+&gt;<br>
+&gt; ---<br>
+&gt; base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7<br>
+&gt; change-id: 20261219-tegra-mipi-clk-leak-069460561ad1<br>
+&gt;<br>
+&gt; Best regards,<br>
+&gt; --<br>
+&gt; Alexandre Hamamdjian &lt;<a href=3D"mailto:azkali.limited@gmail.com" t=
+arget=3D"_blank">azkali.limited@gmail.com</a>&gt;<br>
+&gt;<br>
+&gt;<br>
+<br>
+NAK<br>
+<br>
+Existing patch sent 25th of Oct 2026:<br>
+<a href=3D"https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v=
+1-1-6bc6e755b4cb@tsv-stahl-riesa.de/" rel=3D"noreferrer" target=3D"_blank">=
+https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v1-1-6bc6e75=
+5b4cb@tsv-stahl-riesa.de/</a><br>
+<br>
+Reviewed by me and Mikko.<br>
+<br>
+Maybe you should consider checking LKML before sending your AI slop?<br></b=
+lockquote><div><br></div>I will be more careful. My goal is to upstream som=
+e fixes (mixed of AIand hand made) for T114.<br>I hope to submit without to=
+o much=C2=A0<span style=3D"background-color:transparent">friction. Sorry fo=
+r the duplicated workload this was not my intention.</span><span style=3D"b=
+ackground-color:transparent">=C2=A0</span></div></div>
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 7777b69d7..bd755f7d2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5765,6 +5765,23 @@ static int amdgpu_device_asic_reset(struct amdgpu_device *adev,
- 	return r;
- }
- 
-+/*
-+ * Report the error of a failed reset of @adev. For a RAS error, the bad page
-+ * threshold message replaces it: report the GPU as bad instead of the reset
-+ * failure. reset_context is NULL in the PCI error recovery.
-+ */
-+static void amdgpu_device_report_reset_failure(struct amdgpu_device *adev,
-+					       struct amdgpu_reset_context *reset_context)
-+{
-+	if (!reset_context || reset_context->src != AMDGPU_RESET_SRC_RAS ||
-+	    !amdgpu_ras_eeprom_check_err_threshold(adev))
-+		dev_err(adev->dev, "GPU reset(%d) failed with error %d\n",
-+			atomic_read(&adev->gpu_reset_counter),
-+			adev->asic_reset_res);
-+	amdgpu_vf_error_put(adev, AMDGIM_ERROR_VF_GPU_RESET_FAIL, 0,
-+			    adev->asic_reset_res);
-+}
-+
- static int amdgpu_device_sched_resume(struct list_head *device_list,
- 			      struct amdgpu_reset_context *reset_context,
- 			      bool   job_signaled)
-@@ -5788,21 +5805,7 @@ static int amdgpu_device_sched_resume(struct list_head *device_list,
- 			drm_helper_resume_force_mode(adev_to_drm(tmp_adev));
- 
- 		if (tmp_adev->asic_reset_res) {
--			/* bad news, how to tell it to userspace ?
--			 * for ras error, we should report GPU bad status instead of
--			 * reset failure
--			 */
--			if (reset_context->src != AMDGPU_RESET_SRC_RAS ||
--			    !amdgpu_ras_eeprom_check_err_threshold(tmp_adev))
--				dev_info(
--					tmp_adev->dev,
--					"GPU reset(%d) failed with error %d\n",
--					atomic_read(
--						&tmp_adev->gpu_reset_counter),
--					tmp_adev->asic_reset_res);
--			amdgpu_vf_error_put(tmp_adev,
--					    AMDGIM_ERROR_VF_GPU_RESET_FAIL, 0,
--					    tmp_adev->asic_reset_res);
-+			amdgpu_device_report_reset_failure(tmp_adev, reset_context);
- 			if (!r)
- 				r = tmp_adev->asic_reset_res;
- 			tmp_adev->asic_reset_res = 0;
-@@ -5819,6 +5822,25 @@ static int amdgpu_device_sched_resume(struct list_head *device_list,
- 	return r;
- }
- 
-+/*
-+ * amdgpu_device_sched_resume() reports and clears asic_reset_res, but it does
-+ * not run when the ASIC reset fails. Report the error of each device here and
-+ * clear the field, so that the next recovery does not report this failure.
-+ */
-+static void amdgpu_device_clear_asic_reset_res(struct list_head *device_list,
-+					       struct amdgpu_reset_context *reset_context)
-+{
-+	struct amdgpu_device *tmp_adev = NULL;
-+
-+	list_for_each_entry(tmp_adev, device_list, reset_list) {
-+		if (!tmp_adev->asic_reset_res)
-+			continue;
-+
-+		amdgpu_device_report_reset_failure(tmp_adev, reset_context);
-+		tmp_adev->asic_reset_res = 0;
-+	}
-+}
-+
- static void amdgpu_device_gpu_resume(struct amdgpu_device *adev,
- 			      struct list_head *device_list,
- 			      bool   need_emergency_restart)
-@@ -5961,6 +5983,8 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- 	if (r)
- 		goto reset_unlock;
- reset_unlock:
-+	if (r)
-+		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
- 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
- 	amdgpu_ras_post_reset(adev, &device_list);
- end_reset:
--- 
-2.52.1
-
+--0000000000009b62af0662fd116c--
