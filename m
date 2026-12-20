@@ -2,43 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0141606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 06:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693D7606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 06:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoFy7xMO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUNRJAut
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1AD3C10E206;
-	Sun, 20 Dec 2026 06:30:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED3BD10E206
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 06:30:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A2693404D9;
- Sun, 20 Dec 2026 06:30:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7824A1F000D9;
- Sun, 20 Dec 2026 06:30:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797748235;
- bh=ON4kXxapjgaBS8VKugw51i4RyfMDIgo8hGEZDqZWeMk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SoFy7xMOVa/q7+6jO7D7kt3ifZKW9dBi8mDWmVCya2NcScmQIWsrL+5bQNnsjeHWM
- s01UuccuOINCsZU7bKhVS1KeeSQ2dAtykJk+mSZovZqcTUziOQ+48w+BkZnMj8ZziQ
- Ma3/bL6bcP8rSn9/EcPe7+/GnR2aOtOPZ8745A7ATFkcyGb94plhhgOsJTaowXSy51
- /WYRKya9M/VEIVP9avYOj59bzspMJor2P3eUHoJu0QXtxUoB2fvaDgPMkvxa5kK8AU
- DVoGo2HkR4RI2l+hrT4u/QbFdoQ25lB0NBzsqxO7CIY4K1oQm2lFjmHSwfEmHwxMAt
- XZdiire1yUPhA==
-Message-ID: <sashiko-outbox-280134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/panthor: Unregister the devfreq cooling device
-To: "Jason Perlow" <jperlow@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220062121.67302-1-jperlow@gmail.com>
-References: <20261220062121.67302-1-jperlow@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40DFE10E2AA;
+	Sun, 20 Dec 2026 06:50:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 57AEF10E0C1;
+ Sun, 20 Dec 2026 06:49:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797749400; x=1829285400;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=IZPhaOIFYNIq8NuWxd4ZU5sodm59FFEdHlf6rMoPmL8=;
+ b=cUNRJAutZT8eDDu2urH8jTM+vtPTv9lae5Od6E4PY5PzkpaKQE6ZvhFi
+ zdDAfnNoeoRi2G6eVmPGwzjHetlyIEZuB6td8rYRF5LX3bsNegpDJrxD8
+ /WM14W43lYzvfcIQd9ZTjXZ7UjxjIKLMaOpLVNs9LCzWcm7oCkQ3un3Oy
+ W8kGeJjzxCv5f9ud2v+6TMhoWCIJX70auvDwmSAf28DULYO22UbcraddS
+ e6b3PHCXLRg1cD3M1wa/1TgEXSvXBBdiCfaspnQHQ2UOXgs0bfsS1wXtQ
+ h2YCBeWiTOjtwywylQ0Al2mjXuILc4Lt3WX6Xr+hf6aEmkjbEXMfvgy51 Q==;
+X-CSE-ConnectionGUID: JVD7dZqMQVax4tqATG1amQ==
+X-CSE-MsgGUID: vYUORLmMTzehefaXxpWnBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="1618645"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="1618645"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 19 Dec 2026 22:49:59 -0800
+X-CSE-ConnectionGUID: fUyVkzrrSYitO6XP5KOZgg==
+X-CSE-MsgGUID: 3Y0ERzsPT2WZ+vTBNuGgRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="9950416"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993)
+ ([10.211.93.152])
+ by orviesa010.jf.intel.com with ESMTP; 19 Dec 2026 22:49:57 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xfAjy-000000005Gb-4151;
+ Sun, 20 Dec 2026 06:49:54 +0000
+Date: Sun, 20 Dec 2026 07:49:07 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jani Nikula <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ jani.nikula@intel.com, jeevan.b@intel.com
+Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
+ for Intel display
+Message-ID: <20261220074228.cd8QWGvf-lkp@intel.com>
+References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 06:30:33 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,83 +68,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/panthor: duplicate devfreq cooling lifecycle instead of
-  is_cooling_device
---
+Hi Jani,
 
-commit 756b3c9d2b029d2c3abe49ceb7cfa9a93407956c
-Author: Jason Perlow <jperlow@gmail.com>
+kernel test robot noticed the following build errors:
 
-drm/panthor: Unregister the devfreq cooling device
+[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
 
-This commit adds a devm action in panthor_devfreq_init() to unregister
-the devfreq cooling device when the device is unbound or probe fails.
+url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
+base:   8edd09dce60210eccc19c11e1842f281183027a3
+patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
+patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
+config: arm-multi_v5_defconfig (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/=
-panthor/panthor_devfreq.c
-> index 8b215e24b02c3..eb88f71d07aa5 100644
-> --- a/drivers/gpu/drm/panthor/panthor_devfreq.c
-> +++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
-> @@ -131,6 +131,11 @@ static struct devfreq_dev_profile panthor_devfreq_pr=
-ofile =3D {
->  	.get_cur_freq =3D panthor_devfreq_get_cur_freq,
->  };
-> =20
-> +static void panthor_devfreq_unregister_cooling(void *data)
-> +{
-> +	devfreq_cooling_unregister(data);
-> +}
-> +
->  int panthor_devfreq_init(struct panthor_device *ptdev)
->  {
->  	/* There's actually 2 regulators (mali and sram), but the OPP core only
-> @@ -261,10 +266,18 @@ int panthor_devfreq_init(struct panthor_device *ptd=
-ev)
->  	}
-> =20
->  	cooling =3D devfreq_cooling_em_register(pdevfreq->devfreq, NULL);
-> -	if (IS_ERR(cooling))
-> +	if (IS_ERR(cooling)) {
->  		DRM_DEV_INFO(dev, "Failed to register cooling device\n");
-> +		return 0;
-> +	}
-> =20
-> -	return 0;
-> +	/*
-> +	 * The devfreq device is device-managed: unregister the cooling device
-> +	 * with it, so a later probe failure or unbind does not leave the
-> +	 * thermal core holding a cooling device that points at a freed devfreq.
-> +	 */
-> +	return devm_add_action_or_reset(dev, panthor_devfreq_unregister_cooling,
-> +					cooling);
->  }
-> =20
->  void panthor_devfreq_resume(struct panthor_device *ptdev)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261220074228.cd8QWGvf-lkp@intel.com/
 
-[Severity: Low]
-Can panthor_devfreq_profile set .is_cooling_device =3D true instead of
-managing the cooling device manually here?
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-devfreq_add_device() already calls devfreq_cooling_em_register(devfreq,
-NULL) when profile->is_cooling_device is set and ignores registration
-errors, and devfreq_remove_device() calls devfreq_cooling_unregister()
-before stopping the governor and removing the devfreq device.
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_clock_recovery_ok' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_lspcon_set_mode' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_pcon_hdmi_link_mode' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_128b132b_link_training_failed' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_setup_rc_params' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_scdc_set_scrambling' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_connector_late_register' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_link_symbol_cycles' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_aux_register' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_detect_port' undefined!
+WARNING: modpost: suppressed 161 unresolved symbol warnings because there were too many)
 
-Besides duplicating that lifecycle management, returning the result of
-devm_add_action_or_reset() turns a devres allocation failure for an
-optional cooling device into a -ENOMEM probe failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220062121.6730=
-2-1-jperlow@gmail.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
