@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD700606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728B8606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fqb2YuYt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBjcsQ+S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B9DC10EA40;
-	Sun, 20 Dec 2026 13:56:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB63F10EA5A;
+	Sun, 20 Dec 2026 13:57:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 374FD10EA40
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 13:56:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F8CD10EA81
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 13:57:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1F30243647;
- Sun, 20 Dec 2026 13:56:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46171F000D9;
- Sun, 20 Dec 2026 13:56:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 853D743861;
+ Sun, 20 Dec 2026 13:57:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3B11F000D9;
+ Sun, 20 Dec 2026 13:57:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797775008;
- bh=kRhXavpW0qa2e8PBRJm4khg3t/1cEP4wpOc/KHokIgE=;
+ s=k20260515; t=1797775031;
+ bh=NyKorc4BhXiOA5JMzo5oCKeHRbV8s1mRQ55IYfuiLDM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Fqb2YuYtu5+C3Jfr6y9TEJYtBLYiEn1q02pSY77BabmoolKZLIMW6g0IJBqbGj4iU
- B4rdUYiWcAdaSVMRXgMx7eP4MYOqKpxILu4AGllO7hAxNLcV804bCyVI4tvIf1sDdy
- TnUgDRY48yhippjEf4wf46TknJJo0fkheipqUEbJADCphh/1j+NngwEBVRiBrE2cEX
- Oiv5T0lyAgUEP8bQHdp6CUz6ewRL7CDE4jxfoJbt1KMxUC8vv8Rt4/X/pFzj+SezrB
- P4my7wm2n4k4P+E6sRTG8mRcz8n+wFudwfyuaO+SjvTAR4FWZMhcpQk6WFs6v1iID1
- 4kUacPZwoWPmA==
-Message-ID: <sashiko-outbox-280405@kernel.org>
+ b=eBjcsQ+Shb1X/y47Fueqh612hbEST78FrhPzsu40ITHqC3yWT4jw9tcInswb0Oh3+
+ Ri0uIhzWq07cbll0hXwShtLrm6grnh8nQLuXBKpeQ6WYw45VL3ZzhCARq0flb+Zjd6
+ jvHeSe75z9FqJpjMpeGTmLOmfPLQeI7IlIIm7rjcy0fD7bgDCPunnKPu7Bxzr1jU2s
+ mxefaHmBI8lUODmipn85qW7c5MGT0vCSqwXeCBBZMG0hZMLDS8V/5Kbgr/HBUsDrvB
+ ZaqLBN0c2NUYKSvdPQZZUM36bzvHkIaeu4SIX+J8r+XpI4tCISWCcxztbzx9yDDaSJ
+ VR5b1LY2VScYA==
+Message-ID: <sashiko-outbox-280406@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/15] drm/msm/dp: calculate DSC candidates within
- source and sink limits
+Subject: Re: [PATCH v2 09/15] drm/msm/dpu: derive DP DSC state from the
+ atomic commit
 To: "Balaji Kalkonda" <balaji.kalkonda@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220-dp-dsc-v2-mst-v10-v2-4-2b43ad5759f6@oss.qualcomm.com>
+In-Reply-To: <20261220-dp-dsc-v2-mst-v10-v2-9-2b43ad5759f6@oss.qualcomm.com>
 References: <20261220-dp-dsc-v2-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com>
- <20261220-dp-dsc-v2-mst-v10-v2-4-2b43ad5759f6@oss.qualcomm.com>
+ <20261220-dp-dsc-v2-mst-v10-v2-9-2b43ad5759f6@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:56:47 +0000
+Date: Sun, 20 Dec 2026 13:57:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,204 +60,357 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] drm/msm/dp: msm_dp_dsc_prepare_bpp() ignores source DPU DSC
-  hardware version
-- [Medium] drm/msm/dp: msm_dp_dsc_line_bytes() underestimates MST slice
-  padding and EOC
-- [Medium] drm/msm/dp: msm_dp_panel_read_dpcd() caches stale or
-  unvalidated link_info
-- [Medium] drm/msm/dp: msm_dp_dsc_slice_height() picks slice_height < 8
-  with offset 12
-- [Low] drm/msm/dp: missing min slice width/area checks causes DSC RC
-  truncation
+- [High] drm/msm/dpu: color_mgmt_changed commits drop DP DSC
+  reservations
+- [High] drm/msm/dpu: stale hw_dsc[] pointers cause divide-by-zero on DP
+  DSC
+- [High] drm/msm/dpu: incompatible DP DSC 1.2 config enabled on DPU
+  5.x/6.x DSC 1.1
+- [High] drm/msm/dpu: DP DSC re-derivation diverges across link training
+  and DPMS
+- [Medium] drm/msm/dpu: premature DP DSC activation breaks bisectability
+- [Medium] drm/msm/dp: swallowed mode build errors cause late pre_enable
+  failure
+- [Medium] drm/msm/dp: msm_dp_display_get_atomic_mode() races with HPD
+  and link training
+- [Low] drm/msm/dpu: unlocked read of dpu_enc->dsc in
+  dpu_encoder_update_topology()
 --
 
-commit 2446918e0637f205f0105e35c30d7c9e3e239a5f
+commit 22b24a8c41e9c394d5dac7fddff9a97c297f4f7a
 Author: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 
-drm/msm/dp: calculate DSC candidates within source and sink limits
+drm/msm/dpu: derive DP DSC state from the atomic commit
 
-This commit adds DP DSC helper functions to compute RGB DSC configurations
-and transport accounting from sink DPCD and source encoder limits, and
-caches the DP link capabilities in struct msm_dp_panel.
+This commit derives a caller-owned DP display mode from the connector and
+CRTC state in the atomic commit and uses it when updating DPU topology,
+publishing the active DP panel mode, and populating encoder-owned DSC
+storage during atomic enable.
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_dsc.c b/drivers/gpu/drm/msm/dp/dp_=
-dsc.c
-> new file mode 100644
-> index 0000000000000..c6355c95e842f
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dp/dp_dsc.c
-> @@ -0,0 +1,240 @@
-
-[ ... ]
-
-> +u32 msm_dp_dsc_line_bytes(const struct drm_dsc_config *dsc, unsigned int=
- lanes)
-> +{
-> +	/* Each slice ends with lane padding and one EOC symbol per lane. */
-> +	return (roundup(dsc->slice_chunk_size, lanes) + lanes) * dsc->slice_cou=
-nt;
-> +}
-> +
-> +u32 msm_dp_mode_bpp_x16(const struct msm_dp_display_mode *mode, unsigned=
- int lanes)
-> +{
-> +	if (mode->dsc_enabled)
-> +		return DIV_ROUND_UP(msm_dp_dsc_line_bytes(&mode->dsc, lanes) * 8 * 16,
-> +				    mode->drm_mode.hdisplay);
-> +
-> +	return (mode->bpp << 4) / (mode->out_fmt_is_yuv_420 ? 2 : 1);
-> +}
-> +
-> +bool msm_dp_dsc_fits_link(const struct msm_dp_display_mode *mode,
-> +			  unsigned int rate, unsigned int lanes)
-> +{
-> +	u64 required, available;
-> +
-> +	if (!rate || !is_lane_count_valid(lanes) || mode->drm_mode.hdisplay <=
-=3D 0)
-> +		return false;
-> +
-> +	required =3D (u64)mode->drm_mode.clock *
-> +		   msm_dp_dsc_line_bytes(&mode->dsc, lanes) * 8 * MSM_DP_FEC_PAYLOAD_D=
-EN;
-> +	available =3D (u64)rate * lanes * 8 * mode->drm_mode.hdisplay * MSM_DP_=
-FEC_PAYLOAD_NUM;
-> +
-> +	return required <=3D available;
-> +}
-
-[Severity: Medium]
-Does msm_dp_dsc_line_bytes() undercount compressed line bytes on 1-lane
-and 2-lane MST links?
-
-Per DP 1.4a, MST MTP slots align each slice to 4 bytes across all lanes
-and add 4 bytes of EOC per slice, whereas this aligns and adds EOC in
-multiples of lanes (the SST rule).  That undercount propagates through
-msm_dp_mode_bpp_x16() into MST PBN and rate-governor slot calculations,
-while msm_dp_dsc_fits_link() also applies the SST FEC ratio (976/1000)
-instead of the MST FEC ratio (97582/100000), risking timeslot
-under-allocation and FIFO underflow on tight bandwidth margins.
-
-Since DRM_MSM_DP already selects DRM_DISPLAY_DP_HELPER, could this reuse
-drm_dp_link_symbol_cycles() and drm_dp_bw_overhead() instead?
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/dr=
+m/msm/disp/dpu1/dpu_encoder.c
+> index edf30d7d3d169..7d3893cf6cb77 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
 
 [ ... ]
 
-> +		slice_width =3D drm_mode->hdisplay / count;
-> +		slice_clock =3D DIV_ROUND_UP(drm_mode->clock, count);
-> +		if (slice_width > max_width || slice_clock > throughput)
-> +			continue;
+> @@ -649,6 +653,8 @@ struct drm_dsc_config *dpu_encoder_get_dsc_config(str=
+uct drm_encoder *drm_enc)
+> =20
+>  	if (dpu_enc->disp_info.intf_type =3D=3D INTF_DSI)
+>  		return msm_dsi_get_dsc_config(priv->kms->dsi[index]);
+> +	if (dpu_enc->disp_info.intf_type =3D=3D INTF_DP)
+> +		return dpu_enc->dsc;
+> =20
+>  	return NULL;
+>  }
+> @@ -674,6 +680,13 @@ void dpu_encoder_update_topology(struct drm_encoder =
+*drm_enc,
+>  			topology->num_intf++;
+> =20
+>  	dsc =3D dpu_encoder_get_dsc_config(drm_enc);
+> +	if (disp_info->intf_type =3D=3D INTF_DP) {
+> +		unsigned int index =3D disp_info->h_tile_instance[0];
+> +
+> +		msm_dp_get_dsc_config(priv->kms->dp[index], drm_enc, state, NULL,
+> +				      &topology->num_dsc, NULL);
+> +		dsc =3D NULL;
+> +	}
+> =20
+>  	/* We only support 2 DSC mode (with 2 LM and 1 INTF) */
+>  	if (dsc) {
 
 [Severity: Low]
-Should msm_dp_dsc_pick_slices() also enforce a minimum slice width or
-slice area?
+Does calling dpu_encoder_get_dsc_config() before checking for INTF_DP create
+a data race on dpu_enc->dsc?
 
-Without a lower bound, small modes (such as 16x8 or 2x8) passed into
-drm_dsc_compute_rc_parameters() can silently truncate u16
-slice_bpg_offset when groups_total <=3D 71, or underflow the unsigned
-subtraction (slice_bits - num_extra_mux_bits) when slice_bits is smaller
-than num_extra_mux_bits.  Very small slice widths can also push
-dpu_encoder_dsc_initial_line_calc() past 255, which dpu_hw_dsc_config_1_2()
-silently masks to 8 bits.
+dpu_encoder_update_topology() runs during atomic_check without
+dpu_enc->enc_lock, while nonblocking commit_work updates dpu_enc->dsc under
+enc_lock in dpu_encoder_virt_atomic_enable() and
+dpu_encoder_helper_phys_cleanup().  Because the DP branch immediately sets
+dsc =3D NULL anyway, moving dpu_encoder_get_dsc_config() into an else branch
+for non-DP interfaces avoids the unlocked read.
 
-[ ... ]
+[Severity: High]
+Can color_mgmt_changed commits drop active DP DSC reservations here?
 
-> +static u16 msm_dp_dsc_slice_height(u16 height)
+dpu_crtc_atomic_check() calls dpu_crtc_assign_resources() whenever
+color_mgmt_changed is set, such as a GAMMA_LUT update or replacing a
+non-NULL CTM blob.  Because drm_atomic_crtc_needs_modeset() is false,
+drm_atomic_helper_check_modeset() does not add the DP connector to state.
+
+dpu_crtc_assign_resources() releases the CRTC's blocks via dpu_rm_release()
+and then calls dpu_encoder_update_topology() -> msm_dp_get_dsc_config() ->
+msm_dp_display_get_atomic_mode(), where
+drm_atomic_get_new_connector_for_encoder() returns NULL and topology->num_d=
+sc
+is reset to 0.  dpu_rm_reserve() then succeeds with 0 DSC blocks while the
+live DP encoder keeps driving its existing hw_dsc[] blocks, allowing another
+CRTC to reserve and reprogram them.
+
+[Severity: High]
+Can dynamic DP topology->num_dsc changes leave stale pointers in
+dpu_enc->hw_dsc[] and trigger a divide-by-zero?
+
+dpu_encoder_virt_atomic_mode_set() populates dpu_enc->hw_dsc[0..num_dsc - 1]
+but never clears remaining slots to NULL when num_dsc shrinks across DP
+modesets.  Switching from a 2-DSC mode to a 1-DSC 1-slice mode leaves a
+stale hw_dsc[1] entry, causing dpu_encoder_use_dsc_merge() to return true
+and set DSC_MODE_MULTIPLEX.
+
+In dpu_hw_dsc_config_1_2(), num_active_slice_per_enc =3D dsc->slice_count /=
+ 2
+then evaluates to 0 and _dsc_calc_output_buf_max_addr() executes 2400 / 0.
+Switching from a 2-DSC mode to an uncompressed dual-LM mode also leaves
+stale hw_dsc[] pointers that make dpu_encoder_use_dsc_merge() return true,
+breaking 3D merge in dpu_encoder_helper_get_3d_blend_mode().  Clearing
+unused dpu_enc->hw_dsc[i] entries to NULL (matching hw_pp[]) would prevent
+this.
+
+> @@ -1341,12 +1354,26 @@ static void dpu_encoder_virt_atomic_enable(struct=
+ drm_encoder *drm_enc,
+>  	struct drm_display_mode *cur_mode =3D NULL;
+> =20
+>  	dpu_enc =3D to_dpu_encoder_virt(drm_enc);
+> -	dpu_enc->dsc =3D dpu_encoder_get_dsc_config(drm_enc);
+> =20
+>  	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+> =20
+>  	mutex_lock(&dpu_enc->enc_lock);
+> =20
+> +	if (dpu_enc->disp_info.intf_type =3D=3D INTF_DP) {
+> +		struct msm_drm_private *priv =3D drm_enc->dev->dev_private;
+> +		unsigned int index =3D dpu_enc->disp_info.h_tile_instance[0];
+> +
+> +		if (msm_dp_get_dsc_config(priv->kms->dp[index],
+> +					  drm_enc, state, &dpu_enc->dp_dsc,
+> +					  NULL, &dpu_enc->dp_dsc_extra_pclk)) {
+> +			dpu_enc->dsc =3D &dpu_enc->dp_dsc;
+> +		} else {
+> +			dpu_enc->dsc =3D NULL;
+> +		}
+> +	} else {
+> +		dpu_enc->dsc =3D dpu_encoder_get_dsc_config(drm_enc);
+> +	}
+> +
+>  	dpu_enc->commit_done_timedout =3D false;
+> =20
+>  	dpu_enc->connector =3D drm_atomic_get_new_connector_for_encoder(state, =
+drm_enc);
+
+[Severity: Medium]
+Does activating dpu_enc->dsc here (and publishing mode.dsc_enabled in
+msm_dp_display_set_mode_helper()) break git bisect for DSC-capable DP
+monitors?
+
+At this commit, drm_mode_to_intf_timing_params() and
+dpu_hw_intf_setup_timing_engine() still skip INTF_DP for compressed timing,
+and msm_dp_ctrl_on_stream() still clears the DSC DTO without programming DP
+controller/sink DSC or FEC, even though dpu_encoder_prep_dsc() and
+msm_dp_ctrl_calc_tu_parameters() now run with DSC enabled.  Any mode that
+exceeds uncompressed capacity at default bpc (including modes that previous=
+ly
+worked via lower-bpc fallback) will produce blank or corrupted output.
+
+The missing pieces are wired in later patches in this series: commit
+"drm/msm/dpu: program DP DSC compressed interface timing", commit
+"drm/msm/dp: sequence FEC and DSC with stream startup and teardown", and
+commit "drm/msm/dpu: flush DP DSC peripherals at each frame commit".
+Ordering live DP DSC activation after those patches would preserve
+bisectability.
+
+[Severity: High]
+Does enabling DP DSC here program incompatible DSC 1.2 settings on DPU
+5.x/6.x SoCs that only have DSC 1.1 hardware?
+
+_dpu_kms_initialize_displayport() publishes DP DSC capabilities whenever
+catalog->dsc_count is non-zero without checking core_major_ver >=3D 7, which
+includes sc8180x, sm8150, sm8250, and sm6350.  On core_major_ver < 7,
+dpu_rm_init() instantiates DSC 1.1 hardware via dpu_hw_dsc_init().
+
+msm_dp_dsc_prepare_bpp() selects DSC 1.2 parameters and
+msm_dp_dsc_pick_slices() can choose two soft slices per hard encoder,
+neither of which dpu_hw_dsc_config() can program on DSC 1.1 hardware.  This
+causes a bitstream-versus-PPS mismatch and blank or corrupted DP output on
+those SoCs, regressing modes that previously worked via uncompressed
+lower-bpc fallback.
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index c47173133ad54..98c5d0b36400e 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -1847,6 +1847,34 @@ int msm_dp_modeset_init(struct msm_dp *msm_dp_disp=
+lay, struct drm_device *dev,
+>  	return 0;
+>  }
+> =20
+> +int msm_dp_display_get_atomic_mode(struct msm_dp *dp,
+> +				   struct drm_atomic_commit *state,
+> +				   struct drm_encoder *encoder,
+> +				   struct msm_dp_display_mode *dp_mode)
 > +{
-> +	u16 slice_height;
+> +	struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +	struct drm_crtc_state *crtc_state;
+> +	struct drm_crtc *crtc;
 > +
-> +	/* Prefer the DSC 1.2 recommendation, then an even divisor of the frame=
-. */
-> +	if (!(height % 108))
-> +		return 108;
-> +	for (slice_height =3D min_t(u16, height, 16) & ~1; slice_height >=3D 2;
-> +	     slice_height -=3D 2)
-> +		if (!(height % slice_height))
-> +			return slice_height;
+> +	if (!dp || !state || !encoder || !dp_mode)
+> +		return -EINVAL;
 > +
-> +	return 0;
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(state, encoder);
+> +	crtc =3D drm_atomic_get_new_crtc_for_encoder(state, encoder);
+> +	if (!connector || !crtc)
+> +		return -EINVAL;
+> +
+> +	conn_state =3D drm_atomic_get_new_connector_state(state, connector);
+> +	crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
+> +	if (!conn_state || !crtc_state)
+> +		return -EINVAL;
+> +
+> +	return msm_dp_display_build_mode(dp, &connector->display_info,
+> +					 &crtc_state->adjusted_mode,
+> +					 conn_state->max_bpc, dp_mode);
 > +}
 
 [Severity: Medium]
-Can msm_dp_dsc_slice_height() pick a slice_height below 8 that is
-incompatible with the static 8 bpp RC tables?
+Can msm_dp_display_get_atomic_mode() race with the HPD IRQ thread and
+concurrent link training?
 
-For even heights not divisible by 108, 16, 14, 12, 10, or 8 (such as
-3024x1964 or 3456x2234), this returns 6, 4, or 2, while
-drm_dsc_setup_rc_params() loads first_line_bpg_offset =3D 12.  VESA DSC
-requires slice_height >=3D 8 for first_line_bpg_offset =3D 12 (or capping
-first_line_bpg_offset to 2 * (slice_height - 1)); otherwise
-drm_dsc_compute_rc_parameters() computes out-of-spec nfl_bpg_offset
-values that can break DSC rate control.
+msm_dp_display_get_atomic_mode() is called without dp->plugged_lock or
+dev->mode_config.mutex while reading connector->display_info,
+dp->panel->dsc_dpcd, dp->panel->link_info, and dp->link->link_params.  In
+parallel, msm_dp_panel_read_link_caps() runs in the HPD IRQ thread under
+only dp->plugged_lock, zeroes dsc_dpcd, and sleeps on blocking AUX reads
+before repopulating it:
 
-Also, if height is 0, !(height % 108) evaluates to true and returns 108
-instead of 0.
+atomic_check / commit              HPD IRQ thread
+                                   msm_dp_display_irq_thread()
+                                     ...
+                                     msm_dp_panel_read_link_caps()
+                                       memset(dsc_dpcd, 0, ...)
+                                       drm_dp_dpcd_read(...) /* sleeps */
+dpu_encoder_update_topology()
+  msm_dp_display_get_atomic_mode()
+    /* sees zeroed dsc_dpcd */
+    topology->num_dsc =3D 0
+                                       memcpy(dsc_dpcd, ...)
+dpu_encoder_virt_atomic_enable()
+  msm_dp_display_get_atomic_mode()
+    /* sees populated dsc_dpcd */
+    dpu_enc->dsc =3D &dpu_enc->dp_dsc
+dpu_encoder_prep_dsc()
+  intf_ip_w / num_dsc  <-- divide by zero (num_dsc =3D=3D 0)
 
-[ ... ]
+Nonblocking atomic_check / TEST_ONLY callers also read dp->link->link_params
+without synchronization while msm_dp_ctrl_on_link() mutates it during link
+training.
 
-> +	dsc->dsc_version_major =3D (rev & DP_DSC_MAJOR_MASK) >> DP_DSC_MAJOR_SH=
-IFT;
-> +	dsc->dsc_version_minor =3D min_t(u8, (rev & DP_DSC_MINOR_MASK) >> DP_DS=
-C_MINOR_SHIFT, 2);
-> +	if (dsc->dsc_version_major !=3D 1 || !dsc->dsc_version_minor)
-> +		return -EOPNOTSUPP;
-
-[ ... ]
-
-> +	ret =3D drm_dsc_setup_rc_params(dsc, dsc->dsc_version_minor >=3D 2 ?
-> +				    DRM_DSC_1_2_444 : DRM_DSC_1_1_PRE_SCR);
+> @@ -1855,6 +1883,24 @@ int msm_dp_display_set_mode_helper(struct msm_dp *=
+msm_dp_display,
+>  {
+>  	struct drm_crtc *crtc;
+>  	struct drm_crtc_state *crtc_state;
+> +	struct msm_dp_display_mode mode;
+> +	struct msm_dp_display_private *dp;
+> +	int ret;
+> +
+> +	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
+> +
+> +	if (!msm_dp_display->is_edp &&
+> +	    drm_encoder =3D=3D msm_dp_display->bridge->encoder) {
+> +		ret =3D msm_dp_display_get_atomic_mode(msm_dp_display,
+> +						     state, drm_encoder, &mode);
+> +		if (ret)
+> +			return ret;
+> +
+> +		msm_dp_panel->msm_dp_mode =3D mode;
+> +		dp->ctrl->wide_bus_en =3D dp->wide_bus_supported &&
+> +			!mode.out_fmt_is_yuv_420;
+> +		return 0;
+> +	}
 
 [Severity: High]
-Is dsc_version_minor capped against the source DPU DSC hardware version?
+Can re-deriving the DP mode separately in atomic_check,
+msm_dp_display_set_mode_helper(), and dpu_encoder_virt_atomic_enable() cause
+DPU DSC reservations, panel state, and encoder state to diverge?
 
-In dpu_rm_init(), only DPU core_major_ver >=3D 7 instantiates the DSC 1.2
-driver (dpu_hw_dsc_init_1_2()); older DPU platforms with wide-bus DP and
-DSC blocks (such as SC8180X, DPU 5.1) use the DSC 1.1 driver
-(dpu_hw_dsc_init()), which lacks DSC 1.2 support and 2-soft-slices-per-
-encoder configuration.  Deriving dsc_version_minor solely from the sink
-DPCD selects DRM_DSC_1_2_444 RC QP tables (which differ from
-DRM_DSC_1_1_PRE_SCR at 8 bpp) and emits a DSC 1.2 PPS on DSC 1.1 source
-hardware, causing an encoder/decoder mismatch and broken display output.
+msm_dp_display_build_mode() clamps against live dp->link->link_params.
+During commit, msm_dp_display_atomic_pre_enable() calls
+msm_dp_display_set_mode_helper() before msm_dp_display_prepare_link(), and
+msm_dp_ctrl_on_link() then resets and may downshift link_params before
+dpu_encoder_virt_atomic_enable() runs.
 
-Carrying the source DSC version (and soft-slices-per-encoder limit) in
-struct msm_dp_dsc_caps would let this clamp the version or reject
-unsupported configurations.
+If atomic_check and set_mode_helper() chose uncompressed output (or a DPMS
+active-only commit skipped dpu_crtc_assign_resources()) and link training
+downshifts link_params, dpu_encoder_virt_atomic_enable() enables
+dpu_enc->dsc with 0 reserved DSC blocks, causing dpu_encoder_prep_dsc() to
+divide intf_ip_w / num_dsc by zero.  Conversely, if link_params recovers up
+to link_caps, dpu_enc->dsc becomes NULL while dpu_enc->dsc_mask and
+dp->panel->msm_dp_mode.dsc_enabled remain set.  Caching the computed DP mode
+in atomic state during atomic_check would keep all three phases consistent.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/d=
-p_panel.c
-> index bc8f12f8fb090..883521229e767 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_panel.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_panel.c
-> @@ -321,6 +321,7 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_panel=
- *msm_dp_panel)
->  	if (drm_dp_enhanced_frame_cap(dpcd))
->  		link_info->capabilities |=3D DP_LINK_CAP_ENHANCED_FRAMING;
+> diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_=
+drm.c
+> index 7636da6ae2a62..cef3eb3f2888d 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_drm.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_drm.c
+> @@ -101,6 +101,34 @@ void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_e=
+ncoders, u16 max_input_width
+>  	dp->dsc_caps.max_input_width =3D max_input_width;
+>  }
 > =20
-> +	msm_dp_panel->link_info =3D *link_info;
->  	msm_dp_panel_read_psr_cap(panel);
-> =20
->  	return rc;
+> +bool
+> +msm_dp_get_dsc_config(struct msm_dp *dp, struct drm_encoder *encoder,
+> +		      struct drm_atomic_commit *state,
+> +		      struct drm_dsc_config *dsc, u32 *num_encoders,
+> +		      u32 *extra_pclk)
+> +{
+> +	struct msm_dp_display_mode mode;
+> +
+> +	if (num_encoders)
+> +		*num_encoders =3D 0;
+> +	if (extra_pclk)
+> +		*extra_pclk =3D 0;
+> +	if (!dp || dp->is_edp || !dp->bridge || dp->bridge->encoder !=3D encode=
+r)
+> +		return false;
+> +	if (msm_dp_display_get_atomic_mode(dp, state, encoder, &mode) ||
+> +	    !mode.dsc_enabled)
+> +		return false;
+> +
+> +	if (dsc)
+> +		*dsc =3D mode.dsc;
+> +	if (num_encoders)
+> +		*num_encoders =3D mode.dsc_num_encoders;
+> +	if (extra_pclk)
+> +		*extra_pclk =3D mode.dsc_extra_pclk;
+> +
+> +	return true;
+> +}
 
 [Severity: Medium]
-Could msm_dp_panel->link_info retain stale or unvalidated link parameters
-when DPCD reading or link-cap validation fails?
+Does swallowing error returns from msm_dp_display_get_atomic_mode() here
+allow invalid modes to pass atomic_check and fail late in atomic_pre_enable?
 
-msm_dp_panel_read_dpcd() zeroes link->link_caps but never clears
-msm_dp_panel->link_info, so an early error return leaves the previous
-sink's rate and lane count cached.  It also copies *link_info before
-msm_dp_panel_read_link_caps() validates is_link_rate_valid(),
-is_lane_count_valid(), and max_bw_code, so a rejected sink leaves
-out-of-range values in msm_dp_panel->link_info for msm_dp_dsc_prepare_bpp()
-to consume.
+msm_dp_bridge_ops has no .atomic_check callback, and
+msm_dp_display_mode_valid() checks against link_caps with max_bpc =3D 0,
+whereas msm_dp_display_build_mode() checks clamped link_params and
+conn_state->max_bpc (for example, max_bpc =3D 6 on a DSC-only mode returns
+-ENOSPC).
 
-Clearing msm_dp_panel->link_info at entry and populating it only after
-msm_dp_panel_read_link_caps() validates link_caps would avoid both.
+Because msm_dp_get_dsc_config() ignores that error, atomic_check succeeds
+and msm_dp_display_set_mode_helper() then fails in
+msm_dp_display_atomic_pre_enable() before msm_dp_display_prepare_link(),
+leaving link_ready false, dp->panel->msm_dp_mode stale, and the display
+blank.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-dp-dsc-v2-=
-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com?part=3D4
+mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com?part=3D9
