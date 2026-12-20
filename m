@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D49D606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E09606A684
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5D4JEzG
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AugLkD+Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C8FA410E035;
-	Sun, 20 Dec 2026 22:33:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DEC910E21E;
+	Sun, 20 Dec 2026 22:44:10 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7867110E2EE
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:33:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BEAA510E21E
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:44:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B831D60D45;
- Sun, 20 Dec 2026 22:33:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE3A1F000D9;
- Sun, 20 Dec 2026 22:33:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E6212600C1;
+ Sun, 20 Dec 2026 22:44:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894271F000D9;
+ Sun, 20 Dec 2026 22:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797805982;
- bh=82of0PA7AABT5jvw29Vt17EHEz33VLRqW69wcROCpnY=;
+ s=k20260515; t=1797806643;
+ bh=nNioNf91j7xN+bWsqlaRuRkHBw1M3KVUU75wmGuyp/Q=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Z5D4JEzG8PeDfiS7rjjDyDn8EXgRznbXiWU+fsowTCPNji4X9jsn0v4NPEgwxzACn
- exVWiiQG8kyuYxgbUpx7znh/n0a6xhNZ1ySnbMq2wUCWuwn21e8S/eBxpa/DGlYdAb
- 0Sb5h8C6dJypgm873TwolJBY1ct4ThyKX+MxLFAPsZTwWT5CcgAxq4yG0+oLmyn6hr
- T2juz4M50Be4e2njfdmonGrbiUzO+GhayRCcIyJ5s9Fq8PPzfV1DGippkIkJY7Rd8N
- Ewrf6W0B+aXK270CXETXJTVBpMHf5tNqc616Mn8zMtPZJeK42RkfRcNocn76jFlEiW
- 5x2DGpKd4KYSg==
-Message-ID: <sashiko-outbox-280689@kernel.org>
+ b=AugLkD+YmYXqMhbj+FXwMENDj6XIUxmP0+u8R4nWAR7M/QW8fokG0G+oY9yQRIzVa
+ lzMEAyWEMpHGzzVFDi8ggMFUg8rVPsWHXdjB0EC2l3U6HssOvkYgfkrIXNYC0yjyGp
+ 4de30IjxPS9X4JBUq2+Ar1zi7TaFlO/GJuuGFiQD7QvGBMOOO2vOSU7PQVEFA7QsEN
+ ziupyoPMzVeDK4E9yclqKKuRhnPJVH2OxtpEINbtzntBndXnmGSNO3y+hzMHsYm4AV
+ hRe11by2NyauH++lr/YCuKWq8k71uM6NKbTXgrVBqXlscALDhHlEkuqtd1DbXq1tV8
+ okMBMyxnv2vuA==
+Message-ID: <sashiko-outbox-280697@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 8/9] drm/etnaviv: Add a GPU clock change trace event
+Subject: Re: [PATCH v3 9/9] drm/etnaviv: Add an ioctl to read back the clock
+ rate of jobs
 To: "Christian Gmeiner" <christian.gmeiner@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-8-87db5bb351af@igalia.com>
+In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-9-87db5bb351af@igalia.com>
 References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
- <20261220-etnaviv-gpu-freq-trace-v3-8-87db5bb351af@igalia.com>
+ <20261220-etnaviv-gpu-freq-trace-v3-9-87db5bb351af@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:33:01 +0000
+Date: Sun, 20 Dec 2026 22:44:03 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,173 +62,120 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/etnaviv: unchecked clk_set_rate()/clk_get_rate() in clock
-  update
-- [Medium] drm/etnaviv: TOCTOU race on gpu->state in
-  etnaviv_gpu_rpm_resume()
-- [Low] drm/etnaviv: TRACE_SYSTEM and TRACE_INCLUDE_FILE inside include
-  guard
+- [Medium] drm/etnaviv: leaked job_history refs on pending events in
+  etnaviv_gpu_unbind()
+- [Medium] drm/etnaviv: event_free() leaves stale job_history and fence
+  pointers
+- [Medium] drm/etnaviv: irq_handler() records detached jobs before hang
+  recovery reset
 --
 
-commit fd20d9e674f05ad6a738c65051184038d5a991bf
+commit f5d7898d8a6d6a062354d9a82d1ee0145421210b
 Author: Christian Gmeiner <cgmeiner@igalia.com>
 
-drm/etnaviv: Add a GPU clock change trace event
+drm/etnaviv: Add an ioctl to read back the clock rate of jobs
 
-This patch adds an etnaviv_gpu_clock_change tracepoint fired from
-etnaviv_gpu_update_clock() whenever the tracked GPU core clock rate
-changes across thermal cooling updates, runtime resume, or GPU reset.
+This commit adds a per-file, per-pipe ring buffer that records the
+timestamps and core clock rate of completed GPU jobs, along with the
+DRM_IOCTL_ETNAVIV_JOB_HISTORY ioctl to read those records from userspace.
 
 > diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
 viv/etnaviv_gpu.c
-> index f2089d7c77a03..720057bb1377e 100644
+> index 720057bb1377e..0f521cb59ebb4 100644
 > --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 > +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+
 [ ... ]
-> @@ -505,14 +506,24 @@ static void etnaviv_gpu_load_clock(struct etnaviv_g=
-pu *gpu, u32 clock)
->  	gpu_write(gpu, VIVS_HI_CLOCK_CONTROL, clock);
->  }
-> =20
-> -static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu)
-> +/* begin_ns is when the switch, or the restart that includes it, began */
-> +static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu, u32 flags,
-> +				     u64 begin_ns)
->  {
-> +	unsigned long rate_before =3D gpu->core_rate;
-> +	bool scaled =3D gpu->freq_scale !=3D gpu->applied_scale;
-> +	u64 end_ns;
-> +
->  	if (gpu->identity.minor_features2 &
->  	    chipMinorFeatures2_DYNAMIC_FREQUENCY_SCALING) {
->  		clk_set_rate(gpu->clk_core,
->  			     gpu->base_rate_core >> gpu->freq_scale);
-> +		end_ns =3D ktime_get_ns();
->  		clk_set_rate(gpu->clk_shader,
->  			     gpu->base_rate_shader >> gpu->freq_scale);
-> +		/* a rate read back may call firmware, do it only on a change */
-> +		if (!gpu->core_rate || scaled)
-> +			gpu->core_rate =3D clk_get_rate(gpu->clk_core);
+
+> @@ -1301,6 +1303,7 @@ static void event_free(struct etnaviv_gpu *gpu, uns=
+igned int event)
+>  		dev_warn(gpu->dev, "event %u is already marked as free",
+>  			 event);
 >  	} else {
->  		unsigned int fscale =3D 1 << (6 - gpu->freq_scale);
->  		u32 clock =3D gpu_read(gpu, VIVS_HI_CLOCK_CONTROL);
-> @@ -520,8 +531,15 @@ static void etnaviv_gpu_update_clock(struct etnaviv_=
-gpu *gpu)
->  		clock &=3D ~VIVS_HI_CLOCK_CONTROL_FSCALE_VAL__MASK;
->  		clock |=3D VIVS_HI_CLOCK_CONTROL_FSCALE_VAL(fscale);
->  		etnaviv_gpu_load_clock(gpu, clock);
-> +		end_ns =3D ktime_get_ns();
-> +		gpu->core_rate =3D gpu->base_rate_core >> gpu->freq_scale;
+> +		etnaviv_job_history_put(gpu->event[event].job_history);
+>  		clear_bit(event, gpu->event_bitmap);
+>  		complete(&gpu->event_free);
 >  	}
-> =20
-> +	if (rate_before !=3D gpu->core_rate)
-> +		trace_etnaviv_gpu_clock_change(gpu->dev, flags, begin_ns,
-> +					       end_ns, rate_before,
-> +					       gpu->core_rate);
-> +
->  	gpu->applied_scale =3D gpu->freq_scale;
->  	WRITE_ONCE(gpu->clock_change_pending, false);
 
 [Severity: Medium]
-Can an unchecked clk_set_rate() failure leave gpu->core_rate stale and
-drop later clock-change trace events?
+Can leaving gpu->event[event].job_history and gpu->event[event].fence
+non-NULL here cause a use-after-free in irq_handler()?
 
-If clk_set_rate() fails transiently while throttling, clk_get_rate() still
-sees the old rate but gpu->applied_scale advances anyway.  When a later
-resume or reset applies the new rate, scaled is false so clk_get_rate() is
-skipped, leaving gpu->core_rate stale and dropping the trace events.
+During hang recovery, etnaviv_gpu_recover_hang() ignores -EBUSY from
+etnaviv_hw_reset(), calls event_free() on active slots, and re-enables
+interrupts without clearing VIVS_HI_INTR_ACKNOWLEDGE.  Once the canceled
+job finishes and the DRM file closes, the etnaviv_job_history is freed.
 
-Separately, clk_get_rate() can return 0 on a firmware RPC error (such as
-clk_scu_recalc_rate() on i.MX8).  Storing 0 directly into gpu->core_rate
-emits a bogus rate_after=3D0 event followed by a spurious 0-to-rate event on
-the next resume or reset.
+If a latched or late interrupt for that slot fires before it is reused,
+irq_handler() sees the stale fence pointer and calls etnaviv_event_record(),
+dereferencing the freed job_history in hardirq context.  If the file is
+still open, it instead records a bogus completion for a hung job.
+
+Clearing gpu->event[event].job_history and gpu->event[event].fence to NULL
+in event_free() prevents irq_handler() from using stale pointers.
 
 [ ... ]
-> @@ -2096,7 +2119,7 @@ static int etnaviv_gpu_rpm_resume(struct device *de=
-v)
+
+> @@ -1703,6 +1734,8 @@ static irqreturn_t irq_handler(int irq, void *data)
+>  			 */
+>  			if (fence_after(fence->seqno, gpu->completed_fence))
+>  				gpu->completed_fence =3D fence->seqno;
+> +			/* a reader that waited for the fence finds the record */
+> +			etnaviv_event_record(&gpu->event[event], core_rate, now);
+>  			dma_fence_signal_timestamp(fence, now);
 > =20
->  	/* Re-initialise the basic hardware state */
->  	if (gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED) {
-> -		ret =3D etnaviv_gpu_hw_resume(gpu);
-> +		ret =3D etnaviv_gpu_hw_resume(gpu, resume_ns);
->  		if (ret) {
->  			etnaviv_gpu_clk_disable(gpu);
->  			return ret;
+>  			event_free(gpu, event);
 
 [Severity: Medium]
-Can this unlocked gpu->state check race with etnaviv_gpu_unbind()?
+Can irq_handler() record jobs that hang recovery has already detached for
+cancellation or resubmission?
 
-In etnaviv_gpu_unbind(), pm_runtime_put_sync_suspend() leaves runtime PM
-enabled with gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED before acquiring
-gpu->lock.  Because component unbind does not hold device_lock(gpu->dev),
-a concurrent write of "on" to power/control can enter rpm_resume():
+etnaviv_sched_timedout_job() calls drm_sched_stop() before
+etnaviv_core_dump() and etnaviv_gpu_recover_hang(), leaving gpu->irq
+enabled until etnaviv_gpu_recover_hang() calls disable_irq():
 
-CPU0                              CPU1
-etnaviv_gpu_unbind()              control_store()
-  pm_runtime_put_sync_suspend()     pm_runtime_forbid() -> rpm_resume()
-                                      etnaviv_gpu_rpm_resume()
-                                        if (gpu->state =3D=3D ..._IDENTIFIE=
-D)
-  mutex_lock(&gpu->lock)                etnaviv_gpu_hw_resume()
-  gpu->state =3D ..._UNKNOWN                mutex_lock_killable(&gpu->lock)
-  gpu->core_rate =3D 0
-  mutex_unlock(&gpu->lock)
-                                          etnaviv_gpu_update_clock()
-                                          etnaviv_gpu_hw_init()  <-- WARN_ON
+kworker                           <hardirq>
+etnaviv_sched_timedout_job()
+  drm_sched_stop()
+    dma_fence_remove_callback()
+  etnaviv_core_dump()
+                                  irq_handler()
+                                    etnaviv_event_record()  <-- stale record
+  etnaviv_gpu_recover_hang()
+    disable_irq()
+  drm_sched_resubmit_jobs()
 
-etnaviv_gpu_hw_resume() does not re-check gpu->state under gpu->lock, so
-it overwrites gpu->core_rate back to non-zero, emits a spurious trace
-event on an unbound GPU, and hits the WARN_ON in etnaviv_gpu_hw_init()
-before re-enabling interrupts.
-
-Re-checking gpu->state =3D=3D ETNA_GPU_STATE_IDENTIFIED after taking gpu->l=
-ock
-in etnaviv_gpu_hw_resume() would close this window.
+A timed-out guilty job later completed with -ECANCELED still gets a record,
+violating the UAPI contract that hung jobs have no record.  An innocent job
+that finishes in this window is resubmitted with the same out_fence_id and
+emits a duplicate record that may have a different core_rate after reset.
 
 [ ... ]
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_trace.h b/drivers/gpu/drm/et=
-naviv/etnaviv_trace.h
-> new file mode 100644
-> index 0000000000000..1232e2378bbb2
-> --- /dev/null
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_trace.h
-> @@ -0,0 +1,67 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * Copyright (C) 2026 Mecha Systems Pvt Ltd
-> + */
-> +
-> +#if !defined(_ETNAVIV_TRACE_H_) || defined(TRACE_HEADER_MULTI_READ)
-> +#define _ETNAVIV_TRACE_H_
-> +
-> +#include <linux/device.h>
-> +#include <linux/tracepoint.h>
-> +#include <linux/types.h>
-> +
-> +#undef TRACE_SYSTEM
-> +#define TRACE_SYSTEM etnaviv
-> +#define TRACE_INCLUDE_FILE etnaviv_trace
-[ ... ]
-> +#endif /* _ETNAVIV_TRACE_H_ */
-> +
-> +/* This part must be outside protection */
-> +#undef TRACE_INCLUDE_PATH
-> +#define TRACE_INCLUDE_PATH .
-> +#include <trace/define_trace.h>
 
-[Severity: Low]
-Should TRACE_SYSTEM and TRACE_INCLUDE_FILE be defined outside the
-_ETNAVIV_TRACE_H_ include guard, with an #undef TRACE_INCLUDE_FILE?
+> @@ -1964,7 +1997,7 @@ static void etnaviv_gpu_unbind(struct device *dev, =
+struct device *master,
+>  	gpu->drm =3D NULL;
+>  	xa_destroy(&gpu->user_fences);
+> =20
+> -	gpu->core_rate =3D 0;
+> +	WRITE_ONCE(gpu->core_rate, 0);
+> =20
+>  	mutex_unlock(&gpu->lock);
+>  }
 
-include/trace/define_trace.h does not undefine TRACE_INCLUDE_FILE when a
-trace header sets it, so combining etnaviv_trace.h with another trace
-header in the same translation unit triggers a macro redefinition warning
-or re-includes the wrong header when CREATE_TRACE_POINTS is set.
+[Severity: Medium]
+Does etnaviv_gpu_unbind() leak struct etnaviv_job_history references for
+events that are still active in gpu->event_bitmap?
 
-Moving #undef/#define TRACE_SYSTEM above the include guard and
-#undef/#define TRACE_INCLUDE_FILE below it alongside TRACE_INCLUDE_PATH
-matches samples/trace_events/trace-events-sample.h.
+etnaviv_gpu_submit() takes a job_history reference per event slot that only
+event_free() releases.  Because etnaviv_sched_ops has no cancel_job,
+drm_sched_fini() leaves in-flight events undrained, and etnaviv_gpu_unbind()
+tears down the GPU without freeing remaining bits in gpu->event_bitmap.
+
+Each undrained event permanently leaks its roughly 14 KiB job_history
+reference, and on rebind etnaviv_gpu_init() clears gpu->event_bitmap with
+bitmap_zero() without putting them.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-etnaviv-gp=
-u-freq-trace-v3-0-87db5bb351af@igalia.com?part=3D8
+u-freq-trace-v3-0-87db5bb351af@igalia.com?part=3D9
