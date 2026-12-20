@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DC2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CA6606A325
 	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 04:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4HZFI4p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8kpkyDH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29CA710E266;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49C3710E281;
 	Sun, 20 Dec 2026 04:55:39 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7501B10E215
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 04:55:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D72D910E1E9
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 04:55:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 53A7941AAB;
- Sun, 20 Dec 2026 04:55:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B458344F01;
+ Sun, 20 Dec 2026 04:55:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797742517;
- b=yyCRj+f6IVeVg3C+1pq5fKWq2AFFSKjBHuZpmP7ZdhtLVNausSj3s9/+Opky0GY/wchu
- MkoaB988JhALYfc9mQvAaGfaNr34P1Mp+Aic73jan4kaBIxkCezAmrhVM50iHr4SoJr2p
- 1jKAFpPhfnGzIRG2/zXSG8Fy901pw/iOsE5LZM/BF3pgDlvFKLike4azyuXT2W7ePfhlX
- DPEdWOLdQPPBsiplXwrL6CNX+wJbPMQXFqSpXgvH+dbZ9gD4m3Aq/CGS98Qvy961QYv52
- 1m+pOrXToUx+vPUfZnVK0OKJBn9wD/PYxcJx2GofnbDVvnJlSrv1i6iGlNH6gKmYY2A==
+ t=1797742516;
+ b=wePWDB1latBwxfJL4sFpEmupTYE/iaLbCsX4GmjxaMnobz93C4N4d9ixx9OgLMn2ucEX
+ HJSkGPa9WS5MUHJiIQv/1dlmsVKdzFo05OxF/fqQGv2EDW6h8zAl9P0kIZBAvtFEHtQPI
+ SGrASLjxub/2E4l7L+pV8LNKOg/cc+TP4GA+3P8XBds96WkPmgsraCeS6KUOi81eCPeAh
+ NfwU+cfvBWxDRWlyWscG8WhxV5CjOSL6uf2Wj4krHfZaSW9rnpF9xPqRJJT3Xgut8aGAw
+ Pa1X0H4Z970JgWuXLejIRmafU7J0aH/FSOqoJmXP74IaiezK2ofEHro8gSU2/rtpqRA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797742517;
+ c=relaxed/relaxed; t=1797742516;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=2YPfOmZ+souUHL5nV0mT8rANdvVlZhVojw4Ouhbh9ag=;
- b=P4DnVWprQk9WMOruWZ52UBDDgr87k1Uey7QcGzq1v6c24R8X9Y8hdeNCvuRLFed2RO+P
- bE7141aCCbMd7n8lFDBMF19PPkG6JsN7h08EMyGSX80/2m/Wb2siPyp/y7MBVkIcAPgck
- EC89XgO9s8TdNz6OrELN/p4c2PwbTpqfgCpPZUU5Z7LrsC6QRRfWRmwIxIy91J4bpV947
- B2msHHgCCjpu8RdI1vEihZ8R72HxtgTgvL0jm25L3cQLUKkdYsVTDlndcga8m8T5/wPJx
- ccY6woEuRwOhCbnIYsEjrqrTxSXbqZBMkyxM5Uefj+VwUIXYpSPMsS/U1uaG1o1MZ7w==
+ bh=Bn+ErbM748Br5quQRA+D/pgrzCPgeHRDtWviNDzJo4E=;
+ b=aOJgXrN8zteuWS3uRbek2T/m44cj0JpIJ0Kkv8L5SqDdatPwlEmzGpKHtAKH4P6Qie0v
+ n8V0jz+XRtzVZDx7dDCPYmY7O91SSIlL6EwBjhC5YOuUmyIoMEB8O7YTjMl2N26LFDfAT
+ 0Vr75oPK70X1LCrkxpnPcJZRaaG5wkFi0vemaO4wsX+fWabxXl44YLkIrQdAWg5+mZQie
+ RfDbSGOPz+gFiM7ijoqqRFCiSSjaeY+Em3HmLPeFlbVUfwo3cp3frC7FuioQSWwnKsogF
+ R6IyqjfSlm72lHxP1uG3aElFR2p2zXnIMuYWegPuuTppgHyUkFdcIZ88Ivmg5c1YIcA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3D83D1F000DE;
+ by smtp.kernel.org (Postfix) with ESMTPS id 092D51F000DD;
  Sun, 20 Dec 2026 04:55:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797742517;
- bh=2YPfOmZ+souUHL5nV0mT8rANdvVlZhVojw4Ouhbh9ag=;
+ s=k20260515; t=1797742516;
+ bh=Bn+ErbM748Br5quQRA+D/pgrzCPgeHRDtWviNDzJo4E=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=d4HZFI4pHEK+SaA9UHFAiyopwosoi9kAQaVWzd2uRC5DxN5EbFKy+pNSmkXm7rsGS
- EyVBKe+rNkU6URSMkHb/uAhGHSlYFkvhr5y/73HKE0s9J6K+Qyol+NA5+PdjGKVAWj
- uXd7PZ6JQXvsrv/qEXacQTLGtjyqXfnrE7PAbO5TgjvjulS5GVBzmvZ2PL4O2RvLtH
- PE6TQG3ehvkCdw9C2aDry+84aIklCCT9nbieiI12l5ELwmtpteUc/NYFsTYAAakaLN
- STs0Nz6KL9VQ3tKC1TYVKRvxhZKjzehKz/ODWLSyfXsLLaUnuDH+touwnIgadp1ciZ
- LrxKSO8ox5cBQ==
+ b=U8kpkyDHMeA7HUPWxFEdwOz1UJYZ61VuXlGEc8UB1TePqCuaoCATu/ByzOq5XD5hl
+ 1xn+PxV/iclPV4MqDxNwTl9hVpuQsaO1RpvLMbWD3KHw7hwNIph4/bI9CbFLEdGTl1
+ NbPEXvwR+9ARiy54jOGFP6NmZxK1JLiH0HsGxU2apXu5SL3PUhNxqXl0IwObH2pEn4
+ 5as5pN4MNOvRZoaQNKn1tMFVVrdv+VdBxej3Goiw/BGVPeNgN+JG5qphGt2ZKqsL1n
+ qNhxLgLDCp+G89+RBZXPBj4ZjzuLlBUlcxTwr/91DooszS5N7Sk69165C7YHn6cb7k
+ iXWn3aN61xMfQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C319E55B16;
+ by lkml.kernel.org (Postfix) with ESMTP id 8A5B455B12;
  Sun, 20 Dec 2026 04:55:15 +0000 (UTC)
 From: Alexandre Hamamdjian via B4 Relay
  <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 11:55:16 +0700
-Subject: [PATCH 4/4] ARM: tegra: roth: Hook up both panel supplies
+Date: Sun, 20 Dec 2026 11:55:15 +0700
+Subject: [PATCH 3/4] ARM: tegra: roth: Add the panel reset GPIO
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-lg-lh500wx1-panel-v1-4-e4a5719727f0@gmail.com>
+Message-Id: <20261220-lg-lh500wx1-panel-v1-3-e4a5719727f0@gmail.com>
 References: <20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com>
 In-Reply-To: <20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -81,11 +81,11 @@ Cc: Svyatoslav Ryhel <clamor95@gmail.com>, dri-devel@lists.freedesktop.org,
  linux-tegra@vger.kernel.org, 
  Alexandre Hamamdjian <azkali.limited@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797742513; l=1194;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797742513; l=770;
  i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=Z+NEZRZFvyRfOUxsQHnHifsBymlYxROl6u7dtLVGy5U=;
- b=5MYMJRlHM+5qhREL4r6RhGazMtFLXSVFeiXnYgrSy6oRDLL3xVOb5RFTzm1gvBquqO5wUni7e
- FJdCT+fmaX4AAnJA73uw5/STy3asTDs63q0BBpnyzb2OL8cvyCbs1HS
+ bh=arcgl584GL5zFlfOvsvFsSzbXrwJDKZxLTpymoKH5fU=;
+ b=7Ih81TBTUIynmGu0wZwZ77Z85HTscxEm39uTBiqHCQPcZpLwxX3XsDApzVP77ObYz9YjxjFHv
+ QYO4oa/p/nQDPMnn2vhqQl2b1BIGXc3iPFNMGCpFnNgB0S7GZBRHRFW
 X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
  pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
 X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
@@ -113,43 +113,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Hand the 2.8 V rail to the panel instead of keeping it always on, so
-it is switched off with the display.
+The LH500WX1-SD03 reset line is wired to PH3, as in the NVIDIA
+downstream board file. Describe it so the panel driver can reset the
+panel before running its init sequence.
 
 Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- arch/arm/boot/dts/nvidia/tegra114-roth.dts | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/arm/boot/dts/nvidia/tegra114-roth.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-index c73894b3e830..dcae5bc66911 100644
+index f48d5c37e848..c73894b3e830 100644
 --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
 +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-@@ -43,7 +43,9 @@ panel@0 {
- 				compatible = "lg,lh500wx1-sd03";
- 				reg = <0>;
+@@ -45,6 +45,7 @@ panel@0 {
  
--				power-supply = <&vdd_lcd>;
-+				vcc-supply = <&vdd_lcd>;
-+				vdd-supply = <&vdd_2v8_display>;
-+
+ 				power-supply = <&vdd_lcd>;
  				backlight = <&backlight>;
- 				reset-gpios = <&gpio TEGRA_GPIO(H, 3) GPIO_ACTIVE_LOW>;
++				reset-gpios = <&gpio TEGRA_GPIO(H, 3) GPIO_ACTIVE_LOW>;
  			};
-@@ -877,12 +879,10 @@ smps10_out2 {
- 						regulator-boot-on;
- 					};
- 
--					ldo2 {
-+					vdd_2v8_display: ldo2 {
- 						regulator-name = "vdd-2v8-display";
- 						regulator-min-microvolt = <2800000>;
- 						regulator-max-microvolt = <2800000>;
--						regulator-always-on;
--						regulator-boot-on;
- 					};
- 
- 					vdd_1v2_ap: ldo3 {
+ 		};
+ 	};
 
 -- 
 2.56.1
