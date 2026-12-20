@@ -2,75 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABFF606A333
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6657C606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=knrTOHS/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e4LJC7zW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B335510ED49;
-	Sun, 20 Dec 2026 22:13:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D22E410ED38;
+	Sun, 20 Dec 2026 22:13:42 +0000 (UTC)
 Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
  [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5381110E91E
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:13:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 00CE910ED1C
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:13:29 +0000 (UTC)
 Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bd97590eb2so31541955e9.2
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 14:13:32 -0800 (PST)
+ 5b1f17b1804b1-4bdb779be7fso5034575e9.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 14:13:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797804811; x=1798409611; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797804808; x=1798409608; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=zkl09ELECTQIoD8t2/5xIohYTGj7hlAMHkGsSr4p3zs=;
- b=knrTOHS/mtyVZqli0B8kAKqsSjJ1naO+ysdlqkGcV9DzNW+6++5cTNjtEQgHHqWOX8
- NKICLNibAwsbG3vjvFePlg35qU0ASqMn9/EbrN7eOoBJiUaZrzqlRCw6C71ZKprWDCG9
- KMot1fwmR1pw281XCzKntA9ICpqC5ZQXybfiBOAZh+jLq9WOWQwCcBfP2Ss4sLHTCCqP
- tYOjBX5aTDVfM6PrGCsN3IFxN8aXfYTLFi7r9hsdbnaPPhVlrtDmipR0+rIZR8NTUE8o
- iQXNz/xUKb5QBbkdnzmkDKPatn9Qu9tvLJa8i20Q0XaIXahLOpfNiKIm9USS2FOd+Llr
- HkCA==
+ bh=m8+tCXgS/lVUVbb9xS7zLQ7nSy4bw70UKYNP4E/TIIQ=;
+ b=e4LJC7zWRlyyuyqQpksPVnt0OJPo3Tfvp2jyjEYJiE3XSFLnuSmJ1fnDFoAx6elthD
+ R79xEI01aNeeqo+Foiv6UfGXFYUX1NUWhjKngFMcjVXPgdaw+KC1MFpKT1cAbhRB5x1W
+ yg8xhRQ19wWEvwKK2BFhuPsCuO2SYci6+rEpikE0qPK35373YcVO4aE7qulKfCymjY5G
+ M+hMYWZhSSlXzk8Yj95BaFtplODsL74C1107AX195BgYvKygDmiqsW7P0Y0FKCdSj9ql
+ hO9HVuxznavFG4X5OQAVdjSUWX+Axqrv/fnXdp1IEtzi0F7O54ovHxwjz9qgwLI294e1
+ bfFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797804811; x=1798409611;
+ d=1e100.net; s=20260707; t=1797804808; x=1798409608;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=zkl09ELECTQIoD8t2/5xIohYTGj7hlAMHkGsSr4p3zs=;
- b=tR/v9b4nve1+4KwDOo2imjC1uoMVwUnWSur58CfRDCtdrTIbpk3AjuzOErolgcn57W
- WCEs4gKzNzsxJ6VH6h8J59x90ShnABzspj5tkdTbmCQE4VhNgwuKZ9bvnuAxUndXqSAe
- FE2t+i0E/r4HHDhmsB5rY68eJKU4qr+bhUI1bMIPrPHXB7GJl1CfqFsNwpLTYEdHI/Kc
- 69Dz9x1rlI05QLVxpeCJIngENAimsQJMfwLIj5xQaHCwgSAZug/tK9c8Qa19Ci/OkdkA
- Ak4hgknY0KoCGL9zKXnSI/JIl34uDywZpHfaWrVg/BM0dtV26iuGPqIuiZjdl9+LOnrZ
- fp2A==
+ bh=m8+tCXgS/lVUVbb9xS7zLQ7nSy4bw70UKYNP4E/TIIQ=;
+ b=yNW8SIefHb7b8ek03tVPvzGOAnONTX2/dNSvBPTpaLE8PNSbMKs4iZATtRq2ym91Vk
+ W1umTgtbFzMY1cRRHgoOYzQKQaBEVHmDmj72JgcAiDw07RvYIMKlArGXrsoDbFKeUwyJ
+ uTPHDtRAVR4cGharjJTSGqAIxwx+HOBmgboJmtdSPRvx8uy+KJyJ1BG6d4+iPYZppnYe
+ SxzD+Ron1wy0vNd2JKLVRPTqnVWGNEprh0Ls4CylyN5vVgzt0cnlLZdZaNNhvWbohvI7
+ Rbb6Gv0x/sKEHAvpYhy95LEqsEu0ppDgrKfqfAsDkP3/+pco4BHs/XjWDBdNyhEZK75Q
+ rZQw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH468lSGR4zYbxIerXp4KKeL9Na0JBSuSWSpuoUuKhNi9aSrT94OzjTEXFKeoXLzubeUNXiVcSirIk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGlncrsvXuBUSXXlnZbETEd+g5z2EyxOd1Ja4nrk59N1DNTAN1F
- cIpSPJ8/ZXeb2bb4txAa/68AffM3XlHnb+fbNdRxJ59QO0rbk/0fC6ti
-X-Gm-Gg: AZFdTZcPTY0NGDqNQpnlp5nBLGKnZ/BoHmKuKkxh3OwBLrrkOisHM11DCogktA+9fy7
- qhr5yZJNrUjH6k63sDdsbkxRPHFZceuTwYuJsyI3Q8HRCMQovg4QhbxSKkgsFnAd73oAUeq2d6G
- odP5rfN0BBvnv8RZcOU1nRgMQeEhXyRfRvOygOSG1eMHYP/x1qZQrfrXVZYZJqOVNI+uzO49e7Z
- WlShdioOCSbfLCKpWQ3s+vse1VZcOfSTbk1GJc/99MHAItV6wYHWxKlYbTBteTE+JdLcT8TZ/yC
- 8QGTjPHFMTEI4cx0tqceaJ+a4XDULG6vn8FXBadDqpEUK03x8djCinFyZ+d0vL/MYEKD/y6vhvO
- q1PWXZULJX8JFMsfOdsp6OB2ToeK6mWtlKhONKrvB0Fyag5mTeroN8sJTYITdBMyOnVF6kIqw7A
- Q+h8yvNRhopXhXPlaedJjO1giqf2mDHh0v0O6MDff71hp7n1LmiMRrkprttgk3Ati7uzSCTHYvZ
- duI5VjkHj3HCnontMXfAEVKsCJJukRXFHPFwaOZ34CR6QRkzT4/BGzdftYhHbMT+Dtxlx2K1ha2
- b52xJZs30juTl6iNBASUEozSop0mE0raXRJA9Kli2dUiwVGP+QWah9MxrQKQJs1mwrgHdarlnQy
- VpAUTwxcwneUeXeB4ptLpW7+G0oqDVOyL3lWuDivVUuERks42v9JYQcYfsl8DKJU7vaR+9IB5
-X-Received: by 2002:a05:600c:871a:b0:4a3:59c9:a756 with SMTP id
- 5b1f17b1804b1-4bdb256b385mr84621095e9.6.1797804810578; 
- Sun, 20 Dec 2026 14:13:30 -0800 (PST)
+ AL+hErHxkhlSsNoy51eKhmXciJO2//VvosQHTfrBYhE9qTXpyx93DdqfgUEgCW77sePC4gflLE/MW+47zjw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHqEMkrCiX1avV4/6ZwEvJt3D56ySyFpJv4Mnp9TVOkdTGmjzTS
+ Psf16uxHhRJYfF4kDxPrSspS1+BHcF8NUOTxLgO3UM1fbJm5sulWpUL7
+X-Gm-Gg: AZFdTZdJ/afhoMEbDAYJS6XOGedgJlZSY6WoRsOTw6j1KLn6LKqlk/DlZ77VILx1kRJ
+ GcH5atZtrYBQtUTBV3yfW3BabpImKnQURxy7NPsYBX7MbqdGRtMlLOACj/X3/u69kvjjrJI5k5V
+ AQboDMqlUmQOdEd6UTp06NeM3WM0+Sp3QN6TdrpM6pNOstwUUr5lLCCAQXM443PGgPn19jqRO+k
+ Wldu77sknYPTt3BdE6dTxAlrURzPSkoJOEpIQ09ziAnoKXzr4OYp2IxMaQ+RjBwrUJST7TRvRh/
+ Z4qIvR4J49d96fkGhRfP/UTFSl7hiOKjRSPidDoaOGbTpfuid0e3E3fav5OAlcCBdKZa39C7fLV
+ /ODSkIGTcUkgXc+2fBbOCNemO4HN4OF9WnzrfyK0v9HwA7rc7iCpJBnRWt3FcTarlskxJBOu5Gf
+ LdJ7qhmSFViFyzp7BriONpaiy/ojH+mnApWDjYNtQD3+7A2MoJNiWjZFtFeQ3RL4K+5bAEHIuHn
+ 8W/TVMUNoXjBzGSkw0SilLZFfLehw4YhHNW5xeePfPp5I6d/5Tq8xNkJTcJK76CHwIjTprcdwQp
+ K/gz293Q+fEHoa6nUfErT5iZa6bs1KRIYaNOsC1PSdq8YtzkInPiOZ7caheEJrDvy1gmxHdzqyw
+ 8p1Xfxvrg5Lz+VQYlaFCGwh9o3CTtxRR1vvpmAwAt/OjigT7Npj6CUfUOCUdZmEc6i5nVifZa
+X-Received: by 2002:a05:600c:8b17:b0:4bd:8d8c:26cf with SMTP id
+ 5b1f17b1804b1-4bdb254c0d6mr94429865e9.8.1797804808334; 
+ Sun, 20 Dec 2026 14:13:28 -0800 (PST)
 Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at.
  [80.108.121.211]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.28
+ ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 14:13:29 -0800 (PST)
+ Sun, 20 Dec 2026 14:13:26 -0800 (PST)
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sun, 20 Dec 2026 23:13:15 +0100
-Subject: [PATCH v3 5/9] drm/etnaviv: Skip cooling requests that keep the clock
+Date: Sun, 20 Dec 2026 23:13:14 +0100
+Subject: [PATCH v3 4/9] drm/etnaviv: Register the cooling device last and
+ unregister it first
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-5-87db5bb351af@igalia.com>
+Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-4-87db5bb351af@igalia.com>
 References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 To: Lucas Stach <l.stach@pengutronix.de>, 
@@ -82,7 +83,7 @@ To: Lucas Stach <l.stach@pengutronix.de>,
 Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Simona Vetter <simona.vetter@ffwll.ch>, 
- Christian Gmeiner <cgmeiner@igalia.com>
+ Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,34 +106,112 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Christian Gmeiner <cgmeiner@igalia.com>
 
-The thermal core does not compare a new cooling state with the current
-one. The fair_share governor sets the state on every zone update, and
-the step_wise and bang_bang governors and sysfs can repeat a state as
-well. Return early in this case instead of programming the same clock
-again.
+etnaviv_gpu_bind(..) registers the cooling device before the workqueue,
+the scheduler and the clocks are set up, and etnaviv_gpu_unbind(..)
+unregisters it after they are gone. So a cooling request can come in
+while the GPU is not set up yet or already torn down.
 
+With CONFIG_PM the GPU is runtime suspended at these points and the
+request only stores the new state. Without CONFIG_PM
+pm_runtime_suspended(..) always returns false and the request accesses
+a GPU whose clocks are off.
+
+Register the cooling device as the last step of bind and unregister it
+as the first step of unbind. A following patch makes cooling requests
+wait for the queued jobs and needs this order too.
+
+Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
+Cc: stable@vger.kernel.org
 Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
 Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 41 ++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 693261c947fe..872e0cb61c9e 100644
+index a5ad7a13cddc..693261c947fe 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1782,6 +1782,11 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
- 	struct etnaviv_gpu *gpu = cdev->devdata;
+@@ -1804,19 +1804,9 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
+ 	struct etnaviv_gpu *gpu = dev_get_drvdata(dev);
+ 	int ret;
  
- 	mutex_lock(&gpu->lock);
-+	if (state == gpu->freq_scale) {
-+		mutex_unlock(&gpu->lock);
-+		return 0;
+-	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
+-		gpu->cooling = thermal_of_cooling_device_register(dev->of_node, 0,
+-								  dev_name(dev),
+-								  gpu, &cooling_ops);
+-		if (IS_ERR(gpu->cooling))
+-			return PTR_ERR(gpu->cooling);
+-	}
+-
+ 	gpu->wq = alloc_ordered_workqueue(dev_name(dev), 0);
+-	if (!gpu->wq) {
+-		ret = -ENOMEM;
+-		goto out_thermal;
+-	}
++	if (!gpu->wq)
++		return -ENOMEM;
+ 
+ 	ret = etnaviv_sched_init(gpu);
+ 	if (ret)
+@@ -1836,20 +1826,31 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
+ 	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
+ 	init_waitqueue_head(&gpu->fence_event);
+ 
++	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
++		gpu->cooling = thermal_of_cooling_device_register(dev->of_node, 0,
++								  dev_name(dev),
++								  gpu, &cooling_ops);
++		if (IS_ERR(gpu->cooling)) {
++			ret = PTR_ERR(gpu->cooling);
++			goto out_clk;
++		}
 +	}
 +
- 	gpu->freq_scale = state;
- 	if (!pm_runtime_suspended(gpu->dev))
- 		etnaviv_gpu_update_clock(gpu);
+ 	priv->gpu[priv->num_gpus++] = gpu;
+ 
+ 	return 0;
+ 
++out_clk:
++	gpu->drm = NULL;
++	if (!IS_ENABLED(CONFIG_PM))
++		etnaviv_gpu_clk_disable(gpu);
++
+ out_sched:
+ 	etnaviv_sched_fini(gpu);
+ 
+ out_workqueue:
+ 	destroy_workqueue(gpu->wq);
+ 
+-out_thermal:
+-	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
+-		thermal_cooling_device_unregister(gpu->cooling);
+-
+ 	return ret;
+ }
+ 
+@@ -1860,6 +1861,10 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+ 
+ 	DBG("%s", dev_name(gpu->dev));
+ 
++	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
++		thermal_cooling_device_unregister(gpu->cooling);
++	gpu->cooling = NULL;
++
+ 	destroy_workqueue(gpu->wq);
+ 
+ 	etnaviv_sched_fini(gpu);
+@@ -1883,10 +1888,6 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+ 
+ 	gpu->drm = NULL;
+ 	xa_destroy(&gpu->user_fences);
+-
+-	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
+-		thermal_cooling_device_unregister(gpu->cooling);
+-	gpu->cooling = NULL;
+ }
+ 
+ static const struct component_ops gpu_ops = {
 
 -- 
 2.56.1
