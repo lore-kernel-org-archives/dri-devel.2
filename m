@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E09606A684
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA703606A32F
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AugLkD+Y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5DEC910E21E;
-	Sun, 20 Dec 2026 22:44:10 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEAA510E21E
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:44:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2AEEE10EC97;
+	Sun, 20 Dec 2026 22:50:40 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6F4E310E187
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E6212600C1;
- Sun, 20 Dec 2026 22:44:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894271F000D9;
- Sun, 20 Dec 2026 22:44:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 25BCD41FE1;
+ Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2721F000D9;
+ Sun, 20 Dec 2026 22:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797806643;
- bh=nNioNf91j7xN+bWsqlaRuRkHBw1M3KVUU75wmGuyp/Q=;
+ s=k20260515; t=1797807033;
+ bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=AugLkD+YmYXqMhbj+FXwMENDj6XIUxmP0+u8R4nWAR7M/QW8fokG0G+oY9yQRIzVa
- lzMEAyWEMpHGzzVFDi8ggMFUg8rVPsWHXdjB0EC2l3U6HssOvkYgfkrIXNYC0yjyGp
- 4de30IjxPS9X4JBUq2+Ar1zi7TaFlO/GJuuGFiQD7QvGBMOOO2vOSU7PQVEFA7QsEN
- ziupyoPMzVeDK4E9yclqKKuRhnPJVH2OxtpEINbtzntBndXnmGSNO3y+hzMHsYm4AV
- hRe11by2NyauH++lr/YCuKWq8k71uM6NKbTXgrVBqXlscALDhHlEkuqtd1DbXq1tV8
- okMBMyxnv2vuA==
-Message-ID: <sashiko-outbox-280697@kernel.org>
+ b=a53vm0UDHbxc1aNn6vpzRVBmAdoHdFxepIP1HC8BpywcDrr8uDy2AWMDl93ExfVjE
+ DPtxoRc/JS4ZbWKwwz87TM/TSDFuUdktamqTMczeKay4E5F6jA9yiajaokEqbkFBpN
+ wX3bTJuI9S02TQwo8vRnctIDqfBW4QiOCrzuwPfuEJM/SqsU9BgQP831hw8rAnENLu
+ FkJ4T6dqSraXmDJGd+Zzd3Mpgh3mY/ggNca6MJ1mNNeqETQIDxbvRmpnwF86veGB9Q
+ TsaRJiPAQXALCc+yf6bB/D1dOLto0yA97FxNGyO0fYCyGQRC38fYjVQCaE9nTw9lQK
+ P5K+NyBEqp/OA==
+Message-ID: <sashiko-outbox-280702@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 9/9] drm/etnaviv: Add an ioctl to read back the clock
- rate of jobs
-To: "Christian Gmeiner" <christian.gmeiner@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-9-87db5bb351af@igalia.com>
-References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
- <20261220-etnaviv-gpu-freq-trace-v3-9-87db5bb351af@igalia.com>
+Subject: Re: [PATCH RESEND 7/7] arm64: dts: rockchip: Add Higole F8R tablet
+To: Philip <dieselnutjob@tuxtab.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220223720.483103-8-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+ <20261220223720.483103-8-dieselnutjob@tuxtab.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:44:03 +0000
+Date: Sun, 20 Dec 2026 22:50:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,122 +60,173 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] drm/etnaviv: leaked job_history refs on pending events in
-  etnaviv_gpu_unbind()
-- [Medium] drm/etnaviv: event_free() leaves stale job_history and fence
-  pointers
-- [Medium] drm/etnaviv: irq_handler() records detached jobs before hang
-  recovery reset
+- [Medium] arm64: dts: rockchip: unreferenced vcc5v0_otg leaves OTG host
+  without VBUS
+- [Medium] arm64: dts: rockchip: vcc_camera binds unrelated camera_rst
+  pinctrl
+- [Low] arm64: dts: rockchip: non-generic node name rk817-sound for
+  audio card
+- [Low] arm64: dts: rockchip: missing rockchip,hw-tshut-polarity on
+  tsadc
+- [Low] arm64: dts: rockchip: touchscreen node claims six unrelated pins
+  via tp_pins
+- [Low] arm64: dts: rockchip: combphy2 enabled with no enabled consumer
+- [Low] arm64: dts: rockchip: vdd_logic mixes off-in-suspend and
+  suspend-microvolt
 --
 
-commit f5d7898d8a6d6a062354d9a82d1ee0145421210b
-Author: Christian Gmeiner <cgmeiner@igalia.com>
+commit db0c7df145ade4999ccb31a5b61e5786a133f1cc
+Author: Philip <dieselnutjob@tuxtab.com>
 
-drm/etnaviv: Add an ioctl to read back the clock rate of jobs
+arm64: dts: rockchip: Add Higole F8R tablet
 
-This commit adds a per-file, per-pipe ring buffer that records the
-timestamps and core clock rate of completed GPU jobs, along with the
-DRM_IOCTL_ETNAVIV_JOB_HISTORY ioctl to read those records from userspace.
+This commit adds the device tree for the Higole F8R RK3566 tablet and wires
+it into the Rockchip arm64 devicetree Makefile.
 
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 720057bb1377e..0f521cb59ebb4 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-
-[ ... ]
-
-> @@ -1301,6 +1303,7 @@ static void event_free(struct etnaviv_gpu *gpu, uns=
-igned int event)
->  		dev_warn(gpu->dev, "event %u is already marked as free",
->  			 event);
->  	} else {
-> +		etnaviv_job_history_put(gpu->event[event].job_history);
->  		clear_bit(event, gpu->event_bitmap);
->  		complete(&gpu->event_free);
->  	}
-
-[Severity: Medium]
-Can leaving gpu->event[event].job_history and gpu->event[event].fence
-non-NULL here cause a use-after-free in irq_handler()?
-
-During hang recovery, etnaviv_gpu_recover_hang() ignores -EBUSY from
-etnaviv_hw_reset(), calls event_free() on active slots, and re-enables
-interrupts without clearing VIVS_HI_INTR_ACKNOWLEDGE.  Once the canceled
-job finishes and the DRM file closes, the etnaviv_job_history is freed.
-
-If a latched or late interrupt for that slot fires before it is reused,
-irq_handler() sees the stale fence pointer and calls etnaviv_event_record(),
-dereferencing the freed job_history in hardirq context.  If the file is
-still open, it instead records a bogus completion for a hung job.
-
-Clearing gpu->event[event].job_history and gpu->event[event].fence to NULL
-in event_free() prevents irq_handler() from using stale pointers.
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts b/arch/ar=
+m64/boot/dts/rockchip/rk3566-higole-f8r.dts
+> new file mode 100644
+> index 0000000000000..1d00c761ffb49
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts
+> @@ -0,0 +1,878 @@
 
 [ ... ]
 
-> @@ -1703,6 +1734,8 @@ static irqreturn_t irq_handler(int irq, void *data)
->  			 */
->  			if (fence_after(fence->seqno, gpu->completed_fence))
->  				gpu->completed_fence =3D fence->seqno;
-> +			/* a reader that waited for the fence finds the record */
-> +			etnaviv_event_record(&gpu->event[event], core_rate, now);
->  			dma_fence_signal_timestamp(fence, now);
-> =20
->  			event_free(gpu, event);
+> +	/* camera power switch; kept on as on the factory firmware */
+> +	vcc_camera: regulator-vcc-camera {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpio =3D <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&camera_rst>;
+> +		regulator-name =3D "vcc_camera";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +	};
 
 [Severity: Medium]
-Can irq_handler() record jobs that hang recovery has already detached for
-cancellation or resubmission?
+Should vcc_camera bind a pinctrl group for GPIO2_B1 instead of camera_rst?
 
-etnaviv_sched_timedout_job() calls drm_sched_stop() before
-etnaviv_core_dump() and etnaviv_gpu_recover_hang(), leaving gpu->irq
-enabled until etnaviv_gpu_recover_hang() calls disable_irq():
-
-kworker                           <hardirq>
-etnaviv_sched_timedout_job()
-  drm_sched_stop()
-    dma_fence_remove_callback()
-  etnaviv_core_dump()
-                                  irq_handler()
-                                    etnaviv_event_record()  <-- stale record
-  etnaviv_gpu_recover_hang()
-    disable_irq()
-  drm_sched_resubmit_jobs()
-
-A timed-out guilty job later completed with -ECANCELED still gets a record,
-violating the UAPI contract that hung jobs have no record.  An innocent job
-that finishes in this window is resubmitted with the same out_fence_id and
-emits a duplicate record that may have a different core_rate after reset.
+camera_rst configures GPIO4_B1 and GPIO4_A6, so probing this always-on
+regulator permanently claims pinctrl ownership of two unrelated camera reset
+pins in pin_request(), causing any camera driver or overlay claiming them to
+fail with -EINVAL while leaving GPIO2_B1 unconfigured.
 
 [ ... ]
 
-> @@ -1964,7 +1997,7 @@ static void etnaviv_gpu_unbind(struct device *dev, =
-struct device *master,
->  	gpu->drm =3D NULL;
->  	xa_destroy(&gpu->user_fences);
-> =20
-> -	gpu->core_rate =3D 0;
-> +	WRITE_ONCE(gpu->core_rate, 0);
-> =20
->  	mutex_unlock(&gpu->lock);
->  }
+> +	/*
+> +	 * 5V output to the USB OTG port. Not referenced on purpose: the
+> +	 * mainline usb2phy only offers an always-on phy-supply, which would
+> +	 * also drive VBUS while a charger is attached. Switch it on by hand
+> +	 * (or hook it to a role switch) when host mode on that port is needed.
+> +	 */
+> +	vcc5v0_otg: regulator-vcc5v0-otg {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpio =3D <&gpio3 RK_PA5 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&vcc5v0_otg_en>;
+> +		regulator-name =3D "vcc5v0_otg";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		vin-supply =3D <&dcdc_boost>;
+> +	};
 
 [Severity: Medium]
-Does etnaviv_gpu_unbind() leak struct etnaviv_job_history references for
-events that are still active in gpu->event_bitmap?
+Can vcc5v0_otg actually be switched on by hand for USB OTG host mode as the
+comment suggests?  Because usb_host0_xhci has dr_mode =3D "otg" with no VBUS
+supply reference, reg_fixed_voltage_probe() requests GPIO3_A5 with
+GPIOD_OUT_LOW and holds the line.
 
-etnaviv_gpu_submit() takes a job_history reference per event slot that only
-event_free() releases.  Because etnaviv_sched_ops has no cancel_job,
-drm_sched_fini() leaves in-flight events undrained, and etnaviv_gpu_unbind()
-tears down the GPU without freeing remaining bits in gpu->event_bitmap.
+Regulator sysfs attributes are read-only (DEVICE_ATTR_RO), and userspace GP=
+IO
+requests fail with -EBUSY while the fixed regulator driver owns the pin, so
+bus-powered OTG host devices get no 5V VBUS unless the regulator is unbound
+first.
 
-Each undrained event permanently leaks its roughly 14 KiB job_history
-reference, and on rebind etnaviv_gpu_init() clears gpu->event_bitmap with
-bitmap_zero() without putting them.
+> +
+> +	rk817-sound {
+> +		compatible =3D "simple-audio-card";
+
+[Severity: Low]
+Devicetree conventions call for generic node names rather than chip-specific
+ones; should this node be named sound instead of rk817-sound?
+
+[ ... ]
+
+> +&combphy2 {
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Is combphy2 needed here?  Its only consumers in rk356x-base.dtsi (sata2_por=
+t0
+and pcie2x1) remain disabled, so enabling it probes rockchip_combphy_probe()
+and registers an unused PHY provider.
+
+[ ... ]
+
+> +			vdd_logic: DCDC_REG1 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <500000>;
+> +				regulator-max-microvolt =3D <1350000>;
+> +				regulator-ramp-delay =3D <6001>;
+> +				regulator-initial-mode =3D <0x2>;
+> +				regulator-name =3D "vdd_logic";
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +					regulator-suspend-microvolt =3D <900000>;
+> +				};
+> +			};
+
+[Severity: Low]
+Why does vdd_logic specify regulator-suspend-microvolt alongside
+regulator-off-in-suspend?  regulator-suspend-microvolt is deprecated in the
+regulator binding, and __suspend_set_state() still invokes
+set_suspend_voltage() on a rail that is disabled in suspend.
+
+[ ... ]
+
+> +	tp {
+> +		/* copied from the BSP: touch pins plus other board pin defaults */
+> +		tp_pins: tp-pins {
+> +			rockchip,pins =3D <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<3 RK_PB2 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<0 RK_PA0 RK_FUNC_GPIO &pcfg_output_low_pull_down>,
+> +					<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<3 RK_PD7 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
+> +					<0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +	};
+
+[Severity: Low]
+Should the six pins not used by touchscreen@14 be split out of tp_pins?
+
+touchscreen@14 only uses GPIO0_B0 and GPIO0_C2, so bundling the other six
+board pins here gives the touchscreen device pinctrl ownership over them
+(blocking other consumers with -EINVAL) and ties their default configuration
+to whether the goodix driver binds.
+
+[ ... ]
+
+> +&tsadc {
+> +	/* tshut mode 0:CRU 1:GPIO; CRU reset as on the factory firmware */
+> +	rockchip,hw-tshut-mode =3D <0>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should tsadc also specify rockchip,hw-tshut-polarity?  rk356x-base.dtsi does
+not set a default, and rockchip_configure_from_dt() unconditionally checks
+for it regardless of tshut_mode, logging a boot-time dev_warn() fallback
+message on every boot.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-etnaviv-gp=
-u-freq-trace-v3-0-87db5bb351af@igalia.com?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220223720.4831=
+03-1-dieselnutjob@tuxtab.com?part=3D7
