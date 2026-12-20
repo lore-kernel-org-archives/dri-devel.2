@@ -2,48 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD79606A334
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E396606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=Nsd5EzJQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fd7AHqtu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C3C3910EE05;
-	Mon, 21 Dec 2026 08:36:27 +0000 (UTC)
-Received: from out-2uec-a98.jellyfish.systems (out-2uec-a98.jellyfish.systems
- [63.250.43.98])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B9CDC10E818
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 12:24:39 +0000 (UTC)
-Received: from DESKTOP-OMEN.lan (unknown [178.226.34.52])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mail.spacemail.com (Postfix) with ESMTPSA id 4jsgYk00Klz8sWN;
- Sun, 20 Dec 2026 12:24:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
- s=spacemail; t=1797769466;
- bh=EL7uWAAcAOTh7XUb7AiN3Y4xGRMYixBborsqjJaNqDo=;
- h=To:Cc:Subject:Date:In-Reply-To:References:From:From;
- b=Nsd5EzJQ/iRGRykJcECSikt9DBdO3Vdr9+lw0xUuFB1z7KbXgD4m/60Ui4wBg6hPk
- w4/Rn3pHDkh0C5cAFD617lwC0DpLKiNP44WSxK31aj7l0q6s1K/nYzJsB1WryJAzQk
- hBE35ylITUYSt67g36B2SwrvZ7WBZvgX7GLml3u/vXgOzoJzYkt/rE0OfxE9QgtDVK
- oU+3qx8zpawDbJrHMgqKJExlZlCy9KMrU3j102eohekDMhC/ThuLXQBpI82ZMi9lzs
- JmQhmS5ZP81m0DOkCM8gNDX6FHW8OSHhyXRioSMYSmaZtYygJ+hebeq0wvJ2lrTXOM
- uykP3AmgfMbpQ==
-To: deller@gmx.de
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-omap@vger.kernel.org
-Subject: Re: [PATCH 1/4] fbdev: omapfb: Copy compatible strings with measured
- lengths
-Date: Sun, 20 Dec 2026 13:24:24 +0100
-Message-ID: <20261220132424.11018-1-github@ilyasm.dev>
-In-Reply-To: <5f3154ec-07b0-423c-88ef-55dc25d3139c@gmx.de>
-References: <5f3154ec-07b0-423c-88ef-55dc25d3139c@gmx.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id C871110F048;
+	Mon, 21 Dec 2026 08:36:44 +0000 (UTC)
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com
+ [209.85.128.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8951610E818
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 12:30:53 +0000 (UTC)
+Received: by mail-yw1-f182.google.com with SMTP id
+ 00721157ae682-8b8ed09eaa3so5490677b3.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 04:30:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797769852; x=1798374652; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Vbj2fRLjC3fgjko4PsVh8D4gGdbAP8uWqRpvlpEMonU=;
+ b=Fd7AHqtudqVFopBnLFTxLDe1eiBHBAYpnAoisWmShlb3yO1kkU81V6FjMJ9TwRmRAV
+ l1zXA9UHYggVI702LlnY135q+s/h8FMRzGEhK3vMXUjLxELjk00MR8uKJwAqUwPtYu/G
+ As3h5Gk+Ifr0VmJNuIPUqbjt+9hVuiIRq5RM3vttc9+MN0K62rF0nq1KTLz98FCAov9T
+ zIy0k1DlM3mpoy/3vn1kknP4ptLL93eVw+mZZHg0HeOSflVYjM9IVJVPB8AaFOwmemMm
+ WCUz4InIz25/SSFHYGxJdngSsNuOHHEGJNj42zxX3/ZDm245WrWNFZzgRPmpxo0ylAw7
+ wrkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797769852; x=1798374652;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Vbj2fRLjC3fgjko4PsVh8D4gGdbAP8uWqRpvlpEMonU=;
+ b=dayMmGz5IkGfUIe6mO1Tkata+eeM0j7Tfl7/Ca+SEpIniBZ+WKQhArt2+hq0ymTosr
+ Y6cjk9oqQPQ6HtFMJz9EbFXj9k1NgA8E6bH9XdzfKIalCn0tfNLxTj+UVu3fhOj5n3yd
+ lH5kSUGwyZu7XLNgTFLl4YVvEt87kQwGtdmlp1zyJzs/6cAUAhxLgaeZTjh9ZIa4Xirx
+ CEiTEcePEsmZP56Q/GZC7cRGoPuBzbo1nMwHYF3agYop6PYfWAkjqTH4GbT2Y4LIz6VW
+ S5k3fVcncH3QVWQ39vH6xDQrLtxoubLkFW6aWuXsRUbqYDIA9zE6YPYksFO5VME+6UA4
+ T8hg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEnSy0PQNZ08uJHkMI0AaFW8FyoarYvX2NU3wzecOdiFJeRwC4K3iQm8eFpcG/lhPJHqpiERiCLJqw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF7MitRbl7KtvaT1isWRg/wHx8LcmIEW02bMxoN5I244W11QhE0
+ T5K4QEpZB0la0CvsqzzgTWLgeroTZJUQohTny/tr4rp6B5zVDJv3KjXm
+X-Gm-Gg: AZFdTZfu+VZADRjQsqxcPwVkeU6T/t2zGXbmoQPRCN8Y8MVDHemNjNWdZuZpc1plr5R
+ c7LS6ncqcJoku88V77U8wsY304q6fKamSWW1fZ6tg/O2AWYOrUu5VWwusg6oW4tDyTmzUhubzNB
+ HTSQr+mCqZU8bsnnmhXenGNCWwytuMe9ZhQJ9RWiKVioW5d+HimhXgLYQmESIt14TGYKq30ahXR
+ 9VYiEgoEf8HLYYY+SWp2qBIMLT2ar4pjoTrlNbB1fTYWzzbdqgbdh7liGjR/wTgFue5XQGzio4a
+ p71o8OjIqI4CPJCYd7j0F1m+AhYTX+QdvclTmdNPKbAm6ZpbcbjpaZ3pF+TQbPY+7A/0IBHIV1f
+ N+cUM+qDaGcuauHcFJjDsiYYxQcoYTSkhqaR5/Y/tRH5mQgM0bt57Zc1dwBY2y/zm/L/oLYMZl3
+ x5eKw6rO9KWcL0nfhtYX3eQXC5sm/j2B1Ig7ljlaADL+qPRxm8XPuWc5E56cHmYDSq95+I2kcQF
+ loPrBdp5XG5XTtRWaZQbB6ZcwBS5aCKB6TtkmX3J4UfXReZoCpzKdgBh6H5PArxEodOJrhqe+uy
+ xqI72Y2uuzAVqhRx/2fByew1MiQZMLqrtJgAjVOom+IWxbZDEwWOW7FQ5mIY59155MXg2rQ8wrC
+ owYPbI1KFHuhceOF7JD/vqWfgROp3R43uDPjuxSc62Y4kIQIIPcSERDw4+DEnQYqSWmkz9yGKcA
+ EzmJr/o8Nh3umwFHamebvozkIwe9fC47VjPMgJafmJCEg4DO8xSNN9iPEkUT0ajieCZgfopnVG5
+ RvnyMgE3QVWOOSoMPI=
+X-Received: by 2002:a05:690e:168e:b0:681:dd7a:f393 with SMTP id
+ 956f58d0204a3-681dd7af5edmr1068407d50.71.1797769852167; 
+ Sun, 20 Dec 2026 04:30:52 -0800 (PST)
+Received: from localhost.localdomain
+ (104-12-105-135.lightspeed.miamfl.sbcglobal.net. [104.12.105.135])
+ by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-681d94a5551sm1603675d50.6.2026.12.20.04.30.51
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sun, 20 Dec 2026 04:30:51 -0800 (PST)
+From: Jason Perlow <jperlow@gmail.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/panthor: Let devfreq manage the cooling device
+Date: Sun, 20 Dec 2026 07:30:50 -0500
+Message-ID: <20261220123050.75359-1-jperlow@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261220062121.67302-1-jperlow@gmail.com>
+References: <20261220062121.67302-1-jperlow@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Ilyas Mallah <github@ilyasm.dev>
-X-Envelope-From: github@ilyasm.dev
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -56,41 +94,79 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/26 11:41, Helge Deller wrote:
-> has this been runtime tested?
+panthor_devfreq_init() registers a devfreq cooling device but nothing
+ever unregisters it. The devfreq device it points at is device-managed,
+so after an unbind, or a probe failure after devfreq init, the thermal
+core keeps a cooling device whose devfreq has been freed.
 
-It has now, on a booted kernel, though not on OMAP hardware.
+Set is_cooling_device in the devfreq profile instead. The devfreq core
+then registers the cooling device when the devfreq device is added and
+unregisters it in devfreq_remove_device(), and a registration failure
+stays non-fatal as before.
 
-QEMU 10.2 has no OMAP2+ machine, so I booted an ARM kernel with
-the OMAP DSS boot init built in. The config is multi_v7_defconfig
-with ARCH_OMAP3, DRM_OMAP off and FB_OMAP2=m, so only
-omapdss-boot-init.c is built in and no DSS driver probes. It ran
-under qemu-system-arm -M virt -cpu cortex-a15 (gcc 15.2). The
-device tree is the virt one plus a "ti,omap3-dss" node whose
-endpoints lead to an encoder and panels with these compatibles:
-"panel-dpi", three strings, five strings including an empty one,
-an empty string, an already prefixed "omapdss,..." first string,
-and a disabled panel. A static init reads every compatible
-property from /sys/firmware/devicetree/base and powers off.
+Fixes: fac9b22df4b1 ("drm/panthor: Add the devfreq logical block")
+Signed-off-by: Jason Perlow <jperlow@gmail.com>
+---
+v2:
+- Use the devfreq is_cooling_device flag instead of a devm action
+  (Sashiko review). An allocation failure for the optional cooling
+  device no longer fails probe.
+- v1: https://lore.kernel.org/all/20261220062121.67302-1-jperlow@gmail.com/
 
-I booted the same config and device tree twice, on 7c63fbf3688a
-(your for-next base) and on fb23576894 (patch 1/4 on top). With
-initcall_debug, omapdss_boot_init() runs and returns 0 in both.
-The dumped compatible properties are byte for byte identical:
-the encoder and the panels get "omapdss," in front of every
-string, the already prefixed one and the disabled panel stay as
-they were, and the DSS node and its own children are untouched.
-dmesg differs only in timestamps and the function size.
+Build-tested only (arm64, W=1).
 
-So the patch keeps the old behaviour for every property shape the
-init code walks here. The hardware paths are untouched by it. The
-script, device tree and logs are available if you want them.
+ drivers/gpu/drm/panthor/panthor_devfreq.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-Ilyas
+diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
+index 8b215e24b02c..38fa44fe2b17 100644
+--- a/drivers/gpu/drm/panthor/panthor_devfreq.c
++++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
+@@ -3,7 +3,6 @@
+ 
+ #include <linux/clk.h>
+ #include <linux/devfreq.h>
+-#include <linux/devfreq_cooling.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_opp.h>
+ 
+@@ -129,6 +128,7 @@ static struct devfreq_dev_profile panthor_devfreq_profile = {
+ 	.target = panthor_devfreq_target,
+ 	.get_dev_status = panthor_devfreq_get_dev_status,
+ 	.get_cur_freq = panthor_devfreq_get_cur_freq,
++	.is_cooling_device = true,
+ };
+ 
+ int panthor_devfreq_init(struct panthor_device *ptdev)
+@@ -140,7 +140,6 @@ int panthor_devfreq_init(struct panthor_device *ptdev)
+ 	 * the coupling logic deal with voltage updates.
+ 	 */
+ 	static const char * const reg_names[] = { "mali", NULL };
+-	struct thermal_cooling_device *cooling;
+ 	struct device *dev = ptdev->base.dev;
+ 	struct panthor_devfreq *pdevfreq;
+ 	struct opp_table *table;
+@@ -260,10 +259,6 @@ int panthor_devfreq_init(struct panthor_device *ptdev)
+ 		return ret;
+ 	}
+ 
+-	cooling = devfreq_cooling_em_register(pdevfreq->devfreq, NULL);
+-	if (IS_ERR(cooling))
+-		DRM_DEV_INFO(dev, "Failed to register cooling device\n");
+-
+ 	return 0;
+ }
+ 
+
+base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
+-- 
+2.53.0
+
