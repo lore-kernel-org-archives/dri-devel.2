@@ -2,53 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E519606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA9F606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=JAplvmoW
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C395110EEDE;
-	Mon, 21 Dec 2026 08:36:45 +0000 (UTC)
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AC1D10E10B
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:18:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com; 
- s=2016050301;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
- :Message-Id:Date:Subject:Cc:To:From:Content-Type;
- bh=Uywk/Arl3R7xa41ua4hb6gLn0147SPU/Nks1xnlefJs=; b=JAplvmoWPdzsZcObpJo8qYHRS8
- w9l7Yl3andI8hSgD1OnncVHcrpVYN5ZbjkevkySMqx0a0pB7V6HQeMdFpO7ko7NxfplMkvX5Tf8R/
- svb3+NSHqgPr3G45OmnI9/Z/4spydvsb/nquv0W6WDYG91RgpPYY3GAuV2c699Lm22Xc=;
-Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
- by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (Exim 4.100.3 (FreeBSD)) (envelope-from <dieselnutjob@tuxtab.com>)
- id 1xfPXE-000000008ed-0CN6; Sun, 20 Dec 2026 22:37:44 +0000
-From: Philip <dieselnutjob@tuxtab.com>
-To: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
- Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
- Rob Herring <robh@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-Subject: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005 and
- MXC6655
-Date: Sun, 20 Dec 2026 22:37:18 +0000
-Message-Id: <20261220223720.483103-6-dieselnutjob@tuxtab.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 232B810EFEA;
+	Mon, 21 Dec 2026 08:36:46 +0000 (UTC)
+Received: from mail-106110.protonmail.ch (mail-106110.protonmail.ch
+ [79.135.106.110])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E1C010E2E2
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 18:51:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797792683; x=1798051883;
+ bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
+ UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
+ gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
+ VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
+ ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
+ Rqh2uwJdA2VHQ==
+Date: Sun, 20 Dec 2026 18:51:13 +0000
+To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+From: Gary Dotzler <geldot@protonmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
+ =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>,
+ Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio
+ endpoints
+Message-ID: <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
+In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+ <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+Feedback-ID: 219410145:user:proton
+X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -61,115 +68,92 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MXC4005 and MXC6655 are listed as trivial devices, which rules out
-the mount-matrix property that the mxc4005 driver already reads and that
-boards need to describe how the sensor is mounted. Move them to a
-binding of their own that allows it, together with the optional
-data-ready interrupt and the supply.
+On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
+tel.com> wrote:
+>=20
+> > Pipewire added support for "Port_ID" in merge request:
+> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
+>=20
+> a friendly ping on this series. Patches 1-2 have reviews from=20
+> sound and xe/i915 maintainers. No comments from other GPU drivers.
+>=20
+> Is the common bit ok for drm-misc?
+>=20
+> To clarify the merge path: would drm-misc maintainers be okay with acking=
+=20
+> patch 1 so the whole series can go through drm-intel-next (or should I=20
+> split patch 1 out for drm-misc-next)?
+>=20
 
-Both parts have a single supply pin, VDD; the I2C bus level (VIO) is
-set externally by the pull-ups. The supply is optional so that existing
-device trees without it stay valid.
+Hi Kai,
 
-Written with the help of an AI assistant (Claude); reviewed and tested
-on the hardware by the submitter.
+I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
+en AI 9 HX 370, Radeon 890M) under Fedora 45.
 
-Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
+ach have their HDMI and DP audio routed to their respective seats via their=
+ display cables, which allowed us to decommission ageing workstations with =
+a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
+
+Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
+with the initial patch.
+
+
+-- >8 --
+From: Gary Dotzler <geldot@protonmail.com>
+Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+
+Populate ELD Port_ID to allow userspace to associate audio endpoints
+with their DRM connectors. Handle partial reads without modifying the
+cached ELD.
+
+Signed-off-by: Gary Dotzler <geldot@protonmail.com>
 ---
- .../bindings/iio/accel/memsic,mxc4005.yaml    | 56 +++++++++++++++++++
- .../devicetree/bindings/trivial-devices.yaml  |  4 --
- 2 files changed, 56 insertions(+), 4 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
+-
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-new file mode 100644
-index 000000000..d652fa534
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-@@ -0,0 +1,56 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/accel/memsic,mxc4005.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+index 199f339839b2..c495b8182c49 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
+e *kdev, int port,
+ =09struct drm_connector *connector;
+ =09struct drm_connector_list_iter conn_iter;
+ =09struct amdgpu_dm_connector *aconnector;
+-=09int ret =3D 0;
++=09int len, ret =3D 0;
+=20
+ =09*enabled =3D false;
+=20
+@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
+ce *kdev, int port,
+ =09=09*enabled =3D true;
+ =09=09mutex_lock(&connector->eld_mutex);
+ =09=09ret =3D drm_eld_size(connector->eld);
+-=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
++=09=09len =3D min(max_bytes, ret);
++=09=09memcpy(buf, connector->eld, len);
++=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
++=09=09    len > DRM_ELD_PORT_ID) {
++=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
 +
-+title: MEMSIC MXC4005 and MXC6655 3-axis accelerometers
-+
-+maintainers:
-+  - Philip <dieselnutjob@tuxtab.com>
-+
-+description:
-+  3-axis I2C accelerometers with selectable +-2G, +-4G and +-8G ranges and
-+  an optional data-ready interrupt.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - memsic,mxc4005
-+      - memsic,mxc6655
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  vdd-supply: true
-+
-+  mount-matrix:
-+    description: an optional 3x3 mounting rotation matrix.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        accelerometer@15 {
-+            compatible = "memsic,mxc6655";
-+            reg = <0x15>;
-+            interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
-+            mount-matrix = "-1", "0", "0",
-+                           "0", "1", "0",
-+                           "0", "0", "1";
-+        };
-+    };
-+...
-diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
-index a8b2b9dea..49de805f5 100644
---- a/Documentation/devicetree/bindings/trivial-devices.yaml
-+++ b/Documentation/devicetree/bindings/trivial-devices.yaml
-@@ -265,14 +265,10 @@ properties:
-           - memsic,mmc5603
-             # MEMSIC 3-axis magnetometer (Support I3C HDR)
-           - memsic,mmc5633
--            # MEMSIC 3-axis accelerometer
--          - memsic,mxc4005
-             # MEMSIC 2-axis 8-bit digital accelerometer
-           - memsic,mxc6225
-             # MEMSIC 2-axis 8-bit digital accelerometer
-           - memsic,mxc6255
--            # MEMSIC 3-axis accelerometer
--          - memsic,mxc6655
-             # Menlo on-board CPLD trivial SPI device
-           - menlo,m53cpld
-             # Microchip differential I2C ADC, 1 Channel, 18 bit
--- 
-2.25.1
++=09=09=09/* A short read may end in the middle of Port_ID. */
++=09=09=09drm_eld_set_port_id(eld, connector);
++=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
++=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
++=09=09}
+ =09=09mutex_unlock(&connector->eld_mutex);
+=20
+ =09=09break;
 
