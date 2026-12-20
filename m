@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E99B606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBA4606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6ZbG0re
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fA8P0XoC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A70FF10E95B;
-	Sun, 20 Dec 2026 13:54:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D5E3210E8A7;
- Sun, 20 Dec 2026 13:54:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D4B510EA13;
+	Sun, 20 Dec 2026 13:56:38 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6EFF010EA13
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 13:56:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0A3B060F34;
- Sun, 20 Dec 2026 13:54:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BAF31F000D9;
- Sun, 20 Dec 2026 13:54:38 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 37E84416B5;
+ Sun, 20 Dec 2026 13:56:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9521F000D9;
+ Sun, 20 Dec 2026 13:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797774878;
- bh=NC0FLeuFdJpVa98zyThvLNpUUw51cB3rF0SafeIxasE=;
+ s=k20260515; t=1797774992;
+ bh=MMy6xAQpdjO5s6xejUbgc174eKri9RmMIm7BewwA3Gs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=O6ZbG0reqqiOZSkpyxo6O/UptjkXc79I1p/bwOySRBKHC/7oKlQBKaY8W40rFEgsw
- 7vuXTWkDKJca+yrfjsvloVah2YSeN0BDTOPbHlFYVH029oQMJ3sHjObnBkN1WI4vYl
- RZ7aBkG5Le11PAY5WlnpCn7Ck8sYRjhazXB9FZ4z2a9L7uWmIryl1Uyci7Sfqs/L+n
- AoMXXQr7jA9C0PQG4UDZwN36bQf6PRVVkEaAjMeYLC1TBUsxl9G7DI8oCpQwACnL6L
- CO6I1WjI+SR9G9mkzSzfkuDf/twqnM0O9P+YZRaEJY+BX0RVpIjpTAL3rloaetEm/q
- tPKq5ac92D1qQ==
-Message-ID: <sashiko-outbox-280400@kernel.org>
+ b=fA8P0XoCTCsMLYsBltx6uhDfakaBbMXsSyP0/k7Eq9CNKrExYttEfG6VmAwYn1tg/
+ gvFEZkRfeZyhyyJ/cfyCJPBEjjEfTQtFLnaMMzcpwMhKisivmDn9WvytSlh+DDBggb
+ rWqcB0WG4vTJf23xu2+KbEIzoUD9yjqvNexr4JSVJ8mVyBPHgyQ82A0A7I/CHv6IJB
+ qMQ2IlU418AMzJYMeT5Siz0h9wzFBi3AKMhRMKwB4oOZPKcsBjckFKsoWiF92OcyQx
+ NiNMK+xr9BIeWubIuNJWTz+V4U93AGDZJGIondCBK5GmnDXv7hxOkYIOJnrbZ2SJ2O
+ eATn97FsXu4Sg==
+Message-ID: <sashiko-outbox-280404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/gvt: Hold gvt->sched_lock in
- intel_vgpu_queue_workload()
-To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220134243.4173531-1-runyu.xiao@seu.edu.cn>
-References: <20261220134243.4173531-1-runyu.xiao@seu.edu.cn>
+Subject: Re: [PATCH v2 06/15] drm/msm/dp: use DSC transport bytes in the TU
+ calculation
+To: "Balaji Kalkonda" <balaji.kalkonda@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261220-dp-dsc-v2-mst-v10-v2-6-2b43ad5759f6@oss.qualcomm.com>
+References: <20261220-dp-dsc-v2-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com>
+ <20261220-dp-dsc-v2-mst-v10-v2-6-2b43ad5759f6@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:54:38 +0000
+Date: Sun, 20 Dec 2026 13:56:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,68 +55,85 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/gvt: redundant gvt->sched_lock bounce in
-  intel_vgpu_queue_workload()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/msm/dp: build failure in msm_dp_ctrl_on_stream() calling
+  removed helper
+- [Low] drm/msm/dp: unclamped ratio_fp > 1.0 under DSC+FEC yields
+  valid_boundary > tu
 --
 
-commit 2beaf43d6a34c09d0570008f02a1dec1b7f4cd08
-Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
+commit 512884d4b9b5f02dcbfd7b3da6afed419619429a
+Author: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 
-drm/i915/gvt: Hold gvt->sched_lock in intel_vgpu_queue_workload()
+drm/msm/dp: use DSC transport bytes in the TU calculation
 
-This commit acquires gvt->sched_lock around list_add_tail() in
-intel_vgpu_queue_workload() so workload queue insertions are serialized
-with scheduler traversals.
+This commit feeds the byte-accurate DSC transport line length from
+msm_dp_dsc_line_bytes() into the DP TU calculation when DSC is enabled,
+modeling every three compressed bytes as one synthetic RGB888 pixel.
 
-> diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/=
-gvt/scheduler.c
-> index 15fdd514ca836..7c3c1816160e0 100644
-> --- a/drivers/gpu/drm/i915/gvt/scheduler.c
-> +++ b/drivers/gpu/drm/i915/gvt/scheduler.c
-> @@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
->   */
->  void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
->  {
-> +	struct intel_gvt *gvt =3D workload->vgpu->gvt;
-> +
-> +	mutex_lock(&gvt->sched_lock);
->  	list_add_tail(&workload->list,
->  		      workload_q_head(workload->vgpu, workload->engine));
-> -	intel_gvt_kick_schedule(workload->vgpu->gvt);
-> -	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
-> +	mutex_unlock(&gvt->sched_lock);
-> +	intel_gvt_kick_schedule(gvt);
-> +	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
+> diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp=
+_ctrl.c
+> index 8a6c600b1242d..de0aabdda68ba 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+
+[Severity: High]
+Does dp_ctrl.c fail to compile at this commit when CONFIG_DRM_MSM_DP is
+enabled?
+
+Earlier in this series, commit "drm/msm/dp: program the DSC PPS and data
+transfer offset" replaced msm_dp_panel_clear_dsc_dto() with
+msm_dp_panel_config_dsc(), but msm_dp_ctrl_on_stream() still calls
+msm_dp_panel_clear_dsc_dto(panel) here.
+
+This breaks kernel builds and git bisectability until commit "drm/msm/dp:
+sequence FEC and DSC with stream startup and teardown" updates the call
+site later in the series.  Either keep msm_dp_panel_clear_dsc_dto() until
+the caller is converted or update msm_dp_ctrl_on_stream() when removing it.
+
+[ ... ]
+
+> @@ -1506,6 +1520,13 @@ static void msm_dp_ctrl_calc_tu_parameters(struct =
+msm_dp_ctrl_private *ctrl,
+>  	in.fec_en =3D 0;
+>  	in.num_of_dsc_slices =3D 0;
+>  	in.compress_ratio =3D 100;
+> +	in.dsc_transport_bytes =3D 0;
+> +	if (panel->msm_dp_mode.dsc_enabled) {
+> +		in.dsc_en =3D 1;
+> +		in.fec_en =3D 1;
+> +		in.dsc_transport_bytes =3D
+> +			msm_dp_dsc_line_bytes(&panel->msm_dp_mode.dsc, in.nlanes);
+> +	}
+> =20
+>  	_dp_ctrl_calc_tu(ctrl, &in, tu_table);
 >  }
 
-[Severity: Medium]
-Can intel_vgpu_queue_workload() avoid dropping and immediately
-re-acquiring gvt->sched_lock here?
+[Severity: Low]
+Can enabling DSC and FEC here leave tu->ratio_fp slightly above 1.0 and
+program valid_boundary_link greater than tu_size?
 
-intel_gvt_kick_schedule() only locks gvt->sched_lock, calls
-intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED), and
-unlocks it again.
+msm_dp_dsc_fits_link() allows exact link-capacity equality
+(required <=3D available), but multiplying tu->lclk_fp by 976/1000 in
+msm_dp_panel_update_tu_timings() and dividing in _dp_ctrl_calc_tu()
+truncates downward, leaving tu->ratio_fp slightly above 1.0.
+_dp_ctrl_calc_tu() caps integer tu->ratio to 1 without clamping
+tu->ratio_fp.
 
-Because complete_current_workload() holds gvt->sched_lock across a
-blocking wait_event(), the extra lock round-trip adds another stall
-point on every guest workload submission while vgpu->vgpu_lock is held.
+When tight horizontal blanking sets min_hblank_violated and enters
+_tu_valid_boundary_calc() for tu_size 32..63, that excess rounds up to
+new_valid_boundary_link =3D tu_size + 1 (filler_size_tmp =3D -1), which gets
+written to REG_DP_VALID_BOUNDARY and REG_DP_TU and breaks DP video output.
 
-If intel_gvt_schedule() runs in the unlocked gap and already handles the
-new workload, the subsequent kick also triggers a redundant
-service_thread_wq wakeup.
-
-Since intel_vgpu_queue_workload() is the only caller of
-intel_gvt_kick_schedule(), calling intel_gvt_request_service() directly
-before mutex_unlock(&gvt->sched_lock) (as complete_current_workload()
-already does) avoids both the extra lock bounce and the gap.
+Clamping tu->ratio_fp to drm_fixp_from_fraction(1, 1) whenever
+tu->ratio >=3D 1 prevents this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220134243.4173=
-531-1-runyu.xiao@seu.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-dp-dsc-v2-=
+mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com?part=3D6
