@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD11606A32F
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 10:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BDB606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 10:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpn2/bIf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTK82gck
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EEACC10E079;
-	Sun, 20 Dec 2026 10:21:39 +0000 (UTC)
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
- [209.85.215.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C9BA10E07C
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 10:21:34 +0000 (UTC)
-Received: by mail-pg1-f170.google.com with SMTP id
- 41be03b00d2f7-cd69a8bf5e5so143203a12.2
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 02:21:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7478010E07C;
+	Sun, 20 Dec 2026 10:21:46 +0000 (UTC)
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
+ [209.85.214.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6488910E0F8
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 10:21:37 +0000 (UTC)
+Received: by mail-pl1-f172.google.com with SMTP id
+ d9443c01a7336-2f59b2ae0f8so473045ad.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 02:21:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797762094; x=1798366894; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=D38EFguSWB4L7cfm+b27WwR2gDv6reO2lX926jRub0c=;
- b=zpn2/bIfwz7tm7C74dqpLrH6qhAZmS4Iry11PzOwWISVv2oz6HsjFBSDrQlzsAGwOd
- HOHlXkDLjnGyOiWrhjmxGJZ9vTGbGV32/WxdKW1Z2hOWFGZ93X2gNH3Z8fztQMlt+jYU
- xP0RsznT7iIyoNiO1x5x6vzVUdeghH3o6fg6CE7P/ZbReShdg6vJ78isO7RIm3tbSULn
- GdwyKzi87bEbyA684T6M30/MllMhdSpt7cSezARK8WGsjq/cv4oXbTMTL5fJYjkeAHof
- 1FijJvb3y7xSyxtfiPgBMAg1hj2G4Tfb91jrAWFmBhisPnZpGRKbNsSb2Hap4hWSJ3iZ
- QjwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797762094; x=1798366894;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797762097; x=1798366897; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=D38EFguSWB4L7cfm+b27WwR2gDv6reO2lX926jRub0c=;
- b=f5Iy1Q6TejFHVX1oADgTgcRJG74FJKAAMETDRm0KQTIQ4uDD5nVb4iL2gRmQAyrfAn
- Hn3IR4WkNNIez7lLcuYxSEC/XWCwAwt+FW5GNi+nUDjBFo3Sjo5Lnez8vQDjDluEvSJw
- M3pupxx66InlicIIvDV0fEZn6s+OrSBc4cRs3va3vDlrM601wvBTSSCjc3tLA5f7/U73
- FfWJ4yFQbB6gIAFmnttH70omNFN2+wsjFpOKe89vZ1u8WngLpO0ceisfvIe++iC6a26Y
- dQ7uxywYeHtbKi1o89RhOYqE+hyvy7Rl0otIUgzCi4t9r60bxTX08cXlVBS+FXKbrdsU
- DZpA==
+ bh=t38fEUc0XLLdUh/sGVfnau76AVnXO5zjspXew+ic1xc=;
+ b=nTK82gckDDmGtiK5pIovtnQYOtyEV022uoAUFcy5O7oCQ6XFUwEP0kpzPiEHHmag3d
+ 12unkffgKctXlOKril1Dszp+2DS/ALXgOXNxI3KTJOeZ+FzLCkZgmfcTpOziQDgHW5di
+ h/Pv2+QvXGGinsRsuSfrOnPCXmg8598QB1zWkjJ5gdc7UVhEAYjkjNuoGYJ/wR20pgoU
+ 1VcZ+FRhkczkWo0MtWG062nLRuKXFXLKfHhVNBnrNJKmSP4MV+rHewOhPYj2b00Nd4AF
+ pSEGnx3BZLQZGgOtRf8rdpl4NH1UnYuv8luFeBC3pri8cLFWfP82oGJbWy5KuJ4eBjMn
+ x7zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797762097; x=1798366897;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=t38fEUc0XLLdUh/sGVfnau76AVnXO5zjspXew+ic1xc=;
+ b=uzYoCe2DivycXvLQwqv8/B3SZmBe1Mx0D5Je1yXUQH2pPy7klFq7wyAlF3NJ0BgiAm
+ sW1DJu0g+RXc51y+/FtF9TqH/Hali1x1ZhFn336TnPwQngmUHYSdEjQZczqiP84ouB1z
+ 1C72mLVoQ/kkpxAnuUtsEzKFGjt396vIvcBfkdT/3o6RCJOZdAQSvny5XnSQH3AMvIaL
+ h4zf1bGPVHuA3JErIFIJXh29kPIwMJlPQECn97meWORwYjgh6+/M8RQb2N5+mQkPfCuP
+ KwCaUbqs93LWAIjg5mRDCqu9ffnFDjBbNXxPLsm9tFfv7PIMyLC2zZc73ECg9RuxInaE
+ EgMQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGZTLrYlussz99p2ceV5YYWYO3Bbq28Ti78kcCFZEYLfOFjf33l1R9SRwOk3jjODfQkyzioYGFUPQk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEVT39sr2SRdJSYe7VK+sXIcQ+oPJrFU+DtDTMjIFYBGZQ3W3ne
- EGEt5cUUZj20fGa4Uhe6yySu11sIu/z2Acdw0jKSZQszyqAhzSAs1yxZ
-X-Gm-Gg: AZFdTZcKct9nJIWNsJnmboFdX/yblhCWSAcrPxUPHQk4ddllAHnWs9NyjY3y/9bu6Lf
- G2VzuoGMHCQL5Dro98gAJUlxs/toPA9qiqiYbpaDOmi5+pSaNPwh7rwV3Qyako/Llnd9K2GtCOo
- vHDxmaozz518vk1bvNwpipP5EOU64KIr78TKi2Css6kR6Bbkl/sa1gzd303OzlBDIjyOTEOSwF1
- 83IImnTTD1qoPA9LBnQEMtuT7aNVlwNdGRNQAfpSc0wxGt8wdszMpQoTSt30flMBwaAnPRfa7UC
- LVezOoqgqVnrTUPRG4laNLdhUkFME1R1JiMvAO/SSqSTj1FEd8MH6Jggkz//la4Uh9s8clo4JJ5
- Gx4RUWhIMu/9hRImUR/WtmkudUadvp4rEkInC5YNJrEUxwmlguXocXinr4+b5Yv3t71c7iK4ah6
- aYvDWeA3KTC4lZW6A7RhAzfu2/7pPSEVUkgbM3rT2e3wwCNBEvyZHPysYcGzxF4a+HWEGPnrqGt
- pADrake284LwAXrcNq7WcYq+PSGClqWg4zJTD2jDMaT5/zUbZosqg4XMy38wlP77cDizCo23U2W
- fCcyFgar7pJfCWM4XSPixZdXH29FizQvjte7tP/cJamUv8I=
-X-Received: by 2002:a17:90b:4c86:b0:3b3:bcc2:490 with SMTP id
- 98e67ed59e1d1-3b9b349605dmr5398951a91.1.1797762093834; 
- Sun, 20 Dec 2026 02:21:33 -0800 (PST)
+ AL+hErHNUOBMHNudFIAQxbEydLFeFLyqz4+krKMAszMlx2DRt4MJnapMWwMLotErBJMLDrGiuKnXi/ANXnU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGBXZk7H6KjFmZKjj0XfG+ggDpkrvIAMsaEJLV98UHDocY1zObI
+ BKCmbO4pJX3yHHv9zzciak0hM3hztJrw5QvrDGz2P0XUuHjbMvKiVB3g
+X-Gm-Gg: AZFdTZdsoUXRRCc0yWKAGH4+iU7PJb650UTbAOZv60cAyhGiZ/chjMKQuQYY7KK2d6p
+ +NlbSgJ2jXvKKI8n2RZX0vkuZ6KHLhZoEcUvspWZJ/P+RZ4KYMKH4dEBGkxpjqhROGAqCZsKbGg
+ 0QpgW1bMmSkY29IUMhZfAY1gWzTBL7Z2RDSnqbYp+pzqu0ucgsm08b61wrVhKgaAuzyI2EBwaUK
+ N3TeSwXzH1RWQzvB1RpeTJmOxmq4+RW6Vf9crothtcQmuOxjh3UKARvBf4vO0V0s+4ETBuAlHpM
+ XLRmhH990j6YmKX+jj/Iy2nv67YTCCay9QAYIiImJMCz6henWLxsFmKyML2udwzY3x7RashANnz
+ nztgpFzHNX47GIXdWOF8g+iQyrrzd3CH5lv0M1KzXmVrMdZ0/It6JIx2HlVjcXMlSW4IuH7+2in
+ h2ffXw6/0aqKJgIlQiORszeLaD3VHWEHoLLCcHyv/WslzxU+82mv6xFiINv0789ql8Mo/lFffpY
+ PA+HV/t96RSjsjnYBH44TYRwi/0CIE2OCk0EslKSvMNN/EyyhuKsevxKQs3VlDHyCgp7wTAD740
+ 9sxgF2KvoUx21sRHZkenTGZuhWJZY21emk6aYyxULJrW5co=
+X-Received: by 2002:a17:90a:1009:b0:3ba:7d5c:bd40 with SMTP id
+ 98e67ed59e1d1-3ba7d5cc914mr2112493a91.6.1797762096827; 
+ Sun, 20 Dec 2026 02:21:36 -0800 (PST)
 Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9ae221f3esm6485706a91.0.2026.12.20.02.21.31
+ 98e67ed59e1d1-3b9ae221f3esm6485706a91.0.2026.12.20.02.21.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 02:21:33 -0800 (PST)
+ Sun, 20 Dec 2026 02:21:36 -0800 (PST)
 From: Li Sheng <wirsbf@gmail.com>
 To: Qiang Yu <yuq825@gmail.com>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -66,10 +67,13 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
  lima@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] drm/lima: fix crashes and overflow in error task dump
-Date: Sun, 20 Dec 2026 18:21:26 +0800
-Message-ID: <20261220102128.1492541-1-wirsbf@gmail.com>
+Subject: [PATCH v3 1/2] drm/lima: fix NULL entity dereference in error task
+ dump
+Date: Sun, 20 Dec 2026 18:21:27 +0800
+Message-ID: <20261220102128.1492541-2-wirsbf@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220102128.1492541-1-wirsbf@gmail.com>
+References: <20261220102128.1492541-1-wirsbf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -84,36 +88,123 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two fixes for lima_sched_build_error_task_list(): patch 1 stops it from
-dereferencing the (NULL) scheduler entity, patch 2 fixes an integer
-overflow in the dump size calculation.
+lima_sched_build_error_task_list() derives the lima_ctx from
+task->base.entity, but since commit 96c7c2f4d5bd ("drm/scheduler: set
+entity to NULL in drm_sched_entity_pop_job()") the entity is cleared
+before the job runs, so a timed-out job oopses when error task dumping
+is enabled. Before that commit the ctx could already be freed, as
+lima_ioctl_gem_submit() drops its reference right after queuing.
 
-Changes in v3:
-- Patch 2: compute the size in u64 and use a single INT_MAX bound
-  instead of several check_add_overflow() calls.
+Record pname and pid in lima_sched_task at submit time and use them
+instead.
 
-Compile-tested only (x86_64 gcc and arm clang, W=1); not tested on
-Mali hardware.
-
-Li Sheng (2):
-  drm/lima: fix NULL entity dereference in error task dump
-  drm/lima: fix integer overflow in error task dump
-
+Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
  drivers/gpu/drm/lima/lima_drv.c   |  3 +++
- drivers/gpu/drm/lima/lima_sched.c | 24 ++++++++++++------------
+ drivers/gpu/drm/lima/lima_sched.c | 17 ++++++-----------
  drivers/gpu/drm/lima/lima_sched.h |  5 +++++
- 3 files changed, 20 insertions(+), 12 deletions(-)
+ 3 files changed, 14 insertions(+), 11 deletions(-)
 
-
-base-commit: 55a36ac33a2cf0f64477c5d51d10a70b7a7e39df
+diff --git a/drivers/gpu/drm/lima/lima_drv.c b/drivers/gpu/drm/lima/lima_drv.c
+index 9a0eb1092..ad6536707 100644
+--- a/drivers/gpu/drm/lima/lima_drv.c
++++ b/drivers/gpu/drm/lima/lima_drv.c
+@@ -154,6 +154,9 @@ static int lima_ioctl_gem_submit(struct drm_device *dev, void *data, struct drm_
+ 		goto out1;
+ 	}
+ 
++	strscpy(task->pname, ctx->pname, sizeof(task->pname));
++	task->pid = ctx->pid;
++
+ 	submit.pipe = args->pipe;
+ 	submit.bos = bos;
+ 	submit.lbos = (void *)bos + size;
+diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lima_sched.c
+index 9a1e6b9ec..5e418ed39 100644
+--- a/drivers/gpu/drm/lima/lima_sched.c
++++ b/drivers/gpu/drm/lima/lima_sched.c
+@@ -277,11 +277,6 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	struct lima_ip *ip = pipe->processor[0];
+ 	int pipe_id = ip->id == lima_ip_gp ? lima_pipe_gp : lima_pipe_pp;
+ 	struct lima_device *dev = ip->dev;
+-	struct lima_sched_context *sched_ctx =
+-		container_of(task->base.entity,
+-			     struct lima_sched_context, base);
+-	struct lima_ctx *ctx =
+-		container_of(sched_ctx, struct lima_ctx, context[pipe_id]);
+ 	struct lima_dump_task *dt;
+ 	struct lima_dump_chunk *chunk;
+ 	struct lima_dump_chunk_pid *pid_chunk;
+@@ -294,15 +289,15 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	mutex_lock(&dev->error_task_list_lock);
+ 
+ 	if (dev->dump.num_tasks >= lima_max_error_tasks) {
+-		dev_info(dev->dev, "fail to save task state from %s pid %d: "
+-			 "error task list is full\n", ctx->pname, ctx->pid);
++		dev_info(dev->dev, "fail to save task state from %s pid %d: error task list is full\n",
++			 task->pname, task->pid);
+ 		goto out;
+ 	}
+ 
+ 	/* frame chunk */
+ 	size = sizeof(struct lima_dump_chunk) + pipe->frame_size;
+ 	/* process name chunk */
+-	size += sizeof(struct lima_dump_chunk) + sizeof(ctx->pname);
++	size += sizeof(struct lima_dump_chunk) + sizeof(task->pname);
+ 	/* pid chunk */
+ 	size += sizeof(struct lima_dump_chunk);
+ 	/* buffer chunks */
+@@ -340,14 +335,14 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	chunk = (void *)(chunk + 1) + chunk->size;
+ 	memset(chunk, 0, sizeof(*chunk));
+ 	chunk->id = LIMA_DUMP_CHUNK_PROCESS_NAME;
+-	chunk->size = sizeof(ctx->pname);
+-	memcpy(chunk + 1, ctx->pname, sizeof(ctx->pname));
++	chunk->size = sizeof(task->pname);
++	memcpy(chunk + 1, task->pname, sizeof(task->pname));
+ 	dt->num_chunks++;
+ 
+ 	pid_chunk = (void *)(chunk + 1) + chunk->size;
+ 	memset(pid_chunk, 0, sizeof(*pid_chunk));
+ 	pid_chunk->id = LIMA_DUMP_CHUNK_PROCESS_ID;
+-	pid_chunk->pid = ctx->pid;
++	pid_chunk->pid = task->pid;
+ 	dt->num_chunks++;
+ 
+ 	buffer_chunk = (void *)(pid_chunk + 1) + pid_chunk->size;
+diff --git a/drivers/gpu/drm/lima/lima_sched.h b/drivers/gpu/drm/lima/lima_sched.h
+index 1a08faf8a..b6ee5294f 100644
+--- a/drivers/gpu/drm/lima/lima_sched.h
++++ b/drivers/gpu/drm/lima/lima_sched.h
+@@ -6,6 +6,7 @@
+ 
+ #include <drm/gpu_scheduler.h>
+ #include <linux/list.h>
++#include <linux/sched.h>
+ #include <linux/xarray.h>
+ 
+ struct lima_device;
+@@ -31,6 +32,10 @@ struct lima_sched_task {
+ 
+ 	/* pipe fence */
+ 	struct dma_fence *fence;
++
++	/* debug info */
++	char pname[TASK_COMM_LEN];
++	pid_t pid;
+ };
+ 
+ struct lima_sched_context {
 -- 
 2.56.1
 
