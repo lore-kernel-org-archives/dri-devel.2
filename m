@@ -2,50 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20F2606A338
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD5C606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=VTKRmgdE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZkEy0rc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4776C10E26B;
-	Sun, 20 Dec 2026 13:42:56 +0000 (UTC)
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
- [45.254.49.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4E5110E26B;
- Sun, 20 Dec 2026 13:42:48 +0000 (UTC)
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
- by smtp.qiye.163.com (Hmail) with ESMTP id 71925e312;
- Sun, 20 Dec 2026 21:42:43 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Zhenyu Wang <zhenyuw.linux@gmail.com>, Zhi Wang <zhi.wang.linux@gmail.com>,
- Pei Zhang <pei.zhang@intel.com>, Colin Xu <colin.xu@intel.com>,
- intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Runyu Xiao <runyu.xiao@seu.edu.cn>,
- Jianhao Xu <jianhao.xu@seu.edu.cn>, stable@vger.kernel.org
-Subject: [PATCH] drm/i915/gvt: Hold gvt->sched_lock in
- intel_vgpu_queue_workload()
-Date: Sun, 20 Dec 2026 22:42:43 +0900
-Message-Id: <20261220134243.4173531-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C44810E245;
+	Sun, 20 Dec 2026 13:48:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30DE510E245
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 13:48:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id DF0FF437EA;
+ Sun, 20 Dec 2026 13:48:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEAE21F000D9;
+ Sun, 20 Dec 2026 13:48:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797774497;
+ bh=ol94yPX8ui84rOTN7qAK4S2WLpKmeTr0jHtvIhRdLFE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=cZkEy0rcmy6C303nTriBImTGfT+06fa6DX5LmFI+b44XDc2ArnaeBWq9yP9ATTAjK
+ BIGkoHJxNO2aPj64OsSrT9lwfRAepFm7ztaRHZsAGJzgo4Ziu8HAj2e56aVGY+VDUK
+ nm7w4q3qJg3xCC0jlwgCJQLkKDeBFBNqu2dwzwMd9rB1o6Im/Ny0w38zNfY+LQpxIy
+ XupZHAmWCNbP+1fZuKXCQeH2B3RumSrGy2xVfgfSDBWlM0Utjtsml9FaLYC4NLgvpM
+ 2hmSDa/LXMPsUi/RN1/r2PixSrzm2fXMUAsQznP0kEl/4AOKhIiDT2iQlYigsFs7yp
+ v9W0bziNiQ+Ig==
+Message-ID: <sashiko-outbox-280386@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 03/15] drm/msm/dp: cache the sink DSC capability block
+To: "Balaji Kalkonda" <balaji.kalkonda@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261220-dp-dsc-v2-mst-v10-v2-3-2b43ad5759f6@oss.qualcomm.com>
+References: <20261220-dp-dsc-v2-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com>
+ <20261220-dp-dsc-v2-mst-v10-v2-3-2b43ad5759f6@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0beaf03a1kunm57c5baa4b4dad
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUtPVk1OSBoeTRpDHh1OS1YeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=VTKRmgdE7cyoY/mEOKBhdcxKIW7DmCgef5SAKHRUDMmGMceFNohc6cB0Lrh+DsOftcPR5ix//iRM/Bp0eLPB09vR/9DNLZpeK6ETu8+vbNoNi2K/esVKI1fK2HP6w7vyaNSb7/VFHSgzQOY2sAizRpeHFruuBNgdq9zWuH2Mq44=;
- s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1; 
- bh=41w6e23pHv3gAVb89CZ8jxxH6O/I0jo/yaZmIVopyp0=;
- h=date:mime-version:subject:message-id:from;
+Date: Sun, 20 Dec 2026 13:48:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,59 +50,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pick_next_workload() and the scheduler policy inspect
-workload_q_head(vgpu, engine) under gvt->sched_lock (without
-vgpu->vgpu_lock), and complete_current_workload() removes workloads from
-the queue under both vgpu->vgpu_lock and gvt->sched_lock. However,
-intel_vgpu_queue_workload() appends to workload_q_head() without holding
-gvt->sched_lock, racing against concurrent scheduler list traversals.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm/dp: drm_dp_dpcd_read() skips AUX fallback in
+  msm_dp_panel_read_dpcd()
+--
 
-Acquire gvt->sched_lock around list_add_tail() in
-intel_vgpu_queue_workload(). This follows the existing vgpu->vgpu_lock
--> gvt->sched_lock ordering used in complete_current_workload().
+commit 80bac843e90c9e8dc0f2f4375d52fa8226850046
+Author: Kuogee Hsieh <quic_khsieh@quicinc.com>
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no Intel GVT-g hardware was
-available). An LLM assisted with this patch.
+drm/msm/dp: cache the sink DSC capability block
 
-Compile-tested only (x86_64 allyesconfig/allmodconfig W=1 build of
-drivers/gpu/drm/i915/gvt/scheduler.o with GCC 15.2.0, zero warnings).
+This commit adds a dsc_dpcd buffer to struct msm_dp_panel and reads the
+DP_DSC_SUPPORT DPCD capability block into it on DP 1.4+ sinks during
+msm_dp_panel_read_dpcd().
 
-Fixes: 9a512e23f173 ("drm/i915/gvt: Use sched_lock to protect gvt scheduler logic.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/gpu/drm/i915/gvt/scheduler.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/d=
+p_panel.c
+> index 9205a5a59ee98..bc8f12f8fb090 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_panel.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_panel.c
+> @@ -195,6 +195,16 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_pane=
+l *msm_dp_panel)
+> =20
+>  	link =3D panel->link;
+>  	link->vsc_sdp_supported =3D drm_dp_vsc_sdp_supported(panel->aux, dpcd);
+> +	memset(msm_dp_panel->dsc_dpcd, 0, sizeof(msm_dp_panel->dsc_dpcd));
+> +	if (dpcd[DP_DPCD_REV] >=3D DP_DPCD_REV_14) {
+> +		u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
+> +
+> +		if (drm_dp_dpcd_read(panel->aux, DP_DSC_SUPPORT, dsc_dpcd,
+> +				     sizeof(dsc_dpcd)) =3D=3D sizeof(dsc_dpcd))
+> +			memcpy(msm_dp_panel->dsc_dpcd, dsc_dpcd, sizeof(dsc_dpcd));
+> +		else
+> +			drm_dbg_dp(panel->drm_dev, "Failed to read DSC capabilities\n");
+> +	}
 
-diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
-index 15fdd514ca836..7c3c1816160e0 100644
---- a/drivers/gpu/drm/i915/gvt/scheduler.c
-+++ b/drivers/gpu/drm/i915/gvt/scheduler.c
-@@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
-  */
- void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
- {
-+	struct intel_gvt *gvt = workload->vgpu->gvt;
-+
-+	mutex_lock(&gvt->sched_lock);
- 	list_add_tail(&workload->list,
- 		      workload_q_head(workload->vgpu, workload->engine));
--	intel_gvt_kick_schedule(workload->vgpu->gvt);
--	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
-+	mutex_unlock(&gvt->sched_lock);
-+	intel_gvt_kick_schedule(gvt);
-+	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
- }
--- 
-2.34.1
+[Severity: Low]
+Should this use drm_dp_dpcd_read_data() instead of raw drm_dp_dpcd_read()?
 
+drm_dp_dpcd_read_data() checks for short reads and falls back to
+byte-by-byte reads when multi-byte AUX transfers fail.  On sinks or USB-C
+adapters with buggy AUX firmware, raw drm_dp_dpcd_read() fails and leaves
+msm_dp_panel->dsc_dpcd zeroed, preventing DSC mode selection.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-dp-dsc-v2-=
+mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com?part=3D3
