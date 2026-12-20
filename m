@@ -2,76 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B8E606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:05:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59417606A325
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyktTGCY
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=MXuLyU/S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3AAC310E727;
-	Sun, 20 Dec 2026 11:04:30 +0000 (UTC)
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9743210F2EE
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 00:09:42 +0000 (UTC)
-Received: by mail-dl1-f51.google.com with SMTP id
- a92af1059eb24-1b589050416so3189305c88.0
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:09:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797638982; x=1798243782; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=DB6vlTda/CNuf9EE3Wb20BBfr/Dzh+mp0mlh1kPhWSA=;
- b=vyktTGCY4lNO6fLG2Xc0+KISfEXUm2gMYDAc6q7tr+AJoUDbCqbPqtTOu8SXyF0Sc1
- j8fClVSNWA0gq4B4Ky7VcS/2cpCtGefW0qki1366kORBKzlB5VFnTQesI2hBC07WHubB
- oPMdqlDYiglw0HgViD22SMVrJvLmQ6q1ilqqT2ErLzUcOmFtsyWlf9vqw1Gt49EMyjAW
- US/qE+BJAiZlyLqcxPKvyxLyBFrjztTgkAC57fc8zYl1w8vvzXuFuZ4V8OZj528XjtTW
- QWlthON0FxjsDxWP+wSmYuRzDFcdaHWjmR2OwXB5K4gJYx5Qg30+YVsZbn+lag7TCHpk
- SrCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797638982; x=1798243782;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=DB6vlTda/CNuf9EE3Wb20BBfr/Dzh+mp0mlh1kPhWSA=;
- b=NIS/aELBMU6xyumjjYtkcKX6riGDed5v54EAjNOo4XPGOH5IF0GLJqsbp3+IsNsV4p
- VRjg5bUbVdf8qMxjQ+zWdR/dytoVIGZZDs5Fqq9wkydxgMqPDhRcqTHT08tUIYw1n3dK
- kox9pXV1HiXiMw7LCIqyB9vQsWKPjZHWA9W6loXGxkSf4W7NsKYxFjzaZxBdNL0t/KSS
- RKSmYURAk3tn8YNaBHNRFis9qc+r0LIClhFeFp17+TekMaXn7vjFeNEWWPGglg/il33q
- YOYttOvMrZJHjbCFKbb9rChuIc+n+GNfvq7U4KGaiVRCbOn+UEkhfzsGJGpmdF2hfaKL
- yJ7g==
-X-Forwarded-Encrypted: i=1;
- AL+hErFA77pQEOeWUaSC6veWuNQyX8fADywV7ihA0M4Z3SkM99lZNBgGAiyiuzYv4W9ZaqdTgLoOegB3mf4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGp0Lq1sVDzRW1E1W3cRQiBO/degKQAvB/EjwQVh5EElkoaeYUa
- jD4hOBAsu1WxljV14v/e+FPFachomJXG186I/rNYMTP9wiKF0s1sweFB
-X-Gm-Gg: AZFdTZdJgcZqTMdqcMUCsni7J9fNH7VF/vVCBD/S+714Wh453KZtvXysbsU7eMdEtM7
- PDVKXcsp7vdeY9x1F5JNHbsgR1sPto97etH7cDHDO0VRtp0FGA3a5LI5QOQtsOAbevUgfMBnKkv
- eqPFVOLDQJHv6JiY7kNwSBHVeVf/GI8Dn8AZPTpBPYftkHS3fNU3jWzivqTA9zyOXf7qrDCZ/aL
- 2ClO+QH9Z7YAxzoI16EOu6sTxoAbWsVngIMMUGIYz64GZ8B/BD05Se+cJtyHkipR3EhYNHqtmYD
- OSn/GekLpzbDefyrkTHXvNQDVWeBTS4XwxyQQPSb+y8A2YBkEq3DjjrxpN/TRV7+qQue8MiYmoO
- ZqvuYihYV7z5q9gdx/xi4vQSa2M354nx9L/Qy/v15ODUJjwFy/ovfUNF1IWPwxK8bu9096Gc4WA
- 4jt0CoAbu0Ubj3bpzMY8XA1mwm4tNQ7Bt0A0AnVqxpegIRo1OrAnHXZMKlf5JXeWVcFmcy+uVo3
- WLR0z/qNjjcq7pQW5jBQHGHw7egI0rQ47A6mG8aLFxxXV+ptadm22Irsjq5VKOBqZ2OmW1rlOAY
- n8QM+6V9p890SqbZ5SZME4DAru2OToCU2wdhz3TSBR4PKpEPOJJfAr1DTJbl5xUnIki1UpMJfaH
- hNw9ZdX/mkTQ=
-X-Received: by 2002:a05:7022:299:10b0:1b5:8f84:57c1 with SMTP id
- a92af1059eb24-1c1506ba29fmr330874c88.21.1797638981604; 
- Fri, 18 Dec 2026 16:09:41 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac0:1000:dd7::198:ee])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f6d75a8sm602382c88.9.2026.12.18.16.09.40
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 16:09:41 -0800 (PST)
-From: Clemens Zangl <clemens.zangl@gmail.com>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Clemens Zangl <clemens.zangl@gmail.com>
-Subject: [PATCH 0/2] fbdev: tdfxfb: Preserve strap bits when booting and
- enable Banshee
-Date: Sat, 19 Dec 2026 09:09:22 +0900
-Message-ID: <20261219000924.53230-1-clemens.zangl@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD89D10E74F;
+	Sun, 20 Dec 2026 11:04:34 +0000 (UTC)
+Received: from out-zbxj-a73.jellyfish.systems (out-zbxj-a73.jellyfish.systems
+ [198.54.127.73])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4719410E29B
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 10:47:28 +0000 (UTC)
+Received: from localhost.localdomain (unknown [178.226.34.52])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mail.spacemail.com (Postfix) with ESMTPSA id 4jsdHs3RRhz8sWQ;
+ Sun, 20 Dec 2026 10:42:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
+ s=spacemail; t=1797763339;
+ bh=JPDYd2PaqyVKjBpTgvp4XiPFjByBTlHQRw1R4Q4vSPo=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=MXuLyU/SrYmL08VQWoxdFUoolo8aS4umRIYXPhLUGxxCO3uLs0+BIqMLul4INWde3
+ D5yRZQ1IKVBUK1joA16Q8C+rsPImdfT8cxvKcyz2os1q/TA2T7b2U6rsnFuVRO1Gcg
+ N/uKYpQeEvKDqJXt4Pr72KnvBZ/vc4ITz1+RTNhpjygjGbt9DrTiL/dQD7Gt/R8jtD
+ U84aWbacI0AX9XFahXTEHky1qrCicJIB1d6cT7emO1bzozBUAyM5/W7w0eRAAHqLTX
+ ri+gDVQMhVrvdGz7I9jkXcPzXXqWffaDZFQ8xrW3oky4ok/s8zI5eSXeolx6xLufFG
+ j3JCWfgEincNg==
+From: Ilyas Mallah <github@ilyasm.dev>
+To: deller@gmx.de,
+	linux-fbdev@vger.kernel.org
+Cc: linux-omap@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH 1/4] fbdev: omapfb: Copy compatible strings with measured
+ lengths
+Date: Sun, 20 Dec 2026 11:41:11 +0100
+Message-ID: <20261220104115.7415-2-github@ilyasm.dev>
+X-Mailer: git-send-email 2.46.0.windows.1
+In-Reply-To: <20261220104115.7415-1-github@ilyasm.dev>
+References: <20261220104115.7415-1-github@ilyasm.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: github@ilyasm.dev
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,46 +57,168 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello everyone,
+The OMAP DSS boot code prepends "omapdss," to each string in the
+compatible property. The prefix has a fixed length, and the original
+string lengths include each terminating NUL. Copy those bytes directly
+and allocate the destination from the same lengths.
 
-I tested tdfxfb with a Voodoo Banshee (16 MiB SGRAM) as a secondary card
-on a UEFI machine where the card's video BIOS does not run. Enabling the
-existing BIOS OEM config table boot path for Banshee revealed that the
-card was reported with 8 MiB of SGRAM instead of 16 MiB.
+Require the property to end with NUL before walking it. Keep the
+allocation size within the range of the property length field, and free
+both allocations if the property cannot be installed.
 
-The reason is that the BIOS OEM config table does not carry the board's
-hardware strap bits (physical resistors on the PCB), so writing the table
-values directly overwrites the latched memory and PCI straps.
+Link: https://docs.kernel.org/process/deprecated.html#strcpy
+Signed-off-by: Ilyas Mallah <github@ilyasm.dev>
+---
+ .../omap2/omapfb/dss/omapdss-boot-init.c      | 105 +++++++-----------
+ 1 file changed, 43 insertions(+), 62 deletions(-)
 
-This two-patch series:
-1) Preserves the hardware strap bits in DRAMINIT0, DRAMINIT1 and MISCINIT1
-   when booting from the BIOS config table, and masks them when checking
-   whether the card is already booted.
-2) Enables BIOS-table booting for unbooted Voodoo Banshee cards.
-
-Tested on real hardware (Voodoo Banshee PCI, 16 MiB SGRAM, Linux Mint x64,
-kernel 6.14):
-- Stock tdfxfb: card unbooted, /dev/fb1 readback mismatched.
-- Patch 2 only: card booted, but detected VRAM dropped to 8192K.
-- Both patches: card booted with full 16384K VRAM preserved, full 16 MiB
-  /dev/fb1 write/readback passed, RGB565 output and fbcon on tty2 verified,
-  and module reload no longer re-boots the already-initialized card.
-
-Clemens Zangl (2):
-  fbdev: tdfxfb: Keep the strap bits when booting a card
-  fbdev: tdfxfb: Boot unbooted Banshee cards too
-
- drivers/video/fbdev/tdfxfb.c | 36 +++++++++++++++++++++++++++++-------
- include/video/tdfx.h         |  1 +
- 2 files changed, 30 insertions(+), 7 deletions(-)
-
+diff --git a/drivers/video/fbdev/omap2/omapfb/dss/omapdss-boot-init.c b/drivers/video/fbdev/omap2/omapfb/dss/omapdss-boot-init.c
+index 154347e5dd..f3b8256b0f 100644
+--- a/drivers/video/fbdev/omap2/omapfb/dss/omapdss-boot-init.c
++++ b/drivers/video/fbdev/omap2/omapfb/dss/omapdss-boot-init.c
+@@ -16,7 +16,9 @@
+ #include <linux/kernel.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
++#include <linux/overflow.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/list.h>
+ 
+ static struct list_head dss_conv_list __initdata;
+@@ -29,83 +31,62 @@ struct dss_conv_node {
+ 	bool root;
+ };
+ 
+-static int __init omapdss_count_strings(const struct property *prop)
+-{
+-	const char *p = prop->value;
+-	int l = 0, total = 0;
+-	int i;
+-
+-	for (i = 0; total < prop->length; total += l, p += l, i++)
+-		l = strlen(p) + 1;
+-
+-	return i;
+-}
+-
+-static void __init omapdss_update_prop(struct device_node *node, char *compat,
+-	int len)
+-{
+-	struct property *prop;
+-
+-	prop = kzalloc_obj(*prop);
+-	if (!prop)
+-		return;
+-
+-	prop->name = "compatible";
+-	prop->value = compat;
+-	prop->length = len;
+-
+-	of_update_property(node, prop);
+-}
+-
+-static void __init omapdss_prefix_strcpy(char *dst, int dst_len,
+-	const char *src, int src_len)
+-{
+-	size_t total = 0;
+-
+-	while (total < src_len) {
+-		size_t l = strlen(src) + 1;
+-
+-		strcpy(dst, prefix);
+-		dst += strlen(prefix);
+-
+-		strcpy(dst, src);
+-		dst += l;
+-
+-		src += l;
+-		total += l;
+-	}
+-}
+-
+ /* prepend compatible property strings with "omapdss," */
+ static void __init omapdss_omapify_node(struct device_node *node)
+ {
+-	struct property *prop;
+-	char *new_compat;
+-	int num_strs;
+-	int new_len;
++	const size_t prefix_len = sizeof(prefix) - 1;
++	const struct property *prop;
++	struct property *new_prop;
++	const char *src, *end, *p;
++	char *dst;
++	size_t num_strs = 0;
++	size_t new_len;
+ 
+ 	prop = of_find_property(node, "compatible", NULL);
+-
+-	if (!prop || !prop->value)
++	if (!prop || !prop->value || prop->length <= 0)
+ 		return;
+ 
+-	if (strnlen(prop->value, prop->length) >= prop->length)
++	src = prop->value;
++	end = src + prop->length;
++	if (end[-1] != '\0')
+ 		return;
+ 
+-	/* is it already prefixed? */
+-	if (strncmp(prefix, prop->value, strlen(prefix)) == 0)
++	if (!strncmp(src, prefix, prefix_len))
+ 		return;
+ 
+-	num_strs = omapdss_count_strings(prop);
++	for (p = src; p < end; p += strlen(p) + 1)
++		num_strs++;
+ 
+-	new_len = prop->length + strlen(prefix) * num_strs;
+-	new_compat = kmalloc(new_len, GFP_KERNEL);
+-	if (!new_compat)
++	new_len = size_add(prop->length, size_mul(prefix_len, num_strs));
++	if (new_len > INT_MAX)
+ 		return;
+ 
+-	omapdss_prefix_strcpy(new_compat, new_len, prop->value, prop->length);
++	new_prop = kzalloc_obj(*new_prop);
++	if (!new_prop)
++		return;
++	new_prop->value = kmalloc(new_len, GFP_KERNEL);
++	if (!new_prop->value) {
++		kfree(new_prop);
++		return;
++	}
++	new_prop->name = "compatible";
++	new_prop->length = new_len;
++
++	dst = new_prop->value;
++	for (p = src; p < end;) {
++		size_t len = strlen(p) + 1;
++
++		memcpy(dst, prefix, prefix_len);
++		dst += prefix_len;
++		memcpy(dst, p, len);
++		dst += len;
++		p += len;
++	}
+ 
+-	omapdss_update_prop(node, new_compat, new_len);
++	if (of_update_property(node, new_prop)) {
++		kfree(new_prop->value);
++		kfree(new_prop);
++	}
+ }
+ 
+ static void __init omapdss_add_to_list(struct device_node *node, bool root)
 -- 
-2.56.0
+2.53.0
+
