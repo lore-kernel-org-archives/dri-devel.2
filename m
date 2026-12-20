@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F774606A332
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F61606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAKONcpV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0HrPn9yA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F83410ED59;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FAEF10ED5C;
 	Sun, 20 Dec 2026 23:13:28 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 178F310ED59
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:22 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4efc3dab70bso295137f8f.3
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:22 -0800 (PST)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5912210E087
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:17 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4eeeb4fbd5aso765037f8f.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797808400; x=1798413200; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797808396; x=1798413196; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7FaaqJaoc+qtyg8o05gFFCu7w6R4mxydK6R0G2EKq/Y=;
- b=yAKONcpVQsNz0arB3WVt/0JqPbGpX699KOQB83ZJKwSjVXeGot355q+0s/crBi2Ot0
- fKdJ9vUJ0OEWfjDfdsmqGIX4x3drNydoNcudMh08k2rfJgJQWr4eIJak0uCCCOn/DfIs
- dmuj2J2/Aghp/Lq9duVLywy37+Vne+0tx9oBDW7lWVzc8NTrW/9XP0C/B4EtAnS9HzPE
- 6AaMrCZQxqFIo08FhtFWkdAHXiyr8mqcGvxwaFL41dokRC4Y2Li8EL9qxi/WJvLigiIn
- gR9wLuKR/gDcWd2KXAziu6Nhb2eZ7qpGbyPBSPBqpxuLnGqI+WTg9FdsvSoXmlxjRLtV
- nv8w==
+ bh=l0/GlautAUJy3X/w4IBOr65+T+UWWq8jxtVwb3BemFc=;
+ b=0HrPn9yADkC/KixDzN8qf402t4aXQXtzS6T2nTYGrWSJy/tRwZDLdqFZq2QflRjqDq
+ laRmyqF6UYYY4M3Ka9KvPCcImwPy2EJ7fzgR4TB9GgWRGuwdjJ5IEw01nV97gB0SzazU
+ PydupK8nX3fsny2VQrHJiHOMb3IelNuY060S6JS8Y3IC4a3fEeZD+nHfjrZ2HsqS+GHl
+ 98o+/lDHwYgJ0MgsiFraspOXtJ+D+Z9Q/kZjxdOpDdm/KiGtWqwsd/tW2ZlPFM6g4CFz
+ PEH87rCGQzsWcVq5KHFrLlR5qjZeSgVG3fm5XkTxT70rNh0hYYcDpGd0MOLB+2abv6O4
+ KpIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797808400; x=1798413200;
+ d=1e100.net; s=20260707; t=1797808396; x=1798413196;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7FaaqJaoc+qtyg8o05gFFCu7w6R4mxydK6R0G2EKq/Y=;
- b=qD5v8ZAI3nPJDzmusWSFcxQdljGJK6GWT9Rrw+MlDAOzeQLw6gCmXgdeB8YSFa6Em+
- /xy06f/fbqeDrXKy+s+8pfiJBHE+vaaXJG5YO1mwXHdqRejPb2izuxZ+ldLkEDQBQfXZ
- 3iqVJxwqlRAPRoEftzTL7BConGpGdgx0emf1lljInHpQIP5SBLly2o50R2MaNpjNMkV/
- fKa98c1o3xvfTcdO2SdMNffO8lfZfghPxD0d+QhWzKM5u3RrgzYuxsqnwKnHB5ys49sU
- 6eoZPV305XswT1rARADZFGmvl8wRt6Jdggp9qv8lbc4pJvczkfiBlvNZwJtkRWBq4vRl
- hxIA==
+ bh=l0/GlautAUJy3X/w4IBOr65+T+UWWq8jxtVwb3BemFc=;
+ b=Y4LHSQJKYrnYVQnkoJBO0AO2dVnXK0nhUelk0p/a0HgbkbzEXjFEei2pmDyTG8MraV
+ Qk4yVf9cJK67XKmH51AMM4qpHVbJTZ9G6Ymkdd68HnfZGPoBu4S+3l6Gh6UPpmG5sZsP
+ 65XdI1DP+TizVg278ZdMFQUjE/GA568Kx/R6JKnMp7SDDzgwoNrRASWBpUwS3XWIVcbv
+ KtI9h98BeXKaDlDOPUcj47WJNJKS8UudVHEhErKyL9TPwzqVie8/eYkCczBWC4VE+r9c
+ B183IVKT12I3SCRZM0ds4fus7EKTb/EC6Ky8M1Ol/DKAQNgUX+9QGXE4csMd6UUySzZj
+ kH5w==
 X-Forwarded-Encrypted: i=1;
- AL+hErEgAl5qXawlhiAA3n5Zz5d3aqlDD+VxUjl9MQZt5+k6cmJwgguFJs9IUUljeScv9m2bXzf3l1fedh0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE3ZS5IznpDPk3kNGOoZy1I6YKq+nFysqQt+ZVgEjGDVMMHOaDH
- wXY7DSydleKLjPNpAEhFvbHAClKAwpRIGwL4dBbuoXYuS3+Yf9YDyx2i
-X-Gm-Gg: AZFdTZfTgF+UP8rd3N9DJ/nE5uF25xXiSXGURFJTJschxQ918cygnIvxEHV4CnS27Kr
- /0G8kjqM+gmMpTsO0VQPkSw3VixFf0w7ePAXddumMTgk6ouEDnWrJ3KM/ZvOxXejuwMcQyWM/Zl
- DnrKkwVF5XqLiFBj8eedqpLQIBfTXcDy7mDrElT4kAvP1hGiPPMhLaBzwMpFUHsETn0Eeoiq2Yb
- PbC/+3Db/tRbBsTw2EsXXN82x1mJPCjFft0OEXU3t5uIpaPTVqNATkxVMceDm9LeFXTqL4U9kot
- zW96x43VeulEv/2T+JbJW//CZfg1QwKvXzCZOZLNaAVSa4dljvb5mjJfudcqvW8R8viPHYQ7q2B
- 3E1Ii3jwlYlhy0nruo/ykYJkvbNqA3QBeEvDRhtcvpEQaC2SWr+xwhhTPfOCAHG+s4AFpSdNzP1
- aYITtqu40tm0GrA5Ety+969Nn/66Cf1utSP+UjUKyJhQg5g/CYXWhv0yC1LkZ5GR/+T6QsJCMs8
- coycqXeIe0vjpaA0XJXKJREh4idy+WoWV0haAV2ANQ1vi9tjtc2yTWWDZJL4G4MQVw9ixyyVQ6o
- 8norTUafZ38NWghaWV7KsPNbO9u5F5GH2DgxrKuK3JylXlNYrGZRVNLd2u2upZ/04qdMsvE7PRw
- vEbu13WWPeUSF82HWopyKBeVH
-X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id
- ffacd0b85a97d-4efda14d551mr1824001f8f.11.1797808400467; 
- Sun, 20 Dec 2026 15:13:20 -0800 (PST)
+ AL+hErEf6Ylp7Hi+EBk772f+E820805x5T7a7xWLdXEy1WFIO/Ve+L3/5jSBtju2d4+yvxOzPCw6F0eknS8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHp/yRhwG/N2FjV/0R6aAVjjqJ0l5gSGAsG3bD5lV5VzM3pqKeU
+ MNvJyxhQ60YGng02Eg0h8d9bvrnoXHopjmJ3qZnExMDbms+hW4MzjxCWX8j/SjK0
+X-Gm-Gg: AZFdTZdyZK8y9Vtlh5lJbKOBd2GDkSGGD7nOEMJKQbRTouK8xX2m/rQixx+PAOJCrFH
+ vyEt8cwGHp6/sTb92V0Ij7MLT7v5713NcJgD0XS/Cgmnkt1s4XyC4dhtnrB3rba18oV5Qaw7DZn
+ OQ6tivaD8XBsayU9t7Gy0XzoYMaAQjpEsSe7ohdFY82Veij5R02gcUG0kExEFhHp+Qh20xYM9sV
+ OuUek+HDHJx/vb/41BsCzoKu12ZNOYF26P0qWoJdWGmeBtL4R874Z6oDBG52cgcJzs/ck322Z0J
+ kTpUpK7fE9M+7iH8NmoC6sMYkGjJzdLhTRVRKtDSZhuBZDR3zx0h04GiHfQOrK7Z5VUbWAn9rex
+ tNE5br3OAfF0blciMKsDkALV9w47uxphzN2AA91TuCBrZYot8Vr61xotCvOAJ8E8COOsxQX9Ywy
+ wyyoPBhJpv3gf292YxIBlNnwXVJYrzkN0qRZnzTkB0BsQ8IbHjV3ecctFZgdkml9XVhPPc/8NDt
+ DtYAQ1MnkXTM9qiVKY8TOYNlRskpe0uS+57rxZOGwedX2RMazdq2eoV8GGL7EbVmh0ti24GdxAn
+ Sr1MAYwl4QGDlH3H1WcIkhUduwjnOV37YEZL3yR2eDZTAMQFiISkbIu9898NP9Veur7G0DKy7X2
+ 4PW4RafBkZkm2fSpn0ntWAH3w
+X-Received: by 2002:a05:600c:198f:b0:4bb:a602:6c8b with SMTP id
+ 5b1f17b1804b1-4bdb253c88fmr97275555e9.14.1797808395658; 
+ Sun, 20 Dec 2026 15:13:15 -0800 (PST)
 Received: from debian.tailb81abf.ts.net
  ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee238c2f9sm13629084f8f.57.2026.12.20.15.13.19
+ ffacd0b85a97d-4eee238c2f9sm13629084f8f.57.2026.12.20.15.13.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 15:13:20 -0800 (PST)
+ Sun, 20 Dec 2026 15:13:15 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -73,10 +73,9 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
  Conor Dooley <conor+dt@kernel.org>,
  Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
  Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v9 12/13] accel: rocket: Return the error when a job of a
- submit fails
-Date: Mon, 21 Dec 2026 00:13:07 +0100
-Message-Id: <20261220231308.40951-13-midgy971@gmail.com>
+Subject: [PATCH v9 07/13] accel: rocket: Add RK3568 SoC support
+Date: Mon, 21 Dec 2026 00:13:02 +0100
+Message-Id: <20261220231308.40951-8-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261220231308.40951-1-midgy971@gmail.com>
 References: <20261217001735.3242899-1-midgy971@gmail.com>
@@ -103,47 +102,51 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiaxing Hu <gahing@gahingwoo.com>
+The RK3568 has a single core of the same NVDLA-derived NPU IP as the
+RK3588, with a 32-bit AXI master.  Add rk3568_soc_data and its
+compatible.
 
-rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
-so a job that could not be set up (a bad BO handle, a BO on both the in
-and the out list, an allocation failure) was dropped while the ioctl
-reported success, and userspace read back buffers the NPU never wrote.
-Stop at the first job that fails and return its error.
+Unlike the RK3588, the RK3568 NPU's compute clock is a PVTPLL managed by
+TF-A via SCMI; leave its rate to the device tree (assigned-clocks) and
+later to devfreq with an OPP table, as on the other SoCs, instead of
+changing it at probe time.  The NPU works correctly at the 200 MHz
+assigned in the device tree, with the power domain doing the power-up
+and NoC de-idle, so no driver-side clock kick is needed.
 
-Jobs before it have been queued already, as before.  Note that if the
-returned error is -ERESTARTSYS (drm_gem_lock_reservations() inside
-rocket_job_push() can return it on a pending signal), the syscall
-layer restarts the ioctl with unchanged parameters and the queued jobs
-are replayed; fully avoiding that needs a two-phase submit (prepare
-and lock the whole batch before pushing any job, as panthor does),
-which is left as a follow-up.
+Powering on and de-idling the NPU NoC are left to the power domain
+(genpd), which performs them when the IOMMU supplier is resumed, so the
+driver does not poke the PMU directly.
 
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_job.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/accel/rocket/rocket_drv.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 851166af4..3b66bd1a2 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -732,8 +732,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index c2de13f6f..ac38dcde7 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -253,12 +253,18 @@ static void rocket_remove(struct platform_device *pdev)
  	}
+ }
  
++static const struct rocket_soc_data rk3568_soc_data = {
++	.num_cores = 1,
++	.dma_bits = 32,
++};
++
+ static const struct rocket_soc_data rk3588_soc_data = {
+ 	.num_cores = 3,
+ 	.dma_bits = 40,
+ };
  
--	for (i = 0; i < args->job_count; i++)
--		rocket_ioctl_submit_job(dev, file, &jobs[i]);
-+	for (i = 0; i < args->job_count; i++) {
-+		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
-+		if (ret)
-+			break;
-+	}
- 
- exit:
- 	kvfree(jobs);
+ static const struct of_device_id dt_match[] = {
++	{ .compatible = "rockchip,rk3568-rknn-core", .data = &rk3568_soc_data },
+ 	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
+ 	{}
+ };
 -- 
 2.39.5
 
