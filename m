@@ -2,62 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693D7606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 06:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E2B606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 07:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUNRJAut
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fdA9WQw1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 40DFE10E2AA;
-	Sun, 20 Dec 2026 06:50:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 57AEF10E0C1;
- Sun, 20 Dec 2026 06:49:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797749400; x=1829285400;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=IZPhaOIFYNIq8NuWxd4ZU5sodm59FFEdHlf6rMoPmL8=;
- b=cUNRJAutZT8eDDu2urH8jTM+vtPTv9lae5Od6E4PY5PzkpaKQE6ZvhFi
- zdDAfnNoeoRi2G6eVmPGwzjHetlyIEZuB6td8rYRF5LX3bsNegpDJrxD8
- /WM14W43lYzvfcIQd9ZTjXZ7UjxjIKLMaOpLVNs9LCzWcm7oCkQ3un3Oy
- W8kGeJjzxCv5f9ud2v+6TMhoWCIJX70auvDwmSAf28DULYO22UbcraddS
- e6b3PHCXLRg1cD3M1wa/1TgEXSvXBBdiCfaspnQHQ2UOXgs0bfsS1wXtQ
- h2YCBeWiTOjtwywylQ0Al2mjXuILc4Lt3WX6Xr+hf6aEmkjbEXMfvgy51 Q==;
-X-CSE-ConnectionGUID: JVD7dZqMQVax4tqATG1amQ==
-X-CSE-MsgGUID: vYUORLmMTzehefaXxpWnBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="1618645"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="1618645"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 19 Dec 2026 22:49:59 -0800
-X-CSE-ConnectionGUID: fUyVkzrrSYitO6XP5KOZgg==
-X-CSE-MsgGUID: 3Y0ERzsPT2WZ+vTBNuGgRQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="9950416"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993)
- ([10.211.93.152])
- by orviesa010.jf.intel.com with ESMTP; 19 Dec 2026 22:49:57 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xfAjy-000000005Gb-4151;
- Sun, 20 Dec 2026 06:49:54 +0000
-Date: Sun, 20 Dec 2026 07:49:07 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jani Nikula <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
- jani.nikula@intel.com, jeevan.b@intel.com
-Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
- for Intel display
-Message-ID: <20261220074228.cd8QWGvf-lkp@intel.com>
-References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 264F510E0C1;
+	Sun, 20 Dec 2026 07:41:19 +0000 (UTC)
+Received: from mail-m93210.xmail.ntesmail.com (mail-m93210.xmail.ntesmail.com
+ [103.126.93.210])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4C0810E0C1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 07:41:12 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 718f772c5;
+ Sun, 20 Dec 2026 15:41:08 +0800 (GMT+08:00)
+Message-ID: <47583e7a-1f62-4dd0-9b5c-987d510ef45a@rock-chips.com>
+Date: Sun, 20 Dec 2026 15:41:05 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
+To: Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
+ <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+ <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29265b24303a7kunm3579eba32ed422
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR1NVksYHxkaGR5IQx5ISVYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=fdA9WQw1MKPQdWelFUuvO+VcejsNvB1Ay2SWPf4+SsSUrCR/cn5vpzRaQ1y7ipebwUyUKjEySpqxrhOBwzNOPVllh8fbAcH/Nni+lACCthDuH5G9mmYzsZJRsfIau0MYr1a+eUZxPQa6Bj35syW1Vl+DiAGz+XN+uP0AUfjyV6k=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=YuNPXuFfyJilU4S1aA2IdQC9xBuX9TtbRryLaJOyKaE=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,46 +61,125 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
+Hi Alexy,
 
-kernel test robot noticed the following build errors:
+On 12/20/2026 12:27 PM, Alexey Charkov wrote:
+> Hi Chaoyi,
+> 
+> On Sat, Dec 19, 2026 at 11:33 AM Chaoyi Chen <kernel@airkyi.com> wrote:
+>>
+>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>>
+>> Add a get_dclk_rate() operation so each VOP2 variant can calculate
+>> its dclk rate separately from setup_intf_mux().
+>>
+>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>> ---
+>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  2 ++
+>>  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 44 ++++++++++++++++++++++++----
+>>  2 files changed, 41 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> index 1c2d7d97a6c2..a2909896ab28 100644
+>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> @@ -270,6 +270,8 @@ struct vop2_video_port {
+>>   * implement the proper behaviour of different variants.
+>>   */
+>>  struct vop2_ops {
+>> +       unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int ep_id,
+>> +                                      struct drm_crtc_state *crtc_state);
+>>         unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, int ep_id, u32 polflags);
+>>         void (*setup_bg_dly)(struct vop2_video_port *vp);
+>>         void (*setup_overlay)(struct vop2_video_port *vp);
+>> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> index c44648e1bc0d..d17bfa54b516 100644
+>> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> @@ -1564,13 +1564,13 @@ static unsigned long rk3588_calc_dclk(unsigned long child_clk, unsigned long max
+>>   * DSI: mipi_pixclk <= dclk_out <= dclk_core
+>>   */
+>>  static unsigned long rk3588_calc_cru_cfg(struct vop2_video_port *vp, int id,
+>> +                                        struct drm_crtc_state *crtc_state,
+>>                                          int *dclk_core_div, int *dclk_out_div,
+>>                                          int *if_pixclk_div, int *if_dclk_div)
+>>  {
+>>         struct vop2 *vop2 = vp->vop2;
+>> -       struct drm_crtc *crtc = &vp->crtc;
+>> -       struct drm_display_mode *adjusted_mode = &crtc->state->adjusted_mode;
+>> -       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc->state);
+>> +       struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>>         int output_mode = vcstate->output_mode;
+>>         unsigned long v_pixclk = adjusted_mode->crtc_clock * 1000LL; /* video timing pixclk */
+>>         unsigned long dclk_core_rate = v_pixclk >> 2;
+>> @@ -1692,8 +1692,8 @@ static unsigned long rk3588_set_intf_mux(struct vop2_video_port *vp, int id, u32
+>>         unsigned long clock;
+>>         u32 die, dip, div, vp_clk_div, val;
+>>
+>> -       clock = rk3588_calc_cru_cfg(vp, id, &dclk_core_div, &dclk_out_div,
+>> -                                   &if_pixclk_div, &if_dclk_div);
+>> +       clock = rk3588_calc_cru_cfg(vp, id, vp->crtc.state, &dclk_core_div,
+>> +                                   &dclk_out_div, &if_pixclk_div, &if_dclk_div);
+>>         if (!clock)
+>>                 return 0;
+>>
+>> @@ -2483,19 +2483,53 @@ static void rk3576_vop2_setup_bg_dly(struct vop2_video_port *vp)
+>>         vop2_vp_write(vp, RK3568_VP_PRE_SCAN_HTIMING, pre_scan_dly);
+>>  }
+>>
+>> +static unsigned long rk3568_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       return crtc_state->adjusted_mode.crtc_clock * 1000LL;
+>> +}
+>> +
+>> +static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>> +       int dclk_div;
+>> +
+>> +       if (vcstate->output_mode == ROCKCHIP_OUT_MODE_YUV420 ||
+>> +           adjusted_mode->crtc_clock > 600000)
+>> +               dclk_div = 2;
+>> +       else
+>> +               dclk_div = 1;
+> 
+> This looks like a behavior change on RK3576 - should it be a separate
+> patch, so that this one can stay as a pure refactor?
+> 
 
-[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
+Oh really? I just copy these code from rk3576_set_intf_mux(), could you 
+please point out where the difference is?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
-base:   8edd09dce60210eccc19c11e1842f281183027a3
-patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
-patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
-config: arm-multi_v5_defconfig (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261220074228.cd8QWGvf-lkp@intel.com/
-
-All errors (new ones prefixed by >>, old ones prefixed by <<):
-
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_clock_recovery_ok' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_lspcon_set_mode' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_pcon_hdmi_link_mode' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_128b132b_link_training_failed' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_setup_rc_params' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_scdc_set_scrambling' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_connector_late_register' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_link_symbol_cycles' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_aux_register' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_detect_port' undefined!
-WARNING: modpost: suppressed 161 unresolved symbol warnings because there were too many)
+>> +       return adjusted_mode->crtc_clock / dclk_div * 1000LL;
+>> +}
+>> +
+>> +static unsigned long rk3588_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       int dclk_core_div, dclk_out_div, if_pixclk_div, if_dclk_div;
+>> +
+>> +       return rk3588_calc_cru_cfg(vp, ep_id, crtc_state, &dclk_core_div,
+>> +                                  &dclk_out_div, &if_pixclk_div, &if_dclk_div);
+>> +}
+>> +
+> 
+> Best regards,
+> Alexey
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best, 
+Chaoyi
+
