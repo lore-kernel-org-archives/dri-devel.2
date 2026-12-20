@@ -2,82 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2BE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB9E606A31A
 	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNSHX8Np
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=D854LAJu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C4F310EDE1;
-	Mon, 21 Dec 2026 08:36:21 +0000 (UTC)
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
- [209.85.219.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E5E110E11D
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:19:49 +0000 (UTC)
-Received: by mail-qv1-f48.google.com with SMTP id
- 6a1803df08f44-921d2f3d65dso38111036d6.2
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 17:19:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797815988; x=1798420788; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=cl6ZQAaDTCxllXI2GCc8Yn4LZEZ0VmDjSuNHAe0/ils=;
- b=rNSHX8Npjx8uDUdiWA1yLYi6P+UkR9vhbPhgmE/+f/NGpByIyqjCknJTGXwQXHVKrY
- zYZUrZCKXkGE2V6tt/ICUHyyCaJhaa0w7XNJjlGaj/YDSp3mTjIKzsKzMGMvOCUVi724
- xQkH9H9NN9CYlcwOfmyRudmHfxr91a/zL/SUm+Xs2NCPYUem/LVsvAeB7PQbOutyuSfT
- md0ORwGy1xh5LvAQx65QsZWQsfbd7Uvpn3LNEtvyED7bDpJOWLl4UvowfpP45G9WQT+V
- QqRrw5mMvSBcKJZ/Yxf6yICBTsoWC00v6niHuxXkiD68jvPCliAhxcv803C42itokuIy
- aOHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797815988; x=1798420788;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cl6ZQAaDTCxllXI2GCc8Yn4LZEZ0VmDjSuNHAe0/ils=;
- b=AlJ/H6fTyC60X6QMfaKazk1UkWEy8246sNbPZd0sjKKXD+fqY6lhknlmSq1ueyLjIS
- TdFV3x3N9kZf0uPoUH9wVLJ3TTFpJXV0HlX84edwwW4YQaPJS/7FV5+YF8c41Sqf2q7b
- f9CDZLtUbWtdkEI11wWDw3AH7l94hMcw7lZUSY2mqhfwvHWXDbuMq/VJbJjUBd2U7NfM
- baMI7MancsDRYoWEk7oJ0EYxYLnPAaw96H5t8Hsk92q8QEWXAg7w4Sa7s6cTqtkjpktU
- x7lsrUCX0SN0VoT0QPYViQTVu0wi9ClBmaS6Abc4b5MbiWnw2y5+rmUmtB5URL3YImh3
- jo2Q==
-X-Gm-Message-State: AB4q+uHQTzHwuFk8qQTPPauRlCgP980OO7OBwMdZLek2FxRlv1UxPuPk
- vfBB9Rzy8152qffy1PEBFVwttJoUbIIxPJu4HAvIt+Q+j4UkvrYWz5os
-X-Gm-Gg: AZFdTZdPpDpK5rSbIoDoj3TntjgxMGA4WrxXMcBKeQA8otEZ/uTJ9TaNqHAY5Usm2/J
- zfcNaSjtDmTN/XokWQK5eG79LeI907MMSLldP681pbYQF7ZeE71FI96+YeWUPNHum2VwPxhMhpb
- bWwP8tU5Lqgdg+aMd3j03TL2+RJxYoHujVoYEKDhdd0vRlhSviaX35O009XVSSc7URfiPQEi644
- Tzq5FmdPfV8c2igXLxRtM1esfYrqOv89+kUEab73opVWzqAb7+ssqaLYp8Afvb59gSFzFQvnks3
- 6HKojkhTf5VyvWW833nnuHNqNyZPhaJoO8gea4EZgebv4fmJmdH5ZkJbX/HrtxjfuCFQ6Hx9k5n
- /frHj5rvWLMVSc0tf4EtZv2U41/ccfV4N6/yErwnGb9LKr9XpTOYJfSklV3mTmpFB0zcB4dWAlD
- jWHSLKBRMOcaSHx7DqmT4vZZKkfdGuPsa6nVH6pDyT6FhrgiFVWKPU6VyPxQXFMhei9TcQ9zgZk
- QAr3KBGufkRAoaXaUI4tlh7prT30og0tvZzeIk+apEsnGn+vk+J0zDWB6S/KAjTSlyroJR36uah
- TRJSAlshbCeGaAue9lx0x1vP+zOnBDPpBG62ua7m/n7JJsdGE+oNYngiQVei3NJaYwL9GWGeeHl
- 7F8L5WOAhGvwSwK+aw2yp9QeCDHHPZg==
-X-Received: by 2002:a05:6214:3f87:b0:921:ddb3:ac07 with SMTP id
- 6a1803df08f44-9246ed9ceadmr104398406d6.38.1797815988589; 
- Sun, 20 Dec 2026 17:19:48 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu.
- [128.210.106.74]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92484c67a98sm22431426d6.43.2026.12.20.17.19.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 17:19:48 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org,
-	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH 0/2] drm/bridge: dw-hdmi: Fix two races on shared state
-Date: Mon, 21 Dec 2026 01:19:19 +0000
-Message-ID: <20261221011924.20107-1-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F48310EDE3;
+	Mon, 21 Dec 2026 08:36:22 +0000 (UTC)
+X-Greylist: delayed 307 seconds by postgrey-1.36 at gabe;
+ Sun, 20 Dec 2026 12:12:59 UTC
+Received: from out-2uec-a106.jellyfish.systems
+ (out-2uec-a106.jellyfish.systems [63.250.43.106])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A0BB10E784
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 12:12:59 +0000 (UTC)
+Received: from localhost.localdomain (unknown [178.226.34.52])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mail.spacemail.com (Postfix) with ESMTPSA id 4jsgBY5fKfz8sWQ;
+ Sun, 20 Dec 2026 12:07:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
+ s=spacemail; t=1797768470;
+ bh=kQ/UwvmG3ecrJ2gDrx0PFTSRqDStG1p0ioiRfTQdYzE=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=D854LAJu26U8NUgrkw9B2BOiF0lTbzvgqA6xLpipmDDJ68ivfupOi5NuUFcD9MVcb
+ GoDdysmn8EkBd9uQkfsjsxJMl7Ilta1f51MQo7Xr90MHCQinvezE5OAMo0K4RsKvHI
+ 1j6b2J+B/j1IEZ9utfAN2E2faSnOi7uAgk20hqTul/BR9145la96tz8bu2172iSaH/
+ zqREBXuHedjXXazzfDp5C/20uvSQrj6xomisXU/eflCiqlc108f77/J0gy0I2r8dXF
+ dflwxSMdP74kyXRV+6guTuxuP0/B1eIdWNsG3Lo/FqMIZClKi81EJMYDXaxnfUo1gL
+ WqgsCpygkGP7Q==
+From: Ilyas Mallah <github@ilyasm.dev>
+To: deller@gmx.de
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH 2/4] fbdev: pvr2fb: Parse boot options without copying them
+Date: Sun, 20 Dec 2026 13:07:37 +0100
+Message-ID: <20261220120737.10280-1-github@ilyasm.dev>
+X-Mailer: git-send-email 2.46.0.windows.1
+In-Reply-To: <5a5711ab-4aed-474b-9e97-7b3fa1de2682@gmx.de>
+References: <5a5711ab-4aed-474b-9e97-7b3fa1de2682@gmx.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: github@ilyasm.dev
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,20 +57,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Patch 1 serializes the mc_clkdis read-modify-write between the audio
-and video paths. Patch 2 keeps atomic_check from overwriting the bus
-formats used by the active configuration. The patches are
-independent.
+Hi Helge,
 
-Found by static analysis and checked against the source. All patches
-are compile-tested only.
+Thanks for the review.
 
-  drm/bridge: dw-hdmi: Serialize mc_clkdis updates with audio_lock
-  drm/bridge: dw-hdmi: Latch bus formats in atomic_enable
+On 12/20/26 Helge Deller wrote:
+> @@ -1038,24 +1038,22 @@ static void pvr2fb_pci_exit(void)
+>  static int __init pvr2fb_setup(char *options)
+>  {
+> +	const char *cable_arg = "";
+> +	const char *output_arg = "";
+>  	char *this_opt;
+> -	char cable_arg[80];
+> -	char output_arg[80];
+> [...]
+>  		} else if (!strncmp(this_opt, "cable:", 6)) {
+> -			strcpy(cable_arg, this_opt + 6);
+> +			cable_arg = this_opt + 6;
+>
+> why not strscpy() ?
+
+The copies aren't needed. Both arguments are only read in the two
+lookups at the end of pvr2fb_setup(), and this_opt points into the
+options string, which outlives them.
+
+Keeping the pointers removes the two stack buffers and the truncation
+case a fixed-size copy has.
+
+If you prefer to keep the buffers, I'll send a v2 using strscpy().
+
+Ilyas
