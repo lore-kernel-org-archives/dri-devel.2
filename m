@@ -2,62 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96639606A325
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:05:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822A0606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkYX9KlY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2237010E7B0;
-	Sun, 20 Dec 2026 11:04:42 +0000 (UTC)
-X-Greylist: delayed 18927 seconds by postgrey-1.36 at gabe;
- Sat, 19 Dec 2026 13:43:03 UTC
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 540F010E672
- for <dri-devel@lists.freedesktop.org>; Sat, 19 Dec 2026 13:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
- s=protonmail2; t=1797687780; x=1797946980;
- bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=CrGsgZwVE+M85pFL0XBrnTr40e53DyedGvExg6Ukqw4fCFaWrwF+Y2IQYSMDKxraw
- U2Lp6oEmByGi+MdrOlTLGFdK4QX0Xz88w86FPbGyEMGF8TSMh25D2jCvDLsJH7lR01
- G9lo5xG+bQkKQxYpFIeBfHoJAkn0HLxoI+akCqqLQNQGdTdI+0OPkKt0oL+y0h4j/L
- mA9PGQJOcrmHZPKnzGn/yn5mVraEJlcrOTDXct7MvzC3i6bP/tYupGWWhngvhAO4po
- yrBKNOu3RF1+V8mx8BUrOljwJ2hemrFSAaAD+uSIc753h5BWJ0vqvHUtmkgn8SXlzi
- kMFnpTFpxlOAg==
-Date: Sat, 19 Dec 2026 13:42:57 +0000
-To: Danilo Krummrich <dakr@kernel.org>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "kevin.tian@intel.com" <kevin.tian@intel.com>,
- "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
- "acourbot@nvidia.com" <acourbot@nvidia.com>,
- "airlied@redhat.com" <airlied@redhat.com>,
- "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
- "aliceryhl@google.com" <aliceryhl@google.com>,
- "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
- "bhelgaas@google.com" <bhelgaas@google.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
-In-Reply-To: <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 9a794764b020868426fa3957e33c8cc87922df13
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1DF0610E71A;
+	Sun, 20 Dec 2026 11:18:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 751C310E248;
+ Sun, 20 Dec 2026 11:18:49 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 52C4E40677;
+ Sun, 20 Dec 2026 11:18:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18BB21F000D9;
+ Sun, 20 Dec 2026 11:18:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797765529;
+ bh=ZRRIYtZvTcaZ5LkBcKhde12g8xqHbJlMwz1J4l3oP0Q=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=WkYX9KlYDNrbbY5v743nSmHdZh4A+wPZNNf5oNm1YJwYqp7ItdBJmEkgyMBAyWDfF
+ SPAb/mBD7qK3kQ9h1oFWC+sreFdZFS7NdEZya/UY3xozVcHREHFD/SpRsGiWsLV8XW
+ SFp2pumG5byvSB3K085iQV6JtsoK0K2woXmdeSUKv14ZYNz1hX/I+K34V3b7mF8DtN
+ +tGrlnG+VKuxm5M12xSn4cDBZ0i2CL0M7R/vat5CbR3rgyfbpTyqHbDMCengeKGgAi
+ vDEPB4Lgd5JdnL+xgcVyg3HbNm0dbWkpSxdaPIoNaU99ucQCrgZayZ3KhVu4295wXL
+ MvIIlIP+Df6qA==
+Message-ID: <sashiko-outbox-280299@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 3/5] drm/amdgpu: do not fail a GPU recovery for
+ an error before the ASIC reset
+To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218202232.1584120-4-aaron.p.dyck@gmail.com>
+References: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
+ <20261218202232.1584120-4-aaron.p.dyck@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature";
- micalg=pgp-sha512;
- boundary="------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4";
- charset=utf-8
-X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
+Date: Sun, 20 Dec 2026 11:18:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,58 +51,120 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: multipart/mixed;boundary=---------------------3944c88e6c464ec4596995f42be0cdae
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/amdgpu: ignoring pre-ASIC reset error masks unresumed IPs
+  as success
+- [Low] drm/amdgpu: missing Fixes trailer for commit 26bc534094ed
+- [Low] drm/amdgpu: commit message misstates reset handler
+  asic_reset_res behavior
+--
 
------------------------3944c88e6c464ec4596995f42be0cdae
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+commit c1f40b7189306312bbcde21748888f57e0fa9844
+Author: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-On Sat Dec 19, 2026 at 1:26 PM CET, Danilo Krummrich wrote:
-> The Nova driver project provides the designated upstream solution for
-> the hardware and features described above.
+> drm/amdgpu: do not fail a GPU recovery for an error before the ASIC reset
+>
+> amdgpu_device_asic_reset() stores an error of
+> amdgpu_device_pre_asic_reset(), for example of an IP block that failed to
+> suspend, in asic_reset_res and then resets the ASIC anyway. On the
+> default reset path nothing clears the field when the reset and the
+> reinitialization succeed. amdgpu_device_sched_resume() then reports the
+> recovery as failed with the error of the suspend, although the device
+> works.
+>
+> Today this is a wrong error message and a wrong return value. The next
+> patch rejects user work after a failed recovery, and would reject it on
+> a device that was reset successfully.
+>
+> Keep logging the error, but do not store it. The result of the recovery
+> is then the result of the reset and the reinitialization. The reset
+> handlers and the XGMI reset work store their own result in the field
+> and are not affected.
 
-Hi Danilo,
+[Severity: Low]
+Is this accurate for all reset handlers?  sienna_cichlid_mode2_handler
+and smu_v13_0_10_mode2_handler never write adev->asic_reset_res in any
+callback, so removing the assignment changes their behavior when
+prepare_hwcontext() fails and the subsequent reset and restore succeed.
 
-Nova's vGPU path (Zhi's vGPU manager and VFIO variant driver on
-nova-core) is SR-IOV based, so it only covers NVIDIA's vGPU-capable
-parts. vgsp targets the GPUs it does not: GeForce and other non-SR-IOV
-parts, running unmodified stock guest drivers.
+> Testing: on a Ryzen 5 7600X (Raphael iGPU) with the series as a backport
+> to RHEL 9 (5.14.0-741.29.1.el9_9), a test-only patch made
+> amdgpu_device_pre_asic_reset() report -EIO for one recovery started
+> through debugfs; the MODE2 reset itself succeeded. With the next patch
+> and without this one, the recovery returned -5 and every new encode was
+> rejected with -ENODEV until another recovery ran. Without either patch,
+> encodes kept working. With both, the recovery returned 0 and encodes
+> kept working.
+>
+> Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
+> Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-Is mediated sharing of non-SR-IOV GPUs planned for Nova? If so, please
-point me to it and I'll align with it rather than duplicate it.
+[Severity: Low]
+This looks like a bug fix for the asic_reset_res handling introduced in
+the XGMI reset refactor.  Should this include:
 
-If the answer is that this should be built on nova-core, I'm open to
-discussing what that would take.
+  Fixes: 26bc534094ed ("drm/amdgpu: Refactor GPU reset for XGMI hive case")
 
-Thanks,
-Arthur
------------------------3944c88e6c464ec4596995f42be0cdae--
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index ca9be154f074c..0a157998618fd 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> @@ -5717,12 +5717,14 @@ static int amdgpu_device_asic_reset(struct amdgpu=
+_device *adev,
+>  retry:	/* Rest of adevs pre asic reset from XGMI hive. */
+>  	list_for_each_entry(tmp_adev, device_list, reset_list) {
+>  		r =3D amdgpu_device_pre_asic_reset(tmp_adev, reset_context);
+> -		/*TODO Should we stop ?*/
+> -		if (r) {
+> +		/*
+> +		 * The reset below runs also after an error here. The result of
+> +		 * the recovery is that of the reset and the reinitialization,
+> +		 * so the error is not stored in asic_reset_res.
+> +		 */
+> +		if (r)
+>  			dev_err(tmp_adev->dev, "GPU pre asic reset failed with err, %d for dr=
+m dev, %s ",
+>  				  r, adev_to_drm(tmp_adev)->unique);
+> -			tmp_adev->asic_reset_res =3D r;
+> -		}
+>  	}
 
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+[Severity: High]
+Can dropping the tmp_adev->asic_reset_res assignment cause GPU recovery to
+report success on a device with unresumed IP blocks?
 
------BEGIN PGP SIGNATURE-----
+On the bare-metal default reset path, amdgpu_device_pre_asic_reset() calls
+amdgpu_device_ip_suspend().  When an IP block fails to suspend,
+amdgpu_ip_block_suspend() returns without clearing status.hw, and the
+suspend unwind path leaves IP blocks with status.hw =3D=3D true.
 
-wrsEARYKAG0FgmsmidMJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmdBwQ6H2CXb8pxvEwt2bodzbi1H2O0K2nuwkdH3
-r9Jk9xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAAefAD/eFwNg7GVaFrC6eWq
-mtINTaSdRQHj0ueKNIEYghVrZ54A/1Q6LueRa2PiS+z+46036bNUWxIAQwN8
-XqgAM6d5B0kD
-=rrMw
------END PGP SIGNATURE-----
+After the hardware reset, amdgpu_device_reinit_after_reset() skips
+resuming and reloading firmware for blocks with status.hw =3D=3D true.
+amdgpu_device_ip_late_init() still runs late_init() on them, leaking IRQ
+enable refcounts such as amdgpu_irq_get() in gmc_v11_0_late_init().
 
+amdgpu_ib_ring_tests() does not reliably catch this: ringless IPs are not
+tested, and -EAGAIN retries clear ring->sched.ready until all rings are
+skipped and it returns 0 with accel_working =3D=3D false.  With asic_reset_=
+res
+left at 0, amdgpu_device_sched_resume() logs success and returns 0.
 
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4--
+On sienna_cichlid_mode2_handler and smu_v13_0_10_mode2_handler, a partial
+mode2_suspend_ip() failure similarly leaves GFX unsuspended while
+mode2_restore_ip() unconditionally resumes it and double-enables its IRQs
+without setting asic_reset_res.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218202232.1584=
+120-1-aaron.p.dyck@gmail.com?part=3D3
