@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B77606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E9E606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=idBg3mxI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+vlOhbY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 065E410ED6E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B89810ED71;
 	Sun, 20 Dec 2026 23:14:15 +0000 (UTC)
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
- [209.85.221.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2ECE810ED50
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:20 +0000 (UTC)
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-4ef5f92842eso691174f8f.3
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:20 -0800 (PST)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6EAAB10ED52
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:21 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4ec860521d9so3091168f8f.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797808398; x=1798413198; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797808400; x=1798413200; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5ay8f3jcny4VBQNuEebSZIi8FOnDUb4YAsdFI2tElWs=;
- b=idBg3mxIEL0FtDPT+1Tj4va/S0Wd42QO6cQHrpMcRwSGo5/ACIPFzGKHIaF82PvlfV
- HdNqbcdlNFbGSfegzNNYNSCQ6DEt8wxtCizmziicSvqi3uiFcIISrVVLHKMVL4L69xqp
- fRVtQYzR5sFncgGXOLpPTeVwNUMPjEuRnb2ekMSP7Qe400vQxjXSoa5XxVxN/1+5iBIe
- sSAiJ1IErXvbFje2/MCYwkBON9wHMRwIOvensvrmA7wrq6d9yQ8588JnIvgwuqp/Kus9
- K7vLMaQ9vVa8l3rXVywHMRK2Hm4j7bCRLU5NGbQRJiVI6MF5Ct5LQ8vujdPd9aMkXoxu
- o/2w==
+ bh=A3LmPkauIlL/xbvu2wRrAzJfXmf94vjphxhpkNOSeYw=;
+ b=Z+vlOhbYKThCHZQt1z4MV/LRTVWFNXZMf02tcRHPrUpJk4v55TKChyjUD4YWvykZ4g
+ LyxOt7kdElfn+xFMT19nwtPowTiFTVuyNKCOG5U7pOIIoc8CiqGv+kwRvHgBc4wHN5jB
+ YVle3wdNdrQJ4gNWWJG0A5sYPaZbtWX+oag1YA92BmBvmY4j9RncpGLyrnFPv7ZoXDxN
+ KD/fU2aZb+2FkxexE4RDfIwr3oaYB6+5VqXlrGzW923EwyO0HNfKsB3Y0UhFxvBzyouD
+ acvKSO+jWUHWDm4rUC0ZC3DcK+2GCP+cC1xZ4Rvqx8UepoVp1dBhKFHwaa5eTdRrCQkN
+ bxMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797808398; x=1798413198;
+ d=1e100.net; s=20260707; t=1797808400; x=1798413200;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5ay8f3jcny4VBQNuEebSZIi8FOnDUb4YAsdFI2tElWs=;
- b=VZT3OPkGV6QiKgu46OeWrBvK4tD5cJdeDhsL0iONsy4XfMtwb1p1mmC+WTX7f0P0Xy
- kKVIEeb706/BVGNkWei65quDDcorERN2YZVWPH8AXS6Dgji7+qFG0gv3kBqzL75AgLPE
- MYJ/L8MNBPZi+8kiBvMKz3mbjRvMxqJ0gsHEl8wFfqkQD2ShTqRYsjNNC36z8FQga3Ns
- uwEYATVdRbwIr4ONwB3PEmDpeeuwwMP0JwpYRvpn+F0WK0QU6dbVDxAs8JrpMyqqy9oF
- Bsf3UfPZ+8Ilei6Q4AQiBqdew4KwuaXznVYNvXyAXOUjjH4JLSYRM11DqrZd5qz8Q6FX
- awdA==
+ bh=A3LmPkauIlL/xbvu2wRrAzJfXmf94vjphxhpkNOSeYw=;
+ b=2FCINAeOPYKkkqhJjV2zj3UnQ7qeKLj/8WSwe1sY6AymWLifi2iIvxJzc1R84QBphY
+ UWGeIFbUJ4WFfbb5mKxCTzita/vQ6NXztjHEo2Q0BUTw6QzvjUPy4RcUh+5rfY2diIEQ
+ UYa0glsIQgpbdsYFSCcCOY185qdw1/nx1X/TkE1ZlR2szkLeIoXXzLUq9FhU1WkXHxGQ
+ o8ltL3HJQtt4YnFC+jDXuJCooLMEqqyWsLeSYAlw1cP1d+0UxxgmBPgLzAHQMQQ3Rn+8
+ bckpYlzWV1aNEysc43Pn+8C24ViRmcVdiCtyluWm+jKJkJuubgyGw4mARTQ7G9iMh5ht
+ u1IA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHh0YKMT/Pn70WHylPNOaVoClmwcIIZN6JLxyyzP0FIbTzoDGeVgBc+XvQCK3GjlejnLmdf29Hvs6Q=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF33zfX6JoGOHlUsWLCRfD0G3nDpJ6fzEiratRm65I7N61xIZN9
- qV42jpFmZFUUOEZRhmA0S2tUJNtFzsAW8aeHPqKqy/WF+Cmsk7uHRjyx
-X-Gm-Gg: AZFdTZecQCR8MyaP0HBVQKFNOVqfsWBUjYaOtfDA/zt1jBEMWJycFgqGq541u0JfrWI
- HhOD9d9bUYLwMUxsUBsUP4rCJ1XVy7VWlYStrONKjGSfRJI5OLYzSirmHI7uuKDI1r3a6u1mPca
- t8dubMUxjPYxSDnJWdfs4fYByaZQsJXQEULDwIK9pxkbbfjSYztz/A6WQ9WuSRAbr+4LVBTZMrJ
- f4hJex24Woz2YH8Q2zO3AqW/VyAYoJ8BYYLSlxFK7EmsuExDGRyLPDGUMM2A0yNuONF2vnBYahY
- 9SC0rybcNKcwYJML/rifWBWt3cKn/shNfo31lTnmBFnmtGqBfZu/4IDYckf/nCgQRnBa8I2OU1O
- VG4dLwYFGX9XSQzvAw3yCQ+5SvaD+QD2XAyWRG+bIHvaqojKATeer9fNhwY/u89VK9X0iY7ymLE
- xCp4KPpjKqIZHudscuSPG3oZLsfIfZxe7DdjRyLYxC6JM2deyYuXsDK/u0HvqxIgi06anFWUlOF
- i00NFEVSQG0hQOoMpOmJ05AlKa0nAomLQRgq55IAOx5TbD2JrPlwXp/iNwISDVibuPtYIOlYkbP
- LDYsWYn13cGkN+MxajwqJKqLloLiiIlxBaJxzo5Rc30fyby6Iu02/4gj+TsOqJMU4uU5LP9Qlk9
- LvhtoStn+tvtY0jR9KZEj0YcO
-X-Received: by 2002:a05:6000:228a:b0:4eb:79c2:7d8c with SMTP id
- ffacd0b85a97d-4eef68e2481mr8586834f8f.22.1797808398544; 
- Sun, 20 Dec 2026 15:13:18 -0800 (PST)
+ AL+hErEY3ubSi6yXREzDGHJzVmmLOpcpRKK/bZt41NPcWkRaF1XDar7IRPHt/AdceO9ACb1DHQvCl0btMFw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF8yFeGJaQuE8CA70I69PeY61vSf3Fcar3YKrIcs1aIkx0rCiWX
+ 7AHVRlOjK6cvWvDitBQda8MSE8Cj16ziTREn9mihibTY/1lotpZNU+km
+X-Gm-Gg: AZFdTZdMEVcdA/i6FX5SCuw1Mki29JNLZBStIcJpsJJNAMDgYg7WkB88uh77a9AdYWf
+ yQtcesu73nxl7yO6f8Dy9ZgWWg8zN/YufYvqPbIXG7L5oDUCzSEhbMjIvzqgaC7i3RTnqXaNOCS
+ hPDMNG4Ge9Tw5r0kySx5IEDcn5YPtOeHISWKxEiMmN3PVEuMecU2Eqqt+2yUO9hkRAWdjwRNOE7
+ cPnpU9ufYjLPVLaMgkeElS62YW4fzbsxzG+UrRYVzPL0NHe4Xrrk12HdyREM3C5OAmX6B1HLju4
+ zjAwQWykj7+F6rmrLEW+W/gci4/PL94wqh8iq+cM+Uj+5hNf+gGSWWYW5J7BPaRgNZP8guxV/M+
+ XBxvOhffRTE4Unkzaypg40h6/fTSq5HCNL+A7K+Hpdq7cvEiaD5c3f3VPXmmxQ06WLh+EKUg7Qx
+ xc70an/WrE5mePNPBvKqfb5MyVvHgHaLJXPggJhx9xHsFxNQ4P4bVQ+EudlDatCJDbuE83IlG4q
+ sC2Tt4IuMBrM/XHB7UPqTMPFOGoffiPnpzOwcCzHks58jm0wYtfWhR6qrPCG6InzkQqmfKGnvSq
+ 77qL+T/u9q5gNLeUXSaW53YYOtCduixkLvRd5UVPisklBySU+sz8wBv9XBoaRfhS7YzYsym/ISL
+ X/TYxqT2YpQsCrNiAEsXjuT/9v2OemZnh8u0zHLX7UW7pCA==
+X-Received: by 2002:a05:6000:988:b0:4ef:ecf4:f6c1 with SMTP id
+ ffacd0b85a97d-4efecf50034mr147322f8f.43.1797808399746; 
+ Sun, 20 Dec 2026 15:13:19 -0800 (PST)
 Received: from debian.tailb81abf.ts.net
  ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee238c2f9sm13629084f8f.57.2026.12.20.15.13.17
+ ffacd0b85a97d-4eee238c2f9sm13629084f8f.57.2026.12.20.15.13.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 15:13:18 -0800 (PST)
+ Sun, 20 Dec 2026 15:13:19 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -73,10 +73,10 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
  Conor Dooley <conor+dt@kernel.org>,
  Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
  Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v9 10/13] accel: rocket: Count the RK3568 command stream in
- single entries
-Date: Mon, 21 Dec 2026 00:13:05 +0100
-Message-Id: <20261220231308.40951-11-midgy971@gmail.com>
+Subject: [PATCH v9 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB on
+ 32-bit NPU SoCs
+Date: Mon, 21 Dec 2026 00:13:06 +0100
+Message-Id: <20261220231308.40951-12-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261220231308.40951-1-midgy971@gmail.com>
 References: <20261217001735.3242899-1-midgy971@gmail.com>
@@ -103,137 +103,149 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PC_REGISTER_AMOUNTS tells the PC how much of the command stream to
-fetch. On RK3588 and RK3576 it counts in pairs of 64-bit register
-commands, hence the (n + 1) / 2 - 1. The RK3568 counts single entries:
-the vendor driver has pc_data_amount_scale = 1 for rk356x and 2 for
-every other SoC.
+On RK3568 the NPU AXI master is 32-bit: physical addresses above 4 GiB
+are truncated when the NPU fetches a buffer through the IOMMU, which
+surfaces as DMA read errors and a wedged CNA on boards with more than
+4 GiB of RAM. Constrain the shmem page allocation to low memory when
+the SoC's dma_bits is 32.
 
-With the pair count the PC on RK3568 fetches only the first half of a
-task. A convolution then never reaches its CMAC, DPU and RDMA setup or
-the final op_en, so the CNA never fetches weights and the job times
-out.
+Read dma_bits from the soc_data cached in the DRM device rather than
+through the cores array.  The cores array is now drmm-allocated, so it
+stays valid for as long as the DRM device (i.e. while any fd is open),
+which also makes the reset-pending check in create_bo and the
+postclose detach loop safe against unbind.
 
-Make the scale part of the per-SoC data, 1 on RK3568 and 2 on RK3588,
-which keeps the existing SoCs unchanged, and use it for the regcmd_count
-sanity check as well: the PC_DATA_AMOUNT field holds
-(regcmd_count + scale - 1) / scale - 1, so on RK3568 (scale 1) the
-count is limited to 16 bits rather than 17.
+Without CONFIG_ZONE_DMA32, GFP_DMA32 maps to ZONE_NORMAL and pages can
+land above 4 GiB, which drm_gem_get_pages() BUG_ONs on when faulting
+them in; fall back to GFP_DMA when only ZONE_DMA exists, and fail with
+-ENOMEM when the kernel has no low-memory zone at all.
 
-Tested on a Radxa ROCK 3B (RK3568) and a TaishanPi 1M (RK3566): with
-the single-entry count a convolution completes with output matching
-the CPU reference within 1 LSB (MobileNetV1 int8, 99.2% exact);
-with the pair count it times out with no weight read.
-
-Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.h |  3 +++
- drivers/accel/rocket/rocket_drv.c  |  2 ++
- drivers/accel/rocket/rocket_job.c  | 22 +++++++++++++++-------
- 3 files changed, 20 insertions(+), 7 deletions(-)
+ drivers/accel/rocket/rocket_device.c |  3 ++-
+ drivers/accel/rocket/rocket_drv.c    | 14 +++++++----
+ drivers/accel/rocket/rocket_gem.c    | 37 +++++++++++++++++++++++++++-
+ 3 files changed, 47 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 6ab62b08d..c0ac7afc6 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -18,10 +18,13 @@ struct rocket_vm;
-  * struct rocket_soc_data - per-SoC configuration data
-  * @num_cores: Number of NPU cores in this SoC.
-  * @dma_bits: Physical address width reachable by the NPU's AXI master.
-+ * @pc_data_amount_scale: Number of 64-bit register commands per PC_DATA_AMOUNT
-+ *                       unit: 2 on RK3588/RK3576, 1 on RK3568.
-  */
- struct rocket_soc_data {
- 	unsigned int num_cores;
- 	unsigned int dma_bits;
-+	unsigned int pc_data_amount_scale;
- };
+diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/rocket_device.c
+index a678f77da..c7d7389b1 100644
+--- a/drivers/accel/rocket/rocket_device.c
++++ b/drivers/accel/rocket/rocket_device.c
+@@ -2,6 +2,7 @@
+ /* Copyright 2024-2025 Tomeu Vizoso <tomeu@tomeuvizoso.net> */
  
- #define rocket_pc_readl(core, reg) \
+ #include <drm/drm_drv.h>
++#include <drm/drm_managed.h>
+ #include <linux/array_size.h>
+ #include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+@@ -28,7 +29,7 @@ struct rocket_device *rocket_device_init(struct platform_device *pdev,
+ 	rdev->soc_data = soc_data;
+ 	rdev->max_cores = soc_data->num_cores;
+ 
+-	rdev->cores = devm_kzalloc_objs(dev, *rdev->cores, soc_data->num_cores);
++	rdev->cores = drmm_kzalloc(ddev, array_size(soc_data->num_cores,
++					sizeof(*rdev->cores)), GFP_KERNEL);
+ 	if (!rdev->cores)
+ 		return ERR_PTR(-ENOMEM);
+ 
 diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 39c5f43d8..64efd74a5 100644
+index 64efd74a5..538ccc228 100644
 --- a/drivers/accel/rocket/rocket_drv.c
 +++ b/drivers/accel/rocket/rocket_drv.c
-@@ -287,11 +287,13 @@ static void rocket_remove(struct platform_device *pdev)
- static const struct rocket_soc_data rk3568_soc_data = {
- 	.num_cores = 1,
- 	.dma_bits = 32,
-+	.pc_data_amount_scale = 1,
- };
+@@ -247,20 +247,24 @@ static int rocket_probe(struct platform_device *pdev)
+ 	rdev->cores[core].index = index;
+ 	rdev->cores[core].soc_data = soc_data;
  
- static const struct rocket_soc_data rk3588_soc_data = {
- 	.num_cores = 3,
- 	.dma_bits = 40,
-+	.pc_data_amount_scale = 2,
- };
- 
- static const struct of_device_id dt_match[] = {
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 83b74aff2..851166af4 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -24,10 +24,13 @@
- #define JOB_TIMEOUT_MS 500
- 
- /*
-- * The PC unit fetches two 64-bit register commands per pc_data_amount unit,
-- * and the field holds (regcmd_count + 1) / 2 - 1.
-+ * The PC unit fetches pc_data_amount_scale 64-bit register commands per
-+ * PC_DATA_AMOUNT unit, and the field holds
-+ * (regcmd_count + scale - 1) / scale - 1, so regcmd_count may be at most
-+ * (PC_DATA_AMOUNT field size) * scale.
-  */
--#define ROCKET_MAX_REGCMDS	((PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT__MASK + 1) * 2U)
-+#define ROCKET_MAX_REGCMDS(scale) \
-+	((PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT__MASK + 1) * (scale))
- 
- /* Bits 3:0 of PC_BASE_ADDRESS hold the mode selection bit and reserved bits */
- #define ROCKET_REGCMD_ALIGN	16
-@@ -73,6 +76,8 @@ rocket_copy_tasks(struct drm_device *dev,
- 		  struct drm_rocket_job *job,
- 		  struct rocket_job *rjob)
- {
-+	const struct rocket_soc_data *soc_data = to_rocket_device(dev)->soc_data;
-+	unsigned int max_regcmds;
- 	int ret = 0;
- 
- 	if (job->task_struct_size < sizeof(struct drm_rocket_task))
-@@ -106,9 +111,10 @@ rocket_copy_tasks(struct drm_device *dev,
- 			goto fail;
+-	rdev->num_cores++;
+-
++	/*
++	 * Publish num_cores only once the core (and its locks) is fully
++	 * initialized, so the create_bo/postclose loops never see a
++	 * half-initialized core.
++	 */
+ 	ret = rocket_core_init(&rdev->cores[core]);
+ 	if (ret) {
+-		rdev->num_cores--;
+-
+ 		if (rdev->num_cores == 0) {
+ 			rocket_device_fini(rdev);
+ 			rdev = NULL;
+ 			devres_release_group(&drm_dev->dev, rdev_group);
  		}
++		return ret;
+ 	}
  
--		if (task.regcmd_count > ROCKET_MAX_REGCMDS) {
-+		max_regcmds = ROCKET_MAX_REGCMDS(soc_data->pc_data_amount_scale);
-+		if (task.regcmd_count > max_regcmds) {
- 			drm_dbg(dev, "regcmd_count field in drm_rocket_task should be <= %u.\n",
--				ROCKET_MAX_REGCMDS);
-+				max_regcmds);
- 			ret = -EINVAL;
- 			goto fail;
- 		}
-@@ -135,7 +141,7 @@ rocket_copy_tasks(struct drm_device *dev,
- static void rocket_job_hw_submit(struct rocket_core *core, struct rocket_job *job)
- {
- 	struct rocket_task *task;
--	unsigned int extra_bit;
-+	unsigned int extra_bit, scale;
+-	return ret;
++	rdev->num_cores++;
++
++	return 0;
+ }
  
- 	/* Don't queue the job if a reset is in progress */
- 	if (atomic_read(&core->reset.pending))
-@@ -161,8 +167,10 @@ static void rocket_job_hw_submit(struct rocket_core *core, struct rocket_job *jo
- 					    extra_bit);
+ static int find_core_for_dev(struct device *dev);
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index 995807250..947f092fa 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -6,7 +6,10 @@
+ #include <drm/drm_timeout.h>
+ #include <drm/rocket_accel.h>
+ #include <linux/dma-mapping.h>
++#include <linux/fs.h>
+ #include <linux/iommu.h>
++#include <linux/mm.h>
++#include <linux/pagemap.h>
  
- 	rocket_pc_writel(core, BASE_ADDRESS, task->regcmd);
-+	scale = core->soc_data->pc_data_amount_scale;
- 	rocket_pc_writel(core, REGISTER_AMOUNTS,
--			 PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT((task->regcmd_count + 1) / 2 - 1));
-+			 PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT((task->regcmd_count + scale - 1) /
-+							    scale - 1));
+ #include "rocket_drv.h"
+ #include "rocket_gem.h"
+@@ -91,6 +94,38 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	if (IS_ERR(shmem_obj))
+ 		return PTR_ERR(shmem_obj);
  
- 	rocket_pc_writel(core, INTERRUPT_MASK, PC_INTERRUPT_MASK_DPU_0 | PC_INTERRUPT_MASK_DPU_1);
- 	rocket_pc_writel(core, INTERRUPT_CLEAR, PC_INTERRUPT_CLEAR_DPU_0 | PC_INTERRUPT_CLEAR_DPU_1);
++	/*
++	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <= 32), the
++	 * physical pages backing a GEM buffer must stay below 4 GiB:
++	 * the NPU fetches them through the IOMMU and truncates addresses
++	 * above 4 GiB.  Constrain the shmem allocation before the pages
++	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
++	 * soc_data cached in the DRM device (refcounted, alive while any
++	 * fd is open).  The cores array is drmm-allocated for the same reason,
++	 * so the reset-pending check below is also safe against unbind.
++	 * Without CONFIG_ZONE_DMA32, GFP_DMA32 maps to ZONE_NORMAL and pages
++	 * can land above 4 GiB, which drm_gem_get_pages() BUG_ONs on when
++	 * faulting them in; fall back to GFP_DMA when only ZONE_DMA exists,
++	 * and fail with -ENOMEM when there is no low-memory zone at all.
++	 */
++	if (rdev->soc_data->dma_bits <= 32 &&
++	    totalram_pages() > (1ULL << (32 - PAGE_SHIFT))) {
++		struct address_space *mapping = shmem_obj->base.filp->f_mapping;
++		gfp_t mask = mapping_gfp_mask(mapping);
++
++		if (IS_ENABLED(CONFIG_ZONE_DMA32))
++			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA32;
++		else if (IS_ENABLED(CONFIG_ZONE_DMA))
++			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA;
++		else {
++			/* No low-memory zone, but RAM can exceed 4 GiB. */
++			drm_gem_object_put(&shmem_obj->base);
++			return -ENOMEM;
++		}
++
++		mapping_set_gfp_mask(mapping, mask);
++	}
++
+ 	gem_obj = &shmem_obj->base;
+ 	rkt_obj = to_rocket_bo(gem_obj);
+ 
+@@ -167,7 +202,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ err:
+ 	rocket_vm_put(rkt_obj->vm);
+ 	rkt_obj->vm = NULL;
+-	drm_gem_shmem_object_free(gem_obj);
++	drm_gem_object_put(gem_obj);
+ 
+ 	return ret;
+ }
 -- 
 2.39.5
 
