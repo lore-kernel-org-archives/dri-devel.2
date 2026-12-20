@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4EB606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85774606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=garrettmesmer.com header.i=@garrettmesmer.com header.a=rsa-sha256 header.s=s755781 header.b=NuNdpY74
+	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=Mfsy/Bd2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 54AB410F006;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A1D0A10F015;
 	Mon, 21 Dec 2026 08:36:46 +0000 (UTC)
-X-Greylist: delayed 86446 seconds by postgrey-1.36 at gabe;
- Sun, 20 Dec 2026 18:25:54 UTC
-Received: from a4i603.smtp2go.com (a4i603.smtp2go.com [158.120.82.91])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 058E610E04D
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 18:25:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=garrettmesmer.com; i=@garrettmesmer.com; q=dns/txt; s=s755781;
- t=1797704743; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=81iQ87NdUHC/NyYUcNFNlBUmvFtzMRjM6LyAAMn5TU0=;
- b=NuNdpY74kc71UWXYeI6pPvB26aVfQrMo7y8CWPpAgyNcBg848N8UsePzokMP1szDF6Q4g
- rtqSQagsGBNSH0Gv9D02+fl3QBTgezgY797qXqdMk/23d1WxhwVN+pOhgtG3014Yz0sdhUP
- jKaXZSde5HLJfwSUuysnpmiJW4NXcFsiPWF895k7Sw+pfxIuzqbVMMGQ5GqvDoa9bfkekrM
- uzR1t+tcWXgcCaGkjxEKZ2FZ2zEL9WWPYAjyO0M3KcBNPDqSrxw46uUbdGbKz9lk53IUP9W
- JD60diQLKqUhKWs4fLseQSvVxR0hfpGVAZwLY2eI7bx7A3bvKe+wWxQ0iylw==
-Received: from [10.215.242.251] (helo=garrett-desktop..)
- by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
- (Exim 4.100.3) (envelope-from <dev@garrettmesmer.com>)
- id 1xez71-FnQW0hPyH6x-wW9l; Sat, 19 Dec 2026 18:24:56 +0000
-From: Garrett Mesmer <dev@garrettmesmer.com>
-To: richardlanedev@gmail.com,
-	alexander.deucher@amd.com
-Cc: airlied@gmail.com, amd-gfx@lists.freedesktop.org, christian.koenig@amd.com,
- dri-devel@lists.freedesktop.org, harry.wentland@amd.com,
- linux-kernel@vger.kernel.org, mario.limonciello@amd.com, simona@ffwll.ch,
- siqueira@igalia.com, sunpeng.li@amd.com
-Subject: Re: [PATCH v5 0/3] drm/amd: Enable 2x1 tiled display support on Apple
- Intel Retina iMacs (S3 resume leaves the secondary tile unlatched)
-Date: Sat, 19 Dec 2026 13:24:50 -0500
-Message-ID: <20261219182450.216488-1-dev@garrettmesmer.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b8af5c86-09e4-4d00-a48d-2955922d13a8@gmail.com>
-References: <b8af5c86-09e4-4d00-a48d-2955922d13a8@gmail.com>
+Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 69CCB10E10B
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:18:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com; 
+ s=2016050301;
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
+ :Message-Id:Date:Subject:Cc:To:From:Content-Type;
+ bh=SZL1w+CPJWaOQdUTr8KOXiPNkPB8kWAo3Y8JL+wVKZY=; b=Mfsy/Bd26wvn7qIIT3M6cG2Lfq
+ pVxgrADsXS9v+3BsPkAXVFPJjnBGBob9/2LjiV6dKtl1FV7YOfPNL28NaSFoUNeGHziIAzFq85GZF
+ nPjmgYfo76/L1cDKpRSz93//djwofO0qsIQc4C3HRI33ycoTgcUlAjZ8wrzJ08//x0FA=;
+Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
+ by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3 (FreeBSD)) (envelope-from <dieselnutjob@tuxtab.com>)
+ id 1xfPXD-000000008ed-3Dgi; Sun, 20 Dec 2026 22:37:43 +0000
+From: Philip <dieselnutjob@tuxtab.com>
+To: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
+ Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Jonathan Cameron <jic23@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+ Rob Herring <robh@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
+Subject: [PATCH RESEND 3/7] drm/panel: jadard-jd9365da-h3: Allow sending the
+ init sequence from enable()
+Date: Sun, 20 Dec 2026 22:37:16 +0000
+Message-Id: <20261220223720.483103-4-dieselnutjob@tuxtab.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers,
- to <abuse-report@smtp2go.com>
-Feedback-ID: 755781m:755781aEzQDjJ:755781spEQWyBtaj
-X-smtpcorp-track: eQosjLLJbB-c.TuedGFwnHu4R.dYt1NQaRm-b
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,40 +61,76 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Richard,
+Some panels ignore DCS commands sent while the DSI host is still in
+command mode with the clock lane in LP-11, as it is during prepare().
+Add an init_in_enable flag so such panels get their init sequence from
+enable(), once the host has started sending video.
 
-> I think you are triggering suspend from the terminal as when I use
-> echo mem | sudo tee /sys/power/state to suspend I can reproduce your
-> problem.
+Written with the help of an AI assistant (Claude); reviewed and tested
+on the hardware by the submitter.
 
-Yes. My earlier tests all used "rtcwake -m mem" over SSH, which writes to
-/sys/power/state and bypasses the desktop. I should have said so.
+Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+---
+ .../gpu/drm/panel/panel-jadard-jd9365da-h3.c  | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-> However the normal user behaviour of allowing Ubuntu to automatically
-> suspend, or selecting suspend from Quick Settings brings up both tiles
-> correctly on wake.
+diff --git a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+index 5202c1ffc..825d1f590 100644
+--- a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
++++ b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+@@ -32,6 +32,11 @@ struct jadard_panel_desc {
+ 	enum mipi_dsi_pixel_format format;
+ 	int (*init)(struct jadard *jadard);
+ 	bool lp11_before_reset;
++	/*
++	 * Some panels ignore commands sent before the host has started
++	 * sending video: send the init sequence from enable() instead.
++	 */
++	bool init_in_enable;
+ 	bool reset_before_power_off_vcioo;
+ 	unsigned int vcioo_to_lp11_delay_ms;
+ 	unsigned int lp11_to_reset_delay_ms;
+@@ -127,11 +132,20 @@ static int jadard_prepare(struct drm_panel *panel)
+ 	gpiod_set_value_cansleep(jadard->reset, 0);
+ 	msleep(130);
+ 
+-	ret = jadard->desc->init(jadard);
+-	if (ret)
+-		return ret;
++	if (jadard->desc->init_in_enable)
++		return 0;
+ 
+-	return 0;
++	return jadard->desc->init(jadard);
++}
++
++static int jadard_enable(struct drm_panel *panel)
++{
++	struct jadard *jadard = panel_to_jadard(panel);
++
++	if (!jadard->desc->init_in_enable)
++		return 0;
++
++	return jadard->desc->init(jadard);
+ }
+ 
+ static int jadard_unprepare(struct drm_panel *panel)
+@@ -175,6 +189,7 @@ static const struct drm_panel_funcs jadard_funcs = {
+ 	.disable = jadard_disable,
+ 	.unprepare = jadard_unprepare,
+ 	.prepare = jadard_prepare,
++	.enable = jadard_enable,
+ 	.get_modes = jadard_get_modes,
+ 	.get_orientation = jadard_panel_get_orientation,
+ };
+-- 
+2.25.1
 
-I see the same with on Kubuntu (KDE Plasma 6.6.7): without my change, its
-Sleep button resumes with both tiles correct. KDE turns both displays off
-before the kernel suspends.
-
-> I think your patch should be considered as a follow up to support
-> desktops /compositors that don't DPMS-off monitors before suspend.
-
-Its also necessary for text consoles. Running "systemctl suspend" from one
-reproduces the same issue.
-
-Does the patch from my earlier report seem like an appropriate way to
-handle this? I've never submitted a MR to the kernel before so this is a
-first for me. Feel free to submit it yourself and assign co-authorship or
-similar.
-
-Thanks,
-Garrett
