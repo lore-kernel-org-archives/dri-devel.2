@@ -2,45 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA703606A32F
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 22:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8592560A380C
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojur6PTW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2AEEE10EC97;
-	Sun, 20 Dec 2026 22:50:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F4E310E187
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 25BCD41FE1;
- Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2721F000D9;
- Sun, 20 Dec 2026 22:50:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797807033;
- bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=a53vm0UDHbxc1aNn6vpzRVBmAdoHdFxepIP1HC8BpywcDrr8uDy2AWMDl93ExfVjE
- DPtxoRc/JS4ZbWKwwz87TM/TSDFuUdktamqTMczeKay4E5F6jA9yiajaokEqbkFBpN
- wX3bTJuI9S02TQwo8vRnctIDqfBW4QiOCrzuwPfuEJM/SqsU9BgQP831hw8rAnENLu
- FkJ4T6dqSraXmDJGd+Zzd3Mpgh3mY/ggNca6MJ1mNNeqETQIDxbvRmpnwF86veGB9Q
- TsaRJiPAQXALCc+yf6bB/D1dOLto0yA97FxNGyO0fYCyGQRC38fYjVQCaE9nTw9lQK
- P5K+NyBEqp/OA==
-Message-ID: <sashiko-outbox-280702@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND 7/7] arm64: dts: rockchip: Add Higole F8R tablet
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220223720.483103-8-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-8-dieselnutjob@tuxtab.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE1BC10ED34;
+	Sun, 20 Dec 2026 23:13:17 +0000 (UTC)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BD0610E087
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:11 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4efce145bdbso283480f8f.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797808390; x=1798413190; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ua7kzoqgHJzwQ/fo69dj/u796elWEWL9a/50qUDgUes=;
+ b=ojur6PTWDK0JQzlmm/b4f02jB3SfgbUVaAjVUOTsecWgVQI7sblUDwt+kMo+AQ1ScA
+ wpseQEWFqMI5bpiZRen4aFBcJV+Z6IdPkZFDwOdaZ5ltw+JkG1SAZh0RMQyUuPRg0jF4
+ YlZCialH/osJMg9vXLxrs/UyK0HP/xxVIoZhYg5sm+emv7Z2Q2q3sMMbhaplUpi3YXoi
+ 8NqXkq+y7IfJQRrpwvmL/L97SxYSSs02/FQplhZI6LbEfIyGoNf1ug94ACHBN6T33v3e
+ 5xu71I6wswXfM8pvjyBwWKiIhsKZq2BQI6Jvx2cAnr8bW6+98Xr0J8cvQYJSDllKa1u2
+ Gqmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797808390; x=1798413190;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ua7kzoqgHJzwQ/fo69dj/u796elWEWL9a/50qUDgUes=;
+ b=vSZQnSdCOs9pzYR+gbbJhy5epWMYb0upsvY+uN/fEogHy4d1SY0PhO+XsP8izs7Ie9
+ v2xsdY84jYF0BNWsGuFx6O1BhuC5kw0VobuYvFNKT6aKlR3QlI2dIgQs8O/TQLnpiI4T
+ /nhjmI9rpaw+gmuTcF3/shgCOP3jkuWjmTR+ufJCjsH1XCUsPXGhvdY6mcRab0Y+tFm4
+ B3B8xLrgF3tvKAaLH+SvSs7+NQl9Ez2Vfdg5uXfDPwHxX4qt400hNLrS+2lVB/apm8kc
+ HOcqiwSfeVLCkIPA8TLOLJHFk+kmfDpeRevZDhM8qWhmjOBkHVN/BSPh4kvHSpwJ7xpV
+ 6ZgQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFoUo0IGrw7wuRRhYa6uDKUsjfy+ycVj40QtY99J4YjscYti5ehYlw8s67THqTwyKhoDzhX6/ctGEk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHdw76Dxi5QXGUHRz4Lcq2+j/h211aM9hIG4SVJWauapQJPmFn9
+ bTnP0p+FOt+adHY9hXProp0M8GimPOC6PTuQm0HpoOOTYd8F6neH3WXH
+X-Gm-Gg: AZFdTZc0jnD2/bgyaVX2gHqw+N+cd8plslPD5E74VVklQ/41g5FdsVfAqiCHgG8frXD
+ xxuJpNPNsiGMhTBsNREu5KAaS1G1pZzAWgZjZqRScABzzG8+U5/ZqKrYZeqX424vjhVHrRske7n
+ bgvPvUVW5VJsvLpZjjuxoiSai30srxZXjRNjH347i3YqXWUfbGEvZJFJYQd6CqG0I746hUfcM9O
+ 5kP8LBM8VLOboPePbnuFJv1CM59d3PZ/rbRDe1Tk0HTb5YhxsWaGnAFDCLRjufVmBFHj0YVOpXZ
+ sLaF7l0mIyF9X8G5FXVYqHGNe+cn7OPY23jnBSWXvmpVQNthB7hTZHIOLcuU0sslscwvL/2RKgK
+ PKvGbLo/cOjotR16ntSjBt/tfKFLxb/amssXOAhXMx8om1MbpXiUz3PNedknQFhMNf83NtvcnCp
+ 0+4+H+AomP63Hdb+sfUxzOHEdGtg6NaQIcD4Oc49duCLc6PlEx46KgRr7y1Nm/ZSfi+uRK8VI8F
+ /NkTHJ3IQNEyahgRqRqufPn1iYjxhf246xMb5IgjYjMP9lmhCzoY6sEGmkRT5iQQBiGMQvcOpOt
+ 3C4LVxvUSKCWITknKhsqstMCAMCJxK1BxcEfNA1wQfg9eVYcQ7DeMplywFHwqqebi0MLX/tQ7iD
+ qUeVHfSKUcFchz6vz9JwZsek+
+X-Received: by 2002:a05:6000:2084:b0:4ef:bc7e:8539 with SMTP id
+ ffacd0b85a97d-4efbc7e8a45mr3495446f8f.30.1797808389404; 
+ Sun, 20 Dec 2026 15:13:09 -0800 (PST)
+Received: from debian.tailb81abf.ts.net
+ ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eee238c2f9sm13629084f8f.57.2026.12.20.15.13.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 15:13:08 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v9 00/13] RK3568 NPU support for the rocket accelerator
+Date: Mon, 21 Dec 2026 00:12:55 +0100
+Message-Id: <20261220231308.40951-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261217001735.3242899-1-midgy971@gmail.com>
+References: <20261217001735.3242899-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:50:32 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,182 +92,125 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] arm64: dts: rockchip: unreferenced vcc5v0_otg leaves OTG host
-  without VBUS
-- [Medium] arm64: dts: rockchip: vcc_camera binds unrelated camera_rst
-  pinctrl
-- [Low] arm64: dts: rockchip: non-generic node name rk817-sound for
-  audio card
-- [Low] arm64: dts: rockchip: missing rockchip,hw-tshut-polarity on
-  tsadc
-- [Low] arm64: dts: rockchip: touchscreen node claims six unrelated pins
-  via tp_pins
-- [Low] arm64: dts: rockchip: combphy2 enabled with no enabled consumer
-- [Low] arm64: dts: rockchip: vdd_logic mixes off-in-suspend and
-  suspend-microvolt
---
+v9 of the RK3568 NPU support for the mainline rocket accelerator,
+addressing the sashiko review of v8, Jiaxing Hu's Signed-off-by concern
+on 12/13, and the human review of v8 (Jonas Karlman / Chaoyi Chen on the
+IOMMU compatible, Nicolas Dufresne on versioning). Same base (v7.4-rc4).
 
-commit db0c7df145ade4999ccb31a5b61e5786a133f1cc
-Author: Philip <dieselnutjob@tuxtab.com>
+Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) so
+each maintainer can pick theirs; happy to split into separate series if
+preferred.
 
-arm64: dts: rockchip: Add Higole F8R tablet
+Changes since v8 (series-id 20261217001735.3242899-1-midgy971@gmail.com):
 
-This commit adds the device tree for the Higole F8R RK3566 tablet and wires
-it into the Rockchip arm64 devicetree Makefile.
+- 02: the NPU and its IOMMU nodes moved from rk356x-base.dtsi to
+  rk3568.dtsi -- the other SoCs sharing that base (RK3562/RK3566/RK3566t)
+  have no NPU and would otherwise inherit the (disabled) nodes.
+- 04: the NPU MMU gets a new compatible, rockchip,rk3568-npu-iommu (also
+  added to the rockchip,iommu binding).  Per Jonas Karlman and Chaoyi
+  Chen (Rockchip), only the NPU/ISP MMUs (v1.0 revision) have the 32-bit
+  DTE/PT fetch limit; the v2 MMUs behind rockchip,rk3568-iommu (VOP, VPU,
+  ...) support 40-bit DTE/PT and work above 4 GiB (Fluster-verified on an
+  8 GiB RK3568), so rockchip,rk3568-iommu stays as-is.
+- 08: the core reset and IOMMU detach in rocket_reset() are now taken
+  under the device reset_lock in this patch; create_bo checks
+  reset.pending before allocating the shmem pages (fail fast with
+  -EAGAIN) and again under the lock together with the map, loops over
+  max_cores, and the unmap error path also holds the reset_lock; the
+  device mutexes are drmm_mutex_init()'d so they live as long as the
+  DRM device (open fds / GEM BOs outlive the platform devres group).
+- 09: rocket_postclose() no longer uses continue inside a scoped_guard
+  (it bound to the guard's own loop and fell through to a mid-DMA
+  detach); the loop now holds the reset_lock, iterates over max_cores,
+  and skips in-flight cores via a flag.  rocket_core_detach_vm() waits
+  for any in-progress runtime resume of the core (rk_iommu_resume() ->
+  rk_iommu_enable() dereferences the attached domain through the device
+  link) with pm_runtime_get_sync() before detaching, so the domain
+  cannot be freed under the IOMMU.  rocket_core_fini() masks and clears
+  the NPU interrupts under job_lock before synchronize_irq(), checks the
+  pm_runtime_resume_and_get() result, and only then puts the reference
+  synchronously.
+- 11: the create_bo error paths use drm_gem_object_put() instead of
+  drm_gem_shmem_object_free() (the latter bypasses the refcount while the
+  vma_node is already published, so a racing mmap could hold a kref on
+  freed memory); the below-4-GiB constraint is only applied when RAM can
+  actually exceed 4 GiB (totalram_pages()), so <=4 GiB systems without
+  DMA zones no longer get an unconditional -ENOMEM; num_cores is
+  published only after the core (and its locks) is initialized.
+- 12: reverted to Jiaxing Hu's original patch (no -ERESTARTSYS ->
+  -EAGAIN remap; that remap was dead code since drm_gem_lock_reservations()
+  returns -EINTR, and it did not fix the partial-batch replay anyway).
+  The commit message now correctly notes the -ERESTARTSYS replay risk;
+  a two-phase submit (panthor-style) is left as a follow-up.  Authorship
+  restored to Jiaxing Hu, his Signed-off-by kept.
+- 13: the constrained ops (GFP_DMA32 page tables + 32-bit DMA mask) now
+  match the new rockchip,rk3568-npu-iommu compatible only;
+  rockchip,rk3568-iommu / rk3576-iommu / rk3588-iommu stay on the plain
+  v2 ops.  The ops table is static const.
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts b/arch/ar=
-m64/boot/dts/rockchip/rk3566-higole-f8r.dts
-> new file mode 100644
-> index 0000000000000..1d00c761ffb49
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts
-> @@ -0,0 +1,878 @@
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with this series (branch v9):
 
-[ ... ]
+- stock 200 MHz / 825 mV: conv2d-cal int8 maxdiff=1 (computes),
+  MobileNetV1 int8 top1 match (class 550), maxdiff=1, exact=99.2%;
+  20x open/close of /dev/accel/accel0 after submits: 0 WARNING/BUG.
+- local 900 MHz / 1.0 V DT (overclock is downstream-only, NOT part of
+  this series): identical correctness, pure inference 5.6 ms (3.1x),
+  0 WARNING/BUG, ~46 C.
+- No BUS_ERROR, no job timeouts in either configuration.
 
-> +	/* camera power switch; kept on as on the factory firmware */
-> +	vcc_camera: regulator-vcc-camera {
-> +		compatible =3D "regulator-fixed";
-> +		enable-active-high;
-> +		gpio =3D <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&camera_rst>;
-> +		regulator-name =3D "vcc_camera";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
+Weihong Guan tested the driver patches (05-12) on an RK3588 (YourLand
+CodeBook): patch 09 saves ~25 us/job of submit-to-done overhead
+(0.82 -> 0.09 ms; MobileNetV1 13.5 -> 12.7 ms, SSDLite 40.8 -> 37.6 ms),
+same correctness, clean open/close; Tested-by on 09.
 
-[Severity: Medium]
-Should vcc_camera bind a pinctrl group for GPIO2_B1 instead of camera_rst?
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
 
-camera_rst configures GPIO4_B1 and GPIO4_A6, so probing this always-on
-regulator permanently claims pinctrl ownership of two unrelated camera reset
-pins in pin_request(), causing any camera driver or overlay claiming them to
-fail with -EINVAL while leaving GPIO2_B1 unconfigured.
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
 
-[ ... ]
+Midgy BALON (12):
+  dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+  arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+  arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+  arm64: dts: rockchip: rk356x: Use the NPU-specific IOMMU compatible
+    for the NPU MMU
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
 
-> +	/*
-> +	 * 5V output to the USB OTG port. Not referenced on purpose: the
-> +	 * mainline usb2phy only offers an always-on phy-supply, which would
-> +	 * also drive VBUS while a charger is attached. Switch it on by hand
-> +	 * (or hook it to a role switch) when host mode on that port is needed.
-> +	 */
-> +	vcc5v0_otg: regulator-vcc5v0-otg {
-> +		compatible =3D "regulator-fixed";
-> +		enable-active-high;
-> +		gpio =3D <&gpio3 RK_PA5 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&vcc5v0_otg_en>;
-> +		regulator-name =3D "vcc5v0_otg";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		vin-supply =3D <&dcdc_boost>;
-> +	};
+ .../bindings/iommu/rockchip,iommu.yaml        |  3 +
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 15 +++-
+ .../boot/dts/rockchip/rk3568-rock-3b.dts      | 16 +++-
+ arch/arm64/boot/dts/rockchip/rk3568.dtsi      | 31 +++++++
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 10 +++
+ drivers/accel/rocket/rocket_core.c            | 68 +++++++++++++-
+ drivers/accel/rocket/rocket_core.h            | 26 ++++++
+ drivers/accel/rocket/rocket_device.c          | 29 +++---
+ drivers/accel/rocket/rocket_device.h          |  5 +-
+ drivers/accel/rocket/rocket_drv.c             | 73 +++++++++++++--
+ drivers/accel/rocket/rocket_drv.h             |  6 ++
+ drivers/accel/rocket/rocket_gem.c             | 88 +++++++++++++++++--
+ drivers/accel/rocket/rocket_job.c             | 80 +++++++++++++----
+ drivers/iommu/rockchip-iommu.c                | 34 +++++++
+ 14 files changed, 434 insertions(+), 50 deletions(-)
 
-[Severity: Medium]
-Can vcc5v0_otg actually be switched on by hand for USB OTG host mode as the
-comment suggests?  Because usb_host0_xhci has dr_mode =3D "otg" with no VBUS
-supply reference, reg_fixed_voltage_probe() requests GPIO3_A5 with
-GPIOD_OUT_LOW and holds the line.
+-- 
+2.39.5
 
-Regulator sysfs attributes are read-only (DEVICE_ATTR_RO), and userspace GP=
-IO
-requests fail with -EBUSY while the fixed regulator driver owns the pin, so
-bus-powered OTG host devices get no 5V VBUS unless the regulator is unbound
-first.
-
-> +
-> +	rk817-sound {
-> +		compatible =3D "simple-audio-card";
-
-[Severity: Low]
-Devicetree conventions call for generic node names rather than chip-specific
-ones; should this node be named sound instead of rk817-sound?
-
-[ ... ]
-
-> +&combphy2 {
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Is combphy2 needed here?  Its only consumers in rk356x-base.dtsi (sata2_por=
-t0
-and pcie2x1) remain disabled, so enabling it probes rockchip_combphy_probe()
-and registers an unused PHY provider.
-
-[ ... ]
-
-> +			vdd_logic: DCDC_REG1 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt =3D <500000>;
-> +				regulator-max-microvolt =3D <1350000>;
-> +				regulator-ramp-delay =3D <6001>;
-> +				regulator-initial-mode =3D <0x2>;
-> +				regulator-name =3D "vdd_logic";
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +					regulator-suspend-microvolt =3D <900000>;
-> +				};
-> +			};
-
-[Severity: Low]
-Why does vdd_logic specify regulator-suspend-microvolt alongside
-regulator-off-in-suspend?  regulator-suspend-microvolt is deprecated in the
-regulator binding, and __suspend_set_state() still invokes
-set_suspend_voltage() on a rail that is disabled in suspend.
-
-[ ... ]
-
-> +	tp {
-> +		/* copied from the BSP: touch pins plus other board pin defaults */
-> +		tp_pins: tp-pins {
-> +			rockchip,pins =3D <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<3 RK_PB2 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<0 RK_PA0 RK_FUNC_GPIO &pcfg_output_low_pull_down>,
-> +					<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<3 RK_PD7 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
-> +					<0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +	};
-
-[Severity: Low]
-Should the six pins not used by touchscreen@14 be split out of tp_pins?
-
-touchscreen@14 only uses GPIO0_B0 and GPIO0_C2, so bundling the other six
-board pins here gives the touchscreen device pinctrl ownership over them
-(blocking other consumers with -EINVAL) and ties their default configuration
-to whether the goodix driver binds.
-
-[ ... ]
-
-> +&tsadc {
-> +	/* tshut mode 0:CRU 1:GPIO; CRU reset as on the factory firmware */
-> +	rockchip,hw-tshut-mode =3D <0>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should tsadc also specify rockchip,hw-tshut-polarity?  rk356x-base.dtsi does
-not set a default, and rockchip_configure_from_dt() unconditionally checks
-for it regardless of tshut_mode, logging a boot-time dev_warn() fallback
-message on every boot.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220223720.4831=
-03-1-dieselnutjob@tuxtab.com?part=3D7
