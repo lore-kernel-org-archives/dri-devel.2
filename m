@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AFC606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E99B606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeqXm3ms
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6ZbG0re
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CE4810E8C7;
-	Sun, 20 Dec 2026 13:53:03 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1ABDA10E8C7
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 13:52:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A70FF10E95B;
+	Sun, 20 Dec 2026 13:54:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5E3210E8A7;
+ Sun, 20 Dec 2026 13:54:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 02E35447E1;
- Sun, 20 Dec 2026 13:52:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C828D1F000D9;
- Sun, 20 Dec 2026 13:52:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0A3B060F34;
+ Sun, 20 Dec 2026 13:54:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BAF31F000D9;
+ Sun, 20 Dec 2026 13:54:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797774776;
- bh=k/ojuLscQTksoXW4Q5CAJ3ghacrJid4OELkw/xNFGfo=;
+ s=k20260515; t=1797774878;
+ bh=NC0FLeuFdJpVa98zyThvLNpUUw51cB3rF0SafeIxasE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HeqXm3msq8JMgiJD2JSuEuhlcS5a6kayO8TlZUCVlXvYQQa0AcEd6S2gJ3VLXDHIo
- s/E7YvvzpufCBQ8ZjMi/ZH17slNsWz/9Z4zBPg5roG2Kl2Js+xc1z9xAj0z5ws4wjC
- W7Rir/FE7DLl0fGYp0fzb43BCK95AjJ9bLgXwpcGKn4bB0eJbFQ1vLLoIqWCJ7N3Bx
- NK+Utye0NIIq8XeAHeOv/CDQOrTpzuJJLy5JpJfpBPzO8Skayt03aGNKTxL68pcLTc
- XqujMHJ8tQdDynSPs96UaT0pSonzKOp5j6R5aN/HLl1vu60IkfRbHgNYjQKH2HarnL
- oCO+6r+upVxYA==
-Message-ID: <sashiko-outbox-280395@kernel.org>
+ b=O6ZbG0reqqiOZSkpyxo6O/UptjkXc79I1p/bwOySRBKHC/7oKlQBKaY8W40rFEgsw
+ 7vuXTWkDKJca+yrfjsvloVah2YSeN0BDTOPbHlFYVH029oQMJ3sHjObnBkN1WI4vYl
+ RZ7aBkG5Le11PAY5WlnpCn7Ck8sYRjhazXB9FZ4z2a9L7uWmIryl1Uyci7Sfqs/L+n
+ AoMXXQr7jA9C0PQG4UDZwN36bQf6PRVVkEaAjMeYLC1TBUsxl9G7DI8oCpQwACnL6L
+ CO6I1WjI+SR9G9mkzSzfkuDf/twqnM0O9P+YZRaEJY+BX0RVpIjpTAL3rloaetEm/q
+ tPKq5ac92D1qQ==
+Message-ID: <sashiko-outbox-280400@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/15] drm/msm/dpu: program DP DSC compressed
- interface timing
-To: "Balaji Kalkonda" <balaji.kalkonda@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220-dp-dsc-v2-mst-v10-v2-10-2b43ad5759f6@oss.qualcomm.com>
-References: <20261220-dp-dsc-v2-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com>
- <20261220-dp-dsc-v2-mst-v10-v2-10-2b43ad5759f6@oss.qualcomm.com>
+Subject: Re: [PATCH] drm/i915/gvt: Hold gvt->sched_lock in
+ intel_vgpu_queue_workload()
+To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261220134243.4173531-1-runyu.xiao@seu.edu.cn>
+References: <20261220134243.4173531-1-runyu.xiao@seu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:52:56 +0000
+Date: Sun, 20 Dec 2026 13:54:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,83 +54,68 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/msm/dpu: drm_mode_to_intf_timing_params() drops
-  extra_pclk from DP HCTL
-- [Medium] drm/msm/dpu: adding extra_pclk to h_back_porch inflates DP
-  INTF hsync_period
-- [Low] drm/msm/dpu: open-coded bytes-per-line duplicates
-  msm_dsc_get_bytes_per_line()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/gvt: redundant gvt->sched_lock bounce in
+  intel_vgpu_queue_workload()
 --
 
-commit af3f397b9312c919c80f0110a34e997d5395dff8
-Author: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+commit 2beaf43d6a34c09d0570008f02a1dec1b7f4cd08
+Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-drm/msm/dpu: program DP DSC compressed interface timing
+drm/i915/gvt: Hold gvt->sched_lock in intel_vgpu_queue_workload()
 
-This commit passes the DP DSC compressed bytes per line and DTO tail clock
-count from the encoder to the DPU video-mode timing setup, and enables DCE
-compression data-window programming for DP on DPU 7+ hardware.
+This commit acquires gvt->sched_lock around list_add_tail() in
+intel_vgpu_queue_workload() so workload queue insertions are serialized
+with scheduler traversals.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drive=
-rs/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-> index 2ac517db50fcd..74518f8ff0559 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-> @@ -122,6 +122,16 @@ static void drm_mode_to_intf_timing_params(
->  		timing->hsync_pulse_width =3D timing->hsync_pulse_width >> 1;
->  	}
-> =20
-> +	if (phys_enc->hw_intf->cap->type =3D=3D INTF_DP && timing->compression_=
-en) {
-> +		struct drm_dsc_config *dsc =3D dpu_encoder_get_dsc_config(phys_enc->pa=
-rent);
-> +		u32 extra_pclk =3D dpu_encoder_get_dsc_extra_pclk(phys_enc->parent);
+> diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/=
+gvt/scheduler.c
+> index 15fdd514ca836..7c3c1816160e0 100644
+> --- a/drivers/gpu/drm/i915/gvt/scheduler.c
+> +++ b/drivers/gpu/drm/i915/gvt/scheduler.c
+> @@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
+>   */
+>  void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
+>  {
+> +	struct intel_gvt *gvt =3D workload->vgpu->gvt;
 > +
-> +		/* The tail is in source wide-bus clocks, not compressed bytes. */
-> +		timing->width +=3D extra_pclk;
+> +	mutex_lock(&gvt->sched_lock);
+>  	list_add_tail(&workload->list,
+>  		      workload_q_head(workload->vgpu, workload->engine));
+> -	intel_gvt_kick_schedule(workload->vgpu->gvt);
+> -	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
+> +	mutex_unlock(&gvt->sched_lock);
+> +	intel_gvt_kick_schedule(gvt);
+> +	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
+>  }
 
 [Severity: Medium]
-Does this leave extra_pclk out of INTF_ACTIVE_HCTL and INTF_DISPLAY_HCTL?
+Can intel_vgpu_queue_workload() avoid dropping and immediately
+re-acquiring gvt->sched_lock here?
 
-timing->xres is left unchanged here, unlike in the DSI DSC branch below.
-In dpu_hw_intf_setup_timing_engine(), the dp_intf path computes
-active_h_end from p->xres and then assigns display_hctl =3D active_hctl.
+intel_gvt_kick_schedule() only locks gvt->sched_lock, calls
+intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED), and
+unlocks it again.
 
-When extra_pclk is non-zero, both registers omit the DTO tail clocks and
-leave them as trailing blanking instead of extending the active window.
-Updating timing->xres alongside timing->width would keep both registers
-consistent.
+Because complete_current_workload() holds gvt->sched_lock across a
+blocking wait_event(), the extra lock round-trip adds another stall
+point on every guest workload submission while vgpu->vgpu_lock is held.
 
-> +		timing->h_back_porch +=3D extra_pclk;
+If intel_gvt_schedule() runs in the unlocked gap and already handles the
+new workload, the subsequent kick also triggers a redundant
+service_thread_wq wakeup.
 
-[Severity: Medium]
-Can adding extra_pclk to both timing->width and timing->h_back_porch
-inflate hsync_period by 2 * extra_pclk per scanline?
-
-dpu_hw_intf_setup_timing_engine() sums p->width and p->h_back_porch into
-hsync_period, which also scales the vertical timing registers.  Meanwhile,
-msm_dp_panel_timing_cfg() keeps REG_DP_TOTAL_HOR_VER at drm_mode->htotal
-and msm_dp_ctrl_on_stream() keeps pixel_rate at drm_mode.clock >> 1.
-
-When extra_pclk is non-zero, the DPU line rate drifts below the DP link
-rate, risking FIFO underflow or sync loss.  Borrowing extra_pclk from
-h_back_porch (with an underflow check) instead of adding it would keep
-hsync_period aligned with drm_mode->htotal / 2.
-
-> +		timing->dce_bytes_per_line =3D dsc->slice_chunk_size * dsc->slice_coun=
-t;
-
-[Severity: Low]
-Could this reuse msm_dsc_get_bytes_per_line(dsc), like the non-DP DSC
-branch below in drm_mode_to_intf_timing_params()?
+Since intel_vgpu_queue_workload() is the only caller of
+intel_gvt_kick_schedule(), calling intel_gvt_request_service() directly
+before mutex_unlock(&gvt->sched_lock) (as complete_current_workload()
+already does) avoids both the extra lock bounce and the gap.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-dp-dsc-v2-=
-mst-v10-v2-0-2b43ad5759f6@oss.qualcomm.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220134243.4173=
+531-1-runyu.xiao@seu.edu.cn?part=3D1
