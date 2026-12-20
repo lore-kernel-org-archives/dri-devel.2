@@ -2,83 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83226606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143D9606A32F
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ5dcTJ2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qI2W9bsN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E026510ED63;
-	Sun, 20 Dec 2026 23:14:13 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 288A410E087
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:53 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17cbeso34019705e9.1
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:53 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 745B310ED64;
+	Sun, 20 Dec 2026 23:14:14 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6902910ED60
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:13:54 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4a1fbd52ab6so28386095e9.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 15:13:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797808431; x=1798413231; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=WS6i4r80lHunVMt3NQnZFfx/+a8gfncXQpln5tPgd6E=;
- b=KJ5dcTJ2YuzJI/r5hJC2N4fucyfZvTZ99tgh01X/o413NBx0hUfPWrcJkh5zqrSk51
- dp2BWr3P/G0bdHCT3yoQIj/sQDtOdfsRkZU/51S75uLJQ4JZa6No3PkufHAz0CXP0Kpt
- rrkWvHwsToGcO6ruKsH6GzZpM/Fm90qgzQJ2ZZaLFemCJzEOqBUvoaKo8BMJvBsHftl3
- D0oaRWt6VsVF51bWz7fjQ34pP3ZfnNu0E8eknLGKKuKwIOa2NmysLWDJl9625Y9qiy6P
- PDNiXAZmJbyN1vf3prW5949DqZN4uT9j8QWQoPQZNXvR6tCiId7nPqW/qzObtplpEluI
- 4kTg==
+ d=gmail.com; s=20260707; t=1797808433; x=1798413233; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=kqquBQSk4jlrMN+RN9meOyWbkPOjEt/O0IyRKwommtg=;
+ b=qI2W9bsN0N+RVdreosGEJz/xRnWnoAtmeCUIvIDpGsCC3sTCel6gbl+hYyDBtMEuaI
+ b5i9hvzzE+f4JtLm0EEekLup6SyiRy7qUHN0J0wW50O6ae8t9HFZE0HYdTU0kRC72Eky
+ l0bS9Riy6DpOLa/EwIIYUT3dAFk0C0Sat8eLNWUHWx+TItiX5fAReKufw1KLFK7vazfb
+ tPc7OCRWS51b2/bXpk3U+6LiFjDpjZ9O/Kr6JadfUQPdDWeLmAIotvCjhZeSALT8TvHf
+ ToRd5bZI+lxuGG0TkL9aDBINKwfEjHNB0sgj/pVD9YSkdKjmJ9M7Zo0e2Ze0nwce0jr0
+ clcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797808431; x=1798413231;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=WS6i4r80lHunVMt3NQnZFfx/+a8gfncXQpln5tPgd6E=;
- b=j1TL3ZpsNPoDPUUf71oh/vnH0rzw4U6DYBz9q96NJZUsf8n5/cjYHnhbj55pP7ETgJ
- sr8lPUPPetpY19PlkoX3gXvqvwPD5/KjxAxW0fDvB8COb5ImHdimiKLV1/Cmy7ldDdLc
- zrfm63TDn0GCjFLyHDuk6/IOtN4Slt1M5coZL3NFLxVzkUEaenCITVKsXTIEHkSiTdbG
- xqXAU1YWxeSd5P9G77EOeuTtY9n7gOhoCHPQQ/3kgMiNiz8SkhMYEJ8mzhe/fcMlOUax
- mOJZUaRFxavAeGQ+KAOXY5zwX74ezmW0j05ZoNDyyiAuOcyTgDP0rCu23l0L3ZxEQY3s
- jXhA==
+ d=1e100.net; s=20260707; t=1797808433; x=1798413233;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=kqquBQSk4jlrMN+RN9meOyWbkPOjEt/O0IyRKwommtg=;
+ b=ip25zQ0DJ9bmjB372hUju++8o281QW8iIZ0XJDc5scKDfHJ5yzXoUeypSYjezJPWCx
+ 2Nu9dKYvrXMFpY/VeDJz8lzRtrAr69zJmKFW9FQw/Lgd7sqVS62xxZD0uUioYyZ+uxSO
+ Z1P17I0hkBXSRV5wOjOluIBEnm6lgftEzYwEEhGMU2WNt9WqYqwIkk87hHi9nzDpdRyb
+ Al380j/473s8UHYlBmF9HjuH9nWJJ6DA9qWBHAoDhclc4iH5UYRSuW5Oa2YhoScDI6ls
+ 58+Rl7ssiZrab4rfSs5NZfFtOMuAprCVn5copD+TfCitHYl9a7VVj58BTVjCEXmL7s6b
+ /i/g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGXlBWPqb3FWOBfpDHgrxpXR7xcDWSUEytcfsaJoqc931Hp9ia2idPrLghqhaa1JNz9BMEzPYc57Lg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH0lCuTuL+Rik5pXCDETYOy02WRC1eMfVnr1EP8qn0SHIVhplAX
- 29p7XA8dVMzdRvGE2XCD+Z397HimgLjfk/mXpi+9MdDe9Z0Rw4PZTMA9
-X-Gm-Gg: AZFdTZc8X3c21r24gM2MIl2j/yXl6CjxxLYSlV+OlLgNEALJ0s9VcQTfsGwlCqNQMlw
- j6c3ciVd9whd24NtMxXR1k4DeaD/TTdQ2hXrF0KTX52KrWKBPqdXW3LWlrLQDuZ5JSpuTE219Ar
- EpDr6g7gtr8uhrCOsyRBapU6q98s/we19Ge28RIbhx3CrKFJEc3J7Jdn8SE5ghgEiaqKnLKV8HD
- MKQF+yVmHa9VlUJ63u7vV73phT32iWVy20xGKPGrtEGKoRhTcIKn5Vz2prAkiZw+sG+lXu1bIo8
- SuUTnST5mmoupIi53hGR2LIAd4gcPT7f4IgJbaJvxBaTItNQdTO17FRcG01yuFOzz6Xy/Oh36kW
- nPzJ9fgYiq0ji4M6QqWEjBiTZClfkFsg07nCfLvaKjTuyqgSbrB0xoqaHaYagJ+O3SrtWd0h0dV
- DkrksVW2cn4+APCcU39OiajJs48GzXkf2iT7iVD3MdeOAj9owfg3phdf/7OL5Rvyw/AjQ1Hhlpx
- AJlQ7+knP4FpxTXvictD70mcQ6d0IE9g+quznsK+ZS2rZy2xpef1KEMYO12n7mkLe43l8A4ZV7d
- GonZFsiqs9kTFwFEY2yJyyRO1OizNzZqjKYWMkLTBLe1Dvwafaz1d7A5v7gXzpWW78HlwoCMZcs
- UV0v2EPZ41X17OUoPvkzYTRNk
-X-Received: by 2002:a05:600c:e553:b0:4bd:a312:2136 with SMTP id
- 5b1f17b1804b1-4bdb24eef57mr71712665e9.4.1797808431507; 
- Sun, 20 Dec 2026 15:13:51 -0800 (PST)
+ AL+hErH+AEs4QzdEfFL7pGFF//dycEyoK4lc5NQhkzU3CcamZO9CiGvKClJdUjP0B6XpnDszudOYlTbBmKI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFPFuYNROamem9Dah9VeZDUH6X9xXY8seHZbBmnMonUQ7msSDfS
+ Px8Vi0TukgNAYYRE/5UEaonNBvVInY5PuwjBKg4yIA5VYOEi3Ow7R6Qm
+X-Gm-Gg: AZFdTZds4Klf0nSwt/IxUK6cxLT+IdAjiCxaWx+z0M0roiAonExkvTiq2rqPBg/YQEC
+ I7/D0vBv7fNhGxnmYeecmpzBkb9Wx7tqVTqHy1tHcCCi7LfgdOzbgPl9OOZ9/ACsCOFK4P87ku1
+ worSZB+GjAp4n1aGGqjH4TPb16AzPjX2Hmm/Dr1gpif3zT3WuJGz270bktPx2PxpeHH1dle7Iq7
+ PMsYYNG7ktAIcz8F/w0/8oTb4j0mmrp1YtUCGDAS+rh+FJB6/xzHHZpTi8XK63eHKHvZPmibgrq
+ r6bho/Va4DTJDibUXl0R9UzooP1qHcWVHf+ldRc55pVCw6vD96/Ux7rFF1MbGg9HXTRnKUxMZ1b
+ zRLpW60e+K7JywBRgj06HRoFrrbB0p84qqXlLWTyazlPoQeUv23QFSsh05nj9xhLj1sXbaMIMut
+ uuOukASHv9HlSOeaXFpkzivx/v6fiiOy/MCIQsDpcY8NVJG3NEmbwYc2Gi5sIGiUAR/GbYCSs0h
+ 4+hxgZPiy26B9sLzOjFdICzb8qUU22LeODtQbOm/8OyDiyg60+BwkQ7mDGA561jaYz+6fw4Zxkj
+ BhxQKkguX2OyLe4tod2MSNEhJiCbBCaEdvRfgAGc15zQReku2XT0w3EBfw/Y9OoiKxnpdO51MxQ
+ OE97wQ+YmIRDKN8OHRGel60Sn
+X-Received: by 2002:a05:600c:310d:b0:4bd:8168:edab with SMTP id
+ 5b1f17b1804b1-4bdb28a93b2mr90738255e9.6.1797808432781; 
+ Sun, 20 Dec 2026 15:13:52 -0800 (PST)
 Received: from debian.tailb81abf.ts.net
  ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee19e033bsm12779919f8f.36.2026.12.20.15.13.50
+ ffacd0b85a97d-4eee19de66esm12655377f8f.39.2026.12.20.15.13.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 15:13:50 -0800 (PST)
+ Sun, 20 Dec 2026 15:13:52 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
-To: Jiaxing Hu <gahing@gahingwoo.com>
+To: Jonas Karlman <jonas@kwiboo.se>, Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Midgy BALON <midgy971@gmail.com>
-Subject: Re: [PATCH v8 12/13] accel: rocket: Return the error when a job of a
- submit fails
-Date: Mon, 21 Dec 2026 00:13:50 +0100
-Message-Id: <20261220231350.41244-1-midgy971@gmail.com>
+ Joerg Roedel <joro@8bytes.org>, Midgy BALON <midgy971@gmail.com>
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+Date: Mon, 21 Dec 2026 00:13:51 +0100
+Message-Id: <20261220231351.41262-1-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261217.reply-v8-12-sob-2@gahingwoo.com>
+In-Reply-To: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,23 +96,21 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jiaxing,
+Hi Jonas, Chaoyi,
 
-sorry for the noise on the earlier revisions (the unthreaded v7 and the early v8 send)
-— v9 is properly threaded and versioned.
+thanks for checking -- agreed, and v9 (sent with this series) does exactly that:
 
-Thanks for the review — v9 (just sent) reverts 12/13 to your original patch:
-authorship is back on you, your Signed-off-by is kept, and the commit message
-now correctly notes that drm_gem_lock_reservations() can return -ERESTARTSYS
-and that the syscall layer would then replay the already-queued jobs of a
-partial batch. Fully avoiding that needs the two-phase submit (prepare and
-lock the whole batch before pushing any job, panthor-style), which I left
-as a follow-up.
+- 04/13 gives the NPU MMU a new compatible, rockchip,rk3568-npu-iommu
+  (added to the rockchip,iommu binding).  rockchip,rk3568-iommu is left
+  untouched and stays on the plain v2 ops, so RK3576/RK3588 fallback
+  compatibles and the VOP/VPU MMUs are unaffected (matches your Fluster
+  results on 8 GiB).
+- 13/13 maps only rockchip,rk3568-npu-iommu to the constrained ops
+  (GFP_DMA32 page tables + 32-bit DMA mask); rockchip,rk3568-iommu /
+  rk3576-iommu / rk3588-iommu are listed explicitly on the plain v2 ops.
 
-(The v8 -EAGAIN remap was dead code anyway — drm_gem_lock_reservations()
-returns -EINTR via ww_mutex_lock_interruptible() — so nothing is lost.)
-
-13/13: noted, thanks.
+The ISP MMU has the same v1.0 limitation and can use the new compatible
+when its DT node gets added.
 
 Kind regards,
 Midgy
