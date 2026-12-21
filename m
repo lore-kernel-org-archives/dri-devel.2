@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA0460A6F74
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FDF606CB44
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTUz82TS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ9PQuBs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13E1A10F847;
-	Mon, 21 Dec 2026 17:22:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17D0B10F84A;
+	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FA6910F848;
- Mon, 21 Dec 2026 17:22:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3DF2A10F84A
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:23:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7934E6234A;
- Mon, 21 Dec 2026 17:22:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBC81F000D9;
- Mon, 21 Dec 2026 17:22:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A7BD062365;
+ Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624111F000D9;
+ Mon, 21 Dec 2026 17:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873755;
- bh=0AKHnjRVhfraSRPNidPJgudH9iFQ+wKWBcyLOVMkZIU=;
+ s=k20260515; t=1797873785;
+ bh=UTcvV+AtM/9iDlkxPtbaERuH8UXQ+DCCikf/eKMSNEw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=NTUz82TS7AJSOY1/ooWsK3VoRap3q13P5oJcIMgMT5IDB6/YYul5k+K6v0DLqTCKp
- PshMFF/SWkN5hVBMH8bK5IWE6jNyWju2iYYZMsqHMhTdNAojNY9XquMTo8J0jVO7Ua
- AFzLQSnYNIfTTzakR0tJ+QB2LevmHuckj144bTPwblIZsfGqzoIGOEt9x+ZL0qjrXp
- KecVxs8Y+JSzXqhrzfhR1pyryw2UYgHaajjF1FfPaU+CIit+KcVtMh1OtfiZlKdGjq
- qcUHBfvyFI34UL5uY8MV3eHmaZ0ER/sLt2WWolnYuBCmL0JNE2Hi5OWZGxPHP8YjGY
- WP/8GGADC5auw==
+ b=gQ9PQuBsdsuwA7SSsvPQN2MSVJSKW2uU9qfRjAPIULObV7YkE/pLNXXb9GDBkupBd
+ 2YJVK78HocnP8fiPXft3FcnG2J9lF91ZJP6AfBJk5wof0nUJl2pkUvXMOj2TbwEJPE
+ nnKAFogdsZK1r8xdAWLblHUK7zM381VTd9U5vvdfePV84SFsPTM8D0W3991EeD8hYV
+ hcqwa5G2eX9V7S72aN2xg1Fu/iyJLQFSblxkJY28Ddl9Ltmn+mF3Z1PHE1nEcVVLp4
+ GCE+yHQiR0mJscIoedKeIyh4I/sBQ0oRqAfoMm3xGdop+Xf55qeXl7NCMYG5UUvRex
+ T2sXhsGsD9AMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jesse Zhang <Jesse.Zhang@amd.com>, James Zhu <James.Zhu@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdgpu/mes12: clear event log on resume
- to avoid MES page fault
-Date: Mon, 21 Dec 2026 11:53:39 -0500
-Message-ID: <20261221171316.1184659-304-sashal@kernel.org>
+Cc: Shixiong Ou <oushixiong@kylinos.cn>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Sasha Levin <sashal@kernel.org>,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/sysfb: Clear entire framebuffer in
+ atomic_disable
+Date: Mon, 21 Dec 2026 11:53:56 -0500
+Message-ID: <20261221171316.1184659-321-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -47,7 +46,6 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,296 +65,415 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Shixiong Ou <oushixiong@kylinos.cn>
 
-[ Upstream commit 388c53d2135ca4c8c733c0b9a87ccc1720924b2b ]
+[ Upstream commit bd4f73ca0e1892f8ff37d561a2d04207d3a4a380 ]
 
-The MES event-log/MSCRATCH region is only zeroed once at sw_init. On the
-resume path (hw_init without sw_init) it retains stale data, so with
-mes_log_enable=1 the MES firmware walks stale pointers on activation and
-triggers a recoverable CPC page fault:
+drm_sysfb_plane_helper_atomic_disable() previously used
+plane_state->src_* coordinates to construct the clear rectangle,
+which depends on user-controlled input. Instead, clear the entire
+visible framebuffer region using fb_mode dimensions, and use
+drm_format_info_min_pitch() to compute the safe per-line clear size
+without touching non-visible bytes at the end of each line.
 
-  [gfxhub] page fault (src_id:0 ring:153 vmid:0 pasid:0)
-    in page starting at address 0x000000855c237000 from client 10
-    GCVM_L2_PROTECTION_FAULT_STATUS:0x00000B33
-    Faulty UTCL2 client ID: CPC (0x5)
-    MORE_FAULTS: 0x1  WALKER_ERROR: 0x1  PERMISSION_FAULTS: 0x3
-    MAPPING_ERROR: 0x1  RW: 0x0
-
-Re-clear it before unhalting MES.
-
-Reviewed-by: James Zhu <James.Zhu@amd.com>
-Tested-by: James Zhu <James.Zhu@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Link: https://patch.msgid.link/20260826075613.483617-1-oushixiong1025@163.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `388c53d2135c` to the checked-out Linux v7.3.6 tree.** With
-MES logging enabled, this tree reuses the previous session’s event-log
-and scratch buffer when it restarts the GPU firmware. The patch clears
-that buffer before either MES pipe starts. It addresses a reported,
-recoverable GPU page fault, applies without edits, and compiled
-successfully against this checkout.
+The disable helper in this 7.3.6 tree still sizes a `memset_io()` from
+the plane's raw source rectangle. That rectangle is not checked when the
+plane is turned off, so a DRM master can drive the clear outside the
+firmware framebuffer. The patch replaces it with the firmware mode size
+and the line stride, and it should be backported here.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem:** `drm/amdgpu/mes12`. **Action:** “clear.” The
-intent is to prevent a MES page fault on resume. |
-| 1.2 | `Reviewed-by: James Zhu <James.Zhu@amd.com>` · `Tested-by: James
-Zhu <James.Zhu@amd.com>` · `Signed-off-by: Jesse Zhang
-<Jesse.Zhang@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are the complete trailers. |
-| 1.3 | The author reports that MES firmware follows stale pointers when
-reactivated with `mes_log_enable=1`. The supplied hardware log
-identifies the CPC client, `WALKER_ERROR: 0x1`, and
-`GCVM_L2_PROTECTION_FAULT_STATUS:0x00000B33`. The author describes the
-fault as recoverable and gives no affected kernel or firmware version. |
-| 1.4 | This is an explicit bug fix. The message identifies the failing
-operation, records the hardware fault, and explains why software
-initialization alone cannot prevent it on resume. |
+**Step 1.1:** Record: [drm/sysfb] [Clear] [entire framebuffer in
+`atomic_disable`, instead of the plane source rectangle].
 
-## Phase 2 — Diff
+**Step 1.2:** Tags present:
+- Signed-off-by: Shixiong Ou \<oushixiong@kylinos.cn\> (author)
+- Reviewed-by: Thomas Zimmermann \<tzimmermann@suse.de\> (sysfb
+  maintainer; he also applied the patch)
+- Signed-off-by: Thomas Zimmermann \<tzimmermann@suse.de\> (committer)
+- Link: https://patch.msgid.link/20260826075613.483617-1-
+  oushixiong1025@163.com
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_0.c`, one hunk,
-**11 additions and 0 deletions**. Only `mes_v12_0_enable()` changes. |
-| 2.2 | Before the change, the enable path went straight to selecting
-each pipe, programming its scratch address, and activating it. The patch
-first checks the logging flag and CPU mapping, then clears exactly
-`event_log_size` bytes. This runs once per enable call, before the pipe
-loop. |
-| 2.3 | **Initialization bug across suspend/resume.** Software
-initialization allocates and clears the buffer. Hardware resume can
-reuse the allocation without repeating software initialization. The new
-clear restores the initial contents at the point firmware needs them. |
-| 2.4 | The size and CPU pointer match the existing allocation and
-initial `memset`. The patch adds no allocation, lock, or error path. Its
-observable trade-off is that each activation discards the previous
-session’s diagnostic log, including the contents exposed through
-debugfs. |
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
+of Fixes/Cc stable is expected for this review and is not a negative
+signal. Sasha Levin's sign-off is pipeline metadata and is ignored.
 
-## Phase 3 — Git history
+**Step 1.3:** Record: The helper built the clear rectangle from
+`plane_state->src_*`, which the message calls user-controlled. The
+replacement clears `fb_mode.hdisplay` by `fb_mode.vdisplay` and limits
+each line to `min(drm_format_info_min_pitch(), fb_pitch)` so the write
+stays inside the visible line. No stack trace, reproducer, or version
+range is in the message. The failure mode implied by the message is an
+unbounded clear of the scanout buffer.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `335acfb64eb8` as introducing per-pipe MES12
-scratch programming and the combined event-log/scratch allocation.
-Ancestry places that code first in the **v6.14** release cycle and
-confirms it is in local `HEAD`. This dates the driver mechanism. The
-first firmware version exhibiting the fault is unknown. |
-| 3.2 | The candidate has no `Fixes:` trailer. I inspected
-`335acfb64eb8` directly. Its message confirms that firmware reads the
-scratch registers on microcode start. |
-| 3.3 | `144df260f3da` addressed two pipes writing to the same log
-buffer. `4343f814e53f` simplified the resume callback. Neither clears
-the buffer before activation. Recent local MES12 changes include ring
-timeout reporting and queue dispatch fixes. |
-| 3.4 | Jesse Zhang is a regular AMDGPU contributor. Path-limited
-history shows fixes for GFX12, user queues, and MES ring fences.
-`MAINTAINERS` lists Alex Deucher and Christian König for this driver. |
-| 3.5 | The patch uses existing fields, the existing logging flag, and
-`memset`. File history, the single-patch submission, and the successful
-local build support applying it standalone. |
+**Step 1.4:** Record: This is an explicit bug fix, not a disguised
+cleanup. The subject is a behavior change of an existing disable path,
+and the body names the bad input.
 
-## Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. `b4 dig -a` found one
-revision, v1, submitted September 15, 2026. The retrieved thread
-contains the patch and James Zhu’s September 16 reply giving both review
-and test confirmation. Neither message raises an objection or requests a
-stable backport. [Original submission](https://lore.kernel.org/amd-
-gfx/20260915071404.3906274-1-Jesse.Zhang@amd.com/) · [Review and test
-reply](https://lore.kernel.org/amd-
-gfx/de0dc981-0aa0-40c5-b24b-d70f76e30e9b@amd.com/) |
-| 4.2 | `b4 dig -w` listed Jesse Zhang, `amd-gfx`, Alex Deucher,
-Christian König, James Zhu, and Shaoyun Liu. Both listed driver
-maintainers were included. James Zhu supplied the review and test
-results. |
-| 4.3 | The original submission contains the fault report. A lore search
-for the distinctive fault wording returned the submission and its reply.
-The number of affected users and the tester’s hardware and firmware
-versions remain unverified. |
-| 4.4 | The matching submission is a standalone `[PATCH]`. The revision
-and author/subject searches found no companion patch. |
-| 4.5 | Searches of the stable archive by subject and by `MSCRATCH`,
-`CPC`, and `mes_log_enable` returned no matches. A control query against
-the same archive returned a result. |
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/sysfb/drm_sysfb_modeset.c`, one function,
+`drm_sysfb_plane_helper_atomic_disable()`. The submitted patch is 7
+insertions and 7 deletions. Single-file surgical change.
+`drm_sysfb_plane_helper_get_scanout_buffer()` appears only as unchanged
+context.
 
-## Phase 5 — Code semantics
+**Step 2.2:** Before, the function took the new plane state and did:
 
-| Step | Record: |
-|---|---|
-| 5.1 | `mes_v12_0_enable()` is the only modified function. |
-| 5.2 | Two callers pass `true`: `mes_v12_0_kiq_hw_init()` and, when MES
-KIQ is disabled, `mes_v12_0_hw_init()`. Three pass `false`:
-`mes_v12_0_set_ucode_start_addr()`, `mes_v12_0_load_microcode()`, and
-`mes_v12_0_kiq_hw_fini()`. Only the two activation calls reach the added
-code. |
-| 5.3 | The existing function takes `srbm_mutex`, selects each pipe,
-writes its MSCRATCH registers when logging is enabled, then writes
-`CP_MES_CNTL` to activate it. The clear precedes the first activation,
-including on unified MES where two pipes share the allocation. |
-| 5.4 | The local discovery code enables MES KIQ for GC 12.0.0 and
-12.0.1. On those devices, the system PM callback reaches device IP
-resume, GFX12 resume, `gfx_v12_0_hw_init()`, `gfx_v12_0_cp_resume()`,
-and the registered `mes_v12_0_kiq_hw_init()` callback, which enables
-MES. This establishes reachability even when the separate MES hardware-
-init callback skips its own enable call. [GFX12 resume
-path](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c:3550)
-· [MES12 activation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c:1987) |
-| 5.5 | MES11 also programs MSCRATCH when logging is enabled. The report
-and test cover MES12. The sibling implementation alone does not
-establish the same fault there. |
+```387:402:drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
+        drm_rect_init(&dst_clip,
+                      plane_state->src_x >> 16, plane_state->src_y >>
+16,
+                      plane_state->src_w >> 16, plane_state->src_h >>
+16);
 
-## Phase 6 — Applicability to the checkout
+        lines = drm_rect_height(&dst_clip);
+        linepixels = drm_rect_width(&dst_clip);
+        // ...
+        dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format,
+&dst_clip);
+        for (i = 0; i < lines; ++i) {
+                memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
+                dst_vmap += dst_pitch;
+        }
+```
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local enable path contains the scratch programming and lacks the
-pre-activation clear. The common initializer contains the one-time
-clear. [Local enable path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c:1310) · [Allocation and
-initial clear](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c:63) |
-| 6.2 | `git apply --check --index --verbose` succeeded with a two-line
-offset. The only file difference between the candidate’s parent and this
-checkout is in packet-completion polling. I applied the patch to a
-temporary source copy and compiled `mes_v12_0.o` with
-`CONFIG_DRM_AMDGPU=y`. No backport adjustment was needed. |
-| 6.3 | A search of the local history and all driver references to
-`event_log_cpu_addr` found no equivalent resume-time clear. |
+`src_*` are `uint32_t` 16.16 values (`include/drm/drm_plane.h`). After
+`>> 16` they still reach 65535. That becomes the origin, the line count,
+and the per-line byte count (`width * cpp[0]`), then
+`drm_fb_clip_offset()` adds `y * pitch + x * cpp` to the mapped base.
 
-## Phase 7 — Subsystem context
+After the change, the rectangle is `(0, 0, fb_mode.hdisplay,
+fb_mode.vdisplay)`, the per-line length is `min(min_pitch, fb_pitch)`,
+and the offset add is removed. The loop still steps by `fb_pitch` for
+`vdisplay` lines. This is the plane-disable commit path, not probe and
+not the update path.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, hardware-specific. This is the AMDGPU Micro
-Engine Scheduler activation path for the GC versions identified above. |
-| 7.2 | The subsystem is active. The latest 20 local AMDGPU commits
-include GFX12 power management, queue fixes, and MES timeout reporting.
-|
+**Step 2.3:** Record: Memory-safety / bounds bug. On disable, the core
+does not validate source coordinates (Phase 5). The old clear can start
+past the mapped framebuffer and can write a per-line length larger than
+the stride, for far more lines than the mode has. The fix clears only
+the firmware-described visible region and never more than one stride per
+line. It is not a lock, refcount, leak, or quirk change.
 
-## Phase 8 — Impact and risk
+**Step 2.4:** Record: The fix matches the pre-merge simpledrm behavior,
+which cleared `fb_pitch * vdisplay` from the start of the buffer (commit
+`177dfbdb7e67d`'s parent). Probe already rejects a visible size larger
+than the mapped resource (`height * stride` versus `resource_size()` in
+simpledrm, and the same pattern in efidrm/vesadrm/ofdrm), so the new
+loop stays inside that mapping. `drm_format_info_min_pitch()` is already
+used by these drivers. The callback signature is unchanged. Regression
+risk is low: disable still paints black, but only inside the visible
+mode.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users need hardware using `mes_v12_0` and MES logging
-enabled. The module parameter defaults to `0` and has sysfs mode `0444`.
-[Parameter definition](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:691) |
-| 8.2 | The documented trigger is resume with the log buffer retained
-from a previous activation. This is a normal power-management path under
-an opt-in configuration. Trigger frequency and direct unprivileged
-control were not established. |
-| 8.3 | **MEDIUM.** The evidence establishes a recoverable GPU page
-fault during firmware activation. The report contains no system panic,
-persistent hang, or data loss. |
-| 8.4 | **Benefit outweighs low regression risk.** The patch prevents an
-observed hardware fault for affected users. Its cost is one bounded
-clear per logged activation and loss of the previous log contents.
-Logging-disabled systems skip the clear. |
+## Phase 3: Git history
 
-## Phase 9 — Stable decision
+**Step 3.1:** Record: `git blame -L 373,406` attributes the rectangle
+and the `memset_io` loop to `177dfbdb7e67db` ("drm/sysfb: Merge primary-
+plane functions", Thomas Zimmermann, 2025-04-01). That commit copied
+ofdrm's per-line clear and dropped simpledrm's full-buffer clear. The
+format pointer in this function was later switched to `sysfb->fb_format`
+by `27a7e8b6c5814`; the source-rectangle logic was left as introduced.
+The bug has been in-tree since that merge, which is contained in this
+checkout.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** observed fault, reachable local path, matching buffer
-bounds, independent review and test, clean application, successful
-object build. **Against:** logging is opt-in, the reported fault is
-recoverable, and earlier diagnostics are erased. **Unresolved:** exact
-firmware coverage, incidence, and local hardware reproduction. |
-| 9.2 | Stable criteria are recorded individually below. |
-| 9.3 | No exception is needed. This qualifies as a driver
-initialization bug fix. |
-| 9.4 | Backport the commit unchanged to this checkout. |
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
+commit is `177dfbdb7e67db`, and it is an ancestor of HEAD (blame and
+`git log -- drivers/gpu/drm/sysfb/drm_sysfb_modeset.c` both show it).
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Clears the original
-allocation before firmware activation. James Zhu reviewed and tested the
-patch. |
-| Fixes a real bug | **PASS** | The submission records a decoded CPC
-page fault, and the local source contains the reported lifecycle. |
-| Important issue | **PASS** | A real GPU memory-access fault occurs
-during resume. Its recoverability limits severity. |
-| Small and contained | **PASS** | One function, one hunk, 11 added
-lines including the comment. |
-| No new feature or API | **PASS** | Uses the existing allocation and
-module parameter. |
-| Applies to the local tree | **PASS** | Exact patch passed the apply
-check and the patched driver object compiled. |
+**Step 3.3:** Record: Recent history of this file is the sysfb
+extraction and later fixes (`27a7e8b6c5814` NULL-deref of CRTC state in
+this same function, blit-function lookup, atomic-state rename). None of
+them replace the source-rectangle clear. The lore thread is a single
+patch, not "patch X/Y". Standalone.
 
-## Verification
+**Step 3.4:** Record: Shixiong Ou already has sysfb fixes in this tree:
+`c6f48e59ece01` (ofdrm fb_size overflow) and `958f35cbb8955` (ofdrm
+`is_avivo()` comparison). Thomas Zimmermann, maintainer and author of
+the buggy helper, reviewed and committed this change.
 
-- **Phase 1.** Matched the supplied subject, body, and four trailers to
-  `git show 388c53d2135c`. Confirmed the commit is an ancestor of
-  `origin/master`.
-- **Phase 2.** Checked `git show --numstat`, the complete diff, and the
-  local allocation, enable, unhalt, and debugfs-read code. These
-  establish the scope, bounds, ordering, and diagnostic trade-off.
-- **Phase 3.** Ran range-limited blame, inspected the originating and
-  related commits, tested release and `HEAD` ancestry, and searched
-  path-limited file and author history. Initial parallel history checks
-  hit a temporary sandbox mount-space error. The read-only retry
-  completed.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
-  archived messages. Direct web and Atom requests failed. The public-
-  inbox mbox endpoint returned the original discussion and supplied the
-  bug-report, series, and stable-list search results.
-- **Phase 5.** Semcode was unavailable. `git grep` and direct source
-  reads identified the five callers, KIQ callback registration, PM
-  dispatch, register writes, and sibling MES implementations.
-- **Phase 6.** Checked the release tag, Makefile version, local file
-  history, diff against the upstream parent, buffer references, and
-  indexed patch applicability. The temporary AMDGPU-enabled build
-  produced the patched object successfully.
-- **Phase 7.** Checked the local `MAINTAINERS` entry, IP discovery
-  cases, and latest 20 AMDGPU commits.
-- **Phase 8.** Checked the parameter default and permissions, system
-  sleep interface, resume call chain, debugfs reader, and reported fault
-  status. No `/dev/dri` device was available for a local hardware test.
-- **Phase 9.** Compared those results with the checkout’s [stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6). The decision relies on the documented recoverable fault,
-  its verified local code path, and the tested fix.
+**Step 3.5:** Record: No prerequisite commit.
+`drm_format_info_min_pitch()`, `sysfb->fb_mode`, `fb_pitch`, and
+`fb_format` are all present. The patch does not depend on another change
+in the series.
+
+## Phase 4: Mailing list
+
+**Step 4.1:** Record: The commit is not in HEAD, so `b4 dig -c <sha>`
+cannot be used. The Link message-id was fetched directly. Thread:
+https://lore.kernel.org/dri-
+devel/20260826075613.483617-1-oushixiong1025@163.com/ (posted
+2026-08-26, one revision). Thomas Zimmermann replied the same day:
+"Thank you for implementing the idea. This looks good AFAICT" and gave
+Reviewed-by. No NAK, no requested rewrite, no Cc: stable suggestion in
+the thread.
+
+**Step 4.2:** Record: Original recipients were Thomas Zimmermann, Javier
+Martinez Canillas, Maarten Lankhorst, Maxime Ripard, David Airlie,
+Simona Vetter, dri-devel, and linux-kernel. The sysfb maintainer
+reviewed it.
+
+**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
+trigger is visible from the code: `drm_atomic_plane_check()` returns
+success as soon as the plane has no CRTC, before the source-coordinate
+checks.
+
+**Step 4.4:** Record: Single patch. The maintained version matches the
+posted diff.
+
+**Step 4.5:** Record: No stable-list discussion showed up on this
+message-id. A keyword search of the dri-devel archive did not return a
+parseable earlier thread; Zimmermann's "implementing the idea" refers to
+some prior discussion that was not retrieved. That missing mail is not
+needed for the verdict.
+
+## Phase 5: Call chain
+
+**Step 5.1:** Record: Only `drm_sysfb_plane_helper_atomic_disable()` is
+modified.
+
+**Step 5.2:** Record: It is the `.atomic_disable` hook in
+`DRM_SYSFB_PLANE_HELPER_FUNCS` (`drm_sysfb_helper.h`), used by
+simpledrm, ofdrm, efidrm, and corebootdrm. vesadrm assigns the same
+function directly. The atomic helper calls it from
+`drm_atomic_helper_commit_planes()` when `drm_atomic_plane_disabling()`
+is true (`drivers/gpu/drm/drm_atomic_helper.c` around line 3042).
+
+**Step 5.3:** Record: Callees that matter are `drm_rect_init`,
+`drm_fb_clip_offset`, `memset_io`, and `drm_dev_enter`/`drm_dev_exit`.
+The patch adds `drm_format_info_min_pitch()` and drops the plane-state
+lookup and the clip offset.
+
+**Step 5.4:** Record: Reachable from `DRM_IOCTL_MODE_ATOMIC`, which is
+`DRM_MASTER` (`drivers/gpu/drm/drm_ioctl.c`). In
+`drm_atomic_plane_check()`:
+
+```805:807:drivers/gpu/drm/drm_atomic.c
+        /* if disabled, we don't care about the rest of the state: */
+        if (!crtc)
+                return 0;
+```
+
+The source-in-framebuffer checks at lines 843-861 run only when a CRTC
+and framebuffer are both set. `drm_sysfb_plane_helper_atomic_check()`
+also returns immediately when the plane is not visible, after
+`drm_atomic_helper_check_plane_state()` has already returned on `!fb`. A
+master can therefore commit `CRTC_ID=0`, `FB_ID=0`, and arbitrary
+`SRC_*` in one atomic request, and this helper `memset_io()`s that
+rectangle into the firmware scanout mapping.
+
+Legacy `SETPLANE` with a NULL framebuffer does not pass `SRC_*` through;
+it calls `drm_atomic_helper_disable_plane()`, which zeros `src_*`. That
+path writes zero lines today, so the screen is left unchanged. The out-
+of-bounds path is the atomic ioctl.
+
+**Step 5.5:** Record: The same pattern is not copied in the other sysfb
+files. The update path uses the plane destination clip intersected with
+damage, and it runs only while the plane is visible, after the scaling
+and coverage checks. The unchecked rectangle is specific to disable.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`.
+`drm_sysfb_plane_helper_atomic_disable()` in this checkout is the pre-
+patch code, byte for byte, at lines 373-406. The bug is present. It
+dates from `177dfbdb7e67db` (April 2025), which is in this history.
+
+**Step 6.2:** Record: Clean apply. The local function matches the
+patch's removed lines, including the `sysfb->fb_format` assignment from
+`27a7e8b6c5814`. No rebase needed.
+
+**Step 6.3:** Record: `27a7e8b6c5814` fixed a NULL CRTC-state
+dereference in this function and deliberately kept clearing via the
+source rectangle. No later commit in this file replaces that clear. `git
+log --grep` on the sysfb directory shows no other "clear entire
+framebuffer" change.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM firmware-framebuffer drivers
+(`drivers/gpu/drm/sysfb/`). Criticality: IMPORTANT. simpledrm and efidrm
+are the usual firmware scanout drivers on current EFI and simple-
+framebuffer systems; vesadrm covers x86 VESA; ofdrm and corebootdrm
+cover Open Firmware and coreboot. Not core mm/vfs, and not a staging
+driver.
+
+**Step 7.2:** Record: The directory is active (helper split, format
+blit, and the earlier disable oops fix all landed in this history). The
+buggy clear itself has been stable since the helper merge.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific, but the drivers are standard
+firmware display drivers, selected by `CONFIG_DRM_SIMPLEDRM`,
+`CONFIG_DRM_EFIDRM`, `CONFIG_DRM_VESADRM`, `CONFIG_DRM_OFDRM`, and
+`CONFIG_DRM_COREBOOTDRM`.
+
+**Step 8.2:** Record: Trigger is a DRM-master atomic disable with
+crafted `SRC_*`. Master is the local modeset client, not an unprivileged
+remote user. One concrete case is `SRC_W = 65535 << 16`, `SRC_H = 1 <<
+16`, origin 0: the first `memset_io` is `65535 * cpp` bytes, which is
+larger than a typical firmware framebuffer. `src_y` nonzero moves the
+start by `y * pitch` before that write. Timing is not involved.
+
+**Step 8.3:** Record: Out-of-bounds `memset_io` on the firmware mapping
+(`ioremap_wc` / `memremap` of `resource_size()`, which probe checks only
+against `height * stride`). Past that mapping this is a kernel oops.
+Inside a larger reservation it corrupts non-visible framebuffer memory.
+Severity: HIGH. The zero-source legacy disable is a separate, milder
+bug: the scanout is not cleared at all. The patch fixes both.
+
+**Step 8.4:** Record: Benefit is high (stops a master-triggered overflow
+in a common display driver). Risk is low (one function, same callback,
+clear length bounded by values probe already compares to the mapping).
+The maintainer of the original code reviewed it.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: user-controlled `src_*` are documented as raw
+userspace values and are explicitly not checked on disable; the
+resulting `memset_io` is not bounded by the mapped framebuffer; the
+replacement uses the mode and the stride; the change is tiny; it
+restores the older simpledrm full-buffer clear; the maintainer reviewed
+it; the code and the helper it calls exist in this tree and the patch
+matches the local function.
+
+Against: no syzbot report, no Tested-by, no Cc: stable, and the ioctl
+requires DRM master. None of those outweigh a bounds error on a modeset
+path.
+
+Unresolved: the earlier mail Zimmermann called "the idea" was not
+retrieved. It does not change the code-level result.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The new bounds are the mode and
+   the pitch the drivers already program; maintainer review is the
+   testing evidence on record.
+2. Fixes a real bug that affects users? PASS. Atomic disable feeds
+   unchecked `src_*` into `memset_io` of the scanout mapping.
+3. Important? PASS. Out-of-bounds write / oops, severity HIGH. Local DRM
+   master, not an unprivileged remote trigger.
+4. Small and contained? PASS. One function, +7/-7.
+5. No new features or APIs? PASS. Same callback, no new uAPI.
+6. Applies to this tree? PASS. v7.3.6 still has the exact pre-patch
+   function.
+
+**Step 9.3:** Record: Not a device-id, quirk, DT, build, or
+documentation exception. It qualifies as a normal memory-safety fix.
+
+**Step 9.4:** Backport it to this tree. The overflow is real, the fix is
+the bounded clear these drivers already assumed at probe, and it drops
+in without dependencies.
+
+Verification:
+- [Phase 1] Parsed the supplied message: author SOB, Reviewed-by and
+  committer SOB from Thomas Zimmermann, Link message-id
+  `20260826075613.483617-1-oushixiong1025@163.com`. No Fixes, Reported-
+  by, Tested-by, or Cc: stable.
+- [Phase 2] Read `drm_sysfb_plane_helper_atomic_disable()` at lines
+  373-406. It builds `dst_clip` from `src_* >> 16`, offsets with
+  `drm_fb_clip_offset()`, and `memset_io()`s `linepixels * cpp[0]` for
+  `lines` rows.
+- [Phase 2] `include/drm/drm_plane.h`: `src_x`, `src_y`, `src_w`,
+  `src_h` are `uint32_t` 16.16 raw userspace coordinates.
+  `drm_rect_init()` takes `int`; `>> 16` max is 65535, so the rectangle
+  math itself does not wrap. The overflow is relative to the
+  framebuffer, not a signed wrap.
+- [Phase 3] `git blame -L 373,406`: rectangle and loop from
+  `177dfbdb7e67db`. Format line from `27a7e8b6c5814`.
+- [Phase 3] `git show 177dfbdb7e67db^:drivers/gpu/drm/sysfb/ofdrm.c`:
+  ofdrm used the same `src_*` clear. simpledrm cleared `fb_pitch *
+  vdisplay` from offset 0.
+- [Phase 3] `git log -1 --format=%B 27a7e8b6c5814`: prior fix stopped a
+  CRTC-state NULL deref in this function and left the `src_*` clear in
+  place. KASAN trace was from `atomic_remove_fb`, not from this bounds
+  bug.
+- [Phase 3] Author commits in-tree: `c6f48e59ece01`, `958f35cbb8955`.
+- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
+  Fetched the lore thread by message-id instead. Zimmermann Reviewed-by
+  on 2026-08-26, no NAK, single revision. Stable-list search not found
+  for this message-id.
+- [Phase 5] `DRM_IOCTL_MODE_ATOMIC` is `DRM_MASTER` in `drm_ioctl.c`.
+  `drm_atomic_plane_check()` returns 0 when `!crtc` before the `src_*`
+  range check. Helper `atomic_check` returns 0 when `!visible`.
+- [Phase 5] Callers: `DRM_SYSFB_PLANE_HELPER_FUNCS` and vesadrm's
+  `.atomic_disable`. Invoked from `drm_atomic_helper_commit_planes()` on
+  `drm_atomic_plane_disabling()`.
+- [Phase 5] Legacy `SETPLANE` with NULL fb calls `disable_plane()`,
+  which zeros `src_*` via `__drm_atomic_helper_disable_plane()`. That
+  path does not carry the ioctl's `SRC_*` into the helper.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. Local
+  function matches the patch's deleted lines.
+  `drm_format_info_min_pitch()` is defined in
+  `drivers/gpu/drm/drm_fourcc.c` and already called from simpledrm/ofdrm
+  probe.
+- [Phase 6] simpledrm probe computes `size = height * stride` and
+  rejects `size > resource_size(mem)` before `ioremap_wc`/`memremap`.
+  The new loop writes at most `fb_pitch * vdisplay` bytes from the base
+  of that mapping.
+- [Phase 8] Failure mode verified from the clear loop plus the skipped
+  atomic check: OOB `memset_io` on the firmware mapping, severity HIGH,
+  DRM-master trigger. No separate crash report was found.
+- UNVERIFIED: The prior discussion Zimmermann called "the idea" was not
+  retrieved. No claim in the verdict depends on it.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/gpu/drm/sysfb/drm_sysfb_modeset.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-index bb9892d1bd051..688ebea9701de 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-@@ -1308,6 +1308,17 @@ static void mes_v12_0_enable(struct amdgpu_device *adev, bool enable)
- 	uint32_t pipe, data = 0;
+diff --git a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
+index d2de29caf89eb..5f47e37d27e43 100644
+--- a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
++++ b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
+@@ -376,28 +376,28 @@ void drm_sysfb_plane_helper_atomic_disable(struct drm_plane *plane,
+ 	struct drm_device *dev = plane->dev;
+ 	struct drm_sysfb_device *sysfb = to_drm_sysfb_device(dev);
+ 	struct iosys_map dst = sysfb->fb_addr;
+-	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
+ 	void __iomem *dst_vmap = dst.vaddr_iomem; /* TODO: Use mapping abstraction */
+ 	unsigned int dst_pitch = sysfb->fb_pitch;
+ 	const struct drm_format_info *dst_format = sysfb->fb_format;
+ 	struct drm_rect dst_clip;
+-	unsigned long lines, linepixels, i;
++	unsigned long lines, linepixels, dst_size, i;
+ 	int idx;
  
- 	if (enable) {
-+		/*
-+		 * The event-log/MSCRATCH region is only zeroed once at sw_init.
-+		 * On the resume path (hw_init without sw_init) it still holds the
-+		 * previous session's data, so the MES firmware walks stale
-+		 * pointers on activation and triggers a CPC page fault. Re-clear
-+		 * it before unhalting MES.
-+		 */
-+		if (amdgpu_mes_log_enable && adev->mes.event_log_cpu_addr)
-+			memset(adev->mes.event_log_cpu_addr, 0,
-+			       adev->mes.event_log_size);
-+
- 		mutex_lock(&adev->srbm_mutex);
- 		for (pipe = 0; pipe < AMDGPU_MAX_MES_PIPES; pipe++) {
- 			soc24_grbm_select(adev, 3, pipe, 0, 0);
+-	drm_rect_init(&dst_clip,
+-		      plane_state->src_x >> 16, plane_state->src_y >> 16,
+-		      plane_state->src_w >> 16, plane_state->src_h >> 16);
++	drm_rect_init(&dst_clip, 0, 0,
++		      sysfb->fb_mode.hdisplay, sysfb->fb_mode.vdisplay);
+ 
+ 	lines = drm_rect_height(&dst_clip);
+ 	linepixels = drm_rect_width(&dst_clip);
++	dst_size = min_t(unsigned long,
++			 drm_format_info_min_pitch(dst_format, 0, linepixels),
++			 dst_pitch);
+ 
+ 	if (!drm_dev_enter(dev, &idx))
+ 		return;
+ 
+ 	/* Clear buffer to black if disabled */
+-	dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format, &dst_clip);
+ 	for (i = 0; i < lines; ++i) {
+-		memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
++		memset_io(dst_vmap, 0, dst_size);
+ 		dst_vmap += dst_pitch;
+ 	}
+ 
 -- 
 2.53.0
 
