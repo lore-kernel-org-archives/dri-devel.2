@@ -2,95 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BFE606C8BE
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FFE6077237
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ssyz7742
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jBrP/7e2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1FD5F10EE0F;
-	Mon, 21 Dec 2026 17:53:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52BD810ED53
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:53:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 802A762673;
- Mon, 21 Dec 2026 17:53:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797875613;
- b=RA0V91CazxUuXff0PCAZmqim17y1BVGw1ZEIky1GY4vE8EvzvGdS9/8+yaEnpQItaexs
- Gv0z6Dhs2kFzzXi1WfB1VEFOlJ8CaVpVXJ8FgmCZBZobRQN3w/yujlHwf0jDqk5GV5hnQ
- weWpJHKThbP/jfhzsso3W17JdnrkYjkTisTEML/VFyvDN7zQh63VfZI3SUXzRTbyclFs8
- 0vg56JlYn2moPB9J3zwqFVqCiDLsJFo9ohMuhnbzSVQ4QPW7ahZKcwd2O3Uy5i8PCe/hi
- 5eP4j8ODymfdFrSRpzlTfoXEyTfjQRrxIPqpu8OKNHS/Vev7PdGLaS1RmUVObU1ojtg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797875613;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=qVDi69dg4c2l5mTCrX3JSuUiv7P7HXJbe80cwAhBYWk=;
- b=ye4EvYlPSQyBZZv8PjVMN3FgRmyHRg+yf3sxoFlYLlwL78B3xPUSz/Fo5Z8MIkyHvP98
- W+Erb8Frv7r+SIciIyUaYq/YOW/Le7B2QFv+Nx89NgD0gmNZUseOp5YAciyFWDKrXFYBJ
- 6XkP4q8gfaD8Y8SMuFiUcEH4qJyec+oaNsk+r+SPcnDje2LERAV+CNFF2Z9bQpE3a3wup
- v3sK3lxB7QFRccGK9UrDxfnHL+FMSiLi4oCGYjJZB0yvC3xPEKJDCCDDyNzw5jJC2ufAZ
- +FAB21+I/sa8qjswl0nQCsGhUb2pXaidlsDQyHwZ3XXkw81/6cOMzXcUeGcGjwLHxIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 7870A1F000D9;
- Mon, 21 Dec 2026 17:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875613;
- bh=qVDi69dg4c2l5mTCrX3JSuUiv7P7HXJbe80cwAhBYWk=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=Ssyz7742ELLu4xuCYxluUrGcLJ1wjSbV2Nr87V6gNCYmsYbliHbagvuqXbLx5FfLW
- 4j0jDV+QIGrGmMk4m0hYiJem1BHnRkSCO9D9Iv8SmZ5Ke71Uy5Tyy4qMT6P6PCwwgQ
- 5pF5+jxeWGUTCE59hQCKzDgSI8VSgRnAuzayi2IbWQJ6P+oXzoUrj6c3IjC8UTCeM+
- vLMtDjCLod3GQpNG5X53feFSMtvLh1AfY/3Rh8jG+pSiclResch4iYAVFmTS6faPPt
- +kAmfikn01NeVGfMW9AflbevQ5MT+4rNzpdlJk+zw4uE9H6gm+26fIqBbRrv/KJ+G+
- /FhkmjK4Pf0CQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id CBFF7563D6;
- Mon, 21 Dec 2026 17:53:31 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay
- <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 00:53:31 +0700
-Subject: [PATCH] drm/tegra: dsi: Compute D-PHY timings in picoseconds and
- fix T_CLK-PRE
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1E2A510EE4E;
+	Mon, 21 Dec 2026 17:54:08 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B1FB010ED53
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:54:01 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id D5C39C10B74;
+ Mon, 21 Dec 2026 17:54:18 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6448C60360;
+ Mon, 21 Dec 2026 17:53:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 81197103C1A6A; Mon, 21 Dec 2026 18:53:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797875634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=HT7MHSSSMkRg1WT+oqI3yGkI0j8wQhc0Ip+OcSjYbzg=;
+ b=jBrP/7e2OzybRYhwiuH1C+kcBecGJm75jTWSihYrrBvVcFconKF8dXRIDIpN6WMJnrDRiW
+ xsWVFqYb+II3muA69n3hukPHTYIjXTOXEK3ZPpRQdDtwre4JxCj2f8a98mhJvq/rj1lzTJ
+ zShD2Y/J8AHuMWrrjFU68mPLaBt53+77Dbdu+ZYg31iFL5COBENxXTb6asxFpmjsjU1ylc
+ peI2vR1DMjAy5co+hmpxHUQCPseErkjazaVIfVZ3OedblnVA1HUDAY2zOcx61VUVj9xVFI
+ F89tht3HBJK4VmPMnSXi8CMtyEmwX2hI2cyF1XDHIh0WFXNwsQ1+G8LBoWx1TA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
+ re-configuration
+Date: Mon, 21 Dec 2026 18:53:51 +0100
+Message-ID: <sCwBGuwJRw2lwIhtKVr5hw@bootlin.com>
+In-Reply-To: <sashiko-outbox-261937@kernel.org>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261937@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-tegra-dsi-dphy-ps-v1-1-8b21cb036ae1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMAwA0F8JOS/QxuGgvyIeahO3eJilmUMZ+
- 3dxHt/lbejaTB0TbNh0NbfnjAliB1imPI9KJpgAOfA5MjMtOrZM4kZSpw9Vp9MQ+kFylCIBO8D
- a9G7v47xc//bX7aFl+UW4718a5r97dQAAAA==
-X-Change-ID: 20261222-tegra-dsi-dphy-ps-37047da1dcd0
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Thierry Reding <treding@nvidia.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, dri-devel@lists.freedesktop.org, 
- linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875610; l=8954;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=WfPuUmigVRXaQtqMaLNec1/OFP/uY9ROR//H2JR42Rw=;
- b=sWrj4XlETWNIvPw/kudTrsJCZU9vN4SUL4te8J7+XDD+kc4AYOxhFoYVkccrXjqOlOm5ESLop
- vd39a6FFdmGDtZAkmRX5svJENDCAcNN7c5TiZ4xNjMccISD1+l+4pjo
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,268 +57,95 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: azkali.limited@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+On Thursday, December 10, 2026 at 8:38=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] phy: cadence-torrent: force_reconfigure omits APB/CDB and WIZ
+>   reset
+> --
+>=20
+> commit 15b9641c81fa8a1dcb9bcfa997ed410743ec4439
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: allow forcing a PHY re-configuration
+>=20
+> This commit adds a force_reconfigure module parameter to
+> phy-cadence-torrent so cdns_torrent_phy_probe() ignores the
+> already-configured state and runs the configuration path even when the
+> bootloader has already configured the PHY.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index fb5bacdda3afa..984d89b34df57 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+>=20
+> [ ... ]
+>=20
+> > @@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platfor=
+m_device *pdev)
+> >  	if (ret)
+> >  		goto cleanup;
+> > =20
+> > -	tp_data->already_configured =3D tp_is_already_configured(tp_data);
+> > +	/* When forced, ignore a configuration left by the bootloader and alw=
+ays
+> > +	 * re-configure the PHY from scratch.
+> > +	 */
+> > +	if (!tp_force_reconfigure)
+> > +		tp_data->already_configured =3D tp_is_already_configured(tp_data);
+> > +
+> >  	if (!tp_data->already_configured) {
+> >  		bool ref_clk_changed =3D false;
+> > =20
+>=20
+> [Severity: Medium]
+> Does forcing already_configured to false actually reset the CDB registers
+> back to hardware defaults?
+>=20
+> When tp_force_reconfigure is set, cdns_torrent_phy_probe() asserts lnk_rst
+> and phy_rst before tp_configure_links(), without pulsing apb_rst.  Those
+> resets do not clear the CDB register bank (tp_phy_off() asserts both and
+> tp_phy_on() deasserts them without reprogramming CDB registers).
 
-tegra_dsi_encoder_atomic_check() computes state->period in integer
-nanoseconds via DIV_ROUND_CLOSEST(NSEC_PER_SEC, plld), which introduces
-a 50% quantization jump from 2 ns to 3 ns at plld = 400 MHz. In
-addition, mipi_dphy_timing_get_default() hardcodes timing->clkpre to 8
-(ns) instead of 8 * period (8 UI per MIPI D-PHY spec v1.2, Section 6.9,
-Table 14).
+Indeed, the APB reset will be pulsed in v4 to clear the CDB register bank.
+=20
+> tp_configure_links() relies on power-on defaults and skips registers not
+> used by the target setup, such as unmatched lane registers in
+> tp_find_cfg_write_lanes_reg() and unused PLLs.  If the bootloader program=
+med
+> a different protocol or PLL mapping, stale values remain in those registe=
+rs.
 
-Whenever the byte clock period exceeds 16 ns (plld < 400 MHz),
-DSI_TIMING_FIELD(timing->clkpre, byte_period, 1) evaluates
-DIV_ROUND_CLOSEST(8, byte_period) - 1 = 0 - 1, wrapping & 0xff to 0xff
-(255 byte clocks) in DSI_PHY_TIMING_2 and causing DSI command transfers
-to time out (-ETIMEDOUT).
+That is correct. If the APB reset is not provided in the device tree and the
+bootloader programmed a different protocol, this approach will not work. It
+only works when the bootloader has programmed the same registers, or a subs=
+et
+of them.
+=20
+> On TI K3 platforms, drivers/phy/ti/phy-j721e-wiz.c:wiz_probe() also checks
+> P_ENABLE and P_ENABLE_FORCE independently and skips wiz_init() (including
+> the por_en reset and lane mode setup), so force_reconfigure leaves the
+> parent WIZ wrapper unreset as well.
 
-Convert state->period (using DIV_ROUND_CLOSEST_ULL(1000000000000ULL,
-plld)) and the Tegra-private mipi-phy timing table/validator to
-picoseconds, and express clkpre as 8 * period.
+This should not be an issue. Again, this option is mainly intended for
+debugging purposes, and in that context the WIZ wrapper is expected to rema=
+in
+in its bootloader-configured state.
 
-This is a complementary fix for the LG LH500WX1-SD03 panel driver series
-(v2), whose 60 Hz mode (66347 kHz, plld = 399 MHz) triggers the bug.
-Tested on an NVIDIA SHIELD Portable (tegra114-roth) across boot and
-DPMS off/on cycles.
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-Fixes: dec727399a4b ("drm/tegra: Add DSI support")
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-I wrote the timing conversion and T_CLK-PRE changes. An AI assistant
-helped diagnose the integer-ns rounding and T_CLK-PRE underflow, drafted
-this commit message, and ran the builds and on-device tests.
----
- drivers/gpu/drm/tegra/dsi.c      | 19 ++++++-----
- drivers/gpu/drm/tegra/mipi-phy.c | 72 ++++++++++++++++++++--------------------
- drivers/gpu/drm/tegra/mipi-phy.h |  2 +-
- 3 files changed, 47 insertions(+), 46 deletions(-)
-
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index b5806a53e75a..fd37ef3bb80d 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -785,18 +785,19 @@ static void tegra_dsi_soft_reset(struct tegra_dsi *dsi)
- 		tegra_dsi_soft_reset(dsi->slave);
- }
- 
--static struct drm_connector_state *
--tegra_dsi_connector_create_state(struct drm_connector *connector)
-+static void tegra_dsi_connector_reset(struct drm_connector *connector)
- {
--	struct tegra_dsi_state *state;
-+	struct tegra_dsi_state *state = kzalloc_obj(*state);
- 
--	state = kzalloc_obj(*state);
- 	if (!state)
--		return ERR_PTR(-ENOMEM);
-+		return;
- 
--	__drm_atomic_helper_connector_state_init(&state->base, connector);
-+	if (connector->state) {
-+		__drm_atomic_helper_connector_destroy_state(connector->state);
-+		kfree(connector->state);
-+	}
- 
--	return &state->base;
-+	__drm_atomic_helper_connector_reset(connector, &state->base);
- }
- 
- static struct drm_connector_state *
-@@ -816,10 +817,10 @@ tegra_dsi_connector_duplicate_state(struct drm_connector *connector)
- }
- 
- static const struct drm_connector_funcs tegra_dsi_connector_funcs = {
-+	.reset = tegra_dsi_connector_reset,
- 	.detect = tegra_output_connector_detect,
- 	.fill_modes = drm_helper_probe_single_connector_modes,
- 	.destroy = tegra_output_connector_destroy,
--	.atomic_create_state = tegra_dsi_connector_create_state,
- 	.atomic_duplicate_state = tegra_dsi_connector_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
- 	.late_register = tegra_dsi_late_register,
-@@ -1013,7 +1014,7 @@ tegra_dsi_encoder_atomic_check(struct drm_encoder *encoder,
- 	 * Compute bit clock and round up to the next MHz.
- 	 */
- 	plld = DIV_ROUND_UP(state->bclk * 8, USEC_PER_SEC) * USEC_PER_SEC;
--	state->period = DIV_ROUND_CLOSEST(NSEC_PER_SEC, plld);
-+	state->period = DIV_ROUND_CLOSEST_ULL(1000000000000ULL, plld);
- 
- 	err = mipi_dphy_timing_get_default(&state->timing, state->period);
- 	if (err < 0)
-diff --git a/drivers/gpu/drm/tegra/mipi-phy.c b/drivers/gpu/drm/tegra/mipi-phy.c
-index 4fe05f2df637..60f0c34e2265 100644
---- a/drivers/gpu/drm/tegra/mipi-phy.c
-+++ b/drivers/gpu/drm/tegra/mipi-phy.c
-@@ -17,20 +17,20 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- 				 unsigned long period)
- {
- 	timing->clkmiss = 0;
--	timing->clkpost = 70 + 52 * period;
--	timing->clkpre = 8;
--	timing->clkprepare = 65;
--	timing->clksettle = 95;
-+	timing->clkpost = 70000 + 52 * period;
-+	timing->clkpre = 8 * period;
-+	timing->clkprepare = 65000;
-+	timing->clksettle = 95000;
- 	timing->clktermen = 0;
--	timing->clktrail = 80;
--	timing->clkzero = 260;
-+	timing->clktrail = 80000;
-+	timing->clkzero = 260000;
- 	timing->dtermen = 0;
- 	timing->eot = 0;
--	timing->hsexit = 120;
--	timing->hsprepare = 65 + 5 * period;
--	timing->hszero = 145 + 5 * period;
--	timing->hssettle = 85 + 6 * period;
--	timing->hsskip = 40;
-+	timing->hsexit = 120000;
-+	timing->hsprepare = 65000 + 5 * period;
-+	timing->hszero = 145000 + 5 * period;
-+	timing->hssettle = 85000 + 6 * period;
-+	timing->hsskip = 40000;
- 
- 	/*
- 	 * The MIPI D-PHY specification (Section 6.9, v1.2, Table 14, Page 40)
-@@ -43,14 +43,14 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- 	 * not parameterize on anything other that period, so this code will
- 	 * assumes that reverse-direction HS mode is supported and uses n = 4.
- 	 */
--	timing->hstrail = max(4 * 8 * period, 60 + 4 * 4 * period);
-+	timing->hstrail = max(4 * 8 * period, 60000 + 4 * 4 * period);
- 
--	timing->init = 100000;
--	timing->lpx = 60;
-+	timing->init = 100000000;
-+	timing->lpx = 60000;
- 	timing->taget = 5 * timing->lpx;
- 	timing->tago = 4 * timing->lpx;
- 	timing->tasure = 2 * timing->lpx;
--	timing->wakeup = 1000000;
-+	timing->wakeup = 1000000000;
- 
- 	return 0;
- }
-@@ -62,60 +62,60 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- int mipi_dphy_timing_validate(struct mipi_dphy_timing *timing,
- 			      unsigned long period)
- {
--	if (timing->clkmiss > 60)
-+	if (timing->clkmiss > 60000)
- 		return -EINVAL;
- 
--	if (timing->clkpost < (60 + 52 * period))
-+	if (timing->clkpost < (60000 + 52 * period))
- 		return -EINVAL;
- 
--	if (timing->clkpre < 8)
-+	if (timing->clkpre < 8 * period)
- 		return -EINVAL;
- 
--	if (timing->clkprepare < 38 || timing->clkprepare > 95)
-+	if (timing->clkprepare < 38000 || timing->clkprepare > 95000)
- 		return -EINVAL;
- 
--	if (timing->clksettle < 95 || timing->clksettle > 300)
-+	if (timing->clksettle < 95000 || timing->clksettle > 300000)
- 		return -EINVAL;
- 
--	if (timing->clktermen > 38)
-+	if (timing->clktermen > 38000)
- 		return -EINVAL;
- 
--	if (timing->clktrail < 60)
-+	if (timing->clktrail < 60000)
- 		return -EINVAL;
- 
--	if (timing->clkprepare + timing->clkzero < 300)
-+	if (timing->clkprepare + timing->clkzero < 300000)
- 		return -EINVAL;
- 
--	if (timing->dtermen > 35 + 4 * period)
-+	if (timing->dtermen > 35000 + 4 * period)
- 		return -EINVAL;
- 
--	if (timing->eot > 105 + 12 * period)
-+	if (timing->eot > 105000 + 12 * period)
- 		return -EINVAL;
- 
--	if (timing->hsexit < 100)
-+	if (timing->hsexit < 100000)
- 		return -EINVAL;
- 
--	if (timing->hsprepare < 40 + 4 * period ||
--	    timing->hsprepare > 85 + 6 * period)
-+	if (timing->hsprepare < 40000 + 4 * period ||
-+	    timing->hsprepare > 85000 + 6 * period)
- 		return -EINVAL;
- 
--	if (timing->hsprepare + timing->hszero < 145 + 10 * period)
-+	if (timing->hsprepare + timing->hszero < 145000 + 10 * period)
- 		return -EINVAL;
- 
--	if ((timing->hssettle < 85 + 6 * period) ||
--	    (timing->hssettle > 145 + 10 * period))
-+	if ((timing->hssettle < 85000 + 6 * period) ||
-+	    (timing->hssettle > 145000 + 10 * period))
- 		return -EINVAL;
- 
--	if (timing->hsskip < 40 || timing->hsskip > 55 + 4 * period)
-+	if (timing->hsskip < 40000 || timing->hsskip > 55000 + 4 * period)
- 		return -EINVAL;
- 
--	if (timing->hstrail < max(8 * period, 60 + 4 * period))
-+	if (timing->hstrail < max(8 * period, 60000 + 4 * period))
- 		return -EINVAL;
- 
--	if (timing->init < 100000)
-+	if (timing->init < 100000000)
- 		return -EINVAL;
- 
--	if (timing->lpx < 50)
-+	if (timing->lpx < 50000)
- 		return -EINVAL;
- 
- 	if (timing->taget != 5 * timing->lpx)
-@@ -127,7 +127,7 @@ int mipi_dphy_timing_validate(struct mipi_dphy_timing *timing,
- 	if (timing->tasure < timing->lpx || timing->tasure > 2 * timing->lpx)
- 		return -EINVAL;
- 
--	if (timing->wakeup < 1000000)
-+	if (timing->wakeup < 1000000000)
- 		return -EINVAL;
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/tegra/mipi-phy.h b/drivers/gpu/drm/tegra/mipi-phy.h
-index 41889a75035c..47a1dc2485de 100644
---- a/drivers/gpu/drm/tegra/mipi-phy.h
-+++ b/drivers/gpu/drm/tegra/mipi-phy.h
-@@ -13,7 +13,7 @@
-  * Alliance Specification for D-PHY, Section 5.9 "Global Operation Timing
-  * Parameters".
-  *
-- * All parameters are specified in nanoseconds.
-+ * All parameters are specified in picoseconds.
-  */
- struct mipi_dphy_timing {
- 	unsigned int clkmiss;
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261222-tegra-dsi-dphy-ps-37047da1dcd0
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
 
 
