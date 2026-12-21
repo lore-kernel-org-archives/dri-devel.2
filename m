@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089FB60D70FD
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2384608ECA7
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjz8jYU2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyBo6bFE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4122010E660;
-	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 67D6110E9BE;
- Mon, 21 Dec 2026 17:26:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3838E10F873;
+	Mon, 21 Dec 2026 17:27:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 31BA210F873;
+ Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CD90062254;
- Mon, 21 Dec 2026 17:26:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FA31F000DC;
- Mon, 21 Dec 2026 17:26:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0146C4060D;
+ Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630DD1F000DD;
+ Mon, 21 Dec 2026 17:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874009;
- bh=aGb+8KatoC2+ix+6X36ToSsNbmYlX3vndJO2a0sH2zM=;
+ s=k20260515; t=1797874021;
+ bh=sO1+DB2GIRrCfSymmv2s1peR24fwXQ1n90A7mCYq6aU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=cjz8jYU2Uq3XL4Pynkl0yIT1OwolqJIqNXea+ldlsppeHW2VL9wW0hwoDtGv1ugqY
- 5lN6fWSnEd4fgeDTSmjjaOSwmLPGFN2gOzFObPxRqbCMIjhbY0D2CyAsA153rxaiGV
- zmmpSHdTbRqAC14QVtbhcHGRg7uZfZXRtDGKVIkpF/8681gaO1HdStg4PCcH6EDl2u
- vtcdeoc151esm5p+toWuquDb1zteGoLP1mRAm5diLJ6Cu/J0vQP8QLV6XmnAjkbUsD
- 4pnAX8B6BESzvcgHbAgjNOedkzM9L6MtCDnHFZuRC46IMqXeaB/UmBvaI0+iFGX3zr
- mnwV+MuQrk5UQ==
+ b=eyBo6bFEV6afT7GvIEXz6XplVxqGK/wZ1GGv70sVzQjUArW4tr6HCUzML9lw55OH+
+ F2qdJ0tvcWBgIo9XEfqCXl52hgCHKegxGuFCBAeyEIFAeNasksbSvqZJPy9HRPopqE
+ xkNiSys3TDqIkhzRwGv8y6hiJ8Ysf2L8E4F2bmJabpfA+pcywnpVxBLunupDKm78og
+ kQGXm/v4roL5ZLDwiM4gid1W/+xHm8QzNHNSCxB6sLBHBeEXKceYJsa7s0G/cJu0l2
+ RQ6upsL1oIZlBYNRLVtgHctd9EWFx7WxgFy2JM0xjN4cvDRHU3sqpfRv+Gys9k1/6H
+ qMMMnQLuAN3WQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Charlene Liu <Charlene.Liu@amd.com>, Leo Chen <leo.chen@amd.com>,
- Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Make sure streamclk gating is
- off when enabling streamclk
-Date: Mon, 21 Dec 2026 11:55:45 -0500
-Message-ID: <20261221171316.1184659-430-sashal@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sasha Levin <sashal@kernel.org>,
+ robdclark@gmail.com, quic_abhinavk@quicinc.com,
+ dmitry.baryshkov@linaro.org, airlied@gmail.com, daniel@ffwll.ch,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/msm/a5xx: Add hangcheck progress
+ detection
+Date: Mon, 21 Dec 2026 11:55:51 -0500
+Message-ID: <20261221171316.1184659-436-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,359 +68,407 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Charlene Liu <Charlene.Liu@amd.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit e9b1ca731a438edc3a2a474859a8d0631cdc9e37 ]
+[ Upstream commit 65222fbe88896d7999b6c7dd779ecb52889ffd66 ]
 
-[Why & How]
-streamclk gating sequence update: disable streamclk gating when using
-streamclk
+A5xx has no progress callback, so any submit still running when the
+hangcheck timer expires is declared hung, and long compute dispatches
+such as KHR-GLES31.core.compute_shader.simple-compute-shared_context are
+reset on A530 while still making progress.
 
-Reviewed-by: Leo Chen <leo.chen@amd.com>
-Signed-off-by: Charlene Liu <Charlene.Liu@amd.com>
-Signed-off-by: Ray Wu <ray.wu@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Comparing the CP IB1/IB2 state, as a3xx and a6xx do, is not enough: during
+a long dispatch the CP has fetched the whole IB and waits in one packet.
+Also count ALU working cycles on SP performance counter 0, which Mesa
+leaves to the kernel (and the kernel hasn't been using up to now).
+
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757302/
+Message-ID: <20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e9b1ca731a43` to the checked-out v7.3.6 tree.** Its HDMI
-Fixed Rate Link (FRL) path enables the stream encoder without first
-ensuring that both HDMI stream-clock gates are disabled. DCN 4.2’s
-power-up callback handles only the root gate. The patch corrects both
-paths, applies unchanged, and both modified C files compile against this
-checkout. The evidence establishes a hardware programming error. A
-specific monitor failure or system hang remains unverified.
+**Backport `65222fbe88896` to the checked-out v7.3.6 tree
+(`1a0388846138`).** A valid compute dispatch can keep the A530 shaders
+busy while its completion fence and command-processor position stay
+unchanged. The local driver treats that condition as a GPU lockup.
+Recovery can reset the GPU and retire the unfinished submission. The
+patch gives that work more time while preserving the existing three-
+retry limit for a genuine hang. [Local hangcheck](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:639) · [Recovery
+path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:539) · [A530
+report](https://patchwork.freedesktop.org/patch/757302/)
+
+The patch applied without adjustment and the patched A5xx object
+compiled for arm64. I also tested the callback and retry logic with
+controlled register samples. The remaining validation gap is an A530
+hardware run of the named test after the fix.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | Record: The subsystem is `drm/amd/display`. The action is “Make
-sure,” meaning to enforce the clock-gating sequence when enabling the
-stream clock. |
-| 1.2 | Record: `Reviewed-by: Leo Chen <leo.chen@amd.com>`, `Signed-off-
-by: Charlene Liu <Charlene.Liu@amd.com>`, `Signed-off-by: Ray Wu
-<ray.wu@amd.com>`, `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`,
-`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. These are all
-the trailers. |
-| 1.3 | Record: The author says gating must be disabled while using the
-stream clock. The message gives no affected version, observed symptom,
-trace, or reproducer. |
-| 1.4 | Record: This is a hardware sequencing fix despite the
-understated subject. The diff adds register writes on the active HDMI
-clock path. |
+| 1.1 | **`drm/msm/a5xx` · `Add`**. Supply the progress callback that
+the MSM watchdog uses to distinguish ongoing GPU work from a lockup. |
+| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
+Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Patchwork:
+https://patchwork.freedesktop.org/patch/757302/`, `Message-ID:
+<20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>`, and
+`Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>`. There is no
+reporter, tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable
+Cc trailer. |
+| 1.3 | The author identifies a specific failure on A530 in `KHR-
+GLES31.core.compute_shader.simple-compute-shared_context`. The command
+processor has fetched the indirect buffer and waits in one packet while
+the shaders execute. A fence or command-position check alone misses that
+work. The message gives no affected kernel version, stack trace, or
+post-fix test result. [Original
+submission](https://patchwork.freedesktop.org/patch/757302/) |
+| 1.4 | This is a correctness fix despite the verb “Add.” The missing
+callback has an observable consequence on an existing workload, and the
+local recovery path confirms how that submission can be lost. |
 
 ### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | Record: `dcn35_dccg.c` +1/−0, `dcn42_dccg.c` +13/−1,
-`dcn42_dccg.h` +1/−1. Total +15/−2 across three files in the same driver
-component. |
-| 2.2 | Record: The shared `dccg35_set_hdmistreamclk()` previously
-selected the source immediately. It now calls
-`dccg35_set_hdmistreamclk_rcg(dccg, 0, false)` first. The DCN 4.2 hunk
-adds a callback and wires it into `dccg42_funcs`. The header declares
-it. `dccg42_init()` is only hunk context. |
-| 2.3 | Record: The polarity matters. Passing `false` to the shared
-helper writes **1** to both `HDMISTREAMCLK0_GATE_DISABLE` and
-`HDMISTREAMCLK0_ROOT_GATE_DISABLE`, forcing the clock on. In the new DCN
-4.2 callback, `clock_on=true` sets both bits. Power-down clears both
-when the existing optimization policy permits gating. The old callback
-wrote only the root bit. |
-| 2.4 | Record: The change uses existing register definitions and
-preserves the DCN 4.2 policy check. The main regression consideration is
-the unconditional call in the shared setter. It also forces both gates
-off when blanking selects `REFCLK`. The older DCN 3.5 callback still
-manages only the root bit, so the change warrants consideration for idle
-power on hardware sharing that setter. |
-
-The helper, active setter, and old gating callback can be inspected
-together. [Gate-bit polarity](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:498) ·
-[Shared setter and old callback](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1657)
+| 2.1 | `drivers/gpu/drm/msm/adreno/a5xx_gpu.c` gains 27 lines and
+`a5xx_gpu.h` gains 2. There are no removals. The four hunks touch one
+existing function, add one function, register it in the operations
+table, and extend one private structure. |
+| 2.2 | **Initialization:** `a5xx_hw_init()` programs shader processor
+counter 0 (SP0) to count ALU working cycles. **Timer sampling:** the new
+`a5xx_progress()` reads the two indirect-buffer bases, their remaining
+sizes, and SP0. It compares them with the previous samples and saves the
+new values. **Dispatch:** `a5xx_gpu_funcs.base.progress` supplies the
+callback to the existing watchdog. **Storage:** `struct a5xx_gpu` gains
+`last_alu_cycles`; the command-processor sample already has per-ring
+storage. |
+| 2.3 | **Watchdog logic error.** An unchanged completion fence with
+work outstanding currently suffices to queue recovery on A5xx. With the
+fix, movement in either the command stream or the shader counter permits
+another interval, subject to the retry cap. [Local decision
+point](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:654) |
+| 2.4 | The implementation is small and uses the registers defined for
+A5xx. Mesa reserves SP0, including in its older A5xx counter table. The
+material risk is that shader activity can also occur in a job that will
+never finish. The common watchdog limits the resulting delay. [A5xx
+register definitions](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/registers/adreno/a5xx.xml:1269) · [Mesa counter
+table](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-
+24.3.0/src/freedreno/perfcntrs/fd5_perfcntr.c#L329) |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 | Record: Blame traces the setter body and DCN 4.2’s root-only
-callback assignment to `d36771a03412`, which added FRL hardware
-programming and first appeared in v7.2. `5b7e4ad090f2` switched DCN 4.2
-to the shared DCN 3.5 setter in v7.3. |
-| 3.2 | Record: There is no `Fixes:` target. Ancestry checks
-independently place both commits in local `HEAD`. |
-| 3.3 | Record: `47c9c743ecc2` enabled HDMI stream root-clock
-optimization by default on DCN 4.2. `807d6345bc8e` ensured the upstream
-DTB clock was requested. Both are in this tree. Each addresses a
-different part of the sequence. |
-| 3.4 | Record: Charlene Liu authored the earlier source-selection and
-default-gating changes. Local `MAINTAINERS` lists Harry Wentland and Leo
-Li as AMD Display Core maintainers. |
-| 3.5 | Record: The helper, callback slot, register masks, and shared
-setter are present locally. File history and compilation identified no
-missing prerequisite or required companion patch. |
+| 3.1 | `b5f103ab98c77` introduced A5xx support. At that revision the
+common watchdog already recovered on a stationary outstanding fence. The
+driver first appeared in v4.10, whose device table includes A530. Blame
+attributes the current missing-callback fallback to `d73b1d02de085`,
+which introduced optional progress detection in v6.2. The later
+operations-table move, `491fadb2b818e`, did not introduce the failure. |
+| 3.2 | There is no `Fixes:` target. I checked the original driver and
+watchdog history directly. `d73b1d02de085` explicitly records that an
+earlier A5xx implementation was dropped over concerns about command-
+processor buffering. Its tested-by trailer applies to that earlier
+framework change. |
+| 3.3 | Recent local A5xx history includes `20f4f677801cc`, which guards
+GPMU register reads. Upstream, this candidate is patch 3/3 alongside
+`a43726b835b2b` for A2xx and `2c6eb25fecd71` for A3xx. Each sibling
+changes only its own GPU source file. |
+| 3.4 | Dmitry Baryshkov is a regular Adreno contributor, including the
+local A5xx GPMU fix and the two sibling progress callbacks. The checkout
+lists Rob Clark, the final signatory, as Adreno GPU maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:8278) |
+| 3.5 | The common callback, `struct msm_cp_state`, per-ring snapshot,
+bounded retries, MMIO helpers, and A5xx register definitions are present
+in v7.3.6. The candidate builds independently of the A2xx and A3xx
+changes. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | Record: `b4 dig` encountered archive errors. I recovered the
-original message from a lore mirror and matched its Git patch ID to the
-commit. The AMD archive subject search returned one revision. The
-42-message thread contained no patch-specific objection or change
-request. [Original submission](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150498.html) |
-| 4.2 | Record: The original headers show Ray Wu sent the patch to `amd-
-gfx` and copied both listed maintainers, reviewer Leo Chen, and tester
-Dan Wheeler. Wheeler reported testing the series on two APU and two
-discrete-GPU systems. His report includes HDMI configurations and FRL
-through adapters, without identifying a native DCN 4.2 reproduction.
-[Series test report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151054.html) |
-| 4.3 | Record: The commit and original submission contain no `Reported-
-by:` or bug-report link. I found no attributable user report, affected-
-user count, or reproduced symptom for this change. |
-| 4.4 | Record: This was patch 14 of 40 in an AMD Display Core batch.
-The adjacent submissions covered EDID tests and include cleanup. The
-local apply and compile checks establish that patch 14 stands alone
-here. [Series cover letter](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150486.html) |
-| 4.5 | Record: The retrieved thread contains no stable nomination or
-objection. Direct stable-list searches returned access errors, and
-indexed searches found no separate stable discussion. The wider stable-
-list history remains unverified. |
+| 4.1 | `b4 dig` matched the submission by patch ID. I found v1 and v2.
+The A5xx diff has the same patch ID in both and in the commit. No A5xx
+NAK, requested change, or stable nomination appeared in the retrieved
+thread. [v1 submission](https://lore.kernel.org/r/20260927-adreno-
+progress-v1-2-f0bbbd6a4ac7@oss.qualcomm.com) · [v2
+discussion](https://patchwork.freedesktop.org/patch/757302/) |
+| 4.2 | `b4 dig -w` confirmed that Rob Clark and listed Adreno reviewers
+Sean Paul, Konrad Dybcio, and Akhil P Oommen received the patch, along
+with `linux-arm-msm`, `dri-devel`, `freedreno`, and `linux-kernel`. The
+commit records Clark’s sign-off. Recipient status alone supplies no
+review or testing endorsement. |
+| 4.3 | The A530 evidence comes from the author’s named workload.
+Searching for the workload and A530 returned the two patch revisions.
+One other person, Nickolay Goppen, reported continuing SDM660 hangs and
+said he thought they were unrelated. The author directed that issue to
+Mesa and identified a separate GPMU fix. The exchange supplies no
+independent post-fix A530 result or affected-user count. [Discussion](ht
+tps://patchwork.freedesktop.org/patch/757302/#comment_1398303) ·
+[Separate GPMU fix](https://patchwork.freedesktop.org/series/174541/) |
+| 4.4 | The v2 cover letter identifies the series change as adding an
+A2xx patch. The identical A5xx patch IDs and disjoint sibling diffs
+confirm that patch 3 can be taken alone. [v2 cover
+letter](https://lore.kernel.org/r/20260930-adreno-
+progress-v2-0-3882f0fcd7b4@oss.qualcomm.com) |
+| 4.5 | Direct stable-archive queries returned HTTP 403. A stable-list
+mirror returned the older generic watchdog patch, and a second archive
+returned no exact-subject match. I found no candidate-specific technical
+objection or nomination in those results. Archive coverage is
+incomplete. [Stable archive mirror
+search](https://yhbt.net/lore/stable/?q=a5xx+hangcheck) |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths and semantics
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 | Record: The modified function is `dccg35_set_hdmistreamclk()`.
-The added function is `dccg42_set_hdmistreamclk_root_clock_gating()`. |
-| 5.2 | Record: Four sites call the stream setter through the function
-table: `enable_link_hdmi_frl()`,
-`hdmi_frl_set_preferred_link_settings()`, `dcn401_program_pix_clk()`,
-and `dce110_blank_stream()`. DCN 4.2 reaches the gating callback through
-`dcn42_root_clock_control()` and `dcn35_hdmistream_root_clock_control()`
-during power transitions. |
-| 5.3 | Record: The setter programs the gate overrides, the `DTBCLK_P`
-source, then the HDMI stream enable/source register. The new callback
-writes the root and local overrides in `DCCG_GATE_DISABLE_CNTL6` and
-`DCCG_GATE_DISABLE_CNTL3`. |
-| 5.4 | Record: An authorized DRM atomic modeset can reach AMD’s commit
-tail, `dc_commit_streams()`, hardware context application, and
-`link_set_dpms_on()`. For an FRL stream, successful link training
-reaches the setter immediately before `hdmi_frl_enable()`. The APU
-pixel-clock path also explicitly requires this clock before VPG register
-access. [FRL enable sequence](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2019) · [VPG clock
-requirement](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dce/dce_clock_source.c:1117) |
-| 5.5 | Record: The alternate DCN 3.5 HDMI enable implementation already
-disables gating before selecting the source. Its DP stream-clock
-counterpart follows the same order. `dccg35_create()` selects the table
-containing the affected setter. [Sibling
-implementations](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1188) ·
-[Active table selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:2802) |
+| 5.1 | The executable changes are in `a5xx_hw_init()` and the new
+`a5xx_progress()`. The adjacent `a5xx_get_rptr()` is unchanged. |
+| 5.2 | `msm_gpu_hw_init()` invokes the hardware-init operation. The
+hangcheck timer calls `hangcheck_handler()`, obtains the active ring,
+and calls `made_progress()` when the fence is outstanding and unchanged.
+That helper is the caller of the new callback. [Hardware-init
+dispatch](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:160) ·
+[Timer path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:639) |
+| 5.3 | The initialization hunk adds one `gpu_write()`. The callback
+uses `gpu_read64()`, `gpu_read()`, and `memcmp()`, then stores the two
+snapshots. The register map confirms adjacent low/high halves for both
+buffer bases and SP0. There is no allocation or lock acquisition in the
+added callback. |
+| 5.4 | The ordinary `MSM_GEM_SUBMIT` render ioctl queues a scheduler
+job. `msm_job_run()` calls `msm_gpu_submit()`, which submits the work
+and arms the timer. If recovery runs while the submission is still
+pending, it advances the active ring’s fence, calls `a5xx_recover()` to
+reset the GPU, and retires the presumed hung job. [Render
+ioctl](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_drv.c:804) ·
+[Scheduler](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) ·
+[Submission](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:793) ·
+[A5xx reset](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1011) |
+| 5.5 | Local A6xx code already compares per-ring command-processor
+snapshots and accounts for prefetched data. The upstream A2xx and A3xx
+siblings also sample command state. A5xx adds the shader signal needed
+for the reported single-packet wait. [A6xx
+implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-This checkout contains the affected setter, the root-only DCN 4.2
-callback, and the enabled DCN 4.2 gating default. [DCN 4.2 callback
-table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c:313) ·
-[Driver default](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:770)
-|
-| 6.2 | Record: `git apply --check --verbose` passed for all three
-files. The only difference between the upstream parent and local `HEAD`
-in those files is an unrelated allocation expression in
-`dccg42_create()`. Both patched translation units compiled as x86-64
-kernel objects in a temporary directory. |
-| 6.3 | Record: The local source still omits both corrections. The
-previous DTB-clock request, source-order fix, and default-gating change
-do not program the missing local gate at stream enable. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
+Makefile. Its A530 catalog entry selects `a5xx_gpu_funcs`, which omits
+`.progress`. Its common watchdog returns false for that missing
+callback. The failure mechanism is present. [A530 catalog
+entry](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a5xx_catalog.c:116) · [A5xx
+operations](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1822) |
+| 6.2 | **Clean apply.** Both target files have identical Git blob IDs
+at local HEAD and at the candidate’s parent. `git apply --check` passed.
+An isolated application compiled for arm64 with `CONFIG_DRM_MSM=m`, and
+the resulting object contains `a5xx_progress`. |
+| 6.3 | The local history and operations table show the common framework
+and hardware fault detection, with no equivalent A5xx software progress
+check. The separate GPMU guard discussed in review is present locally. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 | Record: **IMPORTANT** — AMD Display Core clock generation. The
-shared setter serves the DCN 3.5, 3.5.1, 3.6, and 4.2 resource paths.
-The replacement gating callback is specific to DCN 4.2. |
-| 7.2 | Record: The subsystem is active. The 20 most recent local AMD
-display commits include DCN 4.2 bandwidth work, HDMI connector fixes,
-and display timing corrections. |
+| 7.1 | **IMPORTANT, driver-specific.** The change affects Qualcomm
+Adreno A5xx GPU submission and recovery. The register programming and
+callback registration are confined to that GPU family. |
+| 7.2 | The latest 20 local MSM changes include fixes in A5xx, A6xx,
+A8xx, and display code. The subsystem is active, while the fence-only
+behavior on A5xx dates to the original driver. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 | Record: The affected population is users of AMD Display Core on
-the relevant hardware using HDMI FRL. The local build configuration
-disables `CONFIG_DRM_AMDGPU`, so object compilation was the extent of
-local testing. |
-| 8.2 | Record: The verified trigger is FRL stream setup or
-reconfiguration, including the successful-training path. Ordinary HDMI
-TMDS takes a separate branch. Userspace can reach the modeset path with
-DRM modesetting authority. The atomic ioctl enforces `DRM_MASTER`. Field
-frequency is unknown. [Signal dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2266) · [Ioctl
-permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) |
-| 8.3 | Record: **MEDIUM** on verified evidence. The driver leaves
-gating permitted where the encoder and VPG programming sequence requires
-an available stream clock. Neither the submission nor the test report
-establishes a blank screen, hang, or crash. |
-| 8.4 | Record: The benefit outweighs the low, hardware-specific
-regression risk. The fix enforces the required clock state on a normal
-display path. The remaining uncertainty is idle-power behavior after
-`REFCLK` selection, particularly on generations retaining the root-only
-power-down callback. |
+| 8.1 | The affected population is users of the MSM driver on A5xx
+hardware. A530 is the model with a documented example. Incidence on
+other A5xx models is unverified. |
+| 8.2 | The trigger is an outstanding submission that continues
+executing across a hangcheck sample without advancing the completion
+fence. An ordinary process with render-node access can submit this work.
+The evidence identifies a conformance workload but gives no frequency
+estimate for general use. |
+| 8.3 | **HIGH for the affected workload.** Recovery can discard valid
+GPU work and reset the device. The worker rechecks whether the
+submission is pending before acting. The documented failure is a GPU
+reset during computation. [Recovery worker](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:480) |
+| 8.4 | **High benefit for affected jobs, low regression risk.** SP0 is
+reserved and the common watchdog still recovers after three progress
+extensions with the same fence. Registering the callback also changes
+the nominal default sampling period from 500 ms to 250 ms. The retry cap
+limits the delay if shader activity persists during a genuine hang.
+[Watchdog constants](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.h:237) · [Timer
+initialization](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916)
+|
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** Evidence for backporting includes the reachable
-register-sequencing error, DCN 4.2’s enabled gating default, an existing
-implementation with the same enable order, independent review, series
-testing, clean application, and successful object builds. The evidence
-against is limited to the shared setter’s wider power-management effect
-and the absence of an isolated hardware test. The exact field symptom,
-incidence, and power impact remain unknown.
+**9.1 Record:** The named A530 failure, verified local recovery path,
+reserved counter, bounded retries, and clean arm64 build support
+backporting. The trade-off is a possible delay in recovering a genuinely
+stuck but active shader. Unresolved items are physical A530 post-fix
+validation, incidence across other A5xx models, and complete stable-list
+coverage.
 
-**9.2 Record:** The six requested criteria produce the following
-results. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.2 Record:** I applied the requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Register polarity and sibling
-implementation agree. AMD tested the series, and both patched objects
-compile locally. |
-| Fixes a real bug affecting users | PASS | Normal FRL enable reaches
-the incomplete sequence before the stream encoder starts. |
-| Important issue | PASS | Supplying the required clock for active
-display hardware is a functional correctness requirement. Severity is
-medium on the available evidence. |
-| Small and contained | PASS | +15/−2 in two implementation files and
-one driver-private header. |
-| No new feature or public API | PASS | Uses existing registers and an
-existing callback slot. |
-| Applies to this tree | PASS | All three hunks apply unchanged to
-v7.3.6. |
+| Obviously correct and tested | **PASS** | The patched object compiled.
+A controlled-register test of the actual callback and common retry
+helper passed for stationary samples, shader-only activity, command-only
+movement, and retry exhaustion. Hardware validation remains open. |
+| Fixes a real user-visible bug | **PASS** | The author identifies the
+A530 dispatch that resets. The local code explains the recovery decision
+and loss of unfinished work. |
+| Fixes an important issue | **PASS** | A valid GPU submission can be
+retired during a device reset. |
+| Small and contained | **PASS** | 29 additions across two A5xx files.
+The standard diff is 65 lines including context and headers. |
+| No new feature or public API | **PASS** | Implements an existing
+internal watchdog hook. The ioctl, UAPI, and configuration interfaces
+are unchanged. |
+| Applies to the local tree | **PASS** | Identical preimage blobs,
+successful apply check, and successful arm64 object build. |
 
-**9.3 Record:** This qualifies as a hardware-specific clock-sequencing
-correction for supported hardware.
+**9.3 Record:** No exception is needed. The patch qualifies as a driver
+correctness fix under the ordinary stable rules.
 
-**9.4 Record:** The local driver requires the HDMI stream clock at the
-point where its active implementation leaves gating permitted.
-Correcting that sequence justifies the backport independently of any
-unverified failure report.
+**9.4 Record:** The concrete cost of incorrectly resetting a working GPU
+outweighs the bounded delay this patch can introduce in genuine-hang
+recovery.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact upstream commit by path-limited subject search.
-Read the full Git message and trailers. |
-| 2 | Inspected `git show --patch`, `--numstat`, both callback bodies,
-and the register-field definitions. Confirmed polarity, ordering, file
-counts, and unconditional `REFCLK` behavior. |
-| 3 | Ran line-range blame, path-limited file and author histories,
-related-subject searches, and `merge-base --is-ancestor` against release
-tags and `HEAD`. Read the introducing and intermediate commits. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. After archive errors, retrieved
-the original raw email and full thread from a mirror. `git patch-id
---stable` matched `a2ac7508bac0` for the email and commit. Checked
-recipients, revision search, all thread replies, and Wheeler’s test
-report. Stable-specific archive searches remained inconclusive. |
-| 5 | Used Git and source searches because semcode was unavailable.
-Traced function tables, direct callers, modeset dispatch, FRL training,
-blanking, power control, and sibling enable implementations. |
-| 6 | Checked the version, Makefile, ancestry, file contents, and
-upstream-parent diff. Dry-applied the original Git diff, compiled
-temporary patched copies with Kbuild, and confirmed the new callback
-symbol with `nm`. The checkout’s driver files were unchanged. |
-| 7 | Checked `MAINTAINERS`, resource constructors, active function
-tables, and the 20-entry subsystem history. |
-| 8 | Checked FRL capability and signal dispatch, ioctl permissions,
-local configuration, and the `REFCLK` caller. User-visible failure,
-incidence, native DCN 4.2 test coverage, and measured idle power remain
-**unverified**. |
-| 9 | Compared the verified code, applicability, and testing evidence
-with the checkout’s stable-kernel rules. |
+| 1 | Checked `git describe HEAD`, the Makefile version, and HEAD SHA.
+Located the candidate by path-limited subject search and read its
+complete commit message and trailers. The project-specific memory
+directory was absent. |
+| 2 | Read every hunk with `git show --numstat --patch`, counted the
+standard diff, and checked the A5xx XML register definitions, the local
+SP reservation, and Mesa’s current and older counter tables. |
+| 3 | Ran line-range `git blame` on the A5xx source, private header, and
+common watchdog. Inspected original commits, historical A530
+registration, release-tag ancestry, path-limited file and author logs,
+the sibling diffs, and `MAINTAINERS`. Confirmed the framework is an
+ancestor of HEAD. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Compared v1,
+v2, and Git patch IDs. Read the saved thread, v1 mailbox, Patchwork
+comments, and separate GPMU series. Direct web fetches and some `b4`
+lookups failed with access or server errors. The mailbox, Patchwork, and
+mirror searches supplied the evidence reported above. |
+| 5 | Semcode was unavailable. Used path-limited `git grep` and source
+reads to trace render ioctl, scheduler, hardware initialization, GPU
+submit, timer, active-ring selection, recovery, and reset. Compared
+sibling implementations. |
+| 6 | Compared the candidate parent and HEAD blobs, searched local
+history for equivalent fixes, ran `git apply --check`, and applied the
+patch to isolated source files. Built `a5xx_gpu.o` with arm64 defconfig
+and confirmed the new symbol with `nm`. The working-tree driver files
+remained clean. |
+| 7 | Read MSM Kconfig, its Makefile, the A5xx catalog, the Adreno
+maintainer entry, and the last 20 local MSM changes. |
+| 8 | Checked render-node permissions, pending-submit recheck, fence
+advancement, reset, retirement, timer period, and retry limit. Compiled
+and ran the callback and common helper with controlled register inputs,
+including the missing-hook baseline. All assertions passed. No A530 was
+available for runtime testing. |
+| 9 | Compared the findings with `Documentation/process/stable-kernel-
+rules.rst`. The decision rests on the reported A530 failure, verified
+local code, and bounded behavior of the fix. |
 
 **YES**
 
- .../gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c |  1 +
- .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c | 14 +++++++++++++-
- .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h |  2 +-
- 3 files changed, 15 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 27 +++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.h |  2 ++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
-index 71903a6c63a0d..4fbd40b518cd6 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
-@@ -1661,6 +1661,7 @@ void dccg35_set_hdmistreamclk(
- {
- 	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 3974aaf6fd33f..16c7335c4b1f8 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -748,6 +748,9 @@ static int a5xx_hw_init(struct msm_gpu *gpu)
+ 	/* Select RBBM0 to countable 6 to get the busy status for devfreq */
+ 	gpu_write(gpu, REG_A5XX_RBBM_PERFCTR_RBBM_SEL_0, 6);
  
-+	dccg35_set_hdmistreamclk_rcg(dccg, 0, false);
- 	/* set the dtbclk_p source */
- 	dccg35_set_dtbclk_p_src(dccg, src, otg_inst);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
-index c2fa7fd56acf7..2f498daf8f2b6 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
-@@ -308,13 +308,25 @@ static void dccg42_init(struct dccg *dccg)
- 		}
- 	}
- }
-+void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable)
-+{
-+	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
++	/* Select SP0 to count ALU cycles for hangcheck progress detection */
++	gpu_write(gpu, REG_A5XX_SP_PERFCTR_SP_SEL_0, PERF_SP_ALU_WORKING_CYCLES);
 +
-+	if (!dccg->ctx->dc->debug.root_clock_optimization.bits.hdmistream && !enable) {
-+		DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE DISABLE = 0 bypassed", __func__);
-+		return;
-+	}
-+	REG_UPDATE(DCCG_GATE_DISABLE_CNTL6, HDMISTREAMCLK0_ROOT_GATE_DISABLE, enable ? 1 : 0);
-+	REG_UPDATE(DCCG_GATE_DISABLE_CNTL3, HDMISTREAMCLK0_GATE_DISABLE, enable ? 1 : 0);
+ 	/* Increase VFD cache access so LRZ and other data gets evicted less */
+ 	gpu_write(gpu, REG_A5XX_UCHE_CACHE_WAYS, 0x02);
  
-+	DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE_DISABLE = %d\n", __func__, enable ? 1 : 0);
+@@ -1730,6 +1733,29 @@ static uint32_t a5xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr = gpu_read(gpu, REG_A5XX_CP_RB_RPTR);
+ }
+ 
++static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
++	struct a5xx_gpu *a5xx_gpu = to_a5xx_gpu(adreno_gpu);
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read64(gpu, REG_A5XX_CP_IB1_BASE),
++		.ib2_base = gpu_read64(gpu, REG_A5XX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_A5XX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_A5XX_CP_IB2_BUFSZ),
++	};
++	u64 alu_cycles = gpu_read64(gpu, REG_A5XX_RBBM_PERFCTR_SP_0_LO);
++	bool progress;
++
++	/* The CP can stall on one packet while shaders keep running */
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state)) ||
++		   alu_cycles != a5xx_gpu->last_alu_cycles;
++
++	ring->last_cp_state = cp_state;
++	a5xx_gpu->last_alu_cycles = alu_cycles;
++
++	return progress;
 +}
++
+ static void check_speed_bin(struct device *dev)
+ {
+ 	struct nvmem_cell *cell;
+@@ -1843,6 +1869,7 @@ const struct adreno_gpu_funcs a5xx_gpu_funcs = {
+ 		.gpu_state_put = a5xx_gpu_state_put,
+ 		.create_vm = adreno_create_vm,
+ 		.get_rptr = a5xx_get_rptr,
++		.progress = a5xx_progress,
+ 	},
+ 	.init = a5xx_gpu_init,
+ 	.get_timestamp = a5xx_get_timestamp,
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+index 407bb950d3502..fb05f1ca3e81a 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+@@ -36,6 +36,8 @@ struct a5xx_gpu {
+ 	uint64_t preempt_iova[MSM_GPU_MAX_RINGS];
+ 	uint32_t last_seqno[MSM_GPU_MAX_RINGS];
  
- static const struct dccg_funcs dccg42_funcs = {
- 	.enable_hdmicharclk = dccg401_enable_hdmicharclk,
- 	.disable_hdmicharclk = dccg42_disable_hdmicharclk,
- 	.set_hdmistreamclk = dccg35_set_hdmistreamclk,
--	.set_hdmistreamclk_root_clock_gating = dccg35_set_hdmistreamclk_root_clock_gating,
-+	.set_hdmistreamclk_root_clock_gating = dccg42_set_hdmistreamclk_root_clock_gating,
- 	.update_dpp_dto = dccg35_update_dpp_dto,
- 	.dpp_root_clock_control = dccg35_dpp_root_clock_control,
- 	.get_dccg_ref_freq = dccg401_get_dccg_ref_freq,
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
-index ebd3cec1a9779..198dc7a6c71eb 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
-@@ -262,7 +262,7 @@ void dccg42_set_pixel_rate_div(
- 		enum pixel_rate_div unused);
- 
- void dccg42_trigger_dio_fifo_resync(struct dccg *dccg);
--
-+void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable);
- struct dccg *dccg42_create(
- 	struct dc_context *ctx,
- 	const struct dccg_registers *regs,
++	uint64_t last_alu_cycles;
++
+ 	atomic_t preempt_state;
+ 	spinlock_t preempt_start_lock;
+ 	struct timer_list preempt_timer;
 -- 
 2.53.0
 
