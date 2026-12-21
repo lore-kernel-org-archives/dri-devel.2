@@ -2,44 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D33608EA89
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D457606CC6E
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c03VgTbh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brxu+VDI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1476710EDF4;
-	Mon, 21 Dec 2026 17:18:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD2FE10F81F;
+	Mon, 21 Dec 2026 17:19:20 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88AED10F815
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D54D10F815;
+ Mon, 21 Dec 2026 17:19:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6F74C43219;
- Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB20E1F000DC;
- Mon, 21 Dec 2026 17:18:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 44772422B0;
+ Mon, 21 Dec 2026 17:19:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946E21F000D9;
+ Mon, 21 Dec 2026 17:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873521;
- bh=bDriP35Yf6QIQ01rl0R9AJgp6zJ40/LcTXEj1R29s2s=;
+ s=k20260515; t=1797873554;
+ bh=QWOItC9FoRfU9oxm+h9fsk7rbINEvrFMQIoMaesc5eA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=c03VgTbhEvtXG5nGBmiiUPQWwFardNjuDqw2gOo7M5WuAD8DswG8y5Bs7hLi64GZ1
- BnGB6uPPaaJxe9U024tD0QA541EFbL2jt1N3CzWrvRyiloDIGmVT0kW+c7y2/OrHxY
- yn7oaFfSraFVcP/n5WbJCN3cyyNuHAWgP+ZGp/dAO+xCAXK84sBihWH6xkoDgc6pqX
- y89YF33Abc4dDle2Kaq+lWcwmpMJl3bwsk7jI/OMhaqXGpcmLCCJmO0ESftgHQS98U
- ldglodjZ27+PiL/qMgKzX9oX+zT74Ze9orlL1cX1qy0CayoChGiq0cftEwzkUlWbCp
- 2mm45ocvaG0mg==
+ b=brxu+VDIV5/+MUi1SPe6r/ITfvajjvXCa4VKii77a2p2hpLXYgADuvGZmYK3I2d6n
+ LQm7tdOulubAgVqiXlI05UdfcuwjnS2mOCSln7f/y3TjEM2fYIomtzS3s+c/jR5B4m
+ YRyZSm+xkXgSjbuYCdvS1rkdUE5D+nQRl0/JiturrT/ZxpBgXJ3nUptZH+ut7R3RDJ
+ q0CwaVXhnm6NnYdRStDw+OtSMnJMxwCXQUH3RZV3+l4lS4G15DauU87fJBzHkMp5I6
+ Xnm0bt82r+WW6QU0ZXz29NNZfQZFU+/5j8dQHbnEZepcUzUaVLSF4iEx0BtlNt0CVr
+ Ks6ibEd4CJfvg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>,
- Asad Malik <asad.malik@arm.com>,
- Raveendra Talabattula <raveendra.talabattula@arm.com>,
- Liviu Dudau <liviu.dudau@arm.com>, Sasha Levin <sashal@kernel.org>,
- james.qian.wang@arm.com, mihail.atanassov@arm.com, brian.starkey@arm.com,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/komeda: Set display/writeback clone masks
-Date: Mon, 21 Dec 2026 11:51:30 -0500
-Message-ID: <20261221171316.1184659-175-sashal@kernel.org>
+Cc: Lijo Lazar <lijo.lazar@amd.com>, Mukul Joshi <mukul.joshi@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix kfd device lock during partition
+Date: Mon, 21 Dec 2026 11:51:47 -0500
+Message-ID: <20261221171316.1184659-192-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -61,387 +59,553 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vincenzo Frascino <vincenzo.frascino@arm.com>
+From: Lijo Lazar <lijo.lazar@amd.com>
 
-[ Upstream commit dc2f9f7fed1a8ea5290f9f60c6310d497e85e666 ]
+[ Upstream commit 09b336c57518f363eeca7d1e2f8da041fcb613ae ]
 
-Since commit 41b4b11da0215 ("drm: Add valid clones check"),
-all encoders attached to the same CRTC must advertise
-each other through possible_clones.
+The compute partition switch locked the kfd device, freed it during the
+pre-switch teardown, and then unlocked at the end - by which point
+adev->kfd.dev referenced the newly reinitialized device, so the unlock
+landed on the wrong object and the per-device lock was never balanced.
 
-Komeda creates one writeback connector per CRTC. Allow the writeback
-encoder to be cloned only with encoders that can drive the same CRTC,
-and update those encoders reciprocally.
+Add a dedicated prepare function to unwind and clean up kfd device.
+Don't use the global lock during teardown. A new device is created after
+partition switch; hence there is no need to do 'unlock' on a different
+object after the switch.
 
-Signed-off-by: Asad Malik <asad.malik@arm.com>
-Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
-Co-developed-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
-Signed-off-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260803142122.4127851-3-raveendra.talabattula@arm.com
+User is not supposed to run any process on the device during partition
+switch. Keep acquire/release semantics for init_complete so that the
+device remains unavailable for a process till its reinitialization is
+complete.
+
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The writeback-plus-display path on Komeda is rejected in this 7.3.6
-tree, and the patch is a small mask fix that restores it. It should be
-backported.
+**Backport `09b336c57518` to the checked-out v7.3.6 tree.** A successful
+compute-partition switch can leave two KFD counters at `-1`. Teardown
+decrements the global suspend counter even though the switch acquired
+only a per-device lock. After reprobe, the switch decrements the
+replacement device’s counter, which started at zero. The next KFD
+suspend can consequently skip process suspension. The patch fixes both
+accounting errors, applies cleanly, and builds against this checkout.
+[Local counter implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1124) · [Upstream diff](http
+s://git.kernel.org/linus/09b336c57518f363eeca7d1e2f8da041fcb613ae)
 
-This checkout is Linux 7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the
-Makefile, `git describe` reports `v7.3.6`). The commit is not in this
-history. The bug it fixes is.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amdgpu`, action `Fix`. The claimed intent
+is to correct KFD device locking across a compute-partition switch. |
+| 1.2 Tags | `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>`,
+`Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`, `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. These are the complete trailers. |
+| 1.3 Body | The author describes locking one KFD device, destroying it,
+then unlocking its replacement. The proposed fix separates partition
+teardown from driver removal and publishes the replacement’s readiness
+before a process can bind to it. The message gives no affected release,
+observed crash, or test result. |
+| 1.4 Hidden fix | The lock fix is explicit. Inspection also establishes
+a concrete consequence of the global decrement that the message does not
+spell out: it changes when suspend and resume act on KFD processes. |
 
-**Step 1.1.** Record: `[drm/komeda] [Set] display/writeback clone masks
-so encoders on one CRTC advertise each other.`
+## Phase 2 — Diff analysis
 
-The subject is not worded as “fix”, but the body describes a requirement
-the driver fails to meet.
+**2.1 Record:** Seven files under `drivers/gpu/drm/amd`, with 45
+additions and 24 deletions. The following inventory covers the changed
+functions, declarations, and control paths.
 
-**Step 1.2.** Tags in the commit text:
+| File | Added / removed | 2.2 Record: behavior before and after |
+|---|---:|---|
+| `amdgpu/amdgpu_amdkfd.c` | +19 / −0 | New
+`amdgpu_amdkfd_prepare_partition_switch()` checks the old device for
+users. On success it clears `adev->kfd.init_complete`, finalizes the old
+KFD, clears its pointer, and subtracts its VRAM contribution. A busy
+result returns before teardown. |
+| `amdgpu/amdgpu_amdkfd.h` | +6 / −0 | Declares the two new internal
+helpers and supplies the `kgd2kfd_device_fini()` stub for builds without
+KFD. |
+| `amdgpu/amdgpu_xcp.c` | +4 / −2 | `amdgpu_xcp_pre_partition_switch()`
+previously called ordinary removal and returned zero. It now calls
+partition preparation and propagates its error. |
+| `amdgpu/aqua_vanjaram.c` | +1 / −10 |
+`aqua_vanjaram_switch_partition_mode()` delegates the busy check to
+preparation, exits on failure, and drops the post-reprobe unlock. |
+| `amdgpu/soc_v1_0.c` | +1 / −10 | `soc_v1_0_switch_partition_mode()`
+makes the same three control-flow changes. |
+| `amdkfd/kfd_device.c` | +8 / −2 | `kgd2kfd_device_init()` publishes
+readiness with a release store after node initialization. The existing
+cleanup and free move into `kgd2kfd_device_fini()`. Ordinary
+`kgd2kfd_device_exit()` calls that helper and then performs its global
+unlock. |
+| `amdkfd/kfd_flat_memory.c` | +6 / −0 | `kfd_init_apertures()` acquire-
+loads the KFD readiness flag and skips an incomplete device before
+creating per-process device data. |
 
-- Signed-off-by: Asad Malik, Vincenzo Frascino, Raveendra Talabattula,
-  Liviu Dudau
-- Co-developed-by: Raveendra Talabattula
-- Reviewed-by: Liviu Dudau (Komeda maintainer, `MAINTAINERS`)
-- Link: `https://patch.msgid.link/20260803142122.4127851-3-
-  raveendra.talabattula@arm.com`
+**2.3 Record:** This is a lock-counter and object-lifetime bug.
+`kgd2kfd_check_and_lock_kfd()` increments the old object’s
+`kfd_dev_lock` and releases `kfd_processes_mutex` before returning. The
+defect concerns which counter is decremented. In particular, the code
+establishes neither a stuck mutex nor a dereference of the freed object
+at the final unlock. [Lock and unlock
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1529) · [AMDGPU unlock
+wrapper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:828)
 
-No `Fixes:`, no `Cc: stable`, no `Reported-by`, no `Tested-by`. That
-absence is expected for this review and is not a reason to reject the
-patch. No syzbot report.
+**2.4 Record:** The fix preserves the busy check, resource cleanup, VRAM
+accounting, and ordinary removal’s global unlock. It also distinguishes
+two readiness flags correctly: clearing the AMDGPU-side flag leaves the
+old KFD object’s own flag available to its cleanup routine. The main
+regression-sensitive area is process binding during reinitialization.
+The acquire/release pair covers publication of the new device’s
+initialized state. [Existing cleanup guard](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:980) · [Patch and
+review](https://lore.kernel.org/amd-
+gfx/20260909075121.598208-1-lijo.lazar@amd.com/)
 
-The lore copy is `[PATCH v2 2/2]`. The `-3` message id is the cover
-(`-1`) plus patch 1 (`-2`) plus this patch.
+## Phase 3 — Git history
 
-**Step 1.3.** Record: Since `41b4b11da0215` (“drm: Add valid clones
-check”), encoders attached to the same CRTC must list each other in
-`possible_clones`. Komeda has one writeback connector per CRTC and never
-sets those masks. Symptom: the core clone check rejects a display
-encoder and its writeback encoder on that CRTC. No stack trace, no
-version range, no reproduction steps in the message. Root cause, as
-stated by the author: the reciprocal clone mask is missing.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and release | `96f75f959446` changed partition locking from
+a global counter to a per-device counter while the switch continued to
+destroy and reprobe the device. It first appears in the v6.17 release
+cycle. `6cca686dfce7` later added the global decrement to device exit
+for hot-unplug support, first present in the v7.0 release cycle. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. I inspected the two
+introducing diffs identified by blame and verified their ancestry
+directly. |
+| 3.3 Related history | `9cb18287d8f1` added the Aqua Vanjaram switch,
+`f268cef77e86` extracted the common pre/post helpers, and `a93689613563`
+added the SoC v1.0 callbacks. All are in this checkout. The candidate
+was submitted as patch 1 of 2. |
+| 3.4 Author | Lijo Lazar authored the original Aqua Vanjaram switching
+code and has recent AMDGPU contributions. Local `MAINTAINERS` lists Alex
+Deucher as an AMDGPU maintainer and Felix Kuehling as KFD maintainer. |
+| 3.5 Dependencies | All helpers, counters, and callbacks used by the
+candidate exist locally. Patch 2, `b75fec1cdedb`, deletes two wrappers
+left unused by patch 1. The candidate builds independently. |
 
-**Step 1.4.** Record: This is a bug fix written as a setup change, not a
-disguised cleanup. It fills in a bitmask the atomic check now requires.
+## Phase 4 — Mailing-list research
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID and
+found one revision, posted September 9, 2026. Mukul Joshi asked about
+brace formatting and whether other readiness reads needed acquire
+semantics. Lazar explained that the check belongs before process
+binding. Joshi supplied his review. The retrieved thread contains no NAK
+or stable nomination. [Review thread](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20260909075121.598208-1-lijo.lazar%40amd.com/T/) |
+| 4.2 Recipients | `b4 dig -w` listed `amd-gfx`, Hawking Zhang, Alex
+Deucher, Felix Kuehling, Mukul Joshi, and Xiang Liu, along with the
+author. Joshi was the recorded reviewer. |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The retrieved discussion contains no independent incident report,
+hardware test result, or affected-user count. |
+| 4.4 Series | Patch 2 removes unused wrappers. It adds no locking or
+initialization logic needed by patch 1. [Companion
+patch](https://lore.kernel.org/amd-
+gfx/20260909075121.598208-2-lijo.lazar@amd.com/) |
+| 4.5 Stable history | The stable-list mirror returned no exact-subject
+match. A broader search found discussion of `45da20e00d5d`, which checks
+for outstanding KFD process cleanup before switching. That fix is
+present locally and addresses a different failure. [Related stable-list
+discussion](https://lore-
+kernel.gnuweeb.org/stable/20251111004552.140560559@linuxfoundation.org/)
+|
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c`. About +33
-lines in `komeda_wb_connector_add()`. No other functions. Single-file,
-init-path only.
+## Phase 5 — Code semantics and reachability
 
-**Step 2.2.** Record: Before, writeback init allocates the connector,
-calls `drm_writeback_connector_init()` with `possible_crtcs =
-BIT(drm_crtc_index())`, and leaves `possible_clones` at 0. After, it
-sets the writeback encoder’s `possible_clones` to its own bit, then for
-every other encoder whose `possible_crtcs` includes this CRTC, ORs that
-encoder into the writeback mask and ORs both bits into that encoder’s
-mask. Display scanout without writeback is unchanged except that the
-display encoder’s mask gains the writeback bit.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Eight implementation functions are added or changed,
+as listed in Phase 2. The header also gains the configuration stub. |
+| 5.2 Callers | Both hardware switch callbacks call common XCP
+preparation. With the patch, preparation calls the new AMDGPU helper,
+which calls KFD finalization. Ordinary device exit also calls
+finalization. The AMDGPU device-init wrapper calls
+`kgd2kfd_device_init()` during bring-up and reprobe. `create_process()`
+calls `kfd_init_apertures()`. |
+| 5.3 Callees | The busy check consults per-device process accounting
+under `kfd_processes_mutex`. Finalization cleans nodes, doorbells, GTT
+resources, and the old object. Reprobe allocates a zeroed `kfd_dev`.
+Initialization registers topology nodes before publishing completion,
+which explains why process enumeration needs the readiness check. |
+| 5.4 Reachability | The `current_compute_partition` sysfs store reaches
+`amdgpu_xcp_switch_partition_mode()` and then the platform callback
+under `xcp_lock`. On the process side, opening `/dev/kfd` reaches
+`kfd_create_process()`, `create_process()`, and aperture setup. These
+are process-context paths. [Sysfs store](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:1643) · [KFD
+open](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:193) |
+| 5.5 Similar paths | Both platform implementations contain the same
+wrong-object unlock. Ordinary device removal is a distinct caller that
+uses the global unlock. Splitting finalization lets each caller retain
+its intended accounting. |
 
-**Step 2.3.** Record: Logic/correctness fix. Category is a missing
-hardware capability advertisement, not a leak, race, or memory-safety
-bug.
+## Phase 6 — Applicability to the checkout
 
-What is broken in this tree:
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `HEAD` is `1a0388846138`, exactly `v7.3.6`. Both
+platform callbacks lock before teardown and unlock after reprobe. Common
+teardown reaches `kgd2kfd_unlock_kfd(NULL)`. [Aqua
+Vanjaram](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c:395) · [SoC
+v1.0](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c:705) ·
+[Global decrement on exit](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:996) |
+| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
+accepted all seven files, including both SoC v1.0 hunks despite their
+line offsets. The unmodified patch compiled against an isolated copy of
+this `HEAD`. |
+| 6.3 Equivalent fix | The local process-count check, disconnect cleanup
+(`6a0eed6acab0`), and mapping-clear guard (`7f9caa70aef0`) leave the two
+erroneous decrements in place. I found no equivalent local fix. |
 
-1. `drm_atomic_check_valid_clones()`
-   (`drivers/gpu/drm/drm_atomic_helper.c`) returns `-EINVAL` when
-   `possible_clones` is non-zero and does not cover every encoder in
-   `crtc_state->encoder_mask`. A zero mask is skipped.
-2. `drm_mode_config_validate()` runs from `drm_dev_register()` because
-   `komeda_kms_driver` has no `.load`. `fixup_encoder_possible_clones()`
-   turns a 0 mask into “self only”.
-3. The display encoder is created in `komeda_crtc_add()` with
-   `possible_crtcs = drm_crtc_mask(crtc)` and `possible_clones` left 0.
-   `__drm_encoder_init()` does not clear `possible_crtcs` (the `memset`
-   is in `drm_encoder_cleanup()`).
-4. `set_best_encoder()` puts every attached connector’s encoder into
-   `crtc_state->encoder_mask`. Display plus writeback on one CRTC is two
-   bits. After the fixup, neither mask contains the other, so the check
-   fails.
-5. `komeda_kms_check()` always calls
-   `drm_atomic_helper_check_modeset()`, which calls the clone check
-   whenever `drm_atomic_crtc_needs_modeset()` is true (mode, active, or
-   connectors changed). Enabling writeback changes the connector set.
+## Phase 7 — Subsystem context
 
-`komeda_wb_encoder_atomic_check()` already rejects writeback on an
-inactive CRTC, so the useful case is writeback of an active display
-pipeline. That is the case this check rejects.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for AMD GPU compute. The initiating
+operation is hardware-specific, while the damaged global counter is
+shared by KFD suspend and resume. |
+| 7.2 Activity | The most recent 20 AMD DRM changes include GPU power
+management, queue, display, and driver fixes. Blame and release ancestry
+establish the age of this bug independently of that recent activity. |
 
-**Step 2.4.** Record: The fix matches the rule in
-`validate_encoder_possible_clones()`: non-zero masks must include the
-encoder itself, and the relationship must be reciprocal. Komeda has one
-display encoder per CRTC (`komeda_kms_setup_crtcs()` /
-`komeda_crtc_add()`), so the loop does not have to make two display
-encoders clones of each other. It runs after
-`drm_writeback_connector_init()`, so `drm_encoder_mask()` is valid, and
-before `drm_dev_register()`, so the later fixup will not overwrite a
-non-zero mask. Regression risk is low: normal single-encoder scanout
-still passes, and cross-CRTC encoders are skipped because their
-`possible_crtcs` do not overlap.
+## Phase 8 — Impact and risk
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems using KFD on AMD hardware that supports
+the affected compute-partition callbacks. The switch path requires
+initialized KFD to set `AMDGPU_XCP_OPS_KFD`. |
+| 8.2 Trigger | A successful change to a different supported partition
+mode suffices. The sysfs attribute is owner-writable (`0644`) where
+switching is supported. An ordinary unprivileged KFD open reaches
+aperture creation. No timing race is required for the counter imbalance,
+and deployment frequency is unverified. |
+| 8.3 Severity | **HIGH for KFD correctness.** Starting from a balanced
+global count of zero, partition teardown takes it to `-1`. A subsequent
+first suspend increments it to zero, missing the `== 1` condition that
+calls `kfd_suspend_all_processes()`. The corresponding resume can reach
+the existing negative-counter warning. These are consequences verified
+from control flow. A field crash, hang, or data loss was not verified.
+[Suspend and resume conditions](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1116) |
+| 8.4 Trade-off | High benefit on affected systems, with low-to-moderate
+regression risk. The patch fixes deterministic counter damage and
+retains the ordinary removal path. The residual uncertainty is hardware
+behavior during reconfiguration and concurrent process creation. |
 
-**Step 3.1.** Record: `git blame` on `komeda_wb_connector_add()` shows
-the writeback connector path from `5d51f6c0da1b5` (2019-05-23, James
-Qian Wang). `possible_crtcs` for the writeback encoder was narrowed to
-one CRTC in `57b8280a0a416` (2022). The clone check that makes the
-missing mask fatal is `41b4b11da0215` (2025-01-08). `git merge-base
---is-ancestor 41b4b11da0215 HEAD` succeeds, so that check is in this
-tree.
+## Phase 9 — Synthesis and stable criteria
 
-**Step 3.2.** Record: No `Fixes:` tag. The commit the message cites,
-`41b4b11da0215`, is present. It only adds the check; it does not update
-Komeda.
+**9.1 Record:** The local code, release ancestry, independent review,
+clean application, compilation, and isolated lifecycle tests support
+backporting. The considerations against are the seven-file
+synchronization change, the literal patch-size rule, and the lack of a
+hardware run. The recommendation rests on the demonstrated accounting
+failure.
 
-**Step 3.3.** Record: Recent Komeda history includes the sibling
-`ffe01b8069f01` (“drm/komeda: Fix bits parsing of GLB_CORE_ID”), already
-in this tree, plus older writeback and logging fixes. Nothing else sets
-`possible_clones` under `drivers/gpu/drm/arm/display/komeda/`. The same
-class of fix is already in this tree for VKMS: `934452cbb16e1`
-(“drm/vkms: Add writeback encoders as possible clones”), an ancestor of
-HEAD. Its message says writeback capture broke when `41b4b11da0215`
-landed because `possible_clones` was left as self-only. Komeda is the
-same shape.
+| 9.2 Record: stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Counter ownership follows
+directly from the code. The affected objects compiled, and isolated
+tests exercised success and failure paths. Hardware validation remains
+unverified. |
+| Fixes a real user-affecting bug | **PASS** | A supported
+administrative operation leaves shared KFD suspend accounting
+inconsistent. |
+| Important issue | **PASS** | The incorrect count can suppress KFD
+process suspension and reach a resume warning. |
+| Small and contained | **FAIL** under the literal documented size limit
+| The change is functionally contained and edits 69 lines. With standard
+three-line context, the hunks contain 157 lines, exceeding the local
+document’s 100-line limit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| No new feature or public API | **PASS** | The new helpers are driver-
+internal. The existing sysfs and KFD interfaces are preserved. |
+| Applies to this tree | **PASS** | All hunks apply without edits.
+Builds passed with KFD enabled and disabled. |
 
-**Step 3.4.** Record: Author of the committed text is Vincenzo Frascino,
-with Raveendra Talabattula as co-developer. Liviu Dudau, the listed
-Komeda maintainer, reviewed it and applied it. Talabattula’s other
-Komeda commit in this tree is the unrelated `GLB_CORE_ID` parse fix.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-only,
+or documentation exception applies.
 
-**Step 3.5.** Record: Standalone. Series patch 1/2 only changes
-`MALIDP_CORE_ID_*` in `malidp_product.h` and is already applied here as
-`ffe01b8069f01`. This patch does not depend on it. `drm_crtc_mask`,
-`drm_encoder_mask`, and `drm_for_each_encoder` all exist. The
-surrounding function still uses `kzalloc_obj()`, so the patch context
-matches this tree.
+**9.4 Record:** The demonstrated suspend-accounting failure warrants
+taking the complete fix on v7.3.6 despite its context-inclusive size.
+The companion cleanup is unnecessary.
 
-## Phase 4: Mailing list
+## Verification
 
-`b4 dig -c <sha>` was not run: this commit object is not in HEAD, so
-there is no local SHA to digest. The thread was taken from the lore raw
-mbox for `20260803142122.4127851-1-raveendra.talabattula@arm.com`.
-
-**Step 4.1.** Record: https://lore.kernel.org/dri-
-devel/20260803142122.4127851-1-raveendra.talabattula@arm.com/ (v2, 3 Aug
-2026). Cover letter: “DRM clone-mask validation can reject Komeda
-display + writeback configurations.” v2 changes, from the cover: drop a
-global encoder walk in favor of per-CRTC setup, and include each
-encoder’s own bit. Liviu Dudau replied the same day, asked to drop one
-paragraph that referred to unmerged code, gave `Reviewed-by`, and said
-he would push it to drm-misc-next. Vincenzo Frascino agreed. No NAK. No
-`Cc: stable` suggestion. The committed message matches that edit.
-
-**Step 4.2.** Record: Recipients on the cover include Liviu Dudau,
-Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann, David Airlie,
-Simona Vetter, and the Komeda authors. The maintainer reviewed this
-patch.
-
-**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by` link. The
-report is the authors’ description of the check rejecting
-display+writeback. No user count is available.
-
-**Step 4.4.** Record: v2 is two independent patches. Patch 1 is already
-in this tree. Patch 2 is this commit. v1 itself was not retrieved; the
-cover letter is the record of what review changed.
-
-**Step 4.5.** Record: No stable-list discussion was retrieved (lore HTML
-search is blocked by the anti-bot page; the raw thread has no stable
-nomination).
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: Only `komeda_wb_connector_add()` is modified.
-
-**Step 5.2.** Record: Caller is `komeda_kms_add_wb_connectors()`, called
-once from `komeda_kms_attach()` during probe, only when
-`kcrtc->master->wb_layer` is set. Not an interrupt or syscall hot path.
-The masks are then read on later atomic commits by
-`drm_atomic_check_valid_clones()`.
-
-**Step 5.3.** Record: The new code calls `drm_crtc_mask()`,
-`drm_encoder_mask()`, and `drm_for_each_encoder()`. The existing
-function still calls `drm_writeback_connector_init()` and
-`drm_connector_helper_add()`.
-
-**Step 5.4.** Record: Reachable from userspace. `DRM_IOCTL_MODE_ATOMIC`
-goes through `komeda_kms_check()` → `drm_atomic_helper_check_modeset()`
-→ `drm_atomic_check_valid_clones()`. Attaching the writeback connector
-to an active CRTC that already has the pipeline encoder sets both bits
-in `encoder_mask`. Needs DRM master (the compositor), not an arbitrary
-unprivileged process.
-
-**Step 5.5.** Record: VKMS in this tree already does the same reciprocal
-writeback/display clone setup (`vkms_output.c`, `vkms_writeback.c`). No
-other Komeda encoder sets `possible_clones`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is here.
-`komeda_wb_connector_add()` does not set `possible_clones`. The clone
-check and the zero-mask fixup are both in this tree. The bug has been
-live here since the clone check was merged (January 2025), on writeback
-support that dates to 2019. `CONFIG_DRM_KOMEDA` is the Arm Komeda/D71
-driver (`drivers/gpu/drm/arm/display/Kconfig`).
-
-**Step 6.2.** Record: Clean apply expected. The function body matches
-the patch context, including `kzalloc_obj()`.
-
-**Step 6.3.** Record: `git log --grep='writeback clone' --
-drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c` is empty. No
-other fix for this bug is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: DRM KMS, Arm Komeda. Criticality: PERIPHERAL (one
-display IP), but it is a real modeset driver, not staging.
-`CONFIG_DRM_KOMEDA` depends on `DRM && OF && COMMON_CLK`.
-
-**Step 7.2.** Record: Still maintained. This tree has Linlon-D6 support
-and the November 2026 `GLB_CORE_ID` backport. Not a dead driver.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific. Users of Komeda pipelines that
-expose a writeback layer (`wb_layer`). Primary scanout without writeback
-keeps working.
-
-**Step 8.2.** Record: Deterministic, not a race. Any modeset that places
-the pipeline encoder and the writeback encoder on the same CRTC fails.
-That is the normal screenshot/capture-while-scanning-out case. Writeback
-alone, with only one encoder in the mask, still passes the self-only
-check. A session with DRM master can trigger it; it is not an
-unprivileged privilege-escalation bug.
-
-**Step 8.3.** Record: Failure mode is
-`drm_atomic_helper_check_modeset()` returning `-EINVAL`. The commit is
-rejected. No oops, hang, corruption, or info leak. Severity: MEDIUM as a
-kernel bug class, and a hard break of an existing hardware feature.
-
-**Step 8.4.** Record: Benefit is restoring writeback-plus-display on
-this hardware. Risk is low: one function, bitmask only, maintainer-
-reviewed, same pattern as the VKMS fix already in this tree. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting:
-
-- The failure is deterministic and present in 7.3.6.
-- It breaks the writeback use the driver itself requires an active CRTC
-  for.
-- The same regression was already fixed for VKMS in this tree.
-- The patch is small, local, and matches the core’s own clone-mask
-  rules.
-- The Komeda maintainer reviewed it. The series partner patch is
-  unrelated and already applied. The code applies as written.
-
-Against:
-
-- Not a crash, deadlock, corruption, or security bug.
-- No user `Reported-by` and no `Tested-by`.
-- Only Komeda writeback users hit it. Display without writeback still
-  works.
-- `possible_clones` is visible to userspace; the change corrects that
-  advertisement rather than adding an API.
-
-Unresolved: the mainline SHA of this patch was not located in HEAD (the
-sibling upstream commit `ec902de02217` is in the object store but is not
-an ancestor). v1 mail was not fetched. No stable-list thread was found.
-
-Stable rules checklist:
-
-1. Obviously correct and tested? PASS on inspection against
-   `drm_atomic_check_valid_clones()` and
-   `validate_encoder_possible_clones()`. Maintainer reviewed. No
-   separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Display plus writeback
-   atomic commits fail with `-EINVAL`.
-3. Important? PASS as an “oh, that’s not good” functional break of
-   existing hardware behavior, not as a panic or security fix.
-4. Small and contained? PASS. About 33 lines, one function.
-5. No new features or APIs? PASS. Sets an existing encoder field.
-6. Applies to this tree? PASS. The function and helpers are here; the
-   cited clone check is here.
-
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as a straight bug fix.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, exact tag, and
+`HEAD`. Read the upstream commit object and all trailers. The older
+local `master` search missed the subject; the path-limited
+`origin/master` search identified `09b336c57518`. |
+| 2 | Read the full diff and parent implementations. `git show
+--numstat` confirmed +45/−24. Counted 69 changed lines and 157 hunk
+lines with three-line context. `checkpatch.pl` reported no diagnostics
+on the diff. |
+| 3 | Ran range-limited blame on all seven files, inspected the
+introducing diffs, and checked ancestry against release tags and `HEAD`.
+Reviewed path-limited file, author, dependency, and follow-up history. |
+| 4 | Ran `b4 dig -c` and separately `-a`, `-w`, and `-m`. The installed
+version rejected combining those options. The separate commands
+succeeded and yielded a five-message thread. Direct lore web access
+failed; the retrieved mbox and public mirrors supplied the discussion
+and stable-search results. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
+inspection to trace sysfs dispatch, platform callbacks, device
+allocation and cleanup, topology registration, process creation, and
+counter consumers. |
+| 6 | Ran the clean-apply check, applied the candidate in a temporary
+source tree, and verified all six changed C objects with
+`CONFIG_HSA_AMD=y` and all four applicable AMDGPU objects with KFD
+disabled. The first scratch build lacked a SELinux host-tool header;
+restoring the headers from the same `HEAD` resolved it. Checked emitted
+objects and helper symbols. The seven working-tree files had no diff. |
+| 7 | Read the AMD KFD and AMDGPU `MAINTAINERS` entries and the 20 most
+recent path-limited AMD DRM commits. |
+| 8 | Inspected sysfs permissions, flag guards, zero allocation, counter
+comparisons, and suspend/resume branches. Ran a userspace harness using
+five actual patched lifecycle functions with mocked KFD operations. It
+passed absent-device, flag-clear, busy, successful teardown/reprobe,
+ordinary removal, and failed-reinitialization cases. |
+| 9 | Compared the findings against the checked-out stable rules.
+**Unverified:** an end-to-end partition switch, concurrent binding on
+hardware, and field incidence. This host exposed neither `/dev/kfd` nor
+the partition-switch sysfs attribute. |
 
 **YES**
 
- .../arm/display/komeda/komeda_wb_connector.c  | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c   | 19 +++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h   |  6 ++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c      |  6 ++++--
+ drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c   | 11 +----------
+ drivers/gpu/drm/amd/amdgpu/soc_v1_0.c        | 11 +----------
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c      | 10 ++++++++--
+ drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c |  6 ++++++
+ 7 files changed, 45 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-index 41cc3e080dc9c..4872253a24498 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-@@ -143,12 +143,17 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
- 	struct komeda_wb_connector *kwb_conn;
- 	struct drm_writeback_connector *wb_conn;
- 	struct drm_display_info *info;
-+	struct drm_encoder *encoder;
-+	struct drm_encoder *wb_encoder;
- 	u32 *formats, n_formats = 0;
-+	u32 crtc_mask;
- 	int err;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+index 6e5709e641c26..5f4b31a03da9e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+@@ -245,6 +245,25 @@ void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev)
+ 	}
+ }
  
- 	if (!kcrtc->master->wb_layer)
- 		return 0;
- 
-+	crtc_mask = drm_crtc_mask(&kcrtc->base);
++int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev)
++{
++	struct kfd_dev *kfd = adev->kfd.dev;
++	int r;
 +
- 	kwb_conn = kzalloc_obj(*kwb_conn);
- 	if (!kwb_conn)
- 		return -ENOMEM;
-@@ -176,6 +181,34 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
- 		return err;
++	if (!kfd)
++		return 0;
++	r = kgd2kfd_check_and_lock_kfd(kfd);
++	if (r)
++		return r;
++
++	adev->kfd.init_complete = false;
++	kgd2kfd_device_fini(kfd);
++	adev->kfd.dev = NULL;
++	amdgpu_amdkfd_total_mem_size -= adev->gmc.real_vram_size;
++
++	return 0;
++}
++
+ void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
+ 		const void *ih_ring_entry)
+ {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+index 8e0b3db5c15eb..71636d7b38a9c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+@@ -177,6 +177,7 @@ void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
+ void amdgpu_amdkfd_device_probe(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_device_init(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev);
++int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev);
+ int amdgpu_amdkfd_check_and_lock_kfd(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_unlock_kfd(struct amdgpu_device *adev);
+ int amdgpu_amdkfd_submit_ib(struct amdgpu_device *adev,
+@@ -451,6 +452,7 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf);
+ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 			 const struct kgd2kfd_shared_resources *gpu_resources);
+ void kgd2kfd_device_exit(struct kfd_dev *kfd);
++void kgd2kfd_device_fini(struct kfd_dev *kfd);
+ void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc);
+ int kgd2kfd_resume(struct kfd_dev *kfd, bool resume_proc);
+ void kgd2kfd_suspend_process(struct kfd_dev *kfd);
+@@ -505,6 +507,10 @@ static inline void kgd2kfd_device_exit(struct kfd_dev *kfd)
+ {
+ }
+ 
++static inline void kgd2kfd_device_fini(struct kfd_dev *kfd)
++{
++}
++
+ static inline void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc)
+ {
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+index b15af318784b5..f4bfaf5e1e26b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+@@ -689,14 +689,16 @@ void amdgpu_xcp_update_supported_modes(struct amdgpu_xcp_mgr *xcp_mgr)
+ 
+ int amdgpu_xcp_pre_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
+ {
++	int ret = 0;
++
+ 	/* TODO:
+ 	 * Stop user queues and threads, and make sure GPU is empty of work.
+ 	 */
+ 
+ 	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_device_fini_sw(xcp_mgr->adev);
++		ret = amdgpu_amdkfd_prepare_partition_switch(xcp_mgr->adev);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ int amdgpu_xcp_post_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
+diff --git a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+index cddfe4015f531..699e797679ec8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
++++ b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+@@ -391,15 +391,9 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 		!adev->in_suspend)
+ 		flags |= AMDGPU_XCP_OPS_KFD;
+ 
+-	if (flags & AMDGPU_XCP_OPS_KFD) {
+-		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
+-		if (ret)
+-			goto out;
+-	}
+-
+ 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
+ 	if (ret)
+-		goto unlock;
++		goto out;
+ 
+ 	num_xcc_per_xcp = __aqua_vanjaram_get_xcc_per_xcp(xcp_mgr, mode);
+ 	if (adev->gfx.funcs->switch_partition_mode)
+@@ -413,9 +407,6 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
+ 	if (!ret)
+ 		__aqua_vanjaram_update_available_partition_mode(xcp_mgr);
+-unlock:
+-	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_unlock_kfd(adev);
+ out:
+ 	return ret;
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+index 90d750d660b17..9bcbd262574b6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+@@ -707,15 +707,9 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	if (adev->kfd.init_complete && !amdgpu_in_reset(adev))
+ 		flags |= AMDGPU_XCP_OPS_KFD;
+ 
+-	if (flags & AMDGPU_XCP_OPS_KFD) {
+-		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
+-		if (ret)
+-			goto out;
+-	}
+-
+ 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
+ 	if (ret)
+-		goto unlock;
++		goto out;
+ 
+ 	num_xcc_per_xcp = __soc_v1_0_get_xcc_per_xcp(xcp_mgr, mode);
+ 	if (adev->gfx.imu.funcs &&
+@@ -729,9 +723,6 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
+ 	if (!ret)
+ 		__soc_v1_0_update_available_partition_mode(xcp_mgr);
+-unlock:
+-	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_unlock_kfd(adev);
+ out:
+ 	return ret;
+ }
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index 43029b2022c02..b30f72fda2ff9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -952,7 +952,8 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 
+ 	svm_range_set_max_pages(kfd->adev);
+ 
+-	kfd->init_complete = true;
++	/* Release pairs with the acquire in kfd_init_apertures(). */
++	smp_store_release(&kfd->init_complete, true);
+ 	dev_info(kfd_device, "added device %x:%x\n", kfd->adev->pdev->vendor,
+ 		 kfd->adev->pdev->device);
+ 
+@@ -977,7 +978,7 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 	return kfd->init_complete;
+ }
+ 
+-void kgd2kfd_device_exit(struct kfd_dev *kfd)
++void kgd2kfd_device_fini(struct kfd_dev *kfd)
+ {
+ 	if (kfd->init_complete) {
+ 		/* Cleanup KFD nodes */
+@@ -991,6 +992,11 @@ void kgd2kfd_device_exit(struct kfd_dev *kfd)
  	}
  
-+	wb_encoder = &wb_conn->encoder;
+ 	kfree(kfd);
++}
 +
-+	/*
-+	 * The writeback connector is associated with a single CRTC. Make its
-+	 * encoder clone-compatible only with encoders that can drive that CRTC.
-+	 *
-+	 * possible_clones must contain the encoder's own bit whenever it is
-+	 * non-zero. Add both the encoder itself and the writeback encoder when
-+	 * updating the reciprocal clone relationship.
-+	 */
-+	wb_encoder->possible_clones = drm_encoder_mask(wb_encoder);
-+
-+	drm_for_each_encoder(encoder, &kms->base) {
-+		u32 encoder_mask;
-+
-+		if (encoder == wb_encoder)
-+			continue;
-+
-+		if (!(encoder->possible_crtcs & crtc_mask))
-+			continue;
-+
-+		encoder_mask = drm_encoder_mask(encoder);
-+
-+		wb_encoder->possible_clones |= encoder_mask;
-+		encoder->possible_clones |= encoder_mask |
-+					    drm_encoder_mask(wb_encoder);
-+	}
-+
- 	drm_connector_helper_add(&wb_conn->base, &komeda_wb_conn_helper_funcs);
++void kgd2kfd_device_exit(struct kfd_dev *kfd)
++{
++	kgd2kfd_device_fini(kfd);
  
- 	info = &kwb_conn->base.base.display_info;
+ 	/* after remove a kfd device unlock kfd driver */
+ 	kgd2kfd_unlock_kfd(NULL);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
+index 04c5e26f01ed9..da61d939b35c1 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
+@@ -396,6 +396,12 @@ int kfd_init_apertures(struct kfd_process *process)
+ 			continue;
+ 		}
+ 
++		/* acquire pairs with the release in kgd2kfd_device_init() */
++		if (!smp_load_acquire(&dev->kfd->init_complete)) {
++			id++;
++			continue;
++		}
++
+ 		pdd = kfd_create_process_device_data(dev, process);
+ 		if (!pdd) {
+ 			dev_err(dev->adev->dev,
 -- 
 2.53.0
 
