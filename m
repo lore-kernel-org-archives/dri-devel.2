@@ -2,73 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963CE606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB12C606A330
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpUsYdHm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FH1fk7bF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0626B10EE97;
-	Mon, 21 Dec 2026 19:38:45 +0000 (UTC)
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
- [209.85.218.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5921A10EE97
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 19:38:38 +0000 (UTC)
-Received: by mail-ej1-f49.google.com with SMTP id
- a640c23a62f3a-c56c646b924so17376266b.3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:38:38 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3D3A310F9D4;
+	Mon, 21 Dec 2026 19:38:52 +0000 (UTC)
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com
+ [209.85.218.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B47210F9D2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 19:38:40 +0000 (UTC)
+Received: by mail-ej1-f41.google.com with SMTP id
+ a640c23a62f3a-c5690bc00e9so21306966b.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:38:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797881917; x=1798486717; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=LcL/Ylzz+ThYwRls3whuWHJmLPY7uAzcEFgQxN9So+Y=;
- b=RpUsYdHmBY9OPezYTJ3QcVu43iUZywEnhMgG/8SzlsO+5ryXL32vVJQz42j4nyTbQp
- h4EI6aFpVNZau2vdccWVwOa//HZehZYNUGRxf0hGpHTBvKcTGciARnLi/eu0QHht8PHz
- 1guY8v+afPDFLMpGch34mhLptitG98SuSL2Z4mE6sLR3Vc3FHgZ811PQ0ANwoBJV5FYK
- LbtMNCQ7rDrOR5oGkOSh2RuPMmEP/S/Bz7Nsdyo5oDdvhCH0Y8ntJj/PPmzXvm+8YLW1
- vmXpVDAA58Gq92F99hEPf4oTcFDGNsKgawQKCq4afS9ieh89z69M1UMxZLvJ3S3tJ7si
- Q4RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797881917; x=1798486717;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797881919; x=1798486719; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=LcL/Ylzz+ThYwRls3whuWHJmLPY7uAzcEFgQxN9So+Y=;
- b=WXfyfiVIFbYU53RT+1YGqchlyTkdQPcOV5ALmTHhp/jLD1hI1b7owdQ8fIfRhyTM/G
- S0dtIKD8jgRKfe0CDaTn/55aRHLLoiG216Q6FxmCrcHsTnWxHHcw/RC+yOysd7U+LUUt
- KiU2d2L3Usp/esZ2igUieLdMpkuWQ/iBIH/G6nVge63zYywNdCShIKluY1mLrp/udAn6
- Fd9Jmxnc5Md4SBEc8IfECdjPixlEzdmAqAyqCdjJuP07ARb2NDI7DpgVSefx58C0vO4d
- tkABjt0Btr/OC9S1u/p7RrImqL3z+deYfbL+5KRGqFwse+2yYUyvwQ5X/cSVqVRRV//o
- RJkA==
+ bh=cz7oSw9n69SeA+2nP0kl7zFlGyE9L/vYDLqwS760I0s=;
+ b=FH1fk7bFKpUOdBphMYJJDFtDZQDkeczr90z6RCs+Cz4WhfQOpzXzBl5RRTQJpCLM1U
+ epym0ea8rflX0pUp0dpToE0vn/AK8zySU16+rdRTxGF7QVOENOI21reKIqyFVgJTVBWD
+ lA402uNRtBKRJ/35OcVpU/VC6qF8d8D7sokVi2IEl9fNUN+XMB+O/MIi6nFFGW5NfkZn
+ 7zw0LT4KcK1JZqacxDO8w12p2Eos+gy0jb9igVSc5I6TCfvXDcHlTEwHYFC+bqAAKe1A
+ 3ZALfzKVtRoy+5rUm2+ZDJXGNAMP3ATDCtZ0YD3dMmd8kVuDT6bZOx5qdgHTXRjjBU78
+ 6hmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797881919; x=1798486719;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cz7oSw9n69SeA+2nP0kl7zFlGyE9L/vYDLqwS760I0s=;
+ b=NhpFAC0+W5o9n0FgxkryiRgi+5+niZrfh9ejooYuJHvv5KER5gersze7pS4AEj/p9+
+ Gym6PQWF9DHb+kMIqOb3/HW4GvvgIVR3CiU2q9IDEC3wI5SBQ3yVJe+5STOOIkljgseN
+ 97vFgWzmfJu5SZs5R8PdxeNdP2skjuA+QQvGUyXCWNF4aA+aDo9/Hrr5NTkWNls2ggv0
+ pp5azE8nRiavwk8aQIkliCS4DM+CegP4UHIEqa/NeWJd0i29vencmXhGG+JGPSz9kCVk
+ lxhZQSmv+6Up/w3ZFmLX4aw39+4Byy3Gk/gJzQ6WydwLCGCuZkSguuRbQSrJgSqLxYu1
+ i8jQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGEVwlsfuyVA/BLTN1DtX4W8UDYF+Fn/bP/LL0tK1DfkUnHkZrCFBop3C/wW2Xtwxg64SlCVYrGKuI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGNP9PWCk/fW1fC+jZSK+SQAFwet/s2NyyMT18DM1hgYkQQbTFn
- GWGg8DM2VDVO9226cAbjCgEmZPe4r2IcJHUP/07CtSmmXh9zPMVhkVlq
-X-Gm-Gg: AZFdTZdDVPSSjpM5tUF4L8oxSnWIx3V6iKHJw85zQAPoAM/sr1rzkW8O4MOVBZD5tmf
- OFK6Nc7skhWIxuv6ovOKmDMB7VpOJMGsKFMqDpsV6Y0tVYBIs8Jf7ppgXFtakljMhlWdOhK2BTg
- Iy0avZaJXaGE5D6X+8zBBAmXB+Afo2FQoaKwFbzJSPOVvnT1T2th/orBCRHsxfC2or5RwBmzPau
- 2gKw3gKSydBFg2KzFT6Bw2+pdaZP9XOw2T6IPm9ygTS91vDUSO+GlYSQGx8lbl1K87Z9rIIR8mc
- oQeV7ttFYx9otKTH6xHbhUJBHKH0NphZtRO+/gZxnZPSUtZjEk+2U+3v6ntdTNKWooeeJ0gbM1p
- X6vPZnvetFgsiUp324pjvDq5zhByxWTcAHpJjPu9ahliDFjj8HDeGhx6YW9611R0L81snPv7U0i
- MZkAVE0D47pM6+5gObkKBTphO2ouK7JWdc003uVia56uhec/RIXb6GLraS72vwQXAAY38iEqfXC
- Hkt0hk9wLoR2Qgnwd0gO+nHPHtf1Tp0MwQxCROtfhBt53Q4bvwYRqjSuWabaK5quK5hm4ZjLfX6
- k3M0Tj1exJ8Mhc+bkepD6dsKawrrXPofXcIyt7vnr+iz3sHDO+6w/s4arr0DYKzinrggdLiDswH
- 2smKIfQeswEhuOOdtPvPZeMadApkPkIhxT6Bx0cPCkmDIhYl4imEeJLezKvJA8PgHcrsN
-X-Received: by 2002:a17:907:3daa:b0:c59:db12:1dcd with SMTP id
- a640c23a62f3a-c59db122741mr150941366b.24.1797881916354; 
- Mon, 21 Dec 2026 11:38:36 -0800 (PST)
+ AL+hErHo67ay/SiPhxvUWT6rOxfynCqchjmnWqZmq36KiP/jk3JyTgQToScldjjtaWvbsqQqvM/ziAXa9sc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE/OAWhSJ3BQDrlfXa9OuQQCAWmA8S7BL88EI2HNGKbEOUrgRGu
+ VyCc4QuBnwtTorVTghixpSYD2oHLX8LLVIudj0gvrDkSTo7jND+qQY2T
+X-Gm-Gg: AZFdTZdBcLxDtf9cSh4loAlRLMCIlRvr2OROOjVVytMLxaHNNNs7qRF29IJQD4CSkPz
+ QmVUHegWB3EttEJXk9ZXXWKf/iJr9LdNPk5wA1ZyFr9m1hX55nDG/2sUBNPlXRyl2CkNewKIqF5
+ 7t7HjO/KXLZB6849BkdLYTxwWTWx/cQgNBES+PTjhB9CnPzDhd08/1QegkOS/y28ycdnHTAtaM/
+ a7IQDsrw/8DQChdOanFstuMf2x2KN52fC+1XNK2+LKbgnJPxG8eyZkQhYw7MmYsVwxAs2xDF7Em
+ 74k9XOKbgeNLH4pH6wP+VdJkRB6y88+R2NvtY7OtOzyz0WNQ6zc/lkRzV5qwjp3JK6JmloE5W8m
+ AYljqc4wNnAEY9baQ1welnE3dhs+tF/CiVlA+nWNAoIBujpsYVNyUXbA3La7Sc+Tf6g8MSkce4o
+ 1tezLHTL5LDxc70HVGzJbixORxNRR8BXboSDKaCn/yaAGS/743mrerdkUyXNAEyXlQ7GAXBUGnO
+ mU5ozU2v1l0TB8Ki6Ll5otmtg5ps2v37L2skYeVDa8o9lYYvs2leGtr0ykU4f7SzZS5pXu/IqSi
+ U0aTd1Gb1lIb3EsrBXGp8G6jF0xQa6NQnXsddvrJW9xmlRpZaeOsfc5l2m6jXPmZ88PKMhMZaOW
+ SOv8PDMkqMnGtdavB4gSASfNHDLg0NfxBElb2qRUcf+fylaY=
+X-Received: by 2002:a17:906:5193:20b0:c59:a6fe:73f9 with SMTP id
+ a640c23a62f3a-c59a6fe7529mr282767466b.33.1797881918571; 
+ Mon, 21 Dec 2026 11:38:38 -0800 (PST)
 Received: from localhost ([178.214.243.78]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5ca76bsm186874266b.19.2026.12.21.11.38.34
+ a640c23a62f3a-c599a5ca76bsm186874266b.19.2026.12.21.11.38.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 11:38:35 -0800 (PST)
+ Mon, 21 Dec 2026 11:38:37 -0800 (PST)
 From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
 To: christian.koenig@amd.com
 Cc: alexander.deucher@amd.com, phasta@kernel.org, sumit.semwal@linaro.org,
  Chong.Li@amd.com, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org
-Subject: [RFC PATCH 0/2] drm/amdgpu: Prune VM TLB fences in the background
-Date: Tue, 22 Dec 2026 00:38:31 +0500
-Message-ID: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
+Subject: [RFC PATCH 1/2] dma-buf: Add dma_fence_chain_prune() for batched
+ cleanup
+Date: Tue, 22 Dec 2026 00:38:32 +0500
+Message-ID: <20261221193833.208416-2-mikhail.v.gavrilov@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
+References: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -85,112 +89,136 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christian and all,
+AMDGPU can accumulate a long list of completed page table updates
+behind a busy fence. To spread the cleanup over several workqueue
+invocations, the worker needs to limit how much of the list it walks.
+A single call to dma_fence_chain_walk() can unlink the entire list.
 
-On my RX 7900 XTX, the first UNMAP after a burst of page table updates
-can take almost 20 ms. If each update hits a busy predecessor, completed
-fences accumulate behind it. The next update after a pause can end up
-releasing thousands of them.
+Factor the unlink loop out of dma_fence_chain_walk() and share it with
+dma_fence_chain_prune(). The new helper borrows a reference to the
+starting node so that the caller can resume from that same node.
+Both paths stop at the first unsignaled predecessor.
 
-I first compared commit 512bf5c2e57d
-("drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4")
-with its parent. Four processes each repeatedly mapped and unmapped a
-4 KiB GTT BO in their own VM with amdgpu_bo_va_op_raw(), without CS.
-After 200, 800 or 1700 ms they paused for 150 ms and resumed with MAP
-or UNMAP. I timed the first UNMAP in either case.
+Charge each cmpxchg attempt against the budget, including attempts
+that lose a race with another walker. Report budget exhaustion even
+when the last attempt removed the last link. This allows one extra
+pass and avoids another lookup just to test for the end of the chain.
 
-  Kernel                 First UNMAP >= 1 ms     Maximum
-  Parent                         0/144           0.273 ms
-  With the change               94/144          17.127 ms
+The existing iterator still consumes its reference and walks without
+a budget. The new budget limits unlink attempts only. Releasing a
+reference can itself take an unbounded amount of time.
 
-Patch 1 lets a caller prune completed links in batches. Patch 2 checks
-every 128th update whether to queue a per-VM worker. The worker takes
-a reference to the head and revisits it about 8 ms later, so a busy
-new predecessor need not block cleanup of older links. The limit of
-256 unlink attempts per pass cannot bound the cost of dropping a
-reference. The synchronous walk stays in place.
+Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+---
+ drivers/dma-buf/dma-fence-chain.c | 64 +++++++++++++++++++++++--------
+ include/linux/dma-fence-chain.h   |  1 +
+ 2 files changed, 49 insertions(+), 16 deletions(-)
 
-A standalone reproducer for the second test is available at [1].
-Run it on the above commit with and without both patches. Use the same
-config and four cores away from the GPU IRQ. I used a Ryzen 9 7950X with
-KASAN off. The test needs Python 3.8+, 4 KiB pages, libdrm_amdgpu and
-render node access. It takes about a minute. Substitute your PCI address
-and CPUs.
-
-  python3 -I -S amdgpu-va-repro.py --list
-  python3 -I -S amdgpu-va-repro.py --pci 0000:03:00.0 --cpus 9,8,11,12
-
-Each burst lasts 1.7 s. The UNMAP test ends on MAP and pauses for 20,
-40, 50, 55, 60, 80 or 150 ms. Separate bursts end on UNMAP and time
-client teardown (VA range, BO, device and fd) after 0, 45, 55 or 150 ms.
-I ran three rounds with four clients each, without tracing.
-
-  First UNMAP            >= 1 ms        Maximum before / after
-  IRQ not controlled     59/84 -> 0/84      19.111 -> 0.942 ms
-  GPU IRQ on CPU 26      58/84 -> 0/84      19.627 -> 0.305 ms
-
-With the IRQ on CPU 26, at least one client took >= 1 ms in each of
-the 21 UNMAP phases before the series and none did afterwards.
-Teardown after a pause went from 28/36 to 0/36 at that threshold.
-Immediate teardown still hit it in 10/12 cases on each kernel.
-
-During bursts, the longest call went from 56 to 308 ms in the runs
-without IRQ control. A separate test reproduced long stalls on both
-kernels when a client shared a CPU with the GPU IRQ. With the IRQ on
-CPU 26, the longest calls during bursts were 27 ms before and 31 ms
-after. The reproducer reports IRQ placement where available and
-leaves it unchanged.
-
-In a separate A/B/B/A test, mean VA calls/s by SDMA ring distribution
-were as follows (number of bursts in parentheses).
-
-  SDMA           Unpatched          Patched
-  2+2           209116 (22)        209023 (18)
-  3+1           131734 (13)        131683 (22)
-
-In the 3+1 group, 12 calls took at least 5 ms in two patched bursts,
-versus none in the unpatched group. Separate traces caught repeated
-fence waits in drm_suballoc_insert() on both kernels. I don't know
-whether the series affects how often this happens.
-
-In a separate trace I measured 476 ms of aggregate elapsed time in
-the worker during 3.58 million VA calls. That includes preemption
-and does not measure the net change in CPU cost.
-
-I want to preserve the ordering guarantees needed for drm/amd#6077 [2].
-In QEMU, all 162 completion patterns in a reduced software fence model
-matched the original sequence lookup and kept unsignaled updates
-reachable. This does not exercise hardware TLB invalidation.
-
-Five Shadow of the Tomb Raider benchmarks under Proton/DX12 completed
-with this series without a reported GPUVM fault or timeout. I saw one
-gfx timeout on the unmodified commit and could not reproduce it.
-I tested the full game on Navi 31. The original report used Navi 10.
-
-Is the borrowed-reference helper a reasonable interface for dma-buf?
-Do you see any ordering or lifetime issue with pruning from an older
-head? I'd also appreciate a test on the affected RX 5700 XT, or a
-suggestion for exercising out-of-order PDE/PTE completion on Navi 31.
-
-[1] https://gist.github.com/NTMan/caba38fed06b7e4753bd4dce3d533844
-[2] https://gitlab.freedesktop.org/drm/amd/-/work_items/6077
-
-Mikhail Gavrilov (2):
-  dma-buf: Add dma_fence_chain_prune() for batched cleanup
-  drm/amdgpu: Prune signaled TLB fences from a per-VM worker
-
- drivers/dma-buf/dma-fence-chain.c      | 64 +++++++++++++++++++-------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 58 ++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h |  5 ++
- include/linux/dma-fence-chain.h        |  1 +
- 4 files changed, 111 insertions(+), 17 deletions(-)
-
+diff --git a/drivers/dma-buf/dma-fence-chain.c b/drivers/dma-buf/dma-fence-chain.c
+index a588f55ea4d3..e5f4b33f91ee 100644
+--- a/drivers/dma-buf/dma-fence-chain.c
++++ b/drivers/dma-buf/dma-fence-chain.c
+@@ -28,25 +28,12 @@ static struct dma_fence *dma_fence_chain_get_prev(struct dma_fence_chain *chain)
+ 	return prev;
+ }
+ 
+-/**
+- * dma_fence_chain_walk - chain walking function
+- * @fence: current chain node
+- *
+- * Walk the chain to the next node. Returns the next fence or NULL if we are at
+- * the end of the chain. Garbage collects chain nodes which are already
+- * signaled.
+- */
+-struct dma_fence *dma_fence_chain_walk(struct dma_fence *fence)
++static __always_inline struct dma_fence *
++dma_fence_chain_skip_signaled(struct dma_fence_chain *chain, unsigned int *budget)
+ {
+-	struct dma_fence_chain *chain, *prev_chain;
++	struct dma_fence_chain *prev_chain;
+ 	struct dma_fence *prev, *replacement, *tmp;
+ 
+-	chain = to_dma_fence_chain(fence);
+-	if (!chain) {
+-		dma_fence_put(fence);
+-		return NULL;
+-	}
+-
+ 	while ((prev = dma_fence_chain_get_prev(chain))) {
+ 
+ 		prev_chain = to_dma_fence_chain(prev);
+@@ -69,8 +56,53 @@ struct dma_fence *dma_fence_chain_walk(struct dma_fence *fence)
+ 		else
+ 			dma_fence_put(replacement);
+ 		dma_fence_put(prev);
++
++		if (budget && --(*budget) == 0)
++			return NULL;
+ 	}
+ 
++	return prev;
++}
++
++/**
++ * dma_fence_chain_prune - prune a batch of completed predecessors
++ * @fence: chain head, referenced by the caller
++ * @budget: maximum number of unlink attempts
++ *
++ * Stop at the first unsignaled predecessor. Count failed exchanges against
++ * the budget too, since another walker may be pruning the same chain.
++ * Unlike dma_fence_chain_walk(), this does not consume the reference.
++ *
++ * Return: true if the budget was exhausted and another pass may be useful.
++ * A zero budget or a non-chain fence does nothing and returns false.
++ */
++bool dma_fence_chain_prune(struct dma_fence *fence, unsigned int budget)
++{
++	struct dma_fence_chain *chain = to_dma_fence_chain(fence);
++
++	if (!chain || !budget)
++		return false;
++
++	dma_fence_put(dma_fence_chain_skip_signaled(chain, &budget));
++	return !budget;
++}
++EXPORT_SYMBOL_GPL(dma_fence_chain_prune);
++
++/**
++ * dma_fence_chain_walk - chain walking function
++ * @fence: current chain node
++ *
++ * Walk the chain to the next node. Returns the next fence or NULL if we are at
++ * the end of the chain. Garbage collects chain nodes which are already
++ * signaled.
++ */
++struct dma_fence *dma_fence_chain_walk(struct dma_fence *fence)
++{
++	struct dma_fence_chain *chain = to_dma_fence_chain(fence);
++	struct dma_fence *prev = NULL;
++
++	if (chain)
++		prev = dma_fence_chain_skip_signaled(chain, NULL);
+ 	dma_fence_put(fence);
+ 	return prev;
+ }
+diff --git a/include/linux/dma-fence-chain.h b/include/linux/dma-fence-chain.h
+index 705c4394ac0d..f1ad4c8b057b 100644
+--- a/include/linux/dma-fence-chain.h
++++ b/include/linux/dma-fence-chain.h
+@@ -120,6 +120,7 @@ static inline void dma_fence_chain_free(struct dma_fence_chain *chain)
+ 	     iter = dma_fence_chain_walk(iter))
+ 
+ struct dma_fence *dma_fence_chain_walk(struct dma_fence *fence);
++bool dma_fence_chain_prune(struct dma_fence *fence, unsigned int budget);
+ int dma_fence_chain_find_seqno(struct dma_fence **pfence, uint64_t seqno);
+ void dma_fence_chain_init(struct dma_fence_chain *chain,
+ 			  struct dma_fence *prev,
 -- 
 2.56.1
 
