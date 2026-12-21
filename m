@@ -2,78 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFAC606A332
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E7B606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkbhOVaN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lO4ptaYV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E33E10F39D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C7A810F431;
 	Mon, 21 Dec 2026 09:16:09 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF7D010F3BB
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:44 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4efa7b71a17so735496f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:15:44 -0800 (PST)
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
+ [209.85.221.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A9CBE10F39D
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:42 +0000 (UTC)
+Received: by mail-wr1-f44.google.com with SMTP id
+ ffacd0b85a97d-4efa69d4cc1so729299f8f.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:15:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797844543; x=1798449343; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797844541; x=1798449341; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oCWM6yY5u+FoSF4C4USBy6HgbGSJ3bBM4qJBKGDuJK8=;
- b=VkbhOVaNCdOMW/vMzYAJHHehLBevGJ5e+dthtQ/4/OKn6c52wdeSSeBAR+3B5FqJe3
- A7dL+/1pk/IHqydNKKPcn6LGyOiwH9A1v/8hM1MdOkoqE43CEHodwK09uW1sqVAAp4JR
- bLiKWM7IU2LMyqJbRXBZNZDo8Euf0Xujf917vYxMkHxSq9jje78wq+sbqmbV/8ThbeHK
- c0xWs1MeLqp3vp3c867jP4qK2bOiudST8C6HHnzzb+vP8Gzgcb0JwL6yc4H9G4+55YxD
- hBmDC3oGh80mG3lgYkjYYKCcFn2iqq4Y99dOYsCcEGq+eKXTujMjJNHfGAenxNkgff2V
- QA5w==
+ bh=uzD21CSPx6gjjeqFYBqy0lE5bHsgNXfU0+D+TP1dd7k=;
+ b=lO4ptaYVbF1w7IWWhQSQq4AknehN8+tU5AhiHD56h7Yqqw8g8+3HAefC4Y3aEGGIuI
+ calPVcSJczUm6GSIc7BppezqYTepe+Nu3UgVjbzplj7FpHVuOhEiZRjU7xWHgVPJg48l
+ +1qKttpax6Cs19lIvgPLYjjn1W6TJBOjRewPbshJjl4wb//j51eOFHmfveae1xbPRmq8
+ 6A4Mr1GYRPTZknTIB4xxPjhrViz5kppxJo0OTd10fpRYcGFxPgrUfVpBMdo7082QB1TM
+ fzIGIbj88Zjp8LuVbg6Kq4p89rgeYaJzULfY65ag2MqYRyLRYa5FoKTOdCVQ/3Dn+iOp
+ fgng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797844543; x=1798449343;
+ d=1e100.net; s=20260707; t=1797844541; x=1798449341;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oCWM6yY5u+FoSF4C4USBy6HgbGSJ3bBM4qJBKGDuJK8=;
- b=Pqd1gv2JADTF5SCxjNJW+uu4KHzv/Neu+V9eu2ifsOlJ7ZOcSH7Og4d1IQTUYXoFvS
- eA0R5TP3/DJq4vTzOv83/WAMTp+saKln5WBhpc227UymMfsP3u7uhKli6U08KWronC6K
- 4TTYOlWDye8LRPxfREkJ+wb7nTjNLUyDJto6t730hSc4jZy2NcH2rO5cUlHmOWCeZcQQ
- yCYUCQ1icYYcl7oBbaF4sk/mx5LYpHZ5Jz8sIofytm9c4lwL9XhoYhJmKuIzPjpXqSLL
- 63xETO2h87rOAT1PAfluUWGoYmHqZUelgA1ku4b6A2+bhm1wBaEtfJw+tM9UPQvr2WwL
- HPmQ==
+ bh=uzD21CSPx6gjjeqFYBqy0lE5bHsgNXfU0+D+TP1dd7k=;
+ b=A9dRYScAC63dN+eNA5WR5IfuqSuw6UnOZukfZRfXcfPRJ9Znk2urP54faVXVtt5j7Y
+ k0MHgIxEyu+Qk9ulLtdVWuLiv57Q6+l6MHVBZxPDLPGj7OYFxvUhdbwGOm/H4mEoTltf
+ jUOnvG5Gut6i7M+tUw2sROZ0NMhgyfTCPiUq+0aebwvDPSaDwki9e2kOyOjnbSBjb7vl
+ fIBZLZkVeyMZhqjj7irq8mwWY5fBjIgGipgN+RFwvkbJytsrvndq8c2DOty8KXfG+ziG
+ FyPe+laAhKuitc5Fwkz9G2KEOUXEeT57QngIF26LNp5x5PknupiVB9wqELCdPRRk/Fd+
+ xKLg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHq1cdX4qVtqTh9hNuMh7Sec+k3LZwQKErE3WdL5esujAvjri6mUlAQy69KuDFa10a+N4GEvAL2/As=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH9EHtyQEtPRWhqh9pRvB2j2NvljQi8QPEw3MgVhodn5PKzx6Qv
- mAC0kXdAZBhKgc93ZqGHBOrVYCdQ21zMD6XGWm05sLtvA63G0WTzZTqd
-X-Gm-Gg: AZFdTZclK0kZuDLd6gZd3zsSp2ftm/nh8BlhUcYZStb4mm01Go+0krSRHbLJzYAnysv
- ess8q2wX0qB+pRoqmKr5xJY7x+eDdgvJiYunFyaOYk0fOs7nFN6n6C7f32KMrAbhT+cue4PEgqI
- gP39Nl+3MUWdgWeoRzdGEHPAPUGUakSZUB3dgJXJlTcvO1eT5kNqilMuk3XZARH2S8boQIf0KQ8
- yZ9E4YcWf0CirLhqRNgs2OXrsI+VQKG8FQfSyF8aqhRE0Nq/XZdTYsCrJUNkzsjzAnCR2SAfbxC
- YokkapE2M3RJnxfh7loraG5/QkERXGkVRclgckEhEB0WcxqCuqYhajhaTvEachoFXw1sRGXLfU9
- 9Zi0VkPvslansKbfTW8hWemhh58MIXr6unCEpvrT6KIXeuJeZzL3MDYDIatSfZzv+UfwJs25kYr
- DYLT+PqmYFwtG4laKorVVh+FbKW75MnDdQ6ZZpM63BXkw1mQvxVU+Xxa/LjZ9jX9zhPE2zsM6BV
- kXXDtR935/hT9EyubdIPgszcgrkzczIDyRPx3t7WO6B1WYObiZmU6Oc1+5AoMV71qfFDW12NaxM
- YzopM/jljaCPZcoMWXKx5HuORFRcw8Z1+owevDNFCtefsxx08zZ1T6lu3Uak9aNgcg14vTqevI4
- YEI1BQZWQ6h29cfKvF3J9tQ==
-X-Received: by 2002:a05:6000:2405:b0:4ec:c9bb:383d with SMTP id
- ffacd0b85a97d-4eef68e263dmr10857446f8f.26.1797844543103; 
- Mon, 21 Dec 2026 01:15:43 -0800 (PST)
+ AL+hErHU6lZ2UOIRq77bZgxK8tV6OtABtr+Hb3ytGq8N7MMp/M2X1dPonYjC/Q0nKffKXbkieFV0WNxcauw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHc0WtGtQgTMJhGxKDOhGpL82jzvmizI2JYcI05XT2oRhXN0PGW
+ /uMqzDd8FpXgckBYVQBOiKPmFiiqKs4dex8UeZIYIv7EvfQQ6KNMiPMS
+X-Gm-Gg: AZFdTZcdJmpT5iqw0ww0CH+k8J9zxszm6ZFMvrBWK8VkwOXe2kjyL3pGjKYpWM5/RGB
+ woYl+w9ULHJ3+1CChaqczfSmma89f2Zwy3xSzxS/wvYEWNnNRxsvPkW00zU8vfvTQPHdpotHcSi
+ L5xF2gYftDRVgbDfrGbVEl5zRparQaXpFUB94sz5aCbhF9Ipa++ny7Hl36jqKhhInaIoT7j7Z+v
+ W6Jmn2wOROd2+H5+hfKfjy0K1daIfWsE8WsciW1Kcj1/07xd64k8sZFUjoBqNgFoJJ3IaZKA92f
+ 074wnisVuQAI/cEGEA6VVPJybqzkScouRqt7R2ewljWYxG9RTim8gkq3u8y4sqexC1njRhc3JMu
+ xCKDdfdZ5S3GOfIZItIBZ/tnajhWwkMSYnBLoT9sLOn+KIcJBR7WGayBKOr9bYtCfVjYMQyK6zb
+ ugQSgV9XaXeHXaxIuwzVEb+TA07O3WKQ6O+nFmKF5h5yRCC12I3nyZJxkhvDEVPXwa+XxQCOLpz
+ 5rq+cksa6UgCWqOJ0K4F/saFrODK9tQfQ6FE8zerLXw4HDg6nY8aBPJr6v6jKI6kLPLPSaOWpA3
+ A2uKRsTCmwRIfk3ozNZh2G70bMdF7b4d+HsKw4NIVwvlN4q6Bxtps2vPQlH/diMG1z7fMsFo9BI
+ sicEQ1GHHnsvsZGc3vovD
+X-Received: by 2002:a05:6000:5ca:b0:4a7:a8f:5297 with SMTP id
+ ffacd0b85a97d-4ee52caea75mr14561320f8f.19.1797844540906; 
+ Mon, 21 Dec 2026 01:15:40 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efce5163f6sm6658054f8f.46.2026.12.21.01.15.42
+ ffacd0b85a97d-4efce5163f6sm6658054f8f.46.2026.12.21.01.15.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 01:15:42 -0800 (PST)
+ Mon, 21 Dec 2026 01:15:40 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
 Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
  Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
  Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>,
- Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH v10 05/09] accel: rocket: Keep the IOMMU domain attached
- across jobs
-Date: Mon, 21 Dec 2026 10:15:34 +0100
-Message-Id: <20261221091538.17135-6-midgy971@gmail.com>
+ Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v10 02/09] accel: rocket: Derive DMA width and core count from
+ match data
+Date: Mon, 21 Dec 2026 10:15:31 +0100
+Message-Id: <20261221091538.17135-3-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261221091538.17135-1-midgy971@gmail.com>
 References: <20261221091538.17135-1-midgy971@gmail.com>
@@ -99,329 +98,189 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Re-attaching the IOMMU domain on every job toggles the rk_iommu
-stall/reset handshake on an idle NPU MMU, which is slow and noisy, so
-attach the job's domain only when it differs from the one already
-attached, and keep it attached across jobs.
+The probe already has the per-SoC match data, which now records the core
+count and DMA width.  Use it for the cores array allocation and the
+device DMA mask instead of re-scanning the device tree for available core
+nodes, and cache it in both the rocket_device and the per-core struct
+so later code does not have to re-do the match-data lookup.
 
-Caching the raw struct iommu_domain pointer is not safe, though: the
-domain is freed by rocket_vm_destroy() when the last reference on the
-VM goes away (typically when the client closes its DRM fd), which can
-happen while the core still has the domain attached, leaving a
-dangling pointer in the core and in the rk_iommu (use-after-free on
-the next attach/detach, plus the WARN_ON in rk_iommu_domain_free()).
-
-So cache the struct rocket_vm pointer instead and hold a kref
-reference on it for as long as its domain is attached: take the
-reference after a successful iommu_attach_group() and drop it right
-after every detach via rocket_core_detach_vm() (domain switch, job
-timeout reset, and core teardown), clearing the cached pointer at
-the same time so a failed re-attach cannot leave a stale entry.
-
-rocket_core_detach_vm() additionally waits for any in-progress
-runtime resume of the core (which runs rk_iommu_resume() ->
-rk_iommu_enable() on the attached domain through the device link)
-before detaching, so the domain cannot be freed while the IOMMU is
-still reading it.
-
-All accesses to core->attached_vm (job run, reset, core fini,
-postclose) are serialized with a new per-core vm_lock, so concurrent
-fd close and job submission cannot double-put the VM.
-rocket_postclose() detaches the closing fd's VM from any core still
-holding it -- unless a job is in flight on that core, in which case
-the detach is deferred (the next job or reset switches VMs anyway), so
-we never detach mid-DMA.  The postclose loop holds the device
-reset_lock (so the detach cannot race a core reset), iterates over
-max_cores, and never uses continue inside a scoped_guard (it would
-bind to the guard's own loop and reach the detach).
-
-Tear down in the opposite order in rocket_core_fini(): stop the
-scheduler first, then take a runtime PM reference (which also resumes
-the IOMMU through the device link), mask and clear the NPU interrupts
-and synchronize the IRQ, quiesce the AXI master with a core reset
-under the reset lock, then detach under the VM lock, and put the PM
-reference synchronously so the clocks are really off before
-pm_runtime_disable().  (No disable_irq(): the IRQ line is shared
-between cores, and disabling it here would unbalance the disable
-count for the next user.)
+While at it, reject a device tree that declares more NPU core nodes than
+the SoC has (check against rdev->max_cores, the size of the allocated
+cores array), so the array can never be overrun even if core nodes of
+different SoCs are mixed in one DT.
 
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
-
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, on the v8 version of this patch
 ---
- drivers/accel/rocket/rocket_core.c | 66 +++++++++++++++++++++++++++++-
- drivers/accel/rocket/rocket_core.h | 12 ++++++
- drivers/accel/rocket/rocket_drv.c  | 31 ++++++++++++++
- drivers/accel/rocket/rocket_drv.h  |  6 +++
- drivers/accel/rocket/rocket_job.c  | 32 ++++++++++++---
- 5 files changed, 141 insertions(+), 6 deletions(-)
+ drivers/accel/rocket/rocket_core.c   |  5 -----
+ drivers/accel/rocket/rocket_core.h   |  2 ++
+ drivers/accel/rocket/rocket_device.c | 17 ++++++-----------
+ drivers/accel/rocket/rocket_device.h |  4 +++-
+ drivers/accel/rocket/rocket_drv.c    | 14 +++++++++++++-
+ 5 files changed, 24 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-index 1d96db868..42ce3fe29 100644
+index bacd4456d..1d96db868 100644
 --- a/drivers/accel/rocket/rocket_core.c
 +++ b/drivers/accel/rocket/rocket_core.c
-@@ -6,12 +6,14 @@
- #include <linux/dev_printk.h>
+@@ -7,7 +7,6 @@
  #include <linux/dma-mapping.h>
  #include <linux/err.h>
-+#include <linux/interrupt.h>
  #include <linux/iommu.h>
+-#include <linux/of.h>
  #include <linux/platform_device.h>
  #include <linux/pm_runtime.h>
  #include <linux/reset.h>
+@@ -22,10 +21,6 @@ int rocket_core_init(struct rocket_core *core)
+ 	u32 version;
+ 	int err = 0;
  
- #include "rocket_core.h"
-+#include "rocket_drv.h"
- #include "rocket_job.h"
- 
- int rocket_core_init(struct rocket_core *core)
-@@ -98,13 +100,75 @@ int rocket_core_init(struct rocket_core *core)
- 	return 0;
- }
- 
-+/* Caller must hold core->vm_lock. */
-+void rocket_core_detach_vm(struct rocket_core *core)
-+{
-+	struct rocket_vm *vm = core->attached_vm;
-+	bool pm_held = false;
-+
-+	if (!vm)
-+		return;
-+
-+	/*
-+	 * Serialize with rk_iommu_resume()/rk_iommu_enable(), which run as
-+	 * part of core->dev's runtime resume chain and dereference the
-+	 * attached domain: wait for any in-progress resume to finish before
-+	 * detaching and dropping the VM reference, or the domain could be
-+	 * freed while the IOMMU is still reading it.
-+	 */
-+	if (pm_runtime_enabled(core->dev))
-+		pm_held = pm_runtime_get_sync(core->dev) == 0;
-+
-+	iommu_detach_group(NULL, core->iommu_group);
-+
-+	if (pm_held)
-+		pm_runtime_put_autosuspend(core->dev);
-+
-+	rocket_vm_put(vm);
-+	core->attached_vm = NULL;
-+}
-+
- void rocket_core_fini(struct rocket_core *core)
- {
-+	bool pm_held;
-+
-+	/*
-+	 * Stop the scheduler before tearing down the IOMMU so an in-flight
-+	 * job can no longer touch the (about to be detached) domain.
-+	 */
-+	rocket_job_fini(core);
-+
-+	/*
-+	 * Quiesce the core under the reset lock so no BO map/unmap can race
-+	 * the reset, then detach under the VM lock.  Take a runtime PM
-+	 * reference first (which also resumes the IOMMU through the device
-+	 * link), synchronize the IRQ, and put the reference synchronously so
-+	 * the clocks are really off before pm_runtime_disable().  The IRQ is
-+	 * not disabled here: the line is shared between cores and that would
-+	 * unbalance the disable count for the next user.
-+	 */
-+	pm_held = pm_runtime_enabled(core->dev) &&
-+		  pm_runtime_resume_and_get(core->dev) == 0;
-+
-+	/* Mask and clear the NPU interrupts so no IRQ fires mid-teardown. */
-+	scoped_guard(mutex, &core->job_lock) {
-+		rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
-+		rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
-+	}
-+	synchronize_irq(core->irq);
-+	scoped_guard(mutex, &core->rdev->reset_lock) {
-+		rocket_core_reset(core);
-+	}
-+	scoped_guard(mutex, &core->vm_lock) {
-+		rocket_core_detach_vm(core);
-+	}
-+	if (pm_held)
-+		pm_runtime_put_sync(core->dev);
-+
- 	pm_runtime_dont_use_autosuspend(core->dev);
- 	pm_runtime_disable(core->dev);
- 	iommu_group_put(core->iommu_group);
- 	core->iommu_group = NULL;
--	rocket_job_fini(core);
- }
- 
- void rocket_core_reset(struct rocket_core *core)
+-	core->soc_data = of_device_get_match_data(dev);
+-	if (!core->soc_data)
+-		return dev_err_probe(dev, -EINVAL, "missing SoC match data\n");
+-
+ 	core->resets[0].id = "srst_a";
+ 	core->resets[1].id = "srst_h";
+ 	err = devm_reset_control_bulk_get_exclusive(&pdev->dev, ARRAY_SIZE(core->resets),
 diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 2fd114adb..6ab62b08d 100644
+index 97c028879..2fd114adb 100644
 --- a/drivers/accel/rocket/rocket_core.h
 +++ b/drivers/accel/rocket/rocket_core.h
-@@ -12,6 +12,8 @@
+@@ -14,9 +14,11 @@
  
- #include "rocket_registers.h"
- 
-+struct rocket_vm;
-+
  /**
   * struct rocket_soc_data - per-SoC configuration data
-  * @num_cores: Number of NPU cores in this SoC.
-@@ -63,10 +65,19 @@ struct rocket_core {
- 	struct reset_control_bulk_data resets[2];
++ * @num_cores: Number of NPU cores in this SoC.
+  * @dma_bits: Physical address width reachable by the NPU's AXI master.
+  */
+ struct rocket_soc_data {
++	unsigned int num_cores;
+ 	unsigned int dma_bits;
+ };
  
- 	struct iommu_group *iommu_group;
-+	/*
-+	 * VM whose IOMMU domain is currently attached to this core.  A
-+	 * reference on the VM is held for as long as its domain is attached,
-+	 * so the domain cannot be freed under us when a client closes its fd.
-+	 */
-+	struct rocket_vm *attached_vm;
- 
- 	struct mutex job_lock;
- 	struct rocket_job *in_flight_job;
- 
-+	/* Serializes accesses to @attached_vm. */
-+	struct mutex vm_lock;
-+
- 	spinlock_t fence_lock;
- 
- 	struct {
-@@ -83,5 +94,6 @@ struct rocket_core {
- int rocket_core_init(struct rocket_core *core);
- void rocket_core_fini(struct rocket_core *core);
- void rocket_core_reset(struct rocket_core *core);
-+void rocket_core_detach_vm(struct rocket_core *core);
- 
- #endif
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index ac38dcde7..39c5f43d8 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -121,8 +121,39 @@ static void
- rocket_postclose(struct drm_device *dev, struct drm_file *file)
- {
- 	struct rocket_file_priv *rocket_priv = file->driver_priv;
-+	struct rocket_device *rdev = to_rocket_device(dev);
-+	unsigned int i;
- 
- 	rocket_job_close(rocket_priv);
-+
-+	/*
-+	 * Detach the closing fd's VM from any core still holding it, so the
-+	 * domain's page tables are not pinned until the next job on that
-+	 * core.  Skip cores with an in-flight job: detaching mid-DMA would
-+	 * fault the walker; the next job or reset switches VMs anyway.
-+	 * Take the reset lock around the detach so it cannot race a core
-+	 * reset, and loop over max_cores so a partially unbound multi-core
-+	 * device cannot skip live cores.  (No continue inside the scoped
-+	 * guards: it would bind to the guard's own loop and reach
-+	 * to the detach.)
-+	 */
-+	scoped_guard(mutex, &rdev->reset_lock) {
-+		for (i = 0; i < rdev->max_cores; i++) {
-+			struct rocket_core *core = &rdev->cores[i];
-+			bool detach = false;
-+
-+			scoped_guard(mutex, &core->vm_lock) {
-+				if (core->attached_vm == rocket_priv->vm) {
-+					scoped_guard(mutex, &core->job_lock) {
-+						detach = !core->in_flight_job;
-+					}
-+					if (detach)
-+						rocket_core_detach_vm(core);
-+				}
-+			}
-+		}
-+	}
-+
- 	rocket_vm_put(rocket_priv->vm);
- 	kfree(rocket_priv);
- 	module_put(THIS_MODULE);
-diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-index 7069ececf..9dc11227b 100644
---- a/drivers/accel/rocket/rocket_drv.h
-+++ b/drivers/accel/rocket/rocket_drv.h
-@@ -6,6 +6,7 @@
- 
- #include <drm/drm_mm.h>
- #include <drm/gpu_scheduler.h>
-+#include <linux/kref.h>
+diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/rocket_device.c
+index db137e2ec..6753faca9 100644
+--- a/drivers/accel/rocket/rocket_device.c
++++ b/drivers/accel/rocket/rocket_device.c
+@@ -6,18 +6,16 @@
+ #include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/platform_device.h>
+-#include <linux/of.h>
  
  #include "rocket_device.h"
  
-@@ -31,4 +32,9 @@ struct rocket_file_priv {
- struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
- void rocket_vm_put(struct rocket_vm *vm);
+ struct rocket_device *rocket_device_init(struct platform_device *pdev,
+-					 const struct drm_driver *rocket_drm_driver)
++					 const struct drm_driver *rocket_drm_driver,
++					 const struct rocket_soc_data *soc_data)
+ {
+ 	struct device *dev = &pdev->dev;
+-	struct device_node *core_node;
+ 	struct rocket_device *rdev;
+ 	struct drm_device *ddev;
+-	unsigned int num_cores = 0;
+ 	int err;
  
-+static inline void rocket_vm_hold(struct rocket_vm *vm)
-+{
-+	kref_get(&vm->kref);
-+}
-+
- #endif
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 21d0094d6..83b74aff2 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -11,6 +11,7 @@
- #include <linux/interrupt.h>
- #include <linux/overflow.h>
- #include <linux/iommu.h>
-+#include <linux/kref.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
+ 	rdev = devm_drm_dev_alloc(dev, rocket_drm_driver, struct rocket_device, ddev);
+@@ -27,19 +25,16 @@ struct rocket_device *rocket_device_init(struct platform_device *pdev,
+ 	ddev = &rdev->ddev;
+ 	dev_set_drvdata(dev, rdev);
  
-@@ -349,9 +350,24 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (ret < 0)
- 		goto err_put_fences;
+-	for_each_compatible_node(core_node, NULL, "rockchip,rk3588-rknn-core")
+-		if (of_device_is_available(core_node))
+-			num_cores++;
++	rdev->soc_data = soc_data;
++	rdev->max_cores = soc_data->num_cores;
  
--	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
--	if (ret < 0)
--		goto err_put_pm;
-+	/*
-+	 * Keep the domain attached across jobs; re-attach only on change,
-+	 * to avoid the rk_iommu stall handshake on every job.  Hold a VM
-+	 * reference while attached so fd close cannot free the domain
-+	 * underneath us.
-+	 */
-+	scoped_guard(mutex, &core->vm_lock) {
-+		if (core->attached_vm != job->vm) {
-+			rocket_core_detach_vm(core);
+-	rdev->max_cores = num_cores;
+-
+-	rdev->cores = devm_kzalloc_objs(dev, *rdev->cores, num_cores);
++	rdev->cores = devm_kzalloc_objs(dev, *rdev->cores, soc_data->num_cores);
+ 	if (!rdev->cores)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	dma_set_max_seg_size(dev, UINT_MAX);
+ 
+-	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
++	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(soc_data->dma_bits));
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
+index c62d56701..922d667cb 100644
+--- a/drivers/accel/rocket/rocket_device.h
++++ b/drivers/accel/rocket/rocket_device.h
+@@ -17,13 +17,15 @@ struct rocket_device {
+ 
+ 	struct mutex sched_lock;
+ 
++	const struct rocket_soc_data *soc_data;
+ 	struct rocket_core *cores;
+ 	unsigned int num_cores;
+ 	unsigned int max_cores;
+ };
+ 
+ struct rocket_device *rocket_device_init(struct platform_device *pdev,
+-					 const struct drm_driver *rocket_drm_driver);
++					 const struct drm_driver *rocket_drm_driver,
++					 const struct rocket_soc_data *soc_data);
+ void rocket_device_fini(struct rocket_device *rdev);
+ #define to_rocket_device(drm_dev) \
+ 	((struct rocket_device *)(container_of((drm_dev), struct rocket_device, ddev)))
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index 306962f0c..c2de13f6f 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -174,9 +174,13 @@ static int rocket_core_hw_index(struct device *dev)
+ 
+ static int rocket_probe(struct platform_device *pdev)
+ {
++	const struct rocket_soc_data *soc_data = of_device_get_match_data(&pdev->dev);
+ 	int index = rocket_core_hw_index(&pdev->dev);
+ 	int ret;
+ 
++	if (!soc_data)
++		return -EINVAL;
 +
-+			ret = iommu_attach_group(job->vm->domain, core->iommu_group);
-+			if (ret < 0)
-+				goto err_put_pm;
-+
-+			rocket_vm_hold(job->vm);
-+			core->attached_vm = job->vm;
-+		}
+ 	if (index < 0)
+ 		return index;
+ 
+@@ -185,7 +189,7 @@ static int rocket_probe(struct platform_device *pdev)
+ 		rdev_group = devres_open_group(&drm_dev->dev, NULL, GFP_KERNEL);
+ 		if (!rdev_group)
+ 			return -ENOMEM;
+-		rdev = rocket_device_init(drm_dev, &rocket_drm_driver);
++		rdev = rocket_device_init(drm_dev, &rocket_drm_driver, soc_data);
+ 		if (IS_ERR(rdev)) {
+ 			int err = PTR_ERR(rdev);
+ 
+@@ -199,11 +203,18 @@ static int rocket_probe(struct platform_device *pdev)
+ 
+ 	unsigned int core = rdev->num_cores;
+ 
++	if (core >= rdev->max_cores) {
++		dev_err(&pdev->dev, "too many NPU core nodes (max %u)\n",
++			rdev->max_cores);
++		return -EINVAL;
 +	}
++
+ 	dev_set_drvdata(&pdev->dev, rdev);
  
- 	scoped_guard(mutex, &core->job_lock) {
- 		core->in_flight_job = job;
-@@ -388,7 +404,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
- 				return;
- 			}
+ 	rdev->cores[core].rdev = rdev;
+ 	rdev->cores[core].dev = &pdev->dev;
+ 	rdev->cores[core].index = index;
++	rdev->cores[core].soc_data = soc_data;
  
--			iommu_detach_group(NULL, core->iommu_group);
- 			dma_fence_signal(core->in_flight_job->done_fence);
- 			pm_runtime_put_autosuspend(core->dev);
- 			core->in_flight_job = NULL;
-@@ -440,7 +455,14 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
- 		if (pm_active)
- 			pm_runtime_put_autosuspend(core->dev);
+ 	rdev->num_cores++;
  
--		iommu_detach_group(NULL, core->iommu_group);
-+		/*
-+		 * The reset wipes the IOMMU page-table base, so drop the
-+		 * attached VM to force the next job to re-attach and
-+		 * reprogram it.
-+		 */
-+		scoped_guard(mutex, &core->vm_lock) {
-+			rocket_core_detach_vm(core);
-+		}
- 	}
+@@ -243,6 +254,7 @@ static void rocket_remove(struct platform_device *pdev)
+ }
  
- 	if (put_job_ref)
+ static const struct rocket_soc_data rk3588_soc_data = {
++	.num_cores = 3,
+ 	.dma_bits = 40,
+ };
+ 
 -- 
 2.39.5
 
