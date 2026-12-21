@@ -2,101 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A0F606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EEA606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmHbsXC1
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FzLHHj9e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 210C710E461;
-	Mon, 21 Dec 2026 12:16:49 +0000 (UTC)
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
- [209.85.218.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9C6410F5B5
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:16:42 +0000 (UTC)
-Received: by mail-ej1-f49.google.com with SMTP id
- a640c23a62f3a-c525b413cceso745756666b.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 04:16:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797855401; cv=none;
- d=google.com; s=arc-20260327;
- b=HwpM0hvmVxnREo+hQJiLT8T1L8G3DxUdpD5eL6+Mbzg94MJutnUVxDKsU1isZ0u571
- s/lQoAbqhottaVF9VefkaHGXHcZWTu/joEHK0z4eWY6Hk9+J0k9TcVAJ3EuakM/r7lj4
- yURhq4CYz9CD+ES2fm2TLKC8vKk+iVKPMQQ+bnmzncHmj/Qi+JJpAd7n8j0PiXV+4W6m
- wxDB4tyTqE9quyuhuap3kFs6ZmiafRn+XmhCJqKJ9hYgPxl2O7SdDAMTJYe+VsK0EGPZ
- gOL2hB9xBWqgKV4aApFGabB3xVwAP/U8sarlhVD3naplb6U0oalpMMhOqegJcq87kOwA
- W04Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
- fh=OK8y3dZ9JgWO35vlszAq0AS7koWmHbHE5V0YMiTL5Do=;
- b=T+TAh7mA0YBGInaqEcyDeYc0Y3NCpfnNyHM/Ak0Yvwml/GSeCrbtB48iuOx/HHkUMt
- BI1LXWPH8DS+bqS6Lz0ceIoYHHHjyHvWIRLTt3S+MBxg8LDtiBHl4D1OqV8jRrffeqrj
- XhYCpYVV1/7GMePT/1vBaViolcP4qOd4tEvItx0jD/2CTllbrNF6/8t8Sr4WWiGyAiig
- S2i2y2hE4fHqFJYvEakxtUsA52HoPbiqyWP9eTLrdBFjrmjnnVAcw3Akf4h20LiogK4k
- TSSPkVNHxqGphAfoX3YhstO0PcXnNc/Hr/I7gMslb/d66Gt7f8clvqJmNDSM9QOxhpGB
- q/7g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797855401; x=1798460201; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
- b=zmHbsXC1oTxnjP+WkRyw2ET3mU08rHZjRy6ZtkgEGZcJMit3JIxxVxXQoikWumBCcz
- QkEcRB1tGGrBGAeR8gxifiepHv6qGsGeNo21bJpM3gDDga9kOqqyOVeoNZr71GK2800k
- 8i7pRY/yyEO8QKbs+4nv2EbrTvbbiy1jk9dI38rnpJwFvghPd1plMd6W9wU+vGVei5TY
- qQeeFueCJhPp3/x7iHARHkehaV7CRvUe9MIDFyCTJJLjfV0CFu03jc1WmU3YqammfXtl
- Hjv+NXvyYvrUGOb0aCrt7g1Y8XJVCDUkrFeWhq/6JubXOrlCICanKHrHAP/QRQ0Rp9Zs
- 5N9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797855401; x=1798460201;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
- b=fkAbu8wOwM6U8B4axLuSHe5qfNBZJMvVF2G7aRNew+p4ooYeBOCbwT9d3JCemHNdFL
- a/iJqoikhg13SeNAwVS1rUb1qnEinMXNLh+JewPjGN4rfMJoibTPpeIZ/qIZ4ttk0xbA
- JhfGFuVM3h0M+Xz1QIxNcKR9IWab6wjN33R0IaK3fGKEZz4WsDsdNqp+6+9DgnRJ/Ao5
- 7+8musEehMRu0vHdxXABzi51RnQNh9U9aokr7NLGyRVO3kI5bsDYzwqjpO7ydRsbM06H
- z6fWHXK8EV3gNqtLHdbC4KowUjPLHZuTQ7SPyGyC3G4rngu77Iak4Zfnbc3m0ar5cTK+
- gHBQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGoZeYXoKx4RtLVpjHxVK+oMsyjN9PoGrJei4ACPpg1y+P7IMCNQ6vrXeuamtp1HjPSveZYtVAAJeU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHJxN84MyJCyuzIyDQpK+ceOb1NzrIbNju24N4Z0FGQWmbk3BlH
- f0kbc4wAaNcnB/aB9WLWQLKKk2MXcABEOzl6CUEZROkdjm6OrHPzfb59/Lf3Qm5mJ1jr7DMiSFP
- wHl2cEKI8Dwa5FeGosu14MXS9aQ8IBw==
-X-Gm-Gg: AZFdTZduzb1ta5WvCWWGzcD3oc3Ncled7NZMws5ABylDrUCpJchmVjCTVQ25PpWoYGs
- vB0zBDRJqFh8H1mgZTgEHcfibN5R2SyxbWlUWfwaEW9hnze/i7VmVrupHsRGigsefMeoIGWz5oy
- EPhedrZb5VFDA16HcSY1pKkwhgrMDTvllzND4UHRcw19eObozeKUGr37ahXnXALX7rBw8d5vWj2
- NfSsj2GhMQYtKALZ9PFW/SS1mQODY7qOikdEyHWphqGGIDJMaIfQBIC51EJdPWm3IshHFbDM4RP
- 8nctr7qucfiIHGkJZmp2wMpeTUYq88AmQV8UnFt+Jfu1L+7TjNfrXa3+Rkf78tpsUEUBSw2Taqb
- qp8oHuo/RbAehXIy9wpuehrnZ2sZdfKrTuLgKPL+gzU9e44mfMxjKo77+GbE6GFNaJDkcJXpqq3
- kYxipUZqNlKlRlO7R4+mo=
-X-Received: by 2002:a17:907:3f28:b0:c56:7578:fc8 with SMTP id
- a640c23a62f3a-c599c656a5dmr424749166b.19.1797855400878; Mon, 21 Dec 2026
- 04:16:40 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261209024615.80090-1-phomes@gmail.com>
- <sashiko-outbox-259136@kernel.org>
-In-Reply-To: <sashiko-outbox-259136@kernel.org>
-From: "Thomas H.P. Andersen" <phomes@gmail.com>
-Date: Mon, 21 Dec 2026 13:16:29 +0100
-X-Gm-Features: Aa3M54pQoRmdd7T3pWRl5faAn4rNlEQBEAfCqQ-2By3gYvAwvYlkrEgFNp2e9no
-Message-ID: <CAJ+BJszqWuVM9swtGJUKoaVfWrK-4=92XuXR07MKkRiRuoj87A@mail.gmail.com>
-Subject: Re: [PATCH] drm/nouveau/kms/nv50-: don't truncate the cursor offset
- to 32 bits
-To: Lyude Paul <lyude.paul@maintainer.cc>, Dave Airlie <airlied@redhat.com>, 
- "Thomas H.P. Andersen" <phomes@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org
+	by gabe.freedesktop.org (Postfix) with ESMTP id B595610E636;
+	Mon, 21 Dec 2026 12:22:07 +0000 (UTC)
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72F1710E093;
+ Mon, 21 Dec 2026 12:22:01 +0000 (UTC)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jtHSQ2xg4z8vWl;
+ Mon, 21 Dec 2026 13:21:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1797855718; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=NHvCOg4RndY4bUzNn+G6fb+v9xhnTL7aCWajYnWqagY=;
+ b=FzLHHj9eaxNWiGmaBCi6AGbpa1KJ29ZPUB9AwGKscF609k+wd46PgWPRRCngUfcvPOA9pJ
+ yF9w242rywleRk/SZE1rJrdzIHTi7cRb6AXKlZddOm2BCv8uzLlzbs5Hls2ruTz7a/Fm5m
+ LODg+YGSR0msdY0Xwd6vWXwDzhCa/92JGNmuqxwIlh4esFWDHR+iya+6SeX1gflfso+ZFX
+ IocwVcu32UHvTNzyVilUl19jgCzHqfXfWe5gxlRgOtL95LsKCbnPHDVcMI+2+8lcezcEo/
+ WuKMWy2ekiH4IueJTQrbNaTgb2k/XWGIHdrdM2GTMCsW1ahRuEvthYhyJv/qWw==
+Message-ID: <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
+Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
+From: Philipp Stanner <phasta@mailbox.org>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
+ Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 13:21:54 +0100
+In-Reply-To: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+ <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+ <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MBO-RS-ID: 33908ff67c5add6a441
+X-MBO-RS-META: 9ai5eqgbr3f5gou9h65ct48ejtnjyxne
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,52 +70,127 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 5:06=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/nouveau: missing Fixes trailer for curs507a_prepare() bug
->   fix
-> --
->
-> commit 2dfbfaef49dbd454909ecb7ae64d7446c1c6b976
-> Author: Thomas H.P. Andersen <phomes@gmail.com>
->
-> > drm/nouveau/kms/nv50-: don't truncate the cursor offset to 32 bits
-> >
-> > curs507a_prepare() stores the cursor surface offset in a u32. When the
-> > cursor buffer is placed above 4 GiB in VRAM the cursor is scanned out
-> > from the wrong address, and shows a 256x256 square of whatever other
-> > buffer is there.
-> >
-> > This happens in games that fill up VRAM.
-> >
-> > Use a u64, like the rest of the offset handling.
-> >
-> > Signed-off-by: Thomas H.P. Andersen <phomes@gmail.com>
->
-> [Severity: Low]
-> This fixes a 32-bit truncation introduced when nv50_curs_prepare()
-> (later split into curs507a_prepare()) stored the cursor offset in a
-> local u32.  Should this include:
->
->   Fixes: e6db95799b1b ("drm/nouveau/kms/nv50: skip core channel cursor up=
-date on position-only changes")
+On Thu, 2026-12-17 at 17:53 +0100, Nicolas Frattaroli wrote:
+> On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phi=
+lipp Stanner wrote:
+> > On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> > > a single atomic register does not a mutual exclusion primitive
+> > > make.
+> >=20
+> > Hm, what does that mean?
+>=20
+> That making pause_submit alone atomic would not fix the issue with the
+> approach taken in this patch, and the SRCU is needed to make sure any
+> concurrent starts that haven't seen the new atomic value are done.
 
-yes that is correct:
+What I was hinting at is that the sentence's grammar is broken /
+confusing ;)
 
-Fixes: e6db95799b1b ("drm/nouveau/kms/nv50: skip core channel cursor
-update on position-only changes")
-Cc: stable@vger.kernel.org
+> > The print tries allocate?? O=C3=B4
+>=20
+> AFAIK generally yes, kprint may allocate. I've been told off before for
+> having them as part of -ENOMEM paths for this reason.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209024615.80=
-090-1-phomes@gmail.com?part=3D1
+Who said that? Code?
+
+A kprint prints into the statically allocated ringbuffer, always
+overriding the oldest entry. Prints are used all over the place, also
+in interrupt handlers and so on, so=E2=80=A6
+
+>=20
+> > Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+> > these in the past.
+>=20
+> In my opinion, it would not make sense to change the wording of the print
+> in this patch to not assume ENOMEM, just to then get rid of it altogether
+> in a subsequent patch.
+
+My point is that your removal of the print is unrelated to the bug
+you're addressing.
+
+> > The semantic meaning of -1 did not get clear to me.
+> >=20
+> > What do you need the third state for? Shouldn't true and false be
+> > sufficient?
+>=20
+> No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
+> to restart it, we need to have a state other than 1 and 0 for the
+> cmpxchg to do its job and return early on starts where it's already
+> started as well as starts where teardown is indicated, but *not*
+> return early on stops where teardown is indicated (but return early
+> when it's already stopped).
+>=20
+> So, for wqueue_stop:
+> - Entering with running=3D=3D0=C2=A0 -> exit early without touching queue=
+s
+> - Entering with running=3D=3D1=C2=A0 -> normal, disable the queues
+> - Entering with running=3D=3D-1 -> normal, disable the queues
+>=20
+> and for wqueue_start:
+> - Entering with running=3D=3D0=C2=A0 -> normal, re-enable and queue
+> - Entering with running=3D=3D1=C2=A0 -> exit early without touching queue=
+s
+> - Entering with running=3D=3D-1 -> exit early without touching queues
+
+Let's take a step back here. The bug you're addressing, where does it
+occur?
+
+
+>=20
+> >=20
+> > > +	/* Wait for all concurrent starts that haven't seen the teardown fl=
+ag */
+> > > +	synchronize_srcu(&sched->srcu);
+> >=20
+> > I think the comment would be unnecessary if 'srcu' had a better name.
+> > 'is_running_srcu_syncer' or sth, and running -> is_running?
+> >=20
+>=20
+> It allows drm_sched_fini to synchronise_srcu() to ensure that no
+> drm_sched_wqueue_starts are occurring that still operate based on
+> running !=3D -1. It is *the* mutual exclusion primitive used to make
+> this entire thing sound.
+
+I don't like the sound of this. Are you saying that the driver is
+trying to kick a scheduler which itself has terminated?
+
+// Thread A
+drm_sched_wqueue_start(sched);
+
+// Thread B
+drm_sched_fini(sched);
+kfree(sched);
+
+
+Then the srcu would not only address a work item being restarted, but
+also work around the driver having broken lifetime handling.
+
+> > But in general we're going to the right direction here, thx for working=
+ on it
+>=20
+> Fwiw Boris disagrees with the direction, he pointed out that since wqueue=
+_start
+> can never make the queue disables less than 0, a reordering to disable wo=
+rk_tdr
+> before then disabling the other two work items such that we know we're on=
+e
+> disable above whatever the driver is doing with wqueue_start/stop is enou=
+gh.
+> This would rid us of the need for srcu entirely. That's an alternate appr=
+oach
+> that may ultimately be simpler.
+
+
+Is there a link or was this an off-list discussion?
+
+
+P.
