@@ -2,73 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B446A606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0699606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=uQh8AsTd
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=4fZt+vns
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD7EE10F54E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E896B10F550;
 	Mon, 21 Dec 2026 10:50:50 +0000 (UTC)
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
- [209.85.208.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 68B3810F544
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 10:50:42 +0000 (UTC)
-Received: by mail-ed1-f45.google.com with SMTP id
- 4fb4d7f45d1cf-6b8a2518f7cso4217940a12.2
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 02:50:42 -0800 (PST)
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
+ [209.85.218.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C174F10F532
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 10:50:44 +0000 (UTC)
+Received: by mail-ej1-f44.google.com with SMTP id
+ a640c23a62f3a-c56bf0629c1so443415466b.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 02:50:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=flipper.net; s=google; t=1797850241; x=1798455041; darn=lists.freedesktop.org;
+ d=flipper.net; s=google; t=1797850243; x=1798455043; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QrmCCkSuPIXpCXDIWMQ5d6kIYrTcaIsqlR2xaErlynA=;
- b=uQh8AsTdyPxyFpFm4f0ajDU8jGh0twrduP/GC/VYdTpZI1vxoTwLoqiqGd7ktR47Lx
- RUwE3tYVpgyBTm6iiuzRD43JWKzc7qK6SgoQToxV9rdpNR3vZrJfRcxKOA46zGsen5YW
- WTNUMWADnjHDtzUgsw7o8KCfAf7Gf7FGSDELLLwFiqUm2Lud26Jgo+tl+z/5V/RpQQgJ
- duiv8wtE54qWgr+JAgazyz1Ox58Pc+SgRE+na0DJOcYiDAr5yvozac6mbLGrF5l+Yowp
- DbSfPG6hoMn4ZoY/SzXWyL5xUVxqQj7GqJK5urWkoswtprnPMUupRkwNVz7sPdRuPTd2
- AnMw==
+ bh=9np2wC3PVTstKKUi29bKV4vkOyZwK9KvdU/mOoB15zM=;
+ b=4fZt+vnst8Cksb/d1S+CUnsW99D5tGOrU5Ez9jCTwlg825kwQMH80PZ0i/pS6jXRKk
+ B8D1sHjqwUgURfK6dwmDoZT0PtVxqNnAaCs9w8o3/WO/54tKJwbBfGvZqbp3sz7zSRo6
+ LUfRsEEckEeZaCn+I124Pn9U51pcm88R55PTfUcyUOL1SPrmF/DPENrOGzwWUvt4R+e7
+ tPizOcCCUmjkvObVYX8NiM0T7xuV0ggB21xZ3WrmZRJn47mkTpnCoucuARqtPZvrsxKr
+ FLNalOje81leEGOrzqLzR6LxKaYstcK24ErI8vWKoTp7qnSisqr2JuQBaoz3RwUjfjXe
+ LmZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797850241; x=1798455041;
+ d=1e100.net; s=20260707; t=1797850243; x=1798455043;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=QrmCCkSuPIXpCXDIWMQ5d6kIYrTcaIsqlR2xaErlynA=;
- b=ZA8gM/6SgcFIJ6ABxBi4MKubG0/+ReD6RmRyxOKFlc8a0af6zvIVCtP5sl5/M6VjLG
- QBq46bBGkhP6PuCqsooOx48wXful3SQtfN/VByPc4reivYniRqC03iaIiNmunX8n65Vm
- 8/LGsoOh0lXzm+hP+hTibDIlXjaQ68IdvfgkJrQgQRIJLj1d5tMMONOJlPY0+xJYS2Ig
- 9Qbg1912Pef4KA5l0LZKwd1lG3tdf6SpWnQbMbXbZtETP8hM1b5/Xg7ySJnOJpJDVzcx
- PYa5vXmmWOug9YmdtZIzVJ3PsWIOQ1rfX2gnYzrYoGmCNqkDowlwAXylZnm2naaFhDIG
- DxPg==
-X-Gm-Message-State: AB4q+uGGcqxkhRW0XE0AyAyylkdUWZAj6CMicgYk1Eo7qVvh++72HxkS
- Go8Y7PDS2QPC83yz6dqUVmvR5zexg5hXXspLYHI5TCv4YIxZXAkddxe2RZfzMgRnvj0=
-X-Gm-Gg: AZFdTZc1YpSoxGhJn1ARxlKui9n+IYpEuvDPOgbcJHPkI1bIOstZpDK5WqPkwncqqwG
- j0gtdG46U1ZRGMCOo9OK4Wx6UlyILc3xOvF0NbTDvpPXDB6DsroQib7hINmTFtF67xhjM8rXVlR
- 6q67J8cGWz7Rgx8MiHjOOEs/tM3YeSpeigYapqcjqo74JdsJ8HsWGf06I9zXzVbD+bkZzFTHi97
- yf32ko6zC2Uc8q8aYjZhY1IRpE7UQ472P9PK2s2KVdPCJh8pYcjAgPEgCtxp6pyyllnN1N4rW9h
- tWCDebjQK1g7ulh2TsEO522cHaW4nvxLAfGNQe9v2WLMjh6fwLDdB8EP8fHhsjCfYcYFp6W68Bq
- /7Xa2ReOWjC3t0chZxAu2eDULA5Zl0FvvRUAn30ruSlbS2pJrzCtQql5wgirVSaPOmIfZ8ifGh8
- CPSOLPaZ+piaW+8D0Jhm9WfZSkyO+COJuvNV0k8QMTyGZFEx/MKe1sOoMFWxA1SuXjgkKP1eTbn
- dXjec+LpB2fqMJ1akJumLrHUOkNK1BRHj8MyM7RaCXtF0pyfude15N/IMRS5hZpwY7fyzNRJNpt
- HrA+jTOPYHi1MzXjC1AmnAOp1fiX9xCJYZfPze/4bbjxWFEfWY/TDZ27vdfpypmQWe9OUSsFvkZ
- axiTeCocH2OKM4Hz5VMQ3vGDXZiuH9j4=
-X-Received: by 2002:a05:6402:280d:b0:6bb:bf76:37a0 with SMTP id
- 4fb4d7f45d1cf-6ce64e62053mr3505333a12.32.1797850240686; 
- Mon, 21 Dec 2026 02:50:40 -0800 (PST)
+ bh=9np2wC3PVTstKKUi29bKV4vkOyZwK9KvdU/mOoB15zM=;
+ b=pbB+LbDiV/L5wb49WeWz0rwAlWfmKSKKA3fTuDm5/COXim+9PHNw4xGvYOnWsRat1w
+ SbkMSe4VbqsA/LccYHAfWjrc6/4+4gwcjc7Y2cto0Km4CEAOlgN/aT+3GF6YIc/fDT9m
+ a9V/wfgb5ooXcoM6CH6ZQDqDVCXdz1LgX7YqPyU/gKwe+28B+sQgziyZL7vxDvDKHDd4
+ uVJCYYt5FC3+Sx3kvEkibq5yGjU98SxCSiieK2s4gawCiKVz2KLdLzyGIeqQ+jYemtUb
+ ehJIy49md49260jUr9Cg0tnFymO4yGk5zQ8aJx+tdGkQvsorLbS7YZV51vp1EnN7krIS
+ I6Qw==
+X-Gm-Message-State: AB4q+uEMnZFbjvmtL45OBVVJz7rKN6svSVBcVWxMB/6HJ1x4NEIlasZ9
+ 1wFbolCxKrNIJ0s4eeam00jUCQEJIiUntqQNTPePtckSVJV3LonWfxuRd0KlK3fOI4A=
+X-Gm-Gg: AZFdTZc72J3Rn97b17Ga1R7buDkWfCfSn00eN3Wx+shGyHg2OYU+8+MZ5lwq46izzMf
+ htEXZsgBfudFJbIVOAmVmdvJnh5GHioCBG03wKBzB95VXOsfZRsRym3dX5y0QelHa7n7mkDXqwD
+ uDYe1X5G2L6V9777T+bMQF0R5xTib7i4sh+skNo9F6cqB9G+C/KTIYpvEn2JFRYkevfZh1fdTJR
+ d5ku3C0eGw4QEO8i2hlpsb7xZOLDxC7LYWhpQSglVvrliTM/EokgK59AemaD6PrG63JrlTdkkU8
+ 6hbfJo1facW413wqmeyn+WEuOQymJl/B633LLU4ZI2sy5EgvZ+kAv61s+wullCMAp6csAsNAPzq
+ onAWWrf+rN/EFR+0m8xUV5hgLOk7YPtSqmLKXZX4C0Fnj393RCOCOZmtogapERB8Vljfxg0NA9l
+ 0s/EcSq02lqCzQzdig8PVwrQa9FGdSVnmSOwbRcBVeAiBchLzS3etSeWy+7jz3wod5hS3OPwN/2
+ YqUGMm/DiuYu0j9QMt/SmiGh7GZX2/RgFmLALmViDmKusi2UqGz6r6cd/qJRcIq59tq7+sv3eMB
+ iuEj372mUnu6IayuIVMQbHdBCgEFoU3sWIDvhARUC0nnJBy/WV814ReMp/wi2gr69aYhZyk7Y2G
+ ogy7ytgPOIzKapgxy1S0mPqtyyPc7X119
+X-Received: by 2002:a17:907:948e:b0:c54:e227:3f69 with SMTP id
+ a640c23a62f3a-c5991492d31mr471292166b.23.1797850243045; 
+ Mon, 21 Dec 2026 02:50:43 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae.
  [86.98.194.229]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.38
+ 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 02:50:40 -0800 (PST)
+ Mon, 21 Dec 2026 02:50:42 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 21 Dec 2026 14:50:25 +0400
-Subject: [PATCH 2/3] drm/tests: edid: Add an EDID with 600MHz TMDS but no SCDC
+Date: Mon, 21 Dec 2026 14:50:26 +0400
+Subject: [PATCH 3/3] drm/tests: hdmi: Cover sinks advertising high TMDS
+ rates without SCDC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-hdmi-scdc-max-rate-v1-2-d0c2a13cb690@flipper.net>
+Message-Id: <20261221-hdmi-scdc-max-rate-v1-3-d0c2a13cb690@flipper.net>
 References: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
 In-Reply-To: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -78,12 +79,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7619; i=alchark@flipper.net;
- h=from:subject:message-id; bh=j8/PdCO3iju7Lout2e07unzJm1v86RUDvXNa7jpq8ZE=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstRubV59Xe3Cl6INHUmlTVo9W5gNTvFyWORkf6xe7
- W/q/Sa0YyILgxgXg6WYIsvcb0tspxrxzdrl4fEVZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- NNIx1jFi4OIUgKmWYWdkmLRiu6hBgnRxaJML06dZ3gF1+nILDF1//Ok4c+XAOcVFLYwMd5zk4y5
- F9yx+8oTN9E5K8+q8l0rrrrs4JHI/5KrhncXGBgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6760; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=sHSxpPG8Z4FCoiESshjCie3af9zhdl1fdMWkNPGMlRA=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstQeX93GzPGYTYGXdXmq+aZLSbskJW8kM7tXNGrPV
+ mNdXuPcMZGFQYyLwVJMkWXutyW2U434Zu3y8PgKM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
+ GukY6xgxcHEKwFR7mDAyTFwbX/m0cqGnUbUOn09B75nQv7fs04+8q7U21Ly38JagDCPDzi7/I11
+ z/r50ZGbkP5/uGfv4abrxXq/OZH7p4IQex3J2AA==
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -105,171 +106,168 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some sinks advertise a Max_TMDS_Character_Rate above 340MHz in their
-HDMI Forum VSDB while leaving SCDC_Present clear, so a source may not
-set up the scrambling such rates require. Add an EDID with the VSDBs and
-preferred mode of one of them, the Acer V277U, plus a 3840x2160@60Hz
-mode, so the HDMI state helper tests can check that such rates are never
-selected.
-
-Its preferred 2560x1440@75Hz mode fits below 340MHz only at 8 bpc, so
-the atomic check has to fall back from 10 bpc, and the 3840x2160@60Hz
-mode needs 594MHz at any bpc, so mode validation has to drop it.
+A sink can claim a Max_TMDS_Character_Rate above 340MHz without SCDC,
+and thus without the scrambling such rates need. Check that mode
+validation drops the modes that need such rates even at 8 bpc, and that
+the atomic check falls back to a bpc that keeps the rate at or below
+340MHz.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- drivers/gpu/drm/tests/drm_kunit_edid.c | 126 +++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.h |   1 +
- 2 files changed, 127 insertions(+)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 119 +++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
-index c807ae0d9faa..d5bdd6132c33 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
-@@ -990,6 +990,132 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
- };
- EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index b2e347863a77..8c9437911a73 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -1733,6 +1733,83 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420(struct kunit
+ 	drm_modeset_acquire_fini(&ctx);
+ }
  
 +/*
-+ * Preferred:      2560x1440@75Hz with RGB
-+ * Max resolution: 3840x2160@60Hz with RGB
-+ * Max BPC:        10
-+ * Max TMDS clock: 300 MHz in the HDMI VSDB, 600 MHz in the HDMI Forum VSDB
++ * Test that if:
++ * - We have an HDMI connector supporting RGB only
++ * - The display advertises a max TMDS character rate above 340MHz, but
++ *   no SCDC, hence no scrambling
++ * - The chosen mode has a TMDS character rate within that max, but above
++ *   340MHz, in RGB/10bpc
++ * - The chosen mode has a TMDS character rate below 340MHz in RGB/8bpc
 + *
-+ * The HDMI Forum VSDB leaves SCDC_Present clear, so the source may not use
-+ * SCDC, hence scrambling, which puts rates above 340 MHz out of reach. The
-+ * VSDBs and the preferred mode follow the Acer V277U; the 3840x2160@60Hz
-+ * mode is added as one that needs such a rate even at 8 bpc.
-+ *
-+ * edid-decode (hex):
-+ *
-+ * 00 ff ff ff ff ff ff 00 31 d8 35 00 00 00 00 00
-+ * 00 23 01 03 80 3c 22 78 0f ee 91 a3 54 4c 99 26
-+ * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
-+ * 01 01 01 01 01 01 f0 73 00 a0 a0 a0 0f 50 30 20
-+ * 35 00 58 54 21 00 00 1a 00 00 00 fc 00 54 65 73
-+ * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
-+ * 55 18 87 3c 00 0a 20 20 20 20 20 20 00 00 00 10
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 6e
-+ *
-+ * 02 03 19 80 41 61 e2 00 ca 67 03 0c 00 10 00 10
-+ * 3c 67 d8 5d c4 01 78 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 69
-+ *
-+ * ----------------
-+ *
-+ * Block 0, Base EDID:
-+ *   EDID Structure Version & Revision: 1.3
-+ *   Vendor & Product Identification:
-+ *     Manufacturer: LNX
-+ *     Model: 53
-+ *     Made in: 2025
-+ *   Basic Display Parameters & Features:
-+ *     Digital display
-+ *     Maximum image size: 60 cm x 34 cm
-+ *     Gamma: 2.20
-+ *     RGB color display
-+ *     Default (sRGB) color space is primary color space
-+ *     First detailed timing is the preferred timing
-+ *     Supports GTF timings within operating range
-+ *   Color Characteristics:
-+ *     Red  : 0.6396, 0.3300
-+ *     Green: 0.2998, 0.5996
-+ *     Blue : 0.1503, 0.0595
-+ *     White: 0.3125, 0.3291
-+ *   Established Timings I & II:
-+ *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
-+ *   Standard Timings: none
-+ *   Detailed Timing Descriptors:
-+ *     DTD 1:  2560x1440   74.994946 Hz  16:9    109.118 kHz    296.800000 MHz (600 mm x 340 mm)
-+ *                  Hfront   48 Hsync  32 Hback   80 Hpol P
-+ *                  Vfront    3 Vsync   5 Vback    7 Vpol N
-+ *     Display Product Name: 'Test EDID'
-+ *     Display Range Limits:
-+ *       Monitor ranges (GTF): 24-85 Hz V, 24-135 kHz H, max dotclock 600 MHz
-+ *     Dummy Descriptor:
-+ *   Extension blocks: 1
-+ * Checksum: 0x6e
-+ *
-+ * ----------------
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   Revision: 3
-+ *   Underscans IT Video Formats by default
-+ *   Native detailed modes: 0
-+ *   Video Data Block:
-+ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
-+ *   Video Capability Data Block:
-+ *     YCbCr quantization: Selectable (via AVI YQ)
-+ *     RGB quantization: Selectable (via AVI Q)
-+ *     PT scan behavior: No Data
-+ *     IT scan behavior: Always Underscanned
-+ *     CE scan behavior: Always Underscanned
-+ *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
-+ *     Source physical address: 1.0.0.0
-+ *     DC_30bit
-+ *     Maximum TMDS clock: 300 MHz
-+ *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-+ *     Version: 1
-+ *     Maximum TMDS Character Rate: 600 MHz
-+ * Checksum: 0x69  Unused space in Extension Block: 102 bytes
-+ *
-+ * ----------------
-+ *
-+ * edid-decode 1.32.0
-+ *
-+ * Warnings:
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   Video Data Block: VIC 97 and the first DTD are not identical. Is this intended?
-+ *
-+ * EDID conformity: PASS
++ * Then we will pick the latter, as the former would need scrambling.
 + */
-+const unsigned char test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc[] = {
-+	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x35, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0x3c, 0x22, 0x78,
-+	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
-+	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0xf0, 0x73, 0x00, 0xa0, 0xa0, 0xa0,
-+	0x0f, 0x50, 0x30, 0x20, 0x35, 0x00, 0x58, 0x54, 0x21, 0x00, 0x00, 0x1a,
-+	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
-+	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
-+	0x55, 0x18, 0x87, 0x3c, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x6e, 0x02, 0x03, 0x19, 0x80,
-+	0x41, 0x61, 0xe2, 0x00, 0xca, 0x67, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x10,
-+	0x3c, 0x67, 0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x69
-+};
-+EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
++static void drm_test_check_max_tmds_rate_bpc_fallback_no_scdc(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_connector_state *conn_state;
++	struct drm_display_info *info;
++	struct drm_display_mode *preferred;
++	unsigned long long rate;
++	struct drm_connector *conn;
++	struct drm_device *drm;
++	struct drm_crtc *crtc;
++	int ret;
 +
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
- MODULE_DESCRIPTION("EDID Definitions for KUnit tests");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.h b/drivers/gpu/drm/tests/drm_kunit_edid.h
-index 28b4df93a555..dac0d83c8b14 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.h
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.h
-@@ -12,5 +12,6 @@ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[256];
-+extern const unsigned char test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc[256];
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++				10,
++				&dummy_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm = &priv->drm;
++	crtc = priv->crtc;
++	conn = &priv->connector;
++	info = &conn->display_info;
++	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
++	KUNIT_ASSERT_EQ(test, info->max_tmds_clock, 600 * 1000);
++	KUNIT_ASSERT_FALSE(test, info->hdmi.scdc.scrambling.supported);
++
++	preferred = find_preferred_mode(conn);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++	KUNIT_ASSERT_EQ(test, preferred->hdisplay, 2560);
++	KUNIT_ASSERT_EQ(test, preferred->vdisplay, 1440);
++
++	rate = drm_hdmi_compute_mode_clock(preferred, 10, DRM_OUTPUT_COLOR_FORMAT_RGB444);
++	KUNIT_ASSERT_GT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	KUNIT_ASSERT_LT(test, rate, info->max_tmds_clock * 1000);
++
++	rate = drm_hdmi_compute_mode_clock(preferred, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
++	KUNIT_ASSERT_LT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++retry_conn_enable:
++	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
++						     crtc, conn,
++						     preferred,
++						     &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_conn_enable;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 8);
++	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
++	KUNIT_EXPECT_EQ(test, conn_state->hdmi.tmds_char_rate, preferred->clock * 1000);
++	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
+ /*
+  * Test that if a driver supports only RGB, but the chosen mode can be
+  * supported by the screen only in YUV420 output format, we end up with
+@@ -2464,6 +2541,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
+ 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_yuv420),
+ 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422),
+ 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420),
++	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_no_scdc),
+ 	KUNIT_CASE(drm_test_check_driver_unsupported_fallback_yuv420),
+ 	KUNIT_CASE(drm_test_check_output_bpc_crtc_mode_changed),
+ 	KUNIT_CASE(drm_test_check_output_bpc_crtc_mode_not_changed),
+@@ -2762,6 +2840,46 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, preferred->clock, 25200);
+ }
  
- #endif // DRM_KUNIT_EDID_H_
++/*
++ * Test that drm_hdmi_connector_mode_valid() will reject modes needing a TMDS
++ * character rate above 340MHz if the display doesn't support SCDC, hence
++ * scrambling, even if it advertises a higher max TMDS character rate. Pass
++ * crafted EDID and verify that only modes up to 340MHz are kept.
++ */
++static void drm_test_check_mode_valid_reject_no_scdc(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *mode, *preferred;
++	struct drm_connector *conn;
++	struct drm_device *drm;
++	int max_clock = 0;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++				8,
++				&dummy_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm = &priv->drm;
++	conn = &priv->connector;
++	KUNIT_ASSERT_EQ(test, conn->display_info.max_tmds_clock, 600 * 1000);
++	KUNIT_ASSERT_FALSE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	preferred = find_preferred_mode(conn);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2560);
++	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1440);
++	KUNIT_EXPECT_EQ(test, preferred->clock, 296800);
++
++	mutex_lock(&drm->mode_config.mutex);
++	list_for_each_entry(mode, &conn->modes, head)
++		max_clock = max(max_clock, mode->clock);
++	mutex_unlock(&drm->mode_config.mutex);
++
++	KUNIT_EXPECT_LE(test, max_clock * 1000ULL, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++}
++
+ /*
+  * Test that drm_hdmi_connector_mode_valid() will accept modes that require a
+  * 4:2:0 chroma subsampling, even if said mode would violate maximum clock
+@@ -2856,6 +2974,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_mode_valid_tests[] = {
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_rate),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_max_clock),
++	KUNIT_CASE(drm_test_check_mode_valid_reject_no_scdc),
+ 	KUNIT_CASE(drm_test_check_mode_valid_yuv420_only_max_clock),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_yuv420_only_connector),
+ 	KUNIT_CASE(drm_test_check_mode_valid_accept_yuv420_also_connector_rgb),
 
 -- 
 2.56.1
