@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99D9606A636
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758B560B026D
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgSs0n+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WckUVmuC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4852B10EE1D;
-	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5A3E10F841;
+	Mon, 21 Dec 2026 17:22:17 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F02610EE1D
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAC7510F83C;
+ Mon, 21 Dec 2026 17:22:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 662EE62209;
- Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FC831F000E7;
- Mon, 21 Dec 2026 17:21:58 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4ED0D62319;
+ Mon, 21 Dec 2026 17:22:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE161F000E7;
+ Mon, 21 Dec 2026 17:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873720;
- bh=l4OeVFsUWV7wT0rJyCS1ZYEfHLACbg1dns2IzsEku2w=;
+ s=k20260515; t=1797873731;
+ bh=GpIr426w27/HZ2KtsLx7ilzPFNlaaUEmXvYlCoUC+4Y=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=emgSs0n+/TFniRnv5xBtiYL35WcPtFDApa8HWRQkZVMwzKpl75Fm27OLAeIb1SXjB
- 9vRbdvsb0d/c53VDDhPwlPwP9hV6sBBGz4DKOfIGchsuvS+eZcsRXI9IhIajbb4j0X
- Rw7wpOEdi7xDfbcvHXa0gMKbSN1vGQMA5pyFzjk20t3fIovwHtIM1xTP+xxXcCXdPT
- JNT+Gxe0+RCkVrj+fo0724qZUIKxEu52MNnmwQzg2GosmBP10w2+JD34XvuMWDVBRT
- OE980iAnhNLjHEVM2PvEhVOSgOUBWfJW4P6swMXmVXFFOsrRxkHvjjhWcxb737JzWh
- Hxu/BrRmcKCmw==
+ b=WckUVmuCaSHXUcf+6kdbunAKGWW7JzgY5O9B5HUpC/b8d2lFcZLs6I/zW1saYQaSF
+ TIU9RYO6P4UikIJaqH62cfFRsB+hpHKWiZOrFR/ZwJXst0Qjo3vPxqVCKa60WO+fWx
+ CeEaQG5EIOImaQ98LIVgXHYkNyCt05bRCF6BSe8K3q4LRJ9SK6XDlQzAAxHQKy3XzK
+ 5aD1ZkIwMJKW/XMMnfh/d0WjoeZsEXwDZKuACnLJB/W8SHgPCsqa9b/AY3ztVUX/M8
+ me9/gru0TraqZZPQPrKaxd359aTT8srMxE2Hf/3mbTjY2sYmn3sx9cDZvvwvqogp5E
+ 5YRfWDficAs9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>, CK Hu <ck.hu@mediatek.com>,
- Chun-Kuang Hu <chunkuang.hu@kernel.org>, Sasha Levin <sashal@kernel.org>,
- p.zabel@pengutronix.de, airlied@gmail.com, daniel@ffwll.ch,
- matthias.bgg@gmail.com, dri-devel@lists.freedesktop.org,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/mediatek: ovl: Report coverage blending on
- older SoCs
-Date: Mon, 21 Dec 2026 11:53:19 -0500
-Message-ID: <20261221171316.1184659-284-sashal@kernel.org>
+Cc: Sunil Khatri <sunil.khatri@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, Felix.Kuehling@amd.com, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: make amdgpu_vm_bo_lookup_mapping()
+ take a raw address
+Date: Mon, 21 Dec 2026 11:53:26 -0500
+Message-ID: <20261221171316.1184659-291-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,455 +63,464 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Sunil Khatri <sunil.khatri@amd.com>
 
-[ Upstream commit 7f98ed92a6938cc40e20fae551ab8c2fa7db40cc ]
+[ Upstream commit 770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8 ]
 
-Since commit 860e748bddcc ("drm: ensure blend mode supported if pixel
-format with alpha exposed"), every OVL plane on MT2701, MT8167, MT8173
-and MT8183 warns at boot:
+amdgpu_vm_bo_lookup_mapping() expected callers to pre-shift the
+address to a page frame number before calling in, unlike its sibling
+functions amdgpu_vm_bo_map() and amdgpu_vm_bo_replace_map(), which
+accept a raw address and shift internally. This inconsistency meant
+every caller had to duplicate the same shift to make it pfn and many
+place the shift is not AMDGPU_GPU_PAGE_SHIFT but normal PAGE_SHIFT too.
 
-  [drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend
-  mode not setup. Please fix.
+Move the shift inside amdgpu_vm_bo_lookup_mapping() and update all
+callers to stop pre-shifting, so the function's calling convention
+matches its siblings.
 
-These OVLs expose ARGB formats but don't have blend_modes in their driver
-data, so no "pixel blend mode" property is created. They can't blend
-premultiplied pixels: mtk_ovl_fmt_convert() always selects the
-non-premultiplied color formats for them, which is the DRM "Coverage"
-equation. Since commit 9813e158d13d ("drm/drm_blend: allow blend mode
-property without PREMULTI") a coverage-only property is allowed, so
-advertise it and drop the comment saying it couldn't be created.
-
-The plane state then defaults to Coverage (1) instead of Pre-multiplied
-(0), and mtk_ovl_layer_config() enables alpha blending for any non-zero
-blend mode. On these SoCs that would set OVL_CON_AEN for XRGB formats
-too, which they can't ignore the pixel alpha of, the breakage fixed by
-commit 995d4d558eea ("drm/mediatek: ovl: Fix XRGB format breakage for
-blend_modes unsupported SoCs"). Only look at the blend mode on SoCs that
-support premultiplied blending, as mtk_ovl_fmt_convert() does, so these
-SoCs keep enabling alpha blending for formats with alpha only.
-
-Tested on MT8173 (Amazon Fire HD 10 2017). The warning is gone, every
-plane reports a "pixel blend mode" of Coverage, and the OVL0 layer
-registers are unchanged.
-
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261123-rbrue-suez-mtk-ovl-coverage-v2-1-4149e2ed5fee@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Signed-off-by: Sunil Khatri <sunil.khatri@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This checkout is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`).
-The OVL warning is already in that release, and the fix applies to the
-driver as it exists here.
+The local tree is v7.3.6. This commit should be backported here: two
+user-queue lookups shift a GPU virtual address by `PAGE_SHIFT` instead
+of the 4K GPU page size, so user queues fail on 16K/64K page kernels,
+and the patch applies cleanly.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: `[drm/mediatek: ovl]` `[Report]` `coverage
-blending on older SoCs`. The verb is “report”; the body is a driver-
-contract fix for a boot warning.
+**Step 1.1.** Record: [drm/amdgpu] [make]
+`amdgpu_vm_bo_lookup_mapping()` take a raw byte address, matching
+`amdgpu_vm_bo_map()` and `amdgpu_vm_bo_replace_map()`.
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:` and no syzbot.
-- `Reviewed-by: CK Hu <ck.hu@mediatek.com>`
-- `Link:` patchwork / msgid `20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com`
-- `Signed-off-by: Ryan Brue`, `Signed-off-by: Chun-Kuang Hu
-  <chunkuang.hu@kernel.org>` (MediaTek DRM maintainer)
-- Upstream commit `7f98ed92a693` (2026-12-03). Pipeline `Signed-off-by`
-  ignored.
+**Step 1.2.** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`, `Cc:
+stable`, or `Link:`. `Signed-off-by: Sunil Khatri
+<sunil.khatri@amd.com>`. `Reviewed-by:` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. Upstream commit
+`770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8` (linux-next and mainline).
+Sasha Levin's sign-off is absent from that commit.
 
-**Step 1.3.** Record: Since `860e748bddcc`, every OVL plane on MT2701,
-MT8167, MT8173, and MT8183 logs at boot:
+**Step 1.3.** Record: Callers had to convert a byte address to a GPU
+page number before lookup, while the map helpers do that internally.
+Some callers shift by `PAGE_SHIFT` rather than `AMDGPU_GPU_PAGE_SHIFT`
+(12). The message does not include a crash, version range, or
+reproducer. Root cause as stated: inconsistent calling convention,
+including the wrong shift at some sites.
 
-`[drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend mode
-not setup. Please fix.`
-
-Those OVLs expose ARGB but leave `blend_modes` unset, so no “pixel blend
-mode” property is created. `mtk_ovl_fmt_convert()` always picks non-
-premultiplied formats, which is DRM Coverage. `9813e158d13d` allows a
-coverage-only property. Advertising it changes the plane default from
-Pre-multiplied (0) to Coverage (1). `mtk_ovl_layer_config()` treats any
-non-zero blend mode as “enable alpha”, which would set `OVL_CON_AEN` on
-XRGB and reintroduce the breakage fixed by `995d4d558eea`. The patch
-advertises Coverage and only consults the blend mode on SoCs that
-support premultiplied blending. Tested on MT8173 (Amazon Fire HD 10
-2017): warning gone, property is Coverage, OVL0 registers unchanged.
-
-**Step 1.4.** Record: This is a bug fix written as “report”. It
-satisfies a DRM core requirement already in this tree and guards the
-XRGB path so the new default does not change hardware programming.
+**Step 1.4.** Record: Hidden bug fix, yes. The wording is an API
+cleanup, but `PAGE_SHIFT` versus a fixed 4K GPU page is a real wrong-
+index bug wherever `PAGE_SIZE != 4096`.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `drivers/gpu/drm/mediatek/mtk_disp_ovl.c`, +11/−9.
-Functions: comment in `mtk_ovl_fmt_convert()`, condition in
-`mtk_ovl_layer_config()`, and `blend_modes` on `mt2701`, `mt8167`,
-`mt8173`, `mt8183`, and `mt8183_ovl_2l` driver data. Single-file
-surgical change.
+**Step 2.1.** Record: 8 files, +15/−21. Functions:
+`amdgpu_cs_find_mapping`, `amdgpu_devcoredump_print_ibs`,
+`amdgpu_userq_input_va_validate`, `amdgpu_userq_fence_read_wptr`,
+`amdgpu_vm_bo_lookup_mapping`, `mes_userq_create_wptr_mapping`,
+`vcn_v1_0_validate_bo`, `kfd_queue_buffer_get`.
+`amdgpu_userq_buffer_va_mapped` is unchanged at the call. Scope: one
+internal helper and every caller in this tree.
 
 **Step 2.2.** Record:
-- Comment hunk: documents that non-premultiplied SoCs advertise Coverage
-  only. No behavior change.
-- `mtk_ovl_layer_config()`: `OVL_CON_AEN` is set when `(blend_mode &&
-  premultiplied support) || format has alpha`. On coverage-only SoCs
-  this is `has_alpha` only.
-- Driver data: those five structs gain `.blend_modes =
-  BIT(DRM_MODE_BLEND_COVERAGE)`. MT8192/MT8195 already advertise
-  Premulti + Coverage + None and are left alone.
+- `amdgpu_vm.c`: lookup divides `addr` by `AMDGPU_GPU_PAGE_SIZE` (4096)
+  before the interval-tree search.
+- `amdgpu_cs.c`, coredump, VCN: drop a pre-divide by
+  `AMDGPU_GPU_PAGE_SIZE`. Same key as before.
+- `amdgpu_userq.c`: pass the masked byte address into lookup. `*va_out`
+  changes from the GPU page number to that byte address. The only
+  reader, `amdgpu_userq_buffer_va_mapped`, passes that value straight
+  back into lookup, which now shifts, so the round trip stays the same.
+- `kfd_queue.c`: lookup gets the byte address; the size check still uses
+  `AMDGPU_GPU_PAGE_SHIFT`. Same comparison as before.
+- `amdgpu_userq_fence.c` and `mes_userqueue.c`: stop shifting by
+  `PAGE_SHIFT` and pass the byte address. This is the behavior change.
 
-**Step 2.3.** Record: Logic/correctness fix plus hardware capability
-advertisement. `DRM_MODE_BLEND_PREMULTI` is 0, `COVERAGE` is 1,
-`PIXEL_NONE` is 2. With no property, atomic state stays 0, so the old
-`if (blend_mode || has_alpha)` enabled alpha only for alpha formats.
-Creating a coverage-only property makes the default 1
-(`drm_plane_create_blend_mode_property()` /
-`__drm_atomic_helper_plane_state_init()`). Without the extra `PREMULTI`
-check, XRGB would get `OVL_CON_AEN`. These SoCs cannot ignore pixel
-alpha (`995d4d558eea`). `mtk_ovl_fmt_convert()` already ignores
-`pixel_blend_mode` unless `PREMULTI` is in `blend_modes`, so color-
-format selection stays on the coverage encodings. The unchanged
-`ignore_pixel_alpha` test (`blend_mode == PIXEL_NONE || !has_alpha`)
-still keys off `!has_alpha` when the mode is Coverage.
+**Step 2.3.** Record: Logic bug. `mapping->start` is stored in 4K GPU
+pages (`amdgpu_vm_bo_map()` does `saddr /= AMDGPU_GPU_PAGE_SIZE`).
+`AMDGPU_GPU_PAGE_SHIFT` is 12 in `amdgpu_gart.h`. `addr >> PAGE_SHIFT`
+equals that only when `PAGE_SHIFT == 12`. On `ARM64_64K_PAGES` /
+`PPC_64K_PAGES` (`PAGE_SHIFT` 16) and 16K pages (`PAGE_SHIFT` 14), a
+real GPU VA produces a different key. The interval tree then misses the
+mapping or returns a different one.
 
-**Step 2.4.** Record: Obviously correct for both classes of SoC. On
-MT8192/MT8195, `blend_modes` includes `PREMULTI`, so the new condition
-is the old `blend_mode || has_alpha`. On the older SoCs, `AEN` follows
-`has_alpha`, which is what the zero default already did. Regression risk
-is low: one file, no locking, no new API, and the author checked that
-OVL0 registers do not change. v1 omitted this guard; v2 added it before
-merge.
+**Step 2.4.** Record: The 4K-page paths are the same division moved
+inside the helper. The two `PAGE_SHIFT` sites become correct. `*va_out`
+stays consistent with its only consumer. Regression risk is low: every
+caller in this tree is updated, and `git apply --check` of
+`770fe0ab82f6` succeeds. No new API, ioctl, or module parameter.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame v7.3.6 --
-drivers/gpu/drm/mediatek/mtk_disp_ovl.c` puts the `AEN` condition in
-`995d4d558eea` (Jason-JH.Lin, 2024-10-09). Older driver-data structs
-date from 2017–2021 (MT2701/MT8173/MT8183) and `e1c3bc324407e` (MT8167,
-2026-02-23). `blend_modes` for MT8192/MT8195 came from `333ab43616ff4`
-(2024-10-09). The missing entries are long-standing; the warning is new
-in 7.3.
+**Step 3.1.** Record: `amdgpu_vm_bo_lookup_mapping()` dates to
+`aebc5e6f50f77` (Christian König, 2017) and still searches the tree with
+the caller-supplied value. The bad fence shift is blamed to
+`3aab50410653fe` (Sunil Khatri, 2026-05-08); the wptr address itself
+comes from `a292fdecd72834` (2024-10-30). The MES wptr shift is blamed
+to `1fc6c8ab45dbee` (2026-05-04), continuing `5fb2f7fc21a366` (Shashank
+Sharma, 2024-04-22). Both bad sites are in this tree.
 
-**Step 3.2.** Record: No `Fixes:` tag. The commits named in the body are
-all in `v7.3` and in `v7.3.6`:
-- `860e748bddcc` warns when an alpha format is exposed without a blend-
-  mode property. Message: drivers that hit it must be fixed. In `v7.3`,
-  not in the fix’s release.
-- `9813e158d13d` allows a blend-mode property without `PREMULTI`. In
-  `v7.3`.
-- `995d4d558eea` stops forcing `OVL_CON_AEN` on XRGB for SoCs that
-  cannot ignore pixel alpha. In `v7.3`. It has its own `Fixes:` tag.
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable.
 
-Upstream fix `7f98ed92a693` is `v7.4-rc6~18^2^2` (`v7.4-rc1-15`). It is
-not an ancestor of `v7.3` or `v7.4-rc1`.
+**Step 3.3.** Record: Submitted as `[PATCH v1 1/4]`. 2/4 only adjusts a
+kernel-doc sentence. 3/4 is already here as `d6e16df7df4d2`
+(`PAGE_SHIFT` to `AMDGPU_GPU_PAGE_SHIFT` in
+`amdgpu_vm_bo_clear_mappings()`, cherry-picked with `Cc: stable`). 4/4
+is already here as `90ce19bd11b28` (debugfs idle-BO list). This commit
+does not depend on those. It is not in this tree (`git log --grep` on
+the subject is empty).
 
-**Step 3.3.** Record: Recent history on this file is the blend-mode
-series (`1f66fe62cc092`, `a3f7f7ef4bfef`, `995d4d558eea`,
-`333ab43616ff4`, `e6411bf2aea87`) plus the MT8167 entry. `git diff
-v7.3.6 3f3583e18b34c^ -- drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is
-empty, so this tree’s pre-fix file matches 7.3.6. Standalone patch, not
-“patch X/Y”.
+**Step 3.4.** Record: Sunil Khatri is an active amdgpu/userq author.
+Alex Deucher, the amdgpu maintainer, reviewed and committed it.
+Christian König (VM maintainer) replied on the series: the `va_out` unit
+change needed an explanation, and otherwise it looked good. No NAK.
 
-**Step 3.4.** Record: Ryan Brue has this one Mediatek commit in the
-tree. CK Hu reviewed it. Chun-Kuang Hu, listed in `MAINTAINERS` for
-`drivers/gpu/drm/mediatek/`, applied it to `mediatek-drm-fixes`.
-
-**Step 3.5.** Record: Depends on `blend_modes` in driver data,
-`mtk_plane_init()` creating the property, and coverage-only properties
-being legal. All three are in `v7.3.6` (`333ab43616ff4`,
-`e6411bf2aea87`, `9813e158d13d`). No later helper is required. Applies
-on its own.
+**Step 3.5.** Record: No prerequisite commit. linux-next still has `addr
+/= AMDGPU_GPU_PAGE_SIZE` inside the helper. `amdgpu_trap.c` is not in
+v7.3.6, so the later out-of-tree L2-trap lookup patch does not apply
+here.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig` found a single patch, two revisions.
-- v1 (2026-11-20): https://patch.msgid.link/20261120-rbrue-suez-mtk-ovl-
-  coverage-v1-1-35040085fc37@gmail.com
-- v2 (2026-11-23): https://patch.msgid.link/20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com
+**Step 4.1.** Record: https://lore.kernel.org/amd-
+gfx/20260827154849.1021013-1-sunil.khatri@amd.com/ (v1 1/4, 2026-08-27).
+Several same-day standalone v1 posts, then this 4-patch series.
+Christian König, 2026-08-28: https://lore.kernel.org/amd-
+gfx/40134b08-2e8d-4020-9984-b6a9950135fc@amd.com/ — "What is va_out used
+for? Cause that is now an address instead of a pfn. Apart from that it
+looks good to me." No stable nomination, no NAK. The merged text matches
+that v1 diff.
 
-v1 only added `blend_modes`. Review flagged that Coverage (1) would make
-`mtk_ovl_layer_config()` set `OVL_CON_AEN` on XRGB. v2 added the
-`PREMULTI` guard. That is the version that was applied. CK Hu replied
-`Reviewed-by`. Chun-Kuang Hu: “Applied to mediatek-drm-fixes”. No NAK.
-The v2 changelog notes the warning has existed since 7.3. No reviewer
-added `Cc: stable`.
+**Step 4.2.** Record: To Alex Deucher; Cc amd-gfx. Christian König
+replied on the thread.
 
-**Step 4.2.** Record: To/Cc included Chun-Kuang Hu, Philipp Zabel, David
-Airlie, Simona Vetter, Matthias Brugger, AngeloGioacchino Del Regno,
-dri-devel, linux-mediatek, linux-arm-kernel. The subsystem maintainers
-were on the patch.
+**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by`. The wrong
+shift is visible in the code, not from a filed report.
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
-is the DRM core warning, reproduced by the author on MT8173 at boot.
+**Step 4.4.** Record: Series context above. 3/4 and 4/4 are already in
+v7.3.6. 1/4 stands alone. A November 2026 trap-handler patch discusses
+lookup units, but `amdgpu_trap.c` is absent here and absent from current
+linux-next.
 
-**Step 4.4.** Record: Not a multi-patch series. v2 is self-contained.
+**Step 4.5.** Record: No stable-list thread for this commit. The sibling
+`PAGE_SHIFT` fix was given `Cc: stable` when it was cherry-picked into
+this tree. That is a separate commit.
 
-**Step 4.5.** Record: lore.kernel.org stable search returned HTTP 403
-via both WebFetch and curl. No stable discussion was retrieved.
-UNVERIFIED whether anyone later asked stable to drop it.
+## Phase 5: Call chain
 
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: `mtk_ovl_fmt_convert()`, `mtk_ovl_layer_config()`,
-and the five `mtk_disp_ovl_data` tables.
+**Step 5.1.** Record: Functions listed in step 2.1.
 
 **Step 5.2.** Record:
-- `mtk_ovl_layer_config` is `mtk_ddp_comp_funcs.layer_config` for OVL
-  (`mtk_ddp_comp.c`). Callers: `mtk_crtc_ddp_hw_init()` during CRTC
-  hardware init, and `mtk_crtc_ddp_config()` from
-  `mtk_crtc_update_config()`, which runs from plane disable, async
-  update, atomic disable, and atomic flush. Also from the DDP IRQ path.
-- The warning is `validate_blend_mode_for_alpha_formats()` in
-  `drm_mode_config_validate()`, called from `drm_dev_register()` when
-  the driver has no legacy `.load`. One `drm_warn` per plane that
-  exposes an alpha format and has no blend-mode property.
-- `mtk_ovl_get_blend_modes()` feeds `mtk_plane_init()` from
-  `mtk_crtc_init_comp_planes()`.
+- `amdgpu_userq_fence_read_wptr` is called from
+  `amdgpu_userq_signal_ioctl` (userspace user-queue signal ioctl).
+- `mes_userq_create_wptr_mapping` runs from MES user-queue creation
+  (`mes_userqueue.c` around the `wptr_gpu_addr` setup).
+- `kfd_queue_buffer_get` is used for KFD ring, rptr, wptr, EOP, and
+  context-save buffers. Its shift was already `AMDGPU_GPU_PAGE_SHIFT`,
+  so behavior there does not change.
+- `amdgpu_cs_find_mapping` and `vcn_v1_0_validate_bo` are command-
+  submission paths. They already divided by `AMDGPU_GPU_PAGE_SIZE`.
 
-**Step 5.3.** Record: `mtk_ovl_fmt_convert()` chooses
-`OVL_CON_CLRFMT_*`. `mtk_ovl_layer_config()` writes overlay control,
-including `OVL_CON_AEN` and `OVL_CONST_BLEND`. Property creation is
-`drm_plane_create_blend_mode_property()`.
+**Step 5.3.** Record: Lookup calls `amdgpu_vm_it_iter_first(&vm->va,
+addr, addr)`. Map insertion stores `mapping->start` after dividing by
+`AMDGPU_GPU_PAGE_SIZE`. The fence path then does `offset = addr -
+(mapping->start << AMDGPU_GPU_PAGE_SHIFT)` and indexes the kmap with no
+size check.
 
-**Step 5.4.** Record: Reachable on every boot that registers a Mediatek
-DRM device with these OVLs, and on every plane update after that.
-Userspace DRM clients see the new property. The warning itself is not a
-syscall trigger; it fires at device registration. `mt8173_formats[]`
-includes `DRM_FORMAT_ARGB8888`, `BGRA8888`, and `ABGR8888`.
-`DRM_FORMAT_ARGB8888` has `has_alpha = true` in `drm_fourcc.c`, so the
-warning matches those tables.
+**Step 5.4.** Record: Reachable from the user-queue signal ioctl and
+from user-queue creation, for a process that can open the render node.
+On 4K pages the key does not change. On 16K/64K pages every non-trivial
+GPU VA gets the wrong key, so the lookup misses (`-EINVAL`) or hits
+another mapping.
 
-**Step 5.5.** Record: MT8192 and MT8195 already publish a full blend-
-mode mask. The same gap was only on the five older tables. No sibling
-driver in this patch.
+**Step 5.5.** Record: The same class of bug in
+`amdgpu_vm_bo_clear_mappings()` is already fixed in this tree by
+`d6e16df7df4d2`. These two lookup sites are the remaining `PAGE_SHIFT`
+conversions into `amdgpu_vm_bo_lookup_mapping()`.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: The buggy code is in this tree. `v7.3` and
-`v7.3.6` contain `860e748bddcc` and the OVL driver with alpha formats
-and empty `blend_modes` on MT2701, MT8167, MT8173, and both MT8183
-entries. The warning has been present since v7.3, not introduced after
-this series branched. Upstream fix is not in v7.3.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The helper and both `PAGE_SHIFT` callers
+are present. The bug was introduced with user-queue wptr lookup (2024,
+refreshed May 2026), which is in this tree.
 
-**Step 6.2.** Record: Clean apply. The file at the parent of the
-candidate matches `v7.3.6` byte for byte on this path. Context (structs,
-`blend_modes` field, `AEN` condition) is the same code the patch was
-written against.
+**Step 6.2.** Record: `git apply --check` of the upstream patch
+succeeds. Clean apply.
 
-**Step 6.3.** Record: No earlier fix for this warning in `v7.3.6`.
-`995d4d558eea` is a different bug (XRGB `AEN` on SoCs with no blend-mode
-mask) and is already present. This patch keeps that behavior while
-adding the property.
+**Step 6.3.** Record: No earlier version of this calling-convention
+change. The separate clear-mappings `PAGE_SHIFT` fix is present and does
+not touch these callers.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: DRM Mediatek display overlay. Criticality:
-IMPORTANT for those SoCs, peripheral for everyone else. MT8173 and
-MT8183 are shipping tablet and Chromebook parts; the author reproduced
-it on a Fire HD 10.
+**Step 7.1.** Record: `drivers/gpu/drm/amd/amdgpu` and `amdkfd`.
+Criticality: IMPORTANT (AMD GPU driver; user queues are the GFX11+
+submit path). Not core mm/vfs, and not a one-off staging driver.
 
-**Step 7.2.** Record: The OVL file is actively maintained (blend modes,
-AFBC, rotation, MT8167 through 2026). The bug is a 7.3 core change
-hitting older, stable driver data.
+**Step 7.2.** Record: The userq and VM files are under active fixes
+through 2026 (hang detection, wptr offset, eviction fences, the
+`PAGE_SHIFT` fix already backported).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific. Every device using these OVL
-blocks with `CONFIG_DRM_MEDIATEK`: MT2701, MT8167, MT8173, MT8183.
-MT8192/MT8195 already advertise blend modes and are unchanged.
+**Step 8.1.** Record: Driver-specific and config-specific. amdgpu has no
+`PAGE_SIZE` restriction (`depends on DRM && PCI`). `ARM64_64K_PAGES` and
+`PPC_64K_PAGES` exist in this tree. x86 4K users see no behavior change.
 
-**Step 8.2.** Record: The warning happens on every DRM device register,
-once per affected plane. Not a race and not limited to an error path.
-Any DRM client can read the property afterward. Unprivileged users do
-not have a special trigger; the log line is unconditional at startup.
+**Step 8.2.** Record: Trigger is user-queue create or the user-queue
+signal ioctl while `PAGE_SHIFT != 12`. Deterministic for any real GPU
+VA, because `addr >> 16` (or `>> 14`) is not `addr >> 12` once the
+address is at least one GPU page. A local user who can use the DRM node
+can hit it. On 4K kernels it cannot trigger.
 
-**Step 8.3.** Record: Failure mode is a `drm_warn` at every boot, plus
-planes that expose alpha formats without telling userspace the equation.
-Core commit `860e748bddcc` says that missing property is what made
-userspace assume Pre-multiplied, and that assumption is now wrong. These
-SoCs blend Coverage. Severity: MEDIUM for the log line, and real for
-compositing clients that still assume premultiplied alpha. Not an oops,
-hang, or memory-safety bug. Leaving it unfixed keeps the registers as
-they are; the user-visible defects are the warning and the missing
-property.
+**Step 8.3.** Record: Missed lookup returns `-EINVAL`, so user queues do
+not signal or do not get a wptr mapping. If another mapping covers the
+wrong page number, `amdgpu_userq_fence_read_wptr` kmaps that BO and
+indexes it with an offset computed from the real byte VA. There is no
+bounds check on that index. Severity HIGH on 16K/64K kernels (broken
+user queues, and a possible out-of-bounds kernel read on the signal
+ioctl). Severity none on 4K.
 
-**Step 8.4.** Record: Benefit is high for affected boards (guaranteed
-boot warning removed, blend mode reported as the hardware actually
-behaves) and low globally. Risk is low: 20 lines, maintainer-applied,
-hardware-tested, and the v2 condition preserves `OVL_CON_AEN` and format
-selection. Benefit outweighs risk on this tree because the warning
-commit is already in 7.3 and explicitly requires this driver fix.
+**Step 8.4.** Record: Benefit is high for non-4K amdgpu kernels and zero
+for the common 4K case, which stays equivalent. Risk is low: 15 lines,
+maintainer review, clean apply, every local caller updated.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: regression from `860e748bddcc`, which is in v7.3;
-coverage-only properties are legal here; fix is small, tested on MT8173,
-reviewed by CK Hu, and applied by the maintainer to the fixes tree; v2
-blocks the XRGB `AEN` regression; premultiplied SoCs keep the old
-condition; file matches 7.3.6 so it applies cleanly.
+**Step 9.1.** For: wrong page index on a userspace ioctl and on queue
+create; sibling `PAGE_SHIFT` fix already accepted into this tree; Alex
+Deucher reviewed it; Christian König had no objection beyond the
+`va_out` question, which the only consumer answers; patch applies with
+`git apply --check`. Against: no user report; 4K users are unaffected;
+most of the diff is a calling-convention move. Unresolved: no filed
+reproducer for the 64K failure. The wrong key follows from the code that
+is in this tree.
 
-Against: not a crash, leak, or security bug; kernel register programming
-is intentionally unchanged; it exposes one existing DRM enum value that
-userspace can see.
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Mechanical, maintainer-reviewed,
+   applies cleanly. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. User-queue lookup uses CPU
+   page size where the VM tree is indexed by 4K GPU pages.
+3. Important? PASS. Deterministic ioctl failure on supported 16K/64K
+   configs, with a possible out-of-bounds read if the wrong mapping is
+   found.
+4. Small and contained? PASS. +15/−21, under the 100-line limit.
+5. No new features or APIs? PASS. Internal helper only.
+6. Applies to this tree? PASS. `git apply --check` succeeded.
 
-Unresolved: stable-list discussion (lore returned 403).
+**Step 9.3.** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a bug fix.
 
-**Step 9.2.**
-1. Obviously correct and tested? PASS. v2 logic matches `fmt_convert`
-   and the XRGB fix; tested on MT8173 with unchanged OVL registers;
-   maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Every boot warns on these
-   planes, and userspace cannot see that the blend equation is Coverage.
-3. Important? PASS as an “oh, that’s not good” driver regression in this
-   release, with a wrong userspace blend contract. Severity is below a
-   panic.
-4. Small and contained? PASS. +11/−9, one file.
-5. No new features or APIs? PASS. Fills in driver data so an existing
-   property is created. No new ioctl or format.
-6. Applies to this tree? PASS. Prerequisites are in v7.3.6 and the pre-
-   fix file matches.
-
-**Step 9.3.** Record: Not a device-ID, quirk-table, DT, build, or docs
-exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The core warning that
-demands the fix is already here, the older OVL blocks still omit
-`blend_modes`, and the patch reports Coverage without bringing back the
-XRGB alpha breakage.
+**Step 9.4.** Backport it to v7.3.6. The 4K paths keep the same GPU page
+index. The 16K/64K user-queue paths stop searching the VM with the wrong
+index.
 
 Verification:
-- [Phase 1] Parsed the commit body: boot `drm_warn` on
-  MT2701/MT8167/MT8173/MT8183; Coverage vs Pre-multiplied default; XRGB
-  `OVL_CON_AEN` interaction with `995d4d558eea`; tested on MT8173.
-- [Phase 1] Tags: `Reviewed-by: CK Hu`, maintainer `Signed-off-by: Chun-
-  Kuang Hu`, Link to the v2 msgid. No `Fixes:` / `Reported-by`.
-- [Phase 2] Diff is `mtk_disp_ovl.c` +11/−9: comment, `AEN` predicate,
-  five `.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE)` lines.
-- [Phase 2] `include/drm/drm_blend.h`: `PREMULTI` 0, `COVERAGE` 1,
-  `PIXEL_NONE` 2. `drm_blend.c` defaults to Coverage when Premulti is
-  absent. `drm_atomic_state_helper.c` copies that default into
-  `pixel_blend_mode`.
-- [Phase 2] `mt8173_formats[]` includes ARGB/BGRA/ABGR. `drm_fourcc.c`:
-  `DRM_FORMAT_ARGB8888` has `has_alpha = true`.
-- [Phase 3] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`.
-- [Phase 3] `860e748bddcc`, `9813e158d13d`, and `995d4d558eea` are
-  ancestors of `v7.3` and `v7.3.6`. `7f98ed92a693` is not
-  (`v7.4-rc6~18^2^2`).
-- [Phase 3] `git blame v7.3.6` on the `AEN` condition is `995d4d558eea`.
-  Older SoC tables have no `blend_modes` in v7.3.6.
-- [Phase 3] `git diff v7.3.6 3f3583e18b34c^ --
-  drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is empty.
-- [Phase 3] `git log --author='Ryan Brue' -- drivers/gpu/drm/mediatek/`:
-  only this commit.
-- [Phase 4] `b4 dig -c 7f98ed92a693 -a`: v1 then v2; applied version is
-  v2.
-- [Phase 4] `b4 dig -w`: maintainers and dri-devel/linux-mediatek were
-  addressed.
-- [Phase 4] v2 mbox: CK Hu `Reviewed-by`; Chun-Kuang Hu applied it to
-  `mediatek-drm-fixes`. v1 mbox: review that v1 would set `OVL_CON_AEN`
-  on XRGB; v2 adds the guard.
-- [Phase 5] `drm_dev_register()` calls `drm_mode_config_validate()` →
-  `validate_blend_mode_for_alpha_formats()` (`drm_warn`, then `break`).
-- [Phase 5] `mtk_ovl_layer_config` is the OVL `layer_config` op, used
-  from `mtk_crtc_ddp_hw_init` and `mtk_crtc_ddp_config` (atomic flush,
-  disable, async update, IRQ).
-- [Phase 6] Bug present in v7.3.6; fix not in v7.3; clean context match.
-- [Phase 7] `MAINTAINERS`: Chun-Kuang Hu and Philipp Zabel for
-  `drivers/gpu/drm/mediatek/`.
-- [Phase 8] Failure mode: boot `drm_warn` on every affected plane, and
-  no blend-mode property for Coverage hardware. Not an oops.
-- UNVERIFIED: stable-list archive (lore HTTP 403). No evidence in the
-  patch thread of a NAK or a stable objection.
+- [Phase 1] Upstream patch header matches the message under review,
+  including Alex Deucher's Reviewed-by. No `Fixes:` or `Reported-by`.
+- [Phase 2] Diffstat +15/−21 across the eight files. Local
+  `AMDGPU_GPU_PAGE_SHIFT` is 12. `amdgpu_vm_bo_map()` stores `saddr /=
+  AMDGPU_GPU_PAGE_SIZE`. Fence and MES callers use `>> PAGE_SHIFT`.
+  Other callers already use `AMDGPU_GPU_PAGE_SIZE` or
+  `AMDGPU_GPU_PAGE_SHIFT`.
+- [Phase 2] `*va_out` is consumed only by
+  `amdgpu_userq_buffer_va_mapped()`, which passes it back to lookup.
+- [Phase 2] Fence path computes `offset = addr - (mapping->start <<
+  AMDGPU_GPU_PAGE_SHIFT)` and indexes the kmap with no size check.
+- [Phase 3] `git describe HEAD` = `v7.3.6`. Blame: lookup from 2017; bad
+  shifts from the 2024–2026 userq commits named above. Subject is not in
+  this tree's history.
+- [Phase 3] `d6e16df7df4d2` and `90ce19bd11b28` are the other series
+  patches and are already in this tree.
+- [Phase 4] Lore thread `20260827154849.1021013-1-sunil.khatri@amd.com`;
+  Christian König's reply asks about `va_out` and says the rest looks
+  good. No NAK and no stable nomination.
+- [Phase 5] `amdgpu_userq_signal_ioctl` calls
+  `amdgpu_userq_fence_read_wptr`. KFD queue setup calls
+  `kfd_queue_buffer_get` with an already-correct GPU page shift.
+- [Phase 6] `git apply --check` of
+  `770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8` printed `APPLY_CHECK_OK`.
+  `amdgpu_trap.c` is not in this tree.
+- [Phase 6] linux-next `amdgpu_vm.c` still contains `addr /=
+  AMDGPU_GPU_PAGE_SIZE` in the helper.
+- [Phase 8] `ARM64_64K_PAGES` and `PPC_64K_PAGES` are present. amdgpu
+  Kconfig does not force 4K pages.
+- UNVERIFIED: No user report or syzbot crash was found for the 64K
+  failure. The wrong lookup key and the `-EINVAL` / wrong-mapping
+  outcomes are from reading this tree, not from a reproduced run.
 
 **YES**
 
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c           |  2 --
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c |  8 +++-----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c        |  9 +++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c  |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  1 +
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_queue.c           | 10 +++++-----
+ 8 files changed, 15 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index 97a899e4bd99c..cc5e2367bb8e1 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -412,12 +412,8 @@ static unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl,
- 	 * and supports premultiplied color formats, such as OVL_CON_CLRFMT_PARGB8888.
- 	 *
- 	 * Check blend_modes in the driver data to see if premultiplied mode is supported.
--	 * If not, use coverage mode instead to set it to the supported color formats.
--	 *
--	 * Current DRM assumption is that alpha is default premultiplied, so the bitmask of
--	 * blend_modes must include BIT(DRM_MODE_BLEND_PREMULTI). Otherwise, mtk_plane_init()
--	 * will get an error return from drm_plane_create_blend_mode_property() and
--	 * state->base.pixel_blend_mode should not be used.
-+	 * If not, the hardware only blends in coverage mode, which is the only mode
-+	 * those platforms advertise.
- 	 */
- 	if (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))
- 		blend_mode = state->base.pixel_blend_mode;
-@@ -516,10 +512,11 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
- 		con |= state->base.alpha & OVL_CON_ALPHA;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+index a03a15cfca961..3670a9ba5b1d4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+@@ -1824,8 +1824,6 @@ int amdgpu_cs_find_mapping(struct amdgpu_cs_parser *parser,
+ 	struct amdgpu_bo_va_mapping *mapping;
+ 	int i, r;
  
- 		/*
--		 * For blend_modes supported SoCs, always enable alpha blending.
--		 * For blend_modes unsupported SoCs, enable alpha blending when has_alpha is set.
-+		 * For SoCs supporting premultiplied blending, always enable alpha blending.
-+		 * For coverage-only SoCs, enable alpha blending when has_alpha is set.
- 		 */
--		if (blend_mode || state->base.fb->format->has_alpha)
-+		if ((blend_mode && (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))) ||
-+		    state->base.fb->format->has_alpha)
- 			con |= OVL_CON_AEN;
+-	addr /= AMDGPU_GPU_PAGE_SIZE;
+-
+ 	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 	if (!mapping || !mapping->bo_va || !mapping->bo_va->base.bo)
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 7fd2a8bc7d087..30a8b4c5591dd 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -256,10 +256,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			goto unlock;
  
- 		/*
-@@ -667,6 +664,7 @@ static const struct mtk_disp_ovl_data mt2701_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = false,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -677,6 +675,7 @@ static const struct mtk_disp_ovl_data mt8167_ovl_driver_data = {
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
- 	.smi_id_en = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -686,6 +685,7 @@ static const struct mtk_disp_ovl_data mt8173_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -695,6 +695,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -704,6 +705,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_2l_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 2,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
+ 		for (int i = 0; i < coredump->num_ibs; i++) {
+-			u64 pfn = (coredump->ibs[i].gpu_addr &
+-				   AMDGPU_GMC_HOLE_MASK) / AMDGPU_GPU_PAGE_SIZE;
++			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 
+-			mapping = amdgpu_vm_bo_lookup_mapping(vm, pfn);
++			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 			if (!mapping)
+ 				continue;
+ 
+@@ -280,8 +279,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			continue;
+ 
+ 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+-		mapping = amdgpu_vm_bo_lookup_mapping(vm,
+-						      va_start / AMDGPU_GPU_PAGE_SIZE);
++		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
+ 		if (!mapping)
+ 			goto output_ib_content;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index 6f461608c1e29..d4f5eaf78f418 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -241,7 +241,6 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
+ 	struct amdgpu_vm *vm = queue->vm;
+ 	u64 start_addr;
+ 	u64 end_addr;
+-	u64 start_page;
+ 
+ 	/* Caller must hold vm->root.bo reservation */
+ 	dma_resv_assert_held(queue->vm->root.bo->tbo.base.resv);
+@@ -253,16 +252,14 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
+ 	if (check_add_overflow(start_addr, expected_size - 1, &end_addr))
+ 		return -EINVAL;
+ 
+-	start_page = start_addr >> AMDGPU_GPU_PAGE_SHIFT;
+-
+-	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_page);
++	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_addr);
+ 	if (!va_map)
+ 		return -EINVAL;
+ 
+-	/* Lookup guarantees start_page is mapped; ensure full span is covered. */
++	/* Lookup guarantees start_addr is mapped; ensure full span is covered. */
+ 	if ((end_addr >> AMDGPU_GPU_PAGE_SHIFT) <= va_map->last) {
+ 		va_map->bo_va->userq_va_mapped = true;
+-		*va_out = start_page;
++		*va_out = start_addr;
+ 		return 0;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+index d29581f84535e..d080b695fed6f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+@@ -383,7 +383,7 @@ static int amdgpu_userq_fence_read_wptr(struct amdgpu_device *adev,
+ 		if (unlikely(ret))
+ 			goto lock_error;
+ 
+-		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr >> PAGE_SHIFT);
++		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr);
+ 		if (!mapping) {
+ 			ret = -EINVAL;
+ 			goto lock_error;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index ce3fe16d4224d..622038e8b593c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2189,6 +2189,7 @@ int amdgpu_vm_bo_clear_mappings(struct amdgpu_device *adev,
+ struct amdgpu_bo_va_mapping *amdgpu_vm_bo_lookup_mapping(struct amdgpu_vm *vm,
+ 							 uint64_t addr)
+ {
++	addr /= AMDGPU_GPU_PAGE_SIZE;
+ 	return amdgpu_vm_it_iter_first(&vm->va, addr, addr);
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+index 374819aaad584..2be6db7242877 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+@@ -53,7 +53,7 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 		if (unlikely(ret))
+ 			goto fail_lock;
+ 
+-		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr >> PAGE_SHIFT);
++		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr);
+ 		if (!wptr_mapping) {
+ 			ret = -EINVAL;
+ 			goto fail_lock;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+index 70ad27daeb511..1fd8624f1f62a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+@@ -2072,7 +2072,7 @@ static int vcn_v1_0_validate_bo(struct amdgpu_cs_parser *parser,
+ 		return -EINVAL;
+ 	}
+ 
+-	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr/AMDGPU_GPU_PAGE_SIZE);
++	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 	if (!mapping || !mapping->bo_va || !mapping->bo_va->base.bo)
+ 		return -EINVAL;
+ 
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+index b6fad8e1129a0..cd41b10e08731 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+@@ -197,18 +197,18 @@ int kfd_queue_buffer_get(struct amdgpu_vm *vm, void __user *addr, struct amdgpu_
+ 			 u64 expected_size)
+ {
+ 	struct amdgpu_bo_va_mapping *mapping;
+-	u64 user_addr;
++	u64 user_pfn;
+ 	u64 size;
+ 
+-	user_addr = (u64)addr >> AMDGPU_GPU_PAGE_SHIFT;
+ 	size = expected_size >> AMDGPU_GPU_PAGE_SHIFT;
+ 
+-	mapping = amdgpu_vm_bo_lookup_mapping(vm, user_addr);
++	mapping = amdgpu_vm_bo_lookup_mapping(vm, (u64)(uintptr_t)addr);
+ 	if (!mapping)
+ 		goto out_err;
+ 
+-	if (user_addr != mapping->start ||
+-	    (size != 0 && user_addr + size - 1 != mapping->last)) {
++	user_pfn = (u64)(uintptr_t)addr >> AMDGPU_GPU_PAGE_SHIFT;
++	if (user_pfn != mapping->start ||
++	    (size != 0 && user_pfn + size - 1 != mapping->last)) {
+ 		pr_debug("expected size 0x%llx not equal to mapping addr 0x%llx size 0x%llx\n",
+ 			expected_size, mapping->start << AMDGPU_GPU_PAGE_SHIFT,
+ 			(mapping->last - mapping->start + 1) << AMDGPU_GPU_PAGE_SHIFT);
 -- 
 2.53.0
 
