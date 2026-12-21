@@ -2,44 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134CA606A332
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 03:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F566606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 03:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPZzylyl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9d/kuJz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 32A2E10E560;
-	Mon, 21 Dec 2026 03:21:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A727010E3B0;
- Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6B07842365;
- Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336FE1F000D9;
- Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797823292;
- bh=oQVQwsioxNGSMMZZ3q/r1RkF94PGGoqM4TW5yBh11OY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=aPZzylylnOXC6NVXppnaLc2DBi3ejPY1+iQ8h/6WGLYdxO2sIC1Shoq3Uhu1hr1Z9
- blUs5Wi64JVq1Tb4IRts5jRgpzM8dzGGEFXFEzt+FpwKbR2l+6LlYyrcLBDjM4mHmT
- XlFybBr9VcWzBnn8Omvy9eOAE81jxHwME47lySfoaS2ikskfJ5QfnP8OewXqcq7rUt
- HaZm99GOOOVRruMiCFhzNMaoEp4Q/KmJXSWfOwA0R8gayHmQkfNF3u8PK61CBUKzJ5
- ialgO159qR7S4osYfsNqVZUjmPKpv20FdQDSL1EcjOjE6JUQpiK3wV+mEOToN6daEq
- Y41RJmwKlrFcQ==
-Message-ID: <sashiko-outbox-280899@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe/pf: Reject zero-size VRAM migration packets on
- restore
-To: "James Widner" <jameswidner2@gmail.com>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221030758.2621914-1-jameswidner2@gmail.com>
-References: <20261221030758.2621914-1-jameswidner2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5219010E38E;
+	Mon, 21 Dec 2026 03:26:50 +0000 (UTC)
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com
+ [209.85.210.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF81C10E15F
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 03:26:43 +0000 (UTC)
+Received: by mail-ot1-f54.google.com with SMTP id
+ 46e09a7af769-86658ca4d68so660606a34.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 19:26:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797823603; cv=none;
+ d=google.com; s=arc-20260327;
+ b=iQTo2ysMFvVVU1wES+7oqAJ9+/y4/YWn+3bX3kG+xsllDPODUYGnlLaUDt4vwNqC9+
+ lsgVGoowQa+VzGQbf97E3yxlnQZvwG9q0CNolgx9qeWastg9y9d4V0RWUzVD2BKYd6Ci
+ 2rK01tqu7RAbfcBsL6G7uigeqt8VJTgeIBJJLpj70jzFM9l6/4jTCI/9j4NvO+X4ZnaO
+ pGt+6UmrOOmt01Ilggbxms0sSCQ7J1w8TTUkpz4JMuQFPyzSDi7ayiHkFCruGe+J9VL6
+ 8XPaB1Tqt4+nH6w3hreSZFP4tiCm7fyxyLkXVWv8EbWWnNNQng8yKr0VaETuHs9JOPgZ
+ GzAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+ fh=+LRKwAdLgkOjrfiMHuqVoCtlLJy3lOVnSQyp5X5hfKA=;
+ b=l0ZLYR72aQBif+cVfkK+35QMwPKLBceA3O/JbYKtZTfvJOa6l5lEMfiapaLnFG255d
+ A0rric5ZoEkcOC/+Qmzq6GiMMxtsXdjDZf6/vsoIQlFIT0oc5xgD0Uc0+iMMzUjVbyAc
+ TKyU6KBptk1852IXdnP/nhfNkfD0YNnIWv2Yk6PmG+1cfLjmSfKu6KigZDqathHAT3mC
+ xEblEkbBytRCh5jlUFScjR4o6r3sgMnHFnGlnEO/QgdVR9IcHALb9RIZLRk6bCO5vZvC
+ 6C3WAE50/t1l5fJ+6yCr7VvD8QqzL8PGa7VHp2nv+6+0WnIYHr/7M9QZYWB37nXZ4pa/
+ yAcw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797823603; x=1798428403; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+ b=o9d/kuJzmH1alssrxpclQs2w7K3bMpqQQ7BSD+T9jmo2tzPAEYh0gR3eqctOSl7weF
+ 3yG43hZCX0DfvwTV5cR8azeA4FD3Fdt57wWzVHqhDMCw658zcPQfDwiBPC+hOu/N6zwk
+ EHQca55TflY4rKRJJ1x0e/fVrB/VLBjdDp+873GVBk6QR0Edfgf8xMiA3+7Blxk8Cgd4
+ GpJHm/ygqRoRav1uqQtcChmrJTaQCR4mDE8n9/WTY2dL9ImgU2qRxBTdic7Jy1xpirn9
+ /8xkWsinBVSk1e+azXFZzPS9ujb+MIinGanT/ocxjdYNAyiQMEFC3wo9DLbNY2WW7JqD
+ FLSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797823603; x=1798428403;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+ b=rh38okDkcaFQ8EHQsiHSdZlP3Viaf05q5q8dRB79O/RcUn/Wh1ckbw9RJl3teojTJT
+ qgafityOPCGe75tkAg8JVhjZ96WADBqwjBAADgsLdfj31+hjn5BnP3iJ6LHQZLebr2+f
+ N+ZiIslam27NunoNcieJZEZjz/mzB8lPWW7pz9OhwZY1zZ9boruJldpbLKb841QfNHT7
+ Xfr8hyxqm+Cga9DCwrRpp04lBP1YUevxNHkrwvZuVJpK3Xoe6fBhMPpUViJ4/CmyEMgz
+ SS59B7LgEwgwTzFjjCZOvYkTZ9pMeWoAmtampWOhfRSGS70l69Z69/TK+jHNQjrsk8ey
+ YzgQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFhXCuyq8DmPM1itma0eZLL56sVsh64thEezkHhHtnExq5XqJup0Pq3uK/nRiKA57El311jYkRw+NI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGyAvOGFtERQXVC0fUySYeUfhMyOEH3oCJaHjmLBpJLynNuCFZT
+ 9YAHTelPI7X0NV5qIk9OgkykeDJSQhydTrfks4B/YlUj31R0GWPSUW4/KFv0e+0DmmYUxuSrVRY
+ P7Ca58oS8d//Z6oPMgu/LwbLx24WApTk=
+X-Gm-Gg: AZFdTZd+7vHlFjGGi4LMzAVWdGMDF+Z7YSFP1IyoDgW3yY94ub0/Rp8F2HzIsmSMNcd
+ 1U0p7E/wjX1if2wFak6db3jRQ7XqHJeYYSk0BSQFpZiJ6i7rvhpmRLtv8jU8ySLDOlxMG2aUSJu
+ ERDlFuM0o4NjRtZ2MJYrkbNgUSz2xK3i09QMDXodUwzC80j4YVSzhnRvoTNYChVg2sSH1j/bT5B
+ LnfoAgz3ihBevNU5uWgqjACVW2pwzD9SNySCf0HdKTMOO9p/fkzSPK8Wrl9KZ0QXVZpmJrBNFGJ
+ 5vrsbtPw/+xOVTjKVgcn4WhqK1Ae6lyojUiPW0Rcl3BeimdfFtU/9PXqmrnuiNc2umwyrwfv7MB
+ jqy+FsSUn2636lzlKj+Y3/ubjQKhqsp+wfQu2RVaYZGJPp1jo5rQE14gmg60jLeGWRgs9jjr0Sp
+ wj3NmFqp4Z7QiwQMLejeXf2LUB4JK+Q1gzcEpkgoX6
+X-Received: by 2002:a05:6820:1899:b0:71a:fec1:da41 with SMTP id
+ 006d021491bc7-72ecad222e9mr3831327eaf.37.1797823602763; Sun, 20 Dec 2026
+ 19:26:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 03:21:31 +0000
+References: <20261220102128.1492541-1-wirsbf@gmail.com>
+ <20261220102128.1492541-3-wirsbf@gmail.com>
+In-Reply-To: <20261220102128.1492541-3-wirsbf@gmail.com>
+From: Qiang Yu <yuq825@gmail.com>
+Date: Mon, 21 Dec 2026 11:26:31 +0800
+X-Gm-Features: Aa3M54rPo14CrxeJFCORn_bmsbmRjhWS0he1ZNnCj3L8LQZaq7LreO4ISN5nVp0
+Message-ID: <CAKGbVbvX6Wvz-V3-8HjfVRRrriyrxgcStRa4QXvd1F8cijGRrg@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] drm/lima: fix integer overflow in error task dump
+To: Li Sheng <wirsbf@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,69 +106,67 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/xe: VRAM-only guard leaves non-VRAM empty/unbacked packets
-  unhandled
---
+On Sun, Dec 20, 2026 at 6:21=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
+>
+> lima_sched_build_error_task_list() sums the size of all task BOs in a
+> u32, which can wrap with large BOs. kvmalloc() then returns an
+> undersized buffer that the following memcpy() calls overflow.
+>
+> Compute the size in a u64 and skip the dump if the accumulated dump
+> size would exceed INT_MAX, the kvmalloc() limit. This also keeps the
+> u32 dev->dump.size from wrapping.
+>
+> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+>  drivers/gpu/drm/lima/lima_sched.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
+a_sched.c
+> index 5e418ed39..2850f75bb 100644
+> --- a/drivers/gpu/drm/lima/lima_sched.c
+> +++ b/drivers/gpu/drm/lima/lima_sched.c
+> @@ -281,7 +281,8 @@ static void lima_sched_build_error_task_list(struct l=
+ima_sched_task *task)
+>         struct lima_dump_chunk *chunk;
+>         struct lima_dump_chunk_pid *pid_chunk;
+>         struct lima_dump_chunk_buffer *buffer_chunk;
+> -       u32 size, task_size, mem_size;
+> +       u64 size;
+> +       u32 task_size, mem_size;
+>         int i;
+>         struct iosys_map map;
+>         int ret;
+> @@ -308,6 +309,10 @@ static void lima_sched_build_error_task_list(struct =
+lima_sched_task *task)
+>                 size +=3D bo->heap_size ? bo->heap_size : lima_bo_size(bo=
+);
+>         }
+>
+> +       if (dev->dump.size + size + sizeof(struct lima_dump_task) +
+> +           sizeof(*et) > INT_MAX)
+> +               goto out;
+> +
+Mali4xx GPU has VM space less than 4G. It's possible to exceed only
+when a task uses ~4G
+buffer and add some metainfo. If you're really afraid the overflow,
+just use u64 for task_size
+and mem_size too, so kvmalloc just fail by itself instead of check by us.
 
-commit 33521f71ad96931c3e649e2f0763120e63195943
-Author: James Widner <jameswidner2@gmail.com>
-
-drm/xe/pf: Reject zero-size VRAM migration packets on restore
-
-This commit adds a check in xe_sriov_pf_migration_restore_produce() to
-reject VRAM migration packets with a zero size or NULL buffer object,
-along with a KUnit test case.
-
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_migration.c b/drivers/gpu/drm=
-/xe/xe_sriov_pf_migration.c
-> index 150a241110fbd..76f62ef4d1c13 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_migration.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_migration.c
-> @@ -252,6 +252,9 @@ int xe_sriov_pf_migration_restore_produce(struct xe_d=
-evice *xe, unsigned int vfi
->  	struct xe_gt *gt;
-> =20
->  	xe_assert(xe, IS_SRIOV_PF(xe));
-> +	if (data->hdr.type =3D=3D XE_SRIOV_PACKET_TYPE_VRAM &&
-> +	    (!data->hdr.size || !data->bo))
-> +		return -EINVAL;
-> =20
->  	if (data->hdr.type =3D=3D XE_SRIOV_PACKET_TYPE_DESCRIPTOR)
->  		return pf_handle_descriptor(xe, vfid, data);
-
-[Severity: High]
-Why restrict this check to XE_SRIOV_PACKET_TYPE_VRAM instead of rejecting
-empty or unbacked packets for all non-trailer types?
-
-An unsupported-version XE_SRIOV_PACKET_TYPE_DESCRIPTOR packet with a
-4-byte-aligned non-zero size still reaches pf_handle_descriptor() ->
-xe_sriov_packet_process_descriptor() -> xe_guc_klv_count() with a NULL
-data->vaddr, causing a synchronous NULL pointer dereference in write().
-
-Valid-version zero-size packets also pass pkt_init() (which returns 0 for
-size 0), so checking header errors in xe_sriov_packet_write_single() would
-not catch them.  A zero-size GuC packet hits WARN_ON_ONCE(!size) in
-drm_suballoc_insert(), and a zero-size descriptor skips DEVID/REVID checks.
-
-Inspecting the VRAM-specific union member data->bo directly in this router
-also breaks the encapsulation maintained by pkt_needs_bo() in
-xe_sriov_packet.c.
-
-Rejecting data->hdr.size =3D=3D 0 for non-trailer types in pkt_init() (and
-checking !data->hdr.size || !data->vaddr for non-trailer types here) would
-handle all payload-bearing packet types uniformly at the right layer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221030758.2621=
-914-1-jameswidner2@gmail.com?part=3D1
+>         task_size =3D size + sizeof(struct lima_dump_task);
+>         mem_size =3D task_size + sizeof(*et);
+>         et =3D kvmalloc(mem_size, GFP_KERNEL);
+> --
+> 2.56.1
+>
