@@ -2,41 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D082D608BA64
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F4E60D51D3
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDtoD3k9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FB4910F866;
-	Mon, 21 Dec 2026 17:26:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73F6110F86E;
+	Mon, 21 Dec 2026 17:26:27 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 273CA10F866
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46D9810F86F;
+ Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0D9D440484;
- Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5381F008B3;
- Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2D65141AE9;
+ Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B33E1F000E7;
+ Mon, 21 Dec 2026 17:26:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873962;
- bh=ZoIHaBCillh8TX2ork/BGSbpfCZRCMMCyRCd387iAi8=;
+ s=k20260515; t=1797873981;
+ bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=MDtoD3k9qtm1pv39tQmOLuquy7Bv2YA00UZXOy55VrLbOlvgTOpZt682PR761h42f
- h+ZY+TXXzcpJJkWqAR1ydHPx5lT5ThpbTMHpDGPsSh0uDADak7U18R6z1f2tY0/HEu
- TlDA1w1UTU8FmH6Io1hSXl7e5xMJR78uVP/OZ/MM3bto0/JbDFnxCQFWOyyVGiZdVF
- dE7iCu0ThlVm+nyYpcKLLgJjZd9GQGow8SBarpas6MlscaPDlL7oKi3+SYHHANyysM
- VjfBvPZT5w+nw4sIxCZlzoEYgCsKNgzetKy3kG8gVz6SPgIFMBGRIJrfljpe/qWyop
- Ks7zutfs+UFNg==
+ b=UJdfCYv9azvRhqyRs07CHTn1zKw6tuCFzCD9Gx50R74W2JUjPTVb2iBlyVlKZP/s0
+ ZIGdjuZISWgkIkMTvBSlC9TO/w6VlANDCkjvB5AflgEuNl/8Xs5MbiAwCBasfR4d6b
+ nTkkAnLGElraAHb6CQt6ZQ7stGnQQ6F5A4VKN3vggr536CGyQkycLko1ZmA37zi5j0
+ C5nt0ItcmZBChQSPuwuYVamcGYLARvfJT+Fz/1+4aEl+WYC724QdGmqAjLyA4DhcI5
+ dBMjXU4pBPOoGFGBjXnf2dKKuacSG2aOJHsCh02uJWlXFpvo8MyyTtX8tG4r0YY9nD
+ ppThzUcL+nA6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Myeonghun Pak <mhun512@gmail.com>, Ijae Kim <ae878000@gmail.com>,
- Helge Deller <deller@gmx.de>, Sasha Levin <sashal@kernel.org>,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fbdev: sstfb: use managed PCI device enable
-Date: Mon, 21 Dec 2026 11:55:24 -0500
-Message-ID: <20261221171316.1184659-409-sashal@kernel.org>
+Cc: Alex Sierra <alex.sierra@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: Use dedicated kernel memory for
+ compute MQDs on GFX12.1
+Date: Mon, 21 Dec 2026 11:55:32 -0500
+Message-ID: <20261221171316.1184659-417-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -58,289 +60,376 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Alex Sierra <alex.sierra@amd.com>
 
-[ Upstream commit 92198ec63465f44fee641a70f32a57b73267e15c ]
+[ Upstream commit b4e7f41c4b9f6b3f59933d58a8bfd1d74384786c ]
 
-sstfb_probe() enables the PCI device with pci_enable_device(), but
-failure paths after that point return without disabling it. The successful
-probe path has the same imbalance because sstfb_remove() releases the
-framebuffer, mappings and memory regions, but never calls
-pci_disable_device().
+To avoid allocation failures in high-density queue scenarios, move user
+mode compute MQD allocations for GFX12.1 from GTT sub-allocator to
+dedicated kernel memory via amdgpu_amdkfd_alloc_kernel_mem.
+This ensures that compute queue creation is not bottlenecked by the
+fixed size of the sub-allocator pool.
 
-Use pcim_enable_device() so the PCI core disables the device automatically
-after probe failure or driver removal. The driver still releases its
-framebuffer, mappings and memory regions explicitly.
-
-This issue was identified during our ongoing static-analysis research while
-reviewing kernel code.
-
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Alex Sierra <alex.sierra@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# fbdev: sstfb: use managed PCI device enable (mainline 92198ec63465f,
-in v7.4-rc1), evaluated for the local v7.3.6 tree
+The GFX12.1 compute MQD path in v7.3.6 fails queue creation once the
+fixed GTT sub-allocator is exhausted. This commit switches those
+allocations to dedicated kernel BOs, and the existing free path already
+handles that.
 
-My recommendation is a low-confidence YES. The patch is a two-line,
-nearly risk-free fix for an imbalance that has been in the driver since
-2.6.12. The bug does little visible harm. What tips it to YES is that
-the same authors' identical fix for tdfxfb is already in 6.6, 6.12 and
-6.18 stable.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1:** Record: [drm/amdkfd] [Use] Move GFX12.1 user-mode compute
+MQDs off the GTT sub-allocator onto dedicated kernel memory.
 
-**Step 1.1.** Subsystem `fbdev: sstfb:` (3Dfx Voodoo1/Voodoo2). The verb
-is "use", which hides a fix.
-Record: [fbdev/sstfb] [use] [balance pci_enable_device() on probe
-failure and on remove]
+**Step 1.2:** Record: Tags present: `Signed-off-by: Alex Sierra
+<alex.sierra@amd.com>`, `Reviewed-by: Felix Kuehling
+<felix.kuehling@amd.com>` (KFD maintainer), `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>` (amdgpu maintainer). No `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
+tags is expected for this review and is not a negative signal.
 
-**Step 1.2.** Tags in the commit:
-- Co-developed-by and Signed-off-by: Ijae Kim
-- Signed-off-by: Myeonghun Pak (the author)
-- Signed-off-by: Helge Deller (fbdev maintainer)
+**Step 1.3:** Record: Bug: compute queue creation fails when the fixed-
+size GTT sub-allocator runs out. Symptom: allocation failure in high-
+density queue scenarios, so queue creation is capped by the pool instead
+of the driver’s queue limit. No version range, stack trace, or
+reproducer in the message. Root cause given by the author: user-mode
+compute MQDs for GFX12.1 are taken from that fixed pool.
 
-There is no Reported-by, Tested-by, Reviewed-by or Link. The patch as
-posted to the list carried `Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")`.
-Helge dropped it when applying.
-
-I checked whether that removal means "not for stable". It doesn't seem
-to. In the same batch (same commit date) he applied the authors' nvidia
-fix 8710af6a35201, whose submission had `Fixes: 1da177e4c3f4` plus `Cc:
-stable`. He dropped the Fixes line there too and kept the Cc: stable. So
-he removes Fixes tags that point at the initial git import. The sstfb
-posting never had a Cc: stable to keep.
-Record: no bug reporter and no testing tags. The finding came from
-static analysis. The maintainer applied it.
-
-**Step 1.3.** The message says `sstfb_probe()` enables the device, but
-neither the failure paths nor `sstfb_remove()` ever call
-`pci_disable_device()`. It gives no symptom and no reproducer.
-Record: the PCI enable count is left unbalanced on probe failure and on
-driver unbind.
-
-**Step 1.4.** Record: this is a resource-imbalance fix (missing
-disable), the same class as a missing put.
+**Step 1.4:** Record: This is a functional fix written as a capacity
+change. “Use” is not the word “fix”, but the body describes allocation
+failures, which is a real error return, not a speedup.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** One file, +2/-1, only in `sstfb_probe()`. Single-file
-surgical change.
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c`. About +21/−2 in
+`allocate_mqd()` only. Single-function, single-file change.
 
-**Step 2.2.** Before: `pci_enable_device()`, and the device is never
-disabled. After: `pcim_enable_device()`, which in this tree
-(`drivers/pci/devres.c:370`) registers a devres action,
-`pcim_disable_device()`. That action calls `pci_disable_device()` unless
-the device is pinned. It runs after a failed probe returns, and after
-`remove()` on unbind.
+**Step 2.2:** Record: Before, every MQD (compute, DIQ, SDMA) came from
+`kfd_gtt_sa_allocate()`. After, when `cwsr_enabled` is set and the queue
+is `KFD_QUEUE_TYPE_COMPUTE`, the driver allocates a zeroed `kfd_mem_obj`
+and a GTT kernel BO via `amdgpu_amdkfd_alloc_kernel_mem(..., false)`.
+Any other queue, and compute queues with CWSR off, still use the sub-
+allocator. Failure of either allocator returns NULL and frees the
+wrapper object if one was allocated. `init_mqd()` is not changed.
 
-**Step 2.3.** Record: missing cleanup in the error path and the remove
-path. The device stays enabled and `enable_cnt` keeps growing across
-bind/unbind cycles and failed probes.
+**Step 2.3:** Record: Resource-limit / allocation-path bug. GFX12.1
+compute MQDs are far larger than the 768-byte slot the pool was sized
+for, so the pool runs out while the driver still claims it can create
+more queues. The fix uses the same GTT domain and the existing “`mem`
+set means kernel BO” convention. It is not a lock, refcount, UAF, or
+bounds change.
 
-**Step 2.4.** The fix is obviously correct.
-- sstfb uses `request_mem_region()`, not `pci_request_region*()`, so the
-  managed-region behaviour doesn't come into play.
-- It sets no MSI or INTx, so the `is_managed` checks in `msi.c` are
-  irrelevant.
-- The release runs after `sstfb_remove()` has already unmapped and
-  released everything.
-- `do_pci_disable_device()` only clears bus mastering, which sstfb never
-  sets.
-
-Record: regression risk is negligible.
+**Step 2.4:** Record: The change matches the GFX9 CWSR pattern already
+in `kfd_mqd_manager_v9.c`, except it passes `false` so
+`AMDGPU_GEM_CREATE_CP_MQD_GFX9` is not set. `kfd_free_mqd_cp()` already
+frees `mqd_mem_obj->mem` with `amdgpu_amdkfd_free_kernel_mem()` and
+otherwise calls `kfd_gtt_sa_free()`. Error paths free the wrapper.
+Regression risk is low: each compute queue becomes its own pinned GTT BO
+instead of a slice of the preallocated pool, so memory use grows with
+queue count, and queue creation still returns NULL on allocation
+failure. No new userspace ABI.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Blame puts the `pci_enable_device()` line at
-^1da177e4c3f41 (2.6.12-rc2). Record: the imbalance has been there since
-the start of git history.
+**Step 3.1:** Record: `allocate_mqd()` has used the GTT sub-allocator
+since the file was added in `01bbc4a4b9478` (“drm/amdkfd: Add MQD
+manager for GFX 12.1.0”, author date 2025-02-26, committed 2025-12-08).
+That original code already requested `2 * PAGE_SIZE` per compute MQD,
+times `NUM_XCC`. `2bddc36c12191` (2026-01-29) replaced that with
+`AMDGPU_MQD_SIZE_ALIGN()`, which is still two GPU pages for this struct.
+Both commits are ancestors of HEAD.
 
-**Step 3.2.** There is no Fixes tag in the commit. The posted one
-pointed at 1da177e4, which is in every tree.
+**Step 3.2:** Record: No `Fixes:` tag. Not applicable.
 
-**Step 3.3.** This tree's sstfb history tops out at 74c09634a52da
-(MODULE_DEVICE_TABLE). Mainline after it has 92198ec63465f, then "fix
-typos in comments" and "Error out if pixclock equals zero". None of them
-is a prerequisite. Record: standalone.
+**Step 3.3:** Record: Recent history of this file is GFX12.1 MQD
+correctness work (restore callbacks, EOP size, CU mask, MQD size
+alignment). None of those commits switch the allocator. The mailed patch
+was numbered 08/15 in an August 2026 GFX12.1 series, but the diff does
+not depend on the neighboring firmware, clockgating, or GC-info patches.
+Standalone.
 
-**Step 3.4.** The authors produced a large batch of static-analysis
-teardown fixes across many subsystems. In fbdev these include:
-- 95a627143a696 "tdfxfb: fix PCI enable cleanup with
-  pcim_enable_device()": the identical pattern. It is in v7.3 and in
-  stable 6.18, 6.12 and 6.6.
-- nvidia and kyro write-combining fixes, both tagged Cc: stable.
+**Step 3.4:** Record: Author Alex Sierra; review by Felix Kuehling;
+maintained through Alex Deucher. `git log --author` over the whole tree
+was not run (it would walk history without a useful path bound beyond
+what the file log already shows). The maintainer sign-offs are in the
+commit message and were confirmed on the mailing list.
 
-Record: the authors aren't regular fbdev contributors. The maintainer
-applied all of these.
-
-**Step 3.5.** `pcim_enable_device()` exists here. Record: no
-dependencies. `git apply --check` succeeds on 7.3.6.
+**Step 3.5:** Record: `amdgpu_amdkfd_alloc_kernel_mem()` /
+`amdgpu_amdkfd_free_kernel_mem()` and `kfd_free_mqd_cp()` are already in
+this tree, with the same signature the patch calls (`bool` last
+argument). `kzalloc()` is still valid; this tree also has
+`kzalloc_obj()`, which the patch does not need. No prerequisite commit
+is missing.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig` found a single revision: v1 at
-https://patch.msgid.link/20260911000835.88909-1-mhun512@gmail.com.
-- The sashiko-bot review raised three issues, all pre-existing and none
-  against this change: unregistering after unmap, missing
-  `sst_shutdown()` on error, and an unbounded wait loop.
-- Helge replied "applied. Thanks!"
-- No NAKs.
+**Step 4.1:** Record: lore.kernel.org and git.kernel.org are behind
+Anubis and could not be fetched. `b4 dig` was not usable because this
+commit is not in the checkout, so there is no local SHA. The original
+posting was found on mail-archive: [PATCH 08/15] on amd-gfx, 21 Aug
+2026, sent by Alex Deucher, From Alex Sierra, https://www.mail-
+archive.com/amd-gfx@lists.freedesktop.org/msg149454.html. The diff
+matches the candidate. No replies on that message. No NAK, no stable
+nomination, no revision trail beyond this posting. The same subject
+appears in the “drm-next-7.4” pull (10–15 Sep 2026), which is after this
+tree (v7.3.6).
 
-**Step 4.2.** The patch went to Helge, linux-fbdev, dri-devel and LKML.
-The maintainer applied it.
+**Step 4.2:** Record: `b4 dig -w` could not be run without a local
+commit. The posted headers show the KFD maintainer had already reviewed
+it before it was sent to amd-gfx.
 
-**Step 4.3.** Not applicable: there is no bug report.
+**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
+failure mode is described only in the commit text.
 
-**Step 4.4.** Record: it belongs to the authors' wider batch of
-standalone patches (no series dependency). The tdfxfb sibling is the
-closest analogue.
+**Step 4.4:** Record: The other patches in 01/15–15/15 are separate
+GFX12.1 bring-up (firmware, clockgating, GC info, KIQ unmap). This hunk
+does not touch those areas.
 
-**Step 4.5.** I didn't find any stable discussion of this sstfb patch.
-The tdfxfb sibling went to 6.6, 6.12 and 6.18 through its Fixes tag.
+**Step 4.5:** Record: No stable-list discussion was found. lore/stable
+could not be fetched (Anubis). Mail-archive search did not show a stable
+nomination.
 
 ## Phase 5: Code semantics
 
-**Steps 5.1–5.3.** Only `sstfb_probe()` changes. The PCI core calls it
-on driver registration (module load or builtin init through
-`pci_register_driver`) and on sysfs bind. The devres release runs from
-the driver core's probe-failure and unbind handling.
+**Step 5.1:** Record: Only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`
+is modified. It is installed as `mqd->allocate_mqd` for CP, DIQ, and
+SDMA. The new branch runs only for compute queues with CWSR on, so DIQ
+and SDMA stay on the sub-allocator.
 
-**Step 5.4.** Root triggers it with module load/unload or bind/unbind. A
-failed probe (for example `sst_init()` failing, which returns -ENXIO)
-also triggers it. Record: unprivileged users cannot reach it.
+**Step 5.2:** Record: Callers of `allocate_mqd`:
+- `create_queue_nocpsch()` drops `dqm` lock, then calls it
+  (`kfd_device_queue_manager.c`).
+- `create_queue_cpsch()` calls it before taking `dqm` lock. That is the
+  HWS path (`dqm->ops.create_queue = create_queue_cpsch`).
+- `kfd_kernel_queue_init()` calls the manager’s `allocate_mqd`. HIQ uses
+  `allocate_hiq_mqd`, not this function. A kernel queue only hits the
+  new branch if its type is compute and CWSR is on.
 
-**Step 5.5.** The same imbalance existed in tdfxfb, and the same authors
-fixed it the same way.
+Both user-queue callers already expect a sleeping allocator
+(`kfd_gtt_sa_allocate()` takes a mutex).
+`amdgpu_amdkfd_alloc_kernel_mem()` sleeps (BO create, pin, kmap) and is
+called outside the dqm lock.
 
-## Phase 6: Local tree
+**Step 5.3:** Record: New callees are `kzalloc()`,
+`amdgpu_amdkfd_alloc_kernel_mem()` (GTT, `mqd_gfx9 == false`), and
+`kfree()` on failure. The old callee `kfd_gtt_sa_allocate()` remains for
+the other branch.
 
-**Step 6.1.** The tree is v7.3.6. `sstfb.c` here has the plain
-`pci_enable_device()` and no disable anywhere; grep finds no
-`pci_disable_device` or `pcim_*` in the file. Record: the bug is
-present.
+**Step 5.4:** Record: Userspace path is `kfd_ioctl_create_queue()` →
+`pqm_create_queue()` → `dev->dqm->ops.create_queue()` →
+`allocate_mqd()`. A process that can open the KFD device and create
+compute queues can hit this. CWSR is on by default (`cwsr_enable = 1`,
+and `kfd_cwsr_init()` sets `kfd->cwsr_enabled` for this GPU).
 
-**Step 6.2.** Record: applies cleanly (`git apply --check` passes).
+**Step 5.5:** Record: GFX9 already allocates CWSR compute MQDs with
+`amdgpu_amdkfd_alloc_kernel_mem()` for a hardware-layout reason.
+GFX10/11/12 still use the sub-allocator. GFX12.1 is the one that
+multiplies a 2-page MQD by `NUM_XCC` while the pool is still sized at
+768 bytes per queue. `get_xcc_mqd()` only builds a temporary per-XCC
+view; the queue keeps the original object, whose `mem` pointer is what
+`kfd_free_mqd_cp()` uses.
 
-**Step 6.3.** Record: no other fix for this is in the tree.
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the buggy
+`allocate_mqd()` are present. The candidate commit is not in this tree
+(`git log --grep` on `drivers/gpu/drm/amd/amdkfd/` found no match). The
+bug has been here since GFX12.1 MQD support was added.
+
+**Step 6.2:** Record: The pre-change function body matches the patch
+context (`AMDGPU_MQD_SIZE_ALIGN`, `NUM_XCC` multiply, then
+`kfd_gtt_sa_allocate()`). Expected to apply with at most a line-offset
+adjustment. `kzalloc()` does not need to be rewritten for correctness.
+
+**Step 6.3:** Record: No other commit in this file replaces the sub-
+allocator for compute MQDs. No earlier version of this fix is present.
+
+Verified size mismatch in this tree:
+- Pool MQD budget is `max_num_of_queues_per_device * mqd_size_aligned`.
+  Default queue cap is 4096
+  (`KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). `MQD_SIZE_ALIGNED` is
+  768. That is 3,145,728 bytes for MQDs. Extra bytes are added for
+  runlist packets, HIQ/DIQ, and 512KB, and those consumers share the
+  same bitmap.
+- `struct v12_1_compute_mqd` ends at dword offset 1023, so it is 4096
+  bytes. `AMDGPU_MQD_SIZE_ALIGN(x)` is `AMDGPU_GPU_PAGE_ALIGN((x) + 32)`
+  with a 4096-byte GPU page, so one compute MQD is 8192 bytes when
+  `NUM_XCC` is 1, and larger when discovery reports more XCCs.
+- 8192 bytes times the per-process cap of 1024 queues is 8,388,608
+  bytes, which is already larger than the 3,145,728-byte MQD budget.
+  About 384 one-XCC compute MQDs consume that budget. Past that, further
+  MQDs steal the runlist reserve and then `kfd_gtt_sa_allocate()`
+  returns `-ENOMEM`, which queue creation turns into a failed ioctl.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Legacy fbdev driver for 1990s Voodoo1/2 PCI cards. Record:
-PERIPHERAL.
+**Step 7.1:** Record: AMD KFD (compute queue driver under DRM).
+Important for users of GFX12.1 compute, not core kernel.
 
-**Step 7.2.** Record: low churn. It is in maintenance mode, with a
-recent burst of static-analysis fixes.
+**Step 7.2:** Record: The file is actively maintained inside this
+release (MQD size, EOP, restore, CU mask). The allocator bug is original
+to the GFX12.1 manager, not a regression from last week.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: only sstfb users with Voodoo1/2 hardware are
-affected.
+**Step 8.1:** Record: Driver-specific and hardware-specific. Only
+GFX12.1 KFD compute queues with CWSR enabled, which is the default.
 
-**Step 8.2.** The trigger is unbind/rmmod or a failed probe. Record:
-needs root or failing hardware.
+**Step 8.2:** Record: Trigger is creating on the order of a few hundred
+compute queues (fewer if `NUM_XCC` > 1). That is a normal ROCm/KFD
+workload, not an error-injection path. Reachable from the create-queue
+ioctl by anyone who can use `/dev/kfd`. Not a timing race.
 
-**Step 8.3.** The device is left enabled and `enable_cnt` is wrong.
-There is no crash, corruption or leak of memory. Record: LOW.
+**Step 8.3:** Record: Failure mode is `-ENOMEM` from queue creation. The
+machine does not oops, deadlock, or corrupt data. Severity HIGH for
+affected compute jobs (they cannot use the queue count the driver
+advertises), not CRITICAL in the crash/corruption sense.
 
-**Step 8.4.** Benefit is low and risk is very low (two lines, well-
-established API, identical conversion already shipping in three stable
-series). Record: a small net positive.
+**Step 8.4:** Record: Benefit is high for GFX12.1 compute users on this
+stable tree: queue creation is no longer capped by a pool that was sized
+for 768-byte MQDs. Risk is low: one function, same GTT domain, free path
+already present, same failure return if the BO allocation itself fails.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.**
+**Step 9.1:** For: real ioctl failure below the documented queue limit;
+code is in v7.3.6; fix is small; free path and allocator API already
+match; reviewed by the KFD maintainer; same pattern already used for
+GFX9. Against: not a crash, leak, or security bug; no external bug
+report; per-queue BOs use more memory than pool slices; it was posted
+inside a 15-patch GFX12.1 series. That series context does not create a
+dependency. Unresolved: exact XCC count of shipping GFX12.1 SKUs (the
+bug exists at 1 XCC; more XCCs make it worse). lore review comments
+beyond the mail-archive copy could not be read.
 
-For backporting:
-- It is a genuine resource-imbalance fix.
-- It is tiny, obviously correct, maintainer-applied, and applies
-  cleanly.
-- The identical tdfxfb fix is in 6.6, 6.12 and 6.18 stable, and in this
-  tree through v7.3.
-- The maintainer's dropping of the Fixes tag is explained by his habit
-  of removing Fixes tags that point at 2.6.12-rc2.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Straight if/else, maintainer
+   review, free path already distinguishes kernel BOs. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Compute queue creation
+   returns failure once the undersized pool is full.
+3. Important issue? PASS as a serious functional failure of the compute
+   driver. It is not a panic, corruption, or deadlock.
+4. Small and contained? PASS. One function, about 23 lines.
+5. No new features or APIs? PASS. Allocation strategy only. The ioctl is
+   unchanged.
+6. Can apply to this tree? PASS. The buggy function and the helpers it
+   calls are in v7.3.6.
 
-Against:
-- There is no user-visible failure mode.
-- The hardware is obscure and old.
-- Nobody reported it, and nobody tested it on hardware.
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception.
 
-**Step 9.2.** Stable rules checklist:
+**Step 9.4:** Backport it to this tree. GFX12.1 support and the
+undersized sub-allocator are both in v7.3.6. Dedicated kernel BOs are
+what let compute queue creation reach the limit the driver already
+exposes, and the cleanup path for those BOs is already in the tree.
 
-| Rule | Result |
-|---|---|
-| 1. Obviously correct | PASS (tested only by review) |
-| 2. Real bug | PASS (enable count imbalance) |
-| 3. Important | FAIL-ish (LOW severity) |
-| 4. Small | PASS (+2/-1) |
-| 5. No new features | PASS |
-| 6. Applies | PASS |
-
-**Step 9.3.** Record: no exception category applies.
-
-**Step 9.4.** This is borderline. Severity is low, but the change
-carries essentially no regression risk. Stable has historically taken
-missing `pci_disable_device()` fixes. Taking this one also keeps sstfb
-consistent with the same authors' tdfxfb fix, which three stable series
-already carry.
-
-## Verification
-- [Phase 1] Read the commit message: no Reported-by, Tested-by or Link.
-- [Phase 1] The lore mbox shows the posted patch carried `Fixes:
-  1da177e4c3f4` and Helge removed it on apply.
-- [Phase 1] The nvidia sibling 8710af6a35201 was posted with Fixes plus
-  Cc: stable. Helge kept the Cc: stable and dropped the Fixes, so his
-  edit to sstfb is not a stable veto.
-- [Phase 2] Read `pcim_enable_device()` and `pcim_disable_device()` in
-  `drivers/pci/devres.c`: devres action, then `pci_disable_device()`
-  unless pinned.
-- [Phase 2] `is_managed` only matters for MSI. sstfb uses no MSI and no
-  `pci_request_region`.
-- [Phase 3] `git blame`: the enable line is ^1da177e4c3f41.
-- [Phase 3] `git log origin/master`: 92198ec63465f is in v7.4-rc1, and
-  nothing in between is a prerequisite.
-- [Phase 3] tdfxfb sibling 95a627143a696 is in v7.3. Its backports are
-  in stable/linux-6.18.y (656e580c19ca1), stable/linux-6.12.y
-  (8becd03d78e7c) and stable/linux-6.6.y (f3222a7a5e65c).
-- [Phase 4] `b4 dig -a`: a single v1. In the thread, sashiko raised only
-  pre-existing issues, and Helge replied "applied".
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of 92198ec63465f
-  is clean. The file has no `pci_disable_device`.
-- [Phase 8] Severity is assessed from the code. There is no crash path.
-- UNVERIFIED: no hardware test was available, and I could not tell why
-  the authors left Cc: stable off this one patch.
+Verification:
+- [Phase 1] Parsed subject and body from the candidate message. Tags:
+  Alex Sierra SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
+  Fixes, Reported-by, Link, or Cc stable.
+- [Phase 2] Diff is only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`:
+  CWSR compute queues call `amdgpu_amdkfd_alloc_kernel_mem()`; other
+  queues stay on `kfd_gtt_sa_allocate()`.
+- [Phase 2] `kfd_free_mqd_cp()` (`kfd_mqd_manager.c`) frees
+  `mqd_mem_obj->mem` via `amdgpu_amdkfd_free_kernel_mem()` and otherwise
+  uses `kfd_gtt_sa_free()`.
+- [Phase 2] `amdgpu_amdkfd_alloc_kernel_mem()` signature matches the
+  call, including the trailing `bool`; `false` skips
+  `AMDGPU_GEM_CREATE_CP_MQD_GFX9`.
+- [Phase 3] `git blame` on `allocate_mqd()`: sub-allocator path from
+  `01bbc4a4b9478`; size math from `2bddc36c12191`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git show 2bddc36c12191`: previous size was `MQD_SIZE` (`2 *
+  PAGE_SIZE`) times `NUM_XCC`, so the oversized request predates the
+  align change.
+- [Phase 3] `git log --grep='dedicated kernel memory'` on
+  `drivers/gpu/drm/amd/amdkfd/` returned nothing. The fix is not in this
+  tree.
+- [Phase 4] lore and git.kernel.org returned Anubis challenge pages. `b4
+  dig` not run: no local SHA.
+- [Phase 4] mail-archive msg149454: patch 08/15, 21 Aug 2026, same diff,
+  Reviewed-by Felix Kuehling, no thread replies. Also listed in the drm-
+  next-7.4 pull.
+- [Phase 5] Callers: `create_queue_nocpsch`, `create_queue_cpsch`,
+  `kfd_kernel_queue_init`. Ioctl path: `kfd_ioctl_create_queue` →
+  `pqm_create_queue` → `dqm->ops.create_queue`.
+- [Phase 5] CWSR default: `cwsr_enable = 1` in `amdgpu_drv.c`;
+  `kfd_cwsr_init()` sets `cwsr_enabled` for GC 12.1.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Current
+  `allocate_mqd()` still calls `kfd_gtt_sa_allocate()` only.
+- [Phase 6] Pool budget: 4096 * 768 = 3,145,728 (`kfd_device.c`,
+  `MQD_SIZE_ALIGNED`, `KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). MQD
+  object is 8192 bytes after `AMDGPU_MQD_SIZE_ALIGN` (`v12_structs.h`
+  offset 1023, `amdgpu_mes.h`, `amdgpu_gart.h`).
+- [Phase 8] Failure is `-ENOMEM` from `kfd_gtt_sa_allocate()` when the
+  bitmap is exhausted, propagated as a failed create-queue ioctl. No
+  oops path in this change.
+- UNVERIFIED: Shipping GFX12.1 XCC count. UNVERIFIED: any lore replies
+  that mail-archive did not index. UNVERIFIED: a named user report
+  beyond the commit text.
 
 **YES**
 
- drivers/video/fbdev/sstfb.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../drm/amd/amdkfd/kfd_mqd_manager_v12_1.c    | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/video/fbdev/sstfb.c b/drivers/video/fbdev/sstfb.c
-index fb5aa71c6fc02..0cf3dc815131a 100644
---- a/drivers/video/fbdev/sstfb.c
-+++ b/drivers/video/fbdev/sstfb.c
-@@ -1335,7 +1335,8 @@ static int sstfb_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		return err;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+index 864d9963d31c1..b1fd988cbcfc9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+@@ -143,12 +143,31 @@ static struct kfd_mem_obj *allocate_mqd(struct mqd_manager *mm,
+ 	u32 mqd_size = AMDGPU_MQD_SIZE_ALIGN(mm->mqd_size);
+ 	struct kfd_node *node = mm->dev;
+ 	struct kfd_mem_obj *mqd_mem_obj;
++	int retval;
  
- 	/* Enable device in PCI config. */
--	if ((err=pci_enable_device(pdev))) {
-+	err = pcim_enable_device(pdev);
-+	if (err) {
- 		printk(KERN_ERR "cannot enable device\n");
- 		return err;
- 	}
+ 	if (q->type == KFD_QUEUE_TYPE_COMPUTE)
+ 		mqd_size *= NUM_XCC(node->xcc_mask);
+ 
+-	if (kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj))
+-		return NULL;
++	if (node->kfd->cwsr_enabled && (q->type == KFD_QUEUE_TYPE_COMPUTE)) {
++		mqd_mem_obj = kzalloc(sizeof(struct kfd_mem_obj), GFP_KERNEL);
++		if (!mqd_mem_obj)
++			return NULL;
++		retval = amdgpu_amdkfd_alloc_kernel_mem(node->adev,
++			mqd_size,
++			AMDGPU_GEM_DOMAIN_GTT,
++			&(mqd_mem_obj->mem),
++			&(mqd_mem_obj->gpu_addr),
++			(void *)&(mqd_mem_obj->cpu_ptr), false);
++
++		if (retval) {
++			kfree(mqd_mem_obj);
++			return NULL;
++		}
++	} else {
++		retval = kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj);
++		if (retval)
++			return NULL;
++	}
+ 
+ 	return mqd_mem_obj;
+ }
 -- 
 2.53.0
 
