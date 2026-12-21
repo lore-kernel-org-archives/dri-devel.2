@@ -2,43 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AC960D70FE
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089FB60D70FD
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fc2vxBS3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjz8jYU2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF1C010F875;
-	Mon, 21 Dec 2026 17:26:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB1DF10F874
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:26:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4122010E660;
+	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67D6110E9BE;
+ Mon, 21 Dec 2026 17:26:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C292340A1A;
- Mon, 21 Dec 2026 17:26:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920EC1F000DD;
- Mon, 21 Dec 2026 17:26:40 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CD90062254;
+ Mon, 21 Dec 2026 17:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FA31F000DC;
+ Mon, 21 Dec 2026 17:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874001;
- bh=tWdKGPLATcVzzKOYZTPE2x3qm653zMXR2LRooHRr4Gs=;
+ s=k20260515; t=1797874009;
+ bh=aGb+8KatoC2+ix+6X36ToSsNbmYlX3vndJO2a0sH2zM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Fc2vxBS3mKw6/FAFV76G064KDKoefE0TODYJZ699m5vDNxRrV3WA+6QyhDIH83nA5
- 1xVHafqQUYtWDjTNmB40pyjatEO2ZDDxsUE9RhHVy1FPyy0bvf9jZoYp7lPEajbf3e
- 6NM0dXuaWM2MIyfwJ1zeSnRB1wR3DZthn4iJS0rw0wAXmZUK0NwR9MX2gW/mTdpaun
- bUi01DQYhjY9hqM+ZQKTtn96IXOMNfJEVFzylMl/r8Y/+Zz/xBiC+OInlm4qKcsauo
- XOcQW5+ikZ6BaAGw4SBllDS/vC/LpJOO38YnD1Bss47joi3Ai73cYCCb57zqWv7qTW
- IN2As/PTwxEPQ==
+ b=cjz8jYU2Uq3XL4Pynkl0yIT1OwolqJIqNXea+ldlsppeHW2VL9wW0hwoDtGv1ugqY
+ 5lN6fWSnEd4fgeDTSmjjaOSwmLPGFN2gOzFObPxRqbCMIjhbY0D2CyAsA153rxaiGV
+ zmmpSHdTbRqAC14QVtbhcHGRg7uZfZXRtDGKVIkpF/8681gaO1HdStg4PCcH6EDl2u
+ vtcdeoc151esm5p+toWuquDb1zteGoLP1mRAm5diLJ6Cu/J0vQP8QLV6XmnAjkbUsD
+ 4pnAX8B6BESzvcgHbAgjNOedkzM9L6MtCDnHFZuRC46IMqXeaB/UmBvaI0+iFGX3zr
+ mnwV+MuQrk5UQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Sasha Levin <sashal@kernel.org>, thierry.reding@gmail.com,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/panel: ilitek-ili9882t: Set
- prepare_prev_first
-Date: Mon, 21 Dec 2026 11:55:42 -0500
-Message-ID: <20261221171316.1184659-427-sashal@kernel.org>
+Cc: Charlene Liu <Charlene.Liu@amd.com>, Leo Chen <leo.chen@amd.com>,
+ Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Make sure streamclk gating is
+ off when enabling streamclk
+Date: Mon, 21 Dec 2026 11:55:45 -0500
+Message-ID: <20261221171316.1184659-430-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,317 +69,359 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+From: Charlene Liu <Charlene.Liu@amd.com>
 
-[ Upstream commit 20f01db1545252cf81a39202920d0b032fb4501a ]
+[ Upstream commit e9b1ca731a438edc3a2a474859a8d0631cdc9e37 ]
 
-Sending DSI commands from the prepare() callback requires DSI link to be
-up at that point. For DSI hosts is guaranteed only if the panel driver
-sets the .prepare_prev_first flag. Set it to let these panels work with
-the DSI hosts which don't power on the link in their .mode_set callback.
+[Why & How]
+streamclk gating sequence update: disable streamclk gating when using
+streamclk
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20260910181918.31551-3-marek.vasut+renesas@mailbox.org
+Reviewed-by: Leo Chen <leo.chen@amd.com>
+Signed-off-by: Charlene Liu <Charlene.Liu@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `20f01db154525` to the checked-out `v7.3.6` tree.** Both
-panels supported by this driver send a DSI command before releasing
-reset. The driver currently leaves the host-first ordering flag clear,
-so a host that powers its link during bridge pre-enable can receive that
-command too early. A failed command aborts panel preparation before the
-display-on sequence. The one-line backport compiled, and a test using
-the local DRM bridge functions verified the corrected callback order.
-Physical-panel operation remains unverified.
+**Backport `e9b1ca731a43` to the checked-out v7.3.6 tree.** Its HDMI
+Fixed Rate Link (FRL) path enables the stream encoder without first
+ensuring that both HDMI stream-clock gates are disabled. DCN 4.2’s
+power-up callback handles only the root gate. The patch corrects both
+paths, applies unchanged, and both modified C files compile against this
+checkout. The evidence establishes a hardware programming error. A
+specific monitor failure or system hang remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | `drm/panel: ilitek-ili9882t`, verb **Set**. The claimed
-intent is to prepare the preceding DSI host before the panel sends
-commands. |
-| 1.2 Tags | `Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>` ·
-`Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>` ·
-`Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>` · `Link:` to
-the [original submission](https://patch.msgid.link/20260910181918.31551-
-3-marek.vasut+renesas@mailbox.org). These are all the commit trailers. |
-| 1.3 Body | The author identifies hosts that defer link power-up past
-`.mode_set()`. The panel already needs the link in `.prepare()`. The
-message gives no affected version, named failing board, crash trace, or
-test result. |
-| 1.4 Hidden fix | The subject names an assignment, but its effect is
-functional. It corrects the order of two hardware operations on which
-panel initialization depends. |
+| 1.1 | Record: The subsystem is `drm/amd/display`. The action is “Make
+sure,” meaning to enforce the clock-gating sequence when enabling the
+stream clock. |
+| 1.2 | Record: `Reviewed-by: Leo Chen <leo.chen@amd.com>`, `Signed-off-
+by: Charlene Liu <Charlene.Liu@amd.com>`, `Signed-off-by: Ray Wu
+<ray.wu@amd.com>`, `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`,
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. These are all
+the trailers. |
+| 1.3 | Record: The author says gating must be disabled while using the
+stream clock. The message gives no affected version, observed symptom,
+trace, or reproducer. |
+| 1.4 | Record: This is a hardware sequencing fix despite the
+understated subject. The diff adds register writes on the active HDMI
+clock path. |
 
-### Phase 2 — Diff and failure mechanism
+### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/panel/panel-ilitek-
-ili9882t.c`, **+1/−0**. The only changed function is `ili9882t_add()`. |
-| 2.2 Before and after | The panel allocation is zeroed. The existing
-driver registers it with `prepare_prev_first` clear. The patch sets the
-field immediately before registration, so the panel bridge sees the
-requested order when it is created. |
-| 2.3 Mechanism | This is a hardware sequencing bug.
-`ili9882t_prepare()` sends `mipi_dsi_dcs_nop()` before releasing reset
-because the panel needs LP-11. If the NOP fails, the driver logs `Failed
-to send NOP`, takes its power-down path, and returns before calling the
-panel-specific initialization routine. Both initialization routines
-contain the display-on command. [Panel prepare path](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c:634) |
-| 2.4 Quality and risk | The assignment uses the DRM field documented
-for precisely this LP-11 requirement. Its other observable effect is the
-inverse shutdown order: panel unprepare runs before host post-disable.
-Both orderings were exercised in the local test. [Panel flag
-contract](/home/sasha/linux-cve/include/drm/drm_panel.h:262) · [Bridge
-ordering contract](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_bridge.c:169) |
+| 2.1 | Record: `dcn35_dccg.c` +1/−0, `dcn42_dccg.c` +13/−1,
+`dcn42_dccg.h` +1/−1. Total +15/−2 across three files in the same driver
+component. |
+| 2.2 | Record: The shared `dccg35_set_hdmistreamclk()` previously
+selected the source immediately. It now calls
+`dccg35_set_hdmistreamclk_rcg(dccg, 0, false)` first. The DCN 4.2 hunk
+adds a callback and wires it into `dccg42_funcs`. The header declares
+it. `dccg42_init()` is only hunk context. |
+| 2.3 | Record: The polarity matters. Passing `false` to the shared
+helper writes **1** to both `HDMISTREAMCLK0_GATE_DISABLE` and
+`HDMISTREAMCLK0_ROOT_GATE_DISABLE`, forcing the clock on. In the new DCN
+4.2 callback, `clock_on=true` sets both bits. Power-down clears both
+when the existing optimization policy permits gating. The old callback
+wrote only the root bit. |
+| 2.4 | Record: The change uses existing register definitions and
+preserves the DCN 4.2 policy check. The main regression consideration is
+the unconditional call in the shared setter. It also forces both gates
+off when blanking selects `REFCLK`. The older DCN 3.5 callback still
+manages only the root bit, so the change warrants consideration for idle
+power on hardware sharing that setter. |
+
+The helper, active setter, and old gating callback can be inspected
+together. [Gate-bit polarity](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:498) ·
+[Shared setter and old callback](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1657)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame and introduction | Starry support already requested LP-11
-before reset in `8716a6473e6c5`, first present in v6.5. The standalone
-driver inherited the NOP and omitted the flag in `e2450d32e5fb5`, first
-present in v6.7. Blame attributes the current NOP error check to
-`6a7bd6cde73f0`. |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
-introduction and ancestry findings above come from inspecting the
-earlier driver, the split, and release tags. |
-| 3.3 File history | `6a7bd6cde73f0` made the NOP failure visible.
-`2b1ffe042c476` added the Tianma panel on the same prepare path.
-Upstream later converted panel registration to a managed helper in
-`44b944ab41afd`; this explains the patch-context difference. |
-| 3.4 Author | Marek Vasut is a recurring DRM panel contributor. His
-earlier `406dd4c7984a4` used the same ordering flag to fix ST7701
-operation on an i.MX8MP DSI host. Neil Armstrong is the listed DRM panel
-maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9082) |
-| 3.5 Prerequisites | The local tree has the flag, the panel-to-bridge
-propagation, and the bridge traversal that honors it. Neither the
-managed-registration conversion nor the adjacent optional-GPIO change is
-required. |
+| 3.1 | Record: Blame traces the setter body and DCN 4.2’s root-only
+callback assignment to `d36771a03412`, which added FRL hardware
+programming and first appeared in v7.2. `5b7e4ad090f2` switched DCN 4.2
+to the shared DCN 3.5 setter in v7.3. |
+| 3.2 | Record: There is no `Fixes:` target. Ancestry checks
+independently place both commits in local `HEAD`. |
+| 3.3 | Record: `47c9c743ecc2` enabled HDMI stream root-clock
+optimization by default on DCN 4.2. `807d6345bc8e` ensured the upstream
+DTB clock was requested. Both are in this tree. Each addresses a
+different part of the sequence. |
+| 3.4 | Record: Charlene Liu authored the earlier source-selection and
+default-gating changes. Local `MAINTAINERS` lists Harry Wentland and Leo
+Li as AMD Display Core maintainers. |
+| 3.5 | Record: The helper, callback slot, register masks, and shared
+setter are present locally. File history and compilation identified no
+missing prerequisite or required companion patch. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v3,
-patch 3/4**. It found v1 on August 9, v2 on August 20, and v3 on
-September 10, 2026. Neil reviewed v1. V2 carried his review, and v3
-recorded no change to this patch. I found no objection or stable
-nomination for this hunk in the retrieved threads. [V1 review](https://l
-ore.kernel.org/all/d0c1f707-4d44-4d0c-a45b-5a78c94f286a@linaro.org/) ·
-[V3 thread](https://lore.kernel.org/all/20260910181918.31551-3-
-marek.vasut+renesas@mailbox.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Neil Armstrong, panel
-reviewer Jessica Zhang, and `dri-devel` were included, along with Dave
-Stevenson, DRM and DT maintainers, `devicetree`, and `linux-renesas-
-soc`. Neil supplied the review trailer. |
-| 4.3 Bug report | The commit link is a patch submission. A lore search
-for the driver and its exact NOP error found patches and quoted code. I
-could not verify a field failure, affected-user count, or physical test
-for either locally supported panel. |
-| 4.4 Series | The other three patches document the 10-inch Raspberry Pi
-Touch Display 2, make the enable GPIO optional, and add IL79600A
-support. Patch 3 changes the shared registration path used by the
-existing Starry and Tianma panels. It works independently. [Series threa
-d](https://lore.kernel.org/all/20260910181918.31551-1-
-marek.vasut+renesas@mailbox.org/) |
-| 4.5 Stable discussion | The exact-subject stable archive search
-returned “No results found.” A broader driver search returned 47
-messages and surfaced no matching ordering-patch subject. I found no
-stable-specific technical objection. |
+| 4.1 | Record: `b4 dig` encountered archive errors. I recovered the
+original message from a lore mirror and matched its Git patch ID to the
+commit. The AMD archive subject search returned one revision. The
+42-message thread contained no patch-specific objection or change
+request. [Original submission](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150498.html) |
+| 4.2 | Record: The original headers show Ray Wu sent the patch to `amd-
+gfx` and copied both listed maintainers, reviewer Leo Chen, and tester
+Dan Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. His report includes HDMI configurations and FRL
+through adapters, without identifying a native DCN 4.2 reproduction.
+[Series test report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151054.html) |
+| 4.3 | Record: The commit and original submission contain no `Reported-
+by:` or bug-report link. I found no attributable user report, affected-
+user count, or reproduced symptom for this change. |
+| 4.4 | Record: This was patch 14 of 40 in an AMD Display Core batch.
+The adjacent submissions covered EDID tests and include cleanup. The
+local apply and compile checks establish that patch 14 stands alone
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150486.html) |
+| 4.5 | Record: The retrieved thread contains no stable nomination or
+objection. Direct stable-list searches returned access errors, and
+indexed searches found no separate stable discussion. The wider stable-
+list history remains unverified. |
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Modified function | `ili9882t_add()` is the sole modified
-function. `ili9882t_prepare()` is where the ordering has its effect. |
-| 5.2 Caller | `ili9882t_probe()` is the only direct caller of
-`ili9882t_add()`. It runs during MIPI-DSI device probe, before
-`mipi_dsi_attach()`. [Probe](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c:817) |
-| 5.3 Callees and consumers | `ili9882t_add()` obtains the regulators
-and GPIO, reads orientation, sets up the backlight, and registers the
-panel. `drm_panel_bridge_add_typed()` subsequently copies
-`panel->prepare_prev_first` to `bridge.pre_enable_prev_first`. [Flag
-propagation](/home/sasha/linux-cve/drivers/gpu/drm/bridge/panel.c:302) |
-| 5.4 Reachability | An active DRM modeset reaches bridge pre-enable,
-then `panel_bridge_atomic_pre_enable()`, `drm_panel_prepare()`, and
-`ili9882t_prepare()`. The panel core leaves `prepared` clear if the
-callback fails. A concrete local host implementation, MSM DSI, powers on
-in pre-enable and returns `-EINVAL` for a transfer while powered off.
-This verifies the failure mechanism; a deployed MSM pairing with either
-panel was not established. [Modeset path](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_atomic_helper.c:1651) · [Panel
-callback](/home/sasha/linux-cve/drivers/gpu/drm/drm_panel.c:156) · [MSM
-transfer check](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/dsi/dsi_host.c:1782) |
-| 5.5 Similar fixes | The sibling ILI9881C and ST7701 drivers set the
-same flag. In the former shared BOE driver, `42a7a16bedc99` documents
-two other panels that stopped coming up after MSM ceased powering the
-host at modeset. That is field evidence for the mechanism on other
-panels. [BOE fix discussion](https://lore.kernel.org/r/20240216123111.1.
-I71c103720909790e1ec5a3f5bd96b18ab7b596fa@changeid) |
+| 5.1 | Record: The modified function is `dccg35_set_hdmistreamclk()`.
+The added function is `dccg42_set_hdmistreamclk_root_clock_gating()`. |
+| 5.2 | Record: Four sites call the stream setter through the function
+table: `enable_link_hdmi_frl()`,
+`hdmi_frl_set_preferred_link_settings()`, `dcn401_program_pix_clk()`,
+and `dce110_blank_stream()`. DCN 4.2 reaches the gating callback through
+`dcn42_root_clock_control()` and `dcn35_hdmistream_root_clock_control()`
+during power transitions. |
+| 5.3 | Record: The setter programs the gate overrides, the `DTBCLK_P`
+source, then the HDMI stream enable/source register. The new callback
+writes the root and local overrides in `DCCG_GATE_DISABLE_CNTL6` and
+`DCCG_GATE_DISABLE_CNTL3`. |
+| 5.4 | Record: An authorized DRM atomic modeset can reach AMD’s commit
+tail, `dc_commit_streams()`, hardware context application, and
+`link_set_dpms_on()`. For an FRL stream, successful link training
+reaches the setter immediately before `hdmi_frl_enable()`. The APU
+pixel-clock path also explicitly requires this clock before VPG register
+access. [FRL enable sequence](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2019) · [VPG clock
+requirement](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dce/dce_clock_source.c:1117) |
+| 5.5 | Record: The alternate DCN 3.5 HDMI enable implementation already
+disables gating before selecting the source. Its DP stream-clock
+counterpart follows the same order. `dccg35_create()` selects the table
+containing the affected setter. [Sibling
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1188) ·
+[Active table selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:2802) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. The shared prepare path, both panel descriptors, and
-the missing assignment are present. [Local registration
-site](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-ilitek-
-ili9882t.c:809) |
-| 6.2 Backport difficulty | **Clean three-way merge.** The upstream diff
-fails plain `git apply --check` because this tree calls
-`drm_panel_add()`. A three-way file merge produced exactly the one added
-assignment. The reviewed v1 diff also passed `git apply --check`
-directly against this checkout. |
-| 6.3 Equivalent fix | Scoped history and current source showed no
-equivalent ordering fix in this driver. The NOP error check detects
-failure after the transfer is attempted. |
+| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+This checkout contains the affected setter, the root-only DCN 4.2
+callback, and the enabled DCN 4.2 gating default. [DCN 4.2 callback
+table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c:313) ·
+[Driver default](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:770)
+|
+| 6.2 | Record: `git apply --check --verbose` passed for all three
+files. The only difference between the upstream parent and local `HEAD`
+in those files is an unrelated allocation expression in
+`dccg42_create()`. Both patched translation units compiled as x86-64
+kernel objects in a temporary directory. |
+| 6.3 | Record: The local source still omits both corrections. The
+previous DTB-clock request, source-order fix, and default-gating change
+do not program the missing local gate at stream enable. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change is confined to one DRM panel driver, although failure can
-prevent the affected display from coming up. |
-| 7.2 Activity | The local 20-commit panel history shows active
-maintenance, including the closely related EBBG FT8719 host-order fix
-`0a08168d2ddba`. |
+| 7.1 | Record: **IMPORTANT** — AMD Display Core clock generation. The
+shared setter serves the DCN 3.5, 3.5.1, 3.6, and 4.2 resource paths.
+The replacement gating callback is specific to DCN 4.2. |
+| 7.2 | Record: The subsystem is active. The 20 most recent local AMD
+display commits include DCN 4.2 bandwidth work, HDMI connector fixes,
+and display timing corrections. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_DRM_PANEL_ILITEK_ILI9882T` with
-`starry,ili9882t` or `tianma,tl121bvms07-00`. The local Starmie SKU0
-device tree identifies a real Starry user. MediaTek also has a separate
-DSI power-on path during display-pipeline startup, so the board
-description alone does not establish a failure on Starmie. [Driver
-matches](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-ilitek-
-ili9882t.c:867) · [Starmie SKU0](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku0.dts:17) |
-| 8.2 Trigger | A display-enable modeset prepares the panel while its
-host link is still unavailable. The condition depends on host
-sequencing. Userspace can reach it through an authorized KMS modeset;
-the atomic ioctl requires DRM master access. [Ioctl
-registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) |
-| 8.3 Severity | **HIGH for the affected display.** Failure of the first
-command skips the entire panel-specific initialization sequence,
-including display-on. Frequency on deployed systems is unverified. |
-| 8.4 Trade-off | **High benefit on affected pairings, low regression
-risk.** One assignment establishes the required startup order. The
-corresponding shutdown-order change is intentional and tested at the
-bridge level. The residual uncertainty is physical-panel timing. |
+| 8.1 | Record: The affected population is users of AMD Display Core on
+the relevant hardware using HDMI FRL. The local build configuration
+disables `CONFIG_DRM_AMDGPU`, so object compilation was the extent of
+local testing. |
+| 8.2 | Record: The verified trigger is FRL stream setup or
+reconfiguration, including the successful-training path. Ordinary HDMI
+TMDS takes a separate branch. Userspace can reach the modeset path with
+DRM modesetting authority. The atomic ioctl enforces `DRM_MASTER`. Field
+frequency is unknown. [Signal dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2266) · [Ioctl
+permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) |
+| 8.3 | Record: **MEDIUM** on verified evidence. The driver leaves
+gating permitted where the encoder and VPG programming sequence requires
+an available stream clock. Neither the submission nor the test report
+establishes a blank screen, hang, or crash. |
+| 8.4 | Record: The benefit outweighs the low, hardware-specific
+regression risk. The fix enforces the required clock state on a normal
+display path. The remaining uncertainty is idle-power behavior after
+`REFCLK` selection, particularly on generations retaining the root-only
+power-down callback. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for backporting is the panel’s
-explicit LP-11 requirement, a host implementation that rejects early
-commands, the verified callback order, and an exact one-line local
-merge. The limitations are the absence of a target-panel hardware test
-or verified field report and the change in shutdown order.
+**9.1 Record:** Evidence for backporting includes the reachable
+register-sequencing error, DCN 4.2’s enabled gating default, an existing
+implementation with the same enable order, independent review, series
+testing, clean application, and successful object builds. The evidence
+against is limited to the shared setter’s wider power-management effect
+and the absence of an isolated hardware test. The exact field symptom,
+incidence, and power impact remain unknown.
 
-**9.2 Record:**
+**9.2 Record:** The six requested criteria produce the following
+results. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The documented flag matches
-the requirement. The patched driver object compiled, and a two-bridge
-test exercised enable and shutdown ordering. Hardware validation remains
-open. |
-| Fixes a real user-facing bug | **PASS.** A rejected NOP exits before
-either supported panel can run its display-on sequence. |
-| Important issue | **PASS.** Loss of display initialization is a
-functional hardware failure. |
-| Small and contained | **PASS.** One added line in one panel driver. |
-| No new features or APIs | **PASS.** Uses an existing internal DRM
-field. |
-| Applies to this tree | **PASS.** Three-way merge verified byte-for-
-byte; the reviewed v1 hunk also applies directly. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Register polarity and sibling
+implementation agree. AMD tested the series, and both patched objects
+compile locally. |
+| Fixes a real bug affecting users | PASS | Normal FRL enable reaches
+the incomplete sequence before the stream encoder starts. |
+| Important issue | PASS | Supplying the required clock for active
+display hardware is a functional correctness requirement. Severity is
+medium on the available evidence. |
+| Small and contained | PASS | +15/−2 in two implementation files and
+one driver-private header. |
+| No new feature or public API | PASS | Uses existing registers and an
+existing callback slot. |
+| Applies to this tree | PASS | All three hunks apply unchanged to
+v7.3.6. |
 
-**9.3 Record:** This qualifies as a hardware sequencing correction for
-existing panels under the local stable rules. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+**9.3 Record:** This qualifies as a hardware-specific clock-sequencing
+correction for supported hardware.
 
-**9.4 Record:** Take the single assignment before the local
-`drm_panel_add()` call. The other Raspberry Pi series patches are
-unnecessary for this fix.
+**9.4 Record:** The local driver requires the HDMI stream clock at the
+point where its active implementation leaves gating permitted.
+Correcting that sequence justifies the backport independently of any
+unverified failure report.
 
 ### Verification
 
-- **Phase 1.** `git show --format=fuller --numstat` verified the
-  upstream SHA, author, committer, subject, body, trailers, and line
-  count.
-- **Phase 2.** Read the function-context diff, allocation path, both
-  panel initializers, error path, flag documentation, and bridge
-  traversal. Confirmed that a NOP failure skips both display-on
-  sequences.
-- **Phase 3.** Used line-limited blame, path-limited file and author
-  logs, the original Starry and driver-split diffs, and `git merge-base
-  --is-ancestor` against release tags and `HEAD`. Compared the managed-
-  registration and optional-GPIO changes and checked the maintainer
-  entry.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Browser and ordinary
-  archive requests encountered access errors. Direct lore mailbox
-  downloads returned all three revision threads and Neil’s original
-  review. Mailbox search returned six NOP-related messages, no exact
-  stable-subject result, and 47 broader stable matches.
-- **Phase 5.** Semcode was unavailable. Scoped `git grep`, `rg`, and
-  source reads traced probe, bridge creation, atomic modeset, panel
-  preparation, host power-on, and transfer rejection. Compared sibling
-  drivers and the earlier BOE field report.
-- **Phase 6.** Checked the Makefile, release tag, ancestry, file
-  history, and source at `HEAD`. Tested the default diff, reduced-
-  context diff, reviewed v1 diff, and three-way merge. Compared the
-  merged file byte-for-byte with the expected one-line edit. The tracked
-  driver remained unchanged.
-- **Phase 7.** Read the DRM panel `MAINTAINERS` entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8.** Checked Kconfig, OF matches, the Starmie device tree,
-  MediaTek startup paths, and DRM ioctl permissions. Ran the checkout’s
-  actual pre-enable and post-disable traversal functions with two mock
-  bridges. With the flag clear, the panel ran first and the mock
-  transfer returned `-EINVAL`. With it set, the host ran first, the
-  transfer succeeded, and the panel shut down first.
-- **Phase 9.** Compared the result with the checked-out stable rules.
-  Compiled the patched driver object against the generated `7.3.6`
-  headers with OF enabled for that object. The sandbox and initial
-  patch-copy attempt encountered exhausted `/tmp` inodes; the isolated
-  build succeeded using workspace temporary storage. **Unverified:**
-  physical display operation and field incidence for the two target
-  panels.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact upstream commit by path-limited subject search.
+Read the full Git message and trailers. |
+| 2 | Inspected `git show --patch`, `--numstat`, both callback bodies,
+and the register-field definitions. Confirmed polarity, ordering, file
+counts, and unconditional `REFCLK` behavior. |
+| 3 | Ran line-range blame, path-limited file and author histories,
+related-subject searches, and `merge-base --is-ancestor` against release
+tags and `HEAD`. Read the introducing and intermediate commits. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. After archive errors, retrieved
+the original raw email and full thread from a mirror. `git patch-id
+--stable` matched `a2ac7508bac0` for the email and commit. Checked
+recipients, revision search, all thread replies, and Wheeler’s test
+report. Stable-specific archive searches remained inconclusive. |
+| 5 | Used Git and source searches because semcode was unavailable.
+Traced function tables, direct callers, modeset dispatch, FRL training,
+blanking, power control, and sibling enable implementations. |
+| 6 | Checked the version, Makefile, ancestry, file contents, and
+upstream-parent diff. Dry-applied the original Git diff, compiled
+temporary patched copies with Kbuild, and confirmed the new callback
+symbol with `nm`. The checkout’s driver files were unchanged. |
+| 7 | Checked `MAINTAINERS`, resource constructors, active function
+tables, and the 20-entry subsystem history. |
+| 8 | Checked FRL capability and signal dispatch, ioctl permissions,
+local configuration, and the `REFCLK` caller. User-visible failure,
+incidence, native DCN 4.2 test coverage, and measured idle power remain
+**unverified**. |
+| 9 | Compared the verified code, applicability, and testing evidence
+with the checkout’s stable-kernel rules. |
 
 **YES**
 
- drivers/gpu/drm/panel/panel-ilitek-ili9882t.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c |  1 +
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c | 14 +++++++++++++-
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h |  2 +-
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c b/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
-index 6d07fe901357e..1fb542ef3b9ed 100644
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
-@@ -808,6 +808,7 @@ static int ili9882t_add(struct ili9882t *ili)
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+index 71903a6c63a0d..4fbd40b518cd6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+@@ -1661,6 +1661,7 @@ void dccg35_set_hdmistreamclk(
+ {
+ 	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
  
- 	ili->base.funcs = &ili9882t_funcs;
- 	ili->base.dev = &ili->dsi->dev;
-+	ili->base.prepare_prev_first = true;
++	dccg35_set_hdmistreamclk_rcg(dccg, 0, false);
+ 	/* set the dtbclk_p source */
+ 	dccg35_set_dtbclk_p_src(dccg, src, otg_inst);
  
- 	drm_panel_add(&ili->base);
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+index c2fa7fd56acf7..2f498daf8f2b6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+@@ -308,13 +308,25 @@ static void dccg42_init(struct dccg *dccg)
+ 		}
+ 	}
+ }
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable)
++{
++	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
++
++	if (!dccg->ctx->dc->debug.root_clock_optimization.bits.hdmistream && !enable) {
++		DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE DISABLE = 0 bypassed", __func__);
++		return;
++	}
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL6, HDMISTREAMCLK0_ROOT_GATE_DISABLE, enable ? 1 : 0);
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL3, HDMISTREAMCLK0_GATE_DISABLE, enable ? 1 : 0);
  
++	DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE_DISABLE = %d\n", __func__, enable ? 1 : 0);
++}
+ 
+ static const struct dccg_funcs dccg42_funcs = {
+ 	.enable_hdmicharclk = dccg401_enable_hdmicharclk,
+ 	.disable_hdmicharclk = dccg42_disable_hdmicharclk,
+ 	.set_hdmistreamclk = dccg35_set_hdmistreamclk,
+-	.set_hdmistreamclk_root_clock_gating = dccg35_set_hdmistreamclk_root_clock_gating,
++	.set_hdmistreamclk_root_clock_gating = dccg42_set_hdmistreamclk_root_clock_gating,
+ 	.update_dpp_dto = dccg35_update_dpp_dto,
+ 	.dpp_root_clock_control = dccg35_dpp_root_clock_control,
+ 	.get_dccg_ref_freq = dccg401_get_dccg_ref_freq,
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+index ebd3cec1a9779..198dc7a6c71eb 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+@@ -262,7 +262,7 @@ void dccg42_set_pixel_rate_div(
+ 		enum pixel_rate_div unused);
+ 
+ void dccg42_trigger_dio_fifo_resync(struct dccg *dccg);
+-
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable);
+ struct dccg *dccg42_create(
+ 	struct dc_context *ctx,
+ 	const struct dccg_registers *regs,
 -- 
 2.53.0
 
