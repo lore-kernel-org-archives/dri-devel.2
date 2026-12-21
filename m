@@ -2,89 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC85606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:03:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7128606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eYqWLDyv
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OGsHNyWz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A4F5510E2DE;
-	Mon, 21 Dec 2026 15:03:22 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6CFC910E2DE
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:03:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797865395;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=T25uhom9xU0nEiDaXCVFDR+VRk/4+AUK3LAwte/y234=;
- b=eYqWLDyvy/7LpzvfUz1TCa/9TfBUiBVzz5uDZVr99dxVEjkOyCKIBg588IZ/CINpT+3xQq
- jmadEkL1VJ0cM9jYAX1+sexOHCHbW3MNOXU/T8fF1+1OPpENQNknWwNMXmo1L/vRVch5Cc
- sx+WBJGCm3uq5Hp8+y8MJxhqEyvXIT4=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-626-_A4Qmf5oPMOIoibHgX-e3g-1; Mon, 21 Dec 2026 15:03:03 +0000
-X-MC-Unique: _A4Qmf5oPMOIoibHgX-e3g-1
-X-Mimecast-MFC-AGG-ID: _A4Qmf5oPMOIoibHgX-e3g_1797865382
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4ef907d580bso1329519f8f.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:03:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797865382; x=1798470182;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=T25uhom9xU0nEiDaXCVFDR+VRk/4+AUK3LAwte/y234=;
- b=hila3jPM1vLCKJP2heVSSIbN9fMc0GNvIxYKGQcAShRNdU3ZYcSDy8RHmbWLG2nXvL
- Ceqpii/R9Aayzh4r1Tn6nAyaTqbNgDgRJkUX9oq53OEvow6/A6TZOxU2HOAsLPP3NzZT
- xmIR0nwwc2g7592Tg9tGTwwVYhnRdXFlHj4eRrVXoR4KRDHrL5A0Bvkm+9oSV3cR82SO
- Y1iB69+bqIBIQh3Ma2dWkKWUApjU2VcRq4GFaSRM+FWMZHwO35cblfOda9jzZFxBF1oJ
- hRUK3o3J4WF4GOhYGCNhblnVXC6+7utgMVmL4CNeVcfdiEKdv313MQC+wNMmiIbOGvrQ
- D4oQ==
-X-Gm-Message-State: AB4q+uFxh6e+Y5ziUv8zqfrMbM5hUv8m6n+LsRBB++JXrhfwGL6mZOUv
- 6821zWNIf4oe0f6u7PHX+Lr4GL8F43JW6xzngYqF8OaEsrQqRj1i57da5P7ui6Vcwt8hS3ACtww
- 2XOVmvio83bktoj68IFfe34DxbceO3kyE239TEx8WkIQFWt1ZWTEvgNLDkkNg8Ivgb9fUWTW7P/
- m6Ayf9RPvrEX7GXxLYf1P+erFGbcdiVuN8igk+hxrMioRH/MFYcCcCrbI=
-X-Gm-Gg: AZFdTZdZ5qQofGOIZO8GY3w6YTU2E7NnlXhIAyejyThABiFisWgTxD/lOVYwl+qax3z
- 5LNmna2zZ84swmU8w4fqSSqmRIF3/SshusMefDUnpLcPTZ0VtkQhY/bLHDCoDdX3CxQoAiPCSyS
- PTpYZhN8fEBX0sYer6wVj9xLClq/6clt8U+hG8U/MtGWuGMMHz0XTKXcSoTgdeJ46jG80UFOilI
- 5D8kvUfbXRYg5s7f1kTCgmng8rF4+g/mfttEn2NeMT8E2jDbs+5lfs1rK/tze3L/0tomfv7qFuf
- xf1ui0NzKGnirk/CZLJEA1/VF1pGPvkg3oheu/pZu1knE3wAShbLm07/FBguCnWvGd3JgUCuAyn
- DDgYqbmrVTVjgBrMOqNz+VIVDgthSi2ZPnR1IflNyb4VAyxvvodIm92Iu6Pyv3Ip4kMIJhG2PK4
- LGSpYJVjvpXdEAJ2b2+RSIQWkRfm+xfPhBo+HSYijB/dXqbYIgUxQGnEa4DSCbs8WuRFNDDD3A
-X-Received: by 2002:a05:6000:310e:b0:4ef:dad9:583e with SMTP id
- ffacd0b85a97d-4efdad958demr4766059f8f.44.1797865382187; 
- Mon, 21 Dec 2026 07:03:02 -0800 (PST)
-X-Received: by 2002:a05:6000:310e:b0:4ef:dad9:583e with SMTP id
- ffacd0b85a97d-4efdad958demr4765983f8f.44.1797865381735; 
- Mon, 21 Dec 2026 07:03:01 -0800 (PST)
-Received: from dbassey-thinkpadp16vgen1.tpbc.csb ([212.20.115.140])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee0f461f8sm19217104f8f.13.2026.12.21.07.03.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 07:03:01 -0800 (PST)
-From: Dorinda Bassey <dbassey@redhat.com>
-To: dri-devel@lists.freedesktop.org
-Cc: virtualization@lists.linux.dev, airlied@redhat.com, kraxel@redhat.com,
- dmitry.osipenko@collabora.com, gurchetansingh@chromium.org, slp@redhat.com,
- mripard@kernel.org, echanude@redhat.com, aesteve@redhat.com,
- Dorinda Bassey <dbassey@redhat.com>
-Subject: [PATCH 2/2] drm/virtio: Add DMEM cgroup support
-Date: Mon, 21 Dec 2026 16:02:30 +0100
-Message-ID: <20261221150245.3362462-2-dbassey@redhat.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261221150245.3362462-1-dbassey@redhat.com>
-References: <20261221150245.3362462-1-dbassey@redhat.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02A4510E3A9;
+	Mon, 21 Dec 2026 15:11:12 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5AA5210E3A9
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:11:05 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id C86CE1A1B85;
+ Mon, 21 Dec 2026 15:11:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 9BEF760360;
+ Mon, 21 Dec 2026 15:11:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id CD987103C1D12; Mon, 21 Dec 2026 16:11:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797865862; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=eJGsDx9d4/vxc6dZ7v3H6SxVhNaPrgWgB7t4LhnUyV0=;
+ b=OGsHNyWzGXVAV79Mp8aa5NItMCyYYmgdTkTrWCk0wPrg5gv0jSibgi05+iO5zlOYZdxiuC
+ CtDRHDLrPg6JuDdLogA763v0RelLa24Kz7S16OudLC2ntPX6LYvx5swmGxt7R7zd6P7Y4a
+ JOj0iEp3HPnW1RPKjiQlXtrKe4wXWUfv0gJuHAXOItrfngFrjEKmDzRX0TbIJHqI9QC+1F
+ UCI6OjusZ1DizrCFjEgRwE7Q+VPkMPgTtcIs7pApOjYV8ET3B5CWKejX6LExbJ5wBZVYw+
+ sQyBr2qIWi06BMyKA1ZHcvPXHXGDPWmuDM6O6YBBG2t7YDd4TVQjYqTbHUf7/w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH v3 18/21] phy: cadence-torrent: rework suspend/resume to
+ restore link config
+Date: Mon, 21 Dec 2026 16:10:59 +0100
+Message-ID: <xV_kce24S6KX-MezD1K1dA@bootlin.com>
+In-Reply-To: <sashiko-outbox-261880@kernel.org>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261880@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 8CDiPZMBvA8oHZj1Cgy552iavkX4dJ7d5L9Z8iPfo_g_1797865382
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,262 +58,248 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add DMEM cgroup integration to virtio-gpu to enable per-cgroup VRAM
-accounting and limits.
+On Thursday, December 10, 2026 at 7:53=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [High] phy: cadence-torrent: tp_resume_noirq() accesses DPTX MMIO
+>   while DP PD is off
+> - [Medium] phy: cadence-torrent: uninitialized rst_asserted deasserts
+>   unpowered links
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() error path desyncs
+>   rst_asserted
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() unconditionally
+>   restarts active links
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() skips
+>   tp_dp_phy_init() on DP restore
+> - [Medium] phy: cadence-torrent: tp_suspend_noirq() disables refclks
+>   before apb_rst
+> - [Medium] phy: cadence-torrent: missing mutex in tp_suspend_noirq() /
+>   tp_resume_noirq()
+> --
+>=20
+> commit aed2a1e02c4eadc3e997fcd621cc12f48450b2d5
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: rework suspend/resume to restore link config
+>=20
+> This commit reworks suspend and resume to track PHY and link reset
+> states via rst_asserted flags, keep reference clocks enabled when links
+> remain powered on, and reconfigure and restart links on resume when
+> needed.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 6e36a19053dfa..5b159aa156337 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+>=20
+> [ ... ]
+>=20
+> > @@ -2817,18 +2867,20 @@ static int cdns_torrent_phy_probe(struct platfo=
+rm_device *pdev)
+> > =20
+> >  	tp_data->already_configured =3D tp_is_already_configured(tp_data);
+> >  	if (!tp_data->already_configured) {
+> > -		ret =3D tp_ref_clks_init(tp_data);
+> > +		bool ref_clk_changed =3D false;
+> > +
+> > +		ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
+> >  		if (ret)
+> >  			goto cleanup;
+> > =20
+> >  		/* First be sure that all the links and the torrent PHY are in reset=
+ */
+> >  		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > -			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
+> > +			ret =3D tp_control_link_reset(&tp_data->links[i], true);
+> >  			if (ret)
+> >  				goto cleanup;
+> >  		}
+> > =20
+> > -		ret =3D reset_control_assert(tp_data->phy_rst);
+> > +		ret =3D tp_control_phy_reset(tp_data, true);
+> >  		if (ret)
+> >  			goto cleanup;
+>=20
+> [Severity: Medium]
+> Can leaving rst_asserted false when already_configured is true cause
+> tp_resume_noirq() to deassert resets for unpowered links?
+>=20
+> Because tp_data is zero-allocated and the already_configured branch
+> skips tp_control_link_reset() and tp_control_phy_reset(), rst_asserted
+> stays false for the PHY and every link even when nb_phy_on is zero.  On
+> a multilink PHY where one link is powered on and off while another is
+> never used, tp_resume_noirq() restores resets from !rst_asserted and
+> deasserts the unused link's lnk_rst while phy_rst stays asserted.  If no
+> link was ever powered on, both phy_rst and lnk_rst are deasserted on
+> resume and left deasserted when the next tp_suspend_noirq() cuts the ref
+> clocks and asserts apb_rst.
 
-Register the host_visible region with drmm_cgroup_register_region()
-and add charge/uncharge calls in the allocation and free paths. When
-allocations would exceed a cgroup's dmem.max limit, the reclaim
-callback uses drm_gem_lru_scan() to evict idle buffers, following
-the pattern used by msm and panthor drivers.
+In v4, when suspending put the already configured links into reset when no
+consumer is holding them powered on, so they can be re-initialized
+properly on resume.
+There is not much we can do here, and this is the safest option.
 
-If sufficient VRAM cannot be freed through eviction, allocations
-fail with -ENOSPC.
+> > @@ -3054,52 +3106,100 @@ static int tp_refclk_driver_resume(struct tp_d=
+ata *tp_data)
+> > =20
+> >  static int tp_suspend_noirq(struct device *dev)
+> >  {
+> > +	int ret =3D 0;
+> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+>=20
+> [Severity: Medium]
+> Should tp_suspend_noirq() and tp_resume_noirq() acquire tp_data->lock?
+>=20
+> All phy_ops callbacks serialize register writes and state updates with
+> tp_data->lock.  The DisplayPort consumer cdns-mhdp8546 has no PM
+> callbacks and queues hpd_work on the non-freezable system_wq, so a work
+> item queued before suspend_device_irqs() can race with noirq suspend or
+> resume:
+>=20
+> CPU0                              CPU1
+> tp_resume_noirq()                 cdns_mhdp_hpd_work()
+>   reset_control_assert(phy_rst)     ...
+>   tp_configure_links()                phy_configure()
+>     tp_reg_set_bits(...)                tp_phy_configure()
+>                                           guard(mutex)(&tp_data->lock)
+>                                           tp_dp_set_rate(...)  <-- race
+>=20
+> Unsynchronized register read-modify-writes, reset toggles, and accesses
+> to nb_phy_on and rst_asserted can corrupt PHY configuration or cause
+> tp_resume_noirq() to time out and fail resume.
 
-Signed-off-by: Dorinda Bassey <dbassey@redhat.com>
----
-Changes since v1:
-- Add retry loop to handle -EAGAIN from dmem_cgroup_try_charge()
-- Use DIV_ROUND_UP() to avoid zero-page truncation
-- Cap nr_to_scan with min_t() to prevent unsigned int truncation
-- Fix reclaim return value to match contract
-- Guard reclaim with drm_dev_enter()/drm_dev_exit()
-- Add drm_mm_node_allocated() check in evict
-- Reset map_state to STATE_INITIALIZING after eviction
-- Clear vram->cgroup_pool in error path to prevent double uncharge
----
- drivers/gpu/drm/virtio/virtgpu_drv.h  |   6 ++
- drivers/gpu/drm/virtio/virtgpu_kms.c  |  14 ++++
- drivers/gpu/drm/virtio/virtgpu_vram.c | 101 +++++++++++++++++++++++++-
- 3 files changed, 120 insertions(+), 1 deletion(-)
+This is indeed an issue. In an early version of the series, the lock was
+taken but this was dropped. It will be fixed in v4.
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virtio/virtgpu_drv.h
-index f3bbbe4468bf..cfd9bf6e1059 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.h
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
-@@ -138,6 +138,7 @@ struct virtio_gpu_object_vram {
- 	uint32_t map_state;
- 	uint32_t map_info;
- 	struct drm_mm_node vram_node;
-+	struct dmem_cgroup_pool_state *cgroup_pool;
- };
- 
- #define to_virtio_gpu_shmem(virtio_gpu_object) \
-@@ -309,6 +310,9 @@ struct virtio_gpu_device {
- 
- 	struct notifier_block pm_nb;
- 
-+	struct dmem_cgroup_region *cg_region;
-+	struct drm_gem_lru vram_lru;
-+
- 	/* protects uuid state when exporting */
- 	spinlock_t resource_export_lock;
- 	/* protects map state and host_visible_mm */
-@@ -551,6 +555,8 @@ int virtgpu_dma_buf_obj_resubmit(struct virtio_gpu_device *vgdev,
- void virtio_gpu_debugfs_init(struct drm_minor *minor);
- 
- /* virtgpu_vram.c */
-+extern const struct dmem_cgroup_ops virtio_gpu_dmem_ops;
-+
- bool virtio_gpu_is_vram(struct virtio_gpu_object *bo);
- int virtio_gpu_vram_create(struct virtio_gpu_device *vgdev,
- 			   struct virtio_gpu_object_params *params,
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a20..03b58906af9c 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -27,6 +27,7 @@
- #include <linux/virtio.h>
- #include <linux/virtio_config.h>
- #include <linux/virtio_ring.h>
-+#include <linux/cgroup_dmem.h>
- 
- #include <drm/drm_file.h>
- #include <drm/drm_managed.h>
-@@ -237,6 +238,19 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 		drm_mm_init(&vgdev->host_visible_mm,
- 			    (unsigned long)vgdev->host_visible_region.addr,
- 			    (unsigned long)vgdev->host_visible_region.len);
-+		drm_gem_lru_init(&vgdev->vram_lru);
-+
-+		vgdev->cg_region = drmm_cgroup_register_region(dev, "vram",
-+					 &(struct dmem_cgroup_init){
-+						.size = vgdev->host_visible_region.len,
-+						.ops = &virtio_gpu_dmem_ops,
-+						.reclaim_priv = vgdev,
-+					 });
-+		if (IS_ERR(vgdev->cg_region)) {
-+			DRM_WARN("Failed to register dmem cgroup region: %ld\n",
-+				 PTR_ERR(vgdev->cg_region));
-+			vgdev->cg_region = NULL;
-+		}
- 	}
- 
- 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_CONTEXT_INIT))
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virtio/virtgpu_vram.c
-index 3067c7ea5b68..14c9dd503daa 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vram.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include "virtgpu_drv.h"
- 
-+#include <linux/cgroup_dmem.h>
- #include <linux/dma-mapping.h>
- 
- static DEFINE_MUTEX(map_lock);
-@@ -20,6 +21,11 @@ static void virtio_gpu_vram_free(struct drm_gem_object *obj)
- 		if (unmap)
- 			virtio_gpu_cmd_unmap(vgdev, bo);
- 
-+		if (vram->cgroup_pool) {
-+			dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
-+			vram->cgroup_pool = NULL;
-+		}
-+
- 		virtio_gpu_remove_from_restore_list(bo);
- 		virtio_gpu_cmd_unref_resource(vgdev, bo, false);
- 		virtio_gpu_notify(vgdev);
-@@ -161,6 +167,66 @@ bool virtio_gpu_is_vram(struct virtio_gpu_object *bo)
- 	return bo->base.base.funcs == &virtio_gpu_vram_funcs;
- }
- 
-+static bool virtio_gpu_vram_evict(struct drm_gem_object *obj)
-+{
-+	struct virtio_gpu_object *bo = gem_to_virtio_gpu_obj(obj);
-+	struct virtio_gpu_object_vram *vram = to_virtio_gpu_vram(bo);
-+	struct virtio_gpu_device *vgdev = obj->dev->dev_private;
-+
-+	if (dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP,
-+				   false, 10) <= 0)
-+		return false;
-+
-+	spin_lock(&vgdev->host_visible_lock);
-+	if (!drm_mm_node_allocated(&vram->vram_node)) {
-+		spin_unlock(&vgdev->host_visible_lock);
-+		return false;
-+	}
-+	spin_unlock(&vgdev->host_visible_lock);
-+
-+	virtio_gpu_cmd_unmap(vgdev, bo);
-+
-+	spin_lock(&vgdev->host_visible_lock);
-+	drm_mm_remove_node(&vram->vram_node);
-+	vram->map_state = STATE_INITIALIZING;
-+	spin_unlock(&vgdev->host_visible_lock);
-+
-+	if (vram->cgroup_pool) {
-+		dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
-+		vram->cgroup_pool = NULL;
-+	}
-+
-+	drm_gem_lru_remove(obj);
-+
-+	return true;
-+}
-+
-+static int virtio_gpu_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
-+				   u64 target_bytes, void *priv)
-+{
-+	struct virtio_gpu_device *vgdev = priv;
-+	unsigned long nr_pages = DIV_ROUND_UP(target_bytes, PAGE_SIZE);
-+	unsigned int nr_to_scan = min_t(unsigned long, nr_pages, UINT_MAX);
-+	unsigned long remaining = 0;
-+	unsigned long freed;
-+	int idx;
-+
-+	if (!drm_dev_enter(vgdev->ddev, &idx))
-+		return -ENODEV;
-+
-+	freed = drm_gem_lru_scan(vgdev->ddev, &vgdev->vram_lru,
-+				 nr_to_scan, &remaining,
-+				 virtio_gpu_vram_evict);
-+
-+	drm_dev_exit(idx);
-+
-+	return freed ? 0 : -ENOSPC;
-+}
-+
-+const struct dmem_cgroup_ops virtio_gpu_dmem_ops = {
-+	.reclaim = virtio_gpu_dmem_reclaim,
-+};
-+
- static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- {
- 	int ret;
-@@ -168,17 +234,43 @@ static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- 	struct virtio_gpu_object_array *objs;
- 	struct virtio_gpu_device *vgdev = bo->base.base.dev->dev_private;
- 	struct virtio_gpu_object_vram *vram = to_virtio_gpu_vram(bo);
-+	struct dmem_cgroup_pool_state *pool = NULL;
- 
- 	if (!vgdev->has_host_visible)
- 		return -EINVAL;
- 
-+	if (vgdev->cg_region) {
-+		struct dmem_cgroup_pool_state *limit = NULL;
-+		unsigned int retries = 16;
-+
-+		do {
-+			ret = dmem_cgroup_try_charge(vgdev->cg_region,
-+						     bo->base.base.size,
-+						     &pool, &limit);
-+			if (ret != -EAGAIN || !retries--)
-+				break;
-+
-+			ret = virtio_gpu_dmem_reclaim(limit,
-+						     bo->base.base.size,
-+						     vgdev);
-+			dmem_cgroup_pool_state_put(limit);
-+			limit = NULL;
-+		} while (!ret);
-+
-+		if (limit)
-+			dmem_cgroup_pool_state_put(limit);
-+		if (ret)
-+			return ret;
-+		vram->cgroup_pool = pool;
-+	}
-+
- 	spin_lock(&vgdev->host_visible_lock);
- 	ret = drm_mm_insert_node(&vgdev->host_visible_mm, &vram->vram_node,
- 				 bo->base.base.size);
- 	spin_unlock(&vgdev->host_visible_lock);
- 
- 	if (ret)
--		return ret;
-+		goto err_uncharge;
- 
- 	objs = virtio_gpu_array_alloc(1);
- 	if (!objs) {
-@@ -196,12 +288,19 @@ static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- 		goto err_remove_node;
- 	}
- 
-+	drm_gem_lru_move_tail(&vgdev->vram_lru, &bo->base.base);
-+
- 	return 0;
- 
- err_remove_node:
- 	spin_lock(&vgdev->host_visible_lock);
- 	drm_mm_remove_node(&vram->vram_node);
- 	spin_unlock(&vgdev->host_visible_lock);
-+err_uncharge:
-+	if (pool) {
-+		dmem_cgroup_uncharge(pool, bo->base.base.size);
-+		vram->cgroup_pool = NULL;
-+	}
- 	return ret;
- }
- 
--- 
-2.55.0
+> >  	tp_data->already_configured =3D false;
+> > -	tp_ref_clks_uninit(tp_data);
+> > +	if (!tp_data->nb_phy_on) {
+> > +		tp_ref_clks_uninit(tp_data);
+> > +		ret =3D reset_control_assert(tp_data->apb_rst);
+> > +	}
+> > =20
+> > -	return 0;
+> > +	return ret;
+> >  }
+>=20
+> [Severity: Medium]
+> Does this leave the reference clocks permanently disabled if
+> reset_control_assert(tp_data->apb_rst) fails?
+>=20
+> When a suspend_noirq callback returns an error, device_suspend_noirq()
+> aborts without setting is_noirq_suspended, so tp_resume_noirq() will not
+> run to re-enable the clocks.  Because tp_ref_clks_init() is never called
+> from tp_phy_on(), subsequent phy_power_on() calls will time out waiting
+> for CMN ready.  Asserting apb_rst before calling tp_ref_clks_uninit()
+> and clearing already_configured avoids this.
+
+I guess I can change that in v4, since failing to reset APB is not that
+important (the reset is optional): We can ignore the return value of
+reset_control_assert(tp_data->apb_rst).
+
+>=20
+> > +		/* Then configure all the registers */
+> > +		ret =3D tp_configure_links(tp_data);
+> > +		if (ret)
+> > +			goto failed;
+>=20
+> [Severity: Medium]
+> Does restoring a DisplayPort link here miss tp_dp_phy_init()?
+>=20
+> cdns-mhdp8546 calls phy_init() only during probe and has no PM callbacks
+> to re-invoke it on resume.  tp_configure_links() reprograms the SD0801
+> CDB registers, but tp_dp_phy_init() is the only place that enables DP
+> AUX (PHY_AUX_CTRL), configures active lanes via tp_dp_set_lanes(), and
+> deasserts DPTX PHY_RESET.  If the DPTX block lost power during suspend,
+> tp_start_link() -> tp_dp_run() will time out and fail resume.
+
+In v4 tp_dp_phy_init() will be called from phy_power_on().
+
+> > +	/* For each link, if it was powered on and not held in reset,
+> > +	 * wait for the link to start up.
+> > +	 */
+> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > +		const struct tp_link *link =3D &tp_data->links[i];
+> > +
+> > +		if (link->phy->power_count && !link->rst_asserted) {
+> > +			ret =3D tp_start_link(tp_data, link);
+> > +			if (ret)
+> > +				goto failed;
+> > +		}
+> > +	}
+>=20
+> [Severity: High]
+> Can calling tp_start_link() from tp_resume_noirq() access DPTX MMIO
+> registers while the DisplayPort power domain is still powered off?
+>=20
+> On TI K3 SoCs such as J721E and J784S4, the Torrent PHY's dptx_phy
+> region resides in the MHDP power domain, separate from the serdes power
+> domain.  Because cdns-mhdp8546 keeps the PHY powered on across suspend
+> and has no PM callbacks, genpd_suspend_noirq() powers off the MHDP
+> domain during suspend, and on resume the supplier serdes4 runs
+> tp_resume_noirq() before consumer mhdp runs genpd_resume_noirq() to
+> power it back on.  tp_start_link() -> tp_dp_run() then accesses
+> tp_data->base while that power domain is off, which can cause an
+> external abort (SError) or hang the interconnect.
+
+This code path should never be reached. The DP phy consumer must call
+phy_power_off() before going to suspend.
+In v4, a check will be added to skip tp_dp_run() when executed from
+tp_resume_noirq().
+
+> [Severity: Medium]
+> Should this tp_start_link() loop be inside the reconfiguration if-block
+> above?
+>=20
+> When the PHY keeps its configuration across suspend (such as during
+> s2idle), the reconfiguration block is skipped, yet this loop still
+> runs.  Because tp_suspend_noirq() clears already_configured,
+> tp_start_link() calls tp_dp_run() on active DisplayPort links and cycles
+> live POWERSTATE_A0 lanes through POWERSTATE_A2 and back without consumer
+> link retraining, disrupting active display output.
+
+No. From tp_resume_noirq() we should wait the link to be ready even if
+the torrent PHY was not re-configured. However, for the special case of DP,
+we should not try to call tp_dp_run() as explained above.
+
+>=20
+> > +failed:
+> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> > +		tp_control_link_reset(&tp_data->links[i], true);
+> > =20
+> > +	tp_control_phy_reset(tp_data, true);
+> >  	return ret;
+> >  }
+>=20
+> [Severity: Medium]
+> Does updating rst_asserted to true in this error path desynchronize it
+> from nb_phy_on and power_count?
+>=20
+> When tp_resume_noirq() fails with nb_phy_on > 0, the PM core logs the
+> error and continues resuming.  Leaving phy_rst asserted with
+> rst_asserted =3D=3D true while nb_phy_on stays non-zero causes later
+> tp_phy_on() calls on sibling links to skip deasserting phy_rst and time
+> out, and causes future suspend/resume cycles to leave powered-on links
+> permanently stuck in reset.
+
+If resuming failed, it is highly unlikely that the links will be
+operational. However, it is not necessary to put the Torrent PHY in
+reset when resume fails, so in v4, tp_control_phy_reset(tp_data, true)
+will not be called.
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
