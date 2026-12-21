@@ -2,43 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AD2606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F60606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL3Od7Gp
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NJUsPn/F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jnnROjDY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A12BA10F5E0;
-	Mon, 21 Dec 2026 12:33:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF54510F5C2
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:33:41 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D77B260DC3;
- Mon, 21 Dec 2026 12:33:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382D41F000D9;
- Mon, 21 Dec 2026 12:33:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797856420;
- bh=+sQDjSnp2uAL8mGpSRyj1VZmN0ehkdpNFHC2ApN3DUE=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QL3Od7GphADhQtPIJEMpKapJgNRAuJ6twNF3++M6WV5Y/ihjXOCC6/3NTRL1f2PwM
- r5ow/3LNSzpEH843wFQSxW11zGR82c6/CHHlT1lkSiIhYQHcMJntIzx/vIuxIccwXJ
- fXXoHYwuQKPPQNvD+4G5tIgwOpYqARtfOBTAS3sw1NDO+8NjEJRhTAKuvTJwBBpyYB
- 889SiPqpvNPfIl4vSH1AOova2xvM6bkMxmsGMvN8EJuaFHE92j9ZQGpQrjFMFxNX8r
- s77ix9HqCB9/nXxS/hoR3K6r7m5lGps6FlwBTXGfqAPY7tx8Nfcn1gK5dBzJ/1+jSt
- Gh2geYyUWaOKg==
-Message-ID: <sashiko-outbox-281626@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 07/09] accel: rocket: Keep GEM buffer pages below 4 GiB
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221115702.99742-8-midgy971@gmail.com>
-References: <20261221115702.99742-1-midgy971@gmail.com>
- <20261221115702.99742-8-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0522710F5C2;
+	Mon, 21 Dec 2026 12:36:08 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E24410F5C2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:35:56 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLBVJd52349975
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:35:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ ITjYcjXqPI4mJegO9VM2K6xaL4OWeoQ880FJLes0h5E=; b=NJUsPn/FOhFPauOM
+ sO9mglGq7sbEgxC0Y9gPreGazAYwpfzBKbA67mwwYevBGzAFB+LJeThF1HuvCX/5
+ dANGHfbKNfYhi8mbwCEf9SsOtR6WFeBnyPWEUuMPlVH49CMVjJSb3kyH6C0FsF3/
+ oUBeoQckKbUtRK9MSwiscYsp8/elreIephFBoPgSej0ncoZ+PL4wvO49qFOGrMOi
+ gYjNgT3ykYHzFBhG3f4bgsTbC06S0TNK8z85JA993iR6Tq59PluRie1ilxSougPy
+ Tw3mTxTxeXeC5L3/laYNXd+vQ4+x2gAXmrbr2Ruy5Q8TyOL47Rs4EP97SF09F5Ac
+ jrr68Q==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com
+ [209.85.221.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy1j96ku-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:35:55 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id
+ 71dfb90a1353d-5f1c573ca4fso195601e0c.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 04:35:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797856554; x=1798461354;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ITjYcjXqPI4mJegO9VM2K6xaL4OWeoQ880FJLes0h5E=;
+ b=jnnROjDYqb/GDqBaMVyinkD7G3QFaEhzpqpx1ZRS+aosJLdsl5KWcUqgThb7CY9yK0
+ XvujrI0cFLeyJSKCqyy1umpEgc78OGupGEIMFb/dIjtgwTFK6AltJk+Iii4XxkPtYw/o
+ 4Wm8DgZ9AejAoO1mNouuqdP7ei40is5WH443pawAVtB3fh153tfDxfSDAkAeNuagUsGW
+ 9F55vcKl350qCMlYQYM59WVK33s3RqbKunQ6oFaZLQ6bSu0RNpri1XTLeGJ7qWEyHb8g
+ +PKIHicYXx4Y3kKlM4z5fApdA1wuKNoi6C09W/4qbd1dtK52N+VnAtGZtLkePKv2bYaC
+ gWIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797856554; x=1798461354;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ITjYcjXqPI4mJegO9VM2K6xaL4OWeoQ880FJLes0h5E=;
+ b=Z1o26ymGNwj/627QjZjkyvIw5ptSN6oYp27XPIbbdKg5ZCET3APXhjX30h6f72s786
+ XhFA7yRhr9WOwSF7r1vcFsdjqtAESzdCBnB7DJGIiCuNBbn+N/Y9EBonTXeCwmhsquFO
+ EYRFTIcWDdNgLiqg7sfV0x9pplh+hBGmvWKux3al/qiRQgqUW9fCg/Xm96Ich2ShKWpu
+ I2/9x/TNbogIAoACQ/hq5r3pXaUDE+glWu+O5i/PE8f8RNymwbJWUjZH1iBuDX5O9Q63
+ nnHHMcQNvBt9XmHi/bQsAESiwv35o/6qw/6oIZPxg/Icm78g2KcFHFJXGgAPmvVKq2uK
+ iKJA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGa44Io7BLO2fXUZMSL5zKzyZscHCRWBB0NILAEQfO9A/WIwfqxI/No2N4DnHmG44SRCIyJQoMMNwA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHN1ABwxJy0maDHYpqS+vZTvF7LlTciP/PTgDxOASNm5vOvm8zT
+ LH875zk4BHJKhftI4aKKpU5YvGVaUHAk4tFRH65+hahD1XDann2f5PabeTd0E0PoZ8l0mtwSrM+
+ SBMr+TuiGmsAruPTA24r5wX+KAOKm99/gy3EU5mqRDjyrU4ggZoVc1x3o4QwKG52G6fmSZ+o=
+X-Gm-Gg: AZFdTZeQ1ReU9xTnXX3pik+JJ2Q7jxCv30VLsAlYOQx1DuTu590ADWGu2mY5SD18fYY
+ wWRRuSI28AzzzUc5FJATroRZdbGp/nwZqbgfhaEsglXf38K/w3fPQHPApkVFb5pJK4qEH+t2kVz
+ ZtO46EqmcOj6pUk7S072OTrW9DNdGyu13tEPRh6Glx7ojqcZFXM8fsP6DViLcvqHkOXWY9ojZ/q
+ uaUIfitcAg35yzP2kvnCTOw9XKyWOTrinkx7KdAwg3mYKe3xYex11jretYri5sMV0kWI5o6eHB7
+ I9FhKb9d3xG+ewIk/iHCNzCeCtHhAEuoJ7PcdFSkp2yrgXuF6NbK1tFQXM0qMqB8Stht3nJqJHE
+ dFr9yxa160DQLmugX/OR7P4w38DV+HvhrHTx63iSw4PocYyGinWZyepk8igLXBkXU63SQIspqlY
+ 0WWFaUcQ==
+X-Received: by 2002:a05:6122:152:b0:5f0:6027:a2a4 with SMTP id
+ 71dfb90a1353d-5f1d89af037mr1626187e0c.4.1797856554151; 
+ Mon, 21 Dec 2026 04:35:54 -0800 (PST)
+X-Received: by 2002:a05:6122:152:b0:5f0:6027:a2a4 with SMTP id
+ 71dfb90a1353d-5f1d89af037mr1626161e0c.4.1797856553709; 
+ Mon, 21 Dec 2026 04:35:53 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a65de1bsm168416566b.81.2026.12.21.04.35.49
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 04:35:52 -0800 (PST)
+Message-ID: <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 13:35:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 12:33:37 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
+To: Luca Weiss <luca.weiss@fairphone.com>, Lee Jones <lee@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
+ <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
+ <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX9Y0x2J7NbGYB
+ YVMhPlwAD3F7BhxTMjxTdXvOcYEbjoIdF62ePpUxaois/6ZXz4WVCFKtIf8fntLSt1+h2ArO2XX
+ reyAcZ0+biD/O5yZ1BZHI1Na5iJ+EdU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX+6/PvaLc0dZ4
+ eux+KszYdZBZmfoE82L7U8tV3/Yp8Wz17k/tOsxf08TuLrTfLFhfy+yBssYUzP2tR2E3feaUo11
+ h6VRZF4BVXDKYoYebtHXiHVcrXlA9X/6Yvao8i3o2yOU+Exn8X6derC5Td5ISTqmtLA7Or+IIE0
+ /cR3W2qv6ZxpduAQn8zfs8adNO5Mf2rIj/TkQru0kUggzSyxq+2z/AcLc+g2Ci+MH67XjLBLTUc
+ DRc4KG58lxqEFwHpIw8/E1sf6GsWKmAku8mO3hvr/dVphlPv9qjI/FuwQBeDtdcnfpTQVIgg7xL
+ mvU+AdBnQQxOqfgXJ7k+6ozuI4osxgbfQ4wt0ry2VGlkROtcj7bqucpQj30At+AYtsB0dmaOCdJ
+ C71mIY3mSbFt+FmjGdNdB9d4RW7p6xRgb+ARUUkNyGLM+QZQCinHTNbX8jl3apGA07eWA40q/ac
+ 6WbkAHaXIvm7PQtAwOQ==
+X-Authority-Analysis: v=2.4 cv=Y95tIReN c=1 sm=1 tr=0 ts=6b291d2b cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=6H0WHjuAAAAA:8 a=FearJ-wFB28NQ9P2VLgA:9 a=QEXdDO2ut3YA:10
+ a=vmgOmaN-Xu0dpDh8OwbV:22 a=Soq9LBFxuPC4vsCAQt-j:22
+X-Proofpoint-ORIG-GUID: jbWndvPCU2ecsZYO0SzpBJBg95UqEkqh
+X-Proofpoint-GUID: jbWndvPCU2ecsZYO0SzpBJBg95UqEkqh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 spamscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,263 +155,60 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Critical] accel/rocket: totalram_pages() check misses >4 GiB RAM on
-  32-bit DMA SoCs
-- [High] accel/rocket: struct rocket_core.vm_lock is never initialized
-- [High] accel/rocket: delayed num_cores++ misses max_cores loops and
-  early open
-- [High] accel/rocket: lockless num_cores race in rocket_job_open()
-  causes OOB/crash
-- [Medium] accel/rocket: unclocked MMIO writes in rocket_core_fini() on
-  PM failure
-- [Low] accel/rocket: commit message contradicts diff and omits
-  rocket_probe()
-- [Low] accel/rocket: direct access to private drm_mm_node.mm in
-  rocket_gem_bo_free()
---
+On 12/21/26 1:32 PM, Luca Weiss wrote:
+> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
+>> On 12/18/26 5:39 PM, Luca Weiss wrote:
+>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
+>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (special
+>>> function 2).
+>>>
+>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>>> ---
+>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
+>>>  1 file changed, 10 insertions(+)
+>>>
+>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>> index 565752af2204..b846af3f5ec3 100644
+>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
+>>>  			status = "disabled";
+>>>  		};
+>>>  
+>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
+>>> +			compatible = "qcom,spmi-clkdiv";
+>>> +			reg = <0x5e00>;
+>>> +			#clock-cells = <1>;
+>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer */
+>>> +			clock-names = "xo";
+>>
+>> I think we can skip the -names here in bindings
+>>
+>>> +			qcom,num-clkdivs = <1>;
+>>
+>> This should be a hardware fact (# of instances of this block)
+> 
+> Are you suggesting to update the bindings and driver? Both are a
+> requirement by bindings+driver currently.
 
-commit 120cd4e90b08789bc1f46ffb0deb548bdc8d12c0
-Author: Midgy BALON <midgy971@gmail.com>
+We can surely drop the -names requirement (as it doesn't impact
+anyone) and use index-based lookup (since there's only one input
+clk that's trivial)
 
-accel: rocket: Keep GEM buffer pages below 4 GiB
+For the other property, it seems like there are no in-tree users
+of this anyway, so perhaps we should just add another compatible
+(pmk8350-spmi-clkdiv or what have you) and not require it there.
 
-This commit constrains GEM shmem page allocations below 4 GiB on SoCs with
-32-bit NPU DMA, moves the cores array to drmm_kzalloc(), defers the
-rdev->num_cores increment in rocket_probe(), and routes
-rocket_ioctl_create_bo() error cleanup through rocket_gem_bo_free().
+We can then probably drop the generic compatible given it was
+never exercised.. Krzysztof?
 
-> Fixes (v11, Sidong Yang review): the create_bo error path put the VM and
-> NULLed bo->vm before drm_gem_object_put(), whose release path
-> (rocket_gem_bo_free) then dereferenced the NULL vm (oops, and the task di=
-ed
-> with reset_lock held).  All error labels now funnel to a single err path
-> that
-> only calls drm_gem_object_put(); rocket_gem_bo_free() skips the unmap when
-> the
-> map never happened (bo->size is set only after a successful map) and the
-> drm_mm removal when the node was never inserted.  Also fixes the hunk
-> header
-> off-by-one (wrapped drmm_kzalloc line) that made the patch corrupt for git
-> am.
-
-[Severity: Low]
-Does this paragraph belong below the "---" separator rather than in the
-commit message?
-
-It describes a v10-to-v11 changelog and a git-am formatting fix, and it
-contradicts the parent diff: the removed err path in
-rocket_ioctl_create_bo() called drm_gem_shmem_object_free() directly rather
-than drm_gem_object_put(), and reset_lock was already released on leaving
-scoped_guard().  The commit message also omits the rocket_probe() change
-that defers incrementing rdev->num_cores until after rocket_core_init().
-
-> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
-rocket_device.c
-> index a678f77dad4ba..eaf971c10890b 100644
-> --- a/drivers/accel/rocket/rocket_device.c
-> +++ b/drivers/accel/rocket/rocket_device.c
-
-[ ... ]
-
-> @@ -28,7 +29,8 @@ struct rocket_device *rocket_device_init(struct platfor=
-m_device *pdev,
->  	rdev->soc_data =3D soc_data;
->  	rdev->max_cores =3D soc_data->num_cores;
-> =20
-> -	rdev->cores =3D devm_kzalloc_objs(dev, *rdev->cores, soc_data->num_core=
-s);
-> +	rdev->cores =3D drmm_kzalloc(ddev, array_size(soc_data->num_cores,
-> +					sizeof(*rdev->cores)), GFP_KERNEL);
->  	if (!rdev->cores)
->  		return ERR_PTR(-ENOMEM);
-
-[Severity: High]
-Is core->vm_lock ever initialized?
-
-rocket_device_init() zero-allocates rdev->cores and calls
-drm_dev_register(), while rocket_job_init() only initializes
-core->fence_lock and core->job_lock.  Nothing in drivers/accel/rocket/
-calls mutex_init() or drmm_mutex_init() on core->vm_lock.
-
-rocket_postclose() locks core->vm_lock across all 0..rdev->max_cores - 1
-slots on every fd close, which triggers a lockdep/DEBUG_MUTEXES splat on
-first acquisition and a NULL pointer dereference in __mutex_lock_common()
-under contention.  Initializing core->vm_lock (and core->job_lock) for all
-max_cores slots with drmm_mutex_init() right after drmm_kzalloc() and
-before drm_dev_register() would cover every slot.
-
-> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
-ket_drv.c
-> index 02aafe3c4846c..acfb3eec795a6 100644
-> --- a/drivers/accel/rocket/rocket_drv.c
-> +++ b/drivers/accel/rocket/rocket_drv.c
-> @@ -247,20 +247,24 @@ static int rocket_probe(struct platform_device *pde=
-v)
->  	rdev->cores[core].index =3D index;
->  	rdev->cores[core].soc_data =3D soc_data;
-> =20
-> -	rdev->num_cores++;
-> -
-> +	/*
-> +	 * Publish num_cores only once the core (and its locks) is fully
-> +	 * initialized, so the create_bo/postclose loops never see a
-> +	 * half-initialized core.
-> +	 */
-
-[Severity: High]
-Does delaying rdev->num_cores++ actually protect the create_bo and
-postclose loops?
-
-Both rocket_ioctl_create_bo() and rocket_postclose() iterate up to
-rdev->max_cores rather than rdev->num_cores, so they still visit unprobed
-or half-initialized core slots once drm_dev_register() runs during core 0
-probe.
-
-Deferring the increment also leaves rdev->num_cores at 0 across all of
-rocket_core_init() while the device is already registered, causing a
-concurrent rocket_open() -> rocket_job_open() to fail with -EINVAL in
-drm_sched_entity_init() (and before rdev->cores[0].dev is assigned,
-rocket_vm_create() passes NULL to iommu_paging_domain_alloc()).
-
->  	ret =3D rocket_core_init(&rdev->cores[core]);
-
-[Severity: Medium]
-Can rocket_core_init() trigger unclocked MMIO writes if
-pm_runtime_resume_and_get() fails?
-
-When pm_runtime_resume_and_get() fails in rocket_core_init(), it calls
-rocket_core_fini(), which writes hardware registers even when pm_held is
-false:
-
-drivers/accel/rocket/rocket_core.c:rocket_core_fini() {
-    ...
-	pm_held =3D pm_runtime_enabled(core->dev) &&
-		  pm_runtime_resume_and_get(core->dev) =3D=3D 0;
-
-	/* Mask and clear the NPU interrupts so no IRQ fires mid-teardown. */
-	scoped_guard(mutex, &core->job_lock) {
-		rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
-		rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
-	}
-    ...
-}
-
-Writing these registers with clocks or power domains off can trigger an
-external abort or hang the AXI/AHB bus.  Guarding the writes on pm_held
-would avoid unclocked MMIO on this error path.
-
->  	if (ret) {
-> -		rdev->num_cores--;
-> -
->  		if (rdev->num_cores =3D=3D 0) {
->  			rocket_device_fini(rdev);
->  			rdev =3D NULL;
->  			devres_release_group(&drm_dev->dev, rdev_group);
->  		}
-> +		return ret;
->  	}
-> =20
-> -	return ret;
-> +	rdev->num_cores++;
-
-[Severity: High]
-Can this unlocked rdev->num_cores++ race with rocket_job_open() and cause a
-ZERO_SIZE_PTR dereference or heap out-of-bounds write?
-
-rocket_device_init() registers the DRM device before rocket_core_init()
-runs, and rocket_job_open() reads rdev->num_cores three separate times
-without locking or ordering (for kmalloc_objs(), the loop bound, and
-drm_sched_entity_init()):
-
-CPU0                                CPU1
-rocket_probe()
-  rocket_device_init()
-    drm_dev_register()
-  rocket_core_init()                rocket_open()
-    ...                               rocket_job_open()
-                                        kmalloc_objs(*scheds, 0)
-                                          -> ZERO_SIZE_PTR (0x10)
-  rdev->num_cores++  (0 -> 1)
-                                        for (core =3D 0; core < 1; core++)
-                                          scheds[0] =3D ...  <-- oops at 0x=
-10
-
-On multi-core RK3588, an N -> N + 1 increment between kmalloc_objs() and
-the loop causes a slab out-of-bounds write, and an increment between the
-loop and drm_sched_entity_init() passes an uninitialized pointer.  Even
-with a single load, plain rdev->num_cores++ lacks release/acquire ordering
-against rocket_core_init()'s scheduler setup on arm64.
-
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 995807250a54e..33142687cb18a 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
-
-[ ... ]
-
-> @@ -20,18 +23,33 @@ static void rocket_gem_bo_free(struct drm_gem_object =
-*obj)
-
-[ ... ]
-
-> +		if (bo->mm.mm) {
-> +			mutex_lock(&vm->lock);
-> +			drm_mm_remove_node(&bo->mm);
-> +			mutex_unlock(&vm->lock);
-> +		}
-
-[Severity: Low]
-Should this use drm_mm_node_allocated(&bo->mm) instead of checking
-bo->mm.mm directly?
-
-struct drm_mm_node marks its mm field as private, and drm_mm_remove_node()
-clears DRM_MM_NODE_ALLOCATED_BIT in node->flags rather than clearing
-node->mm.
-
-[ ... ]
-
-> @@ -91,12 +109,44 @@ int rocket_ioctl_create_bo(struct drm_device *dev, v=
-oid *data, struct drm_file *
-
-[ ... ]
-
-> +	if (rdev->soc_data->dma_bits <=3D 32 &&
-> +	    totalram_pages() > (1ULL << (32 - PAGE_SHIFT))) {
-
-[Severity: Critical]
-Can this totalram_pages() check still allow backing pages above 4 GiB on
-4 GiB RK3568 boards?
-
-totalram_pages() counts usable buddy pages, not the highest physical RAM
-address.  On RK3568, peripheral and PCIe MMIO occupy 0xf0000000..0xffffffff
-below 4 GiB, so a 4 GiB board maps its upper DRAM above 0x100000000 while
-totalram_pages() stays below 4 GiB.
-
-When the check evaluates to false, mapping_set_gfp_mask() and the -ENOMEM
-fallback are skipped, so drm_gem_shmem_get_pages_sgt() can allocate pages
-above 4 GiB.  iommu_map_sgtable() maps the raw physical address via
-sg_phys() into RK3568's 40-bit IOMMU PTEs, bypassing any SWIOTLB bounce
-buffer.
-
-The 32-bit NPU AXI master then truncates those addresses on DMA reads and
-writes, aliasing an unprivileged user's NPU buffer onto arbitrary low
-physical memory.  Checking dma_addressing_limited(dev->dev) (since
-rocket_device_init() already sets the DMA mask from dma_bits) or
-unconditionally constraining shmem pages when dma_bits <=3D 32 would avoid
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221115702.9974=
-2-1-midgy971@gmail.com?part=3D7
+Konrad
