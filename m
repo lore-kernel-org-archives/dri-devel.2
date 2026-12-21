@@ -2,60 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41AC606A33D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7F9606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxqx5WKY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3bjVN1R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2938210E667;
-	Mon, 21 Dec 2026 19:30:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1DF5D10E667
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 19:30:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23B0010EE50;
+	Mon, 21 Dec 2026 19:32:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C88F10EE50;
+ Mon, 21 Dec 2026 19:31:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D758444470;
- Mon, 21 Dec 2026 19:30:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7431F000D9;
- Mon, 21 Dec 2026 19:30:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 48BBB60F7C;
+ Mon, 21 Dec 2026 19:31:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77FF1F000D9;
+ Mon, 21 Dec 2026 19:31:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797881411;
- bh=rblQtYV59rXqG44KDGGbemJr4JzTfEhXxgvUvrhys3o=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=Pxqx5WKYGxRrY0PSQWg+1RCJXV9sWKgHWV6sqUds349Ho37kEp0U/90/U2kXSrVhl
- 7yZoZKdqaahgeOZwWEwMqnMiKusGBqXu/UrmKY0w2JdS2r1HJch1E3u0TVyjvlIvo0
- b9MvPLOEU91jR4YPoeJfyqKTFX5EkNS3raFMqlcsgFA1VuQ+0YQbYFJPXXL8ACIgIa
- YQRDVi5mV2Y8H/uWZqOHkjXf7EMVnlnQ1E7CMjfEO4Dl5OaDPJpFLGQyLC7V4i7R/r
- rj5maqioDYADnQC1oXolBlfbVC40eooFeA1SuKL8nPa7kZsQMSo0SOo1Di3kWdlV+y
- A7qiReF0bD2Bw==
-Date: Mon, 21 Dec 2026 19:30:05 +0000
-From: Conor Dooley <conor@kernel.org>
-To: azkali.limited@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>,
- Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: Document LG
- LH500WX1-SD03 properly
-Message-ID: <20261221-wrongdoer-header-478cbc762f06@spud>
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
- <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
+ s=k20260515; t=1797881514;
+ bh=m5oX1p+9W+X35QT2motdFz6jzRzkWWq4LnsxVOXJBag=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=C3bjVN1RJ2NSBzn06iQj7kS2hyedmcxIR9x+JSIJSdAfDlfSgnQWt1ZM3nHdqehss
+ UUDZSUpKHT1b5KFSg04+62tcIVMaObh6lBHeyRVnV7JTRlwUvHG0vD+O7KCLCAQL4E
+ 1fVqh5udr9u8PQqxBcYoAuQDRbqhZpbEJYkVxHr+/dvNGaDBqN4iNZgNO1b4dThClL
+ yPirYgs80ISW9F6xxttfSRqEdsWgrIPIB2VTfKAi4FTS1pKN29zuzebfaS2zaEV0LY
+ 0dw/DisUSyB2F3XxxLDDtLyI3Oqu3ez3sX+Ke90wrjeI+JmYRwA1HJJ6IRhdOewXMP
+ 8YtIPO/SH8LZw==
+Message-ID: <sashiko-outbox-282899@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3] drm/amd/display: Fixes for HPO test
+ regressions
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221171316.1184659-872-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-872-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Q0LlveYNQmwPmY43"
-Content-Disposition: inline
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
+Date: Mon, 21 Dec 2026 19:31:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,30 +51,65 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---Q0LlveYNQmwPmY43
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amd/display: dead dal_ddc_open() in
+  acquire_aux_engine_without_ddc_pin()
+--
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+commit 505a34354b72f770d5c7375dc5d1614e93b7e835
+Author: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
 
---Q0LlveYNQmwPmY43
-Content-Type: application/pgp-signature; name=signature.asc
+drm/amd/display: Fixes for HPO test regressions
 
------BEGIN PGP SIGNATURE-----
+This commit updates HPO HDMI FRL link encoder setup, enables I3C pad RX
+for AUX transactions, and adjusts virtual link encoder assignment.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl+PQAKCRB4tDGHoIJi
-0pY2AP0cjeWIAnDwH1JIf1mpAttSUGRoiwFvtjTGYSvJEHDm/AEAxvaERN7xLUVp
-wIyCpWtHRUKfECAnRwsQDTIXGPR7Vgw=
-=Bk4R
------END PGP SIGNATURE-----
+[ ... ]
 
---Q0LlveYNQmwPmY43--
+> diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/d=
+rm/amd/display/dc/dce/dce_aux.c
+> index 6cb5e8152cf10..4abf51c8ab52c 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+> +++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+> @@ -432,14 +432,24 @@ static bool acquire_aux_engine_without_ddc_pin(
+>  	struct dce_aux *engine,
+>  	struct ddc *ddc)
+>  {
+> -	(void)ddc;
+>  	if ((engine =3D=3D NULL) || !is_engine_available(engine))
+>  		return false;
+> =20
+> +	/* Open the DDC in AUX mode so the I3C PAD set_config hook runs and
+> +	 * enables the PAD RX (disabled by default); otherwise DPCD reads time
+> +	 * out even though the connector has no native I2C/DDC pin. */
+> +	if (ddc !=3D NULL &&
+> +		dal_ddc_open(ddc, GPIO_MODE_HARDWARE,
+> +			GPIO_DDC_CONFIG_TYPE_MODE_AUX) !=3D GPIO_RESULT_OK)
+> +		return false;
+
+[Severity: Medium]
+Can this dal_ddc_open() call ever run?
+
+Both callers (dce_aux_transfer_raw_without_ddc_pin() and
+dce_aux_transfer_dmub_raw()) only run when force_to_use_aux is set and
+pass ddc->ddc_pin.  Because ddc_service_construct() skips
+dal_gpio_create_ddc() when force_to_use_aux is true, ddc is always NULL.
+
+Unlike dcn401_init_hw(), dcn60_init_hw() does not open a temporary DDC
+pin in AUX mode during init.  On DCN60 connectors without a native DDC
+pin, DC_I3CPAD_RXSEL is therefore still never cleared, and DPCD AUX reads
+continue to time out.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
+659-872-sashal@kernel.org?part=3D1
