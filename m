@@ -2,79 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B052606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDFF606A681
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a2GSLBIb
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BeqVuNhY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B5FB10F5A6;
-	Mon, 21 Dec 2026 12:07:49 +0000 (UTC)
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
- [209.85.210.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B5BE10F5A8
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:07:43 +0000 (UTC)
-Received: by mail-pf1-f174.google.com with SMTP id
- d2e1a72fcca58-8e23e2f6fb2so1773423b3a.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 04:07:43 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 88CF310F5B0;
+	Mon, 21 Dec 2026 12:08:01 +0000 (UTC)
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com
+ [209.85.210.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 21DF310F5A9
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:07:50 +0000 (UTC)
+Received: by mail-pf1-f175.google.com with SMTP id
+ d2e1a72fcca58-8f237ff31d0so1224223b3a.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 04:07:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797854863; x=1798459663; darn=lists.freedesktop.org; 
+ t=1797854870; x=1798459670; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SJO1lSLl3KzwnQzqGZ+x4H4Fdd9X/g1jeWbBNAtqkc8=;
- b=a2GSLBIb/DYodrPWqpTM7O2T7Uxb/VcGWF4YdWbx2cU9KMEkVWffrgOuQ5T03d1NpL
- K1BFelqwCfsSOIRMCheWvnGUXWzIDF6Fw8DIsbrJXOlwTaeLXUquE8bVQ6Yu4fyyjGlK
- bEAtTwFLbe4M5et0Fny67H+VxuwFWDDvmuZAIQNKQZ22/rctIoddVnSwCtDE8WmRPN/6
- OncTSsz8l5fFnk6nhbK1Gtg272FCDXhbSilNq5NOY1xzGYggQUsfQwbV9jo7kAnY/vrI
- xi5I672uLWqD7OyZMYSwIOBpmxT/aDudnTE7fLrBRdsmJRnNrbxEuoveuGbs/ou7unMf
- Y6kw==
+ bh=xFbpOVo7VN7VqDbca2+qs8NvdvH9ClTcK0ZX/i9e9tI=;
+ b=BeqVuNhYwi2U/+x+l5u698CgP1UWqNBiKTu52RsJjtlIZYNKK8m+1ZlDq2h7ys1iaT
+ 4t6BzxclcpzaRNa3kqwD8UTDtJw9HcHuh+EyuI0IS4S58jnUQrFKbJYerYunyIAbuCJS
+ wSPbv8nxRjOkXayB+nY793LGDDJF1/Xz7CNxgTiNtd0ljS2a5ROQC+Jpg3xlcmRzlmAx
+ ZskRjR/6tujWmH7ir44G9IzQVLvZx7m0QpN/4zeiYVP2qmMe+QMwjfGXEBH4ABw8M6Aa
+ tVjCVTtVvATO5aF3QlHXrvBHCYlaYqdbid1h8sgTHaFGb/EsaEI0UfKPcRytafSBoUnh
+ WFSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797854863; x=1798459663;
+ d=1e100.net; s=20260707; t=1797854870; x=1798459670;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SJO1lSLl3KzwnQzqGZ+x4H4Fdd9X/g1jeWbBNAtqkc8=;
- b=a7KGpUd97QqnuTXJVLxF2mZ23SMkoDZ49D2QW9H4/HH0ZgiKsgrMOn58upQQZs9LMS
- D84surEWalwIoaJKZpaOheXoAzm7SIseiUPIVtgKnrN8PUlaYLGF05zYA9CrNiZaZjV/
- 14f0YT0q+071cyYn2/Ab4M1yQTYFxl0G55jYmgplc1LMyhGRKRqtOhbdjk2O7lhAP+sk
- ib+VORTivS9DyanY1+tz7+YfeYzoFPxKEr3+L9soVs/aECXnltvvlrEcV+eJRDpgjOeC
- t6tq33Zpatf65rrGLPedN2zY3Zcx9axSIJKLbdEGh/Nqz9lDnExEuZEwVE9wQca8zRxF
- 3cSg==
+ bh=xFbpOVo7VN7VqDbca2+qs8NvdvH9ClTcK0ZX/i9e9tI=;
+ b=dl8ScMGJH5Wj14j9dmDfOk02hFdVdjlDV5rtBrYetNnXQL+IZAqFfWFwZJFocOxAKs
+ ThiFHGYH8c6LPhK5wsN52EnsddX82lpDFNJ94itwoJp1Zs6pwrSdx6UWWZB3rvLrE1YU
+ ZsM0t04ghdiW+Dcp6ui8bU7SMhu+tmOPw/Ln2dNiH5vv62C4QN10H2N+xhpC3xsUsrNm
+ WBj6M0pVHTLdyVFYt+cq2R/3iimz6c/2n9JbDOoX1Ql/aWp4l9IK5vmBfyyJPp9fL9XO
+ SFYbeMyLVjTxkBDdPdKgLm4Ez8sHOsxrkYUcB9Dez29oEwzwqmM+/mSW5BEKHahY+GTH
+ hT/A==
 X-Forwarded-Encrypted: i=1;
- AL+hErFwdsO274F7qlMkJHdAE9Rx373tO//PfF9U4rGqZn6IdWJZBY/9xgDfD/+kveDfmAInAQImsjQZIL0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHtkD/bDIzWY+oavAGXWJney3tu8V6d6SwhdpuSHzBW/O0F7Ne8
- Mw53cM6CO/sl0RezUriRKfjfeyYCI5n/qpgmRpli0pMh/BsvxGSWkFXl9q1zVOUGoa4=
-X-Gm-Gg: AZFdTZcKpVBO74xlJeJLjrBRt9+miH9dLMrJ3b7TJV83CLWmGeF9mPTtDLaFmPJ3OvP
- ssHOcOqtHEE6dxw58yEdEV5nriGMys7wl5w9hEXWiyj1+XmgKJC1EtWC+ha6lWm5HW53OaPaWq1
- 5THWD813RkA99wcbFwj8rUUOEaIJ7e3RUwy9c1TegxtdVd4Ctx4AV8QgfLcRCoKmF91w4Yv/6Iw
- fId1GPPTfPoOyidG+jg6Miaz0A8b/g9pTDOZoV3s1CunOUehHgm1sOXyEJv0tFkxaGcYmdssbbk
- K30ZwKcFuW+jjjrRDWQm8Eq7CMWpePM8NxcNPldj37w5u52c0/jPY/NdzpCkct/iMKZhqf8yYWN
- biE5nRacAd1jhpMsG2WTjQSFCoTJa12saGl23/rGSoMdTJL048z2boc4uzf2BViuarSLABy+hwx
- X1ZxHEk1qQLZ09jn+MLpciKzMLRnAMeQQVA07g1OEsDxuY+F522QQeG6dfG6mEQpPuQg8Fhv5q6
- 2JWfCYxfjX6lWo0ewPVSW0iTqhh3SnHaodX+F8msJV5mSqTe3WvueA4F4pD/eDs0nQDLfxV57VG
- cVuCFA+5rjLTtA+8D7BNbwwh8+uaaNUaxgcrWZDg4UsFSPhp3ncLh6rIogtIo84cZIaMZNvn81b
- lXW0Rgo3VtA==
-X-Received: by 2002:a17:90b:590e:b0:3b9:8f72:7f03 with SMTP id
- 98e67ed59e1d1-3b9b41ed820mr4365206a91.56.1797854862905; 
- Mon, 21 Dec 2026 04:07:42 -0800 (PST)
+ AL+hErGxs8jGh+7qS4/1uA6zX4rq+4E6Qh6tIU3FqYQeyannp/JmKSwarWxmesqUG/swImaNMmkgKucMs5Y=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF6LwNFqj3aWMMzQ3Kd9+eUTv9/dJNmxOf4UYIJfaPd5wd5Esqw
+ zr54PGbOX+J+rLgSo+edyiOVrQixv1svIxZypSp0kKU7AJYOmu+LNQG2v4wkbiBR8W8=
+X-Gm-Gg: AZFdTZfq15heUfZUAyL5/5bADFAbJKMnnr/1u1ILZCTIJX3/jsVLNJ+PhwCNCS9m1Da
+ gFn6h3Xb2C4kMDNp5/b0EN8g/FaSTkFdPG37axqL+qpR4lxDxc+7Y3WheDXdC2OHYsCJc3EfkLj
+ MDr2fRq5c7QfKIPdtwPCUqpliJZQQW0lzLiPrnfc83Iv28gr8x3lvmbwyr5qar5p4a1NnRCTpP7
+ IJvEeOM3P7yMSdhoHCnE5z/D8PsmXDwngzmog4jVNqNSX7RUG2pFq2p8zDdBEU66/mt8byO9Zhc
+ JdkcesEiRXLo2USK9QKd7iLu+YvuOmMEDtgHs183qRxPqnW0i4C8Rx6vmZaBVVH4sf9da675kKo
+ qvnB/LkSY8AYF11k0B6IIw+gFW4d/gNMfxkl1p7RM1wui0xHCr7xfl/MbV3SfHLo9vxuzDQTtE7
+ cRzc5P9BGcFx9kEoG9huR9IxxP6qMupjIG///M7cljtPNTfMCvHM0CebGthF88Kha6c4NlotII4
+ yu8Ft83H+/zF66FzKyVcuAGxz5urSPdTMGKqHoHnUFE0FxceD/FuYz+FW5V+AUAysaeqz5MNUj3
+ 4txw4cadcBcB/nSmW3+m7mnjlVps+7o+vt7EpNJhU8icqmQAPBlT89dIyKRshjQhaWhx8GtkpWe
+ RDE0fmen4
+X-Received: by 2002:a05:6a00:f04:b0:8e1:3ccf:bc40 with SMTP id
+ d2e1a72fcca58-8f246109ebfmr4300453b3a.46.1797854869604; 
+ Mon, 21 Dec 2026 04:07:49 -0800 (PST)
 Received: from zjn.huaqin.com ([103.117.77.128])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9b08d8900sm11454196a91.11.2026.12.21.04.07.40
+ d2e1a72fcca58-8f246252457sm5453584b3a.22.2026.12.21.04.07.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 04:07:42 -0800 (PST)
+ Mon, 21 Dec 2026 04:07:49 -0800 (PST)
 From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 To: sashiko-bot@kernel.org
 Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v11 1/2] drm/edid: prefer the highest vrefresh native mode
- for adaptive sync panels
-Date: Mon, 21 Dec 2026 20:07:36 +0800
-Message-Id: <20261221120736.3223401-1-cengjianeng@huaqin.corp-partner.google.com>
+Subject: Re: [PATCH v11 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
+Date: Mon, 21 Dec 2026 20:07:44 +0800
+Message-Id: <20261221120744.3223838-1-cengjianeng@huaqin.corp-partner.google.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-281568@kernel.org>
-References: <4e053b1147a442bc7da3c2c686c6107da7e2d722.1797846690.git.cengjianeng@huaqin.corp-partner.google.com>
- <sashiko-outbox-281568@kernel.org>
+In-Reply-To: <sashiko-outbox-281571@kernel.org>
+References: <586c19a0f097a44ca405c878673d9db52de9e1ce.1797846690.git.cengjianeng@huaqin.corp-partner.google.com>
+ <sashiko-outbox-281571@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -98,90 +98,103 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-Thanks for the review. Reply below; the [Medium] issue is fixed in v12.
+Thanks for the review. The [Medium] issue is fixed in v12; reply below.
 
-On Mon, Dec 21, 2026 at 11:43:15AM +0000, sashiko-bot@kernel.org wrote:
+On Mon, Dec 21, 2026 at 11:43:55AM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: Medium]
-> Can clearing DRM_MODE_TYPE_PREFERRED here leave the connector with no
-> preferred mode if the promoted timing is later pruned?
+> Can relying on mode_valid() alone pick a VRR anchor that breaks valid
+> lower-refresh modesets or disables VRR and LRR?
 >
-> edid_fixup_preferred_max_vrefresh() runs during
-> drm_helper_probe_get_modes(), before __drm_helper_update_and_validate()
-> and drm_mode_prune_invalid() apply driver and link mode_valid() checks.
+> intel_dp_mode_valid_format() accepts modes that require pipe joiner
+> (num_joined_pipes > 1).  Replacing a single-pipe 60 Hz request with a
+> joiner anchor fails with -EINVAL in intel_dp_compute_link_config() if the
+> pipe cannot be a joiner primary or the adjacent pipe is busy.
 >
-> If the promoted highest-refresh mode cannot be driven (for example, on
-> a degraded DP link or without DSC) and gets pruned, nothing restores
-> DRM_MODE_TYPE_PREFERRED on the panel's original lower-refresh timing,
-> leaving connector->modes without a preferred mode.
+> Even when a joined pipe is available, enabling crtc_state->joiner_pipes
+> makes intel_vrr_compute_config() clear crtc_state->vrr.in_range,
+> disabling both VRR and LRR.
 >
-> On i915, moving DRM_MODE_TYPE_PREFERRED also points
-> intel_panel_preferred_fixed_mode() at the higher-clock mode.  That can
-> cause intel_dp_can_link_train_fallback_for_edp() to reject fallback to
-> a link rate that still supports the original preferred timing.
+> For eDP DSC, intel_dp_mode_valid_format() also omits checking compressed
+> bandwidth against max_rate.  Stateless mode_valid() cannot see atomic
+> limits like crtc_state->bw_constrained or multi-pipe bandwidth either,
+> and intel_panel_compute_config_vrr() never falls back to a lower mode.
 
-Fixed in v12 by making the promotion additive instead of a move: the
-promoted mode gets DRM_MODE_TYPE_PREFERRED, and the flag is left set on
-the original preferred timing rather than being cleared from the whole
-probed_modes list. If the promoted mode is pruned by the mode_valid()
-checks, the connector still has the original preferred timing, so it is
-never left without a preferred mode.
+Fixed in v12 by requiring the anchor candidate to be drivable by a
+single pipe: panel_anchor_fixed_mode() now skips candidates for which
+intel_dp_joiner_candidate_valid(connector, fixed_mode->hdisplay, 1) is
+false, for DP and eDP connectors. This covers the two joiner concerns:
 
-As a bonus this also addresses the i915 concern: the original preferred
-timing is the first entry of probed_modes, so
-intel_panel_add_edid_preferred_mode() still picks the low-clock timing
-as the panel's preferred fixed mode, and
-intel_dp_can_link_train_fallback_for_edp() keeps operating on the
-original timing. The MRR anchor used for VRR refresh rate switching is
-selected independently from connector->panel.fixed_modes by patch 2/2,
-so it is unaffected by which of the two timings carries the flag.
+- A mode whose hdisplay exceeds the single-pipe limit can no longer be
+  selected as the anchor, so the anchored commit never switches to a
+  joined pipe due to resolution.
+
+- A candidate that is forced to a joined configuration (connector->force_joined_pipes)
+  is skipped as well; commit 4a2bdf0c87c7's intent of not blocking
+  refresh rate changes is preserved by falling back to the normal fixed
+  mode selection when no single-pipe anchor exists.
+
+A joined anchor would indeed have disabled VRR and LRR via
+intel_vrr_compute_config() clearing vrr.in_range, and mode_valid() can
+not know at probe time whether the adjacent pipes are free at commit
+time, so excluding joiner-only candidates is the right constraint
+rather than trying to detect runtime joiner availability.
+
+On the remaining points:
+
+- All fixed modes of a panel share the same hdisplay/vdisplay, so the
+  joiner geometry requirement of the anchor is always the same as the
+  requested mode's one; with the new single-pipe check the anchor can
+  not change the pipe count family of the commit at all.
+
+- The DSC compressed bandwidth vs. max_rate gap in
+  intel_dp_mode_valid_format() and the atomic-only limits
+  (bw_constrained, multi-pipe bandwidth) are pre-existing upstream
+  limitations that affect every mode validation path equally, not
+  something the anchoring introduces. The anchor only ever replaces a
+  requested mode that passed the very same connector mode_valid(), and
+  if an atomic check later rejects the anchored state the commit fails
+  exactly as it would when userspace requests the anchor mode directly.
 
 > [Severity: Low]
-> Should DRM_MODE_TYPE_PREFERRED be overridden in drm_edid.c for VRR
-> anchoring via a per-panel allowlist?
+> Should i915's runtime VRR anchoring policy be gated on
+> DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE and override every
+> allow_modeset commit?
 >
-> Mutating DRM_MODE_TYPE_PREFERRED changes the default mode exposed to
-> all DRM drivers, fbcon, and compositors for spec-compliant
-> multi-refresh eDP panels.  This forces the highest refresh rate as the
-> default even when VRR or LRR is unsupported or disabled, increasing
-> idle power draw.
+> Commit "drm/edid: prefer the highest vrefresh native mode for adaptive
+> sync panels" adds that quirk for panels with a lower-refresh EDID
+> preferred timing.
 >
-> Commit "drm/i915/panel: anchor VRR on the highest vrefresh mode of the
-> panel" already selects the anchor from
-> connector->panel.fixed_modes gated on HAS_LRR().
+> Compliant MRR VRR panels hit the same anchor loss on resume or
+> allow_modeset at 60 Hz, forcing them into the global drm_edid.c quirk
+> table just to opt into i915 anchoring (as edid_quirk_list already does
+> for CSOT MNE007QB5-2).
 >
-> Selecting the highest-refresh native mode in the driver, as
-> amdgpu_dm_get_highest_refresh_rate_mode() does, avoids mutating
-> DRM_MODE_TYPE_PREFERRED and avoids an unbounded per-panel quirk table.
+> Overriding every non-inherited allow_modeset commit also reverses commit
+> 4a2bdf0c87c7 ("drm/i915/panel: Attempt VRR based refresh rate change for
+> !allow_modeset"), leaving userspace on quirked panels with no way to
+> select a lower-dotclock fixed mode for power savings even with VRR off.
 
-Keeping the fixup in drm_edid.c is intentional:
+I'd like to keep the quirk gating as is:
 
-- It is not a new mechanism: drm_edid.c already mutates the preferred
-  mode per panel through the same allowlist (EDID_QUIRK_PREFER_LARGE_60
-  and EDID_QUIRK_PREFER_LARGE_75, handled by edid_fixup_preferred()).
-  The new quirk follows the same pattern; the table is as bounded as the
-  existing bpc/blanking quirks.
+- Gating the anchoring on the same quirk that flags the broken EDID
+  preferred timing keeps the two patches consistent: the quirk marks
+  exactly the panels whose EDID does not describe the intended default,
+  and those are the panels where the resume/allow_modeset clock family
+  problem shows up. Compliant panels that still want the anchor can be
+  added to the quirk table like CSOT MNE007QB5-2 already is; that is a
+  one-line data change, not a new mechanism.
 
-- The problem is not i915-specific. The broken first detailed timing is
-  visible to every driver and to the kernel's own mode selection (fbcon,
-  the initial kernel mode setting). A driver-side helper like
-  amdgpu_dm_get_highest_refresh_rate_mode() would have to be duplicated
-  in every driver that cares, while the userspace-facing mode list keeps
-  reporting a wrong default.
+- Commit 4a2bdf0c87c7 is not reversed: the !allow_modeset path is a
+  separate branch that still resolves the requested refresh rate against
+  the old hardware mode via intel_panel_fixed_mode_vrr() exactly as
+  before. The anchor only applies to full modesets, which 4a2bdf0c87c7
+  never handled.
 
-- On these panels the EDID's first detailed timing is not the
-  product-intended default: the panel is meant to run at the highest
-  native refresh rate, the additional lower refresh rate descriptors
-  exist only so that the panel can be brought up by firmware that can
-  not drive the high refresh rate timing. For the five allowlisted
-  panels, preferring the highest refresh rate native mode as the default
-  is the correct behaviour even without VRR.
-
-- The idle power concern is limited to the quirked panels and reflects
-  the product's intended default; panels outside the allowlist are
-  completely unaffected.
-
-With the v12 additive flagging the i915 default mode now stays on the
-original preferred timing anyway (the anchor is chosen independently),
-so the practical impact of the quirk on i915's default mode selection is
-minimal; the quirk mainly fixes the exposed mode list and the
-non-i915/default-mode cases.
+- Lower-dotclock fixed modes remain selectable on quirked panels: the
+  anchor is dropped (fixed_mode = NULL) whenever the requested refresh
+  rate is outside the VRR range or the required vblank stretch would
+  exceed the transcoder vtotal limit, and the commit then falls back to
+  the normal closest-fixed-mode selection. Within the VRR range the
+  requested refresh rate is reached by stretching the anchor's vblank,
+  which is the intended clock-family-preserving behaviour of this patch;
+  a lower pixel clock would defeat the purpose of avoiding full modesets.
