@@ -2,54 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59478614E73F
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702BB6084264
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOox54X6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmiHbJTN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB3FE10F8FC;
-	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C98D310F8FF;
+	Mon, 21 Dec 2026 17:40:24 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7754510F8FB;
- Mon, 21 Dec 2026 17:40:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 83DBB10F8F7
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:40:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E0EA362632;
- Mon, 21 Dec 2026 17:40:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0CA1F000D9;
- Mon, 21 Dec 2026 17:40:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ED6BE6262D;
+ Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502421F000D9;
+ Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874809;
- bh=6Dh5fC09Yqxoco/nzxP2az8ZvKTtGtpSmI+AH4Z9cqE=;
+ s=k20260515; t=1797874814;
+ bh=hMa+8NlSWQkTKYadpZ5SqlXQGTAp49Rg0OFji46xxO8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=DOox54X64LS8QHddh1S1ZeBWaQtyLpo8C6c1zoofIErcb20bCH6YGMRmD6bWXjLnx
- lLTklevaA6cxsXjIbtKw7idy3Ojmazf8q1trruICSgS1te5HnQgxO8nAiXvC8rp46f
- ERfdqwLfT2kz+pX1BIK5CQ57yohNzPAQ+uXb8Kqm17hgMeZAqqj5mzNd4cC2TvEhZ3
- C68ScH8TjgMZEVcFs3Zov3X92ZKYTGb/xgFbazKB8P4rA78u7WOLU9BjkTtqWFV9LV
- 2CgyLaUOs1roA5aH629GgEB0thAgj4QTznPIxbt+Zjqs0p4fOaQD6y4NS1V6TFmEG1
- RWqbanxv5B8cw==
+ b=BmiHbJTNtL514ZzYE8nj1Kpcp5janVlaf7XTXdxce/H/LdZ3YJaxqGwbFArhwkpMr
+ CO+FwVT1fKP6L2+5HZBvjWX+iEctka2m59Cmwh8PXrNJXsL1PgKPJEuZEqamZfd9lV
+ 9ydkkdLiE6kLHfqJ5oBQCKmDLhLIo1O1aZCtRs3rqcgm/nPFIgVlHq+ItOBXcUxId6
+ /ieb+5zg2YR7g7TIdi5YFgpnY6xpo6Oom9IuOm+2dSN1F6VB++gT19yjCmyab6vl7P
+ C4RSbodh660EbfczNvvhXXZIcuI25MLZiYvVg+NOoD88rGS5TjmFe0zpTnIbIrt1n7
+ v3z8F5c2uQG4g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
- Wenjing Liu <wenjing.liu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Maud Spierings <maud_spierings@hotmail.com>,
+ Diederik de Haas <diederik@cknow-tech.com>,
+ Igor Paunovic <royalnet026@gmail.com>,
+ =?UTF-8?q?Robin=20R=C3=A4ber?= <robin.raebi@gmail.com>,
+ Sasha Levin <sashal@kernel.org>, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fixes for HPO test regressions
-Date: Mon, 21 Dec 2026 12:03:07 -0500
-Message-ID: <20261221171316.1184659-872-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/display: bridge_connector: Use cached
+ connector status in .get_modes()
+Date: Mon, 21 Dec 2026 12:03:10 -0500
+Message-ID: <20261221171316.1184659-875-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,538 +70,342 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-[ Upstream commit fc01ce8c85af4f78da448b4d54dd69e17d917c15 ]
+[ Upstream commit 4cf0eae2fc53b6933fe930450b46b20b0cfac4f2 ]
 
-[Why&How]
-Updates and fixes to HPO functionality, initialization, encoder
-configuration and platform-specific behavior.
+Replace the active drm_bridge_connector_detect() call in get_modes()
+with a read of the already-cached connector->status.
 
-Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
-Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+The .get_modes() callback is only invoked from
+drm_helper_probe_single_connector_modes(), which has already retrieved
+the connector status.  Calling detect again is redundant and triggers a
+duplicate hotplug event.  This is also a prerequisite for switching to
+the .detect_ctx() hook, which requires a drm_modeset_acquire_ctx not
+available in the .get_modes() path.
+
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Tested-by: Maud Spierings <maud_spierings@hotmail.com>
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
+Tested-by: Robin Räber <robin.raebi@gmail.com>
+Link: https://patch.msgid.link/20260901-dw-hdmi-qp-scramb-v11-17-bc12954a0688@collabora.com
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. This commit is not in it, and the pre-
-change code is. It should be backported: it repairs HDMI FRL link-
-encoder programming, DisplayPort AUX on DCN6 I3C pads, and virtual-link
-encoder assignment.
+Backport `4cf0eae2fc53b` to the checked-out **v7.3.6** tree. On an
+ordinary mode probe, DRM has already determined whether the display is
+connected. The EDID helper detects it again, which repeats bridge
+hotplug callbacks. On the in-tree Lontium LT9611UXC driver, that means
+another EDID read and another HDMI-audio plug notification. The patch
+removes that second call, applies cleanly, and compiles against this
+checkout. [Bridge connector](/home/sasha/linux-
+cve/drivers/gpu/drm/display/drm_bridge_connector.c:325) · [LT9611UXC
+callback](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+lt9611uxc.c:430)
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1:** Record: [drm/amd/display] [Fixes] HPO (High Performance
-Output: HDMI FRL and DP UHBR) test regressions — initialization, encoder
-configuration, and platform-specific behavior.
+### Phase 1 — Commit message
 
-**Step 1.2:** Record: Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
-(AMD display). Signed-off-by: Sridevi Arvindekar (author), Ivan Lipski
-(submitter), Alex Deucher (amdgpu maintainer). Tested-by: Dan Wheeler
-(AMD display CI). No Fixes:, Reported-by:, Cc: stable, or Link:. Sasha
-Levin’s tag is absent. Missing stable tags are expected for this review
-and are not a negative signal.
+- **1.1 Record:** `git show` identified the subsystem as `drm/display:
+  bridge_connector`, the action as `Use`, and the intent as using the
+  connector status already established for the current mode probe.
+- **1.2 Record:** The upstream commit contains these trailers, including
+  the hardware annotations. It contains no `Fixes`, `Reported-by`,
+  `Acked-by`, or stable `Cc` trailer.
 
-**Step 1.3:** Record: The body does not name a crash, oops, or user
-report. It says HPO init, encoder setup, and platform behavior were
-wrong in testing. The diff comments are more specific: virtual links are
-not in `pool->link_encoders[]`, DPCD reads time out unless the I3C pad
-receiver is enabled, and the HPO HDMI FRL link encoder is never set up.
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Dmitry Baryshkov
+  \<dmitry.baryshkov@oss.qualcomm.com\> |
+  | `Tested-by` | Maud Spierings \<maud_spierings@hotmail.com\> |
+  | `Tested-by` | Diederik de Haas \<diederik@cknow-tech.com\> —
+  NanoPC-T6 LTS, Rock 5B |
+  | `Tested-by` | Igor Paunovic \<royalnet026@gmail.com\> — RK3588
+  Orange Pi 5 Plus, dual HDMI |
+  | `Tested-by` | Robin Räber \<robin.raebi@gmail.com\> |
+  | `Link` | [Original patch
+  submission](https://patch.msgid.link/20260901-dw-hdmi-qp-
+  scramb-v11-17-bc12954a0688@collabora.com) |
+  | `Signed-off-by` | Cristian Ciocaltea
+  \<cristian.ciocaltea@collabora.com\> |
 
-**Step 1.4:** Record: Yes, this is a hidden bug fix. The subject says
-“test regressions,” but the code changes missing hardware programming
-and a wrong encoder lookup, not a new feature.
+- **1.3 Record:** The author describes duplicate hotplug handling within
+  one probe. The body also explains that the later `.detect_ctx()`
+  callback needs an acquire context unavailable to `.get_modes()`. It
+  gives no affected version, crash trace, or standalone hardware
+  reproduction.
+- **1.4 Record:** There is a standalone correctness fix behind the
+  neutral subject. Reading the local detect function confirmed that it
+  calls each participating bridge’s `.hpd_notify()` callback when a
+  detection bridge exists. The side effect is observable in driver code.
+  [Detect implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:212)
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-**Step 2.1:** Record: 7 files, about +46/−17. Functions:
-`find_fixed_dio_link_enc`, `add_dio_link_enc_to_ctx`,
-`acquire_aux_engine_without_ddc_pin`, `dal_hw_ddc_set_config_i3cpad`,
-`dcn30_setup_hdmi_frl_link`, `dcn401_unblank_stream`,
-`enable_hpo_dp_link_output`, `link_decide_link_settings`. Scope: one
-subsystem (`drivers/gpu/drm/amd/display`), several call paths, still
-small.
+- **2.1 Record:** `git show --stat --patch` found one hunk in one file,
+  `drivers/gpu/drm/display/drm_bridge_connector.c`, with **one insertion
+  and three deletions**. The only modified function is
+  `drm_bridge_connector_get_modes_edid()`.
+- **2.2 Record:** Previously the helper called
+  `drm_bridge_connector_detect(connector, false)` and tested its return
+  value. The replacement tests `connector->status`. A connected status
+  proceeds to EDID read, validation, and mode enumeration. Other
+  statuses take the existing `no_edid` path. [Changed
+  function](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:325)
+- **2.3 Record:** The bug is repeated execution of a callback with side
+  effects. The local detect routine broadcasts the result down the
+  bridge chain. The explicit DRM userspace hotplug call is in a separate
+  HPD handler. The code establishes duplicate **bridge callbacks** on
+  this probe path. I found no evidence that this call alone emits two
+  userspace hotplug uevents. [Notification and HPD
+  paths](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:143)
+- **2.4 Record:** The cached read is valid for the current probe. The
+  probe helper checks that `mode_config.mutex` is held, acquires
+  `connection_mutex`, and assigns the detected or forced status before
+  enumerating modes. The connector definition identifies
+  `mode_config.mutex` as the lock protecting `status`. The forced-on
+  case is the material behavior difference discussed in phase 8. [Probe
+  helper](/home/sasha/linux-cve/drivers/gpu/drm/drm_probe_helper.c:559)
+  · [Status field](/home/sasha/linux-
+  cve/include/drm/drm_connector.h:2211)
 
-**Step 2.2:** Record:
+### Phase 3 — Git history
 
-- `find_fixed_dio_link_enc`: virtual connectors return −1 instead of
-  `link->eng_id`.
-- `add_dio_link_enc_to_ctx`: if no pool index is found, use
-  `stream->link->link_enc` instead of leaving `dio_link_enc` untouched
-  and failing when it is NULL.
-- `acquire_aux_engine_without_ddc_pin`: if a DDC object exists, open it
-  in AUX mode so the pad `set_config` hook runs; on engine-acquire
-  failure, store `engine->ddc` before `release_engine()` so
-  `dal_ddc_close()` closes the pin that was just opened.
-- `dal_hw_ddc_set_config_i3cpad`: I2C and AUX both write
-  `DC_I3CPAD_RXSEL = 0`. AUX used to return success without enabling the
-  receiver.
-- `dcn30_setup_hdmi_frl_link`: after PHY enable, call
-  `setup_link_encoder()` with the FRL lane count.
-- `dcn401_unblank_stream`: the same condition is stored in
-  `unblank_required`. No behavior change.
-- `enable_hpo_dp_link_output`: the same statements are wrapped in an
-  extra block. No behavior change.
-- `link_decide_link_settings`: `stream->signal == SIGNAL_TYPE_VIRTUAL`
-  becomes `dc_is_virtual_signal()`, which is that same comparison, plus
-  a comment.
+- **3.1 Record:** Line-limited `git blame` traced both the EDID helper’s
+  second detect and the detect routine’s bridge notification to
+  `5e20bdf3d3ded`, *drm: Add helper to create a connector for a chain of
+  bridges*. I verified both calls in the original file. Ancestry checks
+  placed the introduction after v5.6 and by v5.7-rc1, and confirmed it
+  is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. The original commit and
+  its local ancestry were verified independently through blame and `git
+  merge-base --is-ancestor`.
+- **3.3 Record:** The last 20 local file commits include
+  `3c05e956b85e7`, which changed how the chain chooses its EDID or modes
+  provider. The second detect is still present. Upstream file history
+  places the candidate immediately before `a23d96ee6afbe`, the
+  `.detect_ctx()` conversion.
+- **3.4 Record:** Path-limited author history showed repeated DRM bridge
+  contributions from Cristian Ciocaltea, including DW HDMI QP audio and
+  InfoFrame changes. The local bridge-maintainer entry names Andrzej
+  Hajda, Neil Armstrong, and Robert Foss.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:8738)
+- **3.5 Record:** Comparing the two upstream diffs established the
+  dependency direction. `a23d96ee6afbe` removes the old detect function.
+  This candidate removes its direct caller and uses a field already
+  present in v7.3.6. It can stand alone.
 
-**Step 2.3:** Record: Logic/hardware-init fixes.
+### Phase 4 — Mailing-list evidence
 
-- Virtual links are `kzalloc`’d in `dc.c` with `connector_signal =
-  SIGNAL_TYPE_VIRTUAL` and a private virtual encoder. `eng_id` stays 0
-  (`ENGINE_ID_DIGA`) and `is_dig_mapping_flexible` stays false. Fixed
-  lookup therefore handed them `pool->link_encoders[0]`, a real DIG. The
-  guard skips that, and the fallback uses `link->link_enc`.
-- On DCN6, I3C pad AUX mode did not enable RX. The I2C case already
-  documents that RX is disabled by default. Without RX, the sink reply
-  is never seen and the AUX transaction times out.
-- `hpo_frl_link_enc3_setup_link_encoder()` enables the link clock, sets
-  lane count, soft-resets, and sets `HDMI_LINK_ENC_ENABLE`.
-  `disable_link_encoder()` clears those bits and is called from
-  `disable_hpo_frl_link_output()`. Nothing in this tree calls
-  `setup_link_encoder`. HDMI FRL training (`link_hdmi_frl.c`) calls
-  `setup_hdmi_frl_link()` and then `disable_link_output()`, so a failed
-  attempt leaves the digital encoder off for the retry.
+- **4.1 Record:** `b4 dig` found the patch ID, but the broad lookup and
+  `-a` timed out amid archive errors. `b4 dig -w`, direct `b4 mbox`
+  retrieval, and a patch-ID comparison recovered the evidence. The cover
+  letter traces the series from v1 to v11. This change became a separate
+  patch in v5, and its patch ID is identical in every revision from v5
+  through the committed v11. Dmitry Baryshkov reviewed it in v5. I found
+  no objection specific to this hunk or later replacement in the
+  searches performed. [Cover
+  letter](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-0-bc12954a0688@collabora.com/) · [Dmitry’s review](https://
+  lore.kernel.org/all/4zvprx4mytr22ylibmoj2rsrjzkrnnuumucohodrl75cwntxcj
+  @5wixqw74n6cs/)
+- **4.2 Record:** `b4 dig -w` confirmed all three listed bridge
+  maintainers, original helper author Laurent Pinchart, reviewer Dmitry
+  Baryshkov, and `dri-devel` received the submission. [Original
+  submission](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-17-bc12954a0688@collabora.com/)
+- **4.3 Record:** In the retrieved 123-message v11 thread, Igor Paunovic
+  reported 119–194 detect/modeset cycles per hour with a standby Sony
+  display on his prior stack and none during 20 minutes with the full
+  series. He explicitly left attribution open. The local DW HDMI QP
+  driver advertises `DRM_BRIDGE_OP_HDMI`, which sends mode enumeration
+  down a branch that bypasses this hunk. I did not count the reported
+  storm, desktop stutter, or audio panic as effects fixed by this
+  commit. The number of users affected by this hunk alone is unverified.
+  [Tester’s report](https://lore.kernel.org/all/20260902152838.5771-1-
+  royalnet026@gmail.com/) · [DW HDMI QP flags](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:1323)
+- **4.4 Record:** This was patch **17/74** of the HDMI 2.0 series. Patch
+  18 changes the connector detection hook. Neither that conversion nor
+  the scrambling support is needed to remove the duplicate callback in
+  v7.3.6. [Patch 18](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-18-bc12954a0688@collabora.com/)
+- **4.5 Record:** Direct web requests and initial `lei` queries
+  encountered archive errors. Subsequent scoped `lei` searches of the
+  stable list by subject terms and by helper name plus `hotplug`
+  completed with no hits. I found no stable-specific nomination or
+  objection in the retrieved discussion.
 
-**Step 2.4:** Record: The three functional edits are small and match
-existing helpers. I2C behavior on the I3C pad is unchanged (fall-through
-does the same register write). Both DCN3 and DCN6 HPO FRL vtables set
-`setup_link_encoder`, and `dcn30_setup_hdmi_frl_link()` already rejects
-a NULL `hpo_frl_link_enc`. The extra braces, the local bool, and
-`dc_is_virtual_signal()` do not change behavior. Residual risk: the
-`enc_index < 0` fallback is not limited to virtual links. In this tree
-`is_dig_mapping_flexible` is set only for DPIA links, whose `link_enc`
-is typically NULL, so that path still fails the `!= NULL` check. A
-physical fixed link uses `eng_id >= 0` and does not take the fallback.
+### Phase 5 — Code semantics and reachability
 
-## Phase 3: Git history
+- **5.1 Record:** Hunk inspection identified
+  `drm_bridge_connector_get_modes_edid()` as the sole changed function.
+  Semcode was unavailable, so I traced the local source with `git grep`
+  and inspected the callback tables.
+- **5.2 Record:** The sole direct caller is
+  `drm_bridge_connector_get_modes()`. It selects this helper when the
+  chain has an EDID provider and has passed the earlier `bridge_hdmi`
+  branch. The connector helper table registers it through `.get_modes`,
+  dispatched by `drm_helper_probe_get_modes()`. [Bridge
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:353) · [Probe
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:420)
+- **5.3 Record:** The removed call performs bridge detection and
+  notification. The remaining calls read and validate the EDID, update
+  connector information, add modes, and free the EDID. The error path
+  clears the connector’s EDID and returns zero. [EDID
+  helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:325)
+- **5.4 Record:** `DRM_IOCTL_MODE_GETCONNECTOR` reaches `.fill_modes()`
+  when the caller is the current DRM master and requests a probe with
+  `count_modes == 0`. The bridge’s `.fill_modes` is
+  `drm_helper_probe_single_connector_modes()`, which stores status
+  before calling `.get_modes()`. A non-master request through this ioctl
+  is read-only. Kernel DRM-client probing and connector sysfs reprobes
+  also call `.fill_modes()`. [Ioctl](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_connector.c:3543) · [Kernel
+  client](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_client_modeset.c:867) ·
+  [Sysfs](/home/sasha/linux-cve/drivers/gpu/drm/drm_sysfs.c:188)
+- **5.5 Record:** The sibling HDMI branch adds modes from EDID already
+  collected during detection. The generic
+  `drm_connector_helper_get_modes()` also reads EDID without repeating
+  connector detection. Searching `.hpd_notify` implementations
+  identified the LT9611UXC as a concrete driver on which the duplicate
+  call does hardware work. [Generic helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:1202) · [Lontium
+  callback](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:430)
 
-**Step 3.1:** Record:
+### Phase 6 — Local applicability
 
-- `find_fixed_dio_link_enc` comes from `a1d79eae960ce1` (Peichen Huang,
-  2024-12-23).
-- `acquire_aux_engine_without_ddc_pin` comes from `6750a2316f3f3` (“Add
-  no_native_i2c codepath”, Matthew Stewart, 2026-05-18). It explicitly
-  ignored `ddc`.
-- The I3C AUX case that skips RX comes from `992694ad28584` (“Enable
-  DCN6 sources compilation”, Aurabindo Pillai, 2026-07-21).
-- `dcn30_setup_hdmi_frl_link`’s body comes from `6cb49315791ec` (“Tie
-  FRL programming together in HWSS”, Harry Wentland, 2026-04-24) and
-  never called `setup_link_encoder`.
-- `git log -S '->setup_link_encoder' -- drivers/gpu/drm/amd/display` is
-  empty: this tree has never had a call site.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, `HEAD` is
+  `1a0388846138e`, and the Makefile agrees. The original second detect
+  is present at line 332. [Local source](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:332)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff with a three-line offset and no edits. I applied it to a
+  temporary copy and compiled `drm_bridge_connector.o` against the
+  configured v7.3.6 checkout. Kbuild produced an x86-64 object. I did
+  not run a hardware test.
+- **6.3 Record:** Ancestry, path-limited history searches, and
+  inspection of the local function found no equivalent fix. The tracked
+  source matched `HEAD` after the checks.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history on these files is DCN6 enablement,
-the no-native-I2C AUX path, and the FRL HWSS tie-up. Those are the
-commits that left the bugs. This patch does not depend on a later
-refactor; its “before” context matches 7.3.6 line for line. It was sent
-as `[PATCH 02/82]` in the 17 Aug 2026 weekly DC series. That index is
-the weekly bundle, not a functional “2/3” dependency.
+- **7.1 Record:** **IMPORTANT** — the affected code is shared DRM
+  display-bridge connector infrastructure. Its reach is limited to
+  display pipelines using the relevant EDID branch. [Bridge connector
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:353)
+- **7.2 Record:** The last 20 commits under `drivers/gpu/drm/display`
+  showed active DP, HDMI and connector work. Blame independently
+  established that this particular call pattern dates to the original
+  bridge connector helper.
 
-**Step 3.4:** Record: Sridevi Arvindekar is an AMD display contributor
-(HPO encoder and test fixes). Wenjing Liu reviewed it. Alex Deucher
-signed it off. Dan Wheeler tested it.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Callees already exist here: `dal_ddc_open`,
-`dc_is_virtual_signal`, `setup_link_encoder` on both HPO FRL ops tables,
-and `link->link_enc` for virtual links. No prerequisite commit is
-required for it to build.
+- **8.1 Record:** The affected population is driver- and configuration-
+  specific. The LT9611UXC advertises `DETECT`, `EDID`, and `HDMI_AUDIO`
+  and implements `.hpd_notify`. One in-tree hardware example is the
+  Qualcomm RB5 board, whose device tree connects this bridge to MSM DSI.
+  [Driver flags](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:839) · [RB5 device tree](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/qrb5165-rb5.dts:577) · [MSM connector
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/dsi/dsi_manager.c:487)
+- **8.2 Record:** A normal full probe of a connected display on such a
+  chain is sufficient. No timing race is required. The userspace ioctl
+  trigger requires DRM-master access.
+- **8.3 Record:** **MEDIUM** on the verified path. The connected
+  LT9611UXC callback reads EDID and reports audio plugged. Its EDID-
+  ready wait has a 500 ms timeout, so the redundant callback can incur
+  an additional wait during a synchronous probe. The audio helper also
+  invokes a registered plug callback even when the reported state is the
+  same. The timeout is a code-level bound, not a measured delay. [EDID
+  wait](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:380) · [Audio notification](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_hdmi_audio_helper.c:115)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The
+  ordinary path eliminates a repeated hardware operation and
+  notification. Forced-on probing deserves separate attention: the core
+  sets `connected` without calling detect, so the patch makes the EDID
+  helper honor that forced status and removes the only detect-side
+  notification from that probe. The remaining EDID validation handles a
+  failed read. Forced-on behavior on hardware remains unverified. [Force
+  handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:588) · [Bridge force
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:244)
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: No commit SHA is in this checkout, so `b4 dig -c`
-could not be used. The submission is https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg149217.html (Ivan Lipski, 18 Aug 2026),
-cover letter msg149215, later listed in the 10 Sep 2026 `drm-next-7.4`
-pull. The mail-archive page shows the patch and no review replies, NAKs,
-or stable nomination. linux-yocto-dev records the commit on 2026-08-25.
-No revert showed up in search.
+- **9.1 Record:** The evidence for backporting is the reachable
+  duplicate callback, its concrete I/O and audio effects, and the
+  successful standalone application and build. The main limitations are
+  the forced-on behavior change and the absence of an isolated hardware
+  test. The decision does not depend on attributing any whole-series
+  result to this patch.
+- **9.2 Record:** I checked the six requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.2:** Record: Sent to amd-gfx. Reviewed-by Wenjing Liu is in the
-message. Recipients beyond that were not available without `b4 dig -w`.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Status assignment precedes use
+  under the documented locking. The change was reviewed, carries
+  hardware test reports from the series, and compiled locally. |
+  | Fixes a real bug | PASS | One ordinary probe can issue the same
+  bridge notification twice. |
+  | Important issue | PASS | Duplicate hardware I/O, a possible
+  additional EDID timeout, and repeated audio notification in a
+  userspace-requested probe constitute a concrete driver correctness
+  issue. |
+  | Small and contained | PASS | One function, one insertion, three
+  deletions. |
+  | No new feature or API | PASS | Uses the existing connector status
+  field and callback interfaces. |
+  | Applies to this tree | PASS | Clean dry-run application and
+  successful compilation against v7.3.6. |
 
-**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
-failure modes are in the code comments (DPCD timeout, virtual encoder
-not in the pool, HPO encoder left disabled), not in a public bug
-tracker.
-
-**Step 4.4:** Record: Standalone inside the 82-patch weekly dump. One
-patch from this author in that series. It does not cite another patch as
-a dependency.
-
-**Step 4.5:** Record: No stable-list discussion found for this subject.
-Absence of a stable nomination is expected here.
-
-## Phase 5: Call chains
-
-**Step 5.1:** Record: `find_fixed_dio_link_enc`,
-`add_dio_link_enc_to_ctx`, `acquire_aux_engine_without_ddc_pin`,
-`dal_hw_ddc_set_config_i3cpad`, `dcn30_setup_hdmi_frl_link`,
-`dcn401_unblank_stream`, `enable_hpo_dp_link_output`,
-`link_decide_link_settings`.
-
-**Step 5.2:** Record:
-
-- `add_dio_link_enc_to_ctx` is used from stream resource allocation in
-  `dc_resource.c` (HDMI FRL, and whenever `unify_link_enc_assignment` is
-  set). That flag is set in `amdgpu_dm.c` for DCN 4.2 and newer.
-- `acquire_aux_engine_without_ddc_pin` is used by
-  `dce_aux_transfer_raw_without_ddc_pin` and
-  `dce_aux_transfer_dmub_raw`, reached from `link_aux_transfer_raw` /
-  `dce_aux_transfer_raw` during DP detection and training.
-- `dal_hw_ddc_set_config_i3cpad` is only the `set_config` op for I3C
-  pads. Only DCN6’s GPIO factory uses `dal_hw_ddc_init_i3cpad`.
-  `dal_ddc_open(..., MODE_AUX)` reaches it via `dal_gpio_set_config`.
-  The normal AUX `acquire()` path already does that open when a pin
-  exists.
-- `dcn30_setup_hdmi_frl_link` is the HWSS hook for
-  DCN30/31/314/32/35/351/401/42/60. Callers include `link_hdmi_frl.c`
-  (training and fallback) and `link_dpms.c`.
-
-**Step 5.3:** Record: FRL setup calls VBIOS `transmitter_control`
-(`enable_frl_phy_output`) and, after the patch, the register sequence in
-`hpo_frl_link_enc3_setup_link_encoder`. AUX open calls `dal_ddc_open` →
-I3C `set_config` → `DC_I3CPAD_RXSEL`. Release calls
-`dal_ddc_close(engine->ddc)`.
-
-**Step 5.4:** Record: Reachable from userspace modeset and connector
-detection. HDMI 2.1 FRL is a normal hotplug/modeset path. DP AUX is how
-sinks are detected. Virtual links are the writeback connector created
-for DCN 3.0+ (`num_virtual_links = 1`). Phantom streams also use
-`SIGNAL_TYPE_VIRTUAL`, but they keep the physical link; the new check is
-`link->connector_signal == SIGNAL_TYPE_VIRTUAL`, so SubVP phantoms are
-not redirected.
-
-**Step 5.5:** Record: The I2C arm of the same switch already enabled RX.
-AUX was the missing twin. `disable_link_encoder` is the inverse of
-`setup_link_encoder` and was already wired; setup was not.
-
-One limitation verified in this tree: `force_to_use_aux` (set when
-`dp_connector_no_native_i2c && no_ddc_pin`, which DCN42B and DCN60
-enable) never creates `ddc_pin`. The new open is guarded by `ddc !=
-NULL`, so the no-pin transfer still does not run `set_config`. DCN6
-`dcn60_init_hw` also does not do the one-time `dal_ddc_open` that
-`dcn401_init_hw` does. Connectors that do have an I3C DDC pin still take
-normal `acquire()` → `dal_ddc_open(MODE_AUX)`, and the fall-through
-fixes those DPCD timeouts. The new open is harmless when `ddc` is NULL.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `git log --grep` did not find this
-subject. The comments and the new calls are absent. The pre-patch
-functions are present and match the diff context, including DCN6 and the
-no-native-I2C path that introduced the AUX bug.
-
-**Step 6.2:** Record: Clean apply expected. Hunk context matches the
-current files. No conflicting local edit in these functions.
-
-**Step 6.3:** Record: No earlier fix for “virtual links own their link
-encoder”, I3C AUX `RXSEL`, or an existing `setup_link_encoder` call.
-`git log --grep` on the subject found nothing.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: AMD display core (`drivers/gpu/drm/amd/display`).
-Criticality: IMPORTANT (GPU display for AMD DCN3+ HDMI 2.1 and DCN6 DP).
-Not core mm/scheduler, not staging.
-
-**Step 7.2:** Record: Actively developed. The bugs sit in code added in
-2026 (FRL HWSS tie-up, no-native-I2C, DCN6 compile enablement) that this
-stable tree already contains.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. HDMI FRL users on every ASIC that
-uses `dcn30_setup_hdmi_frl_link` (DCN3 through DCN6). DP AUX on DCN6 I3C
-pads that have a DDC pin. Writeback/virtual connectors on DCN 4.2+ where
-unified link-encoder assignment is on.
-
-**Step 8.2:** Record: Triggered by HDMI 2.1 modeset and FRL rate
-fallback, by DP AUX/DPCD on DCN6 I3C pads, and by modeset on the
-virtual/writeback link. Not an unprivileged memory-safety bug. A normal
-desktop user with that hardware hits it.
-
-**Step 8.3:** Record: Failure mode is loss of display, not a panic. FRL
-training leaves the link encoder disabled after `disable_link_output`,
-so retries and the following enable run with the clock and
-`HDMI_LINK_ENC_ENABLE` cleared. DPCD times out, so the sink is not
-detected or does not train. A virtual link can be given DIG A. Severity:
-HIGH for the two link-up failures, MEDIUM for the writeback encoder
-steal.
-
-**Step 8.4:** Record: Benefit is high for HDMI 2.1 and DCN6 DP, which
-otherwise fail link setup. Risk is low: tens of lines, no new API, no-op
-hunks are inert, I2C pad behavior stays the same, and the FRL call is
-the documented pair of an existing disable. The untracked-encoder
-fallback is only taken when lookup already failed, and the DPIA case
-still returns failure if `link_enc` is NULL.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real link-up bugs already in 7.3.6; missing FRL
-encoder enable against an existing disable; I3C AUX RX matches the I2C
-workaround; virtual links stop consuming a physical DIG; reviewed,
-tested, and maintainer-signed; small; context matches this tree; in drm-
-next for 7.4 since August 2026 with no revert found.
-
-Against: vague “test regression” wording; three hunks do nothing; the
-no-pin AUX open does not run when `ddc_pin` was never created; the
-encoder fallback is slightly broader than the virtual-link comment; FRL
-register programming changes a path shared by all DCN3+ HDMI FRL.
-
-Unresolved: whether VBIOS `transmitter_control` also sets
-`HDMI_LINK_ENC_ENABLE` on older ASICs. The driver still owns a disable
-of those bits with no matching enable, and the training loop disables
-the link between attempts. No public bug count. `b4 dig` was not run (no
-local SHA).
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS. The functional edits are the
-   missing pair of existing code. Dan Wheeler tested; Wenjing Liu
-   reviewed. No-op hunks do not affect correctness.
-2. Fixes a real bug that affects users? PASS. FRL encoder left disabled,
-   DPCD timeout on DCN6 I3C AUX, virtual link assigned a real DIG.
-3. Important? PASS. Display link failure (no HDMI 2.1, no DP detect),
-   severity HIGH. Not a panic or CVE.
-4. Small and contained? PASS. About 46 lines in AMD display only.
-5. No new features or APIs? PASS. No new uAPI, parameter, or driver.
-6. Applies to this tree? PASS. Preimage matches v7.3.6; required symbols
-   exist.
-
-**Step 9.3:** Record: The I3C `RXSEL` write is a hardware workaround for
-a pad that ignores the sink until RX is turned on. Not a new device ID.
-The rest are driver bug fixes, not an exception category.
-
-**Step 9.4:** Backport it to this 7.3.y tree. The bugs are in code 7.3.6
-already ships. The useful parts are a missing encoder enable, a missing
-pad-receiver enable, and a wrong encoder index for virtual links. The
-no-op hunks do not add risk, and the patch does not need the rest of the
-82-patch series.
-
-Verification:
-
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by Wenjing Liu, Tested-by Dan Wheeler, SOB Arvindekar/Lipski/Deucher;
-  no Fixes, Reported-by, or Cc stable
-- [Phase 2] Compared each hunk with the current functions; confirmed the
-  unblank local, the extra braces, and `dc_is_virtual_signal()` (`signal
-  == SIGNAL_TYPE_VIRTUAL` in `signal_types.h`) do not change behavior
-- [Phase 2] `dc.c` virtual-link creation leaves `eng_id` 0 and sets
-  `connector_signal = SIGNAL_TYPE_VIRTUAL`;
-  `virtual_link_encoder_construct` sets `preferred_engine =
-  ENGINE_ID_VIRTUAL` but that is not copied to `link->eng_id`
-- [Phase 2] `hpo_frl_link_enc3_setup_link_encoder` writes clock, lane
-  count, soft reset, and `HDMI_LINK_ENC_ENABLE`;
-  `hpo_frl_link_enc3_disable` clears them
-- [Phase 3] `git blame` on the four functional sites: `a1d79eae960ce1`,
-  `6750a2316f3f3`, `992694ad28584`, `6cb49315791ec`
-- [Phase 3] `git log -S '->setup_link_encoder' --
-  drivers/gpu/drm/amd/display` returned no commits
-- [Phase 3] `git log --grep='Fixes for HPO test regressions'` returned
-  nothing
-- [Phase 4] Web search found the amd-gfx posting (02/82, 18 Aug 2026)
-  and the drm-next-7.4 pull (10 Sep 2026). Fetched the mail-archive
-  patch; no replies on that page
-- [Phase 4] `b4 dig` not run: commit is not in this clone, so there is
-  no SHA. UNVERIFIED: full recipient list and any lore replies that
-  mail-archive did not show
-- [Phase 5] `disable_hpo_frl_link_output` in
-  `dc/link/hwss/link_hwss_hpo_frl.c` calls `disable_link_encoder`; that
-  file is what `dc/link/Makefile` builds
-- [Phase 5] `unify_link_enc_assignment` is set only for DCN IP ≥ 4.2.0;
-  `dp_connector_no_native_i2c` is set in DCN42B and DCN60 resource init
-- [Phase 5] Only `dcn60` GPIO factory uses `dal_hw_ddc_init_i3cpad`.
-  `force_to_use_aux` skips `ddc_pin` creation in
-  `ddc_service_construct`, so the new open is skipped when `ddc` is NULL
-- [Phase 6] `git describe HEAD` → `v7.3.6`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Pre-patch source matches the
-  diff
-- [Phase 8] FRL training loop in
-  `hdmi_frl_perform_link_training_with_fallback` calls
-  `setup_hdmi_frl_link` then `disable_link_output` on every attempt,
-  including success
-- UNVERIFIED: no revert search beyond web results; no proof that VBIOS
-  never programs `HDMI_LINK_ENC_ENABLE` on older DCN3
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  runtime bug fix.
+- **9.4 Record:** The verified benefit on the local EDID bridge path
+  justifies taking this commit independently of the HDMI 2.0 series.
 
 **YES**
 
- .../gpu/drm/amd/display/dc/core/dc_resource.c |  7 ++++++
- drivers/gpu/drm/amd/display/dc/dce/dce_aux.c  | 12 +++++++++-
- drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c  |  7 +++---
- .../amd/display/dc/hwss/dcn30/dcn30_hwseq.c   |  6 +++++
- .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |  5 +++-
- .../display/dc/link/hwss/link_hwss_hpo_dp.c   | 23 ++++++++++---------
- .../dc/link/protocols/link_dp_capability.c    |  3 ++-
- 7 files changed, 46 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-index 2c2da00138c8e..697929cc7fa0f 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-@@ -3010,6 +3010,11 @@ static inline int find_acquired_dio_link_enc_for_link(
- 
- static inline int find_fixed_dio_link_enc(const struct dc_link *link)
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 8b54069fa53a4..419b1bb38a908 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -325,12 +325,10 @@ static const struct drm_connector_funcs drm_bridge_connector_funcs = {
+ static int drm_bridge_connector_get_modes_edid(struct drm_connector *connector,
+ 					       struct drm_bridge *bridge)
  {
-+	/* virtual links own their link encoder directly and are never
-+	 * registered into pool->link_encoders[]. */
-+	if (link->connector_signal == SIGNAL_TYPE_VIRTUAL)
-+		return -1;
-+
- 	/* the 8b10b dp phy can only use fixed link encoder */
- 	return link->eng_id;
- }
-@@ -3155,6 +3160,8 @@ static bool add_dio_link_enc_to_ctx(const struct dc *dc,
+-	enum drm_connector_status status;
+ 	const struct drm_edid *drm_edid;
+ 	int n;
  
- 	if (enc_index >= 0)
- 		pipe_ctx->link_res.dio_link_enc = pool->link_encoders[enc_index];
-+	else
-+		pipe_ctx->link_res.dio_link_enc = stream->link->link_enc;
+-	status = drm_bridge_connector_detect(connector, false);
+-	if (status != connector_status_connected)
++	if (connector->status != connector_status_connected)
+ 		goto no_edid;
  
- 	return pipe_ctx->link_res.dio_link_enc != NULL;
- }
-diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-index 6cb5e8152cf10..4abf51c8ab52c 100644
---- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-+++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-@@ -432,14 +432,24 @@ static bool acquire_aux_engine_without_ddc_pin(
- 	struct dce_aux *engine,
- 	struct ddc *ddc)
- {
--	(void)ddc;
- 	if ((engine == NULL) || !is_engine_available(engine))
- 		return false;
- 
-+	/* Open the DDC in AUX mode so the I3C PAD set_config hook runs and
-+	 * enables the PAD RX (disabled by default); otherwise DPCD reads time
-+	 * out even though the connector has no native I2C/DDC pin. */
-+	if (ddc != NULL &&
-+		dal_ddc_open(ddc, GPIO_MODE_HARDWARE,
-+			GPIO_DDC_CONFIG_TYPE_MODE_AUX) != GPIO_RESULT_OK)
-+		return false;
-+
- 	if (!acquire_engine(engine)) {
-+		engine->ddc = ddc;
- 		release_engine(engine);
- 		return false;
- 	}
-+
-+	engine->ddc = ddc;
- 	return true;
- }
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c b/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
-index cf9c7a2089a18..c7c98a03ba7f2 100644
---- a/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
-+++ b/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
-@@ -469,10 +469,11 @@ static enum gpio_result dal_hw_ddc_set_config_i3cpad(
- 	switch (config_data->config.ddc.type) {
- 	/* For ASICs with i3cpad module there is no dual pad mode for i3cpads */
- 	case GPIO_DDC_CONFIG_TYPE_MODE_I2C:
--		/* Enable the RX for the PAD (it is disabled by default). */
--		REG_UPDATE(dc_i3cpad_control1, DC_I3CPAD_RXSEL, 0);
--		return GPIO_RESULT_OK;
- 	case GPIO_DDC_CONFIG_TYPE_MODE_AUX:
-+		/* Enable the RX for the PAD (it is disabled by default). Required for
-+		 * both I2C (EDID) and AUX (DPCD); without it the sink reply is never
-+		 * received and the transaction times out. */
-+		REG_UPDATE(dc_i3cpad_control1, DC_I3CPAD_RXSEL, 0);
- 		return GPIO_RESULT_OK;
- 
- 	case GPIO_DDC_CONFIG_TYPE_POLL_FOR_CONNECT:
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-index a6144da65254c..79f40b483caf9 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-@@ -961,6 +961,12 @@ enum dc_status dcn30_setup_hdmi_frl_link(
- 		frl_phy_clock_source_id,
- 		link->frl_link_settings.frl_link_rate);
- 	link->phy_state.symclk_state = SYMCLK_ON_TX_ON;
-+
-+	/* Enable HPO link encoder */
-+	link->hpo_frl_link_enc->funcs->setup_link_encoder(
-+			link->hpo_frl_link_enc,
-+			link->frl_link_settings.frl_num_lanes);
-+
- 	return status;
- }
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-index 6d839f45b0854..addcf410edf14 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-@@ -1843,7 +1843,10 @@ void dcn401_unblank_stream(struct pipe_ctx *pipe_ctx,
- 	}
- 
- 	if (dc_is_hdmi_frl_signal(pipe_ctx->stream->signal)) {
--		if (link->link_status.link_active && link->frl_link_settings.frl_link_rate != 0)
-+		bool unblank_required =
-+			link->link_status.link_active && link->frl_link_settings.frl_link_rate != 0;
-+
-+		if (unblank_required)
- 			pipe_ctx->stream_res.hpo_frl_stream_enc->funcs->hdmi_frl_unblank(
- 					pipe_ctx->stream_res.hpo_frl_stream_enc,
- 					pipe_ctx->stream_res.tg->inst);
-diff --git a/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c b/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
-index 04df75114dd5b..8110481234012 100644
---- a/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
-@@ -117,16 +117,18 @@ void enable_hpo_dp_link_output(struct dc_link *link,
- 		return;
- 	}
- 
--	if (link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating)
--		link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating(
--				link->dc->res_pool->dccg,
--				link_res->hpo_dp_link_enc->inst,
--				true);
--	link_res->hpo_dp_link_enc->funcs->enable_link_phy(
--			link_res->hpo_dp_link_enc,
--			link_settings,
--			link->link_enc->transmitter,
--			link->link_enc->hpd_source);
-+	{
-+		if (link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating)
-+			link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating(
-+					link->dc->res_pool->dccg,
-+					link_res->hpo_dp_link_enc->inst,
-+					true);
-+		link_res->hpo_dp_link_enc->funcs->enable_link_phy(
-+				link_res->hpo_dp_link_enc,
-+				link_settings,
-+				link->link_enc->transmitter,
-+				link->link_enc->hpd_source);
-+	}
- }
- 
- void disable_hpo_dp_link_output(struct dc_link *link,
-@@ -231,4 +233,3 @@ const struct link_hwss *get_hpo_dp_link_hwss(void)
- {
- 	return &hpo_dp_link_hwss;
- }
--
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-index 8ff364d465de0..c487c5b87dfd7 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-@@ -997,7 +997,8 @@ bool link_decide_link_settings(struct dc_stream_state *stream,
- 		 * TODO: add MST specific link training routine
- 		 */
- 		decide_mst_link_settings(link, link_setting);
--	} else if (stream->signal == SIGNAL_TYPE_VIRTUAL) {
-+	} else if (dc_is_virtual_signal(stream->signal)) {
-+		/* virtual signals skip link training; use a valid dummy setting. */
- 		link_setting->lane_count = LANE_COUNT_FOUR;
- 		link_setting->link_rate = LINK_RATE_HIGH3;
- 	} else if (link->connector_signal == SIGNAL_TYPE_EDP) {
+ 	drm_edid = drm_bridge_edid_read(bridge, connector);
 -- 
 2.53.0
 
