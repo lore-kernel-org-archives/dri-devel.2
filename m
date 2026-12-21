@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E20607107B
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E51C606B878
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/8zPW6+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ma2k3QoU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 00CE610F8DC;
-	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8014010F8DC;
- Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BBB9A10F8DF;
+	Mon, 21 Dec 2026 17:37:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ADB4910F8E0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:37:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 64D8842EA0;
- Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4691F000DB;
- Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 162256248A;
+ Mon, 21 Dec 2026 17:37:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB471F000D9;
+ Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874609;
- bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
+ s=k20260515; t=1797874631;
+ bh=NkdVGNkDfE2Z2gECberDpATydzMKxsXHUz0uB0lHTHA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=f/8zPW6+uVW2eCbJZOMz6cRGZGevfojp1cDJpGaicAUwxwGYmHDKlHQd+B+NCBVQl
- 934yRdKg/Ah/wS77k7LymOIZ9L8Y5I3t/1oSlGAYeoJj2Lx+vVdCJtBWLZcZdi3x5M
- XJ/Pxw6f16Z0jDFmFe4vldPwZyUBfkuk06RIlcE3tnd8Qn6feSRmvTgB9jI9OiDwvJ
- V+t8lv+GLEYDqGtxclJlOSwPIwyQlU6gcxKSmrwImFSu643XhYVeeEVoxZdSkL0G6r
- 7UY4D+/jUXVG29jE3+0YzKFt19brES1gOHPYL0hkjgzntVt63JAz1/tMto7piBrh9+
- A6Kz7BmqmKPuA==
+ b=Ma2k3QoU+lXp+ES2scMcCCKvE89/zjC/JT1efPXsQmtkL4v4wQSi62EHrLwiAYqLp
+ iOzlDVvAwQI8DuRbECEfpxKxtE/33bMygJgOxp12F1gYQrBJdQV2CdnuTc8srCq4le
+ jEuL5TTJxRrqEKbVrGxtHbmsz9LiyhIQXqW8aPqaxupMRQPHv+uYGN5onSYQ2J9qsS
+ PB4HfmkwWlIloga2kQWte/5F20dlx1blIYMFeh8XN+yd/JDx/+aM6q7u9CPhZCWpot
+ o8E30d+agl8TyQ5yycebSLB24sUdELcZvobz5GhUD94M5uNufAV752a8kvdx0V7ZGE
+ q/21pTqw705VA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philip Yang <Philip.Yang@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>,
+ Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
+ thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix GMC v12.1.0 MID1 page fault vmhub
- selection
-Date: Mon, 21 Dec 2026 12:01:17 -0500
-Message-ID: <20261221171316.1184659-762-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/panel-edp: Support MNE007QS3-F and
+ TM140VDXP15 edp panel
+Date: Mon, 21 Dec 2026 12:01:29 -0500
+Message-ID: <20261221171316.1184659-774-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,413 +66,404 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philip Yang <Philip.Yang@amd.com>
+From: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
 
-[ Upstream commit 71ad3f6d66e9d0ce85aa969788f4f8ac1e1d13ab ]
+[ Upstream commit ae3592a2b58a9acc6e6211440f0f638b79b96e9b ]
 
-For GMC v12.1.0, the IH cookie NodeID spacing is 8 (MID0=0x0, MID1=0x8),
-not 4. The wrong divisor caused NPA page faults (node_id=8) to select
-mmhub2 instead of the correct mmhub1.
+MNE007QS3-F raw edid:
+00 ff ff ff ff ff ff 00 0e 77 87 14 00 00 00 00
+0f 24 01 04 a5 1e 13 78 03 2c c5 94 5c 59 95 29
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 35 30 80 a0 70 b0 24 40 30 20
+66 00 2d bc 10 00 00 1a 00 00 00 fd 00 28 3c 4b
+4b 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 3d
+4c 20 20 20 20 20 20 20 20 20 20 ff 00 00 00 fc
+00 4d 4e 45 30 30 37 51 53 33 2d 46 0a 20 01 41
 
-Fix the divisor from 4 to 8, and add a comment documenting the NodeID
-to DIE mapping for reference.
+70 20 79 02 00 21 00 1d c8 0b 5d 07 80 07 b0 04
+80 3f 79 5c 9e 05 95 9c f2 1d 02 45 54 b0 5c b0
+5c 00 42 12 78 22 00 14 8c 5a 02 85 7f 07 9f 00
+2f 80 1f 00 af 04 23 00 05 00 05 00 2b 00 0c 27
+00 28 3b 00 00 27 00 28 3b 00 00 2e 00 06 00 42
+b0 5c b0 5c 81 00 1e 72 1a 00 00 03 01 28 3c 00
+00 53 ff 53 ff 3c 00 00 00 00 e3 05 04 00 e6 06
+01 01 53 53 ff 00 00 00 00 00 00 00 00 00 7e 90
 
-Warn once if page fault from the vmhub but vmhub print fault status
-function not initialized because not all hubs are initialized.
+TM140VDXP15 raw edid:
+00 ff ff ff ff ff ff 00 51 a1 37 21 00 00 00 00
+0b 24 01 04 a5 1e 13 78 03 2b a5 97 5b 57 8c 28
+20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 24 31 80 a0 70 b0 3c 40 30 20
+a6 00 2d bc 10 00 00 1a 00 00 00 fd 00 28 3c 4c
+4c 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 3d
+4c 20 20 20 20 20 20 20 20 20 20 ff 00 00 00 fc
+00 54 4d 31 34 30 56 44 58 50 31 35 0a 20 01 dd
 
-Signed-off-by: Philip Yang <Philip.Yang@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+70 20 79 02 00 21 01 1d c2 0b 58 07 80 07 b0 04
+80 71 69 5b 79 d5 8c 87 82 20 02 45 54 b0 5c b0
+5c 00 42 12 78 22 00 14 3f 66 02 85 7f 07 9f 00
+2f 80 1f 00 af 04 3b 00 05 00 05 00 2b 00 0c 27
+00 28 3b 00 00 27 00 28 3b 00 00 2e 00 06 00 42
+b0 5c b0 5c 81 00 17 72 1a 00 00 03 01 28 3c 00
+00 53 ff 53 ff 3c 00 00 00 00 e3 05 04 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 0a 90
+
+Signed-off-by: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260820012554.4038893-1-zhouhaikun5@huaqin.corp-partner.google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GMC v12.1.0 page-fault handler in this 7.3.6 tree still divides the
-interrupt NodeID by 4. On a second memory die that selects an
-uninitialized VM hub and can oops in the fault IRQ. The fix belongs in
-this tree.
+The local tree is Linux 7.3.6. These two panel IDs are missing from
+`edp_panels[]`, and the two-line addition belongs in this tree: without
+it, those panels hit a boot-time warning and run the slow fallback power
+sequence.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amdgpu] [Fix] GMC v12.1.0 MID1 page-fault VM-
-hub selection. The subject is an explicit bug fix in the AMD GPU memory
-controller.
+**Step 1.1**
+Record: [drm/panel-edp] [Support] [add CSW MNE007QS3-F (0x1487) and TMA
+TM140VDXP15 (0x2137) to the generic eDP panel delay table]
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Philip Yang \<Philip.Yang@amd.com\> (author)
-- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
-  maintainer)
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- No syzbot report.
+**Step 1.2**
+Tags present:
+- Signed-off-by: Haikun Zhou \<zhouhaikun5@huaqin.corp-
+  partner.google.com\> (author; Huaqin ChromeOS partner)
+- Reviewed-by: Douglas Anderson \<dianders@chromium.org\>
+- Signed-off-by: Douglas Anderson \<dianders@chromium.org\> (applier)
+- Link: https://patch.msgid.link/20260820012554.4038893-1-
+  zhouhaikun5@huaqin.corp-partner.google.com
 
-**Step 1.3:** Record: For GMC v12.1.0 the IH cookie NodeID spacing is 8
-(MID0 = 0x0, MID1 = 0x8), not 4. Dividing by 4 makes a node_id 8 fault
-select mmhub2 instead of mmhub1. The patch changes the divisor to 8,
-documents the NodeID-to-die map, and warns once instead of calling a
-missing per-hub fault-status printer, because not every hub slot is
-initialized. No stack trace, version range, or reproducer steps are in
-the message. The author states the root cause as the wrong divisor.
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
+of Fixes: and Cc: stable is expected for this review. No syzbot report.
 
-**Step 1.4:** Record: This is not a hidden bug fix. The subject and body
-describe a wrong hardware index and a missing function pointer.
+**Step 1.3**
+Record: The body is the two raw EDIDs and nothing else. No crash, oops,
+or version range is described. The EDIDs identify the panels the table
+must recognize. Failure mode is implied by the driver, not stated in the
+message: an unrecognized panel ID takes the unknown-panel path.
+
+**Step 1.4**
+Record: This is a hardware ID / power-sequence entry, the panel-edp form
+of a device ID. The subject verb is "Support", and the change is the
+entry that stops the unknown-panel fallback for these two IDs.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`. About +23/−1. Functions
-touched: `gmc_v12_1_process_interrupt` only. Scope: single-file surgical
-fix. Most of the added lines are a comment.
+**Step 2.1**
+Record: `drivers/gpu/drm/panel/panel-edp.c`, +2/−0. Functions touched:
+the `edp_panels[]` initializer only. Scope: single-file, two table rows.
 
-**Step 2.2:** Record:
-- Hunk 1: VMC (MMHUB) faults used `AMDGPU_MMHUB0(node_id / 4)`. After
-  the change they use `node_id / 8`. This is the normal page-fault IRQ
-  path, not an error path. GFX-hub faults are unchanged.
-- Hunk 2: After the fault-status register is read, cleared, and cached,
-  the code called `hub->vmhub_funcs->print_l2_protection_fault_status()`
-  unconditionally. It now returns after `dev_warn_once()` if
-  `vmhub_funcs` or the print callback is NULL.
+**Step 2.2**
+Hunk 1: before, CSW product IDs jump from 0x1486 (MNE001BS6-2) to
+0x1519. After, 0x1487 is MNE007QS3-F with `&delay_200_500_e50`.
+Hunk 2: before, TMA jumps from 0x2094 (TL140VDMS03-01) to 0x2139
+(TM156VDXP25). After, 0x2137 is TM140VDXP15 with the same delay profile.
+Both rows sit on the normal probe path inside
+`generic_edp_panel_probe()`, which copies `detected_panel->delay` when
+`find_edp_panel()` hits.
 
-**Step 2.3:** Record: Logic bug plus NULL-pointer dereference.
-`AMDGPU_MMHUB0(x)` is `8 + x` (`amdgpu_vm.h`). node_id 8 therefore
-becomes hub index 10 (`AMDGPU_MMHUB0(2)`, the third MMHUB0 instance)
-instead of index 9 (`AMDGPU_MMHUB0(1)`). GMC 12.1 only initializes
-`AMDGPU_MMHUB0(i)` for `i < hweight32(adev->aid_mask)`
-(`gmc_v12_0_sw_init`). `mmhub_v4_2_0_mid_init` sets `vmhub_funcs` only
-for those instances. `adev` comes from `devm_drm_dev_alloc`, so an
-unused slot stays zeroed: register offsets are 0 and `vmhub_funcs` is
-NULL. The handler then does `RREG32`/`WREG32_P` through those zero
-offsets and, if the read is non-zero, calls a NULL function pointer.
+**Step 2.3**
+Record: [hardware quirk / panel ID] The IDs match the EDIDs. CSW 0x1487:
+manufacturer bytes `0e 77` decode to C/S/W, product `87 14` is 0x1487,
+name descriptor is `MNE007QS3-F`. TMA 0x2137: bytes `51 a1` decode to
+T/M/A, product `37 21` is 0x2137, name is `TM140VDXP15`.
+`delay_200_500_e50` is hpd_absent 200 ms, unprepare 500 ms, enable 50
+ms. Sibling rows MNE007QS3-6 (0x143f) and MNE007QS3-7 (0x1448) already
+use that profile in this file. Sort order is preserved (0x1486 < 0x1487
+< 0x1519, and 0x2094 < 0x2137 < 0x2139).
 
-The existing IH v7.1 decoder in this tree already documents the real
-encoding: `node_id >> 3` is the MID index
-(`ih_v7_0_node_id_to_die_name`). That is a divide by 8. MID0 stays on
-hub 0 either way (`0/4 == 0/8`).
-
-**Step 2.4:** Record: The divisor change matches the NodeID map already
-implemented for this IH version. The NULL check only skips the printer;
-it does not change hub programming on an initialized hub. GFX-hub
-selection is untouched. Regression risk is low. Residual limitation: the
-new check is after the status-register read and the `WREG32_P` clear, so
-a still-uninitialized hub can still touch MMIO offset 0 before the warn.
-The node_id 8 case no longer selects that hub.
+**Step 2.4**
+Record: Obviously correct for the match itself. No new API, lock, or
+structure. The only behavioral change is for these two IDs: they leave
+the fallback (unprepare 2000 ms, enable 200 ms, plus `WARN_ON`) and use
+the named profile. Douglas Anderson accepted it and asked whether a
+disable delay was needed because some neighbors have one. The author
+replied that the hardware meets the vendor spec after testing.
+MNE007QS3-6 and MNE007QS3-7 in this tree also have no disable delay.
+Regression surface is limited to boards that actually have these two
+panels.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` shows `vmhub = AMDGPU_MMHUB0(node_id /
-4)` and the unchecked print call introduced by `4c5f7d73883355`
-(“drm/amdgpu: Add interrupt handler for GFX 12.1.0”, Mukul Joshi,
-committed 2025-12-10). `git merge-base --is-ancestor 4c5f7d73883355
-HEAD` is true. The `/4` was copied from older GMC code
-(`gmc_v9_0_process_interrupt` still uses `node_id / 4`, which matches
-that generation’s spacing). GMC v12.1’s spacing is 8.
+**Step 3.1**
+Record: The missing rows sit between lines introduced by `1f223eb221ee`
+(Haikun Zhou, 2026-07-06, MNE001BS6-2) and `e3e411061067` (CSW 0x1519),
+and between `518867b09394` (TMA 0x2094, 2025-07-31) and `c8d3d795dd40`
+(TMA 0x2139). `delay_200_500_e50` has been in the file since
+`5540cf8f3e8d` (Douglas Anderson, 2021-09-14). The generic unknown-panel
+fallback and `edp_panels[]` lookup are long-standing in this driver.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-commit is in this tree, as checked above.
+**Step 3.2**
+Record: No Fixes: tag. Nothing to follow. The behavior being corrected
+is the absence of these IDs from a table that already exists here.
 
-**Step 3.3:** Record: Recent history of `gmc_v12_1.c` in this tree is
-TLB-flush and fault-address work (`e3e7fdece7069`, `5227c2c77c386`,
-`cda6ab11c1a25`, `8efa1a11e160d`). None of them change the divisor. `git
-log --grep="vmhub selection"` and `--grep="MID1"` on
-`drivers/gpu/drm/amd/amdgpu/` do not contain this fix. Standalone
-relative to this tree. A public cgit log of a newer tree dates this fix
-to 2026-08-25 and shows later GMC 12.1 commits (including
-`amdgpu_gmc_handle_retry_fault`) that are not in this checkout. The
-patch context matches the pre-refactor handler that is still here.
+**Step 3.3**
+Record: Recent history of this file is the same class of change
+(`Support MNE001BS6-2 and MNF601BS4-1`, `Add Sharp LQ120P1JX51`, `Add
+BOE NE140QDM-NX2`, `Add CMN N116BCP-EA2`). The Sharp commit in this tree
+states the user-visible result of a missing row: a `WARN_ON` in probe
+and conservative timings. `1f223eb221ee`, `6ed8d820cea9`,
+`354b9c43d36c`, and `35b6cf07851a` are all ancestors of `v7.3`. This
+patch is standalone. No "patch X/Y".
 
-**Step 3.4:** Record: Philip Yang already changed this function in-tree
-(`8efa1a11e160d`, 57-bit fault addresses). Felix Kuehling reviewed. Alex
-Deucher applied it. That is the normal amdgpu maintainer path.
+**Step 3.4**
+Record: Haikun Zhou already landed the same style of CSW panel entries
+in this tree (`1f223eb221ee`). Douglas Anderson is the listed reviewer
+for `drivers/gpu/drm/panel/panel-edp.c` in MAINTAINERS and is the person
+who applied this patch.
 
-**Step 3.5:** Record: The patch uses only symbols that exist here:
-`AMDGPU_MMHUB0`, `SOC_V1_0_IH_CLIENTID_VMC` (`soc_v1_0_ih_clientid.h`),
-`vmhub_funcs->print_l2_protection_fault_status` (set by `mmhub_v4_2_0`
-and `gfxhub_v12_1`), and `dev_warn_once`. No prerequisite commit. It can
-apply on its own.
+**Step 3.5**
+Record: No prerequisite commit. The macros, the delay object, and both
+insertion points exist. The patch does not depend on code added after
+7.3.
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` could not be run. `https://lore.kernel.org/amd-
-gfx/?q=Fix+GMC+v12.1.0+MID1+page+fault+vmhub` returned HTTP 403. The
-same patch text (blob index `5fe43f7eab29d..ecd17ee160194`, +23/−1)
-appears in an Alex Deucher amd-gfx batch dated 2026-08-21, with
-Reviewed-by Felix Kuehling and Signed-off-by Alex Deucher. It is listed
-in the amd-drm-next-7.4-2026-09-10 pull
-(https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). A yocto cgit log of `gmc_v12_1.c` dates
-the commit 2026-08-25. No v2/v3 and no NAK were found in the copies that
-were readable. A scoop index labeled the message “[PATCH 02/13]”; the
-other messages in that digest are unrelated (the first is a KFD CU-mask
-check). That label is not a functional dependency.
+`b4 dig -c` needs an object this checkout does not contain (upstream id
+cited by the maintainer is `ae3592a2b58a`). The msgid thread was fetched
+directly.
 
-**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
-local SHA, lore 403). The tags that are in the patch show review by
-Felix Kuehling and acceptance by Alex Deucher.
+**Step 4.1**
+Record: https://lore.kernel.org/dri-
+devel/20260820012554.4038893-1-zhouhaikun5@huaqin.corp-
+partner.google.com/
+One revision only (v1). Douglas Anderson, 2026-08-21: "Looks OK and I've
+pushed the change" with Reviewed-by, and noted the lack of a disable
+delay, asking for a follow-up if one is required. Author, 2026-08-24:
+"The hardware meets the vendor specifications after testing." No NAK. No
+Cc: stable in the thread.
 
-**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is described by the author: node_id 8 selects the wrong
-hub.
+**Step 4.2**
+Record: To: Douglas Anderson, Neil Armstrong, Sam Ravnborg. Cc: dri-
+devel, linux-kernel, Daniel Vetter, David Airlie. The panel-edp reviewer
+was on To: and reviewed it.
 
-**Step 4.4:** Record: The change does not depend on the UALink/NPA
-series that sits next to it in the 7.4 pull. Those NPA commits show up
-later (2026-09-02 on the cgit log) and are not required for this
-divisor. node_id 8 is MID1 in the IH map that this tree already has.
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The EDIDs are the
+hardware evidence. Dave Airlie's `[git pull] drm for 7.4-rc1`
+(2026-10-22) lists `panel-edp: Support MNE007QS3-F, TM140VDXP15, and
+KD116N36-30NB-A001`, so the change is in mainline 7.4 and missed 7.3
+(tagged 2026-10-18).
 
-**Step 4.5:** Record: No stable-list discussion was retrieved (lore
-403). Unverified whether anyone asked for or rejected a stable backport.
-Lack of a Cc: stable tag is not evidence against the fix.
+**Step 4.4**
+Record: Single patch, not a series. The 7.4 pull line also names
+KD116N36-30NB-A001; that is a separate panel entry and is not required
+for these two rows.
 
-## Phase 5: Code semantic analysis
+**Step 4.5**
+Record: A lore stable query for this subject returned HTTP 404 from this
+host, so no stable-list discussion was retrieved. Nothing in the dri-
+devel thread explains a decision to keep it out of stable.
 
-**Step 5.1:** Record: Only `gmc_v12_1_process_interrupt` is modified. It
-is wired as `.process` of `gmc_v12_1_irq_funcs` and installed for GC
-12.1.0 by `gmc_v12_1_set_irq_funcs()` from `gmc_v12_0_early_init()`.
+## Phase 5: Code semantics
 
-**Step 5.2:** Record: Callers are the AMDGPU IRQ core via
-`adev->gmc.vm_fault.funcs->process`. GC 12.1 registers VMC fault, UTCL2
-fault, UTCL2 retry, and VMC retry on that source (`gmc_v12_0_sw_init`).
-Context: GPU interrupt handler, including the primary IH ring. Not
-module init.
+**Step 5.1**
+Record: No function body changes. Data added to `edp_panels[]`, consumed
+by `find_edp_panel()` and `generic_edp_panel_probe()`.
 
-**Step 5.3:** Record: On the VMC path the function picks `hub =
-&adev->vmhub[vmhub]`, may call `amdgpu_vm_handle_fault` for retry faults
-(that path uses `node_id`, not `vmhub`), then
-`RREG32(hub->vm_l2_pro_fault_status)`,
-`WREG32_P(hub->vm_l2_pro_fault_cntl, ...)`,
-`amdgpu_vm_update_fault_cache(..., vmhub)`, and the print callback.
-`amdgpu_vm_handle_fault` returns true only when SVM restore succeeds;
-otherwise the handler falls through to the status-register path.
-`kgd2kfd_vmfault_fast_path` returns false on the primary IH ring, so the
-first fault continues into that path.
+**Step 5.2**
+Record: `generic_edp_panel_probe()` is called from `panel_edp_probe()`
+when the node is compatible `"edp-panel"` (the generic AUX-bus panel,
+`panel-edp.c` around lines 931 and 1666). That runs at device probe for
+the built-in panel. `find_edp_panel()` has that one caller.
 
-**Step 5.4:** Record: Reachable from userspace. A GPU VM fault (unmapped
-address, SVM miss, no-retry fault) on the VMC client with node_id 8
-enters this function. IH decode stores `entry->node_id = (dw[3] >> 16) &
-0xff` (`amdgpu_ih_decode_iv_helper`). No-retry faults skip the retry
-block and, after the ratelimit check and the non-SR-IOV check, read the
-selected hub’s fault status and call the printer. That is a normal,
-user-triggerable GPU fault, not an init-only path.
+**Step 5.3**
+Record: On a hit, probe copies `*panel->detected_panel->delay`
+(hpd_absent, unprepare, enable). On a miss,
+`panel_edp_set_conservative_timings()` sets unprepare to 2000 ms and
+enable to 200 ms and `WARN_ON(!panel->detected_panel)` logs `Unknown
+panel %s %#06x`. `panel_edp_disable()` sleeps only when `delay.disable`
+is non-zero, so a zero disable field is an omitted extra wait.
 
-**Step 5.5:** Record: `gmc_v9_0` still uses `node_id / 4`, which matches
-that ASIC’s spacing and should not be changed by this patch. No other
-GMC v12.1 copy of this divisor exists. The IH v7.1 helper is the sibling
-that already uses `node_id >> 3`.
+**Step 5.4**
+Record: Reachable on every boot and every panel power cycle for a
+machine whose eDP panel EDID is one of these two IDs and whose DT uses
+`edp-panel`. That is the normal ChromeOS / DT laptop path
+(`CONFIG_DRM_PANEL_EDP`, which depends on OF, backlight, and PM). It is
+not a syscall an unprivileged user aims at; it is the display coming up.
+
+**Step 5.5**
+Record: The file is a long list of the same `EDP_PANEL_ENTRY` pattern.
+MNE007QS3-6 and MNE007QS3-7 already use `delay_200_500_e50`. No second
+copy of these two IDs exists in the file.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy line is present at
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:131` (`node_id / 4`) and the
-unchecked call is at line 240. The bug was introduced with the GFX 12.1
-interrupt handler (2025-12-10) and is still unfixed here. IH v7.1, which
-is what GC 12.1 uses (`amdgpu_discovery_set_ih_ip_blocks` for OSSSYS
-7.1.0), already documents MID index as `node_id >> 3` (commit
-`ba82f2b9c12a4`, 2026-04-24, in this tree).
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is VERSION 7,
+PATCHLEVEL 3, SUBLEVEL 6 (`Linux 7.3.6`, 2026-11-23). `v7.3` is
+2026-10-18. `panel-edp.c` and `edp_panels[]` are present. Grep finds no
+`MNE007QS3-F`, `TM140VDXP15`, `0x1487`, or `0x2137`. The unknown-panel
+bug exists here for those EDIDs. `git log --grep` on this file is empty
+for both names.
 
-**Step 6.2:** Record: Clean apply. The pre-change lines match this file,
-including the surrounding `SOC_V1_0_IH_CLIENTID_VMC` branch and the
-`amdgpu_vm_update_fault_cache` call immediately above the missing NULL
-check. No conflicting edit of those lines in this tree.
+**Step 6.2**
+Record: Clean apply aside from line-number drift. Local context is
+identical to the hunks: 0x1486 is immediately followed by 0x1519, and
+0x2094 is immediately followed by 0x2139. `delay_200_500_e50` is already
+defined at line 1787. Mainline's table is longer (lore hunk is around
+line 2236; this tree is around 2145), which is offset, not a conflict.
 
-**Step 6.3:** Record: No other fix for this divisor is in this tree
-(`git log --grep` on the amdgpu directory, and the current source still
-divides by 4).
+**Step 6.3**
+Record: No earlier or alternate fix for these two IDs is in this tree.
 
-## Phase 7: Subsystem context
+## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu, GMC/VM fault handling for GC/GMC
-12.1.0. Criticality: IMPORTANT for that GPU, not core kernel. Multi-die
-parts (more than one AID/MID) are the ones that hit node_id 8.
-`soc_v1_0_init_soc_config` builds `aid_mask` from the XCC mask, 4 XCCs
-per AID, and GMC init creates one MMHUB0 instance per set AID bit.
+**Step 7.1**
+Record: DRM panel driver, `drivers/gpu/drm/panel/panel-edp.c`.
+Criticality: IMPORTANT for machines with these panels, peripheral for
+everyone else. The driver itself is the generic eDP panel driver, not a
+staging driver.
 
-**Step 7.2:** Record: The file is actively maintained in this tree
-through 2026-10-01 (`e3e7fdece7069`). The buggy handler itself has been
-stable since it was added.
+**Step 7.2**
+Record: Actively maintained. The last 25 commits on this file are mostly
+new panel rows plus a few real bug fixes (i2c adapter leak, T8 timing
+that caused flicker). The table has been the supported way to name a
+panel since the identity match landed in 2024 (`bf201127c1b8`).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Device-specific. Affected users are systems with a
-GMC v12.1.0 / GC 12.1.0 GPU that has a second MID (node_id 8). Single-
-MID parts keep the same hub index for node_id 0.
+**Step 8.1**
+Record: Driver-specific and board-specific. Users of laptops whose
+internal panel is CSW MNE007QS3-F or Tianma TM140VDXP15, bound as `edp-
+panel`.
 
-**Step 8.2:** Record: Trigger is an MMHUB/VMC page fault whose IH cookie
-node_id is 8 (MID1). GPU page faults are ordinary (bad GPU address, SVM
-migration miss, no-retry fault) and can be caused by an unprivileged
-process that can submit GPU work. The logging path is ratelimited, but
-the first fault in the window still takes it. SR-IOV VFs return before
-the register read.
+**Step 8.2**
+Record: Trigger is probe and every later prepare/unprepare of that panel
+(boot, suspend/resume, display power). It does not require a special
+userspace action. Timing is deterministic once the EDID matches.
 
-**Step 8.3:** Record: Failure mode is a NULL dereference of
-`hub->vmhub_funcs` in the fault interrupt handler when the selected hub
-was never initialized, after a possible RMW of MMIO offset 0. That is a
-kernel oops. Even when the status read is zero and the oops is avoided,
-the real hub’s fault status is not read or cleared, and
-`amdgpu_vm_update_fault_cache` records the wrong vmhub for userspace.
-Severity: HIGH (oops on a user-triggerable GPU fault). Exact damage from
-an MMIO offset-0 RMW was not verified beyond “the offsets are zero on an
-uninitialized hub.”
+**Step 8.3**
+Record: Failure mode is a deliberate `WARN_ON` plus `dev_warn` on every
+probe, and power sequencing stuck at the unknown-panel margins
+(unprepare 2000 ms versus 500 ms, enable 200 ms versus 50 ms). That is a
+boot warning and about 1.5 s extra on each panel power-off. Severity:
+MEDIUM as a warning and a resume/interactivity delay, and it is the case
+the stable rules call out as a device ID. The panel still comes up on
+the fallback; the fallback is the bug the table exists to retire. HPD
+wait on the fallback is the DT value or a 2 s poll timeout, so the new
+200 ms hpd_absent is the tested panel value, not a shorter guess
+invented here.
 
-**Step 8.4:** Record: Benefit is high for these GPUs: stops a wrong-hub
-selection that oopses the fault handler and mis-reports the fault. Risk
-is very low: one arithmetic change that does not affect MID0, plus a
-NULL guard and a comment, confined to one interrupt callback. Benefit
+**Step 8.4**
+Record: Benefit is high for those devices (warning gone, normal delays,
+same profile as the rest of the MNE007QS3 family). Risk is very low: two
+lines, existing delay object, maintainer-applied, author-tested. A too-
+short enable would matter only on these two IDs, and the maintainer's
+disable-delay question was answered with a vendor-spec test. Benefit
 outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** Record:
+**Step 9.1**
+For: real panels, IDs checked against the published EDIDs, two-line
+device-ID change, driver and delay symbol already in 7.3.6, context
+matches, reviewed and applied by the panel-edp maintainer, author tested
+to the vendor spec, same delay already used by MNE007QS3-6/7, upstream
+in the 7.4 drm pull, removes a per-boot `WARN_ON` and the 2 s unprepare
+fallback.
+Against: no crash, CVE, or data corruption; panels do light up on
+conservative timings; maintainer wondered about a disable delay; no Cc:
+stable in the thread.
+Unresolved: stable-list search URL 404'd, so a prior stable rejection
+was not found. No follow-up disable-delay patch showed up in the dri-
+devel thread.
 
-For backporting:
-- Real wrong-hub bug, confirmed against the IH v7.1 NodeID layout
-  already in this tree.
-- Uninitialized hub slot leads to a NULL function-pointer call on a
-  userspace-reachable GPU fault path.
-- Small, obviously correct, no new API or feature.
-- Reviewed by Felix Kuehling and applied by Alex Deucher; in drm-next
-  for 7.4 (2026-08-25) and absent from this 7.3.6 tree.
-- Introducing commit is an ancestor of HEAD. Patch context matches this
-  file.
+**Step 9.2**
+1. Obviously correct and tested? PASS. ID math matches the EDIDs,
+   maintainer pushed it, author reported vendor-spec testing.
+2. Fixes a real bug that affects users? PASS. Unknown-panel `WARN_ON`
+   and conservative timings on every boot for these panels. Stable rules
+   also allow a device ID on its own.
+3. Important? PASS as a device ID / hardware timing quirk. Severity of
+   the fallback is a warning plus a large suspend delay, which is the
+   issue this table is maintained to fix.
+4. Small and contained? PASS. +2 lines, one file.
+5. No new features or APIs? PASS. Two rows in an existing table,
+   existing delay struct.
+6. Applies to this tree? PASS. Neighbors and `delay_200_500_e50` are
+   present; only the line numbers differ from 7.4.
 
-Against:
-- Only multi-MID GMC 12.1 parts hit it.
-- The NULL check does not cover the earlier MMIO access on a still-wrong
-  hub.
-- No public user report or syzbot crash was found; the author’s
-  description is the evidence of the trigger.
+**Step 9.3**
+Record: Device ID addition to an existing driver, and a hardware power-
+sequence quirk. Both are stable exceptions. The driver is already in
+7.3.6.
 
-Unresolved:
-- Full lore thread and any stable-list discussion (lore returned 403;
-  commit SHA is not in this repo, so `b4 dig` was not run).
-- Whether an MMIO read of offset 0 is typically non-zero on this
-  hardware. The NULL call itself does not depend on that if status is
-  non-zero; if status is zero the oops is skipped and the remaining bug
-  is wrong fault reporting.
+**Step 9.4**
+These two panels are shipping hardware that this tree already knows how
+to drive, except their IDs were never added. Probe warns and then waits
+2 s to unprepare. The fix is the same two-line table update this tree
+has taken for the rest of the MNE007QS3 family, it applies as written,
+and the maintainer already took it upstream.
 
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Divisor matches the in-tree IH
-   map; maintainer review and sign-off. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. MID1 faults select MMHUB0
-   instance 2, which this driver does not initialize on a 2-AID part.
-3. Important issue? PASS. NULL dereference in the VM-fault IRQ path
-   (HIGH). Also wrong fault-status hub and wrong userspace fault cache.
-4. Small and contained? PASS. One function, roughly 23 lines, mostly a
-   comment.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy code and all callees are present;
-   context matches.
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied commit: author
+  SOB, Douglas Anderson Reviewed-by and SOB, lore Link; no Fixes,
+  Reported-by, or Cc: stable
+- [Phase 2] Diff is two `EDP_PANEL_ENTRY` lines in `edp_panels[]`; local
+  file has the same neighbors at lines 2145–2146 and 2205–2206
+- [Phase 2] EDID decode: CSW 0x1487 name `MNE007QS3-F`; TMA 0x2137 name
+  `TM140VDXP15`
+- [Phase 2] `delay_200_500_e50` at lines 1787–1791 is hpd_absent 200,
+  unprepare 500, enable 50; MNE007QS3-6/7 already use it (lines
+  2137–2138)
+- [Phase 2] Miss path: `generic_edp_panel_probe()` lines 829–833
+  `WARN_ON` and `panel_edp_set_conservative_timings()` sets unprepare
+  2000, enable 200
+- [Phase 3] `git blame` on the insertion points and on
+  `delay_200_500_e50` (`5540cf8f3e8d`, 2021-09-14)
+- [Phase 3] `git merge-base --is-ancestor`: the similar panel commits
+  `1f223eb221ee`, `6ed8d820cea9`, `354b9c43d36c`, `35b6cf07851a` are in
+  `v7.3`
+- [Phase 3] `git log --grep=MNE007QS3-F` and `TM140VDXP15` on this file:
+  no hits
+- [Phase 4] Lore thread fetched: maintainer applied it 2026-08-21, asked
+  about disable delay; author said vendor-spec testing passed 2026-08-24
+- [Phase 4] drm 7.4-rc1 pull lists `panel-edp: Support MNE007QS3-F,
+  TM140VDXP15`
+- [Phase 4] Stable lore query returned HTTP 404; no stable discussion
+  read
+- [Phase 5] Caller is `panel_edp_probe()` for compatible `edp-panel`
+  (lines 931, 1666)
+- [Phase 5] `panel_edp_disable()` sleeps only if `delay.disable` is set
+  (lines 406–407)
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile 7.3.6; `v7.3` dated
+  2026-10-18
+- [Phase 6] `CONFIG_DRM_PANEL_EDP` exists
+  (`drivers/gpu/drm/panel/Kconfig:1248`), depends on OF, backlight, PM
+- [Phase 7] MAINTAINERS reviewer for this file is Douglas Anderson
+- UNVERIFIED: Could not run `b4 dig -c` on `ae3592a2b58a` because that
+  object is not in this checkout; the lore msgid thread was used instead
 
-**Step 9.3:** Record: No exception category. This is a normal bug fix,
-not a device ID, quirk, DT update, build fix, or documentation-only
-change.
+**YES**
 
-**Step 9.4:** This 7.3.6 tree contains the GFX 12.1 fault handler and
-the IH v7.1 NodeID encoding, and it still divides by 4. The fix is
-small, matches hardware this tree already describes, and prevents an
-oops on MID1 page faults. It should be backported here.
+ drivers/gpu/drm/panel/panel-edp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-## Verification
-
-- [Phase 1] Parsed the supplied message: Fix subject; SOB Philip Yang;
-  Reviewed-by Felix Kuehling; SOB Alex Deucher; no Fixes, Reported-by,
-  Link, or Cc: stable.
-- [Phase 2] Diff is one file. `node_id / 4` becomes `node_id / 8`. NULL
-  check added before `print_l2_protection_fault_status`.
-- [Phase 2] `AMDGPU_MMHUB0(x)` is `8 + x`; `AMDGPU_MAX_VMHUBS` is 13
-  (`amdgpu_vm.h`). node_id 8 with `/4` is hub 10, in range but the third
-  MMHUB0 instance.
-- [Phase 2] `gmc_v12_0_sw_init` sets `AMDGPU_MMHUB0(i)` only for `i <
-  hweight32(aid_mask)`. `mmhub_v4_2_0_mid_init` assigns `vmhub_funcs`
-  only inside that mask. `devm_drm_dev_alloc` zeroes `adev`.
-- [Phase 2] `ih_v7_0_node_id_to_die_name` uses `mid_id = node_id >> 3`
-  for IH 7.1.0, with MID0 = 0 and MID1 = 8.
-- [Phase 3] `git blame`: divisor and print call from `4c5f7d73883355`
-  (2025-12-10). `git merge-base --is-ancestor` exit 0.
-- [Phase 3] `git log --grep="vmhub selection"` and `--grep="MID1"` on
-  `drivers/gpu/drm/amd/amdgpu/` did not find this fix. File tip in this
-  tree is `e3e7fdece7069` (2026-10-01).
-- [Phase 3] Philip Yang’s prior commit on this file: `8efa1a11e160d`.
-- [Phase 4] lore.kernel.org query returned 403. `b4 dig` not run: commit
-  is not in this repo. Patch body matched the 2026-08-21 amd-gfx copy
-  and the 2026-09-10 drm-next-7.4 pull. Yocto cgit lists the commit on
-  2026-08-25. No NAK seen. `ecd17ee160194` in the diff index line is a
-  blob id, not a commit SHA.
-- [Phase 5] `.process = gmc_v12_1_process_interrupt`; installed from
-  `gmc_v12_0_early_init` for `IP_VERSION(12, 1, 0)`. VMC/UTCL2 fault and
-  retry IRQs registered in `gmc_v12_0_sw_init`.
-- [Phase 5] `amdgpu_ih_decode_iv_helper` sets `node_id` from IH dword 3.
-  `amdgpu_vm_handle_fault` returns false except on successful SVM
-  restore, so the status path still runs. `kgd2kfd_vmfault_fast_path`
-  returns false on the primary ring.
-- [Phase 5] `SOC_V1_0_IH_CLIENTID_VMC` is 0x12. Discovery attaches
-  `ih_v7_0_ip_block` for OSSSYS 7.0.0 and 7.1.0.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Line 131 is still `node_id /
-  4`. Line 240 is still the unchecked call. Context matches the patch.
-- [Phase 8] Unprivileged GPU work can raise a VM fault. Oops severity is
-  from the NULL `vmhub_funcs` call on an uninitialized hub, verified in
-  source. Harm of an MMIO offset-0 RMW is UNVERIFIED beyond the zeroed
-  offsets.
-- UNVERIFIED: lore thread URL, full reviewer list from `b4 dig -w`,
-  stable-list discussion, and whether register 0 reads back non-zero on
-  this GPU.
-
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index 5d0d316fa94e0..d1c279104d7eb 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -100,6 +100,23 @@ static int gmc_v12_1_vm_fault_interrupt_state(struct amdgpu_device *adev,
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 2b455369ed700..96783d5e27fc7 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2143,6 +2143,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x146e, &delay_80_500_e50_d50, "MNE007QB3-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x147c, &delay_200_500_e50_d100, "MNE007QB3-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1486, &delay_200_500_e50_d100, "MNE001BS6-2"),
++	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1487, &delay_200_500_e50, "MNE007QS3-F"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1519, &delay_200_500_e80_d50, "MNF601BS1-3"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1529, &delay_200_500_e80_d50, "MNF307QS3-2"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x153f, &delay_200_500_e200_d50, "MNF601BS4-1"),
+@@ -2203,6 +2204,7 @@ static const struct edp_panel_entry edp_panels[] = {
  
-+/*
-+ * NodeID definition in interrupt cookie for gmc v12.1.0
-+ *
-+ * DIE		IH Cookie NodeID
-+ * MID0		0x0
-+ * AID0		0x1
-+ * AID0.XCD0	0x2
-+ * AID0.XCD1	0x3
-+ * AID0.XCD2	0x4
-+ * AID0.XCD3	0x5
-+ * MID1		0x8
-+ * AID1		0x9
-+ * AID1.XCD0	0xA
-+ * AID1.XCD1	0xB
-+ * AID1.XCD2	0xC
-+ * AID1.XCD3	0xD
-+ */
- static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 				       struct amdgpu_irq_src *source,
- 				       struct amdgpu_iv_entry *entry)
-@@ -128,7 +145,7 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x0811, &delay_200_500_e80_d50, "TM140VDXP01-04"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2094, &delay_200_500_e50_d100, "TL140VDMS03-01"),
++	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2137, &delay_200_500_e50, "TM140VDXP15"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2139, &delay_200_500_e80_pu100, "TM156VDXP25"),
  
- 	if (entry->client_id == SOC_V1_0_IH_CLIENTID_VMC) {
- 		hub_name = "mmhub0";
--		vmhub = AMDGPU_MMHUB0(node_id / 4);
-+		vmhub = AMDGPU_MMHUB0(node_id / 8);
- 	} else {
- 		hub_name = "gfxhub0";
- 		if (adev->gfx.funcs->ih_node_to_logical_xcc) {
-@@ -237,6 +254,11 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 
- 	amdgpu_vm_update_fault_cache(adev, entry->pasid, addr, status, vmhub);
- 
-+	if (!hub->vmhub_funcs || !hub->vmhub_funcs->print_l2_protection_fault_status) {
-+		dev_warn_once(adev->dev, "vmhub %d print fault status func not defined\n", vmhub);
-+		return 0;
-+	}
-+
- 	hub->vmhub_funcs->print_l2_protection_fault_status(adev, status);
- 
- 	return 0;
+ 	{ /* sentinal */ }
 -- 
 2.53.0
 
