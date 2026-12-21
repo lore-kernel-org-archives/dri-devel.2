@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790D4606F66D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE9860B5051
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BydsSFbL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkbbSFQk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5F7B10F8E7;
-	Mon, 21 Dec 2026 17:37:35 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD17E10F8E7
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:37:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6BF0910E35E;
+	Mon, 21 Dec 2026 17:37:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89DA210F8E0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:37:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BF0D1416FE;
- Mon, 21 Dec 2026 17:37:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF3A1F000E8;
- Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E6B33625A2;
+ Mon, 21 Dec 2026 17:37:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2FC1F000D9;
+ Mon, 21 Dec 2026 17:37:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874648;
- bh=EgA2Y1wzqFoP23xm9thaUFfxYlFae4W6A99S8nKZUUc=;
+ s=k20260515; t=1797874666;
+ bh=dR3s842eP4EbbvftOquv1aP1cTQbDarhIwMZ0pivXvI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=BydsSFbLLe42tgN5wemM4egqVig8x1BHPcdrWWdPiuod52XI6n3bG8rMXY/0py9gc
- QWL5Gr+4YKr5KumOZS9aW3dWpWmaTwxVeGQRWVamm/iu5wMo9w1eGD7AdczuRrlg18
- dtJFt/SBWY2UtFkrKS41fzavSjpKbzNtKo4gckz8jQKobtqpzrbIvtm23544Hh6HCn
- pxWbWysESjjbVktK3q37OnYQrKHORuTr3fZoenveRgukeNwRYZsCo/bE2bYF1nGRyc
- GZnLvyofPoCWi9llNLU6Bqu6VeVth7dH7nGAZLRqjCjmGvi1pNWb5UeONhTPUp2iNT
- 0lG8MQOfwAxjg==
+ b=nkbbSFQkBUBeXEOBgebPAF8C+fzOjxp+NuolCVugaYi/PMOHUTQ/JIqV3X/Sdvmkr
+ C/huPLpkNAnuh1jPz45BISCIdG4x4zoDYK+KgCShyDrMsnCr16YHrmtmekSenkP4am
+ eKv7mHjb8XKdsNM75A/MePcOS38wogJ4/7v5OcjZ9tzlLQVseaGSh05oGzMtjJfRp1
+ ueAfI6wXVKEC0S23vojmCajqKAeArj9YC9lqUNZk0JaBDQGi9rOB84KBibZ/8SYqdZ
+ vciWkEzU9x9twmgh4lk7ZzOffeuy8JDQTdKNrdGGWSV0gxPIqBDDNWREAkn/8mCAwF
+ raBuKKLspPnsg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
- thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: add CSOT MNE007QB1-1 entry
-Date: Mon, 21 Dec 2026 12:01:39 -0500
-Message-ID: <20261221171316.1184659-784-sashal@kernel.org>
+Cc: Gary Guo <gary@garyguo.net>, Eliot Courtney <ecourtney@nvidia.com>,
+ Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: fix barrier usage in GSP->CPU
+ messaging path
+Date: Mon, 21 Dec 2026 12:01:50 -0500
+Message-ID: <20261221171316.1184659-795-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,357 +66,413 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+From: Gary Guo <gary@garyguo.net>
 
-[ Upstream commit 8a43738e56d9eb76a573cabab4c9c0e73eab23b2 ]
+[ Upstream commit 6cb331644c441ff4101a4f8726283a6ed0d5947e ]
 
-14" 1920x1200 IPS panel used on Lenovo ThinkPad T14s Gen 7 (Mahua).
-The panel identifies as CSW 0x1465 over eDP AUX and is not in
-edp_panels[] today, so probe falls back to conservative timings.
+In the GSP->CPU messaging path, the code reads the write pointer from GSP,
+reads the response and advances the read pointer.
 
-EDID, read over the panel's DP AUX DDC bus:
+A LOAD->LOAD ordering is required after the write pointer read and the data
+read. Add it as this is currently missing.
 
-  00 ff ff ff ff ff ff 00 0e 77 65 14 00 00 00 00
-  00 23 01 04 a5 1e 13 78 07 37 3a a3 55 4d 9c 25
-  0c 50 55 00 00 00 01 01 01 01 01 01 01 01 01 01
-  01 01 01 01 01 01 35 3c 80 a0 70 b0 23 40 30 20
-  66 00 2d bc 10 00 00 18 00 00 00 fd 00 1e 3c 4a
-  4a 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 43
-  53 4f 54 20 54 33 0a 20 20 20 20 20 00 00 00 fc
-  00 4d 4e 45 30 30 37 51 42 31 2d 31 0a 20 01 6a
+A LOAD->STORE ordering is required after the data read and the advance of
+read pointer. Currently a Rust `SeqCst` barrier is used, which roughly maps
+to `smp_mb(Full)`; this however does not order DMA operations (notably on
+ARM, the generate barrier orders inner shareable and not outer shareable,
+which is ordered by `dma_mb`). This ordering does not need to be in between
+read pointer read and write, because it's for ordering between the ring
+buffer data and the pointer; the RMW operation does not internally need a
+barrier (nor it has to be atomic, as CPU pointers are updated by CPU only),
+so move it to before the RMW sequence for clarity.
 
-  70 20 79 02 00 20 00 0c 40 8b f6 65 14 00 00 00
-  00 00 19 00 21 00 1d c8 0b 5d 07 80 07 b0 04 00
-  3d 7a 54 cc 94 99 66 52 0f 02 35 54 00 80 00 80
-  00 80 12 78 26 00 09 02 00 00 00 00 00 01 00 00
-  22 00 14 0f 5a 02 05 7f 07 9f 00 2f 00 1f 00 af
-  04 22 00 05 00 05 00 81 00 15 74 1a 00 00 03 51
-  1e 3c 00 00 00 00 00 00 3c 00 00 00 00 8d 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 90
-
-  Manufacturer: CSW
-  Model: 0x1465
-  Made in: 2025
-  Display Product Name: 'MNE007QB1-1'
-  ASCII String: 'CSOT T3'
-  DTD 1: 1920x1200 60.006199 Hz 16:10 (302 mm x 189 mm)
-
-Datasheet was not available, so timings are not datasheet-derived.
-The delay_200_500_e50 preset matches the sibling CSOT MNE007QB/QS
-entries already in the file.
-
-Assisted-by: Claude:claude-opus-4-7
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260918120515.595782-3-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Gary Guo <gary@garyguo.net>
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Link: https://patch.msgid.link/20260901-rust-barrier-v4-2-94427f445310@garyguo.net
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8a43738e56d9` to the checked-out v7.3.6 tree.** The supplied
-EDID identifies a real panel that this tree treats as unknown. On a
-successful EDID read, the missing entry triggers `WARN_ON()` and selects
-a 200 ms enable delay. The one-line entry recognizes the panel and
-selects an existing 50 ms enable preset. The commit applies cleanly with
-normal Git context, and I cross-compiled the patched arm64 driver.
-[Local probe](﻿/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:820) · [Timing preset](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:1787)
+The GSP-to-CPU receive path in this 7.3.6 tree still publishes the read
+pointer with an SMP `SeqCst` fence and never orders the write-pointer
+load against the payload load. That is a real DMA ordering bug on the
+live command queue, and this commit is the fix for it.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/panel-edp` · `add` · Recognize the CSOT MNE007QB1-1
-by its EDID identity. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-7`. `Signed-off-by:
-Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>`. `Reviewed-
-by: Abel Vesa <abel.vesa@oss.qualcomm.com>`. `Reviewed-by: Douglas
-Anderson <dianders@chromium.org>`. `Signed-off-by: Douglas Anderson
-<dianders@chromium.org>`. The `Link` trailer points to the [v2 submissio
-n](https://patch.msgid.link/20260918120515.595782-3-
-srinivas.kandagatla@oss.qualcomm.com). |
-| 1.3 Body | The author identifies the panel in the ThinkPad T14s Gen 7
-LCD and reports that probe selects conservative power-sequencing delays.
-I decoded the supplied EDID and confirmed `CSW 0x1465`, `MNE007QB1-1`,
-1920×1200, and both block checksums. The message gives no affected
-kernel version, crash report, or measured latency. The author had no
-datasheet. |
-| 1.4 Hidden fix | The subject accurately describes a device-ID
-addition. Its additional effect is visible in the local source:
-recognizing the ID also avoids the unknown-panel kernel warning.
-[Warning branch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:829) |
+**Step 1.1**
+Record: [gpu: nova-core] [fix] [barrier usage on the GSP→CPU message
+ring]
 
-### Phase 2 — Diff
+**Step 1.2**
+Record:
+- Reviewed-by: Eliot Courtney \<ecourtney@nvidia.com\> (NVIDIA; replied
+  on the v4 thread)
+- Link: https://patch.msgid.link/20260901-rust-
+  barrier-v4-2-94427f445310@garyguo.net (`v4 2/2`)
+- Signed-off-by: Gary Guo \<gary@garyguo.net\> (author)
+- Signed-off-by: Danilo Krummrich \<dakr@kernel.org\> (nova-core
+  maintainer, applied the series)
+- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
+  of Fixes/Cc stable is expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/gpu/drm/panel/panel-edp.c`, **+1/−0**. One
-initializer in `edp_panels[]`. No function changes. |
-| 2.2 Before and after | With a readable EDID, this ID currently misses
-the table. Probe warns, sets `enable = 200` and `unprepare = 2000`, and
-returns success. With the entry, probe copies `delay_200_500_e50`, with
-`enable = 50`, `unprepare = 500`, and `hpd_absent = 200`, all in
-milliseconds. The unprepare value sets the minimum interval before
-powering up again. It is not a fixed sleep on every shutdown.
-[Fallback](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755)
-· [Power-up wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:455) |
-| 2.3 Mechanism | Missing hardware identity in an existing lookup table.
-The new row supplies a name and a power-delay preset. Display modes
-still come from EDID. [Entry macro](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:1929) |
-| 2.4 Quality | The EDID verifies the identity. Both immediate neighbors
-use the same preset. The remaining technical risk is whether the shorter
-delays meet this particular panel’s requirements across all power
-cycles. The author’s hardware test supports the choice, but the
-datasheet limits are unverified. [Neighboring
-entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
+**Step 1.3**
+Record: After the CPU reads the GSP write pointer it reads the message
+and then advances the CPU read pointer. A LOAD→LOAD order between the
+pointer and the payload is missing. The existing Rust `SeqCst` fence is
+only an SMP full barrier (`smp_mb`), which on AArch64 is `dmb(ish)` and
+does not order the CPU with the device; that requires `dma_mb`
+(`dmb(osh)`). The LOAD→STORE barrier belongs before the read-pointer
+update, not inside the CPU-only RMW. Symptom is a stale or torn GSP RPC,
+or the GSP reclaiming a page the CPU is still reading. No version range
+is stated.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit barrier fix, not a cleanup disguised as a
+fix.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `5540cf8f3e8d` introduced generic EDID probing, the
-unknown-panel warning, and the preset in the v5.16 development cycle.
-`518867b09394` added the two adjacent CSOT IDs. The omission of this
-later panel has no separate bug-introducing commit identified. |
-| 3.2 Fixes target | No `Fixes:` trailer. There is no nominated
-introducing commit to follow. |
-| 3.3 File history | Related changes include identity-aware matching in
-`bf201127c1b8`, extraction of the fallback helper in `2cbee8ae55f5`, and
-other panel-ID additions. The candidate was submitted in a board series
-and is independently applicable. |
-| 3.4 Author | The panel-directory author search found the candidate on
-its upstream history and no earlier match on local `HEAD`. Srinivas
-Kandagatla also authored the ThinkPad board DTS. `MAINTAINERS` names
-Douglas Anderson as the generic eDP reviewer and Neil Armstrong as the
-panel subsystem maintainer. [Maintainer entries](/home/sasha/linux-
-cve/MAINTAINERS:8139) |
-| 3.5 Prerequisites | The macro, matcher, preset, and generic AUX probe
-all exist locally. Neither the board binding nor its DTS supplies a
-symbol or data structure needed by this row. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: One file, `drivers/gpu/nova-core/gsp/cmdq.rs`, about +11/−12.
+Functions: `gsp_write_ptr`, `advance_cpu_read_ptr`, plus imports. Scope:
+single-file surgical fix. It is patch 2/2 of “gpu: nova: fix incorrect
+GSP barrier usage”.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
-patch ID. The panel patch was v1 2/4 and v2 2/3, with identical diffs.
-Abel Vesa requested the EDID. Douglas Anderson also requested it and
-asked whether a datasheet could confirm the delays. V2 supplied the EDID
-and disclosed the missing datasheet. I found no panel NAK or stable
-nomination in either thread. [v1 review](https://lore.kernel.org/all/CAD
-=FV=X-Te1fieogNaMuyFAa2q33RKUCVXAUFcce_r7csXAwVg@mail.gmail.com/) · [v2
-submission](https://lore.kernel.org/all/20260918120515.595782-3-
-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed Anderson, Armstrong, Vesa,
-Jessica Zhang, and `dri-devel` among the recipients. Vesa explicitly
-reviewed v2. The commit records reviews from Vesa and Anderson. [Vesa’s
-reply](https://lore.kernel.org/all/wgj5qfghiglcwzg5ouhjr4hv7mgsb5zlerwrm
-ouq4kt2o3ywsl@wkt7trsfjygh/) |
-| 4.3 Report and testing | The v1 cover lists the internal eDP display
-among the functions tested on the platform. V2 reports it working. The
-symptom search returned the v2 series and replies. I found no separate
-failure report, timing measurement, or count of affected users. [v1
-hardware test](https://lore.kernel.org/all/20260913201835.250085-1-
-srinivas.kandagatla@oss.qualcomm.com/) · [v2 hardware status](https://lo
-re.kernel.org/all/20260918120515.595782-1-
-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.4 Series | V2 comprised the board binding, panel entry, and board
-DTS. The later v3 board series explicitly dropped the panel patch. V2 is
-the last panel revision found. V1 also identified Qualcomm PHY work for
-platform bring-up. The panel entry itself builds independently on this
-checkout. [v3 cover](https://lore.kernel.org/all/20260928145122.1337186-
-1-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Direct stable-list searches for `MNE007QB1-1`
-and `CSW 0x1465` both returned “No results found.” No stable-specific
-endorsement or objection was identified. [Stable archive
-search](https://lore.kernel.org/stable/?q=MNE007QB1-1) |
+**Step 2.2**
+Record:
+- Imports: drop `core::sync::atomic::{fence, Ordering}`; add `Read` next
+  to the existing `dma_mb` / `Full` / `Write` import.
+- `gsp_write_ptr`: pointer load returned immediately → load, then
+  `dma_mb(Read)`, then return.
+- `advance_cpu_read_ptr`: `fence(Ordering::SeqCst)` between the local
+  RMW and `set_read_ptr` → `dma_mb(Full)` before that RMW, then the same
+  pointer update.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: Synchronization / DMA ordering. The receive side of a device
+ring is missing `dma_rmb` after the device write pointer, and it uses an
+inner-shareable SMP fence instead of `dma_mb` before publishing the CPU
+read pointer.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Only `edp_panels[]` changes. Its direct consumer is
-`find_edp_panel()`. |
-| 5.2 Callers | `generic_edp_panel_probe()` calls the matcher.
-`panel_edp_probe()` calls generic probe for the `edp-panel` compatible.
-The DP AUX endpoint probe reaches this path. The platform probe
-explicitly skips that generic compatible. [Probe
-dispatch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2235)
-|
-| 5.3 Callees | Generic probe powers the panel, reads the EDID base
-block, extracts the ID, and calls the matcher. The matcher tries ID plus
-name first, then ID alone. A power or EDID-read failure separately
-selects conservative timings. [Generic probe](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:774) ·
-[Matcher](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2211)
-|
-| 5.4 Reachability | Device enumeration performs identification. Later
-DRM display operations reach `panel_edp_enable()` through the panel
-bridge and consume the selected delay. No direct unprivileged syscall
-trigger for identification was identified. [Bridge
-enable](/home/sasha/linux-cve/drivers/gpu/drm/bridge/panel.c:148) ·
-[Panel enable](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:557) |
-| 5.5 Similar cases | CSW `0x1462` and `0x1468` use the proposed preset.
-CSW `0x146e` uses different delays. The neighboring entries support the
-choice while showing why the missing datasheet still matters. [CSOT
-table](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
+**Step 2.4**
+Record: The change matches the documented DMA ring ordering (index, then
+`dma_rmb`, then payload; payload reads, then `dma_mb`, then the consumer
+index). It does not change the ring protocol, add a lock, or change a
+userspace API. v4 notes an extra barrier on failed polls because the
+barrier sits in the accessor; that path is not hot. Regression risk is
+low. The committed diff assumes patch 1/2 has already imported `dma_mb`
+and removed the other `fence()` use, so this diff does not compile on
+the current file by itself.
 
-### Phase 6 — Local-tree applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The generic driver and warning branch are present. The
-table lacks `CSW 0x1465`. This checkout also lacks the ThinkPad Gen 7
-LCD board DTS, so the stock tree does not describe the reported laptop.
-A system supplying a suitable device tree can use this driver entry. |
-| 6.2 Application | The actual upstream commit passed `git apply
---check` against the worktree and index, with a two-line offset. The
-**20-line-context diff in the request** fails because it includes the
-unrelated `0x1487` row, which is absent locally. Using the commit’s
-normal context requires no code adjustment. The patched arm64 `panel-
-edp.o` compiled successfully. |
-| 6.3 Equivalent fixes | The local file history search found no fix
-naming this model or ID. Inspection of the table and both lookup passes
-confirmed the missing match. |
+**Step 3.1**
+Record: `gsp_write_ptr` / `advance_cpu_read_ptr` come from
+`75f6b1de8133e` (“gpu: nova-core: gsp: Add GSP command queue bindings
+and handling”, 2025-11-14). The current `fence(Ordering::SeqCst)`
+placement was last touched by `0722567f5085b` (Gary Guo, 2026-07-06, I/O
+projection). Both are ancestors of HEAD. The bug has been in this tree
+since the queue existed.
 
-### Phase 7 — Subsystem
+**Step 3.2**
+Record: No Fixes: tag. Not applicable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is one
-hardware identity in the DRM generic eDP panel driver. |
-| 7.2 Activity | The most recent 20 panel-directory commits include
-panel additions, timing changes, dependency fixes, and driver fixes. The
-local driver also has recent additions using the same table mechanism. |
+**Step 3.3**
+Record: Recent `cmdq.rs` history is API migration (`io_project`,
+`dma::Coherent`, mutex, UB fixes such as `8e6c34785a300` and
+`0073a17b46668`). None of those adds `dma_mb`. `git log -S dma_mb --
+drivers/gpu/nova-core/` is empty. Standalone relative to older nova
+history; it is patch 2/2 of the September 2026 series. Series base blob
+of this file is `6da728201281`, which is exactly `HEAD:drivers/gpu/nova-
+core/gsp/cmdq.rs`.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Gary Guo wrote `72856afd33f2f` (“rust: sync: Add generic memory
+barriers”, 2026-08-04), which added typed `dma_mb`, and several nova-
+core cleanups already in this tree. Eliot Courtney, who reviewed this
+patch, also edited these invariants (`bbe6831c02d8a`).
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems with this panel, a generic `edp-panel`
-endpoint, and `CONFIG_DRM_PANEL_EDP` enabled. The arm64 defconfig builds
-the driver as a module. [Kconfig](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/Kconfig:1248) · [arm64
-defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1032) |
-| 8.2 Trigger | A successful probe-time EDID read returning this
-identity reaches the warning on local `HEAD`. It requires neither a race
-nor an error injection. The delay also matters on subsequent panel
-enables and sufficiently rapid power cycles. |
-| 8.3 Severity | **MEDIUM under default settings.** Probe emits a kernel
-warning and continues with longer delays. The fixed enable sleep drops
-by 150 ms. A system explicitly configured with `panic_on_warn=1` can
-panic on this warning, but no such incident was reported. [Warning
-policy](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893) |
-| 8.4 Trade-off | **Favorable, with narrow benefit and low regression
-risk.** Matching systems avoid the warning and excess waits. The one
-model-specific uncertainty is timing margin. End-to-end resume
-improvement and repeated power-cycle reliability were not measured in
-the material reviewed. |
+**Step 3.5**
+Record: `dma_mb` / `Read` / `Full` exist in
+`rust/kernel/sync/barrier.rs` and `rust/helpers/barrier.c`. Patch 1/2
+(`gpu: nova-core: fix barrier usage in CPU->GSP messaging path`, applied
+as `9e270c4fd863`) is not in this tree. It only adds the `barrier`
+import and fixes the opposite direction (`gsp_read_ptr`,
+`advance_cpu_write_ptr`). This commit’s GSP→CPU logic does not depend on
+those two functions, but the diff context does: it deletes the `fence`
+import that `advance_cpu_write_ptr` still uses here.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The verified EDID, deterministic local warning, existing
-preset, on-device display test, two reviews, clean application, and
-successful arm64 compilation favor inclusion. The missing board DTS
-limits immediate benefit for stock configurations. The unavailable
-datasheet and lack of repeated-cycle results limit confidence in the
-timing margins.
+**Step 4.1**
+Record: https://lore.kernel.org/nova-gpu/20260901-rust-
+barrier-v4-2-94427f445310@garyguo.net/
+Series: https://lore.kernel.org/nova-gpu/20260901-rust-
+barrier-v4-0-94427f445310@garyguo.net/
+Revisions: v1 (2026-04-02), v2 (2026-06-09), v3 (2026-08-19), v4
+(2026-09-01). v4 is what was applied. v3 explicitly waited for a
+v7.3-rc1 backmerge. v4 moved the barriers into the pointer helpers
+(extra barrier on a failed poll, accepted as non-critical). No NAKs.
+Eliot Courtney replied 2026-09-02 with Reviewed-by and no other
+comments. Danilo Krummrich applied both patches to `drm-rust-next` the
+same day (`9e270c4fd863`, `6cb331644c44`) for the next merge window,
+which is after 7.3.
 
-**9.2 Record:**
+**Step 4.2**
+Record: To: Danilo Krummrich, Alice Ryhl, Alexandre Courbot, David
+Airlie, Simona Vetter. Cc: nova-gpu, dri-devel, linux-kernel. Maintainer
+applied it; NVIDIA reviewer signed off.
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** The ID matches the
-hardware dump, the series author tested the internal display, and the
-patched local driver compiles. |
-| 2. Fixes a real issue | **PASS.** The observed hardware identity
-demonstrably enters the local unknown-panel warning and fallback
-branches. |
-| 3. Important failure | **FAIL** as a demonstrated serious incident.
-The ordinary effect is a warning and additional delay. No crash,
-corruption, or deadlock was reported. |
-| 4. Small and contained | **PASS.** One inserted table entry in one
-driver. |
-| 5. No new feature or API | **PASS.** Uses the existing identity and
-delay mechanism. |
-| 6. Applies to this tree | **PASS.** Normal-context application and
-patched arm64 object build both succeeded. |
+**Step 4.3**
+Record: No Reported-by, bugzilla, or syzbot link. The report is the
+author’s ordering analysis, confirmed by the current code.
 
-**9.3 Record:** The local stable rules explicitly admit a device-ID
-addition as an independent basis for inclusion. This EDID identity
-qualifies. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Step 4.4**
+Record: Sibling patch 1/2 fixes CPU→GSP the same way: `dma_mb(Full)`
+after `gsp_read_ptr`, and `dma_mb(Write)` moved to before the write-
+pointer store (today the `SeqCst` fence in `advance_cpu_write_ptr` runs
+after `set_write_ptr`). Same file, same base blob as this tree.
 
-**9.4 Record:** The device-ID exception, verified local effect, and
-successful build support taking this commit on v7.3.6 independently of
-the board series.
+**Step 4.5**
+Record: `lore.kernel.org/stable` search for “nova-core barrier GSP”
+found no stable discussion and no reason the patch was rejected for
+stable.
 
-### Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history, read the
-commit and trailers, and decoded the 256-byte EDID. Both block checksums
-passed. |
-| 2 | Inspected `git show --numstat --patch`, the entry macro, fallback
-helper, preset, and delay consumers. Confirmed one insertion and the
-before/after delay values. |
-| 3 | Blamed the preset, warning, and adjacent rows. Inspected the
-originating commits and checked ancestry against release tags and
-`HEAD`. Ran file-, function-, and author-scoped history searches and
-checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the archived v1, v2, and v3
-threads and compared the v1/v2 patch IDs. Initial web and archive
-requests returned access or server errors. Direct mbox retrieval and
-archive searches succeeded. The fault-term search found eight messages
-in the v2 thread. Both stable-list searches returned no results. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-AUX dispatch, EDID decoding and matching, DRM panel callbacks, and
-neighboring table entries. |
-| 6 | Verified the tag, Makefile version, board-DTS absence, local
-history, standard-context application, and wide-context failure. Cross-
-compiled a patched copy of local `HEAD` with arm64 defconfig. Initial
-partial-source builds lacked generated-header inputs. After supplying
-the required source files, the object built successfully. Binutils
-confirmed one encoded `0x0e771465` in the compiled table. The checkout
-and index retained the original driver. |
-| 7 | Read the panel maintenance entries and inspected the 20 most
-recent path-limited subsystem commits. |
-| 8 | Checked the Kconfig gate, arm64 defconfig, enable sleep, minimum
-power-off interval, and warning policy. **Unverified:** datasheet
-minima, repeated-cycle behavior, measured end-to-end latency, and
-affected installation count. |
-| 9 | Checked the six criteria against the local stable rules and
-verified the candidate’s upstream ancestry. The recommendation relies on
-the device-ID exception and behavior verified in this checkout. |
+**Step 5.1**
+Record: `gsp_write_ptr`, `advance_cpu_read_ptr`.
+
+**Step 5.2**
+Record: `gsp_write_ptr` is called only from `driver_read_area`. That is
+polled by `wait_for_msg`, which `receive_msg` uses. Callers of
+receive/send: `Gsp::get_static_info` (`gsp.rs`), GSP init-done
+(`gsp/commands.rs`), the sequencer (`gsp/sequencer.rs`), and boot/unload
+(`gsp/boot.rs`). `advance_cpu_read_ptr` is called only at the end of
+`CmdqInner::receive_msg`, including when the message does not match.
+This is the normal GSP RPC path, not an error-only path.
+
+**Step 5.3**
+Record: Pointer loads go through `io_read!` →
+`CoherentIoBackend::io_read` → `SysMemBackend` `read_volatile`. Payload
+bytes are ordinary reads of the slice from `driver_read_area`
+(`from_raw_parts` on the coherent buffer). `read_volatile` does not emit
+`dma_rmb` or `dma_mb`. `set_read_ptr` is `io_write!` of the same
+coherent header.
+
+**Step 5.4**
+Record: Reachable when nova-core runs a GSP command (probe/boot and
+later RPCs). `CONFIG_NOVA_CORE` and `CONFIG_DRM_NOVA` are `default n`
+and the Kconfig text says the drivers are work in progress. MAINTAINERS
+lists nova-core as Supported. An unprivileged user does not call this
+directly; any userspace GPU use that reaches GSP RPCs does.
+
+**Step 5.5**
+Record: The CPU→GSP side in this tree has the matching bug (fence after
+the write-pointer store, no `dma_mb` after `gsp_read_ptr`). That is
+patch 1/2, not this commit.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). The buggy functions are present and match the pre-series
+code. `gsp_write_ptr` returns the volatile load with no barrier.
+`advance_cpu_read_ptr` still does `fence(Ordering::SeqCst)` and does not
+call `dma_mb`. Introduced with the queue in November 2025, so it is in
+7.3 from the start.
+
+**Step 6.2**
+Record: Local blob `6da728201281baab2e912a24abcbfbfdfced27f1` is the
+index of patch 1/2. Patch 1 applies cleanly. This commit applies cleanly
+on top of patch 1. Alone, the import hunk does not match (no `barrier`
+import yet; `fence` is still used by `advance_cpu_write_ptr`).
+Difficulty: clean as the two-patch series; small import backport if
+taken alone. `dma_mb` is already in this tree via `72856afd33f2f`.
+`6cb331644c44` and `9e270c4fd863` are not ancestors of HEAD. Series base
+`89c07d98716a` is a linux-next tip and is not an ancestor either; the
+nova file itself matches anyway.
+
+**Step 6.3**
+Record: No earlier `dma_mb` fix in `drivers/gpu/nova-core/`.
+
+AArch64 checks out in this tree: `__smp_mb()` is `dmb(ish)`,
+`__dma_mb()` is `dmb(osh)`, `__dma_rmb()` is `dmb(oshld)`. On x86,
+`__dma_rmb()` is a compiler barrier and `__smp_mb()` is a locked add, so
+the CPU reorder window is the weakly ordered case; the missing acquire
+barrier is still absent on every architecture.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: `drivers/gpu/nova-core` (Rust NVIDIA GSP core). Criticality:
+IMPORTANT for machines that bind nova, not core kernel.
+`CONFIG_NOVA_CORE` defaults off.
+
+**Step 7.2**
+Record: Active through 7.3 (GSP boot, sequencer, large RPCs, coherent-
+DMA conversion). The queue code is longstanding relative to this
+release, not a brand-new 7.4 feature.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific and config-specific. Users who enable Nova on a
+Turing-or-later NVIDIA GPU, especially AArch64 (Grace/Hopper-class
+systems, where inner- vs outer-shareable matters).
+
+**Step 8.2**
+Record: Every GSP→CPU message: boot, `GetGspStaticInfo`, sequencer,
+command replies. Not a rare error path. Not an unprivileged syscall by
+itself.
+
+**Step 8.3**
+Record: Missing LOAD→LOAD can expose a new write pointer with a stale
+payload (bad checksum → `EIO`, or a parsed message that does not match
+what the GSP wrote). The SMP fence before the read-pointer store does
+not keep the device from observing that store before the CPU’s payload
+reads finish, so the GSP can reuse the page early. Severity: HIGH for
+that driver (command-stream corruption / failed or wild GSP RPCs), not a
+universal panic.
+
+**Step 8.4**
+Record: Benefit is high for Nova on weak memory models: this is the only
+receive path. Risk is low: two barriers, no API or locking change,
+maintainer-applied and NVIDIA-reviewed. The series base file matches
+this tree.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real DMA ordering hole on the live receive path; code and `dma_mb`
+API both in 7.3.6; file blob is the series base; small and reviewed;
+failure mode is corrupted or prematurely recycled GSP messages.
+Against: opt-in WIP driver; no user report or syzbot; patch 2/2 does not
+`git apply` until patch 1/2 adds the import and drops the other
+`fence()` (or the import hunk is adjusted and the `fence` import is
+kept).
+Unresolved: no runtime repro was run here. The ordering claim is backed
+by the current accessors and the arch barrier definitions.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS — standard ring barriers; reviewed
+   by Eliot Courtney; applied by the maintainer. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS — receive path used by GSP
+   boot and RPCs; barriers are absent in this tree.
+3. Important? PASS — device/CPU memory-order bug can corrupt the command
+   stream or let the GSP reuse a buffer still being read. HIGH for Nova,
+   not universal.
+4. Small and contained? PASS — one file, ~20 lines, two helpers.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS as the two-patch series (exact blob
+   match). This diff alone needs the sibling import change or a trivial
+   backport.
+
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It qualifies as a normal bugfix.
+
+**Step 9.4**
+Backport this to 7.3.6 together with patch 1/2, or with the import hunk
+adjusted so `advance_cpu_write_ptr` still compiles. The GSP→CPU bug is
+in this tree, `dma_mb` is already available, and the fix is the correct
+ordering for that ring.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message; Link
+  msgid is `v4 2/2`.
+- [Phase 2] Diff hunks match `gsp_write_ptr` and `advance_cpu_read_ptr`
+  in `drivers/gpu/nova-core/gsp/cmdq.rs`.
+- [Phase 3] `git blame -L 401,456`: lines from `75f6b1de8133e` and
+  `0722567f5085b`; `git log -S dma_mb -- drivers/gpu/nova-core/` empty;
+  `git log --oneline -30 -- drivers/gpu/nova-core/gsp/cmdq.rs` shows no
+  prior barrier fix.
+- [Phase 3] `HEAD:drivers/gpu/nova-core/gsp/cmdq.rs` = `6da728201281`,
+  patch 1’s base blob.
+- [Phase 4] Fetched v4 2/2 raw mail, cover letter, patch 1/2, Eliot
+  Courtney Reviewed-by replies, and Danilo’s “Applied” mail
+  (`9e270c4fd863`, `6cb331644c44` on `drm-rust-next`).
+- [Phase 4] Stable-list search returned no discussion of this fix.
+- [Phase 5] Call chain: `driver_read_area` → `wait_for_msg` →
+  `receive_msg` → `advance_cpu_read_ptr`; callers in `gsp.rs`,
+  `commands.rs`, `sequencer.rs`, `boot.rs`. `CoherentIoBackend::io_read`
+  is `read_volatile` with no barrier.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `git merge-base --is-
+  ancestor` : `6cb331644c44` and `9e270c4fd863` are not in HEAD.
+  `dma_mb` is in `rust/kernel/sync/barrier.rs`.
+- [Phase 6] arm64: `__smp_mb` = `dmb(ish)`, `__dma_mb` = `dmb(osh)`.
+  x86: `__dma_rmb` = compiler barrier, `__smp_mb` = locked add.
+- [Phase 7] MAINTAINERS “CORE DRIVER FOR NVIDIA GPUS [RUST]” status
+  Supported; Kconfig `default n` and “work in progress”.
+- [Phase 8] Failure mode is stale payload or early buffer reuse on the
+  GSP receive ring.
+- UNVERIFIED: no runtime test of the race on hardware.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/nova-core/gsp/cmdq.rs | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index b66751df502c4..29f250e6e64dc 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2141,6 +2141,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x144b, &delay_200_500_e80, "MNE001BS1-4"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1457, &delay_80_500_e80_p2e200, "MNE007QS3-8"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1462, &delay_200_500_e50, "MNE007QS5-2"),
-+	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1465, &delay_200_500_e50, "MNE007QB1-1"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1468, &delay_200_500_e50, "MNE007QB2-2"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x146e, &delay_80_500_e50_d50, "MNE007QB3-1"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x147c, &delay_200_500_e50_d100, "MNE007QB3-1"),
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index bfd61e678802f..14a7113076547 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -2,13 +2,7 @@
+ 
+ mod continuation;
+ 
+-use core::{
+-    mem,
+-    sync::atomic::{
+-        fence,
+-        Ordering, //
+-    },
+-};
++use core::mem;
+ 
+ use kernel::{
+     device,
+@@ -30,6 +24,7 @@ use kernel::{
+         barrier::{
+             dma_mb,
+             Full,
++            Read,
+             Write, //
+         },
+         Mutex, //
+@@ -409,7 +404,12 @@ impl DmaGspMem {
+     //
+     // - The returned value is within `0..MSGQ_NUM_PAGES`.
+     fn gsp_write_ptr(&self) -> u32 {
+-        MsgqTxHeader::write_ptr(io_project!(self.0, .gspq.tx)) % MSGQ_NUM_PAGES
++        let ptr = MsgqTxHeader::write_ptr(io_project!(self.0, .gspq.tx)) % MSGQ_NUM_PAGES;
++
++        // ORDERING: LOAD->LOAD ordering needed to order `gsp_write_ptr` read before data read.
++        dma_mb(Read);
++
++        ptr
+     }
+ 
+     // Returns the index of the memory page the GSP will read the next command from.
+@@ -437,12 +437,11 @@ impl DmaGspMem {
+ 
+     // Informs the GSP that it can send `elem_count` new pages into the message queue.
+     fn advance_cpu_read_ptr(&mut self, elem_count: u32) {
++        // ORDERING: LOAD->STORE ordering needed to order `cpu_read_ptr` write after data read.
++        dma_mb(Full);
++
+         let rx = io_project!(self.0, .cpuq.rx);
+         let rptr = MsgqRxHeader::read_ptr(rx).wrapping_add(elem_count) % MSGQ_NUM_PAGES;
+-
+-        // Ensure read pointer is properly ordered.
+-        fence(Ordering::SeqCst);
+-
+         MsgqRxHeader::set_read_ptr(rx, rptr)
+     }
+ 
 -- 
 2.53.0
 
