@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAB2616EFBD
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D4E6170F8A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAgaF7rf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g687XrVD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C98610F91A;
-	Mon, 21 Dec 2026 17:43:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFE7210F925;
+	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D84A10F91C;
- Mon, 21 Dec 2026 17:43:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F0C9A10F91D
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:43:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6C2B341692;
- Mon, 21 Dec 2026 17:43:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57261F000DA;
- Mon, 21 Dec 2026 17:43:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D5D07441BB;
+ Mon, 21 Dec 2026 17:43:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1391F000DE;
+ Mon, 21 Dec 2026 17:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875000;
- bh=s5yaf1mIc7oDpXJMgQd8qNpE6yN74Xte27k6s7/xPu0=;
+ s=k20260515; t=1797875011;
+ bh=IURDKbpftzpDsT3WM73Ox+5jKPYerFBfdO5lLlmVBNo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kAgaF7rfYZR0vTrj2PsazNMaAWEAHI9I9rGp3yEZu2u2SzfxxMXRf0X3T4JwUP2Q0
- 7z5gerbxvKBgdjvwtkEVss0aetZWJ/HdICG3YYKyZqh/csSo7SKKDn4Lneg0yiSKe2
- JQ9BJqlcWVegYe8tsg8kZRpaNsbMUhSNpvEey+GzafDVgyT20mmzDC60913UJcjEZt
- dtB64ljaM0kRu3iC04OtCZaOKSH08oE0760FbxPi0wW8KosFKemAx0FdcLNrJ5kPNw
- 3tiCyAvR5UeHy+71IY2KyLO+hKuzvTZzEBwhRU/GBiQ8jpTX4TBeFNKh7ppdnThfVd
- abMgLEd/JSw8w==
+ b=g687XrVDiCMziWWng9wtUcjxKdFI63LXrU/7yGIIIdIFCuplbu8FHiNg/7Gy+CWy9
+ 9DDI+5fEO2bXaUuF/WXkCo14AupvozcNbZHWGrzXtraj7YEGQ3gHLRcz4dvRZHsXA1
+ tdqg+Txzd157eS9yLy9n9Rj+wXXoYkrPLQWRyQ9R/2/vKh1MBdQQzPmzBCwGq3kOr/
+ Wiwfg0pqv0Pd65bdQ77us1rrdDb+kaZhjYmJ/jMinQpYRusGosnxemEglEYjUPRj+P
+ FroQP7eh/zYyiY+qh14Pvci57ep4XCogo5Sqpx5aodm+FYFNy2KkclYjeWnZMyF8LE
+ nt9PYmn3Ve9Mg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mangesh Gadre <Mangesh.Gadre@amd.com>, Asad Kamal <asad.kamal@amd.com>,
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Jani Nikula <jani.nikula@intel.com>,
+ Harry Wentland <harry.wentland@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Updated compute partition validation
-Date: Mon, 21 Dec 2026 12:05:00 -0500
-Message-ID: <20261221171316.1184659-985-sashal@kernel.org>
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/edid: Parse HDMI 2.2 FRL rates from the
+ SCDS
+Date: Mon, 21 Dec 2026 12:05:06 -0500
+Message-ID: <20261221171316.1184659-991-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,309 +64,345 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mangesh Gadre <Mangesh.Gadre@amd.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit ae6552ed047ddbbac335179e717e682b12e48695 ]
+[ Upstream commit fa19199dc93ccf09ff5aaee7014f4596280911f8 ]
 
-DPX is only valid partition mode in NPS2.
-Updated check which was making CPX as
-available compute partition mode instead of DPX
+[Why]
+drm_get_max_frl_rate() only decodes Max_FRL_Rate values 1-6, so a sink
+advertising an HDMI 2.2 rate (7, 8 or 9) falls into the default case and
+is reported as having no FRL support at all.
 
-Signed-off-by: Mangesh Gadre <Mangesh.Gadre@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+[How]
+Decode the HDMI 2.2 Max_FRL_Rate values 7, 8 and 9 as 16, 20 and 24 Gbps
+per lane over 4 lanes.
+
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 12d5a58d5bd747da992a04da44cfcaf711c8fef9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6, and it still has the old `soc_v1_0` partition
-checks. This commit corrects them and should be backported here.
+**Backport this commit to the checked-out v7.3.6 tree
+(`1a0388846138e`).** The parser currently turns a valid HDMI 2.2 sink
+capability into zero, which makes the Intel display driver skip Fixed
+Rate Link (FRL) training on an otherwise eligible DisplayPort-to-HDMI
+converter. In a compiled test using the local code, rate code 9 and a 48
+Gbit/s converter produced a zero training limit before the patch and a
+48 Gbit/s limit afterward. That restores use of a link rate this kernel
+already supports. AMD needs a companion change to get the same benefit.
+[Local parser](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6141) ·
+[Intel training decision](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_dp.c:4280)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Updated] [compute partition
-validation on soc v1.0]. The verb is not “fix,” but the body describes a
-wrong mode being accepted.
+- **1.1 Record:** Subsystem `drm/edid`. Action `Parse`. The patch
+  decodes three HDMI 2.2 maximum FRL rates from the Sink Capability Data
+  Structure (SCDS).
+- **1.2 Record:** `Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>`,
+  `Reviewed-by: Jani Nikula <jani.nikula@intel.com>`, `Reviewed-by:
+  Harry Wentland <harry.wentland@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. The message identifies source commit
+  `12d5a58d5bd7`. It has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+  by`, `Link`, or stable `Cc` trailer. [Mainline commit](https://linux.g
+  ooglesource.com/linux/kernel/git/torvalds/linux/%2B/fa19199dc93ccf09ff
+  5aaee7014f4596280911f8)
+- **1.3 Record:** The author identifies a specific failure. An HDMI sink
+  advertising code 7, 8, or 9 gets recorded as supporting zero lanes at
+  zero Gbit/s. The message names the HDMI specification version and
+  supplies no affected kernel version, display model, trace, or hardware
+  test.
+- **1.4 Record:** The subject reads like protocol enablement, but the
+  body describes loss of an existing capability. The local Intel driver
+  confirms the distinction matters because zero suppresses training even
+  at an older, mutually supported rate. [Sink eligibility
+  check](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4248)
 
-**Step 1.2:** Record: Signed-off-by: Mangesh Gadre
-<Mangesh.Gadre@amd.com>; Reviewed-by: Asad Kamal <asad.kamal@amd.com>;
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>. No Fixes:,
-Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of those tags is
-expected for this review and is not a negative signal.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: In NPS2, DPX is the only valid compute partition
-mode. The old check treated CPX as valid and rejected some DPX
-configurations. Symptom is a wrong available-mode set and a successful
-switch into CPX. No stack trace, no version range, no crash text.
+- **2.1 Record:** One file, `drivers/gpu/drm/drm_edid.c`, one hunk, one
+  function, `drm_get_max_frl_rate()`. Twelve insertions and zero
+  deletions.
+- **2.2 Record:** On the normal EDID parsing path, inputs 7, 8, and 9
+  previously reached `default`. The new cases return four lanes at 16,
+  20, and 24 Gbit/s per lane respectively. Codes 0–6 and 10–15 retain
+  their previous results. [Submitted diff](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647724.html)
+- **2.3 Record:** This is a capability-decoding error. The local masks
+  already extract all four bits, so the values reach the switch intact.
+  Both the ordinary FRL field and the Display Stream Compression (DSC)
+  FRL field use this decoder. [Field masks](/home/sasha/linux-
+  cve/include/drm/drm_edid.h:254) · [DSC caller](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6210) · [Ordinary
+  caller](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6304)
+- **2.4 Record:** The change writes constants that fit both existing
+  `u8` outputs. It adds no indexing, hardware access, allocation, or
+  locking. The material risk is how consumers handle a larger maximum.
+  Intel caps it at the converter limit, and AMD’s existing conversion
+  returns zero for the new pairs. [Intel limit](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4189) · [AMD
+  conversion](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1169)
 
-**Step 1.4:** Record: Yes, this is a hidden correctness fix. “Updated
-check which was making CPX available instead of DPX” is a predicate bug,
-not a feature.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the entire local switch to
+  `4499d488f6ee`, “drm/edid: Parse MAX_FRL field from HFVSDB block.” It
+  introduced the HDMI 2.1 decoder, first present in the v5.12 release
+  cycle. The limitation arises when newer sinks use the additional
+  encodings.
+- **3.2 Record:** There is no `Fixes` target. An ancestry check
+  independently confirmed that `4499d488f6ee` is in local `HEAD`.
+- **3.3 Record:** Recent file history includes panel-type parsing
+  (`1258f9c9ff1d`) and a tiled-block bounds fix (`faaa1e115583`).
+  Neither changes this switch. The candidate was submitted as patch 1 of
+  2. [Series cover letter](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647725.html)
+- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
+  Local history includes FRL status polling (`df94112ceebf`) and HDMI
+  DSC capability parsing (`5d7e0cc4afda0`). `MAINTAINERS` identifies
+  reviewers Wentland and Nikula as AMD Display Core and Intel DRM
+  Display maintainers respectively. [AMD maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1112) · [Intel maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:13050)
+- **3.5 Record:** The parser patch has no missing prerequisite. Its
+  companion, `175fcf337795`, changes AMD’s reverse conversion from lane
+  count and rate back to an index. AMD needs that follow-up for end-to-
+  end benefit. The Intel path consumes the parsed numbers directly. [AMD
+  call site](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1217) ·
+  [Intel consumer](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139)
 
-**Step 2.1:** Record: `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` only,
-function `__soc_v1_0_is_valid_mode()`. Mailing-list copy is +5/−3.
-Single-file surgical change.
+### Phase 4 — Mailing-list research
 
-**Step 2.2:**
-- DPX: `num_mem_partitions <= 2 && (num_xcc % 4) == 0` becomes `(num_xcc
-  % 2) == 0`. Even XCC counts pass; counts that are even but not a
-  multiple of 4 (2, 6) newly pass.
-- CPX: previously any `num_xcc > 1` evenly divisible by
-  `num_mem_partitions`. Now also requires `num_mem_partitions` of 1 or 4
-  (NPS1 or NPS4). NPS2 no longer passes.
+- **4.1 Record:** `b4 dig` and its `-a` revision lookup received server
+  errors from lore. The mailing-list archive supplied the original
+  `[PATCH 1/2]`, whose three cases match the commit. Jani Nikula
+  reviewed the patch and Harry Wentland reviewed the series. Neither
+  review raised an objection or requested changes. I found no numbered
+  revision in the material retrieved. [Original
+  submission](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647724.html) · [Nikula’s
+  review](https://mid.mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg648026.html) · [Wentland’s
+  review](https://www.mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647961.html)
+- **4.2 Record:** `b4 dig -w` also failed. Archived thread headers
+  identify Alex Deucher, Harry Wentland, Leo Li and DRM maintainers
+  among the recipients, with `dri-devel` and `amd-gfx` copied. [Archived
+  thread headers](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
+- **4.3 Record:** The cover letter describes the link training below the
+  sink’s capability. I found no independent report identifying a
+  display, measured rate, or affected-user count for this bug. [Author’s
+  account](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647725.html)
+- **4.4 Record:** Patch 2 adds the AMD mappings and three KUnit cases
+  for the reverse conversion. Those cases test AMD’s helper. The parser
+  received separate testing in this review. [Companion
+  submission](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
+- **4.5 Record:** The retrieved reviews contain no stable nomination or
+  objection. Direct stable-archive search was inaccessible, so the wider
+  stable-list discussion remains unverified.
 
-**Step 2.3:** Record: Logic/correctness bug.
-`soc_v1_0_get_xcp_res_info()` already lists CPX as compatible only with
-NPS1 and NPS4. The validator did not. NPS2 therefore kept CPX in
-`avail_xcp_modes` and `soc_v1_0_switch_partition_mode()` accepted it.
-AUTO mode (`__soc_v1_0_get_auto_mode()`) already returns DPX when
-`num_mem_partitions == 2` and that count is not equal to the XCC count,
-but the `% 4` test rejected DPX when the XCC count was not a multiple of
-4.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: The predicates match the existing NPS masks and
-the author’s rule. Scope is one static helper. CPX becomes stricter. DPX
-becomes looser only for even non-multiples of 4. For the XCC counts that
-already advertise DPX (4 and 8, in
-`amdgpu_xcp_update_supported_modes()`), `% 4` and `% 2` are the same, so
-DPX behavior does not change. Regression risk is low. The sysfs writer
-in `amdgpu_gfx_set_compute_partition()` still rejects DPX unless
-`num_xcc % 4 == 0`, so this does not open a new sysfs mode for 6 XCCs.
+- **5.1 Record:** `drm_get_max_frl_rate()` is the only modified
+  function.
+- **5.2 Record:** It has two direct callers,
+  `drm_parse_hdmi_forum_scds()` for the ordinary rate and
+  `drm_parse_dsc_info()` for the DSC rate. `drm_parse_cea_ext()`
+  dispatches both HDMI Forum vendor-specific and sink capability data
+  blocks to the SCDS parser. [CTA dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6516)
+- **5.3 Record:** The modified helper has no callees. Intel multiplies
+  the returned lane count and rate, takes account of an applicable DSC
+  limit, and caps the result at the converter maximum. The local
+  converter decoder returns at most 48 Gbit/s. [Intel
+  calculation](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139) · [Converter
+  capability table](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_dp_helper.c:3684)
+- **5.4 Record:** A DRM master can force a connector probe with
+  `GETCONNECTOR`. Intel’s detect callback reads the EDID, calls
+  `drm_edid_connector_update()`, and reaches the CTA parser. During link
+  setup, `intel_dp_check_frl_training()` skips training if the parsed
+  sink maximum is zero. An ordinary non-master query cannot force that
+  reprobe. [Ioctl gate](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_connector.c:3543) · [Intel EDID
+  update](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:6174) · [Link
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_ddi.c:2708)
+- **5.5 Record:** AMD’s reverse decoder is the matching six-rate
+  assumption. A separate DP diagnostic iterates over the parsed lane
+  count to read per-lane error status. Four is already a supported
+  count, with registers for lanes 0–3. [Error-counter
+  loop](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_dp_helper.c:3955) · [Lane
+  registers](/home/sasha/linux-cve/include/drm/display/drm_dp.h:1378)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame -L 629,662` attributes the whole
-function to `a936896135633` (“drm/amdgpu: Add soc_v1_0_xcp_funcs”,
-Hawking Zhang, 2025-06-06). `git merge-base --is-ancestor` confirms that
-commit is in HEAD. The buggy predicates have not been touched since.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. Its switch goes directly from case 6 to case 0 and
+  `default`. [Local switch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6164)
+- **6.2 Record:** `git apply --check --verbose` accepted the exact
+  candidate hunk at line 6165 with a −29-line offset. No adaptation is
+  needed. The AMD companion also passed a separate applicability check,
+  including its test hunks.
+- **6.3 Record:** Local commit `71b57dd92f94` corrects when Intel should
+  honor a sink’s DSC limit. It leaves the EDID decoder untouched.
+  Inspection and execution of the local parser confirmed the false zero
+  persists.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent `soc_v1_0.c` history is GFX 12.1 bring-up
-(clockgating, VCN, reset, register accessors). `a101cfbd27711` already
-aborts probe when `num_mem_partitions` is 0, so the CPX modulo is not a
-new divide-by-zero fix. `fd25254f0bdd8` only changes where the current
-mode is read. This patch is standalone relative to those commits. It was
-mailed as patch 4/7 of `20260821160541`, mixed with unrelated GFX 12.1
-fixes. It does not depend on them.
+- **7.1 Record:** **IMPORTANT** — shared DRM display capability parsing.
+  The specific impact is limited to display configurations consuming the
+  affected HDMI fields. Both i915 and Xe build the Intel display code
+  traced here. [i915 Makefile](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/Makefile:355) · [Xe
+  Makefile](/home/sasha/linux-cve/drivers/gpu/drm/xe/Makefile:280)
+- **7.2 Record:** The last 20 local DRM commits show active work across
+  several display and GPU drivers. The blame and file history establish
+  that this particular decoder predates that recent activity.
 
-**Step 3.4:** Record: Mangesh Gadre is an amdgpu contributor (PSP, RAS,
-NBIO, SMU). Asad Kamal reviewed it. Alex Deucher applied it. Not a
-drive-by patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: The diff uses only fields and enums already in
-this tree (`num_mem_partitions`, `NUM_XCC`, `AMDGPU_*_PARTITION_MODE`).
-No missing helper. A later series the same day (`20260821161546`) adds
-DPX to the 6-XCC supported-mode mask and then skips that advertisement
-on GC 9.4.3/9.4.4/9.5.0. Those patches sit in `amdgpu_xcp.c`. This
-commit does not need them: `__soc_v1_0_is_valid_mode()` is soc v1.0 / GC
-12.1 only, and those GC versions are not this file.
+- **8.1 Record:** The clearest standalone benefit is for an Intel
+  display driving an affected HDMI sink through an FRL-capable, source-
+  controlled protocol converter. AMD’s Display Core still receives rate
+  index zero with this patch alone.
+- **8.2 Record:** The trigger is deterministic when the sink advertises
+  ordinary rate code 7, 8, or 9. For Intel to start training, the
+  converter must also support source control and the link must be
+  eligible and not already trained. Frequency in deployed hardware is
+  unverified. [Training conditions](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4284)
+- **8.3 Record:** **MEDIUM** — loss of FRL training on a capable display
+  connection. The before/after test demonstrated the wrong decision. It
+  did not establish loss of a particular resolution or refresh rate on
+  physical hardware.
+- **8.4 Record:** **Meaningful benefit for affected users, low backport
+  risk.** The test covered every ordinary and DSC field encoding,
+  including their interaction with Intel’s converter ceiling. For
+  example, code 9 decoded to 96 Gbit/s total while the tested 48 Gbit/s
+  converter still limited the training rate to 48 Gbit/s.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: Posted 21 Aug 2026, Message-ID
-`20260821160541.752029-4-alexander.deucher@amd.com`, subject `[PATCH
-4/7] drm/amdgpu: Updated compute partition validation`. Body matches the
-commit. Reviewed-by was already on the submission. No later revision and
-no NAK in the July–October 2026 amd-gfx archives. It was pulled in `amd-
-drm-next-7.4-2026-09-10` (10 Sep 2026).
+- **9.1 Record:** Evidence for backporting includes a reproducible false
+  zero, an existing training path affected by it, bounded downstream
+  behavior, maintainer review, and a clean apply. The limitation is
+  AMD’s need for patch 2. Physical-link behavior, deployment prevalence,
+  and complete archive history remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**Step 4.2:** Record: Sent by Alex Deucher. Reviewed-by Asad Kamal. No
-public thread replies beyond that.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Compiled local parser and
+consumer checks passed before and after applying the hunk to a temporary
+copy. |
+| Fixes a real user-affecting bug | PASS | A valid sink maximum
+currently suppresses an existing Intel FRL training path. |
+| Important issue | PASS | Functional loss of a supported display-link
+mode, with medium severity. |
+| Small and contained | PASS | Twelve added lines in one switch. |
+| No new feature or API | PASS | Corrects the maximum supplied to
+existing consumers. The patch introduces no interface or link-training
+mechanism. |
+| Applies to this checkout | PASS | Exact patch accepted with a line
+offset only. |
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report. The bug is
-described by the hardware owner.
+- **9.3 Record:** No exception is needed. This qualifies as a display
+  interoperability fix under the ordinary stable bug-fix rule.
+- **9.4 Record:** Backport the parser change to v7.3.6 on its standalone
+  Intel merit. Include `175fcf337795` to carry the correction through
+  AMD’s separate conversion.
 
-**Step 4.4:** Record: Same-day follow-ups “add DPX mode for 6-XCC
-configuration” and “skip DPX mode for unsupported GC parts” build on the
-`% 2` check. They are not required for the NPS2/CPX rejection, and they
-do not change this function.
+### Verification
 
-**Step 4.5:** Record: No stable-list discussion. The 7.4 pull lists it
-under new amdgpu partitioning work, not as a stable nomination. `b4 dig`
-was not run: the commit is not an object in this checkout, so there is
-no local SHA to match.
-
-## Phase 5: Call chain
-
-**Step 5.1:** Record: `__soc_v1_0_is_valid_mode()` only.
-
-**Step 5.2:** Record: Called from
-`__soc_v1_0_update_available_partition_mode()` (builds
-`avail_xcp_modes`, shown by `available_compute_partition`) and from
-`soc_v1_0_switch_partition_mode()` (rejects the request with `-EINVAL`).
-The switch runs from `amdgpu_gfx_set_compute_partition()` (root sysfs
-`current_compute_partition`) and from `gfx_v12_1_cp_resume()` when the
-queried mode is unknown, using `amdgpu_user_partt_mode` (default AUTO).
-
-**Step 5.3:** Record: On a passing check the switch locks KFD, calls
-`amdgpu_xcp_pre_partition_switch()` (which runs
-`amdgpu_amdkfd_device_fini_sw()`), then
-`imu_v12_1_switch_compute_partition()` → `psp_spatial_partition()`. The
-PSP return value is ignored. The driver then re-inits XCP and KFD in the
-requested geometry.
-
-**Step 5.4:** Record: Reachable from root sysfs and from device init.
-Not an unprivileged syscall. Selecting CPX in NPS2 is not a harmless
-rejected ioctl: KFD is torn down and brought back in CPX while memory
-stays in NPS2.
-
-**Step 5.5:** Record: `aqua_vanjaram` (GC 9.4.x / 9.5.0) has its own
-validator and still uses `(num_xcc % 4) == 0` for DPX. This patch does
-not change that file. GC 9.5.0 CPX-in-NPS2 support that already went to
-stable stays untouched.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The old predicates are at `soc_v1_0.c`
-lines 639–656. The bug has been in this tree since the June 2025 xcp-
-callback commit.
-
-**Step 6.2:** Record: Clean apply. The mailed diff’s removed lines match
-this file exactly. No conflicting edit to the function.
-
-**Step 6.3:** Record: `git log --grep='compute partition' --
-drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` shows reporting and init fixes
-only. Nothing equivalent to this validator change is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM amdgpu, soc v1.0 / GC 12.1 compute
-partitioning (Instinct-class multi-XCC). Criticality: IMPORTANT for
-users of that GPU, peripheral for everyone else.
-
-**Step 7.2:** Record: The file is actively developed in this tree
-(clockgating, VCN, reset, partition reporting). The validator itself has
-been unchanged since it was added.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. GC 12.1 / soc v1.0 only. Other
-AMD GPUs use `aqua_vanjaram.c`.
-
-**Step 8.2:** Record: Trigger is NPS2 (a normal memory mode on these
-parts) plus either an explicit CPX switch or AUTO/DPX when the XCC count
-is not a multiple of 4 and the current mode is unknown. Root or the
-module parameter can trigger the switch. Not unprivileged.
-
-**Step 8.3:** Record: Failure mode is a wrong spatial partition: KFD is
-reinitialized with CPX geometry against NPS2 memory, or, for a non-
-multiple-of-4 XCC count, AUTO→DPX returns `-EINVAL` from
-`gfx_v12_1_cp_resume()` and the device does not finish init. Severity
-HIGH for that GPU. No oops, hang, or memory-safety bug was demonstrated
-in the commit or the code.
-
-**Step 8.4:** Record: Benefit is high for GC 12.1 NPS2 users (the
-validator stops programming an unsupported mode and allows the DPX mode
-AUTO already chooses). Risk is low: one predicate, stricter CPX, DPX
-unchanged for 4- and 8-XCC parts that already support it.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real mode bug, matches the NPS mask already in
-`soc_v1_0_get_xcp_res_info()`, wrong mode is actually programmed through
-PSP and KFD, tiny and reviewed, code is in v7.3.6 and the patch applies
-cleanly, same class of fix AMD has sent to stable for older GC parts.
-Against: no crash report, root-only trigger, the `% 2` half is also what
-a later 7.4 patch uses to advertise 6-XCC DPX. That follow-up is not
-required here and does not make this commit unsafe on GC 12.1.
-Unresolved: no upstream SHA in this clone, so `b4 dig` was not run; no
-public confirmation that a 2-XCC NPS2 SKU exists (AUTO would return CPX,
-and this patch would reject it).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Predicate matches the in-file NPS
-   policy and was reviewed by Asad Kamal and applied by Alex Deucher. No
-   separate Tested-by.
-2. Fixes a real bug that affects users? PASS. NPS2 accepts CPX and can
-   reject DPX.
-3. Important? PASS. Unsupported partition reprogramming of a multi-XCC
-   GPU, and possible failure of device init. Not a security bug.
-4. Small and contained? PASS. One function, about eight lines.
-5. No new features or APIs? PASS. No new sysfs, ioctl, or mode value. It
-   changes which existing modes the validator accepts.
-6. Applies to this tree? PASS. Old lines are present and unchanged.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4:** Backport it. v7.3.6 contains the broken check, the fix is
-self-contained, and selecting the mode it currently allows tears down
-KFD and reprograms the GPU.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by Asad Kamal, SOB Mangesh Gadre and Alex Deucher; no Fixes/Reported-
-  by/Cc stable
-- [Phase 2] Diff compared with `soc_v1_0.c:629-662`: DPX `% 4` → `% 2`;
-  CPX limited to 1 or 4 memory partitions
-- [Phase 2] `soc_v1_0_get_xcp_res_info()` CPX mask is NPS1|NPS4 only;
-  DPX mask is NPS1 only in this tree
-- [Phase 2] `amdgpu_xcp_update_supported_modes()`: DPX is in the mask
-  only for 4 and 8 XCCs; both are divisible by 4 and by 2
-- [Phase 3] `git blame -L 629,662`: introduced by `a936896135633`
-  (2025-06-06); `git merge-base --is-ancestor` true
-- [Phase 3] `git log --grep='compute partition' -- soc_v1_0.c`: no
-  equivalent validator fix; `a101cfbd27711` is a separate zero-divisor
-  guard
-- [Phase 4] August 2026 amd-gfx archive: Message-ID
-  `20260821160541.752029-4-alexander.deucher@amd.com`, patch 4/7, same
-  diff; no replies or NAKs in July–October archives
-- [Phase 4] Follow-ups in series `20260821161546`: 6-XCC DPX
-  advertisement and a GC 9.4.3/9.4.4/9.5.0 skip, both in `amdgpu_xcp.c`,
-  not required by this function
-- [Phase 4] Listed in the 10 Sep 2026 drm-next-7.4 pull; no stable
-  nomination found
-- [Phase 4] UNVERIFIED via `b4 dig`: commit object is not in this
-  checkout
-- [Phase 5] Callers: update of `avail_xcp_modes` and
-  `soc_v1_0_switch_partition_mode()`; sysfs in `amdgpu_gfx.c`; init in
-  `gfx_v12_1_cp_resume()`; PSP submit ignores its return after KFD fini
-- [Phase 6] `git describe HEAD` = v7.3.6; old checks still at lines 640
-  and 655–656; clean context match
-- [Phase 8] Failure mode verified as bad partition programming /
-  `-EINVAL` on init, not as an oops
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and `git show` for `12d5a58d5bd7`.
+Checked author, intent, trailers, and the corresponding mainline commit
+`fa19199dc93c`. |
+| 2 | Inspected the hunk and `--numstat`, compared patch IDs, and read
+the local masks, output types, and switch. Both commit forms yielded
+patch ID `0751f9c35a91665dc4564cc998d77c794448675d`. |
+| 3 | Ran line-limited blame, inspected the introducing commit, and
+checked ancestry against `HEAD`, v5.11, v5.12-rc1 and v5.12. Ran path-
+limited file, author, function-name, and FRL history searches. Checked
+reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, retried it with external access, and ran `-a` and
+`-w`. Lore returned server errors. Subject, author, revision, and stable
+searches recovered the original posting, cover letter, recipients, and
+both reviews through archive mirrors. A complete revision or stable-
+discussion record could not be verified. |
+| 5 | Searched callers and field readers with `git grep` and `rg`. Read
+the probe callbacks, CTA and DSC dispatch, Intel training gate and
+ceiling, AMD conversion, and DP diagnostic loop. |
+| 6 | Checked `git describe`, `HEAD`, the Makefile, file history,
+related commit `71b57dd92f94`, and the exact local source. Ran
+independent dry applications of both patches. The candidate was applied
+only to a temporary source copy for testing. |
+| 7 | Inspected the last 20 path-limited DRM commits and the Intel
+driver build files. |
+| 8 | Compiled the extracted local SCDS and DSC parsers, Intel
+capability helpers and limit expression, and AMD conversion with host
+`cc`. Each build passed **3,584 combinations**: 16 ordinary codes × 16
+DSC codes × 2 converter DSC states × 7 converter ceilings. With code 9
+and a 48 Gbit/s converter, Intel eligibility changed from false to true
+and the limit from 0 to 48. AMD’s index remained zero. No physical
+display, full kernel build, or hardware link training was tested. |
+| 9 | Compared the verified behavior, diff size, test coverage,
+companion scope, and applicability against the checked-out stable rules.
+|
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/drm_edid.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 1918313d14960..7ae41592eba9c 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -637,7 +637,7 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	case AMDGPU_SPX_PARTITION_MODE:
- 		return adev->gmc.num_mem_partitions == 1 && num_xcc > 0;
- 	case AMDGPU_DPX_PARTITION_MODE:
--		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 4) == 0;
-+		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 2) == 0;
- 	case AMDGPU_TPX_PARTITION_MODE:
- 		return (adev->gmc.num_mem_partitions == 1 ||
- 			adev->gmc.num_mem_partitions == 3) &&
-@@ -652,8 +652,10 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 		 * (num_xcc % adev->gmc.num_mem_partitions) == 0 because
- 		 * num_compute_partitions can't be less than num_mem_partitions
- 		 */
--		return ((num_xcc > 1) &&
--		       (num_xcc % adev->gmc.num_mem_partitions) == 0);
-+		return (adev->gmc.num_mem_partitions == 1 ||
-+			adev->gmc.num_mem_partitions == 4) &&
-+		       (num_xcc > 1) &&
-+		       (num_xcc % adev->gmc.num_mem_partitions) == 0;
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index 85d1b4e849768..5659d9d134ccd 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -6165,6 +6165,18 @@ void drm_get_max_frl_rate(int max_frl_rate, u8 *max_lanes, u8 *max_rate_per_lane
+ 		*max_lanes = 4;
+ 		*max_rate_per_lane = 12;
+ 		break;
++	case 7:
++		*max_lanes = 4;
++		*max_rate_per_lane = 16;
++		break;
++	case 8:
++		*max_lanes = 4;
++		*max_rate_per_lane = 20;
++		break;
++	case 9:
++		*max_lanes = 4;
++		*max_rate_per_lane = 24;
++		break;
+ 	case 0:
  	default:
- 		return false;
- 	}
+ 		*max_lanes = 0;
 -- 
 2.53.0
 
