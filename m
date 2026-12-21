@@ -2,81 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239D4606A338
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:07:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF858606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J9sin52w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntRA0ruk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 960C510E246;
-	Mon, 21 Dec 2026 06:07:29 +0000 (UTC)
-Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 415DB10E012
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:07:23 +0000 (UTC)
-Received: by mail-oo2-f9.google.com with SMTP id
- 006d021491bc7-720041f1898so1268959eaf.0
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:07:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797833242; x=1798438042; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=fdSJcf0hsFNF0yw9jcAtOCpA8yNGbzPlqDgiurC+k0c=;
- b=J9sin52w+GBykKz0pZGv9nP/0facN5GRcZuQyg3Zz8osFaeNzUWVqBxpArLbjNVTW7
- nQTiyMLm7UNag4J64SOg3SgJFXkNaJxm/1dF5EatCxyZeRMB6cp7ELN79Mk4oxLwKjew
- eZKWqi8q5tTbrqmOaROiYTIIt/hxL4tZ8QZvvjdvWNrZWwn78qaRPezVRIQuRzd33/Pk
- mEfuI5SuLOU3u/LxOcVOQ1rKQFFOWPrQqV38yJ1cOXPNM4atT+7fUEw7xeSx89sFJpMC
- Bcs52e8Dx/pURfszcw+032fwFGJdtwEr0HYfNC9TlWS3xuGWB2zIQ+l84BY3SmxOHQW0
- pUBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797833242; x=1798438042;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=fdSJcf0hsFNF0yw9jcAtOCpA8yNGbzPlqDgiurC+k0c=;
- b=2pT6n+y4O1FTx9hQW1zzV7N+WPNF/AUuE1PG0UhJDeoxHkGNhP/cznFlX9W6lq9HBV
- p9yNxUTgxjE9q3EmTiEg5Q6t+9cguqIoWfQgCLXzP61U2WXc4eDjpc3pR6LAggqIhVkA
- eYJVZ+eCRnJ3s7PaT6+of8xfrrElOVsOORFTBILmYscGCXtxotoG6TAmVGxi9v+U02Ha
- NmBbsxEBNNU7eed9rWW2koKijQ/DzmLNyeRhG0ah615j3bTJvcSF8mwIhWBBR2Fz1P3m
- 9W2lmnLMZncHekvMTArBVtKy4/rY49XX8rloms/slUkJHF3IkLxmw51Hw9JY79dFakHT
- V+EA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFjGjonqJhfUyiiorR9nl67jLOW8QyG6FseWNto/zPStgQVQThIAmq1F8rg6mwohQhhxU4yPvx9t2o=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH+QpSKe4XWBl4iP2BxP33lMO777BIBtbhtjbvdxsqW61GGEpoR
- yB6GFmTqZgVU4aC08J/8n29XCnTKYb+uOFPxpcV8hHWBHZgWiiBFFd5VmG8vElTbgEM=
-X-Gm-Gg: AZFdTZfH7IHwzRcKP6jXVqWA6Z4LdJu8GqZHRL2d67ZiD0lvae1kggGVS87xz6iLwHj
- 2fRdbne2WsedrMCW34PpVtp0wgrtPawVIxCb83Fe/3F15hXXhK0UucYMpS0/gtYneNh8/XrUX5L
- G4LjKHryZ3zJjNP34wxkf/MN3UDOTXAlFLW7W7uy6/hwZliKVGsa++3nPIOkzR0o4tXL1B80UOy
- +TajlvdEpvixcFiL8aneRNCnXLQfSJJtE9ZFG1p2zRbkPmICwSgUXq5n0cEzqYDni9mSTQS/5WC
- 7a8Xz9qZcfA29huW6SPSTQRjSutr1iastCFRm58bF0Q0ZbFC8memSUEOcxEh127uSUtG9N4BPLe
- 2VeAxan918H7VAQr0DgQ6b+o/csi3h/5yWLDlnN3p8jcumcvUryqm6B2QGmQMZaKoucQMVgOg1T
- 3v2gAgvD/ATkgwKIUJoaZ4aaQHzJ7cdnf5jxpLmbmIV4GmjW0kchjlUPsRBPjReCyjHPB9YCmZV
- 3urMI6+ulPFekS3UVsmjAulizrp7d5Rs5R3Bl7N1GpOC+KZi1M/2v/ug3aSGcofILt/W4eBMOZ/
- 2PPBNyeJSfuADpl554EPRo8pDx1d9ntsXiauOmpa+VLsY3Nnrtokp2L+VQ==
-X-Received: by 2002:a05:6820:c746:b0:71b:87e7:4f61 with SMTP id
- 006d021491bc7-72ec7f9d0f4mr3655639eaf.44.1797833242468; 
- Sun, 20 Dec 2026 22:07:22 -0800 (PST)
-Received: from [192.168.0.118] ([50.26.120.197])
- by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-732d3ee8ac4sm2301395eaf.8.2026.12.20.22.07.20
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 20 Dec 2026 22:07:22 -0800 (PST)
-Message-ID: <58dc189a-b26c-4963-b6e8-3870c093f5f4@gmail.com>
-Date: Mon, 21 Dec 2026 00:07:20 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9819C10E1C9;
+	Mon, 21 Dec 2026 06:16:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E8ADC10E012;
+ Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 85FD7404A1;
+ Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445701F000DC;
+ Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797833795;
+ bh=w3FRWVSth0PFmynEICv2Yo2wM5xIeKM8uEcKqw+nDqI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ntRA0rukNA8fsZWaUB6zUP37pGn6WTc6WtpI9B0IF39LZEWR0vf1rMgzMbhBixgJQ
+ gg9vtNTi1IqMYCuzDZArSGUCd6f1CjmGG/bLo/J4X8Hfa3YDOwwQ1Y/FAoDlIlDfeL
+ JLI/Z34lqrb6TCEh7gC6auJ1EF+ul7c36Q4zYxuEncqR8CihQy86ECqXu2yb/iWDhF
+ G26pMoXHNStws0noUEfnlCHEmhtJ/zadvYvuaFMQSa4fAsVegcbFMIS2aMosFEP3mW
+ o3FiqA5bncW4yLMkqtb2Yuz/8VZUY8Pv+lTy0U+A0TscgFiD4qm6S1NOwfujOcnJat
+ BWNYdCFEgCfzw==
+Message-ID: <sashiko-outbox-281011@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/2] drm/edid: prefer the highest vrefresh native
+ mode for adaptive sync panels
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
+ <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
- on resume
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
- <sashiko-outbox-280994@kernel.org>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <sashiko-outbox-280994@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 06:16:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,47 +52,156 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These are the trade-offs from the cover letter.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/edid: edid_prefer_displayid_mode() scans non-descriptor
+  modes
+- [Medium] drm/edid: invalid preferred mode short-circuits
+  edid_prefer_displayid_mode()
+--
 
- > [Severity: Medium]
- > As reported by Priyank Rathod on v2 [1], does returning here on a 
-non-port
- > Requester ID or breaking out after STALE_ROOT_PME_TRIES leave
- > PCI_EXP_RTSTA_PME stuck asserted?
+commit ab2115e62e35f8b59532d3bc8dcd5687632cb7d1
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-Without this patch, a PME behind the stale one isn't serviced either, so 
-this isn't a regression. In testing the promoted PME always had the 
-port's Requester ID, and the retry limit was never hit. Handing other 
-PMEs to the PME driver would need data->lock, i.e. a PME driver change.
+drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
 
- > [Severity: Medium]
- > Can clearing PCI_EXP_RTSTA_PME when the Requester ID matches the Root 
-Port
- > silently drop wakeups from downstream conventional PCI devices?
+This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE EDID
+quirk for several eDP panels so that mode probing promotes the highest
+refresh rate mode matching the preferred mode's resolution to be
+preferred, covering both base EDID detailed timings and DisplayID
+timings.
 
-00:01.1 only has a PCIe link to the GPU, so there are no conventional 
-PCI devices directly below it, and the quirk only applies to [1022:14ed].
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b57a193df391e..193003ce8c472 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
 
- > [Severity: Medium]
- > As reported by Priyank Rathod on v2 [1], can pcie_clear_root_pme_status()
- > here race with pcie_pme_work_fn() and wipe out a newly promoted 
-downstream
- > PME?
+[ ... ]
 
-This needs a real PME to arrive during the port's resume while a stale 
-one is queued; at worst it's delayed until the device resends it.
+> @@ -3139,6 +3149,236 @@ static void edid_fixup_preferred(struct drm_conne=
+ctor *connector)
 
-Let me know if I'm wrong about any of this. Feels like I can't ever 
-fully satisfy Sashiko ;D
+[ ... ]
 
-Best Regards,
-Ryan Brue
+> +static void edid_prefer_displayid_mode(struct drm_connector *connector,
+> +				       struct drm_display_mode *newmode)
+> +{
+> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL;
+> +
+> +	if (!newmode)
+> +		return;
+> +
+> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
+> +			preferred_mode =3D cur_mode;
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (!preferred_mode) {
+> +		struct drm_display_mode *best =3D NULL;
+> +
+> +		/* Honour a valid DisplayID preferred flag, but never fabricate
+> +		 * a preferred mode the EDID did not ask for.
+> +		 */
+> +		if (!(newmode->type & DRM_MODE_TYPE_PREFERRED) ||
+> +		    !mode_is_valid_timing(newmode)) {
+> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +			return;
+> +		}
+> +
+> +		/* Modes added before this one may include a higher refresh
+> +		 * rate timing of the same resolution; prefer the highest one
+> +		 * instead of the first DisplayID preferred flag.
+> +		 */
+> +		list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> +			if (cur_mode->hdisplay !=3D newmode->hdisplay ||
+> +			    cur_mode->vdisplay !=3D newmode->vdisplay)
+> +				continue;
+> +
+> +			if (!mode_flags_match(cur_mode, newmode))
+> +				continue;
+> +
+> +			if (!mode_is_valid_timing(cur_mode))
+> +				continue;
+> +
+> +			if (!best || mode_vrefresh_gt(cur_mode, best))
+> +				best =3D cur_mode;
+> +		}
+> +
+> +		if (best && mode_vrefresh_gt(best, newmode)) {
+> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +			best->type |=3D DRM_MODE_TYPE_PREFERRED;
+> +		}
+> +		return;
+> +	}
+
+[Severity: Medium]
+Can this loop promote a non-descriptor mode over a DisplayID detailed
+timing descriptor?
+
+By the time add_displayid_detailed_modes() runs in
+_drm_edid_connector_add_modes(), connector->probed_modes already holds
+CVT, standard, established, CEA, and alternate CEA modes.
+
+If the base EDID block marked no preferred mode, scanning all of
+probed_modes here can strip DRM_MODE_TYPE_PREFERRED from the DisplayID
+timing and promote a higher-refresh non-descriptor mode (such as an
+alternate CEA mode) with incompatible blanking for a fixed-mode eDP panel.
+
+> +	if (!mode_is_valid_timing(preferred_mode)) {
+> +		/* The current preferred mode is invalid and will be pruned
+> +		 * later; keep a valid DisplayID preferred flag so that the
+> +		 * connector does not end up without a preferred mode.
+> +		 */
+> +		if (!mode_is_valid_timing(newmode))
+> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +		return;
+> +	}
+> +
+> +	/* The quirk overrides the DisplayID preferred flag with the highest
+> +	 * refresh rate fixup, drop the flag from the incoming mode.
+> +	 */
+> +	newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +
+> +	if (newmode->hdisplay !=3D preferred_mode->hdisplay ||
+> +	    newmode->vdisplay !=3D preferred_mode->vdisplay)
+> +		return;
+> +
+> +	if (!mode_flags_match(newmode, preferred_mode))
+> +		return;
+> +
+> +	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_m=
+ode))
+> +		return;
+
+[Severity: Medium]
+Does leaving DRM_MODE_TYPE_PREFERRED on an invalid preferred_mode
+short-circuit every subsequent DisplayID timing?
+
+Because edid_prefer_displayid_mode() stops at the first
+DRM_MODE_TYPE_PREFERRED entry in connector->probed_modes, an invalid base
+EDID mode (e.g. hsync_start > hsync_end after drm_mode_detailed() clamps
+hsync_end) stays at the head and hits this early return for every timing.
+
+As a result, higher-refresh DisplayID modes are never promoted, multiple
+DisplayID modes can keep DRM_MODE_TYPE_PREFERRED, and drivers that read
+probed_modes before basic validation prunes invalid modes (such as
+intel_panel_add_edid_preferred_mode()) still select the invalid base mode.
+
+Also, the !mode_is_valid_timing(preferred_mode) check below is dead code
+because this branch already returned on the same condition.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4361f6687ba52b1ec24=
+8eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D1
