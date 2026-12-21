@@ -2,42 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D457606CC6E
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F9360777A0
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brxu+VDI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8cevKEZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD2FE10F81F;
-	Mon, 21 Dec 2026 17:19:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D30B10F824;
+	Mon, 21 Dec 2026 17:19:29 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D54D10F815;
- Mon, 21 Dec 2026 17:19:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE03410F820
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:19:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 44772422B0;
- Mon, 21 Dec 2026 17:19:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946E21F000D9;
- Mon, 21 Dec 2026 17:19:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B4540404D9;
+ Mon, 21 Dec 2026 17:19:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4311F008B4;
+ Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873554;
- bh=QWOItC9FoRfU9oxm+h9fsk7rbINEvrFMQIoMaesc5eA=;
+ s=k20260515; t=1797873560;
+ bh=1L/lAxMq8d4O3jme4r+35Wwpm4YUmslR0yS8KUN2HD4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=brxu+VDIV5/+MUi1SPe6r/ITfvajjvXCa4VKii77a2p2hpLXYgADuvGZmYK3I2d6n
- LQm7tdOulubAgVqiXlI05UdfcuwjnS2mOCSln7f/y3TjEM2fYIomtzS3s+c/jR5B4m
- YRyZSm+xkXgSjbuYCdvS1rkdUE5D+nQRl0/JiturrT/ZxpBgXJ3nUptZH+ut7R3RDJ
- q0CwaVXhnm6NnYdRStDw+OtSMnJMxwCXQUH3RZV3+l4lS4G15DauU87fJBzHkMp5I6
- Xnm0bt82r+WW6QU0ZXz29NNZfQZFU+/5j8dQHbnEZepcUzUaVLSF4iEx0BtlNt0CVr
- Ks6ibEd4CJfvg==
+ b=g8cevKEZCLsdCF8Ktjx6quwhuORK6pxWDfZF1gKnLpFTPn2Em0rIhGmwKIvQHd5vc
+ Y26yelBL2jeY/3gmOaSuT1UeTyV+Kqh/OaepAn1U9ajA1TbMZy17K6qzX012YVsisW
+ dBjQKpdEN51WKrge/2tE7yR9CLxFg8cKY5ctpvanDoLV5DMiKWvc3uT7rJxal74xlg
+ EJuZlVc/Zp3IRIBSWrbNi0cQPLsRKOA4Su+Ag5H6WIH4O1yd1OgBnDWvQyNjwru1il
+ rWctow7o8EHIr+WinBT95DMa5exyAvoh+ETWUZp2cWwd5iD5u99kuE3TApV1SFzzfH
+ 2LfCg6/1nZAhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lijo Lazar <lijo.lazar@amd.com>, Mukul Joshi <mukul.joshi@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix kfd device lock during partition
-Date: Mon, 21 Dec 2026 11:51:47 -0500
-Message-ID: <20261221171316.1184659-192-sashal@kernel.org>
+Cc: Simon Wright <simon@symple.nz>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Igor Paunovic <royalnet026@gmail.com>,
+ Christian Hewitt <christianshewitt@gmail.com>,
+ Heiko Stuebner <heiko@sntech.de>, Sasha Levin <sashal@kernel.org>,
+ andrzej.hajda@intel.com, neil.armstrong@linaro.org, robert.foss@linaro.org,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/bridge: dw-hdmi-qp: use
+ drm_hdmi_acr_get_n_cts() helper for audio N/CTS
+Date: Mon, 21 Dec 2026 11:51:50 -0500
+Message-ID: <20261221171316.1184659-195-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -59,553 +63,640 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: Simon Wright <simon@symple.nz>
 
-[ Upstream commit 09b336c57518f363eeca7d1e2f8da041fcb613ae ]
+[ Upstream commit a9f09b5ea0c3db1e2d4c0f8d3ebdd612d8aa0366 ]
 
-The compute partition switch locked the kfd device, freed it during the
-pre-switch teardown, and then unlocked at the end - by which point
-adev->kfd.dev referenced the newly reinitialized device, so the unlock
-landed on the wrong object and the per-device lock was never balanced.
+dw_hdmi_qp_set_sample_rate() open-coded its own N and CTS lookup
+tables and search/compute helpers, but it lacked the out-of-table
+CTS fallback needed by strict HDMI sinks at TMDS rates not in the
+table.  The original LG G3 OLED audio mute (linux-rockchip 070633)
+was caused by dw_hdmi_qp_find_cts() returning 0 at 185.625 MHz,
+leaving AUDPKT_ACR_CTS_OVR_EN clear and falling back to the
+controller's internal CTS auto-measurement, which produces incorrect
+timing on the wire at out-of-table rates.
 
-Add a dedicated prepare function to unwind and clean up kfd device.
-Don't use the global lock during teardown. A new device is created after
-partition switch; hence there is no need to do 'unlock' on a different
-object after the switch.
+The shared drm_hdmi_acr_get_n_cts() helper in
+drivers/gpu/drm/display/drm_hdmi_helper.c already implements the
+correct behaviour: it has the HDMI 1.4b spec N/CTS tables, and for
+TMDS rates not in the table it computes CTS = (TMDS * N) / (128 * Fs)
+inline (the canonical HDMI spec formula).  It is already used by
+drivers/gpu/drm/msm/hdmi/hdmi_audio.c.
 
-User is not supposed to run any process on the device during partition
-switch. Keep acquire/release semantics for init_complete so that the
-device remains unavailable for a process till its reinitialization is
-complete.
+Convert dw_hdmi_qp_set_sample_rate() to call the helper.  This
+removes ~200 lines of open-coded tables and search functions
+(dw_hdmi_qp_find_n, _compute_n, _find_cts, _audio_math_diff,
+_match_tmds_n_table, common_tmds_n_table[], common_tmds_cts_table[])
+and fixes the strict-sink audio mute as a side effect of using the
+helper's complete N+CTS path.
 
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Tested on R76S (RK3576) running Linux 7.0.1, against the LG G3 OLED
+(the sink that originally reported the mute in linux-rockchip
+070633) at four TMDS rates spanning HDMI 1.4 and HDMI 2.0:
+
+  TMDS         Mode              Audio with v3
+  148.5 MHz    1080p60   8-bit   plays
+  185.625 MHz  1080p60  10-bit   plays
+  297 MHz      1080p100  8-bit   plays
+  594 MHz      3840p60   8-bit   plays
+
+Without this change, the LG G3 mutes audio at 185.625, 297, and
+594 MHz (every rate outside dw-hdmi-qp's open-coded CTS table,
+which contained only 148.5 MHz and below).  With this change,
+drm_hdmi_acr_get_n_cts() supplies the correct CTS at every rate --
+table-canonical at 148.5 / 297 / 594 MHz, and computed via the
+HDMI 1.4b formula at 185.625 MHz.  The 148.5 MHz row is a
+regression check confirming the in-table path is unchanged.
+
+The Kogan KALED43XU9210STA (a permissive HDMI 2.0 sink that plays
+audio at all rates with or without this change) was used as a
+no-regression control: audio plays at 594 MHz with v3 loaded.
+
+The open-coded N table in dw-hdmi-qp included optimised N values
+for some TMDS rates that are not in the helper's table (e.g.
+various non-CEA rates between 28-162 MHz).  For those rates the
+helper's fallback returns N = 128 * Fs / 1000, which is the same
+value dw_hdmi_qp_compute_n() returned when no table optimisation
+was needed; no audio regression has been observed at the rates
+tested above.
+
+Reported-by: Simon Wright <simon@symple.nz>
+Closes: https://lore.kernel.org/linux-rockchip/ME3P282MB21960D9D68BFF520316BDFCEA83E2@ME3P282MB2196.AUSP282.PROD.OUTLOOK.COM/
+Suggested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Suggested-by: Jonas Karlman <jonas@kwiboo.se>
+Assisted-by: Claude:claude-opus-4-7
+Signed-off-by: Simon Wright <simon@symple.nz>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, both HDMI controllers
+Tested-by: Christian Hewitt <christianshewitt@gmail.com>
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://patch.msgid.link/86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `09b336c57518` to the checked-out v7.3.6 tree.** A successful
-compute-partition switch can leave two KFD counters at `-1`. Teardown
-decrements the global suspend counter even though the switch acquired
-only a per-device lock. After reprobe, the switch decrements the
-replacement device’s counter, which started at zero. The next KFD
-suspend can consequently skip process suspension. The patch fixes both
-accounting errors, applies cleanly, and builds against this checkout.
-[Local counter implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1124) · [Upstream diff](http
-s://git.kernel.org/linus/09b336c57518f363eeca7d1e2f8da041fcb613ae)
+The DW HDMI QP audio path in this 7.3.6 tree still programs N from a
+private table and leaves CTS override off for every TMDS rate above
+148.5 MHz. That is what mutes HDMI audio on strict sinks at ordinary
+modes such as 1080p60 10-bit, 1080p100, and 4K60. The helper this commit
+switches to is already built and exported here, and the patch applies
+with only a two-line offset.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu`, action `Fix`. The claimed intent
-is to correct KFD device locking across a compute-partition switch. |
-| 1.2 Tags | `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>`,
-`Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`, `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. These are the complete trailers. |
-| 1.3 Body | The author describes locking one KFD device, destroying it,
-then unlocking its replacement. The proposed fix separates partition
-teardown from driver removal and publishes the replacement’s readiness
-before a process can bind to it. The message gives no affected release,
-observed crash, or test result. |
-| 1.4 Hidden fix | The lock fix is explicit. Inspection also establishes
-a concrete consequence of the global decrement that the message does not
-spell out: it changes when suspend and resume act on KFD processes. |
+**Step 1.1.** Record: [drm/bridge: dw-hdmi-qp] [use] [replace the open-
+coded audio N/CTS lookup with `drm_hdmi_acr_get_n_cts()`]. The subject
+does not say “fix”, but the body describes a sink mute caused by a
+missing CTS value.
 
-## Phase 2 — Diff analysis
+**Step 1.2.** Record:
+- Reported-by: Simon Wright <simon@symple.nz>
+- Closes: https://lore.kernel.org/linux-rockchip/ME3P282MB21960D9D68BFF5
+  20316BDFCEA83E2@ME3P282MB2196.AUSP282.PROD.OUTLOOK.COM/
+- Suggested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Suggested-by: Jonas Karlman <jonas@kwiboo.se>
+- Assisted-by: Claude:claude-opus-4-7
+- Signed-off-by: Simon Wright <simon@symple.nz>
+- Tested-by: Igor Paunovic <royalnet026@gmail.com> (RK3588 Orange Pi 5
+  Plus, both HDMI controllers)
+- Tested-by: Christian Hewitt <christianshewitt@gmail.com>
+- Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+- Link: https://patch.msgid.link/86fcf349-0a7a-4618-9001-
+  612371b0f71b@symple.nz
+- No Fixes: tag and no Cc: stable. That absence is expected for this
+  review.
 
-**2.1 Record:** Seven files under `drivers/gpu/drm/amd`, with 45
-additions and 24 deletions. The following inventory covers the changed
-functions, declarations, and control paths.
+**Step 1.3.** Record: `dw_hdmi_qp_find_cts()` returns 0 when the TMDS
+rate is missing from `common_tmds_cts_table[]`. `dw_hdmi_qp_set_cts_n()`
+then clears `AUDPKT_ACR_CTS_OVR_EN`, and the controller’s internal CTS
+measurement is wrong on strict sinks. Symptom: HDMI audio stays muted.
+Author’s retest on an LG G3 OLED: mute at 185.625, 297, and 594 MHz
+without the change; audio plays at 148.5, 185.625, 297, and 594 MHz with
+it. A Kogan HDMI 2.0 set was the no-regression control at 594 MHz. Test
+base named in the message is Linux 7.0.1 on RK3576.
 
-| File | Added / removed | 2.2 Record: behavior before and after |
-|---|---:|---|
-| `amdgpu/amdgpu_amdkfd.c` | +19 / −0 | New
-`amdgpu_amdkfd_prepare_partition_switch()` checks the old device for
-users. On success it clears `adev->kfd.init_complete`, finalizes the old
-KFD, clears its pointer, and subtracts its VRAM contribution. A busy
-result returns before teardown. |
-| `amdgpu/amdgpu_amdkfd.h` | +6 / −0 | Declares the two new internal
-helpers and supplies the `kgd2kfd_device_fini()` stub for builds without
-KFD. |
-| `amdgpu/amdgpu_xcp.c` | +4 / −2 | `amdgpu_xcp_pre_partition_switch()`
-previously called ordinary removal and returned zero. It now calls
-partition preparation and propagates its error. |
-| `amdgpu/aqua_vanjaram.c` | +1 / −10 |
-`aqua_vanjaram_switch_partition_mode()` delegates the busy check to
-preparation, exits on failure, and drops the post-reprobe unlock. |
-| `amdgpu/soc_v1_0.c` | +1 / −10 | `soc_v1_0_switch_partition_mode()`
-makes the same three control-flow changes. |
-| `amdkfd/kfd_device.c` | +8 / −2 | `kgd2kfd_device_init()` publishes
-readiness with a release store after node initialization. The existing
-cleanup and free move into `kgd2kfd_device_fini()`. Ordinary
-`kgd2kfd_device_exit()` calls that helper and then performs its global
-unlock. |
-| `amdkfd/kfd_flat_memory.c` | +6 / −0 | `kfd_init_apertures()` acquire-
-loads the KFD readiness flag and skips an incomplete device before
-creating per-process device data. |
+**Step 1.4.** Record: This is a bug fix written as a conversion to a
+shared helper. The mute is the defect; deleting the private tables is
+how the fix is implemented.
 
-**2.3 Record:** This is a lock-counter and object-lifetime bug.
-`kgd2kfd_check_and_lock_kfd()` increments the old object’s
-`kfd_dev_lock` and releases `kfd_processes_mutex` before returning. The
-defect concerns which counter is decremented. In particular, the code
-establishes neither a stuck mutex nor a dereference of the freed object
-at the final unlock. [Lock and unlock
-implementations](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1529) · [AMDGPU unlock
-wrapper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:828)
+## Phase 2: Diff analysis
 
-**2.4 Record:** The fix preserves the busy check, resource cleanup, VRAM
-accounting, and ordinary removal’s global unlock. It also distinguishes
-two readiness flags correctly: clearing the AMDGPU-side flag leaves the
-old KFD object’s own flag available to its cleanup routine. The main
-regression-sensitive area is process binding during reinitialization.
-The acquire/release pair covers publication of the new device’s
-initialized state. [Existing cleanup guard](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:980) · [Patch and
-review](https://lore.kernel.org/amd-
-gfx/20260909075121.598208-1-lijo.lazar@amd.com/)
+**Step 2.1.** Record: `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c`
+only. Upstream stat is 1 insertion, 208 deletions. The v3 patch file is
+239 lines with context. Functions removed:
+`dw_hdmi_qp_match_tmds_n_table`, `dw_hdmi_qp_audio_math_diff`,
+`dw_hdmi_qp_compute_n`, `dw_hdmi_qp_find_n`, `dw_hdmi_qp_find_cts`, plus
+`common_tmds_n_table[]` and `common_tmds_cts_table[]`. Function
+modified: `dw_hdmi_qp_set_sample_rate()`. Scope: single-file replacement
+of a private lookup with an existing helper.
 
-## Phase 3 — Git history
+**Step 2.2.** Record:
+- Table and helper hunks: the driver searched two local tables and, on a
+  CTS miss, returned 0. After the change those lookups are gone.
+- `dw_hdmi_qp_set_sample_rate()`: previously `dw_hdmi_qp_find_n()` plus
+  `dw_hdmi_qp_find_cts()`, then `dw_hdmi_qp_set_cts_n()`. After the
+  change it calls `drm_hdmi_acr_get_n_cts(tmds_char_rate, sample_rate,
+  &n, &cts)` and still programs the hardware through
+  `dw_hdmi_qp_set_cts_n()`. This is the normal HDMI audio-prepare path.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and release | `96f75f959446` changed partition locking from
-a global counter to a per-device counter while the switch continued to
-destroy and reprobe the device. It first appears in the v6.17 release
-cycle. `6cca686dfce7` later added the global decrement to device exit
-for hot-unplug support, first present in the v7.0 release cycle. Both
-commits are ancestors of local `HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. I inspected the two
-introducing diffs identified by blame and verified their ancestry
-directly. |
-| 3.3 Related history | `9cb18287d8f1` added the Aqua Vanjaram switch,
-`f268cef77e86` extracted the common pre/post helpers, and `a93689613563`
-added the SoC v1.0 callbacks. All are in this checkout. The candidate
-was submitted as patch 1 of 2. |
-| 3.4 Author | Lijo Lazar authored the original Aqua Vanjaram switching
-code and has recent AMDGPU contributions. Local `MAINTAINERS` lists Alex
-Deucher as an AMDGPU maintainer and Felix Kuehling as KFD maintainer. |
-| 3.5 Dependencies | All helpers, counters, and callbacks used by the
-candidate exist locally. Patch 2, `b75fec1cdedb`, deletes two wrappers
-left unused by patch 1. The candidate builds independently. |
+**Step 2.3.** Record: Logic/correctness bug in ACR programming. In this
+tree `common_tmds_cts_table[]` has only 25.175, 25.2, 27, 54, 74.25, and
+148.5 MHz. `dw_hdmi_qp_find_cts()` returns 0 otherwise.
+`dw_hdmi_qp_set_cts_n()` enables `AUDPKT_ACR_CTS_OVR_EN` only when `cts`
+is non-zero. The helper’s table includes 297 and 594 MHz, and when CTS
+is 0 it computes `CTS = DIV_ROUND_CLOSEST_ULL(tmds_char_rate * n, 128 *
+sample_rate)`. For 185.625 MHz / 48 kHz that yields N=6144 and
+CTS=185625. For the six clocks already in the local CTS table, the
+helper’s N and CTS match the local tables (48 kHz: 6144/148500 at 148.5
+MHz, and the same pattern at the lower listed clocks).
 
-## Phase 4 — Mailing-list research
+**Step 2.4.** Record: The functional edit is one call. The helper is
+already the implementation used by
+`drivers/gpu/drm/msm/hdmi/hdmi_audio.c`. N does change at some rates the
+old N table special-cased: 594 MHz / 48 kHz goes from N=10240 with CTS
+override off to the helper’s spec pair N=6144, CTS=594000; 297 MHz / 32
+kHz goes from the local typo 3073 to the spec value 3072. Both new pairs
+satisfy `128 * Fs = N * TMDS / CTS` exactly. Residual risk is limited to
+non-CEA clocks between 28 and 162 MHz, where an optimized N is replaced
+by `N = 128 * Fs / 1000` plus a rounded CTS. No new API, no locking
+change, no second subsystem.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID and
-found one revision, posted September 9, 2026. Mukul Joshi asked about
-brace formatting and whether other readiness reads needed acquire
-semantics. Lazar explained that the check belongs before process
-binding. Joshi supplied his review. The retrieved thread contains no NAK
-or stable nomination. [Review thread](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20260909075121.598208-1-lijo.lazar%40amd.com/T/) |
-| 4.2 Recipients | `b4 dig -w` listed `amd-gfx`, Hawking Zhang, Alex
-Deucher, Felix Kuehling, Mukul Joshi, and Xiang Liu, along with the
-author. Joshi was the recorded reviewer. |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The retrieved discussion contains no independent incident report,
-hardware test result, or affected-user count. |
-| 4.4 Series | Patch 2 removes unused wrappers. It adds no locking or
-initialization logic needed by patch 1. [Companion
-patch](https://lore.kernel.org/amd-
-gfx/20260909075121.598208-2-lijo.lazar@amd.com/) |
-| 4.5 Stable history | The stable-list mirror returned no exact-subject
-match. A broader search found discussion of `45da20e00d5d`, which checks
-for outstanding KFD process cleanup before switching. That fix is
-present locally and addresses a different failure. [Related stable-list
-discussion](https://lore-
-kernel.gnuweeb.org/stable/20251111004552.140560559@linuxfoundation.org/)
-|
+## Phase 3: Git history
 
-## Phase 5 — Code semantics and reachability
+**Step 3.1.** Record: `git blame` attributes the CTS table,
+`dw_hdmi_qp_find_cts()`, and `dw_hdmi_qp_set_sample_rate()` to
+`fd0141d1a8a2` (“drm/bridge: synopsys: Add audio support for dw-hdmi-
+qp”, 2025-02-27). That commit is an ancestor of HEAD. The helper
+`drm_hdmi_acr_get_n_cts()` arrived in `fec450ca15af` (“drm/display:
+hdmi: provide central data authority for ACR params”, 2025-04-15), also
+an ancestor of HEAD.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Eight implementation functions are added or changed,
-as listed in Phase 2. The header also gains the configuration stub. |
-| 5.2 Callers | Both hardware switch callbacks call common XCP
-preparation. With the patch, preparation calls the new AMDGPU helper,
-which calls KFD finalization. Ordinary device exit also calls
-finalization. The AMDGPU device-init wrapper calls
-`kgd2kfd_device_init()` during bring-up and reprobe. `create_process()`
-calls `kfd_init_apertures()`. |
-| 5.3 Callees | The busy check consults per-device process accounting
-under `kfd_processes_mutex`. Finalization cleans nodes, doorbells, GTT
-resources, and the old object. Reprobe allocates a zeroed `kfd_dev`.
-Initialization registers topology nodes before publishing completion,
-which explains why process enumeration needs the readiness check. |
-| 5.4 Reachability | The `current_compute_partition` sysfs store reaches
-`amdgpu_xcp_switch_partition_mode()` and then the platform callback
-under `xcp_lock`. On the process side, opening `/dev/kfd` reaches
-`kfd_create_process()`, `create_process()`, and aperture setup. These
-are process-context paths. [Sysfs store](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:1643) · [KFD
-open](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:193) |
-| 5.5 Similar paths | Both platform implementations contain the same
-wrong-object unlock. Ordinary device removal is a distinct caller that
-uses the global unlock. Splitting finalization lets each caller retain
-its intended accounting. |
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is
+`fd0141d1a8a2`, and it is in this tree. `git log --grep` on this file
+found no later ACR or mute fix.
 
-## Phase 6 — Applicability to the checkout
+**Step 3.3.** Record: Recent history of `dw-hdmi-qp.c` is infoframe
+rework, HPD, CEC, and atomic state. None of those commits change the
+N/CTS lookup. The patch series is v1 → v2 (inline CTS fallback) → v3
+(this helper conversion). v3 is what Heiko applied as `a9f09b5ea0c3`.
+That object exists in the repo and is not an ancestor of HEAD.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `HEAD` is `1a0388846138`, exactly `v7.3.6`. Both
-platform callbacks lock before teardown and unlock after reprobe. Common
-teardown reaches `kgd2kfd_unlock_kfd(NULL)`. [Aqua
-Vanjaram](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c:395) · [SoC
-v1.0](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c:705) ·
-[Global decrement on exit](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:996) |
-| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
-accepted all seven files, including both SoC v1.0 hunks despite their
-line offsets. The unmodified patch compiled against an isolated copy of
-this `HEAD`. |
-| 6.3 Equivalent fix | The local process-count check, disconnect cleanup
-(`6a0eed6acab0`), and mapping-clear guard (`7f9caa70aef0`) leave the two
-erroneous decrements in place. I found no equivalent local fix. |
+**Step 3.4.** Record: Simon Wright wrote the fix after hitting the mute.
+Cristian Ciocaltea, named author of this driver file, reviewed it and
+added Tested-by. Heiko Stuebner applied it. Jonas Karlman suggested
+using the shared helper instead of another open-coded fallback.
 
-## Phase 7 — Subsystem context
+**Step 3.5.** Record: No prerequisite commit. `CONFIG_DRM_DW_HDMI_QP`
+already selects `DRM_DISPLAY_HELPER` and `DRM_DISPLAY_HDMI_HELPER`,
+which builds `drm_hdmi_helper.o`. The file already includes
+`<drm/display/drm_hdmi_helper.h>`. The call signature matches the
+prototype in this tree. Standalone.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for AMD GPU compute. The initiating
-operation is hardware-specific, while the damaged global counter is
-shared by KFD suspend and resume. |
-| 7.2 Activity | The most recent 20 AMD DRM changes include GPU power
-management, queue, display, and driver fixes. Blame and release ancestry
-establish the age of this bug independently of that recent activity. |
+## Phase 4: Mailing list
 
-## Phase 8 — Impact and risk
+**Step 4.1.** Record: `b4 mbox` on
+`86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz` retrieved 5 messages.
+v3 (21 May 2026) is the version Heiko applied on 3 Sep 2026. v1 was
+mailer-mangled; v2 was an inline fallback; v3 followed Jonas Karlman’s
+suggestion to call the helper. Cristian’s review: “The patch looks good
+to me.” He could not reproduce the mute and confirmed audio still
+worked, then gave Reviewed-by and Tested-by. No NAK.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems using KFD on AMD hardware that supports
-the affected compute-partition callbacks. The switch path requires
-initialized KFD to set `AMDGPU_XCP_OPS_KFD`. |
-| 8.2 Trigger | A successful change to a different supported partition
-mode suffices. The sysfs attribute is owner-writable (`0644`) where
-switching is supported. An ordinary unprivileged KFD open reaches
-aperture creation. No timing race is required for the counter imbalance,
-and deployment frequency is unverified. |
-| 8.3 Severity | **HIGH for KFD correctness.** Starting from a balanced
-global count of zero, partition teardown takes it to `-1`. A subsequent
-first suspend increments it to zero, missing the `== 1` condition that
-calls `kfd_suspend_all_processes()`. The corresponding resume can reach
-the existing negative-counter warning. These are consequences verified
-from control flow. A field crash, hang, or data loss was not verified.
-[Suspend and resume conditions](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1116) |
-| 8.4 Trade-off | High benefit on affected systems, with low-to-moderate
-regression risk. The patch fixes deterministic counter damage and
-retains the ordinary removal path. The residual uncertainty is hardware
-behavior during reconfiguration and concurrent process creation. |
+**Step 4.2.** Record: To/Cc included Cristian Ciocaltea, the drm-bridge
+maintainers (Andrzej Hajda, Neil Armstrong, Robert Foss, Laurent
+Pinchart, Jonas Karlman, Jernej Skrabec, Luca Ceresoli), drm
+maintainers, Heiko Stuebner, Andy Yan, Dmitry Baryshkov, Algea Cao, dri-
+devel, and linux-rockchip.
 
-## Phase 9 — Synthesis and stable criteria
+**Step 4.3.** Record: The Closes: message (5 May 2026, Simon Wright) is
+titled as a seamless-handoff bug: U-Boot left the PHY at 148.5 MHz while
+DRM stored 185.625 MHz, and the report’s debug line prints `cts=185625`.
+Stock `dw_hdmi_qp_find_cts()` in this tree returns 0 for 185.625 MHz, so
+that printed CTS does not match this checkout. The same report says 594
+MHz audio still worked and proposes a PHY-rate fix this commit does not
+implement. Later evidence matches the code that is actually here: the v3
+retest says the LG G3 mutes at 185.625, 297, and 594 MHz without the
+patch; Christian Hewitt wrote that the patch restored HDMI audio on a
+Radxa Rock 4D (RK3576) running Linux 7.2.1 into an LG TV; Igor Paunovic
+read `AUDPKT_ACR_CONTROL1 = 0` at 297 MHz / 48 kHz before the patch and,
+after it, N/CTS 5120/247500 at 297 MHz and 6144/594000 at 594 MHz, with
+audio playing on both HDMI ports of an Orange Pi 5 Plus.
 
-**9.1 Record:** The local code, release ancestry, independent review,
-clean application, compilation, and isolated lifecycle tests support
-backporting. The considerations against are the seven-file
-synchronization change, the literal patch-size rule, and the lack of a
-hardware run. The recommendation rests on the demonstrated accounting
-failure.
+**Step 4.4.** Record: One patch, three revisions. The applied revision
+is v3. v1/v2 are superseded by the helper switch. No companion patch is
+required.
 
-| 9.2 Record: stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Counter ownership follows
-directly from the code. The affected objects compiled, and isolated
-tests exercised success and failure paths. Hardware validation remains
-unverified. |
-| Fixes a real user-affecting bug | **PASS** | A supported
-administrative operation leaves shared KFD suspend accounting
-inconsistent. |
-| Important issue | **PASS** | The incorrect count can suppress KFD
-process suspension and reach a resume warning. |
-| Small and contained | **FAIL** under the literal documented size limit
-| The change is functionally contained and edits 69 lines. With standard
-three-line context, the hunks contain 157 lines, exceeding the local
-document’s 100-line limit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or public API | **PASS** | The new helpers are driver-
-internal. The existing sysfs and KFD interfaces are preserved. |
-| Applies to this tree | **PASS** | All hunks apply without edits.
-Builds passed with KFD enabled and disabled. |
+**Step 4.5.** Record: The review thread has no stable nomination. A
+lore.kernel.org/stable fetch was blocked by the site’s bot check, so a
+separate stable-list thread was not read.
 
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-only,
-or documentation exception applies.
+## Phase 5: Call chain
 
-**9.4 Record:** The demonstrated suspend-accounting failure warrants
-taking the complete fix on v7.3.6 despite its context-inclusive size.
-The companion cleanup is unnecessary.
+**Step 5.1.** Record: `dw_hdmi_qp_set_sample_rate()` is modified. The
+five static lookup helpers and two tables are removed.
 
-## Verification
+**Step 5.2.** Record: `dw_hdmi_qp_set_sample_rate()` is called only from
+`dw_hdmi_qp_audio_prepare()`. That function is `.hdmi_audio_prepare` in
+`dw_hdmi_qp_bridge_funcs`. `drm_bridge_connector_audio_prepare()` calls
+it. The ALSA HDMI codec prepare path in `drm_hdmi_audio_helper.c`
+(`drm_connector_hdmi_audio_prepare`) reaches that bridge hook. Playback
+from userspace is the trigger.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, exact tag, and
-`HEAD`. Read the upstream commit object and all trailers. The older
-local `master` search missed the subject; the path-limited
-`origin/master` search identified `09b336c57518`. |
-| 2 | Read the full diff and parent implementations. `git show
---numstat` confirmed +45/−24. Counted 69 changed lines and 157 hunk
-lines with three-line context. `checkpatch.pl` reported no diagnostics
-on the diff. |
-| 3 | Ran range-limited blame on all seven files, inspected the
-introducing diffs, and checked ancestry against release tags and `HEAD`.
-Reviewed path-limited file, author, dependency, and follow-up history. |
-| 4 | Ran `b4 dig -c` and separately `-a`, `-w`, and `-m`. The installed
-version rejected combining those options. The separate commands
-succeeded and yielded a five-message thread. Direct lore web access
-failed; the retrieved mbox and public mirrors supplied the discussion
-and stable-search results. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
-inspection to trace sysfs dispatch, platform callbacks, device
-allocation and cleanup, topology registration, process creation, and
-counter consumers. |
-| 6 | Ran the clean-apply check, applied the candidate in a temporary
-source tree, and verified all six changed C objects with
-`CONFIG_HSA_AMD=y` and all four applicable AMDGPU objects with KFD
-disabled. The first scratch build lacked a SELinux host-tool header;
-restoring the headers from the same `HEAD` resolved it. Checked emitted
-objects and helper symbols. The seven working-tree files had no diff. |
-| 7 | Read the AMD KFD and AMDGPU `MAINTAINERS` entries and the 20 most
-recent path-limited AMD DRM commits. |
-| 8 | Inspected sysfs permissions, flag guards, zero allocation, counter
-comparisons, and suspend/resume branches. Ran a userspace harness using
-five actual patched lifecycle functions with mocked KFD operations. It
-passed absent-device, flag-clear, busy, successful teardown/reprobe,
-ordinary removal, and failed-reinitialization cases. |
-| 9 | Compared the findings against the checked-out stable rules.
-**Unverified:** an end-to-end partition switch, concurrent binding on
-hardware, and field incidence. This host exposed neither `/dev/kfd` nor
-the partition-switch sysfs attribute. |
+**Step 5.3.** Record: After the patch the function calls
+`drm_hdmi_acr_get_n_cts()` and `dw_hdmi_qp_set_cts_n()`. The latter
+writes `AUDPKT_ACR_CONTROL0/1` through `dw_hdmi_qp_mod()`.
+
+**Step 5.4.** Record: Userspace opens the HDMI PCM device and starts
+playback while a mode is set. Rates outside the six-entry CTS table take
+the broken path. 4K60 (594 MHz), 1080p100/4K30 (297 MHz), and 1080p60
+10-bit (185.625 MHz) are on that path. The Rockchip glue in `dw_hdmi_qp-
+rockchip.c` serves RK3576 and RK3588.
+
+**Step 5.5.** Record: The same helper is already used by MSM HDMI. No
+second copy of `common_tmds_cts_table` remains to fix in this driver.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION
+= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`). The CTS table and
+`dw_hdmi_qp_find_cts()` returning 0 are present at lines 108–123 and
+308–337 of `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c`. The bug has
+been in the file since audio support landed in February 2025.
+
+**Step 6.2.** Record: `git apply --check` of the v3 patch succeeded.
+Hunks landed at offset -2. No scrambling-series context conflict in this
+file. Clean apply with trivial offset.
+
+**Step 6.3.** Record: `git merge-base --is-ancestor a9f09b5ea0c3 HEAD`
+is false. No other commit in this file’s history replaces the CTS
+lookup. The bug is still present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: DRM bridge, Synopsys DW HDMI QP transmitter, used
+by the Rockchip HDMI QP driver. Criticality: IMPORTANT for RK3576/RK3588
+HDMI, peripheral for everyone else.
+
+**Step 7.2.** Record: The file is active (infoframes, HPD, CEC, atomic
+helpers) and the ACR bug itself has sat unchanged since the audio
+support commit.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific. Users of DW HDMI QP on RK3576 and
+RK3588 (Rock 4D, Orange Pi 5 Plus, and the boards in the report). Strict
+HDMI sinks mute; permissive sinks keep playing via hardware CTS.
+
+**Step 8.2.** Record: Every HDMI audio start while the mode’s TMDS rate
+is outside the six-entry table. That includes normal 4K60 and deep-color
+1080p. Any user who can play audio to the HDMI device hits it. It is not
+a race.
+
+**Step 8.3.** Record: HDMI audio silence for the life of that mode.
+Failure mode is loss of audio, not an oops. Severity: HIGH for affected
+boards and sinks.
+
+**Step 8.4.** Record: Benefit is high on those boards: 4K and 10-bit
+modes get a spec N/CTS pair and CTS override on. Risk is low: one file,
+one new call, helper and Kconfig dependency already in this tree, in-
+table 148.5 MHz values unchanged, and hardware results from the original
+LG sink, a permissive control sink, RK3588 register reads, the driver
+author, and a 7.2.1 user. The patch is 239 lines because it deletes the
+broken tables, not because it spreads into other subsystems.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the mute is real and reproduced; the mechanism
+matches this tree (`find_cts()` returns 0, override bit stays clear);
+4K60 and 10-bit 1080p are normal modes; the helper and its module
+dependency are already here; the patch applies; the driver author
+reviewed it; several people tested it, including on 7.2.1, which has
+this same code.
+
+Against: the diff is over the 100-line stable guideline; N changes for
+some non-CEA clocks and for 594 MHz / 48 kHz (10240 → 6144, with CTS now
+set to the matching spec value); the May bug report also describes a
+PHY-versus-nominal TMDS mismatch during seamless handoff, which this
+commit does not change.
+
+Unresolved: whether that May handoff mismatch is still a second bug on
+top of CTS override. It does not remove the CTS=0 bug verified in this
+file.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. One call into the existing
+   helper; register-level and multi-sink tests.
+2. Fixes a real bug that affects users? PASS. HDMI audio mute, reported
+   and retested.
+3. Important? PASS. Standard modes produce no HDMI audio on strict
+   sinks. Severity HIGH. Not an oops or corruption.
+4. Small and contained? PASS on scope (one function, one file, no API).
+   The literal line count FAILS the 100-line wording: 239 lines with
+   context, 208 of them deletions of the broken tables.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. `git apply --check` succeeded at offset
+   -2. Prerequisite helper is already in v7.3.6.
+
+**Step 9.3.** Record: Not a device ID, quirk table entry, DT update,
+build fix, or documentation fix. It is a hardware audio-timing bugfix.
+
+**Step 9.4.** Backport it to this tree. v7.3.6 contains the broken CTS
+lookup, already contains `drm_hdmi_acr_get_n_cts()`, and takes the patch
+cleanly. Users playing HDMI audio at 4K and deep-color modes on
+RK3576/RK3588 currently get silence on strict sinks because CTS override
+is left disabled. The size over 100 lines is the deleted private
+implementation, and that deletion is the fix that was tested upstream.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Reported-by Simon Wright, three
+  Tested-by, Reviewed-by Cristian Ciocaltea, Suggested-by Cristian and
+  Jonas, Link msgid `86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz`. No
+  Fixes: and no Cc: stable.
+- [Phase 2] Read `dw_hdmi_qp_find_cts()`, `dw_hdmi_qp_set_cts_n()`, and
+  `common_tmds_cts_table[]` in this tree. Misses return 0 and clear
+  `AUDPKT_ACR_CTS_OVR_EN`.
+- [Phase 2] Read `drm_hdmi_acr_get_n_cts()` in
+  `drivers/gpu/drm/display/drm_hdmi_helper.c`. Out-of-table CTS uses
+  `DIV_ROUND_CLOSEST_ULL(tmds_char_rate * n, 128 * sample_rate)`. 297
+  MHz and 594 MHz rows are present. 148.5 MHz / 48 kHz is N=6144,
+  CTS=148500, matching the local table.
+- [Phase 3] `git blame` → `fd0141d1a8a2` for the CTS path. `git merge-
+  base --is-ancestor` of that commit and of `fec450ca15af` both exit 0.
+- [Phase 3] `git merge-base --is-ancestor a9f09b5ea0c3 HEAD` exits 1.
+  The fix is not in this checkout.
+- [Phase 3] `git log --grep` for ACR / find_cts / audio mute on this
+  driver found no earlier fix.
+- [Phase 4] `b4 mbox` saved the 5-message thread. Cristian: “The patch
+  looks good to me,” plus Reviewed-by and Tested-by. Christian Hewitt:
+  restored audio on Rock 4D, Linux 7.2.1. Igor: `AUDPKT_ACR_CONTROL1 =
+  0` before; spec N/CTS after. Heiko applied `a9f09b5ea0c3`.
+- [Phase 4] Read the Closes: report. Its printed `cts=185625` and
+  seamless-handoff diagnosis do not match stock `find_cts()` here. Later
+  retests do.
+- [Phase 4] lore stable search: UNVERIFIED (Anubis blocked the fetch).
+  The patch thread itself has no stable nomination.
+- [Phase 5] Call chain: ALSA prepare →
+  `drm_connector_hdmi_audio_prepare` →
+  `drm_bridge_connector_audio_prepare` → `dw_hdmi_qp_audio_prepare` →
+  `dw_hdmi_qp_set_sample_rate`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy tables are in the
+  working tree. `git apply --check` of the v3 diff: three hunks
+  succeeded at offset -2.
+- [Phase 6] Kconfig: `DRM_DW_HDMI_QP` selects `DRM_DISPLAY_HDMI_HELPER`.
+  Header include is already in the .c file.
+- [Phase 8] Failure mode verified in code: CTS 0 disables override at
+  every TMDS rate above 148.5 MHz, including 4K60.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c   | 19 +++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h   |  6 ++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c      |  6 ++++--
- drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c   | 11 +----------
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c        | 11 +----------
- drivers/gpu/drm/amd/amdkfd/kfd_device.c      | 10 ++++++++--
- drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c |  6 ++++++
- 7 files changed, 45 insertions(+), 24 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 209 +------------------
+ 1 file changed, 1 insertion(+), 208 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-index 6e5709e641c26..5f4b31a03da9e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-@@ -245,6 +245,25 @@ void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev)
- 	}
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index cfd1b18c06e62..c9568aea98dc8 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -40,88 +40,6 @@
+ 
+ #define SCRAMB_POLL_DELAY_MS	3000
+ 
+-/*
+- * Unless otherwise noted, entries in this table are 100% optimization.
+- * Values can be obtained from dw_hdmi_qp_compute_n() but that function is
+- * slow so we pre-compute values we expect to see.
+- *
+- * The values for TMDS 25175, 25200, 27000, 54000, 74250 and 148500 kHz are
+- * the recommended N values specified in the Audio chapter of the HDMI
+- * specification.
+- */
+-static const struct dw_hdmi_audio_tmds_n {
+-	unsigned long tmds;
+-	unsigned int n_32k;
+-	unsigned int n_44k1;
+-	unsigned int n_48k;
+-} common_tmds_n_table[] = {
+-	{ .tmds = 25175000,  .n_32k = 4576,  .n_44k1 = 7007,  .n_48k = 6864, },
+-	{ .tmds = 25200000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 27000000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 28320000,  .n_32k = 4096,  .n_44k1 = 5586,  .n_48k = 6144, },
+-	{ .tmds = 30240000,  .n_32k = 4096,  .n_44k1 = 5642,  .n_48k = 6144, },
+-	{ .tmds = 31500000,  .n_32k = 4096,  .n_44k1 = 5600,  .n_48k = 6144, },
+-	{ .tmds = 32000000,  .n_32k = 4096,  .n_44k1 = 5733,  .n_48k = 6144, },
+-	{ .tmds = 33750000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 36000000,  .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
+-	{ .tmds = 40000000,  .n_32k = 4096,  .n_44k1 = 5733,  .n_48k = 6144, },
+-	{ .tmds = 49500000,  .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 50000000,  .n_32k = 4096,  .n_44k1 = 5292,  .n_48k = 6144, },
+-	{ .tmds = 54000000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 65000000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 68250000,  .n_32k = 4096,  .n_44k1 = 5376,  .n_48k = 6144, },
+-	{ .tmds = 71000000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 72000000,  .n_32k = 4096,  .n_44k1 = 5635,  .n_48k = 6144, },
+-	{ .tmds = 73250000,  .n_32k = 11648, .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 74250000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 75000000,  .n_32k = 4096,  .n_44k1 = 5880,  .n_48k = 6144, },
+-	{ .tmds = 78750000,  .n_32k = 4096,  .n_44k1 = 5600,  .n_48k = 6144, },
+-	{ .tmds = 78800000,  .n_32k = 4096,  .n_44k1 = 5292,  .n_48k = 6144, },
+-	{ .tmds = 79500000,  .n_32k = 4096,  .n_44k1 = 4704,  .n_48k = 6144, },
+-	{ .tmds = 83500000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 85500000,  .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 88750000,  .n_32k = 4096,  .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 97750000,  .n_32k = 4096,  .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 101000000, .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 106500000, .n_32k = 4096,  .n_44k1 = 4704,  .n_48k = 6144, },
+-	{ .tmds = 108000000, .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
+-	{ .tmds = 115500000, .n_32k = 4096,  .n_44k1 = 5712,  .n_48k = 6144, },
+-	{ .tmds = 119000000, .n_32k = 4096,  .n_44k1 = 5544,  .n_48k = 6144, },
+-	{ .tmds = 135000000, .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 146250000, .n_32k = 11648, .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 148500000, .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 154000000, .n_32k = 4096,  .n_44k1 = 5544,  .n_48k = 6144, },
+-	{ .tmds = 162000000, .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
+-
+-	/* For 297 MHz+ HDMI spec have some other rule for setting N */
+-	{ .tmds = 297000000, .n_32k = 3073,  .n_44k1 = 4704,  .n_48k = 5120, },
+-	{ .tmds = 594000000, .n_32k = 3073,  .n_44k1 = 9408,  .n_48k = 10240,},
+-
+-	/* End of table */
+-	{ .tmds = 0,         .n_32k = 0,     .n_44k1 = 0,     .n_48k = 0,    },
+-};
+-
+-/*
+- * These are the CTS values as recommended in the Audio chapter of the HDMI
+- * specification.
+- */
+-static const struct dw_hdmi_audio_tmds_cts {
+-	unsigned long tmds;
+-	unsigned int cts_32k;
+-	unsigned int cts_44k1;
+-	unsigned int cts_48k;
+-} common_tmds_cts_table[] = {
+-	{ .tmds = 25175000,  .cts_32k = 28125,  .cts_44k1 = 31250,  .cts_48k = 28125,  },
+-	{ .tmds = 25200000,  .cts_32k = 25200,  .cts_44k1 = 28000,  .cts_48k = 25200,  },
+-	{ .tmds = 27000000,  .cts_32k = 27000,  .cts_44k1 = 30000,  .cts_48k = 27000,  },
+-	{ .tmds = 54000000,  .cts_32k = 54000,  .cts_44k1 = 60000,  .cts_48k = 54000,  },
+-	{ .tmds = 74250000,  .cts_32k = 74250,  .cts_44k1 = 82500,  .cts_48k = 74250,  },
+-	{ .tmds = 148500000, .cts_32k = 148500, .cts_44k1 = 165000, .cts_48k = 148500, },
+-
+-	/* End of table */
+-	{ .tmds = 0,         .cts_32k = 0,      .cts_44k1 = 0,      .cts_48k = 0,      },
+-};
+-
+ struct dw_hdmi_qp_i2c {
+ 	struct i2c_adapter	adap;
+ 
+@@ -213,130 +131,6 @@ static void dw_hdmi_qp_set_cts_n(struct dw_hdmi_qp *hdmi, unsigned int cts,
+ 		       AUDPKT_ACR_CONTROL1);
  }
  
-+int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev)
-+{
-+	struct kfd_dev *kfd = adev->kfd.dev;
-+	int r;
-+
-+	if (!kfd)
-+		return 0;
-+	r = kgd2kfd_check_and_lock_kfd(kfd);
-+	if (r)
-+		return r;
-+
-+	adev->kfd.init_complete = false;
-+	kgd2kfd_device_fini(kfd);
-+	adev->kfd.dev = NULL;
-+	amdgpu_amdkfd_total_mem_size -= adev->gmc.real_vram_size;
-+
-+	return 0;
-+}
-+
- void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
- 		const void *ih_ring_entry)
- {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-index 8e0b3db5c15eb..71636d7b38a9c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-@@ -177,6 +177,7 @@ void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
- void amdgpu_amdkfd_device_probe(struct amdgpu_device *adev);
- void amdgpu_amdkfd_device_init(struct amdgpu_device *adev);
- void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev);
-+int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev);
- int amdgpu_amdkfd_check_and_lock_kfd(struct amdgpu_device *adev);
- void amdgpu_amdkfd_unlock_kfd(struct amdgpu_device *adev);
- int amdgpu_amdkfd_submit_ib(struct amdgpu_device *adev,
-@@ -451,6 +452,7 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf);
- bool kgd2kfd_device_init(struct kfd_dev *kfd,
- 			 const struct kgd2kfd_shared_resources *gpu_resources);
- void kgd2kfd_device_exit(struct kfd_dev *kfd);
-+void kgd2kfd_device_fini(struct kfd_dev *kfd);
- void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc);
- int kgd2kfd_resume(struct kfd_dev *kfd, bool resume_proc);
- void kgd2kfd_suspend_process(struct kfd_dev *kfd);
-@@ -505,6 +507,10 @@ static inline void kgd2kfd_device_exit(struct kfd_dev *kfd)
- {
- }
- 
-+static inline void kgd2kfd_device_fini(struct kfd_dev *kfd)
-+{
-+}
-+
- static inline void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc)
- {
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-index b15af318784b5..f4bfaf5e1e26b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-@@ -689,14 +689,16 @@ void amdgpu_xcp_update_supported_modes(struct amdgpu_xcp_mgr *xcp_mgr)
- 
- int amdgpu_xcp_pre_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
- {
-+	int ret = 0;
-+
- 	/* TODO:
- 	 * Stop user queues and threads, and make sure GPU is empty of work.
- 	 */
- 
- 	if (flags & AMDGPU_XCP_OPS_KFD)
--		amdgpu_amdkfd_device_fini_sw(xcp_mgr->adev);
-+		ret = amdgpu_amdkfd_prepare_partition_switch(xcp_mgr->adev);
- 
--	return 0;
-+	return ret;
- }
- 
- int amdgpu_xcp_post_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
-diff --git a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
-index cddfe4015f531..699e797679ec8 100644
---- a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
-+++ b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
-@@ -391,15 +391,9 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 		!adev->in_suspend)
- 		flags |= AMDGPU_XCP_OPS_KFD;
- 
--	if (flags & AMDGPU_XCP_OPS_KFD) {
--		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
--		if (ret)
--			goto out;
+-static int dw_hdmi_qp_match_tmds_n_table(struct dw_hdmi_qp *hdmi,
+-					 unsigned long pixel_clk,
+-					 unsigned long freq)
+-{
+-	const struct dw_hdmi_audio_tmds_n *tmds_n = NULL;
+-	int i;
+-
+-	for (i = 0; common_tmds_n_table[i].tmds != 0; i++) {
+-		if (pixel_clk == common_tmds_n_table[i].tmds) {
+-			tmds_n = &common_tmds_n_table[i];
+-			break;
+-		}
 -	}
 -
- 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
- 	if (ret)
--		goto unlock;
-+		goto out;
- 
- 	num_xcc_per_xcp = __aqua_vanjaram_get_xcc_per_xcp(xcp_mgr, mode);
- 	if (adev->gfx.funcs->switch_partition_mode)
-@@ -413,9 +407,6 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
- 	if (!ret)
- 		__aqua_vanjaram_update_available_partition_mode(xcp_mgr);
--unlock:
--	if (flags & AMDGPU_XCP_OPS_KFD)
--		amdgpu_amdkfd_unlock_kfd(adev);
- out:
- 	return ret;
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 90d750d660b17..9bcbd262574b6 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -707,15 +707,9 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	if (adev->kfd.init_complete && !amdgpu_in_reset(adev))
- 		flags |= AMDGPU_XCP_OPS_KFD;
- 
--	if (flags & AMDGPU_XCP_OPS_KFD) {
--		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
--		if (ret)
--			goto out;
+-	if (!tmds_n)
+-		return -ENOENT;
+-
+-	switch (freq) {
+-	case 32000:
+-		return tmds_n->n_32k;
+-	case 44100:
+-	case 88200:
+-	case 176400:
+-		return (freq / 44100) * tmds_n->n_44k1;
+-	case 48000:
+-	case 96000:
+-	case 192000:
+-		return (freq / 48000) * tmds_n->n_48k;
+-	default:
+-		return -ENOENT;
+-	}
+-}
+-
+-static u32 dw_hdmi_qp_audio_math_diff(unsigned int freq, unsigned int n,
+-				      unsigned int pixel_clk)
+-{
+-	u64 cts = mul_u32_u32(pixel_clk, n);
+-
+-	return do_div(cts, 128 * freq);
+-}
+-
+-static unsigned int dw_hdmi_qp_compute_n(struct dw_hdmi_qp *hdmi,
+-					 unsigned long pixel_clk,
+-					 unsigned long freq)
+-{
+-	unsigned int min_n = DIV_ROUND_UP((128 * freq), 1500);
+-	unsigned int max_n = (128 * freq) / 300;
+-	unsigned int ideal_n = (128 * freq) / 1000;
+-	unsigned int best_n_distance = ideal_n;
+-	unsigned int best_n = 0;
+-	u64 best_diff = U64_MAX;
+-	int n;
+-
+-	/* If the ideal N could satisfy the audio math, then just take it */
+-	if (dw_hdmi_qp_audio_math_diff(freq, ideal_n, pixel_clk) == 0)
+-		return ideal_n;
+-
+-	for (n = min_n; n <= max_n; n++) {
+-		u64 diff = dw_hdmi_qp_audio_math_diff(freq, n, pixel_clk);
+-
+-		if (diff < best_diff ||
+-		    (diff == best_diff && abs(n - ideal_n) < best_n_distance)) {
+-			best_n = n;
+-			best_diff = diff;
+-			best_n_distance = abs(best_n - ideal_n);
+-		}
+-
+-		/*
+-		 * The best N already satisfy the audio math, and also be
+-		 * the closest value to ideal N, so just cut the loop.
+-		 */
+-		if (best_diff == 0 && (abs(n - ideal_n) > best_n_distance))
+-			break;
 -	}
 -
- 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
- 	if (ret)
--		goto unlock;
-+		goto out;
- 
- 	num_xcc_per_xcp = __soc_v1_0_get_xcc_per_xcp(xcp_mgr, mode);
- 	if (adev->gfx.imu.funcs &&
-@@ -729,9 +723,6 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
- 	if (!ret)
- 		__soc_v1_0_update_available_partition_mode(xcp_mgr);
--unlock:
--	if (flags & AMDGPU_XCP_OPS_KFD)
--		amdgpu_amdkfd_unlock_kfd(adev);
- out:
- 	return ret;
- }
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index 43029b2022c02..b30f72fda2ff9 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -952,7 +952,8 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
- 
- 	svm_range_set_max_pages(kfd->adev);
- 
--	kfd->init_complete = true;
-+	/* Release pairs with the acquire in kfd_init_apertures(). */
-+	smp_store_release(&kfd->init_complete, true);
- 	dev_info(kfd_device, "added device %x:%x\n", kfd->adev->pdev->vendor,
- 		 kfd->adev->pdev->device);
- 
-@@ -977,7 +978,7 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
- 	return kfd->init_complete;
- }
- 
--void kgd2kfd_device_exit(struct kfd_dev *kfd)
-+void kgd2kfd_device_fini(struct kfd_dev *kfd)
+-	return best_n;
+-}
+-
+-static unsigned int dw_hdmi_qp_find_n(struct dw_hdmi_qp *hdmi, unsigned long pixel_clk,
+-				      unsigned long sample_rate)
+-{
+-	int n = dw_hdmi_qp_match_tmds_n_table(hdmi, pixel_clk, sample_rate);
+-
+-	if (n > 0)
+-		return n;
+-
+-	dev_warn(hdmi->dev, "Rate %lu missing; compute N dynamically\n",
+-		 pixel_clk);
+-
+-	return dw_hdmi_qp_compute_n(hdmi, pixel_clk, sample_rate);
+-}
+-
+-static unsigned int dw_hdmi_qp_find_cts(struct dw_hdmi_qp *hdmi, unsigned long pixel_clk,
+-					unsigned long sample_rate)
+-{
+-	const struct dw_hdmi_audio_tmds_cts *tmds_cts = NULL;
+-	int i;
+-
+-	for (i = 0; common_tmds_cts_table[i].tmds != 0; i++) {
+-		if (pixel_clk == common_tmds_cts_table[i].tmds) {
+-			tmds_cts = &common_tmds_cts_table[i];
+-			break;
+-		}
+-	}
+-
+-	if (!tmds_cts)
+-		return 0;
+-
+-	switch (sample_rate) {
+-	case 32000:
+-		return tmds_cts->cts_32k;
+-	case 44100:
+-	case 88200:
+-	case 176400:
+-		return tmds_cts->cts_44k1;
+-	case 48000:
+-	case 96000:
+-	case 192000:
+-		return tmds_cts->cts_48k;
+-	default:
+-		return -ENOENT;
+-	}
+-}
+-
+ static void dw_hdmi_qp_set_audio_interface(struct dw_hdmi_qp *hdmi,
+ 					   struct hdmi_codec_daifmt *fmt,
+ 					   struct hdmi_codec_params *hparms)
+@@ -456,8 +250,7 @@ static void dw_hdmi_qp_set_sample_rate(struct dw_hdmi_qp *hdmi, unsigned long lo
  {
- 	if (kfd->init_complete) {
- 		/* Cleanup KFD nodes */
-@@ -991,6 +992,11 @@ void kgd2kfd_device_exit(struct kfd_dev *kfd)
- 	}
+ 	unsigned int n, cts;
  
- 	kfree(kfd);
-+}
-+
-+void kgd2kfd_device_exit(struct kfd_dev *kfd)
-+{
-+	kgd2kfd_device_fini(kfd);
+-	n = dw_hdmi_qp_find_n(hdmi, tmds_char_rate, sample_rate);
+-	cts = dw_hdmi_qp_find_cts(hdmi, tmds_char_rate, sample_rate);
++	drm_hdmi_acr_get_n_cts(tmds_char_rate, sample_rate, &n, &cts);
  
- 	/* after remove a kfd device unlock kfd driver */
- 	kgd2kfd_unlock_kfd(NULL);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
-index 04c5e26f01ed9..da61d939b35c1 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
-@@ -396,6 +396,12 @@ int kfd_init_apertures(struct kfd_process *process)
- 			continue;
- 		}
- 
-+		/* acquire pairs with the release in kgd2kfd_device_init() */
-+		if (!smp_load_acquire(&dev->kfd->init_complete)) {
-+			id++;
-+			continue;
-+		}
-+
- 		pdd = kfd_create_process_device_data(dev, process);
- 		if (!pdd) {
- 			dev_err(dev->adev->dev,
+ 	dw_hdmi_qp_set_cts_n(hdmi, cts, n);
+ }
 -- 
 2.53.0
 
