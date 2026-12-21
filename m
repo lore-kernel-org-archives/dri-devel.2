@@ -2,42 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2248606A6A0
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAAF60726D1
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbzcLcDu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF48010F813;
-	Mon, 21 Dec 2026 17:17:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E8DF10F7E1;
- Mon, 21 Dec 2026 17:17:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8594910F814;
+	Mon, 21 Dec 2026 17:17:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EAAC110F7E1;
+ Mon, 21 Dec 2026 17:17:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7792262232;
- Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468D1F000D9;
- Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C4DF043BD0;
+ Mon, 21 Dec 2026 17:17:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7FE1F000E4;
+ Mon, 21 Dec 2026 17:17:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873429;
- bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
+ s=k20260515; t=1797873464;
+ bh=mPEKZETIF8tYN74H7v6i9AAH/xJ6IJVzjkzGUGp3nsY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=T8PZPVmPMGZMG99MRouvPHuoJvvxux4yKm+52EE24woNdjzA8hlSVPiecFxsBx6qh
- lLYcAyFPrnjn0K0QL090AuAgxBpiHh9/7rt/WAoxNAU03rgg6Yy8mDuDmF0bYMjhHH
- Mb0QRMgbCV1e+L8Scv12zlfFZOF46FescIxS35aRAi7m6zbntiLTit4ShQabjf0w4C
- npm20ZQyrdwdlgdSQvyCDReXDeDNke6pUAEXHJwuWBD6dh9l8iMFkzbigZP4pfjILV
- zkmp13jtzsBPdNvabiL4odnxR3IkxIzFtkkx+sK860IsJ2ov7m8xCzNTVSSSH6WcXl
- Rn+nzXRQ1X7aQ==
+ b=IbzcLcDuBPcqOjL7crsgSEHLoaZJw9IRiFEDDgc5yC1JFF7GqCJoBgAMtXL+JJKxT
+ sqYSfql3Y8leDaoET2qp30QpVZlqHKYYJW9a2hk0WpAF/C8rGAVnJpkJxq4DP1KW56
+ tSjhCC3Mwa2k+fFUshBH+afAogE6R0Fvp1IzjJcXbBHQ4cAuR4gyBDu/GzpxP6Nn0n
+ 9KihZVPqhftTYjDpgaw7LOQ0bTzsO4ID+Szb3VTEpz05LJcpPEwQ+mGYMT9uCQJTA3
+ W9Oav5GRaRjR0Mo86UNwZBk0pOG/osoQciGSjxvloeUki7r3L9+sT5Jc0pEGm0Kjij
+ Bzbwnc0UEb2MA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lyude Paul <lyude@redhat.com>, Dave Airlie <airlied@redhat.com>,
- Sasha Levin <sashal@kernel.org>, bskeggs@redhat.com, kherbst@redhat.com,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/nouveau: Fix cleanup bug in
- nouveau_drm_device_new()
-Date: Mon, 21 Dec 2026 11:50:38 -0500
-Message-ID: <20261221171316.1184659-123-sashal@kernel.org>
+Cc: Alex Hung <alex.hung@amd.com>,
+ Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+ George Zhang <george.zhang@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix KUnit writeback warnings
+Date: Mon, 21 Dec 2026 11:50:58 -0500
+Message-ID: <20261221171316.1184659-143-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,415 +70,299 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lyude Paul <lyude@redhat.com>
+From: Alex Hung <alex.hung@amd.com>
 
-[ Upstream commit db684a65df75ebd5c592b331e5b1beac10950523 ]
+[ Upstream commit 47a84adcade0000dbc05dbc90229f7adcea17618 ]
 
-Sashiko caught this while reviewing the patches for enabling atomic by
-default - if we fail to allocate the DRM device pointer, we'll attempt to
-free the error pointer that it returns rather than the actual struct.
-Let's fix this while we're at it.
+[WHY]
+Writeback mode tests call drm_mode_probed_add without holding
+mode_config.mutex, producing a warning for every generated mode.
 
-Signed-off-by: Lyude Paul <lyude@redhat.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+[HOW]
+Hold the mutex around writeback mode enumeration and release it before
+checking the returned count or inspecting the generated modes.
+
+Assisted-by: Copilot:GPT-6-Astra
+Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy `goto done` path is in this tree (v7.3.6) and turns a failed
-`drm_dev_alloc()` during nouveau probe into an invalid-pointer
-dereference. The fix is a two-line error-path correction and applies on
-its own.
+I recommend backporting `47a84adcade0` to the checked-out **Linux
+v7.3.6** tree. Both AMD writeback KUnit tests call mode enumeration with
+an unlocked mutex. DRM checks that mutex for every mode it adds. With
+default warning handling, the tests emit repeated kernel warnings. With
+`panic_on_warn=1`, the first warning can stop the test kernel. The four-
+line patch applies cleanly and corrects both callers. [Writeback
+tests](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:255)
+· [DRM warning](/home/sasha/linux-cve/drivers/gpu/drm/drm_modes.c:111) ·
+[Kernel warning policy](/home/sasha/linux-cve/Documentation/admin-
+guide/sysctl/kernel.rst:893)
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1**
-Record: [drm/nouveau] [Fix] cleanup bug in `nouveau_drm_device_new()`
-when DRM device allocation fails.
+### Phase 1 — Commit message
 
-**Step 1.2**
-Record: Tags present in the commit:
-- Signed-off-by: Lyude Paul \<lyude@redhat.com\>
-- Reviewed-by: Dave Airlie \<airlied@redhat.com\>
-- Link:
-  https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+- **1.1 Record:** A path-limited subject search on `origin/master`
+  identified `47a84adcade0000dbc05dbc90229f7adcea17618`. The subsystem
+  is `drm/amd/display`, the action is `Fix`, and the stated intent is to
+  correct KUnit writeback warnings.
+- **1.2 Record:** `git show` confirmed all six trailers, in order:
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
-Absence of Fixes: and Cc: stable is expected for this review. The
-message-id suffix `-2-` matches patch 1/5 of the series (cover letter is
-`-1-`).
+  ```text
+  Assisted-by: Copilot:GPT-6-Astra
+  Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+  Signed-off-by: Alex Hung <alex.hung@amd.com>
+  Signed-off-by: George Zhang <george.zhang@amd.com>
+  Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+  Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+  ```
 
-**Step 1.3**
-Record: If `drm_dev_alloc()` fails, the error path frees the `ERR_PTR`
-it returned instead of the `struct nouveau_drm` that was allocated.
-Found by Sashiko during review of the “enable atomic by default” series,
-not from a crash report. No kernel version range is named. Root cause as
-stated by the author: the shared cleanup runs on the error pointer.
+- **1.3 Record:** The author identifies two direct test calls that omit
+  `mode_config.mutex`, reports a warning per generated mode, and
+  explains where to release the lock. The message gives no affected
+  version, stack trace, or separate bug report.
+- **1.4 Record:** This is an explicit locking fix. The patch satisfies
+  the condition DRM checks and preserves the diagnostic for other
+  callers.
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a hidden one. The subject says
-“Fix”. The series it rode in with is a behavior change; this patch is
-the drive-by correctness fix.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+- **2.1 Record:** `git show --numstat` and comparison of the supplied
+  blob IDs confirmed **4 insertions, 0 deletions**, all in
+  `amdgpu_dm_wb_test.c`. Two test functions change.
+- **2.2 Record:** `dm_test_wb_get_modes_returns_modes()` now locks
+  around enumeration and unlocks before checking `count > 0`.
+  `dm_test_wb_get_modes_bounded_by_max()` takes the same lock and
+  releases it before walking the generated modes to check the 3840×2160
+  bounds.
+- **2.3 Record:** This corrects a caller locking error. The writeback
+  helper calls `drm_add_modes_noedid()`, which calls
+  `drm_mode_probed_add()` for each successfully duplicated mode. That
+  function executes `WARN_ON(!mutex_is_locked(...))` before appending to
+  `probed_modes`. DRM documents the mutex as protecting that list.
+  [Writeback helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_wb.c:81) · [Mode-
+  generation loop](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:7319) · [List locking
+  contract](/home/sasha/linux-cve/include/drm/drm_connector.h:2217)
+- **2.4 Record:** Each lock pair encloses one call, with no assertion or
+  early return inside it. The mock DRM device initializes the mutex
+  through `drmm_mode_config_init()`. Each case inspects its own mock
+  connector after enumeration. Regression risk is very low. [Mock-device
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/tests/drm_kunit_helpers.c:61) · [Mutex
+  initialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_mode_config.c:618)
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/nouveau/nouveau_drm.c`. The
-functional change is +2/−1 in `nouveau_drm_device_new()`. Single-
-function, single-file surgical fix.
+### Phase 3 — History
 
-**Step 2.2**
-Record: On `IS_ERR(drm->dev)` after `drm_dev_alloc()`:
-- Before: `ret = PTR_ERR(drm->dev); goto done;`, and `done` calls
-  `nouveau_drm_device_del(drm)` whenever `ret` is nonzero.
-- After: `kfree(drm); return ERR_PTR(ret);` and the shared cleanup is
-  skipped.
+- **3.1 Record:** Line-scoped `git blame` attributed both unlocked calls
+  to `948739e14f3cc`, “drm/amd/display: Add KUnit tests for writeback
+  connector.” Its diff adds both calls. Ancestry and tagged-file checks
+  place their first mainline release in **v7.3**. Both calls were
+  present by v7.3-rc1.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. `git merge-
+  base --is-ancestor 948739e14f3cc HEAD` independently confirmed the
+  introducing commit is in this checkout.
+- **3.3 Record:** File history showed that `ed772ccfba62e` changed the
+  mock connector allocation in both cases. Its diff leaves the
+  enumeration calls unlocked. A later upstream test expansion,
+  `6bc0d0abb2297`, accounts for the different file context. The clean
+  applicability check in Phase 6 establishes that the expansion is
+  unnecessary here.
+- **3.4 Record:** Path-limited author history shows Alex Hung wrote the
+  original tests and contributed multiple AMD Display fixes, including
+  writeback and KUnit fixes. `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signatory Alex Deucher for AMDGPU.
+  [Display maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The function-name history search, local definitions,
+  and patch inspection identified no missing prerequisite. Both tests,
+  the mutex, and the enumeration helper exist at `HEAD`.
 
-`nouveau_drm_device_del()` does this first:
+### Phase 4 — Mailing list
 
-```715:728:drivers/gpu/drm/nouveau/nouveau_drm.c
-static void
-nouveau_drm_device_del(struct nouveau_drm *drm)
-{
-        if (drm->dev)
-                drm_dev_put(drm->dev);
-        // ... nvif dtors, mutex_destroy, kfree(drm)
-}
-```
+- **4.1 Record:** `b4 dig -c 47a84adcade0`, `-a`, and `-w` returned
+  archive server errors. The archived original email identifies George
+  Zhang’s September 16 submission as **patch 51/64**. Its blob IDs and
+  four inserted lines match the commit. The archived thread shows zero
+  direct replies to this patch. I found no later revision or patch-
+  specific objection. A complete revision history remains unverified.
+  [Original submission and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260916175301.368306-64-george.zhang@amd.com/T/)
+- **4.2 Record:** The original headers identify `amd-gfx` as the
+  recipient. Both Display Core maintainers, reviewer Bhawanpreet Lakha,
+  and tester Dan Wheeler were copied. Wheeler reported testing the
+  series on two APU and two discrete-GPU systems. His report does not
+  identify an execution of these two KUnit cases. [Submission
+  headers](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260916175301.368306-64-george.zhang@amd.com/T/) · [Tester’s
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151754.html)
+- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
+  original submission describes the warnings. An independent incident
+  report and affected-user count remain unverified.
+- **4.4 Record:** Patches 43–50 address warnings in other AMD display
+  tests. The cover letter groups them with the writeback change. This
+  patch can be applied independently. [Series cover
+  letter](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151503.html)
+- **4.5 Record:** I found no stable nomination or objection in the
+  retrieved discussion. Direct Lore searches were inaccessible, one
+  `lei` query exhausted temporary storage, and the stable-list retry
+  timed out. Indexed searches found no matching stable-specific
+  discussion. Archive coverage remains incomplete.
 
-`drm_dev_put()` only skips a NULL device:
+### Phase 5 — Call paths
 
-```955:959:drivers/gpu/drm/drm_drv.c
-void drm_dev_put(struct drm_device *dev)
-{
-        if (dev)
-                kref_put(&dev->ref, drm_dev_release);
-}
-```
+- **5.1 Record:** The only modified functions are
+  `dm_test_wb_get_modes_returns_modes()` and
+  `dm_test_wb_get_modes_bounded_by_max()`.
+- **5.2 Record:** `git grep` found both registered as `KUNIT_CASE`
+  entries in the `amdgpu_dm_wb` suite. KUnit dispatches them through
+  `test_case->run_case(test)`. [Suite registration](/home/sasha/linux-cv
+  e/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:419)
+  · [KUnit dispatch](/home/sasha/linux-cve/lib/kunit/test.c:435)
+- **5.3 Record:** Each case allocates a mock DRM device and virtual
+  connector, then invokes the writeback callback directly. The callback
+  enumerates modes through `drm_add_modes_noedid(connector, 3840,
+  2160)`.
+- **5.4 Record:** The normal DRM `GETCONNECTOR` path takes
+  `mode_config.mutex` before calling `fill_modes` for a forced probe.
+  The probe helper reaches the driver’s `get_modes` callback with that
+  locking contract. The verified unlocked path is the KUnit invocation.
+  [Connector ioctl](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_connector.c:3545) · [Probe
+  helper](/home/sasha/linux-cve/drivers/gpu/drm/drm_probe_helper.c:568)
+- **5.5 Record:** A nearby DRM client modeset test already locks around
+  probing and unlocks before its assertion. Sibling upstream commit
+  `c7a6a646807b3` uses the same mutex around mode insertion in AMD
+  connector tests. [Local DRM test precedent](/home/sasha/linux-
+  cve/drivers/gpu/drm/tests/drm_client_modeset_test.c:110)
 
-An `ERR_PTR` is non-NULL, so `kref_put()` dereferences it (`struct
-drm_device`’s `ref` sits after `if_version`). That is an invalid kernel
-access. `__drm_dev_alloc()` has already freed its own allocation and
-returned the error pointer, so there is no `drm_device` to put.
+### Phase 6 — Local applicability
 
-At the point of failure, `kzalloc_obj()` has zeroed `drm` and only
-`drm->nvkm` has been stored. `dev_set_drvdata`, `nvif_parent_ctor`,
-`mutex_init`, and the nvif constructors all run after this check.
-`kfree(drm)` is the whole cleanup this path needs. Both callers free the
-`nvkm` device themselves when `nouveau_drm_device_new()` returns an
-error pointer (`nouveau_drm_probe` → `fail_nvkm`,
-`nouveau_platform_device_create` → `err_free`).
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The top-level Makefile agrees. The unlocked calls are
+  present at lines **276** and **311**. [First call](/home/sasha/linux-c
+  ve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:276
+  ) · [Second call](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/am
+  dgpu_dm/tests/amdgpu_dm_wb_test.c:311)
+- **6.2 Record:** The target file matched `HEAD`. Piping the upstream
+  diff into `git apply --check --verbose` succeeded for **both hunks**,
+  each with a −145-line offset. No backport adjustment is needed.
+  Initial temporary-filesystem errors interrupted several read-only
+  commands. The tree, history, and applicability checks succeeded on
+  retry.
+- **6.3 Record:** The path-limited warning and mutex history search
+  found no equivalent fix. Direct inspection confirmed both callers
+  still omit the lock and the DRM core still checks it.
 
-**Step 2.3**
-Record: Memory-safety / error-path bug. `IS_ERR` pointer passed to
-`drm_dev_put()` → `kref_put()`. The fix returns before that cleanup. The
-nvif destructors are safe on a zeroed object
-(`nvif_object_constructed()` is false when `client` is NULL;
-`nvif_user_dtor()` checks `user.func`), and they are not required here
-because those objects were never constructed. `mutex_destroy()` of the
-not-yet-initialized mutex is also skipped; with `CONFIG_DEBUG_MUTEXES`
-that call is real, and without it, it is a no-op. The oops is in
-`drm_dev_put()`, which runs first.
+### Phase 7 — Subsystem
 
-**Step 2.4**
-Record: Obviously correct and minimal. The success path and the later
-`goto done` paths (real `drm_device`, mutex initialized, nvif objects
-constructed) are unchanged. Regression risk is limited to this
-allocation-failure path. No API or structure change.
+- **7.1 Record:** **PERIPHERAL for this change.** It touches the AMD
+  Display Core writeback unit tests. Kbuild gates the test object on
+  `CONFIG_DRM_AMD_DC_KUNIT_TEST`, which depends on AMD DC, KUnit,
+  debugfs, and DRM KUnit helpers. [Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/Kconfig:68) · [Test
+  Makefile](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:27)
+- **7.2 Record:** The latest 20 path-limited AMD display commits show
+  active development, including writeback, tracing, connector, and
+  display-timing fixes. The local writeback test file itself has five
+  commits in its history.
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1**
-Record: The `goto done` on `IS_ERR(drm->dev)` comes from
-`961ae5f9807bb1` (“drm/nouveau: handle pci/tegra drm_dev_{alloc,
-register} from common code”, Ben Skeggs, 2024-07-26). `git merge-base
---is-ancestor 961ae5f9807bb1 HEAD` is true. That commit is an ancestor
-of v6.12 as well. The bug has been in this driver since that refactor.
+- **8.1 Record:** The affected population is people running the AMD
+  display KUnit suite on a kernel built with its dependencies. The
+  checkout’s current `.config` disables both KUnit and AMDGPU. I did not
+  run the suite locally.
+- **8.2 Record:** Either test reaches the warning when enumeration
+  successfully creates a mode. It requires no competing thread or
+  unusual timing. I found no ordinary unprivileged DRM operation that
+  invokes either test case.
+- **8.3 Record:** **MEDIUM** with default warning handling, because the
+  test emits a kernel warning for each added mode. **CRITICAL to the
+  test kernel** when `panic_on_warn=1`, because the warning handler
+  calls `panic()`. This conditional consequence is verified in code. An
+  observed panic, production display failure, or data loss was not
+  established. [Warning handler](/home/sasha/linux-
+  cve/kernel/panic.c:528)
+- **8.4 Record:** Benefit is concrete for stable test runs, particularly
+  those configured to stop at the first warning. Risk is very low
+  because the change takes the existing mutex in two mock-device tests,
+  with the same lock boundaries used by DRM probing.
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit was identified by blame,
-not by a tag. It is in this tree.
+### Phase 9 — Stable rules and decision
 
-**Step 3.3**
-Record: Recent history of `nouveau_drm.c` in this tree includes other
-real fixes (autosuspend teardown, nvif double-free, nvkm leak on
-aperture removal). `git log --grep="cleanup bug in
-nouveau_drm_device_new" -- drivers/gpu/drm/nouveau/nouveau_drm.c` is
-empty, so this fix is not already applied. The patch is 1/5 of “Enable
-atomic modesetting by default”. Patches 2–5 change the default modeset
-behavior and the driver-selection shape of this function. This patch
-does not need them: its pre-image matches the function still in this
-tree, which still takes a `const struct drm_driver *`.
+- **9.1 Record:** Evidence for backporting includes the warning in this
+  checkout, the direct trigger, the established locking contract,
+  independent review, and clean application. The principal limitation is
+  test-only reach. Case-specific runtime results, a complete revision
+  history, and exhaustive stable-list coverage remain unverified.
+- **9.2 Record:** I checked the local stable rules and applied the
+  requested criteria. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-**Step 3.4**
-Record: Lyude Paul is a regular nouveau author (GSP, display, KMS
-commits in this tree). Dave Airlie (DRM maintainer) is the recorded
-reviewer. Danilo Krummrich (nouveau maintainer) was on the Cc list of
-the submission.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Both lock pairs satisfy the
+  exact DRM check. The commit carries review and testing trailers, with
+  testing documented at series level. |
+  | Fixes a real bug affecting users | PASS | Running either affected
+  KUnit case exercises an unlocked caller on this tree. |
+  | Important issue | PASS | Repeated kernel warnings can terminate a
+  warning-fatal test run. |
+  | Small and contained | PASS | Four additions in two functions in one
+  test file. |
+  | No new features or APIs | PASS | Uses the existing mutex around
+  existing calls. |
+  | Applies to the local tree | PASS | Both upstream hunks passed `git
+  apply --check`. |
 
-**Step 3.5**
-Record: No prerequisite commit. `drm_dev_alloc`,
-`nouveau_drm_device_del`, and both callers are already in this tree. The
-series base `9b388fc3d0e63a4f5b022d326151e176e8d82e25` exists as a git
-object and is not an ancestor of HEAD. The hunk context still matches
-lines 748–756 of the local file, so the patch stands alone here.
-
-## Phase 4: Mailing list
-
-`b4 dig -c` could not be used: this commit is not in the local history,
-so there is no hash to look up. The Link message-id was used instead.
-
-**Step 4.1**
-Record: Submission is https://lore.freedesktop.org/nouveau/2026081320480
-3.2097176-2-lyude@redhat.com/ — `[PATCH RESEND v7 1/5]`. Cover letter: h
-ttps://lore.freedesktop.org/nouveau/20260813204803.2097176-1-
-lyude@redhat.com/ (“Enable atomic modesetting by default”). Revisions
-visible in the changelog and on lore: the same two-line fix is in v5,
-v6, v7, and RESEND v7. Earlier review notes in the patch:
-- v3: do not use devm; it breaks unbind (Sashiko)
-- v5: rebasing error fixed; error handling returned to the direct
-  `kfree` because a second `drm_driver` allocation was dropped
-
-The fetched v7/RESEND pages show the patch and no public NAK. The
-applied commit adds Reviewed-by: Dave Airlie. No reviewer asked for Cc:
-stable in the text that was retrieved.
-
-**Step 4.2**
-Record: To: dri-devel, linux-kernel, nouveau. Cc: Maarten Lankhorst,
-Simona Vetter, Maxime Ripard, Danilo Krummrich. Openwall’s copy of the
-resend also lists David Airlie and Thomas Zimmermann. The DRM and
-nouveau maintainers were on the submission.
-
-**Step 4.3**
-Record: No bugzilla, syzbot, or user crash report. The bug was found by
-code review. Severity is from the code path, not from a reporter.
-
-**Step 4.4**
-Record: Series of 5, all in `nouveau_drm.c` (cover letter: +71/−45
-overall). Only patch 1 is this fix. Patches 2–5 print `nouveau.atomic`,
-rework `drm_driver` selection, restrict atomic to NV50+, and turn atomic
-on by default. Those are a behavior change and are not required for this
-fix.
-
-**Step 4.5**
-Record: A stable-list search for this subject did not turn up a stable
-discussion or a reason it was rejected. kernel.org lore itself returned
-an anti-bot page to a direct fetch; the thread was read from
-lore.freedesktop.org.
-
-## Phase 5: Code semantics
-
-No semcode tools are available in this session. Call sites were found
-with search and direct reads.
-
-**Step 5.1**
-Record: Function modified: `nouveau_drm_device_new()`.
-
-**Step 5.2**
-Record: Two callers, both probe paths:
-- `nouveau_drm_probe()` (PCI driver `.probe`) at line 886
-- `nouveau_platform_device_create()` (Tegra platform device) at line
-  1470
-
-Not an interrupt or syscall hot path. Reachable when nouveau binds a
-device.
-
-**Step 5.3**
-Record: On the fixed path the function calls `kzalloc_obj()`,
-`drm_dev_alloc()`, then `kfree()`. `drm_dev_alloc()` →
-`__drm_dev_alloc()` → `drm_dev_init()`, which can fail with `-ENOMEM`
-(device, inode, minor, GEM, unique name, managed action), `-ENODEV` (DRM
-core not initialized), or `-EINVAL` (missing parent or illegal driver-
-feature mix). Both callers pass a real `struct device`, so the missing-
-parent case is not hit from these call sites.
-
-**Step 5.4**
-Record: PCI/Tegra probe → `nouveau_drm_device_new()` → `drm_dev_alloc()`
-failure → `nouveau_drm_device_del()` → `drm_dev_put(ERR_PTR)` →
-`kref_put()`. Userspace does not call this directly. It runs when the
-driver probes, including module load and device bind. An unprivileged
-user does not have a normal way to force this except by causing the
-allocation failure during a probe that is already happening.
-
-**Step 5.5**
-Record: The later failure labels in the same function still use `goto
-done` after `drm->dev` is a real pointer. Those paths are the ones
-`nouveau_drm_device_del()` was written for. No sibling copy of this
-`IS_ERR` + `goto done` pattern showed up in the two callers.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). The buggy `goto done` is at
-`drivers/gpu/drm/nouveau/nouveau_drm.c:751-753`. Introduced by
-`961ae5f9807bb1` in 2024, which is an ancestor of this checkout.
-
-**Step 6.2**
-Record: Clean apply. Local lines 748–756 match the patch context
-(`drm->nvkm = device`, `drm_dev_alloc`, `IS_ERR`, `goto done`, then
-`drm->dev->dev_private = drm`). No rework needed.
-
-**Step 6.3**
-Record: No earlier fix for this cleanup bug in this file’s history.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM nouveau (NVIDIA GPU driver). Criticality: IMPORTANT for
-machines using nouveau, not core kernel.
-
-**Step 7.2**
-Record: The file is still actively changed in this tree (GSP, PM, leak
-fixes). The buggy cleanup itself has been stable since the 2024
-refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. PCI NVIDIA GPUs probed by nouveau, and Tegra
-platform devices behind `CONFIG_NOUVEAU_PLATFORM_DRIVER`.
-
-**Step 8.2**
-Record: Trigger is `drm_dev_alloc()` failing during probe. The realistic
-cause is allocation failure inside DRM device setup. It is not the
-success path and not a typical boot. When it happens, it is
-deterministic, not a race. An unprivileged user is not the usual
-trigger.
-
-**Step 8.3**
-Record: Failure mode is an oops: `drm_dev_put()` dereferences the error
-pointer in `kref_put()`. Probe is process context, so the oops hits the
-probe task; with `panic_on_oops` it panics the machine. That replaces a
-clean `-ENOMEM`/`-ENODEV` probe failure. Severity: HIGH (oops on a real
-error path; trigger is uncommon).
-
-**Step 8.4**
-Record: Benefit is stopping a probe oops on every nouveau bind that
-fails DRM device allocation. Risk is very low (two lines, failure path
-only, callers already expect `ERR_PTR`). Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-
-For backporting:
-- Deterministic invalid-pointer dereference in `drm_dev_put()` when
-  nouveau probe cannot allocate a DRM device.
-- Bug is in this tree and has been since `961ae5f9807bb1`.
-- Fix is two lines, matches the local function, and leaves the success
-  path alone.
-- `kfree(drm)` matches ownership: the wrapper is the only object this
-  function owns at that point; callers free `nvkm`.
-- Reviewed by Dave Airlie; nouveau maintainer was Cc’d; earlier review
-  dropped a devm approach that would have broken unbind.
-- Does not depend on the atomic-by-default patches.
-
-Against backporting:
-- No user or syzbot report; found in review.
-- Trigger is allocation failure during probe, so it is uncommon.
-- It shipped inside a five-patch feature series. Only this patch belongs
-  in stable. The other four change the atomic default.
-
-Unresolved: no public reply text on the RESEND v7 page beyond the patch
-itself; the Reviewed-by is in the commit that was submitted for review,
-and that commit object is not in this checkout. kernel.org lore blocked
-a direct fetch. Neither gap changes the code-level result.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The error-pointer path is visible
-   in the local function and in `drm_dev_put()`. The patch went through
-   v3–v7 with review comments incorporated. Dave Airlie reviewed the
-   committed form. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Nouveau probe oopses
-   instead of failing when `drm_dev_alloc()` fails.
-3. Important issue? PASS. Kernel oops on device probe. Severity HIGH,
-   not a routine warning.
-4. Small and contained? PASS. +2/−1 in one function.
-5. No new features or APIs? PASS. The atomic-default work is other
-   patches in the series.
-6. Can apply to this tree? PASS. Context matches v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-
-Backport this patch to v7.3.6. It stops `nouveau_drm_device_new()` from
-handing `drm_dev_alloc()`’s error pointer to `drm_dev_put()` during PCI
-and Tegra probe. The change is small, matches this tree, and does not
-need the rest of the atomic-modesetting series.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given commit: Reviewed-by
-  Dave Airlie, Link message-id
-  `20260813204803.2097176-2-lyude@redhat.com`. No Fixes:, Reported-by:,
-  or Cc: stable.
-- [Phase 2] Read `nouveau_drm_device_new()` and
-  `nouveau_drm_device_del()` in `drivers/gpu/drm/nouveau/nouveau_drm.c`
-  (lines 715–799). Failure path is `goto done` →
-  `drm_dev_put(drm->dev)`.
-- [Phase 2] Read `drm_dev_put()` / `__drm_dev_alloc()` in
-  `drivers/gpu/drm/drm_drv.c`. `drm_dev_put()` dereferences any non-NULL
-  pointer; alloc failure frees the container and returns `ERR_PTR`.
-- [Phase 2] Read `kref_put()` in `include/linux/kref.h` and `struct
-  drm_device.ref` in `include/drm/drm_device.h`.
-- [Phase 2] Read both callers (`nouveau_drm_probe`,
-  `nouveau_platform_device_create`): on `IS_ERR` they only
-  `nvkm_device_del()`.
-- [Phase 2] Read `nvif_mmu_dtor`, `nvif_device_dtor`,
-  `nvif_client_dtor`, `nvif_object_dtor`, `nvif_user_dtor`,
-  `nvif_parent_dtor`, and `mutex_destroy`. Zeroed nvif objects are not
-  constructed; the oops is the `drm_dev_put()` call, which happens
-  first.
-- [Phase 3] `git blame -L 748,756` → `961ae5f9807bb1`. `git merge-base
-  --is-ancestor 961ae5f9807bb1 HEAD` succeeded. Same check against v6.12
-  succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/gpu/drm/nouveau/nouveau_drm.c` and `--grep` for the subject:
-  fix not present. Lyude Paul has other nouveau commits in this tree.
-- [Phase 3] `git cat-file -t 9b388fc3d0e63a4f5b022d326151e176e8d82e25`
-  is a commit; `git merge-base --is-ancestor` of that base vs HEAD
-  failed. Local hunk text still matches the patch.
-- [Phase 4] `b4 dig` not run: commit is not in this git history. Fetched
-  the RESEND v7 patch and the 0/5 cover letter from
-  lore.freedesktop.org. v5–v7 carry the same diff. v3/v5 changelog
-  records Sashiko’s devm objection. Stable-list web search found no
-  discussion of this patch. Direct kernel.org lore fetch hit an anti-bot
-  page.
-- [Phase 5] `nouveau_drm_device_new` references: definition plus the two
-  probe callers only.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy lines are present; grep
-  shows the fix is not.
-- [Phase 8] Failure mode is from the code path above (invalid
-  `kref_put`), not from an executed oops.
-- UNVERIFIED: No runtime repro of the oops. No separate mail reply from
-  Dave Airlie was fetched; Reviewed-by is taken from the commit message
-  under review.
+- **9.3 Record:** No device-ID, quirk, DT, build, or documentation
+  exception applies.
+- **9.4 Record:** Backport `47a84adcade0` as written. It removes a
+  verified source of kernel warnings from v7.3.6 test runs at very low
+  regression risk.
 
 **YES**
 
- drivers/gpu/drm/nouveau/nouveau_drm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c   | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 6424d0fa1f39b..8a1269ea336b3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -755,7 +755,8 @@ nouveau_drm_device_new(const struct drm_driver *drm_driver, struct device *paren
- 	drm->dev = drm_dev_alloc(drm_driver, parent);
- 	if (IS_ERR(drm->dev)) {
- 		ret = PTR_ERR(drm->dev);
--		goto done;
-+		kfree(drm);
-+		return ERR_PTR(ret);
- 	}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
+index 3454cf3714148..5cc8e35e70110 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
+@@ -273,7 +273,9 @@ static void dm_test_wb_get_modes_returns_modes(struct kunit *test)
+ 	drmm_connector_init(drm, connector, &dm_wb_test_connector_funcs,
+ 			    DRM_MODE_CONNECTOR_VIRTUAL, NULL);
  
- 	drm->dev->dev_private = drm;
++	mutex_lock(&drm->mode_config.mutex);
+ 	count = amdgpu_dm_wb_connector_get_modes(connector);
++	mutex_unlock(&drm->mode_config.mutex);
+ 
+ 	/* drm_add_modes_noedid should return at least one mode */
+ 	KUNIT_EXPECT_GT(test, count, 0);
+@@ -308,7 +310,9 @@ static void dm_test_wb_get_modes_bounded_by_max(struct kunit *test)
+ 	drmm_connector_init(drm, connector, &dm_wb_test_connector_funcs,
+ 			    DRM_MODE_CONNECTOR_VIRTUAL, NULL);
+ 
++	mutex_lock(&drm->mode_config.mutex);
+ 	amdgpu_dm_wb_connector_get_modes(connector);
++	mutex_unlock(&drm->mode_config.mutex);
+ 
+ 	/* All modes must fit within 3840x2160 */
+ 	list_for_each_entry(mode, &connector->probed_modes, head) {
 -- 
 2.53.0
 
