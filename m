@@ -2,45 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92DF606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 20:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E15B606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 21:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3oElJdg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21D0810E9FF;
-	Mon, 21 Dec 2026 20:50:04 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8314510E9FF
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 20:49:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B98710EEEF;
+	Mon, 21 Dec 2026 21:00:37 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B217710EA60;
+ Mon, 21 Dec 2026 21:00:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3082B411E6;
- Mon, 21 Dec 2026 20:49:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88131F000D9;
- Mon, 21 Dec 2026 20:49:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DC45160E4B;
+ Mon, 21 Dec 2026 21:00:29 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797886829;
+ b=RdGXr3ZRjrofgFuS89jiuYWmwzIU3PjuQ+wA5+1BP11TeMe0fGsSH5Dow+LvDxM+DLZM
+ aZxC/dciACiQ0MuawVKdtfzX0NEbL6sQuPm2pp6D5bUk5CPZ5WpgodC5WgoN5GgrMfZCj
+ WDcZz8Q4vaIwwNdBYLvJfJLHZyjJrvjwEOtZx1GeqGpKbUow8RyK+y/AvTmaIty3uY0vu
+ KM1/OBnDV7Ep28Txv4VBWDdWHgM5Efn83Yc+XgtiyAxT1639ZPjDVrxqvGxEaECCMKOIu
+ tV5G11LGNdUAZuxou+QyW+qhOop59owP/rbb61N96KMcXO4Glqihu/SUBWN+vYirEgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797886829;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+ b=Y+QloRnuXOvlXq6ooHlQCGFIMWZIJtCfuFAuMeEHtcEnUZUH3UaU9tLgOYcLNBj1VfyI
+ eILWi/LltzNkqBvP2DhIy43HYRy0T6p8SQaf7VxNT7Rfx4WHxVuLLfjh10RUyljVimyOn
+ E5hhb0jVmhj0DC7hWGrz3as3q6QcZCQnQR4SKq9deFu7GkfOsmHKUGTW0ZxBl8kIunj+V
+ ZRt6h5r1QJGJLgKQ73IcNXNiqEvoyFSKgQqfAmrE6Sa/WqORCknmMLLpiR91+Tb9DycVj
+ r2KOWJ/sQ+cgfKZUyGvuaDLIrSHk3GVUF/ZZbLA32LunCAztJzrJCJ8oJkDq5+OEqdg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id DBC621F000D9;
+ Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797886197;
- bh=meE0o1vgOfto7YfKRtHlGMwmTPUJkWuKcQxV+oKWeL4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=a3oElJdga0fFTeRNlicGALwUv8jpFnNKJQcwQqNwnXjpe/ZkOwkn1V9s5Bl5g86iq
- mNKfaA+4tF6MjqyJKRIqDUyIm6FlyIabUANFiUoCWhPhoT8IXNiiMtAgpnetBwIbyg
- QnTISrURIkfzcoFw2K44wu/5DUTkFJ4mQ3rJ7eV4jgv7LErVh4h6NsuSHpPD/Ipe5j
- 0HJ4u4P7RI0RugPj6cXC4u+iNj0AlFe5OnAdqCuGriaXpKrkzWnNZLVKTo8PIiGxZZ
- B6ucdbiFLo1qSqibp9maEZfrowkBKYyASeCkRYV3ETk979Xy831Rx4bv3DbW9NL2z4
- xFKz3NyvLebIQ==
-Message-ID: <sashiko-outbox-283301@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] ARM: tegra: roth: Add simple-framebuffer node
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
- <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797886829;
+ bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=MXjv28afbD1Q4J1hkRDnq8VGGab+QXIQJrgkADJnxMS/42jbnUOtvPXlY1Z0k1ht4
+ CNSlYglXGXwOdwe3cb2ZK6KwauMU5HtRLU0tjDbhjvItmXtND5VKC6KjGzTEqYdtiW
+ z0IDwJGf4NQnZdM5WFrRJdgDo+4q0MD+IOVzgTH5xt+4Q+RBTEZ7L8FVKWFiizNCLI
+ y/ebKOwMtjAM0NBE3wO6kfzfg77BS0A7zuf3BYvk1pvX95ZqBZPzWJ4jBXk7f5ohPP
+ WI/xrPXRGwcXlD9j1Mh6f0hIhYpPeJyPccJKfMoS4dDbBzKaVhdxJd3Bc6UxtfP8CJ
+ 4w1n2SGoTyqJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 3AFE856460;
+ Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
+From: Shivam Kalra via B4 Relay <devnull+shivamkalra98.zohomail.in@kernel.org>
+Date: Tue, 22 Dec 2026 02:29:06 +0530
+Subject: [PATCH] drm/nouveau/disp: Ignore ACPI_VIDEO_NOTIFY_PROBE for other
+ GPUs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:49:56 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-nouveau-acpi-probe-filter-v1-1-bad7230b6774@zohomail.in>
+X-B4-Tracking: v=1; b=H4sIABmTKWsC/yXMwQrCMAwA0F8ZORuwUXrwV8RDE1ONSFvadQzG/
+ t2qx3d5GzStpg0u0wZVF2uW04A7TCDPkB6Kdh8GOpJ3RIR8xpT7oqFjkGJYambFaO9ZK0pkz+L
+ dKQYPoyhVo62//nr7u3V+qczfE/b9Ayi4d5qAAAAA
+X-Change-ID: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
+To: Lyude Paul <lyude.paul@maintainer.cc>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Hans de Goede <hansg@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Shivam Kalra <shivamkalra98@zohomail.in>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797886827; l=3069;
+ i=shivamkalra98@zohomail.in; s=20260402; h=from:subject:message-id;
+ bh=mycAbcsdIxl1d2YdPT5knaXih7/DE+9xeW5Lx9QilhY=;
+ b=3mB79QgXe5brfQAT0f1a80u5cN4AX5Z7eM+WHEexVJgmkRmHUI1StLG8r7bl5pgGttG7lg+DL
+ kO7gh0hY114BK2xBOk088Hxe3TLa849MP4Ag9UQe/813JIFBNZOq73W
+X-Developer-Key: i=shivamkalra98@zohomail.in; a=ed25519;
+ pk=U8kQSxcte8P8iZ6zB7phIj+Yl+i/5ntifBGuclgypx8=
+X-Endpoint-Received: by B4 Relay for shivamkalra98@zohomail.in/20260402
+ with auth_id=716
+X-Original-From: Shivam Kalra <shivamkalra98@zohomail.in>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,127 +99,87 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: shivamkalra98@zohomail.in
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ARM: tegra: non-page-aligned framebuffer_reserved causes WB/WC
-  alias
-- [High] ARM: tegra: clk-tegra114 reparents DISP1 before simpledrm
-  probes
-- [Low] ARM: tegra: redundant reg and memory-region triggers boot
-  warnings
---
+From: Shivam Kalra <shivamkalra98@zohomail.in>
 
-commit 566cbe65ad79a6f8602020f3c6c59c78fcaeeee9
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+nouveau_display_acpi_ntfy() handles every ACPI_VIDEO_NOTIFY_PROBE (0x81)
+event on the global ACPI notifier chain regardless of which ACPI video
+device emitted it.
 
-ARM: tegra: roth: Add simple-framebuffer node
+On hybrid AMD + NVIDIA laptops (observed on an HP OMEN 16), power-source
+changes emit AMD ATIF's Notify(VGA_, 0x81) for the AMD iGPU. Ignoring
+info->bus_id causes nouveau to spuriously wake the dGPU from D3cold and
+return NOTIFY_BAD, stopping the notifier chain so amdgpu_acpi_event()
+never receives the event when nouveau registers first.
 
-This commit adds a simple-framebuffer node under chosen and a matching
-no-map reserved-memory region for the bootloader-initialized 720x1280
-framebuffer on NVIDIA SHIELD (tegra114-roth).
+When the nouveau device's ACPI companion is an ACPI video device, check
+info->bus_id against acpi_device_bid(adev) and return NOTIFY_DONE on
+mismatch. Keep the existing behavior when no ACPI video companion exists.
 
-> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
-ts/nvidia/tegra114-roth.dts
-> index dcae5bc66911c..12ae1a658d426 100644
-> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> @@ -9,11 +9,33 @@ / {
->  	compatible =3D "nvidia,roth", "nvidia,tegra114";
-> =20
->  	chosen {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
-> +		ranges;
+Fixes: 3a6536c51d5d ("drm/nouveau: Intercept ACPI_VIDEO_NOTIFY_PROBE")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Shivam Kalra <shivamkalra98@zohomail.in>
+---
+Tested on an HP OMEN 16 (AMD Rembrandt iGPU at VGA_, NVIDIA GA104 dGPU
+at PEGP) with nouveau probing ahead of amdgpu, tracing an AC unplug via
+ftrace on a TTY (display manager stopped to isolate kernel ACPI handling):
 
-[ ... ]
+Before (nouveau wakes 0000:01:00.0 from D3cold and returns NOTIFY_BAD,
+skipping amdgpu_acpi_event on the acpi_video_bus_notify kworker):
+  kworker/6:2-236   [006]  405.219556: acpi_video_bus_notify
+  kworker/6:2-236   [006]  405.220653: nouveau_display_acpi_ntfy
+  kworker/6:2-236   [006]  405.220659: rpm_resume: 0000:01:00.0 flags-5 cnt-1 ...
 
-> +		framebuffer@ace23000 {
-> +			compatible =3D "simple-framebuffer";
-> +			reg =3D <0xace23000 0x713400>;
-> +			memory-region =3D <&framebuffer_reserved>;
+After (nouveau returns NOTIFY_DONE, amdgpu_acpi_event receives the event,
+and 0000:01:00.0 has zero rpm_resume events and remains suspended):
+  kworker/8:1-45434 [008] 8330.037814: acpi_video_bus_notify
+  kworker/8:1-45434 [008] 8330.038678: nouveau_display_acpi_ntfy
+  kworker/8:1-45434 [008] 8330.038686: amdgpu_acpi_event
+---
+ drivers/gpu/drm/nouveau/nouveau_display.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-[Severity: Low]
-Should both reg and memory-region be present on framebuffer@ace23000?
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index 07882624a7f6..ae397a73ac5d 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -36,6 +36,8 @@
+ #include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
+ 
++#include <linux/acpi.h>
++
+ #include "nouveau_crtc.h"
+ #include "nouveau_gem.h"
+ #include "nouveau_connector.h"
+@@ -517,6 +519,12 @@ nouveau_display_acpi_ntfy(struct notifier_block *nb, unsigned long val,
+ 
+ 	if (!strcmp(info->device_class, ACPI_VIDEO_CLASS)) {
+ 		if (info->type == ACPI_VIDEO_NOTIFY_PROBE) {
++			struct acpi_device *adev = ACPI_COMPANION(drm->dev->dev);
++
++			if (acpi_dev_is_video_device(adev) &&
++			    strcmp(info->bus_id, acpi_device_bid(adev)))
++				return NOTIFY_DONE;
++
+ 			ret = pm_runtime_get(drm->dev->dev);
+ 			if (ret == 1 || ret == -EACCES) {
+ 				/* If the GPU is already awake, or in a state
 
-Both simpledrm (simplefb_get_memory_of()) and simplefb
-(simplefb_parse_dt()) ignore reg when memory-region is set and log a
-boot warning ('preferring "memory-region" over "reg" property').
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
 
-Dropping reg along with the @ace23000 unit-address and the
-#address-cells/#size-cells/ranges properties on chosen (or dropping
-memory-region) would avoid the warning and duplicated address/size.
+Best regards,
+--  
+Shivam Kalra <shivamkalra98@zohomail.in>
 
-[ ... ]
 
-> +			clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
-> +				 <&tegra_car TEGRA114_CLK_DSIA>,
-> +				 <&tegra_car TEGRA114_CLK_DSIALP>,
-> +				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
-
-[Severity: High]
-Does clk-tegra114 reparent TEGRA114_CLK_DISP1 before simpledrm probes?
-
-drivers/clk/tegra/clk-tegra114.c still lists { TEGRA114_CLK_DISP1,
-TEGRA114_CLK_PLL_P, 0, 0 } in init_table[], which
-tegra_clocks_apply_init_table() applies at arch_initcall.
-
-Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
-immediately switches CLK_SOURCE_DISP1 from PLL_D_OUT0 to PLL_P while
-DC0 is scanning out to DSIA, desynchronizing the pixel clock from the
-DSI bit clock.
-
-Commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize displays
-parent clock") removed DISP1 pre-initialization on Tegra20/30; removing
-the TEGRA114_CLK_DISP1 entry from init_table[] in clk-tegra114.c would
-keep the bootloader display active until tegra-drm takes over.
-
-[ ... ]
-
-> @@ -33,6 +55,17 @@ memory@80000000 {
->  		reg =3D <0x80000000 0x79600000>;
->  	};
-> =20
-> +	reserved-memory {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
-> +		ranges;
-> +
-> +		framebuffer_reserved: framebuffer@ace23000 {
-> +			reg =3D <0xace23000 0x713400>;
-> +			no-map;
-> +		};
-> +	};
-
-[Severity: High]
-Does the non-page-aligned size 0x713400 create a WB/WC attribute alias
-on physical page 0xad536000?
-
-early_init_dt_reserve_memory() passes 0x713400 unaligned to
-memblock_mark_nomap(), splitting page 0xad536000..0xad536fff at
-0xad536400.  map_lowmem() then rounds 0xad536400 down to PFN 0xad536
-and maps the full page into the kernel linear map as MT_MEMORY_RW.
-
-When simpledrm or simplefb calls ioremap_wc(), __arm_ioremap_pfn_caller()
-rounds 0x713400 up to 0x714000 and only checks memblock_is_map_memory()
-on the starting PFN 0xace23, mapping tail page 0xad536000 as
-MT_DEVICE_WC and risking silent corruption under ARMv7 coherency rules.
-
-In addition, bytes 0xad536400..0xad536fff remain unreserved System RAM
-in memblock and, under CONFIG_FB_SIMPLE, fb_io_mmap() rounds up to
-0x714 pages and maps them read/write into userspace via /dev/fb0.
-
-Page-aligning the framebuffer size (for example to 0x714000) would
-avoid splitting the tail page.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-lg-lh500wx=
-1-panel-v2-0-6d3c57df97a5@gmail.com?part=3D4
