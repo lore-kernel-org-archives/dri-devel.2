@@ -2,88 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5E0606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C258606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=o1XCXYbP
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=ev74ybiz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4FEDF10F668;
-	Mon, 21 Dec 2026 13:58:56 +0000 (UTC)
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
- [185.132.180.163])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6D9C510F669;
- Mon, 21 Dec 2026 13:58:26 +0000 (UTC)
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
- by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6BLCqqGp4117360; Mon, 21 Dec 2026 13:58:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=r
- yVyrgs46cRmEBSahxEusRpNEuxCxU3rUbHMFlTtitM=; b=o1XCXYbPb1sMHInXF
- a/F3ggArhDHgoI3DSW40qTTVfxdeJWn/a2X2UWhDkmWovu+CfIU1WNX65SEK4A+4
- zJTA/qQsnKZX5hIrSNcU/1q4nOAT4d1qQ5bgviRSuZecqVn1VPgEMel5AbW3K2n/
- tFawupowVcLKBWccZhHh4Vi/UgVRb6gNoZX6wtZ5eH7LAs4p7aCSndWnffVkMxIs
- Tn8fXDcrd4Uj90NWD3bY8zAcsN2ULmymiWnQG5YW8bHPiADRyU1AKThYmr+akihy
- k6A/S6eBOfa6wRsgGujHQv+U3aRopZx6e+M656ingZcLSJsmqEEnVxkXAK4+7X5b
- aoQdQ==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw11ha3-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Mon, 21 Dec 2026 13:58:15 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
- 2026 13:58:13 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Mon, 21 Dec 2026 15:57:52 +0200
-Subject: [PATCH v9 6/6] drm/imagination: Avoid loop in configure_seg_mmu()
+	by gabe.freedesktop.org (Postfix) with ESMTP id B37B110F664;
+	Mon, 21 Dec 2026 13:59:35 +0000 (UTC)
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
+ [209.85.208.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D942C10F664
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:59:28 +0000 (UTC)
+Received: by mail-ed1-f45.google.com with SMTP id
+ 4fb4d7f45d1cf-6ceed5105cbso2138928a12.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:59:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=fairphone.com; s=fair; t=1797861567; x=1798466367; darn=lists.freedesktop.org;
+ h=in-reply-to:references:cc:to:from:subject:message-id:date
+ :content-type:content-transfer-encoding:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
+ b=ev74ybizeprTfOYwUyrXALgXc4xWQIVb/xj/ea+lmgRtHbZ1r0s6BsfGod23qBk59s
+ 0vJbsHjC+P48xTa92KgWidcssQxCVs8F6QiDZrOavTQUnBhMxr2WtuGF71FFG+25w2tD
+ vW+my1hVUhchntFbratsDulfEPHFSa9tc/KNfRrikA1h/x8GrnfCaMTK98rv87gpLABI
+ hUiv1ZN40eeEtwX4iBGoOrN1FmdsL9nFZwWbPnSvPP3pSs7fGALqJnuekeGWhlq2KeuS
+ O4+1AImTnw1uFjbFRgS4Ahl4UnIRXWmuoGAnxYpSGdIX2kVFHZhGopq2ek3Rck9b71rt
+ pAfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797861567; x=1798466367;
+ h=in-reply-to:references:cc:to:from:subject:message-id:date
+ :content-type:content-transfer-encoding:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
+ b=drAQD+QRDT6MXNJ6znA19SGj17agrbLXW3D5RrpQ4uvcmjUiDpABTx0r//RKobU1fL
+ SrSqbQB1E/zR0UtusT2RliuJUmxpFNMydTuV8E48QQRIMx2f5Z+X08dy07Z5fnT97c/P
+ YkACwRV6xpIh6szboWVZ32ZLoUPg4Z9XrQuv1oTaW3tPB6HXdIdhBs9EA0Jw9QC77npG
+ IwxprDU+fw+vlWXylAT8kqkt+X5C99gh/7iqiouXQ/W8WTZZgTTdXFnnuiOlkl1tjzWp
+ 1yQRyQjmao55hsK0oP7muS8+Ds+RgElrvtSzJKMFFMwA13Ht0yMMWgWEhiqtlFees73r
+ vNgg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFeIsAgg14GPd/pxzyJpx//UMq9f/Psu6DlTo/2i3YhXdJxFF65VgGfpCYauh5XzRhXdoaXNM0FFZc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFYx3w++aJ3Ye9cVzATqPOYVoDpE6zKo5+hJ+gP6Q6kewbeqAYh
+ GKBgLWJpmNknRIv+dDM82ELpdTKTUWY4bvmE1AbcLiCaQFXivrErA6fZ3UyFDHLpSLc=
+X-Gm-Gg: AZFdTZeTjGr/1YfMKzOd+GhYeRPdyfzsDqfYscy/hbc2DpBD6+hhNX4mqEyoaC+9xY3
+ /voDhROY8JBKEDCVSyvXZ0oGWI5OUYR1+zqjl2Wind20xTddeiCcUz0NsNM9EInNW9c9hSVmXfC
+ evygLpC8owFUtyNAZwM/PgvPNdLvaOXVF8vtz96mEL5xsEleePDLPuzjCygDYnxWKv1ZsmxqArr
+ 9Jb61mYiMCXTLdvVKtq0RqjTYIQ87zvr/VNczVa03GvH6NxqzhwTd1mTleG/P43LociYODV0CTo
+ fYYoYdRFrwGN45N2XUW6DuRi5mh94lIOTvI6Qd+BxvpM/hUFC2CNlIh0NmrpWGvWxNWheB8PR0o
+ mFWNoW++sD+rs4jzz4cTBkIH/oyRjPluwWN1E5ZodRXJZy0yOtYn2iOe5KM/ziE/IqNqYLt8qcx
+ rplsCPDKbAnqIRJVD7qj/yn2e/iLdvy9Kq544hjd03KrH9fxpy1WKdws91R6YnEuBO6/kwHe8Tb
+ /B22HbXeU8VeEMTcaFASI3jf63v0N8hv0gTn5ZPXeLTGAOJPe9rdatGGrBEbDOXzh/XAGSkMl4L
+ uYXkpn7RkSNI8bXlN3d3T3IZhQ8iEaWOEskwgvbXOO5knMseqL1FPWkgqpA3XA2ozOer5ycHC+y
+ cyffnAEImOtHyo9rxyoI=
+X-Received: by 2002:a05:6402:52d8:b0:6d2:3db4:130e with SMTP id
+ 4fb4d7f45d1cf-6d23db470a0mr223172a12.20.1797861567182; 
+ Mon, 21 Dec 2026 05:59:27 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl.
+ [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6ce43f60cd2sm1797648a12.11.2026.12.21.05.59.26
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 05:59:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-b4-commonize-fw-segment-loading-v9-6-814d2f42b8a7@imgtec.com>
-References: <20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com>
-In-Reply-To: <20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <linux-hardening@vger.kernel.org>,
- Alexandru Dadu <alexandru.dadu@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797861481; l=2609;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=F5I7RqNs7wJl3cxjhBm2V/H63hiR40S+Q9GGGY4aKRY=;
- b=qfGPys2kVTVyw25TkJfyTzpxeDzoXfVybg5SmFqL90iyTaGwBvOeANs1LvW+w5lpwbrNjgahW
- mrRafEG+S72Ak8cRv2oqPhw+v85BAbCs8A44jOAMLc064EwHPHWPRix
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxzZYtk0lCiG2
- WN1k2ZO8MjC7MqVw6nlJxJ9ePAWh0W9Gv1jft3vsLtewl0SobRE1v75XwGW6l66pJlBB7EJXhRB
- 83Grbpxjduplrw0NRLQT7f6XOQsPPYMmWnzO9b/imSfsSdgzcPcUyKENLwCezdYxyymQEV7Tsxg
- eZbBuNksBFtmsHkGgnNgjlK1h+/KGtzQYDdXE0/9E3UZqOxLsX+p7+gfwfpz/uNdMpRCRwW7nt7
- BksS64FEP4sU4AFyJrlEj7CrFb2e8XursP2BQ34sEFz3RQyFVKytiY3V4EWAc7nxsj1mQD5uCn4
- DCwrSp4Gym04ZNE3PXPyRtmzQx0/DDqisH0Y8QYqw/FinInnX1+BbISgdUMtoWt6BXJ6ekBgdsw
- I6zyTbXDimwSowwjHLZDQF+E3D5yfb1y98RJN+CJ91ctK7jypPgKNI/jNi0L8pkzuz47lFfAnk5
- IiK2qpyoqg9UyLl5ziA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX0mF8Rpud2JxD
- c1T7khVd/Jv+yb1BjsfiNALkihLqbJstVtpYC79J1juFyNbxItKqgAuiU9UYuhRpawhUnGEMcpD
- tzS7l6+KjTLh9KZVkGDKBOocpDHGjw0=
-X-Proofpoint-GUID: poZUfsxWmumH3yI2EIn--uE3Ff7Y6XYV
-X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b293077 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=QCQhwHkl_peZ8KiaWgYA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-ORIG-GUID: poZUfsxWmumH3yI2EIn--uE3Ff7Y6XYV
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 14:59:26 +0100
+Message-Id: <DNQGQHK24WB1.1R5DIY5NPPJLQ@fairphone.com>
+Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio"
+ <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
+ <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
+ Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
+ <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
+ <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
+ <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
+ <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
+ <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
+In-Reply-To: <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,84 +109,95 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alessio Belle <alessio.belle@imgtec.com>
+On Mon Dec 21, 2026 at 2:54 PM CET, Konrad Dybcio wrote:
+> On 12/21/26 2:03 PM, Luca Weiss wrote:
+>> On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
+>>> On 12/21/26 1:32 PM, Luca Weiss wrote:
+>>>> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
+>>>>> On 12/18/26 5:39 PM, Luca Weiss wrote:
+>>>>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
+>>>>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (spec=
+ial
+>>>>>> function 2).
+>>>>>>
+>>>>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>>>>>> ---
+>>>>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
+>>>>>>  1 file changed, 10 insertions(+)
+>>>>>>
+>>>>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot=
+/dts/qcom/pmk8350.dtsi
+>>>>>> index 565752af2204..b846af3f5ec3 100644
+>>>>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
+>>>>>>  			status =3D "disabled";
+>>>>>>  		};
+>>>>>> =20
+>>>>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
+>>>>>> +			compatible =3D "qcom,spmi-clkdiv";
+>>>>>> +			reg =3D <0x5e00>;
+>>>>>> +			#clock-cells =3D <1>;
+>>>>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer =
+*/
+>>>>>> +			clock-names =3D "xo";
+>>>>>
+>>>>> I think we can skip the -names here in bindings
+>>>>>
+>>>>>> +			qcom,num-clkdivs =3D <1>;
+>>>>>
+>>>>> This should be a hardware fact (# of instances of this block)
+>>>>
+>>>> Are you suggesting to update the bindings and driver? Both are a
+>>>> requirement by bindings+driver currently.
+>>>
+>>> We can surely drop the -names requirement (as it doesn't impact
+>>> anyone) and use index-based lookup (since there's only one input
+>>> clk that's trivial)
+>>>
+>>> For the other property, it seems like there are no in-tree users
+>>> of this anyway, so perhaps we should just add another compatible
+>>> (pmk8350-spmi-clkdiv or what have you) and not require it there.
+>>=20
+>> Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
+>> DIV_CLK2 0x5c00), I think it would even be reasonable to have two
+>> devicetree nodes for it, as it's probably just hardware copy-paste. And
+>> I'm guessing they're just completely indepent clocks with no need to
+>> manage two clocks from within the same driver.
+>
+> Indeed it seems like an exact copy
+>
+>> Or otherwise have it like the PMIC GPIO driver, a one-line compatible
+>> entry that defines the number of GPIOs on a given PMIC. We could have
+>> the same here.
+>
+> I can't really decide here.. maybe it's 51/49 for separate nodes..
+> unless someone else has some meaningful argument
 
-Use recently added API to directly find the one section the code is
-looking for.
+That's for the binding folks to decide then..?
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 44 +++++++++++++++----------------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+>
+>> Most PMICs seem to have DIV_CLK1 only also.
+>
+> Yeah I was surprised to see that too
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 2987076d52ce..7955277c99fa 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -352,32 +352,30 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
--	u64 data_seg_gpu_addr =
--		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
--	u64 seg_out_addr_top =
--		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
--					      PVR_FW_SEGMMU_META_BIFDM_ID);
-+	const struct pvr_fw_section_desc *data =
-+		pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_PRIVATE_DATA);
-+	struct pvr_fw_object *data_obj =
-+		pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj;
-+	u64 data_gpu_addr = pvr_fw_obj_get_gpu_addr(data_obj);
-+	u64 seg_out_addr = data_gpu_addr + data->alloc_offset;
-+	u32 data_base_addr = data->base_addr;
-+	u32 data_size = data->size;
- 
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		/*
--		 * FW code is using the bootloader segment which is already
--		 * configured on boot. FW coremem code and data don't use the
--		 * segment MMU. Only the FW data segment needs to be configured.
--		 */
--		if (desc->segment == PVR_FW_SEGMENT_DATA) {
--			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = data_seg_gpu_addr;
--
--			seg_out_addr += desc->alloc_offset;
--			seg_out_addr |= seg_out_addr_top;
-+	/*
-+	 * FW code is using the bootloader segment which is already configured on boot.
-+	 * FW coremem code and data don't use the segment MMU. Only the FW data segment
-+	 * needs to be configured.
-+	 */
- 
--			/* Write the sequence to the bootldr. */
--			configure_seg_id(seg_out_addr, desc->base_addr,
--					 desc->size, seg_id, boot_conf_ptr);
-+	seg_out_addr |= PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
-+						      PVR_FW_SEGMMU_META_BIFDM_ID);
- 
--			break;
--		}
--	}
-+	/* Write the sequence to the bootloader. */
-+	configure_seg_id(seg_out_addr,
-+			 data_base_addr,
-+			 data_size,
-+			 PVR_FW_SEGMMU_DATA_ID,
-+			 boot_conf_ptr);
- }
- 
- static void
+I dug around a bit more, and pm8998 has the most (where I have access),
+with DIV_CLK3!
 
--- 
-2.43.0
+So even for those PMICs, it's just 3 nodes, so fairly limited impact.
+It's not like a PMIC will suddently have 20 DIV_CLKs I imagine.
+
+Regards
+Luca
+
+>
+> Konrad
+
 
