@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3C7606A330
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6B7606A333
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqUK8LaC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rse/4OVC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC1E610E9C5;
-	Mon, 21 Dec 2026 16:45:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A245710EDE2;
+	Mon, 21 Dec 2026 16:46:59 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7E1F10E9C5
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:45:31 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C236D10F79D
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:46:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A098C40B88;
- Mon, 21 Dec 2026 16:45:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AA2F1F000DA;
- Mon, 21 Dec 2026 16:45:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9325743A23;
+ Mon, 21 Dec 2026 16:46:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 651261F000DA;
+ Mon, 21 Dec 2026 16:46:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797871531;
- bh=Y+q1VSUx3xBZnQbwk+KYuxK4HQVc6zvyhHagC/M3u0I=;
+ s=k20260515; t=1797871613;
+ bh=XfqDVnVgPTDXOQ/Otmpeji6rVJ2RaMB16feEq2lLeds=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=GqUK8LaCNMvSl0deppLnHqeYTwgbAwgQ+2pJpUDdxP5xu8LZK0+jdaUBHTfL6FYYq
- 1MmTkTxzZG2DNgyemoxjb6tctod2GL+WefKkRYQll7JXHz9QYXU/iuh1G21cJK1deK
- KKQxWAmg2dw9PND5CpkyC1niIKq5oCEcbyaYJiyuD1Y37f00Le+KOZdXsCGVLlKDRv
- 27UeQhjnxA9AEQgH1MBiCvO50FhFNN6YLM7P+qKkQbM4Jak7cv1QLmaRddsIzOgnGd
- ZJLeoWfzpgLzCfFZiI5ZMwag9kxgp6g37nyhMWXLmt2C6i5MQkAd6uPw1HOeJeqWtT
- 7V48DgsoB8fsA==
-Message-ID: <sashiko-outbox-281946@kernel.org>
+ b=Rse/4OVCv7wqIysG2lWAnApGikfWFagXkU2HXKwRhGSndjls4+aIFsb3EayYqKpdp
+ M90+fFAl55j0SJPPhvgFRO5w+m89FqlNTyIgpZMphBnlT8efY0Hk4DhKoQYFAvJ/eZ
+ y9svHbcgCRoeb8jkoxoaavxsm5CjIk+bMomxz8GjwDJ6Be1NHIJ1q/aWKBh3B1Ln7i
+ Mersv1gGPZCRk+WabkPOjRfeb8gXVzA6QtzXxPcDj+j5a2Qe0FrIEROc4jXXj0xXTe
+ WtnGn8592JvdyGyWH79bZKQVebxhmV4vPl5ESAl/9nIjov0BeKnkwvuqL8etUDwlKw
+ t6/aIPUe81F+w==
+Message-ID: <sashiko-outbox-281951@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] drm: bridge: samsung-dsim: Add platform-specific
- data for the imx7d soc
-To: "Jan Kuliga" <jan.kuliga@camlingroup.com>, dri-devel@lists.freedesktop.org,
- imx@lists.linux.dev
-Cc: Frank.Li@kernel.org
-In-Reply-To: <20261221162728.916533-2-jan.kuliga@camlingroup.com>
-References: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
- <20261221162728.916533-2-jan.kuliga@camlingroup.com>
+Subject: Re: [PATCH 1/2] drm/exynos: fimd: Fix runtime PM usage counter
+ underflow
+To: "Yiwei Lin" <s921975628@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221163800.14863-2-s921975628@gmail.com>
+References: <20261221163800.14863-1-s921975628@gmail.com>
+ <20261221163800.14863-2-s921975628@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:45:30 +0000
+Date: Mon, 21 Dec 2026 16:46:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,86 +60,65 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/bridge: samsung-dsim: broken imx7d PLL VCO min_freq and
-  max_freq bounds
-- [Medium] drm/bridge: samsung-dsim: mismatched pll_p_offset and PLL
-  limits for imx7d
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/exynos: fimd_atomic_flush() drops event after resume
+  failure
 --
 
-commit 2a77c79d57750557b7bd7f1418ae953719efd681
-Author: Jan Kuliga <jan.kuliga@camlingroup.com>
+commit 6a6313e5c718ba65264894584e3120bc49e893de
+Author: Yiwei Lin <s921975628@gmail.com>
 
-drm: bridge: samsung-dsim: Add platform-specific data for the imx7d soc
+drm/exynos: fimd: Fix runtime PM usage counter underflow
 
-This commit adds platform-specific driver data, register values, and OF
-match table support for the i.MX7D MIPI DSIM bridge, configuring LCDIF
-sync signal polarity inversion to match i.MX8MM.
+This commit moves clearing ctx->suspended in fimd_atomic_enable() after
+pm_runtime_resume_and_get() succeeds so that a failed resume does not
+leave the device marked active.
 
-> diff --git a/drivers/gpu/drm/bridge/samsung-dsim.c b/drivers/gpu/drm/brid=
-ge/samsung-dsim.c
-> index 480e568dd2c9d..4abc8c3d0fc64 100644
-> --- a/drivers/gpu/drm/bridge/samsung-dsim.c
-> +++ b/drivers/gpu/drm/bridge/samsung-dsim.c
-
-[ ... ]
-
-> @@ -677,6 +697,36 @@ static const struct samsung_dsim_driver_data imx8mm_=
-dsi_driver_data =3D {
->  	.min_freq =3D 1050,
->  };
+> diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/e=
+xynos/exynos_drm_fimd.c
+> index 60af868ac2141..a1118a501f1af 100644
+> --- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+> +++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+> @@ -945,13 +945,13 @@ static void fimd_atomic_enable(struct exynos_drm_cr=
+tc *crtc)
+>  	if (!ctx->suspended)
+>  		return;
 > =20
-> +static const struct samsung_dsim_driver_data imx7d_dsi_driver_data =3D {
-
-[ ... ]
-
-> +	.pll_p_offset =3D 14,
-> +	.pll_m_offset =3D 4,
-> +	.pll_s_offset =3D 1,
-> +	.pll_fin_min =3D 6,
-> +	.pll_fin_max =3D 12,
-> +	.m_min =3D 25,
-> +	.m_max =3D 125,
+> -	ctx->suspended =3D false;
+> -
+>  	if (pm_runtime_resume_and_get(ctx->dev) < 0) {
+>  		dev_warn(ctx->dev, "failed to enable FIMD device.\n");
+>  		return;
+>  	}
+> =20
+> +	ctx->suspended =3D false;
 
 [Severity: Medium]
-Does pll_p_offset =3D 14 match the silicon register layout for these PLL
-limits?
+Does leaving ctx->suspended set here cause fimd_atomic_flush() to drop
+crtc->base.state->event?
 
-All Exynos entries with pll_fin 6..12 MHz and m_max =3D 125 use
-pll_p_offset =3D 13 (9-bit M), while imx8mm_dsi_driver_data pairs
-pll_p_offset =3D 14 (10-bit M) with pll_fin 2..30 MHz and m 64..1023.  An
-off-by-one pll_p_offset in samsung_dsim_set_pll() doubles P and halves Fout.
+During an atomic commit enabling a CRTC, drm_atomic_helper_commit_tail_rpm()
+runs fimd_atomic_enable() and then calls fimd_atomic_flush() through
+drm_atomic_helper_commit_planes().  If pm_runtime_resume_and_get() fails,
+ctx->suspended remains true and fimd_atomic_flush() returns early:
 
-If i.MX7D instead uses the i.MX8MM 10-bit-M D-PHY as its DT fallback
-compatible implies, these limits look like the erroneous MIPI_DPHY_M_PLLPMS
-notes fixed for i.MX8M in 54f1a83c7225 ("drm: bridge: samsung-dsim: Fix PMS
-Calculator on imx8m[mnp]").
+drivers/gpu/drm/exynos/exynos_drm_fimd.c:fimd_atomic_flush() {
+	if (ctx->suspended)
+		return;
+...
+	exynos_crtc_handle_event(crtc);
+}
 
-> +	.max_freq =3D 750,
-> +	.min_freq =3D 38,
+Because the event is never consumed, drm_atomic_helper_commit_hw_done() hits
+WARN_ON(new_crtc_state->event) and commit->flip_done is never completed,
+causing subsequent nonblocking commits to fail with -EBUSY.
 
-[Severity: High]
-Do max_freq =3D 750 and min_freq =3D 38 cause a regression on existing i.MX7
-device trees and disable VCO lower-bound enforcement?
-
-samsung_dsim_pll_find_pms() compares min_freq and max_freq against the
-pre-post-divider VCO bit clock (_m * fin / _p), not the post-divided DDR
-clock.  arch/arm/boot/dts/nxp/imx/imx7s.dtsi sets an 891 MHz burst clock
-with a 24 MHz PLL clock, which previously worked via the imx8mm fallback.
-
-Matching fsl,imx7d-mipi-dsim first with max_freq =3D 750 rejects every
-candidate for 891 MHz (Fvco >=3D 888 MHz), so samsung_dsim_pll_find_pms()
-returns 0 and samsung_dsim_enable_clock() fails with -EFAULT.
-
-In addition, with pll_fin_min =3D 6 and m_min =3D 25, _m * fin / _p is alwa=
-ys
-at least 150 MHz, so min_freq =3D 38 never triggers.  Low-frequency modes a=
-re
-then accepted at _s =3D 0 instead of picking a larger post-divider to keep =
-the
-VCO in its valid operating range.
+When ctx->suspended is true, fimd_atomic_flush() could send
+crtc->base.state->event via drm_crtc_send_vblank_event() under
+crtc->base.dev->event_lock, as exynos_drm_crtc_atomic_disable() does, since
+exynos_crtc_handle_event() fails on fimd_enable_vblank() while suspended.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221162728.9165=
-33-1-jan.kuliga@camlingroup.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221163800.1486=
+3-1-s921975628@gmail.com?part=3D1
