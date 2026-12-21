@@ -2,49 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CBF606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0DA606A337
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=rnkJblQt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYvKLiX2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EFDA810ED51;
-	Mon, 21 Dec 2026 08:18:53 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA72F10ED51
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 08:18:47 +0000 (UTC)
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi
- [81.175.209.152])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id 8ABE119C;
- Mon, 21 Dec 2026 09:15:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797840953;
- bh=F2T5QHnRBkThoDld//sdYOAfNZ1Q0rEYYjRA2fXBnBc=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=rnkJblQtGtXxw+yuWVchAAb06OuSGIoSz1j3Tg8aNo5CpTWdtQVOQ7C8bsjdNI8nf
- yGh7LoSO3SJ8BT7r0OGLC73RoTmIm08l3zLBPMdfUL/UPoxuaIk+o/RQhBS2eSbZYx
- hyjgHczrlb4BHe3GfSjTbmV/FHv1pci3F8PuZtzo=
-Date: Mon, 21 Dec 2026 10:18:44 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: emcp@enser.io
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/bridge: analogix-anx78xx: Use the device's own
- client for its page
-Message-ID: <20261221081844.GC1281875@killaraus.ideasonboard.com>
-References: <20261221-b4-anx78xx-own-client-v1-1-a72f151435a3@enser.io>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B690110ED5B;
+	Mon, 21 Dec 2026 08:21:16 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A37ED10ED5B
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 08:21:10 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id BF80A60600;
+ Mon, 21 Dec 2026 08:21:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633AD1F000D9;
+ Mon, 21 Dec 2026 08:21:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797841269;
+ bh=SYwB45ml5bHTQkHIVHAEcLbZklJeaAAe6Dag4ifvxX4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=BYvKLiX2aP94ZaL94dp3G27wK22u7F21ZcGuxjUPyI86p+54wlUacH642HQ1F6/wZ
+ bGLZWDjVp2TzhyGSO1YGlt1xQgTBBlZ7VpYcBqPGjesm2D3qStzmkFXt/W6JGUszs2
+ VUJbqOSXNWuZKvoVljXFa4EKQCFdDyY34cJj1pze4aFsZ3h/jZN9TtoImdYy9kmWNI
+ Hwz0fFtsVRAZ0qRNJrFavCnnuTckWFpZQMk1YvUmH9J5zMjDefzhst5eCkij7cQt5p
+ NgQPwNH3Ip5dXx5V/j3NfQkdin6FB0fGLMkABq37BljqP59Hl3OrF8uPXfQN6TNsIO
+ CB0YECE7ALKHg==
+Message-ID: <sashiko-outbox-281200@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/msm/dpu: avoid division by zero for a
+ zero-vrefresh mode
+To: zzz4android@gmail.com
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221080914.4731-2-zzz4android@gmail.com>
+References: <20261221080914.4731-1-zzz4android@gmail.com>
+ <20261221080914.4731-2-zzz4android@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221-b4-anx78xx-own-client-v1-1-a72f151435a3@enser.io>
+Date: Mon, 21 Dec 2026 08:21:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,94 +51,88 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 08:11:00AM +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
-> 
-> The driver creates a dummy I2C client for each of the chip's five
-> register pages, including the page the device itself is bound at. That
-> address is already in use, so probe fails:
-> 
->   i2c i2c-6: Failed to register i2c client dummy at 0x39 (-16)
->   [drm:anx78xx_i2c_probe [analogix_anx78xx]] *ERROR* Failed to reserve I2C bus 72: -16
-> 
-> Use the device's own client for that page instead of a dummy one.
-> unregister_i2c_dummy_clients() already skips the NULL entry.
-> 
-> Tested on an Amazon Fire HD 7 (2014) with an ANX7818 at 0x39 (TX_P2):
-> the driver now probes.
-> 
-> Prepared with help from an AI coding assistant.
-> 
-> Fixes: 0647e7dd3f7a ("drm/bridge: Add Analogix anx78xx support")
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/msm/dpu: 60 Hz fallback causes premature 83 ms frame-done
+  timeouts
+- [Medium] drm/msm/dpu: unratelimited per-frame DPU_ERROR() in
+  start_frame_done_timer()
+--
 
-And nothing strikes you as odd ?
+commit ab4bd00410e76e4e3c456ed50a9e241e46fb5bcc
+Author: Peter Zmanovsky <zzz4android@gmail.com>
 
-> Signed-off-by: Erik Peterson <emcp@enser.io>
-> ---
-> Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
-> further MT8135 patches that are not posted yet. The kernel was started by
-> kexec from the vendor 3.10 kernel; a cold boot was not tested. Output
-> to a display was not tested either.
+drm/msm/dpu: avoid division by zero for a zero-vrefresh mode
 
-That needs to be tested.
+This commit guards the division in dpu_encoder_start_frame_done_timer()
+against a zero return value from drm_mode_vrefresh() by logging an error
+and falling back to 60 Hz.
 
-> ---
->  drivers/gpu/drm/bridge/analogix/analogix-anx78xx.c | 26 +++++++++++++---------
->  1 file changed, 15 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx78xx.c b/drivers/gpu/drm/bridge/analogix/analogix-anx78xx.c
-> index 94f07a2317e1..f3d3b0cdb250 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix-anx78xx.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix-anx78xx.c
-> @@ -1235,19 +1235,23 @@ static int anx78xx_i2c_probe(struct i2c_client *client)
->  	/* Map slave addresses of ANX7814 */
->  	i2c_addresses = device_get_match_data(&client->dev);
->  	for (i = 0; i < I2C_NUM_ADDRESSES; i++) {
-> -		struct i2c_client *i2c_dummy;
-> -
-> -		i2c_dummy = i2c_new_dummy_device(client->adapter,
-> -						 i2c_addresses[i] >> 1);
-> -		if (IS_ERR(i2c_dummy)) {
-> -			err = PTR_ERR(i2c_dummy);
-> -			DRM_ERROR("Failed to reserve I2C bus %02x: %d\n",
-> -				  i2c_addresses[i], err);
-> -			goto err_unregister_i2c;
-> +		struct i2c_client *i2c = client;
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/dr=
+m/msm/disp/dpu1/dpu_encoder.c
+> index 0a6be69a3e83b..49850f8d1bb9a 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+> @@ -2133,10 +2133,24 @@ void dpu_encoder_start_frame_done_timer(struct dr=
+m_encoder *drm_enc)
+>  {
+>  	struct dpu_encoder_virt *dpu_enc;
+>  	unsigned long timeout_ms;
+> +	unsigned int vrefresh;
+> =20
+>  	dpu_enc =3D to_dpu_encoder_virt(drm_enc);
+> -	timeout_ms =3D DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 /
+> -			drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
+> +	/*
+> +	 * The mode is not required to be one of the modes advertised by the
+> +	 * connector, and drm_mode_vrefresh() returns 0 for a degenerate mode
+> +	 * (e.g. a clock too low for the given totals). The timeout is only a
+> +	 * watchdog, so fall back to a sane value instead of dividing by zero.
+> +	 */
+> +	vrefresh =3D drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
+> +	if (!vrefresh) {
+> +		DPU_ERROR("enc%d invalid vrefresh for mode %s\n",
+> +			  drm_enc->base.id,
+> +			  drm_enc->crtc->state->adjusted_mode.name);
+
+[Severity: Medium]
+Should this use DPU_ERROR_ENC_RATELIMITED() instead of DPU_ERROR()?
+
+dpu_encoder_start_frame_done_timer() runs on every frame commit from
+dpu_crtc_commit_kickoff() under kms->commit_lock.  A zero-vrefresh mode
+persists across commits, so unratelimited pr_err() lets a local DRM
+master flood the kernel log and delay timer arming on every frame.
+
+> +		vrefresh =3D 60;
+> +	}
 > +
-> +		/* The device's own address needs no dummy client */
-> +		if (i2c_addresses[i] >> 1 != client->addr) {
-> +			i2c = i2c_new_dummy_device(client->adapter,
-> +						   i2c_addresses[i] >> 1);
-> +			if (IS_ERR(i2c)) {
-> +				err = PTR_ERR(i2c);
-> +				DRM_ERROR("Failed to reserve I2C bus %02x: %d\n",
-> +					  i2c_addresses[i], err);
-> +				goto err_unregister_i2c;
-> +			}
-> +
-> +			anx78xx->i2c_dummy[i] = i2c;
->  		}
->  
-> -		anx78xx->i2c_dummy[i] = i2c_dummy;
-> -		anx78xx->map[i] = devm_regmap_init_i2c(anx78xx->i2c_dummy[i],
-> +		anx78xx->map[i] = devm_regmap_init_i2c(i2c,
->  						       &anx78xx_regmap_config);
->  		if (IS_ERR(anx78xx->map[i])) {
->  			err = PTR_ERR(anx78xx->map[i]);
-> 
-> ---
-> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-> change-id: 20261218-b4-anx78xx-own-client-34b70033e8cf
+> +	timeout_ms =3D DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 / vrefresh;
 
--- 
-Regards,
+[Severity: Medium]
+Won't falling back to 60 Hz cause the frame-done timer to expire
+mid-frame on every commit?
 
-Laurent Pinchart
+For a valid slow-clock mode where drm_mode_vrefresh() rounds down to 0,
+the actual frame duration is over 2000 ms, while vrefresh =3D 60 gives an
+83 ms timeout (5 * 1000 / 60).
+
+When the timer fires, dpu_encoder_frame_done_timeout() captures a state
+snapshot via msm_disp_snapshot_state() and dispatches
+DPU_ENCODER_FRAME_EVENT_ERROR to dpu_crtc_frame_event_work(), which
+drops bus bandwidth via dpu_core_perf_crtc_release_bw() during scanout.
+
+Rejecting zero-vrefresh modes in dpu_crtc_mode_valid(), or using a lower
+fallback such as 1 Hz, would avoid premature timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221080914.4731=
+-1-zzz4android@gmail.com?part=3D1
