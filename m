@@ -2,145 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E15C606A334
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDA9606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fqpyb4Sp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ehgarEPR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoyaRJsP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FE8710F648;
-	Mon, 21 Dec 2026 13:52:37 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD07D10F64E
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:52:26 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLBVN7W3248015
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:52:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- yZE/Ksx9XzM3wwseACDtSQsEeboiUl4jk/Tc8+CxL7A=; b=Fqpyb4Sp91PfQFW3
- seBU0Q4Enkh84r95wopEILx53VsoRPzHuuTNX7sMpl0c7xif3DNQWIvEU1ZF0nPS
- t5Hyru+XRkse5fQCWQh6FD0JK9rP6fVpoSXWg3S5FI6iiHvASVmg3kJSIveZ+H3R
- A3zDzYfaZ2KfgI07nJG0Rb5fmlNKnaqNWVa87Ga2aMEpnIy4ilFZkp72L/6qrK8s
- LOYKYQeQzZ9xJOF+qQ20wDkE9JF/TgmmSKY3B0Tze+mHb7PRziQzQ9pVRXTqzFWF
- dkM8leeTvze0tKLDmAde1tOAe6dJulPGe/mRLuAFWlWB3CPhdDLi5Ru8MijnxRsN
- i8bQ1Q==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy189egw-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:52:26 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-9531089004bso31976685a.0
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:52:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797861145; x=1798465945;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=yZE/Ksx9XzM3wwseACDtSQsEeboiUl4jk/Tc8+CxL7A=;
- b=ehgarEPRIe58V+xLwNjYRmYJ1HmbZD97lRgHh6c09s0P1mJPxbFWxQfc9qOV5DoG14
- Lxdqt1/JHTHyZYm6w8kEKZGmzbJPh28uG4Gep7tJxxdFsLU+1u3JpGe/998mtn5o5E7a
- dKQVQfYZVq9ZSjnr6qyPSzyGTABVbs5FC/mrtwG7ObYJfOdinyFI/vurOgeC3sKe8Tin
- XyFe75BWQydAkxfKv8YkWmbbSmebUS+ZUfaJ2uWz/3NCuRg7RLKsOjvXsWcMjLsqfMv1
- d9iuSNCY1rm/+td6/L36ESmQLFz12W94JjSCtZf3yArFDUvPXSn+AcLNsWl+qfGpVrWo
- ts5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797861145; x=1798465945;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=yZE/Ksx9XzM3wwseACDtSQsEeboiUl4jk/Tc8+CxL7A=;
- b=D2KzirWXiVdIKtV7i9lZ/ZFSUTICs7wg4GKw56Rr91dtdDzi8m5930qGwiL9PyWfn7
- +ebx8aNi3uM2jktr4qI0gXv2XtlwblwratICKGAJOK6D2gD5KFcn9m7FSC/l/kPTZw8u
- 4fR2ukU86VHLAPVTsKwJn7S56B4xEzTXBp+2V9R8VMwsN4+PAwkbDyUoWEDQv9ykGOdO
- 0se6UDGiqU+59oT3wXQLUC6EphDe+bDNGjCABWLqUbIa2b7ek7D1cjbAupAqQZN5Fn25
- Bs/fkVAktirn2w5xaoDV2f4WExDAjE3zvTInwP0Cg8SLZJrC0r1fauytKzfVE48grrEU
- V5Dg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGgEVmeG/dhOzQ0AiRGbU6PhlsM9Q2nVdT0oAd5jQ9sCoZjfzmcwR0AT0+LMtmE1QTMleKRhwBgMYQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEV2W+dA76R90dzgd+gWsW1elYdlIgY2RFvO3n3wwmoG8CNq3eM
- 6AfFJoSgs2gpJ2Cg6veZknzxJ9RUDaBFDa1DZiTmVye6cRs1aarJ/fkztNwvVQLYAxkMGV5PCLP
- 0BPFwIOJs1rN3l7VrQOO+Nyu3tE2cRLuIauWS7t7ftrq+O1xut0cenQxZzxmMi6mQ83ANZ1E=
-X-Gm-Gg: AZFdTZcChTjUc/7VNSMsgXgNHts3OrmuCm+ouxp5Ocdx5wu3dwFgWFytnLqgfyAwuyg
- VF1zigWCztiVKrp4gtn5EG1hxYVtUqcgAE0dy8ZYN3X1Imbh0LETpuWjhhzTfIhTwun1sY5lyvc
- 70gQfnNnl8osVL1oCum4eG0G97QZ5ON3cfBTQJr+sUaEDbaK+4ubigxA/50I59fgKOfZfQ/E9wx
- 9i52hw2iFiDy0s5sBEPoiZmFAO3YuwEKRqeiE2bx4mH8CmiVWUd+wYrVufCWhQrcRq1BGDPiYBs
- ahB4xowlnUcta+55SpoRLXBeYPrAFcXRAikyN/j115HofowBlYAT8XbjX9/GAgxLMFHaV8Hnlg2
- xD3aiEw1jZ36+akSU34bDMV5ZYCz0vKhgTP19/0FUh0LgTNE73vl/1ybj7yCqSSTIA6fOQAslf4
- Sm5j9SURJ+5qB/uU41oSM3L6xWIlM8LBziIWFfv4HgNotk1Qt89Pq5gheSWPGZ5Mvj2N7EJzyS
-X-Received: by 2002:a05:620a:2a05:b0:949:f8bf:b6e9 with SMTP id
- af79cd13be357-955a225818emr681985a.25.1797861143631; 
- Mon, 21 Dec 2026 05:52:23 -0800 (PST)
-X-Received: by 2002:a05:620a:2a05:b0:949:f8bf:b6e9 with SMTP id
- af79cd13be357-955a225818emr641285a.25.1797861138719; 
- Mon, 21 Dec 2026 05:52:18 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c57ea1a85bsm1446561e87.72.2026.12.21.05.52.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 05:52:17 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:52:15 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: Mahadevan P <mahadevan.p@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Xilin Wu <sophon@radxa.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/6] drm/msm/dpu: rework layer mixer allocation and
- mode limits
-Message-ID: <kbkhvvgmaruqouskodznwu64nyxhavwx3wjjfakpzglujotrn7@bkhh2uwjgm5k>
-References: <20261008-lm_fixes_final-v4-0-fa986071c3c1@oss.qualcomm.com>
- <396781e8-8115-4524-87a8-ec989330ce4f@oss.qualcomm.com>
- <a768dfee-fcd9-4c67-892b-19c4f73817ad@oss.qualcomm.com>
- <m72q4tni424tkaxn53jqlhoq4kjgb5pwfpn575pkgpsm5v3kek@xvbktg2xca22>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24BC610F652;
+	Mon, 21 Dec 2026 13:53:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3284F10F64E;
+ Mon, 21 Dec 2026 13:53:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 02465440EB;
+ Mon, 21 Dec 2026 13:53:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF1DB1F000D9;
+ Mon, 21 Dec 2026 13:53:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797861180;
+ bh=Py6tf3Pki7EOu39dhdG0KqoC4MAGNCg+QXzGA2Kebbc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=HoyaRJsPwSS1C2rbJU/2qTaemvDVDjqO/bweCLz2SmkgAe46p/WopTaUeCXTQr3Ij
+ HiAmrZlEcv5Nto0AIHZHqqiAOvjfEPAoaFiIecBT+xiqBA2mA+cQ7gnO4D3myDpAte
+ 7T32dmc8feIZWNNrV23q8d3I7pV776QwHj7vAvRb/PNlW6ipUvUiE3/ImP1ZCUUo0u
+ 7jtAV57cGT/LKIjASVG9fDVVxupA82AYt0j9+x5xypv4qHNX39pzP2pofjJJQvSFPE
+ HNKPOemYOCZhVgCgd+oP7gQKIoZlV0pQKXUHFtl5dAFnlA4VRt2nVqbiJj4qxvCEP1
+ YsWNc7SPEnUzA==
+Message-ID: <sashiko-outbox-281749@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/xe: Signal TLB invalidation fences only after
+ the GT reset
+To: "Rahul Kumar Rai" <learn.rahul.rai@gmail.com>,
+ intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221-fix-tlb-inval-reset-order-v1-2-345ba3e9df51@gmail.com>
+References: <20261221-fix-tlb-inval-reset-order-v1-0-345ba3e9df51@gmail.com>
+ <20261221-fix-tlb-inval-reset-order-v1-2-345ba3e9df51@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <m72q4tni424tkaxn53jqlhoq4kjgb5pwfpn575pkgpsm5v3kek@xvbktg2xca22>
-X-Proofpoint-GUID: AiCyvViVC3zWOWeUZ8DS3PSJua1TV2cq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX4F5Cbsb13c1h
- WBnCEaJmWMbBwbOpEjoiCdOxchoVZzuSRgzIqDNUivJiTXJxGa60vM3V5U515fmweG9PCRo6q9h
- kU14pGFVy8ucQldWeJsJCXaZ89vezKY=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b292f1a cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=eXM-KH-EJ40_54MY0-cA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: AiCyvViVC3zWOWeUZ8DS3PSJua1TV2cq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX8BZk/VKhGIAH
- Ffo7ynSzkfb/7Iz+v/5aaSoTnIC+bikx8QKOdJb0Lvglb+ww1WBPBnkHC3NoUmBOc1K+3akUl/K
- ankuT85XhPkxuUZ008UiQBXTVEhyyD+b/VGpQuRhWjBGgvbN9xqsfHs03/z+yJ6JS5H1z1rF3Ek
- Ku77FqEwP51LyJ46dkPYVwmprjga4StTbgS/ZXpBVdYcIF24jSD8P0ADvK8qqdCcs6mWD11EbUA
- hBlql3/6g7Sn1Fg1mTUVdVTV2osKQ1phJvG6gDDh3/qqFLH08TKwgY+0rVwakS8ZuI/I6EbzwS7
- Vr405pgXTJmgU5Jx9i/7LZtFSEkGO+1MTamZjHK25jfnABB5EJVLDbK+HKxwhLoWvb0plHRA1Ho
- CQIexuHnGfWWLUdVn6FJVp25jyVr9TC2mH+KJN85/qrcU1x7ooR+C6JLjVsFuCjeJXXxB/qlfk0
- vi8DovnVr9X2GG135nQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210033
+Date: Mon, 21 Dec 2026 13:53:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -151,58 +52,208 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 03:49:39PM +0200, Dmitry Baryshkov wrote:
-> On Mon, Dec 21, 2026 at 05:35:33PM +0530, Jayant Shekhar wrote:
-> > 
-> > On 11-10-2026 01:22, Mahadevan P wrote:
-> > > On 10/8/2026 10:53 PM, Mahadevan P wrote:
-> > > 
-> > > > Currently, the DPU driver bases LM reservation off of the maximum
-> > > > supported width for the layer mixer and an arbitrary MAX_HDISPLAY_SPLIT.
-> > > > However, these limits are not hardware limits meaning that a single LM
-> > > > can support higher resolutions.
-> > > > 
-> > > > Switch to basing LM reservation off of PINGPONG and DSC encoder hardware
-> > > > limits.
-> > > > 
-> > > > This revision also adds clock-based mixer selection and a source-pipe
-> > > > width guard for mixers without source split.
-> > > Hi Dmitry,
-> > > 
-> > > I missed the ongoing quad-pipe changes (https://lore.kernel.org/all/20261003-dpu-quad-pipe-fixed-v1-0-6a6a00917b71@oss.qualcomm.com/#t)
-> > > when preparing this v4.
-> > > I’ll rework my changes on top of your series, check the topology
-> > > interactions, and resend an updated version.
-> > > 
-> > > Thanks, Mahadevan
-> > > > 
-> > 
-> > Hi Mahadevan, Dmitry,
-> > 
-> > I think the LM refactor series should go in first, since it removes
-> > max_mixer_width.
-> >  The quad-pipe series currently uses max_mixer_width to calculate num_mixers
-> > and num_dsc. That logic should be updated on top of the LM refactor series,
-> > with the topology interactions checked.
-> 
-> I'm fine either way, but for this series I haven't seen an explanation,
-> why v3 caused a regression for Xilin Wu and if it's fixed in this
-> iteration.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/xe: premature GGTT TLB fence signalling windows in
+  gt_reset_worker()
+- [High] drm/xe: defer_cancel in xe_tlb_inval_issue() bypassed on CT
+  errors
+- [Low] drm/xe: inaccurate Fixes trailer citing fc108a8b759f
+--
 
-And I was wrong, the explanation was there, I just forgot it. Sorry
-about it.
+commit 61e2c3b8f6ddf596ec1db37f764d64db84358fb4
+Author: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-Anyway, this series still had other valid review comments which should
-be addressed first.
+> drm/xe: Signal TLB invalidation fences only after the GT reset
+>
+> A signalled TLB invalidation fence promises that the GPU can no longer
+> translate the invalidated address range. In gt_reset_worker(), the
+> driver currently calls xe_uc_stop(), then xe_tlb_inval_reset(), and only
+> then do_gt_reset(). Nothing before do_gt_reset() halts engine execution
+> (xe_gt_sanitize() only clears submission_state.enabled,
+> xe_uc_stop_prepare() stops GSC/SLPC, and xe_uc_stop() stops CT and host
+> schedulers), so non-hung engines keep running with stale TLB entries
+> until GDRST completes.
+>
+> The comment inside xe_tlb_inval_reset() states that it signals pending
+> fences "under the assumption that we have completed a full GT reset".
+> Fault-mode and long-running VMs rely solely on that fence: once it
+> signals, xe_vma_userptr_do_inval() in xe_userptr.c calls
+> drm_gpusvm_unmap_pages(), the MMU notifier returns, mm can free the
+> pages, and a still-running GPU engine can write through stale entries
+> into freed or reused memory.
+>
+> A second path breaks the same contract: while the CT is STOPPED during
+> the reset, __guc_ct_send_locked() returns -ECANCELED (and
+> xe_guc_tlb_inval.c maps -ENODEV from a disabled CT to -ECANCELED), and
+> xe_tlb_inval_issue() immediately signals the fence and returns 0.
+>
+> Move xe_tlb_inval_reset() in gt_reset_worker() to right after
+> do_gt_reset(), and run it unconditionally before checking err so the
+> error path clears defer_cancel and signals pending fences before
+> err_out calls xe_uc_start() and wedges the GT. On a failed GDRST or
+> wedged device (gt_wedge_worker(), mode 2, and -ENOTRECOVERABLE squash),
+> no TLB invalidation guarantee exists; signalling here avoids blocking
+> MMU notifiers indefinitely on a wedged device. No split of
+> xe_tlb_inval_reset() is needed because do_gt_reset() does not restart
+> the GuC or CT; both seqno_recv advancement and fence signalling still
+> run before do_gt_restart() restarts uC submission.
+>
+> Add xe_tlb_inval_defer_cancel(), guarded by ops->initialized() (matching
+> xe_tlb_inval_reset()) and seqno_lock, and cleared by
+> xe_tlb_inval_reset(). Call it before xe_uc_stop() in gt_reset_worker().
+> While set, -ECANCELED leaves the fence armed on pending_fences so the
+> post-reset xe_tlb_inval_reset() sweep signals it. Scoping deferral to
+> gt_reset_worker() avoids breaking callers that return -ECANCELED with
+> no upcoming reset sweep: send_tlb_inval_ggtt() MMIO/VF paths, idle
+> zero-queue send_tlb_inval_ctx_ppgtt(), -ENODEV remapped during suspend,
+> and vf_post_migration_shutdown().
+>
+> This bug was found by reading the code and has not been reproduced on
+> hardware. The changed objects (xe_gt.o, xe_tlb_inval.o,
+> xe_guc_tlb_inval.o, xe_gt_sriov_vf.o) were built with W=3D1,
+> CONFIG_DRM_XE=3Dm, and CONFIG_DRM_XE_DEBUG=3Dy on x86_64 with no warnings,
+> and the change has not been run. This patch and message were drafted
+> with help from an AI coding assistant.
+>
+> Fixes: fc108a8b759f ("drm/xe: Add TLB invalidation fence")
+> Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
--- 
-With best wishes
-Dmitry
+[Severity: Low]
+The Fixes trailer points to fc108a8b759f ("drm/xe: Add TLB invalidation
+fence"), but commit 7b24cc3e309f ("drm/xe/gt: tweak placement for signalling
+TLB fences after GT reset") later moved xe_gt_tlb_invalidation_reset() after
+do_gt_reset(), and commit 83a7173bacc9 ("drm/xe: Move TLB invalidation reset
+before HW reset") reintroduced the pre-reset placement.  Immediate fence
+signalling on CT send failure was introduced by commit 9f9f09d40716 ("drm/x=
+e:
+Signal invalidation fence immediately if CT send fails").
+
+Should the Fixes trailer be replaced with:
+
+  Fixes: 83a7173bacc9 ("drm/xe: Move TLB invalidation reset before HW reset=
+")
+  Fixes: 9f9f09d40716 ("drm/xe: Signal invalidation fence immediately if CT=
+ send fails")
+
+> diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
+> index d52a4a3306615..a8b7fec5f4784 100644
+> --- a/drivers/gpu/drm/xe/xe_gt.c
+> +++ b/drivers/gpu/drm/xe/xe_gt.c
+> @@ -996,11 +996,11 @@ static void gt_reset_worker(struct work_struct *w)
+>  	xe_uc_stop_prepare(&gt->uc);
+>  	xe_pagefault_reset(gt_to_xe(gt), gt);
+> =20
+> +	xe_tlb_inval_defer_cancel(&gt->tlb_inval);
+>  	xe_uc_stop(&gt->uc);
+> =20
+> -	xe_tlb_inval_reset(&gt->tlb_inval);
+> -
+>  	err =3D do_gt_reset(gt);
+> +	xe_tlb_inval_reset(&gt->tlb_inval);
+>  	if (err)
+>  		goto err_out;
+
+[Severity: High]
+Can GGTT TLB invalidation fences still signal prematurely in two windows
+around xe_tlb_inval_defer_cancel()?
+
+First, earlier in gt_reset_worker(), xe_gt_sanitize() calls
+xe_guc_submit_disable() and clears guc->submission_state.enabled before
+sleeping calls such as xe_force_wake_get() and xe_uc_stop_prepare().  While
+defer_cancel is still false, any concurrent xe_tlb_inval_ggtt() fails the
+submission_state.enabled check in send_tlb_inval_ggtt() and returns
+-ECANCELED (doing no invalidation at all on SR-IOV VF), so
+xe_tlb_inval_issue() immediately signals the fence before do_gt_reset().
+
+Second, calling xe_tlb_inval_defer_cancel() before xe_uc_stop() enables
+defer_cancel while GuC CT and G2H completion handling are still active:
+
+CPU0 (reset)         CPU1                     CPU2
+defer_cancel =3D true
+                     send_tlb_inval_ggtt()
+                       fence1 seqno=3DN
+                       returns -ECANCELED
+                       stays on pending_fences
+                                              xe_tlb_inval_range()
+                                                sends seqno=3DN+1
+                                              xe_tlb_inval_done_handler()
+                                                signals fence1 <-- early
+xe_uc_stop()
+do_gt_reset()
+
+Because selective PPGTT invalidation N+1 does not flush GGTT TLBs, fence1
+signals while engines are still executing before do_gt_reset(), allowing
+recycled GGTT slots and freed backing pages to be reused while stale GGTT
+translations remain active.  Note that simply moving
+xe_tlb_inval_defer_cancel() before xe_gt_sanitize() would widen this second
+window and could leave defer_cancel set if xe_force_wake_get() fails and
+jumps to err_out.
+
+> diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tl=
+b_inval.c
+> index 72fc6b4dc92ff..96417490d92f9 100644
+> --- a/drivers/gpu/drm/xe/xe_tlb_inval.c
+> +++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
+
+[ ... ]
+
+> @@ -318,11 +336,12 @@ static void xe_tlb_inval_fence_prep(struct xe_tlb_i=
+nval_fence *fence)
+>  	mutex_lock(&(__tlb_inval)->seqno_lock); 		\
+>  	xe_tlb_inval_fence_prep((__fence));			\
+>  	__ret =3D op((__tlb_inval), (__fence)->seqno, ##args);	\
+> -	if (__ret < 0)						\
+> +	if (__ret < 0 && !(__ret =3D=3D -ECANCELED &&		\
+> +			   (__tlb_inval)->defer_cancel))	\
+>  		xe_tlb_inval_fence_signal_unlocked((__fence));	\
+>  	mutex_unlock(&(__tlb_inval)->seqno_lock);		\
+>  								\
+> -	/* Undelivered: fence already signalled, report done */	\
+> +	/* Undelivered: signalled now or deferred to reset */	\
+>  	(__ret =3D=3D -ECANCELED || __ret =3D=3D -ENOTRECOVERABLE) ? 0 : __ret;=
+	\
+>  })
+
+[Severity: High]
+Can CT errors other than -ECANCELED bypass defer_cancel and signal the fence
+before do_gt_reset() completes?
+
+When a GT reset is triggered by a broken or deadlocked GuC CT channel,
+ct->ctbs.h2g.info.broken remains set across xe_guc_ct_stop() and is checked
+ahead of XE_GUC_CT_STATE_STOPPED:
+
+drivers/gpu/drm/xe/xe_guc_ct.c:__guc_ct_send_locked() {
+...
+	if (unlikely(ct->ctbs.h2g.info.broken)) {
+		ret =3D -ECONNABORTED;
+		goto out;
+	}
+...
+	if (ct->state =3D=3D XE_GUC_CT_STATE_STOPPED || xe_gt_recovery_pending(gt)=
+) {
+		ret =3D -ECANCELED;
+		goto out;
+	}
+}
+
+Because xe_tlb_inval_issue() only defers and squashes -ECANCELED,
+-ECONNABORTED (as well as -EDEADLK from guc_ct_send_locked() or -ENODEV from
+send_page_reclaim()) immediately signals the fence and returns a negative
+error.  Callers such as xe_vma_userptr_do_inval() only warn on the error and
+proceed to unmap pages while non-hung GPU engines are still running before
+do_gt_reset(), and xe_tlb_inval_range_tilemask_submit() aborts early without
+invalidating media_gt or remaining tiles.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-tlb-in=
+val-reset-order-v1-0-345ba3e9df51@gmail.com?part=3D2
