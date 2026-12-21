@@ -2,139 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABA5606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFB0606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=glfdxJXl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RtD1Z273
+	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JfwHmN/5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1639810F556;
-	Mon, 21 Dec 2026 11:15:25 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1940810F556
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:15:14 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL9nkbu1657352
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:15:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- F+vaqfAPK88pWefofeKUwPyz0GmGiTgh22wlOYGbJrI=; b=glfdxJXliz7cxQ36
- dt60bcAHvej5D6huUFajs6zhaW8Nugx4n9vdy2ny8pgkEAXE7C4shtsCXeFxAmR9
- mPDzmioKTYoN3/N7Gzt9K6sbUoYrI9txP7pybg8YG/ISwmfqoZEuDYVVzIEbbuRN
- qJMwJwNx4H0slw5p2QHKarp8/UvxSfVUtJb6oY6x4wRPkI3cnPaDYRjQOiJozSDQ
- TRCIh2jzEUpqh8Fwq4EOIuxONMNTOQrVzblORJ5u5EtgGUXdBSzejYYCSeS62JHs
- RQPFIiaJhjlJOYRMTReyzqoNRiOYTFYw7F8JzhsJ9aEB5PeQlm41WqP9qnjLEB/K
- te74nA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq16xgege-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:15:13 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-94e8dbc494bso123493785a.2
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 03:15:13 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 390B010E0EE;
+	Mon, 21 Dec 2026 11:29:29 +0000 (UTC)
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com
+ [209.85.215.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A51C10E19F
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:29:23 +0000 (UTC)
+Received: by mail-pg1-f177.google.com with SMTP id
+ 41be03b00d2f7-ce1525052a1so1645559a12.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 03:29:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797851712; x=1798456512;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=F+vaqfAPK88pWefofeKUwPyz0GmGiTgh22wlOYGbJrI=;
- b=RtD1Z2733USdjzw+Hfcm/RU/bUuIsC4jIgzR9yA8/P5JopL3kR1uxrgBG0ZDnFR1zM
- iNi1qoz0c9kV5oRAWEIkwoiHRGVWhLJxXj5JYWKD8MbXzmcOXjpEFuGVybpNC2G9pKQu
- mnalh5b7xhPkd52wLqe6I+E9sS1puUNO09MIcRhTqh/JW6vGX22kk5APIxu680T2j5tB
- 1MajpRgYA8+s6DfHhp4JJXMFBDvJ7IWHRKSZQS0XJ8D6jruXUyuSD3xvWo9dmsgOE4DZ
- 3GXkl2p3nHRMeOqCOH5I0iSmwM9mHEwijynu+K0RtdUNUpulz0br5xD0AvcjoomRRsZi
- Geeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797851712; x=1798456512;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1797852563; x=1798457363; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F+vaqfAPK88pWefofeKUwPyz0GmGiTgh22wlOYGbJrI=;
- b=Goue/JK2KWNLsxWee7JLeCbLqOdYTPNBCYpT035Z5cCBM2L2DSsxl+FVMbHpdP+SVR
- b8/2j3PPZwVUzmR6+6uo3KbHruE1PGwNmBBI2yOIC0MAKQn5/tLfuVkqtTnD3wRCXne5
- MbBu+ubpKlRzWUzpuLCG74Hk4VFCgMpFfbHR+t+th9XSxirqx0K5CaU02pnleOFtnXcW
- 1BXW6sBy0ZIQ1TUm2SvH+WiS+RFC1nYGj7loBnQS4K4GetwlCR1kWPtpMi1OLxwZ8NzY
- Nk4bHBhHtYlZwLIxwWFHPqLPYFAke2BroGCeVrSYAXiO/LsXOa3bzsg7O7Tc5+EMBjqm
- i4Og==
+ bh=KHtSo50qO00hI4uKfvCWvIKgeVs2JYn4Icr1Yz6quQY=;
+ b=JfwHmN/5l1dJtd+mvAubjjMh4ZYYa32eodm3m/OUd69A0jHUp9sqiTF8kcFjSx2UJY
+ YvP+BtH5T6bdKO6x5KDenUVnGuTleXIzaMhhy4IBHuWSyzYh3AGV9dcZ8sN7w9xWhRc7
+ moVyVjlVqJA9luDvPBay7JMACRAQ2GRVT2heSfKDoqPv3z/RQaJES5aHNR+poiSza6jm
+ t8UodIlcr9vu5JlST699nNcmTfCcLhXutveJ+e/4AjE3xBR5HCMhR6ItHW59l87ngajY
+ BrvaVqVC/nRKmFpO62vRsQWiFu9vRaZFulGaKT372Qv/h8+Tvr6HiNPNlERf/4acxlGJ
+ wMbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797852563; x=1798457363;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=KHtSo50qO00hI4uKfvCWvIKgeVs2JYn4Icr1Yz6quQY=;
+ b=gAkgpq+JghYkAjSQb8A5yKs+HA/3S/ypSbcXTfgT8VbEZ5UWD9QqBx38hObC3+skbW
+ AMXAjoJZE0UlfeuvY4wPVCtu9/3c5LvjiqnqCkUAzGOtabZ3sFIUTLBhcPYLmNGfv6s8
+ HhoJvYnUX4p19w3ol45vQ8xNMiGY/h46SmVbscLJQem+HjGlWFWcHjcsquHhmAxUkCU6
+ UnTQpXgzhfQFrncIh95hKLeQf6DmwWEM/2U9e8VzD9oDFW7Zfcy1qmxVlhjxdumWzQAn
+ oUS7XsRAqFOX5rRceIMfH8U+v5NTzP3N46PymIzZBP2cptqmtgTsu7ZQhrIjYwXGk2N1
+ m68w==
 X-Forwarded-Encrypted: i=1;
- AL+hErE6E0m4+vpmdLrhQm15bOCzJWo/bF7ajftTBQLY6ENIAfsVmPKR1XpbvAiA8ROR1bmBEn/UKqyV/Js=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEuXZsX6iSkrAiwI9H1067EKAnLTzU74C9HetyJ3ndv00442GCq
- D2Pha1q9fFZFCE2/znrQNzzhPCRROTNx727pmJPhD07mKmKqSl/cx8FDpinNYSEj0CVoRHps+V3
- n9aJQYAaITK8F/mRzIGAWPvXknJlP3bjDF8x5DBhIGzht07lWDxuxRKdH7YcsB82uxRzooBU=
-X-Gm-Gg: AZFdTZf2VAcGrFUa/Fa33fo1PV31penjPS2/bdu/C87nKJQBBOo/ozbfucB3ELH6hDk
- 94yZeFDjjamhNkCLNUvTsKVB802uT2JFye80sG6Uq4XdeA8SQ6JQBxLlTxPg8rj5rOPPfHqEcUt
- 07xuCSdUDEoTiq92In8gjltVuDiArKv0fjcHbObfx/r/9MB04DH3goz+IreGYm9VfmvZVO/CHeR
- kgudbFprnnXuOWHccESH7wrAmOXqx/Q5NR6L5FpF/SUnVvO6SwjN1p8KJWmXf+Rp07gPfVQtY8+
- AXhem67R5O9+12BusRpeUNAYgmNeyUUdXFUyGsdGpyR2CqFNWSoaCQZIKR42/GCeU0mBEUus/bi
- pVg7SwkDHVlPGJnr3ohT7evhGeAxEOZ4/O4hQvp2vDpPYJ5rAnLNRkC+FlfODrbOx3vjme8mSNf
- elp/nDdg==
-X-Received: by 2002:ac8:118c:0:b0:55f:df53:2577 with SMTP id
- d75a77b69052e-5606a6e12afmr122904361cf.5.1797851712330; 
- Mon, 21 Dec 2026 03:15:12 -0800 (PST)
-X-Received: by 2002:ac8:118c:0:b0:55f:df53:2577 with SMTP id
- d75a77b69052e-5606a6e12afmr122903711cf.5.1797851711642; 
- Mon, 21 Dec 2026 03:15:11 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
+ AL+hErHGj0XgaDLxmKmL9TiThgSjbHtAqtuwpjsMf/sXHODCBIxCb1YqLndvlAMJDy/tvPLNTS+uYnpNZSY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGkd+cP96RssV0VsBRkkQ1IvkDUY1JmBq6UponGCCo+1kuTtILu
+ SxZjWIK+esG0GfpWVCi5roeLf9VfkZALesy674lpIJvhQHiC25hD3lwGq22//zPmgkL/Xq9E0dR
+ oKl2YZY8=
+X-Gm-Gg: AZFdTZecJTyZ9hRKwsGEr1EVV7GZe1wUt9rqkm6iPoxGI5SQFttomy27EgVK2zqZPVa
+ iuUcCr/qhw3Ybzghu54ENwb4pV3NIMWAjt3OVjqO9/fyGLXIykpmnrZkgdzCwvtUMfC0M0nK26b
+ d6qmJI5aKatcR4f33tI5eblP5uH5gZcf+G+LmfDlOHYhWkwUlWmGBgYtZwrqSa77vAlAmMedwsn
+ UA0S9II9sx1Ecee7KgockTriwPu16tMSa6b9qrVvg+CdiZVLkstThTYTZlHGd+UeEM+exvwFvBC
+ jP3Vt3iSy38GvsdMqMtdQaziy61HitnAScjRqbFfqo9LLS2AW4TTD4dTRE2WsHfsrqSe7cR4wGD
+ n77U5pnEqE06pE4NQxK67xMfeps9GWaaF+dtNLkKkAwZCEwSnfbJ/WY9iUKm1dEA0+0cwsT11fl
+ 2viIdcbqQNS4tb4kB+IKDcQWGLo3nCAnrN9YxefzDDo6y4+w9ZBfiV+DH+8ta91YUn+65y4N0du
+ 0smMorjWwajbpU8NVUwV/MdfNWScgO493XoLVLQhaKCKINw0ab5KBB7hXORUywhAwiauyHPhU/x
+ HOZuZ/eIgShVAFU9ZWxksyr7Eb4EkAtKbNWSwD7bVCohPIJzVEY7mOPZ7m8vmbBvey2drS1X/Ni
+ L0Mk/7H9J
+X-Received: by 2002:a05:6a20:9042:b0:42d:4238:d366 with SMTP id
+ adf61e73a8af0-42d4238d865mr3371874637.59.1797852562893; 
+ Mon, 21 Dec 2026 03:29:22 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6ce43f608b1sm1893642a12.13.2026.12.21.03.15.07
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 03:15:10 -0800 (PST)
-Message-ID: <b5549bd0-c894-4450-9b70-c923865e3ac0@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 12:15:06 +0100
+ 41be03b00d2f7-ce41d361551sm5727803a12.30.2026.12.21.03.29.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 03:29:22 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: ville.syrjala@linux.intel.com
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, cengjianeng@huaqin.corp-partner.google.com
+Subject: [PATCH v11 1/2] drm/edid: prefer the highest vrefresh native mode for
+ adaptive sync panels
+Date: Mon, 21 Dec 2026 19:29:04 +0800
+Message-Id: <4e053b1147a442bc7da3c2c686c6107da7e2d722.1797846690.git.cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 8/9] drm/msm/a6xx: clear the GMU TCM retention on
- destroy
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>, robin.clark@oss.qualcomm.com,
- lumag@kernel.org, abhinav.kumar@linux.dev, jesszhan0024@gmail.com,
- sean@poorly.run, marijn.suijten@somainline.org, airlied@gmail.com,
- simona@ffwll.ch, konradybcio@kernel.org, akhilpo@oss.qualcomm.com,
- jordan@cosmicpenguin.net, antomani103@gmail.com
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, tingwei.zhang@oss.qualcomm.com,
- stable@vger.kernel.org
-References: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
- <20261221-dpu_unbind_rebind_display-v3-8-edc3853202f8@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261221-dpu_unbind_rebind_display-v3-8-edc3853202f8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=NZ5zRGD4 c=1 sm=1 tr=0 ts=6b290a41 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=6cH_ks_9R6XxXeiha4QA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: OXJL8XR19bIO2YMLhAg7L0o9UW9PENLw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX+pD7V5yUqYvJ
- doj4wJMUN5H19eanhqwe44F6zcQcJ7Ozn+T88+BDrrCn7lm7mtCStgNXkz+f3dzY3cOttSqCXg0
- R+OxJ+/qnW0OR7IHV4SqK47dWxnvzBLxzsZbELrJUHXBMmSPQWoKMA0FcY4Xc5e84EKpMjvojV0
- ApibiUndkaur322RFxGozIwooXoy2/4Z+Zimgezy8c5np5SDDwErYx6xCHXmUZ2JlOa5AbD8lh0
- YusbFfbvWPn/PoTcMC6x1buB+Mlxo1xAemzujvPX3DjKbGObcVX4opbBc0dSDT79MCb2GxUmMuF
- iXocAOVLI1VYIfQUs4XO4qNwbocNSuK5xy4aBBSN88XHiAgT14XSnQxd2ED9GIgUlBa9qXdRjFu
- sAV40fgls9OpAsuJGGlGo6mcaYjkYV5snRCynVtG8DloLp4Ufh0qnToPFt03wjiR+NdknzlW1kf
- USmVffHOhZeD4fNoxDg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfXwdXsXy9RqdMB
- Wsv+JNwJH2k8mcIS3rJKiPU1cUj156dlgJGnfygsAERYh6v62CJco9f10xwHigF40LfUtUoG+Rx
- Du/M6HNu1/M/R3MIhI6d/HDL8xRJb9Y=
-X-Proofpoint-GUID: OXJL8XR19bIO2YMLhAg7L0o9UW9PENLw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 bulkscore=0
- clxscore=1015 malwarescore=0 phishscore=0 adultscore=0 spamscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210029
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,36 +89,356 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 10:11 AM, Yuanjie Yang wrote:
-> a6xx_gmu_resume() warm boots the GMU when the TCM retention flag
-> (CX_MISC_TCM_RET_CNTL on a7xx/a8xx, GMU_GENERAL_7 on legacy a6xx) reads
-> back 1. The flag survives a GPU unbind/bind as long as CX stays powered,
-> but a warm boot skips a6xx_gmu_fw_load() while the icache/dcache/dummy
-> buffers of the new instance are empty, so the first GPU open after a
-> rebind fails:
-> 
->   *ERROR* GMU firmware initialization timed out
->   *ERROR* Couldn't power up the GPU: -110
-> 
-> Clear the flag when the GMU is destroyed, so that the next instance
-> starts with a cold boot like after power-on. Skip the GMU wrapper and
-> RGMU, which have no GMU firmware and never use the flag.
-> 
-> Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
-> Fixes: af66706accdf ("drm/msm/a6xx: Add skeleton A7xx support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-> ---
+Some eDP panels advertise several detailed timings with the same native
+resolution but a different refresh rate, and the preferred (first detailed)
+timing is not the highest refresh rate one. Drivers that need a stable
+anchor for VRR based refresh rate switching cannot rely on the EDID
+preferred timing in that case: anchoring the pipe on the low refresh rate
+clock family makes every switch to the high refresh rate require a full
+modeset and the panel blinks.
 
-Sashiko is concerned about races on every patch touching GPU..
-Please check if they're real
+Add a new EDID quirk that makes the mode probing promote the highest
+refresh rate mode of the preferred mode's resolution to be the preferred
+mode. The candidates are limited to the timing descriptors of the panel
+itself by running the fixup right after the detailed timings have been
+added.
 
-Konrad
+The DisplayID paths can also provide the preferred mode, and they run
+after the base EDID block has been parsed. Handle them as well: if no
+preferred mode exists yet, a valid DisplayID preferred flag is honoured
+(preferring the highest refresh rate mode of that resolution), and
+otherwise a DisplayID mode only becomes the preferred mode when it
+matches the current preferred mode's resolution and has a higher refresh
+rate. Following commit 2bd0db4b3f0b ("drm/i915: Allow panel fixed modes
+to have differing sync polarities"), the resolution and flag matching
+ignores the sync polarity, as detailed timings and drm_cvt_mode() output
+can legitimately differ in polarity.
+
+The refresh rate comparison is done with cross multiplication to avoid
+truncation from drm_mode_vrefresh(), and the timings are sanity checked
+before being used, so an unusable descriptor leaves the preferred mode
+alone.
+
+Quirked panels:
+
+- BOE NE140QD0-ML1
+- BOE NS140WU1-M62
+- CSOT MNE007DX1-3
+- CSOT MNE007QB5-2
+- TMA TM140ADXY03
+
+Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+---
+ drivers/gpu/drm/drm_edid.c | 234 ++++++++++++++++++++++++++++++++++++-
+ include/drm/drm_edid.h     |   8 ++
+ 2 files changed, 241 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..3b1a83ddba1e 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -195,7 +195,6 @@ static const struct edid_quirk {
+ 
+ 	/* BOE model on HP Pavilion 15-n233sl reports 8 bpc, but is a 6 bpc panel */
+ 	EDID_QUIRK('B', 'O', 'E', 0x78b, BIT(EDID_QUIRK_FORCE_6BPC)),
+-
+ 	/* CPT panel of Asus UX303LA reports 8 bpc, but is a 6 bpc panel */
+ 	EDID_QUIRK('C', 'P', 'T', 0x17df, BIT(EDID_QUIRK_FORCE_6BPC)),
+ 
+@@ -312,6 +311,17 @@ static const struct edid_quirk {
+ 
+ 	/* HP ZR24w DP AUX DPCD access requires probing to prevent corruption. */
+ 	EDID_QUIRK('H', 'W', 'P', 0x2869, BIT(DRM_EDID_QUIRK_DP_DPCD_PROBE)),
++
++	/* BOE NE140QD0-ML1: preferred timing is not the highest refresh rate */
++	EDID_QUIRK('B', 'O', 'E', 0x390f, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
++	/* BOE NS140WU1-M62: preferred timing is not the highest refresh rate */
++	EDID_QUIRK('B', 'O', 'E', 0x3921, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
++	/* CSOT MNE007DX1-3: preferred timing is not the highest refresh rate */
++	EDID_QUIRK('C', 'S', 'W', 0x14a3, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
++	/* CSOT MNE007QB5-2: anchor VRR on the highest refresh rate fixed mode */
++	EDID_QUIRK('C', 'S', 'W', 0x14a6, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
++	/* TMA TM140ADXY03: preferred timing is not the highest refresh rate */
++	EDID_QUIRK('T', 'M', 'A', 0x2174, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
+ };
+ 
+ /*
+@@ -3076,6 +3086,163 @@ static void edid_fixup_preferred(struct drm_connector *connector)
+ 	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
+ }
+ 
++/* Returns true if @a has a strictly higher refresh rate than @b. */
++static bool mode_vrefresh_gt(const struct drm_display_mode *a,
++			     const struct drm_display_mode *b)
++{
++	u64 a_num = a->clock, b_num = b->clock;
++	u64 a_den, b_den;
++
++	/* Match drm_mode_vrefresh() semantics for interlaced, doublescan and
++	 * multi-frame (vscan > 1) timings.
++	 */
++	if (a->flags & DRM_MODE_FLAG_INTERLACE)
++		a_num *= 2;
++	if (b->flags & DRM_MODE_FLAG_INTERLACE)
++		b_num *= 2;
++
++	a_den = (u64)a->htotal * a->vtotal;
++	b_den = (u64)b->htotal * b->vtotal;
++
++	if (a->flags & DRM_MODE_FLAG_DBLSCAN)
++		a_den *= 2;
++	if (a->vscan > 1)
++		a_den *= a->vscan;
++
++	if (b->flags & DRM_MODE_FLAG_DBLSCAN)
++		b_den *= 2;
++	if (b->vscan > 1)
++		b_den *= b->vscan;
++
++	/* Avoid integer truncation of the vrefresh computation. */
++	return a_num * b_den > b_num * a_den;
++}
++
++/* Match the mode flags ignoring the sync polarity, following the precedent
++ * of commit 2bd0db4b3f0b ("drm/i915: Allow panel fixed modes to have
++ * differing sync polarities"): detailed timings and drm_cvt_mode() output
++ * can legitimately differ in sync polarity.
++ */
++static bool mode_flags_match(const struct drm_display_mode *a,
++			     const struct drm_display_mode *b)
++{
++	const unsigned int sync_polarity = DRM_MODE_FLAG_PHSYNC |
++					   DRM_MODE_FLAG_NHSYNC |
++					   DRM_MODE_FLAG_PVSYNC |
++					   DRM_MODE_FLAG_NVSYNC;
++
++	return (a->flags & ~sync_polarity) == (b->flags & ~sync_polarity);
++}
++
++static bool mode_is_valid_timing(const struct drm_display_mode *mode)
++{
++	return mode->clock && mode->htotal && mode->vtotal &&
++	       mode->hdisplay && mode->vdisplay &&
++	       mode->hdisplay <= mode->hsync_start &&
++	       mode->hsync_start <= mode->hsync_end &&
++	       mode->hsync_end <= mode->htotal &&
++	       mode->vdisplay <= mode->vsync_start &&
++	       mode->vsync_start <= mode->vsync_end &&
++	       mode->vsync_end <= mode->vtotal;
++}
++
++/*
++ * Prefer the highest refresh rate mode among the descriptor modes in the
++ * range [@first, @end) matching the preferred mode's resolution.
++ *
++ * Some eDP panels provide several detailed timings with the same resolution
++ * but a different refresh rate, and the first (preferred) one is not the
++ * highest refresh rate. Drivers that need a stable anchor for VRR based
++ * refresh rate switching cannot rely on the EDID preferred timing in that
++ * case. Promote the highest refresh rate mode with the same resolution to be
++ * the preferred mode.
++ *
++ * The range must only contain the panel's own timing descriptors: the base
++ * block and extension detailed timings, never the CVT, standard,
++ * established or CEA modes.
++ *
++ * @preferred_hint can carry a preferred mode found in a previously scanned
++ * descriptor range, so that all descriptor ranges are scanned against the
++ * same preferred mode.
++ *
++ * Returns the preferred mode, or NULL if no preferred mode was found or it
++ * was not a valid timing. The PREFERRED flag is normalized to the returned
++ * mode across the whole probed_modes list, so that pre-existing flags from
++ * an earlier probe or from other ranges are cleared.
++ */
++static struct drm_display_mode *
++edid_fixup_preferred_max_vrefresh(struct drm_connector *connector,
++				  struct drm_display_mode *first,
++				  struct list_head *end,
++				  struct drm_display_mode *preferred_hint)
++{
++	struct drm_display_mode *cur_mode, *preferred_mode, *candidate;
++
++	if (!first)
++		return NULL;
++
++	preferred_mode = preferred_hint;
++
++	if (!preferred_mode) {
++		for (cur_mode = first; &cur_mode->head != end;
++		     cur_mode = list_next_entry(cur_mode, head)) {
++			if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
++				preferred_mode = cur_mode;
++				break;
++			}
++		}
++	}
++
++	/* No preferred mode was marked by the EDID parsing, do not fabricate
++	 * one here.
++	 */
++	if (!preferred_mode)
++		return NULL;
++
++	if (!mode_is_valid_timing(preferred_mode)) {
++		drm_dbg_kms(connector->dev,
++			    "[CONNECTOR:%d:%s] invalid preferred timing, not fixing up\n",
++			    connector->base.id, connector->name);
++		return NULL;
++	}
++
++	/* Do not replace the preferred mode on a vrefresh tie. */
++	candidate = preferred_mode;
++
++	for (cur_mode = first; &cur_mode->head != end;
++	     cur_mode = list_next_entry(cur_mode, head)) {
++		if (cur_mode->hdisplay != preferred_mode->hdisplay ||
++		    cur_mode->vdisplay != preferred_mode->vdisplay)
++			continue;
++
++		if (!mode_flags_match(cur_mode, preferred_mode))
++			continue;
++
++		if (!mode_is_valid_timing(cur_mode))
++			continue;
++
++		if (mode_vrefresh_gt(cur_mode, candidate))
++			candidate = cur_mode;
++	}
++
++	if (candidate != preferred_mode) {
++		drm_dbg_kms(connector->dev,
++			    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
++			    " replaced by " DRM_MODE_FMT "\n",
++			    connector->base.id, connector->name,
++			    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(candidate));
++
++		preferred_mode = candidate;
++	}
++
++	list_for_each_entry(cur_mode, &connector->probed_modes, head)
++		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
++
++	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
++
++	return preferred_mode;
++}
++
+ static bool
+ mode_is_rb(const struct drm_display_mode *mode)
+ {
+@@ -7209,6 +7376,8 @@ static int add_displayid_detailed_modes(struct drm_connector *connector,
+ static int _drm_edid_connector_add_modes(struct drm_connector *connector,
+ 					 const struct drm_edid *drm_edid)
+ {
++	struct list_head *base_last_mode, *detailed_last_mode, *last_mode;
++	struct drm_display_mode *preferred_mode = NULL;
+ 	int num_modes = 0;
+ 
+ 	if (!drm_edid)
+@@ -7228,13 +7397,76 @@ static int _drm_edid_connector_add_modes(struct drm_connector *connector,
+ 	 *
+ 	 * XXX order for additional mode types in extension blocks?
+ 	 */
++	base_last_mode = connector->probed_modes.prev;
+ 	num_modes += add_detailed_modes(connector, drm_edid);
++	detailed_last_mode = connector->probed_modes.prev;
++
++	/*
++	 * Do this right after the detailed timings were added, so that the
++	 * candidates are limited to the panel's own timing descriptors.
++	 * Start from the first mode added by add_detailed_modes(), so that
++	 * modes already on probed_modes from an earlier probe are not
++	 * scanned.
++	 */
++	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
++	    !list_empty(&connector->probed_modes) &&
++	    base_last_mode->next != &connector->probed_modes)
++		preferred_mode =
++			edid_fixup_preferred_max_vrefresh(connector,
++				list_entry(base_last_mode->next,
++					   struct drm_display_mode, head),
++				&connector->probed_modes, NULL);
++
+ 	num_modes += add_cvt_modes(connector, drm_edid);
+ 	num_modes += add_standard_modes(connector, drm_edid);
+ 	num_modes += add_established_modes(connector, drm_edid);
+ 	num_modes += add_cea_modes(connector, drm_edid);
+ 	num_modes += add_alternate_cea_modes(connector, drm_edid);
++
++	last_mode = connector->probed_modes.prev;
+ 	num_modes += add_displayid_detailed_modes(connector, drm_edid);
++
++	/*
++	 * The DisplayID detailed timings are added after the CVT, standard,
++	 * established and CEA modes, which do not come from the panel's own
++	 * timing descriptors. Scan the two descriptor ranges, the base block
++	 * and extension detailed timings and the DisplayID detailed timings,
++	 * separately so that a non-descriptor mode can not be promoted to the
++	 * preferred mode. If the base EDID block had no preferred mode at
++	 * all, the base block detailed timings were never scanned either, so
++	 * scan them against the DisplayID preferred mode instead of leaving a
++	 * valid higher refresh rate detailed timing unpromoted.
++	 */
++	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
++	    !list_empty(&connector->probed_modes) &&
++	    last_mode->next != &connector->probed_modes) {
++		/* Was the preferred mode already found in the base block? */
++		bool base_preferred = preferred_mode;
++
++		/*
++		 * Scan the DisplayID detailed timings, keeping a preferred
++		 * mode found in the base block scan, or finding one among
++		 * the DisplayID timings.
++		 */
++		preferred_mode =
++			edid_fixup_preferred_max_vrefresh(connector,
++				list_entry(last_mode->next,
++					   struct drm_display_mode, head),
++				&connector->probed_modes, preferred_mode);
++
++		/*
++		 * If the preferred mode comes from the DisplayID timings,
++		 * the base block detailed timings were not scanned against
++		 * it yet.
++		 */
++		if (preferred_mode && !base_preferred &&
++		    base_last_mode->next != detailed_last_mode->next)
++			edid_fixup_preferred_max_vrefresh(connector,
++				list_entry(base_last_mode->next,
++					   struct drm_display_mode, head),
++				detailed_last_mode->next, preferred_mode);
++	}
++
+ 	if (drm_edid->edid->features & DRM_EDID_FEATURE_CONTINUOUS_FREQ)
+ 		num_modes += add_inferred_modes(connector, drm_edid);
+ 
+diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
+index a2617aa34edf..cf9d9b2640b8 100644
+--- a/include/drm/drm_edid.h
++++ b/include/drm/drm_edid.h
+@@ -113,6 +113,14 @@ enum drm_edid_quirk {
+ 	/* Do a dummy read before DPCD accesses, to prevent corruption. */
+ 	DRM_EDID_QUIRK_DP_DPCD_PROBE,
+ 
++	/*
++	 * The panel advertises several refresh rates for the same resolution,
++	 * but the EDID preferred (first detailed) timing is not the highest
++	 * refresh rate one. Prefer the highest refresh rate mode so that the
++	 * driver has a stable anchor for VRR based refresh rate switching.
++	 */
++	DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE,
++
+ 	DRM_EDID_QUIRK_NUM,
+ };
+ 
+-- 
+2.34.1
+
