@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B85606E13A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D04606CB69
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHP2OL0o
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ukr.net header.i=@ukr.net header.a=rsa-sha256 header.s=ffe header.b=ieCNETLO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D78510EE4C;
-	Mon, 21 Dec 2026 18:09:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95BEB10EE4C;
- Mon, 21 Dec 2026 18:09:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 47CBD403B4;
- Mon, 21 Dec 2026 18:09:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA371F000DA;
- Mon, 21 Dec 2026 18:09:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797876574;
- bh=x95ywTfyWrd782v4wxURwbTfyWaEvXF38t6mdnOmHYQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QHP2OL0o1qA6jiU71ecy6mG+cEk4+X/VFqlsukdc8CdYo7hnu0oQRv/JN9FvnNvmd
- bcTSAyGYMMeooObGpdDfncLwbEVW1GBikSb5rEhmRXfWDbrJBn4z99LFhk6u8Q3H9X
- R+0GXt3EeM9cl/qXoEo7B6jwStInQ5rWfsAIfciBMEHZoPdgAs8e/y6JG8GG+2xu8I
- 0TWT3qpk6SymXwIo7hXo2TKaHNNE2CRs9O4BW7WIUoJzmvW85Q2ehF6DE5Qu1nQCmn
- WRLM6UIfSQro6Ms7dfP65jN5331+vyQoOq1791nZRmoLALWoN51ens/lOIz05AcLAU
- 5F6x4stGs7dFw==
-Message-ID: <sashiko-outbox-282296@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] drm/amdgpu: declare MEC_1 and RLC firmware
- in gfx_v12_1
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221171316.1184659-294-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-294-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:09:33 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C60210F978;
+	Mon, 21 Dec 2026 18:31:20 +0000 (UTC)
+Received: from frv156.fwdcdn.com (frv156.fwdcdn.com [212.42.77.156])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BE3E10F978
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 18:31:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+ d=ukr.net; s=ffe;
+ h=Content-Type:MIME-Version:Message-Id:To:Subject:From:Date
+ :Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender
+ :Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References
+ :List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post
+ :List-Owner:List-Archive;
+ bh=IkR0VLu9I9FZPJdWJmruyI19W26A05tPSupQf4qwVlw=;
+ b=ieCNETLOlazws7ap+mXKCbNdss9wcBPcK3xPptZx2Xah66HfcQfTAE8hFbYSbu
+ AGVBtHdyb1O0EgUxH3fJwRBZicoCSVG7kxSH6U9lorDaBjkj3uN9EoOKjsev2+ZW
+ FL7bPzUCIkdM7teBvzxzQ05xacDkWOp6q/tdsjEhzCdzg=;
+Authentication-Results: IP=109.86.87.67; mail.from=ken20001@ukr.net; dkim=pass;
+ header.d=ukr.net
+Received: from [109.86.87.67] (helo=ping.eml)
+ by frv156.fwdcdn.com with ESMTPSA ID F0ERbD-xq6oWnGq0b;
+ Mon, 21 Dec 2026 20:31:12 +0200
+From: Yevhen Kovhar <ken20001@ukr.net>
+To: Hans de Goede <hansg@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/panel-orientation-quirks: Add quirk for Lenovo Tablet
+ 10
+In-Reply-To: <auto.1796422945.625278000.jfv9rcex@ukr.net>
+References: <auto.1796422945.625278000.jfv9rcex@ukr.net>
+Content-Type: text/plain; charset=UTF-8
+Authentication-Result: IP=109.86.87.67; mail.from=ken20001@ukr.net; dkim=pass;
+ header.d=ukr.net
+Date: Mon, 21 Dec 2026 20:31:12 +0200
+Message-Id: <auto.1797877872.585719000.hcibvm6k@ukr.net>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,55 +51,21 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amdgpu: backport declares unrequested gc_12_1_0_mec_1.bin
-  firmware
---
+Friendly ping on this patch.
 
-commit 8a7d3e2ee324b4dcfc0760e2a67195ce2f18c710
-Author: Candice Li <candice.li@amd.com>
+Note: my previous mail had a placeholder "Your Name" in the From header;
+my real name matching the Signed-off-by line is Yevhen Kovhar.
+Should I resend this as a clean v2 generated via git format-patch, or is
+it fine as-is?
 
-drm/amdgpu: declare MEC_1 and RLC firmware in gfx_v12_1
+Thanks!
 
-This patch backports MODULE_FIRMWARE() declarations for gc_12_1_0_rlc.bin
-and gc_12_1_0_mec_1.bin in gfx_v12_1.c so modinfo and firmware packaging
-tools include them.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd=
-/amdgpu/gfx_v12_1.c
-> index b26ba60ae00c0..cd76ce7ffe1b3 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-> @@ -61,6 +61,8 @@
->  #define regCP_HQD_IB_CONTROL_DEFAULT                                    =
-          0x00100000
-> =20
->  MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec.bin");
-> +MODULE_FIRMWARE("amdgpu/gc_12_1_0_rlc.bin");
-> +MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec_1.bin");
-
-[Severity: Low]
-Should this backport declare amdgpu/gc_12_1_0_mec_1.bin when nothing in
-this stable tree requests it?
-
-In this branch, gfx_v12_1_init_microcode() unconditionally requests only
-amdgpu/%s_mec.bin and lacks the upstream commit that loads mec_1.bin for
-revision 0.  Declaring an unrequested firmware file in .modinfo can cause
-initramfs generators to emit missing-firmware warnings.
-
-Either backport the prerequisite MEC loader commit as well, or drop the
-gc_12_1_0_mec_1.bin declaration from this backport.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-294-sashal@kernel.org?part=3D1
