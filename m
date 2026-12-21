@@ -2,46 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFB1606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41249606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJkYNXtj
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PIBiOm/V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 05D6210EBE3;
-	Mon, 21 Dec 2026 06:54:01 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8065B10EBCF;
- Mon, 21 Dec 2026 06:53:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3A7DE61381;
- Mon, 21 Dec 2026 06:53:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC4E1F000D9;
- Mon, 21 Dec 2026 06:53:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797836032;
- bh=izHe1092tfltwDafyCgqlPXBP/hntu/ZBY3YJBlRBl4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JJkYNXtjbs12Us8N+pfXjnQ9ESQPwDrvNXNHd6FIOz3O9gFEF2iXAsX9jhyFV234Y
- rd/KuLRtOQCgsHQKgdEnivI0SK7gbfGpzfqYsIHC68IEMeZtvp4QR5mUDG8PudP0Zw
- LDtVE90c6wMC4asnCF0K6841CxWKYZ9ClO+FWlwRu+fo314US6FkpCJOnvOmaH0EEK
- WXN7Yg+bUdQrxQHR62KLMrULVhl6biKB3osXOJc0Q61xYLWn3DIOo8hk1eZvSIKJVL
- M94SaU7KLhRrQ6uu3qe8KPcXLr+NEnPrtwYYy00/f2NzsaxYI+nfFtaaCu8/KXlF54
- LLYK+6UDyAEtw==
-Message-ID: <sashiko-outbox-281040@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A69BB10E399;
+	Mon, 21 Dec 2026 07:01:15 +0000 (UTC)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46E5D10EBF4
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:01:09 +0000 (UTC)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b542b4d7bcso1752200a91.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:01:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1797836469; x=1798441269; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=C3imibtlKov0PQvp7bOIik3Lc9V7yXAZmq/aQ9SNbwE=;
+ b=PIBiOm/VF4lxZh2CwJPRbk3J4WxictYSi7qzLYDh4LywlO6ktpZyChI3AvToXHIRYP
+ 0fXNKAIVmsDXdXXVPL3hROdbcqJ0C6zhiHfT9+O7ePS2emqKlAwIiJ9mM3WNXqIQTvRE
+ rCqkjuWh0LupZdk8aXRj5MX9AAppKIaz2BU0X7JQP8qRk5ELxpJwGQuXcDRJq+xwe3oa
+ 7KECQBLr4LOYcXegnMqnYbphBrqcrEnJqKeTcw+Q3VTvEUA4ZTWYKLJfXzvbX3eJwz4H
+ /prgtPLZ8/Soe8CzYSmy3FzzHa6i8tsqCI+4SeDk5E9Vs1iZjLCpp+Xp8SJFreI40CqH
+ g05w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797836469; x=1798441269;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=C3imibtlKov0PQvp7bOIik3Lc9V7yXAZmq/aQ9SNbwE=;
+ b=zdbRU8lR5zp/VrTv1GjCuAMmgey8TZLOE1v1mercEWtneL1L9yYsa747pYRQdDoy2y
+ 9TaXMOY+1rVT4vcVLme/+Op3ZqS4noIqSWPFWq0CH/lbwi3nzv2lBQUl8dERH6yXY4DH
+ mx8DhIqB635k3rdpnAF7MS5gGxxlPh0M/XvVtOcjFzRkvw/bK2ANUsk7Ae2P6j9n7HBO
+ FgjdKKtxF5fEWiKa75ebR0jH7AnGLn2ks1CiBNztv27i06XJ96krWGZ4Eq7PHZ1ST1AF
+ uYwyAtKEObEYj8NPVWrEZ3kE2wJ8sI5bYsrHbA8EsjhWyGYvNuHgVPGT4KwfhPhgGBQW
+ nH1w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEO/rUuZ7xk2YP4T2eYH7PFVlU4DdBt/Bu0EMub+GDHRLiIBzD6fN5jxjBsksoxd8Nly/KiwihTo30=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF8OnOpg6wpL+GRcydTOrYsdUYOVuylVW+2erljf7plLs+gkKzO
+ Qhz+ITzUS7Pd593tpRT/9FCmuKZtDNh4Rz4dMLs+1Y+S66FTvqDkIRpdjWqVZH1Q1KM=
+X-Gm-Gg: AZFdTZfj+3JM8DPxogNeCtrSIG1PnVWLdGqfqulYK8Vjr9XBipEKoB9smD2KWJD5NsP
+ /2i0lFrUxM/i/GriKkN8bwt7XiZCDuvEH4k2ik3ZdeLLRJjippBXH66CAqOcAiHeUNmLGvVczY8
+ XYX8N9kOsHDPmtNvdDOk8nyxHzlt+IionsMjzWxN/MDswS+ILWhgtPJC6LtAiQwxL3i1FXaq0YL
+ gfzcIx5DebBeHttJw3IFAH4GRubXd0V+sCxHdE3fqPoD6w0QKQj18uMjHdzo5r27nXqd5fHoIMl
+ s22DLhlvZWxkE9XUmzWlmJZzCKmCmlaAURFh3vnUBISKcaoZrkzK+Gwb3NM0CBAonqf+63c9eu7
+ ZZvW3mLvUGeMC1i5kf3buIznecuiJ5eW+ajPaJH3+hzxSDzu6iwld9N/KasRYnu9KsyA8xr1Jwy
+ f7aI5h83+tlaxMxuS+EVeMg54cMMwzL68X7/YLOZCKOnENVtjJUWv9gZVtjXIik+G8uCfv5RxFb
+ yOnAmJqgSgROCVpOZ7pdN4CL5xmtI/HYAb7ezfO3cKfHjg1mMV2kflOXVvFHzeiUFIT3qrgbotR
+ Ui7drCJlfaFucS57AXOTnE5zfVm7yKP2hmHpG/q0O7Iemi+q8CqnfXckodToXJHhoCOYbfs16oc
+ NRAQoTGjO
+X-Received: by 2002:a17:90b:1d51:b0:3b9:4813:a6ef with SMTP id
+ 98e67ed59e1d1-3b9b388ebd7mr4848279a91.6.1797836468718; 
+ Sun, 20 Dec 2026 23:01:08 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9afd23eb2sm9752185a91.1.2026.12.20.23.01.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 23:01:08 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: ville.syrjala@linux.intel.com,
+	sashiko-bot@kernel.org
 Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
- <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ intel-xe@lists.freedesktop.org, cengjianeng@huaqin.corp-partner.google.com
+Subject: Re: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native mode
+ for adaptive sync panels
+Date: Mon, 21 Dec 2026 15:01:00 +0800
+Message-Id: <20261221070100.2167026-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-281040@kernel.org>
+References: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+ <sashiko-outbox-281040@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 06:53:52 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,125 +89,39 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] drm/edid: uninitialized cur_mode in
-  edid_fixup_preferred_max_vrefresh()
-- [Medium] drm/edid: missing cur_mode reset in
-  edid_fixup_preferred_max_vrefresh()
-- [Low] drm/edid: _drm_edid_connector_add_modes() scans pre-existing
-  probed_modes
---
+Hi Sashiko,
 
-commit cf846c1030858e02656ad1cf2f6a4b3484b8160f
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Thanks for the review of v6 1/2. All three findings are valid, fixed as
+below:
 
-drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+1. [Critical] uninitialized cur_mode in edid_fixup_preferred_max_vrefresh():
+   Fixed. cur_mode is now initialized to first before the first
+   list_for_each_entry_from() loop.
 
-This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE EDID
-quirk and applies it to five eDP panels so that mode probing promotes the
-highest refresh rate timing descriptor matching the preferred mode's
-resolution.
+2. [Medium] missing cur_mode reset before the second loop:
+   Fixed. cur_mode is reset to first before the second
+   list_for_each_entry_from() loop, so modes between first and
+   preferred_mode are scanned again and a higher refresh rate
+   non-preferred mode listed before a lower refresh rate preferred mode
+   can be promoted.
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b57a193df391e..94f90a2813667 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
+3. [Low] _drm_edid_connector_add_modes() scans pre-existing probed_modes:
+   Fixed. connector->probed_modes.prev is snapshotted before
+   add_detailed_modes(), and the base EDID fixup pass now starts from the
+   first mode added by add_detailed_modes() (with the same
+   base_last_mode->next != &connector->probed_modes empty check as the
+   DisplayID pass), so pre-existing modes from an earlier probe are never
+   scanned or promoted.
 
-[ ... ]
+Updated patches follow.
 
-> @@ -3139,6 +3149,221 @@ static void edid_fixup_preferred(struct drm_conne=
-ctor *connector)
->  	preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
->  }
-
-[ ... ]
-
-> +static void
-> +edid_fixup_preferred_max_vrefresh(struct drm_connector *connector,
-> +				  struct drm_display_mode *first)
-> +{
-> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL, *candidate=
- =3D NULL;
-> +
-> +	if (!first)
-> +		return;
-> +
-> +	list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-> +			preferred_mode =3D cur_mode;
-> +			break;
-> +		}
-> +	}
-
-[Severity: Critical]
-Is cur_mode ever initialized before list_for_each_entry_from()?
-
-list_for_each_entry_from() does not initialize its cursor, so cur_mode is
-dereferenced uninitialized (or as NULL under CONFIG_INIT_STACK_ALL_ZERO)
-as soon as a quirked EDID with a timing descriptor is probed, causing an
-immediate kernel oops.  Initializing cur_mode =3D first before the loop
-fixes this.
-
-[ ... ]
-
-> +	list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->hdisplay !=3D preferred_mode->hdisplay ||
-> +		    cur_mode->vdisplay !=3D preferred_mode->vdisplay)
-> +			continue;
-
-[Severity: Medium]
-Does cur_mode need to be reset to first before this second loop?
-
-After the first loop breaks on preferred_mode, cur_mode still points at
-preferred_mode, so this loop skips all modes between first and
-preferred_mode.  When the base EDID has no valid preferred timing and
-DisplayID lists a higher-refresh non-preferred timing before a
-lower-refresh preferred timing, the earlier higher-refresh mode is
-skipped instead of being promoted as edid_prefer_displayid_mode()
-expects.
-
-[ ... ]
-
-> @@ -7294,12 +7526,38 @@ static int _drm_edid_connector_add_modes(struct d=
-rm_connector *connector,
->  	 * XXX order for additional mode types in extension blocks?
->  	 */
->  	num_modes +=3D add_detailed_modes(connector, drm_edid);
-> +
-> +	/*
-> +	 * Do this right after the detailed timings were added, so that the
-> +	 * candidates are limited to the panel's own timing descriptors.
-> +	 */
-> +	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH=
-_NATIVE))
-> +		edid_fixup_preferred_max_vrefresh(connector,
-> +			list_first_entry_or_null(&connector->probed_modes,
-> +						 struct drm_display_mode, head));
-
-[Severity: Low]
-Can connector->probed_modes already contain modes from an earlier probe
-before add_detailed_modes() runs?
-
-Callers such as cdv_intel_lvds_init() -> psb_intel_ddc_get_modes() leave
-modes on connector->probed_modes before cdv_intel_lvds_get_modes() calls
-drm_add_edid_modes() again.  Starting from the head of probed_modes lets
-edid_fixup_preferred_max_vrefresh() scan pre-existing non-descriptor
-modes and potentially promote one to preferred.  Snapshotting
-connector->probed_modes.prev before add_detailed_modes(), as done for
-add_displayid_detailed_modes() below, would restrict this pass to newly
-added detailed timings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8c81d177a20c19497e2=
-23f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D1
+Best regards,
+Jianeng Ceng
