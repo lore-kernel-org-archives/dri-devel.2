@@ -2,41 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C37F608DA93
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D33608EA89
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c03VgTbh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C05F10E3B3;
-	Mon, 21 Dec 2026 17:18:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E27010E3B3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:18:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1476710EDF4;
+	Mon, 21 Dec 2026 17:18:50 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 88AED10F815
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 92A8762280;
- Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3340A1F00ACA;
- Mon, 21 Dec 2026 17:18:34 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6F74C43219;
+ Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB20E1F000DC;
+ Mon, 21 Dec 2026 17:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873515;
- bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
+ s=k20260515; t=1797873521;
+ bh=bDriP35Yf6QIQ01rl0R9AJgp6zJ40/LcTXEj1R29s2s=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Jn1qQBpwXOTV3MbZxa41WrEjdN7RGorNRlp4yohJhZlkfYndi5RoAOM4qPwIfeZyf
- aVXs4jOaG7QtSZ0+bOxGeznSiloBDn1AVvnzV2uqENnueoHP9HmccCDQYMplr3CNcC
- kLVQiiIOXOZ8Xgi7EJ8lZNrJUkb2or0i9J0bGlDQ6pEVlDFwxu+cSqcKI/UUnCDvwB
- YQKAfLg6MpO66fQr7c+KFjTGhRV73mtvneedY16c6Wa6U0f40EeeNfQiC63qe0ZiyC
- usGCOPHWhDvp0pXbBRHF3V8djpARw1PkfSWdYhEEMnOWt10TsZnloUTI3oKN09SQVu
- +wgUmSWNfxqJA==
+ b=c03VgTbhEvtXG5nGBmiiUPQWwFardNjuDqw2gOo7M5WuAD8DswG8y5Bs7hLi64GZ1
+ BnGB6uPPaaJxe9U024tD0QA541EFbL2jt1N3CzWrvRyiloDIGmVT0kW+c7y2/OrHxY
+ yn7oaFfSraFVcP/n5WbJCN3cyyNuHAWgP+ZGp/dAO+xCAXK84sBihWH6xkoDgc6pqX
+ y89YF33Abc4dDle2Kaq+lWcwmpMJl3bwsk7jI/OMhaqXGpcmLCCJmO0ESftgHQS98U
+ ldglodjZ27+PiL/qMgKzX9oX+zT74Ze9orlL1cX1qy0CayoChGiq0cftEwzkUlWbCp
+ 2mm45ocvaG0mg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>,
- Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
- thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add BOE NV140FHM-T0A
-Date: Mon, 21 Dec 2026 11:51:27 -0500
-Message-ID: <20261221171316.1184659-172-sashal@kernel.org>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Asad Malik <asad.malik@arm.com>,
+ Raveendra Talabattula <raveendra.talabattula@arm.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, Sasha Levin <sashal@kernel.org>,
+ james.qian.wang@arm.com, mihail.atanassov@arm.com, brian.starkey@arm.com,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/komeda: Set display/writeback clone masks
+Date: Mon, 21 Dec 2026 11:51:30 -0500
+Message-ID: <20261221171316.1184659-175-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,280 +68,380 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
+From: Vincenzo Frascino <vincenzo.frascino@arm.com>
 
-[ Upstream commit 45c7da8b15f6716f43143214eeb350d97623a608 ]
+[ Upstream commit dc2f9f7fed1a8ea5290f9f60c6310d497e85e666 ]
 
-The raw EDID:
+Since commit 41b4b11da0215 ("drm: Add valid clones check"),
+all encoders attached to the same CRTC must advertise
+each other through possible_clones.
 
-BOE NV140FHM-T0A
-00 ff ff ff ff ff ff 00 09 e5 ea 38 00 00 00 00
-1c 24 01 04 95 1f 11 78 03 28 65 97 59 54 8e 27
-1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
-35 00 35 ae 10 00 00 1a 80 26 80 18 71 38 28 40
-30 20 35 00 35 ae 10 00 00 1a 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
-00 0d 40 ff 0a 3c 7d 0c 10 21 7d 00 00 00 01 38
+Komeda creates one writeback connector per CRTC. Allow the writeback
+encoder to be cloned only with encoders that can drive the same CRTC,
+and update those encoders reciprocally.
 
-70 20 79 02 00 25 01 09 7f 41 02 7f 41 02 28 3c
-80 81 00 10 6f 1a 00 00 03 01 28 3c 00 00 4a 5a
-4a 5a 3c 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 c8 90
-
-Signed-off-by: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260910030432.1009658-1-terry_hsiao@compal.corp-partner.google.com
+Signed-off-by: Asad Malik <asad.malik@arm.com>
+Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Co-developed-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
+Signed-off-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260803142122.4127851-3-raveendra.talabattula@arm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `45c7da8b15f6` to the checked-out Linux v7.3.6 tree.** The
-supplied EDID identifies BOE product `0x38ea`. On this tree, probing
-that ID through the generic eDP driver raises `WARN_ON` and selects
-conservative power-sequencing delays. The candidate adds one device ID,
-applies cleanly, and selects an existing timing profile. I verified the
-ID and profile in the compiled driver object. Physical-panel timing
-remains unverified.
+The writeback-plus-display path on Komeda is rejected in this 7.3.6
+tree, and the patch is a small mask fix that restores it. It should be
+backported.
 
-## Verification
+This checkout is Linux 7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the
+Makefile, `git describe` reports `v7.3.6`). The commit is not in this
+history. The bug it fixes is.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `drm/panel-edp`, action `Add`, intent to
-  recognize the BOE NV140FHM-T0A panel.
-- **1.2 Record:** `git show` identified four trailers. `Signed-off-by:
-  Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>`, `Reviewed-
-  by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-by: Douglas
-  Anderson <dianders@chromium.org>`, and the `Link:` to the [original su
-  bmission](https://patch.msgid.link/20260910030432.1009658-1-
-  terry_hsiao@compal.corp-partner.google.com). There are no `Reported-
-  by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailers.
-- **1.3 Record:** The body supplies a raw EDID. It gives no observed
-  failure, reproduction steps, or affected kernel version. I decoded the
-  manufacturer bytes `09 e5` as BOE and the little-endian product bytes
-  `ea 38` as `0x38ea`. Both 128-byte EDID blocks pass their checksums.
-- **1.4 Record:** This is an explicit device-ID addition. Its additional
-  effect is visible in the local driver, where a missing table entry
-  triggers a warning and fallback timing. [Generic
-  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:820)
+**Step 1.1.** Record: `[drm/komeda] [Set] display/writeback clone masks
+so encoders on one CRTC advertise each other.`
 
-### Phase 2 — Diff and behavior
+The subject is not worded as “fix”, but the body describes a requirement
+the driver fails to meet.
 
-- **2.1 Record:** `git show --numstat --patch` reports **one insertion
-  and zero deletions** in `drivers/gpu/drm/panel/panel-edp.c`. The sole
-  hunk modifies the static `edp_panels[]` table. It changes no function.
-- **2.2 Record:** Before the patch, a successful EDID read for this ID
-  finds no entry. The probe warns, sets `unprepare = 2000` and `enable =
-  200` milliseconds, and returns success. With the row present, the
-  probe copies `delay_200_500_e50`, which sets `hpd_absent = 200`,
-  `unprepare = 500`, and `enable = 50` milliseconds. [Fallback and
-  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755) ·
-  [Selected profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:1787)
-- **2.3 Record:** The mechanism is a missing hardware identifier in the
-  power-sequencing lookup. The new row supplies a name and delay
-  profile. Display modes continue to come from EDID. [Entry
-  definition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:1929)
-- **2.4 Record:** The row is in vendor/product sort order, and its ID
-  matches the supplied bytes. The change is surgical. The residual risk
-  is whether the shorter delays suit this physical panel under repeated
-  power cycles. The submission and review provide no timing
-  measurements.
+**Step 1.2.** Tags in the commit text:
 
-### Phase 3 — Git history and prerequisites
+- Signed-off-by: Asad Malik, Vincenzo Frascino, Raveendra Talabattula,
+  Liviu Dudau
+- Co-developed-by: Raveendra Talabattula
+- Reviewed-by: Liviu Dudau (Komeda maintainer, `MAINTAINERS`)
+- Link: `https://patch.msgid.link/20260803142122.4127851-3-
+  raveendra.talabattula@arm.com`
 
-- **3.1 Record:** Line-limited `git blame` attributes the adjacent BOE
-  rows to `d4ae726fc080` and the generic lookup, fallback warning, and
-  reused timing profile to `5540cf8f3e8d`. Ancestry checks place that
-  infrastructure’s first release at v5.16 and confirm it is in `HEAD`.
-  The new model’s omission has no identifiable introducing commit.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The last 20 file commits include other independent
-  panel IDs, a timing adjustment, and I²C adapter fixes. Comparing the
-  candidate’s parent with local `HEAD` found just three unrelated panel
-  rows of difference in this file. None supplies a prerequisite.
-- **3.4 Record:** An author-filtered panel history shows Terry Hsiao
-  repeatedly contributed panel identities and timing corrections,
-  including the adjacent BOE IDs in `d4ae726fc080` and a related BOE
-  model in `a58ff7da4835`.
-- **3.5 Record:** Path-limited history searches and inspection of the
-  local definitions confirmed that `EDP_PANEL_ENTRY`,
-  `find_edp_panel()`, and `delay_200_500_e50` are present. The candidate
-  stands alone.
+No `Fixes:`, no `Cc: stable`, no `Reported-by`, no `Tested-by`. That
+absence is expected for this review and is not a reason to reject the
+patch. No syzbot report.
 
-### Phase 4 — Mailing-list evidence
+The lore copy is `[PATCH v2 2/2]`. The `-3` message id is the cover
+(`-1`) plus patch 1 (`-2`) plus this patch.
 
-- **4.1 Record:** `b4 dig -c 45c7da8b15f6` matched the submission by
-  patch ID. `b4 dig -a` found one revision, v1. I read the two messages
-  retrieved by `b4 dig -m`. Douglas Anderson gave `Reviewed-by` and
-  identified the patch as `[1/1]`. His reply contains no objection,
-  change request, stable nomination, or hardware-test result. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/10/237) ·
-  [Review reply](https://lists.openwall.net/linux-
-  kernel/2026/09/10/2461)
-- **4.2 Record:** `b4 dig -w` confirmed that Douglas Anderson, Neil
-  Armstrong, Jessica Zhang, `dri-devel`, and `linux-kernel` received the
-  patch. Local `MAINTAINERS` lists Anderson as the generic eDP reviewer
-  and Armstrong as a DRM panel maintainer. Anderson supplied the review.
-  [Generic eDP entry](/home/sasha/linux-cve/MAINTAINERS:8139) · [DRM
-  panel entry](/home/sasha/linux-cve/MAINTAINERS:9082)
-- **4.3 Record:** The commit link leads to the submission. Neither
-  message reports a black screen, failed resume, crash, or number of
-  affected users. A model-and-symptom archive search surfaced pull
-  summaries and did not establish a separate bug report.
-- **4.4 Record:** The revision search, author/subject search, and
-  `[1/1]` review reply agree that this was a single patch. No companion
-  change was identified.
-- **4.5 Record:** The original thread contains no stable-specific
-  discussion. Direct archive searches returned HTTP errors, and the web
-  search did not establish a separate stable discussion. The wider
-  stable-list history is **unverified** and has no weight in the
-  verdict.
+**Step 1.3.** Record: Since `41b4b11da0215` (“drm: Add valid clones
+check”), encoders attached to the same CRTC must list each other in
+`possible_clones`. Komeda has one writeback connector per CRTC and never
+sets those masks. Symptom: the core clone check rejects a display
+encoder and its writeback encoder on that CRTC. No stack trace, no
+version range, no reproduction steps in the message. Root cause, as
+stated by the author: the reciprocal clone mask is missing.
 
-### Phase 5 — Code semantics and reachability
+**Step 1.4.** Record: This is a bug fix written as a setup change, not a
+disguised cleanup. It fills in a bitmask the atomic check now requires.
 
-- **5.1 Record:** No function changes. With semcode unavailable, I used
-  `git grep` and read the definitions and call sites for the table’s
-  consumer, `find_edp_panel()`, and its caller,
-  `generic_edp_panel_probe()`.
-- **5.2 Record:** The generic path runs from
-  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
-  panel` firmware node, then through `generic_edp_panel_probe()` to
-  `find_edp_panel()`. The platform probe explicitly skips the generic
-  match. [Driver probe paths](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:2239)
-- **5.3 Record:** The generic probe powers the panel, reads the EDID
-  base block, extracts the ID, and looks up the table.
-  `find_edp_panel()` tries identity matching first, then vendor/product
-  ID. Thus the numeric ID suffices even without a matching monitor-name
-  descriptor. [Table lookup](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID match
-  implementation](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
-- **5.4 Record:** Device probing reaches the warning. Later,
-  `panel_edp_prepare_once()` enforces the minimum interval since power-
-  off, and `panel_edp_enable()` consumes the enable delay. This explains
-  why the fallback matters during display power transitions. I found no
-  direct unprivileged syscall trigger for the identification path.
-  [Power-on wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:462) · [Enable delay](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:562)
-- **5.5 Record:** Nearby BOE models NT140WHM-T05 (`0x0b85`) and
-  NV140FHM-N40 (`0x0c6f`) already use this exact profile. Other BOE rows
-  use different delays, which makes the exact product match important.
-  [BOE table entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:2067)
+## Phase 2: Diff analysis
 
-### Phase 6 — Applicability to the checkout
+**Step 2.1.** Record: One file,
+`drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c`. About +33
+lines in `komeda_wb_connector_add()`. No other functions. Single-file,
+init-path only.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile confirms `7.3.6`. `git grep` at `HEAD`
-  found neither `0x38ea` nor `NV140FHM-T0A` in the driver. The generic
-  fallback is present. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2)
-- **6.2 Record:** The original diff passed `git apply --check --index`
-  without adjustment. I also applied it to a temporary copy of the local
-  source. A before/after check using the submitted EDID found zero
-  matching rows before and one afterward. The patched driver object
-  compiled against the prepared v7.3.6 tree with OF and DP AUX enabled
-  for that compilation, since the workspace `.config` disables OF.
-  Inspection of the compiled table confirmed exactly one encoded
-  `0x09e538ea` entry pointing to `NV140FHM-T0A` and the expected
-  200/500/50 ms profile. This was an object build and data check,
-  without a hardware run.
-- **6.3 Record:** A path-limited history search for the model and ID
-  found no equivalent fix. Direct table inspection confirms the missing
-  match. The tracked driver source remained unchanged during
-  verification.
+**Step 2.2.** Record: Before, writeback init allocates the connector,
+calls `drm_writeback_connector_init()` with `possible_crtcs =
+BIT(drm_crtc_index())`, and leaves `possible_clones` at 0. After, it
+sets the writeback encoder’s `possible_clones` to its own bit, then for
+every other encoder whose `possible_crtcs` includes this CRTC, ORs that
+encoder into the writeback mask and ORs both bits into that encoder’s
+mask. Display scanout without writeback is unchanged except that the
+display encoder’s mask gains the writeback bit.
 
-### Phase 7 — Subsystem context
+**Step 2.3.** Record: Logic/correctness fix. Category is a missing
+hardware capability advertisement, not a leak, race, or memory-safety
+bug.
 
-- **7.1 Record:** **PERIPHERAL** by reach. This change affects a
-  specific display panel handled by `CONFIG_DRM_PANEL_EDP`. The driver
-  depends on OF, backlight support, and power management. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/Kconfig:1248)
-- **7.2 Record:** `git log -20` limited to `drivers/gpu/drm/panel/`
-  shows active maintenance, including device additions, delay
-  corrections, and a November dependency fix.
+What is broken in this tree:
 
-### Phase 8 — Impact and risk
+1. `drm_atomic_check_valid_clones()`
+   (`drivers/gpu/drm/drm_atomic_helper.c`) returns `-EINVAL` when
+   `possible_clones` is non-zero and does not cover every encoder in
+   `crtc_state->encoder_mask`. A zero mask is skipped.
+2. `drm_mode_config_validate()` runs from `drm_dev_register()` because
+   `komeda_kms_driver` has no `.load`. `fixup_encoder_possible_clones()`
+   turns a 0 mask into “self only”.
+3. The display encoder is created in `komeda_crtc_add()` with
+   `possible_crtcs = drm_crtc_mask(crtc)` and `possible_clones` left 0.
+   `__drm_encoder_init()` does not clear `possible_crtcs` (the `memset`
+   is in `drm_encoder_cleanup()`).
+4. `set_best_encoder()` puts every attached connector’s encoder into
+   `crtc_state->encoder_mask`. Display plus writeback on one CRTC is two
+   bits. After the fixup, neither mask contains the other, so the check
+   fails.
+5. `komeda_kms_check()` always calls
+   `drm_atomic_helper_check_modeset()`, which calls the clone check
+   whenever `drm_atomic_crtc_needs_modeset()` is true (mode, active, or
+   connectors changed). Enabling writeback changes the connector set.
 
-- **8.1 Record:** The affected population is systems using the BOE
-  NV140FHM-T0A through the generic eDP driver. The match is specific to
-  BOE product `0x38ea`.
-- **8.2 Record:** The condition is deterministic when generic probe
-  successfully reads that EDID. The warning occurs at probe. Subsequent
-  power transitions use the selected timing values. The 500 ms
-  `unprepare` value is a **minimum interval since power-off**, so the
-  change does not imply a fixed 1.5-second saving on every resume.
-- **8.3 Record:** **MEDIUM** severity. The code establishes a kernel
-  warning and unnecessarily conservative delays for a known panel. Probe
-  continues. A display outage, data loss, or security impact is
-  unverified.
-- **8.4 Record:** **Moderate benefit for affected hardware, low
-  regression risk.** The row removes a predictable warning and reduces
-  the configured enable wait from 200 to 50 ms. Exact-ID matching
-  confines the timing change. On-device verification of those waits is
-  the remaining material uncertainty.
+`komeda_wb_encoder_atomic_check()` already rejects writeback on an
+inactive CRTC, so the useful case is writeback of an active display
+pipeline. That is the case this check rejects.
 
-### Phase 9 — Synthesis and stable criteria
+**Step 2.4.** Record: The fix matches the rule in
+`validate_encoder_possible_clones()`: non-zero masks must include the
+encoder itself, and the relationship must be reciprocal. Komeda has one
+display encoder per CRTC (`komeda_kms_setup_crtcs()` /
+`komeda_crtc_add()`), so the loop does not have to make two display
+encoders clones of each other. It runs after
+`drm_writeback_connector_init()`, so `drm_encoder_mask()` is valid, and
+before `drm_dev_register()`, so the later fixup will not overwrite a
+non-zero mask. Regression risk is low: normal single-encoder scanout
+still passes, and cross-CRTC encoders are skipped because their
+`possible_crtcs` do not overlap.
 
-- **9.1 Record:** The evidence for backporting is the checksummed EDID,
-  the verified local warning path, the existing timing profile,
-  subsystem review, clean application, and compiled-table check. The
-  limitations are the lack of a documented hardware timing test and the
-  absence of a reported severe failure. Wider stable-list history is
-  inconclusive.
-- **9.2 Record:** The requested criteria evaluate as follows.
+## Phase 3: Git history
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS for the ID mapping | The submitted
-EDID resolves to the intended row and profile in the compiled object.
-Physical timing remains unverified. |
-| Fixes a real issue affecting users | PASS | The local driver warns and
-selects fallback waits for this identifiable panel. |
-| Fixes a serious failure | FAIL | The verified effects are a warning
-and longer delays. |
-| Small and contained | PASS | One row, one file, zero deletions. |
-| No new feature or API | PASS | Uses the existing device table,
-matching logic, and timing profile. |
-| Applies to this tree | PASS | Clean index applicability check and
-successful patched-object build. |
+**Step 3.1.** Record: `git blame` on `komeda_wb_connector_add()` shows
+the writeback connector path from `5d51f6c0da1b5` (2019-05-23, James
+Qian Wang). `possible_crtcs` for the writeback encoder was narrowed to
+one CRTC in `57b8280a0a416` (2022). The clone check that makes the
+missing mask fatal is `41b4b11da0215` (2025-01-08). `git merge-base
+--is-ancestor 41b4b11da0215 HEAD` succeeds, so that check is in this
+tree.
 
-- **9.3 Record:** The **device-ID exception** applies directly. The
-  checked-out stable rules explicitly accept a patch that “just add[s] a
-  device ID.” [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The verified device identity, concrete improvement to
-  probe behavior, and isolated one-line change justify the backport to
-  v7.3.6.
+**Step 3.2.** Record: No `Fixes:` tag. The commit the message cites,
+`41b4b11da0215`, is present. It only adds the check; it does not update
+Komeda.
+
+**Step 3.3.** Record: Recent Komeda history includes the sibling
+`ffe01b8069f01` (“drm/komeda: Fix bits parsing of GLB_CORE_ID”), already
+in this tree, plus older writeback and logging fixes. Nothing else sets
+`possible_clones` under `drivers/gpu/drm/arm/display/komeda/`. The same
+class of fix is already in this tree for VKMS: `934452cbb16e1`
+(“drm/vkms: Add writeback encoders as possible clones”), an ancestor of
+HEAD. Its message says writeback capture broke when `41b4b11da0215`
+landed because `possible_clones` was left as self-only. Komeda is the
+same shape.
+
+**Step 3.4.** Record: Author of the committed text is Vincenzo Frascino,
+with Raveendra Talabattula as co-developer. Liviu Dudau, the listed
+Komeda maintainer, reviewed it and applied it. Talabattula’s other
+Komeda commit in this tree is the unrelated `GLB_CORE_ID` parse fix.
+
+**Step 3.5.** Record: Standalone. Series patch 1/2 only changes
+`MALIDP_CORE_ID_*` in `malidp_product.h` and is already applied here as
+`ffe01b8069f01`. This patch does not depend on it. `drm_crtc_mask`,
+`drm_encoder_mask`, and `drm_for_each_encoder` all exist. The
+surrounding function still uses `kzalloc_obj()`, so the patch context
+matches this tree.
+
+## Phase 4: Mailing list
+
+`b4 dig -c <sha>` was not run: this commit object is not in HEAD, so
+there is no local SHA to digest. The thread was taken from the lore raw
+mbox for `20260803142122.4127851-1-raveendra.talabattula@arm.com`.
+
+**Step 4.1.** Record: https://lore.kernel.org/dri-
+devel/20260803142122.4127851-1-raveendra.talabattula@arm.com/ (v2, 3 Aug
+2026). Cover letter: “DRM clone-mask validation can reject Komeda
+display + writeback configurations.” v2 changes, from the cover: drop a
+global encoder walk in favor of per-CRTC setup, and include each
+encoder’s own bit. Liviu Dudau replied the same day, asked to drop one
+paragraph that referred to unmerged code, gave `Reviewed-by`, and said
+he would push it to drm-misc-next. Vincenzo Frascino agreed. No NAK. No
+`Cc: stable` suggestion. The committed message matches that edit.
+
+**Step 4.2.** Record: Recipients on the cover include Liviu Dudau,
+Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann, David Airlie,
+Simona Vetter, and the Komeda authors. The maintainer reviewed this
+patch.
+
+**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by` link. The
+report is the authors’ description of the check rejecting
+display+writeback. No user count is available.
+
+**Step 4.4.** Record: v2 is two independent patches. Patch 1 is already
+in this tree. Patch 2 is this commit. v1 itself was not retrieved; the
+cover letter is the record of what review changed.
+
+**Step 4.5.** Record: No stable-list discussion was retrieved (lore HTML
+search is blocked by the anti-bot page; the raw thread has no stable
+nomination).
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: Only `komeda_wb_connector_add()` is modified.
+
+**Step 5.2.** Record: Caller is `komeda_kms_add_wb_connectors()`, called
+once from `komeda_kms_attach()` during probe, only when
+`kcrtc->master->wb_layer` is set. Not an interrupt or syscall hot path.
+The masks are then read on later atomic commits by
+`drm_atomic_check_valid_clones()`.
+
+**Step 5.3.** Record: The new code calls `drm_crtc_mask()`,
+`drm_encoder_mask()`, and `drm_for_each_encoder()`. The existing
+function still calls `drm_writeback_connector_init()` and
+`drm_connector_helper_add()`.
+
+**Step 5.4.** Record: Reachable from userspace. `DRM_IOCTL_MODE_ATOMIC`
+goes through `komeda_kms_check()` → `drm_atomic_helper_check_modeset()`
+→ `drm_atomic_check_valid_clones()`. Attaching the writeback connector
+to an active CRTC that already has the pipeline encoder sets both bits
+in `encoder_mask`. Needs DRM master (the compositor), not an arbitrary
+unprivileged process.
+
+**Step 5.5.** Record: VKMS in this tree already does the same reciprocal
+writeback/display clone setup (`vkms_output.c`, `vkms_writeback.c`). No
+other Komeda encoder sets `possible_clones`.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: The buggy code is here.
+`komeda_wb_connector_add()` does not set `possible_clones`. The clone
+check and the zero-mask fixup are both in this tree. The bug has been
+live here since the clone check was merged (January 2025), on writeback
+support that dates to 2019. `CONFIG_DRM_KOMEDA` is the Arm Komeda/D71
+driver (`drivers/gpu/drm/arm/display/Kconfig`).
+
+**Step 6.2.** Record: Clean apply expected. The function body matches
+the patch context, including `kzalloc_obj()`.
+
+**Step 6.3.** Record: `git log --grep='writeback clone' --
+drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c` is empty. No
+other fix for this bug is in the file.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: DRM KMS, Arm Komeda. Criticality: PERIPHERAL (one
+display IP), but it is a real modeset driver, not staging.
+`CONFIG_DRM_KOMEDA` depends on `DRM && OF && COMMON_CLK`.
+
+**Step 7.2.** Record: Still maintained. This tree has Linlon-D6 support
+and the November 2026 `GLB_CORE_ID` backport. Not a dead driver.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific. Users of Komeda pipelines that
+expose a writeback layer (`wb_layer`). Primary scanout without writeback
+keeps working.
+
+**Step 8.2.** Record: Deterministic, not a race. Any modeset that places
+the pipeline encoder and the writeback encoder on the same CRTC fails.
+That is the normal screenshot/capture-while-scanning-out case. Writeback
+alone, with only one encoder in the mask, still passes the self-only
+check. A session with DRM master can trigger it; it is not an
+unprivileged privilege-escalation bug.
+
+**Step 8.3.** Record: Failure mode is
+`drm_atomic_helper_check_modeset()` returning `-EINVAL`. The commit is
+rejected. No oops, hang, corruption, or info leak. Severity: MEDIUM as a
+kernel bug class, and a hard break of an existing hardware feature.
+
+**Step 8.4.** Record: Benefit is restoring writeback-plus-display on
+this hardware. Risk is low: one function, bitmask only, maintainer-
+reviewed, same pattern as the VKMS fix already in this tree. Benefit
+outweighs risk.
+
+## Phase 9: Synthesis
+
+For backporting:
+
+- The failure is deterministic and present in 7.3.6.
+- It breaks the writeback use the driver itself requires an active CRTC
+  for.
+- The same regression was already fixed for VKMS in this tree.
+- The patch is small, local, and matches the core’s own clone-mask
+  rules.
+- The Komeda maintainer reviewed it. The series partner patch is
+  unrelated and already applied. The code applies as written.
+
+Against:
+
+- Not a crash, deadlock, corruption, or security bug.
+- No user `Reported-by` and no `Tested-by`.
+- Only Komeda writeback users hit it. Display without writeback still
+  works.
+- `possible_clones` is visible to userspace; the change corrects that
+  advertisement rather than adding an API.
+
+Unresolved: the mainline SHA of this patch was not located in HEAD (the
+sibling upstream commit `ec902de02217` is in the object store but is not
+an ancestor). v1 mail was not fetched. No stable-list thread was found.
+
+Stable rules checklist:
+
+1. Obviously correct and tested? PASS on inspection against
+   `drm_atomic_check_valid_clones()` and
+   `validate_encoder_possible_clones()`. Maintainer reviewed. No
+   separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Display plus writeback
+   atomic commits fail with `-EINVAL`.
+3. Important? PASS as an “oh, that’s not good” functional break of
+   existing hardware behavior, not as a panic or security fix.
+4. Small and contained? PASS. About 33 lines, one function.
+5. No new features or APIs? PASS. Sets an existing encoder field.
+6. Applies to this tree? PASS. The function and helpers are here; the
+   cited clone check is here.
+
+Not a device-id, quirk, DT, build, or documentation exception. It
+qualifies as a straight bug fix.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../arm/display/komeda/komeda_wb_connector.c  | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index bfb49b647b961..b66751df502c4 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2084,6 +2084,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3879, &delay_200_500_e80, "NT116WHM-N21"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388b, &delay_200_500_e80, "NV116FH1-M31"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
-+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
+index 41cc3e080dc9c..4872253a24498 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
+@@ -143,12 +143,17 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
+ 	struct komeda_wb_connector *kwb_conn;
+ 	struct drm_writeback_connector *wb_conn;
+ 	struct drm_display_info *info;
++	struct drm_encoder *encoder;
++	struct drm_encoder *wb_encoder;
+ 	u32 *formats, n_formats = 0;
++	u32 crtc_mask;
+ 	int err;
  
- 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
- 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1132, &delay_200_500_e80_d50, "N116BGE-EA2"),
+ 	if (!kcrtc->master->wb_layer)
+ 		return 0;
+ 
++	crtc_mask = drm_crtc_mask(&kcrtc->base);
++
+ 	kwb_conn = kzalloc_obj(*kwb_conn);
+ 	if (!kwb_conn)
+ 		return -ENOMEM;
+@@ -176,6 +181,34 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
+ 		return err;
+ 	}
+ 
++	wb_encoder = &wb_conn->encoder;
++
++	/*
++	 * The writeback connector is associated with a single CRTC. Make its
++	 * encoder clone-compatible only with encoders that can drive that CRTC.
++	 *
++	 * possible_clones must contain the encoder's own bit whenever it is
++	 * non-zero. Add both the encoder itself and the writeback encoder when
++	 * updating the reciprocal clone relationship.
++	 */
++	wb_encoder->possible_clones = drm_encoder_mask(wb_encoder);
++
++	drm_for_each_encoder(encoder, &kms->base) {
++		u32 encoder_mask;
++
++		if (encoder == wb_encoder)
++			continue;
++
++		if (!(encoder->possible_crtcs & crtc_mask))
++			continue;
++
++		encoder_mask = drm_encoder_mask(encoder);
++
++		wb_encoder->possible_clones |= encoder_mask;
++		encoder->possible_clones |= encoder_mask |
++					    drm_encoder_mask(wb_encoder);
++	}
++
+ 	drm_connector_helper_add(&wb_conn->base, &komeda_wb_conn_helper_funcs);
+ 
+ 	info = &kwb_conn->base.base.display_info;
 -- 
 2.53.0
 
