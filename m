@@ -2,102 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C258606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F09606A333
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:03:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=ev74ybiz
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=S4Yn9avJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B37B110F664;
-	Mon, 21 Dec 2026 13:59:35 +0000 (UTC)
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
- [209.85.208.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D942C10F664
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:59:28 +0000 (UTC)
-Received: by mail-ed1-f45.google.com with SMTP id
- 4fb4d7f45d1cf-6ceed5105cbso2138928a12.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:59:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=fairphone.com; s=fair; t=1797861567; x=1798466367; darn=lists.freedesktop.org;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
- b=ev74ybizeprTfOYwUyrXALgXc4xWQIVb/xj/ea+lmgRtHbZ1r0s6BsfGod23qBk59s
- 0vJbsHjC+P48xTa92KgWidcssQxCVs8F6QiDZrOavTQUnBhMxr2WtuGF71FFG+25w2tD
- vW+my1hVUhchntFbratsDulfEPHFSa9tc/KNfRrikA1h/x8GrnfCaMTK98rv87gpLABI
- hUiv1ZN40eeEtwX4iBGoOrN1FmdsL9nFZwWbPnSvPP3pSs7fGALqJnuekeGWhlq2KeuS
- O4+1AImTnw1uFjbFRgS4Ahl4UnIRXWmuoGAnxYpSGdIX2kVFHZhGopq2ek3Rck9b71rt
- pAfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797861567; x=1798466367;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
- b=drAQD+QRDT6MXNJ6znA19SGj17agrbLXW3D5RrpQ4uvcmjUiDpABTx0r//RKobU1fL
- SrSqbQB1E/zR0UtusT2RliuJUmxpFNMydTuV8E48QQRIMx2f5Z+X08dy07Z5fnT97c/P
- YkACwRV6xpIh6szboWVZ32ZLoUPg4Z9XrQuv1oTaW3tPB6HXdIdhBs9EA0Jw9QC77npG
- IwxprDU+fw+vlWXylAT8kqkt+X5C99gh/7iqiouXQ/W8WTZZgTTdXFnnuiOlkl1tjzWp
- 1yQRyQjmao55hsK0oP7muS8+Ds+RgElrvtSzJKMFFMwA13Ht0yMMWgWEhiqtlFees73r
- vNgg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFeIsAgg14GPd/pxzyJpx//UMq9f/Psu6DlTo/2i3YhXdJxFF65VgGfpCYauh5XzRhXdoaXNM0FFZc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFYx3w++aJ3Ye9cVzATqPOYVoDpE6zKo5+hJ+gP6Q6kewbeqAYh
- GKBgLWJpmNknRIv+dDM82ELpdTKTUWY4bvmE1AbcLiCaQFXivrErA6fZ3UyFDHLpSLc=
-X-Gm-Gg: AZFdTZeTjGr/1YfMKzOd+GhYeRPdyfzsDqfYscy/hbc2DpBD6+hhNX4mqEyoaC+9xY3
- /voDhROY8JBKEDCVSyvXZ0oGWI5OUYR1+zqjl2Wind20xTddeiCcUz0NsNM9EInNW9c9hSVmXfC
- evygLpC8owFUtyNAZwM/PgvPNdLvaOXVF8vtz96mEL5xsEleePDLPuzjCygDYnxWKv1ZsmxqArr
- 9Jb61mYiMCXTLdvVKtq0RqjTYIQ87zvr/VNczVa03GvH6NxqzhwTd1mTleG/P43LociYODV0CTo
- fYYoYdRFrwGN45N2XUW6DuRi5mh94lIOTvI6Qd+BxvpM/hUFC2CNlIh0NmrpWGvWxNWheB8PR0o
- mFWNoW++sD+rs4jzz4cTBkIH/oyRjPluwWN1E5ZodRXJZy0yOtYn2iOe5KM/ziE/IqNqYLt8qcx
- rplsCPDKbAnqIRJVD7qj/yn2e/iLdvy9Kq544hjd03KrH9fxpy1WKdws91R6YnEuBO6/kwHe8Tb
- /B22HbXeU8VeEMTcaFASI3jf63v0N8hv0gTn5ZPXeLTGAOJPe9rdatGGrBEbDOXzh/XAGSkMl4L
- uYXkpn7RkSNI8bXlN3d3T3IZhQ8iEaWOEskwgvbXOO5knMseqL1FPWkgqpA3XA2ozOer5ycHC+y
- cyffnAEImOtHyo9rxyoI=
-X-Received: by 2002:a05:6402:52d8:b0:6d2:3db4:130e with SMTP id
- 4fb4d7f45d1cf-6d23db470a0mr223172a12.20.1797861567182; 
- Mon, 21 Dec 2026 05:59:27 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl.
- [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6ce43f60cd2sm1797648a12.11.2026.12.21.05.59.26
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 05:59:26 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7832110ED58;
+	Mon, 21 Dec 2026 14:03:46 +0000 (UTC)
+Received: from TYVP286CU001.outbound.protection.outlook.com
+ (mail-japaneastazon11011035.outbound.protection.outlook.com [52.101.125.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 159F710F669
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:03:40 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v6+/UfFKYA+R6g4h10UgxBobNkEuVw5q+3hvgXnYY3vkFNlSc2pbQOnH871HVposGk+V66Ou+yQcCmzTnhJxzBPAPd9HGenDQC/8ZfC0d4z8OTadZdNhGwDazMspAjG1/YeDj6m3ZzRwHwjmzRK3FQG4w3YzM/gfTEQHc4ONmJ2369Q5uM4ZDD2Qw/ye/3kFSl/P++cC1IMDrlbmpLTddX1mj7eXY9jRSaw70p6DGNGDr3GmWo+Q+7ktVazH5+SiEbcCDiO7q1DvesTGmFboAsQRBpjsGfnXdbxDdLI+PCjS1ICKI+NbkAVl8doEP1ivtmrGYnAD1v6o1XDXbIofhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ESjkefVvXqptp3ybmRwRiNRiulJXbwDJDmrUqdB5bMc=;
+ b=MHEk9Wi67YURgHcICATYdEN/XGtw/q85jCYf7Hn3zj+n/2TGXlomOHD3d0FnG/rDZgValTScTpFuQQTqd8Z/wIR14DkrQl4jIrdybWywIBfBsQNW8PJc+53oZfKmRGdwNj0TDvDe3amM8IDKFAY46cpUCTz0L5NYuHEqgketNQ6VsgfQOAR0uHkNJ4DGSqJPUUMJceX2fBpaVCWxGfWGOQLrwy6Oc/rzDZg3et083T8B3fh2mbZzARVgg/U07gWGP49ufRQugGFA+amctej54khOu2CRku3jry2KKeth6uLNfPCiGm+nZAmKUxtLd6ksHUcYnjQF1itsXQ/cc6hOeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ESjkefVvXqptp3ybmRwRiNRiulJXbwDJDmrUqdB5bMc=;
+ b=S4Yn9avJ+KNR+Y9qhHQNgTs88ZQgP9nrTsm62GKlR7wPd3NdT81veIsglzFq0zHx66DDQfGFzSk1WE8YgNxr4R/6KqvUCytf5+TBHjWBY/9UJXjUYjolb8ceg05Qz9oymNUuFjrOzVMNXrAb1zqXTgSv9F2yGVx0HYKtSEk9X3I=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OS9PR01MB095850.jpnprd01.prod.outlook.com (2603:1096:604:539::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 14:03:36 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 14:03:35 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
+ <tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
+ <prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+ <magnus.damm@gmail.com>, Laurent Pinchart
+ <laurent.pinchart+renesas@ideasonboard.com>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
+ output driven by several DUs
+Thread-Topic: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
+ output driven by several DUs
+Thread-Index: AQHdjuNzjpYVYBJuAUi0AHItRrxCmbdniagQ
+Date: Mon, 21 Dec 2026 14:03:35 +0000
+Message-ID: <TYYPR01MB660358C4290E5E40F7B968F086592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To: <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB095850:EE_
+x-ms-office365-filtering-correlation-id: f7fd6e06-301f-49d0-4b37-08df5f6b3494
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261028144727099003|10067099003|38070700021|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261102123227099003|56012099006|4143699003|11063799006|3023799007;
+x-microsoft-antispam-message-info: rdbEvFGuSYQA3HAZkCu0wGHliJUDtydiKpICFjgJtiU5h/6Il45UzNCNsjhKj4/eZ3jxTnHCycPAJ158P4gAjhExeVLG4FxDJLTEgtzjHoJiFGfAkLGfnO5n4iX/wTC18wY/COZA6y+EqrQh/Q8NMSMd87MPTtwp5baPOI/hlOB1enh59v7zgqQibwSpvTeBg42l47y9ukqyaiye9I7B78sMGlYO40mzcR8LttZy1neZtwboRPZFVKL2D8hC+tGlxEvnHPdNBVBBMxIK/+B9x4DZ5QdfhMYVISYfKhfXthkbFJDV4KPy5UUc1ieQ0u/xlXtzu19lTnL8zKfcFCPRwr1sRMJMpKwj2aqN3lIAE62GOP8OMzDl0NVIJJjXTT12RnyunnStA7gTd8gudI2EIrmOIyM6rVq+lhKVG99scPAcjp46Af29Ha0WQpjOQ3uMJaI5Nr5YPari10H2jg4cDmrS+Xc3IHifrxauFjA42eDpWZP+EF37qS5Kz3d4R8q1TlrCu6U3BvN0uX27NFkQScEKFkl7hcwgLL3D7bC2zFSSInAWKWgczH96AXyMMUHkBI9AJPLgVrR3arW6s+/wpwv4Ak6cvzitSN5nzuDeC1TcTN6Y2O+FtRdzR6wMCbzt4WpYubW1VSskhfmdIzDG3+zODHa3cmx0zY0EQE2QDmAKXF0RDpnkZdywWc6Ncyia/MckJQ/qY309IJoOQB9FOHLKDL3eHEy2NufKREfzYlw=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:TYYPR01MB6603.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261028144727099003)(10067099003)(38070700021)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261102123227099003)(56012099006)(4143699003)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?hcH9u7dXNfKIPymJltNvqgwFkVUAQ3CoIG7mXk6rqaMrJghWjSrQUi5cA/zB?=
+ =?us-ascii?Q?/oCfqy1j5UmIq6cOpMYiv8FCQ2tTOyqOaOwBWS/Il92s9teQkfRXUieF13Hu?=
+ =?us-ascii?Q?fKGqyMajKChfOhJVr/XOiRlsSnrGXHpBu/37nv43d/SzqpTORd6pRFDEXVKi?=
+ =?us-ascii?Q?3+Ah8dSjtRSiyNLccHoB1fLhqq8eZtCL/ailsL9jsvPw1l6BmREiI7tKCP90?=
+ =?us-ascii?Q?s1oqmVJNzxTI20xW1QuLI5i+vmy0Ui8DnXyTSZfujd+8F0mQabocdBHO8UmT?=
+ =?us-ascii?Q?LoLjfR6KYzPB0xN3xMNPVKjSeMtCevGndiNnhlJ7KrErPI6S7QaGlwT/x58U?=
+ =?us-ascii?Q?caifxeLx1Iftv1y/VzMTJw04zm5rsy1Lcy2Ub7ouhOcIZbaD0v1oLeSCaKJe?=
+ =?us-ascii?Q?TjkpYgaT0PPNZgUf32UjW358zCdj3WA0UiD0zhThin+LHkD8+ZLia12L3nZ0?=
+ =?us-ascii?Q?hlgyt2QYdXbmugW9zizXrdIFbzbzIg9xxyFPVw8lq5tTziA20FGZpuineg0L?=
+ =?us-ascii?Q?H6r9SNEdLj9Jx2wg0WnTASpHsEVqKij25BMx30rfAMJM8M/BAgcWniHdvwXA?=
+ =?us-ascii?Q?DzbU3nTs5MqUUzWciGVPQT1jmTJv7xaPcwrwN79Lw9Dc646y6/dEV7McqQYb?=
+ =?us-ascii?Q?SxyvVrlNS/l1Gd583XnEtVmxMuez9yuZ8l72TTQwOeFvRZ4Sk09M+iu1z1N4?=
+ =?us-ascii?Q?LUnBWDsp5GYGVZVndcHpfcuTg1I6LpsRpKCJ5iBpan6nc9RpMWRB7osf7+5p?=
+ =?us-ascii?Q?YslPhFNR35ELFrxIQ4iOEqDoi4xdPIJMvIBUxzUNTUdjd+BlkXTDBXl4jbLZ?=
+ =?us-ascii?Q?FV6tT067CQCZR01NyI48X5EChSYiKEcqMoKzMmBcp7EsLO11U8nEuWxDoSWX?=
+ =?us-ascii?Q?IwknAZ/IADZekeivO0Dpv22Dc80ghtQMuaoPPP+pxkOpQDqbjiW/zKzuCS/p?=
+ =?us-ascii?Q?pQm1PANktdIntP5+1/T5BQgFZNMtJC/CjJnbt1isyZr0MDuVJUDYzH/O2Qbp?=
+ =?us-ascii?Q?jmRIHDYbwmCM+5YSduyOKT6NBq0NAwY/W6iZnJG2WvxBr+N2r3zWk/GzKvsW?=
+ =?us-ascii?Q?JF87q/UuJ6t4WLCSqvqLP747wCkFQuWwrKHrJMje9q+YKd3OPH4SO1PE/Ycd?=
+ =?us-ascii?Q?gmlY69r51+Jv/D0xHSVAIOd6bpyZ7pNAqOCPLwgsD1BeLArmRDo5ZTvVj+Uh?=
+ =?us-ascii?Q?UuN9BK4lnGAE0M7Ts0qfEKVikE6jgoWNBhEFg6E/FUYLB9r8zy1NrnogLYdw?=
+ =?us-ascii?Q?fMBMvG8Jbs62I73FV80dI41hdwobnq8tdI+/L4P8mao2skKTD6e/sEYwOrA5?=
+ =?us-ascii?Q?bEobxeqOaTSO0a7NJMcsG95+/FIu2LR+L2hkkSov4YCmzyl9fjJBz1g5U0wQ?=
+ =?us-ascii?Q?vbo1skLfg9tHcBuzvBAB59dVGew0GPnIgB/4cp89VlNByIFC/gIW5RJb11Hb?=
+ =?us-ascii?Q?7NmrWmeA83AivP3Y9P8bzDREWQQCsS1tQ43J1EnsxPQICGVjc0mYG35tDzKk?=
+ =?us-ascii?Q?0ELSLGeTCmcTOt833K0+mDD/HmFtbum9h0HKC/IRZX+VaMkaxZo76JinqOxv?=
+ =?us-ascii?Q?1zyugwQuXIkuBenPJ3moHNDmysijCASlTJtq6mc8O7ynod7CUwp7m0rPmqRs?=
+ =?us-ascii?Q?NKu2SfBouaF39c6avMfVqag2lhgzsKmqW2Nl7LqBTNjDl7FD42UCNlnDY7rp?=
+ =?us-ascii?Q?ycEj9uhKwZ3rhaMWklxIsIKFzmh9mDNDamkotElJVHQ4fGvZKQKmFKcm41pa?=
+ =?us-ascii?Q?uM6OIYRlfA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 14:59:26 +0100
-Message-Id: <DNQGQHK24WB1.1R5DIY5NPPJLQ@fairphone.com>
-Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
- <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
- <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
- Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
- <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
- <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
- <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
- <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
- <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
-In-Reply-To: <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7fd6e06-301f-49d0-4b37-08df5f6b3494
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 14:03:35.7354 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 5djlrAsuMekq6CK/cqPqmuKwebibyZJe1Mp9ZWo9Q7meyVev35sMz+wc6xHin2MK/hXqJe3XBqonp/lrQZ70bB9eXs6QHI27bstLQ/+8K5w=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB095850
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,95 +137,39 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 21, 2026 at 2:54 PM CET, Konrad Dybcio wrote:
-> On 12/21/26 2:03 PM, Luca Weiss wrote:
->> On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
->>> On 12/21/26 1:32 PM, Luca Weiss wrote:
->>>> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
->>>>> On 12/18/26 5:39 PM, Luca Weiss wrote:
->>>>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
->>>>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (spec=
-ial
->>>>>> function 2).
->>>>>>
->>>>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
->>>>>> ---
->>>>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
->>>>>>  1 file changed, 10 insertions(+)
->>>>>>
->>>>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot=
-/dts/qcom/pmk8350.dtsi
->>>>>> index 565752af2204..b846af3f5ec3 100644
->>>>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
->>>>>>  			status =3D "disabled";
->>>>>>  		};
->>>>>> =20
->>>>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
->>>>>> +			compatible =3D "qcom,spmi-clkdiv";
->>>>>> +			reg =3D <0x5e00>;
->>>>>> +			#clock-cells =3D <1>;
->>>>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer =
-*/
->>>>>> +			clock-names =3D "xo";
->>>>>
->>>>> I think we can skip the -names here in bindings
->>>>>
->>>>>> +			qcom,num-clkdivs =3D <1>;
->>>>>
->>>>> This should be a hardware fact (# of instances of this block)
->>>>
->>>> Are you suggesting to update the bindings and driver? Both are a
->>>> requirement by bindings+driver currently.
->>>
->>> We can surely drop the -names requirement (as it doesn't impact
->>> anyone) and use index-based lookup (since there's only one input
->>> clk that's trivial)
->>>
->>> For the other property, it seems like there are no in-tree users
->>> of this anyway, so perhaps we should just add another compatible
->>> (pmk8350-spmi-clkdiv or what have you) and not require it there.
->>=20
->> Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
->> DIV_CLK2 0x5c00), I think it would even be reasonable to have two
->> devicetree nodes for it, as it's probably just hardware copy-paste. And
->> I'm guessing they're just completely indepent clocks with no need to
->> manage two clocks from within the same driver.
->
-> Indeed it seems like an exact copy
->
->> Or otherwise have it like the PMIC GPIO driver, a one-line compatible
->> entry that defines the number of GPIOs on a given PMIC. We could have
->> the same here.
->
-> I can't really decide here.. maybe it's 51/49 for separate nodes..
-> unless someone else has some meaningful argument
-
-That's for the binding folks to decide then..?
-
->
->> Most PMICs seem to have DIV_CLK1 only also.
->
-> Yeah I was surprised to see that too
-
-I dug around a bit more, and pm8998 has the most (where I have access),
-with DIV_CLK3!
-
-So even for those PMICs, it's just 3 nodes, so fairly limited impact.
-It's not like a PMIC will suddently have 20 DIV_CLKs I imagine.
-
-Regards
-Luca
-
->
-> Konrad
 
 
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 18 December 2026 11:30
+> Subject: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an o=
+utput driven by several
+> DUs
+>=20
+> On a SoC with several DU instances an output can be reachable from more t=
+han one of them, but a
+> drm_bridge can only be attached to one encoder.
+>=20
+> In preparation for supporting RZ/G3E, where the DSI and the LVDS channel
+> 1 are reachable from both instances, let the first instance create the en=
+coder and the others add
+> their CRTC to its possible_crtcs mask, which
+> rzg2l_du_modeset_init_finish() then extends rather than overwrites.
+>=20
+> Without this the second drm_bridge_attach() fails with -EBUSY, leaving be=
+hind the encoder
+> allocated just before it.
+>=20
+> SoCs with a single instance are unaffected, as no encoder is ever already=
+ attached.
+>=20
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+
+Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
