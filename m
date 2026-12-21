@@ -2,90 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DE4606A33B
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFDA606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hIne0+ID
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjlnYWxl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2C5E10E33C;
-	Mon, 21 Dec 2026 15:58:06 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F3A210E33C
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:58:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797868679;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=pSSZ9kaWztoZJ2pNHm4o0mlJm5woJHTgFDY/3tnHlZ4=;
- b=hIne0+ID3Q3j+QMP3Wp8t2gmSKcOyZ+4vS2985FEV9jKjgPosMZricAFbG0AMJl8rEnKIP
- CvTBbuPLBPtvpEOcYp+T/6VlBlPamLsJcBTICqNEMneH1eJnQcxz0WTBKI5rtcEeCqGlq6
- nbhZ21qqvgkBI1XcnYMkRhJi95XMZO0=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-613-JlvprXhnMGStT0BUqiSIJg-1; Mon, 21 Dec 2026 15:57:57 +0000
-X-MC-Unique: JlvprXhnMGStT0BUqiSIJg-1
-X-Mimecast-MFC-AGG-ID: JlvprXhnMGStT0BUqiSIJg_1797868676
-Received: by mail-wm1-f72.google.com with SMTP id
- 5b1f17b1804b1-4bba5f21b85so2081165e9.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:57:57 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797868676; x=1798473476;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pSSZ9kaWztoZJ2pNHm4o0mlJm5woJHTgFDY/3tnHlZ4=;
- b=HIC+fGCNdtDa2EXP84mO7GZIdASC1xPAm0At9D/Jy6o2DO5PCB/Y8nwdJ1VtjKJE6m
- MvenrV/L3ZtsWp1RzdwUrWYHUxjFqkahlD0vijNhkeN3ZrkG8MRgiGo6uMcUbK77Q9ND
- CMBx8106HNQVmxB1OCcEc3dotg3GuF54BgDgKYZMRbrLbzatCsvmJ79AR9V071kk72Ll
- yOtM7YjxMf+tQ8VJuyzDBRIR4EaRh2AhGyiAg4YM1vZKKOuT87tEowLd76nwOIPFxml9
- noX+zpvAlRz6PCmC4KmljythZabscGnduQOXo8TckoTEgHgZTdID36Sf9+UQafoNmHHp
- QhgA==
-X-Forwarded-Encrypted: i=1;
- AL+hErE94CZrjvmoSIFzaYTMw7VOS5oxg5IzL0bWZhYFCYkRlva1HKQ38pMjwx2lXj2vUyZAHse4+araHvQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGVAXJf5ORLUNx/l027p4mSyUnG3oBn66sH4SkOFL0/HjaSzeso
- 6pZxDUDflqU0PNeHeQAVa2zXa3vQ5VJW8tx8Jb6ajaW0unJxNmjposeCLRZJ78Pc86AxYWpI23L
- jKdDIz61UuxAmCl/bpc+4FqbFYS2B/vPAr5b66o0vqZiWm85IPwPMVNRaKOm91BGJCtjaWg==
-X-Gm-Gg: AZFdTZc2dnEqmEoFMFJWx+vDeKcrqZ1UFfiAGB/aoEEiJmTCYyNgKMtA3RSeykOZL+8
- lAbdBQKOZOSK0qkh2GSfF2EWeIQKEGbI0CmF+GjgLmYdOkDds8HNaCMiztDWzPneI74PhqADnpQ
- EvJU7IN0CLJd4prSLkgW3nQ5wRQzc4eDKBdsswCakG+8iIrP7iOIROb99r+mYraikfqrZJIhOld
- 5AXaD9tr60VzSBOIBC/IPKdBy6gi/OujqY0x0sUqDAGF01ykf940UCT2H19IgbkmJv9fvbHvo4C
- TEz7du7d2hWPDn1C6XvsHrsfP6ZggOg5NTdgJuqulSadpb9WPQKykagaFLQTChFzWJ/2SbatPgL
- L4uh6wGM8Oxu7BxlOo/nHyQCvTV5Gi+b1wdehS7zTV+2JcOupYbD16f6Xr+aOor1ZjNSKu72Jgd
- XKpHYH1ySq
-X-Received: by 2002:a05:600c:34c8:b0:4bd:ca48:ad9c with SMTP id
- 5b1f17b1804b1-4bdcce21ac9mr9627235e9.1.1797868676277; 
- Mon, 21 Dec 2026 07:57:56 -0800 (PST)
-X-Received: by 2002:a05:600c:34c8:b0:4bd:ca48:ad9c with SMTP id
- 5b1f17b1804b1-4bdcce21ac9mr9626635e9.1.1797868675762; 
- Mon, 21 Dec 2026 07:57:55 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef09175d53sm19030132f8f.56.2026.12.21.07.57.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 07:57:55 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: linux-kernel@vger.kernel.org
-Cc: Albert Esteve <aesteve@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- David Airlie <airlied@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
-Subject: [PATCH v2] drm/ssd130x: Use DRM_SIMPLE_MODE() macro to set the
- drm_display_mode
-Date: Mon, 21 Dec 2026 16:57:47 +0100
-Message-ID: <20261221155752.2331589-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 096CB10F772;
+	Mon, 21 Dec 2026 15:59:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0439510F754
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:59:47 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A737840753;
+ Mon, 21 Dec 2026 15:59:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2413D1F000DA;
+ Mon, 21 Dec 2026 15:59:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797868786;
+ bh=52TH/jzAZp/0bMSUqCtpTYztbnIsLAiq5tcPRcuFQ7U=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=TjlnYWxl1DJNoaxjoCdk7FS1oHroVIF/oZjFXLLjQJLi8WFvnUpUGOFjQHTSGsnG0
+ miGmuXPCY7m4dGMWegWy10OTLOvdgqRLCgwK5CTxQD/WsQ+wfqMr0HUs3Aqdqw28Mf
+ ngmPBXl410cfZ7pf97cblSc40GZrRe4TnTSp1DpMr83GE0WbnQe5LGjfBs1+eR52ih
+ Yk3MMeYfjuzoal22UmXYkCGcNgrp9sq4hl9+BOKHikfP4R5UMnVk92vq+H+1bQ97Fc
+ UOckZCeFq8LGr0WgvMu9q/5UWW1SZNqrUnYDsOyJ+3alIpe+3epr+KkfSpzNR5GElx
+ U68KupAivDm8Q==
+Message-ID: <3e5fe57d-c3bd-4473-b52b-e2d62eb8f4a2@kernel.org>
+Date: Mon, 21 Dec 2026 16:59:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: e_3OlhKbSsFUz4VOZok2iJMD1wifu5A4lbXN3DarYS8_1797868676
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/9] dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+To: sashiko-reviews@lists.linux.dev,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
+ <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
+ <sashiko-outbox-281788@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <sashiko-outbox-281788@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,54 +100,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver is basically open coding exactly what the macro already does,
-so just use that instead. No functional changes.
+On 21/12/2026 15:15, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] dt-bindings: display/msm: undocumented qcom,eliza-hdmi-phy in
+>   MDSS binding
 
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+False positive. It is documented in this patch.
 
-Changes in v2:
-- Drop helper function and just use a compound literal assignment (Albert).
+> - [Low] dt-bindings: display/msm: non-canonical property order in
+>   hdmi.yaml
 
- drivers/gpu/drm/solomon/ssd130x.c | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+False positive. Keeps existing order.
 
-diff --git a/drivers/gpu/drm/solomon/ssd130x.c b/drivers/gpu/drm/solomon/ssd130x.c
-index a6dbefb37b2c..25f5bf795bca 100644
---- a/drivers/gpu/drm/solomon/ssd130x.c
-+++ b/drivers/gpu/drm/solomon/ssd130x.c
-@@ -2135,18 +2135,9 @@ static int ssd130x_init_modeset(struct ssd130x_device *ssd130x)
- 		return ret;
- 	}
- 
--	mode->type = DRM_MODE_TYPE_DRIVER;
--	mode->clock = 1;
--	mode->hdisplay = ssd130x->width;
--	mode->htotal = ssd130x->width;
--	mode->hsync_start = ssd130x->width;
--	mode->hsync_end = ssd130x->width;
--	mode->vdisplay = ssd130x->height;
--	mode->vtotal = ssd130x->height;
--	mode->vsync_start = ssd130x->height;
--	mode->vsync_end = ssd130x->height;
--	mode->width_mm = 27;
--	mode->height_mm = 27;
-+	ssd130x->mode = (struct drm_display_mode) {
-+		DRM_SIMPLE_MODE(ssd130x->width, ssd130x->height, 27, 27),
-+	};
- 
- 	max_width = max_t(unsigned long, mode->hdisplay, DRM_SHADOW_PLANE_MAX_WIDTH);
- 	max_height = max_t(unsigned long, mode->vdisplay, DRM_SHADOW_PLANE_MAX_HEIGHT);
--- 
-2.56.1
+> - [Low] dt-bindings: display/msm: unused mdss_hdmi_out label in example
 
-base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
-branch: ssd130x-improvements
+Nit, not important
+
+Best regards,
+Krzysztof
