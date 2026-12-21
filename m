@@ -2,81 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40440606A336
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42BB1606A334
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5bBM44D
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8Ad7/Yi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEF9410F828;
-	Tue, 22 Dec 2026 08:35:33 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39C9210F569
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:15:30 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4ef905a6745so817197f8f.0
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 03:15:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92B0410F829;
+	Tue, 22 Dec 2026 08:35:34 +0000 (UTC)
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com
+ [209.85.208.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D657310EE28
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:29 +0000 (UTC)
+Received: by mail-ed1-f53.google.com with SMTP id
+ 4fb4d7f45d1cf-6d2903075dbso160526a12.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897148; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Ro5FpLS8gcmt9vckNUFNBSLogx4FmRcKKM1+dBaGx5F1Iz/5GzO1svmngcA16mqqnF
+ pcTDRFkQ2yhkSxjaeNW0CWgwfc+IcdIwElxz2uXDU7XHQauRc5zRLiaQoWJZIlylq44X
+ bYD+gpZPGiZqnQ8CV3Cg5yVa1HxBk4rv554d876//60C5V0lgL2TQr0fj7Fm7EMxMzfs
+ GcOrjhA3P1wgkeCXpOXOntDgMDeU3iMGL6vgH4U9SUWjIMKAtbzk1UWQZijliaPOMCVk
+ XRDMJOMh279bA7eavfXar9uXkP5ao7bumOqS61FzkmY/hsltOFrFmVvzVyNqGzhlWlWE
+ hNng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=LRFDFH9QHYrFMXz+yC46YSsmdha8B/kDGMhwghCuj8k=;
+ fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
+ b=BMybmLV09Ualai+D0fC4vEIqB6yJrgGQB3tsj9MvHxyz/DVWtfMsXGb7YU23svu7tW
+ 77iyudxdEQuY2OHBp3D8CJ3PwFefQGKxa+wfqsZ9JvEyv7DsLt2o9aYnKWM4EEc8MSN2
+ sclJGfJwf3BUNVP/rVZlzn4wzPUbUnlAJ3JwcCq5/XHytbIpzqcrmucRTsMpbEX70qz+
+ uQBD8vc39N1e0H2CqbWzadW4WV3mJeRMk337TNitB3FOsTF/S0co3JOUBJOoe1PPPfI5
+ IAvA9VG1z2jWhJoXkcRpA8MXfJWMwByx7ZEp1BXDiz90SkMdzmfNeJof39h5wWTbwcib
+ XMcw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797851728; x=1798456528; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=hLCTOXjtqnI7uReD4VxcvYEJ6zdxmcklKSwxf/jds+Y=;
- b=I5bBM44DC7wJ0TfplQ1F4o82Utd13WC1jBqjlJEh549YZytCHIQC1iXDmFRVmSdZis
- oF301vgMcS3Xj6ogBokHVpDYZskm4wjlhlhfS3ATZkR4cHS4hEt5Ep0CXwBg2B/s8rER
- XHy6WaymRqayADk+XLd8qnYR+7WeQD+6fcjQR/dn/C72RT0hOGecaOel1a4NqYZ/KXXw
- bzSfGDKwTBV/L0ipd+YWH44Nh7qjfXbFw7tWRESBIIhhnjLFfNjRpYjSmye8AlsKfaBb
- F2uIn9DNGPvB4yF4y7ONiuLH1SaPhdYq9yfjunn2fsTSbT+61OI/jhmwlwkSzQ6ASnL8
- HaCQ==
+ d=gmail.com; s=20260707; t=1797897148; x=1798501948; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=LRFDFH9QHYrFMXz+yC46YSsmdha8B/kDGMhwghCuj8k=;
+ b=p8Ad7/YiHMn9uzlzq4mBPLoYh4Hz7QXu778eivPK4FoVQsIrd8MIwqkB2TdTFuNOZE
+ vyN1/uqw5CjVeegbapx+mN8AyKE4QB9u7DL0a4NjKDER/eAWBqN4pFfXEHGCzzqiwjRp
+ ayJnKo+ORbdzxo7fqQWEk+Wnyy/yieqF/inSIBoN+hkKNPtwS5upI6kq27WAU8MFYdGk
+ IbYufNy9o/NqvVVVNo4yFOUGdx20MAljauBMjiJzUTSfMyKm0GooKYbzCXzxbgr5l8NY
+ UEErgd0epe9a4fkWTgICPPyw0ocHljctBuTRAH4JcnIFIo5FX1fp0K5FlKAPYO6VkoIu
+ AWGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797851728; x=1798456528;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=hLCTOXjtqnI7uReD4VxcvYEJ6zdxmcklKSwxf/jds+Y=;
- b=puu4s+O8VN023kxOLvBXFy3LhObxoZR9PXcn+VoYPh0+tWNA8gDVstfh1BOpG4gshI
- +NC9RXDawcDxq4QSUxY1Ywoq9oE6ma/aNHfrxlBt4VEUZDEISuArmlQO58iFNUF5pdcj
- qRRTNGd6lbqx0dLyMNGFGiSh5YtNf42ihmrux13NSshsbsslF7QzC8Vo7zKMQgxUirs0
- KdLPd95FUu6yr2aT+DWrgTYbWU/3Ctf5TQrajCHWJIUTNMOmoWvVJVZiOc3Pvb0S+1oA
- 3hmd+gEZZ+10dDcjv07qpQ1RZjNEsgb4/1/yMPUvtVe7LEqnZeIfcPS6ahnwnXA6faXD
- 69dg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGOxY1k77NmZKmn1ZrOg+hAA1P+Pao952PFOxTf5ctMHBcAVh5x8NQ8bf/PdPwOOrur8leIPkFxmNI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHcf9wzwikOU8NE7P08IhWBr1oiDRI4ZRU70om+eqt9PTFSF8i+
- VBjJP4Z6l+dh8fVyijoGmxUqCwaH3jy0Ky5Uo4z7M84xANKK+B47C78=
-X-Gm-Gg: AZFdTZeDD7BqGp/UF7vSm64m9CDj4TS6zuBRbBRU2m4/rL1u3Siq35BzHzdPQM/oV+q
- ZGdjvVUzFrB1eNtkhZm8PylNZJ8UYAghOWw3nj+hRyRXuNfSqMcC9iNVio6rWgNkh7+1Dgt/vM5
- ThrqyOUVwI1M8GtxWI047L1udW60WwCBkBC+JpU6ALqJhivbM04KkkMcpR5DEs09HzgJTdeH4Cc
- gBjcB8o2METV0nCZf31J2eKCl+rDhKCzEhVDG5gOvUqAIlamju1mwRTc8WbLBRvIeJ0XW44dq65
- +GeZkLmpRGgpH/gTEnU/3l+lLGa+cP+DKrY2hte/Z8PqL/yVprJe4DdYDypZlpoUz89P6p3uxw5
- fqwRT76W/KclmAdsMEUWqxJoaXk1sushrk2n1h/5hJVhIog3F1J1lDbgFrrDk3g/sdiJlU3fL97
- ArvPXU2l7MaPAyKvgg30Y+y89PokarAJ5Ge9LRaiESuaj/SoICIBHSan/4xU8yp4d8d8IsF1eHD
- JIhgnW8yNKjhdc9Nzm3kZPGkbw/zEKqXSH6UR5Pzwf57tay5RAUIh4amd4EBf0J/jgZzRjnJVOa
- IIaONEVPAFevjf+a1o+F6+vJB5UkFnRZfghD3Os7em0CV6EVB/A1REO7lzFG2QTwLV77wOWYX8p
- LdUyN+/4fH8aAPdLSyHtpe8M=
-X-Received: by 2002:a5d:5c83:0:b0:4ef:ce18:ac83 with SMTP id
- ffacd0b85a97d-4efce18af5emr5542420f8f.51.1797851728227; 
- Mon, 21 Dec 2026 03:15:28 -0800 (PST)
-Received: from book4-edge.tailba9a2.ts.net ([77.39.161.58])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee19e0307sm16017563f8f.43.2026.12.21.03.15.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 03:15:27 -0800 (PST)
-From: Nicola Nicodemo <nicola084@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
- Jie Zhang <jie.zhang@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Nicola Nicodemo <nicola084@gmail.com>
-Subject: [PATCH] drm/msm/a6xx: clear initial bandwidth vote on GMU resume
- failure
-Date: Mon, 21 Dec 2026 12:15:26 +0100
-Message-ID: <20261221111526.12324-1-nicola084@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ d=1e100.net; s=20260707; t=1797897148; x=1798501948;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=LRFDFH9QHYrFMXz+yC46YSsmdha8B/kDGMhwghCuj8k=;
+ b=k/tqY5eg1i/p+adoVmc2oVaCQboY2256NHhehWJkWS6OcUpS4I4hUvd4imC4Au6K9U
+ vjc8MGpW/UQfx8gAJvTow+5p7JCtZV7MSczchSaiqHWMfegAR1QevEsiA8AzXeVUAffQ
+ 1QvEtbBKW1yhp+ca3C4qkpOwLMghBsJsgyxl/BVWluQXnONokvWASTFnNLFsucZ85jww
+ OkS8vENUSftBmpscmJCmHDrU9P+c7rRxcIa2fIivtjoxNp3+EY5DS4jJzntLfbGaT+Vw
+ KdCGxc6Rehn9P1YNKzH7NDPW2IYLFecXYMevZHgXiZ5YgrR/RUDVbQK44ctds8/aeFyw
+ duUw==
+X-Gm-Message-State: AB4q+uFf1MuiM853HdhBGiBryZuJGPP6nysAiB94K/BK4Tmk+v1kerIu
+ zZdk1tiQ1ajabbqyEU65al7jb2imvzlA4U+IKtBib+EMikHOQDbn2NyUx9E7KeRNikpW8RFM5Lo
+ Za1R+OV4svV3cCbB71aqcCTicO0XbEwY=
+X-Gm-Gg: AZFdTZe98Gstb/60JqcJFDnRVcJ+1VkXjuaYDL6x1qHNEBwTtjinVc3GXiohIC54YAS
+ DuXCp6QLFbNBFM1wvQyAFcyBclbHcrQ4rSmmRgNynmCEzs8bOd0yqyDZBSLC3me+w6ww2w/TC7Q
+ j2uETTGSFLdRy4JTGMS1eFx7wURuOBe7ZQbDxdx+orp8+gKKbqHNMXiRB+YGnzbyUUZNwEMBnVL
+ dMtW4x6OXLRiA7vfYC/crGRMZxn6ADviVyNaTNptuzSEmnkLck69iUlvALblUBREeWccY9R2Dza
+ 6fXnOIGUFBmtDcCZavRbKs9Ml5sO9YBoiOly37+G9HADQQW76P6ghsyG1YRNbAM7g/T2DrmAc5q
+ zclVTh0DV6LXIRBPvMuXNOoMxtgTuoNjWwgWs/ARKmvLY/KHmBFrDBn/M6vY=
+X-Received: by 2002:a05:6402:13d5:b0:6b7:1d67:eeec with SMTP id
+ 4fb4d7f45d1cf-6d2ff5e4c19mr119027a12.14.1797897148230; Mon, 21 Dec 2026
+ 15:52:28 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
+ Mon, 21 Dec 2026 15:52:27 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: john3909@gmail.com
+Date: Mon, 21 Dec 2026 15:52:27 -0800
+X-Gm-Features: Aa3M54omrOYx7_Z66FsTzymb-Wd9byWA3-JCbsmUUwL5orCOtLGyozRshevC2Nw
+Message-ID: <CAG_2M59y_0_ivKg+uGkH2co_0f3DFdBqEjAZ07Acrss6=Czysw@mail.gmail.com>
+Subject: [RFC PATCH 12/13] drm/nouveau/ltc: arm GK107 L2 invalidation only for
+ wake
+To: nouveau@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,40 +96,83 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-a6xx_gmu_resume() calls a6xx_gmu_set_initial_bw() to place an APSS
-interconnect vote via dev_pm_opp_set_opp() before booting the GMU
-firmware. If a6xx_gmu_fw_start() or a6xx_hfi_start() subsequently
-fails and jumps to disable_irq, a6xx_gmu_pm_resume() returns the error
-directly without calling a6xx_gmu_stop(), leaving the boot bandwidth
-vote pinned.
+Move the resume-specific invalidation trigger to the actual system
+resume path so normal initialization and runtime activity avoid this
+extra operation.
 
-Clear the vote with dev_pm_opp_set_opp(&gpu->pdev->dev, NULL) in the
-disable_irq error path of a6xx_gmu_resume(), matching a6xx_gmu_stop().
-
-Fixes: fcf9d0b7d2f5 ("drm/msm/a6xx: Add support for an interconnect path")
-Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
+Signed-off-by: John Syne <john3909@gmail.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/nouveau/nouveau_drm.c          |  9 +++++++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c | 12 ------------
+ 2 files changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -1411,6 +1411,7 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
- disable_irq:
- 	disable_irq(gmu->gmu_irq);
- 	a6xx_rpmh_stop(gmu);
-+	dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
- disable_clk:
- 	clk_bulk_disable_unprepare(gmu->nr_clocks, gmu->clocks);
- rpm_put:
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
+b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 595e826..f8f9b83 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -44,6 +44,7 @@
+ #include <core/pci.h>
+ #include <core/tegra.h>
+ #include <subdev/bar.h>
++#include <subdev/ltc.h>
+ #include <subdev/mmu.h>
+
+ #include <nvif/driver.h>
+@@ -1105,7 +1106,15 @@ nouveau_pmops_resume(struct device *dev)
+ 	}
+ 	pci_set_master(pdev);
+
++	/* Arm invalidation only after the device has actually returned to D0. */
++	if (drm->nvkm->chipset == 0xe7 && drm->nvkm->ltc)
++		drm->nvkm->ltc->resume_invalidate = true;
+ 	ret = nouveau_do_resume(drm, false);
++	if (drm->nvkm->chipset == 0xe7 && drm->nvkm->ltc) {
++		if (!ret && drm->nvkm->ltc->resume_invalidate)
++			NV_WARN(drm, "GK107 resume L2 invalidate was not executed\n");
++		drm->nvkm->ltc->resume_invalidate = false;
++	}
+ 	if (!ret) {
+ 		nouveau_bo_suspend_vram_restore(drm);
+ 		if (drm->nvkm->chipset == 0xe7) {
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+index 74d6014..edac464 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+@@ -116,17 +116,6 @@ nvkm_ltc_init(struct nvkm_subdev *subdev)
+ 	return 0;
+ }
+
+-static int
+-nvkm_ltc_fini(struct nvkm_subdev *subdev, enum nvkm_suspend_state suspend)
+-{
+-	struct nvkm_ltc *ltc = nvkm_ltc(subdev);
+-
+-	if (subdev->device->chipset == 0xe7 && suspend == NVKM_SUSPEND &&
+-	    subdev->use.enabled)
+-		ltc->resume_invalidate = true;
+-	return 0;
+-}
+-
+ static void *
+ nvkm_ltc_dtor(struct nvkm_subdev *subdev)
+ {
+@@ -141,7 +130,6 @@ nvkm_ltc = {
+ 	.dtor = nvkm_ltc_dtor,
+ 	.oneinit = nvkm_ltc_oneinit,
+ 	.init = nvkm_ltc_init,
+-	.fini = nvkm_ltc_fini,
+ 	.intr = nvkm_ltc_intr,
+ };
+
 -- 
-2.50.0
+2.55.0
