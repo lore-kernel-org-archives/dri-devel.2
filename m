@@ -2,42 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5916072A3B
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A0A6161B8B
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTZxap9C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8EB3E10F910;
-	Mon, 21 Dec 2026 17:41:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48F7210E4A5;
+	Mon, 21 Dec 2026 17:41:52 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE49C10F90C
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F08410F90F;
+ Mon, 21 Dec 2026 17:41:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 42DE362392;
- Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25211F000DD;
- Mon, 21 Dec 2026 17:41:36 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C92916263F;
+ Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA38C1F000D9;
+ Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874898;
- bh=hvlUGKZJ3xopD73e66fACQcG4G/Rbp5ixi/6P9AgBO0=;
+ s=k20260515; t=1797874903;
+ bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=oTZxap9Cr2oIUbx2QT05LsqO2Z4UCW5x+4nK9L2eg7mtZlxV4KhymbYR6KiClzV/F
- grGS/k/Dio3hGx2Jf8rFC1eDYWANb4MJeyA9MuBESJD9hfGXl9183WWEd8rma8BKss
- vTjCKcCZw5s/PJvTqjQB+QAfFhfX+6M1Etx0nyLKxzqBefyrNNJyZD7QAshiLHmVbd
- YEn0oNDp5928iUGAuGXBF09lkeU+/GQvqeXMFmiqVbIrtG8jldmp/nnH/m2ecxu5ob
- 5MSi65ybLCnXbJ+ZZUO2Ciwje+GZTtCge7DJU6QC/vLTMUJejUsKjxNq+s1npa0VGe
- bbG+EvuJxhj8w==
+ b=bmCxBCrgA1xw6aOzEVOmwN94+1GKd0tjI/lehOWwDeRt+QecpwJ4d1v611B9Ygs1j
+ eLYTIC4K+5glaat4fBn/BTwn63zrinHK5Eb62Y9C1fxi3F513s7uF1zuqhcn5otaXf
+ zEFrjAR+od/faLHdDNsT7dveDep+o/L05XAiTuDJcu1q15n1EzZnW1+Se6vngrJUIO
+ HpncAKNqgRiBZ8A19ulwIa1/XoigzhK8c3/tjmo1J7l9I6pdjPLvidQ8US/UFMBKwS
+ Qm3iKY5IPgg5iIRCxyi9iclW8VuuMAEAXfe9DT3ErFBsQAXHsKD0sdyZPg4r1tmFvW
+ GLWZGfzZjG4Dg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philipp Stanner <phasta@kernel.org>,
- Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Sasha Levin <sashal@kernel.org>, andrey.grodzovsky@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/sched: Lock drm_sched_entity_is_idle()
-Date: Mon, 21 Dec 2026 12:04:00 -0500
-Message-ID: <20261221171316.1184659-925-sashal@kernel.org>
+Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Dillon Varone <dillon.varone@amd.com>,
+ Chenyu Chen <chen-yu.chen@amd.com>,
+ Daniel Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amd/display: Add condition to skip MALL
+ calculations if there is no MALL
+Date: Mon, 21 Dec 2026 12:04:03 -0500
+Message-ID: <20261221171316.1184659-928-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,335 +66,344 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit 0e118b936dc5904cf0d9859882a40c96057b083d ]
+[ Upstream commit fd81d335f067cd8055710d08798c36557b5a6b91 ]
 
-drm_sched_entity_is_idle() contains a badly documented memory barrier
-and an invalid lockless access to entity->stopped. Moreover, it also
-accesses entity->list which is at all other places protected by
-entity->lock.
+[Why & How]
+DCN42 has 0 bytes allocated for MALL, but this results in a 0 <= 0 comparison in
+CalculateMALLUseForStaticScreen(), which blindly returns true.
 
-This function is in no way performance critical, so it is safer, more
-readable and more maintainable to take the spinlock.
+This causes DML to calculate with is_using_mall_for_ss[n] = true.
+Example:
+0 + 0 <= 0  ->  true
+        |
+        v
+   is_using_mall_for_ss[1] = true
+        |
+        v
+   use_one_row_for_frame[1] = true
+   PTE_BUFFER_MODE[1]       = true
+        |
+        v
+   dpte_row_height    :     128  ->       808
+   dpte_row_width_ub  : 196,608  -> 1,204,224
+        |
+        +--> DST_Y_PER_PTE_ROW_NOM_L = 808
+        |
+        +--> N_groups = ceil(1,204,224 / 65,536 / 2) = 10
+                 |
+                 v
+        REFCYC_PER_PTE_GROUP_NOM_L = 8416 (0x20E0)
 
-Add locking to drm_sched_entity_is_idle().
+Currently, DML does not plumb out the programming for PTE_BUFFER_MODE and FORCE_ONE_ROW_FOR_FRAME,
+but even adding that programming does not enable the mode to work with these values.
 
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
+The simplest fix is to just block any opportunistic MALL calculations.
+
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The idle check in this tree still samples the entity without
-`entity->lock`. That race sits on the GPU-scheduler teardown path, and
-the fix is small enough to take.
+Backport `fd81d335f067c` to the checked-out **Linux v7.3.6** tree. Its
+DCN42 display code sets every plane’s calculated MALL size to zero when
+the hardware has no MALL allocation. The selector then treats an
+eligible plane as fitting because `0 + 0 <= 0`. I reproduced that
+incorrect selection with the local function and verified that the four-
+line patch corrects it. The patch applies cleanly. [Local
+selector](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dm
+l21/src/dml2_core/dml2_core_dcn4_calcs.c:1976)
 
-This tree is v7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the Makefile,
-tag `v7.3.6`). The buggy `drm_sched_entity_is_idle()` is present and the
-lock fix is not.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `drm/amd/display`. Action `Add`. The stated
+  intent is to skip automatic static-screen cache selection when the
+  display engine has no MALL allocation.
+- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
+  `Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>`, `Signed-off-by:
+  Chenyu Chen <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
+  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. These are all the trailers. There is no
+  `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The author reports a DCN42 display mode that fails
+  with the calculated values. In the example, the false cache selection
+  changes the PTE row height from 128 to 808 and produces
+  `REFCYC_PER_PTE_GROUP_NOM_L = 8416`. The author reports that adding
+  programming for the two mode-control fields still did not make the
+  mode work. The report identifies the hardware generation but gives no
+  kernel version, crash trace, or complete display configuration.
+  [Original submission](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150923.html)
+- **1.4 Record:** Despite the subject verb `Add`, this is a correctness
+  fix. The condition prevents the model from using a hardware resource
+  whose capacity is zero.
 
-**Record:** [drm/sched] [Lock] [take `entity->lock` inside
-`drm_sched_entity_is_idle()`]
+### Phase 2 — Diff
 
-Tags present:
-- Reviewed-by: Tvrtko Ursulin \<tvrtko.ursulin@igalia.com\>
-- Signed-off-by: Philipp Stanner \<phasta@kernel.org\>
-- Link:
-  https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
+- **2.1 Record:** One file, `dml2_core_dcn4_calcs.c`, one hunk, four
+  insertions, zero deletions. The only modified function is
+  `CalculateMALLUseForStaticScreen()`.
+- **2.2 Record:** Previously, the function initialized every active
+  plane’s output from its explicit override, then always entered the
+  automatic selection loop. The patch returns between those operations
+  when `MALLAllocatedForDCN == 0`. This is the normal calculation path.
+- **2.3 Record:** The bug is a capacity-check logic error. With a zero
+  budget and zero calculated surface sizes, an automatic plane whose PTE
+  row fits the buffer can pass every eligibility check. The function
+  then writes `true` to `is_using_mall_for_ss[k]`. The function itself
+  returns `void`.
+- **2.4 Record:** The guard is in the correct place. Every active output
+  is initialized before returning, including explicitly force-enabled
+  planes. A positive budget still permits exact fits. Changing `<=` to
+  `<` would have broken that valid case. The patch adds no allocation,
+  lock, register write, or interface. [Selection
+  loop](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
+  1/src/dml2_core/dml2_core_dcn4_calcs.c:1991)
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
-absence is expected for a candidate and is not treated as a negative
-signal.
+### Phase 3 — Git history
 
-The body says the helper has a badly documented `rmb()`, an invalid
-lockless read of `entity->stopped`, and a read of `entity->list` that
-every other site takes `entity->lock` for. It argues the helper is not
-performance-critical, so the spinlock is safer. No stack trace,
-reproducer, or version range is given.
+- **3.1 Record:** Blame attributes both the comparison and the upstream
+  zeroing of surface sizes to `70839da63605`, “Add new DCN401 sources,”
+  first present in v6.11. DCN42 resource support came later in
+  `bd096a56da7c`, with resource-pool dispatch enabled by `6b2dd7d37bad`
+  in the v7.1 development cycle. Both the calculation and the DCN42 path
+  exist in this checkout.
+- **3.2 Record:** There is no `Fixes:` target. The introduction above
+  was established from blame and release ancestry.
+- **3.3 Record:** Local file history includes `29c0f7c655f4`, a zero-
+  viewport divide-by-zero fix, and `761f2c927c36`, a TD-LUT input fix.
+  The MALL selector still contains the original comparison. The
+  candidate was submitted in a display patch series.
+- **3.4 Record:** Ovidiu Bunea is a recurring AMD display contributor.
+  His local history includes `23dee18f6503` on DML2.1 mode programming
+  and `c2572d535be4` on DCN4x display programming. `MAINTAINERS` lists
+  Austin Zheng and Jun Lei for DML and identifies final signatory Alex
+  Deucher as an AMDGPU maintainer. [Maintainer
+  entries](/home/sasha/linux-cve/MAINTAINERS:1112)
+- **3.5 Record:** The fix uses an existing function argument and
+  introduces no dependency. The nearby DCN42B capability patches modify
+  that variant’s resource data. The DCN42 path already supplies zero in
+  this tree, independently of those patches.
 
-**Record:** Hidden bug fix: yes. The wording is “safer / more readable,”
-but the mechanism is a data race on fields that are otherwise lock-
-protected. The July draft of the same diff also said the lock would
-enable later cleanup; the applied August patch drops that and stands by
-itself.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
+  recovered the original September 8, 2026 submission from the archive
+  and verified that its patch ID matches the commit. The subject search
+  found one revision. The 68-message thread contained no direct reply to
+  patch 60, NAK, or request to change it. [Archived patch and
+  thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260908113338.2433445-61-chen-yu.chen@amd.com/)
+- **4.2 Record:** Chenyu Chen sent the patch to `amd-gfx`, copying AMD
+  Display Core maintainers Harry Wentland and Leo Li, reviewer Dillon
+  Varone, and tester Daniel Wheeler. Wheeler reported testing the series
+  on two APU and two discrete-GPU systems across multiple display
+  configurations. His report does not identify a DCN42-specific retest.
+  [Test report](https://lore-kernel.gnuweeb.org/amd-gfx/DS0PR12MB6534A15
+  D702EE87054A12A6B9CBB2@DS0PR12MB6534.namprd12.prod.outlook.com/)
+- **4.3 Record:** The original patch is the bug report I could verify. A
+  search for the function and DCN42 returned that submission. The number
+  of affected users and the exact visible symptom beyond the nonworking
+  mode are unknown.
+- **4.4 Record:** This was patch **60/66**. Patches 56 and 57 removed
+  incorrectly advertised MALL capabilities from **DCN42B**. Their
+  respective diffs touch the DCN42B resource file and bounding box.
+  Neither supplies code required by patch 60 on DCN42. [Series cover
+  letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150888.html)
+- **4.5 Record:** The stable archive mirror returned no matches for the
+  patch phrase. Direct lore access returned HTTP 403, and a broader
+  stable search encountered an anti-bot page. I found no verified
+  stable-specific nomination or objection. [Stable archive
+  search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22skip+MALL+calculations%22)
 
-**Record:** One file, `drivers/gpu/drm/scheduler/sched_entity.c`. One
-function, `drm_sched_entity_is_idle()`. About +7/−3. Single-function
-change.
+### Phase 5 — Code semantics and reachability
 
-Before: `rmb()`, then return true if `list_empty(&entity->list)` or
-`spsc_queue_count() == 0` or `entity->stopped`. After: the same
-predicate under `spin_lock(&entity->lock)`, with the result stored so
-the lock is dropped on every return.
+- **5.1 Record:** `CalculateMALLUseForStaticScreen()` is the sole
+  modified function.
+- **5.2 Record:** Its sole direct caller in this translation unit is
+  `CalculateVMRowAndSwath()`. Both `dml_core_mode_support()` and
+  `dml_core_mode_programming()` call it. Both explicitly zero each
+  active plane’s MALL size when the allocation is zero. That establishes
+  the two zero operands on the actual path. [Mode
+  support](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
+  ml21/src/dml2_core/dml2_core_dcn4_calcs.c:8993) · [Mode
+  programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2
+  _0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:10818)
+- **5.3 Record:** The helper reads per-plane inputs, writes the
+  selection array, and calls only logging macros. Its caller uses that
+  array to select one-row geometry and, with GPU virtual memory enabled,
+  PTE buffer mode. The DCN42 hub later writes the derived row and PTE-
+  group timing registers. [Caller](/home/sasha/linux-cve/drivers/gpu/drm
+  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:3140
+  ) · [Register writes](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubp/dcn42/dcn42_hubp.c:190)
+- **5.4 Record:** A DRM atomic modeset requiring global validation
+  reaches `amdgpu_dm_atomic_check()`, `dc_validate_global_state()`,
+  `dcn42_validate_bandwidth()`, and DML2.1. The DCN42 factory selects
+  the DCN4 mode-support and programming functions traced above. This is
+  reachable through ordinary display management. The atomic ioctl
+  requires DRM master access. [Atomic check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN42
+  dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
+  dml21/src/dml2_core/dml2_core_factory.c:37) · [Ioctl
+  permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **5.5 Record:** The older `display_mode_core.c` has a similar capacity
+  comparison. Its presence is not needed to establish the DCN42 bug. The
+  DCN42 configuration examined here selects DML2.1. [Sibling
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_core.c:5824)
 
-**Record:** Category is a synchronization / data-race fix.
-`entity->stopped` is a plain `bool` written under `entity->lock` in
-`drm_sched_entity_kill()` and read here with no `READ_ONCE`.
-`entity->list` is inserted and deleted only from
-`drm_sched_rq_add_entity()` / `drm_sched_rq_remove_entity()`, both of
-which `lockdep_assert_held(&entity->lock)` and also hold `rq->lock`.
-`list_empty()` only compares `next` to the head, so it does not crash by
-itself, but the lone `rmb()` is not paired with the writer’s
-`spin_unlock()`. Because the three checks are OR-ed, a transient
-`list_empty()` makes the helper return idle even when
-`spsc_queue_push()` has already bumped the job count and has not yet
-linked the entity. That window is inside `drm_sched_entity_push_job()`,
-which in this tree holds `entity->lock` across the push and the run-
-queue add.
+### Phase 6 — Local applicability
 
-The fix is obviously correct for that snapshot: the lock is the one the
-writers already take, and it is released before return.
-`spsc_queue_count()` stays an atomic read. No new API, no unrelated
-edits. Regression risk is a deadlock if a caller already held
-`entity->lock`, or if the wait-queue lock were held across this
-spinlock. Neither is true here (Phase 5).
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The local DCN42 resource setup enables DML2.1. Its
+  display-core object is zero-initialized, DCN42 leaves
+  `mall_size_total` at zero, and the SoC translator passes that capacity
+  to DML in MiB. The unguarded selector is present. [DCN42 resource
+  settings](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
+  e/dcn42/dcn42_resource.c:787) · [Capacity
+  translation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/soc_
+  and_ip_translator/dcn42/dcn42_soc_and_ip_translator.c:145)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
+  line offset and no edits required. Applying the patch to a temporary
+  copy of the local source produced a helper identical to the upstream
+  fixed function.
+- **6.3 Record:** The path-limited history search found no equivalent
+  fix. Testing the local helper confirmed that it still selects both
+  eligible automatic planes in a two-plane, zero-budget case.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Record:** `git blame` attributes the helper and the `rmb()` to
-Christian König, 2018-08-06 (`620e762f9a984f`) and the “cleanup entity
-coding style” commit `7b10574eac0b44` (2018-08-27). The `stopped` / job-
-count terms were added by Andrey Grodzovsky in `c61cdbdbffc169`
-(2021-05-19), “drm/scheduler: Fix hang when sched_entity released,” so a
-scheduler that had already stopped would not leave
-`drm_sched_entity_flush()` waiting forever. Both commits are ancestors
-of HEAD. There is no Fixes: tag on this patch. `git log
---grep='entity_is_idle' -- drivers/gpu/drm/scheduler/` shows only that
-2021 hang fix; the lock change is not in this history.
+- **7.1 Record:** **IMPORTANT**, AMD Display Core’s Display Mode
+  Library. The demonstrated impact is specific to display hardware and
+  configuration.
+- **7.2 Record:** The subsystem is active. The latest 20 local display
+  commits include DCN42 power-state work, display-register programming
+  fixes, and trace fixes. Blame shows the faulty comparison predates
+  that recent activity.
 
-Recent history of the same file in this tree includes the fair-policy
-run-queue work and Philipp Stanner’s `d25e3a610bae0` (“drm/sched: Fix
-race in drm_sched_entity_select_rq()”), which is the same class of bug
-(entity fields read without `entity->lock`, called a data race and
-potential UB) and was marked Cc: stable. In this tree,
-`drm_sched_entity_push_job()` and `drm_sched_entity_pop_job()` already
-take `entity->lock` around the queue and run-queue updates, so the new
-lock in the idle helper pairs with those writers. The patch does not
-depend on another commit in its series. The August mail is a standalone
-`[PATCH]`, not `[PATCH n/m]`.
+### Phase 8 — Impact and risk
 
-Philipp Stanner is a drm/sched maintainer in this tree (the `select_rq`
-race, the `drm_sched_fini()` lifetime cleanup, making
-`drm_sched_entity_kill()` public).
+- **8.1 Record:** The demonstrated population is users of DCN42 displays
+  with AMD Display Core enabled. The checked-out `.config` disables
+  AMDGPU, so local execution testing covered the extracted helper.
+- **8.2 Record:** The trigger is deterministic: zero MALL allocation, an
+  active plane eligible for automatic selection, and a PTE row that fits
+  the buffer. A display manager with modesetting access can enter this
+  path. Field frequency is unknown.
+- **8.3 Record:** **MEDIUM severity.** The author reports a nonworking
+  display mode and provides the erroneous values. Local code and testing
+  confirm the false selection and its effect on the calculation. A
+  system crash, data loss, or security impact was not reported.
+  [Original report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150923.html)
+- **8.4 Record:** **High benefit for the affected mode, low regression
+  risk.** An isolated C test of the original and patched functions
+  passed **2,700 comparisons** across budgets, plane sizes, fit flags,
+  and overrides. The zero-budget case reproduced before the patch and
+  passed afterward. All tested positive-budget outputs agreed.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Record:** `b4 dig` matched
-https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org (13
-Aug 2026). An earlier form was `[PATCH 4/5] drm/sched: Lock
-drm_sched_entity_is_idle()` in
-https://patch.msgid.link/20260701085920.3253248-6-phasta@kernel.org,
-part of “Introduce the miracle of locking to entity” (1 Jul 2026). The
-cover letter’s goal was to replace barriers, RCU, and `entity_idle` with
-the entity spinlock. Tvrtko Ursulin replied to 4/5 on 1 Jul 2026: “I
-think this is fine and indeed not performance critical,” and gave
-Reviewed-by. The rest of that series (protect `last_scheduled`, lock the
-spsc queue in `pop_job`, break a lock cycle, delete `entity_idle`) was
-not what got applied. On 13 Aug the idle-helper change was resent alone.
-Tvrtko noted he had already given R-b. Stanner replied on 18 Aug 2026:
-“Applied to misc-next with your r-b.” No NAK, no stable nomination, no
-bugzilla or syzbot link.
+- **9.1 Record:** The evidence for backporting is the reported mode
+  failure, verified local call path, reproduced calculation error,
+  upstream review and testing, and clean application. The limits are the
+  unknown incidence and absence of a local hardware retest. Neither
+  changes the demonstrated zero-budget error.
+- **9.2 Record:** The six requested criteria, assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7), are:
 
-Recipients on the applied submission: Matthew Brost, Danilo Krummrich,
-Christian König, Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann,
-David Airlie, Simona Vetter, dri-devel, linux-kernel.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The guard follows output
+  initialization. The focused test passed, and upstream recorded
+  testing. |
+  | Fixes a real user-affecting bug | PASS | The author reported a
+  nonworking mode. Local execution reproduced the underlying false cache
+  selection. |
+  | Important issue | PASS | Incorrect display timing calculations
+  prevent the reported hardware mode from working. |
+  | Small and contained | PASS | Four inserted lines, one function, one
+  file. |
+  | No new feature or API | PASS | Uses the existing capacity argument
+  and output array. |
+  | Applies to this tree | PASS | The exact patch passed `git apply
+  --check` on v7.3.6. |
 
-The patch’s `base-commit` `c9a2c8ddcd65` is in the object store (13 Aug
-2026) but `git merge-base --is-ancestor` says it is not an ancestor of
-this HEAD. The idle helper at that commit is byte-for-byte the helper in
-v7.3.6.
+- **9.3 Record:** No exception is needed. This is a display-programming
+  correctness fix.
+- **9.4 Record:** Backport the candidate as written to the checked-out
+  tree.
 
-## Phase 5: Call paths
+### Verification
 
-**Record:** Only `drm_sched_entity_is_idle()` is modified. It is static.
-The only callers are the `wait_event_timeout` and `wait_event_killable`
-conditions in `drm_sched_entity_flush()` (`sched_entity.c`).
-
-Those waits are reached from:
-- `drm_sched_entity_destroy()` → flush, then `drm_sched_entity_fini()` →
-  `drm_sched_entity_kill()`
-- amdgpu file `flush` (`amdgpu_ctx_mgr_entity_flush`,
-  `amdgpu_vm_wait_idle`)
-- msm `msm_submitqueue_close()`
-- direct `drm_sched_entity_destroy()` in amdgpu, msm, panfrost, panthor,
-  etnaviv, lima, v3d, imagination, and the amdxdna / ethosu / rocket
-  accel drivers
-
-`prepare_to_wait_event()` drops the wait-queue lock before the condition
-runs, and the new spinlock is dropped before `schedule()`.
-`drm_sched_run_job_work()` calls `wake_up(&sched->job_scheduled)` only
-after `drm_sched_entity_pop_job()` has released `entity->lock`. Writers
-take `entity->lock` and then `rq->lock`; the idle helper takes only
-`entity->lock`. Every existing `entity->lock` user in the scheduler uses
-`spin_lock`, not the irqsave variant, and flush is process context
-(`wait_event` may sleep). The path is reachable from ordinary fd close
-and context teardown.
-
-`spsc_queue_count()` is also used locklessly from
-`drm_sched_entity_is_ready()` and `drm_sched_entity_select_rq()`. This
-patch does not change those.
-
-## Phase 6: This tree
-
-**Record:** v7.3.6 still has the `rmb()` and the unlocked predicate at
-`sched_entity.c:205`. The bug dates from 2018, with the `stopped` term
-from 2021. The file has moved on since the patch’s base (per-priority
-run queues, fair policy, `entity->rq->sched` instead of `container_of`
-on an embedded rq), so a patch generated against `c51101ec70c1` needs a
-line offset. The function body the hunk replaces is identical, and
-`entity->lock` is already a `spinlock_t` initialized in
-`drm_sched_entity_init()`. No other commit in this tree fixes this
-helper.
-
-## Phase 7: Subsystem
-
-**Record:** DRM GPU scheduler, `drivers/gpu/drm/scheduler/`. Criticality
-is IMPORTANT: not core mm/vfs, but it is the job submission and teardown
-path for amdgpu and the other drivers listed above. The subsystem is
-actively changing in this tree (fair scheduling, fini lifetime fixes).
-
-## Phase 8: Impact and risk
-
-**Record:** Affected users are anyone whose driver uses the DRM
-scheduler. The trigger is `drm_sched_entity_flush()` running while
-another thread is in `drm_sched_entity_push_job()` or
-`drm_sched_entity_kill()`. That happens on process exit and on entity
-destroy, including an unprivileged close of a DRM fd. The window is
-short (the push/kill critical section), but a single true return ends
-`wait_event`. The failure mode is a false idle: flush stops waiting, and
-`drm_sched_entity_fini()` then kills whatever is still queued (`-ESRCH`
-fences) instead of letting the queue drain. Missing a concurrent
-`stopped = true` plus list removal has the same shape as the 2021 hang,
-if the scheduler will not wake `job_scheduled` again. Severity is HIGH
-for a teardown race (canceled GPU work, possible hang in
-`wait_event_killable`), not a demonstrated oops.
-
-Benefit is a consistent snapshot of the idle predicate on a real
-teardown path. Risk is low: the critical section is three reads and the
-lock is not held across the sleep. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting: real lockless read of `entity->stopped` and
-`entity->list`; false idle can finish `drm_sched_entity_flush()` while a
-job is still being queued; used by amdgpu fd close and by
-`drm_sched_entity_destroy()` across several GPU drivers; the same
-maintainer’s similar entity-lock race was accepted as a stable fix; the
-patch is tiny, reviewed by Tvrtko Ursulin, and applied on its own; the
-code it changes is in v7.3.6.
-
-Against: no syzbot or user report; the author also described it as
-readability and as enabling later cleanup; the race window is a few
-instructions; `drm_sched_entity_kill()` still cleans up jobs if flush
-returns early, so this is not a proven panic.
-
-Unresolved: lore’s web UI is behind Anubis, so the thread was read via
-`b4`’s cached mbox rather than a browser fetch. No stable-list
-discussion of this subject turned up in that thread.
-
-Stable-rules checklist:
-1. Obviously correct and tested? PASS. The lock matches the writers;
-   unit tests were mentioned for the July series; Tvrtko reviewed this
-   hunk. No separate Tested-by on the August mail.
-2. Fixes a real bug that affects users? PASS. Unlocked idle state on
-   entity flush/destroy.
-3. Important? PASS. Teardown race that can cancel in-flight scheduler
-   jobs or leave flush waiting; severity HIGH, not a cosmetic cleanup.
-4. Small and contained? PASS. One static function, about ten lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Same function body; line offset only
-   because the rest of the file moved.
-
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-`drm_sched_entity_is_idle()` is what `drm_sched_entity_flush()` polls
-before an entity is destroyed. In v7.3.6 it still does that with an
-`rmb()` and unlocked reads, while `push_job`, `pop_job`, and `kill`
-update those fields under `entity->lock`. Taking that lock makes the
-idle result match a real critical section, which is what the flush wait
-is for. The change does not add an API, does not depend on the
-unfinished July cleanup series, and does not nest with the wait-queue
-lock.
-
-Verification:
-- [Phase 1] Parsed subject `drm/sched: Lock drm_sched_entity_is_idle()`
-  and tags: Reviewed-by Tvrtko Ursulin, SOB Philipp Stanner, Link msgid
-  `20260813094539.2407911-2`. No Fixes, Reported-by, syzbot, or Cc:
-  stable.
-- [Phase 2] Diff is only `drm_sched_entity_is_idle()`: drop `rmb()`,
-  take `entity->lock`, keep the same OR predicate, unlock before return.
-- [Phase 3] `git blame`: `rmb()` from `7b10574eac0b44` (2018), `stopped`
-  from `c61cdbdbffc169` (2021). Both are ancestors. `git merge-base
-  --is-ancestor` used for those; no `--all`.
-- [Phase 3] `git log --oneline --grep='entity_is_idle' --
-  drivers/gpu/drm/scheduler/` found only the 2021 hang fix. The lock
-  commit is not in this history.
-- [Phase 3] `d25e3a610bae0` in this tree is the same author’s entity-
-  lock data-race fix and carries Cc: stable.
-- [Phase 4] `b4 dig` found the 13 Aug 2026 standalone patch and the 1
-  Jul 2026 `[PATCH 4/5]` revision. Tvrtko R-b on 1 Jul; “Applied to
-  misc-next with your r-b” on 18 Aug. No NAK.
-- [Phase 4] `b4 dig -w`: DRM maintainers and dri-devel were on the
-  August mail. No stable nomination in the thread.
-- [Phase 5] Grep: only callers are the two waits in
-  `drm_sched_entity_flush()`. `prepare_to_wait_event()` unlocks the wait
-  queue before the condition. `wake_up(&sched->job_scheduled)` in
-  `sched_main.c` runs after `pop_job` drops `entity->lock`.
-- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. Idle helper at line
-  205 still has the `rmb()`. Patch base `c9a2c8ddcd65` is not an
-  ancestor; its copy of this function matches HEAD.
-- [Phase 6] `git diff` of `sched_entity.c` from that base to HEAD shows
-  run-queue refactor and new `entity->lock` around push/pop, not a
-  change to `drm_sched_entity_is_idle()`.
-- [Phase 8] Failure mode: false idle in flush during push/kill, then
-  entity teardown. Not a traced oops. Unverified as a field crash: no
-  Reported-by.
-- UNVERIFIED: direct browser fetch of lore returned 403 (Anubis). Thread
-  text came from `b4 dig -m`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the Makefile, `git describe HEAD`, and the HEAD commit.
+Located the candidate by path-limited subject search and read its
+author, body, and complete trailers with `git show`. |
+| 2 | Inspected `git show --numstat --patch`, ran `git show --check`,
+and read the entire selector and its output consumers. Confirmed one
+four-line insertion and the position of the return. |
+| 3 | Blamed the selector, both surface-zeroing branches, and DCN42
+setup. Checked introducing commits against release tags and HEAD with
+`git merge-base --is-ancestor`. Read path-limited file and author
+histories and the relevant `MAINTAINERS` entries. |
+| 4 | Tried all three `b4 dig` forms and direct lore access. Recovered
+the raw mail and 68-message thread from the mirror. The mail and commit
+both produced patch ID `9f47a48df3ecb8a7b3d6f5e726d2b3980a274559`.
+Checked recipients, revisions, replies, the test report, companion
+patches, and stable archive search results. |
+| 5 | With no semcode tool available, used scoped source searches and
+direct reads to trace the atomic ioctl, DCN42 dispatch, both DML
+callers, output consumers, register writes, and sibling selector. |
+| 6 | Checked capacity initialization, translation, local file history,
+and the exact patch against the checkout. Applied it to a temporary
+source copy and compared the resulting function with upstream. |
+| 7 | Read AMD display Kconfig, build rules, maintainer entries, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Compiled the original and patched helper with the local display
+configuration type. Ran 2,700 two-plane comparisons. **Unverified on
+hardware:** the precise failing display configuration, the example
+register values on a live device, and field incidence. |
+| 9 | Read the checked-out stable rules and evaluated each requested
+criterion against the local source, test results, and archived
+submission. |
 
 **YES**
 
- drivers/gpu/drm/scheduler/sched_entity.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c      | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 0206bbad2ce09..80a52f0232508 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -204,14 +204,18 @@ EXPORT_SYMBOL(drm_sched_entity_modify_sched);
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+index 25aeb2de9bf1e..52d54674fff26 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+@@ -1999,6 +1999,10 @@ static void CalculateMALLUseForStaticScreen(
+ #endif
+ 	}
  
- static bool drm_sched_entity_is_idle(struct drm_sched_entity *entity)
- {
--	rmb(); /* for list_empty to work without lock */
-+	bool idle = false;
++	/*  If no MALL is allocated for DCN, there is no need to calculate usage for static screen. */
++	if (MALLAllocatedForDCN == 0)
++		return;
 +
-+	spin_lock(&entity->lock);
- 
- 	if (list_empty(&entity->list) ||
- 	    spsc_queue_count(&entity->job_queue) == 0 ||
- 	    entity->stopped)
--		return true;
-+		idle = true;
- 
--	return false;
-+	spin_unlock(&entity->lock);
-+
-+	return idle;
- }
- 
- /**
+ 	SurfaceToAddToMALL = 0;
+ 	CanAddAnotherSurfaceToMALL = true;
+ 	while (CanAddAnotherSurfaceToMALL) {
 -- 
 2.53.0
 
