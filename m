@@ -2,45 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAAF60726D1
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C37F608DA93
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbzcLcDu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8594910F814;
-	Mon, 21 Dec 2026 17:17:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAAC110F7E1;
- Mon, 21 Dec 2026 17:17:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C05F10E3B3;
+	Mon, 21 Dec 2026 17:18:42 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E27010E3B3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:18:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C4DF043BD0;
- Mon, 21 Dec 2026 17:17:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7FE1F000E4;
- Mon, 21 Dec 2026 17:17:42 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 92A8762280;
+ Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3340A1F00ACA;
+ Mon, 21 Dec 2026 17:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873464;
- bh=mPEKZETIF8tYN74H7v6i9AAH/xJ6IJVzjkzGUGp3nsY=;
+ s=k20260515; t=1797873515;
+ bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=IbzcLcDuBPcqOjL7crsgSEHLoaZJw9IRiFEDDgc5yC1JFF7GqCJoBgAMtXL+JJKxT
- sqYSfql3Y8leDaoET2qp30QpVZlqHKYYJW9a2hk0WpAF/C8rGAVnJpkJxq4DP1KW56
- tSjhCC3Mwa2k+fFUshBH+afAogE6R0Fvp1IzjJcXbBHQ4cAuR4gyBDu/GzpxP6Nn0n
- 9KihZVPqhftTYjDpgaw7LOQ0bTzsO4ID+Szb3VTEpz05LJcpPEwQ+mGYMT9uCQJTA3
- W9Oav5GRaRjR0Mo86UNwZBk0pOG/osoQciGSjxvloeUki7r3L9+sT5Jc0pEGm0Kjij
- Bzbwnc0UEb2MA==
+ b=Jn1qQBpwXOTV3MbZxa41WrEjdN7RGorNRlp4yohJhZlkfYndi5RoAOM4qPwIfeZyf
+ aVXs4jOaG7QtSZ0+bOxGeznSiloBDn1AVvnzV2uqENnueoHP9HmccCDQYMplr3CNcC
+ kLVQiiIOXOZ8Xgi7EJ8lZNrJUkb2or0i9J0bGlDQ6pEVlDFwxu+cSqcKI/UUnCDvwB
+ YQKAfLg6MpO66fQr7c+KFjTGhRV73mtvneedY16c6Wa6U0f40EeeNfQiC63qe0ZiyC
+ usGCOPHWhDvp0pXbBRHF3V8djpARw1PkfSWdYhEEMnOWt10TsZnloUTI3oKN09SQVu
+ +wgUmSWNfxqJA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Hung <alex.hung@amd.com>,
- Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
- George Zhang <george.zhang@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>,
+ Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
+ thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix KUnit writeback warnings
-Date: Mon, 21 Dec 2026 11:50:58 -0500
-Message-ID: <20261221171316.1184659-143-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add BOE NV140FHM-T0A
+Date: Mon, 21 Dec 2026 11:51:27 -0500
+Message-ID: <20261221171316.1184659-172-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,304 +61,284 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alex Hung <alex.hung@amd.com>
+From: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
 
-[ Upstream commit 47a84adcade0000dbc05dbc90229f7adcea17618 ]
+[ Upstream commit 45c7da8b15f6716f43143214eeb350d97623a608 ]
 
-[WHY]
-Writeback mode tests call drm_mode_probed_add without holding
-mode_config.mutex, producing a warning for every generated mode.
+The raw EDID:
 
-[HOW]
-Hold the mutex around writeback mode enumeration and release it before
-checking the returned count or inspecting the generated modes.
+BOE NV140FHM-T0A
+00 ff ff ff ff ff ff 00 09 e5 ea 38 00 00 00 00
+1c 24 01 04 95 1f 11 78 03 28 65 97 59 54 8e 27
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
+35 00 35 ae 10 00 00 1a 80 26 80 18 71 38 28 40
+30 20 35 00 35 ae 10 00 00 1a 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
+00 0d 40 ff 0a 3c 7d 0c 10 21 7d 00 00 00 01 38
 
-Assisted-by: Copilot:GPT-6-Astra
-Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+70 20 79 02 00 25 01 09 7f 41 02 7f 41 02 28 3c
+80 81 00 10 6f 1a 00 00 03 01 28 3c 00 00 4a 5a
+4a 5a 3c 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 c8 90
+
+Signed-off-by: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260910030432.1009658-1-terry_hsiao@compal.corp-partner.google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `47a84adcade0` to the checked-out **Linux
-v7.3.6** tree. Both AMD writeback KUnit tests call mode enumeration with
-an unlocked mutex. DRM checks that mutex for every mode it adds. With
-default warning handling, the tests emit repeated kernel warnings. With
-`panic_on_warn=1`, the first warning can stop the test kernel. The four-
-line patch applies cleanly and corrects both callers. [Writeback
-tests](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:255)
-· [DRM warning](/home/sasha/linux-cve/drivers/gpu/drm/drm_modes.c:111) ·
-[Kernel warning policy](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893)
+**Backport `45c7da8b15f6` to the checked-out Linux v7.3.6 tree.** The
+supplied EDID identifies BOE product `0x38ea`. On this tree, probing
+that ID through the generic eDP driver raises `WARN_ON` and selects
+conservative power-sequencing delays. The candidate adds one device ID,
+applies cleanly, and selects an existing timing profile. I verified the
+ID and profile in the compiled driver object. Physical-panel timing
+remains unverified.
 
 ## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** A path-limited subject search on `origin/master`
-  identified `47a84adcade0000dbc05dbc90229f7adcea17618`. The subsystem
-  is `drm/amd/display`, the action is `Fix`, and the stated intent is to
-  correct KUnit writeback warnings.
-- **1.2 Record:** `git show` confirmed all six trailers, in order:
+- **1.1 Record:** Subsystem `drm/panel-edp`, action `Add`, intent to
+  recognize the BOE NV140FHM-T0A panel.
+- **1.2 Record:** `git show` identified four trailers. `Signed-off-by:
+  Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>`, `Reviewed-
+  by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-by: Douglas
+  Anderson <dianders@chromium.org>`, and the `Link:` to the [original su
+  bmission](https://patch.msgid.link/20260910030432.1009658-1-
+  terry_hsiao@compal.corp-partner.google.com). There are no `Reported-
+  by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailers.
+- **1.3 Record:** The body supplies a raw EDID. It gives no observed
+  failure, reproduction steps, or affected kernel version. I decoded the
+  manufacturer bytes `09 e5` as BOE and the little-endian product bytes
+  `ea 38` as `0x38ea`. Both 128-byte EDID blocks pass their checksums.
+- **1.4 Record:** This is an explicit device-ID addition. Its additional
+  effect is visible in the local driver, where a missing table entry
+  triggers a warning and fallback timing. [Generic
+  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:820)
 
-  ```text
-  Assisted-by: Copilot:GPT-6-Astra
-  Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
-  Signed-off-by: Alex Hung <alex.hung@amd.com>
-  Signed-off-by: George Zhang <george.zhang@amd.com>
-  Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-  Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-  ```
+### Phase 2 — Diff and behavior
 
-- **1.3 Record:** The author identifies two direct test calls that omit
-  `mode_config.mutex`, reports a warning per generated mode, and
-  explains where to release the lock. The message gives no affected
-  version, stack trace, or separate bug report.
-- **1.4 Record:** This is an explicit locking fix. The patch satisfies
-  the condition DRM checks and preserves the diagnostic for other
-  callers.
+- **2.1 Record:** `git show --numstat --patch` reports **one insertion
+  and zero deletions** in `drivers/gpu/drm/panel/panel-edp.c`. The sole
+  hunk modifies the static `edp_panels[]` table. It changes no function.
+- **2.2 Record:** Before the patch, a successful EDID read for this ID
+  finds no entry. The probe warns, sets `unprepare = 2000` and `enable =
+  200` milliseconds, and returns success. With the row present, the
+  probe copies `delay_200_500_e50`, which sets `hpd_absent = 200`,
+  `unprepare = 500`, and `enable = 50` milliseconds. [Fallback and
+  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755) ·
+  [Selected profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:1787)
+- **2.3 Record:** The mechanism is a missing hardware identifier in the
+  power-sequencing lookup. The new row supplies a name and delay
+  profile. Display modes continue to come from EDID. [Entry
+  definition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:1929)
+- **2.4 Record:** The row is in vendor/product sort order, and its ID
+  matches the supplied bytes. The change is surgical. The residual risk
+  is whether the shorter delays suit this physical panel under repeated
+  power cycles. The submission and review provide no timing
+  measurements.
 
-### Phase 2 — Diff
+### Phase 3 — Git history and prerequisites
 
-- **2.1 Record:** `git show --numstat` and comparison of the supplied
-  blob IDs confirmed **4 insertions, 0 deletions**, all in
-  `amdgpu_dm_wb_test.c`. Two test functions change.
-- **2.2 Record:** `dm_test_wb_get_modes_returns_modes()` now locks
-  around enumeration and unlocks before checking `count > 0`.
-  `dm_test_wb_get_modes_bounded_by_max()` takes the same lock and
-  releases it before walking the generated modes to check the 3840×2160
-  bounds.
-- **2.3 Record:** This corrects a caller locking error. The writeback
-  helper calls `drm_add_modes_noedid()`, which calls
-  `drm_mode_probed_add()` for each successfully duplicated mode. That
-  function executes `WARN_ON(!mutex_is_locked(...))` before appending to
-  `probed_modes`. DRM documents the mutex as protecting that list.
-  [Writeback helper](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_wb.c:81) · [Mode-
-  generation loop](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_edid.c:7319) · [List locking
-  contract](/home/sasha/linux-cve/include/drm/drm_connector.h:2217)
-- **2.4 Record:** Each lock pair encloses one call, with no assertion or
-  early return inside it. The mock DRM device initializes the mutex
-  through `drmm_mode_config_init()`. Each case inspects its own mock
-  connector after enumeration. Regression risk is very low. [Mock-device
-  setup](/home/sasha/linux-
-  cve/drivers/gpu/drm/tests/drm_kunit_helpers.c:61) · [Mutex
-  initialization](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_mode_config.c:618)
+- **3.1 Record:** Line-limited `git blame` attributes the adjacent BOE
+  rows to `d4ae726fc080` and the generic lookup, fallback warning, and
+  reused timing profile to `5540cf8f3e8d`. Ancestry checks place that
+  infrastructure’s first release at v5.16 and confirm it is in `HEAD`.
+  The new model’s omission has no identifiable introducing commit.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** The last 20 file commits include other independent
+  panel IDs, a timing adjustment, and I²C adapter fixes. Comparing the
+  candidate’s parent with local `HEAD` found just three unrelated panel
+  rows of difference in this file. None supplies a prerequisite.
+- **3.4 Record:** An author-filtered panel history shows Terry Hsiao
+  repeatedly contributed panel identities and timing corrections,
+  including the adjacent BOE IDs in `d4ae726fc080` and a related BOE
+  model in `a58ff7da4835`.
+- **3.5 Record:** Path-limited history searches and inspection of the
+  local definitions confirmed that `EDP_PANEL_ENTRY`,
+  `find_edp_panel()`, and `delay_200_500_e50` are present. The candidate
+  stands alone.
 
-### Phase 3 — History
+### Phase 4 — Mailing-list evidence
 
-- **3.1 Record:** Line-scoped `git blame` attributed both unlocked calls
-  to `948739e14f3cc`, “drm/amd/display: Add KUnit tests for writeback
-  connector.” Its diff adds both calls. Ancestry and tagged-file checks
-  place their first mainline release in **v7.3**. Both calls were
-  present by v7.3-rc1.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. `git merge-
-  base --is-ancestor 948739e14f3cc HEAD` independently confirmed the
-  introducing commit is in this checkout.
-- **3.3 Record:** File history showed that `ed772ccfba62e` changed the
-  mock connector allocation in both cases. Its diff leaves the
-  enumeration calls unlocked. A later upstream test expansion,
-  `6bc0d0abb2297`, accounts for the different file context. The clean
-  applicability check in Phase 6 establishes that the expansion is
-  unnecessary here.
-- **3.4 Record:** Path-limited author history shows Alex Hung wrote the
-  original tests and contributed multiple AMD Display fixes, including
-  writeback and KUnit fixes. `MAINTAINERS` lists Harry Wentland and Leo
-  Li for AMD Display Core and final signatory Alex Deucher for AMDGPU.
-  [Display maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
-  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** The function-name history search, local definitions,
-  and patch inspection identified no missing prerequisite. Both tests,
-  the mutex, and the enumeration helper exist at `HEAD`.
+- **4.1 Record:** `b4 dig -c 45c7da8b15f6` matched the submission by
+  patch ID. `b4 dig -a` found one revision, v1. I read the two messages
+  retrieved by `b4 dig -m`. Douglas Anderson gave `Reviewed-by` and
+  identified the patch as `[1/1]`. His reply contains no objection,
+  change request, stable nomination, or hardware-test result. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/10/237) ·
+  [Review reply](https://lists.openwall.net/linux-
+  kernel/2026/09/10/2461)
+- **4.2 Record:** `b4 dig -w` confirmed that Douglas Anderson, Neil
+  Armstrong, Jessica Zhang, `dri-devel`, and `linux-kernel` received the
+  patch. Local `MAINTAINERS` lists Anderson as the generic eDP reviewer
+  and Armstrong as a DRM panel maintainer. Anderson supplied the review.
+  [Generic eDP entry](/home/sasha/linux-cve/MAINTAINERS:8139) · [DRM
+  panel entry](/home/sasha/linux-cve/MAINTAINERS:9082)
+- **4.3 Record:** The commit link leads to the submission. Neither
+  message reports a black screen, failed resume, crash, or number of
+  affected users. A model-and-symptom archive search surfaced pull
+  summaries and did not establish a separate bug report.
+- **4.4 Record:** The revision search, author/subject search, and
+  `[1/1]` review reply agree that this was a single patch. No companion
+  change was identified.
+- **4.5 Record:** The original thread contains no stable-specific
+  discussion. Direct archive searches returned HTTP errors, and the web
+  search did not establish a separate stable discussion. The wider
+  stable-list history is **unverified** and has no weight in the
+  verdict.
 
-### Phase 4 — Mailing list
+### Phase 5 — Code semantics and reachability
 
-- **4.1 Record:** `b4 dig -c 47a84adcade0`, `-a`, and `-w` returned
-  archive server errors. The archived original email identifies George
-  Zhang’s September 16 submission as **patch 51/64**. Its blob IDs and
-  four inserted lines match the commit. The archived thread shows zero
-  direct replies to this patch. I found no later revision or patch-
-  specific objection. A complete revision history remains unverified.
-  [Original submission and thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260916175301.368306-64-george.zhang@amd.com/T/)
-- **4.2 Record:** The original headers identify `amd-gfx` as the
-  recipient. Both Display Core maintainers, reviewer Bhawanpreet Lakha,
-  and tester Dan Wheeler were copied. Wheeler reported testing the
-  series on two APU and two discrete-GPU systems. His report does not
-  identify an execution of these two KUnit cases. [Submission
-  headers](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260916175301.368306-64-george.zhang@amd.com/T/) · [Tester’s
-  report](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151754.html)
-- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
-  original submission describes the warnings. An independent incident
-  report and affected-user count remain unverified.
-- **4.4 Record:** Patches 43–50 address warnings in other AMD display
-  tests. The cover letter groups them with the writeback change. This
-  patch can be applied independently. [Series cover
-  letter](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151503.html)
-- **4.5 Record:** I found no stable nomination or objection in the
-  retrieved discussion. Direct Lore searches were inaccessible, one
-  `lei` query exhausted temporary storage, and the stable-list retry
-  timed out. Indexed searches found no matching stable-specific
-  discussion. Archive coverage remains incomplete.
+- **5.1 Record:** No function changes. With semcode unavailable, I used
+  `git grep` and read the definitions and call sites for the table’s
+  consumer, `find_edp_panel()`, and its caller,
+  `generic_edp_panel_probe()`.
+- **5.2 Record:** The generic path runs from
+  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
+  panel` firmware node, then through `generic_edp_panel_probe()` to
+  `find_edp_panel()`. The platform probe explicitly skips the generic
+  match. [Driver probe paths](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:2239)
+- **5.3 Record:** The generic probe powers the panel, reads the EDID
+  base block, extracts the ID, and looks up the table.
+  `find_edp_panel()` tries identity matching first, then vendor/product
+  ID. Thus the numeric ID suffices even without a matching monitor-name
+  descriptor. [Table lookup](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID match
+  implementation](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
+- **5.4 Record:** Device probing reaches the warning. Later,
+  `panel_edp_prepare_once()` enforces the minimum interval since power-
+  off, and `panel_edp_enable()` consumes the enable delay. This explains
+  why the fallback matters during display power transitions. I found no
+  direct unprivileged syscall trigger for the identification path.
+  [Power-on wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:462) · [Enable delay](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:562)
+- **5.5 Record:** Nearby BOE models NT140WHM-T05 (`0x0b85`) and
+  NV140FHM-N40 (`0x0c6f`) already use this exact profile. Other BOE rows
+  use different delays, which makes the exact product match important.
+  [BOE table entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:2067)
 
-### Phase 5 — Call paths
-
-- **5.1 Record:** The only modified functions are
-  `dm_test_wb_get_modes_returns_modes()` and
-  `dm_test_wb_get_modes_bounded_by_max()`.
-- **5.2 Record:** `git grep` found both registered as `KUNIT_CASE`
-  entries in the `amdgpu_dm_wb` suite. KUnit dispatches them through
-  `test_case->run_case(test)`. [Suite registration](/home/sasha/linux-cv
-  e/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:419)
-  · [KUnit dispatch](/home/sasha/linux-cve/lib/kunit/test.c:435)
-- **5.3 Record:** Each case allocates a mock DRM device and virtual
-  connector, then invokes the writeback callback directly. The callback
-  enumerates modes through `drm_add_modes_noedid(connector, 3840,
-  2160)`.
-- **5.4 Record:** The normal DRM `GETCONNECTOR` path takes
-  `mode_config.mutex` before calling `fill_modes` for a forced probe.
-  The probe helper reaches the driver’s `get_modes` callback with that
-  locking contract. The verified unlocked path is the KUnit invocation.
-  [Connector ioctl](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_connector.c:3545) · [Probe
-  helper](/home/sasha/linux-cve/drivers/gpu/drm/drm_probe_helper.c:568)
-- **5.5 Record:** A nearby DRM client modeset test already locks around
-  probing and unlocks before its assertion. Sibling upstream commit
-  `c7a6a646807b3` uses the same mutex around mode insertion in AMD
-  connector tests. [Local DRM test precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/tests/drm_client_modeset_test.c:110)
-
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The top-level Makefile agrees. The unlocked calls are
-  present at lines **276** and **311**. [First call](/home/sasha/linux-c
-  ve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c:276
-  ) · [Second call](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/am
-  dgpu_dm/tests/amdgpu_dm_wb_test.c:311)
-- **6.2 Record:** The target file matched `HEAD`. Piping the upstream
-  diff into `git apply --check --verbose` succeeded for **both hunks**,
-  each with a −145-line offset. No backport adjustment is needed.
-  Initial temporary-filesystem errors interrupted several read-only
-  commands. The tree, history, and applicability checks succeeded on
-  retry.
-- **6.3 Record:** The path-limited warning and mutex history search
-  found no equivalent fix. Direct inspection confirmed both callers
-  still omit the lock and the DRM core still checks it.
+  `1a0388846138`. The Makefile confirms `7.3.6`. `git grep` at `HEAD`
+  found neither `0x38ea` nor `NV140FHM-T0A` in the driver. The generic
+  fallback is present. [Kernel version](/home/sasha/linux-
+  cve/Makefile:2)
+- **6.2 Record:** The original diff passed `git apply --check --index`
+  without adjustment. I also applied it to a temporary copy of the local
+  source. A before/after check using the submitted EDID found zero
+  matching rows before and one afterward. The patched driver object
+  compiled against the prepared v7.3.6 tree with OF and DP AUX enabled
+  for that compilation, since the workspace `.config` disables OF.
+  Inspection of the compiled table confirmed exactly one encoded
+  `0x09e538ea` entry pointing to `NV140FHM-T0A` and the expected
+  200/500/50 ms profile. This was an object build and data check,
+  without a hardware run.
+- **6.3 Record:** A path-limited history search for the model and ID
+  found no equivalent fix. Direct table inspection confirms the missing
+  match. The tracked driver source remained unchanged during
+  verification.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL for this change.** It touches the AMD
-  Display Core writeback unit tests. Kbuild gates the test object on
-  `CONFIG_DRM_AMD_DC_KUNIT_TEST`, which depends on AMD DC, KUnit,
-  debugfs, and DRM KUnit helpers. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/Kconfig:68) · [Test
-  Makefile](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:27)
-- **7.2 Record:** The latest 20 path-limited AMD display commits show
-  active development, including writeback, tracing, connector, and
-  display-timing fixes. The local writeback test file itself has five
-  commits in its history.
+- **7.1 Record:** **PERIPHERAL** by reach. This change affects a
+  specific display panel handled by `CONFIG_DRM_PANEL_EDP`. The driver
+  depends on OF, backlight support, and power management. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/Kconfig:1248)
+- **7.2 Record:** `git log -20` limited to `drivers/gpu/drm/panel/`
+  shows active maintenance, including device additions, delay
+  corrections, and a November dependency fix.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is people running the AMD
-  display KUnit suite on a kernel built with its dependencies. The
-  checkout’s current `.config` disables both KUnit and AMDGPU. I did not
-  run the suite locally.
-- **8.2 Record:** Either test reaches the warning when enumeration
-  successfully creates a mode. It requires no competing thread or
-  unusual timing. I found no ordinary unprivileged DRM operation that
-  invokes either test case.
-- **8.3 Record:** **MEDIUM** with default warning handling, because the
-  test emits a kernel warning for each added mode. **CRITICAL to the
-  test kernel** when `panic_on_warn=1`, because the warning handler
-  calls `panic()`. This conditional consequence is verified in code. An
-  observed panic, production display failure, or data loss was not
-  established. [Warning handler](/home/sasha/linux-
-  cve/kernel/panic.c:528)
-- **8.4 Record:** Benefit is concrete for stable test runs, particularly
-  those configured to stop at the first warning. Risk is very low
-  because the change takes the existing mutex in two mock-device tests,
-  with the same lock boundaries used by DRM probing.
+- **8.1 Record:** The affected population is systems using the BOE
+  NV140FHM-T0A through the generic eDP driver. The match is specific to
+  BOE product `0x38ea`.
+- **8.2 Record:** The condition is deterministic when generic probe
+  successfully reads that EDID. The warning occurs at probe. Subsequent
+  power transitions use the selected timing values. The 500 ms
+  `unprepare` value is a **minimum interval since power-off**, so the
+  change does not imply a fixed 1.5-second saving on every resume.
+- **8.3 Record:** **MEDIUM** severity. The code establishes a kernel
+  warning and unnecessarily conservative delays for a known panel. Probe
+  continues. A display outage, data loss, or security impact is
+  unverified.
+- **8.4 Record:** **Moderate benefit for affected hardware, low
+  regression risk.** The row removes a predictable warning and reduces
+  the configured enable wait from 200 to 50 ms. Exact-ID matching
+  confines the timing change. On-device verification of those waits is
+  the remaining material uncertainty.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis and stable criteria
 
-- **9.1 Record:** Evidence for backporting includes the warning in this
-  checkout, the direct trigger, the established locking contract,
-  independent review, and clean application. The principal limitation is
-  test-only reach. Case-specific runtime results, a complete revision
-  history, and exhaustive stable-list coverage remain unverified.
-- **9.2 Record:** I checked the local stable rules and applied the
-  requested criteria. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** The evidence for backporting is the checksummed EDID,
+  the verified local warning path, the existing timing profile,
+  subsystem review, clean application, and compiled-table check. The
+  limitations are the lack of a documented hardware timing test and the
+  absence of a reported severe failure. Wider stable-list history is
+  inconclusive.
+- **9.2 Record:** The requested criteria evaluate as follows.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Both lock pairs satisfy the
-  exact DRM check. The commit carries review and testing trailers, with
-  testing documented at series level. |
-  | Fixes a real bug affecting users | PASS | Running either affected
-  KUnit case exercises an unlocked caller on this tree. |
-  | Important issue | PASS | Repeated kernel warnings can terminate a
-  warning-fatal test run. |
-  | Small and contained | PASS | Four additions in two functions in one
-  test file. |
-  | No new features or APIs | PASS | Uses the existing mutex around
-  existing calls. |
-  | Applies to the local tree | PASS | Both upstream hunks passed `git
-  apply --check`. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS for the ID mapping | The submitted
+EDID resolves to the intended row and profile in the compiled object.
+Physical timing remains unverified. |
+| Fixes a real issue affecting users | PASS | The local driver warns and
+selects fallback waits for this identifiable panel. |
+| Fixes a serious failure | FAIL | The verified effects are a warning
+and longer delays. |
+| Small and contained | PASS | One row, one file, zero deletions. |
+| No new feature or API | PASS | Uses the existing device table,
+matching logic, and timing profile. |
+| Applies to this tree | PASS | Clean index applicability check and
+successful patched-object build. |
 
-- **9.3 Record:** No device-ID, quirk, DT, build, or documentation
-  exception applies.
-- **9.4 Record:** Backport `47a84adcade0` as written. It removes a
-  verified source of kernel warnings from v7.3.6 test runs at very low
-  regression risk.
+- **9.3 Record:** The **device-ID exception** applies directly. The
+  checked-out stable rules explicitly accept a patch that “just add[s] a
+  device ID.” [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The verified device identity, concrete improvement to
+  probe behavior, and isolated one-line change justify the backport to
+  v7.3.6.
 
 **YES**
 
- .../gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c   | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
-index 3454cf3714148..5cc8e35e70110 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_wb_test.c
-@@ -273,7 +273,9 @@ static void dm_test_wb_get_modes_returns_modes(struct kunit *test)
- 	drmm_connector_init(drm, connector, &dm_wb_test_connector_funcs,
- 			    DRM_MODE_CONNECTOR_VIRTUAL, NULL);
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index bfb49b647b961..b66751df502c4 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2084,6 +2084,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3879, &delay_200_500_e80, "NT116WHM-N21"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388b, &delay_200_500_e80, "NV116FH1-M31"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
  
-+	mutex_lock(&drm->mode_config.mutex);
- 	count = amdgpu_dm_wb_connector_get_modes(connector);
-+	mutex_unlock(&drm->mode_config.mutex);
- 
- 	/* drm_add_modes_noedid should return at least one mode */
- 	KUNIT_EXPECT_GT(test, count, 0);
-@@ -308,7 +310,9 @@ static void dm_test_wb_get_modes_bounded_by_max(struct kunit *test)
- 	drmm_connector_init(drm, connector, &dm_wb_test_connector_funcs,
- 			    DRM_MODE_CONNECTOR_VIRTUAL, NULL);
- 
-+	mutex_lock(&drm->mode_config.mutex);
- 	amdgpu_dm_wb_connector_get_modes(connector);
-+	mutex_unlock(&drm->mode_config.mutex);
- 
- 	/* All modes must fit within 3840x2160 */
- 	list_for_each_entry(mode, &connector->probed_modes, head) {
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1132, &delay_200_500_e80_d50, "N116BGE-EA2"),
 -- 
 2.53.0
 
