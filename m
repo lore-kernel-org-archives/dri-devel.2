@@ -2,49 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A0C606A69A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415D560A2634
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+lFJCBs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kek3I/R8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B93D410F80C;
-	Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F5BA10F7CA;
+	Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 07A7E10F7CA
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 96AC410F7CA;
+ Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E3F2445117;
- Mon, 21 Dec 2026 17:13:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7121F000DB;
- Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7CC96451D7;
+ Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8365E1F00AE7;
+ Mon, 21 Dec 2026 17:14:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873232;
- bh=Y+6aBhupOvrOXdzqhl5doeNX612K94ZN0HW9rkLDLm4=;
+ s=k20260515; t=1797873256;
+ bh=Z52cyRito3jBBF0f6ykYH/w8oU4HNcRGqkSGToPLSUU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=a+lFJCBsaOiUlQagxq6QG4Y9N87NDNtw4V97u1XG1UoMEaXIGsaTysuTwIEvoyRDe
- IHunP9mPQw6hsBwXgYzxFS+l8HKzuvlCxYI7o4iQfS39f/xML/EDprzEGpZn6Jd07n
- GMXtCaUzwjYu8ZaUW+rb1CsbQQ5JRLtDJlcAXshbTAzWgVRa+pMd47PPKNmQyeIngE
- Jem9grmpDbTc645r9FLytNsihUmOtI9hi+LYg/hDZzTV4B3wb2/507m5AiCVhzLZRD
- ZT50ZieR/g9I2Q7xyQ8huvXlOrsPlkubbt3SFzrKWgSfyD4dJTZ1StwyDFLN/+2Q3D
- 6IC1rN7ePpURw==
+ b=Kek3I/R8b1GbGGyoospsB5nYoQhfg7bJewCyW7dk+ilc0OMjE35qZc4Z9cqwSQQ4x
+ 9TOgFQDrFIEqW+iLgwNq8NfwarNyq7uZENhw/aBbqztESR81KQGhEuTR+xrhqcOOVd
+ othaHuWpvZ3CXnsqUlpCnFFI1Y9ZNsZpRVZiRj6EA7SlvyJq+nM4Gwvgu36TPl/VEX
+ 7UknHrFGAFMcXmZRypXbzgUoKpNEWXiadxQBJ9pdbwRvt1NIlv4FsBhZB4x4IpUwWI
+ V9PxX/VSMveqbLFKgDYojff9GFvaQfSsc+Wk+Y86azKkc84gKdQQ39mNQwTu7cqsaH
+ x3ZzULeruoPSg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Raag Jadav <raag.jadav@intel.com>, Riana Tauro <riana.tauro@intel.com>,
- Sasha Levin <sashal@kernel.org>, airlied@gmail.com, daniel@ffwll.ch,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/xe/ras: Validate sysctrl response
-Date: Mon, 21 Dec 2026 11:48:55 -0500
-Message-ID: <20261221171316.1184659-20-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdgpu/sdma: Fix executing duplicate
+ commands after recovery on SDMA v4.4.2
+Date: Mon, 21 Dec 2026 11:49:07 -0500
+Message-ID: <20261221171316.1184659-32-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,418 +63,503 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Raag Jadav <raag.jadav@intel.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit 948eee331bef0c5245bd3c44a6ed99401b8bcca7 ]
+[ Upstream commit 0518c66cf841f5f701143ffa72840ad367838490 ]
 
-Validate errors raised by sysctrl firmware instead of blindly trusting
-them.
+SDMA v4.4.2 had a custom recovery implementation that
+tried to keep ring contents and restore the rptr after
+an SDMA soft reset. Later it was changed to use the
+more common amdgpu_sdma_reset_engine() implementation.
 
-Signed-off-by: Raag Jadav <raag.jadav@intel.com>
-Reviewed-by: Riana Tauro <riana.tauro@intel.com>
-Link: https://patch.msgid.link/20260722143142.675658-1-raag.jadav@intel.com
-Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+Currently, SDMA v4.4.2 may execute some commands twice
+after a recovery:
+
+1. From the old ring buffer contents at the restored rptr
+2. From the contents restored by amdgpu_sdma_reset_engine()
+   that calls the ring reset helper functions.
+
+Fix that by removing the code that restores rptr.
+This is not needed anymore because amdgpu_sdma_reset_engine()
+already saves and restores the contents of both the SDMA gfx
+and paging rings, so there is no need to do anything extra.
+
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The sysctrl severity and component fields are trusted on the PCI error
-path in v7.3.6, and an out-of-range value takes the default recovery
-action: wedge the GPU and request a slot reset. This patch skips those
-records. The code it changes is in this tree, and the change is small
-enough to take.
+**Backport `0518c66cf841` to the checked-out Linux v7.3.6 tree.** Its
+SDMA v4.4.2 recovery path can restart a ring at its saved read pointer,
+exposing old commands to hardware, while the common reset code
+independently saves and re-emits pending work. The patch removes the
+hardware replay path. It applies cleanly, both affected C files compile,
+and a mocked-register test confirms that both rings restart empty.
+Recovery on affected hardware remains unverified.
 
-## Phase 1: Commit message
+## Verification
 
-**Step 1.1:** Record: [drm/xe/ras] [Validate] [reject sysctrl firmware
-error records whose severity or component is not a defined enum value]
+### Phase 1 — Commit message
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Raag Jadav <raag.jadav@intel.com> (author)
-- Reviewed-by: Riana Tauro <riana.tauro@intel.com>
-- Link:
-  https://patch.msgid.link/20260722143142.675658-1-raag.jadav@intel.com
-- Signed-off-by: Riana Tauro <riana.tauro@intel.com> (committer)
-- No Fixes:, Reported-by:, Tested-by:, or Cc: stable. That absence is
-  expected for this review and is not a reason to reject the patch.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | **Subsystem** `drm/amdgpu/sdma`. **Verb** `Fix`. The
+stated intent is to prevent duplicate command execution after SDMA
+v4.4.2 recovery. A path-limited subject search identified upstream
+commit `0518c66cf841f5f701143ffa72840ad367838490`. |
+| 1.2 Tags | `git show` found exactly two trailers. `Signed-off-by:
+Timur Kristóf <timur.kristof@gmail.com>` and `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. There is no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 Body | The author identifies two sources for the same work:
+commands exposed by restoring the old read pointer and commands restored
+by `amdgpu_sdma_reset_engine()`. The reported symptom is duplicate
+execution. The message identifies the SDMA IP version and gives no
+kernel release, crash trace, user report, or reproduction procedure. |
+| 1.4 Hidden fix | This is an explicit correctness fix. Removing
+`cached_rptr` matters because that field controls where hardware resumes
+consuming commands. |
 
-**Step 1.3:** Record: The body is one sentence: firmware-reported errors
-are validated instead of being trusted. No crash trace, no version
-range, no reproducer. The failure mode is in the code, not the message.
-v2 changelog on lore (not in the committed message): "Continue invalid
-uncorrectable error case (Riana)" and rename error to counter.
+### Phase 2 — Diff
 
-**Step 1.4:** Record: This is a bug fix written as validation. It stops
-illegal firmware enums from selecting a recovery action or from being
-reported as a successful counter read or clear.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` gave `amdgpu_ring.c` **+0/−2**,
+`amdgpu_ring.h` **+0/−2**, and `sdma_v4_4_2.c` **+14/−62**. Total
+**+14/−66**. The patch changes five functions and removes one private
+structure member. |
+| 2.2 Hunk behavior | `amdgpu_ring_init()` drops the cache initializer,
+and `struct amdgpu_ring` drops the field. `sdma_v4_4_2_stop_queue()`
+stops sampling the read pointers. Both `gfx_resume()` and
+`page_resume()` lose the `restore` argument and set software WPTR and
+both halves of hardware RPTR/WPTR to zero. `inst_start()` calls the
+revised functions and retains its own `restore` flag for firmware
+handling. Normal initialization already used zero pointers. |
+| 2.3 Mechanism | On the old non-guilty path, resume programs the cached
+RPTR and then publishes the retained software WPTR. If those positions
+enclose pending packets, hardware can consume the old interval. Starting
+with equal zero pointers removes that interval before the common helper
+publishes recovery work. [GFX resume](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:713) · [Paging
+resume](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:805) |
+| 2.4 Quality | The patch removes one recovery mechanism without adding
+allocation, locking, or a userspace interface. One minor defect is
+verifiable: `kernel-doc` reports the obsolete `@restore` parameter
+description on `sdma_v4_4_2_page_resume()`. Removing that comment line
+would resolve the warning. |
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-**Step 2.1:** Record: `drivers/gpu/drm/xe/xe_ras.c` only. About +30
-lines. New helper `ras_counter_is_valid()`. Call sites:
-`xe_ras_counter_threshold_crossed()`, `get_counter()`,
-`xe_ras_process_errors()`, `xe_ras_clear_counter()`. Single-file,
-surgical.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Targeted `git blame` attributed the field
+and initializer to `4d3c4f4f7f22`, and the cached-pointer recovery to
+`fdbfaaaae06b`, first released in v6.15. The commit that created the
+overlap was **`59c66cc3605c`**, which added common backup and re-
+emission around the existing backend reset. `git show` confirmed the
+change. `git merge-base --is-ancestor` placed it in v7.3-rc1 and HEAD,
+after v7.2. |
+| 3.2 Fixes target | No `Fixes:` target was supplied. The attribution
+above comes from the affected lines and the introducing diff. |
+| 3.3 File history | The last 20 changes to the touched files included
+queue-reset, fence, RAS, and initialization work. The candidate follows
+`088c6a324d9f` and `5992cc68111b`, which remove unused SDMA callbacks.
+Neither supplies a function or field required by this fix. |
+| 3.4 Author | Path-limited author history shows Timur Kristóf
+contributed other AMDGPU recovery changes, including `5e996008db321` and
+`752480ad62964`. The local `MAINTAINERS` lists Alex Deucher and
+Christian König for AMDGPU. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:22684) |
+| 3.5 Prerequisites | `0c3c2e334c4f` supplies the caller-handling
+argument, and the v4.4.2 callback passes `false`, enabling common
+kernel-ring handling. Both that commit and `59c66cc3605c` are ancestors
+of HEAD. The candidate builds independently of the surrounding series. |
 
-**Step 2.2:**
-- New helper: severity must lie in `[XE_RAS_SEV_NOT_SUPPORTED+1,
-  XE_RAS_SEV_MAX)` and component in `[XE_RAS_COMP_NOT_SUPPORTED+1,
-  XE_RAS_COMP_MAX)`. `in_range(val, start, len)` is `(val - start) <
-  len`, so legal severities are 1..3 (correctable, uncorrectable,
-  informational) and legal components are 1..6 (device memory through
-  SoC internal). Zero and anything past the enum are rejected, with
-  `xe_err`.
-- Threshold event: invalid counters are not logged as detections. Log-
-  only path.
-- `get_counter()` / `xe_ras_clear_counter()`: invalid echoed class
-  returns `-EBADMSG` instead of success.
-- `xe_ras_process_errors()`: invalid records are skipped with `continue`
-  instead of falling into the switch.
+### Phase 4 — Mailing lists
 
-**Step 2.3:** Record: Logic bug, firmware input not checked before it
-selects a recovery action. `sev_to_str()` and `comp_to_str()` already
-clamp `>= MAX` to "Not Supported", so the string tables are not an out-
-of-bounds bug. The switch is the bug:
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c 0518c66cf841` matched patch
+3/9 by patch ID. `b4 dig -a` found September 1, 4, and 8 postings. The
+cover letters identify them as v2, v3, and v4. This fix entered in v2.
+The v3 correction concerned another patch’s paging scheduler, and v4
+added a ring-clearing helper. The matching submission is v4, the latest
+revision found. [Matched submission](https://lore.kernel.org/amd-
+gfx/20260908181052.381126-4-timur.kristof@gmail.com/) · [Revision
+history](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150975.html) |
+| 4.2 Review | `b4 dig -w` confirmed delivery to `amd-gfx`, both listed
+maintainers, and other AMDGPU developers. Deucher gave the v2 series his
+review subject to correcting patch 7 and later confirmed upstream
+acceptance of v4. I found no objection specific to patch 3. [Maintainer
+review](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150664.html) · [Final series
+reply](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151212.html) |
+| 4.3 Bug report | The submission describes the defect directly. I found
+no separate reporter, hardware test result, incident count, or confirmed
+crash attributable to this patch. [Patch thread](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20260908181052.381126-4-timur.kristof@gmail.com/T/) |
+| 4.4 Related patches | Patch 4 removes the remaining guilty-queue
+tracking. Patches 5–6 add a helper and clear stale ring contents more
+broadly. Those are related follow-ups. Patch 3 independently prevents
+this backend from publishing the saved interval. [Series
+contents](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150975.html) · [Ring-clearing follow-
+up](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150977.html) |
+| 4.5 Stable discussion and access limits | Direct lore requests
+returned HTTP 403, and `b4 dig -m` failed with HTTP 503. I read the
+discussion through archive mirrors. Both a stable-list mirror and the
+Mail Archive returned no match for the exact subject phrase. A separate
+stable nomination or objection remains unverified. |
 
-```428:441:drivers/gpu/drm/xe/xe_ras.c
-                        switch (component) {
-                        case XE_RAS_COMP_CORE_COMPUTE:
-                                action =
-handle_core_compute_errors(arr);
-                                break;
-                        case XE_RAS_COMP_SOC_INTERNAL:
-                                action = handle_soc_internal_errors(xe,
-arr);
-                                break;
-                        case XE_RAS_COMP_DEVICE_MEMORY:
-                                action = handle_device_memory_errors(xe,
-arr);
-                                break;
-                        default:
-                                /* For any other component, reset */
-                                action = XE_RAS_RECOVERY_ACTION_RESET;
-                                break;
-                        }
-```
+### Phase 5 — Code semantics
 
-Component 0 (`XE_RAS_COMP_NOT_SUPPORTED`) and any component `>=
-XE_RAS_COMP_MAX` hit `default` and request a reset. The highest action
-wins, so one illegal record overrides a recoverable error in the same
-reply. Severity is not consulted before that switch, so a garbage
-severity with a real component is still acted on.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Semcode was unavailable. Diff headers and source
+inspection identified `amdgpu_ring_init()`, `sdma_v4_4_2_gfx_resume()`,
+`sdma_v4_4_2_page_resume()`, `sdma_v4_4_2_inst_start()`, and
+`sdma_v4_4_2_stop_queue()`. |
+| 5.2 Callers | The common ring initializer has 76 call sites in 66
+AMDGPU functions. The two relevant calls are in `sdma_v4_4_2_sw_init()`.
+`inst_start()` calls both resume helpers and is called by hardware
+initialization, XCP resume, and queue recovery. The common engine reset
+calls `stop_queue()` through `stop_kernel_queue`. [Ring
+initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1496) · [Callback
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1342) |
+| 5.3 Callees | The resume helpers program pointer registers and publish
+WPTR through their ring-specific setters. The common reset calls
+`amdgpu_ring_reset_helper_begin()` before stopping the queues and
+`amdgpu_ring_reset_helper_end()` after restarting them. The latter tests
+the ring and selectively re-emits backed-up packets according to fence
+state. With a page queue, the common code calls the start callback for
+each ring, and each callback restarts the same SDMA instance. [Engine
+reset](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c:568) · [Reset
+helpers](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c:915) · [Fence
+replay](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c:715) |
+| 5.4 Reachability | `AMDGPU_CS` permits render-node submissions. A
+scheduled SDMA job that times out can reach `amdgpu_job_timedout()` →
+`amdgpu_ring_reset()` → `sdma_v4_4_2_reset_queue()` →
+`amdgpu_sdma_reset_engine(..., false)`. This path checks recovery
+enablement and per-queue reset support. KFD hung-queue recovery also
+calls the engine helper with `false`. [IOCTL
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:3089) · [Timeout
+path](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c:133)
+· [KFD caller](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2620) |
+| 5.5 Similar patterns | A DRM-wide `git grep` found `cached_rptr` only
+in its declaration, initializer, and this SDMA backend. Other engines
+also use the common reset helpers. The field removal therefore has a
+narrow behavioral scope despite its location in a shared header. |
 
-**Step 2.4:** Record: The range check matches the enums in this file. v2
-skips the bad record and keeps walking the rest, which is what the
-reviewer asked for. Bad length and command failure still return
-`XE_RAS_RECOVERY_ACTION_RESET`. Defined-but-unhandled components (PCIe,
-fabric, reserved) still take the reset default; only 0 and out-of-range
-values change. No new API, no locking change. Regression risk is limited
-to ignoring a record whose class is illegal during AER, which is the
-point of the patch.
+### Phase 6 — Checked-out tree
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The Makefile confirms `7.3.6`. Both the cached-pointer
+resume code and the common gfx/paging replay calls are present. [Backend
+reset](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1680) · [Common
+reset](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c:553) |
+| 6.2 Applicability and tests | `git apply --check --verbose` accepted
+every hunk with line offsets only. In a temporary source tree, I applied
+the candidate and built `amdgpu_ring.o` and `sdma_v4_4_2.o` with
+`CONFIG_DRM_AMDGPU=m`. A separate test executed the patched gfx and page
+resume functions and their WPTR setters with mocked registers. All four
+ring/register-or-doorbell combinations passed from nonzero initial
+pointer state. The checkout’s tracked driver files stayed unmodified. |
+| 6.3 Related local fixes | `56b2b97e7893` prevents generic replay of an
+empty fence interval. `6b6c4fab8815` preserves pending work when a ring
+has no guilty fence. Inspection of both changes confirms that neither
+removes the backend’s cached-RPTR writes. They address different parts
+of recovery. |
 
-**Step 3.1:** Record: `sev_to_str()` / `comp_to_str()` came from
-`d34b42ffb1dd1` (2026-04-30, "drm/xe/ras: Introduce correctable error
-handling"). The unvalidated switch is in code added by the sysctrl
-error-query series (`d9732e498f5fc`, 2026-07-15, and follow-ups).
-`ras_counter_is_valid()` is not in this tree.
+### Phase 7 — Subsystem
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The missing check
-is original to the sysctrl RAS parser, not a later regression.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** The backend controls
+DMA command execution. Hardware discovery selects it for SDMA IP 4.4.2,
+4.4.4, and 4.4.5. This is a shared backend within AMDGPU. [IP
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:2836) |
+| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
+command submission, fences, memory management, and hardware recovery.
+Blame and release ancestry date this particular interaction more
+precisely than subsystem activity alone. |
 
-**Step 3.3:** Record: Recent history of `xe_ras.c` is the feature itself
-(correctable errors, get/clear counter, probe query, SoC and device-
-memory handling, GPU health, AER init) plus `3799dc5d77855` ("Fix boot-
-time ras error processing", cherry-picked). No earlier version of this
-validation. Standalone; v2 of a one-patch series.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Raag Jadav is the author of the correctable-error
-introduction and the boot-time fix. Riana Tauro wrote most of the
-sysctrl RAS paths and both reviewed and applied this patch. Maintainer-
-level review for this code.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the affected AMDGPU backend on hardware
+supporting the relevant recovery path. The paging path additionally
+requires `has_page_queue`. The common engine helper rejects SR-IOV VFs.
+[Reset capability checks](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:2344) |
+| 8.2 Trigger | Recovery must restart an engine with pending commands in
+an old ring interval. Ordinary submissions can supply the work. Incident
+frequency and an unprivileged user’s ability to force this condition
+were not established. |
+| 8.3 Severity | **HIGH for command-execution correctness.** The failure
+is that a DMA command can run twice during recovery. Confirmed data
+corruption, a kernel crash, and a security impact remain unverified. |
+| 8.4 Trade-off | **High benefit on affected recoveries, low
+implementation risk.** The patch eliminates a specific path to stale
+work while preserving fence-aware replay. The main residual uncertainty
+is physical reset behavior. The available device reports SDMA 6.1.0, so
+the local tests cover pointer programming, not an affected GPU reset. |
 
-**Step 3.5:** Record: No prerequisite commit. `in_range()` is already in
-`include/linux/minmax.h`, and this file reaches it through `linux/pci.h`
-→ `linux/interrupt.h` → `linux/kernel.h`. The four functions in the diff
-match this tree. Applies on its own.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The strongest evidence for backporting is the
+coexistence of both mechanisms in v7.3.6, their verified ordering, and
+the clean standalone application and build. The qualifications are the
+absence of an affected-hardware test, a kernel-doc warning, and the
+default diff length. Frequency and downstream damage remain unknown.
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` could not be used. The msgid thread is
-https://lore.kernel.org/intel-
-xe/20260722143142.675658-1-raag.jadav@intel.com/ . It is `[PATCH v2]`.
-v2 changes were "continue on invalid uncorrectable error" and the
-counter rename, both from Riana. No NAK. KUnit CI passed. Xe.CI.BAT
-passed. Xe.CI.FULL reported one possible regression, `igt@xe_pmu@all-fn-
-engine-activity-load` on one BMG shard. That test does not call this RAS
-parser. Riana pushed the patch to drm-xe-next on 2026-08-03 anyway.
+**9.2 Record:**
 
-**Step 4.2:** Record: To: intel-xe@lists.freedesktop.org. Cc: Riana
-Tauro, who reviewed it and pushed it. No broader drm-misc stable
-nomination in the thread.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** for the pointer change | Both
+modified objects compile. The mocked-register test verifies the empty-
+ring starting state on both queues. |
+| Fixes a real bug | **PASS** | The backend exposes old pending packets
+while common recovery owns command replay. |
+| Important issue | **PASS** | Duplicate DMA command execution is a
+functional recovery error. |
+| Small and contained | **FAIL** on the literal documented size limit |
+The change is functionally contained and totals 80 added/deleted lines.
+The default unified diff has 163 lines including context, above the
+documented 100. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| No new feature or public API | **PASS** | Removes private state and
+arguments from static driver functions. |
+| Applies to this tree | **PASS** | Clean apply, successful object
+builds, and no missing replay prerequisite. |
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report. The bug is
-from code review of the new firmware parser.
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies. This qualifies on the technical merit
+of the recovery fix.
 
-**Step 4.4:** Record: Single patch, not part of a multi-patch series.
-Nothing else is required for the validation to work.
-
-**Step 4.5:** Record:
-`https://lore.kernel.org/stable/?q=drm/xe/ras+Validate+sysctrl` returned
-HTTP 404. No stable-list discussion was found. UNVERIFIED whether anyone
-later asked for or rejected a stable backport.
-
-## Phase 5: Call chains
-
-**Step 5.1:** Record: `ras_counter_is_valid` (new),
-`xe_ras_counter_threshold_crossed`, `get_counter`,
-`xe_ras_process_errors`, `xe_ras_clear_counter`.
-
-**Step 5.2:** Record:
-- `xe_ras_process_errors()` is called from `xe_pci_error_mmio_enabled()`
-  (`drivers/gpu/drm/xe/xe_pci_error.c`), which maps the action onto PCI
-  AER results, and from `xe_device` probe
-  (`drivers/gpu/drm/xe/xe_device.c:1149`), which ignores the return
-  value.
-- `RESET` in the AER path calls `prepare_device_for_reset()`: set the
-  wedged flag, wedge every GT, `pci_disable_device()`, return
-  `PCI_ERS_RESULT_NEED_RESET`. Slot reset then removes and reprobes the
-  device. VRAM is lost.
-- `xe_ras_get_counter()` / `xe_ras_clear_counter()` are used by
-  `drivers/gpu/drm/xe/xe_drm_ras.c` for userspace DRM RAS counter query
-  and clear.
-- `xe_ras_counter_threshold_crossed()` is called from
-  `xe_sysctrl_event()` on a threshold event. Logging only.
-
-**Step 5.3:** Record: The parser sends `XE_SYSCTRL_CMD_GET_SOC_ERROR`,
-`GET_COUNTER`, and `CLEAR_COUNTER` through the sysctrl mailbox. Recovery
-handlers read the detail payload only after the component switch.
-Invalid classes never reach `handle_core_compute_errors()`,
-`handle_soc_internal_errors()`, or `handle_device_memory_errors()`.
-
-**Step 5.4:** Record: Reachable when `xe->info.has_sysctrl` is set. In
-this tree that flag is set only for Crescent Island (`cri_desc` in
-`xe_pci.c`), which also has `require_force_probe`. SR-IOV VFs force
-`has_sysctrl` off. An unprivileged user does not inject the firmware
-bytes. A user of that GPU can hit the path through a real PCI error, a
-sysctrl event, or a DRM RAS query. The destructive outcome is the AER
-path.
-
-**Step 5.5:** Record: The same file already rejects a bad response
-length, a bad command status, and an out-of-range GPU health value.
-Severity and component were the gap. No sibling driver has this struct.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (Makefile `7.3.6`,
-tagged 2026-11-23). `v7.3` is 2026-10-18. `xe_ras.c` and the four
-unvalidated sites are present. `ras_counter_is_valid` is absent. The bug
-is in this tree. Sysctrl RAS entered before the 7.3 release
-(April–August 2026 commits are ancestors of HEAD).
-
-**Step 6.2:** Record: The pre-change function bodies match the patch
-context. Expected to apply cleanly. `in_range()` is already visible to
-this file.
-
-**Step 6.3:** Record: `git log --grep` was not run tree-wide. A subject
-search limited to `drivers/gpu/drm/xe/` found no "Validate sysctrl"
-commit. No other fix for this check is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM Xe RAS, Intel GPU driver. Criticality:
-IMPORTANT for users of that GPU, not core kernel. Only Crescent Island
-enables the firmware path, and only with force-probe.
-
-**Step 7.2:** Record: The file was added in 2026 and was still growing
-through the 7.3 cycle. Active new code, not a long-stable subsystem. The
-bug has been present since the parser landed, which is inside this
-release's history.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and platform-specific. Crescent
-Island with sysctrl, force-probe. Not every Xe GPU.
-
-**Step 8.2:** Record: Trigger is a sysctrl reply whose severity or
-component is 0 or past the enum, during PCI AER `mmio_enabled`, a
-counter query/clear, or a threshold event. Realistic for a new firmware
-mailbox (zeroed record, `NOT_SUPPORTED`, or a bad byte). Not a userspace
-memory-corruption primitive. Timing is not required.
-
-**Step 8.3:** Record: On the AER path the failure is a device wedge and
-slot reset (VRAM lost, device removed and reprobed). Severity HIGH for
-that platform. Probe ignores the returned action, so boot does not reset
-solely because of this return value. Counter query/clear currently
-returns success for an illegal class; that is wrong telemetry, not a
-crash. Threshold handling is a log line. String indexing cannot walk off
-the arrays today.
-
-**Step 8.4:** Record: Benefit is high on the one path that consumes the
-action: an illegal class no longer forces `NEED_RESET`, and it no longer
-outranks a recoverable error in the same message. Risk is low: one
-helper, four call sites, enums already in the file, bad transport errors
-still reset. The population is narrow, but the outcome is a GPU reset.
-
-## Phase 9: Decision
-
-**Step 9.1:** For: illegal firmware class currently selects
-`XE_RAS_RECOVERY_ACTION_RESET`; AER turns that into a wedge and slot
-reset; one bad record overrides a milder action; get/clear report
-success for a class the driver does not define; the fix matches existing
-health/length checks; reviewed and applied by the RAS developer; KUnit
-and BAT passed; the code and symbols are in v7.3.6; the patch is about
-30 lines and does not add an API. Against: no user report; string tables
-were already safe; only a force-probe platform; FULL CI flagged an
-unrelated PMU test; skipping every illegal record can leave AER at
-`RECOVERED` if none of the records are valid. That last case still
-resets when the command itself fails or the length is wrong. Unresolved:
-no stable-list thread found (search URL 404).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Enum ranges match `in_range`
-   semantics checked above. Reviewed by Riana Tauro. KUnit and BAT
-   succeeded. The FULL PMU failure is not this code.
-2. Fixes a real bug that affects users? PASS. Users of this GPU in PCI
-   error recovery can have the device wedged because a firmware class
-   byte was 0 or out of range.
-3. Important? PASS. Device wedge and slot reset, with VRAM loss. Not a
-   kernel oops, and not universal, but it is a serious device failure on
-   hardware this tree already supports.
-4. Small and contained? PASS. One file, about 30 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The unvalidated functions are here;
-   `in_range` is available; no dependency is missing.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4:** Backport it to this tree. v7.3.6 contains the sysctrl RAS
-parser and does not contain the check. An unchecked severity or
-component on the PCI AER path becomes a GPU reset. The fix is the
-validation the rest of this file already applies to health and response
-length.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied commit. No Fixes,
-  Reported-by, Tested-by, or Cc: stable. Link msgid
-  `20260722143142.675658-1-raag.jadav@intel.com`.
-- [Phase 2] Read `drivers/gpu/drm/xe/xe_ras.c` handlers, the switch
-  defaulting to `XE_RAS_RECOVERY_ACTION_RESET`, and
-  `sev_to_str`/`comp_to_str` clamps. Confirmed `in_range()` in
-  `include/linux/minmax.h` is `(val - start) < len`. Enums: severity
-  valid 1..3, component valid 1..6.
-- [Phase 3] `git blame -L 130,180` and `git log --oneline -30 --
-  drivers/gpu/drm/xe/xe_ras.c`. Introducer of the strings:
-  `d34b42ffb1dd1`. No `ras_counter_is_valid` in history. Author log
-  shows Raag Jadav and Riana Tauro on this file.
-- [Phase 3] `git show 3799dc5d77855`: boot-time call was moved; it does
-  not add this validation. Probe call at `xe_device.c:1149` discards the
-  return value.
-- [Phase 4] Fetched lore thread and Riana's replies. v2, Reviewed-by,
-  pushed to drm-xe-next 2026-08-03. KUnit success, BAT success, FULL
-  failure is `igt@xe_pmu@...compute0` on shard-bmg.
-- [Phase 4] Stable-list search URL returned HTTP 404. No stable
-  discussion verified.
-- [Phase 5] Callers: `xe_pci_error.c:84` uses the action;
-  `xe_device.c:1149` ignores it; `xe_drm_ras.c` calls get/clear;
-  `xe_sysctrl_event.c:39` calls the threshold logger.
-  `prepare_device_for_reset()` wedges GTs and disables the PCI device.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Validation helper absent. Pre-
-  change functions match the diff. `has_sysctrl = true` only on Crescent
-  Island, with `require_force_probe`.
-- [Phase 6] `in_range` include path: `xe_device_types.h` includes
-  `linux/pci.h`, which includes `linux/interrupt.h`, which includes
-  `linux/kernel.h`, which includes `linux/minmax.h`.
-- [Phase 8] Failure mode verified in `ras_action_to_pci_result()`:
-  `RESET` leads to wedge plus `PCI_ERS_RESULT_NEED_RESET`. Not a NULL
-  deref and not a string-table overflow.
-- UNVERIFIED: Whether a later mainline follow-up changed this helper
-  after it was pushed. It is not in this tree, and lore shows v2 as the
-  applied revision.
+**9.4 Record:** The size excess is primarily diff context and removal of
+obsolete code. The verified recovery defect and narrow behavioral change
+justify backporting the candidate to v7.3.6.
 
 **YES**
 
- drivers/gpu/drm/xe/xe_ras.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c |  2 -
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 -
+ drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c | 76 +++++-------------------
+ 3 files changed, 14 insertions(+), 66 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index 227730193e5be..d7267a9af19de 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -156,6 +156,24 @@ static inline const char *comp_to_str(u8 component)
- 	return xe_ras_components[component];
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+index 05220a690b168..d2d360786ddfa 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -355,8 +355,6 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
+ 	ring->buf_mask = (ring->ring_size / 4) - 1;
+ 	ring->ptr_mask = ring->funcs->support_64bit_ptrs ?
+ 		0xffffffffffffffff : ring->buf_mask;
+-	/*  Initialize cached_rptr to 0 */
+-	ring->cached_rptr = 0;
  
-+static bool ras_counter_is_valid(struct xe_device *xe, struct xe_ras_error_class *counter)
-+{
-+	u8 severity = counter->common.severity;
-+	u8 component = counter->common.component;
-+
-+	if (!in_range(severity, XE_RAS_SEV_NOT_SUPPORTED + 1, XE_RAS_SEV_MAX - 1)) {
-+		xe_err(xe, "sysctrl: unexpected severity %u\n", severity);
-+		return false;
-+	}
-+
-+	if (!in_range(component, XE_RAS_COMP_NOT_SUPPORTED + 1, XE_RAS_COMP_MAX - 1)) {
-+		xe_err(xe, "sysctrl: unexpected component %u\n", component);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static struct pci_dev *find_usp_dev(struct pci_dev *pdev)
+ 	if (!ring->ring_backup) {
+ 		ring->ring_backup = kvzalloc(ring->ring_size, GFP_KERNEL);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+index 8dd016736e92f..bc9fd0f354509 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+@@ -423,8 +423,6 @@ struct amdgpu_ring {
+ 
+ 	bool            is_sw_ring;
+ 	unsigned int    entry_index;
+-	/* store the cached rptr to restore after reset */
+-	uint64_t cached_rptr;
+ };
+ 
+ #define amdgpu_ring_parse_cs(r, p, job, ib) ((r)->funcs->parse_cs((p), (job), (ib)))
+diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c b/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
+index 6fe3d3d56c406..4ad4753db0eb2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
++++ b/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
+@@ -675,12 +675,11 @@ static uint32_t sdma_v4_4_2_rb_cntl(struct amdgpu_ring *ring, uint32_t rb_cntl)
+  *
+  * @adev: amdgpu_device pointer
+  * @i: instance to resume
+- * @restore: used to restore wptr when restart
+  *
+  * Set up the gfx DMA ring buffers and enable them.
+  * Returns 0 for success, error for failure.
+  */
+-static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, bool restore)
++static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i)
  {
- 	struct pci_dev *vsp;
-@@ -327,6 +345,9 @@ void xe_ras_counter_threshold_crossed(struct xe_device *xe,
- 		severity = errors[id].common.severity;
- 		component = errors[id].common.component;
+ 	struct amdgpu_ring *ring = &adev->sdma.instance[i].ring;
+ 	u32 rb_cntl, ib_cntl, wptr_poll_cntl;
+@@ -688,7 +687,6 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
+ 	u32 doorbell;
+ 	u32 doorbell_offset;
+ 	u64 wptr_gpu_addr;
+-	u64 rwptr;
  
-+		if (!ras_counter_is_valid(xe, &errors[id]))
-+			continue;
-+
- 		xe_warn(xe, "[RAS]: %s %s detected\n",
- 			comp_to_str(component), sev_to_str(severity));
- 	}
-@@ -358,6 +379,9 @@ static int get_counter(struct xe_device *xe, struct xe_ras_error_class *counter,
- 		return -EIO;
- 	}
+ 	wb_offset = (ring->rptr_offs * 4);
  
-+	if (!ras_counter_is_valid(xe, &response.counter))
-+		return -EBADMSG;
-+
- 	common = &response.counter.common;
- 	*value = response.value;
+@@ -708,32 +706,16 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
+ 	WREG32_SDMA(i, regSDMA_GFX_RB_BASE, ring->gpu_addr >> 8);
+ 	WREG32_SDMA(i, regSDMA_GFX_RB_BASE_HI, ring->gpu_addr >> 40);
  
-@@ -422,6 +446,9 @@ enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe)
- 			component = arr->counter.common.component;
- 			severity = arr->counter.common.severity;
+-	if (!restore)
+-		ring->wptr = 0;
++	ring->wptr = 0;
  
-+			if (!ras_counter_is_valid(xe, &arr->counter))
-+				continue;
-+
- 			xe_info(xe, "[RAS]: %s %s detected\n", comp_to_str(component),
- 				sev_to_str(severity));
+ 	/* before programing wptr to a less value, need set minor_ptr_update first */
+ 	WREG32_SDMA(i, regSDMA_GFX_MINOR_PTR_UPDATE, 1);
  
-@@ -532,6 +559,9 @@ int xe_ras_clear_counter(struct xe_device *xe, u8 severity, u8 component)
+-	/* For the guilty queue, set RPTR to the current wptr to skip bad commands,
+-	 * It is not a guilty queue, restore cache_rptr and continue execution.
+-	 */
+-	if (adev->sdma.instance[i].gfx_guilty)
+-		rwptr = ring->wptr;
+-	else
+-		rwptr = ring->cached_rptr;
+-
+ 	/* Initialize the ring buffer's read and write pointers */
+-	if (restore) {
+-		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, lower_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, upper_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, lower_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, upper_32_bits(rwptr << 2));
+-	} else {
+-		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, 0);
+-		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, 0);
+-		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, 0);
+-		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, 0);
+-	}
++	WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, 0);
++	WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, 0);
++	WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, 0);
++	WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, 0);
  
- 	counter = &response.counter;
+ 	doorbell = RREG32_SDMA(i, regSDMA_GFX_DOORBELL);
+ 	doorbell_offset = RREG32_SDMA(i, regSDMA_GFX_DOORBELL_OFFSET);
+@@ -786,7 +768,7 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
+  * Set up the page DMA ring buffers and enable them.
+  * Returns 0 for success, error for failure.
+  */
+-static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i, bool restore)
++static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i)
+ {
+ 	struct amdgpu_ring *ring = &adev->sdma.instance[i].page;
+ 	u32 rb_cntl, ib_cntl, wptr_poll_cntl;
+@@ -794,7 +776,6 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
+ 	u32 doorbell;
+ 	u32 doorbell_offset;
+ 	u64 wptr_gpu_addr;
+-	u64 rwptr;
  
-+	if (!ras_counter_is_valid(xe, counter))
-+		return -EBADMSG;
-+
- 	xe_dbg(xe, "[RAS]: clear counter for %s %s\n", comp_to_str(counter->common.component),
- 	       sev_to_str(counter->common.severity));
+ 	wb_offset = (ring->rptr_offs * 4);
  
+@@ -802,26 +783,11 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
+ 	rb_cntl = sdma_v4_4_2_rb_cntl(ring, rb_cntl);
+ 	WREG32_SDMA(i, regSDMA_PAGE_RB_CNTL, rb_cntl);
+ 
+-	/* For the guilty queue, set RPTR to the current wptr to skip bad commands,
+-	 * It is not a guilty queue, restore cache_rptr and continue execution.
+-	 */
+-	if (adev->sdma.instance[i].page_guilty)
+-		rwptr = ring->wptr;
+-	else
+-		rwptr = ring->cached_rptr;
+-
+ 	/* Initialize the ring buffer's read and write pointers */
+-	if (restore) {
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, lower_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, upper_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, lower_32_bits(rwptr << 2));
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, upper_32_bits(rwptr << 2));
+-	} else {
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, 0);
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, 0);
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, 0);
+-		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, 0);
+-	}
++	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, 0);
++	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, 0);
++	WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, 0);
++	WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, 0);
+ 
+ 	/* set the wb address whether it's enabled or not */
+ 	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_ADDR_HI,
+@@ -835,8 +801,7 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
+ 	WREG32_SDMA(i, regSDMA_PAGE_RB_BASE, ring->gpu_addr >> 8);
+ 	WREG32_SDMA(i, regSDMA_PAGE_RB_BASE_HI, ring->gpu_addr >> 40);
+ 
+-	if (!restore)
+-		ring->wptr = 0;
++	ring->wptr = 0;
+ 
+ 	/* before programing wptr to a less value, need set minor_ptr_update first */
+ 	WREG32_SDMA(i, regSDMA_PAGE_MINOR_PTR_UPDATE, 1);
+@@ -991,9 +956,9 @@ static int sdma_v4_4_2_inst_start(struct amdgpu_device *adev,
+ 		uint32_t temp;
+ 
+ 		WREG32_SDMA(i, regSDMA_SEM_WAIT_FAIL_TIMER_CNTL, 0);
+-		sdma_v4_4_2_gfx_resume(adev, i, restore);
++		sdma_v4_4_2_gfx_resume(adev, i);
+ 		if (adev->sdma.has_page_queue)
+-			sdma_v4_4_2_page_resume(adev, i, restore);
++			sdma_v4_4_2_page_resume(adev, i);
+ 
+ 		/* set utc l1 enable flag always to 1 */
+ 		temp = RREG32_SDMA(i, regSDMA_CNTL);
+@@ -1696,7 +1661,6 @@ static int sdma_v4_4_2_stop_queue(struct amdgpu_ring *ring)
+ 	struct amdgpu_device *adev = ring->adev;
+ 	u32 instance_id = ring->me;
+ 	u32 inst_mask;
+-	uint64_t rptr;
+ 
+ 	if (amdgpu_sriov_vf(adev))
+ 		return -EINVAL;
+@@ -1708,18 +1672,6 @@ static int sdma_v4_4_2_stop_queue(struct amdgpu_ring *ring)
+ 		adev->sdma.instance[instance_id].page_guilty =
+ 			sdma_v4_4_2_is_queue_selected(adev, instance_id, true);
+ 
+-	/* Cache the rptr before reset, after the reset,
+-	* all of the registers will be reset to 0
+-	*/
+-	rptr = amdgpu_ring_get_rptr(ring);
+-	ring->cached_rptr = rptr;
+-	/* Cache the rptr for the page queue if it exists */
+-	if (adev->sdma.has_page_queue) {
+-		struct amdgpu_ring *page_ring = &adev->sdma.instance[instance_id].page;
+-		rptr = amdgpu_ring_get_rptr(page_ring);
+-		page_ring->cached_rptr = rptr;
+-	}
+-
+ 	/* stop queue */
+ 	inst_mask = 1 << ring->me;
+ 	sdma_v4_4_2_inst_gfx_stop(adev, inst_mask);
 -- 
 2.53.0
 
