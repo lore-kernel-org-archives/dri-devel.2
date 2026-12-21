@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2384608ECA7
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD90F60DAA2A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyBo6bFE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QelrRy6t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3838E10F873;
-	Mon, 21 Dec 2026 17:27:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4903610F878;
+	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 31BA210F873;
- Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 78AC010EE25
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0146C4060D;
- Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630DD1F000DD;
- Mon, 21 Dec 2026 17:27:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5F8B44060D;
+ Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24CC1F000D9;
+ Mon, 21 Dec 2026 17:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874021;
- bh=sO1+DB2GIRrCfSymmv2s1peR24fwXQ1n90A7mCYq6aU=;
+ s=k20260515; t=1797874027;
+ bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=eyBo6bFEV6afT7GvIEXz6XplVxqGK/wZ1GGv70sVzQjUArW4tr6HCUzML9lw55OH+
- F2qdJ0tvcWBgIo9XEfqCXl52hgCHKegxGuFCBAeyEIFAeNasksbSvqZJPy9HRPopqE
- xkNiSys3TDqIkhzRwGv8y6hiJ8Ysf2L8E4F2bmJabpfA+pcywnpVxBLunupDKm78og
- kQGXm/v4roL5ZLDwiM4gid1W/+xHm8QzNHNSCxB6sLBHBeEXKceYJsa7s0G/cJu0l2
- RQ6upsL1oIZlBYNRLVtgHctd9EWFx7WxgFy2JM0xjN4cvDRHU3sqpfRv+Gys9k1/6H
- qMMMnQLuAN3WQ==
+ b=QelrRy6t5GJDbB4B1SAMMU7Vz7yqGRMNZDPyA+n8bwOa7YMmxO3tC28b5wfbtxS09
+ boM/Al9yZ4anhQulVyMPqOzxaAMXNMEkIUHzdMrWZ4r95Gg3AtRyTsu87aMNekNsm2
+ t0TXUmCIHIBt4Q0h79b2307jB8oPKhNmS76mzwYQ5suTYjmgwgS0P6yOTjc9VDUF4J
+ IoQceva851xcxglmtu9bw0MXUgveHvTAt9lgqFpguY0uHVgNPPp+K8G1SCxuMca7nL
+ hFQrsony4ZgGj9DPUfw5f1YkadYeKWdLsQjcKeDpuJIUK6DgYgBFjxNJDvcN1QuvRv
+ NbEOFbAeH6Imw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sasha Levin <sashal@kernel.org>,
- robdclark@gmail.com, quic_abhinavk@quicinc.com,
- dmitry.baryshkov@linaro.org, airlied@gmail.com, daniel@ffwll.ch,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/msm/a5xx: Add hangcheck progress
- detection
-Date: Mon, 21 Dec 2026 11:55:51 -0500
-Message-ID: <20261221171316.1184659-436-sashal@kernel.org>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sasha Levin <sashal@kernel.org>,
+ hjc@rock-chips.com, heiko@sntech.de, airlied@gmail.com, daniel@ffwll.ch,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to
+ devm_drm_bridge_alloc() API
+Date: Mon, 21 Dec 2026 11:55:54 -0500
+Message-ID: <20261221171316.1184659-439-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,407 +68,316 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-[ Upstream commit 65222fbe88896d7999b6c7dd779ecb52889ffd66 ]
+[ Upstream commit 5c0cdbee4fa4a621f871d6dc825e759db08a1a4a ]
 
-A5xx has no progress callback, so any submit still running when the
-hangcheck timer expires is declared hung, and long compute dispatches
-such as KHR-GLES31.core.compute_shader.simple-compute-shared_context are
-reset on A530 while still making progress.
+Bridge drivers are expected to use devm_drm_bridge_alloc() instead of
+devm_kzalloc() for allocating and partially initializing a private
+driver struct embedding a struct drm_bridge.
 
-Comparing the CP IB1/IB2 state, as a3xx and a6xx do, is not enough: during
-a long dispatch the CP has fetched the whole IB and waits in one packet.
-Also count ALU working cycles on SP performance counter 0, which Mesa
-leaves to the kernel (and the kernel hasn't been using up to now).
+Perform the API conversion and drop the now redundant manual
+initialization of the drm_bridge funcs pointer, following the pattern
+established by commit 9c399719cfb9 ("drm: convert many bridge drivers
+from devm_kzalloc() to devm_drm_bridge_alloc() API").
 
-Assisted-by: LLM
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757302/
-Message-ID: <20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Acked-by: Maxime Ripard <mripard@kernel.org>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20261001-bridge-alloc-conv-v1-1-f0a1fe040a86@collabora.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `65222fbe88896` to the checked-out v7.3.6 tree
-(`1a0388846138`).** A valid compute dispatch can keep the A530 shaders
-busy while its completion fence and command-processor position stay
-unchanged. The local driver treats that condition as a GPU lockup.
-Recovery can reset the GPU and retire the unfinished submission. The
-patch gives that work more time while preserving the existing three-
-retry limit for a genuine hang. [Local hangcheck](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gpu.c:639) · [Recovery
-path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:539) · [A530
-report](https://patchwork.freedesktop.org/patch/757302/)
+I've finished the investigation and am writing up the verdict. In v7.3.6
+this "conversion" is really the fix for a crash when the RK3066 HDMI
+driver binds.
 
-The patch applied without adjustment and the patched A5xx object
-compiled for arm64. I also tested the callback and retry logic with
-controlled register samples. The remaining validation gap is an A530
-hardware run of the named test after the fix.
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1.** Record: subsystem `drm/rockchip: rk3066_hdmi`; verb
+"Convert"; it moves the driver from devm_kzalloc() to
+devm_drm_bridge_alloc().
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`drm/msm/a5xx` · `Add`**. Supply the progress callback that
-the MSM watchdog uses to distinguish ongoing GPU work from a lockup. |
-| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
-Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Patchwork:
-https://patchwork.freedesktop.org/patch/757302/`, `Message-ID:
-<20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>`, and
-`Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>`. There is no
-reporter, tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable
-Cc trailer. |
-| 1.3 | The author identifies a specific failure on A530 in `KHR-
-GLES31.core.compute_shader.simple-compute-shared_context`. The command
-processor has fetched the indirect buffer and waits in one packet while
-the shaders execute. A fence or command-position check alone misses that
-work. The message gives no affected kernel version, stack trace, or
-post-fix test result. [Original
-submission](https://patchwork.freedesktop.org/patch/757302/) |
-| 1.4 | This is a correctness fix despite the verb “Add.” The missing
-callback has an observable consequence on an existing workload, and the
-local recovery path confirms how that submission can be lost. |
+**Step 1.2.** Record: Acked-by Maxime Ripard (DRM misc maintainer);
+Reviewed-by Luca Ceresoli, who wrote the bridge refcounting code and
+committed the patch; Link to patch.msgid.link 20261001-bridge-alloc-
+conv-v1-1. It has no Fixes:, Reported-by: or Cc: stable tag.
 
-### Phase 2 — Diff
+**Step 1.3.** Record: the message presents this as API hygiene only. The
+cover letter says "Both changes are trivial and have no functional
+impact." No symptom is described.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/gpu/drm/msm/adreno/a5xx_gpu.c` gains 27 lines and
-`a5xx_gpu.h` gains 2. There are no removals. The four hunks touch one
-existing function, add one function, register it in the operations
-table, and extend one private structure. |
-| 2.2 | **Initialization:** `a5xx_hw_init()` programs shader processor
-counter 0 (SP0) to count ALU working cycles. **Timer sampling:** the new
-`a5xx_progress()` reads the two indirect-buffer bases, their remaining
-sizes, and SP0. It compares them with the previous samples and saves the
-new values. **Dispatch:** `a5xx_gpu_funcs.base.progress` supplies the
-callback to the existing watchdog. **Storage:** `struct a5xx_gpu` gains
-`last_alu_cycles`; the command-processor sample already has per-ring
-storage. |
-| 2.3 | **Watchdog logic error.** An unchanged completion fence with
-work outstanding currently suffices to queue recovery on A5xx. With the
-fix, movement in either the command stream or the shader counter permits
-another interval, subject to the retry cap. [Local decision
-point](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:654) |
-| 2.4 | The implementation is small and uses the registers defined for
-A5xx. Mesa reserves SP0, including in its older A5xx counter table. The
-material risk is that shader activity can also occur in a job that will
-never finish. The common watchdog limits the resulting delay. [A5xx
-register definitions](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/registers/adreno/a5xx.xml:1269) · [Mesa counter
-table](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-
-24.3.0/src/freedreno/perfcntrs/fd5_perfcntr.c#L329) |
+**Step 1.4.** Record: it is a hidden bug fix. The series comes out of a
+review thread (lore 743283af-753a-40bb-96f3-d05b1e38e186@collabora.com)
+about "[PATCH v11 13/74] drm/bridge: Fix NULL deref in drm_bridge_add()
+for legacy bridges". That patch said a zeroed `bridge->list` makes
+`drm_bridge_add()` call `list_del_init()` on NULL pointers, "panicking
+the kernel during probe. Only builds with CONFIG_DEBUG_LIST survive". It
+also said "This affects rk3066_hdmi". It carried `Fixes: 17805a15d175`.
+Maxime and Luca rejected the core workaround and asked for rk3066_hdmi
+to be converted instead. This commit is that conversion. So the "no
+functional impact" line in the cover letter is wrong for any tree that
+contains 17805a15d175.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 | `b5f103ab98c77` introduced A5xx support. At that revision the
-common watchdog already recovered on a stationary outstanding fence. The
-driver first appeared in v4.10, whose device table includes A530. Blame
-attributes the current missing-callback fallback to `d73b1d02de085`,
-which introduced optional progress detection in v6.2. The later
-operations-table move, `491fadb2b818e`, did not introduce the failure. |
-| 3.2 | There is no `Fixes:` target. I checked the original driver and
-watchdog history directly. `d73b1d02de085` explicitly records that an
-earlier A5xx implementation was dropped over concerns about command-
-processor buffering. Its tested-by trailer applies to that earlier
-framework change. |
-| 3.3 | Recent local A5xx history includes `20f4f677801cc`, which guards
-GPMU register reads. Upstream, this candidate is patch 3/3 alongside
-`a43726b835b2b` for A2xx and `2c6eb25fecd71` for A3xx. Each sibling
-changes only its own GPU source file. |
-| 3.4 | Dmitry Baryshkov is a regular Adreno contributor, including the
-local A5xx GPMU fix and the two sibling progress callbacks. The checkout
-lists Rob Clark, the final signatory, as Adreno GPU maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:8278) |
-| 3.5 | The common callback, `struct msm_cp_state`, per-ring snapshot,
-bounded retries, MMIO helpers, and A5xx register definitions are present
-in v7.3.6. The candidate builds independently of the A2xx and A3xx
-changes. |
+**Step 2.1.** Record: one file, +4/-4. Functions changed:
+`rk3066_hdmi_register()` (drops the `bridge.funcs` assignment) and
+`rk3066_hdmi_bind()` (changes the allocator). It is a single-file
+surgical change.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.2.** Record:
+- **Before:** the struct is zeroed by devm_kzalloc. The bridge's `list`
+  is {NULL, NULL}, `refcount` is 0 and `container` is NULL.
+- **After:** `__devm_drm_bridge_alloc()` runs `INIT_LIST_HEAD`, sets
+  `container` and `funcs`, runs `kref_init`, and registers a devm put
+  action.
+- The funcs assignment becomes redundant because the allocator sets it.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. I found v1 and v2.
-The A5xx diff has the same patch ID in both and in the commit. No A5xx
-NAK, requested change, or stable nomination appeared in the retrieved
-thread. [v1 submission](https://lore.kernel.org/r/20260927-adreno-
-progress-v1-2-f0bbbd6a4ac7@oss.qualcomm.com) · [v2
-discussion](https://patchwork.freedesktop.org/patch/757302/) |
-| 4.2 | `b4 dig -w` confirmed that Rob Clark and listed Adreno reviewers
-Sean Paul, Konrad Dybcio, and Akhil P Oommen received the patch, along
-with `linux-arm-msm`, `dri-devel`, `freedreno`, and `linux-kernel`. The
-commit records Clark’s sign-off. Recipient status alone supplies no
-review or testing endorsement. |
-| 4.3 | The A530 evidence comes from the author’s named workload.
-Searching for the workload and A530 returned the two patch revisions.
-One other person, Nickolay Goppen, reported continuing SDM660 hangs and
-said he thought they were unrelated. The author directed that issue to
-Mesa and identified a separate GPMU fix. The exchange supplies no
-independent post-fix A530 result or affected-user count. [Discussion](ht
-tps://patchwork.freedesktop.org/patch/757302/#comment_1398303) ·
-[Separate GPMU fix](https://patchwork.freedesktop.org/series/174541/) |
-| 4.4 | The v2 cover letter identifies the series change as adding an
-A2xx patch. The identical A5xx patch IDs and disjoint sibling diffs
-confirm that patch 3 can be taken alone. [v2 cover
-letter](https://lore.kernel.org/r/20260930-adreno-
-progress-v2-0-3882f0fcd7b4@oss.qualcomm.com) |
-| 4.5 | Direct stable-archive queries returned HTTP 403. A stable-list
-mirror returned the older generic watchdog patch, and a second archive
-returned no exact-subject match. I found no candidate-specific technical
-objection or nomination in those results. Archive coverage is
-incomplete. [Stable archive mirror
-search](https://yhbt.net/lore/stable/?q=a5xx+hangcheck) |
+**Step 2.3.** Record: this is an initialization bug that leads to a NULL
+dereference. In this tree, `drm_bridge_add()` does the following:
+- It prints a DRM_WARN because `container` is NULL.
+- `drm_bridge_get()` calls `kref_get()` on a refcount of 0.
+  `__refcount_add()` sees `old == 0` and fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`, a full WARN.
+- `list_empty(&bridge->list)` compares `next` (NULL) with the head, so
+  it returns false, and `list_del_init()` runs.
+  - Without CONFIG_DEBUG_LIST, `__list_del(NULL, NULL)` or the hardened
+    `prev->next` check dereferences NULL, which oopses during bind.
+  - With DEBUG_LIST, the kernel reports list corruption instead.
+- `drm_bridge_attach()` prints the same DRM_WARN again.
 
-### Phase 5 — Call paths and semantics
+**Step 2.4.** Record: the fix is obviously correct. It uses the same
+pattern as dozens of drivers converted by 9c399719cfb9. Two people wrote
+it independently: Johan Jonker / Hüseyin BIYIK posted v1–v3 with an
+identical diff. Regression risk is minimal because bridge lifetime now
+follows the core's documented requirement.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The executable changes are in `a5xx_hw_init()` and the new
-`a5xx_progress()`. The adjacent `a5xx_get_rptr()` is unchanged. |
-| 5.2 | `msm_gpu_hw_init()` invokes the hardware-init operation. The
-hangcheck timer calls `hangcheck_handler()`, obtains the active ring,
-and calls `made_progress()` when the fence is outstanding and unchanged.
-That helper is the caller of the new callback. [Hardware-init
-dispatch](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:160) ·
-[Timer path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:639) |
-| 5.3 | The initialization hunk adds one `gpu_write()`. The callback
-uses `gpu_read64()`, `gpu_read()`, and `memcmp()`, then stores the two
-snapshots. The register map confirms adjacent low/high halves for both
-buffer bases and SP0. There is no allocation or lock acquisition in the
-added callback. |
-| 5.4 | The ordinary `MSM_GEM_SUBMIT` render ioctl queues a scheduler
-job. `msm_job_run()` calls `msm_gpu_submit()`, which submits the work
-and arms the timer. If recovery runs while the submission is still
-pending, it advances the active ring’s fence, calls `a5xx_recover()` to
-reset the GPU, and retires the presumed hung job. [Render
-ioctl](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_drv.c:804) ·
-[Scheduler](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) ·
-[Submission](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:793) ·
-[A5xx reset](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1011) |
-| 5.5 | Local A6xx code already compares per-ring command-processor
-snapshots and accounts for prefetched data. The upstream A2xx and A3xx
-siblings also sample command state. A5xx adds the shader signal needed
-for the reported single-packet wait. [A6xx
-implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) |
+## Phase 3: Git history
 
-### Phase 6 — Applicability to this checkout
+**Step 3.1.** Record: the driver became a bridge in 57d6811e8a6d1 (drm-
+next-2025-05-28, v6.16 cycle). That landed in parallel with the refcount
+work (30d1b37d4c022, same window), so the mass conversion 9c399719cfb9
+missed it.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
-Makefile. Its A530 catalog entry selects `a5xx_gpu_funcs`, which omits
-`.progress`. Its common watchdog returns false for that missing
-callback. The failure mechanism is present. [A530 catalog
-entry](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/adreno/a5xx_catalog.c:116) · [A5xx
-operations](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1822) |
-| 6.2 | **Clean apply.** Both target files have identical Git blob IDs
-at local HEAD and at the candidate’s parent. `git apply --check` passed.
-An isolated application compiled for arm64 with `CONFIG_DRM_MSM=m`, and
-the resulting object contains `a5xx_progress`. |
-| 6.3 | The local history and operations table show the common framework
-and hardware fault detection, with no equivalent A5xx software progress
-check. The separate GPMU guard discussed in review is present locally. |
+**Step 3.2.** Record: there is no Fixes: tag. The effective culprit is
+17805a15d1751 ("drm/bridge: add list of removed refcounted bridges",
+drm-next-2025-12-03). Its own message says it "requires adding
+INIT_LIST_HEAD(&bridge->list) in the bridge initialization code". `git
+merge-base --is-ancestor` shows it is in v7.3.6, along with
+30d1b37d4c022 and e6565e76e9774.
 
-### Phase 7 — Subsystem context
+**Step 3.3.** Record: recent history of the file in this tree includes
+640c55fc147f0 and eb79c9fa3c205. Upstream, the next commit on the file
+is 9283faedfc5fa ("Advertise HDMI 1.4 capabilities"), which is an
+unrelated feature. The fix is standalone.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT, driver-specific.** The change affects Qualcomm
-Adreno A5xx GPU submission and recovery. The register programming and
-callback registration are confined to that GPU family. |
-| 7.2 | The latest 20 local MSM changes include fixes in A5xx, A6xx,
-A8xx, and display code. The subsystem is active, while the fence-only
-behavior on A5xx dates to the original driver. |
+**Step 3.4.** Record: the author (Collabora) is active in Rockchip HDMI.
+The committer, Luca Ceresoli, owns the bridge refcount infrastructure.
 
-### Phase 8 — Impact and risk
+**Step 3.5.** Record: no dependencies. The `devm_drm_bridge_alloc()`
+macro exists here (include/drm/drm_bridge.h:1214), and `git apply
+--check` succeeds cleanly.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of the MSM driver on A5xx
-hardware. A530 is the model with a documented example. Incidence on
-other A5xx models is unverified. |
-| 8.2 | The trigger is an outstanding submission that continues
-executing across a hangcheck sample without advancing the completion
-fence. An ordinary process with render-node access can submit this work.
-The evidence identifies a conformance workload but gives no frequency
-estimate for general use. |
-| 8.3 | **HIGH for the affected workload.** Recovery can discard valid
-GPU work and reset the device. The worker rechecks whether the
-submission is pending before acting. The documented failure is a GPU
-reset during computation. [Recovery worker](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gpu.c:480) |
-| 8.4 | **High benefit for affected jobs, low regression risk.** SP0 is
-reserved and the common watchdog still recovers after three progress
-extensions with the same fence. Registering the callback also changes
-the nominal default sampling period from 500 ms to 250 ms. The retry cap
-limits the delay if shader activity persists during a genuine hang.
-[Watchdog constants](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gpu.h:237) · [Timer
-initialization](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916)
-|
+## Phase 4: Mailing list
 
-### Phase 9 — Synthesis and stable rules
+**Step 4.1.** Record: `b4 dig -a` found two submissions:
+- **Johan Jonker's v1 (2026-08-23), plus v2 and v3:** same diff, never
+  applied.
+- **Cristian's [PATCH 1/2] (2026-10-01):** applied on 2026-10-16 as
+  5c0cdbee4fa4a (drm-next-2026-10-21, v7.4 merge window).
 
-**9.1 Record:** The named A530 failure, verified local recovery path,
-reserved counter, bounded retries, and clean arm64 build support
-backporting. The trade-off is a possible delay in recovering a genuinely
-stuck but active shader. Unresolved items are physical A530 post-fix
-validation, incidence across other A5xx models, and complete stable-list
-coverage.
+There were no objections to the change itself. The only friction was
+over credit between the two submitters.
 
-**9.2 Record:** I applied the requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
+**Step 4.2.** Record: the right people were involved. Heiko Stübner
+(Rockchip maintainer), Maxime, Luca and the dri-devel and linux-rockchip
+lists were all on Cc.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The patched object compiled.
-A controlled-register test of the actual callback and common retry
-helper passed for stationary samples, shader-only activity, command-only
-movement, and retry exhaustion. Hardware validation remains open. |
-| Fixes a real user-visible bug | **PASS** | The author identifies the
-A530 dispatch that resets. The local code explains the recovery decision
-and loss of unfinished work. |
-| Fixes an important issue | **PASS** | A valid GPU submission can be
-retired during a device reset. |
-| Small and contained | **PASS** | 29 additions across two A5xx files.
-The standard diff is 65 lines including context and headers. |
-| No new feature or public API | **PASS** | Implements an existing
-internal watchdog hook. The ioctl, UAPI, and configuration interfaces
-are unchanged. |
-| Applies to the local tree | **PASS** | Identical preimage blobs,
-successful apply check, and successful arm64 object build. |
+**Step 4.3.** Record: the bug was reported by the Sashiko AI review
+(Closes: lore 20260731175016.C5D591F00AC4@smtp.kernel.org, cited in the
+rejected core-fix patch). That patch describes a kernel panic during
+probe for rk3066_hdmi. Maxime's reply: "it's now *required* that bridges
+use devm_drm_bridge_alloc() … So I don't think we should merge this
+patch". Luca's reply: "rk3066_hdmi is actually still using kzalloc, it
+should be fixed to use devm_drm_bridge_alloc()".
 
-**9.3 Record:** No exception is needed. The patch qualifies as a driver
-correctness fix under the ordinary stable rules.
+**Step 4.4.** Record: patch 2/2 (lontium-lt8713sx, a redundant funcs
+assignment) is an unrelated cleanup and is not needed.
 
-**9.4 Record:** The concrete cost of incorrectly resetting a working GPU
-outweighs the bounded delay this patch can introduce in genuine-hang
-recovery.
+**Step 4.5.** Record: I did not search lore/stable for a stable request
+(UNVERIFIED). Nothing in the threads I read mentions stable.
 
-### Verification
+## Phase 5: Semantic analysis
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, the Makefile version, and HEAD SHA.
-Located the candidate by path-limited subject search and read its
-complete commit message and trailers. The project-specific memory
-directory was absent. |
-| 2 | Read every hunk with `git show --numstat --patch`, counted the
-standard diff, and checked the A5xx XML register definitions, the local
-SP reservation, and Mesa’s current and older counter tables. |
-| 3 | Ran line-range `git blame` on the A5xx source, private header, and
-common watchdog. Inspected original commits, historical A530
-registration, release-tag ancestry, path-limited file and author logs,
-the sibling diffs, and `MAINTAINERS`. Confirmed the framework is an
-ancestor of HEAD. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Compared v1,
-v2, and Git patch IDs. Read the saved thread, v1 mailbox, Patchwork
-comments, and separate GPMU series. Direct web fetches and some `b4`
-lookups failed with access or server errors. The mailbox, Patchwork, and
-mirror searches supplied the evidence reported above. |
-| 5 | Semcode was unavailable. Used path-limited `git grep` and source
-reads to trace render ioctl, scheduler, hardware initialization, GPU
-submit, timer, active-ring selection, recovery, and reset. Compared
-sibling implementations. |
-| 6 | Compared the candidate parent and HEAD blobs, searched local
-history for equivalent fixes, ran `git apply --check`, and applied the
-patch to isolated source files. Built `a5xx_gpu.o` with arm64 defconfig
-and confirmed the new symbol with `nm`. The working-tree driver files
-remained clean. |
-| 7 | Read MSM Kconfig, its Makefile, the A5xx catalog, the Adreno
-maintainer entry, and the last 20 local MSM changes. |
-| 8 | Checked render-node permissions, pending-submit recheck, fence
-advancement, reset, retirement, timer period, and retry limit. Compiled
-and ran the callback and common helper with controlled register inputs,
-including the missing-hook baseline. All assertions passed. No A530 was
-available for runtime testing. |
-| 9 | Compared the findings with `Documentation/process/stable-kernel-
-rules.rst`. The decision rests on the reported A530 failure, verified
-local code, and bounded behavior of the fix. |
+**Step 5.1.** Record: the modified functions are `rk3066_hdmi_bind()`
+and `rk3066_hdmi_register()`.
+
+**Steps 5.2–5.4.** Record: the call chain is: platform probe →
+`component_add()` → rockchip DRM master bind → `rk3066_hdmi_bind()` →
+`rk3066_hdmi_register()` → `devm_drm_bridge_add()` → `drm_bridge_add()`.
+This runs on every boot of an RK3066 board with HDMI enabled
+(`rockchip,rk3066-hdmi` in rk3066a.dtsi:138). Userspace does not trigger
+it; boot does, every time.
+
+**Step 5.5.** Record: per the upstream discussion, the i.MX8 LDB drivers
+that were also suspected turned out to be already converted. rk3066_hdmi
+was the only remaining case.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: the tree is v7.3.6. The buggy allocation is
+present (rk3066_hdmi.c, `rk3066_hdmi_bind`), and so is the
+`list_del_init` path that crashes (drm_bridge.c:458-459).
+
+**Step 6.2.** Record: the patch applies cleanly; the index blob
+f28d6a883e099 matches.
+
+**Step 6.3.** Record: the alternative core workaround was rejected and
+is not in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: DRM / Rockchip display driver. PERIPHERAL: only
+RK3066 (32-bit ARM) boards are affected.
+
+**Step 7.2.** Record: the subsystem is actively developed; the bridge
+core gained lifetime rework in the 6.16–6.19 cycles.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: users of RK3066 SoCs with HDMI, such as
+MK808-class boards. Johan Jonker and Hüseyin BIYIK are among them, which
+is why they submitted it.
+
+**Step 8.2.** Record: it triggers deterministically on every HDMI bind
+at boot. No race and no special setup are needed.
+
+**Step 8.3.** Record: a NULL pointer oops in probe/bind on default
+configs, preceded by a refcount use-after-free WARN. Severity is
+CRITICAL for affected hardware: the display stack (and possibly the
+boot) breaks.
+
+**Step 8.4.** Record: high benefit for affected users at very low risk.
+It is an 8-line change using the standard API that all other bridge
+drivers already use.
+
+## Phase 9: Synthesis
+
+**Step 9.1.**
+
+*For backporting:*
+- A deterministic NULL dereference on every bind in this tree, caused by
+  17805a15d175, which v7.3.6 contains.
+- The DRM maintainers explicitly picked this conversion as the fix and
+  rejected a core workaround.
+- Tiny diff, applies cleanly, the same change was written independently
+  twice, and it has a maintainer Ack plus a review.
+
+*Against:*
+- It is described as a cleanup with "no functional impact" and has no
+  Fixes: tag.
+- The hardware population is niche.
+
+*Unresolved:*
+- No hardware test log of the oops on 7.3 was found. The crash mechanism
+  is confirmed by reading the code here (list.h:417-419, 239-243;
+  drm_bridge.c:445-460) and by the upstream author's own description.
+
+**Step 9.2.**
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Obviously correct and tested | PASS | Standard pattern; Ack and
+review; in mainline since v7.4-rc1 |
+| 2 | Fixes a real bug | PASS | NULL deref in `drm_bridge_add()` on this
+tree |
+| 3 | Important issue | PASS | Kernel oops at probe/bind |
+| 4 | Small and contained | PASS | +4/-4, one file |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to the local tree | PASS | `git apply --check` succeeds |
+
+**Step 9.3.** Record: no exception category applies. It is a plain bug
+fix.
+
+**Step 9.4.** Decision: YES. The commit message understates it, but in
+any tree with 17805a15d175 this conversion is what stops the RK3066 HDMI
+driver from oopsing at bind.
+
+## Verification
+- [Phase 1] Parsed the tags: Acked-by Ripard, Reviewed-by Ceresoli,
+  Link. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `drm_bridge_add()` in this tree (drm_bridge.c:445-472).
+  The DRM_WARN fires on NULL `container`; `drm_bridge_get()` then runs
+  `kref_get` on a refcount of 0; `list_del_init` runs on a list that is
+  not empty because its `next` is NULL.
+- [Phase 2] Read include/linux/list.h: `list_empty()` compares `next`
+  against the head (line 419); `__list_del()` writes through `next` and
+  `prev` (lines 239-243); with DEBUG_LIST off there is no NULL check
+  before the dereference. This confirms the oops.
+- [Phase 2] Read refcount.h:281-292: an add on 0 fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`.
+- [Phase 3] `git merge-base --is-ancestor`: 17805a15d1751 and
+  30d1b37d4c022 are in v7.3.6; 5c0cdbee4fa4a (the upstream fix) is not.
+- [Phase 3] `git describe --contains`: 57d6811e8a6d1 is in drm-
+  next-2025-05-28, 17805a15d1751 in drm-next-2025-12-03, and
+  5c0cdbee4fa4a in drm-next-2026-10-21.
+- [Phase 3] `git show 17805a15d1751`: its message confirms it needs
+  INIT_LIST_HEAD-initialized bridges and added `list_del_init` to
+  `drm_bridge_add()`.
+- [Phase 4] `b4 dig -a`: two submission lines, Johan Jonker v1 (plus v2
+  and v3 on lore) and Cristian's 1/2 (applied).
+- [Phase 4] Read the mbox threads: Maxime's Ack, Luca's R-b and
+  "Applied" with sha 5c0cdbee4fa4a, the credit dispute, and no technical
+  objections.
+- [Phase 4] Read the 743283af thread: the core-fix patch describes the
+  panic and names rk3066_hdmi; Maxime and Luca rejected it in favour of
+  converting rk3066_hdmi.
+- [Phase 5] Read `rk3066_hdmi_bind()`, `rk3066_hdmi_register()` and
+  `rk3066_hdmi_unbind()` locally; the component bind path reaches
+  `devm_drm_bridge_add()`. The DT node exists in rk3066a.dtsi:138.
+- [Phase 6] `git apply --check` of 5c0cdbee4fa4a on v7.3.6 succeeds;
+  `devm_drm_bridge_alloc` is defined at include/drm/drm_bridge.h:1214.
+- UNVERIFIED: no actual boot log from RK3066 hardware on 7.3 was found.
+  The crash is established from code reading plus the upstream author's
+  description.
+- UNVERIFIED: I did not search the stable list for prior requests about
+  this commit.
 
 **YES**
 
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 27 +++++++++++++++++++++++++++
- drivers/gpu/drm/msm/adreno/a5xx_gpu.h |  2 ++
- 2 files changed, 29 insertions(+)
+ drivers/gpu/drm/rockchip/rk3066_hdmi.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index 3974aaf6fd33f..16c7335c4b1f8 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -748,6 +748,9 @@ static int a5xx_hw_init(struct msm_gpu *gpu)
- 	/* Select RBBM0 to countable 6 to get the busy status for devfreq */
- 	gpu_write(gpu, REG_A5XX_RBBM_PERFCTR_RBBM_SEL_0, 6);
+diff --git a/drivers/gpu/drm/rockchip/rk3066_hdmi.c b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+index f28d6a883e099..39c65ee07caac 100644
+--- a/drivers/gpu/drm/rockchip/rk3066_hdmi.c
++++ b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+@@ -703,7 +703,6 @@ rk3066_hdmi_register(struct drm_device *drm, struct rk3066_hdmi *hdmi)
+ 			 DRM_MODE_ENCODER_TMDS, NULL);
  
-+	/* Select SP0 to count ALU cycles for hangcheck progress detection */
-+	gpu_write(gpu, REG_A5XX_SP_PERFCTR_SP_SEL_0, PERF_SP_ALU_WORKING_CYCLES);
-+
- 	/* Increase VFD cache access so LRZ and other data gets evicted less */
- 	gpu_write(gpu, REG_A5XX_UCHE_CACHE_WAYS, 0x02);
+ 	hdmi->bridge.driver_private = hdmi;
+-	hdmi->bridge.funcs = &rk3066_hdmi_bridge_funcs;
+ 	hdmi->bridge.ops = DRM_BRIDGE_OP_DETECT |
+ 			   DRM_BRIDGE_OP_EDID |
+ 			   DRM_BRIDGE_OP_HDMI |
+@@ -747,9 +746,10 @@ static int rk3066_hdmi_bind(struct device *dev, struct device *master,
+ 	int irq;
+ 	int ret;
  
-@@ -1730,6 +1733,29 @@ static uint32_t a5xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
- 	return ring->memptrs->rptr = gpu_read(gpu, REG_A5XX_CP_RB_RPTR);
- }
+-	hdmi = devm_kzalloc(dev, sizeof(*hdmi), GFP_KERNEL);
+-	if (!hdmi)
+-		return -ENOMEM;
++	hdmi = devm_drm_bridge_alloc(dev, struct rk3066_hdmi, bridge,
++				     &rk3066_hdmi_bridge_funcs);
++	if (IS_ERR(hdmi))
++		return PTR_ERR(hdmi);
  
-+static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
-+{
-+	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
-+	struct a5xx_gpu *a5xx_gpu = to_a5xx_gpu(adreno_gpu);
-+	struct msm_cp_state cp_state = {
-+		.ib1_base = gpu_read64(gpu, REG_A5XX_CP_IB1_BASE),
-+		.ib2_base = gpu_read64(gpu, REG_A5XX_CP_IB2_BASE),
-+		.ib1_rem  = gpu_read(gpu, REG_A5XX_CP_IB1_BUFSZ),
-+		.ib2_rem  = gpu_read(gpu, REG_A5XX_CP_IB2_BUFSZ),
-+	};
-+	u64 alu_cycles = gpu_read64(gpu, REG_A5XX_RBBM_PERFCTR_SP_0_LO);
-+	bool progress;
-+
-+	/* The CP can stall on one packet while shaders keep running */
-+	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state)) ||
-+		   alu_cycles != a5xx_gpu->last_alu_cycles;
-+
-+	ring->last_cp_state = cp_state;
-+	a5xx_gpu->last_alu_cycles = alu_cycles;
-+
-+	return progress;
-+}
-+
- static void check_speed_bin(struct device *dev)
- {
- 	struct nvmem_cell *cell;
-@@ -1843,6 +1869,7 @@ const struct adreno_gpu_funcs a5xx_gpu_funcs = {
- 		.gpu_state_put = a5xx_gpu_state_put,
- 		.create_vm = adreno_create_vm,
- 		.get_rptr = a5xx_get_rptr,
-+		.progress = a5xx_progress,
- 	},
- 	.init = a5xx_gpu_init,
- 	.get_timestamp = a5xx_get_timestamp,
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
-index 407bb950d3502..fb05f1ca3e81a 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
-@@ -36,6 +36,8 @@ struct a5xx_gpu {
- 	uint64_t preempt_iova[MSM_GPU_MAX_RINGS];
- 	uint32_t last_seqno[MSM_GPU_MAX_RINGS];
- 
-+	uint64_t last_alu_cycles;
-+
- 	atomic_t preempt_state;
- 	spinlock_t preempt_start_lock;
- 	struct timer_list preempt_timer;
+ 	hdmi->dev = dev;
+ 	hdmi->drm_dev = drm;
 -- 
 2.53.0
 
