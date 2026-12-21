@@ -2,87 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA84606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC64F606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4ZB730c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lb66wych
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EDF410F335;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 18DF010F446;
 	Tue, 22 Dec 2026 08:34:48 +0000 (UTC)
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
- [209.85.208.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D630D10E3E9
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:20 +0000 (UTC)
-Received: by mail-ed1-f48.google.com with SMTP id
- 4fb4d7f45d1cf-6bb06dc1fd5so211156a12.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897139; cv=none;
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
+ [209.85.210.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF1FD10F896
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:29:34 +0000 (UTC)
+Received: by mail-pf1-f174.google.com with SMTP id
+ d2e1a72fcca58-8e18ee32ab6so2145514b3a.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:29:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797874174; cv=none;
  d=google.com; s=arc-20260327;
- b=rH6NroYMwwggnPazgPo98WUgzA+pbKD9AS/yu478BXoeZgO3BrHEkZ5UUezrzVf1Xn
- 9h6BmNYROxKyskQPqLa/luD2OLTmI9JMOFu8b+s3dASJ9y5iyM1ZGFI0N/T1kF0apVN/
- vwWv2+pnv1bAMe6JORO/Kla4ADNYr8yf942JYS/0xyIRtOsrSNJCCR96XGeuNgVaHRpq
- z76MAimILcMdoUJFhg9I40pudEj+CtXqmg6OTmtnknGTVkMmFKPJjU+Ig0oLVb2cJ3vC
- K+fMHj/ROJefyfIQ38qSgnVRTH87oDKmT3Br8D+5ItJyACbkg+Z2rjoD50bzKPH2481z
- CvRA==
+ b=T4ZJZHeCYoFVOx0JLVoBwnW0qClx16m+wAaQ9yaobYOIHmaRtBQgnIPlvVuL6Jmrfp
+ 2capOmDXUcHm7dykBM8tY6gsQnvUGeM2IWYJ+/BzFLU4LTOd8K+ndfS6hhV0kIemWhzg
+ PwBsF7TO9PsBGipfqeaKzn9WW/ryA2cR4FEW2SN0iPO4CTrkwtE4+9hS/tbMMXiL3IVr
+ 3N6Vnn3uM97QEqg4wjsTx5/Zmv/ViwM/OhkQ918gyODtQDaYXl/qDgro6uB5DkFWr4B3
+ V/5OO9/22XROoRIXHT2FjCSEhEAzHPU1ughSB+rIprCM6UiVlriA445hNEoZ3gcNP3En
+ nCeg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
- fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
- b=lhOGBEAlVXihA8sOdFytbmzEil2vRVoJ+MoYKjIHJ2qT66tP9IzswbNGr/Jn7tYoSj
- TvA4NV8ORT9WQU3xY2pQThewDJLM2r44ykzgHI0DtiBEMMs0RGsQGLdV95OYcVIREy7h
- PeDBcxnBWBwSd+Zpf9nXSm8zUAraetW7t8BRbcfwZAK60JSgotwnSsBfin3Nup9la3Bo
- gDZvihCDDKjzUgZRFN3RHoBz5iSFpt0Ba2ojtQAl0xKS74lGBtbJT528K3d6PExCV9H6
- nmmtiX6ZM+Rhn7VStBAQW9qdcEmD6l8shAmlNPr/e4brw0SlnJxYlu4Ip0K5IzHm6GI0
- ZGbw==; darn=lists.freedesktop.org
+ bh=/k9NoZgjI82rBQUCjxzB+Fe3q8YvSjYfDc6TO8nB1oU=;
+ fh=QhCtblfB0M8YIAJQlTCqElg0F1HIKVLO7U/cVS6gkzs=;
+ b=ULoR7KHjvqBa21lFXr/ZZwlAh7eSF3Z8uLGmik2zpLsox8smxdAzPFstrdCggbwvgt
+ vlbUTJqHkK5iBQVDYdcwZFxu8loZL0D6IwWw9Le1QDXg2kEX4y5JV5PIa9zlKq1N+1H2
+ s45kz5v0P2n/SGNgmxLcNYl7vrOiVHD2RyGeflmtJkOQeWE73nvQgMBLwcX0AXchQ+P0
+ yDvS23oihXd8lQx0S1vD0dNeUe+PtwtsnNrrmotUBXD81LPlWy+Doxg0CcZh0mOaH4OY
+ 662eb7wf2U1ZEd3p6cl2lry4wg0JxtYK0s6XalO+O0M0t9ehXbUZiuhGFx4Qv2Dy+eGI
+ rtCw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797897139; x=1798501939; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797874174; x=1798478974; darn=lists.freedesktop.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
- b=a4ZB730cr6JMVVJwFQaSjCCNoDLfEfBKiPda9LGuVP2ciMkE8IdWnjPU9Yr5jtvOb7
- uR2xgyyDJE8Roar+d3eHQfzG0qewx/Z0ly9to1dn69AsoF+dxOABK8IJ16aOyBYNJ151
- YcLA5mcrLqymUIoHDNjjN+pMAUx8od5Amc2PW7f7tCVnheiXDV92hMj3wIcV2HsrBTmQ
- w2ZwRhmDemk3L0+TO+V0Ojaykm7Ok/B4G0W/wl/tGIbieZHH1xOC2CWxb3UTwdG3W9Qf
- SropFapTyjvZZLhcXBveVq9r9A5etAe3Y8+TRHvSi44SMyLMkaJmlMrq6fHbyd4YjInn
- rVcg==
+ bh=/k9NoZgjI82rBQUCjxzB+Fe3q8YvSjYfDc6TO8nB1oU=;
+ b=Lb66wychLVDitKZMolOXoA4JNF0y8W+AIfaExqXmcVnECOapjK3qLnDQQ1wqsjg9ZH
+ +bcfdLFUfzcp6FonuBYs/AgR1Lvi8pb0zLZz3uQNfYWouNc9QhyXNIkBxPec2vFUGhbo
+ wyEwbYYrqE0JaOtp86m96gcYffOnjjhsZeSYhhFNK/IR/h4pUssto3XDT0ixqUycwZ+4
+ Y7+JZaNnoUoNXELyfp82iiIE/HWsoCUNM3qVX9fY5xbcKt0LpckkL1psH6uREqEo7B8+
+ FTv715hDcjbDWEhxygPuQLnGrVSB+KZijaQYGDl0DESUIJUHrGCwXKTPHVnI34xWQgor
+ Ebyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797897139; x=1798501939;
+ d=1e100.net; s=20260707; t=1797874174; x=1798478974;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
- b=WZ5sMNU/1vyJciwm+GMuKDKOuIiHBSMSMbMzRbV6RRJ/DcJOuoFU4x7ozskGbS+cbC
- 3CDw+UxjlX4Xp2lXjSZc70bNHQ20AEDWRueRnC6vFSpSSZkccicQPfNBzm8vqwWfvYPx
- 45WcjWGcxg1PI3BOn6rc6HQId1gpJXpkopUlxYCAdLDEqPgBk1Swh5a3PmT7IaQOe9jE
- KB4gTUumcA1pgqrxVkrEYRkajXuaCFYs2LbAJHqOrTt7e0ckazfbbwvYI7+MVr5c2zZq
- hNFWVJ1T041bKhuHftdxbsvLdbjW2pkqB2WPY5irUQ81Dxbu/D2Lu2CJWlfnj83E7ewI
- IC7A==
-X-Gm-Message-State: AB4q+uG17brf1Du5fKPNje17vna2CMnDB2ZdF0Y4CkW018MFRrMOj8mX
- QXmBWEv8VMcI9YgdkW7uRF5sf8fvmbtmdmxsJZH3c3/KKeTRw2dk+nZKvy1OGEWJcvSRtFxiFZ5
- uLU73DcHtBmmsu9KgpqAMchdQOz9VQp8=
-X-Gm-Gg: AZFdTZdl1643h4dIDXyIJyVna7Motzz92w7nE/Ui0d4kGyjK2UTh18vwqDTXFIxfww4
- eYv7g4Y8xWR8U1SlHfAHB+KJbwy88KkBH64x7wpDWtikuG8BDPosDCynSKn3WaSL1VBj/PKQbAl
- p3Af9XXlBk7Q5yeY+m6xPR/oGknbTWBWAZBQuOLVkicEEEWD0IPOIopzkbR/5WBcEfGr7UExpp1
- 1znKpfwhVzcxFX3JmN9HYv9OLf4RrfyBuSQgf4/9jZKvY3CuBZz02vMICnVpy01OZvLtUVEc5Ph
- wh0cz+6OV8koGsr6SVmn8d+ptwyFA1y2y0npisG4B9kzxuSiuUanrYltA3hEpcSvKZA46ZgS8Ng
- 7F/DYBt2JakPl+TMyaOkPORpJhi/O69B9QT7Iagpv2pSWmV66XvYjTO3Ohwg=
-X-Received: by 2002:a05:6402:2106:b0:6cf:9d28:dd46 with SMTP id
- 4fb4d7f45d1cf-6d2ffda378fmr121027a12.31.1797897139133; Mon, 21 Dec 2026
- 15:52:19 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 21 Dec 2026 15:52:18 -0800
+ bh=/k9NoZgjI82rBQUCjxzB+Fe3q8YvSjYfDc6TO8nB1oU=;
+ b=ZHs8Hj/c8/ckXxJewbBFYMlpScZumYvpGurPU83TC2ChhHwToC4xvuCz+Sd/VMFLFX
+ KleC9m9BNIf7mkuR0rtOWBdvaDm0vPjU0PhGtuSQW5xg8EvPFxhiAt19zHBPFOA3Zc+P
+ qF+Vxt9RIcW+fuzYWwSDjmP7HQAFAyb/5jP8ZyyTiLJkrpyG2aemv2XVTjJLpOtQJewN
+ EYroN1e0i/g02lF94NkvzSFJguNW0E4lw1XkeRmBprpjUTmtU9njd9FYV9F4bW4dpFFS
+ WhNdHMU+kG703JariIp0lsA5ZOoq5nhs4LH9RDcFD6Jd1gFVP7Je2JX0K1XccwfZnTqo
+ NbzQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEBnIXaGyTIof2ZGX8ZRvXcY+HGXG6sGTRy0VM4kQTvubcP/ievnz/4YeBTGwGcLudPIpBeLk7MOCw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFyTsXe++ibDGpKWikvXvupCQHPMACeoWHme2lf9lIZs9M5bhkW
+ kESXa/PCNiXhiMCfBrPWnvB7MSXgf4mGUBCYuH49V4PTlphO8PyUVZ3x9r3SgGqUTzDp0wSdBqV
+ to8EvM5qUZL9RPHBckWtLh1sT7oociXE=
+X-Gm-Gg: AZFdTZfiuFENvhbaqWdwlhyWCrt+KNf4/MgxJ+HzJvRXF6F9EaXiHMljGvGtNMdrvkV
+ yutNtlAFjL/Rz/QUi8OOagHg4EK4V7PYdKMEHDsxjna2zIRC1IHONil9Qot95QE85jo8Vag9gx2
+ w9gO6Qkukpw+kPEqR9ebjZANLYIu0j3LUE9aYt+j0Burd/jy45ZJUeEH67uf2AdFy3z/QsIw9zJ
+ sz0YZEpO/++ZZUq2K4eYugyC1KcoXu8vRJYe+lvlzBcVlQj9CA6i9h11Fx8AWApfue8d7hWkCY6
+ zugd3mFeM0ss3NuWwqSEIgxks660zf5DTCGfLFPvti+MjDroIR7gUQiSfw/CF3UwZjlAcLatD6f
+ 5eN3y0+WZXT/vPLd4Ixu4FHNbILLlJ7ah1MaNYIk0CoTPjytbeIM5bkmEM0W/A0kzcpouMC3g3g
+ xv44yp/YzsmE8J494=
+X-Received: by 2002:a05:6a00:2d95:b0:8e3:8263:7cd8 with SMTP id
+ d2e1a72fcca58-8f246085a39mr6888073b3a.20.1797874174342; Mon, 21 Dec 2026
+ 09:29:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:52:18 -0800
-X-Gm-Features: Aa3M54rribWnS7kjgas5bYsPEdbNqk8X8qZwPW1i6Goq9BYdsXI5UkRWe4-mNmE
-Message-ID: <CAG_2M58v-tyP=cmp+5TWVmm__x7v2S8f0F8gQ5BmLbV6=p77ew@mail.gmail.com>
-Subject: [RFC PATCH 06/13] drm/nouveau/instmem: verify resumed instance memory
- contents
-To: nouveau@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
+From: John Mehawej <john.mehawej@gmail.com>
+Date: Mon, 21 Dec 2026 11:29:23 -0600
+X-Gm-Features: Aa3M54q6xWAf7XGbAKal4VkbTr2kJePPnO02plkUi8oXMhjGp1gtYMsr9t94kcQ
+Message-ID: <CAEdMny6Uonw-scd-vHecywKqhJYrD2tp4T9PerxumzyE7PtWcw@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] drm/fb-helper: Keep blanked outputs off across
+ restores and pans
+To: Anush Veeranala <j@gnu.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Helge Deller <deller@gmx.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Scott Wells <gscottwells@protonmail.com>, 
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -96,141 +104,49 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Compare restored instance objects with saved bytes and record the
-results in the diagnostic snapshot.
+Hi Anush,
 
-Signed-off-by: John Syne <john3909@gmail.com>
----
- .../drm/nouveau/nvkm/subdev/instmem/base.c    |  7 +++-
- .../drm/nouveau/nvkm/subdev/instmem/nv04.c    | 33 ++++++++++++++++---
- .../drm/nouveau/nvkm/subdev/instmem/priv.h    |  1 +
- 3 files changed, 36 insertions(+), 5 deletions(-)
+I tested the v4 version of this series, backported to 6.18, on real
+hardware.
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
-index 6b9ed61..9e5a63e 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
-@@ -29,7 +29,7 @@
-  * instmem object base implementation
-  *****************************************************************************/
- void
--nvkm_instobj_load(struct nvkm_instobj *iobj)
-+nvkm_instobj_restore(struct nvkm_instobj *iobj)
- {
- 	struct nvkm_memory *memory = &iobj->memory;
- 	const u64 size = nvkm_memory_size(memory);
-@@ -43,7 +43,12 @@ nvkm_instobj_load(struct nvkm_instobj *iobj)
- 		memcpy_toio(map, iobj->suspend, size);
- 	}
- 	nvkm_done(memory);
-+}
+Setup: Haswell i5-4210U laptop, i915, eDP-1 only, text console with
+consoleblank=300, serving headless. Jellyfin VAAPI transcoding opens
+/dev/dri/renderD128. Closing the last render fd ran the fbdev restore
+and relit the blanked panel. fbcon still counted the console blanked,
+so it never re-blanked, and the lit pipe held the GPU awake.
 
-+void
-+nvkm_instobj_load(struct nvkm_instobj *iobj)
-+{
-+	nvkm_instobj_restore(iobj);
- 	kvfree(iobj->suspend);
- 	iobj->suspend = NULL;
- }
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-index 420d813..ff42b5f 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-@@ -169,11 +169,31 @@ snapshot_saved(struct nvkm_instmem *imem, struct
-nvkm_instobj *iobj)
- 		       nvkm_memory_addr(mem), size, crc32_le(0, iobj->suspend, size));
- }
+Before the patch, closing the last render fd relit the panel,
+bl_power 4 to 0. After the patch, same test on 6.18.68:
 
-+static void
-+snapshot_compare_bytes(struct nvkm_instmem *imem, struct nvkm_instobj *iobj,
-+		       const u8 *actual, u64 offset, size_t len, u64 *differences)
-+{
-+	const u8 *saved = (const u8 *)iobj->suspend + offset;
-+	size_t i;
-+
-+	if (!memcmp(saved, actual, len))
-+		return;
-+	for (i = 0; i < len; i++) {
-+		if (saved[i] == actual[i])
-+			continue;
-+		if (*differences < 16)
-+			seq_buf_printf(imem->snapshot,
-+				       "inst-byte %016llx %llx saved=%02x restored=%02x\n",
-+				       nvkm_memory_addr(&iobj->memory), offset + i, saved[i], actual[i]);
-+		(*differences)++;
-+	}
-+}
-+
- static void
- snapshot_load(struct nvkm_instmem *imem, struct nvkm_instobj *iobj)
- {
- 	struct nvkm_memory *mem = &iobj->memory;
--	u64 size = nvkm_memory_size(mem), offset;
-+	u64 size = nvkm_memory_size(mem), offset, differences = 0;
- 	u32 expected, actual = 0;
- 	u8 bytes[256];
- 	void __iomem *map;
-@@ -183,7 +203,7 @@ snapshot_load(struct nvkm_instmem *imem, struct
-nvkm_instobj *iobj)
- 		return;
- 	}
- 	expected = crc32_le(0, iobj->suspend, size);
--	nvkm_instobj_load(iobj);
-+	nvkm_instobj_restore(iobj);
+- Closing the last render fd: panel stayed dark, bl_power 4. The
+  restore still ran. The log shows drm_client_dev_restore
+  returning 0.
+- Unblank still works. A console poke lit the panel, bl_power 0,
+  and a forced blank darkened it again, bl_power 4.
+- Real trigger also passes. A Jellyfin VAAPI transcode ended with
+  ffmpeg closing the render node, and the panel stayed dark.
 
- 	/* Read back the restored object after nvkm_done() flushed the writes. */
- 	map = nvkm_kmap(mem);
-@@ -193,17 +213,22 @@ snapshot_load(struct nvkm_instmem *imem, struct
-nvkm_instobj *iobj)
+The backport only moved the files. v4 targets
+drivers/gpu/drm/clients/drm_fbdev_helper.c. On 6.18 the same code is
+in drivers/gpu/drm/drm_fb_helper.c, and every hunk applied with the
+same context. I have not tested the v5 split itself, including the
+fbcon blank-state patch and the oops_in_progress check.
 
- 			memcpy_fromio(bytes, map + offset, len);
- 			actual = crc32_le(actual, bytes, len);
-+			snapshot_compare_bytes(imem, iobj, bytes, offset, len, &differences);
- 		}
- 	} else {
- 		for (offset = 0; offset < size; offset += sizeof(u32)) {
- 			u32 word = nvkm_ro32(mem, offset);
+One request: please consider Cc: stable. My server runs the 6.18
+stable series, and I am carrying a backport locally until the fix
+reaches it. The bug is old and the change is small, so it looks
+like a good stable candidate.
 
- 			actual = crc32_le(actual, &word, sizeof(word));
-+			snapshot_compare_bytes(imem, iobj, (const u8 *)&word, offset,
-sizeof(word), &differences);
- 		}
- 	}
- 	nvkm_done(mem);
--	seq_buf_printf(imem->snapshot, "inst %016llx size=%llu crc=%08x
-expected=%08x match=%u\n",
--		       nvkm_memory_addr(mem), size, actual, expected, actual == expected);
-+	seq_buf_printf(imem->snapshot,
-+		       "inst %016llx size=%llu crc=%08x expected=%08x match=%u
-differences=%llu\n",
-+		       nvkm_memory_addr(mem), size, actual, expected, differences
-== 0, differences);
-+	kvfree(iobj->suspend);
-+	iobj->suspend = NULL;
- }
+Side note: My apologies if you received this email multiple times.
+I was struggling to send the message as plain text via gmail.
 
- void
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
-b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
-index b423f01..175e56b 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
-@@ -51,5 +51,6 @@ void nvkm_instobj_ctor(const struct nvkm_memory_func *func,
- 		       struct nvkm_instmem *, struct nvkm_instobj *);
- void nvkm_instobj_dtor(struct nvkm_instmem *, struct nvkm_instobj *);
- int nvkm_instobj_save(struct nvkm_instobj *);
-+void nvkm_instobj_restore(struct nvkm_instobj *);
- void nvkm_instobj_load(struct nvkm_instobj *);
- #endif
--- 
-2.55.0
+Tested-by: John Mehawej <john.mehawej@gmail.com>
+
+John
