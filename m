@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDDC606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63531606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZtsUHFUr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RDiJb2DG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D83D810F718;
-	Mon, 21 Dec 2026 15:19:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1FC110F726;
+	Mon, 21 Dec 2026 15:19:12 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A3B8010F718;
- Mon, 21 Dec 2026 15:18:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D267410F71E;
+ Mon, 21 Dec 2026 15:19:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797866337; x=1829402337;
+ t=1797866342; x=1829402342;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=yFcaNBfaRlAhqwzBv6Ac7k/h47kP60i5OcWHwsHTtrw=;
- b=ZtsUHFUraR7meEZrlcJVwvHtp/sV/8shhiRYF00Caki/b3XTC2yKj0LT
- RaSGbX1eCqq3yU1KK3vuJOiQtgtvwq10zkuMWb60p7HtHFlJIw25ARg54
- ASDg4E5fe5cIohgCmhQfFEsLigmhbPC4g+RGYayrnpG701vxBXSlFZ5hA
- SRxr1Y3wz+ZgHkuvHmokNkYTNgClK6yOEZr1u8mnWpo835iuLS0xEHQKP
- 3ZbgyLYxcHfCF/Z3XDtrqb58QsXHy3j3+jKxbniDWC73R3tGoQVN+zcH8
- euXaXl/Ga7mJfj+uqE2ZpDmN/LkvLp3IYKqe1Xb6PW7VeH3oOZpDXz7tT g==;
-X-CSE-ConnectionGUID: 1EK4QvqtRpW1phCzqlhutA==
-X-CSE-MsgGUID: MRF1ulB6TEefH/hVLKiQSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6558785"
+ bh=Qd4oertE4eShS9mMvlaP6P0A3k8D/bBHmqQyqR+FzIk=;
+ b=RDiJb2DGUNSTTg8glSVYeCE2S2PMb2OBIPYH2M7M7J4/Guehur+cGqgX
+ 4d+s/+5n9Avfia4IkOMLNZrmfNCTwU7gYy1AcK36qpENFWBXag9ks3sMz
+ RUa9oGUGIwhaOkHdvRqaWrO74CZPsDo4WTo6wiRLZxIjsrYjwB3XQijNN
+ 95Iow8+g16MpZy1IFhflcTnv07bnyvvsFb/mfxphv66C4AxvU020reVIz
+ AxNcNZn3UzM9iVbEgoQ67sruo35dJrjg8FrVvwPwugai+tmQM16XJha1m
+ j2pPPJMM8lydMLYShpPiIJuqIpHIqyO7AS9L1YD2roxIKNf3QcmGOMuLE A==;
+X-CSE-ConnectionGUID: jglesU4IR2+mmT0Hf+hXPA==
+X-CSE-MsgGUID: AnivbOb3SyyVUcGko33UQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6558788"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6558785"
+   d="scan'208";a="6558788"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  21 Dec 2026 07:18:56 -0800
-X-CSE-ConnectionGUID: U+WfwRLsTxSq75XcuH74sg==
-X-CSE-MsgGUID: XxbRgVTdQQisbt3uYO0lrw==
+X-CSE-ConnectionGUID: AqPN3DCNTM6ck305w15hAg==
+X-CSE-MsgGUID: mBOzEGFoQCSZ9rA5lFrIxA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18818987"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18818986"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed)
  ([10.211.93.152])
  by fmviesa004.fm.intel.com with ESMTP; 21 Dec 2026 07:18:54 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xffA4-000000000Qf-2E58;
+ (envelope-from <lkp@intel.com>) id 1xffA4-000000000Qd-27wG;
  Mon, 21 Dec 2026 15:18:52 +0000
-Date: Mon, 21 Dec 2026 16:18:47 +0100
+Date: Mon, 21 Dec 2026 16:18:43 +0100
 From: kernel test robot <lkp@intel.com>
 To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
  ville.syrjala@linux.intel.com
@@ -51,7 +51,7 @@ Cc: oe-kbuild-all@lists.linux.dev, intel-gfx@lists.freedesktop.org,
  cengjianeng@huaqin.corp-partner.google.com
 Subject: Re: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native
  mode for adaptive sync panels
-Message-ID: <20261221161428.WtidDOfA-lkp@intel.com>
+Message-ID: <20261221161102.EkKF8cvk-lkp@intel.com>
 References: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -90,25 +90,25 @@ url:    https://github.com/intel-lab-lkp/linux/commits/cengjianeng/drm-i915-pane
 base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
 patch link:    https://lore.kernel.org/r/e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng%40huaqin.corp-partner.google.com
 patch subject: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
-config: sparc-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221161428.WtidDOfA-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 11.5.0
+config: powerpc-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
 smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221161428.WtidDOfA-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221161428.WtidDOfA-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221161102.EkKF8cvk-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   drivers/gpu/drm/drm_edid.c: In function '_drm_edid_connector_add_modes':
->> drivers/gpu/drm/drm_edid.c:7519:63: error: 'struct list_head' has no member named 'head'
+>> drivers/gpu/drm/drm_edid.c:7519:51: error: no member named 'head' in 'struct list_head'
     7519 |                     base_last_mode->next != detailed_last_mode->head.next)
-         |                                                               ^~
-   drivers/gpu/drm/drm_edid.c:7523:51: error: 'struct list_head' has no member named 'head'
+         |                                             ~~~~~~~~~~~~~~~~~~  ^
+   drivers/gpu/drm/drm_edid.c:7523:25: error: no member named 'head' in 'struct list_head'
     7523 |                                 detailed_last_mode->head.next, preferred_mode);
-         |                                                   ^~
+         |                                 ~~~~~~~~~~~~~~~~~~  ^
+   2 errors generated.
 
 
 vim +7519 drivers/gpu/drm/drm_edid.c
