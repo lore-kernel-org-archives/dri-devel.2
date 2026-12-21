@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FDF606CB44
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F181060C0466
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ9PQuBs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17D0B10F84A;
-	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6021C10F84F;
+	Mon, 21 Dec 2026 17:23:59 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3DF2A10F84A
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:23:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E13B10F84E;
+ Mon, 21 Dec 2026 17:23:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A7BD062365;
- Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624111F000D9;
- Mon, 21 Dec 2026 17:23:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 83A3762392;
+ Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6A1F008B4;
+ Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873785;
- bh=UTcvV+AtM/9iDlkxPtbaERuH8UXQ+DCCikf/eKMSNEw=;
+ s=k20260515; t=1797873831;
+ bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=gQ9PQuBsdsuwA7SSsvPQN2MSVJSKW2uU9qfRjAPIULObV7YkE/pLNXXb9GDBkupBd
- 2YJVK78HocnP8fiPXft3FcnG2J9lF91ZJP6AfBJk5wof0nUJl2pkUvXMOj2TbwEJPE
- nnKAFogdsZK1r8xdAWLblHUK7zM381VTd9U5vvdfePV84SFsPTM8D0W3991EeD8hYV
- hcqwa5G2eX9V7S72aN2xg1Fu/iyJLQFSblxkJY28Ddl9Ltmn+mF3Z1PHE1nEcVVLp4
- GCE+yHQiR0mJscIoedKeIyh4I/sBQ0oRqAfoMm3xGdop+Xf55qeXl7NCMYG5UUvRex
- T2sXhsGsD9AMQ==
+ b=OXsacF3Lq/oWZ6s0cNSPHWk5w52Foevu6Cq0XJc5P3upsOmSL+LP/kFiwaQDP4oe2
+ 3cYEb6Ukf5C0K8W1Khr7JZ7egtokwilfhg0WkwwrF6cGTOcqsGUJw3OLneEIxwCyda
+ 7ryG1qmbnEc3cW3hl7fELb2e9M2PH5pfqXrh16/i6tDed+r2OxKDqNuWDrV4fJMDaa
+ ZBBJd7K7NUEbK+Igg6tZ5UjMtnKjmZV/LAwBezQJ7wuUEc4M4cUogwSmmrc4LRJCmI
+ NG7l1Y8Q9vAnJuGZ57Qsj7+HFX6a91vrDcYaoZN7kimeqo4onu7ln0U0V8O9+YZYA1
+ mmmnGa9nfxDiw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shixiong Ou <oushixiong@kylinos.cn>,
- Thomas Zimmermann <tzimmermann@suse.de>, Sasha Levin <sashal@kernel.org>,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/sysfb: Clear entire framebuffer in
- atomic_disable
-Date: Mon, 21 Dec 2026 11:53:56 -0500
-Message-ID: <20261221171316.1184659-321-sashal@kernel.org>
+Cc: Tao Zhou <tao.zhou1@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: set pa base and lfb size for uniras
+Date: Mon, 21 Dec 2026 11:54:20 -0500
+Message-ID: <20261221171316.1184659-345-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -46,6 +46,7 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -61,419 +62,397 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shixiong Ou <oushixiong@kylinos.cn>
+From: Tao Zhou <tao.zhou1@amd.com>
 
-[ Upstream commit bd4f73ca0e1892f8ff37d561a2d04207d3a4a380 ]
+[ Upstream commit 9a94a53ba0706a5c7a0abcaa4a15a9d3944829fd ]
 
-drm_sysfb_plane_helper_atomic_disable() previously used
-plane_state->src_* coordinates to construct the clear rectangle,
-which depends on user-controlled input. Instead, clear the entire
-visible framebuffer region using fb_mode dimensions, and use
-drm_format_info_min_pitch() to compute the safe per-line clear size
-without touching non-visible bytes at the end of each line.
+Avoid hardcode, get the parameters from amdgpu(retire SOCKET_LFB_SIZE
+macro).
+For the algorithms of ras address conversion and get_die_id,
+not only pa, (pa + pa_base) is also needed.
 
-Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Link: https://patch.msgid.link/20260826075613.483617-1-oushixiong1025@163.com
+Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The disable helper in this 7.3.6 tree still sizes a `memset_io()` from
-the plane's raw source rectangle. That rectangle is not checked when the
-plane is turned off, so a DRM master can drive the clear outside the
-firmware framebuffer. The patch replaces it with the firmware mode size
-and the line stride, and it should be backported here.
+The UMC v12 RAS address conversion in this 7.3.6 tree still treats every
+socket as 192GB of HBM and ignores the node’s hive physical-address
+base. That mis-maps ECC bad pages on GPUs whose framebuffer is not
+192GB, and on multi-GPU XGMI nodes. The patch replaces those constants
+with the sizes the rest of amdgpu already uses, and it applies to the
+code that is in this tree.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [drm/sysfb] [Clear] [entire framebuffer in
-`atomic_disable`, instead of the plane source rectangle].
+**Record:** [drm/amd/ras] [set] Replace the hardcoded per-socket
+framebuffer size with the device’s PA base and local framebuffer size
+for unified RAS address conversion.
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Shixiong Ou \<oushixiong@kylinos.cn\> (author)
-- Reviewed-by: Thomas Zimmermann \<tzimmermann@suse.de\> (sysfb
-  maintainer; he also applied the patch)
-- Signed-off-by: Thomas Zimmermann \<tzimmermann@suse.de\> (committer)
-- Link: https://patch.msgid.link/20260826075613.483617-1-
-  oushixiong1025@163.com
+Tags present:
+- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
+- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link:. Absence of
+  those tags is expected for this review.
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-of Fixes/Cc stable is expected for this review and is not a negative
-signal. Sasha Levin's sign-off is pipeline metadata and is ignored.
+The body says the 192GB `SOCKET_LFB_SIZE` macro must go, and that RAS
+address conversion and `get_die_id` need `(pa + pa_base)`, not `pa`
+alone. The failure mode is a wrong system physical address and a wrong
+die id when replaying legacy EEPROM bad-page records. No stack trace or
+version range is given.
 
-**Step 1.3:** Record: The helper built the clear rectangle from
-`plane_state->src_*`, which the message calls user-controlled. The
-replacement clears `fb_mode.hdisplay` by `fb_mode.vdisplay` and limits
-each line to `min(drm_format_info_min_pitch(), fb_pitch)` so the write
-stays inside the visible line. No stack trace, reproducer, or version
-range is in the message. The failure mode implied by the message is an
-unbounded clear of the scanout buffer.
+This is a bug fix written as “avoid the hardcode.” Wrong PA or die id
+retires the wrong HBM page.
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. The subject is a behavior change of an existing disable path,
-and the body names the bad input.
+## Phase 2: Diff
 
-## Phase 2: Diff analysis
+**Record:** Six files, about +30/−13. Functions touched:
+`ras_umc_eeprom_rec2nps_addr_legacy`, `ras_umc_hw_init`,
+`umc_v12_0_ma2pa`, `umc_v12_0_get_die_id`,
+`amdgpu_ras_mgr_init_umc_config`. Internal structs `ras_umc_config`,
+`ras_umc`, and the `get_die_id` function pointer. Single-subsystem,
+surgical.
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/sysfb/drm_sysfb_modeset.c`, one function,
-`drm_sysfb_plane_helper_atomic_disable()`. The submitted patch is 7
-insertions and 7 deletions. Single-file surgical change.
-`drm_sysfb_plane_helper_get_scanout_buffer()` appears only as unchanged
-context.
+Before, `umc_v12_0_ma2pa` adds and subtracts `socket_id * 0x3000000000`
+(192GB) around the channel hash, and NPS2/4/8 section offsets are
+fractions of that same constant. `umc_v12_0_get_die_id` XORs bits of the
+node-local PA only. After, both use `pa_base` (`physical_node_id *
+node_segment_size`) and the NPS offsets use `lfb_size` from
+`adev->gmc.xgmi.node_segment_size`. The function pointer gains a
+`ras_core` argument so `get_die_id` can see `pa_base`.
 
-**Step 2.2:** Before, the function took the new plane state and did:
-
-```387:402:drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-        drm_rect_init(&dst_clip,
-                      plane_state->src_x >> 16, plane_state->src_y >>
-16,
-                      plane_state->src_w >> 16, plane_state->src_h >>
-16);
-
-        lines = drm_rect_height(&dst_clip);
-        linepixels = drm_rect_width(&dst_clip);
-        // ...
-        dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format,
-&dst_clip);
-        for (i = 0; i < lines; ++i) {
-                memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
-                dst_vmap += dst_pitch;
-        }
-```
-
-`src_*` are `uint32_t` 16.16 values (`include/drm/drm_plane.h`). After
-`>> 16` they still reach 65535. That becomes the origin, the line count,
-and the per-line byte count (`width * cpp[0]`), then
-`drm_fb_clip_offset()` adds `y * pitch + x * cpp` to the mapped base.
-
-After the change, the rectangle is `(0, 0, fb_mode.hdisplay,
-fb_mode.vdisplay)`, the per-line length is `min(min_pitch, fb_pitch)`,
-and the offset add is removed. The loop still steps by `fb_pitch` for
-`vdisplay` lines. This is the plane-disable commit path, not probe and
-not the update path.
-
-**Step 2.3:** Record: Memory-safety / bounds bug. On disable, the core
-does not validate source coordinates (Phase 5). The old clear can start
-past the mapped framebuffer and can write a per-line length larger than
-the stride, for far more lines than the mode has. The fix clears only
-the firmware-described visible region and never more than one stride per
-line. It is not a lock, refcount, leak, or quirk change.
-
-**Step 2.4:** Record: The fix matches the pre-merge simpledrm behavior,
-which cleared `fb_pitch * vdisplay` from the start of the buffer (commit
-`177dfbdb7e67d`'s parent). Probe already rejects a visible size larger
-than the mapped resource (`height * stride` versus `resource_size()` in
-simpledrm, and the same pattern in efidrm/vesadrm/ofdrm), so the new
-loop stays inside that mapping. `drm_format_info_min_pitch()` is already
-used by these drivers. The callback signature is unchanged. Regression
-risk is low: disable still paints black, but only inside the visible
-mode.
+**Record:** Logic/correctness fix. The channel-hash comment already says
+the hash is computed on the absolute address. The absolute offset was a
+fixed 192GB times `socket_id`. The die-id hash (bits 12, 13, 20, 27, 28,
+34, 41, 42) was missing that base. One implementation and one caller of
+`get_die_id` are both updated. No new userspace API. Regression risk is
+limited to NPS2/4/8 driver-side conversion if `node_segment_size` is
+still 0 (XGMI LFB not programmed); NPS1 and a zero `pa_base` match
+today’s socket-0 behavior. The value is the same one
+`amdgpu_xgmi_get_relative_phy_addr()` already uses for hive PAs.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame -L 373,406` attributes the rectangle
-and the `memset_io` loop to `177dfbdb7e67db` ("drm/sysfb: Merge primary-
-plane functions", Thomas Zimmermann, 2025-04-01). That commit copied
-ofdrm's per-line clear and dropped simpledrm's full-buffer clear. The
-format pointer in this function was later switched to `sysfb->fb_format`
-by `27a7e8b6c5814`; the source-rectangle logic was left as introduced.
-The bug has been in-tree since that merge, which is contained in this
-checkout.
+**Record:** `SOCKET_LFB_SIZE` and the `ma2pa` offset were introduced by
+`8bd7fe95a4990` (“drm/amd/ras: Add umc v12_0 ras functions”, YiPeng
+Chai, 2025-03-17, committed 2025-10-13). `umc_v12_0_get_die_id` was
+added by `220b9c3ad727b` (Tao Zhou, 2026-07-27, committed 2026-08-06)
+and is an ancestor of HEAD. Both commits are in this tree. There is no
+Fixes: tag. Recent history on these files is the uniras UMC v12 series
+by the same author (`220b9c3ad727b`, `bbda86fdf2e4f`, `2844ade998974`).
+This patch is a follow-up to that series, not patch N of a set, and it
+does not need a later commit. Tao Zhou is the UMC v12 RAS author;
+Hawking Zhang reviewed it.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-commit is `177dfbdb7e67db`, and it is an ancestor of HEAD (blame and
-`git log -- drivers/gpu/drm/sysfb/drm_sysfb_modeset.c` both show it).
-
-**Step 3.3:** Record: Recent history of this file is the sysfb
-extraction and later fixes (`27a7e8b6c5814` NULL-deref of CRTC state in
-this same function, blit-function lookup, atomic-state rename). None of
-them replace the source-rectangle clear. The lore thread is a single
-patch, not "patch X/Y". Standalone.
-
-**Step 3.4:** Record: Shixiong Ou already has sysfb fixes in this tree:
-`c6f48e59ece01` (ofdrm fb_size overflow) and `958f35cbb8955` (ofdrm
-`is_avivo()` comparison). Thomas Zimmermann, maintainer and author of
-the buggy helper, reviewed and committed this change.
-
-**Step 3.5:** Record: No prerequisite commit.
-`drm_format_info_min_pitch()`, `sysfb->fb_mode`, `fb_pitch`, and
-`fb_format` are all present. The patch does not depend on another change
-in the series.
+`amdgpu_xgmi_get_relative_phy_addr()` and `gmc.xgmi.node_segment_size`
+already exist. `ras_umc_get_ip_func()` binds this code to UMC 12.0 and
+12.5 only. The patch stands alone on this tree.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in HEAD, so `b4 dig -c <sha>`
-cannot be used. The Link message-id was fetched directly. Thread:
-https://lore.kernel.org/dri-
-devel/20260826075613.483617-1-oushixiong1025@163.com/ (posted
-2026-08-26, one revision). Thomas Zimmermann replied the same day:
-"Thank you for implementing the idea. This looks good AFAICT" and gave
-Reviewed-by. No NAK, no requested rewrite, no Cc: stable suggestion in
-the thread.
+**Record:** Submitted to amd-gfx on 2026-08-10 by Tao Zhou. Hawking
+Zhang replied the same day with Reviewed-by and no comments or NAKs. It
+was a single patch (30 insertions, 13 deletions), not a multi-version
+series. Alex Deucher included it in the drm-next-7.4 pull on 2026-09-10,
+next to a separate EEPROM `hw_init` fix that is not a prerequisite.
+linux-yocto-dev records the commit on 2026-08-25, after the 7.3 RAS
+renames that are already in this tree. No stable nomination and no
+objection turned up. `b4 dig` could not be run because the commit is not
+in this checkout. lore.kernel.org returned 403; the thread content came
+from the amd-gfx archive mirror and the 7.4 pull message.
 
-**Step 4.2:** Record: Original recipients were Thomas Zimmermann, Javier
-Martinez Canillas, Maarten Lankhorst, Maxime Ripard, David Airlie,
-Simona Vetter, dri-devel, and linux-kernel. The sysfb maintainer
-reviewed it.
+## Phase 5: Call paths
 
-**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
-trigger is visible from the code: `drm_atomic_plane_check()` returns
-success as soon as the plane has no CRTC, before the source-coordinate
-checks.
+**Record:** Modified functions are `umc_v12_0_ma2pa`,
+`umc_v12_0_get_die_id`, `ras_umc_hw_init`,
+`ras_umc_eeprom_rec2nps_addr_legacy`, `amdgpu_ras_mgr_init_umc_config`.
 
-**Step 4.4:** Record: Single patch. The maintained version matches the
-posted diff.
-
-**Step 4.5:** Record: No stable-list discussion showed up on this
-message-id. A keyword search of the dri-devel archive did not return a
-parseable earlier thread; Zimmermann's "implementing the idea" refers to
-some prior discussion that was not retrieved. That missing mail is not
-needed for the verdict.
-
-## Phase 5: Call chain
-
-**Step 5.1:** Record: Only `drm_sysfb_plane_helper_atomic_disable()` is
-modified.
-
-**Step 5.2:** Record: It is the `.atomic_disable` hook in
-`DRM_SYSFB_PLANE_HELPER_FUNCS` (`drm_sysfb_helper.h`), used by
-simpledrm, ofdrm, efidrm, and corebootdrm. vesadrm assigns the same
-function directly. The atomic helper calls it from
-`drm_atomic_helper_commit_planes()` when `drm_atomic_plane_disabling()`
-is true (`drivers/gpu/drm/drm_atomic_helper.c` around line 3042).
-
-**Step 5.3:** Record: Callees that matter are `drm_rect_init`,
-`drm_fb_clip_offset`, `memset_io`, and `drm_dev_enter`/`drm_dev_exit`.
-The patch adds `drm_format_info_min_pitch()` and drops the plane-state
-lookup and the clip offset.
-
-**Step 5.4:** Record: Reachable from `DRM_IOCTL_MODE_ATOMIC`, which is
-`DRM_MASTER` (`drivers/gpu/drm/drm_ioctl.c`). In
-`drm_atomic_plane_check()`:
-
-```805:807:drivers/gpu/drm/drm_atomic.c
-        /* if disabled, we don't care about the rest of the state: */
-        if (!crtc)
-                return 0;
-```
-
-The source-in-framebuffer checks at lines 843-861 run only when a CRTC
-and framebuffer are both set. `drm_sysfb_plane_helper_atomic_check()`
-also returns immediately when the plane is not visible, after
-`drm_atomic_helper_check_plane_state()` has already returned on `!fb`. A
-master can therefore commit `CRTC_ID=0`, `FB_ID=0`, and arbitrary
-`SRC_*` in one atomic request, and this helper `memset_io()`s that
-rectangle into the firmware scanout mapping.
-
-Legacy `SETPLANE` with a NULL framebuffer does not pass `SRC_*` through;
-it calls `drm_atomic_helper_disable_plane()`, which zeros `src_*`. That
-path writes zero lines today, so the screen is left unchanged. The out-
-of-bounds path is the atomic ioctl.
-
-**Step 5.5:** Record: The same pattern is not copied in the other sysfb
-files. The update path uses the plane destination clip intersected with
-damage, and it runs only while the plane is visible, after the scaling
-and coverage checks. The unchecked rectangle is specific to disable.
+`umc_v12_0_ma2pa` is reached from `ras_umc_ma2pa()` only when the RAS
+trusted application does not support `QUERY_ADDRESS`
+(`ras_psp_check_supported_cmd()` is true only if the TA was preloaded).
+Callers are bank-to-EEPROM conversion during ECC retirement and EEPROM
+record replay. `get_die_id` runs for legacy EEPROM records (no saved
+NPS, no channel-index v2), which the in-tree comment limits to NPS1, 16
+UMCs, HBM. `amdgpu_ras_mgr_lookup_bad_pages_in_a_row()` is called from
+address-validity checks used by error injection. Uniras itself is
+enabled only for MP0 13.0.6, 13.0.12, and 13.0.14
+(`amdgpu_ras_mgr_sw_init`). No second `get_die_id` implementation
+exists. The only config writer is `amdgpu_ras_mgr_init_umc_config()`.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`.
-`drm_sysfb_plane_helper_atomic_disable()` in this checkout is the pre-
-patch code, byte for byte, at lines 373-406. The bug is present. It
-dates from `177dfbdb7e67db` (April 2025), which is in this history.
-
-**Step 6.2:** Record: Clean apply. The local function matches the
-patch's removed lines, including the `sysfb->fb_format` assignment from
-`27a7e8b6c5814`. No rebase needed.
-
-**Step 6.3:** Record: `27a7e8b6c5814` fixed a NULL CRTC-state
-dereference in this function and deliberately kept clearing via the
-source rectangle. No later commit in this file replaces that clear. `git
-log --grep` on the sysfb directory shows no other "clear entire
-framebuffer" change.
+**Record:** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `SOCKET_LFB_SIZE` is still `0x3000000000ULL` in
+`ras_umc_v12_0.h`, and `get_die_id` still takes only `(mca_addr, pa)`.
+The bug is present. The pre-change lines match this checkout, and the
+helpers the patch calls are already here, so it should apply cleanly.
+Nothing else in this tree replaces the hardcode (`git log -S
+SOCKET_LFB_SIZE` on the RAS and UMC v12 files finds only
+`8bd7fe95a4990`).
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM firmware-framebuffer drivers
-(`drivers/gpu/drm/sysfb/`). Criticality: IMPORTANT. simpledrm and efidrm
-are the usual firmware scanout drivers on current EFI and simple-
-framebuffer systems; vesadrm covers x86 VESA; ofdrm and corebootdrm
-cover Open Firmware and coreboot. Not core mm/vfs, and not a staging
-driver.
-
-**Step 7.2:** Record: The directory is active (helper split, format
-blit, and the earlier disable oops fix all landed in this history). The
-buggy clear itself has been stable since the helper merge.
+**Record:** `drivers/gpu/drm/amd/ras/` plus the amdgpu RAS manager.
+Important for users of AMD datacenter GPUs with UMC 12 and uniras,
+peripheral for everyone else. The subsystem is under active development
+in this release; the buggy hardcode has been there since the UMC v12 RAS
+code was added, and the missing `pa_base` in `get_die_id` landed in 7.3
+itself.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific, but the drivers are standard
-firmware display drivers, selected by `CONFIG_DRM_SIMPLEDRM`,
-`CONFIG_DRM_EFIDRM`, `CONFIG_DRM_VESADRM`, `CONFIG_DRM_OFDRM`, and
-`CONFIG_DRM_COREBOOTDRM`.
+**Record:** Driver-specific. Trigger is an ECC event, bad-page
+retirement, or replay of a legacy bad-page EEPROM on an uniras UMC
+12.0/12.5 GPU, especially when HBM size is not 192GB or the GPU is not
+XGMI node 0. Not an unprivileged syscall attack. Hardware ECC and root-
+only injection reach it.
 
-**Step 8.2:** Record: Trigger is a DRM-master atomic disable with
-crafted `SRC_*`. Master is the local modeset client, not an unprivileged
-remote user. One concrete case is `SRC_W = 65535 << 16`, `SRC_H = 1 <<
-16`, origin 0: the first `memset_io` is `65535 * cpp` bytes, which is
-larger than a typical firmware framebuffer. `src_y` nonzero moves the
-start by `y * pitch` before that write. Timing is not involved.
+Failure mode: the retired physical page and, for legacy records, the die
+id are wrong, so a bad HBM page stays in use or a good page is offlined.
+That is GPU memory data corruption, severity HIGH. It is not a kernel
+oops.
 
-**Step 8.3:** Record: Out-of-bounds `memset_io` on the firmware mapping
-(`ioremap_wc` / `memremap` of `resource_size()`, which probe checks only
-against `height * stride`). Past that mapping this is a kernel oops.
-Inside a larger reservation it corrupts non-visible framebuffer memory.
-Severity: HIGH. The zero-source legacy disable is a separate, milder
-bug: the scanout is not cleared at all. The patch fixes both.
-
-**Step 8.4:** Record: Benefit is high (stops a master-triggered overflow
-in a common display driver). Risk is low (one function, same callback,
-clear length bounded by values probe already compares to the mapping).
-The maintainer of the original code reviewed it.
+Benefit is high for those GPUs and low for everyone else. Risk is low:
+small, internal, reviewed by the RAS maintainer. The residual risk is
+NPS2/4/8 driver-side math if `node_segment_size` was never filled in
+(`gfxhub_v1_2_get_xgmi_info()` sets it only when `PF_MAX_REGION != 0` or
+the GPU is connected to the CPU). In that case `pa_base` is 0, which
+matches a socket-0 hash, and NPS1 does not use `lfb_size`.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: user-controlled `src_*` are documented as raw
-userspace values and are explicitly not checked on disable; the
-resulting `memset_io` is not bounded by the mapped framebuffer; the
-replacement uses the mode and the stride; the change is tiny; it
-restores the older simpledrm full-buffer clear; the maintainer reviewed
-it; the code and the helper it calls exist in this tree and the patch
-matches the local function.
+For backporting: the wrong constant is in this tree; `get_die_id`
+without `pa_base` was added in this tree; wrong retirement addresses
+corrupt GPU memory results; the change is small and internal; Hawking
+Zhang reviewed it and it shipped in 7.4; required helpers already exist.
 
-Against: no syzbot report, no Tested-by, no Cc: stable, and the ioctl
-requires DRM master. None of those outweigh a bounds error on a modeset
-path.
+Against: no crash report or syzbot hit; the message says “avoid
+hardcode”; a zero `node_segment_size` changes NPS2/4/8 offsets versus
+the old 192GB constant when the TA is not preloaded; only uniras
+MI300-class parts hit the path.
 
-Unresolved: the earlier mail Zimmermann called "the idea" was not
-retrieved. It does not change the code-level result.
+Stable checklist:
+1. Obviously correct and tested: PASS. Straight substitution of the
+   constant with the driver’s existing hive PA base and LFB size;
+   maintainer Reviewed-by.
+2. Fixes a real bug: PASS. Address conversion and die id use the wrong
+   base and size.
+3. Important: PASS. Wrong ECC page retirement on HBM (data integrity),
+   severity HIGH.
+4. Small and contained: PASS. About 30 lines, one driver, no UAPI.
+5. No new features or APIs: PASS. Internal struct fields and an internal
+   function-pointer argument.
+6. Applies to this tree: PASS. Pre-image matches v7.3.6.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. The new bounds are the mode and
-   the pitch the drivers already program; maintainer review is the
-   testing evidence on record.
-2. Fixes a real bug that affects users? PASS. Atomic disable feeds
-   unchecked `src_*` into `memset_io` of the scanout mapping.
-3. Important? PASS. Out-of-bounds write / oops, severity HIGH. Local DRM
-   master, not an unprivileged remote trigger.
-4. Small and contained? PASS. One function, +7/-7.
-5. No new features or APIs? PASS. Same callback, no new uAPI.
-6. Applies to this tree? PASS. v7.3.6 still has the exact pre-patch
-   function.
+Not a device-ID, quirk, DT, build, or documentation exception. It
+qualifies as a normal bug fix.
 
-**Step 9.3:** Record: Not a device-id, quirk, DT, build, or
-documentation exception. It qualifies as a normal memory-safety fix.
-
-**Step 9.4:** Backport it to this tree. The overflow is real, the fix is
-the bounded clear these drivers already assumed at probe, and it drops
-in without dependencies.
+This should be backported to 7.3.6. It corrects ECC bad-page addresses
+for the UMC v12 uniras path that this tree already ships.
 
 Verification:
-- [Phase 1] Parsed the supplied message: author SOB, Reviewed-by and
-  committer SOB from Thomas Zimmermann, Link message-id
-  `20260826075613.483617-1-oushixiong1025@163.com`. No Fixes, Reported-
-  by, Tested-by, or Cc: stable.
-- [Phase 2] Read `drm_sysfb_plane_helper_atomic_disable()` at lines
-  373-406. It builds `dst_clip` from `src_* >> 16`, offsets with
-  `drm_fb_clip_offset()`, and `memset_io()`s `linepixels * cpp[0]` for
-  `lines` rows.
-- [Phase 2] `include/drm/drm_plane.h`: `src_x`, `src_y`, `src_w`,
-  `src_h` are `uint32_t` 16.16 raw userspace coordinates.
-  `drm_rect_init()` takes `int`; `>> 16` max is 65535, so the rectangle
-  math itself does not wrap. The overflow is relative to the
-  framebuffer, not a signed wrap.
-- [Phase 3] `git blame -L 373,406`: rectangle and loop from
-  `177dfbdb7e67db`. Format line from `27a7e8b6c5814`.
-- [Phase 3] `git show 177dfbdb7e67db^:drivers/gpu/drm/sysfb/ofdrm.c`:
-  ofdrm used the same `src_*` clear. simpledrm cleared `fb_pitch *
-  vdisplay` from offset 0.
-- [Phase 3] `git log -1 --format=%B 27a7e8b6c5814`: prior fix stopped a
-  CRTC-state NULL deref in this function and left the `src_*` clear in
-  place. KASAN trace was from `atomic_remove_fb`, not from this bounds
-  bug.
-- [Phase 3] Author commits in-tree: `c6f48e59ece01`, `958f35cbb8955`.
-- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
-  Fetched the lore thread by message-id instead. Zimmermann Reviewed-by
-  on 2026-08-26, no NAK, single revision. Stable-list search not found
-  for this message-id.
-- [Phase 5] `DRM_IOCTL_MODE_ATOMIC` is `DRM_MASTER` in `drm_ioctl.c`.
-  `drm_atomic_plane_check()` returns 0 when `!crtc` before the `src_*`
-  range check. Helper `atomic_check` returns 0 when `!visible`.
-- [Phase 5] Callers: `DRM_SYSFB_PLANE_HELPER_FUNCS` and vesadrm's
-  `.atomic_disable`. Invoked from `drm_atomic_helper_commit_planes()` on
-  `drm_atomic_plane_disabling()`.
-- [Phase 5] Legacy `SETPLANE` with NULL fb calls `disable_plane()`,
-  which zeros `src_*` via `__drm_atomic_helper_disable_plane()`. That
-  path does not carry the ioctl's `SRC_*` into the helper.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. Local
-  function matches the patch's deleted lines.
-  `drm_format_info_min_pitch()` is defined in
-  `drivers/gpu/drm/drm_fourcc.c` and already called from simpledrm/ofdrm
-  probe.
-- [Phase 6] simpledrm probe computes `size = height * stride` and
-  rejects `size > resource_size(mem)` before `ioremap_wc`/`memremap`.
-  The new loop writes at most `fb_pitch * vdisplay` bytes from the base
-  of that mapping.
-- [Phase 8] Failure mode verified from the clear loop plus the skipped
-  atomic check: OOB `memset_io` on the firmware mapping, severity HIGH,
-  DRM-master trigger. No separate crash report was found.
-- UNVERIFIED: The prior discussion Zimmermann called "the idea" was not
-  retrieved. No claim in the verdict depends on it.
+- [Phase 1] Parsed subject and body; tags are author SOB, Hawking Zhang
+  Reviewed-by, Alex Deucher SOB; no Fixes/Reported-by/Cc stable
+- [Phase 2] Diff matches the six RAS files; `SOCKET_LFB_SIZE` is
+  `0x3000000000ULL`; `get_die_id` has one definition and one caller
+- [Phase 2] Channel hash uses PA bits 19–21, 26–28, 33–35, 40–42, 47
+  (`UMC_V12_0_CHANNEL_HASH_*`), so a non-192GB base changes the hash
+- [Phase 3] `git blame`: hardcode from `8bd7fe95a4990`; `get_die_id`
+  from `220b9c3ad727b`; both `git merge-base --is-ancestor` of HEAD
+  succeed
+- [Phase 3] `amdgpu_xgmi_get_relative_phy_addr()` returns `addr +
+  physical_node_id * node_segment_size` (amdgpu_xgmi.c)
+- [Phase 4] amd-gfx submission 2026-08-10, Reviewed-by Hawking Zhang the
+  same day, no NAK; included in drm-next-7.4 pull 2026-09-10
+- [Phase 4] lore.kernel.org fetch returned 403; `b4 dig` not run (commit
+  is not in this checkout)
+- [Phase 5] `ras_umc_ma2pa` uses driver `ma2pa` only when TA
+  `QUERY_ADDRESS` is unsupported; uniras gated on MP0 13.0.6/12/14; UMC
+  ops only for IP 12.0 and 12.5
+- [Phase 5] `gfxhub_v1_2_get_xgmi_info()` stores `node_segment_size`
+  only if `max_region` or `connected_to_cpu`
+- [Phase 6] `git describe HEAD` is v7.3.6; `SOCKET_LFB_SIZE` still
+  present; no later fix in this tree
+- [Phase 8] Failure mode is wrong HBM page retirement, not a kernel oops
+- UNVERIFIED: exact HBM size per MP0 13.0.12/13.0.14 SKU was not
+  confirmed from this tree; the 192GB comment is the only in-tree size
+  claim
 
 **YES**
 
- drivers/gpu/drm/sysfb/drm_sysfb_modeset.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/amd/ras/core/ras.h            |  4 ++++
+ drivers/gpu/drm/amd/ras/core/ras_umc.c        |  7 +++++--
+ drivers/gpu/drm/amd/ras/core/ras_umc.h        |  7 ++++++-
+ drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c  | 20 ++++++++++++-------
+ drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h  |  3 ---
+ .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c  |  2 ++
+ 6 files changed, 30 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-index d2de29caf89eb..5f47e37d27e43 100644
---- a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-+++ b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-@@ -376,28 +376,28 @@ void drm_sysfb_plane_helper_atomic_disable(struct drm_plane *plane,
- 	struct drm_device *dev = plane->dev;
- 	struct drm_sysfb_device *sysfb = to_drm_sysfb_device(dev);
- 	struct iosys_map dst = sysfb->fb_addr;
--	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
- 	void __iomem *dst_vmap = dst.vaddr_iomem; /* TODO: Use mapping abstraction */
- 	unsigned int dst_pitch = sysfb->fb_pitch;
- 	const struct drm_format_info *dst_format = sysfb->fb_format;
- 	struct drm_rect dst_clip;
--	unsigned long lines, linepixels, i;
-+	unsigned long lines, linepixels, dst_size, i;
- 	int idx;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
+index b4e40d7cc0e05..ea01944b08904 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras.h
++++ b/drivers/gpu/drm/amd/ras/core/ras.h
+@@ -280,6 +280,10 @@ struct ras_psp_config {
+ struct ras_umc_config {
+ 	uint32_t umc_vram_type;
+ 	uint32_t num_umc;
++	/* this node's base in the hive PA space: physical_node_id * lfb_size */
++	uint64_t pa_base;
++	/* local frame buffer size */
++	uint64_t lfb_size;
+ };
  
--	drm_rect_init(&dst_clip,
--		      plane_state->src_x >> 16, plane_state->src_y >> 16,
--		      plane_state->src_w >> 16, plane_state->src_h >> 16);
-+	drm_rect_init(&dst_clip, 0, 0,
-+		      sysfb->fb_mode.hdisplay, sysfb->fb_mode.vdisplay);
+ struct ras_eeprom_config {
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+index 95a98b411fc79..2dc1c0b6ac496 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+@@ -411,8 +411,9 @@ static int ras_umc_eeprom_rec2nps_addr_legacy(struct ras_core_context *ras_core,
+ 	 * only ever existed on NPS1 systems)
+ 	 */
+ 	if (ras_core->ras_umc.ip_func && ras_core->ras_umc.ip_func->get_die_id) {
+-		die_id = ras_core->ras_umc.ip_func->get_die_id(record->address,
+-			RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
++		die_id = ras_core->ras_umc.ip_func->get_die_id(ras_core,
++				record->address,
++				RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
+ 	} else {
+ 		RAS_DEV_ERR(ras_core->dev, "get_die_id is not supported!\n");
+ 		return -EOPNOTSUPP;
+@@ -855,6 +856,8 @@ int ras_umc_hw_init(struct ras_core_context *ras_core)
+ 			ras_umc->umc_vram_type);
+ 		return -ENODATA;
+ 	}
++	ras_umc->pa_base = ras_core->config->umc_cfg.pa_base;
++	ras_umc->lfb_size = ras_core->config->umc_cfg.lfb_size;
  
- 	lines = drm_rect_height(&dst_clip);
- 	linepixels = drm_rect_width(&dst_clip);
-+	dst_size = min_t(unsigned long,
-+			 drm_format_info_min_pitch(dst_format, 0, linepixels),
-+			 dst_pitch);
+ 	ras_umc->umc_ip_version = ras_core->config->umc_ip_version;
+ 	ras_umc->ip_func = ras_umc_get_ip_func(ras_core, ras_umc->umc_ip_version);
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+index af76de70ddd1d..63b6c4210964a 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+@@ -139,7 +139,8 @@ struct ras_umc_ip_func {
+ 		uint32_t nps);
+ 	uint64_t (*nps_pa_to_row_pa)(struct ras_core_context *ras_core,
+ 		uint64_t pa, enum umc_memory_partition_mode nps, bool zero_pfn_ok);
+-	uint32_t (*get_die_id)(uint64_t mca_addr, uint64_t pa);
++	uint32_t (*get_die_id)(struct ras_core_context *ras_core,
++		uint64_t mca_addr, uint64_t pa);
+ };
  
- 	if (!drm_dev_enter(dev, &idx))
- 		return;
+ struct eeprom_store_record {
+@@ -168,6 +169,10 @@ struct ras_umc {
+ 	u32 umc_ip_version;
+ 	u32 umc_vram_type;
+ 	u32 num_umc;
++	/* this node's base in the hive PA space: physical_node_id * lfb_size */
++	u64 pa_base;
++	/* local frame buffer size */
++	u64 lfb_size;
+ 	const struct ras_umc_ip_func *ip_func;
+ 	struct radix_tree_root root;
+ 	struct mutex  tree_lock;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
+index ccdbc5c4bab1a..4bf993325a3f6 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
+@@ -243,6 +243,8 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 	uint32_t socket_id = addr_in->socket_id;
+ 	uint32_t channel_index;
+ 	uint64_t err_addr = addr_in->err_addr;
++	uint64_t pa_base = ras_core->ras_umc.pa_base;
++	uint64_t lfb_size = ras_core->ras_umc.lfb_size;
  
- 	/* Clear buffer to black if disabled */
--	dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format, &dst_clip);
- 	for (i = 0; i < lines; ++i) {
--		memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
-+		memset_io(dst_vmap, 0, dst_size);
- 		dst_vmap += dst_pitch;
+ 	if (node_inst != UMC_INV_AID_NODE) {
+ 		if (ch_inst >= UMC_V12_0_CHANNEL_INSTANCE_NUM ||
+@@ -318,11 +320,11 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 		OFFSET_IN_256B_BLOCK(na);
+ 
+ 	/* calc channel hash based on absolute address */
+-	soc_pa += socket_id * SOCKET_LFB_SIZE;
++	soc_pa += pa_base;
+ 	/* the umc channel bits are not original values, they are hashed */
+ 	UMC_V12_0_SET_CHANNEL_HASH(channel_index, soc_pa);
+ 	/* restore pa */
+-	soc_pa -= socket_id * SOCKET_LFB_SIZE;
++	soc_pa -= pa_base;
+ 
+ 	/* get some channel bits from na_nps directly and
+ 	 * add nps section offset
+@@ -330,16 +332,16 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 	if (nps == UMC_MEMORY_PARTITION_MODE_NPS2) {
+ 		soc_pa &= ~(0x1ULL << UMC_V12_0_PA_CH5_BIT);
+ 		soc_pa |= ((na_nps & 0x100) << 5);
+-		soc_pa += (node_inst >> 1) * (SOCKET_LFB_SIZE >> 1);
++		soc_pa += (node_inst >> 1) * (lfb_size >> 1);
+ 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS4) {
+ 		soc_pa &= ~(0x3ULL << UMC_V12_0_PA_CH4_BIT);
+ 		soc_pa |= ((na_nps & 0x300) << 4);
+-		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2);
++		soc_pa += node_inst * (lfb_size >> 2);
+ 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS8) {
+ 		soc_pa &= ~(0x7ULL << UMC_V12_0_PA_CH4_BIT);
+ 		soc_pa |= ((na_nps & 0x700) << 4);
+-		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2) +
+-			(channel_index >> 4) * (SOCKET_LFB_SIZE >> 3);
++		soc_pa += node_inst * (lfb_size >> 2) +
++			(channel_index >> 4) * (lfb_size >> 3);
  	}
  
+ 	addr_out->pa = soc_pa;
+@@ -496,10 +498,14 @@ static void umc_v12_0_mca_ipid_parse(struct ras_core_context *ras_core, uint64_t
+  * umc number: 16
+  * hbm type: UMC_VRAM_TYPE_HBM
+  */
+-static uint32_t umc_v12_0_get_die_id(uint64_t mca_addr, uint64_t pa)
++static uint32_t umc_v12_0_get_die_id(struct ras_core_context *ras_core,
++		uint64_t mca_addr, uint64_t pa)
+ {
+ 	uint32_t die = 0;
+ 
++	/* use absolute PA */
++	pa += ras_core->ras_umc.pa_base;
++
+ 	/* we only calculate die id for nps1 mode(save_nps == ch_idx_v2 == 0) */
+ 	die += (((pa >> 12) & 0x1ULL) ^
+ 			((pa >> 20) & 0x1ULL) ^
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
+index 034da843a0086..6bddb8d94d43b 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
+@@ -302,9 +302,6 @@
+ #define UMC_V12_0_TOTAL_CHANNEL_NUM \
+ 	(UMC_V12_0_AID_NUM_MAX * UMC_V12_0_UMC_INSTANCE_NUM * UMC_V12_0_CHANNEL_INSTANCE_NUM)
+ 
+-/* one device has 192GB HBM */
+-#define SOCKET_LFB_SIZE   0x3000000000ULL
+-
+ extern const struct ras_umc_ip_func ras_umc_func_v12_0;
+ 
+ int ras_umc_get_badpage_count(struct ras_core_context *ras_core);
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
+index e039249b41afe..77daa4e5103db 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
+@@ -285,6 +285,8 @@ static int amdgpu_ras_mgr_init_umc_config(struct amdgpu_device *adev,
+ 
+ 	umc_cfg->umc_vram_type = adev->gmc.vram_type;
+ 	umc_cfg->num_umc = adev->gmc.num_umc;
++	umc_cfg->lfb_size = adev->gmc.xgmi.node_segment_size;
++	umc_cfg->pa_base = amdgpu_xgmi_get_relative_phy_addr(adev, 0x0ULL);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
