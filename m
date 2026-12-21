@@ -2,88 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F69606A33F
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B06606A334
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4AuIS6N
+	dkim=pass (2048-bit key, unprotected) header.d=liuxiaozhen.dev header.i=@liuxiaozhen.dev header.a=rsa-sha256 header.s=feishu2602171341 header.b=m61Jlzfm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF3B410F5C5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D19F510F5CA;
 	Tue, 22 Dec 2026 08:35:21 +0000 (UTC)
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com
- [209.85.218.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3455C10E3E7
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:26 +0000 (UTC)
-Received: by mail-ej1-f53.google.com with SMTP id
- a640c23a62f3a-c56bf0629c1so107613566b.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897144; cv=none;
- d=google.com; s=arc-20260327;
- b=AitiaK6bKsA/n3fm664cD0s7gdryuIVbPQ9YnsQgaOkLEWdNlnYuwN+EioLXBYJPUH
- YgfhdtcxdPtfSXwCCDyWdIhPwmxaTWmzVC2N6A+0icgjCT7ChMC59U8zRMNoIXvGV53J
- 9lOzMR0RPbByDjv4AyVUe5jTiv46N6OHkFw6Ae+gG7MWTAkZ1w9LVNrcBVpM3kyzd8XY
- LTKMI0vjjS40Z3IT+JquUfgmypqOUe6zotc7Vix5MVnOLlaUfdvHsL0wOGberkR3TGhO
- 4bcOSmuHmuHcc0IDxqchNspE0oi/Y0VCWCD4zQhmE+dnk8JoEzhPpujpoL/Fjy0uRtmO
- FZNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
- fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
- b=Am7gcWSE6y3c+PLveppv7vmJUzWQa9mBpxPDca6PDi/PXp2OZim0XoANCFdwks+OK+
- JxfqaQRppHz/TJXl0tmHsk7hLDDTBTXyix9BCqGe75Iz+ZF2VCWOvJZNt3HV5Q3b4mkf
- 14HvaLWSR8s/CE2ONHU25/iv0ybnHBUUpAGYIN0UAxfZ1IQ3yiX5gUtnPNd85Er35BPf
- qPAiiCp3Z8cePHQ9WXK/d6dEqvSQQdmJihPNgKkLfYOsBFmkYI9XKwXZni+dGj27TJqC
- Y6jpHKtDBlwVMX74gPu7rz+C3DPUr12i0crIYB/Q7+1mL9fa9EocRJAxt/wJjm1qQAfU
- 1TXg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797897144; x=1798501944; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
- b=J4AuIS6N6MoLmeL6tNEZ2sPivSxCTnulmiwBKTLUNDbgd3ss7uwnpaV4kCIpK1UW9M
- jisCulC6D3dr7O61WZ4U4tcVSruqYESdIY4PxfHCS4/LWB8erSoeNP2m/DBdlcJcxJzg
- ZR2QDvvgUfDBuMExJTIIcG2qmbTipJ1g6ZKEssbtxRv/GiERAVgwWCt8RXIY5jZJEuYC
- eWitCFPHHwQLLRYCjTXORp2aO4i6FL8g6UZt/j0PKP0K/un0OchXpF1DMxSAImySpFHo
- IakZVxk7hwvNyLVCdQSXdUu3umgpGuNF5pnYmvUM5tuTqeIKoJCDUBCNwVda1Ra0z77R
- b5PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797897144; x=1798501944;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
- b=XjPzFHivGFDbo1ioBzlpb3KqrJrPKnLs+ni00P4KG085ltcatL7m629EIXm5aLkiQV
- QYLmRZ8xz/Uw2K0LS3uDnAUeD38VEjt9fDAyMfnFBApSI0s5Dj0789prQyywDjn0zE6u
- EvJJFFphG6+JW9vFUELH6m+C+jM9IeYkfLdKWGID16K12gqepBLnfFziuL0duBJns5tM
- 6/FeDoTcYRzyQ/Bk7N4WkgzRgbU9YdibBLln2Jv34rYnS2qSjIkblPMhMRST8JYE0fzm
- q2WLN1uqzMQhfLUtaKWpTKxpREtrqc72SqYA7H/Ms2C7eNF4hyRHszHCH2EBbcRDdrMr
- BC9Q==
-X-Gm-Message-State: AB4q+uFZxydMguE2svn5b8W7300uHy0mBKG215wkRj/W0eSYCvZ76D6j
- BoLI1KzAbdffd9V/IaBPeFkVbmCYDnyfrB22AonoVEUSFwlS9HIATfGA35YAY9ODl8MdZsnNdXj
- uYxp9IDD5/bYDFnM3ICxlHaUkrLXmfz8=
-X-Gm-Gg: AZFdTZdIRToMHxDNp6nbXcrZg8lCNPaY6fQo8rGOb0Oh3MPsXKRyOfuQD0rnsSGBfT6
- 7U8gRdNQYyMWdW29nZ0JNHrv42pzEJlqaUeGM/uJuRpzAhBuUirFhRSDTf+FdfaI23Rep0Lel/b
- v0tIS8laN4mfwtVPFGhxA58YOWKllBB0F4gcVAUpbmTYVnR4EzwODFHI6pbN+xTK/GLZHN4kugi
- pcA0PevaqgXW4cpdSx96qnd/J6sBO0CC/OFQ33aZtBskDpHXvwfe9BboqV3GvvNeBe80dwCsmX4
- sqN0BUYMfAfUd1g8bxZE473tw9zk+CvWmLkJsIZakeGs6BYsn4wvbUPZHLGKq7PA24KjA46nkan
- 3yL6IPlqout+a75Rsea2nG4bn3/3aKsytUdr9rMZtEoUju64AmBUxqHtBj44=
-X-Received: by 2002:a17:907:d0b:b0:c50:8612:d441 with SMTP id
- a640c23a62f3a-c59ea8266bdmr5845266b.21.1797897144597; Mon, 21 Dec 2026
- 15:52:24 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 21 Dec 2026 15:52:23 -0800
+X-Greylist: delayed 841 seconds by postgrey-1.36 at gabe;
+ Mon, 21 Dec 2026 16:22:10 UTC
+Received: from sg-2-5.ptr.blmpb.com (sg-2-5.ptr.blmpb.com [71.18.227.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6AC2A10E9CA
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2602171341; d=liuxiaozhen.dev; t=1797870124;
+ h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=/cv+NDqQP1vvJQsi7OoiM2ryBj6OjqU9kc9nFrnkcZs=;
+ b=m61JlzfmKh89nlfEqXdfz8FiVa/Xh3KJkTEHn4xd5FEhyUgoyPZgzlEeQ/XhOdmytr+BcI
+ R6RrhpdrcXbm2gNLngo73bOyAW9kybhuJuhpoBEBZ+XBaAv8Xmgc1MHh5WQrnYMf/54R2M
+ Ii+QibrOPr6gMLCLSUP5GrRTHB96jfWuaVt1adRILo0iZAt0fHlMEC1x1XI0N/BM7yB+/e
+ ZuySHohoj6nfXRCL/dylkiIBA68MmjfOb3l0P46+mOKkkhbiYkdSRdUazQejr6RYTJ0904
+ HPddOHM67O97SuTLQ1VmgCXL+KEb+z1RLXkeTzg2IKdxwMsvs+ICI5yBTVoI9g==
+From: "Oliver Lin" <oliver@liuxiaozhen.dev>
+Subject: [PATCH] drm/i915/quirks: Disable PSR on Lenovo ThinkPad P15 Gen 1
+Date: Tue, 22 Dec 2026 00:21:46 +0800
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.53.0
+X-Lms-Return-Path: <lba+26b29522a+dc19a6+lists.freedesktop.org+oliver@liuxiaozhen.dev>
+Content-Type: text/plain; charset=UTF-8
+To: <intel-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Message-Id: <20261221162146.167940-1-oliver@liuxiaozhen.dev>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:52:23 -0800
-X-Gm-Features: Aa3M54qRE4Vtdk5UTBkJV6aq_wMIEFUu_iVN6tY-KjpmIBO-ojSCwojl7XxDTPY
-Message-ID: <CAG_2M58yx7fZFMX2onpRhGNuhji_tZ5=APMrCKv8dvjzQiuRrg@mail.gmail.com>
-Subject: [RFC PATCH 10/13] drm/nouveau/ltc: invalidate GK107 L2 cache during
- system resume
-To: nouveau@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-Original-From: Oliver Lin <oliver@liuxiaozhen.dev>
+Cc: "Oliver Lin" <oliver@liuxiaozhen.dev>
+Received: from ThinkPadP15-Gen1 ([223.74.108.219]) by smtp.feishu.cn with
+ ESMTPS; Tue, 22 Dec 2026 00:22:02 +0800
 X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,93 +51,90 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MSGID_FROM_MTA_HEADER,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Perform an early L2 invalidate when restoring GK107 after a system
-sleep operation.
-
-Signed-off-by: John Syne <john3909@gmail.com>
+The internal 4K@60Hz eDP panel (CSOT MNF601EA1-1, Sink OUI 38-ec-11)
+on the Lenovo ThinkPad P15 Gen 1 exhibits horizontal black-bar
+flickering when PSR1 is enabled.
+The panel only advertises PSR1 support (DPCD DP_PSR_SUPPORT = 0x01)
+and does not support PSR2. Testing confirms that i915.enable_psr=1
+still reproduces the flickering, while disabling PSR completely with
+i915.enable_psr=0 eliminates it.
+Add a DPCD quirk matching this system and panel Sink OUI to disable
+PSR.
+Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16636
+Signed-off-by: Oliver Lin <oliver@liuxiaozhen.dev>
 ---
- .../gpu/drm/nouveau/include/nvkm/subdev/ltc.h  |  1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c | 18 ++++++++++++++++++
- .../gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c    |  6 ++++++
- 3 files changed, 25 insertions(+)
+ drivers/gpu/drm/i915/display/intel_psr.c    |  3 ++-
+ drivers/gpu/drm/i915/display/intel_quirks.c | 16 ++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
+ 3 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
-b/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
-index 6429404..370672f 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
-@@ -10,6 +10,7 @@
- struct nvkm_ltc {
- 	const struct nvkm_ltc_func *func;
- 	struct nvkm_subdev subdev;
-+	bool resume_invalidate;
-
- 	u32 ltc_nr;
- 	u32 lts_nr;
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
-index 371892c..74d6014 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
-@@ -107,6 +107,23 @@ nvkm_ltc_init(struct nvkm_subdev *subdev)
- 	}
-
- 	ltc->func->init(ltc);
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index e138982dc91f..bfcba177378c 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -679,7 +679,8 @@ static void _psr_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *co
+ 	drm_dbg_kms(display->drm, "eDP panel supports PSR version %x\n",
+ 		    connector->dp.psr_caps.dpcd[0]);
+ 
+-	if (drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_NO_PSR)) {
++	if (drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_NO_PSR) ||
++	    intel_has_dpcd_quirk(intel_dp, QUIRK_DISABLE_PSR)) {
+ 		drm_dbg_kms(display->drm,
+ 			    "PSR support not currently available for this panel\n");
+ 		return;
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
+index 1e24692f4e43..299c96ada2b6 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -100,6 +100,14 @@ static void quirk_disable_psr2(struct intel_display *display)
+ 	drm_info(display->drm, "PSR2 support not currently available for this setup, applying disable PSR2 quirk\n");
+ }
+ 
++static void quirk_disable_psr(struct intel_dp *intel_dp)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
 +
-+	/* Restore cache coherency before the graphics and copy engines start. */
-+	if (ltc->resume_invalidate) {
-+		nvkm_ltc_invalidate(ltc);
-+		ltc->resume_invalidate = false;
-+	}
-+	return 0;
++	intel_set_dpcd_quirk(intel_dp, QUIRK_DISABLE_PSR);
++	drm_info(display->drm, "Applying disable PSR quirk\n");
 +}
 +
-+static int
-+nvkm_ltc_fini(struct nvkm_subdev *subdev, enum nvkm_suspend_state suspend)
-+{
-+	struct nvkm_ltc *ltc = nvkm_ltc(subdev);
-+
-+	if (subdev->device->chipset == 0xe7 && suspend == NVKM_SUSPEND &&
-+	    subdev->use.enabled)
-+		ltc->resume_invalidate = true;
- 	return 0;
- }
-
-@@ -124,6 +141,7 @@ nvkm_ltc = {
- 	.dtor = nvkm_ltc_dtor,
- 	.oneinit = nvkm_ltc_oneinit,
- 	.init = nvkm_ltc_init,
-+	.fini = nvkm_ltc_fini,
- 	.intr = nvkm_ltc_intr,
+ struct intel_quirk {
+ 	int device;
+ 	int subsystem_vendor;
+@@ -289,6 +297,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
+ 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
+ 		.hook = quirk_disable_edp_panel_replay,
+ 	},
++	/* Lenovo ThinkPad P15 Gen 1 */
++	{
++		.device = 0x9bc4,
++		.subsystem_vendor = 0x17aa,
++		.subsystem_device = 0x22b8,
++		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
++		.hook = quirk_disable_psr,
++	},
  };
-
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
-index de71ba3..c824fb3 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
-@@ -131,6 +131,12 @@ gf100_ltc_invalidate(struct nvkm_ltc *ltc)
- 	nvkm_wr32(device, 0x70004, 0x00000001);
- 	taken = nvkm_wait_msec(device, 2000, 0x70004, 0x00000003, 0x00000000);
-
-+	if (ltc->resume_invalidate) {
-+		if (taken < 0)
-+			nvkm_error(&ltc->subdev, "GK107 resume L2 invalidate failed:
-%lld\n", taken);
-+		else
-+			nvkm_info(&ltc->subdev, "GK107 resume L2 invalidate completed in
-%lld ns\n", taken);
-+	}
- 	if (taken > 0)
- 		nvkm_debug(&ltc->subdev, "LTC invalidate took %lld ns\n", taken);
- }
+ 
+ void intel_init_quirks(struct intel_display *display)
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
+index 970a4fe52faf..09e2331480dc 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.h
++++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+@@ -23,6 +23,7 @@ enum intel_quirk_id {
+ 	QUIRK_EDP_LIMIT_RATE_HBR2,
+ 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
+ 	QUIRK_DISABLE_PSR2,
++	QUIRK_DISABLE_PSR,
+ };
+ 
+ void intel_init_quirks(struct intel_display *display);
 -- 
-2.55.0
+2.53.0
