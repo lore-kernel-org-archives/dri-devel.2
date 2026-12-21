@@ -2,163 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D13606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 00:06:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90947606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 02:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UKyYxW4N;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bRLbpulL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bdq8Aq69
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0225710E1DF;
-	Mon, 21 Dec 2026 00:06:36 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4DD2510E1DF
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 00:06:24 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BKLDaE93603798
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 00:06:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=a2BJaPYRT2s9TEr7hMywJXm1
- kr+W/Y4VjCKpa/guzQg=; b=UKyYxW4N5btyL/nlOso23LC450djxjvPnLNWFrTm
- wUB9bhsimEhrCLN6/Hm6zrzkAZhlmk3VW/rGp9eL6l4WAIgOPFk0bxfLELY12bgo
- cBZQjsCWzY+Ssq9fAbIEqU9tbo3Nrc9dfATnMO8hIihSQwwg85rYYjDY2Hyn114a
- 4X9ckJQRyyk/HApqIEEgAq6FSMI+nkMypWAQIKiImvXPLoHNZzGkU5inx26dTmSR
- PflYuJ1u2nzmboY67kHmiFPUFQoNTlQuCdXM7zZEFCopDAKF9Ngw0fRI9ImHYkNU
- jUNuXERLrfVX9Vpj1peG93VoGMUPq3LyRvPrYpWkt/DJFw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk79uvew-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 00:06:23 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-95370f75f10so135062585a.3
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 16:06:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797811582; x=1798416382;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=a2BJaPYRT2s9TEr7hMywJXm1kr+W/Y4VjCKpa/guzQg=;
- b=bRLbpulL7RL4ppwTaLhBQzgr1zYgtO1L+ByxZELmCB/AEjY/no5CDkG6pYVsDTrJXS
- ciQVgIzWVuyw5fs1vSAlEgUnRL9XuFnJW+RNqIoySfLVhBQAZCGqdOPBAZFeG6DGbEXI
- 6G4KActCe+wEFxsQ6LhxTJDlW2FZS65s5Ddtl5t+2+RkO6sPV8qtHhyszmRTeycKffDB
- RcWNB1fRFbMwV03+9qjSAr0MMheBM9IMOcTJzLEANPnRJttrC3D+VyndyRg+fbMRUq78
- BuoqKL/omO5L5flQVOtDPlyVXA0tfaH1apvVtPb5TkuleTYpbOsJhsK5eaHefXV66+R0
- omyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797811582; x=1798416382;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=a2BJaPYRT2s9TEr7hMywJXm1kr+W/Y4VjCKpa/guzQg=;
- b=ZlE5AF8YhX/NEto0NUG3IiUamv5IcKdAPK0Khf4k8tROgAUoIFBDFjpUQAUr7fWU9F
- TT5w6Dn4New+bMRNKFiwxEc1vGbC3/QsvAGIspHIgUf5zDtggYXFW02HLkGOp7zSmCKG
- lxyCH/hGMwH3QJ+NDVEP/IixggKV/sDXKtkFsegV5OvykdnbUUVA2kdYLjqDAxYfob/p
- P7jZEYbko1n5AuZHPTuFNxJJOApamEY6U3qW5NYup2SIDLdchoEAL+5BpsG8UWf8NnLM
- JclqYNop6anssF5sOzV8dklXuFcL1LfeK0d4Lm1e4T+z6bv4Jd2i59Xrh8RsWk+6ENff
- y3Nw==
-X-Forwarded-Encrypted: i=1;
- AL+hErG9N834UxNtMNF+t/yYw7xTTv2fnC7nh0Z3dJdCEOmHUr/GBojilaMly8CLfI0RETvh7JtJnoYFzYE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFxDH6hGvHKhNSF0g1mSbTmERckuSD3n6sGzwHqm91HRDvsOEke
- oBfSl9dkymN/rAwEn7vepCLnCrcvs6xNexhu8LxwWxoInoDLs91/kAc4CZbOWZ26k249IR+jqN4
- OVvDxVgxbm87eDlpLS6ywgUm+75G/0FgnvRv/2pgBQxa7RkuweCkRghoCXRjKKC4cB24k71g=
-X-Gm-Gg: AZFdTZfcMmSw7Bb8tc4TbjqN0cjXyv4UIaGx7TMlgGBq+XkHwtyeUJuQjEkL0p5552K
- 9r8EvYC8rpELX/V9yvnYUiN37xNIN3bD1tRLtogj+N7FTJIcPULX9YIRUHwXNJif2KLIHVMmJKl
- /A65fngXkLdOyf8Nc6onindz23zvGRJnZqkPDCDeWxVuoJy+Jck5j7hZXxXhslvGPD5iyD0Nd5I
- Vylk9KRk1/BDEfgguv9IqlMU9dWzf/RdX6QgVo3Vc5X1Rkba6csYOhuozCh8z0U34whsOXPgj6p
- jbYNxOcvwejFIf4knkxXNcdFH4easR2PEogyq2ChBU71tm/ABPdYh655OZ21zsDkSzEfjBAaTVc
- Fg/vOeVfeH29NYEv7sRoRfB0GBIweoKMQ6d7lPOoV1lWlaBJPff2FTPtLM6ljlIURKquBYcluIN
- 7p3h/Z9dFsk/RYniq0w5rrb4zo/R+Dh99IP0+V3UClfsvKZupRUyv6tq/Wu/Ju88FqOdsw8G/c
-X-Received: by 2002:a05:620a:4002:b0:93f:3120:6c82 with SMTP id
- af79cd13be357-951de57ebd9mr917166985a.78.1797811582295; 
- Sun, 20 Dec 2026 16:06:22 -0800 (PST)
-X-Received: by 2002:a05:620a:4002:b0:93f:3120:6c82 with SMTP id
- af79cd13be357-951de57ebd9mr917162385a.78.1797811581692; 
- Sun, 20 Dec 2026 16:06:21 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3be4b65e941sm15398261fa.23.2026.12.20.16.06.19
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 16:06:20 -0800 (PST)
-Date: Mon, 21 Dec 2026 02:06:18 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jordan Crouse <jordan@cosmicpenguin.net>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- Jon Hunter <jonathanh@nvidia.com>,
- Romain Gantois <romain.gantois@bootlin.com>,
- Robert Marko <robimarko@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
- Yassine Oudjana <y.oudjana@protonmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- mfd@lists.linux.dev, linux-clk@vger.kernel.org,
- Krzysztof Kozlowski <krzk@kernel.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
- MSM8998 and SDM630/660
-Message-ID: <4nopnh44tqeb4s54vmlfsghm5omzldxc24snswqdywqvq6bnop@66rvxpm6u7ho>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <414f2a1d-e443-4b10-bee6-24e6305eb17c@sirena.org.uk>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1F8010E041;
+	Mon, 21 Dec 2026 02:32:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1AB7810E041
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 02:32:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B32CF6010E;
+ Mon, 21 Dec 2026 02:32:31 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797820351;
+ b=B4ahS47PS837dfBwUS4L+DcYhxYKZpZsqfdYnrmaZuvzxUerDIUcM66/1k299RHWHgxZ
+ hU8a+i06ddDzYWQ+37fnek0+IugqcnXFXwml25fcw36muOKsUZJ9iYAc2bxDetEthM+62
+ NLRClhPfL5BgooJrYOKheGDo3y0k66++3A3QglCuuWSdGlHkCX+ifs8gwqAuktNn2FW64
+ LkK9SmPnzfHW6PJuSAH3x8xHK2RHG0+5UK4INF1AhmoUxlHcJPop6MfWM19SnU1ySmJYt
+ hFvRWuAlGj3c/Cdh5CO8VZ9PBh7DYQIs2QcDH0VvfGLkmNccHyowWxWa04UMQfR0zBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797820351;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=jHrVimKSdcaLrI3CsziMooH/PARhpB981chpBDCCrYA=;
+ b=SUcbjNnGAztnH+Iuavm9C1pkLgJvNo7xEtc+pgKrEGrg5/IBYP4PGOXZ7ivaOyUOVMvg
+ e2zQev9PpB+HNgy1tx7XNSlXd7XE5z0ORxCelikeLy6kAtpergmlEvDiA2GiMCq+/9pQ7
+ rgjPADNWNLZfh4fCQiplVrRyfOiB87I1oY4tpdlfR8OyIiqzdgZZa92S0MOdfbi/y2G2u
+ ACSWLJJqvizESEKKRHEJA37caNPFJ4Pk/tCGTwBF/bAcayPw+N0H4b6taBe57fOsbfzXX
+ YCLNPViEoflLbXUn4/c9CRaJLEPHofEQx3+gRYN6i8aXmmBmC6zao9YapKIpoV9EjqA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id CE8501F000D9;
+ Mon, 21 Dec 2026 02:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797820351;
+ bh=jHrVimKSdcaLrI3CsziMooH/PARhpB981chpBDCCrYA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=Bdq8Aq69CtFnuHRJvscuNv58lFiXZlERWy/ypITj/hgFEWTJH1J7wDAiJJeXZ+DtC
+ IV8eGF45oUVlxyjmkb5JMsEfq9ZeG2iKUvQiN2lglMiRcmHD47vgifDmnoX6bLa8d0
+ bL+Z4Opc3Oh+bTxS8U0FkSELAi4zSE8YTBkcWOYT9/Op5Gu8lYDJb1Y4d6n18XTLxA
+ KmqrOBG+frZ6ZNtU40q+bexJByi83XEbATzoJ+KiCkNJc7QqUEN7IC0gf1ZLIEPsZv
+ 399lgFIR0v3MzPkHwDNEUA7e+xh8RjnIgh+gHLG6AQpndcmc4XuQcPl6l6UijAL03r
+ grJ+V8eXN312A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 3146C55DDC;
+ Mon, 21 Dec 2026 02:32:30 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay
+ <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 09:32:29 +0700
+Subject: [PATCH v2] drm/tegra: Initialize the polling helper after the outputs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <414f2a1d-e443-4b10-bee6-24e6305eb17c@sirena.org.uk>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwMCBTYWx0ZWRfX59ngEGBwUxvA
- ikJXRCWksqBFe3+S9V+Qf96hXoGCfmcIjegAcuwSVnZCN3X5o+j+q9rnFwcYqMyzNxh5jUZXpQg
- j/Ux2iEA0jDEey5w5KNU4gMvCQZiqc0=
-X-Proofpoint-GUID: jy7_sNvuqPMmrY63FutOWUE1I2vjL_TV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwMCBTYWx0ZWRfXxOuS9adg9Xnq
- tVaaLjOYHspl8gM1R1VmvfL/dCFLIEPqkXnrxJWtfLHJOfHvNioxAom8S/JjwdnIC60WUbUFWde
- kaeYIKRgyUWZZHeHtz9n53DKR4PNcoqOdMHcTrpgcKUZ6eyfqx0WcTOz2olDOe+EE8++seBiXVj
- JBhXVuW9+ungZoVn0O24kFqRw8/ITefhBEZXB298uwBRkkMLiFUTd0+mkkjV0Jqe0aq+xBLh7/B
- in74DscjSomtVVDLOx2MkwGGg/h/CLSelwKBuav9/9QAlVH1+zbKmXrUPbwvaqoQRTWeWd5MJ7v
- T3OfSNcGoHeFPUsJfkemV4gOBfzCVzYff5/68svVUZ0p/uQG43Pu8m9cUQE0rxZgRA4+iu7tF9U
- j0BAhv9R7JY3vl7/ra3/ibSiUzw7qjAtSY25pNxhrWPFiEOZvRExApsNC/0WiDOtH4TmZlhQtX/
- vcWBAuONWe1Lf5mdJsQ==
-X-Authority-Analysis: v=2.4 cv=ULJIjyfy c=1 sm=1 tr=0 ts=6b286d7f cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=_9tNHBskTWTUD-rCyrkA:9
- a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: jy7_sNvuqPMmrY63FutOWUE1I2vjL_TV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-20_06,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-tegra-drm-hpd-poll-order-v2-1-dae8f10d075f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/42NSwqDMBBArxJm7ZROFqKueo/iIp+JpqiRiUqLe
+ PeivUCXDx7v7ZBZImdo1A7CW8wxTdAoXShwvZk6xuihUaDvuiRNNS7ciUEvI/azxzkNAybxLGh
+ tWVlLrvKBoVAwC4f4vtLP9sd5tS92y9k7jT7mJcnnem90en9sNkJCbYOl2lTBhfrRjSYON5dGa
+ I/j+AIplitk0gAAAA==
+X-Change-ID: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+To: Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797820349; l=2869;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=oMoac8dz5jREQXq3Ic5Ven9IoRUiylfmDaOQMIi00Z4=;
+ b=mC6i8k3vGxPit0KKhFCzSTAyLMeiIBAgD64rkkd2bFE31j5tssF4CWti5Byov7am6I3ZCwziD
+ djyxXsDz2epCwcqiUQVfLB0J31cIIhfzM7TM2sM6DAetIrQF3/pumXK
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,27 +100,95 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: azkali.limited@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 12:42:56PM +0000, Mark Brown wrote:
-> On Sat, Dec 19, 2026 at 01:11:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
-> > The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
-> > characterised, but upstream ignores those fuses. The rails run at
-> > board-fixed voltages chosen to be safe for the worst part, or, on
-> > MSM8998 and SDM630/660, the CPUs never leave the frequency the
-> > bootloader left, because nothing programs the OSM and the CPRh it
-> 
-> You sent another v16 about 10 minutes before this one?
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-My machine crashed while sending and I didn't notice that the first part
-went to the list. SOrry for the double-spamming.
+drm_kms_helper_poll_init() enables hotplug detection on the connectors
+it finds, but the outputs only register theirs in host1x_device_init(),
+which runs after it. Since commit 8e9c475060bf ("drm/bridge:
+display-connector: don't autoenable HPD IRQ") the HPD interrupt is
+requested disabled, so it is never enabled and a cable is never
+detected.
 
--- 
-With best wishes
-Dmitry
+The order dates from commit e2215321ff18 ("drm/tegra: Implement
+race-free hotplug detection"). Initialize the polling helper once the
+outputs are there and the initial state exists, and stop it first on
+the error path.
+
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+Tested on the NVIDIA SHIELD Portable (Tegra114) on top of v7.4-rc7: the
+HPD interrupt fires on plug and unplug, the EDID is read on plug and the
+HDMI connector status follows without a forced detect. On linux-next it
+is build tested only.
+
+I wrote v1. For v2 the Claude AI assistant made the reorder asked for in
+review, and ran the builds and the tests on the device.
+---
+Changes in v2:
+- Initialize the polling helper after the initial state is created, not
+  right after the outputs (Sashiko).
+- Stop it at the hub label, before the hub cleanup.
+- Reference the commit the order really dates from.
+- Link to v1: https://patch.msgid.link/20261219-tegra-drm-hpd-poll-order-v1-1-2bfb19a8fcf9@gmail.com
+---
+ drivers/gpu/drm/tegra/drm.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/tegra/drm.c b/drivers/gpu/drm/tegra/drm.c
+index 9fdb9e70eb0a..547a072c26e3 100644
+--- a/drivers/gpu/drm/tegra/drm.c
++++ b/drivers/gpu/drm/tegra/drm.c
+@@ -1184,8 +1184,6 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	drm->mode_config.funcs = &tegra_drm_mode_config_funcs;
+ 	drm->mode_config.helper_private = &tegra_drm_mode_config_helpers;
+ 
+-	drm_kms_helper_poll_init(drm);
+-
+ 	err = host1x_device_init(dev);
+ 	if (err < 0)
+ 		goto poll;
+@@ -1249,6 +1247,8 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	if (err)
+ 		goto hub;
+ 
++	drm_kms_helper_poll_init(drm);
++
+ 	/*
+ 	 * Only take over from a potential firmware framebuffer if any CRTCs
+ 	 * have been registered. This must not be a fatal error because there
+@@ -1279,6 +1279,8 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	return 0;
+ 
+ hub:
++	drm_kms_helper_poll_fini(drm);
++
+ 	if (tegra->hub)
+ 		tegra_display_hub_cleanup(tegra->hub);
+ device:
+@@ -1291,7 +1293,6 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 
+ 	host1x_device_exit(dev);
+ poll:
+-	drm_kms_helper_poll_fini(drm);
+ 	drm_mode_config_cleanup(drm);
+ domain:
+ 	if (tegra->domain)
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
+
