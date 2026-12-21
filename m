@@ -2,49 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72996606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941E7606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:06:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AGYybFof
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MNPnCm0t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D12AC10F5FD;
-	Mon, 21 Dec 2026 13:05:52 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6CB8910F5FD
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:05:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F20D710F5FF;
+	Mon, 21 Dec 2026 13:06:05 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E315F10F5FF
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 13:05:49 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 4299AC10B72;
- Mon, 21 Dec 2026 13:06:03 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 3F5C34E41A74;
+ Mon, 21 Dec 2026 13:05:48 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id ED11C60360;
- Mon, 21 Dec 2026 13:05:43 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 0D3CD60360;
+ Mon, 21 Dec 2026 13:05:48 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5F013103C10BC; Mon, 21 Dec 2026 14:05:37 +0100 (CET)
+ with ESMTPSA id 42C0E103C0FB2; Mon, 21 Dec 2026 14:05:43 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797858342; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797858346; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=zdrW1SD2WnDt6fX4sjhhOU6botgM3XXvYscOvpQOKyE=;
- b=AGYybFofAKlbaCMXmJZ7DK10yyesDPiL83ffW977LJdKLPVfU9CWvt0cMGvLiZkFNr8hKs
- 8Jjy8r6f3bJPi4qUJU4Y9AwhfOKFXOgLb6mBTDmgFMUuOeL40P/MZ8W67B6eKxj9gVSG40
- UAU2mIgsea3aOKxMORbWIdTzmc/H+koNK+p8yN8tHdUtgspCNqGpF4d5MDWDdNJV8mcuXv
- NSU/wZdr++0kp+A89n6k9jhaxoR7U6NcB3XiGwKEkVh7hSIesySTULU2MuiCzmF4zymYfc
- 5GcHx4IgmSC9ntgKRfGBTUHa35gxcNczl6cyeo31KA21Qe5GTs6AUL8iqjghSw==
+ bh=wKmXRB/6A40Izpv4OfliqmEL+0enjRs9sER7wSDm7Xg=;
+ b=MNPnCm0t1xmBouT06MV1NaPSB6DafiqCdhYqXbh8uY81vDn2PqpwXiK7bvKVpJX2dq4xQn
+ hqK9Rrq9awKKCpKSkVmJcJDbitW9D6jx85/6BqleW9FLUbmpqLfcFrAw+UonYIc+w31Hyv
+ tB0xcl4FC3gzp7+TdHiPbwAdj1oaxFtLLPOWYoQXQLaZvad6NT8pz+kE/BfKLlCzmYMEm2
+ k5dIwI3SYsX6vP0nkWuTEmUuaotnczNTn49qYpu89xPN8H/FiA1bllEXvYoDCvCeWyNrI7
+ Xct3xUiTmnMQ2dIWE4h52dKszve2WZ7Q2S268sblgHgNafJFeqGRCSAQCyjE5Q==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Archit More <architmore303@gmail.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Julien Chauveau <chauveau.julien@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211064810.26387-1-architmore303@gmail.com>
-References: <20261211064810.26387-1-architmore303@gmail.com>
-Subject: Re: [PATCH] drm/bridge: ti-tdp158: stop using deprecated
- devm_drm_of_get_bridge()
-Message-Id: <179785833791.209239.7171464894740135361.b4-ty@b4>
-Date: Mon, 21 Dec 2026 14:05:37 +0100
+In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
+References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
+Subject: Re: [PATCH v3 0/4] drm/bridge: ite-it66121: use bulk read, improve
+ probe logging
+Message-Id: <179785834315.209239.3179504301223727107.b4-ty@b4>
+Date: Mon, 21 Dec 2026 14:05:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -70,20 +74,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 11 Dec 2026 12:18:09 +0530, Archit More wrote:
-> Switch from devm_drm_of_get_bridge() to of_drm_get_bridge_by_endpoint()
-> as deprecated
+On Thu, 10 Dec 2026 22:48:30 +0100, Luca Ceresoli wrote:
+> This small series improves it66121_probe() in various ways:
 > 
-> Since of_drm_get_bridge_by_endpoint() returns a refcounted bridge,
-> store it in bridge.next_bridge instead of next in tdp158 struct,
-> so the bridge reference is automatically put.
+>  * use a bulk read for reading the vendor and device ID registers
+>  * log errors in ID reading and matching instead of failing silently
+>  * on successful probe be quiet on !DEBUG, more informative on DEBUG
+> 
+> Note there is a separate series fixing probing on the BeagleBone Black
+> rev.D [0]. That is orthogonal and they overall improve probing of this
+> chip.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] drm/bridge: ti-tdp158: stop using deprecated devm_drm_of_get_bridge()
-      commit: f05233fa66468635cbc88fcd024bedab199f7e96
+[1/4] drm/bridge: ite-it66121: check for read errors reading IDs
+      commit: e8ba66fbfb8c25935b7635f2065e5d21690e3116
+[2/4] drm/bridge: ite-it66121: simplify getting the chip IDs
+      commit: 9b394c4d72ba06ecb23cf3c47b91b3f7a73cd676
+[3/4] drm/bridge: ite-it66121: log an error if the IDs do not match
+      commit: 4e425e2fdce87f3e573fdbc3c407c7fb135913b5
+[4/4] drm/bridge: ite-it66121: make successful probe quiet
+      commit: 69c77d089100a3016a24a3c58e3ec6accc5f5ba1
 
 Best regards,
 -- 
