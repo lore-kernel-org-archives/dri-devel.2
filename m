@@ -2,51 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1589F606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2BE606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=t4O6u2v+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNSHX8Np
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2D1FA10EDE0;
-	Mon, 21 Dec 2026 08:36:18 +0000 (UTC)
-X-Greylist: delayed 2444 seconds by postgrey-1.36 at gabe;
- Sun, 20 Dec 2026 23:18:35 UTC
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F314210E10B
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:18:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com; 
- s=2016050301;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
- :Message-Id:Date:Subject:Cc:To:From:Content-Type;
- bh=N1z5X8POf25/aRKbh+XXuzhHCrujgR0/ATM9HN0o3gc=; b=t4O6u2v+UdQ4dHBLzcAeo6eM3K
- n64Iyby3RiIvqaX+Q85EPdpOXpjq6h1T4PVr158PgKmvNzG0k76vu9f7PySr+gFFIsQ4VChW5vwC8
- T+eHpHBK9VI/44SvT1nxe8Ppmfus+VHHIeJp5JrHKQ7E51bKWlVAHv2xsJecGll+bk8g=;
-Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
- by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (Exim 4.100.3 (FreeBSD)) (envelope-from <dieselnutjob@tuxtab.com>)
- id 1xfPXE-000000008ed-0gtj; Sun, 20 Dec 2026 22:37:44 +0000
-From: Philip <dieselnutjob@tuxtab.com>
-To: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
- Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C4F310EDE1;
+	Mon, 21 Dec 2026 08:36:21 +0000 (UTC)
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
+ [209.85.219.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E5E110E11D
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:19:49 +0000 (UTC)
+Received: by mail-qv1-f48.google.com with SMTP id
+ 6a1803df08f44-921d2f3d65dso38111036d6.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 17:19:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797815988; x=1798420788; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cl6ZQAaDTCxllXI2GCc8Yn4LZEZ0VmDjSuNHAe0/ils=;
+ b=rNSHX8Npjx8uDUdiWA1yLYi6P+UkR9vhbPhgmE/+f/NGpByIyqjCknJTGXwQXHVKrY
+ zYZUrZCKXkGE2V6tt/ICUHyyCaJhaa0w7XNJjlGaj/YDSp3mTjIKzsKzMGMvOCUVi724
+ xQkH9H9NN9CYlcwOfmyRudmHfxr91a/zL/SUm+Xs2NCPYUem/LVsvAeB7PQbOutyuSfT
+ md0ORwGy1xh5LvAQx65QsZWQsfbd7Uvpn3LNEtvyED7bDpJOWLl4UvowfpP45G9WQT+V
+ QqRrw5mMvSBcKJZ/Yxf6yICBTsoWC00v6niHuxXkiD68jvPCliAhxcv803C42itokuIy
+ aOHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797815988; x=1798420788;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cl6ZQAaDTCxllXI2GCc8Yn4LZEZ0VmDjSuNHAe0/ils=;
+ b=AlJ/H6fTyC60X6QMfaKazk1UkWEy8246sNbPZd0sjKKXD+fqY6lhknlmSq1ueyLjIS
+ TdFV3x3N9kZf0uPoUH9wVLJ3TTFpJXV0HlX84edwwW4YQaPJS/7FV5+YF8c41Sqf2q7b
+ f9CDZLtUbWtdkEI11wWDw3AH7l94hMcw7lZUSY2mqhfwvHWXDbuMq/VJbJjUBd2U7NfM
+ baMI7MancsDRYoWEk7oJ0EYxYLnPAaw96H5t8Hsk92q8QEWXAg7w4Sa7s6cTqtkjpktU
+ x7lsrUCX0SN0VoT0QPYViQTVu0wi9ClBmaS6Abc4b5MbiWnw2y5+rmUmtB5URL3YImh3
+ jo2Q==
+X-Gm-Message-State: AB4q+uHQTzHwuFk8qQTPPauRlCgP980OO7OBwMdZLek2FxRlv1UxPuPk
+ vfBB9Rzy8152qffy1PEBFVwttJoUbIIxPJu4HAvIt+Q+j4UkvrYWz5os
+X-Gm-Gg: AZFdTZdPpDpK5rSbIoDoj3TntjgxMGA4WrxXMcBKeQA8otEZ/uTJ9TaNqHAY5Usm2/J
+ zfcNaSjtDmTN/XokWQK5eG79LeI907MMSLldP681pbYQF7ZeE71FI96+YeWUPNHum2VwPxhMhpb
+ bWwP8tU5Lqgdg+aMd3j03TL2+RJxYoHujVoYEKDhdd0vRlhSviaX35O009XVSSc7URfiPQEi644
+ Tzq5FmdPfV8c2igXLxRtM1esfYrqOv89+kUEab73opVWzqAb7+ssqaLYp8Afvb59gSFzFQvnks3
+ 6HKojkhTf5VyvWW833nnuHNqNyZPhaJoO8gea4EZgebv4fmJmdH5ZkJbX/HrtxjfuCFQ6Hx9k5n
+ /frHj5rvWLMVSc0tf4EtZv2U41/ccfV4N6/yErwnGb9LKr9XpTOYJfSklV3mTmpFB0zcB4dWAlD
+ jWHSLKBRMOcaSHx7DqmT4vZZKkfdGuPsa6nVH6pDyT6FhrgiFVWKPU6VyPxQXFMhei9TcQ9zgZk
+ QAr3KBGufkRAoaXaUI4tlh7prT30og0tvZzeIk+apEsnGn+vk+J0zDWB6S/KAjTSlyroJR36uah
+ TRJSAlshbCeGaAue9lx0x1vP+zOnBDPpBG62ua7m/n7JJsdGE+oNYngiQVei3NJaYwL9GWGeeHl
+ 7F8L5WOAhGvwSwK+aw2yp9QeCDHHPZg==
+X-Received: by 2002:a05:6214:3f87:b0:921:ddb3:ac07 with SMTP id
+ 6a1803df08f44-9246ed9ceadmr104398406d6.38.1797815988589; 
+ Sun, 20 Dec 2026 17:19:48 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu.
+ [128.210.106.74]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-92484c67a98sm22431426d6.43.2026.12.20.17.19.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 17:19:48 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
- Rob Herring <robh@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-Subject: [PATCH RESEND 6/7] dt-bindings: arm: rockchip: Add Higole F8R
-Date: Sun, 20 Dec 2026 22:37:19 +0000
-Message-Id: <20261220223720.483103-7-dieselnutjob@tuxtab.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org,
+	Yifei Gao <gyf161023@gmail.com>
+Subject: [PATCH 0/2] drm/bridge: dw-hdmi: Fix two races on shared state
+Date: Mon, 21 Dec 2026 01:19:19 +0000
+Message-ID: <20261221011924.20107-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -62,40 +90,20 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Higole F8R, an 8" RK3566 tablet.
+Patch 1 serializes the mc_clkdis read-modify-write between the audio
+and video paths. Patch 2 keeps atomic_check from overwriting the bus
+formats used by the active configuration. The patches are
+independent.
 
-Written with the help of an AI assistant (Claude); reviewed and tested
-on the hardware by the submitter.
+Found by static analysis and checked against the source. All patches
+are compile-tested only.
 
-Signed-off-by: Philip <dieselnutjob@tuxtab.com>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a24949b16..9d1719e5d 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -770,6 +770,11 @@ properties:
-           - const: hardkernel,odroid-m2
-           - const: rockchip,rk3588s
- 
-+      - description: Higole F8R
-+        items:
-+          - const: higole,f8r
-+          - const: rockchip,rk3566
-+
-       - description: HINLINK H28K
-         items:
-           - const: hinlink,h28k
--- 
-2.25.1
-
+  drm/bridge: dw-hdmi: Serialize mc_clkdis updates with audio_lock
+  drm/bridge: dw-hdmi: Latch bus formats in atomic_enable
