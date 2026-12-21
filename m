@@ -2,56 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1418606A684
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FDE606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fDtAfuEL
+	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WiLVaxc4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B7CF10E060;
-	Mon, 21 Dec 2026 06:36:46 +0000 (UTC)
-Received: from mail-m1602365329.xmail.ntesmail.com
- (mail-m1602365329.xmail.ntesmail.com [160.236.53.29])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 59D1010E060
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:36:39 +0000 (UTC)
-Received: from [172.16.12.90] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 71a58db6c;
- Mon, 21 Dec 2026 14:36:35 +0800 (GMT+08:00)
-Message-ID: <76fdce25-391c-4ea0-9de3-39a1198bcdc3@rock-chips.com>
-Date: Mon, 21 Dec 2026 14:36:34 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3565510E06C;
+	Mon, 21 Dec 2026 06:38:32 +0000 (UTC)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1097110E06C
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:38:26 +0000 (UTC)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b5e015ce05so2533958a91.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 22:38:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1797835105; x=1798439905; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yGLoixP7tHmVVpRae8SKg2QNGnyxorn5hhfRxl2634c=;
+ b=WiLVaxc4ZmX2CtIqEPxnpLn+D6/6ecX675Q+N/vq3azDOq5lfcn3lMQh0+NaBv2V67
+ 7Zcs/bksqDeRYbuMb1XjodL5kgoDXQnM6fLivuVy9j6UKTixSdp+pvezEYRb7sIiZgYU
+ V6bat14qQrMVygOpTc/ZFkd3Sf2U+lHz7jIzCOJTUmj4tDywk/t41Ir+l5Z03+WNdiXK
+ gAtaEh0hvY409y09646/9XqL24DbPOqaOAvF+mo8jAz7nno5aDWZjv9D2qGJQK2JkvFp
+ 0WmVU3Owbiu7wdpEzfvVw2Jx098XV2CdPDwr7WkbW4q+WKNELT9DaKDeMQHglvHIKME0
+ v2Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797835105; x=1798439905;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yGLoixP7tHmVVpRae8SKg2QNGnyxorn5hhfRxl2634c=;
+ b=KtMURoA949FbAiSxH9yZ+6DpLbVvPu3Eb8PxQwWk6Rv8kLHOHiowEK1O72dfU5/wka
+ E160kCX/MH15wJX/kp3YWyF/X3i3e7XDXlgcAlZgKCOd15MuOcPGf+jl2SWWBxpIWEFE
+ yYMsqFj0JW49VIiaeP2Q5OpZC/kw81rjVdQk3hgWlN8JcoYTPc2iJ0ZhTQ0Jzp/ZeGnn
+ y1KJVud7ek9OzEqMFTN+rtba89/y6GXIq/y6zS7KyrCURSo2qGYmV/fMZSjmeQ43BxIs
+ 3JJzuXROVzGk3hzjZ6IRZ3IjufaVm4zNNwYnA2od/FtN0GeDSxFbr9CTin5yM1LHodbT
+ H+Ow==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHbFM5A0Mz0s/XvHgBC6Kc6QMgWykGk6chUsfsxXXqV2WPNmRMVnbZQzo6nlTgqC74/xr9FkisAyfg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE3UnFAsy4MeqzGlDzv13KY0BxlLvpEqzndufndGRFiGaCKzYBp
+ CRrRrhL67Ym8dehy/wwHeL96tGubzk+VMQpri0fWcNr+NRVFqsJyBLTyd8lOKzy8OWg=
+X-Gm-Gg: AZFdTZemUQvsQOXsSMKQEME13FDcT87EybWnmytGHb/4NC7DajIq6JDlfhz3i0ZttRU
+ pCLkQoK8nwRsho0dpbTmDechBHTCfRLU8PU95akmIQ5MMNlFO6bwf/1gpscYus/mfwQc4ODql/8
+ GJHc8RrTBgOZz78vlq3I/BAv3vqMXg3fFXiSHz/KGWm1i2J7/+RRuuM4/bUxgLZmBRYfEs0q19O
+ i/m2u5KFIohPCdOtxFgmA2xLr0+KTrFuUC2Ksox+67nLcydZW7CCroVMRY/RAe4nhhdIrbTgCz+
+ 8h3TLba0IfWyHIGs5XvsqdTWYdDuQW8PshTCemEA8MYHZSA+YkQfzyYatQjEnSb2jBwNoMBEdsL
+ s2sWgHPoxaJ5w4ghrgzDJjfW2NDkzDLu9KTPjrBed8UdcsyS1PXV2oYYcuMYH5t/+bti9n3Odc0
+ 7xvp0dgfLzMs2GPXq6F7n0YfnLrpAF8um8kLrl8IwCynWGjSEMsFSy+MenEW9dyg4fKh1V6No6j
+ 4dRxi5qXqsVOaI0vPrPCjbMUtBynY891tqJo7isMSCvRj2OkZZwSKS+SiWsv2IfsK6rpzXVeXgv
+ YaA3kMQxTAshx8o/nyziVIGeKatpqJX0viPGJKkuu9JNY5z1z3+7IoSBwhiNJALqlhpsXYVzXE+
+ LehB/mLfjOw==
+X-Received: by 2002:a17:90b:4a81:b0:3bb:a3ae:9d27 with SMTP id
+ 98e67ed59e1d1-3bba3aea1ddmr41057a91.41.1797835105456; 
+ Sun, 20 Dec 2026 22:38:25 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9c5242847sm7586529a91.9.2026.12.20.22.38.23
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 22:38:25 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: ville.syrjala@linux.intel.com,
+	sashiko-bot@kernel.org
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, cengjianeng@huaqin.corp-partner.google.com
+Subject: Re: [PATCH v6 1/2] drm/edid: prefer the highest vrefresh native mode
+ for adaptive sync panels
+Date: Mon, 21 Dec 2026 14:38:17 +0800
+Message-Id: <20261221063817.2090339-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-281011@kernel.org>
+References: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+ <sashiko-outbox-281011@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
- <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
- <e7cb57d0-08c7-4d54-a31c-866340b7a774@rock-chips.com>
- <WY2Ag41-T0yqBpDmyUmJhw@sntech.de>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <WY2Ag41-T0yqBpDmyUmJhw@sntech.de>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29750f51c03a7kunme812bd243fe838
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEtMVh9KTR4eQkpLSRkeH1YVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=fDtAfuELOJW4QKZl1nRjO7rli2ICfHZiHb+lHhzn6+RIXGmp32Ls0TI4xLlASbQqaSqq2cDGTsuRvQ5OlXdhJD+b0kyqvSGHwYTBUaYeveOd8PK+8dRm8YeqnAzCHo+Nuq3oFiXrKsxZHLuKIb7LCqjyrpHEo901mepT3g0YIBY=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=GTo/7Liaca2dPmPb/oCQQETRKrP7322CVODpi3aRsHQ=;
- h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,94 +90,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/2026 8:21 PM, Heiko Stübner wrote:
-> Am Sonntag, 20. Dezember 2026, 08:58:08 Mitteleuropäische Normalzeit schrieb Chaoyi Chen:
->> Hi Alexey,
->>
->> On 12/20/2026 12:44 PM, Alexey Charkov wrote:
->>> Hi Chaoyi,
->>>
->>> On Sat, Dec 19, 2026 at 11:34 AM Chaoyi Chen <kernel@airkyi.com> wrote:
->>>>
->>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>
->>>> HDMI and DP generally require an accurate pixel clock, otherwise it
->>>> may cause display glitches.
->>>>
->>>> Let's check it in vop2_crtc_atomic_check().
->>>>
->>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>> ---
->>>> Changes in v2:
->>>> - Relax the frequency tolerance to 0.5%(Alexey).
->>>> - Try to get real frequency of dclk(sashiko).
->>>> - Use drm_dbg() instead of drm_warn()(sashiko).
->>>> ---
->>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++++++++
->>>>  1 file changed, 59 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> index c7e68981707d..75389b190af5 100644
->>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>>>         return 0;
->>>>  }
->>>>
->>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->>>> +                                      struct drm_crtc *crtc,
->>>> +                                      struct drm_atomic_commit *state,
->>>> +                                      struct drm_crtc_state *crtc_state)
->>>> +{
->>>> +       struct vop2 *vop2 = vp->vop2;
->>>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->>>> +       struct drm_encoder *encoder;
->>>> +       long request_rate = 0, round_rate;
->>>> +
->>>> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_state))
->>>> +               return 0;
->>>> +
->>>> +       if (vcstate->output_type != DRM_MODE_CONNECTOR_HDMIA &&
->>>> +           vcstate->output_type != DRM_MODE_CONNECTOR_DisplayPort)
->>>> +               return 0;
->>>
->>> Does the same logic apply to eDP, too, especially given that it can
->>> drive a regular DP connector via an onboard adapter, as I believe some
->>> Cherry carrier board does?
->>>
->>
->> Yes, that could be the case. @Damon may know more details.
-> 
-> yep, eDP can drive a _real_ DP display [0] just fine (I even get nice 4K).
-> And with Damon's running hotplug series, this works really nice plugging
-> in different monitors.
-> 
-> See rk3588-tiger-displayport-carrier.dts [1] .
-> 
+Hi Sashiko,
 
-Thanks for sharing this information. I just asked Damon, and he told me
-that even if the eDP clock has a relatively large deviation, the only 
-consequence may be a frame rate mismatch. 
+Thanks for the review of v6 1/2. Both findings are valid, fixed as below:
 
-Therefore, I prefer to leave this as is.
+1. [Medium] edid_prefer_displayid_mode() scans non-descriptor modes:
+   Fixed. The scan over probed_modes in the !preferred_mode path is
+   removed; honouring a valid DisplayID preferred flag is all that
+   function does now. The promotion of the highest refresh rate mode of
+   the preferred resolution is instead done by a second
+   edid_fixup_preferred_max_vrefresh() pass in
+   _drm_edid_connector_add_modes(), restricted to the modes added by
+   add_displayid_detailed_modes() (the function now takes the first
+   candidate mode and walks list_for_each_entry_from()). A CVT,
+   standard, established or CEA mode can therefore never be promoted to
+   the preferred mode.
 
-> 
-> Heiko
-> 
-> 
-> [0] HDMI to DP adapters use the DP+ mode, where the DP controller sort of
-> embeddeds hdmi signals where a simple passive adapter can just adjust the
-> voltages. So the eDP just cannot do this DP+ .
-> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-tiger-displayport-carrier.dts
+2. [Medium] Invalid preferred mode short-circuits
+   edid_prefer_displayid_mode(): Fixed. When the current preferred mode
+   does not pass mode_is_valid_timing(), its preferred flag is now
+   cleared and moved to an incoming valid DisplayID preferred mode, so
+   at most one usable preferred mode remains and subsequent DisplayID
+   timings are no longer short-circuited. The dead
+   mode_is_valid_timing(preferred_mode) check in the normal path was
+   removed accordingly. The same invalid preferred mode is also skipped
+   by the new DisplayID fixup pass (mode_is_valid_timing() check on the
+   preferred mode), so an invalid base block timing can not block the
+   promotion either. Modes still in probed_modes when a driver reads
+   them before basic validation are pruned by drm_mode_prune_invalid()
+   as before.
 
--- 
-Best, 
-Chaoyi
+Updated patches follow.
+
+Best regards,
+Jianeng Ceng
