@@ -2,130 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162F4606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCD0606A334
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=O4zyV6oM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCSKHpyL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C5F110E06D;
-	Mon, 21 Dec 2026 14:19:48 +0000 (UTC)
-Received: from TY3P286CU002.outbound.protection.outlook.com
- (mail-japaneastazon11010032.outbound.protection.outlook.com [52.101.229.32])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C05D210E06D
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:19:42 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tkbaiFpXnklxdfLmuW0cnh9Nn4Pg9stP+kEzGsf+OVP7zwTVZfTwAOyWHUCOqtDR1pK10ROqrvYRAabvMbvDX5IxisHm7Ugn4uGO22Ttq0aRevpE/PEww6WaV8xfjLiIvEAYccvES4HIGQmgmH5GMXuuEbviy4I+hzuYoZE73cEbGsmD0rnUlvF4nKNKrPfhDa9B2hqrXuOSM7lGw2d9FAQh/0lfJTu+g3KbDuOY9qLeQNRA96WPj1iYL3GGNkZ0ukfPZkV1VYrVKYG6CerED9P647iNIS+g8QEdB8DPMr4x9ZmZcL/MTJcZzqRSipdSpJqhGdWNgCGNzp5ElVS2cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GeMbsTCy4BdKZ2PyZA52KPiVGfGz9ooWVYd7q7oiDl4=;
- b=UUjL/TYkrnO78l5i03lFtW29h7JrDqaVAI8v7fiZGOR1IXRgxuGXm9gsSz9pCtu0vt/5riBcvmgFdUs8Ic9q8eOAQ9co+FmC8eAtCi5AiOJATfwNCrt18k7FMgfuiWPuIhexrhUQ2BvQ3hT83wOrg+Tg7NJGSWkS3cllMj4H7p0fCdUSq53U7AoS9OPlrcLKzKvdjq1otKXvUHaDM84yICCms7jDG7opiiZXfuxYMm2h4oKl7SpqyN10jH0Lak8LhVUgMG4bJ17CAv47Eg1R3DCywyk6fYTYzTWWm9sTckjhnE9y7Y8iDSN5CbLJxlf9l6+QQJKgNWuB13sS2yU84Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GeMbsTCy4BdKZ2PyZA52KPiVGfGz9ooWVYd7q7oiDl4=;
- b=O4zyV6oMLxfPI/rqJ9PQ5rjAaYaF8U5f1dcsPkHipbncXnZgYSQu7Pf3jzr4i1NI6KSg+v3pjwHM60nqXcwUWAqsB8wSXSyJx5dZhxRFaOzfcFgQ2vlGIE1HQhIE9w0XtiuNEaIcBVZsGt/qMKQRNwSsjlt1Iuv2MM+zCUdU++w=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TYCPR01MB10383.jpnprd01.prod.outlook.com (2603:1096:400:226::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 14:19:40 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 14:19:39 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
- <tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
- <prabhakar.mahadev-lad.rj@bp.renesas.com>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
- <magnus.damm@gmail.com>, Laurent Pinchart
- <laurent.pinchart+renesas@ideasonboard.com>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v11 13/13] arm64: dts: renesas: r9a09g047: Add DU{0,1}
- nodes
-Thread-Topic: [PATCH v11 13/13] arm64: dts: renesas: r9a09g047: Add DU{0,1}
- nodes
-Thread-Index: AQHdjuOGfHKxIty+KUm4bzYakuFYbLdnjr9w
-Date: Mon, 21 Dec 2026 14:19:39 +0000
-Message-ID: <TYYPR01MB6603CAB5707463BCF5765E1A86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <d1b408a3b30558cca2ea7212e7fe291d8a3aa237.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-In-Reply-To: <d1b408a3b30558cca2ea7212e7fe291d8a3aa237.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYCPR01MB10383:EE_
-x-ms-office365-filtering-correlation-id: 7fe4f0b3-6323-4f94-b692-08df5f6d733d
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|7416014|23010399003|10067099003|18002099003|22082099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|4143699003|11063799006|56012099006|38070700021;
-x-microsoft-antispam-message-info: NzZE1fhYvjzlLYF1HKbEcy7cSyShh5vW7AvFqSX6ATddykJYhXu1o3EsEREYG/lKNCyWa68u3S2yFBiMyJVBx/KTja5hDps32s95tleutpLQT+KEHina2WUjkZqMHA+uSRuh6zmV+tuGG6H0/gCN0EBBqgx26qIxroxlDCEWc1JaMDJid4bs0P8/aqySxg25B5nQmH9W1XUc/0PF6guoAY+kgT0+dlpZV5iw5jsP62SzmIZOuZ/sgmOyBqldeSsGHN9M3rNPcPBZhnVgHm4CXw2cTpL2C3BqAG1McLw9GsKGaMqqcYbEzU9UTmUFPSOTeERVehT+4jZP9pVR67lvVmFxueO8hy6oLOZ/DV4DwOTCtf5qmGJUBLWjl36FopJ1xom5WHmZDmapZ1UHnQzv3sHCoi2yWD9gi1JWl1k7M9uvWqf0d86kFdUp2L6U76UJTlgls9e0Y124c+pBxM1TtmskYDOY4e9GHJjF/lqBqmcQJTDDpjfQJmuIREqiX6ZBnqcEkrt6NO1ILcFwnmf9FytTAmtVEAm1vNjs0y837jLGC93iY/Irc9svH54OlFSwCRuOvNgnMZTZy6EhohqIAifS6wDx3BRrwiUoFfbmrkVp8bBH7fb6RneWA6GQrVQgUiLylbfH5q19cRps6LfsA+lDGjuA0Z6IG2+yArVDFxvQ8hQsaOGEOOlaJIcL1VckerHqBChF/plLmeVztMoaGzjPkr/rLni4glS42Y9IN0Q=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:TYYPR01MB6603.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10067099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(4143699003)(11063799006)(56012099006)(38070700021);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?evQ+178bYHPc/YjkIPMcfLpf10V5V1RWUqb/QpJJ738ZRffmMKAhLiPdea9Z?=
- =?us-ascii?Q?gY3oXBJ0bs+cZOEbUrVgb6u+1Fm6+N9Bfi0KZHj+kHvCh7l7yop9Wd+KBFky?=
- =?us-ascii?Q?3LO0KM9g+B9aMhUnlUUyoe5zu/b+A7xLkqWyJMj9McNx2nSo1XbxSLmT7/Wx?=
- =?us-ascii?Q?I1nml/oJ8GpahHc6jVSn2ibeFZ/qPDESkusZeCH0BvyiJPjuMU94h5FTsP2M?=
- =?us-ascii?Q?PxTjqi0YADMj5mYjmOrhsHJ7vXHYy5fxVVIItP4xzFbdzFESSce3e5W52Tzu?=
- =?us-ascii?Q?9FAXuunaZAjNLIeTK0WHFN9J7jxYp5s3gJ53d5O+T7A6yoTUdM2TlpvIZ67k?=
- =?us-ascii?Q?4MRVOdO0obRNgF96QsdhVQ7SagW2NGxsTOveoEdWFE5Q/sHJZ0uDpLmkN7wE?=
- =?us-ascii?Q?amA9esQXCrLZrtvOZspnTjM14oi5CpmkPjqGaqdBx5Q5mPSKmiFAY0ObeMk3?=
- =?us-ascii?Q?JRlnBakkkDLAnkqB5kvq1EZ3ADmV8hKk6BhG6f0JqBFhkQds4rBI0/KgFB+5?=
- =?us-ascii?Q?C2jeNOyETSYPTlNxqpToNzV4oadExmNGnsSSzeoqpBlbhVe/z+4jPrawmNCh?=
- =?us-ascii?Q?nRIF79NmLtxpUODlrtLEo46PzkFXw551NtaYF0Sa8Ijpb00uamme84ItVAfp?=
- =?us-ascii?Q?ELj//skOjPW3XW+23R4DwFovaYp/KmMMOY7hmoAa5rzHww49CwG91BEDMFFW?=
- =?us-ascii?Q?ja3oEhPEiAkOtXTh+na/WZWSZGNe1aPQAQWRyQxWSNnNPgXoHnTbc2U3ZNX5?=
- =?us-ascii?Q?VGFpNhTJmwDhFZr7h/jtwcdqn3EfBGyDkTj0ebQhW0JPnU2io+hYis3LbuBZ?=
- =?us-ascii?Q?Gqm+Z83APQiPt6gQ3hUslNJZdjs8Kixdj6xSd6sMJ9SKZxbSjW5NNr0JSnz3?=
- =?us-ascii?Q?xcxggd/TniTwDoeMQ6wbo3AmsHB0nTPUgr+n5NMk+qdpqRLIn2d+iSb92QxX?=
- =?us-ascii?Q?9soBWHd8LFccReVqmrODkERRGSeDjX5fpFUJ6sihKwFPljmDaRYsQuvnlby6?=
- =?us-ascii?Q?gTeBtz9a4ebIIS0ODWydCFyC29zBh+hmi+rmdlY1iUhVYxkMQcWNlMZBMosj?=
- =?us-ascii?Q?zHoiVevhmNk6bKdR5tDf68PzwXPXp7hIDoAUEXrAnKZ9UZAiXb8rQh7eionL?=
- =?us-ascii?Q?oPZPFvbs6uwjomUPGRgzlHIvgm4YtbgWxPOkROxOQfbzn0d2cKSXus0BkBJ7?=
- =?us-ascii?Q?WAESzqMAvf21tk44h3/KJF5yj43ZNhBpMSRJpxskSHRJnSLPqSjLmEZLSNJU?=
- =?us-ascii?Q?wXvS8nhlJ5I0URpamBBRquVaWSm+UZL51hJQ7sZPcusUuDBw+M8sVHzbAt46?=
- =?us-ascii?Q?DrjSDEhZ1gEwlPXUDN/9BB9fLyVzA30hU4vd8jrDj7lSLEJrGRa4/vPBS/w3?=
- =?us-ascii?Q?J7Eur3Rly5A+6td6C2Uj9zK9KebJhF1kGxCJHuk43Z1rDUG8RpABQT5OKOgh?=
- =?us-ascii?Q?VxkUN5hU2J0PURR1KvtVYnJkpKBQNDclRMnvbviNi9eMVgC7QLIVq5xtmFbM?=
- =?us-ascii?Q?OnxOV/cfb9fVi35e4F3PEUklxzgYzBzEr5J47nZ+HBTvxgg+/ksFARj7QMyt?=
- =?us-ascii?Q?66Ygwxmej5Fg78sW+I9H6sLv1t8HE3FMgEU3OglXlmLUhUlNWNM2xtVWtpKL?=
- =?us-ascii?Q?KjlE/WY+IO7Y9zte1m1PNpZoU5/P2pY3tOCcmWXu8U68C5TwfL/S+IN/2J68?=
- =?us-ascii?Q?NK2W9labFq/8ozNEnIADjDKU3wYzAG8MT63r0P+3RaXLBlK5FDPCtmUuc3gY?=
- =?us-ascii?Q?6r3dq02q1Q=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 053C210E965;
+	Mon, 21 Dec 2026 14:21:42 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E4D410E965
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:21:36 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 250AC60600;
+ Mon, 21 Dec 2026 14:21:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378081F000D9;
+ Mon, 21 Dec 2026 14:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797862894;
+ bh=C8Y/S4gNJFxQdYy6VNLq4ASnU0uhRymI6jc75z1yv6k=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=JCSKHpyLIKvkFSAr8uBItRaYrbeLF4mjr7zNA3/rKUdMP3jvtpnNf6R2RzKU23N0M
+ FZJHmJg5JjCe5m7mmZInrABdFdI6n/S6rDLDhnTYmFeuFhYBGKtFykCWVX6OS6z20/
+ qsM61Mum6TmbASGqwqfOCQxCwKtnVl+hlwq1CIi5jxfu8znf/3a322nwFZvk5m+mCw
+ OvqBE89DhvKjB3KjsK+xXbXTrhv4rptLqCNNSwxr03/KpaFHSHjjma83vj7FxdtIu6
+ +3szKXCjcRAWlBNcZ6O19+0W2kRx/wHnWr2hnNWDa5V6x8l57kXevD/SXMRmjGTosH
+ Dc8ur3g+O4B6A==
+Message-ID: <sashiko-outbox-281793@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] drm/msm/hdmi: Add HDMI for Eliza SoC
+To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
+References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
+ <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7fe4f0b3-6323-4f94-b692-08df5f6d733d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 14:19:39.8850 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3HeGSY8F0KVv9/sDyMEm+57CBZkedA5vIjLUJnHPbCltJoZJuK0Jj4FYpkJ7L8fjqEE/vg9yj9Mz5A9MeIUK2GOzV9s0663d/WjmqG/LYWI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB10383
+Date: Mon, 21 Dec 2026 14:21:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,24 +52,236 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] drm/msm/hdmi: early duplicate platform_set_drvdata() risks
+  phy UAF
+- [Medium] drm/msm/hdmi: admits >340 MHz HDMI 2.0 modes without
+  scrambling/SCDC
+- [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
+  false
+- [Medium] drm/msm/hdmi: msm_hdmi_clk_reparent() ignores
+  clk_set_parent() error
+- [Low] drm/msm/hdmi: OPP ceiling checked before +1 Hz rounding and
+  wrong clock field
+--
 
+commit db330dabee8c06232b35c31788bdb743015c5e27
+Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> -----Original Message-----
-> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> Sent: 18 December 2026 11:30
-> Subject: [PATCH v11 13/13] arm64: dts: renesas: r9a09g047: Add DU{0,1} no=
-des
->=20
-> Add DU{0,1} nodes to RZ/G3E SoC DTSI.
->=20
-> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+drm/msm/hdmi: Add HDMI for Eliza SoC
 
-Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
+This commit adds HDMI support for the Qualcomm Eliza SoC by adding INTF_11
+to the DPU v12.4 catalog, wiring up the Eliza HDMI clocks and compatible
+string, and adding an OPP-based TMDS clock rate validation path.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm=
+/hdmi/hdmi_bridge.c
+> index ac60afdad2e26..ee944b0b2ed81 100644
+> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+> @@ -14,6 +14,18 @@
+>  #include "msm_kms.h"
+>  #include "hdmi.h"
+> =20
+> +static void msm_hdmi_clk_reparent(struct hdmi *hdmi)
+> +{
+> +	int ret;
+> +
+> +	if (hdmi->pixel_src_clk && hdmi->pll_clk) {
+> +		ret =3D clk_set_parent(hdmi->pixel_src_clk, hdmi->pll_clk);
+> +		if (ret)
+> +			DRM_DEV_ERROR(hdmi->dev->dev, "failed to set reparent pixel src clock=
+ rate: %d\n",
+> +				      ret);
+> +	}
+> +}
+> +
+>  static int msm_hdmi_power_on(struct drm_bridge *bridge)
+>  {
+>  	struct hdmi_bridge *hdmi_bridge =3D to_hdmi_bridge(bridge);
+> @@ -29,7 +41,13 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bri=
+dge)
+>  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
+>  	int ret;
+> =20
+> +	msm_hdmi_clk_reparent(hdmi);
+>  	if (hdmi->extp_clk) {
+
+[Severity: Medium]
+Should msm_hdmi_clk_reparent() return the error from clk_set_parent() so
+msm_hdmi_clk_prepare() can abort?
+
+When clk_set_parent() fails, msm_hdmi_clk_prepare() still votes an OPP and
+enables clocks while disp_cc_mdss_hdmi_pclk_clk_src stays on its default
+P_BI_TCXO (19.2 MHz) parent, instead of letting
+msm_hdmi_bridge_atomic_pre_enable() unwind cleanly.  Also, the error
+message says "failed to set reparent pixel src clock rate" even though it
+is reparenting rather than setting a rate.
+
+[ ... ]
+
+> @@ -467,21 +500,62 @@ static enum drm_mode_status msm_hdmi_bridge_tmds_ch=
+ar_rate_valid(const struct dr
+
+[ ... ]
+
+> +	} else if (dev_pm_opp_get_opp_count(&hdmi->pdev->dev) <=3D 0) {
+> +		if (hdmi->extp_clk)
+> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
+> +		else
+> +			actual =3D tmds_rate;
+> +
+> +		if (actual !=3D tmds_rate)
+> +			return MODE_CLOCK_RANGE;
+> +		return MODE_OK;
+> +	} else {
+> +		struct dev_pm_opp *opp;
+> +		unsigned long pclk_rate =3D tmds_rate;
+> =20
+> -	DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
+> +		if (mode->clock > 600000)
+> +			return MODE_CLOCK_HIGH;
+
+[Severity: Medium]
+Can this admit HDMI 2.0 modes above 340 MHz even though the driver has no
+TMDS scrambling or SCDC support?
+
+msm_hdmi_bridge_init() leaves bridge->supported_hdmi_ver and
+bridge->max_tmds_char_rate at 0, which bypasses the scrambler callback
+check in drmm_connector_hdmi_init().  With the 600 MHz cap here, a 4K@60Hz
+sink will be driven with an unscrambled signal above 340 MHz and fail to
+sync.  Setting bridge->supported_hdmi_ver to HDMI_VERSION_1_4 and
+bridge->max_tmds_char_rate until scrambling and SCDC are implemented would
+enforce the limit in the DRM core instead.
+
+> +
+> +		opp =3D dev_pm_opp_find_freq_ceil(&hdmi->pdev->dev, &pclk_rate);
+> +		if (!IS_ERR(opp)) {
+> +			dev_pm_opp_put(opp);
+> +		} else if (PTR_ERR(opp) =3D=3D -ERANGE) {
+> +			/*
+> +			 * An empty table is created by devm_pm_opp_set_clkname() even
+> +			 * if there is none. Thus find_freq_ceil will still return
+> +			 * -ERANGE in such case.
+> +			 */
+> +			return MODE_CLOCK_RANGE;
+> +		} else {
+> +			return MODE_ERROR;
+> +		}
+> =20
+> -	if (actual !=3D tmds_rate)
+> -		return MODE_CLOCK_RANGE;
+> +		/*
+> +		 * Don't round rate when pixclock is not properly parented or
+> +		 * PHY block is off, because it would return useless rate.
+> +		 */
+> +		scoped_guard(mutex, &hdmi->state_mutex) {
+> +			if (hdmi->power_on && hdmi->extp_clk)
+> +				actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
+> +			else
+> +				actual =3D tmds_rate;
+> +		}
+
+[Severity: Medium]
+Does skipping clk_round_rate() when hdmi->power_on is false make mode
+validation depend on whether HDMI is already powered on?
+
+During initial connector probing and the first atomic_check(),
+hdmi->power_on is false, so this returns MODE_OK for any rate up to the
+top OPP.  On Eliza, disp_cc_mdss_hdmi_pclk_clk_src uses
+clk_pixel_determine_rate(), which rejects rates below ~5.53 MHz with
+-EINVAL and rounds some intermediate rates by more than 1 Hz; those modes
+then fail inside void-returning msm_hdmi_bridge_atomic_pre_enable() or
+disappear once HDMI is enabled.
+
+Also, the comment above about an empty OPP table returning -ERANGE
+contradicts the dev_pm_opp_get_opp_count() <=3D 0 branch right before it.
+
+> =20
+> -	return 0;
+> +		/* 174499999 Hz for 174500000 Hz is fine */
+> +		if ((actual >=3D tmds_rate - 1) && (actual <=3D tmds_rate + 1))
+> +			return MODE_OK;
+> +
+> +		return MODE_CLOCK_RANGE;
+> +	}
+
+[Severity: Low]
+Can accepting actual up to tmds_rate + 1 here let a mode at the highest
+OPP pass validation and then fail in msm_hdmi_clk_prepare()?
+
+dev_pm_opp_find_freq_ceil() above checks the unrounded tmds_rate, whereas
+dev_pm_opp_set_rate() calls clk_round_rate() first and looks up the OPP
+for the rounded frequency, returning -ERANGE if it exceeds the top OPP by
+1 Hz.
+
+Separately, checking mode->clock > 600000 above tests the pixel clock in
+kHz instead of tmds_rate in Hz, which diverges for DRM_MODE_FLAG_DBLCLK,
+>8 bpc, or YCbCr 4:2:0 modes, and hardcodes an Eliza-specific ceiling in
+the generic OPP path.
+
+> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hd=
+mi/hdmi_phy.c
+> index 9a91151d7e4e6..416df0c11f0b4 100644
+> --- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+> @@ -191,6 +191,7 @@ static int msm_hdmi_phy_probe(struct platform_device =
+*pdev)
+>  		return ret;
+> =20
+>  	pm_runtime_enable(&pdev->dev);
+> +	platform_set_drvdata(pdev, phy);
+> =20
+>  	ret =3D msm_hdmi_phy_resource_enable(phy);
+>  	if (ret)
+
+[Severity: Medium]
+Can publishing drvdata before msm_hdmi_phy_resource_enable() and
+msm_hdmi_phy_pll_init() cause a use-after-free in msm_hdmi_get_phy()?
+
+msm_hdmi_get_phy() reads platform_get_drvdata(phy_pdev) without taking
+device_lock and treats any non-NULL pointer as proof that PHY probe
+succeeded.  If probe fails after this line, drvdata is not cleared until
+after devres_release_all() frees the devm-allocated struct hdmi_phy:
+
+CPU0                                CPU1
+msm_hdmi_phy_probe()
+  platform_set_drvdata(pdev, phy)
+  msm_hdmi_phy_pll_init() -> err
+  return err
+device_unbind_cleanup()
+  devres_release_all()
+    /* frees struct hdmi_phy */
+                                    msm_hdmi_dev_probe()
+                                      msm_hdmi_get_phy()
+                                        platform_get_drvdata(phy_pdev)
+  dev_set_drvdata(dev, NULL)
+                                    ...
+                                      phy->...  <-- use-after-free
+
+Even when probe succeeds, a concurrent msm_hdmi_dev_probe() can race with
+incomplete PLL init and probe-time msm_hdmi_phy_resource_disable().  The
+original platform_set_drvdata(pdev, phy) at the end of
+msm_hdmi_phy_probe() is also left as a duplicate, and this hdmi_phy.c
+change is not mentioned in the commit message.
+
+Follow-up commit "drm/msm/hdmi_phy_eliza: Add support for Synopsys-based
+HDMI phy on Eliza" still leaves the early duplicate
+platform_set_drvdata() in place.  If msm_hdmi_phy_pll_init() needs phy,
+passing phy directly avoids publishing drvdata early.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-drm-msm-hd=
+mi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com?part=3D6
