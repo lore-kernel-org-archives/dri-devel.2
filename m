@@ -2,46 +2,154 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF858606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D40606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:27:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntRA0ruk
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=skIxP5Nh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9819C10E1C9;
-	Mon, 21 Dec 2026 06:16:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8ADC10E012;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 85FD7404A1;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445701F000DC;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797833795;
- bh=w3FRWVSth0PFmynEICv2Yo2wM5xIeKM8uEcKqw+nDqI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ntRA0rukNA8fsZWaUB6zUP37pGn6WTc6WtpI9B0IF39LZEWR0vf1rMgzMbhBixgJQ
- gg9vtNTi1IqMYCuzDZArSGUCd6f1CjmGG/bLo/J4X8Hfa3YDOwwQ1Y/FAoDlIlDfeL
- JLI/Z34lqrb6TCEh7gC6auJ1EF+ul7c36Q4zYxuEncqR8CihQy86ECqXu2yb/iWDhF
- G26pMoXHNStws0noUEfnlCHEmhtJ/zadvYvuaFMQSa4fAsVegcbFMIS2aMosFEP3mW
- o3FiqA5bncW4yLMkqtb2Yuz/8VZUY8Pv+lTy0U+A0TscgFiD4qm6S1NOwfujOcnJat
- BWNYdCFEgCfzw==
-Message-ID: <sashiko-outbox-281011@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
- <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2362C10E069;
+	Mon, 21 Dec 2026 06:27:52 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011052.outbound.protection.outlook.com
+ [40.93.194.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AFC8610E082
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:27:45 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=upkC8EYtj4vzKNZSfCSAXgwmPBTYJvpbbeUz9c515awIPZCNzg296T7jjAuyIW+AH54kZUj9E2Qlbv3w2sTt0LOu4vndCVYkNrUfZcwWaOaod6Kw1GfFQZZ96xTSS8ApC/VitaimY611Cn//n9JWQ7q33EBMSGlZTKbURpVXnkDrlErX1IYl7oVgZ46l8HuV79UoB6E1sjMVWI3IvvN/8E+2iVYAkSGeX+A5R/70HlpniAeD6C0zjpWfOJ/6WD6CCbOXHJoRs5HDsTpd3xaKRwuU/fvAiE4prWC8/rEsX6IaLIFQPwMfA3bAl3DhVkfzXRbecZqYWVIaRrTWGIK2ZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
+ b=DXAFH/iWWZdHaziP74tfPAChIRhU1khMVN4u8hh1jpOcXdXZWjy/H8SEW9iVg3P6M/wWCxxuEYVeu9mtgip+olLUWdsOLvrohYBpbXTqkWUHs+ZCZ0owhgVGqbZI9oMjqw3BqqmHS8vempZ/dzfd+hRndEAhrbo9nrhxAqq1N/YooDZ+PA0Fmq8gieF3Tedy222mq4J+UZVw7mtO6rew+5QqA/R4oFHe9qxUXefV29a21Nmld5SryuDQXx43XF5WOnYX9D+qT2afNpQNSYosqCNdCD22LRjxwCPGZImzPYE+EsBxe6BDSNLcIklbFlwEWNovPHtqXOhcy3Lhp+kZAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
+ b=skIxP5NhSLzHfsbqR10t/PztkAq+G1Q9iL/AX6dpYZlxm891LkNmBPiygF8XXTalbSvo2iRsqXPWeBohx+dUfm1jfwvAL6EN//Mg9pK0Dbf6PmBgitVs9I/iXKjKSmJylX6FRUHGGpeurqLoEUHRFwEMe60uVAGO9UAre+J+Bp8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by BN7PPFA8145BD40.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6de) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 06:27:41 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 06:27:41 +0000
+Message-ID: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Date: Mon, 21 Dec 2026 17:27:28 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0177.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::17) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 06:16:34 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|BN7PPFA8145BD40:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|3023799007|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: SUWFZNvqZVoDBe3WoCbOcmSmJhLUcHuUnmxYibYBRbKgJh5r7bALmJmo7D7C+8OqwK9YJUP49mesXBIs9Y1tUp9XfuQxQkutxpINECFJABTHvk2247WMMU8twnihumtX8l6rRmJRWaBkAv8BsaECu6cqHJL+OE1HSXHsvUxBDE4c3PpCqHL/aBb/pVdLbmoJjpiPzpYvtwMW+oE933dBEznVoaYm29fCJC94+AbFu1V73I0uzDsEV42yUtZEla6vTknm3sH7V4eIsB0XxvDQqwZMb0VMP+31rB38Fm9u7rn8x5ysxLsssx0HVdUZbpdt+eLumKUEmb4yK7PLDH8b/YJOoVMiyG0KSC2i+MITfSXNNjjDxzOGT3H83kdioSw0hAZUC1V5oPoREwswFLBqQKJRzK8LLTne6AN0naIDy3gJRxBaao89VqL0GtgBQTNHH9hSfaF04F7zVm5Xnga71iPDwDsuwlMfQIlZXWSV5WEiN4TfjGuGqUgUpW1eGMUHS1t0ryNkDpQD3mIRwqPyX8EdVie8IvuEoOZt8UoxwwL1VRib7mY7lMfV8xTYfIvwEWQY0WojCcw2Um/28214iMkMcldYrC1mgBw6UIuz8ScFeVEY+9V21lN+zx9JXnXIBAs786shbkT8CQac8Zsf6HH2cQV++ESHE634hgXf7Ac=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(3023799007)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(11063799006)(4143699003)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dGFQZzRubmdRTE5yQkFZTUIzQUQ2eElUUWl3Ui9LMU80WHBhMWxKRWkrc3BG?=
+ =?utf-8?B?NjdwN3U0WUw0NldUd1djTnVaR25oUDlGL3NKeUxoVmY5elZyaUNpSVhmYnRz?=
+ =?utf-8?B?Rm5JSWFMdng1T05iVmRpMnB2K3RLVkZhc29JVS9OeS92L0pzRFZ2STZzdnhP?=
+ =?utf-8?B?enJkUFN2Y3g5aDN3Qmxta3lodkZRWEFqN2duMTQ5Z2wyMkljejg5b3RoaVBs?=
+ =?utf-8?B?cEJJQzMzNnp0MWFueUZOK0FYdHczQW9zNVRqU3lwc3p2UlFCdU4xSUhRUWhx?=
+ =?utf-8?B?V29VbGgrOXZpU3dxemg0WjdEMThDaldLRnN5QUVXanBtTzJZUGFuNmN6RXZ0?=
+ =?utf-8?B?NW9aN3Yzd25DQ2Jha0xyMFIzWEJIWXlBdytzTDlEWFFHZlYzakFtSHRVWEhy?=
+ =?utf-8?B?WXQ5cFdZL1prNVg1eThmaUdZdUx0cVZycm5qbjlicXNKZ3JqbjFwOHFpbU5W?=
+ =?utf-8?B?bllqcEFNWGpOTjRWWVVCM0RrN3NRQm9NYzRQRkRGVUJFL2ZwN1RLQjZPdzB6?=
+ =?utf-8?B?VHdoV1UxRnUxVm9XNysvVDBQMjROdEhnNXdEb1dBUWdCK1VCbHlrTTBlekZ5?=
+ =?utf-8?B?UG1jSUk4U3Z4WUVtNjkrQnEvMWs4VWF1b3NLQ1hJYkFGeDBuQlgvTkRlUkk2?=
+ =?utf-8?B?emxqcHkzbUpjemVtTnB5L25pdURVZFNxZEsxZlFLUk5oblMzUjZTVjNwMUZR?=
+ =?utf-8?B?YU5IWDJHN3JtWWkwWnRGNE52bUZkSzFodjgwVytLeGRPeGlBZkNBMEdsa25t?=
+ =?utf-8?B?eUtyNXM0RFpSQU9wanNKd0lzK3hCZjdrQzBWWUVXMVRYVzdFNTdSQTJoTmdt?=
+ =?utf-8?B?N0h4Z3FvNVlTYnNuWHY1d3UwK3RHU2RsL3g2cHJzWWNRNStmeEhGeFZHUWF2?=
+ =?utf-8?B?VzZQd1k5R3RiSjNxNE12UExZRUhQa3Y1M3pOVzRxR0lmRkpIUmVPMlMybzNj?=
+ =?utf-8?B?cG1pYW4vNDJoT1NXSnpSb3hqUzRvcEtYMTQrbXMzbjA4OTFaQm1xUFpDSGQ0?=
+ =?utf-8?B?blgyQ08yKzJyc05SN0x6NXY3S21sZGJmOE4yZjFzZEhFandZNUZsTnpVYWVY?=
+ =?utf-8?B?TGhGYXRISy9IOW9WYkNNU1B1b1VFQVd6eHhoNHlwbUlMc3NhdzlMUXo3NzRn?=
+ =?utf-8?B?TjVUeEJyQlZleHI5Q0taZkw0TkFNRjZ2bG9JUDh6L2tHeEh0b2JCemhNOFBl?=
+ =?utf-8?B?OW1ialhHVFNBM3RMNUFUcTVYYUV2TklHZmxCWFAxZXdiNzZwdXR5aWpkdmc2?=
+ =?utf-8?B?YmNnUE5lUEhrTE5SN09nbVoyamF3b21kQ2NOdTEzWFVPUUhQU0Z0VHFLSDFU?=
+ =?utf-8?B?dkxzSDJsUUxuL1BDa0VTOUtVOTdjb2ZQc2s4S25sVGhEcWtDNVRTMG1tb0ZV?=
+ =?utf-8?B?VVdneDJLUmxaS3ZZRUtxQjVWQStjajYwMkNOZjZqMmtjUVJkaEFubVJOOE1H?=
+ =?utf-8?B?Z2I3RWl0VXZuZ01XalFVTnU0QStFQlVKZUpWeWYwRm1DUFhDL0FYamwzeTVw?=
+ =?utf-8?B?ZmRWSzhQZDhjOUNwNExGRkt2L3hGN2pnd3VHL0svR0loNDVSc1lIT2FlaDd1?=
+ =?utf-8?B?aktGN0NQZWNIZEREYWFEYnd2bFMzbVk3M2xnR1ZnUzlPNDJqZ2VmTFdrTzFR?=
+ =?utf-8?B?Mk13dTVvYnF2alJzUUdzZWpWVXBkL3hNRW55NzRLMkV1SDF1c2xFWGVJdW5O?=
+ =?utf-8?B?MGxYN0hDUG02WUhIbjBMS0xlVzRqT0JEblVQN1VTOWs2eWl3WWQvVHVhdUhF?=
+ =?utf-8?B?QjloWE5kSVRhVFcvWlhsdHZTU1VmSXllVW9pdEx5MHNURmc1OWsyRmZNbzhX?=
+ =?utf-8?B?ZkdxS1RBc2ZYU0Z1NktySUdLZGNPVXlGMVY1bGM0eDBqMkJWVXlZQTRFV3dU?=
+ =?utf-8?B?SndMc0k2bG5OK0pFeEJTLzNiWlZpbUV0WWdjNU5XSmgwSjRNZHNEM3Q5cDJW?=
+ =?utf-8?B?WUJWdndMZTRIcFpWN3ZYY0JKdnhWVENXa0liRGJGbjhKeXI5RW5QdElxaGh4?=
+ =?utf-8?B?NW56b0I0ZVpBbEw1VmhzVG90VThMRlBFS0hmOGtKeFJOMC9kbkNubzl3Vm5J?=
+ =?utf-8?B?UkNEZGVlTWIxUnlaNnZYcFh4TmdGeXk5WFNZM3dOM1dSTWhTRjFkRXFEbG1S?=
+ =?utf-8?B?SW8zYTdRaHFFdjI0cWtpWVZLT2hZbk1VSGppSDBXUElCTlJhdmtJaklrZzlm?=
+ =?utf-8?B?NENmZmR4bWsyOE1pcmZGOUNGdGhWS2NrTmZ1TTQ5SFJPQ2tDRGl4bjhDQldh?=
+ =?utf-8?B?eTRyYzh2NEwxNm9XLzUyckllV0N1MDFGZEV2d0w5TmlySUxtVmdna0NZMGZs?=
+ =?utf-8?B?RG5PU1hNMk1YR2JKb1M1UHFRS3VSR25ZYllhMm1BOVBzQmlDeTRXQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:27:41.1082 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: IU5a+w8NIH2/TEPMs/2ErCMYeiRPQdVxC57kHzhbQ2LMgRtEpe+qKg8Glvkpwqx4pYhVqt5+lKcTpor5OTfBDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFA8145BD40
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,156 +160,52 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/edid: edid_prefer_displayid_mode() scans non-descriptor
-  modes
-- [Medium] drm/edid: invalid preferred mode short-circuits
-  edid_prefer_displayid_mode()
---
+On 18/12/26 01:51, Dave Hansen wrote:
+> On 12/16/26 18:42, Borislav Petkov wrote:
+>> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>>> I meant the CoCo firmware stack. As you can see from the existing x86
+>>> callers that need zeroed memory, they do memset() after a
+>>> private-to-shared conversion because the conversion can modify the
+>>> contents.
+>> What CoCo firmware stack and what does that have to do with zeroed memory?
+> 
+> IIRC, there are SEV (or maybe it was SME) variants that don't hide
+> ciphertext. 
 
-commit ab2115e62e35f8b59532d3bc8dcd5687632cb7d1
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+The ciphertext hiding (an SNP extension) makes the hw return FFs when accessed with a wrong current ASID (==wrong key) instead of returning cipher text (what all other variants of SEV do).
 
-drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+> They change the memory encryption key on conversions. Reads
+> after this see the old contents, but decrypted with the wrong key.
 
-This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE EDID
-quirk for several eDP panels so that mode probing promotes the highest
-refresh rate mode matching the preferred mode's resolution to be
-preferred, covering both base EDID detailed timings and DisplayID
-timings.
+Correct.
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b57a193df391e..193003ce8c472 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
+> It's not quite right to say that the conversion modifies the contents,
+> though. It _looks_ that way, but there was no actual write to memory.
 
-[ ... ]
+Weeeell, in early boot an SEV guest preserves memory some time during conversion (copy somewhere, flip the Cbit, copy back).
 
-> @@ -3139,6 +3149,236 @@ static void edid_fixup_preferred(struct drm_conne=
-ctor *connector)
+But at no point the PSP FW knows/does conversion or requires memory writes.
 
-[ ... ]
+> TDX also _must_ write to the memory as a part of the private=>shared
+> conversion process. You get machine checks without them because TDX
+> endeavors to hide ciphertext.
+> 
+> Aneesh, I also think it would be a valuable exercise to collect all of
+> the "encryption" users you are targeting here and explain what their
+> properties and constraints are. That seems like excellent cover letter
+> fodder.
 
-> +static void edid_prefer_displayid_mode(struct drm_connector *connector,
-> +				       struct drm_display_mode *newmode)
-> +{
-> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL;
-> +
-> +	if (!newmode)
-> +		return;
-> +
-> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-> +			preferred_mode =3D cur_mode;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!preferred_mode) {
-> +		struct drm_display_mode *best =3D NULL;
-> +
-> +		/* Honour a valid DisplayID preferred flag, but never fabricate
-> +		 * a preferred mode the EDID did not ask for.
-> +		 */
-> +		if (!(newmode->type & DRM_MODE_TYPE_PREFERRED) ||
-> +		    !mode_is_valid_timing(newmode)) {
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +			return;
-> +		}
-> +
-> +		/* Modes added before this one may include a higher refresh
-> +		 * rate timing of the same resolution; prefer the highest one
-> +		 * instead of the first DisplayID preferred flag.
-> +		 */
-> +		list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-> +			if (cur_mode->hdisplay !=3D newmode->hdisplay ||
-> +			    cur_mode->vdisplay !=3D newmode->vdisplay)
-> +				continue;
-> +
-> +			if (!mode_flags_match(cur_mode, newmode))
-> +				continue;
-> +
-> +			if (!mode_is_valid_timing(cur_mode))
-> +				continue;
-> +
-> +			if (!best || mode_vrefresh_gt(cur_mode, best))
-> +				best =3D cur_mode;
-> +		}
-> +
-> +		if (best && mode_vrefresh_gt(best, newmode)) {
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +			best->type |=3D DRM_MODE_TYPE_PREFERRED;
-> +		}
-> +		return;
-> +	}
+I'd add that there are two distinct cases for zeroing 1) hiding secrets or 2) getting guaranteed zeroed memory. And 2) did not really work but everyone knows to not trust __GFP_ZERO so we have memset(0) right after conversions all over the place.
 
-[Severity: Medium]
-Can this loop promote a non-descriptor mode over a DisplayID detailed
-timing descriptor?
 
-By the time add_displayid_detailed_modes() runs in
-_drm_edid_connector_add_modes(), connector->probed_modes already holds
-CVT, standard, established, CEA, and alternate CEA modes.
+-- 
+Alexey
 
-If the base EDID block marked no preferred mode, scanning all of
-probed_modes here can strip DRM_MODE_TYPE_PREFERRED from the DisplayID
-timing and promote a higher-refresh non-descriptor mode (such as an
-alternate CEA mode) with incompatible blanking for a fixed-mode eDP panel.
-
-> +	if (!mode_is_valid_timing(preferred_mode)) {
-> +		/* The current preferred mode is invalid and will be pruned
-> +		 * later; keep a valid DisplayID preferred flag so that the
-> +		 * connector does not end up without a preferred mode.
-> +		 */
-> +		if (!mode_is_valid_timing(newmode))
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +		return;
-> +	}
-> +
-> +	/* The quirk overrides the DisplayID preferred flag with the highest
-> +	 * refresh rate fixup, drop the flag from the incoming mode.
-> +	 */
-> +	newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +
-> +	if (newmode->hdisplay !=3D preferred_mode->hdisplay ||
-> +	    newmode->vdisplay !=3D preferred_mode->vdisplay)
-> +		return;
-> +
-> +	if (!mode_flags_match(newmode, preferred_mode))
-> +		return;
-> +
-> +	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_m=
-ode))
-> +		return;
-
-[Severity: Medium]
-Does leaving DRM_MODE_TYPE_PREFERRED on an invalid preferred_mode
-short-circuit every subsequent DisplayID timing?
-
-Because edid_prefer_displayid_mode() stops at the first
-DRM_MODE_TYPE_PREFERRED entry in connector->probed_modes, an invalid base
-EDID mode (e.g. hsync_start > hsync_end after drm_mode_detailed() clamps
-hsync_end) stays at the head and hits this early return for every timing.
-
-As a result, higher-refresh DisplayID modes are never promoted, multiple
-DisplayID modes can keep DRM_MODE_TYPE_PREFERRED, and drivers that read
-probed_modes before basic validation prunes invalid modes (such as
-intel_panel_add_edid_preferred_mode()) still select the invalid base mode.
-
-Also, the !mode_is_valid_timing(preferred_mode) check below is dead code
-because this branch already returned on the same condition.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4361f6687ba52b1ec24=
-8eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D1
