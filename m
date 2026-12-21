@@ -2,80 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15213606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6D6606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1y9EFK6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zt+qOJqY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7457A10E10D;
-	Mon, 21 Dec 2026 05:06:29 +0000 (UTC)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
- [74.125.82.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78CFC10E34A
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:06:23 +0000 (UTC)
-Received: by mail-dy1-f170.google.com with SMTP id
- 5a478bee46e88-38abd922fc3so884050eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 21:06:23 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF8CA10E046;
+	Mon, 21 Dec 2026 05:18:51 +0000 (UTC)
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com
+ [209.85.215.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D8A910E046
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:18:45 +0000 (UTC)
+Received: by mail-pg1-f174.google.com with SMTP id
+ 41be03b00d2f7-ce41378f809so1797495a12.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 21:18:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797829583; x=1798434383; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797830325; x=1798435125; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=sprZhcWM2qTjuvigrTOdxFKUPnvrcDZygMLOqjm1C9w=;
- b=h1y9EFK6r5c6bwFrsFVV2YDvYGGvVbvKejnntF8h8gtLmFwd6JIBY3j1567he0fRlb
- IOYE8ptlKcg1V3l3dSZ2ZOAJ63H29u8WMKIDebkHJMoRqvs/4BKVupRdcU/6sMPOAESG
- geigD8rCP61D2UXs80CrJvwwne5w9qa4ZesSn8B0uKQBMneoSYoH7c2uxRCzxbU6WFoF
- 1CZcIMBGb7PvHcD0j1YkwAWUE9hdmlbA5QlpMKw5Lczt1KoezD+S2OrS2ILv73UogEaT
- WcR/eVsZcOuzM+/xmO6TwSRV8wqS/8lWL9u7tVgeW2VtKVsCCPtBrCHrC9AcpLxR37wJ
- 5f4Q==
+ bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
+ b=zt+qOJqYn/UOGYAS42eVHCPJG6FOSHpytrXbF3oo4vP98psjrrbESMffSz4JqFGDGl
+ 3lbHVczpshfWK/p1F0WuCn9zyfkFBKW5jgqcDk7cMLpsqaWZ1jsWX9Dp+d1Y6k/XutjW
+ 8LGp+Jx9mwi5zZ2u7Orm5E5CiA5Fge0PJhhRQaUvrdcbT+GaX/YUKr8emBPUmIVQkDXc
+ q0q1CXOK8v5aKy/+5pNDTw51PYaHmJasJ7T12n9kcg/DuiFOBNsjHAXxT1/8ToWUkq3j
+ WeLo3sb/lLlKURU+SI+lYP85OmiS6f0O7bkH72qZ718PoJO2KXlxq6q+82C33GDJTnpp
+ pSzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797829583; x=1798434383;
+ d=1e100.net; s=20260707; t=1797830325; x=1798435125;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sprZhcWM2qTjuvigrTOdxFKUPnvrcDZygMLOqjm1C9w=;
- b=0Yxpifj2QcYO/N1GeQpxv9QihiMltqJ7prW4fjf9grsurIlDdiAuSCylGmDZYPCSOT
- mFTlj27c/IaXc+q8mxHk6lBxKoQIoumhbhoMcXrxATxhu+UuY2cKRacE2WT+/2gghBdm
- pFXLjKPU7NY8zd3OE1187oPHI7KdposidEU4ahlxLdqzMbDY/H3QCL14SehJQIczb5wJ
- bvVOJ6Mrm86aRTE4g8jYyUVm3HBbB9vGewGqBUviovZPpDZfD/W25ArklcDy2NzJkxxy
- E7r29oVmgK1pqH2kiAcLnp+CWhNXyH4PpxM5Fj8rMbpRiLBt4t11XRpTx7hNrd5WoqxN
- e4Rw==
+ bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
+ b=pnQQLFXExj3IFTUVfEuEh40LAqsCPPERBmCzPA+ezj+96CIuKOegwcTZFg/94Fa3xh
+ 8rU9s06RtkpWZZeexdtng2RRXgC7nnzsXbpgQdjwYQ/zR7qtSH4eiAw1Bj2A95MZC91d
+ b9Y3o7eSzc6xMdLV/RY+kt7+6bmsz3QOGPZeMyRalNowq+TQeSYBudcmhQup7/BKKqM2
+ tvxt8zWE0pLNQQlioNWkmgH8Mz6vKDvGqF0c2SwvqrUdw+y/p2ZEJcQUo+AhLD89Kysg
+ B1HpuTA1du/wKCowt0ISolQUPF683e37IT1W8PWKt3Qs2CI3reQPDNY+v5/P47W45fKF
+ nyPg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHhG5SDnJ3FQI6+q1e6hmONSqAsRL12rGj+TkH/xf7b79cgEhlGnFOeA79fSo1u34tk9leT8tj5ZmQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHepicXzA9LhEPe1uoZV3gwCJF6I6FnOm6aDliTgGeQI7RDJem9
- acsfHaz0ZMn5h8hU5XcF8pLU96IA0iuyD0bFpjihdoyAy261SyO8j9g=
-X-Gm-Gg: AZFdTZfRx46HQCnkDMhN37D8Nt5Bub6VkXA1Um6H8TtGYjk7hJM/7BVgG0wrNgJpXwU
- uvRNyjs4GhfX9YSbA2SuSX1ExuWtrui7XjQnf6xM8x6pga+A93LiiYRzie4H1aH+h5KWq2FzyVl
- Fl/d8tPLdR0yAHskZGYoYzOo38F1nsDD5lbYh/lF2TURjalgafy8DVqOTgFRmjmVdYotEkJMlIs
- Sg38SA95XSttdDl6uE6gh4l5rs1mZH6WXvQ8KriewqUD/tEyvguEfyEzd2vKuexIUzGk0RUpgIX
- B6fBOH/8+EmnXklNrCHf5+58UqilTAlQ/i4Tg0XGvYL5qe+Kmg97oOQklmbewfqCx9zZLGthXXK
- GlVPiG9raMa0/CGLfPOj3EvXS2rMGt1x6GpHctGM/tKQTYAGie3K7BQ+OMuMNog6i17mZZMfgUx
- QtMAswiS0JO1IaZTkFS/v3x31evXrsVW41egvmdwMG2gLRizp/M3+HLIgVyb6VNQ4uL+BljKe3k
- 4OwUuvSSkPg09ztJXs07CrAiNN0awr8C/q1kY/PSJ6RLTqru7odnTe8gA4jUMuEr9LM3xQjvwSj
- p4z4G7O3T/jJ2nuw1JgGxTAksmarw0nTMaQ0sKD6o+XA25vZwLdt+IV6XYNIQfdA9q73dlnV5D5
- GZ2xFI38RZg==
-X-Received: by 2002:a05:7300:f691:b0:38a:3cd6:10f7 with SMTP id
- 5a478bee46e88-38a99f970f7mr8450658eec.4.1797829582487; 
- Sun, 20 Dec 2026 21:06:22 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([117.97.194.240])
+ AL+hErFDTq9Tnaf+bnbaWO7WCwYVhZWQNbdBJHDTSDPH8SHXOYalmteFZogEPp4XNoia033FESLR7ezD1IA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFH1HiishBRTIriRfXwSmpErItK+LgdkqQumOwrzvy7rz2g6uvC
+ YEP6E/Sd3GrRzpDJ0wZFtauKNZ3GuTiRjkNEl2iWKKU7PgqNxtfcU+U=
+X-Gm-Gg: AZFdTZceYNQfMicAI6htWDlbmkTv0EUHkdEccIEV5i4dTuotf0zB2Vt2AiW84cXOzVO
+ 7yBE69j6rE6GeFMnahDddGuMqMGRYNsFSUPu/kctIFxA8aMj89YYH01rz7KD38MrK6zIcdXdJrN
+ H3D6DiUmJQrk0fjLzWZgP2o2EZ7J4Ija5cB+xuxluZFBrTQJ/xNNFif8yzBSiIk0V6L7Iba4T9R
+ 5uUulgDFBLNPXodqBwj7NWdkzeG1nrt1nm3qz7/aKw5n3qEw915Tj/8l/ttur02B8C5SKVrG2dP
+ sJpRA8FSfLP+ox6lFNqTcubmwRSBgg4KLLyRESF2ksvRBpuSJWpl6AdQTf2jKd2fSPM9A5Mqmf6
+ O88yUcikNOS0wUSKMpCo3UhUpO+Me1nrQwpP6zkaBGjJt+2KcWTmYo9bWAdUoHSk9GREFivWc0K
+ 3oeb/IcQZDCYwg+4jUa7MME6ErsUBK/wyaow0SuSB7ALoYSZj/9uQFOozVpffR7bA/VLC7Lf5me
+ 3+HITHy/8NIK65NEeJgSKM7O71cKL2p0t2C93LzMula/ZNUN2bu/8zoG3bcJrpBY08Pbvxpr3mz
+ 9H300ZsKRxzfjNEikhapJpK0znA/tFI2tMOg7DGr1G588uE5I1Iz4m2sJ8mfYnNmL14bR256sA8
+ WtM7fuqpjfZHn
+X-Received: by 2002:a05:6a20:3ca3:b0:414:98ed:1100 with SMTP id
+ adf61e73a8af0-42cb7293da5mr4660037637.57.1797830324879; 
+ Sun, 20 Dec 2026 21:18:44 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:c97d:46c:1927:d7e9])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a392856sm20184658eec.23.2026.12.20.21.06.17
+ 41be03b00d2f7-ce41ce04826sm4827782a12.0.2026.12.20.21.18.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 21:06:22 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>, dri-devel@lists.freedesktop.org,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Doitall <diainquiries@protonmail.com>, Ed Schofield <ed@aicharmers.com>,
- Andre Eikmeyer <dev@deq.rocks>
-Subject: [PATCH v4 RESEND] drm/amd/amdgpu: Add 5K Support for iMac20,
- 1 and iMac20, 2
-Date: Mon, 21 Dec 2026 00:06:06 -0500
-Message-ID: <20261221050606.58442-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
+ Sun, 20 Dec 2026 21:18:44 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Lucas Stach <l.stach@pengutronix.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+ Russell King <linux+etnaviv@armlinux.org.uk>,
+ Christian Gmeiner <christian.gmeiner@gmail.com>,
+ etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drm/etnaviv: only drop the MMU global reference a GPU has
+ taken
+Date: Mon, 21 Dec 2026 13:18:38 +0800
+Message-ID: <rc-900-20261210-vc-389-938708764858@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -90,552 +88,93 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This code adds support for 5K in iMac20,1 and iMac20,2 with
-support of changing resolutions.
+etnaviv_gpu_unbind() calls etnaviv_iommu_global_fini() for every bound
+GPU core, but only a core for which etnaviv_iommu_global_init()
+succeeded holds a reference on the shared etnaviv_iommu_global. A core
+that failed init before that, such as the GC355 on i.MX6Q that is
+ignored as a VG core with FE2.0, stays bound and still drops a reference
+when it is unbound. If it is unbound before the last of the initialized
+cores, the global is freed one unbind early, while that last core still
+holds its MMU context if it has run a job. On i.MX6Q the cores are
+unbound in reverse DT order, GC355, GC320, then GC2000: the GC320 unbind
+frees the global, and when the GC2000 unbind then drops the last
+reference to its context, freeing the context calls global->ops->free
+through freed memory. Root can trigger this by unloading the module or
+unbinding the driver after a job has run on the initialized core that
+is unbound last and all DRM files are closed.
 
-0x4F1 is an Apple-specific DPCD register on the iMac 5K TCON that
-selects tile mode: with 0x4F1 = 0 the panel comes up as a single
-3840x2160 display, and with 0x4F1 = 1 it is driven as 5120x2880 over
-two tiles.
+Record in etnaviv_iommu_global_init() that the GPU took a reference,
+and let etnaviv_iommu_global_fini() drop it only in that case.
 
-On these iMacs, 0x4F1 = 1 is also required for the SMU to boot
-properly. With it unset at SMU init, we see crashes in 5/10 boots even
-with the 5K support applied (UCLK still works). With it set, or with the
-display IP block initialized before SMU, crashes drop to 0/10.
-
-To avoid depending on the bootloader, init the display IP block before
-SMU on DMI-matched iMac20,1/20,2, so 0x4F1 is set before SMU init.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/4455
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/4895
-
-(Tested on iMac20,1 and iMacPro1,1)
-
-Tested-by: Doitall <diainquiries@protonmail.com>
-Tested-by: Ed Schofield <ed@aicharmers.com>
-Co-developed-by: Ed Schofield <ed@aicharmers.com>
-Signed-off-by: Ed Schofield <ed@aicharmers.com>
-Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Fixes: e116be254aaa ("drm/etnaviv: drop GPU initialized property")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Changes in v4:
-- Rebased to mainline
-Changes in v3:
-- Restricted the display to 10bpc
-Changes in v2:
-- Added check to remove thunderbolt devices from 5K list
-- defined 0x4f1 as DP_APPLE_5K_TILE_MODE
-- Added iMacPro1,1 to 5K list
+The companion etnaviv patch clears the per-GPU MMU context pointer.
+This change concerns the shared MMU global reference and can be
+applied independently.
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 43 +++++++++++++++++--
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 29 +++++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  7 +++
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 35 +++++++++++++--
- .../amd/display/amdgpu_dm/amdgpu_dm_quirks.c  | 38 +++++++++++++++-
- .../gpu/drm/amd/display/dc/core/dc_resource.c |  9 ++++
- drivers/gpu/drm/amd/display/dc/dc.h           |  2 +
- drivers/gpu/drm/amd/display/dc/dc_dp_types.h  |  2 +
- .../amd/display/dc/hwss/dce110/dce110_hwseq.c | 37 ++++++++++++++--
- .../drm/amd/display/dc/link/link_detection.c  | 13 ++++++
- .../gpu/drm/amd/display/dc/link/link_dpms.c   |  3 ++
- .../display/dc/link/protocols/link_dp_phy.c   |  5 +++
- .../dc/link/protocols/link_dp_training.c      | 10 ++++-
- 13 files changed, 220 insertions(+), 13 deletions(-)
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM_ETNAVIV=m CONFIG_DRM_ETNAVIV_THERMAL=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: root runs rmmod etnaviv or unbinds the driver through sysfs on a SoC where one GPU core fails init before taking the MMU global reference (e.g. i.MX6Q with its ignored GC355), after a job has run on the initialized core that is unbound last (the GC2000 on i.MX6Q) and all DRM files are closed.
+Found by our LLM-integrated static analysis tool under development.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-index 22cec7ac5..25068c356 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-@@ -21,6 +21,7 @@
-  *
-  */
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.h | 1 +
+ drivers/gpu/drm/etnaviv/etnaviv_mmu.c | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+index e89d591d7404..97d21d53931f 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+@@ -153,6 +153,7 @@ struct etnaviv_gpu {
  
-+#include <linux/dmi.h>
- #include <linux/firmware.h>
- #include <linux/kernfs.h>
+ 	struct etnaviv_iommu_context *mmu_context;
+ 	unsigned int flush_seq;
++	bool mmu_global_ref;
  
-@@ -3448,8 +3449,34 @@ static int amdgpu_discovery_set_ualink_ip_blocks(struct amdgpu_device *adev)
- 	return 0;
- }
- 
-+static const struct dmi_system_id imac5k_table[] = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,1"),
-+		},
-+	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,2"),
-+		},
-+	},
-+	{}
-+};
-+
-+static bool amdgpu_discovery_is_imac5k(struct amdgpu_device *adev)
-+{
-+	if (pci_is_thunderbolt_attached(adev->pdev) ||
-+	    dev_is_removable(&adev->pdev->dev))
-+		return false;
-+
-+	return dmi_check_system(imac5k_table);
-+}
-+
- int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
- {
-+	bool imac5k;
- 	int r;
- 
- 	switch (adev->asic_type) {
-@@ -4062,15 +4089,25 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
+ 	/* Power Control: */
+ 	struct clk *clk_bus;
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
+index e3572461b599..5adf93d64db2 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
+@@ -491,6 +491,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
  		}
- 	}
  
-+	/* TODO: We should enable 5K in EFI and remove this quirk */
-+	imac5k = amdgpu_discovery_is_imac5k(adev);
-+	if (unlikely(imac5k)) {
-+		r = amdgpu_discovery_set_display_ip_blocks(adev);
-+		if (r)
-+			return r;
-+	}
-+
- 	if (likely(adev->firmware.load_type == AMDGPU_FW_LOAD_PSP)) {
- 		r = amdgpu_discovery_set_smu_ip_blocks(adev);
- 		if (r)
- 			return r;
- 	}
- 
--	r = amdgpu_discovery_set_display_ip_blocks(adev);
--	if (r)
--		return r;
-+	if (likely(!imac5k)) {
-+		r = amdgpu_discovery_set_display_ip_blocks(adev);
-+		if (r)
-+			return r;
-+	}
- 
- 	r = amdgpu_discovery_set_gc_ip_blocks(adev);
- 	if (r)
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 67bbf95a8..da813de02 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -639,6 +639,8 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
- 	retrieve_dmi_info(&adev->dm);
- 	if (adev->dm.edp0_on_dp1_quirk)
- 		init_data.flags.support_edp0_on_dp1 = true;
-+	if (adev->dm.imac5K_support)
-+		init_data.flags.imac5K_support = true;
- 
- 	if (adev->dm.bb_from_dmub)
- 		init_data.bb_from_dmub = adev->dm.bb_from_dmub;
-@@ -1974,6 +1976,11 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 		dc_exit_ips_for_hw_access(dm->dc);
- 		WARN_ON(!dc_commit_streams(dm->dc, &commit_params));
- 
-+		if (dm->dc->config.imac5K_using_5K) {
-+			const u8 value = 1;
-+
-+			core_link_write_dpcd(dm->dc->links[0], DP_APPLE_5K_TILE_MODE, &value, 1);
-+		}
- 		dm_gpureset_commit_state(dm->cached_dc_state, dm);
- 
- 		dm_gpureset_toggle_interrupts(adev, dm->cached_dc_state, true);
-@@ -4865,6 +4872,28 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
- 	dc_exit_ips_for_hw_access(dm->dc);
- 	WARN_ON(!dc_commit_streams(dm->dc, &params));
- 
-+	if (dm->imac5K_support) {
-+		for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-+			dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
-+
-+			if (!dm_new_crtc_state->stream)
-+				continue;
-+
-+			if (dm_new_crtc_state->stream->signal != SIGNAL_TYPE_EDP)
-+				continue;
-+
-+			if (new_crtc_state->mode.vdisplay == 2880 &&
-+			    new_crtc_state->mode.hdisplay == 2560) {
-+				const u8 value = 1;
-+
-+				core_link_write_dpcd(dm->dc->links[0],
-+						     DP_APPLE_5K_TILE_MODE, &value, 1);
-+				dm->dc->config.imac5K_using_5K = true;
-+			} else
-+				dm->dc->config.imac5K_using_5K = false;
-+		}
-+	}
-+
- 	/* Allow idle optimization when vblank count is 0 for display off */
- 	if (dm->active_vblank_irq_count == 0 && amdgpu_dm_is_headless(dm->adev))
- 		dc_allow_idle_optimizations(dm->dc, true);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index 1b91fe4c3..65a2330c6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -698,6 +698,13 @@ struct amdgpu_display_manager {
- 	 */
- 	bool edp0_on_dp1_quirk;
- 
-+	/**
-+	 * @imac5K_support:
-+	 *
-+	 * quirk for iMac that support 5K
-+	 */
-+	bool imac5K_support;
-+
- 	/**
- 	 * @dpia_aux_lock:
- 	 *
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 8a039ef6e..2e50c725c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -123,6 +123,14 @@ STATIC_IFN_KUNIT int dm_encoder_helper_atomic_check(struct drm_encoder *encoder,
- 				       drm_mode_vrefresh(adjusted_mode));
- 			dm_new_connector_state->scaling = RMX_ASPECT;
- 		}
-+
-+		/* The 5K panel reports no scaling info, scale every non 5K mode to full */
-+		if (aconnector->dc_link && aconnector->dc_link->dc->config.imac5K_support) {
-+			if (crtc_state->mode.vdisplay != 2880)
-+				dm_new_connector_state->scaling = RMX_FULL;
-+			else
-+				dm_new_connector_state->scaling = RMX_OFF;
-+		}
+ 		priv->mmu_global->use++;
++		gpu->mmu_global_ref = true;
  		return 0;
  	}
  
-@@ -3135,9 +3143,19 @@ STATIC_IFN_KUNIT int amdgpu_dm_connector_get_modes(struct drm_connector *connect
- 	const struct drm_edid *drm_edid = amdgpu_dm_connector->drm_edid;
- 	struct dc_link_settings *verified_link_cap = &dc_link->verified_link_cap;
- 	const struct dc *dc = dc_link->dc;
-+	struct dc_sink *sink = amdgpu_dm_connector->dc_sink;
+@@ -523,6 +524,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
+ 		global->ops = &etnaviv_iommuv2_ops;
  
- 	encoder = amdgpu_dm_connector_to_encoder(connector);
+ 	priv->mmu_global = global;
++	gpu->mmu_global_ref = true;
  
-+	if (dc->config.imac5K_support && sink &&
-+	    sink->link->link_index == 1 && !connector->edid_blob_ptr) {
-+		const struct drm_edid *kept = drm_edid_alloc(sink->dc_edid.raw_edid,
-+							     sink->dc_edid.length);
-+
-+		drm_edid_connector_update(connector, kept);
-+		drm_edid_free(kept);
-+	}
-+
- 	if (!drm_edid) {
- 		amdgpu_dm_connector->num_modes =
- 				drm_add_modes_noedid(connector, 640, 480);
-@@ -3317,11 +3335,20 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
- 				adev->mode_info.underscan_vborder_property,
- 				0);
- 
--	if (!aconnector->mst_root)
--		drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
-+	if (!aconnector->mst_root) {
-+		if (dm->imac5K_support && link_index <= 1)
-+			drm_connector_attach_max_bpc_property(&aconnector->base, 10, 10);
-+		else
-+			drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
-+	}
- 
--	aconnector->base.state->max_bpc = 16;
--	aconnector->base.state->max_requested_bpc = aconnector->base.state->max_bpc;
-+	if (dm->imac5K_support && link_index <= 1) {
-+		aconnector->base.state->max_bpc = 10;
-+		aconnector->base.state->max_requested_bpc = 10;
-+	} else {
-+		aconnector->base.state->max_bpc = 16;
-+		aconnector->base.state->max_requested_bpc = aconnector->base.state->max_bpc;
-+	}
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_HDMIA) {
- 		/* Content Type is currently only implemented for HDMI. */
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-index 259966703..a84ff90ef 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-@@ -33,11 +33,13 @@
- struct amdgpu_dm_quirks {
- 	bool aux_hpd_discon;
- 	bool support_edp0_on_dp1;
-+	bool imac5K_support;
- };
- 
- static struct amdgpu_dm_quirks quirk_entries = {
- 	.aux_hpd_discon = false,
--	.support_edp0_on_dp1 = false
-+	.support_edp0_on_dp1 = false,
-+	.imac5K_support = false,
- };
- 
- static int edp0_on_dp1_callback(const struct dmi_system_id *id)
-@@ -52,6 +54,12 @@ static int aux_hpd_discon_callback(const struct dmi_system_id *id)
  	return 0;
- }
  
-+static int imac5K_support_callback(const struct dmi_system_id *id)
-+{
-+	quirk_entries.imac5K_support = true;
-+	return 0;
-+}
+@@ -539,9 +541,11 @@ void etnaviv_iommu_global_fini(struct etnaviv_gpu *gpu)
+ 	struct etnaviv_drm_private *priv = gpu->drm->dev_private;
+ 	struct etnaviv_iommu_global *global = priv->mmu_global;
+ 
+-	if (!global)
++	if (!global || !gpu->mmu_global_ref)
+ 		return;
+ 
++	gpu->mmu_global_ref = false;
 +
- static const struct dmi_system_id dmi_quirk_table[] = {
- 	{
- 		.callback = aux_hpd_discon_callback,
-@@ -151,6 +159,27 @@ static const struct dmi_system_id dmi_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook 465 16 inch G11 Notebook PC"),
- 		},
- 	},
-+	{
-+		.callback = imac5K_support_callback,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,1"),
-+		},
-+	},
-+	{
-+		.callback = imac5K_support_callback,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,2"),
-+		},
-+	},
-+	{
-+		.callback = imac5K_support_callback,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "iMacPro1,1"),
-+		},
-+	},
- 	{}
- 	/* TODO: refactor this from a fixed table to a dynamic option */
- };
-@@ -162,6 +191,7 @@ void retrieve_dmi_info(struct amdgpu_display_manager *dm)
+ 	if (--global->use > 0)
+ 		return;
  
- 	dm->aux_hpd_discon_quirk = false;
- 	dm->edp0_on_dp1_quirk = false;
-+	dm->imac5K_support = false;
- 
- 	dmi_id = dmi_check_system(dmi_quirk_table);
- 
-@@ -176,6 +206,12 @@ void retrieve_dmi_info(struct amdgpu_display_manager *dm)
- 		dm->edp0_on_dp1_quirk = true;
- 		drm_info(dev, "support_edp0_on_dp1 attached\n");
- 	}
-+	if (quirk_entries.imac5K_support &&
-+	    !pci_is_thunderbolt_attached(dm->adev->pdev) &&
-+	    !dev_is_removable(&dm->adev->pdev->dev)) {
-+		dm->imac5K_support = true;
-+		drm_info(dev, "imac5K_support attached\n");
-+	}
- }
- EXPORT_IF_KUNIT(retrieve_dmi_info);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-index 225dfada4..158b3934e 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-@@ -711,6 +711,15 @@ bool resource_are_streams_timing_synchronizable(
- 				!= stream2->timing.pix_clk_100hz)
- 		return false;
- 
-+	if (stream1->ctx->dc->config.imac5K_support &&
-+			((stream1->signal == SIGNAL_TYPE_EDP &&
-+			  stream2->signal == SIGNAL_TYPE_DISPLAY_PORT &&
-+			  stream2->link->link_index == 1) ||
-+			 (stream2->signal == SIGNAL_TYPE_EDP &&
-+			  stream1->signal == SIGNAL_TYPE_DISPLAY_PORT
-+			  && stream1->link->link_index == 1)))
-+		return true;
-+
- 	if (stream1->clamping.c_depth != stream2->clamping.c_depth)
- 		return false;
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index d3c484f45..a0b746250 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -635,6 +635,8 @@ struct dc_config {
- 	struct spl_sharpness_range dcn_sharpness_range;
- 	struct spl_sharpness_range dcn_override_sharpness_range;
- 	bool no_native422_support;
-+	bool imac5K_support;
-+	bool imac5K_using_5K;
- };
- 
- enum visual_confirm {
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-index b0e91b321..09bcb1600 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-@@ -1510,6 +1510,8 @@ struct dp_trace {
- /* TODO - This is a temporary location for any new DPCD definitions.
-  * We should move these to drm_dp header.
-  */
-+/* Apple 5K iMac TCON, 1 drives the panel as two tiles */
-+#define DP_APPLE_5K_TILE_MODE				0x4F1
- #ifndef DP_LINK_SQUARE_PATTERN
- #define DP_LINK_SQUARE_PATTERN				0x10F
- #endif
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-index 8667252fd..1c3ec5a10 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-@@ -2657,7 +2657,8 @@ enum dc_status dce110_apply_ctx_to_hw(
- 	struct dce_hwseq *hws = dc->hwseq;
- 	struct dc_bios *dcb = dc->ctx->dc_bios;
- 	enum dc_status status;
--	unsigned int i;
-+	unsigned int i, n, enable_order[MAX_PIPES];
-+	int primary = -1, companion = -1;
- 	bool was_hpo_acquired = resource_is_hpo_acquired(dc->current_state);
- 	bool is_hpo_acquired = resource_is_hpo_acquired(context);
- 
-@@ -2665,6 +2666,32 @@ enum dc_status dce110_apply_ctx_to_hw(
- 	if (dc->config.use_pipe_ctx_sync_logic)
- 		reset_syncd_pipes_from_disabled_pipes(dc, context);
- 
-+	for (i = 0; i < dc->res_pool->pipe_count; i++) {
-+		struct pipe_ctx *pipe = &context->res_ctx.pipe_ctx[i];
-+
-+		enable_order[i] = i;
-+		if (!dc->config.imac5K_support || !pipe->stream ||
-+		    pipe->top_pipe || pipe->prev_odm_pipe)
-+			continue;
-+		if (pipe->stream->link->link_index == 0)
-+			primary = i;
-+		else if (pipe->stream->link->link_index == 1)
-+			companion = i;
-+	}
-+	if (companion >= 0 && primary > companion) {
-+		enable_order[companion] = primary;
-+		enable_order[primary] = companion;
-+	}
-+
-+	if (primary >= 0 && companion >= 0) {
-+		struct pipe_ctx *old = &dc->current_state->res_ctx.pipe_ctx[primary];
-+		struct dc_link *right = context->res_ctx.pipe_ctx[companion].stream->link;
-+
-+		if (!old->stream ||
-+		    pipe_need_reprogram(old, &context->res_ctx.pipe_ctx[primary]))
-+			right->link_state_valid = false;
-+	}
-+
- 	/* Reset old context */
- 	/* look up the targets that have been removed since last commit */
- 	hws->funcs.reset_hw_ctx_wrap(dc, context);
-@@ -2706,10 +2733,12 @@ enum dc_status dce110_apply_ctx_to_hw(
- 		dc->hwseq->funcs.setup_hpo_hw_control(dc->hwseq, is_hpo_acquired);
- 	}
- 
--	for (i = 0; i < dc->res_pool->pipe_count; i++) {
-+	for (n = 0; n < dc->res_pool->pipe_count; n++) {
- 		struct pipe_ctx *pipe_ctx_old =
--					&dc->current_state->res_ctx.pipe_ctx[i];
--		struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[i];
-+			&dc->current_state->res_ctx.pipe_ctx[enable_order[n]];
-+		struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[enable_order[n]];
-+
-+		i = enable_order[n];
- 
- 		if (pipe_ctx->stream == NULL)
- 			continue;
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-index 386bdb0f2..9817118c6 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-@@ -1210,7 +1210,11 @@ static bool detect_link_and_local_sink(struct dc_link *link,
- 				if (!link->dpcd_caps.set_power_state_capable_edp)
- 					link->wa_flags.dp_keep_receiver_powered = true;
- 			}
-+			if (dc->config.imac5K_support) {
-+				const uint8_t val = 1;
- 
-+				core_link_write_dpcd(link, DP_APPLE_5K_TILE_MODE, &val, 1);
-+			}
- 			sink_caps.transaction_type = DDC_TRANSACTION_TYPE_I2C_OVER_AUX;
- 			sink_caps.signal = SIGNAL_TYPE_EDP;
- 			break;
-@@ -1639,6 +1643,15 @@ bool link_detect(struct dc_link *link, enum dc_detect_reason reason)
- 	bool is_delegated_to_mst_top_mgr = false;
- 	enum dc_connection_type pre_link_type = link->type;
- 
-+	if (link->local_sink &&
-+			link->dc->config.imac5K_support &&
-+			link->local_sink->link->link_index == 1)
-+		return false;
-+
-+	if (reason == DETECT_REASON_BOOT && link->dc->config.imac5K_support &&
-+	    link->link_index == 1)
-+		msleep(100);
-+
- 	is_local_sink_detect_success = detect_link_and_local_sink(link, reason);
- 
- 	if (is_local_sink_detect_success && link->local_sink) {
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-index 1a5dca9d0..5875c9cf5 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-@@ -2086,6 +2086,9 @@ static enum dc_status enable_link_dp(struct dc_state *state,
- 			!link->dc->config.enable_dpia_pre_training)
- 		do_fallback = true;
- 
-+	if (link->dc->config.imac5K_support && link->link_index == 1)
-+		msleep(100);
-+
- 	/*
- 	 * Temporary w/a to get DP2.0 link rates to work with SST.
- 	 * TODO DP2.0 - Workaround: Remove w/a if and when the issue is resolved.
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-index 49521ac4b..e7ce8e903 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-@@ -53,6 +53,11 @@ void dpcd_write_rx_power_ctrl(struct dc_link *link, bool on)
- 	core_link_write_dpcd(link, DP_SET_POWER, &state,
- 						 sizeof(state));
- 
-+	if (on && link->dc->config.imac5K_support &&
-+	    link->connector_signal == SIGNAL_TYPE_EDP) {
-+		state = 1;
-+		core_link_write_dpcd(link, DP_APPLE_5K_TILE_MODE, &state, sizeof(state));
-+	}
- }
- 
- void dp_enable_link_phy(
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-index 3be36d106..0618333bb 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-@@ -1540,8 +1540,16 @@ static enum link_training_result dp_transition_to_video_idle(
- 		 */
- 		if (link->connector_signal != SIGNAL_TYPE_EDP && status == LINK_TRAINING_SUCCESS) {
- 			msleep(5);
--			if (!link->skip_fallback_on_link_loss)
-+			if (link->dc->config.imac5K_support && link->link_index == 1) {
-+				/* The 5K tile link only has to answer AUX */
-+				uint8_t lanes;
-+
-+				if (core_link_read_dpcd(link, DP_LANE0_1_STATUS,
-+							&lanes, 1) != DC_OK)
-+					status = LINK_TRAINING_LINK_LOSS;
-+			} else if (!link->skip_fallback_on_link_loss) {
- 				status = dp_check_link_loss_status(link, lt_settings);
-+			}
- 		}
- 		return status;
- 	}
--- 
-2.55.0
 
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
