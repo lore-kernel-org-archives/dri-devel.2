@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29916606A697
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD88606A334
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwD6URYP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSiMcqh6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D94010EBDB;
-	Mon, 21 Dec 2026 17:13:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 623A210EBDB
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A27D110F7B3;
+	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5308F10F7B3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CB08A621C7;
- Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A97A1F00AE9;
- Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 077F244F79;
+ Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B464F1F00AE9;
+ Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873211;
- bh=AEAO7zoCHcmxGlZmrHdTJJJwgGu/SQ08pJa9E/ndTa0=;
+ s=k20260515; t=1797873230;
+ bh=PVZIc3PsFBn300g9PpkNfSdmTarOeevp5xat3fcOkAU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=PwD6URYP/l5UE/X2HscouMlO+UN7Mln2QVhUnrjwIoweuhHa1d1c808I9NLdj7HsN
- 843isbfec3jVcsbEYCMvHEzXlPF/OY793COS4jFvchwC2Wrs0EqWpPl82A/TwsZW6U
- huzEZMk+K84nnRnMb0uHwYskCAr1BDAbRo+erBLb9YGiHels2WMSVkVLLHMRuco06D
- TTzSoYNPzB0w2YqXqUS8qovUUqsfPwXLH3lIg+5Ah8r0d9YSP5cups/emMjoBWv9po
- /d7iB+540rd0nethJdpcgHQgsh3nBCSapacUCGfF66CHdLt/8+VQAEPWDt3D9GalZO
- PvXPCMjgTExyQ==
+ b=SSiMcqh6cqwOTugk06804Ib2b2d7Pb1B/Bk/6k18pPJ/XQfCeX7K6x3QwlUdw5j5I
+ Mw+9HmS/F+D5q+FU8Cc5MQDGgqGv8wZHe2wfyauyIASjl6PDrKomrGzExpzEZLcMww
+ Y0F/Z0fSUiJO7UaZ5Iu47T23asd21FMTKBvezSqQHVEpj9gpeYCBi+PIUe7llk9dJD
+ urhHR78ImolsCzsKQWLPDTmWV36Zkv4nYY0rOAjLBLKJleIk0wEs3LVt8mDrY6ylrt
+ M2sk+ZOWS/00JXYv+7BbmrUUBSr9S3vDrVzVrVgjwp7BgQb4/DXI6q6xU2RJn3sY0g
+ Q6M31rKZ9aheg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthew Brost <matthew.brost@intel.com>,
- Maarten Lankhorst <dev@lankhorst.se>,
- Francois Dugast <francois.dugast@intel.com>,
- Sasha Levin <sashal@kernel.org>, airlied@gmail.com, daniel@ffwll.ch,
+Cc: Jasper Korten <jja2000@gmail.com>, Luca Weiss <luca.weiss@fairphone.com>,
+ Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
+ thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/xe: reference VM from PT BOs
-Date: Mon, 21 Dec 2026 11:48:44 -0500
-Message-ID: <20261221171316.1184659-9-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add AUO B140HAN04.0 panel
+ entry
+Date: Mon, 21 Dec 2026 11:48:54 -0500
+Message-ID: <20261221171316.1184659-19-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,323 +66,216 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matthew Brost <matthew.brost@intel.com>
+From: Jasper Korten <jja2000@gmail.com>
 
-[ Upstream commit b7368cd1cf22a38b67273acc77ec41ccb521ef09 ]
+[ Upstream commit 9125232bc2a5020710db1eadd21973757f740648 ]
 
-PT BOs share the VM's dma-resv and therefore must keep the VM alive
-until all PT BOs are destroyed.
- 
-Take a VM reference from PT BOs to ensure the shared dma-resv remains
-valid for the lifetime of the BOs. Scope the change to PT BOs rather
-than all kernel BOs to minimize risk and avoid extending VM lifetimes
-unnecessarily.
+Add an entry for the B140HAN04.0 eDP panel. It is found on the Samsung
+Galaxy Book2 Go.
 
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>
-Reviewed-by: Francois Dugast <francois.dugast@intel.com>
-Link: https://patch.msgid.link/20260925201526.1355279-2-matthew.brost@intel.com
+$ edid-decode /sys/class/drm/card0-eDP-1/edid
+
+00 ff ff ff ff ff ff 00 06 af a9 65 00 00 00 00
+28 20 01 04 a5 1f 11 78 02 9b 85 92 56 59 90 29
+20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 14 37 80 b8 70 38 24 40 10 10
+3e 00 35 ae 10 00 00 18 00 00 00 0f 00 00 00 00
+00 00 00 00 00 00 00 00 00 20 00 00 00 fe 00 41
+55 4f 0a 20 20 20 20 20 20 20 20 20 00 00 00 fe
+00 42 31 34 30 48 41 4e 30 34 2e 30 20 0a 00 ed
+
+Signed-off-by: Jasper Korten <jja2000@gmail.com>
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20261012-book2go-v1-1-7188e7ea7a15@fairphone.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `b7368cd1cf22` to the checked-out **Linux
-v7.3.6** tree. Xe page-table buffer objects borrow their VM’s
-`dma_resv`, but this tree takes a VM reference only for user buffer
-objects. TTM can still need the borrowed reservation during buffer
-destruction. The patch closes that lifetime gap with two matching
-condition changes. It applies cleanly, and the patched `xe_bo.o`
-compiled with Xe enabled.
+I recommend backporting this to 7.3.y. It is a one-line panel ID
+addition to an existing driver: no risk, and a real but small benefit.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/xe`, verb `reference`. A page-table
-buffer object (PT BO) should hold its VM alive. |
-| 1.2 Tags | `Signed-off-by: Matthew Brost <matthew.brost@intel.com>`.
-`Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>`. `Reviewed-by:
-Francois Dugast <francois.dugast@intel.com>`. The fourth and final
-trailer is the `Link` to the [original submission](https://patch.msgid.l
-ink/20260925201526.1355279-2-matthew.brost@intel.com). |
-| 1.3 Body | The author identifies a shared reservation whose owner can
-be released before its borrowers. The message gives no observed crash,
-stack trace, or affected release. |
-| 1.4 Hidden fix | The subject describes an ownership change. Its
-concrete purpose is to prevent a use-after-free of the shared
-reservation. |
+- **1.1 Subject.** Subsystem `drm/panel-edp`; verb "Add". The commit
+  adds a timing-table entry for the AUO B140HAN04.0 eDP panel.
+- **1.2 Tags.** Signed-off-by Jasper Korten (author), Signed-off-by Luca
+  Weiss (who submitted it), Reviewed-by and Signed-off-by Douglas
+  Anderson, Link to the lore thread. There are no Reported-by, Fixes or
+  Cc: stable tags.
+- **1.3 Body.** The panel ships in the Samsung Galaxy Book2 Go. The EDID
+  dump in the message gives manufacturer bytes `06 af` (AUO) and product
+  bytes `a9 65`, which is 0x65a9 little-endian. That matches the new
+  entry. The body describes no failure mode.
+- **1.4 Hidden fix?** Not a disguised fix. It is a hardware-enablement
+  table entry. Without it the driver still works, but it fires a
+  `WARN_ON` and falls back to conservative timings (Phase 2).
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/xe/xe_bo.c`, with two
-insertions and two deletions across two functions. |
-| 2.2 Before and after | `__xe_bo_create_locked()` extends `xe_vm_get()`
-to a VM-associated BO carrying `XE_BO_FLAG_PAGETABLE`.
-`xe_ttm_bo_destroy()` extends `xe_vm_put()` to exactly the same class.
-These are the normal creation and final destruction paths. |
-| 2.3 Mechanism | `xe_bo_is_user()` tests `XE_BO_FLAG_USER`. Xe creates
-its page tables as kernel BOs with the separate `XE_BO_FLAG_PAGETABLE`
-bit, so they missed the existing reference despite receiving
-`xe_vm_resv(vm)`. |
-| 2.4 Quality | The get and put are balanced. VM close releases its root
-and scratch page tables before dropping its own reference, which breaks
-the ownership cycle during normal teardown. The change adds no lock,
-allocation, or interface. A migration-initialization error path has a
-residual risk described in Phase 8. |
+- **2.1 Scope.** One line added in `drivers/gpu/drm/panel/panel-edp.c`,
+  in the static `edp_panels[]` table: `EDP_PANEL_ENTRY('A','U','O',0x65a
+  9,&delay_200_500_e50,"B140HAN04.0")`.
+- **2.2 Behaviour change.**
+  - Before: in `generic_edp_panel_probe()`, `find_edp_panel()` finds no
+    match. The driver hits `WARN_ON(!panel->detected_panel)` (a
+    backtrace), logs "Unknown panel AUO 0x65a9, using conservative
+    timings", and sets unprepare to 2000 ms and enable to 200 ms.
+  - After: the panel is recognised and uses the standard
+    `delay_200_500_e50` timings.
+- **2.3 Category.** Device ID / hardware table entry.
+- **2.4 Quality.** Obviously correct. The only matching criterion is AUO
+  product ID 0x65a9, and there is no existing 0x65a9 entry. Only this
+  exact panel is affected. One caveat from review: the timings were
+  copied from neighbouring AUO entries rather than taken from a
+  datasheet. The reviewer accepted that.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both user-only guards trace to `dd08ebf6c3525`, the
-initial Xe driver. Its original source already passed the VM reservation
-to kernel page-table BOs. Ancestry checks place it in v6.8-rc1, after
-v6.7, and in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes` trailer. Blame and
-inspection of `dd08ebf6c3525` establish the origin independently.
-`b06d47be7c831` subsequently documented the VM-reference ownership rule
-during the GPUVA conversion. |
-| 3.3 File history | Recent local changes include `448e76cbdc665` for
-eviction and `3516f3fae6be3` for an imported DMA-buffer reference.
-Neither changes the PT ownership guards. |
-| 3.4 Author | Local `MAINTAINERS` lists Matthew Brost as an Intel Xe
-maintainer. His path-limited history also includes Xe VM and eviction
-fixes. |
-| 3.5 Prerequisites | The flag, VM helpers, constructor, and destructor
-all exist locally. This was the first patch in its series and builds
-independently of the subsequent CPU-bind changes. |
+- **3.1 Blame.** The table and the generic `edp-panel` probe have been
+  in place for years. The neighbouring AUO 0x403d "B140HAN04.0" line
+  dates from 4d53cf8147950 (2023). There is no buggy commit as such.
+- **3.2 Fixes tag.** None, as expected for a table entry.
+- **3.3 File history.** Mainline v7.2..v7.3 took several similar entries
+  for this file (BOE NE140QDM-NX2, CMN N116BCP-EA2, Sharp LQ120P1JX51).
+  The commit itself is self-contained.
+- **3.4 People.** Author Jasper Korten and submitter Luca Weiss work on
+  postmarketOS / Qualcomm laptop support. Douglas Anderson, who reviewed
+  and applied it, maintains panel-edp.
+- **3.5 Dependencies.** None. It uses the existing macro and the
+  existing `delay_200_500_e50`.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the committed diff to
-**v8 01/24**. In v7, Dugast asked whether the author had observed a
-failure. Brost said he had not. Sashiko had flagged the lifetime issue,
-and he identified allocation failure during TTM reservation
-individualization as the UAF path. I found no patch-specific NAK or
-stable nomination in the retrieved review. [Reviewer’s
-question](https://lore.kernel.org/intel-xe/arZiVjq3XJHWFpyM@fdugast-
-desk/) · [Author’s reply](https://lore.kernel.org/intel-
-xe/aradAY+S0rWaAsen@gsse-cloud1.jf.intel.com/) |
-| 4.2 Participants | `b4 dig -w` returned Brost, the `intel-xe` list,
-Lankhorst, and Dugast. Dugast reviewed this patch individually.
-Lankhorst reviewed the series and reported running an earlier revision.
-[Series review](https://lore.kernel.org/intel-
-xe/f8917e0b-35e7-4462-8742-b0face89a7e6@lankhorst.se/) |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-author’s reply documents a static finding. No affected-user count, crash
-report, or runtime reproduction was verified. |
-| 4.4 Series and tests | The cover letter says v7 replaced an earlier
-asynchronous VM-put design with PT-held references. Patchwork’s latest
-listed revision, 10, contains the submitted v8 patch. Series KUnit and
-Xe BAT passed. Full Xe CI failed, including `xe_vm@bind-array-enobufs`
-on three platforms and a cursor-suspend abort. The reports do not
-attribute those failures to patch 1. [Cover
-letter](https://lore.kernel.org/intel-
-xe/20260925201526.1355279-1-matthew.brost@intel.com/) · [Patchwork
-revisions and CI](https://patchwork.freedesktop.org/series/149888/) |
-| 4.5 Stable discussion | **Unverified.** The stable archive returned
-HTTP 403 for subject and bug-description searches. Mirror attempts
-returned an access challenge or errors. Public search yielded no stable-
-specific discussion I could verify. |
+- **4.1 Thread.** `b4 dig` found v1 [PATCH 1/3] of the series "Support
+  for the Samsung Galaxy Book2 Go (SC7280)". The other two patches add
+  the dt-binding and the DTS. There is only one revision.
+  - Doug Anderson gave Reviewed-by and applied it to drm-misc-next.
+  - He asked whether the timings came from a datasheet. Luca said they
+    were copied from the surrounding entries.
+  - No NAKs and no stable discussion.
+- **4.2 Recipients.** The dri-devel and panel maintainers and the linux-
+  arm-msm and devicetree lists were included.
+- **4.3 Bug report.** None. It is a hardware-enablement submission.
+- **4.4 Series.** Patches 2/3 and 3/3 (binding and DTS) are separate.
+  The panel entry does not depend on them.
+- **4.5 Stable discussion.** None found in the thread.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two changed functions are
-`__xe_bo_create_locked()` and `xe_ttm_bo_destroy()`. |
-| 5.2 Callers | The constructor has five direct local callers:
-`xe_bo_create_locked()`, `xe_bo_create_novm()`, `xe_bo_create_user()`,
-`xe_bo_create_pin_range_novm()`, and
-`xe_bo_create_pin_map_at_aligned()`. Page-table creation uses the last
-of these through `xe_bo_create_pin_map()`. `xe_bo_init_locked()`
-registers the destructor with TTM and also calls it directly on a
-placement error. |
-| 5.3 Callees and ownership | `ttm_bo_init_reserved()` stores the
-supplied reservation pointer. On final release,
-`ttm_bo_individualize_resv()` copies fences before switching the BO to
-its private reservation. If the copy returns `-ENOMEM`, the BO retains
-the external pointer. TTM’s delayed-delete worker uses `bo->base.resv`.
-Meanwhile, final `drm_gpuvm_put()` releases the GEM object that owns the
-VM reservation. [TTM release and delayed deletion](/home/sasha/linux-
-cve/drivers/gpu/drm/ttm/ttm_bo.c:193) · [Fence-copy
-failure](/home/sasha/linux-cve/drivers/dma-buf/dma-resv.c:521) · [GPUVM
-reservation release](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_gpuvm.c:1158) |
-| 5.4 Reachability | The render-node VM-create ioctl allocates a root PT
-through `xe_vm_create()` and `xe_pt_create()`. VM destruction releases
-the tree through `xe_vm_close_and_put()`. Local DRM `fdinfo` accounting
-can independently hold a GEM reference to a client PT BO while accessing
-its reservation. Thus dropping the VM’s reference to a PT need not
-finish the BO’s lifetime. [PT allocation and accounting
-registration](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_pt.c:122) ·
-[Accounting reference](/home/sasha/linux-
-cve/drivers/gpu/drm/xe/xe_drm_client.c:238) · [VM
-teardown](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_vm.c:1990) |
-| 5.5 Similar patterns | User BOs already use paired VM references. The
-migration PT BO also carries the page-table flag and a VM. Display page
-tables use a no-VM constructor, so the non-null guard excludes them. |
+- **5.1–5.3.** The entry is consumed by `find_edp_panel()`, called from
+  `generic_edp_panel_probe()` during probe of `edp-panel`-compatible
+  nodes on the DP AUX bus.
+- **5.4 Reachability.** Boot-time probe on DT-based machines with this
+  panel. It is not reachable from userspace.
+- **5.5 Similar patterns.** This is the routine pattern for this file;
+  many sibling entries have been added the same way.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree (v7.3.6)
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both original guards are present. [Destruction
-guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:1979) ·
-[Creation guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:2666)
-|
-| 6.2 Application | `git apply --check --verbose` accepted both hunks
-with line offsets only. I applied the patch to an isolated source copy,
-verified that the build input differed from `HEAD` only at the two
-guards, and compiled `drivers/gpu/drm/xe/xe_bo.o` with
-`CONFIG_DRM_XE=y`. |
-| 6.3 Related fixes | Local `24a22fb3c7314` orders contested VMA removal
-before page-table destruction. It addresses a separate teardown hazard
-and leaves BO-to-VM reference ownership unchanged. I found no equivalent
-fix in the local code. |
+- **6.1 Code present?** Yes. The table, the `WARN_ON` fallback and
+  `delay_200_500_e50` are all present, and 0x65a9 is absent. The
+  upstream commit 9125232bc2a50 is not in HEAD (it went in through drm-
+  next-2026-10-21).
+- **6.2 Applies?** `git apply --check` and `patch --dry-run` both
+  succeed cleanly.
+- **6.3 Already fixed?** No. There have been no panel-edp changes in
+  v7.3..v7.3.6.
+- **Caveat:** the Galaxy Book2 Go DTS (`sc7280-samsung-galaxy-
+  book2-go.dts`) is not in this tree, and was not in the linus-next ref
+  I checked. In 7.3.y the entry only helps users with an out-of-tree DT
+  for this laptop, or other machines using the same panel.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is Intel Xe GPU memory
-management. Exposure is specific to systems using the driver. |
-| 7.2 Activity | The latest 20 path-limited local Xe commits include
-page-fault, eviction, VM teardown, and runtime-PM fixes. The subsystem
-is active, while blame establishes that these particular guards are
-longstanding. |
+- **7.1** DRM panel driver: peripheral, but widely used on
+  ARM/Chromebook/WoA laptops.
+- **7.2** Very active, with frequent table additions.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems running `CONFIG_DRM_XE` on supported
-hardware. The additional `fdinfo` path requires `CONFIG_PROC_FS`. The
-workspace’s existing `.config` disables Xe, so I enabled it in the
-isolated build. |
-| 8.2 Trigger | The author’s TTM path requires a failed fence-copy
-allocation and BO cleanup that outlives the reservation owner. VM
-creation and destruction are available to users with render-node access.
-Trigger frequency and deliberate unprivileged reproduction are
-unverified. |
-| 8.3 Severity | **HIGH.** A stale `dma_resv` can be accessed by kernel
-BO cleanup. The pointer lifetime and failure branch are verified in
-source. No resulting panic or privilege escalation was demonstrated. |
-| 8.4 Trade-off | **High benefit, low overall backport risk.** Two
-balanced checks protect an existing memory-safety boundary. One concrete
-caveat is `xe_migrate_init()`. If migration queue creation fails after
-`m->pt_bo` allocation, its error exit closes the VM before the normal BO
-cleanup action has been registered. That already-retained BO can retain
-a VM reference as well after this patch. Normal migration teardown drops
-the BO before closing the VM. [Migration initialization and
-unwind](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_migrate.c:477) ·
-[Normal migration cleanup](/home/sasha/linux-
-cve/drivers/gpu/drm/xe/xe_migrate.c:104) |
+- **8.1 Who:** users with an AUO 0x65a9 panel on DT-based systems.
+- **8.2 Trigger:** every boot on that hardware.
+- **8.3 Severity:** LOW–MEDIUM.
+  - A `WARN_ON` backtrace on every boot, which would panic a system
+    running with `panic_on_warn`.
+  - Slower panel power sequencing (2 s unprepare, 200 ms enable).
+  - The display otherwise works.
+- **8.4 Risk/benefit:** the risk is close to zero, since only one panel
+  ID is affected and the change is a single data line. The benefit is
+  small but real, so the trade-off is favourable.
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-**9.1 Record:** The case for backporting rests on a verified ownership
-gap, a TTM error path that preserves the borrowed pointer, and a
-matching get/put pair that applies and builds independently. The
-counterweights are VM retention on the migration-init error path and
-mixed series-wide CI. An isolated hardware test, observed crash
-frequency, CI failure attribution, and stable-list discussion remain
-unverified.
+**For:**
+- It falls in the device-ID / hardware-table exception.
+- One line, data only.
+- Reviewed and applied by the subsystem maintainer.
+- Applies cleanly.
+- Removes a boot-time `WARN_ON` splat and the conservative-timing
+  fallback.
 
-**9.2 Record:**
+**Against:**
+- No functional breakage without it.
+- The timings are copied from neighbouring entries, not from a
+  datasheet.
+- The machine's DTS is not in 7.3.y.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The paired lifetime change
-follows the existing user-BO rule, compiles locally, and received two
-reviews and series-level testing. Targeted runtime coverage remains
-unverified. |
-| Fixes a real bug affecting users | **PASS.** Render-client page tables
-share the reservation, and the local tree permits their BO lifetime to
-extend beyond VM close. |
-| Important issue | **PASS.** Kernel use-after-free risk in reservation
-handling. |
-| Small and contained | **PASS.** Two changed predicates in one driver
-file. |
-| No new features or APIs | **PASS.** Only internal reference ownership
-changes. |
-| Applies to the local tree | **PASS.** Both hunks apply cleanly and the
-affected object builds. |
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Real issue: PASS (`WARN_ON` and suboptimal timings on real hardware).
+3. Importance: PASS through the device-ID exception, though it is not a
+   crash fix.
+4. Small: PASS (+1 line).
+5. No new API: PASS.
+6. Applies: PASS.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-memory-safety fix.
+**Exception category:** device/panel ID addition to an existing driver.
 
-**9.4 Record:** Backport `b7368cd1cf22` by itself to this tree. The
-later CPU-bind and migration-queue features are unnecessary for the fix.
-
-### Verification
-
-- **Phase 1.** Matched the supplied subject and blob IDs to the upstream
-  Git object. Read the complete message and all four trailers.
-- **Phase 2.** Checked `git show --numstat`, both diff hunks, the flag
-  definitions, the creation error exits, and the final destructor.
-- **Phase 3.** Ran range-limited blame, inspected the original Xe and
-  GPUVA commits, tested release ancestry with `git merge-base --is-
-  ancestor`, and searched file and author history with paths restricted
-  to Xe.
-- **Phase 4.** Ran `b4 dig -c` and `-w`. The `-a` searches timed out.
-  Recovered the v7 review from b4’s archive cache and the v8 thread from
-  lore’s mbox. Cross-checked the latest listed revision using
-  Patchwork’s series page and v1.0 API after its v1.2 endpoint returned
-  404. Read the KUnit, BAT, and full-CI reports. Stable-archive access
-  failures are recorded in step 4.5.
-- **Phase 5.** Semcode was unavailable. Traced the constructors,
-  callback registration, render ioctls, client accounting, TTM fence
-  copy and delayed deletion, and GPUVM GEM-object release directly in
-  the checkout.
-- **Phase 6.** Checked the tag, Makefile version, local source against
-  `HEAD`, candidate ancestry, nearby fixes, and clean patch application.
-  Verified the isolated build input and confirmed both affected
-  functions in the compiled object.
-- **Phase 7.** Checked Xe’s Kconfig, `MAINTAINERS`, and the latest 20
-  local subsystem commits.
-- **Phase 8.** Inspected render permissions, accounting configuration,
-  VM-close ordering, and migration allocation, cleanup registration, and
-  error exits. `/dev/dri` was absent, so there was no local hardware
-  run.
-- **Phase 9.** Compared these findings with the [checked-out stable
-  kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7). The recommendation relies on the local code and
-  verified patch behavior.
+## Verification
+- [Phase 1] Decoded the EDID: bytes 8–11 are `06 af a9 65`, giving AUO
+  and product 0x65a9, which matches the entry.
+- [Phase 2] Read `generic_edp_panel_probe()`: an unknown panel triggers
+  `WARN_ON`, `dev_warn` and `panel_edp_set_conservative_timings()`
+  (unprepare 2000 ms, enable 200 ms).
+- [Phase 2] `grep -c 0x65a9` returns 0, so there is no duplicate or
+  conflicting ID.
+- [Phase 3] `git show 9125232bc2a50`: one file, one line added. `git
+  describe --contains` gives drm-next-2026-10-21. `merge-base --is-
+  ancestor` shows it is not in HEAD.
+- [Phase 3] `git log v7.2..v7.3.6` on the file shows the precedent of
+  similar ID additions in mainline. There are none in v7.3..v7.3.6.
+- [Phase 4] `b4 dig -a`: single v1, patch 1/3 of the Galaxy Book2 Go
+  series. The saved mbox shows Doug Anderson's Reviewed-by and the
+  "pushed to drm-misc-next" note, plus Luca confirming the timings were
+  copied from nearby entries. No NAKs.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` and `patch
+  --dry-run` succeed.
+- [Phase 6] The Book2 Go DTS is absent from this tree and from the
+  an/linus-next ref.
+- UNVERIFIED: whether other shipping devices use AUO panel 0x65a9.
+- UNVERIFIED: whether the copied 50 ms enable delay is within the
+  panel's spec (no datasheet).
 
 **YES**
 
- drivers/gpu/drm/xe/xe_bo.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 2d3c9a1080256..f1cf758bce272 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1976,7 +1976,7 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
- 		xe_drm_client_remove_bo(bo);
- #endif
- 
--	if (bo->vm && xe_bo_is_user(bo))
-+	if (bo->vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
- 		xe_vm_put(bo->vm);
- 
- 	if (bo->parent_obj)
-@@ -2674,7 +2674,7 @@ __xe_bo_create_locked(struct xe_device *xe,
- 	 * by having all the vm's bo refereferences released at vm close
- 	 * time.
- 	 */
--	if (vm && xe_bo_is_user(bo))
-+	if (vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
- 		xe_vm_get(vm);
- 	bo->vm = vm;
- 
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index b9fe9a3c10fea..f83b93a1a414b 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -1987,6 +1987,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x635c, &delay_200_500_e50, "B116XAN06.3"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x639c, &delay_200_500_e50, "B140HAK02.7"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x643d, &delay_200_500_e50, "B140HAN06.4"),
++	EDP_PANEL_ENTRY('A', 'U', 'O', 0x65a9, &delay_200_500_e50, "B140HAN04.0"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x67a8, &delay_200_500_e200, "B140XTK02.4"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x723c, &delay_200_500_e50, "B140XTN07.2"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x73aa, &delay_200_500_e50, "B116XTN02.3"),
 -- 
 2.53.0
 
