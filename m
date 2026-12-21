@@ -2,47 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FB1606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:30:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNSCt4xP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB63606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:30:39 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BCAFF10F6B5;
-	Mon, 21 Dec 2026 14:30:04 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D52DD10F6BA
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:29:58 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F1A7161EF8;
- Mon, 21 Dec 2026 14:29:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46E731F000DA;
- Mon, 21 Dec 2026 14:29:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797863397;
- bh=jb5UXe3dI+EmSNTloR4E6O1/v9JBNz6pdmsHXE5EJRc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gNSCt4xPeiH3fPINihCgZWyTv9IvnR/Nipjd4TJZMJ9XCgXjsMKuZJarHwYujiwtX
- //PdiAgdBWySNKJl5wOtXObJGgJOxC6e71howyIuJ54C580HbLGUKNAhPCd1PiBrdn
- +mRxqC9CZFn44CI7ridf26i8guvQqOF7qNScr+j8Homhm7ZkHny8CxrbC2n7K+tdUc
- DbKdHD3RDYgwUvuQz5AU4w9niiSXzHuu7rOa136G6y5J8vEdW4RMxPeyjRG2r7kYUD
- PbLo23XH1PQpNlJ8bEJVmhCGE9P3CXLmDPaKv25Y+NpuByr3X2RY30CAPejikbZFFx
- HKBgNOsS71XrA==
-Message-ID: <sashiko-outbox-281806@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/9] drm/msm/hdmi_phy_eliza: Add support for
- Synopsys-based HDMI phy on Eliza
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-7-cc003c7f5175@oss.qualcomm.com>
-References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-7-cc003c7f5175@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 043E910F6BA;
+	Mon, 21 Dec 2026 14:30:39 +0000 (UTC)
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5ADA310E308
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:30:37 +0000 (UTC)
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.63])
+ by APP-03 (Coremail) with SMTP id rQCowADHUFwGOClrBT+VAA--.2491S2;
+ Mon, 21 Dec 2026 22:30:30 +0800 (CST)
+Message-ID: <402638679fc4936743e6ae3b493f0c8907d8850f.camel@iscas.ac.cn>
+Subject: Re: [PATCH 3/3] drm/panel: feixin-k101-im2ba02: Inline init sequence
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Michail Tatas <michail.tatas@gmail.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Douglas Anderson <dianders@chromium.org>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 	dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 22:30:29 +0800
+In-Reply-To: <20261221140439.916486-4-michail.tatas@gmail.com>
+References: <20261221140439.916486-1-michail.tatas@gmail.com>
+ <20261221140439.916486-4-michail.tatas@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:29:56 +0000
+X-CM-TRANSID: rQCowADHUFwGOClrBT+VAA--.2491S2
+X-Coremail-Antispam: 1UD129KBjvAXoWfKryxKr4UCrWxJw18ur4fuFg_yoW8try7Ko
+ WfArWUt3WSk34jqw4ftr97J3y7GFWIvrn0k34vyr43Cr4j9FZ5Gr1Sg34jvr1kG34F9ry8
+ ury29F4fZa4j9F1kn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+ AaLaJ3UjIYCTnIWjp_UUUY37k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
+ x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
+ 1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0
+ I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+ 8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+ 64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8Jw
+ Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l
+ c7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
+ 1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
+ 14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
+ IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
+ 87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73Uj
+ IFyTuYvjxUqVcEUUUUU
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,377 +60,595 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] drm/msm/hdmi: premature platform_set_drvdata() in
-  msm_hdmi_phy_probe()
-- [High] drm/msm/hdmi: 64-bit truncation in DIV_ROUND_UP_ULL() and gcd()
-- [High] drm/msm/hdmi: wrong tx_clk_div and rxvcosel in
-  hdmi_eliza_pll_calculator()
-- [High] drm/msm/hdmi: unclocked PHY MMIO access in Eliza PLL clk_ops
-  callbacks
-- [High] drm/msm/hdmi: unconfigured PLL enabled during clk_set_parent()
-  on Eliza
-- [Medium] drm/msm/hdmi: inverted vco_freq band in
-  hdmi_eliza_pll_calculator()
-- [Medium] drm/msm/hdmi: erroneous mpll_lut[] entries for 25.2 MHz and
-  27.027 MHz
-- [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() discards SRAM and TX poll
-  timeouts
-- [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() resets PHY without
-  clearing pll->rate
-- [Low] drm/msm/hdmi: duplicate platform_set_drvdata() call in
-  msm_hdmi_phy_probe()
-- [Low] drm/msm/hdmi: parent Eliza hdmipll to 19.2 MHz xo instead of
-  38.4 MHz ref
---
-
-commit bb8ae97e9fb3cb64274aaf0d3f208440ad1ca43a
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-drm/msm/hdmi_phy_eliza: Add support for Synopsys-based HDMI phy on Eliza
-
-This commit adds the Synopsys-based HDMI PHY and PLL driver for the Qualcomm
-Eliza SoC, along with its register definitions and probe-time MMIO and
-drvdata plumbing.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hd=
-mi/hdmi_phy.c
-> index 416df0c11f0b4..fc46f958c98ba 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-
-[ ... ]
-
-> @@ -197,6 +203,9 @@ static int msm_hdmi_phy_probe(struct platform_device =
-*pdev)
->  	if (ret)
->  		goto err_pm_disable;
+=E5=9C=A8 2026-12-21=E4=B8=80=E7=9A=84 16:04 +0200=EF=BC=8CMichail Tatas=E5=
+=86=99=E9=81=93=EF=BC=9A
+> Replace the init command table with an init function. Use
+> mipi_dsi_dcs_set_tear_on_multi() for the tear-on command and drop the
+> timed_cmds array. While at it, use lower case hex consistently.
+>=20
+> Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
+> ---
+>  .../gpu/drm/panel/panel-feixin-k101-im2ba02.c | 483 +++++++++---------
+>  1 file changed, 234 insertions(+), 249 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c b/drivers/=
+gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> index 982e1e391e67..5d56567c0a17 100644
+> --- a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> +++ b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> @@ -12,7 +12,7 @@
+>  #include <drm/drm_modes.h>
+>  #include <drm/drm_panel.h>
 > =20
-> +	/* PLL clock ops need drvdata, including during clock registration */
-> +	platform_set_drvdata(pdev, phy);
-> +
->  	ret =3D msm_hdmi_phy_pll_init(pdev, phy->cfg->type);
->  	if (ret) {
->  		DRM_DEV_ERROR(dev, "couldn't init PLL\n");
-
-[Severity: Low]
-This is a duplicate call: commit "drm/msm/hdmi: Add HDMI for Eliza SoC"
-already added platform_set_drvdata(pdev, phy) right after
-pm_runtime_enable(&pdev->dev) in msm_hdmi_phy_probe().
-
-> @@ -206,8 +215,6 @@ static int msm_hdmi_phy_probe(struct platform_device =
-*pdev)
+> -#define K101_IM2BA02_INIT_CMD_LEN	2
+> +#include <video/mipi_display.h>
 > =20
->  	msm_hdmi_phy_resource_disable(phy);
+>  static const char * const regulator_names[] =3D {
+>  	"dvdd",
+> @@ -33,279 +33,270 @@ static inline struct k101_im2ba02 *panel_to_k101_im=
+2ba02(struct drm_panel *panel
+>  	return container_of(panel, struct k101_im2ba02, panel);
+>  }
 > =20
-> -	platform_set_drvdata(pdev, phy);
+> -struct k101_im2ba02_init_cmd {
+> -	u8 data[K101_IM2BA02_INIT_CMD_LEN];
+> -};
 > -
->  	return 0;
-
-[Severity: High]
-Does publishing phy via platform_set_drvdata() before msm_hdmi_phy_pll_init=
-()
-and msm_hdmi_phy_resource_disable() complete introduce a use-after-free race
-with msm_hdmi_get_phy()?
-
-msm_hdmi_get_phy() reads platform_get_drvdata(phy_pdev) without holding
-device_lock() and treats any non-NULL pointer as a fully probed PHY.  If
-msm_hdmi_phy_pll_init() fails, device_unbind_cleanup() frees the
-devm-allocated phy before clearing drvdata:
-
-CPU0                              CPU1
-msm_hdmi_phy_probe()
-  platform_set_drvdata(pdev, phy)
-  msm_hdmi_phy_pll_init() fails
-  return ret
-  device_unbind_cleanup()
-                                  msm_hdmi_get_phy()
-                                    hdmi->phy =3D platform_get_drvdata(...)
-    devres_release_all(dev)
-      kfree(phy) / iounmap(mmio)
-    dev_set_drvdata(dev, NULL)
-                                  ...
-                                  hdmi_eliza_phy_init(hdmi->phy, ...)
-                                    <-- use-after-free
-
-Even when probe succeeds, a concurrent msm_hdmi_get_phy() can observe phy
-before msm_hdmi_pll_eliza_init() initializes phy->pll_hw, causing a NULL
-pointer dereference in hdmi_eliza_phy_deinit().  Passing struct hdmi_phy *
-into msm_hdmi_phy_pll_init() and storing it in struct hdmi_pll_eliza would
-allow keeping a single platform_set_drvdata() at the end of probe.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c b/drivers/gpu/drm/=
-msm/hdmi/hdmi_phy_eliza.c
-> new file mode 100644
-> index 0000000000000..17a94d990d79c
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c
-
-[ ... ]
-
-> +static const struct hdmi_pll_eliza_mpll mpll_lut[] =3D {
-> +	{ 25200000, { MPLL(0xb0, 0xe525, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
-> +	{ 27000000, { MPLL(0xc0, 0x8000, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
-> +	{ 27027000, { MPLL(0xc0, 0x9ccc, 4, 1, 5, 2, 0, 3, 0xb, 0x12) }, },
-
-[Severity: Medium]
-Are the mpll_lut[] divider parameters for 25200000 Hz and 27027000 Hz
-correct?
-
-For 27027000 Hz, remainder is 4 with denominator 1 (violating remainder <
-denominator); exact 27.027 MHz requires denominator 5 (0x9ccc + 4/5),
-otherwise hdmi_eliza_pll_vco_freq() evaluates to 27027011 Hz.  For 25200000
-Hz, multiplier 0xb0 and quotient 0xe525 produce 25174822 Hz (640x480@59.94H=
-z,
-roughly 1000 ppm off and outside HDMI +/-500 ppm tolerance) instead of
-25200000 Hz (multiplier 0xb2, quotient 0).
-
-[ ... ]
-
-> +	/* expon =3D floor(log2(4.999999e9/base_rate)) */
-> +	utemp =3D 4.999999e9;
-> +
-> +	utemp =3D div64_u64(utemp, base_rate);
-> +	expon =3D fls64(utemp) - 1;
-> +	if (expon >=3D 0)
-> +		vco_freq =3D base_rate * (1UL << expon);
-> +	else
-> +		vco_freq =3D base_rate >> 1;
-
-[ ... ]
-
-> +	/* f_rx_vco =3D bit_rate * 2**floor(log2(6e9/bit_rate)); */
-> +	utemp =3D 6e9;
-> +	f_rx_vco =3D DIV64_U64_ROUND_UP(utemp, bit_rate);
-> +	f_rx_vco =3D ilog2(f_rx_vco);
-> +	f_rx_vco =3D bit_rate * (1UL << f_rx_vco);
-> +
-> +	utemp =3D 4e9;
-> +	if (f_rx_vco < utemp)
-> +		f_rx_vco *=3D 2;
-> +
-> +	utemp =3D 5e9;
-> +	if (f_rx_vco > utemp)
-> +		cfg->rxvcosel =3D 4;
-> +	else
-> +		cfg->rxvcosel =3D 3;
-
-[ ... ]
-
-> +	/* aux1 =3D ref_clk_int * bit_rate_divider */
-> +	aux1 =3D ref_clk_int * bit_rate_divider;
-
-[ ... ]
-
-> +	if (aux2 =3D=3D 0) {
-> +		cfg->remainder =3D 0;
-> +		cfg->denominator =3D 1;
-> +	} else {
-> +		cfg->remainder =3D DIV_ROUND_UP_ULL(aux2, gcd(aux1, aux2));
-> +		cfg->denominator =3D DIV_ROUND_UP_ULL(aux1, gcd(aux1, aux2));
-> +	}
-
-[Severity: High]
-Can DIV_ROUND_UP_ULL() truncate gcd(aux1, aux2) to 32 bits here?
-
-aux1 is 38400000000ULL (> U32_MAX), and DIV_ROUND_UP_ULL() expands to
-do_div(), which casts its divisor to uint32_t even on 64-bit arm64.  For
-non-LUT modes whose reduced fractional denominator is 3 or 5 (such as
-25.175 MHz VGA, where gcd(aux1, aux2) is 12800000000), the divisor is
-silently truncated to 32 bits, programming remainder/denominator as 6/12
-instead of 1/3.
-
-On 32-bit builds, gcd() also takes unsigned long and truncates 36-bit aux1
-and aux2 for all fractional rates, and DIV_ROUND_UP_ULL() evaluates
-gcd(aux1, aux2) four times.  Dropping the redundant bit_rate_divider =3D 10=
-00
-scaling from aux1 and aux2 (or storing a 64-bit GCD once and using
-div64_u64()) avoids both truncations and the repeated calls.
-
-> +	/* tx_clk_div =3D log2(round(vco_freq/base_rate) * 2) */
-> +	utemp =3D DIV64_U64_ROUND_UP(vco_freq, base_rate);
-> +	cfg->tx_clk_div =3D ilog2(utemp * 2);
-
-[Severity: High]
-Does DIV64_U64_ROUND_UP() miscompute cfg->tx_clk_div for non-LUT rates at or
-above 500 MHz?
-
-For rates in [500 MHz, 600 MHz] (such as 593.407 MHz for 4K@59.94Hz), expon
-is -1 and vco_freq is base_rate >> 1, so DIV64_U64_ROUND_UP(vco_freq,
-base_rate) rounds 0.5 up to 1 and sets cfg->tx_clk_div to 1 instead of 0 (as
-used by the 594 MHz mpll_lut[] entry), halving the output pixel clock.
-Setting cfg->tx_clk_div =3D expon + 1 handles all bands.
-
-Earlier in this function, f_rx_vco also uses DIV64_U64_ROUND_UP(utemp,
-bit_rate) instead of floor division (div64_u64()).  For non-LUT rates in
-[400 MHz, 500 MHz], 6e9 / bit_rate lies in [1.2, 1.5] and rounds up to 2,
-doubling f_rx_vco and selecting cfg->rxvcosel =3D 4 instead of 3 (contradic=
-ting
-the 495 MHz mpll_lut[] entry).
-
-> +	utemp =3D 3.389e9;
-> +	utemp2 =3D 5e9;
-> +	if (vco_freq <=3D utemp) {
-> +		cfg->vco_freq =3D 2;
-> +	} else if (vco_freq < utemp2) {
-> +		cfg->vco_freq =3D 3;
-> +	} else {
-
-[Severity: Medium]
-Is the cfg->vco_freq band selection inverted here?
-
-Every entry in mpll_lut[] with VCO <=3D 3.389 GHz (72 MHz, 74.25 MHz, 82.5 =
-MHz,
-etc.) uses vco_freq =3D 3, and every entry above 3.389 GHz (90 MHz, 198 MHz,
-etc.) uses vco_freq =3D 2.  This inversion writes the wrong band into
-REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0 on every non-LUT rate and accounts for
-the FIXME comment above it.
-
-[ ... ]
-
-> +static int hdmi_eliza_pll_prepare(struct clk_hw *hw)
+> -static const struct k101_im2ba02_init_cmd k101_im2ba02_init_cmds[] =3D {
+> +static void k101_im2ba02_init(struct mipi_dsi_multi_context *ctx)
 > +{
-> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
-> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
-> +	unsigned long rate;
-> +	int ret;
+>  	/* Switch to page 0 */
+> -	{ .data =3D { 0xE0, 0x00 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x00);
+> =20
+>  	/* Seems to be some password */
+> -	{ .data =3D { 0xE1, 0x93} },
+> -	{ .data =3D { 0xE2, 0x65 } },
+> -	{ .data =3D { 0xE3, 0xF8 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe1, 0x93);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe2, 0x65);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe3, 0xf8);
+> =20
+>  	/* Lane number, 0x02 - 3 lanes, 0x03 - 4 lanes */
+> -	{ .data =3D { 0x80, 0x03 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x80, 0x03);
+> =20
+>  	/* Sequence control */
+> -	{ .data =3D { 0x70, 0x02 } },
+> -	{ .data =3D { 0x71, 0x23 } },
+> -	{ .data =3D { 0x72, 0x06 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x70, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x71, 0x23);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x72, 0x06);
+> =20
+>  	/* Switch to page 1 */
+> -	{ .data =3D { 0xE0, 0x01 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x01);
+> =20
+>  	/* Set VCOM */
+> -	{ .data =3D { 0x00, 0x00 } },
+> -	{ .data =3D { 0x01, 0x66 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x01, 0x66);
+>  	/* Set VCOM_Reverse */
+> -	{ .data =3D { 0x03, 0x00 } },
+> -	{ .data =3D { 0x04, 0x25 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x03, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x04, 0x25);
+> =20
+>  	/* Set Gamma Power, VG[MS][PN] */
+> -	{ .data =3D { 0x17, 0x00 } },
+> -	{ .data =3D { 0x18, 0x6D } },
+> -	{ .data =3D { 0x19, 0x00 } },
+> -	{ .data =3D { 0x1A, 0x00 } },
+> -	{ .data =3D { 0x1B, 0xBF } }, /* VGMN =3D -4.5V */
+> -	{ .data =3D { 0x1C, 0x00 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x17, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x18, 0x6d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x19, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1a, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1b, 0xbf); /* VGMN =3D -4.5V */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1c, 0x00);
+> =20
+>  	/* Set Gate Power */
+> -	{ .data =3D { 0x1F, 0x3E } }, /* VGH_R =3D 15V */
+> -	{ .data =3D { 0x20, 0x28 } }, /* VGL_R =3D -11V */
+> -	{ .data =3D { 0x21, 0x28 } }, /* VGL_R2 =3D -11V */
+> -	{ .data =3D { 0x22, 0x0E } }, /* PA[6:4] =3D 0, PA[0] =3D 0 */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1f, 0x3e); /* VGH_R =3D 15V */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x20, 0x28); /* VGL_R =3D -11V */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x21, 0x28); /* VGL_R2 =3D -11V */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x22, 0x0e); /* PA[6:4] =3D 0, PA[0] =
+=3D 0 */
+> =20
+>  	/* Set Panel */
+> -	{ .data =3D { 0x37, 0x09 } }, /* SS =3D 1, BGR =3D 1 */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x37, 0x09); /* SS =3D 1, BGR =3D 1 *=
+/
+> =20
+>  	/* Set RGBCYC */
+> -	{ .data =3D { 0x38, 0x04 } }, /* JDT =3D 100 column inversion */
+> -	{ .data =3D { 0x39, 0x08 } }, /* RGB_N_EQ1 */
+> -	{ .data =3D { 0x3A, 0x12 } }, /* RGB_N_EQ2 */
+> -	{ .data =3D { 0x3C, 0x78 } }, /* set EQ3 for TE_H */
+> -	{ .data =3D { 0x3D, 0xFF } }, /* set CHGEN_ON */
+> -	{ .data =3D { 0x3E, 0xFF } }, /* set CHGEN_OFF */
+> -	{ .data =3D { 0x3F, 0x7F } }, /* set CHGEN_OFF2 */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x38, 0x04); /* JDT =3D 100 column in=
+version */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x39, 0x08); /* RGB_N_EQ1 */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3a, 0x12); /* RGB_N_EQ2 */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3c, 0x78); /* set EQ3 for TE_H */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3d, 0xff); /* set CHGEN_ON */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3e, 0xff); /* set CHGEN_OFF */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3f, 0x7f); /* set CHGEN_OFF2 */
+> =20
+>  	/* Set TCON parameter */
+> -	{ .data =3D { 0x40, 0x06 } }, /* RSO =3D 800 points */
+> -	{ .data =3D { 0x41, 0xA0 } }, /* LN =3D 1280 lines */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x40, 0x06); /* RSO =3D 800 points */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x41, 0xa0); /* LN =3D 1280 lines */
+> =20
+>  	/* Set power voltage */
+> -	{ .data =3D { 0x55, 0x0F } }, /* DCDCM */
+> -	{ .data =3D { 0x56, 0x01 } },
+> -	{ .data =3D { 0x57, 0x69 } },
+> -	{ .data =3D { 0x58, 0x0A } },
+> -	{ .data =3D { 0x59, 0x0A } },
+> -	{ .data =3D { 0x5A, 0x45 } },
+> -	{ .data =3D { 0x5B, 0x15 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x55, 0x0f); /* DCDCM */
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x56, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x57, 0x69);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x58, 0x0a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x59, 0x0a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5a, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5b, 0x15);
+> =20
+>  	/* Set gamma */
+> -	{ .data =3D { 0x5D, 0x7C } },
+> -	{ .data =3D { 0x5E, 0x65 } },
+> -	{ .data =3D { 0x5F, 0x55 } },
+> -	{ .data =3D { 0x60, 0x49 } },
+> -	{ .data =3D { 0x61, 0x44 } },
+> -	{ .data =3D { 0x62, 0x35 } },
+> -	{ .data =3D { 0x63, 0x3A } },
+> -	{ .data =3D { 0x64, 0x23 } },
+> -	{ .data =3D { 0x65, 0x3D } },
+> -	{ .data =3D { 0x66, 0x3C } },
+> -	{ .data =3D { 0x67, 0x3D } },
+> -	{ .data =3D { 0x68, 0x5D } },
+> -	{ .data =3D { 0x69, 0x4D } },
+> -	{ .data =3D { 0x6A, 0x56 } },
+> -	{ .data =3D { 0x6B, 0x48 } },
+> -	{ .data =3D { 0x6C, 0x45 } },
+> -	{ .data =3D { 0x6D, 0x38 } },
+> -	{ .data =3D { 0x6E, 0x25 } },
+> -	{ .data =3D { 0x6F, 0x00 } },
+> -	{ .data =3D { 0x70, 0x7C } },
+> -	{ .data =3D { 0x71, 0x65 } },
+> -	{ .data =3D { 0x72, 0x55 } },
+> -	{ .data =3D { 0x73, 0x49 } },
+> -	{ .data =3D { 0x74, 0x44 } },
+> -	{ .data =3D { 0x75, 0x35 } },
+> -	{ .data =3D { 0x76, 0x3A } },
+> -	{ .data =3D { 0x77, 0x23 } },
+> -	{ .data =3D { 0x78, 0x3D } },
+> -	{ .data =3D { 0x79, 0x3C } },
+> -	{ .data =3D { 0x7A, 0x3D } },
+> -	{ .data =3D { 0x7B, 0x5D } },
+> -	{ .data =3D { 0x7C, 0x4D } },
+> -	{ .data =3D { 0x7D, 0x56 } },
+> -	{ .data =3D { 0x7E, 0x48 } },
+> -	{ .data =3D { 0x7F, 0x45 } },
+> -	{ .data =3D { 0x80, 0x38 } },
+> -	{ .data =3D { 0x81, 0x25 } },
+> -	{ .data =3D { 0x82, 0x00 } },
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5d, 0x7c);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5e, 0x65);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5f, 0x55);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x60, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x61, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x62, 0x35);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x63, 0x3a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x64, 0x23);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x65, 0x3d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x66, 0x3c);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x67, 0x3d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x68, 0x5d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x69, 0x4d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6a, 0x56);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6b, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6c, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6d, 0x38);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6e, 0x25);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6f, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x70, 0x7c);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x71, 0x65);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x72, 0x55);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x73, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x74, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x75, 0x35);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x76, 0x3a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x77, 0x23);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x78, 0x3d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x79, 0x3c);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7a, 0x3d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7b, 0x5d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7c, 0x4d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7d, 0x56);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7e, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7f, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x80, 0x38);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x81, 0x25);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x82, 0x00);
+> =20
+>  	/* Switch to page 2, for GIP */
+> -	{ .data =3D { 0xE0, 0x02 } },
+> -
+> -	{ .data =3D { 0x00, 0x1E } },
+> -	{ .data =3D { 0x01, 0x1E } },
+> -	{ .data =3D { 0x02, 0x41 } },
+> -	{ .data =3D { 0x03, 0x41 } },
+> -	{ .data =3D { 0x04, 0x43 } },
+> -	{ .data =3D { 0x05, 0x43 } },
+> -	{ .data =3D { 0x06, 0x1F } },
+> -	{ .data =3D { 0x07, 0x1F } },
+> -	{ .data =3D { 0x08, 0x1F } },
+> -	{ .data =3D { 0x09, 0x1F } },
+> -	{ .data =3D { 0x0A, 0x1E } },
+> -	{ .data =3D { 0x0B, 0x1E } },
+> -	{ .data =3D { 0x0C, 0x1F } },
+> -	{ .data =3D { 0x0D, 0x47 } },
+> -	{ .data =3D { 0x0E, 0x47 } },
+> -	{ .data =3D { 0x0F, 0x45 } },
+> -	{ .data =3D { 0x10, 0x45 } },
+> -	{ .data =3D { 0x11, 0x4B } },
+> -	{ .data =3D { 0x12, 0x4B } },
+> -	{ .data =3D { 0x13, 0x49 } },
+> -	{ .data =3D { 0x14, 0x49 } },
+> -	{ .data =3D { 0x15, 0x1F } },
+> -
+> -	{ .data =3D { 0x16, 0x1E } },
+> -	{ .data =3D { 0x17, 0x1E } },
+> -	{ .data =3D { 0x18, 0x40 } },
+> -	{ .data =3D { 0x19, 0x40 } },
+> -	{ .data =3D { 0x1A, 0x42 } },
+> -	{ .data =3D { 0x1B, 0x42 } },
+> -	{ .data =3D { 0x1C, 0x1F } },
+> -	{ .data =3D { 0x1D, 0x1F } },
+> -	{ .data =3D { 0x1E, 0x1F } },
+> -	{ .data =3D { 0x1F, 0x1f } },
+> -	{ .data =3D { 0x20, 0x1E } },
+> -	{ .data =3D { 0x21, 0x1E } },
+> -	{ .data =3D { 0x22, 0x1f } },
+> -	{ .data =3D { 0x23, 0x46 } },
+> -	{ .data =3D { 0x24, 0x46 } },
+> -	{ .data =3D { 0x25, 0x44 } },
+> -	{ .data =3D { 0x26, 0x44 } },
+> -	{ .data =3D { 0x27, 0x4A } },
+> -	{ .data =3D { 0x28, 0x4A } },
+> -	{ .data =3D { 0x29, 0x48 } },
+> -	{ .data =3D { 0x2A, 0x48 } },
+> -	{ .data =3D { 0x2B, 0x1f } },
+> -
+> -	{ .data =3D { 0x2C, 0x1F } },
+> -	{ .data =3D { 0x2D, 0x1F } },
+> -	{ .data =3D { 0x2E, 0x42 } },
+> -	{ .data =3D { 0x2F, 0x42 } },
+> -	{ .data =3D { 0x30, 0x40 } },
+> -	{ .data =3D { 0x31, 0x40 } },
+> -	{ .data =3D { 0x32, 0x1E } },
+> -	{ .data =3D { 0x33, 0x1E } },
+> -	{ .data =3D { 0x34, 0x1F } },
+> -	{ .data =3D { 0x35, 0x1F } },
+> -	{ .data =3D { 0x36, 0x1E } },
+> -	{ .data =3D { 0x37, 0x1E } },
+> -	{ .data =3D { 0x38, 0x1F } },
+> -	{ .data =3D { 0x39, 0x48 } },
+> -	{ .data =3D { 0x3A, 0x48 } },
+> -	{ .data =3D { 0x3B, 0x4A } },
+> -	{ .data =3D { 0x3C, 0x4A } },
+> -	{ .data =3D { 0x3D, 0x44 } },
+> -	{ .data =3D { 0x3E, 0x44 } },
+> -	{ .data =3D { 0x3F, 0x46 } },
+> -	{ .data =3D { 0x40, 0x46 } },
+> -	{ .data =3D { 0x41, 0x1F } },
+> -
+> -	{ .data =3D { 0x42, 0x1F } },
+> -	{ .data =3D { 0x43, 0x1F } },
+> -	{ .data =3D { 0x44, 0x43 } },
+> -	{ .data =3D { 0x45, 0x43 } },
+> -	{ .data =3D { 0x46, 0x41 } },
+> -	{ .data =3D { 0x47, 0x41 } },
+> -	{ .data =3D { 0x48, 0x1E } },
+> -	{ .data =3D { 0x49, 0x1E } },
+> -	{ .data =3D { 0x4A, 0x1E } },
+> -	{ .data =3D { 0x4B, 0x1F } },
+> -	{ .data =3D { 0x4C, 0x1E } },
+> -	{ .data =3D { 0x4D, 0x1E } },
+> -	{ .data =3D { 0x4E, 0x1F } },
+> -	{ .data =3D { 0x4F, 0x49 } },
+> -	{ .data =3D { 0x50, 0x49 } },
+> -	{ .data =3D { 0x51, 0x4B } },
+> -	{ .data =3D { 0x52, 0x4B } },
+> -	{ .data =3D { 0x53, 0x45 } },
+> -	{ .data =3D { 0x54, 0x45 } },
+> -	{ .data =3D { 0x55, 0x47 } },
+> -	{ .data =3D { 0x56, 0x47 } },
+> -	{ .data =3D { 0x57, 0x1F } },
+> -
+> -	{ .data =3D { 0x58, 0x10 } },
+> -	{ .data =3D { 0x59, 0x00 } },
+> -	{ .data =3D { 0x5A, 0x00 } },
+> -	{ .data =3D { 0x5B, 0x30 } },
+> -	{ .data =3D { 0x5C, 0x02 } },
+> -	{ .data =3D { 0x5D, 0x40 } },
+> -	{ .data =3D { 0x5E, 0x01 } },
+> -	{ .data =3D { 0x5F, 0x02 } },
+> -	{ .data =3D { 0x60, 0x30 } },
+> -	{ .data =3D { 0x61, 0x01 } },
+> -	{ .data =3D { 0x62, 0x02 } },
+> -	{ .data =3D { 0x63, 0x6A } },
+> -	{ .data =3D { 0x64, 0x6A } },
+> -	{ .data =3D { 0x65, 0x05 } },
+> -	{ .data =3D { 0x66, 0x12 } },
+> -	{ .data =3D { 0x67, 0x74 } },
+> -	{ .data =3D { 0x68, 0x04 } },
+> -	{ .data =3D { 0x69, 0x6A } },
+> -	{ .data =3D { 0x6A, 0x6A } },
+> -	{ .data =3D { 0x6B, 0x08 } },
+> -
+> -	{ .data =3D { 0x6C, 0x00 } },
+> -	{ .data =3D { 0x6D, 0x04 } },
+> -	{ .data =3D { 0x6E, 0x04 } },
+> -	{ .data =3D { 0x6F, 0x88 } },
+> -	{ .data =3D { 0x70, 0x00 } },
+> -	{ .data =3D { 0x71, 0x00 } },
+> -	{ .data =3D { 0x72, 0x06 } },
+> -	{ .data =3D { 0x73, 0x7B } },
+> -	{ .data =3D { 0x74, 0x00 } },
+> -	{ .data =3D { 0x75, 0x07 } },
+> -	{ .data =3D { 0x76, 0x00 } },
+> -	{ .data =3D { 0x77, 0x5D } },
+> -	{ .data =3D { 0x78, 0x17 } },
+> -	{ .data =3D { 0x79, 0x1F } },
+> -	{ .data =3D { 0x7A, 0x00 } },
+> -	{ .data =3D { 0x7B, 0x00 } },
+> -	{ .data =3D { 0x7C, 0x00 } },
+> -	{ .data =3D { 0x7D, 0x03 } },
+> -	{ .data =3D { 0x7E, 0x7B } },
+> -
+> -	{ .data =3D { 0xE0, 0x04 } },
+> -	{ .data =3D { 0x2B, 0x2B } },
+> -	{ .data =3D { 0x2E, 0x44 } },
+> -
+> -	{ .data =3D { 0xE0, 0x01 } },
+> -	{ .data =3D { 0x0E, 0x01 } },
+> -
+> -	{ .data =3D { 0xE0, 0x03 } },
+> -	{ .data =3D { 0x98, 0x2F } },
+> -
+> -	{ .data =3D { 0xE0, 0x00 } },
+> -	{ .data =3D { 0xE6, 0x02 } },
+> -	{ .data =3D { 0xE7, 0x02 } },
+> -
+> -	{ .data =3D { 0x11, 0x00 } },
+> -};
+> -
+> -static const struct k101_im2ba02_init_cmd timed_cmds[] =3D {
+> -	{ .data =3D { 0x29, 0x00 } },
+> -	{ .data =3D { 0x35, 0x00 } },
+> -};
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x02);
 > +
-> +	/* PHY deinit/init resets the PLL registers and invalidates pll->rate */
-> +	if (!pll->rate) {
-> +		rate =3D clk_hw_get_rate(hw);
-> +		if (rate) {
-> +			ret =3D hdmi_eliza_pll_configure_pll(pll, rate,
-> +							   clk_hw_get_rate(clk_hw_get_parent(hw)));
-> +			if (ret)
-> +				return ret;
-> +		}
-> +	}
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x00, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x01, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x02, 0x41);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x03, 0x41);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x04, 0x43);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x05, 0x43);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x06, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x07, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x08, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x09, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0a, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0b, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0c, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0d, 0x47);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0e, 0x47);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0f, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x10, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x11, 0x4b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x12, 0x4b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x13, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x14, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x15, 0x1f);
 > +
-> +	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BI=
-T(1), BIT(1));
-
-[Severity: High]
-Does hdmi_eliza_pll_prepare() enable an unconfigured PLL during
-clk_set_parent() on the first HDMI enable from cold reset?
-
-msm_hdmi_clk_prepare() calls msm_hdmi_clk_reparent() before clk_set_rate().
-Because disp_cc_mdss_hdmi_pclk_clk_src sets CLK_OPS_PARENT_ENABLE, CCF calls
-hdmi_eliza_pll_prepare() during clk_set_parent() while both pll->rate and
-clk_hw_get_rate(hw) are 0, so hdmi_eliza_pll_configure_pll() is skipped and
-the unconfigured PLL is enabled anyway.  clk_rcg2_set_parent() ->
-update_config() then warns and returns -EBUSY because the PLL is not
-oscillating, rolling pixel_src_clk back to bi_tcxo and breaking HDMI enable.
-
-[ ... ]
-
-> +static unsigned long hdmi_eliza_pll_recalc_rate(struct clk_hw *hw,
-> +					       unsigned long parent_rate)
-> +{
-> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
-> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
-> +	u32 multiplier, quotient, remainder, denominator, tx_clk_div;
-> +	u64 rate;
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x16, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x17, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x18, 0x40);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x19, 0x40);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1a, 0x42);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1b, 0x42);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1c, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1d, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1e, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x1f, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x20, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x21, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x22, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x23, 0x46);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x24, 0x46);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x25, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x26, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x27, 0x4a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x28, 0x4a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x29, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2a, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2b, 0x1f);
 > +
-> +	multiplier =3D hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CO=
-NTROL_2,
-> +					     REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_3);
-
-[Severity: High]
-Can the Eliza PLL clk_ops callbacks (recalc_rate, set_rate, prepare, and
-unprepare) access phy->mmio while the PHY iface clock (DISP_CC_MDSS_AHB_CLK)
-is disabled?
-
-msm_hdmi_phy_probe() calls msm_hdmi_phy_resource_disable() right after
-registering the PLL, and msm_hdmi_phy_platform_driver has no runtime PM
-callbacks to re-enable the PHY clocks.  At late_initcall_sync,
-clk_disable_unused_subtree() calls clk_core_prepare_enable() and
-clk_core_disable_unprepare() on hdmipll because disp_cc_mdss_hdmi_pclk_clk_=
-src
-sets CLK_OPS_PARENT_ENABLE, performing unclocked MMIO accesses that can
-trigger an asynchronous SError or AHB bus hang.
-
-[ ... ]
-
-> +static const struct clk_init_data pll_init =3D {
-> +	.name =3D "hdmipll",
-> +	.ops =3D &hdmi_eliza_pll_ops,
-> +	.parent_data =3D (const struct clk_parent_data[]) {
-> +		{ .fw_name =3D "xo", .name =3D "xo_board" },
-> +	},
-> +	.num_parents =3D 1,
-> +};
-
-[Severity: Low]
-Should hdmipll be parented to .fw_name =3D "ref" instead of "xo" / "xo_boar=
-d"?
-
-In eliza.dtsi, "xo" is the 19.2 MHz bi_tcxo_div2 clock (and "xo_board" is
-76.8 MHz), while "ref" is the gated 38.4 MHz TCSR_HDMI_CLKREF_EN clock that
-matches REF_CLK_HZ.  Parenting to "xo" reports the wrong clock tree and
-parent_rate in CCF and does not enable TCSR_HDMI_CLKREF_EN when hdmipll is
-prepared through CCF.
-
-[ ... ]
-
-> +static void hdmi_eliza_phy_init(struct hdmi_phy *phy,
-> +				   unsigned long pixclock)
-> +{
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2c, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2d, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2e, 0x42);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2f, 0x42);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x30, 0x40);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x31, 0x40);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x32, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x33, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x34, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x35, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x36, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x37, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x38, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x39, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3a, 0x48);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3b, 0x4a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3c, 0x4a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3d, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3e, 0x44);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x3f, 0x46);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x40, 0x46);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x41, 0x1f);
 > +
-> +	/* pa_iso_disable() */
-> +	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_3,
-> +			     BIT(1) | BIT(2) | BIT(3), 0);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x42, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x43, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x44, 0x43);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x45, 0x43);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x46, 0x41);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x47, 0x41);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x48, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x49, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4a, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4b, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4c, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4d, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4e, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x4f, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x50, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x51, 0x4b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x52, 0x4b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x53, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x54, 0x45);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x55, 0x47);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x56, 0x47);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x57, 0x1f);
 > +
-> +	/* sw_reset() */
-> +	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RESET_CONTROL_0, 0x1);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x58, 0x10);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x59, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5a, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5b, 0x30);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5c, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5d, 0x40);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5e, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x5f, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x60, 0x30);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x61, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x62, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x63, 0x6a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x64, 0x6a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x65, 0x05);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x66, 0x12);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x67, 0x74);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x68, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x69, 0x6a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6a, 0x6a);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6b, 0x08);
 > +
-> +	/* assert_tx_lane_reset() */
-> +	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(5)=
-, BIT(5));
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6c, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6d, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6e, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x6f, 0x88);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x70, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x71, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x72, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x73, 0x7b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x74, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x75, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x76, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x77, 0x5d);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x78, 0x17);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x79, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7a, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7b, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7c, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7d, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x7e, 0x7b);
 > +
-> +	/* phy_init_config() */
-> +	hdmi_eliza_phy_configure(phy);
-
-[Severity: Medium]
-Should hdmi_eliza_phy_init() clear pll->rate =3D 0 just like
-hdmi_eliza_phy_deinit() does?
-
-This function asserts PHY software reset and overwrites MPLLB_CONTROL_12 and
-MISC_CONTROL_2 in hdmi_eliza_phy_configure().  If pll->rate and CCF's cached
-rate were already populated beforehand (for example, after
-clk_disable_unused_subtree() prepared and unprepared a bootloader-configured
-hdmipll), clk_set_rate() for the same rate bails early in
-clk_core_set_rate_nolock() and hdmi_eliza_pll_prepare() skips reprogramming
-because pll->rate is non-zero, enabling an unconfigured PLL.
-
-[ ... ]
-
-> +	if (hdmi_eliza_phy_sram_init(phy))
-> +		return;
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2b, 0x2b);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x2e, 0x44);
 > +
-> +	if (hdmi_eliza_phy_tx_ready_poll(phy))
-> +		return;
-> +};
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x0e, 0x01);
+> +
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0x98, 0x2f);
+> +
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe0, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe6, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(ctx, 0xe7, 0x02);
+> +
+> +	mipi_dsi_dcs_write_seq_multi(ctx, MIPI_DCS_EXIT_SLEEP_MODE, 0x00);
 
-[Severity: Medium]
-Should struct hdmi_phy_cfg::init and hdmi_eliza_phy_init() return an int
-error code instead of void?
+Maybe it's worthful to also convert this to a dedicated function call with
+standardized command.
 
-Both hdmi_eliza_phy_sram_init() and hdmi_eliza_phy_tx_ready_poll() return
--ETIMEDOUT on hardware timeout, which is silently discarded here.  As a
-result, msm_hdmi_bridge_atomic_pre_enable() cannot detect init failure and
-proceeds to prepare clocks, set hdmi->power_on =3D true, and enable TX lanes
-on an uninitialized PHY instead of unwinding power resources.
+Thanks,
+Icenowy
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-drm-msm-hd=
-mi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com?part=3D7
+> +}
+> =20
+>  static int k101_im2ba02_prepare(struct drm_panel *panel)
+>  {
+>  	struct k101_im2ba02 *ctx =3D panel_to_k101_im2ba02(panel);
+>  	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
+> -	unsigned int i;
+>  	int ret;
+> =20
+>  	ret =3D regulator_bulk_enable(ARRAY_SIZE(ctx->supplies), ctx->supplies)=
+;
+> @@ -323,12 +314,7 @@ static int k101_im2ba02_prepare(struct drm_panel *pa=
+nel)
+>  	gpiod_set_value(ctx->reset, 1);
+>  	msleep(200);
+> =20
+> -	for (i =3D 0; i < ARRAY_SIZE(k101_im2ba02_init_cmds); i++) {
+> -		const struct k101_im2ba02_init_cmd *cmd =3D &k101_im2ba02_init_cmds[i]=
+;
+> -
+> -		mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_INIT=
+_CMD_LEN);
+> -	}
+> -
+> +	k101_im2ba02_init(&dsi_ctx);
+>  	if (dsi_ctx.accum_err)
+>  		goto powerdown;
+> =20
+> @@ -345,13 +331,12 @@ static int k101_im2ba02_prepare(struct drm_panel *p=
+anel)
+>  static int k101_im2ba02_enable(struct drm_panel *panel)
+>  {
+>  	struct k101_im2ba02 *ctx =3D panel_to_k101_im2ba02(panel);
+> -	const struct k101_im2ba02_init_cmd *cmd =3D &timed_cmds[1];
+>  	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
+> =20
+>  	mipi_dsi_msleep(&dsi_ctx, 150);
+>  	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
+>  	mipi_dsi_msleep(&dsi_ctx, 50);
+> -	mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_INIT_=
+CMD_LEN);
+> +	mipi_dsi_dcs_set_tear_on_multi(&dsi_ctx, MIPI_DSI_DCS_TEAR_MODE_VBLANK)=
+;
+> =20
+>  	return dsi_ctx.accum_err;
+>  }
+
