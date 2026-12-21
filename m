@@ -2,89 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47F9606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B159606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QySDuE9r
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApNsA+AZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 12AA710F632;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2FAF910F6E2;
 	Tue, 22 Dec 2026 08:35:22 +0000 (UTC)
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com
- [209.85.208.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8381E10E421
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:28 +0000 (UTC)
-Received: by mail-ed1-f49.google.com with SMTP id
- 4fb4d7f45d1cf-6ba12b00c76so218999a12.0
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897147; cv=none;
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com
+ [209.85.208.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B13710E3E9
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:51:59 +0000 (UTC)
+Received: by mail-ed1-f50.google.com with SMTP id
+ 4fb4d7f45d1cf-6b7ddb99db4so239958a12.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:51:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897118; cv=none;
  d=google.com; s=arc-20260327;
- b=mDskWL5uj4cUtNqPArcNUCPJtcUGMQQoOrW2xNzK99GDfoXT2FB5Fz1L414AGgbRtn
- JhRuc74fYY3yh9+fgC1/9tp7EwG+m8PrrV3D4BPUme04/YrN6gscm0Umb66Msv7tH539
- zo/dcXZ8e9rSOP8Qe16sl7mo6sVjw3ZCPs4I9I1fNMhSH3Sdo2tJZXnsNP+8+uZGf7yh
- MXqrcGs9jQaDDuxdqX6EFqiBgqkWiwUiRS+l6kg+CGw4yK4TdiceUBVF2ErcRqm5C27E
- QyO5bV8CBulFEOezCychzH+6jhm+yNN0C5M8+ljF2WwDYKnav5TVaSoEFPDzW5yBnbJY
- tu/A==
+ b=s5XgOlVLlzyHFCXD8KdmIzRHZT9QSexcgHP99he90Vq4lxbxafSOvvIJWcA+ISpcYM
+ inPqonzQUHxEptBAxKiNG61uGmr/pmC9DFEMvBAlKxg+DB5+k5NAHVi+3bMphYp+bHi3
+ NO6iwO3Ti0MciO9JaW9RqN4//F1KEtQGQFXXjzxRbHuBpORbL5TG8Kfv+k+MfoctuARI
+ 0iuX+S1NGR+/UHG26PXOlucgCFV/CWhEiq+POBsPlutsWXWVwW42yzr5l3fwnPRnJrX1
+ A3HbjUCLeKfVFd8kCwEEzX93c8v2HrDbHo2eDlrv2o+GcufAQSeDz2PR9WHeR+84rrr9
+ xDuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=JM4vasiPCPdpzDIiElO6lNoBtGGBCPDYFOnQpfFgIVM=;
+ bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
  fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
- b=HeC6q45VpatV9Q6g3cKQ5W8Zig1AUBrn2z9/S4kNrDYpKmQbJc9v0nI+V6NuOiNOGx
- zN026QWYOGxYu+ON+qYHVA3wHm4d6VyYJktyFpNIw/Zg7l5azNbzfVqZaZyPFGyzYJoo
- kwgpPJCtV8WCMBILYCDem2U89WtPVCa8Wnk1rotNfLqJKH89B/MODtXdgh3LO9C1iFWA
- oM+2SPicQ+jwCDgfaacagq1LyfdqZvOcG1osa7341aEW3RDfXce8zTm6W6Bl73bUskQ7
- wErW1HW7dARUH5sYl4ugO6f8YmSsuCGnFO50rCodVj0GLYnroNJolKFiSMC995YOCQou
- ej/g==; darn=lists.freedesktop.org
+ b=MX3tc9AjnKfIHuVa2Z0zdQpP9xYm+I3CmbE38Iuq4v8MM27csFNWmcHRTOdSbacHg7
+ 7fZGdFldOld5LMnsAIf2pltWwR248SA/Xp7WI6AHtL+E4vTaTpbsAdBtA28prM2m/7H/
+ JnoPeDrHuqkS60nnVyNEQveMDnPGncMQ/F+UtUrJB5YlJ3CyFASQCot4BvBCjdQ/h8vC
+ 1JWK25SDUY5EO5bKEt4llZrDrA/zlGNe9sBojWbbVYHBNLnta7RlY2uSFCGxxPVSg+xV
+ piDnKEfoKDNSCWNrNxkKaKpRXM7cXIzeGLXSeDZFPzEr/OlP8uVJ4+k+a01FOaQ1FEkQ
+ oQtA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797897147; x=1798501947; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797897118; x=1798501918; darn=lists.freedesktop.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=JM4vasiPCPdpzDIiElO6lNoBtGGBCPDYFOnQpfFgIVM=;
- b=QySDuE9roI6iEoy6rELGpmjkMkut5THJII2dhdxuz/eHzOBH63vtUNPmwiY9nDjwBz
- n29J4UI+rSSC2VdQ4LfSrX7rnYPKSqQVrbIvV590sFq5kvgLCf6dt7oUvmTNCPchKFjE
- GHs0Tb+VyDWKCK0kk4mF1eYukGqOu+8eH2CL4qol0glSQlP3iBmf9wHMbuYkE6dmRntJ
- OLycOKR2HsTbLxWWi5UdZ3kYTq1HOqZFlmmVpETRF/oXV6FeiUoULTRV0TwzpZe1qRTI
- 15Q+XVWovkh3jlF6f4k28rXLGnKBanNg8krw5O720uiLKWZGgHFdNoI1XJbr615KyPyo
- U1Hw==
+ bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
+ b=ApNsA+AZtUlcpmVt9j3QLnO5tozx6H+1tJyK+WOtZGhruPuCxA0VkKDVfqYQH8V6t/
+ 9VaE/yO2E7u84DYwnBo4wAkNXNgyjAApZM+BNNHb14pgBX6p8fK/0pbU053F84QQVs8H
+ llXh3HeuEitR0a6IGSEAroLnYFiqSRT+Ix7Dl53Ikan5S2axLuGs/vvhMSC6s4QbfNKG
+ yxtQ2vI37E/fz/+8fzygLgFvTeWtAAMKbV7Jhb9jNNPBC2FurTTkTFu1rcFCnsSrXi1Y
+ UxABwj6jlLMdkmsoxKQPFdeg/f4h4QgaX1EJDxa+BJEl94AG7YLjyNp8f/TCcWrMsgAg
+ smag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797897147; x=1798501947;
+ d=1e100.net; s=20260707; t=1797897118; x=1798501918;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=JM4vasiPCPdpzDIiElO6lNoBtGGBCPDYFOnQpfFgIVM=;
- b=FggHNc+qvWAeNDlyLrdco8NXhXuh6IAfDE5I8oB5wzICmYMIQyrSBU7PzGWTl0IrEz
- mpZMtI1uEHMmhhsQ/NfKJOyiXPY7k2lT2AwUbfHvx9dDraRKaT+0v2S0dc7xlfm5HlOr
- 82cm58vByQyN6QQ039fGqPNOph/0poTdgIshCksv9LmYny5sHfMtqierv/vpm7mgBpBD
- Q1srVKRhKdpMlfKdQML7NO76jKgS7VVbgJ3Dzq074jmBd99n1OS7+tx6dnZH9PzBoX4t
- iXC+YIUokYb8xxw1w9Vj3EyK/IGT85Mxu2aU+OFMPBz6cxc1qGhf17ZWcIStOALQVPEs
- y0Og==
-X-Gm-Message-State: AB4q+uFyOhupKY/H9gdceEILVjaz0qlUPCKQFP1n6ILj5PZ0OkR9LsRH
- wf40nXo2WJC5bTlHmqzEmofZCCgi8D5jYY72AUgBzQhN0ZyIBCdW8jqiJ50FHaEkemFyRWB7Gif
- vzdXXWNJQpfQY+H+rxjbSFcUnlIlc6tcLBQ==
-X-Gm-Gg: AZFdTZemNG0Wqhk2E2+RggI38T2my+AueUf4Dn4RuDZKZ+IdUGVSsduK0GtOAka5jDA
- qVP75ApfZljNlExOGd7GQPQq0GA4xsvWqJxQi/coA5hdK7UT9hCcS6EU3t2qOtfVbgMjjOk/JQ7
- rK/E04GxODWI1oZYDckrg4nxafoILN0EkdpXwN0X1I7KjxFn5jVYEa8HiOpwOBxRnxal8Yffqmd
- RPsxd0+VTJyytbmgc/IjY5SXLMAhtSKW1bVPc5F43N5bJd4tJnuOV0W7HNVBApOHQhh8U+Sj6l+
- m9vkcAsS3U9hmV17y6xEFKkansoTGiH1rvCzpWvPtveakpGI+ij2sQilaZyX2bfNv1KeZkQMTU5
- WyLhindC2DlYmYgS6454es8WSa7R3BIPy4VB7Tip8XNonQwoUK823p01K1xE=
-X-Received: by 2002:a05:6402:909:b0:6c4:faf0:111c with SMTP id
- 4fb4d7f45d1cf-6d2ff9c74demr112574a12.25.1797897146759; Mon, 21 Dec 2026
- 15:52:26 -0800 (PST)
+ bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
+ b=Mj0kOWOoE616EQ6QLzu9ezoQkXWL5kJqOgnGGFXbIJFk9/sKe4o/TbXN9zMrcF+N3W
+ RTms24TCiGQlAq9JTnmRitrzPjHowNlBHkuB7u9oulu5QwGcQ70U5ruHMJ+erjFp/8PW
+ 1YtW7ntJerYBV5ZhAjReNfljcgCc0FipFS8R0sHvMR1FXHdHFLKilDmcyyLXA73emqE4
+ m6+wG1n2XExS6KIVyL5NWwpZOO0Uv8cPpOiv7bkftJGI2b+3etEmYOJbtg21gasQ7wMb
+ 6cy8SDr3rbHNISLTN/LGaZvaQe9bNTJp5wYbnpfBxRsD3+5Xv2qD3wCUotp03MQwq95P
+ BRzw==
+X-Gm-Message-State: AB4q+uFkBl0lTJohezBwqOhZif/evPPWFe6duNUknhew1clVyPiTawx7
+ JD0jHA2ZfSUtLkDCnh+jzjRkaJeSBHIyuUQWWChlwgBMIF7HGRpAAs1LccZeyE/J2TEu16oD5Ct
+ YSXb9lRLU8r75QbzzJhtN8Bhqt8LBGEbzdA==
+X-Gm-Gg: AZFdTZe8kp7VMiQWHpXY7kQdaTvZQsQE3vbhzq8D5XG1Op4QiWyYf74CChIU5qlPWoF
+ 4GMvOfCv1TxQequyEuxW8iGCvQNpKktPUxYoXfE0TLL4DAabo/yJAwfm9tisWZSowcV8ADwGjTz
+ jYG1eMz26fd1nzfepPPKyQUoat2XC9BreFdZGJ4W+wgqz2l5S5L9UTu03qvEAVG0kB/mJvh4G31
+ rt7PqkJfrcVH7L/lFYTw5tSyvRkD96m1nCtE1QPUj9MY94I1aMz0mbjkv/wzLWQ3fslAZCOx3j9
+ lIzAGv+b59bq53e7MyobqnAYIhP9cGy+RU+rANR1gu1q5mP/d5FYLoYZOknXnJG9toINg2pZ1Gc
+ fOYskRS+GmzChh102K9RzGs3idqHNaHKfH8/A45CqETCmM0YxAWiA/wt1Q9GM
+X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id
+ 4fb4d7f45d1cf-6d2fed37720mr104314a12.15.1797897117653; Mon, 21 Dec 2026
+ 15:51:57 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 21 Dec 2026 15:52:25 -0800
+ Mon, 21 Dec 2026 15:51:57 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:52:25 -0800
-X-Gm-Features: Aa3M54pWdNJVr6kPkL6My-1hGMbffHzCrXxxAMRdU2O7bqwtq7yPdE2vDdBv_6w
-Message-ID: <CAG_2M58rMhHZRg3Jf1Bt=cib_N4C6NXZEb1yhJJZpY1O60M6uQ@mail.gmail.com>
-Subject: [RFC PATCH 11/13] drm/nouveau/mmu: invalidate all GK107 GPU
- translations after resume
+Date: Mon, 21 Dec 2026 15:51:57 -0800
+X-Gm-Features: Aa3M54qxE8I_OJIQNAk1igqEh2uczpM-vGf25UFVsYHmFV2Fmpft_VhsG3oUdpE
+Message-ID: <CAG_2M5-uHSv08xvEatC2-LTQEuwVEXJbnEvmPOuc3zL098cCeg@mail.gmail.com>
+Subject: [RFC PATCH 02/13] drm/nouveau: check VRAM evacuation and suspend
+ errors
 To: nouveau@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
+X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,110 +104,165 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Queue a global page-directory invalidation after VRAM restoration and
-pending mapping writes on GK107.
+Check and propagate evacuation and runtime suspend failures. Add
+instrumentation to identify failures in the suspend path during the
+GK107 investigation.
 
 Signed-off-by: John Syne <john3909@gmail.com>
 ---
- .../gpu/drm/nouveau/include/nvkm/subdev/mmu.h |  1 +
- drivers/gpu/drm/nouveau/nouveau_drm.c         | 19 ++++++++++++++++--
- .../drm/nouveau/nvkm/subdev/mmu/vmmgf100.c    | 20 +++++++++++++++++++
- 3 files changed, 38 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_display.c     |  1 +
+ drivers/gpu/drm/nouveau/nouveau_drm.c         | 22 ++++++++++++--
+ .../drm/nouveau/nvkm/subdev/instmem/nv04.c    | 30 +++++++++++++++++--
+ 3 files changed, 49 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h
-b/drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h
-index abcb0db..06c4678 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h
-@@ -157,6 +157,7 @@ int nv44_mmu_new(struct nvkm_device *, enum
-nvkm_subdev_type, int inst, struct n
- int nv50_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
- int g84_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
- int mcp77_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
-+int gf100_mmu_invalidate_all(struct nvkm_mmu *);
- int gf100_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
- int gk104_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
- int gk20a_mmu_new(struct nvkm_device *, enum nvkm_subdev_type, int
-inst, struct nvkm_mmu **);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c
+b/drivers/gpu/drm/nouveau/nouveau_display.c
+index d71dcfc..d57a3c0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -773,6 +773,7 @@ nouveau_display_suspend(struct drm_device *dev,
+bool runtime)
+ 			if (IS_ERR(disp->suspend)) {
+ 				int ret = PTR_ERR(disp->suspend);
+ 				disp->suspend = NULL;
++				drm_client_dev_resume(dev);
+ 				return ret;
+ 			}
+ 		}
 diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
 b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 0796648..595e826 100644
+index 2c7077a..faca4fd 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
 +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -43,6 +43,8 @@
- #include <core/option.h>
- #include <core/pci.h>
- #include <core/tegra.h>
-+#include <subdev/bar.h>
-+#include <subdev/mmu.h>
+@@ -945,6 +945,8 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
+ {
+ 	struct drm_device *dev = drm->dev;
+ 	struct ttm_resource_manager *man;
++	bool gk107 = drm->client.device.info.chipset == 0xe7;
++	u64 vram_before = 0;
+ 	int ret;
 
- #include <nvif/driver.h>
- #include <nvif/fifo.h>
-@@ -1104,10 +1106,23 @@ nouveau_pmops_resume(struct device *dev)
- 	pci_set_master(pdev);
+ 	nouveau_svm_suspend(drm);
+@@ -955,13 +957,22 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
+ 		NV_DEBUG(drm, "suspending display...\n");
+ 		ret = nouveau_display_suspend(dev, runtime);
+ 		if (ret)
+-			return ret;
++			goto fail_subsystems;
+ 	}
 
- 	ret = nouveau_do_resume(drm, false);
--	if (!ret)
-+	if (!ret) {
- 		nouveau_bo_suspend_vram_restore(drm);
--	else
-+		if (drm->nvkm->chipset == 0xe7) {
-+			int invalidate;
-+
-+			/* Commit the final page-table writes before invalidating stale
-translations. */
-+			wmb();
-+			nvkm_bar_flush(drm->nvkm->bar);
-+			invalidate = gf100_mmu_invalidate_all(drm->nvkm->mmu);
-+			if (invalidate)
-+				NV_ERROR(drm, "GK107 resume MMU invalidate failed: %d\n", invalidate);
-+			else
-+				NV_INFO(drm, "GK107 resume MMU invalidate queued for all page
-directories\n");
-+		}
-+	} else {
- 		nouveau_bo_suspend_vram_discard(drm);
+ 	NV_DEBUG(drm, "evicting buffers...\n");
+
+ 	man = ttm_manager_type(&drm->ttm.bdev, TTM_PL_VRAM);
+-	ttm_resource_manager_evict_all(&drm->ttm.bdev, man);
++	if (gk107)
++		vram_before = ttm_resource_manager_usage(man);
++	ret = ttm_resource_manager_evict_all(&drm->ttm.bdev, man);
++	if (gk107)
++		NV_INFO(drm, "GK107 suspend VRAM: before=%llu after=%llu eviction=%d\n",
++			vram_before, ttm_resource_manager_usage(man), ret);
++	if (ret) {
++		NV_ERROR(drm, "VRAM eviction failed during suspend: %d\n", ret);
++		goto fail_display;
 +	}
 
- 	/* Monitors may have been connected / disconnected during suspend */
- 	nouveau_display_hpd_resume(drm);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-index 5e857c0..86f3a32 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-@@ -224,6 +224,26 @@ gf100_vmm_invalidate(struct nvkm_vmm *vmm, u32 type)
- 	mutex_unlock(&vmm->mmu->mutex);
+ 	NV_DEBUG(drm, "waiting for kernel channels to go idle...\n");
+ 	if (drm->cechan) {
+@@ -1000,6 +1011,11 @@ fail_display:
+ 		NV_DEBUG(drm, "resuming display...\n");
+ 		nouveau_display_resume(dev, runtime);
+ 	}
++
++fail_subsystems:
++	nouveau_led_resume(dev);
++	nouveau_dmem_resume(drm);
++	nouveau_svm_resume(drm);
+ 	return ret;
  }
 
-+int
-+gf100_mmu_invalidate_all(struct nvkm_mmu *mmu)
-+{
-+	struct nvkm_device *device = mmu->subdev.device;
-+	s64 taken;
-+
-+	mutex_lock(&mmu->mutex);
-+	taken = nvkm_msec(device, 2000,
-+		if (nvkm_rd32(device, 0x100c80) & 0x00ff0000)
-+			break;
-+	);
-+	if (taken >= 0) {
-+		/* Invalidate all pages of all page directories, including the hub
-and GPCs. */
-+		nvkm_wr32(device, 0x100cbc, 0x80000003);
-+		taken = nvkm_wait_msec(device, 2000, 0x100c80, 0x00008000, 0x00008000);
-+	}
-+	mutex_unlock(&mmu->mutex);
-+	return taken < 0 ? (int)taken : 0;
-+}
-+
- void
- gf100_vmm_flush(struct nvkm_vmm *vmm, int depth)
+@@ -1171,6 +1187,8 @@ nouveau_pmops_runtime_suspend(struct device *dev)
+
+ 	nouveau_switcheroo_optimus_dsm();
+ 	ret = nouveau_do_suspend(drm, true);
++	if (ret)
++		return ret;
+ 	pci_save_state(pdev);
+ 	pci_disable_device(pdev);
+ 	pci_ignore_hotplug(pdev);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+index c6859a7..27444bf 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+@@ -159,30 +159,49 @@ void
+ nv04_instmem_resume(struct nvkm_instmem *imem)
  {
+ 	struct nvkm_instobj *iobj;
++	unsigned int restored = 0;
++	u64 bytes = 0;
+
+ 	list_for_each_entry(iobj, &imem->boot, head) {
+-		if (iobj->suspend)
++		if (iobj->suspend) {
++			bytes += nvkm_memory_size(&iobj->memory);
++			restored++;
+ 			nvkm_instobj_load(iobj);
++		}
+ 	}
+
+ 	nvkm_bar_bar2_init(imem->subdev.device);
+
+ 	list_for_each_entry(iobj, &imem->list, head) {
+-		if (iobj->suspend)
++		if (iobj->suspend) {
++			bytes += nvkm_memory_size(&iobj->memory);
++			restored++;
+ 			nvkm_instobj_load(iobj);
++		}
+ 	}
++
++	if (imem->subdev.device->chipset == 0xe7)
++		nvkm_info(&imem->subdev, "GK107 resume: restored %u instance
+objects (%llu bytes)\n",
++			  restored, bytes);
+ }
+
+ int
+ nv04_instmem_suspend(struct nvkm_instmem *imem)
+ {
+ 	struct nvkm_instobj *iobj;
++	unsigned int saved = 0, skipped = 0;
++	u64 bytes = 0, skipped_bytes = 0;
+
+ 	list_for_each_entry(iobj, &imem->list, head) {
+ 		if (iobj->preserve) {
+ 			int ret = nvkm_instobj_save(iobj);
+ 			if (ret)
+ 				return ret;
++			bytes += nvkm_memory_size(&iobj->memory);
++			saved++;
++		} else {
++			skipped_bytes += nvkm_memory_size(&iobj->memory);
++			skipped++;
+ 		}
+ 	}
+
+@@ -192,8 +211,15 @@ nv04_instmem_suspend(struct nvkm_instmem *imem)
+ 		int ret = nvkm_instobj_save(iobj);
+ 		if (ret)
+ 			return ret;
++		bytes += nvkm_memory_size(&iobj->memory);
++		saved++;
+ 	}
+
++	if (imem->subdev.device->chipset == 0xe7)
++		nvkm_info(&imem->subdev,
++			  "GK107 suspend: saved %u instance objects (%llu bytes), skipped
+%u (%llu bytes)\n",
++			  saved, bytes, skipped, skipped_bytes);
++
+ 	return 0;
+ }
+
 -- 
 2.55.0
