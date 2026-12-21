@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C6B606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEE0606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yPfdW68d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ju0+T1VC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA29810F552;
-	Mon, 21 Dec 2026 11:01:24 +0000 (UTC)
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC8E910F552
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:01:11 +0000 (UTC)
-Received: from smtp102.mailbox.org (smtp102.mailbox.org
- [IPv6:2001:67c:2050:b231:465::102])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jtFg73s8FzMlHW;
- Mon, 21 Dec 2026 12:01:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1797850867; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=IT0cc2oneSzEbU50HCIBGH64/8C1/Fg7xVY9jo8QttU=;
- b=yPfdW68dbPx0dI+GO91hNE6CZ2zt+eDxVkXQGmYCBdxVFIN2dg/7bwj0O3PGQXSZK1Psuy
- S8lpN0ojzYO7TetMs/E6dbSz8acuWEDYwpm/X6N8EMaPh298L6JH3wIDlTSJYcgvEoKN/6
- krHxk12xOunvT+OsHw038mhITaBQf60ULK3dF+ycQyLuOtvCNNSN2qg+3POT10f3FBjYMb
- QV1ws5y8jpTNEXnMMnMyWoBAG/nDzeh3rwQKDdowDGOSdyqq6sQR6G13tG9UAg4kTn4LqN
- izMfexyw684AX/6DO+tUWwJavIRIggDCE6wApmgecpn6POtpdZ5xpBKrtiTsxg==
-Message-ID: <38ee92fbe4b73de437be6cdcdcc782618c4d563a.camel@mailbox.org>
-Subject: Re: [PATCH v4] drm/sched: Preserve entity->rq when no schedulers
- are ready
-From: Philipp Stanner <phasta@mailbox.org>
-To: Li Sheng <wirsbf@gmail.com>, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Philipp Stanner <phasta@kernel.org>, Matthew Brost
- <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>,  Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <ckoenig.leichtzumerken@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org
-Date: Mon, 21 Dec 2026 12:01:04 +0100
-In-Reply-To: <6b24eb06.c4efa647.11aef8.5cea@mx.google.com>
-References: <20261207112959.1981265-1-wirsbf@gmail.com>
- <dec331d0-b893-4be8-acdb-a80abf72ba0c@igalia.com>
- <6b24eb06.c4efa647.11aef8.5cea@mx.google.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB66510E2BD;
+	Mon, 21 Dec 2026 11:03:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38E6B10E2BD
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 11:03:47 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 55839609F5;
+ Mon, 21 Dec 2026 11:03:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDE211F000D9;
+ Mon, 21 Dec 2026 11:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797851026;
+ bh=ks5tulIrJxFCwmc1p0An47X8M/pHM0cOJgaf8EDc10M=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ju0+T1VC1yXtriMVQlwivedaAhpKHuwHqxDtTs3w1dNJ/rzl0FcY1DACbYnb5nGO4
+ FKwUQHJhsbihlrH6XAFF43dJTllQvfQGeK79qnEN8rZu3U9UBy4+5KKMZuf2OBSm20
+ Q4NM+u58zK2hoxmVVSDGX70/ygS+9wi79BmzzUhx49ajIq8iF3h79h6rtCqNUCSnWP
+ 4i/S9jrZF2odCzemhxddhkwDcmxIt7rgR7xZFBHVklPnycp82HXMteTnnYoFCGi5wX
+ N9R23B9ioOqz7tMdZXu6TxDVuX4F4uimgJshhQ4pta3h4VGWqCt9XDtMjsgNuydnaH
+ wLerVliqbr3cw==
+Message-ID: <sashiko-outbox-281515@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] drm/display: hdmi-state-helper: Reject scrambled
+ rates without sink SCDC
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221-hdmi-scdc-max-rate-v1-1-d0c2a13cb690@flipper.net>
+References: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
+ <20261221-hdmi-scdc-max-rate-v1-1-d0c2a13cb690@flipper.net>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-META: xxtrtwpfracign7etq64qerikoq3tz5x
-X-MBO-RS-ID: baef98fdb9840dcbc23
+Date: Mon, 21 Dec 2026 11:03:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,28 +51,62 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-12-18 at 00:12 -0800, Li Sheng wrote:
-> On 07/12/2026 12:49, Tvrtko Ursulin wrote:
-> > I think this is fine.
-> >=20
-> > Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
->=20
-> Hi all,
->=20
-> Thanks for the review, Tvrtko! Gentle ping on this v4 patch -- is it
-> ready to be applied, or is anything else needed?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/display: hdmi_clock_valid() omits info->is_hdmi in
+  scrambling check
+--
 
-Nope, just didn't see it.
+commit e3b4dc1f771dfc3b8cd360e5f6654a71fdab80ec
+Author: Alexey Charkov <alchark@flipper.net>
 
-Applied to drm-misc-fixes
+drm/display: hdmi-state-helper: Reject scrambled rates without sink SCDC
 
-Thank you
+This commit rejects TMDS character rates above 340 MHz in hdmi_clock_valid()
+when the sink does not advertise SCDC scrambling support.
+
+Link: https://lore.kernel.org/all/20260901193938.547E11F000E9@smtp.kernel.o=
+rg/
+
+> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
+u/drm/display/drm_hdmi_state_helper.c
+> index 7cdb7ca3dc12f..0d56701611da4 100644
+> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> @@ -566,6 +566,11 @@ hdmi_clock_valid(const struct drm_connector *connect=
+or,
+>  	    clock > connector->hdmi.max_tmds_char_rate)
+>  		return MODE_CLOCK_HIGH;
+> =20
+> +	/* Rates above 340MHz need scrambling, which is set up through SCDC */
+> +	if (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ &&
+> +	    !info->hdmi.scdc.scrambling.supported)
+> +		return MODE_CLOCK_HIGH;
+
+[Severity: Low]
+Should this check also require info->is_hdmi (and info->hdmi.scdc.supported)
+to match drm_scdc_sink_supports_scrambling()?
+
+drm_parse_cea_ext() parses HF-VSDB/HF-SCDB via drm_parse_hdmi_forum_scds()
+independently of the HDMI 1.4 VSDB, so a malformed EDID with HF-VSDB/HF-SCDB
+and SCDC_Present but no H14b-VSDB leaves info->is_hdmi false while setting
+info->hdmi.scdc.scrambling.supported.
+
+In that case a >340 MHz 8 bpc RGB mode passes hdmi_clock_valid(), and
+drm_connector_hdmi_enable_scrambling() then fails with -EINVAL at enable ti=
+me
+because drm_scdc_sink_supports_scrambling() requires info->is_hdmi, leaving
+the link unscrambled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-hdmi-scdc-=
+max-rate-v1-0-d0c2a13cb690@flipper.net?part=3D1
