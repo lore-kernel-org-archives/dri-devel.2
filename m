@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D200360D0E37
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC0760D31CD
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG9sLD/n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0KCwWL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2412410F94E;
-	Mon, 21 Dec 2026 17:46:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7CBD10EE3A;
+	Mon, 21 Dec 2026 17:47:31 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1713210F94E;
- Mon, 21 Dec 2026 17:46:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7253F10EE0B;
+ Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D95A4418F5;
- Mon, 21 Dec 2026 17:46:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F2C1F00AC4;
- Mon, 21 Dec 2026 17:46:37 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 582E64174A;
+ Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B401F000D9;
+ Mon, 21 Dec 2026 17:47:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875198;
- bh=5zIK9zlULapt9Po3asTxfEXF/GyZqnYbsf0FobyzudE=;
+ s=k20260515; t=1797875245;
+ bh=qVdEUQo9C+CzLbsNVG8SSiSeHdD/J80B4HxGppnZUBQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=NG9sLD/nZtRJQVHBgtbUW3icMOUCVCKo+3640+sNlnN0if7k0UA6cZCjv0G7IabRf
- V7PJDWUlUDqKCQ348BDhdq8r/fKwAfEdA7/oaY8gNYcewr5Ll/7tbwF/j+eyGLNX+Q
- exkoIhWSuAKzi38h8xK0X8OHQcRDn4rr1BcM2V9SS1Jvg+nxePBp4FpPIKzzJ6rrqo
- v9i/YiYMBhEl04d9F3DzPgragvlwgdNil9lVwEdB1DQgyXB73ikjE46e6iCh64m1YV
- WgsigJOY1VJ93IaYdyh8r/ahXGbIfjHoo2+SPC5oIruTf8TKWjadJaL9gQ2ZWG4xtV
- KbwSzTIPhir/w==
+ b=IB0KCwWLimtM/eOoP9N/rIZvItWjAvL0mmDUlWo1xSaJnh+hhhikPcyi7k3l+DeT4
+ 2cTzQqaWCNGqDCTIeEngK/GdCJ/ml4WcrxRTGBTNbcDI2Nit9I0SvX1aFpr0lUVNLw
+ vPn7wUTBL5ACDzadWrvxXZBT+oJaI5X4S3IuVY4TAsB/jgJr757nAv7cgB2leqOXR4
+ S/fWhwWcu71s1oy4t4N6zyUoViTe3qTG6wCyC8s+CGoeP9VFivXnhmm6zZtvc5lQfw
+ ha8MDuy2nUrpUbiQaGdUk6eNuHjfam8uqv4ikR7z3CazA5kikUo2DBvMvqWG9hTRxd
+ b0pFv9zOUFdNA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Jane Jian <Jane.Jian@amd.com>,
- Lijo Lazar <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- Sasha Levin <sashal@kernel.org>, christian.koenig@amd.com,
- Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+Cc: Xilin Wu <sophon@radxa.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Sasha Levin <sashal@kernel.org>, robdclark@gmail.com,
+ quic_abhinavk@quicinc.com, dmitry.baryshkov@linaro.org, airlied@gmail.com,
+ daniel@ffwll.ch, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip MGCG programming on a VF for gfx
- v12_1
-Date: Mon, 21 Dec 2026 12:06:50 -0500
-Message-ID: <20261221171316.1184659-1095-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/msm/dp: Serialize HPD state updates
+Date: Mon, 21 Dec 2026 12:07:12 -0500
+Message-ID: <20261221171316.1184659-1117-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,267 +68,275 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YuBiao Wang <YuBiao.Wang@amd.com>
+From: Xilin Wu <sophon@radxa.com>
 
-[ Upstream commit 2d8a8ae673070edfcd79e6a9b92f0067c57cf7b8 ]
+[ Upstream commit 62c6146e5fde2e47f051dd2aa29b99bc469349bf ]
 
-MGCG registers are PF-only. Skip programming them under SR-IOV.
+The plug and detect paths hold plugged_lock while accessing the sink
+state, but IRQ-HPD processing updates the same state without that lock.
+Unplug also changes the video-test flag and AUX transfer gate before
+acquiring the lock.
 
-Signed-off-by: Jane Jian <Jane.Jian@amd.com>
-Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Cover those updates with plugged_lock so that users of the connection
+lock cannot observe partially updated HPD state. This also lets stream
+failure cleanup decide whether to preserve AUX while excluding HPD
+processing.
+
+Assisted-by: LLM
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757251/
+Link: https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-4-dbbf8b2b42bc@radxa.com
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "drm/amdgpu: skip MGCG programming on a VF for gfx v12_1" go
-into 7.3.y?
+# drm/msm/dp: Serialize HPD state updates (upstream 62c6146e5fde2),
+checked against v7.3.6
 
-**Recommendation: yes.** This is a fix for a regression that stable
-itself introduced in 7.3.6. In that release, upstream 67f7737a13de
-("drm/amdgpu: Add workaround to enable GCv12.1 MGCG") went into 7.3.y as
-733c0e0b755f4, a Stable-dep of 52a484f3ef5b. That workaround programs a
-register on every XCC each time the compute engine is brought up (driver
-init, resume and partition switch). It does this even on an SR-IOV VF,
-which does not own that register. This commit is the upstream fix
-(2d8a8ae67307, in v7.4-rc1). It is 7 lines, has no effect on bare metal
-or the host's own (PF) driver, and applies cleanly to v7.3.6.
+**Verdict: YES.** It is a 5-line locking fix, reviewed by the
+maintainer, that closes a real race in this tree's HPD code. It applies
+cleanly and needs nothing else. Nobody has reported hitting the race, so
+the benefit is moderate.
 
-## Phase 1: commit message
-- **1.1 Subject:** drm/amdgpu (gfx_v12_1), verb "skip". It is a
-  correctness fix: stop touching PF-only registers from a VF.
-- **1.2 Tags:**
-  - Signed-off-by: Jane Jian, YuBiao Wang (author), Alex Deucher (amdgpu
-    maintainer).
-  - Reviewed-by: Lijo Lazar. He wrote the MGCG workaround this commit
-    corrects.
-  - No Reported-by, Tested-by, Link or Fixes tag.
-- **1.3 Body:** "MGCG registers are PF-only. Skip programming them under
-  SR-IOV." The bug is a VF reading and writing `RLC_CGTT_MGCG_OVERRIDE`,
-  a device-wide register that belongs to the PF. The message does not
-  describe a symptom.
-- **1.4 Hidden fix?** Yes. The message is short, but in effect it
-  corrects 67f7737a13de, which added `force=true` MGCG calls with no SR-
-  IOV guard.
+## Phase 1: Commit message
 
-## Phase 2: diff
-- **2.1 Scope:** one file, `gfx_v12_1.c`, +7/-4, in one function,
-  `gfx_v12_1_xcc_cp_resume()`. A surgical change.
-- **2.2 Before and after:** both calls to
-  `gfx_v12_1_xcc_update_medium_grain_clock_gating(..., force=true)`
-  (disable before CP init, enable after the ring tests) are now wrapped
-  in `if (!amdgpu_sriov_vf(adev))`.
-  - On bare metal and on the PF, behaviour is unchanged.
-  - On a VF, the calls are skipped.
-- **2.3 Bug category:** logic and hardware-ownership fix. With
-  `force=true`, the function ignores `cg_flags`. It does a read-modify-
-  write of `RLC_CGTT_MGCG_OVERRIDE` with no VF check. Every other clock-
-  gating path is already off on a VF:
-  `gfx_v12_1_set_clockgating_state()` returns 0 at once when
-  `amdgpu_sriov_vf()` is true (gfx_v12_1.c:3628). The fix brings the
-  forced path back in line with that.
-- **2.4 Quality:** obviously correct. Regression risk is minimal because
-  only the VF path changes, and it now matches what the VF already does
-  for clock gating everywhere else.
+- **1.1** Subsystem is `drm/msm/dp`. The verb is "Serialize", which
+  means adding locking. The claimed intent is to make the IRQ-HPD and
+  unplug state updates take `plugged_lock`.
+- **1.2** Tags:
+  - Signed-off-by: Xilin Wu, and Dmitry Baryshkov as committer.
+  - Reviewed-by: Dmitry Baryshkov, the msm DP maintainer.
+  - `Assisted-by: LLM`.
+  - Patchwork and Link tags point to the msm-dp-hdr10 v1 series, patch
+    4/13.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3** The plug and detect paths hold `plugged_lock` while touching
+  sink state. IRQ-HPD processing changes the same state without it.
+  Unplug flips `video_test` and the AUX transfer gate before taking the
+  lock. The message says partially updated HPD state can be observed.
+  The last sentence ("lets stream failure cleanup decide…") refers to
+  patch 5, which was not applied.
+- **1.4** This is a race fix. The commit text names no concrete symptom.
 
-## Phase 3: git history
-- **3.1 Blame:** both changed call sites (lines 2820 and 2855) come from
-  733c0e0b755f4, the 7.3.y backport of 67f7737a13de.
-  - 67f7737a13de is not in v7.3, and neither is 733c0e0b755f4.
-  - 733c0e0b755f4 is in v7.3.6 but not in v7.3.5. The bug therefore
-    first shipped in 7.3.6.
-- **3.2 Fixes target:** there is no Fixes tag, but in substance the
-  target is 67f7737a13de. That commit added the forced calls to
-  cp_resume and the `force` parameter. Its 7.3.y copy is in this tree.
-- **3.3 File history:** v7.3..HEAD touched gfx_v12_1.c with
-  e5955de65bf1b, 733c0e0b755f4 and bb6638ff33836, all Stable-deps or
-  fixes. There is a sibling upstream fix, 11d96a7673f06 ("skip PF-only
-  programming on the VF"). It covers other registers, is not in this
-  tree and is not a prerequisite.
-- **3.4 Author:** YuBiao Wang (AMD) does regular SR-IOV/VFi work on gfx
-  12.1, for example 89749f1d9e077 and 2ff39b798b8c3.
-- **3.5 Dependencies:** none. The fix only uses `amdgpu_sriov_vf()` and
-  the 4-argument MGCG helper, and both exist in this tree.
+## Phase 2: Diff
 
-## Phase 4: mailing list
-- **4.1** `b4 dig` found a single revision, v1, posted 2026-09-24 as
-  <20260924070141.2150726-1-YuBiao.Wang@amd.com>. The applied version
-  matches it. The only reply is Lijo Lazar's Reviewed-by, on 2026-09-29.
-  There were no objections, NAKs or stable nominations.
-- **4.2** It went to amd-gfx, with Cc to Alex Deucher, Hawking Zhang,
-  Lijo Lazar and Jane Jian, which is the right set of maintainers.
-- **4.3** There is no bug report, Reported-by or Link.
-- **4.4** It is a standalone patch, not part of a series.
-- **4.5** A lore search shows the commit only in Dave Airlie's "drm for
-  7.4-rc1" pull. The 7.3.6 announcement and both 7.3.6 review postings
-  list the MGCG workaround, but none of them mentions this fix. No
-  stable discussion of it turned up.
+- **2.1** One file, `dp_display.c`, +4/-1. Two functions change:
+  `msm_dp_hpd_unplug_handle()` and `msm_dp_irq_hpd_handle()`. It is a
+  single-file surgical fix.
+- **2.2** Hunk by hunk:
+  - **Unplug:** the existing `guard(mutex)` moves from after the
+    `video_test`/`msm_dp_aux_enable_xfers(false)` lines to the top of
+    the function.
+  - **IRQ-HPD:** adds `guard(mutex)(&dp->plugged_lock)` for the whole
+    handler. That handler calls `msm_dp_link_process_request()`, then
+    either `msm_dp_display_process_hpd_high()` or
+    `msm_dp_display_handle_irq_hpd()`.
+- **2.3** The category is a synchronization (race) fix.
+  - `msm_dp_bridge_hpd_notify()` is reached from two contexts:
+    - the IRQ thread (`msm_dp_display_irq_thread` →
+      `drm_bridge_hpd_notify`), which holds no outer lock;
+    - the probe path (`drm_bridge_connector_detect()` calls `hpd_notify`
+      after `->detect` returns).
+  - So the two contexts can run concurrently. For example, the IRQ
+    thread's `irq_hpd_handle` → `process_hpd_high` can run at the same
+    time as probe-context `plug_handle` → `process_hpd_high`.
+  - Both paths call `drm_edid_connector_update()`. That calls
+    `drm_property_replace_global_blob()`, which reads `*replace`, puts
+    the old blob and stores the new one with no locking
+    (`drm_property.c:704-722`). Two concurrent updaters can put the same
+    old EDID blob twice, which is a use-after-free.
+  - They also rewrite `display_info` and the `panel`/`link` fields
+    concurrently.
+  - Unplug disabling AUX transfers outside the lock can also break a
+    `detect()` that holds the lock in the middle of its AUX transfers.
+- **2.4** The fix is obviously correct. It reuses the lock that
+  `plug_handle` already holds around the same `process_hpd_high()` work.
+  - Lock ordering: `detect` takes connection_mutex then `plugged_lock`.
+    The IRQ thread takes `plugged_lock` only after
+    `drm_bridge_connector_handle_hpd` has released mode_config.mutex.
+  - The code under the lock (`dp_ctrl.c` link maintenance, `dp_link.c`
+    `psm_mutex`) takes no modeset locks.
+  - AUX completions are handled in the hard IRQ handler
+    (`msm_dp_ctrl_isr`, `dp_display.c:987`), so holding the mutex in the
+    IRQ thread cannot block them.
+  - The only remaining risk is somewhat longer lock hold times.
 
-## Phase 5: semantic analysis
-- **5.1** The only function changed is `gfx_v12_1_xcc_cp_resume()`.
-- **5.2 Callers:**
-  - `gfx_v12_1_cp_resume()` (line 2899), called from hw_init and resume
-    (line 3136).
-  - The XCC instance resume path (line 4456), used when the compute
-    partition changes.
-  - So every VF driver load, resume and partition switch, on every XCC,
-    reaches the forced MGCG read-modify-write.
-- **5.3 Callees:** `RREG32_SOC15`/`WREG32_SOC15` call
-  `adev->gfx.rlc.reg_funcs`, which on a VF are the SR-IOV functions:
-  `amdgpu_sriov_rreg`/`amdgpu_sriov_wreg`. When indirect GC access is in
-  use, those go through `amdgpu_virt_rlcg_reg_rw()`, which for GC ≥ 12.1
-  calls `amdgpu_virt_rlcg_vfi_reg_rw()`.
-  - A rejected access there prints `dev_err` messages ("VFi invalid
-    address" or similar, plus a dump line).
-  - It can spin up to 100×10 µs per access.
-  - A failed read returns 0. The disable path then ORs in the override
-    masks, sees the value differ and issues a write, which also fails.
-- **5.4 Reachability:** any SR-IOV guest on GC 12.1 hits this during
-  normal init. No special trigger is needed.
-- **5.5 Similar patterns:** `set_clockgating_state` and the RLC resume
-  path already skip on a VF. Upstream fixed other PF-only accesses in
-  the sibling commit 11d96a7673f06.
+## Phase 3: Git history
 
-## Phase 6: this tree (v7.3.6)
-- **6.1** The buggy code is present, but only since 7.3.6.
-- **6.2** `git apply --check` is clean. `patch --dry-run` applies both
-  hunks at offsets of +384 and +396 lines. The surrounding KIQ code in
-  this tree differs from upstream, but the changed lines and their 3
-  lines of context are identical.
-- **6.3** No other fix for this is in the tree.
+- **3.1** Blame: the unlocked code comes from `5043357e75ba7`
+  ("drm/msm/dp: rework HPD handling") and `3ea2d1c3d1547` ("turn
+  link_ready into plugged"), both from May 2026. Both are in v7.2 and
+  therefore in v7.3.
+- **3.2** No Fixes tag. The effective origin is the v7.2 HPD rework
+  above.
+- **3.3** `dp_display.c` in v7.3.6 is identical to the upstream parent
+  of `62c6146e5fde2` (`git diff` gives 0 changed lines). There is no
+  follow-up fix or revert in mainline.
+- **3.4** The author contributes to the subsystem but is not the
+  maintainer. The maintainer reviewed and applied the patch.
+- **3.5** No dependencies. Upstream applied only patches 4 and 11 out of
+  13, and this one stands alone.
 
-## Phase 7: subsystem
-- **7.1** AMDGPU GC 12.1 driver, under SR-IOV only. Peripheral in reach
-  (datacenter GPU virtualization), but these are production cloud
-  guests.
-- **7.2** Very active, with several gfx 12.1 Stable-deps already flowing
-  into 7.3.y.
+## Phase 4: Mailing list
 
-## Phase 8: impact and risk
-- **8.1 Who is affected:** SR-IOV guests on GC 12.1 parts running 7.3.6
-  or later.
-- **8.2 Trigger:** every driver load, resume and partition switch in the
-  guest. It is deterministic, not a race.
-- **8.3 Failure mode:** in a guest, these register accesses fail on
-  every bring-up.
-  - At minimum this means error lines in dmesg and polling delays.
-  - If the host's firewall does not block the write, a guest would be
-    changing a device-wide clock-gating setting that belongs to the host
-    driver. That is the ownership violation the commit message names.
-  - I did not confirm the exact hardware outcome. My severity estimate
-    is MEDIUM, and the decisive point is that this is a regression
-    introduced by stable.
-- **8.4 Risk and benefit:** the benefit is undoing a 7.3.6 regression
-  for VF users. The risk is very low: 7 lines, VF-only, matching the
-  existing VF policy.
+- **4.1** `b4 dig` finds it as v1 [PATCH 04/13] of "drm/msm/dp: Add
+  static HDR support for DP and eDP", and v1 is the only revision.
+  - Dmitry gave a plain Reviewed-by with no concerns.
+  - The b4-ty reply shows only patch 04 applied (`gitlab lumag/msm`
+    commit `62c6146e5fde`).
+  - Patch 11 was applied separately and has a Fixes tag; patch 4 does
+    not.
+- **4.2** The subsystem maintainer reviewed it.
+- **4.3** No bug report exists. The race was found by code analysis.
+- **4.4** The rest of the series (HDR feature work) is not needed, and
+  the cover letter says patches 3-5 are only meant to work together.
+  This patch's diff touches nothing those patches add.
+- **4.5** The Sashiko AI review in the thread targets patch 3's PHY-
+  ownership flags, not this patch. Nothing in the thread argues against
+  this one.
 
-## Phase 9: synthesis
-**For:**
-- It fixes behaviour that stable itself introduced in 7.3.6, by
-  backporting 67f7737a13de as a Stable-dep. The fix is that commit's
-  upstream correction.
-- It is reviewed by the author of the workaround.
-- It is tiny, applies cleanly, has no dependencies, and leaves bare-
-  metal and PF behaviour alone.
+## Phase 5: Code semantics
 
-**Against:**
-- There is no concrete crash report, and the message states no symptom.
+- **5.1** Functions changed: `msm_dp_hpd_unplug_handle` and
+  `msm_dp_irq_hpd_handle`.
+- **5.2** Callers:
+  - `irq_hpd_handle`: only `msm_dp_bridge_hpd_notify`.
+  - `unplug_handle`: `hpd_notify` and
+    `msm_dp_display_atomic_post_disable` (eDP).
+  - Neither caller holds `plugged_lock`; its only other users are at
+    lines 412, 461 and 905. So there is no self-deadlock.
+- **5.3** Callees: AUX DPCD and EDID reads, `drm_edid_connector_update`,
+  and `msm_dp_ctrl_handle_sink_request` (link maintenance and PHY
+  tests).
+- **5.4** The race needs a hardware HPD or IRQ_HPD event at the same
+  time as userspace connector probing. That combination is normal on
+  dock or hub plug, because the hotplug uevent makes the compositor run
+  detect, which runs `plug_handle`.
+- **5.5** After this patch, all three msm callers of
+  `drm_edid_connector_update` run under `plugged_lock`.
 
-**Unresolved:**
-- Exactly how the hardware or host reacts when a VF accesses a PF-only
-  register.
+## Phase 6: Local tree
+
+- **6.1** The buggy code is present in v7.3.6 and was introduced in
+  v7.2.
+- **6.2** `git apply --check` succeeds (exit 0), so the patch applies
+  cleanly.
+- **6.3** No equivalent fix is already in the tree.
+
+## Phase 7: Subsystem
+
+- The msm DP driver is important on Snapdragon laptops and phones,
+  including x1e80100.
+- The subsystem is very actively developed.
+
+## Phase 8: Impact and risk
+
+- **Who is affected:** users of Qualcomm DP and eDP, which needs
+  CONFIG_DRM_MSM.
+- **Trigger:** an HPD IRQ racing connector probing. It is timing-
+  dependent, and physical plug events are needed.
+- **Failure mode:**
+  - Inconsistent sink and EDID state.
+  - A possible double put of the EDID blob, which is a UAF.
+  - AUX transfers disabled while `detect()` is still using them.
+  - Severity is MEDIUM-HIGH, but no crash has been observed.
+- **Risk:** very low (5 lines, the same lock already used for the same
+  work in the plug path, ordering checked). The benefit is moderate.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real race in code shipped in this tree.
+- The fix is tiny, obviously correct and reviewed by the maintainer.
+- It applies cleanly with no dependencies.
+- The lock-order analysis is clean.
+
+**Against backporting:**
+- There is no report or reproducer.
+- It came from a feature series, partly as preparation for a later
+  patch.
+- It has no Fixes tag and went through -next rather than -fixes.
+- It does not serialize `handle_sink_request` against atomic
+  enable/disable, so it is a partial fix.
 
 **Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS. Found by code analysis; the concurrent paths were
+   verified in the source.
+3. Important: PASS, borderline. Possible UAF or state corruption.
+4. Small: PASS (+4/-1).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS: trivial guard, reviewed
-upstream, in mainline since v7.4-rc1 |
-| 2 | Fixes a real bug | PASS: VF touches a PF-only register on every
-bring-up, introduced into 7.3.y by a Stable-dep |
-| 3 | Important issue | PASS, as a regression introduced by stable;
-standalone severity is moderate |
-| 4 | Small and contained | PASS: +7/-4 lines in one function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: applies cleanly |
-
-**Exception category:** none applies. It qualifies as an ordinary bug
-fix and as a fix for a regression that stable introduced.
+No exception category applies.
 
 ## Verification
-- [Phase 1] Read the commit message of 2d8a8ae67307 in linux-
-  next/master. Tags: two SoBs plus the maintainer's SoB, and Lijo
-  Lazar's Reviewed-by. No Fixes, Reported-by or Link.
-- [Phase 2] Read the diff: two guarded calls in
-  `gfx_v12_1_xcc_cp_resume()`. Read the MGCG helper at gfx_v12_1.c:3496;
-  `force=true` bypasses the `cg_flags` check.
-- [Phase 2] Confirmed `gfx_v12_1_set_clockgating_state()` returns early
-  on a VF (gfx_v12_1.c:3628).
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git blame` on lines 2820 and 2855 gives 733c0e0b755f4,
-  which carries "Upstream commit 67f7737a13de" and is a Stable-dep of
-  52a484f3ef5b.
-- [Phase 3] `git merge-base --is-ancestor`: 67f7737a13de is not in v7.3.
-  733c0e0b755f4 is not in v7.3.1 through v7.3.5, so it is new in 7.3.6.
-  2d8a8ae67307 is in v7.4-rc1.
-- [Phase 3] `git show 733c0e0b755f4`: it adds the forced calls in
-  cp_resume with no SR-IOV guard.
-- [Phase 3] Found 11d96a7673f06 (sibling VF fix). It is not in this tree
-  and not required.
-- [Phase 4] `b4 dig -a` found a single v1 patch. Read the `b4 dig -m`
-  thread: one reply, a Reviewed-by from Lijo Lazar, no stable
-  discussion.
-- [Phase 4] `lei` lore search: the fix appears only in the drm 7.4-rc1
-  pull. The 7.3.6 announcement and review postings list the MGCG
-  workaround.
-- [Phase 5] Callers: lines 2899/3136 (hw_init and resume) and 4456 (XCC
-  resume).
-- [Phase 5] Read `amdgpu_sriov_wreg`/`amdgpu_sriov_rreg` and
-  `amdgpu_virt_rlcg_vfi_reg_rw`: error logging on rejected access, a
-  100×10 µs poll, and 0 returned on a failed read.
-- [Phase 6] `git apply --check` is clean. `patch --dry-run` applies both
-  hunks with offsets only.
-- UNVERIFIED: the actual hardware or host response to a VF writing
-  `RLC_CGTT_MGCG_OVERRIDE` (silently dropped, VFi error, or a host-side
-  policy action), and whether this host uses indirect or direct GC
-  register access.
+
+- [Phase 1] Read the full upstream message with `git show
+  62c6146e5fde2`. Tags are as listed above, with no Fixes or Cc: stable.
+- [Phase 2] Read both handlers, `detect` (lines 889-964) and
+  `hpd_notify` (lines 1541-1573) in the local tree.
+- [Phase 2] Read `drm_bridge_connector.c` lines 143-226. `hpd_notify` is
+  called both from the `hpd_cb` IRQ path and after `->detect`.
+- [Phase 2] Read `drm_property_replace_global_blob`
+  (`drm_property.c:691-730`) and `_drm_edid_connector_property_update`.
+  Neither takes a lock.
+- [Phase 2] Checked `dp_ctrl.c` and `dp_link.c` for locks: only
+  `psm_mutex` in `dp_link.c:800`.
+- [Phase 3] `git blame`: the code comes from `5043357e75ba7` and
+  `3ea2d1c3d1547`. `git merge-base --is-ancestor` puts `3ea2d1c` in v7.2
+  and v7.3.
+- [Phase 3] `git diff 62c6146e5fde2~1 HEAD -- dp_display.c` shows no
+  differences. No follow-up or revert of `62c6146e5fde` exists in
+  mainline.
+- [Phase 3] `62c6146e5fde2` is in v7.4-rc1.
+- [Phase 4] `b4 dig -a` and `-m`: single v1 of a 13-patch series.
+  Reviewed-by from Dmitry; b4-ty applied only 04 (and 11 separately).
+  The Sashiko review concerns patch 3. No NAKs, no stable discussion.
+- [Phase 6] `git describe` gives v7.3.6. `git format-patch -1
+  62c6146e5fde2 | git apply --check` exits 0.
+- UNVERIFIED: whether the EDID blob double put has ever happened in
+  practice. No report was found, and the window inside
+  `replace_global_blob` is narrow, so this did not drive the verdict.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index d10933d4de566..17b92a8316e66 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -2777,8 +2777,10 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
- 				return r;
- 		}
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 4dcbd9b99d06b..3ca039ff57b86 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -450,6 +450,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ {
+ 	struct platform_device *pdev = dp->msm_dp_display.pdev;
  
--		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
--							       xcc_id, true);
-+		/* MGCG is device wide and owned by the PF */
-+		if (!amdgpu_sriov_vf(adev))
-+			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
-+								       xcc_id, true);
- 		/* GFX CGCG and LS is disabled by rlc fw */
- 		gfx_v12_1_xcc_enable_gui_idle_interrupt(adev, false, xcc_id);
++	guard(mutex)(&dp->plugged_lock);
++
+ 	dp->panel->video_test = false;
  
-@@ -2812,8 +2814,9 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
- 			if (r)
- 				return r;
- 		}
--		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
--							       xcc_id, true);
-+		if (!amdgpu_sriov_vf(adev))
-+			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
-+								       xcc_id, true);
- 	}
+ 	msm_dp_aux_enable_xfers(dp->aux, false);
+@@ -458,7 +460,6 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
  
- 	return 0;
+-	guard(mutex)(&dp->plugged_lock);
+ 	if (!dp->plugged)
+ 		return 0;
+ 
+@@ -500,6 +501,8 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ 	u32 sink_request;
+ 	int rc = 0;
+ 
++	guard(mutex)(&dp->plugged_lock);
++
+ 	/* irq_hpd can happen at either connected or disconnected state */
+ 	drm_dbg_dp(dp->drm_dev, "Before, type=%d, sink_count=%d\n",
+ 			dp->msm_dp_display.connector_type,
 -- 
 2.53.0
 
