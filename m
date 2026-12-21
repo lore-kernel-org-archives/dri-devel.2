@@ -2,48 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360E2606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE965606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oobTbinu
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D2E610F6FE;
-	Mon, 21 Dec 2026 15:16:42 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 4586610F705
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:16:36 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 001381576;
- Mon, 21 Dec 2026 07:16:32 -0800 (PST)
-Received: from e120398-lin.trondheim.arm.com (e120398-lin.trondheim.arm.com
- [10.42.46.160])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 864753F85F;
- Mon, 21 Dec 2026 07:16:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797866195; bh=dyEOB04rM7QSTQM8CJw5qsnu2h6TOnGjgjKFhfbNTeE=;
- h=From:To:Cc:Subject:Date:From;
- b=oobTbinuBugPCSmTHw6h3oNAXvwWeBoReWuNsaxsbbq+PI/xeA1vaaak0sUXCSinY
- LqEKHXm2ChHv4NO/WmuWqWll22vrFRx18PoISNbasYRNtYZCmK96moHqhlFRzc2Oli
- EPhWKhMe4zYaVNN0vbtVfWp/4rnGUbL2mS25NJ28=
-From: Ketil Johnsen <ketil.johnsen@arm.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>
-Cc: Ketil Johnsen <ketil.johnsen@arm.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/panthor: Fix CS_TILER_OOM ack handling
-Date: Mon, 21 Dec 2026 16:16:17 +0100
-Message-ID: <20261221151619.34046-1-ketil.johnsen@arm.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2435910F705;
+	Mon, 21 Dec 2026 15:18:01 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012034.outbound.protection.outlook.com
+ [40.107.200.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5085A10F70A
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:17:54 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
+ (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 15:17:45 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 15:17:45 +0000
+Date: Mon, 21 Dec 2026 11:17:44 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org,
+ linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261221151744.GD130723@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
+X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHBPR12MB731189.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
+ =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
+ =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
+ =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
+ =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
+ =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
+ =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
+ =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
+ =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
+ =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
+ =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
+ =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
+ =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
+ =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
+ =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
+ =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
+ =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
+ =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
+ =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
+ =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
+ =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
+ =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
+ =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
+ =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
+ =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
+ =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
+ =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
+ =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
+ =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,232 +155,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This fixes a couple of issues with CS_TILER_OOM, all which are tied
-to suspension of groups with an unhandled CS_TILER_OOM event.
+On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+> I'd add that there are two distinct cases for zeroing 1) hiding
+> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+> really work but everyone knows to not trust __GFP_ZERO so we have
+> memset(0) right after conversions all over the place.
 
-Issue 1: When a group was suspended with a pending CS_TILER_OOM, then
-this event could accidentally be acked on resume, because the
-CS_TILER_OOM is not explicitly set. In this case, the FW would pick
-up whatever random GPU VA values present in heap_start/end and try
-to access those.
+What? That's not true at all. GFP_ZERO works in the kernel.
 
-Issue 2: Resuming a group with pending CS_TILER_OOM without acking it
-causes FW to first clear the event, then re-raise it.
+When we have an proper allocator API For shared memory places will use
+it with GFP_ZERO and it better return 0'd memory back. We can hide any
+arch optimizations here about how many zeroings are required inside
+the allocation. For now we should zero during allocation and zero
+after set_memory_decrypted in common code. Does TDX require zeroing
+after set_memory_encrypted too? Or is it safe to read from that kind
+of memory?
 
-During the temporary cleared state the req/ack field would indicate
-no pending CS_TILER_OOM, and the OOM fields, like heap_address,
-vt_start, heap_vt_start, heap_vt_end and heap_frag_end would
-also not be correct.
+DMA API as well, I didn't look at what Catalin was pointing at, but
+the end result better be that GFP_ZERO to the DMA API gives back
+zero'd memory too.
 
-The OOM handler group_process_tiler_oom() is not synchronized with
-group suspend and resume, so it can be running at any time. It is
-therefore important that this handler deals with this temporary cleared
-state condition.
-
-These issues are mainly fixed by extending the reach of the events_lock,
-and additional checking for pending CS_TILER_OOM in the OOM handler.
-The group->tiler_oom mask is preserved after suspend, so that group
-resume do not ack any pending CS_TILER_OOM by accident.
-
-Fixes: de8548813824 ("drm/panthor: Add the scheduler logical block")
-Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
-
----
-
-v2:
-- This patch now addresses only the functional issues.
-- The optimization attempt in v1 is removed.
-
-v1:
-- Initial title: "drm/panthor: Fix and improve CS_TILER_OOM handling"
----
- drivers/gpu/drm/panthor/panthor_sched.c | 100 +++++++++++++++++-------
- 1 file changed, 72 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
-index f1f171f636a82..1505e2337497e 100644
---- a/drivers/gpu/drm/panthor/panthor_sched.c
-+++ b/drivers/gpu/drm/panthor/panthor_sched.c
-@@ -588,7 +588,7 @@ struct panthor_group {
- 	atomic_t fatal_queues;
- 
- 	/** @tiler_oom: Mask of queues that have a tiler OOM event to process. */
--	atomic_t tiler_oom;
-+	u32 tiler_oom;
- 
- 	/** @queue_count: Number of queues in this group. */
- 	u32 queue_count;
-@@ -1123,8 +1123,11 @@ queue_resume_timeout(struct panthor_queue *queue)
- static void
- cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
- {
--	struct panthor_queue *queue = ptdev->scheduler->csg_slots[csg_id].group->queues[cs_id];
-+	struct panthor_group *group = ptdev->scheduler->csg_slots[csg_id].group;
-+	struct panthor_queue *queue = group->queues[cs_id];
- 	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
-+	u32 req_val = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_START;
-+	u32 req_mask = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_MASK | CS_TILER_OOM;
- 
- 	lockdep_assert_held(&ptdev->scheduler->lock);
- 
-@@ -1138,13 +1141,19 @@ cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
- 	cs_iface->input->config = CS_CONFIG_PRIORITY(queue->priority) |
- 				  CS_CONFIG_DOORBELL(queue->doorbell_id);
- 	cs_iface->input->ack_irq_mask = ~0;
--	panthor_fw_update_reqs(cs_iface, req,
--			       CS_IDLE_SYNC_WAIT |
--			       CS_IDLE_EMPTY |
--			       CS_STATE_START,
--			       CS_IDLE_SYNC_WAIT |
--			       CS_IDLE_EMPTY |
--			       CS_STATE_MASK);
-+
-+	spin_lock(&ptdev->scheduler->events_lock);
-+
-+	/* Make sure we don't accidentally ack any pending tiler OOM events */
-+	if (group->tiler_oom & BIT(cs_id))
-+		req_val |= ~cs_iface->output->ack & CS_TILER_OOM;
-+	else
-+		req_val |= cs_iface->output->ack & CS_TILER_OOM;
-+
-+	panthor_fw_update_reqs(cs_iface, req, req_val, req_mask);
-+
-+	spin_unlock(&ptdev->scheduler->events_lock);
-+
- 	if (queue->iface.input->insert != queue->iface.input->extract)
- 		queue_resume_timeout(queue);
- }
-@@ -1524,22 +1533,40 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
- 		struct panthor_fw_cs_iface *cs_iface;
- 
- 		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
--		heaps = panthor_vm_get_heap_pool(group->vm, false);
--		heap_address = cs_iface->output->heap_address;
--		vt_start = cs_iface->output->heap_vt_start;
--		vt_end = cs_iface->output->heap_vt_end;
--		frag_end = cs_iface->output->heap_frag_end;
--		renderpasses_in_flight = vt_start - frag_end;
--		pending_frag_count = vt_end - frag_end;
-+
-+		spin_lock(&sched->events_lock);
-+
-+		if ((cs_iface->input->req ^ cs_iface->output->ack) & CS_TILER_OOM) {
-+			heap_address = cs_iface->output->heap_address;
-+			vt_start = cs_iface->output->heap_vt_start;
-+			vt_end = cs_iface->output->heap_vt_end;
-+			frag_end = cs_iface->output->heap_frag_end;
-+			renderpasses_in_flight = vt_start - frag_end;
-+			pending_frag_count = vt_end - frag_end;
-+		} else {
-+			/* No pending CS_TILER_OOM can indicate that the group
-+			 * has just been resumed, as FW will briefly clear this
-+			 * when resuming a CS with a pending CS_TILER_OOM.
-+			 * If there is still a neeed for more tiler heap memory,
-+			 * then this will be raised again.
-+			 */
-+			csg_id = -1;
-+			group->tiler_oom &= ~BIT(cs_id);
-+		}
-+
-+		spin_unlock(&sched->events_lock);
- 	}
- 	mutex_unlock(&sched->lock);
- 
--	/* The group got scheduled out, we stop here. We will get a new tiler OOM event
--	 * when it's scheduled again.
-+	/* The group got scheduled out, or CS_TILER_OOM was not re-raised quite
-+	 * yet, so we stop here. We will get a new tiler OOM event when it's
-+	 * scheduled again.
- 	 */
- 	if (unlikely(csg_id < 0))
- 		return 0;
- 
-+	heaps = panthor_vm_get_heap_pool(group->vm, false);
-+
- 	if (IS_ERR(heaps)) {
- 		ret = -EINVAL;
- 		heaps = NULL;
-@@ -1575,11 +1602,27 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
- 		csg_iface = panthor_fw_get_csg_iface(ptdev, csg_id);
- 		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
- 
--		cs_iface->input->heap_start = new_chunk_va;
--		cs_iface->input->heap_end = new_chunk_va;
--		panthor_fw_update_reqs(cs_iface, req, cs_iface->output->ack, CS_TILER_OOM);
--		panthor_fw_toggle_reqs(csg_iface, doorbell_req, doorbell_ack, BIT(cs_id));
--		panthor_fw_ring_csg_doorbells(ptdev, BIT(csg_id));
-+		spin_lock(&sched->events_lock);
-+
-+		if ((cs_iface->input->req ^ cs_iface->output->ack) & CS_TILER_OOM) {
-+			cs_iface->input->heap_start = new_chunk_va;
-+			cs_iface->input->heap_end = new_chunk_va;
-+			panthor_fw_update_reqs(cs_iface, req,
-+					       cs_iface->output->ack,
-+					       CS_TILER_OOM);
-+
-+			group->tiler_oom &= ~BIT(cs_id);
-+
-+			spin_unlock(&sched->events_lock);
-+
-+			panthor_fw_toggle_reqs(csg_iface, doorbell_req,
-+					       doorbell_ack, BIT(cs_id));
-+			panthor_fw_ring_csg_doorbells(ptdev, BIT(csg_id));
-+
-+			new_chunk_va = 0;
-+		} else {
-+			spin_unlock(&sched->events_lock);
-+		}
- 	}
- 	mutex_unlock(&sched->lock);
- 
-@@ -1587,7 +1630,7 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
- 	 * context because the group was scheduled out while we were
- 	 * allocating memory. We need to return this chunk to the heap.
- 	 */
--	if (unlikely(csg_id < 0 && new_chunk_va))
-+	if (unlikely(new_chunk_va))
- 		panthor_heap_return_chunk(heaps, heap_address, new_chunk_va);
- 
- 	ret = 0;
-@@ -1599,9 +1642,12 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
- 
- static void group_tiler_oom_work(struct work_struct *work)
- {
-+	u32 tiler_oom;
- 	struct panthor_group *group =
- 		container_of(work, struct panthor_group, tiler_oom_work);
--	u32 tiler_oom = atomic_xchg(&group->tiler_oom, 0);
-+
-+	scoped_guard(spinlock, &group->ptdev->scheduler->events_lock)
-+		tiler_oom = group->tiler_oom;
- 
- 	while (tiler_oom) {
- 		u32 cs_id = ffs(tiler_oom) - 1;
-@@ -1626,7 +1672,7 @@ cs_slot_process_tiler_oom_event_locked(struct panthor_device *ptdev,
- 	if (drm_WARN_ON(&ptdev->base, !group))
- 		return;
- 
--	atomic_or(BIT(cs_id), &group->tiler_oom);
-+	group->tiler_oom |= BIT(cs_id);
- 
- 	/* We don't use group_queue_work() here because we want to queue the
- 	 * work item to the heap_alloc_wq.
-@@ -1987,8 +2033,6 @@ group_unbind_locked(struct panthor_group *group)
- 
- 	panthor_vm_idle(group->vm);
- 
--	/* Tiler OOM events will be re-issued next time the group is scheduled. */
--	atomic_set(&group->tiler_oom, 0);
- 	if (cancel_work(&group->tiler_oom_work))
- 		group_put(group);
- 
--- 
-2.43.0
-
+Jason
