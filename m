@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5233860777A2
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E44A606DA4D
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkcI8Tnf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdP+8zRv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A2AFF10F825;
-	Mon, 21 Dec 2026 17:19:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3034D10F81B;
- Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 89D6B10F82A;
+	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3ADDF10F820
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:19:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1746F43344;
- Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCB81F00AE7;
- Mon, 21 Dec 2026 17:19:16 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A2E8562274;
+ Mon, 21 Dec 2026 17:19:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A35C1F000D9;
+ Mon, 21 Dec 2026 17:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873558;
- bh=4EAJycTmvi3clSLVZrCwxKrD0KF4g58fMKtaL8ImjeQ=;
+ s=k20260515; t=1797873565;
+ bh=XjcdM6YOf1xNJD6kxNyp1u5B7/JwEeXGZA0z7CgbxGw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bkcI8Tnft+L+txXSVNuNknWALjQCDuPlhMnDekoaE4zc/n3GroV0YqbrhRHmKNhmV
- MBp5/llYUwh0ZVLoMlIs5hFTkPKrGqkLTKdOibus4ueBfNdd0ypsCrvnL/utJSbxTO
- bBCaw0ofknz6l8RIJVWC8wj2fS5tAbC5biF8+bwLLR3CdVrAnU9jrE6uIbw/mhJDJq
- PeoL9r+1gUhMiyXfn/q86lVELeyBmmQCl3GoHFpYbAxL+kIugps0uWxFNEAeghkKEM
- pkBejPyQxpulN0AqHQBaWlKCw9sVimNDJxF4JO/pvH9CXuFf2ctzdShSsD5SdquF05
- Cp/26Uggvmm3A==
+ b=KdP+8zRvwPUszhkENku7Br26hTjw+mH2fZ6H8yCarIDPoBH45ewlfG/k+1lYS5pgP
+ aFMizK7qgwyROB8jg8P7U8fIYblevsmqkgktmXNRM++nbCohDyWTFDjhnfSN0YAN4+
+ c4j5CUYOT4E7jvmyLfmtUGJt+s6QQOaF5RJHy2E0OPsMhVCDVYwnxGkQJ+f1Dd07MN
+ 9Mg+GLIm9uhZFJ25AhbmtQKZlGIWnfTzHR1hYO0ZIrQ2FIUvN4j0l6K87RiklKE4LC
+ pWcjRiB6ky3qkgi7nDE+ZmkxXqh5+BxZEDmYxUxK8tMNBnLIHfGpeHfeGKlcaw5ERi
+ 4k6jT6dt3wIvA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
+ thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: do not fail hw_init on ras eeprom
- errors
-Date: Mon, 21 Dec 2026 11:51:49 -0500
-Message-ID: <20261221171316.1184659-194-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add support for BOE panel
+ used in KD116N36-30NB-A001
+Date: Mon, 21 Dec 2026 11:51:52 -0500
+Message-ID: <20261221171316.1184659-197-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -60,479 +59,345 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 
-[ Upstream commit e2bffeb34dd0ad6b361d7334d3073836860d07de ]
+[ Upstream commit e7dee5c0ff819034092befc1cdba2e008a5c5ee3 ]
 
-Even if eeprom is not functional, other RAS functions can
-still work, no need to block the whole driver initialization.
+Add the BOE 0x0b21 panel entry used in the K&D Technology
+KD116N36-30NB-A001 eDP LCM, place the EDID here for subsequent
+reference. Timing values come from the KD116N36-30NB-A001 spec.
 
-Previously-retired bad pages are no longer loaded when
-ras_core_eeprom_recovery() fails, so the GPU keeps using known-bad
-memory;
-New bad pages cannot be persisted as well.
+00 ff ff ff ff ff ff 00 09 e5 21 0b 00 00 00 00
+01 1e 01 04 a5 1a 0e 78 0a 24 10 97 59 54 8e 27
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 b2 39 80 d4 70 38 4b 40 30 20
+36 00 04 8c 10 00 00 1a 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 1a 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fe
+00 51 56 31 31 36 46 48 42 2d 4e 38 31 0a 00 b3
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The EEPROM failure path in this 7.3.6 tree still aborts all of RAS
-hardware init. That takes the GPU down on parts that use unified RAS,
-and the change is the same non-fatal policy the older RAS path already
-uses.
+This is a one-line panel ID for hardware that this tree already drives.
+It should be backported to Linux 7.3.6.
 
 ## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1**
-Record: [drm/amd/ras] [do not fail] [keep RAS `hw_init` going when
-EEPROM init, bad-page recovery, or storage-status check fails]
+**Step 1.1:** Record: [drm/panel-edp] [Add] [BOE 0x0b21 panel entry used
+in the K&D KD116N36-30NB-A001 eDP module]
 
-**Step 1.2**
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer in `MAINTAINERS`)
+**Step 1.2:** Record:
+- Reviewed-by: Douglas Anderson <dianders@chromium.org> (reviewer for
+  `drivers/gpu/drm/panel/panel-edp.c` in `MAINTAINERS`)
+- Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+- Signed-off-by: Douglas Anderson <dianders@chromium.org> (he also
+  pushed it)
+- Link: https://patch.msgid.link/20260901-edp-id-
+  boe-v1-1-f5e2c44255f7@oss.qualcomm.com
+- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
+  of Cc: stable is expected for this review.
 
-No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Cc: stable`, no
-`Link:`. Absence of `Fixes:` / `Cc: stable` is expected for this review.
+**Step 1.3:** Record: The body adds the BOE panel ID 0x0b21 used in the
+K&D Technology KD116N36-30NB-A001 LCM and pastes the EDID for reference.
+Timing is taken from that module’s spec. The EDID decodes to vendor BOE,
+product 0x0b21, monitor name `QV116FHB-N81`, which matches the string in
+the new table row. No crash, version range, or stack trace is described.
 
-**Step 1.3**
-Record: EEPROM not working should not block the rest of RAS init.
-Symptom today: `ras_core_hw_init()` returns the EEPROM error, so the RAS
-IP block fails and `amdgpu_device_init()` bails out at phase 2. The
-message also states the leftover limitation: if
-`ras_core_eeprom_recovery()` fails, previously retired pages are not
-loaded (GPU can keep using known-bad memory) and new bad pages are not
-persisted. No kernel version range is named. Root cause as written:
-EEPROM failure is treated as fatal for the whole RAS init even though
-the other RAS blocks already came up.
-
-**Step 1.4**
-Record: This is a direct bug fix, not a disguised cleanup. It changes
-fatal error handling to warnings and continues init.
+**Step 1.4:** Record: This is a device-ID addition, which stable rules
+accept on its own. It is also the fix the driver asks for: an
+unrecognized panel ID hits `WARN_ON` and falls back to conservative
+power delays.
 
 ## PHASE 2: DIFF ANALYSIS
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/ras/core/core.c`, function
-`ras_core_hw_init()` only. About +35/−16 lines. Single-function error-
-path change.
+**Step 2.1:** Record: `drivers/gpu/drm/panel/panel-edp.c`, +1/−0.
+Function context is the `edp_panels[]` initializer. Single-file, one-
+line table addition.
 
-**Step 2.2**
-Before: `ras_fw_eeprom_hw_init()` / `ras_eeprom_hw_init()`,
-`ras_core_eeprom_recovery()`, and `ras_*_eeprom_check_storage_status()`
-any non-zero return jumps to `init_err6` / `init_err7`, tears down
-PSP/ACA/MP1/NBIO/UMC/GFX (and EEPROM only if init had succeeded), and
-fails the caller.
+**Step 2.2:** Record: Before, `edp_panels[]` jumps from BOE 0x0b1e
+(`NE140QDM-N6A`) to BOE 0x0b34 (`NV122WUM-N41`). After, BOE 0x0b21
+(`QV116FHB-N81`) sits between them and points at the existing
+`delay_200_500_e80` profile (`hpd_absent` 200, `unprepare` 500, `enable`
+80). Only probe of that panel ID changes.
 
-After: those three failures are logged (`RAS_DEV_WARN` for init and
-storage-status, `RAS_DEV_ERR` for recovery) and execution falls through
-to `ras_process_init()`. `is_initialized` is set and the function
-returns 0 if the process thread starts. EEPROM `hw_fini` still runs on
-the `ras_process_init()` failure path and from `ras_core_hw_fini()`.
+**Step 2.3:** Record: Hardware device-ID / quirk. `find_edp_panel()` is
+a linear scan on `panel_id` (and EDID identity). A miss in
+`generic_edp_panel_probe()` does `WARN_ON(!panel->detected_panel)`, logs
+“Unknown panel … using conservative timings”, and sets `unprepare =
+2000` and `enable = 200`. The new row supplies the spec delays and the
+panel name. The EDID block in the message is documentation only; modes
+still come from the panel EDID.
 
-**Step 2.3**
-Record: Logic / init-failure policy. EEPROM is no longer fatal. It is
-not a leak, race, UAF, or bounds fix. The in-code note argues that
-skipping `hw_fini` is safe when init failed before `ras_tbl_mutex`
-exists: the non-firmware append path returns `-EINVAL` while
-`ras_max_record_count` is 0 and never locks; the firmware path is
-claimed not to append if the MP1 EEPROM callback is missing.
-
-**Step 2.4**
-Record: The control flow is small and matches the long-standing non-
-unified RAS policy in this tree (`amdgpu_ras_init_badpage_info()` sets
-`is_eeprom_valid = !ret` and returns 0 if load fails). Regression risk
-is limited:
-
-- On the real “EEPROM I/O failed” path, `__check_ras_table_status()` /
-  `__check_ras_fw_table_status()` call `mutex_init()` before the read or
-  SMU message, so a later `mutex_destroy()` in `hw_fini` is valid.
-- Non-firmware `ras_eeprom_append()` returns `-EINVAL` before
-  `mutex_lock()` when `ras_max_record_count` is still 0.
-- `ras_fw_eeprom_append()` does **not** check `sys_func` before
-  `mutex_lock()`, so the comment overstates that guard. On this tree
-  that early `-EINVAL` is not the hardware-failure path:
-  `ras_mp1_hw_init()` already failed if `sys_func` is NULL, and
-  `mp1_v13_0` sets `.mp1_send_eeprom_msg`.
-- Known tradeoff, same as the legacy path: retired pages are not
-  reserved and new ones are not stored if EEPROM is dead. That is why
-  the GPU is allowed to come up.
+**Step 2.4:** Record: Obviously correct and minimal. `delay_200_500_e80`
+and `EDP_PANEL_ENTRY` already exist. 0x0b21 is sorted between 0x0b1e and
+0x0b34 and does not collide with another ID. Only this panel ID is
+affected. Regression risk is confined to machines with this panel, and
+the chosen profile is the same one already used by many BOE entries.
+Douglas Anderson reviewed it and pushed it.
 
 ## PHASE 3: GIT HISTORY
 
-**Step 3.1**
-Record: `git blame -L 400,480 drivers/gpu/drm/amd/ras/core/core.c` shows
-the fatal `goto init_err6` from `13c91b5b4378b` (`drm/amd/ras: Add
-rascore unified interface function`, committer date 2025-10-13).
-Firmware EEPROM init/status were added by `89b814a34a954` and
-`e82f9aac39885` (Gangliang Xie, Dec 2025 author dates, committed
-2026-03-04). `git merge-base --is-ancestor 13c91b5b4378b HEAD` is true.
-`git describe` on that commit is `amd-drm-
-fixes-6.18-2025-10-16-20-g13c91b5b4378b`. The bug is in this tree.
+**Step 3.1:** Record: There is no buggy line to blame. The neighboring
+rows are long-standing: 0x0b1e is `1a304a2f8f7dbe` (Val Packett,
+2025-07-06) and 0x0b34 is `1511d3c4d2bb30` (Langyan Ye, 2025-07-23).
+Both are ancestors of HEAD. The generic unknown-panel `WARN_ON` path has
+been in `generic_edp_panel_probe()` since the generic eDP panel support
+landed. The missing ID is the gap.
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable.
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
 
-**Step 3.3**
-Record: Recent history on `drivers/gpu/drm/amd/ras/` is active (EEPROM
-format, bad-page count, PMFW EEPROM). `git log --grep="do not fail
-hw_init on ras eeprom" -- drivers/gpu/drm/amd/ras/` is empty. The
-candidate is not in this checkout. It is one commit, not a numbered
-series. Later mainline (v7.4-rc3) kept the same non-fatal policy after
-an EEPROM-manager refactor; that refactor is not in 7.3.6 and is not a
-prerequisite. This diff matches the pre-refactor function that is in
-this tree.
+**Step 3.3:** Record: Recent history of `panel-edp.c` is the same class
+of one-line ID additions (`NE140QDM-NX2`, `NE160QDM-NY1`, Sharp
+LQ120P1JX51, and others). This commit is standalone. Upstream shortlog
+lists four other Yongxing Mou commits in the 7.4 drm pull; they are
+`drm/msm/dp` changes and do not touch this file.
 
-**Step 3.4**
-Record: Tao Zhou has a long series of amdgpu RAS commits in this tree
-(bad-page format, UMC, RMA). Hawking Zhang reviewed it. Alex Deucher is
-the listed amdgpu maintainer and signed it off.
+**Step 3.4:** Record: Yongxing Mou has no commits under
+`drivers/gpu/drm/panel/` in this tree. Douglas Anderson is the listed
+reviewer of the generic eDP panel driver and is the person who reviewed
+and applied the patch.
 
-**Step 3.5**
-Record: No referenced prerequisite commit. The functions the diff calls
-(`ras_fw_eeprom_hw_init`, `ras_eeprom_hw_init`,
-`ras_core_eeprom_recovery`, `ras_*_check_storage_status`,
-`ras_process_init`) all exist here. Standalone for this tree.
+**Step 3.5:** Record: No prerequisite commit. `delay_200_500_e80` is
+defined at line 1801 of this tree. The patch applies at the existing
+0x0b1e / 0x0b34 boundary (lines 2062–2063). `git log --grep=0x0b21 --
+drivers/gpu/drm/panel/panel-edp.c` is empty.
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+## PHASE 4: MAILING LIST
 
-**Step 4.1**
-Record: No commit SHA is in the tree, so `b4 dig -c` could not be used.
-Lore search `https://lore.kernel.org/amd-
-gfx/?q=do+not+fail+hw_init+on+ras+eeprom` did not return a standalone
-patch thread. The subject does appear in Alex Deucher’s `[pull] amdgpu,
-amdkfd, drm, UAPI drm-next-7.4` (2026-09-10, lore
-`20260910213040.826425-1-alexander.deucher@amd.com`) as `Tao Zhou:
-drm/amd/ras: do not fail hw_init on ras eeprom errors`. amd-gfx subject
-indexes for July–September 2026 have no separate posting of that
-subject. No NAK found. No series revisions found.
+**Step 4.1:** Record: Submitted 2026-09-01 as a single v1 patch,
+Message-Id `20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com`.
+Douglas Anderson replied 2026-09-02 with Reviewed-by and “Pushed to drm-
+misc-next” as commit `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No NAK,
+no requested changes, no later revision. No reviewer added Cc: stable.
 
-**Step 4.2**
-Record: Public To/Cc list for a standalone submission was not found. The
-commit itself carries Reviewed-by Hawking Zhang and Signed-off-by Alex
-Deucher, who is the MAINTAINERS entry for `drivers/gpu/drm/amd/`.
+**Step 4.2:** Record: Original To/Cc included Douglas Anderson, Neil
+Armstrong, Jessica Zhang, the drm-misc maintainers, dri-devel, and
+linux-kernel. That is the generic eDP panel reviewer plus the DRM panel
+maintainers.
 
-**Step 4.3**
-Record: No `Reported-by:` or `Link:` bug URL. The failure mode is
-visible in code: any EEPROM error becomes `amdgpu_ras_mgr_hw_init()`
-failure, then `amdgpu_device_ip_hw_init_phase2()` failure, then `goto
-init_failed` in `amdgpu_device_init()`.
+**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
+report is the patch itself: this panel is in shipping K&D modules and is
+unknown to the driver.
 
-**Step 4.4**
-Record: In the 7.4 pull this commit sits next to a later EEPROM-manager
-rewrite (`ras_eeprom_mgr.c`). That rewrite is not required to apply this
-patch. v7.4-rc3’s `ras_core_hw_init()` still warns `"RAS EEPROM init
-failed (%d), bad page persistence disabled"` and continues, so the
-policy was not reverted.
+**Step 4.4:** Record: Not a multi-patch series. The other Yongxing Mou
+commits in the 7.4 pull are unrelated MSM DP work.
 
-**Step 4.5**
-Record:
-`https://lore.kernel.org/stable/?q=do+not+fail+hw_init+on+ras+eeprom`
-did not show a discussion of this patch (hits were unrelated stable
-release mail). No recorded reason it was rejected for stable.
+**Step 4.5:** Record: No stable-list discussion found. The commit is in
+mainline: Dave Airlie’s “drm for 7.4-rc1” pull (2026-10-22) lists
+“panel-edp: Support … KD116N36-30NB-A001” and the shortlog line
+“Yongxing Mou: drm/panel-edp: Add support for BOE panel used in
+KD116N36-30NB-A001”. pr-tracker-bot recorded the merge into
+torvalds/linux.git on 2026-10-24 as `5b0764a53235`.
+
+`b4 dig -c` was not run: `e7dee5c0ff819` is not an object in this
+checkout. The thread was recovered from lore search and the openwall
+copy of Anderson’s reply.
 
 ## PHASE 5: CODE SEMANTIC ANALYSIS
 
-**Step 5.1**
-Record: Modified function: `ras_core_hw_init()`.
+**Step 5.1:** Record: No function body changes. The data change is one
+`edp_panels[]` entry consumed by `find_edp_panel()`.
 
-**Step 5.2**
-Record: Only caller is `amdgpu_ras_mgr_hw_init()` in
-`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c` (bare-metal / PF
-path). SR-IOV VFs call `amdgpu_virt_ras_hw_init()` instead.
-`amdgpu_ras_mgr_hw_init()` runs from IP-block `hw_init` during device
-init (`amdgpu_device_ip_hw_init_phase2`) and again from
-`amdgpu_ras_mgr_resume_after_reset()` if RAS is not already ready. Not
-an interrupt handler. It is the GPU probe path when unified RAS is on.
+**Step 5.2:** Record: `find_edp_panel()` is called from
+`generic_edp_panel_probe()`. That runs from `panel_edp_probe()` when the
+node is compatible with `"edp-panel"`. `panel_edp_probe()` is the
+platform and DP-AUX probe path. Trigger is panel probe during display
+init, not a general syscall.
 
-**Step 5.3**
-Record: Callees on this path: `ras_psp/aca/mp1/nbio/umc/gfx_hw_init`,
-`ras_fw_init_feature_flags`, `ras_fw_eeprom_hw_init` or
-`ras_eeprom_hw_init`, `ras_core_eeprom_recovery` →
-`ras_umc_load_bad_pages`, storage-status check, `ras_process_init`
-(kthread). Fini path destroys the EEPROM mutex and tears down the same
-blocks.
+**Step 5.3:** Record: On a hit, probe copies `detected_panel->delay`
+into the runtime descriptor and logs “Detected BOE QV116FHB-N81”. Modes
+still come from EDID. On a miss, `panel_edp_set_conservative_timings()`
+forces a 2000 ms unprepare and a 200 ms enable and stores
+`ERR_PTR(-EINVAL)`, which debugfs reports as `UNKNOWN`.
 
-**Step 5.4**
-Record: Reachable from device init, not from an unprivileged syscall
-directly. Trigger is loading amdgpu on a GPU with unified RAS enabled
-and a failing EEPROM or bad-page reload. Unified RAS is turned on in
-`amdgpu_ras_mgr_sw_init()` for MP0 `13.0.6`, `13.0.12`, and `13.0.14`
-(the comment in that function says it is disabled otherwise). Those
-parts use the multi-AID/XCD RAS config.
+**Step 5.4:** Record: Reachable on any board that probes this eDP panel
+through the generic `edp-panel` compatible (typical AUX-bus
+laptop/Chromebook path). An unprivileged user does not invoke it
+directly; it runs at device probe and on later power cycles.
 
-**Step 5.5**
-Record: The legacy path in `amdgpu_ras_init_badpage_info()` already
-treats EEPROM init failure and `amdgpu_ras_load_bad_pages()` failure as
-non-fatal (`is_eeprom_valid = false`, `return 0`). Device-init comments
-say only a bad-GPU case should stop amdgpu init. The unified path is the
-one that still fails the whole driver. A June 2025 amdgpu patch reviewed
-by Tao Zhou did the same for the old injector path: keep RAS running
-when EEPROM init failed, and do not save new pages.
+**Step 5.5:** Record: The file is a large table of the same
+`EDP_PANEL_ENTRY` pattern, including many BOE rows that already use
+`delay_200_500_e80`. No second copy of this ID exists.
 
-## PHASE 6: THIS TREE
+## PHASE 6: LOCAL TREE
 
-**Step 6.1**
-Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7 PATCHLEVEL=3
-SUBLEVEL=6`, `git describe HEAD` = `v7.3.6`). `ras_core_hw_init()` still
-has the fatal gotos at lines 434–449 of
-`drivers/gpu/drm/amd/ras/core/core.c`. The bug is present. The fix is
-not.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `panel-edp.c`, `edp_panels[]`,
+`delay_200_500_e80`, and the unknown-panel `WARN_ON` path are all
+present. Grep finds no `0x0b21`, `QV116FHB-N81`, or `KD116N36`. The bug
+(unknown panel → warning + conservative delays) exists in this tree.
 
-**Step 6.2**
-Record: The “before” side of the diff matches this file, including the
-`ras_fw_eeprom_*` vs `ras_eeprom_*` split and `init_err6` / `init_err7`.
-Expected to apply cleanly. The v7.4 EEPROM-manager rewrite is not in
-this tree and must not be pulled in with it.
+**Step 6.2:** Record: Clean apply. Local context is identical to the
+patch:
 
-**Step 6.3**
-Record: `git log --grep` on `drivers/gpu/drm/amd/ras/` found no
-equivalent “do not fail hw_init” change. No alternate fix is already
-applied.
+```2062:2063:drivers/gpu/drm/panel/panel-edp.c
+        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80,
+"NE140QDM-N6A"),
+        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50,
+"NV122WUM-N41"),
+```
+
+**Step 6.3:** Record: No earlier or alternate fix for 0x0b21 in this
+file’s history.
 
 ## PHASE 7: SUBSYSTEM
 
-**Step 7.1**
-Record: DRM amdgpu RAS, driver-specific but on the GPU init path for the
-MP0 versions above. Criticality: IMPORTANT for those GPUs (init failure
-means no device), not core-kernel.
+**Step 7.1:** Record: DRM generic eDP panel driver
+(`drivers/gpu/drm/panel/panel-edp.c`). Criticality: IMPORTANT for users
+of that panel, peripheral for everyone else. `MAINTAINERS` lists Douglas
+Anderson as reviewer of “DRM DRIVER FOR GENERIC EDP PANELS”.
 
-**Step 7.2**
-Record: `drivers/gpu/drm/amd/ras/` is actively changing in this tree
-(EEPROM, UMC, bad pages). The fatal behavior has been there since the
-unified RAS core was added, not from a one-off last-week patch.
+**Step 7.2:** Record: Actively maintained. The last 15 commits on this
+file in 7.3.6 are panel-ID and timing fixes, several from 2026, so this
+tree already carries the same class of change.
 
 ## PHASE 8: IMPACT AND RISK
 
-**Step 8.1**
-Record: Users of amdgpu with unified RAS (MP0 13.0.6 / 13.0.12 /
-13.0.14). Other GPUs return before creating the RAS core
-(`uniras_enabled` stays false).
+**Step 8.1:** Record: Driver-specific. Users of the BOE QV116FHB-N81
+cell in the K&D KD116N36-30NB-A001 11.6" FHD eDP module. Every other
+panel ID keeps its current row.
 
-**Step 8.2**
-Record: Trigger is EEPROM init, bad-page reload, or storage-status
-failure during RAS `hw_init` (probe, and re-init after reset if RAS was
-not left ready). Not a userspace-triggerable security bug. Common enough
-on datacenter GPUs with a bad or busy RAS EEPROM that the driver already
-special-cases it on the legacy path.
+**Step 8.2:** Record: Triggers on every probe of this panel, and again
+whenever power sequencing runs (blank, suspend, resume). Common for
+owners of the hardware. Not an unprivileged-user attack surface.
 
-**Step 8.3**
-Record: Today the failure mode is device init failure (`hw_init of IP
-block <ras> failed` → `init_failed`). Severity HIGH: the GPU does not
-come up. After the fix, the GPU comes up without bad-page persistence.
-That can leave known-bad pages in use; the commit states that, and the
-legacy path already accepts it rather than failing probe.
-`ras_fw_eeprom_check_storage_status()` already always returns 0, so the
-storage-status `goto` only bites the non-firmware path (I/O or
-checksum), which is not the RMA-threshold halt (`is_rma = true`, return
-0).
+**Step 8.3:** Record: Without the row the driver emits a `WARN_ON` and a
+dev_warn on probe (kernel warning taint) and waits 2000 ms to unprepare
+and 200 ms to enable instead of the spec’s 500 ms and 80 ms. The panel
+still lights up from EDID. Severity is MEDIUM for the warning and the
+multi-second power delay, and the change is in the explicit “add a
+device ID” stable category. Failure mode is not a panic or data
+corruption.
 
-**Step 8.4**
-Record: Benefit is high for the affected GPUs (probe no longer dies on
-EEPROM). Risk is low: one function, maintainer sign-off, same policy as
-`amdgpu_ras_init_badpage_info()`, realistic failure paths initialize the
-mutex before returning an error. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is real for that hardware: the warning
+goes away and power sequencing matches the spec the maintainer accepted.
+Risk is very low (one line, existing delay struct, no API or behavior
+change for any other ID). Benefit outweighs risk.
 
 ## PHASE 9: SYNTHESIS
 
-**Step 9.1**
+**Step 9.1:** For: one-line ID in an existing driver; stable rules allow
+device IDs; it removes a deliberate `WARN_ON` and replaces overly long
+fallback delays with spec delays; reviewed and applied by the subsystem
+reviewer; in mainline since the 7.4-rc1 drm merge (2026-10-24);
+dependencies and insertion context are already in 7.3.6; no effect on
+other panels. Against: no Cc: stable (not a negative signal); no
+separate user bug report; the display still works via the conservative
+fallback, so this is hardware enablement rather than a crash fix.
+Unresolved: no follow-up correction showed up in the 7.4 pull shortlog
+or in searches for `QV116FHB-N81` / `0x0b21`; a later timing tweak after
+7.4-rc1 was not found.
 
-For:
-- Real init failure: EEPROM errors fail the RAS IP block and then the
-  whole amdgpu device.
-- Same non-fatal policy already shipped in the legacy RAS EEPROM path in
-  this tree.
-- Small, one function, matches this file, no new API.
-- Reviewed by Hawking Zhang, signed off by Alex Deucher, included in the
-  drm-next-7.4 pull, and still present in v7.4-rc3 after a later
-  refactor.
-- Code the patch touches is in 7.3.6 and the bug was introduced with
-  unified RAS, which is already enabled here for MP0 13.0.6/12/14.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. One sorted table row, existing
+   delay object, maintainer Reviewed-by and push, in mainline since
+   2026-10-24.
+2. Fixes a real bug that affects users? PASS. Unknown ID warns on every
+   probe and uses 2000/200 ms delays instead of the spec’s 500/80 ms.
+   Stable rules also accept a device ID by itself.
+3. Important issue? PASS as a device ID and a hardware quirk. The
+   concrete symptom is a `WARN_ON` plus slow panel power cycles,
+   severity MEDIUM, limited to this panel.
+4. Small and contained? PASS. +1 line, one file.
+5. No new features or APIs? PASS. No new function, sysfs, parameter, or
+   uAPI. The name string is only the existing debugfs/log label.
+6. Can apply to this tree? PASS. Neighboring rows and
+   `delay_200_500_e80` match.
 
-Against:
-- No separate bug report or stable nomination was found.
-- If recovery fails, retired pages are not loaded. That is intentional
-  and already how the old path behaves.
-- The comment about `ras_fw_eeprom_append()` is stronger than the code:
-  that function locks `ras_tbl_mutex` unconditionally. On this tree the
-  NULL-callback case does not get there, because MP1 init would already
-  have failed and the v13 ops provide `mp1_send_eeprom_msg`.
+**Step 9.3:** Record: Device-ID addition to an existing driver, which
+`Documentation/process/stable-kernel-rules.rst` allows (“fix a real bug
+that bothers people or just add a device ID”). It is also the hardware-
+quirk entry the driver’s unknown-panel path exists to collect.
 
-Unresolved: no public review thread beyond the pull listing; no user
-crash report tied to this subject.
+**Step 9.4:** Backport to this 7.3.6 tree. The generic eDP driver is
+already here, the delay profile is already here, and machines with this
+panel currently warn and wait on the conservative fallback. The change
+cannot affect any other panel.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS — control flow is local and
-   matches existing amdgpu policy; reviewed and kept in 7.4. The
-   firmware-append comment is slightly wrong, but the reachable EEPROM
-   failure path still initializes the mutex first.
-2. Fixes a real bug that affects users? PASS — RAS `hw_init` failure
-   fails GPU init on unified-RAS parts.
-3. Important? PASS — device init failure, HIGH, not a cosmetic warning.
-4. Small and contained? PASS — one function in one file.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS — the pre-change source matches
-   `ras_core_hw_init()` in v7.3.6.
+## Verification
 
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or docs exception. It
-qualifies as a normal bug fix.
-
-**Step 9.4**
-Backport to this 7.3.6 tree. EEPROM failure should not take the GPU
-down, and this patch is the contained version of a policy this driver
-already uses.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given message: author Tao
-  Zhou, Reviewed-by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-
-  by/Cc/Link
-- [Phase 2] Read `ras_core_hw_init()` at lines 395–477; diff matches the
-  fatal gotos still in the file
-- [Phase 2] Read `ras_eeprom_hw_init()` / `__check_ras_table_status()`:
-  `mutex_init` at eeprom.c:1125 happens before the EEPROM read;
-  `ras_eeprom_append()` returns `-EINVAL` before `mutex_lock` when
-  `ras_max_record_count` is 0
-- [Phase 2] Read `ras_fw_eeprom_hw_init()` /
-  `__check_ras_fw_table_status()`: early `-EINVAL` if
-  `mp1_send_eeprom_msg` is missing is before `mutex_init`; SMU failures
-  return after `mutex_init` at eeprom_fw.c:381
-- [Phase 2] Read `ras_fw_eeprom_append()` lines 226–262: it
-  `mutex_lock`s with no `sys_func` check (comment is overstated)
-- [Phase 2] `mutex_destroy`: empty inline unless `CONFIG_DEBUG_MUTEXES`;
-  debug version only warns if the mutex is locked
-  (`kernel/locking/mutex-debug.c`)
-- [Phase 3] `git blame -L 400,480`: fatal path from `13c91b5b4378b`; fw
-  hooks from `89b814a34a954` and `e82f9aac39885`
-- [Phase 3] `git merge-base --is-ancestor 13c91b5b4378b HEAD` succeeded;
-  `git describe` on it is `amd-drm-
-  fixes-6.18-2025-10-16-20-g13c91b5b4378b`
-- [Phase 3] `git log --grep="do not fail hw_init on ras eeprom" --
-  drivers/gpu/drm/amd/ras/` returned nothing
-- [Phase 3] `git log --author="Tao Zhou" -- drivers/gpu/drm/amd/ras/`
-  shows prior RAS fixes by the same author
-- [Phase 4] Lore amd-gfx search found the subject only inside the
-  2026-09-10 drm-next-7.4 pull
-  (`20260910213040.826425-1-alexander.deucher@amd.com`), not a
-  standalone review thread
-- [Phase 4] amd-gfx subject indexes for 2026-07, 2026-08, 2026-09: no
-  separate posting
-- [Phase 4] stable lore search: no discussion of this patch
-- [Phase 4] v7.4-rc3 `core.c` (public mirror) still continues after
-  `"RAS EEPROM init failed (%d), bad page persistence disabled"`
-- [Phase 5] `ras_core_hw_init` caller: `amdgpu_ras_mgr_hw_init()` only;
-  phase2 at `amdgpu_device.c:2475` does `goto init_failed` on any IP
-  `hw_init` error
-- [Phase 5] `uniras_enabled = true` only for MP0 `IP_VERSION(13, 0,
-  6/12/14)` in `amdgpu_ras_mgr_sw_init()`
-- [Phase 5] Legacy `amdgpu_ras_init_badpage_info()` returns 0 when
-  EEPROM init or bad-page load fails
-- [Phase 5] `.mp1_send_eeprom_msg = mp1_v13_0_eeprom_send_msg` in
-  `amdgpu_ras_mp1_v13_0.c`
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `Makefile` SUBLEVEL 6;
-  current `ras_core_hw_init` still fails on EEPROM errors
-- [Phase 7] `MAINTAINERS` lists Alex Deucher for `drivers/gpu/drm/amd/`
-- [Phase 8] `ras_fw_eeprom_check_storage_status()` always returns 0;
-  non-fw RMA threshold sets `is_rma` and does not fail init
-- UNVERIFIED: no public patch-review replies (Ack/NAK) beyond the pull
-  listing and the Reviewed-by already in the message; no user report URL
+- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
+  by and Signed-off-by Douglas Anderson, Link to msgid `20260901-edp-id-
+  boe-v1-1-f5e2c44255f7@oss.qualcomm.com`. No Fixes, Reported-by, or Cc:
+  stable.
+- [Phase 1] Decoded the pasted EDID: product bytes `21 0b` → 0x0b21;
+  descriptor `51 56 31 31 36 46 48 42 2d 4e 38 31` → `QV116FHB-N81`.
+- [Phase 2] Diff is a single `EDP_PANEL_ENTRY('B','O','E', 0x0b21,
+  &delay_200_500_e80, "QV116FHB-N81")` between 0x0b1e and 0x0b34.
+- [Phase 2] Read `delay_200_500_e80` at lines 1801–1805: hpd_absent 200,
+  unprepare 500, enable 80.
+- [Phase 2] Read `generic_edp_panel_probe()` lines 820–839 and
+  `panel_edp_set_conservative_timings()` lines 755–771: miss path is
+  `WARN_ON`, dev_warn, unprepare 2000, enable 200.
+- [Phase 3] `git blame -L 2030,2080` on `panel-edp.c`: 0x0b1e is
+  `1a304a2f8f7dbe`, 0x0b34 is `1511d3c4d2bb30`. `git merge-base --is-
+  ancestor 1a304a2f8f7dbe HEAD` succeeded.
+- [Phase 3] `git log --oneline -15 -- drivers/gpu/drm/panel/panel-
+  edp.c`: recent commits are the same style of panel-ID additions.
+- [Phase 3] `git log --author="Yongxing Mou" -- drivers/gpu/drm/panel/`:
+  empty in this tree.
+- [Phase 3] `git log --grep=0x0b21 -- drivers/gpu/drm/panel/panel-
+  edp.c`: empty.
+- [Phase 4] Lore search found the v1 posting (2026-09-01) and Anderson’s
+  reply (2026-09-02). Openwall copy confirms Reviewed-by and push of
+  `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No v2 and no NAK.
+- [Phase 4] Direct lore URL fetch returned 403; content was taken from
+  the lore search hit and https://lists.openwall.net/linux-
+  kernel/2026/09/02/2555.
+- [Phase 4] `b4 dig -c` not run: that SHA is not in this checkout.
+- [Phase 4] drm 7.4-rc1 pull shortlog (https://lists.openwall.net/linux-
+  kernel/2026/10/22/45) line 4208 names this commit; pr-tracker-bot
+  (2026-10-24) says the pull merged as `5b0764a53235`. Other Yongxing
+  Mou commits in that pull are `drm/msm/dp`, not this driver.
+- [Phase 5] `find_edp_panel()` at lines 2211–2232 is a linear `panel_id`
+  compare. Callers: `generic_edp_panel_probe()` ← `panel_edp_probe()`
+  when compatible is `edp-panel` (line 931), from platform and DP-AUX
+  probe.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Grep for `0x0b21` /
+  `QV116FHB-N81` / `KD116N36` in `panel-edp.c`: no matches. Insertion
+  context verified at lines 2062–2063.
+- [Phase 7] `MAINTAINERS` “DRM DRIVER FOR GENERIC EDP PANELS”: reviewer
+  Douglas Anderson, file `drivers/gpu/drm/panel/panel-edp.c`.
+- [Phase 8] Failure mode taken from the probe code above, not from an
+  external crash report. No follow-up timing fix for this ID was found
+  in the 7.4 pull shortlog or in a search for `QV116FHB-N81`.
+- UNVERIFIED: Whether a timing correction landed in mainline after the
+  7.4-rc1 merge. Nothing in the searches indicated one, and that did not
+  change the verdict.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/core.c | 51 ++++++++++++++++++++---------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/core.c b/drivers/gpu/drm/amd/ras/core/core.c
-index 0e19cf41bc26f..cacb662975382 100644
---- a/drivers/gpu/drm/amd/ras/core/core.c
-+++ b/drivers/gpu/drm/amd/ras/core/core.c
-@@ -431,37 +431,56 @@ int ras_core_hw_init(struct ras_core_context *ras_core)
- 		ret = ras_fw_eeprom_hw_init(ras_core);
- 	else
- 		ret = ras_eeprom_hw_init(ras_core);
--	if (ret)
--		goto init_err6;
- 
--	ret = ras_core_eeprom_recovery(ras_core);
-+	/*
-+	 * NOTE:
-+	 * For ras_fw_eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, the ras_fw_eeprom_append won't be executed since ras_core
-+	 * or sys_func or sys_func->mp1_send_eeprom_msg is null.
-+	 *
-+	 * For eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, control->ras_max_record_count will be 0 and
-+	 * ras_eeprom_append will return -EINVAL since
-+	 * (num + control->ras_num_recs) > control->ras_max_record_count),
-+	 * and control->ras_tbl_mutex won't be used anymore before
-+	 * ras_eeprom_hw_fini
-+	 * Thus skip ras_eeprom_hw_fini in failed path is harmless.
-+	 */
- 	if (ret) {
--		RAS_DEV_ERR(ras_core->dev,
--			"Failed to recovery ras core, ret:%d\n", ret);
--		goto init_err6;
-+		RAS_DEV_WARN(ras_core->dev,
-+			"RAS EEPROM init failed (%d), bad page persistence disabled\n",
-+			ret);
-+	} else {
-+		ret = ras_core_eeprom_recovery(ras_core);
-+		if (ret) {
-+			RAS_DEV_ERR(ras_core->dev,
-+				"Failed to recovery ras core, ret:%d\n", ret);
-+		} else {
-+			if (ras_fw_eeprom_supported(ras_core))
-+				ret = ras_fw_eeprom_check_storage_status(ras_core);
-+			else
-+				ret = ras_eeprom_check_storage_status(ras_core);
-+
-+			if (ret)
-+				RAS_DEV_WARN(ras_core->dev,
-+					"Failed to check eeprom storage status, ret:%d\n", ret);
-+		}
- 	}
- 
--	if (ras_fw_eeprom_supported(ras_core))
--		ret = ras_fw_eeprom_check_storage_status(ras_core);
--	else
--		ret = ras_eeprom_check_storage_status(ras_core);
--	if (ret)
--		goto init_err6;
--
- 	ret = ras_process_init(ras_core);
- 	if (ret)
--		goto init_err7;
-+		goto init_err6;
- 
- 	ras_core->is_initialized = true;
- 
- 	return 0;
- 
--init_err7:
-+init_err6:
- 	if (ras_fw_eeprom_supported(ras_core))
- 		ras_fw_eeprom_hw_fini(ras_core);
- 	else
- 		ras_eeprom_hw_fini(ras_core);
--init_err6:
-+
- 	ras_gfx_hw_fini(ras_core);
- init_err5:
- 	ras_umc_hw_fini(ras_core);
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 96783d5e27fc7..bfb49b647b961 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2060,6 +2060,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0af2, &delay_200_500_e50_p2e80, "NE140QDM-NX2"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b09, &delay_200_500_e50_po2e200, "NV140FHM-NZ"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80, "NE140QDM-N6A"),
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b21, &delay_200_500_e80, "QV116FHB-N81"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50, "NV122WUM-N41"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b43, &delay_200_500_e200, "NV140FHM-T09"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b56, &delay_200_500_e80, "NT140FHM-N47"),
 -- 
 2.53.0
 
