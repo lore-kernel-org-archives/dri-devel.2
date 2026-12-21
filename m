@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD08609BFDD
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEC0607BAB4
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaxo+DUi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B7FF10F8AF;
-	Mon, 21 Dec 2026 17:32:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 81AC410F8AA;
+	Mon, 21 Dec 2026 17:32:49 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 28C3910F8B8;
- Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A7D4810F8AA;
+ Mon, 21 Dec 2026 17:32:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4E59A6235F;
- Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
- Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1AEE462378;
+ Mon, 21 Dec 2026 17:32:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 602DC1F000DA;
+ Mon, 21 Dec 2026 17:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874339;
- bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
+ s=k20260515; t=1797874362;
+ bh=QuxQ9kNAMtQo9K3NOluTLcbRJnO0+G/YqiZx+38YJQw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
- 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
- 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
- qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
- JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
- 4Fn5JRLKYiM0Q==
+ b=iaxo+DUiuLdXASBhaMFqBOKuSmTjocjw9nt+2jlI/byVH4UrQw6DODQb9qvccC49e
+ Lndkdlat1hyp+bKZ5Cbg78wGRp9r54xyktiyo8g20XnzIOmKzoDcjAe4u+IE/q0bKk
+ KhoUmI8CamkYw/wuYEIwhWXMaTiSQ2GBbsgatzgkrhMTW7CVqPWSd6LM3MnfV7vxOa
+ N1QOkG99tFsGfJl1YJgVeLG0A1fBMnhrjxFBLP0oNx2Wa26ZyeKwVDwWf4MqY41MKZ
+ ASzA0riigt6spBntVGr3PYl6mWAmuRPkDM7BCoy1mziqQupI3c/PbmiGqi8+qmM5Ys
+ 0irZIfw3pl4cA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead
- of find
-Date: Mon, 21 Dec 2026 11:58:42 -0500
-Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sasha Levin <sashal@kernel.org>,
+ robdclark@gmail.com, quic_abhinavk@quicinc.com,
+ dmitry.baryshkov@linaro.org, airlied@gmail.com, daniel@ffwll.ch,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/msm/a2xx: Add hangcheck progress detection
+Date: Mon, 21 Dec 2026 11:58:56 -0500
+Message-ID: <20261221171316.1184659-621-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,337 +67,372 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hawking Zhang <Hawking.Zhang@amd.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
+[ Upstream commit a43726b835b2b3779f87f8da773834dccc5b6754 ]
 
-Replace external find calls with GNU Make’s $(rwildcard …)
-to collect files. Depending on ‘find’ can fail if it’s
-unavailable or returns no matches, which left CFLAGS_*
-unset. In that case, floating-point code was built
-with -mno-sse, leading to build failures.
+A2xx has no progress callback, so any submit still running when the
+hangcheck timer expires is declared hung, no matter whether the CP is
+advancing. A false lockup is particularly expensive here: a2xx recovery
+is unreliable, and a second reset shortly after the first one leaves
+a2xx_hw_init() failing for good, so everything submitted afterwards
+fails as well.
 
-Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Compare the CP IB1/IB2 base and remaining size between timer
+expirations, like a6xx does.
+
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757299/
+Message-ID: <20260930-adreno-progress-v2-1-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is Linux 7.3.6. This patch should be backported: it is a
-two-line build fix for AMD display, the buggy `find` logic is still in
-this tree, and a missing `find` leaves DML2 floating-point objects
-without FPU flags so `amdgpu` fails to build.
+**Backport `a43726b835b2` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** A valid A2xx submission can still be executing when
+its completion fence is sampled. The local driver treats an unchanged
+fence as a GPU hang and can reset the GPU and retire that submission
+before it finishes. The patch gives advancing work more time while
+preserving the existing three-extension limit. It applies unchanged,
+cross-compiles for ARM, and passed a test of the progress and retry
+logic. Physical A2xx behavior was not independently tested. [Local
+hangcheck handler](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Recovery
+worker](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:461) ·
+[Upstream submission](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-1-3882f0fcd7b4@oss.qualcomm.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
-sources with GNU make `rwildcard` instead of an external `find`].
+- **1.1 Record:** Subsystem `drm/msm/a2xx`, verb `Add`. The claimed
+  intent is to distinguish a long-running submission from a stalled
+  Adreno command processor.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`,
+  `Patchwork: https://patchwork.freedesktop.org/patch/757299/`,
+  `Message-ID: <20260930-adreno-
+  progress-v2-1-3882f0fcd7b4@oss.qualcomm.com>`, and `Signed-off-by: Rob
+  Clark <robin.clark@oss.qualcomm.com>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or
+  stable `Cc` trailers.
+- **1.3 Record:** The author reports false resets on unfinished work and
+  says a second reset in quick succession can leave `a2xx_hw_init()`
+  failing on subsequent work. The message gives no affected release,
+  A2xx workload, or crash trace. The local source confirms the false-
+  reset path and the hardware-init error path. The persistence of the
+  second-reset failure is the author’s observation. [Patchwork
+  submission](https://patchwork.freedesktop.org/patch/757299/) · [A2xx
+  recovery](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:269) · [Adreno
+  reinitialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:715)
+- **1.4 Record:** Despite the additive subject, this fixes a correctness
+  bug. A2xx emits its completion fence after the indirect buffers and a
+  wait-for-idle command. An unchanged fence therefore cannot distinguish
+  advancing work from a stall. [A2xx submission
+  sequence](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:13)
 
-**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
-Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
-`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
-text. That absence is expected for a candidate and is not treated as a
-negative signal. Alex Deucher is the amdgpu maintainer.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: If `find` is missing or returns no names,
-`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
-runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
-x86, soft-float / general-regs-only elsewhere). Floating-point display
-code then fails to build. No stack trace and no version range are given
-in the message.
+- **2.1 Record:** One file, `drivers/gpu/drm/msm/adreno/a2xx_gpu.c`,
+  **+18/−0**. The two hunks add `a2xx_progress()` and register it in
+  `a2xx_gpu_funcs`.
+- **2.2 Record:** The first hunk reads the base and remaining-size
+  registers for both indirect-buffer levels, compares all four values
+  with the previous per-ring sample, saves the new sample, and returns
+  whether it changed. The second hunk connects that result to the
+  existing hangcheck timer. Previously `made_progress()` returned false
+  immediately for A2xx because the callback was absent. [Posted
+  diff](https://patchwork.freedesktop.org/patch/757299/) · [Local
+  callback handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:639)
+- **2.3 Record:** The bug is a false hang diagnosis. When a fence is
+  unchanged and work is outstanding, a changed command-processor sample
+  now earns an extension. An unchanged sample or an exhausted retry
+  budget still permits recovery.
+- **2.4 Record:** The change is surgical. All snapshot fields are
+  initialized, the four register offsets already appear in the A2xx
+  register-dump ranges, and the callback adds no allocation, lock, or
+  hardware write. The timing change matters: registering the callback
+  halves the nominal default period from 500 to 250 ms. Work that keeps
+  the same four values can therefore still time out, while an initial
+  sample differing from saved state can grant a stalled job an
+  extension. The timer rounds expiry and the core caps progress
+  extensions at three. [Register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml:238) ·
+  [Timer setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916)
+  · [Period and retry constants](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.h:237)
 
-**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
-disguise. The failure mode is a hard build error of `amdgpu` when
-`CONFIG_DRM_AMD_DC_FP` is on.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `21af872cd8c69` introduced A2xx support in the v5.0
+  development cycle. The hangcheck at that commit already diagnosed a
+  hang from an unchanged, outstanding fence. `d73b1d02de085` added the
+  optional progress mechanism in the v6.2 cycle and implemented it for
+  A6xx. Blame attributes the current A2xx table layout to
+  `491fadb2b818e`, a later move into the GPU catalogue. Both the
+  original A2xx driver and the progress framework are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The driver
+  introduction, the contemporary hangcheck code, and the later framework
+  commit establish the history directly.
+- **3.3 Record:** The recent A2xx file history includes the catalogue
+  move, an A225 shader fix (`6a7b0a670ba4d`), and removal of obsolete
+  performance infrastructure (`6477bd5ef0f69`). The candidate is patch 1
+  of 3. Its sibling commits implement callbacks in other GPU drivers.
+- **3.4 Record:** Dmitry Baryshkov is a regular MSM contributor and a
+  listed Qualcomm display maintainer. The Adreno-specific entry lists
+  Rob Clark as maintainer. Clark committed and signed the patch. His
+  sign-off is distinct from a `Reviewed-by` or `Tested-by` statement.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:8278)
+- **3.5 Record:** The callback signature, `msm_cp_state`, per-ring
+  storage, register definitions, and retry policy all exist in v7.3.6.
+  The A3xx and A5xx patches supply no dependency. [Callback
+  interface](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.h:89) ·
+  [Snapshot and ring state](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.h:43)
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
-added helper and one replaced assignment (`+2/-1` in the submitted
-diff). No C sources, no API, no behavior change at runtime. Scope:
-single-file build-system fix.
+### Phase 4 — Mailing lists and external evidence
 
-**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
-$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
-from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
-and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
-`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
-makefile) is unchanged. Affected path: makefile parse time for every
-DML2 object, not a runtime error path.
+- **4.1 Record:** `b4 dig` matched the committed diff by exact patch ID.
+  The September 27 v1 covered A3xx and A5xx. The September 30 v2 added
+  A2xx as patch 1. V2 was the latest revision found. The retrieved
+  thread contained no A2xx objection, review request, or stable
+  nomination. [V1 cover](https://lore.kernel.org/all/20260927-adreno-
+  progress-v1-0-f0bbbd6a4ac7@oss.qualcomm.com/) · [V2
+  cover](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Rob Clark,
+  Sean Paul, Konrad Dybcio, Akhil P Oommen, and the `linux-arm-msm`,
+  `dri-devel`, `freedreno`, and `linux-kernel` lists. The A2xx thread
+  contains no independent test result. [Original
+  message](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-1-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.3 Record:** Searching for `a2xx_hw_init`, reset, and hangcheck
+  found the author’s patch. I found no independent A2xx report,
+  affected-user count, or hardware trace. The concrete rendering
+  workload measured on A306 belongs to the A3xx patch. [A3xx
+  report](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.4 Record:** Patch 2 implements A3xx sampling. Patch 3 uses an
+  additional performance counter on A5xx. The replies about continuing
+  SDM660 hangs were attached to patch 3. Neither sibling is required to
+  build or use the A2xx change. [Series
+  thread](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.5 Record:** Searches of the stable archive found no discussion
+  specifically nominating or rejecting this A2xx change. This is a
+  bounded search result and carries no weight in the verdict.
 
-**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
-flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
-`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
-`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
-compiled as a non-FPU unit.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The helper is the usual GNU make recursive
-wildcard. On this tree it returns the same 56 `.c` files as `find`, with
-an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
-risk. `rwildcard` is not used anywhere else in the tree. Regression risk
-is low: when `find` works, the file list is unchanged; when `find` is
-absent, flags are applied instead of silently skipped.
+- **5.1 Record:** `a2xx_progress()` is the only new function. The other
+  change is the A2xx operations-table entry.
+- **5.2 Record:** `made_progress()` is the sole caller through
+  `gpu->funcs->progress`. It runs from `hangcheck_handler()` in timer
+  context when the completed fence is unchanged and behind the submitted
+  fence. A2xx initializes one ring, and `adreno_active_ring()` returns
+  ring zero. [Hangcheck handler](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Active
+  ring](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:710)
+- **5.3 Record:** The callback calls `gpu_read()` four times and
+  `memcmp()` once, then writes the snapshot into `ring->last_cp_state`.
+  `gpu_read()` uses `readl()` on the GPU register mapping. The ring is
+  zero-allocated. [MMIO accessor](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.h:654) · [Ring
+  allocation](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.c:82)
+- **5.4 Record:** Ordinary userspace submissions reach this path.
+  `MSM_GEM_SUBMIT` allows render-node access. Its handler queues a DRM
+  scheduler job, `msm_job_run()` calls `msm_gpu_submit()`, and that
+  function submits to A2xx and arms the timer. The special privileged-
+  submit flag is unnecessary. [Ioctl registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_drv.c:804) · [Scheduler
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) · [Submit and timer
+  arm](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:793)
+- **5.5 Record:** Local A6xx uses the same per-ring comparison, with
+  generation-specific handling for power collapse and prefetched
+  commands. The A3xx sibling uses the same four registers as the
+  candidate. [Local A6xx implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) · [A3xx
+  sibling](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/)
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the checkout
 
-**Step 3.1:** Record: `git blame` shows the `find` line came from
-`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
-out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
-itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
-“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
-Both are in 7.3.6.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, consistent
+  with the Makefile. The A2xx operations table has no `.progress` entry,
+  and the generic code still returns false for a missing callback. The
+  bug is present. [Local A2xx table](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:537)
+- **6.2 Record:** **Clean apply.** The local target file and upstream
+  parent have the identical blob `df4cded9143f8`. `git apply --check`
+  passed. In an isolated source tree, the patched file matched upstream
+  byte for byte and built as a 32-bit ARM object with
+  `CONFIG_DRM_MSM=m`. `llvm-nm` confirmed the object contains
+  `a2xx_progress`.
+- **6.3 Record:** The scoped local history search and direct inspection
+  found no equivalent A2xx fix. The existing A6xx callback is registered
+  only in other operations tables.
 
-**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
-switching FPU flags from an explicit object list to a generated file
-list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history of this makefile is frame-size
-limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
-`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
-candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
-that is already in this tree, and the surrounding lines match, so it
-applies as written.
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected
+  subsystem is the DRM/MSM Adreno A2xx GPU driver. The catalogue assigns
+  this operations table to A200, its i.MX51 variant, A220, and A225.
+  [A2xx catalogue](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_catalog.c:12)
+- **7.2 Record:** The Adreno subsystem is active. Its latest 20 local
+  path-history entries include resume, runtime power management, and
+  register-access fixes. The A2xx fence-only behavior predates that
+  recent work.
 
-**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
-(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
-both signed off and sent the rebased patch. Recent Hawking commits in
-`dml2_0/` specifically were not found; his display commits elsewhere in
-the subsystem are present.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
-`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
-`18bcc49d879c8`. Both are in this checkout. No new helper, config
-symbol, or header is required. GNU make 4.0 is already the documented
-minimum.
+- **8.1 Record:** Affected users are those running the MSM driver on a
+  supported A2xx GPU. The change is confined to that hardware’s callback
+  table.
+- **8.2 Record:** The trigger is outstanding work whose completion fence
+  remains unchanged at a hangcheck observation even though the command
+  processor has advanced. A process with access to the render node can
+  submit such work through the ordinary interface. Its frequency on
+  deployed A2xx systems is unverified.
+- **8.3 Record:** **High severity for affected GPU clients.** If the job
+  is still outstanding when recovery runs, the worker advances its
+  fence, resets the GPU, retires the presumed offending job, and replays
+  the remaining jobs. This establishes a concrete consequence even
+  without relying on the reported persistent failure after repeated
+  resets. [Recovery worker](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:461)
+- **8.4 Record:** **High benefit for affected workloads, low backport
+  risk.** The patch can prevent a valid job from being discarded. The
+  main trade-off is the shorter sampling period for work that shows no
+  change in the four observed registers. The existing retry cap bounds
+  how long changing samples can postpone recovery.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
-in this tree, so there is no local hash. Lore search found two
-submissions of the same subject:
+- **9.1 Record:** Evidence for backporting includes the reachable false-
+  reset path, loss of the presumed offending submission, existing
+  bounded retry logic, identical source context, successful ARM
+  compilation, and passing logic checks. The principal uncertainty is
+  hardware coverage: A2xx register movement under real workloads, field
+  frequency, and the persistent second-reset failure were not
+  independently verified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
-  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
-  was still `$(FULL_AMD_DISPLAY_PATH)`.
-- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
-  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
-  top of the absolute-path makefile. This matches the diff under review
-  (`index 5388bf094fbcd`).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | ARM object build and executable
+tests of the actual callback and retry logic passed. Hardware coverage
+remains unverified. |
+| Fixes a real user-visible bug | PASS | Normal render submissions can
+be falsely reset and retired. |
+| Fixes an important issue | PASS | A false GPU reset can interrupt
+valid rendering work. |
+| Small and contained | PASS | 18 additions in one hardware-specific
+file. |
+| No new feature or API | PASS | Implements an existing internal
+watchdog callback. |
+| Applies to the local tree | PASS | Identical preimage, clean apply,
+successful target-object build. |
 
-No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
-for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
-follow-up reverting or fixing `rwildcard` showed up on lore.
+- **9.3 Record:** The ordinary hang/correctness rule applies. No device-
+  ID, quirk, device-tree, build, or documentation exception is needed.
+- **9.4 Record:** The verified loss of valid GPU work justifies taking
+  the standalone patch for v7.3.6.
 
-**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
-Wentland. Carlos Llamas replied on 2026-05-19:
-https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
-by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
-patch, not copied onto the August rebase or the commit text you were
-given.
+### Verification
 
-**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
-failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
-(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
-warnings suppressed). He said this patch fixes that. His report is dated
-before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
-bug that this tree already contains a fix for. The August rebase was
-still sent after that path fix, specifically to drop the `find`
-dependency.
-
-**Step 4.4:** Record: Standalone patch, not a series. The only related
-in-tree commit is the earlier path anchor, which this change keeps.
-
-**Step 4.5:** Record: No stable-list thread for this subject. The lore
-stable query returned nothing useful.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: No C function changes. The makefile symbols
-touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
-`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
-
-**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
-`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
-`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
-from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
-set. The result is per-object `CFLAGS` on the `amdgpu` link.
-
-**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
-`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
-goes away.
-
-**Step 5.4:** Record: Reachable for any build with
-`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
-that unconditionally). This is a normal distro amdgpu build, not an
-obscure option.
-
-**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
-explicit object list and does not call `find`. The only `$(shell find
-…)` in the display driver is this one line. Other in-tree `find` uses
-(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
-path.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
-`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
-present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
-(2026-10-18).
-
-**Step 6.2:** Record: Clean apply. The August patch context
-(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
-overrides) matches the current file. Later edits in this file only
-changed the frame-size limit block above that section (`fbc988f236a60`,
-2026-10-01).
-
-**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
-of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
-directory. It does not remove the `find` dependency. Including this
-makefile from another directory with `find` on `PATH` still lists 56
-files. With `find` removed from `PATH`, make prints `find: No such file
-or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
-`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
-fixes in 7.3.6.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM amdgpu display core
-(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
-in-tree driver for current AMD GPUs, and DC is default-on. Not core
-mm/sched, and not a staging driver.
-
-**Step 7.2:** Record: The makefile is actively changing through 2026
-(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
-new discovery logic, not in long-stable code from years ago, but the
-logic is already in this release.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
-when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
-users are unaffected; the bug is compile-time.
-
-**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
-makefile parse”, or `find` returns no names. `findutils` is not listed
-in `Documentation/process/changes.rst`. A normal distro has `find`, so
-this is not every build. Hermetic or minimal `PATH` builds hit it every
-time. It is not a userspace-triggerable runtime bug.
-
-**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
-the mailing list shows modpost undefined references (`__eqdf2` and the
-rest). On x86 the same missing flags leave objects under `-mno-sse`.
-Severity for affected builders: the driver does not build. Not a runtime
-oops.
-
-**Step 8.4:** Record: Benefit is high for those builds and zero at
-runtime. Risk is very low: two makefile lines, file list verified
-identical to `find` on this tree (56 files, empty `diff`), no lock or
-API change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real build break of a default-on driver; mechanism
-reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
-upstream maintainer sent it after the out-of-tree path fix and it landed
-in 7.4; Google `Tested-by` on the same approach with a concrete modpost
-failure; tiny and equivalent when `find` works; code and prerequisites
-are in 7.3.6; clean context match.
-
-Against: the May 2026 report predates `18bcc49d879c8`, so that
-particular out-of-tree miss is already fixed here; systems with `find`
-installed do not change behavior; no stable nomination and no second
-test of the August rebase. Those do not remove the remaining `find`-not-
-present failure.
-
-Unresolved: Carlos’s environment was not reproduced, so it is not proven
-that his May failure was “`find` missing” rather than the relative path.
-That does not weaken the failure mode reproduced here.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS. Same 56 files as `find` on this
-   tree. Carlos tested the April version; the August version is the same
-   discovery function on the path anchor this tree already has.
-2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
-   flags and the amdgpu build fails.
-3. Important issue? PASS as a build error (stable rules list build
-   errors explicitly). Not a runtime crash.
-4. Small and contained? PASS. One makefile, two lines of logic.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-change lines are present.
-
-**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
-documentation change.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
-already here does not cover a missing `find`, and that case still strips
-FPU flags from every DML2 file.
-
-Verification:
-
-- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
-  described as unset `CFLAGS_*` and `-mno-sse` build failure.
-- [Phase 2] Diff is the `find` line in
-  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
-  `rwildcard`.
-- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
-  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
-- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
-  path and current `find` line from `18bcc49d879c8`.
-- [Phase 3] `git merge-base --is-ancestor` for both commits against
-  `HEAD`: both are ancestors.
-- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
-  Hawking.Zhang@amd.com/
-- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
-  20260821160207.751241-1-alexander.deucher@amd.com/
-- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
-  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
-- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
-  later lore fix for `rwildcard`. No stable-list hit.
-- [Phase 5] `dc/Makefile` includes `dml2_0` only under
-  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-  `DRM_AMD_DC_FP` when the arch has kernel FPU support
-  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
-  still `$(shell find ...)`.
-- [Phase 6] Including that makefile from another directory with `find`
-  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
-  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
-  still the real source directory.
-- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
-  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
-  is `-msse -msse2`.
-- [Phase 8] Failure mode is a build break, confirmed by the makefile
-  experiment and by the mailing-list modpost errors. A full `amdgpu`
-  rebuild with `find` removed was not run.
-- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
-  missing `find` or the relative-path bug fixed later by
-  `18bcc49d879c8`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used a path- and date-limited subject search to identify the
+upstream object. `git show` confirmed the subject, body, author,
+committer, and trailers. |
+| 2 | Inspected both diff hunks and `--numstat`, the register XML, all
+three A2xx dump tables, the state layout, and timer setup. Confirmed
++18/−0, four register reads, a halved nominal interval, and three
+permitted extensions. |
+| 3 | Ran targeted blame, file and author histories, function/subject
+searches, `git show` on the driver and framework introductions, and
+`merge-base --is-ancestor` checks against release boundaries and `HEAD`.
+Verified the v5.0 and v6.2 history, catalogue move, and local
+prerequisites. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
+both series and the eight-message v2 thread. Direct browser access
+failed, but the lore mbox and Patchwork page were retrieved separately.
+Scoped `lei` searches found the author’s report and no A2xx-specific
+stable discussion. |
+| 5 | Semcode was unavailable. Traced the ioctl, scheduler, submit,
+timer, callback, and recovery paths with source searches and direct
+reads. Compared A6xx and the A3xx sibling. |
+| 6 | Checked the version, blobs, ancestry, local history, and clean
+application. Built `a2xx_gpu.o` with LLVM and ARM `multi_v7_defconfig`.
+`file`, `llvm-nm`, and a byte comparison verified the object
+architecture, callback symbol, and patched source. The checkout’s driver
+file remained unchanged. |
+| 7 | Read `MAINTAINERS`, Kconfig, the A2xx catalogue, and the latest 20
+Adreno history entries to verify ownership, hardware scope, and
+activity. |
+| 8 | Inspected fence publication and recovery ordering. Ran the actual
+callback and `made_progress()` against mock register reads. The checks
+passed for a missing callback, each register changing independently,
+repeated identical samples, retry exhaustion, and retry reset. No A2xx
+hardware was available. |
+| 9 | Compared those results with the checked-out stable rules. The
+verdict rests on the verified false-reset and job-retirement path,
+independently of the unverified repeated-reset outcome. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/adreno/a2xx_gpu.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-index 289bac08c82c1..edacc15dfc2ee 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
- THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
- DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+index df4cded9143f8..59d2f1684e6a4 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+@@ -489,6 +489,23 @@ static u32 a2xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
  
--DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
-+rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
-+DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
- 
- # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
- DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
++static bool a2xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read(gpu, REG_AXXX_CP_IB1_BASE),
++		.ib2_base = gpu_read(gpu, REG_AXXX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_AXXX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_AXXX_CP_IB2_BUFSZ),
++	};
++	bool progress;
++
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state));
++
++	ring->last_cp_state = cp_state;
++
++	return progress;
++}
++
+ static struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a2xx_gpu *a2xx_gpu = NULL;
+@@ -553,6 +570,7 @@ const struct adreno_gpu_funcs a2xx_gpu_funcs = {
+ 		.gpu_state_put = adreno_gpu_state_put,
+ 		.create_vm = a2xx_create_vm,
+ 		.get_rptr = a2xx_get_rptr,
++		.progress = a2xx_progress,
+ 	},
+ 	.init = a2xx_gpu_init,
+ };
 -- 
 2.53.0
 
