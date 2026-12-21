@@ -2,154 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D40606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:27:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11019606A333
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 06:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=skIxP5Nh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm+CHiLf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2362C10E069;
-	Mon, 21 Dec 2026 06:27:52 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011052.outbound.protection.outlook.com
- [40.93.194.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AFC8610E082
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:27:45 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=upkC8EYtj4vzKNZSfCSAXgwmPBTYJvpbbeUz9c515awIPZCNzg296T7jjAuyIW+AH54kZUj9E2Qlbv3w2sTt0LOu4vndCVYkNrUfZcwWaOaod6Kw1GfFQZZ96xTSS8ApC/VitaimY611Cn//n9JWQ7q33EBMSGlZTKbURpVXnkDrlErX1IYl7oVgZ46l8HuV79UoB6E1sjMVWI3IvvN/8E+2iVYAkSGeX+A5R/70HlpniAeD6C0zjpWfOJ/6WD6CCbOXHJoRs5HDsTpd3xaKRwuU/fvAiE4prWC8/rEsX6IaLIFQPwMfA3bAl3DhVkfzXRbecZqYWVIaRrTWGIK2ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
- b=DXAFH/iWWZdHaziP74tfPAChIRhU1khMVN4u8hh1jpOcXdXZWjy/H8SEW9iVg3P6M/wWCxxuEYVeu9mtgip+olLUWdsOLvrohYBpbXTqkWUHs+ZCZ0owhgVGqbZI9oMjqw3BqqmHS8vempZ/dzfd+hRndEAhrbo9nrhxAqq1N/YooDZ+PA0Fmq8gieF3Tedy222mq4J+UZVw7mtO6rew+5QqA/R4oFHe9qxUXefV29a21Nmld5SryuDQXx43XF5WOnYX9D+qT2afNpQNSYosqCNdCD22LRjxwCPGZImzPYE+EsBxe6BDSNLcIklbFlwEWNovPHtqXOhcy3Lhp+kZAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
- b=skIxP5NhSLzHfsbqR10t/PztkAq+G1Q9iL/AX6dpYZlxm891LkNmBPiygF8XXTalbSvo2iRsqXPWeBohx+dUfm1jfwvAL6EN//Mg9pK0Dbf6PmBgitVs9I/iXKjKSmJylX6FRUHGGpeurqLoEUHRFwEMe60uVAGO9UAre+J+Bp8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by BN7PPFA8145BD40.namprd12.prod.outlook.com
- (2603:10b6:40f:fc02::6de) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 06:27:41 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:27:41 +0000
-Message-ID: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-Date: Mon, 21 Dec 2026 17:27:28 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0177.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::17) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7258710E082;
+	Mon, 21 Dec 2026 06:28:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E629610E082;
+ Mon, 21 Dec 2026 06:28:20 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 918A7403C1;
+ Mon, 21 Dec 2026 06:28:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A531F000D9;
+ Mon, 21 Dec 2026 06:28:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797834500;
+ bh=MV2SRA8YXIzbQFm5myhxY7V+I1sCIhbXXG/LrArIOOI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=gm+CHiLf+dcwgauQcj6I/btiDUhbgfjAFULt6YSNSBITKjoDiUwNR0ToushZLdrr1
+ +EU4E/olv0oPnn4UmvoHHCmBBV6qVsxbFYfKtqWC1/YdMRSE336pKvtcuZAeLXTPXD
+ hSXtMMJ2jRF2kxwrVkuypxyp8XwMmqebW3HZOJ+QIO3JFcBwshKguBPNtdnksMcc6g
+ /uCvQvlOC8kEzK9JD+4yB/LWLlrH380bnDTQldkacdZmLjwZIOIyQgipgfWqZUlLt/
+ NkzgU/qNSxYdNu3764VwGnBDEqbEZ98GM0p3k9raX7K5r20hgvXTsNFPMb6o0/skTa
+ K2XZM0S2hxEkQ==
+Message-ID: <sashiko-outbox-281019@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <246787c22d95c32078e52030470a42b6bb826939.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
+ <246787c22d95c32078e52030470a42b6bb826939.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|BN7PPFA8145BD40:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|3023799007|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: SUWFZNvqZVoDBe3WoCbOcmSmJhLUcHuUnmxYibYBRbKgJh5r7bALmJmo7D7C+8OqwK9YJUP49mesXBIs9Y1tUp9XfuQxQkutxpINECFJABTHvk2247WMMU8twnihumtX8l6rRmJRWaBkAv8BsaECu6cqHJL+OE1HSXHsvUxBDE4c3PpCqHL/aBb/pVdLbmoJjpiPzpYvtwMW+oE933dBEznVoaYm29fCJC94+AbFu1V73I0uzDsEV42yUtZEla6vTknm3sH7V4eIsB0XxvDQqwZMb0VMP+31rB38Fm9u7rn8x5ysxLsssx0HVdUZbpdt+eLumKUEmb4yK7PLDH8b/YJOoVMiyG0KSC2i+MITfSXNNjjDxzOGT3H83kdioSw0hAZUC1V5oPoREwswFLBqQKJRzK8LLTne6AN0naIDy3gJRxBaao89VqL0GtgBQTNHH9hSfaF04F7zVm5Xnga71iPDwDsuwlMfQIlZXWSV5WEiN4TfjGuGqUgUpW1eGMUHS1t0ryNkDpQD3mIRwqPyX8EdVie8IvuEoOZt8UoxwwL1VRib7mY7lMfV8xTYfIvwEWQY0WojCcw2Um/28214iMkMcldYrC1mgBw6UIuz8ScFeVEY+9V21lN+zx9JXnXIBAs786shbkT8CQac8Zsf6HH2cQV++ESHE634hgXf7Ac=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(3023799007)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(11063799006)(4143699003)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dGFQZzRubmdRTE5yQkFZTUIzQUQ2eElUUWl3Ui9LMU80WHBhMWxKRWkrc3BG?=
- =?utf-8?B?NjdwN3U0WUw0NldUd1djTnVaR25oUDlGL3NKeUxoVmY5elZyaUNpSVhmYnRz?=
- =?utf-8?B?Rm5JSWFMdng1T05iVmRpMnB2K3RLVkZhc29JVS9OeS92L0pzRFZ2STZzdnhP?=
- =?utf-8?B?enJkUFN2Y3g5aDN3Qmxta3lodkZRWEFqN2duMTQ5Z2wyMkljejg5b3RoaVBs?=
- =?utf-8?B?cEJJQzMzNnp0MWFueUZOK0FYdHczQW9zNVRqU3lwc3p2UlFCdU4xSUhRUWhx?=
- =?utf-8?B?V29VbGgrOXZpU3dxemg0WjdEMThDaldLRnN5QUVXanBtTzJZUGFuNmN6RXZ0?=
- =?utf-8?B?NW9aN3Yzd25DQ2Jha0xyMFIzWEJIWXlBdytzTDlEWFFHZlYzakFtSHRVWEhy?=
- =?utf-8?B?WXQ5cFdZL1prNVg1eThmaUdZdUx0cVZycm5qbjlicXNKZ3JqbjFwOHFpbU5W?=
- =?utf-8?B?bllqcEFNWGpOTjRWWVVCM0RrN3NRQm9NYzRQRkRGVUJFL2ZwN1RLQjZPdzB6?=
- =?utf-8?B?VHdoV1UxRnUxVm9XNysvVDBQMjROdEhnNXdEb1dBUWdCK1VCbHlrTTBlekZ5?=
- =?utf-8?B?UG1jSUk4U3Z4WUVtNjkrQnEvMWs4VWF1b3NLQ1hJYkFGeDBuQlgvTkRlUkk2?=
- =?utf-8?B?emxqcHkzbUpjemVtTnB5L25pdURVZFNxZEsxZlFLUk5oblMzUjZTVjNwMUZR?=
- =?utf-8?B?YU5IWDJHN3JtWWkwWnRGNE52bUZkSzFodjgwVytLeGRPeGlBZkNBMEdsa25t?=
- =?utf-8?B?eUtyNXM0RFpSQU9wanNKd0lzK3hCZjdrQzBWWUVXMVRYVzdFNTdSQTJoTmdt?=
- =?utf-8?B?N0h4Z3FvNVlTYnNuWHY1d3UwK3RHU2RsL3g2cHJzWWNRNStmeEhGeFZHUWF2?=
- =?utf-8?B?VzZQd1k5R3RiSjNxNE12UExZRUhQa3Y1M3pOVzRxR0lmRkpIUmVPMlMybzNj?=
- =?utf-8?B?cG1pYW4vNDJoT1NXSnpSb3hqUzRvcEtYMTQrbXMzbjA4OTFaQm1xUFpDSGQ0?=
- =?utf-8?B?blgyQ08yKzJyc05SN0x6NXY3S21sZGJmOE4yZjFzZEhFandZNUZsTnpVYWVY?=
- =?utf-8?B?TGhGYXRISy9IOW9WYkNNU1B1b1VFQVd6eHhoNHlwbUlMc3NhdzlMUXo3NzRn?=
- =?utf-8?B?TjVUeEJyQlZleHI5Q0taZkw0TkFNRjZ2bG9JUDh6L2tHeEh0b2JCemhNOFBl?=
- =?utf-8?B?OW1ialhHVFNBM3RMNUFUcTVYYUV2TklHZmxCWFAxZXdiNzZwdXR5aWpkdmc2?=
- =?utf-8?B?YmNnUE5lUEhrTE5SN09nbVoyamF3b21kQ2NOdTEzWFVPUUhQU0Z0VHFLSDFU?=
- =?utf-8?B?dkxzSDJsUUxuL1BDa0VTOUtVOTdjb2ZQc2s4S25sVGhEcWtDNVRTMG1tb0ZV?=
- =?utf-8?B?VVdneDJLUmxaS3ZZRUtxQjVWQStjajYwMkNOZjZqMmtjUVJkaEFubVJOOE1H?=
- =?utf-8?B?Z2I3RWl0VXZuZ01XalFVTnU0QStFQlVKZUpWeWYwRm1DUFhDL0FYamwzeTVw?=
- =?utf-8?B?ZmRWSzhQZDhjOUNwNExGRkt2L3hGN2pnd3VHL0svR0loNDVSc1lIT2FlaDd1?=
- =?utf-8?B?aktGN0NQZWNIZEREYWFEYnd2bFMzbVk3M2xnR1ZnUzlPNDJqZ2VmTFdrTzFR?=
- =?utf-8?B?Mk13dTVvYnF2alJzUUdzZWpWVXBkL3hNRW55NzRLMkV1SDF1c2xFWGVJdW5O?=
- =?utf-8?B?MGxYN0hDUG02WUhIbjBMS0xlVzRqT0JEblVQN1VTOWs2eWl3WWQvVHVhdUhF?=
- =?utf-8?B?QjloWE5kSVRhVFcvWlhsdHZTU1VmSXllVW9pdEx5MHNURmc1OWsyRmZNbzhX?=
- =?utf-8?B?ZkdxS1RBc2ZYU0Z1NktySUdLZGNPVXlGMVY1bGM0eDBqMkJWVXlZQTRFV3dU?=
- =?utf-8?B?SndMc0k2bG5OK0pFeEJTLzNiWlZpbUV0WWdjNU5XSmgwSjRNZHNEM3Q5cDJW?=
- =?utf-8?B?WUJWdndMZTRIcFpWN3ZYY0JKdnhWVENXa0liRGJGbjhKeXI5RW5QdElxaGh4?=
- =?utf-8?B?NW56b0I0ZVpBbEw1VmhzVG90VThMRlBFS0hmOGtKeFJOMC9kbkNubzl3Vm5J?=
- =?utf-8?B?UkNEZGVlTWIxUnlaNnZYcFh4TmdGeXk5WFNZM3dOM1dSTWhTRjFkRXFEbG1S?=
- =?utf-8?B?SW8zYTdRaHFFdjI0cWtpWVZLT2hZbk1VSGppSDBXUElCTlJhdmtJaklrZzlm?=
- =?utf-8?B?NENmZmR4bWsyOE1pcmZGOUNGdGhWS2NrTmZ1TTQ5SFJPQ2tDRGl4bjhDQldh?=
- =?utf-8?B?eTRyYzh2NEwxNm9XLzUyckllV0N1MDFGZEV2d0w5TmlySUxtVmdna0NZMGZs?=
- =?utf-8?B?RG5PU1hNMk1YR2JKb1M1UHFRS3VSR25ZYllhMm1BOVBzQmlDeTRXQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:27:41.1082 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IU5a+w8NIH2/TEPMs/2ErCMYeiRPQdVxC57kHzhbQ2LMgRtEpe+qKg8Glvkpwqx4pYhVqt5+lKcTpor5OTfBDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFA8145BD40
+Date: Mon, 21 Dec 2026 06:28:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -160,52 +52,311 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18/12/26 01:51, Dave Hansen wrote:
-> On 12/16/26 18:42, Borislav Petkov wrote:
->> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
->>> I meant the CoCo firmware stack. As you can see from the existing x86
->>> callers that need zeroed memory, they do memset() after a
->>> private-to-shared conversion because the conversion can modify the
->>> contents.
->> What CoCo firmware stack and what does that have to do with zeroed memory?
-> 
-> IIRC, there are SEV (or maybe it was SME) variants that don't hide
-> ciphertext. 
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] drm/i915/panel: anchor selection lacks fallback for
+  atomic_check limits
+- [Medium] drm/i915/panel: VRR anchor gated on EDID quirk breaks
+  fastboot and power
+- [Medium] drm/i915/panel: panel_anchor_fixed_mode() validates wrong
+  fixed-mode clock
+- [Medium] drm/i915/panel: seamless VRR switch bypasses
+  VRR_ANCHOR_VTOTAL_MAX check
+- [Medium] drm/i915/panel: 32-bit signed overflow in stretched VRR
+  vtotal calculation
+- [Medium] drm/i915/panel: fallback to
+  intel_panel_fixed_mode_vrr_highest() bypasses checks
+- [Medium] drm/i915/panel: VRR anchor mode_valid() allows joiner modes
+  that disable VRR/LRR
+- [Low] drm/i915/panel: redundant intel_panel_fixed_mode_vrr_highest()
+  anchor path
+--
 
-The ciphertext hiding (an SNP extension) makes the hw return FFs when accessed with a wrong current ASID (==wrong key) instead of returning cipher text (what all other variants of SEV do).
+commit f723772ea11ad60cff13e87176ca2dcaedfb80c0
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-> They change the memory encryption key on conversions. Reads
-> after this see the old contents, but decrypted with the wrong key.
+drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-Correct.
+This patch anchors full modesets on quirked multi-refresh-rate panels to the
+highest valid refresh rate fixed mode within the VRR range on HAS_LRR
+platforms, and adds a highest-vrefresh selection path when no vrr_ref_mode
+is provided.
 
-> It's not quite right to say that the conversion modifies the contents,
-> though. It _looks_ that way, but there was no actual write to memory.
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..dfc58e8d6ecae 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
 
-Weeeell, in early boot an SEV guest preserves memory some time during conversion (copy somewhere, flip the Cbit, copy back).
+[ ... ]
 
-But at no point the PSP FW knows/does conversion or requires memory writes.
+> +static const struct drm_display_mode *
+> +panel_anchor_fixed_mode(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		enum drm_mode_status status;
+> +
+> +		if (!intel_vrr_is_in_range(connector, drm_mode_vrefresh(fixed_mode)))
+> +			continue;
+> +
+> +		if (best_mode &&
+> +		    drm_mode_vrefresh(fixed_mode) <=3D drm_mode_vrefresh(best_mode))
+> +			continue;
+> +
+> +		status =3D connector->base.helper_private->mode_valid ?
+> +			connector->base.helper_private->mode_valid(&connector->base,
+> +								   fixed_mode) :
+> +			MODE_OK;
+> +		if (status !=3D MODE_OK) {
 
-> TDX also _must_ write to the memory as a part of the private=>shared
-> conversion process. You get machine checks without them because TDX
-> endeavors to hide ciphertext.
-> 
-> Aneesh, I also think it would be a valuable exercise to collect all of
-> the "encryption" users you are targeting here and explain what their
-> properties and constraints are. That seems like excellent cover letter
-> fodder.
+[Severity: Medium]
+Can calling helper_private->mode_valid() on fixed_mode validate the wrong
+clock when two fixed modes round to the same integer drm_mode_vrefresh()?
 
-I'd add that there are two distinct cases for zeroing 1) hiding secrets or 2) getting guaranteed zeroed memory. And 2) did not really work but everyone knows to not trust __GFP_ZERO so we have memset(0) right after conversions all over the place.
+For eDP, intel_dp_mode_valid() calls intel_panel_mode_valid(), which looks
+up intel_panel_fixed_mode(connector, mode) and overwrites target_clock with
+that mode's clock.  Because is_best_fixed_mode() uses a strict less-than
+comparison, ties on integer vrefresh always return the first matching entry
+in connector->panel.fixed_modes.
 
+If the first 120 Hz timing fails with MODE_CLOCK_HIGH, a lower-clock
+alternate timing that also rounds to 120 Hz (such as 119.88 Hz or reduced
+blanking) will be validated against the rejected timing's clock and falsely
+rejected, losing the high-refresh anchor.
 
--- 
-Alexey
+[Severity: Medium]
+Can mode_valid() accept a high-refresh fixed mode that requires pipe joiner
+and then break single-pipe modesets or disable VRR/LRR?
 
+For eDP panels with VBT pipe_joiner_enable (or force_joined_pipes > 1),
+intel_dp_mode_valid_format() iterates for_each_joiner_candidate() and
+returns MODE_OK even when single-pipe operation is impossible.  Anchoring a
+60 Hz request on such a mode causes intel_dp_compute_link_config() to fail
+with -EINVAL if the CRTC cannot join pipes.
+
+Even when pipe joiner succeeds, intel_vrr_compute_config() clears
+crtc_state->vrr.in_range whenever crtc_state->joiner_pipes is set,
+disabling both VRR and seamless LRR switching while consuming an extra pipe.
+
+[ ... ]
+
+> + * Modes the panel fitter would need to scale are not considered: the pi=
+pe is
+> + * always driven at the resolution of @mode, so @mode itself still gets =
+picked
+> + * when no unscaled fixed mode of its family can reach its vrefresh.
+> + */
+> +static const struct drm_display_mode *
+> +intel_panel_fixed_mode_vrr_highest(struct intel_connector *connector,
+> +				   const struct drm_display_mode *mode)
+> +{
+
+[ ... ]
+
+> +		if (!is_vrr_compatible(fixed_mode, mode))
+> +			continue;
+> +
+> +		/*
+> +		 * An exact vrefresh match matches the requested mode, keep
+> +		 * its exact timings instead of re-rounding them via the
+> +		 * highest vrefresh mode of the family.
+> +		 */
+> +		if (fixed_mode_vrefresh =3D=3D vrefresh)
+> +			return fixed_mode;
+> +
+> +		if (!best_mode ||
+> +		    fixed_mode_vrefresh > drm_mode_vrefresh(best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+> +
+> +	/*
+> +	 * Modes the panel fitter would need to scale do not match any fixed
+> +	 * mode family above, pick the closest fixed mode that can reach the
+> +	 * requested vrefresh for them.
+> +	 */
+> +	if (best_mode)
+> +		return best_mode;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		int fixed_mode_vrefresh =3D drm_mode_vrefresh(fixed_mode);
+> +
+> +		if (!intel_vrr_is_in_range(connector, fixed_mode_vrefresh))
+> +			continue;
+> +
+> +		if (fixed_mode_vrefresh < vrefresh)
+> +			continue;
+> +
+> +		if (is_best_fixed_mode(connector, vrefresh,
+> +				       fixed_mode_vrefresh, best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+> +
+> +	return best_mode;
+> +}
+
+[ ... ]
+
+> @@ -97,6 +261,19 @@ intel_panel_fixed_mode_vrr(struct intel_connector *co=
+nnector,
+>  	    !intel_vrr_is_in_range(connector, drm_mode_vrefresh(vrr_ref_mode)))
+>  		return NULL;
+> =20
+> +	/*
+> +	 * Without a vrr_ref_mode anchor the pipe at the highest vrefresh mode
+> +	 * of the family of the requested mode, so that a later seamless switch
+> +	 * to a higher vrefresh does not need a full modeset. This is only done
+> +	 * for the quirked MRR panels, keep the closest fixed mode selection
+> +	 * otherwise.
+> +	 */
+> +	if (!vrr_ref_mode &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		return intel_panel_fixed_mode_vrr_highest(connector, mode);
+
+[Severity: Low]
+Is intel_panel_fixed_mode_vrr_highest() redundant with
+panel_anchor_fixed_mode() and intel_panel_fixed_mode_vrr()?
+
+Because is_vrr_compatible() requires matching clock, horizontal timings,
+and vsync offsets, picking the highest vrefresh in mode's own family yields
+the same stretched adjusted_mode in intel_panel_compute_config_vrr() as
+picking the closest vrefresh, and cannot anchor a lower-clock mode onto a
+higher-clock family.  The second loop also duplicates
+intel_panel_fixed_mode_vrr(), the dispatch omits the HAS_LRR() guard used
+in intel_panel_compute_config_vrr(), and the function comment claims scaled
+modes are not considered and mode itself is picked, contradicting the
+fallback loop that selects a panel fixed_mode.
+
+[ ... ]
+
+> @@ -246,11 +423,64 @@ static int intel_panel_compute_config_vrr(struct in=
+tel_atomic_state *state,
+>  	const struct drm_display_mode *fixed_mode =3D NULL;
+>  	int vrefresh, fixed_mode_vrefresh;
+> =20
+
+[ ... ]
+
+> +	if (state->base.allow_modeset &&
+> +	    HAS_LRR(to_intel_display(connector)) &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+
+[Severity: Medium]
+Can unconditionally substituting the highest-refresh anchor here regress
+valid lower-refresh-rate modesets when downstream atomic checks fail?
+
+panel_anchor_fixed_mode() only runs single-connector mode_valid(), which
+cannot see dynamic or multi-pipe constraints such as
+crtc_state->bw_constrained / max_link_bpp_x16 in intel_modeset_pipe_config()
+or global watermark, bandwidth, and CDCLK limits in intel_atomic_check().
+Without checking crtc_state->bw_constrained or falling back to the requested
+lower-refresh fixed mode on failure, a valid 60 Hz modeset can now fail with
+-EINVAL.
+
+[Severity: Medium]
+Should generic VRR/LRR anchoring be gated on
+DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE, and is overriding every
+allow_modeset commit intended despite its fastboot and power impact?
+
+Once commit "drm/edid: prefer the highest vrefresh native mode for adaptive
+sync panels" promotes the highest refresh rate mode in drm_edid.c, quirked
+panels are indistinguishable from compliant MRR/VRR panels, which remain
+unfixed unless added to an EDID quirk table.
+
+Forcing the highest-refresh clock on every allow_modeset commit also
+reverses commit 4a2bdf0c87c7 ("drm/i915/panel: Attempt VRR based refresh
+rate change for !allow_modeset"): userspace can no longer enter a
+lower-dotclock 60 Hz power-saving mode with allow_modeset, and booting from
+a 60 Hz BIOS/GOP state mismatches the inherited clock family and breaks
+fastboot.
+
+[ ... ]
+
+> +	if (fixed_mode && drm_mode_vrefresh(fixed_mode) !=3D drm_mode_vrefresh(=
+adjusted_mode)) {
+> +		int vtotal =3D DIV_ROUND_CLOSEST(fixed_mode->clock * 1000,
+> +					       fixed_mode->htotal *
+> +					       drm_mode_vrefresh(adjusted_mode));
+> +
+> +		if (vtotal > VRR_ANCHOR_VTOTAL_MAX ||
+> +		    vtotal - (fixed_mode->vtotal - fixed_mode->vsync_start) < 1) {
+> +			drm_dbg_kms(connector->base.dev,
+> +				    "[CONNECTOR:%d:%s] stretched VRR anchor vtotal %d over limit\n",
+> +				    connector->base.base.id, connector->base.name,
+> +				    vtotal);
+> +			fixed_mode =3D NULL;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can fixed_mode->clock * 1000 inside DIV_ROUND_CLOSEST() overflow 32-bit
+signed int?
+
+fixed_mode->clock is a signed 32-bit int in kHz, so multiplying by 1000
+overflows above 2147483 kHz, which is reachable with pipe-joiner dotclocks
+or DisplayID timings.  A negative wrap rejects the anchor and can then hit
+the same overflow when computing u16 adjusted_mode->vtotal below, while a
+positive wrap bypasses VRR_ANCHOR_VTOTAL_MAX; using
+DIV_ROUND_CLOSEST_ULL(mul_u32_u32(...), ...) as in drm_mode_vrefresh()
+would avoid the overflow.
+
+[Severity: Medium]
+When this check clears fixed_mode =3D NULL, does falling through to
+intel_panel_fixed_mode_vrr(connector, adjusted_mode, NULL) bypass the
+mode_valid(), VRR_ANCHOR_VTOTAL_MAX, and HAS_LRR() guards?
+
+intel_panel_fixed_mode_vrr() dispatches quirked MRR panels to
+intel_panel_fixed_mode_vrr_highest(), which checks none of those limits.
+If panel_anchor_fixed_mode() rejects an undrivable 120 Hz mode and returns
+60 Hz, a 90 Hz request clears fixed_mode and intel_panel_fixed_mode_vrr_hig=
+hest()
+re-selects the rejected 120 Hz mode; similarly, a stretched vtotal above
+8192 (or overflowing u16) can still reach TRANS_VTOTAL.
+
+Also, the underflow check only verifies that vsync_start >=3D 1 rather than
+>=3D fixed_mode->vdisplay.
+
+>  	/*
+>  	 * Attempt a VRR based refresh rate change if possible
+>  	 * when userspace has forbidden a full modeset.
+>  	 */
+> -	if (!state->base.allow_modeset) {
+> +	if (!state->base.allow_modeset && !fixed_mode) {
+>  		struct intel_crtc *crtc =3D to_intel_crtc(crtc_state->uapi.crtc);
+>  		const struct intel_crtc_state *old_crtc_state =3D
+>  			intel_atomic_get_old_crtc_state(state, crtc);
+
+[Severity: Medium]
+Does a seamless (!allow_modeset) refresh-rate drop bypass the
+VRR_ANCHOR_VTOTAL_MAX check?
+
+If a full modeset starts at the anchor's native refresh rate, the vtotal
+check is skipped.  A later seamless commit with allow_modeset =3D=3D false
+skips the allow_modeset anchor block and its vtotal check, re-selects the
+high-clock anchor via vrr_ref_mode, and stretches adjusted_mode->vtotal
+unconditionally.
+
+Because intel_pipe_config_compare() skips crtc_vtotal checks when
+update_lrr is set, a stretched crtc_vtotal exceeding 8192 is written
+directly to TRANS_VTOTAL in intel_set_transcoder_timings_lrr(), which can
+cause display blanking or pipe timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4361f6687ba52b1ec24=
+8eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D2
