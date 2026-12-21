@@ -2,38 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FDB606A68D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231C4606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1yLPxU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E871010E83E;
-	Mon, 21 Dec 2026 07:54:59 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C21110E83E
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:54:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8865210E893;
+	Mon, 21 Dec 2026 07:55:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01D7C10E893
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:55:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8CC2061CC8;
- Mon, 21 Dec 2026 07:54:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D431F000DA;
- Mon, 21 Dec 2026 07:54:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BE48B41469;
+ Mon, 21 Dec 2026 07:55:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E96E1F000D9;
+ Mon, 21 Dec 2026 07:55:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797839692;
- bh=LWTr781Mbiw5sUeIfLr1qai097CWFdT9ili5g/BkSDg=;
+ s=k20260515; t=1797839751;
+ bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=Vy1yLPxUVd8gO7yCaWcsCoVwndrvpei++p9V7yllEOD7s77QVKQSZ7LmowvQzloXG
- G3+SJ7PSOqHkrdtK+Vv6LFM8kfgO/D/qnHaRTitTRvVKMmKPWJmMQb/dJzLmEzl/RB
- pZloxDElnpMLca6643QqKqQ/EVWTNccPg70W74+PjcKpzAGyDo5UqrTTsc1NY414zW
- F8L8uCf5dNDsaxDx7Qv0xqPV5i39bhQyjrVkO9cRtjH9yNfBWRf2GkkJWZFAdbYVBQ
- K5pVEfPli2DNEASKJYpl/CF/qDzljAr8yq3PDTMSk6oUwDrMQ3jDTF+ctcT48KW7Cf
- 8osfJV9qTscKA==
-Message-ID: <4f97cb8e-0617-4b6c-aa12-ee920bd1ecc0@kernel.org>
-Date: Mon, 21 Dec 2026 08:54:46 +0100
+ b=FSWxK0Eu521Kx5369motr3wjQONRpEFEMptnRH8XQDF/1qy/aSclkio+vMuahCXyr
+ c6hSVh3TJwTpYuYptmpH948asCAnyJGTh/aOjp7zZsda0fK7TQOUQOWnHgH3yUZ4Kr
+ 2uGS0YLDBBKHziceqd8gf/k3TOjn7x6oe+JwRx/pyej7WW+revbBlPeXqMxXhkHxnH
+ 0HiQBgO8AqCsExPm+BmjE9JaSuGvAs6VN8RlpJ/eHKU070kdyxhc4/xckCT19eGTHo
+ uSMHqB/yQIfakIgDFss5Mqqn4ooXKv2sR1DmukEGYK6jwVeE91dvxanTDbrhdMauA5
+ KgE+uLzpX6rxg==
+Message-ID: <2dd67c35-befa-4407-947d-b30aea686fee@kernel.org>
+Date: Mon, 21 Dec 2026 08:55:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 04/13] arm64: dts: rockchip: rk356x: Use the
- NPU-specific IOMMU compatible for the NPU MMU
+Subject: Re: [PATCH v9 05/13] accel: rocket: Introduce per-SoC rocket_soc_data
 To: Midgy BALON <midgy971@gmail.com>, linux-kernel@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
@@ -45,7 +44,7 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
  Jiaxing Hu <gahing@gahingwoo.com>
 References: <20261217001735.3242899-1-midgy971@gmail.com>
  <20261220231308.40951-1-midgy971@gmail.com>
- <20261220231308.40951-5-midgy971@gmail.com>
+ <20261220231308.40951-6-midgy971@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -91,7 +90,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261220231308.40951-5-midgy971@gmail.com>
+In-Reply-To: <20261220231308.40951-6-midgy971@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -113,32 +112,24 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 21/12/2026 00:12, Midgy BALON wrote:
-> The NPU's MMU is not the same revision as the other RK356x MMUs: per
-> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
-> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
-> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
-> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
-> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
-> 
-> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
-> add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
-> untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
-> must keep the plain v2 behavior.  (The ISP MMU has the same limitation
-> and can use the new compatible when its DT node is added.)
+On 21/12/2026 00:13, Midgy BALON wrote:
+> Add a per-SoC data structure carried in the OF match table, currently
+> holding only the NPU AXI address width, and use it for the per-core DMA
+> mask instead of a hardcoded 40-bit value.  No functional change: the
+> RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
+> address width.
 > 
 > Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->  Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 3 +++
->  arch/arm64/boot/dts/rockchip/rk3568.dtsi                    | 2 +-
->  2 files changed, 4 insertions(+), 1 deletion(-)
+>  drivers/accel/rocket/rocket_core.c | 7 ++++++-
+>  drivers/accel/rocket/rocket_core.h | 9 +++++++++
+>  drivers/accel/rocket/rocket_drv.c  | 6 +++++-
+>  3 files changed, 20 insertions(+), 2 deletions(-)
 
 
-Please run scripts/checkpatch.pl on the patches and fix reported
-warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
-patches and (probably) fix more warnings. Some warnings can be ignored,
-especially from --strict run, but the code here looks like it needs a
-fix. Feel free to get in touch if the warning is not clear.
+I do not understand why drivers depend on DTS. They cannot. Please read
+submitting patches in DT to understand how this should be organized. DTS
+CANNOT go via accel subsystem.
 
 Best regards,
 Krzysztof
