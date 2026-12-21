@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E44A606DA4D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1E6606A643
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdP+8zRv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89D6B10F82A;
-	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3ADDF10F820
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:19:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57B0210F82B;
+	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4F5110F831
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A2E8562274;
- Mon, 21 Dec 2026 17:19:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A35C1F000D9;
- Mon, 21 Dec 2026 17:19:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8220B406F7;
+ Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAF1F000E7;
+ Mon, 21 Dec 2026 17:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873565;
- bh=XjcdM6YOf1xNJD6kxNyp1u5B7/JwEeXGZA0z7CgbxGw=;
+ s=k20260515; t=1797873599;
+ bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=KdP+8zRvwPUszhkENku7Br26hTjw+mH2fZ6H8yCarIDPoBH45ewlfG/k+1lYS5pgP
- aFMizK7qgwyROB8jg8P7U8fIYblevsmqkgktmXNRM++nbCohDyWTFDjhnfSN0YAN4+
- c4j5CUYOT4E7jvmyLfmtUGJt+s6QQOaF5RJHy2E0OPsMhVCDVYwnxGkQJ+f1Dd07MN
- 9Mg+GLIm9uhZFJ25AhbmtQKZlGIWnfTzHR1hYO0ZIrQ2FIUvN4j0l6K87RiklKE4LC
- pWcjRiB6ky3qkgi7nDE+ZmkxXqh5+BxZEDmYxUxK8tMNBnLIHfGpeHfeGKlcaw5ERi
- 4k6jT6dt3wIvA==
+ b=T0Xds2S01SUyTmt4ZHm9vqFKJThLfNPvFpmUB0kBL1vfS6FiemeWX0FUShcp+JIto
+ yEZGrSsglQS4Jszg7306QPk1k6dwDsJoPdSxj9KW0xV22Nevq4oEOUiS2oK2Zhry9Z
+ BaK1nuubA1Qmje2TpCC1ZwN9iGUzskEllMwTu3rYbaCFooaJtynUWd7WNP2rpI+giW
+ lRlS9MpxzzIBaQz/aPm/SkcY/yVfdDNhocbIoExxXYV9YhwzSkvrzCRI0xjVMOyg7j
+ kYmZ/BWTNi5NGYWBvxwpReN3PMNsBM8MgvC1dfQZ5eOsrcI7ZzziTCkzKcyHy1nXcH
+ BPjpzUXzWmvPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
- thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add support for BOE panel
- used in KD116N36-30NB-A001
-Date: Mon, 21 Dec 2026 11:51:52 -0500
-Message-ID: <20261221171316.1184659-197-sashal@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+ Yongbang Shi <shiyongbang@huawei.com>, Sasha Levin <sashal@kernel.org>,
+ xinliang.liu@linaro.org, tiantao6@hisilicon.com, airlied@gmail.com,
+ daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/hibmc: Set up vblank event to be send on the
+ next vblank
+Date: Mon, 21 Dec 2026 11:52:12 -0500
+Message-ID: <20261221171316.1184659-217-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -59,345 +60,362 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-[ Upstream commit e7dee5c0ff819034092befc1cdba2e008a5c5ee3 ]
+[ Upstream commit 225635a3f482aa45841eff9e6128a747e98933d7 ]
 
-Add the BOE 0x0b21 panel entry used in the K&D Technology
-KD116N36-30NB-A001 eDP LCM, place the EDID here for subsequent
-reference. Timing values come from the KD116N36-30NB-A001 spec.
+Do not send the vblank event when the page flip completes, but when
+the vblank interrupt fires. Sending the vblank event at the wrong time
+can break synchronization of the display update with the vblank period.
 
-00 ff ff ff ff ff ff 00 09 e5 21 0b 00 00 00 00
-01 1e 01 04 a5 1a 0e 78 0a 24 10 97 59 54 8e 27
-1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 b2 39 80 d4 70 38 4b 40 30 20
-36 00 04 8c 10 00 00 1a 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 1a 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fe
-00 51 56 31 31 36 46 48 42 2d 4e 38 31 0a 00 b3
+Use the vblank helper drm_crtc_vblank_atomic_flush(), which sets up
+the vblank event accordingly. In case of an error, it still sends out
+the vblank event immediately; thus not starving consumers.
 
-Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
+Link: https://patch.msgid.link/20260827082915.61176-3-tzimmermann@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a one-line panel ID for hardware that this tree already drives.
-It should be backported to Linux 7.3.6.
+**Backport `225635a3f482` to the checked-out v7.3.6 tree.** HiBMC
+currently sends a flip-completion event during atomic flush, so a
+display client can receive the previous vblank’s sequence and timestamp
+before the next refresh occurs. The patch arms the event for the next
+vblank and preserves immediate delivery if DRM cannot acquire a vblank
+reference. It applies cleanly, the patched driver builds, and the author
+reports testing the series on an RH1288 v3. [Local flush
+callback](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:423) · [Series cover
+letter and hardware test](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/panel-edp] [Add] [BOE 0x0b21 panel entry used
-in the K&D KD116N36-30NB-A001 eDP module]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/hibmc`. The action is “Set up” a pending
+event for delivery on the next vblank. |
+| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>`
+and `Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>`. The third and
+final trailer is the `Link` to the [original submission](https://patch.m
+sgid.link/20260827082915.61176-3-tzimmermann@suse.de). |
+| 1.3 Body | The author identifies lost synchronization between display
+updates and the vblank period. The cause is immediate event delivery on
+the commit path. The proposed helper defers delivery when vblank is
+available. The message gives no affected version, crash trace, or
+reproducer. |
+| 1.4 Hidden fix | This is an explicit timing fix. Although the diff
+removes a private callback, it changes when userspace receives a
+completion event. [Upstream commit](https://kernel.googlesource.com/pub/
+scm/linux/kernel/git/next/linux-
+next/+/225635a3f482aa45841eff9e6128a747e98933d7) |
 
-**Step 1.2:** Record:
-- Reviewed-by: Douglas Anderson <dianders@chromium.org> (reviewer for
-  `drivers/gpu/drm/panel/panel-edp.c` in `MAINTAINERS`)
-- Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-- Signed-off-by: Douglas Anderson <dianders@chromium.org> (he also
-  pushed it)
-- Link: https://patch.msgid.link/20260901-edp-id-
-  boe-v1-1-f5e2c44255f7@oss.qualcomm.com
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-  of Cc: stable is expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: The body adds the BOE panel ID 0x0b21 used in the
-K&D Technology KD116N36-30NB-A001 LCM and pastes the EDID for reference.
-Timing is taken from that module’s spec. The EDID decodes to vendor BOE,
-product 0x0b21, monitor name `QV116FHB-N81`, which matches the string in
-the new table row. No crash, version range, or stack trace is described.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c`, with **2 additions and
+14 deletions**. It removes `hibmc_crtc_atomic_flush()` and changes one
+entry in `hibmc_crtc_helper_funcs`. |
+| 2.2 Three hunks | The first includes the helper declaration. The
+second removes the private callback that sent and cleared the pending
+event under `event_lock`. The third registers
+`drm_crtc_vblank_atomic_flush()` in the same callback slot. This changes
+the normal display commit path. |
+| 2.3 Mechanism | The old callback immediately reports the most recently
+processed vblank. The replacement takes the event from the new CRTC
+state under `event_lock`. If `drm_crtc_vblank_get()` succeeds, it queues
+the event for the current count plus one. If it fails, it sends the
+event immediately. [Local helper](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:51) · [DRM arm and send
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1085) |
+| 2.4 Quality and risk | The change is limited to event delivery and
+uses existing DRM locking and reference handling. There is one timing
+qualification. A vblank between the plane update and event arming can
+make the notification one refresh late. DRM documents this limitation. I
+did not verify that it occurred on HiBMC. [CRTC event
+contract](/home/sasha/linux-cve/include/drm/drm_crtc.h:387) |
 
-**Step 1.4:** Record: This is a device-ID addition, which stable rules
-accept on its own. It is also the fix the driver asks for: an
-unrecognized panel ID hits `WARN_ON` and falls back to conservative
-power delays.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `da52605eea8f` introduced both the immediate send and its
+callback registration. `1d98b9161172` added the hardware vblank
+interrupt handler. Both were present by v4.10-rc1. The immediate-send
+code is still in v7.3.6. |
+| 3.2 Fixes target | The commit has no `Fixes` trailer. Blame and
+inspection of the original display-engine commit independently establish
+the origin. |
+| 3.3 File history | Recent local changes include the shadow-plane
+conversion `60b5fa6edfef` and atomic-state type rename `5164f7e7ff8e`.
+Neither changed immediate delivery. The candidate was posted as patch 2
+of 2. |
+| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer and
+has prior HiBMC changes covering plane validation, framebuffer pitch,
+and memory management. Reviewer Yongbang Shi is a named HiBMC
+maintainer. [DRM-misc entry](/home/sasha/linux-cve/MAINTAINERS:8664) ·
+[HiBMC entry](/home/sasha/linux-cve/MAINTAINERS:8810) |
+| 3.5 Prerequisites | `d54dbb5963bd`, which introduced the shared
+helper, is an ancestor of local `HEAD`. Patch 1, `6ddd3164f656`, changes
+the return value for **unhandled** interrupts. The local handler already
+acknowledges a real vblank and calls `drm_handle_vblank(dev, 0)`. Patch
+2 therefore works independently. [Local IRQ handler](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) |
 
-**Step 2.1:** Record: `drivers/gpu/drm/panel/panel-edp.c`, +1/−0.
-Function context is the `edp_panels[]` initializer. Single-file, one-
-line table addition.
+### Phase 4 — Mailing list and external research
 
-**Step 2.2:** Record: Before, `edp_panels[]` jumps from BOE 0x0b1e
-(`NE140QDM-N6A`) to BOE 0x0b34 (`NV122WUM-N41`). After, BOE 0x0b21
-(`QV116FHB-N81`) sits between them and points at the existing
-`delay_200_500_e80` profile (`hpd_absent` 200, `unprepare` 500, `enable`
-80). Only probe of that panel ID changes.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by exact
+patch ID. Its revision search found v1 only. The six-message thread
+contains Shi’s review and Zimmermann’s reply, with no objection,
+requested revision, or stable nomination. [Submission](https://patch.msg
+id.link/20260827082915.61176-3-tzimmermann@suse.de) · [Review
+exchange](https://mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg634631.html) |
+| 4.2 Recipients | `b4 dig -w` identified HiBMC maintainers Yongbang Shi
+and Tian Tao, reviewer Xinwei Kong, DRM maintainers, and `dri-devel`.
+Shi supplied the recorded review. |
+| 4.3 Report and testing | The commit link identifies the patch
+submission. I found no separate user report or affected-user count. The
+author explicitly reports testing the series on an **RH1288 v3**. Test
+procedure and timing measurements were not supplied. [Cover
+letter](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.4 Series | The cover letter assigns distinct purposes to the two
+patches. Patch 1 corrects IRQ return values. Patch 2 connects event
+delivery to the hardware vblank path. The diffs confirm that separation.
+[Series description](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.5 Stable discussion | Direct lore archive queries returned HTTP 403.
+The stable-list mirror returned “No results found” for HiBMC with vblank
+or page-flip subject terms. A broader HiBMC query on the same mirror
+returned results. No stable-specific rationale surfaced in those
+searches. [Stable archive query](https://lore-kernel.gnuweeb.org/stable/
+?q=s%3Ahibmc+AND+%28s%3Avblank+OR+s%3A%22page+flip%22%29) |
 
-**Step 2.3:** Record: Hardware device-ID / quirk. `find_edp_panel()` is
-a linear scan on `panel_id` (and EDID identity). A miss in
-`generic_edp_panel_probe()` does `WARN_ON(!panel->detected_panel)`, logs
-“Unknown panel … using conservative timings”, and sets `unprepare =
-2000` and `enable = 200`. The new row supplies the spec delays and the
-panel name. The EDID block in the message is documentation only; modes
-still come from the panel EDID.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: Obviously correct and minimal. `delay_200_500_e80`
-and `EDP_PANEL_ENTRY` already exist. 0x0b21 is sorted between 0x0b1e and
-0x0b34 and does not collide with another ID. Only this panel ID is
-affected. Regression risk is confined to machines with this panel, and
-the chosen profile is the same one already used by many BOE entries.
-Douglas Anderson reviewed it and pushed it.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The only removed function is
+`hibmc_crtc_atomic_flush()`. Its replacement is the existing
+`drm_crtc_vblank_atomic_flush()`. |
+| 5.2 Callers | `hibmc_de_init()` registers the CRTC callbacks. On the
+HiBMC commit path, `drm_atomic_helper_commit_planes()` updates the plane
+and then invokes `funcs->atomic_flush(crtc, state)`. Flush runs in
+commit context, including worker context for a nonblocking commit.
+[Callback registration](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:545) · [Flush
+invocation](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_atomic_helper.c:3064) |
+| 5.3 Callees | The shared callback gets a vblank reference and arms or
+immediately sends the event. On a real vblank, `hibmc_interrupt()` calls
+`drm_handle_vblank()`. DRM dispatches due events for the matching CRTC
+and drops their references. [Event dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1882) |
+| 5.4 Reachability | A page-flip ioctl with `DRM_MODE_PAGE_FLIP_EVENT`
+creates a `DRM_EVENT_FLIP_COMPLETE`. HiBMC’s
+`drm_atomic_helper_page_flip()` puts that event into the CRTC state and
+submits a nonblocking commit. The atomic modesetting ioctl can also
+attach an event and reach the same flush. Both ioctls require DRM
+modesetting authority. [Page-flip ioctl](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_plane.c:1516) · [Atomic event
+setup](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1439) ·
+[Ioctl permissions](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_ioctl.c:706) |
+| 5.5 Similar code | Bochs, Cirrus-QEMU, Hyper-V and VeriSilicon use the
+same flush helper in this tree. The neighboring HiSilicon Kirin driver
+implements the same get/arm/send decision explicitly. [Kirin event
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:518) |
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: There is no buggy line to blame. The neighboring
-rows are long-standing: 0x0b1e is `1a304a2f8f7dbe` (Val Packett,
-2025-07-06) and 0x0b34 is `1511d3c4d2bb30` (Langyan Ye, 2025-07-23).
-Both are ancestors of HEAD. The generic unknown-panel `WARN_ON` path has
-been in `generic_edp_panel_probe()` since the generic eDP panel support
-landed. The missing ID is the gap.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile agrees. The local callback still sends the
+event immediately at line 431. [Affected line](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:431) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
+against both the working tree and index. The only difference between the
+local file and the upstream parent is an unrelated CRTC state-creation
+callback. With the patch applied to a temporary copy, Kbuild compiled
+the changed object and linked the full `hibmc-drm.o` driver object
+against the prepared v7.3.6 tree. |
+| 6.3 Equivalent fixes | Inspection of the registered callback and path-
+limited vblank/page-flip history found no equivalent fix. The helper is
+declared, exported, and built through `DRM_KMS_HELPER`, which HiBMC
+selects. [Helper export](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:72) · [HiBMC
+Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) |
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history of `panel-edp.c` is the same class
-of one-line ID additions (`NE140QDM-NX2`, `NE160QDM-NY1`, Sharp
-LQ120P1JX51, and others). This commit is standalone. Upstream shortlog
-lists four other Yongxing Mou commits in the 7.4 drm pull; they are
-`drm/msm/dp` changes and do not touch this file.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+change is confined to the HiSilicon HiBMC PCI display driver. It affects
+a userspace-visible KMS event on that hardware. |
+| 7.2 Activity | The last 20 local HiBMC commits include work on plane
+handling, display detection, DisplayPort, and IRQ setup. The specific
+immediate-send statement nevertheless dates to the original display-
+engine implementation. |
 
-**Step 3.4:** Record: Yongxing Mou has no commits under
-`drivers/gpu/drm/panel/` in this tree. Douglas Anderson is the listed
-reviewer of the generic eDP panel driver and is the person who reviewed
-and applied the patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `delay_200_500_e80` is
-defined at line 1801 of this tree. The patch applies at the existing
-0x0b1e / 0x0b34 boundary (lines 2062–2063). `git log --grep=0x0b21 --
-drivers/gpu/drm/panel/panel-edp.c` is empty.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the HiBMC display controller with
+`CONFIG_DRM_HISI_HIBMC` enabled and an active KMS client consuming flip
+events. |
+| 8.2 Trigger | An ordinary event-bearing display commit suffices. If
+flush runs between refreshes, the old callback can notify the client
+before the next vblank. Such requests are available to the DRM master or
+an appropriately authorized lessee. The ioctls have no separate root-
+only flag. Actual incidence was not measured. |
+| 8.3 Severity | **MEDIUM.** A client using the completion event to
+synchronize display updates can receive the wrong refresh sequence and
+timestamp. That is a functional error in what the event communicates.
+The evidence establishes no crash, corruption, or security impact.
+[Page-flip contract](/home/sasha/linux-
+cve/include/uapi/drm/drm_mode.h:1131) |
+| 8.4 Trade-off | **Meaningful benefit for affected clients, low
+backport risk.** The patch removes premature notification on the working
+vblank path, retains error-path delivery, and builds without adaptation.
+The remaining timing limitation is the possible one-refresh delay
+documented in phase 2. |
 
-## PHASE 4: MAILING LIST
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: Submitted 2026-09-01 as a single v1 patch,
-Message-Id `20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com`.
-Douglas Anderson replied 2026-09-02 with Reviewed-by and “Pushed to drm-
-misc-next” as commit `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No NAK,
-no requested changes, no later revision. No reviewer added Cc: stable.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** a verified userspace-visible timing
+error, an existing local helper and IRQ path, hardware testing of the
+series, HiBMC maintainer review, clean application, and a successful
+driver-object build. **Against or unresolved:** impact is hardware-
+specific, exact frame-latch timing was not measured, and I did not run
+the patched local kernel on HiBMC hardware. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Code
+inspection, upstream hardware test, and local build. **2. Real user-
+facing bug — PASS.** The old path can report a previous refresh as flip
+completion. **3. Important issue — PASS.** Reliable flip notification is
+part of the KMS interface, with medium functional severity. **4. Small
+and contained — PASS.** One file, +2/−14. **5. No new feature or API —
+PASS.** Existing callback and helper. **6. Applies locally — PASS.**
+Clean application and compilation on v7.3.6. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | Backport this commit on its own to v7.3.6. The
+companion IRQ diagnostic change and the upstream CRTC state-creation
+conversion are unnecessary for this fix. |
 
-**Step 4.2:** Record: Original To/Cc included Douglas Anderson, Neil
-Armstrong, Jessica Zhang, the drm-misc maintainers, dri-devel, and
-linux-kernel. That is the generic eDP panel reviewer plus the DRM panel
-maintainers.
+### Verification
 
-**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
-report is the patch itself: this panel is in shipping K&D modules and is
-unknown to the driver.
-
-**Step 4.4:** Record: Not a multi-patch series. The other Yongxing Mou
-commits in the 7.4 pull are unrelated MSM DP work.
-
-**Step 4.5:** Record: No stable-list discussion found. The commit is in
-mainline: Dave Airlie’s “drm for 7.4-rc1” pull (2026-10-22) lists
-“panel-edp: Support … KD116N36-30NB-A001” and the shortlog line
-“Yongxing Mou: drm/panel-edp: Add support for BOE panel used in
-KD116N36-30NB-A001”. pr-tracker-bot recorded the merge into
-torvalds/linux.git on 2026-10-24 as `5b0764a53235`.
-
-`b4 dig -c` was not run: `e7dee5c0ff819` is not an object in this
-checkout. The thread was recovered from lore search and the openwall
-copy of Anderson’s reply.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: No function body changes. The data change is one
-`edp_panels[]` entry consumed by `find_edp_panel()`.
-
-**Step 5.2:** Record: `find_edp_panel()` is called from
-`generic_edp_panel_probe()`. That runs from `panel_edp_probe()` when the
-node is compatible with `"edp-panel"`. `panel_edp_probe()` is the
-platform and DP-AUX probe path. Trigger is panel probe during display
-init, not a general syscall.
-
-**Step 5.3:** Record: On a hit, probe copies `detected_panel->delay`
-into the runtime descriptor and logs “Detected BOE QV116FHB-N81”. Modes
-still come from EDID. On a miss, `panel_edp_set_conservative_timings()`
-forces a 2000 ms unprepare and a 200 ms enable and stores
-`ERR_PTR(-EINVAL)`, which debugfs reports as `UNKNOWN`.
-
-**Step 5.4:** Record: Reachable on any board that probes this eDP panel
-through the generic `edp-panel` compatible (typical AUX-bus
-laptop/Chromebook path). An unprivileged user does not invoke it
-directly; it runs at device probe and on later power cycles.
-
-**Step 5.5:** Record: The file is a large table of the same
-`EDP_PANEL_ENTRY` pattern, including many BOE rows that already use
-`delay_200_500_e80`. No second copy of this ID exists.
-
-## PHASE 6: LOCAL TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `panel-edp.c`, `edp_panels[]`,
-`delay_200_500_e80`, and the unknown-panel `WARN_ON` path are all
-present. Grep finds no `0x0b21`, `QV116FHB-N81`, or `KD116N36`. The bug
-(unknown panel → warning + conservative delays) exists in this tree.
-
-**Step 6.2:** Record: Clean apply. Local context is identical to the
-patch:
-
-```2062:2063:drivers/gpu/drm/panel/panel-edp.c
-        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80,
-"NE140QDM-N6A"),
-        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50,
-"NV122WUM-N41"),
-```
-
-**Step 6.3:** Record: No earlier or alternate fix for 0x0b21 in this
-file’s history.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: DRM generic eDP panel driver
-(`drivers/gpu/drm/panel/panel-edp.c`). Criticality: IMPORTANT for users
-of that panel, peripheral for everyone else. `MAINTAINERS` lists Douglas
-Anderson as reviewer of “DRM DRIVER FOR GENERIC EDP PANELS”.
-
-**Step 7.2:** Record: Actively maintained. The last 15 commits on this
-file in 7.3.6 are panel-ID and timing fixes, several from 2026, so this
-tree already carries the same class of change.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific. Users of the BOE QV116FHB-N81
-cell in the K&D KD116N36-30NB-A001 11.6" FHD eDP module. Every other
-panel ID keeps its current row.
-
-**Step 8.2:** Record: Triggers on every probe of this panel, and again
-whenever power sequencing runs (blank, suspend, resume). Common for
-owners of the hardware. Not an unprivileged-user attack surface.
-
-**Step 8.3:** Record: Without the row the driver emits a `WARN_ON` and a
-dev_warn on probe (kernel warning taint) and waits 2000 ms to unprepare
-and 200 ms to enable instead of the spec’s 500 ms and 80 ms. The panel
-still lights up from EDID. Severity is MEDIUM for the warning and the
-multi-second power delay, and the change is in the explicit “add a
-device ID” stable category. Failure mode is not a panic or data
-corruption.
-
-**Step 8.4:** Record: Benefit is real for that hardware: the warning
-goes away and power sequencing matches the spec the maintainer accepted.
-Risk is very low (one line, existing delay struct, no API or behavior
-change for any other ID). Benefit outweighs risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: one-line ID in an existing driver; stable rules allow
-device IDs; it removes a deliberate `WARN_ON` and replaces overly long
-fallback delays with spec delays; reviewed and applied by the subsystem
-reviewer; in mainline since the 7.4-rc1 drm merge (2026-10-24);
-dependencies and insertion context are already in 7.3.6; no effect on
-other panels. Against: no Cc: stable (not a negative signal); no
-separate user bug report; the display still works via the conservative
-fallback, so this is hardware enablement rather than a crash fix.
-Unresolved: no follow-up correction showed up in the 7.4 pull shortlog
-or in searches for `QV116FHB-N81` / `0x0b21`; a later timing tweak after
-7.4-rc1 was not found.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One sorted table row, existing
-   delay object, maintainer Reviewed-by and push, in mainline since
-   2026-10-24.
-2. Fixes a real bug that affects users? PASS. Unknown ID warns on every
-   probe and uses 2000/200 ms delays instead of the spec’s 500/80 ms.
-   Stable rules also accept a device ID by itself.
-3. Important issue? PASS as a device ID and a hardware quirk. The
-   concrete symptom is a `WARN_ON` plus slow panel power cycles,
-   severity MEDIUM, limited to this panel.
-4. Small and contained? PASS. +1 line, one file.
-5. No new features or APIs? PASS. No new function, sysfs, parameter, or
-   uAPI. The name string is only the existing debugfs/log label.
-6. Can apply to this tree? PASS. Neighboring rows and
-   `delay_200_500_e80` match.
-
-**Step 9.3:** Record: Device-ID addition to an existing driver, which
-`Documentation/process/stable-kernel-rules.rst` allows (“fix a real bug
-that bothers people or just add a device ID”). It is also the hardware-
-quirk entry the driver’s unknown-panel path exists to collect.
-
-**Step 9.4:** Backport to this 7.3.6 tree. The generic eDP driver is
-already here, the delay profile is already here, and machines with this
-panel currently warn and wait on the conservative fallback. The change
-cannot affect any other panel.
-
-## Verification
-
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by and Signed-off-by Douglas Anderson, Link to msgid `20260901-edp-id-
-  boe-v1-1-f5e2c44255f7@oss.qualcomm.com`. No Fixes, Reported-by, or Cc:
-  stable.
-- [Phase 1] Decoded the pasted EDID: product bytes `21 0b` → 0x0b21;
-  descriptor `51 56 31 31 36 46 48 42 2d 4e 38 31` → `QV116FHB-N81`.
-- [Phase 2] Diff is a single `EDP_PANEL_ENTRY('B','O','E', 0x0b21,
-  &delay_200_500_e80, "QV116FHB-N81")` between 0x0b1e and 0x0b34.
-- [Phase 2] Read `delay_200_500_e80` at lines 1801–1805: hpd_absent 200,
-  unprepare 500, enable 80.
-- [Phase 2] Read `generic_edp_panel_probe()` lines 820–839 and
-  `panel_edp_set_conservative_timings()` lines 755–771: miss path is
-  `WARN_ON`, dev_warn, unprepare 2000, enable 200.
-- [Phase 3] `git blame -L 2030,2080` on `panel-edp.c`: 0x0b1e is
-  `1a304a2f8f7dbe`, 0x0b34 is `1511d3c4d2bb30`. `git merge-base --is-
-  ancestor 1a304a2f8f7dbe HEAD` succeeded.
-- [Phase 3] `git log --oneline -15 -- drivers/gpu/drm/panel/panel-
-  edp.c`: recent commits are the same style of panel-ID additions.
-- [Phase 3] `git log --author="Yongxing Mou" -- drivers/gpu/drm/panel/`:
-  empty in this tree.
-- [Phase 3] `git log --grep=0x0b21 -- drivers/gpu/drm/panel/panel-
-  edp.c`: empty.
-- [Phase 4] Lore search found the v1 posting (2026-09-01) and Anderson’s
-  reply (2026-09-02). Openwall copy confirms Reviewed-by and push of
-  `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No v2 and no NAK.
-- [Phase 4] Direct lore URL fetch returned 403; content was taken from
-  the lore search hit and https://lists.openwall.net/linux-
-  kernel/2026/09/02/2555.
-- [Phase 4] `b4 dig -c` not run: that SHA is not in this checkout.
-- [Phase 4] drm 7.4-rc1 pull shortlog (https://lists.openwall.net/linux-
-  kernel/2026/10/22/45) line 4208 names this commit; pr-tracker-bot
-  (2026-10-24) says the pull merged as `5b0764a53235`. Other Yongxing
-  Mou commits in that pull are `drm/msm/dp`, not this driver.
-- [Phase 5] `find_edp_panel()` at lines 2211–2232 is a linear `panel_id`
-  compare. Callers: `generic_edp_panel_probe()` ← `panel_edp_probe()`
-  when compatible is `edp-panel` (line 931), from platform and DP-AUX
-  probe.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Grep for `0x0b21` /
-  `QV116FHB-N81` / `KD116N36` in `panel-edp.c`: no matches. Insertion
-  context verified at lines 2062–2063.
-- [Phase 7] `MAINTAINERS` “DRM DRIVER FOR GENERIC EDP PANELS”: reviewer
-  Douglas Anderson, file `drivers/gpu/drm/panel/panel-edp.c`.
-- [Phase 8] Failure mode taken from the probe code above, not from an
-  external crash report. No follow-up timing fix for this ID was found
-  in the 7.4 pull shortlog or in a search for `QV116FHB-N81`.
-- UNVERIFIED: Whether a timing correction landed in mainline after the
-  7.4-rc1 merge. Nothing in the searches indicated one, and that did not
-  change the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used a file-limited subject lookup and `git show` to verify the
+commit identity, subject, body, author and all three trailers. The local
+`master` lookup had no match. The `origin/master` lookup found the exact
+commit, and an ancestry check confirmed it there. |
+| 2 | Read all three hunks, checked `--numstat`, and inspected the local
+flush, arm, send and event-dispatch implementations. Checked the
+documented ordering limitation against the local plane-update-before-
+flush call order. |
+| 3 | Blamed the callback, registration, IRQ handler and helper.
+Inspected the original display-engine change and the sibling IRQ diff.
+Used `merge-base --is-ancestor` for the release boundary and helper
+dependency. Examined the last 20 file commits, the author’s path-limited
+history, and the relevant maintainer entries. |
+| 4 | Ran `b4 dig -c 225635a3f482`, then `-a`, `-w` and `-m`. Read the
+six-message mbox and cross-checked the cover letter and review through a
+second archive. Direct web fetches failed, including an HTTP 403 on
+retry. Mirror searches recovered the series and provided a working
+control for the stable-list search. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to follow both ioctls through commit, plane update, flush,
+interrupt and event release. Checked access controls and sibling-driver
+implementations. |
+| 6 | Verified `HEAD`, the release Makefile, prepared build version,
+local driver contents, helper export, Kconfig and Makefile wiring.
+Compared the local file with the upstream parent, checked application
+against worktree and index, built the patched driver in a temporary
+directory, and verified the changed object references
+`drm_crtc_vblank_atomic_flush`. |
+| 7 | Read the driver’s PCI match table and Kconfig, checked
+`MAINTAINERS`, and inspected 20 path-limited subsystem commits. |
+| 8 | Compared the documented KMS event semantics with the actual
+sequence and timestamp selected by each delivery path. Verified hardware
+IRQ registration and the modesetting access checks. User count, observed
+failure frequency, and exact hardware latch timing remain unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+preceding results. Local testing covered compilation and relocatable
+driver linkage. Runtime hardware evidence comes from the author’s series
+test. |
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index 96783d5e27fc7..bfb49b647b961 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2060,6 +2060,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0af2, &delay_200_500_e50_p2e80, "NE140QDM-NX2"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b09, &delay_200_500_e50_po2e200, "NV140FHM-NZ"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80, "NE140QDM-N6A"),
-+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b21, &delay_200_500_e80, "QV116FHB-N81"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50, "NV122WUM-N41"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b43, &delay_200_500_e200, "NV140FHM-T09"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b56, &delay_200_500_e80, "NT140FHM-N47"),
+diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+index b4ab53db1c087..72ce696e6d112 100644
+--- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
++++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+@@ -20,6 +20,7 @@
+ #include <drm/drm_gem_atomic_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_vblank.h>
++#include <drm/drm_vblank_helper.h>
+ 
+ #include "hibmc_drm_drv.h"
+ #include "hibmc_drm_regs.h"
+@@ -420,19 +421,6 @@ static void hibmc_crtc_atomic_begin(struct drm_crtc *crtc,
+ 	/* We can add more initialization as needed. */
+ }
+ 
+-static void hibmc_crtc_atomic_flush(struct drm_crtc *crtc,
+-				    struct drm_atomic_commit *state)
+-
+-{
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+-	if (crtc->state->event)
+-		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+-	crtc->state->event = NULL;
+-	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+-}
+-
+ static int hibmc_crtc_enable_vblank(struct drm_crtc *crtc)
+ {
+ 	struct hibmc_drm_private *priv = to_hibmc_drm_private(crtc->dev);
+@@ -502,7 +490,7 @@ static const struct drm_crtc_funcs hibmc_crtc_funcs = {
+ static const struct drm_crtc_helper_funcs hibmc_crtc_helper_funcs = {
+ 	.mode_set_nofb	= hibmc_crtc_mode_set_nofb,
+ 	.atomic_begin	= hibmc_crtc_atomic_begin,
+-	.atomic_flush	= hibmc_crtc_atomic_flush,
++	.atomic_flush	= drm_crtc_vblank_atomic_flush,
+ 	.atomic_enable	= hibmc_crtc_atomic_enable,
+ 	.atomic_disable	= hibmc_crtc_atomic_disable,
+ 	.mode_valid = hibmc_crtc_mode_valid,
 -- 
 2.53.0
 
