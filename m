@@ -2,46 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB143606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C9D606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgTJlgu8
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IC3qfmLs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ip/JSq2D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E0D410F45F;
-	Mon, 21 Dec 2026 09:18:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D57F510F450;
- Mon, 21 Dec 2026 09:18:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E85B860CBB;
- Mon, 21 Dec 2026 09:18:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799471F000D9;
- Mon, 21 Dec 2026 09:18:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797844695;
- bh=d59RdIvw11y3KZqBoaUkR8u4vwJ25gAyV5RzSY9uJAg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mgTJlgu8O355+koXriEVLF/02ZdDn1UGKFoQVoALG1mTHZouhVY0nWB/gq8SAwCh5
- 7dW0n93KqBzSsJHp9QKVuMvgBOLuRIFFzMW0KRZSLWFIlkAzQpuoWcqiygmC3rH/V1
- ledJLrlnP9S+2vnvtsoxjzauyFWRmUc0iqXFxhYIkv27fB0V3dnSfrT18/O1I3M3Qx
- xbVIvXIoDznCx51TuGM4gHblpi1gjTCOIRZCXzvSY08WoKZTzfIxYJo5D4Ss9g0sNA
- aS9+awI4d77v1zhJ8QMRWPPl75dE2bzYh1pfsKRwvfrJLmt0d9oVBkRqEdDVdX2NkU
- i8HKuVVqE6q5A==
-Message-ID: <sashiko-outbox-281323@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/2] drm/i915/panel: anchor VRR on the highest
- vrefresh mode of the panel
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <c42f0e6ec1d8a5063879014ead8acb4c5d6240d4.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
- <c42f0e6ec1d8a5063879014ead8acb4c5d6240d4.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C3C110F48D;
+	Mon, 21 Dec 2026 09:21:30 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB12010F47F
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:21:18 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BL7pj7b1847304
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:21:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 8U4WgWp2SXGJY0FNPpwUBPyOF1Yf6wrmB5ikiQskReE=; b=IC3qfmLsEzJ9thK2
+ 4Zg6m4AmAYihYx/ddHc9NJW1yVKx41Wi9vjWZ8uCY4jzJrZ8ItX04F5CdOwNnPMi
+ d1zx8Hx/ctKszBvvCwwcNVgLjPbNOS2qQdi6ncCqt/eldngY6K/n424UCHSvzRih
+ xoIwoevTurb1N32s3Dk64VJtYwHxvqWuoXqG7FbBo25f8z+3QYqB52DVinQuzIoN
+ uCDfby3uZUgM3oIrOkLCaZrRuCz+ZkxV6KdoiRvOC7zIhBh8qFI4OAf46vM9+YgR
+ TrdrhSo2+I7zCcjADQrDgw7Ypg4E2cjgR/cOrB7BW1xIbl2NCXFtUl7ACmHWW8Ku
+ nObXYg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy1j8jd8-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:21:18 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-5608667b2e2so706351cf.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:21:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797844877; x=1798449677;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=8U4WgWp2SXGJY0FNPpwUBPyOF1Yf6wrmB5ikiQskReE=;
+ b=Ip/JSq2DK1OXQdpnRLXHPKJp+sX4Eb/IgNJ3LNu05qP33In/Ktj7riOisuaMdhE7wJ
+ n5CyQPyligcYKYAYmvZGqe9IFYRMcMU5f59sYBniLPZDf2ccYQjSnSWKsEw0TE7cxBWS
+ hPG8jR3qM0gvu7ffEXRVGONXONHYEc4p4AI62QkjnTavYJz+rODuOP0W+MHYdqeWR30p
+ v4nzVik8IiwdMR+tKPV+B/sn3Nak9EKURySImeyOcbsUkjMbYs7z9vFVOdgMDTpb62LW
+ CS1amxeP5TdZQJ1MRolyeBm5Y68OEI/GC1ZDT88QPBfah84vcaZ15Z/WllW3bhMjaD8l
+ IO/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797844877; x=1798449677;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8U4WgWp2SXGJY0FNPpwUBPyOF1Yf6wrmB5ikiQskReE=;
+ b=VJzQnfzdJgR14FJ1bMQp3brpfujyezwETGTa/BCC48CYJQfsftNIGDqewTOW9XeSFE
+ pKOvj8Ib2bEJG5HFsn8hzmYZUkOrh4XYZY+vu005OzQlkQ7Z9QnJNeZbDz3UTGKoHTSp
+ /5NJvNaho5AA6KgovQ+4R12ESFuQsqaJbR5ibJla8ZmBvGI/PuQsaVYrgJNIsy9D0CLO
+ whrSpN66tMnNoUmvVHbWXKy2j+OgW45nSIm3QPc2974WWlrjE0XD2EsawX9eg8SOLMCu
+ CuEx8o0TGQqBQth8RnBp9DygMdp2Hv7ZuJOdjyPUww/wBVYZsxB5fAuMx7Q+aP3n4I/K
+ tr5w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHouNaLC9Z99Iel31+SCoFTN63OcpB8Q2Ao6cjjfDRcKJSGDg4fZnCGEC8Y9gJaa43pnq+CXMFow+8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHemWjIKnFwTyVNHXOvMsvoKuPQIThyNjxFdWi2K+flInd2DuZH
+ lVa07KpxIgwngdAeyWsk3Bm4KQ2pBAvDx+E2YA+/RqbB/UAHeI+JM2fZfFUyLX5PogxPLyHkvE/
+ DRaf2kvYK/dZsbap6Ox82f6r2TeWrAGGJM2g4yHmpH1K474FC1X/Cbv6hnIMYwCiAaDu1Zy8=
+X-Gm-Gg: AZFdTZfLVFyu3FAg+5+95me5Wr1WVhkOkc+ibwoO4x5Rvu6oyGjsKh7Je4WqrkOJFQw
+ US/5kRFMuNHdJeeCYpXC6rUgvaSUf0+8LvpxityVciAIJzw3asqScuoLDDTJiH42bqI4lMUeZ4n
+ g1PHgnmqV/+PF5t6mudSX6/NJC6HbpHstdBEjXv/CMdtT420wWlQhx3b2ysHu0PWbgspRaqOFxI
+ NAw6dqXwjk8dyz0KdzvOhx34/koXMirYDfQTH+7p8m10o7npo5GNMunRs5/RSOaTb1MK0yccGmn
+ +DrrptdTneFDs2vHK2x8X+P8dJ91JYCv2b0AhYiAZORi6fki3K8mGl1TaMQ+arO210rD8wvUU+e
+ Xl9zXTMVSFsw+BAgSkFhucZ6J0q4vd7F+i41mUAqSBrDm77VE6SXZQGt5kgK+s2DgsPPlz4TOps
+ 9KLtVZXw==
+X-Received: by 2002:a05:622a:7549:b0:54b:18a5:ce08 with SMTP id
+ d75a77b69052e-5606a42b106mr123768931cf.0.1797844877158; 
+ Mon, 21 Dec 2026 01:21:17 -0800 (PST)
+X-Received: by 2002:a05:622a:7549:b0:54b:18a5:ce08 with SMTP id
+ d75a77b69052e-5606a42b106mr123768581cf.0.1797844876679; 
+ Mon, 21 Dec 2026 01:21:16 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6d02e5279d1sm820365a12.25.2026.12.21.01.21.08
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 01:21:14 -0800 (PST)
+Message-ID: <fdd3ef68-18ec-474c-a907-0040c42f054a@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 10:21:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:18:15 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 58/70] arm64: dts: qcom: apq8096sg-db820c: raise the
+ GPU rail limit
+To: dmitry.baryshkov@oss.qualcomm.com,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Jon Hunter <jonathanh@nvidia.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Robert Marko <robimarko@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
+ Yassine Oudjana <y.oudjana@protonmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ mfd@lists.linux.dev, linux-clk@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-58-34de6f321794@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-58-34de6f321794@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfXzRWxVBsQRv+T
+ yvwdqAiyyOXMT9AxroFdNsbsL4gZTdWKfQjzpcwgfVTdq0FfsuVFY62UiquvCPs5mE1BSmuHh3/
+ f3KmrT5R9NF1JVvvJAQHBMAgJILOR+c=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfXwsqv6vg4iYHb
+ idpXRxA+A7GMY0aZo8sxpWr9fe5dhAL+hnVmhkCrVHAoyLObPUVfoeZUW7SeFiUq5TJXecDA8Zk
+ lbRtRjSubjC3Knjig6fVnnCdbylJeasc0BVuR+LckmezzrEcC1eLEO4lcGNtEt86F9EIiR4M7bI
+ 8t2UjTn2/mk90xWXmQtYdnUVtUNTPtWABW8D8TobjrNbiRceEmdTZkPIMb7iiOpjSlgP4qUxk1O
+ R5osTbU58+M0M6khr3v7QHujb/R/MHmxxB5TsWd8oThnLBtcs0pmjyWOMv1gzxb2psRJVh0pjvY
+ 0JrsN8/ba9zXLB42iTtGGdcigrxJC6L00ZnxAzvagofUdAfxVVE24FjQaFf9uvRQPr/wq0H92L2
+ OssRXKF8fNeGuD7O/gajh0yRaXuSSXXjxxhGYt/rtFQaoFprdZ3gw6WVoZhY1YcGakZoZ/qSRCq
+ 7H+bnsf/voql3Icsdaw==
+X-Authority-Analysis: v=2.4 cv=Y95tIReN c=1 sm=1 tr=0 ts=6b28ef8e cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=WDuCb9DdE7Rc0gkkoWoA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: Bb0-zZn4Tw2_msD_VkwmjVGJ3r6kEeaK
+X-Proofpoint-GUID: Bb0-zZn4Tw2_msD_VkwmjVGJ3r6kEeaK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 spamscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210026
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,149 +169,29 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/i915/panel: panel_vrr_stretch_ok() mishandles unstretched
-  fixed modes
-- [Medium] drm/i915/panel: panel_anchor_fixed_mode() ignores joiner, BW,
-  and DSC limits
-- [Medium] drm/i915/panel: anchoring demotes post-fastboot fastsets to
-  full modesets
-- [Low] drm/i915/panel: missing encoder_mask check in inherited fastboot
-  anchor guard
---
+On 12/19/26 12:12 AM, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The SG variant inherits the 1015 mV VDD_GFX limit of the APQ8096 board,
+> but the MSM8996 Pro GPU is characterized up to 1065 mV for its 652.8 MHz
+> corner, the limit the vendor DT uses for that SoC. Once the GFX CPR
+> scales the rail, the top corner can ask for more than the regulator
+> allows.
+> 
+> Raise the limit to 1065 mV, as the Xiaomi MSM8996 Pro boards already do.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-commit a7111f5c536a92f6c0ee2269314ae0520a1a8a24
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+This belongs in pro.dtsi instead
 
-drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
-
-This commit anchors VRR fixed-mode selection on the highest refresh rate
-fixed mode during full modesets for quirked MRR panels with LRR support,
-and adds vblank stretch bounds checking in intel_panel_fixed_mode_vrr().
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
-/i915/display/intel_panel.c
-> index 81e638d0c7b33..5f4f2d38e5430 100644
-> --- a/drivers/gpu/drm/i915/display/intel_panel.c
-> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
-
-[ ... ]
-
-> @@ -82,6 +84,126 @@ static bool is_vrr_compatible(const struct drm_displa=
-y_mode *mode1,
->  			      DRM_MODE_MATCH_3D_FLAGS);
->  }
-
-[ ... ]
-
-> +static bool panel_vrr_stretch_ok(const struct drm_display_mode *fixed_mo=
-de,
-> +				 int vrefresh)
-> +{
-> +	u64 vtotal;
-> +
-> +	vtotal =3D DIV_ROUND_CLOSEST_ULL(mul_u32_u32(fixed_mode->clock, 1000),
-> +				       fixed_mode->htotal * vrefresh);
-> +
-> +	return vtotal <=3D VRR_STRETCH_VTOTAL_MAX &&
-> +	       vtotal >=3D fixed_mode->vtotal - fixed_mode->vsync_start +
-> +			 fixed_mode->vdisplay;
-> +}
-
-[Severity: High]
-Can panel_vrr_stretch_ok() reject a panel's own fixed mode at its native
-refresh rate?
-
-intel_panel_compute_config_vrr() keeps vtotal and vsync_start unchanged
-when fixed_mode_vrefresh =3D=3D vrefresh, yet panel_vrr_stretch_ok() always
-recomputes vtotal from integer vrefresh.  A mode whose rate rounds up
-(e.g. 59.80 Hz to 60 Hz) with a 3-line front porch drops below the bound.
-
-Because intel_panel_fixed_mode_vrr() runs this for all VRR panels, valid
-native modes are skipped, breaking seamless !allow_modeset VRR switches.
-Conversely, an unstretched mode with fixed_mode->vtotal above
-VRR_STRETCH_VTOTAL_MAX can bypass the upper bound if its rate rounds up.
-
-Checking fixed_mode->vtotal <=3D VRR_STRETCH_VTOTAL_MAX and
-fixed_mode->vsync_start >=3D fixed_mode->vdisplay directly when vrefresh
-matches drm_mode_vrefresh(fixed_mode) would match the programmed timings.
-
-[ ... ]
-
-> +		status =3D connector->base.helper_private->mode_valid ?
-> +			connector->base.helper_private->mode_valid(&connector->base,
-> +								   fixed_mode) :
-> +			MODE_OK;
-> +		if (status =3D=3D MODE_OK &&
-> +		    connector->base.dev->mode_config.funcs->mode_valid)
-> +			status =3D connector->base.dev->mode_config.funcs->mode_valid(connect=
-or->base.dev,
-> +										    fixed_mode);
-> +		if (status !=3D MODE_OK) {
-
-[Severity: Medium]
-Is static mode_valid() validation sufficient to prevent an anchor mode
-from breaking valid lower-refresh modesets?
-
-intel_dp_mode_valid_format() accepts high-refresh eDP modes that require
-pipe joiner.  Anchoring a 60 Hz modeset onto such a mode either fails with
--EINVAL in intel_atomic_check_joiner() when the adjacent CRTC is busy, or
-engages joiner_pipes and disables VRR and LRR in intel_vrr_compute_config().
-
-Without a fallback to the requested mode, anchoring still forces the
-high-refresh clock under bw_constrained retries or multi-display bandwidth
-and CDCLK limits.  For eDP DSC, intel_dp_mode_valid_format() skips
-compressed link bandwidth checks, so an anchor can still fail link config.
-
-[ ... ]
-
-> @@ -243,18 +368,60 @@ static int intel_panel_compute_config_vrr(struct in=
-tel_atomic_state *state,
-
-[ ... ]
-
-> +	if (state->base.allow_modeset &&
-> +	    !(old_crtc_state->inherited && old_crtc_state->hw.enable) &&
-> +	    HAS_LRR(to_intel_display(connector)) &&
-> +	    drm_edid_has_quirk(&connector->base,
-> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-> +	    panel_has_mrr_fixed_modes(connector))
-> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
-
-[Severity: Medium]
-Does checking only old_crtc_state->inherited demote post-fastboot fastsets
-to full modesets?
-
-When BIOS boots at 60 Hz, the first non-internal commit clears inherited
-in intel_atomic_check() and completes as a fastset on the 60 Hz clock
-family.
-
-On the next allow_modeset commit at 60 Hz that changes a fastset property
-(such as VRR_ENABLED), old_crtc_state->inherited is false.  Switching to
-the 120 Hz anchor clock family then fails intel_pipe_config_compare() in
-intel_crtc_check_fastset(), turning a fastset into a full modeset.
-
-[Severity: Low]
-Should the inherited fastboot guard also check that
-old_crtc_state->uapi.encoder_mask matches crtc_state->uapi.encoder_mask,
-like the !allow_modeset branch below?
-
-If firmware drives an external display on a CRTC and the first userspace
-commit reassigns that CRTC to the quirked eDP panel, inherited and
-hw.enable are both true even though a full modeset is unavoidable.
-Skipping anchoring leaves the panel unanchored until a later full modeset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e1392fa1b2badfec611=
-424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D2
+Konrad
