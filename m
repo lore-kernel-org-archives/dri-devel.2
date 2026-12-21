@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1E6606A643
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AA56099C34
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGaseDdb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 57B0210F82B;
-	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 703C910F836;
+	Mon, 21 Dec 2026 17:20:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B4F5110F831
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C8C610F826;
+ Mon, 21 Dec 2026 17:20:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8220B406F7;
- Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAF1F000E7;
- Mon, 21 Dec 2026 17:19:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 137D240EAD;
+ Mon, 21 Dec 2026 17:20:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4821F008B4;
+ Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873599;
- bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
+ s=k20260515; t=1797873613;
+ bh=DbqpSVVwS9gqADPY4wE72yKKghM1h0ToHgEq6z/mIzk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=T0Xds2S01SUyTmt4ZHm9vqFKJThLfNPvFpmUB0kBL1vfS6FiemeWX0FUShcp+JIto
- yEZGrSsglQS4Jszg7306QPk1k6dwDsJoPdSxj9KW0xV22Nevq4oEOUiS2oK2Zhry9Z
- BaK1nuubA1Qmje2TpCC1ZwN9iGUzskEllMwTu3rYbaCFooaJtynUWd7WNP2rpI+giW
- lRlS9MpxzzIBaQz/aPm/SkcY/yVfdDNhocbIoExxXYV9YhwzSkvrzCRI0xjVMOyg7j
- kYmZ/BWTNi5NGYWBvxwpReN3PMNsBM8MgvC1dfQZ5eOsrcI7ZzziTCkzKcyHy1nXcH
- BPjpzUXzWmvPA==
+ b=YGaseDdb3otSg8ksUAEjXOo337URolzOc+YtQHxgoaNze2UgYaOCGDI4eO8XFfLKe
+ LUAgNeKaxbxdmOsyOdUwy1wAhoI7gQjkHwDEsQGYNA4jq7gXQHcmPow8VAdV1zEY0x
+ /SvzbT9Boen7lDiOR1A2ssV0PgW9ZvZF4Ec3Lse3CvCDskJIAYQzZVI4xLg9xoPJkS
+ ICzldkS6diqAOZcapi2bynnMh6Q2ZKprZHtW961dzOpQxXS3QJNdql49NG2pNqWoAt
+ vD8bu2vrmiM06Cn6MF+tWi3sdxY89tnbzaTBXxTwuTYdDo6gjzi4kFCwbA+DIWz6hR
+ FtjQSkst6EZdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thomas Zimmermann <tzimmermann@suse.de>,
- Yongbang Shi <shiyongbang@huawei.com>, Sasha Levin <sashal@kernel.org>,
- xinliang.liu@linaro.org, tiantao6@hisilicon.com, airlied@gmail.com,
- daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/hibmc: Set up vblank event to be send on the
- next vblank
-Date: Mon, 21 Dec 2026 11:52:12 -0500
-Message-ID: <20261221171316.1184659-217-sashal@kernel.org>
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/vm: Use init PTE flags in
+ amdgpu_vm_handle_fault()
+Date: Mon, 21 Dec 2026 11:52:20 -0500
+Message-ID: <20261221171316.1184659-225-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -63,359 +63,352 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit 225635a3f482aa45841eff9e6128a747e98933d7 ]
+[ Upstream commit c00116825f2bfd7a7751549f3589c430ee37653e ]
 
-Do not send the vblank event when the page flip completes, but when
-the vblank interrupt fires. Sending the vblank event at the wrong time
-can break synchronization of the display update with the vblank period.
+PTE_IS_PTE seems necessary for handling retry faults on GFX12.
 
-Use the vblank helper drm_crtc_vblank_atomic_flush(), which sets up
-the vblank event accordingly. In case of an error, it still sends out
-the vblank event immediately; thus not starving consumers.
+For reference see:
+amdgpu_vm_pte_update_flags() that explains the problem
+svm_range_get_pte_flags() that uses the flag on GFX12
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
-Link: https://patch.msgid.link/20260827082915.61176-3-tzimmermann@suse.de
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `225635a3f482` to the checked-out v7.3.6 tree.** HiBMC
-currently sends a flip-completion event during atomic flush, so a
-display client can receive the previous vblank’s sequence and timestamp
-before the next refresh occurs. The patch arms the event for the next
-vblank and preserves immediate delivery if DRM cannot acquire a vblank
-reference. It applies cleanly, the patched driver builds, and the author
-reports testing the series on an RH1288 v3. [Local flush
-callback](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:423) · [Series cover
-letter and hardware test](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html)
+This commit should be backported to the checked-out tree, v7.3.6. It
+corrects GFX12 leaf PTEs written by the existing VM fault handler, and
+on every other ASIC it leaves the PTE flags unchanged.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/hibmc`. The action is “Set up” a pending
-event for delivery on the next vblank. |
-| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>`
-and `Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>`. The third and
-final trailer is the `Link` to the [original submission](https://patch.m
-sgid.link/20260827082915.61176-3-tzimmermann@suse.de). |
-| 1.3 Body | The author identifies lost synchronization between display
-updates and the vblank period. The cause is immediate event delivery on
-the commit path. The proposed helper defers delivery when vblank is
-available. The message gives no affected version, crash trace, or
-reproducer. |
-| 1.4 Hidden fix | This is an explicit timing fix. Although the diff
-removes a private callback, it changes when userspace receives a
-completion event. [Upstream commit](https://kernel.googlesource.com/pub/
-scm/linux/kernel/git/next/linux-
-next/+/225635a3f482aa45841eff9e6128a747e98933d7) |
+**Step 1.1.** Record: [drm/amdgpu/vm] [Use] [init PTE flags in
+`amdgpu_vm_handle_fault()`]. The verb is not "fix", but the body
+describes a missing hardware PTE bit.
 
-### Phase 2 — Diff
+**Step 1.2.** Record: tags present are only `Signed-off-by: Timur
+Kristóf <timur.kristof@gmail.com>` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes:`, `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Link:`, or `Cc: stable`. Absence of those tags is
+expected for this review and is not a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c`, with **2 additions and
-14 deletions**. It removes `hibmc_crtc_atomic_flush()` and changes one
-entry in `hibmc_crtc_helper_funcs`. |
-| 2.2 Three hunks | The first includes the helper declaration. The
-second removes the private callback that sent and cleared the pending
-event under `event_lock`. The third registers
-`drm_crtc_vblank_atomic_flush()` in the same callback slot. This changes
-the normal display commit path. |
-| 2.3 Mechanism | The old callback immediately reports the most recently
-processed vblank. The replacement takes the event from the new CRTC
-state under `event_lock`. If `drm_crtc_vblank_get()` succeeds, it queues
-the event for the current count plus one. If it fails, it sends the
-event immediately. [Local helper](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank_helper.c:51) · [DRM arm and send
-implementations](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank.c:1085) |
-| 2.4 Quality and risk | The change is limited to event delivery and
-uses existing DRM locking and reference handling. There is one timing
-qualification. A vblank between the plane update and event arming can
-make the notification one refresh late. DRM documents this limitation. I
-did not verify that it occurred on HiBMC. [CRTC event
-contract](/home/sasha/linux-cve/include/drm/drm_crtc.h:387) |
+**Step 1.3.** Record: On GFX12, retry-fault handling needs
+`AMDGPU_PTE_IS_PTE` (bit 63). The message points at
+`amdgpu_vm_pte_update_flags()`, which already documents that cleared
+leaf PTEs must carry `init_pte_flags`, and at
+`svm_range_get_pte_flags()`, which sets the bit for every GC version `>=
+12.0.0`. No stack trace, reproducer, or version range is given. The
+failure mode is implied: a fault PTE that the hardware does not treat as
+a leaf PTE.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a bug fix written as a flag correction. It
+does not add a feature or an API. The same change was first posted
+inside "Implement retry faults on Navi 4" and later reduced to this hunk
+after review.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `da52605eea8f` introduced both the immediate send and its
-callback registration. `1d98b9161172` added the hardware vblank
-interrupt handler. Both were present by v4.10-rc1. The immediate-send
-code is still in v7.3.6. |
-| 3.2 Fixes target | The commit has no `Fixes` trailer. Blame and
-inspection of the original display-engine commit independently establish
-the origin. |
-| 3.3 File history | Recent local changes include the shadow-plane
-conversion `60b5fa6edfef` and atomic-state type rename `5164f7e7ff8e`.
-Neither changed immediate delivery. The candidate was posted as patch 2
-of 2. |
-| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer and
-has prior HiBMC changes covering plane validation, framebuffer pitch,
-and memory management. Reviewer Yongbang Shi is a named HiBMC
-maintainer. [DRM-misc entry](/home/sasha/linux-cve/MAINTAINERS:8664) ·
-[HiBMC entry](/home/sasha/linux-cve/MAINTAINERS:8810) |
-| 3.5 Prerequisites | `d54dbb5963bd`, which introduced the shared
-helper, is an ancestor of local `HEAD`. Patch 1, `6ddd3164f656`, changes
-the return value for **unhandled** interrupts. The local handler already
-acknowledges a real vblank and calls `drm_handle_vblank(dev, 0)`. Patch
-2 therefore works independently. [Local IRQ handler](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and external research
+**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c` only. One
+functional change in `amdgpu_vm_handle_fault()` plus a whitespace
+rewrap. Scope is a single-function, single-file fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by exact
-patch ID. Its revision search found v1 only. The six-message thread
-contains Shi’s review and Zimmermann’s reply, with no objection,
-requested revision, or stable nomination. [Submission](https://patch.msg
-id.link/20260827082915.61176-3-tzimmermann@suse.de) · [Review
-exchange](https://mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg634631.html) |
-| 4.2 Recipients | `b4 dig -w` identified HiBMC maintainers Yongbang Shi
-and Tian Tao, reviewer Xinwei Kong, DRM maintainers, and `dri-devel`.
-Shi supplied the recorded review. |
-| 4.3 Report and testing | The commit link identifies the patch
-submission. I found no separate user report or affected-user count. The
-author explicitly reports testing the series on an **RH1288 v3**. Test
-procedure and timing measurements were not supplied. [Cover
-letter](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html) |
-| 4.4 Series | The cover letter assigns distinct purposes to the two
-patches. Patch 1 corrects IRQ return values. Patch 2 connects event
-delivery to the hardware vblank path. The diffs confirm that separation.
-[Series description](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html) |
-| 4.5 Stable discussion | Direct lore archive queries returned HTTP 403.
-The stable-list mirror returned “No results found” for HiBMC with vblank
-or page-flip subject terms. A broader HiBMC query on the same mirror
-returned results. No stable-specific rationale surfaced in those
-searches. [Stable archive query](https://lore-kernel.gnuweeb.org/stable/
-?q=s%3Ahibmc+AND+%28s%3Avblank+OR+s%3A%22page+flip%22%29) |
+**Step 2.2.** Record: Before, the fault PTE was built as
+`AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED | AMDGPU_PTE_SYSTEM`. After, that
+value is ORed with `adev->gmc.init_pte_flags`. The compute branch still
+overwrites `flags` with `AMDGPU_VM_NORETRY_FLAGS`, so compute fault
+handling is unchanged. The dummy-page path (`amdgpu_vm_fault_stop ==
+AMDGPU_VM_FAULT_STOP_NEVER`, the default, because the module parameter
+is 0) and the silent-retry path keep the new bits.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Record: Hardware PTE correctness. `AMDGPU_PTE_IS_PTE` is
+`(1ULL << 63)`. In this tree `adev->gmc.init_pte_flags` is set to that
+bit only for GC 12.1.0 (`gmc_v12_0_early_init()`).
+`amdgpu_vm_pte_update_flags()` ORs `init_pte_flags` only for invalid
+leaf PTEs (`!(flags & AMDGPU_PTE_VALID)`). The non-compute fault paths
+set `AMDGPU_PTE_VALID` first, so they skip that workaround and program a
+leaf entry the GFX12 walker does not recognize as a PTE. GART and SVM
+already set the bit on GFX12.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The only removed function is
-`hibmc_crtc_atomic_flush()`. Its replacement is the existing
-`drm_crtc_vblank_atomic_flush()`. |
-| 5.2 Callers | `hibmc_de_init()` registers the CRTC callbacks. On the
-HiBMC commit path, `drm_atomic_helper_commit_planes()` updates the plane
-and then invokes `funcs->atomic_flush(crtc, state)`. Flush runs in
-commit context, including worker context for a nonblocking commit.
-[Callback registration](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:545) · [Flush
-invocation](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_atomic_helper.c:3064) |
-| 5.3 Callees | The shared callback gets a vblank reference and arms or
-immediately sends the event. On a real vblank, `hibmc_interrupt()` calls
-`drm_handle_vblank()`. DRM dispatches due events for the matching CRTC
-and drops their references. [Event dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank.c:1882) |
-| 5.4 Reachability | A page-flip ioctl with `DRM_MODE_PAGE_FLIP_EVENT`
-creates a `DRM_EVENT_FLIP_COMPLETE`. HiBMC’s
-`drm_atomic_helper_page_flip()` puts that event into the CRTC state and
-submits a nonblocking commit. The atomic modesetting ioctl can also
-attach an event and reach the same flush. Both ioctls require DRM
-modesetting authority. [Page-flip ioctl](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_plane.c:1516) · [Atomic event
-setup](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1439) ·
-[Ioctl permissions](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_ioctl.c:706) |
-| 5.5 Similar code | Bochs, Cirrus-QEMU, Hyper-V and VeriSilicon use the
-same flush helper in this tree. The neighboring HiSilicon Kirin driver
-implements the same get/arm/send decision explicitly. [Kirin event
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:518) |
+**Step 2.4.** Record: The change matches PTE encoding already used
+elsewhere in this tree. `init_pte_flags` is 0 unless GC 12.1.0 set it,
+because `adev` comes from `devm_drm_dev_alloc()` → `kzalloc()`. Pre-
+GFX12.1 behavior does not change. Regression risk is low: the compute
+overwrite is preserved, and bit 63 on a valid leaf PTE is the normal
+GFX12 encoding.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138`. The Makefile agrees. The local callback still sends the
-event immediately at line 431. [Affected line](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:431) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
-against both the working tree and index. The only difference between the
-local file and the upstream parent is an unrelated CRTC state-creation
-callback. With the patch applied to a temporary copy, Kbuild compiled
-the changed object and linked the full `hibmc-drm.o` driver object
-against the prepared v7.3.6 tree. |
-| 6.3 Equivalent fixes | Inspection of the registered callback and path-
-limited vblank/page-flip history found no equivalent fix. The helper is
-declared, exported, and built through `DRM_KMS_HELPER`, which HiBMC
-selects. [Helper export](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank_helper.c:72) · [HiBMC
-Kconfig](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) |
+**Step 3.1.** Record: The flag assignment blamed to `ec671737f8edfb`
+("drm/amdgpu: add graceful VM fault handling", Christian König, December
+2018). `init_pte_flags` was introduced by `db29ddf6505f3e` (Mukul Joshi,
+April 2025) and is set for GC 12.1.0 only. The in-tree explanation of
+why invalid leaves need that bit is `9d47b2c36b9a6c` (Siwei He, April
+2026): without `AMDGPU_PTE_IS_PTE`, GFX12 PTEs fault as no-retry and
+bypass the SVM/XNACK handler.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
-change is confined to the HiSilicon HiBMC PCI display driver. It affects
-a userspace-visible KMS event on that hardware. |
-| 7.2 Activity | The last 20 local HiBMC commits include work on plane
-handling, display detection, DisplayPort, and IRQ setup. The specific
-immediate-send statement nevertheless dates to the original display-
-engine implementation. |
+**Step 3.3.** Record: Recent `amdgpu_vm.c` history is unrelated VM-
+reset, fence, and debugfs work. This hunk is not already present. It is
+standalone relative to this tree: it does not change the function
+signature and does not depend on the fence argument from the earlier
+series revision.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Timur Kristóf wrote the patch while enabling Navi
+4 retry faults. Alex Deucher, the amdgpu maintainer, signed off and
+included it in the drm-next-7.4 pull. It is not a maintainer-authored
+patch.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the HiBMC display controller with
-`CONFIG_DRM_HISI_HIBMC` enabled and an active KMS client consuming flip
-events. |
-| 8.2 Trigger | An ordinary event-bearing display commit suffices. If
-flush runs between refreshes, the old callback can notify the client
-before the next vblank. Such requests are available to the DRM master or
-an appropriately authorized lessee. The ioctls have no separate root-
-only flag. Actual incidence was not measured. |
-| 8.3 Severity | **MEDIUM.** A client using the completion event to
-synchronize display updates can receive the wrong refresh sequence and
-timestamp. That is a functional error in what the event communicates.
-The evidence establishes no crash, corruption, or security impact.
-[Page-flip contract](/home/sasha/linux-
-cve/include/uapi/drm/drm_mode.h:1131) |
-| 8.4 Trade-off | **Meaningful benefit for affected clients, low
-backport risk.** The patch removes premature notification on the working
-vblank path, retains error-path delivery, and builds without adaptation.
-The remaining timing limitation is the possible one-refresh delay
-documented in phase 2. |
+**Step 3.5.** Record: The symbol `adev->gmc.init_pte_flags` exists here.
+A companion commit in that same 7.4 pull, "drm/amdgpu/gmc12: Use
+AMDGPU_PTE_IS_PTE flag for init_pte_flags on GFX12.0", is not in v7.3.6.
+Without it, GFX12.0 (Navi 4) still has `init_pte_flags == 0`, so this
+patch does not change Navi 4. It does change GC 12.1.0, where the field
+is already `AMDGPU_PTE_IS_PTE`. The patch applies and behaves correctly
+with the code that is here.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** a verified userspace-visible timing
-error, an existing local helper and IRQ path, hardware testing of the
-series, HiBMC maintainer review, clean application, and a successful
-driver-object build. **Against or unresolved:** impact is hardware-
-specific, exact frame-latch timing was not measured, and I did not run
-the patched local kernel on HiBMC hardware. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Code
-inspection, upstream hardware test, and local build. **2. Real user-
-facing bug — PASS.** The old path can report a previous refresh as flip
-completion. **3. Important issue — PASS.** Reliable flip notification is
-part of the KMS interface, with medium functional severity. **4. Small
-and contained — PASS.** One file, +2/−14. **5. No new feature or API —
-PASS.** Existing callback and helper. **6. Applies locally — PASS.**
-Clean application and compilation on v7.3.6. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a driver correctness
-fix. |
-| 9.4 Decision | Backport this commit on its own to v7.3.6. The
-companion IRQ diagnostic change and the upstream CRTC state-creation
-conversion are unnecessary for this fix. |
+**Step 4.1.** Record: The commit is not in this tree, so `b4 dig` had no
+hash to resolve. The thread is on amd-gfx. First submission was `[PATCH
+6/7]` of "Implement retry faults on Navi 4" (29 May 2026), which also
+added `AMDGPU_PTE_NOALLOC`. A later revision (`[PATCH 10/14]`, July
+2026) used the commit text that landed. Christian König objected to
+setting raw PTE bits and to `NOALLOC` on the dummy page, and asked for
+`amdgpu_gmc_get_vm_pte()`. Timur pointed out that
+`gmc_v12_0_get_vm_pte()` does not set `PTE_IS_PTE` except for PRT, so
+that callback would not fix the fault. The merged patch drops `NOALLOC`
+and keeps `init_pte_flags`. Tvrtko Ursulin asked for an AMD review; Alex
+Deucher merged it in the 10 Sep 2026 drm-next-7.4 pull. No NAK of the
+`init_pte_flags` hunk survived into the merged commit. No stable
+nomination was found.
 
-### Verification
+**Step 4.2.** Record: Recipients included the amd-gfx list. Christian
+König (VM maintainer) reviewed the approach. Alex Deucher pulled the
+reduced patch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Used a file-limited subject lookup and `git show` to verify the
-commit identity, subject, body, author and all three trailers. The local
-`master` lookup had no match. The `origin/master` lookup found the exact
-commit, and an ancestry check confirmed it there. |
-| 2 | Read all three hunks, checked `--numstat`, and inspected the local
-flush, arm, send and event-dispatch implementations. Checked the
-documented ordering limitation against the local plane-update-before-
-flush call order. |
-| 3 | Blamed the callback, registration, IRQ handler and helper.
-Inspected the original display-engine change and the sibling IRQ diff.
-Used `merge-base --is-ancestor` for the release boundary and helper
-dependency. Examined the last 20 file commits, the author’s path-limited
-history, and the relevant maintainer entries. |
-| 4 | Ran `b4 dig -c 225635a3f482`, then `-a`, `-w` and `-m`. Read the
-six-message mbox and cross-checked the cover letter and review through a
-second archive. Direct web fetches failed, including an HTTP 403 on
-retry. Mirror searches recovered the series and provided a working
-control for the stable-list search. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to follow both ioctls through commit, plane update, flush,
-interrupt and event release. Checked access controls and sibling-driver
-implementations. |
-| 6 | Verified `HEAD`, the release Makefile, prepared build version,
-local driver contents, helper export, Kconfig and Makefile wiring.
-Compared the local file with the upstream parent, checked application
-against worktree and index, built the patched driver in a temporary
-directory, and verified the changed object references
-`drm_crtc_vblank_atomic_flush`. |
-| 7 | Read the driver’s PCI match table and Kconfig, checked
-`MAINTAINERS`, and inspected 20 path-limited subsystem commits. |
-| 8 | Compared the documented KMS event semantics with the actual
-sequence and timestamp selected by each delivery path. Verified hardware
-IRQ registration and the modesetting access checks. User count, observed
-failure frequency, and exact hardware latch timing remain unverified. |
-| 9 | Checked the six criteria against the local stable rules and the
-preceding results. Local testing covered compilation and relocatable
-driver linkage. Runtime hardware evidence comes from the author’s series
-test. |
+**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by` report. The
+author found it while making retry-fault mitigation work: without the
+right PTE flags the VM update does not resolve the fault. That is author
+testing, not a multi-user report.
+
+**Step 4.4.** Record: The surrounding series enables retry CAM, soft-IH
+sizing, and GFX12.0 `init_pte_flags`. This hunk does not depend on those
+to compile. The GFX12.0 flag assignment is what would make the same one-
+line change take effect on Navi 4; it is a separate commit and is absent
+here.
+
+**Step 4.5.** Record: No stable-list discussion found for this subject.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: Only `amdgpu_vm_handle_fault()` is modified.
+
+**Step 5.2.** Record: Callers are `amdgpu_gmc_handle_retry_fault()`
+(from `gmc_v9_0`, `gmc_v10_0`, `gmc_v11_0`, and `gmc_v12_0` interrupt
+handlers) and `gmc_v12_1_process_interrupt()` directly. Context is the
+VM-fault IRQ, bottom half after delegation off the primary IH ring.
+Reachable whenever the hardware raises a retry fault.
+
+**Step 5.3.** Record: The function locks the VM by PASID, and for
+compute contexts calls `svm_range_restore_pages()` first. It then calls
+`amdgpu_vm_update_range()` → `amdgpu_vm_ptes_update()` →
+`amdgpu_vm_pte_update_flags()`. Flags are passed through. Because the
+non-compute flags include `AMDGPU_PTE_VALID`,
+`amdgpu_vm_pte_update_flags()` will not add `init_pte_flags` itself. The
+new OR is what gets the bit into the PTE written to the GPU.
+
+**Step 5.4.** Record: A userspace GPU client that takes a VM fault on a
+non-compute VM reaches this path. Compute VMs
+(`amdgpu_vm_make_compute()` sets `is_compute_context`) still replace the
+flags, and the invalid-PTE workaround already ORs `init_pte_flags` for
+them. Default `amdgpu_vm_fault_stop` is 0
+(`AMDGPU_VM_FAULT_STOP_NEVER`), so the common non-compute outcome is a
+dummy-page PTE. Retry is off by default for `gc_ver >= 10.1.0`, except
+GC 12.1.0 rev B0, where `amdgpu_gmc_noretry_set()` turns retry on. On
+that hardware the path runs without a module parameter.
+
+**Step 5.5.** Record: The same missing bit was already fixed for invalid
+leaf clears by `9d47b2c36b9a6c`, and SVM sets it for all GFX12 in
+`svm_range_get_pte_flags()`. The fault handler was the remaining valid-
+PTE writer that skipped it.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: Local tree is v7.3.6 (`git describe HEAD`,
+Makefile `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`).
+`amdgpu_vm_handle_fault()` still uses the 2018 flag expression at lines
+3061–3062. The bug is present. GC 12.1 support, `init_pte_flags`, and
+the fault IRQ path are all in this tree.
+
+**Step 6.2.** Record: The pre-change context matches the patch. Expected
+to apply cleanly.
+
+**Step 6.3.** Record: No other commit in this file changes these flags.
+`git log --oneline -20 -- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c` shows
+no equivalent fix.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: DRM amdgpu VM subsystem. Criticality is IMPORTANT:
+it affects AMD GPU users, not every kernel user. GFX12.1 is the chip
+where this tree's `init_pte_flags` is non-zero.
+
+**Step 7.2.** Record: `amdgpu_vm.c` is actively changing in this tree
+(VM reset, fences, debugfs). The fault-handler flag line itself has been
+stable since 2018; the GFX12 requirement arrived with `init_pte_flags`
+in 2025 and the April 2026 leaf-PTE fix.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and ASIC-specific. Behavior
+changes only when `init_pte_flags` is non-zero, which in this tree is GC
+12.1.0, and only for non-compute VMs. GFX12.0 and older GPUs keep
+identical flags because the field stays 0.
+
+**Step 8.2.** Record: Trigger is a retry VM fault on a non-compute VM.
+On GC 12.1.0 B0 that is the default (`noretry_default = false`). Other
+GFX10+ parts need `amdgpu.noretry=0`, and on those parts this patch is a
+no-op until `init_pte_flags` is populated. An unprivileged GPU client
+can cause the fault; it cannot escalate privilege. The outcome is a bad
+GPU page-table entry, not a kernel memory-safety bug.
+
+**Step 8.3.** Record: The hardware does not treat the fault PTE as a
+leaf PTE, so the dummy-page redirect or silent retry does not resolve
+the fault. That matches the author's report that the update never
+resolves the fault, and Siwei He's description of GFX12 entries faulting
+as no-retry. User-visible result is a stuck GPU client or a fault storm,
+not a kernel oops. Severity HIGH for the affected GPU, not a host panic.
+
+**Step 8.4.** Record: Benefit is real on GC 12.1, where retry faults are
+already handled and, on B0, enabled by default. Risk is very low: one OR
+of a value that is already the documented GFX12 leaf bit, zero
+everywhere else, compute path unchanged. Navi 4 is not fixed by this
+commit alone; that does not make the GC 12.1 fix unsafe.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the missing bit is a real GFX12 PTE programming bug
+on a live IRQ path; the same bit is already required by code in this
+tree; the patch is two lines and a no-op when `init_pte_flags` is 0; the
+maintainer merged it after the objected `NOALLOC` hunk was removed.
+Against: no external bug report; Christian König wanted the flags to go
+through `amdgpu_gmc_get_vm_pte()` (that callback does not set
+`PTE_IS_PTE` on GFX12, which is why the direct OR was kept); GFX12.0
+still needs the separate `init_pte_flags` assignment, which is not in
+v7.3.6; compute VMs do not observe the change. Unresolved: no public
+reproducer beyond the author's Navi 4 bring-up, and no count of how
+often GC 12.1 non-compute VMs fault.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. It copies an existing per-ASIC
+   init flag onto the one PTE writer that skipped it. Author-tested;
+   maintainer merged the reduced form.
+2. Fixes a real bug that affects users? PASS. GC 12.1 fault PTEs lack
+   the bit the hardware needs. The path runs in this tree.
+3. Important? PASS. Unresolved GPU VM faults hang the client or flood
+   the fault handler. Not a host panic, but that is the failure this
+   function exists to prevent.
+4. Small and contained? PASS. One function, one flag OR.
+5. No new features or APIs? PASS. No new ioctl, parameter, or hardware
+   enablement in this diff.
+6. Applies to this tree? PASS. The surrounding function matches the
+   patch context, and `init_pte_flags` already exists.
+
+**Step 9.3.** Record: Not a device ID, quirk table, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it. v7.3.6 already services GFX12.1 retry faults
+and, on B0, enables them by default. Those non-compute fault PTEs are
+written without `AMDGPU_PTE_IS_PTE`, so the hardware does not accept
+them as leaf entries and the fault is not resolved. The patch adds only
+the per-ASIC init flags the rest of the driver already uses, and it does
+not change any ASIC where those flags are zero.
+
+## Verification
+
+- [Phase 1] Parsed the supplied message: no `Fixes:`, `Reported-by:`,
+  `Link:`, or `Cc: stable`. Body cites `PTE_IS_PTE` on GFX12 and names
+  `amdgpu_vm_pte_update_flags()` and `svm_range_get_pte_flags()`.
+- [Phase 2] Diff is the `init_pte_flags` OR in
+  `amdgpu_vm_handle_fault()` plus a whitespace rewrap. Compute branch
+  still assigns `flags = AMDGPU_VM_NORETRY_FLAGS`.
+- [Phase 2] Read `amdgpu_vm_pte_update_flags()`: `init_pte_flags` is
+  added only when the leaf is not `AMDGPU_PTE_VALID`. Fault-handler non-
+  compute flags include `VALID`, so they skip it.
+- [Phase 2] `AMDGPU_PTE_IS_PTE` is `(1ULL << 63)` in `amdgpu_vm.h`.
+  `svm_range_get_pte_flags()` sets it for `gc_ip_version >=
+  IP_VERSION(12, 0, 0)`. GART sets it in `gmc_v12_0_gart_init()`.
+- [Phase 3] `git blame` of lines 3061–3062: `ec671737f8edfb` (2018).
+  `init_pte_flags` assignment: `db29ddf6505f3e`, GC 12.1.0 only. Leaf-
+  clear fix already in tree: `9d47b2c36b9a6c`.
+- [Phase 3] `git log --oneline -20 --
+  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c`: no equivalent flag fix.
+  Current source still has the old expression.
+- [Phase 4] Web search and fetch of the May 2026 cover letter and patch
+  6/7, the July review (Christian König on raw PTE bits and `NOALLOC`;
+  Timur's reply that `gmc_v12_0_get_vm_pte()` does not set
+  `PTE_IS_PTE`), and the 10 Sep 2026 drm-next-7.4 pull which lists this
+  subject next to the separate GFX12.0 `init_pte_flags` commit.
+- [Phase 4] `b4 dig` was not run: the candidate hash is not in this
+  checkout. Lore was retrieved from the mailing-list copies instead.
+- [Phase 5] Callers: `amdgpu_gmc_handle_retry_fault()` from
+  `gmc_v9_0.c`, `gmc_v10_0.c`, `gmc_v11_0.c`, `gmc_v12_0.c`;
+  `gmc_v12_1.c` calls `amdgpu_vm_handle_fault()` directly. Flags reach
+  `amdgpu_vm_ptes_update()` unchanged.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is `7.3.6`. Buggy
+  lines are present. GFX12.0 `init_pte_flags` assignment is absent (only
+  the 12.1.0 case assigns it).
+- [Phase 6] `adev` is allocated with `devm_drm_dev_alloc()` in
+  `amdgpu_drv.c`, and `__devm_drm_dev_alloc()` uses `kzalloc()`, so
+  `init_pte_flags` is 0 on every other ASIC.
+- [Phase 8] `amdgpu_vm_fault_stop` defaults to 0, which is
+  `AMDGPU_VM_FAULT_STOP_NEVER` (dummy page). `amdgpu_gmc_noretry_set()`
+  defaults retry off for `gc_ver >= 10.1.0`, and on for GC 12.1.0 when
+  `(rev_id & 0xf) == 0x1`.
+- UNVERIFIED: No independent user crash report. Effect on Navi 4 remains
+  theoretical in this tree because `init_pte_flags` is 0 there; that did
+  not decide the verdict. The GC 12.1 behavior is fully determined by
+  code in this checkout.
 
 **YES**
 
- drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-index b4ab53db1c087..72ce696e6d112 100644
---- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-+++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-@@ -20,6 +20,7 @@
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_vblank.h>
-+#include <drm/drm_vblank_helper.h>
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 622038e8b593c..b118f84436c0d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -3083,7 +3083,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 	}
  
- #include "hibmc_drm_drv.h"
- #include "hibmc_drm_regs.h"
-@@ -420,19 +421,6 @@ static void hibmc_crtc_atomic_begin(struct drm_crtc *crtc,
- 	/* We can add more initialization as needed. */
- }
+ 	addr /= AMDGPU_GPU_PAGE_SIZE;
+-	flags = AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
++	flags = adev->gmc.init_pte_flags |
++		AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
+ 		AMDGPU_PTE_SYSTEM;
  
--static void hibmc_crtc_atomic_flush(struct drm_crtc *crtc,
--				    struct drm_atomic_commit *state)
+ 	if (is_compute_context) {
+@@ -3096,8 +3097,7 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 		/* Redirect the access to the dummy page */
+ 		value = adev->dummy_page_addr;
+ 		flags |= AMDGPU_PTE_EXECUTABLE | AMDGPU_PTE_READABLE |
+-			AMDGPU_PTE_WRITEABLE;
 -
--{
--	unsigned long flags;
--
--	spin_lock_irqsave(&crtc->dev->event_lock, flags);
--	if (crtc->state->event)
--		drm_crtc_send_vblank_event(crtc, crtc->state->event);
--	crtc->state->event = NULL;
--	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
--}
--
- static int hibmc_crtc_enable_vblank(struct drm_crtc *crtc)
- {
- 	struct hibmc_drm_private *priv = to_hibmc_drm_private(crtc->dev);
-@@ -502,7 +490,7 @@ static const struct drm_crtc_funcs hibmc_crtc_funcs = {
- static const struct drm_crtc_helper_funcs hibmc_crtc_helper_funcs = {
- 	.mode_set_nofb	= hibmc_crtc_mode_set_nofb,
- 	.atomic_begin	= hibmc_crtc_atomic_begin,
--	.atomic_flush	= hibmc_crtc_atomic_flush,
-+	.atomic_flush	= drm_crtc_vblank_atomic_flush,
- 	.atomic_enable	= hibmc_crtc_atomic_enable,
- 	.atomic_disable	= hibmc_crtc_atomic_disable,
- 	.mode_valid = hibmc_crtc_mode_valid,
++			 AMDGPU_PTE_WRITEABLE;
+ 	} else {
+ 		/* Let the hw retry silently on the PTE */
+ 		value = 0;
 -- 
 2.53.0
 
