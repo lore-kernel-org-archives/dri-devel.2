@@ -2,86 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A46606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857CE606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNf10EIF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TmU4oE22
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0A0A10F3BB;
-	Tue, 22 Dec 2026 08:34:21 +0000 (UTC)
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com
- [209.85.208.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 22BBC10EE28
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:22 +0000 (UTC)
-Received: by mail-ed1-f50.google.com with SMTP id
- 4fb4d7f45d1cf-6b8977f2785so213680a12.3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897140; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B533A10E2CB;
+	Tue, 22 Dec 2026 08:34:47 +0000 (UTC)
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com
+ [209.85.208.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A2DE10E421
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:51:53 +0000 (UTC)
+Received: by mail-ed1-f46.google.com with SMTP id
+ 4fb4d7f45d1cf-6d0388e5a53so288295a12.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:51:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897112; cv=none;
  d=google.com; s=arc-20260327;
- b=ViH4lKnKMnDVFnAdehkIjBGGil3IUMUFRxYSe98vbno5dWqHbZOCcPCEckTwWggoCR
- aNdeznnr+D7uU8CyTVfeE8MOBrfnsvvx43qoKjTWkrjwf/KYdnVHxoAUVbkWrwhgBcBL
- roaiNPHmEeEsboiv7b2OMUn9ZPE3AfCFNXkge/5akOaMcC4IxylfxBnfLwrbnoPNTzDo
- L+USHS++jbasln5gQPv0pvQ1GuGB/zTdHpmhgaEGS+ReTufNYmSgMvy1BBD9nhW/qswf
- oy6eUfcUXCnJVOU0+G4jrnYGyyp3vk6nuYtNOtBGJ/NxjeqCeH02AC087nVaahyi5ZAM
- 2YHA==
+ b=EqP+DB6xqc/yeR6W28ZbTSSTa51I5/DUv26ggjYfacq+AOUB7cKBvoD4BF1BvHS1w9
+ fqg65ybjwWLXjcTXLcSUzF4Z62Lmr/XjU5ruqsWeW8frMqUsP2HEyRs1M2Ehj0rsSr54
+ oeIc4fp9cnwq0X/pSLfc+ZsHbogPGfJdwr4RHZSvIpMDpZyxuTA6suXzmXjBDVAHTonf
+ P+C4QMf++/kkyA+gFlGdpXauv+jpEb86Iy/0m/iIommzndBKwE//cWt3zgI63heWJwJp
+ sNHgkyMm8IyW7JhbA8iFmlJEmRIIuYScOY5EVtQe+HqiMovSDZ01CzvKeWcEGfy2miTv
+ O9Dw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=+V4x0aRlqsLInxFWOdiFyjBg+wL/AOh0Crq8g/a03Eg=;
+ bh=5XsORFJiKx71rT0VFC0ReQm2AbXmaLc2WG7giI/zvqQ=;
  fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
- b=WiP3cmDGyEPu0J8TiNoFqCI3wWXFfOrH07MUuSuowY+fqzf9vpRLPmpVtK7fAKAqsU
- DwGenMy4HPPXahQGhNU0mvD1MbzWP8LwG5ZH6w4J3RxLH22yG0aTy5jCpZCktlCBpvnn
- Sev/fHaF8JdDPiUuV6nXu18GGEXrm+vseDBHoqpmu2CT5DdHaxlssGAUkhBNJKCpW+BI
- SgsfGdIg1c/+CZVYliu4On3knddUygNYXdhWSanNr7Es+P/7wxhOsOxYWLGJZ+ppB/cb
- jHzd2SoZfZUEYy62orOLi+MmJFQ/pkxbiRanWSQ26zJ2kz2vvv2d95ob4/kbgMcnvPOo
- lR5Q==; darn=lists.freedesktop.org
+ b=KBQRqK4VIpaJfldZLD9I16uv1WPutWEgTj/mI6w9IcZXShR+YuaYrw+efyx15N6bQD
+ Xwea/hj29WQktwu2UIN/ifMWsI1jz/wkn+2yeBLN9Tld+nOUYxP4bOm+7DfdAU21wRod
+ uXa5jTZXNbmR7M96/HOk9qzcAV4bajX5tByGBxHJYbZr+2QF863KR+3F6hrivaCNrq8W
+ H4bNbsF7FtA37APZU+yrn1pa3Z9KJICBMCbzKBEUhNuo7u5XBDZCndVBoyP2P6zeQx53
+ cCswcw4esoaFVJGamBK/MwKxB0FuWrSi4e/3ZTh5qfsnTe/iKdntrzutGo4u6Vr7TwUs
+ 7Vtg==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797897140; x=1798501940; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797897112; x=1798501912; darn=lists.freedesktop.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+V4x0aRlqsLInxFWOdiFyjBg+wL/AOh0Crq8g/a03Eg=;
- b=WNf10EIFFR05VJobO7Ug2GGOiSWgZuuXJF0dOJ4zZgNG5St6Oz9d3jraH4KIlG5H8W
- ktIdV02fS5HT7fB0TFEISL5Oh4qlFj149n3J8wODOnoJ28rFH7n5eB3rPt5bR3WyNuCA
- W/dLHN1qC/oke5NWM+M+vAxKfG5qrJuqabNI/4oY4z2Wu8ugROzQr8wHL3KgE5ZQzAGV
- UMfc7UnHOL9Wikc8oo0t6pyDeMcJRIB8X9tWS+djtnfj98R7jivxoCoGrPNqTjz/bX0q
- dKZuin3mv0+CRtuANGb/DpW4DP3npJNZM+ibmzRWvp5ooEZ9G+DfOQ6TFXLU4XuYfyh3
- yTTA==
+ bh=5XsORFJiKx71rT0VFC0ReQm2AbXmaLc2WG7giI/zvqQ=;
+ b=TmU4oE22GqTsB4FJOfeKMrp6Xr2XiMJDlFmEim7Xcv77wbdTjM05lsr+f2fMhqkYdD
+ xMhmQrAgCkAK10fIjFd43pvSU2Wc58dLhacd35Op8ta0xfs39EngOAjrLM9uSbsZrmOE
+ 171FP/jcwVQzXGssOxcdNZskmt7zYsr62B1a4L+HivHtqXYWyULjHRDLO5qUxR4HRxJN
+ z+CHWbMBggdyUKpBryIsRiYMPLkVht1Js7VwIH4BmG7yrETUYt/T7b4NOur0xSztYuew
+ YK8a3XAU6kq2QE/oztR5FOxYsukQ/gXU+O/8/vibNLDxwEfd4+1pdZ+fglBm3cc8/RWv
+ hN2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797897140; x=1798501940;
+ d=1e100.net; s=20260707; t=1797897112; x=1798501912;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=+V4x0aRlqsLInxFWOdiFyjBg+wL/AOh0Crq8g/a03Eg=;
- b=1+dGME8BvhAgVb9sAEb9e3G2tTEBerIOSZwa9Q6OQbGkszlrwUSRVO0FZApWwd2eah
- w3FsyvjRVlYTpYkEwZEgqXKvFpf4Em0Y/X4kpl07H34jrkrj98q0X8YgYCWc4isI8cJs
- IDJrC3NDNbOi+8A0hLVIglIs2aBJ1w9/xQ+nnm+InMDdwtwAcV1hC+sLp+bW6xys5DzD
- eIrUyIRw+kIgY0WNak8wOJcwwHc6SWDrDUpNjUNE0V5AkupiDCb9MNSgtx7hQWAtUi79
- Z6XhgV8LCoqr3ox7it0wa79pAmYqYlEX/s0IZ0CO3gKm4luaK13UspdqeP3zCWO2tc0q
- z6kA==
-X-Gm-Message-State: AB4q+uGN+cZIEcMEnE6ja1AONrJZtkKdHWGw78w3xG1unbXoLH/o2uOc
- 3Wkie0XoF4rWfQBUGkGwKLW17XhjrQgG4euMMYgO0MdpFTOMIwmaaO+pOofO5X9x6ja6HEMWns9
- QhZ1iGZOviaBEq6npbHo7y8oESSVV4FQ=
-X-Gm-Gg: AZFdTZf6qhLyr8Zq57VI+41oRWuEQTacUjzQxrBi4yVqgE6cnaTFiqswe3gYUUJlnJO
- rs9I94++JIPalefZraK0FCVYMRLcvb4cZyF+fvj7fFWLb2wUh7uwpx+Pg5mg+Dp/BT1anHmRC7J
- ugkTE6RT+GH78kRyr9DebHq2dV/HXqEY1bt56bVSmlCv3DQOgzr+SN0GqZoRC5A6xEoxLV9ETqs
- hZowekoaKD5QygUEKfDn3UQ+0hNk43KR1YKlQTGvFayBo5YHEpwBsR0PNbBc+rX4EpN/wDOn1NU
- fDvPPDk/c2kmhQzLIU3OJkk9vH9QfYGvOcsKcQPeQtrgMYV9q5XISAemINL7j7ADiQMHwDRvsvM
- gmvAypiZHj582HRMhcj1QJ2F3VSf2BHTe18LkG6ytXYPqO5rlCx41FpPHRV6Q/PG4Lm876V1rjT
- tevUvB
-X-Received: by 2002:a05:6402:2343:b0:6d2:99f8:987b with SMTP id
- 4fb4d7f45d1cf-6d2ff8cab53mr103505a12.26.1797897140484; Mon, 21 Dec 2026
- 15:52:20 -0800 (PST)
+ bh=5XsORFJiKx71rT0VFC0ReQm2AbXmaLc2WG7giI/zvqQ=;
+ b=pJdhI/c221i1wJVi/yFw5smKScQz3f6qw0bgPw+2f/xmKsS2mnYf7Me+lKh75a884p
+ qV5JuG886L2v+qCCp+WlFkcgDGAwOthD4gJTFbKkNSuQZHN/1Pf5Sp4+5evvF5rLm+/t
+ XwXbw7hwbKAsS5h2U6NcFJ5yVQK7J70Qct3ilK6/Vo5XjQZbrAHNHlatqAPBqs9yqZ0y
+ r+/ry3QCy5dr4KRdgbIBZqVdWu1onrVPBapRufPsx2K5xiUUj8ypzRbT40sW4fEwSOEG
+ r6djrVtY6aTUVLJ2P6nLbhvPa3tJUbdXiBxa/M/lmiXpmMTYfFIHi0HUKrRrYZlxkKmH
+ pCFg==
+X-Gm-Message-State: AB4q+uEVRhXFUMkDfxsbSO72nNMVoHnMmUFHZOimdA4naBNkUWmq8O5k
+ eOgaRyhYYq4WS9LWZEDk6wPifGuKjAT4TGbM8RpY0mdh2NwzSeeNk78QWTz6Xc4uDNQmKd54JAY
+ o7/i3C978CGwfZa53q4ElceyjNGpf9qb2kQ==
+X-Gm-Gg: AZFdTZe6HadCe+jcp3fxl8XzJa/zm+efDFNWVR/dG/pjwJV4W/rBc3JLnzRX1TO9+1S
+ MFNPCCssqcMemfsxQgDFmmDEensVrepAIycAvOqFCpnlnZCxFlrIXg3C1u3beonczLblDPXQbtj
+ eFSBLSsEJ/wRO/CIyCyiYjNhyYRRTETDsXVCw1YjN8/Kmm2lnHlbmnGSUUV6EILTUSb8mKbhBOX
+ 6VkOBnTqBxstoqIgX7k0hYbUVZmWyMGwHBbu31/4w+nMyL5WwMLDCgh5L5fLSAk4jMac7TUWe6t
+ vJfsdO8fanCHqtRnNOKRXmefHlWXAe/5++NHUiSC9WLC9B4tG7zqFxprJ0NqLh7IahvAaNrmFaV
+ POSXX8wqUIkUKi07k135dLHfJqpvR+O20kALJ2JIkMltxfoDzYYbzWgK+32g=
+X-Received: by 2002:a05:6402:4505:b0:6d1:ab32:a59 with SMTP id
+ 4fb4d7f45d1cf-6d2ff8cc72dmr103608a12.30.1797897111443; Mon, 21 Dec 2026
+ 15:51:51 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 21 Dec 2026 15:52:19 -0800
+ Mon, 21 Dec 2026 15:51:51 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:52:19 -0800
-X-Gm-Features: Aa3M54ovkLSa48-hQxPR6W9O2otgoFWqFAi1fmrmrDLO3OjgpITm1EnWV_-TZZo
-Message-ID: <CAG_2M597DH45weNOpD+YRsBfMaRwo=H7g4k_hwpAdupmEMYhTQ@mail.gmail.com>
-Subject: [RFC PATCH 07/13] drm/nouveau: omit GK107 diagnostic register reads
- that fault
+Date: Mon, 21 Dec 2026 15:51:51 -0800
+X-Gm-Features: Aa3M54qaO1-A3HXexA9PJkdIjySFdQhmlmP77sIuL8BtPxB7Z_sPrAVrjpU78EA
+Message-ID: <CAG_2M5-R1a1eMrcOTwpKyXDq4a5ohf+EFEnAvgzJ=zN8pQdpaA@mail.gmail.com>
+Subject: [RFC PATCH 01/13] drm/nouveau/gr: preserve GK107 global context
+ buffers during suspend
 To: nouveau@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
 Content-Type: text/plain; charset="UTF-8"
@@ -105,37 +104,52 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove register reads that caused MMIO privilege faults during
-testing. Keep the remaining selected snapshot reads.
+Existing graphics contexts retain mappings for the page pool, bundle
+and attribute buffers across system suspend. Allocate these shared
+buffers with the preserved instance-memory target on GK107 (chipset
+0xe7).
 
 Signed-off-by: John Syne <john3909@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-b/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-index fc2dc31..d755dc7 100644
---- a/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-@@ -56,7 +56,7 @@ static const u32 gk107_registers[] = {
- 	/* PGRAPH configuration/status and context controller */
- 	0x400100, 0x400108, 0x400110, 0x400118, 0x40060c,
- 	0x400700, 0x400704, 0x400708, 0x404000, 0x404600,
--	0x405840, 0x40601c, 0x407020, 0x408030, 0x408850,
-+	0x405840, 0x407020, 0x408030, 0x408850,
- 	0x408958, 0x409604, 0x409614, 0x409800, 0x409804, 0x409808,
- 	0x40980c, 0x409810, 0x409814, 0x40981c, 0x409b00, 0x409c18,
- 	0x400500, 0x418880, 0x418888, 0x41888c, 0x418890, 0x418894,
-@@ -152,7 +152,7 @@ snapshot_graphics(struct nvkm_device *device,
-struct seq_buf *buf)
- 		0x0910, 0x0914, 0x0918, 0x1028, 0x2608, 0x2c90,
- 	};
- 	static const u32 tpc_regs[] = {
--		0x005c, 0x0084, 0x0224, 0x0430, 0x048c, 0x0508, 0x0648, 0x0650,
-+		0x0084, 0x0224, 0x048c, 0x0508, 0x0648, 0x0650,
- 	};
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
+b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
+index c2a9dd9..24ab422 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
+@@ -1994,6 +1994,9 @@ gf100_gr_oneinit(struct nvkm_gr *base)
+ 	struct nvkm_device *device = subdev->device;
+ 	struct nvkm_intr *intr = &device->mc->intr;
+ 	enum nvkm_intr_type intr_type = NVKM_INTR_SUBDEV;
++	/* Preserve scratch buffers across suspension on GK107. */
++	const enum nvkm_memory_target ctx_target = device->chipset == 0xe7 ?
++		NVKM_MEM_TARGET_INST : NVKM_MEM_TARGET_INST_SR_LOST;
+ 	int ret, i, j;
 
- 	if (!device->gr || !device->gr->engine.subdev.use.enabled)
+ 	if (gr->func->oneinit_intr)
+@@ -2033,17 +2036,17 @@ gf100_gr_oneinit(struct nvkm_gr *base)
+ 	}
+
+ 	/* Allocate global context buffers. */
+-	ret = nvkm_memory_new(device, NVKM_MEM_TARGET_INST_SR_LOST,
++	ret = nvkm_memory_new(device, ctx_target,
+ 			      gr->func->grctx->pagepool_size, 0x100, false, &gr->pagepool);
+ 	if (ret)
+ 		return ret;
+
+-	ret = nvkm_memory_new(device, NVKM_MEM_TARGET_INST_SR_LOST,
+gr->func->grctx->bundle_size,
++	ret = nvkm_memory_new(device, ctx_target, gr->func->grctx->bundle_size,
+ 			      0x100, false, &gr->bundle_cb);
+ 	if (ret)
+ 		return ret;
+
+-	ret = nvkm_memory_new(device, NVKM_MEM_TARGET_INST_SR_LOST,
++	ret = nvkm_memory_new(device, ctx_target,
+ 			      gr->func->grctx->attrib_cb_size(gr), 0x1000, false, &gr->attrib_cb);
+ 	if (ret)
+ 		return ret;
 -- 
 2.55.0
