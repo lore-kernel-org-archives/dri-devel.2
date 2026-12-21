@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE4D6073510
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50A36073B7D
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=di82CDJT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7137010F850;
-	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30E8F10F854;
+	Mon, 21 Dec 2026 17:25:10 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 474B510F851;
- Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D25210F854
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:25:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2D976453AE;
- Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91E81F000DB;
- Mon, 21 Dec 2026 17:24:37 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DF03841188;
+ Mon, 21 Dec 2026 17:25:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A85B1F000DA;
+ Mon, 21 Dec 2026 17:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873879;
- bh=6Zce5a9Gnt/QyyRdzdd1V8TFo9nhbviJVhVqExQ4P+s=;
+ s=k20260515; t=1797873903;
+ bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=di82CDJTRQR7oR4R6mPOm+neg/2OAh8RotT1Ll6joZQ753YJLNkIlrf8HdsVCLRFW
- 2QHzDNxX0/liXedJVnFKAakr8tJb1gNVK4xbAoSKotru23CtZ+EsLIuPUffioBFz+c
- ibFAsED3BewPLSWq5fIWSb/XBlt3kPLKOJh0HQ1IZLmJWZrdjhWeWmyz5VnIkxZWML
- OJJQFUWV38ddC3Ct+iPbX0J09A36pDjwlXiJZHUjvhqb7OYY3ut7OKrTYcCYSiu58p
- T5IZn/FcwOKI98EW0HGHbwVQVKmPTCzfV7020ezLDBeO/emejREmfAs7OUke1ASqcf
- P3NwmToiEdfmg==
+ b=be6KIJYG+zCgIEUpyII6OV/y8d7XrDYzE5Gw5i87YrqGspAKoEgOnY3J6czQAzN58
+ m+Ubj82E3wcxWv5uZCALN3yKiHQJQ2JltJLC09fXjHDRau8jlLIFkA3sW+XXqE1PtC
+ akX4A20KoLl30o0NS8VugO+mdhM3c6/GN8qqPGyS6LCdsL9gkN3YQaupYjvUEFCxwI
+ zxFzFyyAu8YJjfP43WBWfgQw2Ve3cV1oWqRcXm2Vd/KQt3Qe9xiehNtBUmY7y6mGbz
+ 0YA24ySXmMcJyKpmj4ZiIvYI7Hw2jqw44p0bm0w4HJ8zbcrd8Id0aiSzd7PrXOb8p6
+ RoaPoNt6YHyQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Le Ma <le.ma@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: add get_rom_offset callback for NBIO
- 6.3.2
-Date: Mon, 21 Dec 2026 11:54:45 -0500
-Message-ID: <20261221171316.1184659-370-sashal@kernel.org>
+Cc: Xilin Wu <sophon@radxa.com>, Daniele Briguglio <hello@superkali.me>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Sasha Levin <sashal@kernel.org>, andrzej.hajda@intel.com,
+ neil.armstrong@linaro.org, robert.foss@linaro.org, airlied@gmail.com,
+ daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/bridge: simple: add Chrontel CH7218A
+Date: Mon, 21 Dec 2026 11:54:57 -0500
+Message-ID: <20261221171316.1184659-382-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,325 +63,309 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Le Ma <le.ma@amd.com>
+From: Xilin Wu <sophon@radxa.com>
 
-[ Upstream commit 73a2a3b1722dbafacff714d99eb2af73bf973916 ]
+[ Upstream commit f146c6086b792cb2c6b3ce5106f0cce62e408df8 ]
 
-Add the get_rom_offset callback to retrieve the VBIOS ROM offset
-from REGS_ROM_OFFSET_CTRL for vbios imaging fetching from spirom.
+The Chrontel CH7218A automatically boots its embedded firmware and
+operates without host-side configuration.
 
-Signed-off-by: Le Ma <le.ma@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Add the CH7218A to the simple bridge driver and expose its output as an
+HDMI Type-A connector.
+
+Tested-by: Daniele Briguglio <hello@superkali.me>
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. Commit `73a2a3b1722d` is in mainline as
-of v7.4-rc1 and is not in this tree. It should be backported: NBIO 6.3.2
-is already supported here, and without this callback SPI ROM VBIOS reads
-use offset 0, so the image is missed and probe can fail.
+**Backport `f146c6086b79` to the checked-out Linux v7.3.6 tree.** It
+adds the `chrontel,ch7218a` device-tree ID to an existing driver. The
+local driver is byte-for-byte identical to the candidate’s parent, and
+the patch passes `git apply --check`. The stable rules explicitly accept
+device-ID additions. The practical limit is that v7.3.6 does not ship
+the Radxa Dragon Q8B device tree, so this backport benefits systems that
+supply a matching device tree separately. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [add] [get_rom_offset callback for
-NBIO 6.3.2, to read the VBIOS ROM offset from REGS_ROM_OFFSET_CTRL].
+- **1.1 Record:** `drm/bridge: simple` is the subsystem, `add` is the
+  action, and the stated intent is to recognize the Chrontel CH7218A and
+  expose HDMI Type-A output.
+- **1.2 Record:** The complete trailers, in order, are `Tested-by:
+  Daniele Briguglio <hello@superkali.me>`, `Signed-off-by: Xilin Wu
+  <sophon@radxa.com>`, `Reviewed-by: Dmitry Baryshkov
+  <dmitry.baryshkov@oss.qualcomm.com>`, `Link: https://patch.msgid.link/
+  20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com`, and `Signed-off-by:
+  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`. There are no
+  other trailers.
+- **1.3 Record:** The author explains that the chip boots its embedded
+  firmware and requires no host-side configuration. That explains why
+  the existing simple bridge driver is suitable. The message gives no
+  crash, reproduction steps, regression, or affected kernel version.
+  [Original submission](https://lore.kernel.org/all/20261009-q8b-dts-v2-
+  2-eda11e5dea8b@radxa.com/)
+- **1.4 Record:** This is an explicit hardware-ID addition. Both the
+  subject and the implementation describe the same change.
 
-**Step 1.2:** Record: Signed-off-by: Le Ma <le.ma@amd.com>; Reviewed-by:
-Hawking Zhang <Hawking.Zhang@amd.com>; Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>. No Fixes:, Reported-by:, Tested-by:, Link:,
-or Cc: stable. Absence of Fixes:/Cc: stable is expected for this review
-and is not a negative signal. Deucher is the amdgpu maintainer; Zhang
-added the original `get_rom_offset` callback (`fb1d68351373`).
+### Phase 2 — Diff
 
-**Step 1.3:** Record: [Bug: NBIO 6.3.2 has no ROM-offset callback, so
-SPI ROM VBIOS fetch cannot use REGS_ROM_OFFSET_CTRL.] [Symptom: VBIOS
-image is not taken from the real SPI offset; the in-code comment says
-the register returns 1 while the image starts at offset 2.] [No kernel
-version named.] [Root cause, from the added comment: silicon reports the
-wrong offset, and the callback was never installed.]
+- **2.1 Record:** `drivers/gpu/drm/bridge/simple-bridge.c` is the only
+  file changed, with five lines added and zero removed. The single hunk
+  modifies the `simple_bridge_match[]` data table. It changes no
+  function.
+- **2.2 Record:** Before the patch, a DT node specifying only
+  `chrontel,ch7218a` has no match in this table. Afterward, that string
+  selects a `simple_bridge_info` with `.connector_type =
+  DRM_MODE_CONNECTOR_HDMIA`. The affected path is normal device matching
+  and initialization. [Local match table](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/simple-bridge.c:256)
+- **2.3 Record:** The mechanism is a missing OF device ID. The patch
+  supplies the mapping that lets the platform driver bind and register
+  the bridge.
+- **2.4 Record:** Regression risk is very low. The entry follows the
+  adjacent HDMI bridge entries, uses an existing connector type, and
+  changes no executable code, timing, resource handling, or existing
+  match data.
 
-**Step 1.4:** Record: Yes, this is a bug fix written as an addition. The
-new function is the same hook other NBIO versions already provide, plus
-an explicit off-by-one workaround (`rom_offset += 1`).
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+- **3.1 Record:** Blame attributes the per-device connector data to
+  `272378ec0eb9`, “Add support for non-VGA bridges.” Ancestry checks
+  place that infrastructure in v5.7 and in local `HEAD`. The neighboring
+  ASL and MStar entries came from `d525f967e7a4` and `7dbca56a79fe`.
+  There is no identified bug-introducing release for an ID being added
+  for the first time.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** The driver’s recent history includes comparable
+  entries for Algoltek, ASL, MStar, Parade, Realtek, and Radxa bridges.
+  The candidate’s immediate parent, `377682cf9170`, adds the CH7218A
+  string to the DT binding schema. It changes one YAML line.
+- **3.4 Record:** The path-limited author search found no earlier
+  bridge-driver commit by Xilin Wu in local `HEAD`. Searching from the
+  candidate found this commit. `MAINTAINERS` lists other developers for
+  DRM bridge chips. [Bridge maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:8737)
+- **3.5 Record:** The driver entry has no missing code prerequisite. Its
+  structure, connector constant, match table, and consumer all exist
+  locally. The companion YAML change documents the ID for schema
+  validation. The board DTS supplies a runtime consumer.
 
-**Step 2.1:** Record: [drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c, +16/−0]
-[added `nbio_v6_3_2_get_rom_offset()`; assigned `.get_rom_offset` in
-`nbio_v6_3_2_funcs`] [single-file surgical change]. Upstream commit
-`73a2a3b1722dbafacff714d99eb2af73bf973916`.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Record: Hunk 1 inserts a reader that does
-`RREG32_SOC15(..., regREGS_ROM_OFFSET_CTRL)`, extracts `ROM_OFFSET`,
-then adds 1. Hunk 2 publishes that function on the NBIO 6.3.2 ops table.
-Before, the pointer stayed NULL. After,
-`amdgpu_soc15_read_bios_from_rom()` uses `(field + 1) << 17` as the SPI
-index instead of 0. This is the normal VBIOS-from-ROM probe path, not an
-error-only path.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. The driver
+  change was v1 patch 3/6 and v2 patch 2/4. Both revisions have the same
+  patch ID, `e56ea26f6f125bd77e547e932617046275f8a29c`. V2 was the
+  latest driver revision found. Dmitry Baryshkov and Neil Armstrong each
+  sent a `Reviewed-by`. The retrieved driver replies contained no NAK or
+  stable nomination. Krzysztof Kozlowski disputed a trailer on the
+  companion binding patch. [Driver review](https://lore.kernel.org/all/p
+  34hqt4x5pthm5ailvwvde4le3ubhcsxsiixi4y4f3mae2qehrr@54mthvv3carp/) ·
+  [Neil Armstrong’s review](https://lore.kernel.org/all/6b9cdfd7-9f01-
+  4ed9-a4d7-6b2949452b6c@linaro.org/) · [Binding objection](https://lore
+  .kernel.org/all/9a2f4dd8-c300-4ec7-b45c-a9f7df4d0bd3@kernel.org/)
+- **4.2 Record:** `b4 dig -w` identified all three listed bridge
+  maintainers among the recipients, Andrzej Hajda, Neil Armstrong, and
+  Robert Foss, along with `dri-devel`, `devicetree`, and `linux-arm-
+  msm`. Neil’s reply provides direct bridge-maintainer review.
+- **4.3 Record:** The commit links to the submission. Daniele Briguglio
+  supplied `Tested-by` in a reply to the v1 series cover letter. The
+  reply gives no HDMI test procedure or results for individual modes. No
+  separate bug report or affected-user count was identified. [Tester’s r
+  eply](https://lore.kernel.org/all/20260903110024.2385113-1-
+  hello@superkali.me/)
+- **4.4 Record:** The v2 board DTS connects the Qualcomm DP output to a
+  node whose sole compatible is `chrontel,ch7218a`, then connects that
+  node to an HDMI Type-A connector. The cover letter assigns the
+  separate PCI boot dependency to the board DTS and explicitly allows
+  the display patches to proceed independently. [Board DTS](https://lore
+  .kernel.org/all/20261009-q8b-dts-v2-4-eda11e5dea8b@radxa.com/) ·
+  [Series cover letter](https://lore.kernel.org/all/20261009-q8b-dts-v2-
+  0-eda11e5dea8b@radxa.com/)
+- **4.5 Record:** Stable-specific discussion remains **unverified**.
+  Direct stable-archive access returned HTTP 403, list-scoped b4 queries
+  returned server errors, and a web search returned no results. This did
+  not affect the recommendation.
 
-**Step 2.3:** Record: [Hardware quirk / missing callback] [Mechanism:
-`amdgpu_soc15_read_bios_from_rom()` only calls
-`nbio.funcs->get_rom_offset` when non-NULL; otherwise `rom_offset = 0`.
-NBIO 6.3.2 never set the pointer. Sibling implementations in
-`nbio_v4_3.c` and `nbif_v6_3_1.c` return the register field with no +1.
-The +1 is specific to 6.3.2.]
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: [Quality: obviously matches the existing hook; 16
-lines; no API or struct-layout change.] [Regression risk is limited to
-IP version 6.3.2, the only user of `nbio_v6_3_2_funcs`. A wrong +1 fails
-the `0x55 0xAA` / `" 761295520"` signature check and falls through,
-which is the same result as today’s offset 0. The “Temp W/A” comment is
-the only soft spot; mainline has not corrected it since v7.4-rc1.]
+- **5.1 Record:** The only modified symbol is `simple_bridge_match[]`.
+  No function was added or modified.
+- **5.2 Record:** `simple_bridge_driver.driver.of_match_table` points to
+  the table, and `MODULE_DEVICE_TABLE` exports it for module matching.
+  The platform bus checks OF matches and invokes `simple_bridge_probe()`
+  through the driver’s probe callback. [Driver
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
+  bridge.c:318) · [Platform matching](/home/sasha/linux-
+  cve/drivers/base/platform.c:1436)
+- **5.3 Record:** Probe reads `of_device_get_match_data()`, resolves the
+  downstream bridge, obtains optional regulator and GPIO resources, and
+  calls `devm_drm_bridge_add()`. During attach, the driver passes the
+  selected type to `drm_connector_init_with_ddc()` when it is
+  responsible for creating the connector. [Probe](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/simple-bridge.c:170) ·
+  [Attach](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
+  bridge.c:104)
+- **5.4 Record:** The user-visible consequence is traceable on the
+  submitted board topology. The Qualcomm DP probe looks up its
+  downstream bridge. With a described endpoint and no registered panel
+  or bridge, the lookup returns `-EPROBE_DEFER`, which the DP probe
+  propagates. Matching the CH7218A lets the simple driver register that
+  link once its own downstream bridge is ready. This is a device-probe
+  path. [Qualcomm DP probe](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/dp/dp_display.c:1069) · [DRM
+  lookup](/home/sasha/linux-cve/drivers/gpu/drm/drm_of.c:285)
+- **5.5 Record:** The neighboring `algoltek,ag6311`, `asl-tek,cs5263`,
+  and `mstar,tsumu88adt3-lf-1` entries use exactly the same HDMI-A
+  match-data pattern. [Sibling entries](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/simple-bridge.c:269)
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local-tree applicability
 
-**Step 3.1:** Record: [Buggy omission came with `44101a4a415ab`
-(“drm/amdgpu: Add nbio v6_3_2 support”, 2026-04-24), which is in this
-tree. Headers with `regREGS_ROM_OFFSET_CTRL` arrived in `12ae518fd4f2b`
-the same day and are in this tree. The callback slot itself is
-`fb1d68351373` (2022-04-28).]
+- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
+  driver and the HDMI match infrastructure exist. Searches found no
+  CH7218A entry in the local driver, display binding, or in-tree board
+  device trees.
+- **6.2 Record:** **Clean apply.** Both `HEAD` and the candidate’s
+  parent resolve this driver file to blob
+  `3fba7002322e95262f6fd454abe13dafdcc78bbe`. The working copy matched
+  `HEAD`, and `git apply --check --verbose` accepted the upstream patch
+  without adjustments.
+- **6.3 Record:** The path-limited history and source search found no
+  equivalent local match or alternate fix. The companion binding commit
+  is also absent. Its absence affects schema recognition, while the
+  compiled driver uses the C table.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-support commit is in this tree; the fix is not.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: File history in this tree is only `44101a4a415ab`
-and `9e09187b6b6aa` (doorbell ranges). On `origin/master`,
-`2a3a5b5b147a2` changes VCN doorbell `RANGE_SIZE` from 8 to 11 in
-`nbio_v6_3_2_vcn_doorbell_range()` and is not in 7.3.6. It does not
-overlap this diff. Not a numbered series. Standalone.
+- **7.1 Record:** **PERIPHERAL** for this change. It affects one chip
+  handled by the DRM display bridge driver. The Kconfig entry for
+  `CONFIG_DRM_SIMPLE_BRIDGE` depends on OF. [Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/Kconfig:341)
+- **7.2 Record:** The bridge subsystem is active. The latest 20 local
+  commits under `drivers/gpu/drm/bridge/` include probe, resource-
+  lifetime, DT-property, and hardware-specific fixes. The exact target
+  file nevertheless matches the candidate’s parent.
 
-**Step 3.4:** Record: Le Ma is an active amdgpu author on this tree (GC
-12.1 / soc v1.0 work). Hawking Zhang reviewed. Alex Deucher committed it
-on 2026-08-25. Author date 2026-07-30.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `get_rom_offset`,
-`REG_GET_FIELD`, `RREG32_SOC15`, and `REGS_ROM_OFFSET_CTRL` /
-`ROM_OFFSET` (mask `0x7F`) already exist here. The patch applies onto
-the current function table, which matches the pre-patch tail through
-`.init_registers`.
+- **8.1 Record:** The affected population is systems with a CH7218A, an
+  appropriate DT graph, and the simple bridge driver enabled. The
+  submitted Dragon Q8B description establishes a concrete consumer. The
+  checkout ships no such board DTS.
+- **8.2 Record:** The trigger is enumeration of that compatible during
+  device probe. It is deterministic for the described configuration. No
+  unprivileged userspace trigger was identified.
+- **8.3 Record:** **MEDIUM**, as a functional limitation. Without a
+  driver match, the described HDMI display chain cannot complete through
+  this bridge. The code supports that conclusion. There is no reported
+  system crash, data loss, or security impact attributable to the
+  missing ID.
+- **8.4 Record:** The benefit is substantial for a matching display path
+  and narrow across the overall stable population. The regression risk
+  is very low because the five-line entry selects existing behavior for
+  one newly recognized ID.
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+### Phase 9 — Decision
 
-**Step 4.1:** Record: `b4 dig -c 73a2a3b1722d` failed (lore returned a
-server error; direct lore fetch hit an Anubis challenge). Patchwork
-search did not return this patch. No lore URL. UNVERIFIED: review
-thread, series revisions, NAKs.
+- **9.1 Record:** The evidence for backporting is the explicit device-ID
+  rule, a concrete board consumer, independent test and review trailers,
+  an established driver pattern, and an exact preimage match. The
+  principal limitation is the absence of a bundled board DTS. Deployment
+  count, individual HDMI test results, and stable-list history remain
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
-**Step 4.2:** Record: From the commit trailers only: reviewer Hawking
-Zhang, committer Alex Deucher. Original To/Cc list unverified because
-`b4 dig -w` could not reach lore.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Identical sibling pattern,
+series-level `Tested-by`, and two driver reviews |
+| Fixes a real bug affecting existing support | FAIL as an ordinary bug
+fix | This introduces recognition of a device. The local rule expressly
+accepts a device ID as an independent ground for inclusion. |
+| Fixes a serious stability or security issue | FAIL | The demonstrated
+impact is loss of the affected display path. |
+| Small and contained | PASS | Five additions, one table, one file |
+| No new feature or API beyond the permitted ID | PASS | Uses the
+existing driver and HDMI-A connector type |
+| Applies to this checkout | PASS | Identical preimage and successful
+apply check |
 
-**Step 4.3:** Record: No Reported-by and no Link. No bugzilla or syzbot
-report. Severity is from the code path, not a user report.
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**. An OF compatible is the identifier used by this
+  driver’s device-match table. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The device-ID exception applies directly to v7.3.6.
+  The driver change can be backported independently of the board series.
 
-**Step 4.4:** Record: Subject has no “N/M”. Only this commit on that
-file by Le Ma. Standalone relative to `2a3a5b5b147a2`.
+### Verification
 
-**Step 4.5:** Record: Stable-list search not completed (lore blocked).
-No stable discussion verified. The commit is in mainline: `git name-rev`
-reports `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1 is 2026-11-01. `linux-
-next/master` and `origin/master` have no later change to this callback.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: Added `nbio_v6_3_2_get_rom_offset`. Modified
-initializer `nbio_v6_3_2_funcs`.
-
-**Step 5.2:** Record: The new function is reached only through
-`adev->nbio.funcs->get_rom_offset` in
-`amdgpu_soc15_read_bios_from_rom()` (`amdgpu_bios.c`). Callers of that
-helper are the `read_bios_from_rom` ops in `soc_v1_0.c`, `soc15.c`,
-`soc21.c`, `soc24.c`, and `nv.c`. For this IP, discovery assigns
-`nbio_v6_3_2_funcs` only for `IP_VERSION(6, 3, 2)`, and GC 12.1.0 uses
-`soc_v1_0_asic_funcs`, which sets `.read_bios_from_rom =
-amdgpu_soc15_read_bios_from_rom`. Probe context: after the common IP
-block’s `early_init`, `amdgpu_get_bios()` → `amdgpu_get_bios_dgpu()` →
-`amdgpu_read_bios_from_rom()`.
-
-**Step 5.3:** Record: Callees are `RREG32_SOC15` and `REG_GET_FIELD`.
-The consumer shifts the result by 17 and writes it to the SMUIO ROM
-index register. SMUIO 14.0.2 and 15.0.8 in this tree both provide
-`get_rom_index_offset` / `get_rom_data_offset`. The function returns
-false immediately for `AMD_IS_APU`, so the callback is a dGPU path.
-
-**Step 5.4:** Record: Reachable on device probe for a non-APU with NBIO
-6.3.2, after ATRM, VFCT, VRAM BAR, platform ROM, and PCI ROM BAR have
-failed. Not a direct unprivileged syscall. If every source fails,
-`amdgpu_get_bios()` returns false and init returns `-EINVAL` unless
-`AMDGPU_VBIOS_OPTIONAL` is set. `amdgpu_device_get_vbios_flags()` sets
-skip/optional only when `aid_mask` is non-zero and the device is an APU
-or in passthrough. A normal dGPU requires a VBIOS image.
-
-**Step 5.5:** Record: Same register read exists in
-`nbio_v4_3_get_rom_offset` and `nbif_v6_3_1_get_rom_offset`, without the
-+1. No other NBIO 6.3.2 copy of this bug.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1:** Record: Yes. `drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c` is
-present. `nbio_v6_3_2_funcs` has no `.get_rom_offset`.
-`amdgpu_discovery.c` selects that table for `IP_VERSION(6, 3, 2)`. The
-bug has been in-tree since the April 2026 enablement, which is inside
-7.3 (released 2026-10-18). `git merge-base --is-ancestor 73a2a3b1722d
-HEAD` is false. `git describe HEAD` is `v7.3.6`.
-
-**Step 6.2:** Record: Clean apply. Both hunk contexts match the current
-file. The missing doorbell-size commit touches a different function.
-
-**Step 6.3:** Record: `git log --grep` / `-S` on this file in HEAD found
-no earlier `get_rom_offset` fix.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: [DRM amdgpu, NBIO for a specific ASIC] [IMPORTANT
-for owners of that GPU; peripheral for everyone else].
-
-**Step 7.2:** Record: soc v1.0 / GC 12.1 and NBIO 6.3.2 are actively
-landing (support from Dec 2025, NBIO block April 2026, this fix in the
-7.4 merge window). The hole is in support this tree already ships.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific. Only `IP_VERSION(6, 3, 2)`
-discrete GPUs. Other ASICs keep their own NBIO ops.
-
-**Step 8.2:** Record: Trigger is probe when VBIOS must come from SPI
-ROM. Earlier sources can hide it. An unprivileged user does not invoke
-it directly; loading the driver on that hardware does. Timing-
-independent.
-
-**Step 8.3:** Record: [Failure: SPI read at index 0 fails the ATOM
-signature, that source is skipped, and if nothing else supplies a VBIOS
-the device init fails with `-EINVAL`.] [Severity: HIGH for that GPU
-(does not initialize). Not a panic, data corruption, or security bug.]
-
-**Step 8.4:** Record: [Benefit: high for NBIO 6.3.2 dGPUs that need SPI
-VBIOS; none for other hardware.] [Risk: very low, 16 lines, one ops
-table, signature check limits a bad offset.] [Favorable.]
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: real init failure on hardware this tree already
-claims to support; hardware off-by-one workaround; same pattern as older
-NBIO blocks; maintainer-committed; in mainline since v7.4-rc1 with no
-fixup; registers, callback slot, and caller already here; clean apply;
-no new API. Against: no user report; SPI ROM is a late fallback; comment
-says “Temp W/A”; new ASIC rather than a regression in old code; mailing-
-list thread not retrieved. Unresolved: lore discussion; which SMUIO
-version the shipping NBIO 6.3.2 board reports (14.0.2 and 15.0.8 in this
-tree do implement the ROM index/data accessors the caller requires).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS — same hook as v4.3 / nbif 6.3.1,
-   reviewed and committed by the amdgpu maintainers, unchanged through
-   v7.4-rc1. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS — wrong SPI index, VBIOS
-   signature miss, probe can return `-EINVAL`.
-3. Important? PASS — hardware quirk and failed device init. Severity
-   HIGH for that GPU, not universal.
-4. Small and contained? PASS — +16 lines, one file.
-5. No new features or APIs? PASS — fills an existing function pointer.
-   The +1 is a silicon workaround, which stable rules allow.
-6. Applies to this tree? PASS — code and symbols are present; contexts
-   match.
-
-**Step 9.3:** Record: Hardware quirk/workaround for NBIO 6.3.2 ROM
-offset, on a driver block already in this tree. Not a new driver, device
-ID, DT change, or build fix.
-
-**Step 9.4:** Backport it. Users of 7.3.6 with NBIO 6.3.2 already run
-this driver. SPI ROM fetch is wired through `soc_v1_0` and currently
-forces offset 0, so the image the register is meant to locate is never
-read. The fix is the existing callback plus the documented +1, does not
-touch other ASICs, and does not need the unrelated doorbell-size commit.
-
-Verification:
-- [Phase 1] `git show 73a2a3b1722d`: subject, body, SOB Le Ma, Reviewed-
-  by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-by/Link/Cc
-  stable
-- [Phase 2] Diff is +16 in `nbio_v6_3_2.c`: new
-  `nbio_v6_3_2_get_rom_offset()` reads `regREGS_ROM_OFFSET_CTRL`, adds
-  1, and is stored in `nbio_v6_3_2_funcs`
-- [Phase 2] `amdgpu_bios.c` 624–630: NULL callback forces `rom_offset =
-  0`; non-NULL value is shifted by 17
-- [Phase 2] Signature gate is `0x55 0xAA` plus `" 761295520"` at offset
-  0x30 (`amdgpu_bios.c`)
-- [Phase 3] `44101a4a415ab` and `9e09187b6b6aa` are the only commits to
-  this file on HEAD; both are ancestors of HEAD
-- [Phase 3] `fb1d68351373` added the `get_rom_offset` member
-  (2022-04-28)
-- [Phase 3] `2a3a5b5b147a2` is not an ancestor of HEAD and only changes
-  VCN doorbell size 8→11
-- [Phase 3] `git merge-base --is-ancestor 73a2a3b1722d HEAD` exit 1;
-  ancestor of `origin/master` exit 0
-- [Phase 4] `b4 dig -c 73a2a3b1722d` failed: lore server error.
-  UNVERIFIED: mailing-list thread
-- [Phase 4] `git name-rev`: `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1
-  dated 2026-11-01; no follow-up on the file in `origin/master` or
-  `linux-next/master`
-- [Phase 5] Grep: only caller is `amdgpu_soc15_read_bios_from_rom`; APU
-  returns false before the callback; dGPU order ends at SPI ROM then
-  disabled ROM BAR
-- [Phase 5] `soc_v1_0_asic_funcs.read_bios_from_rom` is set; discovery
-  uses `nbio_v6_3_2_funcs` only for IP 6.3.2
-- [Phase 5] `amdgpu_device.c`: failed `amdgpu_get_bios()` returns
-  `-EINVAL` unless VBIOS is optional
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `get_rom_offset` absent from
-  `nbio_v6_3_2_funcs`; `regREGS_ROM_OFFSET_CTRL` is `0xcc23` and
-  `ROM_OFFSET` mask is `0x7F` in the 6.3.2 headers
-- [Phase 6] Current funcs-table tail matches the patch context through
-  `.init_registers`
-- [Phase 8] Failure mode verified in code as signature failure then
-  `-EINVAL`, not a panic
-- UNVERIFIED: lore discussion and the exact SMUIO IP version paired with
-  NBIO 6.3.2 on hardware; 14.0.2 and 15.0.8 in this tree do provide the
-  ROM index/data ops
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, `HEAD`, and exact release
+tag. Located the candidate with a file-scoped history search and read
+its full Git message. Initial sandbox commands failed during temporary-
+mount setup and were rerun successfully. The matching project had no
+memory index. |
+| 2 | Used `git show --numstat` and inspected the full hunk and
+surrounding table. Confirmed `+5/-0` and a single new initializer. |
+| 3 | Ran line-limited blame, file and author histories, a symbol-scoped
+history search, commit inspection, and `merge-base --is-ancestor`
+checks. Verified driver provenance, comparable IDs, and the YAML-only
+companion change. |
+| 4 | Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read both threads with
+`b4 mbox` after direct web access failed. Compared the mailed diffs with
+`git patch-id --stable`, read the review and testing replies, and
+inspected the board graph. Retried the stable-list query through b4
+after initializing its configuration. The stable-specific archive result
+remained unverified. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace platform matching, probe, bridge registration, connector
+creation, Qualcomm DP lookup, and the deferred-probe return. |
+| 6 | Compared Git blob IDs, checked the working copy against `HEAD`,
+dry-ran the patch, searched local DTS and binding files, and inspected
+path-limited history and ancestry. Confirmed a clean apply and no
+equivalent local ID. |
+| 7 | Read `MAINTAINERS`, Kconfig, the bridge Makefile, and the latest
+20 bridge-subsystem commits. Verified ownership, configuration scope,
+and activity. |
+| 8 | Cross-checked the submitted board wiring against the local probe
+paths. The checkout’s build configuration has `CONFIG_OF` disabled. No
+local build or hardware test was performed. |
+| 9 | Read the checked-out stable rules and applied their device-ID
+alternative to the verified diff and local preimage. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/gpu/drm/bridge/simple-bridge.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-index 5e8f466f23ad3..61682df53fef4 100644
---- a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-+++ b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-@@ -83,6 +83,21 @@ static u32 nbio_v6_3_2_get_memsize(struct amdgpu_device *adev)
- 	return RREG32_SOC15(NBIO, 0, regRCC_DEV0_EPF0_RCC_CONFIG_MEMSIZE);
- }
- 
-+static u32 nbio_v6_3_2_get_rom_offset(struct amdgpu_device *adev)
-+{
-+	u32 data, rom_offset;
-+
-+	data = RREG32_SOC15(NBIO, 0, regREGS_ROM_OFFSET_CTRL);
-+	rom_offset = REG_GET_FIELD(data, REGS_ROM_OFFSET_CTRL, ROM_OFFSET);
-+
-+	/* Temp W/A for nbio v6.3.2. Retrieving rom_offset as 1 but vbios
-+	 * image is actually located from offset 2
-+	 */
-+	rom_offset += 1;
-+
-+	return rom_offset;
-+}
-+
- static void nbio_v6_3_2_enable_doorbell_aperture(struct amdgpu_device *adev,
- 						 bool enable)
- {
-@@ -366,4 +381,5 @@ const struct amdgpu_nbio_funcs nbio_v6_3_2_funcs = {
- 	.sdma_doorbell_range = nbio_v6_3_2_sdma_doorbell_range,
- 	.vcn_doorbell_range = nbio_v6_3_2_vcn_doorbell_range,
- 	.init_registers = nbio_v6_3_2_init_registers,
-+	.get_rom_offset = nbio_v6_3_2_get_rom_offset,
- };
+diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
+index 3fba7002322e9..fab793fb12b5a 100644
+--- a/drivers/gpu/drm/bridge/simple-bridge.c
++++ b/drivers/gpu/drm/bridge/simple-bridge.c
+@@ -275,6 +275,11 @@ static const struct of_device_id simple_bridge_match[] = {
+ 		.data = &(const struct simple_bridge_info) {
+ 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
+ 		},
++	}, {
++		.compatible = "chrontel,ch7218a",
++		.data = &(const struct simple_bridge_info) {
++			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
++		},
+ 	}, {
+ 		.compatible = "mstar,tsumu88adt3-lf-1",
+ 		.data = &(const struct simple_bridge_info) {
 -- 
 2.53.0
 
