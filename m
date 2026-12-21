@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B6E60DBD5C
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62FC61AE3A0
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGRAAFG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tlh2PYgS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3BF810F960;
-	Mon, 21 Dec 2026 17:50:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 041E710F963;
+	Mon, 21 Dec 2026 17:50:45 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B049210F962;
- Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF18510F95F
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:50:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 92BCF45A34;
- Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EFD1F000E4;
- Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 963AC41A42;
+ Mon, 21 Dec 2026 17:50:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F66D1F000D9;
+ Mon, 21 Dec 2026 17:50:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875430;
- bh=UKhr6SN8KhqQr4nr/X9YGyi5ZWlKQUjSyJ8V3T00dPk=;
+ s=k20260515; t=1797875435;
+ bh=UNrhqTgD3zTl3mDtQawROMEZNJdj3+p0Q3tAxcARVy4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ErGRAAFGbX1CS7mKEw8MLlYHxgam9entL1CyChO9qSgb2kPdFk+N7cEjiIpZqwCfl
- zKLS3qPppwuJGwV2ZkTBUR+F/UX/vjKK8GzqrblSZmlTzQGZQjEtUYAsPw2CLFqfaJ
- wnL2TTBr6bTFSsoD/jUtOBQ6IkSryoR3F6sdIBuHcoPI4esCReEhYXYIG5WOhtc6O2
- NLOIuiLKyfsad9ZwkfQfIC4E4lzEL5pT0AQBuSGlgNLWYZjF20cbPnk/Vyhk2g4/24
- 917BmWRejn/5GmshkslWsoxAK2//vKC4UI+suTKl7kRxr1CzUflBoFIGb96NQI2r1f
- 273da8lPsPwbA==
+ b=Tlh2PYgSbE2DU2p2ffOA7Auov4zEA+NqCRMgqnJvEl/HleSd0HWn2LOen7pDS4HVB
+ TNFuvi8ArZW2yapBd/J9mh3Gf7jVSRskYm2anhlnQzoJVOCZsmJNQXjbqq2fP+LZDp
+ 0DXoy9KkDTgJdQOmRQeb5TpvaV/VrFZ+n70lf4zA6L+cvkufUwEvLjF7llVlm0F34D
+ OCH/soyW/nGkG1srxeddPJIeP4kx9r8ce8P3fpgr2TGUUgAJx2PR8TuLcn2EfZzqit
+ /op5V9nRPJneg4/zRhUYlJKLa1tbjFgMTp3Y+kt0D/7W7ozgE5iqzqPCVnOwdn58Ee
+ 93GntWnTmTc+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
- Dillon Varone <Dillon.Varone@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Clear HUBPREQ_DEBUG_DB on DCN6
-Date: Mon, 21 Dec 2026 12:08:51 -0500
-Message-ID: <20261221171316.1184659-1216-sashal@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+ Yongbang Shi <shiyongbang@huawei.com>, Sasha Levin <sashal@kernel.org>,
+ xinliang.liu@linaro.org, tiantao6@hisilicon.com, airlied@gmail.com,
+ daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/hibmc: Return IRQ_NONE for unhandled
+ interrupts
+Date: Mon, 21 Dec 2026 12:08:54 -0500
+Message-ID: <20261221171316.1184659-1219-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,380 +67,324 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-[ Upstream commit f6ac1de928fa45214d703df15562b545ee068bcb ]
+[ Upstream commit 6ddd3164f656a9af531b7180c64a158b55d12acc ]
 
-[Why/How]
-Make sure the HUBPREQ_DEBUG_DB register is cleared to prevent underflow
-in some instances.
+Let the kernel know if hibmc did not handle an interrupt. Allows
+the kernel to detect spurious interrupts and maintain diagnostics.
 
-Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
-Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
+Link: https://patch.msgid.link/20260827082915.61176-2-tzimmermann@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree. Linux 7.3.6
-already has DCN 6.0 hubp programming, and `hubp60_program_deadline()`
-never takes the display requestor out of DLG test mode. The result is
-display underflow on that hardware. The fix is a two-line register clear
-on the normal modeset path, matching what DCN 4.2 already does in this
-tree.
+I recommend backporting `6ddd3164f656a` to the checked-out **Linux
+v7.3.6** tree. Both hibmc interrupt handlers can report success after
+finding no interrupt to service. That gives users incorrect IRQ
+diagnostics and prevents the kernel’s spurious-interrupt detector from
+counting those events toward its threshold for disabling a stuck IRQ.
+The patch applies cleanly and preserves the handling of genuine vblank
+and DisplayPort events. [Local handlers](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) · [IRQ
+detector](/home/sasha/linux-cve/kernel/irq/spurious.c:334)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [Clear] [write `HUBPREQ_DEBUG_DB` to 0 on DCN6
-so DLG test mode is off and the hub does not underflow].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/hibmc`. Action verb `Return`. The intent
+is to report `IRQ_NONE` when hibmc did no work. |
+| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>` ·
+`Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>` · `Link:` [original
+submission](https://patch.msgid.link/20260827082915.61176-2-
+tzimmermann@suse.de). These are all the trailers. |
+| 1.3 Body | The author identifies inaccurate reporting to the IRQ core
+and impaired spurious-interrupt detection. The message gives no affected
+version, crash trace, reproducer, or field incident. |
+| 1.4 Hidden fix | The subject describes a return-value change. Its
+functional significance is that the IRQ core uses that value to decide
+whether an interrupt went unhandled. |
 
-**Step 1.2**
-Record: Tags on the commit under review:
-- Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
-- Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com> (author)
-- Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-- Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-- No Fixes:, Reported-by:, Cc: stable, or Link: tag (expected for this
-  review).
+### Phase 2 — Diff
 
-The lore submission (`[PATCH 14/82]`, Message-ID
-`20260818202139.4172592-15-IVAN.LIPSKI@amd.com`) carries the same
-Reviewed-by and the two author/committer SOBs. Dan Wheeler’s Tested-by
-is on the series cover reply, not on the individual patch mail. No
-syzbot report.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c`, with 3 additions and
+2 deletions across two handlers. |
+| 2.2 Vblank hunk | Previously `hibmc_interrupt()` returned
+`IRQ_HANDLED` on every invocation. It now returns that value after
+acknowledging the vblank bit and calling `drm_handle_vblank(dev, 0)`. A
+clear vblank bit returns `IRQ_NONE`, including when unrelated bits are
+set. |
+| 2.2 DisplayPort hunk | Previously `hibmc_dp_interrupt()` returned
+`IRQ_HANDLED` for zero status. It now returns `IRQ_NONE`. Nonzero status
+still gets saved and acknowledged, and the handler still returns
+`IRQ_WAKE_THREAD`. |
+| 2.3 Mechanism | Both defects are interrupt-ownership reporting errors
+on the ordinary IRQ dispatch path. The existing status-register tests
+already distinguish the cases correctly. |
+| 2.4 Quality and risk | The patch changes only what the handlers
+report. It adds no MMIO access, locking, allocation, or interface. The
+material behavior change is that repeated unhandled interrupts can now
+invoke the core’s existing protection. [IRQ return
+contract](/home/sasha/linux-cve/include/linux/irqreturn.h:6) |
 
-**Step 1.3**
-Record: [If `HUBPREQ_DEBUG_DB` is left non-zero, DLG stays in test mode
-and the hub can underflow.] [Symptom: display underflow on DCN6,
-described as happening “in some instances.”] [No kernel version named.]
-[Root cause given by the author: the debug register is not cleared when
-deadlines are programmed.]
+### Phase 3 — Git history
 
-**Step 1.4**
-Record: This is an explicit hardware workaround, not a hidden cleanup.
-The comment added by the patch is “Make sure DLG test mode is disabled.”
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `1d98b91611725` introduced the unconditional vblank
+return, first released in v4.10. `b11bc1ae46587` introduced the
+DisplayPort fallback, first released in v6.16. Both are ancestors of
+this checkout. |
+| 3.2 `Fixes:` | The candidate has no `Fixes:` trailer. Blame and the
+introducing diffs independently establish both origins. |
+| 3.3 File history | `8bed4ec42a4e0` corrected IRQ-name storage.
+`3906e7a3b26d6` addressed DisplayPort detection after a hotplug IRQ. The
+local handlers retain both incorrect returns. |
+| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer. His
+hibmc history includes framebuffer-pitch validation and memory-
+management changes. Yongbang Shi, who reviewed this candidate, is a
+listed hibmc maintainer. [DRM-misc maintainers](/home/sasha/linux-
+cve/MAINTAINERS:8664) · [hibmc maintainers](/home/sasha/linux-
+cve/MAINTAINERS:8810) |
+| 3.5 Dependencies | The fix uses existing IRQ return values and driver
+status checks. The next commit, `225635a3f482a`, changes vblank event
+delivery in `hibmc_drm_de.c`. This candidate works independently. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing lists and reports
 
-**Step 2.1**
-Record: [One file,
-`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c`, +3 lines.]
-[Function: `hubp60_program_deadline()`.] [Single-file surgical change.]
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID and
+found one revision, v1, posted August 27, 2026 as patch 1/2. The author
+reported testing the series on an **RH1288 v3**. The six-message thread
+contains a maintainer review and no objection or stable nomination.
+[Cover letter and thread](https://lore.kernel.org/dri-
+devel/20260827082915.61176-1-tzimmermann@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that both listed hibmc
+maintainers, Yongbang Shi and Tian Tao, the listed reviewer Xinwei Kong,
+DRM maintainers, and `dri-devel` received the patch. Shi supplied the
+`Reviewed-by`. [Review reply](https://lore.kernel.org/dri-
+devel/d6f278ab-c56d-4a88-b89a-b751013edd55@huawei.com/) |
+| 4.3 Bug report | The candidate links to the submission. I found no
+field report quantifying these false acknowledgments. A separate hibmc
+discussion describes premature DisplayPort interrupts **before driver
+readiness**. That report does not establish a storm in either registered
+handler examined here. [Separate DisplayPort discussion](https://lore-
+kernel.gnuweeb.org/dri-
+devel/5418426d-2dfc-4dbe-a74c-47275c1fbbc0@suse.de/T/) |
+| 4.4 Series | Patch 2/2 changes when a page-flip vblank event is
+delivered. The cover letter distinguishes that display-timing change
+from patch 1/2’s IRQ reporting correction. [Series cover
+letter](https://lore.kernel.org/dri-
+devel/20260827082915.61176-1-tzimmermann@suse.de/) |
+| 4.5 Stable history | Targeted stable-list searches for hibmc with
+“unhandled interrupts,” “spurious,” and “nobody cared” found no matching
+stable-specific discussion. |
 
-**Step 2.2**
-Record: Before, the function started straight into DLG deadline
-`REG_SET*` writes (`BLANK_OFFSET_0` and the rest). After, it first does
-`REG_WRITE(HUBPREQ_DEBUG_DB, 0)`. Affected path: normal hubp deadline
-programming, not an error path.
+### Phase 5 — Code semantics
 
-**Step 2.3**
-Record: [Hardware workaround / missing register programming.] Every
-older hubp that programs this register forces a known value before
-deadlines: DCN2/DCN3.2/DCN4.01 write `1 << 8`, DCN4.2 writes `0` (“put
-DLG in mission mode”). DCN6’s `hubp60_program_deadline()` was added
-without that write. `hubp401_init`, which DCN6 uses as `.hubp_init`,
-only calls `hubp_reset()` and does not touch the register.
-`hubp401_vready_at_or_After_vsync()`, called just before the deadline
-program, only updates `DCHUBP_CNTL`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `hibmc_interrupt()` and
+`hibmc_dp_interrupt()`. Both are primary IRQ handlers. |
+| 5.2 Callers | `hibmc_pci_probe()` calls `hibmc_load()`, which calls
+`hibmc_msi_init()`. That function registers the vblank handler on MSI
+vector 0 and the DisplayPort handler on vector 1 when allocated. Both
+requests carry `IRQF_SHARED`, but the driver requests MSI exclusively,
+and PCI MSI vectors are device-specific.
+[Registration](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:339) · [PCI MSI
+documentation](/home/sasha/linux-cve/Documentation/PCI/msi-howto.rst:40)
+|
+| 5.3 Callees | The vblank handler reads status, conditionally
+acknowledges vblank, and calls DRM. The DisplayPort handler reads status
+and conditionally saves and clears it. Its `IRQ_WAKE_THREAD` result
+requests execution of `hibmc_dp_hpd_isr()`, the hotplug handler.
+[Hotplug thread](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_dp.c:188) |
+| 5.4 Reachability | Hardware IRQ dispatch invokes the registered
+handler. The core combines handler results and passes the result to
+`note_interrupt()` when IRQ debugging is enabled. This establishes
+device-operation reachability. I found no direct unprivileged syscall
+trigger for an empty-status interrupt. [IRQ dispatch](/home/sasha/linux-
+cve/kernel/irq/handle.c:185) |
+| 5.5 Similar patterns | `vmw_irq_handler()` already returns `IRQ_NONE`
+on zero status. The neighboring Kirin `ade_irq_handler()` has a
+conditional vblank operation followed by an unconditional `IRQ_HANDLED`.
+[VMware handler](/home/sasha/linux-
+cve/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c:97) · [Kirin
+handler](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:307) |
 
-The DCN 6.0 header defines the register as one 32-bit field
-(`HUBP0_HUBPREQ_DEBUG_DB__HUBPREQ_DEBUG_MASK` = `0xFFFFFFFF`) at
-`regHUBP0_HUBPREQ_DEBUG_DB` = `0x0606`, and `HUBP_REG_LIST_DCN60_RI`
-includes `SRI_ARR(HUBPREQ_DEBUG_DB, HUBP, id)`, so the write targets a
-real mapped register. Writing 0 matches DCN4.2 in this tree. The author
-of this patch is the same engineer who added the original DCN2 “disable
-dlg test mode” write.
+### Phase 6 — Local applicability
 
-**Step 2.4**
-Record: [Obviously correct and minimal.] [Regression risk is low: one
-debug-register store of 0 at the start of an existing programming
-function, same value DCN4.2 already uses. No lock, no API, no structure
-change.]
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both incorrect returns are present in the checkout.
+[Vblank return](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:54) · [DisplayPort
+return](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:70) |
+| 6.2 Application | The complete local driver file and the candidate’s
+parent have the same Git blob, `4d85c89f3f882`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Alternative fix | Inspection of the current handlers and their
+path-limited history found no equivalent correction in this tree. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1**
-Record: [The unfixed function was introduced by `7f7d7ea1fa515`
-(“drm/amd/display: Add new sources for DCN6”, Aurabindo Pillai,
-2026-07-22, committed 2026-08-06).] `git blame` attributes every line of
-`hubp60_program_deadline()` to that commit. It is an ancestor of HEAD.
-Linux 7.3 was tagged 2026-10-18 (`c03c1a14507d`), so the bug has been in
-this series since DCN6 landed.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The changed code belongs to the HiSilicon hibmc DRM PCI driver. The
+generic IRQ core consumes its results. |
+| 7.2 Activity | The last 20 local hibmc commits include 2026 work on
+display detection, mode configuration, framebuffer validation, and
+memory management. The two return statements predate that work. |
 
-**Step 3.2**
-Record: No Fixes: tag. The omission is the missing mission-mode write
-when `dcn60_hubp.c` was added. Not applicable as a SHA lookup.
+### Phase 8 — Impact and risk
 
-**Step 3.3**
-Record: [Only two commits touch this file in this tree: `7f7d7ea1fa515`
-(add DCN6 sources) and `419514832589` (color manager / MCM blend LUT).]
-[No prerequisite refactor.] [On the mailing list this was patch 14/82 of
-the weekly “DC Patches August 17, 2026” dump. The hunk stands alone; the
-surrounding lines in v7.3.6 match the patch context exactly.]
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_DRM_HISI_HIBMC` with the
+matching Huawei PCI device `19e5:1711`. The DisplayPort hunk applies
+when the second MSI vector is registered. [Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) · [PCI
+match](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:491) |
+| 8.2 Trigger | The vblank handler runs with its vblank bit clear, or
+the DisplayPort handler runs with zero interrupt status. Frequency on
+deployed hardware and unprivileged triggerability are unverified. |
+| 8.3 Failure and severity | **MEDIUM.** The false success suppresses
+unhandled-event accounting visible in `/proc/irq/<irq>/spurious`. There
+is also a functional consequence. With detection active, the core can
+report and disable a stuck IRQ when its 100,000-event check finds more
+than 99,900 unhandled events. The old returns prevent these empty events
+from contributing to that decision. [Proc
+diagnostics](/home/sasha/linux-cve/kernel/irq/proc.c:288) · [Detection
+threshold](/home/sasha/linux-cve/kernel/irq/spurious.c:355) |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+restores diagnostics and protection for the affected device. Genuine
+vblank acknowledgment and DisplayPort thread wakeup follow the same
+paths as before. |
 
-**Step 3.4**
-Record: [Ilya Bakoulin is a long-time AMD display author. `git blame` on
-`dcn20_hubp.c` shows he wrote the DCN2 `HUBPREQ_DEBUG_DB` disable (`1 <<
-8`, comment “disable_dlg_test_mode”) in 2019. Dillon Varone reviewed
-this patch. Alex Deucher committed the series.]
+### Phase 9 — Synthesis
 
-**Step 3.5**
-Record: [No dependent commit. `REG_WRITE`, `hubp2`, and the
-`HUBPREQ_DEBUG_DB` register member already exist. The patch applies as a
-standalone addition.]
+**9.1 Record:** The evidence favoring backport is the incorrect IRQ
+result in both local handlers, its verified effect on the IRQ detector,
+the exact preimage match, hardware testing of the series, and hibmc
+maintainer review. The limiting evidence is the absence of a verified
+field failure attributable to these returns. The hardware test report
+does not say whether it exercised empty-status interrupts. The
+recommendation rests on the reproducible reporting defect and its
+verified consumer in this kernel.
 
-## Phase 4: Mailing list
+**9.2 Record:**
 
-**Step 4.1**
-Record: [https://lore.kernel.org/amd-
-gfx/20260818202139.4172592-15-IVAN.LIPSKI@amd.com/] [Single revision; no
-v2.] [No replies on the patch itself, no NAK.] [Series-level Tested-by
-from Dan Wheeler, not a per-patch stable nomination.]
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — The returns match the IRQ
+contract. The author tested the series on hardware. Local tests with
+mocked registers verified both changed branches and the genuine-event
+paths. |
+| Fixes a real bug affecting users | **PASS** — Empty-status invocations
+produce false success and inaccurate user-visible IRQ accounting. |
+| Important issue | **PASS** — The same error suppresses the kernel’s
+existing protection against persistently unhandled IRQs on this device.
+|
+| Small and contained | **PASS** — Three additions and two deletions in
+one driver file. |
+| No new feature or API | **PASS** — The driver uses existing IRQ
+results and existing status checks. |
+| Applies to the local tree | **PASS** — Identical preimage and
+successful clean-application check. |
 
-`b4 dig -c` was not usable: the commit is not in this checkout, so there
-is no local SHA. Lore search by subject found the submission. The series
-was pulled for 7.4 (Dave Airlie’s drm pull, and Alex Deucher’s amdgpu
-drm-next-7.4 pull both index this subject). Nothing later on amd-gfx
-changes the DCN6 value.
+**9.3 Record:** No exception category is required. This is a driver
+correctness fix.
 
-**Step 4.2**
-Record: [Cc list is the AMD display set: Harry Wentland, Leo Li,
-Aurabindo Pillai, Roman Li, Wayne Lin, Tom Chung, Fangzhi Zuo, Dan
-Wheeler, Ray Wu, Ivan Lipski, Alex Hung, plus the author and reviewer.
-Sent to amd-gfx.]
+**9.4 Record:** Backport the candidate unchanged to the checked-out
+`v7.3.6` tree.
 
-**Step 4.3**
-Record: [No separate bug report, syzbot, or bugzilla link. The failure
-mode is stated by the display owner: underflow when the debug register
-is not cleared. Dan Wheeler tested the whole 82-patch series on Ubuntu
-26.04, GNOME Wayland (https://lore.kernel.org/amd-gfx/DS0PR12MB6534685A9
-3A8792C41ED2FE39CA02@DS0PR12MB6534.namprd12.prod.outlook.com/).]
+### Verification
 
-**Step 4.4**
-Record: [Part of a weekly DC batch. This patch does not depend on the
-other 81. No follow-up that replaces the `0` write.]
-
-**Step 4.5**
-Record: [No stable-list discussion of this DCN6 change. Stable hits for
-`HUBPREQ_DEBUG_DB` are older, unrelated patches (seamless boot, hubp
-cache reset on power-gating).]
-
-## Phase 5: Call chain
-
-**Step 5.1**
-Record: [`hubp60_program_deadline()` only. It is static and called from
-`hubp60_setup()`.]
-
-**Step 5.2**
-Record: [`hubp60_setup` is `.hubp_setup2` on `dcn60_hubp_funcs`. Callers
-of `hubp_setup2`: `dcn50_update_dchubp_dpp()` and
-`dcn50_update_dchubp_dpp_sequence()` (via `hwss_add_hubp_setup2` →
-`hwss_hubp_setup2`). DCN6’s hwseq table sets `.update_dchubp_dpp =
-dcn50_update_dchubp_dpp` and `.update_dchubp_dpp_sequence =
-dcn50_update_dchubp_dpp_sequence`. `dcn401_program_pipe()`, which DCN6
-uses as `.program_pipe`, calls `dc->hwss.update_dchubp_dpp()` on plane
-updates. Trigger flag: `pipe_ctx->update_flags.bits.hubp_rq_dlg_ttu`.
-Context: display commit / modeset, not interrupt context.]
-
-**Step 5.3**
-Record: [`hubp60_setup` calls `hubp401_vready_at_or_After_vsync`,
-`hubp401_program_requestor`, then `hubp60_program_deadline`. The
-deadline function writes DLG/TTU hubp registers through `REG_SET` /
-`REG_WRITE`.]
-
-**Step 5.4**
-Record: [Userspace DRM atomic commit → `dcn60_apply_ctx_to_hw` /
-`dcn50_program_front_end_for_ctx` → block sequence →
-`dcn401_program_pipe` → `dcn50_update_dchubp_dpp` → `hubp60_setup` →
-`hubp60_program_deadline`. Reachable from ordinary display use on
-`AMDGPU_FAMILY_GC_13_0_1` (`DCN_VERSION_6_0` in `dc_resource.c`).]
-
-**Step 5.5**
-Record: [The same mission-mode write already exists for DCN4.01
-(`dcn401_hubp.c`, value `1 << 8`) and DCN4.2 (`dcn42_hubp.c`, value
-`0`). DCN5 uses `hubp401_setup`, so it gets the DCN4.01 write. DCN6 is
-the generation that dropped it.]
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: [Yes. `git describe HEAD` is `v7.3.6` (Makefile `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`).
-`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` exists.
-`hubp60_program_deadline()` starts at line 21 and does not write
-`HUBPREQ_DEBUG_DB`. Bug introduced with DCN6 on 2026-08-06, before Linux
-7.3.]
-
-**Step 6.2**
-Record: [Clean apply. The patch context (`struct dcn20_hubp *hubp2 =
-TO_DCN20_HUBP(hubp);` then the `BLANK_OFFSET_0` `REG_SET_2`) matches
-this file at lines 26–31. No later churn inside the function.]
-
-**Step 6.3**
-Record: [No other fix for this register in `dcn60_hubp.c`. `git log
---grep='Clear HUBPREQ_DEBUG_DB' --
-drivers/gpu/drm/amd/display/dc/hubp/dcn60/` is empty.]
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [DRM AMD display, DCN 6.0 hubp. Criticality: IMPORTANT for users
-of that GPU, peripheral relative to the whole kernel. Display underflow
-is a functional failure of the screen.]
-
-**Step 7.2**
-Record: [DCN6 is new in this series (one follow-up commit after the
-initial import) and actively developed upstream. The missing write is an
-omission from the initial import, which is why 7.3.y still has it.]
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: [Driver-specific: AMD GPUs that select `DCN_VERSION_6_0`
-(`AMDGPU_FAMILY_GC_13_0_1`). CONFIG_DRM_AMD_DC / the amdgpu display
-path.]
-
-**Step 8.2**
-Record: [Runs whenever hubp DLG/TTU deadlines are programmed
-(`hubp_rq_dlg_ttu`), which is a normal modeset and plane-update path.
-Not a privilege boundary. The author limits the underflow to “some
-instances,” consistent with a debug register whose reset value or
-leftover contents is not always the bad value.]
-
-**Step 8.3**
-Record: [Display underflow: visible corruption, flicker, or dropped
-frames on the pipe. The driver already has underflow status/clear
-helpers (`hubp_clear_underflow`, `did_underflow_occur`). Severity: HIGH
-for affected machines. It is not a kernel oops or filesystem
-corruption.]
-
-**Step 8.4**
-Record: [Benefit: high for DCN6 display users; the screen can underflow
-without it. Risk: very low, three lines, one register write of a value
-already used on DCN4.2. Benefit outweighs risk.]
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For backporting:
-- Real, user-visible display bug on hardware this tree already supports.
-- Same programming DCN4.2 already does, written by the engineer who owns
-  this register sequence.
-- Reviewed by Dillon Varone; the weekly series was tested by Dan
-  Wheeler.
-- Three lines, no new API, context matches v7.3.6, register offset is
-  present (`0x0606`).
-- Reachable from normal atomic commits.
-
-Against:
-- No public bug tracker or syzbot report; the failure is “in some
-  instances,” not every frame.
-- It shipped inside an 82-patch DC dump, but the change itself has no
-  dependency on the rest.
-- Underflow is visual, not a panic.
-
-Unresolved: the public register header does not document which bit is
-“DLG test mode” on DCN6 (the field mask is the whole register). The
-value `0` is taken from the author’s patch and from the DCN4.2 precedent
-in this tree, not from a bitfield comment in `dcn_6_0_0_sh_mask.h`.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Matches the existing DCN4.2
-   mission-mode write; series tested by AMD display validation; reviewer
-   is an AMD display engineer.
-2. Fixes a real bug that affects users? PASS. DCN6 hubp never clears
-   `HUBPREQ_DEBUG_DB`; the author states that leaves DLG test mode
-   enabled and can underflow.
-3. Important issue? PASS. Display underflow on a supported GPU. Severity
-   HIGH (functional display failure), not a crash.
-4. Small and contained? PASS. +3 lines, one function, one file.
-5. No new features or APIs? PASS. Forces an existing debug register to
-   the mission-mode value.
-6. Can apply to the local tree? PASS. Buggy function and register are
-   present; hunk context matches.
-
-**Step 9.3**
-Record: [Hardware workaround for existing DCN6 display hardware. The
-driver and the register are already in this tree; only the missing clear
-is new.]
-
-**Step 9.4**
-v7.3.6 contains the DCN6 hubp and the bug. The fix is the same class of
-display-register programming stable already carries for earlier DCN
-generations, it is self-contained, and it applies cleanly here.
-
-Verification:
-- [Phase 1] Parsed the provided commit message: Reviewed-by Dillon
-  Varone, Tested-by Dan Wheeler, SOBs from Bakoulin, Lipski, Deucher. No
-  Fixes: or Cc: stable.
-- [Phase 1] Lore raw patch
-  `20260818202139.4172592-15-IVAN.LIPSKI@amd.com` matches the diff (3
-  lines, `REG_WRITE(HUBPREQ_DEBUG_DB, 0)` in `hubp60_program_deadline`).
-- [Phase 2] Local file lines 21–48: `hubp60_program_deadline()` does not
-  write `HUBPREQ_DEBUG_DB` before `BLANK_OFFSET_0`.
-- [Phase 2] Sibling writes: `dcn401_hubp.c:329` writes `1 << 8`;
-  `dcn42_hubp.c:164` writes `0`; `dcn20_hubp.c:178` writes `1 << 8` with
-  the “disable_dlg_test_mode” comment.
-- [Phase 2] `dcn60_hubp.c:435` sets `.hubp_init = hubp401_init`;
-  `hubp401_init` only calls `hubp_reset()`, which does not touch the
-  register.
-- [Phase 2] `dcn_6_0_0_offset.h`: `regHUBP0_HUBPREQ_DEBUG_DB` =
-  `0x0606`. Mask is the full 32-bit debug field. `dcn60_resource.h`
-  lists the register.
-- [Phase 3] `git describe HEAD` = `v7.3.6`. `git blame` of the function
-  is entirely `7f7d7ea1fa515` (2026-08-06). `git merge-base --is-
-  ancestor 7f7d7ea1fa515 HEAD` succeeded. Linux 7.3 tag is 2026-10-18.
-- [Phase 3] `git log --oneline --
-  drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` shows only the
-  import and one later color-manager commit. No clear of this register.
-- [Phase 3] `git blame` of `dcn20_hubp.c` line 178 is Ilya Bakoulin,
-  2019.
-- [Phase 4] Lore thread has no reply on patch 14. Dan Wheeler’s cover
-  reply gives Tested-by for the series on Ubuntu 26.04 / GNOME Wayland.
-  No later amd-gfx patch changes the DCN6 value. No stable-list thread
-  for this subject.
-- [Phase 4] `b4 dig -c` not run: commit is not in this tree, so there is
-  no local SHA. Lore subject search was used instead.
-- [Phase 5] `dcn60_init.c` sets `.update_dchubp_dpp =
-  dcn50_update_dchubp_dpp` and `.program_pipe = dcn401_program_pipe`.
-  `dcn401_program_pipe` calls `dc->hwss.update_dchubp_dpp`.
-  `dcn50_update_dchubp_dpp` calls `hubp_setup2` when `hubp_rq_dlg_ttu`
-  is set. `dcn60_hubp.c` sets `.hubp_setup2 = hubp60_setup`, which calls
-  `hubp60_program_deadline`.
-- [Phase 6] `AMDGPU_FAMILY_GC_13_0_1` maps to `DCN_VERSION_6_0` in
-  `dc_resource.c` and creates the DCN6 resource pool.
-- [Phase 8] Failure mode is display underflow as stated by the author.
-  No stack trace or oops was found, and none is claimed.
-- UNVERIFIED: Which exact silicon stepping leaves `HUBPREQ_DEBUG_DB`
-  non-zero, and how often underflow is visible. The patch text is the
-  only source for “some instances.” That does not change the decision:
-  the missing write is real, the register exists, and the fix matches
-  the programming already used for DCN4.2.
+- **Phase 1.** Checked the repository root, `Makefile`, `git describe
+  HEAD`, and commit identity. A path-limited subject search located the
+  candidate. `git show -s --format=fuller` verified the subject, body,
+  author, and all three trailers.
+- **Phase 2.** `git show --numstat -p` and the parent file verified both
+  hunks and their scope. I compiled the actual handler bodies from
+  `HEAD` and from the candidate against mocked MMIO and DRM callbacks.
+  Eight cases passed for each version, checking return values, register
+  reads and writes, saved DisplayPort status, and vblank callback
+  counts.
+- **Phase 3.** Line-limited `git blame`, the two introducing diffs, and
+  `git merge-base --is-ancestor` checks established the origins, release
+  boundaries, and presence in `HEAD`. Path-limited file, author, and
+  subject histories, the companion commit, and `MAINTAINERS` established
+  the related changes and maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original
+  six-message thread from the lore mbox. Initial HTML and feed requests
+  failed, but the mbox and targeted public-inbox searches succeeded. A
+  mailing-list mirror supplied the separate DP initialization
+  discussion. The externally cited draft hash was unavailable as a local
+  Git object.
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and direct
+  source reads verified probe and registration, vector limits, both
+  handlers, the hotplug thread, IRQ dispatch, return semantics, MSI
+  behavior, and sibling-driver comparisons.
+- **Phase 6.** Compared the `HEAD`, working-file, and candidate-parent
+  blob identities. Checked candidate ancestry, recent file history, and
+  clean application. All three file identities matched, and the forward
+  application check passed.
+- **Phase 7.** Read the driver’s Kconfig and PCI table and inspected the
+  last 20 path-limited subsystem commits.
+- **Phase 8.** Traced handler results through `kernel/irq/handle.c`,
+  unhandled accounting and disablement in `kernel/irq/spurious.c`, and
+  reporting in `kernel/irq/proc.c`. **Unverified:** field frequency, a
+  hardware storm caused by these returns, and an unprivileged trigger.
+- **Phase 9.** Checked the findings against the local [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7). Local execution covered the isolated handlers. Hardware
+  testing is attributed to the series author.
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
-index d22fe26aae623..01b6b3ed5a998 100644
---- a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
-@@ -25,6 +25,9 @@ static void hubp60_program_deadline(
- {
- 	struct dcn20_hubp *hubp2 = TO_DCN20_HUBP(hubp);
+diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
+index 4d85c89f3f882..602930964e930 100644
+--- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
++++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
+@@ -49,9 +49,10 @@ static irqreturn_t hibmc_interrupt(int irq, void *arg)
+ 		writel(HIBMC_RAW_INTERRUPT_VBLANK(1),
+ 		       priv->mmio + HIBMC_RAW_INTERRUPT);
+ 		drm_handle_vblank(dev, 0);
++		return IRQ_HANDLED;
+ 	}
  
-+	/* Make sure DLG test mode is disabled */
-+	REG_WRITE(HUBPREQ_DEBUG_DB, 0);
-+
- 	/* DLG - Per hubp */
- 	REG_SET_2(BLANK_OFFSET_0, 0,
- 		REFCYC_H_BLANK_END, dlg_attr->refcyc_h_blank_end,
+-	return IRQ_HANDLED;
++	return IRQ_NONE;
+ }
+ 
+ static irqreturn_t hibmc_dp_interrupt(int irq, void *arg)
+@@ -67,7 +68,7 @@ static irqreturn_t hibmc_dp_interrupt(int irq, void *arg)
+ 		return IRQ_WAKE_THREAD;
+ 	}
+ 
+-	return IRQ_HANDLED;
++	return IRQ_NONE;
+ }
+ 
+ static int hibmc_dumb_create(struct drm_file *file, struct drm_device *dev,
 -- 
 2.53.0
 
