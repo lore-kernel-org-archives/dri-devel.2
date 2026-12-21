@@ -2,53 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C9961673DF
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C3860C40FA
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlaIAs5x
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iMlA13RO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13DC110F92E;
-	Mon, 21 Dec 2026 17:42:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 437CD10F90F;
- Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2A69F457F3;
- Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33961F000DB;
- Mon, 21 Dec 2026 17:42:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874942;
- bh=k/PrzpwYPWLqJEbbZBgXaIf7LMRaHun5sYjSN1A+V1I=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=DlaIAs5xzNDb9THTj+UA/vOE8LbdEZusF3HdWjoKTTQdT5WBkImXzvz+wMaoDLwj4
- 1cOb9lGGumON+zRzt66MwpVUGPW8BlK93XdUUGmAN0YwtGY52GBNYbcb6savytG83L
- bMICR8BNHgjVgvkroEiW+b2/0/A2WGGDxiLz1VHyZ94uwvQJbXtm5irzcg9xbctT37
- dZXrxjwzqjbgdxZKLgrXb09osYB84dFQwwhIVKnQ0wYJdmuoRmq8iRVCDlbzuVHPFR
- /jAoXQFObnBOGCy+VwLfQEs7oRGP3Cl9n6Q1yur6OHDY8jDBrNmdXG/3BfSU1dcMVB
- 5T1CMmx7iQing==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>, Philip Yang <philip.yang@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Drop BUG_ON in PDE address
- verification for GFX 12.1
-Date: Mon, 21 Dec 2026 12:04:25 -0500
-Message-ID: <20261221171316.1184659-950-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDD7410EE40;
+	Mon, 21 Dec 2026 17:42:40 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012002.outbound.protection.outlook.com [52.101.43.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2FD8F10F918
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:42:35 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a7TPY1JdlDedk7aGOpHOWIIl61PajsEovPbn2+TilGj+M4tdja/tKbzg0HS0HT1kYo0vjEU2bIXtqjZ657yQcGdkx2HxEU6UZhKJU4RbUmJ6rm6odm7wv996X/TlTQpq7zbuhdjw9/+KiG1PASkdjjZJjEuJ2e371b7EPNXGJHR6IqQLWeasWWtEB+H2Imi1EG+Ovx5Hi8NsON2/NXM5GULc8ir+rSuJhAfu9dHFJ1+OWhtk7tfCgsgPgl6dCGk4/IQZnZTX3c+33gqqgann9GUivZWQRFSd0rWoffeytVZhO9HyBU5Xea0w2PwTsLA43Bz7N65Xd2U1WnZXDgetcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HWclsZ9FWnr6Wg3wq9h26Ny+e4WmKo9N74vN5D7KsBw=;
+ b=OswdK3toj3AFFxKJU6IUlsqbjxjf2aPBh51I4OOQDce6KilDBVPc1xYuK8YzsuNwIRfAvgQCkMa9dq8h758kPVs+syChjlEyuJ7MZfaNQPjotekcPyLH3P44+jq2QpQ+3COFW/7tmMnfEZK9nxly4zSd3CcEaIZObSOIZvBT4dBJAOoKRFV0xNQTHJfxPJCOerQN5T0j4hzySlPqA16pZfZygVifN5T7MvHJ3NOyW6e9Jh+ZWotMEjiJFiPFhd3bwDpqUCEWs2ouR7ej82sjFF5nPrDGGV+p7RdWlDcWCLGYHyODtPbRyq8SM/3FpltieUD+UHOLODe7C2oHUtYo/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HWclsZ9FWnr6Wg3wq9h26Ny+e4WmKo9N74vN5D7KsBw=;
+ b=iMlA13ROAC+Gsn8oh3I26gSgbbGHsGkNRWH1ccse18NXxrJbn+sYD24ivJsTS9+iYac/BGXaDksAfsRqZSS9A1TatPob2/9XUuBChc6bCRj3l2Mi2s9zoi2ioow5whFc5u5ckZoL1RU4QZ7uX00PXHAM/7i5EAL/wN0oqYETQ8tCuXamVf0v55MqBYyWZn2nVyDWWiwb26l4sogAzQE/z3GlmXJ6I5sw6YCHVbH/muuhXcllwWw70c5bHHA/fkiKJ3NKYbXzd1xkE2B2TjYfUoG+RAmu3wVPqTeBA84Q9egLZ9AuRYl37Hn3iR7jIiVUlBd/LVSVePcMfP+wgm33TQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SN7PR12MB6689.namprd12.prod.outlook.com
+ (2603:10b6:806:273::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:42:27 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:42:27 +0000
+Date: Mon, 21 Dec 2026 13:42:26 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Ding Feng <dingf3ng@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>,
+ Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-mm@kvack.org, iommu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
+Message-ID: <20261221174226.GI130723@nvidia.com>
+References: <20261215142008.23424-1-dingf3ng@gmail.com>
+ <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
+ <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
+X-ClientProxiedBy: YT4P288CA0036.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d3::13) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SN7PR12MB6689:EE_
+X-MS-Office365-Filtering-Correlation-Id: f403665b-6f03-4052-ae0f-08df5f89c7d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: cR312hk1MPPVYdX9kxw98Tj2wiMlAi7dZy4IVVoq/z9a1Er5Z4GhwfP5s1oaF/rhrhz+lkbsKKUtGXzgXKbEuq+omHBRn9RUaJzrh05eUKC8tx4BfbXUmz0p76IkwR6Ybl6YmppkONaX6nBSKwYKMfijsJFi3TjLAELXtBMCXyluwjgos7zqAnnfHV1RwwV2/CFv2FrW8FSIKCw32l3syQfL3QwiDcA+jdL/R7EwlPJO6W8lovQjqWv21xLrD+nOyzycd2bioieHBU0//Kpft+UYd7zx9cZfpm7b2+j3WqV1aQK+uikxC2BdL+qf2W1xKsX3IhYaHD3MC0hKAbGVJoIRkMWzclWeMOeYMY9t8kOnAjCN/o6Ez5mLz9JAsYpj6mO1tXVoG+PSR8sRAmJmpZfsF6m2/R7wk/UwDps6exq5ZBGdfoaQ4Jy5ilZzdK+FLS1E2iGH2ugc3uzP3HyIFiDuaCOyzASuS0Nwmb9IJHGUgOH99GxiX24phXWMriSVMJQ7lD7/3MYEWrvzPp4ZKPwLTJAhkUo7jvf8SEPWDE8IBwH/9prOUfqRJ4tpbUU+8M83I1LWhKyo26fbtCAJM/SbC44+qByIeLhpK1U3ZTX4bi417lovNetxCuCQ3Xd8R33CM+AmLsgIAm+kCU6jRykIIBBZ4xgfp+7Dnu1/p2o=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHBPR12MB731189.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RTd0WWUzNlFGMW1oRXU5OXFqcS9KcmhPR2pRUUZKWi9KYjF6MTlDRzc0dFox?=
+ =?utf-8?B?RlU1VlBwa1lmUEswcFpZRmxQRUxZRk9CdE85ckV1QzVTVWV0ZGVFSUV2TkpX?=
+ =?utf-8?B?VDk0ai90VmxZTldEUzgxWW96a0NzdlpRNHRhOWE1aytqU3QzL0hHWlRPT2JT?=
+ =?utf-8?B?WnI5OG1IWjNENTRNTnIvMDVKMUlaQlh5ZEhFaWtxNWU4cjY3UnNjY085RExN?=
+ =?utf-8?B?QzZEdm9kYzM0b2w4WXJaQk1JOUV6d1MrQkh6bU5iWE4waENURWMzQ3gxYVJ6?=
+ =?utf-8?B?WmNyUkFPeHI2M29YVjJVZzZVUFd5MlNBWG9aSFV5UE0rK1pJSktwN3FhQWM5?=
+ =?utf-8?B?ZzdKK2NBdTNYMmVld25UelhXbW83RUpzdEV6a0JYU296MXFtR1kwYUpSaitz?=
+ =?utf-8?B?dWI4TTg2eXBPblNrYTVxWlkzVzdBT05BUUQ5bEJkR01pMzl6V2x1U2RjYUNq?=
+ =?utf-8?B?d2hIVllqZk5PcmFoNUpBbDFvTzZFSU1za0lBZisyczZRQUlDbml6K0VVK2xM?=
+ =?utf-8?B?RWlHTUcvQkR3QkZDUWhTL1QwcmZ5cXhxV21NWlBnenQyVEpCSzUrTGgvTjNJ?=
+ =?utf-8?B?TkVMVmUzS2RxWmhUNkJBcWJld042M2wwa05VZm5tNWpvb3lCek5zZXJ3Rk1P?=
+ =?utf-8?B?ZkMxdEgyVFZXL05hVURZTUFpRjJUSXZhWExZQ1lzdzVrVVdMUnVXOUtoY1N6?=
+ =?utf-8?B?dktnbmdHd0FYVUlHb3NYWjBxNElxZE9QNzREeVVTVEJlL3BZaU9Zb005Qyth?=
+ =?utf-8?B?blA4RnB1TmZBK01ZK2NkWVdyR2I2TUFvY2VoTkJYdjZiTlBIYW5YVDdaMDlq?=
+ =?utf-8?B?eUdkRzNVWVk5bmkzRlFxV0JqRWRWZFlZdGJaNW9mQjNKY1UxYk9wOXhmbWhi?=
+ =?utf-8?B?L0NJdHFFMlE0M0ZyaWRhR3JkZEkyNUJsNHRMcXJVZmJRbEhzRGwxcWNxRWIw?=
+ =?utf-8?B?dDNhdGNUdkwxdDRzUW5UOG9vTWFNcWZBdXIybTU5KzlWU3RsYzEzUGo4cDF3?=
+ =?utf-8?B?cE5GaUlmZ2lML1VSa3pmRjBZSkR6cHpWVEtzQTNnNnpVMHFhQVZJNWd0Tm4r?=
+ =?utf-8?B?RnFuTUhHQmVOL0ZUeWlmT1NFc3JyTVZzejZXZGJHTjZLMHBDRlVoOHNsTk01?=
+ =?utf-8?B?Z28ya0EvSWZLTjhtQlEzd0tMcmx3RHBGTFJ2NlBUVkxsMUVTWE1Wb3l4OHh5?=
+ =?utf-8?B?UHJUTzh2RVp3ejEyQThPcldpVFFTWHlKc2NNSkJmL3dRNm51b0RublRuSWN0?=
+ =?utf-8?B?ZXhlbjVuS0xNSElsODRqSktjWkN0S2xDaVY0aDIxeDdEZVhmSXhoOG1lSEVm?=
+ =?utf-8?B?ekRiM29UZmtQK0NJVUNTVnowdCtMeVpsUVk5T25zTEZUY2JEMCtXaysraVpX?=
+ =?utf-8?B?b3JoemtVRTdGckNxMEY5anBITGdBZVJQL0ZEczdkOUk3YU9LTkx2NFJ0dGRV?=
+ =?utf-8?B?SVo3VElVanhCYng3ZHJDWFVZM0ZJYU5uakI4VHVySTZway9yTVlIT3hUN2ww?=
+ =?utf-8?B?U3FRUTlNYVh4NkdnZnF6RXd2dmwySkJxZExSbk1RbXByMW54M0ZmZzJRTUFQ?=
+ =?utf-8?B?ZnJDQkNvTEx1QmpDNDhSbC85YlhJd2pnUVp5MGE1SDhWekdPcUYwaXpZSkM2?=
+ =?utf-8?B?dGJEa0hsaERRazJjMUtrb29LOHlqUjBYUm9MSUZpUXdOVXk2eVFtYzNGR2c1?=
+ =?utf-8?B?a21IcDI5SEdGMUw3SzJwVTBoUkFJOXhkZ09EbHVQZStYN2diRkRwVmIva3l5?=
+ =?utf-8?B?MjUwWi9BcG5NMHhCSk9SeUNnZ29MK1VnV2xrWXpYaVZWbmUwa3FFTzEvdkJz?=
+ =?utf-8?B?SEpaNERCRmtzbkcvbEpheWNUWVdXeTRPWWhrZW1WcGkwaEVQUUtiWCtmK2Vs?=
+ =?utf-8?B?THhhR1NndWRJYXJkVEMycFQvNWt2d0FGbmxlUW5MU3RXczdwUWFiUXd6ZlFm?=
+ =?utf-8?B?RUs2Tm5CZFl6bzRFK3ZRMS8reU4vZURzakJTK1c5Rks2YnYyUWhQeVJxcVo1?=
+ =?utf-8?B?emhrZ0w0SDMxa1BIeVNEdmJGeTY0UVcydHFJUXJOaVlyRnRRbys0NGtNYlQy?=
+ =?utf-8?B?YmFSU2toQVJqT1I5Tng0MTBsUmFuN3BpQllVZVRDei9Femo1ZXpzaVVRU2t4?=
+ =?utf-8?B?c2JCaGhQVWE2Qko1d1Jwa3FSMjFVb0lZdXhuSTdWTGQveXNGRnFDa0d4ck9J?=
+ =?utf-8?B?TE56U3d1U1FVZ0pJWVRQbTdqaU5UcUlkNlplbndURTNkYVRhVzZtNWVGeFQw?=
+ =?utf-8?B?VFJLRGQzMDBnZXdFMzg4bWVzeEV1empOczJjRnJHWnhROTl6NUZGREJaOCtw?=
+ =?utf-8?Q?P3zDaS6/IRb0jb/V3u?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f403665b-6f03-4052-ae0f-08df5f89c7d2
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 17:42:27.8585 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lk1tHM1PnGKM8DGH6B6xBNnrH/Pf8Ta+z2DTZyQCjwvwbMDc4RUj1pk69vbfL8Dk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6689
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,403 +147,35 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukul Joshi <mukul.joshi@amd.com>
-
-[ Upstream commit 2760bfb1fdd1b9eb336ec7e21f88fdf3a399a444 ]
-
-Update the address mask to support 52-bits addresses when validating the
-PDE addresses for GFX 12.1. Currently the address mask was incorrect and
-only permitted 48-bits addresses. Additionally, drop the BUG_ON() and
-replace it with code to reset the invalid address and valid bit if the
-address verification fails. This should help generate a page fault instead
-of crashing the kernel.
-
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Philip Yang <philip.yang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-The checked-out tree is Linux 7.3.6. `gmc_v12_1_get_vm_pde()` still
-panics on a 48-bit mask while this ASIC already programs a 52-bit
-physical address mask, so this commit should be backported here.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1:** Subject is `drm/amdgpu:` / Drop / remove the `BUG_ON` in
-GFX 12.1 PDE address verification and accept 52-bit PDE addresses.
-
-**Record:** [drm/amdgpu] [Drop] [BUG_ON in GFX 12.1 PDE address check;
-allow 52-bit addresses and fault instead of panicking]
-
-**Step 1.2:** Tags present:
-- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
-- Reviewed-by: Philip Yang \<philip.yang@amd.com\>
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
-Absence of those tags is expected for this review.
-
-**Record:** Author SOB, VM reviewer Reviewed-by, maintainer SOB. No
-syzbot or stable tag.
-
-**Step 1.3:** The PDE check uses a mask that only allows 48-bit
-addresses. GFX 12.1 physical addresses are 52 bits. A failing check hits
-`BUG_ON()` and panics. The replacement clears the address and
-`AMDGPU_PTE_VALID` so the GPU page-faults.
-
-**Record:** [48-bit PDE check rejects legal 52-bit addresses] [kernel
-BUG / panic] [no version range named] [mask too narrow, and `BUG_ON` is
-the wrong failure mode]
-
-**Step 1.4:** This is an explicit crash fix, not a cleanup in disguise.
-
-**Record:** Direct bug fix. Not a hidden fix.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** One file, `drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`.
-Function `gmc_v12_1_get_vm_pde()`. About +6/−1 lines. Single-function
-surgical change.
-
-**Record:** [gmc_v12_1.c, +6/−1] [gmc_v12_1_get_vm_pde] [single-file
-surgical fix]
-
-**Step 2.2:** Before, after the VRAM MC adjustment, `BUG_ON(*addr &
-0xFFFF00000000003FULL)` panics if bits 63:48 or 5:0 are set (only bits
-47:6 allowed). After, `if (*addr & ~adev->gmc.pte_addr_mask)` logs the
-address, sets `*addr = 0`, and clears `AMDGPU_PTE_VALID`. The rest of
-the function (snoop bit, PDB fragment size) is unchanged. This runs on
-every non-leaf page-directory update.
-
-**Record:** [panic on bits outside 47:6 → log, zero the address, clear
-VALID, continue]
-
-**Step 2.3:** Logic / memory-safety fix. `0xFFFF00000000003FULL` is a
-48-bit check. For GC 12.1.0, `gmc_v12_0_sw_init()` already sets
-`adev->gmc.pte_addr_mask = 0x000FFFFFFFFFF000ULL` (bits 51:12, commented
-“52 bit PA”) and `dma_addr_bits = 52`. The writer path
-`amdgpu_gmc_set_pte_pde()` already keeps `addr & pte_addr_mask`. The
-`BUG_ON` is stricter than the mask the rest of this driver uses, so a
-legal 52-bit PDE panics before it is written. Clearing VALID turns a bad
-address into a GPU fault.
-
-Page tables are allocated at `AMDGPU_GPU_PAGE_SIZE` (4096), and
-`MMMC_VM_FB_OFFSET` is shifted by 24, so addresses this function builds
-are 4K-aligned. Bits 11:0 are already outside `pte_addr_mask`.
-
-**Record:** [Incorrect address check plus kernel BUG] [48-bit `BUG_ON`
-disagrees with the 52-bit `pte_addr_mask` already installed for GC
-12.1.0; failure now drops VALID instead of panicking]
-
-**Step 2.4:** The fix matches the mask the PTE writer already uses. It
-does not change locking, APIs, or structures. `pte_addr_mask` is stored
-before GART/VM init (`gmc_v12_0_sw_init()` assigns it, then calls
-`gmc_v12_0_gart_init()`). `gmc_v12_1_get_vm_pde` is installed only for
-`IP_VERSION(12, 1, 0)`, which is the same branch that sets the 52-bit
-mask. A zero mask would reject every address; that assignment is already
-in this tree.
-
-**Record:** [Obviously correct, minimal] [Regression risk is low: same
-mask the write path already applies]
-
-## Phase 3: Git history
-
-**Step 3.1:** `git blame` on lines 550–572: the `BUG_ON` comes from
-`5056b75fedc01` (“drm/amdgpu: Add gmc v12_1 gmc callbacks”, author date
-2025-02-24, committer date 2025-12-08, Hawking Zhang). `git merge-base
---is-ancestor` confirms that commit is in HEAD. The snoop-bit line next
-to it is `b8c27208b2876` (Mukul Joshi), also in this tree.
-
-**Record:** [5056b75fedc01] [present in 7.3.6; bug arrived with GFX 12.1
-GMC callbacks]
-
-**Step 3.2:** No `Fixes:` tag. The introducing commit is the one above,
-and it is in this tree.
-
-**Record:** [No Fixes: tag] [introducer 5056b75fedc01 is in this tree]
-[no intermediate replacement of this BUG_ON]
-
-**Step 3.3:** Recent history of `gmc_v12_1.c` is GFX 12.1 enablement and
-bugfix commits (TLB flush, MTYPE, ECC, snoop bit). Nothing in `git log
---grep='PDE address' -- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c` changes
-this check. The 52-bit mask landed in `2ea989885941` (“drm/amdgpu: Use
-asic specific pte_addr_mask”, 2026-06-03), which is an ancestor of HEAD.
-
-**Record:** [Mask prerequisite 2ea989885941 is already in this tree]
-[this patch is standalone]
-
-**Step 3.4:** Mukul Joshi has a run of GFX 12.1 GMC/PDE commits in this
-file, including `b8c27208b2876` (“Always set snoop bit in PDE on GFX
-12.1”). Philip Yang reviewed; Alex Deucher applied it.
-
-**Record:** [Author already maintains this GFX 12.1 PDE path] [related
-PDE work is already in-tree; this commit is not]
-
-**Step 3.5:** The diff uses `adev->gmc.pte_addr_mask`,
-`AMDGPU_PTE_VALID`, and `dev_err`. All exist. `pte_addr_mask` for GC
-12.1.0 is `0x000FFFFFFFFFF000ULL` at `gmc_v12_0.c:856` and is stored at
-line 916 before any page-table build.
-
-**Record:** [Depends only on code already in 7.3.6] [applies standalone]
-
-## Phase 4: Mailing list
-
-**Step 4.1:** The commit is not in this tree, so there is no local SHA
-for `b4 dig`. Mail-archive has the submission: “[PATCH 09/13]
-drm/amdgpu: Drop BUG_ON in PDE address verification for GFX 12.1”, Alex
-Deucher, 21 Aug 2026, from Mukul Joshi. The diff matches this review
-(same pre/post index `0d89cae582a8a..e8e35d1b22765`). It was merged via
-the amd-drm-next-7.4-2026-09-10 pull. Later November 2026 GFX 12.1
-patches (“set the A+A VF SYSTEM bit”) insert code above this exact
-`pte_addr_mask` check, so upstream kept the check as written.
-
-**Record:** [mail-archive patch 09/13, 2026-08-21; pulled in drm-
-next-7.4] [single submitted revision visible] [Reviewed-by already on
-the patch; no NAK in the search hits] [no stable nomination found]
-
-**Step 4.2:** `b4 dig -w` could not be run (no local SHA). The patch
-carries Philip Yang’s Reviewed-by and Alex Deucher’s Signed-off-by, and
-it went through the amd-gfx drm-next pull.
-
-**Record:** [Maintainer applied it; Philip Yang reviewed it. Full
-original Cc list not retrieved]
-
-**Step 4.3:** No `Reported-by:` or bugzilla/syzbot link. The bug is
-described by the author as a wrong mask on a path that `BUG_ON`s.
-
-**Record:** [No external bug tracker. Failure mode is a kernel BUG on a
-legal PDE address]
-
-**Step 4.4:** Numbered 09/13, but the hunk only replaces this `BUG_ON`
-and the preimage matches 7.3.6 exactly. Later A+A SYSTEM-bit patches are
-additional behavior and are not required for this fix.
-
-**Record:** [Standalone relative to this tree] [later patches build on
-it; they are not prerequisites]
-
-**Step 4.5:** No stable-list discussion found. The drm-next-7.4 pull is
-the only later mention.
-
-**Record:** [No stable-list debate found]
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Modified function: `gmc_v12_1_get_vm_pde`. Wired through
-`gmc_v12_1_gmc_funcs.get_vm_pde` and `amdgpu_gmc_get_vm_pde()`.
-
-**Record:** [gmc_v12_1_get_vm_pde]
-
-**Step 5.2:** Callers:
-- `amdgpu_vm_pte_update_flags()` in `amdgpu_vm_pt.c` for every level
-  other than `AMDGPU_VM_PTB` (page-directory updates)
-- `amdgpu_vm_pt_clear()` in the same file for non-PTB clears
-- `amdgpu_gmc_get_pde_for_bo()` → `amdgpu_gmc_pd_addr()`
-
-`amdgpu_vm_pte_update_flags()` is called from `amdgpu_vm_ptes_update()`,
-which `amdgpu_vm_update_range()` uses. That is the normal VM map/update
-path (`amdgpu_vm_bo_update()` and callers). It runs in process context
-for GPU virtual-memory updates, not in hardirq.
-
-**Record:** [VM map, clear, and PD-address paths. Reachable from
-ordinary GPU buffer mapping]
-
-**Step 5.3:** Callees in the touched block: `dev_err` on the new failure
-path. The function otherwise adjusts the VRAM address and sets
-`AMDGPU_PTE_SNOOPED` / `AMDGPU_PDE_BFS_GFX12`.
-
-**Record:** [dev_err; flag and address update only]
-
-**Step 5.4:** Userspace with the DRM/KFD node maps a buffer →
-`amdgpu_vm_update_range` → `amdgpu_vm_ptes_update` →
-`amdgpu_vm_pte_update_flags` → `gmc_v12_1_get_vm_pde`. On GC 12.1.0 that
-is the standard page-directory update. A PDE whose physical address has
-bits 51:48 set (allowed by the 52-bit DMA mask and `pte_addr_mask`) hits
-`BUG_ON` and panics the machine.
-
-**Record:** [Userspace GPU mapping reaches this on GFX 12.1] [yes,
-reachable from userspace that can use the GPU]
-
-**Step 5.5:** `gmc_v12_0_get_vm_pde` and older GMC versions still have
-the 48-bit `BUG_ON`. Those ASICs set a 48-bit (or smaller)
-`pte_addr_mask`. This commit only changes the GFX 12.1 helper, which is
-the one whose mask is already 52-bit. Leaving the others alone matches
-the per-ASIC masks.
-
-**Record:** [Same BUG_ON remains on older GMC, where the 48-bit mask
-matches the hardware]
-
-## Phase 6: Local tree
-
-**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION 7 /
-PATCHLEVEL 3 / SUBLEVEL 6`. `gmc_v12_1.c` exists and line 556 is still
-`BUG_ON(*addr & 0xFFFF00000000003FULL)`. GC 12.1.0 support, including
-the 52-bit mask in `gmc_v12_0_sw_init()`, is in this tree.
-
-**Record:** [Buggy BUG_ON is in 7.3.6 at gmc_v12_1.c:556] [introduced
-with GMC 12.1 callbacks, which this tree contains]
-
-**Step 6.2:** The preimage matches the patch context (same adjustment,
-same `BUG_ON`, same snoop bit afterward). It should apply cleanly.
-
-**Record:** [Clean apply]
-
-**Step 6.3:** No “Invalid PDE address” string and no other replacement
-of this `BUG_ON` in this file.
-
-**Record:** [No existing fix for this bug in 7.3.6]
-
-## Phase 7: Subsystem
-
-**Step 7.1:** DRM amdgpu GMC (GPU memory controller / GPU VM). Driver-
-specific, but a panic during VM updates takes down the whole machine.
-Not staging.
-
-**Record:** [drivers/gpu/drm/amd/amdgpu] [IMPORTANT for GFX 12.1
-systems; peripheral relative to all kernels]
-
-**Step 7.2:** `gmc_v12_1.c` is actively changing in this tree (TLB,
-MTYPE, ECC, fault addresses). The bug has been present since the helper
-was added.
-
-**Record:** [Active GFX 12.1 development; this particular check was
-never updated after the 52-bit mask was added]
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Only GC 12.1.0 (`IP_VERSION(12, 1, 0)`), because only that
-IP installs `gmc_v12_1_gmc_funcs` and the 52-bit mask. Everyone else is
-unaffected.
-
-**Record:** [Driver-specific: GFX 12.1 GPUs]
-
-**Step 8.2:** Trigger is a PDE update whose address has bits set outside
-47:6. Bits 51:48 are legal for this ASIC (`dma_addr_bits = 52`,
-`pte_addr_mask` bits 51:12). That happens on the normal VM update path,
-including system-memory page tables under the 52-bit DMA mask and VRAM
-MC addresses whose FB offset uses those bits (`MMHUB 4.2` `FB_OFFSET` is
-28 bits shifted by 24, so it can occupy bits 51:24). A process that can
-submit GPU work can hit it. It is not a rare error-recovery path.
-
-**Record:** [Normal GPU VM page-directory updates on GFX 12.1 when the
-PDE PA uses bits 51:48, or any out-of-range PDE] [reachable by a GPU
-user]
-
-**Step 8.3:** `BUG_ON` is a kernel panic. The replacement is a GPU page
-fault plus one `dev_err`.
-
-**Record:** [Kernel panic] [CRITICAL]
-
-**Step 8.4:** Benefit is high on the hardware this tree already
-supports: stops a panic and lets 52-bit PDEs work the way
-`pte_addr_mask` already says they should. Risk is low: six lines, one
-function, mask already initialized for this IP, same mask the PTE writer
-uses.
-
-**Record:** [Benefit high for GFX 12.1] [Risk low] [Favor backport]
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real kernel panic on a userspace-reachable GPU VM
-path; mask contradicts the 52-bit programming already in this tree; fix
-is tiny, reviewed, applied by the maintainer, and still the upstream
-check; preimage matches 7.3.6; prerequisite mask commit is already here.
-
-Against: only GFX 12.1; no `Fixes:` or syzbot report (expected, not a
-reason to reject); patch was numbered 09/13, but the hunk does not need
-the rest of that series.
-
-Unresolved: full lore reply thread and original Cc list (`b4 dig` needs
-a SHA this tree does not have). Mail-archive shows the patch and the
-drm-next-7.4 pull, and no NAK. That gap does not weaken the code-level
-evidence.
-
-**Step 9.2:**
-1. Obviously correct and tested? **PASS** — matches `pte_addr_mask`,
-   reviewed by Philip Yang, applied by Alex Deucher.
-2. Fixes a real bug that affects users? **PASS** — legal 52-bit PDE
-   addresses panic on GFX 12.1 VM updates.
-3. Important? **PASS** — kernel BUG / panic (CRITICAL).
-4. Small and contained? **PASS** — one function, about six lines.
-5. No new features or APIs? **PASS** — failure-mode and mask correction
-   only.
-6. Applies to this tree? **PASS** — buggy code and the 52-bit mask are
-   both in 7.3.6; context matches.
-
-**Step 9.3:** Not a device-ID, quirk, DT, build, or documentation
-exception. It qualifies as a normal crash fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. GFX 12.1 support and the
-52-bit PDE mask are already here; the check that still panics is the
-piece that was left behind.
-
-Verification:
-- [Phase 1] Parsed subject and body from the review request. Tags: Mukul
-  Joshi SOB, Philip Yang Reviewed-by, Alex Deucher SOB. No
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is the `BUG_ON(*addr & 0xFFFF00000000003FULL)` in
-  `gmc_v12_1_get_vm_pde` replaced by `*addr & ~adev->gmc.pte_addr_mask`,
-  then `*addr = 0` and `*flags &= ~AMDGPU_PTE_VALID`.
-- [Phase 2] Local `gmc_v12_0.c:845-857` and `:916`: GC 12.1.0 sets
-  `pte_addr_mask = 0x000FFFFFFFFFF000ULL` and `dma_addr_bits = 52`
-  before `gmc_v12_0_gart_init()`.
-- [Phase 2] `amdgpu_gmc_set_pte_pde()` already writes `addr &
-  pte_addr_mask`. `AMDGPU_GPU_PAGE_SIZE` is 4096. `AMDGPU_PTE_VALID` is
-  bit 0.
-- [Phase 3] `git blame` line 556: `5056b75fedc01`. `git merge-base --is-
-  ancestor` of that commit and of `2ea989885941` both succeed. `git log
-  --grep='PDE address' -- gmc_v12_1.c` is empty.
-- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
-  available. Mail-archive has PATCH 09/13 (2026-08-21) with the same
-  diff index. drm-next-7.4 pull (2026-09-10) lists the subject. Later
-  A+A patches keep this check. No NAK found. Full reply thread
-  UNVERIFIED.
-- [Phase 5] Call chain: `amdgpu_vm_update_range` →
-  `amdgpu_vm_ptes_update` → `amdgpu_vm_pte_update_flags` (level != PTB)
-  → `amdgpu_gmc_get_vm_pde` → `gmc_v12_1_get_vm_pde`. Also
-  `amdgpu_vm_pt_clear` and `amdgpu_gmc_get_pde_for_bo`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. BUG_ON
-  still at `gmc_v12_1.c:556`. Function pointer installed only for
-  `IP_VERSION(12, 1, 0)` in `gmc_v12_0_early_init()`.
-- [Phase 8] Failure mode verified in source: `BUG_ON` on the VM PDE
-  update path. Severity CRITICAL. How often bits 51:48 are set on
-  shipping VBIOS is not measured here; the driver already contracts for
-  52-bit PAs, and that is what the panic rejects.
-
-**YES**
-
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index d1c279104d7eb..4ce6a3b80aec6 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -575,7 +575,12 @@ static void gmc_v12_1_get_vm_pde(struct amdgpu_device *adev, int level,
- 	if (!(*flags & AMDGPU_PDE_PTE_GFX12) && !(*flags & AMDGPU_PTE_SYSTEM))
- 		*addr = adev->vm_manager.vram_base_offset + *addr -
- 			adev->gmc.vram_start;
--	BUG_ON(*addr & 0xFFFF00000000003FULL);
-+
-+	if (*addr & ~adev->gmc.pte_addr_mask) {
-+		dev_err(adev->dev, "Invalid PDE address: %llx\n", *addr);
-+		*addr = 0;
-+		*flags &= ~AMDGPU_PTE_VALID;
-+	}
- 
- 	*flags |= AMDGPU_PTE_SNOOPED;
- 
--- 
-2.53.0
-
+On Tue, Dec 15, 2026 at 05:14:39PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/15/26 15:55, Christian König wrote:
+> > On 12/15/26 15:20, Ding Feng wrote:
+> >> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+> >> know whether its caller is going to write to them. udmabuf does, and so does
+> >> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+> >> file is open for writing, and iommufd does not check the write seals.
+> >>
+> >> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+> >> new shared writable mapping apply: the call fails with EACCES if the file is
+> >> not open for writing, and with EPERM if it is sealed against writing.
+> > 
+> > I think we should just always assume that the pinned memory will be written.
+> 
+> Yeah, that's what I would want as well, if we can do that.
+> 
+> Does iommufd have weird use cases?
+
+Of course it does :) It currently has uAPI that allows the user to
+request read_only IOPTEs for anything that can be mapped.
+
+It would be a regression to start rejecting read-only memfds used with
+a read only IOPTE at this point..
+
+Jason
