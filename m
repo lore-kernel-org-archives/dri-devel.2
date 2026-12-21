@@ -2,46 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33307606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F47606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEtAik39
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwbTvmHF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A20610E695;
-	Mon, 21 Dec 2026 05:42:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40B3210E55B;
- Mon, 21 Dec 2026 05:42:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 38D1D602C4;
- Mon, 21 Dec 2026 05:42:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9CED1F000D9;
- Mon, 21 Dec 2026 05:42:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797831762;
- bh=z9v9okOruwh8GLu3oh04psFg5YHPveW510q+9SYWeXs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jEtAik399hxLjzxE9vlBTV69kSuUXE4NzwQEJccSm3bU11L7vzV8zwURHMuxbJZA0
- k2rQgW9wDRr4anfHC/D++jid+4TDn3YLCO6Zrtj9XS17boy1a5GRYIkEAe5M1vK6Jw
- WKhYaHoIGTswpFMP42wRahGjTauPJGVlzaFFPQGwWglh9YoyfSWSE9aNIGj0OGrKkW
- oqsH9b205H+sPPMNMAADO9LhyxERFIJdoNJmrKPpfKw5NyEQakxF2SgXVv0Divb/cd
- q6NoBlq5K111Y0vkxP0JzKcCemfF02ZtmRsduVgUxCzF3cbKo/F0kt/Zxcb5Vh+jbs
- My2VVwn4jtumw==
-Message-ID: <sashiko-outbox-280986@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <sashiko-outbox-268116@kernel.org>
- <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id F422210E702;
+	Mon, 21 Dec 2026 05:45:37 +0000 (UTC)
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CDF6110E702
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:45:31 +0000 (UTC)
+Received: by mail-oo2-f6.google.com with SMTP id
+ 46e09a7af769-86656924352so286822a34.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 21:45:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797831931; x=1798436731; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
+ b=VwbTvmHFchHQC56J/Gk1YgYlgollyS4w4k4ppfbQi+3ICSpUtDVf3jg8I9AUYo5Tih
+ 9g8hlMaIbUzFDiGlrghClAuDCF7dj0Ksi0n6F7WrqpGdyxyNY0xbfIjfr4WuyVqGSsio
+ uGZVcgomv47rT6womerC1IiH2BHPk7o7rq0uVvrKQxDVhpP0HaaZJ3jDX4+QceiQZjpC
+ 3sNm3q3hI6Kte6lzk763/61vbcjFsKRvHvXOnB71/zeKjtJ5Pwe91djiqUJv4CFHHzxQ
+ jrm2/ZBzRYRhA1GyXIkJtn3OqWsxQBW0zdzCUl22u6rP1o6BCTxZN7Ihe5gjYlBeSKAB
+ tK6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797831931; x=1798436731;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
+ b=1MOu3Naj5HUnCTudRXXPw+20XFwdzeCLoecIJS5pNPfiKKOTgFXFRp2W8T18WmangH
+ WDWJVMWmVezo8HyOd5qv7VkBWN7PMvvROZmeERaCO6i1szKpPDF8EwnApG0Ky2nvhE9w
+ OsofUJlmEh9FHtS8s7YOwPWHXwV1L9HnJjGUT/8JnjtQM6SjhNOkCtE9b2MYa8I+kmA1
+ KqVqqc/+YGeeLhkJfbaxfCekT7WJ4w+XOaho4eYp6gAkWomtxqvSNiNMoOFMG4MBHLx4
+ IL0dgURfcP1VGXUYWfn/xZEBhBqXlu9LYh2zoIxM+PdVl3m/FMf3LwrYyMUccrh3uj6O
+ Rcfw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFW8BVyuMbr9etMfB/LL4xoEHWLmMrgo8OWsWTy/W+TH9da2S9RGWdoJPDC3V2xi6rJvSCNToi0zkc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEzIBFPK4mPNRlVY5iL4n9BD4M/GG80iGgW8D+LKnLdJBqrx1WN
+ sM58NHLJ+NtTfCL919pk0I2whxEPNORaOnC8NobgU5jiewPu91SSo20i
+X-Gm-Gg: AZFdTZe4LyvKGNu2njVxS+gP7kXBlbkRZhezIcH+YqDrZUN07kbNL1XYFxYWaTH172m
+ nzwYvfHgTjapmeZWYahzOrYL/dgcYC8aUMQAhcC7dT6/FujhPBmsedrllOXh0lRnDZ88k/DtYdo
+ pYPe7HM37Y5NlLueFNodGSGnJFA4JZkK9VPDu2/z0UlooD3REuHWB3KcAeZTcg1X4KW/WnKM8Z9
+ LWbQx1hiLpgbfY4Pe2wg7ZgvNTXfd3sj9asf90ZtsLTogaGxSegxwfRdsgGPDWyF9pDsRfnXozJ
+ M3KEuO/Bo53i2f5R0zcTw8NyWbnPqy0fcwFbB8Kf1ZO6p9HjE5OKPXVWLny4aO7xZ5+SdFmJvVq
+ Yedn1kZdiJTMJN5r7JRfeocxQ5nQpAgnBP+7Ebsp8Q41qOsCWpfTzkEJvFo/sryEh5CwOBh5po8
+ hgWrEm8uorw70Kd1taMV/U2DKNjG4pAg71qDmUnKsME4Pdg5LE34xnsBFmbxlwF6sCjRrA17szN
+ /qGBncsfgc0Tpe5IlWWQvBBLX24o9pDP6RT+2HzkwFJ2ZkFjpAmzSOw/+WM9peKn/WUvFwLjjKa
+ n0q7R2yjYo1hkWEZNr4MYLAuF23mszTh4YJjJOoSdwydvYJ7L6BTx+vGyg==
+X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id
+ 46e09a7af769-8664e8c5286mr4442397a34.13.1797831930882; 
+ Sun, 20 Dec 2026 21:45:30 -0800 (PST)
+Received: from [192.168.0.118] ([50.26.120.197])
+ by smtp.gmail.com with ESMTPSA id
+ 46e09a7af769-866537172e9sm5729664a34.2.2026.12.20.21.45.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 21:45:29 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Sun, 20 Dec 2026 23:45:24 -0600
+Subject: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
+ on resume
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:42:42 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslk0Sbuuo9SheajBrQRqJIi
+ 3j3olDoptDtX7y/wsQp8ASlWCHxEqYQH1AKnQlwXfVoGYOHUoCSqiBFBbqeq4QpxhnHgdFrF3u
+ PrrGXWrqc80JDJmBM3ITn4d7umYAuTHNMr2Oz0F4/4vmHuBASOt1YZWprtJHXdqhCf3JxgF1c1
+ F+KQkJJVpKhmjyrb2Xbtjdbwp39AAEAAA==
+X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Priyank Rathod <rathodpriyank@google.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797831927; l=4467;
+ i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=rpsvDLXtvCHiREMEd0ERhNzZogt+xCymVMmqpm2gK94=;
+ b=wptK0eBZySVXSLfLAvV70m5Rx62ilCQyIfSkRmHHzXmpYN0GUAYjizG40ZTOe8KJQ7wo5o897
+ iFYg+U9gPRjDlX0J+fodBa9RLMrbW6aebnjPoCBrWQUoj2Zv/kAp4dc
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,178 +105,126 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/edid: commit message contradicts
-  edid_prefer_displayid_mode() behavior
-- [Medium] drm/edid: exact mode->flags check rejects sync polarity
-  differences
-- [Low] drm/edid: inverted DRM_MODE_FLAG_INTERLACE scaling in
-  mode_vrefresh_gt()
-- [Low] drm/edid: edid_prefer_displayid_mode() drops valid DisplayID
-  preferred flag
-- [Low] drm/edid: edid_prefer_displayid_mode() misses earlier
-  higher-refresh modes
---
+On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+Port (AMD Phoenix GPP Bridge) from D3cold sets its PME Status, with the
+port itself as the requester, and sometimes another such PME pending
+behind it. No interrupt is raised, so nothing clears it. The next runtime
+suspend then triggers a wakeup right away, and the GPU never stays in
+D3cold again.
 
-commit 011af078bb682e8c3ff84c3d8e02d4e8caa1ef87
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Add a resume quirk that clears these PMEs, waiting for pending ones, up to
+a bound. PMEs from other devices are left to the PME driver.
 
-drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+---
+This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+broken: it fires because the GPU's Root Port still has PME Status set from
+powering up. I don't know why the port does this.
 
-This commit adds DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE for five eDP
-panels so mode probing promotes the highest refresh rate native mode to
-preferred across base EDID detailed timings and DisplayID timing blocks.
+Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+v7.4-rc7:
+- The GPU stays in D3cold after being woken, including across three
+  s2idle suspends.
+- Disabling the quirk brings the problem back.
+- Clearing PME Status only once isn't enough when another PME is pending.
+- HDMI hotplug wakes the GPU and it returns to D3cold (tested with v2).
 
-> The DisplayID paths can also provide the preferred mode, and they run
-> after the base EDID block has been parsed. Handle them as well: a
-> DisplayID mode that is flagged preferred overrides the earlier pick, and
-> otherwise it can become the preferred mode when it has the same resolution
-> and a higher refresh rate.
+The other models from v4 are untested and may use a different Root Port.
+If yours is affected, please send "lspci -nn".
 
-[Severity: Medium]
-Does this match what edid_prefer_displayid_mode() implements?  When a
-preferred mode already exists in connector->probed_modes,
-edid_prefer_displayid_mode() unconditionally clears DRM_MODE_TYPE_PREFERRED
-from the incoming DisplayID mode and only promotes it when its resolution
-and mode->flags match and its refresh rate is strictly higher.
+The quirk only clears PMEs the port signals for itself, and leaves others
+to the PME driver. It doesn't take the PME driver's lock; at worst, a real
+PME arriving during resume is delayed until the device resends it.
 
-Either the commit message should be updated to match the code, or
-edid_prefer_displayid_mode() should be changed if a DisplayID preferred
-flag is meant to override the earlier pick.
+The investigation and patch were done with the help of an LLM. Tested-bys
+from other Legion/LOQ owners are welcome.
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b57a193df391e..6c81fa9854865 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
+[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-3668ce0c2efd@gmail.com
+---
+Changes in v3:
+- Resume quirk for the AMD Phoenix Root Port instead of a PME driver
+  change (Krishna)
+- Clear only the port's own PMEs, waiting for pending ones, and leave the
+  rest to the PME driver (Priyank, Sashiko)
+- Link to v2: https://lore.kernel.org/r/20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com
 
-[ ... ]
+Changes in v2:
+- Clear PME Status directly instead of queueing the work item, which also
+  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
+- Check conventional PCI devices below the port after clearing (Priyank)
+- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
+---
+ drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-> @@ -3139,6 +3149,177 @@ static void edid_fixup_preferred(struct drm_conne=
-ctor *connector)
->  	preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
->  }
-> =20
-> +/* Returns true if @a has a strictly higher refresh rate than @b. */
-> +static bool mode_vrefresh_gt(const struct drm_display_mode *a,
-> +			     const struct drm_display_mode *b)
-> +{
-> +	u64 a_vtotal =3D a->vtotal, b_vtotal =3D b->vtotal;
-> +
-> +	/* Match drm_mode_vrefresh() semantics for interlaced, doublescan and
-> +	 * multi-frame (vscan > 1) timings.
-> +	 */
-> +	if (a->flags & DRM_MODE_FLAG_INTERLACE)
-> +		a_vtotal *=3D 2;
-> +	if (a->flags & DRM_MODE_FLAG_DBLSCAN)
-> +		a_vtotal *=3D 2;
-> +	if (a->vscan > 1)
-> +		a_vtotal *=3D a->vscan;
-> +
-> +	if (b->flags & DRM_MODE_FLAG_INTERLACE)
-> +		b_vtotal *=3D 2;
-> +	if (b->flags & DRM_MODE_FLAG_DBLSCAN)
-> +		b_vtotal *=3D 2;
-> +	if (b->vscan > 1)
-> +		b_vtotal *=3D b->vscan;
-> +
-> +	/* Avoid integer truncation of the vrefresh computation. */
-> +	return (u64)a->clock * b->htotal * b_vtotal >
-> +	       (u64)b->clock * a->htotal * a_vtotal;
-> +}
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 4a02fc80755d..909570597f74 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev *dev)
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400e, pci_fixup_no_msi_no_pme);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400f, pci_fixup_no_msi_no_pme);
+ 
++/*
++ * Device [1022:14ed]
++ * When powered up from D3cold, the Root Port sets PME Status with its own
++ * Requester ID, sometimes with another such PME pending, and without an
++ * interrupt.  Nothing clears it, so the next runtime suspend wakes the port
++ * right away.  Clear those PMEs on resume, and leave others to the PME driver.
++ */
++#define STALE_ROOT_PME_TRIES	16
++
++static void pci_fixup_stale_root_pme(struct pci_dev *dev)
++{
++	u32 rtsta;
++	int i;
++
++	if (pci_pcie_type(dev) != PCI_EXP_TYPE_ROOT_PORT)
++		return;
++
++	for (i = 0; ; i++) {
++		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
++		if (PCI_POSSIBLE_ERROR(rtsta) ||
++		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
++			return;
++
++		if ((rtsta & PCI_EXP_RTSTA_PME) &&
++		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(dev))
++			return;
++
++		if (i == STALE_ROOT_PME_TRIES)
++			break;
++
++		if (rtsta & PCI_EXP_RTSTA_PME)
++			pcie_clear_root_pme_status(dev);
++		else
++			usleep_range(10, 20);
++	}
++
++	pci_dbg(dev, "Gave up clearing stale PMEs (%#010x)\n", rtsta);
++}
++DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_AMD, 0x14ed, pci_fixup_stale_root_pme);
++
+ static void apex_pci_fixup_class(struct pci_dev *pdev)
+ {
+ 	pdev->class = (PCI_CLASS_SYSTEM_OTHER << 8) | pdev->class;
 
-[Severity: Low]
-Doesn't multiplying a_vtotal and b_vtotal by 2 for DRM_MODE_FLAG_INTERLACE
-halve an interlaced mode's refresh rate instead of doubling it?  In
-drm_mode_vrefresh(), DRM_MODE_FLAG_INTERLACE doubles the numerator (clock),
-while only DRM_MODE_FLAG_DBLSCAN and vscan > 1 scale the denominator.
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
 
-Today the factor of 2 cancels out because callers require matching flags,
-but it will invert the comparison if progressive and interlaced modes are
-ever compared.
+Best regards,
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
 
-[ ... ]
-
-> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->hdisplay !=3D preferred_mode->hdisplay ||
-> +		    cur_mode->vdisplay !=3D preferred_mode->vdisplay)
-> +			continue;
-> +
-> +		if (cur_mode->flags !=3D preferred_mode->flags)
-> +			continue;
-
-[Severity: Medium]
-Will this exact mode->flags comparison (and the matching check in
-edid_prefer_displayid_mode()) reject valid higher-refresh modes that differ
-only in sync polarity?
-
-add_displayid_formula_modes() creates modes via drm_cvt_mode(), which
-always sets +hsync -vsync (reduced blanking) or -hsync +vsync (standard
-blanking), so any DisplayID formula mode is skipped whenever the base EDID
-preferred timing uses another polarity such as -hsync -vsync.  Detailed
-timings on eDP panels can also vary in sync polarity; masking out the four
-sync polarity flags as in intel_panel.c:is_alt_fixed_mode() from commit
-2bd0db4b3f0b ("drm/i915: Allow panel fixed modes to have differing sync
-polarities") avoids rejecting them.
-
-[ ... ]
-
-> +	if (!preferred_mode) {
-> +		/* Honour a valid DisplayID preferred flag, but never fabricate
-> +		 * a preferred mode the EDID did not ask for.
-> +		 */
-> +		if (!(newmode->type & DRM_MODE_TYPE_PREFERRED) ||
-> +		    !mode_is_valid_timing(newmode))
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +		return;
-> +	}
-
-[Severity: Low]
-Can this miss an earlier higher-refresh mode when the base EDID has no
-preferred timing?  If a higher-refresh timing appears before the first
-DisplayID descriptor flagged DRM_MODE_TYPE_PREFERRED, it is added while
-preferred_mode is still NULL, and returning here leaves the lower-refresh
-DisplayID mode preferred without revisiting earlier modes in
-connector->probed_modes.
-
-> +	/* The quirk overrides the DisplayID preferred flag with the highest
-> +	 * refresh rate fixup, drop the flag from the incoming mode.
-> +	 */
-> +	newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +
-> +	if (newmode->hdisplay !=3D preferred_mode->hdisplay ||
-> +	    newmode->vdisplay !=3D preferred_mode->vdisplay)
-> +		return;
-> +
-> +	if (newmode->flags !=3D preferred_mode->flags)
-> +		return;
-> +
-> +	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_m=
-ode))
-> +		return;
-
-[Severity: Low]
-Can clearing DRM_MODE_TYPE_PREFERRED before checking
-mode_is_valid_timing(preferred_mode) leave the connector with no preferred
-mode at all?
-
-drm_mode_detailed() can add a base EDID preferred timing with
-hsync_start > hsync_end (when hsync_offset > hblank clamps hsync_end to
-htotal), which edid_fixup_preferred_max_vrefresh() leaves marked preferred.
-This path then strips DRM_MODE_TYPE_PREFERRED from a valid DisplayID
-preferred mode and returns early, after which drm_mode_validate_basic()
-prunes the invalid base mode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2dc04ed6ba30719b402=
-05122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D1
