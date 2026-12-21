@@ -2,46 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCD0606A334
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:21:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCSKHpyL
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D533606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:23:33 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 053C210E965;
-	Mon, 21 Dec 2026 14:21:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E4D410E965
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:21:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 250AC60600;
- Mon, 21 Dec 2026 14:21:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378081F000D9;
- Mon, 21 Dec 2026 14:21:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797862894;
- bh=C8Y/S4gNJFxQdYy6VNLq4ASnU0uhRymI6jc75z1yv6k=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JCSKHpyLIKvkFSAr8uBItRaYrbeLF4mjr7zNA3/rKUdMP3jvtpnNf6R2RzKU23N0M
- FZJHmJg5JjCe5m7mmZInrABdFdI6n/S6rDLDhnTYmFeuFhYBGKtFykCWVX6OS6z20/
- qsM61Mum6TmbASGqwqfOCQxCwKtnVl+hlwq1CIi5jxfu8znf/3a322nwFZvk5m+mCw
- OvqBE89DhvKjB3KjsK+xXbXTrhv4rptLqCNNSwxr03/KpaFHSHjjma83vj7FxdtIu6
- +3szKXCjcRAWlBNcZ6O19+0W2kRx/wHnWr2hnNWDa5V6x8l57kXevD/SXMRmjGTosH
- Dc8ur3g+O4B6A==
-Message-ID: <sashiko-outbox-281793@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/9] drm/msm/hdmi: Add HDMI for Eliza SoC
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
-References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73ECC10E995;
+	Mon, 21 Dec 2026 14:23:32 +0000 (UTC)
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 546B810E995
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:23:29 +0000 (UTC)
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.63])
+ by APP-03 (Coremail) with SMTP id rQCowABHmGNZNilrzyCVAA--.16919S2;
+ Mon, 21 Dec 2026 22:23:21 +0800 (CST)
+Message-ID: <5f528d7ca4d738de38980eab5d848ea6797d9278.camel@iscas.ac.cn>
+Subject: Re: [PATCH 1/3] drm/panel: feixin-k101-im2ba02: Return init error
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Michail Tatas <michail.tatas@gmail.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Douglas Anderson <dianders@chromium.org>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 	dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 22:23:20 +0800
+In-Reply-To: <20261221140439.916486-2-michail.tatas@gmail.com>
+References: <20261221140439.916486-1-michail.tatas@gmail.com>
+ <20261221140439.916486-2-michail.tatas@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:21:32 +0000
+X-CM-TRANSID: rQCowABHmGNZNilrzyCVAA--.16919S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ur17uF13trWDZrW8tryUtrb_yoW8Jw1xpr
+ WxGryjyFy5Za4IkF4qkFnrJr1xuws7tFyxKFykG34DZFsxAFsF934UGr9xXFyxGrykJ3W2
+ qanrtF13ua4IvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+ A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+ w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+ vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+ 1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
+ C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
+ wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
+ v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
+ jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
+ ZFpf9x07jeoGQUUUUU=
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,236 +60,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/msm/hdmi: early duplicate platform_set_drvdata() risks
-  phy UAF
-- [Medium] drm/msm/hdmi: admits >340 MHz HDMI 2.0 modes without
-  scrambling/SCDC
-- [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
-  false
-- [Medium] drm/msm/hdmi: msm_hdmi_clk_reparent() ignores
-  clk_set_parent() error
-- [Low] drm/msm/hdmi: OPP ceiling checked before +1 Hz rounding and
-  wrong clock field
---
+=E5=9C=A8 2026-12-21=E4=B8=80=E7=9A=84 16:04 +0200=EF=BC=8CMichail Tatas=E5=
+=86=99=E9=81=93=EF=BC=9A
+> If sending the init sequence fails, prepare powers the panel off but
+> returns the result of regulator_bulk_disable(), which is normally 0, so
+> the failure is reported as success. Return the DSI error instead.
+>=20
+> Fixes: fac47b1ebeda ("drm/panel: Add Feixin K101 IM2BA02 panel")
+> Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
 
-commit db330dabee8c06232b35c31788bdb743015c5e27
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+LGTM.
 
-drm/msm/hdmi: Add HDMI for Eliza SoC
+Reviewed-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
-This commit adds HDMI support for the Qualcomm Eliza SoC by adding INTF_11
-to the DPU v12.4 catalog, wiring up the Eliza HDMI clocks and compatible
-string, and adding an OPP-based TMDS clock rate validation path.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm=
-/hdmi/hdmi_bridge.c
-> index ac60afdad2e26..ee944b0b2ed81 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> @@ -14,6 +14,18 @@
->  #include "msm_kms.h"
->  #include "hdmi.h"
+> ---
+>  drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c b/drivers/=
+gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> index c58d8fe0c384..ff92cecf65ed 100644
+> --- a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> +++ b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+> @@ -336,8 +336,9 @@ static int k101_im2ba02_prepare(struct drm_panel *pan=
+el)
+>  powerdown:
+>  	gpiod_set_value(ctx->reset, 0);
+>  	msleep(50);
+> +	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
 > =20
-> +static void msm_hdmi_clk_reparent(struct hdmi *hdmi)
-> +{
-> +	int ret;
-> +
-> +	if (hdmi->pixel_src_clk && hdmi->pll_clk) {
-> +		ret =3D clk_set_parent(hdmi->pixel_src_clk, hdmi->pll_clk);
-> +		if (ret)
-> +			DRM_DEV_ERROR(hdmi->dev->dev, "failed to set reparent pixel src clock=
- rate: %d\n",
-> +				      ret);
-> +	}
-> +}
-> +
->  static int msm_hdmi_power_on(struct drm_bridge *bridge)
->  {
->  	struct hdmi_bridge *hdmi_bridge =3D to_hdmi_bridge(bridge);
-> @@ -29,7 +41,13 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bri=
-dge)
->  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
->  	int ret;
+> -	return regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies)=
+;
+> +	return ret;
+>  }
 > =20
-> +	msm_hdmi_clk_reparent(hdmi);
->  	if (hdmi->extp_clk) {
+>  static int k101_im2ba02_enable(struct drm_panel *panel)
 
-[Severity: Medium]
-Should msm_hdmi_clk_reparent() return the error from clk_set_parent() so
-msm_hdmi_clk_prepare() can abort?
-
-When clk_set_parent() fails, msm_hdmi_clk_prepare() still votes an OPP and
-enables clocks while disp_cc_mdss_hdmi_pclk_clk_src stays on its default
-P_BI_TCXO (19.2 MHz) parent, instead of letting
-msm_hdmi_bridge_atomic_pre_enable() unwind cleanly.  Also, the error
-message says "failed to set reparent pixel src clock rate" even though it
-is reparenting rather than setting a rate.
-
-[ ... ]
-
-> @@ -467,21 +500,62 @@ static enum drm_mode_status msm_hdmi_bridge_tmds_ch=
-ar_rate_valid(const struct dr
-
-[ ... ]
-
-> +	} else if (dev_pm_opp_get_opp_count(&hdmi->pdev->dev) <=3D 0) {
-> +		if (hdmi->extp_clk)
-> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +		else
-> +			actual =3D tmds_rate;
-> +
-> +		if (actual !=3D tmds_rate)
-> +			return MODE_CLOCK_RANGE;
-> +		return MODE_OK;
-> +	} else {
-> +		struct dev_pm_opp *opp;
-> +		unsigned long pclk_rate =3D tmds_rate;
-> =20
-> -	DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
-> +		if (mode->clock > 600000)
-> +			return MODE_CLOCK_HIGH;
-
-[Severity: Medium]
-Can this admit HDMI 2.0 modes above 340 MHz even though the driver has no
-TMDS scrambling or SCDC support?
-
-msm_hdmi_bridge_init() leaves bridge->supported_hdmi_ver and
-bridge->max_tmds_char_rate at 0, which bypasses the scrambler callback
-check in drmm_connector_hdmi_init().  With the 600 MHz cap here, a 4K@60Hz
-sink will be driven with an unscrambled signal above 340 MHz and fail to
-sync.  Setting bridge->supported_hdmi_ver to HDMI_VERSION_1_4 and
-bridge->max_tmds_char_rate until scrambling and SCDC are implemented would
-enforce the limit in the DRM core instead.
-
-> +
-> +		opp =3D dev_pm_opp_find_freq_ceil(&hdmi->pdev->dev, &pclk_rate);
-> +		if (!IS_ERR(opp)) {
-> +			dev_pm_opp_put(opp);
-> +		} else if (PTR_ERR(opp) =3D=3D -ERANGE) {
-> +			/*
-> +			 * An empty table is created by devm_pm_opp_set_clkname() even
-> +			 * if there is none. Thus find_freq_ceil will still return
-> +			 * -ERANGE in such case.
-> +			 */
-> +			return MODE_CLOCK_RANGE;
-> +		} else {
-> +			return MODE_ERROR;
-> +		}
-> =20
-> -	if (actual !=3D tmds_rate)
-> -		return MODE_CLOCK_RANGE;
-> +		/*
-> +		 * Don't round rate when pixclock is not properly parented or
-> +		 * PHY block is off, because it would return useless rate.
-> +		 */
-> +		scoped_guard(mutex, &hdmi->state_mutex) {
-> +			if (hdmi->power_on && hdmi->extp_clk)
-> +				actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +			else
-> +				actual =3D tmds_rate;
-> +		}
-
-[Severity: Medium]
-Does skipping clk_round_rate() when hdmi->power_on is false make mode
-validation depend on whether HDMI is already powered on?
-
-During initial connector probing and the first atomic_check(),
-hdmi->power_on is false, so this returns MODE_OK for any rate up to the
-top OPP.  On Eliza, disp_cc_mdss_hdmi_pclk_clk_src uses
-clk_pixel_determine_rate(), which rejects rates below ~5.53 MHz with
--EINVAL and rounds some intermediate rates by more than 1 Hz; those modes
-then fail inside void-returning msm_hdmi_bridge_atomic_pre_enable() or
-disappear once HDMI is enabled.
-
-Also, the comment above about an empty OPP table returning -ERANGE
-contradicts the dev_pm_opp_get_opp_count() <=3D 0 branch right before it.
-
-> =20
-> -	return 0;
-> +		/* 174499999 Hz for 174500000 Hz is fine */
-> +		if ((actual >=3D tmds_rate - 1) && (actual <=3D tmds_rate + 1))
-> +			return MODE_OK;
-> +
-> +		return MODE_CLOCK_RANGE;
-> +	}
-
-[Severity: Low]
-Can accepting actual up to tmds_rate + 1 here let a mode at the highest
-OPP pass validation and then fail in msm_hdmi_clk_prepare()?
-
-dev_pm_opp_find_freq_ceil() above checks the unrounded tmds_rate, whereas
-dev_pm_opp_set_rate() calls clk_round_rate() first and looks up the OPP
-for the rounded frequency, returning -ERANGE if it exceeds the top OPP by
-1 Hz.
-
-Separately, checking mode->clock > 600000 above tests the pixel clock in
-kHz instead of tmds_rate in Hz, which diverges for DRM_MODE_FLAG_DBLCLK,
->8 bpc, or YCbCr 4:2:0 modes, and hardcodes an Eliza-specific ceiling in
-the generic OPP path.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hd=
-mi/hdmi_phy.c
-> index 9a91151d7e4e6..416df0c11f0b4 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-> @@ -191,6 +191,7 @@ static int msm_hdmi_phy_probe(struct platform_device =
-*pdev)
->  		return ret;
-> =20
->  	pm_runtime_enable(&pdev->dev);
-> +	platform_set_drvdata(pdev, phy);
-> =20
->  	ret =3D msm_hdmi_phy_resource_enable(phy);
->  	if (ret)
-
-[Severity: Medium]
-Can publishing drvdata before msm_hdmi_phy_resource_enable() and
-msm_hdmi_phy_pll_init() cause a use-after-free in msm_hdmi_get_phy()?
-
-msm_hdmi_get_phy() reads platform_get_drvdata(phy_pdev) without taking
-device_lock and treats any non-NULL pointer as proof that PHY probe
-succeeded.  If probe fails after this line, drvdata is not cleared until
-after devres_release_all() frees the devm-allocated struct hdmi_phy:
-
-CPU0                                CPU1
-msm_hdmi_phy_probe()
-  platform_set_drvdata(pdev, phy)
-  msm_hdmi_phy_pll_init() -> err
-  return err
-device_unbind_cleanup()
-  devres_release_all()
-    /* frees struct hdmi_phy */
-                                    msm_hdmi_dev_probe()
-                                      msm_hdmi_get_phy()
-                                        platform_get_drvdata(phy_pdev)
-  dev_set_drvdata(dev, NULL)
-                                    ...
-                                      phy->...  <-- use-after-free
-
-Even when probe succeeds, a concurrent msm_hdmi_dev_probe() can race with
-incomplete PLL init and probe-time msm_hdmi_phy_resource_disable().  The
-original platform_set_drvdata(pdev, phy) at the end of
-msm_hdmi_phy_probe() is also left as a duplicate, and this hdmi_phy.c
-change is not mentioned in the commit message.
-
-Follow-up commit "drm/msm/hdmi_phy_eliza: Add support for Synopsys-based
-HDMI phy on Eliza" still leaves the early duplicate
-platform_set_drvdata() in place.  If msm_hdmi_phy_pll_init() needs phy,
-passing phy directly avoids publishing drvdata early.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-drm-msm-hd=
-mi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com?part=3D6
