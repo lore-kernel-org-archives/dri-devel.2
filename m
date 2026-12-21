@@ -2,126 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC30606B9AB
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7B56148059
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iiBbusyg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jloWQNvV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E5E110F8F0;
-	Mon, 21 Dec 2026 17:39:20 +0000 (UTC)
-Received: from DM5PR21CU001.outbound.protection.outlook.com
- (mail-centralusazon11011055.outbound.protection.outlook.com [52.101.62.55])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B59B10F8EE
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WmD6kEqZHl1crIBOrUBu+rJP1NQKNT9TcSOrWUQX95hoqjrvm7KmzBYw3M7w/PiluiEWd55FFR6vYqT6+kCuU6D347Ms8Iy7KGEVsLhnUr3/7HOl+amHDZAOvC5tC3Ax3oPEwAXaFDbzLaVtbam4cQqMJI6lvzWyQnTgprvMEDDRXQgV7rjMvnyTSwQpCgjZSgo+ExXstLI5gX7qhP2BhpF1QEaOHIG25wy5U6yV9g66TFDyEjIE2xfcErz0Db4f8QBCoMJHxPDbNI+/EoW8PdO6216KL4OPWRLD7b3nc7jbY9zGKZHhCO9oDJeqlkobP4sbh8Y0Ooge137UI7+NYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mMR4r8nIsJ9s5ErS6JTWHpW1v2PxYJ9OuezEYhfHYbQ=;
- b=J1dw2keitcvxjS1EbLG0ei/XNjNn1esXfEJWwO+1X4xpP15ectqHPO1PJKCXr8h8wV8ctbPCnGTfYfs3je46q/zj+KNo41HiOYHN4pVC/hwlO0u+tUgDZcG2eS39YQsk91nCFGC2bs3vIR3qS4jf8/VYgaU04pQnJi/20myjdQiAfSd5Fz4x7eiilpdifWAR+A/USFEyfUudb2eL4yDragWmZekXtE82LvOm4veUf5guAnIFksybxbAYQ39fprql9b/aXzxrQdF0y3W7LDZHjviA4GTqzzC2XnQqpKvh+JcziZjepWGUixzyYBULO51c5e00Fma7PwPPJUuTbgmxww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mMR4r8nIsJ9s5ErS6JTWHpW1v2PxYJ9OuezEYhfHYbQ=;
- b=iiBbusygsDn3/9Awq9ly3M3fHqfWxp79+b1coPIvdrFsUwItXiaYeTdqS7hy7eaOHxE6s1hcKyKFjTyvYDDusdoAPTkT1QdiHk6RcQ/7AMWO45qCIHQLt8SpeymAY2ScTqZNLHZqlytSuYzlP67Uv43slFOROymb/QO6fWIOCE3lN40eE5Bcu6ufzDKJhuxGzCYcyiWYUiBjadgnB4W9v7N5emOMs/1xq/piI+ze+/aszZ7D0MgpcyBe5ggwdkgD4PO1+QbSqEbMey4QUzJqv7zyPdrxYo4wFafbsw5Nlhzk2IHu1ADpSVX+lpXnPwJ3VHkQn8k2TRP43vsUTDdlrA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by LV0PR12MB193244.namprd12.prod.outlook.com
- (2603:10b6:408:3f0::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 17:39:06 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 17:39:06 +0000
-Date: Mon, 21 Dec 2026 13:39:04 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ding Feng <dingf3ng@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-Message-ID: <20261221173904.GH130723@nvidia.com>
-References: <20261216181137.9736-1-dingf3ng@gmail.com>
- <sashiko-outbox-275876@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-275876@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0469.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:d6::7) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19AA210F8F2;
+	Mon, 21 Dec 2026 17:39:30 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91BDB10F8EE;
+ Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7870B45701;
+ Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9A01F000E7;
+ Mon, 21 Dec 2026 17:39:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797874755;
+ bh=T1X+Pfd4i8gD5Oh83++IiyodPwnQXRmSCbJoCBqjrRs=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=jloWQNvVr1qzOMzZirpl3v/JwSrjRy0SnY7L7KPPqmVgOBt0d0YqnMle+C8YMyNnb
+ 5ZeEMHrAmLT5pNhnMpBJLixL7WQxZXwJq8dYtHGV4bdTmWJZ0UQAluxoWipoiRtDoO
+ 4XrddcaDOlQFjQfVG72Gjca7RCyeIcUbvumn9YPMPhPYdR98wOo+VZhmw0fNxvUlap
+ jARPYh9Yuzx+lubgTRyxVV33wedjcLcBbndVgTvPPGdEYK91SQVp1I6nu6sXetf5V3
+ 9Mu8ILuRiCzy/jB5Lcq2v0hm0G4c/zFwbMmEH9cWhw/EOEsj8pJlXdjyYEhxyKbBSo
+ jNtdzsqirQSFw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Nevenko Stupar <Nevenko.Stupar@amd.com>,
+ Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
+ Dillon Varone <dillon.varone@amd.com>, Ray Wu <ray.wu@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Fix DC Hub reference
+ frequency assert range
+Date: Mon, 21 Dec 2026 12:02:37 -0500
+Message-ID: <20261221171316.1184659-842-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|LV0PR12MB193244:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3e60808f-6b3e-4683-74fd-08df5f894f5a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|261028144727099003|10067099003|261021121427099003|261009223027099003|261022105027099003|261026140227099003|261026121527099003|261102123227099003|56012099006|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: LzHQvUKAwAVTyJhfdSvY3YlXdCul2apfM/Jb1PleGxId4c4jt+2FPHczxZE3uSIvf4sUe4DlhAUYNLn7Jwaet7HWIHwfO1cLLo7UBxrgnErqsfjc5m48JPHYuPVy1/fS6Hw6eglIPTcaAGCMgDOJATAeL25mj7PWsNa+903tFqYbvZDjRdPX0C1GimnRn2F5W6yJc3Gen6p9rRnqZHbvRFlYPyywdb83eGvPWpWW91szpji9CTqPetNBBrNwDD5e1ffpnw8kQVPEAXD3MTRpVeaJKShUAQleF8hgUSEKmqR9AbHLplskkZq9RJFq/HZ1Kv7//nKLa/SE7+OtwnwIFDUsUI3ssS3+PaW5P3E29id30mLjFsq+hwD/1B+g1MqrybzDTeKdw1EYwXjvmA+jeh9nJYruxbgVjh3iQq7JBeV8T5as62uLljt8nOO4PFR63KrJZT9ZwQ7ZXHdVlq5YqTr9iYMf15gmRU/KOiT02jBFFGDUaQ7xKACA0aZvOIOz3pSa2Rm0/W9+12MbQphttoHJqSc+wsz//gGd1zc03HtG+IFKoiZvnr36bE2FJkGP/+bYi5v9bj4jwxf7gPW78uU6S0lUAOJQHMTn7E41MIjCUmNWCn8eEKghi4pVR8zO4URgV2H/TLfSEqEPWcyrQDsKiVyhp40oxqqBGJ4vfxQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CHBPR12MB731189.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(261028144727099003)(10067099003)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(11063799006)(4143699003)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?DTif7z1vt5cosJP/iRsZ8d3HPSfhEqkohFGYwdTHRrPy7SQ6PFPRz8l7Ahi9?=
- =?us-ascii?Q?MnCqIHTs0+rmsCUyTLe+NRixXc0+yJ7MT29ghFa30RTdDsBdm1VPJch9TXgL?=
- =?us-ascii?Q?/AENA4B8c62YkVBaEQvynFkfrZskNaaSRkxsOo6hTLXUGMxc0vQByx0+o/BD?=
- =?us-ascii?Q?81xuyXi+NeUQyB2Rk6hCRrTKtB2btR9u2oArVqutHxztQd1X1CC6dogdC0Hp?=
- =?us-ascii?Q?5g52YLUXB7iitcOxFELTB6e0tFLkU0zVUWgO/KPSdxqO6Q9MGdl0MFxkVRzz?=
- =?us-ascii?Q?NYlrwF/JkPY2Rm0d93zt8cJiN+7gYUGzoqzV/Zbg77vPgqJC9tmnCsvIBkEs?=
- =?us-ascii?Q?wVLlj4nag6BM3OvWrQtC3IejBLaJ7CzmAmxLORsm+Vhv9ibq0O8RCZsMobOn?=
- =?us-ascii?Q?LFeklUyhaEu1qQMBqG+PFYTWxYph2+Hy6J2C5a4u7ijkRNPE9V6PP91E9RjM?=
- =?us-ascii?Q?JfTqNaeTfIkjF2OnkrEm3iujd9BJDyKhbBqtYaM8MLna1XzOfNgGZiGXtPkk?=
- =?us-ascii?Q?ggzsNlh/VMNNZZaWK+ydB4dsGDLdzFlsPqc06JaSwm2EdEn2+EYbHaO/4WLp?=
- =?us-ascii?Q?DjIqgpDMyRdxE1ObNg3M5I2V212zrjiVjr2mB4HYWsXVMCUXIutDSkN5z+s1?=
- =?us-ascii?Q?Z9dzBnBmmRL3blPSD4g4rnDS6/r6Ra0Tq2wJLKTRZOQAcbrlF46DwFdfUD9u?=
- =?us-ascii?Q?5trQR3FpPrLLu+2GN9+0gZiEOhWJPqrFWMqWPVUQrlnPgpVkwGyb10K/+F7c?=
- =?us-ascii?Q?/U93kWhCbam9WeCD8G6cJOhzR1yBkS0sbPM4+V80QBbv1YgM/JDjxrTjZ3zA?=
- =?us-ascii?Q?btGqwB6Wi4vjO3DB6tpO/BEsooGvdkKg0C7PzwJ/EjLjrvChmEqK1bnUQTrq?=
- =?us-ascii?Q?shbrETViaBAC6vOM1I7fhoDlq4xOeMoIid1QDIdwe1GFGethlbXU5gsVopc1?=
- =?us-ascii?Q?UmNrde9BZMgFFVu4j9X/cEm1vZ3dQKvyNueaoeXhRKAC6MljJSrIijSbiBXY?=
- =?us-ascii?Q?Asn3sD7Z9CRRhHlxyxxEM+SC/Y4ymB5CjBpKsjl1lSh1mdXdfQmzF/Nq2Jtf?=
- =?us-ascii?Q?wsw46BKqfmY0YkdNJYEETmWLivI+HXDqgF3DTOa5YcVokOtr0PGY2bjwbgqJ?=
- =?us-ascii?Q?hFZn09BUk0vX+YxqRHV59japNsmvAMDp1BecXtYjHB7fNCcBkmzJ2O1tGnui?=
- =?us-ascii?Q?eC9x2rZCUmll8Msz9ZN2zhYExOKSaKStEdllFWTGFl5xCNJQ/RYM9rWDKPRu?=
- =?us-ascii?Q?oyCqBqNB90gQcJMpnq1ceiwc+OUmzrUN9Q5RfV7vor61vZMmLWWcHdYZ4e7r?=
- =?us-ascii?Q?IOQRVpsNaMdeQ1jFz+LFLp2bjJeCC4ypHZ2yQkXcg+su+kZqXz/8k+hybMy0?=
- =?us-ascii?Q?b63J5i3i1htyn7rUYyB6rmcYdoxhZPKRmfVvYpkaoLH9sEuqQcmB741z6j4w?=
- =?us-ascii?Q?wUBKfnJfo4J1PLJfZ+DqwNfOKqN3+lsIpQOf5nPUwTpx4OLeA6dmMBkzZNJX?=
- =?us-ascii?Q?djvjMGyMxovCJIYgFGipkKShJ31HbOvavaEGjWovOkd7qELqlYYQsf9JoQDy?=
- =?us-ascii?Q?JYU0XRMjZWq/w29hYYraYVSu6A7c8U1HPs5Qlr7tJbOI88Dg6fd5feD+/SkY?=
- =?us-ascii?Q?Ze/xd3nAzNFvBd/yxVk/pBvcKEIqLRUDKct6Qe9dq4cY91xGbfJfslGFKkqe?=
- =?us-ascii?Q?Bkp47vcaacENpqhqLpk7YdCQ5IvrNfS45dmK9Bje6kvppDQy?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3e60808f-6b3e-4683-74fd-08df5f894f5a
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 17:39:05.7360 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EtuJtCDsvyoT0BEwmqjwnTeDlMtJ6CMl9Whu05f2Mf/I0QgUmr8GYKeb+iKdsAbg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB193244
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,40 +64,339 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 06:12:08PM +0000, sashiko-bot@kernel.org wrote:
-> > @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> >  	if (end >= i_size_read(file_inode(memfd)))
-> >  		return -EINVAL;
-> >  
-> > +	ret = memfd_pin_writable(memfd);
-> > +	if (ret)
-> > +		return ret;
-> 
-> [Severity: High]
-> Does unconditionally requiring write access here regress read-only
-> IOMMU_IOAS_MAP_FILE mappings?
-> 
-> iommufd supports read-only file mappings (IOMMU_IOAS_MAP_READABLE without
-> IOMMU_IOAS_MAP_WRITEABLE) by clearing pages->writable in
-> iopt_map_file_pages() and rejecting writes, yet pin_memfd_pages() still
-> pins them through memfd_pin_folios().
-> 
-> As a result, read-only mappings of read-only, append-only, or write-sealed
-> files now fail with -EACCES or -EPERM (lazily on domain attach if the IOAS
-> has no domain yet).  This breaks QEMU guests using read-only shared
-> file-backed memory with iommufd and would regress stable kernels.
+From: Nevenko Stupar <Nevenko.Stupar@amd.com>
 
-This seems correct, but I don't know if these QEMU guests are real or
-not.. A read only DMA mapping in a memfd seems like a fairly peculiar
-thing for a VMM to do..
+[ Upstream commit ab796810df23c4c0b68db0b462b6609977b024fe ]
 
-Is it hard to fix?
+[Why & How]
+The DC Hub reference frequency valid range was asserted incorrectly.
+Correct the range to 20 to 50 MHz and update the comment accordingly.
 
-Jason
+Reviewed-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Nevenko Stupar <Nevenko.Stupar@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Backport `ab796810df23` to the checked-out v7.3.6 tree.** The AMD
+display driver can issue a kernel warning during hardware initialization
+or resume for a valid DC Hub reference frequency from 20 MHz up to, but
+excluding, 40 MHz. It also misses invalid frequencies above 50 MHz
+through 60 MHz. The patch corrects both comparisons, applies cleanly,
+and matches the limits already used by two sibling implementations. I
+verified the warning path and tested the boundaries with simulated
+register values. I found no field report attributable specifically to
+this range check.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** `drm/amd/display` is the subsystem, `Fix` is the
+  action, and the stated intent is to correct the DC Hub reference-
+  frequency assertion.
+- **1.2 Record:** The commit has six trailers, in order.
+
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Sridevi Arvindekar `<sridevi.arvindekar@amd.com>` |
+  | `Reviewed-by` | Dillon Varone `<dillon.varone@amd.com>` |
+  | `Signed-off-by` | Nevenko Stupar `<Nevenko.Stupar@amd.com>` |
+  | `Signed-off-by` | Ray Wu `<ray.wu@amd.com>` |
+  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
+  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
+
+  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author identifies the incorrect limits and gives
+  the valid range as 20–50 MHz. The message supplies no affected board,
+  kernel version, trace, or reproduction procedure. The warning behavior
+  is established by the local code. [Original
+  submission](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150505.html)
+- **1.4 Record:** This is an explicit logic fix. The comment edit
+  accompanies a change to the condition that invokes
+  `ASSERT_CRITICAL(false)`.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** One file, one function, one hunk, **+2/−3**. The only
+  modified function is `hubbub2_get_dchub_ref_freq()`. [Local
+  function](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:560)
+- **2.2 Record:** With the global timer enabled, the function computes
+  the hub frequency from the DCCG reference and halves it when `ref_div
+  == 2`. It then checks the computed value. The hunk changes the
+  accepted interval from **40,000–60,000 kHz** to **20,000–50,000 kHz**,
+  inclusive. Both versions return the same computed frequency. The
+  timer-disabled branch has its own assertion.
+- **2.3 Record:** The bug is incorrect range validation. For example,
+  the old check warns at 24,000 kHz and accepts 55,000 kHz. The
+  corrected check accepts 24,000 kHz and warns at 55,000 kHz. Both
+  accept exactly 50,000 kHz.
+- **2.4 Record:** The patch changes two constants and their comment. It
+  adds no register write, locking, allocation, or interface change. The
+  material regression consideration is the newly emitted warning for
+  values above 50 MHz through 60 MHz. AMD’s stated upper limit and the
+  local sibling implementations support that behavior.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame traces the old comparison and its comment to
+  `bbeb64d0eb78` (“drm/amd/display: Add DCN2 HUBP and HUBBUB”). Ancestry
+  checks place its first mainline release at **v5.3** and confirm it is
+  in the local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified introducing commit directly and confirmed that it
+  contained the 40,000–60,000 comparison.
+- **3.3 Record:** The current-path history includes the HUBBUB directory
+  move `f9c7818c9d653`, VA page-table work `4002a6c55e990`, return
+  validation `673f816b9e1e9`, and narrowing-warning work
+  `f4cdbb5d54057`. The original comparison survived these changes. The
+  candidate was submitted in a batch and applies independently.
+- **3.4 Record:** Nevenko Stupar is a recurring AMD Display Core
+  contributor. The path-limited author log includes DML work
+  `6a45e909c65a8` and a DCN401 fix `5dd63a0bfce52`. The local
+  `MAINTAINERS` file lists Harry Wentland and Leo Li for AMD Display
+  Core and Alex Deucher among the AMDGPU maintainers. [Display Core
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** No prerequisite was identified. The candidate is in
+  the local Torvalds `origin/master` history, and the entire target file
+  at v7.3.6 is byte-identical to the candidate’s parent version.
+
+### Phase 4 — Mailing list
+
+- **4.1 Record:** The default `b4 dig` lookups encountered server
+  errors. I recovered the original message from a public-inbox mirror
+  and verified that its Git patch ID matches the commit. The subject
+  search returned one revision. The 42-message series thread contains no
+  direct reply to patch 24, no objection to it, and no stable nomination
+  for it. [Original message and thread](https://lore-
+  kernel.gnuweeb.org/amd-gfx/20260902050411.3473916-25-ray.wu@amd.com/)
+- **4.2 Record:** The raw message was addressed to `amd-gfx` and copied
+  both Display Core maintainers, both named reviewers, and Dan Wheeler.
+  Wheeler reported testing the series on **two discrete-GPU and two APU
+  systems**, including suspend/resume and IGT. The report gives no
+  measured hub clock or boundary-specific hardware result. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-25-ray.wu@amd.com/raw) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** A published resume report names this function, but its
+  trace points to **line 587**. I checked the reporter’s kernel tag.
+  Line 587 is the **timer-disabled assertion**. The range assertion is
+  at line 580. The report therefore supplies no evidence of a display
+  failure caused by these limits. The number of users who have
+  encountered the range warning is unknown. [Resume
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2602.3/08323.html)
+- **4.4 Record:** This was patch **24/40** in the September 7 Display
+  Core batch. Patches 23 and 25 concern DCN6 firmware locality and
+  clock-register dumping. The exact preimage match and standalone apply
+  check establish that neither is required. [Series cover
+  letter](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150486.html)
+- **4.5 Record:** Searches of the mirrored stable archive for the
+  frequency-range wording and function name returned no results. I found
+  no stable-specific nomination, objection, or technical reason to
+  withhold the fix.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** `hubbub2_get_dchub_ref_freq()` is the sole changed
+  function. Semcode was unavailable, so I traced definitions, callback
+  tables, and call sites in the checked-out source.
+- **5.2 Record:** Eight HUBBUB tables select this implementation:
+  `dcn20`, `dcn201`, `dcn21`, `dcn30`, `dcn301`, `dcn32`, `dcn401`, and
+  `dcn60`. The `get_dchub_ref_freq` callback is invoked by the hardware-
+  init routines in `dcn10`, `dcn201`, `dcn30`, `dcn31`, `dcn32`,
+  `dcn35`, `dcn401`, `dcn42`, `dcn50`, and `dcn60`. The installed HUBBUB
+  table determines which implementation runs. [DCN32 callback
+  table](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:1025)
+- **5.3 Record:** `REG_GET_2` calls `generic_reg_get2()`, which reads
+  one register and extracts the divider and enable fields.
+  `ASSERT_CRITICAL(false)` invokes `WARN_ON`. `CONFIG_DEBUG_KERNEL_DC`
+  controls the additional KGDB breakpoint. The warning itself is outside
+  that configuration guard. [Register helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:136) · [Assertion
+  definition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/os_types.h:75)
+- **5.4 Record:** On DCN32, I traced `dm_hw_init()` → `amdgpu_dm_init()`
+  → `dc_hardware_init()` → `dcn32_init_hw()` → HUBBUB callback. Resume
+  also reaches hardware initialization through `dm_resume()` →
+  `dc_set_power_state(D0)`. With valid firmware clock information and a
+  HUBBUB instance, DCN32 passes the derived DCCG frequency to this
+  helper. I found no direct unprivileged interface for supplying this
+  frequency. [Driver initialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
+  transition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6506) · [DCN32
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c:826)
+- **5.5 Record:** The DCN31 and DCN35 helpers both document a 20–50 MHz
+  range and enforce the exact proposed comparisons. Each uses a 24,000
+  kHz reference internally. That corroborates the range while leaving
+  the actual clock on a particular board using the shared helper
+  unverified. [DCN31 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:950) ·
+  [DCN35 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c:266)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `HEAD` is exactly **v7.3.6**, commit `1a0388846138`.
+  The checked-out file contains the original comparison at line 579.
+  [Local comparison](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:579)
+- **6.2 Record:** **Clean apply.** `git apply --check --index --verbose`
+  succeeded against the local index and working tree. No adaptation is
+  needed.
+- **6.3 Record:** The local tree also contains `8783a18409b48`, which
+  removed an extra clock query during resource-pool creation. Its diff
+  addresses a separate call site. The hardware-init call and the old
+  limits are both present in v7.3.6.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **IMPORTANT**, driver-specific. This is AMDGPU Display
+  Core hardware initialization shared across multiple DCN
+  implementations.
+- **7.2 Record:** The local 20-commit display log shows active
+  maintenance, including watermark, writeback, display-link, and tracing
+  fixes. The narrower file history and blame show that this particular
+  comparison dates to the original DCN2 implementation.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is AMDGPU Display Core users
+  whose hardware selects the shared helper and whose derived frequency
+  falls in one of the changed intervals. [Display Core
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/Kconfig:7)
+- **8.2 Record:** Initialization or D0 resume reaches the check. The
+  timer must be enabled, and the computed frequency determines the
+  outcome. The trigger is deterministic. Its prevalence on deployed
+  boards is unverified.
+- **8.3 Record:** **MEDIUM** for a false kernel warning under the
+  default warning policy. With `panic_on_warn=1`, the warning path calls
+  `panic()`, making the consequence **CRITICAL** on a system meeting the
+  trigger conditions. This is a verified policy consequence. I found no
+  report of an actual panic, corruption, or display loss caused by the
+  range check. [Kernel warning policy](/home/sasha/linux-
+  cve/Documentation/admin-guide/sysctl/kernel.rst:893)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes a false warning on valid clocks and restores the warning for
+  invalid high clocks. The tighter upper bound can expose a previously
+  silent hardware configuration, including on panic-on-warning systems.
+  The matching sibling checks, AMD review, and four-system series test
+  support the new limit.
+
+### Phase 9 — Stable criteria and decision
+
+- **9.1 Record:** Evidence for backporting includes the reachable
+  incorrect warning, two corroborating sibling checks, independent
+  review and testing, and an exact clean apply. The counterweight is
+  that field incidence is unknown and the new upper limit intentionally
+  enables additional warnings. No prerequisite or conflicting local fix
+  surfaced.
+- **9.2 Record:**
+
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Matches both sibling checks.
+  AMD tested the series. Local boundary tests passed. |
+  | Fixes a real bug affecting users | PASS | A valid clock can enter
+  `WARN_ON` during display hardware initialization. |
+  | Important issue | PASS | False kernel warning by default, with a
+  verified conditional panic under `panic_on_warn=1`. |
+  | Small and contained | PASS | One comparison and its comment, +2/−3
+  in one function. |
+  | No new feature or API | PASS | The existing diagnostic uses
+  corrected limits. |
+  | Applies to the local tree | PASS | Exact preimage match and
+  successful indexed apply check. |
+
+- **9.3 Record:** No exception is needed. This qualifies as a runtime
+  correctness fix.
+- **9.4 Record:** The verified diagnostic benefit and limited change
+  justify backporting this commit to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, `HEAD` tag, and
+matching project-memory location. No project memory index existed. A
+path-limited search on local `master` missed the candidate. A targeted
+ref search found `ab796810df23`, and `git show` confirmed its author,
+body, and trailers. |
+| 2 | Inspected the full diff, numstat, local function, and assertion
+macro. Confirmed one hunk, +2/−3, the two inclusive intervals, and the
+separate disabled-timer branch. |
+| 3 | Ran line-limited blame, inspected the introducing source, checked
+ancestry against v5.2, v5.3-rc1, v5.3, and `HEAD`, and searched path-
+limited file, function, and author histories. Checked `MAINTAINERS` and
+verified candidate ancestry in Torvalds `origin/master`. |
+| 4 | Ran `b4 dig` in normal, revision, and recipient modes. Direct lore
+returned errors, and a mirror-configured `b4` retry encountered a
+response-format error. Read the mirrored raw message and full thread
+directly. The mailed and committed patches share patch ID
+`4704f83574b20d2fb9c2a4ea7e24c863a4b25746`. Checked recipients, revision
+search, test reply, stable archive, related warning reports, and the
+reporter’s tagged source line. |
+| 5 | Searched callback assignments and call sites, traced a complete
+DCN32 init and resume path, read the register and warning helpers, and
+compared the DCN31 and DCN35 checks. |
+| 6 | Compared the entire local file with the candidate’s parent, ran
+the indexed apply check, and examined `8783a18409b48`. The preimages
+match, the patch applies, and the earlier fix removed a different call.
+|
+| 7 | Read the local Display Core Kconfig, maintainer entries, and the
+last 20 path-limited display commits. |
+| 8 | Compiled the actual function from `HEAD` and from the candidate
+with a stubbed register read and warning counter. **All 120 cases per
+version passed**, covering frequency boundaries, four divider encodings,
+and both timer states. Checked the kernel warning policy in
+documentation and `kernel/panic.c`. |
+| 9 | Compared the findings with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). **Unverified:** board-level incidence, direct hardware
+coverage of the changed intervals, and any field panic due to this
+comparison. I did not boot a patched kernel locally. |
+
+**YES**
+
+ drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+index 032ab274cd781..e4b5fbc35df63 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+@@ -575,9 +575,8 @@ void hubbub2_get_dchub_ref_freq(struct hubbub *hubbub,
+ 		else
+ 			*dchub_ref_freq_inKhz = dccg_ref_freq_inKhz;
+ 
+-		// DC hub reference frequency must be around 50Mhz, otherwise there may be
+-		// overflow/underflow issues when doing HUBBUB programming
+-		if (*dchub_ref_freq_inKhz < 40000 || *dchub_ref_freq_inKhz > 60000)
++		// DC Hub reference frequency valid range is 20 to 50 MHz
++		if (*dchub_ref_freq_inKhz < 20000 || *dchub_ref_freq_inKhz > 50000)
+ 			ASSERT_CRITICAL(false);
+ 
+ 		return;
+-- 
+2.53.0
+
