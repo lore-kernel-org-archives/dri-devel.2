@@ -2,91 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BE3606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401BC606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Sv7FJRQH
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ADvooeaI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Es5LJiHQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C514110E715;
-	Mon, 21 Dec 2026 09:09:25 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 36FAE10E715
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:09:19 +0000 (UTC)
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
- [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id 67A1A2C6;
- Mon, 21 Dec 2026 10:06:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797843985;
- bh=/3PCZ9uEJOl5RoHYz1ZbpsVNJyNyDBnoW2VrQsSrKC8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=Sv7FJRQHRORez4+vBtyzPF+wTY8IzUibiMKspXYoAjh+FfVtZuPTXuB2uEnWIMUgA
- A6W6eor7pnwiaznWQunB5PK9EB636h0pEG3akwHaGvFBQ2sCXZ9thkGV7rNJjrBf+0
- L/HlMvjM+ptef+caQ2GwQrpAlZqwnACkxxLAXgOU=
-Message-ID: <c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
-Date: Mon, 21 Dec 2026 11:09:14 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id A680810F158;
+	Mon, 21 Dec 2026 09:09:34 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5508910EE06
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:09:23 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BL7p9gK2742471
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:09:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ hcHKNA8or+pJGzuhLfg6+lq1X1QJr7GPYiZCDhsKxcU=; b=ADvooeaIWAIgOsOm
+ C5yJppd5HWqlwrxvkVr2ylIHOjW7pa7MjMTUjE++3juP67fR3YbugDJ9Xrgmcrgi
+ gOgIJ2vZdOazQ4LcHbb2jX2dUQTNgW3PgAZHX5tyfnkj8/2ke6THJFklB2gYVDMo
+ D6mXWRZpnAuUqNtghRjV8MEPagzjhGARyVmsYIy9wxPDfng7X7q2P/rVyZsdvgHL
+ TamBnxFqmYmpwvSzN4Q2vnAVX1/sH9+85xZHTDTovrNEs1qbxsLIBIKsYFhLzcnO
+ u60dxCChtty8+QhlzA71EZrvaWXaUMO8rzvlT/XnHLHGVIDYZRSVUV36Ih9g1NPb
+ NGWoBw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188hjh-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:09:22 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-5606ff1e0dcso3737291cf.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:09:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797844162; x=1798448962;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=hcHKNA8or+pJGzuhLfg6+lq1X1QJr7GPYiZCDhsKxcU=;
+ b=Es5LJiHQJSOAkH/CTGRThhhgM1noWro0W17dkoRITsN6+zEEYHkzYZptPDaG9CZksI
+ fgQb13tS0/szS6PJNLze0Slkcm05sbs85kWPU3CvfNR82EJDH72JZzWR16zDNvAjHu9w
+ dy5P5fw/xt26vcfGR45gF7JedKynJW+XPO+XrKQj9aCuyolTenyHqhjDeR9MYKau8A5T
+ AYDC2GSwPJZ1jhHhgLADFzdZy9u6OfKCKh/gFC1s0XC4EgA5AD4ladXkRpG+tZo5T7CJ
+ VvfEVwI/WEQijvnzljPQMTCoGyzBwPStpDWRsq2yFUhr2nZPjVYx/hsmUapp5V98nQEC
+ MogQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797844162; x=1798448962;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hcHKNA8or+pJGzuhLfg6+lq1X1QJr7GPYiZCDhsKxcU=;
+ b=PAfDGL0jPpU89Q0YyPD0jz4YAJJevH4naBdPYf0N88aMkDylGCcBvlpYQ1DF46ZjnE
+ s6w+std45sB3oS6JrSbyxqVBKpHWaCIQ8vbbKK/N3R9Eogim85Jq5eIJjHkVAFcKBsnn
+ NhQ8Ir/dWsLxnnFw5CoDjxbAD9MZH9T/3z+0I3nbDy3q+W+D5j4vEfalts5V1cKFjYE/
+ +CXXvsGzCZp/gJs4u3cT6H2fzsRAFSnBXNlKxL06uim1QL6r53o8yJzvOLWrFO7DAuGl
+ MdpBCwalmP17hdeeeahOm8FyrBLWJPpFo4QjmsmgG44JquhpPO331J6MtD1ajqNIYhm5
+ kbGw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEaRImKJegM79vhPxhIyCoBXRWjOGHwQWHUNjmfMQzSBMfFDRJBvY/aX5mfAiidoNeELG3XMS59RyU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG4lVLolRX29GcdvrbVU6UAkG4jJ5ivJbyCh7QW5TRtNB8GLeXl
+ rHwCVKR3TpQ3pkqB4OF8zy+me3y/sod+X/2fv+3xQXy5y4AGOJIYsexbmJxh9AImRQ7BIYfmCvo
+ Qz+GIpCyTcuvV99DBqOVH2ZEeaEYlNcjWbySiIylnPxXa3GP7Mb+Qja+NgVahMBjZLwaTz/E=
+X-Gm-Gg: AZFdTZeialOE5Z7RdMV4QveaOXmcHADqvMN/W0/JlogcTGusTnFQyTSx1pQs8BcRQol
+ ibzqHwKxBoq8fspjcbDVygdyX3t+pEz710ExUBAKzaF+KnOBSloGcSkDUBtRcsZOTyN5p2h3PmY
+ EK8jAasuHXP8zmDb0XhTxksalMLY0xrtqI2owpWqbRpl8umGkmCiWTw4DI6+l9M0fDTuOVkpMPv
+ t7mWzbjrdMUZpTUVmf1TO70rahhJdts1rgwJRJA/xOdcXm/8J7iUrDCoM+Xq8BGoax9RIlmNhsP
+ hGXxkVE68BWuXdhM4yyS0QjSZ9NSsicbUjH4PcrI4UX4ItI+D103Uqy4FM1wCNcLkFdiAfer9rc
+ GKbbu3648ICu2IMjy1gv6RxU+oJG/eUVdraekAt98vqqx3lq1qB9UGdYXZS89dReEV1rBlXDZUr
+ tlZU3a7g==
+X-Received: by 2002:a05:622a:7549:b0:54b:18a5:ce08 with SMTP id
+ d75a77b69052e-5606a42b106mr123433411cf.0.1797844161747; 
+ Mon, 21 Dec 2026 01:09:21 -0800 (PST)
+X-Received: by 2002:a05:622a:7549:b0:54b:18a5:ce08 with SMTP id
+ d75a77b69052e-5606a42b106mr123432831cf.0.1797844161120; 
+ Mon, 21 Dec 2026 01:09:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a440027sm159221366b.1.2026.12.21.01.09.15
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 01:09:20 -0800 (PST)
+Message-ID: <6ee4d8fe-b45e-44c1-83d3-98859ba63ead@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 10:09:14 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
- suspend/resume
-To: "Kevin Hilman (TI)" <khilman@baylibre.com>,
- Andreas Kemnade <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+Subject: Re: [PATCH v16 55/70] arm64: dts: qcom: msm8996pro: read the GPU
+ speed bin from its own fuse
+To: dmitry.baryshkov@oss.qualcomm.com,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Neil Armstrong <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
-References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Jon Hunter <jonathanh@nvidia.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Robert Marko <robimarko@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
+ Yassine Oudjana <y.oudjana@protonmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ mfd@lists.linux.dev, linux-clk@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-55-34de6f321794@oss.qualcomm.com>
 Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-55-34de6f321794@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: aWKx0oT4VCdkKvDMCWXPpL0W_uHYYq3z
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX3L2Zp0cb0Aoq
+ 9TW6E5Ud8WzTpmibML1MNR6TTuxjpqq/kCvGz2/BPAJ1jNJ7NTUtQOBlQJWULyL+XoplL4UNded
+ JPWVXK9wd8iy42o7RRKfw70LC5IDhy0=
+X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b28ecc2 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=ZBW92e6TXgLlkU1uR4kA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: aWKx0oT4VCdkKvDMCWXPpL0W_uHYYq3z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX3DaniFg1EMWq
+ ejN2WHFbM8LWrJXfljUtO+CS8HluzOznzsRl1RMKkv9ZTnt+ZfNrI5qARbJKbiY7z+DzGp5ejpa
+ GlajTULpwSypdZZ798e0gnu2qiikebweIh2hIyGeXZn0N2UXEyKD8eoX6N57idwB569j4FTa4jd
+ YUX3t9H5jvWWAgMZxez5JvF73BtOJ1WRvQVohKMhUM9FVTDJS1cSA/9yiO0wjQ8gzHrkgFPcIed
+ 0VRAd/Q2SlC5RtlyJ30CxzK3lGau84y+B8vhidASU84tFjbjYuaX3AFAlDlE71z7+U2124MSFrV
+ 1mHtREwdiSzMu7qFvRjxmx/RFyuVjTqKVM35sHM+KOuiDMaKT5ilh4c+bOr0sZkzqUrgGSMke8X
+ UQPZKLErK5XGGVtVvy8x42crg0MYHQOdZTnajDZmzosYwgwI7Rf2m0kvCMcfCuO1gP7h+dmRsvL
+ MC9juXDtscT5KaQCgUw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210025
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,47 +171,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 18/12/2026 18:45, Kevin Hilman (TI) wrote:
-> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> but not omapdrm's global state.  Suspend's disable commit releases the
-> planes' hw overlays from the global overlay map; resume restores the
-> saved plane states, which still point at those overlays, and
-> omap_plane_atomic_check() keeps them since nothing seems to have
-> changed.  The map now says the overlays are free while planes use them,
-> and the next suspend warns when it releases them again:
+On 12/19/26 12:12 AM, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
->    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
+> The MSM8996 Pro GPU OPP table is filtered by the speed bin read from
+> the MSM8996 GPU fuse at 0x133, but MSM8996 Pro fuses the GPU speed bin
+> separately, in bits 4 and 5 of 0x13f, which is where the vendor kernel
+> reads it from. The value at 0x133 is the CPU speed bin, so a part whose
+> CPU and GPU bins differ gets the wrong set of GPU frequencies.
 > 
-> Drop the hw overlays from the saved plane states before resuming, so
-> that the resume commit assigns overlays to the visible planes again.
+> Describe the MSM8996 Pro GPU speed bin fuse and use it for the GPU.
 > 
-> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
+> Fixes: 1ae55caf9e93 ("arm64: dts: qcom: msm8996pro: expand Adreno OPP table")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
-> Changes in v2:
-> - Drop the stale overlays from the saved suspend state in
->    omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
->    suggested; normal commits are unchanged.
-> - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
-> 
-> Tomi: resume now reassigns every visible plane's overlays from an empty
-> map, so with several planes a plane can get a different overlay than it
-> had before suspend.  Is that acceptable, or should omapdrm also restore
-> its global state?
 
-I don't see an issue with that.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Looks good to me. Andreas, can you test this?
-
-  Tomi
-
+Konrad
