@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF546606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:05:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B646606A333
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTtrvyQJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=brsRLzF2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 42BBC10F680;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0AB210F68F;
 	Mon, 21 Dec 2026 14:05:05 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8227210F683
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:04:56 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bdb24bdafbso12162625e9.0
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:04:56 -0800 (PST)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0C60710F680
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:04:53 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4ef905a69b2so954552f8f.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 06:04:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797861895; x=1798466695; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797861891; x=1798466691; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7pTU5jkIlxNwGAy3y7f2sTwxktZTakjcu2NjOi8v/30=;
- b=QTtrvyQJORMIjyB6HtZYmGYGn9+VCIYbgyR6ytERyEQv6bfdbpaFUGF8yTu3Dzy5iA
- jDOnLpzlxDC5TEACzHsnSCrGHmOkOSdodv/YaZs0zF3YmPC++hoaEj0QpfapdWGlNIEB
- exBGLqdMEy6BdqdpWlrQoO37m7MMp2OSjm/cpt/AIqY6B3F3Y+0Gg54hWf6NzYP8MKpv
- W+4i1zc3FAFo8w4Pm1U3vz09d/njQ2BlERR7hZvNAglS3jnDLAzKehmlq2melNkGJToH
- i274LhweLOp5MXi7ii+NeL6Mmdxz71HJD9jXS71v8y9innYPZpmICOz5sl06Y9b0qI06
- HE8w==
+ bh=p0ztX9f1/BlPOoLqqYQ9yhRIygYGkzu6QZe/ChJ8aQk=;
+ b=brsRLzF2aStIMutR/nnCuqZCa4NGbgjqmDcvJw4y1xKrFy6MXoa8gIHSzwi99k6IzA
+ EwxQGPeK9Gorfn+0wz3nnOTNN4nmjw5VCJ4LYfSRLmQQobiL+BOIdh8wZpo6Et+3FuHW
+ wPiStjsMMlddOKImUlQukor8EaGQLNEqg9BenXdTALvzfc1bxwoHxxSjla1317DzNMvt
+ 5enzQgoN79LeUL49VewECpWZbnQyua+iRIF+fU8Ps5q7DrAv3q2hW+2MysInvBzOJNR2
+ GglN5S0DbRmcLpD4ulaB0fm3T/QCbIivyHQGCgurli92nq0/y7LNx8Jo9wI69Nz3cWbe
+ VhsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797861895; x=1798466695;
+ d=1e100.net; s=20260707; t=1797861891; x=1798466691;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7pTU5jkIlxNwGAy3y7f2sTwxktZTakjcu2NjOi8v/30=;
- b=D7jlvVeQM28Iovc+PLsmKFl72guOkCDFdhci83/pe8ObRC7UEXlgRusbX2LehAqTXL
- /TRZV086AH9Z1UQOm4opq7Nyrlc/v4ApXudiP3bVf3hdyMVd8SRZA9N3QjCQi9TWOmK7
- jLSai8ToPC4zuMMhhFq7gNwTftTV4XNptds3+ma4ZFsPBGNIe6/HrjZqYn4xwZXVcmA/
- 1CbFVfAjNuR9H9NczcvhiUEHT8tssJTBVTo6kyJEE3VgzzZiyIdLr5NlCT7sYHTlzN9d
- 63H4gN3rNYWD+XUhoU0BmOXd8ZnZzyMmeKbnBZPMEARD/Lgb+sL9uxcQC2I4qACoZTFO
- jywA==
+ bh=p0ztX9f1/BlPOoLqqYQ9yhRIygYGkzu6QZe/ChJ8aQk=;
+ b=b2R9wrhVipGlfpWiarTwKxNocfZc3JQqIPe7/qk5GeJiaS/bGmIiJSZwP7/qXi85dY
+ kHNFjMGqvduWZ9Xuy5O2ql18JiiBUMNCwabsRshhpzlPd5UMEbQkj2JaSseqDh91dN6U
+ ySWUKRc8PbliOyUN2SBglZBRsoPMOIqqLkhcH6D0E65d5y/TDZ8/KkChYGiD6uyrZPwp
+ ARc7lqyf97ZGVModzr4FuHCeHaaXAxZNAB8y6ImB+QzpUpB8IOOe2oQcUSTkk9OW/Z+N
+ pAtKUm2tmriJaUnY9+lYyMj+IbrQrpba6I5wZOfgBo/2/8uN/2ykqRHFXXv49ItVBRzz
+ BFlg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGxyk8fc1ArUWk/lEtrqAVDeIYc/dfceUob12J6eca0TwN0s3F917zVNmpb+MY7a9zCGT0QOnmsFEA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHYzvsM9MWrlfasiRQzuXiWxY74Z0ZvvHKBrNX202bk41Vxj5F3
- EAIk6/RYay8VDlojKmVJzHKbpuF7EjwrKkPzffdX+Ntg2nYS9FbqE2oz
-X-Gm-Gg: AZFdTZdnIWzAQGwI40yp2DKd9xgE1GyjQZkP8uuz4q1yZjOWQY8UdjIGk67OPRIVV0H
- jPmJb0yQI5kRZN1tv2sz/XaCIb4yoBDAp7SaSmU4AiP+VRNS6teY2XRT0QJjI1uyLAZ1dsxhDqT
- ngKsWoglZl05KKZIwDi4NtFDDYxshp4ygS1BUkD89yFuCPFV12JLw8uiw9aG+sFz5ZDnEowsnEr
- EQszotu9T/KcutJb0OGkFqPTM/Gve/uOLDKQtmwQ5CMJhLZIKQHbzTF389pERtS0RegXgXcMjh4
- yrchmRCFQ03qJx0v9uMFalpA2XafrhfEqArJb+WwcDm7CM4CNbl/QBlyCwgggo17xYo9kg86B8K
- x7YOHm3SMffThjGHiraiy3oWpI8cHvl6YsEVish8QT79U0dMjYD0u+9b0o35N/MtIG3+F2sjqAV
- 60noc/layJaJ6Fkr16fInEG7AkO/3BAU2AVYde2Hb1Pe6VT8BOSsQOyXZPW3r1+nPMeB3j84j2H
- 4/2TqieDS4n0FlUBHIws2PUOjHBeQeb5FIMRvhNHWf2smh+zTdOvIBPDBSiDwt+wgDp+xC664oW
- UUTg06ZiUDjTkEOzOdVT06UUqFi8/bI/m35fBWcgBDy8/P+tfgJuHsVISxA27NrgBi1KncGjPzm
- Ds4nSSrbE1w==
-X-Received: by 2002:a05:600c:3b20:b0:4bd:c1d2:ef1c with SMTP id
- 5b1f17b1804b1-4bdc1d2f0d9mr63875355e9.32.1797861894602; 
- Mon, 21 Dec 2026 06:04:54 -0800 (PST)
+ AL+hErER1xQ0gl0lHdlY13kGJGHxhgnEnH/7SHdV/k1/9x8qA7JIrhBmtnXdmu6JmZYvcdaPax7u6nJLhwk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGFNcZJh6sIFkPkBtFXx89n24ExRBrkkF5pBafBZOQhLx4ux6qz
+ WGLrvo2d/B5Bh2u9AL/enO6GUT1laHuXHBYOQ7y0dCnCbb8mTI+Frs1Q
+X-Gm-Gg: AZFdTZeVJz67p2uKTs+YK4uUcAr4wcbGIsfyiVUP2/vT9VUz/wjzMW2xbFqbZSbowbD
+ /Cf31XtnPrBfuqg2kUYga9Ly2bYHjZquai+EQytYdo4Zv0wJGI1qP4jG6/2o19biL5/1v0r9hpk
+ jQfFGpN0MTSEhOGXY6tIlZMw30gVdll76BtWgGq/cOWsk5Ngqcn/7Rj14fF9oJIa6Y/y5AvZmP2
+ JGHEUSrk/9mcLwJdj5y6b+Rqhmo4eHr7+qPW9nUqGLiQKIejuBZQTmHEJD3MCps3/u4vNPU7YM1
+ rkznWf57FAD3FPoAqmAXskRJf6suOkz8XueDWLd3Gn9Ce9DNUzk/DUIPZLgZnfCo6MLgVaAwnus
+ VTgr4+QxsSQiPECFSxo8esT0fl7uDNFe5iMB5frxnyhNTtLh5ds2TN5KsgPJUchIdeeaAeSwUi5
+ Ffp+WnYUtqf5ABqao9GvQuatSbzvgoxdCWjEyLAdYcVUh8wyvc/1hqhAIezTbbBZKW1l17WslTt
+ zYpeDBxEpBoycd/ivwjfPEK5uIRxtvDy6N/i6FteRcrPsGYwybh/jpZNBE411uYKZ+NnkHNu9/b
+ DS/1pff9h1L8/MFK8Liizwr2g37Al0yn+m6nRCIDHGpB0qSdsYZVD5MEW34bb72yrNaQK8BKmk3
+ i4ZkGvaAJY0U=
+X-Received: by 2002:a05:600c:3ba8:b0:4bc:39e5:cdd1 with SMTP id
+ 5b1f17b1804b1-4bdb253d6c3mr113510855e9.5.1797861891209; 
+ Mon, 21 Dec 2026 06:04:51 -0800 (PST)
 Received: from michalis-linux (adsl-75.176.58.251.tellas.gr. [176.58.251.75])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f74adsm217501895e9.14.2026.12.21.06.04.53
+ 5b1f17b1804b1-4bdae2f96d9sm280968145e9.8.2026.12.21.06.04.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 06:04:53 -0800 (PST)
+ Mon, 21 Dec 2026 06:04:49 -0800 (PST)
 From: Michail Tatas <michail.tatas@gmail.com>
 To: Icenowy Zheng <icenowy@aosc.io>,
  Neil Armstrong <neil.armstrong@linaro.org>,
@@ -73,9 +73,9 @@ Cc: Michail Tatas <michail.tatas@gmail.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] drm/panel: feixin-k101-im2ba02: Use _multi variants
-Date: Mon, 21 Dec 2026 16:04:37 +0200
-Message-ID: <20261221140439.916486-3-michail.tatas@gmail.com>
+Subject: [PATCH 1/3] drm/panel: feixin-k101-im2ba02: Return init error
+Date: Mon, 21 Dec 2026 16:04:36 +0200
+Message-ID: <20261221140439.916486-2-michail.tatas@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221140439.916486-1-michail.tatas@gmail.com>
 References: <20261221140439.916486-1-michail.tatas@gmail.com>
@@ -101,106 +101,31 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert the mipi_dsi_* calls to their mipi_dsi_*_multi variants, as
-listed in the DRM todo. In unprepare, still try to enter sleep mode if
-setting the display off fails, as before.
+If sending the init sequence fails, prepare powers the panel off but
+returns the result of regulator_bulk_disable(), which is normally 0, so
+the failure is reported as success. Return the DSI error instead.
 
+Fixes: fac47b1ebeda ("drm/panel: Add Feixin K101 IM2BA02 panel")
 Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
 ---
- .../gpu/drm/panel/panel-feixin-k101-im2ba02.c | 43 +++++++++----------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+ drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
-index ff92cecf65ed..982e1e391e67 100644
+index c58d8fe0c384..ff92cecf65ed 100644
 --- a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
 +++ b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
-@@ -304,7 +304,7 @@ static const struct k101_im2ba02_init_cmd timed_cmds[] = {
- static int k101_im2ba02_prepare(struct drm_panel *panel)
- {
- 	struct k101_im2ba02 *ctx = panel_to_k101_im2ba02(panel);
--	struct mipi_dsi_device *dsi = ctx->dsi;
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
- 	unsigned int i;
- 	int ret;
- 
-@@ -326,11 +326,12 @@ static int k101_im2ba02_prepare(struct drm_panel *panel)
- 	for (i = 0; i < ARRAY_SIZE(k101_im2ba02_init_cmds); i++) {
- 		const struct k101_im2ba02_init_cmd *cmd = &k101_im2ba02_init_cmds[i];
- 
--		ret = mipi_dsi_dcs_write_buffer(dsi, cmd->data, K101_IM2BA02_INIT_CMD_LEN);
--		if (ret < 0)
--			goto powerdown;
-+		mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_INIT_CMD_LEN);
- 	}
- 
-+	if (dsi_ctx.accum_err)
-+		goto powerdown;
-+
- 	return 0;
- 
+@@ -336,8 +336,9 @@ static int k101_im2ba02_prepare(struct drm_panel *panel)
  powerdown:
-@@ -338,45 +339,43 @@ static int k101_im2ba02_prepare(struct drm_panel *panel)
+ 	gpiod_set_value(ctx->reset, 0);
  	msleep(50);
- 	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
++	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
  
--	return ret;
-+	return dsi_ctx.accum_err;
+-	return regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
++	return ret;
  }
  
  static int k101_im2ba02_enable(struct drm_panel *panel)
- {
- 	struct k101_im2ba02 *ctx = panel_to_k101_im2ba02(panel);
- 	const struct k101_im2ba02_init_cmd *cmd = &timed_cmds[1];
--	int ret;
--
--	msleep(150);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
- 
--	ret = mipi_dsi_dcs_set_display_on(ctx->dsi);
--	if (ret < 0)
--		return ret;
-+	mipi_dsi_msleep(&dsi_ctx, 150);
-+	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 50);
-+	mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_INIT_CMD_LEN);
- 
--	msleep(50);
--
--	return mipi_dsi_dcs_write_buffer(ctx->dsi, cmd->data, K101_IM2BA02_INIT_CMD_LEN);
-+	return dsi_ctx.accum_err;
- }
- 
- static int k101_im2ba02_disable(struct drm_panel *panel)
- {
- 	struct k101_im2ba02 *ctx = panel_to_k101_im2ba02(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
- 
--	return mipi_dsi_dcs_set_display_off(ctx->dsi);
-+	return dsi_ctx.accum_err;
- }
- 
- static int k101_im2ba02_unprepare(struct drm_panel *panel)
- {
- 	struct k101_im2ba02 *ctx = panel_to_k101_im2ba02(panel);
--	int ret;
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
- 
--	ret = mipi_dsi_dcs_set_display_off(ctx->dsi);
--	if (ret < 0)
--		dev_err(panel->dev, "failed to set display off: %d\n", ret);
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
- 
--	ret = mipi_dsi_dcs_enter_sleep_mode(ctx->dsi);
--	if (ret < 0)
--		dev_err(panel->dev, "failed to enter sleep mode: %d\n", ret);
-+	/* Attempt to enter sleep mode even if display off failed. */
-+	dsi_ctx.accum_err = 0;
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
- 
- 	msleep(200);
- 
 -- 
 2.43.0
 
