@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF96091254
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF461606CC68
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5LWoLZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/bTw1x+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 526AA10F880;
-	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 09CA410F884;
+	Mon, 21 Dec 2026 17:28:28 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98BD210F87D;
- Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C77710F881;
+ Mon, 21 Dec 2026 17:28:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0DDB06241A;
- Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5D31F000D9;
- Mon, 21 Dec 2026 17:27:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B5C3162410;
+ Mon, 21 Dec 2026 17:28:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FD21F000DD;
+ Mon, 21 Dec 2026 17:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874074;
- bh=JnPwoTHlBrenU/TwwRikTn/5ZPdjhGI+4NwpiUHK12Y=;
+ s=k20260515; t=1797874100;
+ bh=xRnPZMNpyr84sWxg6+kyHrGZhIsAuKoRRmyhZaYlIz8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Qw5LWoLZYO8BtU6RdSg00Lr0a3hpvIVRlYZI0dm0PWcoB9CYGXsxft6EfOfvXatOD
- pRewWkmipRxbdj9sbaAa9fAR8Pf7Nb4qTgAUf798ealGGPCh7O+Stci1i5h1vyTc8Q
- GA+evW7AlCj1esJWqbvQ3V0J7su/JgxW2c/VjRlNvxYQKonPBHmClGJ0MqdxLZXy93
- NhFZdfRWDIFfhssjyzbmij6K87EFQk+OZV/pmjyaDdQp/hPOU99O0TCCIYdc491/MC
- 7uDlzm9iMXbMBBbfvOuqo5CTB6ufAvjN86blDmjGI+Rpu0Lwjk8+NivO5Cjaqrztll
- 5lO5TTiVpBkrA==
+ b=n/bTw1x+kYxmIYMO9H6Po7BvYTK+SrrOSEOBLdPcAoXifapNLmMQFjdlV2JEfOBCR
+ ss8xQ+rvqFg1bFfyBbVBRISpRO3E66gXSrgwX6jhNBuIWIKVnVVOgFjrLU7dz1cs6V
+ ScuoyUo9d+/5lqyH57plVg4hP1v1FUZi+2Q3TeYhbSXC04b/+OzemVJZOGIp/Surx8
+ zWVU4navIeFJhtgkZkqXADLRHL51/jN+NHmL0nCoC7tLdGBqnF+eMgQh/bk6JP8BMF
+ XqCJ7NEWg0lBup8tblkKJ74KHyTajjcn7PtgtfioQ61VOBtVtgOt4BU2IObwKuYb7r
+ WM9yHvQs01Waw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
- Dillon Varone <dillon.varone@amd.com>, Tom Chung <chiahsuan.chung@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix audio test errors
-Date: Mon, 21 Dec 2026 11:56:20 -0500
-Message-ID: <20261221171316.1184659-465-sashal@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sasha Levin <sashal@kernel.org>,
+ robdclark@gmail.com, quic_abhinavk@quicinc.com,
+ dmitry.baryshkov@linaro.org, airlied@gmail.com, daniel@ffwll.ch,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/msm/a3xx: Add hangcheck progress detection
+Date: Mon, 21 Dec 2026 11:56:35 -0500
+Message-ID: <20261221171316.1184659-480-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,381 +63,377 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 41eca7350d8a253d82f43086fa26a3aedc28dda2 ]
+[ Upstream commit 2c6eb25fecd7198b0cf69cd8be055f145fac1023 ]
 
-[Why/How]
-Use appropriate audio register fields.
+A3xx has no progress callback, so the hangcheck declares a lockup as soon
+as a submit is still running when the timer expires, no matter whether
+the CP is advancing. On A306 a piglit tex-miplevel-selection run is a
+single submit of about 58k draws that takes 1.2-1.3 s to complete, and it
+gets reset partway through on every run. With the hangcheck period raised
+to 10 s the same runs pass without a hang.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Compare the CP IB1/IB2 base and remaining size between timer expirations,
+like a6xx does. On A306 these move on every 20 ms sample while such a
+submit executes and read zero when idle. The prefetch queues are small
+(32 and 64 for IB1 and IB2), so buffered data does not hide progress for
+long.
+
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757301/
+Message-ID: <20260930-adreno-progress-v2-2-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DCN 6.0 HPO DisplayPort audio path never turns on the audio packet
-generator clock. This tree is Linux 7.3.6, the buggy tables are present,
-and the two-line correction matches the DCN 4.2 programming already used
-here.
+**Backport `2c6eb25fecd7` to the checked-out Linux 7.3.6 tree.** On
+Adreno A306, the driver repeatedly resets a working GPU during a valid
+graphics submission. The local recovery path advances the fence past the
+submission and retires it, so the false alarm loses work. The 18-line
+patch gives hangcheck evidence that the command processor is advancing.
+It applies cleanly, builds for ARM64, and preserves the existing limit
+on recovery delays. [Local hangcheck](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:639) · [Recovery
+path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:537) ·
+[Original A306 report](https://patchwork.freedesktop.org/patch/757301/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [Fix] [audio test errors on DCN 6.0 by
-selecting the DCN 4.2 HPO DP stream-encoder shift/mask list]
+| Step | Record |
+|---|---|
+| 1.1 | Record: `drm/msm/a3xx`, action **Add**. The stated intent is to
+distinguish a long-running submission from a GPU lockup. |
+| 1.2 | Record: `Assisted-by: LLM` · `Signed-off-by: Dmitry Baryshkov
+<dmitry.baryshkov@oss.qualcomm.com>` · `Patchwork:
+https://patchwork.freedesktop.org/patch/757301/` · `Message-ID:
+<20260930-adreno-progress-v2-2-3882f0fcd7b4@oss.qualcomm.com>` ·
+`Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>`. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or stable `Cc` trailers. |
+| 1.3 | Record: The author reports that Piglit’s `tex-miplevel-
+selection` issues about 58,000 draws in one A306 submission taking
+1.2–1.3 seconds. Every run reset partway through. Raising hangcheck to
+10 seconds let the same runs pass. The indirect-buffer registers changed
+at every 20 ms sample during execution and read zero at idle. The report
+gives no affected kernel version or explicit post-patch Piglit result.
+[Submission](https://patchwork.freedesktop.org/patch/757301/) |
+| 1.4 | Record: The additive title describes a correctness fix. A
+submission can make progress before it writes its completion fence. The
+missing callback makes that progress invisible to hangcheck. [A3xx
+submission code](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:33) |
 
-**Step 1.2**
-Record:
-- Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-- Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-  (author)
-- Signed-off-by: Tom Chung <chiahsuan.chung@amd.com> (display
-  maintainer)
-- Tested-by: Daniel Wheeler <daniel.wheeler@amd.com> (added when the
-  patch was applied; not on the original mailing-list copy)
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Link:, or Cc: stable. That absence is
-  expected for this review. Sasha Levin’s sign-off is ignored.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: The body only says “Use appropriate audio register fields.”
-There is no stack trace, no version range, and no user report. The
-failure mode named in the subject is audio test errors. The mechanism is
-the register-field list used to program HPO DP audio.
+| Step | Record |
+|---|---|
+| 2.1 | Record: One file, `drivers/gpu/drm/msm/adreno/a3xx_gpu.c`,
+**+18/−0**. The patch adds `a3xx_progress()` and one initializer in
+`a3xx_gpu_funcs`. |
+| 2.2 | Record: Hunk 1 reads the base and remaining size of each of the
+two indirect buffers, compares all four fields with the ring’s previous
+sample, then saves the current sample. Hunk 2 registers the callback.
+This changes the timer path when work is outstanding and the completion
+fence has stayed still. |
+| 2.3 | Record: This is a false-positive hang diagnosis. A3xx writes the
+fence after the draw commands, idle wait, and cache-flush event. With a
+stationary fence, the callback now gives the timer a second way to
+recognize useful work. [Fence emission](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:58) |
+| 2.4 | Record: All four fields of the existing `msm_cp_state` are
+initialized. The callback performs four MMIO reads, a comparison, and a
+per-ring state update. It adds no allocation, lock, or userspace
+interface. An identical sample can still miss work within a long
+command, and a changed sample can delay recognition of a genuine hang.
+The common code caps extensions at three. [State
+layout](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_ringbuffer.h:44) ·
+[Retry policy](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:639)
+|
 
-**Step 1.4**
-Record: This is a bug fix stated as a fix. It is not cleanup language
-hiding a change. It points the DCN 6.0 tables at the field list that
-includes `DP_STREAM_ENC_APG_CLOCK_EN`.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record |
+|---|---|
+| 3.1 | Record: Blame and the introducing diff trace fence-based A3xx
+recovery to `bd6f82d82894`, first included in v3.12. A306 support
+arrived in `de558cd2ae2e`, first included in v4.2. The optional progress
+hook arrived in `d73b1d02de08`, first included in v6.2, with an A6xx
+implementation. Blame on the present A3xx table points to
+`491fadb2b818`, which moved the table. These dates establish code
+history; the first release to exhibit the exact Piglit failure is
+unverified. |
+| 3.2 | Record: No `Fixes` trailer to follow. Direct inspection and
+ancestry checks confirmed that the initial hangcheck, A306 support, and
+shared progress mechanism are all in local `HEAD`. |
+| 3.3 | Record: Recent A3xx changes include the VBIF halt-mask fix
+`bb27b9774221` and suspend handling `be0e82b8e0c9`. Neither supplies
+hangcheck progress detection. The candidate belongs to a series with
+independent A2xx and A5xx changes. |
+| 3.4 | Record: Dmitry Baryshkov has recent MSM and Adreno
+contributions, including both sibling patches. Local `MAINTAINERS` lists
+him as a Qualcomm display maintainer and Rob Clark, the final signatory,
+as the Adreno GPU maintainer. [Maintainer entries](/home/sasha/linux-
+cve/MAINTAINERS:8278) |
+| 3.5 | Record: The callback slot, per-ring state, retry policy, and
+four register definitions all exist locally. Neither sibling introduces
+a symbol used by A3xx. The candidate stands alone. |
 
-**Step 2.1**
-Record: One file,
-`drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, two
-lines replaced. Functions are the static initializers `hpo_dp_se_shift`
-and `hpo_dp_se_mask`. Scope is a single-file surgical change.
+### Phase 4 — Mailing list and external research
 
-**Step 2.2**
-Record: Both hunks switch `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST` to
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` for the shift and the mask. The
-DCN 4.2 list is the DCN 3.1 list plus one designated initializer:
+| Step | Record |
+|---|---|
+| 4.1 | Record: `b4 dig` matched the commit by patch ID. It found v1 on
+September 27 and v2 on September 30. Both A3xx diffs have the same patch
+ID as the commit. The v2 change was the addition of A2xx to the series.
+I found no A3xx objection, NAK, stable nomination, or later revision in
+the retrieved discussion. [A3xx
+submission](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/) · [v2 cover
+letter](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/) |
+| 4.2 | Record: `b4 dig -w` confirmed recipients included Rob Clark,
+Sean Paul, Konrad Dybcio, Akhil P Oommen, and the `linux-arm-msm`, `dri-
+devel`, `freedreno`, and `linux-kernel` lists. Clark signed the commit.
+The thread contains no independent A3xx review or test endorsement. |
+| 4.3 | Record: The original submission and Patchwork contain the
+author’s repeatable A306 measurements. Searching the archive by workload
+and GPU returned the series. I found no separate A3xx bug report or
+count of affected users. [Patchwork
+report](https://patchwork.freedesktop.org/patch/757301/) |
+| 4.4 | Record: A3xx is v2 patch 2/3. Patch 1 changes A2xx and patch 3
+changes A5xx. The reply reporting persistent SDM660 hangs was on the
+A5xx patch. It supplies no adverse A3xx test result. [A5xx
+discussion](https://lore.kernel.org/all/41bbbfda-
+de3c-4ecd-87f5-cc784fd6483a@mainlining.org/) |
+| 4.5 | Record: Stable-list searches by subject and workload returned
+HTTP 403/404 through the archive interfaces. A web search found no
+corroborating result. Stable-specific discussion remains **unverified**
+and carries no weight in the recommendation. |
 
-```214:216:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.h
-#define DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh)\
-        DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh),\
-        SE_SF(DP_STREAM_ENC0_DP_STREAM_ENC_AUDIO_CONTROL,
-DP_STREAM_ENC_APG_CLOCK_EN, mask_sh)
-```
+### Phase 5 — Code semantics and reachability
 
-`SE_SF` is a designated initializer (`.field_name =
-reg__field__SHIFT/MASK`), so the extra member lands on
-`DP_STREAM_ENC_APG_CLOCK_EN`. Before the change that member stays 0
-because it is omitted from a static const initializer. After the change
-it is shift 8 / mask `0x100`, which is the value in
-`dcn_6_0_0_sh_mask.h`.
+| Step | Record |
+|---|---|
+| 5.1 | Record: `a3xx_progress()` is the only new function. Its only
+registration is `.base.progress` in `a3xx_gpu_funcs`. |
+| 5.2 | Record: `hangcheck_handler()` calls `made_progress()` when the
+completed fence is unchanged and behind the last submitted fence.
+`made_progress()` invokes the callback if the retry budget permits. A3xx
+initializes one ring, and `adreno_active_ring()` returns ring zero.
+[Hangcheck caller](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Active
+ring](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:710)
+|
+| 5.3 | Record: `gpu_read()` uses `readl()` for each register.
+`memcmp()` checks the snapshot, and assignment preserves it for the next
+timer expiry. The ring starts zero-initialized. [MMIO
+accessor](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.h:654) ·
+[Ring allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:82) |
+| 5.4 | Record: The ordinary `MSM_GEM_SUBMIT` ioctl queues a scheduler
+job. `msm_job_run()` calls `msm_gpu_submit()`, which submits the
+commands and arms hangcheck. The ioctl has `DRM_RENDER_ALLOW`, so an
+unprivileged process with render-node access can reach this path. [Ioctl
+registration](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_drv.c:804) ·
+[Scheduler callback](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) · [Timer
+arming](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:829) |
+| 5.5 | Record: Local A6xx code already compares the same four logical
+quantities. It also adjusts for prefetched data. The A3xx hardware
+initialization documents 32-byte and 64-byte queues for IB1 and IB2 on
+the A306 path, consistent with the author’s sampling rationale. [A6xx
+implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) · [A3xx queue
+setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:338)
+|
 
-**Step 2.3**
-Record: Logic/correctness fix for hardware register programming.
-`dcn31_hpo_dp_stream_enc_audio_setup()` only enables the APG clock when
-the mask is non-zero:
+### Phase 6 — Local applicability
 
-```643:647:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.c
-        if (enc3->hpo_se_mask->DP_STREAM_ENC_APG_CLOCK_EN) {
-                /*enable apg clk*/
-                REG_UPDATE(DP_STREAM_ENC_AUDIO_CONTROL,
-                                DP_STREAM_ENC_APG_CLOCK_EN, 1);
-        }
-```
+| Step | Record |
+|---|---|
+| 6.1 | Record: `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138e`, corroborated by the Makefile. Its A3xx function table
+ends after `.get_rptr`, and its shared hangcheck returns false for a
+missing progress callback. The faulty path exists here. [Local function
+table](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:617)
+|
+| 6.2 | Record: Local `a3xx_gpu.c` and the candidate’s parent have the
+identical blob `f672abd5e15e`. `git apply --check --index` passed. The
+patched object built against this tree with ARM64 defconfig and
+`CONFIG_DRM_MSM=m`. No backport adjustments are required. |
+| 6.3 | Record: Path-limited history and direct inspection found no
+equivalent A3xx fix. The shared progress support is present, but A3xx
+currently leaves its callback empty. |
 
-DCN 6.0 builds that encoder in `dcn60_hpo_dp_stream_encoder_create()`
-and passes `&hpo_dp_se_shift` / `&hpo_dp_se_mask`. With the DCN 3.1 list
-the check fails and the clock bit is never written. The same bit is
-already programmed on the DCN 6.0 HDMI FRL path
-(`HDMI_STREAM_ENC_APG_CLOCK_EN`) and the DIO path (`APG_CLOCK_ENABLE`).
-DCN 4.2 and DCN 4.2B resource files in this tree already use the DCN 4.2
-list.
+### Phase 7 — Subsystem context
 
-**Step 2.4**
-Record: The fix is obviously correct and minimal. It adds no fields
-beyond the one bit the DCN 6.0 register header already defines, and it
-does not change any other ASIC. Regression risk is low: the write is a
-single-field read-modify-write, gated by the same mask check DCN 4.2
-already relies on.
+| Step | Record |
+|---|---|
+| 7.1 | Record: **PERIPHERAL**, in the requested classification. The
+changed table belongs to the Qualcomm Adreno A3xx GPU driver. All
+entries in the local A3xx catalogue use that table. [A3xx
+catalogue](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_catalog.c:11) |
+| 7.2 | Record: MSM is actively maintained. The 20 most recent local MSM
+commits include GPU power-management, display, and A306-specific fixes.
+The A3xx file history separately establishes the longstanding hangcheck
+behavior. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1**
-Record: `git blame` attributes lines 374–380 of `dcn60_resource.c` to
-`7f7d7ea1fa515` (“drm/amd/display: Add new sources for DCN6”, Aurabindo
-Pillai, 2026-08-06). `git name-rev` places that commit at
-`v7.3-rc1~102^2~6^2~67`. The APG-clock check was added in
-`e56e3cff2a1bb2` (“drm/amd/display: Sync dcn42 with DC 3.2.373”,
-2026-03-11). The `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` macro was added
-in `6b2dd7d37badd` (“drm/amd/display: Enable dcn42 DC”, 2026-02-23). All
-three are ancestors of HEAD.
+| Step | Record |
+|---|---|
+| 8.1 | Record: The affected population is users of supported A3xx GPUs
+with MSM DRM enabled. The reproduced hardware is A306. Broader A3xx
+hardware testing is unverified. |
+| 8.2 | Record: The trigger is a valid submission that remains
+outstanding across a hangcheck observation while its completion fence
+stays unchanged. The author saw it on every run of the named test. Its
+frequency in other workloads is unknown. Ordinary render-node access
+suffices. |
+| 8.3 | Record: **HIGH for the affected workload.** A false diagnosis
+can reset the GPU and retire the still-running submission. The author
+observed interrupted graphics work. The evidence establishes a device-
+level failure, with no reported system panic or security impact. [A3xx
+reset](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:362)
+· [Recovery and retirement](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:537) |
+| 8.4 | Record: **High benefit on the reproduced workload, low
+regression risk.** The existing policy halves the nominal 500 ms period
+when a callback is installed and permits three progress extensions.
+Timer scheduling rounds expiry upward, so those values are not exact
+wall-clock deadlines. A stationary sample still sends a pending
+submission to recovery. [Period and retry constants](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.h:237) · [Timer
+setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916) |
 
-**Step 3.2**
-Record: No Fixes: tag. The buggy tables were introduced with the DCN 6.0
-resource file itself, which copied the DCN 3.1 list.
+### Phase 9 — Stable rules and synthesis
 
-**Step 3.3**
-Record: Recent history of the file is the DCN 6.0 import, FFE defaults,
-color-manager migration, and a treewide `kmalloc_obj()` refresh. Nothing
-else in this tree corrects these two initializers. The mailing-list copy
-is `[PATCH 03/34]` of the 10 Aug 2026 DC series. The other patches in
-that series touch different bugs (GPUVM, HPD, FRL, KUnit). This patch
-does not depend on them.
+**9.1 Record:** The case for backporting rests on a reproducible false
+reset, measured hardware progress, the verified local recovery path, an
+exact source match, a successful ARM64 build, and bounded retries. The
+residual risks are delayed detection of a real hang and incomplete
+coverage of work that leaves the sampled registers stationary. An end-
+to-end patched A306 result, testing on other A3xx models, and stable-
+list discussion remain unverified.
 
-**Step 3.4**
-Record: Sridevi Arvindekar has earlier display commits in this tree (HPO
-link-encoder count, cursor, test crash on power gating). The patch was
-reviewed by Dillon Varone and applied through Tom Chung and Alex
-Deucher.
+**9.2 Record:** Assessment against the requested criteria and the
+checkout’s [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
 
-**Step 3.5**
-Record: No prerequisite commit is missing. The macro, the struct field,
-the audio-setup check, and the DCN 6.0.0 shift/mask symbols are all in
-this tree. The change applies to the current lines as written.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | A306 measurements validate
+the signal. A local test exercised the exact callback and retry logic
+with simulated register reads. The patched ARM64 object compiled.
+Hardware validation is limited as described above. |
+| Fixes a real user-visible bug | **PASS** | A valid Piglit submission
+reset on every reported run and completed with a longer timeout. |
+| Important issue | **PASS** | Recovery resets the GPU and retires
+legitimate work. |
+| Small and contained | **PASS** | 18 additions, one driver file, two
+hunks. |
+| No new feature or API | **PASS** | Implements an existing internal
+callback to correct recovery behavior. |
+| Applies to this tree | **PASS** | Identical preimage, clean apply
+check, successful target-object build. |
 
-## Phase 4: Mailing list
+**9.3 Record:** No exception is needed. This qualifies as a driver
+correctness fix under the ordinary stable rules.
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` cannot
-be used. The submission is https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149876.html (`[PATCH 03/34]`, 5 Aug 2026, from Sridevi
-Arvindekar via Tom Chung). The diff matches the candidate exactly. The
-cover letter (https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149874.html) lists it under “Fixes on … audio tests”.
-The next archive message is the following patch, so there is no on-list
-reply, NAK, or revision. It was later included in the amd-drm-next-7.4
-pull of 10 Sep 2026 (https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html) under “Audio fixes”.
+**9.4 Record:** The verified loss of valid GPU work outweighs the
+bounded change in hang-detection timing on this checkout.
 
-**Step 4.2**
-Record: Sent to amd-gfx. Reviewed-by Dillon Varone; Signed-off-by Tom
-Chung and, at apply time, Alex Deucher. Daniel Wheeler is on the cover-
-letter Cc and is the Tested-by on the applied commit.
+### Verification
 
-**Step 4.3**
-Record: No external bug report, syzbot report, or bugzilla link. The
-only stated symptom is AMD’s audio tests. The code path is also the
-normal modeset path, not only the CTS harness.
-
-**Step 4.4**
-Record: Standalone inside a 34-patch DC drop. No other patch in that
-series is required for this field list to work.
-
-**Step 4.5**
-Record: lore.kernel.org/stable is behind an anti-bot challenge and could
-not be searched. Nothing in the amd-gfx submission nominates or rejects
-stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified objects are `hpo_dp_se_shift` and `hpo_dp_se_mask`. The
-behavior change is inside `dcn31_hpo_dp_stream_enc_audio_setup()`.
-
-**Step 5.2**
-Record: `dp_audio_setup` is `dcn31_hpo_dp_stream_enc_audio_setup`.
-Callers of that function pointer:
-- `setup_hpo_dp_audio_output()` in `link_hwss_hpo_dp.c`, installed for
-  HPO DP and HPO fixed-VS/PE-retimer DP.
-- That hook is called from `dcn60_apply_single_controller_ctx_to_hw()`
-  whenever `pipe_ctx->stream_res.audio != NULL`.
-- The same hook is also used by the DP CTS harness in `link_dp_cts.c`.
-`dcn60_init.c` wires `apply_single_controller_ctx_to_hw` to the DCN 6.0
-function, and that function calls itself from the DCN 6.0 apply path.
-This runs on a normal modeset that carries audio.
-
-**Step 5.3**
-Record: The setup function programs `DP_STREAM_ENC_AUDIO_CONTROL` (input
-mux, and the APG clock when the mask is set) and then calls
-`apg->funcs->se_audio_setup()`.
-
-**Step 5.4**
-Record: Reachable from userspace. Attaching audio to a DisplayPort
-stream on a DCN 6.0 GPU (`AMDGPU_FAMILY_GC_13_0_1`, `DCN_VERSION_6_0` in
-`dc_resource.c`) that is using an HPO DP encoder takes this path. DCN
-6.0 creates four HPO DP stream encoders. Standard 8b/10b DP uses the DIO
-encoder, which already enables its own APG clock. The broken path is HPO
-DP (128b/132b).
-
-**Step 5.5**
-Record: DCN 4.2 and DCN 4.2B already use
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST`. Older DCN 3.x/4.01 resource
-files correctly keep the DCN 3.1 list because those ASICs do not have
-this bit in the same way; the mask stays 0 and the write is skipped. DCN
-6.0 is the only resource file that has the bit in its register header
-and still uses the DCN 3.1 list.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy initializers are at lines
-374–380 of `dcn60_resource.c`. The bug arrived with DCN 6.0 in v7.3-rc1
-and is still unfixed at 7.3.6.
-
-**Step 6.2**
-Record: Clean apply. The surrounding lines match the submitted patch.
-The required macro and `dcn_6_0_0_sh_mask.h` symbols are already
-included by this file.
-
-**Step 6.3**
-Record: `git log --grep="audio test" -- drivers/gpu/drm/amd/display`
-finds only an older “add automated audio test support” commit. No
-alternative fix for these two initializers is in this tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM AMD display, DCN 6.0 resource tables. Criticality is
-IMPORTANT for users of that GPU, peripheral relative to the whole
-kernel. It is not staging.
-
-**Step 7.2**
-Record: DCN 6.0 was added in this series and is still receiving fixes
-(clkmgr, GPUVM, bandwidth). The wrong field list is an omission in that
-initial bring-up, not a bug in long-stable code.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. Affected users are those with
-`AMDGPU_FAMILY_GC_13_0_1` / DCN 6.0 (`DCN6_VARIANT*` in `dal_asic_id.h`)
-driving audio over an HPO DisplayPort link. Other DCN versions are
-unchanged.
-
-**Step 8.2**
-Record: Trigger is a modeset that attaches audio to an HPO DP stream,
-including the DP link-compliance audio tests named in the subject. It is
-not a race and not reachable by an unprivileged user who does not
-already control the display configuration. It happens on every such
-modeset, not only under stress.
-
-**Step 8.3**
-Record: The APG clock-enable bit stays clear, so the audio packet
-generator clock is not turned on for that encoder. HDMI FRL and DIO on
-the same ASIC explicitly set the analogous bit, and the HPO DP code’s
-own comment is “enable apg clk”. Failure mode is broken or non-compliant
-DisplayPort audio, not a panic. Severity is HIGH for that hardware path
-and MEDIUM against the stable tree as a whole.
-
-**Step 8.4**
-Record: Benefit is restoring a user-visible audio function on hardware
-this tree already supports. Risk is very low: two initializer lines, one
-extra bit that the register header and the existing consumer already
-understand, no API or behavior change for any other chip. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real functional bug on a path this tree ships; the hardware bit
-exists; the consumer already knows what to do when the mask is set;
-sibling ASICs in this tree already use the corrected list; two lines;
-maintainer sign-off and AMD test sign-off; clean apply.
-Against: limited to DCN 6.0 HPO DP audio; not a crash, leak, or security
-bug; the commit message does not describe the mechanism; no stable
-nomination was found.
-Unresolved: lore stable-list search was blocked. That does not change
-the code evidence.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same initializer DCN 4.2 already
-   uses; Tested-by Daniel Wheeler on the applied commit.
-2. Fixes a real bug that affects users? PASS. HPO DP audio setup on DCN
-   6.0 never enables the APG clock.
-3. Important issue? PASS. User-visible audio failure on a supported
-   GPU’s high-speed DP path. Not a crash or CVE.
-4. Small and contained? PASS. Two lines, one file.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. Lines and symbols match v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as an ordinary small hardware-programming bug
-fix.
-
-**Step 9.4**
-DCN 6.0 support in 7.3 programs every other audio clock enable it has,
-and leaves this one out because the stream-encoder tables were copied
-from DCN 3.1. Filling in `DP_STREAM_ENC_APG_CLOCK_EN` makes the existing
-audio-setup code do what it already does on DCN 4.2. That is worth
-backporting to this tree.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone, SOB
-  Sridevi Arvindekar / Tom Chung / Alex Deucher, Tested-by Daniel
-  Wheeler. No Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff is two substitutions in `hpo_dp_se_shift` and
-  `hpo_dp_se_mask`. `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` adds only
-  `DP_STREAM_ENC_APG_CLOCK_EN`.
-- [Phase 2] `dcn31_hpo_dp_stream_enc_audio_setup()` skips the clock
-  write when that mask is 0.
-- [Phase 2] `dcn_6_0_0_sh_mask.h` defines that field at shift `0x8`,
-  mask `0x00000100`. `dcn60_resource.c` includes that header.
-- [Phase 2] `dcn42_resource.c` and `dcn42b_resource.c` already use the
-  DCN 4.2 list. DCN 6.0 HDMI FRL and DIO paths already set their APG
-  clock bits.
-- [Phase 3] `git blame` on lines 374–380: `7f7d7ea1fa515`, ancestor of
-  HEAD, named `v7.3-rc1~102^2~6^2~67`.
-- [Phase 3] `git merge-base --is-ancestor` confirms `7f7d7ea1fa515` and
-  `e56e3cff2a1bb2` are in HEAD.
-- [Phase 4] Archive message 149876 is the original patch; diff matches.
-  Cover letter 149874. Applied in the 10 Sep 2026 amd-drm-next-7.4 pull.
-  No on-list replies between 149876 and 149877.
-- [Phase 4] `b4 dig` not run: the commit is not in this checkout.
-- [Phase 5] `dcn60_init.c` assigns `apply_single_controller_ctx_to_hw`
-  to `dcn60_apply_single_controller_ctx_to_hw`, which calls
-  `setup_audio_output` when audio is present. HPO DP’s hook calls
-  `dp_audio_setup`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Buggy lines still use
-  `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST`. No later commit in this file
-  replaces them.
-- [Phase 8] Failure mode is the APG clock left disabled on HPO DP audio
-  setup. Severity is broken audio on DCN 6.0, not an oops.
-- UNVERIFIED: stable-list discussion. lore.kernel.org returned an anti-
-  bot page.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream object by a path-limited subject search,
+confirmed it is reachable from the `v7.4-rc1` mainline tag, and read its
+complete message and trailers. |
+| 2 | Inspected both diff hunks and `--numstat`, the local CP state
+layout, all four XML register definitions, the A3xx fence emission, and
+the shared timer and recovery branches. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and read path-limited file, subsystem, and author histories.
+Checked maintainer roles against local `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
+and read both revisions and their replies. The v1, v2, and committed
+diffs share patch ID `d9ac33d724098665851547706fc16f7790c1522b`. Direct
+web access failed for some archive URLs. `b4` recovered the thread, and
+the Patchwork page and API 1.0 confirmed the submission. Direct and
+list-filtered stable searches remained inconclusive. |
+| 5 | Semcode was unavailable. Traced the ioctl, scheduler, submit,
+timer, progress, and recovery calls in source. Checked render
+permissions, MMIO access, zero-initialized ring storage, and sibling
+implementations. A local test passed for a missing callback, zero state,
+changes to each individual register, identical samples, and exhaustion
+of the three-retry budget. |
+| 6 | Checked the tag, Makefile, local file history, blob identity, and
+`git apply --check --index`. An initial compile using stale in-tree
+build products failed. A fresh isolated ARM64 build succeeded after
+supplying the kernel build inputs. `file` identified the AArch64 object,
+`nm` confirmed `a3xx_progress`, and the compiled source hash matched the
+candidate. Tracked MSM sources still matched `HEAD`. |
+| 7 | Inspected the A3xx catalogue, driver Kconfig and Makefile,
+maintainer entries, and 20 recent path-limited MSM commits. |
+| 8 | Cross-checked the author’s A306 observations against fence
+emission, render access, recovery retirement, retry limits, and timer
+rounding. No `/dev/dri` device was available for a local Piglit run. |
+| 9 | Checked the local stable rules against the upstream diff, target
+tree, build, and functional-test evidence. Neither presumed selection
+status nor unverified mailing-list history entered the decision. |
 
 **YES**
 
- .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/adreno/a3xx_gpu.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-index d091ea55cb5d3..e22a6b638a9da 100644
---- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-@@ -372,11 +372,11 @@ static const struct dcn30_hpo_frl_link_encoder_mask hpo_le_mask = {
- static struct dcn31_hpo_dp_stream_encoder_registers hpo_dp_stream_enc_regs[4];
+diff --git a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+index f672abd5e15e4..160d302e16a3e 100644
+--- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+@@ -540,6 +540,23 @@ static u32 a3xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
  
- static const struct dcn31_hpo_dp_stream_encoder_shift hpo_dp_se_shift = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
++static bool a3xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read(gpu, REG_AXXX_CP_IB1_BASE),
++		.ib2_base = gpu_read(gpu, REG_AXXX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_AXXX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_AXXX_CP_IB2_BUFSZ),
++	};
++	bool progress;
++
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state));
++
++	ring->last_cp_state = cp_state;
++
++	return progress;
++}
++
+ static struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a3xx_gpu *a3xx_gpu = NULL;
+@@ -634,6 +651,7 @@ const struct adreno_gpu_funcs a3xx_gpu_funcs = {
+ 		.gpu_state_put = adreno_gpu_state_put,
+ 		.create_vm = adreno_create_vm,
+ 		.get_rptr = a3xx_get_rptr,
++		.progress = a3xx_progress,
+ 	},
+ 	.init = a3xx_gpu_init,
  };
- 
- static const struct dcn31_hpo_dp_stream_encoder_mask hpo_dp_se_mask = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
- };
- 
- #define hpo_dp_link_encoder_reg_init(id)\
 -- 
 2.53.0
 
