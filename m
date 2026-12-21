@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD88606A334
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9690D60A263A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSiMcqh6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqIwhZ9S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A27D110F7B3;
-	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5308F10F7B3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B9BCB10F80F;
+	Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 491D410F7E6
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 077F244F79;
- Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B464F1F00AE9;
- Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5DD6D600BC;
+ Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F471F000DD;
+ Mon, 21 Dec 2026 17:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873230;
- bh=PVZIc3PsFBn300g9PpkNfSdmTarOeevp5xat3fcOkAU=;
+ s=k20260515; t=1797873235;
+ bh=T4s5CV7ZHWS3ZciffCl3XBC5OvIsne0zAPraxuy3Kl8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=SSiMcqh6cqwOTugk06804Ib2b2d7Pb1B/Bk/6k18pPJ/XQfCeX7K6x3QwlUdw5j5I
- Mw+9HmS/F+D5q+FU8Cc5MQDGgqGv8wZHe2wfyauyIASjl6PDrKomrGzExpzEZLcMww
- Y0F/Z0fSUiJO7UaZ5Iu47T23asd21FMTKBvezSqQHVEpj9gpeYCBi+PIUe7llk9dJD
- urhHR78ImolsCzsKQWLPDTmWV36Zkv4nYY0rOAjLBLKJleIk0wEs3LVt8mDrY6ylrt
- M2sk+ZOWS/00JXYv+7BbmrUUBSr9S3vDrVzVrVgjwp7BgQb4/DXI6q6xU2RJn3sY0g
- Q6M31rKZ9aheg==
+ b=LqIwhZ9SZRZ6uEt8GCh5qjUEbwKgezaE5jsJO5lbkFH/trq0k4YRBZ0pr728N4xqv
+ 45xFE51r0sLo6G7eGTeva5GTzqdxG78H3XmvFly76IE9WDBUOK6K5ozazksAgGQ+qu
+ WJ25Qyck5JyaYAUbyzKXqy4DNBbLQhZvG/XM73cHJRbIRdAeT44K4ZUOTwy3WG9ORw
+ 6KZdOK0Wlx0+BJai7L14PgGbM44KUVMLAqmjZ2LVRLjxCd2rRlSz5AKOPZzETMxIfJ
+ HoUphX/g6dLozy7Wm97pOny5CA2pPFGWGPPetk7ZRA1422W5e8LYin2MtEgFL3OX0W
+ +xP9fOr0FQ13Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jasper Korten <jja2000@gmail.com>, Luca Weiss <luca.weiss@fairphone.com>,
- Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
- thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add AUO B140HAN04.0 panel
- entry
-Date: Mon, 21 Dec 2026 11:48:54 -0500
-Message-ID: <20261221171316.1184659-19-sashal@kernel.org>
+Cc: jiawen <1298662399@qq.com>, Inki Dae <inki.dae@samsung.com>,
+ Sasha Levin <sashal@kernel.org>, sw0312.kim@samsung.com,
+ kyungmin.park@samsung.com, airlied@gmail.com, daniel@ffwll.ch,
+ krzysztof.kozlowski@linaro.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/exynos: fimd: fix clock leak on resume
+ error path
+Date: Mon, 21 Dec 2026 11:48:56 -0500
+Message-ID: <20261221171316.1184659-21-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -46,7 +48,6 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,216 +67,199 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jasper Korten <jja2000@gmail.com>
+From: jiawen <1298662399@qq.com>
 
-[ Upstream commit 9125232bc2a5020710db1eadd21973757f740648 ]
+[ Upstream commit d04392ce52d33bce4d532bd8b965151ed4ce8670 ]
 
-Add an entry for the B140HAN04.0 eDP panel. It is found on the Samsung
-Galaxy Book2 Go.
+exynos_fimd_resume() can fail when clk_prepare_enable() succeeds for
+bus_clk but fails for lcd_clk. The function returns the error without
+disabling bus_clk, leaving it prepared and enabled.
 
-$ edid-decode /sys/class/drm/card0-eDP-1/edid
+Disable bus_clk before returning the error to keep the clock state
+balanced.
 
-00 ff ff ff ff ff ff 00 06 af a9 65 00 00 00 00
-28 20 01 04 a5 1f 11 78 02 9b 85 92 56 59 90 29
-20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 14 37 80 b8 70 38 24 40 10 10
-3e 00 35 ae 10 00 00 18 00 00 00 0f 00 00 00 00
-00 00 00 00 00 00 00 00 00 20 00 00 00 fe 00 41
-55 4f 0a 20 20 20 20 20 20 20 20 20 00 00 00 fe
-00 42 31 34 30 48 41 4e 30 34 2e 30 20 0a 00 ed
-
-Signed-off-by: Jasper Korten <jja2000@gmail.com>
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20261012-book2go-v1-1-7188e7ea7a15@fairphone.com
+Signed-off-by: jiawen <1298662399@qq.com>
+Signed-off-by: Inki Dae <inki.dae@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It is a one-line panel ID
-addition to an existing driver: no risk, and a real but small benefit.
+Two things decide this. The fix is a one-line error-path unwind that the
+exynos DRM maintainer explicitly confirmed. The bug itself is real but
+minor: one clock is left enabled after a failure that rarely happens. I
+recommend YES.
 
-## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem `drm/panel-edp`; verb "Add". The commit
-  adds a timing-table entry for the AUO B140HAN04.0 eDP panel.
-- **1.2 Tags.** Signed-off-by Jasper Korten (author), Signed-off-by Luca
-  Weiss (who submitted it), Reviewed-by and Signed-off-by Douglas
-  Anderson, Link to the lore thread. There are no Reported-by, Fixes or
-  Cc: stable tags.
-- **1.3 Body.** The panel ships in the Samsung Galaxy Book2 Go. The EDID
-  dump in the message gives manufacturer bytes `06 af` (AUO) and product
-  bytes `a9 65`, which is 0x65a9 little-endian. That matches the new
-  entry. The body describes no failure mode.
-- **1.4 Hidden fix?** Not a disguised fix. It is a hardware-enablement
-  table entry. Without it the driver still works, but it fires a
-  `WARN_ON` and falls back to conservative timings (Phase 2).
+## Phase 1: Commit message forensics
+- **1.1** Subsystem `drm/exynos: fimd`; verb "fix"; intent: drop the
+  `bus_clk` enable when enabling `lcd_clk` fails in
+  `exynos_fimd_resume()`.
+  Record: [drm/exynos fimd] [fix] [clock refcount leak on the resume
+  error path]
+- **1.2** Tags: the author's SoB (jiawen) and the maintainer's SoB (Inki
+  Dae). There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or
+  Link: tag.
+  Record: the maintainer's SoB is the only endorsement tag.
+- **1.3** The message says that if `clk_prepare_enable(bus_clk)`
+  succeeds and `clk_prepare_enable(lcd_clk)` fails, the function returns
+  with `bus_clk` still prepared and enabled. No crash trace and no
+  affected versions are given.
+  Record: [unbalanced clock enable/prepare count] [clock left on] [no
+  version info]
+- **1.4** This is an explicit fix, not one hidden behind cleanup
+  wording.
+  Record: an error-path resource-leak fix.
 
 ## Phase 2: Diff analysis
-
-- **2.1 Scope.** One line added in `drivers/gpu/drm/panel/panel-edp.c`,
-  in the static `edp_panels[]` table: `EDP_PANEL_ENTRY('A','U','O',0x65a
-  9,&delay_200_500_e50,"B140HAN04.0")`.
-- **2.2 Behaviour change.**
-  - Before: in `generic_edp_panel_probe()`, `find_edp_panel()` finds no
-    match. The driver hits `WARN_ON(!panel->detected_panel)` (a
-    backtrace), logs "Unknown panel AUO 0x65a9, using conservative
-    timings", and sets unprepare to 2000 ms and enable to 200 ms.
-  - After: the panel is recognised and uses the standard
-    `delay_200_500_e50` timings.
-- **2.3 Category.** Device ID / hardware table entry.
-- **2.4 Quality.** Obviously correct. The only matching criterion is AUO
-  product ID 0x65a9, and there is no existing 0x65a9 entry. Only this
-  exact panel is affected. One caveat from review: the timings were
-  copied from neighbouring AUO entries rather than taken from a
-  datasheet. The reviewer accepted that.
+- **2.1** One file, `drivers/gpu/drm/exynos/exynos_drm_fimd.c`, gains
+  one line (+1/-0) inside `exynos_fimd_resume()`.
+  Record: a surgical, single-function change.
+- **2.2** Before: when `lcd_clk` fails to enable, the function returns
+  the error and `bus_clk` stays enabled. After: it calls
+  `clk_disable_unprepare(bus_clk)` first, then returns.
+- **2.3** Category (a), an error-path resource leak. The current tree's
+  `rpm_resume()` (`drivers/base/power/runtime.c:943-947`) puts the
+  device back to `RPM_SUSPENDED` when resume fails. It does not set
+  `runtime_error`; that only happens on the suspend failure path at line
+  756. A later `pm_runtime_resume_and_get()` therefore calls
+  `exynos_fimd_resume()` again, and `bus_clk`'s enable count becomes 2.
+  `exynos_fimd_suspend()` (lines 1304-1305) disables it only once, so
+  the clock stays on for good.
+  Record: a clock enable/prepare refcount leak that leaves `bus_clk`
+  permanently on.
+- **2.4** The fix mirrors exactly what the suspend callback does. The
+  sibling `exynos7_decon_resume()` already unwinds its clocks with
+  gotos.
+  Record: obviously correct; regression risk is close to zero.
 
 ## Phase 3: Git history
-
-- **3.1 Blame.** The table and the generic `edp-panel` probe have been
-  in place for years. The neighbouring AUO 0x403d "B140HAN04.0" line
-  dates from 4d53cf8147950 (2023). There is no buggy commit as such.
-- **3.2 Fixes tag.** None, as expected for a table entry.
-- **3.3 File history.** Mainline v7.2..v7.3 took several similar entries
-  for this file (BOE NE140QDM-NX2, CMN N116BCP-EA2, Sharp LQ120P1JX51).
-  The commit itself is self-contained.
-- **3.4 People.** Author Jasper Korten and submitter Luca Weiss work on
-  postmarketOS / Qualcomm laptop support. Douglas Anderson, who reviewed
-  and applied it, maintains panel-edp.
-- **3.5 Dependencies.** None. It uses the existing macro and the
-  existing `delay_200_500_e50`.
+- **3.1** `git blame`: the function body comes from `415719768fdb0`
+  ("drm/exynos: add pm_runtime to FIMD", 2015). `git describe
+  --contains` places it in the v4.4/v4.5 merge window. The only later
+  change is the `DRM_DEV_ERROR` reformat (`6f83d20838c09`, 2019).
+  Record: the bug has been present since about v4.4 and is in this tree.
+- **3.2** There is no Fixes: tag. The logical origin, `415719768fdb0`,
+  is an ancestor of HEAD (verified).
+- **3.3** The upstream commit is `d04392ce52d33`, contained in `drm-
+  next-2026-10-21`. Its neighbours in the exynos history are unrelated
+  (a vidi `memdup_user` change and a `fimd_trigger` offset type fix).
+  Record: standalone; no prerequisites.
+- **3.4** The author appears to be a first-time contributor. Inki Dae,
+  the exynos DRM maintainer, applied the patch.
+- **3.5** The patch uses only `clk_disable_unprepare()`, which already
+  exists here.
+  Record: no dependencies.
 
 ## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found the submission
+  (`tencent_989057BAD94EB58027BF7E9528F59A458608@qq.com`, 2026-08-18, v1
+  only). It also found an earlier, unapplied 2024 patch with the same
+  fix from Gaosheng Cui: "[PATCH -next 1/3] drm/exynos: Add missing
+  clk_disable_unprepare in exynos_fimd_resume".
+- **4.2** I fetched the thread with `lei`. Inki Dae replied: "The
+  analysis and the fix are correct. exynos_fimd_suspend() disables both
+  clocks, so leaving bus_clk enabled on this error path does leave the
+  refcount unbalanced... Merged."
+- **4.3** There is no bug report; the problem was found by code
+  inspection.
+- **4.4** The 2026 patch is not part of a series.
+- **4.5** Markus Elfring suggested adding Fixes:/Cc: stable tags, which
+  were not added. There are no NAKs.
 
-- **4.1 Thread.** `b4 dig` found v1 [PATCH 1/3] of the series "Support
-  for the Samsung Galaxy Book2 Go (SC7280)". The other two patches add
-  the dt-binding and the DTS. There is only one revision.
-  - Doug Anderson gave Reviewed-by and applied it to drm-misc-next.
-  - He asked whether the timings came from a datasheet. Luca said they
-    were copied from the surrounding entries.
-  - No NAKs and no stable discussion.
-- **4.2 Recipients.** The dri-devel and panel maintainers and the linux-
-  arm-msm and devicetree lists were included.
-- **4.3 Bug report.** None. It is a hardware-enablement submission.
-- **4.4 Series.** Patches 2/3 and 3/3 (binding and DTS) are separate.
-  The panel entry does not depend on them.
-- **4.5 Stable discussion.** None found in the thread.
+## Phase 5: Semantic analysis
+- **5.1** The only function modified is `exynos_fimd_resume()`.
+- **5.2** It is the runtime-resume callback, registered through
+  `DEFINE_RUNTIME_DEV_PM_OPS`. That macro also uses it on system resume
+  via `pm_runtime_force_resume`. Runtime-PM callers in the driver:
+  `fimd_atomic_enable` (line 950),
+  `fimd_enable_vblank`/`fimd_disable_vblank` and nearby paths (lines 372
+  and 1057).
+- **5.3** It calls `clk_prepare_enable()` on two clocks.
+- **5.4** The path is reachable from display enable and from system
+  resume. The failure needs `clk_prepare_enable(lcd_clk)` to fail, which
+  is uncommon.
+- **5.5** The sibling `exynos7_drm_decon.c` already unwinds correctly.
 
-## Phase 5: Code semantics
-
-- **5.1–5.3.** The entry is consumed by `find_edp_panel()`, called from
-  `generic_edp_panel_probe()` during probe of `edp-panel`-compatible
-  nodes on the DP AUX bus.
-- **5.4 Reachability.** Boot-time probe on DT-based machines with this
-  panel. It is not reachable from userspace.
-- **5.5 Similar patterns.** This is the routine pattern for this file;
-  many sibling entries have been added the same way.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1 Code present?** Yes. The table, the `WARN_ON` fallback and
-  `delay_200_500_e50` are all present, and 0x65a9 is absent. The
-  upstream commit 9125232bc2a50 is not in HEAD (it went in through drm-
-  next-2026-10-21).
-- **6.2 Applies?** `git apply --check` and `patch --dry-run` both
-  succeed cleanly.
-- **6.3 Already fixed?** No. There have been no panel-edp changes in
-  v7.3..v7.3.6.
-- **Caveat:** the Galaxy Book2 Go DTS (`sc7280-samsung-galaxy-
-  book2-go.dts`) is not in this tree, and was not in the linus-next ref
-  I checked. In 7.3.y the entry only helps users with an out-of-tree DT
-  for this laptop, or other machines using the same panel.
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6 (`git describe` plus the Makefile). The
+  buggy code is present at lines 1310-1332.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
+- **6.3** No equivalent fix is already in the tree.
 
 ## Phase 7: Subsystem
-
-- **7.1** DRM panel driver: peripheral, but widely used on
-  ARM/Chromebook/WoA laptops.
-- **7.2** Very active, with frequent table additions.
+- **7.1** A DRM driver for the Exynos display controller (FIMD), found
+  on Exynos4/5 SoCs and boards.
+  Record: PERIPHERAL.
+- **7.2** The driver is mature and receives low-volume maintenance.
 
 ## Phase 8: Impact and risk
-
-- **8.1 Who:** users with an AUO 0x65a9 panel on DT-based systems.
-- **8.2 Trigger:** every boot on that hardware.
-- **8.3 Severity:** LOW–MEDIUM.
-  - A `WARN_ON` backtrace on every boot, which would panic a system
-    running with `panic_on_warn`.
-  - Slower panel power sequencing (2 s unprepare, 200 ms enable).
-  - The display otherwise works.
-- **8.4 Risk/benefit:** the risk is close to zero, since only one panel
-  ID is affected and the change is a single data line. The benefit is
-  small but real, so the trade-off is favourable.
+- **8.1** Only Exynos FIMD hardware is affected.
+- **8.2** The failure requires `lcd_clk` to fail to enable during
+  resume, which is rare. Users cannot trigger it at will.
+- **8.3** When it happens, `bus_clk` stays permanently enabled, which
+  wastes power and leaves the clock refcount wrong.
+  Record: severity LOW-MEDIUM.
+- **8.4** Benefit is low-to-moderate. Risk is very low: one line, only
+  on an error path.
 
 ## Phase 9: Synthesis
-
-**For:**
-- It falls in the device-ID / hardware-table exception.
-- One line, data only.
-- Reviewed and applied by the subsystem maintainer.
-- Applies cleanly.
-- Removes a boot-time `WARN_ON` splat and the conservative-timing
-  fallback.
-
-**Against:**
-- No functional breakage without it.
-- The timings are copied from neighbouring entries, not from a
-  datasheet.
-- The machine's DTS is not in 7.3.y.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real issue: PASS (`WARN_ON` and suboptimal timings on real hardware).
-3. Importance: PASS through the device-ID exception, though it is not a
-   crash fix.
-4. Small: PASS (+1 line).
-5. No new API: PASS.
-6. Applies: PASS.
-
-**Exception category:** device/panel ID addition to an existing driver.
+- **For:** a real leak that has existed since v4.4; a one-line fix that
+  is obviously correct; the maintainer explicitly confirmed the
+  analysis; applies cleanly; no dependencies; the same fix was found
+  independently in 2024.
+- **Against:** the trigger is rare, and the consequence is a clock left
+  on, not a crash.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: borderline PASS. A resource leak on an error path; the
+     core keeps re-trying resume, so the clock can end up permanently
+     on.
+  4. Small: PASS (+1 line).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none.
 
 ## Verification
-- [Phase 1] Decoded the EDID: bytes 8–11 are `06 af a9 65`, giving AUO
-  and product 0x65a9, which matches the entry.
-- [Phase 2] Read `generic_edp_panel_probe()`: an unknown panel triggers
-  `WARN_ON`, `dev_warn` and `panel_edp_set_conservative_timings()`
-  (unprepare 2000 ms, enable 200 ms).
-- [Phase 2] `grep -c 0x65a9` returns 0, so there is no duplicate or
-  conflicting ID.
-- [Phase 3] `git show 9125232bc2a50`: one file, one line added. `git
-  describe --contains` gives drm-next-2026-10-21. `merge-base --is-
-  ancestor` shows it is not in HEAD.
-- [Phase 3] `git log v7.2..v7.3.6` on the file shows the precedent of
-  similar ID additions in mainline. There are none in v7.3..v7.3.6.
-- [Phase 4] `b4 dig -a`: single v1, patch 1/3 of the Galaxy Book2 Go
-  series. The saved mbox shows Doug Anderson's Reviewed-by and the
-  "pushed to drm-misc-next" note, plus Luca confirming the timings were
-  copied from nearby entries. No NAKs.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` and `patch
-  --dry-run` succeed.
-- [Phase 6] The Book2 Go DTS is absent from this tree and from the
-  an/linus-next ref.
-- UNVERIFIED: whether other shipping devices use AUO panel 0x65a9.
-- UNVERIFIED: whether the copied 50 ms enable delay is within the
-  panel's spec (no datasheet).
+- [Phase 1] Read the commit message: two SoBs, no other tags.
+- [Phase 2] The diff adds one `clk_disable_unprepare(ctx->bus_clk)` on
+  the `lcd_clk` failure path. Confirmed that suspend (lines 1304-1305)
+  disables both clocks.
+- [Phase 2] Read `drivers/base/power/runtime.c`: a failed resume resets
+  to `RPM_SUSPENDED` without setting `runtime_error` (line 756 is the
+  suspend path only), so resume can be called again.
+- [Phase 3] `git blame` points to `415719768fdb0` (2015, about v4.4), an
+  ancestor of HEAD.
+- [Phase 3] Upstream commit `d04392ce52d33` (`git describe --contains`:
+  `drm-next-2026-10-21~9^2`).
+- [Phase 4] `b4 dig -a` found the 2026 v1 patch and the earlier
+  unapplied 2024 duplicate from Gaosheng Cui.
+- [Phase 4] Read the thread via `lei`: Inki Dae confirmed the analysis
+  and merged; Markus Elfring suggested Fixes:/Cc: tags.
+- [Phase 5] `exynos7_decon_resume()` already unwinds its clocks
+  correctly.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` is
+  clean.
+- UNVERIFIED: how often `clk_prepare_enable(lcd_clk)` actually fails on
+  real Exynos boards (no reports found).
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index b9fe9a3c10fea..f83b93a1a414b 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -1987,6 +1987,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x635c, &delay_200_500_e50, "B116XAN06.3"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x639c, &delay_200_500_e50, "B140HAK02.7"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x643d, &delay_200_500_e50, "B140HAN06.4"),
-+	EDP_PANEL_ENTRY('A', 'U', 'O', 0x65a9, &delay_200_500_e50, "B140HAN04.0"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x67a8, &delay_200_500_e200, "B140XTK02.4"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x723c, &delay_200_500_e50, "B140XTN07.2"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x73aa, &delay_200_500_e50, "B116XTN02.3"),
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+index 695d3515d4218..dead68b517db1 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+@@ -1325,6 +1325,7 @@ static int exynos_fimd_resume(struct device *dev)
+ 		DRM_DEV_ERROR(dev,
+ 			      "Failed to prepare_enable the lcd clk [%d]\n",
+ 			      ret);
++		clk_disable_unprepare(ctx->bus_clk);
+ 		return ret;
+ 	}
+ 
 -- 
 2.53.0
 
