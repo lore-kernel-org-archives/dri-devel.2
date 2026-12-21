@@ -2,80 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41249606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072CD606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PIBiOm/V
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VQCo46Pk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A69BB10E399;
-	Mon, 21 Dec 2026 07:01:15 +0000 (UTC)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46E5D10EBF4
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:01:09 +0000 (UTC)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b542b4d7bcso1752200a91.0
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:01:09 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6186C10EB89;
+	Mon, 21 Dec 2026 07:01:26 +0000 (UTC)
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
+ [209.85.214.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1BB6A10EBF4
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:01:17 +0000 (UTC)
+Received: by mail-pl1-f178.google.com with SMTP id
+ d9443c01a7336-2f596345d15so6688155ad.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797836469; x=1798441269; darn=lists.freedesktop.org; 
+ t=1797836476; x=1798441276; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=C3imibtlKov0PQvp7bOIik3Lc9V7yXAZmq/aQ9SNbwE=;
- b=PIBiOm/VF4lxZh2CwJPRbk3J4WxictYSi7qzLYDh4LywlO6ktpZyChI3AvToXHIRYP
- 0fXNKAIVmsDXdXXVPL3hROdbcqJ0C6zhiHfT9+O7ePS2emqKlAwIiJ9mM3WNXqIQTvRE
- rCqkjuWh0LupZdk8aXRj5MX9AAppKIaz2BU0X7JQP8qRk5ELxpJwGQuXcDRJq+xwe3oa
- 7KECQBLr4LOYcXegnMqnYbphBrqcrEnJqKeTcw+Q3VTvEUA4ZTWYKLJfXzvbX3eJwz4H
- /prgtPLZ8/Soe8CzYSmy3FzzHa6i8tsqCI+4SeDk5E9Vs1iZjLCpp+Xp8SJFreI40CqH
- g05w==
+ bh=VBOTWU7v66qeqMfTnPDZRIuyEWga8NWCX7E/EZtY97A=;
+ b=VQCo46Pkar29JNrs2jIDUHmsAsqZ22nqIpEDatut3LRWoTeVkDPXrW8N8WmCggdimd
+ 7vKfpIorV9LBZIkbIco3AFQUzYdN/vK9EJxBQWmV/zbw/fo/kUdoaS3j9fHWrD59moSz
+ kZ0XVbhrKCFu3C59VppF+0vy0B+3g6CSgSGU+qjwF1s0iCAeNPAZUia/v3OeC8UwplKe
+ G4AGbjtXzCqsaWTzuN08hSt5c4GAzctNiVlq5p+WuGjOqZJvPYQJS0Z5WHkP21LyKy6h
+ k2zar1ZZfEyAWkVd9e9tPTSS+X/rP8iSStqNB+GJQDlCMDRGNWwNsbX+uYwGsOLoF0lK
+ C7lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797836469; x=1798441269;
+ d=1e100.net; s=20260707; t=1797836476; x=1798441276;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=C3imibtlKov0PQvp7bOIik3Lc9V7yXAZmq/aQ9SNbwE=;
- b=zdbRU8lR5zp/VrTv1GjCuAMmgey8TZLOE1v1mercEWtneL1L9yYsa747pYRQdDoy2y
- 9TaXMOY+1rVT4vcVLme/+Op3ZqS4noIqSWPFWq0CH/lbwi3nzv2lBQUl8dERH6yXY4DH
- mx8DhIqB635k3rdpnAF7MS5gGxxlPh0M/XvVtOcjFzRkvw/bK2ANUsk7Ae2P6j9n7HBO
- FgjdKKtxF5fEWiKa75ebR0jH7AnGLn2ks1CiBNztv27i06XJ96krWGZ4Eq7PHZ1ST1AF
- uYwyAtKEObEYj8NPVWrEZ3kE2wJ8sI5bYsrHbA8EsjhWyGYvNuHgVPGT4KwfhPhgGBQW
- nH1w==
+ bh=VBOTWU7v66qeqMfTnPDZRIuyEWga8NWCX7E/EZtY97A=;
+ b=hWpe6ABMyty9BYnNCAC5JVcVdLum7IVNth2tUtDJDeN7fOlZCLrIg2y4dJ1SydX7X1
+ dr3UiuQh/WONEw1LzPqB9cTqOX+pxYjHQhG3zCvCuQrRobOdaGj+wb1AifI/ZQ8wcnDJ
+ sB8G0oGuXcLrj0LxgqO0PQrkEKCkzMwt42mdYP4FGBIQtO5gUOHS1gwSzYEj7hSWBF9r
+ 4iOt/1RMCUrb8DhYaQt26RlAG4wPp9B8zSH+VRDuMiNuYXJ0+GI+lYphbJF1hHUID7e4
+ PfV7rOOE4vpUVxvtIsC3pTX1F7tZqOXMQoKtPK+IYyudgpdmApA1cvBhDR4EeHCaCVvB
+ 06+g==
 X-Forwarded-Encrypted: i=1;
- AL+hErEO/rUuZ7xk2YP4T2eYH7PFVlU4DdBt/Bu0EMub+GDHRLiIBzD6fN5jxjBsksoxd8Nly/KiwihTo30=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF8OnOpg6wpL+GRcydTOrYsdUYOVuylVW+2erljf7plLs+gkKzO
- Qhz+ITzUS7Pd593tpRT/9FCmuKZtDNh4Rz4dMLs+1Y+S66FTvqDkIRpdjWqVZH1Q1KM=
-X-Gm-Gg: AZFdTZfj+3JM8DPxogNeCtrSIG1PnVWLdGqfqulYK8Vjr9XBipEKoB9smD2KWJD5NsP
- /2i0lFrUxM/i/GriKkN8bwt7XiZCDuvEH4k2ik3ZdeLLRJjippBXH66CAqOcAiHeUNmLGvVczY8
- XYX8N9kOsHDPmtNvdDOk8nyxHzlt+IionsMjzWxN/MDswS+ILWhgtPJC6LtAiQwxL3i1FXaq0YL
- gfzcIx5DebBeHttJw3IFAH4GRubXd0V+sCxHdE3fqPoD6w0QKQj18uMjHdzo5r27nXqd5fHoIMl
- s22DLhlvZWxkE9XUmzWlmJZzCKmCmlaAURFh3vnUBISKcaoZrkzK+Gwb3NM0CBAonqf+63c9eu7
- ZZvW3mLvUGeMC1i5kf3buIznecuiJ5eW+ajPaJH3+hzxSDzu6iwld9N/KasRYnu9KsyA8xr1Jwy
- f7aI5h83+tlaxMxuS+EVeMg54cMMwzL68X7/YLOZCKOnENVtjJUWv9gZVtjXIik+G8uCfv5RxFb
- yOnAmJqgSgROCVpOZ7pdN4CL5xmtI/HYAb7ezfO3cKfHjg1mMV2kflOXVvFHzeiUFIT3qrgbotR
- Ui7drCJlfaFucS57AXOTnE5zfVm7yKP2hmHpG/q0O7Iemi+q8CqnfXckodToXJHhoCOYbfs16oc
- NRAQoTGjO
-X-Received: by 2002:a17:90b:1d51:b0:3b9:4813:a6ef with SMTP id
- 98e67ed59e1d1-3b9b388ebd7mr4848279a91.6.1797836468718; 
- Sun, 20 Dec 2026 23:01:08 -0800 (PST)
+ AL+hErEUVjb0ApHdPgHVx6UPv0xl/vi+xlMm9sdIpIakwt30QC1a3IubMIsouF2fTeoUlo4iBB6zrkGSDs0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uETBheXqbKhLoNQ5sUhi+estvY+Xbrd8kR5PuEBEMP0u5fHZWzY
+ Sd/1sKA0OlDsPOiTMAC/dTVWMUYaWDGCHoERdpU72caImfwBCJCmNwX0nyc2sghul8c=
+X-Gm-Gg: AZFdTZeIm13CypWak9aq9c6Ignb9ItQQ8STUnWixY5i8pU2sYnSR4mErl+sQaOceGpZ
+ ZIaeM0T0G5oM4krGZnkT2alMAIE+6uRv4Y7lm02peqceyuUctvbuAachzxYyMMz30mZEB6SsaQe
+ gGx52b6Bu40C1N4PABBtUNhQWhrpGrcBXnEoN30cWZaM49BpR3uWcd7aa5K/XSsimd6Nj+vh5UM
+ vE9rbf0pj4Zsro0m5sKI0gdMFOWlW3HAfUpw3ETJs4NFDGlctp2v35p6gY5gWwuM+4xobJB3otk
+ +YFqMI3Z60+d2nCfJxEjsvJn3cXVKIlFtEPa2OgxEfK4WD3gx781rJtObJYR/qEvxUlGcdrHc9G
+ 5W/Gad3M/B4R7tCaM+HY+boTkgUr0v39bujGF3StQbrrcTrN8jvSCSjva3+kEaDPu9HQut9SbBC
+ rjDl60nML5P2jhfmeoQ86euCmMOcwk1EvOAqHSuZUpcaKtxECo7Ji47HKSxGiguH19jGBQYAIr3
+ oBrr4W91f83dV+ER5+BpYe7FObYg1RFAeOZGmLFKODPxcEatzkSNTUMuzTMWPSgio0xE6bRmW0T
+ nkKkUjEne2UojZSEHvzMBUs5K4E5LNoXnysASySAqBTltNu4g1qe56yfCpW2q12RNfEWNOR2JoH
+ SJwP8Seyc
+X-Received: by 2002:a17:902:e5c1:b0:2f7:2bd5:6df5 with SMTP id
+ d9443c01a7336-2f72bd56f63mr21244725ad.47.1797836476265; 
+ Sun, 20 Dec 2026 23:01:16 -0800 (PST)
 Received: from zjn.huaqin.com ([103.117.77.128])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9afd23eb2sm9752185a91.1.2026.12.20.23.01.06
+ d9443c01a7336-2f58a1a0120sm38033865ad.2.2026.12.20.23.01.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 23:01:08 -0800 (PST)
+ Sun, 20 Dec 2026 23:01:15 -0800 (PST)
 From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 To: ville.syrjala@linux.intel.com,
 	sashiko-bot@kernel.org
 Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, cengjianeng@huaqin.corp-partner.google.com
-Subject: Re: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native mode
- for adaptive sync panels
-Date: Mon, 21 Dec 2026 15:01:00 +0800
-Message-Id: <20261221070100.2167026-1-cengjianeng@huaqin.corp-partner.google.com>
+Subject: Re: [PATCH v7 2/2] drm/i915/panel: anchor VRR on the highest vrefresh
+ mode of the panel
+Date: Mon, 21 Dec 2026 15:01:10 +0800
+Message-Id: <20261221070110.2167501-1-cengjianeng@huaqin.corp-partner.google.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-281040@kernel.org>
-References: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
- <sashiko-outbox-281040@kernel.org>
+In-Reply-To: <sashiko-outbox-281039@kernel.org>
+References: <e3e7d6a3164f0c616ad42e983927eda923cde4f1.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+ <sashiko-outbox-281039@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -99,27 +99,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Sashiko,
 
-Thanks for the review of v6 1/2. All three findings are valid, fixed as
-below:
+Thanks for the review of v6 2/2. Responses per finding:
 
-1. [Critical] uninitialized cur_mode in edid_fixup_preferred_max_vrefresh():
-   Fixed. cur_mode is now initialized to first before the first
-   list_for_each_entry_from() loop.
+1. [Medium] checking new crtc_state->inherited breaks BIOS fastboot:
+   Fixed. The anchor check now tests old_crtc_state->inherited instead of
+   crtc_state->inherited, like the other fastboot checks. Since
+   intel_atomic_check() clears inherited on the new state for every
+   non-internal commit before the panel compute runs, the old check was
+   always true on the first client commit after BIOS readout and forced a
+   full modeset.
 
-2. [Medium] missing cur_mode reset before the second loop:
-   Fixed. cur_mode is reset to first before the second
-   list_for_each_entry_from() loop, so modes between first and
-   preferred_mode are scanned again and a higher refresh rate
-   non-preferred mode listed before a lower refresh rate preferred mode
-   can be promoted.
+2. [Medium] mode_valid() anchor check ignores joiner, DSC, commit limits:
+   Acknowledged, no code change for now. This overlaps with the earlier
+   finding on atomic_check limits: the dynamic limits (joiner candidate
+   pipe availability, compressed link bandwidth, bw_constrained,
+   max_link_bpp_x16, global watermarks, CDCLK/DBUF) are not knowable at
+   fixed mode selection time, and reproducing intel_dp_compute_config()
+   feasibility in the anchor selection would be fragile. If the anchor
+   fails downstream, the commit fails the same way a user-requested
+   modeset at those timings would, and the next atomic attempt re-runs the
+   anchor selection. If this turns out to be a practical problem on the
+   quirked panels, a proper fix belongs in the eDP mode_valid/compute
+   path rather than in the anchor selection, and can be added on top.
 
-3. [Low] _drm_edid_connector_add_modes() scans pre-existing probed_modes:
-   Fixed. connector->probed_modes.prev is snapshotted before
-   add_detailed_modes(), and the base EDID fixup pass now starts from the
-   first mode added by add_detailed_modes() (with the same
-   base_last_mode->next != &connector->probed_modes empty check as the
-   DisplayID pass), so pre-existing modes from an earlier probe are never
-   scanned or promoted.
+3. [Low] commit message contradicts anchor selection implementation:
+   Fixed. The commit message no longer claims the anchor picks a mode of
+   the requested mode's clock family or walks the fixed modes in
+   descending vrefresh order; it now states that a full modeset with
+   allow_modeset anchors on the highest refresh rate mode passing
+   connector mode validation across all of panel.fixed_modes regardless
+   of the requested mode, and that !allow_modeset commits and BIOS
+   inherited states keep the seamless/closest-vrefresh behaviour.
+
+4. [Low] panel_vrr_stretch_ok() comment contradicts vsync_start check:
+   Fixed. The comment now says the stretched vsync start must stay at or
+   after the start of vertical blanking (>= fixed_mode->vdisplay), which
+   is what the vtotal >= vtotal - vsync_start + vdisplay check enforces.
 
 Updated patches follow.
 
