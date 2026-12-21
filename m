@@ -2,46 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A0A6161B8B
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5093460C370A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48F7210E4A5;
-	Mon, 21 Dec 2026 17:41:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F08410F90F;
- Mon, 21 Dec 2026 17:41:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A259D10F90C;
+	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B417B10F90C
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C92916263F;
- Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA38C1F000D9;
- Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6DCE6418B4;
+ Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D21F000DA;
+ Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874903;
- bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
+ s=k20260515; t=1797874930;
+ bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bmCxBCrgA1xw6aOzEVOmwN94+1GKd0tjI/lehOWwDeRt+QecpwJ4d1v611B9Ygs1j
- eLYTIC4K+5glaat4fBn/BTwn63zrinHK5Eb62Y9C1fxi3F513s7uF1zuqhcn5otaXf
- zEFrjAR+od/faLHdDNsT7dveDep+o/L05XAiTuDJcu1q15n1EzZnW1+Se6vngrJUIO
- HpncAKNqgRiBZ8A19ulwIa1/XoigzhK8c3/tjmo1J7l9I6pdjPLvidQ8US/UFMBKwS
- Qm3iKY5IPgg5iIRCxyi9iclW8VuuMAEAXfe9DT3ErFBsQAXHsKD0sdyZPg4r1tmFvW
- GLWZGfzZjG4Dg==
+ b=nljFUen9ZTXmw/dviPM2AZvG3Ta4hMR1FJQol+v9hY/bRu7sLAKMdLbCskm4Qjbg6
+ pONh/OOBmXEYBfcjac0/dbS71WxX1eZic7v3wu3EGBFNnI9rIX8Wt3l/2zSOBvHAF9
+ zxXWZiHy83YVugy7dix0VekxbCsl8pmsq2p1GEYv5TEPW9Fq97Dolrv3cYvykozCcE
+ SZUGu0jN/Z6ZKWBXrdo+esPsiEm5uxG3WbemdXr3OmNv2giR2a6ORAe1UbQb0U/AL3
+ Ulk6hJAeMPyfVZmAK0W7XGd0C99YtJQTcxrx+T9rucyocMqmxYeS1b/eXWVTbLBOwn
+ 61AxPbXCkY88A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Dillon Varone <dillon.varone@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amd/display: Add condition to skip MALL
- calculations if there is no MALL
-Date: Mon, 21 Dec 2026 12:04:03 -0500
-Message-ID: <20261221171316.1184659-928-sashal@kernel.org>
+Cc: luyuantao <luyuantao@kylinos.cn>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Jocelyn Falempe <jfalempe@redhat.com>, Sasha Levin <sashal@kernel.org>,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/panic: Fix the loop that causes kmsg to
+ not display correctly
+Date: Mon, 21 Dec 2026 12:04:19 -0500
+Message-ID: <20261221171316.1184659-944-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,344 +64,262 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: luyuantao <luyuantao@kylinos.cn>
 
-[ Upstream commit fd81d335f067cd8055710d08798c36557b5a6b91 ]
+[ Upstream commit b537d87d2632c9a72afa08755b2de89a5b3ab70f ]
 
-[Why & How]
-DCN42 has 0 bytes allocated for MALL, but this results in a 0 <= 0 comparison in
-CalculateMALLUseForStaticScreen(), which blindly returns true.
+When kmsg_buf completes drawing the screen and yoffset is less than 0,
+kmsg_dump_get_buffer continues to obtain the buffer. This potential loop
+may cause panic_flush not to be executed immediately or even not to be
+executed at all, resulting in a garbled screen display instead of normal
+logs
 
-This causes DML to calculate with is_using_mall_for_ss[n] = true.
-Example:
-0 + 0 <= 0  ->  true
-        |
-        v
-   is_using_mall_for_ss[1] = true
-        |
-        v
-   use_one_row_for_frame[1] = true
-   PTE_BUFFER_MODE[1]       = true
-        |
-        v
-   dpte_row_height    :     128  ->       808
-   dpte_row_width_ub  : 196,608  -> 1,204,224
-        |
-        +--> DST_Y_PER_PTE_ROW_NOM_L = 808
-        |
-        +--> N_groups = ceil(1,204,224 / 65,536 / 2) = 10
-                 |
-                 v
-        REFCYC_PER_PTE_GROUP_NOM_L = 8416 (0x20E0)
+So, the loop should be exited immediately after drawing kmsg_buf
 
-Currently, DML does not plumb out the programming for PTE_BUFFER_MODE and FORCE_ONE_ROW_FOR_FRAME,
-but even adding that programming does not enable the mode to work with these values.
-
-The simplest fix is to just block any opportunistic MALL calculations.
-
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: luyuantao <luyuantao@kylinos.cn>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20260126100732.365-1-luyuantao01@163.com
+Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd81d335f067c` to the checked-out **Linux v7.3.6** tree. Its
-DCN42 display code sets every plane’s calculated MALL size to zero when
-the hardware has no MALL allocation. The selector then treats an
-eligible plane as fitting because `0 + 0 <= 0`. I reproduced that
-incorrect selection with the local function and verified that the four-
-line patch corrects it. The patch applies cleanly. [Local
-selector](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dm
-l21/src/dml2_core/dml2_core_dcn4_calcs.c:1976)
+I'm recommending YES for 7.3.6. The commit is upstream as b537d87d2632c
+(in v7.4-rc). It is a one-line, risk-free fix: once the kmsg panic
+screen is full, the kernel keeps walking the rest of the log buffer for
+nothing, and that walk delays the screen flush. A later fix to the same
+loop is already in this tree, and this one applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`. Action `Add`. The stated
-  intent is to skip automatic static-screen cache selection when the
-  display engine has no MALL allocation.
-- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
-  `Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>`, `Signed-off-by:
-  Chenyu Chen <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all the trailers. There is no
-  `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-- **1.3 Record:** The author reports a DCN42 display mode that fails
-  with the calculated values. In the example, the false cache selection
-  changes the PTE row height from 128 to 808 and produces
-  `REFCYC_PER_PTE_GROUP_NOM_L = 8416`. The author reports that adding
-  programming for the two mode-control fields still did not make the
-  mode work. The report identifies the hardware generation but gives no
-  kernel version, crash trace, or complete display configuration.
-  [Original submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **1.4 Record:** Despite the subject verb `Add`, this is a correctness
-  fix. The condition prevents the model from using a hardware resource
-  whose capacity is zero.
+**Step 1.1. Record:** The subsystem is `drm/panic`. The verb is "Fix".
+The claimed intent is to stop the kmsg panic-screen loop once the screen
+is full, so the panic flush runs promptly.
 
-### Phase 2 — Diff
+**Step 1.2. Record:**
+- Acked-by: Javier Martinez Canillas (Red Hat, DRM developer).
+- Reviewed-by: Jocelyn Falempe (author of drm_panic).
+- Link: patch.msgid.link/20260126100732.365-1-luyuantao01@163.com.
+- Signed-off-by: the author, then Jocelyn Falempe, who committed it.
+- There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
 
-- **2.1 Record:** One file, `dml2_core_dcn4_calcs.c`, one hunk, four
-  insertions, zero deletions. The only modified function is
-  `CalculateMALLUseForStaticScreen()`.
-- **2.2 Record:** Previously, the function initialized every active
-  plane’s output from its explicit override, then always entered the
-  automatic selection loop. The patch returns between those operations
-  when `MALLAllocatedForDCN == 0`. This is the normal calculation path.
-- **2.3 Record:** The bug is a capacity-check logic error. With a zero
-  budget and zero calculated surface sizes, an automatic plane whose PTE
-  row fits the buffer can pass every eligibility check. The function
-  then writes `true` to `is_using_mall_for_ss[k]`. The function itself
-  returns `void`.
-- **2.4 Record:** The guard is in the correct place. Every active output
-  is initialized before returning, including explicitly force-enabled
-  planes. A positive budget still permits exact fits. Changing `<=` to
-  `<` would have broken that valid case. The patch adds no allocation,
-  lock, register write, or interface. [Selection
-  loop](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
-  1/src/dml2_core/dml2_core_dcn4_calcs.c:1991)
+**Step 1.3. Record:** Once `yoffset < 0` (screen full), the outer loop
+keeps calling `kmsg_dump_get_buffer()`. The commit says this can stop
+`panic_flush` from running promptly, or at all, which leaves a garbled
+screen instead of the log. No stack trace and no version information are
+given.
 
-### Phase 3 — Git history
+**Step 1.4. Record:** This is an explicit fix, not one disguised as a
+cleanup. The bug is an unbounded amount of useless work in the panic
+path.
 
-- **3.1 Record:** Blame attributes both the comparison and the upstream
-  zeroing of surface sizes to `70839da63605`, “Add new DCN401 sources,”
-  first present in v6.11. DCN42 resource support came later in
-  `bd096a56da7c`, with resource-pool dispatch enabled by `6b2dd7d37bad`
-  in the v7.1 development cycle. Both the calculation and the DCN42 path
-  exist in this checkout.
-- **3.2 Record:** There is no `Fixes:` target. The introduction above
-  was established from blame and release ancestry.
-- **3.3 Record:** Local file history includes `29c0f7c655f4`, a zero-
-  viewport divide-by-zero fix, and `761f2c927c36`, a TD-LUT input fix.
-  The MALL selector still contains the original comparison. The
-  candidate was submitted in a display patch series.
-- **3.4 Record:** Ovidiu Bunea is a recurring AMD display contributor.
-  His local history includes `23dee18f6503` on DML2.1 mode programming
-  and `c2572d535be4` on DCN4x display programming. `MAINTAINERS` lists
-  Austin Zheng and Jun Lei for DML and identifies final signatory Alex
-  Deucher as an AMDGPU maintainer. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:1112)
-- **3.5 Record:** The fix uses an existing function argument and
-  introduces no dependency. The nearby DCN42B capability patches modify
-  that variant’s resource data. The DCN42 path already supplies zero in
-  this tree, independently of those patches.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1. Record:** One file, `drivers/gpu/drm/drm_panic.c`, changes
+by +2/-1, all in `draw_panic_screen_kmsg()`. It is a surgical change.
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
-  recovered the original September 8, 2026 submission from the archive
-  and verified that its patch ID matches the commit. The subject search
-  found one revision. The 68-message thread contained no direct reply to
-  patch 60, NAK, or request to change it. [Archived patch and
-  thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260908113338.2433445-61-chen-yu.chen@amd.com/)
-- **4.2 Record:** Chenyu Chen sent the patch to `amd-gfx`, copying AMD
-  Display Core maintainers Harry Wentland and Leo Li, reviewer Dillon
-  Varone, and tester Daniel Wheeler. Wheeler reported testing the series
-  on two APU and two discrete-GPU systems across multiple display
-  configurations. His report does not identify a DCN42-specific retest.
-  [Test report](https://lore-kernel.gnuweeb.org/amd-gfx/DS0PR12MB6534A15
-  D702EE87054A12A6B9CBB2@DS0PR12MB6534.namprd12.prod.outlook.com/)
-- **4.3 Record:** The original patch is the bug report I could verify. A
-  search for the function and DCN42 returned that submission. The number
-  of affected users and the exact visible symptom beyond the nonworking
-  mode are unknown.
-- **4.4 Record:** This was patch **60/66**. Patches 56 and 57 removed
-  incorrectly advertised MALL capabilities from **DCN42B**. Their
-  respective diffs touch the DCN42B resource file and bounding box.
-  Neither supplies code required by patch 60 on DCN42. [Series cover
-  letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  patch phrase. Direct lore access returned HTTP 403, and a broader
-  stable search encountered an anti-bot page. I found no verified
-  stable-specific nomination or objection. [Stable archive
-  search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22skip+MALL+calculations%22)
+**Step 2.2. Record:**
+- **Before:** the outer `while (kmsg_dump_get_buffer(...))` runs until
+  the whole log buffer has been read, back to `clear_seq`. Once `yoffset
+  < 0`, the inner loop (`while (start > kmsg_buf && yoffset >= 0)`)
+  draws nothing, so every later iteration is wasted.
+- **After:** the outer loop checks `yoffset >= 0` before fetching the
+  next chunk. Drawing output is identical; only the wasted fetches are
+  skipped.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3. Record:** This is a logic/termination bug that costs a lot
+of time. `kmsg_dump_get_buffer()` calls `find_first_fitting_seq()`
+(kernel/printk/printk.c:1539). That function walks every record from
+`cur_seq` to `next_seq` twice on each call, and each call moves back by
+only about one buffer's worth of records. Reading the whole buffer is
+therefore O(n²/k), where n is the number of log records and k the
+records per buffer. It runs on every kmsg panic screen once the log is
+longer than one screen, which is almost always the case after a panic.
+With a large `log_buf_len` this becomes a very long stall in panic
+context, before the flush and before the reboot timer starts.
 
-- **5.1 Record:** `CalculateMALLUseForStaticScreen()` is the sole
-  modified function.
-- **5.2 Record:** Its sole direct caller in this translation unit is
-  `CalculateVMRowAndSwath()`. Both `dml_core_mode_support()` and
-  `dml_core_mode_programming()` call it. Both explicitly zero each
-  active plane’s MALL size when the allocation is zero. That establishes
-  the two zero operands on the actual path. [Mode
-  support](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-  ml21/src/dml2_core/dml2_core_dcn4_calcs.c:8993) · [Mode
-  programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2
-  _0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:10818)
-- **5.3 Record:** The helper reads per-plane inputs, writes the
-  selection array, and calls only logging macros. Its caller uses that
-  array to select one-row geometry and, with GPU virtual memory enabled,
-  PTE buffer mode. The DCN42 hub later writes the derived row and PTE-
-  group timing registers. [Caller](/home/sasha/linux-cve/drivers/gpu/drm
-  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:3140
-  ) · [Register writes](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubp/dcn42/dcn42_hubp.c:190)
-- **5.4 Record:** A DRM atomic modeset requiring global validation
-  reaches `amdgpu_dm_atomic_check()`, `dc_validate_global_state()`,
-  `dcn42_validate_bandwidth()`, and DML2.1. The DCN42 factory selects
-  the DCN4 mode-support and programming functions traced above. This is
-  reachable through ordinary display management. The atomic ioctl
-  requires DRM master access. [Atomic check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN42
-  dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
-  dml21/src/dml2_core/dml2_core_factory.c:37) · [Ioctl
-  permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **5.5 Record:** The older `display_mode_core.c` has a similar capacity
-  comparison. Its presence is not needed to establish the DCN42 bug. The
-  DCN42 configuration examined here selects DML2.1. [Sibling
-  implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_core.c:5824)
+**Step 2.4. Record:** The fix is obviously correct. When `yoffset < 0`,
+the inner loop is already a no-op, so skipping the fetch cannot change
+what is drawn. I see no regression risk.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local DCN42 resource setup enables DML2.1. Its
-  display-core object is zero-initialized, DCN42 leaves
-  `mall_size_total` at zero, and the SoC translator passes that capacity
-  to DML in MiB. The unguarded selector is present. [DCN42 resource
-  settings](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
-  e/dcn42/dcn42_resource.c:787) · [Capacity
-  translation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/soc_
-  and_ip_translator/dcn42/dcn42_soc_and_ip_translator.c:145)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
-  line offset and no edits required. Applying the patch to a temporary
-  copy of the local source produced a helper identical to the upstream
-  fixed function.
-- **6.3 Record:** The path-limited history search found no equivalent
-  fix. Testing the local helper confirmed that it still selects both
-  eligible automatic planes in a two-plane, zero-budget case.
+**Step 3.1. Record:** `git blame` puts the loop in 54034bebb22fd4
+("drm/panic: Add a kmsg panic screen"), merged for v6.11. That code is
+in this tree.
 
-### Phase 7 — Subsystem context
+**Step 3.2. Record:** The commit has no Fixes: tag. The effective origin
+is 54034bebb22f, which is present here.
 
-- **7.1 Record:** **IMPORTANT**, AMD Display Core’s Display Mode
-  Library. The demonstrated impact is specific to display hardware and
-  configuration.
-- **7.2 Record:** The subsystem is active. The latest 20 local display
-  commits include DCN42 power-state work, display-register programming
-  fixes, and trace fixes. Blame shows the faulty comparison predates
-  that recent activity.
+**Step 3.3. Record:**
+- The commit is standalone.
+- Upstream order is b537d87d2632c ("Fix the loop…") followed by
+  1ba6405638439 ("Fix kmsg screen hang on a long log line", Cc: stable).
+- This tree already carries 1ba64… as 5a9230cfe7b5d. That fix enlarged
+  `kmsg_buf` to a static 2048 bytes and added `if (!kmsg_len) break;`.
+- So 7.3.6 has the later fix to this loop but not the earlier one.
 
-### Phase 8 — Impact and risk
+**Step 3.4. Record:** The author has no other drm commits; this is a
+one-off contribution. It was reviewed and committed by Jocelyn Falempe,
+who wrote drm_panic.
 
-- **8.1 Record:** The demonstrated population is users of DCN42 displays
-  with AMD Display Core enabled. The checked-out `.config` disables
-  AMDGPU, so local execution testing covered the extracted helper.
-- **8.2 Record:** The trigger is deterministic: zero MALL allocation, an
-  active plane eligible for automatic selection, and a PTE row that fits
-  the buffer. A display manager with modesetting access can enter this
-  path. Field frequency is unknown.
-- **8.3 Record:** **MEDIUM severity.** The author reports a nonworking
-  display mode and provides the erroneous values. Local code and testing
-  confirm the false selection and its effect on the calculation. A
-  system crash, data loss, or security impact was not reported.
-  [Original report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **8.4 Record:** **High benefit for the affected mode, low regression
-  risk.** An isolated C test of the original and patched functions
-  passed **2,700 comparisons** across budgets, plane sizes, fit flags,
-  and overrides. The zero-budget case reproduced before the patch and
-  passed afterward. All tested positive-budget outputs agreed.
+**Step 3.5. Record:** It has no dependencies. `git apply --check`
+against HEAD succeeds ("Hunk #1 succeeded at 573 (offset 3 lines)").
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-- **9.1 Record:** The evidence for backporting is the reported mode
-  failure, verified local call path, reproduced calculation error,
-  upstream review and testing, and clean application. The limits are the
-  unknown incidence and absence of a local hardware retest. Neither
-  changes the demonstrated zero-budget error.
-- **9.2 Record:** The six requested criteria, assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7), are:
+**Step 4.1. Record:** `b4 dig -a` found two revisions on 2026-01-26:
+- In v1 the author fixed the loop differently. Jocelyn agreed: "You're
+  right, the loop should stop when the screen is filled". She asked for
+  the `while (yoffset >= 0 && kmsg_dump_get_buffer(...))` form.
+- v2 uses that form and is what was committed.
+- No NAKs. Jocelyn said she would push it to drm-misc-next, so it was
+  routed as a normal change rather than as a fix.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The guard follows output
-  initialization. The focused test passed, and upstream recorded
-  testing. |
-  | Fixes a real user-affecting bug | PASS | The author reported a
-  nonworking mode. Local execution reproduced the underlying false cache
-  selection. |
-  | Important issue | PASS | Incorrect display timing calculations
-  prevent the reported hardware mode from working. |
-  | Small and contained | PASS | Four inserted lines, one function, one
-  file. |
-  | No new feature or API | PASS | Uses the existing capacity argument
-  and output array. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check` on v7.3.6. |
+**Step 4.2. Record:** It was reviewed by the drm_panic author (Reviewed-
+by) and acked by Javier Martinez Canillas. It went to dri-devel.
 
-- **9.3 Record:** No exception is needed. This is a display-programming
-  correctness fix.
-- **9.4 Record:** Backport the candidate as written to the checked-out
-  tree.
+**Step 4.3. Record:** There is no separate bug report and no reporter.
 
-### Verification
+**Step 4.4. Record:** It is a single patch, not part of a series.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile, `git describe HEAD`, and the HEAD commit.
-Located the candidate by path-limited subject search and read its
-author, body, and complete trailers with `git show`. |
-| 2 | Inspected `git show --numstat --patch`, ran `git show --check`,
-and read the entire selector and its output consumers. Confirmed one
-four-line insertion and the position of the return. |
-| 3 | Blamed the selector, both surface-zeroing branches, and DCN42
-setup. Checked introducing commits against release tags and HEAD with
-`git merge-base --is-ancestor`. Read path-limited file and author
-histories and the relevant `MAINTAINERS` entries. |
-| 4 | Tried all three `b4 dig` forms and direct lore access. Recovered
-the raw mail and 68-message thread from the mirror. The mail and commit
-both produced patch ID `9f47a48df3ecb8a7b3d6f5e726d2b3980a274559`.
-Checked recipients, revisions, replies, the test report, companion
-patches, and stable archive search results. |
-| 5 | With no semcode tool available, used scoped source searches and
-direct reads to trace the atomic ioctl, DCN42 dispatch, both DML
-callers, output consumers, register writes, and sibling selector. |
-| 6 | Checked capacity initialization, translation, local file history,
-and the exact patch against the checkout. Applied it to a temporary
-source copy and compared the resulting function with upstream. |
-| 7 | Read AMD display Kconfig, build rules, maintainer entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched helper with the local display
-configuration type. Ran 2,700 two-plane comparisons. **Unverified on
-hardware:** the precise failing display configuration, the example
-register values on a live device, and field incidence. |
-| 9 | Read the checked-out stable rules and evaluated each requested
-criterion against the local source, test results, and archived
-submission. |
+**Step 4.5. Record:** A `lei` search of mail addressed to stable for
+this subject found nothing.
+
+## Phase 5: Code semantics
+
+**Step 5.1. Record:** The only function modified is
+`draw_panic_screen_kmsg()`.
+
+**Step 5.2. Record:** It is called only from the panic-screen dispatch
+(`drm_panic.c:892`) when `panic_screen` is `kmsg`. That dispatch runs
+from the drm_panic kmsg dumper during `panic()`.
+
+**Step 5.3. Record:** The key callees are `kmsg_dump_get_buffer()` and
+`find_first_fitting_seq()`, both O(n) per call over the remaining
+records, plus `draw_line_with_wrap()`.
+
+**Step 5.4. Record:** The path is reached on any panic or oops-to-panic
+when the kmsg screen is selected. That screen is opt-in: the Kconfig
+default is "user", and it can be changed with `drm.panic_screen=kmsg` or
+through sysfs.
+
+**Step 5.5. Record:** The inner loop already has the same `yoffset >= 0`
+guard; the fix applies it to the outer loop as well.
+
+## Phase 6: This tree (v7.3.6)
+
+**Step 6.1. Record:** The buggy loop exists in this tree at
+`drivers/gpu/drm/drm_panic.c:576` and has been there since v6.11.
+
+**Step 6.2. Record:** The patch applies cleanly with a 3-line offset.
+
+**Step 6.3. Record:** b537d87d2632c is not an ancestor of HEAD. The
+related long-log-line fix (5a9230cfe7b5d) is present, does not conflict,
+and stays correct with this change.
+
+## Phase 7: Subsystem
+
+**Step 7.1. Record:** The code is the DRM panic handler, the graphical
+panic output. Its criticality is IMPORTANT for users who enable the kmsg
+screen.
+
+**Step 7.2. Record:** The subsystem is actively developed and has had a
+steady stream of fixes in 7.3.y.
+
+## Phase 8: Impact and risk
+
+**Step 8.1. Record:** Users affected are those with `DRM_PANIC` and the
+kmsg panic screen enabled.
+
+**Step 8.2. Record:** The trigger is every kmsg panic screen once the
+log is longer than one screen, which is essentially always. The cost
+grows quadratically with log buffer size. Users cannot trigger it
+without first causing a panic.
+
+**Step 8.3. Record:** The failure mode is a long stall in panic context
+with IRQs off. That delays or stops the flush (the screen stays garbled
+or blank) and delays later dumpers and the reboot. Severity is MEDIUM-
+HIGH for panic-path reliability.
+
+**Step 8.4. Record:** The benefit is moderate. The risk is close to
+zero: one condition, with drawing output unchanged.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real defect, confirmed by reading printk's O(n) per-call cost.
+- It affects every kmsg panic screen.
+- It is a trivially correct one-liner, reviewed by the subsystem author.
+- It applies cleanly.
+- The sibling fix to the same loop (1ba64…) is already in this tree.
+
+**Against backporting:**
+- The kmsg screen is opt-in.
+- There is no reported user crash.
+- The maintainer routed it to drm-misc-next rather than to fixes.
+
+**Unresolved:** I did not measure the real-world stall time.
+
+**Stable rules checklist:**
+
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (panic output may never be flushed).
+4. Small: PASS (+2/-1).
+5. No new feature: PASS.
+6. Applies: PASS.
+
+**Exception categories:** none apply.
+
+## Verification
+- [Phase 1] Read the full upstream commit b537d87d2632c and its tags
+  (Acked-by Javier, Reviewed-by Jocelyn, no Fixes:).
+- [Phase 2] Read `kmsg_dump_get_buffer()` and `find_first_fitting_seq()`
+  in kernel/printk/printk.c. Each call walks all remaining records
+  twice, which confirms the quadratic waste after the screen fills.
+- [Phase 3] `git blame`: the loop comes from 54034bebb22fd4, which `git
+  describe --contains` places in the drm-next-2024-07-18 merge (v6.11).
+- [Phase 3] `git show 5a9230cfe7b5d`: the long-log-line fix is already
+  in 7.3.6, and upstream it comes after b537.
+- [Phase 3] `git merge-base --is-ancestor`: b537 is not in HEAD. `git
+  describe --contains` gives next-20261020, so it went into v7.4-rc.
+- [Phase 4] `b4 dig -a` found v1 and v2. The thread mbox shows Jocelyn
+  asking for the v2 form, her Reviewed-by, and her plan to apply it to
+  drm-misc-next. No NAKs.
+- [Phase 4] `lei` search of mail addressed to stable found no prior
+  discussion.
+- [Phase 5] Kconfig default for `DRM_PANIC_SCREEN` is "user", so the
+  kmsg screen is opt-in. The only caller is `drm_panic.c:892`.
+- [Phase 6] `git apply --check` succeeds on 7.3.6 (offset 3 lines).
+- UNVERIFIED: how long the stall actually is on real systems with large
+  `log_buf_len`.
 
 **YES**
 
- .../dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c      | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/drm_panic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-index 25aeb2de9bf1e..52d54674fff26 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-@@ -1999,6 +1999,10 @@ static void CalculateMALLUseForStaticScreen(
- #endif
- 	}
+diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
+index 1dca0b05e9240..d8afb63c2eeab 100644
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -573,7 +573,8 @@ static void draw_panic_screen_kmsg(struct drm_scanout_buffer *sb)
+ 	drm_panic_fill(sb, &r_screen, bg_color);
  
-+	/*  If no MALL is allocated for DCN, there is no need to calculate usage for static screen. */
-+	if (MALLAllocatedForDCN == 0)
-+		return;
-+
- 	SurfaceToAddToMALL = 0;
- 	CanAddAnotherSurfaceToMALL = true;
- 	while (CanAddAnotherSurfaceToMALL) {
+ 	kmsg_dump_rewind(&iter);
+-	while (kmsg_dump_get_buffer(&iter, false, kmsg_buf, sizeof(kmsg_buf), &kmsg_len)) {
++	while (yoffset >= 0 && kmsg_dump_get_buffer(&iter, false, kmsg_buf,
++	       sizeof(kmsg_buf), &kmsg_len)) {
+ 		char *start;
+ 		char *end;
+ 
 -- 
 2.53.0
 
