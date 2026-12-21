@@ -2,64 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA0A606A337
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2D3606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Czibi3W4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4NU7gLV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EDB8C10F6E6;
-	Tue, 22 Dec 2026 08:35:22 +0000 (UTC)
-X-Greylist: delayed 38660 seconds by postgrey-1.36 at gabe;
- Tue, 22 Dec 2026 03:17:25 UTC
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net
- [13.75.44.102])
- by gabe.freedesktop.org (Postfix) with ESMTP id A2B1210E232
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:17:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F43F10F558;
+	Tue, 22 Dec 2026 08:35:23 +0000 (UTC)
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com
+ [209.85.222.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 143CA10E9C0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:27:27 +0000 (UTC)
+Received: by mail-qk1-f173.google.com with SMTP id
+ af79cd13be357-94c649bfee7so315667185a.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 08:27:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
- Date:Message-ID:Content-Type:Content-Transfer-Encoding:
- MIME-Version; bh=guI7kIhqOWa2KW131Izi4Acu5K8RB9c+LUs9RyQ91oE=;
- b=Czibi3W45J5MNNIpserJVyAm0MP6/QT3uCcQR/dZdz1+dvz/yMI31IwAiQONlI
- cvwuChnjzWDldaTu9LEehIyctwn5c4kIYg+eIRTYLRsrNNU9Kv50H10mk+hYBeZK
- KgaYjhm5rgDBlezhJmPQKVGc3Vg/AASeDaroeOoTQYLKg=
-Received: from whu.edu.cn (unknown [10.1.14.8])
- by app1 (Coremail) with UTF8SMTP id Bg4BCgA35BvC6ylr2NS_AA--.14172S2;
- Tue, 22 Dec 2026 11:17:22 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
- by mtasvr (Coremail) with SMTP id _____wDXkt2_6ylrwiIdAQ--.53121S2;
- Tue, 22 Dec 2026 11:17:20 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] backlight: qcom-wled: use disable_irq_nosync() for OVP IRQ
- under wled->lock
-Date: Tue, 22 Dec 2026 11:17:19 +0800
-Message-ID: <179790943910.243262.4702627617872226981@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ d=gmail.com; s=20260707; t=1797870447; x=1798475247; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cpSlj18op5AgNB9Ea4vHuGWsztznLR+uqRcrb85KET8=;
+ b=H4NU7gLVXeduwREy7PZ5OUtwtz5BuPukl/Pj9mpN8EGTtr4jUmNgwCujqom/jS2Mhi
+ l4GovntaA5lBaz5/6SPHh0ws+DqT5lRKD7hYlgPPK1+c94bNR2ElpV4aS1VLRxrguV6U
+ PnXbhn0Dz8fi87Ixxk2arA0Z5AuonKKiWIwq7gF9kyGbYz8T3YAs/vUEKp58cOwYRDQR
+ ngyuI6grVI2sVFJHMM6JRdyPW9upuvaEhIMxIIdalVVBPKRnB9JojW6xELw/scV6VpUQ
+ YXB2vwenxrF81LjGg6NE+GK33iP0zdeNhI0PPErF6hvpUUPhW5oV+rBcmaRpTmM4hoML
+ z+dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797870447; x=1798475247;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cpSlj18op5AgNB9Ea4vHuGWsztznLR+uqRcrb85KET8=;
+ b=gqOqvk1lSL+eGT7ghQumb3FBjZy4i1JSJumDBBTZgzyU27sZn3zTejQJqMO4lhsIId
+ xidfHhdjJE4bMoVMN3hhk5TlR+z/QLLSOV78oY8rAokeOwUpzFUnVqGSUCmFVgb9v0wM
+ g/Yhdh93fryCyglqEGxRQJO3lbDdYu6x32E8QTuc7EjdieBCTu+WDw3xgZOT4p1jceyv
+ o4zQ1yLaJxMfLCd/CIcmoOlmTXxZKX846rr6Xw5pKM7yL8xPq78Rb9ICvxJnB+A69AOJ
+ 1GhzR36lSWRygQ80yUL5qOqYBknNwePgy1P0M2oONft2N0Rmonsfg/FoRaDF5S+W9W6N
+ /l9g==
+X-Gm-Message-State: AB4q+uHeAfY65FWQbMfnfn3A4ce3RoOae1mLNJ70Mg7gcA9BlF8RazIf
+ ZuiJ9JZ6/aSgBmZL9/EkIykZpuh5r4jccUc7eVGTZ2XXie8boCZHI62y
+X-Gm-Gg: AZFdTZe2xFRkeRepqM57MYYTqmq9EHVG0LjcsO/gKur02O72ZXRUkBEVZlxA0FHT7xB
+ wImJi95li5uzxpA8+CCsvLKZy51u8zDIHQmIWeVMXYuUHpw+Df2MREVz38K5tMPYwux+M0mi7Ai
+ 5f3t2QDbFGijo94SyU4x9azA7gpg/lmDeQhc2N7hzP8FTY7ybEbMF3W7yjl7ABfqozGCHcUkKtL
+ 94CwB6NLxkI2w4AZg9+FwfCkbDO1DpRxFyk5bzE8D54jUbBNj+R/VUfQ5mQEKgBRn5GO4qVx2oA
+ BQn1/AETSS2TCLMm7btFGXvuYXfYs771Wm/7oRxFCV+Kx12b/A35Yi0AYyEO6NSJ71X6eGE4uNK
+ HnSBfjCx/GI+/BZ+LV6kujYFk59PmVCMR5AT0d3fOVVKNT6pK8kStIIokZKVh1yKj88akULfoMv
+ 9H3FoG21C6j0W7fufWA+5uz53GnXLXv1Z9K6lvrzcTmUnNJf8nDOgF8KFTBhT0NXvuDrjp/d1lu
+ Nnw+mfXH+eqcIo36mAnopd8gB4a90CKDv3TttaPr1i3n63ztZfaoa7P6eeHs1Y4HaJwWz9NyO8d
+ RCQNnid3eo7WkgUEFMclUdlvDYQkOIEBctYzIKOH1w0RyVAB+vHYzNmWnyAo9MwDW9hr0pzmh9P
+ klVfu86M90Sp0LHZzyDWwhAEcFCzNuwI=
+X-Received: by 2002:a05:620a:c45:b0:955:2c49:d487 with SMTP id
+ af79cd13be357-9552c49dbd9mr292638685a.66.1797870446852; 
+ Mon, 21 Dec 2026 08:27:26 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu.
+ [128.210.106.74]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-951df42b27csm585427685a.20.2026.12.21.08.27.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 08:27:26 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH 0/2] drm/bridge: dw-hdmi: Fix two races on shared state
+Date: Mon, 21 Dec 2026 16:27:20 +0000
+Message-ID: <20261221162721.14808-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221011924.20107-1-gyf161023@gmail.com>
+References: <20261221011924.20107-1-gyf161023@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: Bg4BCgA35BvC6ylr2NS_AA--.14172S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu. edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFykJw4xJFyDtr18uw47CFg_yoW5XrW8pa
- yay34Yy3yFqr1v93W8AF1UZryru3y8GrW7GryxJa47Zwn8ZFn3WF1xZa4S9FWUJrykJ39I
- 9FyDZF4ruF48uw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
- cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
- v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
- 6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
- 0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
- 7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
- WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
- rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
- 8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41l
- IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
- AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
- z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUVwAAAsh
-X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:15 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,81 +92,13 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-wled_module_enable() is called with wled->lock held from both
-wled_update_status() and wled_short_irq_handler().  When disabling the
-WLED module, if ovp_work is not pending, wled_module_enable() calls
-disable_irq(wled->ovp_irq) while still holding wled->lock.
+Please do not apply this series. I submitted it without sufficient testing.
 
-Meanwhile, the threaded interrupt handler wled_ovp_irq_handler()
-acquires wled->lock before running wled_auto_string_detection().  If an
-OVP interrupt is in flight when wled_module_enable(wled, false) calls
-disable_irq(), disable_irq() waits for wled_ovp_irq_handler() to finish
-while wled_ovp_irq_handler() blocks on wled->lock, causing a deadlock.
-
-Use disable_irq_nosync() in wled_module_enable() instead, and guard
-wled_auto_string_detection() in wled_ovp_irq_handler() under wled->lock
-against !wled->disabled_by_short and wled->brightness so an already
-in-flight OVP handler will not re-enable the module after it has been
-disabled.
-
-Fixes: 8663c188beea ("backlight: qcom-wled: Add auto string detection logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/video/backlight/qcom-wled.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
-index a95eb6736642..b404de9787d0 100644
---- a/drivers/video/backlight/qcom-wled.c
-+++ b/drivers/video/backlight/qcom-wled.c
-@@ -366,7 +366,7 @@ static int wled_module_enable(struct wled *wled, int val)
- 			schedule_delayed_work(&wled->ovp_work, HZ / 100);
- 		} else {
- 			if (!cancel_delayed_work_sync(&wled->ovp_work))
--				disable_irq(wled->ovp_irq);
-+				disable_irq_nosync(wled->ovp_irq);
- 		}
- 	}
- 
-@@ -916,11 +916,11 @@ static irqreturn_t wled_ovp_irq_handler(int irq, void *_wled)
- 			int_sts, fault_sts);
- 
- 	if (fault_sts & WLED3_CTRL_REG_OVP_FAULT_BIT) {
--		if (wled->wled_auto_detection_required(wled)) {
--			mutex_lock(&wled->lock);
-+		mutex_lock(&wled->lock);
-+		if (!wled->disabled_by_short && wled->brightness &&
-+		    wled->wled_auto_detection_required(wled))
- 			wled_auto_string_detection(wled);
--			mutex_unlock(&wled->lock);
--		}
-+		mutex_unlock(&wled->lock);
- 	}
- 
- 	return IRQ_HANDLED;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Sorry for the noise.
