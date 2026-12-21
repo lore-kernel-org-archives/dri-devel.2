@@ -2,78 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FF1606A330
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E435D606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dAhPv7nX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE69sRPI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9711110ED55;
-	Mon, 21 Dec 2026 16:33:19 +0000 (UTC)
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com
- [209.85.216.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 280F910ED55
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:33:13 +0000 (UTC)
-Received: by mail-pj1-f50.google.com with SMTP id
- 98e67ed59e1d1-3b602512f9aso2289693a91.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 08:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797870793; x=1798475593; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=32jQBDfWlkwW5jPSU+h8iRzRa0X1hr2hOIDoXyL1xNA=;
- b=dAhPv7nXg87V9vMVOYeehgMOo9Y3omhkh/dqfwXTf6iFB/uMIj3MKtTf66A66Qm4sv
- /3th6vmJb2++0pGDmFTy/XqZBEDLGhO2tRuG2mfTl1ijouao68A1EBrYB9ZXzIN7eKN9
- mCcLwobP0I8eVmU4sO0lLMCyncH1KRYAWt25D5syX3F+L1AJHOZ+K/ISbaMcl+GT3LPS
- imAvUEY/1hlt37FQxrFHEN0NlxgMdSoFqgJBGRT9n1R/Y/dUV6JWwJoJgwarSS+UpeqD
- lYMFp71/3aE9u/2RkZ6l5EbaRdMaNGRCQZQLkam+ZV9jyP24JcdmwB9ZQMUFST37inRU
- f5Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797870793; x=1798475593;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=32jQBDfWlkwW5jPSU+h8iRzRa0X1hr2hOIDoXyL1xNA=;
- b=Rdo7AszFa6uHfa5Z/hWFPH3aISFjuubUAPYSgD0CVifvC5R6YVufQjmk+IqHeGMwOu
- INfUPRnugomv3kC0weInbCLMHoh5jo87zz+t2J1zFETPy+NCugSyqBhWHkUBsa9lXG2t
- T7lVC6HvHuBKpaN22x5VORo0WRK0zBqDAwhiY/0hxUkuJMZZKU8S169/1FhASDB5f7bw
- XLUmiafQTlwOdmqXDdL8VF4zrQ/4Fy+lugm1bIJHHVbil15q80zdxkZPCpHuFOVsBn35
- skMGnXD4ChV2W0GSwLUXs3GJz6BVT5X8U3IhTvMjrI76AoRuaZwSL+2mC4SeaMZekBMO
- wZPg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGmUi67wVSjgUrFLRYAZGnS0BB37P9kQyLYbuuirszaMBpnKoMCVXLtv8ouBUhBZM6ZMRWD3WYNBJc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHIHAj6h3OJhyIGQ06nCUS4D98kv3Cs2JrRlqF6tHijoWqbu4Vx
- uwoNEcM8Zp1Uy6GnJxj8utpgRmB2CXtkBb2eIzPWHjYu5yCmUYMsbFm/
-X-Gm-Gg: AZFdTZc+WuZQCdnt0ooAazvUlEJjNLQkKI6XQIzor3pe5jQsTv54WbH9mDaFlbMGd+h
- hqSSYKpqXY/GP6nvloL9wh0G0JCd+6GEZlzFQ/jip8pSywzx/orKu7dIPZ+mt9BNPCJN400oUgL
- iMto6DKBDgKcOPdVBqOsDd2rbLhJADNSZAGmA1vrzqe2lQqV6dHQTzctBsaEA6xznALcGqtIlYr
- xxWV/PcQsC1LE6cwIuVVaXqFoBSaU0bqUgGELxcNFbmzd9u0NeM3zv/pARGTDlGrs3ZiY3m6emQ
- k9yYtuqtSHdTZmQHBD5SUj7z0rP+P+rDSGzk8GpG+qGxRLAhcmJfgqNdMVIAofyxhMMpNUgOLog
- WGHT86hMSCsAC+BJ9bUeWJB7RLrsJfDuXchnNqm+xRC1EGcM+OsitHTio/UGbVg1Vdu0qTKATYb
- mBxAuOVrd2VhCa+/dv9RqqXpry66qz7HmDkyDBm8u66i2pYMUrm6PRYDGGKIjhJqH4BiEo/0hLN
- oWet14RDrRMxVrsk3DzWExunF9XnYXJ0n0OeVlHQOqVlo4K4qNu7jY0mTyA6KbWvsfH9/pCAwcK
- dIyZa4YJKJ2S0OfJlPasq20xJyfeW9zTzFAktM/q1VUi1QMQPBp38qx6YJzu4/w1OiS/
-X-Received: by 2002:a17:90b:2ec7:b0:3bb:ab70:928f with SMTP id
- 98e67ed59e1d1-3bbab709300mr746010a91.20.1797870792515; 
- Mon, 21 Dec 2026 08:33:12 -0800 (PST)
-Received: from fedora ([103.176.18.219]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9c41db686sm10471159a91.10.2026.12.21.08.33.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 08:33:12 -0800 (PST)
-From: Samir Alam <imlunex2011@gmail.com>
-To: hjc@rock-chips.com,
-	heiko@sntech.de
-Cc: andyshrk@163.com, chaoyi.chen@rock-chips.com, damon.ding@rock-chips.com,
- mripard@kernel.org, luca.ceresoli@bootlin.com,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Samir Alam <imlunex2011@gmail.com>
-Subject: [PATCH v3] drm/rockchip: rgb: switch to
- of_drm_get_bridge_by_endpoint()
-Date: Mon, 21 Dec 2026 22:32:51 +0600
-Message-ID: <20261221163253.60472-1-imlunex2011@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4E26010EC1A;
+	Mon, 21 Dec 2026 16:34:31 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02C0C10EC1A
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:34:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 0C8FA6185E;
+ Mon, 21 Dec 2026 16:34:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4871F000D9;
+ Mon, 21 Dec 2026 16:34:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797870863;
+ bh=xn+E/LRp8Bc2tb0/j4pna7AnO3IPJYXQA0+BA/5343o=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=hE69sRPIPCF0qtWJ69L7nVmwBULsYA/Vmf5M4DDWgIPBjGNYxZNVPv4idQRIWvlsH
+ HZOD0mJWCfVLCmE6ZzN/WyiaVavOgrLIXth48j55kTuxcfbS8jT/xFDuhznI1crBxo
+ INn9FXCPlppvH429E/UxnP2/DYx4dZ2o7MwxTXysbivlN271ptoMeXe+vfGWuDn01N
+ tv32DN9pIvm2ciGrEEzUx27up49HfIZQqW1qAt8PlylA/QcG2CljBnqOcZoGoRcU5l
+ mZK0df44808YjmVKUBRzj/6wXvlqO6griVQr8uPq+UH0dy0cOaBdROXIUQWwI0LwEn
+ r7kQxLw9r0Luw==
+Message-ID: <979accf8-0972-4adf-9c7c-2c49280d688e@kernel.org>
+Date: Mon, 21 Dec 2026 17:34:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 6/9] drm/msm/hdmi: Add HDMI for Eliza SoC
+To: sashiko-reviews@lists.linux.dev,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
+ <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
+ <sashiko-outbox-281793@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <sashiko-outbox-281793@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,123 +100,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The panel_bridge API is deprecated now that every drm_panel carries
-an embedded drm_bridge (see Documentation/gpu/todo.rst).
+On 21/12/2026 15:21, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] drm/msm/hdmi: early duplicate platform_set_drvdata() risks
+>   phy UAF
 
-Replace drm_of_find_panel_or_bridge() + drm_panel_bridge_add() with
-of_drm_get_bridge_by_endpoint(), which returns the downstream bridge
-directly with a reference held. Drop drm_panel_bridge_remove() and
-release the reference with drm_bridge_put() instead.
+Ack, some stale code.
 
-Compile-tested only
+> - [Medium] drm/msm/hdmi: admits >340 MHz HDMI 2.0 modes without
+>   scrambling/SCDC
 
-Signed-off-by: Samir Alam <imlunex2011@gmail.com>
----
-v3: rebase over the (linux-next) conversion to avoid conflicts;
-    remove dead NULL checks since of_drm_get_bridge_by_endpoint()
-    never returns NULL, it returns a valid bridge pointer or an
-    ERR_PTR() on failure.
-v2: use of_drm_get_bridge_by_endpoint() instead of the also-
-    deprecated devm_drm_panel_bridge_add_typed(); release the
-    bridge reference on all paths (reported by Sashiko on [PATCH v1])
----
- drivers/gpu/drm/rockchip/rockchip_rgb.c | 25 +++++++++----------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+I cannot address it, as I have no documentation about PHY and cannot
+even test it.
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_rgb.c b/drivers/gpu/drm/rockchip/rockchip_rgb.c
-index 4cb12eb67a..cb37927869 100644
---- a/drivers/gpu/drm/rockchip/rockchip_rgb.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_rgb.c
-@@ -14,7 +14,6 @@
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_of.h>
--#include <drm/drm_panel.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -83,7 +82,6 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 	struct device_node *port, *endpoint;
- 	u32 endpoint_id;
- 	int ret = 0, child_count = 0;
--	struct drm_panel *panel;
- 	struct drm_bridge *bridge;
- 	struct drm_connector *connector;
- 
-@@ -107,12 +105,14 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 			continue;
- 
- 		child_count++;
--		ret = drm_of_find_panel_or_bridge(dev->of_node, video_port,
--						  endpoint_id, &panel, &bridge);
--		if (!ret) {
-+		bridge = of_drm_get_bridge_by_endpoint(dev->of_node, video_port,
-+						       endpoint_id);
-+		if (!IS_ERR(bridge)) {
- 			of_node_put(endpoint);
-+			ret = 0;
- 			break;
- 		}
-+		ret = PTR_ERR(bridge);
- 	}
- 
- 	of_node_put(port);
-@@ -123,7 +123,7 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 
- 	if (ret < 0) {
- 		if (ret != -EPROBE_DEFER)
--			DRM_DEV_ERROR(dev, "failed to find panel or bridge %d\n", ret);
-+			DRM_DEV_ERROR(dev, "failed to get downstream bridge %d\n", ret);
- 		return ERR_PTR(ret);
- 	}
- 
-@@ -135,20 +135,12 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 	if (ret < 0) {
- 		DRM_DEV_ERROR(drm_dev->dev,
- 			      "failed to initialize encoder: %d\n", ret);
--		if (panel)
--			drm_panel_put(panel);
-+		drm_bridge_put(bridge);
- 		return ERR_PTR(ret);
- 	}
- 
- 	drm_encoder_helper_add(encoder, &rockchip_rgb_encoder_helper_funcs);
- 
--	if (panel) {
--		bridge = drm_panel_bridge_add(panel);
--		drm_panel_put(panel);
--		if (IS_ERR(bridge))
--			return ERR_CAST(bridge);
--	}
--
- 	rgb->bridge = bridge;
- 
- 	ret = drm_bridge_attach(encoder, rgb->bridge, NULL,
-@@ -171,6 +163,7 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 	return rgb;
- 
- err_free_encoder:
-+	drm_bridge_put(bridge);
- 	drm_encoder_cleanup(encoder);
- 	return ERR_PTR(ret);
- }
-@@ -178,7 +171,7 @@ EXPORT_SYMBOL_GPL(rockchip_rgb_init);
- 
- void rockchip_rgb_fini(struct rockchip_rgb *rgb)
- {
--	drm_panel_bridge_remove(rgb->bridge);
-+	drm_bridge_put(rgb->bridge);
- 	drm_connector_cleanup(&rgb->connector);
- 	drm_encoder_cleanup(&rgb->encoder.encoder);
- }
--- 
-2.56.1
+> - [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
+>   false
 
+False positive, that was intentional. round rate is not possible when
+PHY is off.
+
+> - [Medium] drm/msm/hdmi: msm_hdmi_clk_reparent() ignores
+>   clk_set_parent() error
+
+Not a problem, it's not fatal. Driver should proceed.
+
+> - [Low] drm/msm/hdmi: OPP ceiling checked before +1 Hz rounding and
+>   wrong clock field
+
+Not a real issue, but I can improve the code.
+
+
+Best regards,
+Krzysztof
