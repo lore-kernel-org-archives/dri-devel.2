@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF7B6093158
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7F76093EE6
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0416F10F88F;
-	Mon, 21 Dec 2026 17:28:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A9D210F894;
+	Mon, 21 Dec 2026 17:29:08 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81E2F10F88E;
- Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEBC810F890;
+ Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 68E2E42D97;
- Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F871F000D9;
- Mon, 21 Dec 2026 17:28:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C596B4548F;
+ Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
+ Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874129;
- bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
+ s=k20260515; t=1797874137;
+ bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kTwVNJNDU/uDPIR9Vnthq5VxCrlVVHC+1Wa+Sy5WFP988AxSLhDqmRzOXfZbScIvw
- xscFmudOXkTBQel6SeZRvalKaj5CT/uOzRm83uw02hulzEnq8Z6ts9RktpbfkBAfbo
- ivxJ3lHBbxrkkXtqjtW4ZIiitgepGraAJgWElY6Kxr2c+5LID6txhd1ufXbBQ3hzq2
- Sy0iRAjhJar/nKvKviQ0zcSgPgKnP7dX2IHZaFDKLZrBd6/MXWgweBYp1mG3aW15jh
- bQBQBJOmSKQZbBNrqa9PgT4fAVrzUGxuseBwLcOuOBZbn6vg/7Lt2qNVddUrieqjLp
- IPO++/FG5o0fA==
+ b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
+ nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
+ 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
+ d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
+ S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
+ hIiWsidVUdW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Relja Vojvodic <Relja.Vojvodic@amd.com>,
- Dillon Varone <dillon.varone@amd.com>, Alex Hung <alex.hung@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>, Alvin Lee <alvin.lee2@amd.com>,
+ Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Update HDMI link rate and DSC
- handling for DCN60
-Date: Mon, 21 Dec 2026 11:56:49 -0500
-Message-ID: <20261221171316.1184659-494-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60
+ HDMI
+Date: Mon, 21 Dec 2026 11:56:53 -0500
+Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,18 +70,16 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Relja Vojvodic <Relja.Vojvodic@amd.com>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit f7b1e1654e4d766bd7838e6f4777ca8aecd8c228 ]
+[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
 
-[WHAT]
-- Updated switch cases to handle new link rates
-- Reverted set stream attribute behaviour to DCN401 version to unblock
-  DSC on DCN 60
+[Why & How]
+Add missing APG instance for HDMI stream encoder.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Relja Vojvodic <Relja.Vojvodic@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
 Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -90,620 +87,297 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-DCN60 HDMI Fixed Rate Link (FRL) support is already in this tree, and
-the patch corrects two failures on that path: HDMI Display Stream
-Compression (DSC) is programmed and then immediately undone, and 16/20
-Gbps links are treated as 10 Gbps or as an unspecified encoding.
+**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
+HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
+instance 4, but the driver allocates register descriptors only for
+instances 0–3. HDMI audio setup then reads past the table to obtain
+register addresses. The patch adds and initializes the missing
+descriptor. Both hunks apply cleanly, and the patched source file
+compiled against this checkout. [Local table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
+· [HDMI instance selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
+· [APG register access](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [Update] HDMI link-rate switch
-cases and DCN60 DSC stream-attribute handling.
+- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
+  identifies missing APG registers for DCN60 HDMI.
+- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
+  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
+  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
+  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
+  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body identifies a missing HDMI encoder APG
+  instance. It gives no affected kernel version, observed audio symptom,
+  crash trace, or reproducer.
+- **1.4 Record:** This is an explicit bug fix. The detail established by
+  the code is that the missing instance leads to an out-of-bounds
+  descriptor read.
 
-**Step 1.2:** Record: Reviewed-by: Dillon Varone
-<dillon.varone@amd.com>. Signed-off-by: Relja Vojvodic, Alex Hung, Alex
-Deucher. Tested-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or
-Link: tags. That absence is expected for a candidate under review.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: The body says the switch cases now cover new FRL
-rates, and stream-attribute programming is put back on the DCN401
-function to unblock DSC on DCN60. No stack trace, no affected version
-list. The failure mode is HDMI DSC not working, and higher FRL rates
-being handled with the wrong bit rate.
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
+  **3 insertions and 2 deletions**. The two hunks change a static array
+  declaration and `dcn60_apg_create()`.
+- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
+  five. The second initializes index 4 alongside indices 0–3 before
+  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
+  normal resource initialization.
+- **2.3 Record:** The constructor stores the pointer. For instance 4,
+  forming that one-past-the-end pointer is legal. The invalid access
+  occurs later, when an audio callback reads a register offset through
+  it. The patch supplies both the storage and the values that those
+  callbacks require. [Constructor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
+  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
+  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
+- **2.4 Record:** Regression risk is low. The existing initialization
+  macro fills all four fields of the descriptor, and the local DCN60
+  hardware header defines each APG4 offset and base index. The change is
+  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
+  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
+  [APG4 register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
 
-**Step 1.4:** Record: This is a bug fix written as an update. "Unblock
-DSC" is a functional failure, and the new switch cases fill holes for
-rates this tree already defines and trains.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `git blame` attributes both the four-entry table and
+  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
+  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
+  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
+  and local `HEAD`, and is absent from `v7.2`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and its surviving lines independently established
+  the origin.
+- **3.3 Record:** The local file history has four commits. Subsequent
+  changes cover FFE defaults, color management, and allocation helpers.
+  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
+  encoder shift and mask tables. It supplies no dependency for APG4.
+- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
+  His path-limited history includes DP link-training and display power-
+  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
+  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The candidate references no prerequisite. The local
+  initializer, constructor, register definitions, and HDMI caller are
+  all present. The isolated object build confirmed that the patch stands
+  alone here.
 
-**Step 2.1:** Record: Seven files. `dc_link_exports.c` drops the `<=
-HDMI_FRL_LINK_RATE_12GBPS` cap. `dcn30_fpu.c` and `dml1_frl_cap_chk.c`
-add 16 and 20 Gbps nominal rates. `dc_dsc.c` adds 64 Gbps and 80 Gbps
-aggregate bandwidth cases. `dcn60_dsc.c` changes `max_image_width` from
-5184 to 5760 and rounds slice width up, including `dsc_padding`.
-`dcn60_hpo_frl_stream_encoder.c` deletes
-`hpo_enc60_set_hdmi_stream_attribute` (about 130 lines) and points
-`.hdmi_frl_set_stream_attribute` at
-`hpo_enc401_set_hdmi_stream_attribute`. `link_detection.c` honors
-`debug.skip_detection_link_training` on the HDMI FRL path. Scope: one
-display subsystem, surgical, net deletion.
+### Phase 4 — Mailing list
 
-**Step 2.2:** Record:
-- Encoding check: rates above 12 Gbps returned
-  `DC_LINK_ENCODING_UNSPECIFIED`. After the change, any rate at or above
-  3 Gbps, including 16, 20, and 24, is `DC_LINK_ENCODING_HDMI_FRL`.
-- FRL validators: 16 and 20 Gbps fell into `default` and were given
-  10.0e9. They now get 16.0e9 and 20.0e9. In `dcn30_fpu.c`, an unknown
-  rate leaves `r_bit_nominal` untouched. In `dml1_frl_cap_chk.c`,
-  unknown rates use 20.0e9.
-- DSC bandwidth table: 64000000 and 80000000 kbps used to return false.
-  They now map to 4 lanes at 16 Gbps and 20 Gbps.
-- DCN60 DSC: slice width becomes `(pic_width + dsc_padding +
-  num_slices_h - 1) / num_slices_h`, the same formula already used in
-  `dcn20_dsc.c`.
-- Stream attribute: the DCN60 function always writes
-  `FIFO_PIXEL_ENCODING_TYPE = 0`. The DCN401 function does not touch
-  that field, and it calls `audio_info_immediate_update` only when
-  `enc->afmt` is set.
-- Detection: with `skip_detection_link_training` set, HDMI FRL detection
-  is non-destructive, matching the existing DisplayPort path.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
+  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
+  exact-subject search found one revision, and the thread showed no
+  patch-specific objection or stable nomination. [Original submission
+  and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
+- **4.2 Record:** The original message went to `amd-gfx`, with both
+  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
+  copied. Wheeler reported testing the series on two APUs and two
+  discrete GPUs, including audio/video playback. His report does not
+  identify a direct DCN60 FRL audio test. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
+  report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit and submission link no bug report. The
+  archive search established neither a field failure nor an affected-
+  user count.
+- **4.4 Record:** The submission was part of a 40-patch display series.
+  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
+  Its diff starts with the five-entry table produced by this HDMI fix.
+  It is downstream of this correction, with no prerequisite role here.
+  [Series cover letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
+  patch](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155459.html)
+- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
+  stable-list mirror returned no results. I found no stable-specific
+  technical objection.
 
-**Step 2.3:** Record: Logic/correctness bug. DCN60 HDMI DSC is
-clobbered, and already-supported 16/20 Gbps rates are mis-rated. Not a
-leak, race, or refcount bug.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The DSC function-pointer swap and the 16/20 Gbps
-cases match the code already in this tree. Older rates 3–12 Gbps keep
-the same nominal values. `max_image_width` inside `dsc60_construct` is
-overwritten later. The `default: break` in `dcn30_fpu.c` leaves a zero
-bit rate for 24 Gbps, which this driver does not select as the encoder
-cap. Regression risk for existing 3–12 Gbps links is low.
+- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
+- **5.2 Record:** It has three direct callers, all encoder constructors.
+  The local resource pool creates four DIO encoders and four HPO
+  DisplayPort encoders, whose current mappings use indices 0–3. Its one
+  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
+  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
+  dcn60/dcn60_resource.c:571) · [Constructor
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
+- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
+  the register table, and calls `apg31_construct()`. The resulting APG
+  operations read the stored descriptor for audio setup, enable, and
+  disable. [APG operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
+- **5.4 Record:** An AMDGPU atomic modeset can reach
+  `dc_commit_streams()` and DCN60 hardware programming. With an audio
+  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
+  calls the FRL audio setup callback. That reaches
+  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
+  reads the descriptor for register updates. [Atomic
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
+  audio dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
+  [FRL callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
+- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
+  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
+  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
+  ce/dcn42b/dcn42b_resource.c:1312)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `dc_link_get_highest_encoding_format`'s 12 Gbps
-ceiling came from `fdaf63d9a83ae` ("drm/amd/display: Add support for FRL
-to DC core", Harry Wentland, 2026-04-24). The 16/20/24 Gbps enum values
-came from `08d4acb07f6c5` the same day. DCN60 files were added by
-`7f7d7ea1fa515` ("drm/amd/display: Add new sources for DCN6",
-2026-08-06). All three commits are ancestors of HEAD.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The checked-in source contains the four-entry table,
+  initializers 0–3, and the HDMI caller selecting 4.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −3 and −7. No backport edits were needed. A temporary
+  copy of the patched translation unit compiled with AMD display support
+  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
+  16-byte descriptors.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
+  Inspection of the table and its consumer confirms there is no
+  equivalent local correction.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: Recent history of these files is the DCN6 import
-and earlier FRL enablement. This change is standalone. It does not say
-"patch X/Y" and does not depend on the sibling "Update and revert FRL LT
-Timeout behaviour" commit from the same author.
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
+  affected code is AMD Display Core’s DCN60 HDMI resource and audio
+  programming. Its resource-pool dispatch is gated by
+  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
+- **7.2 Record:** AMD display is active. The 20 most recent local
+  display commits include DCN6, HDMI, clock, and trace fixes. The
+  affected resource file itself has only four commits in local history.
 
-**Step 3.4:** Record: Author is Relja Vojvodic (AMD display). Reviewer
-Dillon Varone and committer Alex Deucher are AMD display/GPU
-maintainers. Dan Wheeler is the display tester named in Tested-by.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: `hpo_enc401_set_hdmi_stream_attribute` is already
-a non-static function, declared in `dcn401_hpo_frl_stream_encoder.h`,
-and that header is already included by the DCN60 encoder file.
-`dsc_config.dsc_padding` and `dc->debug.skip_detection_link_training`
-already exist. The patch can apply on its own.
+- **8.1 Record:** The affected population is users of DCN60 hardware
+  running the AMD display driver and using HDMI FRL audio. The
+  workspace’s saved `.config` disables AMDGPU. The verdict concerns
+  builds supported by this source tree.
+- **8.2 Record:** Resource construction deterministically selects index
+  4. The out-of-bounds read occurs when the FRL audio callbacks use that
+  descriptor. A display client with modesetting authority can reach this
+  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
+  is unknown. [Ioctl authorization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **8.3 Record:** **HIGH for the affected path.** The driver reads
+  outside a kernel array and uses the resulting values as register
+  addresses during audio programming. The precise hardware symptom is
+  unverified. The decision requires no assumption of a panic,
+  corruption, or security exploit.
+- **8.4 Record:** Benefit is high for the affected configuration.
+  Regression risk is low because the change supplies one verified
+  hardware mapping using the existing initializer.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: lore.kernel.org returned an Anubis challenge
-(403), so the review thread itself was not readable. A public amd-gfx
-pull for drm-next-7.4 (Alex Deucher, 10 Sep 2026) lists this exact
-subject under Relja Vojvodic. Series revisions and any NAK could not be
-read.
+- **9.1 Record:** Evidence for backporting includes a reachable bounds
+  error in this tree, matching hardware definitions, independent review,
+  series testing, a clean apply, and a successful object build. The
+  limits are the hardware-specific scope and lack of a direct DCN60
+  runtime result. No dependency or conflicting local fix was found.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**Step 4.2:** Record: `b4 dig` needs a commit that is in the local git
-object store. This commit is not in HEAD, so original recipients could
-not be listed that way. The commit tags show AMD display review (Dillon
-Varone), testing (Dan Wheeler), and maintainer sign-off (Alex Deucher).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
+APG4 definitions, tester sign-off, series testing, local object build |
+| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
+descriptor past the end of the local table |
+| Important issue | PASS | Out-of-bounds read supplies hardware register
+addresses |
+| Small and contained | PASS | One private driver file, +3/−2 |
+| No new feature or API | PASS | Corrects the mapping for an encoder the
+driver already constructs |
+| Applies to the local tree | PASS | Both hunks apply cleanly and the
+patched file compiles |
 
-**Step 4.3:** Record: No bugzilla or syzbot link. The failure is
-described by the author and confirmed in this tree's call sequence, not
-by an external report.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary driver correctness criteria.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
 
-**Step 4.4:** Record: The same pull lists one other Relja Vojvodic
-commit about FRL link-training timeout. The diff under review does not
-touch that timeout code.
+### Verification
 
-**Step 4.5:** Record: No stable-list discussion was retrieved. lore was
-blocked.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `dc_link_get_highest_encoding_format`,
-`hpo_fpu_enc3_validate_hdmi_frl_output_link`,
-`calculate_compressed_active_time`, `convert_bandwidth_to_frl_params`,
-`dsc60_construct`, `dsc60_prepare_config`,
-`hpo_enc60_set_hdmi_stream_attribute` (removed),
-`should_verify_link_capability_destructively`.
-
-**Step 5.2:** Record:
-- `dc_link_get_highest_encoding_format` feeds `frl_validate_mode_timing`
-  and the bandwidth helpers in `link_validation.c`, `link_dpms.c`, and
-  `link_dp_capability.c`.
-- `hpo_fpu_enc3_validate_hdmi_frl_output_link` is called from
-  `hpo_enc3_validate_hdmi_frl_output`. DCN30, DCN401, DCN42, and DCN60
-  all use that validator.
-- `calculate_compressed_active_time` is used by
-  `frl_modified_pix_clock_for_dsc_padding`, which
-  `dc_update_modified_pix_clock_for_dsc_with_padding` calls while
-  building DSC padding.
-- `convert_bandwidth_to_frl_params` is called from `setup_dsc_config`.
-- `hdmi_frl_set_stream_attribute` runs from
-  `setup_hpo_frl_stream_attribute` in `link/hwss/link_hwss_hpo_frl.c`.
-
-**Step 5.3:** Record: The DCN60 attribute function writes
-`FIFO_PIXEL_ENCODING_TYPE = 0` on every pixel format.
-`hpo_enc401_hdmi_set_dsc_config` sets that same field to 1 when DSC is
-enabled (`OPTC_DSC_ENABLED_444` or native subsampled). The DCN401
-attribute function leaves the field alone.
-
-**Step 5.4:** Record: Reachable from a normal HDMI modeset on DCN60.
-`dcn60_init.c` sets `.enable_stream = dcn401_enable_stream`. Order in
-`link_dpms.c`: `link_set_dpms_on_pre_enable_link` calls
-`setup_stream_attribute` first; `link_set_dpms_on_post_enable_link` then
-calls `link_set_dsc_on_stream` for HDMI FRL DSC, which programs the FIFO
-for compression; then `hwss->enable_stream` calls
-`setup_stream_attribute` again. The second call puts
-`FIFO_PIXEL_ENCODING_TYPE` back to 0. That is the DSC unblock. Userspace
-modesets hit this. Only DCN60 sets `IS_FRL_16G_CAPABLE` /
-`IS_FRL_20G_CAPABLE` (`dcn60_dio_link_encoder.c`, including the fallback
-that forces both bits to 1). Older encoders do not, so their negotiated
-rate stays at or below 12 Gbps, where the shared switches are unchanged.
-
-**Step 5.5:** Record: `dcn20_dsc.c` already uses the padded, rounded-up
-slice-width formula. `frl_link_bandwidth_kbps` already returns 64000000
-and 80000000 for 16 and 20 Gbps. `link_dpms.c` already programs the
-symbol clocks for those rates. The missing pieces are the validator, the
-DSC bandwidth table, and the encoding-format check.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Every pre-change line
-in the diff is present: the 12 Gbps ceiling, the 10 Gbps `default` arms,
-`max_image_width = 5184`, `hpo_enc60_set_hdmi_stream_attribute`, and the
-HDMI detection branch without the debug skip. The bug is in this tree.
-It arrived with FRL in April 2026 and with DCN6 in August 2026, both
-before 7.3.6.
-
-**Step 6.2:** Record: Clean apply. The surrounding functions and symbols
-the patch calls are already here. `dcn60_resource.c` sets
-`dsc->max_image_width = 5760` immediately after `dsc60_construct`, so
-that one line does not change runtime behavior. The encoder object is
-allocated with `kzalloc_obj`, so `enc->afmt` is NULL and the extra audio
-update in the DCN401 function does not run.
-
-**Step 6.3:** Record: `git log` on these files shows no earlier fix for
-the 16/20 Gbps nominal rates or for the DCN60 stream-attribute clobber.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: AMD GPU display driver
-(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT for users of
-DCN6 GPUs on HDMI. Peripheral relative to the whole kernel.
-
-**Step 7.2:** Record: The DCN6 files were added in this release series
-and are actively developed. The broken behavior shipped with that
-initial DCN6 support.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. DCN6 HDMI FRL, especially modes
-that need DSC or a 16/20 Gbps rate. DisplayPort and 3–12 Gbps links on
-older DCN keep the same nominal-rate cases.
-
-**Step 8.2:** Record: Trigger is a normal HDMI modeset on DCN60. DSC is
-enabled, then `dcn401_enable_stream` reprograms stream attributes and
-clears the compressed FIFO encoding. A 16 or 20 Gbps link, which this
-encoder advertises, is validated and padded as if it were 10 Gbps, and
-`setup_dsc_config` cannot map the 64/80 Gbps aggregates. An unprivileged
-user with access to the DRM modeset interface can hit it.
-`skip_detection_link_training` changes behavior only when
-`DC_SKIP_DETECTION_LT` is set.
-
-**Step 8.3:** Record: Failure mode is a bad HDMI picture: DSC left in
-the uncompressed FIFO format, and high-rate modes rejected or timed with
-the wrong bit rate. Severity HIGH for those displays. It is not a kernel
-oops or a filesystem corruption bug.
-
-**Step 8.4:** Record: Benefit is high for DCN6 HDMI users on this stable
-tree, because the hardware support is already compiled in and the high-
-rate/DSC path does not work. Risk is low: the shared switches do not
-change 3–12 Gbps results, the deleted function is replaced by the DCN401
-function DCN42 already uses, and the encoder's `afmt` pointer is NULL.
-The 24 Gbps `default` arm is incomplete, and link-cap selection in
-`hdmi_frl_retrieve_link_cap` never promotes the encoder to 24 Gbps.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-- For: DSC programming is undone on the real DCN60 modeset path; 16/20
-  Gbps rates are already trained and clocked but scored as 10 Gbps;
-  encoding above 12 Gbps is reported as unspecified; the DSC bandwidth
-  helper rejects the aggregates those rates produce; the slice-width
-  formula matches DCN20; the patch is small, tested, and reviewed; it
-  matches this tree.
-- Against: the commit text says "new link rates"; 24 Gbps still has no
-  explicit case; `max_image_width` is a no-op here; the detection change
-  is debug-only; the mailing-list thread body could not be fetched.
-- Unresolved: full lore discussion, and whether AMD's test hit 24 Gbps.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. The FIFO clobber follows from the
-   call order in this tree. Tested-by Dan Wheeler is in the commit. The
-   3–12 Gbps cases are unchanged.
-2. Fixes a real bug that affects users? PASS. DCN60 HDMI DSC and 16/20
-   Gbps validation are wrong on hardware this tree already supports.
-3. Important issue? PASS. Broken HDMI output and wrong DSC timing on a
-   supported GPU. HIGH, not a panic.
-4. Small and contained? PASS. Seven files in amdgpu display, mostly case
-   labels, and a net deletion of a duplicate function.
-5. No new features or APIs? PASS. No new ioctl, parameter, or driver.
-   The rates are already in the enum and in the DCN60 encoder.
-6. Can apply to the local tree? PASS. Pre-image matches v7.3.6 and the
-   callees exist.
-
-**Step 9.3:** Record: Not a device-ID, quirk, device-tree, build, or
-documentation exception. It qualifies as a bug fix.
-
-**Step 9.4:** The DCN60 HDMI path in 7.3.6 programs DSC and then clears
-it, and it miscomputes every link above 12 Gbps that the same driver
-already negotiates. The patch is the correction for that code, and it
-does not depend on later 7.4 DSC sequencing rework.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone,
-  Tested-by Dan Wheeler, SOB Relja Vojvodic / Alex Hung / Alex Deucher.
-  No Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff matches the tree: 12 Gbps ceiling at
-  `dc_link_exports.c:371-372`; 10 Gbps `default` in
-  `dcn30_fpu.c:776-778` and `dml1_frl_cap_chk.c:682-684`;
-  `convert_bandwidth_to_frl_params` ends at 48000000; `dcn60_dsc.c:63`
-  is 5184 and slice width is integer division at line 184;
-  `dcn60_hpo_frl_stream_encoder.c:37` defines
-  `hpo_enc60_set_hdmi_stream_attribute` and line 324 installs it;
-  `link_detection.c:978-998` has no HDMI `skip_detection_link_training`
-  arm.
-- [Phase 2] DCN401 attribute function
-  (`dcn401_hpo_frl_stream_encoder.c:192`) does not write
-  `FIFO_PIXEL_ENCODING_TYPE`. DSC config at lines 500-515 sets it to 1
-  when DSC is on. DCN60 attribute function writes 0 at lines 55-70.
-- [Phase 2] `dcn20_dsc.c:419` already has the padded ceiling slice-width
-  formula.
-- [Phase 3] `git blame` on the encoding check: `fdaf63d9a83ae`. Enum
-  16/20/24 Gbps: `08d4acb07f6c5`. DCN60 file added by `7f7d7ea1fa515`
-  (2026-08-06). `git merge-base --is-ancestor` was not required; those
-  commits appear in `git log` of the files and HEAD is `1a0388846138e`
-  Linux 7.3.6.
-- [Phase 3] No Fixes: tag to follow.
-- [Phase 4] Web search found the commit title in Alex Deucher's drm-
-  next-7.4 pull (10 Sep 2026). lore fetch blocked by Anubis. `b4` 0.16.0
-  is installed; `b4 dig` was not run because the commit object is not in
-  this repository.
-- [Phase 5] Call order verified in `link_dpms.c:2571`
-  (`setup_stream_attribute`), `link_dpms.c:2711-2713`
-  (`link_set_dsc_on_stream` for HDMI FRL DSC), `link_dpms.c:2736`
-  (`enable_stream`). `dcn60_init.c:37` assigns `dcn401_enable_stream`,
-  which calls `setup_stream_attribute` again at `dcn401_hwseq.c:935`.
-- [Phase 5] `frl_params` is zero-initialized at
-  `dcn30_hpo_frl_stream_encoder.c:842`, so the new `default: break`
-  stores 0 rather than an uninitialized value. `IS_FRL_16G_CAPABLE` is
-  set only in `dcn60_dio_link_encoder.c`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `dsc60_construct` is called
-  only from `dcn60_resource.c:1799`, and line 1802 then sets
-  `max_image_width = 5760`. Encoder allocation is `kzalloc_obj` at
-  `dcn60_resource.c:1463`. `skip_detection_link_training` exists at
-  `dc.h:1149` and is set from `DC_SKIP_DETECTION_LT` in
-  `amdgpu_dm.c:675-676`.
-- [Phase 8] Failure mode: HDMI DSC FIFO forced back to uncompressed
-  after DSC programming, and 16/20 Gbps math uses 10 Gbps. Severity HIGH
-  for DCN6 HDMI, not a panic.
-- UNVERIFIED: Review-thread comments, NAKs, and any stable nomination
-  beyond the tags in the commit message. Those did not drive the
-  decision; the call order and the rate tables in this tree did.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`. Read the Git commit
+object and checked its body, identities, and all five trailers against
+the supplied message. |
+| 2 | Inspected `git show --stat --patch`, the descriptor type,
+initializer expansion, and all four APG4 offsets and base indices.
+Confirmed two hunks in one file. |
+| 3 | Ran range-limited blame, path-limited file and author histories,
+`git show` on the introducing and nearby audio commits, and ancestry
+checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
+|
+| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
+Lore returned access errors. Retrieved the original headers, diff,
+thread, test reply, and later DP patch from mirrors. Both the archived
+patch and commit produced patch ID
+`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
+and stable-list results. |
+| 5 | Semcode was unavailable. Searched the local source for every APG
+constructor caller, traced modeset and audio callbacks, checked the
+Makefile selects the FRL implementation under `link/hwss/`, and compared
+sibling drivers. Searches that included nonexistent optional paths were
+resolved against the actual files. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and clean target-file status. Dry-applied the patch. The first isolated
+build lacked a DML include path. Repeating it with the driver’s DML
+include flags compiled the object successfully. Verified the symbol size
+with `nm -S`. |
+| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
+the 20-entry display history. |
+| 8 | Checked FRL resource assignment, audio callback guards, register
+accesses, DRM ioctl permissions, and the saved `.config`. Direct
+hardware behavior and incidence remain unverified. |
+| 9 | Compared the verified findings with the local stable rules. The
+conclusion rests on the bounds error, hardware mapping, and clean
+applicability. |
 
 **YES**
 
- .../drm/amd/display/dc/core/dc_link_exports.c |   3 +-
- .../drm/amd/display/dc/dml/dcn30/dcn30_fpu.c  |  18 ++-
- .../drm/amd/display/dc/dml/dml1_frl_cap_chk.c |   8 +-
- drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c   |   8 ++
- .../drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c  |   4 +-
- .../hpo/dcn60/dcn60_hpo_frl_stream_encoder.c  | 131 +-----------------
- .../drm/amd/display/dc/link/link_detection.c  |   2 +
- 7 files changed, 37 insertions(+), 137 deletions(-)
+ .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-index 14fc4ef482f16..4a316ddd36dcc 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-@@ -368,8 +368,7 @@ enum dc_link_encoding_format dc_link_get_highest_encoding_format(const struct dc
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+index e22a6b638a9da..0a34f5d9d9e07 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
+ #define apg_regs_init(id)\
+ 	APG_DCN31_REG_LIST_RI(id)
  
- 		if (frl_link_settings->frl_link_rate == HDMI_FRL_LINK_RATE_DISABLE)
- 			return DC_LINK_ENCODING_HDMI_TMDS;
--		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS &&
--				frl_link_settings->frl_link_rate <= HDMI_FRL_LINK_RATE_12GBPS)
-+		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS)
- 			return DC_LINK_ENCODING_HDMI_FRL;
- 	}
+-static struct dcn31_apg_registers apg_regs[4];
++static struct dcn31_apg_registers apg_regs[5];
  
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-index 6f5a11d378992..b8e5985f93077 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-@@ -774,12 +774,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
- 		frl_params->r_bit_nominal = 8.0e9;
- 		break;
- 	case HDMI_FRL_LINK_RATE_10GBPS:
--	default:
- 		frl_params->r_bit_nominal = 10.0e9;
- 		break;
- 	case HDMI_FRL_LINK_RATE_12GBPS:
- 		frl_params->r_bit_nominal = 12.0e9;
- 		break;
-+	case HDMI_FRL_LINK_RATE_16GBPS:
-+		frl_params->r_bit_nominal = 16.0e9;
-+		break;
-+	case HDMI_FRL_LINK_RATE_20GBPS:
-+		frl_params->r_bit_nominal = 20.0e9;
-+		break;
-+	default:
-+		break;
- 	}
+ static const struct dcn31_apg_shift apg_shift = {
+ 	DCN31_APG_MASK_SH_LIST(__SHIFT)
+@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
+ 	apg_regs_init(0),
+ 	apg_regs_init(1),
+ 	apg_regs_init(2),
+-	apg_regs_init(3);
++	apg_regs_init(3),
++	apg_regs_init(4);
  
- 	if (timing->flags.DSC &&
-@@ -802,12 +809,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
- 			frl_params->r_bit_nominal = 8.0e9;
- 			break;
- 		case HDMI_FRL_LINK_RATE_10GBPS:
--		default:
- 			frl_params->r_bit_nominal = 10.0e9;
- 			break;
- 		case HDMI_FRL_LINK_RATE_12GBPS:
- 			frl_params->r_bit_nominal = 12.0e9;
- 			break;
-+		case HDMI_FRL_LINK_RATE_16GBPS:
-+			frl_params->r_bit_nominal = 16.0e9;
-+			break;
-+		case HDMI_FRL_LINK_RATE_20GBPS:
-+			frl_params->r_bit_nominal = 20.0e9;
-+			break;
-+		default:
-+			break;
- 		}
- 	}
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-index da2c92e5c02f5..bfbc64163d015 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-@@ -680,12 +680,18 @@ static double calculate_compressed_active_time(uint32_t h_active,
- 		r_bit_nominal = 8.0e9;
- 		break;
- 	case FRL_LINK_RATE_10GBPS:
--	default:
- 		r_bit_nominal = 10.0e9;
- 		break;
- 	case FRL_LINK_RATE_12GBPS:
- 		r_bit_nominal = 12.0e9;
- 		break;
-+	case FRL_LINK_RATE_16GBPS:
-+		r_bit_nominal = 16.0e9;
-+		break;
-+	case FRL_LINK_RATE_20GBPS:
-+	default:
-+		r_bit_nominal = 20.0e9;
-+		break;
- 	}
- 
- 	f_tb_average = pix_clk / (h_active + h_blank)
-diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-index ba4988118c689..febb6af43827a 100644
---- a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-+++ b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-@@ -1290,6 +1290,14 @@ static bool convert_bandwidth_to_frl_params(
- 		*num_lanes = 4;
- 		*frl_rate = 12000;
- 		break;
-+	case 64000000:
-+		*num_lanes = 4;
-+		*frl_rate = 16000;
-+		break;
-+	case 80000000:
-+		*num_lanes = 4;
-+		*frl_rate = 20000;
-+		break;
- 	default:
- 		return false;
- 	}
-diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-index 0cfedd4268c67..5bb4ed1d1ba73 100644
---- a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-+++ b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-@@ -60,7 +60,7 @@ void dsc60_construct(struct dcn60_dsc *dsc,
- 	dsc->dsc_shift = dsc_shift;
- 	dsc->dsc_mask = dsc_mask;
- 
--	dsc->max_image_width = 5184;
-+	dsc->max_image_width = 5760;
- }
- 
- static void dsc60_init_reg_values(struct dsc60_reg_values *reg_vals)
-@@ -181,7 +181,7 @@ static bool dsc60_prepare_config(const struct dsc_config *dsc_cfg, struct dsc60_
- 
- 	// TODO: in addition to validating slice height (pic height must be divisible by slice height),
- 	// see what happens when the same condition doesn't apply for slice_width/pic_width.
--	dsc_reg_vals->pps.slice_width = (u16)(dsc_cfg->pic_width / dsc_cfg->dc_dsc_cfg.num_slices_h);
-+	dsc_reg_vals->pps.slice_width = (u16)((dsc_cfg->pic_width + dsc_cfg->dsc_padding + dsc_cfg->dc_dsc_cfg.num_slices_h - 1) / dsc_cfg->dc_dsc_cfg.num_slices_h);
- 	dsc_reg_vals->pps.slice_height = (u16)(dsc_cfg->pic_height / dsc_cfg->dc_dsc_cfg.num_slices_v);
- 
- 	ASSERT(dsc_reg_vals->pps.slice_height * dsc_cfg->dc_dsc_cfg.num_slices_v == dsc_cfg->pic_height);
-diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-index 3f3704b68021a..bded65896ef51 100644
---- a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-+++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-@@ -32,135 +32,6 @@
- 
- #define VBI_LINE_0 0
- 
--/* setup stream encoder in hdmi mode */
--/* Precondition: link is trained */
--static void hpo_enc60_set_hdmi_stream_attribute(
--	struct hpo_frl_stream_encoder *enc,
--	struct dc_crtc_timing *crtc_timing,
--	struct frl_borrow_params *borrow_params,
--	int odm_combine_num_segments)
--{
--	(void)odm_combine_num_segments;
--	uint32_t h_active;
--	uint32_t h_blank;
--	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
--
--	DC_LOG_DEBUG("Entering [%s]\n", __func__);
--
--	/* Configure pixel encoding */
--	switch (crtc_timing->pixel_encoding) {
--	case PIXEL_ENCODING_YCBCR422:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 1);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
--		break;
--	case PIXEL_ENCODING_YCBCR420:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 2);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 1);
--		break;
--	default:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 0);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
--		break;
--	}
--
--	/* Configure color depth */
--	switch (crtc_timing->display_color_depth) {
--	case COLOR_DEPTH_888:
--		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_DEEP_COLOR_DEPTH, 0,
--				HDMI_DEEP_COLOR_ENABLE, 0);
--		break;
--	case COLOR_DEPTH_101010:
--		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 1,
--					HDMI_DEEP_COLOR_ENABLE, 0);
--		} else {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 1,
--					HDMI_DEEP_COLOR_ENABLE, 1);
--		}
--		break;
--	case COLOR_DEPTH_121212:
--		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 2,
--					HDMI_DEEP_COLOR_ENABLE, 0);
--		} else {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 2,
--					HDMI_DEEP_COLOR_ENABLE, 1);
--		}
--		break;
--	default:
--		break;
--	}
--
--	/* When compression active, CD/PP/Phase field shall be zero in GCP */
--	if (crtc_timing->flags.DSC) {
--		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_DEEP_COLOR_DEPTH, 0,
--				HDMI_DEEP_COLOR_ENABLE, 0);
--	}
--
--	/* Configure horizontal active and blank size */
--	h_active = crtc_timing->h_addressable + crtc_timing->h_border_left + crtc_timing->h_border_right;
--	h_blank = crtc_timing->h_total - h_active;
--
--	if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR420 ||
--			crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--		h_active /= 2;
--		h_blank /= 2;
--	}
--
--	REG_SET_2(HDMI_TB_ENC_H_ACTIVE_BLANK, 0,
--			HDMI_H_ACTIVE, h_active,
--			HDMI_H_BLANK, h_blank);
--
--	/* Configure borrow parameters */
--	REG_UPDATE(HDMI_TB_ENC_MODE,
--			HDMI_BORROW_MODE, borrow_params->borrow_mode);
--	REG_UPDATE(HDMI_TB_ENC_PACKET_CONTROL,
--			HDMI_MAX_PACKETS_PER_LINE, borrow_params->audio_packets_line);
--	REG_SET_2(HDMI_TB_ENC_HC_ACTIVE_BLANK, 0,
--			HDMI_HC_ACTIVE, borrow_params->hc_active_target,
--			HDMI_HC_BLANK, borrow_params->hc_blank_target);
--
--	/* Enable transmission of General Control packet on every frame */
--	REG_UPDATE_2(HDMI_TB_ENC_VBI_PACKET_CONTROL1,
--		HDMI_GC_CONT, 1,
--		HDMI_GC_SEND, 1);
--
--	/* Disable Audio Content Protection packet transmission */
--	/* TODO: review if this needs to be here */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_ACP_SEND, 0);
--
--	/* Enable Audio InfoFrame packet transmission. */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_SEND, 1);
--
--	/* update double-buffered AUDIO_INFO registers immediately */
--//	ASSERT(enc->afmt);
--//	enc->afmt->funcs->audio_info_immediate_update(enc->afmt);
--
--	/* Select line number on which to send Audio InfoFrame packets */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_LINE,
--				VBI_LINE_0 + 2);
--
--	/* set HDMI GC AVMUTE */
--	REG_UPDATE(HDMI_TB_ENC_GC_CONTROL, HDMI_GC_AVMUTE, 0);
--
--	DC_LOG_DEBUG("Exiting [%s]\n", __func__);
--}
--
- static void hpo_enc60_audio_mute_control(
- 	struct hpo_frl_stream_encoder *enc,
- 	bool mute)
-@@ -321,7 +192,7 @@ static const struct hpo_frl_stream_encoder_funcs dcn401_str_enc_funcs = {
- 	.hdmi_frl_enable		= hpo_enc401_enable,
- 	.hdmi_frl_unblank		= hpo_enc401_unblank,
- 	.hdmi_frl_blank			= hpo_enc401_blank,
--	.hdmi_frl_set_stream_attribute	= hpo_enc60_set_hdmi_stream_attribute,
-+	.hdmi_frl_set_stream_attribute	= hpo_enc401_set_hdmi_stream_attribute,
- 	.validate_hdmi_frl_output	= hpo_enc3_validate_hdmi_frl_output,
- 	.update_hdmi_info_packets	= hpo_enc401_update_hdmi_info_packets,
- 	.stop_hdmi_info_packets		= hpo_enc401_stop_hdmi_info_packets,
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-index 24f9ecd2acb3b..699c5fff21831 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-@@ -995,6 +995,8 @@ static bool should_verify_link_capability_destructively(struct dc_link *link,
- 					}
- 				}
- 			}
-+		} else if (link->dc->debug.skip_detection_link_training) {
-+			destrictive = false;
- 		}
- 	}
- 
+ 	apg31_construct(apg60, ctx, inst,
+ 			&apg_regs[inst],
 -- 
 2.53.0
 
