@@ -2,46 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA728606E123
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B892A609BFD3
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNgmTrlJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L69KM1Xr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4D9F110F8AB;
-	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A90F10EE2C;
+	Mon, 21 Dec 2026 17:32:09 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 031B710F8A3;
- Mon, 21 Dec 2026 17:31:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3BD2710EE2C
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:32:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DE46141FDA;
- Mon, 21 Dec 2026 17:31:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034DE1F000E7;
- Mon, 21 Dec 2026 17:31:34 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 24EF74436E;
+ Mon, 21 Dec 2026 17:32:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B611F000DA;
+ Mon, 21 Dec 2026 17:32:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874296;
- bh=pihZGv4br+tQIMxCKj0vuAYfzzdhtwDqpuezRTap73U=;
+ s=k20260515; t=1797874323;
+ bh=HFXuqtUCSsaeLhg39C9Wz0jj3ievgbvlfYY9m76x5f8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=LNgmTrlJPiv0Y8nVPgwzk7bfm0K0wTRZTe8S27U+ZT9bgFSKF/F3WRYrRnpyaaGZ/
- Y5iUCqz1hbCuTdcdOPN3HnSln/G7xUynL6UqpVPcH6OB5L+8sCViZQkNFpu8YGFsYR
- pDHtf3Lf6sXopp2vyE037waMT44EiCZe/1u8lgg4CUYOphVvTWMzvnGZSy/1dWojih
- NUf8ZiCMsR/8ZrzkSNq6LiJEDW4mLPkURcJtH04PDvX2qXBBgixBfEMJ5jIE0DzTXd
- Ysos8q823lKwpPA8KXDUIS24YewPsZdDmwVNptjR5IVtiBKPMcDn2Np2JcoyA0Uudr
- 92BHHmjWwUrWw==
+ b=L69KM1XrmMwmJPOGIkoaUj2cViiRNwaYv6BnG8cY3VDFmU/zc+nUn0HmbPIUN1knf
+ 1xlW8vXYV8/4TShH9S7C6y+8UTxtNBtPyIk8MMrDJq6XZVOhRWSvVvSx6T9kFy9d70
+ Fqxadup2riSdexZxhPMcswx1vPTvHss88/IDgxV7dyZ1gpb33pl7STQwuAE9vfN824
+ 96/zRj6nCAJBM8H8wMSOtj1m0kRGE5wvgaQDyk0UOy+HqVcdakGPMIgbopWYGr5ZAn
+ HZDhLG1iVODLlUxWD11qar/gWSCZtWcGvXD2EJqxeKKEHo8e3VHvKqEJyqwgRs9LZR
+ y4odHCqR7YoVA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Roman Li <roman.li@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Jun Yan <jerrysteve1101@gmail.com>,
+ Douglas Anderson <dianders@chromium.org>, Sasha Levin <sashal@kernel.org>,
+ thierry.reding@gmail.com, airlied@gmail.com, daniel@ffwll.ch,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Force DSC to 8bpp for SST DP
- tunneling over USB4
-Date: Mon, 21 Dec 2026 11:58:21 -0500
-Message-ID: <20261221171316.1184659-586-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/panel-edp: Add BOE NV140FHD-N43 panel
+Date: Mon, 21 Dec 2026 11:58:35 -0500
+Message-ID: <20261221171316.1184659-600-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,327 +58,209 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Jun Yan <jerrysteve1101@gmail.com>
 
-[ Upstream commit c30b9813bce1d9e2361dc80ef40208b045bde8ca ]
+[ Upstream commit d81e2537f8082cf416e3de7bcf758191e8ef771b ]
 
-A 4K144 display attached through a USB4 (Thunderbolt) dock does not light
-up on DCN4.2.  The native DP link bandwidth reported for the sink is far
-larger than the USB4 tunnel can carry, so DSC is sized to the link and the
-resulting stream overflows the tunnel's granted bandwidth.  The bandwidth
-allocation request fails and the display stays dark.
+Add the BOE NV140FHD-N43 14.0" 1920x1080 eDP panel found in the
+Sunniwell Z96A.
 
-When the endpoint is a USB4 DPIA with BW allocation enabled, force DSC and
-cap the target to 8 bpp in SST mode. This keeps the compressed stream within
-the tunnel budget and reserves headroom for other DP tunnels
-sharing the same host router.
+raw EDID:
 
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+00 ff ff ff ff ff ff 00 09 e5 f4 03 00 00 00 00
+13 1c 01 04 a5 1f 11 78 02 3f 62 94 5e 56 94 28
+21 4f 58 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 c8 36 80 cc 70 38 14 40 30 20
+36 00 35 ae 10 00 00 1a 86 24 80 cc 70 38 14 40
+64 64 44 05 35 ad 10 00 00 1a 00 00 00 fe 00 53
+54 41 52 52 59 0a 20 20 20 20 20 20 00 00 00 fe
+00 4e 56 31 34 30 46 48 44 2d 4e 34 33 0a 00 97
+
+Timings are a bit of a guess based on other similar panels.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+[dianders: Added note about timings being a guess]
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20261011164417.151770-1-jerrysteve1101@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c30b9813bce1` to the checked-out **v7.3.6** tree. Its AMD
-display driver enables USB4 bandwidth allocation on DCN4.2, yet its
-single-stream DisplayPort path still chooses compression using the
-native DP link bandwidth. AMD reported that this leaves a dock-connected
-4K 144 Hz display dark. The six-line fix applies cleanly and works
-independently of the adjacent MST patch. [Original
-patch](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150989.html)
+**Verdict: YES.** This adds one panel ID to the table of an existing
+driver, applies cleanly to 7.3.6 and can't affect any other hardware.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
+- **1.1** Subsystem `drm/panel-edp`. Verb "Add". It adds an ID-table
+  entry for the BOE NV140FHD-N43 panel (14", 1920x1080) used in the
+  Sunniwell Z96A.
+- **1.2** Tags: Signed-off-by Jun Yan (author). Reviewed-by and Signed-
+  off-by Douglas Anderson, the panel-edp maintainer, who applied it.
+  Link:
+  patch.msgid.link/20261011164417.151770-1-jerrysteve1101@gmail.com.
+  There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
+- **1.3** The body gives the raw EDID. It decodes to vendor BOE (`09
+  e5`), product 0x03f4 and name "NV140FHD-N43". The author notes the
+  timings are a guess based on similar panels.
+- **1.4** It is not a disguised fix in the usual sense. It belongs to
+  the "new device ID for an existing driver" exception class. See the
+  user-visible effect in Phase 5.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` · **Force** · Enable Display Stream
-Compression (DSC) and cap its target at 8 bits per pixel for single-
-stream transport (SST) over a bandwidth-managed USB4 tunnel. |
-| 1.2 Tags | `Reviewed-by: Roman Li <roman.li@amd.com>` · `Signed-off-
-by: Fangzhi Zuo <jerry.zuo@amd.com>` · `Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all the trailers. |
-| 1.3 Body | The author reports a dark 4K 144 Hz display on DCN4.2
-through a USB4/Thunderbolt dock. The stream sized for the native DP link
-exceeds the tunnel grant, and the allocation request fails. The report
-identifies the hardware generation but gives no kernel release,
-bandwidth measurements, or stack trace. |
-| 1.4 Hidden fix | The subject describes a policy change. The body
-identifies the concrete failure it corrects during ordinary display use.
-|
+## Phase 2: Diff
+- **2.1** One file, `drivers/gpu/drm/panel/panel-edp.c`, +1/-0, in the
+  `edp_panels[]` table only.
+- **2.2** Before: an eDP panel reporting BOE 0x03f4 is unknown. After:
+  it matches and uses `delay_200_500_e50`.
+- **2.3** Category (h): a hardware ID-table entry.
+- **2.4** The change is obviously correct. The entry only matches BOE
+  0x03f4, which has no other entry in this tree. It uses an existing
+  delay struct and adds no code path.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1** `delay_200_500_e50` dates from 5540cf8f3e8dac (2021) and is
+  present here at line 1787. The detection and table machinery has been
+  in place for years.
+- **3.2** There is no Fixes: tag, so nothing to follow.
+- **3.3** The upstream commit d81e2537f8082 is in v7.4-rc1 (via drm-
+  next-2026-10-21). Between this tree and its parent, only other panel-
+  ID additions touched the file (Sharp LQ138P1JX61, BOE NV140FHM-T0A,
+  CSOT MNE007QB1-1, and others). None is a prerequisite.
+- **3.4** The author is an occasional contributor. The reviewer and
+  committer is the subsystem maintainer.
+- **3.5** No dependencies.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, **6 additions, 0 deletions**, in
-`apply_dsc_policy_for_stream()` in
-[amdgpu_dm_connector.c](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1266). |
-| 2.2 Before and after | Previously, the helper took its target-bpp
-override from the connector and passed the DP link bandwidth to the DSC
-calculator. The patch keeps that calculation and, for a USB4 DPIA whose
-`bw_alloc_enabled` flag is set, sets the per-stream maximum to `8 * 16`
-and `force_dsc_when_not_needed` to `true`. This affects normal stream
-setup. |
-| 2.3 Mechanism | This is a bandwidth-accounting mismatch. When the
-native link can carry the uncompressed timing, the calculator can leave
-DSC off. When compression is needed, it can choose a higher bitrate than
-the tunnel can carry. The two assignments address those two cases. [DSC
-target selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1530) |
-| 2.4 Quality and risk | The caller requires a DSC-capable sink and
-honors an explicit DSC disable. The calculator still checks encoder and
-decoder capabilities. The trade-off is that a qualifying tunnel with
-ample bandwidth can also get compression at the lower target. The code
-uses a fixed ceiling, so it cannot guarantee that every possible tunnel
-grant will suffice. |
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found one revision (v1) of a single standalone patch.
+  The applied version is the latest.
+- **4.2** Doug Anderson questioned the low product ID (0x03f4) and the
+  "STARRY" string in the EDID. He asked where the timings came from and
+  said none of this was necessarily blocking.
+  - The author said there is no datasheet. They used the NV140FHM-N43
+    sheet and found the same EDID in the third-party linuxhw/EDID
+    database (BOE03F4).
+  - Doug corrected the author's reading of the enable delay to 50 ms.
+    That matches the committed entry (`delay_200_500_e50`).
+  - No NAKs.
+- **4.3** No bug report is linked. The linuxhw entry suggests the panel
+  appears in more than one machine (UNVERIFIED beyond the author's
+  statement).
+- **4.4** Standalone, not part of a series.
+- **4.5** No stable-specific discussion found.
 
-### Phase 3 — Git history
+## Phase 5: Code semantics
+- **5.1–5.3** No function is modified. The table is read by
+  `find_edp_panel()`, which `panel_edp_probe()` calls at line 820 after
+  reading the EDID base block.
+- **5.4** When no entry matches (lines 829–833), the driver:
+  - fires a `WARN_ON` splat;
+  - logs "Unknown panel %s %#06x, using conservative timings";
+  - falls back to conservative timings (2000 ms unprepare, 200 ms
+    enable).
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0e967e086e75` moved the helper into the connector file.
-Blame in its former location traces the native-link calculation to
-`998b7ad2efd4`, present by v5.14. The relevant hardware enablement came
-later. `a6713b890c79` enabled DCN4.2 USB4 bandwidth allocation and
-`bd096a56da7c` added its display resources. Both first appear in the
-v7.1 release lineage. The first observed failing kernel is unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer. The attribution above comes
-from blame, the original changes, and release ancestry. |
-| 3.3 Related history | `c96d79332efa` added the local null-link guard.
-The candidate’s parent, `cd53dcd2a7d7`, fixes the separate MST bandwidth
-calculation. A later change, `0d7ee3341609`, extends the cap to tunnels
-with allocation disabled and explicitly preserves this candidate’s
-behavior when allocation is enabled. [Follow-up commit](https://linux.go
-oglesource.com/linux/kernel/git/torvalds/linux.git/+/0d7ee3341609151ceb6
-071e85e102e9b1806b6dc) |
-| 3.4 Author | Fangzhi Zuo authored the earlier SST policy refactor,
-this fix, and its MST companion. Local history also shows other DSC
-fixes from Zuo. `MAINTAINERS` lists Harry Wentland and Leo Li for AMD
-Display Core and Alex Deucher for AMDGPU. |
-| 3.5 Prerequisites | The endpoint type, allocation flag, both DSC
-options, and their consumers exist in v7.3.6. The MST companion changes
-a different function in a different file. The SST fix stands alone. |
+  So on this hardware today, every boot produces a WARN backtrace and a
+slower panel power sequence. With `panic_on_warn` set, the WARN means a
+panic.
+- **5.5** The same pattern applies to every other ID entry in this
+  table.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6. The driver, the BOE section,
+  `delay_200_500_e50` and the WARN_ON fallback are all present. There is
+  no existing 0x03f4 entry.
+- **6.2** `git apply --check` of the upstream patch on this tree
+  succeeds.
+- **6.3** No equivalent entry is already present.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig`, `-a`, and `-w` returned
-archive errors. I recovered the original message from a lore mirror and
-verified that its patch ID matches the commit. The AMD-GFX subject
-search returned one posting, dated September 8, 2026. The archived
-thread shows no direct reply to patch 36, NAK, or requested revision.
-[Original message and thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-37-chen-yu.chen@amd.com/) |
-| 4.2 Review and testing | The original went to `amd-gfx`, with both
-Display Core maintainers, reviewer Roman Li, and tester Daniel Wheeler
-copied. Wheeler reported series testing on four systems, including 4K
-144 Hz SST DSC and USB4 dock configurations. The report lists those
-cases separately, so it does not establish a retest of the precise
-failing combination. [Series test report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | The author’s submission documents the failure. There
-is no separate `Reported-by:` or `Link:` trailer. I could not establish
-an independent report or affected-user count. |
-| 4.4 Series | This was patch **36/66**. Patch **35/66** handles docks
-that fan out through an internal MST hub, whose DSC policy is computed
-separately. [MST companion](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150910.html) |
-| 4.5 Stable discussion | The stable archive mirror returned no matches
-for the subject fragment or commit ID. A broader symptom search hit an
-anti-bot page. I found no verified stable nomination or objection in the
-material reviewed. |
+## Phase 7: Subsystem
+- **7.1** DRM panel driver, peripheral. It affects only devices with
+  this exact panel.
+- **7.2** The file is very active, mostly with ID additions. Such
+  additions are a routine stable category.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1** Affects users of this specific panel only (Sunniwell Z96A and
+  any other device with BOE 0x03f4).
+- **8.2** Triggered on every boot or probe on that hardware. It is not
+  user-triggerable on other systems.
+- **8.3** Without the entry: a WARN splat on every probe (a panic under
+  `panic_on_warn`) and non-optimal, slower power timings. MEDIUM
+  severity.
+- **8.4** The benefit is moderate for affected users. The risk is close
+  to zero: one table row, matched only by this panel ID. Timings are
+  guesses, but they were reviewed and the author says they work on the
+  hardware.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `apply_dsc_policy_for_stream()` is the only
-modified function. |
-| 5.2 Callers | Its sole direct caller is `create_stream_for_sink()`,
-under `CONFIG_DRM_AMD_DC_FP`. Connector mode validation and AMD’s atomic
-modeset check both reach stream creation. [Caller and capability
-guard](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1585) |
-| 5.3 Callees | `dc_link_get_link_cap()` supplies the preferred or
-verified DP link settings. On direct SST DP, `dc_dsc_compute_config()`
-uses the options and sets a valid target before the caller marks the
-stream compressed. The later USB4 allocation path computes its request
-from the resulting stream timing, including DSC bits per pixel. [DSC
-calculation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1992) · [USB4
-allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2360) |
-| 5.4 Reachability | A DRM atomic modeset reaches
-`amdgpu_dm_atomic_check()` → `dm_update_crtc_state()` →
-`amdgpu_dm_create_validate_stream_for_sink()` →
-`create_stream_for_sink()` → the changed helper. `DRM_IOCTL_MODE_ATOMIC`
-requires DRM master access. Ordinary display configuration by a
-compositor is sufficient. |
-| 5.5 Similar code | The eDP helper already uses `8 * 16` for its own
-target policy. MST computes its range separately in
-`compute_mst_dsc_configs_for_link()`. Neither supplies the missing USB4
-SST policy. |
+## Phase 9: Synthesis
+**For:** it is a device ID added to an existing driver, which is an
+explicit stable exception. It is one line, maintainer-reviewed, removes
+a WARN splat on real hardware and applies cleanly.
 
-### Phase 6 — Local applicability
+**Against:** the timings come from a datasheet for a similar panel, not
+this one. There is no DT for the Sunniwell Z96A in this tree or in
+mainline, so its users presumably carry their own DT (UNVERIFIED).
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. Local DCN4.2 initialization enables USB4 allocation
-support. Link detection can set `bw_alloc_enabled`, and the SST helper
-still passes native-link bandwidth without the tunnel override.
-[Platform enablement](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:605) · [Allocation
-flag](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia_bw.c:228)
-|
-| 6.2 Clean application | `git apply --check --index --verbose`
-succeeded at line 1289 with a 22-line offset. The whitespace check also
-passed. No backport edits are needed. |
-| 6.3 Equivalent fix | Local source inspection and path-limited history
-found no equivalent SST override. The local tunnel validator can reject
-an oversized request, but that happens after stream sizing. [Tunnel
-validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:720) |
+**Stable rules checklist:**
+1. Obviously correct: PASS (one table row, reviewed by the maintainer).
+2. Real issue: PASS (unknown-panel WARN and fallback timings on real
+   hardware).
+3. Importance: PASS under the device-ID exception.
+4. Small: PASS (+1 line).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS (`git apply --check` succeeds).
 
-### Phase 7 — Subsystem
+**Exception category:** device ID or quirk addition to an existing
+driver.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected path
-controls whether an AMD-connected external display can operate at the
-requested mode. |
-| 7.2 Activity | The latest 20 local AMD display changes include DCN4.2,
-connector, and stream-validation fixes. The relevant policy and platform
-support are present in the checkout. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | AMD Display Core users with a DSC-capable SST display
-behind a USB4 DPIA operating in bandwidth-allocation mode. DCN4.2 is the
-reported platform. |
-| 8.2 Trigger | Requesting a mode whose selected stream bandwidth
-exceeds the tunnel budget. The documented example is 4K at 144 Hz
-through a dock. It occurs in mode selection and allocation. Frequency
-across devices is unverified. |
-| 8.3 Severity | **HIGH for the affected configuration.** The requested
-mode produces no usable display output. The evidence establishes a
-display failure, with no reported system crash or data loss. |
-| 8.4 Balance | **High benefit for affected users, low regression
-risk.** Six guarded lines restore a usable output in the reported case.
-The main cost is potentially unnecessary compression on other qualifying
-tunnels. |
-
-### Phase 9 — Decision
-
-**9.1 Record:** The strongest evidence for backporting is the reported
-loss of display output, the reachable local code path, the matching
-reviewed patch, the series test report, and the clean application. The
-main reservation is the fixed 8 bpp policy. The exact failing hardware
-combination was not independently tested in this checkout.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — both options have the
-required effect in the local calculator. The commit carries a tester’s
-sign-off backed by a public series test report. |
-| 2. Fixes a real user-visible bug | **PASS** — AMD documented a dark
-dock-connected display. |
-| 3. Important issue | **PASS** — loss of the requested display output
-is a significant hardware compatibility failure. |
-| 4. Small and contained | **PASS** — six additions in one existing
-helper. |
-| 5. No new feature or API | **PASS** — the patch sets two existing,
-internal per-stream options. |
-| 6. Applies to this tree | **PASS** — indexed dry-run application
-succeeded against v7.3.6. |
-
-**9.3 Record:** Hardware-specific workaround for an existing supported
-display path, consistent with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
-
-**9.4 Record:** Take the SST fix as written for this checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject against the upstream Git ref and read
-the commit body, author, parent, and complete trailers with `git show`.
-Confirmed upstream ancestry. |
-| 2 | Inspected the diff, `--numstat`, surrounding connector branches,
-DSC defaults, target selection, and capability checks. Confirmed one
-guarded hunk and both policy effects. |
-| 3 | Blamed the helper before and after its file move, inspected the
-platform enablement commits, tested release ancestry, and searched path-
-limited file and author history. Read both the MST companion and later
-USB4 follow-up. |
-| 4 | Tried all three `b4 dig` modes and retried through a mirror. After
-the lookup errors, fetched the raw message, checked its recipients, and
-matched its `git patch-id --stable` value,
-`6a4afbc48a88a88f37d9b27a955e635b3cd433b8`. Checked the thread, series
-test reply, AMD-GFX search, and stable archive searches. |
-| 5 | Traced the connector and atomic callers, DRM access check, DSC
-calculator, USB4 bandwidth request, and sibling eDP/MST policies in the
-local sources. |
-| 6 | Checked `HEAD`, the Makefile version, DCN4.2 initialization,
-allocation-flag assignment, local source and history, ancestry, and dry-
-run patch application. Confirmed the original hunk fits without
-modification. |
-| 7 | Read the Display Core and AMDGPU `MAINTAINERS` entries and the
-latest 20 path-limited display commits. |
-| 8 | Cross-checked the reported symptom against local router-budget
-validation and stream bandwidth calculation. The local `.config`
-disables AMDGPU. I did not build or run the fix on the affected
-hardware. |
-| 9 | Compared the findings with `Documentation/process/stable-kernel-
-rules.rst`. The exact first failing release, number of affected users,
-and a before/after test on the specific dock remain unverified. |
+## Verification
+- [Phase 1] Read the upstream commit d81e2537f8082 with `git show`. Tags
+  are as listed. Decoded the EDID vendor/product as BOE 0x03f4.
+- [Phase 2] The diff is +1 line in `edp_panels[]` only (`git show
+  --stat`).
+- [Phase 3] `git blame`: `delay_200_500_e50` came from 5540cf8f3e8dac
+  (2021). `git describe --contains` puts the commit in drm-
+  next-2026-10-21, and `merge-base --is-ancestor` confirms it is in
+  v7.4-rc1. Intermediate commits in the file are only unrelated panel
+  additions.
+- [Phase 4] `b4 dig -c` found the thread. `b4 dig -a` shows only v1. I
+  read the mbox: Doug's questions, the author's datasheet and linuxhw
+  answer, and Doug's correction of enable to 50 ms, which matches the
+  commit.
+- [Phase 5] Read `panel_edp_probe()` lines 800–845: an unmatched ID
+  gives `WARN_ON` plus conservative timings.
+  `panel_edp_set_conservative_timings()` uses 2000 ms unprepare and 200
+  ms enable.
+- [Phase 6] `git describe HEAD` is v7.3.6. `grep` finds no existing
+  0x03f4 entry. `git apply --check` gives APPLY_OK.
+- [Phase 7] `git grep z96a` finds no in-tree DT for the board, here or
+  in origin/master.
+- UNVERIFIED: how many shipping devices use this panel beyond the
+  author's board and the one linuxhw EDID entry.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index a2dd197eee53a..646be46bae724 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1294,6 +1294,12 @@ static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconnector,
- 	link_bandwidth_kbps = dc_link_bandwidth_kbps(aconnector->dc_link,
- 							dc_link_get_link_cap(aconnector->dc_link));
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index e850fa0741470..b9fe9a3c10fea 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2004,6 +2004,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0xd497, &delay_200_500_e50, "B120XAN01.0"),
+ 	EDP_PANEL_ENTRY('A', 'U', 'O', 0xf390, &delay_200_500_e50, "B140XTN07.7"),
  
-+	if (aconnector->dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+	    aconnector->dc_link->dpia_bw_alloc_config.bw_alloc_enabled) {
-+		dsc_options.max_target_bpp_limit_override_x16 = 8 * 16;
-+		dsc_options.force_dsc_when_not_needed = true;
-+	}
-+
- 	/* Set DSC policy according to dsc_clock_en */
- 	dc_dsc_policy_set_enable_dsc_when_not_needed(
- 		aconnector->dsc_settings.dsc_force_enable == DSC_CLK_FORCE_ENABLE);
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x03f4, &delay_200_500_e50, "NV140FHD-N43"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0607, &delay_200_500_e200, "Unknown"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0608, &delay_200_500_e50, "NT116WHM-N11"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0609, &delay_200_500_e50_po2e200, "NT116WHM-N21 V4.1"),
 -- 
 2.53.0
 
