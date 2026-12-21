@@ -2,125 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD05606A333
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7B3606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D+hsKSGm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GLpUnzHd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECB9710E2AD;
-	Mon, 21 Dec 2026 07:18:27 +0000 (UTC)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com
- [148.163.156.1])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DB5010E6D7
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:18:22 +0000 (UTC)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL50DxC508928; Mon, 21 Dec 2026 07:17:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=AsHfB8
- /Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=; b=bCAxIYRC3hDk+Wex2+dv2U
- p0hybo4rQrlnBYMjut7ZHGhsDLbFemaOt/uHpFs15CVWMxnj9cMVfomoraihc1xZ
- A2VuIFRrcU2aMwYx+FldKgOHm7STAwOsx6exvzuWwYasWQcZJntXK8bJR6FQDiwB
- GU7IEa5YR+CLBUCEPMvs/5q3Q5PCInfOv8tSPyP13Hmb13iH1zjnKPaBXbVFFYGL
- QUxvBVpJzKl+mgP6qr/seQ8sSV6C9SX7rDLXe9wqplc5NrcaPfKx3f3yBFoe6Qfo
- EtWlqEQuU4N0eTgLtXU+P2xhk2ZDMnQiZBfz++2Sb8P8evIgyS8a9G0+dtlbI/4g
- ==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqg1n-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 07:17:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL4aUBm1774443; Mon, 21 Dec 2026 07:17:53 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffun5e-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 07:17:53 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
- [10.39.53.230])
- by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BL7Hq3I21365466
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 07:17:52 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 44CF958054;
- Mon, 21 Dec 2026 07:17:52 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id CCD495805C;
- Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Received: from [9.111.40.169] (unknown [9.111.40.169])
- by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Message-ID: <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
-Date: Mon, 21 Dec 2026 08:17:40 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9658510E159;
+	Mon, 21 Dec 2026 07:21:19 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F01410E159
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:21:07 +0000 (UTC)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BL6hn7D379292
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:21:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ W7IG3UFxhI1zzqF+bVIn4ClwUAe0CN5dYnkmretaG1c=; b=D+hsKSGmuPU/ThJJ
+ CL4xGtCFekgbEeRuti4xWAAwN1uRYI6HqLesnvSq7PAnKhfsSnecT/oiUj/6W0Bw
+ qAwQeYNq2k5WrlYxvx1XQKDHMp6gfzfR5d5F71cV2Zh6zKrE88LOlZDwGwwGze7B
+ ijlQpre/XfgtRlydARt8AnZGQ/e9HbPTwoKucurDU4kEZcZk2vSeZSIEiWCIFnlV
+ q3/e7PHpg5e0BiJWwP8IrHDtN/cy7EXCAzuSlewgBUrFRdqNxhb7OmvkZF/bh2Ye
+ CJarNVkxE7ZxDb9v/Xq6TPt8FdUuDYotiKKtdh2tu2fNxDHhOoF3iyIBVGVg4O66
+ fGOGWA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
+ [209.85.214.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rg3ry-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:21:06 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id
+ d9443c01a7336-2f583ef6a8cso16110975ad.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:21:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797837666; x=1798442466;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=W7IG3UFxhI1zzqF+bVIn4ClwUAe0CN5dYnkmretaG1c=;
+ b=GLpUnzHdAXQDuSsYSvuk7fjyqiY/ovnQJNkcL/IohqNKkhc9c4etMvVODM9h9UGto7
+ 9LhZmqEzdJIjmohzAl5vgfCFJW5kdb7Is7s3INrHn66EQRcX0FRJBjsrF7YO/AhqJrdp
+ bQXKm/zWB0O2r9nweBEiCEgNxDrgs4Jxd1BlZb/4IH9um0wHCB2eQ2UYjBYay8aPX6pl
+ e1fsUGkSoJHkryUYNjBvhKtmwgXNENV1Er9PqTM+jpQeiDDdzxzaAH+kTUGhWVuNvzZj
+ cdLU0UXwvdUV4LtQNSwDnYyfIW74GrF0/FVWhL7ucZ33A41yrfG+Kw7IkWZmlIYhrpnS
+ niJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797837666; x=1798442466;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=W7IG3UFxhI1zzqF+bVIn4ClwUAe0CN5dYnkmretaG1c=;
+ b=vx/da+Q8l/0zGqefYONY6uelh+5egsISa4ZRDQTCCMEULfg2UR0VTm2OacoKIAUtq0
+ 8EGXVJG9yXxqvx/JRlzkRm6nYWQa5COSFo8H+xXSoIfrqng/T6n55jo7vaF0kLIRRHXZ
+ Evk9sFxYsoJNgwd3H35e4Qpd/55yXdG1rwmh91H5YwQkhiH1wuevqiVdQMhzx+gJsTDh
+ YA3oIxoy6/NC/jWs3PloOijWZ0mVoVEGV5fX2sDMf4/rcglh4Gw22XpHz83lz/9D9NQM
+ kp74UYYDsHRkaNXatz/IW8UhSJnjHb0PYkRS7SXX4II+Y3FOnOjtLiHMhh6uNRwjxL5I
+ OStQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE/R6UG4KGVp0k9G20U1GOoVnM/FgjNZ3Xaawlk0ZJxrU9EjXMfsT+JUw6J7eLHeK+a+X/l/a039/E=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGBBOqcOZaZL66fwJnUQfGkJkbDIiDZEw1V+qsqCz9mClzriiCP
+ fKkRIbGE108iROgZRVaSM9UCq3yHsaYj/GCfHNy3UsnwGBFqZsdp2s/BQhEGAtQICdl9wlctON5
+ g8LYBQIQzxRvkbbzQeYnPZC0PZ6d3uvYp4CtatfpQ4/gHUJvMVtYv5qKb6H04T0CEgPIw0iM=
+X-Gm-Gg: AZFdTZcSw6HUEoOcS+3ZQrIO1Uanqx0CJZo7/CPQNsJeHMQ0qSNUBftDSQDDugnyIlP
+ 025hrgksYaSX4GzipAHhOkB8eyzAZJAS7Wb2IYCDAoEvRLiIAjHfnvnhIGY4V6OhDRxYaxfHJch
+ s13GS/yYPHif9gJf57cVrjtbS5hGFAel2rR7TZpYkEeepSNaTET6oCD/8sB2qK0SqkHBENFvCf+
+ 8kIbosmp/NqGGpKqzCguGvFNxW1O9NJE1XxXPcbD5UFfgPzWJ4UIQNi0YzgqLP8Xjx4N1lZqM/8
+ pDbUIv+3wh5782IKQorgPU3tE5MbnQUC4sOQyBzsuVmXixvxZKG/PKrCxJz2oAAI/sFd5tCUHGb
+ H/TiIn+ieOpI0dobdAI+edOWBDBkNDoNTskYURfUqzlen41uzbSdZvqMOBsafVmMiSYWHHIEP+r
+ vidkc6KlUxXw==
+X-Received: by 2002:a17:903:2311:b0:2ed:b7e4:f5b with SMTP id
+ d9443c01a7336-2f58ccc004bmr46113085ad.40.1797837666087; 
+ Sun, 20 Dec 2026 23:21:06 -0800 (PST)
+X-Received: by 2002:a17:903:2311:b0:2ed:b7e4:f5b with SMTP id
+ d9443c01a7336-2f58ccc004bmr46112945ad.40.1797837665593; 
+ Sun, 20 Dec 2026 23:21:05 -0800 (PST)
+Received: from hu-mdsor-hyd.qualcomm.com ([202.46.22.19])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f752673088sm5504075ad.8.2026.12.20.23.20.59
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 23:21:05 -0800 (PST)
+Date: Mon, 21 Dec 2026 12:50:56 +0530
+From: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sunyun Yang <syyang@lontium.com>
+Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
+ to HDMI driver
+Message-ID: <ayjTWLRAvvr/Xyc7@hu-mdsor-hyd.qualcomm.com>
+References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
+ <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
+ <179312387051.631593.2688359681409940856.b4-review@b4>
+ <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
+ <179727073298.265576.18304638759878635869.b4-reply@b4>
+ <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
+ <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
+ <20261218181820.GB1102805@killaraus.ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev, Alexander Gordeev <agordeev@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-5-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053807.127524-5-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX3rDygdsBX8Lf
- h3uSWhVeJ50EVpCXYsOq7boA5KtMIVFg7o/4Cf41pzBVZFuHVrHGAAn8QbXVA2UQDCjykz1X2/L
- NELTivOZrWugKH5y+RXzXr8STnTeshyK5cFIjJXFPBF+4FMWkjiNlWOnXxG/Exrdzt7rL7nF3xX
- uJgPN25+SsbE5iAloDaaKDuvIPZmrBfdMaWsOClUF4wlbpDGKgSYcwlAaibix6TXQdEpKuG3TkU
- HbxoVWihLp9tLLSJvIz9szcFYN5JSvxiZaAPY5/7lfjOvRh2oXoe+DWKbqNT5SBq2oVcF2cnFLS
- FTb2JDn/JLUbwvzk/Sz0+Qzo2aOfj424f1/+tBZZPMMhajU1SGueH+O+GCuaIQ2K02KLAyto1x1
- Yyd7mTXewKsoIEbLqze2E4pl607W2Nn0yJRo1rOEbhfqzXhgQxfIPeWMaWrxYDB96ye3kqCeckw
- 4cLIhdDmvDPCvxnwkpA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXx5RQP9jKd1ti
- EkhHcLhTljlsYUqCzetAr8/C+YbdGAUH1EWOeE8QZl5YORjeIGy/YIZLB1eMGICWjLNMOdkEiVr
- hdVgYngmcFeHLIh7c5EQyz3li210GeE=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28d2a3 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=-MS5rGDHTTvJO9OTOZQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: iQdwN68UTl-dMj8fWcxLdw1BTyg5ifmd
-X-Proofpoint-GUID: U3BXwdVUyLQSgca6TqiKEzVTyqYK1MYN
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218181820.GB1102805@killaraus.ideasonboard.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfX/ucbmGohjZAX
+ R6T32YLJEOu5IDFdIm4jDBslW1q45Sv8Igbp/PS66+1ketdoflRjRk/d6MwC1YqUnz2l4BiVAOy
+ xB5iq0gDKe2cMmDGumlMhafH8D5gNkf4eKSMLWAiPcPEySAHJRW2nTCOzarztR9TXc6b6epTcDD
+ 71U3G5Rg+SggpihBj6C/i6dGXWw0ylRFmLEuaAXGA+/gT6bfYj6PjQ2IY4pQXHOmSfse0otxJKj
+ PyRTo1FnE2XWylf04GlGQ+foAbyrMDZ7T1aFvz11kB04BPZgcl3O4JFLa1IgBeuln6D3rufwRcX
+ zqNwk711ScQ79epazivGPAR2LIyGBDwzKAw8Gd25Q78L3ZqlLKJ4i88Lg3g83X1jedbHMtv5/a9
+ Q0DsQEHT81PCFVTSci3IvCSOkC76q0a2tnies8NDOHgQiaxdu7nkLEs2OkVf3jBXNfXLR5341FJ
+ VeAu0/GO1Zuf5yq0LgA==
+X-Proofpoint-GUID: haKBes05e-ZEa6iZhkth3JMDSpkkHSHc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfXwcmdZlQc7Vc9
+ BU1RdXdPQjMaaI7siBpJ41CJzxCUm2KKlnie/VIQ1oFmK9fclm/MGv5RS0l4s9/CpTQ3RiB17V6
+ cbFqFVAh0kUcRX1J088Pn+ohZKu3nkg=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b28d362 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=Kz8-B0t5AAAA:8 a=EUspDBNiAAAA:8 a=oR8i_hDiTYMFqalzM8gA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=RuZk68QooNbwfxovefhk:22
+X-Proofpoint-ORIG-GUID: haKBes05e-ZEa6iZhkth3JMDSpkkHSHc
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210020
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,64 +157,109 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexander, Heiko, Vasily,
-
-can you take this via the s390 tree standalone?
-Catalin is right that we should memset before sharing.
-Can you add
-
-Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
-Cc: stable@vger.kernel.org
-
-Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
-> The comment in share() warns that sharing operates on whole pages and
-> can expose unintended data to the hypervisor. Memory whose previous
-> contents must remain private therefore needs to be cleared before
-> uv_set_shared() makes it accessible to the host.
+On Fri, Dec 18, 2026 at 08:18:20PM +0200, Laurent Pinchart wrote:
+> On Fri, Dec 18, 2026 at 07:02:09PM +0100, Luca Ceresoli wrote:
+> > On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
+> > > On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
+> > >> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
+> > >> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
+> > >> > > Hello,
+> > >> > >
+> > >> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
+> > >> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
+> > >> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
+> > >> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
+> > >> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
+> > >> > > >
+> > >> > > > The driver supports:
+> > >> > > > - EDID read and mode filtering via custom MCU command protocol
+> > >> > > > - HPD detection and interrupt handling
+> > >> > > > - HDMI audio output via I2S
+> > >> > > > - Firmware upgrade via sysfs
+> > >> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
+> > >> > > >
+> > >> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
+> > >> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > >> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > >> > > >
+> > >> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > >> > > > new file mode 100644
+> > >> > > > index 000000000000..8700933ba0f0
+> > >> > > > --- /dev/null
+> > >> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > >> > > > @@ -0,0 +1,10 @@
+> > >> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
+> > >> > > > +Date:		July 2026
+> > >> > > > +KernelVersion:	7.3
+> > >> > >
+> > >> > > This should be 7.5 now.
+> > >> > Will be fixed in v19
+> > >> > >
+> > >> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > >> > > > +Description:
+> > >> > > > +		Read: Returns the current firmware version loaded on the
+> > >> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
+> > >> > > > +
+> > >> > > > +		Write: Triggers a firmware upgrade of the chip using the
+> > >> > > > +		firmware file loaded via the firmware loader.
+> > >> > >
+> > >> > > Other then debugging, what is the use case for triggering a firmware
+> > >> > > upgrade? It seems to creates lots of complications in the code and exposes
+> > >> > > and race conditions (see sashiko-reported issues). Maybe starting with a
+> > >> > > simpler driver which loads only at probe time would help reviewing.
+> > >> > >
+> > >> > > In case that was discussed previously: sorry, I didn't find the discussion
+> > >> > > after a quick look at the (many!) previous iterations, can you point me to
+> > >> > > the exact thread?
+> > >> > The LT9611UXD ships with factory-flashed firmware that may contain bugs fixed in later Lontium releases. The sysfs trigger allows platform integrators to upgrade
+> > >> > firmware post-deployment (e.g. via a distro package shipping a new .bin file).
+> > >>
+> > >> Sorry about the delay, but I'm still not sure about the use case.
+> > >>
+> > >> Can't the probe function just get the firmware from /lib/firmware as usual
+> > >> and send it to the device, at probe time, before the device starts being
+> > >> used?
+> > >>
+> > >> The distros do take care of upgrading the linux-firmware packages.
+> > >>
+> > >> What am I missing here?
+> > > The LT9611C MCU has internal flash memory — the firmware is written permanently into the chip's onboard flash, not loaded to
+> > > RAM at each boot. So request_firmware() here is not the typical "load firmware before device is used" pattern — it's a
+> > > flash-write operation.
+> > >
+> > > At probe, the driver checks the version stored in the chip's flash:
+> > > - If version == 0 (factory-blank flash), it provisions the chip from the file in /lib/firmware.
+> > > - If version != 0, the chip is already running firmware and there's no need to reflash — doing so unconditionally would add
+> > >   significant probe latency and risk disrupting an already-functional chip.
+> > >
+> > > The sysfs firmware attribute exists for the upgrade-after-provision case: when a distro ships a newer linux-firmware package
+> > > with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash via the sysfs attribute. The driver intentionally
+> > > does not auto-upgrade at probe because comparing file version vs chip version would add I2C reads and complicate error
+> > > handling, with the upgrade being a disruptive flash-erase/write cycle.
 > 
-> The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-> transition may modify memory contents, and currently clears the
-> allocation after sharing. On s390, that ordering could expose previous
-> contents before the clear.
+> Isn't this reinventing the wheel ? There's a firmware upload API,
+> firmware_upload_register(), that creates sysfs attributes and exposes a
+> standardized API to upload firmware in permanent storage. Is there a
+> reason you can't use it ?
+The firmware_upload_register() API is designed for cases where userspace provides raw firmware bytes through sysfs. This
+  driver takes a different approach: firmware lives in the standard linux-firmware package and is loaded via
+  request_firmware(), the same mechanism used for every other kernel-managed firmware. The sysfs attribute here is a simple
+  trigger to re-run the same load-and-flash logic as probe time, without requiring any userspace tooling beyond having the
+  linux-firmware package installed.
 > 
-> Clear the range in set_memory_decrypted() before calling
-> uv_set_shared(). This also establishes the zeroing guarantee that
-> subsequent patches will use to remove redundant caller-side clears.
+> > I see, thanks for the clarification. I'm not sure I have read it in the
+> > commit message, ,so maybe it's worth a mention.
+> > 
+> > I took note of your v20 to review it.
 > 
-> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Cc: Heiko Carstens <hca@linux.ibm.com>
-> Cc: Vasily Gorbik <gor@linux.ibm.com>
-> Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   arch/s390/mm/init.c | 7 +++++++
->   1 file changed, 7 insertions(+)
+> -- 
+> Regards,
 > 
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index be7e009e7b59..fdacd9380286 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
->   int set_memory_decrypted(unsigned long vaddr, int numpages)
->   {
->   	int i;
-> +
-> +	/*
-> +	 * uv_set_shared() exposes existing contents to the host; see the data
-> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
-> +	 */
-> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
->   	/* make specified pages shared (swiotlb, dma_alloca) */
->   	for (i = 0; i < numpages; ++i) {
->   		uv_set_shared(virt_to_phys((void *)vaddr));
-
+> Laurent Pinchart
