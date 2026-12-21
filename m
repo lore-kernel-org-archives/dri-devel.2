@@ -2,62 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63531606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E803606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RDiJb2DG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0e8iDSi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1FC110F726;
-	Mon, 21 Dec 2026 15:19:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D267410F71E;
- Mon, 21 Dec 2026 15:19:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797866342; x=1829402342;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=Qd4oertE4eShS9mMvlaP6P0A3k8D/bBHmqQyqR+FzIk=;
- b=RDiJb2DGUNSTTg8glSVYeCE2S2PMb2OBIPYH2M7M7J4/Guehur+cGqgX
- 4d+s/+5n9Avfia4IkOMLNZrmfNCTwU7gYy1AcK36qpENFWBXag9ks3sMz
- RUa9oGUGIwhaOkHdvRqaWrO74CZPsDo4WTo6wiRLZxIjsrYjwB3XQijNN
- 95Iow8+g16MpZy1IFhflcTnv07bnyvvsFb/mfxphv66C4AxvU020reVIz
- AxNcNZn3UzM9iVbEgoQ67sruo35dJrjg8FrVvwPwugai+tmQM16XJha1m
- j2pPPJMM8lydMLYShpPiIJuqIpHIqyO7AS9L1YD2roxIKNf3QcmGOMuLE A==;
-X-CSE-ConnectionGUID: jglesU4IR2+mmT0Hf+hXPA==
-X-CSE-MsgGUID: AnivbOb3SyyVUcGko33UQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6558788"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6558788"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 07:18:56 -0800
-X-CSE-ConnectionGUID: AqPN3DCNTM6ck305w15hAg==
-X-CSE-MsgGUID: mBOzEGFoQCSZ9rA5lFrIxA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18818986"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed)
- ([10.211.93.152])
- by fmviesa004.fm.intel.com with ESMTP; 21 Dec 2026 07:18:54 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xffA4-000000000Qd-27wG;
- Mon, 21 Dec 2026 15:18:52 +0000
-Date: Mon, 21 Dec 2026 16:18:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
- ville.syrjala@linux.intel.com
-Cc: oe-kbuild-all@lists.linux.dev, intel-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- cengjianeng@huaqin.corp-partner.google.com
-Subject: Re: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-Message-ID: <20261221161102.EkKF8cvk-lkp@intel.com>
-References: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84FA110E397;
+	Mon, 21 Dec 2026 15:23:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7ACF10E397
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:23:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A4650618CE;
+ Mon, 21 Dec 2026 15:23:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7E91F000D9;
+ Mon, 21 Dec 2026 15:23:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797866627;
+ bh=+jZ8xEoeyAkBU7Oo6oqLzB7UbsKFcPFJFKl7I5e78xE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=h0e8iDSi6WS7prhm66wYgHumUZCymUBO0Fxg0DmWcBX2Ypw7E/woMYBBcnIWw7+TS
+ lYc3xuQuNXEGkZdxoyvRLKJTOvObTAIFUoxqZgdoKXuTiGsloM6JBf57mDBaqCzEi5
+ 2lTKI1HZpPwrDiBjWBnHELHd4RC2Z6I7ZrTAhKS/q4bzz/A0uWbnBz6venj6hTaOjr
+ AScNghEpDknfkXnEKpL02ltzhi0x438cSrTsFfEVhgd0+6L0wxuGzgTg4Id2Ipxvuc
+ JIvdoGMl3rhKokHPgoNmp4YCzg3VklTr646fDuCbQv5WCSy3H/OakDCdPMnepYtNZu
+ S1dMbTnPgwVxA==
+Message-ID: <sashiko-outbox-281884@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/virtio: Hold reservation lock in vram_mmap
+To: "Dorinda Bassey" <dbassey@redhat.com>, dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
+ "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261221150245.3362462-1-dbassey@redhat.com>
+References: <20261221150245.3362462-1-dbassey@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
+Date: Mon, 21 Dec 2026 15:23:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,150 +50,102 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi cengjianeng,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/virtio: holding dma_resv_lock across failed deferred map
+  hangs forever
+- [Medium] drm/virtio: virtio_gpu_vram_mmap() holds dma_resv_lock()
+  across IPC/remap
+- [Low] drm/virtio: dead error check on dma_resv_lock() in
+  virtio_gpu_vram_mmap()
+--
 
-kernel test robot noticed the following build errors:
+commit 84abc066fe08afe30c85b91d868ef34769bd51c7
+Author: Dorinda Bassey <dbassey@redhat.com>
 
-[auto build test ERROR on drm-misc/drm-misc-next]
-[also build test ERROR on drm-i915/for-linux-next drm-i915/for-linux-next-fixes drm-tip/drm-tip linus/master v7.4 next-20261218]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+drm/virtio: Hold reservation lock in vram_mmap
 
-url:    https://github.com/intel-lab-lkp/linux/commits/cengjianeng/drm-i915-panel-anchor-VRR-on-the-highest-vrefresh-mode-of-the-panel/20261221-170032
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng%40huaqin.corp-partner.google.com
-patch subject: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
-config: powerpc-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/reproduce)
+This commit acquires obj->resv in virtio_gpu_vram_mmap() around
+virtio_gpu_vram_map_deferred(), the wait for mapping completion, and
+io_remap_pfn_range().
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221161102.EkKF8cvk-lkp@intel.com/
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virt=
+io/virtgpu_vram.c
+> index 01241ce4d07cd..3067c7ea5b680 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_vram.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
+> @@ -45,14 +45,20 @@ static int virtio_gpu_vram_mmap(struct drm_gem_object=
+ *obj,
+>  	if (!(bo->blob_flags & VIRTGPU_BLOB_FLAG_USE_MAPPABLE))
+>  		return -EINVAL;
+> =20
+> +	ret =3D dma_resv_lock(obj->resv, NULL);
+> +	if (ret)
+> +		return ret;
 
-All errors (new ones prefixed by >>):
+[Severity: Low]
+Should this use dma_resv_lock_interruptible(obj->resv, NULL) instead of
+dma_resv_lock()?  With a NULL ww_acquire_ctx, dma_resv_lock() waits
+uninterruptibly and always returns 0, making the error check unreachable de=
+ad
+code and preventing signals from interrupting a contended mmap().
 
->> drivers/gpu/drm/drm_edid.c:7519:51: error: no member named 'head' in 'struct list_head'
-    7519 |                     base_last_mode->next != detailed_last_mode->head.next)
-         |                                             ~~~~~~~~~~~~~~~~~~  ^
-   drivers/gpu/drm/drm_edid.c:7523:25: error: no member named 'head' in 'struct list_head'
-    7523 |                                 detailed_last_mode->head.next, preferred_mode);
-         |                                 ~~~~~~~~~~~~~~~~~~  ^
-   2 errors generated.
+> =20
+>  	virtio_gpu_vram_map_deferred(vram);
+> =20
+>  	if (vram->map_state =3D=3D STATE_INITIALIZING)
+>  		virtio_gpu_notify(vgdev);
+> =20
+>  	wait_event(vgdev->resp_wq, vram->map_state !=3D STATE_INITIALIZING);
 
+[Severity: High]
+Can holding obj->resv across virtio_gpu_vram_map_deferred() and wait_event()
+permanently deadlock other processes sharing this buffer?
 
-vim +7519 drivers/gpu/drm/drm_edid.c
+An unprivileged user can create a deferred-mapping blob larger than
+host_visible_region.len because verify_blob() does not bound its size.  On
+mmap(), virtio_gpu_vram_map_deferred() discards the error without updating
+vram->map_state, leaving wait_event() stuck forever with obj->resv held.
 
-  7438	
-  7439	static int _drm_edid_connector_add_modes(struct drm_connector *connector,
-  7440						 const struct drm_edid *drm_edid)
-  7441	{
-  7442		struct list_head *base_last_mode, *detailed_last_mode, *last_mode;
-  7443		struct drm_display_mode *preferred_mode = NULL;
-  7444		int num_modes = 0;
-  7445	
-  7446		if (!drm_edid)
-  7447			return 0;
-  7448	
-  7449		/*
-  7450		 * EDID spec says modes should be preferred in this order:
-  7451		 * - preferred detailed mode
-  7452		 * - other detailed modes from base block
-  7453		 * - detailed modes from extension blocks
-  7454		 * - CVT 3-byte code modes
-  7455		 * - standard timing codes
-  7456		 * - established timing codes
-  7457		 * - modes inferred from GTF or CVT range information
-  7458		 *
-  7459		 * We get this pretty much right.
-  7460		 *
-  7461		 * XXX order for additional mode types in extension blocks?
-  7462		 */
-  7463		base_last_mode = connector->probed_modes.prev;
-  7464		num_modes += add_detailed_modes(connector, drm_edid);
-  7465		detailed_last_mode = connector->probed_modes.prev;
-  7466	
-  7467		/*
-  7468		 * Do this right after the detailed timings were added, so that the
-  7469		 * candidates are limited to the panel's own timing descriptors.
-  7470		 * Start from the first mode added by add_detailed_modes(), so that
-  7471		 * modes already on probed_modes from an earlier probe are not
-  7472		 * scanned.
-  7473		 */
-  7474		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-  7475		    !list_empty(&connector->probed_modes) &&
-  7476		    base_last_mode->next != &connector->probed_modes)
-  7477			preferred_mode =
-  7478				edid_fixup_preferred_max_vrefresh(connector,
-  7479					list_entry(base_last_mode->next,
-  7480						   struct drm_display_mode, head),
-  7481					&connector->probed_modes, NULL);
-  7482	
-  7483		num_modes += add_cvt_modes(connector, drm_edid);
-  7484		num_modes += add_standard_modes(connector, drm_edid);
-  7485		num_modes += add_established_modes(connector, drm_edid);
-  7486		num_modes += add_cea_modes(connector, drm_edid);
-  7487		num_modes += add_alternate_cea_modes(connector, drm_edid);
-  7488	
-  7489		last_mode = connector->probed_modes.prev;
-  7490		num_modes += add_displayid_detailed_modes(connector, drm_edid);
-  7491	
-  7492		/*
-  7493		 * The DisplayID detailed timings are added after the CVT, standard,
-  7494		 * established and CEA modes, which do not come from the panel's own
-  7495		 * timing descriptors. Scan the two descriptor ranges, the base block
-  7496		 * and extension detailed timings and the DisplayID detailed timings,
-  7497		 * separately so that a non-descriptor mode can not be promoted to the
-  7498		 * preferred mode. If the base EDID block had no preferred mode at
-  7499		 * all, the base block detailed timings were never scanned either, so
-  7500		 * scan them against the DisplayID preferred mode instead of leaving a
-  7501		 * valid higher refresh rate detailed timing unpromoted.
-  7502		 */
-  7503		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-  7504		    !list_empty(&connector->probed_modes) &&
-  7505		    last_mode->next != &connector->probed_modes) {
-  7506			if (preferred_mode)
-  7507				edid_fixup_preferred_max_vrefresh(connector,
-  7508					list_entry(last_mode->next,
-  7509						   struct drm_display_mode, head),
-  7510					&connector->probed_modes, preferred_mode);
-  7511			else
-  7512				preferred_mode =
-  7513					edid_fixup_preferred_max_vrefresh(connector,
-  7514						list_entry(last_mode->next,
-  7515							   struct drm_display_mode, head),
-  7516						&connector->probed_modes, NULL);
-  7517	
-  7518			if (preferred_mode &&
-> 7519			    base_last_mode->next != detailed_last_mode->head.next)
-  7520				edid_fixup_preferred_max_vrefresh(connector,
-  7521					list_entry(base_last_mode->next,
-  7522						   struct drm_display_mode, head),
-  7523					detailed_last_mode->head.next, preferred_mode);
-  7524		}
-  7525	
-  7526		if (drm_edid->edid->features & DRM_EDID_FEATURE_CONTINUOUS_FREQ)
-  7527			num_modes += add_inferred_modes(connector, drm_edid);
-  7528	
-  7529		if (drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_60) ||
-  7530		    drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_75))
-  7531			edid_fixup_preferred(connector);
-  7532	
-  7533		return num_modes;
-  7534	}
-  7535	
+Any other process or KMS commit sharing the BO (such as
+virtio_gpu_prepare_imported_obj()) then blocks forever in dma_resv_lock().
+Device unplug hits the same hang because virtio_gpu_cmd_map() ignores -ENOD=
+EV
+and virtio_gpu_release_vqs() never wakes vgdev->resp_wq.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[ ... ]
+
+>  	ret =3D io_remap_pfn_range(vma, vma->vm_start,
+>  				 (vram->vram_node.start >> PAGE_SHIFT) + vma->vm_pgoff,
+>  				 vm_size, vma->vm_page_prot);
+> +
+> +	dma_resv_unlock(obj->resv);
+>  	return ret;
+
+[Severity: Medium]
+Does holding obj->resv across virtio_gpu_vram_map_deferred(), the host
+mapping wait, and io_remap_pfn_range() introduce avoidable lock contention?
+
+virtio_gpu_vram_map_deferred() unconditionally takes the global map_lock ev=
+en
+for already-mapped BOs, and wait_event() blocks on a host round-trip.
+Concurrent virtio_gpu_execbuffer_ioctl(), virtio_gpu_resource_flush(), and
+partial mmaps on the same BO then stall behind host IPC and PTE population.
+
+Conversely, because virtio_gpu_vram_mmap() runs under write mm->mmap_lock,
+contending on obj->resv with a holder sleeping on vgdev->ctrlq.ack_queue
+stalls page faults across the whole process.  Deferring PTE population to a
+.fault handler and skipping map_lock on mapped BOs would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221150245.3362=
+462-1-dbassey@redhat.com?part=3D1
