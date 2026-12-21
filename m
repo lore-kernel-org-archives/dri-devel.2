@@ -2,54 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D533606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEE0606A688
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:24:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=YGjphHdc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73ECC10E995;
-	Mon, 21 Dec 2026 14:23:32 +0000 (UTC)
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 546B810E995
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:23:29 +0000 (UTC)
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.63])
- by APP-03 (Coremail) with SMTP id rQCowABHmGNZNilrzyCVAA--.16919S2;
- Mon, 21 Dec 2026 22:23:21 +0800 (CST)
-Message-ID: <5f528d7ca4d738de38980eab5d848ea6797d9278.camel@iscas.ac.cn>
-Subject: Re: [PATCH 1/3] drm/panel: feixin-k101-im2ba02: Return init error
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Michail Tatas <michail.tatas@gmail.com>, Neil Armstrong
- <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Douglas Anderson <dianders@chromium.org>, Maarten Lankhorst	
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 	dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 22:23:20 +0800
-In-Reply-To: <20261221140439.916486-2-michail.tatas@gmail.com>
-References: <20261221140439.916486-1-michail.tatas@gmail.com>
- <20261221140439.916486-2-michail.tatas@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4595410E9B2;
+	Mon, 21 Dec 2026 14:24:04 +0000 (UTC)
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
+ [185.132.180.163])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A6D010E9B2;
+ Mon, 21 Dec 2026 14:23:57 +0000 (UTC)
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+ by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BLEHcPP081411; Mon, 21 Dec 2026 14:23:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=gNAUI9pjFv/lQbzKcVZBsuq
+ S074CJ3comGwHg5sCKfc=; b=YGjphHdcSskkQcRMyn0whoxLJaJ/ny8XhJttWnk
+ BGhEzfaLMlNLPjOEEhAuAF1q/Nxc+AQU83aai+gyfivyag62H6jZO0CxpwMu3/sf
+ rzM42QKyKQ5ol40k7CdSWNJJDUFTMR+tK5o34TBJUm3MU+hV0II4UoILolbLUDON
+ l1C6Wszox7abA5aD7TcL4fMpkNv4HuciSV7Ok0UQ+tWkfxajY4BRBpKsR3C4xg8A
+ 3USqtsu3YqzojZ9p4L27LRejCPJxOg7dKJI7qrlYm8o29c+ePNDwKZajhJsAe1kv
+ 2HiGJeye82HQfzPR3zbIaDcsZJlEwfjSGhZgEJzqwbIJ+Rw==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw11ht9-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Mon, 21 Dec 2026 14:23:46 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
+ 2026 14:23:44 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v11 0/4] drm/imagination: Clean up MIPS firmware interfaces
+Date: Mon, 21 Dec 2026 16:23:28 +0200
+Message-ID: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowABHmGNZNilrzyCVAA--.16919S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ur17uF13trWDZrW8tryUtrb_yoW8Jw1xpr
- WxGryjyFy5Za4IkF4qkFnrJr1xuws7tFyxKFykG34DZFsxAFsF934UGr9xXFyxGrykJ3W2
- qanrtF13ua4IvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
- A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
- w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
- vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
- 1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
- C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
- wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
- v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
- jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
- ZFpf9x07jeoGQUUUUU=
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGA2KWsC/43RS07DMBAG4KtUWWPkmfjJinsgFn5MWiPSRnGIq
+ KreHacsGhFkdWl7/M3496XJNCbKzcvu0ow0p5xOx7IAeNo14eCOe2Iplo0GOSrgIJgXLKd++Ez
+ dmfVpyGyYiEXqMiP0BJ2CNoJoyv1hpC593/C39991/vIfFKYFXCoOKU+n8XzrPsNS90ifGRgvx
+ y5q75UhxNfU7ycKz+HUN0ujGVcUYo3CQhGh4Bh464TfUO2aUjWqLZQ0mhsdjUMjNpRYU7ZGiUJ
+ ZJRUXQFzw7VTyThWrRslCRelDp6OVDtyGUmuqOpUqlJIgWx+s0xA2lL5TCNWs9PKDitsgFFL8J
+ yuzpkyNMgsVy9OM4k52sKHsikKoUbZQIIUkKyLXepsV8Ict4AXTXQQJqJX4k9b1ev0BXn+9/ns
+ DAAA=
+X-Change-ID: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>
+CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>, Alexandru Dadu
+ <alexandru.dadu@imgtec.com>, Brajesh Gupta <brajesh.gupta@imgtec.com>,
+ "Matt Coster" <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797863024; l=4387;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=jLr3InuF2vPBBg4WD3UYM20r87BeReecSLQGR8z1x9s=;
+ b=Hz6CNYLJu91Xrc3teGe8C7gpM9jPU4G3sq0KiVJSBP2wq6EXHrcfPUqFJoXBNUEf0mJoSpKgS
+ edQHKXuUF+tCc1ul0W73zWH9twA2yhq7J4tfIyJ94pF7hzBM7yKvzW2
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX6WnjIEZPtKud
+ ZlGHn1+g2AOZIFinrKTNGaODKmzK+th9f/6mgd69VipVx5NhXwQq4b2615BEbWN9FLzG+nMswjZ
+ XXYHSC/yfIWg16ic8B7Mg91yDf1Bh+NaQFQkV1vljbMDVAB6LRp8UtlPccxLYFjZuXQ4KFRv00a
+ c4VghgWET3hMyHHnK+VqxWEuZmxLL3o8HyAM3UY1yQsdh2vQnHLO+Rje09+hehQGoZLQR5WaIMm
+ 22Rx9CjkqqS0lUDaWMNPjDRHRsM5Mxsp86L6WSrhhjJ/SnvQoY+1lEjsf3Ngc5x/WgyeRb7Iybu
+ jbfEzMzQSqcL2sllQGQLUDq7z2B2n0KjJcRDLamxj9ktKSXu3mB7Bbm73eOJpXILpGxPm4IcrL5
+ d8A46/7qCRd3yQ5oZTR5u7/KVcROBEYyHKz0Grw9n4fPm+AwIBCkdjgaCwRYlr2WUl5tcGo8Q1P
+ utGEd8xcGbvwKdbYi7Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX+qyvJ9y183rn
+ FPCAPXMUvwcIbe2oQYRGE716E2YOzoqzezYp+4nfsQJfDwsFFj+3HJ+m9v41wGSSRPVKY6CfqAb
+ rlE6Ej14u8vo/SKdhxo0NBMe6a5YpSE=
+X-Proofpoint-GUID: tHEKW7yElavYqxh2GJ-aYhRSMkF8XEdw
+X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b293672 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=QyXUC8HyAAAA:8 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=_O3DOGVWAAAA:8 a=e5mUnYsNAAAA:8 a=Epjr2bh0dWxRFF0fu90A:9
+ a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+ a=2TKV-7w1aU1AVAwN0oqT:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: tHEKW7yElavYqxh2GJ-aYhRSMkF8XEdw
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,46 +101,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=E5=9C=A8 2026-12-21=E4=B8=80=E7=9A=84 16:04 +0200=EF=BC=8CMichail Tatas=E5=
-=86=99=E9=81=93=EF=BC=9A
-> If sending the init sequence fails, prepare powers the panel off but
-> returns the result of regulator_bulk_disable(), which is normally 0, so
-> the failure is reported as success. Return the DSI error instead.
->=20
-> Fixes: fac47b1ebeda ("drm/panel: Add Feixin K101 IM2BA02 panel")
-> Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
+1. Limits access to the MIPS firmware interface, keeping its state
+   within the relevant implementation.
+2. Align MIPS firmware headers with the other processor headers and add
+   "_fw_" component to the headers filename.
+3. Improved logging in error paths.
+4. Simplify MIPS PTE definitions.
 
-LGTM.
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Changes in v11:
+- Intentionally remove #include <linux/bitfield.h> from from pvr_fw_mips.c
+- Link to v10: https://patch.msgid.link/20261221-b4-simplify-mips-pte-defs-v10-0-7fd15127641c@imgtec.com
 
-Reviewed-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Changes in v10:
+- Add #include <linux/bitfield.h> to pvr_vm_mips.c
+- Fix the removal of #include <linux/bitfield.h> from from pvr_fw_mips.c
+- Link to v9: https://patch.msgid.link/20261221-b4-simplify-mips-pte-defs-v9-0-1545e94d077a@imgtec.com
 
-> ---
->  drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c b/drivers/=
-gpu/drm/panel/panel-feixin-k101-im2ba02.c
-> index c58d8fe0c384..ff92cecf65ed 100644
-> --- a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
-> +++ b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
-> @@ -336,8 +336,9 @@ static int k101_im2ba02_prepare(struct drm_panel *pan=
-el)
->  powerdown:
->  	gpiod_set_value(ctx->reset, 0);
->  	msleep(50);
-> +	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
-> =20
-> -	return regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies)=
-;
-> +	return ret;
->  }
-> =20
->  static int k101_im2ba02_enable(struct drm_panel *panel)
+Changes in v9:
+- Remove #include <linux/bitfield.h> from pvr_fw_mips.c (by mistake, will be fixed in v10)
+- Link to v8: https://patch.msgid.link/20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com
+
+Changes in v8:
+- Update with fixes reported by Sashiko.
+- Link to v7: https://patch.msgid.link/20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com
+
+Changes in v7:
+- Update the pvr_vm_get_pt_phys_addrs() to use PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES.
+- Remove include guards around the include of pvr_rogue_mips_internal.h.
+- Added "Reviewed-by" tag.
+- Link to v6: https://patch.msgid.link/20261109-b4-simplify-mips-pte-defs-v6-0-65153bc9a71c@imgtec.com
+
+Changes in v6:
+- Included linux/types.h in pvr_vm_mips.h (issue reported by Sashiko). 
+- Link to v5: https://patch.msgid.link/20261102-b4-simplify-mips-pte-defs-v5-0-d5bcf7d95a1a@imgtec.com
+
+Changes in v5:
+- Update documentation for pvr_fw_device struct (pointed out by Sashiko).
+- Link to v4: https://patch.msgid.link/20261029-b4-simplify-mips-pte-defs-v4-0-9656041e040b@imgtec.com
+
+Changes in v4:
+- Update the commit messages to better describe the changes.
+- Link to v3: https://patch.msgid.link/20261026-b4-simplify-mips-pte-defs-v3-0-587087d8a284@imgtec.com
+
+Changes in v3:
+- Squash a commit that ads "_fw_" component to the MIPS firmware headers filename. 
+- Link to v2: https://patch.msgid.link/20261022-b4-simplify-mips-pte-defs-v2-0-ee2402c03a4b@imgtec.com
+
+Changes in v2:
+- propagate the commit update to PVR_MIPSFW_TLB_GET_PA().
+- removed the RISC-V group from the target group of this update.
+- Link to v1: https://patch.msgid.link/20261014-b4-simplify-mips-pte-defs-v1-0-b4ad7bb68e22@imgtec.com
+
+To: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org
+Cc: imagination@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Alessio Belle (2):
+      drm/imagination: Limit access to the MIPS firmware interface
+      drm/imagination: Make the MIPS firmware headers arch-independent
+
+Matt Coster (2):
+      drm/imagination: Improve some logging in error paths
+      drm/imagination: Simplify MIPS PTE definitions
+
+ drivers/gpu/drm/imagination/pvr_fw.c               |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw.h               |  11 +-
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  79 +++--
+ drivers/gpu/drm/imagination/pvr_fw_mips.h          |  49 ---
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 305 +++++++++++++++++++
+ .../drm/imagination/pvr_fw_mips_internal_check.h   |  35 +++
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c         |   1 -
+ drivers/gpu/drm/imagination/pvr_rogue_mips.h       | 335 ---------------------
+ drivers/gpu/drm/imagination/pvr_rogue_mips_check.h |  35 ---
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          | 164 +++++++---
+ drivers/gpu/drm/imagination/pvr_vm_mips.h          |   4 +
+ 11 files changed, 519 insertions(+), 505 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
