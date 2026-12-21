@@ -2,138 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7529E606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C4E60A3812
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CzNU0AWg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VEEKsk07
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HB0E9B5K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE72310F2B0;
-	Mon, 21 Dec 2026 09:15:28 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AD1D310F369
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:03 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL7pD0M2742582
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- dxuldbZfI53TRRSEdGWNrwhPdo8ZOCLMwU+jtfCacFM=; b=CzNU0AWgScR1pATg
- UbGttKIcgzQmt+jTRFXLf+UXtOkbrh2sCLVVpHGXhh2cbO0eXSQSqiyzshBaM8Io
- uMwb0dtkKxbSB0VWlH4agKmOICSh4y+5sRk0gZb0t3YVzByelRVCoCCZkS4p4pG8
- pQS+AsnBGgY+YzcfHi8l0h3eJJDuWTWg4QygiZGo0QFgujAe2eDkUF4RAyHq7dnp
- pE2Bo8tb3m9ypqgK3P3dNiyf8g+9kjUzEHPmJiX9v9h6svRfENez5t2XKsLUDr43
- AzdS0rupqYIs5+4e5G1we9NjTqGcXRbn5DgKD14CwgDVspyA81S3rq7MRLB0B32L
- 16S/Cw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
- [209.85.210.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188j87-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:03 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id
- d2e1a72fcca58-8f24493769eso757605b3a.2
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:15:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B95C10F371;
+	Mon, 21 Dec 2026 09:15:47 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A367E10F36E
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:41 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bdb38d83adso10669625e9.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:15:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797844502; x=1798449302;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=dxuldbZfI53TRRSEdGWNrwhPdo8ZOCLMwU+jtfCacFM=;
- b=VEEKsk074WD24TeynTMMB7Fyv0uooLF65ttAzUZMqBRf9oBibeny+EV+MnI/UvgQ7X
- KqPt4RHBuEIeN+Rt/EzQoSJq65HJz6SPyulto7c/+ddrp4i9aaiJlqZbyqnr4lUo0MVy
- UThwl5yCgIn3N+Krnb4T/vle3+y26lODHMlbvJLeKXlPTHzZvew0ZgUhTFstQ5awxSUT
- 5zy+9ZTzn/YFGalCH/pEsUstsJc8kWheEZeeo0fNyA3c+ecLHIcmqWcp5CBIIuQ9oFhC
- yh07HuN7h+xSuX/PpcfF+POVtI+hI+Orh9X66MfuoVe2tc7vqDtdYzYr9FRUcMWaSgOX
- 5l4A==
+ d=gmail.com; s=20260707; t=1797844540; x=1798449340; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=PGJrcJGHwQ2+FC7Tms47p3poWZ8Ltwi78sqk7gQRrgw=;
+ b=HB0E9B5KmpIdJnM+iEPPKTBR1n1eK48FF+a/VWA0idBVpVO6QPo5hdoJRCqFvZNwDt
+ QrbaUALJSscCj4j05Uy26h8R4ToyoJgcdXCgJQ6rPk1FKxzjWjaZ/t/4FY286XQAhNaU
+ ErD8/az+k1U9d8H32iaSDW9a54wPVY5QpmDyMlljr1nopMkNOOu8Cs7Uctxgu81ltxBj
+ 5/tpzVtnu3Y1nTrziUTKOfsMfoU9tTwT6e3RtH1qb5g+LlGAK0NUx/Tkc0vC7rBUt1f8
+ v4kcpPFoXji3hHh39HsBDL+PtiMCySrnoIO1LTCWJrT9alAHVrOQ5g5LJxazeTIRnXyK
+ uGrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797844502; x=1798449302;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=dxuldbZfI53TRRSEdGWNrwhPdo8ZOCLMwU+jtfCacFM=;
- b=Pflg6nOpRKfhQpSM7APrfew50oYWvS9NSMNf+Uabc11Mg0X1E4pQRAGgM1Ofl4R7Dj
- fIpx61HIDJvEo6xDcaCrKi/gVpuA3gxwthZ3vBRgJdv4PSuhP8CcYowdQPB8Nf9wEomX
- TmN1L8JwVErNW1uEsM+Ox86vG6+neRPy9TCarImQTW5wWro6b13RWyOIzToGHcYuOiyN
- mNWOl4QVEzARnT5Xs7qo/XVgIUNWTEXUEseASvi7pGvPfwiY6VCVE5fICbPT2tnG8U1z
- uKmSAROCcqJriXDiRhWvrZKQOIjuaCt+tfNbmMBKf8QN5JygjEr2SV1q0s0dUCQJnADw
- nX7Q==
+ d=1e100.net; s=20260707; t=1797844540; x=1798449340;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PGJrcJGHwQ2+FC7Tms47p3poWZ8Ltwi78sqk7gQRrgw=;
+ b=KAtngvFoW6pM94esL0F1K13MF+Lz5WS6VuqgcIxxIuBCQobBHrf0ESfZOkjdEgBBwx
+ aymDCltmWeRWwPievDfnMAHey7VzD1WpHguhScYmkihFVX6pc9+dF3klxeDCUuzfZqYV
+ Ss9SLI+PhdeVc6KKv6nmS1xK9saCXYnzVGT08hCyc7Kt69hY5gDtz63q/bIgkSAN10Eo
+ NYAWqcW+g91RlX2lJE1MbS8KB4M1TfQPT74sNiwtdPSZz8q6S6qeEOQXkwg0jIkXBfSg
+ k7jWNyuBCDPicrszB0sZw8iSdeU9gu/QCSlL6dyYb+uy5KzILxvQRKiqXuQk+2p9lQkL
+ U0eQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHjKq4cxJV6DQol6dTtzdgnDsXAG6u3UJ+N3MW0jqX9j5SxWXFiR6QqkdtQOEIXipfUrNzZEGwvR+E=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFTF7lcE2thiCbnF7QoLVYOO0fmTtu+wvqrGLcR4YVFdnRv+TrP
- /v3arxcUvT6iZeF480PA+GrxBalkiCo3MHaoqkv9BNifhEHbTuphBPIuzecDwVR86rDTJPmBXv7
- SKpv87tIOQgkOmBGadJIAc+0eSrUzVcTen1qf6UjM4ykaVFiJ2B4qHtfVVVcVieo2mGOXnNDmW4
- QecLM=
-X-Gm-Gg: AZFdTZcPLEQsow1dXAkze6Itc/Fs5UKy7jHnXVjQmmDvzwC7KHUmXWdNKPOa2XlNjny
- 44lt6isW7NBNzNPqwh4TGCWhfvOeJimk113BVKw41p29knBAvrHlYgH1miOEOPeLdnA9h+yQ4Kl
- pEK0wgDx343RZjSrHgXY75cByAEr8j7iRq2HQiESbL1JOCqXzeWN5ehzB6/7+CjW6rIWF5Or2xp
- aNXpR09xLBQ0OHtoFzAe+e4874TYc7ZJQ4H7oIOwYJqwTeaJIFOu47D3552Vr7tDtG7Lj+MKyQg
- YtDhURRzP2mm+O0YyA+fCyVpBSv0Ss0jasfwjzRSfaEev6q3HOrbV8jd+61CpaoBlORmQcTs7wD
- wBnEi56IJHazM10U1ecRpnY1RCzV/8kshqlg1LBnQfjfayeh+mz9EtmQ7nXSTSPoBF3OKrxi6dV
- UumzyhA3z6hsNymamE5dOsn4+Cxs2kIjeXHX8Y
-X-Received: by 2002:a05:6a00:a0c:b0:8e3:671d:c37b with SMTP id
- d2e1a72fcca58-8f246d641f4mr4526330b3a.34.1797844502454; 
- Mon, 21 Dec 2026 01:15:02 -0800 (PST)
-X-Received: by 2002:a05:6a00:a0c:b0:8e3:671d:c37b with SMTP id
- d2e1a72fcca58-8f246d641f4mr4526296b3a.34.1797844501981; 
- Mon, 21 Dec 2026 01:15:01 -0800 (PST)
-Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com.
- [199.106.103.254]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626cba8sm5099115b3a.35.2026.12.21.01.14.56
+ AL+hErE1tmeLNF7cOrJeGNgevCRwltFUbDuvZID7315l5x53s/9V6NxfNJbsMT2NR1CR/UHZ65l8uVJe35g=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEzGpNt8bRq5UnFBDymkQ23oIgaHkObp9kDMIr2+cRL75NQbLQs
+ /7PPDBlvUKAFykoMCdP8EOxpyKFiuNkehHHK7t0Xwq+aKqCdUPCMU6r5
+X-Gm-Gg: AZFdTZdXywOlb+tHhQG88erf12melf6wDHfs6Q8s9svF6cLKPNHTQvtM7B7O+28R84I
+ EYw6bZ8p8BIYT+b5xGCdPaT6ld8wsM3jVk/imNWds2FFh6MON+rZ8Ro/kPLsBlUsDt+JgxIZ95v
+ L7DSaza8awE9az5UWqDnciFSoH8G6i0myq/SKwJ0Zgf7xDFiTYsk+a/vVRcByYRWo+phrFU5ksb
+ jdshJufxHPbNd3iM+f2VdtAd+IF+r8JB3ZpyExvf66dFARR4zIAPvg4Tn6nispWEjOll0iNyivT
+ wxwTnTaQE4QKT4KB9c+iBJuLOEXReMJ0x4KSAogj6o1r1XRxJqXVIYsfyJy5FYyKOgUgISujAq2
+ 8vw8ApxMx1YIfR5apk9f5gNx0RBCbzuDs1eA8/h1SS7CQgawIqp/Zq6jkDTcN4dRN+VFd80Nlgx
+ isfuGFY/zP2L41hb9evtyEmCe5hXYLcmi/Ot/Ngr7ouGhyzrYgvDDEQUppNWLr6ArDpQsGDw91a
+ hkEhgQoOilTAosMo6A8jOQrmJBhjhTQDhepI47ou55F7/XGQThf2OS/c7g9NTVSgnAyuwbW0tuL
+ jB7WK6JaWOb6fA3APRg629UuZQiWPc6SkJJl0GoxNEbHNFHpFMs2xsO4NrwGaAMSGld0Hx8270y
+ oLCjdgHZsxD9zCTQx5YkYElCFRWu0jXSR2+WaFZewYA==
+X-Received: by 2002:a05:600c:800c:b0:4bd:a0a3:4dac with SMTP id
+ 5b1f17b1804b1-4bdb2569bb7mr100553235e9.21.1797844539288; 
+ Mon, 21 Dec 2026 01:15:39 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efce5163f6sm6658054f8f.46.2026.12.21.01.15.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 01:15:01 -0800 (PST)
-From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, konradybcio@kernel.org,
- akhilpo@oss.qualcomm.com, jordan@cosmicpenguin.net, antomani103@gmail.com
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, yuanjie.yang@oss.qualcomm.com,
- tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v3 9/9] drm/msm/a6xx: wake up a PDC left asleep by a previous
- GPU instance
-Date: Mon, 21 Dec 2026 17:11:37 +0800
-Message-ID: <20261221-dpu_unbind_rebind_display-v3-9-edc3853202f8@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
-References: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
+ Mon, 21 Dec 2026 01:15:38 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v10 00/09] RK3568 NPU support for the rocket accelerator
+ (driver series)
+Date: Mon, 21 Dec 2026 10:15:29 +0100
+Message-Id: <20261221091538.17135-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: NYMjeA83CjCrHsRJr-pTJ3oYmhieiryC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfXzaBF5xDt9Ib9
- Q4NIY/tJKE5sU6mji9nYxjagv5aQS8+eI6IeSKR+uP1hg+ekYNtd4dPQz9NbDYIzWJF9drHLnas
- fenjPA4DZXtNyI3L3kCHb5UMRgKe6Mk=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b28ee17 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=OV5pg2Og8C__QMJfv0sA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: NYMjeA83CjCrHsRJr-pTJ3oYmhieiryC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX6PkpzsjOhQws
- vtjvT8PogUixekqqWwhULFSuZw6dgMNNtX1nvI05kjXnW3ISvnDTzYux3d5DonRzyBDbpsOh58u
- OUyFLE/kN5Zw23aWDweXfMXPzcYt9euIQqikzOx8/5K9eGBKjgTH3kQ1vOPdv3jknwzTLX2RkDt
- WTCgkSoHz5Ht+FVPD8yPDcCaqlEHsjpEnugorLrHcUTcoji9LOtSM/HGvLPsmw0vGbo2nUD67Lu
- JZ5IfixE2bu4LiFlHLDNigsipgjS637G7UZvL6vPy9kMSI1qXTmDxch6EIzykZPV4d3fehLI2Eg
- +wu/HgHUSQ9A3z+ZLjJMNzUZ41xkpBU4bQoNf+P/QnK08WHQe2hU1p+v9up8D0hcP/1M7n0Q9Jl
- Fuoma4y5Prth0L80BXHmDPhi84TCtBlltPneNXoHTbjD11Tohx9uOejnr5NYn0odDM81dAfj+LS
- agZTSm7jWtE3FdinH5A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210025
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,94 +87,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit f248d5d5159a ("drm/msm/a6xx: Fix PDC sleep sequence") the
-PDC is only woken up when GMU_STATUS_PDC_SLEEP is set, i.e. after this
-instance put it to sleep. The PDC lives outside the GPU and stays
-asleep across a GPU unbind/bind, while gmu->status of the new instance
-starts out clear. The wake sequence is then skipped, the GMU cannot
-reach RPMh and the first GPU open after a rebind fails:
+v10 of the RK3568 NPU support for the mainline rocket accelerator.
+This is a NEW thread on purpose: v9 was (incorrectly) threaded under
+v8, which burying the series in unrelated mailboxes (Krzysztof
+Kozlowski's review of v9).  Please use b4 or a fresh thread when
+replying.
 
-  *ERROR* Message HFI_H2F_MSG_GX_BW_PERF_VOTE id 8 timed out waiting for
-  response
-  *ERROR* Timeout waiting for GMU OOB set GPU_SET: 0x0
-  *ERROR* gpu hw init failed: -110
+Following the v9 review, this series contains ONLY driver code
+(drivers/accel/rocket + drivers/iommu); drivers do not depend on DTS.
+The dt-bindings and DTS changes of v9 (v9 01-04) are split into a
+separate DT series ("[PATCH v10 00/05] RK3568 NPU device tree
+support", sent to devicetree@ / linux-rockchip), which this series
+does not depend on: the driver matches rockchip,rk3568-rknn-core from
+its own OF match table and simply does not probe until the DT nodes
+land.
 
-Set GMU_STATUS_PDC_SLEEP before the wake sequence if the RSC status
-reports the PDC asleep, using the same bit a6xx_rpmh_stop() waits for.
-a6xx_rpmh_stop() always sets the flag when it puts the PDC to sleep, so
-within one instance this only happens on the first GMU boot after a
-rebind, and the wake sequence still only follows a sleep. Move
-the bit selection into a helper shared with a6xx_rpmh_stop().
+Other v9 review items addressed here:
 
-Fixes: f248d5d5159a ("drm/msm/a6xx: Fix PDC sleep sequence")
-Cc: stable@vger.kernel.org
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+- checkpatch: the whole series was run through scripts/checkpatch.pl
+  and scripts/checkpatch.pl --strict; all reported warnings are fixed
+  (the "DT binding docs and includes should be a separate patch"
+  warning went away with the DT split; a "fall through" comment in
+  05/09 was reworded).  The remaining "Unknown commit id" notes on
+  Fixes: tags refer to commits not in every tree and are ignorable.
+- No functional changes vs v9: the patches are byte-identical to
+  v9 05-13 except for the commit-message rewording in 05/09.
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index ceadf6ada462..c40ddf265c44 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -619,6 +619,15 @@ static int a6xx_gmu_notify_slumber(struct a6xx_gmu *gmu)
- 	return ret;
- }
- 
-+static u32 a6xx_rsc_sleep_mask(struct adreno_gpu *adreno_gpu)
-+{
-+	if (adreno_is_a829(adreno_gpu) || adreno_is_a840(adreno_gpu) ||
-+	    adreno_is_a850_family(adreno_gpu))
-+		return BIT(30);
-+
-+	return BIT(16);
-+}
-+
- static int a6xx_rpmh_start(struct a6xx_gmu *gmu)
- {
- 	int ret;
-@@ -653,17 +662,13 @@ static void a6xx_rpmh_stop(struct a6xx_gmu *gmu)
- {
- 	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
- 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
--	u32 bitmask = BIT(16);
-+	u32 bitmask = a6xx_rsc_sleep_mask(adreno_gpu);
- 	int ret;
- 	u32 val;
- 
- 	if (!test_and_clear_bit(GMU_STATUS_FW_START, &gmu->status))
- 		return;
- 
--	if (adreno_is_a829(adreno_gpu) || adreno_is_a840(adreno_gpu) ||
--	    adreno_is_a850_family(adreno_gpu))
--		bitmask = BIT(30);
--
- 	gmu_write(gmu, REG_A6XX_GMU_RSCC_CONTROL_REQ, 1);
- 
- 	ret = gmu_poll_timeout_rscc(gmu, REG_A6XX_GPU_RSCC_RSC_STATUS0_DRV0,
-@@ -968,6 +973,13 @@ static int a6xx_gmu_fw_start(struct a6xx_gmu *gmu, unsigned int state)
- 	else if (!adreno_is_a8xx(adreno_gpu))
- 		gmu_write(gmu, REG_A6XX_GMU_GENERAL_7, 1);
- 
-+	if (!test_bit(GMU_STATUS_PDC_SLEEP, &gmu->status) &&
-+	    (gmu_read_rscc(gmu, REG_A6XX_GPU_RSCC_RSC_STATUS0_DRV0) &
-+	     a6xx_rsc_sleep_mask(adreno_gpu))) {
-+		DRM_DEV_DEBUG_DRIVER(gmu->dev, "GPU RSC left asleep, waking it up\n");
-+		set_bit(GMU_STATUS_PDC_SLEEP, &gmu->status);
-+	}
-+
- 	ret = a6xx_rpmh_start(gmu);
- 	if (ret)
- 		return ret;
+Same base as v9 (v7.4; the series also applies cleanly on v7.4 final,
+released 2026-12-20).
+
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with v9 (identical code):
+
+- stock 200 MHz / 825 mV: conv2d-cal int8 maxdiff=1 (computes),
+  MobileNetV1 int8 top1 match (class 550), maxdiff=1, exact=99.2%;
+  20x open/close of /dev/accel/accel0 after submits: 0 WARNING/BUG.
+- local 900 MHz / 1.0 V DT (overclock is downstream-only, NOT part of
+  this series): identical correctness, pure inference 5.6 ms (3.1x),
+  0 WARNING/BUG, ~46 C.
+- No BUS_ERROR, no job timeouts in either configuration.
+
+Weihong Guan tested the driver patches (v9 05-12) on an RK3588
+(YourLand CodeBook): patch "Keep the IOMMU domain attached across
+jobs" (05/09 here) saves ~25 us/job of submit-to-done overhead
+(0.82 -> 0.09 ms; MobileNetV1 13.5 -> 12.7 ms, SSDLite 40.8 ->
+37.6 ms), same correctness, clean open/close; Tested-by on that patch.
+
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
+
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
+
+Midgy BALON (8):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+
+ drivers/accel/rocket/rocket_core.c   | 68 +++++++++++++++++-
+ drivers/accel/rocket/rocket_core.h   | 26 ++++++
+ drivers/accel/rocket/rocket_device.c | 29 +++---
+ drivers/accel/rocket/rocket_device.h |  5 +-
+ drivers/accel/rocket/rocket_drv.c    | 73 +++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h    |  6 ++
+ drivers/accel/rocket/rocket_gem.c    | 88 ++++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_job.c    | 80 ++++++++++++++++++++++++----
+ drivers/iommu/rockchip-iommu.c       | 34 ++++++++++++
+ 9 files changed, 393 insertions(+), 50 deletions(-)
 
 -- 
-2.43.0
+2.39.5
+
