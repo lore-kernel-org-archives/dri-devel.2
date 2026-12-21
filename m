@@ -2,78 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D92B606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F69606A33F
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:35:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4AuIS6N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27E6810F65B;
-	Tue, 22 Dec 2026 08:35:22 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32EC210F95C
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4ed488691d9so2296100f8f.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:50:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797875403; x=1798480203;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF3B410F5C5;
+	Tue, 22 Dec 2026 08:35:21 +0000 (UTC)
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com
+ [209.85.218.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3455C10E3E7
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:26 +0000 (UTC)
+Received: by mail-ej1-f53.google.com with SMTP id
+ a640c23a62f3a-c56bf0629c1so107613566b.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897144; cv=none;
+ d=google.com; s=arc-20260327;
+ b=AitiaK6bKsA/n3fm664cD0s7gdryuIVbPQ9YnsQgaOkLEWdNlnYuwN+EioLXBYJPUH
+ YgfhdtcxdPtfSXwCCDyWdIhPwmxaTWmzVC2N6A+0icgjCT7ChMC59U8zRMNoIXvGV53J
+ 9lOzMR0RPbByDjv4AyVUe5jTiv46N6OHkFw6Ae+gG7MWTAkZ1w9LVNrcBVpM3kyzd8XY
+ LTKMI0vjjS40Z3IT+JquUfgmypqOUe6zotc7Vix5MVnOLlaUfdvHsL0wOGberkR3TGhO
+ 4bcOSmuHmuHcc0IDxqchNspE0oi/Y0VCWCD4zQhmE+dnk8JoEzhPpujpoL/Fjy0uRtmO
+ FZNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
+ fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
+ b=Am7gcWSE6y3c+PLveppv7vmJUzWQa9mBpxPDca6PDi/PXp2OZim0XoANCFdwks+OK+
+ JxfqaQRppHz/TJXl0tmHsk7hLDDTBTXyix9BCqGe75Iz+ZF2VCWOvJZNt3HV5Q3b4mkf
+ 14HvaLWSR8s/CE2ONHU25/iv0ybnHBUUpAGYIN0UAxfZ1IQ3yiX5gUtnPNd85Er35BPf
+ qPAiiCp3Z8cePHQ9WXK/d6dEqvSQQdmJihPNgKkLfYOsBFmkYI9XKwXZni+dGj27TJqC
+ Y6jpHKtDBlwVMX74gPu7rz+C3DPUr12i0crIYB/Q7+1mL9fa9EocRJAxt/wJjm1qQAfU
+ 1TXg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797897144; x=1798501944; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=d7LTD2zzCX//HJF6ZwwkrYDl9u8yPNCFY3bTxnq2B2w=;
- b=Q3VTsLZjFXXlJ3BqnHGzLEDR2Dmh4ieBnhrNvWjkQs4v3KJcO6RvtnuUgGfWw/oCdY
- AxakCy+UXxaGfGMVOrGQfy+DVivCmcPCjIabmEtD7PlfS74eZr9zRFXKqRkEwcIpvjgQ
- JPcB64QMubQHOaFoyTvSZddfPbnP0YE/z46151p2RDikjyGNRxaNsw3jWWUKmvPBtP0B
- VtMpLnvhKaNLvMcGxMeo7woIzX7Oryc8TctXVLjB7aIvWSo5qXG40d7F5h5JYJxlO5la
- oNedQ7X6zH9v5nmjfbJ77LRAgCbWA8E/FTC5SnnPda4iYBiN3OwANDPgqjQGv2ibN9HM
- R/KA==
-X-Forwarded-Encrypted: i=1;
- AL+hErE5VVVWbAVZiKx/P0ZZXZU8DmHGPlUjgTiciMHySPYj06GqkoJKj4OaYSVocG4pf5B+I5p0+wcC6Pc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGE0cwN7UPXzzCD862HCL0h73HZyi/XIeFFJ9+efmrBL/JOy+xm
- KSJrKQ4k2/XZYzmNfL684+LHTExOaCLw879TFBATQW0ubcOIgA8JwcZc
-X-Gm-Gg: AZFdTZfLEWW7vCKXODSBMm3lURtBNwBunI8UC8l18/lmsqu7jNOVTrfNmLlFOiuV4oQ
- PDpG6mqWUorDMvozu+MFtoMeRsdmpBS+8zZT6kVNwe/VZiG201nzN86Q96KWAUMA87/UWPTqyhl
- C8WGTXO9u33qV6449ccB7Wfzidb2k4/a4flNhGziP+cC4Ucf7UdHWD7fSE0RjUXC4UdtBF9cLd7
- n1BGm+Z9mZzfgP7Q3QZVZZcGcb7695L9eBS+cc+A6B2OpW/abOp9BydgfK8bzU0nSKZLuWo3THS
- Y7PhrVn6g/adW9ySgbFnSbkDR/7EdTBXnuzUo0CGMnjO76StrScEJiUqtKgZt+C+fHUafomWM7k
- gvXQReWR32bv+vohzZ0tOibPRSP8SFKo8n8SuDtFW2dlRBu9w3l2tfKFpQsoD5qazJ6Xwo86qJ6
- w3eco1ZIBLV6hIAahw4VSqeeoNXR+w/nuB6GR11eoES2MFAHD3ZdUFQD97xmj9l2yESqUrgw91P
- kAuonAR+Fke2bcX9Brojgb0Wmb/9NdY2Gm/mVoFj7KFpkZDuflNH2IxhpTY2mpG3qFQziI7uztA
- NMUYQyvUDKE6N3EC496OmwQyF7e/lLZ5nO1FjlXASwm8eZmoSAfh7Dw3trVQR3oR0MCbN+p/x30
- VRNZ8t7FLifMig5lZ7iyZLiIubwtZq4MR5mFguXMhNyvTuQ==
-X-Received: by 2002:adf:e186:0:b0:4e8:c223:fad5 with SMTP id
- ffacd0b85a97d-4eee36c834cmr13461703f8f.22.1797875403544; 
- Mon, 21 Dec 2026 09:50:03 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef9d2c7288sm13643536f8f.58.2026.12.21.09.50.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 09:50:03 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>,
- =?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- Chuan Liu <chuan.liu@amlogic.com>
-Subject: [PATCH v2 3/3] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
-Date: Mon, 21 Dec 2026 17:49:58 +0000
-Message-ID: <20261221174958.478862-4-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221174958.478862-1-tanure@linux.com>
-References: <20261221174958.478862-1-tanure@linux.com>
+ bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
+ b=J4AuIS6N6MoLmeL6tNEZ2sPivSxCTnulmiwBKTLUNDbgd3ss7uwnpaV4kCIpK1UW9M
+ jisCulC6D3dr7O61WZ4U4tcVSruqYESdIY4PxfHCS4/LWB8erSoeNP2m/DBdlcJcxJzg
+ ZR2QDvvgUfDBuMExJTIIcG2qmbTipJ1g6ZKEssbtxRv/GiERAVgwWCt8RXIY5jZJEuYC
+ eWitCFPHHwQLLRYCjTXORp2aO4i6FL8g6UZt/j0PKP0K/un0OchXpF1DMxSAImySpFHo
+ IakZVxk7hwvNyLVCdQSXdUu3umgpGuNF5pnYmvUM5tuTqeIKoJCDUBCNwVda1Ra0z77R
+ b5PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797897144; x=1798501944;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=SPriFnD0EaJGOcfAZq2Ar05l6Rx9dIxw3vAlYjii/04=;
+ b=XjPzFHivGFDbo1ioBzlpb3KqrJrPKnLs+ni00P4KG085ltcatL7m629EIXm5aLkiQV
+ QYLmRZ8xz/Uw2K0LS3uDnAUeD38VEjt9fDAyMfnFBApSI0s5Dj0789prQyywDjn0zE6u
+ EvJJFFphG6+JW9vFUELH6m+C+jM9IeYkfLdKWGID16K12gqepBLnfFziuL0duBJns5tM
+ 6/FeDoTcYRzyQ/Bk7N4WkgzRgbU9YdibBLln2Jv34rYnS2qSjIkblPMhMRST8JYE0fzm
+ q2WLN1uqzMQhfLUtaKWpTKxpREtrqc72SqYA7H/Ms2C7eNF4hyRHszHCH2EBbcRDdrMr
+ BC9Q==
+X-Gm-Message-State: AB4q+uFZxydMguE2svn5b8W7300uHy0mBKG215wkRj/W0eSYCvZ76D6j
+ BoLI1KzAbdffd9V/IaBPeFkVbmCYDnyfrB22AonoVEUSFwlS9HIATfGA35YAY9ODl8MdZsnNdXj
+ uYxp9IDD5/bYDFnM3ICxlHaUkrLXmfz8=
+X-Gm-Gg: AZFdTZdIRToMHxDNp6nbXcrZg8lCNPaY6fQo8rGOb0Oh3MPsXKRyOfuQD0rnsSGBfT6
+ 7U8gRdNQYyMWdW29nZ0JNHrv42pzEJlqaUeGM/uJuRpzAhBuUirFhRSDTf+FdfaI23Rep0Lel/b
+ v0tIS8laN4mfwtVPFGhxA58YOWKllBB0F4gcVAUpbmTYVnR4EzwODFHI6pbN+xTK/GLZHN4kugi
+ pcA0PevaqgXW4cpdSx96qnd/J6sBO0CC/OFQ33aZtBskDpHXvwfe9BboqV3GvvNeBe80dwCsmX4
+ sqN0BUYMfAfUd1g8bxZE473tw9zk+CvWmLkJsIZakeGs6BYsn4wvbUPZHLGKq7PA24KjA46nkan
+ 3yL6IPlqout+a75Rsea2nG4bn3/3aKsytUdr9rMZtEoUju64AmBUxqHtBj44=
+X-Received: by 2002:a17:907:d0b:b0:c50:8612:d441 with SMTP id
+ a640c23a62f3a-c59ea8266bdmr5845266b.21.1797897144597; Mon, 21 Dec 2026
+ 15:52:24 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
+ Mon, 21 Dec 2026 15:52:23 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: john3909@gmail.com
+Date: Mon, 21 Dec 2026 15:52:23 -0800
+X-Gm-Features: Aa3M54qRE4Vtdk5UTBkJV6aq_wMIEFUu_iVN6tY-KjpmIBO-ojSCwojl7XxDTPY
+Message-ID: <CAG_2M58yx7fZFMX2onpRhGNuhji_tZ5=APMrCKv8dvjzQiuRrg@mail.gmail.com>
+Subject: [RFC PATCH 10/13] drm/nouveau/ltc: invalidate GK107 L2 cache during
+ system resume
+To: nouveau@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,36 +96,93 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the Mali GPU and give it its supply.
+Perform an early L2 invalidate when restoring GK107 after a system
+sleep operation.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Signed-off-by: John Syne <john3909@gmail.com>
 ---
- .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../gpu/drm/nouveau/include/nvkm/subdev/ltc.h  |  1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c | 18 ++++++++++++++++++
+ .../gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c    |  6 ++++++
+ 3 files changed, 25 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..7ebd0cbac227 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -337,6 +337,11 @@ khadas_mcu: system-controller@18 {
- 	};
- };
- 
-+&mali {
-+	mali-supply = <&vdd_gpu>;
-+	status = "okay";
-+};
+diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
+b/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
+index 6429404..370672f 100644
+--- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/ltc.h
+@@ -10,6 +10,7 @@
+ struct nvkm_ltc {
+ 	const struct nvkm_ltc_func *func;
+ 	struct nvkm_subdev subdev;
++	bool resume_invalidate;
+
+ 	u32 ltc_nr;
+ 	u32 lts_nr;
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+index 371892c..74d6014 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.c
+@@ -107,6 +107,23 @@ nvkm_ltc_init(struct nvkm_subdev *subdev)
+ 	}
+
+ 	ltc->func->init(ltc);
 +
- &nna_thermal {
- 	trips {
- 		nna_active: nna-active {
--- 
-2.56.1
++	/* Restore cache coherency before the graphics and copy engines start. */
++	if (ltc->resume_invalidate) {
++		nvkm_ltc_invalidate(ltc);
++		ltc->resume_invalidate = false;
++	}
++	return 0;
++}
++
++static int
++nvkm_ltc_fini(struct nvkm_subdev *subdev, enum nvkm_suspend_state suspend)
++{
++	struct nvkm_ltc *ltc = nvkm_ltc(subdev);
++
++	if (subdev->device->chipset == 0xe7 && suspend == NVKM_SUSPEND &&
++	    subdev->use.enabled)
++		ltc->resume_invalidate = true;
+ 	return 0;
+ }
 
+@@ -124,6 +141,7 @@ nvkm_ltc = {
+ 	.dtor = nvkm_ltc_dtor,
+ 	.oneinit = nvkm_ltc_oneinit,
+ 	.init = nvkm_ltc_init,
++	.fini = nvkm_ltc_fini,
+ 	.intr = nvkm_ltc_intr,
+ };
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
+index de71ba3..c824fb3 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c
+@@ -131,6 +131,12 @@ gf100_ltc_invalidate(struct nvkm_ltc *ltc)
+ 	nvkm_wr32(device, 0x70004, 0x00000001);
+ 	taken = nvkm_wait_msec(device, 2000, 0x70004, 0x00000003, 0x00000000);
+
++	if (ltc->resume_invalidate) {
++		if (taken < 0)
++			nvkm_error(&ltc->subdev, "GK107 resume L2 invalidate failed:
+%lld\n", taken);
++		else
++			nvkm_info(&ltc->subdev, "GK107 resume L2 invalidate completed in
+%lld ns\n", taken);
++	}
+ 	if (taken > 0)
+ 		nvkm_debug(&ltc->subdev, "LTC invalidate took %lld ns\n", taken);
+ }
+-- 
+2.55.0
