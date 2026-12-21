@@ -2,46 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE0160D145A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D082D608BA64
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNRBsvfz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDtoD3k9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0EAC10F86A;
-	Mon, 21 Dec 2026 17:25:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FB4910F866;
+	Mon, 21 Dec 2026 17:26:09 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AAAB10F866;
- Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 273CA10F866
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3183B4024D;
- Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABC81F000DB;
- Mon, 21 Dec 2026 17:25:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D9D440484;
+ Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5381F008B3;
+ Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873954;
- bh=NFePdN0DfdLKtOR6YKBoKgP/cXPZS0bcEErufleZ1BU=;
+ s=k20260515; t=1797873962;
+ bh=ZoIHaBCillh8TX2ork/BGSbpfCZRCMMCyRCd387iAi8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ZNRBsvfzKuTEMfRIDwS365pN45z4DM7kLrjqA/T5AKguH21r6IJRzTxsDG7kNLkv8
- G/lOTYbPBm9G4KpQU9N3ObHvHD7X6VXySvkj3E+HuSxhmwP99T+9n1uXD8galiOD6x
- bwuOS3fJpEitopaRpmZ2NdiUcid39e6fIeYWIoMK59pl15aukonJos6M53deJPO+0I
- +H1ZdXvG0uJGR5F4ytxdMz3C3LODZLX3jaNOVE1+NMvnoSU3H8vkoJGjsouOj+0gJ9
- KUBz+P/So0od6pzcIZi8KsXl/Ts5DymCRcOxAkBY59Oqv7iOw6X3dUr7karHc7kAX/
- pgJj7yS0I6c5g==
+ b=MDtoD3k9qtm1pv39tQmOLuquy7Bv2YA00UZXOy55VrLbOlvgTOpZt682PR761h42f
+ h+ZY+TXXzcpJJkWqAR1ydHPx5lT5ThpbTMHpDGPsSh0uDADak7U18R6z1f2tY0/HEu
+ TlDA1w1UTU8FmH6Io1hSXl7e5xMJR78uVP/OZ/MM3bto0/JbDFnxCQFWOyyVGiZdVF
+ dE7iCu0ThlVm+nyYpcKLLgJjZd9GQGow8SBarpas6MlscaPDlL7oKi3+SYHHANyysM
+ VjfBvPZT5w+nw4sIxCZlzoEYgCsKNgzetKy3kG8gVz6SPgIFMBGRIJrfljpe/qWyop
+ Ks7zutfs+UFNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Lee <Alvin.Lee2@amd.com>, Wenjing Liu <wenjing.liu@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Return success status from
- check_mode_supported
-Date: Mon, 21 Dec 2026 11:55:20 -0500
-Message-ID: <20261221171316.1184659-405-sashal@kernel.org>
+Cc: Myeonghun Pak <mhun512@gmail.com>, Ijae Kim <ae878000@gmail.com>,
+ Helge Deller <deller@gmx.de>, Sasha Levin <sashal@kernel.org>,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] fbdev: sstfb: use managed PCI device enable
+Date: Mon, 21 Dec 2026 11:55:24 -0500
+Message-ID: <20261221171316.1184659-409-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,305 +65,282 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alvin Lee <Alvin.Lee2@amd.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit 636417afb038849157b2a5dc55d75e63d19557bd ]
+[ Upstream commit 92198ec63465f44fee641a70f32a57b73267e15c ]
 
-[Description]
-dml21_top_utm_check_mode_supported must return the success status from
-the mode support result otherwise the caller will believe that mode
-support always returns true. This can cause issues where mode support
-returns true, where mode programming returns false.
+sstfb_probe() enables the PCI device with pci_enable_device(), but
+failure paths after that point return without disabling it. The successful
+probe path has the same imbalance because sstfb_remove() releases the
+framebuffer, mappings and memory regions, but never calls
+pci_disable_device().
 
-Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
-Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Use pcim_enable_device() so the PCI core disables the device automatically
+after probe failure or driver removal. The driver still releases its
+framebuffer, mappings and memory regions explicitly.
+
+This issue was identified during our ongoing static-analysis research while
+reviewing kernel code.
+
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `636417afb0388` to the checked-out Linux v7.3.6 tree.** Its
-AMD DCN 6.0 display path can tell a compositor that a configuration
-passed validation even after the driver determined it was unsupported.
-The caller uses the Boolean return value, so the correct result already
-stored in `is_supported` never reaches it. The one-line patch applies
-cleanly and fixes that discrepancy. [UTM support
-check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_utm.c:287) · [Caller](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
+# fbdev: sstfb: use managed PCI device enable (mainline 92198ec63465f,
+in v7.4-rc1), evaluated for the local v7.3.6 tree
 
-### Phase 1 — Commit message
+My recommendation is a low-confidence YES. The patch is a two-line,
+nearly risk-free fix for an imbalance that has been in the driver since
+2.6.12. The bug does little visible harm. What tips it to YES is that
+the same authors' identical fix for tdfxfb is already in 6.6, 6.12 and
+6.18 stable.
 
-| Step | Record: |
+## Phase 1: Commit message
+
+**Step 1.1.** Subsystem `fbdev: sstfb:` (3Dfx Voodoo1/Voodoo2). The verb
+is "use", which hides a fix.
+Record: [fbdev/sstfb] [use] [balance pci_enable_device() on probe
+failure and on remove]
+
+**Step 1.2.** Tags in the commit:
+- Co-developed-by and Signed-off-by: Ijae Kim
+- Signed-off-by: Myeonghun Pak (the author)
+- Signed-off-by: Helge Deller (fbdev maintainer)
+
+There is no Reported-by, Tested-by, Reviewed-by or Link. The patch as
+posted to the list carried `Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")`.
+Helge dropped it when applying.
+
+I checked whether that removal means "not for stable". It doesn't seem
+to. In the same batch (same commit date) he applied the authors' nvidia
+fix 8710af6a35201, whose submission had `Fixes: 1da177e4c3f4` plus `Cc:
+stable`. He dropped the Fixes line there too and kept the Cc: stable. So
+he removes Fixes tags that point at the initial git import. The sstfb
+posting never had a Cc: stable to keep.
+Record: no bug reporter and no testing tags. The finding came from
+static analysis. The maintainer applied it.
+
+**Step 1.3.** The message says `sstfb_probe()` enables the device, but
+neither the failure paths nor `sstfb_remove()` ever call
+`pci_disable_device()`. It gives no symptom and no reproducer.
+Record: the PCI enable count is left unbalanced on probe failure and on
+driver unbind.
+
+**Step 1.4.** Record: this is a resource-imbalance fix (missing
+disable), the same class as a missing put.
+
+## Phase 2: Diff analysis
+
+**Step 2.1.** One file, +2/-1, only in `sstfb_probe()`. Single-file
+surgical change.
+
+**Step 2.2.** Before: `pci_enable_device()`, and the device is never
+disabled. After: `pcim_enable_device()`, which in this tree
+(`drivers/pci/devres.c:370`) registers a devres action,
+`pcim_disable_device()`. That action calls `pci_disable_device()` unless
+the device is pinned. It runs after a failed probe returns, and after
+`remove()` on unbind.
+
+**Step 2.3.** Record: missing cleanup in the error path and the remove
+path. The device stays enabled and `enable_cnt` keeps growing across
+bind/unbind cycles and failed probes.
+
+**Step 2.4.** The fix is obviously correct.
+- sstfb uses `request_mem_region()`, not `pci_request_region*()`, so the
+  managed-region behaviour doesn't come into play.
+- It sets no MSI or INTx, so the `is_managed` checks in `msi.c` are
+  irrelevant.
+- The release runs after `sstfb_remove()` has already unmapped and
+  released everything.
+- `do_pci_disable_device()` only clears bus mastering, which sstfb never
+  sets.
+
+Record: regression risk is negligible.
+
+## Phase 3: Git history
+
+**Step 3.1.** Blame puts the `pci_enable_device()` line at
+^1da177e4c3f41 (2.6.12-rc2). Record: the imbalance has been there since
+the start of git history.
+
+**Step 3.2.** There is no Fixes tag in the commit. The posted one
+pointed at 1da177e4, which is in every tree.
+
+**Step 3.3.** This tree's sstfb history tops out at 74c09634a52da
+(MODULE_DEVICE_TABLE). Mainline after it has 92198ec63465f, then "fix
+typos in comments" and "Error out if pixclock equals zero". None of them
+is a prerequisite. Record: standalone.
+
+**Step 3.4.** The authors produced a large batch of static-analysis
+teardown fixes across many subsystems. In fbdev these include:
+- 95a627143a696 "tdfxfb: fix PCI enable cleanup with
+  pcim_enable_device()": the identical pattern. It is in v7.3 and in
+  stable 6.18, 6.12 and 6.6.
+- nvidia and kyro write-combining fixes, both tagged Cc: stable.
+
+Record: the authors aren't regular fbdev contributors. The maintainer
+applied all of these.
+
+**Step 3.5.** `pcim_enable_device()` exists here. Record: no
+dependencies. `git apply --check` succeeds on 7.3.6.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** `b4 dig` found a single revision: v1 at
+https://patch.msgid.link/20260911000835.88909-1-mhun512@gmail.com.
+- The sashiko-bot review raised three issues, all pre-existing and none
+  against this change: unregistering after unmap, missing
+  `sst_shutdown()` on error, and an unbounded wait loop.
+- Helge replied "applied. Thanks!"
+- No NAKs.
+
+**Step 4.2.** The patch went to Helge, linux-fbdev, dri-devel and LKML.
+The maintainer applied it.
+
+**Step 4.3.** Not applicable: there is no bug report.
+
+**Step 4.4.** Record: it belongs to the authors' wider batch of
+standalone patches (no series dependency). The tdfxfb sibling is the
+closest analogue.
+
+**Step 4.5.** I didn't find any stable discussion of this sstfb patch.
+The tdfxfb sibling went to 6.6, 6.12 and 6.18 through its Fixes tag.
+
+## Phase 5: Code semantics
+
+**Steps 5.1–5.3.** Only `sstfb_probe()` changes. The PCI core calls it
+on driver registration (module load or builtin init through
+`pci_register_driver`) and on sysfs bind. The devres release runs from
+the driver core's probe-failure and unbind handling.
+
+**Step 5.4.** Root triggers it with module load/unload or bind/unbind. A
+failed probe (for example `sst_init()` failing, which returns -ENXIO)
+also triggers it. Record: unprivileged users cannot reach it.
+
+**Step 5.5.** The same imbalance existed in tdfxfb, and the same authors
+fixed it the same way.
+
+## Phase 6: Local tree
+
+**Step 6.1.** The tree is v7.3.6. `sstfb.c` here has the plain
+`pci_enable_device()` and no disable anywhere; grep finds no
+`pci_disable_device` or `pcim_*` in the file. Record: the bug is
+present.
+
+**Step 6.2.** Record: applies cleanly (`git apply --check` passes).
+
+**Step 6.3.** Record: no other fix for this is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Legacy fbdev driver for 1990s Voodoo1/2 PCI cards. Record:
+PERIPHERAL.
+
+**Step 7.2.** Record: low churn. It is in maintenance mode, with a
+recent burst of static-analysis fixes.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: only sstfb users with Voodoo1/2 hardware are
+affected.
+
+**Step 8.2.** The trigger is unbind/rmmod or a failed probe. Record:
+needs root or failing hardware.
+
+**Step 8.3.** The device is left enabled and `enable_cnt` is wrong.
+There is no crash, corruption or leak of memory. Record: LOW.
+
+**Step 8.4.** Benefit is low and risk is very low (two lines, well-
+established API, identical conversion already shipping in three stable
+series). Record: a small net positive.
+
+## Phase 9: Synthesis
+
+**Step 9.1.**
+
+For backporting:
+- It is a genuine resource-imbalance fix.
+- It is tiny, obviously correct, maintainer-applied, and applies
+  cleanly.
+- The identical tdfxfb fix is in 6.6, 6.12 and 6.18 stable, and in this
+  tree through v7.3.
+- The maintainer's dropping of the Fixes tag is explained by his habit
+  of removing Fixes tags that point at 2.6.12-rc2.
+
+Against:
+- There is no user-visible failure mode.
+- The hardware is obscure and old.
+- Nobody reported it, and nobody tested it on hardware.
+
+**Step 9.2.** Stable rules checklist:
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`, verb **Return**. The stated
-intent is to return the outcome of display-mode validation. |
-| 1.2 Tags | `Reviewed-by: Wenjing Liu
-<wenjing.liu@amd.com>`<br>`Signed-off-by: Alvin Lee
-<Alvin.Lee2@amd.com>`<br>`Signed-off-by: Chenyu Chen <chen-
-yu.chen@amd.com>`<br>`Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>`<br>`Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`<br>These are all the trailers. |
-| 1.3 Body | The author describes a support check that returns true even
-when mode programming rejects the configuration. The message gives no
-affected version, hardware configuration, crash trace, or reproduction
-steps. |
-| 1.4 Hidden fix | The subject describes the implementation. The body
-explicitly identifies the functional bug, and the local caller confirms
-it. |
+| 1. Obviously correct | PASS (tested only by review) |
+| 2. Real bug | PASS (enable count imbalance) |
+| 3. Important | FAIL-ish (LOW severity) |
+| 4. Small | PASS (+2/-1) |
+| 5. No new features | PASS |
+| 6. Applies | PASS |
 
-### Phase 2 — Diff
+**Step 9.3.** Record: no exception category applies.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_utm.c`. One hunk, one insertion, one deletion, in
-`dml2_top_utm_check_mode_supported()`. |
-| 2.2 Before and after | The function validates the worksheet and sets
-`in_out->is_supported = (status == DML2_STATUS_OK)`. The old return is
-always `true`. The new return uses the same comparison as the output
-field. Only non-OK results change. |
-| 2.3 Mechanism | Incorrect status propagation. The validator can report
-a concrete resource failure, including display-pipe demand exceeding the
-available pipe count. The old return discards that failure. |
-| 2.4 Quality | The patch reuses the result already computed by the
-driver. It adds no calculation, locking, allocation, or interface
-change. Full mode programming still performs additional checks that can
-independently fail. |
+**Step 9.4.** This is borderline. Severity is low, but the change
+carries essentially no regression risk. Stable has historically taken
+missing `pci_disable_device()` fixes. Taking this one also keeps sstfb
+consistent with the same authors' tdfxfb fix, which three stable series
+already carry.
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the unconditional return to
-`7f7d7ea1fa515`, **drm/amd/display: Add new sources for DCN6**. Ancestry
-checks place its first mainline release in v7.3. It was present by
-v7.3-rc1 and is an ancestor of this checkout. |
-| 3.2 Fixes target | No `Fixes:` trailer. Blame and the file-creation
-diff independently identify the introducing commit. |
-| 3.3 Related changes | The local file history contains only its
-introduction. The candidate’s upstream history also contains
-`489b83bbba5a3`, which corrected a spelling error in an assertion
-message elsewhere in the file. |
-| 3.4 Author | Alvin Lee is a recurring AMD display contributor. Local
-history includes `d434acd1ca8d8`, a DCN6 bandwidth change. `MAINTAINERS`
-lists Austin Zheng and Jun Lei for DML and final signer Alex Deucher for
-AMDGPU. |
-| 3.5 Dependencies | The status variable, enum constant, validator, and
-caller are present locally. The spelling change and other patches in the
-submission are unnecessary for this fix. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Original and revisions | `b4 dig` and `b4 dig -a` encountered
-archive server errors. A direct archive search found the September 8
-posting. Its patch ID matches the Git commit exactly. The subject search
-found one posting, and the archived thread shows zero direct replies to
-patch 59. I found no later revision, objection, or patch-specific stable
-nomination. [Original posting](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/) |
-| 4.2 Review and testing | `b4 dig -w` encountered the same error. The
-raw email confirms it went to `amd-gfx` and copied Display Core
-maintainers Harry Wentland and Leo Li, reviewer Wenjing Liu, and tester
-Daniel Wheeler. Wheeler reported series testing on two APU and two
-discrete-GPU systems. The report does not identify a targeted DCN 6.0
-failure-case test. [Original recipients](https://lore-
-kernel.gnuweeb.org/amd-gfx/20260908113338.2433445-60-chen-
-yu.chen@amd.com/) · [Test report](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-archive searches did not identify a separate incident report or
-affected-user count. |
-| 4.4 Series | This was patch **59/66** of the September 14 DC batch.
-Patch 58 concerned IRQ register updates and patch 60 concerned MALL
-calculations. The local apply and behavior checks establish that patch
-59 stands alone. [Series thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/T/) |
-| 4.5 Stable discussion | The stable-list mirror search returned no
-exact-subject match. The canonical stable archive returned HTTP 403, so
-its coverage could not be verified. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | The only changed function is
-`dml2_top_utm_check_mode_supported()`. |
-| 5.2 Callers | `utm_funcs.check_mode_supported` points to it.
-`dml2_check_mode_supported()` forwards its return value.
-`dml21_check_mode_support()` tests that Boolean directly and never reads
-the output field. [Dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/d
-isplay/dc/dml2_0/dml21/src/dml2_top/dml2_top_interfaces.c:35) ·
-[Consumer](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
-|
-| 5.3 Callees | `dml2_top_build_and_validate_unoptimized_worksheet()`
-propagates failures from initial validation and mandatory optimization
-stages. The DCN6 project uses a sanity check that explicitly returns a
-failure when pipe demand exceeds capacity. [Worksheet
-validator](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-ml21/src/dml2_top/dml2_top_utm.c:140) · [Pipe-capacity
-failure](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
-21/src/dml2_pmo/dml2_pmo_dcn5.c:378) |
-| 5.4 User reachability | A DRM atomic test can reach
-`amdgpu_dm_atomic_check()`, which requests `DC_VALIDATE_MODE_ONLY`.
-Global validation calls the DCN6 bandwidth callback, then
-`dml2_validate()`, `dml21_validate()`, and the support check above. A
-propagated failure becomes `DC_FAIL_BANDWIDTH_VALIDATE` and then
-`-EINVAL`. Connector mode probing also uses mode-only validation.
-[Atomic check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [Bandwidth
-result](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
-n401/dcn401_resource.c:1829) · [Connector validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2225) |
-| 5.5 Siblings | UTM mode programming already returns `status ==
-DML2_STATUS_OK`. The sibling SOC15 support check also incorporates
-support failure into its Boolean return. [UTM
-programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0
-/dml21/src/dml2_top/dml2_top_utm.c:321) · [SOC15 support
-check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_soc15.c:839) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. Line 293 in the checkout still says
-`return true;`. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-exact upstream diff. No adjustment is required. |
-| 6.3 Equivalent fixes | The local file history and current caller show
-no equivalent correction. The output field remains correct while the
-caller receives the unconditional return. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. This is AMD Display
-Core’s DML 2.1 validation path. The local hardware mapping selects the
-affected UTM implementation for DCN 6.0. [Hardware
-mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
-21/dml21_translation_helper.c:54) |
-| 7.2 Activity | The latest 20 local AMD display commits include fixes
-to DCN6 writeback, display timing, and tracing. The affected file itself
-has had no local churn since its introduction. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of the DCN 6.0 path with AMD Display Core
-and its floating-point DML code enabled. The DCN6 driver defaults enable
-DML2 and DML2.1. The workspace’s `.config` has AMDGPU disabled, so the
-local behavioral test was isolated from hardware. |
-| 8.2 Trigger | A nonempty display configuration reaches mode-only
-validation, passes preceding checks, and fails worksheet validation. The
-false positive is deterministic under those conditions. A userspace
-modesetting client can reach it through the atomic ioctl, which requires
-DRM master access. Field frequency is unknown. |
-| 8.3 Severity | **MEDIUM.** A client can receive a successful
-validation for a configuration the driver subsequently rejects when
-building mode programming. That makes the modeset test unreliable. The
-evidence establishes a functional display bug. No crash, corruption, or
-security impact was verified. |
-| 8.4 Trade-off | **Clear benefit for affected users, very low
-regression risk.** Valid worksheets still return true. Rejected
-worksheets reach the caller’s existing failure path. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the live local caller, a
-concrete validation failure it can lose, an exact clean apply,
-independent review, and testing. The limits are the hardware-specific
-scope and the absence of a documented end-user incident or targeted
-hardware reproduction.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The return matches the
-validator. An isolated before-and-after test verified the change, and
-AMD reported series testing. |
-| Fixes a real user-facing bug | PASS | DRM mode-only validation can
-report success after DML rejects the configuration. |
-| Important issue | PASS | Reliable acceptance or rejection is part of
-the modesetting interface. A false acceptance can defer failure until
-programming. |
-| Small and contained | PASS | One return expression in one static
-function. |
-| No new feature or API | PASS | Existing signature, status, and
-rejection path. |
-| Applies to this tree | PASS | Exact upstream diff passed the local
-apply check. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver correctness fix under the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9).
-
-**9.4 Record:** Recommend the upstream change as written for v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by exact subject in path-limited upstream
-history. `git show` verified the author, message, and five trailers. |
-| 2 | `git show --numstat --patch --full-index` verified the supplied
-blob IDs and the single `+1/−1` hunk. |
-| 3 | Line-limited blame, file and author history, `git show` of the
-introduction and spelling change, `MAINTAINERS`, and ancestry checks
-verified provenance, contributor roles, and the release boundary. |
-| 4 | Ran `b4 dig` in default, revision, and recipient modes. After
-server errors, fetched the original raw email and thread from a mirror.
-`git patch-id --stable` returned
-`0f1dcebbfa68ff5de0607f9f722cf6d00e6c7307` for both the email and
-commit. Checked the series test reply and searched for revisions,
-incident reports, and stable discussion. |
-| 5 | Traced the callback registration, wrapper, validator, resource
-callback, connector probe, DRM atomic dispatch, and programming path in
-local source. Read the pipe-limit check and both sibling return paths. |
-| 6 | Checked `HEAD`, Makefile version, file history, and the absence of
-working-tree changes under AMD display. Dry-ran the original patch
-successfully. |
-| 7 | Read the DCN revision mapping, DCN6 driver defaults, build rules,
-maintainer entries, and latest 20 path-limited subsystem commits. |
-| 8 | Compiled the local function before and after applying the patch to
-a temporary copy. A stub supplied each of the **29 declared status
-values**. Both versions accepted `OK`. The original accepted all **28
-non-OK** values, while the patched function accepted **zero**. The
-output field was correct in both runs. This tests status propagation in
-isolation. |
-| 9 | Compared the verified behavior and scope with the checked-out
-stable rules and confirmed upstream ancestry. **Unverified:** field
-incidence, a specific DCN 6.0 hardware reproduction, and exhaustive
-stable-list coverage. |
+## Verification
+- [Phase 1] Read the commit message: no Reported-by, Tested-by or Link.
+- [Phase 1] The lore mbox shows the posted patch carried `Fixes:
+  1da177e4c3f4` and Helge removed it on apply.
+- [Phase 1] The nvidia sibling 8710af6a35201 was posted with Fixes plus
+  Cc: stable. Helge kept the Cc: stable and dropped the Fixes, so his
+  edit to sstfb is not a stable veto.
+- [Phase 2] Read `pcim_enable_device()` and `pcim_disable_device()` in
+  `drivers/pci/devres.c`: devres action, then `pci_disable_device()`
+  unless pinned.
+- [Phase 2] `is_managed` only matters for MSI. sstfb uses no MSI and no
+  `pci_request_region`.
+- [Phase 3] `git blame`: the enable line is ^1da177e4c3f41.
+- [Phase 3] `git log origin/master`: 92198ec63465f is in v7.4-rc1, and
+  nothing in between is a prerequisite.
+- [Phase 3] tdfxfb sibling 95a627143a696 is in v7.3. Its backports are
+  in stable/linux-6.18.y (656e580c19ca1), stable/linux-6.12.y
+  (8becd03d78e7c) and stable/linux-6.6.y (f3222a7a5e65c).
+- [Phase 4] `b4 dig -a`: a single v1. In the thread, sashiko raised only
+  pre-existing issues, and Helge replied "applied".
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` of 92198ec63465f
+  is clean. The file has no `pci_disable_device`.
+- [Phase 8] Severity is assessed from the code. There is no crash path.
+- UNVERIFIED: no hardware test was available, and I could not tell why
+  the authors left Cc: stable off this one patch.
 
 **YES**
 
- .../drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/video/fbdev/sstfb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-index ab9cadaf5a603..a23aaccf6b4ca 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-@@ -290,7 +290,7 @@ static bool dml2_top_utm_check_mode_supported(struct dml2_check_mode_supported_i
- 	DML_LOG_INFO("%s exit with %s\n", __func__, dml2_status_str(status));
- 	DML_LOG_TOP_IF_EXIT();
+diff --git a/drivers/video/fbdev/sstfb.c b/drivers/video/fbdev/sstfb.c
+index fb5aa71c6fc02..0cf3dc815131a 100644
+--- a/drivers/video/fbdev/sstfb.c
++++ b/drivers/video/fbdev/sstfb.c
+@@ -1335,7 +1335,8 @@ static int sstfb_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		return err;
  
--	return true;
-+	return status == DML2_STATUS_OK;
- }
- 
- static bool dml2_top_utm_build_mode_programming(struct dml2_build_mode_programming_in_out *in_out)
+ 	/* Enable device in PCI config. */
+-	if ((err=pci_enable_device(pdev))) {
++	err = pcim_enable_device(pdev);
++	if (err) {
+ 		printk(KERN_ERR "cannot enable device\n");
+ 		return err;
+ 	}
 -- 
 2.53.0
 
