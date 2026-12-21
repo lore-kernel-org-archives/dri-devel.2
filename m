@@ -2,51 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FFE6077237
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F384606A6B6
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jBrP/7e2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5Goe7Ay
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E2A510EE4E;
-	Mon, 21 Dec 2026 17:54:08 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1FB010ED53
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:54:01 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id D5C39C10B74;
- Mon, 21 Dec 2026 17:54:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 6448C60360;
- Mon, 21 Dec 2026 17:53:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 81197103C1A6A; Mon, 21 Dec 2026 18:53:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797875634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=HT7MHSSSMkRg1WT+oqI3yGkI0j8wQhc0Ip+OcSjYbzg=;
- b=jBrP/7e2OzybRYhwiuH1C+kcBecGJm75jTWSihYrrBvVcFconKF8dXRIDIpN6WMJnrDRiW
- xsWVFqYb+II3muA69n3hukPHTYIjXTOXEK3ZPpRQdDtwre4JxCj2f8a98mhJvq/rj1lzTJ
- zShD2Y/J8AHuMWrrjFU68mPLaBt53+77Dbdu+ZYg31iFL5COBENxXTb6asxFpmjsjU1ylc
- peI2vR1DMjAy5co+hmpxHUQCPseErkjazaVIfVZ3OedblnVA1HUDAY2zOcx61VUVj9xVFI
- F89tht3HBJK4VmPMnSXi8CMtyEmwX2hI2cyF1XDHIh0WFXNwsQ1+G8LBoWx1TA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
- re-configuration
-Date: Mon, 21 Dec 2026 18:53:51 +0100
-Message-ID: <sCwBGuwJRw2lwIhtKVr5hw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261937@kernel.org>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261937@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A319310EE29;
+	Mon, 21 Dec 2026 17:54:23 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 438CF10EE34
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:54:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B8F586272B;
+ Mon, 21 Dec 2026 17:54:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797875646;
+ b=nn+xRALzkde0069Ol0mEiRq7FEwNZLP+IeBQMK344FE4cCYvLHxWKBWKlULh9qicxQPS
+ b8+RGypdXMYZkAvCvKzrD92VTtKkadSgTDKLMzQYQgzDaxLlPhYT+cQ/tkF8tjpYMA4Ch
+ 1dG/ZQEp/mw7BmbJJJw2eoRQBgP3PXKavqJcAE87aUV/ijo7sDdsSTA9UtW/kbAYcEmdg
+ pk04lTgmlslf6F9SwuPHi8AueOTgx3W8W7ZT8Cjv6msAj6Su9qUTveK6pVRspm3voeO2l
+ uR5alhC6h8sEKlgNiXaV6MpAHh1R3rlhuDvH/00o2HMFHRldJWLbzNqmr/swDhyVMJQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797875646;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=ueXw+S+Im84kbgj+K2T99cXYChJ9d+4TrIIrWYKfm6M=;
+ b=XZ+StrS7xhDa8Mc9c+gCTByuNORmC0UKQluFtXjMdpK4y8v5WbooPptHIpPXV51dJSAH
+ szeHR/MQ2h4zDnz52RyPATjgrcIixKVWwK8rNXmq0Mh74VwKIa0ManutgXfnmxCrrXP0B
+ 6WO7OEGl1PWwJNeIAVClY4aphJa4l6VcjWiZLAio8/1FKqwO+DaTohduaP551y6CXh7+l
+ bygbQZAV0vGSH11FKZFUgiHz1qAlSeWKt1enqoROvmPzSW/Jtsij8dVokX63wIBmOKLhU
+ p9AOPBXe70/wgeEyCzMg7oZUR09K+s4tn8IM4bNFTTtFSWEhWRktyZLgWs0kSACdp4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D18221F008B4;
+ Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797875646;
+ bh=ueXw+S+Im84kbgj+K2T99cXYChJ9d+4TrIIrWYKfm6M=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=b5Goe7AyXJZqEQfDBc9Ucy3PMrYJazF8VtAXGu6WN3dAGJzj2Lvy9oIcXFQs3bzJP
+ QzxAxMDMyTixEAMEKO3QR+3xYXRD8mLNl37DYG+YuyDGEjECrmoWtHKHwyb9oQOf43
+ /C9eEBYZg12I+feLdW6IkjfB73PhQQ3ERWQSIAD094FCsctDaHtJerckakM+zHNIhv
+ CCqID+z80wqZnhA4igPfJiKeiM0rhVsaxk4bX6oOhCkeCcZ+XU8zDVxxhfZ/yttPII
+ HvZkhXHIm+9Fkyg9yO4+wq8P5GOzpjNVB26ATvCW5X1qVBVtQhXgBsuOglRXe4oRMp
+ GnNXZYL5kZHjQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 5D511563E1;
+ Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay
+ <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 00:54:06 +0700
+Subject: [PATCH v2 3/4] ARM: tegra: roth: Add panel reset GPIO and power
+ supplies
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261222-lg-lh500wx1-panel-v2-3-6d3c57df97a5@gmail.com>
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875643; l=1372;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=nXmzTrJNVSs8cU6TFSuMOeB/Xq1wCWmFRm07EkucXCI=;
+ b=sqprB1TiWIutpo2XgKzr3D82EcWHkKjPTY9LH8X9FEsUe96OwZKMZDHfAvfTR/MjNLfHVNf4p
+ qG7UhfEyXqzDdNjcxB8AdF+GpCrhB0Fbtn4vdVmUPohhw5ltiIJWIBH
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,95 +104,60 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: azkali.limited@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 8:38=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: force_reconfigure omits APB/CDB and WIZ
->   reset
-> --
->=20
-> commit 15b9641c81fa8a1dcb9bcfa997ed410743ec4439
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow forcing a PHY re-configuration
->=20
-> This commit adds a force_reconfigure module parameter to
-> phy-cadence-torrent so cdns_torrent_phy_probe() ignores the
-> already-configured state and runs the configuration path even when the
-> bootloader has already configured the PHY.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index fb5bacdda3afa..984d89b34df57 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platfor=
-m_device *pdev)
-> >  	if (ret)
-> >  		goto cleanup;
-> > =20
-> > -	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +	/* When forced, ignore a configuration left by the bootloader and alw=
-ays
-> > +	 * re-configure the PHY from scratch.
-> > +	 */
-> > +	if (!tp_force_reconfigure)
-> > +		tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +
-> >  	if (!tp_data->already_configured) {
-> >  		bool ref_clk_changed =3D false;
-> > =20
->=20
-> [Severity: Medium]
-> Does forcing already_configured to false actually reset the CDB registers
-> back to hardware defaults?
->=20
-> When tp_force_reconfigure is set, cdns_torrent_phy_probe() asserts lnk_rst
-> and phy_rst before tp_configure_links(), without pulsing apb_rst.  Those
-> resets do not clear the CDB register bank (tp_phy_off() asserts both and
-> tp_phy_on() deasserts them without reprogramming CDB registers).
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Indeed, the APB reset will be pulsed in v4 to clear the CDB register bank.
-=20
-> tp_configure_links() relies on power-on defaults and skips registers not
-> used by the target setup, such as unmatched lane registers in
-> tp_find_cfg_write_lanes_reg() and unused PLLs.  If the bootloader program=
-med
-> a different protocol or PLL mapping, stale values remain in those registe=
-rs.
+Update the LG LH500WX1-SD03 panel node for the dedicated driver: describe
+the PH3 reset line from the NVIDIA downstream board file, hook up both
+vcc (1.8 V) and vdd (2.8 V) supplies, and drop regulator-always-on from
+vdd-2v8-display so it powers down with the panel.
 
-That is correct. If the APB reset is not provided in the device tree and the
-bootloader programmed a different protocol, this approach will not work. It
-only works when the bootloader has programmed the same registers, or a subs=
-et
-of them.
-=20
-> On TI K3 platforms, drivers/phy/ti/phy-j721e-wiz.c:wiz_probe() also checks
-> P_ENABLE and P_ENABLE_FORCE independently and skips wiz_init() (including
-> the por_en reset and lane mode setup), so force_reconfigure leaves the
-> parent WIZ wrapper unreset as well.
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+ arch/arm/boot/dts/nvidia/tegra114-roth.dts | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-This should not be an issue. Again, this option is mainly intended for
-debugging purposes, and in that context the WIZ wrapper is expected to rema=
-in
-in its bootloader-configured state.
+diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+index f48d5c37e848..dcae5bc66911 100644
+--- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
++++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+@@ -43,8 +43,11 @@ panel@0 {
+ 				compatible = "lg,lh500wx1-sd03";
+ 				reg = <0>;
+ 
+-				power-supply = <&vdd_lcd>;
++				vcc-supply = <&vdd_lcd>;
++				vdd-supply = <&vdd_2v8_display>;
++
+ 				backlight = <&backlight>;
++				reset-gpios = <&gpio TEGRA_GPIO(H, 3) GPIO_ACTIVE_LOW>;
+ 			};
+ 		};
+ 	};
+@@ -876,12 +879,10 @@ smps10_out2 {
+ 						regulator-boot-on;
+ 					};
+ 
+-					ldo2 {
++					vdd_2v8_display: ldo2 {
+ 						regulator-name = "vdd-2v8-display";
+ 						regulator-min-microvolt = <2800000>;
+ 						regulator-max-microvolt = <2800000>;
+-						regulator-always-on;
+-						regulator-boot-on;
+ 					};
+ 
+ 					vdd_1v2_ap: ldo3 {
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+-- 
+2.56.1
 
 
