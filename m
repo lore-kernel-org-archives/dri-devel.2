@@ -2,107 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C1C6071C18
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FDB606A68D
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl79Jb0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1yLPxU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B698F10E7BA;
-	Mon, 21 Dec 2026 07:52:51 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96C4C10E7BA
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:52:44 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-38aa3c6e5fcso1999023eec.1
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 23:52:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797839564; cv=none;
- d=google.com; s=arc-20260327;
- b=qcBeeeFbUAfpIGzxOjaWtCdbz9JGh+MuVPLwSFimls0m6NrkjSQ+kprRr4aYvqf6IQ
- i9rP132c9qZipufG8RuRCIuNEaGWcdZLxBJ3WvYMVw3ILM4odaquEqtw2euRcFAS1O3H
- duw1Su7gGYp+nosuNgHXJ7aAW8QkoqdQx+KQps2+3QT9kSgas/nB8YhLxap7WMWrlbgz
- uBIru+59+8b977kJlKtQpY4Ipg/vqj5xJC+DvnxCiovNwJX0edRSfOfAQ8WtRsb7zyPM
- JAfl1l3eroWDQQEDuiMVVsOY848desg1xGnlpQWoxRIILtPSyos6Rb0R3gw/WQ7yP6N2
- lLGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=ub5qtezqIVdNcU87B/dEVZoxn7spYyGb9pd/N+8shKI=;
- fh=cA3XZEfs5fDAJHG2tsexhwlNB2v7LtkMsd70gwP5nCk=;
- b=qOc7GjGTo0kC+K4ahXuXqxT3k4w+gdfKX4ubv4uePm6PhY0F/uPXCNFR9s/aArRlmj
- Fw08Gp7eyR1ZpAsa3CCEs4nkFbpuCQjjPOxtZlOg+Vv2D8vf4YLbZu7LwoY3f+cpEzZI
- gO4gAxeA3CbOBcUiNNd90YVh62N2ZXBU9pqdr6BkhMf8JGBMZyE2e3tzqxHD6gEu3Jvl
- EqmXPdRX+sEX3TQfS3zPBDcmeJeP49l9O1xPzomv8ArvkIFYce7lwriWCT8rZWR98psI
- EeonN10aYPhpppdmbqEEjLwmYJ2hOtC4c2azd8Dv4aAIwYb6jqYJd8jhiVz7oeBBTglj
- 3/2g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797839564; x=1798444364; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ub5qtezqIVdNcU87B/dEVZoxn7spYyGb9pd/N+8shKI=;
- b=ukl79Jb0FEaVjacDexjYQvpJflCmuluxhYOBoeufHOMZymDuXHKkcSOFqhJEwv5c5m
- CTqG8nzeflzpvsQ8aWwKuQ6vVs9ffsU9Ktq+aHqEzv1AmhM1oTW9bgZ3q/lerrjlKjRY
- NOjF8+EYH6SzUig5aDOkCb6EX4eSaBgWeRtohaWSfGLxAU6AGBy5iCb0aL9PwJnx1JnP
- T+th8G57JF7JdAL8piIK1NlLJpj6ZGkdE/h9cKKGpRFgVZ10WPV+Y1yAEbhi4JS4LTnI
- PUcqqzEJT+F0m3RONV2YxHLBkcPJTP92CfW0+58VuzUhW3V+jzo86mOJITOcyWV7xRF3
- S2VQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797839564; x=1798444364;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ub5qtezqIVdNcU87B/dEVZoxn7spYyGb9pd/N+8shKI=;
- b=FQdmTYEwBtXQGg1NYeVRHhTtxAiMbMT1/4YZHw0LkaSSXyCipAa8EMBQNngYnk/gL9
- WsVZeB+eudIDBpX5gqzAOeO8ZOad56YAmgWyBTTD3kbzvjbLoUHnxvfv6UY3mxqbJebV
- WntjcYzP9YnGQ7yJLkED3ko4ICG7TaxDmXsjviITlvtkbhx0eo4aFJ+MeJhAxflNevER
- 7N0+FGs14eqHXuHtenpNYsnljeAI2UxuGk+ZgvmMlqxxqG11z/gFKh9+cxIpRiKF+mOQ
- oHkXHBKDNczHMISZ64zFanOWjdJVhWl0hdpRJAMrgheUGE6a2YXxbylFpYChigx58D+o
- kRYQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEVU3cuJf//OVX8iQIneYupMfvnfjjjJvJShVEAbSIGYaP1fRGMFjX8YdGg5XMnJ2jwyYH5PJD0Y7M=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE6T9oCEMoavCSWgLaE1GbPkU27ILNnyZO7+72lD0NLW/Y7LELZ
- bGqMnHKK5WZJqzp8Ysy7EOo4dghPjBtjLYV421HMsm9fS9T6xM32eMbO9q48/kfyIsea8IEwCSc
- dqmYC07iCXQUzFL4jtHJwUbJacV7GV94=
-X-Gm-Gg: AZFdTZeZtpcqTwot+hNl84Ff76v5fu/25J/U3+5tC9HxmaIWlu1W+jC5ZCU9D1GzIeJ
- B0CQX26dzgg05K0kzbapm5DdC321xZyzRluVEuudvzIEIy406QGz86123iTDNUaBTrwEeP01FB/
- iDF0yCPtDDyzv13rWndc3uurUlvgywkPo6lJQ6Qc2pGtUmPRH6ResSJ39EtzSzs6wwO7tGw+4Tj
- yQ3jcfEH7x7rhCVWscL3FjOAuq3BqOGlh4jQOwcRKxx/ZBUuvUav772KGbyNgLttjJPe8N2rlXE
- 0ZOndyAHe7RkuHvKXOp5LGBpc3X+bSZEFjXgMymlzbKMgSbzRv1bfYm+ZEkjG6lbGGNkFVd78Fd
- x+TNwdPiL14GFdwp8WRYC4AwbNOsyuZtib6HfYXkSYa4Ha43CsS9J1cU2YtZ5JqnNc5Inzb+g/x
- yAPTQeK1y9cym8WfnK1OhwXM1nhma2PFh2Welp45SRBNNr9l9Ovfvv
-X-Received: by 2002:a05:693c:41d4:10b0:38a:ac63:84a with SMTP id
- 5a478bee46e88-38aac630ac2mr3835630eec.30.1797839563805; Sun, 20 Dec 2026
- 23:52:43 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E871010E83E;
+	Mon, 21 Dec 2026 07:54:59 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C21110E83E
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 07:54:53 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8CC2061CC8;
+ Mon, 21 Dec 2026 07:54:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D431F000DA;
+ Mon, 21 Dec 2026 07:54:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797839692;
+ bh=LWTr781Mbiw5sUeIfLr1qai097CWFdT9ili5g/BkSDg=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=Vy1yLPxUVd8gO7yCaWcsCoVwndrvpei++p9V7yllEOD7s77QVKQSZ7LmowvQzloXG
+ G3+SJ7PSOqHkrdtK+Vv6LFM8kfgO/D/qnHaRTitTRvVKMmKPWJmMQb/dJzLmEzl/RB
+ pZloxDElnpMLca6643QqKqQ/EVWTNccPg70W74+PjcKpzAGyDo5UqrTTsc1NY414zW
+ F8L8uCf5dNDsaxDx7Qv0xqPV5i39bhQyjrVkO9cRtjH9yNfBWRf2GkkJWZFAdbYVBQ
+ K5pVEfPli2DNEASKJYpl/CF/qDzljAr8yq3PDTMSk6oUwDrMQ3jDTF+ctcT48KW7Cf
+ 8osfJV9qTscKA==
+Message-ID: <4f97cb8e-0617-4b6c-aa12-ee920bd1ecc0@kernel.org>
+Date: Mon, 21 Dec 2026 08:54:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com>
- <20261220-lg-lh500wx1-panel-v1-3-e4a5719727f0@gmail.com>
-In-Reply-To: <20261220-lg-lh500wx1-panel-v1-3-e4a5719727f0@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Mon, 21 Dec 2026 09:52:32 +0200
-X-Gm-Features: Aa3M54o7MPD_ZdNTbEH5Ab_ObrDcj175WzEIPplYvCwlH-G2nNpGJoxzuMJDUW0
-Message-ID: <CAPVz0n2_mRLg5b_kTLm+o5+2z_vbF+YLXHqq4REcqn7X=_WDOw@mail.gmail.com>
-Subject: Re: [PATCH 3/4] ARM: tegra: roth: Add the panel reset GPIO
-To: azkali.limited@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 04/13] arm64: dts: rockchip: rk356x: Use the
+ NPU-specific IOMMU compatible for the NPU MMU
+To: Midgy BALON <midgy971@gmail.com>, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+ Conor Dooley <conor+dt@kernel.org>, Chaoyi Chen
+ <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261220231308.40951-1-midgy971@gmail.com>
+ <20261220231308.40951-5-midgy971@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261220231308.40951-5-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,48 +105,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=D0=BD=D0=B4, 20 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 06:5=
-5 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> The LH500WX1-SD03 reset line is wired to PH3, as in the NVIDIA
-> downstream board file. Describe it so the panel driver can reset the
-> panel before running its init sequence.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+On 21/12/2026 00:12, Midgy BALON wrote:
+> The NPU's MMU is not the same revision as the other RK356x MMUs: per
+> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
+> 
+> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
+> add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
+> untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
+> must keep the plain v2 behavior.  (The ISP MMU has the same limitation
+> and can use the new compatible when its DT node is added.)
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->  arch/arm/boot/dts/nvidia/tegra114-roth.dts | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
-ts/nvidia/tegra114-roth.dts
-> index f48d5c37e848..c73894b3e830 100644
-> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> @@ -45,6 +45,7 @@ panel@0 {
->
->                                 power-supply =3D <&vdd_lcd>;
->                                 backlight =3D <&backlight>;
-> +                               reset-gpios =3D <&gpio TEGRA_GPIO(H, 3) G=
-PIO_ACTIVE_LOW>;
->                         };
->                 };
->         };
->
-> --
-> 2.56.1
->
+>  Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 3 +++
+>  arch/arm64/boot/dts/rockchip/rk3568.dtsi                    | 2 +-
+>  2 files changed, 4 insertions(+), 1 deletion(-)
 
-You should squash this patch with patch 4 since you are making
-adjustments to the new layout in the same node, changing it gradually
-will cause problems with application and bisectability.
+
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
+
+Best regards,
+Krzysztof
