@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C868606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34119606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7ff65qv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg8SVYWu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97B4310F69B;
-	Mon, 21 Dec 2026 14:09:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96DBC10F69C
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:09:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 767FF10F69A;
+	Mon, 21 Dec 2026 14:10:00 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC22710F69A
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 14:09:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AB699615C4;
- Mon, 21 Dec 2026 14:09:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501FE1F000D9;
- Mon, 21 Dec 2026 14:09:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3D97642B93;
+ Mon, 21 Dec 2026 14:09:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA6F1F000D9;
+ Mon, 21 Dec 2026 14:09:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797862152;
- bh=Hlx6+vRHz6u1So6A2PcoB/fYzV0Qj1C9FfneVOTeMkw=;
+ s=k20260515; t=1797862194;
+ bh=l7OXIS9S/ZbFQhXfjPpqwmlijvJOi8tE2fjOp2ed0cE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=i7ff65qvdv9ObFt75ktQBT4txk6WjJ0L7CRc2vcANy9Kb3bwk2eQKqdL/4K9xZC6n
- iYmgz//AqgMeyj5czhN09zO2jSjhvqJQD1BrOQN8bYwJW4FRknLmbFfOyR+42FoEaH
- 1UZ+86WjdOEaIWXmzoYkKKhm0AXPjtgvwWNalW9Wb/M6BZOOfPq1LFqI3ZSRvPUDKc
- vFZ5aqDlkInvnrWTvkQXpebtXL4xCpUnAA6NQElvG4JQGEhFuT4APvMcVMs6Vh7gBS
- KwcIaroJgxuKbh73fZE0Ue76Ll2KPntXLyxgcVTpOwxN3Z40YbyMIGTfetZDskJk+E
- jsyvdgGpq0/sA==
-Message-ID: <sashiko-outbox-281777@kernel.org>
+ b=kg8SVYWuZ6Ril4DDHI6PUn6vHDcDy+Ov5kPDy5MGD/Ds3SUP66197BQTAFizxiGJf
+ ZbZJPhQfLUBRlwss/bpLBb56bjSeyuJJJzjedWYH5DjdojD16J/bRO9jWBKC515VXu
+ 7nx1gr5y7B37Fi/Tr+/eb91DtJzSEu9vI7jl1rEE+d4C1gA2IF9YdkqcBHzIO2v+qY
+ tH0cCrxCatYyzMu/0DQ2LLIXiaMt8AY9AKBXpegjJnfvs9ScjK9f2rrSVCa+EFOwZh
+ +XeChx0CcgAbMLQwztWOoyl0ZohXERuUuIu4jhRSDkovEtL/7oyV4wpBb/oWdzgacx
+ SjQ1TQt+Ena4A==
+Message-ID: <sashiko-outbox-281780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 3/6] drm/imagination: Save metadata from firmware
+Subject: Re: [PATCH v9 4/6] drm/imagination: Release firmware after init
 To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221-b4-commonize-fw-segment-loading-v9-3-814d2f42b8a7@imgtec.com>
+In-Reply-To: <20261221-b4-commonize-fw-segment-loading-v9-4-814d2f42b8a7@imgtec.com>
 References: <20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com>
- <20261221-b4-commonize-fw-segment-loading-v9-3-814d2f42b8a7@imgtec.com>
+ <20261221-b4-commonize-fw-segment-loading-v9-4-814d2f42b8a7@imgtec.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:09:11 +0000
+Date: Mon, 21 Dec 2026 14:09:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,76 +61,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drm/imagination: UAF and NULL deref of metadata in
-  pvr_fw_info_get()
+- [Medium] drm/imagination: metadata UAF/NULL deref in pvr_fw_info_get()
+  on remove
 --
 
-commit 1796bfcd70542f5fde37fbd6b16d2fce0c3863c6
-Author: Alexandru Dadu <alexandru.dadu@imgtec.com>
+commit d7bfb9f1c73799f8e396f17583433f697c9a0a87
+Author: Matt Coster <opensource@mtcoster.net>
 
-drm/imagination: Save metadata from firmware
+drm/imagination: Release firmware after init
 
-This commit extracts the firmware version and section layout from the
-firmware header into a dynamically allocated struct pvr_fw_metadata, and
-updates the driver to read firmware metadata from it instead of directly
-from the firmware image and struct pvr_device.
+This commit stops storing the struct firmware pointer in pvr_fw_device
+and passes it directly through initialization so it can be released once
+pvr_device_gpu_init() completes.
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagi=
-nation/pvr_fw.c
-> index d620141b5df03..29b84e72488b1 100644
-> --- a/drivers/gpu/drm/imagination/pvr_fw.c
-> +++ b/drivers/gpu/drm/imagination/pvr_fw.c
+> diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/i=
+magination/pvr_device.c
+> index 0c4832d2cce1b..aa9a117c0038b 100644
+> --- a/drivers/gpu/drm/imagination/pvr_device.c
+> +++ b/drivers/gpu/drm/imagination/pvr_device.c
 
 [ ... ]
 
-> @@ -1548,8 +1386,8 @@ pvr_fw_info_get(const struct pvr_device *pvr_dev,
->  	if (fw_info._padding_4)
->  		return -EINVAL;
+> @@ -701,40 +691,55 @@ pvr_device_info_validate(struct pvr_device *pvr_dev)
+>  static int
+>  pvr_device_gpu_init(struct pvr_device *pvr_dev)
+>  {
+
+[ ... ]
+
+> +out_release_firmware:
+> +	if (err)
+> +		pvr_fw_free_metadata_and_device_info(pvr_dev);
+> +
+> +	release_firmware(firmware);
 > =20
-> -	fw_info.major_version =3D pvr_dev->fw_version.major;
-> -	fw_info.minor_version =3D pvr_dev->fw_version.minor;
-> +	fw_info.major_version =3D pvr_dev->fw_dev.metadata->version.major;
-> +	fw_info.minor_version =3D pvr_dev->fw_dev.metadata->version.minor;
-> =20
->  	err =3D PVR_UOBJ_SET(args->pointer, args->size, fw_info);
->  	if (err < 0)
+> -	return pvr_fw_init(pvr_dev);
+> +	return err;
+>  }
 
-[Severity: High]
-Can pvr_dev->fw_dev.metadata be freed or cleared while pvr_fw_info_get() is
-reading it?
+[Severity: Medium]
+Can pvr_fw_info_get() hit a use-after-free or NULL pointer dereference on
+pvr_dev->fw_dev.metadata during device removal?
 
-Previously, pvr_fw_info_get() read pvr_dev->fw_version embedded in struct
-pvr_device, which remained valid for the lifetime of struct drm_device.
-Now pvr_fw_free_metadata_and_device_info() frees and clears
-pvr_dev->fw_dev.metadata from pvr_device_fini(), which pvr_remove() calls
-before drm_dev_unplug().
+In pvr_remove(), pvr_device_fini() calls pvr_device_gpu_fini() ->
+pvr_fw_free_metadata_and_device_info() to kfree() and clear
+pvr_dev->fw_dev.metadata before drm_dev_unplug() runs.  Until
+drm_dev_unplug() completes, concurrent DRM_IOCTL_PVR_DEV_QUERY
+(DRM_PVR_DEV_QUERY_FW_INFO_GET) ioctls can still pass drm_dev_enter()
+and dereference pvr_dev->fw_dev.metadata in pvr_fw_info_get().
 
-Because pvr_ioctl_dev_query() only synchronizes with device removal via
-drm_dev_enter()/drm_dev_exit(), an in-flight DRM_IOCTL_PVR_DEV_QUERY
-(DRM_PVR_DEV_QUERY_FW_INFO_GET) ioctl can race with pvr_remove(), with the
-sleepable PVR_UOBJ_GET() widening the window:
+CPU0                              CPU1
+pvr_remove()
+                                  pvr_ioctl_dev_query()
+                                    drm_dev_enter()
+  pvr_device_fini()
+    ...
+      kfree(fw_dev.metadata)
+                                    pvr_fw_info_get()
+                                      fw_dev.metadata->version.major
+                                      <-- use-after-free
+      fw_dev.metadata =3D NULL
+  drm_dev_unplug()
 
-CPU0                                CPU1
-pvr_ioctl_dev_query()
-  drm_dev_enter()
-  pvr_fw_info_get()
-    PVR_UOBJ_GET()
-                                    pvr_remove()
-                                      pvr_device_fini()
-                                        ...
-                                          kfree(pvr_dev->fw_dev.metadata)
-                                          pvr_dev->fw_dev.metadata =3D NULL
-    metadata->version.major  <-- NULL pointer dereference
-                                      drm_dev_unplug()
-
-If CPU0 loads the metadata pointer before CPU1 frees it, this becomes a
-use-after-free read whose result is copied to userspace via PVR_UOBJ_SET();
-otherwise, any ioctl entering pvr_fw_info_get() before drm_dev_unplug()
-hits a NULL pointer dereference.
-
-Freeing pvr_dev->fw_dev.metadata only after drm_dev_unplug() (or managing
-its lifetime with drmm) would avoid this race.
+If CPU1 reaches pvr_fw_info_get() after fw_dev.metadata is cleared, it
+triggers a NULL pointer dereference instead.  This regression was
+introduced in commit "drm/imagination: Save metadata from firmware",
+which moved the firmware version fields from inline members into the
+heap-allocated metadata struct.  Deferring the metadata free until after
+drm_dev_unplug() (or managing it via drmm) would close the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-commoni=
-ze-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com?part=3D3
+ze-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com?part=3D4
