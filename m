@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50A36073B7D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BA560CD551
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNN9IAek
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 30E8F10F854;
-	Mon, 21 Dec 2026 17:25:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0964610F85D;
+	Mon, 21 Dec 2026 17:25:20 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D25210F854
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:25:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2856D10F857;
+ Mon, 21 Dec 2026 17:25:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DF03841188;
- Mon, 21 Dec 2026 17:25:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A85B1F000DA;
- Mon, 21 Dec 2026 17:25:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0F4A740309;
+ Mon, 21 Dec 2026 17:25:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3251F000D9;
+ Mon, 21 Dec 2026 17:25:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873903;
- bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
+ s=k20260515; t=1797873912;
+ bh=E4FB2HSxIhvWHyp4hwqrYBVd5nf5rKz2/LVKDCz2mKc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=be6KIJYG+zCgIEUpyII6OV/y8d7XrDYzE5Gw5i87YrqGspAKoEgOnY3J6czQAzN58
- m+Ubj82E3wcxWv5uZCALN3yKiHQJQ2JltJLC09fXjHDRau8jlLIFkA3sW+XXqE1PtC
- akX4A20KoLl30o0NS8VugO+mdhM3c6/GN8qqPGyS6LCdsL9gkN3YQaupYjvUEFCxwI
- zxFzFyyAu8YJjfP43WBWfgQw2Ve3cV1oWqRcXm2Vd/KQt3Qe9xiehNtBUmY7y6mGbz
- 0YA24ySXmMcJyKpmj4ZiIvYI7Hw2jqw44p0bm0w4HJ8zbcrd8Id0aiSzd7PrXOb8p6
- RoaPoNt6YHyQA==
+ b=VNN9IAekkMvpbmHlsBgT7r+O1/Tf2fNPTxMIgOizWtreQwC1G8vS/3hY+eamjHn/J
+ GSYKbv+2ntAO6aWwMhR8HwuBO9Uq0mALi3BE4s8w51/cJpqxdKz01rZBdwdbkn91yK
+ 6G0UYzmHYbT8rfILkPGf12o538RcWlmlyVvmaZQcUttUmOFMsocC2FKNouc4sZZEB7
+ 7yVqsb2fnCFnfLRNIWU/RG23gJv5BkraDujtaFv1WgFNZ07I4zClsIJCYM1o2Q7mla
+ tp/zfKlffTRGbVnE1WR/OAOAn9/HnupXzwHQgbGVXbmPF1M47duXZEiyQ+gaECM/dP
+ HT19/nFfc+gbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xilin Wu <sophon@radxa.com>, Daniele Briguglio <hello@superkali.me>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Sasha Levin <sashal@kernel.org>, andrzej.hajda@intel.com,
- neil.armstrong@linaro.org, robert.foss@linaro.org, airlied@gmail.com,
- daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/bridge: simple: add Chrontel CH7218A
-Date: Mon, 21 Dec 2026 11:54:57 -0500
-Message-ID: <20261221171316.1184659-382-sashal@kernel.org>
+Cc: Amber Lin <amber.lin@amd.com>, Jesse Zhang <Jesse.Zhang@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix reset_hw_queue on MES 12.1
+Date: Mon, 21 Dec 2026 11:55:01 -0500
+Message-ID: <20261221171316.1184659-386-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,309 +62,437 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xilin Wu <sophon@radxa.com>
+From: Amber Lin <amber.lin@amd.com>
 
-[ Upstream commit f146c6086b792cb2c6b3ce5106f0cce62e408df8 ]
+[ Upstream commit 7744b653e3f4ec941763c8a0e9dc57bb377e1719 ]
 
-The Chrontel CH7218A automatically boots its embedded firmware and
-operates without host-side configuration.
+Different from detect_and_reset, reset_hw_queue performs per queue
+reset. Per queue reset setting requires reset_queue_only=1 and hung
+queue's doorbell_offset in RESET packet. This packet must be sent to MES
+pipe 0(SCHED_PIPE).
 
-Add the CH7218A to the simple bridge driver and expose its output as an
-HDMI Type-A connector.
+We also need to set enable_compute_pipe_reset=1 in SET_HW_RESOURCES so
+when queue reset fails, MES will proceed pipe reset.
 
-Tested-by: Daniele Briguglio <hello@superkali.me>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+This patch also fixes a bug in mes_v12_1_reset_hw_queue function. Instead
+of using MESAPI__RESET offset for api_status, the existing code uses
+MESAPI__REMOVE_QUEUE.
+
+Signed-off-by: Amber Lin <amber.lin@amd.com>
+Reviewed-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f146c6086b79` to the checked-out Linux v7.3.6 tree.** It
-adds the `chrontel,ch7218a` device-tree ID to an existing driver. The
-local driver is byte-for-byte identical to the candidate’s parent, and
-the patch passes `git apply --check`. The stable rules explicitly accept
-device-ID additions. The practical limit is that v7.3.6 does not ship
-the Radxa Dragon Q8B device tree, so this backport benefits systems that
-supply a matching device tree separately. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+Per-queue reset on MES 12.1 is wired into hang recovery and is broken in
+this tree: the driver programs the completion fence at the wrong packet
+offset, leaves `reset_queue_only` clear, and, with the default
+`amdgpu_uni_mes=1`, submits the packet on the KIQ pipe.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** `drm/bridge: simple` is the subsystem, `add` is the
-  action, and the stated intent is to recognize the Chrontel CH7218A and
-  expose HDMI Type-A output.
-- **1.2 Record:** The complete trailers, in order, are `Tested-by:
-  Daniele Briguglio <hello@superkali.me>`, `Signed-off-by: Xilin Wu
-  <sophon@radxa.com>`, `Reviewed-by: Dmitry Baryshkov
-  <dmitry.baryshkov@oss.qualcomm.com>`, `Link: https://patch.msgid.link/
-  20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com`, and `Signed-off-by:
-  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`. There are no
-  other trailers.
-- **1.3 Record:** The author explains that the chip boots its embedded
-  firmware and requires no host-side configuration. That explains why
-  the existing simple bridge driver is suitable. The message gives no
-  crash, reproduction steps, regression, or affected kernel version.
-  [Original submission](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  2-eda11e5dea8b@radxa.com/)
-- **1.4 Record:** This is an explicit hardware-ID addition. Both the
-  subject and the implementation describe the same change.
+**Step 1.1**
+Record: [drm/amdgpu] [Fix] Per-queue hardware reset on the MES 12.1
+scheduler does not program the RESET packet the firmware requires.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Reviewed-by: Jesse Zhang. Signed-off-by: Amber Lin (author),
+Alex Deucher (amdgpu maintainer). No Fixes:, Reported-by:, Tested-by:,
+Link:, or Cc: stable. Absence of those tags is expected for this review.
 
-- **2.1 Record:** `drivers/gpu/drm/bridge/simple-bridge.c` is the only
-  file changed, with five lines added and zero removed. The single hunk
-  modifies the `simple_bridge_match[]` data table. It changes no
-  function.
-- **2.2 Record:** Before the patch, a DT node specifying only
-  `chrontel,ch7218a` has no match in this table. Afterward, that string
-  selects a `simple_bridge_info` with `.connector_type =
-  DRM_MODE_CONNECTOR_HDMIA`. The affected path is normal device matching
-  and initialization. [Local match table](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:256)
-- **2.3 Record:** The mechanism is a missing OF device ID. The patch
-  supplies the mapping that lets the platform driver bind and register
-  the bridge.
-- **2.4 Record:** Regression risk is very low. The entry follows the
-  adjacent HDMI bridge entries, uses an existing connector type, and
-  changes no executable code, timing, resource handling, or existing
-  match data.
+**Step 1.3**
+Record: `reset_hw_queue` is the per-queue reset path, distinct from
+`detect_and_reset`. Firmware requires `reset_queue_only=1`, the hung
+queue’s `doorbell_offset`, and delivery on MES pipe 0
+(`AMDGPU_MES_SCHED_PIPE`). `SET_HW_RESOURCES` must set
+`enable_compute_pipe_reset=1` so a failed queue reset falls through to a
+pipe reset. A second bug uses `offsetof(MESAPI__REMOVE_QUEUE,
+api_status)` while filling a `MESAPI__RESET` packet. Symptom is a failed
+queue reset, not a new feature. No kernel version range is named.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit bug fix. The status-offset mistake is the
+same class already corrected for MES 11 and MES 12.0.
 
-- **3.1 Record:** Blame attributes the per-device connector data to
-  `272378ec0eb9`, “Add support for non-VGA bridges.” Ancestry checks
-  place that infrastructure in v5.7 and in local `HEAD`. The neighboring
-  ASL and MStar entries came from `d525f967e7a4` and `7dbca56a79fe`.
-  There is no identified bug-introducing release for an ID being added
-  for the first time.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The driver’s recent history includes comparable
-  entries for Algoltek, ASL, MStar, Parade, Realtek, and Radxa bridges.
-  The candidate’s immediate parent, `377682cf9170`, adds the CH7218A
-  string to the DT binding schema. It changes one YAML line.
-- **3.4 Record:** The path-limited author search found no earlier
-  bridge-driver commit by Xilin Wu in local `HEAD`. Searching from the
-  candidate found this commit. `MAINTAINERS` lists other developers for
-  DRM bridge chips. [Bridge maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:8737)
-- **3.5 Record:** The driver entry has no missing code prerequisite. Its
-  structure, connector constant, match table, and consumer all exist
-  locally. The companion YAML change documents the ID for schema
-  validation. The board DTS supplies a runtime consumer.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. Two hunks.
+Functions: `mes_v12_1_reset_hw_queue` and `mes_v12_1_set_hw_resources`.
+Scope is a single-file surgical fix. `git apply --check` of the supplied
+diff against this tree succeeded.
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The driver
-  change was v1 patch 3/6 and v2 patch 2/4. Both revisions have the same
-  patch ID, `e56ea26f6f125bd77e547e932617046275f8a29c`. V2 was the
-  latest driver revision found. Dmitry Baryshkov and Neil Armstrong each
-  sent a `Reviewed-by`. The retrieved driver replies contained no NAK or
-  stable nomination. Krzysztof Kozlowski disputed a trailer on the
-  companion binding patch. [Driver review](https://lore.kernel.org/all/p
-  34hqt4x5pthm5ailvwvde4le3ubhcsxsiixi4y4f3mae2qehrr@54mthvv3carp/) ·
-  [Neil Armstrong’s review](https://lore.kernel.org/all/6b9cdfd7-9f01-
-  4ed9-a4d7-6b2949452b6c@linaro.org/) · [Binding objection](https://lore
-  .kernel.org/all/9a2f4dd8-c300-4ec7-b45c-a9f7df4d0bd3@kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified all three listed bridge
-  maintainers among the recipients, Andrzej Hajda, Neil Armstrong, and
-  Robert Foss, along with `dri-devel`, `devicetree`, and `linux-arm-
-  msm`. Neil’s reply provides direct bridge-maintainer review.
-- **4.3 Record:** The commit links to the submission. Daniele Briguglio
-  supplied `Tested-by` in a reply to the v1 series cover letter. The
-  reply gives no HDMI test procedure or results for individual modes. No
-  separate bug report or affected-user count was identified. [Tester’s r
-  eply](https://lore.kernel.org/all/20260903110024.2385113-1-
-  hello@superkali.me/)
-- **4.4 Record:** The v2 board DTS connects the Qualcomm DP output to a
-  node whose sole compatible is `chrontel,ch7218a`, then connects that
-  node to an HDMI Type-A connector. The cover letter assigns the
-  separate PCI boot dependency to the board DTS and explicitly allows
-  the display patches to proceed independently. [Board DTS](https://lore
-  .kernel.org/all/20261009-q8b-dts-v2-4-eda11e5dea8b@radxa.com/) ·
-  [Series cover letter](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  0-eda11e5dea8b@radxa.com/)
-- **4.5 Record:** Stable-specific discussion remains **unverified**.
-  Direct stable-archive access returned HTTP 403, list-scoped b4 queries
-  returned server errors, and a web search returned no results. This did
-  not affect the recommendation.
+**Step 2.2**
+Record:
 
-### Phase 5 — Code semantics
+- `mes_v12_1_reset_hw_queue`: before, `reset_queue_only` is commented
+  out, the packet goes to `AMDGPU_MES_KIQ_PIPE` when `enable_uni_mes` is
+  set and to `AMDGPU_MES_SCHED_PIPE` otherwise, and the completion fence
+  is written at the REMOVE_QUEUE `api_status` offset. After,
+  `reset_queue_only = 1`, the packet always goes to
+  `AMDGPU_MES_SCHED_PIPE`, and the fence is written at the RESET
+  `api_status` offset.
+- `mes_v12_1_set_hw_resources`: before, the compute-pipe-reset bit is
+  left 0. After, `enable_compute_pipe_reset = 1` is set at MES init so
+  firmware may escalate a failed queue reset to a pipe reset.
 
-- **5.1 Record:** The only modified symbol is `simple_bridge_match[]`.
-  No function was added or modified.
-- **5.2 Record:** `simple_bridge_driver.driver.of_match_table` points to
-  the table, and `MODULE_DEVICE_TABLE` exports it for module matching.
-  The platform bus checks OF matches and invokes `simple_bridge_probe()`
-  through the driver’s probe callback. [Driver
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:318) · [Platform matching](/home/sasha/linux-
-  cve/drivers/base/platform.c:1436)
-- **5.3 Record:** Probe reads `of_device_get_match_data()`, resolves the
-  downstream bridge, obtains optional regulator and GPIO resources, and
-  calls `devm_drm_bridge_add()`. During attach, the driver passes the
-  selected type to `drm_connector_init_with_ddc()` when it is
-  responsible for creating the connector. [Probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:170) ·
-  [Attach](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:104)
-- **5.4 Record:** The user-visible consequence is traceable on the
-  submitted board topology. The Qualcomm DP probe looks up its
-  downstream bridge. With a described endpoint and no registered panel
-  or bridge, the lookup returns `-EPROBE_DEFER`, which the DP probe
-  propagates. Matching the CH7218A lets the simple driver register that
-  link once its own downstream bridge is ready. This is a device-probe
-  path. [Qualcomm DP probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/dp/dp_display.c:1069) · [DRM
-  lookup](/home/sasha/linux-cve/drivers/gpu/drm/drm_of.c:285)
-- **5.5 Record:** The neighboring `algoltek,ag6311`, `asl-tek,cs5263`,
-  and `mstar,tsumu88adt3-lf-1` entries use exactly the same HDMI-A
-  match-data pattern. [Sibling entries](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:269)
+**Step 2.3**
+Record: Logic / correctness bug in the MES RESET packet, plus a firmware
+recovery flag.
 
-### Phase 6 — Local-tree applicability
+`mes_v12_1_submit_pkt_and_poll_completion()` writes
+`api_completion_fence_addr` and `api_completion_fence_value` at the
+caller-supplied offset, then waits until the lower 32 bits of that
+writeback are non-zero (`drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` around
+lines 204–206 and 237–255). On failure it returns `-ETIMEDOUT` and logs
+“MES failed to respond”.
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
-  driver and the HDMI match infrastructure exist. Searches found no
-  CH7218A entry in the local driver, display binding, or in-tree board
-  device trees.
-- **6.2 Record:** **Clean apply.** Both `HEAD` and the candidate’s
-  parent resolve this driver file to blob
-  `3fba7002322e95262f6fd454abe13dafdcc78bbe`. The working copy matched
-  `HEAD`, and `git apply --check --verbose` accepted the upstream patch
-  without adjustments.
-- **6.3 Record:** The path-limited history and source search found no
-  equivalent local match or alternate fix. The companion binding commit
-  is also absent. Its absence affects schema recognition, while the
-  compiled driver uses the C table.
+Compiled against `drivers/gpu/drm/amd/include/mes_v12_api_def.h`
+(`#pragma pack(push, 8)`):
 
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one chip
-  handled by the DRM display bridge driver. The Kconfig entry for
-  `CONFIG_DRM_SIMPLE_BRIDGE` depends on OF. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/Kconfig:341)
-- **7.2 Record:** The bridge subsystem is active. The latest 20 local
-  commits under `drivers/gpu/drm/bridge/` include probe, resource-
-  lifetime, DT-property, and hardware-specific fixes. The exact target
-  file nevertheless matches the candidate’s parent.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems with a CH7218A, an
-  appropriate DT graph, and the simple bridge driver enabled. The
-  submitted Dragon Q8B description establishes a concrete consumer. The
-  checkout ships no such board DTS.
-- **8.2 Record:** The trigger is enumeration of that compatible during
-  device probe. It is deterministic for the described configuration. No
-  unprivileged userspace trigger was identified.
-- **8.3 Record:** **MEDIUM**, as a functional limitation. Without a
-  driver match, the described HDMI display chain cannot complete through
-  this bridge. The code supports that conclusion. There is no reported
-  system crash, data loss, or security impact attributable to the
-  missing ID.
-- **8.4 Record:** The benefit is substantial for a matching display path
-  and narrow across the overall stable population. The regression risk
-  is very low because the five-line entry selects existing behavior for
-  one newly recognized ID.
-
-### Phase 9 — Decision
-
-- **9.1 Record:** The evidence for backporting is the explicit device-ID
-  rule, a concrete board consumer, independent test and review trailers,
-  an established driver pattern, and an exact preimage match. The
-  principal limitation is the absence of a bundled board DTS. Deployment
-  count, individual HDMI test results, and stable-list history remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Identical sibling pattern,
-series-level `Tested-by`, and two driver reviews |
-| Fixes a real bug affecting existing support | FAIL as an ordinary bug
-fix | This introduces recognition of a device. The local rule expressly
-accepts a device ID as an independent ground for inclusion. |
-| Fixes a serious stability or security issue | FAIL | The demonstrated
-impact is loss of the affected display path. |
-| Small and contained | PASS | Five additions, one table, one file |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing driver and HDMI-A connector type |
-| Applies to this checkout | PASS | Identical preimage and successful
-apply check |
-
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. An OF compatible is the identifier used by this
-  driver’s device-match table. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The device-ID exception applies directly to v7.3.6.
-  The driver change can be backported independently of the board series.
-
-### Verification
-
-| Phase | Actions and results |
+| Field | Offset |
 |---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and exact release
-tag. Located the candidate with a file-scoped history search and read
-its full Git message. Initial sandbox commands failed during temporary-
-mount setup and were rerun successfully. The matching project had no
-memory index. |
-| 2 | Used `git show --numstat` and inspected the full hunk and
-surrounding table. Confirmed `+5/-0` and a single new initializer. |
-| 3 | Ran line-limited blame, file and author histories, a symbol-scoped
-history search, commit inspection, and `merge-base --is-ancestor`
-checks. Verified driver provenance, comparable IDs, and the YAML-only
-companion change. |
-| 4 | Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read both threads with
-`b4 mbox` after direct web access failed. Compared the mailed diffs with
-`git patch-id --stable`, read the review and testing replies, and
-inspected the board graph. Retried the stable-list query through b4
-after initializing its configuration. The stable-specific archive result
-remained unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace platform matching, probe, bridge registration, connector
-creation, Qualcomm DP lookup, and the deferred-probe return. |
-| 6 | Compared Git blob IDs, checked the working copy against `HEAD`,
-dry-ran the patch, searched local DTS and binding files, and inspected
-path-limited history and ancestry. Confirmed a clean apply and no
-equivalent local ID. |
-| 7 | Read `MAINTAINERS`, Kconfig, the bridge Makefile, and the latest
-20 bridge-subsystem commits. Verified ownership, configuration scope,
-and activity. |
-| 8 | Cross-checked the submitted board wiring against the local probe
-paths. The checkout’s build configuration has `CONFIG_OF` disabled. No
-local build or hardware test was performed. |
-| 9 | Read the checked-out stable rules and applied their device-ID
-alternative to the verified diff and local preimage. |
+| `MESAPI__REMOVE_QUEUE.api_status` | 24 |
+| `MESAPI__RESET.doorbell_offset_addr` | 24 |
+| `MESAPI__RESET.api_status` | 112 |
+
+The driver therefore stores the fence in `doorbell_offset_addr` and
+leaves the real `api_status` zero. The header comment says
+`doorbell_offset` is valid only when `reset_queue_only` is true, and
+that flag is commented out, so firmware is not asked to reset that
+queue. `AMDGPU_MES_SCHED_PIPE` is pipe 0 and `AMDGPU_MES_KIQ_PIPE` is
+pipe 1 (`amdgpu_mes.h`). `amdgpu_uni_mes` defaults to 1
+(`amdgpu_drv.c`), and GC 12.1 sets `enable_uni_mes` from that
+(`amdgpu_discovery.c`), so the default path submits the RESET packet on
+the KIQ pipe.
+
+**Step 2.4**
+Record: The status-offset and `reset_queue_only` changes match
+`mes_v11_0_reset_hw_queue` and `mes_v12_0_reset_hw_queue`, and match
+`mes_v12_1_detect_and_reset_hung_queues`, which already uses
+`offsetof(union MESAPI__RESET, api_status)` and `AMDGPU_MES_SCHED_PIPE`.
+`enable_compute_pipe_reset` already exists in the v12 API bitfield. The
+change does not add a userspace API. Regression risk is low: a failed
+queue reset may escalate to a compute pipe reset, which is the recovery
+behavior the commit describes.
+
+## Phase 3: Git history
+
+**Step 3.1**
+Record: `git blame` of lines 377–401 and 741–745 attributes the whole
+function to `e220edf2d6fd6` (“drm/amdgpu/mes_v12_1: initial support for
+mes_v12_1”, Jack Xiao, committed 2025-12-08). `git merge-base --is-
+ancestor e220edf2d6fd6 HEAD` succeeds. The bug has been in this file
+since MES 12.1 was added.
+
+**Step 3.2**
+Record: No Fixes: tag. The same mistake was fixed for the older MES
+backends by `ad7c088e31f02` (“drm/amdgpu: Fix API status offset for MES
+queue reset”), which touches only `mes_v11_0.c` and `mes_v12_0.c`. MES
+12.1 was copied afterward with the old offset still in place.
+
+**Step 3.3**
+Record: Recent history of `mes_v12_1.c` includes hang-detect support
+(`65f8a3676d12a`) and does not change `reset_hw_queue`. `git log -S`
+shows `reset_queue_only = 1` only as the commented line from the initial
+commit, and `enable_compute_pipe_reset` is not set anywhere in this `.c`
+file. This commit is standalone. The later series mate “drm/amdgpu: Set
+queue reset method for GC 12.1” is not in this tree. “drm/amdgpu: Update
+queue reset support version” (`b428f83c7c254`) is already here and
+raises the GC 12.1 MES requirement from `0x73` to `0x7b` because the
+implementation switched to per-queue reset. The version gate landed
+without the packet fix.
+
+**Step 3.4**
+Record: Amber Lin has a run of MES queue-reset commits already in this
+tree (`c847c557bba84`, `eed95012c71ad`, `65f8a3676d12a`,
+`b428f83c7c254`). Alex Deucher signed off. Jesse Zhang reviewed; he
+authored the earlier v11/v12.0 status-offset fix.
+
+**Step 3.5**
+Record: No prerequisite commit. `enable_compute_pipe_reset`,
+`MESAPI__RESET`, and `AMDGPU_MES_SCHED_PIPE` all exist here. The patch
+applies cleanly.
+
+## Phase 4: Mailing list
+
+**Step 4.1**
+Record: The fix is not in this git history, so `b4 dig` has no local SHA
+to match. Lore search returned 403. The v1 submission is at
+https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg148746.html (“[PATCH 1/2] drm/amdgpu: Fix
+per queue reset on MES 12.1”, Amber Lin, 2026-08-11). That v1 sets
+`reset_queue_only`, fixes the `api_status` offset, and sets
+`enable_compute_pipe_reset`, and still selects the KIQ pipe under
+unified MES. The commit under review also forces
+`AMDGPU_MES_SCHED_PIPE`. It was pulled for drm-next-7.4
+(https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html) next to “Set queue reset method for GC
+12.1” and “Update queue reset support version”. No NAK was visible in
+the fetched v1 page.
+
+**Step 4.2**
+Record: `b4 dig -w` could not be run without the upstream SHA. The
+committed tags show Jesse Zhang reviewed and Alex Deucher applied it. v1
+went to amd-gfx.
+
+**Step 4.3**
+Record: No Reported-by, syzbot, or bugzilla link. The failure mode is
+derived from the code, not from a public crash report.
+
+**Step 4.4**
+Record: v1 was 1/2. The functional fix in `mes_v12_1.c` does not depend
+on patch 2. The version-gate commit from that work is already in this
+tree.
+
+**Step 4.5**
+Record: No stable-list discussion was retrieved. Lore queries failed
+with 403.
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: `mes_v12_1_reset_hw_queue`, `mes_v12_1_set_hw_resources`. The
+ops table sets `.reset_hw_queue = mes_v12_1_reset_hw_queue` (line 983).
+
+**Step 5.2**
+Record: `reset_hw_queue` is reached from:
+
+- `amdgpu_mes_reset_legacy_queue`, `amdgpu_mes_reset_queue_mmio`, and
+  `amdgpu_mes_reset_user_queue` in `amdgpu_mes.c`
+- `mes_userq_reset` in `mes_userqueue.c`
+- `sdma_v7_1_reset_queue` (`sdma_v7_1.c` line 792), and SDMA 7.1 enables
+  `AMDGPU_RESET_TYPE_PER_QUEUE` and sets `.reset =
+  sdma_v7_1_reset_queue`. The SDMA 7.1 trap source id is
+  `GFX_12_1_0__SRCID__SDMA_TRAP`.
+- KFD: `remove_queue_mes_on_reset_option` calls `reset_queues_mes` when
+  remove fails (`kfd_device_queue_manager.c` line 320).
+  `reset_queues_mes` calls `amdgpu_gfx_reset_mes_compute` when
+  `amdgpu_mes_queue_reset_by_mes_supported()` is true. That helper
+  returns true for GC 12.1 when `mes.sched_version >= 0x7b`.
+  `amdgpu_gfx_reset_mes_compute` then calls
+  `amdgpu_gfx_mes_reset_queue_start` (legacy queue), `mes_userq_reset`,
+  and `amdgpu_amdkfd_reset_mes_queue`. GFX 12.1 does not set
+  `use_mmio_for_reset`, so the KFD path uses the packet reset.
+- GFX 12.1 interrupt processing calls `kfd_dqm_suspend_bad_queue_mes` on
+  `SOC15_INTSRC_CP_BAD_OPCODE` (`kfd_int_process_v12_1.c` line 351), and
+  that calls `reset_queues_mes`.
+
+`set_hw_resources` runs during MES init for every pipe.
+
+**Step 5.3**
+Record: `reset_hw_queue` only fills a `MESAPI__RESET` packet and calls
+`mes_v12_1_submit_pkt_and_poll_completion`. That allocates a writeback
+slot, writes the fence into the packet, rings the MES pipe, and polls up
+to 2100 ms (longer under SR-IOV).
+
+**Step 5.4**
+Record: Reachable from userspace. A hung KFD/compute queue or a bad-
+opcode interrupt on GC 12.1, and an SDMA 7.1 queue timeout, enter this
+function. It is not an init-only or debug-only path.
+`detect_and_reset_hung_queues` is called with `detect_only=true` from
+`amdgpu_gfx_reset_mes_compute`, so the actual reset is `reset_hw_queue`.
+
+**Step 5.5**
+Record: MES 11 and MES 12.0 already set `reset_queue_only` and use
+`offsetof(union MESAPI__RESET, api_status)`. MES 12.1’s detect-and-reset
+helper already uses the RESET offset and scheduler pipe. Only
+`mes_v12_1_reset_hw_queue` still has the REMOVE_QUEUE offset.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `mes_v12_1_reset_hw_queue` at lines 377–401 still has the
+commented `reset_queue_only`, the unified-MES KIQ pipe choice, and
+`offsetof(union MESAPI__REMOVE_QUEUE, api_status)`.
+`mes_v12_1_set_hw_resources` does not set `enable_compute_pipe_reset`.
+GC 12.1 installs `mes_v12_1_ip_block` (`amdgpu_discovery.c`
+`IP_VERSION(12, 1, 0)`). The bug is in this tree.
+
+**Step 6.2**
+Record: `git apply --check` returned 0. Clean apply.
+
+**Step 6.3**
+Record: No other fix of this function is in the file history.
+`ad7c088e31f02` fixed only v11 and v12.0.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: DRM amdgpu, MES firmware scheduler for GC 12.1. Criticality is
+IMPORTANT for owners of that GPU (compute and SDMA recovery), peripheral
+for everyone else.
+
+**Step 7.2**
+Record: `mes_v12_1.c` is actively changed (queue reset, suspend/resume,
+multi-XCC). The bug dates from the initial import, not from a later
+refactor.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific and platform-specific. GC 12.1 with MES,
+including SDMA 7.1 per-queue reset and KFD queue reset when MES firmware
+is at least `0x7b`. That version gate is already in this tree.
+
+**Step 8.2**
+Record: Triggered when the driver tries to reset one hung queue: KFD
+remove failure, CP bad-opcode interrupt, or SDMA ring timeout. Not every
+boot. An unprivileged process that can submit GPU work can hit a hang
+and then this path. With the default `amdgpu_uni_mes=1`, the packet goes
+to the KIQ pipe.
+
+**Step 8.3**
+Record: The completion fence is never written where MES looks, so the
+poll fails with `-ETIMEDOUT` after about 2.1 seconds and logs “MES
+failed to respond”. `reset_queue_only` is clear, so the doorbell is not
+a per-queue reset target. KFD then reports that MES may be unrecoverable
+and calls `kfd_hws_hang`, which escalates to a GPU reset. Severity is
+HIGH: queue-level recovery does not work, and the machine pays a full
+GPU reset or a stuck compute process.
+
+**Step 8.4**
+Record: Benefit is high for GC 12.1 hang recovery. Risk is low: a few
+lines, the same pattern as the MES 11/12.0 fix, and a clean apply. The
+pipe-reset bit only changes firmware fallback after a queue reset fails.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: wrong `api_status` offset (24 vs 112) makes the fence wait fail;
+`reset_queue_only` is disabled so the doorbell is ignored; default
+unified MES sends the packet to pipe 1; the same bug was already fixed
+for older MES; KFD and SDMA 7.1 call this on real hangs; the version
+gate for the new method is already in 7.3.6; the patch is small,
+reviewed, and applies cleanly.
+
+Against: no public crash report; `enable_compute_pipe_reset` widens a
+failed queue reset into a pipe reset; the first mailing-list version did
+not force the scheduler pipe. Neither outweighs a broken recovery path.
+
+Unresolved: full review thread after v1 (lore returned 403). Whether
+every MES 12.1 firmware build treats `enable_compute_pipe_reset` as
+reserved was not verified; the bit is already in this tree’s v12 API
+header, and the author states current firmware needs it.
+
+**Step 9.2**
+
+1. Obviously correct and tested? PASS. Offset mismatch was measured. The
+   pattern matches the in-tree v11/v12.0 fix. Maintainer signed off.
+2. Fixes a real bug that affects users? PASS. GC 12.1 queue reset is
+   live and fails.
+3. Important issue? PASS. Hang recovery times out and escalates to an
+   HWS hang / GPU reset. Severity HIGH.
+4. Small and contained? PASS. One function’s packet setup plus one
+   firmware bit.
+5. No new features or APIs? PASS. It makes the existing `reset_hw_queue`
+   op match the firmware ABI.
+6. Can apply to the local tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
+
+**Step 9.4**
+On this 7.3.6 tree the MES 12.1 per-queue reset path is present, called
+from KFD and SDMA hang handling, and cannot complete successfully. The
+patch is the same class of fix already taken for MES 11 and MES 12.0,
+and it applies as-is.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Reviewed-by Jesse Zhang; SOB
+  Amber Lin and Alex Deucher; no Fixes/Reported-by/Link
+- [Phase 2] Read `mes_v12_1_reset_hw_queue` (lines 377–401) and
+  `mes_v12_1_set_hw_resources` (lines 741–745); fence write and
+  `-ETIMEDOUT` path at lines 204–255
+- [Phase 2] Compiled `offsetof` against `mes_v12_api_def.h`: REMOVE
+  `api_status` 24, RESET `api_status` 112, RESET `doorbell_offset_addr`
+  24
+- [Phase 2] `AMDGPU_MES_SCHED_PIPE` is pipe 0, `AMDGPU_MES_KIQ_PIPE` is
+  pipe 1; `amdgpu_uni_mes` default is 1; GC 12.1 copies it into
+  `enable_uni_mes`
+- [Phase 2] `git apply --check` of the supplied diff: exit 0
+- [Phase 3] `git blame` and `git merge-base --is-ancestor e220edf2d6fd6
+  HEAD`: bug introduced with initial MES 12.1 support, present in HEAD
+- [Phase 3] `ad7c088e31f02` fixed the same offset in `mes_v11_0.c` and
+  `mes_v12_0.c` only
+- [Phase 3] `b428f83c7c254` is in this tree and requires MES 12.1 sched
+  `>= 0x7b` for per-queue reset; subject search found no “Set queue
+  reset method for GC 12.1” and no “Fix reset_hw_queue on MES 12.1”
+- [Phase 4] Fetched v1 at https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg148746.html and the drm-next-7.4 pull
+  listing this commit
+- [Phase 4] `b4 dig` was not usable: the fix SHA is not in this repo;
+  lore search returned 403
+- [Phase 5] Callers: `amdgpu_mes.c` reset helpers, `mes_userq_reset`,
+  `sdma_v7_1_reset_queue`, `reset_queues_mes` →
+  `amdgpu_gfx_reset_mes_compute`, and `kfd_int_process_v12_1.c` bad-
+  opcode path → `kfd_dqm_suspend_bad_queue_mes`
+- [Phase 6] `git describe HEAD` = `v7.3.6`; buggy lines still present;
+  no prior fix in `mes_v12_1.c`
+- [Phase 8] Failure mode: status poll fails with `-ETIMEDOUT`; KFD logs
+  an unrecoverable MES state and calls `kfd_hws_hang`
+- UNVERIFIED: later-than-v1 review comments on forcing
+  `AMDGPU_MES_SCHED_PIPE`, and runtime behavior of
+  `enable_compute_pipe_reset` on firmware older than 0x7b
 
 **YES**
 
- drivers/gpu/drm/bridge/simple-bridge.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index 3fba7002322e9..fab793fb12b5a 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -275,6 +275,11 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
- 		},
-+	}, {
-+		.compatible = "chrontel,ch7218a",
-+		.data = &(const struct simple_bridge_info) {
-+			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
-+		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
- 		.data = &(const struct simple_bridge_info) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index f1098118d5c05..8ecd9cc85cd9e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -378,7 +378,6 @@ static int mes_v12_1_reset_hw_queue(struct amdgpu_mes *mes,
+ 				    struct mes_reset_queue_input *input)
+ {
+ 	union MESAPI__RESET mes_reset_queue_pkt;
+-	int pipe;
+ 
+ 	memset(&mes_reset_queue_pkt, 0, sizeof(mes_reset_queue_pkt));
+ 
+@@ -388,17 +387,12 @@ static int mes_v12_1_reset_hw_queue(struct amdgpu_mes *mes,
+ 
+ 	mes_reset_queue_pkt.doorbell_offset = input->doorbell_offset;
+ 	/* mes_reset_queue_pkt.gang_context_addr = input->gang_context_addr; */
+-	/*mes_reset_queue_pkt.reset_queue_only = 1;*/
+-
+-	if (mes->adev->enable_uni_mes)
+-		pipe = AMDGPU_MES_KIQ_PIPE;
+-	else
+-		pipe = AMDGPU_MES_SCHED_PIPE;
++	mes_reset_queue_pkt.reset_queue_only = 1;
+ 
+ 	return mes_v12_1_submit_pkt_and_poll_completion(mes,
+-			input->xcc_id, pipe,
++			input->xcc_id, AMDGPU_MES_SCHED_PIPE,
+ 			&mes_reset_queue_pkt, sizeof(mes_reset_queue_pkt),
+-			offsetof(union MESAPI__REMOVE_QUEUE, api_status));
++			offsetof(union MESAPI__RESET, api_status));
+ }
+ 
+ static int mes_v12_1_map_legacy_queue(struct amdgpu_mes *mes,
+@@ -743,6 +737,8 @@ static int mes_v12_1_set_hw_resources(struct amdgpu_mes *mes,
+ 	mes_set_hw_res_pkt.use_different_vmid_compute = 1;
+ 	mes_set_hw_res_pkt.enable_reg_active_poll = 1;
+ 	mes_set_hw_res_pkt.enable_level_process_quantum_check = 1;
++	/* proceeds pipe reset if queue reset fails */
++	mes_set_hw_res_pkt.enable_compute_pipe_reset = 1;
+ 
+ 	/*
+ 	 * Keep oversubscribe timer for sdma . When we have unmapped doorbell
 -- 
 2.53.0
 
