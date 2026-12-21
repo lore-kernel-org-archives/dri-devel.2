@@ -2,42 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E623A609BFC3
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DB7607BA83
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXfvkVf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcIYzJj8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D8DD10F82D;
-	Mon, 21 Dec 2026 17:20:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E730110F82E;
+	Mon, 21 Dec 2026 17:20:37 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B8DEC10F82E
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:20:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C578210F834;
+ Mon, 21 Dec 2026 17:20:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BC071622D1;
- Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB3A1F00AC4;
- Mon, 21 Dec 2026 17:20:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3A6CE622A9;
+ Mon, 21 Dec 2026 17:20:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB201F000DA;
+ Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873616;
- bh=33S+qDxM6UeaTuZ5y78pye6I45HlCRMpHtpKcQc2G2A=;
+ s=k20260515; t=1797873621;
+ bh=op50b/LgJvDDBNaA3hSR80as8mgpUwk7O9bfFD02fUc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=EVXfvkVftjxAKr+kAc/xLTvpjsRxbgNHK28oux4k2L+PDMRQZYMbPsDj+iWNOuB9f
- TXFTzX/FbIDrW8wHLHFZnYGqSalvDdqwZsw8aYqzNzdqXzNxkWRJaulTLk09oD7myD
- K7CCtdmBxe5Tui4s+pXPqKWgDfiS4dj12M4GsGGyb73u3lsFhdRiGjcG+8BeP4eI4s
- oGEvec8zLmCTNqWIij6eh9YzFjyumgjPJXWbcbOgV5UPKyDH5ePIYRq+TyXVTmhHx9
- 3ysUMakfBiqPubwbyH32yGSumEhoUWrhfn6YMiRIu4nzh1JMmNZzAi1VEQ9aEyL8bY
- W7LCQ+aJ2/IMQ==
+ b=YcIYzJj87Av0uV2rBfms8gRhACMxieXRi7hljRjaQEVVt5oPVlAZYbQiTi5jiI5dt
+ gRDoCWx0zy0FSnfrVU+RPMjV4vHC0taOJU8GciRXM9wi6dpYd6w32NfvDoFc7N3n9B
+ POAPByZLhZbp67+lwSuox3AuUaVvktrapoy9xlickrdgnudg16DCpEdp21L8qY9xdv
+ uPpNUPecIDV/ivqaTW77jIVasNaNj+wr/E6yi6PJgM5TuYijYypaImWeKJqPncZrhV
+ k8uPM0I5R6fWgR0tIvQwUlUvDwsqm479sn6d0KeLXlytzbMiQZlJI84ngOd2cy1G4n
+ u7wXniIrJXg3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
- Matthew Brost <matthew.brost@intel.com>, Sasha Levin <sashal@kernel.org>,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/xe: split VF pause into prepare and revert
- phases
-Date: Mon, 21 Dec 2026 11:52:22 -0500
-Message-ID: <20261221171316.1184659-227-sashal@kernel.org>
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+ Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+ Joseph Greathouse <joseph.greathouse@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, Felix.Kuehling@amd.com, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: set CP_HQD_PQ_CONTROL.SCOPE to SYSTEM
+ for GFX 12.1
+Date: Mon, 21 Dec 2026 11:52:25 -0500
+Message-ID: <20261221171316.1184659-230-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,429 +65,336 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 245d86b3d5cef572c3b87f1c8bd55a833b415889 ]
+[ Upstream commit b2adbdf861e35a8e774f98b3c46dfa9e8dff9196 ]
 
-Extract xe_sched_submission_stop() + cancel_delayed_work_sync() into a
-new guc_exec_queue_pause_prepare() helper, then call it in a first pass
-over all queues before the existing revert loop in
-xe_guc_submit_pause_vf().
+On GFX 12.1, ring buffers may be mapped with a non-coherently
+cached memory type. In that case the queue fetch can observe stale
+packets, since the packet producers (CPU or other GPUs) do not keep the
+device-side cache coherent.
 
-In a multi-queue group a secondary's run_job() can register the primary
-queue, which must not race an in-progress revert of a sibling queue.
-Stopping every scheduler before reverting any queue prevents that race.
+Set CP_HQD_PQ_CONTROL.SCOPE=3 (SYSTEM) so the queue fetches use
+system scope and pick up the latest packets. Apply this to compute queue
+MQDs and to MES-managed queues.
 
-No functional change outside the VF migration path.
+Without this, the queue can consume stale packets for long periods,
+causing severe slowdowns and, in the worst case, application hangs.
 
-Assisted-by: Github-Copilot:Claude-opus-4.8
-Signed-off-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Signed-off-by: Joseph Greathouse <joseph.greathouse@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The race is real in this tree: during SR-IOV VF migration,
-`xe_guc_submit_pause_vf()` reverts each queue as soon as that queue's
-scheduler stops, while another queue in the same multi-queue group can
-still be inside `run_job()` and register the primary. This checkout is
-v7.3.6, the buggy path is present, and the patch applies cleanly.
+Backport `b2adbdf861e3` to the checked-out **v7.3.6** tree. This tree
+can map GFX 12.1 queue rings as noncoherent, yet its KFD AQL and MES
+ring descriptors leave the queue-fetch scope at zero. The two-line fix
+sets system scope on both paths. AMD reports that stale packet fetches
+can severely slow or hang an application. Both patched objects built,
+and a register-value test verified the intended change. [Original
+patch](https://lore.kernel.org/amd-
+gfx/20260915150013.336222-1-mukul.joshi@amd.com/)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+For complete queue coverage, also take upstream follow-up
+**`977b7437170e`** after this commit. It extends the fix to KFD PM4
+queues and kernel compute queues. I verified that it applies cleanly on
+top of the candidate in a private copy of v7.3.6. [Follow-up and
+rationale](https://lore.kernel.org/amd-
+gfx/20260915214929.461862-1-mukul.joshi@amd.com/)
 
-**Step 1.1:** Record: [drm/xe] [split] VF pause into a prepare phase and
-a revert phase. The subject reads like a refactor. The body describes a
-race fix.
+### Phase 1 · Commit message
 
-**Step 1.2:** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:`, no syzbot, no `Tested-by:`, no `Cc: stable`.
-- `Reviewed-by: Matthew Brost <matthew.brost@intel.com>` (Xe GuC
-  submission author).
-- `Signed-off-by: Niranjana Vishwanathapura
-  <niranjana.vishwanathapura@intel.com>`.
-- `Assisted-by: Github-Copilot:Claude-opus-4.8`.
-- `Link: https://patch.msgid.link/20260803230528.3428029-7-
-  niranjana.vishwanathapura@intel.com`.
-- Lore subject is `[PATCH v3 1/4]`. Message-id `-7` is patch 1 of that
-  series; the cover letter is `-6`.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `drm/amdkfd`. Action `set`. The stated intent is to
+make GFX 12.1 queue fetches use system scope. |
+| 1.2 | `Reviewed-by: Harish Kasiviswanathan
+<Harish.Kasiviswanathan@amd.com>`. `Signed-off-by:` Joseph Greathouse
+`<joseph.greathouse@amd.com>`, Mukul Joshi `<mukul.joshi@amd.com>`, and
+Alex Deucher `<alexander.deucher@amd.com>`. These are all the trailers.
+Git identifies Joshi as author and Deucher as committer. |
+| 1.3 | The author explains that a CPU or peer GPU can write new packets
+while the consuming GPU retains stale cached contents. He reports
+prolonged slowdowns and possible application hangs. The message
+identifies GFX 12.1 and gives no kernel release, reproducer, trace, or
+timing measurement. |
+| 1.4 | This is an explicit correctness fix. The observable failure is
+that a queue can keep consuming stale packets after its producer has
+written new ones. |
 
-**Step 1.3:** Record: In a multi-queue group, a secondary `run_job()`
-can register the primary queue while `xe_guc_submit_pause_vf()` is
-already reverting a sibling. The fix stops every scheduler, then
-reverts. Symptom is a torn pause snapshot on the VF migration path
-(registration flags and ring tail updated while revert is rewriting
-them). The author limits the behavior change to that path. No kernel
-version range is named.
+### Phase 2 · Diff
 
-**Step 1.4:** Record: This is a race fix implemented by splitting one
-function. It is not a pure rename. The new helper is called immediately
-in the same commit.
+| Step | Record: |
+|---|---|
+| 2.1 | `mes_v12_1.c` gains one line in `mes_v12_1_mqd_init()`.
+`kfd_mqd_manager_v12_1.c` gains one line in `update_mqd()`. Total
+**+2/−0**, confined to AMD queue descriptor programming. |
+| 2.2 | **MES:** the initializer starts from `0x00308509`, whose scope
+bits are zero. The new `REG_SET_FIELD()` sets them to `3` before the
+descriptor is stored. **KFD:** `update_mqd()` rebuilds the control word.
+The new OR sets scope to `3` inside the `KFD_QUEUE_FORMAT_AQL` branch.
+Both edits affect normal queue setup. |
+| 2.3 | Hardware cache-coherency programming. The GFX 12.1 header
+defines the shift as `0x10` and the mask as `0x00030000`, so the two
+expressions encode the same value in bits 17–16. |
+| 2.4 | The fix is surgical. A before-and-after test of the register
+expressions found exactly those two bits changed for MES and KFD AQL
+across nine ring sizes. KFD PM4 produced its original value for every
+size. |
 
-## PHASE 2: DIFF ANALYSIS
+### Phase 3 · Git history
 
-**Step 2.1:** Record: `drivers/gpu/drm/xe/xe_guc_submit.c` only. Lore
-diffstat is +23/−3. Functions: new static
-`guc_exec_queue_pause_prepare()`, `guc_exec_queue_pause()` loses its
-stop/cancel, `xe_guc_submit_pause_vf()` gains a first xarray pass.
-Single-file surgical change.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the MES block to `e220edf2d6fd` and the KFD AQL
+block to `01bbc4a4b947`, the respective initial GFX 12.1
+implementations. Both are ancestors of local `HEAD` and first appeared
+in the v7.0 release cycle. GFX 12.1 noncoherent mapping support was also
+present by v7.0-rc1 in `c93f9b7db8b4`. |
+| 3.2 | The candidate has no `Fixes:` trailer. The provenance above
+comes from line blame, commit inspection, and release ancestry. |
+| 3.3 | Recent local changes cover queue restore, EOP ring sizing, and
+MES setup. The candidate was a standalone submission. The later PM4/KCQ
+commit extends its coverage. |
+| 3.4 | Joshi wrote the original GFX 12.1 KFD MQD manager. His local
+subsystem history also includes GFX 12.1 queue placement and CU masking.
+`MAINTAINERS` lists Felix Kuehling for KFD and Deucher for AMDGPU. |
+| 3.5 | No prerequisite backport was identified. I checked the related
+upstream `570e038ce2bf`, which programs the separate
+`coherent_aql_mtype` descriptor word. The candidate uses neither that
+word nor its helper. The local mapping policy already permits
+`MTYPE_NC`, and the candidate builds against the local headers. |
 
-**Step 2.2:** Record:
-- Hunk 1: `xe_sched_submission_stop()` and
-  `cancel_delayed_work_sync(&sched->base.work_tdr)` move from
-  `guc_exec_queue_pause()` into `guc_exec_queue_pause_prepare()`.
-  Revert, parallel WQ NOP, and ring-tail rewind stay in
-  `guc_exec_queue_pause()`.
-- Hunk 2: `xe_guc_submit_pause_vf()` walks the queue xarray twice under
-  `submission_state.lock`. Pass 1 stops every scheduler. Pass 2 reverts.
-  The `q->guc->id != index` skip for parallel queues is unchanged.
-  `xe_guc_submit_pause()` is untouched.
+### Phase 4 · Mailing lists
 
-**Step 2.3:** Record: Synchronization / ordering fix. Today each
-iteration stops one scheduler and then reverts that queue.
-`drm_sched_wqueue_stop()` only sets `pause_submit` and
-`cancel_work_sync()`s that scheduler's `work_run_job`. Secondaries have
-their own `drm_gpu_scheduler` even when they share the primary's ordered
-`submit_wq` (`xe_guc_submit.c` around the multi-queue `submit_wq`
-assignment). A secondary `run_job()` therefore still runs while an
-earlier queue is inside `guc_exec_queue_revert_pending_state_change()`.
-That `run_job()` calls `register_exec_queue(primary)` when the primary
-is not registered, which `atomic_or`s `EXEC_QUEUE_STATE_REGISTERED` and
-then submits. Revert concurrently `atomic_and`s the same bit and writes
-`q->lrc[i]->ring.tail`. Last writer wins, so the replay snapshot taken
-for VF resume is torn.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original submission by patch ID. `-a` found
+one revision, v1, dated September 15, 2026. The retrieved thread
+contained the submission with Harish’s review trailer. It contained no
+objection, change request, or stable nomination. [Original
+thread](https://lore.kernel.org/amd-
+gfx/20260915150013.336222-1-mukul.joshi@amd.com/) |
+| 4.2 | `b4 dig -w` identified Joshi, `amd-gfx@lists.freedesktop.org`,
+Harish Kasiviswanathan, and Joseph Greathouse. The recipient list
+establishes distribution. The review trailer identifies the reviewer. |
+| 4.3 | There is no `Reported-by:` or bug-report `Link:`. An AMD-list
+search for the stale-packet symptom returned the original patch. The
+author’s account establishes the reported impact. The number of affected
+users is unknown. |
+| 4.4 | A broader author-and-subject search found a separate PM4 follow-
+up. Its v2 added kernel compute queues. The archived v2 patch ID matches
+upstream `977b7437170e`. Its KFD hunk moves the candidate’s scope
+setting into the common path, confirming the order of the two changes.
+[Follow-up v1](https://lore.kernel.org/amd-
+gfx/20260915184800.395995-1-mukul.joshi@amd.com/) · [Follow-up
+v2](https://lore.kernel.org/amd-
+gfx/20260915214929.461862-1-mukul.joshi@amd.com/) |
+| 4.5 | Stable-list subject and symptom searches surfaced no relevant
+nomination, objection, or reason to exclude the fix. One archive query
+returned HTTP 503, so this finding is limited to the successful
+searches. |
 
-**Step 2.4:** Record: The fix is the same two calls, moved ahead of
-every revert, still under the same mutex. `guc_exec_queue_pause()` has
-one caller, the function updated in this patch, so no caller keeps
-reverting without a prior stop. Lock order matches the existing per-
-queue `cancel_work_sync()` while `submission_state.lock` is held.
-Regression risk is low.
+### Phase 5 · Code semantics
 
-## PHASE 3: GIT HISTORY
+| Step | Record: |
+|---|---|
+| 5.1 | The candidate modifies two existing functions,
+`mes_v12_1_mqd_init()` and KFD `update_mqd()`. |
+| 5.2 | `mes_v12_1_queue_init()` calls the MES initializer for scheduler
+and KIQ ring setup. KFD `init_mqd()` and the per-XCC
+`update_mqd_v12_1()` call `update_mqd()`. The HIQ and DIQ managers also
+register it as a callback. The AQL format check determines whether the
+new KFD line executes. |
+| 5.3 | MES constructs the control word with `REG_SET_FIELD()` and
+stores it in `mqd->cp_hqd_pq_control`. The KIQ register-init path writes
+that word to `regCP_HQD_PQ_CONTROL`. KFD obtains the typed descriptor
+with `get_mqd()`, writes the control word, then calls `set_priority()`,
+which writes a separate field. |
+| 5.4 | An application with KFD device access reaches the AQL path
+through `AMDKFD_IOC_CREATE_QUEUE` → `kfd_ioctl_create_queue()` →
+`pqm_create_queue()` → device queue creation → `init_mqd_v12_1()` →
+`init_mqd()` → `update_mqd()`. The handler maps the user’s compute-AQL
+type to `KFD_QUEUE_FORMAT_AQL`. MES also reaches its initializer during
+hardware initialization and resume. [KFD ioctl](‌/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:381) · [MES queue
+setup](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c:1459) |
+| 5.5 | The local `gfx_v12_1_compute_mqd_init()` independently
+constructs a kernel compute queue control word with scope zero. That is
+the sibling path addressed by `977b7437170e`. [Kernel compute queue
+initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2508) |
 
-**Step 3.1:** Record: `git blame` on the pause loop is `c25c1010df88f6`
-(Matthew Brost, 2025-10-09), `drm/xe/vf: Replay GuC submission state on
-pause / unpause`. `cancel_delayed_work_sync(&sched->base.work_tdr)` is
-`ddb5cf9b90c52` (2026-01-09). The cross-queue register is
-`bc5775c59258e` (Niranjana Vishwanathapura, 2025-12-11),
-`drm/xe/multi_queue: Add GuC interface for multi queue support`. Both
-are ancestors of HEAD. The race exists once those two meet: per-queue
-stop-then-revert, plus a secondary `run_job()` that registers the
-primary.
+### Phase 6 · Local applicability
 
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The introducing
-interaction is the pair above, and both commits are in this tree (`git
-merge-base --is-ancestor` succeeded).
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+zero-scope paths exist. The local GFX 12.1 memory controller selects
+`MTYPE_NC` for applicable mappings, and KFD accepts the application’s
+mapped buffer as its queue ring. [Memory-type
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:591) · [Ring buffer
+lookup](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_queue.c:279) |
+| 6.2 | `git apply --check --verbose` passed for the original upstream
+diff. MES applied at a +20-line offset and KFD at −26. No edit was
+needed. Both patched objects compiled with `CONFIG_DRM_AMDGPU=y` and
+`CONFIG_HSA_AMD=y`. |
+| 6.3 | Path-limited history searches and direct inspection found no
+equivalent scope setting in either target block. The recent EOP and
+restore fixes address different descriptor fields or operations. |
 
-**Step 3.3:** Record: Recent history on `xe_guc_submit.c` is other
-multi-queue suspend and wedged-timeout work (through 2026-08-20). None
-of those commits splits VF pause. This patch is 1/4 of "Handle lost
-message during VF migration". Patches 2–4 handle a lost `CGP_SYNC` (wait
-condition, tracking, replay). They are not required to build or to make
-this ordering correct. This patch does not depend on them.
+### Phase 7 · Subsystem
 
-**Step 3.4:** Record: Niranjana Vishwanathapura is the multi-queue GuC
-author (`bc5775c59258e` and later multi-queue fixes already in this
-tree). Matthew Brost, who wrote the VF pause/replay path, reviewed this
-patch.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** for users of the affected AMD GPU hardware. The
+changed code governs compute queue and scheduler operation in
+AMDGPU/KFD. |
+| 7.2 | The last 20 AMD DRM commits in this checkout include GFX 12.1
+initialization, power-management, and queue fixes. The subsystem is
+active. The line-level history still traces these particular control
+blocks to initial support. |
 
-**Step 3.5:** Record: Symbols used (`xe_sched_submission_stop`,
-`sched->base.work_tdr`, `guc_exec_queue_revert_pending_state_change`,
-`vf_recovery`, the xarray lookup) all exist. `git apply --check`
-succeeded, hunks at +6 lines. Standalone.
+### Phase 8 · Impact and risk
 
-## PHASE 4: MAILING LIST
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is hardware- and configuration-specific.
+The MES path requires AMDGPU on GFX 12.1. The user AQL path also
+requires KFD support through `CONFIG_HSA_AMD`. |
+| 8.2 | The reported trigger is a noncoherently cached ring whose
+packets are updated by the CPU or another GPU. Ordinary processes with
+the requisite device access can create AQL queues. The create ioctl has
+no administrative capability flag. Trigger frequency is unmeasured. |
+| 8.3 | **HIGH** for an affected workload. The author reports severe
+slowdown and possible loss of application progress. The evidence
+establishes an application-level failure mode. A system-wide hang, data
+loss, or security impact was not demonstrated. |
+| 8.4 | **High benefit for affected workloads, low backport risk.** Two
+existing register fields are programmed during descriptor setup, the
+patch applies cleanly, and the bit-level result was tested. The
+remaining uncertainty is runtime behavior and performance on GFX 12.1
+hardware. |
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` was not usable. The Message-ID on lore is the v3 submission:
-https://lore.kernel.org/intel-
-xe/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com/. Cover:
-https://lore.kernel.org/intel-
-xe/20260803230528.3428029-6-niranjana.vishwanathapura@intel.com/
-(`[PATCH v3 0/4] drm/xe/multi_queue: Handle lost message during VF
-migration`, 2026-08-03). v2 of this same diff (identical index lines
-`8aaed4fd13ea..314747336fb9`) received `Reviewed-by: Matthew Brost` on
-2026-08-03 with no change requested: https://lore.kernel.org/intel-
-xe/anDH917vEbbhdwQD@gsse-cloud1.jf.intel.com/. The v3 thread mbox
-contains only the cover and four patches. No NAK, no objection, no
-request to change this diff.
+### Phase 9 · Synthesis
 
-**Step 4.2:** Record: To `intel-xe@lists.freedesktop.org`, Cc
-`matthew.brost@intel.com`. Brost reviewed it.
+| Step | Record: |
+|---|---|
+| 9.1 | **For inclusion:** the local tree has the affected mapping
+policy, zero-scope descriptors, and a reachable AQL path. The author
+documents a hang mechanism. The change has subsystem review, builds, and
+passes the register test. **Limits:** PM4 and kernel compute queues need
+the follow-up. Hardware reproduction, incident count, and measured
+performance impact remain unverified. |
+| 9.2 | The six requested criteria are assessed below. |
+| 9.3 | This is a hardware-specific queue-programming correction. The
+documented application hang qualifies it under the ordinary stable bug-
+fix rule. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.4 | Include the candidate for its standalone AQL and MES benefit.
+The verified follow-up extends that benefit to the other affected queue
+types. |
 
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by`. The report
-is the commit message plus the in-tree `FIXME: Support VF migration` on
-the CGP wait in `xe_guc_exec_queue_group_cgp_sync()`.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The field mask and encoding
+agree. Both objects built. Before-and-after testing verified the
+descriptor change. Hardware validation remains unverified. |
+| Fixes a real user-facing bug | **PASS** | AMD documents stale packet
+consumption. The local tree implements the stated memory type and queue
+path. |
+| Important issue | **PASS** | An affected compute application can hang.
+|
+| Small and contained | **PASS** | Two insertions in two GFX 12.1
+functions. |
+| No new features or APIs | **PASS** | The diff only sets an existing
+descriptor field. |
+| Applies to the local tree | **PASS** | Both upstream hunks applied
+without modification and compiled. |
 
-**Step 4.4:** Record: Series mates, not prerequisites of this diff:
-- 2/4 wakes the CGP wait on `vf_recovery()` so migration does not ban
-  the group.
-- 3/4 records a lost CGP update and recovers it in revert.
-- 4/4 replays that update on unpause.
+### Verification
 
-This patch only reorders stop vs revert.
-
-**Step 4.5:** Record: `lore.kernel.org/stable` search for this subject
-returned HTTP 404. No stable discussion was found. Nobody in the intel-
-xe thread argued against stable.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: `guc_exec_queue_pause_prepare()` (new),
-`guc_exec_queue_pause()`, `xe_guc_submit_pause_vf()`.
-
-**Step 5.2:** Record: `xe_guc_submit_pause_vf()` is called only from
-`vf_post_migration_shutdown()` in `drivers/gpu/drm/xe/xe_gt_sriov_vf.c`,
-after `xe_guc_ct_flush_and_stop()`. `guc_exec_queue_run_job()` is the
-DRM scheduler `run_job` callback (`drm_sched_ops` in this file). It runs
-from `drm_sched_run_job_work` on `submit_wq`.
-
-**Step 5.3:** Record: Prepare calls `xe_sched_submission_stop()`
-(`drm_sched_wqueue_stop()` plus `cancel_work_sync()` of
-`work_process_msg`) and cancels TDR. Pause then calls
-`guc_exec_queue_revert_pending_state_change()`, `lrc_parallel_clear()`
-for parallel queues, and rewrites `ring.tail` from the first pending
-job. `run_job()` calls `register_exec_queue()` and
-`submit_exec_queue()`. Registration sets the registered bit, then
-`xe_guc_exec_queue_group_cgp_sync()`. With the CT already stopped,
-`__guc_ct_send_locked()` returns `-ECANCELED` immediately when
-`ct->state == XE_GUC_CT_STATE_STOPPED` or `xe_gt_recovery_pending()` is
-set, so this path does not block in the CT send itself.
-
-**Step 5.4:** Record: Host VF post-migration recovery calls
-`vf_post_migration_shutdown()` → `xe_guc_submit_pause_vf()`, while guest
-submissions can still be inside `run_job()`. Reachable on a migrated Xe
-VF that has a live multi-queue group. Not a generic syscall on a non-VF
-host. Primary queues are allocated first and therefore tend to have the
-lower GuC id, so the xarray visits them first and reverts them before
-secondary schedulers are stopped. That is the common order, not a rare
-inversion.
-
-**Step 5.5:** Record: `xe_guc_submit_pause()` already stops every
-scheduler and does not revert, so it does not have this race. The
-engine-state comment at the top of the file already says these bits can
-change concurrently and therefore uses atomics. Atomics keep the bit
-update defined. They do not make the pause snapshot consistent with
-`ring.tail`.
-
-## PHASE 6: LOCAL TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`, committed 2026-11-23).
-`guc_exec_queue_pause_prepare()` is absent. `guc_exec_queue_pause()`
-still stops and reverts in one function, and `xe_guc_submit_pause_vf()`
-still has a single loop. The bug is in this tree. `v7.3-rc1` is
-2026-08-30, after the 2026-08-03 posting, and the fix is not among the
-xe commits on this branch (latest touch of this file is 2026-08-20).
-
-**Step 6.2:** Record: Clean apply. `git apply --check` on the lore diff:
-both hunks succeeded at offset 6. No rework.
-
-**Step 6.3:** Record: `git log --grep` on this file found no earlier
-split of VF pause and no `guc_exec_queue_pause_prepare`. No equivalent
-fix is already present.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: DRM Xe GuC submission, Intel GPU driver, SR-IOV VF
-migration. Criticality IMPORTANT for users of that feature, not core
-kernel.
-
-**Step 7.2:** Record: The file is actively changing through mid-2026
-(multi-queue suspend, wedged handling, CT fixes). The VF replay path
-itself has been in the tree since October 2025. The race appeared when
-multi-queue registration landed in December 2025 and has been present
-for the whole 7.3 series.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific and config/runtime-specific. Intel
-Xe SR-IOV VF live migration while a multi-queue group has a `run_job()`
-in flight. Ordinary non-VF desktop use does not enter
-`xe_guc_submit_pause_vf()` (`IS_SRIOV_VF` and `vf_recovery` are
-asserted).
-
-**Step 8.2:** Record: Trigger is VF post-migration shutdown with a
-secondary scheduler still runnable. The window is structural for the
-whole revert of every earlier queue, not a few instructions. An
-unprivileged guest does not start migration. The host/PF does. The
-guest's in-flight jobs are what race.
-
-**Step 8.3:** Record: Torn registered/enabled/pending bits versus
-`ring.tail` and `restore_replay`. Pause exists so VF resume can replay
-registration and rewrite the ring over stale GGTT addresses. A torn
-snapshot submits or skips replay against the new host's addresses.
-Failure mode is a hung or wedged migrated VF, lost GPU work, or a bad
-ring. Severity HIGH for that path. This is not, on the evidence in this
-tree, a host oops or a privilege escalation.
-`xe_guc_exec_queue_group_cgp_sync()` can also ban the group if
-`sync_pending` stays set. That ban is what patch 2/4 addresses. It
-remains with or without this patch.
-
-**Step 8.4:** Record: Benefit is high for VF migration users and none
-for everyone else. Risk is very low: about twenty lines, same lock, same
-two calls, one static function, one caller, maintainer review, clean
-apply. Benefit outweighs risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: real cross-queue race on a path whose job is to
-preserve submission state; realistic whenever a secondary job is running
-during migration; torn ring tail and registration bits; small; reviewed
-by the author of the replay code; applies to v7.3.6; both sides of the
-race are already in this tree.
-
-Against: narrow population (Xe SR-IOV VF plus multi-queue). No syzbot
-report and no `Tested-by`. It is 1/4 of a series, and the
-lost-`CGP_SYNC` ban is a separate bug that this patch does not fix. That
-remaining bug is not a reason to keep the torn-snapshot race.
-
-Unresolved: stable-lore search 404. No evidence in this checkout of a
-later mainline SHA beyond the lore v3 text, which matches the diff under
-review.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Reorder of existing calls.
-   Reviewed by Matthew Brost. No separate `Tested-by`. The change is
-   small enough to check by reading.
-2. Fixes a real bug that affects users? PASS. Secondary `run_job()`
-   registers and submits the primary while revert rewrites that queue.
-3. Important issue? PASS. HIGH. Torn VF replay state, stale GGTT ring,
-   hung migrated VF. Not a host panic.
-4. Small and contained? PASS. One file, +23/−3.
-5. No new features or APIs? PASS. No uAPI, no new behavior outside
-   `xe_guc_submit_pause_vf()`.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded on
-   v7.3.6.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The VF pause loop stops
-one scheduler and then reverts that queue, and a secondary `run_job()`
-can still register the primary and move `ring.tail` during that revert.
-Stopping every scheduler first removes that window. The other three
-patches in the series fix a different lost-`CGP_SYNC` failure and are
-not required for this one.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Matthew Brost, Link
-  to msgid `20260803230528.3428029-7`, no Fixes/Reported-by/Cc stable.
-- [Phase 1] Lore raw mail subject is `[PATCH v3 1/4]`; body matches the
-  race description in the commit.
-- [Phase 2] Diff is one file: extract stop plus
-  `cancel_delayed_work_sync` into `guc_exec_queue_pause_prepare()`, call
-  it in a first loop in `xe_guc_submit_pause_vf()`.
-- [Phase 2] Local `guc_exec_queue_pause()` at line 2746 still stops then
-  reverts. `xe_guc_submit_pause_vf()` at 2806 has a single loop.
-- [Phase 2] `drm_sched_wqueue_stop()` only pauses that scheduler and
-  cancels its own `work_run_job` / `work_free_job` (`sched_main.c`).
-- [Phase 2] Secondaries copy the primary `submit_wq` but get their own
-  scheduler (`xe_guc_submit.c` init path). `submit_wq` is an ordered
-  workqueue (`drm_sched_alloc_wq`).
-- [Phase 2] `guc_exec_queue_run_job()` registers the primary when it is
-  unregistered (lines 1223–1230). Registered bit is `atomic_or` /
-  `atomic_and`. Revert clears it and writes `ring.tail`.
-- [Phase 2] Grep: `guc_exec_queue_pause` has one call site, inside
-  `xe_guc_submit_pause_vf()`.
-- [Phase 3] `git blame` pause loop: `c25c1010df88f6` (2025-10-09).
-  Multi-queue register in `run_job`: `bc5775c59258e` (2025-12-11). Both
-  `git merge-base --is-ancestor` of HEAD.
-- [Phase 3] No `Fixes:` tag to follow.
-- [Phase 3] `git log -30 -- drivers/gpu/drm/xe/xe_guc_submit.c`: no
-  prior pause split. Author's multi-queue commits are already in the
-  tree.
-- [Phase 4] Fetched lore raw for msgid `-6` (cover), `-7` (this patch),
-  `-8` `-9` `-10` (rest of series). Thread mbox has those five messages
-  only.
-- [Phase 4] v2 review from Matthew Brost is Reviewed-by only. v2 and v3
-  diffs share the same index lines.
-- [Phase 4] `lore.kernel.org/stable` query returned HTTP 404. No stable
-  nomination found on intel-xe.
-- [Phase 5] Only caller of `xe_guc_submit_pause_vf` is
-  `vf_post_migration_shutdown()` after `xe_guc_ct_flush_and_stop()`.
-- [Phase 5] `__guc_ct_send_locked()` returns `-ECANCELED` when the CT is
-  stopped or VF recovery is pending, so the racy `run_job()` is not
-  stuck in the send.
-- [Phase 5] `xe_guc_exec_queue_group_cgp_sync()` still has `FIXME:
-  Support VF migration` and can ban the group. That is the bug patches
-  2–4 fix. It is separate from this ordering fix.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`.
-  `guc_exec_queue_pause_prepare` is absent.
-- [Phase 6] `git apply --check` on the lore diff: hunks succeeded at
-  offset 6, exit 0.
-- [Phase 6] `v7.3-rc1` dated 2026-08-30. Patch posted 2026-08-03. Fix is
-  not in this branch.
-- [Phase 8] Failure mode verified from the code: concurrent registered-
-  bit and `ring.tail` updates during the pause snapshot. Host oops and
-  unprivileged exploit were not shown.
-- UNVERIFIED: stable mailing-list archive (HTTP 404). No later mainline
-  SHA was looked up outside this checkout.
+- **Phase 1** — Read the full Git commit object and trailers. The
+  subject search on local `master` had no match. The path-limited search
+  on `origin/master` located `b2adbdf861e35a8e774f98b3c46dfa9e8dff9196`.
+  An ancestry check confirmed it is in upstream history.
+- **Phase 2** — Checked the diffstat, both hunks, register default,
+  mask, shift, and `REG_SET_FIELD()` definition. `git show --check`
+  passed. Compiled and ran before-and-after register expressions
+  extracted from the sources for nine power-of-two ring sizes from 4 KiB
+  through 1 MiB.
+- **Phase 3** — Blamed both target blocks and the memory-type selection.
+  Checked the introducing commits against local `HEAD` and release tags.
+  Read path-limited file, function, and author histories, the related
+  memory-type patch, and the maintainer entries.
+- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read the original mail and searched the AMD and stable archives
+  with `lei`. Direct web retrieval failed. A follow-up `b4` request
+  returned HTTP 503, but `lei` retrieved both follow-up revisions and
+  the review reply. A corrected mail parser read the multipart reply,
+  and `git patch-id --stable` independently matched v2 to
+  `977b7437170e`.
+- **Phase 5** — Semcode was unavailable. Source searches and function-
+  body inspection verified the ioctl dispatch, queue-format conversion,
+  MQD callback registration, per-XCC calls, MES initialization, register
+  write, and sibling kernel compute path.
+- **Phase 6** — Checked the release tag, Makefile version, exact `HEAD`,
+  working files, relevant history, and patch application. Built both
+  objects from patched v7.3.6 sources in a private directory. Verified
+  the resulting ELF objects and their recorded compiler input paths. The
+  follow-up passed a separate apply check on top.
+- **Phase 7** — Read the AMDGPU and KFD Kconfig entries, hardware IP
+  selection, and the last 20 path-limited AMD DRM commits.
+- **Phase 8** — Cross-checked the author’s failure description against
+  the local memory mapping, queue buffer lookup, and ioctl permissions.
+  The local GPU reports **GFX 11.5.0**, so there was no GFX 12.1 runtime
+  reproduction or benchmark.
+- **Phase 9** — Compared the verified scope, user impact, tests, and
+  applicability with the checked-out stable rules. The recommendation
+  rests on the local code and the documented failure mechanism.
 
 **YES**
 
- drivers/gpu/drm/xe/xe_guc_submit.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c             | 1 +
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 6bbb7f8abbef7..06f0a71358b9a 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -2783,17 +2783,24 @@ static void lrc_parallel_clear(struct xe_lrc *lrc)
-  * during VF resume flows. The function scans the queue state, make adjustments
-  * as needed, and queues jobs / messages which replayed upon unpause.
-  */
--static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
-+static void guc_exec_queue_pause_prepare(struct xe_guc *guc, struct xe_exec_queue *q)
- {
- 	struct xe_gpu_scheduler *sched = &q->guc->sched;
--	struct xe_sched_job *job;
--	int i;
- 
- 	lockdep_assert_held(&guc->submission_state.lock);
- 
- 	/* Stop scheduling + flush any DRM scheduler operations */
- 	xe_sched_submission_stop(sched);
- 	cancel_delayed_work_sync(&sched->base.work_tdr);
-+}
-+
-+static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
-+{
-+	struct xe_gpu_scheduler *sched = &q->guc->sched;
-+	struct xe_sched_job *job;
-+	int i;
-+
-+	lockdep_assert_held(&guc->submission_state.lock);
- 
- 	guc_exec_queue_revert_pending_state_change(guc, q);
- 
-@@ -2852,6 +2859,19 @@ void xe_guc_submit_pause_vf(struct xe_guc *guc)
- 	xe_gt_assert(guc_to_gt(guc), vf_recovery(guc));
- 
- 	mutex_lock(&guc->submission_state.lock);
-+	/*
-+	 * Stop all schedulers before reverting any queue: in a multi-queue
-+	 * group a secondary's run_job() can register the primary, which must
-+	 * not race an in-progress revert.
-+	 */
-+	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
-+		/* Prevent redundant attempts to stop parallel queues */
-+		if (q->guc->id != index)
-+			continue;
-+
-+		guc_exec_queue_pause_prepare(guc, q);
-+	}
-+
- 	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
- 		/* Prevent redundant attempts to stop parallel queues */
- 		if (q->guc->id != index)
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index fc1ca084e4f93..595e79358e45e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -1317,6 +1317,7 @@ static int mes_v12_1_mqd_init(struct amdgpu_ring *ring)
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, RPTR_BLOCK_SIZE,
+ 			    ((order_base_2(AMDGPU_GPU_PAGE_SIZE / 4) - 1) << 8));
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, UNORD_DISPATCH, 1);
++	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, SCOPE, 3);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, TUNNEL_DISPATCH, 0);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, PRIV_STATE, 1);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, KMD_QUEUE, 1);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+index b1fd988cbcfc9..8526e813f3e52 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+@@ -329,6 +329,7 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 		/* GC 10 removed WPP_CLAMP from PQ Control */
+ 		m->cp_hqd_pq_control |= CP_HQD_PQ_CONTROL__NO_UPDATE_RPTR_MASK |
+ 				2 << CP_HQD_PQ_CONTROL__SLOT_BASED_WPTR__SHIFT |
++				3 << CP_HQD_PQ_CONTROL__SCOPE__SHIFT |
+ 				1 << CP_HQD_PQ_CONTROL__QUEUE_FULL_EN__SHIFT;
+ 		m->cp_hqd_pq_doorbell_control |=
+ 			1 << CP_HQD_PQ_DOORBELL_CONTROL__DOORBELL_BIF_DROP__SHIFT;
 -- 
 2.53.0
 
