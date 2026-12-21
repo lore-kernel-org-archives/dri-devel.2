@@ -2,130 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A12606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA76606A333
 	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=camlingroup.com header.i=@camlingroup.com header.a=rsa-sha256 header.s=mimecast20250414 header.b=RSf1qq5E
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fh3u2457
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0251F10F2FE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41D1C10F467;
 	Tue, 22 Dec 2026 08:34:48 +0000 (UTC)
-X-Greylist: delayed 380 seconds by postgrey-1.36 at gabe;
- Mon, 21 Dec 2026 16:34:05 UTC
-Received: from eu-smtp-delivery-197.mimecast.com
- (eu-smtp-delivery-197.mimecast.com [185.58.85.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02C6410EC1A
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:34:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=camlingroup.com;
- s=mimecast20250414; t=1797870843;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=GL6VoNmp3WMmTIRnuB7KEn5FDfC03DlxGB+tfwiw29c=;
- b=RSf1qq5Et3u+9JyMdh0JK7joJv7bAnwvyUk6wrCWEp9/popwm5rmyp55Z8ogSpW32PDAAs
- 0SItdA7UthnLiqZF6QboeMCKwMCu3Akqsdy3+HEgTwrPUBVFT0cU0sHAEnclMhaqFHOOTA
- mXClpdwI5gS1VbDBWPUD4uMnpzwlYsxrc1L09RDd9BTidw2rw5X5VMWnXMY5vAGODPiR6O
- 8BrD+ReY/7sPjJZz/dZs5cEONcLRheC6CehpqMY2FMV2dBrGM5/Gu9OMyVf4t8aG3nRTL1
- r1ZiDMuW5XytsMNKNQkeFEmjyk7iT9Mlr7RumzJ8vKfUkmCUiZlk9eAeejKj+Q==
-Received: from LO0P265CU003.outbound.protection.outlook.com
- (mail-uksouthazon11022127.outbound.protection.outlook.com [52.101.96.127])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id uk-mta-122-uoAkaFE7Py-FwEU-OASi3Q-1; Mon,
- 21 Dec 2026 16:27:39 +0000
-X-MC-Unique: uoAkaFE7Py-FwEU-OASi3Q-1
-X-Mimecast-MFC-AGG-ID: uoAkaFE7Py-FwEU-OASi3Q_1797870459
-Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:d4::21)
- by LO6P123MB7096.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:340::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 16:27:37 +0000
-Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- ([fe80::53b4:793c:fe8f:1728]) by LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- ([fe80::53b4:793c:fe8f:1728%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 16:27:37 +0000
-From: Jan Kuliga <jan.kuliga@camlingroup.com>
-To: dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
- Inki Dae <inki.dae@samsung.com>, Jagan Teki <jagan@amarulasolutions.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- linux-kernel@vger.kernel.org, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>
-CC: Jugunu George <jugunu.george@camlingroup.com>,
- Jan Kuliga <jan.kuliga@camlingroup.com>
-Subject: [PATCH 0/1] drm: bridge: samsung-dsim: Enable imx7d support
-Date: Mon, 21 Dec 2026 17:27:27 +0100
-Message-ID: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
-X-Mailer: git-send-email 2.43.0
-X-ClientProxiedBy: WA1PEPF00005B82.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d8::60f) To LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:d4::21)
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com
+ [209.85.218.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DF5F710E3E9
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:14 +0000 (UTC)
+Received: by mail-ej1-f54.google.com with SMTP id
+ a640c23a62f3a-c598e3634b5so57474966b.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897133; cv=none;
+ d=google.com; s=arc-20260327;
+ b=fMIngljdmk5zMlZ+poUuwZvBYGQTJSG/v6kNuw6yz2RAIj+N/A+QBXUT6mZMkDOAF7
+ EKf+gNk/nhN0NVe8/lEHGRFyI6yh3CEgnHBcKRcEXSliU8KceZx9nxZErU1uSz1EFiLE
+ p2Bk9toOa3+BMCGzP5enbCFFyvFO8OoTbLwCZWZPa3kcbLMZWeePWBuwvjuHzpUWgnLv
+ UDzpTNsnltVllK930if4wvJkXV9CDfV8/Bivj7m9L9aVC87PFCG1elrbfaDMS0Cdn2sz
+ Nvp7ouAauoQZsJk6RkRASDYpMP900m3vbjS/GF4B+03jmq8KR8Mj5uJodhffBSvu9x5N
+ cGPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+ fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
+ b=IWaupz8bEFQKaZShED9oTygvFdoFv/H0EZTHawEweM0JgqD03pYXQQUlb/S6YgJCqU
+ DrEP9mBh6Ru0KqJ8roIuH5p1UVJfG7ZLII9JxMupbSv4ryOA7wO/sv7NvBwx2TQaXkk9
+ Qy27ZpRxRrAFeOV3XotdJIbD/HCt3U5t2Kz+lAl+UFdx34ARuNXka0jVW6p/A6pb5Sqd
+ zMdchkbIS6zJmgs621B+K65bQQptpb/ex6kGRt4qLVC++ry8kNx5kaF90QBiBZJdlgKD
+ kTl6ZL6j6i9Gt1RanQC1x8up3qThHQ4HIPeS9amkOj9gbkBmaNHW1/7T6bd1baVeR3D2
+ ZmFQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797897133; x=1798501933; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+ b=Fh3u24570/yLQKlP6giM/u4KLvNuzURmZotw74qZp+k7kLdsxCzfcFPf0Gq6qn9aVR
+ fsX541gcwgDrxeIJQvaPJS/o7ptI9KBkxUBL2yGba6OaOOjzAX05lPuKjjZTTSAqr24l
+ PvDeRqCGawMaPruH8X7E00RNYTNU/Zf+bfHgQHxCgEYh7zsI9KukAU9Rp0+yERvsCz/h
+ SKuqJQ5OOqifhZybuYfh0k1/nxrMB4AzwBLoPWLISzcMMqbllb2cH5e5WAWa7qW1V94h
+ 3iaHbuZdOE11vY41VW5AGzEVhBRCjiiiZSr16Qg0PpruMlqZU6EmE3NYKygsnbxYu+6m
+ /n9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797897133; x=1798501933;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+ b=WL9VGNn+PKU9uSjDnfZxzpCqGUSFQ+INeBYz8rtEG5t4ub6B20DTMyAQYfpT9VTEnB
+ y2eE6R4lWdwLm4fb4crafPxiq9PcErxMr1yMcX5oieiw1+FekQa3BoddyjxhItYAw0+k
+ It6312a8zkF89TPF64yXKRP0VC7F+udKI3gUaM7/NOGjewEnEpaFSrPN51tIY15KdvdQ
+ q7no7/m/WAHLNyDt8sxAF0cZLyzb4l+PefK9twLiE8LSeD5ySjXbL4AYB5cR3t/hPHKW
+ jjfwWmUufKO2ECXRzW5orD/Quj1cHxHr2sEotM2vpjkL5ygAuKFgKDBVK9IBD8xl8SdO
+ DjSg==
+X-Gm-Message-State: AB4q+uHtvqZUU0WDnLUrhPgk5aBMuocr9XL6FiRW31KACNuXLKtkTLcT
+ OuT0rLpAx1mphW343AqDgc8fFqNyOlqiv05FzcTfbjtTK5zxiWP1zsuRxUj3vDrl96TY+nm5xIV
+ RxywW0mCPfbBrQTKcVrt+xNPS/rjL40I=
+X-Gm-Gg: AZFdTZeFYUD1C0oZIxLITtctXw1WC71bYDw6UiBUiDuyRXQXn247cBdIZv6IeH/FOBB
+ tve53JPBE8N/0WCvAWn7/tlOEFb9KcPQZxrtcs6jSpdQyRXY5Nv4AqAYQBWu0tOk74IR+jE0JgG
+ ITt9IZ1MgF5wPPVuK6NzofdZP0oTdJwHSeJZueiJgAnHT/JveyWVAn3XtlS7yIwuqTJ2Vps+wYN
+ pnPcskOq8YJw2TMaVxpBr5OV+E5M07OgXnDjAJP0Mu3R4Y0kpGi/OvLmxz8fnAUUCnlAlOxT5aM
+ 78lRnQHnEeSs4jzoU0pFOOkzo68fJP0aMwUI9e/W8FK3V63AK8pqNwiOTYUhCYcxz10wh8VoRGQ
+ VBahIuOyKcBK7Zx0ryPcLFaJ7+86vuiDWjnap6znppXJ14ybk0Al9gfZ9BcXF5za7aJgpzr7wQo
+ Pvl9KcFw==
+X-Received: by 2002:a17:907:9309:b0:c55:930d:ff34 with SMTP id
+ a640c23a62f3a-c59ea9363e6mr4989266b.44.1797897132957; Mon, 21 Dec 2026
+ 15:52:12 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
+ Mon, 21 Dec 2026 15:52:12 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LNXP123MB2154:EE_|LO6P123MB7096:EE_
-X-MS-Office365-Filtering-Correlation-Id: 83f4eb98-38eb-49d2-9f9c-08df5f7f536f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|23010399003|366016|1800799024|10067099003|3023799007|6133799003|261022075727099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003|921020|56012099006|11063799006|18002099003
-X-Microsoft-Antispam-Message-Info: zYKoEYMppmSMqvSOT5Xlrd5Aocc7+475RwDNLausn6InLPBYvpfsC8KYN7R0ClxppSiQTzOGKQQWIH7cXxzjDkx7r/sM7MIZE7Z6ip679+bPK1mgGZtitQ+Fg8d7gGcszKDUNKVdpgYQu+I/xehBFFWZx+SDt5tgzmE3CNxYu9EhIIlktQVAhpOmynm/1ainDVh8wD7/uEqwQZNAQM/otINdFedZPEwQ3M9bkUl0AKYuVVuAZyxGv8r+uGKq1Awtl8wuKQWMVdnLyCbhw0KfjXgOYGbxrC/stZKMhS0gmt8Zt0v2taBSYx/8F+eFwRI1l8sw+wV9vxUXe3Nt5dVWo8GQbMbjcWbKqk7Pye+Z9Ip++sXrU0U6w6LrK4pdGRC4giZeTbJ85XsO1Ionsp32LsbHYU1t2E7BgInOBf71XLvuh9RsBNS6x0ecmN11znt7P7um/rq16mbshy/r+J6w+0O5h8Np6d12IykTvfL971KCsZ+vk1LcJxOd3/eB98mZWdhsrxsN8iYuSAIlEl+Vj8ytotz2RhGkx236Ov2btNRDcxH5+fvMDpC3yXBxeqEJtJusN+T1pI/p09dxXzlfw8BN0ab4CLMcmpFb0o118Zdk9hwHt5Wee3hK4vkEjm2J0o9AH0LJZghBCQ0x33m3yvbSIV1Q2CqLoJB3h1L7E2QvSoUDNsQQpPELVQpBnXjmITzybNMLUo782EcbjUtFSg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(10067099003)(3023799007)(6133799003)(261022075727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003)(921020)(56012099006)(11063799006)(18002099003);
- DIR:OUT; SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NpKtyXLVhcWA4nnVzbGLcQc0AnTnpLIWAjHZFfH5QYXeyp/hG+j9qghHp88W?=
- =?us-ascii?Q?lyPYXIhQWDhNZT5RRE+TrhjydQPil35R9QBGDKySZGdBQ9pPqsOzPB79jUNn?=
- =?us-ascii?Q?Zf+nP2T/JyZBPXbTYKNTIJ56A2Gcw7lPKGbMgI+ZJiQwsypJntr/4ICJpHN/?=
- =?us-ascii?Q?JhtNVAOXzkfMrJKjvtqxxQkQhxazndiQ6VzKyoCwz7Hkc9Jb9l8vC7gOOMdD?=
- =?us-ascii?Q?loh2zSIChshm67wNJFmTU/qclmbFcuYldbb8/Fq5mfhG4fIW2wJ/X5R++58j?=
- =?us-ascii?Q?onrpsghMgfZUDEmqq4z6lVVWCotu9huZ4p47wPi2MS0cVgJ+LGv0HL0Adg7k?=
- =?us-ascii?Q?TeBvPkv2g6Ik2y0Bivv6gznosFbfprAYFhNiZScAhsnT5cUawq7cTg/pBZ2z?=
- =?us-ascii?Q?64gwNG4SHqrAHbMwaLWfL0Eyp98xxC6rLJ1Colv5Tn4xuPC3QzLti6gWgZKd?=
- =?us-ascii?Q?WPl5y1++HJ84oGm6IlWwZ/MCo0IZPUVq9zSZTkZc7d1Kx2S2BLaHuSfrt2z2?=
- =?us-ascii?Q?mU+kNuvQvgDMSzeICLfhOgntPJsUhHozKHvcgIT1gzbr5kjlYwYBGl1VIs4A?=
- =?us-ascii?Q?XHno8ljAH6HLadZ9JX8arN4rCH/o2GIdJt3FmWpQryWZOZwaHpp4aUj6SmY6?=
- =?us-ascii?Q?D/PaYGr7gtKya9vSD2bU/v3nFzxHASOU0r82vi4Zo57uOhdWD3YM5IL18Rtr?=
- =?us-ascii?Q?cSCDsq2uHXljo44/lo1plPlWgnoeY92IWunImgytwKBHc+EG7/8YNSwoioQO?=
- =?us-ascii?Q?U1s+vP8B877ya4hPPbFQY5caMe6V5oLeNyb1tEdQz3x9S3Kh6SGQd9sviMqT?=
- =?us-ascii?Q?SxiMAVrfxv/xozvJJTfbPOpCsLCG04qW91Utwhot+VSPqfwYDmJsETCafcim?=
- =?us-ascii?Q?2cHF5xyFlhn2E6ugQNXKbnTJOZ/RYK/GYjjcAEdzDa0d5CLykq1WVwod5+sL?=
- =?us-ascii?Q?f9ZvxQ0HdaGkQmc1/FWf//prz7QUe30cW2rjl6irdEZh6ZTA9kgCpjyAQp6x?=
- =?us-ascii?Q?ZwjrAEKJ70J/ybMZRfuLwx6dzDOccQfIG1kQ5TLerS+UxpxUjWwQFhuF10Vl?=
- =?us-ascii?Q?F1pyMWD1x3JPRPWHUPDAjbKd1P2Dwzme/Y/5EH8aG8W8/gVgfAUCK2B69DRT?=
- =?us-ascii?Q?ic9ck+DeBOunka/LDdvM7mdTq/YyOjOJ4uPeDQxiGvufbwn8qM92gwmpErui?=
- =?us-ascii?Q?1YWLgA3BbNCQOSppXSZl+jhhyGzfzlF0emMEDTjzfFDZj+pHBNIxs3zompPl?=
- =?us-ascii?Q?pcWzAsTRexgcWgv6aP/0mA4DBkdMK1zC1N2/ZYycklLA1151u2OBVhJpqXf+?=
- =?us-ascii?Q?NjBvP44SDNUt+lzHWOwLPxl6nEBpyhxR+PkDVAxMDSdlw2cTzthAw22/KBNB?=
- =?us-ascii?Q?oWlReTMdSBaDyp4X7Ju1QW4zs3M9UllDiSmk0agyN7LCAYrjMGVL0yAWfVpq?=
- =?us-ascii?Q?TM7nHXrr1x19vws99e4rkUXX/lHXuLemn/eskkTMpGkrHPJRh4Ub65bzbiRU?=
- =?us-ascii?Q?WAVag88U3E50eZcOEnIY8DmyFgzqzmNeKl06N3YEGCVxcwBRrFv18BPGYNLy?=
- =?us-ascii?Q?doCtW8x+X8ZYljZpE4Bl5JRzgOrl2WC0OCovQVj02cg3gF3EHuP577fANI8j?=
- =?us-ascii?Q?gsm4Hkgp74XmV3jJd/43NqIJh8OujEvAyFh+psTQQ7tgm3DG9p96zKD7sZxY?=
- =?us-ascii?Q?y/IN4IVNy5ED6OWdVAivvFcH6lYAQP3HgQ3KhUlO4m7XrZE/iOxQnZU5Bs0W?=
- =?us-ascii?Q?2gNtOHwgl3lFBM4e1/rlLDBbFR/SJ1Y=3D?=
-X-Exchange-RoutingPolicyChecked: eKFAwiLBSlpFFOWlK57OEndC/0+cJLunbYOgsiXkxmM9Ajmnx2LeDv9qejOAT0NAgSvgiTdoHMcr3+QhQk7LggKna2TAPeuy4dM36kQ1ihNeVLFw8kURMC0T7skP0UKLVyquCj5XefFZi/0WMpJmm7Si5KMagmqf5bnJdw0vGe8miN9UtiH2Gc0bDLIa5/N/pD6V6oBn9pwLKggrJSv2Qm9Axc27nkyzOUCYe7tk80iKH3b4Knrsd2CnOu5Uzp4XWXlQ0O+0Lyiw2Cf25iGAJmbhT8PRnUe9rG8a4UPy2P2LEykbK5m0XLY4rWeQjjRs3ORo0pd3Q6rBvCIcQeD7aw==
-X-OriginatorOrg: camlingroup.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 83f4eb98-38eb-49d2-9f9c-08df5f7f536f
-X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 16:27:37.6946 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fd4b1729-b18d-46d2-9ba0-2717b852b252
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MgpK4k19DyF9QHTEa2wZ1LsuaYO0WwKhrG7rV28FdMx8t64QFWIE4bqfyCB9qEULIsi1zCgzyG0WZmrYlZ0zoPnYxIWp6K2/EH3EE13Y1yk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO6P123MB7096
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: V7vnVjQsIlzL9Pra7k1mMgazXW-s5fLH3SCLRRdXLZc_1797870459
-X-Mimecast-Originator: camlingroup.com
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=WINDOWS-1252
-X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:16 +0000
+From: john3909@gmail.com
+Date: Mon, 21 Dec 2026 15:52:12 -0800
+X-Gm-Features: Aa3M54qcaruT4WRDAVRBL2ceeDxoeGu7EnyR4-wCKYRk-mpib22ORyfmYQJPkfw
+Message-ID: <CAG_2M5-5mjTdy3rSUg2SJtOYtK_bCif+azeC-X3wR=+BPieMKA@mail.gmail.com>
+Subject: [RFC PATCH 03/13] drm/nouveau/bo: wait before remapping migrated
+ buffers
+To: nouveau@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Mailman-Approved-At: Tue, 22 Dec 2026 08:34:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,34 +97,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MIPI DSI controller found in the imx7d soc is closely
-related to the one used in the imx8m family, making it possible
-to reuse the existing Samsung DSIM driver.
+Wait for outstanding buffer operations before updating GPU virtual
+mappings following a move. Record remapping errors for the suspend
+corruption investigation.
 
-This patch introduces imx7d-specific platform data, including
-PLL configuration, D-PHY timing parameters and register layout.
+Signed-off-by: John Syne <john3909@gmail.com>
+---
+ drivers/gpu/drm/nouveau/nouveau_bo.c   | 8 +++++---
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 5 ++++-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-It's been tested on a custom imx7d-based board with a TFT LCD panel
-connected via MIPI D-PHY 2 lane interface.
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c
+b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb925..ac700b0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -1154,6 +1154,11 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 	struct nouveau_drm_tile *new_tile = NULL;
+ 	int ret = 0;
 
-Jan Kuliga (1):
-  drm: bridge: samsung-dsim: Add platform-specific data for the imx7d
-    soc
++	/* GPU address mappings must remain valid until outstanding work completes. */
++	ret = ttm_bo_wait_ctx(bo, ctx);
++	if (ret)
++		return ret;
++
+ 	if (new_reg->mem_type == TTM_PL_TT) {
+ 		ret = nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
+ 		if (ret)
+@@ -1162,9 +1167,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
 
- drivers/gpu/drm/bridge/samsung-dsim.c | 79 ++++++++++++++++++++++++---
- include/drm/bridge/samsung-dsim.h     |  1 +
- 2 files changed, 73 insertions(+), 7 deletions(-)
+ 	drm_gpuvm_bo_gem_evict(obj, evict);
+ 	nouveau_bo_move_ntfy(bo, new_reg);
+-	ret = ttm_bo_wait_ctx(bo, ctx);
+-	if (ret)
+-		goto out_ntfy;
 
+ 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+ 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6..cf11637 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -1848,8 +1848,11 @@ nouveau_uvmm_bo_map_all(struct nouveau_bo
+*nvbo, struct nouveau_mem *mem)
+ 	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+ 		drm_gpuvm_bo_for_each_va(va, vm_bo) {
+ 			struct nouveau_uvma *uvma = uvma_from_va(va);
++			int ret = nouveau_uvma_map(uvma, mem);
 
-base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
---=20
-2.43.0
-
-
+-			nouveau_uvma_map(uvma, mem);
++			if (ret)
++				NV_ERROR(mem->drm, "GPU VA remap failed: addr=%llx size=%llu
+kind=%u error=%d\n",
++					 va->va.addr, va->va.range, uvma->kind, ret);
+ 			drm_gpuva_invalidate(va, false);
+ 		}
+ 	}
+-- 
+2.55.0
