@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737DE606A33D
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2091C606A6A1
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vitawgWV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF20210E5EA;
-	Mon, 21 Dec 2026 17:07:20 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39EE410F7CA
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:07:15 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id CC95F4E41A76;
- Mon, 21 Dec 2026 17:07:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 99FC660360;
- Mon, 21 Dec 2026 17:07:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id AA0CF103C1A6A; Mon, 21 Dec 2026 18:07:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797872829; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=vWrclpEu6uFlHSOI8Gjgw/Cv3jarEL+2c1rfvxmt0sQ=;
- b=vitawgWVkypUSO6WVIf970ukjPqwunVoUsoP+UoGYpTj5lf5eX3JR2WXJNVl3CPriaz+ki
- LINXQ0a1eelzazwTOIT/fY+i0ezXvd8uR7IlJeP54lzaSQUrs78bPWIrZzEUr8PxHfvDhN
- Dk/mYmcBxM6Mt4htaALODhkdM+HzXVpPPJe/uY0gQXVCmrgc8B65lJ3+AlXwtPf8+jjqf+
- VhT32jiaxEnfpCGGl7TYpoen4ocDju8PuMNg8czjpzQ1xyr1bX62eLxVyCVumRApsy2gGx
- eWFCXL5fEuc/F/gNtdbsaOy7Rnd2qltikrtCikQCl6TVeS4+gGBUQRD6efXPdg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v3 20/21] phy: cadence-torrent: support 8 lanes on the
- sd0801 PHY
-Date: Mon, 21 Dec 2026 18:07:05 +0100
-Message-ID: <MzdiUXo9QHOrQIcK_qEBlg@bootlin.com>
-In-Reply-To: <sashiko-outbox-261917@kernel.org>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-20-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261917@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7707610EB13;
+	Mon, 21 Dec 2026 17:13:37 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6E0C310EB13
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 4F7F2621B6;
+ Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34A11F000DA;
+ Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797873210;
+ bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=cPUU4yuDVjuByUdliE9gVDn5aCtjEQlj1wRNZ5f4yA49lwYFqXsnCimyxmovF211q
+ DO5Qht/8HlAlqPNLoelgwWLvTqEX4w8nODFC1p7qfDN3rUTRy9XgrkPEp3CbtDGUpa
+ lVSdAcZLVlqWFwLbaYo3KC4ZF8MVvKZnh0xAxaaYgMyKQNU2TFqYo2fx+LIrXhFtox
+ IBZR8x+Pm8i0NefycIIZPFfs32bLemn6JTCJahXnDQ1DuAeE48oCykjKMUah7Y+TXn
+ xD+uE9rsPQGefffp+uE+hiKnztAnE0tQEPKG8X9/wkkBfDzb9ZxeJsVix6RPvUiJgM
+ sFgv4QBpQRwQw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Matt Atwood <matthew.s.atwood@intel.com>,
+ Violet Monti <violet.monti@intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Sasha Levin <sashal@kernel.org>,
+ airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/xe/ptl: Add a new PTL PCI ID
+Date: Mon, 21 Dec 2026 11:48:43 -0500
+Message-ID: <20261221171316.1184659-8-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,109 +58,186 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 8:25=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] phy: cadence-torrent: 8-lane MAX_NUM_LANES breaks 4-lane DPTX
->   helpers
-> - [Medium] phy: cadence-torrent: u32 addition overflow in
->   tp_set_used_lanes() bypasses bounds
-> --
->=20
-> commit fa935a159a360657fb617a95d0fc7fb7d2e4d0ef
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: support 8 lanes on the sd0801 PHY
->=20
-> This commit raises MAX_NUM_LANES from 4 to 8 in the Cadence Torrent PHY
-> driver to enlarge the links and per-lane register base arrays for 8-lane
-> sd0801 support.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index eecdc4b49c473..fb5bacdda3afa 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -22,7 +22,7 @@
-> >  #include <linux/reset.h>
-> >
-> >  #define DEFAULT_NUM_LANES	4
-> > -#define MAX_NUM_LANES		4
-> > +#define MAX_NUM_LANES		8
-> >  #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
-> >
-> >  #define POLL_TIMEOUT_US		5000
->=20
-> [Severity: Medium]
-> Does raising MAX_NUM_LANES to 8 break the DisplayPort helpers when a
-> PHY_TYPE_DP link uses lanes 4..7?
->=20
-> tp_set_used_lanes() is the only upper-bound check on mlane + num_lanes,
-> and tp_add_phy_from_of_subnode() only checks that num_lanes is 1, 2, or
-> 4 for PHY_TYPE_DP.
->=20
-> If a DisplayPort subnode uses lanes 4..7 on an 8-lane compatible,
-> tp_dptx_set_power_state() ignores them (reset_msk =3D 0x0F) and shifts
-> the 32-bit PMA_XCVR_POWER_STATE_REQ_LN_MASK by >=3D 32 bits, causing
-> shift-out-of-bounds undefined behavior.
->=20
-> In tp_dp_set_lanes(), lane reset masks spill into TX electrical-idle
-> bits 4..7 of PHY_RESET, pma_tx_elec_idle_mask clobbers common PHY reset
-> bit 8 (0x0100), and clearing PHY_PMA_XCVR_POWER_STATE_REQ hits the same
-> >=3D 32-bit shift.
->=20
-> tp_dp_find_used_lanes() also miscomputes link->num_lanes from those
-> overlapping PHY_RESET bits, and tp_dptx_set_pll_en() writes bits 4..7
-> of PHY_PMA_XCVR_PLLCLK_EN.  Should tp_add_phy_from_of_subnode() reject
-> mlane + num_lanes > 4 for PHY_TYPE_DP, or update the DPTX helpers?
+From: Matt Atwood <matthew.s.atwood@intel.com>
 
-Since there is currently no board using 8 lanes, this patch will be
-dropped. This could be change latter in another series.
+[ Upstream commit aee2d33da882d2349ae1d69e4f81f0f341e2ded7 ]
 
-> [Severity: Medium]
-> Can 32-bit unsigned overflow in tp_set_used_lanes() bypass the lane
-> bounds check and cause out-of-bounds accesses in reg_base[]?
->=20
-> tp_add_phy_from_of_subnode() reads unconstrained u32 values for mlane
-> and num_lanes from DT and passes them to tp_set_used_lanes():
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:tp_set_used_lanes() {
-> 	...
-> 	if (((mlane + num_lanes) > MAX_NUM_LANES) || num_lanes =3D=3D 0)
-> 		goto invalid_lanes;
->=20
-> 	mask_lanes =3D GENMASK_U8(mlane + num_lanes - 1, mlane);
-> 	...
-> }
->=20
-> With malformed DT values such as mlane =3D 2 and num_lanes =3D 0xFFFFFFFF,
-> mlane + num_lanes wraps to 1 (<=3D MAX_NUM_LANES) and GENMASK_U8(0, 2)
-> evaluates to 0, passing both the available-lanes and used-lanes checks.
->=20
-> tp_add_phy_from_of_subnode() then truncates num_lanes into the u8 field
-> link->num_lanes (255), so tp_configure_links() -> tp_write_lanes_reg()
-> indexes reg_base[mlane + i] past MAX_NUM_LANES and writes to invalid
-> iomem pointers during probe.
->=20
-> Checking mlane >=3D MAX_NUM_LANES || num_lanes =3D=3D 0 ||
-> num_lanes > MAX_NUM_LANES - mlane prevents the 32-bit wrap-around.
+A new PCI ID for PTL.
 
-The user really should not put that in the DTS, however since the fix
-it quite simple, this will be fix in v4.
+Bspec: 72574
 
+Signed-off-by: Matt Atwood <matthew.s.atwood@intel.com>
+Signed-off-by: Violet Monti <violet.monti@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+LLM Generated explanations, may be completely bogus:
 
+This should go into 7.3.y. It adds one device ID, 0xB0A1, to a Panther
+Lake (PTL) driver that is already fully supported in this tree. Without
+it, machines with that GPU variant have no xe graphics and no i915
+display on 7.3.y.
 
+## Phase 1: Commit message
+- **1.1** Subsystem `drm/xe/ptl`. Verb "Add". Claimed intent: add one
+  new PTL PCI ID.
+- **1.2** Tags:
+  - SoB: Matt Atwood, Violet Monti, Rodrigo Vivi.
+  - Reviewed-by: Rodrigo Vivi, who is the xe maintainer who merged it.
+  - Link:
+    patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+  - Bspec: 72574
+  - There are no Reported-by, Fixes, or Cc: stable tags, and none were
+    expected.
+- **1.3** The body says only "A new PCI ID for PTL". Without the ID, a
+  PTL part with device 0xB0A1 does not bind to the driver.
+- **1.4** This is not a hidden bug fix. It falls under the device-ID
+  exception.
+
+## Phase 2: Diff
+- **2.1** One file, `include/drm/intel/pciids.h`, +1/-0, inside the
+  `INTEL_PTL_IDS()` macro.
+- **2.2** Before the patch, 0xB0A1 is in no ID table. After it, the
+  macro expands 0xB0A1 into every table that uses `INTEL_PTL_IDS`:
+  - `xe_pci.c:533` (`ptl_desc`)
+  - `intel_display_device.c:1514` (i915/xe display, `ptl_desc`)
+  - `vfio/pci/xe/main.c:580`
+- **2.3** Category: hardware enablement (h), a device ID addition.
+- **2.4** The change is obviously correct and minimal. It can only
+  change behaviour on a system that has a 0x8086:0xB0A1 device.
+
+## Phase 3: Git history
+- **3.1** Blame shows the PTL list came from 7e6c0cb33f7c2a (2024-10),
+  16016ade13f691 (2025-01) and 32620e176443bf (2025-09, the WCL split).
+  The list matches upstream exactly.
+- **3.2** There is no Fixes: tag, so there was nothing to follow.
+- **3.3** The patch is standalone and not part of a series. b4 shows
+  only one posting, Matt's v1 from 2026-09-18. Violet resent the same
+  patch on 2026-09-22 to re-run CI.
+- **3.4** Matt Atwood is a regular xe/PTL contributor and wrote the
+  earlier PTL ID table update, 16016ade13f69.
+- **3.5** There are no prerequisites. `ptl_desc` and all three tables
+  that use the macro already exist in this tree.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found a single revision. The applied version
+  (msgid ...-2-violet.monti) has the same diff as Matt's 2026-09-18
+  posting.
+  - Rodrigo first objected to the resend, not to the content. He then
+    gave his Reviewed-by and pushed it.
+  - He later fixed the authorship back to Matt and force-pushed.
+  - Nobody raised a technical concern, and there was no NAK.
+- **4.2** Rodrigo Vivi (xe maintainer) reviewed and merged it.
+- **4.3** There is no bug report. This is hardware enablement.
+- **4.4** The patch is standalone.
+- **4.5** The thread has no stable discussion.
+- CI notes: the "CI.FULL failure" on the resend was unrelated to the ID.
+  Violet said the earlier KUnit failure was also unrelated.
+
+## Phase 5: Code semantics
+- **5.1** No functions change, only a macro list.
+- **5.2** The macro is used by the xe PCI driver probe table, the
+  display device-ID table and the xe-vfio-pci table.
+- **5.3/5.4** It is reached through PCI enumeration (`xe_pci_probe`) on
+  a system that has the device.
+- **5.5** Other single-ID additions in this header follow the same
+  pattern, for example ccfb15b8158c1 "drm/xe/bmg: Add one additional PCI
+  ID".
+
+## Phase 6: The local tree
+- **6.1** The tree is v7.3.6.
+  - `ptl_desc` is at `drivers/gpu/drm/xe/xe_pci.c:439`. It has no
+    `.require_force_probe`, so PTL is officially supported here and
+    needs no `force_probe`.
+  - 0xB0A1 appears nowhere in the tree.
+- **6.2** `git apply --check` of aee2d33da882d against this tree applies
+  cleanly. The context lines are identical.
+- **6.3** No equivalent change is already present.
+
+## Phase 7: Subsystem
+- **7.1** DRM xe/i915 Intel GPU driver. Criticality is IMPORTANT: PTL is
+  a current mainstream laptop platform.
+- **7.2** The subsystem is very active, and the PTL ID table has changed
+  several times.
+
+## Phase 8: Impact and risk
+- **8.1** Only systems with the 0xB0A1 PTL variant are affected.
+- **8.2** The effect shows at every boot on that hardware.
+- **8.3** Without the ID, xe does not bind, so there is no GPU
+  acceleration or display through xe. Severity is MEDIUM-HIGH: the
+  hardware is unusable.
+- **8.4** Benefit is high for owners of that hardware. Risk is close to
+  zero: one line in a match table for an already-supported platform.
+
+## Phase 9: Synthesis
+- **For:**
+  - It is a pure device-ID addition to a driver and platform that are
+    already supported, not under `force_probe`.
+  - The maintainer reviewed it.
+  - It applies cleanly here.
+  - It is one line.
+- **Against:** none found.
+- **Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct | PASS |
+| 2. Real user impact (hardware enablement) | PASS |
+| 3. Important (device-ID exception) | PASS |
+| 4. Small: 1 line | PASS |
+| 5. No new feature or API | PASS |
+| 6. Applies to this tree | PASS |
+
+- **Exception category:** device ID added to an existing driver.
+
+## Verification
+- [Phase 1] Read the tags in upstream commit aee2d33da882d (in
+  origin/master and linux-next): Reviewed-by and SoB from Rodrigo Vivi,
+  Link to the violet.monti msgid, no Reported-by.
+- [Phase 2] The diff is +1 line in `INTEL_PTL_IDS`. `grep INTEL_PTL_IDS`
+  found 3 users: xe_pci.c:533, intel_display_device.c:1514,
+  vfio/pci/xe/main.c:580.
+- [Phase 3] `git blame` on lines 880-883 shows the PTL list from
+  7e6c0cb33f7c2a, 16016ade13f691 and 32620e176443bf. `git describe
+  --contains` gives drm-next-2026-10-21.
+- [Phase 4] `b4 dig -a`: one revision, v1 from 2026-09-18. I fetched the
+  thread with lei (9 messages) and read every human reply: Rodrigo's
+  Reviewed-by, his push, and the authorship correction. There was no NAK
+  and no stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `ptl_desc` has no
+  `require_force_probe`. `grep 0xB0A1` finds nothing in include/,
+  drivers/gpu or drivers/vfio. `git apply --check` succeeds.
+- UNVERIFIED: which SKU 0xB0A1 is and how many shipping systems use it.
+  Bspec 72574 is Intel-internal. This does not change the decision,
+  because device-ID additions qualify under the exception regardless.
+
+**YES**
+
+ include/drm/intel/pciids.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/drm/intel/pciids.h b/include/drm/intel/pciids.h
+index dff389b56eb3b..32c88a690ad82 100644
+--- a/include/drm/intel/pciids.h
++++ b/include/drm/intel/pciids.h
+@@ -880,6 +880,7 @@
+ 	MACRO__(0xB08F, ## __VA_ARGS__), \
+ 	MACRO__(0xB090, ## __VA_ARGS__), \
+ 	MACRO__(0xB0A0, ## __VA_ARGS__), \
++	MACRO__(0xB0A1, ## __VA_ARGS__), \
+ 	MACRO__(0xB0B0, ## __VA_ARGS__)
+ 
+ /* WCL */
+-- 
+2.53.0
 
