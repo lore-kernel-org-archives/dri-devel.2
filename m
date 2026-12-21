@@ -2,93 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E435D606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504C5606A683
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE69sRPI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W2czYyal
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4E26010EC1A;
-	Mon, 21 Dec 2026 16:34:31 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02C0C10EC1A
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:34:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0C8FA6185E;
- Mon, 21 Dec 2026 16:34:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4871F000D9;
- Mon, 21 Dec 2026 16:34:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797870863;
- bh=xn+E/LRp8Bc2tb0/j4pna7AnO3IPJYXQA0+BA/5343o=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=hE69sRPIPCF0qtWJ69L7nVmwBULsYA/Vmf5M4DDWgIPBjGNYxZNVPv4idQRIWvlsH
- HZOD0mJWCfVLCmE6ZzN/WyiaVavOgrLIXth48j55kTuxcfbS8jT/xFDuhznI1crBxo
- INn9FXCPlppvH429E/UxnP2/DYx4dZ2o7MwxTXysbivlN271ptoMeXe+vfGWuDn01N
- tv32DN9pIvm2ciGrEEzUx27up49HfIZQqW1qAt8PlylA/QcG2CljBnqOcZoGoRcU5l
- mZK0df44808YjmVKUBRzj/6wXvlqO6griVQr8uPq+UH0dy0cOaBdROXIUQWwI0LwEn
- r7kQxLw9r0Luw==
-Message-ID: <979accf8-0972-4adf-9c7c-2c49280d688e@kernel.org>
-Date: Mon, 21 Dec 2026 17:34:19 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id B540310E8C6;
+	Mon, 21 Dec 2026 16:38:15 +0000 (UTC)
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
+ [209.85.210.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 349A410E8C6
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:38:09 +0000 (UTC)
+Received: by mail-pf1-f171.google.com with SMTP id
+ d2e1a72fcca58-8f2384e6587so1306095b3a.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 08:38:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797871089; x=1798475889; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sNueAeAADV4lSmBBY9LLhGdeT5zklD9EGOgRYZnxJ4o=;
+ b=W2czYyalE9o+aw7q1iiN3K3NbFdTKz8pZwmUTT7wdVKC+eeUceGffaTXkzHxgLNZ+d
+ iPwC+MDil+m+Icig6xO1s2/95BWbLWRTwlXVHn2WtJcNrOlbpFYlRLS5q+jjhFENBDRx
+ v+EwG54zZMgJqLPxTCJ4z0CEcjKnTzUbUIknGx1FYtVm1cf8vkqZIvsK2DTHod1Ma0GJ
+ LS/SGY3e6IYZffjVx4rXB61gGWLX8lmMAoEHQ+Ev7OfjsNle1/OmVw3Y2uBuojNmWx1w
+ dDCDAyzd1YV0EwdP19xISu5zYEjmjBLc3u6uSyqotw+eG+SIHf/LDc6Dt923SKkgaRjN
+ 8gZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797871089; x=1798475889;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=sNueAeAADV4lSmBBY9LLhGdeT5zklD9EGOgRYZnxJ4o=;
+ b=i/jz1LI7s/uoMekE2stPHMuvzEJhh2wtgXRda9quJtVZrV/G4p02xHPkPECCnwTih0
+ Hx4cFU2GDf0onHe4ydTMBypN8IZRYoaWaRpnMk3PiSBqtENBMD4WrBz5wSCZvLpirzYj
+ ZDxKONdqXB054wbN9FqMNUYeYd/MjgY6flti81kgNTQ8LKAbGe9lrFewxeVvbbVv8gap
+ Ew/g8Ym8DcDXlm1UaeuYRGZGsV2UYbl3hgYn5Rfyv2o7SD+wHIfl9i0ijxOkBn/EW/+4
+ XSASH+LxylsaWqUiuqoOQK7x4GoSdD8EmbQT3Uvk16BXr/h2WCURFz1PMyiUIUm7377p
+ Mw8Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGEWsQu5CwWTLFrJGAAg27Xt0lLDVCBtlEcbrjcSrs/S6G8ewzNeZxsguG+9zS4xpTtRP9K9Eigpa8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHBG8WcWZyKO494DMWbu/6VhNBSWp0ozsuut0tpB+p6tUtSA1bO
+ jjJBiTyKKSSamluTZdidKN+HmwukZNUjZV/wCFpermJPraMpmUIWfAq8
+X-Gm-Gg: AZFdTZfE54RjtFguQWyrxpbEFh2OUNzLd47yDxgP7z1gX/e0EPx8EZ8mNHHBfD5WtVe
+ FbZYpDalo7ZkXS33JakexX8R9Qj786yjR2WSSWQcSgLQT5X1oNubyWHGWVuC7LsKWPxM9tK7pMI
+ q38FIaU52RdnLsLb2D1oN6eiBzpP6t8ktAoJ3X+3PjDXUMO4zd+mVyCqYY/x7+xaqBcqCL1OAwI
+ nlrR/+GtwVaB/oidNQ0Y7BP1Wvt0/kUoRo3L2YsDPMIkKsMfkJ6Nc/jmeOkbeUsdlzQtYYQBLRU
+ 0X8Tpf5HkzEP8AdJ17DkSnzo943idN5EwNUP/UaLpaZQBLEh31IMlGKEg2jo4p82qiRiBLnNCqj
+ Ciq5i8Zk6cD3JQ65lvVCLTNbUiXhdinCrSTuvak95PqvgKGQ5t3B0iOhfuLGttVSeE7oGAcmg3l
+ 2xClxk4CokdokSFmfFFm/yY9vQmne0KxHuI7BkD1c6IKXMv97f2FFc84bkDE765K5zVl0Lm8CiM
+ HWiDFUw9KTiHA3IqvcsFbm5CR2enlFveSiifbPEIW4R7u/Zu6ds4iQ5XwQbi7QjE3MjuBiwYByL
+ g/zC/eBdMFlVPp4+EtQM4sV2c9xXr/dRmiR/CcKIaSnGERKmldmiL6Lrub4EilgVeg5jHIYpQAM
+ XQZmtynsjnARM1BRTi9aTIU4NL3vTLRHuL0r5DYVcQlVR3Fr16ZvjuFyVlu32oal5lWouK+MAn/
+ KUfOFSaDyYw2c=
+X-Received: by 2002:a17:90b:4a41:b0:3bb:9565:8ba7 with SMTP id
+ 98e67ed59e1d1-3bb95658ca2mr2013749a91.30.1797871088491; 
+ Mon, 21 Dec 2026 08:38:08 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com
+ (2001-b011-2019-f1ff-b52f-fe05-2019-2640.dynamic-ip6.hinet.net.
+ [2001:b011:2019:f1ff:b52f:fe05:2019:2640])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb7415ffd7sm8249663a91.8.2026.12.21.08.38.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 08:38:08 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
+ Kyungmin Park <kyungmin.park@samsung.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Maxime Ripard <mripard@kernel.org>,
+ Douglas Anderson <dianders@chromium.org>,
+ Kaustabh Chakraborty <kauschluss@disroot.org>,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org
+Subject: [PATCH 0/2] drm/exynos: Fix runtime PM usage counter underflows
+Date: Tue, 22 Dec 2026 00:37:58 +0800
+Message-Id: <20261221163800.14863-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 6/9] drm/msm/hdmi: Add HDMI for Eliza SoC
-To: sashiko-reviews@lists.linux.dev,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
- <sashiko-outbox-281793@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <sashiko-outbox-281793@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,43 +95,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 21/12/2026 15:21, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] drm/msm/hdmi: early duplicate platform_set_drvdata() risks
->   phy UAF
+Two places where the FIMD and DECON drivers drop a runtime PM reference
+they do not hold.
 
-Ack, some stale code.
+Found with a Coccinelle script that checks runtime PM get/put balance on
+error paths.
 
-> - [Medium] drm/msm/hdmi: admits >340 MHz HDMI 2.0 modes without
->   scrambling/SCDC
+Yiwei Lin (2):
+  drm/exynos: fimd: Fix runtime PM usage counter underflow
+  drm/exynos: decon: Fix double disable on unbind
 
-I cannot address it, as I have no documentation about PHY and cannot
-even test it.
+ drivers/gpu/drm/exynos/exynos5433_drm_decon.c | 2 --
+ drivers/gpu/drm/exynos/exynos7_drm_decon.c    | 2 --
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c      | 4 ++--
+ 3 files changed, 2 insertions(+), 6 deletions(-)
 
-> - [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
->   false
+-- 
+2.34.1
 
-False positive, that was intentional. round rate is not possible when
-PHY is off.
-
-> - [Medium] drm/msm/hdmi: msm_hdmi_clk_reparent() ignores
->   clk_set_parent() error
-
-Not a problem, it's not fatal. Driver should proceed.
-
-> - [Low] drm/msm/hdmi: OPP ceiling checked before +1 Hz rounding and
->   wrong clock field
-
-Not a real issue, but I can improve the code.
-
-
-Best regards,
-Krzysztof
