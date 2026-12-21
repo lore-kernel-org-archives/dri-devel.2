@@ -2,84 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2270606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA84606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhnU74fV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4ZB730c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC28410EFA8;
-	Tue, 22 Dec 2026 08:34:47 +0000 (UTC)
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
- [209.85.218.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C3BEB10EA8C
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:19 +0000 (UTC)
-Received: by mail-ej1-f49.google.com with SMTP id
- a640c23a62f3a-c59a1620ef2so49967466b.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897138; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0EDF410F335;
+	Tue, 22 Dec 2026 08:34:48 +0000 (UTC)
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
+ [209.85.208.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D630D10E3E9
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:20 +0000 (UTC)
+Received: by mail-ed1-f48.google.com with SMTP id
+ 4fb4d7f45d1cf-6bb06dc1fd5so211156a12.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 15:52:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897139; cv=none;
  d=google.com; s=arc-20260327;
- b=hiz1jZTWt+IDjCQZqdhjnSyy1gtR1m+wDNPcIi5MGhw3/z+Ozp4M2/gguJhsD7BdFp
- 6CYENqSYSAOSc5Ks3WozPT6Oe2D6RWYayx2IGJHrL67Uy3bJjZ/P7oisMPxoLnn76weD
- QFP+kZ1nAMk1mZxTg0RTlWOyaTO/BpiYwedQyux2Krms+kL2FhGrEG0VrgHsUkDsZ3gO
- x3rJ7OEL4r5+YajBti+KmlTegIJ3lMIcO364J7s1DhtgqSDnitFxj+P6Khg3vQ/fBk52
- o8ITSD1jREKeOnTsn2GTFuSXht0mNYTgdhtAlCgNwslY+38H7vnpCmYF4ANtawsKGEP7
- 4Mew==
+ b=rH6NroYMwwggnPazgPo98WUgzA+pbKD9AS/yu478BXoeZgO3BrHEkZ5UUezrzVf1Xn
+ 9h6BmNYROxKyskQPqLa/luD2OLTmI9JMOFu8b+s3dASJ9y5iyM1ZGFI0N/T1kF0apVN/
+ vwWv2+pnv1bAMe6JORO/Kla4ADNYr8yf942JYS/0xyIRtOsrSNJCCR96XGeuNgVaHRpq
+ z76MAimILcMdoUJFhg9I40pudEj+CtXqmg6OTmtnknGTVkMmFKPJjU+Ig0oLVb2cJ3vC
+ K+fMHj/ROJefyfIQ38qSgnVRTH87oDKmT3Br8D+5ItJyACbkg+Z2rjoD50bzKPH2481z
+ CvRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=vZ0jkshqQQriZvTq4mOdl8IULLBoCXvlUuvUUkGyFhc=;
+ bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
  fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
- b=DiPuahMfDONjqvPF6qZBrusP8zc92/HZcXeJeB0n3xvGZp/y2fTnTt0AHsU1pmRzjn
- rX1VjxZnD51gLW8n7ezAMSFoR3oGb2BPZlNvFxNUBAvCOSrnny0VN8j6dXKdPdYjjMBT
- DtY13lwt5eozy6LeDkB4G62FC9ObNUe1TIZuXZQiOlHruyAQclCYqCC7tZBwHLTMfBUi
- nL5HM2iYADqGkPVZcoHZ4N0KeBDnB+3IgO1ltiXF3eIOEXQhYrx2CCR6bnCYJ2I7efk0
- qP416RpXNDmGZQY/3YZag/LDfJebX5q+kUT/F8cTNL6lh93BJ9JVCQYk2G2sDO73jR4C
- CpYg==; darn=lists.freedesktop.org
+ b=lhOGBEAlVXihA8sOdFytbmzEil2vRVoJ+MoYKjIHJ2qT66tP9IzswbNGr/Jn7tYoSj
+ TvA4NV8ORT9WQU3xY2pQThewDJLM2r44ykzgHI0DtiBEMMs0RGsQGLdV95OYcVIREy7h
+ PeDBcxnBWBwSd+Zpf9nXSm8zUAraetW7t8BRbcfwZAK60JSgotwnSsBfin3Nup9la3Bo
+ gDZvihCDDKjzUgZRFN3RHoBz5iSFpt0Ba2ojtQAl0xKS74lGBtbJT528K3d6PExCV9H6
+ nmmtiX6ZM+Rhn7VStBAQW9qdcEmD6l8shAmlNPr/e4brw0SlnJxYlu4Ip0K5IzHm6GI0
+ ZGbw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797897138; x=1798501938; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797897139; x=1798501939; darn=lists.freedesktop.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=vZ0jkshqQQriZvTq4mOdl8IULLBoCXvlUuvUUkGyFhc=;
- b=GhnU74fV8NcNYYawG1iCt6hs+cFXF7ssPA5L+WhINO5pZ7g3CwAy0pTq6sp2VVk9DX
- WxSYvG4hEH4QwW14UCT7TBqZODxbKK2DgjnHOZEzORXGY0vtg3s/9MolVaqVC/Z8+rhY
- Q8noqq8Urt/nL9lcCq3KvG3ZkGjs2W4dSVVdWMNh/pC4/rsNL0QJUQJS40r9y3Zs1q5/
- Unrac0AccYDf4N9NKn5bDE99FWK3chZU9EtMErjPSRgAIAHSzBHyEhCkSQ7La0g64UNm
- AyNne9tOnFql2dWiKEwNxrZZlFgq8kkczD/eJKFB6brlOKxgfQ135zmQg95tg8TxAb5E
- 3FzQ==
+ bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
+ b=a4ZB730cr6JMVVJwFQaSjCCNoDLfEfBKiPda9LGuVP2ciMkE8IdWnjPU9Yr5jtvOb7
+ uR2xgyyDJE8Roar+d3eHQfzG0qewx/Z0ly9to1dn69AsoF+dxOABK8IJ16aOyBYNJ151
+ YcLA5mcrLqymUIoHDNjjN+pMAUx8od5Amc2PW7f7tCVnheiXDV92hMj3wIcV2HsrBTmQ
+ w2ZwRhmDemk3L0+TO+V0Ojaykm7Ok/B4G0W/wl/tGIbieZHH1xOC2CWxb3UTwdG3W9Qf
+ SropFapTyjvZZLhcXBveVq9r9A5etAe3Y8+TRHvSi44SMyLMkaJmlMrq6fHbyd4YjInn
+ rVcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797897138; x=1798501938;
+ d=1e100.net; s=20260707; t=1797897139; x=1798501939;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=vZ0jkshqQQriZvTq4mOdl8IULLBoCXvlUuvUUkGyFhc=;
- b=EXlLQaaXrs426Oxp3ZGqEduyEnhhWYntU+s5x3kfsFgyhBMVP1YZQu1+kk5ioXIGyD
- RAXp8Pr1Vq+wNYjh+GFTJdE/M6sWsr5+nDie5ljUWzRQ7rZP+nw5Vc0kq4aV5omSokOE
- NfaxgTszpL7ogEtL19sAPX8l69iLDjHeAzCZmdafyLlM2g3F7WbNwNa1O/BESf/3sDuW
- xIptpcwCYQZ/PQbGFF1bta8XmsH2nVWB1YwF+T4uAY3QmFd1coZvylYENxyKUAV0mzQJ
- Qez7dr8d0Ft/2cnKqVQykEPaT3wnxzX4FnT3fJNXlurptmTDbqdkY9OPdIpZ6ZnN47UD
- QZ7A==
-X-Gm-Message-State: AB4q+uHVC4k/EcsYNDG9bAi2gz6ybeqKeAMd/KKfMltGFWgiZCBNPfn9
- IIaYDyKC1xKVvZOG1vf6bRam3XAA5NHx/3JDWoG/wH5bdjQM79x8X3c5KNaB8GcxH5ffeITKSfE
- L2I/l3xmHOywPpcoRbY1y9BWBWgO32mM=
-X-Gm-Gg: AZFdTZcou/RUQdr3xx3EAwxn/LTSNbaPvvgBaqGOeafNEpq3W3xbcw3d82FMdiCKfkS
- 54v0U3etiSCKRPexvp4QqHHs8VrjKFwWp85bSgiOLl5Ql0/k0R4SssqJQAsq0oqAAn6Ox6fy5n5
- d7pAmkwTcDaslHzwhFmdFK9YzUFMhq08W8xnytVsFmF0pGnSi+yFbtL2rtyjXP7ixKD6KNQByuS
- lQ1OMOU+z9G00eR6ixFmbuCJU5nLEmkoRzeBERxOvNS2myB4vhWJB5Zhs24zem9K8/7wH4WNO03
- 7BGZk9XaFcDsCfFWPCKprV5CTAhqywX1yaE3sRIMEyP6fQwAOPNhAMyxuqqeQVjzgrMLDSnJUjK
- tLxrDgOq2pR0TerNXvaLfPWmSOhLPsLXRT6AeiNqyoiB23pS46EM7CiejP68=
-X-Received: by 2002:a17:907:728b:b0:c55:dc4a:c2c8 with SMTP id
- a640c23a62f3a-c59ea8258b6mr5860466b.38.1797897138195; Mon, 21 Dec 2026
- 15:52:18 -0800 (PST)
+ bh=KbY08Lpl1MW4p+wSSDODk7JoPbYr1xi361tPzE/WEts=;
+ b=WZ5sMNU/1vyJciwm+GMuKDKOuIiHBSMSMbMzRbV6RRJ/DcJOuoFU4x7ozskGbS+cbC
+ 3CDw+UxjlX4Xp2lXjSZc70bNHQ20AEDWRueRnC6vFSpSSZkccicQPfNBzm8vqwWfvYPx
+ 45WcjWGcxg1PI3BOn6rc6HQId1gpJXpkopUlxYCAdLDEqPgBk1Swh5a3PmT7IaQOe9jE
+ KB4gTUumcA1pgqrxVkrEYRkajXuaCFYs2LbAJHqOrTt7e0ckazfbbwvYI7+MVr5c2zZq
+ hNFWVJ1T041bKhuHftdxbsvLdbjW2pkqB2WPY5irUQ81Dxbu/D2Lu2CJWlfnj83E7ewI
+ IC7A==
+X-Gm-Message-State: AB4q+uG17brf1Du5fKPNje17vna2CMnDB2ZdF0Y4CkW018MFRrMOj8mX
+ QXmBWEv8VMcI9YgdkW7uRF5sf8fvmbtmdmxsJZH3c3/KKeTRw2dk+nZKvy1OGEWJcvSRtFxiFZ5
+ uLU73DcHtBmmsu9KgpqAMchdQOz9VQp8=
+X-Gm-Gg: AZFdTZdl1643h4dIDXyIJyVna7Motzz92w7nE/Ui0d4kGyjK2UTh18vwqDTXFIxfww4
+ eYv7g4Y8xWR8U1SlHfAHB+KJbwy88KkBH64x7wpDWtikuG8BDPosDCynSKn3WaSL1VBj/PKQbAl
+ p3Af9XXlBk7Q5yeY+m6xPR/oGknbTWBWAZBQuOLVkicEEEWD0IPOIopzkbR/5WBcEfGr7UExpp1
+ 1znKpfwhVzcxFX3JmN9HYv9OLf4RrfyBuSQgf4/9jZKvY3CuBZz02vMICnVpy01OZvLtUVEc5Ph
+ wh0cz+6OV8koGsr6SVmn8d+ptwyFA1y2y0npisG4B9kzxuSiuUanrYltA3hEpcSvKZA46ZgS8Ng
+ 7F/DYBt2JakPl+TMyaOkPORpJhi/O69B9QT7Iagpv2pSWmV66XvYjTO3Ohwg=
+X-Received: by 2002:a05:6402:2106:b0:6cf:9d28:dd46 with SMTP id
+ 4fb4d7f45d1cf-6d2ffda378fmr121027a12.31.1797897139133; Mon, 21 Dec 2026
+ 15:52:19 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 21 Dec 2026 15:52:16 -0800
+ Mon, 21 Dec 2026 15:52:18 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:52:16 -0800
-X-Gm-Features: Aa3M54qeRw8l_EvdWkwVPQsLjyLNvg4h2Pm8XQDX8YjWGMlxNtOkpcnjqEXw124
-Message-ID: <CAG_2M598Psmyvdi85_rvv+DqfzuVPWCqeY-KefUJT7CBBapETA@mail.gmail.com>
-Subject: [RFC PATCH 05/13] drm/nouveau: extend GK107 engine state diagnostics
+Date: Mon, 21 Dec 2026 15:52:18 -0800
+X-Gm-Features: Aa3M54rribWnS7kjgas5bYsPEdbNqk8X8qZwPW1i6Goq9BYdsXI5UkRWe4-mNmE
+Message-ID: <CAG_2M58v-tyP=cmp+5TWVmm__x7v2S8f0F8gQ5BmLbV6=p77ew@mail.gmail.com>
+Subject: [RFC PATCH 06/13] drm/nouveau/instmem: verify resumed instance memory
+ contents
 To: nouveau@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
 Content-Type: text/plain; charset="UTF-8"
@@ -103,221 +104,133 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend paired snapshots with GPU engine and mapping state for
-correlation with rendering corruption after wake.
+Compare restored instance objects with saved bytes and record the
+results in the diagnostic snapshot.
 
 Signed-off-by: John Syne <john3909@gmail.com>
 ---
- .../drm/nouveau/nouveau_suspend_snapshot.c    | 156 +++++++++++++++++-
- 1 file changed, 148 insertions(+), 8 deletions(-)
+ .../drm/nouveau/nvkm/subdev/instmem/base.c    |  7 +++-
+ .../drm/nouveau/nvkm/subdev/instmem/nv04.c    | 33 ++++++++++++++++---
+ .../drm/nouveau/nvkm/subdev/instmem/priv.h    |  1 +
+ 3 files changed, 36 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-b/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-index 42c5e47..fc2dc31 100644
---- a/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
-@@ -8,6 +8,14 @@
- #include <core/subdev.h>
- #include <subdev/instmem.h>
- #include <subdev/ltc.h>
-+#include <subdev/fb.h>
-+#include <engine/disp.h>
-+#include <engine/fifo.h>
-+#include "nvkm/engine/gr/gf100.h"
-+#include "nvkm/engine/fifo/runl.h"
-+#include "nvkm/engine/fifo/runq.h"
-+#include "nvkm/engine/fifo/cgrp.h"
-+#include "nvkm/engine/disp/head.h"
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
+index 6b9ed61..9e5a63e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.c
+@@ -29,7 +29,7 @@
+  * instmem object base implementation
+  *****************************************************************************/
+ void
+-nvkm_instobj_load(struct nvkm_instobj *iobj)
++nvkm_instobj_restore(struct nvkm_instobj *iobj)
+ {
+ 	struct nvkm_memory *memory = &iobj->memory;
+ 	const u64 size = nvkm_memory_size(memory);
+@@ -43,7 +43,12 @@ nvkm_instobj_load(struct nvkm_instobj *iobj)
+ 		memcpy_toio(map, iobj->suspend, size);
+ 	}
+ 	nvkm_done(memory);
++}
 
- #include "nouveau_drv.h"
- #include "nouveau_uvmm.h"
-@@ -49,8 +57,10 @@ static const u32 gk107_registers[] = {
- 	0x400100, 0x400108, 0x400110, 0x400118, 0x40060c,
- 	0x400700, 0x400704, 0x400708, 0x404000, 0x404600,
- 	0x405840, 0x40601c, 0x407020, 0x408030, 0x408850,
--	0x408958, 0x409604, 0x409800, 0x409804, 0x409808,
-+	0x408958, 0x409604, 0x409614, 0x409800, 0x409804, 0x409808,
- 	0x40980c, 0x409810, 0x409814, 0x40981c, 0x409b00, 0x409c18,
-+	0x400500, 0x418880, 0x418888, 0x41888c, 0x418890, 0x418894,
-+	0x4188a4, 0x4188b4, 0x4188b8, 0x419cc0, 0x419eb4, 0x100800,
- 	/* Display configuration for head zero; other live heads below. */
- 	0x616548, 0x616588, 0x61658c, 0x616610, 0x616618,
- 	0x616620, 0x616624, 0x616798, 0x6167a4,
-@@ -124,6 +134,122 @@ snapshot_gpuva(struct nouveau_drm *drm, struct
-seq_buf *buf)
- 	mutex_unlock(&drm->clients_lock);
++void
++nvkm_instobj_load(struct nvkm_instobj *iobj)
++{
++	nvkm_instobj_restore(iobj);
+ 	kvfree(iobj->suspend);
+ 	iobj->suspend = NULL;
+ }
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+index 420d813..ff42b5f 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
+@@ -169,11 +169,31 @@ snapshot_saved(struct nvkm_instmem *imem, struct
+nvkm_instobj *iobj)
+ 		       nvkm_memory_addr(mem), size, crc32_le(0, iobj->suspend, size));
  }
 
 +static void
-+snapshot_memory(struct seq_buf *buf, const char *name, struct nvkm_memory *mem)
++snapshot_compare_bytes(struct nvkm_instmem *imem, struct nvkm_instobj *iobj,
++		       const u8 *actual, u64 offset, size_t len, u64 *differences)
 +{
-+	if (mem)
-+		seq_buf_printf(buf, "kernel-memory %s addr=%llx size=%llu\n",
-+			       name, nvkm_memory_addr(mem), nvkm_memory_size(mem));
-+}
++	const u8 *saved = (const u8 *)iobj->suspend + offset;
++	size_t i;
 +
-+static void
-+snapshot_graphics(struct nvkm_device *device, struct seq_buf *buf)
-+{
-+	struct gf100_gr *gr;
-+	unsigned int gpc, tpc, rop, i;
-+	static const u32 gpc_regs[] = {
-+		0x0420, 0x0434, 0x0438, 0x043c, 0x0824, 0x0900,
-+		0x0910, 0x0914, 0x0918, 0x1028, 0x2608, 0x2c90,
-+	};
-+	static const u32 tpc_regs[] = {
-+		0x005c, 0x0084, 0x0224, 0x0430, 0x048c, 0x0508, 0x0648, 0x0650,
-+	};
-+
-+	if (!device->gr || !device->gr->engine.subdev.use.enabled)
++	if (!memcmp(saved, actual, len))
 +		return;
-+	gr = gf100_gr(device->gr);
-+	seq_buf_printf(buf, "graphics gpcs=%u tpcs=%u rops=%u
-context-size=%u zcull-size=%u\n",
-+		       gr->gpc_nr, gr->tpc_total, gr->rop_nr, gr->size, gr->size_zcull);
-+	snapshot_memory(buf, "gr-pagepool", gr->pagepool);
-+	snapshot_memory(buf, "gr-bundle", gr->bundle_cb);
-+	snapshot_memory(buf, "gr-attribute", gr->attrib_cb);
-+	snapshot_memory(buf, "gr-unknown", gr->unknown);
-+	for (gpc = 0; gpc < gr->gpc_nr; gpc++) {
-+		seq_buf_printf(buf, "gpc %u tpcs=%u ppcs=%u mask=%x\n",
-+			       gpc, gr->tpc_nr[gpc], gr->ppc_nr[gpc], gr->ppc_mask[gpc]);
-+		for (i = 0; i < ARRAY_SIZE(gpc_regs); i++)
-+			snapshot_register(device, buf, GPC_UNIT(gpc, gpc_regs[i]));
-+		for (tpc = 0; tpc < gr->tpc_nr[gpc]; tpc++)
-+			for (i = 0; i < ARRAY_SIZE(tpc_regs); i++)
-+				snapshot_register(device, buf, TPC_UNIT(gpc, tpc, tpc_regs[i]));
-+	}
-+	for (rop = 0; rop < gr->rop_nr; rop++) {
-+		snapshot_register(device, buf, ROP_UNIT(rop, 0x070));
-+		snapshot_register(device, buf, ROP_UNIT(rop, 0x144));
-+	}
-+}
-+
-+static void
-+snapshot_fifo(struct nouveau_drm *drm, struct seq_buf *buf)
-+{
-+	struct nvkm_device *device = drm->nvkm;
-+	struct nvkm_fifo *fifo = device->fifo;
-+	struct nvkm_runl *runl;
-+	struct nvkm_runq *runq;
-+	unsigned int i;
-+
-+	if (!fifo || !fifo->engine.subdev.use.enabled)
-+		return;
-+	for (i = 0; i < min_t(unsigned int, drm->chan_total, 4096); i++)
-+		snapshot_register(device, buf, 0x800004 + i * 8);
-+
-+	nvkm_runq_foreach(runq, fifo) {
-+		snapshot_register(device, buf, 0x003080 + runq->id * 4);
-+		snapshot_register(device, buf, 0x002390 + runq->id * 4);
-+		snapshot_register(device, buf, 0x040120 + runq->id * 0x2000);
-+		snapshot_register(device, buf, 0x040148 + runq->id * 0x2000);
-+		snapshot_register(device, buf, 0x04014c + runq->id * 0x2000);
-+	}
-+	nvkm_runl_foreach(runl, fifo) {
-+		struct nvkm_engn *engn;
-+		struct nvkm_cgrp *cgrp;
-+
-+		mutex_lock(&runl->mutex);
-+		seq_buf_printf(buf, "runlist %d channels=%d groups=%d blocked=%d
-offset=%u changed=%d\n",
-+			       runl->id, runl->chan_nr, runl->cgrp_nr,
-+			       runl->blocked, runl->offset, atomic_read(&runl->changed));
-+		snapshot_register(device, buf, 0x002284 + runl->id * 8);
-+		nvkm_runl_foreach_engn(engn, runl) {
-+			if (engn->engine->subdev.type != NVKM_ENGINE_SW)
-+				snapshot_register(device, buf, 0x002640 + engn->id * 8);
-+		}
-+		nvkm_runl_foreach_cgrp(cgrp, runl) {
-+			struct nvkm_chan *chan;
-+
-+			seq_buf_printf(buf, "group %d:%d channels=%d recovery=%d name=%s\n",
-+				       runl->id, cgrp->id, cgrp->chan_nr, atomic_read(&cgrp->rc),
-cgrp->name);
-+			nvkm_cgrp_foreach_chan(chan, cgrp)
-+				seq_buf_printf(buf, "channel %d:%d runq=%d inst=%llx userd=%llx
-blocked=%d errored=%d name=%s\n",
-+					       runl->id, chan->id, chan->runq,
-+					       chan->inst ? chan->inst->addr : 0,
-+					       chan->userd.mem ? nvkm_memory_addr(chan->userd.mem) +
-chan->userd.base : 0,
-+					       atomic_read(&chan->blocked), atomic_read(&chan->errored),
-chan->name);
-+		}
-+		mutex_unlock(&runl->mutex);
-+	}
-+}
-+
-+static void
-+snapshot_display(struct nvkm_device *device, struct seq_buf *buf)
-+{
-+	struct nvkm_head *head;
-+	static const u32 head_regs[] = {
-+		0x616548, 0x616588, 0x61658c, 0x616610, 0x616618,
-+		0x616620, 0x616624, 0x616798, 0x6167a4,
-+	};
-+	unsigned int i;
-+
-+	if (!device->disp || !device->disp->engine.subdev.use.enabled)
-+		return;
-+	list_for_each_entry(head, &device->disp->heads, head) {
-+		seq_buf_printf(buf, "head %d htotal=%u vtotal=%u hz=%u depth=%u\n",
-+			       head->id, head->arm.htotal, head->arm.vtotal,
-+			       head->arm.hz, head->arm.or.depth);
-+		for (i = 0; i < ARRAY_SIZE(head_regs); i++)
-+			snapshot_register(device, buf, head_regs[i] + head->id * 0x800);
++	for (i = 0; i < len; i++) {
++		if (saved[i] == actual[i])
++			continue;
++		if (*differences < 16)
++			seq_buf_printf(imem->snapshot,
++				       "inst-byte %016llx %llx saved=%02x restored=%02x\n",
++				       nvkm_memory_addr(&iobj->memory), offset + i, saved[i], actual[i]);
++		(*differences)++;
 +	}
 +}
 +
  static void
- snapshot_live(struct nouveau_drm *drm, struct seq_buf *buf)
+ snapshot_load(struct nvkm_instmem *imem, struct nvkm_instobj *iobj)
  {
-@@ -132,6 +258,8 @@ snapshot_live(struct nouveau_drm *drm, struct seq_buf *buf)
- 	struct nvkm_subdev *subdev;
- 	struct nvkm_ltc *ltc = device->ltc;
- 	u32 i, val;
-+	bool gr_enabled = device->gr && device->gr->engine.subdev.use.enabled;
-+	bool fifo_enabled = device->fifo && device->fifo->engine.subdev.use.enabled;
-
- 	seq_buf_printf(buf, "device chipset=%x revision=%x pci_power=%d
-bus_master=%u\n",
- 		       device->chipset, device->chiprev, pdev->current_state,
-pdev->is_busmaster);
-@@ -141,14 +269,26 @@ snapshot_live(struct nouveau_drm *drm, struct
-seq_buf *buf)
-
- 		seq_buf_printf(buf, "pci %03x %08x status=%d\n", i, val, ret);
+ 	struct nvkm_memory *mem = &iobj->memory;
+-	u64 size = nvkm_memory_size(mem), offset;
++	u64 size = nvkm_memory_size(mem), offset, differences = 0;
+ 	u32 expected, actual = 0;
+ 	u8 bytes[256];
+ 	void __iomem *map;
+@@ -183,7 +203,7 @@ snapshot_load(struct nvkm_instmem *imem, struct
+nvkm_instobj *iobj)
+ 		return;
  	}
--	for (i = 0; i < ARRAY_SIZE(gk107_registers); i++)
--		snapshot_register(device, buf, gk107_registers[i]);
-+	for (i = 0; i < ARRAY_SIZE(gk107_registers); i++) {
-+		u32 addr = gk107_registers[i];
+ 	expected = crc32_le(0, iobj->suspend, size);
+-	nvkm_instobj_load(iobj);
++	nvkm_instobj_restore(iobj);
 
--	/* Kepler has a 4096-entry PFIFO channel control table. The
--	 * second word is explicitly read/modified/written by the driver.
--	 */
--	for (i = 0; i < min_t(unsigned int, drm->chan_total, 4096); i++)
--		snapshot_register(device, buf, 0x800004 + i * 8);
-+		if (addr >= 0x400000 && addr < 0x600000 && !gr_enabled)
-+			continue;
-+		if (addr >= 0x002000 && addr < 0x003000 && !fifo_enabled)
-+			continue;
-+		if (addr >= 0x600000)
-+			continue; /* Display heads are captured individually below. */
-+		snapshot_register(device, buf, addr);
-+	}
-+	snapshot_graphics(device, buf);
-+	snapshot_fifo(drm, buf);
-+	snapshot_display(device, buf);
-+	if (device->fb) {
-+		snapshot_memory(buf, "fb-mmu-read", device->fb->mmu_rd);
-+		snapshot_memory(buf, "fb-mmu-write", device->fb->mmu_wr);
-+		seq_buf_printf(buf, "fb page=%u flush-page=%llx\n", device->fb->page,
-+			       (u64)device->fb->sysmem.flush_page_addr);
-+	}
+ 	/* Read back the restored object after nvkm_done() flushed the writes. */
+ 	map = nvkm_kmap(mem);
+@@ -193,17 +213,22 @@ snapshot_load(struct nvkm_instmem *imem, struct
+nvkm_instobj *iobj)
 
- 	list_for_each_entry(subdev, &device->subdev, head)
- 		seq_buf_printf(buf, "subdev %s enabled=%u initialized=%u references=%u\n",
+ 			memcpy_fromio(bytes, map + offset, len);
+ 			actual = crc32_le(actual, bytes, len);
++			snapshot_compare_bytes(imem, iobj, bytes, offset, len, &differences);
+ 		}
+ 	} else {
+ 		for (offset = 0; offset < size; offset += sizeof(u32)) {
+ 			u32 word = nvkm_ro32(mem, offset);
+
+ 			actual = crc32_le(actual, &word, sizeof(word));
++			snapshot_compare_bytes(imem, iobj, (const u8 *)&word, offset,
+sizeof(word), &differences);
+ 		}
+ 	}
+ 	nvkm_done(mem);
+-	seq_buf_printf(imem->snapshot, "inst %016llx size=%llu crc=%08x
+expected=%08x match=%u\n",
+-		       nvkm_memory_addr(mem), size, actual, expected, actual == expected);
++	seq_buf_printf(imem->snapshot,
++		       "inst %016llx size=%llu crc=%08x expected=%08x match=%u
+differences=%llu\n",
++		       nvkm_memory_addr(mem), size, actual, expected, differences
+== 0, differences);
++	kvfree(iobj->suspend);
++	iobj->suspend = NULL;
+ }
+
+ void
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
+b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
+index b423f01..175e56b 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/priv.h
+@@ -51,5 +51,6 @@ void nvkm_instobj_ctor(const struct nvkm_memory_func *func,
+ 		       struct nvkm_instmem *, struct nvkm_instobj *);
+ void nvkm_instobj_dtor(struct nvkm_instmem *, struct nvkm_instobj *);
+ int nvkm_instobj_save(struct nvkm_instobj *);
++void nvkm_instobj_restore(struct nvkm_instobj *);
+ void nvkm_instobj_load(struct nvkm_instobj *);
+ #endif
 -- 
 2.55.0
