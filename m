@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D118F606AB01
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DA3606A629
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNRHFVes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up5XWYmZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4074410F9B1;
-	Mon, 21 Dec 2026 18:48:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9558110F999;
- Mon, 21 Dec 2026 18:48:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1519E10E3E1;
+	Mon, 21 Dec 2026 19:12:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7EF510E3E1;
+ Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6E28860F07;
- Mon, 21 Dec 2026 18:48:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076AB1F000D9;
- Mon, 21 Dec 2026 18:48:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 838E940E48;
+ Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C36B1F000DE;
+ Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797878902;
- bh=NV1+BgBtqgUsxLgKhWMNm8Ja326hNIjtNtLcKS1s2y0=;
+ s=k20260515; t=1797880368;
+ bh=TqJU+fqVxoTHCepKdQXYm71+Ltg8sTwZTJp3ZOM3U44=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=NNRHFVeslvn2zXrApl3wKSlGLjhN2odajdcDUmHpeJTXMAkIYgkfmQYlX7SlpU2lc
- KmI0s/M2BxEXUEkqktw+yPrjcMDOdspGoP50EkL5dHwfBbRmPGkW+JIk0QmUGCypJ6
- ced3kusCwI3dFyypkbB9eA3Wx0xkPDL6F+Kv7p6akkYihKYXFCrw0CjVRlMZzPIoSu
- q0+IOg0xxrkCTHSwkWb/6gWjN4QnK/1uKbXZWjt4nYhM895+q6bfJLzpeMQQ+uQdTB
- gmpu6OJpAJUd2NFZPLbYEVp7wr1YG2DW2Qo4mwfmoO1Oj36uvHFACMdVHOh71jsqBu
- HVfYt4ZQdDp0A==
-Message-ID: <sashiko-outbox-282565@kernel.org>
+ b=Up5XWYmZ6Vj5sqmXTHyAz5JWuP3nJx3yhMcnqZIIGEqyLdD2DTKprLhJOLx0fuKq1
+ +0eZUvYJf7vnYhrgxajiHQfbBIe+LW1xrAqb+npeT4Ty00tYITss1sLORPwsYvvz6M
+ mgCq6NR/xMU6As9UVH4X+y87wQF1IaeMOmGYPVO+YlByO4+ORi4QnK5K/gUP9ZnzVE
+ GQbCbuMkHnu2FVelHoB7IIaG3VoMmMiZhYqIdZW7WEoDuanXyxqy+wAnnwRk74GT4Q
+ WDzO23JKvjEhnfvGPI6VtEZHqXLtM8PKf6/3uoO5c3x9QleKxVDi/YJCgA0iDXeW+x
+ Xyhd09yuB/7JA==
+Message-ID: <sashiko-outbox-282753@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] drm/amd/display: Update HDMI link rate and
- DSC handling for DCN60
+Subject: Re: [PATCH AUTOSEL 7.3] drm/amd/display: pull colorops into state
+ when recreating a plane
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221171316.1184659-494-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-711-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-494-sashal@kernel.org>
+ <20261221171316.1184659-711-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:48:21 +0000
+Date: Mon, 21 Dec 2026 19:12:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,115 +55,78 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/amd/display: double-counted dsc_padding on DCN60 ODM DSC
-  updates
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] drm/amd/display: invalid downcast in dsc401_validate_stream()
-  [1]
+- [High] drm/amd/display: colorop pull in dm_update_plane_state() breaks
+  cursor check
 --
 
-commit 0043191cd0564b5e48e72644a08e0cab11dd0cfb
-Author: Relja Vojvodic <Relja.Vojvodic@amd.com>
+commit cec948083510a0608bb9d3754e50ef1956d11126
+Author: Harry Wentland <harry.wentland@amd.com>
 
-drm/amd/display: Update HDMI link rate and DSC handling for DCN60
+drm/amd/display: pull colorops into state when recreating a plane
 
-This commit adds 16 and 20 Gbps HDMI FRL link rate cases, updates DCN60
-DSC max_image_width and slice_width calculations, switches DCN60 HPO FRL
-stream attribute programming to the DCN401 helper, and honors
-skip_detection_link_training for HDMI FRL detection.
+This commit calls drm_atomic_add_affected_colorops() in
+dm_update_plane_state() when recreating a plane with an active
+color_pipeline, so the plane's colorop states are present in the commit
+when fill_dc_plane_attributes() re-derives the DC color pipeline.
 
-[ ... ]
+Link: https://patch.msgid.link/20260825153539.213495-1-harry.wentland@amd.c=
+om
 
-> diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c b/drive=
-rs/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-> index 0cfedd4268c67..5bb4ed1d1ba73 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-> +++ b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-> @@ -60,7 +60,7 @@ void dsc60_construct(struct dcn60_dsc *dsc,
->  	dsc->dsc_shift =3D dsc_shift;
->  	dsc->dsc_mask =3D dsc_mask;
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 3ca3af44cd7f3..efd50296863e6 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> @@ -6062,6 +6062,19 @@ static int dm_update_plane_state(struct dc *dc,
+>  		if (ret)
+>  			goto out;
 > =20
-> -	dsc->max_image_width =3D 5184;
-> +	dsc->max_image_width =3D 5760;
->  }
-> =20
->  static void dsc60_init_reg_values(struct dsc60_reg_values *reg_vals)
+> +		/*
+> +		 * Recreating the plane re-derives its DC color pipeline from the
+> +		 * colorop states in this commit. Pull the plane's colorops in so
+> +		 * the derivation sees the current pipeline; otherwise every stage
+> +		 * silently defaults to bypass (dropping YUV->RGB, shaper, 3D LUT
+> +		 * and regamma) when userspace didn't touch color in this commit.
+> +		 */
+> +		if (new_plane_state->color_pipeline) {
+> +			ret =3D drm_atomic_add_affected_colorops(state, plane);
+> +			if (ret)
+> +				goto out;
+> +		}
 
 [Severity: High]
-This problem wasn't introduced by this patch, but does
-dsc401_validate_stream() [1] ever see this updated max_image_width
-value on DCN60?
+Can pulling colorops into state here break the cursor mode check in
+amdgpu_dm_atomic_check()?
 
-dcn60_dsc_funcs wires .dsc_validate_stream to dsc401_validate_stream(),
-which downcasts the struct dcn60_dsc instance via TO_DCN401_DSC().
-Because dcn60_dsc embeds a larger dsc60_reg_values member than
-dcn401_dsc, max_image_width sits at a different offset.
+amdgpu_dm_atomic_check() calls amdgpu_dm_crtc_get_cursor_mode() both
+before and after dm_update_plane_state(). Inside it,
+dm_plane_color_pipeline_active() only inspects colorops already attached
+to state.
 
-As a result, dsc401_validate_stream() reads zero-initialized padding
-instead of 5760, so the pic_width > max_image_width check unconditionally
-fails and prevents DSC modes from being enabled on DCN60.
+On a non-modeset commit that recreates a full-CRTC unscaled RGB plane
+with an active color pipeline and a cursor enabled (such as a zpos
+change without colorop properties), the first call misses the colorops
+and picks DM_CURSOR_NATIVE_MODE.
 
-> @@ -181,7 +181,7 @@ static bool dsc60_prepare_config(const struct dsc_con=
-fig *dsc_cfg, struct dsc60_
-> =20
->  	// TODO: in addition to validating slice height (pic height must be div=
-isible by slice height),
->  	// see what happens when the same condition doesn't apply for slice_wid=
-th/pic_width.
-> -	dsc_reg_vals->pps.slice_width =3D (u16)(dsc_cfg->pic_width / dsc_cfg->d=
-c_dsc_cfg.num_slices_h);
-> +	dsc_reg_vals->pps.slice_width =3D (u16)((dsc_cfg->pic_width + dsc_cfg->=
-dsc_padding + dsc_cfg->dc_dsc_cfg.num_slices_h - 1) / dsc_cfg->dc_dsc_cfg.n=
-um_slices_h);
->  	dsc_reg_vals->pps.slice_height =3D (u16)(dsc_cfg->pic_height / dsc_cfg-=
->dc_dsc_cfg.num_slices_v);
-> =20
->  	ASSERT(dsc_reg_vals->pps.slice_height * dsc_cfg->dc_dsc_cfg.num_slices_=
-v =3D=3D dsc_cfg->pic_height);
+dm_update_plane_state() then adds the active colorops to state, so the
+post-update check sees DM_CURSOR_OVERLAY_MODE is required and rejects
+the valid commit with -EINVAL.
 
-[Severity: Medium]
-Can adding dsc_cfg->dsc_padding here double-count dsc_hactive_padding on
-DCN60 ODM updates?
+In addition, if userspace bypasses one of two active colorops while
+leaving the other untouched, the first call demotes cursor_mode to
+DM_CURSOR_NATIVE_MODE and the second returns early, silently committing
+a native cursor over an active color pipeline.
 
-On DCN60, dcn50_program_front_end_for_ctx() unconditionally runs the
-block-sequence path, reaching hwss_dsc_calculate_and_set_config() via
-dcn401_update_odm_sequence() -> dcn401_add_dsc_sequence_for_odm_change(),
-which passes dsc_hactive_padding in both pic_width and dsc_padding:
-
-drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c:hwss_dsc_calculate_an=
-d_set_config() {
-	...
-	dsc_cfg.pic_width =3D (stream->timing.h_addressable + top_pipe->dsc_paddin=
-g_params.dsc_hactive_padding +
-			stream->timing.h_border_left + stream->timing.h_border_right) / opp_cnt;
-	...
-	dsc_cfg.dc_dsc_cfg.num_slices_h /=3D opp_cnt;
-	dsc_cfg.dsc_padding =3D top_pipe->dsc_padding_params.dsc_hactive_padding;
-
-	/* Set DSC configuration */
-	if (dsc->funcs->dsc_set_config)
-		dsc->funcs->dsc_set_config(dsc, &dsc_cfg,
-			&params->dsc_calculate_and_set_config_params.dsc_optc_cfg);
-}
-
-Whenever dsc_hactive_padding is non-zero during an ODM update,
-slice_width is inflated by the extra undivided padding.  This causes
-DSCC_PPS_CONFIG3.SLICE_WIDTH and dsc_optc_cfg.slice_width to mismatch
-PIC_WIDTH and the PPS sent to the sink, corrupting compressed output.
-
-Setting dsc_cfg.dsc_padding =3D 0 in hwss_dsc_calculate_and_set_config()
-would match the other dsc_set_config() callers.
-
-[1] https://sashiko.dev/#/bug/linux-ecda8c3d-89f6-4218-998f-202b2fbfdab4
+Pulling affected colorops into state before the initial
+amdgpu_dm_crtc_get_cursor_mode() call would keep both checks consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-494-sashal@kernel.org?part=3D1
+659-711-sashal@kernel.org?part=3D1
