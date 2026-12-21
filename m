@@ -2,134 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8ECE606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED25606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jyoWbhFw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QgdvYHMR
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eLY9UU/X;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RjJ7dS7Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 246A110F34C;
-	Mon, 21 Dec 2026 09:15:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2331910F387;
+	Mon, 21 Dec 2026 09:15:27 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C90E610F25A
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:14:57 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0AD2110F284
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:15 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL7pVb04038511
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:14:57 GMT
+ 6BL7p49l2421049
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 9tD/y+H+EMkxT6M8OsjaIEiAKH8DpEvyjhiH4MCBMQs=; b=jyoWbhFwfITzvlm0
- CNVNnhJ1wo2orqU2fmwlpPG4yCA8CE1VtIWCDfX/LfcVp1VM35zDvG8K951I6EvE
- fgX4gZuTFNjqhf5CqVqGNXbsWWoKY5KNYiCkWV+9KI48CyIlzJWSTKaymlP48/pa
- hZRrIFb+B8Xtg4vzapPHQoH0obAghCZ+ckqUAOKnQnMvqETHK1sSHQpSeOlyvYWa
- 2GNuPAZ/CAdspNPfXxafCyS3mfJ8sRB+mgwbYGchpzBmka0yjPf5dEWru86azJOc
- s4tUQoieqJGg8gLlFU6Jrd9FEu91F5M1VmiN453Gt23tUvjGCavEEYLzrKb1nwRW
- 4uXaew==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
- [209.85.214.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk3k5d00-1
+ 6akUJ5bGNZa5fbrIffI+QB85sjS0738eFDX4SLXW/mc=; b=eLY9UU/XxcCharKn
+ NJJCwLUZFNg+zcc0kt6YZukjW7FRklZZFr6E0055By3zGMNFTB+mvH1vxmGJDzox
+ 53JBBiJdSFmY3LbuaMTH3RqQlwpTie0nsCDdF1QxdegGlOJXQxz+bt4dZa3sE205
+ snWe1c13LH4Ymd25wJsNycuvgtJ3LqMSeVDNFWbiJHiqmeVQRw5Ecg2kjwnw6HRU
+ MPCy7pbmcHSDC+SEre5W6TBexJvpz0QSCrwHEzBvCzmJ/HQUHGwsir6xMrLZAyEc
+ 8oHotLqN1JGkrpH+iW+mq5OzZxtZiRDX8n0YbpL+pUZGXYdgmRwutXcN09yzyspB
+ to4WMA==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3jrhqr-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:14:57 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id
- d9443c01a7336-2f72c98ec39so6265505ad.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:14:57 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 09:15:14 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-92494a6bb50so1419146d6.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 01:15:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797844497; x=1798449297;
+ d=oss.qualcomm.com; s=google; t=1797844514; x=1798449314;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9tD/y+H+EMkxT6M8OsjaIEiAKH8DpEvyjhiH4MCBMQs=;
- b=QgdvYHMRC06+qpxUumII3niKxwiO7xKcvT+zzprz//+9dndPYUopAG0sk1pcKgWJiP
- e19j9HaKnxJtHYhMYfMOMXZ7jE6SO4s2VIhhRJyC4Kf//FuHRMkNNWKcRbQeVThTqWST
- VntWK/YosX/+3940LYXLUFd7/Zoo5U0vdUHUyyomJvapgNISGg9sYlIoB8gYDHZouR+W
- 5YRWW1VawWi8hkowtGyQtWcgKHre14dTjBHdRsHMCLCl/4Fv733LFuL9QTkZ1J0Vk4fV
- tcdhTLRsq6d+ygzZ2CDPhhOAhdIadoCxzf+qb35hGs6nM2u1EA3OPDN0OsXlirJti+Wx
- boYQ==
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=6akUJ5bGNZa5fbrIffI+QB85sjS0738eFDX4SLXW/mc=;
+ b=RjJ7dS7Qtwdf552MQFuSy2ix+WJYf7SLkbouzOAd/+G4FMNAc8Z5lK17oVy0+kVwQJ
+ zs5OAMw5Lhby/95oH8v4vz7rYxtd/6wGRNAS3M82cBt4RukCa9cNdaia95PSr+1E6jmW
+ awRACXSW/vPjHjfxMDcOw5n+6NmOSb/EJUt49Rnesb4LRHGP+0lF2VqrGSezVR/8lqD8
+ UB0c++WIsFV3/lo4i3J6hLcz9b+lJ/jn294T1z6q0rEvu8CjesnHclFngoE9WVU/Ljyi
+ 3ojRnhsU4BfSnVkBamPv6SgMmjuHgN+k95FRvojGDeTx+Kq42zrr6KV3keaSckxj+o3R
+ M6Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797844497; x=1798449297;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9tD/y+H+EMkxT6M8OsjaIEiAKH8DpEvyjhiH4MCBMQs=;
- b=w/6sX8zXIx84KdxlMSoY6Vnm/tSmkR+mNNe+kGF6ZC/iP5Hvqv4qWQuwlYIbesAtuq
- SDs9ytMZEGMeOA2voivyKZ6Fla7l697wEIky7qdyRGM1TKPeyZ/5chp/7u4UsDJ00qWG
- tMsoTUKR7pmGBVmEAGLc6oJGr50bn8mpJdXdDkSXGYNqJqgOjAZmNdxqV0VM10ZJxBNC
- V9QEElZ33PGJn1pOP/WPuAc/RRmosmMRK5iAxLBRCM1Ar3rQaOnWJMwV4WsOfmE5B6aB
- 0O21q6D773MuTNx/xRJa9INqvaPKqx7g+gdsnevWeQaxDRuvPQg2GAlaENHYglV4hkzX
- 5ypA==
+ d=1e100.net; s=20260707; t=1797844514; x=1798449314;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6akUJ5bGNZa5fbrIffI+QB85sjS0738eFDX4SLXW/mc=;
+ b=NWx7WEHTO3BsZ+k1rprYl97AQDnEmCPKR/9ZnUIm4brwMTkwEAfZpBM3PXhZwBqpBi
+ WV2qk9NSM0J7suEevqJnwUirCDNUKlWm2WfpWQU+VkBcymyIToBumFUeuICKqeMq7bnn
+ cTtX9rf/AX0Xg6sr3H0z/qZvEk//ks+yBsqUrDzCjcJVYGkjmxsSpvnDNXUecXujGyls
+ O6BHBckwiUloacW5jBakmR3xgxF/gdag3nM5eu2U0ayjArqhvCgFo/js13sVOSAF7ukN
+ pGxV0ST8PxcERnWqLtYockKppNTDhUl+yefYeakkCQgAt4jXxZBsnHfr6YEKxf1t/YgO
+ 1oqQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHAuJm131YoKczYu/9JxLsPCnopy1sG5IBzj1QqYDcsu8D4hbFszZmnRv6x6sGaV6HAaN3DYzlJb3c=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHOPZu+qrx+dcuvg3o5Nci+Dz9BcVTwt79GhIUfr0Ys+jFnfOF7
- QFuAFFHEOtm0EZ2xzIHZIYga271bFde6DVgKAWnokuFveUEVtrfEnDgf+Kz+sBT16U13w8SipdE
- /fiIRbICuOBa8xoikOerO8nTVjDgXWFfvs21uLH1+nDtCINgReIjT2SkWzFcMN1WrwfGIF+k=
-X-Gm-Gg: AZFdTZef9WrdbNe17PJoDwKTwSbO6SWnBe4qn1feMCP7GcWCdorCmp5SjMY3RuTKfGh
- BEhJiubIe+fyJyDxI6nOxolmb3a0CYPC4AFe6FFD0pNHeumrEfaVK+kS4zxmttHHyizbtOnjBlv
- Vv3k1RDHDmW799raa0y1V2qiCSe/lq7a9Go5Rj4eBW16yr8QdpBIDyQ7mdoISF52ogN2TPj/fwv
- U2eWWB/PTyhs+tn7B2d3LORzgOlM5ExEttAvQsIkq7hbTDXnxZIh/eUziDGOOws1prll3VwPEym
- BtUsL29yEJ9g9Q7eQSQZgNxGrKoliVO+DcLofYENWVmkDTdPe7qjCTOEwEAdaTOqYjQwJozFaHU
- N1kLY4TxxoIoseSZNUjTllGOC3rRTOcD1yGfdiv/xCkpFIRW/zY2DWjI3OR9uL8rzO1BrjILGZX
- /pO2rS75e/wh8PF36QCNpdofu8a0r1IjK3oUIn
-X-Received: by 2002:a17:902:ea01:b0:2f1:9311:2da5 with SMTP id
- d9443c01a7336-2f590f21d80mr52808375ad.45.1797844496441; 
- Mon, 21 Dec 2026 01:14:56 -0800 (PST)
-X-Received: by 2002:a17:902:ea01:b0:2f1:9311:2da5 with SMTP id
- d9443c01a7336-2f590f21d80mr52808105ad.45.1797844495941; 
- Mon, 21 Dec 2026 01:14:55 -0800 (PST)
-Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com.
- [199.106.103.254]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626cba8sm5099115b3a.35.2026.12.21.01.14.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 01:14:55 -0800 (PST)
-From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, konradybcio@kernel.org,
- akhilpo@oss.qualcomm.com, jordan@cosmicpenguin.net, antomani103@gmail.com
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, yuanjie.yang@oss.qualcomm.com,
- tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org
-Subject: [PATCH v3 8/9] drm/msm/a6xx: clear the GMU TCM retention on destroy
-Date: Mon, 21 Dec 2026 17:11:36 +0800
-Message-ID: <20261221-dpu_unbind_rebind_display-v3-8-edc3853202f8@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
-References: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
+ AL+hErERIbpnZmcmx8FB7hSit4xFKnf60Lhkk1eDcAIuxfE0LIxivhSLUfqCvLEisti36B/qK+o5T9pnoF4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEhmPkTX9LR24DjXSglxCQ3XUqQidzVRqRS3swQ//7JFcA6cOPP
+ Lz938L/4hy6SfXkFyXqO5ImLNyUFbVyfVQq4/arHOeC7fjh++4L6StgvKjJw34NhFODVWsebLhy
+ QbyJYaI4XuX89qaBFHvKrgTaXx6S3Kc/d53eRc7plRnxt9mqkZoKvIS80ly2JRkKSu0dIeCE=
+X-Gm-Gg: AZFdTZczf5Rq/PYSaLB1xf1BMu8xW0arMBeVvVjf/Md4cZBneYqoUaU46IHtnl0BTam
+ Jr5NNq0ScEqCK8TD5iP3prZt0RAcdgMe0XSwbm7SQw9Bx9MG8bxKj2QprYg3Y9omch0jvMn+Xp7
+ dSgkRltYeQrYPdh0f0RqMMHeZLeKzmjYFBYpVIaoFvK/Vx5poeK6x+Gq7xgX4cZ19lQp9Y8TQz5
+ 9NYs8mT/NiNBJJcmZzn+2KmwiW+ic54UY7xv6rqB8u8lu9vUbIc+tqgcxfM8/hat31XASKHlDp0
+ yEcCwjl3/YASn7SNUhT0qmIQXCBKLT/2wH5l4l36VNXtts9sCVw911SYC8GIWteuV52XFMcewQ/
+ 70DT6xtkV6mVMQcxTgUrIzXjr3vjPzL/j5sIWRDDol46fwgPVL55paZQLuO6F3C2u31lMeCexkM
+ DTUasGTg==
+X-Received: by 2002:ad4:5f89:0:b0:924:9470:5929 with SMTP id
+ 6a1803df08f44-92494705a5emr35480326d6.0.1797844513502; 
+ Mon, 21 Dec 2026 01:15:13 -0800 (PST)
+X-Received: by 2002:ad4:5f89:0:b0:924:9470:5929 with SMTP id
+ 6a1803df08f44-92494705a5emr35479026d6.0.1797844512725; 
+ Mon, 21 Dec 2026 01:15:12 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6d05609ad59sm764591a12.16.2026.12.21.01.15.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 01:15:10 -0800 (PST)
+Message-ID: <85434ac2-1f64-4539-a7ba-a1ffee82d2d1@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 10:15:04 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX2wcMX0WVsu16
- dslTCk65tWPZ7t4Wf4d10PeL0DS+nyVuBZ+MX2x9s6qwL86jjKAA6Jug0aiCZauO2zvM9uuGDlZ
- rX4jdE7aVAzd9mREpcdAbqSV1UXFmEo=
-X-Authority-Analysis: v=2.4 cv=c7Q+0h9l c=1 sm=1 tr=0 ts=6b28ee11 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 57/70] arm64: dts: qcom: sdm660: use the SDM660 GPU
+ bandwidth
+To: dmitry.baryshkov@oss.qualcomm.com,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Jon Hunter <jonathanh@nvidia.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Robert Marko <robimarko@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
+ Yassine Oudjana <y.oudjana@protonmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ mfd@lists.linux.dev, linux-clk@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: C0OoObJpARx92yObkTWf78AAVpdBGEDI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX7jD0nyXa5Pqn
+ lBWyAuTJa5Vu12UuSb8TVTutAaxQGzIe9tkan3Cxavd0VBnWEqZJF9W7czsmJM5trsl/riVjsmK
+ Rg+Mv3wRUYqjFURWjV2jo1yKRCAUQZ4=
+X-Authority-Analysis: v=2.4 cv=PuoG/AM3 c=1 sm=1 tr=0 ts=6b28ee22 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=2aEz2wFtjhfY9F7XtvgA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: qKODr0-HRQDaCZ_x7JaXZPCBqjjYfjNX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX0AyJ3MXtoLqw
- YQrX0LphVtlh3BIsULUkzrHV44EcwnhizjLaGd3ChVVfFS2P0j3nRtmSl9WvVi/lpmBXkRrNxCU
- 0wE9qahUHjdYqJ9rnktzK9uCWevmX5tFCh2mZ1HQMr5VguGhkymnIRIrgmPV8c9So48sTlhjjq4
- xHLpLtllCKg5g2c2FzyoyZ0lWQJfa0WDIKDxJYXamIv6NB0xbFfiV2fWiI2ehImykuaJ79RGQAj
- DvDjXxA4Ii1ptTTXVeZVE5HeKMVkxlBlrSP0wyipz+iLaf+Csg97ITyW9eit5tauzRH0vYHlAJ6
- E1Qhq+vjhwqW2+pxYg6zh413MOmAQ/GCjKmUsrn0Z2wRDhosWrl4CiPFjiXMQyYu1/SdYSwrUcA
- 6QbIk5HKTBzzcGtkoZMctV2SNT5/WGB12BX/2ezAH30fO45JBNp5CqAIEAS1TKi3mcTI/840ONm
- oiWalij3A+1oXSDhcRQ==
-X-Proofpoint-GUID: qKODr0-HRQDaCZ_x7JaXZPCBqjjYfjNX
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=MOXV3xAwKPKYcOz0CJwA:9 a=QEXdDO2ut3YA:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-ORIG-GUID: C0OoObJpARx92yObkTWf78AAVpdBGEDI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX7O4Eo8Kqcfqs
+ rA299vE5Tywwwih4wVGb4BjlUfB9lR3hHHDaHX8rZteLps+p61SSivqdz174RdawEmE2hG++I3T
+ z4Kclzt259RN1Y3i8lb9t3O7h/FyVmS6g1fpFrTMLB5NhFn6YE+JTFoGgo44kdTTAtaLH/xKxms
+ eJQZJZd1j8VTo1n5nOzdRXKPITMB2nuH7PIOHhaWjzLv6APqIag9l0C3Hijw6X8YKl/Q/qxTRFK
+ MlkDOp9A7rPJF3s3+J9Fln4QDk0gLAoeaDg7DJTP4HaecZQclHbxKaSF/G6m444iHhhG5VQt/Wr
+ RXK/+DFCrsl0YalAgo3WIXGgLMfuouaJH7V7+U6//5EvAWkRa9Hh/wn0x4oU6sd8QhcACeQ7XUC
+ zYNjUB2XVBeW8xq2rk4JG0sNxBCoKiUo1gljUlODJvtkgnyp9ZgvUdQN1giWIh+/HF4e/lac4NE
+ /B/0fkhBTzu3s/wAUVA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210025
+ adultscore=0 bulkscore=0 impostorscore=0 phishscore=0 spamscore=0
+ malwarescore=0 suspectscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210025
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,83 +171,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-a6xx_gmu_resume() warm boots the GMU when the TCM retention flag
-(CX_MISC_TCM_RET_CNTL on a7xx/a8xx, GMU_GENERAL_7 on legacy a6xx) reads
-back 1. The flag survives a GPU unbind/bind as long as CX stays powered,
-but a warm boot skips a6xx_gmu_fw_load() while the icache/dcache/dummy
-buffers of the new instance are empty, so the first GPU open after a
-rebind fails:
+On 12/19/26 12:12 AM, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The SDM660 GPU OPP table carries the DDR bandwidth of the SDM630 GPU,
+> which sits on a slower bus table: at 266 and 160 MHz the vendor kernel
+> votes 2.2 and 1.6 GB/s, but the table asks for 1.6 and 1.2 GB/s. The
+> commented-out levels above them carry the SDM630 values too, up to
+> 5.4 GB/s where the vendor top level votes 7.2 GB/s.
+> 
+> Use the bus-max of each level from the vendor SDM660 table, for the
+> commented-out levels too.
+> 
+> Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-  *ERROR* GMU firmware initialization timed out
-  *ERROR* Couldn't power up the GPU: -110
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Clear the flag when the GMU is destroyed, so that the next instance
-starts with a cold boot like after power-on. Skip the GMU wrapper and
-RGMU, which have no GMU firmware and never use the flag.
-
-Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
-Fixes: af66706accdf ("drm/msm/a6xx: Add skeleton A7xx support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 48f61b62b58a..ceadf6ada462 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -2167,6 +2167,31 @@ void a6xx_gmu_ifpc_update(struct msm_gpu *gpu)
- 	}
- }
- 
-+static void a6xx_gmu_clear_tcm_retention(struct a6xx_gpu *a6xx_gpu)
-+{
-+	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
-+	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(gmu->dev);
-+	if (ret)
-+		goto out;
-+
-+	ret = clk_bulk_prepare_enable(gmu->nr_clocks, gmu->clocks);
-+	if (!ret) {
-+		if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu))
-+			a6xx_cx_misc_write(a6xx_gpu, REG_A7XX_CX_MISC_TCM_RET_CNTL, 0);
-+		else
-+			gmu_write(gmu, REG_A6XX_GMU_GENERAL_7, 0);
-+		clk_bulk_disable_unprepare(gmu->nr_clocks, gmu->clocks);
-+	}
-+
-+	pm_runtime_put_sync(gmu->dev);
-+out:
-+	if (ret)
-+		dev_warn(gmu->dev, "failed to clear the TCM retention: %d\n", ret);
-+}
-+
- static void a6xx_gmu_destroy(struct a6xx_gpu *a6xx_gpu)
- {
- 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
-@@ -2182,6 +2207,10 @@ static void a6xx_gmu_destroy(struct a6xx_gpu *a6xx_gpu)
- 
- 	mutex_unlock(&gmu->lock);
- 
-+	if (!adreno_has_gmu_wrapper(adreno_gpu) &&
-+	    !adreno_has_rgmu(adreno_gpu))
-+		a6xx_gmu_clear_tcm_retention(a6xx_gpu);
-+
- 	pm_runtime_force_suspend(gmu->dev);
- 
- 	/*
-
--- 
-2.43.0
+Konrad
