@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE5A606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F44F606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XG0FCEPo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3I492ay
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FD7410F5C7;
-	Mon, 21 Dec 2026 12:36:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 75FA810E94D;
+	Mon, 21 Dec 2026 12:38:39 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 507C310F5C7
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:36:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89F0310E94D
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:38:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 901F960D96;
- Mon, 21 Dec 2026 12:36:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 315B71F000D9;
- Mon, 21 Dec 2026 12:36:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C87B460D96;
+ Mon, 21 Dec 2026 12:38:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3E31F000DA;
+ Mon, 21 Dec 2026 12:38:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797856605;
- bh=recKEcjj4inPTytb+plX3yIKd4H7Gb3hO929bNwfT3c=;
+ s=k20260515; t=1797856712;
+ bh=yVe47NscryrHkaYSpJkhRGzUql9rL+GL45J5Igozsfc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=XG0FCEPocmNf+KjP2atqGuQZKXPMdbYe821s4j2AMmovpllKWHwE/W2y9n2He7agh
- 60rLNcE40tB/rOoGX6+/iUvAGuz271MMFDTbE+7ROdyb/9OjObK2pxJO9QvkjihcPa
- Hia6iIRi/KcqcNjsAIiRcSvFrrCqfUfTf6/wrqo8szCywDdidXqQTdEgnrdYAqo+Vy
- Z72OUCMYvzUl1TdvOe/Q+kBFqh/PxGNWpttJY4ie72y/cQ1nasQ68i3WhuDYBdjO1M
- g7lnI5KuKajoMKnNG4sfRk0HHgVdIKLvxmBmV8Uho77WfsXCKsgt0E4E/aAN886L2V
- UF0SbaR5fi0qw==
-Message-ID: <sashiko-outbox-281630@kernel.org>
+ b=e3I492ayvdRVJWlnioj8eKgLyS16zN7JjJA9Ls/msefjGjpLRjhQs34Rw5ewkGl+2
+ 40oqb4NTt1JfB/2Ke1W2ffkVI0ul5CSh+tYeJGSa6oUAV5n6HFjq81uJjixwXJtSkg
+ 6/b+5Z9qgdMBZm4k360AWdgo1whSyYtfkDgaZ2AllnFMA1qitzN1q+rPFUAbplslSR
+ cQegd1j/8KReIa4WxDGdsk1HFTalm+r1OkacPSdgjaCDnwBfBFqJBY2ONCvkiZhM/n
+ 2AlhUaHAg0CC5NE9x64YE8ZTERkJ1bCm/6ZizW8ce4Be73vuxw0kJS7JsE/4TO3+Lj
+ jLGQWya7nieFQ==
+Message-ID: <sashiko-outbox-281634@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 08/09] accel: rocket: Return the error when a job of
- a submit fails
+Subject: Re: [PATCH v11 09/09] iommu: rockchip: Keep RK3568 NPU IOMMU page
+ tables below 4 GiB
 To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221115702.99742-9-midgy971@gmail.com>
+In-Reply-To: <20261221115702.99742-10-midgy971@gmail.com>
 References: <20261221115702.99742-1-midgy971@gmail.com>
- <20261221115702.99742-9-midgy971@gmail.com>
+ <20261221115702.99742-10-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 12:36:44 +0000
+Date: Mon, 21 Dec 2026 12:38:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,79 +52,174 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] accel/rocket: non-atomic multi-job submit replays jobs on
-  -EINTR retry
-- [Low] accel/rocket: commit log misstates -ERESTARTSYS instead of
-  -EINTR
+- [Medium] iommu: rockchip: GFP_DMA32 without ZONE_DMA32 triggers
+  SWIOTLB PT corruption
+- [Medium] iommu: rockchip: 40-bit rk_mk_pte_v2 conflicts with RK3568
+  32-bit PA limit
+- [Low] iommu: rockchip: undocumented rockchip,rk3568-npu-iommu DT
+  compatible
+- [Low] iommu: rockchip: redundant RK3576/RK3588 match entries and stale
+  comment
+- [Low] iommu: rockchip: inaccurate Fixes: 2a7e6400f72b trailer and
+  backport hazard
 --
 
-commit 219d9e07284fa0f69f249768a437c11db6618031
-Author: Jiaxing Hu <gahing@gahingwoo.com>
+commit 0a08737ab51c63b86579da182dbbf2370ed383c6
+Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Return the error when a job of a submit fails
-
-This commit checks the return value of rocket_ioctl_submit_job() in
-rocket_ioctl_submit(), stopping the loop and returning the error on the
-first failed job instead of ignoring it.
-
-> Jobs before it have been queued already, as before.  Note that if the
-> returned error is -ERESTARTSYS (drm_gem_lock_reservations() inside
-> rocket_job_push() can return it on a pending signal), the syscall
-> layer restarts the ioctl with unchanged parameters and the queued jobs
-> are replayed;
+> iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+>
+> On RK3568 only the NPU and ISP MMUs (an earlier v1.0 revision, DT
+> compatible rockchip,rk3568-npu-iommu) have page walkers that fetch the
+> DTE/PT through a 32-bit bus, so their page tables must live below
+> 4 GiB; with the generic v2 ops (no GFP_DMA32) they are allocated above
+> 4 GiB on boards with more than 4 GiB of RAM and the first translation
+> faults (BUS_ERROR).  The PTEs can still carry a 40-bit PA, so only the
+> table allocation and the DMA mask need constraining.
+>
+> The v2 MMUs behind rockchip,rk3568-iommu (VOP, VPU, ...) support 40-bit
+> DTE/PT addresses and keep working above 4 GiB (verified with Fluster
+> video decode on an 8 GiB RK3568, per Jonas Karlman; confirmed by Chaoyi
+> Chen @ Rockchip), so rockchip,rk3568-iommu stays on the plain v2 ops.
+>
+> Select the ops through the match table instead of overriding them in
+> probe: the RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+> fallback compatible, so an of_device_is_compatible() check in probe
+> would downgrade those SoCs too.  List "rockchip,rk3576-iommu",
+> "rockchip,rk3588-iommu" and "rockchip,rk3568-iommu" explicitly (plain
+> v2 ops) alongside the new "rockchip,rk3568-npu-iommu" (GFP_DMA32 and a
+> 32-bit DMA mask): of_match_device() picks the highest-specificity
+> compatible, so each IOMMU revision gets the right ops.
+>
+> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available=
+ memory for IOMMU v2")
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
 [Severity: Low]
-Can drm_gem_lock_reservations() actually return -ERESTARTSYS?
+Should the Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all
+available memory for IOMMU v2") tag be dropped here?
 
-It acquires reservations through dma_resv_lock_interruptible(), which calls
-ww_mutex_lock_interruptible() and returns -EINTR on a pending signal.
+This patch adds a new compatible rather than fixing rockchip,rk3568-iommu,
+and adding a second rk_iommu_ops on RK3568 depends on per-device
+iommu->rk_ops from 414cb6f3ac62 ("iommu/rockchip: Drop global rk_ops in
+favor of per-device ops").  Backporting this to earlier kernels would hit
+WARN_ON(rk_ops !=3D ops) and fail rk_iommu_probe() with -EINVAL when both
+compatibles probe on RK3568.
 
-Because drm_ioctl() does not translate -EINTR to -ERESTARTSYS, the syscall
-layer does not restart the ioctl; userspace receives -EINTR and wrappers
-such as libdrm's drmIoctl() retry the call instead.
-
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 851166af41842..3b66bd1a24b90 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -732,8 +732,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void=
- *data, struct drm_file *fil
->  	}
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
+u.c
+> index 1fa3110b142ad..0f982923db82a 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1370,13 +1370,47 @@ static struct rk_iommu_ops iommu_data_ops_v2 =3D {
+>  	.gfp_flags =3D 0,
+>  };
 > =20
-> =20
-> -	for (i =3D 0; i < args->job_count; i++)
-> -		rocket_ioctl_submit_job(dev, file, &jobs[i]);
-> +	for (i =3D 0; i < args->job_count; i++) {
-> +		ret =3D rocket_ioctl_submit_job(dev, file, &jobs[i]);
-> +		if (ret)
-> +			break;
-> +	}
+> +/*
+> + * RK3568 NPU/ISP MMU (v1.0 revision): the page walkers fetch the DTE/PT
+> + * through a 32-bit bus, so the page tables must live below 4 GiB
+> + * (GFP_DMA32) and the DMA mask is kept at 32 bits for the same reason.
+> + * The PTEs themselves can still carry a 40-bit PA (see rk_mk_pte_v2).
+> + * The v2 MMUs (rockchip,rk3568-iommu, e.g. VOP/VPU) support 40-bit
+> + * DTE/PT and stay on the plain v2 ops.
+> + */
+> +static const struct rk_iommu_ops iommu_data_ops_v2_rk3568_npu =3D {
+> +	.pt_address =3D &rk_dte_pt_address_v2,
+> +	.mk_dtentries =3D &rk_mk_dte_v2,
+> +	.mk_ptentries =3D &rk_mk_pte_v2,
 
 [Severity: Medium]
-Can breaking out of the loop here replay already-submitted jobs when a later
-job in the batch fails with -EINTR?
+Can the RK3568 NPU/ISP v1.0 MMU really translate 40-bit physical addresses
+in PTEs?
 
-Each rocket_ioctl_submit_job() call immediately pushes the job and attaches
-fences to its BOs.  If a later job fails with -EINTR in
-drm_gem_lock_reservations(), earlier jobs remain queued while the write-only
-DRM_IOCTL_ROCKET_SUBMIT ioctl returns an error without a progress count.
+Earlier in this series, commit "accel: rocket: Keep GEM buffer pages below
+4 GiB" notes in rocket_ioctl_create_bo() that the RK3568 NPU truncates
+physical addresses above 4 GiB when fetching through the IOMMU.
 
-When userspace retries the ioctl on -EINTR with the unchanged arguments,
-those earlier jobs execute a second time, which can corrupt in-place or
-chained output buffers.  Preparing and locking the whole batch before pushi=
-ng
-any job would keep multi-job submission atomic.
+Neither __iommu_map_domain_pgtbl() nor rk_iommu_map_iova() rejects physical
+addresses above 4 GiB, so rk_mk_pte_v2() encodes PA bits 39:32 into PTE
+bits 11:4 (reserved/cache flags on v1.0).  A client mapping pages above
+4 GiB, such as rkisp1, could silently alias DMA into the lower 4 GiB.
+
+If the hardware is limited to 32-bit physical addresses, rk_iommu_map_iova()
+should reject paddr >=3D 4 GiB and the comment should match rocket_gem.c.
+
+> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
+> +	.gfp_flags =3D GFP_DMA32,
+> +};
+
+[Severity: Medium]
+Can setting GFP_DMA32 with DMA_BIT_MASK(32) corrupt SWIOTLB and wipe out
+page tables when CONFIG_ZONE_DMA32 is disabled?
+
+Without CONFIG_ZONE_DMA32, GFP_DMA32 falls back to ZONE_NORMAL, so
+rk_dte_get_page_table() allocates page_table above 4 GiB and
+dma_map_single() bounces it through SWIOTLB.  rk_dte_get_page_table() then
+discards page_table and returns phys_to_virt(pt_dma).
+
+When rk_iommu_map_iova() writes PTEs into that bounce buffer and calls
+rk_table_flush(), swiotlb_bounce() overwrites them from the zeroed original
+page.  On teardown, rk_iommu_domain_free() calls iommu_free_pages() on the
+SWIOTLB buffer address and leaks the original page_table.
+
+Falling back to GFP_DMA when CONFIG_ZONE_DMA32 is disabled (as done in
+commit "accel: rocket: Keep GEM buffer pages below 4 GiB") would keep
+allocations below 4 GiB.
+
+>  static const struct of_device_id rk_iommu_dt_ids[] =3D {
+>  	{	.compatible =3D "rockchip,iommu",
+>  		.data =3D &iommu_data_ops_v1,
+>  	},
+> +	/*
+> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+> +	 * compatible.  of_match_device() picks the highest-specificity
+> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> +	 * them (and rockchip,rk3568-iommu itself, the v2 revision used by
+> +	 * VOP/VPU/...) on the plain v2 ops.  Only the NPU/ISP MMUs
+> +	 * (rockchip,rk3568-npu-iommu, v1.0 revision) have the 32-bit
+> +	 * DTE/PT fetch limit and get the constrained ops.
+> +	 */
+> +	{	.compatible =3D "rockchip,rk3576-iommu",
+> +		.data =3D &iommu_data_ops_v2,
+> +	},
+> +	{	.compatible =3D "rockchip,rk3588-iommu",
+> +		.data =3D &iommu_data_ops_v2,
+> +	},
+>  	{	.compatible =3D "rockchip,rk3568-iommu",
+>  		.data =3D &iommu_data_ops_v2,
+>  	},
+
+[Severity: Low]
+Are the explicit rockchip,rk3576-iommu and rockchip,rk3588-iommu entries
+needed here?
+
+Both point to iommu_data_ops_v2 just like their rockchip,rk3568-iommu
+fallback, and neither SoC matches rockchip,rk3568-npu-iommu.  The comment
+and commit message claim these entries are needed to keep RK3576/RK3588 on
+plain v2 ops, which contradicts the match table.
+
+> +	{	.compatible =3D "rockchip,rk3568-npu-iommu",
+> +		.data =3D &iommu_data_ops_v2_rk3568_npu,
+> +	},
+
+[Severity: Low]
+Should rockchip,rk3568-npu-iommu be documented in
+Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml?
+
+Without a binding update, checkpatch warns on the undocumented compatible
+and any DTS using it will fail dtbs_check.  The binding should also clarify
+whether it must stand alone (falling back to rockchip,rk3568-iommu would
+fault on older kernels) and whether it covers the ISP MMU too.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221115702.9974=
-2-1-midgy971@gmail.com?part=3D8
+2-1-midgy971@gmail.com?part=3D9
