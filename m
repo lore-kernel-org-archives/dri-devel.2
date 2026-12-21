@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6CD60929EC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E29160929EE
 	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCRzLrUa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbGlqbXa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5CDF310F883;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9BE8310F885;
 	Mon, 21 Dec 2026 17:28:34 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A839A10F883
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:28:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44D4710F882;
+ Mon, 21 Dec 2026 17:28:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 74C4142D97;
- Mon, 21 Dec 2026 17:28:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F40B1F000DA;
- Mon, 21 Dec 2026 17:28:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AE65662445;
+ Mon, 21 Dec 2026 17:28:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FFDE1F008B3;
+ Mon, 21 Dec 2026 17:28:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874107;
- bh=SnFRY/rjV+1q/zD2AAxn1EKCj+yLiuwYk9tN/sKYk3I=;
+ s=k20260515; t=1797874102;
+ bh=6bi3Euvn/S9nU3eo9X7tCJnvPaBDox0cDB0Ti3WImxs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=TCRzLrUausee+rhezI9EkesXNWuD/qsQQx9DxHoft/nx9PaDqRJhZAWzDaNaxCfZ2
- 6QaYzVsdc21xxmTY10Y1abWzVgZsASEWPRUGkUWbHepuKpaUwAIdd7NPz1DX1Z5WLm
- 5vmBBA+KivHcdW/4GQyxhClPKy2XwdC2Tz+758MIU5pANnhtw6AyrYjz8z5baxAu8l
- k4QzP8xWtEQYVNeY8Do8+VJGLksBveNXJbP73WgMdbD1WzUWwmmqvweQl2HU/F39zr
- Ah6WAm5NOlNWZErhh39kGs4KHJfhe9ceUnBaK6pYMsg/iJv/dVZ6pzPsBsIt21a9S+
- SjiGRDUveoXNg==
+ b=ZbGlqbXaF/f0Rd+Ldv0KI0pGQlzgLI/QNbAZoBUpFQ7LiaAyQnYVSAeuUPHsw5yz2
+ JMCN/tf2A1mcBu45l+x1qHusXMKFB/EI2aN5N9P7PgGT+W56nYzYQmswkYrEEorTE8
+ H2dyNNZJThA6TfR5ZskyotZtzX7aAf9zdDNA5XASGK2uyrhlNAbvWgDWhrY5cy6s9q
+ zL2CURhSRCcit0VxyqbLvsCdVuNr66KsLqO1HWlwICz70xJOzE/f2tZ2qRhY8MIjQz
+ 6AcT2V9B17VwMkX9UPB+RH4IxgcA4VK0CUDbPeql96sX7bTBV1Z+bX+pH4a/FVQvDE
+ WHF+40vGdZneA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Sasha Levin <sashal@kernel.org>,
- andrey.grodzovsky@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+Cc: Mukul Joshi <mukul.joshi@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/sched: document the RCU dependency
-Date: Mon, 21 Dec 2026 11:56:39 -0500
-Message-ID: <20261221171316.1184659-484-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Update no-retry PTE flags for GFX12
+Date: Mon, 21 Dec 2026 11:56:36 -0500
+Message-ID: <20261221171316.1184659-481-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -61,338 +62,396 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christian König <christian.koenig@amd.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 88306bc5e1437cae9a97b44adc14199934d82e88 ]
+[ Upstream commit 34e63f01ee8d94aebd9fdf82aacb1a9387d8c040 ]
 
-Tvrtko's patches (506aa8b02a8d "dma-fence: Add safe access helpers and
-document the rules") added RCU protection to the returned strings from
-get_timeline_name()/get_driver_name() callbacks of the dma_fence
-backends.
+The current combination of PTE flags to translate a retry
+fault into a no-retry fault is not valid for GFX12. Use a
+valid no-retry PTE flags combination that works for GFX 12.
 
-This fixed use after free problems for a couple of drivers, but we never
-documented the consequences for the drm_sched_fence.
-
-Add a few words on the function documentation to note that we need an
-RCU grace period between signaling the last hardware fence and
-scheduler teardown.
-
-Signed-off-by: Christian König <christian.koenig@amd.com>
-Acked-by: Philipp Stanner <phasta@kernel.org>
-Link: https://lore.kernel.org/r/20260914182740.1587-2-christian.koenig@amd.com
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `88306bc5e143` to the checked-out **Linux v7.3.6** tree. It
-documents a teardown requirement that already applies here. A fence
-reader can obtain the scheduler’s timeline name before the fence signals
-and still be using it when signaling completes. The driver must allow
-one RCU grace period before tearing down the scheduler. The local DMA-
-fence code documents its side of that contract, but `drm_sched_fini()`
-omits the caller’s obligation. The upstream commit applies cleanly, and
-the updated kernel-doc renders without warnings. [Scheduler
-teardown](/home/sasha/linux-
-cve/drivers/gpu/drm/scheduler/sched_main.c:1195) · [DMA-fence lifetime
-contract](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:1186)
+This commit should be backported to the checked-out tree. That tree is
+Linux 7.3.6, it already has GFX12, and it still programs the pre-GFX12
+no-retry PTE encoding on the compute retry-fault path.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `drm/sched`, action `document`. The stated
-  intent is to tell driver authors when scheduler teardown is safe after
-  signaling the final hardware fence.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Christian
-  König <christian.koenig@amd.com>`, `Acked-by: Philipp Stanner
-  <phasta@kernel.org>`, and `Link: https://lore.kernel.org/r/20260914182
-  740.1587-2-christian.koenig@amd.com`. The candidate carries no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable Cc
-  trailer. [Original submission](https://lore.kernel.org/r/2026091418274
-  0.1587-2-christian.koenig@amd.com)
-- **1.3 Record:** The body credits `506aa8b02a8d` with establishing safe
-  access to driver-provided fence names. It identifies a missing
-  explanation in the scheduler API. It provides no crash trace,
-  reproducer, or affected version. The underlying failure is a read from
-  freed memory if driver-owned data disappears while a reader still uses
-  it.
-- **1.4 Record:** The documentation fix is explicit. The diff adds no
-  synchronization and changes no executable statement. Runtime
-  protection depends on callers observing the documented ordering.
+**Step 1.1:** Record: [drm/amdgpu] [Update] [Replace the PTE flag
+combination used to turn a retry fault into a no-retry fault on GFX12.]
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
+- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
+  maintainer)
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes:/Cc: stable is expected for this review and is not a negative
+  signal.
 
-- **2.1 Record:** One file, `drivers/gpu/drm/scheduler/sched_main.c`,
-  **+5/−0**, one hunk. Only the kernel-doc for `drm_sched_fini()`
-  changes. `drm_sched_cancel_remaining_jobs()` appears in the hunk
-  header as context.
-- **2.2 Record:** Before the change, the comment covers stopping
-  submission, canceling jobs, and freeing them. The added paragraph
-  tells the caller to wait a grace period after signaling the last
-  hardware fence and explains which readers the wait protects.
-- **2.3 Record:** This is a lifetime-contract documentation bug. The
-  scheduler fence returns `fence->sched->name`. Observing the signaled
-  bit prevents a new lookup from entering that callback, while the grace
-  period protects a reader that already obtained the name. [Scheduler
-  callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/scheduler/sched_fence.c:92) · [Signaled-state
-  check](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:1205)
-- **2.4 Record:** The wording agrees with the local DMA-fence contract
-  and the scheduler’s hardware-completion path. Kernel-doc rendered the
-  patched function with `-Werror`. The hunk introduces no runtime
-  regression risk or API change. [Hardware-completion
-  callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/scheduler/sched_main.c:184)
+**Step 1.3:** Record: The pre-GFX12 flag mix used to translate a retry
+fault into a no-retry fault is not a valid encoding on GFX12. The patch
+substitutes a combination that is valid there. No stack trace,
+reproducer, or version range is in the message. The root cause is a PTE
+bit-layout mismatch, not a logic error in the fault handler.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is an explicit hardware-correctness fix, not
+a disguised cleanup. "Update" here means the existing flags do not have
+the hardware meaning the caller relies on.
 
-- **3.1 Record:** Blame traces the current `fence->sched->name` spelling
-  to the rename `9b398fa5c24e`. Its predecessor `c14692f0a728`
-  introduced the scheduler-name lookup in v4.3. The explicit DMA-fence
-  grace-period contract arrived with `506aa8b02a8d` in v6.17. These are
-  distinct dates for the lookup and the obligation being documented.
-- **3.2 Record:** There is no `Fixes` target. I followed the body’s
-  reference instead. `git show 506aa8b02a8d` explicitly requires
-  exporters to allow a grace period between signaling and freeing
-  driver-private data. An ancestry check confirms it is in local `HEAD`.
-- **3.3 Record:** The relevant companion is `3ed11c671ff7`, which
-  restored the signaled-bit check alongside the ops-pointer check. It is
-  in local `HEAD`. File history also shows `2302669bb4b5`, which moved
-  run-queue freeing within `drm_sched_fini()` and explains the differing
-  context below the comment.
-- **3.4 Record:** Local `MAINTAINERS` lists Christian König as a DRM GPU
-  scheduler reviewer and Philipp Stanner as a maintainer. König’s path-
-  limited history includes fence-ops RCU work in `f4cc3ab824d6`, as well
-  as scheduler fence-error and lifetime changes. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:9049)
-- **3.5 Record:** The candidate was patch 2/2. Both the original
-  contract and the companion runtime fix are present. The documentation
-  can be backported independently to this checkout.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** Record: Two files, +3/−1.
+- `drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h`: add
+  `AMDGPU_VM_NORETRY_FLAGS_GFX12` (`AMDGPU_PTE_SYSTEM |
+  AMDGPU_PTE_SNOOPED`, bits 1 and 2).
+- `drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c`: `gmc_v12_0_early_init()`
+  stores that value in `adev->gmc.noretry_flags` instead of
+  `AMDGPU_VM_NORETRY_FLAGS_TF`.
+Scope: single-subsystem, surgical.
 
-- **4.1 Record:** `b4 dig` identified the September 14 submission.
-  Archive searches also found a September 9 posting. Stanner pointed out
-  that drivers signal the **hardware fence**, which causes the
-  scheduler’s finished fence to signal. The revised paragraph uses that
-  distinction. On September 15 he requested the originating commit ID
-  and matching terminology in the message, then acked it. An automated
-  reviewer raised the separate concern of teardown with outstanding
-  unsignaled work. The paragraph does not establish that such teardown
-  is safe. I found no human NAK or later posting under this subject.
-  [September 9 review](https://lkml.iu.edu/2609.1/04605.html) ·
-  [September 15 acknowledgement](https://lore.kernel.org/r/1fa1da9650fdd
-  7cecb11195134d6fd0e1c3978df.camel@mailbox.org) · [Automated review](ht
-  tps://lore.kernel.org/r/20260914184846.4ADC41F000FF@smtp.kernel.org)
-- **4.2 Record:** `b4 dig -w` lists scheduler maintainers Stanner,
-  Matthew Brost, and Danilo Krummrich, along with Tvrtko Ursulin,
-  Jonghyuk Kim, `dri-devel`, and `linux-kernel`. Stanner supplied the
-  recorded acknowledgement. [Submission and
-  recipients](https://lists.openwall.net/linux-kernel/2026/09/14/2765)
-- **4.3 Record:** Kim reported a KASAN slab-use-after-free in
-  `drm_sched_fence_get_timeline_name()` and tested the companion runtime
-  fix with a mock scheduler. The test covered the already-signaled case.
-  It did not measure the frequency of failures on deployed systems or
-  test this documentation change. [Reporter’s test results](https://lore
-  .kernel.org/r/20260908104910.183638-1-malhyuk97@gmail.com)
-- **4.4 Record:** Patch 1/2 fixes the DMA-fence name helpers. Patch 2/2
-  explains the remaining obligation on the driver. Kim’s `Reported-by`
-  and `Tested-by` belong to the runtime fix. [Companion submission](http
-  s://lore.kernel.org/r/20260914182740.1587-1-christian.koenig@amd.com)
-- **4.5 Record:** The stable archive contains discussion and a review
-  posting for the companion fix. A targeted subject search found no
-  stable nomination or objection specific to this documentation patch.
-  [Companion stable review](https://lore.kernel.org/r/20260923140652.320
-  774198@linuxfoundation.org)
+**Step 2.2:** Record:
+- Header hunk: new macro only. No behavior until something reads it.
+- `gmc_v12_0_early_init()`: GFX12 GMC init (IP 12.0.0, 12.0.1, and
+  12.1.0 all attach `gmc_v12_0_ip_block`) stops advertising
+  `AMDGPU_VM_NORETRY_FLAGS_TF` (`AMDGPU_PTE_VALID | AMDGPU_PTE_SYSTEM |
+  AMDGPU_PTE_PRT` = bits 0, 1, and 51). GFX9–GFX11 initializers are
+  untouched.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: Logic / hardware PTE-encoding fix.
 
-- **5.1 Record:** No function body is modified. The documented function
-  is `drm_sched_fini()`. The relevant name provider is
-  `drm_sched_fence_get_timeline_name()`, shared by the scheduled and
-  finished fence ops. [Fence ops](/home/sasha/linux-
-  cve/drivers/gpu/drm/scheduler/sched_fence.c:183)
-- **5.2 Record:** The local tree has 26 direct calls to
-  `drm_sched_fini()` across AMDGPU, AMD XDNA, Ethos-U, Rocket, Etnaviv,
-  PowerVR, Lima, MSM, Nouveau, Panfrost, Panthor, V3D, Xe, and the mock
-  scheduler. They include driver and queue teardown, VM close, and
-  initialization unwind. The documentation therefore reaches multiple
-  independent callers.
-- **5.3 Record:** `drm_sched_fini()` stops scheduler work, cancels
-  delayed timeout work, optionally cancels remaining jobs, and releases
-  scheduler resources. It contains no RCU grace-period wait. On the
-  completion side, `drm_sched_job_done_cb()` calls
-  `drm_sched_job_done()`, which calls `drm_sched_fence_finished()` to
-  signal the finished fence. [Teardown
-  implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/scheduler/sched_main.c:1207) · [Finished-fence
-  signaling](/home/sasha/linux-
-  cve/drivers/gpu/drm/scheduler/sched_fence.c:80)
-- **5.4 Record:** The sync-file information ioctl reaches
-  `sync_fill_fence_info()`, which obtains and copies the timeline name
-  inside one RCU read-side critical section. That establishes a
-  userspace-facing reader and explains why the name must survive through
-  the copy. [Sync-file reader](/home/sasha/linux-cve/drivers/dma-
-  buf/sync_file.c:268)
-- **5.5 Record:** Panthor supplies a concrete local example. Its group-
-  release worker calls `synchronize_rcu()` before freeing queues. Queue
-  cleanup calls `drm_sched_fini()` and frees `queue->name`. Commit
-  `efe24898485c` explicitly identifies the race between the timeline
-  callback and queue cleanup. [Panthor queue
-  teardown](/home/sasha/linux-
-  cve/drivers/gpu/drm/panthor/panthor_sched.c:913) · [Grace-period
-  wait](/home/sasha/linux-
-  cve/drivers/gpu/drm/panthor/panthor_sched.c:941)
+The compute fault path in `amdgpu_vm_handle_fault()` plants the sentinel
+`AMDGPU_VM_NORETRY_FLAGS` (`EXECUTABLE | PDE_PTE | TF`) and a page
+address of 0, with the comment that this is an intentionally invalid
+combination used to force a no-retry fault.
+`amdgpu_vm_pte_update_noretry_flags()` then replaces that sentinel with
+`adev->gmc.noretry_flags`.
 
-### Phase 6 — Local applicability
+GFX12’s PTE layout, documented in `gmc_v12_0.c`, is not the pre-GFX12
+layout:
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. This tree has the scheduler-name
-  lookup, both DMA-fence lifetime protections, and the teardown function
-  whose kernel-doc omits the wait.
-- **6.2 Record:** The upstream commit’s standard diff passes `git apply
-  --check` at a one-line offset. The supplied **20-line-context** diff
-  fails literally because this checkout frees run queues earlier in the
-  function. Applying the upstream commit’s normal hunk requires no
-  source adjustment or prerequisite run-queue change.
-- **6.3 Record:** The generic callback documentation, the companion
-  runtime fix, and Panthor’s driver-specific wait are present.
-  Inspection of the local `drm_sched_fini()` comment and path-limited
-  history found no equivalent scheduler teardown paragraph. [Generic
-  callback documentation](/home/sasha/linux-cve/include/linux/dma-
-  fence.h:152)
+- bit 0 = valid
+- bit 1 = system
+- bit 2 = snooped
+- bits 51:48 = reserved
+- bit 56 = T, which this driver calls `AMDGPU_PTE_PRT_GFX12`
 
-### Phase 7 — Subsystem
+So the old value sets the valid bit and a reserved bit, and does not set
+the GFX12 PRT bit. The same file’s PRT programming already clears
+`AMDGPU_PTE_VALID` and sets `AMDGPU_PTE_PRT_GFX12 | SNOOPED | SYSTEM |
+IS_PTE`. The new no-retry value keeps the valid bit clear.
 
-- **7.1 Record:** **IMPORTANT** under the requested classification. The
-  DRM GPU scheduler is shared by multiple graphics and accelerator
-  drivers. Its build is controlled by `CONFIG_DRM_SCHED`. [Scheduler
-  Makefile](/home/sasha/linux-cve/drivers/gpu/drm/scheduler/Makefile:25)
-- **7.2 Record:** The subsystem is active. Its latest 20 local commits
-  include run-queue changes, a virtual-runtime race fix, an entity-
-  priority bounds fix, and KUnit work. The applicability check above
-  accounts for the local teardown differences.
+**Step 2.4:** Record: The change is obviously limited to GFX12’s stored
+flag word. Other ASICs still use `AMDGPU_VM_NORETRY_FLAGS_TF`.
+Regression risk is low: only the PTE written after an unrepaired compute
+retry fault on GFX12 changes. No lock, API, or data-structure change.
 
-### Phase 8 — Impact and risk
+## Phase 3: Git history
 
-- **8.1 Record:** The immediate audience is authors and maintainers of
-  drivers using the DRM scheduler. The underlying lifetime issue
-  concerns users of those drivers when fence readers can overlap
-  scheduler teardown.
-- **8.2 Record:** The relevant condition is a reader still using driver-
-  owned data across signaling and teardown. The sync-file query is
-  available to a holder of the file descriptor without a capability
-  check in that ioctl path. Trigger frequency and a currently failing
-  local driver were not established. [Ioctl dispatch](/home/sasha/linux-
-  cve/drivers/dma-buf/sync_file.c:391)
-- **8.3 Record:** **HIGH** for the underlying failure class. KASAN
-  recorded a use-after-free in the timeline callback. The candidate
-  corrects documentation. It does not repair a noncompliant caller.
-- **8.4 Record:** **Moderate preventive benefit, negligible application
-  risk.** The rule appears at the function driver authors call, and
-  Panthor’s history demonstrates why it matters. The patch adds no wait,
-  latency, locking, or binary behavior.
+**Step 3.1:** Record: `git blame` on `gmc_v12_0.c:671` attributes the
+current assignment to `00e08fb2e7ce88` (Mukul Joshi, “drm/amdgpu: Add
+UTCL2 Retry fault interrupt for GFX 12.1”, authored 2025-04-16,
+committed 2025-12-10). `git merge-base --is-ancestor` confirms that
+commit is in this tree. The flag macros themselves come from
+`e77673d14f2cec` (Mukul Joshi, 2023-06-09, “drm/amdgpu: Update invalid
+PTE flag setting”), also an ancestor. GFX12 PTE bit definitions start at
+`2d1d8756565f0d` (Hawking Zhang, 2023-03-08). The bug has been in the
+GFX12 GMC block since retry-fault support landed, not in code added
+after 7.3 branched.
 
-### Phase 9 — Decision
+**Step 3.2:** Record: No Fixes: tag. The introducing behavior is the
+2023 flag scheme plus the GFX12 assignment in `00e08fb2e7ce88`. That
+2023 commit says the TF-enabled mix must both stop the retry and make
+the wavefront enter the trap handler; the older mix did not. That is the
+contract this GFX12 update is restoring.
 
-- **9.1 Record:** Evidence for inclusion is the missing local API
-  requirement, the matching DMA-fence contract, a concrete driver
-  precedent, maintainer acknowledgement, and clean application. The
-  limitation is that the benefit depends on driver authors following the
-  rule. The number of affected systems and compliance of every local
-  driver remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules require user benefit and exclude trivial edits
-  without it. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**Step 3.3:** Record: Recent `gmc_v12_0.c` history is aperture, VRAM,
+and A+A work. None of it replaces `noretry_flags`.
+`AMDGPU_VM_NORETRY_FLAGS_GFX12` does not exist in this tree. The “05/13”
+numbering on the mailing list is a batch of independent amdgpu patches
+(patch 1/13 is a CU-mask check), not a dependent series.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches the local contract and
-completion path. Patched kernel-doc renders with `-Werror`. |
-| Fixes a real bug affecting users | PASS | Corrects an API
-documentation omission for a lifetime rule implicated in a reported UAF
-and a local driver fix. |
-| Addresses an important issue | PASS | Teardown ordering protects
-readers from freed scheduler data. The benefit here is preventive. |
-| Small and contained | PASS | Five added comment lines in one file. |
-| No new feature or API | PASS | Function signature and implementation
-are untouched. |
-| Applies to the local tree | PASS | The canonical hunk applies to
-v7.3.6 and renders successfully. |
+**Step 3.4:** Record: Mukul Joshi is the author of the original no-retry
+flag scheme (`e77673d14f2cec`, `876552e5d5017`) and of the GFX12.1
+retry-fault interrupt (`00e08fb2e7ce88`). Felix Kuehling reviewed this
+patch; Alex Deucher applied it. This is the person who owns the flag
+encoding, reviewed by the KFD maintainer.
 
-- **9.3 Record:** The documentation-fix exception applies. This is a
-  missing memory-lifetime precondition with a demonstrated reason for
-  callers to observe it.
-- **9.4 Record:** Backport the upstream documentation hunk to v7.3.6 on
-  its technical merit.
+**Step 3.5:** Record: No prerequisite commit. `AMDGPU_PTE_SYSTEM`,
+`AMDGPU_PTE_SNOOPED`, `adev->gmc.noretry_flags`, and
+`gmc_v12_0_early_init()` are all present. `git apply --check` of the
+lore patch against this tree exited 0.
 
-### Verification
+## Phase 4: Mailing list
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. Located the matching upstream commit with a path-limited
-subject search on `origin/master`, then checked its full message and
-trailers. The checkout has no project-specific memory directory. |
-| 2 | Inspected `git show --numstat --patch` and `git diff --check`.
-Confirmed a single five-line comment addition and no whitespace errors.
-|
-| 3 | Blamed the teardown comment, fence callback, and generic callback
-documentation. Inspected the predecessor before the field rename,
-checked release-tag ancestry, read the referenced and companion commits,
-and reviewed path-limited file, function, and author history. Checked
-maintainer roles against local `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Some b4 searches returned server
-errors, and direct web opens of lore failed. `lei` retrieved the threads
-and stable-archive results. It located both September postings where `b4
--a` listed only the September 14 series. Checked reviewer replies, the
-reporter’s test account, recipients, and the stable discussion for the
-companion. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to enumerate callers, trace hardware completion and the sync-
-file reader, compare both fence ops, and verify Panthor’s wait and name
-cleanup against blame and `efe24898485c`. |
-| 6 | Compared relevant checked-out files with `HEAD`. Ran application
-checks against the working tree, index, and an isolated copy of the
-`HEAD` file. The standard hunk passed. The 20-line-context hunk failed
-at the verified run-queue difference. Applied the standard hunk to the
-isolated copy and rendered `drm_sched_fini()` with `scripts/kernel-doc
--Werror`. |
-| 7 | Checked scheduler Kconfig and Makefile wiring, `MAINTAINERS`, and
-the latest 20 path-limited scheduler commits. |
-| 8 | Checked the ioctl dispatcher, RCU-protected string copy, scheduler
-completion path, Panthor teardown, and archived KASAN report.
-**Unverified:** production frequency, affected-user count, and whether
-any specific v7.3.6 driver still violates the rule. |
-| 9 | Checked the local stable rules and confirmed upstream ancestry.
-The documentation render was tested locally. No kernel runtime or
-hardware test was run for this comment-only change. |
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` could not be used. Lore search found the submission:
+
+https://lore.kernel.org/amd-
+gfx/20260821160958.753063-5-alexander.deucher@amd.com/
+
+Sent 2026-08-21 by Alex Deucher, From: Mukul Joshi, as `[PATCH 05/13]`.
+The diff matches the commit under review. The thread has no replies, no
+NAK, and no newer revision. It was then listed in the drm-next-7.4 pull
+(2026-09-10).
+
+**Step 4.2:** Record: Recipients on the patch were amd-gfx, Mukul Joshi,
+Felix Kuehling, and Alex Deucher. Felix’s Reviewed-by is in the message.
+No separate public review thread beyond that tag.
+
+**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked. The
+failure mode is established from the in-tree fault path and the GFX12
+PTE comment, not from an external report.
+
+**Step 4.4:** Record: The 13-patch batch is a set of independent
+GFX12/KFD fixes. This patch does not depend on the others.
+
+**Step 4.5:** Record: A 2026-11-13 sashiko-bot mail on a different patch
+(“set the A+A VF SYSTEM bit…”) mentions `AMDGPU_VM_NORETRY_FLAGS_GFX12`.
+That is an automated review of another change, written after this define
+existed upstream. It is not independent confirmation and is not used as
+evidence here. No stable-list discussion of this fix was found.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** Record: Functions touched: new macro;
+`gmc_v12_0_early_init()`. The consumer is the existing static helper
+`amdgpu_vm_pte_update_noretry_flags()`.
+
+**Step 5.2:** Record: Call chain, all in this tree:
+- `gmc_v12_0_process_interrupt()` and `gmc_v12_1`’s retry path call
+  `amdgpu_gmc_handle_retry_fault()` / `amdgpu_vm_handle_fault()` only
+  when the IV is a retry fault.
+- For a compute VM, if `svm_range_restore_pages()` fails,
+  `amdgpu_vm_handle_fault()` sets `flags = AMDGPU_VM_NORETRY_FLAGS` and
+  `value = 0`.
+- `amdgpu_vm_update_range()` → `amdgpu_vm_pte_update_flags()` →
+  `amdgpu_vm_pte_update_noretry_flags()` swaps the sentinel for
+  `adev->gmc.noretry_flags`.
+
+On GFX12 the sentinel includes bit 56 (`AMDGPU_PTE_TF`), which is the
+same bit as `AMDGPU_PTE_PRT_GFX12`. The “add EXECUTABLE |
+init_pte_flags” workaround is therefore skipped, and the sentinel
+reaches the replacement intact. Graphics (non-compute) faults use `VALID
+| SNOOPED | SYSTEM` and do not match the sentinel.
+
+**Step 5.3:** Record: `gmc_v12_0_early_init()` only stores the flag
+word, then returns. The later PTE update writes that word into the leaf
+PTE with address 0.
+
+**Step 5.4:** Record: Reachable from the GPU VM-fault IRQ when XNACK
+retry is on and a KFD/compute fault cannot be repaired. Retry is off by
+default for `gc_ver >= 10.1.0`, including GFX12.0, and on by default for
+GFX12.1 B0 (`rev_id & 0xf == 0x1`) in `amdgpu_gmc_noretry_set()`. ROCm
+SVM turns retry on with `amdgpu.noretry=0`. An unprivileged process
+cannot program these PTEs directly; a GPU client that takes a retry
+fault can.
+
+**Step 5.5:** Record: GFX7–GFX11 still assign
+`AMDGPU_VM_NORETRY_FLAGS_TF`, which matches their PRT bit (bit 51). Only
+GFX12 moved PRT to bit 56. No sibling driver still needs the same one-
+line change.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The buggy assignment is
+`gmc_v12_0.c:671`. GFX12.0.0, 12.0.1, and 12.1.0 all register
+`gmc_v12_0_ip_block` in `amdgpu_discovery.c`. The bug is present.
+
+**Step 6.2:** Record: Clean apply. The lore patch context (the private-
+aperture if/else, then `noretry_flags`) matches this file, and `git
+apply --check` succeeded. The define inserts immediately after
+`AMDGPU_PDE_PTE_FLAG`, which is at the same place in `amdgpu_vm.h`.
+
+**Step 6.3:** Record: No other fix for this encoding is in the tree.
+`git grep AMDGPU_VM_NORETRY_FLAGS` shows only the pre-GFX12 macros, and
+every GMC version including v12 still stores
+`AMDGPU_VM_NORETRY_FLAGS_TF`.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM amdgpu GMC / VM subsystem. Criticality:
+IMPORTANT (users of GFX12 GPUs; the bad PTE is written on the compute
+retry-fault path, not on every system).
+
+**Step 7.2:** Record: `gmc_v12_0.c` is actively changing in this tree
+(aperture, VRAM, A+A, flush). The no-retry assignment itself has not
+been corrected here.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and config/workload-specific.
+Affected users are GFX12 (12.0.0, 12.0.1, 12.1.0) systems that take GPU
+retry faults in a compute VM. That is the default on GFX12.1 B0 and the
+ROCm SVM configuration (`amdgpu.noretry=0`) on the rest of GFX12.
+Desktop GL/Vulkan faults that are not compute contexts do not use this
+flag word.
+
+**Step 8.2:** Record: Trigger is an unrepaired retry fault:
+`svm_range_restore_pages()` fails, which is the illegal-access and
+failed-migration path. Not every boot. It is the path the driver uses so
+a fault stops retrying and the wavefront enters the trap handler. A GPU
+submitter hits it; it is not a generic unprivileged CPU syscall bug.
+
+**Step 8.3:** Record: Failure mode is a wrong leaf PTE on that path. The
+documented GFX12 format makes `VALID | SYSTEM | bit 51` a valid-bit-set
+encoding with a reserved bit, not a no-retry encoding. The page address
+written with it is 0. The driver comment on this path says the whole
+point is to force a no-retry fault; the 2023 commit says the wrong mix
+does not deliver the trap. The hub setup comment says no-retry XNACK
+exists to suppress a VM fault storm. Severity: HIGH for the affected
+GFX12 compute configuration (GPU fault storm or a PTE the hardware
+treats as valid, instead of a reported no-retry fault). Not a host
+kernel oops.
+
+**Step 8.4:** Record: Benefit is high for GFX12 compute with retry
+enabled: the fault PTE matches the GFX12 encoding and stops using a bit
+that this file documents as reserved. Risk is very low: three lines, one
+ASIC family, no new API, applies cleanly, other GMC versions unchanged.
+Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+
+For:
+- Real bug, present in 7.3.6, in code that has been there since GFX12
+  retry-fault support.
+- Wrong bits versus the PTE map in the same file: valid bit set, PRT
+  still at bit 51, GFX12 PRT at bit 56 unused.
+- Effect is on the path that is supposed to end a retry fault and enter
+  the shader trap. Getting that wrong is a GPU fault storm or a silently
+  valid translation.
+- Three lines, GFX12-only, reviewed by Felix Kuehling, applied by Alex
+  Deucher, taken into the drm-next-7.4 pull.
+- Applies cleanly; no missing helper or structure.
+
+Against:
+- No public user report or Tested-by in the commit.
+- Trigger is limited to compute retry faults that page restore cannot
+  fix. GFX12.0 leaves retry off unless `amdgpu.noretry=0` or the ASIC is
+  GFX12.1 B0.
+- The commit message does not spell out hang versus bad translation;
+  that consequence is inferred from the in-tree PTE format and the
+  existing fault-handler contract.
+
+Unresolved: No hardware trace in this review showing a specific
+address-0 access or a captured fault storm. The decision uses the
+documented bit layout and the in-tree fault contract, not a reproduced
+oops.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The bit change matches the GFX12
+   PTE comment and the existing PRT helper, which already clears VALID.
+   Tested-by is absent; maintainer review and the drm-next pull are the
+   review record.
+2. Fixes a real bug that affects users? PASS. GFX12 in this tree
+   programs a no-retry encoding that its own PTE map says is not that
+   encoding.
+3. Important? PASS. Unrepaired retry faults fail to become no-retry
+   faults. That is the fault-storm / failed-trap path, severity HIGH for
+   GFX12 compute with retry on.
+4. Small and contained? PASS. +3/−1, two files, one assignment.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. `git apply --check` succeeded.
+
+**Step 9.3:** Record: Not a device-ID, quirk-table, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4:** Backport it. v7.3.6 has the GFX12 GMC block and still
+stores the pre-GFX12 no-retry flags. The replacement is the encoding
+this hardware can treat as an invalid no-retry PTE, it does not touch
+other ASICs, and it applies as mailed.
+
+Verification:
+- [Phase 1] Parsed subject and body from the given commit; tags are
+  Mukul Joshi SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
+  Fixes, Reported-by, Tested-by, Link, or Cc: stable.
+- [Phase 2] Diff is one new macro (`SYSTEM | SNOOPED`) and one
+  assignment in `gmc_v12_0_early_init()`. Old value is `VALID | SYSTEM |
+  PRT` (bits 0, 1, 51).
+- [Phase 2] `amdgpu_vm.h` in this tree: `AMDGPU_PTE_VALID` bit 0,
+  `SYSTEM` bit 1, `SNOOPED` bit 2, `PRT` bit 51, `PRT_GFX12` bit 56.
+  `gmc_v12_0.c` PTE comment: bit 0 valid, bits 51:48 reserved, bit 56 T.
+  PRT helper clears VALID and sets `PRT_GFX12 | SNOOPED | SYSTEM |
+  IS_PTE`.
+- [Phase 2] `amdgpu_vm_handle_fault()` sets the sentinel and `value = 0`
+  only for compute contexts. `amdgpu_vm_pte_update_noretry_flags()`
+  replaces that sentinel with `gmc.noretry_flags`.
+- [Phase 3] `git blame` line 671 → `00e08fb2e7ce88`; macros →
+  `e77673d14f2cec`. Both are ancestors of HEAD (`git merge-base --is-
+  ancestor`).
+- [Phase 3] `e77673d` message: TF-enabled flags must turn the retry into
+  a no-retry fault and enter the trap handler.
+- [Phase 3] `git log --oneline -20 -- gmc_v12_0.c` shows no later
+  noretry-flag fix. Author log on these files shows Mukul Joshi owns
+  this flag logic.
+- [Phase 3] `git apply --check` of the lore patch: exit 0.
+- [Phase 4] Lore: https://lore.kernel.org/amd-
+  gfx/20260821160958.753063-5-alexander.deucher@amd.com/ . No replies.
+  Listed in the 2026-09-10 drm-next-7.4 pull. `b4 dig` not run: commit
+  is not in this repo.
+- [Phase 4] Sashiko mail of 2026-11-13 is an automated review of a
+  different patch. Not used as evidence.
+- [Phase 5] Callers: `gmc_v12_0_process_interrupt()` and the GFX12.1
+  retry handler call `amdgpu_vm_handle_fault()` only for retry faults.
+  `amdgpu_vm_pte_update_flags()` is the only caller of the noretry
+  helper.
+- [Phase 6] `git describe HEAD` = v7.3.6. Discovery registers
+  `gmc_v12_0_ip_block` for IP 12.0.0, 12.0.1, and 12.1.0.
+  `noretry_flags` is still `AMDGPU_VM_NORETRY_FLAGS_TF`.
+- [Phase 8] `amdgpu_gmc_noretry_set()`: retry off by default for gc ≥
+  10.1.0, on by default for GFX12.1 when `(rev_id & 0xf) == 0x1`.
+- UNVERIFIED: No captured fault storm or address-0 GPU access was
+  reproduced in this review. Severity is from the PTE format comment and
+  the in-tree fault contract.
 
 **YES**
 
- drivers/gpu/drm/scheduler/sched_main.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h | 2 ++
+ drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 627c151af0dde..61f95d330e1eb 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -1214,6 +1214,11 @@ static void drm_sched_cancel_remaining_jobs(struct drm_gpu_scheduler *sched)
-  * is implemented, all jobs will be canceled through it and afterwards cleaned
-  * up through &struct drm_sched_backend_ops.free_job. If cancel_job is not
-  * implemented, memory could leak.
-+ *
-+ * The user must wait one RCU grace period between signaling the last hardware-
-+ * fence and calling this function because the timeline name returned by
-+ * scheduler fences must stay valid until all readers have exited their RCU read
-+ * side critical section.
-  */
- void drm_sched_fini(struct drm_gpu_scheduler *sched)
- {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index 7fbd4b2aee841..2b4e4f88277c6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -141,6 +141,8 @@ struct amdgpu_bo_vm;
+ #define AMDGPU_PDE_PTE_FLAG(adev)	\
+ 	((amdgpu_ip_version((adev), GC_HWIP, 0) >= IP_VERSION(12, 0, 0)) ? AMDGPU_PDE_PTE_GFX12 : AMDGPU_PDE_PTE)
+ 
++/* Flag combination to set no-retry on GFX 12 */
++#define AMDGPU_VM_NORETRY_FLAGS_GFX12	(AMDGPU_PTE_SYSTEM | AMDGPU_PTE_SNOOPED)
+ /* How to program VM fault handling */
+ #define AMDGPU_VM_FAULT_STOP_NEVER	0
+ #define AMDGPU_VM_FAULT_STOP_FIRST	1
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+index ba5b1a17af612..1be0b9b4c6f2c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+@@ -668,7 +668,7 @@ static int gmc_v12_0_early_init(struct amdgpu_ip_block *ip_block)
+ 		adev->gmc.private_aperture_end =
+ 			adev->gmc.private_aperture_start + (4ULL << 30) - 1;
+ 
+-	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_TF;
++	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_GFX12;
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
