@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA016071C92
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DC560B83F5
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRYXXA+c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Y2JNCB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3320310F8E4;
-	Mon, 21 Dec 2026 17:38:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C96410F8E8;
+	Mon, 21 Dec 2026 17:38:57 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 37C5110F8E4;
- Mon, 21 Dec 2026 17:38:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 329D110F8E6;
+ Mon, 21 Dec 2026 17:38:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A1523625B1;
- Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28231F000DC;
- Mon, 21 Dec 2026 17:38:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 84283625E2;
+ Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFFFA1F000D9;
+ Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874691;
- bh=Poz5d5vSLqEnlk7+c1b0yMJ5XEfJvmDS8HC1XSFSrAU=;
+ s=k20260515; t=1797874730;
+ bh=2ivDgBVkQMySgbaPURBvbWjqQeXUczdCANOcl6dfTqg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=oRYXXA+cR8uEE8Lw5Y/B81Sp09rM5PArp8UbWb7/js3qJxfoSwe/aTXZoBmdzmTmP
- 70ya8TEY0yf6MPonefCOv/AJ/Er2NuhLUMtLyk3FRrzhFWfVcHzYAi+njnMJwXNyXb
- kciVU5c557lY1vljjr8I4zABKv1dNhGgTWDK7UzrN2mFcyATuaFQiovBt7pZ5Xo2UI
- 1SeTKmFcWv6kuBzWDIbsgGezXH+IuNqO7mU+WpO4Z/q8HC+SaGQ2iQrehrDIokq0Kz
- 9ZgEDvOakauhYWsZvZsQKIRhc3nDInnrJkskUg7Nmd5/HDsfFY50+sxxUQOSosq076
- rhujeEcj/xkPQ==
+ b=S6Y2JNCBAh4MavxAMMKpXRHJvHN51yKMSU7mr0KpaCYBYkuyp9CuHhgah7mkXoQDq
+ 6g+07L/zsaeHroaqD3j3JUoqNEue43DzrvEPEDe5uL3Xz+RhwXa8CKDk8UzOCQkCEi
+ h88fL4oQ1MQUM8JtNRzz5KtPT3ZUN2qqnzulSBdSSLy9H3Jri3F8ZBxTG4KAG1llEk
+ QAUZWZGvE+s3hJL0iEZbREIoUQKWLVvOh26w9amFxplfYARbQBkaMSXi9GxDIDyIJu
+ PocPLLTnqhyCp4aHUSnAgb6zU67VewmUzn3SKQv5Amh5/YmGMsa1jWPUaxxnnQzeUt
+ ZnaGvihPmbs6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Sasha Levin <sashal@kernel.org>, robdclark@gmail.com,
- quic_abhinavk@quicinc.com, dmitry.baryshkov@linaro.org, airlied@gmail.com,
- daniel@ffwll.ch, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/msm/gem: Mmap imported dma-bufs via the
- exporter
-Date: Mon, 21 Dec 2026 12:02:03 -0500
-Message-ID: <20261221171316.1184659-808-sashal@kernel.org>
+Cc: Horatio Zhang <hongkun.zhang@amd.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdkfd: allow 255 queues per process on
+ GFX 12.1.0
+Date: Mon, 21 Dec 2026 12:02:23 -0500
+Message-ID: <20261221171316.1184659-828-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,374 +64,323 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Horatio Zhang <hongkun.zhang@amd.com>
 
-[ Upstream commit 8eb4e2f0dd77e8a1b62702d1cf676e399689ddc0 ]
+[ Upstream commit cf8112f6714eb3b955cf663371ce44b70a1d220d ]
 
-This was always the way it was supposed to work, and when we drop the
-page array for imported dma-bufs our fault handling path will no longer
-work.
+GFX 12.1.0 queues are managed by MES, not by the HWS runlist, so the
+127 queue limit does not apply.
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757703/
-Message-ID: <20261002152948.85308-3-robin.clark@oss.qualcomm.com>
+The topology advertises 32 CP queues plus 16 SDMA engines with 6 queues
+each, so creating every queue needs 128 and the last one fails with
+-ENOSPC.
+
+Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8eb4e2f0dd77` to the checked-out v7.3.6 tree.** With
-`CONFIG_DMABUF_DEBUG=y` on arm64, MSM can successfully import a dma-buf
-without obtaining valid page pointers for its CPU fault handler. The
-candidate fixes that existing mapping error independently of the later
-patch that removes the page array. It applies cleanly, and a Snapdragon
-hardware test verified that the exporter-backed mapping exposed the
-correct buffer contents. [Local import code](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gem.c:1303) · [Hardware test report](https:/
-/lore.kernel.org/all/20260928053901.7270-1-liujianfeng1994@gmail.com/)
+Backport `cf8112f6714e` to the checked-out **v7.3.6** tree. Its KFD
+driver supports GFX 12.1.0 and enables MES, but rejects a process’s
+128th queue before asking the device queue manager to allocate it. The
+original submission documents that failure in `KFDQMTest.AllQueues`. The
+patch applies cleanly, the patched kernel object builds, and a focused
+test confirms that queue 128 passes the corrected limit. [Local queue-
+count check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:341) ·
+[Original test report](https://lore.kernel.org/amd-
+gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/msm/gem`. Action `Mmap`. The stated
-  intent is to map imported buffers through their exporter.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rob Clark
-  <robin.clark@oss.qualcomm.com>`, `Reviewed-by: Christian König
-  <christian.koenig@amd.com>`, `Patchwork:
-  https://patchwork.freedesktop.org/patch/757703/`, and `Message-ID:
-  <20261002152948.85308-3-robin.clark@oss.qualcomm.com>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. [Original
-  patch](https://patchwork.freedesktop.org/patch/757703/)
-- **1.3 Record:** Clark explains that MSM's fault handler relies on an
-  import page array the series will remove. The message gives no
-  affected version, observed crash, or reproduction. [Patch submission](
-  https://lore.kernel.org/all/20261002152948.85308-3-
-  robin.clark@oss.qualcomm.com/)
-- **1.4 Record:** The patch also fixes a present-day correctness issue.
-  Allocating the array gives MSM no guarantee that the dma-buf
-  attachment supplied any page pointers to put in it. The local debug
-  wrapper deliberately withholds those pointers. [DMA-buf
-  wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:877) · [PRIME
-  conversion](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1055)
+- **1.1 Record:** Subsystem `drm/amdkfd`, action `allow`. The patch
+  extends the existing 255-queue ceiling to GFX 12.1.0.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Horatio
+  Zhang <hongkun.zhang@amd.com>`, `Reviewed-by: Hawking Zhang
+  <Hawking.Zhang@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. The commit has no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer.
+- **1.3 Record:** The author reports a topology with 32 command-
+  processor queues and 16 SDMA engines offering six queues each. That
+  totals 128. The last creation returns `-ENOSPC` because KFD applies a
+  limit inherited from the HWS runlist to a GPU that uses MES. The
+  message identifies the hardware IP version and gives no kernel
+  release.
+- **1.4 Record:** Despite the verb *allow*, this corrects an observable
+  mismatch between the capacity KFD advertises and the capacity one
+  process can use through the existing queue ioctl. The submission
+  identifies the failing SDMA creation call. [Patch
+  submission](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/gpu/drm/msm/msm_gem.c`, with 24
-  additions and no deletions. Three hunks cover a module namespace
-  declaration, `msm_gem_fault()`, and `msm_gem_object_mmap()`. [Patch
-  diff](https://patchwork.freedesktop.org/patch/757703/)
-- **2.2 Record:** The first hunk imports the `DMA_BUF` symbol namespace.
-  The second makes an unexpected imported-object fault warn once and
-  return `VM_FAULT_SIGBUS`. The third clears MSM's VMA operations and
-  private pointer, calls `dma_buf_mmap()` at buffer offset zero, and
-  drops the mapping's GEM reference on success. On error, the callback
-  returns the errno and DRM core drops the reference. Native objects
-  continue through the existing MSM mapping code. [DRM reference
-  handling](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1231) ·
-  [DMA-buf mmap](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1603)
-- **2.3 Record:** The bug is use of invalid backing-page information. On
-  arm64 the debug wrapper supplies DMA lengths separately and leaves the
-  ordinary scatterlist lengths zero. The page iterator consequently
-  yields no pages. `drm_prime_sg_to_page_array()` can still return
-  success, and MSM's fault handler later uses an entry as a page
-  pointer. Delegating the mapping lets the exporter use its own backing
-  storage. [Debug wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-
-  buf.c:900) · [Page iterator](/home/sasha/linux-
-  cve/lib/scatterlist.c:739) · [MSM fault handler](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:356)
-- **2.4 Record:** The reference handling matches the local DRM shmem
-  helper. Clearing both VMA fields also handles exporters that leave
-  them untouched. The compatibility change is observable: an exporter
-  can reject a mapping, and an exporter without an mmap callback yields
-  `-EINVAL`. [Shmem precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem_shmem_helper.c:751) · [DMA-buf callback
-  check](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1609)
+- **2.1 Record:** One file, `kfd_process_queue_manager.c`, changes by
+  **+4/−3**. A single hunk modifies `pqm_create_queue()`, including two
+  comment lines.
+- **2.2 Record:** Before the patch, GFX 12.1.0 takes the default
+  `max_queues = 127`. Afterward, its exact IP version selects `255`. The
+  comparison is `queue_count >= max_queues` and runs before queue-slot
+  allocation. With 127 queues already created, request 128 therefore
+  passes this check after the patch.
+- **2.3 Record:** This is a hardware-specific limit-selection bug. The
+  2017 commit introducing 127 explains that HWS uses bit 7 of the queue
+  count in its map-process packet. Local AMDGPU discovery enables MES on
+  GFX 12.1.0, and KFD submits active queues through the MES path. [MES
+  selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:3038) · [Queue
+  submission](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2311)
+- **2.4 Record:** Regression risk is low. The exact IP comparison limits
+  the scope, the subsequent debug-process override still applies, and
+  SDMA allocation and device-wide resource checks still run. Raising the
+  ceiling to 255 lets allocation proceed without promising 255 physical
+  queues.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame and release ancestry place MSM's import page-
-  array design in `05b849111c074` (“drm/msm: prime support”), first
-  released in v3.13. `510410bfc034c` introduced the object mmap callback
-  in v5.15. The specific debug-wrapper implementation examined here,
-  `51db5336e16de`, was present by v7.0 and is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. The history
-  above identifies the origin of the relevant behavior.
-- **3.3 Record:** This is patch 2 of 6. Patch 1, `fa0c0504e855`, adds a
-  residency helper. Patch 6, `245bfde850a83`, removes the imported page
-  array. Local fixes `e6863b085606f` and `df68029e639b4` concern import
-  error handling and reservation setup. Neither changes CPU mmap
-  dispatch. [Series cover letter](https://lore.kernel.org/all/2026100215
-  2948.85308-1-robin.clark@oss.qualcomm.com/)
-- **3.4 Record:** Rob Clark is the listed Qualcomm Adreno maintainer and
-  authored both local import fixes above. Christian König, the reviewer,
-  is a listed dma-buf maintainer. [Adreno
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:8278) · [DMA-buf
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7682)
-- **3.5 Record:** The candidate uses no helper introduced by patch 1.
-  Its APIs and namespace exist locally. The dependency runs forward:
-  removing the page array requires replacing the old fault path.
-  Exporter mmap already works as a standalone change.
+- **3.1 Record:** Blame identifies `36c2d7eb5e99` as the source of the
+  127 limit and the `-ENOSPC` return, first released in v4.15. The
+  hardware-specific mismatch arose later. `1fca2832e02e` added GFX
+  12.1.0 to KFD, and `d6d64bf9754c` enabled its MES discovery path. Both
+  were present by v7.0-rc1. This dates the relevant code, not the first
+  observed failure.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the original
+  limit and hardware-enablement commits directly and verified the
+  relevant code in this checkout.
+- **3.3 Record:** `3697b9bd7c69` established the 255-queue exception for
+  GFX 9.4.3. Recent changes to the same file include `a107f74c38ed` for
+  a queue-ID leak and `9cfce679d88f` for restore validation. Neither
+  changes the limit at issue.
+- **3.4 Record:** Path-limited author searches found this candidate
+  under Horatio Zhang’s name and email through the upstream commit, with
+  no other matching KFD commit in that history. `MAINTAINERS` names
+  Felix Kuehling for KFD and Alex Deucher as an AMDGPU maintainer.
+  Hawking Zhang supplied the review. [KFD
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1217) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The patch uses the existing `KFD_GC_VERSION()`,
+  `IP_VERSION()`, and 255 branch. The local tree has the required device
+  and scheduler support. A clean application and object build confirm
+  that it needs no prerequisite backport.
 
-### Phase 4 — Mailing lists and testing
+## Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
-  found v1 on September 26 and v2 on October 2, 2026. Both revisions of
-  patch 2 and the commit have the same patch ID. König reviewed patch 2
-  and acknowledged the rest of the series. I found no objection or
-  stable nomination for patch 2 in either submission thread. [Review rep
-  ly](https://lore.kernel.org/all/86ffe7f8-88f6-429f-bc4e-
-  468fba5ed668@amd.com/) · [v2 submission](https://lore.kernel.org/all/2
-  0261002152948.85308-3-robin.clark@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included König,
-  Sumit Semwal, Dmitry Baryshkov, Jianfeng Liu, and the `dri-devel`,
-  `linux-arm-msm`, `freedreno`, and `linux-media` lists. König supplied
-  the recorded review. [Submission
-  headers](https://patchwork.freedesktop.org/patch/757703/)
-- **4.3 Record:** Clark described limited foreign-import testing in v1.
-  In a separate thread, Liu reported a targeted test on one Snapdragon
-  X1E78100 with `DMABUF_DEBUG=y`: writes through the CMA-heap mapping
-  were visible through MSM's GEM mapping and vice versa. He tested the
-  series on a v7.3-rc4-based kernel. This verifies the changed CPU
-  mapping path on hardware. [Clark's testing note](https://lore.kernel.o
-  rg/all/20260926183051.25754-1-robin.clark@oss.qualcomm.com/) · [Liu's
-  test results](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/)
-- **4.4 Record:** Liu separately documented GPU translation faults and
-  IOMMU unmap warnings during video decode. Those involve device
-  mappings outside the candidate. His proposed IOMMU follow-up was
-  withdrawn after review. The CPU mmap change has no dependency on it.
-  [Test matrix](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/) · [Follow-up withdrawal](https://lore.kern
-  el.org/all/20260929032744.37269-1-liujianfeng1994@gmail.com/)
-- **4.5 Record:** Searches of the stable list by subject and underlying
-  debug issue found no relevant nomination or technical objection.
-  Direct archive searches had access failures, so this is limited to the
-  results recovered through `lei` and the retrieved threads.
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one standalone v1, dated September 7, 2026.
+  The retrieved thread contains the patch and Hawking Zhang’s review,
+  with no objection, revision request, or stable nomination in either
+  message. [Submission and review](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.2 Record:** `b4 dig -w` identified `amd-
+  gfx@lists.freedesktop.org`, Horatio Zhang, Hawking Zhang, and Jack
+  Xiao. Hawking replied with `Reviewed-by`. Alex Deucher’s sign-off is
+  in the commit.
+- **4.3 Record:** The submission includes a pre-fix
+  `KFDQMTest.AllQueues` failure at `KFDQMTest.cpp:365` while creating an
+  SDMA queue. The archive search found the report and its quoted review
+  reply. The number of affected users and a post-fix hardware test
+  result are unverified. [Author’s test
+  output](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.4 Record:** The revision listing, thread, and author/subject
+  search identified a single patch with no companion patch.
+- **4.5 Record:** The cross-list subject and failure-text searches
+  returned the two `amd-gfx` messages. Direct stable-archive requests
+  returned HTTP 403, including on retry, and stable-filtered archive
+  queries returned 404. An independent stable-list discussion remains
+  unverified and carries no weight in the verdict.
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are `msm_gem_object_mmap()` and
-  `msm_gem_fault()`. MSM registers them as its GEM mmap callback and VMA
-  fault callback respectively. [Callback tables](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1184)
-- **5.2 Record:** `drm_gem_mmap_obj()` invokes the object mmap callback
-  for a DRM-file mapping. The VM invokes `msm_gem_fault()` through
-  `vm_ops->fault` on an MSM-owned mapping. The PRIME export helper also
-  calls the object mmap callback for exported GEM objects. PRIME re-
-  export of a foreign import returns the original dma-buf. [DRM
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1222) · [PRIME
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:761) · [Re-
-  export](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:451)
-- **5.3 Record:** The old fault path locks the object, obtains
-  `get_pages()`, and passes a page-derived PFN to `vmf_insert_pfn()`.
-  The new import path calls `dma_buf_mmap()`, which validates the range,
-  sets the VMA file and offset, and invokes the exporter's mmap
-  callback. The tested CMA exporter installs its own fault handler and
-  uses its own pages. [MSM fault](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:330) · [CMA
-  exporter](/home/sasha/linux-cve/drivers/dma-buf/heaps/cma_heap.c:168)
-- **5.4 Record:** The imported mapping is reachable from ordinary
-  userspace with access to the DRM render node and buffer. PRIME import
-  and MSM GEM info are render-allowed. MSM's `GET_OFFSET` accepts the
-  imported handle, and DRM mmap checks the caller's access to the
-  object. [MSM GEM info](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_drv.c:594) · [PRIME ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) ·
-  [DRM access check](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem.c:1304)
-- **5.5 Record:** Both the local shmem helper and Panthor already clear
-  the VMA state, delegate to the exporter, and drop the GEM reference on
-  success. The local PRIME helper documentation also warns against
-  servicing imported-buffer faults from its page array. [Panthor
-  precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/panthor/panthor_gem.c:743) · [PRIME
-  documentation](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1048)
+- **5.1 Record:** `pqm_create_queue()` is the only modified function.
+  Semcode was unavailable, so I used the diff, `git grep`, and source
+  inspection.
+- **5.2 Record:** There are two direct callers in the driver,
+  `kfd_ioctl_create_queue()` for normal userspace requests and
+  `kfd_criu_restore_queue()` for checkpoint restore. Both run in process
+  context. [Normal creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:446) ·
+  [Restore](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:1096)
+- **5.3 Record:** The function looks up the process-device record,
+  checks its queue count, assigns a queue ID, initializes the queue, and
+  calls `dev->dqm->ops.create_queue()`. `create_queue_cpsch()` checks
+  device capacity, allocates an SDMA slot when appropriate, increments
+  the process-device count, and calls `add_queue_mes()` for active MES
+  queues. [Device queue creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2243)
+- **5.4 Record:** `AMDKFD_IOC_CREATE_QUEUE` dispatches to
+  `kfd_ioctl_create_queue()`, which calls the affected function and
+  propagates its error. A process with the required device access can
+  reach it without a privileged ioctl flag. The separate CRIU operation
+  has a capability check. [Ioctl registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:3502)
+- **5.5 Record:** GFX 9.4.3, 9.4.4, and 9.5.0 already use 255 in this
+  function. KFD allocates a 1,024-entry process queue-ID bitmap, and the
+  process-device queue count is an `unsigned int`. Both accommodate the
+  proposed ceiling. [Queue-ID allocation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:180) · [KFD
+  limits](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:98)
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The local `msm_gem_import()` allocates the array, and
-  `msm_gem_fault()` consumes it. Commit `5e0ed1108504d` reverted
-  enabling `DMABUF_DEBUG` by default on debug kernels. The option
-  remains selectable and the page-stripping wrapper remains active when
-  selected. [Local Kconfig](/home/sasha/linux-cve/drivers/dma-
-  buf/Kconfig:43) · [Local import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1327)
-- **6.2 Record:** `git apply --check --verbose` succeeded against the
-  unmodified target file. No backport adjustment is needed.
-- **6.3 Record:** The default-setting revert reduces exposure. The local
-  object mmap callback still handles imports itself, and the later page-
-  array removal is outside `HEAD` ancestry. No equivalent CPU mapping
-  fix was found. [Local mmap callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1125)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. This checkout selects the GFX 12.1.0 KFD interface and
+  MES block, yet omits 12.1.0 from the 255 branch. The affected code is
+  present. [KFD device selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:472) · [Local
+  limit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:347)
+- **6.2 Record:** `git apply --check --index` succeeded with a two-line
+  offset. I applied the patch without edits to an isolated copy of this
+  HEAD and built `kfd_process_queue_manager.o` with AMDGPU and HSA
+  enabled. The original checkout’s `.config` disables AMDGPU.
+- **6.3 Record:** The targeted history search found earlier queue-limit
+  work. Reading the live condition and testing its original behavior
+  confirmed that this tree still rejects queue 128 on the target IP.
 
-### Phase 7 — Subsystem
+## Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Qualcomm MSM DRM/GEM buffer sharing.
-  The runtime change is confined to the driver's handling of imported
-  buffers. [Driver configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/Kconfig:3)
-- **7.2 Record:** The last 20 local MSM commits show active maintenance
-  across GPU power management, display, memory lifetime, and error
-  handling. The page-array assumption itself dates to the original PRIME
-  support.
+- **7.1 Record:** **IMPORTANT**, driver-specific. The affected subsystem
+  is AMD KFD compute queue management under
+  `drivers/gpu/drm/amd/amdkfd/`.
+- **7.2 Record:** The latest 20 local KFD commits show active
+  maintenance, including queue restore, doorbell allocation, GPU reset,
+  and GFX 12.1 SDMA fixes.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is MSM users mapping foreign
-  dma-bufs through GEM. The verified missing-page-information case is
-  configuration-specific. Same-device MSM self-import can reuse the
-  native GEM object. [MSM PRIME import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem_prime.c:65)
-- **8.2 Record:** The failure requires an imported CPU mapping whose
-  attachment supplies no usable page information. On arm64, enabling
-  `DMABUF_DEBUG` establishes that condition directly. It is independent
-  of timing. Deployment frequency is unknown.
-- **8.3 Record:** **HIGH** for mapping correctness. The fault handler
-  can derive its mapping from an array entry the import never populated
-  with a valid exporter page. The evidence establishes that defect. A
-  particular crash, disclosure, or corruption event on v7.3.6 remains
-  unverified.
-- **8.4 Record:** **High benefit for affected configurations, low-to-
-  moderate compatibility risk.** The patch restores the exporter's
-  control over CPU mappings and follows an existing DRM implementation.
-  Userspace will receive the exporter's mapping restrictions, including
-  refusal where applicable. The CMA exporter, for example, requires a
-  shareable mapping. [CMA mmap policy](/home/sasha/linux-
-  cve/drivers/dma-buf/heaps/cma_heap.c:184)
+- **8.1 Record:** The affected population is processes using KFD on GFX
+  12.1.0 with enough available resources to reach the old ceiling.
+  `CONFIG_HSA_AMD` depends on AMDGPU. [KFD
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
+- **8.2 Record:** The trigger is deterministic for ordinary queue
+  creation. One process has 127 queues on a device and requests another.
+  KFD publishes the CP count, SDMA engine counts, and available queues
+  per engine. The exact 32 CP and 16 × 6 SDMA combination comes from the
+  submitting hardware report. Workload prevalence is unverified.
+  [Topology calculation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_topology.c:2128) · [Reported
+  topology](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **8.3 Record:** **MEDIUM** severity. A valid userspace queue request
+  fails, preventing the reported workload from using the full advertised
+  capacity. The documented symptom is a failed operation and test.
+- **8.4 Record:** The benefit is concrete for workloads reaching this
+  limit. The risk is low because the patch changes one device match and
+  preserves downstream resource checks. A compiled test of the original
+  and patched admission logic passed **6,168 comparisons**, covering
+  counts 0–256, six IP versions, and both debug states.
 
-### Phase 9 — Stable decision
+## Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  defect, an independent hardware test of shared-buffer contents,
-  relevant maintainer review, and a clean standalone application. The
-  counterweights are the narrower exposure after the debug-default
-  revert and the user-visible change in exporter permissions. The
-  outstanding test limitation is that Liu exercised the series, and I
-  did not build or run the isolated candidate on v7.3.6 hardware.
+- **9.1 Record:** Evidence for backporting includes the reported
+  hardware test failure, the local MES and ioctl paths, the existing 255
+  precedent, the clean application, the object build, and the boundary
+  test. The main limitations are the narrow trigger and lack of a post-
+  fix run on matching hardware. No local prerequisite or conflict
+  surfaced.
 - **9.2 Record:** The six requested criteria evaluate as follows. [Local
   stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+  kernel-rules.rst:8)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the established DRM
-  delegation and reference pattern. The identical mmap change was
-  exercised on Snapdragon hardware. |
-  | Fixes a real user-facing bug | PASS | Local MSM can accept an import
-  without valid pages for its userspace fault handler. |
-  | Important issue | PASS | Correct backing memory is essential to a
-  shared CPU mapping. |
-  | Small and contained | PASS | 24 added lines, one driver file, two
-  functions. |
-  | No new feature or API | PASS | Uses existing GEM and dma-buf
-  interfaces. |
-  | Applies to this tree | PASS | Clean `git apply --check` on v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reviewed exact-IP change,
+successful object build, and direct before/after boundary test. Hardware
+retest remains unverified. |
+| Fixes a real user-visible bug | PASS | The submitted test records an
+SDMA creation failure, and the local ioctl propagates the error. |
+| Fixes an important issue | PASS | A supported hardware configuration
+cannot allocate its advertised queues. Functional severity is medium. |
+| Small and contained | PASS | One hunk, one function, +4/−3 including
+comments. |
+| No new feature or API | PASS | The existing queue ioctl, queue types,
+and 255 ceiling are reused. |
+| Applies to this tree | PASS | The unmodified patch applies and the
+affected object compiles on v7.3.6. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The existing CPU mapping defect justifies taking the
-  candidate independently. Its benefit does not depend on also taking
-  the page-array removal or the GPU mapping work.
+- **9.3 Record:** This fits the hardware-specific workaround category.
+  It corrects a software limit on an already-supported GPU.
+- **9.4 Record:** The demonstrated allocation failure and narrow fix
+  justify backporting the commit as written to v7.3.6.
 
-### Verification
+## Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the commit on `origin/master` with a path-limited subject
-search. `git show` verified its author, body, and four trailers. Both
-supplied blob IDs matched the upstream commit. |
-| 2 | Compared the two blobs, inspected all three hunks, and checked
-`--numstat`. Read the local DRM reference success/error paths, dma-buf
-namespace export, callback checks, and VMA handoff. |
-| 3 | Ran line-limited `git blame`, inspected the introducing commits,
-and checked release and `HEAD` ancestry with `git merge-base --is-
-ancestor`. Reviewed path-limited file, author, and function history, the
-six series commits, and the relevant `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes. Read
-the v1/v2 threads, compared patch IDs, and checked Patchwork. Retrieved
-Liu's test and follow-up discussion with `lei`. Direct web requests
-encountered 403/503 or access errors, and the attempted Patchwork API
-URL returned 404. The Patchwork page and mailing-list messages were
-recovered. Targeted stable-list searches yielded no relevant discussion.
-|
-| 5 | Used source search and manual tracing for PRIME import/export, GEM
-mmap, render permissions, MSM fault dispatch, and CMA exporter
-callbacks. Cross-checked shmem and Panthor implementations and the PRIME
-helper's documented restrictions. |
-| 6 | Verified the release with `git describe HEAD` and the Makefile.
-Inspected the local Kconfig revert and compared the worktree file with
-`HEAD`. The upstream diff passed a read-only application check. |
-| 7 | Read MSM Kconfig and maintainer entries and inspected the last 20
-commits limited to `drivers/gpu/drm/msm`. |
-| 8 | Traced the debug attachment wrapper, arm64's separate DMA length,
-scatterlist page iteration, and PRIME conversion return value. Compared
-those results with MSM's fault code and Liu's hardware observations.
-Exact-tree runtime symptoms and prevalence remain unverified. |
-| 9 | Checked the local stable rules against the verified diff,
-applicability, runtime scope, review, and test evidence. No local build
-or hardware test was performed. |
+| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
+commit object. The scoped `master` search had no match. The
+`origin/master` search found `cf8112f6714e` with the supplied subject,
+body, and trailers. |
+| 2 | Compared the upstream parent and commit, counted the diff, and
+read the entire local function. Confirmed one changed hunk and the order
+of the debug override, count check, and allocation. |
+| 3 | Ran bounded blame, path-limited file and author histories, subject
+searches, commit inspection, and ancestry checks. Distinguished the
+v4.15 HWS limit from the GFX 12.1.0 support present by v7.0. Checked
+maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both retrieved
+messages. Cross-list archive queries recovered the test report and
+review. Direct web and stable-filtered queries had the access failures
+recorded in 4.5. |
+| 5 | Searched callers and read ioctl dispatch, CRIU restore, KFD/MES
+setup, queue-count accounting, queue-ID storage, and SDMA allocation.
+Confirmed both userspace paths and the continuing resource checks. |
+| 6 | Checked local source and related history, dry-ran the patch
+against the index, and applied it in isolation. Built the patched x86-64
+object and verified its `pqm_create_queue` symbol with `nm`. The
+reviewed source file in the original checkout matches HEAD. |
+| 7 | Read the KFD and AMDGPU maintainer entries and the latest 20 path-
+limited KFD commits. |
+| 8 | Compared the author’s topology with the driver’s CP geometry, SDMA
+accounting, and sysfs calculations. Compiled and ran the extracted
+original and patched limit checks. Queue 128 passes the patched check,
+queue 256 hits the new ceiling, and the debug override passes its
+boundary cases. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** the host exposes no `/dev/kfd` and its visible GPU has a
+different GFX target, so I could not rerun `KFDQMTest.AllQueues` on GFX
+12.1.0. User prevalence and independent stable-list discussion also
+remain unverified. |
 
 **YES**
 
- drivers/gpu/drm/msm/msm_gem.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index c4cff3d53d81b..fb111b06c5457 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -23,6 +23,8 @@
- #include "msm_gpu.h"
- #include "msm_kms.h"
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index e4cc31826b008..2b86d359c4065 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -341,12 +341,13 @@ int pqm_create_queue(struct process_queue_manager *pqm,
+ 	unsigned int max_queues = 127; /* HWS limit */
  
-+MODULE_IMPORT_NS("DMA_BUF");
-+
- static void update_device_mem(struct msm_drm_private *priv, ssize_t size)
- {
- 	uint64_t total_mem = atomic64_add_return(size, &priv->total_mem);
-@@ -338,6 +340,9 @@ static vm_fault_t msm_gem_fault(struct vm_fault *vmf)
- 	int err;
- 	vm_fault_t ret;
- 
-+	if (drm_WARN_ON_ONCE(obj->dev, drm_gem_is_imported(obj)))
-+		return VM_FAULT_SIGBUS;
-+
  	/*
- 	 * vm_ops.open/drm_gem_mmap_obj and close get and put
- 	 * a reference on obj. So, we dont need to hold one here.
-@@ -1126,6 +1131,25 @@ static int msm_gem_object_mmap(struct drm_gem_object *obj, struct vm_area_struct
- {
- 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
+-	 * On GFX 9.4.3/9.5.0, increase the number of queues that
+-	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0.
++	 * On GFX 9.4.3/9.5.0/12.1.0, increase the number of queues that
++	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0/12.1.0.
+ 	 */
+ 	if (KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
+ 	    KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
+-	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0))
++	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
++	    KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0))
+ 		max_queues = 255;
  
-+	if (drm_gem_is_imported(obj)) {
-+		int ret;
-+
-+		/* Reset both vm_ops and vm_private_data, so we don't end up with
-+		 * vm_ops pointing to our implementation if the dma-buf backend
-+		 * doesn't set those fields.
-+		 */
-+		vma->vm_private_data = NULL;
-+		vma->vm_ops = NULL;
-+
-+		ret = dma_buf_mmap(obj->dma_buf, vma, 0);
-+
-+		/* Drop the reference drm_gem_mmap_obj() acquired.*/
-+		if (!ret)
-+			drm_gem_object_put(obj);
-+
-+		return ret;
-+	}
-+
- 	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
- 	vma->vm_page_prot = msm_gem_pgprot(msm_obj, vma_get_page_prot(vma));
- 
+ 	q = NULL;
 -- 
 2.53.0
 
