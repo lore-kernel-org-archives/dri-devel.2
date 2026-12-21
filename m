@@ -2,99 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F47606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CD5606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwbTvmHF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL0QmalK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F422210E702;
-	Mon, 21 Dec 2026 05:45:37 +0000 (UTC)
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDF6110E702
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 05:45:31 +0000 (UTC)
-Received: by mail-oo2-f6.google.com with SMTP id
- 46e09a7af769-86656924352so286822a34.1
- for <dri-devel@lists.freedesktop.org>; Sun, 20 Dec 2026 21:45:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797831931; x=1798436731; darn=lists.freedesktop.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
- b=VwbTvmHFchHQC56J/Gk1YgYlgollyS4w4k4ppfbQi+3ICSpUtDVf3jg8I9AUYo5Tih
- 9g8hlMaIbUzFDiGlrghClAuDCF7dj0Ksi0n6F7WrqpGdyxyNY0xbfIjfr4WuyVqGSsio
- uGZVcgomv47rT6womerC1IiH2BHPk7o7rq0uVvrKQxDVhpP0HaaZJ3jDX4+QceiQZjpC
- 3sNm3q3hI6Kte6lzk763/61vbcjFsKRvHvXOnB71/zeKjtJ5Pwe91djiqUJv4CFHHzxQ
- jrm2/ZBzRYRhA1GyXIkJtn3OqWsxQBW0zdzCUl22u6rP1o6BCTxZN7Ihe5gjYlBeSKAB
- tK6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797831931; x=1798436731;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
- b=1MOu3Naj5HUnCTudRXXPw+20XFwdzeCLoecIJS5pNPfiKKOTgFXFRp2W8T18WmangH
- WDWJVMWmVezo8HyOd5qv7VkBWN7PMvvROZmeERaCO6i1szKpPDF8EwnApG0Ky2nvhE9w
- OsofUJlmEh9FHtS8s7YOwPWHXwV1L9HnJjGUT/8JnjtQM6SjhNOkCtE9b2MYa8I+kmA1
- KqVqqc/+YGeeLhkJfbaxfCekT7WJ4w+XOaho4eYp6gAkWomtxqvSNiNMoOFMG4MBHLx4
- IL0dgURfcP1VGXUYWfn/xZEBhBqXlu9LYh2zoIxM+PdVl3m/FMf3LwrYyMUccrh3uj6O
- Rcfw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFW8BVyuMbr9etMfB/LL4xoEHWLmMrgo8OWsWTy/W+TH9da2S9RGWdoJPDC3V2xi6rJvSCNToi0zkc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEzIBFPK4mPNRlVY5iL4n9BD4M/GG80iGgW8D+LKnLdJBqrx1WN
- sM58NHLJ+NtTfCL919pk0I2whxEPNORaOnC8NobgU5jiewPu91SSo20i
-X-Gm-Gg: AZFdTZe4LyvKGNu2njVxS+gP7kXBlbkRZhezIcH+YqDrZUN07kbNL1XYFxYWaTH172m
- nzwYvfHgTjapmeZWYahzOrYL/dgcYC8aUMQAhcC7dT6/FujhPBmsedrllOXh0lRnDZ88k/DtYdo
- pYPe7HM37Y5NlLueFNodGSGnJFA4JZkK9VPDu2/z0UlooD3REuHWB3KcAeZTcg1X4KW/WnKM8Z9
- LWbQx1hiLpgbfY4Pe2wg7ZgvNTXfd3sj9asf90ZtsLTogaGxSegxwfRdsgGPDWyF9pDsRfnXozJ
- M3KEuO/Bo53i2f5R0zcTw8NyWbnPqy0fcwFbB8Kf1ZO6p9HjE5OKPXVWLny4aO7xZ5+SdFmJvVq
- Yedn1kZdiJTMJN5r7JRfeocxQ5nQpAgnBP+7Ebsp8Q41qOsCWpfTzkEJvFo/sryEh5CwOBh5po8
- hgWrEm8uorw70Kd1taMV/U2DKNjG4pAg71qDmUnKsME4Pdg5LE34xnsBFmbxlwF6sCjRrA17szN
- /qGBncsfgc0Tpe5IlWWQvBBLX24o9pDP6RT+2HzkwFJ2ZkFjpAmzSOw/+WM9peKn/WUvFwLjjKa
- n0q7R2yjYo1hkWEZNr4MYLAuF23mszTh4YJjJOoSdwydvYJ7L6BTx+vGyg==
-X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id
- 46e09a7af769-8664e8c5286mr4442397a34.13.1797831930882; 
- Sun, 20 Dec 2026 21:45:30 -0800 (PST)
-Received: from [192.168.0.118] ([50.26.120.197])
- by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-866537172e9sm5729664a34.2.2026.12.20.21.45.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 21:45:29 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Sun, 20 Dec 2026 23:45:24 -0600
-Subject: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
- on resume
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42F5E10E29D;
+	Mon, 21 Dec 2026 05:49:31 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF4F610E03E;
+ Mon, 21 Dec 2026 05:49:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6D73144088;
+ Mon, 21 Dec 2026 05:49:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2864D1F000D9;
+ Mon, 21 Dec 2026 05:49:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797832164;
+ bh=4cvus8eHJI5UMRyz02ia1D7sjvFlIKKl0RkRmd1II4o=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=kL0QmalKBq7l/fKHHvHrjrCKck4oUa2HqcudEnWxTGoPrCOUQZFzOdmEiREdF1A+R
+ M3uMQI5rXtUKcH1GZK+YU9nl+9OWTHWrhZcFkCSaxFhhPN95j1Y0/XE0Y79D0S3zRW
+ DQRyKuXWORSbCYA+8jgx/m4ngra99l4ZOsDrW7chCv3logdd8mPf5UuIktO611s5rg
+ xx54EHGwqja0vefDALb2k7xaqxBcWsIjr82cuYj3ofN4VhjuvxMEDfakv5XUV/DlSs
+ yO4xglHLN1AzcSjCbkWQBI20LyPsM799sB+j/8WB0P3dwhOulJXHmsW4TG5OxVe+sp
+ eQdLKt8HISPpw==
+Message-ID: <sashiko-outbox-280993@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <7dbe79d710b1abb9229a8df48a32a4e9d5dfef18.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <sashiko-outbox-268116@kernel.org>
+ <7dbe79d710b1abb9229a8df48a32a4e9d5dfef18.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslk0Sbuuo9SheajBrQRqJIi
- 3j3olDoptDtX7y/wsQp8ASlWCHxEqYQH1AKnQlwXfVoGYOHUoCSqiBFBbqeq4QpxhnHgdFrF3u
- PrrGXWrqc80JDJmBM3ITn4d7umYAuTHNMr2Oz0F4/4vmHuBASOt1YZWprtJHXdqhCf3JxgF1c1
- F+KQkJJVpKhmjyrb2Xbtjdbwp39AAEAAA==
-X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Priyank Rathod <rathodpriyank@google.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797831927; l=4467;
- i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
- bh=rpsvDLXtvCHiREMEd0ERhNzZogt+xCymVMmqpm2gK94=;
- b=wptK0eBZySVXSLfLAvV70m5Rx62ilCQyIfSkRmHHzXmpYN0GUAYjizG40ZTOe8KJQ7wo5o897
- iFYg+U9gPRjDlX0J+fodBa9RLMrbW6aebnjPoCBrWQUoj2Zv/kAp4dc
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+Date: Mon, 21 Dec 2026 05:49:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,126 +52,253 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
-Port (AMD Phoenix GPP Bridge) from D3cold sets its PME Status, with the
-port itself as the requester, and sometimes another such PME pending
-behind it. No interrupt is raised, so nothing clears it. The next runtime
-suspend then triggers a wakeup right away, and the GPU never stays in
-D3cold again.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] drm/i915/panel: panel_anchor_fixed_mode() skips valid
+  lower-rate VRR anchors
+- [Medium] drm/i915/panel: panel_anchor_fixed_mode() accepts
+  joiner/unfeasible anchors
+- [Medium] drm/i915/panel: missing intel_mode_valid() and vtotal_max
+  check in VRR anchor
+- [Medium] drm/i915/panel: VRR anchoring enabled on DISPLAY_VER =3D=3D 11
+  without HAS_LRR
+- [Medium] drm/i915/panel: intel_panel_fixed_mode_vrr() alters unquirked
+  VRR panels
+- [Low] drm/i915/panel: overloads core EDID preferred-mode quirk for VRR
+  anchor policy
+--
 
-Add a resume quirk that clears these PMEs, waiting for pending ones, up to
-a bound. PMEs from other devices are left to the PME driver.
+commit 8af318cbf39b7d30bfc25fb05bafb7fdc2ae17b8
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
-This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
-broken: it fires because the GPU's Root Port still has PME Status set from
-powering up. I don't know why the port does this.
+drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
-v7.4-rc7:
-- The GPU stays in D3cold after being woken, including across three
-  s2idle suspends.
-- Disabling the quirk brings the problem back.
-- Clearing PME Status only once isn't enough when another PME is pending.
-- HDMI hotplug wakes the GPU and it returns to D3cold (tested with v2).
+This patch adds VRR anchor mode selection for quirked multi-refresh-rate
+panels on full modesets and updates intel_panel_fixed_mode_vrr() to pick
+the highest vrefresh mode within the requested mode's VRR family when no
+vrr_ref_mode is present.
 
-The other models from v4 are untested and may use a different Root Port.
-If yours is affected, please send "lspci -nn".
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..a7587e70e4afd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
 
-The quirk only clears PMEs the port signals for itself, and leaves others
-to the PME driver. It doesn't take the PME driver's lock; at worst, a real
-PME arriving during resume is delayed until the device resends it.
+[ ... ]
 
-The investigation and patch were done with the help of an LLM. Tested-bys
-from other Legion/LOQ owners are welcome.
+> @@ -82,6 +83,166 @@ static bool is_vrr_compatible(const struct drm_displa=
+y_mode *mode1,
+>  			      DRM_MODE_MATCH_3D_FLAGS);
+>  }
 
-[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-3668ce0c2efd@gmail.com
----
-Changes in v3:
-- Resume quirk for the AMD Phoenix Root Port instead of a PME driver
-  change (Krishna)
-- Clear only the port's own PMEs, waiting for pending ones, and leave the
-  rest to the PME driver (Priyank, Sashiko)
-- Link to v2: https://lore.kernel.org/r/20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com
+[ ... ]
 
-Changes in v2:
-- Clear PME Status directly instead of queueing the work item, which also
-  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
-- Check conventional PCI devices below the port after clearing (Priyank)
-- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
----
- drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+> +static const struct drm_display_mode *
+> +panel_anchor_fixed_mode(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		if (!intel_vrr_is_in_range(connector, drm_mode_vrefresh(fixed_mode)))
+> +			continue;
+> +
+> +		if (!best_mode ||
+> +		    drm_mode_vrefresh(fixed_mode) > drm_mode_vrefresh(best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+> +
+> +	if (!best_mode)
+> +		return NULL;
+> +
+> +	enum drm_mode_status status;
+> +
+> +	status =3D connector->base.helper_private->mode_valid ?
+> +		connector->base.helper_private->mode_valid(&connector->base, best_mode=
+) :
+> +		MODE_OK;
+> +	if (status !=3D MODE_OK) {
+> +		drm_dbg_kms(connector->base.dev,
+> +			    "[CONNECTOR:%d:%s] VRR anchor mode " DRM_MODE_FMT
+> +			    " rejected (%d)\n",
+> +			    connector->base.base.id, connector->base.name,
+> +			    DRM_MODE_ARG(best_mode), status);
+> +		return NULL;
+> +	}
+> +
+> +	return best_mode;
+> +}
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 4a02fc80755d..909570597f74 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev *dev)
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400e, pci_fixup_no_msi_no_pme);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400f, pci_fixup_no_msi_no_pme);
- 
-+/*
-+ * Device [1022:14ed]
-+ * When powered up from D3cold, the Root Port sets PME Status with its own
-+ * Requester ID, sometimes with another such PME pending, and without an
-+ * interrupt.  Nothing clears it, so the next runtime suspend wakes the port
-+ * right away.  Clear those PMEs on resume, and leave others to the PME driver.
-+ */
-+#define STALE_ROOT_PME_TRIES	16
-+
-+static void pci_fixup_stale_root_pme(struct pci_dev *dev)
-+{
-+	u32 rtsta;
-+	int i;
-+
-+	if (pci_pcie_type(dev) != PCI_EXP_TYPE_ROOT_PORT)
-+		return;
-+
-+	for (i = 0; ; i++) {
-+		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
-+		if (PCI_POSSIBLE_ERROR(rtsta) ||
-+		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
-+			return;
-+
-+		if ((rtsta & PCI_EXP_RTSTA_PME) &&
-+		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(dev))
-+			return;
-+
-+		if (i == STALE_ROOT_PME_TRIES)
-+			break;
-+
-+		if (rtsta & PCI_EXP_RTSTA_PME)
-+			pcie_clear_root_pme_status(dev);
-+		else
-+			usleep_range(10, 20);
-+	}
-+
-+	pci_dbg(dev, "Gave up clearing stale PMEs (%#010x)\n", rtsta);
-+}
-+DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_AMD, 0x14ed, pci_fixup_stale_root_pme);
-+
- static void apex_pci_fixup_class(struct pci_dev *pdev)
- {
- 	pdev->class = (PCI_CLASS_SYSTEM_OTHER << 8) | pdev->class;
+[Severity: Medium]
+Should mode_valid() be checked inside the loop rather than only on the
+single highest-vrefresh candidate?
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+On a quirked panel with three or more VRR-range fixed modes (for example
+60 Hz, 120 Hz, and 165 Hz), if link training fallback causes only the
+165 Hz mode to fail mode_valid(), this drops anchoring completely instead
+of selecting 120 Hz and breaks seamless 60 Hz <-> 120 Hz switching.
+Returning NULL also falls through to intel_panel_fixed_mode_vrr_highest(),
+which does not call mode_valid() and can re-pick the rejected mode.
 
-Best regards,
--- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+[Severity: Medium]
+Is connector->base.helper_private->mode_valid() enough to ensure the
+anchor mode will not fail downstream atomic checks or force pipe joiner?
 
+For eDP, intel_dp_mode_valid_format() accepts multi-pipe joiner candidates
+regardless of pipe availability and skips intel_dp_mode_valid_with_dsc()
+link-bandwidth checks, while also ignoring dynamic limits such as
+max_bpp_x16 or CDCLK/DBUF constraints.  Once adjusted_mode is overwritten
+with the anchor, neither intel_dp_compute_config() nor the retry loop in
+intel_atomic_check_config_and_link() falls back to the requested lower
+refresh rate, so a valid 60 Hz modeset can fail with -EINVAL or, if joiner
+is allocated, have intel_vrr_compute_config() clear crtc_state->vrr.in_range
+and disable VRR and LRR.
+
+[Severity: Medium]
+Can panel_anchor_fixed_mode() and the subsequent vtotal stretching in
+intel_panel_compute_config_vrr() bypass intel_mode_valid() and the Gen 11+
+vtotal_max limit of 8192?
+
+connector->panel.fixed_modes comes directly from raw EDID probed modes,
+and helper_private->mode_valid() never calls intel_mode_valid().  Even if
+the unstretched anchor is valid, stretching a high-refresh anchor (such as
+2560x1600 at 240 Hz stretched down to 48 Hz) pushes adjusted_mode->vtotal
+past 8192, which intel_set_transcoder_timings() then programs directly into
+TRANS_VTOTAL and TRANS_VSYNC.
+
+[ ... ]
+
+> +static const struct drm_display_mode *
+> +intel_panel_fixed_mode_vrr_highest(struct intel_connector *connector,
+> +				   const struct drm_display_mode *mode)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +	int vrefresh =3D drm_mode_vrefresh(mode);
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		int fixed_mode_vrefresh =3D drm_mode_vrefresh(fixed_mode);
+> +
+> +		if (!intel_vrr_is_in_range(connector, fixed_mode_vrefresh))
+> +			continue;
+> +
+> +		/*
+> +		 * VRR can only stretch the vblank down, a fixed mode slower
+> +		 * than the requested vrefresh can not reach it.
+> +		 */
+> +		if (fixed_mode_vrefresh < vrefresh)
+> +			continue;
+> +
+> +		if (!is_vrr_compatible(fixed_mode, mode))
+> +			continue;
+> +
+> +		if (fixed_mode->hdisplay !=3D mode->hdisplay ||
+> +		    fixed_mode->vdisplay !=3D mode->vdisplay)
+> +			continue;
+> +
+> +		/*
+> +		 * An exact vrefresh match matches the requested mode, keep
+> +		 * its exact timings instead of re-rounding them via the
+> +		 * highest vrefresh mode of the family.
+> +		 */
+> +		if (fixed_mode_vrefresh =3D=3D vrefresh)
+> +			return fixed_mode;
+> +
+> +		if (!best_mode ||
+> +		    fixed_mode_vrefresh > drm_mode_vrefresh(best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+
+[ ... ]
+
+> @@ -97,6 +258,14 @@ intel_panel_fixed_mode_vrr(struct intel_connector *co=
+nnector,
+>  	    !intel_vrr_is_in_range(connector, drm_mode_vrefresh(vrr_ref_mode)))
+>  		return NULL;
+> =20
+> +	/*
+> +	 * Without a vrr_ref_mode anchor the pipe at the highest vrefresh mode
+> +	 * of the family of the requested mode, so that a later seamless switch
+> +	 * to a higher vrefresh does not need a full modeset.
+> +	 */
+> +	if (!vrr_ref_mode)
+> +		return intel_panel_fixed_mode_vrr_highest(connector, mode);
+
+[Severity: Medium]
+Does this unconditional dispatch to intel_panel_fixed_mode_vrr_highest()
+change full-modeset selection on unquirked VRR panels, contradicting the
+commit message claim that panels without the quirk are unaffected?
+
+On an unquirked VRR panel with multiple pixel-clock families, an
+allow_modeset=3Dtrue commit requesting a lower-refresh mode whose timings
+match a higher-dotclock family (for example a virtual VRR mode with an
+extended vertical front porch) now stays locked to that higher-dotclock
+family instead of dropping to a closer lower-dotclock fixed mode for power
+savings as intended by 4a2bdf0c87c7 ("drm/i915/panel: Attempt VRR based
+refresh rate change for !allow_modeset").
+
+Also, within a single is_vrr_compatible() family all modes share clock,
+horizontal timings, and vsync offsets, so intel_panel_compute_config_vrr()
+produces the same adjusted_mode whether the highest or closest vrefresh
+fixed mode is chosen.  The hdisplay and vdisplay check in
+intel_panel_fixed_mode_vrr_highest() is also redundant because
+is_vrr_compatible() already compares them via drm_mode_match_timings_vrr().
+
+[ ... ]
+
+> @@ -246,11 +414,39 @@ static int intel_panel_compute_config_vrr(struct in=
+tel_atomic_state *state,
+>  	const struct drm_display_mode *fixed_mode =3D NULL;
+>  	int vrefresh, fixed_mode_vrefresh;
+> =20
+> +	/*
+> +	 * On panels whose EDID preferred timing is not the highest refresh
+> +	 * rate one, anchor the pipe on the highest refresh rate fixed mode
+> +	 * on a full modeset. This keeps the pipe on the same clock family as
+> +	 * the seamless switches that follow, including after a suspend/resume
+> +	 * cycle which re-enables the pipe with a full modeset. Seamless
+> +	 * updates keep the previous behaviour, an anchor switch there would
+> +	 * not pass the !allow_modeset fastset checks anyway.
+> +	 */
+> +	if (state->base.allow_modeset &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+
+[Severity: Low]
+Should i915 VRR dotclock anchoring be gated on the core EDID preferred-mode
+quirk DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE?
+
+Commit "drm/edid: prefer the highest vrefresh native mode for adaptive sync
+panels" already adds CSOT MNE007QB5-2 to the core EDID quirk table
+specifically to opt into i915 VRR anchoring.  Conversely, any panel later
+added to that core quirk for another driver or purely to fix EDID
+preferred-mode ordering will silently force i915 to run at the highest
+dotclock on all full modesets, regressing power efficiency when userspace
+requests a lower refresh rate.
+
+[Severity: Medium]
+Should VRR anchoring also require HAS_LRR(display) instead of running on
+DISPLAY_VER =3D=3D 11?
+
+intel_vrr_is_in_range() is true whenever HAS_VRR(display) holds
+(DISPLAY_VER >=3D 11), but intel_vrr_compute_config() only sets
+crtc_state->update_lrr when HAS_LRR(display) is true (DISPLAY_VER >=3D 12).
+On DISPLAY_VER =3D=3D 11, intel_pipe_config_compare() therefore rejects
+fastsets whenever crtc_vtotal or vertical sync timings change, so anchoring
+increases pixel clock and link power with no seamless VRR switching
+benefit and breaks existing seamless M/N DRRS fastsets because update_m_n
+does not exempt crtc_vtotal.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2dc04ed6ba30719b402=
+05122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D2
