@@ -2,64 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CD7606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF6606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcFXa298
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SvI2BQTv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2363210E114;
-	Mon, 21 Dec 2026 12:42:33 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9506810E114
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:42:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4983F446EC
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:42:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 2E0541F000DA
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797856946;
- bh=S7aL91/1V4t131HGMiTOBQYG4Xc6rWhUuR2lMnhEMqg=;
- h=From:To:Subject:Date:In-Reply-To:References;
- b=kcFXa298nuxryM0lZdE04Xf+5F5oWNaFaHiKzaukV1L+GYXkEpVvkUIzdPeE3WDL/
- G7GezSBAd3Bbwx1hZYgVVe7gVFUIQtFX4YhDnSaLHnhMmJ2lTVx2vpbjiqy7DEeqiB
- B1mPuuxz9LP7Ya/HU7b7MRIDwHJ8FXAM+In8Z4pElOL4xiutQ+QYvISrl1im8hnh+G
- PUQspiKiRbh6OQwrPLxOupwiXT2xNp/iYgQoFg5EGrRNJplZ78euXjgkngnUqo6mXN
- J1bBL6WUKgjuDXanbf2SzEsYrHYathGK6U90lq0/eYYnEBdTajZRarQWET8wHeO7Xl
- 3E0gzobYzQRQw==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix,
- from userid 48)
- id 2AA00240069F; Mon, 21 Dec 2026 12:42:26 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: dri-devel@lists.freedesktop.org
-Subject: [Bug 222451] amdgpu: backlight actual_brightness does not match
- requested brightness (custom brightness curve) + 'failed to write reg' errors
- after 7.3.4 -> 7.3.9 on Ryzen 5 7530U
-Date: Mon, 21 Dec 2026 12:42:26 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_video-dri@kernel-bugs.osdl.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Video(DRI - non Intel)
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: aros@gmx.com
-X-Bugzilla-Status: RESOLVED
-X-Bugzilla-Resolution: ANSWERED
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_video-dri@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_status resolution
-Message-ID: <bug-222451-2300-GFXyU7elJs@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222451-2300@https.bugzilla.kernel.org/>
-References: <bug-222451-2300@https.bugzilla.kernel.org/>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 483B110E92F;
+	Mon, 21 Dec 2026 12:59:43 +0000 (UTC)
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DEC710F5DC
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 12:59:36 +0000 (UTC)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jtJHn3nvrzMlhw;
+ Mon, 21 Dec 2026 13:59:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1797857973; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=GuDMHtfKOwe0Bje2LY6lhTDOiRDbZdOGraN+FYQ1ppE=;
+ b=SvI2BQTvw8+Q6bEGpGwCQsGKpo1FUxhyHnn0xc3l/Kgg5HKihb0PXkuxqAne6QirAFeKpW
+ AfZ4VmsWO6l0qhyxdj6IJ1s8L7/9ixIZDTASYnuxgz6NqO4Tqs57UvXJhB0K+it9is7D9H
+ Sj54n+mJI1tLUXxfAZyiDfkeJXS7Y80K3X81yTwtDhgIUwult6+MtCFs/vK3ql01JJIYd7
+ Yq5epqNC353xVXiAp0Sp0x3DCwLOL8tzVkH0ZD1luqU7mS6pnCnWelhsHUE3QGx3DOUqfo
+ jM0yuP/3j/tCFjovna07lJ3YEhJ5xeXFwG+z5/ayZJEFn06A5gEFRbxMHkgZ0g==
+Message-ID: <09c0975be88d4d5d228357a462ea4a88642bb629.camel@mailbox.org>
+Subject: Re: [PATCH v2] drm/sched: Use READ_ONCE() in spsc_queue_peek()
+From: Philipp Stanner <phasta@mailbox.org>
+To: Yi Lu <cod2643377464@163.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
+Cc: Christian =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Tvrtko
+ Ursulin <tvrtko.ursulin@igalia.com>, 	dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Yi Lu	 <amatri@whu.edu.cn>, Jing Chen
+ <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,  Ruichao Liang
+ <ruichao.liang@ntu.edu.sg>
+Date: Mon, 21 Dec 2026 13:59:28 +0100
+In-Reply-To: <20261216101125.408-1-cod2643377464@163.com>
+References: <20261216101125.408-1-cod2643377464@163.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MBO-RS-META: m3kob83siqiqi6jbqrd83zfyqfi44cc8
+X-MBO-RS-ID: 718a7f1ad89f613993f
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,26 +63,40 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222451
+Hi,
 
-Artem S. Tashkinov (aros@gmx.com) changed:
+On Wed, 2026-12-16 at 18:11 +0800, Yi Lu wrote:
+> From: Yi Lu <amatri@whu.edu.cn>
 
-           What    |Removed                     |Added
-----------------------------------------------------------------------------
-             Status|NEW                         |RESOLVED
-         Resolution|---                         |ANSWERED
+[=E2=80=A6]
 
---- Comment #1 from Artem S. Tashkinov (aros@gmx.com) ---
-Repost here https://gitlab.freedesktop.org/drm/amd/-/issues
+>=20
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
 
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+This fires warnings because the rule is that Reported-by should be
+followed by a Link: or Closes: tag.
+
+If you want to acknowledge your colleagues, you could do that with
+Suggested-by:
+
+Or just a Cc: tag.
+
+
+and btw, please wait >24h with submitting new revisions, so that a
+discussion has some time to unravel, also with people in different time
+zones; and to reduce noise on the mailing lists a bit.
+
+
+Regards,
+Philipp
