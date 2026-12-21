@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D4E6170F8A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B23F60C8AA9
+	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g687XrVD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRI1xDM9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFE7210F925;
-	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F0C9A10F91D
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:43:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D6EF510F91F;
+	Mon, 21 Dec 2026 17:43:49 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EDA0310F924;
+ Mon, 21 Dec 2026 17:43:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D5D07441BB;
- Mon, 21 Dec 2026 17:43:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1391F000DE;
- Mon, 21 Dec 2026 17:43:30 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id F04916269A;
+ Mon, 21 Dec 2026 17:43:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE7D1F008B5;
+ Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875011;
- bh=IURDKbpftzpDsT3WM73Ox+5jKPYerFBfdO5lLlmVBNo=;
+ s=k20260515; t=1797875022;
+ bh=5z/1M8svulRF8ZRTzvz54Y8/jnapzP0iopG/8t1CGLw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=g687XrVDiCMziWWng9wtUcjxKdFI63LXrU/7yGIIIdIFCuplbu8FHiNg/7Gy+CWy9
- 9DDI+5fEO2bXaUuF/WXkCo14AupvozcNbZHWGrzXtraj7YEGQ3gHLRcz4dvRZHsXA1
- tdqg+Txzd157eS9yLy9n9Rj+wXXoYkrPLQWRyQ9R/2/vKh1MBdQQzPmzBCwGq3kOr/
- Wiwfg0pqv0Pd65bdQ77us1rrdDb+kaZhjYmJ/jMinQpYRusGosnxemEglEYjUPRj+P
- FroQP7eh/zYyiY+qh14Pvci57ep4XCogo5Sqpx5aodm+FYFNy2KkclYjeWnZMyF8LE
- nt9PYmn3Ve9Mg==
+ b=oRI1xDM93oD8NmD+l8Fypfs7yOfxuYg1iKuJv/yJDBkcAW8bRorTPbK9Qvd0kzbuC
+ 6xgMQkQcyqHXzWABbDP9z9fl1ei08BPjQyoXdWnzaAfLu9roJV5g77jJ0v62NCuiHB
+ jQflcMaINJQLPwEaB+vj6Woq85uWmFemrKmA0i4JBWSP4sDDfJYsmDVsJEPXyP07TI
+ FBzU7v13RqCEYg21NuVdK/qKndFHoQkQl6JRKK6GBnWnsPpj2uU7p8Kp9/4IfgXjtL
+ dl70amyDmXTm1Wp8pzdFrWVclI/XScfieVuY61BWPONpC0W9I+o4CQig5fJVt4cAqp
+ yM0G5dGwgiPSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Jani Nikula <jani.nikula@intel.com>,
- Harry Wentland <harry.wentland@amd.com>,
+Cc: Tomasz Siemek <tomasz.siemek@amd.com>, Alvin Lee <alvin.lee2@amd.com>,
+ James Lin <pinglei.lin@amd.com>, Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/edid: Parse HDMI 2.2 FRL rates from the
- SCDS
-Date: Mon, 21 Dec 2026 12:05:06 -0500
-Message-ID: <20261221171316.1184659-991-sashal@kernel.org>
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Use mpcc_id instead of hubp
+ instance
+Date: Mon, 21 Dec 2026 12:05:12 -0500
+Message-ID: <20261221171316.1184659-997-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,341 +69,372 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Tomasz Siemek <tomasz.siemek@amd.com>
 
-[ Upstream commit fa19199dc93ccf09ff5aaee7014f4596280911f8 ]
+[ Upstream commit 8e4670efd6dd231967bcf19e52efc31c5b7c7d4f ]
 
-[Why]
-drm_get_max_frl_rate() only decodes Max_FRL_Rate values 1-6, so a sink
-advertising an HDMI 2.2 rate (7, 8 or 9) falls into the default case and
-is reported as having no FRL support at all.
+[why]
+Hubp pointer is not initialized for older asics.
 
-[How]
-Decode the HDMI 2.2 Max_FRL_Rate values 7, 8 and 9 as 16, 20 and 24 Gbps
-per lane over 4 lanes.
+[how]
+Use mpcc_id field from plane resources instead of instance number
+by dereferencing hupb pointer.
 
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Tomasz Siemek <tomasz.siemek@amd.com>
+Signed-off-by: James Lin <pinglei.lin@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 12d5a58d5bd747da992a04da44cfcaf711c8fef9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport this commit to the checked-out v7.3.6 tree
-(`1a0388846138e`).** The parser currently turns a valid HDMI 2.2 sink
-capability into zero, which makes the Intel display driver skip Fixed
-Rate Link (FRL) training on an otherwise eligible DisplayPort-to-HDMI
-converter. In a compiled test using the local code, rate code 9 and a 48
-Gbit/s converter produced a zero training limit before the patch and a
-48 Gbit/s limit afterward. That restores use of a link rate this kernel
-already supports. AMD needs a companion change to get the same benefit.
-[Local parser](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6141) ·
-[Intel training decision](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_dp.c:4280)
+The checked-out tree is **v7.3.6**. This commit stops a NULL dereference
+of `plane_res.hubp` when the MPCC id is filled in, which is the crash on
+DCE (Vega and older) introduced by refactors already in this tree. It
+should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `drm/edid`. Action `Parse`. The patch
-  decodes three HDMI 2.2 maximum FRL rates from the Sink Capability Data
-  Structure (SCDS).
-- **1.2 Record:** `Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>`,
-  `Reviewed-by: Jani Nikula <jani.nikula@intel.com>`, `Reviewed-by:
-  Harry Wentland <harry.wentland@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. The message identifies source commit
-  `12d5a58d5bd7`. It has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
-  by`, `Link`, or stable `Cc` trailer. [Mainline commit](https://linux.g
-  ooglesource.com/linux/kernel/git/torvalds/linux/%2B/fa19199dc93ccf09ff
-  5aaee7014f4596280911f8)
-- **1.3 Record:** The author identifies a specific failure. An HDMI sink
-  advertising code 7, 8, or 9 gets recorded as supporting zero lanes at
-  zero Gbit/s. The message names the HDMI specification version and
-  supplies no affected kernel version, display model, trace, or hardware
-  test.
-- **1.4 Record:** The subject reads like protocol enablement, but the
-  body describes loss of an existing capability. The local Intel driver
-  confirms the distinction matters because zero suppresses training even
-  at an older, mutually supported rate. [Sink eligibility
-  check](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:4248)
+**Record:** [drm/amd/display] [Use] Replace `hubp->inst` with
+`plane_res.mpcc_inst` because the HUBP pointer is not initialized on
+older ASICs.
 
-### Phase 2 — Diff
+Tags present: `Reviewed-by: Alvin Lee`, `Signed-off-by: Tomasz Siemek`,
+`Signed-off-by: James Lin`, `Tested-by: Daniel Wheeler`, `Signed-off-by:
+Alex Deucher`. No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no
+`Link:`. Absence of those tags is expected for this review.
 
-- **2.1 Record:** One file, `drivers/gpu/drm/drm_edid.c`, one hunk, one
-  function, `drm_get_max_frl_rate()`. Twelve insertions and zero
-  deletions.
-- **2.2 Record:** On the normal EDID parsing path, inputs 7, 8, and 9
-  previously reached `default`. The new cases return four lanes at 16,
-  20, and 24 Gbit/s per lane respectively. Codes 0–6 and 10–15 retain
-  their previous results. [Submitted diff](https://mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg647724.html)
-- **2.3 Record:** This is a capability-decoding error. The local masks
-  already extract all four bits, so the values reach the switch intact.
-  Both the ordinary FRL field and the Display Stream Compression (DSC)
-  FRL field use this decoder. [Field masks](/home/sasha/linux-
-  cve/include/drm/drm_edid.h:254) · [DSC caller](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_edid.c:6210) · [Ordinary
-  caller](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6304)
-- **2.4 Record:** The change writes constants that fit both existing
-  `u8` outputs. It adds no indexing, hardware access, allocation, or
-  locking. The material risk is how consumers handle a larger maximum.
-  Intel caps it at the converter limit, and AMD’s existing conversion
-  returns zero for the new pairs. [Intel limit](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:4189) · [AMD
-  conversion](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1169)
+The body says the HUBP pointer is not initialized on older ASICs, so
+reading `hubp->inst` is invalid. The fix reads `mpcc_inst` from plane
+resources instead. No stack trace is in the message itself.
 
-### Phase 3 — Git history
+This is a bug fix written without the word “fix”: it removes a pointer
+dereference that faults when `hubp` is NULL.
 
-- **3.1 Record:** Blame attributes the entire local switch to
-  `4499d488f6ee`, “drm/edid: Parse MAX_FRL field from HFVSDB block.” It
-  introduced the HDMI 2.1 decoder, first present in the v5.12 release
-  cycle. The limitation arises when newer sinks use the additional
-  encodings.
-- **3.2 Record:** There is no `Fixes` target. An ancestry check
-  independently confirmed that `4499d488f6ee` is in local `HEAD`.
-- **3.3 Record:** Recent file history includes panel-type parsing
-  (`1258f9c9ff1d`) and a tiled-block bounds fix (`faaa1e115583`).
-  Neither changes this switch. The candidate was submitted as patch 1 of
-  2. [Series cover letter](https://mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg647725.html)
-- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
-  Local history includes FRL status polling (`df94112ceebf`) and HDMI
-  DSC capability parsing (`5d7e0cc4afda0`). `MAINTAINERS` identifies
-  reviewers Wentland and Nikula as AMD Display Core and Intel DRM
-  Display maintainers respectively. [AMD maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:1112) · [Intel maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:13050)
-- **3.5 Record:** The parser patch has no missing prerequisite. Its
-  companion, `175fcf337795`, changes AMD’s reverse conversion from lane
-  count and rate back to an index. AMD needs that follow-up for end-to-
-  end benefit. The Intel path consumes the parsed numbers directly. [AMD
-  call site](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1217) ·
-  [Intel consumer](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139)
+## Phase 2: Diff
 
-### Phase 4 — Mailing-list research
+**Record:** One file,
+`drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c`. Six assignments
+change, no other logic. Functions: `hwss_build_fast_sequence` (gamut
+remap and output transfer function), `hwss_add_dpp_program_gamut_remap`,
+`hwss_add_dpp_set_output_transfer_func`,
+`hwss_set_output_transfer_func`, `hwss_program_gamut_remap`. Surgical,
+single-file.
 
-- **4.1 Record:** `b4 dig` and its `-a` revision lookup received server
-  errors from lore. The mailing-list archive supplied the original
-  `[PATCH 1/2]`, whose three cases match the commit. Jani Nikula
-  reviewed the patch and Harry Wentland reviewed the series. Neither
-  review raised an objection or requested changes. I found no numbered
-  revision in the material retrieved. [Original
-  submission](https://mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg647724.html) · [Nikula’s
-  review](https://mid.mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg648026.html) · [Wentland’s
-  review](https://www.mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg647961.html)
-- **4.2 Record:** `b4 dig -w` also failed. Archived thread headers
-  identify Alex Deucher, Harry Wentland, Leo Li and DRM maintainers
-  among the recipients, with `dri-devel` and `amd-gfx` copied. [Archived
-  thread headers](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
-- **4.3 Record:** The cover letter describes the link training below the
-  sink’s capability. I found no independent report identifying a
-  display, measured rate, or affected-user count for this bug. [Author’s
-  account](https://mail-archive.com/dri-
-  devel%40lists.freedesktop.org/msg647725.html)
-- **4.4 Record:** Patch 2 adds the AMD mappings and three KUnit cases
-  for the reverse conversion. Those cases test AMD’s helper. The parser
-  received separate testing in this review. [Companion
-  submission](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
-- **4.5 Record:** The retrieved reviews contain no stable nomination or
-  objection. Direct stable-archive search was inaccessible, so the wider
-  stable-list discussion remains unverified.
+Before, those helpers set `mpcc_id` from `plane_res.hubp->inst`. After,
+they set it from `plane_res.mpcc_inst`. In this tree,
+`hwss_set_output_transfer_func` already has Timur Kristóf’s NULL check
+(`hubp ? hubp->inst : 0`); the patch replaces that with `mpcc_inst`. The
+visual-confirm and MPC memory-power lines in `hwss_build_fast_sequence`
+still dereference `hubp->inst` and are not part of this commit.
 
-### Phase 5 — Code semantics and reachability
+**Bug class:** NULL pointer dereference. `struct plane_resource` has
+both `struct hubp *hubp` and `uint8_t mpcc_inst`. DCE pipes never own a
+HUBP. The same file already uses `mpcc_inst` for the input transfer
+function and `dc_stream_set_gamut_remap`.
 
-- **5.1 Record:** `drm_get_max_frl_rate()` is the only modified
-  function.
-- **5.2 Record:** It has two direct callers,
-  `drm_parse_hdmi_forum_scds()` for the ordinary rate and
-  `drm_parse_dsc_info()` for the DSC rate. `drm_parse_cea_ext()`
-  dispatches both HDMI Forum vendor-specific and sink capability data
-  blocks to the SCDS parser. [CTA dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_edid.c:6516)
-- **5.3 Record:** The modified helper has no callees. Intel multiplies
-  the returned lane count and rate, takes account of an applicable DSC
-  limit, and caps the result at the converter maximum. The local
-  converter decoder returns at most 48 Gbit/s. [Intel
-  calculation](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139) · [Converter
-  capability table](/home/sasha/linux-
-  cve/drivers/gpu/drm/display/drm_dp_helper.c:3684)
-- **5.4 Record:** A DRM master can force a connector probe with
-  `GETCONNECTOR`. Intel’s detect callback reads the EDID, calls
-  `drm_edid_connector_update()`, and reaches the CTA parser. During link
-  setup, `intel_dp_check_frl_training()` skips training if the parsed
-  sink maximum is zero. An ordinary non-master query cannot force that
-  reprobe. [Ioctl gate](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_connector.c:3543) · [Intel EDID
-  update](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:6174) · [Link
-  setup](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_ddi.c:2708)
-- **5.5 Record:** AMD’s reverse decoder is the matching six-rate
-  assumption. A separate DP diagnostic iterates over the parsed lane
-  count to read per-lane error status. Four is already a supported
-  count, with registers for lanes 0–3. [Error-counter
-  loop](/home/sasha/linux-
-  cve/drivers/gpu/drm/display/drm_dp_helper.c:3955) · [Lane
-  registers](/home/sasha/linux-cve/include/drm/display/drm_dp.h:1378)
+**Fix quality:** The substitution matches the field the neighboring code
+already trusts. On DCN, pipe acquire stores `mpcc_inst` from
+`dpps[pipe]->inst`, and hubp/dpp objects for that slot are constructed
+with the same instance, so the value does not change when `hubp` is non-
+NULL. On DCE, `dc_state` is `kvzalloc`’d and DCE resource setup never
+writes `mpcc_inst`, so it stays 0. `dce110_set_output_transfer_func` and
+DCE `program_gamut_remap` do not read `mpcc_id`. Regression risk is low.
+The patch is not a new API or a feature.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. Its switch goes directly from case 6 to case 0 and
-  `default`. [Local switch](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_edid.c:6164)
-- **6.2 Record:** `git apply --check --verbose` accepted the exact
-  candidate hunk at line 6165 with a −29-line offset. No adaptation is
-  needed. The AMD companion also passed a separate applicability check,
-  including its test hunks.
-- **6.3 Record:** Local commit `71b57dd92f94` corrects when Intel should
-  honor a sink’s DSC limit. It leaves the EDID decoder untouched.
-  Inspection and execution of the local parser confirmed the false zero
-  persists.
+**Record:** The bad reads were introduced in this tree by Tomasz Siemek:
 
-### Phase 7 — Subsystem context
+- `d5622bd3a7f81` “Refactor DPP_PROGRAM_GAMUT_REMAP to drop pipe_ctx
+  param” (2026-07-07) — gamut helpers and `hwss_program_gamut_remap`
+- `6bfca938471b1` “Refactor DPP_SET_OUTPUT_TRANSFER_FUNC to drop
+  pipe_ctx” (2026-07-07) — output-TF helpers
+- `86507b581fb74` “Use current mpc pipe in set output transfer func”
+  (2026-07-15) — fast-sequence output TF
 
-- **7.1 Record:** **IMPORTANT** — shared DRM display capability parsing.
-  The specific impact is limited to display configurations consuming the
-  affected HDMI fields. Both i915 and Xe build the Intel display code
-  traced here. [i915 Makefile](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/Makefile:355) · [Xe
-  Makefile](/home/sasha/linux-cve/drivers/gpu/drm/xe/Makefile:280)
-- **7.2 Record:** The last 20 local DRM commits show active work across
-  several display and GPU drivers. The blame and file history establish
-  that this particular decoder predates that recent activity.
+All three are ancestors of HEAD. There is no `Fixes:` tag to follow.
 
-### Phase 8 — Impact and risk
+`6411a35690453` “Fix crash in hwss_set_output_transfer_func()” (Timur
+Kristóf, 2026-08-03) is also in this tree. It only NULL-checks that one
+function and documents the failure: `plane_res.hubp` is NULL on all DCE
+hardware, and the dereference oopses Vega and older GPUs. It names
+`6bfca938471b` as the commit that introduced it.
 
-- **8.1 Record:** The clearest standalone benefit is for an Intel
-  display driving an affected HDMI sink through an FRL-capable, source-
-  controlled protocol converter. AMD’s Display Core still receives rate
-  index zero with this patch alone.
-- **8.2 Record:** The trigger is deterministic when the sink advertises
-  ordinary rate code 7, 8, or 9. For Intel to start training, the
-  converter must also support source control and the link must be
-  eligible and not already trained. Frequency in deployed hardware is
-  unverified. [Training conditions](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp.c:4284)
-- **8.3 Record:** **MEDIUM** — loss of FRL training on a capable display
-  connection. The before/after test demonstrated the wrong decision. It
-  did not establish loss of a particular resolution or refresh rate on
-  physical hardware.
-- **8.4 Record:** **Meaningful benefit for affected users, low backport
-  risk.** The test covered every ordinary and DSC field encoding,
-  including their interaction with Intel’s converter ceiling. For
-  example, code 9 decoded to 96 Gbit/s total while the tested 48 Gbit/s
-  converter still limited the training rate to 48 Gbit/s.
+Recent history of this file is the block-sequence refactor by the same
+author. This commit is a standalone follow-up to that refactor, not
+patch N of a series that must be applied together. `mpcc_inst` already
+exists and is already written on DCN pipe acquire (`dc_resource.c`) and
+DCN hwseq init. No missing prerequisite.
 
-### Phase 9 — Stable decision
+Tomasz Siemek authored the refactor that introduced the bug and this
+follow-up. Alvin Lee reviewed it. Alex Deucher is the amdgpu maintainer
+who committed it.
 
-- **9.1 Record:** Evidence for backporting includes a reproducible false
-  zero, an existing training path affected by it, bounded downstream
-  behavior, maintainer review, and a clean apply. The limitation is
-  AMD’s need for patch 2. Physical-link behavior, deployment prevalence,
-  and complete archive history remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+## Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Compiled local parser and
-consumer checks passed before and after applying the hunk to a temporary
-copy. |
-| Fixes a real user-affecting bug | PASS | A valid sink maximum
-currently suppresses an existing Intel FRL training path. |
-| Important issue | PASS | Functional loss of a supported display-link
-mode, with medium severity. |
-| Small and contained | PASS | Twelve added lines in one switch. |
-| No new feature or API | PASS | Corrects the maximum supplied to
-existing consumers. The patch introduces no interface or link-training
-mechanism. |
-| Applies to this checkout | PASS | Exact patch accepted with a line
-offset only. |
+**Record:** The commit is not in this checkout, so `b4 dig -c <sha>`
+cannot be run. Lore search returned HTTP 403.
 
-- **9.3 Record:** No exception is needed. This qualifies as a display
-  interoperability fix under the ordinary stable bug-fix rule.
-- **9.4 Record:** Backport the parser change to v7.3.6 on its standalone
-  Intel merit. Include `175fcf337795` to carry the correction through
-  AMD’s separate conversion.
+Web search places the subject in the September 2026 amdgpu `drm-
+next-7.4` pull, in a Tomasz Siemek display series. Surrounding refactors
+from that series (`HUBP_WAIT_FOR_DCC_META_PROP`,
+`DPP_SET_INPUT_TRANSFER_FUNC`) are already in v7.3.6; this one is not.
 
-### Verification
+A related patch, “[PATCH] drm/amd/display: avoid NULL hubp deref when
+filling mpcc_id on DCE” (Honglei Huang, 2026-08-05, dri-devel), reports
+the same bug with a trace:
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the supplied message and `git show` for `12d5a58d5bd7`.
-Checked author, intent, trailers, and the corresponding mainline commit
-`fa19199dc93c`. |
-| 2 | Inspected the hunk and `--numstat`, compared patch IDs, and read
-the local masks, output types, and switch. Both commit forms yielded
-patch ID `0751f9c35a91665dc4564cc998d77c794448675d`. |
-| 3 | Ran line-limited blame, inspected the introducing commit, and
-checked ancestry against `HEAD`, v5.11, v5.12-rc1 and v5.12. Ran path-
-limited file, author, function-name, and FRL history searches. Checked
-reviewer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, retried it with external access, and ran `-a` and
-`-w`. Lore returned server errors. Subject, author, revision, and stable
-searches recovered the original posting, cover letter, recipients, and
-both reviews through archive mirrors. A complete revision or stable-
-discussion record could not be verified. |
-| 5 | Searched callers and field readers with `git grep` and `rg`. Read
-the probe callbacks, CTA and DSC dispatch, Intel training gate and
-ceiling, AMD conversion, and DP diagnostic loop. |
-| 6 | Checked `git describe`, `HEAD`, the Makefile, file history,
-related commit `71b57dd92f94`, and the exact local source. Ran
-independent dry applications of both patches. The candidate was applied
-only to a temporary source copy for testing. |
-| 7 | Inspected the last 20 path-limited DRM commits and the Intel
-driver build files. |
-| 8 | Compiled the extracted local SCDS and DSC parsers, Intel
-capability helpers and limit expression, and AMD conversion with host
-`cc`. Each build passed **3,584 combinations**: 16 ordinary codes × 16
-DSC codes × 2 converter DSC states × 7 converter ceilings. With code 9
-and a 48 Gbit/s converter, Intel eligibility changed from false to true
-and the limit from 0 to 48. AMD’s index remained zero. No physical
-display, full kernel build, or hardware link training was tested. |
-| 9 | Compared the verified behavior, diff size, test coverage,
-companion scope, and applicability against the checked-out stable rules.
-|
+- `BUG: kernel NULL pointer dereference, address: 0000000000000088`
+- RIP `hwss_set_output_transfer_func`
+- Call chain: `dce110_program_front_end_for_pipe` →
+  `dce110_apply_ctx_for_surface` → `commit_planes_for_stream` → atomic
+  commit, triggered by `plymouthd` on the first modeset of a Vega20
+  (DCE)
+- “HUBP only exists on DCN. On DCE, `pipe_ctx->plane_res.hubp` stays
+  NULL.”
+- “DCE never uses `mpcc_id`, so 0 is fine. On DCN the MPCC id matches
+  the HUBP instance.”
+
+That patch NULL-checks every `mpcc_id` assignment, including visual
+confirm and MPC power-on, which this commit leaves alone. No NAK of the
+Tomasz change showed up in what could be fetched. Stable-list discussion
+was not found (lore 403). **UNVERIFIED:** the full review thread of the
+Tomasz submission itself.
+
+## Phase 5: Call paths
+
+**Record:** Modified functions are the six above. No new functions.
+
+Callers in this tree:
+
+- `hwss_set_output_transfer_func`: `dce110_hwseq.c` (front-end program,
+  the oops path), `dce60_hwseq.c`, `dcn10_hwseq.c`,
+  `dcn20_program_pipe`, `dcn401_hwseq.c`. Userspace modeset and plane
+  commits reach this through `amdgpu_dm_atomic_commit_tail`.
+- `hwss_program_gamut_remap`: `dcn10`, `dcn20`, and `dcn50` plane
+  programming only. Those functions already use `hubp` before the call,
+  so `hubp` is non-NULL there. DCE programs gamut through its own
+  callback and does not call this wrapper. The userspace gamut path in
+  `dc.c` (`dc_stream_set_gamut_remap`) already passes `mpcc_inst`.
+- `hwss_build_fast_sequence`: only `commit_planes_for_stream_fast`. That
+  runs only when `enable_legacy_fast_update` is false. Every `dce*`
+  resource file sets that flag true, so DCE does not enter it. DCN30 and
+  later do.
+- `hwss_add_dpp_program_gamut_remap`: only
+  `commit_planes_do_stream_update_sequence`, and only if
+  `dc->debug.enable_block_sequence_programming` is set. Nothing in the
+  tree sets that flag; `struct dc` is `kvzalloc`’d, so it stays false.
+- `hwss_add_dpp_set_output_transfer_func`: `dcn401` only.
+
+DCE `dce110_set_output_transfer_func` uses `xfm` and `stream` only.
+DCN30’s output TF and gamut remap do pass `mpcc_id` into the MPC. On DCN
+that id is the DPP instance either way.
+
+No second copy of this bug pattern was searched outside this file beyond
+the sites the diff and Honglei’s patch already name. Visual confirm and
+MPC mem-power in `hwss_build_fast_sequence` still use `hubp->inst`.
+
+## Phase 6: This tree
+
+**Record:** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The pre-change lines are present and
+still read `hubp->inst`, including the ternary at
+`hwss_set_output_transfer_func`. The bug was introduced in the 7.3 cycle
+(July 2026 refactors). The fix landed in the 7.4 drm-next pull and is
+not in this checkout (`git log --grep` on this file is empty).
+
+The minus side of the diff matches this file, including the ternary that
+`6411a35690453` added, so it should apply cleanly. No other fix of the
+remaining sites is in the file.
+
+## Phase 7: Subsystem
+
+**Record:** AMD display core (`drivers/gpu/drm/amd/display`), inside
+amdgpu. Importance is driver-specific but high: it is the modeset path
+for every AMD GPU this driver supports, including Vega and older DCE
+parts. The file is under active refactor in this release; the bug is a
+product of that refactor, not of ancient code.
+
+## Phase 8: Impact and risk
+
+**Record:** Affected users are AMD GPU owners, specifically DCE (Vega
+and older) for the NULL deref, and all DCN parts for the id source.
+Trigger for the reported oops is the first modeset (`plymouthd` / fbdev
+restore), which is every boot on those machines. An unprivileged user
+can also commit a modeset through DRM if they can open the device; the
+reported trigger is the boot-time client.
+
+Failure mode if `hubp` is dereferenced: kernel NULL-pointer oops in the
+display commit path. Severity CRITICAL. In v7.3.6 the one function in
+that oops trace is already guarded. The other assignments this commit
+changes are the same bug in helpers that DCE’s default fast-update and
+gamut paths do not call. DCN callers have a real HUBP, and `hubp->inst`
+equals `mpcc_inst` because both objects are created with the same pipe
+instance and acquire copies `dpp->inst` into `mpcc_inst`.
+
+Benefit: closes the remaining unchecked `hubp->inst` reads from the
+refactor, and replaces the one-site “use 0” workaround with the field
+that is already 0 on DCE and already the MPCC id on DCN. Risk: very low.
+Six lines, one file, no locking, no API, no behavior change on the paths
+that run today. Benefit outweighs risk.
+
+## Phase 9: Decision
+
+For backporting: the NULL deref is real and oopses older AMD GPUs; the
+introducing commits are in v7.3.6; the fix is the upstream change,
+reviewed and tested at AMD; it is six lines and matches code already in
+this file; on DCE `mpcc_inst` is 0 and ignored, which is what the in-
+tree workaround already does; on DCN the two ids are the same instance.
+
+Against: `6411a35690453` already stops the reported `plymouthd` oops in
+`hwss_set_output_transfer_func`. DCE does not call
+`hwss_build_fast_sequence` (`enable_legacy_fast_update` is true).
+`hwss_program_gamut_remap` is only called from DCN paths that already
+require `hubp`. Block-sequence helpers are behind a debug flag that
+stays false. Visual confirm and MPC power-on in the fast sequence still
+dereference `hubp`.
+
+That partial mitigation does not make the rest of the refactor safe, and
+it does not make this patch wrong. The patch is the small, tested
+correction for every site it touches, and it applies to this tree as
+written.
+
+Stable rules:
+
+1. Obviously correct and tested: PASS. Field swap to a value this file
+   already uses; AMD `Tested-by` and maintainer sign-off. On DCN, hubp
+   and dpp for a pipe index are constructed with the same `inst`.
+2. Fixes a real bug: PASS. NULL deref of `hubp` on DCE, with an oops
+   trace on modeset. Introducing commits are in this tree.
+3. Important: PASS. Kernel oops during display commit. CRITICAL for the
+   unguarded sites; the one reported site is already guarded, and this
+   commit is still the complete form of that fix.
+4. Small and contained: PASS. Six lines, one file.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Current lines match the diff, including
+   the existing ternary.
+
+Not a device-id, quirk, DT, build, or documentation exception. It is a
+straight crash fix.
+
+## Verification
+
+- [Phase 1] Parsed subject and body: HUBP pointer uninitialized on older
+  ASICs; use `mpcc_inst`. Tags: Reviewed-by Alvin Lee, Tested-by Daniel
+  Wheeler, SOB Tomasz Siemek, James Lin, Alex Deucher. No
+  Fixes/Reported-by/Cc stable/Link.
+- [Phase 2] Diff vs tree: six `hubp->inst` → `mpcc_inst` assignments in
+  `dc_hw_sequencer.c`. Tree still has those reads at lines 1522, 1567,
+  2295, 2341, 2358–2359, 4331. `mpcc_inst` is `struct plane_resource` in
+  `core_types.h`. Input TF at line 1489 and `dc_stream_set_gamut_remap`
+  already use `mpcc_inst`.
+- [Phase 2] DCE consumers ignore `mpcc_id`:
+  `dce110_set_output_transfer_func` uses only `xfm` and `stream`; DCE
+  `program_gamut_remap` uses `xfm` and `stream`.
+- [Phase 3] `git blame`: gamut reads from `d5622bd3a7f81`, output-TF
+  reads from `6bfca938471b1` and `86507b581fb74`, ternary from
+  `6411a35690453`. `git merge-base --is-ancestor` confirms all four are
+  in HEAD.
+- [Phase 3] `git show 6411a35690453`: DCE `hubp` NULL, oops on Vega and
+  older, fixes `6bfca938471b`, one function only.
+- [Phase 3] `git log --grep='mpcc_id instead of hubp'` on this file:
+  empty. Author’s other commits on the file are the refactors, not this
+  fix.
+- [Phase 4] Web search: subject is in the Sept 2026 `drm-next-7.4`
+  amdgpu pull. Honglei Huang’s dri-devel patch (2026-08-05) has the
+  Vega20 NULL-deref oops at `hubp->inst` offset 0x88 during first
+  modeset. Lore fetch returned 403. `b4 dig` not run: commit is not in
+  this repo, so there is no local sha.
+- [Phase 5] Callers grepped: DCE calls `hwss_set_output_transfer_func`
+  from `dce110` and `dce60`. `hwss_program_gamut_remap` callers are
+  dcn10/20/50 only. `hwss_build_fast_sequence` only from
+  `commit_planes_for_stream_fast`, gated on
+  `!enable_legacy_fast_update`. All `dce*` resource files set
+  `enable_legacy_fast_update = true`.
+  `enable_block_sequence_programming` has no assignment in the tree.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7/3/6. Buggy lines present.
+  `dc_state_create` uses `kvzalloc_obj`, so untouched `mpcc_inst` is 0.
+  DCE110 underlay setup sets `mi`/`xfm` and never `hubp` or `mpcc_inst`.
+  DCN acquire sets `hubp = pool->hubps[pipe_idx]` and `mpcc_inst =
+  dpps[pipe_idx]->inst`. `dcn10_resource.c` creates `hubps[j]` and
+  `dpps[j]` with the same instance `i`.
+- [Phase 8] Failure mode from the in-tree commit message and the Honglei
+  trace: NULL deref → oops on modeset. Severity CRITICAL. Residual sites
+  this commit does not touch: visual confirm and MPC mem-power in
+  `hwss_build_fast_sequence` (lines 1577 and 1583).
+- UNVERIFIED: the Tomasz patch’s own lore thread and any stable-list
+  discussion (lore 403, no local sha for `b4 dig`). Not used for the
+  verdict. The code, the introducing commits, and the oops report were
+  verified locally or from the fetched dri-devel patch.
 
 **YES**
 
- drivers/gpu/drm/drm_edid.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../gpu/drm/amd/display/dc/core/dc_hw_sequencer.c   | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 85d1b4e849768..5659d9d134ccd 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -6165,6 +6165,18 @@ void drm_get_max_frl_rate(int max_frl_rate, u8 *max_lanes, u8 *max_rate_per_lane
- 		*max_lanes = 4;
- 		*max_rate_per_lane = 12;
- 		break;
-+	case 7:
-+		*max_lanes = 4;
-+		*max_rate_per_lane = 16;
-+		break;
-+	case 8:
-+		*max_lanes = 4;
-+		*max_rate_per_lane = 20;
-+		break;
-+	case 9:
-+		*max_lanes = 4;
-+		*max_rate_per_lane = 24;
-+		break;
- 	case 0:
- 	default:
- 		*max_lanes = 0;
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+index c98055364b8ea..c567b393a3f0d 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+@@ -1519,7 +1519,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 					params->dpp = current_mpc_pipe->plane_res.dpp;
+ 					params->mpc = dc->res_pool->mpc;
+ 					params->xfm = current_mpc_pipe->plane_res.xfm;
+-					params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
++					params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
+ 					params->plane = current_mpc_pipe->plane_state;
+ 					params->stream = current_mpc_pipe->stream;
+ 					params->is_top_pipe = current_mpc_pipe->top_pipe == NULL;
+@@ -1564,7 +1564,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 				otf_params->dpp = current_mpc_pipe->plane_res.dpp;
+ 				otf_params->xfm = current_mpc_pipe->plane_res.xfm;
+ 				otf_params->mpc = dc->res_pool->mpc;
+-				otf_params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
++				otf_params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
+ 				otf_params->is_top_pipe = resource_is_pipe_type(current_mpc_pipe, OPP_HEAD);
+ 				otf_params->stream = current_mpc_pipe->stream;
+ 				block_sequence[*num_steps].func = DPP_SET_OUTPUT_TRANSFER_FUNC;
+@@ -2292,7 +2292,7 @@ void hwss_add_dpp_program_gamut_remap(struct block_sequence_state *seq_state,
+ 		params->xfm = pipe_ctx->plane_res.xfm;
+ 		params->dpp = pipe_ctx->plane_res.dpp;
+ 		params->mpc = pipe_ctx->stream->ctx->dc->res_pool->mpc;
+-		params->mpcc_id = pipe_ctx->plane_res.hubp->inst;
++		params->mpcc_id = pipe_ctx->plane_res.mpcc_inst;
+ 		params->plane = pipe_ctx->plane_state;
+ 		params->stream = pipe_ctx->stream;
+ 		params->is_top_pipe = pipe_ctx->top_pipe == NULL;
+@@ -2338,7 +2338,7 @@ void hwss_add_dpp_set_output_transfer_func(struct block_sequence_state *seq_stat
+ 			.xfm = pipe_ctx->plane_res.xfm,
+ 			.dpp = pipe_ctx->plane_res.dpp,
+ 			.mpc = dc->res_pool->mpc,
+-			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
++			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 			.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
+ 			.stream = pipe_ctx->stream,
+ 		};
+@@ -2355,8 +2355,7 @@ void hwss_set_output_transfer_func(struct dc *dc, struct pipe_ctx *pipe_ctx)
+ 				.xfm = pipe_ctx->plane_res.xfm,
+ 				.dpp = pipe_ctx->plane_res.dpp,
+ 				.mpc = dc->res_pool->mpc,
+-				.mpcc_id = pipe_ctx->plane_res.hubp ?
+-						pipe_ctx->plane_res.hubp->inst : 0,
++				.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 				.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
+ 				.stream = pipe_ctx->stream,
+ 			}
+@@ -4328,7 +4327,7 @@ void hwss_program_gamut_remap(struct pipe_ctx *pipe_ctx)
+ 			.xfm = pipe_ctx->plane_res.xfm,
+ 			.dpp = pipe_ctx->plane_res.dpp,
+ 			.mpc = dc->res_pool->mpc,
+-			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
++			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 			.stream = pipe_ctx->stream,
+ 			.plane = pipe_ctx->plane_state,
+ 			.is_top_pipe = pipe_ctx->top_pipe == NULL,
 -- 
 2.53.0
 
