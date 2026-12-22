@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E579F606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB80606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6xo3PRu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1aT9bT5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5782010F0C3;
-	Tue, 22 Dec 2026 22:40:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3232710F0C7;
+	Tue, 22 Dec 2026 22:42:49 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98DB110F0C3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:40:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BFE6E10F0C7
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:42:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6295F41A88;
- Tue, 22 Dec 2026 22:40:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E511F000D9;
- Tue, 22 Dec 2026 22:40:19 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8A91440E10;
+ Tue, 22 Dec 2026 22:42:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 248F81F000D9;
+ Tue, 22 Dec 2026 22:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797979220;
- bh=1Mj9oL9u4YBamK4h/XYGVtcO8ZMY+l4kdwWx2wOxEaY=;
+ s=k20260515; t=1797979363;
+ bh=BGD6sub0Ei9dTdnJdp0jafHAYn1ecATSFHo1jglZcDs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=U6xo3PRufuteIrGrxT0xFfkeTpHceAqih9eIE42cRQnvszu/b27h/glEJS+GPJxo6
- KnvQFx5wVCFAyBKMZjS1bxcn1wkbxyIvXXHuFwpG2siBudKQ0pY7GS1Y8WwgNreunj
- uXasXHzxU69fSRQPCnC05NJnUgaqMWZ0aAWcbMtOWwoekU/AM/e0feUGT3SBIZaQAZ
- 66cmrMT8ST92BCn5ctb9hTC/HcWR3UDikEwExNj/iL7bt3hc3siJPjeTcL27w9gsjA
- EgClxIuRLM7mVXuoPlAh+xnB1t97aMG1bL+pkvJ324gbROj9k5p191d/69WfGvXh2z
- xgouzjcwwBXxg==
-Message-ID: <sashiko-outbox-285114@kernel.org>
+ b=h1aT9bT5E57DZQRY/YW/q8ouIObFh5OCY1ahC5anXd/1yOMh2tqgc7EjI+SfQyKfX
+ PHQoLQxUojpnPBuItlf7LXmlO71iVMy8wkQBZq8OshbrRJENRLF1ETBoBXJiuFvWn4
+ r/A9W3KuBMSJzFvVg5H6BwONJ+Rb9zogCpXyEpYMztC9N9O1A224dSSMxXJu8NSRnB
+ BYd6WrHyHzq7QB8MBVPzzyS30NvKMY1Wr06O/EqcQXNWLl912xr5OBC16r44+B0b48
+ vSH/KIh6DTMk0zpD0xzaA8NMoQXnur+OK/zAw6tXJoKGdmn67+ATJr7UIkZn9cRu+U
+ elKkOoCA4AEjA==
+Message-ID: <sashiko-outbox-285117@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT 5/7] arm64: dts: amlogic: g12: add VPU clocks
+Subject: Re: [PATCH RFT 1/7] dt-bindings: display: amlogic,meson-vpu: add
+ clocks and clock-names
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261222-aml-drm-to-ccf-v1-5-da0a6effd5ab@aliel.fr>
+In-Reply-To: <20261222-aml-drm-to-ccf-v1-1-da0a6effd5ab@aliel.fr>
 References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
- <20261222-aml-drm-to-ccf-v1-5-da0a6effd5ab@aliel.fr>
+ <20261222-aml-drm-to-ccf-v1-1-da0a6effd5ab@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 22:40:19 +0000
+Date: Tue, 22 Dec 2026 22:42:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,53 +62,141 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: amlogic: vpu CLKID_VCLK2_SEL parent conflicts with
-  mipi_dsi
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] dt-bindings: amlogic,meson-vpu: requiring clocks breaks DT
+  ABI compatibility
+- [Medium] dt-bindings: amlogic,meson-vpu: binding exposes 11 internal
+  clkc stages
+- [Medium] dt-bindings: amlogic,meson-vpu: missing vclk_div2 breaks HDMI
+  480i/576i ENCI
+- [Medium] dt-bindings: amlogic,meson-vpu: VCLK2_SEL assigned-clocks
+  clashes with DSI
 --
 
-commit 880fb872c6556ad40497aeede4a31e398bfe9214
+commit b1a172414fcb482a275b742164a7748931bbb93e
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-arm64: dts: amlogic: g12: add VPU clocks
+dt-bindings: display: amlogic,meson-vpu: add clocks and clock-names
 
-This commit adds the video clocks and default clock parent assignments to
-the VPU node in meson-g12-common.dtsi for G12A, G12B and SM1 SoCs.
+This commit adds required clocks and clock-names properties describing 16
+clocks to the Amlogic Meson VPU binding and updates the example node with
+those clocks and assigned-clocks entries.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
-64/boot/dts/amlogic/meson-g12-common.dtsi
-> index 3135566df8803..ad6bb5d9e0522 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> @@ -2172,6 +2172,30 @@ vpu: vpu@ff900000 {
+> diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.=
+yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+> index 3ae45db85ea79..285d1b7f4887c 100644
+> --- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+> +++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+> @@ -74,6 +74,28 @@ properties:
+>        - const: vpu
+>        - const: hhi
+> =20
+> +  clocks:
+> +    maxItems: 16
+> +
+> +  clock-names:
+> +    items:
+> +      - const: hdmi_pll_dco
+> +      - const: hdmi_pll_od
+> +      - const: hdmi_pll_od2
+> +      - const: hdmi_pll
+> +      - const: vid_pll_div
+> +      - const: vid_pll
+> +      - const: vclk_div
+> +      - const: vclk2_div
+> +      - const: vclk_div1
+> +      - const: vclk2_div1
+> +      - const: cts_enci_sel
+> +      - const: cts_enci
+> +      - const: cts_encp
+> +      - const: cts_vdac
+> +      - const: hdmi_tx
+> +      - const: vsync
+
+[Severity: Medium]
+Should the VPU binding expose the 11 internal HHI clock-controller stages
+(hdmi_pll_dco through cts_enci_sel) as consumer clocks?
+
+Only the last five entries (cts_enci, cts_encp, cts_vdac, hdmi_tx, and vsyn=
+c)
+are leaf clocks feeding the VPU logic.  The first 11 are intermediate PLL,
+divider, and mux stages inside clkc, and exposing cts_enci_sel without
+cts_encp_sel mirrors CLK_SET_RATE_NO_REPARENT in the Linux clock drivers.
+
+Cementing these internal stages in the DT ABI ties device trees to the
+current clock driver decomposition.  The binding should describe only the
+hardware leaf inputs and handle internal propagation in the clock driver.
+
+[Severity: Medium]
+Does omitting vclk_div2 from clock-names break HDMI 480i/576i interlaced
+modes?
+
+In meson_vclk_set(), HDMI ENCI modes run vclk at 54 MHz and select vclk_div2
+so ENCI runs at 27 MHz.  Because gxbb_cts_enci_sel and g12a_cts_enci_sel
+carry CLK_SET_RATE_NO_REPARENT, clk_set_rate() on cts_enci cannot reparent
+to vclk_div2 automatically.
+
+Without vclk_div2 available for manual reparenting alongside vclk_div1 and
+vclk2_div1, the driver cannot select the /2 divider and clocks ENCI at
+54 MHz instead of 27 MHz.
+
 [ ... ]
-> +			assigned-clocks =3D <&clkc CLKID_VCLK_SEL>, <&clkc CLKID_VCLK2_SEL>,
-> +					  <&clkc CLKID_CTS_VDAC_SEL>;
-> +			assigned-clock-parents =3D <&clkc CLKID_VID_PLL>, <&clkc CLKID_VID_PL=
-L>,
-> +						 <&clkc CLKID_VCLK2_DIV1>;
 
-[Severity: High]
-Does assigning CLKID_VCLK2_SEL to CLKID_VID_PLL here conflict with the
-mipi_dsi (dsi@7000) node in the same file, which assigns CLKID_VCLK2_SEL
-to CLKID_GP0_PLL?
+> @@ -109,6 +131,8 @@ properties:
+>  required:
+>    - compatible
+>    - reg
+> +  - clocks
+> +  - clock-names
+>    - interrupts
 
-platform_probe() runs of_clk_set_defaults() on every probe and deferred
-probe retry, so whichever of vpu or mipi_dsi probes last overwrites
-CLKID_VCLK2_SEL.  On DSI boards like meson-g12b-bananapi-cm4-mnt-reform2.dt=
-s,
-vpu can defer until after mipi_dsi has probed and enabled px_clk.
+[Severity: Medium]
+Can clocks and clock-names be added to required without breaking DT ABI
+backwards compatibility?
 
-Because g12a_vclk2_sel sets CLK_SET_RATE_NO_REPARENT and omits
-CLK_SET_PARENT_GATE, vpu probing last reparents the active mux to
-CLKID_VID_PLL.  dw_mipi_dsi_phy_init() later calls clk_set_rate() on
-px_clk without reparenting it back, breaking MIPI-DSI output.
+Existing GX and G12A/G12B/SM1 device trees (including meson-gx.dtsi and
+meson-g12-common.dtsi) define the vpu node without these properties, and the
+commit message notes that older DTs remain supported by the driver fallback.
 
-Conversely, if mipi_dsi probes last, meson_venci_cvbs_clock_config() does
-not reparent vclk2_sel back to vid_pll, breaking CVBS clocking.  Should
-vclk2_sel be reparented at runtime by the active display pipeline instead?
+Making them required invalidates deployed DTBs and fails dtbs_check on
+existing DTSIs.  Newly added properties on an established binding should
+remain optional.
+
+[ ... ]
+
+> @@ -120,10 +144,34 @@ additionalProperties: false
+> =20
+>  examples:
+>    - |
+> +    #include <dt-bindings/clock/gxbb-clkc.h>
+> +
+>      vpu: vpu@d0100000 {
+>          compatible =3D "amlogic,meson-gxbb-vpu", "amlogic,meson-gx-vpu";
+
+[ ... ]
+
+> +        assigned-clocks =3D <&clkc CLKID_VCLK_SEL>, <&clkc CLKID_VCLK2_S=
+EL>,
+> +                          <&clkc CLKID_CTS_VDAC_SEL>;
+> +        assigned-clock-parents =3D <&clkc CLKID_VID_PLL>, <&clkc CLKID_V=
+ID_PLL>,
+> +                                 <&clkc CLKID_VCLK2_DIV1>;
+
+[Severity: Medium]
+Won't assigning CLKID_VCLK2_SEL to CLKID_VID_PLL on the vpu node collide wi=
+th
+MIPI DSI on G12A/G12B?
+
+In arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi, mipi_dsi already
+assigns CLKID_VCLK2_SEL to CLKID_GP0_PLL to drive CLKID_CTS_ENCL for DSI
+panels.
+
+Because g12a_vclk2_sel has CLK_SET_RATE_NO_REPARENT and of_clk_set_defaults=
+()
+runs at probe time for each node, whichever device probes last overwrites
+CLKID_VCLK2_SEL's parent and breaks the other output.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-aml-drm-to=
--ccf-v1-0-da0a6effd5ab@aliel.fr?part=3D5
+-ccf-v1-0-da0a6effd5ab@aliel.fr?part=3D1
