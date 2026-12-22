@@ -2,47 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41433606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 09:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC69606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 09:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=g1odkGNK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QkkZBMy/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0CE110EABA;
-	Tue, 22 Dec 2026 09:44:38 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9CE1910EABA
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 09:44:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
- Reply-To:Content-ID:Content-Description;
- bh=4XLVBB1Pmz0ur34gG+OzSSgqVxF+VJc7vXe0tkM5ZnA=; t=1797932672; x=1799142272; 
- b=g1odkGNKrtAbdSLNCtSJ1SMzlXy72fkwXoNkzor1k36d6bPDJhBWuPDL5MOgk3UukjDeRBVBkwm
- IUXG8zrceDoB7s4tHYtNnpsorOjY3bcXNtAG6ZV7ck6n69QTGN3ghaTMjBZ2cZeFTvmTx0DFTdHTK
- /jvPKZOxG/0hEYOU9SjlJiQwFTtv2QZG80d/gjpH1QH7LLnitDr+9exzTbPXiQPJGKgPP8ktddMGc
- +IF3Pl0w2welXRU7TEGp73h5hN19xeHK3q7smQ1MGoPDWmXKhav2q2csiN1ok9beQvQ8kAv/iG4WX
- nkFGV01KOmVYQJ3aj3QNDrbuf6LUhGEDMuSw==;
-Date: Tue, 22 Dec 2026 10:44:25 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: "Kevin Hilman (TI)" <khilman@baylibre.com>,
- dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Neil Armstrong
- <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
-Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
- suspend/resume
-Message-ID: <20261222104425.4825d7a1@kemnade.info>
-In-Reply-To: <1e70a231-c263-45a9-8950-1775a9bc4ffd@ideasonboard.com>
-References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
- <c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
- <20261221140242.6508c9aa@kemnade.info>
- <1e70a231-c263-45a9-8950-1775a9bc4ffd@ideasonboard.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 89CB310EAC8;
+	Tue, 22 Dec 2026 09:45:11 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A2B210EAC8
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 09:45:04 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id B7AB21A1BA7;
+ Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 868D6602E5;
+ Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 2EB4F103C1A89; Tue, 22 Dec 2026 10:44:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797932700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
+ b=QkkZBMy/Dz9SrifE/+puD3EOk/Aub1RJ9zVwhL8Nrsh5f3ZknedhEsUVDFpZIwH5l+Ma+m
+ 8fchXTp/g6aWHn2S3UyV0wzeSaCm6sz3F/llG37oG54kKtG+/A31aqwulTqTzc1p5B8LLS
+ PMq772et9nWaxBYdwyHPXcwxk2i2t5kzXtHRKyUzS2K3UGcucd9W4Xl5Lt/LfF35v/far/
+ z8wlY3aYpESuwLxHYlE3wt4CqDCEmBhoZvfJZWdlZ5Yu974A5UsbLAxg+9y+VUcluBNOkC
+ AU5eit6Bywhd7dw7R1KlGQxQf3pV7pZSVXEzAIXrkF8i2piU3iGT7KUjXVTfcg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 10:44:47 +0100
+Message-Id: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+ <aw7m_cP9NsaKr2Vq@houat>
+In-Reply-To: <aw7m_cP9NsaKr2Vq@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,72 +76,164 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 15:06:01 +0200
-Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
+Hi Maxime,
 
-> Hi,
-> 
-> On 21/12/2026 15:02, Andreas Kemnade wrote:
-> > On Mon, 21 Dec 2026 11:09:14 +0200
-> > Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
-> >   
-> >> Hi,
-> >>
-> >> On 18/12/2026 18:45, Kevin Hilman (TI) wrote:  
-> >>> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> >>> but not omapdrm's global state.  Suspend's disable commit releases the
-> >>> planes' hw overlays from the global overlay map; resume restores the
-> >>> saved plane states, which still point at those overlays, and
-> >>> omap_plane_atomic_check() keeps them since nothing seems to have
-> >>> changed.  The map now says the overlays are free while planes use them,
-> >>> and the next suspend warns when it releases them again:
-> >>>
-> >>>     WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
-> >>>
-> >>> Drop the hw overlays from the saved plane states before resuming, so
-> >>> that the resume commit assigns overlays to the visible planes again.
-> >>>
-> >>> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> >>> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> >>> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
-> >>> ---
-> >>> Changes in v2:
-> >>> - Drop the stale overlays from the saved suspend state in
-> >>>     omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
-> >>>     suggested; normal commits are unchanged.
-> >>> - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
-> >>>
-> >>> Tomi: resume now reassigns every visible plane's overlays from an empty
-> >>> map, so with several planes a plane can get a different overlay than it
-> >>> had before suspend.  Is that acceptable, or should omapdrm also restore
-> >>> its global state?  
-> >>
-> >> I don't see an issue with that.
-> >>
-> >> Looks good to me. Andreas, can you test this?
-> >>  
-> > Nothing odd with it here,
-> > 
-> > Tested-by: Andreas Kemnade <andreas@kemnade.info> # TD028TTEC1/DM3730
-> > 
-> > Do we need any more multi-output testing?  
-> More testing never hurts, but I don't see anything here that 
-> specifically would be affected by multiple displays. But if you have a 
-> board with two displays and can test it there, I don't mind =).
-> 
-Basically same observations, issue with 2nd suspend, solved by this patch.
+On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
+> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
+>> Add a new helper to support cards implementing hotpluggable drm_bridges.
+>>
+>> drmm_hotplug_helper_init() registers to get notified of relevant events =
+and
+>> react by creating a bridge (if the pipeline is complete in the hardware)
+>> and destroying it on bridge removal.
+>>
+>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-But I ran into some other issue while testing that, dss powerdomain did not
-enter target state in suspend when doing dsi writes in a dsi panel unprepare
-function, but that is another unrelated issue.
+...
 
-Regards,
-Andreas
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip=
+,rk3588-rknn-core.yaml
+>>  F:	drivers/accel/rocket/
+>>  F:	include/uapi/drm/rocket_accel.h
+>>
+>> +DRM BRIDGE HOTPLUG HELPER
+>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
+>> +S:	Maintained
+>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>> +F:	Documentation/devicetree/bindings/display/bridge/
+>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
+>> +F:	include/drm/drm_hotplug_helper.h
+>> +
+>
+> I don't think we want to add a new maintainer entry for each new file we
+> create under drivers/gpu/drm.
+
+I can drop this of course. But that'd mean I am not listed as maintainer of
+this file, potentially not receiving patches against it. Will that be OK?
+
+...
+
+>> +/*
+>> + * True if the encoder bridge chain is complete, i.e. the last bridge i=
+n
+>> + * the chain is the last bridge expected in the hardware (e.g. a panel)=
+.
+>> + */
+>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotp=
+lug_helper *hotplug_helper)
+>> +{
+>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+>> +
+>> +	/* We expect at least one bridge */
+>> +	if (!last_bridge) {
+>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
+>> +		return false;
+>> +	}
+>> +
+>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_get_next(last_bridge);
+>> +
+>> +	/* No next bridge expected, pipeline is complete */
+>> +	if (!next_bridge) {
+>> +		drm_dbg_driver(drm, "pipeline complete\n");
+>> +		return true;
+>> +	}
+>> +
+>> +	/* Next bridge expected but not there now, pipeline incomplete */
+>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
+>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
+>> +		return false;
+>> +	}
+>
+> I'd drop these yet. We don't know if it ever will be here, so I think
+> it's more confusing than anything.
+
+What would you drop exactly? The -ENODEV? The -ENODEV and the following?
+
+It's true that cases after the "return true" are not happening on my
+specific hardware, so I'm OK to drop them and re-add them later as needed
+for othe hardware. I'd just need to better understand what you mean.
+
+>> +	/* Unexpected error */
+>> +	if (IS_ERR(next_bridge))
+>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
+>> +
+>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
+>> +	return false;
+>> +}
+
+...
+
+>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
+>> +					   unsigned long event, void *data)
+>> +{
+>> +	struct drm_hotplug_helper *hotplug_helper =3D
+>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
+>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+>> +
+>> +	guard(mutex)(&hotplug_helper->event_mutex);
+>> +
+>> +	dev_dbg(dev, "received event %lu\n", event);
+>> +
+>> +	switch (event) {
+>> +	case DRM_BRIDGE_ADDED:
+>> +	case DRM_MIPI_DSI_ATTACHED:
+>> +		/*
+>> +		 * A bridges hot-plugged, try adding the
+>> +		 * drm_bridge_connector
+>> +		 */
+>> +		drm_hotplug_helper_try_complete(hotplug_helper);
+>> +		break;
+>
+> I'm still not quite sure why we need to special-case MIPI-DSI here. If
+> the bridge is added, then who cares about the bus it's using?
+
+The bus type does not matter indeed, but the event order matter.
+
+Consider this case:
+ - the last fixed bridge is a DSI host, e.g. samsung-dsim
+ - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi86
+
+Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge is
+not set and thus the attach chain cannot complete. DSI attach happens
+later, when everything is in place.
+
+For more details, the event sequence is:
+
+ ti_sn_bridge_probe
+ -> mipi_dsi_attach
+    -> samsung_dsim_host_attach
+    .  -> drm_bridge_add
+    .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
+    .  .     -> tries to attach the hotplugged chain, but
+    .  .	-> samsung_dsim_attach()
+    .  .           finds next_bridge=3D=3DNULL -> -EINVAL
+    .  -> sets dsi->bridge.next_bridge =3D next_bridge
+    .  -> mipi_dsi_host_register
+    -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
+       -> tries to attach the hotplugged chain, and now
+          -> samsung_dsim_attach() succeeds (next_bridgeis set)
+
+Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
+probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, and
+DRM_MIPI_DSI_ATTACHED is the only emitted event.
+
+Does this clarify the need for this event?
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
