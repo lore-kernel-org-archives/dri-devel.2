@@ -2,99 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3B1606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 02:28:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C39BA606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qv/DYTI9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiMQbxZn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B96D10E25F;
-	Tue, 22 Dec 2026 02:28:30 +0000 (UTC)
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com
- [209.85.128.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9509510E25F
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 02:28:24 +0000 (UTC)
-Received: by mail-yw1-f173.google.com with SMTP id
- 00721157ae682-8b7d25a7276so2842057b3.3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 18:28:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797906503; cv=none;
- d=google.com; s=arc-20260327;
- b=C6CGqkG7/WO24aJG/UKuuyFuAiqTSe2CX6tD8uZJVBNqR9CDRjAScsT8m4XJjepfvs
- 2JDwhkagqe9yLTPnnCwyVqGiWkhe6rdKWBpo9mCd5pExLjlFuEoMt3KOv41ydZ577RtY
- uX7wU0SwUVKqsVl9nI+6QzN/qLBCKUKcb+pjDiPLR3IvJ0w9jyctxOoSPoLkHUafWuM5
- q+I0l9SO5xBeRCad8i6bCmyC/DPYrberSs4LXj3OIh341Jwj3uhJOsWaovg837DigiuS
- szxMeogMG3Ku4AdKjfSRmCdA7eE1ALONqnCnTRSbhTo1TfkFXHGhraEP89BJQ7/OnCO2
- TfHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=HJ/8pGD3d/Kv5FeiW1GzxwabMwSY/d8Fzm42twsMkzU=;
- fh=3hNg+euqvfREYqvW5lxserB31PZBYtj9Hj1pACOaghA=;
- b=Rwbbcau1dWhuxF/Jpc/8Ah3VlPwsHd0sZ0ek5QgbywRctOL4hGAfhG2M5kC46U5bSk
- O/x0a/dIWj39q2jgZ4E1Yl6pa2gIB4RUdQWb02o3NELAMvId9Wpb2lNtWhg2z6n+V/FG
- GL+drusfsjHHexk/Df5KMCCwACdMBppUziKAG/5CcuiTx3T5WkWUX98a9D1Gx77iNQNK
- uEa0XZyk8EPMjYKHPPlvLW+LV/z/6+PJ5BdQdaxWOOtWmk8brLIJhvxNXFsDkux1DtXR
- Obgpd18vQeR5LX4jYEOFSrENREH3e2m9p0/oAb8s6gytwT5ECvkoPdgo09Ej+rhZ2dwl
- GneA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797906503; x=1798511303; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=HJ/8pGD3d/Kv5FeiW1GzxwabMwSY/d8Fzm42twsMkzU=;
- b=Qv/DYTI9bfYwRqYSsIwejNuhvIaX84zERycApaAjzmcqH9b8DA/Q05WnlCR9G/gY82
- 7xXuZP2sZL4gR/uqKrz/mDG2gfYGHlkHCKwsDrYIIEzcFtt0LeumQKzhlgLrpUuoSp89
- jlo3KXy8pOp21WylxhNACNVgYUUmdJ4kPGd0w1MzhTWJsFaX6wzq8GqYCqV+6HV5cbhq
- i1G/WdPSz+yZcxqHTDv+ThIUhYPZlcYNWi0cPGw7SF12pFDsrGQO/14+fxeyTVN3jRSu
- CJokCv+uWEtO5wWyzk6tLEGaT0Z5Oh2JbGLy99FSzZWcDCcyFTaEJxlKbsBwzMNnAXcM
- T7Bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797906503; x=1798511303;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=HJ/8pGD3d/Kv5FeiW1GzxwabMwSY/d8Fzm42twsMkzU=;
- b=mc7OR4KobzfdhyoiaEOB2H3GH/zjKeu/42NVpxULKXrKzQMuTgAGDFM3VayQuHO87u
- ktIQ1Xvybn2oenQB5VNhASG5Imlp6L5T6jc7V8Qvd5lE/ZviMa7byFm5R4CD4K8JpzB+
- 1/+nSWwj8yHreQW270vONgon6QOvPo3BJjAcX9CslSyjEPhiqvBHvMHTNAvkvf1ed/b8
- eugQoX/2JQRtaee9YyVrAKFY5i0uzqVaM6fh9WTq5hHs6eYjhBUR0D86uAJdtJG0SyEW
- EEJPhljj3QiKLTYBcLCBrrOGN4N5zLNQvixm0WRFUPRc84uZvihKhQEvsngN1xmw2jPt
- Xs0w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFB0B9RCNPC/KZyvvIjlBs/E1UXOBdjU4ZEnjbCuGO40p2e0a6KspTOidyVmV1m+c1+NgxN42PqcIc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF9N+llpPmsbo7briSeToFxDROMUw339zhoq4E2YlHEqakifkEz
- RNRhFuFxfuYo+36tAeGrZrOKmaNIGoqW4u+Llt0kdeQTrqKdbF/3euyatMRO5QsxPZzqFCd2Cu/
- ZwfEXhFL96QL2RTFjq1TVzxqvJV7+m18=
-X-Gm-Gg: AZFdTZfstnq7E37iFF2m7nT6gRiw2bdvSnUoYBHPOuGHuioNH4T1xokPdb3ERRo210a
- Q6ksp5G+rw8mGh4SPG6RhhgBK4bjANMIjSrLVlAZ5in4gLhpsAwFe8blsCo5k4RE45b6XLYkiW3
- Nayw4cIx9GE+6pSviVBhkTZ7pP6XnaL0xSjjZK3Qwnbr4XNYb4SO5sHDmlTXNBBGbpUEqrNk5Kp
- hAWChFTJl7pxNUH1I79+ZpR3u9B7OoPnsilHuGUF6PR3aXj1CtiqFAWe0WKrXfCFhjBcCX9KcWo
- 4c6kQwRtQxUvKmf0irprKB4lPTaXfPPOMtHmVmytdBvtfUj9JSAq2yUkNd17PeXHRleyVT9AoWi
- iG3uOsBj3OgFZRaH7TB104HW0V3GQtsbH3kEnXxcbC1sdk/i6ZDgsh9DIVrY=
-X-Received: by 2002:a05:690e:4187:b0:681:f9b0:30b5 with SMTP id
- 956f58d0204a3-6820ebe6412mr135997d50.138.1797906503370; Mon, 21 Dec 2026
- 18:28:23 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AE5510E0FC;
+	Tue, 22 Dec 2026 03:10:14 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E03F110E0FC
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AB5B440D88;
+ Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AC981F000D9;
+ Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797909007;
+ bh=L9+xUWZx7tVWqFC4JV6cR469jXQaFiC6PSvA+sI6AIo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=QiMQbxZnAKwEtEe0stDW/EiAcyK9d/9j5ySiTT0GdOjg9UJ9bgFww9bdjNFhFBsLT
+ WKyFFuzXDu5UvUq9lG2eE8UEI+hJSdUCJolxfJ7M+jQnvXeICcnCEUlDjhqLBvE3pv
+ 87B6R0cdSTDsQzriyw54MOK1jNJNXmpS6QjXUsRLfygg9tyZV8RHXgZpFHXiAieCBS
+ mOFmNzhHLqQ66I/6m5XlOsBrYPcaTzsPAbpFYPbD+B04M0DasEb+3WUBv0Ua/5fndY
+ OfIzqRtbA004NAJSHnii2LoDl7jUSw0rT3cTBKzRIW3Y75L6Dvd1fGXYsUdc55k1cz
+ qqcdFSnVIdg7g==
+Message-ID: <sashiko-outbox-283674@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/msm/adreno: replace
+ smp_mb__{before,after}_atomic() with smp_mb()
+To: "Yang Wang" <wangyang25@otcaix.iscas.ac.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <179790806012.1290947.4377342161022995082@otcaix.iscas.ac.cn>
+References: <179782992658.3852368.11965616434980953511@otcaix.iscas.ac.cn>
+ <179790806012.1290947.4377342161022995082@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208051029.17964-1-yigejiang86@gmail.com>
- <20261208051029.17964-3-yigejiang86@gmail.com>
-In-Reply-To: <20261208051029.17964-3-yigejiang86@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Tue, 22 Dec 2026 11:28:12 +0900
-X-Gm-Features: Aa3M54r__PyUlsfsucPfAh3hsKan5YrZWsW8j1Z60X4mYIrI-h1KmgjaRRGav8Q
-Message-ID: <CAKbEzns4P8KSTatkAd+0duBVtEyVW4Woaz3Cg9ScdCmvD09UMw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] drm/imagination: Unpair jobs when geometry/fragment
- linking fails
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>,
- imagination@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, Xuanzhe Yu <xuanzheyu6@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 22 Dec 2026 03:10:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,53 +51,100 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yige,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] drm/msm/adreno: commit message falsely claims arm64 lacks
+  ordering
+- [Low] drm/msm/adreno: set_preempt_state() comment misstates smp_mb()
+  semantics
+- [Low] drm/msm/adreno: missing Fixes tag for A6xx/A7xx/A8xx
+  set_preempt_state()
+--
 
+commit a678e680a4a1daf28cafc963f2573e1a08f378d1
+Author: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+
+> drm/msm/adreno: replace smp_mb__{before,after}_atomic() with smp_mb()
 >
-> @@ -686,6 +687,22 @@ pvr_jobs_link_geom_frag(struct pvr_job_data *job_data, u32 *job_count)
->         }
+> set_preempt_state() in both a5xx_preempt.c and a6xx_preempt.h wraps
+> atomic_set() with smp_mb__before_atomic() and smp_mb__after_atomic().
+> Because atomic_set() is not an atomic RMW operation, those barriers
+> provide no hardware ordering on weakly ordered architectures such as
+> arm64.
+
+[Severity: Low]
+Is this claim about arm64 accurate?
+
+Neither arm64 nor arm overrides __smp_mb__before_atomic() or
+__smp_mb__after_atomic(), so both default to __smp_mb() (dmb(ish)) via
+include/asm-generic/barrier.h and already emit full hardware barriers.
+
+The reason to use smp_mb() around atomic_set() is that the atomic barrier
+helpers are only defined for RMW atomics and become compiler barriers on
+architectures like x86 where RMW atomics already imply full ordering.
+
+> Replace both barriers with smp_mb() in a5xx_preempt.c and a6xx_preempt.h
+> to match the ordering described in the comments.
 >
->         return 0;
-> +
-> +err_unlink_jobs:
-> +       /*
-> +        * The jobs will be released without being queued, so undo the pairing
-> +        * done so far, including the geometry job reference held by each paired
-> +        * fragment job, as pvr_queue_free_job() would have done.
-> +        */
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on Adreno hardware.
+>
+> Fixes: b1fc2839d2f9 ("drm/msm: Implement preemption for A5XX targets")
+> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 
-parts of the comment above look a bit trivial to me,
-so I'm not sure all of it is needed? I'll leave that up to the
-maintainers.
+[Severity: Low]
+This also updates the a6xx/a7xx/a8xx copy of set_preempt_state() in
+a6xx_preempt.h, which was originally introduced in a6xx_preempt.c.  Should
+this also include:
 
-> +       for (u32 j = 0; j < *job_count; j++) {
-> +               struct pvr_job *job = job_data[j].job;
-> +
-> +               if (job->type == DRM_PVR_JOB_TYPE_FRAGMENT && job->paired_job)
-> +                       pvr_job_put(job->paired_job);
-> +               job->paired_job = NULL;
-> +       }
-> +
-> +       return err;
+  Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets=
+")
+
+> diff --git a/drivers/gpu/drm/msm/adreno/a5xx_preempt.c b/drivers/gpu/drm/=
+msm/adreno/a5xx_preempt.c
+> index 0deac58bc22e0..bebe018256fa1 100644
+> --- a/drivers/gpu/drm/msm/adreno/a5xx_preempt.c
+> +++ b/drivers/gpu/drm/msm/adreno/a5xx_preempt.c
+> @@ -25,15 +25,11 @@ static inline bool try_preempt_state(struct a5xx_gpu =
+*a5xx_gpu,
+>  static inline void set_preempt_state(struct a5xx_gpu *gpu,
+>  		enum preempt_state new)
+>  {
+> -	/*
+> -	 * preempt_state may be read by other cores trying to trigger a
+> -	 * preemption or in the interrupt handler so barriers are needed
+> -	 * before...
+> -	 */
+> -	smp_mb__before_atomic();
+> +	/* Make earlier updates visible before changing preempt_state. */
+> +	smp_mb();
+>  	atomic_set(&gpu->preempt_state, new);
+> -	/* ... and after*/
+> -	smp_mb__after_atomic();
+> +	/* Order the state change before subsequent GPU accesses. */
+> +	smp_mb();
 >  }
 
-I followed the reference counting through the error path,
-and the undo looks correct to me.
+[Severity: Low]
+Does this comment misstate what smp_mb() orders?
 
-Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
+smp_mb() is a CPU-to-CPU barrier (dmb(ish) on arm64/arm, and barrier() on
+!CONFIG_SMP), so it only orders the preempt_state store before subsequent
+CPU memory accesses, not GPU or MMIO accesses (which rely on barriered
+writel() or wmb()).
 
-FWIW, fixes should normally be based on drm-misc-fixes
-(but I checked that the series currently applies cleanly there as well)
+Describing it as GPU ordering could mislead future changes into relying on
+it for relaxed MMIO writes.  The same comment appears in a6xx_preempt.h.
 
--- 
-Thanks,
-Gyeyoung
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179790806012.129094=
+7.4377342161022995082@otcaix.iscas.ac.cn?part=3D1
