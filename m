@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE80606A336
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01B0606A33E
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZlhtJkn8
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fOSGAczy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCE7910EFE3;
-	Tue, 22 Dec 2026 16:25:32 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1722210E955
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:25:12 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4eff2ca98bdso602334f8f.2
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:25:12 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3366510FB55;
+	Tue, 22 Dec 2026 16:25:33 +0000 (UTC)
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
+ [209.85.221.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D48C110E851
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:25:08 +0000 (UTC)
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4efb90d8790so628742f8f.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:25:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956710;
- x=1798561510; darn=lists.freedesktop.org; 
+ d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956707;
+ x=1798561507; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
- b=ZlhtJkn8knGE/6lWRhUn298vL6ZLy7z8rcccXuO4rbVgybvjMpQf1o4JLRBCy3vGQh
- kKxFJaVz3yeAjUi/Zn/W49HaHm47yai56Np+LJmBg2Zewk7y6jfPphHAx19L8C1/+A9n
- rjLrwsAU319b6w1MrwG1elRbWGCVzVImHBHFXedJNpOo/wZyayZgbxxycEjXRY5KjzFM
- ml5MX/d/J7OfTHNa806oMFRKVjPcPAQNuRX8Ibk/hqKk48TR/XmbZb2C/eKVSmkDgGjS
- IXkpqqTQdAY8LoPOPBG78Hkbjh6RHenDToxjTfM0oGvbB227+n+CDzciGQwnDiQIQ4y8
- +QdA==
+ bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
+ b=fOSGAczyG1UOTvmKmSZuqoqcxFdXn236h7319rsKps3b826rf0AmSXQOLIPcO/Rwds
+ 3FDKMupZGZwLI0gmQVPxQEukTFLjYaRWclb3XM291j+XOn6KhmcbjyTTfC9pPIcTqAGw
+ 6d+mjVZqHfY+1wb4VG5MA1tZUSD/ExnQRydTM51ykOF0LfbfC+tCRkPPJvyGdDRs46y4
+ bn/3QrblYhAlCY+WlIOqs+Niz/vesahUmz0kQ5ghDkD0q4fjcTQ2s/JGSu5r2X9KyEw4
+ g56q68vejmeYrYD0TsIfUQ6p+JSPAxYBx5cJt+XHI+n7fQ0BYJ2OP61yJUvRiLTbssKF
+ Gvzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797956710; x=1798561510;
+ d=1e100.net; s=20260707; t=1797956707; x=1798561507;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
- b=1KyR88n/tJWpEtOMaKFXT11+wYtjpw9EwnOkGlVSgyTgjX3nnm2Pr3MczMKhdem2oP
- YwssCvMamyeGeAJnjrl7sPS2BAvu1vi2bvpTusESPryOPlN3E5WA9XdRpyY0Eo1IFWfx
- YD/S2s5cZOoRp+sK+seltnUoYf445HWBY/9jAkmkGezK/RCPcoOhJw+ug1YxZ1Kk3BG5
- Po27X1R7ujnpq2T/GtlfDaGicmS9JbqzRTsfMbWyglJiLheAs3cjUbRIdOmdhrSrIXcr
- dYNvWf9DFPnIwypGkheE/EVhYek0JordDqMK0ML2wLbZxeowSJE865zO5AwCyxg7CF6F
- lPHA==
+ bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
+ b=h5/VCXmdOI0wMyPv7htTcc9ODotSMqxH0c41wzLevqalyKMeUdFIOeMoSOuvUyU/pQ
+ S25PtR1eOBa+IFzyE23laAFTPGlZEUwaMTDROvj2bj49PBYKmVoExNggZJLyL3pGHiKM
+ 6Am8Z0sIrsD+i38zs9WeYASWfScBklbOmlxQIwvxnTmPqqdEcSon3ufGS2aZnIyUzrVV
+ k1kFrKFKw0/jZzwBlswvqhSV8JKyMuc43rFm5ypHQzEj8Wf5SxPQvcN2uGLjxmJcPSdF
+ s2JhzL655oDtHnuU2lk4+GiJDEARyyPCdJFN7U9vvKmF59jjIHLRxJ8sNCfX11tbiGXt
+ uHMA==
 X-Forwarded-Encrypted: i=1;
- AL+hErECjP+SMmV6P0ROLOdYLb62jaoRayosvRHACj7gxp8NP+jyPX93sbjPiHGCdeYqhR1/64wCH0gpfAo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFJXJGc+GUL4/9UY+T5k7hmqr/vQMipbVndmeHtNi8n9HrHn/CK
- I+lfvC1iO8guFOl0htTahGCM0+vwbwt79Np6W7tvzNpZLq/d0ZVTtnt8Dc8P/Z7zuDA=
-X-Gm-Gg: AZFdTZeXnOcN5PU7zPqbPqtysePZ6NFEpJUPq5NXzV7tWiNGTuVUSFJZ0qNQN2kw8ib
- uUo//BCrtjW7ay2sRZHFptgKQ+6HYgc7NlO/g935pI/X0027StZOsLehbuYw2Y/tyeCiDY3GAnv
- fjUyeA16UDxcRUpmvBM4epHVbb1IN13UFOFh3nxg3KCBO1OlZjhrkQ/Q33OstiwHsENO6q2SgOT
- SE2A1NiAwPHvZCV3P+9vBWN+kMnxozKbBo/wLMq4Hf58zE3J1M2XFMRxf+NQf+DexwESpipAQHS
- 2CNqk9R9RH8Gonm8zV9FaD49+DoSIUer+IP7iiZxdq9MyyJbzc0XA7PlFf5WiEKytunSwtjZZ0o
- LAHon0VgzK9DFnHybUXsz66d4wVmDzZ/OZdLa+KDagwklkrvZl+riWQdhNvnHvuGYC2g0KsnaOw
- i/JgG1jdatE9dtRXF20nutPEyukOeJLGW6uBmXOh6FoGtxGlJN3fia5s7xpxJOyXyEOv4M0FIWD
- Eb+FgcDzUW5EGDhIvYru1hSx6B4DVUakxdHht3h3ZYDd3p3BoUyLZl+P9WAT2rX1dwPbRqIYtGC
- KIxAgGpypx6TIneVEyg8lbO5uFlOdJ01CQTOY7oQaQVVu1I1N1N3v/EN8ZWoRkU2Sv8UsJK6ccX
- YqQ==
-X-Received: by 2002:adf:e012:0:20b0:4ef:f9b2:b41d with SMTP id
- ffacd0b85a97d-4f005ffb7cdmr3781662f8f.19.1797956710462; 
- Tue, 22 Dec 2026 08:25:10 -0800 (PST)
+ AL+hErEGV0ylJ6EggagguNuCH+oDYlP4Da6gviaudipTq4tYC2R2rtlhi6OsjXnd+oA1XKqVXnXQib8b/34=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH+rgdaiHipZYur15mwED/pnsv43gzg03TFxqiKZ3XSjK7gUiCv
+ rkktjbg1iNSaZWLyflHHeamTeQbXQcaCb6ZgCI/LxI+gjJLoq0sNOmy+dcm3c8WLqDE=
+X-Gm-Gg: AZFdTZdbxpsCJfJrspd4eblNotF/q/nA4/Hafqjta5awnG3EGwGTcNvKcD5njHQm2dj
+ jXrUqotxBsojIW3tNJpXNvcUwBB9RdUh/Fnu7P0tkjrzslo2nsrDkAT68f+6hUaeKEM52j8Cvd6
+ HExHSK4gcbzP+8HBdmPQssX64hyT3obKWJyy+ycUziKhv3ScIBPi/dxHD2Jp8L1DjLRa+bbZP2A
+ /9LsQZ3+cqmwic87DjCshe8n2p87qVdNXMTHG/tCp5oBxh53VHGMqykVz5k3dJLM6h0bLoeAibJ
+ IlMNw4srqboJ8/boqlGEKtXo9kpnOeTozUE/n/enWPkiAYewX+uDy+8DkSmtlCGcZGL34NFHNzx
+ MTeN1dXBHj273V3kZ+m8Dfb80icvH5KFD/skKoHH5VyfYisaFYniYGABonyM8KGD5YA2wqbo6eT
+ 8Dj7StzIBVEbV9HMipaoU4HkQLc/mG9QA3e40757vonS9PYZJWzNmhXk4OcRDWw0M2w3+f2s6Q+
+ wLicuR3W5qM/i2UIJjjUKjt2+vxu9s9Jo1YRZoV9ArwaPEQZyD2/1d6WCgJqEt2LoRqLszZ8Igt
+ Zl2dHUZ60VfEVCXB0+S5PdEp4Ts83uo+lsWd0wCdvQ7GZlkd+gXgiobqAQwd8tbY8B77/147Iai
+ tFA==
+X-Received: by 2002:a05:6000:240b:b0:4ef:c756:a421 with SMTP id
+ ffacd0b85a97d-4f005ffb974mr5444462f8f.18.1797956707049; 
+ Tue, 22 Dec 2026 08:25:07 -0800 (PST)
 Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250..
  ([2a09:bac6:37aa:278::3f:cf]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.08
+ ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 08:25:09 -0800 (PST)
+ Tue, 22 Dec 2026 08:25:06 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>
 Cc: Alexander Potapenko <glider@google.com>,
@@ -82,9 +82,9 @@ Cc: Alexander Potapenko <glider@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org,
  kernel-team@cloudflare.com
-Subject: [PATCH v6 10/10] scripts/gdb: Decode compressed stack depot frames
-Date: Tue, 22 Dec 2026 16:24:51 +0000
-Message-ID: <20261222162451.986282-11-matt@readmodwrite.com>
+Subject: [PATCH v6 08/10] stackdepot: Remove stack_depot_fetch()
+Date: Tue, 22 Dec 2026 16:24:49 +0000
+Message-ID: <20261222162451.986282-9-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
 References: <20261222162451.986282-1-matt@readmodwrite.com>
@@ -111,92 +111,228 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Matt Fleming <mfleming@cloudflare.com>
 
-lx-stack_depot_lookup reads stack_record->entries directly and would
-misread compressed frames as full-width addresses. Export
-STACK_RECORD_COMPRESSED through constants.py.in and decompress frames
-the same way as depot_frame_decompress().
+All callers now use stack_depot_fetch_into(), stack_depot_print() or
+stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
+depot storage, which leaks how frames are stored internally by
+stackdepot. This will be undesirable when compressed frame support
+lands in a later patch.
+
+Add a KUnit test that stack_depot_snprint() output and return value
+match stack_trace_snprint(), including truncation.
 
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
 ---
- scripts/gdb/linux/constants.py.in |  5 +++++
- scripts/gdb/linux/stackdepot.py   | 19 +++++++++++++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ include/linux/stackdepot.h   | 11 ------
+ lib/stackdepot.c             | 68 ++++++++++++++++--------------------
+ lib/tests/stackdepot_kunit.c | 48 +++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+), 49 deletions(-)
 
-diff --git a/scripts/gdb/linux/constants.py.in b/scripts/gdb/linux/constants.py.in
-index dab8b80bed698..da6b39c3dc13f 100644
---- a/scripts/gdb/linux/constants.py.in
-+++ b/scripts/gdb/linux/constants.py.in
-@@ -22,6 +22,7 @@
- #include <linux/radix-tree.h>
- #include <linux/maple_tree.h>
- #include <linux/slab.h>
-+#include <linux/stackdepot.h>
- #include <linux/threads.h>
- #include <linux/vmalloc.h>
+diff --git a/include/linux/stackdepot.h b/include/linux/stackdepot.h
+index 223d8fb7570a7..e6a53d0b84bf9 100644
+--- a/include/linux/stackdepot.h
++++ b/include/linux/stackdepot.h
+@@ -191,17 +191,6 @@ depot_stack_handle_t stack_depot_save(unsigned long *entries,
+  */
+ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle);
  
-@@ -112,6 +113,10 @@ if IS_BUILTIN(CONFIG_PAGE_OWNER):
-     LX_GDBPARSED(PAGE_EXT_OWNER)
-     LX_GDBPARSED(PAGE_EXT_OWNER_ALLOCATED)
+-/**
+- * stack_depot_fetch - Fetch a stack trace from stack depot
+- *
+- * @handle:	Stack depot handle returned from stack_depot_save()
+- * @entries:	Pointer to store the address of the stack trace
+- *
+- * Return: Number of frames for the fetched stack
+- */
+-unsigned int stack_depot_fetch(depot_stack_handle_t handle,
+-			       unsigned long **entries);
+-
+ /**
+  * stack_depot_fetch_into - Fetch a stack trace into caller-owned storage
+  *
+diff --git a/lib/stackdepot.c b/lib/stackdepot.c
+index b026494d9b097..9100b2388f44b 100644
+--- a/lib/stackdepot.c
++++ b/lib/stackdepot.c
+@@ -757,33 +757,14 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
+ 	return depot_fetch_stack(handle);
+ }
  
-+/* linux/stackdepot.h */
-+if IS_BUILTIN(CONFIG_STACKDEPOT):
-+    LX_GDBPARSED(STACK_RECORD_COMPRESSED)
+-unsigned int stack_depot_fetch(depot_stack_handle_t handle,
+-			       unsigned long **entries)
++/* Copy the first @nr_entries frames of @stack into @entries. */
++static void depot_copy_entries(const struct stack_record *stack,
++			       unsigned long *entries, unsigned int nr_entries)
+ {
+-	struct stack_record *stack;
+-
+-	*entries = NULL;
+-	/*
+-	 * Let KMSAN know *entries is initialized. This shall prevent false
+-	 * positive reports if instrumented code accesses it.
+-	 */
+-	kmsan_unpoison_memory(entries, sizeof(*entries));
+-
+-	if (!handle || stack_depot_disabled)
+-		return 0;
+-
+-	stack = depot_fetch_stack(handle);
+-	/*
+-	 * Should never be NULL, otherwise this is a use-after-put (or just a
+-	 * corrupt handle).
+-	 */
+-	if (WARN(!stack, "corrupt handle or use after stack_depot_put()"))
+-		return 0;
+-
+-	*entries = stack->entries;
+-	return stack->size;
++	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
++	/* stackdepot.c is not instrumented; tell KMSAN the copy is initialized. */
++	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
+ }
+-EXPORT_SYMBOL_GPL(stack_depot_fetch);
+ 
+ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
+ 				    unsigned long *entries,
+@@ -808,12 +789,27 @@ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
+ 	if (WARN_ON_ONCE(nr_entries > max_entries))
+ 		return 0;
+ 
+-	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
+-	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
++	depot_copy_entries(stack, entries, nr_entries);
+ 	return nr_entries;
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_fetch_into);
+ 
++static struct stack_record *depot_print_fetch(depot_stack_handle_t handle)
++{
++	struct stack_record *stack;
 +
- /* linux/slab.h */
- LX_GDBPARSED(SLAB_RED_ZONE)
- LX_GDBPARSED(SLAB_POISON)
-diff --git a/scripts/gdb/linux/stackdepot.py b/scripts/gdb/linux/stackdepot.py
-index aaa18af25cd12..49927f03baf47 100644
---- a/scripts/gdb/linux/stackdepot.py
-+++ b/scripts/gdb/linux/stackdepot.py
-@@ -20,6 +20,17 @@ def help():
-     gdb.write("Unrecognized command\n")
-     raise gdb.GdbError(t)
- 
-+def stack_record_entry(stack, i):
-+    if not int(stack['flags']) & constants.LX_STACK_RECORD_COMPRESSED:
-+        return int(stack['entries'][i])
++	if (!handle || stack_depot_disabled)
++		return NULL;
 +
-+    # Mirror depot_frame_decompress().
-+    payload = int(stack['compressed_entries'][i])
-+    if payload & 0x80000000:
-+        payload -= 1 << 32
-+    stext = int(gdb.parse_and_eval("(unsigned long)&_stext"))
-+    return (stext + payload) & 0xffffffffffffffff
++	stack = depot_fetch_stack(handle);
++	/*
++	 * Should never be NULL, otherwise this is a use-after-put (or just a
++	 * corrupt handle).
++	 */
++	WARN(!stack, "corrupt handle or use after stack_depot_put()");
++	return stack;
++}
 +
- def stack_depot_fetch(handle):
-     global DEPOT_STACK_ALIGN
-     global stack_record_type
-@@ -40,7 +51,7 @@ def stack_depot_fetch(handle):
-     pool_index = parts['pool_index_plus_1'] - 1
-     if pool_index >= pools_num:
-         gdb.write("pool index %d out of bounds (%d) for stack id 0x%08x\n" % (pool_index, pools_num, handle))
--        return gdb.Value(0), 0
-+        return [], 0
+ void stack_depot_put(depot_stack_handle_t handle)
+ {
+ 	struct stack_record *stack;
+@@ -834,26 +830,22 @@ void stack_depot_put(depot_stack_handle_t handle)
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_put);
  
-     stack_pools = gdb.parse_and_eval('stack_pools')
+-void stack_depot_print(depot_stack_handle_t stack)
++void stack_depot_print(depot_stack_handle_t handle)
+ {
+-	unsigned long *entries;
+-	unsigned int nr_entries;
++	struct stack_record *stack = depot_print_fetch(handle);
  
-@@ -48,10 +59,10 @@ def stack_depot_fetch(handle):
-         pool = stack_pools[pool_index]
-         stack = (pool + gdb.Value(offset).cast(utils.get_size_t_type())).cast(stack_record_type.get_type().pointer())
-         size = int(stack['size'].cast(utils.get_ulong_type()))
--        return stack['entries'], size
-+        return [stack_record_entry(stack, i) for i in range(size)], size
-     except Exception as e:
-         gdb.write("%s\n" % e)
--        return gdb.Value(0), 0
-+        return [], 0
+-	nr_entries = stack_depot_fetch(stack, &entries);
+-	if (nr_entries > 0)
+-		stack_trace_print(entries, nr_entries, 0);
++	if (stack)
++		stack_trace_print(stack->entries, stack->size, 0);
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_print);
  
- def stack_depot_print(handle):
-     if not constants.LX_CONFIG_STACKDEPOT:
-@@ -61,7 +72,7 @@ def stack_depot_print(handle):
-     if nr_entries > 0:
-         for i in range(0, nr_entries):
-             try:
--                gdb.execute("x /i 0x%x" % (int(entries[i])))
-+                gdb.execute("x /i 0x%x" % entries[i])
-             except Exception as e:
-                 gdb.write("%s\n" % e)
+ int stack_depot_snprint(depot_stack_handle_t handle, char *buf, size_t size,
+ 		       int spaces)
+ {
+-	unsigned long *entries;
+-	unsigned int nr_entries;
++	struct stack_record *stack = depot_print_fetch(handle);
+ 
+-	nr_entries = stack_depot_fetch(handle, &entries);
+-	return nr_entries ? stack_trace_snprint(buf, size, entries, nr_entries,
+-						spaces) : 0;
++	return stack ? stack_trace_snprint(buf, size, stack->entries,
++					   stack->size, spaces) : 0;
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_snprint);
+ 
+diff --git a/lib/tests/stackdepot_kunit.c b/lib/tests/stackdepot_kunit.c
+index 686d95b8626b0..572c4de2de7e8 100644
+--- a/lib/tests/stackdepot_kunit.c
++++ b/lib/tests/stackdepot_kunit.c
+@@ -3,9 +3,19 @@
+ #include <kunit/test.h>
+ #include <linux/array_size.h>
+ #include <linux/gfp.h>
++#include <linux/minmax.h>
++#include <linux/stacktrace.h>
+ #include <linux/stackdepot.h>
+ #include <linux/string.h>
+ 
++#include <asm/sections.h>
++
++/* Stay below _stext to avoid filter_irq_stacks() truncating the trace. */
++static unsigned long stackdepot_test_frame(unsigned int i)
++{
++	return (unsigned long)_stext - (i + 1);
++}
++
+ static void stackdepot_fetch_into_roundtrip(struct kunit *test)
+ {
+ 	unsigned long entries[] = {
+@@ -57,6 +67,43 @@ static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
+ }
+ 
++/* stack_depot_snprint() must match stack_trace_snprint(), with truncation. */
++static void stackdepot_snprint_matches_stack_trace(struct kunit *test)
++{
++	const unsigned int nr = min(40, CONFIG_STACKDEPOT_MAX_FRAMES);
++	const size_t size = 4096;
++	unsigned long entries[40];
++	depot_stack_handle_t handle;
++	char *got, *want;
++	unsigned int i;
++	size_t trunc;
++	int len;
++
++	for (i = 0; i < nr; i++)
++		entries[i] = stackdepot_test_frame(0x300 + i);
++	got = kunit_kzalloc(test, size, GFP_KERNEL);
++	want = kunit_kzalloc(test, size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, got);
++	KUNIT_ASSERT_NOT_NULL(test, want);
++
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++	handle = stack_depot_save(entries, nr, GFP_KERNEL);
++	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
++
++	KUNIT_EXPECT_EQ(test, stack_depot_snprint(handle, got, size, 2),
++			stack_trace_snprint(want, size, entries, nr, 2));
++	KUNIT_EXPECT_STREQ(test, got, want);
++
++	/* Truncate half-way through the trace. */
++	trunc = stack_trace_snprint(want, size, entries, nr, 0) / 2;
++	memset(got, 0, size);
++	memset(want, 0, size);
++	len = stack_depot_snprint(handle, got, trunc, 0);
++	KUNIT_EXPECT_EQ(test, len, stack_trace_snprint(want, trunc, entries, nr, 0));
++	KUNIT_EXPECT_GE(test, (size_t)len, trunc);
++	KUNIT_EXPECT_STREQ(test, got, want);
++}
++
+ /* Skip the tests if stack depot is disabled, e.g. stack_depot_disable=on. */
+ static int stackdepot_test_init(struct kunit *test)
+ {
+@@ -69,6 +116,7 @@ static int stackdepot_test_init(struct kunit *test)
+ static struct kunit_case stackdepot_test_cases[] = {
+ 	KUNIT_CASE(stackdepot_fetch_into_roundtrip),
+ 	KUNIT_CASE(stackdepot_fetch_into_rejects_missing_stack),
++	KUNIT_CASE(stackdepot_snprint_matches_stack_trace),
+ 	{}
+ };
  
 -- 
 2.43.0
