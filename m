@@ -2,60 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC5D606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9E3606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=I3G8eeuO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LsZaz239
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AAF1E10F0E3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C8F7310F0E8;
 	Wed, 23 Dec 2026 08:47:06 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 055DF10EA6F
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:31:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797993100; bh=gbtLoiEBV/RDZ6Goi/vQrwN0DqFXV5frasy8Tk5YN+E=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=I3G8eeuOUm352dUHOLMyf7jHc+MTQ3WAR0O2sq9NI9RBfYWoko9mTMVbnFV6u6vhF
- VtpoSVPWZIoMZR6zhnaKocoSohsbj8j7Xjwsy6tr1iLJGb9jUFNaLqbzbQGK6pTfTv
- M1WcsSqJPH31MIRimLA7zlIu4/I+XrTpDRjLZ2dM=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
- by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
- id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
-X-QQ-mid: xmsmtpt1797993096txbde6sjg
-Message-ID: <tencent_D7CFDF203170CAB52C5B9ED3DAE93DD4F409@qq.com>
-X-QQ-XMAILINFO: OIn2xTdBpTqE1co3NTsLqO95k2e0E5xn2j84qqgq4A32ZNMIpi3QNzaJmErCn2
- ZYeF3gEprDlHROl+JV42UBs4i9eUxpOasPj8wOJzGrW4X2PewzgFLbn80qnQwTNJJu/VjVbzKKm8
- 6RtBvOmGuOqex+iC9K7icTKEpYG4x6HaJJgE3sekU7fcYvXFnfV/h29Ljz5nOZiXt87heGPch3aZ
- 5lfMJiFonMM4l1SFEEUMT4O1qVJPapuHsJjVMcyM/wPqTS2DuUCGkH3cw1IMKUemxcpFfLzaE4GX
- mx+OeKVduobxJ2hbWF2kRFrjWV4wQOFcm5HfZNK0LExHsIublX3GUjsUnubscvYu0k85JdAUq9wI
- nHMRHmmA6xibg8TterfC9a13YKQx4bhCuaBCvjqNEppDi2I3tKxR3qmNC5VhuezVpHwfe+l2EAJ+
- CrHtO0KQ6XXAqb57fbaLpS+ZMAuFSxMWc3CygwNxicTCNlFvU2tkFxHgqCJAbTuRESc2j6l0Q4BY
- XUzQOX0WYK77HXBF6wp/0hk0yxbPbuzuGuPD2JP0AeJwKi3hTJvRjYPf1cXPPTLBjHdPHW99np+p
- c6ucX33HpsT/s1GVqN7XJ+dSl72/ZnecOsL//4E2PJPLlrKWXbxY8Qg2jr5Ohwoo282OyzUiAsHv
- Vl8y1kn2bHiy1nPxvfPQKwTvJMa5BUHdn3ep7I2oIDEJT09agXBfZv6vRyPVrLg8vc3uzW6r1K7U
- 6mvtMoaDQQGEDxPc9grEGGcIWMvm6Xsb8nXOIzLfC/WFCtuA/9A89hX++7a0NgZbQKSlC/VojDEx
- BgO1r+/nD/DNbeEy5tGGvHuu6NHrbfJPq6Md/ruDMXxroENcW4T51I1KXe4E6equetc+nkbyqmgb
- R11dU0qGwHEKp+qRqrFKKyne1ZPNeI1gODN3dapn7mSJbBTyuJB0hl5ljcxo8JXO8mFVhz+jVMp+
- r0SKYsAl5FKbz58+/cbgfe9gR2RtMYDCyI24bMirv8Ldj4WxYLBA9J6jRfOp/NJZjXPV7KVFEc82
- B1ZuqxUQkbGZdrLrN6nM+j3Ru6xPT5OjNDqEFnhEEYMcJwp4dvrbtJ07ppyjE3/05LvdGqgyW5L6
- SB6vxy1GMKuBFcwQSjodLqQAC9TBQr5E/QZwJbl/J1BbdHu7PEKKoVqqPXghgvjzYVskco+W6ZoA
- phmaA7YaZiikwb1bWlEMcg2P77bNj0FFumzZF5OVT/9CUvJg==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
- brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
- dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH 5/6] dt-bindings: display: panel: Add Freenove EK79007 panel
-Date: Wed, 23 Dec 2026 10:31:04 +0800
-X-OQ-MSGID: <20261223023105.694-5-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com
+ [74.125.82.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 62DA210EDD5
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:41:49 +0000 (UTC)
+Received: by mail-dy1-f180.google.com with SMTP id
+ 5a478bee46e88-38acbc73b74so1305092eec.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:41:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797957708; x=1798562508; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vhsCDuedLe4kpY/djW39CsOrH7himUNHbeXc3BGbjIc=;
+ b=LsZaz239WX27p2/zvL88vzBg979P8wIE6Z3rEHv6Ct6RpIqt/RCDWWKFwefZ6dUgaN
+ 0wFj6u/GXBKBCjfZC6Vv1rZBJbXmKAwP3FcMDcxrnwPXf4XJih5QWZq/XynlmBW6Qotq
+ Vzjk8R84F02siKNfPBJ3TFJ9nhv3eawbYZosSAY7DNMooJJq9rMTKscn5aLooElJdRIp
+ nbYyrGQ+m4RydvCnSf4+FhHIFU/6nvu0l2u737LHCQrfPByONPH+tgEMfwYVnReU7FaV
+ 9UpY7uV9rb4pxJldVKckasFDD78mCzkdeapC67TRi+nAgvrrP0/X+PPavHat6NI9v1Qh
+ Yqag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797957708; x=1798562508;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=vhsCDuedLe4kpY/djW39CsOrH7himUNHbeXc3BGbjIc=;
+ b=jIZb5PoT1zXqFSWh+9aO6KNmd/rVVWpdnt7hyRHOUe95sQ7TSPfOjbm7O+dimJ8/vR
+ xLIi/VAgid7uJZXrbBIOMSyMud3O5aWWLDoRxDufTYAPT+tJai5+XPMxm80HriuJVvwc
+ Ia3exgG5Y4QV2QXbLDaem/KhXWoeCHk7Y4nRz0XviRJpUJd/g9QnzODtv9GCzIXD5RCL
+ VwnHpW50ax8qp3gYsUQsv7SmZp0YvEmVjuAnf7cK9n/5zVy3X1v9ZgPinyvunGAfps5n
+ ZfUEGX3inlpYQLX9+C82SKrw3Ecnw5bZD3Rq2D6Tltja9w1xg3b70eCtiMdCBoAA9/9L
+ +S5Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEFPWgEgfHNoTCJDV523YkHCsH5Wf82GapwYFqoiv0EdCwhhBfFOzfcD6iQ6Mdjt0DxcOvHO/Ddnjo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF2pA0mQ37mazSFTU0CcuBJ3vcmEnjkgtrh5Wgw57PCa3MBS89O
+ SG0DunEs2FJkkwdzgojy9q+6JBzIznMgUrd3JEMvgzKwkqQ9pEzuGdRL
+X-Gm-Gg: AZFdTZcKDbwI8bqEWf6SAfzbzZJVg97ja1klMepJj1146zjCuhKMkISlE4UhFz2stVo
+ OclyaYWD6C9D7RIc9xthHOFTUb3RK9Gtq2wqRvW333/eykSVXu1q37Hz+O1oeyKZ/MsroXyYX0U
+ k5xxuFXqkwC0ZngVr9io8HFnMYmPg4jGXTXxtWm29inu/8jSmasmSWCmZjK/94BxjzOUmLUnijN
+ tj+IXXQCcc/m+Be2+2aUo1QbKEMUMAhdCQ0SRlFve8zVhEpMg7/Q0iR8NfeSW07X7VMD9L/DRVr
+ 9JOl/iQD2sQ/zS79pu9CW2qjFtvNQL+MXMBsAA7ehDpRXpzI42jH3msHcLp6X/MmaXoZx0hUrPG
+ iTowpQBNYlDz1EgX4aHhT5A1v6DXoADCrBF19Uti2DYiNUdymqM/21GNynmbiPOQ5sZOC2CPvFP
+ kFtUiwg4z0sz82wql2dBoGVkcQyV3U77clKnJ+E17TdxtQZ3RRepux6PmxjhmU/lY4jYqVNtnxH
+ mLCJztm1Q42x1TiJqN+gFvi0cvGd2MMaX/OngjzXZ6+ALR9+/thYkWXlnGuAn/CqwKkuEJVC1RB
+ m3doEAt8eaO1w8tMeQKRymlZ5ANfWfcg70DajBjTYIW6LpRKHDlxqFmPSqb+F3rXwMKFM1sACze
+ GSUFsQDdLY4r7fIqnspb7
+X-Received: by 2002:a05:7300:56a8:b0:38a:a7b2:5ee5 with SMTP id
+ 5a478bee46e88-38ad4a6ed1dmr4366202eec.6.1797957708437; 
+ Tue, 22 Dec 2026 08:41:48 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a9a3652besm36323651eec.19.2026.12.22.08.41.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 08:41:47 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>,
+ Sidong Yang <sidong.yang@furiosa.ai>
+Subject: Re: [PATCH v13 00/08] RK3568 NPU support for the rocket accelerator
+ (driver series)
+Date: Tue, 22 Dec 2026 16:41:25 +0000
+Message-ID: <20261222164127.127623-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261222134433.120031-1-midgy971@gmail.com>
+References: <20261222134433.120031-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -71,117 +93,89 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Freenove FNK0118C panel, a 7-inch 1024x600 panel based on
-the EK79007 controller. The panel is powered from two supplies and reset
-through a GPIO provided by the on-board MCU.
+On Tue, Dec 22, 2026 at 02:44:25PM +0100, Midgy BALON wrote:
+> v13 of the RK3568 NPU support for the mainline rocket accelerator.
+>
+> This series contains ONLY driver code (drivers/accel/rocket +
+> drivers/iommu); drivers do not depend on DTS.
 
-Signed-off-by: Zhentao Lin <173039613@qq.com>
----
- .../panel/freenove,ek79007-7inch-c.yaml       | 70 +++++++++++++++++++
- MAINTAINERS                                   |  5 ++
- 2 files changed, 75 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+Hi Midgy,
 
-diff --git a/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
-new file mode 100644
-index 000000000..a584c3e7a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
-@@ -0,0 +1,70 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/panel/freenove,ek79007-7inch-c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Freenove FNK0118C 7-inch 1024x600 DSI panel (EK79007)
-+
-+maintainers:
-+  - Zhentao Lin <173039613@qq.com>
-+
-+description:
-+  The Freenove FNK0118C is a 7-inch 1024x600 panel based on the EK79007
-+  controller, connected through a 2-lane MIPI DSI link in video mode.
-+
-+allOf:
-+  - $ref: panel-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: freenove,ek79007-7inch-c
-+
-+  reg:
-+    maxItems: 1
-+
-+  vdd-supply:
-+    description: 3.3V logic supply of the panel
-+
-+  avdd-supply:
-+    description: Analog supply generating AVDD, VGH, VGL and VCOM
-+
-+  reset-gpios: true
-+  backlight: true
-+  rotation: true
-+  port: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - avdd-supply
-+  - reset-gpios
-+  - port
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    dsi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        panel@0 {
-+            compatible = "freenove,ek79007-7inch-c";
-+            reg = <0>;
-+            vdd-supply = <&panel_vdd>;
-+            avdd-supply = <&panel_avdd>;
-+            reset-gpios = <&panel_mcu 1 GPIO_ACTIVE_LOW>;
-+            backlight = <&panel_mcu>;
-+
-+            port {
-+                panel_in: endpoint {
-+                    remote-endpoint = <&dsi_out>;
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ebe2983ea..ac0dcfbde 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8336,6 +8336,11 @@ F:	include/linux/aperture.h
- F:	include/linux/sysfb.h
- F:	include/video/nomodeset.h
- 
-+DRM DRIVER FOR FREENOVE EK79007 PANELS
-+M:	Zhentao Lin <173039613@qq.com>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
-+
- DRM DRIVER FOR GENERIC EDP PANELS
- R:	Douglas Anderson <dianders@chromium.org>
- F:	Documentation/devicetree/bindings/display/panel/panel-edp.yaml
--- 
-2.56.1.windows.1
+I tried 01-07 on RK3588 (YourLand CodeBook), as for v8 and v9: rocket.ko
+built from v7.4-rc6's drivers/accel/rocket with the patches applied, as
+a module for my CodeBook kernel (rc6 plus board patches). The whole set
+applies cleanly and builds with W=1 without warnings. Two problems:
 
+1. Bisect: as sashiko noted on 03, 03 doesn't build on its own; its
+   rocket_postclose() hunk takes rdev->reset_lock, which comes with 04:
+
+   rocket_drv.c:140:34: error: 'struct rocket_device' has no member named 'reset_lock'
+
+   With 01-04, modpost stops on rocket_core_detach_vm(), defined in 05:
+
+   ERROR: modpost: rocket.ko: symbol 'rocket_core_detach_vm' undefined!
+
+2. With 01-07 the NPU interrupts get disabled 2-4 s after the module
+   is loaded, at the first jobs:
+
+   irq 106: nobody cared (try booting with the "irqpoll" option)
+   ...
+   handlers:
+   [<...>] rk_iommu_irq
+   [<...>] rocket_job_irq_handler [rocket] threaded [<...>] rocket_job_irq_handler_thread [rocket]
+   Disabling IRQ #106
+
+   and the same for 107 (core 1) about 5 s later. After that jobs
+   complete very slowly, with the odd "NPU job timed out":
+   mobilenet_v1_1.0_224_quant with Mesa 26.3.2 Teflon takes 4.47 s per
+   inference instead of 13.4 ms (results still right), and four of six
+   tests from rknpu2_matmul_open (a userspace matmul library on the
+   rocket UAPI) fail. It happened on both loads of the module. On the
+   second, about 15 minutes later, jobs timed out back to back, then:
+
+   rk_iommu fdab9000.iommu: FORCE_RESET command timed out
+   WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x34/0x44
+    iommu_detach_group+0x24/0x40
+    rocket_core_detach_vm+0x78/0xec [rocket]
+    rocket_reset.part.0+0xf4/0x148 [rocket]
+    rocket_job_timedout+0xac/0xb0 [rocket]
+
+   (the WARN 04's message describes), the nputop domain failed to go
+   idle, and the kernel panicked on an SError (in drm_sched_run_job_work
+   on the fdac0000.npu workqueue). rc6's rocket.ko, loaded before and
+   between the two, ran the same tests cleanly on the same boot.
+
+   Here each NPU interrupt is level-triggered and shared with the NPU's
+   IOMMU, and the IRQ is requested IRQF_SHARED without IRQF_ONESHOT.
+   04 moves the mask write out of the hard handler into the thread
+   (rocket_job_handle_irq()) and adds two early returns:
+
+   > +	if (atomic_read(&core->reset.pending))
+   > +		return IRQ_NONE;
+   > +
+   > +	if (!pm_runtime_active(core->dev))
+   > +		return IRQ_NONE;
+   ...
+   > -	rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
+   > -
+   >  	return IRQ_WAKE_THREAD;
+
+   This looks like what sashiko's Critical on 04 describes (an IRQ storm
+   with the mask moved to the thread). I haven't narrowed it down
+   further.
+
+Sidong's runtime PM fix in 05 works here: no core stayed active after
+any of the tests, including the ones that failed.
+
+Please drop my Tested-by from 05 for now: it was given on v8, and v13
+as a whole doesn't survive these tests. I'll run the next version.
+
+Thanks,
+Weihong
