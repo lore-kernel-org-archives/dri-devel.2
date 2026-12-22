@@ -2,83 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49398606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 10:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C471D60A2626
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 10:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=M3C6Kudb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV829W10
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA4A210E549;
-	Tue, 22 Dec 2026 10:54:02 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 014D010E549
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 10:53:56 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 80AF7152B;
- Tue, 22 Dec 2026 02:53:53 -0800 (PST)
-Received: from [10.57.33.133] (unknown [10.57.33.133])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 507793F628;
- Tue, 22 Dec 2026 02:53:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797936836; bh=PvYkfdWrOFWuoR32FL7+01YNFQirySokW7dFtBJoCw8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=M3C6KudbN7AFjs+1qHhA7QP3B9xRJ/xNptCZeh9pzdnOF1965pgUlw06ucHGc4amP
- FLHrWpItrFqoddCAi2KWjc8c1VyuSc95Uc0ilbbwP5P8uvCMcRRQAKM0OJT0vrbDyQ
- 8aqeTzMMjwvOCh2S1GuCkdoW274zjOn8FUhou0sk=
-Message-ID: <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
-Date: Tue, 22 Dec 2026 10:53:48 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 362CE10EAEF;
+	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D381B10EAEF
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 10:56:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C8B1460611;
+ Tue, 22 Dec 2026 10:56:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840831F000D9;
+ Tue, 22 Dec 2026 10:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797936991;
+ bh=rT8OI13f7WcIf9XalKysV5y3x/Ioux7leHc0tYHQvQA=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=HV829W108draH+DKoF5INdgKqqd75dQlUoswA9Hlewn9W67cFC/qV8nNQ11jAHSvs
+ 9BtcI9gyK69ToDhTPP7Ecwy7rKyzJ04HDAB/d8MkzQCkG8+PPrVsHSUIsUmeNxKE2w
+ CCf7zsiz0+o+0MkI/LkfJlU5H43rqoxVAs52Au8uryVtspthrxOxLzdaSM/4eCAH+b
+ IkguSpyUta8LijYpSlQxEn6J+PxIrGdxFrJsmfsQg1Wc1FbpJpUNM8NhMFfeTpeYLu
+ piB0TawHEtjgC6uY+zKk7tYBF1+EYKORFSAklUlJ69VJMnbM6yA1uJvwivlmcFW5SH
+ LDnApG+FxjpPA==
+Date: Tue, 22 Dec 2026 11:56:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, ~postmarketos/upstreaming@lists.sr.ht, 
+ phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/8] dt-bindings: display: bridge: Document Pixelworks
+ PX8618
+Message-ID: <20261222-important-baboon-of-justice-bafecd@quoll>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-4-ec6569ea3b1c@fairphone.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Content-Language: en-GB
-To: "Reshetova, Elena" <elena.reshetova@intel.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Alexey Kardashevskiy <aik@amd.com>
-Cc: "Hansen, Dave" <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, "Cui, Dexuan" <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, "x86@kernel.org" <x86@kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
- "linux-mm@kvack.org" <linux-mm@kvack.org>,
- "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
- "patches@lists.linux.dev" <patches@lists.linux.dev>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
- <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-px8618-v1-4-ec6569ea3b1c@fairphone.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,45 +66,45 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22/12/2026 06:15, Reshetova, Elena wrote:
->   
->> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
->>> I'd add that there are two distinct cases for zeroing 1) hiding
->>> secrets or 2) getting guaranteed zeroed memory. And 2) did not
->>> really work but everyone knows to not trust __GFP_ZERO so we have
->>> memset(0) right after conversions all over the place.
->>
->> What? That's not true at all. GFP_ZERO works in the kernel.
->>
->> When we have an proper allocator API For shared memory places will use
->> it with GFP_ZERO and it better return 0'd memory back. We can hide any
->> arch optimizations here about how many zeroings are required inside
->> the allocation. For now we should zero during allocation and zero
->> after set_memory_decrypted in common code. Does TDX require zeroing
->> after set_memory_encrypted too? Or is it safe to read from that kind
->> of memory?
+On Fri, Dec 18, 2026 at 05:39:42PM +0100, Luca Weiss wrote:
+> The PX8618 is an IC that sits between the SoC and the panel to provide
+> adaptive tone and brightness, color accuracy and HDR upscaling.
 > 
-> On conversions from shared to private, TDX Module will zero the memory
-> during TDH.MEM.PAGE.AUG so that guest always gets a zero page when
-> it accepts it. So zeroying it not needed in this case.
-
-For reference, on CCA, when a page is converted back from Shared to
-Private, it is not guaranteed that the contents are zero. RMM spec
-calls it "UNKNOWN". It is certainly scrubbed, but not necessarily
-zero. So, a guest would need to do memset()
-
-Suzuki
-
-
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>  .../bindings/display/bridge/pixelworks,px8618.yaml | 118 +++++++++++++++++++++
+>  1 file changed, 118 insertions(+)
 > 
-> Best Regards,
-> Elena.
-> 
+> diff --git a/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml b/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml
+> new file mode 100644
+> index 000000000000..bb7616943cc0
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml
+> @@ -0,0 +1,118 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/bridge/pixelworks,px8618.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Pixelworks PX8618 DSI bridge
+> +
+> +maintainers:
+> +  - Luca Weiss <luca.weiss@fairphone.com>
+> +
+> +description: |
+
+Do not need '|' unless you need to preserve formatting.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
 
