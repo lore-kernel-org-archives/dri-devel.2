@@ -2,93 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2D0606A685
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDFD606A680
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNfkU3ot
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xM1xpBIr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7ECA110FC76;
-	Tue, 22 Dec 2026 20:21:15 +0000 (UTC)
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com
- [209.85.128.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92EBF10FC62
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:21:05 +0000 (UTC)
-Received: by mail-yw1-f171.google.com with SMTP id
- 00721157ae682-8b92245c36dso5512277b3.3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:21:05 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73F1B10FC84;
+	Tue, 22 Dec 2026 20:21:16 +0000 (UTC)
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com
+ [209.85.128.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6511410FC62
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:59 +0000 (UTC)
+Received: by mail-yw1-f172.google.com with SMTP id
+ 00721157ae682-8b92245c36dso5511057b3.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970864; x=1798575664; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797970858; x=1798575658; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=E8hgjfykyY1a6hBybIYVmdAy7c7k97GzlPbgYohtGzA=;
- b=hNfkU3otvUFYXoLCV/KKzlBb6nV3+LwE9utK7w8wP+hiwTwRZ1B25ocy4EeW2Rmkg+
- qAbKRZRH25rPQtT5cOJ04elLnzKS52aoXdepIKKwbG2Dm577/VoImeUwzp2x4P9w6jmg
- N/MCMWVRlRbiAEuR8L3IIRWgfNoHN44/GwQffnimEuxO/9RQ8YPQ3WjXfY5TExSz9VSn
- EWbt+LYasDUmnVufhuVsH+ZfNlBf48ba64tDF6GbnC8ZZo19ynwVsAlAUcA2PF+lE1bh
- dVLZnM+0H9ZWm3hnVJo/x4pjIf/i54RnIqB4QirkW/XVxY2iTBT7wJor8/pkabkgt5zb
- 4wcA==
+ bh=e+eQxPL8VMa7joMR/A6cqUgSVkTze6AajaiTwjqVCaA=;
+ b=xM1xpBIrGyRE74KxarbWESRYMJSMbk3fbLfvP/dH7yqkLzuBUEmH9KN0j0lmlruVHc
+ x5MGoScvC09gbekLIAC4u9P+0Fb7ns2GyoETg+RLIonnxs4QtTt7x7JUGhhYDxE5/3xH
+ VNR0KJqxiVmtIiLkwrk/tysfLuObA137zH3pnTl6snP84qIDHHnjTEKlWxvxtbSzVrec
+ toBC1Yp6u5rWEDU8P1dOXeV/0DICyOxi2uJiX6zSozm/0EccVGZ1gWZnN+PkzXZ4zt9n
+ uRtEpmEF9lBqmsWLfyOJ1Unx1TdFLlnpGgSVPDwduzCe2MUB2qPXOqpT1coi3sDHeeqj
+ QfHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970864; x=1798575664;
+ d=1e100.net; s=20260707; t=1797970858; x=1798575658;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=E8hgjfykyY1a6hBybIYVmdAy7c7k97GzlPbgYohtGzA=;
- b=povPpw6a9ec7g2aLRGmY+AigLkqml7y50lGnUMfTuevkmBJmQVcJ8GOTJ7YAMv93wi
- ZSCYoYKcCEf25XvfIgwYdgeSR8LIvmMkpWo0pbCRnX4DplLPIDnmMJ1Ii29gfAieOCoz
- Q0/LbZsibQsOPTtIeRR5qobD2boEGjn94mbD3vZt2GOjhi4S0BKOEmMKmtggrCiV9R2b
- Li/Fd57P2/y7srVbbXuElrbyHvDZE9sYC7n2S+v56o3yWNGTbdHM/geIiQlJhQAl9Qpy
- TxujhZj/RjX0JJmsKHByPMOfcuQJxYy45vctEn4vFv8/ApG0WypcYTAk9xoY5O/6Q0DG
- JDdQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGlMbQgL2B3QcN8s/0KguZ9vUssL/3lT//9VDmDWXMMLeZ5ggryKtdRFV6uooHS6CzAyBbdRYbB714=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH/c9gDXOMAQ3P/QRvullzvA4ydF6uwhNxGelNjvH2z9Nb5hXIs
- zU3m8m1CNPrk0adAWj1Yl2C/EhT/mJHyeonImEfaSoFlYctq1/QNgu+HvovYil8e
-X-Gm-Gg: AZFdTZf52DDtaeKMbylXdsc6vphRTD7AS4N/GZhiMRhQL5y+IsIa2Y3LipQNT3iZjHg
- +q06eNkHajJzZufXapbiBesl2Yv/8Z+aVXeHDHLIxGrKUQeGNWp9PDHbM7YWE0mbdvw1SHIKZo5
- K7XSHQh31kHP3J+UlrySYmLx79qAoRTLwBLnd1YKO5u/+YUlv+QK/sAQ3Hi0UhPWFr41CEaqS8P
- PfGi2uWY00meNr3S0Aq6Y2uU/ktUBkGQnqMct8m1CfcjAgazkPlFhENcOjE/CSp6x2ZuK9t2Rri
- ApuOUwUlSWt//nTHm0Z24VRqXHYiNbHwLvhNET/mmH0fLxPaBBDbANhKesQKOIZr1hDU+xJhlbB
- ly1kXaCvG+QxonquFTbVRnCQPJG72sukKEqYMBQ2Zf3dch92JDZMjtW6WceT94U+iXB6oA3NjjV
- SMKoszMewRLxHbIkAqA2vgDdW/0JCjYMp0SgNxwYLJDHkbOwOWO2nI12cSv0IcQdxaiAkeQuRpR
- qcFtXDyVpqLmpmlZrKVSaunRikf5xiCYnDzoyXgT9XtFs3sYJVJqX5t9NYKr9KDPo4XQviNazfE
- pfbobqtdCFUeDarRD2Rk2vg+97nlzIGZpVedcpdH175laqLmWMIzMpDPJzKpoG3MQZTF6EKM/sF
- xBYZ5GCzdztFgR5K1I5Y9VYvI25czZAffmyOa6KnHpmjApo5hE+f5Roh2wS7uo+/lDtpPtU8DNO
- Go8k86egrW
-X-Received: by 2002:a05:690c:c390:b0:8b4:dc5f:a85a with SMTP id
- 00721157ae682-8b9194bafc2mr8472897b3.63.1797970864557; 
- Tue, 22 Dec 2026 12:21:04 -0800 (PST)
+ bh=e+eQxPL8VMa7joMR/A6cqUgSVkTze6AajaiTwjqVCaA=;
+ b=e3lkc1urvaLw8lVfPWzdUfN/GklB4G0KdlU9WDZ8/GpI4C6VWyXYCBwJbI+9ywQ0ze
+ fPJTT8XkepKcF924pFPWz+wLKpKMKgrOL1nIkqYix2675kbUN1V+px29UCxPQwMQVsSk
+ UHzOvnr1Pl8BSD7AxDEsH/rFHHjTYbYiY5QoXtXmITur1asrzJfUSNcZUKYuqJMVmy78
+ 1HH1/4TG04Ho5P7bO37i7R5IaOJOO35jFL2wgFkWf9O+AJuEVuv4jNfXv0crb0BdJg+T
+ twZPxTlUCm77yrTbJTs3bXvriEEu71G6KaTOdw2lcqjJCeqdZD5EN9TizU9CRtRFTuri
+ wrhQ==
+X-Gm-Message-State: AB4q+uEcevF5IH9ZvuZHL3Pckqh5U2a2UxDlQyXOVVe4tg8ZZOZendGJ
+ ic8ntMlLlbttEKT44F9a+E+FkbgwfXP1iWfizaJ3J3YLK8ERRpQbwFcE
+X-Gm-Gg: AZFdTZdJYb1jrSr2D1VED4WruRYHp09GQKZicS1FGjzCYcjfSXTfqy/GrFCo93KmKAY
+ isFkkPMIk1dQUZymAjUtunGJG/g0HsX++Yy/mSTyI7pAX/q5BmO+xuWZV1nNSHGGDY01JLUjYjM
+ H983voYQg7pfOpjkyvMtQPBTOBYYdQgKkIA/9uuy7VsYPvFW+nCmm1I12cHaOmYTSxL2VjlYQK7
+ i5z7/TA1AE7L0XzLR0TA/hzKFBAxHlOiaDrIbjACwXEY7GaVIRiTlQ8EHwF+P9S8npjP7sH1MlD
+ 29mri2AdL0HkORAE+g1YAcfil1+mdw7xjeAaz3HkUanOyHa8HjaBC4kPSBlBiGuc6IFgNjJsu4V
+ kl2qWm+7A4coh2SikAYzBgzlSKIiRBWLhAUo9bZvSQ3kEOBbgBxIv+n+xpxHF9eWTShl+OQ9zZg
+ ib5v7d0SOqjavrfY+vmdDCaA6xMMbxAvbJcn0+2pAmp+xdpYEERaXo8o8lxtfzfYsu0KIGUuHNw
+ lyuB1v4ufdwEJQfCh05q71U/yjsfzULX/7oAZTkXRpL5m3ovSZnMcGRfz88SHWkm8XKgSCo+hFT
+ y/5WrL3q4/ySiyi7E+LSIU7FpeGT779ew8kGb3qTGTYjJ6wUwyJvYjSyzu2sM+k6FeAJixbIZtm
+ ILEuc6ds/cs717+LPlYRZDYFQR0aciJn1oEbQNy97sCiJejvogmsOzkd37dKkCCgJ
+X-Received: by 2002:a05:690c:81:b0:8b4:ecc0:2fd with SMTP id
+ 00721157ae682-8b91936b90dmr12403937b3.31.1797970858182; 
+ Tue, 22 Dec 2026 12:20:58 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8e2ecb6f3sm52932167b3.29.2026.12.22.12.21.03
+ 00721157ae682-8b8e2ecb6f3sm52930917b3.29.2026.12.22.12.20.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:21:03 -0800 (PST)
+ Tue, 22 Dec 2026 12:20:57 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:21:03 -0500
+ Tue, 22 Dec 2026 15:20:55 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:21:01 -0500
-Subject: [PATCH RFC 1/2] drm/radeon: add a DMA fill hook for rv7xx
+Date: Tue, 22 Dec 2026 15:20:47 -0500
+Subject: [PATCH 6/6] drm/radeon: don't soft reset the r7xx RLC when
+ stopping it for a GPU reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-vramclear-v1-1-542c2476ef3a@gmail.com>
-References: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
-In-Reply-To: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
+Message-Id: <20261222-b4-radeon-reset-v1-6-7ad648958880@gmail.com>
+References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
+In-Reply-To: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4461; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=bnQh0cP7QfTp1dA5Uc/hh77xCEYqgAZybqWP6BM7OY4=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bq8VSXz2w8LIx6y3aqfPj3VP2m04NNX337Br3/ftj
- 9HcS+XCHRNZGMS4GCzFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMWLg4hSAqX7Nwciw5GQFg+X0FtesOVKhETcm+FevsnEvOzj50lwbLY7tjqfCGRm+/P3/LqL
- tXe937h6rf3WTFnBr2ZSs+JsZ/mSfmWLwv2QOAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2188; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=3tm3gwAXBJYNpSVBj1KnNi9nfWJsgIwbSHjQ9tUoHgs=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs8W/n7UYGUn30KejYzxzS8D02MyF8zV21hufE8qJ
+ OUtT0hex0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqg3cGBkubxGded7ZJmejrpAHa9aJE6vnPU9MKCopuqcYW3aHXS+bkWHxYi8hTS1
+ Xpu3Nbt7+pYeshFb33+L3VPT43/FVRfiULTsA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -110,119 +111,54 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The next patch clears VRAM with the DMA engine's constant fill packet.
-Add a fill hook to the asic copy functions and implement it for rv7xx,
-whose packet layout is the one the r7xx CS checker accepts. Families
-without a fill function leave the hook NULL.
+After a GPU reset on an RV730 (HD 4650 AGP), the UVD ring test passes
+but the UVD IB test times out (-ETIMEDOUT): the VCPU never takes the
+GPCOM command and never writes the fence.
+
+Repeating parts of the suspend/resume sequence by hand, each between
+uvd_v1_0_fini() and uvd_v1_0_init(), isolated the step that breaks UVD:
+r600_rlc_stop(), which on RV770-RV740 pulses SOFT_RESET_RLC in
+SRBM_SOFT_RESET and then halts the RLC. The pulse on its own and the
+halt/re-enable on its own each leave UVD working; the two together, or
+the full r600_irq_suspend()/r600_irq_init() pair, do not. Skipping the
+pulse makes a full asic suspend/resume cycle, including atom_asic_init(),
+and a real GPU reset pass the UVD IB test.
+
+Skip the RLC soft reset in r600_rlc_stop() while asic_resetting is set.
+Driver load and system resume keep it, and so does
+r600_gpu_soft_reset() when the RLC itself is reported busy. Why the RLC
+soft reset breaks UVD is not known.
+
+Found and tested on an HP C8000 (PA-RISC) with an RV730, with "drm/radeon:
+always soft reset GFX when resetting an r600-r700 GPU" applied: two
+consecutive CP-hang GPU resets now end with "ib test on ring 5
+succeeded".
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon.h      |  5 ++++
- drivers/gpu/drm/radeon/radeon_asic.c |  1 +
- drivers/gpu/drm/radeon/radeon_asic.h |  3 +++
- drivers/gpu/drm/radeon/rv770_dma.c   | 50 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 59 insertions(+)
+ drivers/gpu/drm/radeon/r600.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon.h b/drivers/gpu/drm/radeon/radeon.h
-index 527b9d19d730..1fe04b829ebc 100644
---- a/drivers/gpu/drm/radeon/radeon.h
-+++ b/drivers/gpu/drm/radeon/radeon.h
-@@ -1910,6 +1910,11 @@ struct radeon_asic {
- 					    uint64_t dst_offset,
- 					    unsigned num_gpu_pages,
- 					    struct dma_resv *resv);
-+		/* constant fill on dma_ring_index, NULL if not implemented */
-+		struct radeon_fence *(*fill)(struct radeon_device *rdev,
-+					     u64 dst_offset,
-+					     unsigned int num_gpu_pages,
-+					     u32 value);
- 		u32 dma_ring_index;
- 		/* method used for bo copy */
- 		struct radeon_fence *(*copy)(struct radeon_device *rdev,
-diff --git a/drivers/gpu/drm/radeon/radeon_asic.c b/drivers/gpu/drm/radeon/radeon_asic.c
-index b5a0109b2e2c..31a4281dc29d 100644
---- a/drivers/gpu/drm/radeon/radeon_asic.c
-+++ b/drivers/gpu/drm/radeon/radeon_asic.c
-@@ -1250,6 +1250,7 @@ static struct radeon_asic rv770_asic = {
- 		.blit = &r600_copy_cpdma,
- 		.blit_ring_index = RADEON_RING_TYPE_GFX_INDEX,
- 		.dma = &rv770_copy_dma,
-+		.fill = &rv770_fill_dma,
- 		.dma_ring_index = R600_RING_TYPE_DMA_INDEX,
- 		.copy = &rv770_copy_dma,
- 		.copy_ring_index = R600_RING_TYPE_DMA_INDEX,
-diff --git a/drivers/gpu/drm/radeon/radeon_asic.h b/drivers/gpu/drm/radeon/radeon_asic.h
-index 9e697f10f9ca..feb20f042b45 100644
---- a/drivers/gpu/drm/radeon/radeon_asic.h
-+++ b/drivers/gpu/drm/radeon/radeon_asic.h
-@@ -472,6 +472,9 @@ struct radeon_fence *rv770_copy_dma(struct radeon_device *rdev,
- 				    uint64_t src_offset, uint64_t dst_offset,
- 				    unsigned num_gpu_pages,
- 				    struct dma_resv *resv);
-+struct radeon_fence *rv770_fill_dma(struct radeon_device *rdev,
-+				    u64 dst_offset, unsigned int num_gpu_pages,
-+				    u32 value);
- u32 rv770_get_xclk(struct radeon_device *rdev);
- int rv770_set_uvd_clocks(struct radeon_device *rdev, u32 vclk, u32 dclk);
- int rv770_get_temp(struct radeon_device *rdev);
-diff --git a/drivers/gpu/drm/radeon/rv770_dma.c b/drivers/gpu/drm/radeon/rv770_dma.c
-index 4c91614b5e70..540ac6815fcf 100644
---- a/drivers/gpu/drm/radeon/rv770_dma.c
-+++ b/drivers/gpu/drm/radeon/rv770_dma.c
-@@ -92,3 +92,53 @@ struct radeon_fence *rv770_copy_dma(struct radeon_device *rdev,
+diff --git a/drivers/gpu/drm/radeon/r600.c b/drivers/gpu/drm/radeon/r600.c
+index 57c351887e27..c0b0029485b4 100644
+--- a/drivers/gpu/drm/radeon/r600.c
++++ b/drivers/gpu/drm/radeon/r600.c
+@@ -3536,9 +3536,13 @@ void r600_ih_ring_fini(struct radeon_device *rdev)
+ void r600_rlc_stop(struct radeon_device *rdev)
+ {
  
- 	return fence;
- }
-+
-+/**
-+ * rv770_fill_dma - fill memory using the DMA engine
-+ *
-+ * @rdev: radeon_device pointer
-+ * @dst_offset: dst GPU address
-+ * @num_gpu_pages: number of GPU pages to fill
-+ * @value: dword to write
-+ *
-+ * Fill GPU pages with a constant dword using the DMA engine (r7xx).
-+ * The commands must fit in the DMA ring, which limits a fill to about 1 GB.
-+ * Returns the fence of the fill or an ERR_PTR.
-+ */
-+struct radeon_fence *rv770_fill_dma(struct radeon_device *rdev,
-+				    u64 dst_offset, unsigned int num_gpu_pages,
-+				    u32 value)
-+{
-+	struct radeon_fence *fence;
-+	struct radeon_ring *ring = &rdev->ring[R600_RING_TYPE_DMA_INDEX];
-+	u32 size_in_dw, cur_size_in_dw;
-+	int i, num_loops;
-+	int r;
-+
-+	size_in_dw = (num_gpu_pages << RADEON_GPU_PAGE_SHIFT) / 4;
-+	num_loops = DIV_ROUND_UP(size_in_dw, 0xFFFF);
-+	r = radeon_ring_lock(rdev, ring, num_loops * 4 + 8);
-+	if (r)
-+		return ERR_PTR(r);
-+
-+	for (i = 0; i < num_loops; i++) {
-+		cur_size_in_dw = min(size_in_dw, 0xFFFFu);
-+		size_in_dw -= cur_size_in_dw;
-+		radeon_ring_write(ring, DMA_PACKET(DMA_PACKET_CONSTANT_FILL,
-+						   0, 0, cur_size_in_dw));
-+		radeon_ring_write(ring, dst_offset & 0xfffffffc);
-+		radeon_ring_write(ring, value);
-+		radeon_ring_write(ring, (upper_32_bits(dst_offset) & 0xff) << 16);
-+		dst_offset += cur_size_in_dw * 4;
-+	}
-+
-+	r = radeon_fence_emit(rdev, &fence, ring->idx);
-+	if (r) {
-+		radeon_ring_unlock_undo(rdev, ring);
-+		return ERR_PTR(r);
-+	}
-+
-+	radeon_ring_unlock_commit(rdev, ring, false);
-+
-+	return fence;
-+}
++	/*
++	 * r7xx asics need to soft reset RLC before halting.  Not during a GPU
++	 * reset, though: after an RLC soft reset there, UVD on RV730 no longer
++	 * completes IBs, although its ring test still passes.
++	 */
+ 	if ((rdev->family >= CHIP_RV770) &&
+-	    (rdev->family <= CHIP_RV740)) {
+-		/* r7xx asics need to soft reset RLC before halting */
++	    (rdev->family <= CHIP_RV740) && !rdev->asic_resetting) {
+ 		WREG32(SRBM_SOFT_RESET, SOFT_RESET_RLC);
+ 		RREG32(SRBM_SOFT_RESET);
+ 		mdelay(15);
 
 -- 
 2.56.1
