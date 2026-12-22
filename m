@@ -2,74 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DEE606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEE7606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HZVOgedK
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i9Ru5jjI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A7D710EFCD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 018A910E19B;
 	Tue, 22 Dec 2026 20:06:52 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB3F210F037
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:44 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bdb10988eeso9900915e9.1
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:44 -0800 (PST)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA71010EFCD
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:43 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4ef23c94113so1062983f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797970003; x=1798574803;
+ d=baylibre.com; s=google; t=1797970002; x=1798574802;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5XvAHlY95iNizqJBJXxVKodoR7i7YZqsDNkuAZDxqnM=;
- b=HZVOgedK4gaebMZbW41WDfox75cfotRLsw3oWYh69F7MRwCsFa/SFRk0V+YbVoB1aV
- PPhxIN8iV7yvoez+vXg2lbOkEgGBo0inn8GoVF1vDohVvnPRiI0Nt0r59gN+zzTKnAtn
- GWb8BdIUMkqBd/UrPn/yZapLHW5UhwjLspmM/i1i8c9S7+TzzuZyi1+Yn1YWov+1UgKa
- nVdVi8Q58XUvx4+IwFXgsWutlZxxSQad+Ama+uIf0fTgFq4DFr81VWAGVxxYUEr6r8jO
- lovNgstx57ACShBUv7Kv2b9yXmDDGG0Z2+8QlsLrt6bZLMUVCBrMe666wjRcF7X1EmzN
- Uz3Q==
+ bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+ b=i9Ru5jjIGRpX5R/F+URfd2WAb07U6jnQQYb3qSA/yIhrsTeXDtamNy58beGwwV/ltX
+ aaO8Lwv0RG17CNdgW5OBAf2RHPvcbqhV9cUV/zCn/FPaIk8LzrOjO7U/4QMXvesnFU6M
+ 7cXXcwgy66jDii/AT2wdgmBO+wJigzJfdmjIJQDVjX9LqUzb3LUmE/eLR+JOmeml+DP4
+ 36fQJjul27FUiPeqvhRj8ODPLrkikP5ehr9HF8tZRPLZVi2qPWS7Zcc7FV/V3rn3Ds4g
+ H+sfofMRNVlMekmgXADz4eiNZF7lA3MemPIOe9+4u0hj2IUo9QBBRfq7w20Q6aSnpFVM
+ shNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970003; x=1798574803;
+ d=1e100.net; s=20260707; t=1797970002; x=1798574802;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=5XvAHlY95iNizqJBJXxVKodoR7i7YZqsDNkuAZDxqnM=;
- b=XGErHIAui9ejzNs4zZ4hW77UQPrkgXj6DqJJtisnYrbfksq92CkHfvagOHQ8YShPMM
- YUFrHGTEkCp2QUoWDnqITfkdYsT7yf3quIfLA73oJYZtYEGe1X2LcC8gvSgsBseQiDhe
- I4ljo9fE1pfCf2x7eo5PMuxKEuQWVhI7PzdOtmhffYxA52V4YlvMVKkFBp7gq6h/YhfN
- fuqibLdtD9tEzrAlNswg3dB+bTxILmnPswXKmrPgvZ218WT1lvUOD9KBlV29awykDbOK
- KMKww4not/jD4DNRUowz0TaMggzJwP+QmxBEB0TZNEXpiIh2I/vxp8PZ1JLiyaMaRk/a
- D5pA==
-X-Gm-Message-State: AB4q+uHTVQtph/FokAefVmLPS65MYNy3m7u0CkBJRsqG7GRPBx6R2ixL
- OI6QHRzNvIJTjOA498lf2HcRh6v1y0zCeRzroTAFOCUFwPZxAPFrMj/hdgqdD0yMPv4=
-X-Gm-Gg: AZFdTZd5rrMqy4WiXXHF1xjgPivXl2eEC3V/3mS8vNw+T2kIxK9JpbDrdn5x/9amHPq
- M+NIFXxRsLMXtlLHfLxaO0CN+KECiAQdGTzaLF5+OkvG8JJQ7ncCI0ZBXRsXJE45DB9YumY5jKD
- NAiI3wUj1c3qmb2BWm/V2mJxmp9p5/SdF0zZIQjN5Wt9AiO++34rx7Wp5HJX5ZTubdS0lZ+DlCO
- kuAbnla/dvlatO46FpO9Q8xsoLHkH+tgnRkgTSNkp2E6K116rP3TtuYqAx3B0l3EZNddLDL+j7v
- IJxhIG70/wtqAJCVgLh2A03Hl/WHL6STkudJvU9IUZhQMqG5/68QxBXfxQgQPweA163W2SvgKIP
- RRopm/ZqSNZH9ety/A07nUkix13NCACzqeZbL5Zx6Gl6s9QtfG4ivncANBNuM0uYJKrptaO5Af0
- qkYtNV6u2znwAGsdnBt97hjwqcUoFxvyzfNbkzOh1+cgCvnDlJiwjyL/+kKwgSo4WOti0M9TaUL
- XcGdIh15ZvNnk5qTy7o+DIVNCth8N1DjZ5nLwkjzwf5KnTlwhBR3Quora568470aK+fCGmgJtdY
- PfAnXbNKasNaFyQu9Q/0Nrmm0pCBV+RqnKOQYsQPiCzdfSV/u7LYG59UBsV4oWt24EApjFlg
-X-Received: by 2002:a05:600c:3150:b0:4bd:93dc:56cd with SMTP id
- 5b1f17b1804b1-4bdcf8cb7demr63174495e9.13.1797970003088; 
- Tue, 22 Dec 2026 12:06:43 -0800 (PST)
+ bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+ b=T53wmkfviVZnJ/BtGI8jfYlrnk8hrX5ib3MjQGvVhVEJEYiPqT6D95xPKzaZMkYlsj
+ wOzEertD2da2fkevrluVOyW0Hei+e5SZkm+WuP3Uhi83R0qBE4uHqJ9AhjhYOLZAuFRG
+ sV6AFQDMw84qA68SRH3a2H9oO/NCikc/fC6PxOhUec8Z9Wl6f1NAupR6sCjYcKNWsXDi
+ ReA/chF5P1QYItxHF673+ur+ZajPRTjrwAjfIR5A1H5sNSnIZEq7+rbTLuJxVAeUGLQh
+ mHKGzpMavYFkYmdtTGeKzZ02qT3YuHp/NApHvxduv8EvcUpgPnAa2oXxKwGfbZMHtPeU
+ co9Q==
+X-Gm-Message-State: AB4q+uEA7C/rfVkZf9IobL1VsmD0kvV5HT8G2evFXiHdwMUrDF9tm2Jt
+ BYMjbRPiLPM/r2QXuRCExu16j+nDliXmRyC7Lbg/RGQj0hRov/pl9ha7QGnsdk5wdLM=
+X-Gm-Gg: AZFdTZc90Cr+9V3mFh/H32bWwU6u48gdrRDKoYW3MkQoSmPdNJgNB1OhwulcrSv8sF9
+ 1dwxexbOt07nxuciaaE9lPRYyMikH2hrUVO5Vb3D+T7ZgJTB005gz+oM5S74Mn5Vl6jZCBvdCWt
+ Edf3ojD/F1h7qpDuOe8y7jby1srpdaQg43OzfL5gzJ66jIY6Ps2uhTXw7UOpRrnXzaY7EIYJxqS
+ 5Fcuia/yNfIoMciHt2/3HXKATozXiI7PhukBOH3cNJjrXuglPupTE06iyxHMfgLevAL9ow8Q2iO
+ /35O/GuhP8mKcF6sSi66ANpIvLVzUnDhVV4mj1LBk7ZPVtenJQlEuCSKlwFw4UI1POO/dcwydwH
+ 1MpQCBStjiMjs8pVUePIEb/jp8E0rTg3iviAyAOpjYPmyhH1xm4IPn1KcOsJAVfSPNjpVYCAWU7
+ Nr89zHfYRfsvX7rIX6DvCdeo10r0tf3p9c8fwrZHcxrsn+AQV5pqNM6ym0HJhVxpH89gji+pBuk
+ i/7WFWt96QsXBYlkmqWYJtwCoGn+5+pL3F4ZYjmOFY7ndDOHGGEu+BZA6DmxHEJNJhe1zNJlShm
+ xc1nk593CEQaioByV5s/pjPxLgpe5ayRcckfcD6f4/6Hk/j5NrF1aCMFBaKEAN8YqXoANV6U
+X-Received: by 2002:a05:6000:4702:b0:4ef:495a:396e with SMTP id
+ ffacd0b85a97d-4eff7a21c2amr9809974f8f.5.1797970002211; 
+ Tue, 22 Dec 2026 12:06:42 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.42
+ ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:06:42 -0800 (PST)
+ Tue, 22 Dec 2026 12:06:41 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Tue, 22 Dec 2026 21:04:49 +0100
-Subject: [PATCH 5/8] drm/meson: keep the CRTC and planes alive until DRM
- device release
+Date: Tue, 22 Dec 2026 21:04:48 +0100
+Subject: [PATCH 4/8] drm/meson: stop vsync and planes before completing a
+ pending flip
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-meson-flip-fixes-v1-5-888a015f0f3c@baylibre.com>
+Message-Id: <20261222-meson-flip-fixes-v1-4-888a015f0f3c@baylibre.com>
 References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -85,11 +85,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=9215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=6924;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=9sBUBTPCfgRrpyYnLguEaj+qJLCJRK+OH2B3x+IK1Q8=;
- b=CqRqu8+7+I+eINhBMOe6sLZUtE/SRfJXSazm3KCMuVIIprkbH/CVQkBg2/uGp/Lj8Cj86VGOr
- IxmHcizPmVMB0dwHeWGQqJlavIvIpq9FVtCmZaRVwiTgsQjQ5w1f7xm
+ bh=90//sFDbXXB8ho3FqJhARSsn8V+Kc8jdfxW4JyCmQrw=;
+ b=Vd7516SRfoiJtLUSuH+so+wBOJbTneJZsEfxU/Cz1o9tQDukvvwPzqtL37cCGeBXXTXLZy2pP
+ nRFU3xWFG+yBRCrHNLi14yoYW5LtuV+yo1rPshEILBuwR9yMsv9s5DZ
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,261 +111,192 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An open DRM file can keep the DRM device alive after unbind. By the
-time drm_mode_config_cleanup() runs, devres may already have freed
-the CRTC and planes.
+After a flip timeout, the IRQ can take the pending event and drop
+event_lock just before a modeset sends the disable event.
 
-Allocate the CRTC with drmm_kzalloc() before drmm_mode_config_init()
-so it outlives mode config cleanup. If CRC setup fails, the CRTC is
-already on the list. The managed CRTC helper only registers its
-cleanup action after CRC setup succeeds.
+Drain the IRQ and disable the planes before sending either event.
+The primary plane disable callback removes OSD1 from the blend but
+leaves the block enabled. Clear its enable bits before completing
+the flip so the encoder can restart without fetching the old buffer.
+Skip the second plane disable in drm_atomic_helper_commit_planes().
 
-Use drmm_universal_plane_alloc() for OSD and VD1. The modifier
-callback runs before the allocator returns, so use the plane type and
-DRM device there.
+Ignore a late IRQ before it can program the planes again. AFBC can
+keep vsync running with vblank off, so clear vsync_forced and stop VENC
+vsync directly. The vblank callback reads this flag outside event_lock.
 
-Fixes: bd9ff7b521a6 ("drm/meson: Drop explicit drm_mode_config_cleanup call")
+On G12A, stop and reset RDMA before plane disable rewrites the AFBC
+table. Reset alone leaves the trigger armed on VIM3.
+
+Fixes: 031cb26cef49 ("drm/meson: publish pending plane updates with the flip event")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_crtc.c    | 21 +++++++++-----
- drivers/gpu/drm/meson/meson_crtc.h    |  1 +
- drivers/gpu/drm/meson/meson_drv.c     |  5 ++++
- drivers/gpu/drm/meson/meson_overlay.c | 20 ++++++--------
- drivers/gpu/drm/meson/meson_plane.c   | 52 ++++++++++++++---------------------
- 5 files changed, 49 insertions(+), 50 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c | 64 +++++++++++++++++++++++++++-----------
+ drivers/gpu/drm/meson/meson_drv.c  |  4 ++-
+ 2 files changed, 49 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-index b13067fce43a..6cd0b9eed6c8 100644
+index 7756bd0c1a02..b13067fce43a 100644
 --- a/drivers/gpu/drm/meson/meson_crtc.c
 +++ b/drivers/gpu/drm/meson/meson_crtc.c
-@@ -16,6 +16,7 @@
+@@ -10,6 +10,7 @@
+  */
+ 
+ #include <linux/bitfield.h>
++#include <linux/interrupt.h>
+ #include <linux/soc/amlogic/meson-canvas.h>
+ 
  #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_device.h>
-+#include <drm/drm_managed.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
- #include <drm/drm_vblank.h>
-@@ -828,18 +829,26 @@ void meson_crtc_irq(struct meson_drm *priv)
- 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+@@ -64,7 +65,7 @@ static void meson_crtc_disable_vblank(struct drm_crtc *crtc)
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
+ 
+-	if (!meson_crtc->vsync_forced) {
++	if (!READ_ONCE(meson_crtc->vsync_forced)) {
+ 		WRITE_ONCE(meson_crtc->vsync_disabled, true);
+ 		meson_venc_disable_vsync(priv);
+ 	}
+@@ -252,6 +253,10 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	vd1 = active && priv->viu.vd1_enabled &&
+ 	       !drm_atomic_get_new_plane_state(state, priv->overlay_plane);
+ 
++	drm_atomic_helper_disable_planes_on_crtc(drm_atomic_get_old_crtc_state(state, crtc),
++						 false);
++
++	meson_crtc_disable_osd(priv, 0);
+ 	priv->viu.osd[0].enabled = osd1;
+ 	priv->viu.osd[0].commit = false;
+ 	if (priv->osd2_plane) {
+@@ -263,6 +268,33 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	priv->viu.vd1_commit = false;
  }
  
--int meson_crtc_create(struct meson_drm *priv)
-+int meson_crtc_alloc(struct meson_drm *priv)
- {
- 	struct meson_crtc *meson_crtc;
--	struct drm_crtc *crtc;
--	int ret;
- 
--	meson_crtc = devm_kzalloc_obj(priv->drm->dev, *meson_crtc);
-+	meson_crtc = drmm_kzalloc(priv->drm, sizeof(*meson_crtc), GFP_KERNEL);
- 	if (!meson_crtc)
- 		return -ENOMEM;
- 
- 	meson_crtc->priv = priv;
--	crtc = &meson_crtc->base;
-+	priv->crtc = &meson_crtc->base;
++static void meson_crtc_stop_vsync(struct drm_crtc *crtc)
++{
++	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
++	struct meson_drm *priv = meson_crtc->priv;
 +
-+	return 0;
++	drm_crtc_vblank_off(crtc);
++
++	/* AFBC can keep the VENC interrupt running with vblank off. */
++	spin_lock_irq(&crtc->dev->event_lock);
++	WRITE_ONCE(meson_crtc->vsync_forced, false);
++	if (!READ_ONCE(meson_crtc->vsync_disabled)) {
++		WRITE_ONCE(meson_crtc->vsync_disabled, true);
++		meson_venc_disable_vsync(priv);
++	}
++	readl(priv->io_base + _REG(VENC_INTFLAG));
++	spin_unlock_irq(&crtc->dev->event_lock);
++
++	/* The IRQ may have taken a flip event but not sent it yet. */
++	synchronize_irq(priv->vsync_irq);
++
++	/* Reset any replay already triggered before reusing the AFBC table. */
++	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
++		meson_rdma_stop(priv);
++		meson_rdma_setup(priv);
++	}
 +}
 +
-+int meson_crtc_create(struct meson_drm *priv)
-+{
-+	struct drm_crtc *crtc = priv->crtc;
-+	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
-+	int ret;
-+
- 	ret = drm_crtc_init_with_planes(priv->drm, crtc,
- 					priv->primary_plane, NULL,
- 					&meson_crtc_funcs, "meson_crtc");
-@@ -869,7 +878,5 @@ int meson_crtc_create(struct meson_drm *priv)
- 		drm_crtc_helper_add(crtc, &meson_crtc_helper_funcs);
- 	}
- 
--	priv->crtc = crtc;
--
- 	return 0;
- }
-diff --git a/drivers/gpu/drm/meson/meson_crtc.h b/drivers/gpu/drm/meson/meson_crtc.h
-index 8e3998cabf14..4ae35690d446 100644
---- a/drivers/gpu/drm/meson/meson_crtc.h
-+++ b/drivers/gpu/drm/meson/meson_crtc.h
-@@ -13,6 +13,7 @@
- 
- #include "meson_drv.h"
- 
-+int meson_crtc_alloc(struct meson_drm *priv);
- int meson_crtc_create(struct meson_drm *priv);
- 
- void meson_crtc_irq(struct meson_drm *priv);
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index bbff709b1644..910dc3b5be46 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -384,6 +384,11 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 	if (ret)
- 		goto free_canvas_vd1_2;
- 
-+	/* Keep CRTC storage valid through drm_mode_config_cleanup(). */
-+	ret = meson_crtc_alloc(priv);
-+	if (ret)
-+		goto free_canvas_vd1_2;
-+
- 	ret = drmm_mode_config_init(drm);
- 	if (ret)
- 		goto free_canvas_vd1_2;
-diff --git a/drivers/gpu/drm/meson/meson_overlay.c b/drivers/gpu/drm/meson/meson_overlay.c
-index 8a13b4ee3332..9c8f53f76320 100644
---- a/drivers/gpu/drm/meson/meson_overlay.c
-+++ b/drivers/gpu/drm/meson/meson_overlay.c
-@@ -804,7 +804,6 @@ static bool meson_overlay_format_mod_supported(struct drm_plane *plane,
- static const struct drm_plane_funcs meson_overlay_funcs = {
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
--	.destroy		= drm_plane_cleanup,
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
- 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-@@ -842,20 +841,17 @@ int meson_overlay_create(struct meson_drm *priv)
+ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 					   struct drm_atomic_commit *state)
+ {
+@@ -272,10 +304,10 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
  
  	DRM_DEBUG_DRIVER("\n");
  
--	meson_overlay = devm_kzalloc_obj(priv->drm->dev, *meson_overlay);
--	if (!meson_overlay)
--		return -ENOMEM;
-+	meson_overlay = drmm_universal_plane_alloc(priv->drm, struct meson_overlay, base,
-+						   0xFF, &meson_overlay_funcs,
-+						   supported_drm_formats,
-+						   ARRAY_SIZE(supported_drm_formats),
-+						   format_modifiers, DRM_PLANE_TYPE_OVERLAY,
-+						   "meson_overlay_plane");
-+	if (IS_ERR(meson_overlay))
-+		return PTR_ERR(meson_overlay);
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
  
- 	meson_overlay->priv = priv;
- 	plane = &meson_overlay->base;
--
--	drm_universal_plane_init(priv->drm, plane, 0xFF,
--				 &meson_overlay_funcs,
--				 supported_drm_formats,
--				 ARRAY_SIZE(supported_drm_formats),
--				 format_modifiers,
--				 DRM_PLANE_TYPE_OVERLAY, "meson_overlay_plane");
--
- 	drm_plane_helper_add(plane, &meson_overlay_helper_funcs);
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_reset_planes(crtc, state);
+ 	meson_crtc_send_pending_event(crtc);
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  
- 	/* For now, VD Overlay plane is always on the back */
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index a99aca2fff2a..4fed797916ae 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -486,8 +486,7 @@ static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
- static bool meson_plane_format_mod_supported(struct drm_plane *plane,
- 					     u32 format, u64 modifier)
+@@ -297,10 +329,10 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_reset_planes(crtc, state);
+ 
+ 	/* Disable VPP Postblend */
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+@@ -438,11 +470,14 @@ static void meson_g12a_crtc_enable_vd1(struct meson_drm *priv)
+ void meson_crtc_irq(struct meson_drm *priv)
  {
--	struct meson_plane *meson_plane = to_meson_plane(plane);
--	struct meson_drm *priv = meson_plane->priv;
-+	struct meson_drm *priv = plane->dev->dev_private;
- 	int i;
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
+-	struct drm_pending_vblank_event *event = NULL;
++	struct drm_pending_vblank_event *event;
+ 	unsigned long flags;
+-	bool vsync_disabled;
  
- 	if (modifier == DRM_FORMAT_MOD_INVALID)
-@@ -496,7 +495,7 @@ static bool meson_plane_format_mod_supported(struct drm_plane *plane,
- 	if (modifier == DRM_FORMAT_MOD_LINEAR)
- 		return true;
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
++	if (READ_ONCE(meson_crtc->vsync_disabled)) {
++		spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++		return;
++	}
  
--	if (meson_plane->index)
-+	if (plane->type != DRM_PLANE_TYPE_PRIMARY)
- 		return false;
+ 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
+ 	    priv->viu.osd[1].commit) {
+@@ -464,7 +499,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 				priv->afbcd.ops->reset(priv);
+ 				priv->afbcd.ops->disable(priv);
+ 			}
+-			meson_crtc->vsync_forced = false;
++			WRITE_ONCE(meson_crtc->vsync_forced, false);
+ 		}
  
- 	if (!meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) &&
-@@ -525,7 +524,6 @@ static bool meson_plane_format_mod_supported(struct drm_plane *plane,
- static const struct drm_plane_funcs meson_plane_funcs = {
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
--	.destroy		= drm_plane_cleanup,
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
- 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-@@ -613,14 +611,6 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
- 				   BIT(DRM_MODE_BLEND_COVERAGE);
- 	int ret;
- 
--	meson_plane = devm_kzalloc_obj(priv->drm->dev, *meson_plane);
--	if (!meson_plane)
--		return -ENOMEM;
--
--	meson_plane->priv = priv;
--	meson_plane->index = index;
--	plane = &meson_plane->base;
--
- 	if (!index) {
- 		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
- 			format_modifiers = format_modifiers_afbc_gxm;
-@@ -628,36 +618,40 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
- 			format_modifiers = format_modifiers_afbc_g12a;
+ 		writel_relaxed(priv->viu.osd_sc_ctrl0,
+@@ -504,7 +539,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 			priv->afbcd.ops->reset(priv);
+ 			priv->afbcd.ops->setup(priv);
+ 			priv->afbcd.ops->enable(priv);
+-			meson_crtc->vsync_forced = true;
++			WRITE_ONCE(meson_crtc->vsync_forced, true);
+ 		}
  	}
+ 	priv->viu.osd[0].commit = false;
+@@ -778,18 +813,11 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	}
+ 	priv->viu.vd1_commit = false;
  
--	ret = drm_universal_plane_init(priv->drm, plane, BIT(0),
--				       &meson_plane_funcs,
--				       index ? supported_drm_formats_osd2 : supported_drm_formats,
--				       index ? ARRAY_SIZE(supported_drm_formats_osd2) :
--					       ARRAY_SIZE(supported_drm_formats),
--				       format_modifiers,
--				       index ? DRM_PLANE_TYPE_OVERLAY : DRM_PLANE_TYPE_PRIMARY,
--				       index ? "meson_osd2_plane" : "meson_primary_plane");
--	if (ret) {
--		devm_kfree(priv->drm->dev, meson_plane);
--		return ret;
+-	vsync_disabled = READ_ONCE(meson_crtc->vsync_disabled);
+ 	/* Complete only the event associated with the updates just applied. */
+-	if (!vsync_disabled) {
+-		event = meson_crtc->event;
+-		meson_crtc->event = NULL;
 -	}
-+	meson_plane = drmm_universal_plane_alloc(priv->drm, struct meson_plane, base,
-+						 BIT(0), &meson_plane_funcs,
-+						 index ? supported_drm_formats_osd2 :
-+							 supported_drm_formats,
-+						 index ? ARRAY_SIZE(supported_drm_formats_osd2) :
-+							 ARRAY_SIZE(supported_drm_formats),
-+						 format_modifiers,
-+						 index ? DRM_PLANE_TYPE_OVERLAY :
-+							 DRM_PLANE_TYPE_PRIMARY,
-+						 index ? "meson_osd2_plane" :
-+							 "meson_primary_plane");
-+	if (IS_ERR(meson_plane))
-+		return PTR_ERR(meson_plane);
- 
-+	meson_plane->priv = priv;
-+	meson_plane->index = index;
-+	plane = &meson_plane->base;
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
- 
- 	ret = drm_plane_create_zpos_immutable_property(plane, index + 1);
- 	if (ret)
--		goto cleanup;
-+		return ret;
- 
- 	if (index) {
- 		ret = drm_plane_create_alpha_property(plane);
- 		if (ret)
--			goto cleanup;
-+			return ret;
- 
- 		blend_modes |= BIT(DRM_MODE_BLEND_PREMULTI);
- 	}
- 
- 	ret = drm_plane_create_blend_mode_property(plane, blend_modes);
- 	if (ret)
--		goto cleanup;
-+		return ret;
- 
- 	if (index)
- 		priv->osd2_plane = plane;
-@@ -665,8 +659,4 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
- 		priv->primary_plane = plane;
- 
- 	return 0;
 -
--cleanup:
--	drm_plane_cleanup(plane);
--	return ret;
- }
++	event = meson_crtc->event;
++	meson_crtc->event = NULL;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+-	if (vsync_disabled)
+-		return;
+-
+ 	drm_crtc_handle_vblank(priv->crtc);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index ed6e45d02231..bbff709b1644 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -151,7 +151,9 @@ static void meson_atomic_commit_tail(struct drm_atomic_commit *state)
+ 
+ 	drm_atomic_helper_commit_modeset_disables(dev, state);
+ 	drm_atomic_helper_commit_modeset_enables(dev, state);
+-	drm_atomic_helper_commit_planes(dev, state, DRM_PLANE_COMMIT_ACTIVE_ONLY);
++	drm_atomic_helper_commit_planes(dev, state,
++					DRM_PLANE_COMMIT_ACTIVE_ONLY |
++					DRM_PLANE_COMMIT_NO_DISABLE_AFTER_MODESET);
+ 	drm_atomic_helper_fake_vblank(state);
+ 	drm_atomic_helper_commit_hw_done(state);
+ 	drm_atomic_helper_wait_for_flip_done(dev, state);
 
 -- 
 2.34.1
