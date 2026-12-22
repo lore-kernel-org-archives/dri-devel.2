@@ -2,69 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC69606A337
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 09:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8CD606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 09:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QkkZBMy/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnpXIF9L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89CB310EAC8;
-	Tue, 22 Dec 2026 09:45:11 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A2B210EAC8
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 09:45:04 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id B7AB21A1BA7;
- Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 868D6602E5;
- Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 2EB4F103C1A89; Tue, 22 Dec 2026 10:44:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797932700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
- b=QkkZBMy/Dz9SrifE/+puD3EOk/Aub1RJ9zVwhL8Nrsh5f3ZknedhEsUVDFpZIwH5l+Ma+m
- 8fchXTp/g6aWHn2S3UyV0wzeSaCm6sz3F/llG37oG54kKtG+/A31aqwulTqTzc1p5B8LLS
- PMq772et9nWaxBYdwyHPXcwxk2i2t5kzXtHRKyUzS2K3UGcucd9W4Xl5Lt/LfF35v/far/
- z8wlY3aYpESuwLxHYlE3wt4CqDCEmBhoZvfJZWdlZ5Yu974A5UsbLAxg+9y+VUcluBNOkC
- AU5eit6Bywhd7dw7R1KlGQxQf3pV7pZSVXEzAIXrkF8i2piU3iGT7KUjXVTfcg==
+	by gabe.freedesktop.org (Postfix) with ESMTP id E390510E3FF;
+	Tue, 22 Dec 2026 09:54:06 +0000 (UTC)
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com
+ [209.85.210.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8BD8B10E3FF
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 09:54:01 +0000 (UTC)
+Received: by mail-pf1-f175.google.com with SMTP id
+ d2e1a72fcca58-8f058e2520fso13028b3a.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 01:54:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797933241; x=1798538041; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Jjd5T/WTDUQu/V3JXUDG50FVd+DmR4zdK9/VPuD/RXg=;
+ b=SnpXIF9L4IjjpEFUKeR7TAtvXh7i1NSoQzBrHoi0wSHCoDjPe8WY09w2o7lfQyXBpj
+ dABxelTf4L6QMTPsIChCDAveql5mXI8yKOV0zRavAbBZeezhwH01kyAi8af/bRX0+1wN
+ ADKS+FXFcwgZro+WUtla4vSpDvgt1H9FSpWWiAWwGdP94s7Mv4x4BbBUYloVG2ODEpmt
+ nRFYMFh7oTyJ92eY+nSDNmE6B07ApOgpCaGpXcGrIdEr5n0OwrJ4Dlu3sFWiEoZrb7Ba
+ Q5qcuh3/CIOiDj8CDNYD4a4B0q6f0mPw7s3FrVtVCo4Nfggya0wjckRsHMUwvOtu211i
+ 4w5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797933241; x=1798538041;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Jjd5T/WTDUQu/V3JXUDG50FVd+DmR4zdK9/VPuD/RXg=;
+ b=uD0xB/Ar9I0Ayd7Pg15cgMOWdU70i4RrO8Q/Qd5OKJC/s+H0htEeYHy4wZSpR1nPRT
+ RrmcfnFWKJ3lu3sa47FvKw0mvNeKnLjFkYG+EI1Oh4VG+96cauHZZCo3aq+8JICKFdCJ
+ Qiv+eEVG/zXm6JNnfyhkZpzB8r5quHSVdipuVCq/qtq7j5Iq9EEeVKpxMXq9RoABmN18
+ /siWipEzPJlJyYSaJGikZCdC8eFl8ykA9xX/eykmuLelql1zDvo3UgbKQmISQVxKnyZa
+ qc5k95nKg5x3FodIIxfJyeXwhh+ZPZZE3COql6cBvGjpXMoAnvzg0oPhpX555In1HREa
+ Y/pA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEgCm8n6b8i2q/yp48SComW9TJ/QHXJQlIMnaT6H1gL4LwUsGg+krsdbq+K+RymdANMwPX63hv+9YU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGiNvzB6CWNFC3nYUsmCrngrmeAKX46ZRPd+XB9uIbrrG18DvYA
+ 81OuExikzcNla774TgsoxzIp82336IOpEuPqH148BzFdbFVvkbbmVnjQ
+X-Gm-Gg: AZFdTZe4DyR9STpJaGuWfSiHk1vbrirdkAdieuoW7tc9RVeh4FVVqKoFSBR5ZF3rx1k
+ vB3AZIM+qUdlXXwMhJu0+NUehQDCqbJVeJLI5ejGueu7LexQH0U7+PfajoPF7T/fGVzQTgpzk8j
+ fhr/y0LAarEGcKXtafNOaK2WBW3ToBbbSdfLg1g1g/tJa3lLnpvgei6XbYNMOZK2SuZr/w40o71
+ QW3h0cwf78v9GgGfrwC5ZVLwq1XeZlGxzNjfLfEvVUYOmqxg4xWThYd5RK1u3Jmcujvng8Oe+xk
+ xG/APCjJvyWNg3a/ykZbrOv2Q/juTE6aUSEvIqKd2x5s9WrkhXlxvymTHtykIIM76WhJUoooEyF
+ gvLTyAnn58mOiovtfs8iIY9d2qSW2Avkv5L2yQ+5DD1tF3iNbAx8Xv/5fBrUQqCeiWk4DBPAEbH
+ 1clRqT8DSueJykuFAR88V2soKM+wZ/Hyy1sAByLT6s6U6AwO/RQLxx8tdIYNF7WdYwflbzs+Zn6
+ zKPejRoeosnXFXbJZWaK57SlhAw7K2j1lxGeLtId3xDFBpOa6+ATBNnt78APDrf6+FX975Fgb3x
+ DtwDHIt+qkyNc4qRseB57REy/x2+ebm9HtRc0kkM+P5h9A==
+X-Received: by 2002:a05:6a00:c085:b0:8f2:3db0:29f4 with SMTP id
+ d2e1a72fcca58-8f274db1063mr1419067b3a.2.1797933240900; 
+ Tue, 22 Dec 2026 01:54:00 -0800 (PST)
+Received: from [127.0.0.1] ([204.152.208.132])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24626801bsm7909043b3a.31.2026.12.22.01.53.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 01:54:00 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Matthew Brost <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/xe/svm: Wait for unbind fence before unmapping pages
+Date: Tue, 22 Dec 2026 17:53:49 +0800
+Message-ID: <20261222095349.2614445-1-wirsbf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 10:44:47 +0100
-Message-Id: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
- <aw7m_cP9NsaKr2Vq@houat>
-In-Reply-To: <aw7m_cP9NsaKr2Vq@houat>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,164 +86,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+__xe_svm_garbage_collector() calls xe_vm_range_unbind() and immediately
+drops the returned dma_fence without waiting for it to signal before
+calling drm_gpusvm_unmap_pages().
 
-On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
-> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
->> Add a new helper to support cards implementing hotpluggable drm_bridges.
->>
->> drmm_hotplug_helper_init() registers to get notified of relevant events =
-and
->> react by creating a bridge (if the pipeline is complete in the hardware)
->> and destroying it on bridge removal.
->>
->> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+When __xe_svm_garbage_collector() was only invoked after
+MMU_NOTIFY_UNMAP, xe_svm_invalidate() had already invalidated the GPU
+TLBs and unmapped the pages. However, xe_svm_unmap_address_range() now
+invokes __xe_svm_garbage_collector() directly from the madvise path on
+ranges that still have valid GPU mappings. In that case
+xe_vm_range_unbind() queues asynchronous page table unbind and TLB
+invalidation fences, so dropping the fence allows
+drm_gpusvm_unmap_pages() to tear down and free the IOMMU DMA mappings
+while in-flight GPU accesses may still use them.
 
-...
+Wait for the unbind fence before calling drm_gpusvm_unmap_pages() when
+the range still has active DMA mappings. On the MMU_NOTIFY_UNMAP path,
+xe_svm_invalidate() has already cleared has_dma_mapping, so skipping
+the wait avoids serializing pipelined garbage collection unbinds.
+Because range->lock is held, has_dma_mapping cannot transition from
+false to true here; a concurrent invalidation can only clear it via
+WRITE_ONCE() after completing TLB invalidation.
 
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip=
-,rk3588-rknn-core.yaml
->>  F:	drivers/accel/rocket/
->>  F:	include/uapi/drm/rocket_accel.h
->>
->> +DRM BRIDGE HOTPLUG HELPER
->> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
->> +S:	Maintained
->> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
->> +F:	Documentation/devicetree/bindings/display/bridge/
->> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
->> +F:	include/drm/drm_hotplug_helper.h
->> +
->
-> I don't think we want to add a new maintainer entry for each new file we
-> create under drivers/gpu/drm.
+Fixes: 6ad887f378c8 ("drm/xe: Allow CPU address mirror VMA unbind with gpu bindings for madvise")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+v1 -> v2:
+- Only wait on the unbind fence when range->pages.flags.has_dma_mapping
+  is set so MMU_NOTIFY_UNMAP garbage collection stays pipelined
+  (Sashiko AI review).
 
-I can drop this of course. But that'd mean I am not listed as maintainer of
-this file, potentially not receiving patches against it. Will that be OK?
+v1: https://lore.kernel.org/dri-devel/20261222092808.2602344-1-wirsbf@gmail.com/
 
-...
+Compile-tested drivers/gpu/drm/xe/xe_svm.o (x86_64 gcc, W=1); not
+tested on Intel Xe hardware.
 
->> +/*
->> + * True if the encoder bridge chain is complete, i.e. the last bridge i=
-n
->> + * the chain is the last bridge expected in the hardware (e.g. a panel)=
-.
->> + */
->> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotp=
-lug_helper *hotplug_helper)
->> +{
->> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
->> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
->> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
->> +
->> +	/* We expect at least one bridge */
->> +	if (!last_bridge) {
->> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
->> +		return false;
->> +	}
->> +
->> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
->> +		drm_bridge_get_next(last_bridge);
->> +
->> +	/* No next bridge expected, pipeline is complete */
->> +	if (!next_bridge) {
->> +		drm_dbg_driver(drm, "pipeline complete\n");
->> +		return true;
->> +	}
->> +
->> +	/* Next bridge expected but not there now, pipeline incomplete */
->> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
->> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
->> +		return false;
->> +	}
->
-> I'd drop these yet. We don't know if it ever will be here, so I think
-> it's more confusing than anything.
+ drivers/gpu/drm/xe/xe_svm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-What would you drop exactly? The -ENODEV? The -ENODEV and the following?
+diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+index 0a2e2f847..cd73ca603 100644
+--- a/drivers/gpu/drm/xe/xe_svm.c
++++ b/drivers/gpu/drm/xe/xe_svm.c
+@@ -310,6 +310,7 @@ static int __xe_svm_garbage_collector(struct xe_vm *vm,
+ 				      struct xe_svm_range *range)
+ {
+ 	struct drm_gpusvm_ctx ctx = { .in_notifier = false, };
++	struct drm_gpusvm_pages_flags flags;
+ 	struct dma_fence *fence;
+ 
+ 	range_debug(range, "GARBAGE COLLECTOR");
+@@ -327,6 +328,10 @@ static int __xe_svm_garbage_collector(struct xe_vm *vm,
+ 			drm_gpusvm_range_put(&range->base);
+ 			return PTR_ERR(fence);
+ 		}
++		/* Pairs with WRITE_ONCE in drm_gpusvm.c */
++		flags.__flags = READ_ONCE(range->pages.flags.__flags);
++		if (flags.has_dma_mapping)
++			dma_fence_wait(fence, false);
+ 		dma_fence_put(fence);
+ 
+ 		drm_gpusvm_unmap_pages(&vm->svm.gpusvm, &range->pages,
 
-It's true that cases after the "return true" are not happening on my
-specific hardware, so I'm OK to drop them and re-add them later as needed
-for othe hardware. I'd just need to better understand what you mean.
-
->> +	/* Unexpected error */
->> +	if (IS_ERR(next_bridge))
->> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
->> +
->> +	/* next_bridge is valid, but not (yet|anymore) in chain */
->> +	return false;
->> +}
-
-...
-
->> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
->> +					   unsigned long event, void *data)
->> +{
->> +	struct drm_hotplug_helper *hotplug_helper =3D
->> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
->> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
->> +
->> +	guard(mutex)(&hotplug_helper->event_mutex);
->> +
->> +	dev_dbg(dev, "received event %lu\n", event);
->> +
->> +	switch (event) {
->> +	case DRM_BRIDGE_ADDED:
->> +	case DRM_MIPI_DSI_ATTACHED:
->> +		/*
->> +		 * A bridges hot-plugged, try adding the
->> +		 * drm_bridge_connector
->> +		 */
->> +		drm_hotplug_helper_try_complete(hotplug_helper);
->> +		break;
->
-> I'm still not quite sure why we need to special-case MIPI-DSI here. If
-> the bridge is added, then who cares about the bus it's using?
-
-The bus type does not matter indeed, but the event order matter.
-
-Consider this case:
- - the last fixed bridge is a DSI host, e.g. samsung-dsim
- - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi86
-
-Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge is
-not set and thus the attach chain cannot complete. DSI attach happens
-later, when everything is in place.
-
-For more details, the event sequence is:
-
- ti_sn_bridge_probe
- -> mipi_dsi_attach
-    -> samsung_dsim_host_attach
-    .  -> drm_bridge_add
-    .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
-    .  .     -> tries to attach the hotplugged chain, but
-    .  .	-> samsung_dsim_attach()
-    .  .           finds next_bridge=3D=3DNULL -> -EINVAL
-    .  -> sets dsi->bridge.next_bridge =3D next_bridge
-    .  -> mipi_dsi_host_register
-    -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
-       -> tries to attach the hotplugged chain, and now
-          -> samsung_dsim_attach() succeeds (next_bridgeis set)
-
-Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
-probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, and
-DRM_MIPI_DSI_ATTACHED is the only emitted event.
-
-Does this clarify the need for this event?
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+base-commit: 4c07419defdb41806bfb8d0d94264ac6e7ac76b9
+-- 
+2.56.1
