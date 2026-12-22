@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54823606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC035606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=d2H+xT35;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=a8nwWCwo
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=UUfTwOi8;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0LzPzEA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BBC3D10E5C8;
-	Tue, 22 Dec 2026 22:04:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 415EC10E092;
+	Tue, 22 Dec 2026 22:27:31 +0000 (UTC)
 Received: from sendmail.purelymail.com (sendmail.purelymail.com
  [34.202.193.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A05110E5C8
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:04:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A59E010E092
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:27:20 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=d2H+xT35/ohV24AeGVqMPxDp6mthYwWg3Ff3lba4v+KLwyz4dnZ6BPwnGM+AMFZIP/qcs4gdl3UOZ7W8erqG7Fsq4DtzSLeMr+z7sCJ5tq2W2AY5+pu3jRCnjYzdStQZZBBb55YI5I4gFdQIlZ3C3OhcqnT+EWXK1aEXkzJY9QryQhcesgfuhajS1yAJ0ysLjNpV63j90RW0f+hxvEkP5S5j+mgoDbnOMoaVzTRv04tmtffW7e4CUxltPjqMtDuH1Zaeo+1O7LbijbX+mjbFzSQDObfrMSqBb6Z7XABUumfdQKV7YzuV7l5NX4ST6y5uRGYhM0pa7qwHGg5jTdp7jw==;
- s=purelymail3; d=kmn.io; v=1; bh=qnySGhZb55RnqDBSAdGI8R9B0tt0P5rrRjww3kQm0qk=;
+ b=UUfTwOi8ufL9133OxrcVrCkK1b34wZgvY32SAAZaEdXuid8FRDP2nS9lZ4Sptj+UEHnTiiVBBk0dPSAibKZxT9x7b54nn88CLMT/189XFbILEE8fNoqTtCG4X6wfaAZG9Cy3a5SS4zw6zFdRGAtFzQz7/k2Pk7xVvu46XyeFyC8Tx4NpJf6KKIEhMX+UI9D0/UhkynLgquv24J0A5d9szqCxMnjOYY9rDcPM6Kostk4c+486Mzdix2rhpzjOr6/lHSh3hpjW2C29pUv2m/l1eAM2r6GSQU/112ajEV503ILvf3+rIxkJL8YfARQVonNo9O9yymb54R1Awf8FfvHpDg==;
+ s=purelymail3; d=kmn.io; v=1; bh=+MT7b/Bb/91GUg6pspxvXUo+uVD7ZRR8+yiG32cAzjI=;
  h=Received:From:To:Subject:Date:Message-ID; 
 DKIM-Signature: a=rsa-sha256;
- b=a8nwWCwoWOZ6J18mbXooxWLIdy24x/2W8PeY5DPpNFTsJYVQhYwxT51sU4KaxQDZO2pn8LtJCSifvd+1/ArBBA0kdna8x6dAT9Rk0cmkp/dYzeB113zy13xiz1FOTJ21BCNON8tsfCeYslWVlsLAFBLSShjXT+i80CPxbTGNDT+K+ArhlI2p9wp3Ao7BnxiumKPMVuJ32/fvCFHtKTonG0JpgF/oPlRlCnRih8p/+rs893qGAiWHcsESF3gjvnMotluXN2WDOaC/5ds1Q/42i6h+5bcIcSmw8YcGW+UN9iimQS+pYucVDdbomGx1m7dNHOfV89CRQ96ZL3zRff2g9g==;
+ b=f0LzPzEAf5NCvlRN8imMDqPcgjrIj9RuqtXtn1NUonE81L2U7lh+GAXQ3VYCv9pY7Oy0UMAaRFoaIGgtxZQpUFLJMUQcXH/32FcjA2YTAnZCCqt57JdTqIVrw8J8YKKbEhMq/19T+lkPuxngnviwpiDlYKnfirctpuwAq3MEQStKr311VUr3Te4tbbVxpcpLIclvd/TIxLdsj1ebLMwGS7bdMWcuZHxkm0Kyqe+S+rvyM+4EGRAcPPYoe2uJoEP4wsTGpc3o9iq1tjMmQio5zE8lA3URCXI2Tpu7Ti9/0wQW7ennxDcW9ZpfqBedJFCGKX5Fa0E7qTtGMr4Ge8TfCw==;
  s=purelymail3; d=purelymail.com; v=1;
- bh=qnySGhZb55RnqDBSAdGI8R9B0tt0P5rrRjww3kQm0qk=;
+ bh=+MT7b/Bb/91GUg6pspxvXUo+uVD7ZRR8+yiG32cAzjI=;
  h=Feedback-ID:Received:From:To:Subject:Date:Message-ID; 
 Feedback-ID: 79623:10953:null:purelymail
 X-Pm-Original-To: dri-devel@lists.freedesktop.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -886244206; 
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1570872712; 
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 22 Dec 2026 22:04:17 +0000 (UTC)
+ Tue, 22 Dec 2026 22:27:15 +0000 (UTC)
 From: Alexander Kamanin <alex@kmn.io>
 To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>
 Cc: dri-devel@lists.freedesktop.org,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/gma500: read the display power island port on Oak
- Trail
-Date: Wed, 23 Dec 2026 07:04:05 +0900
-Message-ID: <20261222220405.3255201-1-alex@kmn.io>
+Subject: Re: [PATCH 6/6] drm/gma500: destroy the Poulsbo LVDS backlight I2C
+ bus on unload
+Date: Wed, 23 Dec 2026 07:27:05 +0900
+Message-ID: <20261222222705.3328560-1-alex@kmn.io>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-285046@kernel.org>
-References: <20261222212100.3012608-1-alex@kmn.io>
- <20261222212100.3012608-2-alex@kmn.io> <sashiko-outbox-285046@kernel.org>
+In-Reply-To: <sashiko-outbox-285057@kernel.org>
+References: <20261222212018.3011767-1-alex@kmn.io>
+ <20261222212018.3011767-7-alex@kmn.io> <sashiko-outbox-285057@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -65,21 +65,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Tue, Dec 22, 2026, sashiko-bot@kernel.org wrote:
-> oaktrail_power_up() already does a read-modify-write on PSB_PM_SSC;
-> oaktrail_power_down() should likewise read PSB_PM_SSC with inl(), set
-> pwr_mask, and write the updated value back.
+> Destroying dev_priv->lvds_i2c_bus in psb_driver_unload() before
+> iounmap(dev_priv->vdc_reg) would tear down the adapter while MMIO is stil=
+l
+> mapped.
 
-This answers the same comment on patch 2/2 as well.
+Yes, the order is not good. The patch does not make it worse, without it
+the adapter is never deleted at all, but it can be deleted earlier.
 
-The full write is not new, these patches keep it. The original staging
-driver from 2011 already wrote PSB_PM_SSC this way for the display
-island. On the Fujitsu STYLISTIC Q550 the register reads 0 while the
-display is on, so the value written is the same either way and no other
-island is changed there.
+psb_driver_unload() is shared with Cedarview, where the LVDS connector
+already frees the same bus. So for v2 I will move it to
+psb_chip_teardown(), which is only used on Poulsbo and runs before the
+registers are unmapped.
 
-Still, a read-modify-write is safer and matches oaktrail_power_up().
-Patrik, if you prefer it, I can add that in a v2 after testing it on the
-Q550.
+The DDC buses are also destroyed with their connectors, after the
+unmap. That is older than this series and I would leave it for a
+separate patch.
+
+Patrik, I will wait for your comments before I send v2.
 
 Thanks,
 Alexander
