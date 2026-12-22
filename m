@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A160606A337
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E67606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6FTWcI4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deM1xU6y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9376110EB86;
-	Tue, 22 Dec 2026 18:45:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A069510EB86;
- Tue, 22 Dec 2026 18:45:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9052610E5F6;
+	Tue, 22 Dec 2026 18:47:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 45E7A10E5F6;
+ Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AD0CF6057A;
- Tue, 22 Dec 2026 18:45:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD1A1F000DA;
- Tue, 22 Dec 2026 18:45:06 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 004764382B;
+ Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AD81F000DA;
+ Tue, 22 Dec 2026 18:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797965106;
- bh=zIW0ICty42Q00YemWqLta01XLcQ9pYOzcLlHgEcRQDA=;
+ s=k20260515; t=1797965222;
+ bh=nrBrBvEZu8jY9RdicgHJhwuPCqGtFZrYbKgYc9RAdPk=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=G6FTWcI48cqNQlogeqffzmILCN/Gs+XgoaQnEeLqy64iSHf1ERivgo6nSWrDAqzMm
- bMn+vdBR2IL6cMT3bhHH0vYJh2lXsJsdZhwColkZseHYZ788Tk2iR7X34KkNbA7nPi
- q8lDZX8484hBEcnyzbYPz+FEJM5FAOXP7N4Bg7qSrUaJFCtstg1GiCFJ4jT9SWp8As
- SbeivbUPABTeeniUtrPgMnAJxLXoI/tX5O5A/RKH27lIgzmZBZVD3jRgpcKtYC8Tsv
- 58Gw8oHrAzXJ+/RlOTU7nhQ+VOmqD/02gBLU8XUHgAwIeHq5vTf3enLB1TWBB0w10Y
- glyE+MaB87UOw==
-Message-ID: <sashiko-outbox-284840@kernel.org>
+ b=deM1xU6yK0FYXGu7QxkXEK1jI3rZAliYBjxpxtpM0Dk6E669qTpBkH5a4LsO2n7WW
+ CxROMuYeKeQP3tsXgM010BqGkfxG0WpXYBQB6nZVOALg2/G8BvyV3c0mSzn1DpTcxo
+ do3zZ589ldKfJi0dLzJHTJIS8RgG0DUoY+jyc2SGsdlGLgNIWxLuiqF7CiPkRNyJUC
+ LfYTRBhHjJxphVkPXDLq7K9jS1mUQ3VQZoSq5RvKvHWm/8ProqnfCx+p7VNZVeXzVW
+ 1kBwI5p9Id4mgThWnEskRM0a3i0S1hdmxRD+rBk663TO+BbUOmKBO2U8NvzmJyu2tQ
+ PqYlO5Gu2grkg==
+Message-ID: <sashiko-outbox-284843@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/20] drm/i915/alpm: Account for USB4 CL1 exit time
- in AUX-less wake time
+Subject: Re: [PATCH v8 14/20] drm/i915/alpm: Program LTTPR count for DP 2.1
+ ALPM
 To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222183110.3466923-12-animesh.manna@intel.com>
+In-Reply-To: <20261222183110.3466923-15-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
- <20261222183110.3466923-12-animesh.manna@intel.com>
+ <20261222183110.3466923-15-animesh.manna@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:45:05 +0000
+Date: Tue, 22 Dec 2026 18:47:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,97 +60,68 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/i915/alpm: silent 0 us fallback on USB4 CL1 exit time
-  read error
-- [Medium] drm/i915/alpm: stale ALPM state kept in
-  intel_alpm_init_dpcd() on error
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915: intel_dp_update_lttpr_count() writes zero or stale
+  LTTPR count
 --
 
-commit b1c92e3ec5ea66d818b68fa0be13f7f4a728932a
+commit bd54c888fb60b67f696297d1179e58d1a5c58332
 Author: Animesh Manna <animesh.manna@intel.com>
 
-drm/i915/alpm: Account for USB4 CL1 exit time in AUX-less wake time
+drm/i915/alpm: Program LTTPR count for DP 2.1 ALPM
 
-This commit reads the USB4 CL1 exit time from the DP tunneling DPCD for
-external sinks supporting AUX-less ALPM and adds it to the AUX-less wake
-time calculation.
+This commit writes the total LTTPR count to DPCD DP_TOTAL_LTTPR_CNT before
+link training on DP links and programs the LTTPR count into ALPM_CTL2 on
+display version 20 and newer.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/=
-i915/display/intel_alpm.c
-> index 6f9a00defe863..8ebe6bd5b159c 100644
-> --- a/drivers/gpu/drm/i915/display/intel_alpm.c
-> +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-> @@ -50,6 +50,29 @@ static bool intel_alpm_source_supported(struct intel_d=
-p *intel_dp)
->  	return intel_dp_is_edp(intel_dp) || DISPLAY_VER(display) >=3D 35;
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
+ers/gpu/drm/i915/display/intel_dp_link_training.c
+> index 1efc78b329a69..1226ff9c83a38 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> @@ -2279,6 +2279,24 @@ intel_dp_128b132b_link_train(struct intel_dp *inte=
+l_dp,
+>  	return passed;
 >  }
 > =20
-> +/*
-> + * With DP tunneling the USB4 CL1 exit time has to be accounted for in t=
-he
-> + * AUX-less wake time. Returns the exit time in us, 0 if the sink is not
-> + * behind a DP tunnel.
-> + */
-> +static int read_usb4_cl1_exit_time(struct intel_dp *intel_dp)
+> +static void intel_dp_update_lttpr_count(struct intel_dp *intel_dp)
 > +{
 > +	u8 val;
 > +
+> +	/*
+> +	 * Program only for DP and return if LTTPR revision is less than 0x20
+> +	 * where 0:3 represents minor rev and 4:7 represent major rev
+> +	 */
 > +	if (intel_dp_is_edp(intel_dp) ||
-> +	    !intel_alpm_aux_less_wake_supported(intel_dp))
-> +		return 0;
+> +	    intel_dp->lttpr_common_caps[0] < 0x20)
+> +		return;
 > +
-> +	if (drm_dp_dpcd_read_byte(&intel_dp->aux, DP_TUNNELING_CAPABILITIES, &v=
-al) < 0 ||
-> +	    !(val & DP_TUNNELING_SUPPORT))
-> +		return 0;
-> +
-> +	if (drm_dp_dpcd_read_byte(&intel_dp->aux, DP_USB4_CL1_EXIT_TIME, &val) =
-< 0)
-> +		return 0;
-> +
-> +	return (val & DP_USB4_CL1_EXIT_TIME_MASK) * 10;
+> +	val =3D intel_dp->lttpr_common_caps[DP_PHY_REPEATER_CNT -
+> +					  DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
+> +	if (drm_dp_dpcd_write_byte(&intel_dp->aux, DP_TOTAL_LTTPR_CNT, val) < 0)
+> +		lt_dbg(intel_dp, DP_PHY_DPRX, "Failed to write total LTTPR count\n");
 > +}
 
 [Severity: Medium]
-Should a failed AUX read on DP_TUNNELING_CAPABILITIES or
-DP_USB4_CL1_EXIT_TIME silently fall back to 0 us?
+Can intel_dp_update_lttpr_count() write zero or a stale value to
+DP_TOTAL_LTTPR_CNT when no non-transparent LTTPRs are active?
 
-If either read fails on a tunneled USB4 sink, intel_alpm_init_dpcd() still
-keeps DP_ALPM_AUX_LESS_CAP in intel_dp->alpm_dpcd with
-alpm_usb4_cl1_exit_time set to 0.
+When intel_dp_init_lttpr_phys() falls back to transparent mode,
+intel_dp_reset_lttpr_count() zeroes only DP_PHY_REPEATER_CNT and leaves
+lttpr_common_caps[0] >=3D 0x20 intact.  If intel_dp_read_dprx_caps() fails,
+lttpr_common_caps also retains stale data from a previously connected sink.
 
-_lnl_compute_aux_less_wake_time() then omits up to 630 us of USB4 CL1 exit
-latency and under-programs ALPM_CTL_AUX_LESS_WAKE_TIME, risking ALPM wake
-timeouts.  Propagating the read error or disabling AUX-less ALPM on failure
-would avoid programming an insufficient wake time.
+intel_dp_start_link_train() clamps errors to lttpr_count =3D 0 and still ca=
+lls
+intel_dp_update_lttpr_count(), writing 0x00 or a stale count to
+DP_TOTAL_LTTPR_CNT.  This can misconfigure LTTPR state or break link traini=
+ng
+on docks that reject LTTPR DPCD writes when no LTTPRs are active.
 
-> +
->  int intel_alpm_init_dpcd(struct intel_dp *intel_dp)
->  {
->  	u8 dpcd;
-> @@ -63,6 +86,7 @@ int intel_alpm_init_dpcd(struct intel_dp *intel_dp)
->  		return ret;
-> =20
->  	intel_dp->alpm_dpcd =3D dpcd;
-> +	intel_dp->alpm_usb4_cl1_exit_time =3D read_usb4_cl1_exit_time(intel_dp);
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Can intel_dp->alpm_dpcd and intel_dp->alpm_usb4_cl1_exit_time retain stale
-values from a previous sink when reading DP_RECEIVER_ALPM_CAP fails?
-
-intel_dp_detect() only clears these fields on connector_status_disconnected
-and ignores the return value of intel_alpm_init_dpcd().  On a sink swap
-across suspend/resume without an intervening disconnect, this early return
-leaves the prior sink's ALPM caps and CL1 exit time in place for modesets.
-
-Clearing both fields on entry to intel_alpm_init_dpcd() or on its error
-path would prevent stale state from persisting.
+Passing lttpr_count from intel_dp_start_link_train() and returning early
+when lttpr_count <=3D 0 would avoid these writes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
-923-1-animesh.manna@intel.com?part=3D11
+923-1-animesh.manna@intel.com?part=3D14
