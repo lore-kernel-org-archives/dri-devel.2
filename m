@@ -2,95 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B27606A33E
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18144606A685
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N06u+4Q5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVy5xBw3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7556110FC7B;
-	Tue, 22 Dec 2026 20:21:13 +0000 (UTC)
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com
- [209.85.128.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CC1A10FC67
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:49 +0000 (UTC)
-Received: by mail-yw1-f170.google.com with SMTP id
- 00721157ae682-8b8fcc245baso11605787b3.0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B24710FC81;
+	Tue, 22 Dec 2026 20:21:15 +0000 (UTC)
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com
+ [74.125.224.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4453910FC71
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:21:04 +0000 (UTC)
+Received: by mail-yx1-f42.google.com with SMTP id
+ 956f58d0204a3-681d486e02cso950562d50.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:21:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970848; x=1798575648; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=jILNGTegPoJ+pQ2Rqd1YwYtY7GjAfOCxLlXwJjxTgQA=;
- b=N06u+4Q5czwmCqbErmgPiD0aTi3UqiS3zrlQNpwVN/dgcTRaUtLSxT8p+cHmL3Lt2e
- IxCSAkoyHh3OxGKBiX3V24vAamSH2ZnE67fLzSxRkYCngIthkARe317+23iUtxYSW6WD
- RWzuVciBvdeiBQjNzfM3r2MEWbgrRBGI9W7BA/G+oQflSIZCSTM417ngkorQoExn/HB1
- +4MKd/Tix5ro/okDUr+pfnlgVmyoErWmo9XE13nxL4k8NrLMD8/wYDwLlUos2CUz+8GK
- yuGcq8JoVbZCs++l1g4wDYllIujRkhJ2RybEMBidEnGlF7ZEV604/AjCfoYW/9dlFxYR
- pitQ==
+ d=gmail.com; s=20260707; t=1797970863; x=1798575663; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=gd9l3gHCeWwDiz/QHWRMT34Hejx3H5f7SLoVEeLbLl8=;
+ b=zVy5xBw3T+pQDhVIhnW4xYIVaLKAIWKAheYRykvVKZyABsmX41rpJNesnLFDulcTca
+ X/esB7ypuop9664yd4ycvy++kfL6a5dR3LAZVTP8p6LKafwNcowoaYrkxbP6u/98k6yD
+ p09LheuHHW2eBIIVPaLzq596+rOOPbmlk0rq+Rw5ypTvgve9jb6IdSmU50AJFT+8JGoB
+ uYsWhgylylPIP5HwFlhqqa+fpEW6a0blwDaB/sGMxB/SCtXXHT+pbDqxrY457gcGG7NQ
+ TWH2qggmFr0o19y4ps2mdb343YAhulMzA5WY1AwvTpvQsALBwa5dsIWJvt+8lG+33r4R
+ Wl5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970848; x=1798575648;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jILNGTegPoJ+pQ2Rqd1YwYtY7GjAfOCxLlXwJjxTgQA=;
- b=LDonWf5s8Y7RzIp4lNYFBQK4VixnkD7foJPGfTuXg0WJn5aFd/uthnADE0i7VsP2mv
- RKAEg5CBT5DxZBgFYnZzntU325XzrcXeKDmctrVO6Yb0fDFygcEAl9Q6QdFsHalv2IjV
- Zl3Nu+B0bho21u1eNoi6q2Pv1rkqYeScaJA7yJ6EKVo7Og4dT2RpVn6tQFwn1q9ds8TC
- 5yE5YDDZPsYb3fbM9BuVkaussIp31qHPt61EaM+pahKqkSy1ei4/kGf7CvcwUDjIGzsF
- nia2kVo7gihShrUwg7s7Svdv/mITOBmQEms87NI2q/TmEE/2+AmPQT75S2mnu0zSYnRf
- rpBA==
-X-Gm-Message-State: AB4q+uHbCOO2VYoBU4xNGKwpJXhDYCLtoKuGXZ/8fwQJUtqOaDuOGoGV
- zT05L+lUHbttv89E6sPh6rWfE4l8MCqarbODBgU7y0CJNnMffFpdd/TG
-X-Gm-Gg: AZFdTZfjMdUEoVFmd9DJb2nEWU138T161+iqLUpqhJnDluT89j2zpEB3U9+TLtFq2Me
- i0vajqYd4ISUuUYruW8zqxTHCZ5Yoj95soT7KTqpZkk8XxTcIsrbbdSfEBr5wQp1YulHQ9U9Gfn
- 8jb03J/cHJgdhplcImfXSEMKEsXx7impl+jCX9x/cUUOE/8iKiPuJz3fISDNtrBPXkRGn8BI7XL
- c0mVLVsgcBtrhnZ87tUsxnfAynq5/JIDYAcBRpXSUtyG7zCnAxymXxZ07Bw9U2ip2wB41/G2x/M
- LZ02/EatkYby2xaMmCR06RtlQcWW46vNRUbLk0mAFoqa7V9X3twioMjddAGxYf9r8o/OAmoS8QB
- A+WKJg3oWW5LK5P2CT42jaWj+W19QR8M/1t+q/nJ6A9mPY/MI6i/lpZLerJ3qquu9yFdjyaLgmY
- jK1klmJ9ENl3nMG3XYsZqTCilwRQzMNO6KWSnSZETNQ11eektDUC8q0+XQBVgpGlsu6GavQQU0g
- 9yKj+U/YOca/oSys2MnNspvBlb0mKNcBos3wVb7HbRc1ZAKcLXdr2JWheMmzJeHra7bjMQz9M7h
- vaSyu9xo4Mtc4pGSabwhQI8xuiuyk0dbX0r823fgE63ev38W7tgKvLXNRdiWRnbHtHYu6ShSedZ
- p6T+J2q2/8NSFjXIorpbnh4DGj/bGPntL8muNHpSwzJYdP0NTocFCO5E+pFjVR0A=
-X-Received: by 2002:a05:690c:6f85:b0:8b7:ca68:899b with SMTP id
- 00721157ae682-8b9192cf745mr13317957b3.56.1797970847941; 
- Tue, 22 Dec 2026 12:20:47 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797970863; x=1798575663;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=gd9l3gHCeWwDiz/QHWRMT34Hejx3H5f7SLoVEeLbLl8=;
+ b=HklELvqYqfiIFcVpHhowd4l29bMmLQRUIfj/Xh/vFjS3+KjArSouXrOj/qWQBvMxJU
+ tE5nQJpHE2+G60xtiZYQsyl37zBaxxyNpp081fO/a5grhTl+lARAcXjeZ7XBvEd/P1xc
+ I9Zlf0NdUgkDKtX7anpXwMeqDX944lnbwwvceuB9PZSmsmq8R/zJAjUd/fZ3R6QyEFqy
+ +35Kbv0q+Azvi+hHQHQX7lklDIuye1HSfObPo6bm7hg/NvNwEQ66LH1+klNLT3dCBsPs
+ sRjD0XcHNlPOK+j99bvtw995CTpe0Aw4yFzQKIFJ9MrvkBCG96ST4pZOnyHUQJeJWTYl
+ QrPg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEPy/18+592VfV9a6IGxOQTIpy6NsbZU8XCy+by0uUksxjPq60RhEdE8ASZVu3ePF/m9n/3KpYHa5Q=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF5aEKpp6pmVkbA2NpzziP+f+xkSb4vszwc5mm2c/zwQ4J1Ob/k
+ jauGOPdNIlvNCRHJuTzfDmQdBV0dgpU7FsVNL7/AcQCb8BZ4s62+SiLhjGwGpPpo
+X-Gm-Gg: AZFdTZcBLoOXlnC32ztW//c6EjFAmkGKE4AwGoxftR+5Tg7qMPbHz8MceDxLnMzvwja
+ vVgf4XMKSNz0lXl1/tXJmaZdcKx4fTpm2Wa6dFnHMlfMoYp6W2A3atlKNP5JZHFC3+pWYiHVpEq
+ cGAvsjh2vD63OTplsz8gaVO3JdmyvwvXcRBzysAsqK/XpYkv3vNcwfHi4xXV1ORWGGokQPOr91/
+ h5J6qzu9uVNWRRbD+Gd2mOOIDI8J+EaH2s6mi0E+ScAi7JNT7E2Iw8IyvFNuxPNskr0IjbCOlYq
+ LdLbUoOjgcu3fD7Dzj7KR0rV/0+uMmFTmutHyKCIkt3TsEEovKA51fbzBmHXYAL+CVnEU7GTRdj
+ mSaGGuw39cV9Vm9BM1B3z+kB27RRh0bItef5UCzSHqpCZh8ZiszKrIzIxmnd31LpyVAdyg7CZYj
+ rEdgrunoTInsDkxusyVEG2rZc3zSq1qWN2ivWU3+u//UoT63y7cJ0kF6MJScdjgLxcWUqmmagKu
+ m8dYoRa9mKZmjfSVMML9yAUqRQvh+Mqk71hlvAqhsWNkajmSWW2VZ+pkYvzXP5I8muux0BeE9vc
+ iBGoUrFXJHtgoTUstpaPpfhnErkKKd2itwVCpTdi0Q8g66MzTjJn+K5Emz72yiTfFpFEocloOCi
+ mXmZVjnqwHxM5u4B1DTJkhcHWXLAzJzUmE/BUHwHFz7uNEgSr6d9oU+vXWcfEVKw=
+X-Received: by 2002:a05:690e:b88:b0:680:2988:8d9c with SMTP id
+ 956f58d0204a3-6820ebdd429mr1427696d50.86.1797970863141; 
+ Tue, 22 Dec 2026 12:21:03 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8e2d3fdcesm52126317b3.4.2026.12.22.12.20.46
+ 956f58d0204a3-681d94bd9b0sm4593291d50.9.2026.12.22.12.21.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:20:47 -0800 (PST)
+ Tue, 22 Dec 2026 12:21:02 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:20:46 -0500
+ Tue, 22 Dec 2026 15:21:01 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:43 -0500
-Subject: [PATCH 2/6] drm/radeon: reset the GPU when a lockup blocks
- suballocation
+Subject: [PATCH RFC 0/2] drm/radeon: vramclear parameter to zero new VRAM
+ buffers
+Date: Tue, 22 Dec 2026 15:21:00 -0500
+Message-Id: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-reset-v1-2-7ad648958880@gmail.com>
-References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
-In-Reply-To: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3SQT3aLElNT8PN2yosTc5JzUxCLdZNMUA8uUNBNj80QDJaDOgqL
+ UtMwKsKnRSkFuzkqxtbUA3jx3hWoAAAA=
+X-Change-ID: 20261220-b4-radeon-vramclear-c5d09df437a0
+To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- stable@vger.kernel.org
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5100; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=KHoXvu4u1C4jW6Q0CEACcM4O2/InOACHDL9PusZbyQA=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs/iW7x00ZTgukNq3edWLZtroXbeRM1BUiI43/L3o
- rVyW9eLdUxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDx4iBi1MAplq1j+E3e77sz9I+DTWZnRVfTxovlxeIqdnLWijmt+CW3uTfu1LvMPzP/tfb1Bf
- t9vqK3ePu9zsX1xd/k1r+13C6ectrzzrOEn12AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1403; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=Jk/WV7ObUCpNNPgl4eQs2Kp9DrN7E8pEXtW0IqdLq9Q=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bq9dUfyk9r/MVzvNaew9AVzHjmxZ9ezIucXM8r0Bk
+ 4I7Fc8adkxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDx4iBi1MAprp8PsM/s4lTko3lcm1fTJ6tlb3xVPHJo9dytKR2/Lf9fPRTZ9TLxwz/g/ftSX/
+ tM/NK807mfoPvnp/XxJ8Ke2Ht7PlmzSYttXNybAA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -112,130 +111,40 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the GPU hangs, the lockup work sets rdev->needs_reset and wakes
-the fence queue. A waiter then returns -EDEADLK, and the ioctl that
-caught it calls radeon_gpu_reset() after dropping exclusive_lock.
+radeon doesn't clear VRAM before giving it to a new buffer, so one
+process can read what another left there. These patches add a vramclear
+module parameter, off by default, that zeroes new userspace VRAM buffers
+with the DMA engine. Only rv7xx is implemented.
 
-Before the conversion to the drm suballocation helper, radeon_sa_bo_new()
-waited with radeon_fence_wait_any(), which returned -EDEADLK this way.
-drm_suballoc_new() waits with dma_fence_wait_any_timeout() and
-MAX_SCHEDULE_TIMEOUT instead, and that wait never sees needs_reset. A
-hang that fills the IB pool therefore leaves every CS ioctl blocked
-in radeon_ib_get() while holding exclusive_lock for reading, and the
-GPU is never reset:
+Is this something you want in radeon? If so, should it be on by default?
+I can add other families if there is interest.
 
-  radeon 0000:80:00.0: ring 0 stalled for more than 1049480msec
-  radeon 0000:80:00.0: GPU lockup (current fence id 0x00000000000198d1 last fence id 0x00000000000198e1 on ring 0)
-  INFO: task tex-miple:rcs0:7878 blocked for more than 368 seconds.
-   dma_fence_wait_any_timeout+0x254/0x360
-   drm_suballoc_insert+0x610/0x880 [drm_suballoc_helper]
-   drm_suballoc_new+0xb4/0x7bc [drm_suballoc_helper]
-   radeon_sa_bo_new+0x34/0x84 [radeon]
-   radeon_ib_get+0x5c/0x10c [radeon]
-   radeon_cs_ioctl+0x1ac/0xa20 [radeon]
+Buffers are not cleared when the DMA ring isn't running.
 
-Wait with drm_suballoc_insert_timeout() in steps of
-RADEON_FENCE_JIFFIES_TIMEOUT, the period of the lockup check, and
-return -EDEADLK once needs_reset is set, as before.
+On an RV730, creating a VRAM buffer takes 115 to 137 us instead of about
+101 us, for sizes from 4 KB to 64 MB. The fill runs at about 12 GB/s, so
+a 64 MB buffer is idle after 5.7 ms.
 
-Fixes: 254986e324ad ("drm/radeon: Use the drm suballocation manager implementation.")
-Cc: stable@vger.kernel.org # 7.1+
+I used Claude to write these patches.
+
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_ib.c        |  2 +-
- drivers/gpu/drm/radeon/radeon_object.h    |  3 ++-
- drivers/gpu/drm/radeon/radeon_sa.c        | 31 ++++++++++++++++++++++++++-----
- drivers/gpu/drm/radeon/radeon_semaphore.c |  2 +-
- 4 files changed, 30 insertions(+), 8 deletions(-)
+Matt Turner (2):
+      drm/radeon: add a DMA fill hook for rv7xx
+      drm/radeon: optionally clear new VRAM buffers
 
-diff --git a/drivers/gpu/drm/radeon/radeon_ib.c b/drivers/gpu/drm/radeon/radeon_ib.c
-index 1aa41cc3f991..09e4d8451f49 100644
---- a/drivers/gpu/drm/radeon/radeon_ib.c
-+++ b/drivers/gpu/drm/radeon/radeon_ib.c
-@@ -63,7 +63,7 @@ int radeon_ib_get(struct radeon_device *rdev, int ring,
- {
- 	int r;
- 
--	r = radeon_sa_bo_new(&rdev->ring_tmp_bo, &ib->sa_bo, size, 256);
-+	r = radeon_sa_bo_new(rdev, &rdev->ring_tmp_bo, &ib->sa_bo, size, 256);
- 	if (r) {
- 		dev_err(rdev->dev, "failed to get a new IB (%d)\n", r);
- 		return r;
-diff --git a/drivers/gpu/drm/radeon/radeon_object.h b/drivers/gpu/drm/radeon/radeon_object.h
-index d7bbb52db546..32b32e74b1dd 100644
---- a/drivers/gpu/drm/radeon/radeon_object.h
-+++ b/drivers/gpu/drm/radeon/radeon_object.h
-@@ -197,7 +197,8 @@ extern int radeon_sa_bo_manager_start(struct radeon_device *rdev,
- 				      struct radeon_sa_manager *sa_manager);
- extern int radeon_sa_bo_manager_suspend(struct radeon_device *rdev,
- 					struct radeon_sa_manager *sa_manager);
--extern int radeon_sa_bo_new(struct radeon_sa_manager *sa_manager,
-+extern int radeon_sa_bo_new(struct radeon_device *rdev,
-+			    struct radeon_sa_manager *sa_manager,
- 			    struct drm_suballoc **sa_bo,
- 			    unsigned int size, unsigned int align);
- extern void radeon_sa_bo_free(struct drm_suballoc **sa_bo,
-diff --git a/drivers/gpu/drm/radeon/radeon_sa.c b/drivers/gpu/drm/radeon/radeon_sa.c
-index 22dd8b445685..a4e22c3c0c98 100644
---- a/drivers/gpu/drm/radeon/radeon_sa.c
-+++ b/drivers/gpu/drm/radeon/radeon_sa.c
-@@ -118,16 +118,37 @@ int radeon_sa_bo_manager_suspend(struct radeon_device *rdev,
- 	return r;
- }
- 
--int radeon_sa_bo_new(struct radeon_sa_manager *sa_manager,
-+int radeon_sa_bo_new(struct radeon_device *rdev,
-+		     struct radeon_sa_manager *sa_manager,
- 		     struct drm_suballoc **sa_bo,
- 		     unsigned int size, unsigned int align)
- {
--	struct drm_suballoc *sa = drm_suballoc_new(&sa_manager->base, size,
--						   GFP_KERNEL, false, align);
-+	struct drm_suballoc *sa;
-+	int r;
- 
--	if (IS_ERR(sa)) {
--		*sa_bo = NULL;
-+	*sa_bo = NULL;
-+
-+	sa = drm_suballoc_alloc(GFP_KERNEL);
-+	if (IS_ERR(sa))
- 		return PTR_ERR(sa);
-+
-+	/*
-+	 * After a GPU lockup the fences of earlier suballocations never
-+	 * signal, so wait in steps and give up once the lockup check has
-+	 * flagged a reset. The caller then resets the GPU on -EDEADLK.
-+	 */
-+	do {
-+		r = drm_suballoc_insert_timeout(&sa_manager->base, sa, size,
-+						false, align,
-+						RADEON_FENCE_JIFFIES_TIMEOUT);
-+	} while (r == -ETIMEDOUT && !rdev->needs_reset);
-+
-+	if (r == -ETIMEDOUT)
-+		r = -EDEADLK;
-+
-+	if (r) {
-+		drm_suballoc_free(sa, NULL);
-+		return r;
- 	}
- 
- 	*sa_bo = sa;
-diff --git a/drivers/gpu/drm/radeon/radeon_semaphore.c b/drivers/gpu/drm/radeon/radeon_semaphore.c
-index da0a0b28f2b8..743110624d09 100644
---- a/drivers/gpu/drm/radeon/radeon_semaphore.c
-+++ b/drivers/gpu/drm/radeon/radeon_semaphore.c
-@@ -40,7 +40,7 @@ int radeon_semaphore_create(struct radeon_device *rdev,
- 	if (*semaphore == NULL) {
- 		return -ENOMEM;
- 	}
--	r = radeon_sa_bo_new(&rdev->ring_tmp_bo,
-+	r = radeon_sa_bo_new(rdev, &rdev->ring_tmp_bo,
- 			     &(*semaphore)->sa_bo, 8, 8);
- 	if (r) {
- 		kfree(*semaphore);
+ drivers/gpu/drm/radeon/radeon.h      |  6 +++++
+ drivers/gpu/drm/radeon/radeon_asic.c |  1 +
+ drivers/gpu/drm/radeon/radeon_asic.h |  3 +++
+ drivers/gpu/drm/radeon/radeon_drv.c  |  4 +++
+ drivers/gpu/drm/radeon/radeon_ttm.c  | 33 ++++++++++++++++++++++++
+ drivers/gpu/drm/radeon/rv770_dma.c   | 50 ++++++++++++++++++++++++++++++++++++
+ 6 files changed, 97 insertions(+)
+---
+base-commit: 1fe77ae4352dad3841cca7eba06b14d7e08d4147
+change-id: 20261220-b4-radeon-vramclear-c5d09df437a0
 
+Best regards,
 -- 
-2.56.1
+Matt Turner <mattst88@gmail.com>
 
