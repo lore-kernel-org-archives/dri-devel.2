@@ -2,88 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854C4606A337
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CA1606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=tdCuS3sz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYZ6hV8T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A020E10FAAE;
-	Tue, 22 Dec 2026 12:56:11 +0000 (UTC)
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
- [91.207.212.86])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DDE6710FAA0;
- Tue, 22 Dec 2026 12:55:55 +0000 (UTC)
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
- by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6BMCne062400214; Tue, 22 Dec 2026 12:55:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=6
- mFvqjc9rnGIjiAAtXfe872z9XxP4ZTqo1afmobgk4M=; b=tdCuS3szT8FPVXfxy
- NX1YOw3fAifkwK2IRRPeb5h3Aj0+GbNv0WYzIgqJ4xT2MojU46f9leDXHMw5Qb2T
- LRD45L57MSe7iiFSjzJlKAQ6EwFMXSQwWjCFqqmRn+QFcMuBkJhKpS4ViJqcT3sj
- ltWGtvHQGbsdVwYS7KoaeqUrx84J3ssdexL6JOe6SDYplHbkBfcwoDyn0zJBWNUq
- MY0GRpPC/eBIFY9/9izzFeEj/tqf+TQzpwFTQNzNG+eLH4D9UZPHUeFSyBjqrrhq
- Pce2K0CC9RR7Ks3Wi2IpaC2VZlkV1kKegzWHg5JXt91+7AB3Q8A0M7BOyGarM783
- eWtEw==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj1j1-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Tue, 22 Dec 2026 12:55:46 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 12:55:42 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Tue, 22 Dec 2026 14:55:09 +0200
-Subject: [PATCH v10 5/6] drm/imagination: Generalize FW segment loading
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA18310FAC3;
+	Tue, 22 Dec 2026 12:56:34 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65F6410FAAB
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:56:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0AE1C42E4F;
+ Tue, 22 Dec 2026 12:56:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80C71F000DA;
+ Tue, 22 Dec 2026 12:56:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797944186;
+ bh=zMD0ctwJAXjf/fxcrPnPGpPnrfh1mbZsCvrbBAvpCjg=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=RYZ6hV8TKgKjDAh/T6MDvIY5p2Mb9DPa+mrJkWIFaqhrLsNg0jrJtQ/tPXfklmq2O
+ JJ6WQvuVXxKb/hDkAEwuBRbl+VsfF2tEopesoC56pPN1AaO9FQz9e+64GLXO90BcAH
+ ji4MJi+FvpjzhzRAiLDHxiyvV5tbewFKqKgEeSWxb1N0XVT1+Nxc8Ia3OrcPevLiyE
+ /ixO86nvRpLUo/m/IPTZqX79BBQc9yqfRhkbOWsfuiuwI38ti+C8U1kgk4LwgST+Yc
+ WtUMNZp29OeIUJDU5itbK3KOYqJhMTuCc1fRVon9fHMsQvIkbnkTdJ6TgjGG6LZ7lH
+ XsWk4DI3UC2kw==
+Message-ID: <sashiko-outbox-284323@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 05/09] accel: rocket: Keep the IOMMU domain attached
+ across jobs
+To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222123341.89205-6-midgy971@gmail.com>
+References: <20261222123341.89205-1-midgy971@gmail.com>
+ <20261222123341.89205-6-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261222-b4-commonize-fw-segment-loading-v10-5-75e4b50c48e6@imgtec.com>
-References: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-In-Reply-To: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <linux-hardening@vger.kernel.org>, Alexandru Dadu
- <alexandru.dadu@imgtec.com>, Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797944120; l=34973;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=gOD7RNHfebsTPr9Ahw2EzP3slCcdnn11uzSXuOR4fEU=;
- b=QVKI4IA38tXdX/9oDqIBF45PPaqq8LLqtmIdu8H1i2gbVSBiZr42+TKtkU2BOxcua9530RQhb
- J+aHIgMVPC1DtgIbw6npDbFaKMtYcTwF2SF3VqCcY3TJitCXabIHkLN
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: UYG5Erpfz-pjr3U7gNVoXXNUa2tVk-U7
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a7352 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=TiqXqhx0olkZ1tBPAPwA:9 a=5e2WyIOXw8PF6d9t:21
- a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX8cxBK01KzUt0
- vs5zJRyEQOauMNgPPO4skqEvZier/1NQ45z1PacDZnCdhLf/9pgInLvnbK+IAaGYQsJs2m+oadn
- EqnWNHDuVs5ur2j/jXQ/0L0Iz7lIuDTZPT7XT9SUYNRGjilO+RAVOnhf4Ndai1BfoPq86t3lSK4
- Zg6s3NQRslXp/Fzp78VYiBo9e/lnb0zkKfQwgn5tPnGVjSWNEEpsYIM2YKZmOuGtaq9K8nWVuRX
- 94EW6XCmpdq8ChkAtFUs2tytTXxlCYC1JWfdCDuuT/0lszMnX/0dZ2Ciukvv2iwAn04OeClaMU6
- R1MLvdDvBuiBM70/K5GfWwsfo7Ee0V45Q+RGBxL6/ZpNXLETMNtdixNPZafFI1q61BdKiu6PiSl
- O6UNqbnWSeCLh/+zdPOlEJU1PP/TKpm7Aoml4dik5eDX/IRbpFoKVA+cBT6ILHKSOffYVuM/y3k
- JyneIi4TErYz2KjG3VA==
-X-Proofpoint-GUID: UYG5Erpfz-pjr3U7gNVoXXNUa2tVk-U7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX/RufMN7HHmza
- /N4SqlAKgzxL/7gJ2CKy08jxR6aKP5awSvuZBMt+imnpRDvgGer75Raa8zqzh9oNrKEdQsXi7yV
- /OalXU5ZXmGSLeObvsxfgAxyHUs2TNg=
+Date: Tue, 22 Dec 2026 12:56:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,919 +50,386 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Coster <matt.coster@imgtec.com>
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] accel/rocket: rocket_postclose() detaches IOMMU before
+  rocket_reset() resets
+- [Medium] accel/rocket: unclocked PC MMIO writes in rocket_core_fini()
+- [Medium] accel/rocket: rocket_core_fini() leaks in-flight job, PM ref,
+  and clocks
+- [Medium] accel/rocket: IRQ thread can resubmit DMA task during
+  rocket_core_fini()
+- [Medium] accel/rocket: shared hardirq reads PC MMIO during reset or
+  after PM disable
+- [Medium] accel/rocket: rocket_core_detach_vm() races IOMMU PM during
+  system sleep
+- [Medium] accel/rocket: rocket_postclose() wakes suspended cores under
+  reset_lock
+- [Medium] accel/rocket: persistent IOMMU attach causes per-page IOTLB
+  zaps on BO ops
+- [Low] accel/rocket: rocket_device_init() omits drmm_mutex_init() for
+  vm_lock
+--
 
-There are currently (up to) four firmware segments loaded from the file,
-mostly in the same way. To reduce duplication (and make it less
-error-prone to add support for new segments), replace all that with a
-descriptor table and iterate over the segments everywhere instead of
-copy-pasting things every time.
+commit 988a580c36fb87bbd879d11a0aaf72874da873df
+Author: Midgy BALON <midgy971@gmail.com>
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw.c       | 339 ++++++++++++-----------------
- drivers/gpu/drm/imagination/pvr_fw.h       |  75 ++-----
- drivers/gpu/drm/imagination/pvr_fw_meta.c  |  58 +++--
- drivers/gpu/drm/imagination/pvr_fw_mips.c  |  25 +--
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  41 ++--
- drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
- 6 files changed, 218 insertions(+), 337 deletions(-)
+accel: rocket: Keep the IOMMU domain attached across jobs
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index 9aae4d439848..d740d23fe163 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -54,40 +54,30 @@ pvr_fw_get_section_desc(struct pvr_device *pvr_dev, enum pvr_fw_section_name sec
- 	return NULL;
- }
- 
-+struct pvr_fw_segment_desc {
-+	const char *name;
-+	bool required;
-+	void *(*create_and_map)(struct pvr_device *pvr_dev,
-+				struct pvr_fw_segment *segment,
-+				u32 fixed_data_addr);
-+};
-+
- static void
- layout_get_sizes(struct pvr_device *pvr_dev)
- {
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
- 
--	fw_mem->code_alloc_size = 0;
--	fw_mem->data_alloc_size = 0;
--	fw_mem->core_code_alloc_size = 0;
--	fw_mem->core_data_alloc_size = 0;
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++)
-+		fw_mem->segments[seg].size = 0;
- 
- 	/* Extract section sizes from FW layout table. */
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		switch (desc->segment) {
--		case PVR_FW_SEGMENT_CODE:
--			fw_mem->code_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_DATA:
--			fw_mem->data_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_CORE_CODE:
--			fw_mem->core_code_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_CORE_DATA:
--			fw_mem->core_data_alloc_size += desc->size;
--			break;
--		default:
--			break;
--		}
--	}
-+	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc)
-+		fw_mem->segments[desc->segment].size += desc->size;
- }
- 
- int
--pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw_code_ptr,
--			void *fw_data_ptr, void *fw_core_code_ptr, void *fw_core_data_ptr,
-+pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size,
-+			const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
- 			void **host_addr_out)
- {
- 	u32 end_addr;
-@@ -102,26 +92,8 @@ pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw
- 
- 		if (addr >= entry_start_addr && addr < entry_end_addr &&
- 		    end_addr > entry_start_addr && end_addr <= entry_end_addr) {
--			switch (desc->segment) {
--			case PVR_FW_SEGMENT_CODE:
--				*host_addr_out = fw_code_ptr;
--				break;
--
--			case PVR_FW_SEGMENT_DATA:
--				*host_addr_out = fw_data_ptr;
--				break;
--
--			case PVR_FW_SEGMENT_CORE_CODE:
--				*host_addr_out = fw_core_code_ptr;
--				break;
-+			*host_addr_out = segments[desc->segment].host_copy;
- 
--			case PVR_FW_SEGMENT_CORE_DATA:
--				*host_addr_out = fw_core_data_ptr;
--				break;
--
--			default:
--				return -EINVAL;
--			}
- 			/* Direct Mem write to mapped memory */
- 			addr -= desc->base_addr;
- 			addr += desc->alloc_offset;
-@@ -210,8 +182,8 @@ fw_sysinit_init(void *cpu_ptr, void *priv)
- 	pvr_fw_object_get_fw_addr(fw_mem->sysdata_obj, &fwif_sysinit->fw_sys_data_fw_addr);
- 	pvr_fw_object_get_fw_addr(fw_mem->gpu_util_fwcb_obj,
- 				  &fwif_sysinit->gpu_util_fw_cb_ctl_fw_addr);
--	if (fw_mem->core_data_obj) {
--		pvr_fw_object_get_fw_addr(fw_mem->core_data_obj,
-+	if (fw_mem->segments[PVR_FW_SEGMENT_CORE_DATA].obj) {
-+		pvr_fw_object_get_fw_addr(fw_mem->segments[PVR_FW_SEGMENT_CORE_DATA].obj,
- 					  &fwif_sysinit->coremem_data_store.fw_addr);
- 	}
- 
-@@ -461,6 +433,76 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
- 	pvr_fw_object_destroy(fw_mem->fwif_connection_ctl_obj);
- }
- 
-+static void *
-+pvr_fw_segment_map_standard(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			    __always_unused u32 fixed_data_addr)
-+{
-+	return pvr_fw_object_create_and_map(pvr_dev, segment->size,
-+					    PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+					    NULL, NULL,
-+					    &segment->obj);
-+}
-+
-+static void *
-+pvr_fw_segment_map_code(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			__always_unused u32 fixed_data_addr)
-+{
-+	/*
-+	 * Code allocation must be at the start of the firmware heap, otherwise
-+	 * firmware processor will be unable to boot.
-+	 *
-+	 * This has the useful side-effect that for every other object in the
-+	 * driver, a firmware address of 0 is invalid.
-+	 */
-+	return pvr_fw_object_create_and_map_offset(pvr_dev, 0, segment->size,
-+						   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+						   NULL, NULL,
-+						   &segment->obj);
-+}
-+
-+static void *
-+pvr_fw_segment_map_data(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			u32 fixed_data_addr)
-+{
-+	if (pvr_dev->fw_dev.defs->has_fixed_data_addr) {
-+		u32 base_addr = fixed_data_addr & pvr_dev->fw_dev.fw_heap_info.offset_mask;
-+
-+		return pvr_fw_object_create_and_map_offset(pvr_dev, base_addr,
-+							   segment->size,
-+							   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+							   NULL, NULL,
-+							   &segment->obj);
-+	}
-+
-+	return pvr_fw_segment_map_standard(pvr_dev, segment, fixed_data_addr);
-+}
-+
-+static const struct pvr_fw_segment_desc pvr_fw_segment_descs[PVR_FW_SEGMENT_COUNT] = {
-+	[PVR_FW_SEGMENT_CODE] = { .name = "code", .required = true,
-+				  .create_and_map = pvr_fw_segment_map_code },
-+	[PVR_FW_SEGMENT_DATA] = { .name = "data", .required = true,
-+				  .create_and_map = pvr_fw_segment_map_data },
-+	[PVR_FW_SEGMENT_CORE_CODE] = { .name = "core_code", .required = false,
-+				       .create_and_map = pvr_fw_segment_map_standard },
-+	[PVR_FW_SEGMENT_CORE_DATA] = { .name = "core_data", .required = false,
-+				       .create_and_map = pvr_fw_segment_map_standard },
-+};
-+
-+static void
-+pvr_fw_destroy_segments(struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
-+{
-+	for (int i = PVR_FW_SEGMENT_COUNT - 1; i >= 0; i--) {
-+		struct pvr_fw_segment *segment = &segments[i];
-+
-+		if (segment->obj)
-+			pvr_fw_object_destroy(segment->obj);
-+		segment->obj = NULL;
-+
-+		kfree(segment->host_copy);
-+		segment->host_copy = NULL;
-+	}
-+}
-+
- /**
-  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
-  *                    arguments
-@@ -477,11 +519,8 @@ pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
-+	void *host_ptrs[PVR_FW_SEGMENT_COUNT] = { NULL };
- 	const struct pvr_fw_section_desc *private_data;
--	u8 *fw_code_ptr;
--	u8 *fw_data_ptr;
--	u8 *fw_core_code_ptr;
--	u8 *fw_core_data_ptr;
- 	int err;
- 
- 	layout_get_sizes(pvr_dev);
-@@ -491,142 +530,63 @@ pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- 		return -EINVAL;
- 
- 	/* Allocate and map memory for firmware sections. */
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		const struct pvr_fw_segment_desc *desc = &pvr_fw_segment_descs[seg];
-+		struct pvr_fw_segment *segment = &fw_mem->segments[seg];
-+		void *host_ptr;
-+
-+		if (!segment->size) {
-+			if (desc->required) {
-+				drm_err(drm_dev, "Required FW segment '%s' is empty\n", desc->name);
-+				err = -EINVAL;
-+				goto err_out;
-+			}
- 
--	/*
--	 * Code allocation must be at the start of the firmware heap, otherwise
--	 * firmware processor will be unable to boot.
--	 *
--	 * This has the useful side-effect that for every other object in the
--	 * driver, a firmware address of 0 is invalid.
--	 */
--	fw_code_ptr = pvr_fw_object_create_and_map_offset(pvr_dev, 0, fw_mem->code_alloc_size,
--							  PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							  NULL, NULL, &fw_mem->code_obj);
--	if (IS_ERR(fw_code_ptr)) {
--		drm_err(drm_dev, "Unable to allocate FW code memory\n");
--		return PTR_ERR(fw_code_ptr);
--	}
--
--	if (pvr_dev->fw_dev.defs->has_fixed_data_addr) {
--		u32 base_addr = private_data->base_addr & pvr_dev->fw_dev.fw_heap_info.offset_mask;
--
--		fw_data_ptr =
--			pvr_fw_object_create_and_map_offset(pvr_dev, base_addr,
--							    fw_mem->data_alloc_size,
--							    PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							    NULL, NULL, &fw_mem->data_obj);
--	} else {
--		fw_data_ptr = pvr_fw_object_create_and_map(pvr_dev, fw_mem->data_alloc_size,
--							   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							   NULL, NULL, &fw_mem->data_obj);
--	}
--	if (IS_ERR(fw_data_ptr)) {
--		drm_err(drm_dev, "Unable to allocate FW data memory\n");
--		err = PTR_ERR(fw_data_ptr);
--		goto err_free_fw_code_obj;
--	}
-+			continue;
-+		}
- 
--	/* Core code and data sections are optional. */
--	if (fw_mem->core_code_alloc_size) {
--		fw_core_code_ptr =
--			pvr_fw_object_create_and_map(pvr_dev, fw_mem->core_code_alloc_size,
--						     PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--						     NULL, NULL, &fw_mem->core_code_obj);
--		if (IS_ERR(fw_core_code_ptr)) {
--			drm_err(drm_dev,
--				"Unable to allocate FW core code memory\n");
--			err = PTR_ERR(fw_core_code_ptr);
--			goto err_free_fw_data_obj;
-+		segment->host_copy = kzalloc(segment->size, GFP_KERNEL);
-+		if (!segment->host_copy) {
-+			err = -ENOMEM;
-+			goto err_out;
- 		}
--	} else {
--		fw_core_code_ptr = NULL;
--	}
- 
--	if (fw_mem->core_data_alloc_size) {
--		fw_core_data_ptr =
--			pvr_fw_object_create_and_map(pvr_dev, fw_mem->core_data_alloc_size,
--						     PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--						     NULL, NULL, &fw_mem->core_data_obj);
--		if (IS_ERR(fw_core_data_ptr)) {
--			drm_err(drm_dev,
--				"Unable to allocate FW core data memory\n");
--			err = PTR_ERR(fw_core_data_ptr);
--			goto err_free_fw_core_code_obj;
-+		host_ptr = desc->create_and_map(pvr_dev, segment, private_data->base_addr);
-+		if (IS_ERR(host_ptr)) {
-+			drm_err(drm_dev, "Failed to allocate FW memory for segment '%s'\n",
-+				desc->name);
-+			err = PTR_ERR(host_ptr);
-+			goto err_out;
- 		}
--	} else {
--		fw_core_data_ptr = NULL;
--	}
- 
--	fw_mem->code = kzalloc(fw_mem->code_alloc_size, GFP_KERNEL);
--	fw_mem->data = kzalloc(fw_mem->data_alloc_size, GFP_KERNEL);
--	if (fw_mem->core_code_alloc_size)
--		fw_mem->core_code = kzalloc(fw_mem->core_code_alloc_size, GFP_KERNEL);
--	if (fw_mem->core_data_alloc_size)
--		fw_mem->core_data = kzalloc(fw_mem->core_data_alloc_size, GFP_KERNEL);
--
--	if (!fw_mem->code || !fw_mem->data ||
--	    (!fw_mem->core_code && fw_mem->core_code_alloc_size) ||
--	    (!fw_mem->core_data && fw_mem->core_data_alloc_size)) {
--		err = -ENOMEM;
--		goto err_free_kdata;
-+		host_ptrs[seg] = host_ptr;
- 	}
- 
--	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
--					       fw_mem->code, fw_mem->data, fw_mem->core_code,
--					       fw_mem->core_data, fw_mem->core_code_alloc_size);
--
-+	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware, fw_mem->segments);
- 	if (err)
--		goto err_free_kdata;
--
--	memcpy(fw_code_ptr, fw_mem->code, fw_mem->code_alloc_size);
--	memcpy(fw_data_ptr, fw_mem->data, fw_mem->data_alloc_size);
--	if (fw_mem->core_code)
--		memcpy(fw_core_code_ptr, fw_mem->core_code, fw_mem->core_code_alloc_size);
--	if (fw_mem->core_data)
--		memcpy(fw_core_data_ptr, fw_mem->core_data, fw_mem->core_data_alloc_size);
--
--	/* We're finished with the firmware section memory on the CPU, unmap. */
--	if (fw_core_data_ptr) {
--		pvr_fw_object_vunmap(fw_mem->core_data_obj);
--		fw_core_data_ptr = NULL;
--	}
--	if (fw_core_code_ptr) {
--		pvr_fw_object_vunmap(fw_mem->core_code_obj);
--		fw_core_code_ptr = NULL;
-+		goto err_out;
-+
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		const struct pvr_fw_segment *segment = &fw_mem->segments[seg];
-+
-+		if (!segment->obj)
-+			continue;
-+
-+		memcpy(host_ptrs[seg], segment->host_copy, segment->size);
-+
-+		host_ptrs[seg] = NULL;
-+		pvr_fw_object_vunmap(segment->obj);
- 	}
--	pvr_fw_object_vunmap(fw_mem->data_obj);
--	fw_data_ptr = NULL;
--	pvr_fw_object_vunmap(fw_mem->code_obj);
--	fw_code_ptr = NULL;
- 
- 	return 0;
- 
--err_free_kdata:
--	kfree(fw_mem->core_data);
--	kfree(fw_mem->core_code);
--	kfree(fw_mem->data);
--	kfree(fw_mem->code);
--
--	if (fw_core_data_ptr)
--		pvr_fw_object_vunmap(fw_mem->core_data_obj);
--	if (fw_mem->core_data_obj)
--		pvr_fw_object_destroy(fw_mem->core_data_obj);
--
--err_free_fw_core_code_obj:
--	if (fw_core_code_ptr)
--		pvr_fw_object_vunmap(fw_mem->core_code_obj);
--	if (fw_mem->core_code_obj)
--		pvr_fw_object_destroy(fw_mem->core_code_obj);
--
--err_free_fw_data_obj:
--	if (fw_data_ptr)
--		pvr_fw_object_vunmap(fw_mem->data_obj);
--	pvr_fw_object_destroy(fw_mem->data_obj);
--
--err_free_fw_code_obj:
--	if (fw_code_ptr)
--		pvr_fw_object_vunmap(fw_mem->code_obj);
--	pvr_fw_object_destroy(fw_mem->code_obj);
-+err_out:
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		if (host_ptrs[seg])
-+			pvr_fw_object_vunmap(fw_mem->segments[seg].obj);
-+	}
-+
-+	pvr_fw_destroy_segments(fw_mem->segments);
- 
- 	return err;
- }
-@@ -652,24 +612,13 @@ pvr_fw_reinit_code_data(struct pvr_device *pvr_dev)
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
- 	int err;
- 
--	err = pvr_copy_to_fw(fw_mem->code_obj, fw_mem->code, fw_mem->code_alloc_size);
--	if (err)
--		return err;
--
--	err = pvr_copy_to_fw(fw_mem->data_obj, fw_mem->data, fw_mem->data_alloc_size);
--	if (err)
--		return err;
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		auto segment = &fw_mem->segments[seg];
- 
--	if (fw_mem->core_code) {
--		err = pvr_copy_to_fw(fw_mem->core_code_obj, fw_mem->core_code,
--				     fw_mem->core_code_alloc_size);
--		if (err)
--			return err;
--	}
-+		if (!segment->obj)
-+			continue;
- 
--	if (fw_mem->core_data) {
--		err = pvr_copy_to_fw(fw_mem->core_data_obj, fw_mem->core_data,
--				     fw_mem->core_data_alloc_size);
-+		err = pvr_copy_to_fw(segment->obj, segment->host_copy, segment->size);
- 		if (err)
- 			return err;
- 	}
-@@ -680,19 +629,7 @@ pvr_fw_reinit_code_data(struct pvr_device *pvr_dev)
- static void
- pvr_fw_cleanup(struct pvr_device *pvr_dev)
- {
--	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
--
--	kfree(fw_mem->core_data);
--	kfree(fw_mem->core_code);
--	kfree(fw_mem->data);
--	kfree(fw_mem->code);
--
--	if (fw_mem->core_code_obj)
--		pvr_fw_object_destroy(fw_mem->core_code_obj);
--	if (fw_mem->core_data_obj)
--		pvr_fw_object_destroy(fw_mem->core_data_obj);
--	pvr_fw_object_destroy(fw_mem->code_obj);
--	pvr_fw_object_destroy(fw_mem->data_obj);
-+	pvr_fw_destroy_segments(pvr_dev->fw_dev.mem.segments);
- }
- 
- /**
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index 076cc8684a15..1958dcf66e9e 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -134,6 +134,12 @@ struct pvr_fw_metadata {
- 	struct pvr_fw_section_desc sections[] __counted_by(num_sections);
- };
- 
-+struct pvr_fw_segment {
-+	u32 size;
-+	struct pvr_fw_object *obj;
-+	void *host_copy;
-+};
-+
- /**
-  * struct pvr_fw_defs - FW processor function table and static definitions
-  */
-@@ -171,11 +177,8 @@ struct pvr_fw_defs {
- 	 * Load and process firmware image.
- 	 * @pvr_dev: Target PowerVR device.
- 	 * @firmware: Pointer to firmware image.
--	 * @fw_code_ptr: Pointer to firmware code section.
--	 * @fw_data_ptr: Pointer to firmware data section.
--	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
--	 * @fw_core_data_ptr: Pointer to firmware core data section. May be %NULL.
--	 * @core_code_alloc_size: Total allocation size of core code section.
-+	 * @segments: Firmware segments, includes host pointers for populating
-+	 * and firmware objects for reference.
- 	 *
- 	 * This function is mandatory.
- 	 *
-@@ -184,8 +187,7 @@ struct pvr_fw_defs {
- 	 *  * Any appropriate error on failure.
- 	 */
- 	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
--			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
--			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
-+			  const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT]);
- 
- 	/**
- 	 * @vm_map:
-@@ -298,53 +300,8 @@ struct pvr_fw_defs {
-  * struct pvr_fw_mem - FW memory allocations
-  */
- struct pvr_fw_mem {
--	/** @code_obj: Object representing firmware code. */
--	struct pvr_fw_object *code_obj;
--
--	/** @data_obj: Object representing firmware data. */
--	struct pvr_fw_object *data_obj;
--
--	/**
--	 * @core_code_obj: Object representing firmware core code. May be
--	 *                 %NULL if firmware does not contain this section.
--	 */
--	struct pvr_fw_object *core_code_obj;
--
--	/**
--	 * @core_data_obj: Object representing firmware core data. May be
--	 *                 %NULL if firmware does not contain this section.
--	 */
--	struct pvr_fw_object *core_data_obj;
--
--	/** @code: Driver-side copy of firmware code. */
--	u8 *code;
--
--	/** @data: Driver-side copy of firmware data. */
--	u8 *data;
--
--	/**
--	 * @core_code: Driver-side copy of firmware core code. May be %NULL if firmware does not
--	 *             contain this section.
--	 */
--	u8 *core_code;
--
--	/**
--	 * @core_data: Driver-side copy of firmware core data. May be %NULL if firmware does not
--	 *             contain this section.
--	 */
--	u8 *core_data;
--
--	/** @code_alloc_size: Allocation size of firmware code section. */
--	u32 code_alloc_size;
--
--	/** @data_alloc_size: Allocation size of firmware data section. */
--	u32 data_alloc_size;
--
--	/** @core_code_alloc_size: Allocation size of firmware core code section. */
--	u32 core_code_alloc_size;
--
--	/** @core_data_alloc_size: Allocation size of firmware core data section. */
--	u32 core_data_alloc_size;
-+	/** @segments: Firmware segments loaded from file. */
-+	struct pvr_fw_segment segments[PVR_FW_SEGMENT_COUNT];
- 
- 	/**
- 	 * @fwif_connection_ctl_obj: Object representing FWIF connection control
-@@ -501,8 +458,8 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
- const struct pvr_fw_section_desc *
- pvr_fw_get_section_desc(struct pvr_device *pvr_dev, enum pvr_fw_section_name section);
- int
--pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw_code_ptr,
--			void *fw_data_ptr, void *fw_core_code_ptr, void *fw_core_data_ptr,
-+pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size,
-+			const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
- 			void **host_addr_out);
- 
- int
-@@ -594,9 +551,9 @@ int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
- void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
- 
- /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
--int
--pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
--				  u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr);
-+int pvr_fw_process_elf_command_stream(
-+	struct pvr_device *pvr_dev, const u8 *fw,
-+	const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT]);
- 
- int
- pvr_fw_info_get(const struct pvr_device *pvr_dev, struct drm_pvr_ioctl_dev_query_args *args);
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 80aab7dc72a5..2987076d52ce 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -106,8 +106,9 @@ add_boot_arg(u32 **boot_conf, u32 param, u32 data)
- 
- static int
- meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
--		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size, u8 *fw_code_ptr,
--		     u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr, const u32 fw_size)
-+		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size,
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
-+		     const u32 fw_size)
- {
- 	struct pvr_meta_ldr_l2_data_blk *l2_block =
- 		(struct pvr_meta_ldr_l2_data_blk *)(fw +
-@@ -135,8 +136,7 @@ meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
- 		offset &= ~META_MEM_GLOBAL_RANGE_BIT;
- 	}
- 
--	err = pvr_fw_find_mmu_segment(pvr_dev, offset, data_size, fw_code_ptr, fw_data_ptr,
--				      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+	err = pvr_fw_find_mmu_segment(pvr_dev, offset, data_size, segments, &write_addr);
- 	if (err) {
- 		drm_err(drm_dev,
- 			"Addr 0x%x (size: %d) not found in any firmware segment",
-@@ -152,7 +152,7 @@ meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
- static int
- meta_ldr_cmd_zeromem(struct drm_device *drm_dev,
- 		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size,
--		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr)
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
- 	struct pvr_device *pvr_dev = to_pvr_device(drm_dev);
- 	u32 offset = l1_data->cmd_data[0];
-@@ -168,8 +168,7 @@ meta_ldr_cmd_zeromem(struct drm_device *drm_dev,
- 	/* Global range is aliased to local range */
- 	offset &= ~META_MEM_GLOBAL_RANGE_BIT;
- 
--	err = pvr_fw_find_mmu_segment(pvr_dev, offset, byte_count, fw_code_ptr, fw_data_ptr,
--				      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+	err = pvr_fw_find_mmu_segment(pvr_dev, offset, byte_count, segments, &write_addr);
- 	if (err) {
- 		drm_err(drm_dev,
- 			"Addr 0x%x (size: %d) not found in any firmware segment",
-@@ -240,10 +239,8 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  *                                firmware sections
-  * @pvr_dev: Device pointer.
-  * @firmware: Pointer to firmware image.
-- * @fw_code_ptr: Pointer to FW code section.
-- * @fw_data_ptr: Pointer to FW data section.
-- * @fw_core_code_ptr: Pointer to FW coremem code section.
-- * @fw_core_data_ptr: Pointer to FW coremem data section.
-+ * @segments: Firmware segments, includes host pointers for populating and
-+ * firmware objects for reference.
-  * @boot_conf_ptr: Pointer to boot config argument pointer.
-  *
-  * Returns :
-@@ -252,9 +249,9 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  */
- static int
- process_ldr_command_stream(struct pvr_device *pvr_dev,
--			   const struct firmware *firmware, u8 *fw_code_ptr,
--			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
--			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
-+			   const struct firmware *firmware,
-+			   const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
-+			   u32 **boot_conf_ptr)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	const u8 *fw = firmware->data;
-@@ -287,10 +284,8 @@ process_ldr_command_stream(struct pvr_device *pvr_dev,
- 		switch (l1_data->cmd & PVR_META_LDR_CMD_MASK)
- 		case PVR_META_LDR_CMD_LOADMEM: {
- 			err = meta_ldr_cmd_loadmem(drm_dev, fw, l1_data,
--						   coremem_size,
--						   fw_code_ptr, fw_data_ptr,
--						   fw_core_code_ptr,
--						   fw_core_data_ptr, fw_size);
-+						   coremem_size, segments,
-+						   fw_size);
- 			if (err)
- 				return err;
- 			break;
-@@ -301,10 +296,7 @@ process_ldr_command_stream(struct pvr_device *pvr_dev,
- 
- 		case PVR_META_LDR_CMD_ZEROMEM:
- 			err = meta_ldr_cmd_zeromem(drm_dev, l1_data,
--						   coremem_size,
--						   fw_code_ptr, fw_data_ptr,
--						   fw_core_code_ptr,
--						   fw_core_data_ptr);
-+						   coremem_size, segments);
- 			if (err)
- 				return err;
- 			break;
-@@ -360,6 +352,8 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
-+	u64 data_seg_gpu_addr =
-+		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
- 	u64 seg_out_addr_top =
- 		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
- 					      PVR_FW_SEGMMU_META_BIFDM_ID);
-@@ -372,7 +366,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- 		 */
- 		if (desc->segment == PVR_FW_SEGMENT_DATA) {
- 			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+			u64 seg_out_addr = data_seg_gpu_addr;
- 
- 			seg_out_addr += desc->alloc_offset;
- 			seg_out_addr |= seg_out_addr_top;
-@@ -440,14 +434,13 @@ configure_meta_caches(u32 **boot_conf_ptr)
- 
- static int
- pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		    u32 core_code_alloc_size)
-+		    const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
-+	const struct pvr_fw_segment *core_code_seg;
- 	u32 *boot_conf;
- 	int err;
- 
--	boot_conf = ((u32 *)fw_code_ptr) + PVR_FW_BOOTLDR_CONF_OFFSET;
-+	boot_conf = (u32 *)segments[PVR_FW_SEGMENT_CODE].host_copy + PVR_FW_BOOTLDR_CONF_OFFSET;
- 
- 	/* Slave port and JTAG accesses are privileged. */
- 	add_boot_arg(&boot_conf, META_CR_SYSC_JTAG_THREAD,
-@@ -456,9 +449,7 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	configure_seg_mmu(pvr_dev, &boot_conf);
- 
- 	/* Populate FW sections from LDR image. */
--	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
--					 fw_data_ptr, fw_core_code_ptr,
--					 fw_core_data_ptr, &boot_conf);
-+	err = process_ldr_command_stream(pvr_dev, firmware, segments, &boot_conf);
- 	if (err)
- 		return err;
- 
-@@ -467,11 +458,12 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	/* End argument list. */
- 	add_boot_arg(&boot_conf, 0, 0);
- 
--	if (fw_dev->mem.core_code_obj) {
-+	core_code_seg = &segments[PVR_FW_SEGMENT_CORE_CODE];
-+	if (core_code_seg->obj) {
- 		u32 core_code_fw_addr;
- 
--		pvr_fw_object_get_fw_addr(fw_dev->mem.core_code_obj, &core_code_fw_addr);
--		add_boot_arg(&boot_conf, core_code_fw_addr, core_code_alloc_size);
-+		pvr_fw_object_get_fw_addr(core_code_seg->obj, &core_code_fw_addr);
-+		add_boot_arg(&boot_conf, core_code_fw_addr, core_code_seg->size);
- 	} else {
- 		add_boot_arg(&boot_conf, 0, 0);
- 	}
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index ff47f4cedf0e..57faf205aa8c 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -55,11 +55,11 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
- 
- static int
- pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		    u32 core_code_alloc_size)
-+		    const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *fw_data = fw_dev->processor_data.mips_data.fw_data;
-+	struct pvr_fw_mips_data *fw_data = pvr_dev->fw_dev.processor_data.mips_data.fw_data;
-+	struct pvr_fw_object *code_obj = segments[PVR_FW_SEGMENT_CODE].obj;
-+	struct pvr_fw_object *data_obj = segments[PVR_FW_SEGMENT_DATA].obj;
- 	const struct pvr_fw_section_desc *boot_code_entry;
- 	const struct pvr_fw_section_desc *boot_data_entry;
- 	const struct pvr_fw_section_desc *exception_code_entry;
-@@ -68,8 +68,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	dma_addr_t dma_addr;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
--						fw_core_code_ptr, fw_core_data_ptr);
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, segments);
- 	if (err)
- 		return err;
- 
-@@ -79,22 +78,22 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	if (!boot_code_entry || !boot_data_entry || !exception_code_entry)
- 		return -EINVAL;
- 
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem, boot_code_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(code_obj->gem, boot_code_entry->alloc_offset,
- 				     &fw_data->boot_code_dma_addr));
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.data_obj->gem, boot_data_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(data_obj->gem, boot_data_entry->alloc_offset,
- 				     &fw_data->boot_data_dma_addr));
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem,
--				     exception_code_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(code_obj->gem, exception_code_entry->alloc_offset,
- 				     &fw_data->exception_code_dma_addr));
- 
- 	stack_entry = pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_STACK);
- 	if (!stack_entry)
- 		return -EINVAL;
- 
--	boot_data = (struct pvr_mipsfw_boot_data *)(fw_data_ptr + boot_data_entry->alloc_offset +
--						    PVR_MIPSFW_BOOTLDR_CONF_OFFSET);
-+	boot_data = (struct pvr_mipsfw_boot_data *)(segments[PVR_FW_SEGMENT_DATA].host_copy +
-+						      boot_data_entry->alloc_offset +
-+						      PVR_MIPSFW_BOOTLDR_CONF_OFFSET);
- 
--	WARN_ON(pvr_fw_object_get_dma_addr(fw_dev->mem.data_obj, stack_entry->alloc_offset,
-+	WARN_ON(pvr_fw_object_get_dma_addr(data_obj, stack_entry->alloc_offset,
- 					   &dma_addr));
- 	boot_data->stack_phys_addr = dma_addr;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index 4ecad53e12f0..86c37ca9685d 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -23,6 +23,8 @@
- static int
- pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
- {
-+	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
-+
- 	const u64 common_opts =
- 		((u64)(ROGUE_FW_HEAP_RISCV_SIZE
- 		       >> ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_ALIGNSHIFT)
-@@ -30,8 +32,8 @@ pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
- 		((u64)MMU_CONTEXT_MAPPING_FWPRIV
- 		 << ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_CBASE_SHIFT);
- 
--	u64 code_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.code_obj);
--	u64 data_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+	u64 code_addr = pvr_fw_obj_get_gpu_addr(fw_mem->segments[PVR_FW_SEGMENT_CODE].obj);
-+	u64 data_addr = pvr_fw_obj_get_gpu_addr(fw_mem->segments[PVR_FW_SEGMENT_DATA].obj);
- 
- 	/* This condition allows us to OR the addresses into the register directly. */
- 	static_assert(ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_DEVVADDR_SHIFT ==
-@@ -72,37 +74,34 @@ struct rogue_riscv_fw_boot_data {
- 
- static int
- pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		     u32 core_code_alloc_size)
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mem *fw_mem = &fw_dev->mem;
- 	struct rogue_riscv_fw_boot_data *boot_data;
-+	struct pvr_fw_object *core_code_obj;
-+	struct pvr_fw_object *core_data_obj;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
--						fw_core_code_ptr, fw_core_data_ptr);
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, segments);
- 	if (err)
--		goto err_out;
-+		return err;
- 
--	boot_data = (struct rogue_riscv_fw_boot_data *)fw_data_ptr;
-+	boot_data = segments[PVR_FW_SEGMENT_DATA].host_copy;
- 
--	if (fw_mem->core_code_obj) {
--		boot_data->coremem_code_dev_vaddr = pvr_fw_obj_get_gpu_addr(fw_mem->core_code_obj);
--		pvr_fw_object_get_fw_addr(fw_mem->core_code_obj, &boot_data->coremem_code_fw_addr);
--		boot_data->coremem_code_size = pvr_fw_obj_get_object_size(fw_mem->core_code_obj);
-+	core_code_obj = segments[PVR_FW_SEGMENT_CORE_CODE].obj;
-+	if (core_code_obj) {
-+		boot_data->coremem_code_dev_vaddr = pvr_fw_obj_get_gpu_addr(core_code_obj);
-+		pvr_fw_object_get_fw_addr(core_code_obj, &boot_data->coremem_code_fw_addr);
-+		boot_data->coremem_code_size = pvr_fw_obj_get_object_size(core_code_obj);
- 	}
- 
--	if (fw_mem->core_data_obj) {
--		boot_data->coremem_data_dev_vaddr = pvr_fw_obj_get_gpu_addr(fw_mem->core_data_obj);
--		pvr_fw_object_get_fw_addr(fw_mem->core_data_obj, &boot_data->coremem_data_fw_addr);
--		boot_data->coremem_data_size = pvr_fw_obj_get_object_size(fw_mem->core_data_obj);
-+	core_data_obj = segments[PVR_FW_SEGMENT_CORE_DATA].obj;
-+	if (core_data_obj) {
-+		boot_data->coremem_data_dev_vaddr = pvr_fw_obj_get_gpu_addr(core_data_obj);
-+		pvr_fw_object_get_fw_addr(core_data_obj, &boot_data->coremem_data_fw_addr);
-+		boot_data->coremem_data_size = pvr_fw_obj_get_object_size(core_data_obj);
- 	}
- 
- 	return 0;
--
--err_out:
--	return err;
- }
- 
- static int
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_util.c b/drivers/gpu/drm/imagination/pvr_fw_util.c
-index 377fe72d86b8..0396b2aa111f 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_util.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_util.c
-@@ -16,19 +16,16 @@
-  *                                       firmware sections
-  * @pvr_dev: Device pointer.
-  * @fw: Pointer to firmware image.
-- * @fw_code_ptr: Pointer to FW code section.
-- * @fw_data_ptr: Pointer to FW data section.
-- * @fw_core_code_ptr: Pointer to FW coremem code section.
-- * @fw_core_data_ptr: Pointer to FW coremem data section.
-+ * @segments: Firmware segments, includes host pointers for populating and
-+ * firmware objects for reference.
-  *
-- * Returns :
-+ * Returns:
-  *  * 0 on success, or
-- *  * -EINVAL on any error in ELF command stream.
-+ *  * -%EINVAL on any error in ELF command stream.
-  */
- int
- pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw,
--				  u8 *fw_code_ptr, u8 *fw_data_ptr,
--				  u8 *fw_core_code_ptr, u8 *fw_core_data_ptr)
-+				  const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
- 	struct elf32_hdr *header = (struct elf32_hdr *)fw;
- 	struct elf32_phdr *program_header = (struct elf32_phdr *)(fw + header->e_phoff);
-@@ -43,8 +40,8 @@ pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw,
- 			continue;
- 
- 		err = pvr_fw_find_mmu_segment(pvr_dev, program_header->p_vaddr,
--					      program_header->p_memsz, fw_code_ptr, fw_data_ptr,
--					      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+					      program_header->p_memsz, segments,
-+					      &write_addr);
- 		if (err) {
- 			drm_err(drm_dev,
- 				"Addr 0x%x (size: %d) not found in any firmware segment",
+This commit keeps each core's IOMMU domain attached across jobs by caching
+a reference-counted rocket_vm pointer under a new per-core vm_lock.  It
+detaches the VM on domain switch, timeout reset, client fd close, and core
+teardown.
 
--- 
-2.43.0
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/ro=
+cket_core.c
+> index 1d96db868c6e6..a932c3e1fd398 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
+[ ... ]
+> @@ -98,13 +100,75 @@ int rocket_core_init(struct rocket_core *core)
+>  	return 0;
+>  }
+> =20
+> +/* Caller must hold core->vm_lock. */
+> +void rocket_core_detach_vm(struct rocket_core *core)
+> +{
+> +	struct rocket_vm *vm =3D core->attached_vm;
+> +	bool pm_held =3D false;
+> +
+> +	if (!vm)
+> +		return;
+> +
+> +	/*
+> +	 * Serialize with rk_iommu_resume()/rk_iommu_enable(), which run as
+> +	 * part of core->dev's runtime resume chain and dereference the
+> +	 * attached domain: wait for any in-progress resume to finish before
+> +	 * detaching and dropping the VM reference, or the domain could be
+> +	 * freed while the IOMMU is still reading it.
+> +	 */
+> +	pm_held =3D pm_runtime_enabled(core->dev) &&
+> +		  pm_runtime_resume_and_get(core->dev) =3D=3D 0;
+> +
+> +	iommu_detach_group(NULL, core->iommu_group);
+> +
+> +	if (pm_held)
+> +		pm_runtime_put_autosuspend(core->dev);
+> +
+> +	rocket_vm_put(vm);
+> +	core->attached_vm =3D NULL;
+> +}
 
+[Severity: Medium]
+Can rocket_core_detach_vm() race rk_iommu_resume() during system sleep?
+
+core->reset.wq is allocated without WQ_FREEZABLE, so rocket_reset() can
+run concurrently with system suspend and resume.  Once drm_sched_stop()
+zeroes core->sched.credit_count, rocket_job_is_idle() returns true and
+pm_runtime_force_suspend() disables runtime PM on core->dev.  On resume,
+rk_iommu_resume() runs before core->dev re-enables runtime PM, while
+rocket_core_detach_vm() sees pm_runtime_enabled() is false and detaches
+anyway:
+
+CPU0 (rocket-reset wq)              CPU1 (system resume)
+rocket_reset()
+  drm_sched_stop()  /* credit=3D0 */
+  ... (system suspend disables      pm_runtime_force_resume(iommu->dev)
+       core->dev runtime PM)          rk_iommu_resume()
+  rocket_core_detach_vm()               /* iommu->domain !=3D identity */
+    pm_runtime_enabled() =3D=3D false       rk_iommu_enable()
+    iommu_detach_group()
+      rk_iommu_identity_attach()
+        iommu->domain =3D identity
+                                          to_rk_domain(iommu->domain)
+                                            <-- out-of-bounds read
+
+In rk_iommu_identity_attach(), pm_runtime_get_if_in_use(iommu->dev) also
+hits WARN_ON_ONCE(ret < 0) while runtime PM is disabled.  If
+rk_iommu_enable() already loaded vm->domain before the overwrite, dropping
+the remaining VM references can also cause a use-after-free of
+rk_iommu_domain.  Allocating core->reset.wq with WQ_FREEZABLE would avoid
+this race.
+
+> +
+>  void rocket_core_fini(struct rocket_core *core)
+>  {
+> +	bool pm_held;
+> +
+> +	/*
+> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
+> +	 * job can no longer touch the (about to be detached) domain.
+> +	 */
+> +	rocket_job_fini(core);
+
+[Severity: Medium]
+Does calling rocket_job_fini() before quiescing hardware and IRQs leak an
+in-flight rocket_job, its runtime PM reference, and the core clocks?
+
+On driver unbind with a job running, drm_sched_fini() stops the scheduler
+workqueues and warns on a non-empty pending_list because rocket_sched_ops
+has no .cancel_job callback.  If the job completes via IRQ before
+interrupts are masked, work_free_job is never queued and the rocket_job
+(with its BO and VM references) leaks.
+
+If the job is still running when interrupts are masked and the core is
+reset below, rocket_core_fini() never clears core->in_flight_job, signals
+done_fence, or drops the job's runtime PM reference from rocket_job_run().
+Fence waiters hang, dev->power.usage_count stays non-zero, and
+rocket_device_runtime_suspend() returns -EBUSY because
+core->sched.credit_count is non-zero, leaving core->clks enabled across
+pm_runtime_disable().
+
+> +
+> +	/*
+> +	 * Quiesce the core under the reset lock so no BO map/unmap can race
+> +	 * the reset, then detach under the VM lock.  Take a runtime PM
+> +	 * reference first (which also resumes the IOMMU through the device
+> +	 * link), synchronize the IRQ, and put the reference synchronously so
+> +	 * the clocks are really off before pm_runtime_disable().  The IRQ is
+> +	 * not disabled here: the line is shared between cores and that would
+> +	 * unbalance the disable count for the next user.
+> +	 */
+> +	pm_held =3D pm_runtime_enabled(core->dev) &&
+> +		  pm_runtime_resume_and_get(core->dev) =3D=3D 0;
+> +
+> +	/* Mask and clear the NPU interrupts so no IRQ fires mid-teardown. */
+> +	scoped_guard(mutex, &core->job_lock) {
+> +		rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
+> +		rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
+> +	}
+
+[Severity: Medium]
+Are these rocket_pc_writel() calls safe when pm_held is false?
+
+If pm_runtime_resume_and_get() fails in rocket_core_init(), it immediately
+calls rocket_core_fini() with the power domain and clocks still off, so
+pm_held evaluates to false.  Writing the power-gated PC register window
+triggers an external abort or bus hang; guarding the writes with
+if (pm_held), as rocket_reset() does, avoids unclocked MMIO.
+
+> +	synchronize_irq(core->irq);
+> +	scoped_guard(mutex, &core->rdev->reset_lock) {
+> +		rocket_core_reset(core);
+> +	}
+> +	scoped_guard(mutex, &core->vm_lock) {
+> +		rocket_core_detach_vm(core);
+> +	}
+
+[Severity: Medium]
+Could a racing threaded IRQ resubmit a DMA task during rocket_core_fini()?
+
+Unlike rocket_reset(), rocket_core_fini() never sets core->reset.pending
+or clears core->in_flight_job before synchronize_irq(), reset, and detach.
+If a multi-task job is in flight and rocket_job_handle_irq() is waiting on
+core->job_lock, releasing the lock lets it submit the next task:
+
+CPU0 (rocket_core_fini)             CPU1 (threaded IRQ)
+lock(&core->job_lock)
+rocket_pc_writel(INTERRUPT_MASK, 0)
+unlock(&core->job_lock)
+                                    rocket_job_handle_irq()
+                                      lock(&core->job_lock)
+                                      if (core->in_flight_job)
+                                        rocket_job_hw_submit()
+                                          /* reset.pending =3D=3D 0 */
+                                          write OPERATION_ENABLE =3D 1
+                                            <-- restarts DMA task
+synchronize_irq(core->irq)
+rocket_core_reset(core)
+rocket_core_detach_vm(core)
+
+If a shared interrupt wakes the handler after rocket_core_detach_vm()
+calls rk_iommu_disable(), the resubmitted task can even issue DMA with
+IOMMU paging disabled.
+
+> +	if (pm_held)
+> +		pm_runtime_put_sync(core->dev);
+> +
+>  	pm_runtime_dont_use_autosuspend(core->dev);
+>  	pm_runtime_disable(core->dev);
+
+[Severity: Medium]
+Can a shared hardirq read INTERRUPT_RAW_STATUS while the core is in reset
+or powered off?
+
+On RK3588, the NPU core shares its IRQF_SHARED line with its IOMMU, and
+the devm IRQ handler stays registered until rocket_remove() returns.
+rocket_job_irq_handler() only guards its MMIO read with
+atomic_read(&core->reset.pending) and pm_runtime_active(core->dev), which
+passes both during rocket_core_reset() (where pm_held is true and
+reset.pending is 0) and right after pm_runtime_disable() (where
+disable_depth > 0 makes pm_runtime_active() return true):
+
+CPU0 (rocket_core_fini)             CPU1 (<hardirq> shared IOMMU IRQ)
+pm_runtime_put_sync(core->dev)
+pm_runtime_disable(core->dev)
+  /* disable_depth =3D=3D 1 */
+                                    rocket_job_irq_handler()
+                                      /* reset.pending =3D=3D 0 */
+                                      /* pm_runtime_active() =3D=3D true */
+                                      rocket_pc_readl(INTERRUPT_RAW_STATUS)
+                                        <-- unpowered MMIO read
+
+Freeing this core's handler with devm_free_irq(core->dev, core->irq, core)
+(or setting core->reset.pending =3D 1 and synchronizing before reset and
+power-off) closes both windows without unbalancing the shared line's
+disable count.
+
+[ ... ]
+
+> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
+rocket_device.c
+> index 376a4ebe73da6..b258bc1372789 100644
+> --- a/drivers/accel/rocket/rocket_device.c
+> +++ b/drivers/accel/rocket/rocket_device.c
+> @@ -34,6 +34,9 @@ struct rocket_device *rocket_device_init(struct platfor=
+m_device *pdev,
+>  	if (!rdev->cores)
+>  		return ERR_PTR(-ENOMEM);
+> =20
+> +	for (unsigned int i =3D 0; i < rdev->max_cores; i++)
+> +		mutex_init(&rdev->cores[i].vm_lock);
+> +
+
+[Severity: Low]
+Should this use drmm_mutex_init() instead of mutex_init()?
+
+rdev->cores is allocated with drmm_kzalloc(), and the sibling mutexes
+below (rdev->sched_lock and rdev->reset_lock) use drmm_mutex_init() so
+mutex_destroy() runs automatically on DRM device teardown.
+
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
+ket_drv.c
+> index 9915e6db8e79e..1c569ed864341 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
+> @@ -121,8 +121,39 @@ static void
+>  rocket_postclose(struct drm_device *dev, struct drm_file *file)
+>  {
+>  	struct rocket_file_priv *rocket_priv =3D file->driver_priv;
+> +	struct rocket_device *rdev =3D to_rocket_device(dev);
+> +	unsigned int i;
+> =20
+>  	rocket_job_close(rocket_priv);
+> +
+> +	/*
+> +	 * Detach the closing fd's VM from any core still holding it, so the
+> +	 * domain's page tables are not pinned until the next job on that
+> +	 * core.  Skip cores with an in-flight job: detaching mid-DMA would
+> +	 * fault the walker; the next job or reset switches VMs anyway.
+> +	 * Take the reset lock around the detach so it cannot race a core
+> +	 * reset, and loop over max_cores so a partially unbound multi-core
+> +	 * device cannot skip live cores.  (No continue inside the scoped
+> +	 * guards: it would bind to the guard's own loop and reach
+> +	 * to the detach.)
+> +	 */
+> +	scoped_guard(mutex, &rdev->reset_lock) {
+> +		for (i =3D 0; i < rdev->max_cores; i++) {
+> +			struct rocket_core *core =3D &rdev->cores[i];
+> +			bool detach =3D false;
+> +
+> +			scoped_guard(mutex, &core->vm_lock) {
+> +				if (core->attached_vm =3D=3D rocket_priv->vm) {
+> +					scoped_guard(mutex, &core->job_lock) {
+> +						detach =3D !core->in_flight_job;
+> +					}
+> +					if (detach)
+> +						rocket_core_detach_vm(core);
+
+[Severity: High]
+Can rocket_postclose() detach the IOMMU domain before rocket_reset()
+resets a timed-out core?
+
+rocket_reset() clears core->in_flight_job under core->job_lock before
+acquiring rdev->reset_lock and calling rocket_core_reset().  Because
+rocket_postclose() does not check !atomic_read(&core->reset.pending), an
+fd close during timeout recovery can run first:
+
+CPU0 (rocket_reset)                 CPU1 (rocket_postclose)
+atomic_set(&core->reset.pending, 1)
+...
+lock(&core->job_lock)
+core->in_flight_job =3D NULL
+unlock(&core->job_lock)
+                                    lock(&rdev->reset_lock)
+                                    lock(&core->vm_lock)
+                                    /* in_flight_job =3D=3D NULL */
+                                    rocket_core_detach_vm(core)
+                                      iommu_detach_group()
+                                        rk_iommu_disable()
+                                          <-- detach before core reset
+lock(&rdev->reset_lock)
+rocket_core_reset(core)
+
+On a wedged AXI master, rk_iommu_enable_stall() times out,
+rk_iommu_disable() ignores the error and disables paging while unstalling
+the MMU, leaving an untranslated DMA window and triggering a WARN_ON in
+__iommu_group_set_domain_nofail().  Checking
+!atomic_read(&core->reset.pending) alongside !core->in_flight_job avoids
+this race.
+
+> +				}
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+Does this loop wake already-suspended cores while holding the
+device-global rdev->reset_lock?
+
+When a client closes an idle fd after the 50 ms autosuspend delay,
+rocket_core_detach_vm() calls pm_runtime_resume_and_get(core->dev) for
+each core holding the VM.  That wakes up to max_cores runtime-suspended
+cores and their linked IOMMUs (running rk_iommu_enable() immediately
+before rk_iommu_disable() and re-arming the 50 ms autosuspend timer),
+while holding rdev->reset_lock blocks concurrent rocket_ioctl_create_bo()
+and rocket_gem_bo_free() calls from all other clients.
+
+[ ... ]
+
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index 3192356d8ffaf..8fa7f844cceab 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+[ ... ]
+> @@ -398,7 +414,6 @@ static void rocket_job_handle_irq(struct rocket_core =
+*core)
+>  				return;
+>  			}
+> =20
+> -			iommu_detach_group(NULL, core->iommu_group);
+>  			dma_fence_signal(core->in_flight_job->done_fence);
+>  			pm_runtime_put_autosuspend(core->dev);
+>  			core->in_flight_job =3D NULL;
+
+[Severity: Medium]
+Does keeping the IOMMU attached here cause per-page IOTLB zap storms with
+IRQs disabled during BO unmap and fd close?
+
+With per-job detach removed, active cores stay on rk_domain->iommus
+throughout the 50 ms autosuspend window and across drm_gem_release()
+(which drm_file_free() runs before rocket_postclose()).  Because
+rk_iommu_ops has no .iotlb_sync callback, every rocket_gem_bo_free() now
+runs rk_iommu_zap_iova() -> rk_iommu_zap_lines() under
+rk_domain->iommus_lock (IRQs disabled) and rdev->reset_lock, issuing one
+RK_MMU_ZAP_ONE_LINE MMIO write per 4 KiB page per MMU bank.
+
+On RK3588 with 3 active cores (4 MMU banks), freeing a 64 MiB BO performs
+65,536 synchronous MMIO writes in IRQ-off bursts while blocking other
+clients on rdev->reset_lock, and closing an fd within 50 ms of its last
+job pays that cost for every BO right before rocket_postclose() detaches
+the domain anyway.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123341.8920=
+5-1-midgy971@gmail.com?part=3D5
