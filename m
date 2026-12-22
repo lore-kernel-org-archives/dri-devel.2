@@ -2,60 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7F2606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8F3606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q4y6fbSv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EouMh5yf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C6EC10FACB;
-	Tue, 22 Dec 2026 13:11:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E85510FACB;
- Tue, 22 Dec 2026 13:11:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7257310FADF;
+	Tue, 22 Dec 2026 13:17:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8EF710E563;
+ Tue, 22 Dec 2026 13:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797945096; x=1829481096;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=pEwcHtp8w9HDqQrCkt7jQfj8SwfYByD46umgbpLANCA=;
- b=Q4y6fbSvehCU7vxLnRE6iRAOYZFD7r3O+oCBATQQfeEiLYFCFABwLyjy
- KyIPHrjOnfV911R53UBpN6a4NxYPZpsTXwGtjsFZe5OzX+5Z8vwIjqhac
- nMzW1LZWq4kJUXjXlnajW5DSHn7feaE7VxlqZBWgPYBmeiMwQVGK2TWd8
- cnaM+3SemalzaClqV8xpTKk9oZidXAOOYktm+pmimfc83tI++UrqNs3VS
- Ol3qPP2YQ042v3PylOtFO5Xf85Unk02k8+i9OFoahUgED3y7KAVKBHINW
- RbhYvtZrt0LyTDw2r9v2b8sDXsk9mVM67fLPXC53tW3hAc0jNgZetwx92 Q==;
-X-CSE-ConnectionGUID: ZBaLbeNfRxKxXmjZ9jP5jQ==
-X-CSE-MsgGUID: 4kZ+mnCLS82ZEQk/z3PVHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7058802"
+ t=1797945421; x=1829481421;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=Fie8n4m/U8ijbhEm4hf9/Te3eNQ9FgvrEEqS9QwVBnk=;
+ b=EouMh5yfhAepbm3apyuywDR0USWGefp9IQegKSO+/SwwZDLn2F71fjrc
+ YFCJ+LjTHnJ/LMpYvfVKYf+Vu4vbZPngamNbRv1tJVGHaLJtZ7e+Bmyx9
+ HSe4+x/a01eaGQOrkRsOyNLNOY2Z0YeCpxZPd4wl3KaY3x5if/dc6jgA2
+ yAoPAKo2+rXZ39lALE9JtSE/MIPSaj0fihGbQXrFhttfxeks/RHXUyxq+
+ EtIuwWpy8+ecMBkgyC+8NFPE425qd6rf0JsvKT9yC+1047rbUEHns19FH
+ BwmiUHv0IJRq9//8YB2bkWBDlLKGTDdjiJNNeyHu0jVOInYwj+XfhEPTO w==;
+X-CSE-ConnectionGUID: uXVNjEWMSGOqtc50y+wAPg==
+X-CSE-MsgGUID: a5KTp7JyTQ+rYl0wT+OuUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055069"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7058802"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:11:35 -0800
-X-CSE-ConnectionGUID: 7Fv3Aup1Rj62OTgvGY2dpg==
-X-CSE-MsgGUID: grgljK6EQRuUTJlERjEvMA==
+   d="scan'208";a="7055069"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 05:17:00 -0800
+X-CSE-ConnectionGUID: aKj85j3NSe+o1BY51nlRNA==
+X-CSE-MsgGUID: h2/IaZmoQkaGWLb4BO3Dag==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="10612924"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.243])
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20992914"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO fedora)
+ ([10.245.244.55])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:11:34 -0800
-Date: Tue, 22 Dec 2026 15:11:30 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Yitian Shao <fighters390@qq.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v8 0/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP
-Message-ID: <ayp3At4gc1TbIrTW@intel.com>
-References: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
+ 22 Dec 2026 05:16:58 -0800
+From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH v3 0/7] drm/ttm,
+ drm/xe: Rework shrinker backup and fix TTM partial backups
+Date: Tue, 22 Dec 2026 14:16:26 +0100
+Message-ID: <20261222131633.187645-1-thomas.hellstrom@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,118 +69,142 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 06:48:04PM +0800, Yitian Shao wrote:
-> This series makes HDR work on pre-ICL eDP panels that decode the metadata
-> through the Intel AUX HDR interface instead of a gamut metadata DIP.
-> 
-> Patch 1 removes the LSPCON check from intel_dp_has_gamut_metadata_dip(),
-> which made the helper answer the wrong question.
-> 
-> Patch 2 attaches HDR_OUTPUT_METADATA on eDP when the panel's TCON advertises
-> PQ decoding, and skips the infoframe when no DIP is available.
-> 
-> Patch 3 refuses HDR support on an LSPCON whose port cannot transmit the
-> gamut metadata DIP.
-> 
-> Patch 4 writes the content luminance unconditionally.
-> 
-> Patch 5 makes a metadata change force a full modeset on connectors that use
-> the AUX HDR interface, instead of relying on mode_changed, which
-> intel_crtc_check_fastset() clears again for a metadata-only change. This is
-> the fastset issue Ville described: the AUX HDR interface also sets up the PQ
-> decode and the segmented backlight, so the TCON has to be reprogrammed even
-> when nothing else in the mode changes.
-> 
-> v8:
->  - Address the Fi.CI.CHECKPATCH findings:
->    * patch 1: rewrap the commit message line that exceeded 75 columns.
->    * patch 2: fix the continuation line alignment of
->      intel_dp_hdr_metadata_supported().
->    * patch 5: split the over-long privacy_screen_sw_state condition line.
->    No functional change.
-> 
-> v7:
->  - Fix the threading: the patches now reply to this cover letter. The
->    previous version was sent through a mail provider that rewrites the
->    Message-ID header, so the In-Reply-To of the patches pointed at an ID
->    that did not exist as delivered. The patches are now sent in a second
->    pass with an explicit --in-reply-to pointing at the delivered cover
->    letter.
->  - Patch 2: require the backlight to be present in
->    intel_dp_aux_is_hdr_backlight(), so the HDR metadata property is not
->    attached when intel_backlight_enable() would bail out and leave the TCON
->    unprogrammed. Reported by Sashiko. The Reviewed-by is kept since this
->    only adds a guard; Ville, please drop it if you would rather re-check.
->  - Patch 4: add the Fixes tag for b0944c983d27. Suggested by Sashiko.
->  - Patch 5: add the Fixes tag for 82ab75c4520c. Suggested by Sashiko.
-> 
-> v6:
->  - Rebased onto current drm-intel-next. Fi.CI could not apply v5: patch 2
->    still expected the old include block in intel_dp.c, and patch 3 the
->    drm_dp_dpcd_read() based intel_lspcon_detect_hdr_capability(). Only the
->    context changed, the patches themselves are identical to v5.
-> 
-> v5:
->  - Add patch 5, following Ville's suggestion to flag connectors_changed
->    instead of mode_changed for connectors using the AUX HDR interface.
->  - Patch 4 carries the Tested-by from Daniel Green.
-> 
-> v4:
->  - Reword the patch 1 commit message: the gamut metadata DIP exists
->    regardless of LSPCON; lspcon_write_infoframe() uses the same DIP.
->  - Patch 4 drops the luminance check instead of inverting it, since
->    INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX already selects which value the
->    TCON uses.
->  - Added the Reviewed-by tags.
-> 
-> v3:
->  - Drop the LSPCON check from intel_dp_has_gamut_metadata_dip() and move it
->    to intel_dp_add_properties().
->  - Fold the checks into intel_dp_hdr_metadata_supported().
->  - Add the LSPCON DIP check as a separate patch.
-> 
-> v2:
->  - Do not skip the infoframe on LSPCON.
->  - Only attach the property when the Intel AUX HDR backlight interface is in
->    use, to avoid reading the untagged union.
-> 
-> Testing: CometLake-U (Gen9.5) laptop with a 3840x2160 10bpc eDP panel that
-> advertises BT2020 + ST2084. With patches 1-4 applied the connector exposes
-> HDR_OUTPUT_METADATA, GNOME 50 offers the HDR switch, the DP Colorspace
-> property switches to BT2020_RGB with eotf PQ, and a 4K HDR10 HEVC file plays
-> with VA-API while the output stays in BT2020/PQ. The TCON HDR backlight
-> interface was already in use before the change. v6 passed i915.CI.BAT and
-> i915.CI.Full. Patch 5 is compile-tested only; I have not re-run the runtime
-> test for the patches 2 and 5 changes in v7.
-> 
-> Yitian Shao (5):
->   drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
->   drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
->   drm/i915/display: Check gamut metadata DIP support in LSPCON HDR
->     detection
->   drm/i915/dp: Always write the HDR content luminance
->   drm/i915/display: Force a full modeset on HDR metadata change
+When the TTM shrinker backs up a ttm_tt, order-0 pages may dip into the
+kernel memory reserves to allocate the shmem destination folios, also
+when writeback isn't requested. That only exchanges TTM pages for dirty
+shmem pages, while shmem metadata memory usage may grow, rather than
+relieving the memory pressure the shrinker is trying to relieve.
 
-All pushed to drm-intel-next. Thanks.
+This series makes backup dip into the kernel reserves only while
+requesting writeback of the dirty shmem pages, and never if the
+shrinker context doesn't allow writeback, as in direct reclaim. As a
+consequence, a backup is more likely to stop part way through when
+running out of memory. A failed restore can likewise leave some pages
+resident and some backed up. The ttm_tt has no way to represent such a
+partially backed-up state, so its status and the driver's shrinker
+accounting can become inconsistent, and the expected increase in
+partial backups makes that more important to handle.
 
-> 
->  drivers/gpu/drm/i915/display/intel_atomic.c   | 18 +++++++++--
->  drivers/gpu/drm/i915/display/intel_dp.c       | 32 ++++++++++++++++---
->  .../drm/i915/display/intel_dp_aux_backlight.c |  9 ++++--
->  .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
->  drivers/gpu/drm/i915/display/intel_lspcon.c   |  5 +++
->  5 files changed, 58 insertions(+), 9 deletions(-)
-> 
-> -- 
-> 2.53.0
+The series therefore introduces TTM_TT_FLAG_PARTIAL, which allows a tt
+to be partially backed up, keeping track of the pages that were
+already backed up and the pages that are still resident, and converts
+the Xe shrinker accounting to track the number of remaining resident
+pages. Finally, the Xe shrinker is made to stop when backup runs out
+of memory, and to only defer shrinking work that a more capable
+reclaim context might be able to do.
+
+Patch 1 stops marking backed-up shmem folios accessed.
+Patch 2 is a pure refactor of the Xe shrinker account helpers.
+Patch 3 introduces TTM_TT_FLAG_PARTIAL and the matching Xe accounting.
+Patch 4 ensures backup only dips into the kernel reserves while
+requesting writeback, splitting the writeback flag into may_writeback
+and force_writeback.
+Patch 5 makes the TTM and Xe backup interfaces report the number of
+pages shrunk separately from errors, so that an error after partial
+progress isn't lost.
+Patch 6 makes TTM report -ENOMEM from backup, so that the Xe shrinker
+stops rather than trying further bos.
+Patch 7 makes the Xe shrinker defer work only when a more capable
+reclaim context might do it, avoiding excessive deferred shrinking.
+
+v3:
+- P1: Add Fixes: and Cc: stable (Sashiko).
+- P3: Count a partially backed-up bo as resident in fdinfo, and count
+  only its resident pages in the NUMA debug dump. Document that a tt is
+  marked partial also if no page could be backed up (Sashiko).
+- P4: Also gate __GFP_HIGH reserve access, avoid a redundant backup
+  attempt with forced writeback, and document that writeout failures
+  aren't detected (Sashiko).
+- P5: New patch. Report backup progress separately from errors, so
+  that an -ENOMEM after partial progress reaches the Xe shrinker
+  (Sashiko).
+- P6: Split high-order pages rather than stopping the shrinking when
+  they fail but order-0 pages may still use the reserves, and list all
+  error codes of ttm_bo_shrink() in its kernel-doc (Sashiko).
+- P7: Keep the progress of a deferring walk, don't defer for bos
+  that can't be shrunk anyway, on -ENOMEM while purging (also from the
+  regular shrinker) or on other fatal errors, act on -ENOMEM also
+  after partial progress, note that the scanned statistics are
+  intentionally inflated, fix a misleading runtime PM comment, and say
+  that reporting all shrinkable pages normally, rather than always,
+  ends the core's scan loop (Sashiko).
+
+v2:
+- Renamed the series from "drm/ttm, drm/xe: Support partially
+  backed-up ttm_tts" to reflect the extended scope.
+- Patch 1: Add Reviewed-by from Matthew Brost.
+- Patch 3: Fix DMA mapping, flag and accounting issues on failed
+  backup and restore. (Sashiko, kernel test robot)
+- Patch 4: Only dip into the kernel reserves with writeback, and only
+  for order-0 pages. (Sashiko, Natalie Vock)
+- Patch 6 (v2 patch 5): New patch. Stop the xe shrinker when backup runs out of
+  memory.
+- Patch 7 (v2 patch 6): New patch. Don't defer xe shrinker work that a more capable
+  reclaim context can't do either.
+
+Not addressed: Sashiko noted that xe_bo_shrink() adds a bo's pages to
+the scanned count before trying to shrink it, so bos that fail with
+-EBUSY in the first, non-writeback, xe shrinker pass may use up the
+scan budget and skip the later passes. That behaviour is pre-existing
+and not changed by this series, so it's left for a separate fix.
+
+Sashiko also flagged that when a walk ends early without deferring, the
+xe shrinkers report the remaining shrinkable (or purgeable) population as
+scanned, which may not cover the core's full scan target, so
+do_shrink_slab() may call them again. Since at least nr_to_scan is always
+reported, the number of calls is bounded by the core's normal batching,
+and fully shrunk and purged bos are moved to the unevictable list, so
+the additional walks are cheap. This is left as is.
+
+Testing:
+- W=1 build, checkpatch and kernel-doc are clean.
+- TTM and Xe KUnit tests pass.
+- The partial backup and restore paths are exercised by the
+  shrink-fault-inject* subtests of the xe_bo_shrink IGT test, posted
+  separately, using the TTM backup_fault_inject debugfs attribute. They
+  need CONFIG_FAULT_INJECTION and CONFIG_FAULT_INJECTION_DEBUG_FS. The
+  may_writeback retry in patch 4 is only hit statistically by that test.
+
+IGT test: https://patchwork.freedesktop.org/series/176563/
+
+Test-with: 20261021123315.10033-1-thomas.hellstrom@linux.intel.com
+
+AI tool use: an AI coding assistant was used for review and for
+drafting parts of the implementation and commit messages. The author has
+reviewed and takes responsibility for all of the changes.
+
+Thomas Hellstr√∂m (7):
+  drm/ttm: Don't mark backed-up shmem folios accessed
+  drm/xe/bo: Pass page and tt counts to the shrinker account helpers
+  drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up
+    tts
+  drm/ttm, drm/xe: Gate reserve-dipping backup on may_writeback
+  drm/ttm, drm/xe: Report backup progress separately from errors
+  drm/ttm: Stop shrinking when out of backup memory
+  drm/xe: Only defer shrinker work a more capable context might do
+
+ drivers/gpu/drm/ttm/ttm_backup.c        |   1 -
+ drivers/gpu/drm/ttm/ttm_bo.c            |   5 +-
+ drivers/gpu/drm/ttm/ttm_bo_util.c       |  45 +++--
+ drivers/gpu/drm/ttm/ttm_pool.c          | 246 ++++++++++++++++++++---
+ drivers/gpu/drm/ttm/ttm_pool_internal.h |   4 +
+ drivers/gpu/drm/ttm/ttm_tt.c            |  54 +++--
+ drivers/gpu/drm/xe/tests/xe_bo.c        |   6 +-
+ drivers/gpu/drm/xe/xe_bo.c              | 256 +++++++++++++++++-------
+ drivers/gpu/drm/xe/xe_bo.h              |  20 +-
+ drivers/gpu/drm/xe/xe_shrinker.c        | 150 +++++++++++---
+ include/drm/ttm/ttm_bo.h                |  11 +-
+ include/drm/ttm/ttm_pool.h              |   4 +-
+ include/drm/ttm/ttm_tt.h                |  61 +++++-
+ 13 files changed, 678 insertions(+), 185 deletions(-)
 
 -- 
-Ville Syrj‰l‰
-Intel
+2.56.1
+
