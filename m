@@ -2,21 +2,21 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3317E606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 06:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DD1606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 06:58:06 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 03DEC10E5AC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B03C10E679;
 	Tue, 22 Dec 2026 06:58:04 +0000 (UTC)
 Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C5AE897E0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 06:57:49 +0000 (UTC)
-X-UUID: fcd81a90fdd411f19a56ed5b684f684d-20261222
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7859F10E4E5
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 06:57:56 +0000 (UTC)
+X-UUID: 00dd45d4fdd511f19a56ed5b684f684d-20261222
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19, REQID:88320eec-eed3-42a9-b450-badc1fb53320, IP:0,
+X-CID-O-INFO: VERSION:1.3.19, REQID:a470ccf8-b5fe-4ee9-8caa-170607567509, IP:0,
  U
  RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
  :release,TS:25
-X-CID-META: VersionHash:7db8b62, CLOUDID:90f11f1f30750e54be3adbbc6e84f45a,
+X-CID-META: VersionHash:7db8b62, CLOUDID:fbc4258c6a4a2859a1ac52490dfde20d,
  BulkI
  D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
  M:5,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
@@ -25,12 +25,12 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: fcd81a90fdd411f19a56ed5b684f684d-20261222
+X-UUID: 00dd45d4fdd511f19a56ed5b684f684d-20261222
 X-User: yanglinlin@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
  (envelope-from <yanglinlin@kylinos.cn>)
  (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
- with ESMTP id 1493559062; Tue, 22 Dec 2026 14:57:44 +0800
+ with ESMTP id 455802782; Tue, 22 Dec 2026 14:57:50 +0800
 From: Linlin Yang <yanglinlin@kylinos.cn>
 To: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -40,10 +40,9 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Jerry Han <hanxu5@huaqin.corp-partner.google.com>,
  Douglas Anderson <dianders@chromium.org>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Linlin Yang <yanglinlin@kylinos.cn>
-Subject: [PATCH 1/4] drm/panel: innolux-p079zca: Use mipi_dsi_*_multi()
- functions
-Date: Tue, 22 Dec 2026 14:57:18 +0800
-Message-Id: <20261222065721.401338-2-yanglinlin@kylinos.cn>
+Subject: [PATCH 3/4] drm/panel: khadas-ts050: Use mipi_dsi_*_multi() functions
+Date: Tue, 22 Dec 2026 14:57:20 +0800
+Message-Id: <20261222065721.401338-4-yanglinlin@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261222065721.401338-1-yanglinlin@kylinos.cn>
 References: <20261222065721.401338-1-yanglinlin@kylinos.cn>
@@ -68,107 +67,150 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated mipi_dsi_dcs_set_display_off(),
-mipi_dsi_dcs_enter_sleep_mode(), mipi_dsi_dcs_exit_sleep_mode() and
+Replace the deprecated mipi_dsi_dcs_write(),
+mipi_dsi_dcs_exit_sleep_mode(), mipi_dsi_dcs_set_tear_on() and
 mipi_dsi_dcs_set_display_on() calls with their _multi variants, as
 suggested in Documentation/gpu/todo.rst.
 
-In prepare(), the first failed DCS command prevents subsequent
+The fixed init commands use mipi_dsi_dcs_write_seq_multi(). The init
+code table loop keeps sending each entry as a single DCS transaction
+through mipi_dsi_dcs_write_buffer_multi(); after the first failure
+no further commands are issued, matching the previous early error
+return. In prepare(), the first failed command stops subsequent
 transfers and its error is propagated through the existing poweroff
 path.
 
-In unprepare(), clear accum_err between commands so that
-ENTER_SLEEP_MODE is still attempted if SET_DISPLAY_OFF fails,
-preserving the original error handling behavior. The power-off
-sequence (GPIO and regulators) now always runs to completion: it
-previously returned early when ENTER_SLEEP_MODE failed, which left
-the panel powered because drm_panel_unprepare() does not clear
-panel->prepared when the callback returns an error.
+unprepare() and disable() keep logging DCS errors without returning
+them, as before, and still complete their power-off sequence.
 
-The _multi helpers log command failures, so the per-call dev_err()
-messages are removed.
+Use mipi_dsi_msleep() and mipi_dsi_usleep_range() in prepare() to
+skip delays after a failed command.
 
 Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
 ---
- drivers/gpu/drm/panel/panel-innolux-p079zca.c | 36 ++++++++-----------
- 1 file changed, 15 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/panel/panel-khadas-ts050.c | 65 +++++++++-------------
+ 1 file changed, 27 insertions(+), 38 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-innolux-p079zca.c b/drivers/gpu/drm/panel/panel-innolux-p079zca.c
-index a061d548ff0d..355910f1feb7 100644
---- a/drivers/gpu/drm/panel/panel-innolux-p079zca.c
-+++ b/drivers/gpu/drm/panel/panel-innolux-p079zca.c
-@@ -54,17 +54,15 @@ static inline struct innolux_panel *to_innolux_panel(struct drm_panel *panel)
- static int innolux_panel_unprepare(struct drm_panel *panel)
+diff --git a/drivers/gpu/drm/panel/panel-khadas-ts050.c b/drivers/gpu/drm/panel/panel-khadas-ts050.c
+index 67ca055f06f3..90059633361b 100644
+--- a/drivers/gpu/drm/panel/panel-khadas-ts050.c
++++ b/drivers/gpu/drm/panel/panel-khadas-ts050.c
+@@ -636,6 +636,7 @@ struct khadas_ts050_panel *to_khadas_ts050_panel(struct drm_panel *panel)
+ static int khadas_ts050_panel_prepare(struct drm_panel *panel)
  {
- 	struct innolux_panel *innolux = to_innolux_panel(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = innolux->link };
+ 	struct khadas_ts050_panel *khadas_ts050 = to_khadas_ts050_panel(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = khadas_ts050->link };
+ 	unsigned int i;
  	int err;
  
--	err = mipi_dsi_dcs_set_display_off(innolux->link);
--	if (err < 0)
--		dev_err(panel->dev, "failed to set display off: %d\n", err);
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+@@ -656,51 +657,42 @@ static int khadas_ts050_panel_prepare(struct drm_panel *panel)
+ 	gpiod_set_value_cansleep(khadas_ts050->reset_gpio, 0);
  
--	err = mipi_dsi_dcs_enter_sleep_mode(innolux->link);
--	if (err < 0) {
--		dev_err(panel->dev, "failed to enter sleep mode: %d\n", err);
--		return err;
+ 	/* Select CMD2 page 4 (Undocumented) */
+-	mipi_dsi_dcs_write(khadas_ts050->link, 0xff, (u8[]){ 0x05 }, 1);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xff, 0x05);
+ 
+ 	/* Reload CMD1: Don't reload default value to register */
+-	mipi_dsi_dcs_write(khadas_ts050->link, 0xfb, (u8[]){ 0x01 }, 1);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xfb, 0x01);
+ 
+-	mipi_dsi_dcs_write(khadas_ts050->link, 0xc5, (u8[]){ 0x01 }, 1);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc5, 0x01);
+ 
+-	msleep(100);
++	mipi_dsi_msleep(&dsi_ctx, 100);
+ 
+ 	for (i = 0; i < khadas_ts050->panel_data->len; i++) {
+-		err = mipi_dsi_dcs_write(khadas_ts050->link,
+-						khadas_ts050->panel_data->init_code[i].cmd,
+-						&khadas_ts050->panel_data->init_code[i].data,
+-						khadas_ts050->panel_data->init_code[i].size);
+-		if (err < 0) {
+-			dev_err(panel->dev, "failed write cmds: %d\n", err);
+-			goto poweroff;
+-		}
 -	}
-+	/* ENTER_SLEEP_MODE is still attempted if SET_DISPLAY_OFF fails. */
-+	dsi_ctx.accum_err = 0;
-+
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++		const struct khadas_ts050_panel_cmd *cmd =
++			&khadas_ts050->panel_data->init_code[i];
++		u8 buf[1 + sizeof(cmd->data)];
  
- 	if (innolux->desc->sleep_mode_delay)
- 		msleep(innolux->desc->sleep_mode_delay);
-@@ -85,6 +83,7 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
- static int innolux_panel_prepare(struct drm_panel *panel)
- {
- 	struct innolux_panel *innolux = to_innolux_panel(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = innolux->link };
- 	int err;
- 
- 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
-@@ -108,23 +107,18 @@ static int innolux_panel_prepare(struct drm_panel *panel)
- 			goto poweroff;
- 	}
- 
--	err = mipi_dsi_dcs_exit_sleep_mode(innolux->link);
+-	err = mipi_dsi_dcs_exit_sleep_mode(khadas_ts050->link);
 -	if (err < 0) {
 -		dev_err(panel->dev, "failed to exit sleep mode: %d\n", err);
 -		goto poweroff;
--	}
-+	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
++		buf[0] = cmd->cmd;
++		memcpy(&buf[1], cmd->data, cmd->size);
++
++		mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, buf, cmd->size + 1);
+ 	}
  
- 	/* T6: 120ms - 1000ms*/
 -	msleep(120);
++	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
++
 +	mipi_dsi_msleep(&dsi_ctx, 120);
  
--	err = mipi_dsi_dcs_set_display_on(innolux->link);
+ 	/* Select CMD1 */
+-	mipi_dsi_dcs_write(khadas_ts050->link, 0xff, (u8[]){ 0x00 }, 1);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xff, 0x00);
+ 
+-	err = mipi_dsi_dcs_set_tear_on(khadas_ts050->link,
++	mipi_dsi_dcs_set_tear_on_multi(&dsi_ctx,
+ 				       MIPI_DSI_DCS_TEAR_MODE_VBLANK);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to set tear on: %d\n", err);
+-		goto poweroff;
+-	}
+ 
+-	err = mipi_dsi_dcs_set_display_on(khadas_ts050->link);
 -	if (err < 0) {
 -		dev_err(panel->dev, "failed to set display on: %d\n", err);
 -		goto poweroff;
 -	}
 +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
  
- 	/* T7: 5ms */
--	usleep_range(5000, 6000);
-+	mipi_dsi_usleep_range(&dsi_ctx, 5000, 6000);
+-	usleep_range(10000, 11000);
++	mipi_dsi_usleep_range(&dsi_ctx, 10000, 11000);
 +
 +	if (dsi_ctx.accum_err)
 +		goto poweroff;
  
  	return 0;
  
-@@ -132,7 +126,7 @@ static int innolux_panel_prepare(struct drm_panel *panel)
- 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
- 	regulator_bulk_disable(innolux->desc->num_supplies, innolux->supplies);
+@@ -710,17 +702,16 @@ static int khadas_ts050_panel_prepare(struct drm_panel *panel)
+ 
+ 	regulator_disable(khadas_ts050->supply);
  
 -	return err;
-+	return err < 0 ? err : dsi_ctx.accum_err;
++	return dsi_ctx.accum_err;
  }
  
- static const char * const innolux_p079zca_supply_names[] = {
+ static int khadas_ts050_panel_unprepare(struct drm_panel *panel)
+ {
+ 	struct khadas_ts050_panel *khadas_ts050 = to_khadas_ts050_panel(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = khadas_ts050->link };
+ 	int err;
+ 
+-	err = mipi_dsi_dcs_enter_sleep_mode(khadas_ts050->link);
+-	if (err < 0)
+-		dev_err(panel->dev, "failed to enter sleep mode: %d\n", err);
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+ 
+ 	msleep(150);
+ 
+@@ -737,11 +728,9 @@ static int khadas_ts050_panel_unprepare(struct drm_panel *panel)
+ static int khadas_ts050_panel_disable(struct drm_panel *panel)
+ {
+ 	struct khadas_ts050_panel *khadas_ts050 = to_khadas_ts050_panel(panel);
+-	int err;
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = khadas_ts050->link };
+ 
+-	err = mipi_dsi_dcs_set_display_off(khadas_ts050->link);
+-	if (err < 0)
+-		dev_err(panel->dev, "failed to set display off: %d\n", err);
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+ 
+ 	usleep_range(10000, 11000);
+ 
 -- 
 2.25.1
 
