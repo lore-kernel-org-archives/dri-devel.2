@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01B0606A33E
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C92606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fOSGAczy
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NjXtzGO3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3366510FB55;
-	Tue, 22 Dec 2026 16:25:33 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D48C110E851
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:25:08 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4efb90d8790so628742f8f.0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:25:08 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1AF3010EA08;
+	Tue, 22 Dec 2026 16:26:06 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B22BF10E955
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:24:58 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bd85564de9so8078175e9.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:24:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956707;
- x=1798561507; darn=lists.freedesktop.org; 
+ d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956697;
+ x=1798561497; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
- b=fOSGAczyG1UOTvmKmSZuqoqcxFdXn236h7319rsKps3b826rf0AmSXQOLIPcO/Rwds
- 3FDKMupZGZwLI0gmQVPxQEukTFLjYaRWclb3XM291j+XOn6KhmcbjyTTfC9pPIcTqAGw
- 6d+mjVZqHfY+1wb4VG5MA1tZUSD/ExnQRydTM51ykOF0LfbfC+tCRkPPJvyGdDRs46y4
- bn/3QrblYhAlCY+WlIOqs+Niz/vesahUmz0kQ5ghDkD0q4fjcTQ2s/JGSu5r2X9KyEw4
- g56q68vejmeYrYD0TsIfUQ6p+JSPAxYBx5cJt+XHI+n7fQ0BYJ2OP61yJUvRiLTbssKF
- Gvzw==
+ bh=NwjhEEFN9PbwPkEZlk9hIeCuMY0q7gAjs7pPS2/4gr0=;
+ b=NjXtzGO3NMyR7ISSnm92iVpKMYVNoMb3MMHJomBqXRMHG0NGyelBUfoxdQ5i0z+Cv/
+ sTU3LVkeG47ansJDfmZY2grPyRMofE8/r5SEQnhqkiyx/lliNKjnZqPc3roLvJbdo4hd
+ l1MEon+ztW2fHqjy0jEhFQloX2r7Qpcn75g+jBjLL/ZdUetjre1bFtkOf7+vF7jMKyol
+ VHeVMS8mCCB1RvOhNtrd0/tAg/QLElO+x0GZulunEFTsfJ6rvV7jxL0fSJJ3yZRzslwV
+ dYblkEw6mJF3twBqtLwRhXLsb1qpWBpC8/Bpjr+FCMM0Tg1ZESK9ML9QXKFUIWZ9rMCn
+ R7cQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797956707; x=1798561507;
+ d=1e100.net; s=20260707; t=1797956697; x=1798561497;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
- b=h5/VCXmdOI0wMyPv7htTcc9ODotSMqxH0c41wzLevqalyKMeUdFIOeMoSOuvUyU/pQ
- S25PtR1eOBa+IFzyE23laAFTPGlZEUwaMTDROvj2bj49PBYKmVoExNggZJLyL3pGHiKM
- 6Am8Z0sIrsD+i38zs9WeYASWfScBklbOmlxQIwvxnTmPqqdEcSon3ufGS2aZnIyUzrVV
- k1kFrKFKw0/jZzwBlswvqhSV8JKyMuc43rFm5ypHQzEj8Wf5SxPQvcN2uGLjxmJcPSdF
- s2JhzL655oDtHnuU2lk4+GiJDEARyyPCdJFN7U9vvKmF59jjIHLRxJ8sNCfX11tbiGXt
- uHMA==
+ bh=NwjhEEFN9PbwPkEZlk9hIeCuMY0q7gAjs7pPS2/4gr0=;
+ b=IvFDi12AXZ3/R09W85XdaxckeKC2eH3ZA4ELP3P6d6xKAmS4bEl67dzWCsohlRpTH8
+ Zar0LzqJ1mMW9jQxyYhejFwxtBx6ODaKTh1GAMRjSoaAHbzpsaWCvm4Heg92kVQDvrEx
+ 582HmgKMYoILSPxMgAGnDuOiUt+nRS89TTqg48F4IFLg0BQepGi+TbpaK0zRaluEqTbr
+ 4DfqBJfNXbt4ZnTaP10q24RGtZVgS4AFkLK2FG+q3fJXSmLt+QUbmbLmAeUNEJFcSI8m
+ fzDfnHEj8gWRBDWtvzke3LWgj8svmDJxXKWA9S5Tg1ZEdglD1AEe36g+E9sOYDtfMXZ5
+ +qFg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEGV0ylJ6EggagguNuCH+oDYlP4Da6gviaudipTq4tYC2R2rtlhi6OsjXnd+oA1XKqVXnXQib8b/34=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH+rgdaiHipZYur15mwED/pnsv43gzg03TFxqiKZ3XSjK7gUiCv
- rkktjbg1iNSaZWLyflHHeamTeQbXQcaCb6ZgCI/LxI+gjJLoq0sNOmy+dcm3c8WLqDE=
-X-Gm-Gg: AZFdTZdbxpsCJfJrspd4eblNotF/q/nA4/Hafqjta5awnG3EGwGTcNvKcD5njHQm2dj
- jXrUqotxBsojIW3tNJpXNvcUwBB9RdUh/Fnu7P0tkjrzslo2nsrDkAT68f+6hUaeKEM52j8Cvd6
- HExHSK4gcbzP+8HBdmPQssX64hyT3obKWJyy+ycUziKhv3ScIBPi/dxHD2Jp8L1DjLRa+bbZP2A
- /9LsQZ3+cqmwic87DjCshe8n2p87qVdNXMTHG/tCp5oBxh53VHGMqykVz5k3dJLM6h0bLoeAibJ
- IlMNw4srqboJ8/boqlGEKtXo9kpnOeTozUE/n/enWPkiAYewX+uDy+8DkSmtlCGcZGL34NFHNzx
- MTeN1dXBHj273V3kZ+m8Dfb80icvH5KFD/skKoHH5VyfYisaFYniYGABonyM8KGD5YA2wqbo6eT
- 8Dj7StzIBVEbV9HMipaoU4HkQLc/mG9QA3e40757vonS9PYZJWzNmhXk4OcRDWw0M2w3+f2s6Q+
- wLicuR3W5qM/i2UIJjjUKjt2+vxu9s9Jo1YRZoV9ArwaPEQZyD2/1d6WCgJqEt2LoRqLszZ8Igt
- Zl2dHUZ60VfEVCXB0+S5PdEp4Ts83uo+lsWd0wCdvQ7GZlkd+gXgiobqAQwd8tbY8B77/147Iai
- tFA==
-X-Received: by 2002:a05:6000:240b:b0:4ef:c756:a421 with SMTP id
- ffacd0b85a97d-4f005ffb974mr5444462f8f.18.1797956707049; 
- Tue, 22 Dec 2026 08:25:07 -0800 (PST)
+ AL+hErEOaZn6PVmL6JMllLLkpijheEjgeH/lN93gIqYqKH2Lkp/66yfkyi0XnhVoJKd6pjJ4r9dVe9OgybQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHCv6sIVhiQMDNxk9dyxRzqUa8ohqlUOxIw3A6egcTMdJnTPHXO
+ 0iusfQ0sZGmlP8T9OGWr/iR2PeJzBT+S3dx/fQH5ty6Sy6aH6UztTrw84bt2j0WetX8=
+X-Gm-Gg: AZFdTZfN2B70oCmYFAJ5OMtap5r62q0WF4cjCfwScCitsBpWPm64p31KsmE+jAd+eoG
+ SHNJI0vuvNYc/6ijV9RuFKDsUI8mzNtqfwJXTOQe5YMOt47p6V4UIDq/N0ajKmfhEetvwd55Thk
+ USaGkN33cPMmyeIUV2iME9U1ifSG13fxSDshesNjdJ4yZL6ornmF74cdTLZbBt1rlQGR8BjT8Va
+ bjcrMV6tFhSnV5VoXrmkjL++2VCwgI/svXKPbfuKOFEYNnop7cFlOIbb2oth4FizRcfSvAAJfsp
+ 2dHmTsHgSq0d1JSujNhxx6B0gcYnt6ZmLXIjAT+Fzwvlu+hiU4hCTXGPVQDFBTcZn4KMkBh7vBl
+ lhUQ/EDFmF5sOuU+z62EfLZFdBqY9x7qk96cX7Bk9ZUqRt1mDFo4aLi2d5S5IkpfKdWaMHvYGnT
+ jKHDgerNnSrca8hM5m0kZRftgQXI0pnSJOaXo9PMxHelkDDo/bJcMkJNIpXq9XS5Jz4m+mhIoVn
+ WDb3kLwyCKAmJCQxkLyYjk5MNuumxBOP+XTxJesAqS6DnDZBh6dfGV0s5i6yCtfl8TRYq0Tr7zQ
+ 6I+dOzNk4zpUb7yIvABKTqaZlfwYEe4AO4vssuxvowY6mKTj18gGHRTDdmypiUKQ8RAm0x/Lu6r
+ b3Q==
+X-Received: by 2002:a05:600c:6287:b0:4bc:19d3:778a with SMTP id
+ 5b1f17b1804b1-4bdcf80af8bmr52517935e9.0.1797956697018; 
+ Tue, 22 Dec 2026 08:24:57 -0800 (PST)
 Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250..
  ([2a09:bac6:37aa:278::3f:cf]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.05
+ ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.24.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 08:25:06 -0800 (PST)
+ Tue, 22 Dec 2026 08:24:56 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>
 Cc: Alexander Potapenko <glider@google.com>,
@@ -82,9 +82,9 @@ Cc: Alexander Potapenko <glider@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org,
  kernel-team@cloudflare.com
-Subject: [PATCH v6 08/10] stackdepot: Remove stack_depot_fetch()
-Date: Tue, 22 Dec 2026 16:24:49 +0000
-Message-ID: <20261222162451.986282-9-matt@readmodwrite.com>
+Subject: [PATCH v6 02/10] stackdepot: add caller-owned stack trace fetching
+Date: Tue, 22 Dec 2026 16:24:43 +0000
+Message-ID: <20261222162451.986282-3-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
 References: <20261222162451.986282-1-matt@readmodwrite.com>
@@ -109,231 +109,272 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Fleming <mfleming@cloudflare.com>
+From: Caleb Kan <ckan@cloudflare.com>
 
-All callers now use stack_depot_fetch_into(), stack_depot_print() or
-stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
-depot storage, which leaks how frames are stored internally by
-stackdepot. This will be undesirable when compressed frame support
-lands in a later patch.
+stack_depot_fetch() returns a pointer to contiguous storage owned by stack
+depot. That cannot work once a later patch stores compressed frames, so
+callers need an interface that copies the trace.
 
-Add a KUnit test that stack_depot_snprint() output and return value
-match stack_trace_snprint(), including truncation.
+Add stack_depot_fetch_into() to copy a complete trace into caller-owned
+storage. Leave the destination unchanged when it is too small, keep a zero
+handle as a no-op, and document that callers must keep the handle valid
+while copying it. Warn and return 0 if a caller passes a NULL buffer, zero
+capacity or a buffer that is too small for a valid handle.
 
+Unpoison the copied entries before returning them because
+lib/stackdepot.c is not instrumented by KMSAN. Add built-in KUnit tests for
+exact and oversized destinations and zero handles.
+Later patches add tests for stack depot internals.
+
+Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+[mfleming: reworded for compressed frames, WARN on undersized buffers,
+ expose stack_depot_disabled for the tests]
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 Reviewed-by: Alexander Potapenko <glider@google.com>
 ---
- include/linux/stackdepot.h   | 11 ------
- lib/stackdepot.c             | 68 ++++++++++++++++--------------------
- lib/tests/stackdepot_kunit.c | 48 +++++++++++++++++++++++++
- 3 files changed, 78 insertions(+), 49 deletions(-)
+ include/linux/stackdepot.h   | 38 ++++++++++++++++
+ lib/Kconfig.debug            | 16 +++++++
+ lib/stackdepot.c             | 31 ++++++++++++-
+ lib/tests/Makefile           |  1 +
+ lib/tests/stackdepot_kunit.c | 85 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 170 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/stackdepot_kunit.c
 
 diff --git a/include/linux/stackdepot.h b/include/linux/stackdepot.h
-index 223d8fb7570a7..e6a53d0b84bf9 100644
+index 2cc21ffcdaf9e..223d8fb7570a7 100644
 --- a/include/linux/stackdepot.h
 +++ b/include/linux/stackdepot.h
-@@ -191,17 +191,6 @@ depot_stack_handle_t stack_depot_save(unsigned long *entries,
+@@ -110,6 +110,9 @@ typedef u32 depot_flags_t;
+  * initializes stack depot via one of the ways listed above.
   */
- struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle);
+ #ifdef CONFIG_STACKDEPOT
++/* Set by stack_depot_disable=on, or if stack depot failed to initialize. */
++extern bool stack_depot_disabled;
++
+ int stack_depot_init(void);
  
--/**
-- * stack_depot_fetch - Fetch a stack trace from stack depot
-- *
-- * @handle:	Stack depot handle returned from stack_depot_save()
-- * @entries:	Pointer to store the address of the stack trace
-- *
-- * Return: Number of frames for the fetched stack
-- */
--unsigned int stack_depot_fetch(depot_stack_handle_t handle,
--			       unsigned long **entries);
--
+ void __init stack_depot_request_early_init(void);
+@@ -199,6 +202,41 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
+ unsigned int stack_depot_fetch(depot_stack_handle_t handle,
+ 			       unsigned long **entries);
+ 
++/**
++ * stack_depot_fetch_into - Fetch a stack trace into caller-owned storage
++ *
++ * @handle:	Stack depot handle
++ * @entries:	Caller-owned buffer to copy the stack trace into
++ * @max_entries:	Number of frames that fit in @entries
++ *
++ * Copies the stored frames into caller-owned @entries. If fewer frames are
++ * stored than @max_entries, only the stored frames are written and their count
++ * is returned. If more frames are stored than @max_entries, the copy is skipped
++ * entirely and 0 is returned.
++ *
++ * Passing a NULL @entries buffer, zero @max_entries, or @max_entries smaller
++ * than the number of stored frames for a valid @handle is invalid. Callers must
++ * provide storage for @max_entries frames and size @entries to at least the
++ * save-side stack depth cap (for example, %CONFIG_STACKDEPOT_MAX_FRAMES or the
++ * local stack_trace_save() limit).
++ *
++ * A non-zero invalid @handle, including a post-put handle, may WARN. Its return
++ * value and copied contents are undefined because the record may have been
++ * reused for another stack.
++ *
++ * Callers must ensure @handle remains valid for the duration of this call.
++ * Persistent handles saved without %STACK_DEPOT_FLAG_GET require no extra
++ * reference; handles saved with %STACK_DEPOT_FLAG_GET require a held reference.
++ * Callers must not call stack_depot_put() on persistent handles.
++ * Racing this helper with stack_depot_put() on the same handle is invalid.
++ *
++ * Return: Number of frames copied, 0 if @handle is 0, stack depot is disabled,
++ * or @max_entries is less than the number of stored frames.
++ */
++unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
++				    unsigned long *entries,
++				    unsigned int max_entries);
++
  /**
-  * stack_depot_fetch_into - Fetch a stack trace into caller-owned storage
+  * stack_depot_print - Print a stack trace from stack depot
   *
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a6..861d0caf93913 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2818,6 +2818,22 @@ config RESOURCE_KUNIT_TEST
+ 
+ 	  If unsure, say N.
+ 
++config STACKDEPOT_KUNIT_TEST
++	bool "KUnit test for stack depot" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y && STACKDEPOT
++	depends on STACKDEPOT_MAX_FRAMES >= 3
++	default KUNIT_ALL_TESTS
++	help
++	  Enable this option to test stack depot API behavior at boot.
++	  This test is built in, so KUNIT must also be built in.
++
++	  KUnit tests run during boot and output the results to the debug log
++	  in TAP format (https://testanything.org/). Only useful for kernel
++	  developers running the KUnit test harness, and not intended for
++	  inclusion into a production build.
++
++	  If unsure, say N.
++
+ config SYSCTL_KUNIT_TEST
+ 	tristate "KUnit test for sysctl" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
 diff --git a/lib/stackdepot.c b/lib/stackdepot.c
-index b026494d9b097..9100b2388f44b 100644
+index 90c52f2e0d3f4..b026494d9b097 100644
 --- a/lib/stackdepot.c
 +++ b/lib/stackdepot.c
-@@ -757,33 +757,14 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
- 	return depot_fetch_stack(handle);
+@@ -42,7 +42,7 @@
+ static unsigned int stack_max_pools __read_mostly =
+ 	MIN((1LL << DEPOT_POOL_INDEX_BITS) - 1, 8192);
+ 
+-static bool stack_depot_disabled;
++bool stack_depot_disabled;
+ static bool __stack_depot_early_init_requested __initdata = IS_ENABLED(CONFIG_STACKDEPOT_ALWAYS_INIT);
+ static bool __stack_depot_early_init_passed __initdata;
+ 
+@@ -785,6 +785,35 @@ unsigned int stack_depot_fetch(depot_stack_handle_t handle,
  }
+ EXPORT_SYMBOL_GPL(stack_depot_fetch);
  
--unsigned int stack_depot_fetch(depot_stack_handle_t handle,
--			       unsigned long **entries)
-+/* Copy the first @nr_entries frames of @stack into @entries. */
-+static void depot_copy_entries(const struct stack_record *stack,
-+			       unsigned long *entries, unsigned int nr_entries)
- {
--	struct stack_record *stack;
--
--	*entries = NULL;
--	/*
--	 * Let KMSAN know *entries is initialized. This shall prevent false
--	 * positive reports if instrumented code accesses it.
--	 */
--	kmsan_unpoison_memory(entries, sizeof(*entries));
--
--	if (!handle || stack_depot_disabled)
--		return 0;
--
--	stack = depot_fetch_stack(handle);
--	/*
--	 * Should never be NULL, otherwise this is a use-after-put (or just a
--	 * corrupt handle).
--	 */
--	if (WARN(!stack, "corrupt handle or use after stack_depot_put()"))
--		return 0;
--
--	*entries = stack->entries;
--	return stack->size;
-+	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
-+	/* stackdepot.c is not instrumented; tell KMSAN the copy is initialized. */
-+	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
- }
--EXPORT_SYMBOL_GPL(stack_depot_fetch);
- 
- unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
- 				    unsigned long *entries,
-@@ -808,12 +789,27 @@ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
- 	if (WARN_ON_ONCE(nr_entries > max_entries))
- 		return 0;
- 
--	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
--	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
-+	depot_copy_entries(stack, entries, nr_entries);
- 	return nr_entries;
- }
- EXPORT_SYMBOL_GPL(stack_depot_fetch_into);
- 
-+static struct stack_record *depot_print_fetch(depot_stack_handle_t handle)
++unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
++				    unsigned long *entries,
++				    unsigned int max_entries)
 +{
 +	struct stack_record *stack;
++	unsigned int nr_entries;
 +
-+	if (!handle || stack_depot_disabled)
-+		return NULL;
++	if (!handle)
++		return 0;
++	if (stack_depot_disabled)
++		return 0;
++	if (WARN_ON_ONCE(!entries || !max_entries))
++		return 0;
 +
 +	stack = depot_fetch_stack(handle);
-+	/*
-+	 * Should never be NULL, otherwise this is a use-after-put (or just a
-+	 * corrupt handle).
-+	 */
-+	WARN(!stack, "corrupt handle or use after stack_depot_put()");
-+	return stack;
++	if (!stack)
++		return 0;
++	nr_entries = stack->size;
++	if (WARN_ON_ONCE(!nr_entries))
++		return 0;
++	if (WARN_ON_ONCE(nr_entries > max_entries))
++		return 0;
++
++	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
++	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
++	return nr_entries;
 +}
++EXPORT_SYMBOL_GPL(stack_depot_fetch_into);
 +
  void stack_depot_put(depot_stack_handle_t handle)
  {
  	struct stack_record *stack;
-@@ -834,26 +830,22 @@ void stack_depot_put(depot_stack_handle_t handle)
- }
- EXPORT_SYMBOL_GPL(stack_depot_put);
- 
--void stack_depot_print(depot_stack_handle_t stack)
-+void stack_depot_print(depot_stack_handle_t handle)
- {
--	unsigned long *entries;
--	unsigned int nr_entries;
-+	struct stack_record *stack = depot_print_fetch(handle);
- 
--	nr_entries = stack_depot_fetch(stack, &entries);
--	if (nr_entries > 0)
--		stack_trace_print(entries, nr_entries, 0);
-+	if (stack)
-+		stack_trace_print(stack->entries, stack->size, 0);
- }
- EXPORT_SYMBOL_GPL(stack_depot_print);
- 
- int stack_depot_snprint(depot_stack_handle_t handle, char *buf, size_t size,
- 		       int spaces)
- {
--	unsigned long *entries;
--	unsigned int nr_entries;
-+	struct stack_record *stack = depot_print_fetch(handle);
- 
--	nr_entries = stack_depot_fetch(handle, &entries);
--	return nr_entries ? stack_trace_snprint(buf, size, entries, nr_entries,
--						spaces) : 0;
-+	return stack ? stack_trace_snprint(buf, size, stack->entries,
-+					   stack->size, spaces) : 0;
- }
- EXPORT_SYMBOL_GPL(stack_depot_snprint);
- 
+diff --git a/lib/tests/Makefile b/lib/tests/Makefile
+index df0537e1b91fa..bc6532d881505 100644
+--- a/lib/tests/Makefile
++++ b/lib/tests/Makefile
+@@ -49,6 +49,7 @@ obj-$(CONFIG_RANDSTRUCT_KUNIT_TEST) += randstruct_kunit.o
+ obj-$(CONFIG_SCANF_KUNIT_TEST) += scanf_kunit.o
+ obj-$(CONFIG_SEQ_BUF_KUNIT_TEST) += seq_buf_kunit.o
+ obj-$(CONFIG_SLUB_KUNIT_TEST) += slub_kunit.o
++obj-$(CONFIG_STACKDEPOT_KUNIT_TEST) += stackdepot_kunit.o
+ obj-$(CONFIG_TEST_SORT) += test_sort.o
+ CFLAGS_stackinit_kunit.o += $(call cc-disable-warning, switch-unreachable)
+ obj-$(CONFIG_STACKINIT_KUNIT_TEST) += stackinit_kunit.o
 diff --git a/lib/tests/stackdepot_kunit.c b/lib/tests/stackdepot_kunit.c
-index 686d95b8626b0..572c4de2de7e8 100644
---- a/lib/tests/stackdepot_kunit.c
+new file mode 100644
+index 0000000000000..686d95b8626b0
+--- /dev/null
 +++ b/lib/tests/stackdepot_kunit.c
-@@ -3,9 +3,19 @@
- #include <kunit/test.h>
- #include <linux/array_size.h>
- #include <linux/gfp.h>
-+#include <linux/minmax.h>
-+#include <linux/stacktrace.h>
- #include <linux/stackdepot.h>
- #include <linux/string.h>
- 
-+#include <asm/sections.h>
+@@ -0,0 +1,85 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +
-+/* Stay below _stext to avoid filter_irq_stacks() truncating the trace. */
-+static unsigned long stackdepot_test_frame(unsigned int i)
-+{
-+	return (unsigned long)_stext - (i + 1);
-+}
++#include <kunit/test.h>
++#include <linux/array_size.h>
++#include <linux/gfp.h>
++#include <linux/stackdepot.h>
++#include <linux/string.h>
 +
- static void stackdepot_fetch_into_roundtrip(struct kunit *test)
- {
- 	unsigned long entries[] = {
-@@ -57,6 +67,43 @@ static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
- }
- 
-+/* stack_depot_snprint() must match stack_trace_snprint(), with truncation. */
-+static void stackdepot_snprint_matches_stack_trace(struct kunit *test)
++static void stackdepot_fetch_into_roundtrip(struct kunit *test)
 +{
-+	const unsigned int nr = min(40, CONFIG_STACKDEPOT_MAX_FRAMES);
-+	const size_t size = 4096;
-+	unsigned long entries[40];
++	unsigned long entries[] = {
++		0x101000UL,
++		0x102000UL,
++		0x103000UL,
++	};
++	unsigned long exact[ARRAY_SIZE(entries)] = {};
++	unsigned long fetched[ARRAY_SIZE(entries) + 1] = {
++		[ARRAY_SIZE(entries)] = 0xa5a5a5a5UL,
++	};
++	unsigned long expected_tail = fetched[ARRAY_SIZE(entries)];
 +	depot_stack_handle_t handle;
-+	char *got, *want;
-+	unsigned int i;
-+	size_t trunc;
-+	int len;
-+
-+	for (i = 0; i < nr; i++)
-+		entries[i] = stackdepot_test_frame(0x300 + i);
-+	got = kunit_kzalloc(test, size, GFP_KERNEL);
-+	want = kunit_kzalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, got);
-+	KUNIT_ASSERT_NOT_NULL(test, want);
++	unsigned int nr_entries;
 +
 +	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
-+	handle = stack_depot_save(entries, nr, GFP_KERNEL);
++
++	handle = stack_depot_save(entries, ARRAY_SIZE(entries), GFP_KERNEL);
 +	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
 +
-+	KUNIT_EXPECT_EQ(test, stack_depot_snprint(handle, got, size, 2),
-+			stack_trace_snprint(want, size, entries, nr, 2));
-+	KUNIT_EXPECT_STREQ(test, got, want);
++	nr_entries = stack_depot_fetch_into(handle, exact, ARRAY_SIZE(exact));
++	KUNIT_EXPECT_EQ(test, nr_entries, (unsigned int)ARRAY_SIZE(entries));
++	KUNIT_EXPECT_MEMEQ(test, exact, entries, sizeof(entries));
 +
-+	/* Truncate half-way through the trace. */
-+	trunc = stack_trace_snprint(want, size, entries, nr, 0) / 2;
-+	memset(got, 0, size);
-+	memset(want, 0, size);
-+	len = stack_depot_snprint(handle, got, trunc, 0);
-+	KUNIT_EXPECT_EQ(test, len, stack_trace_snprint(want, trunc, entries, nr, 0));
-+	KUNIT_EXPECT_GE(test, (size_t)len, trunc);
-+	KUNIT_EXPECT_STREQ(test, got, want);
++	nr_entries = stack_depot_fetch_into(handle, fetched, ARRAY_SIZE(fetched));
++	KUNIT_EXPECT_EQ(test, nr_entries, (unsigned int)ARRAY_SIZE(entries));
++	KUNIT_EXPECT_MEMEQ(test, fetched, entries, sizeof(entries));
++	KUNIT_EXPECT_EQ(test, fetched[ARRAY_SIZE(entries)], expected_tail);
 +}
 +
- /* Skip the tests if stack depot is disabled, e.g. stack_depot_disable=on. */
- static int stackdepot_test_init(struct kunit *test)
- {
-@@ -69,6 +116,7 @@ static int stackdepot_test_init(struct kunit *test)
- static struct kunit_case stackdepot_test_cases[] = {
- 	KUNIT_CASE(stackdepot_fetch_into_roundtrip),
- 	KUNIT_CASE(stackdepot_fetch_into_rejects_missing_stack),
-+	KUNIT_CASE(stackdepot_snprint_matches_stack_trace),
- 	{}
- };
- 
++static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
++{
++	unsigned long fetched[] = {
++		0xa1a1a1a1UL,
++		0xb2b2b2b2UL,
++		0xc3c3c3c3UL,
++	};
++	unsigned long expected[ARRAY_SIZE(fetched)];
++	unsigned int nr_entries;
++
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++	memcpy(expected, fetched, sizeof(expected));
++
++	nr_entries = stack_depot_fetch_into(0, fetched, ARRAY_SIZE(fetched));
++	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
++	KUNIT_EXPECT_MEMEQ(test, fetched, expected, sizeof(expected));
++
++	nr_entries = stack_depot_fetch_into(0, NULL, 0);
++	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
++}
++
++/* Skip the tests if stack depot is disabled, e.g. stack_depot_disable=on. */
++static int stackdepot_test_init(struct kunit *test)
++{
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++	if (stack_depot_disabled)
++		kunit_skip(test, "stack depot is disabled");
++	return 0;
++}
++
++static struct kunit_case stackdepot_test_cases[] = {
++	KUNIT_CASE(stackdepot_fetch_into_roundtrip),
++	KUNIT_CASE(stackdepot_fetch_into_rejects_missing_stack),
++	{}
++};
++
++static struct kunit_suite stackdepot_test_suite = {
++	.name = "stackdepot",
++	.init = stackdepot_test_init,
++	.test_cases = stackdepot_test_cases,
++};
++
++kunit_test_suite(stackdepot_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for stack depot");
++MODULE_AUTHOR("Caleb Kan <ckan@cloudflare.com>");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
