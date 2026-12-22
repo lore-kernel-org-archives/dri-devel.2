@@ -2,109 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2916D606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2EC606A336
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHKpy3Gz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmJNb5fI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E00310E9B9;
-	Tue, 22 Dec 2026 08:29:23 +0000 (UTC)
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
- [74.125.82.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0D4410E9CB
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:29:17 +0000 (UTC)
-Received: by mail-dy1-f169.google.com with SMTP id
- 5a478bee46e88-387486ad5abso1089744eec.0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 00:29:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797928157; cv=none;
- d=google.com; s=arc-20260327;
- b=YX3KqbsTaSbMsluENiTESvKrtmBILO7q8yS0Ff6dJ6pRY1nnKXmA5i/PwkGmECprk3
- BiIF8fuZkbLdujCndW6jITatEpMtCOPm2VTsRDAbYINEUDXoLUDhR2LfOuuNQTB4HYE0
- +9S9aEkeLhkW+SaT0GtI5xP43Y06O1FRwQxA8zCDBvROpCjH+v+XNZvrVAPIl8Hbc5XI
- rrkQ+7x154NIEm0b6C+I3KiIHu9Vry33F0B4OBdyP35IYl1ufUeUa04QB0QTXLdrariQ
- R4GY+Hl09xNDB1G6v2/NV3hkkKx4lKXk/DmNk6K0+Ybl7ZGe6C+4VYd6auCwW6i2VtmO
- Pl4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=e5nnEO5RitmiD3R5sBHWDGf6fuxtxOpsRpWWKIJaSm8=;
- fh=7z05rlUiD4zYSV6Qr3+Y/KXqEIVshEzPRYHKMg0mUkI=;
- b=nkiPeLt9zCvhNFilTpnAlMkT126d6erFQWE+fvVngwIqsF5bA3jkN3UTIfpV6OLAgQ
- kalmT5bM0nr6YzBfjhhMy1nXTzXsF5Y7Gi87rkIbWzSoEBaOOHHmacU4uVkZsYP2o/h8
- oRY3HTYQc2/3rtUYsO0Ov3dBWTbvFQu15ZbDJVRxvDAQSBNvQ7keG5I0+OAgjIks7LEw
- L3qrlUEX9XkMUMYSKCBc6j2AA6FVeQtd/43i6o3kDIb7jAT+M4J3El6RGDL4p8G+mYUt
- 3C6NVfjdnxeo8adUPlg4BgdDYDgYBgz8JNKd6SUJrMCDtjyF5hqG4t5jcmawVsdkSpwK
- yQEQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797928157; x=1798532957; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=e5nnEO5RitmiD3R5sBHWDGf6fuxtxOpsRpWWKIJaSm8=;
- b=tHKpy3GzDVdCxt3mIqgaD0fBQgjofLiu5iwlbdqk0//3UwrCQjGPRQc1fkL8zTXkp3
- /LJrXpfxWTKR+SB3mlNz1U58QswTgtLnTD16vQwyxxW4zKMnxwXZ9jFVHG/7X4NHwd74
- MqtM9LJ2E1voL29Zvf71CdiyHVjT6xKw817qkJ/q96KB0/VdgsG7sqVudoGcdxs4rHc7
- P+DifiejYVYSzPtsBeuK2sm3dTV13QLlQG9XldXx6tmKrtSvf8PRnlGxw9thzI6AqAr3
- 7ZPKQICwTaV8Bbk3R5GKmMFqAueUzgz/4hdQGJU8+l7ZGfoPpYDYTljo0ezMOBljVS1Q
- Y3cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797928157; x=1798532957;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=e5nnEO5RitmiD3R5sBHWDGf6fuxtxOpsRpWWKIJaSm8=;
- b=cFYJAVMQVgxyeAUGtxCQ6nZ4oeobyF8niwShZIfrpJoAx7yj4Bagviuph9qf7zAjWb
- 9kTpk0yVA61XQOLYqPe95As3QZ9HlxlV1c3BH0XGTjYn0F7bYefVmgk8u7oem6zKmjKv
- akpE/SxKZfutDNLAtVWWtS6xi+b1GVFT/R+xRFP0+BW43PyazFanrvl1mgSV57AOPPR3
- Oue3LPS3gwyFYvLSkNvoQpfKaSzPaEbrNkSK7cz0kMIgoiRFSulfR+t81y2732fH+tL8
- 4klewf7Jdm+TYq3rgUCmyttFSqardPLZeTMxQoskCZDhrfzHW4hqj/fdHQRyU5e6B/EL
- LWnA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEgsEITWuDbDC6lj2RteufbIuci/+0WUqNYQ8YLYNyQRhcyzdGv7LubCjQdJ094AyHufg9i/EENbJQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH+Mi1XmAnb/uDYUQxeZ/3O1Az+6p/Ft0SFS9w/YLCOm9luzyAA
- bR3KFy9wswppTf6zNB8b9xxNAX//hv64bGvCfTZSrxk+uT7ALb94mjhV8Nc4Q4IFApI6gY5+vMy
- 1aT57lnUQRP+khR4v42I8AIkU068Cq2I=
-X-Gm-Gg: AZFdTZeU2pp01InawCydgm6QQuUjXTpjORHJSdKL/SRdQr3eU445rCjfZuOEiEII47o
- qjhJX9ACnEtkpydF7FOdcVtRntc/ZqQvYGoFU2JRO2LqcNJOMYFAVGvd1B7IazHz5JD2IiD0Ox4
- g6VsSXVjtuhTSfJsdc+446QpjV0FepqPPau+6aKw9ji0OShBOn1nD65AfBNY7EFRIuGL8q+7x2b
- peLRLNrMGqGkNHPBBgk40gAd9+blBgfrkPITZkK8wDgJ6k1iO5Qx+/pW6aG4I5ZG7gjocub2jIE
- rQowthDZI17fBnkPpZ9bfe7EWHkjJM5v5ohvyv7U4gmISJH/VJBBeHxntV5Dg59xfIJr/7buixB
- wIkvpCnPhxEkE4oubQFMuvIXI4QgkKJuEdGFSnmSd90O/mTJx0C+PH1cNZcu0ayIOXrKAmuiQKX
- xwWc2dVP05Sg/Qk9EaRXl/kdYjbtUrnMnOTqb6K+kr27ywwqQYWHU=
-X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id
- 5a478bee46e88-38b180cdf07mr2003139eec.3.1797928156813; Tue, 22 Dec 2026
- 00:29:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 352D310E9CB;
+	Tue, 22 Dec 2026 08:31:51 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5EA2E10E9CB
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:31:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 3286061F19;
+ Tue, 22 Dec 2026 08:31:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1491F000DE;
+ Tue, 22 Dec 2026 08:31:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797928303;
+ bh=f0wFpnnKvLT0G7VEbiWGXgTpLlLRRf4O8VJCtqzdsFU=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=SmJNb5fIIDDM6El7CTCMgJ0qjL0eXARDxt7yMAlUin1ZUaMaK8aNxaga9Bq4L4pqH
+ aPcqA+bJA98iV+x5ABpyJfYlwWAr+XUfflJ9Ew4ufY/IdxSxG1sc5wtMl9hOJxpZNv
+ 48evRT1CPcXxeOU5KMAbXe2dYSL9a08hUmzgwh/wq4YSs6W8SdzemR+6Rux/LVtq83
+ YTgOKCyKXYTGLdpLe35fxy7f2VboZ2CAeY5SgvphLGZByj8C4eg3L23ByAMRXCMGau
+ dDjjNpcr6ZtrRbCzUWxMiFR+Bi+u5OTouZqjaHUlEyPOQyTieaqhsm11UGPPL2QtAS
+ CWtroyF9kyHOA==
+Message-ID: <sashiko-outbox-283995@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 10/11] arm64: dts: ti: k3-am62p-j722s-common-main:
+ Add support for DSS
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-beagley-ai-display-v8-10-fabb678aefee@ideasonboard.com>
+References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
+ <20261222-beagley-ai-display-v8-10-fabb678aefee@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
- <20261222-lg-lh500wx1-panel-v2-3-6d3c57df97a5@gmail.com>
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-3-6d3c57df97a5@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Tue, 22 Dec 2026 10:29:04 +0200
-X-Gm-Features: Aa3M54pPA7b-kP_av5gsT_WkkQeHHUESKTbJUd1MF4ZuERwa5biNs4cHlPAPxZM
-Message-ID: <CAPVz0n0PNq6jQHxR0YtrpspwRAw610m__GkrTF0N7-225o07GQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/4] ARM: tegra: roth: Add panel reset GPIO and power
- supplies
-To: azkali.limited@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, 
- =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 22 Dec 2026 08:31:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,72 +52,236 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=D0=BF=D0=BD, 21 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 19:5=
-4 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> Update the LG LH500WX1-SD03 panel node for the dedicated driver: describe
-> the PH3 reset line from the NVIDIA downstream board file, hook up both
-> vcc (1.8 V) and vdd (2.8 V) supplies, and drop regulator-always-on from
-> vdd-2v8-display so it powers down with the panel.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
->  arch/arm/boot/dts/nvidia/tegra114-roth.dts | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->
-> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
-ts/nvidia/tegra114-roth.dts
-> index f48d5c37e848..dcae5bc66911 100644
-> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> @@ -43,8 +43,11 @@ panel@0 {
->                                 compatible =3D "lg,lh500wx1-sd03";
->                                 reg =3D <0>;
->
-> -                               power-supply =3D <&vdd_lcd>;
-> +                               vcc-supply =3D <&vdd_lcd>;
-> +                               vdd-supply =3D <&vdd_2v8_display>;
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: ti: missing required ports subnodes on DSS, OLDI,
+  and DSI
+- [Low] arm64: dts: ti: non-generic node name oldi-io-controller@8600
+  for syscon
+- [Low] arm64: dts: ti: duplicate dss0_vp1_clk and dss1_vp1_clk across
+  SoC dtsis
+--
+
+commit 03c8913d463d1f4994e1c28780417e0d4e398681
+Author: Jayesh Choudhary <j-choudhary@ti.com>
+
+arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS
+
+This commit adds device tree nodes for the two display subsystems (DSS0
+and DSS1), their OLDI transmitters, DPHY-TX, DSI, and supporting clock
+and bus ranges shared by TI AM62P and J722S SoCs.
+
+> diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arc=
+h/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> index e93f4ddbb2ddc..378459164a91e 100644
+> --- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> @@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
+>  			#clock-cells =3D <0>;
+>  		};
+> =20
+> +		dss_oldi_io_ctrl: oldi-io-controller@8600 {
+> +			compatible =3D "ti,am625-dss-oldi-io-ctrl", "syscon";
+> +			reg =3D <0x8600 0x200>;
+> +		};
+
+[Severity: Low]
+Should this node use the generic name syscon@8600 instead of
+oldi-io-controller@8600?  The Devicetree specification and syscon.yaml
+expect syscon@ for syscon devices, matching the other syscon nodes in
+k3-am62p-j722s-common-wakeup.dtsi.
+
+[ ... ]
+
+> +	dss0: dss@30200000 {
+> +		compatible =3D "ti,am62p-dss";
+> +		reg =3D <0x00 0x30200000 0x00 0x1000>, /* common */
+> +		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
+> +		      <0x00 0x30206000 0x00 0x1000>, /* vid */
+> +		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
+> +		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
+> +		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
+> +		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
+> +		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
+> +		reg-names =3D "common", "vidl1", "vid",
+> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
+> +		power-domains =3D <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
+> +		clocks =3D <&k3_clks 186 6>,
+> +			 <&dss0_vp1_clk>,
+> +			 <&k3_clks 186 2>;
+> +		clock-names =3D "fck", "vp1", "vp2";
+> +		interrupts =3D <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
+> +		status =3D "disabled";
 > +
->                                 backlight =3D <&backlight>;
-> +                               reset-gpios =3D <&gpio TEGRA_GPIO(H, 3) G=
-PIO_ACTIVE_LOW>;
->                         };
->                 };
->         };
-> @@ -876,12 +879,10 @@ smps10_out2 {
->                                                 regulator-boot-on;
->                                         };
->
-> -                                       ldo2 {
-> +                                       vdd_2v8_display: ldo2 {
->                                                 regulator-name =3D "vdd-2=
-v8-display";
->                                                 regulator-min-microvolt =
-=3D <2800000>;
->                                                 regulator-max-microvolt =
-=3D <2800000>;
-> -                                               regulator-always-on;
-> -                                               regulator-boot-on;
->                                         };
->
->                                         vdd_1v2_ap: ldo3 {
->
-> --
-> 2.56.1
->
+> +		oldi-transmitters {
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <0>;
+> +
+> +			dss0_oldi0: oldi@0 {
+> +				reg =3D <0>;
+> +				clocks =3D <&k3_clks 186 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
+> +				status =3D "disabled";
+> +			};
+> +
+> +			dss0_oldi1: oldi@1 {
+> +				reg =3D <1>;
+> +				clocks =3D <&k3_clks 186 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
+> +				status =3D "disabled";
+> +			};
+> +		};
+> +	};
 
-LGTM
+[ ... ]
 
-Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> +	dss1: dss@30220000 {
+> +		compatible =3D "ti,am62p-dss";
+> +		reg =3D <0x00 0x30220000 0x00 0x1000>, /* common */
+> +		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
+> +		      <0x00 0x30226000 0x00 0x1000>, /* vid */
+> +		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
+> +		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
+> +		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
+> +		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
+> +		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
+> +		reg-names =3D "common", "vidl1", "vid",
+> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
+> +		power-domains =3D <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
+> +		clocks =3D <&k3_clks 232 8>,
+> +			 <&dss1_vp1_clk>,
+> +			 <&k3_clks 232 4>;
+> +		clock-names =3D "fck", "vp1", "vp2";
+> +		interrupts =3D <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
+> +		status =3D "disabled";
+> +
+> +		oldi-transmitters {
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <0>;
+> +
+> +			dss1_oldi1: oldi@1 {
+> +				reg =3D <1>;
+> +				clocks =3D <&k3_clks 232 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
+> +				status =3D "disabled";
+> +			};
+> +		};
+> +	};
+> +
+> +	dsi0: dsi@30500000 {
+> +		compatible =3D "ti,j721e-dsi";
+> +		reg =3D <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
+> +		clocks =3D <&k3_clks 231 2>, <&k3_clks 231 5>;
+> +		clock-names =3D "dsi_p_clk", "dsi_sys_clk";
+> +		power-domains =3D <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
+> +		interrupt-parent =3D <&gic500>;
+> +		interrupts =3D <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
+> +		phys =3D <&dphy_tx0>;
+> +		phy-names =3D "dphy";
+> +		status =3D "disabled";
+> +	};
+
+[Severity: Medium]
+Should dss0, dss1, their OLDI child nodes, and dsi0 include skeleton
+ports subnodes?
+
+The bindings ti,am65x-dss.yaml, ti,am625-oldi.yaml, and cdns,dsi.yaml
+require a ports subnode (with port@0 and port@1 on each oldi@ node, and
+port@1 on dsi0).
+
+Because oldi@0 and oldi@1 have no compatible string, they are validated
+inline under the parent DSS node even with status =3D "disabled".
+Enabling dss1 for DPI while leaving dss1_oldi1 disabled will therefore
+fail make dtbs_check unless unused OLDI nodes are also populated.
+
+Adding skeleton ports subnodes with phandle labels, as in
+k3-am62-main.dtsi and k3-j721e-main.dtsi, keeps disabled OLDI children
+schema-compliant and lets board DTS files attach endpoints by phandle.
+
+> diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/t=
+i/k3-am62p.dtsi
+> index 9d6266d6ddb82..08541e615fb6e 100644
+> --- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+
+[ ... ]
+
+> @@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
+>  		};
+>  	};
+> =20
+> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 186 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 232 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+>  	#include "k3-am62p-j722s-common-thermal.dtsi"
+>  };
+> =20
+> diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/t=
+i/k3-j722s.dtsi
+> index ca10c6904b69f..dd04accfc5189 100644
+> --- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+> @@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
+>  		};
+>  	};
+> =20
+> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 186 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 232 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+>  	#include "k3-am62p-j722s-common-thermal.dtsi"
+>  };
+
+[Severity: Low]
+Can dss0_vp1_clk and dss1_vp1_clk be defined once in a root block inside
+k3-am62p-j722s-common-main.dtsi instead of duplicating them in both
+k3-am62p.dtsi and k3-j722s.dtsi?
+
+Both SoC dtsi files are the only includers of
+k3-am62p-j722s-common-main.dtsi, which is the sole consumer of these
+clocks.  Other K3 main dtsi files such as k3-j722s-main.dtsi already use
+a top-level root block for shared clock nodes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-beagley-ai=
+-display-v8-0-fabb678aefee@ideasonboard.com?part=3D10
