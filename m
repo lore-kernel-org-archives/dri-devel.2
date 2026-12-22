@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BE2606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9167606A33E
 	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:47:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=03qcFWY3
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0udhnSqT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D809910E58E;
-	Tue, 22 Dec 2026 16:47:10 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E43C10E58E
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:46:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4050510EACB;
+	Tue, 22 Dec 2026 16:47:11 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A5D910E58E
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:47:05 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id DB3AE4E41A65;
- Tue, 22 Dec 2026 16:46:49 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 10500C026E3;
+ Tue, 22 Dec 2026 16:47:03 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id AE16F602E5;
- Tue, 22 Dec 2026 16:46:49 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id B3296602E5;
+ Tue, 22 Dec 2026 16:47:03 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 8209F103C1A7E; Tue, 22 Dec 2026 17:46:38 +0100 (CET)
+ with ESMTPSA id 3A80C103C1215; Tue, 22 Dec 2026 17:46:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797958003; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797958021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=vskxz+PCP503NT0D4bgKkK8nnbSgXH9H3J58x0Fp5M0=;
- b=03qcFWY3d+yXKf8kTbE4CATDp3J/7JIKjWB9o1ofj5ZutmEWUdSQ5YRJbWPED7+5aV74So
- LeucgV30tD7nCUIHeYBaGBd34McY2TPQy/BQNETzhPjyNzosk/vsnPjIVO5ss7MR7hSuVZ
- Jymgbp2tTvcVcCMCO2pV/s/3rhOZhU0YzuWROcOrTEX/wUTWZ1+t6qyrHNoA5M0MxcL08q
- Fi6ShXQckUiKQCFxloIhgTOC1l9cqlCdH9PsxV/djyx4eFAfWq5bzmmep6ct9dj/8uFlrO
- Utpp0CxoPfBRJDFJr9x6PIJzIau3gRPqC4R+egJ01MaQ64kFtuXticAsOjNJJA==
+ bh=hFBBBHWG+8yC9vvHwjI2mpflD9xavHyHyI0h91vX9io=;
+ b=0udhnSqTDpNVDwCyOdWbRPyozTUnDgQhBvNRHyuBgn7ZubLW5OEOnbd0aY/u8P1C6YPLLG
+ QWs7dMoiaParHrWcDo46bK6yliUZB8ymn+yyYzn+au2fY7dDYOihOtEEr4aKMf6h5yy/MP
+ n8UEDa7FyMyGJybNyP3/EJySk93sK5bCDWpb0EkTKm3nNSOz9W7nd5+gMusHT3W0uwegkm
+ lDwaxF4tH7bzZWTyXMSyfNZlsofB90kwaqJ40KsBT/ov1WMX9c7CgBCJB+TE5VTkZWx/d3
+ PNowrwtySwhPuW9YaLfxBVO4vi7PGhfiXzMYw15+D1sTO8wmv2/7GaHcaXwgtQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:50 +0100
-Subject: [PATCH v4 17/22] phy: cadence-torrent: allow config on an
- already-configured DP link
+Date: Tue, 22 Dec 2026 17:44:52 +0100
+Subject: [PATCH v4 19/22] phy: cadence-torrent: track current DP link bit rate
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-17-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-19-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -86,232 +85,162 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the PHY is left configured by the bootloader, the driver used to
-skip configuration requests, assume the device tree lane count, and
-power the links on with a blind delay. Allow DisplayPort links to be
-configured again and base the configuration on the actual hardware
-state instead.
+The DP link rate and SSC mode configured through phy_configure() were
+lost when the reference clock was not initialized: tp_phy_configure()
+discarded the rate request, and on resume the PHY was re-initialized at
+the maximum link rate without SSC. The link could therefore not come
+back at its previous configuration after a suspend/resume cycle.
 
-Track the already-configured state per link instead of per PHY: the
-flag moves from tp_data to tp_link, is set at probe when the common
-block is found ready, and is cleared on the first power on and on
-suspend so the usual startup path is used afterwards.
+Track the configured DP link rate in the link structure instead of only
+its maximum. max_bit_rate is renamed to bit_rate: it is still
+initialized from the cdns,max-bit-rate property at probe time, but now
+records every rate programmed through tp_dp_configure_rate(). The SSC
+mode requested by the caller is likewise recorded, unless the link uses
+an external SSC, in which case internal SSC is never enabled.
 
-When a DP link was already configured, tp_phy_init() no longer skips
-initialization entirely: the new tp_dp_find_used_lanes() recovers the
-lanes actually in use from the PHY_RESET register by examining the lane
-reset and transmitter electrical-idle bits, so configuration applies to
-the right lanes instead of assuming the device tree value.
+The new tp_dp_save_rate_cfg() helper stores this bit rate and SSC
+configuration so it is kept even when the PHY cannot be programmed yet
+because the reference clock frequency is unknown. tp_phy_configure()
+now calls it instead of ignoring the rate request in that case, and the
+configuration is applied later by tp_configure_links(), which runs both
+at probe and on resume once the reference clock is initialized, and now
+restores DP links with the stored bit rate and SSC mode instead of the
+maximum bit rate without SSC.
 
-tp_phy_configure() now processes configuration requests on
-already-configured links instead of returning early, although rate
-changes are still skipped when the reference clocks have not been
-initialized and their frequency is unknown.
+tp_dp_update_pll_freq() is simplified accordingly: it now derives the
+bit rate and SSC flag from the link structure instead of taking them as
+parameters.
 
-In tp_phy_on(), the DisplayPort start sequence is only executed when
-the link was not already configured. For PCIe and USB links, the PIPE
-clock readiness is always awaited by polling PHY_PCS_ISO_LINK_CTRL,
-even when the link was already configured. The 5ms to 10ms delay for
-the clock to stabilize is kept only for the remaining protocols, and
-only when the link was already configured.
-
-In tp_phy_off(), the PHY is not put in reset when a link still carries
-the already-configured flag: such a link was never powered on through
-the driver and is still running, so asserting the PHY reset would bring
-it down. The torrent PHY is only reset when the last powered-on link is
-powered off and no already-configured link remains.
+Since bit_rate no longer caps the configuration, tp_dp_verify_config()
+now rejects link rates above gphy->attrs.max_link_rate (the value of
+the cdns,max-bit-rate property), on top of the existing validity check.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 85 +++++++++++++++++++++----------
- 1 file changed, 59 insertions(+), 26 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 58 ++++++++++++++++++++-----------
+ 1 file changed, 37 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index cbd1de72468f..e657fdc0e1cd 100644
+index eb60ab99a678..9785c453524a 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -344,6 +344,7 @@ struct tp_link {
- 	struct phy *phy;
- 	struct reset_control *lnk_rst;
- 	enum cdns_torrent_phy_type phy_type;
-+	bool already_configured;
+@@ -348,7 +348,7 @@ struct tp_link {
  	u8 mlane;
  	u8 num_lanes;
  	u8 max_lanes;
-@@ -367,7 +368,6 @@ struct tp_data {
- 	enum cdns_torrent_ref_clk ref_clk_rate;
- 	enum cdns_torrent_ref_clk ref_clk1_rate;
+-	u16 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
++	u16 bit_rate; /* in Mb/s */
+ 	enum cdns_torrent_ssc_mode ssc_mode;
+ };
  
--	bool already_configured;
- 	bool ref_clks_initialized;
- 	u8 mask_used_lanes;
- 	u8 nb_phy_on;
-@@ -1344,6 +1344,27 @@ static int tp_dp_verify_config(const struct tp_link *link,
+@@ -1239,9 +1239,11 @@ static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
+ 			     XCVR_DIAG_HSCLK_DIV, hsclk_div_val);
+ }
+ 
+-static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
+-				  u32 bit_rate, bool ssc)
++static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link)
+ {
++	bool ssc = link->ssc_mode == INTERNAL_SSC;
++	u16 bit_rate = link->bit_rate;
++
+ 	/* DP Rate Change - VCO Output settings. */
+ 	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+ 		/* PMA common configuration 19.2MHz */
+@@ -1256,6 +1258,16 @@ static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
+ 	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->max_lanes);
+ }
+ 
++static void tp_dp_save_rate_cfg(struct tp_link *link, const struct phy_configure_opts_dp *dp)
++{
++	/* If spread spectrum clock (SSC) is external, do not enable internal SSC */
++	if (link->ssc_mode != EXTERNAL_SSC)
++		link->ssc_mode = dp->ssc ? INTERNAL_SSC : NO_SSC;
++
++	/* Save new link rate */
++	link->bit_rate = dp->link_rate;
++}
++
+ /*
+  * Perform register operations related to setting link rate, once powerstate is
+  * set and PLL disable request was processed.
+@@ -1296,12 +1308,9 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ 	}
+ 	ndelay(200);
+ 
+-	/* If spread spectrum clock (SSC) is external, do not enable internal SSC */
+-	if (link->ssc_mode != EXTERNAL_SSC)
+-		link->ssc_mode = dp->ssc ? INTERNAL_SSC : NO_SSC;
+-
+ 	/* Reconfigure registers associated with link rate */
+-	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, link->ssc_mode == INTERNAL_SSC);
++	tp_dp_save_rate_cfg(link, dp);
++	tp_dp_update_pll_freq(tp_data, link);
  	return 0;
  }
  
-+static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struct tp_link *link)
-+{
-+	u32 mlane = link->mlane;
-+	u32 used_lanes_mask;
-+	u32 all_lane_mask;
-+	u32 value;
-+
-+	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
-+	value = tp_reg_dptx_read(tp_data, PHY_RESET);
-+
-+	/* only keep the lanes not in reset */
-+	used_lanes_mask = value & all_lane_mask;
-+
-+	/* only keep the lanes with Tx differential output not into electrical idle */
-+	used_lanes_mask &= (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_mask;
-+
-+	/* update the number of used lanes */
-+	used_lanes_mask >>= mlane;
-+	link->num_lanes = __ffs(~used_lanes_mask);
-+}
-+
- /* Configure lane count as required. */
- static void tp_dp_set_lanes(const struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
+@@ -1311,6 +1320,9 @@ static int tp_dp_verify_config(const struct tp_link *link,
  {
-@@ -1500,9 +1521,6 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- 
- 	guard(mutex)(&tp_data->lock);
- 
--	if (tp_data->already_configured)
--		return 0;
--
- 	if (link->phy_type != TYPE_DP)
- 		return -EINVAL;
- 
-@@ -1572,17 +1590,13 @@ static int tp_phy_on(struct phy *phy)
- 		goto reset_link;
+ 	/* If changing link rate was required, verify it's supported. */
+ 	if (dp->set_rate) {
++		if (dp->link_rate > link->phy->attrs.max_link_rate)
++			return -EINVAL;
++
+ 		if (!tp_dp_is_valid_bit_rate(dp->link_rate))
+ 			return -EINVAL;
+ 	}
+@@ -1539,17 +1551,22 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+ 		run_needed = true;
  	}
  
--	if (tp_data->already_configured) {
--		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
--		usleep_range(5000, 10000);
--		goto started;
--	}
--
- 	if (link->phy_type == TYPE_DP) {
--		ret = tp_dp_run(tp_data, link);
--		if (ret < 0) {
--			dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
--			goto reset_link;
-+		if (!link->already_configured) {
-+			ret = tp_dp_run(tp_data, link);
-+			if (ret < 0) {
-+				dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
-+				goto reset_link;
+-	/*
+-	 * ignore rate configuration if the reference clock frequency is unknown
+-	 * since the clock was not initialized
+-	 */
+-	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
+-		ret = tp_dp_set_rate(tp_data, link, &opts->dp);
+-		if (ret) {
+-			dev_err(&phy->dev, "Set rate failed\n");
+-			return ret;
++	if (opts->dp.set_rate) {
++		/*
++		 * Ignore rate configuration if the reference clock frequency is unknown
++		 * since the clock was not initialized
++		 */
++		if (tp_data->ref_clks_initialized) {
++			ret = tp_dp_set_rate(tp_data, link, &opts->dp);
++			if (ret) {
++				dev_err(&phy->dev, "Set rate failed\n");
++				return ret;
 +			}
++			run_needed = true;
++		} else {
++			/* Save configuration to be able to restore it on resume */
++			tp_dp_save_rate_cfg(link, &opts->dp);
  		}
- 	} else if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
- 		const struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
-@@ -1594,9 +1608,13 @@ static int tp_phy_on(struct phy *phy)
- 			dev_err(tp_data->dev, "Timeout waiting for PHY status ready\n");
- 			goto reset_link;
- 		}
-+	} else if (link->already_configured) {
-+		/* Give 5ms to 10ms delay for the clock to be stable */
-+		usleep_range(5000, 10000);
+-		run_needed = true;
  	}
  
--started:
-+	/* After the first power on, use the normal startup path */
-+	link->already_configured = false;
- 	tp_data->nb_phy_on++;
- 	goto done;
+ 	if (opts->dp.set_voltages)
+@@ -2409,8 +2426,7 @@ static int tp_configure_links(struct tp_data *tp_data)
+ 		struct tp_link *link = &tp_data->links[i];
  
-@@ -1610,6 +1628,15 @@ static int tp_phy_on(struct phy *phy)
- 	return ret;
- }
- 
-+static bool has_already_configured_link(const struct tp_data *tp_data)
-+{
-+	for (u8 i = 0; i < tp_data->nb_links; ++i) {
-+		if (tp_data->links[i].already_configured)
-+			return true;
-+	}
-+	return false;
-+}
-+
- static int tp_phy_off(struct phy *phy)
- {
- 	struct tp_link *link = phy_get_drvdata(phy);
-@@ -1622,7 +1649,7 @@ static int tp_phy_off(struct phy *phy)
- 	if (ret)
- 		return ret;
- 
--	if (tp_data->nb_phy_on == 1) {
-+	if (tp_data->nb_phy_on == 1 && !has_already_configured_link(tp_data)) {
- 		ret = reset_control_assert(tp_data->phy_rst);
- 		if (ret)
- 			return ret;
-@@ -1640,11 +1667,12 @@ static int tp_phy_init(struct phy *phy)
- 
- 	guard(mutex)(&tp_data->lock);
- 
--	if (tp_data->already_configured)
--		return 0;
--
--	if (link->phy_type == TYPE_DP)
--		ret = tp_dp_phy_init(tp_data, link);
-+	if (link->phy_type == TYPE_DP) {
-+		if (link->already_configured)
-+			tp_dp_find_used_lanes(tp_data, link);
-+		else
-+			ret = tp_dp_phy_init(tp_data, link);
-+	}
- 
- 	return ret;
- }
-@@ -2734,6 +2762,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	struct phy_provider *phy_provider;
- 	const struct cdns_torrent_data *data;
- 	struct device_node *child = NULL;
-+	bool already_configured;
- 	int ret;
- 
- 	/* Get init data for this PHY */
-@@ -2801,8 +2830,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto cleanup;
- 
--	tp_data->already_configured = tp_is_already_configured(tp_data);
--	if (!tp_data->already_configured) {
-+	already_configured = tp_is_already_configured(tp_data);
-+	if (!already_configured) {
- 		ret = tp_ref_clks_init(tp_data);
- 		if (ret)
- 			goto cleanup;
-@@ -2822,6 +2851,10 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 		ret = tp_configure_links(tp_data);
- 		if (ret)
- 			goto cleanup;
-+	} else {
-+		dev_dbg(dev, "already configured\n");
-+		for (u8 i = 0; i < tp_data->nb_links; i++)
-+			tp_data->links[i].already_configured = true;
+ 		if (link->phy_type == TYPE_DP)
+-			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate,
+-					      link->ssc_mode == INTERNAL_SSC);
++			tp_dp_update_pll_freq(tp_data, link);
  	}
  
- 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-@@ -3046,12 +3079,12 @@ static int tp_suspend_noirq(struct device *dev)
- 
- 	reset_control_assert(tp_data->phy_rst);
- 	reset_control_assert(tp_data->apb_rst);
--	for (i = 0; i < tp_data->nb_links; i++)
-+	for (i = 0; i < tp_data->nb_links; i++) {
- 		reset_control_assert(tp_data->links[i].lnk_rst);
-+		tp_data->links[i].already_configured = false;
-+	}
- 
--	tp_data->already_configured = false;
- 	tp_ref_clks_uninit(tp_data);
--
  	return 0;
- }
+@@ -2716,7 +2732,7 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+ 			return -EINVAL;
+ 		}
  
+-		link->max_bit_rate = max_bit_rate;
++		link->bit_rate = max_bit_rate;
+ 		gphy->attrs.bus_width = num_lanes;
+ 		gphy->attrs.max_link_rate = max_bit_rate;
+ 		gphy->attrs.mode = PHY_MODE_DP;
 
 -- 
 2.56.1
