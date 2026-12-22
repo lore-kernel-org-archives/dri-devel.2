@@ -2,44 +2,143 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7808B606A334
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620FD606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th8lCZl7
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=YFHZThY2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BDCA610E9F5;
-	Tue, 22 Dec 2026 12:59:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B3AED10E9F5
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6C83744E42;
- Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD1A1F000D9;
- Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797944361;
- bh=CM5/Hin8HwaRN7oiQOQKie3FcuROXTzc/5CJPpZNTSU=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Th8lCZl76G4ViVYvVCzG/6dMAoJcx+65ztiJgD3m7Tz1XdZYhzAr8MPOBCT7sTxUm
- UZ4LOY0pGWusBHaW6ezKHGkstiQe8Bxe69e9GGFMOYaZvwGvy7lf7l+RjPeIVm/T07
- QJIXY8nqTuSZQGdHKXIM7BDNei+ikxqE17oOzlgCIdGbeS0Muh7TF1kcaTNH+6GX8n
- 5D1vh4on4LtbIQaN0hUSwTgSdB1suUh6NPezAtH3LtsM1qUGbFQhg3Q0+g9Rh2kMxX
- 5yQ8EnDHqICeVTXGE8roK4Pwakx/tU7+py6fPJa28Wct2VE1NgFfdGoJn2aoDOjN0S
- 3hL3u5zjmDrrQ==
-Message-ID: <sashiko-outbox-284332@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 09/09] iommu: rockchip: Keep RK3568 NPU IOMMU page
- tables below 4 GiB
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222123341.89205-10-midgy971@gmail.com>
-References: <20261222123341.89205-1-midgy971@gmail.com>
- <20261222123341.89205-10-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id B62B410FAB3;
+	Tue, 22 Dec 2026 13:00:26 +0000 (UTC)
+Received: from LO2P265CU024.outbound.protection.outlook.com
+ (mail-uksouthazon11021117.outbound.protection.outlook.com [52.101.95.117])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8348110FAC6
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:00:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cVmgy147sZOxIFiiZ3lZWhGWlKvDrF4kKT2r7Y+bLcoo1jWDQL3XyI6ABBPBlepK07G8u0NjfId3wHM9dw4oRvVGu6elvPUJJoqfYZME0OGWKADkCiWttQ7/j3FhMEYt7dqI0fRYM1vBPme/ehoF7Beqps2MkdIAFp8waMrkwm6jfSB2SFDOtflwNjp0Jq/RbPtEI5oQL49qlE0i1cz+oVL+0nU2jDSC6wMNBP8NI7Jb8z2RU7XnYn3dFn6E/ExkgsnEUbCtPBNEwNI2U7Ad2K6ZA1pMQS6YDMszmxicDPhrhoe6BQMXqgmcoR+KfBFK49GBW/tiC3wOo8QPEogPaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6YEQSXNHVH4w7oK0ewATC+fQCVG7QJn9oWhfk3x8veo=;
+ b=w9wa5JCe60gh3rZhiVG8xzWOk6LycTBO+L5MqSiPpRTXZCwiQ2iXbskFuVUJikjmojDm+iVlg/YNO/v5YinQisx1tOjtbLGeajbB/FLTkAB2B90QYSj47PqnVGXipz436iTSh9cM0UzPe8UvNDJHRCh9Bnan/+zk1N/RZyacZey8T+tAQsL/mmwImFHpS3XFdWeQn6MY9S/smJaH52Sl1Yr7+nLjWLS0GnfCJ4wZFtzZn8m7HQ6F8i7uYq8J3aUFDg3r7gHDED79m04WIIJYgDWKgLtXGzSLUoC5oLxxn241iKJcIBZyg0n/ekBi02kB6q1+FufaDqgxOsj3nabqqQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6YEQSXNHVH4w7oK0ewATC+fQCVG7QJn9oWhfk3x8veo=;
+ b=YFHZThY20YyZNbfdFgcnMqazGWGy7az+aulO2JtR+ipWkaPJ7ULzfL69yeKZjiyS5p614Jfms3wvrM1fH6gAvP12fWwlYm5if3p4GKhG5QrQmXHh7cs+DNXiHbVOFTKGDun1ycUmXZyPFE+Rew2YXP18+royg2wiWrV6B9ifaog=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOVP265MB8599.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4a7::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 13:00:11 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 13:00:11 +0000
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 13:00:10 +0000
+Message-Id: <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
+Cc: <rust-for-linux@vger.kernel.org>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <rcu@vger.kernel.org>
+Subject: Re: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
+From: "Gary Guo" <gary@garyguo.net>
+To: "Philipp Stanner" <phasta@kernel.org>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Sumit Semwal"
+ <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, "Matthew Brost" <matthew.brost@intel.com>,
+ "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Paul E. McKenney" <paulmck@kernel.org>, "Frederic Weisbecker"
+ <frederic@kernel.org>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
+ "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
+ <josh@joshtriplett.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
+ "Zqiang" <qiang.zhang@linux.dev>, "Lyude Paul" <lyude@redhat.com>, "Joel
+ Fernandes (NVIDIA)" <joel@joelfernandes.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>
+X-Mailer: aerc 0.22.0
+References: <20261222101534.620641-2-phasta@kernel.org>
+ <20261222101534.620641-6-phasta@kernel.org>
+In-Reply-To: <20261222101534.620641-6-phasta@kernel.org>
+X-ClientProxiedBy: LO4P265CA0302.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:391::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:59:20 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8599:EE_
+X-MS-Office365-Filtering-Correlation-Id: b403d448-a513-43e7-f902-08df602b836a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|7416014|376014|1800799024|10070799003|366016|18002099003|22082099003|921020|261102123227099003|261022105027099003|261026121527099003|10067099003|261026140227099003|261021121427099003|261028144727099003|261009223027099003|261021123027099003|6133799003|5023799004|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: 6KGTdgI5xRFpsp6mCUPvKONO6dqQ9FqBS7IODgsKswaMZYlIQ+lQdiPQWNVd0kX43CugRgovVnX1lY6BTbzrn9i9cgM24hONsC8tjcs84+YOS0j69S5+itiI0RvzuDXaVtttviZPxmhNTUiOAMOCPTt19Ncs/58PgA+UeMWbzxfRXSdJ6343QCOLwM/HyHl0wBO2gx0kYu9j+SKqiaG/xqaVel+3hp1B7tgAb3vx0BE8/s3iK2PDiKmkimBUsmmH4XM87y0BUw/wLGl/6j/FKVbcmtQF3C/pVFrWe07AdY6DhWQ/qtJAkAauvDqjAlV7meij3MHDiSHNubDJoFi9aMRnD6ig/06kkkqHk1vXN9t65onfw0aHd3C5XEUukNGxUm1MiYpo6/PvQgkEV0ENn7hvunrJjBW02KiHOBsvFTJGM4i79VEykVO+AZP6XcZwQeYBllYRc7BnruLT3JO4Pljc9YGvQn0GKHIub82PEShim+8A3gVmXN63N/bSw4BhqOuvGelKSt7htNnVjDq40cnbRYW8Lc98BCRxcHQ8zrfOQwgNLrj+e71N1vSjkTCmc2qGfJleBko16Hg/Ua01UTGf2FpJe3Qa5ItPHwtxNSlvzuwv0n8KU4TNIaYkcWfzyzmCdjwezg/LvZHqcgtZuzraAML+oFcbYH+FRDLSpOLgsaTLc8eFEF0DYYUyaW6w3CEv8ToIKKdpBwY/2VI8Vw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(10070799003)(366016)(18002099003)(22082099003)(921020)(261102123227099003)(261022105027099003)(261026121527099003)(10067099003)(261026140227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(6133799003)(5023799004)(56012099006)(4143699003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WFNobVZBZmsrV3h1MEUvWjU3akxlbFBPQ1I3V3J4NS9UUENIYVhOTml3RnlB?=
+ =?utf-8?B?cXBBTmZpdEFYK091ZXhXeVFIL1g0SHA2YWFRcE9tdlYrb2gvTi90d2xIejZn?=
+ =?utf-8?B?b29ta09ja0tGejZ6bGx1QnNNM2wxSW9KMlR1U2hwRGFlNnJaV3FhdVNNSTcw?=
+ =?utf-8?B?UUpxcllGNlJzNDc3a3JYMHB6MWFlRnlSM3hnY0d5RHpYZzFUVU5WZ0I5VDNC?=
+ =?utf-8?B?SE9HZitKS1hyU09XMURFV0tRa2VyS2NTcS83V0RGTjZqSnZYSDMyQm10RTZF?=
+ =?utf-8?B?ZWJYTmFENjVsZXJ4MkM1U2pYVUN6cE0vYXBNTy9McEd0cXB3ZDJ1STNhZzA3?=
+ =?utf-8?B?bEFXeW1MOEFDSURQZUhSNFk1TDZKZ0NYc09mWmw5OS9ORFE5Tkdid2plRUxC?=
+ =?utf-8?B?SCtLN2l6cnl3UHpBVXd4S1VqWURSbDJuNXBEajQ1Sm1ieWlMeHdLcFJpdldS?=
+ =?utf-8?B?RlpRK2JjUlVWdktHMjFmYnNqc3VBNWVkbjQxRUgxamR4S2RUUFRCL1JkTzgx?=
+ =?utf-8?B?eE9mS2NEQVNlVFU5N1J0S0ZTTXFWME11R3FaR2V3aXpsR2FMNjhORnV2MSta?=
+ =?utf-8?B?RHRrZnJCK2E5UnZxK1dXZjFUb25kNlFSWGtWZXRjL3RCZ25CZUxZUDZrdVU5?=
+ =?utf-8?B?cVpFeENHOXlhU2w1TmZ2SGxJY3lkalNlRDlLa1htWjZPNHpzeFhGVG93STdx?=
+ =?utf-8?B?eEoxcHM4YS82bDVrWlhwdEZjUEVXTkZLN1NRMzlpeHhoRGtJd0tNVGdIZ2JW?=
+ =?utf-8?B?aXc3YXlXR1RXTmNMZ2xZSFNLNitGWC9aNnBLNUhaUTRUcWIvcGI1MG41NFpv?=
+ =?utf-8?B?MGQxOFFDWTBDV2phcUhoSEcvZktBa0drWllNMlBFdHZISUZHWXdKalg2RjYv?=
+ =?utf-8?B?bnZSU3kwOHMrSEhWZmo1NFFjdFpKbkx2Y0svOExmbXpJOUFTNlh1ZDVyUVMy?=
+ =?utf-8?B?ZUhVTmZsSmxKMXM3MTN0c2swVHZtSkJydEs4VUVsbjBMd1I2VzRxNzhUZ1Q1?=
+ =?utf-8?B?K2hPcWN2TFI2cjZFSTY1QWs1QlJQbHkxS3B2SDg1VUdrdW5oMU1DWWoyWld6?=
+ =?utf-8?B?UGZpVGFvOFRDNEIrWDdQQkVZU3ExTnFkeUszUUNNTHpLQ1BWUmczZ2V0YjZ2?=
+ =?utf-8?B?NlRYWlJWRkhjSVdPSTlBZGpIQ1VNOVl4WW9Cb2xlYWR1WHpkT01GY2xkN1Ba?=
+ =?utf-8?B?NkovYTZuV2FHbkNyd1FBUFdmZFlGdkdPNTBGVGowMzl1cU9QS1k5eGpNNTNR?=
+ =?utf-8?B?ZlZvWlFyOXFsV0NPT29NREN3Q1V6WHBuZEVJMGpxTUs4Ykhna1NKd3dmK3Fn?=
+ =?utf-8?B?dGIySXM1cU0zNTQwWG9oci9tZW96cGdaaDl2Z0VVTkM0YzBVR0pQczNGdEdD?=
+ =?utf-8?B?NVVZRXZiTzhVZmtHOTl4RkFOaEJZMUU3Ty9CSVdNL0UwZm5XbXVGRXVHZWRN?=
+ =?utf-8?B?SUlnMjlvUXBydm45MWpXaGZEVU9UQk5lam44clFFYjkyTitiOThpTzhzV0M0?=
+ =?utf-8?B?WVA2WTdhRVFMdUlld1d4cHdHVTByVDk2QjZ4U2NYa3dnTloxblN1QmJPd3gy?=
+ =?utf-8?B?R3QrMVBtR2hHaFV2aGNHWDNuY0VLRlFKNVJCZThhY29raXppMGloKzFYZDFu?=
+ =?utf-8?B?MDZTRG1PS0N6V20zRytBalg4RnRaQ1Y4VGtBeUxIeXdvWUVFWGxHNEVGOWhM?=
+ =?utf-8?B?L1l2YUlBYTlOU09hR1lSY3pHRlVZUFNraHVHZW52Ny90OUlWT0h4T1Ztb3Jo?=
+ =?utf-8?B?VXhOUTM3UGVNQVpTeVRCYkI4ajZSNkg1Kzd4RVJGeDRqQ3VCdnd3WkpoNmNZ?=
+ =?utf-8?B?NkZRbnh5NTNaVVdvQ3lVTnZTQWo1YlE1eEJ0QytHWWpudnlIa0xnUWpmcUNn?=
+ =?utf-8?B?VGczanRRM1BHeEFjYVQxc0srOWhlZkxSVVJ0TktHdWVsSVYyeGNFMm5kSFZr?=
+ =?utf-8?B?am5HTHZEaFZSakJ1UWhmWnBIVStVVGptWEVmb1JuT205cmszOFgvalJIdHdJ?=
+ =?utf-8?B?Ym4rL09UVXVzcDdLby9pK1Irbmdjc2loSzdBZ094b1l3TjYxV0pGVjgvVFNv?=
+ =?utf-8?B?ZlJOZGNlQ3F1RXg2UkVKL1o2S2N3dGYvajZqZDJwbXl0eGdQS0xvZDhyZERH?=
+ =?utf-8?B?dXpJQVhxVnFJN1JsbVQ1ZWRMc0RTTEE1Q2dzbmNndTBnYVc2UTJpUU03eHc2?=
+ =?utf-8?B?VnZhVW9ucFBEaGNMMFdUR3BYWXhaQjh2bUJqUFgrdkhrSXY2YjBCVnpVbFR1?=
+ =?utf-8?B?NkdYREFFUThWbzNOMmp5Mkx3SURvZk81Rnp5Rjd0N0w5YmUzVCtXR1pBNmc3?=
+ =?utf-8?B?SHRUb2U4ZHVEYlV3d0xub2huS0VPaUlVZVJNQlFnNUpjZUx5NjQzZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: b403d448-a513-43e7-f902-08df602b836a
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 13:00:11.5531 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8K2P5bZfpz/D4Oums0bx4Op3Mda6DmmCW3743eLC/8UG7cZguZlT/OKtCMSBsmU6Sxvi3BTw9nvHVZZEhxRH+g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8599
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,183 +149,96 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] iommu: rockchip: GFP_DMA32 without ZONE_DMA32 causes SWIOTLB
-  PT corruption
-- [Medium] iommu: rockchip: 40-bit rk_mk_pte_v2() conflicts with RK3568
-  32-bit PA limit
-- [Low] iommu: rockchip: undocumented rockchip,rk3568-npu-iommu DT
-  compatible
-- [Low] iommu: rockchip: inaccurate Fixes: 2a7e6400f72b trailer and
-  backport hazard
-- [Low] iommu: rockchip: redundant RK3576/RK3588 match entries and stale
-  rationale
---
-
-commit b5026c767142f168718b22d858138af41915455f
-Author: Midgy BALON <midgy971@gmail.com>
-
-> iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+On Tue Dec 22, 2026 at 10:15 AM GMT, Philipp Stanner wrote:
+> The original design for DmaFence intended to comply as strictly as
+> possible with the "dma_fence contract", which, according to some, says
+> that a fence must only be signaled once. Thus, the implementation was
+> made so that a DriverFence drops on signal.
 >
-> On RK3568 only the NPU and ISP MMUs (an earlier v1.0 revision, DT
-> compatible rockchip,rk3568-npu-iommu) have page walkers that fetch the
-> DTE/PT through a 32-bit bus, so their page tables must live below
-> 4 GiB; with the generic v2 ops (no GFP_DMA32) they are allocated above
-> 4 GiB on boards with more than 4 GiB of RAM and the first translation
-> faults (BUS_ERROR).  The PTEs can still carry a 40-bit PA, so only the
-> table allocation and the DMA mask need constraining.
+> While extending JobQueue's capabilities, it was discovered that this
+> characteristic causes - unnecessary - trouble: fence-data must be
+> dropped in an RCU-deferred manner because the C backend demands that.
+> However, fences are often signaled in atomic context (e.g., interrupt
+> handler) where you don't want to drop, but signal as quickly as
+> possible.
 >
-> The v2 MMUs behind rockchip,rk3568-iommu (VOP, VPU, ...) support 40-bit
-> DTE/PT addresses and keep working above 4 GiB (verified with Fluster
-> video decode on an 8 GiB RK3568, per Jonas Karlman; confirmed by Chaoyi
-> Chen @ Rockchip), so rockchip,rk3568-iommu stays on the plain v2 ops.
+> Actually, there is no real hard reason to enforce that a fence can only
+> get signaled once, because the C backend is robust against multiple
+> signal attempts.
 >
-> Select the ops through the match table instead of overriding them in
-> probe: the RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a
-> fallback compatible, so an of_device_is_compatible() check in probe
-> would downgrade those SoCs too.  List "rockchip,rk3576-iommu",
-> "rockchip,rk3588-iommu" and "rockchip,rk3568-iommu" explicitly (plain
-> v2 ops) alongside the new "rockchip,rk3568-npu-iommu" (GFP_DMA32 and a
-> 32-bit DMA mask): of_match_device() picks the highest-specificity
-> compatible, so each IOMMU revision gets the right ops.
+> What is decisive is that a) all fences signal and b) they only drop no
+> earlier than 1 RCU grace period after signaling.
 >
-> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available=
- memory for IOMMU v2")
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-
-[Severity: Low]
-Should this carry Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables fr=
-om
-all available memory for IOMMU v2")?
-
-That commit only changed iommu_data_ops_v2 for rockchip,rk3568-iommu, which
-this patch leaves untouched while adding a new compatible.  More importantl=
-y,
-probing two different rk_iommu_ops on the same SoC depends on per-device
-iommu->rk_ops from 414cb6f3ac62 ("iommu/rockchip: Drop global rk_ops in fav=
-or
-of per-device ops"); backporting this to older kernels triggers
-WARN_ON(rk_ops !=3D ops) and fails probe with -EINVAL.
-
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
-u.c
-> index 1fa3110b142ad..0f982923db82a 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -1370,13 +1370,47 @@ static struct rk_iommu_ops iommu_data_ops_v2 =3D {
->  	.gfp_flags =3D 0,
->  };
+> Don't drop a DriverFence on signal().
+>
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> ---
+>  rust/kernel/dma_buf/dma_fence.rs | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
+>
+> diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_f=
+ence.rs
+> index 755b089c8610..d70cfcea94bb 100644
+> --- a/rust/kernel/dma_buf/dma_fence.rs
+> +++ b/rust/kernel/dma_buf/dma_fence.rs
+> @@ -822,7 +822,7 @@ pub fn as_fence(&self) -> &Fence {
+>      }
 > =20
-> +/*
-> + * RK3568 NPU/ISP MMU (v1.0 revision): the page walkers fetch the DTE/PT
-> + * through a 32-bit bus, so the page tables must live below 4 GiB
-> + * (GFP_DMA32) and the DMA mask is kept at 32 bits for the same reason.
-> + * The PTEs themselves can still carry a 40-bit PA (see rk_mk_pte_v2).
-> + * The v2 MMUs (rockchip,rk3568-iommu, e.g. VOP/VPU) support 40-bit
-> + * DTE/PT and stay on the plain v2 ops.
-> + */
-> +static const struct rk_iommu_ops iommu_data_ops_v2_rk3568_npu =3D {
-> +	.pt_address =3D &rk_dte_pt_address_v2,
-> +	.mk_dtentries =3D &rk_mk_dte_v2,
-> +	.mk_ptentries =3D &rk_mk_pte_v2,
+>      /// Signal the fence. This will invoke all registered callbacks.
+> -    pub fn signal(self, res: Result) {
+> +    pub fn signal(&self, res: Result) {
 
-[Severity: Medium]
-Can rk_mk_pte_v2() silently alias DMA above 4 GiB into low memory here?
+I think Sashiko's comment is somewhat valid here.
 
-The comment claims these PTEs can carry a 40-bit PA, contradicting commit
-"accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs" in
-this series, which states that RK3568 NPU fetches through the IOMMU truncate
-physical addresses above 4 GiB.
+If we only care about not dropping, then this could be `&mut self`? All exi=
+sting
+code, by owning the value, would be able to use get a `&mut self` (maybe ne=
+ed
+adding `mut` keyword to bindings if necessary).
 
-Neither __iommu_map_domain_pgtbl() nor rk_iommu_map_iova() rejects
-paddr >=3D 4 GiB, and dma-iommu clients such as the RK3568 ISP allocate pag=
-es
-above 4 GiB via __iommu_dma_alloc_pages().  If the v1.0 MMU or its 32-bit
-bus drops the upper bits, those mappings alias into low 4 GiB memory.
+Even if fence internally make use of the lokc, `&mut` still capture the cor=
+rect
+semantic meaning.
 
-Should rk_iommu_map_iova() reject physical addresses above 4 GiB here, and
-the comment be reconciled with rocket_gem.c?
+Best,
+Gary
 
-> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
-> +	.gfp_flags =3D GFP_DMA32,
-> +};
+>          let fence =3D self.as_fence().lock();
+> =20
+>          // SAFETY: `fence` is valid because `self` is valid. The lock mu=
+st be
+> @@ -833,14 +833,15 @@ pub fn signal(self, res: Result) {
+>                  // must not have been signaled yet, which we check direc=
+tly above.
+>                  unsafe { bindings::dma_fence_set_error(fence.as_raw(), e=
+rr.to_errno()) };
+>              }
+> +
+> +            // SAFETY: `self.data` is valid because `self` is valid.
+> +            let fctx =3D unsafe { self.data.as_ref().fctx };
+> +            let _ =3D fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed)=
+;
+> +
+>              // SAFETY: `fence` is valid because `self` is valid. The loc=
+k must
+>              // be held, which we acquired above.
+>              unsafe { bindings::dma_fence_signal_locked(fence.as_raw()) }=
+;
+>          }
+> -
+> -        // SAFETY: `self.data` is valid because `self` is valid.
+> -        let fctx =3D unsafe { self.data.as_ref().fctx };
+> -        let _ =3D fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed);
+>      }
+>  }
+> =20
 
-[Severity: Medium]
-Can hardcoding GFP_DMA32 with a 32-bit DMA mask corrupt page tables when
-CONFIG_ZONE_DMA32 is disabled (or under swiotlb=3Dforce)?
 
-Without CONFIG_ZONE_DMA32, GFP_DMA32 falls back to ZONE_NORMAL and
-rk_dte_get_page_table() can allocate a page table above 4 GiB.  Because
-dma_bit_mask is 32 bits, dma_map_single() bounces it through swiotlb_map()
-and returns a bounce slot address instead of virt_to_phys(page_table).
-
-rk_dte_get_page_table() then stores that slot in the DTE and returns its
-virtual address.  rk_table_flush() syncs from the untouched zeroed original
-page and wipes out the PTEs, and rk_iommu_domain_free() later passes the
-SWIOTLB slot address to iommu_free_pages(), leaking the original page.
-
-Falling back to GFP_DMA when ZONE_DMA32 is absent (as in rocket_gem.c) or
-requiring ZONE_DMA32 would avoid bouncing page tables through SWIOTLB.
-
->  static const struct of_device_id rk_iommu_dt_ids[] =3D {
->  	{	.compatible =3D "rockchip,iommu",
->  		.data =3D &iommu_data_ops_v1,
->  	},
-> +	/*
-> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
-> +	 * compatible.  of_match_device() picks the highest-specificity
-> +	 * match, so listing the SoC-specific compatibles explicitly keeps
-> +	 * them (and rockchip,rk3568-iommu itself, the v2 revision used by
-> +	 * VOP/VPU/...) on the plain v2 ops.  Only the NPU/ISP MMUs
-> +	 * (rockchip,rk3568-npu-iommu, v1.0 revision) have the 32-bit
-> +	 * DTE/PT fetch limit and get the constrained ops.
-> +	 */
-> +	{	.compatible =3D "rockchip,rk3576-iommu",
-> +		.data =3D &iommu_data_ops_v2,
-> +	},
-> +	{	.compatible =3D "rockchip,rk3588-iommu",
-> +		.data =3D &iommu_data_ops_v2,
-> +	},
->  	{	.compatible =3D "rockchip,rk3568-iommu",
->  		.data =3D &iommu_data_ops_v2,
->  	},
-
-[Severity: Low]
-Are the rockchip,rk3576-iommu and rockchip,rk3588-iommu entries redundant
-here?
-
-Both map to iommu_data_ops_v2, which is already what rockchip,rk3568-iommu
-selects.  Since all in-tree RK3576 and RK3588 IOMMU nodes fall back to
-rockchip,rk3568-iommu (and none list rockchip,rk3568-npu-iommu), they
-already get iommu_data_ops_v2 without these entries or the comment rational=
-e.
-
-> +	{	.compatible =3D "rockchip,rk3568-npu-iommu",
-> +		.data =3D &iommu_data_ops_v2_rk3568_npu,
-> +	},
-
-[Severity: Low]
-Should rockchip,rk3568-npu-iommu be documented in
-Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml?
-
-That binding only allows rockchip,iommu, rockchip,rk3568-iommu, and
-rockchip,rk3576/rk3588-iommu with a rockchip,rk3568-iommu fallback, so any
-DTS using this string will fail dtbs_check.
-
-Documenting it would also clarify whether rockchip,rk3568-npu-iommu must
-stand alone without a rockchip,rk3568-iommu fallback and whether it covers
-the ISP MMU as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123341.8920=
-5-1-midgy971@gmail.com?part=3D9
