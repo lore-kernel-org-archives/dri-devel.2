@@ -2,45 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E67606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2D4606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deM1xU6y
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qt0WwIgb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9052610E5F6;
-	Tue, 22 Dec 2026 18:47:09 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45E7A10E5F6;
- Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 004764382B;
- Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AD81F000DA;
- Tue, 22 Dec 2026 18:47:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797965222;
- bh=nrBrBvEZu8jY9RdicgHJhwuPCqGtFZrYbKgYc9RAdPk=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=deM1xU6yK0FYXGu7QxkXEK1jI3rZAliYBjxpxtpM0Dk6E669qTpBkH5a4LsO2n7WW
- CxROMuYeKeQP3tsXgM010BqGkfxG0WpXYBQB6nZVOALg2/G8BvyV3c0mSzn1DpTcxo
- do3zZ589ldKfJi0dLzJHTJIS8RgG0DUoY+jyc2SGsdlGLgNIWxLuiqF7CiPkRNyJUC
- LfYTRBhHjJxphVkPXDLq7K9jS1mUQ3VQZoSq5RvKvHWm/8ProqnfCx+p7VNZVeXzVW
- 1kBwI5p9Id4mgThWnEskRM0a3i0S1hdmxRD+rBk663TO+BbUOmKBO2U8NvzmJyu2tQ
- PqYlO5Gu2grkg==
-Message-ID: <sashiko-outbox-284843@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/20] drm/i915/alpm: Program LTTPR count for DP 2.1
- ALPM
-To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222183110.3466923-15-animesh.manna@intel.com>
-References: <20261222183110.3466923-1-animesh.manna@intel.com>
- <20261222183110.3466923-15-animesh.manna@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 887B510FBF8;
+	Tue, 22 Dec 2026 18:48:58 +0000 (UTC)
+Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch
+ [109.224.244.122])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D922110FBF8
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 18:48:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797965330; x=1798224530;
+ bh=fZQ/uwOez7FaG9uYvhse5+MZJjIRvNxfz+hbtxGBDJw=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=qt0WwIgbaYx6dl+vV0NIflB6U4CbZlSTF1heAWmhbJ7bnL1erGwAWK6h8LfczQ9Rj
+ 0qwTMVpLbuIVnNd7uf7Up7SdYmCyL1KEdJnoJIPC6UNNJFF3hdbDM4DHALG/oQ39yz
+ F2HXL0J7ViULys0VAi6Uvw7tMe74iDDSkT79BHFWQLAWSw1idFJ0AJdiHVUbMUykXf
+ UCuO7+FsoNpHXZsbZKl8tLA6AmqOk0mFixiOh3PDU45+Cqolg8PI+b8ppxq54+bWYB
+ oiQ/9PC2FqsraKvxWBT6C/Jd+x7ikEY6R2PS/EWOOOS/bXBAaPdVqKXyNRhG7vwh6z
+ 54igr5qJWI5lA==
+Date: Tue, 22 Dec 2026 18:48:44 +0000
+To: yaolu@kylinos.cn
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: harry.wentland@amd.com, sunpeng.li@amd.com, alexander.deucher@amd.com,
+ christian.koenig@amd.com, siqueira@igalia.com, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/amd/display: Fix dm i2c adapter lifetime on
+ teardown
+Message-ID: <8A-eyMHUFadmZ4JfX95A88X9VphuV0jVtYGoExsQN5nFSHF9qojpZgryvbZSYN9vCQy_TfH0r5Ettbbs7Ro1OMQ-kJOjsNE5Py67YzJwIw0=@protonmail.com>
+In-Reply-To: <20261111021925.63610-1-yaolu@kylinos.cn>
+References: <20261110070204.307887-1-yaolu@kylinos.cn>
+ <20261111021925.63610-1-yaolu@kylinos.cn>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: acb0edc4d6773308a68b9d5944f880246484284d
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:47:02 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,77 +53,67 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915: intel_dp_update_lttpr_count() writes zero or stale
-  LTTPR count
---
+Hi Lu Yao,
 
-commit bd54c888fb60b67f696297d1179e58d1a5c58332
-Author: Animesh Manna <animesh.manna@intel.com>
+I tested this on amd-staging-drm-next (e7b61e848adb) in KUnit with
+KASAN, using a mocked DC. I have not run it on real hardware.
 
-drm/i915/alpm: Program LTTPR count for DP 2.1 ALPM
+I can reproduce both use-after-frees from your commit message without
+the patch. With it they are gone, and the adapters no longer leak. But
+I found three problems:
 
-This commit writes the total LTTPR count to DPCD DP_TOTAL_LTTPR_CNT before
-link training on DP links and programs the LTTPR count into ALPM_CTL2 on
-display version 20 and newer.
+1. When the driver is unbound, i2c transfers can now race with
+   dc_dmub_srv_destroy(). DC register accesses check dc->ctx->dmub_srv
+   without a lock (amdgpu_dm_exit_ips_for_hw_access()). Since
+   e4ae30a12aa9 the adapters were already gone at that point. With a
+   sleep added between the kfree() and the NULL store in
+   dc_dmub_srv_destroy() to widen the window, I get this for both HDMI
+   and DP:
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..1226ff9c83a38 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -2279,6 +2279,24 @@ intel_dp_128b132b_link_train(struct intel_dp *inte=
-l_dp,
->  	return passed;
->  }
-> =20
-> +static void intel_dp_update_lttpr_count(struct intel_dp *intel_dp)
-> +{
-> +	u8 val;
-> +
-> +	/*
-> +	 * Program only for DP and return if LTTPR revision is less than 0x20
-> +	 * where 0:3 represents minor rev and 4:7 represent major rev
-> +	 */
-> +	if (intel_dp_is_edp(intel_dp) ||
-> +	    intel_dp->lttpr_common_caps[0] < 0x20)
-> +		return;
-> +
-> +	val =3D intel_dp->lttpr_common_caps[DP_PHY_REPEATER_CNT -
-> +					  DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
-> +	if (drm_dp_dpcd_write_byte(&intel_dp->aux, DP_TOTAL_LTTPR_CNT, val) < 0)
-> +		lt_dbg(intel_dp, DP_PHY_DPRX, "Failed to write total LTTPR count\n");
-> +}
+     BUG: KASAN: slab-use-after-free in dm_read_reg_func+0x16a/0x270
 
-[Severity: Medium]
-Can intel_dp_update_lttpr_count() write zero or a stale value to
-DP_TOTAL_LTTPR_CNT when no non-transparent LTTPRs are active?
+   Moving dc_dmub_srv_destroy() to right after your
+   devres_release_group() fixes it. Two more frees then have to move
+   with it:
 
-When intel_dp_init_lttpr_phys() falls back to transparent mode,
-intel_dp_reset_lttpr_count() zeroes only DP_PHY_REPEATER_CNT and leaves
-lttpr_common_caps[0] >=3D 0x20 intact.  If intel_dp_read_dprx_caps() fails,
-lttpr_common_caps also retains stale data from a previously connected sink.
+   - dmub_bo, because the IPS exit code uses shared_state in it
+   - dmub_notify, because after a failed init HPD work can still do
+     AUX transfers through DMUB and read it
 
-intel_dp_start_link_train() clamps errors to lttpr_count =3D 0 and still ca=
-lls
-intel_dp_update_lttpr_count(), writing 0x00 or a stale count to
-DP_TOTAL_LTTPR_CNT.  This can misconfigure LTTPR state or break link traini=
-ng
-on docks that reject LTTPR DPCD writes when no LTTPRs are active.
+   destroy_workqueue(delayed_hpd_wq) should stay where it is, because
+   that work uses hpd_rx_offload_wq, which is freed after it.
 
-Passing lttpr_count from intel_dp_start_link_train() and returning early
-when lttpr_count <=3D 0 would avoid these writes.
+   This touches the same lines as my delayed_hpd_wq patch [1]. I can
+   rebase mine if yours goes in first.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
-923-1-animesh.manna@intel.com?part=3D14
+2. dm_test_create_i2c_oem and dm_test_create_i2c_hw_bus crash, as
+   sashiko-bot said. They pass with this in dm_test_create_i2c_setup()
+   and without the two kfree(i2c) calls:
+
+=09ctx->adev->dev =3D drm_kunit_helper_alloc_device(test);
+=09KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->adev->dev);
+
+3. devm_kzalloc_obj() is not in amd-staging-drm-next yet, so the patch
+   does not build there. I used devm_kzalloc() for the tests.
+
+With these changes the race is gone in my tests, and I see no new
+failures in the amdgpu_dm KUnit tests.
+
+Are you planning a v3? I can test it.
+
+I used an AI assistant (Claude) for the review and the tests.
+
+[1] https://lore.kernel.org/all/20261216-dm-fini-hpd-wq-v1-1-f81714843530@p=
+rotonmail.com/
+
+Thanks,
+Eren
+
