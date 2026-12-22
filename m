@@ -2,73 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5CE606A336
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FD4606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 15:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=012oVXJ3
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=z3idj/v2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D205010E350;
-	Tue, 22 Dec 2026 14:59:50 +0000 (UTC)
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com
- [209.85.208.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4033E10E350
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:59:44 +0000 (UTC)
-Received: by mail-ed1-f54.google.com with SMTP id
- 4fb4d7f45d1cf-6b47c1a3c74so975183a12.3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 06:59:44 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6150610E529;
+	Tue, 22 Dec 2026 15:03:45 +0000 (UTC)
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com
+ [209.85.218.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ECDAD10E529
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 15:03:38 +0000 (UTC)
+Received: by mail-ej1-f48.google.com with SMTP id
+ a640c23a62f3a-c59a1620ef2so153064966b.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 07:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=fairphone.com; s=fair; t=1797951582; x=1798556382; darn=lists.freedesktop.org;
- h=in-reply-to:references:to:from:subject:cc:message-id:date
+ d=fairphone.com; s=fair; t=1797951817; x=1798556617; darn=lists.freedesktop.org;
+ h=in-reply-to:references:subject:cc:to:from:message-id:date
  :content-type:content-transfer-encoding:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=jpCUhxOOf5q2tJ9/PZ41z9ovjgDPrXs9knrAabdi1jM=;
- b=012oVXJ3F6CenItzQDOP9gOCZM/J/nQo0LnQvg+0w5TdV5+4JAw6Bt2AOoEfMU6yy/
- Jn5ZN8pEa8vmXwR/Bv/3MlfrMb4GtPs0plpOyG2dWNdwwjIISS/OKyFp84+1GJP8Bc/X
- C6xs/GvDhmrs6L+xEj9U3TQghzTj+WiJAljiK97modRchyU2MLSNDBMGR/i9szHOqR0K
- u3nIIS3tEwqPNWc8/Hc8vD2CLiTA9szKxUQQ7BCz6km7FkMRquQJ/CGVt5GO5xEd58Wx
- OupG/1bCaw8ZGwGLH6cZKkslnWezPQ7h/vLB0lm/q8H/MzEJivHu4y4E0CRUSFET3Iyv
- uiXQ==
+ bh=NwH45gmzGAloQP2Q1TxTfS8Gvq2x1bMFAbaymZxGTTg=;
+ b=z3idj/v2yEyoMhN7V/qE6Rcr4sfg+c7d9ORBmv9Mqa/BQHkrbOIDw4kaddFa6Err1p
+ eUrNCOMnusR31l3Gl98hchdTIRVkoY67EBkGRXStlUcuFq+viy2qZcSFgZHSQWqSj2wY
+ IIhhz/vzzCKdYniYc/FsSTvHMyjkusycHazSWeNCY6y+/PoOxp55MeNFnkIEVKyQykkL
+ WP4umTIo8sE7k4jCnGEqCzZ+0r7jx+5kHmrN3Zdq0/757fLckkIYOJOrQFZnnhxsiGVC
+ bPmvHKTCZBo7e841mV7+roGi8+7A0UZHcX68tocoYTLSg+zXj5mp2hAWZIX3UU90mVz4
+ wUbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797951582; x=1798556382;
- h=in-reply-to:references:to:from:subject:cc:message-id:date
+ d=1e100.net; s=20260707; t=1797951817; x=1798556617;
+ h=in-reply-to:references:subject:cc:to:from:message-id:date
  :content-type:content-transfer-encoding:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=jpCUhxOOf5q2tJ9/PZ41z9ovjgDPrXs9knrAabdi1jM=;
- b=kgthuCqRINPNAeqvCB3jK7iNc4IiDDqGOF/X/RKTzu+uVGglostbm89P//izguSJ7N
- er/9Ar4BviveYnjvZ8McnnAmhi4rq+lZ3/3MDdycj8a0svj/0WGlyzR0PncSO4ikQhYi
- EusHR5aCgwHm8GJNsjNwV9JJboXA89ijppSHWR8vX61BATwFgseGBRCv7TEbpvESYcJ0
- UILzfo+O/bfGYXe2RFy5F1pHdkTwjrW2mPbxDbHzfTHP9QPqfDDRHY6H9yrPFsiAFqlC
- D0f5Hh+fhzoRm0JHugcBz7n9UqNKNO+sOm+/ykMbTmc53PhhGARfRfQipiCMiRVM+sih
- /hsw==
+ bh=NwH45gmzGAloQP2Q1TxTfS8Gvq2x1bMFAbaymZxGTTg=;
+ b=Pj3U6ZTN9JJf7gOSSdqaA1/6JQ0N3/TeEXzRmZ3bNNdqG3+YcmwNUSPk0AOOyh99lm
+ uGu882RhxTkHTbbMpd2v8/OYlSnK+GQNUf9iY0k8Cq3AUpPKgtWMHF0xlXQ25NLwzs0o
+ MzDW0WPQNoy8iQI5j0ZVKR6+GNz57YyDByyu/+hLqW6GlCZe3J7SDc2IxjxiGN3fCJKX
+ OgqGkOQvKCudih3K4UBFX2lVQdc8YFGJ+2yHTK0mS2R/eINjvwz+eC4rPU2EvqLUkMGB
+ PnkAnC465YDPIgqCgC5xu7UFFdmxtjm/1xWT0vN/JSfNJmPtXZoH/bTNbE4n7rmJQdRw
+ 2Fig==
 X-Forwarded-Encrypted: i=1;
- AL+hErGE/fa70aaWUHIhMrsVPe3W5KRNv2x17rIZ50Xqw01NvR0M65gTgRLvKjlIGIvSsUna6N3VUo2fCSQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHGtsKpvMTCNjAZDgmNpa8lWPbtwpLOmLFVIPLr+G2G47yvZXcH
- r6GVgQAeSHxvAw6KoSD5txao2uD92hiTU570H2Kl8s+6uULShAIaoI96V9MybT0EDUU=
-X-Gm-Gg: AZFdTZdFD8Ldk0ELsMWuqrqquTGNLJi/bBOIr6yZ26E/EBvLM7XMy5WJverE169pIAk
- zi54wrPoN4s/l3EHE8egfs6KHwvcSyefKRurOdkmEiQbQZ0oJ0IweSixnrdKXREXwOEiJsoC8Qw
- p+J+U3CubTeDR+dQyzMWHBip57MsG42ERADEdlBhrNcRBZW44ReTuDxCzHn+PTbVHvAb0oP06me
- OOoMVCJwNrpu1jvfOta0ZkgG2d0u147ubdQzDrRjEulcWgLu38HH9niCbLVEmenvIVvnCmwTMm1
- VHTooKeQW7+8LeRGTOhUsxPRxdj6761oK2BNLvYFmfK2TEKWuuBMOp3/U8wEGM+PoFhDX7rJdE1
- 3vDPH0it5Arm2NW/k/l7CB2k/skgV31GA2USYfvd7Vqg6ehq6satxIixXYIt/SfO+nO35y6On+O
- 7Y6UxFi+pgoz5hTjcLjRXuJ1KpzVX2Zwh33lIdk+rTZOuBZrTCLT0Br8B7r2KAb5NcnzEI3JN9Y
- GoiO+t5pC0pWcfruZ+RuIE4qM26i53ttBKPaSphlX85z6LNf/T9ErkGrZ6Ys8LfV9tk2qzaDVEM
- ZoQ+bYEtwi1vqI2k54GpJY8fnrCCkcMjmvnjm9jzQwr5pdVQw+fqVIbwN4ls1UFS2nMSlaqG/nw
- ZaYu6NXLzimxsREafWAk=
-X-Received: by 2002:a17:907:3fa0:b0:c55:cec3:2258 with SMTP id
- a640c23a62f3a-c59ea82c1dcmr160789166b.33.1797951582441; 
- Tue, 22 Dec 2026 06:59:42 -0800 (PST)
+ AL+hErFrT6PGsx6CqRgorpczCLA2PkN8gy01LxXwo/eAmvMl+AuYj0RaAhtGa1Mqzv7BE7g+9K1wr4jk8Io=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFKJtz4dXQLibsHnqSJwI/NZuvNkFvmdQFAxhsZDIdwlWnvJNXW
+ 10aVjCubEJCvzRwKSvQabNuM1lmatO+GJrFsvZaVJySwVpd60ryPjz3kKOS2CGOYg+s=
+X-Gm-Gg: AZFdTZeNMolhl1HRi0Rv9nJz/zY0xt8z7Vdx8BE3q7G7XZYk+9OyyEB69Vk6YerlSDZ
+ gGE4rvXf1GVPSLszpfG+TQUG9kAOnd3XzePDdc1TSzwoEVE3hzv6N77IJaAnfyGEUNNXUPW12lz
+ shxRY/23CRpoPnyaO3QH10FVuyHUp6KFr7+rbtSEjUJS3y/+d5dwjdg28oUsh/RNHeYyj+BdpFR
+ N8Pf1SNnwEEMTU/1iIeI5f1LPW8bsPM0O5899aNBsZC/kTAQL/IDUBboUlq1g7qvGq3MPI5T+LR
+ n3xCHJfiF1N3gUoHpS11e9MzUPJPJtzq1YQuWp2R4Oek0jBCx/W28owIKqro3tONQWDmGxd10Av
+ 7SOXn/vjCKlWPz+Cz27/3dJf5D1XVfevweK7ZGFx/Q7/FDZKw9NSRpwGVGDZqF5RDhLA6/uDs2L
+ VGSn4obkJIgD8lWr3KjEGYcWMWgUA+GRS69MV82ObdtrbFgwL6pqV4g5JNPqH1HhWTuONbJcNmL
+ /BroiV/3UHEfhEQ1FJmYWf9PyhJo9XtCtZcasu+jGHpAowhM1m2X987/hyLGpwJILJNXTzHw7o9
+ J8k/jJZTNEmvbQWUsbr4FRgK0lLtz20V1Q5bJG+SAWPcOHY3FfiQNkys6KD4KlqiFaEr80ydbTH
+ yJ/jqUokctr+57El6PcMwAGmNt34wxl0LO96lTc1yjw==
+X-Received: by 2002:a17:907:c28:b0:c56:b3da:c0d1 with SMTP id
+ a640c23a62f3a-c59ea7f8808mr166361666b.19.1797951817212; 
+ Tue, 22 Dec 2026 07:03:37 -0800 (PST)
 Received: from localhost (144-178-202-138.static.ef-service.nl.
  [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5f3168sm254688566b.35.2026.12.22.06.59.41
+ a640c23a62f3a-c599a5ca64dsm249316066b.15.2026.12.22.07.03.36
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 06:59:42 -0800 (PST)
+ Tue, 22 Dec 2026 07:03:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:59:41 +0100
-Message-Id: <DNRCN5VBMAG8.53WSQU3GYK0M@fairphone.com>
+Date: Tue, 22 Dec 2026 16:03:36 +0100
+Message-Id: <DNRCQ5Q4MMKY.38LNYYTQSFFY@fairphone.com>
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>
 Cc: "Lee Jones" <lee@kernel.org>, "Rob Herring" <robh@kernel.org>,
  "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
  <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn Andersson"
@@ -84,18 +87,13 @@ Cc: "Lee Jones" <lee@kernel.org>, "Rob Herring" <robh@kernel.org>,
  <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
  <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
  <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, "Krzysztof Kozlowski"
- <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v2 4/8] dt-bindings: display: bridge: Document
- Pixelworks PX8618
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Luca Weiss"
- <luca.weiss@fairphone.com>
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
 X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
 References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
- <20261222-px8618-v2-4-5b8052d07339@fairphone.com>
- <ubhgzec7lanq6kuwfcsz3pwb63rhytnf54nz5xvhr5gulfwhnz@jdhv6yu2hzfz>
-In-Reply-To: <ubhgzec7lanq6kuwfcsz3pwb63rhytnf54nz5xvhr5gulfwhnz@jdhv6yu2hzfz>
+ <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+ <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
+In-Reply-To: <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,183 +112,142 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dmitry,
-
-On Tue Dec 22, 2026 at 3:47 PM CET, Dmitry Baryshkov wrote:
-> On Tue, Dec 22, 2026 at 03:32:19PM +0100, Luca Weiss wrote:
->> The PX8618 is an IC that sits between the SoC and the panel to provide
->> adaptive tone and brightness, color accuracy and HDR upscaling.
+On Tue Dec 22, 2026 at 3:51 PM CET, Dmitry Baryshkov wrote:
+> On Tue, Dec 22, 2026 at 03:32:20PM +0100, Luca Weiss wrote:
+>> Add a driver for the Pixelworks PX8618 IC, which sits between the SoC
+>> and the display panel. It can support lots of functionality for various
+>> kinds of 'display enhancements' and can be controlled via a one-wire
+>> protocol (via the 'wakeup' GPIO) and via I2C for different
+>> functionality.
 >>=20
->> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> The basic version of the driver makes sure the resources are managed and
+>> the chip gets enabled and disabled properly when the display panel is
+>> turned on and off, to make sure the IC doesn't use power unnecessarily
+>> while the panel is off. The chip gets kept in Analog Bypass (ABYP) mode
+>> without further configuration.
+>>=20
 >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 >> ---
->>  .../bindings/display/bridge/pixelworks,px8618.yaml | 118 ++++++++++++++=
+>>  drivers/gpu/drm/bridge/Kconfig             |   8 +
+>>  drivers/gpu/drm/bridge/Makefile            |   1 +
+>>  drivers/gpu/drm/bridge/pixelworks-px8618.c | 227 ++++++++++++++++++++++=
 +++++++
->>  1 file changed, 118 insertions(+)
+>>  3 files changed, 236 insertions(+)
 >>=20
->> diff --git a/Documentation/devicetree/bindings/display/bridge/pixelworks=
-,px8618.yaml b/Documentation/devicetree/bindings/display/bridge/pixelworks,=
-px8618.yaml
+>> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kco=
+nfig
+>> index 43f4e0cc9bd2..e970614e523f 100644
+>> --- a/drivers/gpu/drm/bridge/Kconfig
+>> +++ b/drivers/gpu/drm/bridge/Kconfig
+>> @@ -297,6 +297,14 @@ config DRM_PARADE_PS8640
+>>  	  The PS8640 is a high-performance and low-power
+>>  	  MIPI DSI to eDP converter
+>> =20
+>> +config DRM_PIXELWORKS_PX8618
+>> +	tristate "Pixelworks PX8618 DSI bridge"
+>> +	depends on I2C
+>> +	depends on OF
+>> +	select DRM_KMS_HELPER
+>> +	help
+>> +	  Pixelworks PX8618 DSI bridge chip driver.
+>> +
+>>  config DRM_SAMSUNG_DSIM
+>>  	tristate "Samsung MIPI DSIM bridge driver"
+>>  	depends on COMMON_CLK
+>> diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Ma=
+kefile
+>> index 15cc821d85b7..597c443da235 100644
+>> --- a/drivers/gpu/drm/bridge/Makefile
+>> +++ b/drivers/gpu/drm/bridge/Makefile
+>> @@ -25,6 +25,7 @@ obj-$(CONFIG_DRM_NXP_PTN3460) +=3D nxp-ptn3460.o
+>>  obj-$(CONFIG_DRM_OF_DISPLAY_MODE_BRIDGE) +=3D of-display-mode-bridge.o
+>>  obj-$(CONFIG_DRM_PARADE_PS8622) +=3D parade-ps8622.o
+>>  obj-$(CONFIG_DRM_PARADE_PS8640) +=3D parade-ps8640.o
+>> +obj-$(CONFIG_DRM_PIXELWORKS_PX8618) +=3D pixelworks-px8618.o
+>>  obj-$(CONFIG_DRM_SAMSUNG_DSIM) +=3D samsung-dsim.o
+>>  obj-$(CONFIG_DRM_SIL_SII8620) +=3D sil-sii8620.o
+>>  obj-$(CONFIG_DRM_SII902X) +=3D sii902x.o
+>> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/dr=
+m/bridge/pixelworks-px8618.c
 >> new file mode 100644
->> index 000000000000..34334fcb9896
+>> index 000000000000..eb0ca8941a83
 >> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618=
-.yaml
->> @@ -0,0 +1,118 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/display/bridge/pixelworks,px8618.yam=
-l#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+>> @@ -0,0 +1,227 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Copyright (c) 2026, Luca Weiss <luca.weiss@fairphone.com>
+>> + */
 >> +
->> +title: Pixelworks PX8618 DSI bridge
+>> +#include <linux/cleanup.h>
+>> +#include <linux/clk.h>
+>> +#include <linux/delay.h>
+>> +#include <linux/err.h>
+>> +#include <linux/gpio/consumer.h>
+>> +#include <linux/i2c.h>
+>> +#include <linux/iopoll.h>
+>> +#include <linux/module.h>
+>> +#include <linux/of.h>
+>> +#include <linux/regulator/consumer.h>
 >> +
->> +maintainers:
->> +  - Luca Weiss <luca.weiss@fairphone.com>
+>> +#include <drm/drm_atomic_state_helper.h>
+>> +#include <drm/drm_bridge.h>
 >> +
->> +description:
->> +  The PX8618 is an IC that sits between the SoC and the panel to provid=
-e
->> +  adaptive tone and brightness, color accuracy and HDR upscaling.
+>> +struct px8618_bridge {
+>> +	struct drm_bridge bridge;
+>> +	struct device *dev;
+>> +	struct gpio_desc *reset_gpio;
+>> +	struct gpio_desc *wakeup_gpio; /* For 1-wire GPIO control */
+>> +	struct gpio_desc *ready_gpio;
+>> +	struct regulator *vdd;
+>> +	struct clk *xin_clk;
+>> +	bool enabled;
+>> +};
 >> +
->> +properties:
->> +  compatible:
->> +    enum:
->> +      - pixelworks,px8618
+>> +static struct px8618_bridge *bridge_to_px8618_bridge(struct drm_bridge =
+*bridge)
+>> +{
+>> +	return container_of(bridge, struct px8618_bridge, bridge);
+>> +}
 >> +
->> +  reg:
->> +    maxItems: 1
+>> +static int px8618_bridge_attach(struct drm_bridge *bridge,
+>> +				struct drm_encoder *encoder,
+>> +				enum drm_bridge_attach_flags flags)
+>> +{
+>> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
+>> +		return -EINVAL;
 >> +
->> +  clocks:
->> +    maxItems: 1
->> +    description: Clock connected to XIN pin.
->> +
->> +  reset-gpios:
->> +    maxItems: 1
->> +    description: GPIO connected to active low RESET pin.
->> +
->> +  wakeup-gpios:
->> +    maxItems: 1
->> +    description: GPIO connected to active high WAKEUP pin.
+>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> +		of_drm_get_bridge_by_endpoint(bridge->of_node, 1, 0);
+>> +	if (IS_ERR(next_bridge))
+>> +		return PTR_ERR(next_bridge);
 >
-> You mentioned that it's a 1-Wire. Is the actual W1? Do you have an idea
-> how to plumb those together?
+> Should it be using bridge->next_bridge for storing the bridge?
 
-From what I understand, if you pulse this gpio N times, you send a
-specific command to it.
+I'm really not sure what would be better.
+This at least doesn't seem to be a requirement from the DRM core since
+this works totally fine.
 
-These are the commands from downstream:
+I also used this initially, but my clanker said the following:
 
-IRIS_POWER_UP_SYS, (1 pulse)
-IRIS_ENTER_ANALOG_BYPASS, (2 pulses)
-IRIS_EXIT_ANALOG_BYPASS, (3 pulses)
-IRIS_POWER_DOWN_SYS, (you get it...)
-IRIS_RESET_SYS,
-IRIS_FORCE_ENTER_ANALOG_BYPASS,
-IRIS_FORCE_EXIT_ANALOG_BYPASS,
-IRIS_POWER_UP_MIPI,
-IRIS_POWER_DOWN_MIPI,
+> There is one refcounting subtlety to watch with storing the result in
+> px->bridge.next_bridge inside .attach(): drm_bridge only calls
+> drm_bridge_put(bridge->next_bridge) once in __drm_bridge_free() when
+> px->bridge itself is destroyed, whereas drm_bridge_attach() already
+> takes its own reference on the downstream bridge while attached. If
+> .attach() runs more than once during the lifetime of px->bridge=E2=80=94f=
+or
+> instance, if a later MDSS component returns -EPROBE_DEFER during bind
+> and unwinds the encoder chain, or across component
+> unbind/rebind=E2=80=94assigning px->bridge.next_bridge again overwrites t=
+he
+> previous pointer and leaks that reference.
+>=20
+> Because px8618 does not use next_bridge outside
+> px8618_bridge_attach(), keeping it as a local pointer with
+> __free(drm_bridge_put) (which ignores ERR_PTR values in
+> drm_bridge_put()) avoids any leak on re-attach, matching the upstream
+> nwl-dsi conversion:
 
-I haven't quite wrapped my mind around when I2C control is used, and
-when this GPIO pulsing is used, but I'm honestly not too interested in
-this, since probably all of the fancy things this chip can do, can
-anyways not be mapped to upstream DRM interfaces, I assume. Downstream
-is using custom ioctls with custom user space hacked into the Android
-HALs.
-
-My motivation for this driver (& series) is purely that this chip
-consumes quite some power when it's left on, so we need to power it down
-to conserve power when the screen is off.
-
->
->> +
->> +  ready-gpios:
->> +    maxItems: 1
->> +    description: GPIO connected to active high READY pin.
->> +
->> +  vdd-supply:
->> +    description: Regulator for 1.8V power.
->> +
->> +  ports:
->> +    $ref: /schemas/graph.yaml#/properties/ports
->> +
->> +    properties:
->> +      port@0:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description:
->> +          MIPI DSI input port
->> +
->> +      port@1:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description:
->> +          MIPI DSI output port
->> +
->> +    required:
->> +      - port@0
->> +      - port@1
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - reset-gpios
->> +  - wakeup-gpios
->> +  - ready-gpios
->> +  - vdd-supply
->> +  - ports
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/gpio/gpio.h>
->> +
->> +    i2c {
->> +        #address-cells =3D <1>;
->> +        #size-cells =3D <0>;
->> +
->> +        bridge@26 {
->> +            compatible =3D "pixelworks,px8618";
->> +            reg =3D <0x26>;
->> +
->> +            clocks =3D <&pmk8350_clkdiv1 1>;
->> +            assigned-clocks =3D <&pmk8350_clkdiv1 1>;
->> +            assigned-clock-rates =3D <19200000>;
->> +
->> +            reset-gpios =3D <&tlmm 40 GPIO_ACTIVE_LOW>;
->> +            wakeup-gpios =3D <&tlmm 43 GPIO_ACTIVE_HIGH>;
->> +            ready-gpios =3D <&tlmm 47 GPIO_ACTIVE_HIGH>;
->> +
->> +            vdd-supply =3D <&vreg_px8618_1p8>;
->> +
->> +            ports {
->> +                #address-cells =3D <1>;
->> +                #size-cells =3D <0>;
->> +
->> +                port@0 {
->> +                    reg =3D <0>;
->> +
->> +                    endpoint {
->> +                        remote-endpoint =3D <&dsi0_out>;
->> +                    };
->> +                };
->> +
->> +                port@1 {
->> +                    reg =3D <1>;
->> +
->> +                    endpoint {
->> +                        remote-endpoint =3D <&panel_in>;
->> +                    };
->> +                };
->> +            };
->> +        };
->> +    };
->> +
->> +...
->>=20
->> --=20
->> 2.56.1
->>=20
-
-
+Regards
+Luca
