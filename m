@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B35606A33E
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987EA606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rMqDYQ2q
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=C3bdqM0/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6420610E5B6;
-	Tue, 22 Dec 2026 16:45:34 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AAA610E597
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:45:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E953810ED9A;
+	Tue, 22 Dec 2026 16:45:43 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1110710E5CD
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:45:37 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 54ED6C072A7;
- Tue, 22 Dec 2026 16:45:23 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 29CD71A1B87;
+ Tue, 22 Dec 2026 16:45:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id EFBE9602E5;
- Tue, 22 Dec 2026 16:45:23 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id F1A09602E5;
+ Tue, 22 Dec 2026 16:45:34 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A0888103C1953; Tue, 22 Dec 2026 17:45:14 +0100 (CET)
+ with ESMTPSA id 69A04103C1016; Tue, 22 Dec 2026 17:45:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797957918; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797957928; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
- b=rMqDYQ2qLAM7FmMi8/6dBjWVJr6IW68JfRCiEhyxISg4I1sK/Oq7AhGINGpPwx7kp1FDCJ
- if9Wbr5tfOlI9TU7mkiUmymbml28Npq7jS4W8CoyP7AP2xhafmRV74z+2sKp+CAV7IKehX
- UsR0bjz+6EydMQ+6/90tgrSd63JCqjU69dwfB7MtnbOmZrvjfX9etQjUShmDOWr5Ork7K4
- 6UURBTgVcnrDuHTQLqCQLgeYx1/QtXkF3lgL4h0DGKZ0pf7tW+1Dd4jNzC3q6uhrWWRnv0
- R+XPak3ojULz3EyiP1SbpuSld8yTiXo3GzXocp3FG8YUDRhtYJu6+UqCmsf9Rg==
+ bh=zBWfmfHVFqSx5plcR5gkyoRw1s3SMHFb5xKeMtQ+1Pk=;
+ b=C3bdqM0/KCMOpLePwUcSqushK6VptwM4j0ATFe/7x8rahbln6Bfa9TW4ZstSUJjRgTtXT0
+ ouH+k2/Mb/JAD7OUjwizjVw+fvqxVnv8gMcJwz9COvj/4f4xZDxmI/1klmQRacqTYYeci5
+ 6tDDt83uoojWFByeQNtenyNDnX7aFACgRMfx2c3fEk3lVcZySl2ZEU6jPLIAqtqgmb/XF/
+ np+it0NBr431l8CDQfJaoLnNJpGCfF98I9zhHMWPVziGL7z//9rmYBKmxEJhuEvOzVZpTJ
+ 6w+xdLDM5oijsEKUDNLJP/h49hvkp37RfnW1p+tpisogBhcNfs3R8IuD1oGPxw==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:35 +0100
-Subject: [PATCH v4 02/22] drm/bridge: cdns-mhdp8546: Power on/off the PHY
- in probe/remove
+Date: Tue, 22 Dec 2026 17:44:36 +0100
+Subject: [PATCH v4 03/22] dt-bindings: phy: cadence-torrent: make
+ cdns,num-lanes optional again
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-2-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-3-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -65,7 +65,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+ stable@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -87,65 +88,35 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Abhash Kumar Jha <a-kumar2@ti.com>
+The binding originally allowed cdns,num-lanes to be omitted and specified
+a default of four lanes. A later change, as specified by the "Fixes" tag,
+made the property required (while leaving the default in place) causing
+probe to fail for device trees lacking this property.
 
-The driver currently calls phy_init()/phy_exit() but never
-phy_power_on()/phy_power_off().
+Remove cdns,num-lanes from the required properties to restore the
+previous binding for PHY child nodes that omit it. The default remains
+four lanes; a corresponding driver change restores that behavior.
 
-Follow the PHY API guide's recommendation to call phy_power_on and
-phy_power_off along with phy_init and phy_exit respectively to be
-compatible with different PHYs.
-
-Signed-off-by: Abhash Kumar Jha <a-kumar2@ti.com>
-Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Cc: stable@vger.kernel.org
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-index f47717bd1079..86e850a4752d 100644
---- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-+++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-@@ -2369,6 +2369,12 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 		goto plat_fini;
- 	}
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 9af39b33646a..827f76e5edba 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -129,7 +129,6 @@ patternProperties:
+       - resets
+       - "#phy-cells"
+       - cdns,phy-type
+-      - cdns,num-lanes
  
-+	ret = phy_power_on(mhdp->phy);
-+	if (ret < 0) {
-+		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
-+		goto phy_exit;
-+	}
-+
- 	/* Initialize the work for modeset in case of link train failure */
- 	INIT_WORK(&mhdp->modeset_retry_work, cdns_mhdp_modeset_retry_fn);
- 	INIT_WORK(&mhdp->hpd_work, cdns_mhdp_hpd_work);
-@@ -2378,7 +2384,7 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+     additionalProperties: false
  
- 	ret = cdns_mhdp_load_firmware(mhdp);
- 	if (ret)
--		goto phy_exit;
-+		goto power_off;
- 
- 	if (mhdp->hdcp_supported)
- 		cdns_mhdp_hdcp_init(mhdp);
-@@ -2387,6 +2393,8 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+power_off:
-+	phy_power_off(mhdp->phy);
- phy_exit:
- 	phy_exit(mhdp->phy);
- plat_fini:
-@@ -2424,6 +2432,7 @@ static void cdns_mhdp_remove(struct platform_device *pdev)
- 				ERR_PTR(ret));
- 	}
- 
-+	phy_power_off(mhdp->phy);
- 	phy_exit(mhdp->phy);
- 
- 	if (mhdp->info && mhdp->info->ops && mhdp->info->ops->exit)
 
 -- 
 2.56.1
