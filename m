@@ -2,74 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9F7606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98435606A336
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=g0gsXKSL
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EBcqappV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0779110E62E;
-	Tue, 22 Dec 2026 20:06:52 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F29D10E62E
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:42 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4efa7b71a17so939099f8f.2
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D96F410E609;
+	Tue, 22 Dec 2026 20:06:57 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 81BEF10E19B
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:45 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4ef905a69b2so700636f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797970001; x=1798574801;
+ d=baylibre.com; s=google; t=1797970004; x=1798574804;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=lh6wPdSvuG7dkn+WW+pmaLP5ICQkBB1uI7vs+2dnZLo=;
- b=g0gsXKSLiyZVrW7UR0cA1wGaHGB7aHcpnnpYXMgHyReQwrjOEBi65c1KOdG3iCF3lX
- EkVfkKcCBR3byHdHa7dBwrwu0zFzVYKawWPK599Yg9EVlP9sU9HMiHxO2XGZj+mXtfWU
- ZQAUBexn0YDf9iAs6jPLYL6kyFonFkVOcrymRRVzUlhm2dm9D86LCFAmx2FZEUUASnMX
- F90sCX6QlV6jpQkzjqiEJvgfRSoNqHvBqebO+iO/CDdByDTlNAl3KBKZ12FjzwbS5ENy
- nLhWB2bppbaNtVY2KGcqnavlkFYbF2KQbWqOJnaVMyt0OT8b2QIhYu3OM2Hl9kF5lRD0
- 6Z8Q==
+ bh=a0gxND4NbPNMVOq9peGmt33OYj4Z1C+2mA74UYaZrDw=;
+ b=EBcqappVe0v8c6YQn9H+fScGGfVnRnWNNfVezhFrhYNzJkU2CqP7tSzb3LSYTDtH02
+ GlxBWO68X9modSDOAvBoYp9c6WOag7fX2crR4hIhMxPNCrYHrHV0wSw+Xz77sB1Lzgse
+ dQL0HJVo0FY+i9T8IaUm57B7HqXO7SeSr9EBv5AbAYv4kjijaEurAgNhBMpTWi0SzwsW
+ kbHQ9+D1Dx/YWR2dW14WDrQq2pisp34txrMUDL48eU1SQUXD6/SNyu1Dus1h0m1ZgNxn
+ Qxx0+0/ET8RI5/qlbBHlsM8Lewxv23jVaGt8zurrBw6tUanz4z91iOBj9KdocyJEjyTJ
+ QRtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970001; x=1798574801;
+ d=1e100.net; s=20260707; t=1797970004; x=1798574804;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=lh6wPdSvuG7dkn+WW+pmaLP5ICQkBB1uI7vs+2dnZLo=;
- b=PIWQrjZLlFUSibj0cUqr23jbMd26C98crtDlXO5gntLTsz9PkR+O9rLBtDANszU1wS
- FzQqKUdn5U3NcXS/e+XQ+05UANchH2/bhcglz5gp6/a/UAzqOqZ3PoErbl93gk3oPMz1
- Zl0jC2pptrHjkxCyr2r63tRGbl/TYmIixNDZfhuYWquYsvjnQhGS1BXbbtqnPOaHDPRP
- ixaUxEAHuJwOSuJn931d17KjUxhPwuxU3xU38S3PQbdGsKEWFyKamhTyWj9Nar7Cjp1V
- H/oC55+UjHYVxV2Pl5f0OzO88gLw3p/SL/0BeL3DpVMj8Byyz1F+rj2LtbqFWUj/k+oY
- fRhA==
-X-Gm-Message-State: AB4q+uFFLyLjhBXPSLy69MXgrb/LhtzilaeCPJbNL/a/VKjctShbXR+3
- n0dz9uzRlFb4i5pCw+RuQBmebPCfT8X8RZX2oPUcLxxACEVk0U8tWOqCHz5F28/WFwk=
-X-Gm-Gg: AZFdTZdn8uK0GIb7joTy9Lm33lWPyfshVXk5LMs8ORl3izdsmqS/3TyWzF5hLKrY5Ms
- LiFd7iZGzLxgsGylP12wSo1eTAYBCbtrerNCWAA/zohQ1jYCdLa+XPf7fI5xtTvuAixfXmvLyls
- pzI78vE9hb1k4u0I0i+9fDoCk5uhma9H9HdRWfr/dWbRl10CGZcFh60wrgNJHNqAzYQreTGOyQK
- FoiCkovGS0YG7SAxvlb1DY6y3Sx0tdAoKtg1wwAN0j56bwRMBqmeyyNiVLfjgP9ZKti52Jx5LsE
- VHCV8jSlglMpqol4gQQPBAav0a/ywHmhYsujcd4RddUPFIGL4l3QFnRA3IDMkoLdTKrXdzeUkJ+
- /LM7whZyKlNPbstN0kcV2WPoBXtxIjAGvjfxG70UvgWE+w/1StYHQQCcyNFZUbqr7wCjImzJE8m
- UWT4IXw/dOASvonVpaslNZgP1Z8mHCxEiomh+CWi5Ccg/GY1UKW0+EyhwBRJYE4jfM392y6kPJF
- FjOtEyad+I/frwXUPbCoJfIUg3wXUjKs3uYMzuwJ2D3SzvB+lLYLdrtmLxcw/rJn8FsMMIknZ1z
- 0K1xS4MLxsywxW/HNt0Em3eNpv2krgUix8z/NwRBtuvHolVkqd8faqSFW8aN8iG3g4K9Ro7IrA=
+ bh=a0gxND4NbPNMVOq9peGmt33OYj4Z1C+2mA74UYaZrDw=;
+ b=F2g3+yi+9YuTgwpGhhyBRC+7zddpe/s9RKBK//y12C4p1JewRFOXNxz1ptB239lhgR
+ B9KtHDAmFwO1qLJ1/xRM63z1Gk6ygSa3Pa9D1Jm+/esdP4KI/YrixVDUUGrD8Ky3q4Xg
+ HzPiCIpPpn6lvkNQ3hFfCqK2Z6TpO3uNDF4faPcXGYvkt85nyEJB0a//XsbZ5jm3ZQur
+ brqMrLXAHpeRUE/r6xdFU3RJd0ds1V+9WE8uXQpbY5msOjatkrAarZWRWn0euJP0ON00
+ gfHQloiHX/tKJlSTua2ppIRHLtSZWhWhESmw5s5TmiqJrs9tGNPrtrboq5g439oFnW9i
+ XofQ==
+X-Gm-Message-State: AB4q+uEQg8jjd84FgmiR/mvFjqKgx1R9awxiiAYPmWSum28eRe8jQt0q
+ 9WRPTQx/XmlRdqiHfDGpr1HLxPUP1l7Ach2qrcy801/+YYbJcydcxOu4vUkz3vOnIYM=
+X-Gm-Gg: AZFdTZcro5doJ3cCsQNXyzhyGTov4Dgt0fSRz7s0c0CR5zd8eKgz3LdYEvLzYODnRhX
+ 9UxTOJvbqQb4jLdFZajFIZl+9g4cSIp8kwICKJBIg7fL4CQE8JTP63Z+ccxHz6ZT3pWNXa+o41H
+ q2H/AhHZ++A0hDRzK13vjSUIcEbDZbX45zUzDl42QZtOE4NfBCoaUBzlctSjZfkn0in9xZQOIK0
+ v5TW4AVwSgXr0lo6qTQc2nSyXKshuLI7XS2iRv5OpClk3PetttHhHyYhqbCGcHbOaazwLjxDDQG
+ 6n7NsZtMeuQbbDLGaAPfUl0C4pK/4aT0D0FQTHoi6QN+h2y0sfCk+kpD9CBSXQciNlk4rE/nubD
+ sctoJHdmTkB2PVhOF/rAKg0Myvpe5uYuT+M0CdPzljz4OAhB/Y42SkcVNB5Pp9I/rry3Rm1sdRG
+ PxW1OO7yZyWBhpYa3/TSwWswZzvw5imu1P3R0T+0eE+899NLMfEOQVF5I0Sc6QD9TWG0zgL9CZa
+ XRNEzIfeZU0JcMuLUGZyWuAeoLHYrw6B1/nZ0xCpzcEX1FIpMnTikhqf3d5CboIXcxtAvOioqvB
+ zDhgoFmpgAGnjLza96Mkz+Q/xMFKbgJByqt0ktlUpqKoxAHWq3zOEkUsW+UjTnmEu2wHTPAADw=
  =
-X-Received: by 2002:a05:6000:2f86:b0:4ef:df65:edcd with SMTP id
- ffacd0b85a97d-4f00def0ed3mr5912325f8f.38.1797970000879; 
- Tue, 22 Dec 2026 12:06:40 -0800 (PST)
+X-Received: by 2002:a05:6000:45ca:b0:4ef:d1ec:db47 with SMTP id
+ ffacd0b85a97d-4effbcbfc25mr4477939f8f.13.1797970003894; 
+ Tue, 22 Dec 2026 12:06:43 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.40
+ ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:06:40 -0800 (PST)
+ Tue, 22 Dec 2026 12:06:43 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Tue, 22 Dec 2026 21:04:47 +0100
-Subject: [PATCH 3/8] drm/meson: move the G12A RDMA reset to meson_rdma_setup()
+Date: Tue, 22 Dec 2026 21:04:50 +0100
+Subject: [PATCH 6/8] drm/meson: serialize component unbind with shutdown
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-meson-flip-fixes-v1-3-888a015f0f3c@baylibre.com>
+Message-Id: <20261222-meson-flip-fixes-v1-6-888a015f0f3c@baylibre.com>
 References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -85,11 +85,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=1557;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=2479;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=RA1k4RRaUdBDs44UvkHhXYpT4Xw/z+SZqOSvEXb7QU8=;
- b=GHO0KUBndKGjy+bf2AzXvfsX+/Vc4C4cdlaijxujzYrh9g04HbJ68ZGirLcbMeT65rvO8wKHE
- c96vewFmkGbAstFcdZNjL0lEaWGS5GCdsiVXKX491yeqAYtAyaodSoT
+ bh=QvEqtY3Sn+7CHwtzWSvGMCf706bmPZSKOGzUgKajNNc=;
+ b=8WuB0sUawEffRu8Nlaj4CWBGv+jRrCxSbWK3UKEk9VTLW29DIpbHo3sY/4qtlI2qkRtRHXrxW
+ grxwb6PQVX8DhcYIydi8rtA26RKfsv+nXzm2vtbs2C+nK4znvZRXLjz
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,49 +111,82 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An RDMA replay can outlive the vsync IRQ. To stop it on a modeset,
-we need to reset and configure the controller without allocating
-the table again.
+Platform shutdown can read drvdata just before component unbind
+drops the DRM device and releases priv. The modeset locks in
+drm_atomic_helper_shutdown() cannot protect the earlier lookup.
 
-Read back RDMA_CTRL before restoring the configuration.
+Hold the same mutex across the lookup and shutdown, and clear
+drvdata under that mutex before unbind drops the DRM device.
+Set drvdata only after drm_dev_register() succeeds.
 
+Fixes: fa0c16caf3d7 ("drm: meson_drv add shutdown function")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_rdma.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/meson/meson_drv.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/meson_rdma.c
-index 130382178c63..02ab3011c568 100644
---- a/drivers/gpu/drm/meson/meson_rdma.c
-+++ b/drivers/gpu/drm/meson/meson_rdma.c
-@@ -35,13 +35,6 @@ int meson_rdma_init(struct meson_drm *priv)
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index 910dc3b5be46..dbf5c75b5168 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -461,12 +461,11 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
  
- 	priv->rdma.offset = 0;
+ 	drm_kms_helper_poll_init(drm);
  
--	writel_relaxed(RDMA_CTRL_SW_RESET,
--		       priv->io_base + _REG(RDMA_CTRL));
--	writel_relaxed(RDMA_DEFAULT_CONFIG |
--		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
--		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
--		       priv->io_base + _REG(RDMA_CTRL));
+-	platform_set_drvdata(pdev, priv);
 -
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret)
+ 		goto uninstall_irq;
+ 
++	platform_set_drvdata(pdev, priv);
+ 	drm_client_setup(drm, NULL);
+ 
  	return 0;
+@@ -505,15 +504,21 @@ static int meson_drv_bind(struct device *dev)
+ 	return meson_drv_bind_master(dev, true);
  }
  
-@@ -61,6 +54,13 @@ void meson_rdma_free(struct meson_drm *priv)
- 
- void meson_rdma_setup(struct meson_drm *priv)
- {
-+	writel(RDMA_CTRL_SW_RESET, priv->io_base + _REG(RDMA_CTRL));
-+	readl(priv->io_base + _REG(RDMA_CTRL));
-+	writel_relaxed(RDMA_DEFAULT_CONFIG |
-+		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
-+		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
-+		       priv->io_base + _REG(RDMA_CTRL));
++/* Serialize shutdown with component unbind until drvdata is cleared. */
++static DEFINE_MUTEX(meson_shutdown_lock);
 +
- 	/* Channel 1: Write Flag, No Address Increment */
- 	writel_bits_relaxed(RDMA_ACCESS_RW_FLAG_CHAN1 |
- 			    RDMA_ACCESS_ADDR_INC_CHAN1,
+ static void meson_drv_unbind(struct device *dev)
+ {
+ 	struct meson_drm *priv = dev_get_drvdata(dev);
+ 	struct drm_device *drm = priv->drm;
+ 
++	mutex_lock(&meson_shutdown_lock);
+ 	drm_dev_unregister(drm);
+ 	drm_kms_helper_poll_fini(drm);
+ 	drm_atomic_helper_shutdown(drm);
+ 	free_irq(priv->vsync_irq, drm);
++	dev_set_drvdata(dev, NULL);
++	mutex_unlock(&meson_shutdown_lock);
+ 
+ 	if (priv->canvas) {
+ 		meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
+@@ -570,13 +575,15 @@ static int __maybe_unused meson_drv_pm_resume(struct device *dev)
+ 
+ static void meson_drv_shutdown(struct platform_device *pdev)
+ {
+-	struct meson_drm *priv = dev_get_drvdata(&pdev->dev);
+-
+-	if (!priv)
+-		return;
++	struct meson_drm *priv;
+ 
+-	drm_kms_helper_poll_fini(priv->drm);
+-	drm_atomic_helper_shutdown(priv->drm);
++	mutex_lock(&meson_shutdown_lock);
++	priv = platform_get_drvdata(pdev);
++	if (priv) {
++		drm_kms_helper_poll_fini(priv->drm);
++		drm_atomic_helper_shutdown(priv->drm);
++	}
++	mutex_unlock(&meson_shutdown_lock);
+ }
+ 
+ /*
 
 -- 
 2.34.1
