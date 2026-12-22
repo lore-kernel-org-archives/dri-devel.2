@@ -2,63 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E93606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842D6606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDo8hvGv
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bNbqAR4V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E98810EEA6;
-	Tue, 22 Dec 2026 16:58:06 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E33F610E5AD
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:57:54 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 8EC774E41A4A;
- Tue, 22 Dec 2026 16:57:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 60979602E5;
- Tue, 22 Dec 2026 16:57:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id E6614103C1215; Tue, 22 Dec 2026 17:57:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797958668; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=M+dQwGFlfou7t9D3qv74O1QOnJXx3HsO7F5V00j9tps=;
- b=kDo8hvGvPJH8qpKN+eBd/CHIflLIiMCXDci4B7vEFw6+yMZEPVKBzHPJCz/uOjnyspRDES
- cNv7bArIabm8nTLWgROnTnBD8bt0IbrzAmjUZlrDG4wdr6fk3Q6rUox+Ox+kxhulXkiSxF
- X4rYHRAtacDNutNqbgciL94CGDXjiH55Yr1evpEFCOMlHC4E2kroKMKMfdQ803c1259P4U
- nqWc1OX6M/z4hh6TC40TtU9ils84NISGteFBG5eDzA7g3pqnjy9Gz1+q8yx9Fe5Yt7EvbQ
- zzgPq12E4PkTujl8ZYXN3cmPS15SssYAjN+DqzCFtFaZtiSzCIeqxZnH7QLj4Q==
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC07D10EA27;
+	Tue, 22 Dec 2026 16:58:50 +0000 (UTC)
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B879E10EA27
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:58:44 +0000 (UTC)
+Received: from francesco-nb (93-38-200-180.ip72.fastwebnet.it [93.38.200.180])
+ by mail11.truemail.it (Postfix) with ESMTPA id 2B71A1F93B;
+ Tue, 22 Dec 2026 17:58:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+ s=default; t=1797958722;
+ bh=M1QTcDa+Oi8abCV6E+0OqxMj7FhemEQyPD1HJVBf1Ys=; h=From:To:Subject;
+ b=bNbqAR4VChTuA18/4OOvcjK1G5pQ3Va2otrTkg8HsClz53Geluv6se3iBqTinbgmM
+ mLr2YotIn1LmQFnqruTxvir2LjZz0sm1sv1A99p80b6cf8Kx5ubANQi44lGMhJF747
+ dbrm40JxvnBlYypDfdSXfpBthhZi7MRznP5MPrM2rAr8tGGUyrbyZ2WfRAY6nKa6q1
+ w0sILVuE47Szdq/mGPEBVZE0jwEUb8o/kTrhVvYaa8v00eFN9CtzGboshUI9jOH9Yl
+ H4ZhpH3ZUOxDob9S9/QVcMhr8lXpladlICKCMlWeQYH41uqKKTWYYPkJeDcEDU8TQO
+ wFsVbKCkO1N1g==
+Date: Tue, 22 Dec 2026 17:58:36 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>, Max <max.oss.09@gmail.com>,
+ Adrien Grassein <adrien.grassein@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+Message-ID: <20261222165836.GA411432@francesco-nb>
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+ <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+ <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
+ <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
+ <20261221164335.GA262087@francesco-nb>
+ <14ae8240-f914-477f-9f87-ff54d22a4ee2@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 01/10] drm/dp: Move max DPRX link rate helper out of
- i915
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>, 
- Manasi Navare <navaremanasi@google.com>, 
- Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
-References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
- <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
-Date: Tue, 22 Dec 2026 17:57:35 +0100
-Message-Id: <179795865565.362218.9987237846579725559.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <14ae8240-f914-477f-9f87-ff54d22a4ee2@ideasonboard.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,103 +62,197 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kory,
+Hello Tomi,
 
-> Move the drm_dprx_max_rate() helper from the i915 driver into the
-> generic DRM helpers. It returns the maximum DPRX link rate, either from
-> the DP tunnel capabilities when bandwidth allocation is enabled or from
-> the DPCD DP_MAX_LINK_RATE register.
->
-> Keep the Intel eDP HBR2 limitation quirk handling in the driver.
->
-> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
->
-> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-> index c22a62169920..b090769071a4 100644
-> --- a/drivers/gpu/drm/display/drm_dp_helper.c
-> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
-> @@ -37,6 +37,7 @@
->
->  #include <drm/display/drm_dp_helper.h>
->  #include <drm/display/drm_dp_mst_helper.h>
-> +#include <drm/display/drm_dp_tunnel.h>
+On Tue, Dec 22, 2026 at 11:30:33AM +0200, Tomi Valkeinen wrote:
+> On 21/12/2026 18:43, Francesco Dolcini wrote:
+> > On Thu, Dec 17, 2026 at 02:42:33PM +0200, Tomi Valkeinen wrote:
+> > > On 17/12/2026 14:26, Max wrote:
+> > > > Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
+> > > > > Hi,
+> > > > > 
+> > > > > On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+> > > > > > From: Max Krummenacher <max.krummenacher@toradex.com>
+> > > > > > 
+> > > > > > The datasheet of lontium-lt8912b doesn't require blanking during
+> > > > > > the HFP period. Thus use LP during HFP.
+> > > > > > 
+> > > > > > Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+> > > > > > as the DSI host.
+> > > > > 
+> > > > > I'm a bit curious about this change. I started looking at this, as it
+> > > > > broke output with Renesas' DSI (rcar-dsi).
+> > > > > 
+> > > > > Studying the issue with a DSI analyzer showed me one issue with
+> > > > > rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
+> > > > > EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
+> > > > > when the EoTps are only in the vertical blanking. But when HFP was
+> > > > > changed to LP blanking, we get EoTps after every line, and that wasn't
+> > > > > ok with lt8912b.
+> > > > > 
+> > > > > Adding EoTp support to rcar-dsi helped there. However, I still see blank
+> > > > > screens with certain modes, and I can't see what's wrong with the DSI
+> > > > > transmission. So a few questions:
+> > > > > 
+> > > > > Where does the lt8912b datasheet say it supports LP-11 for horizontal
+> > > > > blanking?
+> > 
+> > The datasheet says nothing specific on this regard, neither that is
+> > supported, nor that is not supported. We know as a matter of facts it
+> > supports it and the datasheet does not contradict this fact.
+> 
+> Everything that's not forbidden is allowed? ;)
+> 
+> Yes, it works. I was just hoping that there was some text in the datasheet I
+> hadn't noticed which would explain in more detail what lt8912b accepts and
+> what not.
 
-Looks like this patch is making drm_dp_helper depend on drm_dp_tunnel in
-the code, but not in Kconfig. Did you try an allmodconfig build?
+Nothing more, at least, I could not find anything.
 
-Also, there is already the reverse dependency in Kconfig:
+> 
+> > > > > And last, why was this change made? I feel using LP-11 blanking in
+> > > > > horizontal blanking is a bit tricky with DSI. It requires quite exact
+> > > > > timing calculations, involving analog HS-LP-HS times that are not at all
+> > > > > obvious on most platforms. Does it really help with saving power? How much?
+> > > > 
+> > > > In the samsung-dsim case at least some modes didn't produce a
+> > > > useful picture. IIRC the monitor showed output like it wasn't
+> > > > able to sync.
+> > > 
+> > > Do you mean that without this change, some modes didn't work, but with the
+> > > change all modes (from your monitor) worked?
+> > > 
+> > > > It for sure wasn't about saving power. I didn't do any measurements.
+> > > 
+> > > Alright.
+> > > 
+> > > Based on that, I'd almost lean towards reverting this change. lt8912b works
+> > > fine with horizontal blanking packets. LP-11 blanking brings additional
+> > > restrictions, not handled by rcar-dsi and, afaics (I haven't tested),
+> > > samsung-dsim.
+> > > 
+> > > The behavior you saw suggests to me that there's an issue with samsung-dsim,
+> > > and, somehow, using LP-11 for HFP helped with this particular encoder. This
+> > > is just a guess, of course.
+> > > 
+> > > That said, the change is not wrong as such: lt8912b does support LP-11
+> > > horizontal blanking, and possibly all the modes would work fine on rcar-dsi
+> > > if the driver fell back to blanking packets when HFP gets small enough (but,
+> > > I think, samsung-dsim would break if not improved similarly).
+> > > 
+> > > But my feeling is that LP-11 blanking in general is just more risky (wrt.
+> > > drivers supporting it correctly) than blanking packets, and its only point
+> > > is to save power.
+> > 
+> > I have not a hard reason to push back on reverting this change, but I
+> > think we should not trade a regression for another one, no matter when
+> > this is coming from. I'd like to do some test to verify if the issue is
+> > still there or not. I should be able to find a little time this week
+> > before leaving for vacations.
+> > 
+> > If we revert it I would not backport it to stable.
+> 
+> Right, I don't want to break samsung-dsim, so plain revert is not a good
+> idea. It's just that the patch is not quite right considering the premise
+> either...
 
-  config DRM_DISPLAY_DP_TUNNEL
-          bool
-          select DRM_DISPLAY_DP_HELPER
+Yes, I see your point here.
 
-So I think this patch would create a circular dependency, no?
+> If this is a WA for samsung-dsim, to "fix" blanking packets, then the actual
+> bug is still unfixed and samsung-dsim would not work on other peripherals
+> that use blanking packets.
+> 
+> If samsung-dsim doesn't have any limits wrt. to LP-11 blanking, then shorter
+> blanking periods will cause failures. So, if the blanking packets would work
+> on samsung-dsim, this patch makes things worse for samsung-dsim too.
+> 
+> More generally, I think using LP-11 for blanking in panel drivers sounds
+> fine and safe, as the timings are fixed, and for a DSI panel we can assume
+> the blanking periods are long enough to allow LP-11. But for a DSI->HDMI the
+> timings are not DSI-friendly. Using LP-11 blanking in lt8912b means that
+> many standard video modes will require proper limits and fallbacks to
+> blanking packets in the DSI TX driver. And that seems to be missing, at
+> least in some.
+> 
+> Thus my opinion is that we should stick to blanking packets for DSI
+> peripherals that need to accept various videomodes.
 
->  #include <drm/drm_edid.h>
->  #include <drm/drm_fixed.h>
->  #include <drm/drm_print.h>
-> @@ -4912,3 +4913,13 @@ int drm_dp_max_dprx_data_rate(int max_link_rate, int max_lanes)
->  				  1000000 * 8);
->  }
->  EXPORT_SYMBOL(drm_dp_max_dprx_data_rate);
-> +
-> +int drm_dprx_max_rate(const struct drm_dp_tunnel *tunnel,
-> +		      const u8 dpcd[DP_RECEIVER_CAP_SIZE])
-> +{
-> +	if (tunnel && drm_dp_tunnel_bw_alloc_is_enabled(tunnel))
-> +		return drm_dp_tunnel_max_dprx_rate(tunnel);
-> +	else
-> +		return drm_dp_bw_code_to_link_rate(dpcd[DP_MAX_LINK_RATE]);
-> +}
-> +EXPORT_SYMBOL_GPL(drm_dprx_max_rate);
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-> index ef164a797618..96379c18b8cd 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -159,28 +159,6 @@ int intel_dp_link_symbol_clock(int rate)
->  	return DIV_ROUND_CLOSEST(rate * 10, intel_dp_link_symbol_size(rate));
->  }
->
-> -static int max_dprx_rate(struct intel_dp *intel_dp)
-> -{
-> -	struct intel_display *display = to_intel_display(intel_dp);
-> -	int max_rate;
-> -
-> -	if (intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
-> -		max_rate = drm_dp_tunnel_max_dprx_rate(intel_dp->tunnel);
-> -	else
-> -		max_rate = drm_dp_bw_code_to_link_rate(intel_dp->dpcd[DP_MAX_LINK_RATE]);
-> -
-> -	/*
-> -	 * Some platforms + eDP panels may not reliably support HBR3
-> -	 * due to signal integrity limitations, despite advertising it.
-> -	 * Cap the link rate to HBR2 to avoid unstable configurations for the
-> -	 * known machines.
-> -	 */
-> -	if (intel_dp_is_edp(intel_dp) && intel_has_quirk(display, QUIRK_EDP_LIMIT_RATE_HBR2))
-> -		max_rate = min(max_rate, 540000);
-> -
-> -	return max_rate;
-> -}
+I am no DSI expert, I trust your judgement here. Here some data from my
+testing.
 
-It would be nice to split this in two: move the code to dp_helper with
-minimal changes to intel_dp.c, then inline max_dprx_rate() into the
-caller. This would make the diff more readable.
+Verdin iMX8M Mini (i.MX8MM samsung-dsim) + lt8912b + DELL P2419H monitor,
+with plain v7.4 and with v7.4 + the revert of 9a56caf49525 ("drm/bridge:
+lontium-lt8912b: Do not generate HFP").
 
-Otherwise looks good.
+Each mode was set with kmstest ;-)
 
-Luca
+  kmstest -c HDMI-A-1 -r 1280x720@60 -T smpte
+  kmstest -c HDMI-A-1 --dmt -r 1280x1024@75 -T smpte
+  kmstest -c HDMI-A-1 --cvt=v1 -r 1680x1050@60 -T smpte
+  kmstest -c HDMI-A-1 --cvt=v2 -r 1920x1080@60 -T smpte
+  kmstest -c HDMI-A-1 -r 148500000,1920/8/44/228/1,1080/4/5/36/1 -T smpte
 
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+/sys/class/drm/card1-HDMI-A-1/edid:
+00 FF FF FF FF FF FF 00 10 AC DA D0 42 38 4A 33
+13 1E 01 03 80 35 1E 78 EA 05 65 A7 56 52 9C 27
+0F 50 54 A5 4B 00 71 4F 81 80 A9 C0 D1 C0 01 01
+01 01 01 01 01 01 02 3A 80 18 71 38 2D 40 58 2C
+45 00 0F 28 21 00 00 1E 00 00 00 FF 00 31 48 4E
+4D 50 33 33 0A 20 20 20 20 20 00 00 00 FC 00 44
+45 4C 4C 20 50 32 34 31 39 48 0A 20 00 00 00 FD
+00 38 4C 1E 53 11 00 0A 20 20 20 20 20 20 01 24
+02 03 17 B1 4C 90 05 04 03 02 07 16 01 14 1F 12
+13 65 03 0C 00 10 00 02 3A 80 18 71 38 2D 40 58
+2C 45 00 0F 28 21 00 00 1E 01 1D 80 18 71 1C 16
+20 58 2C 25 00 0F 28 21 00 00 9E 01 1D 00 72 51
+D0 1E 20 6E 28 55 00 0F 28 21 00 00 1E 8C 0A D0
+8A 20 E0 2D 10 10 3E 96 00 0F 28 21 00 00 18 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3D
 
+mode                     HFP    in EDID  v7.4    v7.4 + revert
+1280x720@60              110px  yes      ok      ok
+1920x1080@60              88px  yes      ok      ok
+1280x1024@60.02           48px  yes      ok      ok
+1280x1024@75.02           16px  yes      ok      ok
+1024x768@60               24px  yes      ok      ok
+1680x1050@59.88 (CVT-RB)  48px  no       blinks  blinks
+1920x1080@60 (CVT-RBv2)    8px  no       ok      black
+1280x720@60 (CVT-RBv2)     8px  no       ok      black
+1080p60, HFP 8px           8px  no       ok      black
+1080p60, HFP 4px           4px  no       ok      black
+
+The last two are 1920x1080@60 with pixels moved from HFP to HBP.
+
+All the modes from the EDID work in the same way, with and without the
+revert.
+
+With the revert, every mode with an HFP of 8 pixels or less is broken,
+the CVT-RBv2 ones included.
+
+> > > And that said, if rcar-dsi doesn't support the LP-11 blanking limits
+> > > correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and the
+> > 
+> > In general, this to me looks like a reasonable approach. The tc358768
+> > does just the opposite, because of similar HW constraints, and always
+> > goes to LP.
+> 
+> Hmm, what do you mean "because of similar HW constraints"? I don't quite
+> remember the history of tc358768, but I think it uses LP-11 for blanking as
+> that's what Toshiba docs give us. With a quick look I couldn't even find a
+> way to turn off the LP-11 blanking, even if the doc hints that it would be
+> possible. And looking at the code, I see I had trouble getting the
+> horizontal LP-11 to work. It tries to cope with the issue by changing the
+> timings, which is not so nice.
+
+Yes, exactly. It uses LP-11 no matter what the downstream bridge ask
+for, because this is the only option.
+
+Francesco
