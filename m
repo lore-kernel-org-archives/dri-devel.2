@@ -2,46 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54640606A337
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A4B606A33A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=PQzAYlpj;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=myDazRKm
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=mFbS1Q1z;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=NABlbKi8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B19C510F00C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F350510F07F;
 	Wed, 23 Dec 2026 08:45:29 +0000 (UTC)
 Received: from sendmail.purelymail.com (sendmail.purelymail.com
  [34.202.193.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0CF1710FCA9
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:31:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4DF4110F846
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:32:37 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=PQzAYlpjprQ5hufunwWRyrf0TMu83IkaMn/FCYGKdn3NHWvTCPhALgDQPt6mgwEi7FSf77FLfqlIhiRgz48Gpt3Jb5VGFpykYX4QfqX3fSUAL5hOpycduC3FcMXFWfjkCEpjxOyxnyCzOXljJ709snTVwEnvk8lZWuUjpdfelSWTViZtwxkdmQEkHqvit8eOLzBOA0x68g7xY9y21DxDWRcI5nokj/d7M3QrLDCFEoXuZqDeM/oAwIhps4AzCRE4bZ3GP7GdY+NASqyNASdMevMEl+VGfs8gVwGj1DOABTtO6nx4kOIuOApMZgMXiqTreM+GjxZgA1GNkA3BxlPHzA==;
- s=purelymail3; d=kmn.io; v=1; bh=o4dVUpIp4IKRpKJzbWxGDLpQedsmOra/hzjamSgfd0I=;
+ b=mFbS1Q1z8dlX1GVBAGxbKdg33kCUuS9h5TPZ8/8TOk9vywrcWsAkybGdnmUw8bv+UKxumJM2m4nqloVEntdQx+iFTa51985flJsj6IeiRRzJvPuaPBrGn66zG9ag7/MBR8qbiwYEeEpR26m4EuHX4H420nG9mZ9Cyaq0RIUQ1tEvPju45HcxroqB0qKjS2jms7gsj6JIatGM9sISiE7rcG3doXCSfHF3ZhNJBpRSHJSPsXdwgib7PlLRcN1OcOJ+NDrGA2bnD5TTgKJUMo65HOk++ClyXFZ6lIawlqaSdAaHLBjxAg2XhFFx3w1w2c3ZshbexXmTsAichoO1kN0EJA==;
+ s=purelymail3; d=kmn.io; v=1; bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=;
  h=Received:From:To:Subject:Date:Message-ID; 
 DKIM-Signature: a=rsa-sha256;
- b=myDazRKm0Zbm6kuxy5sEShMZsjher4Vq7GozjUnDgVzi2eeo0TuQ/7XXVBsNaMLO4MzXAs6aHhcOxlQIV+QPLT+5y+Mup5BoVp8dSk1Zs3cwXkq7f9TotHCtiYNC9QqEb5ogUAAbRjr2pA89gVDX+G/WWmuJc1SFtrl5n9qmpu2eR5kzOLCEGJPLGZZLimHMA4UA+ELVWwHWL4o5yyRU7HVcu1sDOhBogzmjG+TyFX2KaREIrLHvZSsraP8uYYp0gC03gyTGI2tsQmsVTXxuhnfIr0g69sRyy9SpXm5bNB+cdG67rZlQKtdQz47SRhzTBddgI82trxn8wmqNMno/Kg==;
+ b=NABlbKi8BqC8VfdwzxvhyuXf/gavcqIVd23eHuH8+4cZDRHJyDQSVifjh1SqwXszytZ2eUuDhcrCfQ/b6Z0GSJfDc/GQ4kVFcd7B7D78nWR+3qlwV5rkcY12SZRk2OByiRX1DjSJH2iqVdjqyrymYCmsAPKFASHG/JUBH5NsFiZ9xPvKfiDhf98RjuctPyQYah9/9ZCFWCPTn1Igf3+d+4WizuW+Sw47zgLJnQWxnC8utza1i0RTHo+bnKDqTVSAuV79TBXfWprcESlOqMUm5B6gkcK8Wsn9j9sVNHA5aHop/E7ZSZkTIkTxZXUfOhSLuzqV9tsHom7YB32DBkcKFg==;
  s=purelymail3; d=purelymail.com; v=1;
- bh=o4dVUpIp4IKRpKJzbWxGDLpQedsmOra/hzjamSgfd0I=;
+ bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=;
  h=Feedback-ID:Received:From:To:Subject:Date:Message-ID; 
 Feedback-ID: 79623:10953:null:purelymail
 X-Pm-Original-To: dri-devel@lists.freedesktop.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -598162944; 
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 914503041; 
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 22 Dec 2026 21:20:39 +0000 (UTC)
+ Tue, 22 Dec 2026 21:21:06 +0000 (UTC)
 From: Alexander Kamanin <alex@kmn.io>
 To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
  dri-devel@lists.freedesktop.org
 Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, Dan Carpenter <error27@gmail.com>,
- linux-kernel@vger.kernel.org
-Subject: [PATCH 6/6] drm/gma500: destroy the Poulsbo LVDS backlight I2C bus on
- unload
-Date: Wed, 23 Dec 2026 06:20:18 +0900
-Message-ID: <20261222212018.3011767-7-alex@kmn.io>
+ airlied@gmail.com, simona@ffwll.ch, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] drm/gma500: fix suspend to RAM on Oak Trail
+Date: Wed, 23 Dec 2026 06:20:58 +0900
+Message-ID: <20261222212100.3012608-1-alex@kmn.io>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222212018.3011767-1-alex@kmn.io>
-References: <20261222212018.3011767-1-alex@kmn.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -59,77 +55,62 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-psb_intel_lvds_init() registers the "LVDSBLC_B" I2C adapter for the
-backlight, but only its error path deletes it. After the module is
-unloaded the adapter stays registered, with its owner and its bit-banging
-callbacks in freed module memory. Just opening it through i2c-dev already
-uses the freed module. After two load and unload cycles a Dell Inspiron
-Mini 12 still lists both of them:
+Hi,
 
-  i2c-16  intel drm LVDSBLC_B
-  i2c-17  intel drm LVDSBLC_B
+A Fujitsu STYLISTIC Q550 (Oak Trail) does not come back from suspend
+to RAM with gma500 loaded. The driver switches the display power island
+through I/O ports relative to a base that is only set on Cedarview. On
+Oak Trail it is 0, so suspend writes to the interrupt controller and
+then waits forever on an unrelated port.
 
-Delete the adapter when the LVDS connector is destroyed, as
-cdv_intel_lvds_destroy() already does on Cedarview. Oak Trail shares
-this callback; it has no backlight I2C bus, so dev_priv->lvds_i2c_bus
-is NULL there. Clear the pointer once the bus is freed, also on the init
-error path, so that it never points at a freed bus.
+Patch 1 reads the base from the hardware. Patch 2 puts a limit on the
+remaining endless waits in the same suspend and resume code.
 
-Fixes: 89c78134cc54 ("gma500: Add Poulsbo support")
-Cc: stable@vger.kernel.org # v5.16+
-Signed-off-by: Alexander Kamanin <alex@kmn.io>
----
- drivers/gpu/drm/gma500/psb_intel_lvds.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Suspend to RAM on the Q550, with an RTC wakeup:
 
-diff --git a/drivers/gpu/drm/gma500/psb_intel_lvds.c b/drivers/gpu/drm/gma5=
-00/psb_intel_lvds.c
-index cd882786d946..5822aabcce8d 100644
---- a/drivers/gpu/drm/gma500/psb_intel_lvds.c
-+++ b/drivers/gpu/drm/gma500/psb_intel_lvds.c
-@@ -517,9 +517,13 @@ static int psb_intel_lvds_get_modes(struct drm_connect=
-or *connector)
-=20
- void psb_intel_lvds_destroy(struct drm_connector *connector)
- {
-+=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(connector->dev)=
-;
- =09struct gma_connector *gma_connector =3D to_gma_connector(connector);
- =09struct gma_i2c_chan *ddc_bus =3D to_gma_i2c_chan(connector->ddc);
-=20
-+=09/* Oak Trail shares this callback and has no backlight I2C bus */
-+=09gma_i2c_destroy(dev_priv->lvds_i2c_bus);
-+=09dev_priv->lvds_i2c_bus =3D NULL;
- =09gma_i2c_destroy(ddc_bus);
- =09drm_connector_cleanup(connector);
- =09kfree(gma_connector);
-@@ -706,10 +710,7 @@ void psb_intel_lvds_init(struct drm_device *dev,
- =09=09=09=09      dev_priv->backlight_property,
- =09=09=09=09      BRIGHTNESS_MAX_LEVEL);
-=20
--=09/*
--=09 * Set up I2C bus
--=09 * FIXME: distroy i2c_bus when exit
--=09 */
-+=09/* Set up the backlight I2C bus, destroyed with the connector */
- =09lvds_priv->i2c_bus =3D gma_i2c_create(dev, GPIOB, "LVDSBLC_B");
- =09if (!lvds_priv->i2c_bus) {
- =09=09dev_printk(KERN_ERR,
-@@ -794,6 +795,7 @@ void psb_intel_lvds_init(struct drm_device *dev,
-=20
- err_unlock:
- =09mutex_unlock(&dev->mode_config.mutex);
-+=09dev_priv->lvds_i2c_bus =3D NULL;
- =09gma_i2c_destroy(lvds_priv->i2c_bus);
- err_encoder_cleanup:
- =09drm_encoder_cleanup(encoder);
+                               resumed
+  without the fix              0 of 2
+  patch 1                      2 of 2
+  patches 1 and 2              6 of 6, three of them with X running
+
+No wait timed out with the patches, and a test picture on the console
+was clean after the resume. Patch 2 changes nothing visible there, it
+only removes the ways to hang.
+
+The runs with the patches were on drm-misc-next 9ca8ec2d6579 with a
+32-bit x86 kernel and with the gma500 unload fixes applied, which I sent
+separately. The two series do not depend on each other. One of the two
+runs without the fix was the unmodified driver on the same tree, the
+other an older drm-misc-next with other gma500 patches; the suspend code
+is the same in both.
+
+The board also logs "NMI: IOCK error" on each resume. It does so without
+gma500 as well.
+
+Not tested: HDMI output after a resume, hibernation, and any other Oak
+Trail machine. Poulsbo and Cedarview do not run this code.
+
+I used Claude Code (Anthropic) to find these problems, write the patches
+and all the texts, and script and run the tests. The machines are
+mine: I set them up, handled them during the runs and checked the
+screens. I reviewed the patches and take responsibility for them.
+
+Alexander Kamanin (2):
+  drm/gma500: read the display power island port on Oak Trail
+  drm/gma500: bound the Oak Trail suspend and resume waits
+
+ drivers/gpu/drm/gma500/oaktrail_device.c | 107 +++++++++++++++--------
+ 1 file changed, 71 insertions(+), 36 deletions(-)
+
+
+base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
 --=20
 2.56.1
 
