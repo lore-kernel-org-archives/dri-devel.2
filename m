@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C4D606A334
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 10:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11037606A682
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 10:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=br98q9Ri
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoJGqtPw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8E8C10F913;
-	Tue, 22 Dec 2026 10:16:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F67410F9EC;
+	Tue, 22 Dec 2026 10:16:49 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AEC710F913
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 10:16:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F14910ED21
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 10:16:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BBBC660F9E;
+ by tor.source.kernel.org (Postfix) with ESMTP id A4DC661933;
+ Tue, 22 Dec 2026 10:16:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF371F000DE;
  Tue, 22 Dec 2026 10:16:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E031F000D9;
- Tue, 22 Dec 2026 10:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797934594;
- bh=BuLUAfMwuaW0mj456M5vWpgVcNGfc3gd+SrRoJwcUF4=;
+ s=k20260515; t=1797934602;
+ bh=B3iDqVwWaPUjSiXABzJXaK9PSwDYhK/TwDihKoOm8z0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=br98q9RigumpMNiwDLy5x+hT1Vgmyt19DqFzlHT7ne2gAWHIEwV+5wd7ssxIA9KCd
- jXphZ1MRJfr+liy35KXFqrzWwpQTJtUMrlMrd3/zs6Qrhbj0xs1yTFk31L3dAovu6W
- joscT/tuvTm6OdWxGvhG/B5RESEy2njwKWf2d4mVTPjh2/17C51pQJfDXzjl18kEd6
- 3N055Qew/bJ0X0cJd8qRFjZ7rDhUfuQ/jm838VLlmD7laJ9FFTldlhiJL2kxSVk9cf
- uxF1/IAwlWSUVL5BIxHEevIkAwi9pa4AXDQ8Blp99qXr8OLBaTb6yeJs4UtiBWCXPV
- cL6TWhmfULkRA==
+ b=WoJGqtPwxT8H/6NnOL7za/UIR970HgOPMndxdVOzDtQKJtnye5wjjY0qLqQV6FwKz
+ f5pPPjl62D1nAYZs3kwx4Ya/97WxaNNXawnaZEii4xaNRrfnqqkkHr7gbnHlaVv29x
+ fnmvSqzmXChX6m/8YhuD0gIWqw3nw3bRm2fLfG0Pwp+IsQmYhuFloUWdUD7iejDbPi
+ Gi7s4FTBSa+wvtsmMrLE1E9cwdvdPqJhEtxTMhVJJyN7/yCy4cRPr0PmK96GF5YSRp
+ TWIIsnydzkXXJ2TBCnjX1OfY2Ifn7aj+JrzrVG3qswIKWdPJam7pK7bZt1WWCq6wdM
+ oR94a6FyFTBbg==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Gary Guo <gary@garyguo.net>,
@@ -55,9 +55,9 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Boris Brezillon <boris.brezillon@collabora.com>
 Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org,
  dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-Subject: [PATCH v4 3/9] rust: DmaFence: Add ID accessor for FenceContext
-Date: Tue, 22 Dec 2026 11:15:29 +0100
-Message-ID: <20261222101534.620641-5-phasta@kernel.org>
+Subject: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
+Date: Tue, 22 Dec 2026 11:15:30 +0100
+Message-ID: <20261222101534.620641-6-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
@@ -82,36 +82,65 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A FenceContext has a fence context number, which can serve as an ID
-field. This number can be useful for owners of multiple contexts to
-identify them, store them in an XArray etc.
+The original design for DmaFence intended to comply as strictly as
+possible with the "dma_fence contract", which, according to some, says
+that a fence must only be signaled once. Thus, the implementation was
+made so that a DriverFence drops on signal.
 
-Add an accessor for fctx.nr.
+While extending JobQueue's capabilities, it was discovered that this
+characteristic causes - unnecessary - trouble: fence-data must be
+dropped in an RCU-deferred manner because the C backend demands that.
+However, fences are often signaled in atomic context (e.g., interrupt
+handler) where you don't want to drop, but signal as quickly as
+possible.
+
+Actually, there is no real hard reason to enforce that a fence can only
+get signaled once, because the C backend is robust against multiple
+signal attempts.
+
+What is decisive is that a) all fences signal and b) they only drop no
+earlier than 1 RCU grace period after signaling.
+
+Don't drop a DriverFence on signal().
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
 ---
- rust/kernel/dma_buf/dma_fence.rs | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ rust/kernel/dma_buf/dma_fence.rs | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index 5300448882e7..755b089c8610 100644
+index 755b089c8610..d70cfcea94bb 100644
 --- a/rust/kernel/dma_buf/dma_fence.rs
 +++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -135,6 +135,14 @@ pub fn new<E>(
-         })
+@@ -822,7 +822,7 @@ pub fn as_fence(&self) -> &Fence {
      }
  
-+    /// Obtain the FenceContext's ID number.
-+    ///
-+    /// This number is unique for the entire system.
-+    #[inline]
-+    pub fn id(&self) -> u64 {
-+        self.nr
-+    }
+     /// Signal the fence. This will invoke all registered callbacks.
+-    pub fn signal(self, res: Result) {
++    pub fn signal(&self, res: Result) {
+         let fence = self.as_fence().lock();
+ 
+         // SAFETY: `fence` is valid because `self` is valid. The lock must be
+@@ -833,14 +833,15 @@ pub fn signal(self, res: Result) {
+                 // must not have been signaled yet, which we check directly above.
+                 unsafe { bindings::dma_fence_set_error(fence.as_raw(), err.to_errno()) };
+             }
 +
-     fn next_seqno(&self) -> u64 {
-         self.seqno.fetch_add(1, Relaxed)
++            // SAFETY: `self.data` is valid because `self` is valid.
++            let fctx = unsafe { self.data.as_ref().fctx };
++            let _ = fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed);
++
+             // SAFETY: `fence` is valid because `self` is valid. The lock must
+             // be held, which we acquired above.
+             unsafe { bindings::dma_fence_signal_locked(fence.as_raw()) };
+         }
+-
+-        // SAFETY: `self.data` is valid because `self` is valid.
+-        let fctx = unsafe { self.data.as_ref().fctx };
+-        let _ = fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed);
      }
+ }
+ 
 -- 
 2.56.0
 
