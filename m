@@ -2,65 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B79606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 21 Dec 2026 22:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E16B606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eNoS2Sxr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 74F4810E425;
-	Mon, 21 Dec 2026 22:45:29 +0000 (UTC)
-X-Greylist: delayed 606 seconds by postgrey-1.36 at gabe;
- Mon, 21 Dec 2026 22:45:23 UTC
-Received: from smtpout1.r2.mail-out.ovh.net (smtpout1.r2.mail-out.ovh.net
- [54.36.141.1])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AC2810E425
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 22:45:23 +0000 (UTC)
-Received: from ex.mail.ovh.net (unknown [10.108.42.172])
- by mo511.mail-out.ovh.net (Postfix) with SMTP id 4jtXxf52c5z9rwg;
- Mon, 21 Dec 2026 22:29:42 +0000 (UTC)
-Message-ID: <9530f37c-2351-437f-a486-83242c8014fd@aliel.fr>
-Date: Mon, 21 Dec 2026 23:29:40 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94B0810E3FA;
+	Tue, 22 Dec 2026 00:22:14 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF84710E3FA
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 00:22:07 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bdc862b885so2701935e9.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 16:22:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797898926; x=1798503726; darn=lists.freedesktop.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=XJV/fLe8yb0ZjOSgYIP+O+Y/YugHicpX7eqLLvJ5sys=;
+ b=eNoS2Sxrai1i+ojEOKzZbnJpPtQpFiIdcFZbpjOVOlKn320ebARJlkaNp6xZAUSOC+
+ CL2cHsVebgw7VxoJmERpKEAuNftTXD2Nb/QhxSb8nKAJc092BTU/DGyaEnXm00abw3I5
+ PA9iUGb0wpHfnzy7t7U4sR2me/8kTjCOafjVD4/yrsD1VAyaGdt1kNEoFeAFRzg3o60H
+ 018cwrqIbVTxY3sLq1EUKWdaV0tWiQOZDlZzU16CZSe+c0S3PrvirxH+UjlhFnZ+/7KC
+ CRVEqx5/WzseGEtgaNgy2yO8TM+Uj1jP4omJOkIrL87iv2BKAcxArXSn7HCODwfhgCni
+ Rz2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797898926; x=1798503726;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XJV/fLe8yb0ZjOSgYIP+O+Y/YugHicpX7eqLLvJ5sys=;
+ b=2UZb7kzI3d92LM6hFMB4dvnjhJl5jXmKsV3dUyFcDV0Te0hX7mfo8VP8TAw3u0LRSe
+ YFmCP8XSoK6KObrFYaBl0O2ZJ50vyAzlBloyn6pib2ljJjnYE7TnLR2pYUYKNdFbN0QD
+ GAtva8IhwQlXb50fKK8vV3IYkmEhQk7n1N+GdYtadKPckpEM7GHmo8y7S5WyuhvXtKPU
+ cvuvrKL7+jTqg6UwCgTDv6IwDMTX1BFau1ki4tghmCEsm9RyHmUcHDMFEBtCMAqA5GAF
+ 5QZ2vTopdAZRdDD9Htr5RKqG00uP3JIqi7qyibRcd9UoPYVprGFm9QNeMovsy4B4RHVL
+ 5SIw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHCOxe4zSj5GZhUlO8ovVtmv/kOnSKtJACJ5P8n9A545XWTk4bWFe7Ur2CgYwZI1Pa78x2NQMElemM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG30O9inHmPoN6FwWCl7rRv9j5ok3Vh1vnwrWMEHFqmbepvVh25
+ FonoedhprPpTomUpu9IJvNnOgbvCi8SIu2rZQbK/SI7FXrX3sHxVkbr1
+X-Gm-Gg: AZFdTZeWdooEKUeiIBqeSsZcD2b/JgRumYk1IGp6DxiDrrFT0ZEZ3TYiN3pYqe50umG
+ bgRv5DuhCojxUBKko0UQJH5YDTg5ccWhgWYMXUalAmM+HRfNEimd+EBQL5WIPwN60buH2VE19LH
+ SO0Ao5lDC3znImeuY6J+PZuiRLkPE3JgG6PDpnbvbYy0jvyBuumUmyUnoY2k11SCa/nb6r0GL55
+ 6eOhstf0U93Vf2uK6F7kwWOMNyEZCCvI1r/UINHwFkQ2vY5FT6ApCgbvHArE5tOd7qTf7VSGccQ
+ uj1c7bwVPo0JeTD4okjF/pbELNRqrwYPtZu08HxZFvCCdTdyxK3yfhlncpTka/19z0x1PJhJCap
+ QglpYZNYVoGNXHgu4pUJ+gXtH7qAG2CTokCeos6T1zjdpS1Z1UeDsD5zPFj229tprJ3IS5bEg94
+ uSKnGFQoc1mCem7DVPWFLmUibnlDFPqOwhE6rzn3C4rhI16aH0yjJWpVWDHylOC2lY5Kkp8OvXC
+ 2QWKatDZEfePrymq4TSiiUqE61HtwGp5AsXNoC6ZynqyQtki9Q3spze+Ou71e/46xowBre6E1j2
+ UMrJubkOzgOGTkMotVABnUJNN9j+o4opMXmOanGeqncqugcvjF5IG/Q4+no1gR1PLZzAzUvvaBB
+ t5q5i+HHY6g==
+X-Received: by 2002:a05:600d:6504:20b0:4bd:ca55:719c with SMTP id
+ 5b1f17b1804b1-4bdcf85c449mr3900375e9.3.1797898925828; 
+ Mon, 21 Dec 2026 16:22:05 -0800 (PST)
+Received: from michalis-linux (adsl-75.176.58.251.tellas.gr. [176.58.251.75])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdadf61d5esm259671035e9.0.2026.12.21.16.22.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 16:22:04 -0800 (PST)
+Date: Tue, 22 Dec 2026 02:22:02 +0200
+From: Michail Tatas <michail.tatas@gmail.com>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Douglas Anderson <dianders@chromium.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] drm/panel: feixin-k101-im2ba02: Use _multi variants
+Message-ID: <aynCqixMmSfBTFm7@michalis-linux>
+References: <20261221140439.916486-1-michail.tatas@gmail.com>
+ <20261221140439.916486-3-michail.tatas@gmail.com>
+ <94456797a5a63946194f1a681c07163c68dbe57f.camel@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
- GPU
-To: Neil Armstrong <neil.armstrong@linaro.org>, Lucas Tanure <tanure@linux.com>
-CC: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lee Jones
- <lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, Vinod Koul
- <vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam
- <mani@kernel.org>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu
- <jian.hu@amlogic.com>, Jianxin Pan <jianxin.pan@amlogic.com>,
- <linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <mfd@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-phy@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- <linux-pm@vger.kernel.org>
-References: <20261213100421.907799-1-tanure@linux.com>
- <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
- <20261216154650.1406363-1-tanure@linux.com>
- <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Language: en-US
-In-Reply-To: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797892182; h=from:to:subject:date;
- bh=OtnAaM+WvoXIDR2Vmn7TfpXsfLugw4bB7nZcjXEzx88=;
- b=GEadZxuMk32toQmwRBPfMSD+kBe1mdQ5i64sNg43iREmmQveM4DVPtDE6O83QGi+ZWNNJbVUKzq8tA+xCkK4j7B2/HvnA3HQnJweHQS8l3Kc3Z2nI/bSnZsbPNJ5dtAyL7BD2lIdRlQS+Uxc8cnDnHOywu2qdFq3drC6wL0b9j6+ULwv4rdS5wXsc1nteLO0nVKxK9gErLWcvDDLHOsew6VcqkJGCJ5E5iA/cnjYxO71suwtBU0UlnTIi4Lj/8zTNgVd8hpKM9dBblTZXdkw/sP+nP3Gyk45HTU6vV9bfZMryZDRpAgiKe2JUvZBihckgGyQKo9OVxUzez3SvuYCUQ==
-x-ovh-tracer-id: 12130445596793245036
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFas81Bv4eovNunLCRFcQXoNrVJHDp7LEz21k/RslaqMnWDhnEkyU8QdYN9wiMlQrZ9RDLOQewAaHgbj4y13beO+J0qMS0XCZqgqQpfOdxdQU0eZILa3S4Qq/dOFii+wG5qOpbRUtQYzrUa/T3I8cdnC9ZGDnQPxHhiLwljLjQRKzS4E/MiDz8TyAlnk+ZWd8jpTpw7TMTVYwOoBtsulYck20/cbk0ne7NnpY0yOuDOXZgGp46+lSQimS0n0PHdTU4PADtVV1fWUVRBsVKF2uOSKPwKRq6HU6KVl97J7CJEf4PC+agRp04y6pvfc9nT1bhYDHAUGVQY5w3xeBURk/xPnPUGjHFnDayPkBbSydd4PQyT3eXXdJCnpTgetbhvYrMkiHFgIx+aJlO5DcFl1rmDx/GLUlp7aGPmvlFZujl+ZqQ5AwEiBPkrjL4moosMmyJLlV6z8k6pLQewtrOXM36hPokLDLJn2ktAuLOiV2sWSlpCDhqf6jOGimJZYI7HXKGXuOnm7jXhtnfaVDagVyvmDFtbQvjrorL90+6sJ6irylSJRKzyMkggz5eevQ1sEFjQ6XZoVhdEozlPZ6M6GqpTqO6QA8tPa3XDDB/wD300DkPP8Blbp+b5cl3w92k/WxuWybpp4erIo+z+P2GG1MI/GyxZ6LCL9Rr8beEis4Plew
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <94456797a5a63946194f1a681c07163c68dbe57f.camel@iscas.ac.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,102 +95,26 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 09:48, Neil Armstrong wrote:
-> On 12/16/26 16:46, Lucas Tanure wrote:
->> Hi Neil,
->>
->> On 12/14/26 09:51, Neil Armstrong wrote:
->>> It would be better to reuse the current drm/meson by making it more
->>> modular, try to move the current GX/G12 code into callbacks and
->>> implement
->>> the T7 with this.
->>
->> OK, I will do that. I compared the registers: of the 81 VPU registers in
->> the T7 driver that meson_registers.h also defines, 79 have the same
->> address as on G12A. Only the two OSD scaler control registers moved. So
->> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
->> small: the encoder routing through the secure monitor, the per-OSD
->> colour matrix, the OSD blend and scaler setup, and the video clocks
->> through CCF.
->>
->> My plan:
->> 1. A refactor with no functional change: a per-SoC ops structure in the
->> =C2=A0=C2=A0=C2=A0 match data replaces the meson_vpu_is_compatible() che=
-cks in the
->> =C2=A0=C2=A0=C2=A0 plane, CRTC, VIU, VPP and HDMI encoder code. I can te=
-st G12 on a VIM3
->> =C2=A0=C2=A0=C2=A0 (G12B). I have no GX board, so I would need help to t=
-est GXBB, GXL
->> =C2=A0=C2=A0=C2=A0 and GXM.
->> 2. T7 VPU support as one more set of callbacks.
->=20
-> Great plan
->=20
->>
->> I would base this on Ronald's CCF series, because it also changes
->> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
->> should I wait until it is merged?
->=20
-> Sync with Ronald, it's fine to rebase on pending patches
->=20
->>
->>> Separate nodes, as today for GX/G12.
->>
->> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
->> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
->> node. The HDMI PLL and video clock setup stays on the VPU side, as
->> meson_encoder_hdmi does today.
->>
->> Other changes for the next version:
->> - The T7 HDMI TX PHY has its own register block in the analog control
->> =C2=A0=C2=A0 area, accessed by MMIO, so I would keep it as a separate PH=
-Y driver.
->> =C2=A0=C2=A0 If you and Martin prefer it inside phy-meson-hdmi-tx.c once=
- Ronald's
->> =C2=A0=C2=A0 series lands, I can move it there.
->=20
-> OK for a separate phy if it doesn't duplicate too much code
->=20
+> > +	mipi_dsi_msleep(&dsi_ctx, 50);
+> > +	mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_INIT_CMD_LEN);
+> 
+> Maybe this could be also converted to mipi_dsi_dcs_set_tear_on_multi .
+> 
+> Thanks,
+> Icenowy
 
-@Lucas,
+Hi Icenowy,
 
-I think it should be an anactrl syscon for S4/T7 PHYs.
+This is changed to mipi_dsi_dcs_set_tear_on_multi() in patch 3 of the
+series. I put it there because it is tied to dropping timed_cmds. If
+you prefer it in this patch, I can move it and send a v2.
 
-
-@Neil,
-
-For v7 can I send something similar to v5 [0] but with a reg on DT
-binding. So it would keep consistency from meson8 to newer SoCs.
-
-[0]
-https://lore.kernel.org/all/20261127-meson-drm-create-hdmitx-phy-v5-0-88c43=
-eb95468@aliel.fr/
-
->> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
->> =C2=A0=C2=A0 their own series. My vid-pll-div patch does the same as Ron=
-ald's
->> =C2=A0=C2=A0 03/18, so I drop it and use his.
->> - The cursor plane comes later, as a separate patch.
->=20
-> I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be
-> used as cursor plane,
-> base your code on this tree.
->=20
-> Neil
->=20
->>
->> Thanks,
->> Lucas
->=20
-
-
---=20
 Best regards,
-Ronald
+Michail 
