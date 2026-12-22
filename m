@@ -2,98 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7E9606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2572606A6A2
 	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBa8pjGo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIKleHMd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 69CF310FC73;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E0AEC10FC77;
 	Tue, 22 Dec 2026 20:21:07 +0000 (UTC)
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com
- [209.85.128.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 514E210FC53
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:39 +0000 (UTC)
-Received: by mail-yw1-f177.google.com with SMTP id
- 00721157ae682-8b8dd58ed59so11440747b3.2
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:39 -0800 (PST)
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com
+ [209.85.128.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 634AA10FC58
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:51 +0000 (UTC)
+Received: by mail-yw1-f181.google.com with SMTP id
+ 00721157ae682-8b8f0a24ec2so11462307b3.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970838; x=1798575638; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797970850; x=1798575650; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5xkYu6MIIKYvzxv5nA2hyKWeElt99I1U+wK2I/I6DRE=;
- b=KBa8pjGoWN4ixNGKV8IufboAcYmPv4LQjzcx3cOQTcw/AsMsBpIFEm9aJOz1pO+tkN
- y2QCqpL9hIuIOw1YkPPhTuHEN9SD+1y8DdoacRcTAqal33khFB/IPAagnYpUHqK9D1GG
- tC2KbtFZeGaOjnC8k5hH6iKZCBT3xrktS9EUra22SyZpm+nvsLG+h6lNXC7BRvmZMwUc
- VaIw6d1GvErN4Itbc4Ry+4Pzg73spO4vE86Vc3ZHb/y/GvWbYUwJN9zzbgeaeR3feXMI
- CtP3aJ2LO/BoghCYINRwy64yyhHqw3EIxwaimcpWzFTuSPR6sSk1/zP3lgszz1bSa8NQ
- kmqQ==
+ bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
+ b=QIKleHMdKnt1l18owNTaaHWS4PBOpbCxsCaoLDQy3kXN9JbrsoBNdEakhiDxPJCGq5
+ C6zBp5/cFU9gFoq1giug5J5rks44RRmow4Qm2UGN6KmXGs3ozwG8d5ai0eTY5sYkUHX7
+ /mPp3TAFahvFhLFdsYVgNR3nnbNmfKBZfYv2feEqrN93ibKOrfs2ilnfkgIsjF0K+4PS
+ uUWR7HozEYZjMMFQnh3gq/iOy6QfzmrOFNhdK1hDqTuli6/0+KoExoKHadtsHYV+URN2
+ jcn9X5GiV66YjpA4XX4f77OJRor12u+xAgqRwoIyr7Kyu5vaVJRjaZNg/kVSH0BAd+5/
+ YXRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970838; x=1798575638;
+ d=1e100.net; s=20260707; t=1797970850; x=1798575650;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=5xkYu6MIIKYvzxv5nA2hyKWeElt99I1U+wK2I/I6DRE=;
- b=0RDvA7/BLDVr0x2Q2qQsoxi+3f0rKt927Qap7/kwgJ6Hw2bWtuKUyx+ptWnDgbmOHn
- wEnxh2xgjy9jepBTpFJnpWnHH+NX1nNDqdxa+yw2GRdpuwegYeUlGJJc1pOQQlWNjKH3
- oTak0NRwK+4qJeM0TZOv2XQKKCP7QZSim/0vKR15uiNBWRdQUWy8EAQ8hfy1v1g1nzr/
- VZs/Po9J3ltmb/76mmuxOf3Nna3uCPOgKp9ZZ95qsjqGVH8MW67x4hHpGWr46xKyeNBI
- JHH0cm+dyRvKY3srebaAADj4I915Reg+FNygnDdHPyvIcpP5+mx+NPmzuvbPRBKzAAP4
- Mngw==
-X-Forwarded-Encrypted: i=1;
- AL+hErF3Dle9WMFxAvHj3BHadmdZgdsXU+B4p+X838Ym9eG1X8laRJE9KreQHH0svO4A0kT5joruMPkMnZI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uELj3A8hePjPGnu6eUSUb98253ViNzivoW5NRM+lAleX1apY1lX
- zIcxE2y4Aly1M6TS8TTdZHpVHd2sEbxAabLbkhUH3pKjdUFvfiD1E4F4
-X-Gm-Gg: AZFdTZeVTm1Df0EXmnghozBQuc2Am2ZN5emrMyXCc2dV7ACAgT5BQ4BeGTrllDuI2l/
- fguoBbcVT2hJoOotl4jjEIBV0zP1Fg5WzaviA0c0s/aV3XhKisU156Wk8hQst9szJzYAHiEjzIJ
- i5G7UGE/G407hlmVBR5SP+w9UaOyBnaBKFxIxWHcpiqrUFmbjPkzlRPgvZdvC2iDcqIrY25ur+r
- vyhPSgY2uGYzaCTwapkehcuiz9BxzOyhg7heh/lN8LvBcsFK666lKRc+hCyz6jfdxsVfxA+ZuWS
- rRhU3uERU/YFv5MGIrFEGmZ+nzTwllTFB+vBH56HNfaJDZVV1XFv4KNvCWJSRhxuEDoYKMKL3mv
- vh5mgPOSyPuLodgq1Uy7nqH+ZFbE86Yv1Fl2xMzQyEEUfRK5x63Nr/6EsG+qcbtTm3f1Y9OJW7V
- CeP8jSOU9kjFMbIAi1sMVQM92jKVkbJH+7la4J/6RMenRiDkcYZTCho3NuVWdsanm5UhjWN8lX+
- dt9IRDU3tWfERh51ckl6p+ou4UuCn9xsZZOPStCw2DHvH53WUXl1DxywHaLm9TSWC+Ua6ESKrJe
- gTuAREf5P0Tr1Ma4++jBwhe1ap7gzafP3Hr+YNJO70C+s5kJkbQ6nG3UL2KU/Wl73qt6rohZ/zP
- G55p/RvZB7hbgCxtpdHpCOiOuUw+byMvkynyjckcwTOVuXMfr8b4TCfDgKDuSg64=
-X-Received: by 2002:a05:690c:388:b0:8b4:fc2d:2fbc with SMTP id
- 00721157ae682-8b9193229a4mr8417627b3.17.1797970838130; 
- Tue, 22 Dec 2026 12:20:38 -0800 (PST)
+ bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
+ b=gus4OYzKiDFgJWrwDdmrfEP938ZmUNWfYZglWX5KihaqoLIui9nNqwIx6RvODmSXcv
+ PjHA8188GYbDmU6uCHObVer7pDLP1s9VPE5G17l65uEAXqoBNlwnqq3k4/5pE7dtQp2d
+ 2MRj1gi+b29lDmNEfjZSGUZu8TyNRJlqDlDGKVP7F8o6b3NYl6zkryGrntpEmH30HtPD
+ 8yB9BoFUkOBCdPJsGeTJTZwAw91zh3OhsgsYWTTtsL2p/SYhRq9LyRXpdHtdBDFVuotm
+ 9nSJSDvCv4szLEJgYxrZVQl4Qdl71qN1W4YDuKsDiFE1lYB4yg155QVhCW7FxUvwkJ0e
+ I71A==
+X-Gm-Message-State: AB4q+uF4HZQG7PDFE0+3EpDYY3p19t0/4DOhvVYQR1I/O529bs6XHjN9
+ f3FiSyIeCGfF3RVHkFDjjlPQwGKEmzADUSF1eHYbKn/Clr3VNM/08/34
+X-Gm-Gg: AZFdTZcCJNTutstyBri71dM/Vn3hecshJYXNh28RktdXrtdd+alcon2OQB9a5ncKLLc
+ qQdjUWmGzdJti/cp072SJJ6+TAGuzdWL0XLF5TiHHI85/H5H37GP4D3V1uZiYhMNg9NGDKK3Wdw
+ YmB120WuLp9205JVNnUDEmVw3sd0+kywRTVxLVtnaeF96rfksZneI3bUs1zO7+aEBGMiwg2S0z7
+ SGoZxp67cVtLVnJY0CQ0FC4AvcMHHhenAywcUlPuTgaPjZrDjnCkQvXfc4bLe+6Iy0ZEZX1Of/r
+ ysGXCJobObUti3T1oY99jfjOPyGf2R7PuWaCJDs66VNXmmXKFdBXB40Gl+jDsdowq1ZOiQH3a4s
+ xcJk3EN9zLDQJs2JIoS0TJmb1DKajij9aDuqfDQjqDHsTPCxal2qa25Ihv/bZTvKZgLLzXoBl3z
+ 1KEI9FJI7NJetWbmjTUx4tCaMx2ATZJUvNY54ZdBwqDXMwWI6nfcxpQh9VUuvn78gHs0OVjSbQG
+ AvtsxnlL9akaIZHnU4huq8GBPc1wpMhjyDwCrfDQHWvJM30TzTzSsK6E5DVcNtmqEBltHImBHh9
+ vdrBY1xzVBSFc1natfOvPzaajPrwlTuNF5EJIScqAqS8rJtdAbyBXLpNr6Y8JfYlBcrGO+bhuBh
+ IZ6SjJoM3o/Uuq7bAH4Q6lnpo+DPtcxAbVmHHsaULMJdYfNCSISTqNzDq4rco6LPG
+X-Received: by 2002:a05:690c:9507:b0:8b7:f058:8f97 with SMTP id
+ 00721157ae682-8b9192fad9dmr7639327b3.56.1797970850251; 
+ Tue, 22 Dec 2026 12:20:50 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b9236de8cfsm5105897b3.20.2026.12.22.12.20.35
+ 00721157ae682-8b8e2ef411csm52631417b3.35.2026.12.22.12.20.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:20:36 -0800 (PST)
+ Tue, 22 Dec 2026 12:20:49 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:20:35 -0500
+ Tue, 22 Dec 2026 15:20:48 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:30 -0500
-Subject: [PATCH RFC 4/5] drm/radeon: flush userspace aliases of GTT BOs in
- each command stream
+Date: Tue, 22 Dec 2026 15:20:44 -0500
+Subject: [PATCH 3/6] drm/radeon: retry a GPU reset whose IB test fails
+ after replaying the rings
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-parisc-radeon-coherency-v1-4-116577b78bd9@gmail.com>
-References: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
-In-Reply-To: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+Message-Id: <20261222-b4-radeon-reset-v1-3-7ad648958880@gmail.com>
+References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
+In-Reply-To: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Matt Turner <mattst88@gmail.com>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3834; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=0+lmigsU+40zzWixB7DsMbHPY111qaf0GQBchcNjj9M=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bnfnPFPljWN++iFR/RRHwSfhiMthly/naCx+ddb5Q
- WxjmPDpjoksDGJcDJZiiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- CGToGDFwcQrAVGsdYPjv8WSJs4CSiMTuJ6GV1RV/XKSt54SdLig7czTx04l1G67JMvyPr5HJKc2
- 8rqrF937L8bvtKwyrK6dOWVl/0iilTVnp9SMmAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3479; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=NjH8DUy3GQb84/rNGJ/r6ufnIQVRopMCBctWFBZ4hBw=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs868Okon532TtPw64pcnT0GioILl/4MOWEv5rFgW
+ sSOGTovOyayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChY8TAxSkAU70jm+GvtO+2b1JxRy//XnHc4Wf4aZ+cXRKTGo5vLJj+cCGbUYhPJcM/beG/y3Z
+ c+bTtLw/nQUG2Xuc+Ld8HjFELz6zYWxrN906OHQA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -115,106 +111,102 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Userspace maps GTT BOs cached at arbitrary cache colors. On PA-RISC
-the GART snoops the cache at the kernel linear-map address, so lines at
-the userspace color are not coherent with the GPU in either direction:
-Mesa's query buffers read back the values the CPU wrote into them, not
-the GPU's results (piglit occlusion-query-discard,
-ext_timer_query-time-elapsed). A whole-cache flush on every submission
-hides this.
+radeon_gpu_reset() saves the unprocessed commands of every ring,
+resets the ASIC, replays them, and then runs the IB tests. If the GFX
+IB test fails and commands were saved, it returns -EAGAIN and leaves
+needs_reset set, expecting the caller to reset again. But the failed
+test has already cleared accel_working, and radeon_cs_ioctl() checks
+accel_working first and returns -EBUSY, so later submissions never
+reset the GPU. Only the page-flip worker loops on -EAGAIN, and it
+runs only with a display.
 
-Flush the userspace aliases of every GTT BO in a command stream once it
-is validated, with flush_mapping_user_aliases().
+Seen on an RV730 (HD 4650) after a lockup from several concurrent
+piglit tests:
 
-This finds only mappings made through the DRM device. It misses a BO
-that is mmap()ed through its dma-buf, and userptr BOs, whose pages
-userspace mapped before radeon saw them. Mesa's r600 driver does not
-expose userptr on big-endian.
+  GPU softreset: 0x00000019
+  GPU reset succeeded, trying to resume
+  ...
+  radeon: fence wait timed out.
+  radeon: failed testing IB on GFX ring (-238).
 
+after which every command submission failed.
+
+Before commit 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read
+mode during ring tests, v5"), radeon_gpu_reset() retried by itself,
+without replaying the rings. Do that again when the first attempt
+returns -EAGAIN. exclusive_lock is dropped between the two attempts, so
+another task that found the lockup can reset the GPU first, and replay
+what is on the rings by then.
+
+Fixes: 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read mode during ring tests, v5")
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_cs.c     |  3 +++
- drivers/gpu/drm/radeon/radeon_object.c | 29 +++++++++++++++++++++++++++++
- drivers/gpu/drm/radeon/radeon_object.h |  5 +++++
- 3 files changed, 37 insertions(+)
+ drivers/gpu/drm/radeon/radeon_device.c | 41 +++++++++++++++++++++++++---------
+ 1 file changed, 30 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/radeon_cs.c
-index 2b3a2e3377ff..1bbd7db63e19 100644
---- a/drivers/gpu/drm/radeon/radeon_cs.c
-+++ b/drivers/gpu/drm/radeon/radeon_cs.c
-@@ -203,6 +203,9 @@ static int radeon_cs_parser_relocs(struct radeon_cs_parser *p)
- 	if (need_mmap_lock)
- 		mmap_read_unlock(current->mm);
+diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/radeon/radeon_device.c
+index 9e4dc4531c90..3bc90a29f696 100644
+--- a/drivers/gpu/drm/radeon/radeon_device.c
++++ b/drivers/gpu/drm/radeon/radeon_device.c
+@@ -1752,15 +1752,7 @@ int radeon_resume_kms(struct drm_device *dev, bool resume, bool notify_clients)
+ 	return 0;
+ }
  
-+	for (i = 0; !r && i < p->nrelocs; i++)
-+		radeon_bo_flush_user_aliases(p->relocs[i].robj);
-+
+-/**
+- * radeon_gpu_reset - reset the asic
+- *
+- * @rdev: radeon device pointer
+- *
+- * Attempt the reset the GPU if it has hung (all asics).
+- * Returns 0 for success or an error on failure.
+- */
+-int radeon_gpu_reset(struct radeon_device *rdev)
++static int radeon_gpu_reset_once(struct radeon_device *rdev, bool save_rings)
+ {
+ 	unsigned ring_sizes[RADEON_NUM_RINGS];
+ 	uint32_t *ring_data[RADEON_NUM_RINGS];
+@@ -1783,8 +1775,11 @@ int radeon_gpu_reset(struct radeon_device *rdev)
+ 	radeon_hpd_fini(rdev);
+ 
+ 	for (i = 0; i < RADEON_NUM_RINGS; ++i) {
+-		ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
+-						   &ring_data[i]);
++		ring_sizes[i] = 0;
++		ring_data[i] = NULL;
++		if (save_rings)
++			ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
++							   &ring_data[i]);
+ 		if (ring_sizes[i]) {
+ 			saved = true;
+ 			dev_info(rdev->dev, "Saved %d dwords of commands "
+@@ -1863,3 +1858,27 @@ int radeon_gpu_reset(struct radeon_device *rdev)
+ 	up_read(&rdev->exclusive_lock);
  	return r;
  }
- 
-diff --git a/drivers/gpu/drm/radeon/radeon_object.c b/drivers/gpu/drm/radeon/radeon_object.c
-index b8975895e6bd..ef7ed80d5cf4 100644
---- a/drivers/gpu/drm/radeon/radeon_object.c
-+++ b/drivers/gpu/drm/radeon/radeon_object.c
-@@ -30,6 +30,7 @@
-  *    Dave Airlie
-  */
- 
-+#include <linux/cacheflush.h>
- #include <linux/io.h>
- #include <linux/list.h>
- #include <linux/slab.h>
-@@ -288,6 +289,34 @@ void radeon_bo_kunmap(struct radeon_bo *bo)
- 	ttm_bo_kunmap(&bo->kmap);
- }
- 
-+#ifdef CONFIG_PARISC
++
 +/**
-+ * radeon_bo_flush_user_aliases - write back and invalidate userspace's
-+ * cached mappings of a GTT buffer object
-+ * @bo: buffer object, reserved
++ * radeon_gpu_reset - reset the asic
 + *
-+ * Call this before the GPU uses @bo; see flush_mapping_user_aliases().
++ * @rdev: radeon device pointer
++ *
++ * Attempt to reset the GPU if it has hung (all asics).
++ *
++ * Return: 0 for success or an error on failure.
 + */
-+void radeon_bo_flush_user_aliases(struct radeon_bo *bo)
++int radeon_gpu_reset(struct radeon_device *rdev)
 +{
-+	struct ttm_buffer_object *tbo = &bo->tbo;
-+	struct address_space *mapping = tbo->bdev->dev_mapping;
-+	struct ttm_tt *ttm = tbo->ttm;
-+	pgoff_t first;
++	int r = radeon_gpu_reset_once(rdev, true);
 +
-+	if (!mapping || !ttm || !ttm_tt_is_populated(ttm) ||
-+	    ttm->caching != ttm_cached || !tbo->resource ||
-+	    tbo->resource->mem_type != TTM_PL_TT)
-+		return;
++	/*
++	 * -EAGAIN: the GFX IB test failed after replaying the saved rings and
++	 * cleared accel_working, so the CS ioctl won't reset again. Reset once
++	 * more without replaying the rings.
++	 */
++	if (r == -EAGAIN)
++		r = radeon_gpu_reset_once(rdev, false);
 +
-+	/* 0 if the BO has no mmap offset, so userspace cannot map it */
-+	first = drm_vma_node_start(&tbo->base.vma_node);
-+	if (!first)
-+		return;
-+	flush_mapping_user_aliases(mapping, first, ttm->num_pages, false);
++	return r;
 +}
-+#endif
-+
- struct radeon_bo *radeon_bo_ref(struct radeon_bo *bo)
- {
- 	if (bo == NULL)
-diff --git a/drivers/gpu/drm/radeon/radeon_object.h b/drivers/gpu/drm/radeon/radeon_object.h
-index d7bbb52db546..ac4eac949a2f 100644
---- a/drivers/gpu/drm/radeon/radeon_object.h
-+++ b/drivers/gpu/drm/radeon/radeon_object.h
-@@ -141,6 +141,11 @@ extern int radeon_bo_create(struct radeon_device *rdev,
- 			    struct radeon_bo **bo_ptr);
- extern int radeon_bo_kmap(struct radeon_bo *bo, void **ptr);
- extern void radeon_bo_kunmap(struct radeon_bo *bo);
-+#ifdef CONFIG_PARISC
-+void radeon_bo_flush_user_aliases(struct radeon_bo *bo);
-+#else
-+static inline void radeon_bo_flush_user_aliases(struct radeon_bo *bo) { }
-+#endif
- extern struct radeon_bo *radeon_bo_ref(struct radeon_bo *bo);
- extern void radeon_bo_unref(struct radeon_bo **bo);
- extern int radeon_bo_pin(struct radeon_bo *bo, u32 domain, u64 *gpu_addr);
 
 -- 
 2.56.1
