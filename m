@@ -2,84 +2,110 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 153D4606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC41606A680
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8wZ//1k
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L/5g1cW3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7269510E30B;
-	Tue, 22 Dec 2026 07:54:59 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A38F10E30B
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 07:54:53 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4ed488691d9so264374f8f.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 23:54:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797926092; x=1798530892; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=pe2jDn/KqnC0MOlP+zVbcXaCQ71BjevmdgOH3HcezzY=;
- b=p8wZ//1km3KjR/RRcQvIo1Hnx0yykSwjCrbutpb1lSGvbKXJ51EhGuofJjQ+X6lJj4
- Rbtc51PYsKL7gQPDvEgdM774NcDmMItSGBTp9C4hITlZfBtZOnR6qXmQ7F1Cude0BOCk
- IvK4UwGx9xxim9qJwyUtT7Pt3LRSymJ11wbdDHaqOnWp2lXzTLIOpaYXEDDD9+gzWTW0
- UPiX5GFwWjUDO2ZTMAy8cujp37h1eufQbFaZZlyK6V3VpNuHyv3PWJVayxhYxGOhLigB
- Ctpu4zXERZdtAJBHlh1U3bsCt50wnlXJ/1pCv/hAtxcRY0nPWiCjr/ZqVwdfxvILIoe2
- o/9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797926092; x=1798530892;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pe2jDn/KqnC0MOlP+zVbcXaCQ71BjevmdgOH3HcezzY=;
- b=ryqZXn0+8hKj/w+Dzu+bjpGIE2eIrMSEi/I6TkHcMJ7lG11+5SaR8Dl2RDSPszY3M3
- AEX0sgJmyXLr4spCD//AVALMCPXvA9uO08hk2lpp3fC5hdwp15M9QDtf1sQTYCpkKVLa
- UU6dTy/+AYWejOLUdg0JTr0js4m+f/wKdJsh1q8k2awrnLDYqpB83GK2091eZkfp+FU4
- 2/EcAb1BuFDqBNqKpVo0hz/9gTAsE6GzZrhxqe6+i3niYY86E37gm7VU04VZbyCsuGCn
- hCMvTCmEoDFQzFqwzDk32tTtkihxti2g/sopeylyY1pSE/wWYhknxROQqj3G46YaZIGs
- +9eQ==
-X-Gm-Message-State: AB4q+uHbE88/TBXGfTtDnyXqit/i0e71VUZWpOQq0m4fvx5FLv3c4N8Q
- E8jRoO/d6BGGbBaZjkVC5FTCcjmIMB6OEkHoEcTtbjuSWceiLwUN3SJz
-X-Gm-Gg: AZFdTZdploIa0CLLpJX41t4hcLRmPX7SV0Qqn9SOxhAbWmLUmX0qa9nPt/ZDqTMel7B
- b4AwA6ss9jvjtiq+xDMBVLuuFsrJgIZdlWqbZ5mW01PEx6KCyMmArsRVjJB8uIm9Gr6paYgso5B
- Fo/dFLaFwtIE2NnQwvKhQIpeMJ1OmYzGfmftKEpP7oL3StnBI2lFbhTZmt5zdUFHjQvkDERluRQ
- v7m8dSG5wP29AEgTtrRbPBGYf5LNS6uwEq8AgWOx4YGk3QhB0Ah1fKvDELqSAHBu26E/x8vS1y8
- 8sbCkpTbZ3ZUFXi0ylVKivA4q6b/BNXAd72y4XySMnJK89tMg3EJeYyn7oC2rtfRtFFiPdVMJdc
- jzSVTJm7zlIhH72zr3rbybxkyt1KB9i4KSK5IaYun3Vcc1lWO6DOh47FY03dG3VpD7ucOIBG59f
- AtfVGf0cbdlPgbo07+RA+67uMKIfGD/JlgACMrmqBZcISCRSlvXHT6SxspfaJNDC8UznY/hS7Cy
- WYJDii1ajspKDzNR9BOJ7Imj2PfZGmKZ3iqxUMp4kGSGZ//w+2nIjh8hEsliwEERtyw+Wmi6/0i
- 54K/GXIQYyeERBwRtJ1Hj+/99+gBBnUDHWtl5dU/6lO9j9AGnbDa9QffwhCcfQmN4jPuFCAlj92
- S7ZrJ
-X-Received: by 2002:a05:6000:4519:20b0:4ef:f2c6:e426 with SMTP id
- ffacd0b85a97d-4f00dbf955amr1234287f8f.50.1797926090844; 
- Mon, 21 Dec 2026 23:54:50 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4effa57fd65sm3273131f8f.45.2026.12.21.23.54.46
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 23:54:50 -0800 (PST)
-Message-ID: <e8293b2e-f0c1-4f6e-8784-c2d7140e5609@gmail.com>
-Date: Tue, 22 Dec 2026 08:54:44 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57ADF10E976;
+	Tue, 22 Dec 2026 08:14:57 +0000 (UTC)
+Received: from fout-b3-smtp.messagingengine.com
+ (fout-b3-smtp.messagingengine.com [202.12.124.146])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 426BF10E288
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:14:46 +0000 (UTC)
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+ by mailfout.stl.internal (Postfix) with ESMTP id 93E8D1D0013D
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:14:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+ by phl-compute-08.internal (MEProxy); Tue, 22 Dec 2026 03:14:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+ h=cc:cc:content-transfer-encoding:content-type:date:date:from
+ :from:in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:subject:subject:to:to; s=fm3; t=1797927284; x=
+ 1798013684; bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=N
+ MJuz1aGER7YvaeYrEHa03wuRth4TUWwaYbXn8ZRr45f49UdY80UOnWJ/OlqRklDc
+ qA0aMChMufvoZ2GUWtmZxJQUSXLWegDe5lgxtOBYvsbnml1vYrqWjlipqXsjey04
+ rs3arlXxqOFPCo21Te+3erazpGvjsG8UimMmyFtX+WZt7kMcWImSd0Zqb+R95UrH
+ Y9e8+DN0bRunozxZo+mVLfnD/tVWAJvwkA07wVLJv48VZFqv5sdMNxXDejmQNWe3
+ iJKMSYPzj6O/L1O2FpZ3/HAYMbbOkUI4kZrqqYTAtCjk0UacZW1AfA4bJjEKqnO6
+ oaskLx9uSbpleJ/eCu8sA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:date:date:feedback-id:feedback-id:from:from
+ :in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+ :x-me-sender:x-sasl-enc; s=fm1; t=1797927284; x=1798013684; bh=b
+ XLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=L/5g1cW33db9d/cCu
+ cnywxkjF6Qb2ppPmnSRVN79Be8B73tAvqLESMCq53JM8mKMXkETv7TyNzcAAn7Vv
+ kbMXU77EEoc89zn70fc6sRjGdOSNlTbngU9VSOsUJ3+oDtc8+9ulNnqVmFnTbylQ
+ px34u8EZXKTcNBF0i7ikCeaN0r3wATT+ixTQ4OgCDlKvmfVeMasAHhNla4R/jUyL
+ ut/szB+2QoiuoLPvtt9hSyq19jmB5W54vsiTMQhFQ8FK3ZSnU86VWSVc8zjKVs2W
+ s+HWSKIsf9A2dgS2mAmCzq8oiACWZmHgrhlJkPKeY04sQcClFc04EMWpupjdRUm2
+ dNYlg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797927284; d=gahingwoo.com;
+ mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm3:rsa-sha256:NGCRjmHD3o/CIYqrU5g45O1CXrupKEsmqwjSwpdoLglM5hK
+ yc9EvcPDT/Ewlxh21OGyX9SAsiR5wTLEL0wcLe35YPcY1lz4oXXiM6Liq4whiGao
+ ps7/62ksoTliQQAp/9NsbxtEoSBxIWzXisl4XwzWDheHadLGHeV1S+0bq0nG7lQL
+ ImNBV1i+rftTfAN/oocJ7s4IuGTcd8JLRvLkPf/B5JHa62LBr2WmpDsuISub4ByP
+ FoPP3sDK2OVQRZzQTFpffHHfqy1Ahiykg/Z3StfOBm0CoGsgxtaWHkODSgBEXxHG
+ CA6yrhN2umWDwaiqB2Yr2j9ilNN92Fxxx/J921Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=11;
+ hn=cc,content-transfer-encoding,date,feedback-id,from,
+ in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1;
+ h=sha256:jVwNXhUOUXqN7rTs4JdPI+D1UvegbsIJ0f8+oVDkNUc=:bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+X-ME-Sender: <xms:dDEqayzmde3JAul8G71_uBiPJKCBtGMX5WehTt5MzGiyuYE27549yg>
+ <xme:dDEqa6NH06lUl-A1xrpR3PnFrAH-rdsBs4N9OcMHPgo4da-8RnlYUKSbP0TquJiNW
+ zrBfcEPikfX6fHtANRVqHByvwk6dXng0A33RBB47iEWQZByvMiIN54D>
+X-ME-Received: <xmr:dDEqa6eOd0jVDqHh99IxsIfjJmu4tP5NIaEUEHs7aMgDbLO9hxx-dwrEB6T4hnw2R8jrqMX2Q0fjaYPsQJ6uNrVl9LLn-vn2HMyZP9VEGg>
+X-ME-Proxy-Cause: dmFkZTGwaOaG4lHHJA/R+s8y6MG04C41uJEq2r/BJ6xMAn8qaBwULHgNBsZ4bEuy1qgrsl
+ wwnUUeNnLDwWKGiTax+GTaHQzcAYW4DQOKdICLehOCLof5X6g7D43iWKGdDYqfombVf3ae
+ 3DnCPjGRzIDD7q4vhPHiyil5Iirll3yXP1iTW6HuGwTvVdRdnLyyxxtd7F3C8G/BGmN7zc
+ /AkwWjb7cktyGCk5ISh50UlINlp9anI7rdzBAhqAlpVUKphsGTtmNvcqifjbYOmiTWgBln
+ dGN9AkRrzo1llGFDs4hTTjCfSeZeS2tfRlIWFJjGn6qTH2M+jlFw09rUGIcc5zd1Dy/0IY
+ cB9+Oi2GT9c+oAdC8qjnFEq9q8rGg59XnEvOFrSQa2zPStcxrte7ai6MFDcdwiiXzOIXPZ
+ 1YlYMqVgWW0hcsz74OH+YUgcKB8q6/tbdIyMPKdYPF86eDagBv9IBNDynGuQSGJLNcWNvL
+ 74HurXoLaWNV2/qVL+d2sxe1CMv1bIss0uLT5TWkYIKNxXY4xFjmwVTkvG+/x5AI+wI7jz
+ xEx8smkueMYrLRJihbAGzBUlDeP01aW1z2ckrGkPO/zw+9088uYhBtSTxmeRO9DvJGjVVY
+ p1MZgPYsxpItQreMUiJvuwVAKAgm5qTFEY8AttS9pGKH1KfRrlHL4Po+YLYw
+X-ME-Proxy: <xmx:dDEqa-6fq7uL9tLKvNJYW48m6R0k7XuauDBmVhzFq6thdlwVbfhheA>
+ <xmx:dDEqayKf6vnh6b02gHQpmzRSmodstsXiwbEEvDVgnS-7V0G1jiz5sA>
+ <xmx:dDEqay7pXgChot4iD_gurub_42lrIK6qFzLqi_C2FmbwoG9ysuVJ2g>
+ <xmx:dDEqaxa875KfQ6upe5AOy1H-A-qrK_UhCZdl8pmKZ1eCORD0RB4ZtA>
+ <xmx:dDEqa7T2eK0NvS9owyeOAmwxN7vQIcdqo6UmGnDTgLKt1iu5n1JpZlTu>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 03:14:39 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Dragan Simic <dsimic@manjaro.org>,
+	Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v11 02/05] arm64: dts: rockchip: rk356x: Add the NPU and
+ its IOMMU
+Date: Tue, 22 Dec 2026 21:14:18 +1300
+Message-ID: <20261222.reply-v11-dt02-rk3566@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+References: <20261221115714.99826-1-midgy971@gmail.com>
+ <20261221115714.99826-3-midgy971@gmail.com>
+ <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/5] drm/vkms: Add KUnit tests for packed RGB format
- conversions
-To: ssaha2000@gmail.com, Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
-Content-Language: en-US
-From: Oarora Etimis <oaroraetimis@gmail.com>
-In-Reply-To: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,89 +118,27 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sidharth,
+Hi Dragan, Midgy,
 
-On 12/21/26 10:53 PM, Sidharth Saha via B4 Relay wrote:
-> This series adds KUnit tests for the packed RGB pixel format conversions
-> touched by Matheus's series "drm/vkms: support more formats and fix
-> RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
-> 
-> The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
-> argb_u16_to_RGB565 round resulting values") was lost once before in a
-> refactor. These tests are meant to keep it, and the new RGB332, BGR233
-> and BGR565 conversions, from regressing.
-> 
-> Each test is table-driven, with expected values computed by hand. All
-> cases pass on drm-misc-next, and the vkms KUnit suite builds and passes
-> after each patch.
-> 
-> An AI assistant (Claude Code) helped prepare v2: rebasing, resolving
-> the resulting conflicts, checking the Sashiko findings and drafting
-> this cover letter.
-> 
-> Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
-> ---
-> Changes in v2:
-> - Rebase onto drm-misc-next now that Matheus's series is merged, and
->   drop the dependency on it.
-> - Fix the Signed-off-by address, which was a GitHub noreply address.
-> - Patch 1: keep the {} terminator in vkms_format_test_cases[], so
->   patches 1-4 no longer read past the end of the array (Sashiko).
-> - Patch 3: drop the duplicate argb_u16_to_RGB565() and
->   argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
-> 
-> ---
-> Sidharth Saha (5):
->       drm/vkms: Add KUnit test for RGB565 writeback conversion
->       drm/vkms: Add KUnit test for BGR565 writeback conversion
->       drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversion
->       drm/vkms: Add KUnit tests for RGB332 and BGR233 writeback conversion
->       drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversion
-> 
->  drivers/gpu/drm/vkms/tests/vkms_format_test.c | 202 ++++++++++++++++++++++++++
->  drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++-
->  drivers/gpu/drm/vkms/vkms_formats.h           |   8 +
->  3 files changed, 226 insertions(+), 8 deletions(-)
-> ---
-> base-commit: 1223ebe9604b2eca5d8f56c15a239b03ae332a83
-> change-id: 20261116-rgb565-test-3d8f9c3c9b3e
-> 
-> Best regards,
-> --  
-> Sidharth Saha <ssaha2000@gmail.com>
+On Monday, December 21, 2026, Dragan Simic wrote:
+> The RK3566 also has an NPU
 
-A lot of the test code for color formats is highly reusable. If every
-format gets its own separate test function, vkms will pile up like a
-mountain pretty fast.
+Yes, and it works with this driver. On a TaishanPi 1M (RK3566) with
+Armbian's 7.3.9 kernel, which carries an earlier version of this series,
+int8 MobileNetV1 gives the same top-5 as the CPU. The compatible,
+registers, interrupt, clocks, resets and power domain are the same as in
+this patch. The IOMMU there uses rockchip,rk3568-iommu; I have not tried
+rockchip,rk3568-npu-iommu on it.
 
-The real point is the shape: when several formats differ only by which
-converter they call, the test function doesn't need to be copied per
-format. This series is a good example — 8 near-identical test functions
-on top of 4 case tables, where the RGB/BGR pairs already share their
-tables and only the functions are duplicated.
+Midgy, could the nodes go back to rk356x-base.dtsi, as in v8? They are
+disabled by default. The commit message also needs fixing: the RK3566 has
+an NPU, and rk3562.dtsi does not include rk356x-base.dtsi.
 
-Put the converter pointer in the parameter row and the format name in
-the case description (like "RGB565/red-only"), and one test function per
-signature covers the whole family: u8 read, __le16 read, and write
-(expected bytes and width in the row). A new format then costs one table
-row instead of another function — that's the reusable shape worth keeping.
-
-Just a little tip for you: if one line of code does the job, don't spend
-two sentences on it. AI can get the feature working, but figuring out
-what's actually unnecessary to keep the code clean is on you. And vkms
-probably has plenty of similar spots — feel free to tidy those up too if
-you're interested.
-
-Thanks,
-Oarora
-
-
+Jiaxing
