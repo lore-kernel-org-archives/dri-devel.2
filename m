@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819CB606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F01606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ndscwdZQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE8pZY6A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DAB3510E7BE;
-	Tue, 22 Dec 2026 20:28:10 +0000 (UTC)
-Received: from mail-244103.protonmail.ch (mail-244103.protonmail.ch
- [109.224.244.103])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F95F10E7BE
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:28:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797971277; x=1798230477;
- bh=YtvLp4DobTlN+Ux6HZU/+jX/OZXJ4uYn3fgedwjsfKA=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=ndscwdZQy5mLnj5Z5SZolmXYwIYDQIR4eLAiIBdNUVh82BaOYRXU4eXTDVvEudA4y
- hCUqzuNjeAHbSpF39UloWfpld9WUVqMVa9bUYQop/iLiR7CjUnRCy9Pnttr5s5qR1f
- 7I5vKWe6Ree8cn11rUcoMM6BNz5dIraQ8yilNJiB37UCe+Wd6x9kM9zrIqjZ3nkCbn
- 9TMpVBQ1pzN4sFAmPoZ8V+oyUpnKfTzk4+zmqRPR45S6RdNgwLJL/O4ej1BACxHgQf
- 5niXpfSn4lTnfhR7M9OFgWSS02FQxtpcDzmOXmJVBJ/2RgpSs77SCetmokohGSH+am
- fhtPMGKN5I6AQ==
-Date: Tue, 22 Dec 2026 20:27:52 +0000
-To: sashiko-reviews@lists.linux.dev
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH 3/4] drm/dp: Reject SMBus block reads on the DP and MST
- I2C adapters
-Message-ID: <wnLo4JThmi8JiGav7U8k9NpkfVJUuTHifjQpHAwZOK3x72_189UbweczAQdsNbf_de7pC3MthSWhgE-RdAxhlTcr3Mkou-9BjvLmFvXj-GI=@protonmail.com>
-In-Reply-To: <sashiko-outbox-284856@kernel.org>
-References: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
- <20261222-dp-i2c-10bit-v1-3-f08a46b7f6ee@protonmail.com>
- <sashiko-outbox-284856@kernel.org>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 299cd7e2e0aae8e87b58a698d56f785fbbfe49bc
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3020910F029;
+	Tue, 22 Dec 2026 20:29:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F25B210F029;
+ Tue, 22 Dec 2026 20:29:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B5EFF43B58;
+ Tue, 22 Dec 2026 20:29:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1AF1F000DA;
+ Tue, 22 Dec 2026 20:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797971372;
+ bh=yCRuFfeIk2oC7IcBpF1UX1RPbEGCBkvS/Uq0HRcSk50=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KE8pZY6AHDc7JqhWTpWa6BrRJqwbHVr1EM0nZyimWnVERPDKMPmxVXS+ircFaxpBe
+ 5p/2D0hwtfRmIK/+XJHqPgqyETtIpT09miqrFPFPw0CdOepG/knRaGoMteVupnwRnB
+ BNmn+cd4W6gnwsRYe8t9g2uRysqyUDyJjn+QNa4sQmQpmnql/43oypYLCoCn3j9hBU
+ K9rf7RhIikqJtJfMprs62/EustpIqZK1wkacgZMdrYa0/a482f6Jjx5c+c7mUY1e6y
+ amSZ0G7FwvpG/eUkztRmvnzO9x6HC5B1ECs46HyBsXIz4oyODwm2MRvr/LD8IBiu7Z
+ vBwRNK6ohpe3Q==
+Message-ID: <sashiko-outbox-284930@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/5] drm/radeon: byte-swap the CP read pointer writeback
+ on big-endian
+To: "Matt Turner" <mattst88@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
+References: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
+ <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Tue, 22 Dec 2026 20:29:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,15 +51,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This one isn't from this patch. It's in the no_zero_sized path, which
-only nouveau uses, and the code was like that before the series. I'll
-look at it separately and send a fix if it holds up.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/radeon: sparse __le32 cast warnings in CP gfx get_rptr()
+  callbacks
+--
 
+commit e32d4d1e7a6d02d28972e19cc837b88492cea038
+Author: Matt Turner <mattst88@gmail.com>
+
+drm/radeon: byte-swap the CP read pointer writeback on big-endian
+
+This commit wraps the writeback read pointer reads in le32_to_cpu() in
+cik_gfx_get_rptr(), cayman_gfx_get_rptr(), and r600_gfx_get_rptr() so
+big-endian hosts interpret the little-endian command processor writeback
+value correctly.
+
+> diff --git a/drivers/gpu/drm/radeon/cik.c b/drivers/gpu/drm/radeon/cik.c
+> index a13635443833e..4e0c0741b8281 100644
+> --- a/drivers/gpu/drm/radeon/cik.c
+> +++ b/drivers/gpu/drm/radeon/cik.c
+> @@ -4116,7 +4116,7 @@ u32 cik_gfx_get_rptr(struct radeon_device *rdev,
+>  	u32 rptr;
+> =20
+>  	if (rdev->wb.enabled)
+> -		rptr =3D rdev->wb.wb[ring->rptr_offs/4];
+> +		rptr =3D le32_to_cpu(rdev->wb.wb[ring->rptr_offs/4]);
+>  	else
+>  		rptr =3D RREG32(CP_RB0_RPTR);
+
+[Severity: Low]
+Does passing rdev->wb.wb[ring->rptr_offs/4] directly to le32_to_cpu()
+introduce a sparse cast-to-restricted __le32 warning here, as well as in
+cayman_gfx_get_rptr() and r600_gfx_get_rptr()?
+
+struct radeon_wb declares wb as volatile uint32_t *wb rather than __le32,
+so sparse flags passing its elements to le32_to_cpu() without a
+(__force __le32) cast, as radeon_uvd.c does.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-radeon-=
+fixes-v1-0-874970a1e56d@gmail.com?part=3D2
