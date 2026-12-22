@@ -2,79 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86BF606A697
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:32:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C51606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=NbdZXnfP
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=ZSGr6ksY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1771F10FB24;
-	Tue, 22 Dec 2026 14:32:31 +0000 (UTC)
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com
- [209.85.218.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6143610E58A
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:32:24 +0000 (UTC)
-Received: by mail-ej1-f54.google.com with SMTP id
- a640c23a62f3a-c59a1620ef2so147462566b.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23EA710EFCB;
+	Tue, 22 Dec 2026 14:32:37 +0000 (UTC)
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com
+ [209.85.218.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0CBDB10EFCB
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:32:25 +0000 (UTC)
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c598f0c533fso133484466b.0
  for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 06:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=fairphone.com; s=fair; t=1797949943; x=1798554743; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=TKa/T69475EFCWYq5j+EFwS3NL/Gx+GMtXuhCO4KPAE=;
- b=NbdZXnfPmmvwPIC4LeMGYHU0H1c80idXWtVparq2SjZa0mr6LSqMs2YgjS1Cc1KC6b
- YtKs7pNRwK8OtanwZskOcb/heu3R0THCISFb2SjzSWq2cAZXBTrrbr7PcqDd08rvpn8W
- g6EapIDvI+FxzHRC3zDoIMbFblb8lNIA7+Dp3HzziG+DDXdqXpvNbQrLIG26k8PgR/kg
- 5xUaxWa5D+d8DbMdQRLuQfBa6tpTxqkBMAjD+wczlp9/6l3ss8jVWelNzSbbufcnCKUs
- +VAYW3FRVz++21rzZBG0lWdEMf4noyn6sZh6CyaIlHIIh+dcidjolZbMKp6WqxOjlLoz
- qQXg==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=QK5ExwTnaUXHo8Mqh93q2VqnLtDY4eh+SLodHzFtS5k=;
+ b=ZSGr6ksY5GmzmkSwrSIRospBYwCbSIe4fDrOUI8Wl5E3TieV0dxjfm9nIrVudXK7c0
+ Yf4mE0FodxuWh1qHqottKNYrISfnJ2nAqxza53jpbLwbNAiPLsrPZQkLsHwald8mW6Ey
+ mLachDWm8GbMa7HHTwIAEdPUi5DWQdCmWLJG1Qb8SE1CYDfG5bfPW5oYInlsWgYM3Zkv
+ OupSabdnqn0JUfH6mXUmJMyUe+EncuxHOxMazy/zoUNZlMj94CMrX3fekCeOo2oCVTMW
+ TjZlgfNqX3PDJi2QANeHvgS3pHdIEcGaIdlmhr0QZOG/yu2kl3g/Mk0epdcLG3Vekfcn
+ 4s5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797949943; x=1798554743;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=TKa/T69475EFCWYq5j+EFwS3NL/Gx+GMtXuhCO4KPAE=;
- b=NdjE5tuAvDsLCXhcImJ21w5y4SJRs73gorXl7BUGH8Kt6s8QPRQQ110onxZZZdarx1
- fC5Y2slSfCHH8ezCOSsN+CXnaMf1nS8LwkMLDruy+JJkp81p2C0xo5NuTOc354bZKMM8
- nS/HzZNczsJX3vf4Ft1UMFYpvrc885UsK1Ty+GSYmP198Iu6kwALt6lkCDIzRlR553PW
- iDpDRdZ+xw8HgWBjiqNDZAhSQB/Mrs2E+IQwn+OnMj8oyvsFJiOQsMAmFmrfPQx0mRg6
- S3gNsOME4qJDVkghQKRwh1KdEXYMwlusSGGkm1Doy2mcNWkC6ML2hi9fn+5UbceKMz8M
- 8GeQ==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=QK5ExwTnaUXHo8Mqh93q2VqnLtDY4eh+SLodHzFtS5k=;
+ b=QEUI2eJcs0CzyehK2RF/shJAXIMjvOkA8juCnphrJ2XqeZeScesNHGaQb3rPANh6K+
+ VcPtnz20kzPOh3Mk7yIqnndagywrVvBAWhqnMdq+p7e3O5vvFrC3RVhTY2Xg0R2EnZcL
+ B1im/UKxndsxZ2J/JHg3UnR9PgdxIcbKI9PycgBo0SWPHGgDp9TIok2Cv923HrjAAYdH
+ 7wUTShP3PsXoliT6RK7ca/vm2dsCa3vDOU62otlzZoGjQXwlOMMNkpwwB95UlUKDmkwg
+ Hfx55k5GT3NkTjCHDxLE50fvtFSWN/j4WZG/HCuvvCRK+UjXAdXm6w4A4vYniIdu/f+H
+ 8Ddg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHRR3UQ8P8XXNQsyRrT/kmUvlrnTenJ7r3HO31hj0ijBkRqd7otzStawokKyfLWUJcG4gIu8h+DdxI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGYKHm7u/Yi8buBgLLpNEwBQYNZ1X1571yPl9L4o969UoneMPaS
- 8Xx4ZaaQchs0maG9cq6XwP/Wn1HjoKkKadTAg+SoIHihSOS5Xt/vTUeH1qz4ImSWSJc=
-X-Gm-Gg: AZFdTZfE8yk22J8nNGl8bfnCDPgYvEUpi0Gy/xHyyu0dsdA1ihqHESoGQB/5pbGRAxu
- 2H2O5JHe7r91Y3gKESON4j8m4jLeSWUC2jq4iHrlxKMwx/u1hkK84h74auDYsJ47AFwQsSL3R6c
- ECgtGeQjuzJhEh8XRHeeXDvOpIH+BZFZYUo+UyWFWGb/+wE942CceQ9I1ZbYrgyAHwaFOVDqRp/
- /6F0UUTxCvXyo0tTUfJI05Moc/ZH3VTJHymEqBPWEa8BGRxyyd9pofOSGnvJrlt99PF5uUV1OlF
- aim5N5BBDOx1x8FuGrcBG/gGzPQGVfcuhaZ2wasgfgUxdwQyfoqIvIQgPh7hW5l/upxtGFO5hGm
- XY96OefoZaBVtg8sBWS/IWfRTiRlW+3iMlvrVSzElmdzre2dE8vf48uy8IIuzIHMryr4ccrmM3y
- L5uoALHAADDugHHe02GW3A6MLQaK1iFAPgMwYbi9clUW8tX75MecZowTfgQM2f9Ifa5jwd6lcdN
- 0PrIVWp1dOgfy3iL7b/Vb9a7wngXQDCoEPORPsrdH3cBcCyF3o2QnodcM7WjRBn7PqCxehQHuHs
- vitZbnl2wPL2xU3yWMCyxUmdRRoeH1RY6rpbo/KGXNhEStWd4pOXPIeKAULyg15pIzFk2LLjB1B
- dgtZijd/h7mS1unZz9tLiBMa1Qr9l
-X-Received: by 2002:a17:906:7305:b0:c56:76f2:efe5 with SMTP id
- a640c23a62f3a-c59ea7c064dmr169980866b.8.1797949942682; 
- Tue, 22 Dec 2026 06:32:22 -0800 (PST)
+ AL+hErFLXK4r2ABHW3fOelffK+gjKeieiCPUajU6E13JlCzDFLbZLqQhtsUotlh8ANGKYqSU7WjGTxuWFuI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHKywtCDUQogqWeX4r0aCoNu8UpSYtsBA81obDckA5wLYzSyFjn
+ W6RIhrmGxskQFEICUq6IUwZ08hjPZ5p/oszYeY4tILnKihGgSyMrfLcWcs+r5/LZnpo=
+X-Gm-Gg: AZFdTZdYfqa++DDIpZIM2IXS3DhiSrVTHfvdpg5074a7nYqQm6tiUtrFFCY/1+fsilp
+ lG4f8mOfcvgfIgrJtry+z0z39nJvAF/IFXQLCIZ+mYweoS4TgZ3sybd6XsIyiDsfR9e4RcAHvR6
+ 8drskSf/Mncvro45hspnYVusqKKmwOQSr/r13xnZqK2rdAOkf8qa4ZR+gDq+4IfZgc5N3RhYBMp
+ zUPH3sXYJeu8DmgW6YG7FQ+OPRgisn+GE7eltOO/W0GaIL+yQLETtKuzTgrvRy8gARXNsfXTbgT
+ p6C2w+qpLGD5fKBYGt13u03Y4nlvdnWp6UNsTWx50AiY9gDG1k0MkM1YoNlpu+nZ+E/1YofBszl
+ QResLwL3nPXT2NjniXwXdpiosEhITUrZuBBUz28ioBF5i5qo3eMtg1ia6wy6InYWGZSCWzV4awR
+ cbp5XL9Pc6xJ5X1vXSqQ0ZvJu2ZaDnDFhI+MVdgYGl6VfbeHCbSMC/UQd0DFLDQHYiOpX01gCOe
+ ouYdmttdwO/BLvo7clTcHj0ADTUXIutmN1kIMRdeUj/m7fmZKF7wkJ6TmshGJnu5qNnfHsCgBJc
+ VQm3MqgumnnvQfbzq/dJv6RguQIFjgUzqOBr5FW4sySU+aKbcJ4cN5OGJG4hgCE7Rl9mokdTI0n
+ VW56aWJ7EUzXkytRydT6lgW4SOrxz
+X-Received: by 2002:a17:907:7b91:b0:c52:58d6:d69d with SMTP id
+ a640c23a62f3a-c59ea937367mr155251466b.39.1797949943429; 
+ Tue, 22 Dec 2026 06:32:23 -0800 (PST)
 Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl.
  [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5f3373sm245855266b.44.2026.12.22.06.32.21
+ a640c23a62f3a-c599a5f3373sm245855266b.44.2026.12.22.06.32.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 06:32:22 -0800 (PST)
+ Tue, 22 Dec 2026 06:32:23 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Subject: [PATCH v2 0/8] Pixelworks PX8618 bridge support
-Date: Tue, 22 Dec 2026 15:32:15 +0100
-Message-Id: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
+Date: Tue, 22 Dec 2026 15:32:16 +0100
+Subject: [PATCH v2 1/8] dt-bindings: mfd: qcom,spmi-pmic: Add
+ clock-controller to SPMI device types
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12OSw6DIBRFt2LeuDRAW6qOuo/GAeCz0kSwgMbGu
- PfiZ9TRzUnub4aA3mCAMpvB42iCcTYBP2WgW2lfSEydGDjlgnGWk37KRRKhaqRaNAW93iGZe4+
- NmbaiZ7VzGNQbdVzTh8PjZ0gLcbeBkgGJdl1nYplZnCI5VgSsFa0J0fnvdm1kW+L/xcgIJajFT
- RQoL4rpRyON71tn8ZyKoVqW5QfIV11H4wAAAA==
-X-Change-ID: 20261218-px8618-6bde0c6f9047
+Message-Id: <20261222-px8618-v2-1-5b8052d07339@fairphone.com>
+References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
+In-Reply-To: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
@@ -94,11 +93,11 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797949941; l=3009;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797949941; l=1003;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=yzfPphWQzfA7XrudnysHHhOZFk69M5zrRrcUtfnMy80=;
- b=xHd7RFYGW+kXW9KAWlBgJT0/D+bh2sNnymHmM5OT0jdxScS/7UHJs2vKMF5RKe4HA+kgNnFR7
- 1URlgOPqVzUDuFQME/EupxezxLbEdc4WKIMecM9eKkOssEN5s9k0sT2
+ bh=eFtROkGJrJ794WR+ES7p5UCq2S8V+n2kTJmxSRUDtoQ=;
+ b=mAwadMA5Bn+aSYRwPVK7/VYCObpZssfbz6K3GwhH5pAo/KvnApgg7YRYSTrUu5uQUZTn+8Mb7
+ IXXSPtHU9tLDNvdhAHmXbFgWAsr9lCXtkONHU8DMojsPqCiRCYqaBo9
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -120,64 +119,30 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Pixelworks PX8618 IC sits between the SoC and the display panel. It
-can support lots of functionality for various kinds of 'display
-enhancements' and can be controlled via a one-wire protocol (via the
-'wakeup' GPIO) and via I2C for different functionality.
+Add the clock-controller name for spmi-clkdiv to the allowed subnodes.
 
-The basic version of the driver makes sure the resources are managed and
-the chip gets enabled and disabled properly when the display panel is
-turned on and off, to make sure the IC doesn't use power unnecessarily
-while the panel is off. The chip gets kept in Analog Bypass (ABYP) mode
-without further configuration.
-
-Worth mentioning, the bindings rightfully define it as a i2c device, but
-the current driver doesn't use any of the i2c functionality and is
-of type i2c_driver. Comments around this are welcome what I should do!
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
-Changes in v2:
-- Move clkdiv clock-names to dts (caused dtb validation fail for boards
-  where clkdiv stayed disabled) (sashiko)
-- Remove | from description field in dt-bindings (Krzysztof)
-- Track enabled state in driver, handle failures in pre_enable (sashiko)
-- Handle readx_poll_timeout errors better (sashiko)
-- Add bridge-supply handles to simple-framebuffer so framebuffer stays
-  alive (sashiko)
-- Plenty drm_bridge_enter/drm_bridge_exit/devm_*_action resource
-  handling, following Luca Ceresoli's ti-sn65dsi83 changes (sashiko)
-- Also enable SPMI_PMIC_CLKDIV in defconfig (sashiko)
-- Pick up tags
-- Link to v1: https://patch.msgid.link/20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-Luca Weiss (8):
-      dt-bindings: mfd: qcom,spmi-pmic: Add clock-controller to SPMI device types
-      arm64: dts: qcom: pmk8350: Add clkdiv node
-      dt-bindings: vendor-prefixes: Add Pixelworks
-      dt-bindings: display: bridge: Document Pixelworks PX8618
-      drm/bridge: Add Pixelworks PX8618 bridge driver
-      arm64: dts: qcom: sm7225-fairphone-fp4: Add Pixelworks PX8618 bridge
-      arm64: dts: qcom: qcm6490-fairphone-fp5: Add Pixelworks PX8618 bridge
-      arm64: defconfig: Enable Pixelworks PX8618 DRM bridge and SPMI CLKDIV
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..05fe2b7f44f4 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -165,6 +165,10 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pm8941-coincell.yaml#
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
++  "^clock-controller@[0-9a-f]+$":
++    type: object
++    $ref: /schemas/clock/qcom,spmi-clkdiv.yaml#
++
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
 
- .../bindings/display/bridge/pixelworks,px8618.yaml | 118 +++++++++++
- .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |   4 +
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- arch/arm64/boot/dts/qcom/pmk8350.dtsi              |  12 ++
- arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts | 103 +++++++++-
- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts  | 104 +++++++++-
- arch/arm64/configs/defconfig                       |   2 +
- drivers/gpu/drm/bridge/Kconfig                     |   8 +
- drivers/gpu/drm/bridge/Makefile                    |   1 +
- drivers/gpu/drm/bridge/pixelworks-px8618.c         | 227 +++++++++++++++++++++
- 10 files changed, 575 insertions(+), 6 deletions(-)
----
-base-commit: eba5c636b018888a010252f6bc791be6ccb02796
-change-id: 20261218-px8618-6bde0c6f9047
-
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
+-- 
+2.56.1
 
