@@ -2,44 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF933606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFE0606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvifWMTP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hFQzK2eN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 161F910F846;
-	Tue, 22 Dec 2026 21:36:01 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEF7410F846
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:35:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 824D7436B5;
- Tue, 22 Dec 2026 21:35:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FB81F000D9;
- Tue, 22 Dec 2026 21:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797975354;
- bh=kjOtgyZ+SfvePGoFvjLmebyg86xGjx9a42MqkcYaUUc=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=JvifWMTPBgCcU7ok5xrPrUSLnbQDIPh+U56GLqPM/5peoIFnWiCOKva2GWGr+cNpE
- AlqA8CTbiWosJqzdYMYSayTOtQ87fmW/3Y/1Kif0Y0FUW36W1YFs8DVe9U+ZbUcdYY
- /Ws3+V+kRuIR1X6+6FbHW0P0/mT+kMZOJYjoa4YNab06pgEmd3FT9nbmYvQCmTebj7
- FmvMOZmghFjYrW9xWKBgdkl/G6fUBeuQDXO/gqPAFOeVRjEmGPtJB2j9duWNHnr3pw
- i4atg8Bl9aCnmLc1k2RqkqTN2TWfRMtOVuaceTt+vn3PkdcMX+bS8CbtEu7NTuL8/+
- Tp9NSW368tGXw==
-Message-ID: <sashiko-outbox-285057@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] drm/gma500: destroy the Poulsbo LVDS backlight I2C
- bus on unload
-To: "Alexander Kamanin" <alex@kmn.io>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222212018.3011767-7-alex@kmn.io>
-References: <20261222212018.3011767-1-alex@kmn.io>
- <20261222212018.3011767-7-alex@kmn.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A298310E276;
+	Tue, 22 Dec 2026 21:53:58 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B40EA10E276
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:53:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797976431;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=/cA523nRqQhvclArcdTHDqMcaPXHkCFu4NbMnqrjUuU=;
+ b=hFQzK2eNfWeWXK0aItqTngS7RaLZSbBeM8zMbTQZksYZ/9ejuRx54hkTqdkiQvVoejX7II
+ K27SEk0DiPWnRday2VTRzeau6YWjt19Iki10Q+DVBthx8L0PJPsYKDxPJkhJFprnKmbq8+
+ eYs/tWYINxJWsn9S02cw7WkBBqcHS5M=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-62-KxjSwCddOAGFPEhgiRMhPg-1; Tue, 22 Dec 2026 21:53:50 +0000
+X-MC-Unique: KxjSwCddOAGFPEhgiRMhPg-1
+X-Mimecast-MFC-AGG-ID: KxjSwCddOAGFPEhgiRMhPg_1797976429
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4ec95d04eb6so706885f8f.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:53:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797976429; x=1798581229;
+ h=content-type:mime-version:message-id:date:references:in-reply-to
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=/cA523nRqQhvclArcdTHDqMcaPXHkCFu4NbMnqrjUuU=;
+ b=Ff6bOrxWG4/a5/xxfLeu2LL/rgvqpDTEgZGvoUYbReWl+CaFNsnLuVaCnwzV449Eq1
+ 2NPj1Q1zlsNNtwThBGuxkGP1BstkJTp5gqoMuB119BCnuCSEbV0jkkrGIHer4j/wSM1S
+ dQavvunOUqQXuUQ429XfZVLfthAHvtMJgTQOAW9Lm6GQXQ7BBz5X+/0nppnLruKylhXI
+ I4PIkO7eT3PMs9/ChfFcOXkUGJcrNcG0FxBUHZXGg8natpQjwd8s4ar1hzDGFuXpRMM6
+ 1wYwO942N1JKFAcdk2ykwudCriY1SnCERz9K0VDclmTRicaPBgUQxy9WcJgsUzFvOrWt
+ v3Kw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG/wEGyMdIZJCUBhsztTLWypv4Y9gAu1aWH4xnbCOfm4OLEj9tRGq59bGMkjOczIoq3y93dR+pMgYA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEE8slwbOjxRDv42DxqdcPH9YCAZvG+35pSRyUVHKFFxrPiJzpb
+ I7RTnrMYd1/Z1er5jF4TgABAqd/DfzVuCTchBKJXtuFVgSl3ykUaImqGHsBlv8ag7kka2hXUnhw
+ vKtgxWKCIqUrLZkpU7bkHJ3D2nwiC5JkJXDxNBr3FRYP3CtBWJ2JdjYBM4cvTuxwMO8w65g==
+X-Gm-Gg: AZFdTZfg/mUNCjrJQ03fIwmOG8iJs6t2t60barslll3/p4EUbHxJ9k1ETZKLwmYvn6H
+ +gnD4EM5xoNRvVcChocKf9V/cZS7Bd7tNqQg47AlRXFfftgAFKjQvxmKWOp+xT3mdgDYutd1VBu
+ IbQTbaeIoasRJZ5x0QUPZZPZODngubv9ViqzqOwFQO/gRfQmv/GoVs4Ug7HEDH9Y6yQGJqZHEg+
+ GdsQHP3BjIrWfKhk+5xiul6+0OWbaUV8/hQkD04DBCmV02fK0q2eNwUcKNdt0YHsFrUICVMa/zz
+ zBPuW1W+saGVONH8059zhQ4JeAJKEwAx9c15GD/F03axyKptWuRKXrFkisWxvbCtjxeDoefdRa4
+ t0mUSQfIK9XKVan7hbrnbY7cym6VMmDjHMbac9SvJhVRP9S8SJCXv7kEXmZtWHOkm88hwrhj5SV
+ ex8aMXc14iYC73r1UqOUc+N4+7kaD6vP/SkzeoorcG/FqU5jw3pw==
+X-Received: by 2002:a05:600c:470d:b0:4bd:96bb:ce59 with SMTP id
+ 5b1f17b1804b1-4bdcf8e3af8mr63796235e9.26.1797976428688; 
+ Tue, 22 Dec 2026 13:53:48 -0800 (PST)
+X-Received: by 2002:a05:600c:470d:b0:4bd:96bb:ce59 with SMTP id
+ 5b1f17b1804b1-4bdcf8e3af8mr63795985e9.26.1797976428155; 
+ Tue, 22 Dec 2026 13:53:48 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eff9fd21dasm8738275f8f.47.2026.12.22.13.53.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 13:53:47 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Fabio Piparo <holofermes@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Amit Barzilai
+ <amit.barzilai22@gmail.com>, Mario Limonciello
+ <mario.limonciello@amd.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Fabio Piparo <holofermes@gmail.com>
+Subject: Re: [PATCH v2 1/2] drm/ssd130x: Move init and set_contrast
+ callbacks to ssd130x_deviceinfo
+In-Reply-To: <20261222145500.513462-2-holofermes@gmail.com>
+References: <20261222145500.513462-1-holofermes@gmail.com>
+ <20261222145500.513462-2-holofermes@gmail.com>
+Date: Tue, 22 Dec 2026 22:53:46 +0100
+Message-ID: <xlv133rpnfrp.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:35:53 +0000
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: _ZxpQ9yIGX_NQ2XBZyojJHxJJH7QqH0SccpuDVuJmtM_1797976429
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,72 +97,38 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/gma500: LVDSBLC_B I2C bus destroyed after vdc_reg MMIO
-  unmap
---
+Fabio Piparo <holofermes@gmail.com> writes:
 
-commit da7043004a6701fb8aee54b0caee7c9b05c7844c
-Author: Alexander Kamanin <alex@kmn.io>
+Hello Fabio,
 
-drm/gma500: destroy the Poulsbo LVDS backlight I2C bus on unload
+> Add .init and .set_contrast function pointers to struct ssd130x_deviceinfo
+> and wire every existing variant to its init and contrast helpers.
+>
+> This removes the per-family encoder enable and backlight update wrappers
+> and allows controllers in the same family to provide their own init
+> sequence and contrast command.
+>
+> Signed-off-by: Fabio Piparo <holofermes@gmail.com>
+> ---
 
-This commit destroys dev_priv->lvds_i2c_bus in psb_intel_lvds_destroy()
-and clears the pointer there and on the psb_intel_lvds_init() error path.
+Regardless of your SSD1322 patch, this is a nice cleanup and has merits
+on its own.
 
-> diff --git a/drivers/gpu/drm/gma500/psb_intel_lvds.c b/drivers/gpu/drm/gm=
-a500/psb_intel_lvds.c
-> index cd882786d9461..5822aabcce8d3 100644
-> --- a/drivers/gpu/drm/gma500/psb_intel_lvds.c
-> +++ b/drivers/gpu/drm/gma500/psb_intel_lvds.c
-> @@ -517,9 +517,13 @@ static int psb_intel_lvds_get_modes(struct drm_conne=
-ctor *connector)
-> =20
->  void psb_intel_lvds_destroy(struct drm_connector *connector)
->  {
-> +	struct drm_psb_private *dev_priv =3D to_drm_psb_private(connector->dev);
->  	struct gma_connector *gma_connector =3D to_gma_connector(connector);
->  	struct gma_i2c_chan *ddc_bus =3D to_gma_i2c_chan(connector->ddc);
-> =20
-> +	/* Oak Trail shares this callback and has no backlight I2C bus */
-> +	gma_i2c_destroy(dev_priv->lvds_i2c_bus);
-> +	dev_priv->lvds_i2c_bus =3D NULL;
->  	gma_i2c_destroy(ddc_bus);
->  	drm_connector_cleanup(connector);
->  	kfree(gma_connector);
+Thanks a lot for following my suggestion.
 
-[Severity: Medium]
-Can LVDSBLC_B still receive I2C transfers after dev_priv->vdc_reg has been
-unmapped?
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
-psb_driver_load() registers psb_device_release() after
-devm_drm_dev_alloc(), and psb_modeset_init() defers connector cleanup via
-drmm_mode_config_init().
+-- 
+Best regards,
 
-On PCI unbind or module unload, devm runs in reverse order:
-psb_device_release() -> psb_driver_unload() unmaps and NULLs
-dev_priv->vdc_reg before devm_drm_dev_init_release() -> drm_dev_put() ->
-drm_mode_config_cleanup() calls psb_intel_lvds_destroy().
-
-If /dev/dri/card0 stays open across PCI unbind, drm_dev_put() does not
-release the device and LVDSBLC_B remains registered with a NULL vdc_reg.
-Any i2c-dev transfer then hits get_clock() and REG_READ(chan->reg) on
-NULL, causing a NULL pointer dereference.
-
-Destroying dev_priv->lvds_i2c_bus in psb_driver_unload() before
-iounmap(dev_priv->vdc_reg) would tear down the adapter while MMIO is still
-mapped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222212018.3011=
-767-1-alex@kmn.io?part=3D6
+Javier Martinez Canillas
+Core Platforms
+Red Hat
