@@ -2,54 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBDB606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6466E606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQdtFUE2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6brTIOg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26DE210EFEB;
-	Tue, 22 Dec 2026 13:32:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2B3210FADC
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:32:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CDA8C10EFE6;
+	Tue, 22 Dec 2026 13:32:51 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6ED6710EFE6;
+ Tue, 22 Dec 2026 13:32:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5BFE942B10;
- Tue, 22 Dec 2026 13:32:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5FCB1F000DA;
- Tue, 22 Dec 2026 13:32:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CCB976022F;
+ Tue, 22 Dec 2026 13:32:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6530B1F000DE;
+ Tue, 22 Dec 2026 13:32:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797946354;
- bh=Tgo/t3+KczBR2eoUJDI8De3h9ojDQeSNtdqgdMUII+o=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=hQdtFUE2Ei0aoOSeESEVsGaermgTSCkloBs3NLpxhuL7g78uf1MncpksvAxKthYWg
- YgPR7uIvo6X18fvUHknLpV9DX/bo4KWeCceUdT1G1jLWn+fjZynT5b4GvLcvsr/64E
- rQ4e5DRYisRGlJUaAtD2pQwuet8SWweULFezEb7r8xJyG1Fep+rEtE365a4Oii9z4n
- qjEU8tfoC8n5ZXTGZIuTR7mRsuz/SQiZqjIHQvQMRb1eXrJoZWOZhxPEuUt3WggsnH
- LOygHcOdAHKyvqCv/PjZkeLcrkduvZ2IPxi//vU5x+PKWZETHrmVRbgMf86YZkHDCP
- tMIRxQb00i+Ug==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
- id BED9A39F5C47; Tue, 22 Dec 2026 13:32:21 +0000 (GMT)
-Date: Tue, 22 Dec 2026 13:32:21 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: David Airlie <airlied@redhat.com>, Matthew Auld <matthew.auld@intel.com>,
- Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- DRI <dri-devel@lists.freedesktop.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the drm-tip tree
-Message-ID: <7553a6fe-b8b8-4197-9722-cb881f55b713@sirena.org.uk>
-References: <ayk9fVtuh6G5pFE-@sirena.org.uk>
- <CAMwc25qZ+kBxVbpJFaHzDX6fFXPXo8BCast5OkBitHAa08s-EQ@mail.gmail.com>
- <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
+ s=k20260515; t=1797946358;
+ bh=QDZiHQr9Uc6w+LSxmnURBH8o/pdO0wSzF9mku2ZH1pI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=T6brTIOg0xmCGCa7DGTU1tBmsqRNTSyiZAxo8CztW13Wz1OL8MGek7WMh5lcwyM3N
+ rEQgjWj+VA8XbLoUfEl6LZ66qcynBlBnTZJjkvjyPfucKJRx5jdMbR8MeUXePTrPuG
+ yd4mUDaCZ+dTKaqEfwJE8jlj1IZSkWSj10K7zSLsStoZ36qAFD2ZQMFUnLfvHQa8lI
+ ZrcZAjjZCqAN2ye6C241eFyJGIB+n1bmEqJ6rvb6V4Hjn1zOTFWWZYkDHnOBYyhv56
+ o/t8inumT3h7Sqz8kAlEIfufkK7DRT9cg8MbGTsm6rg+33ZHn+a4IsohsG2OQ9hg7Q
+ nnHUPz9Fq1irg==
+Message-ID: <sashiko-outbox-284396@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 7/7] drm/xe: Only defer shrinker work a more capable
+ context might do
+To: =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222131633.187645-8-thomas.hellstrom@linux.intel.com>
+References: <20261222131633.187645-1-thomas.hellstrom@linux.intel.com>
+ <20261222131633.187645-8-thomas.hellstrom@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Dveczn6Pfq9yGBFy"
-Content-Disposition: inline
-In-Reply-To: <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
-X-Cookie: Phasers locked on target, Captain.
+Date: Tue, 22 Dec 2026 13:32:37 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,41 +52,133 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/xe: xe_shrinker_scan_done() causes redundant LRU walks
+  without SHRINK_STOP
+- [Medium] drm/xe: xe_shrinker_scan_done() never returns SHRINK_STOP on
+  backup -ENOMEM
+- [Medium] drm/xe: redundant xe_shrinker_needs_wait() walks in
+  __xe_shrinker_walk()
+--
 
---Dveczn6Pfq9yGBFy
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+commit b23e1a1258a640e531b76dd5e0454e5d42c1eafd
+Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-On Mon, Dec 21, 2026 at 09:38:31PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 9:34 PM CET, David Airlie wrote:
-> > I don't think this problem is in drm-tip, but we get a silent merge
-> > conflict when merging into Linus tree which has to be solved on his
-> > end.
+drm/xe: Only defer shrinker work a more capable context might do
 
-> I think it was, I checked when I received Mark's mail. AFAICS, it was
-> immidiately fixed by commit eb0220c1e994 ("drm-next merge fix: drop duplicate
-> amdgpu_vm_flush_entities definition") in drm-tip/rerere-cache.
+This commit changes the xe shrinkers to only defer unfinished scan work
+when a more capable reclaim context might make progress, reporting the full
+shrinkable or purgeable page population as scanned otherwise.
 
-Yeah, I verified that the issue was present in the source tree before
-reporting since it was so obviously a merge issue.
+> diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shr=
+inker.c
+> index eb244e398b73c..d897fea1e26fc 100644
+> --- a/drivers/gpu/drm/xe/xe_shrinker.c
+> +++ b/drivers/gpu/drm/xe/xe_shrinker.c
 
---Dveczn6Pfq9yGBFy
-Content-Type: application/pgp-signature; name="signature.asc"
+[ ... ]
 
------BEGIN PGP SIGNATURE-----
+> @@ -149,16 +170,34 @@ static int __xe_shrinker_walk(struct xe_shrinker *s=
+hrinker,
+>  				continue;
+>  			}
+> =20
+> -			if (!ttm_bo_shrink_suitable(ttm_bo, ctx))
+> +			if (!ttm_bo_shrink_suitable(ttm_bo, ctx)) {
+> +				*defer |=3D xe_shrinker_needs_wait(ttm_bo, ctx, flags);
+>  				continue;
+> +			}
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayp74QAKCRAv73Ows9A4
-ieYfAP9B75YGnj43PBa3apJ7LGhZ9PanT3roOu9tvj3L8BW5kQD+K39N6F/tqiKe
-5EtJH9gOIxpXjddgyIn7t1IK9ukSRAE=
-=bYB2
------END PGP SIGNATURE-----
+[Severity: Medium]
+Can this avoid calling xe_shrinker_needs_wait() on every busy BO?
 
---Dveczn6Pfq9yGBFy--
+Because bitwise |=3D does not short-circuit, once *defer is set, every
+remaining busy BO on the LRU still calls xe_bo_shrinkable() ->
+xe_bo_eviction_valuable() and walks its GPUVM list via
+drm_gem_for_each_gpuvm_bo().  In addition, when kswapd runs
+(!ctx->no_wait_gpu), Pass 1 of xe_shrinker_walk() temporarily sets
+ctx->no_wait_gpu =3D true and runs this check on every busy BO even though
+Pass 1's *defer value is discarded or overwritten by Pass 2.
+
+Guarding the call with "if (!*defer)" and skipping it when a waiting pass
+will follow would avoid those redundant walks.
+
+[ ... ]
+
+> +static unsigned long xe_shrinker_scan_done(struct xe_shrinker *shrinker,
+> +					   struct shrink_control *sc, int ret,
+> +					   unsigned long nr_scanned,
+> +					   unsigned long freed, bool defer,
+> +					   bool purge)
+> +{
+> +	long population;
+> +
+> +	if (!ret && nr_scanned >=3D sc->nr_to_scan) {
+> +		sc->nr_scanned =3D nr_scanned;
+> +		return freed;
+> +	}
+> +
+> +	if (defer) {
+> +		if (!nr_scanned)
+> +			return SHRINK_STOP;
+> +
+> +		sc->nr_scanned =3D nr_scanned;
+> +		return freed;
+> +	}
+
+[Severity: Medium]
+Can xe_shrinker_scan_done() ever return SHRINK_STOP after backup -ENOMEM?
+
+xe_bo_shrink() unconditionally adds old_remaining (> 0) to *scanned before
+calling ttm_bo_shrink().  When direct reclaim (!flags.may_writeback) hits
+backup -ENOMEM, __xe_shrinker_walk() sets *defer =3D true, but nr_scanned is
+already non-zero, so this branch returns freed (0 on zero-progress -ENOMEM)
+instead of SHRINK_STOP.
+
+Because ttm_bo_shrink() leaves a zero-progress or partial -ENOMEM BO at the
+head of the LRU (marked TTM_TT_FLAG_PARTIAL), do_shrink_slab() keeps
+looping on the same failing BO in the same !may_writeback context, charging
+old_remaining to scanned and SLABS_SCANNED each time and draining
+next_deferred instead of deferring the work.
+
+> +
+> +	read_lock(&shrinker->lock);
+> +	population =3D purge ? shrinker->purgeable_pages :
+> +		shrinker->shrinkable_pages;
+> +	read_unlock(&shrinker->lock);
+> +
+> +	sc->nr_scanned =3D max3(nr_scanned, sc->nr_to_scan,
+> +			      (unsigned long)max(population, 0L));
+> +	return freed;
+> +}
+
+[Severity: High]
+Can returning freed (0) without SHRINK_STOP here cause a spin of redundant
+empty LRU walks in do_shrink_slab()?
+
+For purge_shrink (default seeks =3D 2, batch =3D SHRINK_BATCH =3D 128),
+do_shrink_slab() at priority 0 sets total_scan =3D 2 * freeable.  Once
+purgeable_pages drains to 0, each subsequent call sets sc->nr_scanned to
+max3(0, 128, 0) =3D 128 and returns 0, so do_shrink_slab() loops
+total_scan / 128 times.  Because shrunk and purged BOs remain on the
+XE_PL_SYSTEM LRU, every empty call runs full LRU passes under bdev->lru_lock
+across all previously purged and shrunk BOs.
+
+Even when population has not drained, total_scan can reach 2 * freeable (and
+nr + delta can be larger still), so reporting 1 * population still triggers
+a second redundant multi-pass walk and can leave shrinker->nr_deferred
+positive.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222131633.1876=
+45-1-thomas.hellstrom@linux.intel.com?part=3D7
