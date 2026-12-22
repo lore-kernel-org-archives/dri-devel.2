@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C39BA606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:10:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001CC606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiMQbxZn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYwnkXs6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0AE5510E0FC;
-	Tue, 22 Dec 2026 03:10:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6040810E089;
+	Tue, 22 Dec 2026 03:36:53 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E03F110E0FC
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98D3210E089
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:36:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AB5B440D88;
- Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AC981F000D9;
- Tue, 22 Dec 2026 03:10:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5CBC944639;
+ Tue, 22 Dec 2026 03:36:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318971F000DC;
+ Tue, 22 Dec 2026 03:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797909007;
- bh=L9+xUWZx7tVWqFC4JV6cR469jXQaFiC6PSvA+sI6AIo=;
+ s=k20260515; t=1797910606;
+ bh=DTiAFkZrDfCftCcyAl3Waps2B/tnd93zBwiBeH2j4fU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QiMQbxZnAKwEtEe0stDW/EiAcyK9d/9j5ySiTT0GdOjg9UJ9bgFww9bdjNFhFBsLT
- WKyFFuzXDu5UvUq9lG2eE8UEI+hJSdUCJolxfJ7M+jQnvXeICcnCEUlDjhqLBvE3pv
- 87B6R0cdSTDsQzriyw54MOK1jNJNXmpS6QjXUsRLfygg9tyZV8RHXgZpFHXiAieCBS
- mOFmNzhHLqQ66I/6m5XlOsBrYPcaTzsPAbpFYPbD+B04M0DasEb+3WUBv0Ua/5fndY
- OfIzqRtbA004NAJSHnii2LoDl7jUSw0rT3cTBKzRIW3Y75L6Dvd1fGXYsUdc55k1cz
- qqcdFSnVIdg7g==
-Message-ID: <sashiko-outbox-283674@kernel.org>
+ b=OYwnkXs6IF3KOhlINIfspt2xVtDnHYS6YCZYbV29tfXsAiruKZyfJI+xIPn4P9MA3
+ xIWV1la6Bu5a8LYj68R6Jv3Qv1R0B3fWn8VfVX0Z2NadBufvedITjsTSUGlgOowoqA
+ UW3m+c3MqYJfOpC3FzkunfGhVl45GNhte9Dq1jhyaMWs/R5o9EOtvmmUHdB7vGFqhw
+ WzIsHXvBkgYzRAQ8ZE1Q9ytzRVFWHvehpNs5ikawRLZGQSEIB+fwOtAD291JtIZxJD
+ XTizjLGK8sZd10AenqeSV0J0WX9bQ2hMBi8A2RNuGtw4NZsbe3wIyKOH8XbfXvLPLn
+ 7dRpWgfgosT3Q==
+Message-ID: <sashiko-outbox-283707@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/msm/adreno: replace
- smp_mb__{before,after}_atomic() with smp_mb()
-To: "Yang Wang" <wangyang25@otcaix.iscas.ac.cn>
+Subject: Re: [PATCH] backlight: qcom-wled: use disable_irq_nosync() for OVP
+ IRQ under wled->lock
+To: "Keqin Zhang" <2024302183046@whu.edu.cn>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <179790806012.1290947.4377342161022995082@otcaix.iscas.ac.cn>
-References: <179782992658.3852368.11965616434980953511@otcaix.iscas.ac.cn>
- <179790806012.1290947.4377342161022995082@otcaix.iscas.ac.cn>
+In-Reply-To: <179790943910.243262.4702627617872226981@whu.edu.cn>
+References: <179790943910.243262.4702627617872226981@whu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:10:07 +0000
+Date: Tue, 22 Dec 2026 03:36:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,98 +52,116 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] drm/msm/adreno: commit message falsely claims arm64 lacks
-  ordering
-- [Low] drm/msm/adreno: set_preempt_state() comment misstates smp_mb()
-  semantics
-- [Low] drm/msm/adreno: missing Fixes tag for A6xx/A7xx/A8xx
-  set_preempt_state()
+- [Medium] backlight: qcom-wled: incomplete OVP guard and stale
+  fault_sts after nosync
+- [Medium] backlight: qcom-wled: wled_ovp_work() unmasks ONESHOT IRQ
+  during OVP handler
 --
 
-commit a678e680a4a1daf28cafc963f2573e1a08f378d1
-Author: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+commit cd044125b6a6b356e30b6748f73c50bcb2a56ff2
+Author: Keqin Zhang <2024302183046@whu.edu.cn>
 
-> drm/msm/adreno: replace smp_mb__{before,after}_atomic() with smp_mb()
->
-> set_preempt_state() in both a5xx_preempt.c and a6xx_preempt.h wraps
-> atomic_set() with smp_mb__before_atomic() and smp_mb__after_atomic().
-> Because atomic_set() is not an atomic RMW operation, those barriers
-> provide no hardware ordering on weakly ordered architectures such as
-> arm64.
+backlight: qcom-wled: use disable_irq_nosync() for OVP IRQ under wled->lock
 
-[Severity: Low]
-Is this claim about arm64 accurate?
+This commit replaces disable_irq() with disable_irq_nosync() in
+wled_module_enable() to avoid deadlocking against wled_ovp_irq_handler()
+on wled->lock, and guards wled_auto_string_detection() under wled->lock
+with !wled->disabled_by_short && wled->brightness.
 
-Neither arm64 nor arm overrides __smp_mb__before_atomic() or
-__smp_mb__after_atomic(), so both default to __smp_mb() (dmb(ish)) via
-include/asm-generic/barrier.h and already emit full hardware barriers.
+> diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backligh=
+t/qcom-wled.c
+> index a95eb67366429..b404de9787d0a 100644
+> --- a/drivers/video/backlight/qcom-wled.c
+> +++ b/drivers/video/backlight/qcom-wled.c
+> @@ -366,7 +366,7 @@ static int wled_module_enable(struct wled *wled, int =
+val)
+>  			schedule_delayed_work(&wled->ovp_work, HZ / 100);
+>  		} else {
+>  			if (!cancel_delayed_work_sync(&wled->ovp_work))
+> -				disable_irq(wled->ovp_irq);
+> +				disable_irq_nosync(wled->ovp_irq);
+>  		}
+>  	}
 
-The reason to use smp_mb() around atomic_set() is that the atomic barrier
-helpers are only defined for RMW atomics and become compiler barriers on
-architectures like x86 where RMW atomics already imply full ordering.
+[Severity: Medium]
+Can switching to disable_irq_nosync() let wled_ovp_work() unmask
+wled->ovp_irq while an earlier wled_ovp_irq_handler() is still running?
 
-> Replace both barriers with smp_mb() in a5xx_preempt.c and a6xx_preempt.h
-> to match the ordering described in the comments.
->
-> Found by static analysis and manual code review. Not triggered at
-> runtime and not tested on Adreno hardware.
->
-> Fixes: b1fc2839d2f9 ("drm/msm: Implement preemption for A5XX targets")
-> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+With disable_irq_nosync(), a disable/re-enable cycle (such as short
+recovery) schedules wled->ovp_work for 10 ms while an in-flight
+wled_ovp_irq_handler() is active.  During the 40-80 ms probing loop in
+wled_auto_string_detection(), wled_ovp_work() runs without wled->lock:
 
-[Severity: Low]
-This also updates the a6xx/a7xx/a8xx copy of set_preempt_state() in
-a6xx_preempt.h, which was originally introduced in a6xx_preempt.c.  Should
-this also include:
+CPU0                              CPU1
+wled_ovp_irq_handler()            wled_short_irq_handler()
+  mutex_lock(&wled->lock)           mutex_lock(&wled->lock)
+    (blocks)                        wled_module_enable(wled, false)
+                                      disable_irq_nosync(wled->ovp_irq)
+                                    msleep(WLED_SHORT_DLY_MS)
+                                    wled_module_enable(wled, true)
+                                      schedule_delayed_work(&wled->ovp_work)
+                                    mutex_unlock(&wled->lock)
+  wled_auto_string_detection()
+    usleep_range(...)
+                                  wled_ovp_work()  /* 10 ms later */
+                                    enable_irq(wled->ovp_irq)
+                                      <-- unmasks ONESHOT IRQ mid-detection
 
-  Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets=
-")
+enable_irq() unconditionally unmasks the IRQ line without checking
+desc->threads_oneshot, breaking IRQF_ONESHOT serialization and letting
+synthetic OVP faults induced during string probing immediately re-queue
+wled_ovp_irq_handler().
 
-> diff --git a/drivers/gpu/drm/msm/adreno/a5xx_preempt.c b/drivers/gpu/drm/=
-msm/adreno/a5xx_preempt.c
-> index 0deac58bc22e0..bebe018256fa1 100644
-> --- a/drivers/gpu/drm/msm/adreno/a5xx_preempt.c
-> +++ b/drivers/gpu/drm/msm/adreno/a5xx_preempt.c
-> @@ -25,15 +25,11 @@ static inline bool try_preempt_state(struct a5xx_gpu =
-*a5xx_gpu,
->  static inline void set_preempt_state(struct a5xx_gpu *gpu,
->  		enum preempt_state new)
->  {
-> -	/*
-> -	 * preempt_state may be read by other cores trying to trigger a
-> -	 * preemption or in the interrupt handler so barriers are needed
-> -	 * before...
-> -	 */
-> -	smp_mb__before_atomic();
-> +	/* Make earlier updates visible before changing preempt_state. */
-> +	smp_mb();
->  	atomic_set(&gpu->preempt_state, new);
-> -	/* ... and after*/
-> -	smp_mb__after_atomic();
-> +	/* Order the state change before subsequent GPU accesses. */
-> +	smp_mb();
->  }
+Also, if wled_auto_string_detection() finds no valid sinks and sets
+wled->disabled_by_short =3D true, it neither cancels wled->ovp_work nor
+disables wled->ovp_irq, leaving the IRQ enabled because later
+wled_module_enable(wled, false) calls return -ENXIO.
 
-[Severity: Low]
-Does this comment misstate what smp_mb() orders?
+> @@ -916,11 +916,11 @@ static irqreturn_t wled_ovp_irq_handler(int irq, vo=
+id *_wled)
+>  			int_sts, fault_sts);
+> =20
+>  	if (fault_sts & WLED3_CTRL_REG_OVP_FAULT_BIT) {
+> -		if (wled->wled_auto_detection_required(wled)) {
+> -			mutex_lock(&wled->lock);
+> +		mutex_lock(&wled->lock);
+> +		if (!wled->disabled_by_short && wled->brightness &&
+> +		    wled->wled_auto_detection_required(wled))
+>  			wled_auto_string_detection(wled);
+> -			mutex_unlock(&wled->lock);
+> -		}
+> +		mutex_unlock(&wled->lock);
+>  	}
+> =20
+>  	return IRQ_HANDLED;
 
-smp_mb() is a CPU-to-CPU barrier (dmb(ish) on arm64/arm, and barrier() on
-!CONFIG_SMP), so it only orders the preempt_state store before subsequent
-CPU memory accesses, not GPU or MMIO accesses (which rely on barriered
-writel() or wmb()).
+[Severity: Medium]
+Is checking !wled->disabled_by_short && wled->brightness sufficient to
+guard wled_auto_string_detection() after disable_irq_nosync()?
 
-Describing it as GPU ordering could mislead future changes into relying on
-it for relaxed MMIO writes.  The same comment appears in a6xx_preempt.h.
+In wled_short_irq_handler(), if wled_module_enable(wled, true) fails
+after disabling the module, wled->lock is released with
+WLED3_CTRL_REG_MOD_EN cleared while wled->brightness is still non-zero
+and wled->disabled_by_short is still false.
+
+An in-flight wled_ovp_irq_handler() then passes this guard, runs
+wled_auto_string_detection(), and writes WLED3_CTRL_REG_MOD_EN back to
+enabled.
+
+Also, wled_ovp_irq_handler() reads WLED3_CTRL_REG_FAULT_STATUS outside
+wled->lock.  After a disable/re-enable cycle, it can run
+wled_auto_string_detection() on stale fault_sts during the 10 ms
+soft-start window, risking misdiagnosis or disabled_by_short lockout.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179790806012.129094=
-7.4377342161022995082@otcaix.iscas.ac.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179790943910.243262=
+.4702627617872226981@whu.edu.cn?part=3D1
