@@ -2,36 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93F4606A682
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D74606A697
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=JcrL02xb
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fXeEw1MC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5147710EF90;
-	Tue, 22 Dec 2026 08:15:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C5C510E980;
+	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
  [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C255010E9B1
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:14:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA0FB10E9B1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:15:03 +0000 (UTC)
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi
  [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id D56D2B46;
- Tue, 22 Dec 2026 09:12:01 +0100 (CET)
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id E49DEC51;
+ Tue, 22 Dec 2026 09:12:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797927123;
- bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
+ s=mail; t=1797927129;
+ bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=JcrL02xbFpQ88ls7EB8xDRDrZdyxKbRLPggAEN2/Yb8fpZJL5wmwqAsSZFNn+RzDH
- gItov4FD7AZH3LZZZI+usZ8FVigblsf5Cdw52y/4FC4Xmrcps5rd9sPmDRjXafKcUw
- kAI0n6fMSWkF6y6Fnsv5YbtQH1o4f3ORv78x4+s0=
+ b=fXeEw1MCaFYhOlEJ+fi4+e9HJXIv8pdP8Vbn3mq/ieSaEQhI+ZouI6eAw47rH9IEL
+ 4Lhg8FvirYij2mf5/oj41AblFKcI22u9IRcAjboEios1TFq5ye69F6PtvRhiWDAzqQ
+ St0oABosPfYpLp9HWaJN/LKbsf2CaPWKlxGxZWqM=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:19 +0200
-Subject: [PATCH v8 02/11] drm/tidss: Remove the unused 'is_enabled'
+Date: Tue, 22 Dec 2026 10:14:23 +0200
+Subject: [PATCH v8 06/11] drm/tidss: oldi: Use scoped helpers for the OF
+ node references
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-2-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-6-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -50,21 +51,21 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1086;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4910;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF4wWLz5BQMoYgICv3AKJ5uRJfbqEPPFOJJZ
- 4/ns4y05dmJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxeAAKCRD6PaqMvJYe
- 9b5ZD/9veROIsGBNXrOZdusUO8puL8v0XukYw2d9y/NooLpcC6QIh0EldtyS/BqTQdUvr58Y8wr
- 1vqi/BVtxzbJ/VMNWSbkvQaIGBfnbuKwWFT0frXuxJJ055/QTL5hbTLmPuG465C8wf6SUiLC33c
- wgB80lGVp5vox6AJWzBn6BLl1CV0bL+tTs1516gxOr4clCCIAZ989mfoFrj3d2EVzQYiP3J2jNi
- fqGv/j/3tWFVoVF7ynWes8p1YSAJGx2YHFAesck708+ot3ZRVpybQ3LEyu7IDF5VnGrRugH7/vd
- ruMelzRu+AcrWob4+FfbhOMCANMBphD2083rM5+c6FDAnxoMN6MjsjHhZYiB84pPL0Gp29pUdOj
- T3MixNT6yyzwsSGuBOKx8e7Lu0r8SpsNrF+y2tWlBiIUXvkQP3Y4Hn3QOKLFruIBSqq1vl+c3tq
- KWsB7qEWtiP01qovp7zhtiTJv1YyBfN9wmRX26uPGrs5UR0hZ31M2htOo6gMW5jrgzad1pix+kJ
- yHskcosp6eskKcOavgqCaynSTR842M7K9xXrTb9jfOuFhAvUY9BX2Iu9pWZJBxPBpaNAPe2RJ+I
- 5rlwu/v/tkVyOaHgOSr7olIyi7YeY8aRu51aMcStrFhvTpTRSBwPP8QbPlF29sWqe0Yo2Ju2v5b
- IIR11axDfRAVLQg==
+ bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF5IXb0Gyj1B1ZlOChw222hBkvo9y9h/dQ/9
+ H1Qgkw5lWiJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxeQAKCRD6PaqMvJYe
+ 9QEQD/4x4AGUh52J7WJdtpKlzr9hIO/wnQqK5tAbd3xPEpxNdZwnJSe9QrLJpaY5RKyjXBVAekE
+ rvtihujRezzDWCktmg3cQnl9fE7T4a8lg159bMJkSP+sOhxoUVBHdavo8T6Bogke3eN3gQ+pvUI
+ q4fq/QRi+L+RadHfAL9sob/PzwO454SVakhiiClSu8M0asdb2Sh1tA1oF2kOy0PMp51u3Cm6qZK
+ 877siizNIYKGx9++r/eQoDLhVazzz4t2vxvqki2ZCMO9RKLqarWNKtw44MQX0mSVyfuzI2yLb8F
+ ts5IM0MbvSQkbunyXo2hvuOJWXhrwxZtuP71RBloNnIs7g65o/ufbjmBrPH8ZAMitok9bibZNav
+ +CMg+ZONystmnejmQZMenfbObsyAShB2kjLgW/aLmIfrqh1B5utkEU5qx7njLocW+cI/R6S43a7
+ ncosMKV9mtLnFNhWTs7tRHcuEC/rBzft9S2lz1xX6eRFRp6Zl5JjzViva+allTa5Olo+ZR57jWb
+ gAkddPx6IjuKC60LzcwSbiKNQcJT8vPzRzBTnrt4+eUWGE5t93SWDEy+MsCvMfWNEBn58D/Pskd
+ c1zt11ySllNOjUmNq+lwRaSsOSz4Sm54mZ903f/KdlSBA//o+Bk7HSYAFRWP4faPNxPFpJiLWI2
+ s+ALqlD/gbEHybQ==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -86,47 +87,155 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dispc_runtime_resume() sets dispc->is_enabled and dispc_runtime_suspend()
-clears it. Nothing reads the field.
+The OLDI driver does quite a bit of manual OF node reference handling,
+with all the related error handling gymnastics.
 
-Remove the field.
+Use __free(device_node) for the node references, and
+for_each_available_child_of_node_scoped() for the child loop.
+
+The initial assignment lines do become much uglier to my eye, but I
+think it still pays off.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_dispc.c | 6 ------
- 1 file changed, 6 deletions(-)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 73 +++++++++++++-------------------------
+ 1 file changed, 25 insertions(+), 48 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
-index 8c4d7e148eb0..9705e25b4b6b 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc.c
-+++ b/drivers/gpu/drm/tidss/tidss_dispc.c
-@@ -407,8 +407,6 @@ struct dispc_device {
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
+index f5af745d5de8..9345a10c13d6 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.c
++++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+@@ -356,8 +356,6 @@ static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
  
- 	struct clk *fclk;
- 
--	bool is_enabled;
--
- 	struct dss_vp_data vp_data[TIDSS_MAX_PORTS];
- 
- 	u32 *fourccs;
-@@ -2721,8 +2719,6 @@ int dispc_runtime_suspend(struct dispc_device *dispc)
+ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
  {
- 	dev_dbg(dispc->dev, "suspend\n");
+-	struct device_node *companion;
+-	struct device_node *port0, *port1;
+ 	u32 companion_reg;
+ 	bool secondary_oldi = false;
+ 	int pixel_order;
+@@ -366,7 +364,8 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 	 * Find if the OLDI is paired with another OLDI for combined OLDI
+ 	 * operation (dual-link or clone).
+ 	 */
+-	companion = of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
++	struct device_node *companion __free(device_node) =
++		of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
+ 	if (!companion)
+ 		/*
+ 		 * The OLDI TX does not have a companion, nor is it a
+@@ -374,16 +373,12 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 		 */
+ 		return OLDI_MODE_SINGLE_LINK;
  
--	dispc->is_enabled = false;
+-	if (of_property_read_u32(companion, "reg", &companion_reg)) {
+-		of_node_put(companion);
++	if (of_property_read_u32(companion, "reg", &companion_reg))
+ 		return OLDI_MODE_UNSUPPORTED;
+-	}
+ 
+-	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1)) {
++	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1))
+ 		/* Invalid companion OLDI reg value. */
+-		of_node_put(companion);
+ 		return OLDI_MODE_UNSUPPORTED;
+-	}
+ 
+ 	*companion_instance = (int)companion_reg;
+ 
+@@ -396,12 +391,11 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 	 * OLDI TX ports are connected to. If they are marked as expecting
+ 	 * even pixels and odd pixels, then we need to enable dual-link.
+ 	 */
+-	port0 = of_graph_get_port_by_id(oldi_tx, 1);
+-	port1 = of_graph_get_port_by_id(companion, 1);
++	struct device_node *port0 __free(device_node) =
++		of_graph_get_port_by_id(oldi_tx, 1);
++	struct device_node *port1 __free(device_node) =
++		of_graph_get_port_by_id(companion, 1);
+ 	pixel_order = drm_of_lvds_get_dual_link_pixel_order(port0, port1);
+-	of_node_put(port0);
+-	of_node_put(port1);
+-	of_node_put(companion);
+ 
+ 	switch (pixel_order) {
+ 	case -EINVAL:
+@@ -437,26 +431,17 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 
+ static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
+ {
+-	struct device_node *ep, *dss_port;
+-	int ret;
++	struct device_node *ep __free(device_node) =
++		of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
++	if (!ep)
++		return -ENODEV;
+ 
+-	ep = of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
+-	if (ep) {
+-		dss_port = of_graph_get_remote_port(ep);
+-		if (!dss_port) {
+-			ret = -ENODEV;
+-			goto err_return_ep_port;
+-		}
 -
- 	clk_disable_unprepare(dispc->fclk);
- 
- 	return 0;
-@@ -2757,8 +2753,6 @@ int dispc_runtime_resume(struct dispc_device *dispc)
- 
- 	dispc_initial_config(dispc);
- 
--	dispc->is_enabled = true;
+-		ret = of_property_read_u32(dss_port, "reg", parent_vp);
 -
- 	tidss_irq_resume(dispc->tidss);
+-		of_node_put(dss_port);
+-err_return_ep_port:
+-		of_node_put(ep);
+-		return ret;
+-	}
++	struct device_node *dss_port __free(device_node) =
++		of_graph_get_remote_port(ep);
++	if (!dss_port)
++		return -ENODEV;
  
+-	return -ENODEV;
++	return of_property_read_u32(dss_port, "reg", parent_vp);
+ }
+ 
+ void tidss_oldi_deinit(struct tidss_device *tidss)
+@@ -615,31 +600,23 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 
+ int tidss_oldi_init(struct tidss_device *tidss)
+ {
+-	struct device_node *child;
+-	struct device_node *oldi_parent;
+-	int ret = 0;
++	int ret;
+ 
+ 	tidss->num_oldis = 0;
+ 
+-	oldi_parent = of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
++	struct device_node *oldi_parent __free(device_node) =
++		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
+ 	if (!oldi_parent)
+ 		/* Return gracefully */
+ 		return 0;
+ 
+-	for_each_available_child_of_node(oldi_parent, child) {
++	for_each_available_child_of_node_scoped(oldi_parent, child) {
+ 		ret = tidss_oldi_init_one(tidss, child);
+-		if (ret)
+-			goto err_put_node;
++		if (ret) {
++			tidss_oldi_deinit(tidss);
++			return ret;
++		}
+ 	}
+ 
+-	of_node_put(child);
+-	of_node_put(oldi_parent);
+-
  	return 0;
+-
+-err_put_node:
+-	of_node_put(child);
+-	of_node_put(oldi_parent);
+-	tidss_oldi_deinit(tidss);
+-	return ret;
+ }
 
 -- 
 2.53.0
