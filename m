@@ -2,63 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CA1606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E52606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:44:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Am5I/ULZ
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=D6f3XLHu;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=MWN3jB4J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E6CB10EAB1;
-	Wed, 23 Dec 2026 08:44:24 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C123210EA6F
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:31:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797993090; bh=bPrEu6nEToaIkOxb1jTJA4CF9DIdyPrToUVcauQr4+Q=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Am5I/ULZH6B3rXBtMYEr0CKFBrbOvDeNocMT/D2wfT7D1Dc5Q8RgPG1qDljL1RlsX
- 3uko7bnYq/G6FAn8sDKhLheeEr/PR9+E/xgoET7q0RjoO8TzVMWGX/UPum1VHaWnKC
- 7rye0hf92/kSVAavuSt5dzFckmv11WSslOo2JmAs=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
- by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
- id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
-X-QQ-mid: xmsmtpt1797993085t6js7wfjp
-Message-ID: <tencent_E4488F0C7DAA37600CCF721D4B97E7B37607@qq.com>
-X-QQ-XMAILINFO: NsrBAUq/C3WwJf/X00H0maYSoRBhwn5ifTIiT81OXhg9ovF5sfpwcH3UrMzdlV
- mdVhHrliVdYKcVs+4awUjZXM5a9GauK0wR+brGAvdm8RgrpahIqHpHpsuqcPxppmvxdtSRJ1LNDr
- Mp13JLHd+5IVMLSh1KkwV388FDAqNB713f7l+wYKlNBflNVoFfZ/VblfvQs/OEQQb6FG68hBd2IK
- ycTRKmIHKnZHZZmFRTy8GD+HnkQEUfiH9+axUkrZPUWsZ29jA5gMiC/wL2tBBFS327zmzm8dOvb3
- AFFmDKx+zoRF+wLvo1do2vBuVs0LLwtiykStktXvcc2nkdltcokCrUBfmSu8kt6oyTlzuRuc9Vkh
- VeQHbBYeDk189heaH63NvaloaR0Gb0wNLmmTNnQYxxN+/ad+pNdsmYnZQYhZSIDX3nZHuiMeFKqh
- uqy6gcJ5B2FKVQc+cmLqXbruV3uVu8KPVfjsbk86aP6VHU9evqrxIK6PdneE1hHhAC8TnFGS5vea
- 0a24+ba3xJrHbu8S9UpVGojc0maikihXb+MuNOq2eqqMaIGptgpKH6EniokIZcpJKOCC+m9sxVMJ
- aLvbuG03IyiDhJr0dZNFIdyXX6seJtR/Uoq3h8mBYEx+hwZwj/ZK46K/GOZChaBNhLaeS36a/Vwc
- 1VjE2JdoUqpMjBvXVgME6Rz7KrEKzi5BZwa4Q0p2KYfOzRf0knRjkRZ85BOMenrSUPLeZ3e9Qcg1
- hALt3TzIv6zRWs09YOFV+hU2MwxZNofT79zUZUAsV5lZF2OWZZh8HJeDS9wKjWe/4IiYlb8V4EIk
- 1vsrYXdY9f0sn28utBhF/Y01X8OMbAK109/tsaYrC4//mksmk4dtmqlPC6Bm690E9U9aNpM4GDTH
- 4sv4xS/rVsnoWRFmjfmsXKd4LfmrdWEwnmiyTPBV9D6lir4gVVViWHkwafvAxoFrxX72F9V9Rjav
- 5A0uwcp0pfy0mbCopaEdDx+K9gBWn0B1DOMiN686oq20mPXb6o4KaierKyTTv0YNlLGCKZxu0XdQ
- kSszG1OxIZ4S6FO0clAh1v3bx53B3DoXqY8MVbnFcsOi7Fchbz7rgfdGp5I84QOU11gDE0wyxekZ
- TfP4fOfm8vRJvUZYJVSkYHOuEm2GcT2lhdiRpXJ5m0+2vypaun1Af2tT+TrNG0ZvSo5MEpYhwtMJ
- SwYBf5b4FJ7woXPYwmc/dvELkj
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
- brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
- dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH 1/6] dt-bindings: Add freenove vendor prefix
-Date: Wed, 23 Dec 2026 10:31:00 +0800
-X-OQ-MSGID: <20261223023105.694-1-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DE8F10F096;
+	Wed, 23 Dec 2026 08:44:23 +0000 (UTC)
+Received: from sendmail.purelymail.com (sendmail.purelymail.com
+ [34.202.193.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8CEDE10E613
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:31:50 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=D6f3XLHuGD05VB6eZXEqlw+bNmlliVA20SgfxC2k7ztxIiBpP++gmVoqwTcNQUxpY6ER7oHIZDYip4GkFdD5Hgav+rTXMmXXhXguKUMpYlESkahA+1YsPnISMjTASibiMkVLqNIfwz3VSDEktujhYeNkVKlL7tXBH9NlpG0dMQKxkvYFLFDG4ApB5/Mjd0KlVUvZ04jNpHwA1nRzuM33lw3uyEXdkZ8Sgefz+fwtjypxr71oG708mu5oBeLs7IJV5BDvc2rb/4B39A14RAiXPPoZNGOuXbi9ylQrRNImyskKLD36iC/krSKDUr3HvgH456lQ8awhwxLjQomUUZTBRQ==;
+ s=purelymail3; d=kmn.io; v=1; bh=7Skt57Gj0I6RC6o0cvhcIB870tDyBjgx2Mxa3hLvZzk=;
+ h=Received:From:To:Subject:Date:Message-ID; 
+DKIM-Signature: a=rsa-sha256;
+ b=MWN3jB4JveQeFHTmjeitYd5ooClE/reguf+vsGqWhi/ZRcy1kaTMRJOwyl7Gc5Rj5AJCPQiPv3hK4XEM28NqrOFyNGAuGQQkygoc7WYmXpBVM/M7Ig5PTtc89vI3PjoaQgrqC4ZeuH2kJIttRe2FVIVwxYroYqY4kh1zyum6zgok0VdNwRzoQ3YqWuTwZhPpXGgW88M2A1v22t+rqsleg0U7VQk6uK7xI3u0ElXqB8JZ21z3YsXI+5DswUkZOG4WnN5Dkl2tOu3GoqmzIDjmpy+TmpCou5votrN0W03Jd8N7m1sxomOAHiG4LtrSmEPl7eWmkyMbvbQrBU00jdBSfQ==;
+ s=purelymail3; d=purelymail.com; v=1;
+ bh=7Skt57Gj0I6RC6o0cvhcIB870tDyBjgx2Mxa3hLvZzk=;
+ h=Feedback-ID:Received:From:To:Subject:Date:Message-ID; 
+Feedback-ID: 79623:10953:null:purelymail
+X-Pm-Original-To: dri-devel@lists.freedesktop.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -598162944; 
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Tue, 22 Dec 2026 21:20:29 +0000 (UTC)
+From: Alexander Kamanin <alex@kmn.io>
+To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+ dri-devel@lists.freedesktop.org
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, Dan Carpenter <error27@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH 2/6] drm/gma500: free the Oak Trail VBT data only once on
+ unload
+Date: Wed, 23 Dec 2026 06:20:14 +0900
+Message-ID: <20261222212018.3011767-3-alex@kmn.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222212018.3011767-1-alex@kmn.io>
+References: <20261222212018.3011767-1-alex@kmn.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 X-Mailman-Approved-At: Wed, 23 Dec 2026 08:44:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,37 +59,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: SuhaylZhao <895761900@qq.com>
+When the driver finds no GCT, oaktrail_teardown() calls
+psb_intel_destroy_bios(). psb_driver_unload() then calls it again, as
+it does for every chip. Since commit 4ab2c7f15423 ("gma500: unload
+fixes") psb_intel_destroy_bios() no longer clears the pointers it
+frees, so the LVDS mode, the SDVO LVDS mode and the backlight data
+from the VBT are freed twice.
 
-Add the Freenove vendor prefix used by the FNK0118C DSI panel bindings.
+On a Fujitsu STYLISTIC Q550 the driver cannot read a GCT and uses the
+VBT. With slab_debug=3DFZPU one unload reports all three objects, the
+first of them as:
 
-Signed-off-by: SuhaylZhao <895761900@qq.com>
-Signed-off-by: Zhentao Lin <173039613@qq.com>
+  BUG kmalloc-128 (...): Object already free
+  Allocated in psb_intel_init_bios+0x399/0xb5c [gma500_gfx]
+  Freed in psb_intel_destroy_bios+0x16/0x38 [gma500_gfx]
+   kfree
+   psb_intel_destroy_bios
+   oaktrail_teardown
+   psb_driver_unload
+
+Leave the freeing to psb_driver_unload(), which does it for all chips.
+
+Fixes: 4ab2c7f15423 ("gma500: unload fixes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexander Kamanin <alex@kmn.io>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index a7d2f773d..2f0c86129 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -636,6 +636,8 @@ patternProperties:
-     description: Freecom Gmbh
-   "^freemobile,.*":
-     description: Free Mobile
-+  "^freenove,.*":
-+    description: Freenove
-   "^frida,.*":
-     description: Shenzhen Frida LCD Co., Ltd.
-   "^friendlyarm,.*":
--- 
-2.56.1.windows.1
+Notes:
+    The slab_debug reports are from the unpatched driver: one unload, these
+    three objects and the one of the HDMI I2C fix before this patch. With
+    the whole series three load/unload cycles with slab_debug=3DFZPU report
+    nothing.
+
+ drivers/gpu/drm/gma500/oaktrail_device.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/gma500/oaktrail_device.c b/drivers/gpu/drm/gma=
+500/oaktrail_device.c
+index 2531959d3d77..ddeab78d1572 100644
+--- a/drivers/gpu/drm/gma500/oaktrail_device.c
++++ b/drivers/gpu/drm/gma500/oaktrail_device.c
+@@ -466,12 +466,8 @@ static int oaktrail_chip_setup(struct drm_device *dev)
+=20
+ static void oaktrail_teardown(struct drm_device *dev)
+ {
+-=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
+-
+ =09gma_intel_teardown_gmbus(dev);
+ =09oaktrail_hdmi_teardown(dev);
+-=09if (!dev_priv->has_gct)
+-=09=09psb_intel_destroy_bios(dev);
+ }
+=20
+ const struct psb_ops oaktrail_chip_ops =3D {
+--=20
+2.56.1
 
