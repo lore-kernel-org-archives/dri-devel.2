@@ -2,91 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE58606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54823606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HG3T0Wos
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=d2H+xT35;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=a8nwWCwo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B83D910E08D;
-	Tue, 22 Dec 2026 21:58:54 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E57AA10E08D
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:58:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797976727;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
- b=HG3T0Wos9zr/rW7aMfN9PM56tSIjWWLHxuMi0+avfehbKjaVnA+MpcCnZZOJzLh3o5R76v
- 8WvkSiHVOJCaDWJBAGME6IYGCECrPWJ6sDuq4VSQJiT5jR+PZ45Qu9Xa/7mXqElFD25Bhh
- 96LSp0QJ59bw1pa0m2enRMyyUIwDaL8=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-361-QHfFvR6iMBuM6KzVqfi_2g-1; Tue, 22 Dec 2026 21:58:44 +0000
-X-MC-Unique: QHfFvR6iMBuM6KzVqfi_2g-1
-X-Mimecast-MFC-AGG-ID: QHfFvR6iMBuM6KzVqfi_2g_1797976724
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4a0284121c6so17613215e9.3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:58:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797976723; x=1798581523;
- h=content-type:mime-version:message-id:date:references:in-reply-to
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
- b=plPWVzc1s6MvT8cIOJ7vFt8nxUa6HMPMk0VSlkGbQNfNqAhFu454VWAh3y4/WQd2mg
- XRBRCMT2NP3PJmPL0w60esw647y7sMvFjlcfKU9cOK3knGd7tT6kIBILPX4F3rXfy+K6
- 5Rd6FqYnMCKepXZV5kE88D6oMYVW1vvHdDKNyg+/yqMzwCOHJOlisNFSeo5lHD9q4yD7
- EDqFadgKJDfL+s+c349D+7n0TGFoSWt0bJlqkKZrFqGYGPVlN358w1mKV9qbWzqiJrHv
- qLR8Z0U/Aj538LTJXmBLE1JNOTRW6DcnKapSv3MBJLNHtbLduzGZ4wkVu7esG9r6Krbb
- pl6g==
-X-Forwarded-Encrypted: i=1;
- AL+hErEQiTCDXJ54lOZcFdZp8AR59R7r7KBTuiF4cAH5CY5mHbOWvyzu1BRK0ipR1BKxq/dA7vZbHe/h0AA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uET9xEZ386kw+IMhgTWlxWUvn0wpEnfQ0DBbLg+bNAvTIGUdDOo
- bkmFQ5dD+pLi2oI1NXIJXFhJ+M/QorY9HhjrfTkrjHwgxSpERI7anBXiOiaYhlXPoHW7R/ikugE
- la6v57Iu89E75lqzWmYikYsEnJG+Q1jp4c82T4rlnmZii4NjPQiirQnTfZi0r9cUli64oKg==
-X-Gm-Gg: AZFdTZe6uMzkoRjyJXcwVo0vlRJhXzqOYfBABjqpoqyED6vgJNth6U7CDCrA6DT9WZM
- sOPD//f4fQFSZpmNuR026G5/aANqnGrpzbSG4FF4WLprWLiMYF39k5x0f0YlIaMuRbN8BKxrtOa
- Fiit70bntcM1Fzxa2am5/o2buROwK8P5WWI36zWX8eoxzvpDCzT75KAFZWckahH4WOgeFcsMAnu
- +63ewr8pIn4FtyQML2q4IEG0ln+cDRjmpPFwjNz8hZXifVxuhu/T+itXoLG9xfvpAJstiqXZDlJ
- kubhYodLF/oyphDBw+k0UG7b29jR42U+dxmtVFtoOaHjuhl8fzxPhAREoxyTOe3Es2KUItEAYpJ
- x42qowmlsuFJ6bZchIwbJAictlCgDKS6Z/wyvLsewfJgzq9PiJhi/BgTasZX4R26YHJn4m81ab4
- YoTPxCM3HVvJ+hOrWq1f5u94gmjA8GaPY6knRlqQinUmVQcDycpA==
-X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id
- 5b1f17b1804b1-4bdcf85bd9cmr69063795e9.2.1797976723493; 
- Tue, 22 Dec 2026 13:58:43 -0800 (PST)
-X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id
- 5b1f17b1804b1-4bdcf85bd9cmr69063485e9.2.1797976723071; 
- Tue, 22 Dec 2026 13:58:43 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdd83888d2sm7416595e9.4.2026.12.22.13.58.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 13:58:42 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Fabio Piparo <holofermes@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Amit Barzilai
- <amit.barzilai22@gmail.com>, Mario Limonciello
- <mario.limonciello@amd.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Fabio Piparo <holofermes@gmail.com>
-Subject: Re: [PATCH v2 2/2] drm/ssd130x: Parameterize ssd132x family and fix
- SSD1322 support
-In-Reply-To: <20261222145500.513462-3-holofermes@gmail.com>
-References: <20261222145500.513462-1-holofermes@gmail.com>
- <20261222145500.513462-3-holofermes@gmail.com>
-Date: Tue, 22 Dec 2026 22:58:41 +0100
-Message-ID: <xlv1zetxm0z2.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BBC3D10E5C8;
+	Tue, 22 Dec 2026 22:04:31 +0000 (UTC)
+Received: from sendmail.purelymail.com (sendmail.purelymail.com
+ [34.202.193.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A05110E5C8
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:04:20 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=d2H+xT35/ohV24AeGVqMPxDp6mthYwWg3Ff3lba4v+KLwyz4dnZ6BPwnGM+AMFZIP/qcs4gdl3UOZ7W8erqG7Fsq4DtzSLeMr+z7sCJ5tq2W2AY5+pu3jRCnjYzdStQZZBBb55YI5I4gFdQIlZ3C3OhcqnT+EWXK1aEXkzJY9QryQhcesgfuhajS1yAJ0ysLjNpV63j90RW0f+hxvEkP5S5j+mgoDbnOMoaVzTRv04tmtffW7e4CUxltPjqMtDuH1Zaeo+1O7LbijbX+mjbFzSQDObfrMSqBb6Z7XABUumfdQKV7YzuV7l5NX4ST6y5uRGYhM0pa7qwHGg5jTdp7jw==;
+ s=purelymail3; d=kmn.io; v=1; bh=qnySGhZb55RnqDBSAdGI8R9B0tt0P5rrRjww3kQm0qk=;
+ h=Received:From:To:Subject:Date:Message-ID; 
+DKIM-Signature: a=rsa-sha256;
+ b=a8nwWCwoWOZ6J18mbXooxWLIdy24x/2W8PeY5DPpNFTsJYVQhYwxT51sU4KaxQDZO2pn8LtJCSifvd+1/ArBBA0kdna8x6dAT9Rk0cmkp/dYzeB113zy13xiz1FOTJ21BCNON8tsfCeYslWVlsLAFBLSShjXT+i80CPxbTGNDT+K+ArhlI2p9wp3Ao7BnxiumKPMVuJ32/fvCFHtKTonG0JpgF/oPlRlCnRih8p/+rs893qGAiWHcsESF3gjvnMotluXN2WDOaC/5ds1Q/42i6h+5bcIcSmw8YcGW+UN9iimQS+pYucVDdbomGx1m7dNHOfV89CRQ96ZL3zRff2g9g==;
+ s=purelymail3; d=purelymail.com; v=1;
+ bh=qnySGhZb55RnqDBSAdGI8R9B0tt0P5rrRjww3kQm0qk=;
+ h=Feedback-ID:Received:From:To:Subject:Date:Message-ID; 
+Feedback-ID: 79623:10953:null:purelymail
+X-Pm-Original-To: dri-devel@lists.freedesktop.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -886244206; 
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Tue, 22 Dec 2026 22:04:17 +0000 (UTC)
+From: Alexander Kamanin <alex@kmn.io>
+To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/gma500: read the display power island port on Oak
+ Trail
+Date: Wed, 23 Dec 2026 07:04:05 +0900
+Message-ID: <20261222220405.3255201-1-alex@kmn.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-285046@kernel.org>
+References: <20261222212100.3012608-1-alex@kmn.io>
+ <20261222212100.3012608-2-alex@kmn.io> <sashiko-outbox-285046@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: MmPYyHunUbH1g3QYO6NqrdjVaR7a6wAEi8m0Pa2sago_1797976724
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,47 +57,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fabio Piparo <holofermes@gmail.com> writes:
+On Tue, Dec 22, 2026, sashiko-bot@kernel.org wrote:
+> oaktrail_power_up() already does a read-modify-write on PSB_PM_SSC;
+> oaktrail_power_down() should likewise read PSB_PM_SSC with inl(), set
+> pwr_mask, and write the updated value back.
 
-> The SSD1322 has been in the match tables since commit fdd591e00a9c
-> ("drm/ssd130x: Add support for the SSD132x OLED controller family") as
-> a member of the ssd132x family, which was brought up on an SSD1327. The
-> two controllers share the 4-bit grayscale pixel format and many opcodes,
-> but the ssd132x path cannot produce an image on an SSD1322:
->
-> - Command parameters travel on the data path, as on the SSD1351.
-> - Several opcodes differ (display normal, multiplex ratio, contrast,
->   and precharge voltage).
-> - Each column address covers four Segments instead of two, pixel data
->   requires a Write RAM command (0x5c), and pixel pairs pack
->   high-nibble first.
->
-> Keep the SSD1322 in SSD132X_FAMILY, parameterize the shared ssd132x
-> helpers through struct ssd130x_deviceinfo (keeping buffer sizing, pitch,
-> and packing at two pixels per byte), apply col_offset to the column
-> ranges, and add SSD1322 init and contrast helpers.
->
-> The init sequence follows the Newhaven NHD-3.12-25664UCW2 datasheet,
-> including its analog settings for the module, with the default display
-> clock set in device_info, contrast applied through
-> ssd1322_set_contrast(), and dual COM line mode enabled only up to 64
-> rows per the datasheet.
->
-> Signed-off-by: Fabio Piparo <holofermes@gmail.com>
-> ---
+This answers the same comment on patch 2/2 as well.
 
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+The full write is not new, these patches keep it. The original staging
+driver from 2011 already wrote PSB_PM_SSC this way for the display
+island. On the Fujitsu STYLISTIC Q550 the register reads 0 while the
+display is on, so the value written is the same either way and no other
+island is changed there.
 
--- 
-Best regards,
+Still, a read-modify-write is safer and matches oaktrail_power_up().
+Patrik, if you prefer it, I can add that in a v2 after testing it on the
+Q550.
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+Thanks,
+Alexander
