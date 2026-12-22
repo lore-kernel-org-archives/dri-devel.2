@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EF2606A336
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF83606A339
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTj+0MdZ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=viwbqnxL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BB1B710EA76;
-	Tue, 22 Dec 2026 17:16:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC8DB10FB88;
+	Tue, 22 Dec 2026 17:16:19 +0000 (UTC)
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 34A8F10EA76
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 17:16:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 104FE10ECD6
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 17:16:13 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id D573B1A1B9A;
- Tue, 22 Dec 2026 17:16:01 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id C3BE11A1B9A;
+ Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id A5B6A602E5;
- Tue, 22 Dec 2026 17:16:01 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 91D0B602E5;
+ Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 0FE6C103C1595; Tue, 22 Dec 2026 18:15:40 +0100 (CET)
+ with ESMTPSA id 4388D103C1016; Tue, 22 Dec 2026 18:15:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797959755; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797959765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=AlJcctML5dX7CXzJvDN2DsPXgjGwwtpekmQnwiPFRYc=;
- b=MTj+0MdZmiKT3ouGLj5O9UL2/zYJQgL+swjbBgQoJtVubGfkE1uPuPSec1rAZd+AYtg+9w
- 3S6Ljjk2rVRG43vnRyALWEiwRV1WPPsQzjMbXiWS/2lETBKbGe4cFlqUpkngGPHsUs7dzw
- If8dYhgyoX61Fcj/ksCbnlNskdxZ0ewVlje+8/kg9arfek+UZNaLyC0mCFuZ5uIyxZw0wO
- 8xNcHl37SwoZ7Bnymhtnvz5o2YsXQD1BNvqPpsid2Vyg+terk2HZ9StXyevrRax/Z2VRHX
- MNsSH0lKReigRD6lHpjuYbTpvIji07kbuHBvktaWJ9aVcJ80V+5TRfHbNLSh7w==
+ bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=;
+ b=viwbqnxL28NDx1fNiUGzoO5UjPczAKVwzpM+vN9hL/VyaJsVGdtLP+FDHb915896auqf6S
+ Jl0geI9h6hJOUBYa79MEq+7709D/73l3XC4An6Iji4Hh/l1e1WDmRChIA1o33Ualzs/Ws6
+ HcXLuG+CvYqLI/hTOKxEIcCZiNn/6badqUOCW7IV4HoPpih9EB8Cm5UZRF4ekcK3MpiNB4
+ /ri9wX1xUMHDUjByAKzC9xCoi43QPfHCiDinSNofWp90PqN9hBdd9SxnBEYn0V9PxyLwpo
+ R1By0Vq3KmK6zJoajyn9czc3IRxmtARhpNI07XyuNPsR9K5N0M0eqGg2szGL5w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] drm/bridge: inno-hdmi: fix swapped HSYNC and VSYNC
- polarity
+Subject: Re: [PATCH 2/3] drm/bridge: inno-hdmi: Report hotplug through
+ drm_bridge_hpd_notify()
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
 Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -53,12 +53,12 @@ Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Maud Spierings <maud_spierings@murena.io>, 
  Byron Stanoszek <gandalf@winds.org>, Dominique Belhachemi <db@domibel.de>, 
  Owen O'Hehir <oo.hehir@gmail.com>
-In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-1-465622e1b7ad@samsung.com>
+In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
 References: <20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com>
- <CGME20261127161906eucas1p10d26e6dbbfd4a93fe8976cedfc8c1267@eucas1p1.samsung.com>
- <20261127-inno-hdmi-ddc-of-node-v1-1-465622e1b7ad@samsung.com>
+ <CGME20261127161907eucas1p1686924e9c6528a60f5a0f030b39c8436@eucas1p1.samsung.com>
+ <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
 Date: Tue, 22 Dec 2026 18:15:35 +0100
-Message-Id: <179795973567.362218.11546629216929335478.b4-review@b4>
+Message-Id: <179795973569.362218.9008216946341760711.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -79,13 +79,19 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 17:18:59 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
-> v_HSYNC_POLARITY() and v_VSYNC_POLARITY() write the wrong bits: the
-> hardware puts HSYNC in bit 2 and VSYNC in bit 3, the macros do the
-> opposite. Most CEA modes drive both syncs with the same polarity so it
-> goes unnoticed; it only shows up on modes where the two differ.
+On Fri, 27 Nov 2026 17:19:00 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
+> inno_hdmi_irq() passes hdmi->bridge.dev to drm_helper_hpd_irq_event(),
+> which dereferences it in its first statement:
+> 
+> 	if (!dev->mode_config.poll_enabled)
+> 
+> bridge.dev is assigned only by drm_bridge_attach(), but inno_hdmi_bind()
+> unmutes the hotplug interrupt in inno_hdmi_init_hw() and installs the
+> handler well before it attaches the bridge:
+> 
+> [...]
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin
