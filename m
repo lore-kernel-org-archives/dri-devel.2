@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A4F606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0CE606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6JPmOAp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y45MfnEX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D27BA10FC9D;
-	Tue, 22 Dec 2026 21:31:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19A1010E613;
+	Tue, 22 Dec 2026 21:32:51 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3FDE210FCA2
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:31:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 51B4410E613
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:32:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0A8B141460;
- Tue, 22 Dec 2026 21:31:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13041F000D9;
- Tue, 22 Dec 2026 21:31:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 196EA43AA4;
+ Tue, 22 Dec 2026 21:32:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD60A1F00AC4;
+ Tue, 22 Dec 2026 21:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797975083;
- bh=WqsEwCx5PCen+OxDiqtfV0VbNOlHxbefkdJV1X9tDbM=;
+ s=k20260515; t=1797975165;
+ bh=SeysF28gsdgRAARc+2XK8syjUTcOjYAGapKwch5SSFA=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=O6JPmOApd1SgvoX5usY2PKc5AcFEhAFrd/GmRkSNkoPJz0HPZfyfCwf7eFd1jUxjX
- mAYDkIesppWoeEi/heO1TlXtkx3/rzWROX18oGIih3hNKchJssOoDbcN3MibdSLWHx
- XsbzuTZqoUPc3KM6yjvCg1qid7Us0Yy6JbQqI3GZvAyuNnPzC7/L+rtRe8wmS0CsYZ
- 2rsy7Dor3sPgJ3Ej8ZE9bh505qZ4+C+H5vD/IfuSxQtxc4VDCg+2JNT4w7IpKasMJk
- sZe33jOpSE2fJH24OZsxOFWDy5k4UCEMTCI7xhvs1EPM3t7yy02xF7KPld9IMWrUE1
- NPP82ybZqqMQw==
-Message-ID: <sashiko-outbox-285046@kernel.org>
+ b=Y45MfnEXQYxhomsmgGY/mRnwA+8djqzCuHFmeZDxsrWGEoDvrjHdSy/vWsZdj+/ll
+ Wt6AEgYV7ji4Pq/ne6xjWjlvm+DT5kaRrqblauGpzXcuaiVMtayKUFVSsSSnv2Kl9+
+ cLRIWhHW6dq1Jd+kaBlz8T6Oh7/XRxNyFfTz1Jk4e7imcG14DG7iJKHGwinkvlbgv7
+ zrVFjgEGRptJ1GIOYUoDH+gFdyCaBPrlWJQFgZ9cU+V13g7JoDQaIyBe5ugVD1ZdLZ
+ qUGw8fDD18gejfEfM1JzoDzqIbbF8uf52Jdp6mVagd9su0//jtqnl4YY669L3xDXGO
+ FDA4yYnfoHPGQ==
+Message-ID: <sashiko-outbox-285048@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/gma500: read the display power island port on
- Oak Trail
+Subject: Re: [PATCH 2/2] drm/gma500: bound the Oak Trail suspend and resume
+ waits
 To: "Alexander Kamanin" <alex@kmn.io>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222212100.3012608-2-alex@kmn.io>
+In-Reply-To: <20261222212100.3012608-3-alex@kmn.io>
 References: <20261222212100.3012608-1-alex@kmn.io>
- <20261222212100.3012608-2-alex@kmn.io>
+ <20261222212100.3012608-3-alex@kmn.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:31:22 +0000
+Date: Tue, 22 Dec 2026 21:32:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,49 +61,52 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/gma500: oaktrail_power_down() overwrites PSB_PM_SSC
-  without RMW
+- [Medium] drm/gma500: oaktrail_power_down() clobbers other bits in
+  PSB_PM_SSC
 --
 
-commit 76f2ba1c76f0199b03e55358abeabdfa03dae3ba
+commit b3e776b2be6568f53ad07707111e7b636f1dc4fa
 Author: Alexander Kamanin <alex@kmn.io>
 
-drm/gma500: read the display power island port on Oak Trail
+drm/gma500: bound the Oak Trail suspend and resume waits
 
-This commit adds oaktrail_init_pm() to read dev_priv->ospm_base from the
-PUnit on Oak Trail and skips power-island I/O when no port base is present.
+This commit replaces unbounded polling loops for the panel power
+sequencer and display power island on Oak Trail with read_poll_timeout()
+helpers that log an error on timeout.
 
 > diff --git a/drivers/gpu/drm/gma500/oaktrail_device.c b/drivers/gpu/drm/g=
 ma500/oaktrail_device.c
-> index 2531959d3d770..5e224a23c736f 100644
+> index 5e224a23c736f..50caa28a18cca 100644
 > --- a/drivers/gpu/drm/gma500/oaktrail_device.c
 > +++ b/drivers/gpu/drm/gma500/oaktrail_device.c
 
 [ ... ]
 
-> @@ -353,6 +377,9 @@ static int oaktrail_power_down(struct drm_device *dev)
->  	u32 pwr_mask ;
->  	u32 pwr_sts;
+> @@ -374,23 +396,13 @@ static void oaktrail_init_pm(struct drm_device *dev)
+>  static int oaktrail_power_down(struct drm_device *dev)
+>  {
+>  	struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
+> -	u32 pwr_mask ;
+> -	u32 pwr_sts;
 > =20
-> +	if (!dev_priv->ospm_base)
-> +		return 0;
-> +
->  	pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
->  	outl(pwr_mask, dev_priv->ospm_base + PSB_PM_SSC);
+>  	if (!dev_priv->ospm_base)
+>  		return 0;
+> =20
+> -	pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
+> -	outl(pwr_mask, dev_priv->ospm_base + PSB_PM_SSC);
+> +	outl(PSB_PWRGT_DISPLAY_MASK, dev_priv->ospm_base + PSB_PM_SSC);
 
 [Severity: Medium]
-Now that dev_priv->ospm_base points at the real PUnit register block, does
-this outl() clobber the other power-island bits in PSB_PM_SSC?
+Does this outl() clobber the other power-gating fields in PSB_PM_SSC?
 
-PSB_PM_SSC holds 2-bit power-gating controls for multiple North Complex
-islands, with 00 meaning powered on (D0) and PSB_PWRGT_DISPLAY_MASK only
-covering bits [3:2].  Writing bare pwr_mask clears the remaining 30 bits
-on every suspend, powering on any other power-gated islands.
+PSB_PWRGT_DISPLAY_MASK covers only bits 3:2 (0xc) of PSB_PM_SSC, where
+0 requests power-on as in oaktrail_power_up()'s read-modify-write.
+Writing PSB_PWRGT_DISPLAY_MASK directly zeroes all other island fields
+on suspend, requesting power-on for other power-gated subsystems.
 
-oaktrail_power_up() already does a read-modify-write on PSB_PM_SSC;
-oaktrail_power_down() should likewise read PSB_PM_SSC with inl(), set
-pwr_mask, and write the updated value back.
+Reading PSB_PM_SSC and setting PSB_PWRGT_DISPLAY_MASK before writing it
+back would preserve the other islands.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222212100.3012=
-608-1-alex@kmn.io?part=3D1
+608-1-alex@kmn.io?part=3D2
