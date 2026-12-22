@@ -2,77 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2572606A6A2
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DC0606A685
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIKleHMd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ketWQTLa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0AEC10FC77;
-	Tue, 22 Dec 2026 20:21:07 +0000 (UTC)
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com
- [209.85.128.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 634AA10FC58
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:51 +0000 (UTC)
-Received: by mail-yw1-f181.google.com with SMTP id
- 00721157ae682-8b8f0a24ec2so11462307b3.2
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1FBF210FC75;
+	Tue, 22 Dec 2026 20:21:13 +0000 (UTC)
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com
+ [209.85.128.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8AF7410FC63
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:47 +0000 (UTC)
+Received: by mail-yw1-f169.google.com with SMTP id
+ 00721157ae682-8b8f37c79b2so12557887b3.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970850; x=1798575650; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797970846; x=1798575646; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
- b=QIKleHMdKnt1l18owNTaaHWS4PBOpbCxsCaoLDQy3kXN9JbrsoBNdEakhiDxPJCGq5
- C6zBp5/cFU9gFoq1giug5J5rks44RRmow4Qm2UGN6KmXGs3ozwG8d5ai0eTY5sYkUHX7
- /mPp3TAFahvFhLFdsYVgNR3nnbNmfKBZfYv2feEqrN93ibKOrfs2ilnfkgIsjF0K+4PS
- uUWR7HozEYZjMMFQnh3gq/iOy6QfzmrOFNhdK1hDqTuli6/0+KoExoKHadtsHYV+URN2
- jcn9X5GiV66YjpA4XX4f77OJRor12u+xAgqRwoIyr7Kyu5vaVJRjaZNg/kVSH0BAd+5/
- YXRg==
+ bh=Lotd7Qst4o0+3cA8mSG/cJjTK2OjIaIIdYgVtWHmvuo=;
+ b=ketWQTLaIQqTYZtxEK1DTTGVdmdStaRzbqu+spuW2Gd3paJIab3bXzk6grw7bjX8Mf
+ dd3SFFxgEt5zdlLoLZMx3wJt94lpvlKuOkqiWL+HyYxnYSzfTbQAWJ8Uujnpd/ESn5dd
+ XrNwtU+JITH2v7WqfpToGGbRej4BZ+zEEOj+mmtHSbBIGOoehR3IZEkVcLQ90pQgvAm+
+ 4RrzeCK75fWtu1Pw0MY7RPl7ayAkrlJQ2Fp52MM3FXsRNS4zgkbHHbjiOvCdD4J9+N97
+ OpEEDYxZDOtu20Hc+B3HpRBbUA+Tl+ePVix2y3lTUOdbexN8HPgyCs1q+l7UhZ3SKyTg
+ Pk4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970850; x=1798575650;
+ d=1e100.net; s=20260707; t=1797970846; x=1798575646;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
- b=gus4OYzKiDFgJWrwDdmrfEP938ZmUNWfYZglWX5KihaqoLIui9nNqwIx6RvODmSXcv
- PjHA8188GYbDmU6uCHObVer7pDLP1s9VPE5G17l65uEAXqoBNlwnqq3k4/5pE7dtQp2d
- 2MRj1gi+b29lDmNEfjZSGUZu8TyNRJlqDlDGKVP7F8o6b3NYl6zkryGrntpEmH30HtPD
- 8yB9BoFUkOBCdPJsGeTJTZwAw91zh3OhsgsYWTTtsL2p/SYhRq9LyRXpdHtdBDFVuotm
- 9nSJSDvCv4szLEJgYxrZVQl4Qdl71qN1W4YDuKsDiFE1lYB4yg155QVhCW7FxUvwkJ0e
- I71A==
-X-Gm-Message-State: AB4q+uF4HZQG7PDFE0+3EpDYY3p19t0/4DOhvVYQR1I/O529bs6XHjN9
- f3FiSyIeCGfF3RVHkFDjjlPQwGKEmzADUSF1eHYbKn/Clr3VNM/08/34
-X-Gm-Gg: AZFdTZcCJNTutstyBri71dM/Vn3hecshJYXNh28RktdXrtdd+alcon2OQB9a5ncKLLc
- qQdjUWmGzdJti/cp072SJJ6+TAGuzdWL0XLF5TiHHI85/H5H37GP4D3V1uZiYhMNg9NGDKK3Wdw
- YmB120WuLp9205JVNnUDEmVw3sd0+kywRTVxLVtnaeF96rfksZneI3bUs1zO7+aEBGMiwg2S0z7
- SGoZxp67cVtLVnJY0CQ0FC4AvcMHHhenAywcUlPuTgaPjZrDjnCkQvXfc4bLe+6Iy0ZEZX1Of/r
- ysGXCJobObUti3T1oY99jfjOPyGf2R7PuWaCJDs66VNXmmXKFdBXB40Gl+jDsdowq1ZOiQH3a4s
- xcJk3EN9zLDQJs2JIoS0TJmb1DKajij9aDuqfDQjqDHsTPCxal2qa25Ihv/bZTvKZgLLzXoBl3z
- 1KEI9FJI7NJetWbmjTUx4tCaMx2ATZJUvNY54ZdBwqDXMwWI6nfcxpQh9VUuvn78gHs0OVjSbQG
- AvtsxnlL9akaIZHnU4huq8GBPc1wpMhjyDwCrfDQHWvJM30TzTzSsK6E5DVcNtmqEBltHImBHh9
- vdrBY1xzVBSFc1natfOvPzaajPrwlTuNF5EJIScqAqS8rJtdAbyBXLpNr6Y8JfYlBcrGO+bhuBh
- IZ6SjJoM3o/Uuq7bAH4Q6lnpo+DPtcxAbVmHHsaULMJdYfNCSISTqNzDq4rco6LPG
-X-Received: by 2002:a05:690c:9507:b0:8b7:f058:8f97 with SMTP id
- 00721157ae682-8b9192fad9dmr7639327b3.56.1797970850251; 
- Tue, 22 Dec 2026 12:20:50 -0800 (PST)
+ bh=Lotd7Qst4o0+3cA8mSG/cJjTK2OjIaIIdYgVtWHmvuo=;
+ b=NtV1VRkYoycg2uhZEctC66IEK5ZGPZqINe3MIuY3M7cTbdn8w92CHTRMD9aJ99UCZH
+ LjCEH9FCZZSF7vYDOzH9QLDbngrNC6m3kdCxYSUFCyz/LugsWEeYE23RF6H/ofL+eKAZ
+ onVVmLy5NCFq4KIRHI1bIjDCcVeC77VqeHgkWRag51f+7mfX7W7uBXBUPpL2bpX+sD7F
+ 75Wj5LzIf5NEW9W9Zi2Hl9vkOgNmST/mHM6wGSWL7MsAgQz+omJG6L+tlOhp+gvJw+PS
+ R1vGdlp5UXLqAl8u4waoRAAi6Pd6eNeOgdWDRthMXNrgOthWmM71KbgNs5emlCSi6Gfp
+ Yk7A==
+X-Gm-Message-State: AB4q+uFJ3fe9EQuApCO8kNOcsbqpA57YCw86EtQIaIiT1TsJv6JnLT3d
+ t0CuNG6SpUlWktitsnJhFXAGY0gklUPm8+3/13+yT4PY+oCmt+APWxxT
+X-Gm-Gg: AZFdTZfY9ZxcB/ABRDb+pnC9q/GtdF7/lPcYjIZzXUj92rSWhTtGxWwFRzZpptV32zT
+ PBBxLDyv3ueTNtgzlANdZ4rsTP0YuV47knJ0yniQcZ+ljkm2QJllDbTxXBT0A+njF5HAfDO2zEK
+ ubnfv3odflFb3Lp0dQvdaujAYuXendAbz6uJaxd9d/g+gsDi4QUvVI13eqpGDCEnX9BAiBw3/Bp
+ UepAN/WGz5svaffNU9hHEnP3pQuVEoKnlKzg/rSmWUIggs/h2HVlYImxjztJ+AEe8OR3HyatGvO
+ N848un0X9zwCllAmQfNqlNsD7pcPx+dh7F14yQ0zytYwCuDvtFZlMJkuDg1qARDInTA0VU4vEgs
+ QEegD/u6RAO8BxtO3wJpPCPIbn9IqRb0hhO4VKNhctCNqH5O6wVg6sDnlPLDsMM7rJqfRYb2Q7Q
+ 4WEXzX757gmQLWhS2SRAUIowjHduagqrRiNn90YKo5CbcmEQx3faI4Ob0uJZ6+7aBkn/uX1BWPx
+ LBcKJTwlxtlROPfRPeeaBKsUvVzRiBFF8gtGhHQJUaspzFcXNGD8gkfjYzDrst5wwe3GBQLk62I
+ 8drun68daP/wQ5C4cAId1sgJYkNk06d6TSzlqPn2wRHsYOUYmjTVLa6y4eea7sGqani+usXMMxo
+ yYOb+NA4HZk6FZa3X+LaA1iLEg8vhnIuLlCahSRk7Xs6Dfwaqm/vn77+XEbFaS1c=
+X-Received: by 2002:a05:690c:450e:b0:8b3:b779:fb2c with SMTP id
+ 00721157ae682-8b911a78552mr16215467b3.29.1797970846389; 
+ Tue, 22 Dec 2026 12:20:46 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8e2ef411csm52631417b3.35.2026.12.22.12.20.48
+ 956f58d0204a3-681e6d0e23fsm3798632d50.14.2026.12.22.12.20.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:20:49 -0800 (PST)
+ Tue, 22 Dec 2026 12:20:45 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:20:48 -0500
+ Tue, 22 Dec 2026 15:20:45 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:44 -0500
-Subject: [PATCH 3/6] drm/radeon: retry a GPU reset whose IB test fails
- after replaying the rings
+Date: Tue, 22 Dec 2026 15:20:42 -0500
+Subject: [PATCH 1/6] drm/suballoc: add drm_suballoc_insert_timeout()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-reset-v1-3-7ad648958880@gmail.com>
+Message-Id: <20261222-b4-radeon-reset-v1-1-7ad648958880@gmail.com>
 References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
 In-Reply-To: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -82,14 +81,15 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3479; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=NjH8DUy3GQb84/rNGJ/r6ufnIQVRopMCBctWFBZ4hBw=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs868Okon532TtPw64pcnT0GioILl/4MOWEv5rFgW
- sSOGTovOyayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChY8TAxSkAU70jm+GvtO+2b1JxRy//XnHc4Wf4aZ+cXRKTGo5vLJj+cCGbUYhPJcM/beG/y3Z
- c+bTtLw/nQUG2Xuc+Ld8HjFELz6zYWxrN906OHQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5672; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=q7jcWpiKTuRjonvfThlJQXSDfPONKOmTY0tRsQZ9Lf0=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs/aWT6hT1vobfTMf9XBIWICrxpn+Rk+n1tu7W6y5
+ 1vzx9etHRNZGMS4GCzFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMWLg4hSAqeYIZfjvs55VusMz/sUkQzEjRw3mE7mTDjxJqGqNKMv6EiH0q+MyI8Pl1TeUBKN
+ LXnN6zl+QUfPQY6ILs2Ks/N8Qp2szHsi+0GIBAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,102 +111,140 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-radeon_gpu_reset() saves the unprocessed commands of every ring,
-resets the ASIC, replays them, and then runs the IB tests. If the GFX
-IB test fails and commands were saved, it returns -EAGAIN and leaves
-needs_reset set, expecting the caller to reset again. But the failed
-test has already cleared accel_working, and radeon_cs_ioctl() checks
-accel_working first and returns -EBUSY, so later submissions never
-reset the GPU. Only the page-flip worker loops on -EAGAIN, and it
-runs only with a display.
+drm_suballoc_insert() waits for the fences of earlier suballocations
+with MAX_SCHEDULE_TIMEOUT. A driver whose fences stop signaling when
+the GPU hangs, and which only resets the GPU after a waiter has
+returned, then blocks forever in the suballocator.
 
-Seen on an RV730 (HD 4650) after a lockup from several concurrent
-piglit tests:
+Add drm_suballoc_insert_timeout(), which bounds the total time spent
+waiting for fences and returns -ETIMEDOUT when it runs out, so such a
+driver can wait in steps and check for a hang in between.
+drm_suballoc_insert() calls it with MAX_SCHEDULE_TIMEOUT.
 
-  GPU softreset: 0x00000019
-  GPU reset succeeded, trying to resume
-  ...
-  radeon: fence wait timed out.
-  radeon: failed testing IB on GFX ring (-238).
-
-after which every command submission failed.
-
-Before commit 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read
-mode during ring tests, v5"), radeon_gpu_reset() retried by itself,
-without replaying the rings. Do that again when the first attempt
-returns -EAGAIN. exclusive_lock is dropped between the two attempts, so
-another task that found the lockup can reset the GPU first, and replay
-what is on the rings by then.
-
-Fixes: 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read mode during ring tests, v5")
+Cc: stable@vger.kernel.org # 7.1+
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_device.c | 41 +++++++++++++++++++++++++---------
- 1 file changed, 30 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/drm_suballoc.c | 57 +++++++++++++++++++++++++++++++++---------
+ include/drm/drm_suballoc.h     |  4 +++
+ 2 files changed, 49 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/radeon/radeon_device.c
-index 9e4dc4531c90..3bc90a29f696 100644
---- a/drivers/gpu/drm/radeon/radeon_device.c
-+++ b/drivers/gpu/drm/radeon/radeon_device.c
-@@ -1752,15 +1752,7 @@ int radeon_resume_kms(struct drm_device *dev, bool resume, bool notify_clients)
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/drm_suballoc.c b/drivers/gpu/drm/drm_suballoc.c
+index b74277bbc14b..0e222f4c013d 100644
+--- a/drivers/gpu/drm/drm_suballoc.c
++++ b/drivers/gpu/drm/drm_suballoc.c
+@@ -320,7 +320,7 @@ struct drm_suballoc *drm_suballoc_alloc(gfp_t gfp)
+ EXPORT_SYMBOL(drm_suballoc_alloc);
  
--/**
-- * radeon_gpu_reset - reset the asic
-- *
-- * @rdev: radeon device pointer
-- *
-- * Attempt the reset the GPU if it has hung (all asics).
-- * Returns 0 for success or an error on failure.
-- */
--int radeon_gpu_reset(struct radeon_device *rdev)
-+static int radeon_gpu_reset_once(struct radeon_device *rdev, bool save_rings)
+ /**
+- * drm_suballoc_insert() - Initialize a suballocation and insert a hole.
++ * drm_suballoc_insert_timeout() - Insert a suballocation, bounding fence waits
+  * @sa_manager: pointer to the sa_manager
+  * @sa: The struct drm_suballoc.
+  * @size: number of bytes we want to suballocate.
+@@ -329,16 +329,19 @@ EXPORT_SYMBOL(drm_suballoc_alloc);
+  *        non-interruptible context from above layers.
+  * @align: Alignment. Must not exceed the default manager alignment.
+  *         If @align is zero, then the manager alignment is used.
++ * @timeout: The total time in jiffies to spend waiting for the fences of
++ *           earlier suballocations, or MAX_SCHEDULE_TIMEOUT.
+  *
+- * Try to make a suballocation on a pre-allocated suballoc object of size @size,
+- * which will be rounded up to the alignment specified in specified in
+- * drm_suballoc_manager_init().
++ * Like drm_suballoc_insert(), but give up once @timeout has been spent
++ * waiting for fences. If there is no fence to wait for, waiting for another
++ * suballocation to be freed is not bounded by @timeout.
+  *
+- * Return: zero on success, errno on failure.
++ * Return: zero on success, -ETIMEDOUT if @timeout expired, or another errno
++ * on failure.
+  */
+-int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
+-			struct drm_suballoc *sa, size_t size,
+-			bool intr, size_t align)
++int drm_suballoc_insert_timeout(struct drm_suballoc_manager *sa_manager,
++				struct drm_suballoc *sa, size_t size,
++				bool intr, size_t align, long timeout)
  {
- 	unsigned ring_sizes[RADEON_NUM_RINGS];
- 	uint32_t *ring_data[RADEON_NUM_RINGS];
-@@ -1783,8 +1775,11 @@ int radeon_gpu_reset(struct radeon_device *rdev)
- 	radeon_hpd_fini(rdev);
+ 	struct dma_fence *fences[DRM_SUBALLOC_MAX_QUEUES];
+ 	unsigned int tries[DRM_SUBALLOC_MAX_QUEUES];
+@@ -384,12 +387,16 @@ int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
  
- 	for (i = 0; i < RADEON_NUM_RINGS; ++i) {
--		ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
--						   &ring_data[i]);
-+		ring_sizes[i] = 0;
-+		ring_data[i] = NULL;
-+		if (save_rings)
-+			ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
-+							   &ring_data[i]);
- 		if (ring_sizes[i]) {
- 			saved = true;
- 			dev_info(rdev->dev, "Saved %d dwords of commands "
-@@ -1863,3 +1858,27 @@ int radeon_gpu_reset(struct radeon_device *rdev)
- 	up_read(&rdev->exclusive_lock);
+ 			spin_unlock(&sa_manager->wq.lock);
+ 			t = dma_fence_wait_any_timeout(fences, count, intr,
+-						       MAX_SCHEDULE_TIMEOUT,
+-						       NULL);
++						       timeout, NULL);
+ 			for (i = 0; i < count; ++i)
+ 				dma_fence_put(fences[i]);
+ 
+-			r = (t > 0) ? 0 : t;
++			if (t > 0) {
++				timeout = t;
++				r = 0;
++			} else {
++				r = t ?: -ETIMEDOUT;
++			}
+ 			spin_lock(&sa_manager->wq.lock);
+ 		} else if (intr) {
+ 			/* if we have nothing to wait for block */
+@@ -409,6 +416,32 @@ int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
+ 	sa->manager = NULL;
  	return r;
  }
++EXPORT_SYMBOL(drm_suballoc_insert_timeout);
 +
 +/**
-+ * radeon_gpu_reset - reset the asic
++ * drm_suballoc_insert() - Initialize a suballocation and insert a hole.
++ * @sa_manager: pointer to the sa_manager
++ * @sa: The struct drm_suballoc.
++ * @size: number of bytes we want to suballocate.
++ * @intr: Whether to perform waits interruptible. This should typically
++ *        always be true, unless the caller needs to propagate a
++ *        non-interruptible context from above layers.
++ * @align: Alignment. Must not exceed the default manager alignment.
++ *         If @align is zero, then the manager alignment is used.
 + *
-+ * @rdev: radeon device pointer
++ * Try to make a suballocation on a pre-allocated suballoc object of size @size,
++ * which will be rounded up to the alignment specified in
++ * drm_suballoc_manager_init().
 + *
-+ * Attempt to reset the GPU if it has hung (all asics).
-+ *
-+ * Return: 0 for success or an error on failure.
++ * Return: zero on success, errno on failure.
 + */
-+int radeon_gpu_reset(struct radeon_device *rdev)
++int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
++			struct drm_suballoc *sa, size_t size,
++			bool intr, size_t align)
 +{
-+	int r = radeon_gpu_reset_once(rdev, true);
-+
-+	/*
-+	 * -EAGAIN: the GFX IB test failed after replaying the saved rings and
-+	 * cleared accel_working, so the CS ioctl won't reset again. Reset once
-+	 * more without replaying the rings.
-+	 */
-+	if (r == -EAGAIN)
-+		r = radeon_gpu_reset_once(rdev, false);
-+
-+	return r;
++	return drm_suballoc_insert_timeout(sa_manager, sa, size, intr, align,
++					   MAX_SCHEDULE_TIMEOUT);
 +}
+ EXPORT_SYMBOL(drm_suballoc_insert);
+ 
+ /**
+@@ -426,7 +459,7 @@ EXPORT_SYMBOL(drm_suballoc_insert);
+  *         If @align is zero, then the manager alignment is used.
+  *
+  * Try to make a suballocation of size @size, which will be rounded
+- * up to the alignment specified in specified in drm_suballoc_manager_init().
++ * up to the alignment specified in drm_suballoc_manager_init().
+  *
+  * Return: a new suballocated bo, or an ERR_PTR.
+  */
+diff --git a/include/drm/drm_suballoc.h b/include/drm/drm_suballoc.h
+index 29befdda35d2..f6d873798947 100644
+--- a/include/drm/drm_suballoc.h
++++ b/include/drm/drm_suballoc.h
+@@ -59,6 +59,10 @@ int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
+ 			struct drm_suballoc *sa, size_t size, bool intr,
+ 			size_t align);
+ 
++int drm_suballoc_insert_timeout(struct drm_suballoc_manager *sa_manager,
++				struct drm_suballoc *sa, size_t size,
++				bool intr, size_t align, long timeout);
++
+ struct drm_suballoc *
+ drm_suballoc_new(struct drm_suballoc_manager *sa_manager, size_t size,
+ 		 gfp_t gfp, bool intr, size_t align);
 
 -- 
 2.56.1
