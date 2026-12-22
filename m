@@ -2,96 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E55606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86364606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOuR3Oz7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2/LL8L5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F083310F0BB;
-	Tue, 22 Dec 2026 22:33:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 545DA10F0A6
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:32:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E978510F0B9;
+	Tue, 22 Dec 2026 22:38:07 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B862610F0B9
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 22:38:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CBBEA60CE2;
- Tue, 22 Dec 2026 22:32:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797978752;
- b=gCCgfgg1hy3RymPJlBgT0m9AjI7nzUApgcDoNh4KPT1zMicieSNhOf7OVL7FUE22lMX0
- zSg+2pU388P5EJuYQl92RdJ4OsW2fW7TydHGeXSzHkIrxq1TZOxGK4t91rSriEBb2KUJb
- dllQrHoOvz74lRyjgpVD/D3nxbjCHa07SOOq0jLVPO927G0j4IDxkkgF+HO+tno+DIjC6
- 7l1sCfi8WyfY4dot8K3pzTZ8Kp2YwyIzdeBgL2SrRsDTnskNoXu0eDTFPhOZPeG7/G6Kl
- kF60PkCWY3gCfHAlwzJm2Ea+HgKXrMiUd8HCMo5lsv6I4kBRoEma7XO7dVgk/8PtawQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797978752;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Rrxpk2zCoIWZb5IfhQdzlLvTz5qQ/WFrfKc0V+EzO74=;
- b=N2prsxlhigdyc5aJEdzjgUre97Hu1foeKmvSgHG+L+awCN1Vz/Fss7R14A9TXZVEPG/j
- r4WHrOswT/80GZCxKDPWbtlfuUdut27uzFC5lp7HFh77FipRje4V3LPHrtBVXLuY7s39G
- vU7M4Ok2e3yCRFuRE/vE/F8kioSEthFk2qSux+pgRiIVOVzZDFLsUcpi/v5WvpNxkFHWU
- yLGu+yQEvb9JjhBZGkPAFNUnGaOMaixCCCWr8XMQdWnggByEDPsg0zp5zTZaxY6snikTR
- 6XZ4j8OaaF85TtiehykGGQJCk8rF9KxMdb9Ni0GsglQyyPkgPLN3USLFoT6MKuEjSNw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 7677E1F000D9;
- Tue, 22 Dec 2026 22:32:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 86E9D412DD;
+ Tue, 22 Dec 2026 22:38:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5794A1F000D9;
+ Tue, 22 Dec 2026 22:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797978752;
- bh=Rrxpk2zCoIWZb5IfhQdzlLvTz5qQ/WFrfKc0V+EzO74=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=JOuR3Oz72aEtwnpjdfPM2HG0Nw406zett1CKCvH4G57YxyFmMdcQkduJaH3sVvE5+
- D9hxrO+5lRvlLmDHGH8V9TM/Ug/Ch9BE4lM+hekfqsl6u5SxJOs27M+RMLu1Yfubh0
- YyRTBZzYHKsGrblcJ2ccJE5QoFdYBYcwj4jB4fJ8guaZYANM9ACZedp6pXxWILEULq
- +GgV/vpsQ28qXL6G5GCneYFYdtrmvuMirWydqXwYUIyFrEOMPyno/EJXdvkYrWp3TS
- DMO1CJdFXuCbKvqwg2Cdw6jcBkhvUo0jHiK1XKu7EsDbRgfuZx3CPwJmWJgPPQ5D3I
- RXKA4rx0V2ggg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id F30FB56BC0;
- Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
-From: Ronald Claveau via B4 Relay
- <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 22 Dec 2026 23:29:54 +0100
-Subject: [PATCH RFT 5/7] arm64: dts: amlogic: g12: add VPU clocks
+ s=k20260515; t=1797979081;
+ bh=PaHlm8fkvAk5tHNJgim0uFZxdsdA2ZvZkO9FH49Ws7w=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=X2/LL8L5Wlggbj/1Q0fOun3pgwCMVvHXk/O86x2/LneQ8CRobUCxWycdxU/AgmEHd
+ KBJKFfa7wcQVZFo515ItDT6+OkGG10tguJMoRYN5ikIIec5WSPtDX5UKKtKGrG9sXn
+ I9Z98CY0im1T65xa8/ZzCwanPAVvfAu54YZaLAFJGS3GcXQHpPaISJzxZ1tCLDgHBH
+ XbAEKQ38mrpGxVe6Cxxs3B8UhusiK9ZtlBUZMLyMDsmqMJQlHKlX24IxNfRl0MipBo
+ px2RG/2s5z1bf0VRUFMjadqRx7ebn7h6ySueKw37oV//LvHsgoVABoNhT8JjfaLfOm
+ oLewqspOVuIKA==
+Message-ID: <sashiko-outbox-285110@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] drm/vmwgfx: Add a shutdown hook to stop memory
+ corruption after kexec
+To: "Martin Minkus" <martin.minkus@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222222511.3490860-1-martin.minkus@gmail.com>
+References: <20261222222511.3490860-1-martin.minkus@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-aml-drm-to-ccf-v1-5-da0a6effd5ab@aliel.fr>
-References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-In-Reply-To: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2029;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=6G7xWzO6YvZS0ibyhugOFTIcH6M0tdwUkIt1Nv1U5lM=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWr8qgXREtaZZnpf/a/a0KeB5Wd6eptO75asfT8ipBB
- w0ecrp3lLIwiHExyIopsvTPtTzx7vLRM1/3qKfAzGFlAhnCwMUpABM5u5Dhf3X5tpo4T22+FzOX
- RtV6nwk70uFgK2PvovZ3/5mVU7kdTjIyrPw4I1a9ZbLbRBGviXmLbL9cO+3zePK5v+d+lBrwpMw
- U5AQA
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 22:38:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,65 +50,189 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: linux-kernel-dev@aliel.fr
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/vmwgfx: vmw_shutdown() ignores vmw_pm_freeze() -EBUSY
+  rollback
+- [High] drm/vmwgfx: vmw_shutdown() calls vmw_pm_freeze() with active
+  clients
+- [Medium] drm/vmwgfx: vmw_shutdown() frees cman without uninstalling
+  SVGA IRQs
+- [Medium] drm/vmwgfx: vmw_shutdown() omits mksGuestStats PPN and
+  overlay teardown
+- [Medium] drm/vmwgfx: vmw_shutdown() leaves overlay and GMR2 mappings
+  bound
+- [Medium] drm/vmwgfx: vmw_shutdown() omits mksGuestStats PPN reset
+  across kexec
+- [Medium] drm/vmwgfx: vmw_shutdown() runs hibernation readbacks and
+  shmem swapout
+--
 
-Describe the video clocks the VPU driver configures through the common
-clock framework: the HDMI PLL chain, vid_pll, the VCLK/VCLK2 dividers
-and the ENCI/ENCP/VDAC/HDMI-TX muxes and gates.
+commit 8e35a402bbec98544b5abda27e0a59458236e975
+Author: Martin Minkus <martin.minkus@sonic.com>
 
-This covers G12A, G12B and SM1, which share meson-g12-common.dtsi.
+drm/vmwgfx: Add a shutdown hook to stop memory corruption after kexec
 
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 24 +++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+This commit adds a PCI .shutdown callback, vmw_shutdown(), that calls
+vmw_pm_freeze() to withdraw guest-backed object tables and evict resources
+before kexec or reboot.
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-index 3135566df880..ad6bb5d9e052 100644
---- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-@@ -2172,6 +2172,30 @@ vpu: vpu@ff900000 {
- 			reg = <0x0 0xff900000 0x0 0x100000>,
- 			      <0x0 0xff63c000 0x0 0x1000>;
- 			reg-names = "vpu", "hhi";
-+			clocks = <&clkc CLKID_HDMI_PLL_DCO>, <&clkc CLKID_HDMI_PLL_OD>,
-+				 <&clkc CLKID_HDMI_PLL_OD2>, <&clkc CLKID_HDMI_PLL>,
-+				 <&clkc CLKID_VID_PLL_DIV>, <&clkc CLKID_VID_PLL>,
-+				 <&clkc CLKID_VCLK_DIV>, <&clkc CLKID_VCLK2_DIV>,
-+				 <&clkc CLKID_VCLK_DIV1>, <&clkc CLKID_VCLK2_DIV1>,
-+				 <&clkc CLKID_CTS_ENCI_SEL>,
-+				 <&clkc CLKID_CTS_ENCI>, <&clkc CLKID_CTS_ENCP>,
-+				 <&clkc CLKID_CTS_VDAC>,
-+				 <&clkc CLKID_HDMI_TX>,
-+				 <&clkc CLKID_VPU_INTR>;
-+			clock-names = "hdmi_pll_dco", "hdmi_pll_od",
-+				      "hdmi_pll_od2", "hdmi_pll",
-+				      "vid_pll_div", "vid_pll",
-+				      "vclk_div", "vclk2_div",
-+				      "vclk_div1", "vclk2_div1",
-+				      "cts_enci_sel",
-+				      "cts_enci", "cts_encp",
-+				      "cts_vdac",
-+				      "hdmi_tx",
-+				      "vsync";
-+			assigned-clocks = <&clkc CLKID_VCLK_SEL>, <&clkc CLKID_VCLK2_SEL>,
-+					  <&clkc CLKID_CTS_VDAC_SEL>;
-+			assigned-clock-parents = <&clkc CLKID_VID_PLL>, <&clkc CLKID_VID_PLL>,
-+						 <&clkc CLKID_VCLK2_DIV1>;
- 			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
- 			#address-cells = <1>;
- 			#size-cells = <0>;
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx=
+/vmwgfx_drv.c
+> index 0f101aedb49a0..c419668bffb67 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> @@ -1607,11 +1607,23 @@ static const struct drm_driver driver =3D {
+>  	.patchlevel =3D VMWGFX_DRIVER_PATCHLEVEL
+>  };
+> =20
+> +static void vmw_shutdown(struct pci_dev *pdev)
+> +{
+> +	/*
+> +	 * kexec does not reset the device, and the device addresses its
+> +	 * guest-backed objects (object tables, MOBs) by guest page number.
+> +	 * Withdraw them as hibernation does, or the device writes to those
+> +	 * pages after the next kernel has reused them.
+> +	 */
+> +	vmw_pm_freeze(&pdev->dev);
+> +}
 
--- 
-2.56.1
+[Severity: High]
+Can vmw_pm_freeze() roll back teardown and return -EBUSY while vmw_shutdown=
+()
+ignores the error and lets kexec proceed?
 
+When dev_priv->num_fifo_resources is non-zero, vmw_pm_freeze() calls
+vmw_request_device_late() -> vmw_otables_setup() and vmw_kms_resume(),
+re-registering the guest-PPN object tables and screen targets.
 
+Even after userspace exits, guests with SVGA_CAP2_CURSOR_MOB hit this becau=
+se
+vmw_cursor_mob_put() caches pinned cursor MOBs in vcp->cursor_mobs[] during
+vmw_kms_suspend() without unpinning them.
+
+As a result, the SVGA device still holds live object tables across kexec and
+can overwrite reused pages in the next kernel.  Because
+vmw_release_device_early() also cleared dev_priv->dummy_query_bo and
+vmw_request_device_late() does not recreate it, a later query execbuf from
+unfrozen userspace hits a NULL pointer dereference.
+
+[Severity: High]
+Is it safe to call vmw_pm_freeze() from device_shutdown() while userspace,
+fbcon, and VKMS workers are still active?
+
+vmw_pm_freeze() assumes userspace is frozen, and vmw_shutdown() does not ca=
+ll
+drm_dev_unplug(), drm_client_dev_suspend(), or vmw_vkms_cleanup().
+vmw_release_device_late() frees dev_priv->cman without clearing the pointer
+and frees dev_priv->fifo, racing with active callers:
+
+CPU0                              CPU1
+vmw_shutdown()
+  vmw_pm_freeze()
+    vmw_release_device_late()
+      vmw_cmdbuf_man_destroy()
+        kfree(man)
+                                  drm_fb_helper_damage_work()
+                                    ...
+                                      vmw_cmd_ctx_reserve()
+                                        vmw_cmdbuf_reserve(dev_priv->cman)
+                                          <-- use-after-free
+
+Without cman, vmw_cmd_ctx_reserve() instead hits a NULL pointer dereference
+on dev_priv->fifo.  A concurrent VMW_EXECBUF query can also repopulate
+dev_priv->pinned_bo after vmw_execbuf_release_pinned_bo() drops cmdbuf_mute=
+x,
+tripping BUG_ON(dev_priv->pinned_bo !=3D NULL) in vmw_release_device_early(=
+).
+
+Finally, the ttm_device_swapout() loop can livelock if unfrozen userspace or
+fbdev damage work keeps repopulating BOs.
+
+[Severity: Medium]
+Can vmw_thread_fn() use dev_priv->cman after vmw_cmdbuf_man_destroy() frees
+it?
+
+Unlike vmw_driver_unload(), vmw_shutdown() -> vmw_pm_freeze() never calls
+vmw_irq_uninstall() or synchronize_irq() before freeing dev_priv->cman:
+
+CPU0                              CPU1
+vmw_shutdown()
+  vmw_pm_freeze()
+    vmw_release_device_late()
+      vmw_cmdbuf_man_destroy()
+        cancel_work_sync(...)
+        kfree(man)
+                                  vmw_thread_fn()
+                                    vmw_cmdbuf_irqthread(dev_priv->cman)
+                                      spin_lock(&man->lock)
+                                        <-- use-after-free
+
+This can also re-arm man->work after cancel_work_sync().  In addition,
+skipping vmw_irq_uninstall() leaves SVGA_REG_IRQMASK unmasked, pending IRQ
+status unacknowledged, and PCI MSI/MSI-X vectors enabled across kexec.
+
+[Severity: Medium]
+Does vmw_shutdown() leave mksGuestStats PPN registrations and video overlays
+active across kexec?
+
+Unlike vmw_driver_unload(), vmw_pm_freeze() never calls
+vmw_mksstat_remove_all() to issue hypervisor_ppn_reset_all(), so guest PPNs
+registered via hypervisor_ppn_add() remain registered with the hypervisor
+after the next kernel reuses those pages.
+
+It also skips vmw_overlay_close() and vmw_overlay_pause_all(), leaving any
+active video overlay BO pinned in VRAM or GMR where ttm_device_swapout()
+cannot evict it.
+
+[Severity: Medium]
+Will VMW_PL_GMR mappings stay bound in the SVGA device across kexec?
+
+vmw_release_device_early() only calls ttm_resource_manager_evict_all() on
+VMW_PL_MOB and relies on ttm_device_swapout() to unbind VMW_PL_GMR BOs.
+ttm_bo_swapout_cb() skips pinned BOs (such as active video overlays) and
+imported DMA-BUF BOs with TTM_TT_FLAG_EXTERNAL.
+
+Because ttm_bo_swapout() also uses trylock_only =3D true, any GMR BO whose
+reservation lock is held by unfrozen userspace is skipped as well, leaving
+stale GMR2 guest page mappings pointing into memory reused by the next
+kernel.
+
+[Severity: Medium]
+Should vmw_shutdown() call vmw_mksstat_remove_all() to reset hypervisor
+mksGuestStats PPN mappings before kexec?
+
+Both mksstat_init_kern_id() (under CONFIG_DRM_VMWGFX_MKSSTATS) and
+vmw_mksstat_add_ioctl() register guest PFNs with the hypervisor via
+hypervisor_ppn_add().  Without vmw_mksstat_remove_all() calling
+hypervisor_ppn_reset_all(), those mappings outlive kexec into reused pages.
+
+[Severity: Medium]
+Does calling vmw_pm_freeze() on every shutdown and reboot trigger unnecessa=
+ry
+GPU readbacks and shmem swapout for state that is immediately discarded?
+
+vmw_resource_evict_all() runs synchronous GPU readbacks for dirty resources,
+and the ttm_device_swapout() loop allocates GFP_KERNEL shmem pages to copy
+every unpinned BO page by page.  This adds shutdown latency and reclaim or
+OOM pressure, especially after swapoff.
+
+Because ttm_device_swapout() restarts from TTM_PL_SYSTEM on each iteration,
+swapping BOs from VMW_PL_GMR or VMW_PL_SYSTEM rescans already-swapped BOs in
+O(N^2) time.  A dedicated shutdown path that unbinds without readback, evic=
+ts
+MOB and GMR managers, and takes down object tables would avoid this overhea=
+d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222222511.3490=
+860-1-martin.minkus@gmail.com?part=3D1
