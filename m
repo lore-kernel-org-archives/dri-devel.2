@@ -2,76 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56FD606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 02:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60981606A33D
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 02:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bnwfj0ru
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tKAb5vJS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 482B410EAAB;
-	Tue, 22 Dec 2026 02:26:25 +0000 (UTC)
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com
- [74.125.82.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CF6B210E439
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 02:26:15 +0000 (UTC)
-Received: by mail-dy1-f171.google.com with SMTP id
- 5a478bee46e88-38ada185210so34272eec.3
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 18:26:15 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 878E910EF61;
+	Tue, 22 Dec 2026 02:26:48 +0000 (UTC)
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
+ [74.125.82.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 228A810E8D5
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 02:26:12 +0000 (UTC)
+Received: by mail-dy1-f182.google.com with SMTP id
+ 5a478bee46e88-38aa67866a5so44547eec.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 18:26:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797906375; x=1798511175; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797906371; x=1798511171; darn=lists.freedesktop.org;
  h=mime-version:content-transfer-encoding:content-type:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Os6jo43sIwTlUW/W7tj2KrrYJRPmU3y2bd1EKe3GGvw=;
- b=bnwfj0ru/Cc6Mahv02D379zDdEnJY59ptozYl7eKw2yw5N6HUhIy69PhNectkTp3WD
- H4Jx5l2Slod2BnHaiwrsK1sX8wlPxrl1HNJOtqjga2/dJp4MfLrHGw2clh5ZN0j/AwMk
- gr/w6uW7ehh+HD6W+VwMJMkbuSbgBXXjUXV4QjPYMDBe42lFgVD7AX+vJuHssO+7N1Gh
- 6izn/TprUqF4LVxBnToc/sXNkIlNHxhX6ZQjbRcKBZLPpo5SjBQnK0/vGxpPAK64DbNP
- Maf8TOoLRsltEBKN2dy0ZGmkDErvpPFAGSdNcNRy2n209LDr7WUDcvNVhM/fsjh4M7Hm
- hFyA==
+ bh=We2aeeGwvXF+eF1HMw9CJqVHeiVwOZrao11VSb2AC04=;
+ b=tKAb5vJSS6dVb4JMRN4az4g5BeTEfkSu002ymJzlYFFIugB1Ui6BVrpAWuiG1P5zie
+ gLsSQGKCt7MF/HGk/x8lXbqJDE6ju6scXrclgFeZjhBRUDho7bjCWgX/kpxHQzXqnsk6
+ PMzOEMf+FXuTb/iAzvyXis4svnevmXSnrCl56Xcb39lqVohgncFWYJKTrim2yFjMpgZL
+ EWOuysNOetaB9AP889en2s28+FUaSyO1FpwdHTOqQjpu9wHhadLbFkgF6VmGUeuYOiXs
+ 2fAY1Nlp681YGGpTZtHlwX5DUm5SGK6zEGdGzpQbYxQKHKypj5p/DjOKmEtQZ/FkrLGY
+ mdxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797906375; x=1798511175;
+ d=1e100.net; s=20260707; t=1797906371; x=1798511171;
  h=mime-version:content-transfer-encoding:content-type:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Os6jo43sIwTlUW/W7tj2KrrYJRPmU3y2bd1EKe3GGvw=;
- b=GcDyXmtWGPfaFl6i2NAJhbCGQjsPQHA/Wz422NSsTlBgwfcehtJE5j/e52IJpNlVxa
- hM+mui5DXTREdq4VeLMM4oHAn0420hY/Jcs9C4FTJ0EIijcyR7tcqdGZTpA4k2Bx/bNW
- DeL/uEf95qic2hAOY11+IkIX8RHYOYMiHw5IYcAVuiJ06+V4TnNzxU1bGfuAACBcfGzY
- fCSeS/6ejK15/+JwZye+PBzd88pkFJ+xb2zrdZQIyjVPejO5OxsRLzBQrazWwYXaHrnt
- 4TYRyv3AdYvVZZiaRJ3KAOuhZAWdo47cz1b9HEtc8OD7+GzPsCfV+PtBz1sI+uTBS+/p
- eFnA==
+ bh=We2aeeGwvXF+eF1HMw9CJqVHeiVwOZrao11VSb2AC04=;
+ b=xSOotoji3fRNtV1xHnYO72SQNwPcadhj14dtBiYsAJJwfiaUipVPSy0mOm7AdLLTuf
+ Nhv6S2XvapsDtkF//PaHdNDSZXUQqo7GBQlP4gc6SnegT30dxT9tIbpVMSUVisOlUMcB
+ MpWY0b/33Pc6gItpdGlYHkj+u6OiLW1wDGsVC45F7iTaqyCjLn3vobNKBRO10ZvMAxgS
+ tAiCb6mS1n6LaqiHfAktf+CzTnsAgGW45qxWSc2Lpw8fBExv5TgyCcpRv+rK2KWfXEMt
+ kuvG/5TZ7Dptjq5UuAQVC9bXTg06HihrunsxzKtGyWWs9Np//dQ7NMp5i2d51gahORmc
+ 5smA==
 X-Forwarded-Encrypted: i=1;
- AL+hErF7H3LGaAU/HuQCziEXcJRo9hiRBWj3AFHFh6FA2DCcX4+vz3z7YtyZXwAT+Inut1azx+jqgHa0Lcg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uECeoczsfD6uIAgy0amDho0yOXZXEtykWvhwbQbfwjfyGLL0xsd
- FHodJCHVVBeqvO2vL5waHxTi4iyY+15kAKju/9rjIrDarQmENV54USkW
-X-Gm-Gg: AZFdTZdo2tO/44DLAY7LN6+He+fCuo+BGg+Kym4mjGoqX0EXfhJyS85s926vITZlNjX
- 5XeaItAVuEF64LB5E0XZXfMZmXJKSUiH+I3mNC3mZluzlxu14vArsyBRkH4HeIa7U3LPAH8+3Qx
- 2DwADNMHGlWzQw7++uiwNAAOTxLblOIlBFs42tGP4dSPfgh7EjD1Ac0RkblhaLEn2mDG1zNUwX3
- F2/CgT2aJSwZUAabVzdO1I85nNB9GESlZwby5R7pUuMv+wgHqx9KgKBK9tOeSW1gCa6I5VoVebr
- PwfEmRUo0c+DYwU0L5XAUBSxpT6rJrDlUTSpiGfWHx4+hOBFYX9RTwhM1kwSFMgkjEp0wnO4NkU
- wKJpRsfJSeocQyp4typ1wQqrq2hgs0d24RC65VH5uXoWYZupzr9DubRBOmp/DgRk4T4trglYK3I
- sf29WLO/H9tAElu6QDDKDVRdHQjeGYfQ9x/VQlEF9pLphRjwZ/2ZhwLHHeHdzOV2TbHMTGoSy9Y
- m+Wlh3YtvvlDepUA+WO0Cp7ADpNecn2JK+7eUXN6RYWPY/POKLuf8ZWkE1U3kL2xW8koJ4oGD4r
- /HtOD8N1CZvqsqR85kvGQfV+tz45cOvz
-X-Received: by 2002:a05:7300:434b:b0:38a:7b8c:f0ca with SMTP id
- 5a478bee46e88-38b277ec1d9mr966489eec.1.1797906375015; 
- Mon, 21 Dec 2026 18:26:15 -0800 (PST)
+ AL+hErFEGLQNc93rKoWDXrz2N57RuooyBOSuEYACfKj8MiasgIvgi5ll+ieH3BPMr5JUSVaKLb48AecL26w=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHuKoQdcwHQCbxUmyiNANSuxhd4A3TrCfoRVMTAo3tYCVEx7vJI
+ 8voSs+v+omQ7Ro6SjHkbaWOYD7GnFoVKUAmOovJAny++/ozpY6AHOVnN
+X-Gm-Gg: AZFdTZc6bCH/zVc0bsh34xCcg/gqSIL1ppuc0eqD8ei4cOMGYQSFDd5JZ54glJrKyVQ
+ EkTbOMeHtWxeqnFO0TZ9VSYbzNEe1VImAO/6vkJkJ7I4ReJtMH1vjCOghP7BdkbPXPwGwXOjd9V
+ QAuk9EcwOPyJmZeLxVU+0tJacxF+VPVLekHHeFSGXDldeSi3YIqpeG3VPHeez+uNFXka+YRbaEw
+ RQsnf+H5GQ6ndxhF3iv7c/nR1rddretGtWZz9gFhRU9PJmAS2MzjMZQSJDFgsYhr04N8aiwHwQR
+ pjcv7WG1O6s96gShqLGS8SqZAtvfZynvdZcwwdMLP5o7eQFIna6FYAPaAZrH4IHPmxlp+KJSAPJ
+ l3fuHua57NltQMpSxiMuOv88cgQ5DLqh2RYWnjwD9M3b59vjglquzdd84hGFSVTzy6a0qrKQMu9
+ aEfPKRmbCo9+CfVu4w1pnlLLTR8oouDsjcclkda09zQCYUgIMtgZ6ogDm3aFvYzawWFdXtynf0/
+ DTloR8f0wobGUCyhiyaEyYOUNmS/cuRjFM5xvrdRvH0b/FStpfAr601SNztxXu4Bld60eC6DISY
+ r+OqwyXJxq+O5IvbYnMiIJNr1aOZZEY=
+X-Received: by 2002:a05:7301:7309:b0:384:cea9:a109 with SMTP id
+ 5a478bee46e88-38b14299863mr856110eec.0.1797906371320; 
+ Mon, 21 Dec 2026 18:26:11 -0800 (PST)
 Received: from localhost.localdomain ([2602:f656:3::4d1])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a337c55sm28916438eec.10.2026.12.21.18.26.13
+ 5a478bee46e88-38a9a337c55sm28916438eec.10.2026.12.21.18.26.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 18:26:14 -0800 (PST)
+ Mon, 21 Dec 2026 18:26:11 -0800 (PST)
 From: Li Sheng <wirsbf@gmail.com>
-To: Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>
 Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/amdxdna: validate element_size in
- amdxdna_drm_get_bo_usage()
-Date: Tue, 22 Dec 2026 10:26:13 +0800
-Message-ID: <179790637350.778303.16939570609777305900@gmail.com>
-In-Reply-To: <20261212065048.366739-1-wirsbf@gmail.com>
-References: <20261212065048.366739-1-wirsbf@gmail.com>
+Subject: Re: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS
+ offset validation
+Date: Tue, 22 Dec 2026 10:26:09 +0800
+Message-ID: <179790636982.778303.16046698881374453185@gmail.com>
+In-Reply-To: <20261211154449.3721432-1-wirsbf@gmail.com>
+References: <20261211154449.3721432-1-wirsbf@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
@@ -94,7 +94,7 @@ X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Min, Lizhi, Oded,
+Hi Konstantin, Koby, Oded,
 
 Gentle ping on this patch. Please let me know if any changes or
 further feedback are needed.
