@@ -2,76 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDA8606A33C
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C03B606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Hbn6tUJH
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NydEc63z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF5FE10E484;
-	Tue, 22 Dec 2026 20:06:45 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD4FC10E19B
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:39 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4ee2f54783bso917990f8f.3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:39 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A90510F013;
+	Tue, 22 Dec 2026 20:06:52 +0000 (UTC)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A789810E609
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:06:41 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4ecce8cff9aso810385f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:06:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797969998; x=1798574798;
+ d=baylibre.com; s=google; t=1797970000; x=1798574800;
  darn=lists.freedesktop.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
- b=Hbn6tUJHWd6XkFZ6qK9XRdQy8GUWxzDb40Q+EVm8ZvvT7WYdTk0l7tWIUxIlxMI9h6
- 4OEx6wA1rBrBux1MzYSYX6p60u+xCTVOBn7osxH3CDJ4TmnuBl+osWya55abc9+/6F0i
- oeZ8IlYiuz8ZvJUIEVGkZik3RV+qBVp/I9T8WDthlj5ESfEZg8MAyEvHDiGlx7lU+mN7
- zn3RGZNd2rujqesl7Tja0nvZHWiwnNcA+w4sfk8CbGx6hUALonqPVmJV7F+cLsB+5UDp
- uN1N4CCmA1EdQvG5BrffrCLw+NBgwjVY3oDeFDbRPhVLI5dbEbEOukLlfDivKpoayQef
- DMHQ==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=XO5ZRPXuyU33zmeWLtMVuyxNaHzwMgnwEUdhumsVepw=;
+ b=NydEc63zzgbbRF8SJTn8R1F9+rYxBgfdCi6Y5kWrka4bzzjeo/hc+Q4IpHBLdHFU53
+ hmbcFiJ1kNgGJEqaqHjAWEuMsALdUcPhLogryf0WsVB1JWtBwrH43YCU3oEeO9US4jSj
+ CsnX+DC3xscD33Z62Fvvx95JDZRoQRXefsLYn3VVTI4WBljEHz9L5dmT5t3xH7UyxdIS
+ gL3HP5cyHNh3UwtvVuJWb7YZ+uKvgQKeO9AxncOUuUQLhfEvQMKTOOuGE26mZRx5rsNG
+ NvrPF4ZIr6MSZ6QeoAeCvhdx/qw/kbVGwwdX37JKdMPP+v+F0loZgbzKIbi+gP4eFMlC
+ tfVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797969998; x=1798574798;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
- b=S8tmEynncaq91yoVnIIYI5zfFewcdVr0xEPU2dGJol9UeGlO9wt+2UtI+An4rzEugH
- T+SOn3lUnnF1lhaJai6OBjs2TCvujGuKVdjZb5kiQ005bgYLYPvoKrVdSyy68nSWKy/Z
- D3ieVo35rin+hNBYawU+0/RojNFs98d5PI/Kb0WQM65HQOTRsJo5qTMJbJBG2fNyuirS
- vfChq3ZDCt/nWwWyNT4vHUlA+wt03WcY4E3ZRQ4OdbVzWqqQMvvhB8DJP/oDBlQrJoHb
- dWhCYoZSIL0Px1ZwRDdEC7Dc6joj52dRvK6Em3CEe6KwFmIPTTvw7r+wOxJSMGJWHzt6
- djzQ==
-X-Gm-Message-State: AB4q+uFJMhTZZtbsaa0aEC4Plt6tsLUSj91g041ryrJi0kDxJ3dzC2sd
- yD/EkcXsdz/mkpDlkzwZGcmEg4nNQalUP0fz5eiM9+PfZTu0aUXZsOCUkV47FraCsLY=
-X-Gm-Gg: AZFdTZcSt1gP7n700cI3uzRPE3XGEOI4Tiafyim9N+e3kNVciOZ0kOKmsEo83qG9ANG
- elt0oDzSRMJFJGQTgluBkPKf+E6VwBsM3Ld31dS1oZuRD450IxyQwQWxcrxc8UcKWxOwdrg2M6b
- gtE/CzMjNZD9RWCQj+Q4LTUI65tnPuks59cv7La/0o4nQ6LP5nVwqVzikISuhTvito6dnIkmPXX
- ZhJ5fABF5MgBRtEbzWoS0hAgcklJImvCi92VZGh9QvWggoYNdarZTgLD+wkd2h+nLQhKWL11GCo
- ppaCotMdTK1ai3VolX75RkUsRmRdZyOTwhqUeP1B8JgLb7L0AMyALhBM6J0/RFbgYQF6XMpUbMq
- k3jZKY4/BggKC5Y/Vl7tlrruQL1dcLDUsasPc4k4DYqvpTU5uEkAz+BK6Ha3Ck8aq3rKTLuOBgW
- GZNC0ms5EH40BuCvZ1CbOitJMNHF3z4NxXWLr+58gELFWe/GcRYfPLM0KyiGcPEyFN6MOnLjlVs
- 2FgVARfLtWFEF03HIqN7m5yzOODhGff5s/U2Hn+eEJidhhPtTck2H0SXbjGPF6Qp7SLL8Cpy38h
- 9HokiiBKX4z3OeGi4717sZ2UmtpthiuDuxLzFR7nnBwM/LP/EPeAdsPPa9CYIuOu8jfG0PzC
-X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id
- ffacd0b85a97d-4effee7c909mr6451177f8f.12.1797969997987; 
- Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797970000; x=1798574800;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XO5ZRPXuyU33zmeWLtMVuyxNaHzwMgnwEUdhumsVepw=;
+ b=cWKRLoZv1JbS3qQdDFq66FvOCsxGkoSH019ppbQhZuKsxxonLQv/2GzdkrRhmM8Kcd
+ cjpdhCOLbfcWfSr5O97t9bfIg9iPEXRNZq4Jg0I0qIGjaOHeqhPmAfC+1xsqVt6+bnb9
+ YBbCe1gL/z3W4TAjmhZ1GHm0+vKrTMd+S/cQqgdz1nvd91XRfCdP1AOcOFQcGJE6MEbD
+ GhAafl1eAF41hbn3AaNFfMN2HVknMOnzCk3Z/vOF2D4Vy4SM/qwnM9CCGOd+7SBIk6ON
+ sjOBSCfy8ZqiC+zoh9YmPth1+RS75aadEtjaGzp4zNLjAndqm3XsReLBZpB2SkV3b1JE
+ j3JA==
+X-Gm-Message-State: AB4q+uG0fDJrCJAfxD0Q3qUzrPuHAD9PHI/h2RbSbVwrbDaBp+XAaqU/
+ lbqneiQTS7KFgq1E2AkOVEqk/7WKQsSPKp6xKbQDAnJRwgFXHEGpExkfr4LPeEhobWs=
+X-Gm-Gg: AZFdTZesc2STbQIVpdGYvlADW1NH5ynyFcKN9GpjOBWTGyo/peVn1zuuujIgohWQIRi
+ Jnq1FjYAdvap40M1CVdNc3Oc6ZuKTYkT3WvASKQCWvoIxqIp6HogBApX3ScZdQIsVqop3fDXeJJ
+ n8guxPOREe8bqboVlLjG8HQJXB1IVU6QLAlffvmZdalD5XJ6qwnvY5FsxZqW0EiLKF+qidTJcta
+ lRrXcwIYm04Qdvu1MStHXzhO4vvT16UW0LblvCAC2wufOUGmHMiUxzOSB/5kaP7bai3/BYXEMl1
+ QUY4LiEdob/eq8AVc37yb9E77tVkoVs6sY2GNDE00mkYZ9wy83tthHGn8EAODhIi3a4wLJCaXKI
+ ws73oMIa8+yNcypVF2c9TaorZ67II99WSAgcweqw4egnK9ojrCdqjpiHOiOeFJMvzf1ZNdVkyuG
+ ViXZC3VB6xpSqdZH0G1WSFeSql0JMDOChwX956tzWu8P8JGjusCUrgyvElXElIhmoqrPR1a768R
+ BBOkf608nn7dU2DS/r5X+NdEqcRS3JCTzz3oBhT24bq/HJfNSOX21SnnF+p2OyszUNseqS82EwU
+ ++e7Oh+AKTAvhrtFOmcaddcw3edC19RbmO/7T27VKPEYJn0sMs0MIqmOAFK48wJUwtLcYe1d
+X-Received: by 2002:a05:6000:2584:b0:4f0:e9f:901b with SMTP id
+ ffacd0b85a97d-4f00e9f9094mr5490644f8f.55.1797970000021; 
+ Tue, 22 Dec 2026 12:06:40 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.37
+ ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+ Tue, 22 Dec 2026 12:06:39 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Subject: [PATCH 0/8] drm/meson: fix page flips after a vsync timeout
-Date: Tue, 22 Dec 2026 21:04:44 +0100
-Message-Id: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
+Date: Tue, 22 Dec 2026 21:04:46 +0100
+Subject: [PATCH 2/8] drm/meson: restore planes after an HDMI HDR metadata
+ change
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOXXKmsC/zWMywrCMBBFf6XM2sEktUX8FXGRx9SOmLRkqhRK/
- 91EcXfPfW0glJkELs0Gmd4sPKUC+tCAH226E3IoDEaZXht9wkgyJRyePOPAKwmeA6m27axSfQd
- lNmf6BmV1vf1YXu5Bfqk/teGsELpskx+rFXLEyOKPf4GJ1gX2/QM3F8iNnQAAAA==
-X-Change-ID: 20261214-meson-flip-fixes-8de0335a0065
+Message-Id: <20261222-meson-flip-fixes-v1-2-888a015f0f3c@baylibre.com>
+References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
+In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -85,11 +85,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=2637;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=7455;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=QUhgOjO8qswkyL7f2amnc3j2zleG166jVbHOgFOn2vU=;
- b=Y82LncYgRudpxHaE1aUMQ8TH5PicOTfNxRj+OngsFa5BRMCAdcz9P/AN/3L0ioKCIg6fpL9TE
- Y8Ft8//N0LwCBtaaWyCRKdL+WZvDiG+wbddpybIAdnhGnFVNDu4WETm
+ bh=WH5LBREUc9eOgN8mAhqX9qoPU51vNx6zCcwOqK8JdlA=;
+ b=ciQP60e8ahAMZuBqA3yPKa8alYcrAY0nvchJCoLC4V1cLxTuR4eb9tWAXg8b6hVcKh53M24Cw
+ 0/82UwsYXhKCW6toQW2y8+BqkOgXNqgQ9789JNvIuX16GZNBB+irVYH
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,60 +111,200 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series follows up on two issues reported during review of the
-OSD2 series [1]. A late vsync can deliver a flip event after the CRTC
-disable event. A lost vsync can leave subsequent nonblocking flips
-returning -EBUSY.
+Changing HDR_OUTPUT_METADATA alone turns off OSD2 on VIM3. The HDMI
+bridge requests a modeset after the helpers have collected the planes.
+On SoCs before G12A, disabling the CRTC also clears the OSD1 and VD1
+postblend bits.
 
-To preserve event ordering, drain the vsync IRQ and stop the planes
-before completing a pending flip. On G12A, RDMA can replay the AFBC
-registers even after the IRQ handler has returned, so stop and reset
-RDMA before reusing the table.
+On GXL and GXM, move the OSD1 reset to flush so it also runs when
+a modeset restores OSD1 without a plane update.
 
-On VIM3, reprogramming the VENC interrupt after a timeout gets
-flips working again. If the encoder has stopped, we still need to
-keep the old buffers until the flip completes or scanout stops.
+Replay unchanged planes at the first vsync. After a flip timeout,
+drm_atomic_helper_commit_cleanup_done() removes the commit from the
+CRTC list but the planes can still reference it. Adding them to the
+modeset would make a nonblocking commit fail with -EBUSY or a blocking
+one wait for the same flip again for each plane.
 
-A flip can still be pending at unbind. The series keeps the CRTC
-and planes alive, serializes unbind with shutdown and prevents
-delayed commits from programming the VPU after IRQ removal.
-
-Checking the teardown paths also uncovered a bug in the bind error
-path. If the CVBS encoder probe fails, the driver tries to unbind
-components it has yet to bind. The first patch fixes this.
-
-Testing on VIM3 also showed that changing HDR_OUTPUT_METADATA alone
-turned off OSD2. The HDMI bridge requests a modeset after the helpers
-have collected the planes. Restore unchanged planes on the next vsync
-as they won't get an atomic_update().
-
-[1] https://lore.kernel.org/r/sashiko-outbox-254912@kernel.org
-
+Fixes: 0af5e0b41110 ("drm/meson: encoder_hdmi: switch to bridge DRM_BRIDGE_ATTACH_NO_CONNECTOR")
+Fixes: 1fc19b058007 ("drm/meson: add a linear RGB overlay on G12A OSD2")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
-Guillaume La Roque (8):
-      drm/meson: only unbind components after a successful bind
-      drm/meson: restore planes after an HDMI HDR metadata change
-      drm/meson: move the G12A RDMA reset to meson_rdma_setup()
-      drm/meson: stop vsync and planes before completing a pending flip
-      drm/meson: keep the CRTC and planes alive until DRM device release
-      drm/meson: serialize component unbind with shutdown
-      drm/meson: serialize commit programming with IRQ removal
-      drm/meson: keep the old buffers on a flip timeout
+ drivers/gpu/drm/meson/meson_crtc.c  | 81 ++++++++++++++++++++++++++-----------
+ drivers/gpu/drm/meson/meson_plane.c | 11 -----
+ 2 files changed, 57 insertions(+), 35 deletions(-)
 
- drivers/gpu/drm/meson/meson_crtc.c    | 332 +++++++++++++++++++++++++++-------
- drivers/gpu/drm/meson/meson_crtc.h    |   6 +
- drivers/gpu/drm/meson/meson_drv.c     |  74 ++++----
- drivers/gpu/drm/meson/meson_overlay.c |  20 +-
- drivers/gpu/drm/meson/meson_plane.c   |  63 +++----
- drivers/gpu/drm/meson/meson_rdma.c    |  14 +-
- 6 files changed, 347 insertions(+), 162 deletions(-)
----
-base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
-base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-change-id: 20261214-meson-flip-fixes-8de0335a0065
+diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+index ad25a2d0cf83..7756bd0c1a02 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.c
++++ b/drivers/gpu/drm/meson/meson_crtc.c
+@@ -146,6 +146,20 @@ static void meson_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	drm_crtc_vblank_on(crtc);
+ }
+ 
++static void meson_crtc_disable_osd(struct meson_drm *priv, unsigned int index)
++{
++	u32 ctrl_stat = index ? VIU_OSD2_CTRL_STAT : VIU_OSD1_CTRL_STAT;
++
++	writel_bits_relaxed(OSD_ENABLE | OSD_BLK0_ENABLE, 0,
++			    priv->io_base + _REG(ctrl_stat));
++	if (index) {
++		writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK, 0,
++				    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
++		writel_bits_relaxed(VIU_OSD_BLEND_DIN_EN(8), 0,
++				    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
++	}
++}
++
+ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
+ {
+ 	struct meson_osd_state *osd = &priv->viu.osd[index];
+@@ -156,14 +170,7 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
+ 	unsigned int i;
+ 
+ 	if (!osd->enabled) {
+-		writel_bits_relaxed(OSD_ENABLE | OSD_BLK0_ENABLE, 0,
+-				    priv->io_base + _REG(ctrl_stat));
+-		if (index) {
+-			writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK, 0,
+-					    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
+-			writel_bits_relaxed(VIU_OSD_BLEND_DIN_EN(8), 0,
+-					    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
+-		}
++		meson_crtc_disable_osd(priv, index);
+ 		return;
+ 	}
+ 
+@@ -228,6 +235,34 @@ static void meson_crtc_send_pending_event(struct drm_crtc *crtc)
+ 	meson_crtc->event = NULL;
+ }
+ 
++static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_commit *state)
++{
++	struct meson_drm *priv = to_meson_crtc(crtc)->priv;
++	bool active = crtc->state->active;
++	bool osd1, osd2, vd1;
++
++	/*
++	 * The HDMI bridge can request a modeset for HDR metadata alone.
++	 * Planes outside this commit won't get an atomic_update().
++	 */
++	osd1 = active && priv->viu.osd[0].enabled &&
++		!drm_atomic_get_new_plane_state(state, priv->primary_plane);
++	osd2 = active && priv->osd2_plane && priv->viu.osd[1].enabled &&
++		!drm_atomic_get_new_plane_state(state, priv->osd2_plane);
++	vd1 = active && priv->viu.vd1_enabled &&
++	       !drm_atomic_get_new_plane_state(state, priv->overlay_plane);
++
++	priv->viu.osd[0].enabled = osd1;
++	priv->viu.osd[0].commit = false;
++	if (priv->osd2_plane) {
++		meson_crtc_disable_osd(priv, 1);
++		priv->viu.osd[1].enabled = osd2;
++		priv->viu.osd[1].commit = false;
++	}
++	priv->viu.vd1_enabled = vd1;
++	priv->viu.vd1_commit = false;
++}
++
+ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 					   struct drm_atomic_commit *state)
+ {
+@@ -240,14 +275,7 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	drm_crtc_vblank_off(crtc);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	priv->viu.osd[0].enabled = false;
+-	priv->viu.osd[0].commit = false;
+-	priv->viu.osd[1].enabled = false;
+-	priv->viu.osd[1].commit = false;
+-	meson_crtc_flush_osd(priv, 1);
+-
+-	priv->viu.vd1_enabled = false;
+-	priv->viu.vd1_commit = false;
++	meson_crtc_reset_planes(crtc, state);
+ 	meson_crtc_send_pending_event(crtc);
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+@@ -272,13 +300,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	drm_crtc_vblank_off(crtc);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	priv->viu.osd[0].enabled = false;
+-	priv->viu.osd[0].commit = false;
+-	priv->viu.osd[1].enabled = false;
+-	priv->viu.osd[1].commit = false;
+-
+-	priv->viu.vd1_enabled = false;
+-	priv->viu.vd1_commit = false;
++	meson_crtc_reset_planes(crtc, state);
+ 
+ 	/* Disable VPP Postblend */
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+@@ -301,15 +323,26 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	struct drm_crtc_state *old = drm_atomic_get_old_crtc_state(state, crtc);
+ 	unsigned long flags;
+ 
+ 	if (crtc->state->event)
+ 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
++
++	/* A modeset may restore OSD1 without a plane update. */
++	if (priv->viu.osd[0].enabled &&
++	    (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
++	     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) &&
++	    (drm_atomic_crtc_needs_modeset(crtc->state) ||
++	     !(old->plane_mask & drm_plane_mask(priv->primary_plane))))
++		meson_viu_osd1_reset(priv);
++
+ 	priv->viu.osd[0].commit = priv->viu.osd[0].enabled;
+ 	if (priv->osd2_plane &&
+-	    drm_atomic_get_new_plane_state(state, priv->osd2_plane))
++	    (drm_atomic_get_new_plane_state(state, priv->osd2_plane) ||
++	     (crtc->state->mode_changed && priv->viu.osd[1].enabled)))
+ 		priv->viu.osd[1].commit = true;
+ 	priv->viu.vd1_commit = priv->viu.vd1_enabled;
+ 	if (crtc->state->event) {
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index e9f3ff3755fb..a99aca2fff2a 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -69,7 +69,6 @@ struct meson_plane {
+ 	struct drm_plane base;
+ 	struct meson_drm *priv;
+ 	unsigned int index;
+-	bool enabled;
+ };
+ #define to_meson_plane(x) container_of(x, struct meson_plane, base)
+ 
+@@ -444,15 +443,6 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+ 				meson_g12a_afbcd_line_stride(priv);
+ 	}
+ 
+-	if (!index && !meson_plane->enabled) {
+-		/* Reset OSD1 before enabling it on GXL+ SoCs */
+-		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+-			meson_viu_osd1_reset(priv);
+-
+-		meson_plane->enabled = true;
+-	}
+-
+ 	osd->enabled = true;
+ 
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+@@ -466,7 +456,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_plane->enabled = false;
+ 	priv->viu.osd[meson_plane->index].enabled = false;
+ 	priv->viu.osd[meson_plane->index].commit = false;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
 
-Best regards,
---  
-Guillaume La Roque <glaroque@baylibre.com>
+-- 
+2.34.1
 
