@@ -2,42 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55413606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 23:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED5C606A333
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 23:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKzyZPk3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wf5VEWus
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B500A10F0F0;
-	Tue, 22 Dec 2026 23:26:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 953AE10F0F0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 23:26:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B98576022F;
- Tue, 22 Dec 2026 23:26:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E01F1F000D9;
- Tue, 22 Dec 2026 23:26:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797981983;
- bh=Xw31LMl3iY2efEvIjE7dcNrg4vqZBxBLNCe3m0+RLmE=;
- h=Date:From:To:Subject;
- b=cKzyZPk3wz8wdt+0EM7EpQ5YWpY56y4NTkqw/ieEDU6RAY69tp95EKTltNMsSkalq
- HourikP58dTrwvIxIJE6AiVUMPqZQaKQRDAtHJcpQ1AMDn7ycvlbFG7v9rh7611FsK
- nYPXsdZRYmP6tw/RZvIrazLJmU4tqXgem/ka0XoEpSoNmPk6okmY3RZDVRduuXWl54
- Cd4XiWN8ihDzpSgdfUjr7mXjl7B+ZLR0gpo7bfRCBdNsOc9SAK+LPi/CDXIDmAmuIl
- xWjHF3fUrSx9h+i2IQy4CwLAQWlvFCeQili3aHMFFat2Kh7jUgXNZThqEiuQQn8BZJ
- eZQCAKJg45UCg==
-Date: Wed, 23 Dec 2026 00:26:18 +0100
-From: Helge Deller <deller@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-Subject: [GIT PULL] fbdev fixes and updates for v7.5-rc1
-Message-ID: <aysHGtBaLsmqHQla@carbonx1>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E48010F0FC;
+	Tue, 22 Dec 2026 23:29:43 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6E7310F0FC;
+ Tue, 22 Dec 2026 23:29:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797982177; x=1829518177;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=eufCMMbS25/lqbN1uS/tC6gHWT/7vUG06y5WGV5Q7Lo=;
+ b=Wf5VEWus6o0zG+KZ+fF/YJ3NjU/MMzPZJH+jA35ckrXiGfVtplKL4djZ
+ c5wCw2XvLe9rpM+S2Qx0iDsldruT3I6XJ8B5keF+p262lIUx3pbiUIXHz
+ b9MwhzdNLl19czHhTKOYXQ4XCD9qL1N+84LzC0Gg5bxR47OYp73Zs+gHg
+ 1ihkUBykCMJiBZHD+te2dLoNc5KagRkjVIAsyKIVhR7Y+8w9pYtcSOoKD
+ OELWTbwYwSU3nSy36cJJAXVmaUp9qfwAu/ioz5cKZ+P9UBmm/QhMcDEob
+ 8RubsJS4t6AyTvHk2aIxyEVm32w/Oaxe/s8hb2jnqB8Qdi0qnMa132YxZ g==;
+X-CSE-ConnectionGUID: TxYhIfCCSQuECxZ7QDS8ow==
+X-CSE-MsgGUID: WfU1z8afTJ66CON6WGixsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7121718"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7121718"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 15:29:37 -0800
+X-CSE-ConnectionGUID: P/OOf7gXQC+FD44xEwtsNw==
+X-CSE-MsgGUID: m6MmV7c/RaG81Bnb/UBzFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19175522"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 15:29:36 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 15:29:35 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 15:29:35 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.6) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 15:29:35 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iG28BNNFxAPow7drPxELwV7ugE+2Ch9BtjbExHDnEEzzCgVuecujyoQLzNLPdW1wgqXUHDfkaBiS4jqoh+d8CR/sojCyELuH4Qisvkj2XWx7cuemeqS8DTm2SIZOdVRTxcPG7a5y5ve9H7gMXf5l3AgY3+ZSJ2fXCyBgatgoLp4+SBhLd86vju96FZqs4XOAK2fEbZfLdtL2Gx6+Xa0ofNOoigSOqhzuQitgPb+8J2Ebwvjwl537VPrTWpB0r3/J6rU6HPqNadkN49w/pdpxGvHGNgTjQmm09T4ldg+OnvALKfZCQ1IYQSeC52Uj1mat0FPHka/XdLOiYk5NGEigkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eufCMMbS25/lqbN1uS/tC6gHWT/7vUG06y5WGV5Q7Lo=;
+ b=X49yBu4H1dY4rgTsTCkYw56/gTWZaQUsdY8JCkQtUQJyApgzX7jbC9E5rR38pecxL8D6Z3R6pcUOgb6iknDa+h1H2NAyowgrxdaJb/53chOETzLeSYRmq2NMXojZD+DsV7bCELfy8vHul0fvf49PTDB5KOOULr359LME4PLPqM+NI85iLQK8IouqfGORoJl50TnoGCWYzKhDyihU+H8Q+2BmdbAzPFLHouIzVpDNx8TaTEaSuK2CaWpNEW9PBdrD5qBYjkSoY91JRZn/NmsV5H9TnyAt5b9fDi98+iL30xCo+hmi3aII2xkQy0vl00SIg2Gog/rvdFr7E0haTs46XQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB7408.namprd11.prod.outlook.com (2603:10b6:8:136::15)
+ by MW3PR11MB4651.namprd11.prod.outlook.com (2603:10b6:303:2c::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 23:29:34 +0000
+Received: from DS0PR11MB7408.namprd11.prod.outlook.com
+ ([fe80::53aa:3f7a:59cd:e057]) by DS0PR11MB7408.namprd11.prod.outlook.com
+ ([fe80::53aa:3f7a:59cd:e057%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 23:29:33 +0000
+Date: Tue, 22 Dec 2026 15:29:27 -0800
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <tapani.palli@intel.com>, <lionel.g.landwerlin@intel.com>,
+ <jose.souza@intel.com>
+Subject: Re: [PATCH 2/3] drm/xe: Add query for the applied workarounds
+Message-ID: <aysH1+BVDqLYbioi@soc-5CG1426VCC.clients.intel.com>
+References: <cover.1796855765.git.rodrigo.vivi@intel.com>
+ <b6933d465869f7d6b6d989dd801eaad7492a7ecb.1796855765.git.rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+In-Reply-To: <b6933d465869f7d6b6d989dd801eaad7492a7ecb.1796855765.git.rodrigo.vivi@intel.com>
+X-ClientProxiedBy: MW4P222CA0029.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:303:114::34) To DS0PR11MB7408.namprd11.prod.outlook.com
+ (2603:10b6:8:136::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7408:EE_|MW3PR11MB4651:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07784f13-a78c-49d1-2c83-08df60836f2c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|1800799024|23010399003|261009223027099003|10067099003|261021121427099003|3023799007|11063799006|260925021311599003|4143699003|260925021911599003|260925022911599003|56012099006|261102130727099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|261026140227099003|261026121527099003|6133799003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: xT8Pgxqzfr7mofUsnIB7y96X2jA8BDS4bZwnP9XbScKVFSuplv0gJDKC2ht2/cFIW/M9c5PYGVzWTbg5GrpJvjCExOIVg7KIq3QCo/vkmOGnB96no3sf67Ow/vYTQ3czgfVWHQ7ceqbuviB+1H+esm74xGKEOPqNBCGZsoygp2z4fyIoARUwT00XUhphkvVWZE/TodzVHgHTPFyyEgMQmtYdV2OouFoMh9kza9kcPIM5IKh0KpAkQXeMgBbRXACWz19hGnqIY1GcSUZmdYCWOIP4pgD4RYipwKEv8ZnlEb5oMGQAcX9MMQwXl9GHRY3u4OsrgB3zaXGaL1i1WPbM6zXpL5io5muoOFUuRcsvkMfcMTpxa/JLiN1HPdkX+xNir/DAoHJ/rgbDpRI1MLZzsxalJzR6V2JVi0AJSrxg+pEIw1VSH4NQwMdVe5PCrY3QhXoHs3sXcX+gbo0GfmXuA/AP5Z94agmJ7LtmIKDQnW5qVxPTEXDHCo2M4X++G6ET2xraaLvD2YKretwmPaIdbGVLlJAYriSxjnFcbmtgy38jfRGeDNxsIgz15ynyu4I+UKRV1pmlhEPiDzM1lLBBC7s3I6B1xrOj2Zlad41bKmFw7jGgIhh2/rve2VOx62P5
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB7408.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(261009223027099003)(10067099003)(261021121427099003)(3023799007)(11063799006)(260925021311599003)(4143699003)(260925021911599003)(260925022911599003)(56012099006)(261102130727099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(261026140227099003)(261026121527099003)(6133799003)(18002099003)(22082099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUFjSGhBN0VqcDRLUC9RdjNNVmN3MHNDWFE5TEphZnFqSkcwa0hadjUrZXN5?=
+ =?utf-8?B?QytCclhDSjdXbE1WOGNnV1lDU3hCZDdVSlgxb1NqSXg3MDVNYzNwY2JYWmwv?=
+ =?utf-8?B?cWpuV0ErUEtzd2ZYSTE3NlBLVkJhbjBCZDhHbDdyTzNDQnptYnRsWHpIUVZN?=
+ =?utf-8?B?KythZU5MekNWWFB2aVJsT0dXMldIU0I1TnhZcXVlbk16SS94WkUrL2NVdmUv?=
+ =?utf-8?B?S0pPTkxIUDVTSzZGNXkwOUk4OGlqM3VyZmNqUmd5WjY2NnZNTzIrZG5XdXhL?=
+ =?utf-8?B?U0xob0xGeFc2Y3FOVU5oR1dlUUFOYzV4ZTg1WEhjN0NmVzdzT0RFalNZbkJv?=
+ =?utf-8?B?dU52Y2pwMU5Ed1NncFpmV1lPQ3NtZlVUeVFlM3ZVNDdReWxaTXhhZFpsb3Vr?=
+ =?utf-8?B?RUwrY1ZFY1Bwcml2eWpTWVNsRWJQQWcyOVl6ajg0bnBSVml3QTdSUFd6dGYx?=
+ =?utf-8?B?dWpEL1ZuNWJ3Yjl5QkJiVEEzU2c2VjlYT3AwME5NdHpuTHBBUWZzZW1hUXVy?=
+ =?utf-8?B?V0NtQVlGRGRld3dGQ0NzTjQxTGZJWWtGWHk3aXQ1bjBuMTViMm5Qc2JVYTJC?=
+ =?utf-8?B?VGY3VGxkL1BZb1FSSVl1S3lhVHVJMndiNXdxYTNMNFdiRnlRTit0eUR1WGJh?=
+ =?utf-8?B?eUpLV1E3NzdDaHF4YXZBUGhING5OQ0hRUGQxSGFHMVNFaU5PTWFmYjZzZlFW?=
+ =?utf-8?B?cnNOV0YxbnhPT2NpbCt2K25HVVZKaWJQREpNd2VBWTBqVFQrZk51MFhmRG5v?=
+ =?utf-8?B?dTRZZzRWVklFMTVRZnl1SnpaZ3hib0hYS1NvbHYwRjNhRDQ4b0hEVjgwTXRN?=
+ =?utf-8?B?VkRKUHJmU05ST2Z1a1NXQ0VneUx0SDZZTFd0akYvejdCSGY4Y0c0NHFha092?=
+ =?utf-8?B?VUd4Z1UrVjZEYUVUNWd4SElvZlEyNEM0UWU0ODF6U0dUOFFiQ0R1L0psYms2?=
+ =?utf-8?B?S1BFbmdJaHFIbjBDWHJwdzdJV1ZSdzJ2OXE5N1dwbjFwNW9QbGtvK0QvaXdv?=
+ =?utf-8?B?ckZZSVRUcGd6dnJnU0hrb3M0bzFWUldRRy9mNEIzQk4zZ0hxZTN2UEt4SXNu?=
+ =?utf-8?B?TkhHZmNzdVo2eWJBVkdQeWx1YWRCaEU3Vi92RWJoZVBZdWdtbC8rK0l4UkxB?=
+ =?utf-8?B?bGlnR0xMc3FoQVplQjQ3aVI4d0E2K1RkeWQraC9yQWQrbExsaThleFAvRTUr?=
+ =?utf-8?B?YVhpelBsSitGM0Z1MnY2Z3c1WWdlbnM2RzhCckVjaDFuWVZyM09lTzFkRFBV?=
+ =?utf-8?B?L2taSmk5Z0dvanBhZVdnd3BYK1VtUUtVZStlNFVxbHhDZUVtMW0vV3RPVGVm?=
+ =?utf-8?B?M1QwOTFUNFZ4TnJNcHhXdWptOE1qdGxMamtDdVpHTldGY3ZhMXVDQjNmd2tU?=
+ =?utf-8?B?MWs3QTRCREFURzdmWFlJK0JUUDFUYUsxai9JNS92YldxZTRWWkZJWnQ1a25T?=
+ =?utf-8?B?cE1nR3N0djVxbVlWWkNRSllCK3ZrK1VKU1BBWnFFcGpud0dRbDEvTWZscW4w?=
+ =?utf-8?B?Y0VRN3F1T0NjTVlJZnc5VjVZQnJJY2xmdkRsZ2s4N2tSV3VmOGZtK3RhNnNv?=
+ =?utf-8?B?TkNzZWFLcWtWRkhmY2tNRENSRWhyUDUreWUyUnluWVg4ZXBjcHNuOEdmbHVD?=
+ =?utf-8?B?OU4vM2I1MXFLZml5Zkd6dk5QTE9NdW1TS0VKM0F0NlMvVzZXUHNBRk12a2hq?=
+ =?utf-8?B?MmJDbU9ZRnlzdUpxTWlXaGJlVzdZN1QwNUhad2RKSnE5QTUyUEhsUHRBZnZX?=
+ =?utf-8?B?dXI3L1BpYUtDMjA1Vzg0ZDkxenNHK05aaUFGODdtZnBpRVh3VXM5ZGcvNDFW?=
+ =?utf-8?B?dTJ5QWpxOGJXandDMTFhOWxlamVoSUxKdGIxQTM4dmFGck5WelhCMlFOZ21T?=
+ =?utf-8?B?eStwWjY4ZmV0R0duK25WendFRy9weTFTY1JUT0I0WGJ5YnFqVExQYXgraUtV?=
+ =?utf-8?B?SGhWUUQrQ00wYk9tc1NsSkJtWmpTbXlNbDNEUkI2a2lJdUZranNQTkM4YjhT?=
+ =?utf-8?B?NnFxZlM1U3l5SnJzbmExV0xQWnJvSi9VZnNldzdzMlZueEJ5bENqV2FSbzQz?=
+ =?utf-8?B?M1hNU09vZVVNRzk1N2lWM1VCYjJGSVM0WHRYQWs3ODRWRlVnZ2VseHdRSTVM?=
+ =?utf-8?B?TVNKOTN5RlByUVFJcGlNUDJUTis2Qy83cVBhaEkvdENYOHd1VjM4UEtQTHll?=
+ =?utf-8?B?Mm1JTWQ1alJZbUJKTEhjMXhuOXFUL2tQL2EyaUh5RFEwdDF5aEJVMGFwa1hN?=
+ =?utf-8?B?VUZpUkw1dXRIU0JYQTg0Y1VaUVJqd2laMXh5TnJUTTlTZzJOeUxOSDRRS0Nu?=
+ =?utf-8?B?YmZBaTVnS3p0a2k1Tm5GRys2UXN0dTdWMHdsVkZuazZkeDJHVlNIbklkanoy?=
+ =?utf-8?Q?Cc88729zTwrKTusyJvBkHa/mWLB1o3NYOAa5a?=
+X-Exchange-RoutingPolicyChecked: l52Si13Lfdk1jhSRe7oBzUA/0VM4LnuZYjQqPBPHGhW7kEn1H+ojlP03OttLWJvypz6BYbDONxIhLeALN9lTPYlQWFsRiccgpnfjUOQ1ndJDTucWaliY6gHXWJWsBBQKsCIfWSxpjpFuq8e1folyIWERxxY1R3wHbwtUo2WkGHFh/qEPzJRRG9whZjTr7WipCcGVkjxee5PMNotikNLacJF/QoNROkVF4lv8o75W0OZoXr7c/uc4FrmD3rPceH+6T/EFVIkj4CcdAcN+Pf+LAD4cXaU+6gmXptlhii3cJwA8aRUCzMoLE8MIssqJl74EGzwR8lRu0Ap9OuZc3lq69A==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07784f13-a78c-49d1-2c83-08df60836f2c
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7408.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 23:29:33.4286 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PatxNSoqcdBiFVy01+O3Bs3QcogX60z8vUiQ0lio7NFr0K9ENB/0vMe6cO+PYF073QPrsguODNGkuxOa6RZ0lUFyG/Nc3xZNHkB1lQdA/k4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR11MB4651
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,254 +165,353 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear Linus,
+On Wed, Dec 09, 2026 at 05:40:07PM -0500, Rodrigo Vivi wrote:
+>Some workarounds need both the kernel and userspace. Userspace can't
+>tell if the running kernel has its part, so it either assumes it or
+>guesses from the kernel version.
+>
+>Add DRM_XE_DEVICE_QUERY_WORKAROUNDS with the workarounds applied on the
+>device, taken once at probe from the workaround names. Each entry has
+>flags telling who applies it, so the ones done by firmware can be added
+>later.
+>
+>Mesa MR: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47281
+>Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+>---
+> drivers/gpu/drm/xe/xe_device.c       |  4 ++
+> drivers/gpu/drm/xe/xe_device_types.h |  6 ++
+> drivers/gpu/drm/xe/xe_query.c        | 34 +++++++++++
+> drivers/gpu/drm/xe/xe_wa.c           | 84 ++++++++++++++++++++++++++++
+> drivers/gpu/drm/xe/xe_wa.h           |  1 +
+> include/uapi/drm/xe_drm.h            | 45 +++++++++++++++
+> 6 files changed, 174 insertions(+)
+>
+>diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+>index d1a6ed2d1500..0995eabcb652 100644
+>--- a/drivers/gpu/drm/xe/xe_device.c
+>+++ b/drivers/gpu/drm/xe/xe_device.c
+>@@ -1053,6 +1053,10 @@ int xe_device_probe(struct xe_device *xe)
+> 	    XE_GT_WA(xe->tiles->media_gt, 15015404425_disable))
+> 		XE_DEVICE_WA_DISABLE(xe, 15015404425);
+>
+>+	err = xe_wa_init_ids(xe);
+>+	if (err)
+>+		return err;
+>+
+> 	err = xe_devcoredump_init(xe);
+> 	if (err)
+> 		return err;
+>diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+>index b1674a9e6c8c..dd36e5eec1f8 100644
+>--- a/drivers/gpu/drm/xe/xe_device_types.h
+>+++ b/drivers/gpu/drm/xe/xe_device_types.h
+>@@ -265,6 +265,12 @@ struct xe_device {
+> 		 * Device OOB WAs have been processed.
+> 		 */
+> 		bool oob_initialized;
+>+
+>+		/** @wa_active.ids: sorted IDs of all the active workarounds */
+>+		u64 *ids;
+>+
+>+		/** @wa_active.num_ids: number of entries in @wa_active.ids */
+>+		unsigned int num_ids;
+> 	} wa_active;
+>
+> 	/** @device_uid: unique 64-bit GPU SOC identifier */
+>diff --git a/drivers/gpu/drm/xe/xe_query.c b/drivers/gpu/drm/xe/xe_query.c
+>index 727ccf2b4d22..2a17a5292635 100644
+>--- a/drivers/gpu/drm/xe/xe_query.c
+>+++ b/drivers/gpu/drm/xe/xe_query.c
+>@@ -788,6 +788,39 @@ static int query_eu_stall(struct xe_device *xe,
+> 	return ret ? -EFAULT : 0;
+> }
+>
+>+static int query_workarounds(struct xe_device *xe,
+>+			     struct drm_xe_device_query *query)
+>+{
+>+	struct drm_xe_query_workarounds __user *query_ptr =
+>+		u64_to_user_ptr(query->data);
+>+	struct drm_xe_query_workarounds *was;
+>+	unsigned int i, n = xe->wa_active.num_ids;
+>+	size_t size = struct_size(was, workarounds, n);
+>+	int ret;
+>+
+>+	if (query->size == 0) {
+>+		query->size = size;
+>+		return 0;
+>+	} else if (XE_IOCTL_DBG(xe, query->size != size)) {
+>+		return -EINVAL;
+>+	}
+>+
+>+	was = kzalloc(size, GFP_KERNEL);
+>+	if (!was)
+>+		return -ENOMEM;
+>+
+>+	was->num_workarounds = n;
+>+	for (i = 0; i < n; i++) {
+>+		was->workarounds[i].id = xe->wa_active.ids[i];
+>+		was->workarounds[i].flags = DRM_XE_WORKAROUND_FLAG_KMD;
+>+	}
+>+
+>+	ret = copy_to_user(query_ptr, was, size);
+>+	kfree(was);
+>+
+>+	return ret ? -EFAULT : 0;
+>+}
+>+
+> static int (* const xe_query_funcs[])(struct xe_device *xe,
+> 				      struct drm_xe_device_query *query) = {
+> 	query_engines,
+>@@ -801,6 +834,7 @@ static int (* const xe_query_funcs[])(struct xe_device *xe,
+> 	query_oa_units,
+> 	query_pxp_status,
+> 	query_eu_stall,
+>+	query_workarounds,
+> };
+>
+> int xe_query_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
+>diff --git a/drivers/gpu/drm/xe/xe_wa.c b/drivers/gpu/drm/xe/xe_wa.c
+>index ff0d976afcb8..cf55ce8fc52b 100644
+>--- a/drivers/gpu/drm/xe/xe_wa.c
+>+++ b/drivers/gpu/drm/xe/xe_wa.c
+>@@ -9,6 +9,7 @@
+> #include <kunit/visibility.h>
+> #include <linux/compiler_types.h>
+> #include <linux/error-injection.h>
+>+#include <linux/sort.h>
+>
+> #include <generated/xe_device_wa_oob.h>
+> #include <generated/xe_wa_oob.h>
+>@@ -18,6 +19,7 @@
+> #include "regs/xe_guc_regs.h"
+> #include "regs/xe_mert_regs.h"
+> #include "regs/xe_regs.h"
+>+#include "xe_device.h"
+> #include "xe_device_types.h"
+> #include "xe_force_wake.h"
+> #include "xe_gt_types.h"
+>@@ -1021,6 +1023,88 @@ int xe_wa_gt_dump(struct xe_gt *gt, struct drm_printer *p)
+> 	return 0;
+> }
+>
+>+static size_t add_ids(u64 *ids, size_t n, const char *name)
+>+{
+>+	u64 id;
+>+	int len;
+>+
+>+	for (; name && *name; name += strcspn(name, ",")) {
+>+		name += strspn(name, ", ");
+>+		if (sscanf(name, "%llu%n", &id, &len) != 1 ||
+>+		    (name[len] && name[len] != ','))
+>+			continue;
+>+		if (ids)
+>+			ids[n] = id;
+>+		n++;
+>+	}
+>+
+>+	return n;
+>+}
+>+
+>+static int cmp_ids(const void *a, const void *b)
+>+{
+>+	return cmp_int(*(const u64 *)a, *(const u64 *)b);
+>+}
+>+
+>+static size_t collect_ids(struct xe_device *xe, u64 *ids)
+>+{
+>+	struct xe_gt *gt;
+>+	size_t idx, n = 0;
+>+	u8 id;
+>+
+>+	for_each_set_bit(idx, xe->wa_active.oob, device_oob_was.n_entries)
+>+		n = add_ids(ids, n, device_oob_was.entries[idx].name);
+>+
+>+	for_each_gt(gt, xe, id) {
+>+		for_each_set_bit(idx, gt->wa_active.gt, gt_was.n_entries)
+>+			n = add_ids(ids, n, gt_was.entries[idx].name);
+>+		for_each_set_bit(idx, gt->wa_active.engine, engine_was.n_entries)
+>+			n = add_ids(ids, n, engine_was.entries[idx].name);
+>+		for_each_set_bit(idx, gt->wa_active.lrc, lrc_was.n_entries)
+>+			n = add_ids(ids, n, lrc_was.entries[idx].name);
+>+		for_each_set_bit(idx, gt->wa_active.oob, oob_was.n_entries)
+>+			n = add_ids(ids, n, oob_was.entries[idx].name);
+>+		for_each_set_bit(idx, gt->wa_active.whitelist, register_whitelist.n_entries)
+>+			n = add_ids(ids, n, register_whitelist.entries[idx].name);
 
-please pull the fbdev fixes and updates for kernel v7.5-rc1.
+Looks like the ids array would end up having WAs from both GT and Media, 
+but how to distinguish them? Maybe add a gt_id. Also add a flag to say 
+the WA is not tied to a GT. See drm_xe_workaround.
 
-The xilinxfb driver has been removed, the viafb driver received some fixes and
-allows more graphics modes and the fbcon console now uses the common font code.
-All other changes fix smaller bugs and glitches like ressource freeing in the
-failure paths.
+>+	}
+>+
+>+	return n;
+>+}
 
-Thanks!
-Helge
+Looks like VF and PF view of the applied WAs differs on the same device.  
+VF only has LRC and OOB WAs. Should we tag the VF output as partial so 
+that it is apparent to UMDs?
 
-----------------------------------------------------------------
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+>+
+>+/**
+>+ * xe_wa_init_ids() - Store the IDs of the workarounds active on the device
+>+ * @xe: the &xe_device
+>+ *
+>+ * The IDs are taken from the workaround names, skipping names without one,
+>+ * and stored sorted and without duplicates. Call it once all the workaround
+>+ * tables are processed.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+Should we remove the duplicates or tag them as applied to both media and 
+Primary?
 
-are available in the Git repository at:
+>+ *
+>+ * Return: 0 on success, negative error code otherwise.
+>+ */
+>+int xe_wa_init_ids(struct xe_device *xe)
+>+{
+>+	size_t i, j, n = collect_ids(xe, NULL);
+>+	u64 *ids;
+>+
+>+	if (!n)
+>+		return 0;
+>+
+>+	ids = drmm_kmalloc_array(&xe->drm, n, sizeof(*ids), GFP_KERNEL);
+>+	if (!ids)
+>+		return -ENOMEM;
+>+
+>+	collect_ids(xe, ids);
+>+	sort(ids, n, sizeof(*ids), cmp_ids, NULL);
+>+	for (i = 1, j = 1; i < n; i++)
+>+		if (ids[i] != ids[j - 1])
+>+			ids[j++] = ids[i];
+>+
+>+	xe->wa_active.ids = ids;
+>+	xe->wa_active.num_ids = j;
+>+
+>+	return 0;
+>+}
+>+
+> /*
+>  * Apply tile (non-GT, non-display) workarounds.  Think very carefully before
+>  * adding anything to this function; most workarounds should be implemented
+>diff --git a/drivers/gpu/drm/xe/xe_wa.h b/drivers/gpu/drm/xe/xe_wa.h
+>index f4da2b271396..1ab96c69cf72 100644
+>--- a/drivers/gpu/drm/xe/xe_wa.h
+>+++ b/drivers/gpu/drm/xe/xe_wa.h
+>@@ -24,6 +24,7 @@ void xe_wa_process_lrc(struct xe_hw_engine *hwe);
+> void xe_wa_apply_tile_workarounds(struct xe_tile *tile);
+> void xe_wa_device_dump(struct xe_device *xe, struct drm_printer *p);
+> int xe_wa_gt_dump(struct xe_gt *gt, struct drm_printer *p);
+>+int xe_wa_init_ids(struct xe_device *xe);
+>
+> #if IS_ENABLED(CONFIG_DRM_XE_KUNIT_TEST)
+> extern const struct xe_rtp_table_sr gt_was;
+>diff --git a/include/uapi/drm/xe_drm.h b/include/uapi/drm/xe_drm.h
+>index 578f0c1eb43e..1eab7f5e2cc7 100644
+>--- a/include/uapi/drm/xe_drm.h
+>+++ b/include/uapi/drm/xe_drm.h
+>@@ -710,6 +710,7 @@ struct drm_xe_query_pxp_status {
+>  *  - %DRM_XE_DEVICE_QUERY_OA_UNITS
+>  *  - %DRM_XE_DEVICE_QUERY_PXP_STATUS
+>  *  - %DRM_XE_DEVICE_QUERY_EU_STALL
+>+ *  - %DRM_XE_DEVICE_QUERY_WORKAROUNDS
+>  *
+>  * If size is set to 0, the driver fills it with the required size for
+>  * the requested type of data to query. If size is equal to the required
+>@@ -764,6 +765,7 @@ struct drm_xe_device_query {
+> #define DRM_XE_DEVICE_QUERY_OA_UNITS		8
+> #define DRM_XE_DEVICE_QUERY_PXP_STATUS		9
+> #define DRM_XE_DEVICE_QUERY_EU_STALL		10
+>+#define DRM_XE_DEVICE_QUERY_WORKAROUNDS		11
+> 	/** @query: The type of data to query */
+> 	__u32 query;
+>
+>@@ -2182,6 +2184,49 @@ struct drm_xe_query_eu_stall {
+> 	__u64 sampling_rates[];
+> };
+>
+>+/**
+>+ * struct drm_xe_workaround - A workaround applied on the device
+>+ */
+>+struct drm_xe_workaround {
+>+	/** @id: hardware workaround number */
+>+	__u64 id;
+>+
+>+	/**
+>+	 * @flags: who applies the workaround. More flags may be added for
+>+	 * other agents, like the firmware.
 
-  http://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git tags/fbdev-for-7.5-rc1
+In some cases KMD and GuC would both apply a WA. We should call it out 
+in the comment above that this is a bitmask and may have multiple 
+entities applying the WA. That way UMD code checks are implemented 
+accordingly (bitmask checks instead of absolute values).
 
-for you to fetch changes up to 69975cbda1533d0f89e9cfae56fa35e96fcf85e5:
+Also if a KMD enables a WA in GuC, does that mean FW applied it or KMD 
+applied it? OR both? (Ex. KLVs etc.)
 
-  fbdev: savage: Bound the I2C adapter name copy (2026-12-20 14:56:42 +0100)
+>+	 *
+>+	 *  - %DRM_XE_WORKAROUND_FLAG_KMD - the kernel driver applies it
+>+	 */
+>+	__u32 flags;
+>+#define DRM_XE_WORKAROUND_FLAG_KMD	(1 << 0)
 
-----------------------------------------------------------------
-fbdev fixes and cleanups for 7.5-rc1:
+#define DRM_XE_WORKAROUND_FLAG_DEVICE   (1 << 1)    /* not tied to a GT; gt_id is 0 */
 
-Major changes:
-- xilinxfb: Remove this driver
-- viafb: Support more low resolution modes, fix slab-out-of-bounds reads
+	__u16 gt_id; /* to determine if Primary or Media GT */
+>+
+>+	/** @pad: MBZ */
+>+	__u32 pad;
 
-Features:
-- Bootstrap Vodoo Banshee cards even on EFI machines
+pad would become u16 if gt_id above is added.
 
-Fixes:
-- kyro, fbmon: Prevent division by zero
-- cirrusfb: Fix overflow in the video memory check
-- omapfb: memory accounting fixes
-- radeonfb: Fix display mode selection
-- pvr2fb, nvidia, cirrusfb, sunxvr1000, mmpfb, atyfb, aty128fb, ssd1307fb:
-  release resources (PCI, colormap, memory, PWM) on probe failure or removal
-- s3c-fb: Fix driver unregister in failure path
-- pxafb, kyro, arkfb: various fixes and cleanups on driver unload
-- udlfb: Fix locking on mode selection and shadow buffer handling
-- xen-fbfront: Fix off-by-one in xenfb_setcolreg()
-- ssd1307fb: Free video memory with free_pages()
-- radeonfb: set pdata->rinfo before registering backlight
-- vt8500lcdfb: init waitqueue before requesting the IRQ
-- s1d13xxxfb: avoid memory corruption on resume/wakeup cycles
+>+};
+>+
+>+/**
+>+ * struct drm_xe_query_workarounds - List of workarounds applied on the device
+>+ *
+>+ * If a query is made with a struct drm_xe_device_query where .query
+>+ * is equal to %DRM_XE_DEVICE_QUERY_WORKAROUNDS, then the reply uses
+>+ * struct drm_xe_query_workarounds in .data.
+>+ *
+>+ * Some workarounds are split between the kernel and userspace. This lists
+>+ * the workarounds applied below userspace and who applies each of them.
+>+ *
+>+ * On a SR-IOV VF, the workarounds applied by the PF driver are not listed.
+>+ */
+>+struct drm_xe_query_workarounds {
+>+	/** @num_workarounds: number of entries in @workarounds */
+>+	__u32 num_workarounds;
+>+
+>+	/** @pad: MBZ */
+>+	__u32 pad;
+>+
+>+	/** @workarounds: the workarounds, in ascending order of id */
+>+	struct drm_xe_workaround workarounds[];
+>+};
+>+
+> /**
+>  * struct drm_xe_madvise - Input of &DRM_IOCTL_XE_MADVISE
+>  *
 
-Console:
-- vt: Skip hardware scrolling while blanked
-- vgacon: Improve console handling with VESA blanking and scrollback
-- fbmem: don't fail registration when fbcon cannot take over
-- fbcon: Use common font code
+Other considerations: (may be out of scope here).
 
-Cleanups:
-- matrox: Convert to managed PCI and ioremap API
-- omapfb, pvr2fb, i810, savage: use safer string-copy functions
-- Improve logo help texts
+- allow_read_ctx_timestamp and allow_read_queue_timestamp are some of 
+   the names used for whitelisting and ideally should be converted to
+   FtrXXX names so that UMD is aware of it. 
 
-----------------------------------------------------------------
-Clemens Zangl (2):
-      fbdev: tdfxfb: Keep the strap bits when booting a card
-      fbdev: tdfxfb: Boot unbooted Banshee cards too
+- Any plans to export gt->tuning_active as well in current or future 
+   queries?
 
-Danila Chernetsov (1):
-      fbdev: kyro: Fix division by zero in SetOverlayViewPort()
+- Should the query fail in Admin-only PF mode?
 
-Geert Uytterhoeven (1):
-      video: logo: Improve logo help texts
+Thanks,
+Umesh
 
-Guangshuo Li (1):
-      fbdev: s3c-fb: Fix potential registration corruption on probe failure
-
-Haocheng Yu (1):
-      fbdev: omapfb: account each mmap only once
-
-Haoxiang Li (2):
-      fbdev: sunxvr1000: Free color map if framebuffer fails to register
-      fbdev: mmpfb: destroy modelist on probe error handling path
-
-Ilyas Mallah (4):
-      fbdev: omapfb: Copy compatible strings with measured lengths
-      fbdev: pvr2fb: Parse boot options without copying them
-      fbdev: i810: Bound the I2C adapter name copy
-      fbdev: savage: Bound the I2C adapter name copy
-
-Jianqiang Zou (1):
-      fbdev: radeonfb: match a display mode for a zero pixel period
-
-Johann Klammer (8):
-      fbdev: viafb: add doublescan support
-      fbdev: viafb: support low clock rates
-      fbdev: viafb: fix an off-by-one in horizontal blanking register
-      fbdev: viafb: fix broken depth selection
-      fbdev: viafb: fix cursor position and size on low-res modes
-      fbdev: viafb: fix some display mode entries
-      fbdev: viafb: add low-level display modes for IGA1
-      fbdev: viafb: synchronize external and internal modelines
-
-Linlin Yang (1):
-      fbdev: fbmon: prevent division by zero in EDID parsing
-
-Matthias Goergens (3):
-      fbdev: pxafb: unregister cpufreq notifier on removal
-      fbdev: pxafb: stop the smart-panel thread
-      fbdev: pxafb: initialize IRQ completions before requesting IRQ
-
-Minwoo Choi (1):
-      fbdev: pvr2fb: release PCI resources on probe failure and removal
-
-Praneeth Balasubramanian (1):
-      fbdev: udlfb: Hold info->lock when edid_store() sets the mode
-
-Radhey Shyam Pandey (2):
-      fbdev: xilinxfb: remove the driver
-      dt-bindings: xilinx: Remove description for framebuffer IP
-
-Shuo Qin (5):
-      fbdev: kyro: Release framebuffer state from the destroy callback
-      fbdev: nvidia: Free the colormap on probe failure and removal
-      fbdev: cirrusfb: Release resources on the last framebuffer reference
-      Revert "fbdev: matrox: Convert to managed PCI and ioremap API"
-      fbdev: matrox: Balance PCI device enablement with pcim_enable_device()
-
-Stian Halseth (2):
-      fbdev: atyfb: Fix the pcim_request_region() check
-      fbdev: aty128fb: Fix the pcim_request_region() checks
-
-Suyuan Wang (1):
-      fbdev: omapfb: lcd_mipid: Fix leaks of md and the reset GPIO
-
-Syed Tayyab Farooq (1):
-      fbcon: Fix KASAN slab-out-of-bounds read in rotated font buffer
-
-Thomas Zimmermann (9):
-      fbcon: Use unsigned char for glyph data
-      fbcon: Refactor size calculation for cursor buffers
-      fbcon: Look up glyphs using the font interface
-      lib/fonts: Provide internal helpers for allocating font_data_t
-      fbcon: Handle characters with no glyph defined in a consistent way
-      lib/fonts, fbcon: Use font_data_t for rotated fonts
-      fbcon: Don't change shared blitting state for hidden consoles
-      fbcon: Provide a single implementation of fbcon_set_rotation()
-      vgacon, PCI/VGA: Remove vgacon with dedicated helper function
-
-Weidong Wang (3):
-      fbdev: cirrusfb: Fix overflow in the video memory check
-      fbdev: xen-fbfront: Fix off-by-one in xenfb_setcolreg()
-      fbdev: ssd1307fb: Free video memory with free_pages()
-
-Xincheng Wang (3):
-      fbdev: arkfb: release the DAC after unregistering the framebuffer
-      fbdev: viafb: fix slab-out-of-bounds read in hw_bitblt_{1,2}()
-      fbdev: viafb: deallocate cmap after unregistering framebuffer
-
-Yige Jiang (1):
-      fbdev: ssd1307fb: release PWM if panel initialization fails
-
-Yu Peng (3):
-      vt: Skip hardware scrolling while blanked
-      vgacon: Switch to screenbuf on direct VESA blanking
-      vgacon: Update CRTC start address when turning scrollback off
-
-YuanZhe Liu (2):
-      fbdev: fbmem: don't fail registration when fbcon cannot take over
-      fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-
-Yuanfu Xie (3):
-      fbdev: pxa3xx-gcu: set resource_mem before misc_register()
-      fbdev: radeonfb: set pdata->rinfo before registering backlight
-      fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
-
-Ziheng Wei (1):
-      fbdev: s1d13xxxfb: clear freed regs_save and disp_save pointers on resume
-
- Documentation/devicetree/bindings/xilinx.txt       |   13 -
- Documentation/fb/viafb.modelines                   |  152 +++
- Documentation/fb/viafb.modes                       | 1169 ++++++--------------
- drivers/pci/vgaarb.c                               |   48 -
- drivers/tty/vt/vt.c                                |    7 +-
- drivers/video/aperture.c                           |   27 +-
- drivers/video/console/vgacon.c                     |   38 +-
- drivers/video/fbdev/Kconfig                        |    9 -
- drivers/video/fbdev/Makefile                       |    1 -
- drivers/video/fbdev/arkfb.c                        |    2 +-
- drivers/video/fbdev/aty/aty128fb.c                 |    4 +-
- drivers/video/fbdev/aty/atyfb_base.c               |    2 +-
- drivers/video/fbdev/aty/radeon_backlight.c         |   22 +-
- drivers/video/fbdev/aty/radeon_base.c              |    3 -
- drivers/video/fbdev/aty/radeon_monitor.c           |   21 +-
- drivers/video/fbdev/cirrusfb.c                     |   46 +-
- drivers/video/fbdev/core/bitblit.c                 |   83 +-
- drivers/video/fbdev/core/fbcon.c                   |   69 +-
- drivers/video/fbdev/core/fbcon.h                   |    5 +-
- drivers/video/fbdev/core/fbcon_ccw.c               |   56 +-
- drivers/video/fbdev/core/fbcon_cw.c                |   57 +-
- drivers/video/fbdev/core/fbcon_rotate.c            |   19 +-
- drivers/video/fbdev/core/fbcon_ud.c                |   77 +-
- drivers/video/fbdev/core/fbmem.c                   |    8 +-
- drivers/video/fbdev/core/fbmon.c                   |   23 +-
- drivers/video/fbdev/i810/i810-i2c.c                |    2 +-
- drivers/video/fbdev/kyro/STG4000OverlayDevice.c    |    3 +
- drivers/video/fbdev/kyro/fbdev.c                   |    2 +-
- drivers/video/fbdev/matrox/matroxfb_base.c         |   27 +-
- drivers/video/fbdev/mmp/fb/mmpfb.c                 |    4 +-
- drivers/video/fbdev/nvidia/nvidia.c                |   16 +-
- drivers/video/fbdev/omap/lcd_mipid.c               |   13 +-
- .../fbdev/omap2/omapfb/dss/omapdss-boot-init.c     |  105 +-
- drivers/video/fbdev/omap2/omapfb/omapfb-main.c     |    3 -
- drivers/video/fbdev/pvr2fb.c                       |   24 +-
- drivers/video/fbdev/pxa3xx-gcu.c                   |    5 +-
- drivers/video/fbdev/pxafb.c                        |   46 +-
- drivers/video/fbdev/s1d13xxxfb.c                   |    2 +
- drivers/video/fbdev/s3c-fb.c                       |   27 +-
- drivers/video/fbdev/savage/savagefb-i2c.c          |    2 +-
- drivers/video/fbdev/ssd1307fb.c                    |   12 +-
- drivers/video/fbdev/sunxvr1000.c                   |    7 +-
- drivers/video/fbdev/tdfxfb.c                       |   36 +-
- drivers/video/fbdev/udlfb.c                        |   46 +-
- drivers/video/fbdev/via/accel.c                    |   42 +-
- drivers/video/fbdev/via/hw.c                       |   25 +-
- drivers/video/fbdev/via/lcd.c                      |   15 +-
- drivers/video/fbdev/via/via_modesetting.c          |   11 +-
- drivers/video/fbdev/via/via_modesetting.h          |    1 +
- drivers/video/fbdev/via/viafbdev.c                 |  110 +-
- drivers/video/fbdev/via/viamode.c                  |   33 +-
- drivers/video/fbdev/vt8500lcdfb.c                  |    4 +-
- drivers/video/fbdev/xen-fbfront.c                  |    2 +-
- drivers/video/fbdev/xilinxfb.c                     |  502 ---------
- drivers/video/logo/Kconfig                         |   21 +-
- include/linux/console.h                            |    6 +
- include/linux/font.h                               |    5 +-
- include/linux/vgaarb.h                             |    5 -
- include/video/tdfx.h                               |    1 +
- lib/fonts/font.h                                   |   12 +
- lib/fonts/font_rotate.c                            |   39 +-
- lib/fonts/fonts.c                                  |   63 +-
- 62 files changed, 1362 insertions(+), 1878 deletions(-)
- create mode 100644 Documentation/fb/viafb.modelines
- delete mode 100644 drivers/video/fbdev/xilinxfb.c
+>-- 2.56.0
+>
