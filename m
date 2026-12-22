@@ -2,45 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05C4606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5577F606A334
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:26:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ky+aqWj8
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=boc4IA82
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2ECBA10E348;
-	Tue, 22 Dec 2026 08:23:19 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 724EB10E348
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:23:12 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1AD6140829;
- Tue, 22 Dec 2026 08:23:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C234F1F000D9;
- Tue, 22 Dec 2026 08:23:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797927792;
- bh=g+eEekkfGnFFGDIGBw3y8dElXNypVWiiJUzhq23jPIU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ky+aqWj8/HF5dbblJK7GcSRH5GcVSD4XcwATDva2fsm2Toq8tfWRIN2aQHT/Dnq+T
- w+jzsWgC7gtmS27yHr5OoxykqGd7ne7FdMNdRSoL5cB1qy5uDFT2de8WdcywMrP+Y2
- IS+wTCuZKc/DC18bHNafUFybm+KXQzyV7u9AKq71bkLppKao8syFc2VXT64ylwUCVe
- rJHsg4bqgAStPPTGMX65pVQjpdPlEw/YoN7S8beSTPfjXaAV0+CGE+Jm/ITCp6qMkd
- /aMpXdcIS0/c61g3N+MLL9uKki5cB2FV4Yaa2ByCTHtaiM6W42B83NQsXnDm2VWIGH
- v2l1ijDLU+0Yg==
-Message-ID: <sashiko-outbox-283974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 08/11] drm/tidss: Remove the global dispc_common_regmap
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
-References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
- <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B94E010E9A0;
+	Tue, 22 Dec 2026 08:26:11 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D11E910E9A0
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:26:04 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id DF6D14E41A84;
+ Tue, 22 Dec 2026 08:26:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id A5DA7602E5;
+ Tue, 22 Dec 2026 08:26:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 2D6C3103C1594; Tue, 22 Dec 2026 09:25:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797927961; h=from:subject:date:message-id:to:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=hj/xHtpdbkVJ3Pqzuh2tcdcOj7bi/LpgA3lNNQH73DY=;
+ b=boc4IA82h2RfRNQ7nSbcI96PjiCdgTDTPwB++r7Ksj58wz9EAgdbVg95cVkOtbNQTPt0hF
+ QtSjsrr5LRc/VCUjLIBT6tmqpCz/PZFkJfQQO4uP30o/kcFXEa5iS605iHnZ1RlTdGK8dq
+ JszC2zq0TJlSeNhk5CXHym3/v3AzqZW2OXgFoq/Dtz2zRsmIYdcRSCNVBr5QDLj/dR9oJd
+ +G6MeYNpCs5LGidweU9EgEuE37hnhBTczUdFJ4TewaEanyO0U544SGrmGLhHcpGC80n/cG
+ rAeidnlTtAF50XlzyMlx/wN31RmFij/tuWLHabSqlVItuEF15jp6GYinlYWP+A==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: tomi.valkeinen@ideasonboard.com, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+ louis.chauvet@bootlin.com, aesteve@redhat.com, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+In-Reply-To: <20261117184019.430513-1-andreas@kemnade.info>
+References: <20261117184019.430513-1-andreas@kemnade.info>
+Subject: Re: [PATCH] drm/omap: dss: simplify omapdss_device_init_output
+Message-Id: <179792795789.358863.4810384593202150164.b4-ty@b4>
+Date: Tue, 22 Dec 2026 09:25:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:23:11 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,66 +56,34 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/tidss: REG() macro depends on implicit magic-named local
-  variable dispc
---
 
-commit 3dfa0320fb8c324c8649e5d181b22c52218bd351
-Author: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+On Tue, 17 Nov 2026 19:40:19 +0100, Andreas Kemnade wrote:
+> During reviewing of a regression fix is that function, questionable
+> possibly unbalanced drm_bridge_put/get came to light. Sashiko
+> review pointed out that of_drm_get_bridge_by_endpoint() does not return
+> NULL, so the questionable code is simply unreachable and therefore does
+> at least not harm. Remove the dead code.
+> 
+> 
+> [...]
 
-drm/tidss: Remove the global dispc_common_regmap
+Applied, thanks!
 
-This commit removes the global dispc_common_regmap pointer and looks up
-common register offsets via dispc->feat->common_regs instead.
+[1/1] drm/omap: dss: simplify omapdss_device_init_output
+      commit: 2e44714e70a674321d6ed71267657ff27102d035
 
-> diff --git a/drivers/gpu/drm/tidss/tidss_dispc_regs.h b/drivers/gpu/drm/t=
-idss/tidss_dispc_regs.h
-> index 13ff00696c2e7..d0dfc3ad326cc 100644
-> --- a/drivers/gpu/drm/tidss/tidss_dispc_regs.h
-> +++ b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
-> @@ -47,12 +47,12 @@ enum dispc_common_regs {
->  };
-> =20
->  /*
-> - * dispc_common_regmap should be defined as const u16 * and pointing
-> - * to a valid dss common register map for the platform, before the
-> - * macros below can be used.
-> + * The offsets of the common registers differ between the DSS versions. =
-The
-> + * macros below look up the offset from the common register map, and the=
-y can
-> + * only be used where 'struct dispc_device *dispc' is in scope.
->   */
-> =20
-> -#define REG(r) (dispc_common_regmap[r ## _OFF])
-> +#define REG(r) (dispc->feat->common_regs[r ## _OFF])
+Best regards,
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-[Severity: Low]
-Should REG() avoid depending on a magic-named local variable dispc?
-Documentation/process/coding-style.rst warns against macros that rely on
-a local variable name in scope, and tidss_configure_oldi() already had to
-add a local dispc just to use DSS_SYSSTATUS.
 
-All common-register accessors (dispc_read(), dispc_write(), REG_GET(),
-REG_FLD_MOD()) already take a struct dispc_device * explicitly, so REG()
-ignores that argument and dereferences whatever dispc is in scope.  It
-also couples tidss_dispc_regs.h to struct dispc_device in tidss_dispc.c.
-
-Doing the common_regs lookup inside dispc_read() and dispc_write() and
-switching the readl_poll_timeout() user in tidss_dispc.c to
-read_poll_timeout() with dispc_read() would avoid this hidden dependency.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-beagley-ai=
--display-v8-0-fabb678aefee@ideasonboard.com?part=3D8
