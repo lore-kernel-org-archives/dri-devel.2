@@ -2,61 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F5A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1DB606A336
 	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IRLxnpvp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwZ1RmaA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D39710F14F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E99B910F141;
 	Wed, 23 Dec 2026 08:48:44 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8394910F097
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:31:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797993097; bh=VfNSiH3xnsgHlXh4GFB6CvSGBuwhJDQr+8SyBtm1reQ=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=IRLxnpvpfxoRC83V+0gIOG0zr7tznhO1FGkZl8hnrjKpEQynt+YdzIxl2wfkPs48e
- JRoCg11S3LD9GGJjGaDw+z0xJB11o1U4dImsFFbHjZ3xY0WCbIPV9qRkOD6U6E5sjd
- i8O5Z/E8iYOiGfNSLsd9XTIIjdgCibZUq/0OEH9c=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
- by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
- id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
-X-QQ-mid: xmsmtpt1797993094t3qanpoje
-Message-ID: <tencent_9580E947BE45606497CF5A823CF7B4977A0A@qq.com>
-X-QQ-XMAILINFO: NeB4qpUQ2BnRdGnBO9SuKHxQMDZyPcCCQxGXmpMmBfA9cKBI+bi2aLZzMzLRdi
- omuXNSxmv/IhkrqlY5xHJODt4r+RcoxkDLyeOBNItGRxlA0+j4SXsItnn3G2ELWoG35w+qxCDLs6
- oU8LZcOAHV2DP+4pnStPPzTjtSYx/H3lzJPMkzC+0CBoEGlrYKmm/w4cMJZrq3vxjoKzigHMZ8DQ
- 1neI5eBh7bhLJva+VgSWIQkDp/tiDP0TmG27xfBlzSEJGYDW5XQwJBkRxPZ9LUZn1juU3UvOfFRs
- v6LGx/qqExypHsiHnUVBlVPCZO4oSoeov+01T8dwY2jz3B8z+XfNW9lv38oidrXuNbuTd+DjJa3+
- 4E1RKx/zzvRYY6PxkhjSMQN8UkX6RLJtJdPMLSviODRLPV0YEGOc7/MMMboYLjdHTnFUNFz2VnX3
- c5i8XsrrN9pdih+f2R1qhxm8xz2EhaK1xT4ZpW3uvRBKdCK/v4BPOooo9w+6ESMbUfEV+jbYz0xM
- FYjgRqUM6LKwI7N1S2TbUHOURN8CNdy98oN+gZWpyyiuiJoefBw+N67tYMqZsseY5VPRZPqNX/76
- jk7l0POOtjNuSKgCzn+LzrYdPqdJr8MP2jOD88ZZ7X66iBisEBx7zEZXNY2OI/w5Jb9a6sFL4a1W
- 00I+gt8PYMv5nSW+4nhFyRiEO7sD9mLQYo9RcOzUzFmcsAj5bhGX9tFPWZjJfgnNJJjkZ7OTB6Dh
- pTZjIq3mgKTxh9+mz/S4RGWzgQpIA6DRnAYGBGJnR23oxH0H3ScrTn3WDhhf6pxEQp52CkfezJlD
- 2Iob6+zqAnObdGD+D/ZpN13sqpPHv7OfWlmGUuUV/75ACK0sxM9/dULd2okAokMBcAJ4CL1PX2v4
- TTZwFAhIOH04Od9kSuZ25LQTqTIFf02rO8Z35/MIzeXprtwsTS5A5lGchnJwAPg8+mmoTw6MMK13
- r2lzD9aZU8Kqg6cne2Y9jraEeQYK3zBGViMuXihu/7s6nZK7FN/30NXRZ4I5WDFLBoVJL9BDvFPS
- SZsU+jpckr+a+eawxkPXpBtYevbu2pTc2CvIcDg6hcs3PNDmZWyfeo/pcuZOkGVhH+qFuyRDGhKI
- ugEHLqrh2r02Z3d6EGR7aAzeHKnuSxuIBYHmhDyKoVftyFedzWImKz859Hk1x756VqR/VElP2BaP
- WKmYtNtmvls94hWCmCgAyZqK6Vnyljz/jqY/d3IQzPllcwNA==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
- brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
- dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH 4/6] gpio: waveshare-dsi: Power off the Freenove panel on
- shutdown
-Date: Wed, 23 Dec 2026 10:31:03 +0800
-X-OQ-MSGID: <20261223023105.694-4-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
+ [209.85.221.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0FD8A10E5C8
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:55:39 +0000 (UTC)
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4ecce8cff9aso863907f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:55:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797976537; x=1798581337; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tkvFewcXZxfhqoLO3PjtplPtR4j0nSx0LppTVLNCQp4=;
+ b=UwZ1RmaAQ5JHc9H5lab1AcgG2H1gBLapN7E8xOqHNHtwjjfUK3pYKhps5FPiYKAdAq
+ KqZSmurBZpugO3N/7EEXL06oBZP2dDNV2QCki7bafb6g1I7JpvjZLpRrtKJIEW1Q1Wq8
+ k4eYF1rE3ihbMceJ56HQSrqCr3G+uvAHGACGll2pwgTBGgjP7T249I6n181v+K0vCgAr
+ JWFiVDl2dEmwHQC00Fp8x+nNsEXxO26sGqD9+2feUK6rdPlM5viWsGNDeT8NsPWYYR07
+ H20+tNWozcunO5x0dwwYg4lCVD2oHWAUSlrAMIFbm7BCvAdFCBctsPpLEYmaPQuYaU4+
+ rOxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797976537; x=1798581337;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=tkvFewcXZxfhqoLO3PjtplPtR4j0nSx0LppTVLNCQp4=;
+ b=f9wjbft47uRwjeXSMp63512r78AzKhXX5TcEL8hFO+tkU/yDeHtKnBNjxDlwZYdFM8
+ odqX/9l6Cn89Y7wsMIfvXOvoSov3VhxuN7vj8dzNXxi5qrAujX2i9rjMotJQjIMVOh2r
+ K7q5KH2QHZLydjhUm8lNoJlbvPC3w9iYu/QHHHYFXMrzNPSyzF7HyCL82wik4Jg7dnuq
+ C9Kh/Y77OumA0dlH/6QQIrlZGxeUpDRa2p0WqEwOVLRAR/3iMs2n2uV3DA5GYqlL/UDd
+ nNT1Uth7vF1wxE0yX2rZFipNT6srZmPMlKYKuyb0qwCpAPYQ8XrSKtRXl3BEyhZjXtzX
+ Udgw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHAxAdJhLaNhbDMiDveV5sgnZI2JHvRGDkto4zKTgUzydSpLrMZ22PXCXPj9aDKzo4D51P+UNbe9Vw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHtgwH4Ndl/jvVvtk/b4WVJN7QNENzOEcj1PPCsypEtDOQusYUO
+ lps39shIrJ/p32QJQo+GbnNnXMnZDShHZQAtWIZm3KmxJ1LqgS33oe8=
+X-Gm-Gg: AZFdTZePvRmkspqjk+ZbEAK/oXqQIKeiSru71nG17OlEPGUf0ua3m5kJfGrF5AWJOos
+ SgCcIBhjQd5jzshx7/D5vd/g87nsnzchk6BKgwaaYAYMoKc9XouEex8eic5exL0KXMSu85X80w0
+ 1jS/YBEqFIar2njsV0omd4L0r+uBgIIPM6zsFRpwA3Yy/L2cab3PK3TwHUOYjyQPENNAKPHiup1
+ /889YlAuflQfOC+YkjJd6lIimS2UHFia9S/TQjLxoT143HzbGCHYprNv0n+fJUS85P377yZIbQx
+ f1KvwfFg3RmZY5u7US2E8t4JJeibajTCPvH+vkq5jIjnp6WGRqwvuXcyhbS1Vfds+gOd8Of87Ic
+ pPjMw2XRPSDJ25psKMl0Qn6A9JoVfsG1T8uK3rKl8NkLQLvH3VtYgllXxXm468CNzBKnSyOb2wk
+ ge6BSaGzichzzUUKDlhDlirCuVivLj/pKPXiCBRljW9pZPs/y2z1mCihZwd8l2/qQOpb7LjqyMZ
+ qXFKx1QOSUBtnqoJQFn/YooKOiyj/6+DAXn323nvi43yaw29Yvf+gsPq1ZRLVr1CLNNI+NTsmTV
+ TDoPbPP3pF7fmT7hVDyEm1hicvaRGXxuhTUg/RNzpEAsxEbatmqfZsv3TwctsR7rUW6yxHk8SEg
+ ohbzJiaZQX3MbHjyVel6u0BL+nUlZYNPSOY9uT76W/c2O9JdiwZqcnHOrQsWYuseihijRXpE3pX
+ q2tyh6Ji97U3WOUIYPHRVvaQwm6qSN7Kw=
+X-Received: by 2002:a05:6000:2003:b0:4e8:cea6:2451 with SMTP id
+ ffacd0b85a97d-4f00dbfd842mr6776464f8f.18.1797976536979; 
+ Tue, 22 Dec 2026 13:55:36 -0800 (PST)
+Received: from sulf.tail786eaf.ts.net
+ ([2a02:2455:84a1:4000:beb0:f7f8:dfbd:609e])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f0e76c8086sm5189479f8f.55.2026.12.22.13.55.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 13:55:36 -0800 (PST)
+From: Daniel Betz <dnlbtz@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Lukas Wunner <lukas@wunner.de>,
+ Theo Andersen Carton <andersen.theo@gmail.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: skip the suspend state guard for a
+ switcheroo-parked GPU
+Date: Tue, 22 Dec 2026 22:55:29 +0100
+Message-ID: <20261222215532.1231420-1-dnlbtz@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -72,74 +93,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Freenove panel MCU is not reset when the SoC reboots, so the panel
-supplies and the backlight stay on across a reboot. The Goodix touch
-controller shares the panel supply and is polled over the same I2C bus.
-If a reboot interrupts a transfer, the touch controller can hold SDA low,
-and the MCU driver then fails to probe on the next boot.
+amdgpu_pmops_suspend() refuses a suspend into another state than the
+previous one. Since commit e6d737e50a16 ("drm/amd: Apply the suspend
+state guard to dGPUs") it does so for every dGPU, also for one that
+vga_switcheroo has powered off. On a MacBookPro14,3, with the Radeon Pro
+560 switched off through apple-gmux and the panel on the Intel GPU, S3
+fails after an s2idle in the same boot:
 
-Power the outputs down in a shutdown handler, as the Raspberry Pi panel
-regulator drivers already do. Do this only for the Freenove variant;
-waveshare,dsi-touch-gpio is unchanged.
+  amdgpu 0000:01:00.0: [drm] *ERROR* Unsupported suspend state 3
+  amdgpu 0000:01:00.0: PM: pci_pm_suspend(): amdgpu_pmops_suspend [amdgpu] returns -22
+  PM: Some devices failed to suspend, or early wake event detected
 
-Signed-off-by: Zhentao Lin <173039613@qq.com>
+The guard is for a GPU whose S3 attempt failed: it does not come back
+from an s2idle that follows. A parked GPU is neither suspended nor
+resumed: amdgpu_device_prepare(), amdgpu_device_suspend() and
+amdgpu_device_resume() return early on DRM_SWITCH_POWER_OFF, and so does
+amdgpu_pmops_suspend_noirq() since commit eadb85cca111 ("drm/amdgpu:
+skip the noirq suspend reset for a switcheroo-parked GPU").
+
+Return early in amdgpu_pmops_suspend() too, before the guard. in_s0ix
+and in_s3 stay clear, so amdgpu_pmops_resume() returns early as well.
+last_suspend_state keeps its value: a GPU that is switched on again is
+still guarded by the state it was last suspended for.
+
+Tested on the MacBookPro14,3 with CachyOS's 7.4.0 and the Radeon
+switched off: s2idle, S3, s2idle and S3 in one boot, all suspended and
+resumed. Without the change the S3 after the first s2idle failed as
+above.
+
+Fixes: e6d737e50a16 ("drm/amd: Apply the suspend state guard to dGPUs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
 ---
- drivers/gpio/gpio-waveshare-dsi.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+amdgpu_pmops_freeze() has the same gap: with the GPU switched off, its
+reset fails with -EINVAL and the hibernation is aborted (seen on 7.3).
+That is not part of this patch, I have not tested a fix for it yet.
 
-diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-waveshare-dsi.c
-index fe082c155..6f93d79c8 100644
---- a/drivers/gpio/gpio-waveshare-dsi.c
-+++ b/drivers/gpio/gpio-waveshare-dsi.c
-@@ -35,6 +35,7 @@ enum {
- 
- struct waveshare_gpio_info {
- 	bool read_id;
-+	bool power_off_on_shutdown;
- 	unsigned int xfer_delay_us;
- };
- 
-@@ -232,8 +233,24 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	return PTR_ERR_OR_ZERO(bl);
- }
- 
-+static void waveshare_gpio_shutdown(struct i2c_client *i2c)
-+{
-+	struct waveshare_gpio *state = i2c_get_clientdata(i2c);
-+
-+	if (!state->info->power_off_on_shutdown)
-+		return;
-+
-+	guard(mutex)(&state->pwr_lock);
-+	state->poweron_state = 0;
-+
-+	waveshare_gpio_write(state, REG_PWM, 0);
-+	waveshare_gpio_write(state, REG_TP, 0);
-+	waveshare_gpio_write(state, REG_LCD, 0);
-+}
-+
- /* The Freenove MCU rejects repeated-start reads and needs >= 1 ms between transfers */
- static const struct waveshare_gpio_info freenove_panel_mcu_info = {
-+	.power_off_on_shutdown = true,
- 	.xfer_delay_us = 1000,
- };
- 
-@@ -254,6 +271,7 @@ static struct i2c_driver waveshare_gpio_regulator_driver = {
- 		.of_match_table = of_match_ptr(waveshare_gpio_dt_ids),
- 	},
- 	.probe = waveshare_gpio_probe,
-+	.shutdown = waveshare_gpio_shutdown,
- };
- 
- module_i2c_driver(waveshare_gpio_regulator_driver);
--- 
-2.56.1.windows.1
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb..30d253caa 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2665,6 +2665,13 @@ static int amdgpu_pmops_suspend(struct device *dev)
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct amdgpu_device *adev = drm_to_adev(drm_dev);
+ 
++	/*
++	 * A GPU parked by vga_switcheroo is not suspended at all, so the
++	 * state guard below must not refuse the system suspend for it.
++	 */
++	if (drm_dev->switch_power_state == DRM_SWITCH_POWER_OFF)
++		return 0;
++
+ #if IS_ENABLED(CONFIG_SUSPEND)
+ 	/*
+ 	 * Don't allow going deep first time followed by s2idle the next time.
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
