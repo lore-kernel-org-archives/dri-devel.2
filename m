@@ -2,44 +2,155 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0390F606A333
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21F8606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbYTJmy0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=icVD6lAr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DCBB10FB00;
-	Tue, 22 Dec 2026 14:05:43 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B968710FB00
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:05:37 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5D1DD415BF;
- Tue, 22 Dec 2026 14:05:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2492C1F000D9;
- Tue, 22 Dec 2026 14:05:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797948337;
- bh=Yy9jKs7ioncHbetg9tIDmz/r/k8RKTIYXv+/hEVepWM=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=KbYTJmy02FjfHAIlFa9D97hPpLVHNzKEuNJz+lBnLjwGHN5H4r/CFnXKGnzCz8Xk7
- hGgTu5EE1oZrmEdQEXRQIh8XwHVCZ4+a1fet3HELZVOTwlIJnyM1lxcwbQB0isfTBr
- 0fHx3A/sihANlLzLCmccgIAKpJi7A4KNFOQopAj92nN6E6guyKVK3Fi9bcDOTlnJt0
- +MMt9o8FiFHzPqeY66ekCKIu19iDqzKeZAMsjZAmgfLtu625Y8rqM9fD1aubQ8tZlq
- xVEgFMftiRbTcDEtv2AWb/EmyoHXxB4EwE8h8aBAijRfaS5khgCHr64SVGyG4VtDcK
- x5bJSmdi4GBsw==
-Message-ID: <sashiko-outbox-284442@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 05/08] accel: rocket: Keep the IOMMU domain attached
- across jobs
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222134433.120031-6-midgy971@gmail.com>
-References: <20261222134433.120031-1-midgy971@gmail.com>
- <20261222134433.120031-6-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4570010E585;
+	Tue, 22 Dec 2026 14:25:58 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010067.outbound.protection.outlook.com [52.101.85.67])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0009B10E585
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:25:51 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZATq8/IHamCXDsUoNgldXUFGeKw5IADpAlvEkE89NbDtfr3WKNxYMMX8kSYC6B7k0j+BKPiEBYZXGfgayCXU7iSdnfACPpHFNyNiuhPbEO165SOAtiCEQpvhHHV61op9Qvgnp0OfoExHCyqaJnP/32lYlqxqoN+1g3JbpZgWk69glTr4EG1gS+nr/+hqacvQV+T0iLHxvxPsMc2wAw18wvCNjKGO/9uY08T10SswQR5V1mXuO+5acJvumOj1PVqfZafqFMUpoTRUQwHck/jIs8S/V7+ljCETDioMAMhnvm8QDQP98eDH8PBmDwm8SOzvLCRyCxRfSp0ct0VOxRaFpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8aaY2tqn/NbEophnWqU6tGrU7DLZ9IpPvlsEpLASA7k=;
+ b=V8RbzQe/HgyPuAeY1hL+GyNyaHleF37N/22UmozcA0v6XVZoCLbiCIl7a6QTjEQ8d9Oj88Jqt8BRloyUvXFNCYnLwxW0PgGRbB/EKyIx/nfeGX6xRt185dagVxnMiNMitd0uF1FXszawXJzcA/gMClMX/eD/ZcLw7bi8XEbslUQ6aCbRvAs0jAEHpc61TpbFoS7nusKNYjwqU4rUcT8b+BObTVn126JuA2N/T/mUOWIsIJK7Gu4cmjZ697mAij+3MzP1yiCUPFITOQkvwTKI0vZ4Cb35j7aeBZ5/rlginfjoATpNZTq/PZQYDHMvZnpGSH1L25WPZxqvpH1X1+EnmA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8aaY2tqn/NbEophnWqU6tGrU7DLZ9IpPvlsEpLASA7k=;
+ b=icVD6lArYvF8g9syrqoKsMwfqjtOqcrERbu7BWJkp1R4qRKJftDO6j6iAW5AAVYGlnAZ40XJFdXOAVEp31W8ZtAXMzZolKr9brFsvw4lao5+sd/u9peLV9EGihgFqEIlOzFyHZLSybmp/OW8Ear9PbTZpaLiym/kp1xjGZKjgoE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH0PR12MB7837.namprd12.prod.outlook.com
+ (2603:10b6:510:282::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 14:25:41 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 14:25:41 +0000
+Message-ID: <7d0f2132-3a96-489b-9f72-75fdbb8ae631@amd.com>
+Date: Wed, 23 Dec 2026 01:25:29 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+ <20261221151744.GD130723@nvidia.com>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261221151744.GD130723@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0146.ausprd01.prod.outlook.com
+ (2603:10c6:10:1ba::7) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:05:36 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH0PR12MB7837:EE_
+X-MS-Office365-Filtering-Correlation-Id: b43b77db-8ccb-413a-399d-08df603774fc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|7416014|376014|23010399003|1800799024|18002099003|22082099003|10067099003|261009223027099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261022075727099003|261026121527099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: ffB73hU2raoj//3UL5n9napIS4rnPDKNPO75YFF1MT4qL7u8t0+uz6slVaf0+Bfc7dHScI3Y90Xd3pzi60KWrnzfPG2T6sirRgkgmY6bCzsEWhJKXPZze+Z+6gDWJVU1od6NGn1iuCsRap12AiBN53dgkxGEA11qt2px49JSi0zN+I0GmT6T1meymutcPuQkVWAqajRFsYn41SnTX6WGqr5v6hQCtZcXzMm5Xrxe83GDSV//FMFnYOYWGgP2MTXXaRPJGYTYFwPJlBstP3REGtuSZ+09y9YH6MOQ7KxbEbjeB37kKyv4SYyD51mSZqYT3q2Uq0aA51kuLz7fafT57sX9c+U9v2nfgLr/LqT5asFfXCuP1w4X4UR5PGqbSTQMKciVporlHZWIgJGZu9hhiKv/yETRznWNrsmGI5eHJ/kF/xJaEedOwQHL9GZqEPvoe0JBr6+Q/Z7+URx9hkdHyxTy+0oq4+Ezc6WvUHEyyxej85FrVzdD0oUeXBty7CJkD1SitHTBk2h4p3Tt90qTFQygRk61SJXrig3YDtc8cwCt5cb+TYu5irUxcgYYfVblPIKVpJkcTgDWY0OHjelCeAEFl7AoYteNV/DJu5iWfy5Qane7bWpOMRSy/Bz2aY8Cz48cAuJr1c810JvPt9F1x903sHy7LKASG/b4TlRtzzg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261022075727099003)(261026121527099003)(11063799006)(56012099006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dHlxQlNXRFlkbDYzSS85dlRrQTZ1eEVVYmFrbWptMGZweXpUTG40NEFVY1Fx?=
+ =?utf-8?B?SnF1NUVuN3JOUHc3YXhBZmRZZEtTV3FFaXZMMHhhK0FtcWRJeUNoUW0zNXNv?=
+ =?utf-8?B?RGdjZDJGRmZ2d0MwOExZWEZSUjcrSjUyLy9pWjFndmtTamh1cW13bEpucWRu?=
+ =?utf-8?B?eHdhTzhwMTNZeElHN3huemlaSlFpZ0JEU3lYSG5QZmFzZFRVN2VwSUNtSDdR?=
+ =?utf-8?B?NCtwMWZhNEVKWXB1Y0tsZTZHOWRKeENCZ0pnQjh2OTAvcEQ0czk3NFJJaUVU?=
+ =?utf-8?B?b2ZjTm1EQURoekpOTTlaWGgwSGdaQmxYTXIrd1VFdnJ2TnUxUjVtRzdXdWdw?=
+ =?utf-8?B?VXBvNHBjVEhLazZwbm9NV3NYd1ZLVDc2Um1YaytabzErYUJmVFBIazlIMVQv?=
+ =?utf-8?B?OVRsdVhMZGJUSk5GQzl2K1IxYWtPVjJqZGZHc2w3U0RZRjFwOFBCbkpTSHRh?=
+ =?utf-8?B?T3EyblE4ZmRTSVVDVGpkUzF5T0dDMzV3Tm03WUd0R210WkFPbDdVV0hUTEZC?=
+ =?utf-8?B?N3AwNEFCQzd6cWt4cnllV0xnMWk4K25PSG8vbDAyQlM1bkkzcm4zN0VDRWIy?=
+ =?utf-8?B?SkZwT3pDSktIQ2ZDa21XbGxNNHAvWWs4ckJYbEM0Yk5tV3RrRnZkS01sZHFM?=
+ =?utf-8?B?U3pnZm9PdlR5QWZDRGxER1hCamdUaDJjT0VpaXdzNkNkbFVKTllOdUNUWTkw?=
+ =?utf-8?B?cWxlbVhna2I2TXZtQ3l4RGN0Z2RqNkpSUnJuU2VQb1BXc0E1c0RhMVk4Y01R?=
+ =?utf-8?B?cnVwSW12d1lIRXVWaldxOW9GL24zd25lU3BtOWJjYUpjdFdZYy90eTF5VU1E?=
+ =?utf-8?B?T0hJVmFRYU9sKzV0WkVNQzRMRWNrMWRIcFRuOUVmKy94UjFsWU9iREpHR0Zo?=
+ =?utf-8?B?SXJBQTN0NS9jK2tDUExZMXJlYUl3NE9jOEJLV28xSWxWVHlvZEZMSUxnZE84?=
+ =?utf-8?B?dlZ1V2YrRWx3U0NwZmJCeU44dnZKcWJQQUwrY1k1NjdmbjVOSG1XOXFxdEVs?=
+ =?utf-8?B?V0F4MWJJam00RFNSRUkvYzgrVm9OdG13NE1LSHg1VzduSTk5OWJ6djVyYWdv?=
+ =?utf-8?B?NnJ5WG9hbUdtQURkNjFaNFN2aC9xUHBsTk1PTjh6WW9HcVlpV2tkQmY0cGVM?=
+ =?utf-8?B?dkZRcnFWV0lwKzBMOGF0VnJxcUJWdzU5STVTQzU0ajVzaCttWGZsVXVYVERV?=
+ =?utf-8?B?TCtJWi81U3Vlc2NUT0ZuWnJsVnFKUGk0bW56UnlQSFA0c2JEcjRoRnVPSEZL?=
+ =?utf-8?B?aUkyVm8wU1IyMWtFNFM2RFc3YVQ2c1lQc1VpeGZSc0N5NHVvWGZSTllzYnI4?=
+ =?utf-8?B?eExMYVB6WTgzSTVzbkQrZHhqampRT216WXgwK2htdjh2RmlmMWNLT3dMeW0z?=
+ =?utf-8?B?Q0I0RWNhaWRIZ3dGckN6MFBObmQxSnVURmtGa1hLbTgydDZudFp5TVVnL09I?=
+ =?utf-8?B?YThycVdrWFFhUm1WRG1uSW0zZ05QTU1WdE5oWGc5aWt3K0Z2OWdNbUpvRjJm?=
+ =?utf-8?B?Q2VkR2JndUpXMGQ5Q1BBeUlDd2h4L3VXRGJ0ZXh4ZGxoNTFXVHl4NWkwbTJ2?=
+ =?utf-8?B?TW5lejFOc3BzMm92czJiT2c0enkrNFdhbittdFFvUlNnZnBKYnFwd2kwRGl6?=
+ =?utf-8?B?a3BxN3hjN21DeVFLZnpCTU10NlN4bUt2cVhkNVNkRzJzUXRyZ24zbTd1cVdy?=
+ =?utf-8?B?bEJ6eEp3cjVMS3NiQjlqR1hSTDA2ZFgwWmRWb20yQ2VoVVF2S21vRGFMME82?=
+ =?utf-8?B?REdFdDFTbDdsNXpwUkRYNVFWdFAwQnlZczhXVWpTeHYyMWdqTElrRVNNK3BZ?=
+ =?utf-8?B?ekJuRDZ6aVJrUlBydk84WVI3aVFreWNDd2ZwanFFeVY5NUE3akJIT3M1aDZZ?=
+ =?utf-8?B?UDJGNDN1U05mUUY1NWRRUEQ1QnB6eXl6b01BZzRnbDc4YUFQOE9pWG41V1Vo?=
+ =?utf-8?B?d3BFd0VXMEUvSFN1TWRiYUU0NW1xWWRjemFOUFNNV0wrS3RRMmowemRtS3Bq?=
+ =?utf-8?B?ZUxXSkFNNmo0ZEU1aU9XL0F0UEdUeEFKMWVNSjZxcTF6RnFaNU1LS2doQ0Fo?=
+ =?utf-8?B?ZjY4MlYzV2lOTzI3U2hzN1hEOHRrZ0Vnek5wTExPTWVpa0tYNzF2dmgvZlZ3?=
+ =?utf-8?B?R0hobjAzV0l1bUZiRTM4VmZieUtQb3V0YkFxRmtNSkdLWnRFWDg4MW1nZmd6?=
+ =?utf-8?B?aFViWUsyMnp4Z1RERkg0TStSbXVYb3A2YnFiTHRlR2lFSjFIY0VudlNGOFVi?=
+ =?utf-8?B?dzJnMVBCWHdHeXFVZmlMNVJ5b3ZobjY4SlkrWUtRdDg5NkVwU25kUnRGaDFa?=
+ =?utf-8?B?NlpJbkhKWGFFZXliVkZtUXEyUVFEcmk4c0QzV010MDNFNGtERE9iUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b43b77db-8ccb-413a-399d-08df603774fc
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:25:41.4886 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kd/v6R7oYxL0aj06zDbExkuZBh5AnXnF7/NBzaq9xYwsKX4lee63P+Sg8XceVsXmgeosTiePOJHZptWc4Vcn5w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7837
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,344 +161,51 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] accel/rocket: unmasked level-triggered IRQ storm in
-  rocket_job_irq_handler()
-- [Medium] accel/rocket: mis-split VM-caching hunks break bisect and
-  commit log
-- [Medium] accel/rocket: unpowered PC MMIO writes and reset in
-  rocket_core_fini()
-- [Medium] accel/rocket: rocket_core_fini() leaks in-flight job PM ref
-  and fence
-- [Medium] accel/rocket: rocket_core_fini() races shared IRQ during
-  reset/teardown
-- [Medium] accel/rocket: rocket_core_detach_vm() wakes suspended cores
-  under locks
-- [Medium] accel/rocket: per-page IRQ-off IOTLB shootdowns under
-  reset_lock on map/unmap
-- [Medium] accel/rocket: rocket_core_fini() destroys scheduler before
-  IRQ sync
-- [Medium] accel/rocket: rocket_core_detach_vm() bypasses PM sync when
-  pm_held is false
-- [Low] accel/rocket: pm_runtime_put_sync() called before disabling
-  autosuspend
---
+On 22/12/26 02:17, Jason Gunthorpe wrote:
+> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+>> I'd add that there are two distinct cases for zeroing 1) hiding
+>> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+>> really work but everyone knows to not trust __GFP_ZERO so we have
+>> memset(0) right after conversions all over the place.
+> 
+> What? That's not true at all. GFP_ZERO works in the kernel.
 
-commit b6b5fda59fbcc3ad4edd1550c8eb118ff736f341
-Author: Midgy BALON <midgy971@gmail.com>
+I meant if memory was allocated with GFP_ZERO and then immediately converted - it did not remain zeroed.
 
-accel: rocket: Keep the IOMMU domain attached across jobs
+So AI points at things like this:
+https://github.com/AMDESE/linux-kvm/blob/0f8396f89032bfd3f9f9965bf16c7bc724508437/arch/x86/hyperv/hv_init.c#L160
 
-This commit caches the attached rocket_vm on each core across jobs instead
-of detaching the IOMMU domain on every job completion, adding
-rocket_core_detach_vm() and reworking rocket_core_fini() to quiesce the
-core and detach the cached VM during teardown.
+So GFP_ZERO does work, just useless in this situation.
 
-> All accesses to core->attached_vm (job run, reset, core fini,
-> postclose) are serialized with a new per-core vm_lock, so concurrent
-> fd close and job submission cannot double-put the VM.
-> rocket_postclose() detaches the closing fd's VM from any core still
-> holding it -- unless a job is in flight on that core, in which case
-> the detach is deferred (the next job or reset switches VMs anyway), so
-> we never detach mid-DMA.
+> When we have an proper allocator API For shared memory places will use
+> it with GFP_ZERO and it better return 0'd memory back. We can hide any
+> arch optimizations here about how many zeroings are required inside
+> the allocation. For now we should zero during allocation and zero
 
-[Severity: Medium]
-Were the struct rocket_core fields (attached_vm, vm_lock), the
-rocket_core_detach_vm() declaration, and the rocket_postclose() detach loop
-accidentally committed in commit "accel: rocket: Add RK3568 SoC support"
-instead of this commit?
+True.
 
-As split, commit "accel: rocket: Add RK3568 SoC support" fails to compile
-because rdev->reset_lock is not added until commit "accel: rocket: Reset the
-NPU before detaching the IOMMU on timeout", and that commit fails to link
-because rocket_core_detach_vm() is not defined until this commit, breaking
-bisectability across the series.  Moving those hunks into this commit would
-also align the diff with the commit message.
+> after set_memory_decrypted in common code.
 
-> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/ro=
-cket_core.c
-> index 1d96db868c6e6..a932c3e1fd398 100644
-> --- a/drivers/accel/rocket/rocket_core.c
-> +++ b/drivers/accel/rocket/rocket_core.c
+Only if GFP_ZERO.
 
-[ ... ]
+> Does TDX require zeroing
+> after set_memory_encrypted too? Or is it safe to read from that kind
+> of memory?>
+> DMA API as well, I didn't look at what Catalin was pointing at, but
+> the end result better be that GFP_ZERO to the DMA API gives back
+> zero'd memory too.
+> 
+> Jason
 
-> @@ -98,13 +100,75 @@ int rocket_core_init(struct rocket_core *core)
->  	return 0;
->  }
-> =20
-> +/* Caller must hold core->vm_lock. */
-> +void rocket_core_detach_vm(struct rocket_core *core)
-> +{
-> +	struct rocket_vm *vm =3D core->attached_vm;
-> +	bool pm_held =3D false;
-> +
-> +	if (!vm)
-> +		return;
-> +
-> +	/*
-> +	 * Serialize with rk_iommu_resume()/rk_iommu_enable(), which run as
-> +	 * part of core->dev's runtime resume chain and dereference the
-> +	 * attached domain: wait for any in-progress resume to finish before
-> +	 * detaching and dropping the VM reference, or the domain could be
-> +	 * freed while the IOMMU is still reading it.
-> +	 */
-> +	pm_held =3D pm_runtime_enabled(core->dev) &&
-> +		  pm_runtime_resume_and_get(core->dev) =3D=3D 0;
-> +
-> +	iommu_detach_group(NULL, core->iommu_group);
-> +
-> +	if (pm_held)
-> +		pm_runtime_put_autosuspend(core->dev);
-> +
-> +	rocket_vm_put(vm);
-> +	core->attached_vm =3D NULL;
-> +}
+-- 
+Alexey
 
-[Severity: Medium]
-Does rocket_core_detach_vm() needlessly power on already runtime-suspended
-cores while holding rdev->reset_lock and core->vm_lock?
-
-When an idle client closes its fd after the 50 ms autosuspend delay,
-rocket_postclose() holds the device-wide rdev->reset_lock across all cores
-and calls rocket_core_detach_vm().  pm_runtime_resume_and_get() wakes each
-suspended core and IOMMU (running rk_iommu_enable() on the dying domain),
-only for rk_iommu_identity_attach() to immediately run rk_iommu_disable()
-because the IOMMU is now active, and pm_runtime_put_autosuspend() then keeps
-each core awake for another 50 ms while blocking other clients' BO map/unmap
-ioctls on rdev->reset_lock.
-
-[Severity: Medium]
-Can rocket_core_detach_vm() free vm->domain while rk_iommu_enable() is still
-reading it when pm_held is false?
-
-During system sleep, both rocket_pm_ops and rk_iommu_pm_ops use
-pm_runtime_force_suspend()/pm_runtime_force_resume().  If needs_force_resume
-is set (for example, power/control is "on" or suspend catches a non-zero
-usage_count), dpm_resume() runs pm_runtime_force_resume(iommu->dev) while
-runtime PM is still disabled on both devices, and non-freezable workqueues
-such as core->sched.submit_wq or delayed_fput_work can concurrently call
-rocket_core_detach_vm():
-
-CPU0 (dpm_resume)                     CPU1 (sched->submit_wq)
-pm_runtime_force_resume(iommu->dev)
-  rk_iommu_resume()
-    rk_iommu_enable()
-      rk_domain =3D to_rk_domain(...)
-                                      rocket_job_run()
-                                        rocket_core_detach_vm()
-                                          pm_runtime_enabled() -> false
-                                          iommu_detach_group(...)
-                                          rocket_vm_put(vm)
-                                            rk_iommu_domain_free()
-      read rk_domain->dt_dma  <-- use-after-free
-
-Because pm_runtime_enabled(core->dev) is false (or if core->dev has a prior
-runtime_error), rocket_core_detach_vm() skips runtime PM serialization and
-proceeds to detach and put the last VM reference, freeing rk_domain while
-rk_iommu_enable() dereferences rk_domain->dt_dma.
-
-> +
->  void rocket_core_fini(struct rocket_core *core)
->  {
-> +	bool pm_held;
-> +
-> +	/*
-> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
-> +	 * job can no longer touch the (about to be detached) domain.
-> +	 */
-> +	rocket_job_fini(core);
-
-[Severity: Medium]
-Does calling rocket_job_fini() before masking interrupts and calling
-synchronize_irq() race with rocket_job_handle_irq() signaling done_fence?
-
-rocket_job_init() lets drm_sched_init() allocate a private submit_wq, which
-drm_sched_fini() destroys immediately after drm_sched_wqueue_stop().  If an
-in-flight job finishes on another CPU during device unbind:
-
-CPU0 (IRQ thread)                     CPU1 (rocket_remove)
-rocket_job_handle_irq()
-  dma_fence_signal(...)
-    drm_sched_run_free_queue()
-      if (!drm_sched_is_stopped())
-                                      rocket_job_fini()
-                                        drm_sched_fini()
-                                          drm_sched_wqueue_stop()
-                                          destroy_workqueue(submit_wq)
-      queue_work(submit_wq, ...)  <-- use-after-free / NULL deref
-
-In addition, for a multi-task job where core->in_flight_job is still set,
-rocket_job_handle_irq() can call rocket_job_hw_submit() after
-rocket_job_fini() and after INTERRUPT_MASK is cleared, re-enabling
-interrupts and starting another task mid-teardown.  Stopping submission and
-timeout work first, quiescing IRQs and hardware, and calling drm_sched_fini=
-()
-afterward would avoid both races.
-
-> +	/*
-> +	 * Quiesce the core under the reset lock so no BO map/unmap can race
-> +	 * the reset, then detach under the VM lock.  Take a runtime PM
-> +	 * reference first (which also resumes the IOMMU through the device
-> +	 * link), synchronize the IRQ, and put the reference synchronously so
-> +	 * the clocks are really off before pm_runtime_disable().  The IRQ is
-> +	 * not disabled here: the line is shared between cores and that would
-> +	 * unbalance the disable count for the next user.
-> +	 */
-> +	pm_held =3D pm_runtime_enabled(core->dev) &&
-> +		  pm_runtime_resume_and_get(core->dev) =3D=3D 0;
-> +
-> +	/* Mask and clear the NPU interrupts so no IRQ fires mid-teardown. */
-> +	scoped_guard(mutex, &core->job_lock) {
-> +		rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
-> +		rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
-> +	}
-> +	synchronize_irq(core->irq);
-> +	scoped_guard(mutex, &core->rdev->reset_lock) {
-> +		rocket_core_reset(core);
-> +	}
-
-[Severity: Medium]
-Can these rocket_pc_writel() calls and rocket_core_reset() access an
-unpowered core when pm_held is false?
-
-In rocket_core_init(), if pm_runtime_resume_and_get(dev) fails, the error
-path immediately calls rocket_core_fini(core) with the power domain off and
-clocks gated; pm_held is then false, yet rocket_core_fini() still writes
-INTERRUPT_MASK and INTERRUPT_CLEAR in core->pc_iomem.  As noted in
-rocket_job_irq_handler(), accessing the power-gated PC register window
-triggers an external abort.
-
-[Severity: Medium]
-Does rocket_core_fini() leak the in-flight job's runtime PM reference and
-leave done_fence unsignaled if a core is unbound while a job is running?
-
-Unlike rocket_reset(), rocket_core_fini() masks interrupts and resets the
-core without clearing core->in_flight_job, signaling done_fence, or dropping
-the job's runtime PM reference.  Because rocket_sched_ops has no cancel_job
-callback, core->sched.credit_count also remains non-zero, causing
-rocket_device_runtime_suspend() to return -EBUSY and leaving all four core
-clocks enabled across pm_runtime_disable(), while fence waiters stall and
-the job's BO and VM references leak.
-
-[Severity: Medium]
-Can a shared interrupt on core->irq still read PC registers mid-reset or
-wake rocket_job_handle_irq() after synchronize_irq() returns?
-
-On RK3588, core->irq is shared with the companion rknn_mmu_N IOMMU, and
-rocket_job_irq_handler() relies on core->reset.pending and
-pm_runtime_active() to avoid touching PC registers.  Here runtime PM is
-active, core->reset.pending is never set, OPERATION_ENABLE is not cleared,
-and synchronize_irq() runs before rocket_core_reset():
-
-CPU0 (rocket_remove)                  CPU1 (<hardirq> / IRQ thread)
-rocket_core_fini()
-  write INTERRUPT_MASK =3D 0
-  write INTERRUPT_CLEAR
-  synchronize_irq()
-  rocket_core_reset()
-    assert srst_a / srst_h
-                                      <hardirq> rocket_job_irq_handler()
-                                        reset.pending =3D=3D 0, pm active
-                                        rocket_pc_readl(...)  <-- mid-reset
-                                        return IRQ_WAKE_THREAD
-                                      rocket_job_handle_irq()
-                                        rocket_job_hw_submit()
-  rocket_core_detach_vm()  <-- DMA active
-
-A shared IOMMU interrupt during the reset pulse reads INTERRUPT_RAW_STATUS
-while srst_a/srst_h are asserted, and if an in-flight task completed before
-reset, it can wake rocket_job_handle_irq() to resubmit the next task while
-the IOMMU is being detached.
-
-> +	scoped_guard(mutex, &core->vm_lock) {
-> +		rocket_core_detach_vm(core);
-> +	}
-> +	if (pm_held)
-> +		pm_runtime_put_sync(core->dev);
-> +
->  	pm_runtime_dont_use_autosuspend(core->dev);
->  	pm_runtime_disable(core->dev);
-
-[Severity: Low]
-Can pm_runtime_put_sync() fail to suspend the core synchronously before
-pm_runtime_disable() because autosuspend is still enabled?
-
-pm_runtime_put_sync() calls rpm_idle() -> rpm_suspend(..., RPM_AUTO), so
-while use_autosuspend is true and last_busy is fresh, it drops usage_count
-to 0 and arms suspend_timer instead of suspending:
-
-CPU0 (rocket_core_fini)               <hardirq>
-pm_runtime_put_sync()
-  arms suspend_timer
-                                      pm_suspend_timer_fn()
-                                        queues RPM_REQ_AUTOSUSPEND
-pm_runtime_dont_use_autosuspend()
-  rpm_idle() -> -EAGAIN
-pm_runtime_disable()
-  __pm_runtime_barrier()
-    cancels work  <-- clocks stay on
-
-If the timer expires in that window, pm_runtime_dont_use_autosuspend() bails
-out with -EAGAIN and pm_runtime_disable() cancels the queued work, leaving
-all four clocks prepared and enabled when devres releases them.  Calling
-pm_runtime_dont_use_autosuspend() before pm_runtime_put_sync() (or using
-pm_runtime_put_sync_suspend()) avoids the race.
-
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 3192356d8ffaf..8fa7f844cceab 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-
-[ ... ]
-
-> @@ -398,7 +414,6 @@ static void rocket_job_handle_irq(struct rocket_core =
-*core)
->  				return;
->  			}
-> =20
-> -			iommu_detach_group(NULL, core->iommu_group);
->  			dma_fence_signal(core->in_flight_job->done_fence);
->  			pm_runtime_put_autosuspend(core->dev);
->  			core->in_flight_job =3D NULL;
-
-[Severity: Medium]
-Does keeping the IOMMU domain attached here cause per-page IRQ-off IOTLB
-shootdowns under rdev->reset_lock during BO unmap and fd close?
-
-In drm_file_free(), drm_gem_release() runs before rocket_postclose(), so
-every client BO is unmapped while the cores that ran jobs are still in
-rk_domain->iommus and runtime-active for the 50 ms autosuspend window.
-rocket_gem_bo_free() holds device-wide rdev->reset_lock across
-iommu_unmap(), where rk_iommu_zap_iova() disables local IRQs and writes
-RK_MMU_ZAP_ONE_LINE per 4 KiB page across every attached active MMU block
-(up to four on RK3588), stalling other clients' BO map/unmap operations
-right before rocket_postclose() detaches the domain anyway.
-
-[Severity: High]
-Can a level-triggered interrupt storm livelock the CPU on every job
-completion since commit "accel: rocket: Reset the NPU before detaching the
-IOMMU on timeout" moved the INTERRUPT_MASK clear from
-rocket_job_irq_handler() into rocket_job_handle_irq()?
-
-On RK3588, the NPU core interrupts are IRQ_TYPE_LEVEL_HIGH, and
-rocket_job_init() requests core->irq with IRQF_SHARED without IRQF_ONESHOT.
-Because rocket_job_irq_handler() now returns IRQ_WAKE_THREAD without masking
-or clearing the hardware interrupt, the GIC immediately re-triggers the
-hardirq in a tight loop, starving rocket_job_irq_handler_thread() whenever
-the thread runs on the interrupted CPU or waits on core->job_lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222134433.1200=
-31-1-midgy971@gmail.com?part=3D5
