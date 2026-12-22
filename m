@@ -2,80 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C715606A68D
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25D6606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwgX2Gen
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=lwdjdBga
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7512310E4AB;
-	Tue, 22 Dec 2026 11:39:28 +0000 (UTC)
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
- [209.85.216.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B17610E4AB
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 11:39:21 +0000 (UTC)
-Received: by mail-pj1-f43.google.com with SMTP id
- 98e67ed59e1d1-3bb719a2acdso394343a91.1
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:39:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797939561; x=1798544361; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=7pUxb1CKZHYDGmgG7agXlZB3uUI7ridU89OefLSCVOM=;
- b=nwgX2GenUeMpltEPazoq3IR3nUZyKbuAEsHceoIL0tu6UIcJeX/VSGr28oFA8OmSEb
- +/9REuyWjhjh7yYm9RTDyym8gid9wSqYMoSB2DrwiWLM6kddMjIGHLJ6S2+CilyUMylL
- H0yXzJ7W7IXpZtEZ0aavb8+6NGWYkH/5xDkjqPDOmfG5PTBecMGrx5q12KDkq7O9qehr
- KrG087L0v7WSR6c6NiLyZVRHhSlVHJwa41q7KkiLa7fS35c1eYoWM8XkEVH0xhQzd/Xe
- geD3nnv4WDvV5ecPGXJg2qoSTFVAA/gAomVPxgkRItwVyN4Px5qPQIkf+oBzsm+gRnvX
- 9voA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797939561; x=1798544361;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=7pUxb1CKZHYDGmgG7agXlZB3uUI7ridU89OefLSCVOM=;
- b=OnIHX1a2b6rFb3NnqwmfKcNcCge1psNpZ+EJaPv/zcFh08WoCSemN59OEZaUzKToNY
- FIrPscHY9qYKCjyEjTJxm8JEWFCwcv4bUrhVUZvXi06VuQt3isQygaC2JQ89gG7CpjVK
- w7+bhPhNmvxvkJ5kypFlYbh1bIRF8hJ+K2goXuWmVKhmebXcxcEAa9npcjusSG2K35c2
- k+JWgrZcUPjqsKmkuw+j+wwDsgoA7rnfNhPoYxCfXw7ZYs5Sw++YOiLE2ERUt7h5zAIz
- p6AX0XZoxQE5NpWiGE46vDI8o9lcRzPVtQ0S+f2UnSYrJkDZkSukUc9pocxfi97jkEED
- 19WQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHOj7SWQcasut47pMK9n5IIFVtkR13zr0cFVC8wlJUFiZ7DqSahM5QJYpOUyrR52fP/QPU43nRnR4c=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHw1YRqyhkQh4NVocp/s7g2eNZO6V5eP99TTHlQxx3wqyCKNoL2
- XsKS+9XjS/mMlkqvFuegOa7Bbp3JowreW9w86l+fS9WUFOWY5cM0bA8=
-X-Gm-Gg: AZFdTZdRK0iclNtpHhoDdWu/i0kphE1EICkdqW/lggScCnSyE1RLl7ljNcTQk9E1Pxu
- Qxso+zzBIeARa6njUavj+1xmnDnNDs3e6h3O6a3vWmk1XW2SZnZUjDlhZ0uI0RECinvx8SGTvdT
- Orq6EJ60KBXO1DMBMny6JGhDCAfcyh126I/eUcTOyRriDsTdbC+ztMDDzYFsl1/XysauJ3OteHG
- dmV2YcNzKwekL3l0CGUMvBGAcXNkXEmaKbmBEsWgDj/SBKjnK9U0UPqqsyuvKunaDUj1SYGWWLa
- U8c6Lc4EFrqTOwJLrczx/xFLFc7OxEljJVYTZe9WoYfZjPM3CmW/YMcKRjA4CZRWTQGZmSYgxLN
- nt1bPVt/KhhvRNjTUWSQRBLh4cNRWwDhCO22r5usrBeTBUiEy1VT6KLawkxhocZ+uGAflRfFcMN
- cfAlXzDLF8ecsEhGQNlB+OsMcI44MoI3CEpQxhrPMWvM/AcQzktsfcoq9QDcsx7LWxTYBlJJboB
- h2cFJk7ozknhu7+xtwRN0qrqNpMwVrekVMT7ltfkxh2fsHw6NSxBNh5ipQ7un+uzDB83jIp+fTR
- 8YSGurkKpigF1lJMxNyxELZze38LOU4R2jErgEl5Xo52KXsmkAUZUQfYWDy4Sdh3MsdnSMu8RRO
- IhxzJs4EaDWf1Hw==
-X-Received: by 2002:a17:90a:da8f:b0:3bb:7744:67d2 with SMTP id
- 98e67ed59e1d1-3bbbb7e0de7mr1630414a91.54.1797939560459; 
- Tue, 22 Dec 2026 03:39:20 -0800 (PST)
-Received: from localhost.localdomain
- ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb7a433861sm11583277a91.17.2026.12.22.03.39.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:39:20 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: David Airlie <airlied@redhat.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>,
- Ville Syrjala <ville.syrjala@linux.intel.com>,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] agp/intel: Only call intel_gmch_remove() if probe took a
- reference
-Date: Tue, 22 Dec 2026 19:39:15 +0800
-Message-ID: <rc-900-20261210-vc-476-0b09c02ea4af@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F5DF10E31B;
+	Tue, 22 Dec 2026 12:19:27 +0000 (UTC)
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
+ [91.207.212.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB2E010E31B;
+ Tue, 22 Dec 2026 12:19:20 +0000 (UTC)
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+ by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BM7tjLo1858952; Tue, 22 Dec 2026 12:19:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=dk201812; bh=v
+ 31rZ7q9VvXKS1IT2TaQnJnA9szf8IfMpRi9/85gToc=; b=lwdjdBga6nOu4idhS
+ yLVwBVNk2MNiYusStZjFK6chIEgGDmq7I/i646erONAf0Fw0IjWwOjrGJ1lbKR3l
+ of3YJISPNu6l0fQE47tEzBiRtwQanFjBV1y0Xtr7j+LHX/AQo6L694e0NT2UyFjJ
+ BcoWN05+W9gqnm5p87zmRXgnPElWfpdIBy4izRFcsvc8gJF+ZQErOXJuICN4Km3R
+ 2FgKF9gU+WYc7I8JhqmgLePOwWCfC5W3mLkUoOl4xAZ62Ne37owdj+bvGCeBz5km
+ OQAiIYEiQ6orxIUMDPVnWo9J+Dkt+GAHITHDBlFxnygRKqgcrl6crafC1H0LyeeS
+ HTNug==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj0sm-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Tue, 22 Dec 2026 12:19:06 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
+ 2026 12:19:01 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Iker Pedrosa <ipedrosa@redhat.com>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261218-b4-powervr-rogue-experimental-v1-1-9139831c19e9@redhat.com>
+References: <20261218-b4-powervr-rogue-experimental-v1-1-9139831c19e9@redhat.com>
+Subject: Re: [PATCH] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
+Message-ID: <179794194178.749137.842498556937904934.b4-ty@b4>
+Date: Tue, 22 Dec 2026 17:49:01 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-ORIG-GUID: 6e3gC-hXcmLrQ8qhE7femwdQwNGP7Uc0
+X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a6aba cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=ZwJba-mg9yPPh6IBKvgA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX/DofpcvpOWHH
+ x0OrwY2UB2+aFiTzLSppgQSEZk++bVi5SMPo/kKw9jMNOFd4eQwINFNmfVsEvXezZc4st009GSJ
+ 2FGIfTOgS/U7LIxwS9Ho3DIohrpRuVbxenARzpERcDppvELCfitTpPtvxfdEynj14XoW4nP0L7r
+ n0A0Mpuz79bFo0XRD6wFaKZkqbbY+Q47GtBSykYknyCS97Kop+/T8z0mNMOJIPdzUfuO8Kjuxa5
+ SY2h36tw7Jx7iWVJiO871LyYFY5miTWApw7ycucD/ddbcE7c4KsacN5bY3/pExgOEaxyLsmwRGh
+ yN1Q/bSIUDzUIYDRjYrTjFwuYqm22VbQxLRhcbwR2TsLw0W5jrDslOsWlkG6lybqwhlWq+kgAH+
+ TjFaxgH1hqB5W1EUe0gKlq7YM8d0rgtPDvDAlP2IAODZ1/hTQz5sDUB1MTAJlXHLEgd9DvKaSyv
+ J5WyGU/fPy9n4K+vDJA==
+X-Proofpoint-GUID: 6e3gC-hXcmLrQ8qhE7femwdQwNGP7Uc0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfXyViahohqn6V3
+ f4YHMI102G5u4j3q5pOLJR+wXwOw5poaxVpjJqyFP2DZ4DcLoK5cBrseZRdxsUvttkLbLbCHxiM
+ QyjxnNzatScxwrRohigbszzBhSXN8iw=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,59 +84,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit ebb7c78d358b ("agp/intel-gtt: Only register fake agp
-driver for gen1"), intel_gmch_probe() returns 0 to agp_intel_probe()
-for gen2 and later graphics before it takes a reference on the shared
-intel_private state, and agp_intel_probe() falls back to the native
-AGP driver, which matches the 830M/845G/854/855GM/865G host bridges.
-agp_intel_remove() still calls intel_gmch_remove() unconditionally. If
-root unbinds agpgart-intel while i915 drives the IGD, this drops
-i915's reference and tears the GTT state down under it: the scratch
-page that cleared GTT entries point to is freed, and
-intel_private.driver is set to NULL, which the next i915 GTT update
-dereferences. If the unbind comes before i915 probes, the count drops
-to -1 and i915's intel_gmch_probe() call returns 1 without running
-intel_gtt_init().
+On Fri, 18 Dec 2026 11:23:50 +0100, Iker Pedrosa wrote:
+> Add support for the IMG BXE-2-32 (BVNC 36.29.52.182) found in
+> SpacemiT K1 SoCs as PVR_GPU_EXPERIMENTAL.
+> 
+> This allows the GPU to be recognized and used when users set the
+> exp_hw_support module parameter.
+> 
+> 
+> [...]
 
-Only call intel_gmch_remove() when intel_gmch_probe() returned 1 and
-kept its reference. That is the only case in which agp_intel_probe()
-leaves bridge->dev_private_data pointing at intel_private; the native
-path sets it to NULL.
+Applied to drm-misc-next, thanks!
 
-Fixes: ebb7c78d358b ("agp/intel-gtt: Only register fake agp driver for gen1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: x86_64, GCC 14.2, W=1, CONFIG_AGP=y CONFIG_AGP_INTEL=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: root unbinds agpgart-intel via sysfs on an 830M/845G/854/855GM/865G system while i915 drives the IGD.
-Found by our LLM-integrated static analysis tool under development.
+[1/1] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
+      commit: a31dfa66100fa485047d7e0794b98224f6a88640
 
- drivers/char/agp/intel-agp.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Best regards,
+-- 
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
-diff --git a/drivers/char/agp/intel-agp.c b/drivers/char/agp/intel-agp.c
-index 4c9a79a0bcc5..ddf133798578 100644
---- a/drivers/char/agp/intel-agp.c
-+++ b/drivers/char/agp/intel-agp.c
-@@ -811,7 +811,9 @@ static void agp_intel_remove(struct pci_dev *pdev)
- 
- 	agp_remove_bridge(bridge);
- 
--	intel_gmch_remove();
-+	/* intel_gmch_probe() only takes a reference for the fake AGP driver */
-+	if (bridge->dev_private_data)
-+		intel_gmch_remove();
- 
- 	agp_put_bridge(bridge);
- }
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
