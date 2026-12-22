@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C800606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D0E606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:39:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUWwABU9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Et5YRiSH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3D9810EE24;
-	Tue, 22 Dec 2026 18:38:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A3CA610E405;
- Tue, 22 Dec 2026 18:38:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EA6A10EEBE;
+	Tue, 22 Dec 2026 18:39:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC27110EE38;
+ Tue, 22 Dec 2026 18:39:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B47ED60CC4;
- Tue, 22 Dec 2026 18:38:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E4911F000D9;
- Tue, 22 Dec 2026 18:38:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9716B400B3;
+ Tue, 22 Dec 2026 18:39:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54FBD1F000DA;
+ Tue, 22 Dec 2026 18:39:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797964712;
- bh=wg4xaTqsCeFslz8tU3SIBEWhzoci3NT89Hg7YpisPrc=;
+ s=k20260515; t=1797964775;
+ bh=Zm8gzyJJgPMFuf+3j/ep3ZFp83vN6iysioFJUVDf+Gw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iUWwABU9Ux31ivA2ksw94r00nD9wViuo6tt03AViqXwDG7F+VegFAXU/dy/gwy2HQ
- sDTyPmSAyz5Jqhkpzerwu1jEduF0eb2PBonKsvsz1jndqYASQlz010XoHkbnqAOC84
- e8WH95EvtTx65LBR4xcbtzyzYsP0jT74+mymTWV7sjNF2VuSmNDfGc03pmq9Y95i4W
- hcg09KG1eq3wU1nOTSGjKX3KSPd8l3HlCnz/990t8a5k5st6mTSN3OvostyKX8b0Tj
- vrm6j+G2B+9ILFqaWrAjIWHw9F2dsHjsMhllztTsprMXkK6WvZTIVNF8ARmIOGwwF7
- xGqHN2jHy1pKQ==
-Message-ID: <sashiko-outbox-284819@kernel.org>
+ b=Et5YRiSHsv0Xqaj0GqWiAzJt5AHpXscwGa773HvuS1fYOsgAEmHnk7yPboaqRW+Na
+ frHYb5OGyJwvnnWbP18cSA8vPQlPOjJ4qd4kjQYStkqHA6fmbC2u1XjyFyxs/ltPKA
+ XjU43MBTbzcwOmeqQQW1xf6sLNEDJrlu//ojldZuVLAscYa/AqUmmXYD7jeyvTcRuo
+ IK8FfBnmsWNm7gzXRf2awiWaTu/s6JLwBPEcIpg3gtFVR9q1C+I04COK1IGINO3KKI
+ 0o1HN2YqALEFEkuRpeZFKM1KOm5oznwSeadEkIOmFX1qNiDCshMgnodWc445alVeER
+ 2APQknRzVxB4g==
+Message-ID: <sashiko-outbox-284822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 08/20] drm/i915/alpm: Refactor Auxless wake time
- calculation
+Subject: Re: [PATCH v8 02/20] drm/i915/alpm: Program zero-based silence period
 To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222183110.3466923-9-animesh.manna@intel.com>
+In-Reply-To: <20261222183110.3466923-3-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
- <20261222183110.3466923-9-animesh.manna@intel.com>
+ <20261222183110.3466923-3-animesh.manna@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:38:31 +0000
+Date: Tue, 22 Dec 2026 18:39:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,75 +61,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drm/i915/alpm: get_establishment_period() drops 2x tCDS
-  multiplier
+- [Low] drm/i915/alpm: silence_period 256 truncates to 0 in u8 field
 --
 
-commit 83d300396db5d81c90e614c3e7357f89d8df9b49
+commit a27d87e4ab921f5039455e412c0cf11fd9879980
 Author: Animesh Manna <animesh.manna@intel.com>
 
-drm/i915/alpm: Refactor Auxless wake time calculation
+drm/i915/alpm: Program zero-based silence period
 
-This commit splits the AUX-less wake time calculation in
-_lnl_compute_aux_less_wake_time() into get_tphy2_p2_to_p0() and
-get_establishment_period() helpers in preparation for Xe3p changes.
+This commit updates PORT_ALPM_CTL_SILENCE_PERIOD() to subtract one for the
+zero-based field encoding and adjusts the bounds check in
+_lnl_compute_aux_less_alpm_params() to allow 1 to 256 symbol clocks.
 
 > diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/=
 i915/display/intel_alpm.c
-> index 9dbd6d9bd6150..300ea34b3a01f 100644
+> index d02a48aa2e4dd..6350bf119ffb9 100644
 > --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 > +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-> @@ -110,6 +110,25 @@ static int get_lfps_half_cycle_clocks(const struct i=
-ntel_crtc_state *crtc_state)
->  		1000 / (2 * LFPS_CYCLE_COUNT);
->  }
+> @@ -134,7 +134,8 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *in=
+tel_dp,
+>  	lfps_half_cycle =3D get_lfps_half_cycle_clocks(crtc_state);
 > =20
-> +static int get_tphy2_p2_to_p0(const struct intel_crtc_state *crtc_state)
-> +{
-> +	return 12 * 1000;
-> +}
-> +
-> +static int get_establishment_period(const struct intel_crtc_state *crtc_=
-state)
-> +{
-> +	int t1 =3D 50 * 1000;
-> +	int tps4 =3D 252;
-> +	/* port_clock is link rate in 10kbit/s units */
-> +	int tml_phy_lock =3D 1000 * 1000 * tps4 / crtc_state->port_clock;
-> +	int num_ml_phy_lock, tcds;
-> +
-> +	num_ml_phy_lock =3D 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
-> +	tcds =3D num_ml_phy_lock * tml_phy_lock;
-> +
-> +	return SILENCE_PERIOD_TIME + t1 + tcds;
-> +}
-> +
->  /*
->   * AUX-Less Wake Time =3D CEILING( ((PHY P2 to P0) + tLFPS_Period, Max+
->   * tSilence, Max+ tPHY Establishment + tCDS) / tline)
-> @@ -131,17 +150,11 @@ static int get_lfps_half_cycle_clocks(const struct =
-intel_crtc_state *crtc_state)
->   */
->  static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state=
- *crtc_state)
->  {
-> -	int tphy2_p2_to_p0 =3D 12 * 1000;
-> -	int t1 =3D 50 * 1000;
-> -	int tps4 =3D 252;
-> -	/* port_clock is link rate in 10kbit/s units */
-> -	int tml_phy_lock =3D 1000 * 1000 * tps4 / crtc_state->port_clock;
-> -	int num_ml_phy_lock =3D 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
-> -	int t2 =3D num_ml_phy_lock * tml_phy_lock;
-> -	int tcds =3D 2 * t2;
+>  	if (aux_less_wake_lines > ALPM_CTL_AUX_LESS_WAKE_TIME_MASK ||
+> -	    silence_period > PORT_ALPM_CTL_SILENCE_PERIOD_MASK ||
+> +	    silence_period < 1 ||
+> +	    silence_period > PORT_ALPM_CTL_SILENCE_PERIOD_MASK + 1 ||
+>  	    lfps_half_cycle < 1 ||
+>  	    lfps_half_cycle > PORT_ALPM_LFPS_CTL_LAST_LFPS_HALF_CYCLE_DURATION_=
+MASK + 1)
+>  		return false;
 
-[Severity: High]
-Does get_establishment_period() accidentally drop the 2x multiplier on
-tcds?
+[Severity: Low]
+Can a silence_period of 256 truncate to 0 in
+crtc_state->alpm_state.silence_period_sym_clocks?
 
-This reverts commit 0f1447018365 ("drm/i915/alpm: Fix tCDS multiplier in
-AUX-less wake time"), underestimating aux_less_wake_lines programmed into
-ALPM_CTL by lnl_alpm_configure() and risking Panel Replay flickering.
+PORT_ALPM_CTL_SILENCE_PERIOD_MASK is 0xff, so this check now permits 256,
+but silence_period_sym_clocks in struct intel_crtc_state is still a u8.
+Storing 256 truncates it to 0, leaving the state corrupted and underflowing
+(val) - 1 in PORT_ALPM_CTL_SILENCE_PERIOD() in intel_alpm_port_configure().
+
+Widening silence_period_sym_clocks to u16 would avoid the truncation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
-923-1-animesh.manna@intel.com?part=3D8
+923-1-animesh.manna@intel.com?part=3D2
