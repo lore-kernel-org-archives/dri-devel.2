@@ -2,111 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC41606A680
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39248606A6A4
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L/5g1cW3
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oFKc0Kbt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 57ADF10E976;
-	Tue, 22 Dec 2026 08:14:57 +0000 (UTC)
-Received: from fout-b3-smtp.messagingengine.com
- (fout-b3-smtp.messagingengine.com [202.12.124.146])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 426BF10E288
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:14:46 +0000 (UTC)
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
- by mailfout.stl.internal (Postfix) with ESMTP id 93E8D1D0013D
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 03:14:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-08.internal (MEProxy); Tue, 22 Dec 2026 03:14:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
- h=cc:cc:content-transfer-encoding:content-type:date:date:from
- :from:in-reply-to:in-reply-to:message-id:mime-version:references
- :reply-to:subject:subject:to:to; s=fm3; t=1797927284; x=
- 1798013684; bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=N
- MJuz1aGER7YvaeYrEHa03wuRth4TUWwaYbXn8ZRr45f49UdY80UOnWJ/OlqRklDc
- qA0aMChMufvoZ2GUWtmZxJQUSXLWegDe5lgxtOBYvsbnml1vYrqWjlipqXsjey04
- rs3arlXxqOFPCo21Te+3erazpGvjsG8UimMmyFtX+WZt7kMcWImSd0Zqb+R95UrH
- Y9e8+DN0bRunozxZo+mVLfnD/tVWAJvwkA07wVLJv48VZFqv5sdMNxXDejmQNWe3
- iJKMSYPzj6O/L1O2FpZ3/HAYMbbOkUI4kZrqqYTAtCjk0UacZW1AfA4bJjEKqnO6
- oaskLx9uSbpleJ/eCu8sA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:date:date:feedback-id:feedback-id:from:from
- :in-reply-to:in-reply-to:message-id:mime-version:references
- :reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
- :x-me-sender:x-sasl-enc; s=fm1; t=1797927284; x=1798013684; bh=b
- XLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=L/5g1cW33db9d/cCu
- cnywxkjF6Qb2ppPmnSRVN79Be8B73tAvqLESMCq53JM8mKMXkETv7TyNzcAAn7Vv
- kbMXU77EEoc89zn70fc6sRjGdOSNlTbngU9VSOsUJ3+oDtc8+9ulNnqVmFnTbylQ
- px34u8EZXKTcNBF0i7ikCeaN0r3wATT+ixTQ4OgCDlKvmfVeMasAHhNla4R/jUyL
- ut/szB+2QoiuoLPvtt9hSyq19jmB5W54vsiTMQhFQ8FK3ZSnU86VWSVc8zjKVs2W
- s+HWSKIsf9A2dgS2mAmCzq8oiACWZmHgrhlJkPKeY04sQcClFc04EMWpupjdRUm2
- dNYlg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797927284; d=gahingwoo.com;
- mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm3:rsa-sha256:NGCRjmHD3o/CIYqrU5g45O1CXrupKEsmqwjSwpdoLglM5hK
- yc9EvcPDT/Ewlxh21OGyX9SAsiR5wTLEL0wcLe35YPcY1lz4oXXiM6Liq4whiGao
- ps7/62ksoTliQQAp/9NsbxtEoSBxIWzXisl4XwzWDheHadLGHeV1S+0bq0nG7lQL
- ImNBV1i+rftTfAN/oocJ7s4IuGTcd8JLRvLkPf/B5JHa62LBr2WmpDsuISub4ByP
- FoPP3sDK2OVQRZzQTFpffHHfqy1Ahiykg/Z3StfOBm0CoGsgxtaWHkODSgBEXxHG
- CA6yrhN2umWDwaiqB2Yr2j9ilNN92Fxxx/J921Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=11;
- hn=cc,content-transfer-encoding,date,feedback-id,from,
- in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:jVwNXhUOUXqN7rTs4JdPI+D1UvegbsIJ0f8+oVDkNUc=:bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
-X-ME-Sender: <xms:dDEqayzmde3JAul8G71_uBiPJKCBtGMX5WehTt5MzGiyuYE27549yg>
- <xme:dDEqa6NH06lUl-A1xrpR3PnFrAH-rdsBs4N9OcMHPgo4da-8RnlYUKSbP0TquJiNW
- zrBfcEPikfX6fHtANRVqHByvwk6dXng0A33RBB47iEWQZByvMiIN54D>
-X-ME-Received: <xmr:dDEqa6eOd0jVDqHh99IxsIfjJmu4tP5NIaEUEHs7aMgDbLO9hxx-dwrEB6T4hnw2R8jrqMX2Q0fjaYPsQJ6uNrVl9LLn-vn2HMyZP9VEGg>
-X-ME-Proxy-Cause: dmFkZTGwaOaG4lHHJA/R+s8y6MG04C41uJEq2r/BJ6xMAn8qaBwULHgNBsZ4bEuy1qgrsl
- wwnUUeNnLDwWKGiTax+GTaHQzcAYW4DQOKdICLehOCLof5X6g7D43iWKGdDYqfombVf3ae
- 3DnCPjGRzIDD7q4vhPHiyil5Iirll3yXP1iTW6HuGwTvVdRdnLyyxxtd7F3C8G/BGmN7zc
- /AkwWjb7cktyGCk5ISh50UlINlp9anI7rdzBAhqAlpVUKphsGTtmNvcqifjbYOmiTWgBln
- dGN9AkRrzo1llGFDs4hTTjCfSeZeS2tfRlIWFJjGn6qTH2M+jlFw09rUGIcc5zd1Dy/0IY
- cB9+Oi2GT9c+oAdC8qjnFEq9q8rGg59XnEvOFrSQa2zPStcxrte7ai6MFDcdwiiXzOIXPZ
- 1YlYMqVgWW0hcsz74OH+YUgcKB8q6/tbdIyMPKdYPF86eDagBv9IBNDynGuQSGJLNcWNvL
- 74HurXoLaWNV2/qVL+d2sxe1CMv1bIss0uLT5TWkYIKNxXY4xFjmwVTkvG+/x5AI+wI7jz
- xEx8smkueMYrLRJihbAGzBUlDeP01aW1z2ckrGkPO/zw+9088uYhBtSTxmeRO9DvJGjVVY
- p1MZgPYsxpItQreMUiJvuwVAKAgm5qTFEY8AttS9pGKH1KfRrlHL4Po+YLYw
-X-ME-Proxy: <xmx:dDEqa-6fq7uL9tLKvNJYW48m6R0k7XuauDBmVhzFq6thdlwVbfhheA>
- <xmx:dDEqayKf6vnh6b02gHQpmzRSmodstsXiwbEEvDVgnS-7V0G1jiz5sA>
- <xmx:dDEqay7pXgChot4iD_gurub_42lrIK6qFzLqi_C2FmbwoG9ysuVJ2g>
- <xmx:dDEqaxa875KfQ6upe5AOy1H-A-qrK_UhCZdl8pmKZ1eCORD0RB4ZtA>
- <xmx:dDEqa7T2eK0NvS9owyeOAmwxN7vQIcdqo6UmGnDTgLKt1iu5n1JpZlTu>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 03:14:39 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Dragan Simic <dsimic@manjaro.org>,
-	Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>
-Subject: Re: [PATCH v11 02/05] arm64: dts: rockchip: rk356x: Add the NPU and
- its IOMMU
-Date: Tue, 22 Dec 2026 21:14:18 +1300
-Message-ID: <20261222.reply-v11-dt02-rk3566@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
-References: <20261221115714.99826-1-midgy971@gmail.com>
- <20261221115714.99826-3-midgy971@gmail.com>
- <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30CAE10EA2B;
+	Tue, 22 Dec 2026 08:15:04 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61A4A10E980
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 08:14:55 +0000 (UTC)
+Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi
+ [91.158.153.178])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id E0BC4177;
+ Tue, 22 Dec 2026 09:11:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1797927120;
+ bh=Zc84MzEt0/PihzRJlfRaJI7Q+NjDnskD5TjiZRbxStw=;
+ h=From:Subject:Date:To:Cc:From;
+ b=oFKc0KbtTCz1jc56uKLhPbJtGEYFM+1lXRW0tBu9QHNI9xI9Pv5QVhXPn0BfC42aE
+ uXgBgmm/b3ZmlnjFaYJajnEHBKpxwjVNCe/aSFkQ09uqyIn7I7Q+NsIxtirm48AKDi
+ ZygzSHnTYS7LqaAvcgetPIU+oXAg5TfAyPQ/jQmQ=
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Subject: [PATCH v8 00/11] drm/tidss: Add BeagleY-AI display support
+Date: Tue, 22 Dec 2026 10:14:17 +0200
+Message-Id: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QS07DMBAG4KtUXmNkj18JK+6BWNiecWupJMUpE
+ VGVu+MUiXSRsPxHmm8eNzZQyTSwl8ONFRrzkPuuhubpwOLJd0fiGWtmIMAKDYIH8sczTdxnjnm
+ 4nP3E0SWrdEQySbPaeCmU8vcdfXv/zYU+v6p9XYunPFz7Mt0Hj3Kp/jtjlFzwZKExWmFCqV8zk
+ h/6LvS+4HPsP9iijrBKRqpNCarUUhsiJSQb4o6kHiRoNyVVJZcqEw1Kj2lH0n+SFDuSrhJGlyA
+ YBdo1O5JZJSm2rzPLn2RsUJCBEPb+ZFcJxPZOtkqylaSbFgCU35HcgyTdpuSqFCOA9cJqQLEhz
+ fP8A6HxfoiMAgAA
+X-Change-ID: 20260420-beagley-ai-display-d7f634cde5f4
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
+ Devarsh Thakkar <devarsht@ti.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
+ Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
+ Tero Kristo <kristo@kernel.org>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
+ Andrew Davis <afd@ti.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9288;
+ i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
+ bh=Zc84MzEt0/PihzRJlfRaJI7Q+NjDnskD5TjiZRbxStw=;
+ b=owEBbAKT/ZANAwAIAfo9qoy8lh71AcsmYgBrKjFzVZ1XZKz/sh2Nt2vCq/67qEwpaoddXCIyK
+ /SFdIdAQ4qJAjIEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxcwAKCRD6PaqMvJYe
+ 9RpSD/iXjuaDGFCFFxY9rwoI3QuEuKdMo/8pzTc61p3FGTjMamYTebPG83HJ8Ddy3zFG+qe7GDt
+ mMvGWgwA/plTn09+rrWEAlCGnOabbvpMTxBh6nXZv6iD2uuk0/HKr1VZJmlAGMZtnKlIu4/lvfn
+ l0J0j1pCdua0ZcDNDjAIZBgNuIRZYB2innHeHDcLIm2I34sGPIz8VlO18UcXiXObVajqFMiNR3w
+ Fe/+BJCWITie3v4DLq6if39yH89jtsoDxxv2g9Jre3aSkwOORv/2cLjG4G8BhTU1i4U1ZSkSNAO
+ LXAkyrAQxuMPxqflvVZ82IPMXQPL9btxeVi8NXSqyaonOrtSd/MGGFKtec9tq2l6rSG90CpeijN
+ fHhl4VLU6YEhFMbKjE4VY2Wxih7lz5mS2g1zg8eg/CXDQETbHt/YA/Je+qEBK90NxIdBCieErIe
+ b0ck55kcAkp+WSbCgy1dmv5fSFd6x/LvgHoRHy6cTTKeCFTvounsSuGOyJLSVt49JIajqiCw5s2
+ DPq6yJejhHlIVGs/NgkIEPcbAj6hTl605FGo7ZTFA7QJe4cU5bAojyulIrVk8nYtyLc5vpSWDC7
+ MKc5uNTQoGtI584GW0EW2Ux5yw8Yroi1A6jdVbw9awxuTZJkjtz3TRPNyhtpZqbfQn30cACpC7L
+ JSknVbHE0EUHO
+X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
+ fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,27 +84,210 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dragan, Midgy,
+This series aims to add display support for all display interfaces on
+BeagleY-AI board. More generally, it adds display support for TI AM62P,
+J722S, and related SoCs.
 
-On Monday, December 21, 2026, Dragan Simic wrote:
-> The RK3566 also has an NPU
+The main topics to highlight:
 
-Yes, and it works with this driver. On a TaishanPi 1M (RK3566) with
-Armbian's 7.3.9 kernel, which carries an earlier version of this series,
-int8 MobileNetV1 gives the same top-5 as the CPU. The compatible,
-registers, interrupt, clocks, resets and power domain are the same as in
-this patch. The IOMMU there uses rockchip,rk3568-iommu; I have not tried
-rockchip,rk3568-npu-iommu on it.
+- The data and sync signal polarities require accessing a register
+  (DPI0_CLK_CTRL) in the CTRL_MMR block. This has already been discussed
+  e.g. in
+  https://lore.kernel.org/all/20250730-fix-edge-handling-v1-0-1bdfb3fe7922%40bootlin.com/.
+  This topic is still open, and it also touches already upstreamed SoCs
+  with DSS (AM625). In other words, with this series, we don't have full
+  polarity support, and DPI works exactly like upstream AM625's does.
 
-Midgy, could the nodes go back to rk356x-base.dtsi, as in v8? They are
-disabled by default. The commit message also needs fixing: the RK3566 has
-an NPU, and rk3562.dtsi does not include rk356x-base.dtsi.
+- In the SoC, the two OLDI TX instances are shared between the two DSS
+  instances. This has been a bit tricky to solve neatly. In this series
+  the result is that in the DT we have three OLDI TX nodes, two under
+  DSS0, one under DSS1, representing the OLDIs that the DSS instance
+  can use.
 
-Jiaxing
+- I'm no audio expert, but based on the original dts from Robert Nelson,
+  I did get HDMI audio working, but I see "davinci-mcasp
+  2b10000.audio-controller: Sample-rate is off by 400 PPM".
+
+- The OLDI TXes have individual power-domains. This required quite large
+  changes to how the OLDI code is designed. In this version we add small
+  devices and drivers for the OLDI PDs, as aux devices/drivers. The
+  only point of these devices is to manage the PDs.
+
+With this series one can use the HDMI output on BeagleY-AI. I have also
+tested the DSI output with Raspberry Pi's 7" DSI display, and OLDI
+output with an oscilloscope (I don't have a suitable OLDI panel) with
+extra DT overlays.
+
+A note: current drm-misc-next, upon which this is based, is -rc2 and
+will crash the HDMI pipeline. The fix, d00ba321499c ("ASoC: soc-core:
+reset rtd->num_components after allocation"), is in -rc3.
+
+ Tomi
+
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+---
+Changes in v8:
+- Use device_is_bound() to detect if OLDI probed
+- Add 'auxclk-fs-ratio' for BeagleY-AI's HDMI audio, similar to AM62-SK
+  and BeaglePlay
+- New patch "drm/tidss: Remove the global dispc_common_regmap" to solve
+  the race on dispc_common_regmap
+- Link to v7: https://patch.msgid.link/20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com
+
+Changes in v7:
+- Drop tx-num-evt and rx-num-evt for HDMI from dts (similar to
+  3b4a03357aee)
+- Drop the component model for DSS and OLDI. I kept finding more and
+  more complications, especially when considering how to add the
+  bootsplash support (state-readout).
+- Support OLDI PDs as separate small aux devices, for the sole purpose
+  of managing the PDs. It feels slightly hackish, but no solution so far
+  has felt perfect. And this one is small.
+- Link to v6: https://patch.msgid.link/20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com
+
+Changes in v6:
+- Dropped all dependencies. They are either merged or not needed.
+- Dropped the dev_pm_domain_attach_by_node() based solution. This one
+  uses aux devices for OLDI and component-model.
+- Added quite many restructuring commits in preparation for the
+  aux/component-model change.
+- Link to v5: https://patch.msgid.link/20261103-beagley-ai-display-v5-0-f1c8d0e52bb4@ideasonboard.com
+
+Changes in v5:
+- Add Rb tags from Aradhya
+- New cleanup patch: "drm/tidss: Use the AM625 features for AM62A7"
+- Ensure tidss_oldi_create_pd_devs() is only called for primary OLDI
+- Add missing cbass ranges for DSS1 and DSI (DSS was already there) to k3-am62p.dtsi
+- Link to v4: https://patch.msgid.link/20261029-beagley-ai-display-v4-0-dc7f2b532478@ideasonboard.com
+
+Changes in v4:
+- Based on today's drm-misc-next
+- Dropped the CTRL MMR related code. This means the DPI polarities are
+  not quite right (the same as AM625)
+- Dropped the commit to convert OLDI to an aux driver. This version uses
+  a new (unmerged) PM dev_pm_domain_attach_by_node() to manage the OLDI
+  power domains.
+- Dropped a bunch of commits which were merged via "[PATCH 00/10]
+  drm/tidss: Preparation for AM62P and BeagleY-AI display support"
+  series.
+- Dropped tested-by tags, as the series has changed quite a bit.
+- Includes new fixes and cleanup patches:
+  - vp_bus_type removal: 
+    - "Add helper to identify the AM65x OLDI video port"
+    - "Stop using vp_bus_type for directly connected panels"
+    - "Drop the tied off video port check from mode validation"
+    - "Remove the unused vp_bus_type feat"
+  - OLDI:
+    - "Drop unnecessary forward declaration"
+    - "Fix wrong return value from tidss_oldi_mode_valid()"
+    - "Fix serial clock reference leak"
+    - "Fix cleanup on a failed init"
+    - "Move the setup of one OLDI TX to its own function"
+    - "Add power domain support"
+- Link to v3: https://patch.msgid.link/20260529-beagley-ai-display-v3-0-7fefdc5d1adf@ideasonboard.com
+
+Changes in v3:
+- Base on "[PATCH 0/6] arm64: ti: Use syscon for the Control Module"
+- Drop quotation marks from Rb tags
+- Drop Tested-by tags for the bindings patches
+- "drm/tidss: Add external data and sync signal edge configuration": Fix
+  error handling
+- "drm/tidss: Add support for DPIENABLE bit": set/unset DPIENABLE in
+  prepare/unprepare
+- "drm/tidss: oldi: Convert OLDI to an aux driver": Improve cleanups
+  (of_node_put, clk_put, device_link_del)
+- Dropped "arm64: dts: ti: k3-am62p-j722s-common-main: Make main_conf a syscon"
+- "arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS": Add
+  missing clocks and ti,oldi-io-ctrl for oldi1 node. Drop unused
+  main-gpio0-ioexp-intr-default-pins node. Fix MCASP1_AXR0 pin
+  direction. Fix DSS videoport numbering.
+- Link to v2: https://lore.kernel.org/r/20260513-beagley-ai-display-v2-0-9e9bcefde6bc@ideasonboard.com
+
+Changes in v2:
+- Add Rb and Tb tags
+- Drop "dt-bindings: mfd: syscon: Add ti,am625-dss-dpi0-clk-ctrl
+  compatible", which is now implemented with the below changes.
+- New patch "dt-bindings: display: ti,am65x-dss: Add ti,dpi-io-ctrl"
+- Modify "drm/tidss: Add external data and sync signal edge
+  configuration" to use the 'ti,dpi-io-ctrl' with offset.
+- New patch "arm64: dts: ti: k3-am62p-j722s-common-main: Make main_conf
+  a syscon".
+- Modify "arm64: dts: ti: k3-am62p-j722s-common-main: Add support for
+  DSS" to set 'ti,dpi-io-ctrl' properties
+- Drop generic desc in DT bindings for power-domains property
+- Fix pm_runtime_get_sync() return value check
+- Link to v1: https://lore.kernel.org/r/20260420-beagley-ai-display-v1-0-f628543dfd14@ideasonboard.com
+
+To: Jyri Sarha <jyri.sarha@iki.fi>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Swamil Jain <s-jain1@ti.com>
+To: Jayesh Choudhary <j-choudhary@ti.com>
+To: Devarsh Thakkar <devarsht@ti.com>
+To: Aradhya Bhatia <a-bhatia1@ti.com>
+To: Nishanth Menon <nm@ti.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Tero Kristo <kristo@kernel.org>
+Cc: Jyri Sarha <jsarha@ti.com>
+Cc: Tomi Valkeinen <tomi.valkeinen@ti.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Andrew Davis (1):
+      arm64: dts: ti: beagley-ai: Enable HDMI display and audio
+
+Jayesh Choudhary (1):
+      arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS
+
+Swamil Jain (1):
+      drm/tidss: Add support for AM62P display subsystem
+
+Tomi Valkeinen (8):
+      dt-bindings: display: ti,am65x-dss: Add AM62P DSS
+      drm/tidss: Remove the unused 'is_enabled'
+      drm/tidss: oldi: Skip the bridge lookup for a secondary OLDI TX
+      drm/tidss: oldi: Remove the next bridge check in the bridge attach
+      drm/tidss: oldi: Use of_drm_get_bridge_by_endpoint()
+      drm/tidss: oldi: Use scoped helpers for the OF node references
+      drm/tidss: oldi: Add power domain support
+      drm/tidss: Remove the global dispc_common_regmap
+
+ .../bindings/display/ti/ti,am65x-dss.yaml          |  27 ++
+ .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++
+ arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++
+ arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts     | 179 +++++++++++
+ arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +
+ drivers/gpu/drm/tidss/Kconfig                      |   1 +
+ drivers/gpu/drm/tidss/tidss_dispc.c                |  17 +-
+ drivers/gpu/drm/tidss/tidss_dispc_regs.h           |   8 +-
+ drivers/gpu/drm/tidss/tidss_drv.c                  |  54 +++-
+ drivers/gpu/drm/tidss/tidss_drv.h                  |   4 +
+ drivers/gpu/drm/tidss/tidss_oldi.c                 | 331 ++++++++++++++++-----
+ drivers/gpu/drm/tidss/tidss_oldi.h                 |   4 +
+ 12 files changed, 672 insertions(+), 99 deletions(-)
+---
+base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
+change-id: 20260420-beagley-ai-display-d7f634cde5f4
+
+Best regards,
+--  
+Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+
