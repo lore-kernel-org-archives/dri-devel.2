@@ -2,88 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197F1606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7808B606A334
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UfPWXAjU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th8lCZl7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7BD0F10FAC5;
-	Tue, 22 Dec 2026 12:56:35 +0000 (UTC)
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
- [185.132.180.163])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5181210FAA0;
- Tue, 22 Dec 2026 12:56:01 +0000 (UTC)
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
- by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6BMCeo7g2542816; Tue, 22 Dec 2026 12:55:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=r
- yVyrgs46cRmEBSahxEusRpNEuxCxU3rUbHMFlTtitM=; b=UfPWXAjUgxQRyJr0w
- lKW5Qgat3lNBgZWNcO/a/LRaKpAbeFr71AmCkNwXjg3vFv7gEPcBR4PTjtihIPBt
- NR79g5qZHJb9b0u6nWCQsyKBvvm+v1IA9meUOQfkjkctu0oXURBI7qfSuASbNu+D
- KIw3GigPQVrFxqbH3RO9SGYg5YefiNhe5cJJAxiKHzzAEnXuc4aXPDZjmmuSRSR7
- QEh+WCP/jtg+Vlx5uJtGDCXaW+2EHuF6Z4KFL2VVRa/YtO2ZH5GaRHPSvJtphDMs
- 9R6ZzYUN0Wl1Tu5SNPEfr2SL533s0a8kZNg88GPPfeTorWjnLlyYcu3BGsJm1tcP
- ZgeaQ==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw129cy-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Tue, 22 Dec 2026 12:55:49 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 12:55:45 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Tue, 22 Dec 2026 14:55:10 +0200
-Subject: [PATCH v10 6/6] drm/imagination: Avoid loop in configure_seg_mmu()
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDCA610E9F5;
+	Tue, 22 Dec 2026 12:59:27 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B3AED10E9F5
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6C83744E42;
+ Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD1A1F000D9;
+ Tue, 22 Dec 2026 12:59:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797944361;
+ bh=CM5/Hin8HwaRN7oiQOQKie3FcuROXTzc/5CJPpZNTSU=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Th8lCZl76G4ViVYvVCzG/6dMAoJcx+65ztiJgD3m7Tz1XdZYhzAr8MPOBCT7sTxUm
+ UZ4LOY0pGWusBHaW6ezKHGkstiQe8Bxe69e9GGFMOYaZvwGvy7lf7l+RjPeIVm/T07
+ QJIXY8nqTuSZQGdHKXIM7BDNei+ikxqE17oOzlgCIdGbeS0Muh7TF1kcaTNH+6GX8n
+ 5D1vh4on4LtbIQaN0hUSwTgSdB1suUh6NPezAtH3LtsM1qUGbFQhg3Q0+g9Rh2kMxX
+ 5yQ8EnDHqICeVTXGE8roK4Pwakx/tU7+py6fPJa28Wct2VE1NgFfdGoJn2aoDOjN0S
+ 3hL3u5zjmDrrQ==
+Message-ID: <sashiko-outbox-284332@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 09/09] iommu: rockchip: Keep RK3568 NPU IOMMU page
+ tables below 4 GiB
+To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222123341.89205-10-midgy971@gmail.com>
+References: <20261222123341.89205-1-midgy971@gmail.com>
+ <20261222123341.89205-10-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261222-b4-commonize-fw-segment-loading-v10-6-75e4b50c48e6@imgtec.com>
-References: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-In-Reply-To: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <linux-hardening@vger.kernel.org>,
- Alexandru Dadu <alexandru.dadu@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797944120; l=2609;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=F5I7RqNs7wJl3cxjhBm2V/H63hiR40S+Q9GGGY4aKRY=;
- b=3naJLVgNcEJOLbkOUPmbym2KBGF7DKoiV4qBODqsnZkWRAKb2xdegvvaIVycIE5m/+MJP2tLB
- nyr7i+PFVY5B1qdlHTj04+nSR9ygpODspP56rY9gj4YIqll07isGWuU
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfXzMBOlqxrgmZj
- k+BvlOQzjaPE1rJAGXvgpsvORmr/Rw3Np7V19PyOo1HSYIjAye4xiVnQO3qZ3ZvLysL8MqglCV1
- OqOMXcF01/U0Bu0JbJnIjcTRsYIppbKEENHrjCUpPg3PMYoCKnh2cB1d1xcb8jLgpPbsFDP3E7m
- NCVz243P91SMLa0Qvu+HvC/baGcfz1YKG9qk0/SaSuiUUPa98Z+OUoQPo78MMGfjYaz9MgNZMER
- VM745U+6fTocc1V3N4dXp951hUfrLdNFjrW/CFdieSkf3/9mLVf7p/2txrDIS+J7foqSVAEJNuO
- yIzhSed98iJMaGrHG51wc54FnbZpK6hFlbgyOMDoPC1lNrHF9O0Tzm1o/6fqaVa59tdLatsJfzq
- MFkk+tA0M9xTz4asD/MPtMcHiwXyQnsO0wy0/RRbDP64Sa0nFZZRLXqH08Da8ZOWtlQI0sr5gvl
- XZmz0U22WAx6rCaKnng==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX36DGp/AUIknv
- QHLVSox8y6v8cP9oixTSIAK13iauoXNNfA73zuyJs3eNGgsO8b37OxHIJWoeg9bqGp3k5WVAW1q
- 5/wVZqmoy5UbHqDCIgQriKA9eM6bXKk=
-X-Proofpoint-GUID: Ceb-CzuBWuyhXa8ZkfmdRDaj5wxGQXZy
-X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b2a7356 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=QCQhwHkl_peZ8KiaWgYA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-ORIG-GUID: Ceb-CzuBWuyhXa8ZkfmdRDaj5wxGQXZy
+Date: Tue, 22 Dec 2026 12:59:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,85 +50,183 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alessio Belle <alessio.belle@imgtec.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] iommu: rockchip: GFP_DMA32 without ZONE_DMA32 causes SWIOTLB
+  PT corruption
+- [Medium] iommu: rockchip: 40-bit rk_mk_pte_v2() conflicts with RK3568
+  32-bit PA limit
+- [Low] iommu: rockchip: undocumented rockchip,rk3568-npu-iommu DT
+  compatible
+- [Low] iommu: rockchip: inaccurate Fixes: 2a7e6400f72b trailer and
+  backport hazard
+- [Low] iommu: rockchip: redundant RK3576/RK3588 match entries and stale
+  rationale
+--
 
-Use recently added API to directly find the one section the code is
-looking for.
+commit b5026c767142f168718b22d858138af41915455f
+Author: Midgy BALON <midgy971@gmail.com>
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 44 +++++++++++++++----------------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+> iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+>
+> On RK3568 only the NPU and ISP MMUs (an earlier v1.0 revision, DT
+> compatible rockchip,rk3568-npu-iommu) have page walkers that fetch the
+> DTE/PT through a 32-bit bus, so their page tables must live below
+> 4 GiB; with the generic v2 ops (no GFP_DMA32) they are allocated above
+> 4 GiB on boards with more than 4 GiB of RAM and the first translation
+> faults (BUS_ERROR).  The PTEs can still carry a 40-bit PA, so only the
+> table allocation and the DMA mask need constraining.
+>
+> The v2 MMUs behind rockchip,rk3568-iommu (VOP, VPU, ...) support 40-bit
+> DTE/PT addresses and keep working above 4 GiB (verified with Fluster
+> video decode on an 8 GiB RK3568, per Jonas Karlman; confirmed by Chaoyi
+> Chen @ Rockchip), so rockchip,rk3568-iommu stays on the plain v2 ops.
+>
+> Select the ops through the match table instead of overriding them in
+> probe: the RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+> fallback compatible, so an of_device_is_compatible() check in probe
+> would downgrade those SoCs too.  List "rockchip,rk3576-iommu",
+> "rockchip,rk3588-iommu" and "rockchip,rk3568-iommu" explicitly (plain
+> v2 ops) alongside the new "rockchip,rk3568-npu-iommu" (GFP_DMA32 and a
+> 32-bit DMA mask): of_match_device() picks the highest-specificity
+> compatible, so each IOMMU revision gets the right ops.
+>
+> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available=
+ memory for IOMMU v2")
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 2987076d52ce..7955277c99fa 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -352,32 +352,30 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
--	u64 data_seg_gpu_addr =
--		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
--	u64 seg_out_addr_top =
--		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
--					      PVR_FW_SEGMMU_META_BIFDM_ID);
-+	const struct pvr_fw_section_desc *data =
-+		pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_PRIVATE_DATA);
-+	struct pvr_fw_object *data_obj =
-+		pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj;
-+	u64 data_gpu_addr = pvr_fw_obj_get_gpu_addr(data_obj);
-+	u64 seg_out_addr = data_gpu_addr + data->alloc_offset;
-+	u32 data_base_addr = data->base_addr;
-+	u32 data_size = data->size;
- 
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		/*
--		 * FW code is using the bootloader segment which is already
--		 * configured on boot. FW coremem code and data don't use the
--		 * segment MMU. Only the FW data segment needs to be configured.
--		 */
--		if (desc->segment == PVR_FW_SEGMENT_DATA) {
--			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = data_seg_gpu_addr;
--
--			seg_out_addr += desc->alloc_offset;
--			seg_out_addr |= seg_out_addr_top;
-+	/*
-+	 * FW code is using the bootloader segment which is already configured on boot.
-+	 * FW coremem code and data don't use the segment MMU. Only the FW data segment
-+	 * needs to be configured.
-+	 */
- 
--			/* Write the sequence to the bootldr. */
--			configure_seg_id(seg_out_addr, desc->base_addr,
--					 desc->size, seg_id, boot_conf_ptr);
-+	seg_out_addr |= PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
-+						      PVR_FW_SEGMMU_META_BIFDM_ID);
- 
--			break;
--		}
--	}
-+	/* Write the sequence to the bootloader. */
-+	configure_seg_id(seg_out_addr,
-+			 data_base_addr,
-+			 data_size,
-+			 PVR_FW_SEGMMU_DATA_ID,
-+			 boot_conf_ptr);
- }
- 
- static void
+[Severity: Low]
+Should this carry Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables fr=
+om
+all available memory for IOMMU v2")?
 
--- 
-2.43.0
+That commit only changed iommu_data_ops_v2 for rockchip,rk3568-iommu, which
+this patch leaves untouched while adding a new compatible.  More importantl=
+y,
+probing two different rk_iommu_ops on the same SoC depends on per-device
+iommu->rk_ops from 414cb6f3ac62 ("iommu/rockchip: Drop global rk_ops in fav=
+or
+of per-device ops"); backporting this to older kernels triggers
+WARN_ON(rk_ops !=3D ops) and fails probe with -EINVAL.
 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
+u.c
+> index 1fa3110b142ad..0f982923db82a 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1370,13 +1370,47 @@ static struct rk_iommu_ops iommu_data_ops_v2 =3D {
+>  	.gfp_flags =3D 0,
+>  };
+> =20
+> +/*
+> + * RK3568 NPU/ISP MMU (v1.0 revision): the page walkers fetch the DTE/PT
+> + * through a 32-bit bus, so the page tables must live below 4 GiB
+> + * (GFP_DMA32) and the DMA mask is kept at 32 bits for the same reason.
+> + * The PTEs themselves can still carry a 40-bit PA (see rk_mk_pte_v2).
+> + * The v2 MMUs (rockchip,rk3568-iommu, e.g. VOP/VPU) support 40-bit
+> + * DTE/PT and stay on the plain v2 ops.
+> + */
+> +static const struct rk_iommu_ops iommu_data_ops_v2_rk3568_npu =3D {
+> +	.pt_address =3D &rk_dte_pt_address_v2,
+> +	.mk_dtentries =3D &rk_mk_dte_v2,
+> +	.mk_ptentries =3D &rk_mk_pte_v2,
+
+[Severity: Medium]
+Can rk_mk_pte_v2() silently alias DMA above 4 GiB into low memory here?
+
+The comment claims these PTEs can carry a 40-bit PA, contradicting commit
+"accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs" in
+this series, which states that RK3568 NPU fetches through the IOMMU truncate
+physical addresses above 4 GiB.
+
+Neither __iommu_map_domain_pgtbl() nor rk_iommu_map_iova() rejects
+paddr >=3D 4 GiB, and dma-iommu clients such as the RK3568 ISP allocate pag=
+es
+above 4 GiB via __iommu_dma_alloc_pages().  If the v1.0 MMU or its 32-bit
+bus drops the upper bits, those mappings alias into low 4 GiB memory.
+
+Should rk_iommu_map_iova() reject physical addresses above 4 GiB here, and
+the comment be reconciled with rocket_gem.c?
+
+> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
+> +	.gfp_flags =3D GFP_DMA32,
+> +};
+
+[Severity: Medium]
+Can hardcoding GFP_DMA32 with a 32-bit DMA mask corrupt page tables when
+CONFIG_ZONE_DMA32 is disabled (or under swiotlb=3Dforce)?
+
+Without CONFIG_ZONE_DMA32, GFP_DMA32 falls back to ZONE_NORMAL and
+rk_dte_get_page_table() can allocate a page table above 4 GiB.  Because
+dma_bit_mask is 32 bits, dma_map_single() bounces it through swiotlb_map()
+and returns a bounce slot address instead of virt_to_phys(page_table).
+
+rk_dte_get_page_table() then stores that slot in the DTE and returns its
+virtual address.  rk_table_flush() syncs from the untouched zeroed original
+page and wipes out the PTEs, and rk_iommu_domain_free() later passes the
+SWIOTLB slot address to iommu_free_pages(), leaking the original page.
+
+Falling back to GFP_DMA when ZONE_DMA32 is absent (as in rocket_gem.c) or
+requiring ZONE_DMA32 would avoid bouncing page tables through SWIOTLB.
+
+>  static const struct of_device_id rk_iommu_dt_ids[] =3D {
+>  	{	.compatible =3D "rockchip,iommu",
+>  		.data =3D &iommu_data_ops_v1,
+>  	},
+> +	/*
+> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+> +	 * compatible.  of_match_device() picks the highest-specificity
+> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> +	 * them (and rockchip,rk3568-iommu itself, the v2 revision used by
+> +	 * VOP/VPU/...) on the plain v2 ops.  Only the NPU/ISP MMUs
+> +	 * (rockchip,rk3568-npu-iommu, v1.0 revision) have the 32-bit
+> +	 * DTE/PT fetch limit and get the constrained ops.
+> +	 */
+> +	{	.compatible =3D "rockchip,rk3576-iommu",
+> +		.data =3D &iommu_data_ops_v2,
+> +	},
+> +	{	.compatible =3D "rockchip,rk3588-iommu",
+> +		.data =3D &iommu_data_ops_v2,
+> +	},
+>  	{	.compatible =3D "rockchip,rk3568-iommu",
+>  		.data =3D &iommu_data_ops_v2,
+>  	},
+
+[Severity: Low]
+Are the rockchip,rk3576-iommu and rockchip,rk3588-iommu entries redundant
+here?
+
+Both map to iommu_data_ops_v2, which is already what rockchip,rk3568-iommu
+selects.  Since all in-tree RK3576 and RK3588 IOMMU nodes fall back to
+rockchip,rk3568-iommu (and none list rockchip,rk3568-npu-iommu), they
+already get iommu_data_ops_v2 without these entries or the comment rational=
+e.
+
+> +	{	.compatible =3D "rockchip,rk3568-npu-iommu",
+> +		.data =3D &iommu_data_ops_v2_rk3568_npu,
+> +	},
+
+[Severity: Low]
+Should rockchip,rk3568-npu-iommu be documented in
+Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml?
+
+That binding only allows rockchip,iommu, rockchip,rk3568-iommu, and
+rockchip,rk3576/rk3588-iommu with a rockchip,rk3568-iommu fallback, so any
+DTS using this string will fail dtbs_check.
+
+Documenting it would also clarify whether rockchip,rk3568-npu-iommu must
+stand alone without a rockchip,rk3568-iommu fallback and whether it covers
+the ISP MMU as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123341.8920=
+5-1-midgy971@gmail.com?part=3D9
