@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59649606A681
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7673F606A33B
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LCgfvvTQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xubQ4hyq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0834110FB74;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 638E410FB77;
 	Tue, 22 Dec 2026 16:46:29 +0000 (UTC)
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B14310E597
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:46:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B65CE10E597
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 16:46:17 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 74DDBC072B7;
- Tue, 22 Dec 2026 16:46:07 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 76FFDC072A7;
+ Tue, 22 Dec 2026 16:46:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 1ACB5602E5;
- Tue, 22 Dec 2026 16:46:08 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 23ACE602E5;
+ Tue, 22 Dec 2026 16:46:16 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 1A0A7103C1016; Tue, 22 Dec 2026 17:46:01 +0100 (CET)
+ with ESMTPSA id 33082103C1A0C; Tue, 22 Dec 2026 17:46:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797957964; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797957973; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=2UTGQK7P8ZpqXDEsIj+Yl46LjVfd1jdGWxa2/+8TjYI=;
- b=LCgfvvTQ3aaqVLJC/zAlfeeX0pXNZIoKaaiZvzclEVWaKWgo0YzsL1zDQfL5qA6ZN/0bB7
- ksjUUQbr+qdHjuR0kdFpGVKyGxSZEEfDGJWAvCGKN0S8GYXCk3uSUShwi55OEWV0H3Yd1R
- YKTJt324VJgvsiXM6/tca9M1J722Xqg9/+iCE9DGhbjfxQiDPYqzNJS7lICP09xbg3ai9D
- OptG938sUQUhKkIpDbr720TXYxdZW2l3/n+L3MkZjja5/FdpcTcqGBrXiYlh3cqnleKZ1Q
- p/X00jjjX6MiqeKyrwRWE6P59OoIvFNM3m9I+tXhmJyBAWZG3acZIroIXWzItQ==
+ bh=24t+KFZ4n9MZLa8F9GHkQrPWLc5HUfjB6VcvDbZF7g8=;
+ b=xubQ4hyqlruxVRYTC6+HnmdCpT62C2Vv6te12/tLT7ubV+9ZtC7UJ3UeWjY0rQtRDuviYS
+ xGL15mKAZz3sP5pS/IcfcS2M/e2o8pE1xA5KCZwtTvCfxU4fGlC968UveJD838nIaadGu9
+ dT0gF577g/G3uoixJ9fPbFiv0EiT4rqRIM1ny1H66ugVuaWyTQn1oXHGWNcNZ9KpEfj0JT
+ cijH6cpOuVjVD5qv+vu377KAR8E4XlfEcC9+f2FaIKpPWDp+XBqwkt9uf9J2LoZBkA2kQL
+ 4H4NzyF2bOb2b7/qi58zpKCIJUSDtA69+dVMrpQ/nUQ+lsG/kWQXWwAwr7B6YA==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:43 +0100
-Subject: [PATCH v4 10/22] phy: cadence-torrent: use
- devm_of_clk_add_hw_provider()
+Date: Tue, 22 Dec 2026 17:44:45 +0100
+Subject: [PATCH v4 12/22] phy: cadence-torrent: get the PHY reset control
+ by name
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-10-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-12-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -86,88 +86,37 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use devm_of_clk_add_hw_provider() instead of of_clk_add_hw_provider()
-so that the clock provider is unregistered automatically, both on driver
-removal and on a late probe failure.
+In v5.10, commit 4feac940ec14 ("dt-bindings: phy: cdns,torrent-phy: add
+reset-names") made reset-names a required property, and every Torrent PHY
+node in the upstream device trees, all added after this commit, declares
+the "torrent_reset" reset.
 
-This lets us drop the now-unnecessary cdns_torrent_clk_cleanup() helper.
+The driver currently requests the first reset of the device with
+devm_reset_control_get_exclusive_by_index(), relying on "torrent_reset"
+being the first entry of the resets/reset-names properties. Request it
+by name instead, with devm_reset_control_get_exclusive(), which is
+clearer and does not depend on the reset ordering.
 
-Only register the provider when the device node has a #clock-cells
-property: unlike of_clk_add_hw_provider(), the managed variant falls
-back to the parent device's node to look up the clock provider
-information. Without the check, the provider would be registered on the
-parent node when it has #clock-cells (e.g. the WIZ node that is the
-parent of the Torrent PHY on TI K3 platforms), shadowing the parent's
-own clock provider.
-
-Not registering the provider on nodes without #clock-cells is safe: the
-get callback is of_clk_hw_onecell_get(), which expects a clock index in
-the consumer reference, so no device tree consumer can reference these
-clocks without a #clock-cells property anyway. Platforms that consume
-the PHY refclk, such as the PCIe host controller on TI AM64, set
-`#clock-cells = <1>`.
+No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index f468e2a58d35..fb7239a40c2b 100644
+index d3988051a74e..f3a875afc128 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -2384,13 +2384,6 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 	return 0;
- }
- 
--static void cdns_torrent_clk_cleanup(struct tp_data *tp_data)
--{
--	struct device *dev = tp_data->dev;
--
--	of_clk_del_provider(dev->of_node);
--}
--
- static int tp_clk_register(struct tp_data *tp_data)
+@@ -2432,7 +2432,7 @@ static int tp_of_get_reset(struct tp_data *tp_data)
  {
  	struct device *dev = tp_data->dev;
-@@ -2423,10 +2416,17 @@ static int tp_clk_register(struct tp_data *tp_data)
- 		return ret;
- 	}
  
--	ret = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, data);
--	if (ret) {
--		dev_err(dev, "Failed to add clock provider: %s\n", node->name);
--		return ret;
-+	/*
-+	 * Only register the provider on nodes that actually expose clocks (#clock-cells).
-+	 * Otherwise devm_of_clk_add_hw_provider() falls back to the parent device's node,
-+	 * which would shadow the parent's own clock provider (e.g. the parent WIZ node).
-+	 */
-+	if (of_property_present(node, "#clock-cells")) {
-+		ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
-+		if (ret) {
-+			dev_err(dev, "Failed to add clock provider: %s\n", node->name);
-+			return ret;
-+		}
- 	}
- 
- 	return 0;
-@@ -2799,7 +2799,6 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	clk_disable_unprepare(tp_data->clk1);
- 	clk_disable_unprepare(tp_data->clk);
- clk_cleanup:
--	cdns_torrent_clk_cleanup(tp_data);
- 	return ret;
- }
- 
-@@ -2817,7 +2816,6 @@ static void cdns_torrent_phy_remove(struct platform_device *pdev)
- 
- 	clk_disable_unprepare(tp_data->clk1);
- 	clk_disable_unprepare(tp_data->clk);
--	cdns_torrent_clk_cleanup(tp_data);
- }
- 
- /* Multilink PCIe and USB Same SSC link configuration */
+-	tp_data->phy_rst = devm_reset_control_get_exclusive_by_index(dev, 0);
++	tp_data->phy_rst = devm_reset_control_get_exclusive(dev, "torrent_reset");
+ 	if (IS_ERR(tp_data->phy_rst)) {
+ 		dev_err(dev, "%s: failed to get reset\n",
+ 			dev->of_node->full_name);
 
 -- 
 2.56.1
