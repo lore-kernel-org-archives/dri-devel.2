@@ -2,94 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18144606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2D0606A685
 	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVy5xBw3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNfkU3ot
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B24710FC81;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7ECA110FC76;
 	Tue, 22 Dec 2026 20:21:15 +0000 (UTC)
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com
- [74.125.224.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4453910FC71
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:21:04 +0000 (UTC)
-Received: by mail-yx1-f42.google.com with SMTP id
- 956f58d0204a3-681d486e02cso950562d50.0
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:21:04 -0800 (PST)
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com
+ [209.85.128.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92EBF10FC62
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 20:21:05 +0000 (UTC)
+Received: by mail-yw1-f171.google.com with SMTP id
+ 00721157ae682-8b92245c36dso5512277b3.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 12:21:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970863; x=1798575663; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=gd9l3gHCeWwDiz/QHWRMT34Hejx3H5f7SLoVEeLbLl8=;
- b=zVy5xBw3T+pQDhVIhnW4xYIVaLKAIWKAheYRykvVKZyABsmX41rpJNesnLFDulcTca
- X/esB7ypuop9664yd4ycvy++kfL6a5dR3LAZVTP8p6LKafwNcowoaYrkxbP6u/98k6yD
- p09LheuHHW2eBIIVPaLzq596+rOOPbmlk0rq+Rw5ypTvgve9jb6IdSmU50AJFT+8JGoB
- uYsWhgylylPIP5HwFlhqqa+fpEW6a0blwDaB/sGMxB/SCtXXHT+pbDqxrY457gcGG7NQ
- TWH2qggmFr0o19y4ps2mdb343YAhulMzA5WY1AwvTpvQsALBwa5dsIWJvt+8lG+33r4R
- Wl5Q==
+ d=gmail.com; s=20260707; t=1797970864; x=1798575664; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=E8hgjfykyY1a6hBybIYVmdAy7c7k97GzlPbgYohtGzA=;
+ b=hNfkU3otvUFYXoLCV/KKzlBb6nV3+LwE9utK7w8wP+hiwTwRZ1B25ocy4EeW2Rmkg+
+ qAbKRZRH25rPQtT5cOJ04elLnzKS52aoXdepIKKwbG2Dm577/VoImeUwzp2x4P9w6jmg
+ N/MCMWVRlRbiAEuR8L3IIRWgfNoHN44/GwQffnimEuxO/9RQ8YPQ3WjXfY5TExSz9VSn
+ EWbt+LYasDUmnVufhuVsH+ZfNlBf48ba64tDF6GbnC8ZZo19ynwVsAlAUcA2PF+lE1bh
+ dVLZnM+0H9ZWm3hnVJo/x4pjIf/i54RnIqB4QirkW/XVxY2iTBT7wJor8/pkabkgt5zb
+ 4wcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970863; x=1798575663;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=gd9l3gHCeWwDiz/QHWRMT34Hejx3H5f7SLoVEeLbLl8=;
- b=HklELvqYqfiIFcVpHhowd4l29bMmLQRUIfj/Xh/vFjS3+KjArSouXrOj/qWQBvMxJU
- tE5nQJpHE2+G60xtiZYQsyl37zBaxxyNpp081fO/a5grhTl+lARAcXjeZ7XBvEd/P1xc
- I9Zlf0NdUgkDKtX7anpXwMeqDX944lnbwwvceuB9PZSmsmq8R/zJAjUd/fZ3R6QyEFqy
- +35Kbv0q+Azvi+hHQHQX7lklDIuye1HSfObPo6bm7hg/NvNwEQ66LH1+klNLT3dCBsPs
- sRjD0XcHNlPOK+j99bvtw995CTpe0Aw4yFzQKIFJ9MrvkBCG96ST4pZOnyHUQJeJWTYl
- QrPg==
+ d=1e100.net; s=20260707; t=1797970864; x=1798575664;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=E8hgjfykyY1a6hBybIYVmdAy7c7k97GzlPbgYohtGzA=;
+ b=povPpw6a9ec7g2aLRGmY+AigLkqml7y50lGnUMfTuevkmBJmQVcJ8GOTJ7YAMv93wi
+ ZSCYoYKcCEf25XvfIgwYdgeSR8LIvmMkpWo0pbCRnX4DplLPIDnmMJ1Ii29gfAieOCoz
+ Q0/LbZsibQsOPTtIeRR5qobD2boEGjn94mbD3vZt2GOjhi4S0BKOEmMKmtggrCiV9R2b
+ Li/Fd57P2/y7srVbbXuElrbyHvDZE9sYC7n2S+v56o3yWNGTbdHM/geIiQlJhQAl9Qpy
+ TxujhZj/RjX0JJmsKHByPMOfcuQJxYy45vctEn4vFv8/ApG0WypcYTAk9xoY5O/6Q0DG
+ JDdQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEPy/18+592VfV9a6IGxOQTIpy6NsbZU8XCy+by0uUksxjPq60RhEdE8ASZVu3ePF/m9n/3KpYHa5Q=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF5aEKpp6pmVkbA2NpzziP+f+xkSb4vszwc5mm2c/zwQ4J1Ob/k
- jauGOPdNIlvNCRHJuTzfDmQdBV0dgpU7FsVNL7/AcQCb8BZ4s62+SiLhjGwGpPpo
-X-Gm-Gg: AZFdTZcBLoOXlnC32ztW//c6EjFAmkGKE4AwGoxftR+5Tg7qMPbHz8MceDxLnMzvwja
- vVgf4XMKSNz0lXl1/tXJmaZdcKx4fTpm2Wa6dFnHMlfMoYp6W2A3atlKNP5JZHFC3+pWYiHVpEq
- cGAvsjh2vD63OTplsz8gaVO3JdmyvwvXcRBzysAsqK/XpYkv3vNcwfHi4xXV1ORWGGokQPOr91/
- h5J6qzu9uVNWRRbD+Gd2mOOIDI8J+EaH2s6mi0E+ScAi7JNT7E2Iw8IyvFNuxPNskr0IjbCOlYq
- LdLbUoOjgcu3fD7Dzj7KR0rV/0+uMmFTmutHyKCIkt3TsEEovKA51fbzBmHXYAL+CVnEU7GTRdj
- mSaGGuw39cV9Vm9BM1B3z+kB27RRh0bItef5UCzSHqpCZh8ZiszKrIzIxmnd31LpyVAdyg7CZYj
- rEdgrunoTInsDkxusyVEG2rZc3zSq1qWN2ivWU3+u//UoT63y7cJ0kF6MJScdjgLxcWUqmmagKu
- m8dYoRa9mKZmjfSVMML9yAUqRQvh+Mqk71hlvAqhsWNkajmSWW2VZ+pkYvzXP5I8muux0BeE9vc
- iBGoUrFXJHtgoTUstpaPpfhnErkKKd2itwVCpTdi0Q8g66MzTjJn+K5Emz72yiTfFpFEocloOCi
- mXmZVjnqwHxM5u4B1DTJkhcHWXLAzJzUmE/BUHwHFz7uNEgSr6d9oU+vXWcfEVKw=
-X-Received: by 2002:a05:690e:b88:b0:680:2988:8d9c with SMTP id
- 956f58d0204a3-6820ebdd429mr1427696d50.86.1797970863141; 
- Tue, 22 Dec 2026 12:21:03 -0800 (PST)
+ AL+hErGlMbQgL2B3QcN8s/0KguZ9vUssL/3lT//9VDmDWXMMLeZ5ggryKtdRFV6uooHS6CzAyBbdRYbB714=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH/c9gDXOMAQ3P/QRvullzvA4ydF6uwhNxGelNjvH2z9Nb5hXIs
+ zU3m8m1CNPrk0adAWj1Yl2C/EhT/mJHyeonImEfaSoFlYctq1/QNgu+HvovYil8e
+X-Gm-Gg: AZFdTZf52DDtaeKMbylXdsc6vphRTD7AS4N/GZhiMRhQL5y+IsIa2Y3LipQNT3iZjHg
+ +q06eNkHajJzZufXapbiBesl2Yv/8Z+aVXeHDHLIxGrKUQeGNWp9PDHbM7YWE0mbdvw1SHIKZo5
+ K7XSHQh31kHP3J+UlrySYmLx79qAoRTLwBLnd1YKO5u/+YUlv+QK/sAQ3Hi0UhPWFr41CEaqS8P
+ PfGi2uWY00meNr3S0Aq6Y2uU/ktUBkGQnqMct8m1CfcjAgazkPlFhENcOjE/CSp6x2ZuK9t2Rri
+ ApuOUwUlSWt//nTHm0Z24VRqXHYiNbHwLvhNET/mmH0fLxPaBBDbANhKesQKOIZr1hDU+xJhlbB
+ ly1kXaCvG+QxonquFTbVRnCQPJG72sukKEqYMBQ2Zf3dch92JDZMjtW6WceT94U+iXB6oA3NjjV
+ SMKoszMewRLxHbIkAqA2vgDdW/0JCjYMp0SgNxwYLJDHkbOwOWO2nI12cSv0IcQdxaiAkeQuRpR
+ qcFtXDyVpqLmpmlZrKVSaunRikf5xiCYnDzoyXgT9XtFs3sYJVJqX5t9NYKr9KDPo4XQviNazfE
+ pfbobqtdCFUeDarRD2Rk2vg+97nlzIGZpVedcpdH175laqLmWMIzMpDPJzKpoG3MQZTF6EKM/sF
+ xBYZ5GCzdztFgR5K1I5Y9VYvI25czZAffmyOa6KnHpmjApo5hE+f5Roh2wS7uo+/lDtpPtU8DNO
+ Go8k86egrW
+X-Received: by 2002:a05:690c:c390:b0:8b4:dc5f:a85a with SMTP id
+ 00721157ae682-8b9194bafc2mr8472897b3.63.1797970864557; 
+ Tue, 22 Dec 2026 12:21:04 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-681d94bd9b0sm4593291d50.9.2026.12.22.12.21.02
+ 00721157ae682-8b8e2ecb6f3sm52932167b3.29.2026.12.22.12.21.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:21:02 -0800 (PST)
+ Tue, 22 Dec 2026 12:21:03 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:21:01 -0500
+ Tue, 22 Dec 2026 15:21:03 -0500
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH RFC 0/2] drm/radeon: vramclear parameter to zero new VRAM
- buffers
-Date: Tue, 22 Dec 2026 15:21:00 -0500
-Message-Id: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
+Date: Tue, 22 Dec 2026 15:21:01 -0500
+Subject: [PATCH RFC 1/2] drm/radeon: add a DMA fill hook for rv7xx
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3SQT3aLElNT8PN2yosTc5JzUxCLdZNMUA8uUNBNj80QDJaDOgqL
- UtMwKsKnRSkFuzkqxtbUA3jx3hWoAAAA=
-X-Change-ID: 20261220-b4-radeon-vramclear-c5d09df437a0
+Message-Id: <20261222-b4-radeon-vramclear-v1-1-542c2476ef3a@gmail.com>
+References: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
+In-Reply-To: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1403; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=Jk/WV7ObUCpNNPgl4eQs2Kp9DrN7E8pEXtW0IqdLq9Q=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bq9dUfyk9r/MVzvNaew9AVzHjmxZ9ezIucXM8r0Bk
- 4I7Fc8adkxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDx4iBi1MAprp8PsM/s4lTko3lcm1fTJ6tlb3xVPHJo9dytKR2/Lf9fPRTZ9TLxwz/g/ftSX/
- tM/NK807mfoPvnp/XxJ8Ke2Ht7PlmzSYttXNybAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4461; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=bnQh0cP7QfTp1dA5Uc/hh77xCEYqgAZybqWP6BM7OY4=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bq8VSXz2w8LIx6y3aqfPj3VP2m04NNX337Br3/ftj
+ 9HcS+XCHRNZGMS4GCzFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMWLg4hSAqX7Nwciw5GQFg+X0FtesOVKhETcm+FevsnEvOzj50lwbLY7tjqfCGRm+/P3/LqL
+ tXe937h6rf3WTFnBr2ZSs+JsZ/mSfmWLwv2QOAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -111,40 +110,120 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-radeon doesn't clear VRAM before giving it to a new buffer, so one
-process can read what another left there. These patches add a vramclear
-module parameter, off by default, that zeroes new userspace VRAM buffers
-with the DMA engine. Only rv7xx is implemented.
-
-Is this something you want in radeon? If so, should it be on by default?
-I can add other families if there is interest.
-
-Buffers are not cleared when the DMA ring isn't running.
-
-On an RV730, creating a VRAM buffer takes 115 to 137 us instead of about
-101 us, for sizes from 4 KB to 64 MB. The fill runs at about 12 GB/s, so
-a 64 MB buffer is idle after 5.7 ms.
-
-I used Claude to write these patches.
+The next patch clears VRAM with the DMA engine's constant fill packet.
+Add a fill hook to the asic copy functions and implement it for rv7xx,
+whose packet layout is the one the r7xx CS checker accepts. Families
+without a fill function leave the hook NULL.
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (2):
-      drm/radeon: add a DMA fill hook for rv7xx
-      drm/radeon: optionally clear new VRAM buffers
-
- drivers/gpu/drm/radeon/radeon.h      |  6 +++++
+ drivers/gpu/drm/radeon/radeon.h      |  5 ++++
  drivers/gpu/drm/radeon/radeon_asic.c |  1 +
  drivers/gpu/drm/radeon/radeon_asic.h |  3 +++
- drivers/gpu/drm/radeon/radeon_drv.c  |  4 +++
- drivers/gpu/drm/radeon/radeon_ttm.c  | 33 ++++++++++++++++++++++++
  drivers/gpu/drm/radeon/rv770_dma.c   | 50 ++++++++++++++++++++++++++++++++++++
- 6 files changed, 97 insertions(+)
----
-base-commit: 1fe77ae4352dad3841cca7eba06b14d7e08d4147
-change-id: 20261220-b4-radeon-vramclear-c5d09df437a0
+ 4 files changed, 59 insertions(+)
 
-Best regards,
+diff --git a/drivers/gpu/drm/radeon/radeon.h b/drivers/gpu/drm/radeon/radeon.h
+index 527b9d19d730..1fe04b829ebc 100644
+--- a/drivers/gpu/drm/radeon/radeon.h
++++ b/drivers/gpu/drm/radeon/radeon.h
+@@ -1910,6 +1910,11 @@ struct radeon_asic {
+ 					    uint64_t dst_offset,
+ 					    unsigned num_gpu_pages,
+ 					    struct dma_resv *resv);
++		/* constant fill on dma_ring_index, NULL if not implemented */
++		struct radeon_fence *(*fill)(struct radeon_device *rdev,
++					     u64 dst_offset,
++					     unsigned int num_gpu_pages,
++					     u32 value);
+ 		u32 dma_ring_index;
+ 		/* method used for bo copy */
+ 		struct radeon_fence *(*copy)(struct radeon_device *rdev,
+diff --git a/drivers/gpu/drm/radeon/radeon_asic.c b/drivers/gpu/drm/radeon/radeon_asic.c
+index b5a0109b2e2c..31a4281dc29d 100644
+--- a/drivers/gpu/drm/radeon/radeon_asic.c
++++ b/drivers/gpu/drm/radeon/radeon_asic.c
+@@ -1250,6 +1250,7 @@ static struct radeon_asic rv770_asic = {
+ 		.blit = &r600_copy_cpdma,
+ 		.blit_ring_index = RADEON_RING_TYPE_GFX_INDEX,
+ 		.dma = &rv770_copy_dma,
++		.fill = &rv770_fill_dma,
+ 		.dma_ring_index = R600_RING_TYPE_DMA_INDEX,
+ 		.copy = &rv770_copy_dma,
+ 		.copy_ring_index = R600_RING_TYPE_DMA_INDEX,
+diff --git a/drivers/gpu/drm/radeon/radeon_asic.h b/drivers/gpu/drm/radeon/radeon_asic.h
+index 9e697f10f9ca..feb20f042b45 100644
+--- a/drivers/gpu/drm/radeon/radeon_asic.h
++++ b/drivers/gpu/drm/radeon/radeon_asic.h
+@@ -472,6 +472,9 @@ struct radeon_fence *rv770_copy_dma(struct radeon_device *rdev,
+ 				    uint64_t src_offset, uint64_t dst_offset,
+ 				    unsigned num_gpu_pages,
+ 				    struct dma_resv *resv);
++struct radeon_fence *rv770_fill_dma(struct radeon_device *rdev,
++				    u64 dst_offset, unsigned int num_gpu_pages,
++				    u32 value);
+ u32 rv770_get_xclk(struct radeon_device *rdev);
+ int rv770_set_uvd_clocks(struct radeon_device *rdev, u32 vclk, u32 dclk);
+ int rv770_get_temp(struct radeon_device *rdev);
+diff --git a/drivers/gpu/drm/radeon/rv770_dma.c b/drivers/gpu/drm/radeon/rv770_dma.c
+index 4c91614b5e70..540ac6815fcf 100644
+--- a/drivers/gpu/drm/radeon/rv770_dma.c
++++ b/drivers/gpu/drm/radeon/rv770_dma.c
+@@ -92,3 +92,53 @@ struct radeon_fence *rv770_copy_dma(struct radeon_device *rdev,
+ 
+ 	return fence;
+ }
++
++/**
++ * rv770_fill_dma - fill memory using the DMA engine
++ *
++ * @rdev: radeon_device pointer
++ * @dst_offset: dst GPU address
++ * @num_gpu_pages: number of GPU pages to fill
++ * @value: dword to write
++ *
++ * Fill GPU pages with a constant dword using the DMA engine (r7xx).
++ * The commands must fit in the DMA ring, which limits a fill to about 1 GB.
++ * Returns the fence of the fill or an ERR_PTR.
++ */
++struct radeon_fence *rv770_fill_dma(struct radeon_device *rdev,
++				    u64 dst_offset, unsigned int num_gpu_pages,
++				    u32 value)
++{
++	struct radeon_fence *fence;
++	struct radeon_ring *ring = &rdev->ring[R600_RING_TYPE_DMA_INDEX];
++	u32 size_in_dw, cur_size_in_dw;
++	int i, num_loops;
++	int r;
++
++	size_in_dw = (num_gpu_pages << RADEON_GPU_PAGE_SHIFT) / 4;
++	num_loops = DIV_ROUND_UP(size_in_dw, 0xFFFF);
++	r = radeon_ring_lock(rdev, ring, num_loops * 4 + 8);
++	if (r)
++		return ERR_PTR(r);
++
++	for (i = 0; i < num_loops; i++) {
++		cur_size_in_dw = min(size_in_dw, 0xFFFFu);
++		size_in_dw -= cur_size_in_dw;
++		radeon_ring_write(ring, DMA_PACKET(DMA_PACKET_CONSTANT_FILL,
++						   0, 0, cur_size_in_dw));
++		radeon_ring_write(ring, dst_offset & 0xfffffffc);
++		radeon_ring_write(ring, value);
++		radeon_ring_write(ring, (upper_32_bits(dst_offset) & 0xff) << 16);
++		dst_offset += cur_size_in_dw * 4;
++	}
++
++	r = radeon_fence_emit(rdev, &fence, ring->idx);
++	if (r) {
++		radeon_ring_unlock_undo(rdev, ring);
++		return ERR_PTR(r);
++	}
++
++	radeon_ring_unlock_commit(rdev, ring, false);
++
++	return fence;
++}
+
 -- 
-Matt Turner <mattst88@gmail.com>
+2.56.1
 
