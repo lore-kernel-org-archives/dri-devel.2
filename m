@@ -2,76 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BEA606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C14606A31A
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cUnCnLuW
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TQkhYkfm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A107810EA86;
-	Tue, 22 Dec 2026 01:31:23 +0000 (UTC)
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
- [209.85.210.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B5DF10EAAF
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 01:31:17 +0000 (UTC)
-Received: by mail-pf1-f174.google.com with SMTP id
- d2e1a72fcca58-8f23e273f34so138583b3a.1
- for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:31:17 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EAE6510EAAF;
+	Tue, 22 Dec 2026 01:31:53 +0000 (UTC)
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
+ [209.85.214.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2818010EAD6
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 01:31:47 +0000 (UTC)
+Received: by mail-pl1-f179.google.com with SMTP id
+ d9443c01a7336-2f59f770a06so2023445ad.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 21 Dec 2026 17:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797903077; x=1798507877; darn=lists.freedesktop.org; 
+ t=1797903107; x=1798507907; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=/YEkbV0xsZgr2LV4rmykAmgTRcJi+fw93JXlwkiw334=;
- b=cUnCnLuW3MDJk7ySKiC8dXOMfc8dvSBB1BCgG30yBZL2dMhl/SjmpYdmtzVG8od8PF
- /sauJyGdcXRUioIoogYsQXOFL9EDVfmPd1q3UFBw0rX4r6lWpB1ncTPPnrKe4qkbAmMc
- MH5rvio2JJLUyGcswqJvljNzQz9T/TLq1vG9f7NuCJ/URUsAGAbZdeWrvKOm+Ol4JBQT
- z/6WjTqElx0cFKF8ECL3SyvYNouhDh5wfYAm9rJ5cY6DRb6xSuaLJn4NapAYfzk/h0i4
- Vdsc4BnPJpZ7ngHHbYKNsscwlfWK4aikcIHmY3w2OQWqmNgKhMMMZcYV0DpXSClZKV32
- m7PQ==
+ bh=+kqixScA2Lkb2XTuaYPJ1mlsRtGrSPzsfPd9Ef701sE=;
+ b=TQkhYkfmGXbuJ0jGyaAiP4UybR7UGy2B9gvn0W0dWpUeTR7pm17egALFc6uQd9Zqle
+ RzeZkJaWX42exH30Muj0hfq0LqGQDjszplZoLHtnciPwh+EmFVeNPowzlxbTJIfiVJWA
+ eS2waL0yUGWZ634Are/DXQR73D0H8f7bZDLQ/9RC3ZwKusprCHY+8RAAGDtwReBY5QcQ
+ vrOdlSPDtpWRNtkNHsePGGcneMo592cs/u9QXzR47X/MRcohNxzQIVaNQF6mCqWKdFVz
+ Nj9ZtrrgTysiOcMOLmwAXqe90bslNh+W2zxfYepFr5A9eycejN/IDpGs9s6gYQ3cyToI
+ ANLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797903077; x=1798507877;
+ d=1e100.net; s=20260707; t=1797903107; x=1798507907;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/YEkbV0xsZgr2LV4rmykAmgTRcJi+fw93JXlwkiw334=;
- b=BLn4qKeGIv7NV1R9o1QQkKqmlRZ6Vj8L1PKW0jgBSvZD1WDTTT9beh8S9l3cYEsvkk
- YQ50gpeMcektY7QQG0ZbomSAe4NgTYwECs2JmuCz+9PrLt09svirEyn7CO3pj0xFpQ2j
- upnK/fw5IqziXUOocnsa/3J1/nivOwfr4oqhCAQKaNvq8Nl/JYjiIlXMFmhcZVB7U3ta
- MlPbkklMptSAeMKobJzqMAijOjA+U9c8FFzrn2tesRkYlfeSsbIiH/FdsYyC6kpURxQK
- lZgrDGdjbf452XwT+OHasuv9zQ87hrQOorqFd/yGKbQEja/u6SXNdRn+FXznhqblB3p/
- O1NA==
-X-Gm-Message-State: AB4q+uFjK7tbnvHYV3zWCWYQIXtkERO35gsxjSGZQHZ19M4B2Eb8Z+08
- 7koIKFquO3mr9bVscoK/nJRqJ5HW1Sdiv8yhrtVs4NMGtDZaS4kxJf5/WK+iJuIoGyA=
-X-Gm-Gg: AZFdTZfITaRMo78TCJfyFQBzP8Rmff82MLCwHXEXY/pf4rposMUB8GZYhzmEdHJ8pn1
- gRX3s9dpN//iJoAiAmd5cU0/2grt+z4e0Ap08mV29HqX+hKRNhew9bauj4iDlL+Nbz38IJgrmmB
- +mgrKYzdF+yjG6E1828SmmKniB/x5fP5k5yCXnbemShe0KfvLbhwKZT7PPahKczKPbFUzw55rHd
- ZHo2Q0KUmYQP4+FNUlPO5B9e4l0Uk9P2LozwejHqAUwlHXP3SXXDhyVuVdZbDLvph15WTIz21a/
- I1DexAboLTS6eE2/huuh89jrri2krOWolysN8OLBp1pJuOs8VSsHsYWYDnOB2wBi1SbM1xbE43s
- 7mfFEhs7okudBdDXD7W+rljO+qWoZV4lccuBlFUovvKSUaUJFJhzfaI0snR6yY1dzYNLbCdyPdQ
- +OhpjMWNEEU2eNZNMyKLK6caIAIWLp75WHFRdRIz2MuAAaL3Og2wPghs+eXdXacYXxr9JUuCaFM
- /npH+Buip8Q/xNkbuYD0UDqbj4+bKh+QaOMiMygBaeMsL4XKtT7DWcwUMcalf0xC5Oyp25PqeF1
- wjdgMNSnIwcgXLyGidomixFPOPQtm0YbhsTG3b1yV4JD3seHt3uKQGq25/1moABi3XTzl9UG1fF
- rH/E+1Jm+
-X-Received: by 2002:a17:90b:4a8a:b0:3b0:9cc6:62c1 with SMTP id
- 98e67ed59e1d1-3bbbbbcde54mr521223a91.63.1797903076909; 
- Mon, 21 Dec 2026 17:31:16 -0800 (PST)
+ bh=+kqixScA2Lkb2XTuaYPJ1mlsRtGrSPzsfPd9Ef701sE=;
+ b=G8fDCvlbsW8uU4SjoJBf9vjRIli/H4ClVjjGHgAAaYlLnknKJfoayMl2LAAE5g27n4
+ tKmngEyZj1rnSKpz+d4pF8iNO5MsUPpaqymAp0aubNSK1wNgZ7z79KFLa7u/47zVP18Q
+ PhwMDdnokK+MKcWEdv2VohSRaYGQRjjGymYkZZ5kn5A2rV0UxjAGHPLYj2ynmJpsu2pt
+ kPicxEzk4z4hDS7W1Q55l49X/6lE4QlvZXHdRJfjH1HIOZin0Z8yZMnnklal/lLKLRg3
+ i+d/1Z2gMFOfaopc+Qp6bY+xnR/Z5HaEPFVfSl3WZy1WeDGSWSirlzvNP3yuA+jrlK9G
+ C1HA==
+X-Gm-Message-State: AB4q+uHsxY16i4lcYKDcHEgV3ephW38zHloGfuPg+XsNLGhnl+rl0Ole
+ uyeGYVsZtBEpr6/0Q6ws+FRJy07PC7DVnmisjikJuIb+JRIyFYKrSPhrO8gnmGUT95Q=
+X-Gm-Gg: AZFdTZdUS+D//2+H4wtelawROtI2dQoyEWaJl9WQhUVcWAEfEVlQfpT1CbHPa64JISt
+ SNswLuYXyRCpnRQH2F1BjpnZ0e73pVwp5afnA410m659P5Ylv09G8xBZzqQHn0j0/Odqz/8b/GM
+ d7HuLMXLBOYsopyZNIRJqfum7FZalNtfawwbOAtPHNApbRqCR27eR6TxE87vwrvgveohQQb6iak
+ u83zrguIGL3AYKGop/dZCDObrwg9gcSpWuRKo/tOz4wWLEz1ce6N9XkvP68isLt5i4rLXNTc0qS
+ FYI5HH2ltiFWDn/QtCifOfgMhroqkgDzAeHJ2fJdoiwXgAl9lbX/SVbuqrKA4vxp/hjHZVdC/Mo
+ C1fO2DSW9/NAb70FjrrOhEUC3stEBzq+GOnCjd0l9w6X6QmP9Sj667y2P8GL+F5rub4Q71mMdpT
+ u1d+tBdAl0uEtb4xpy6FHWGRhBBeN2AgTuNv40DHtIIa6ImfdV1oyEqPWqNSxVNuXC42PdickN+
+ 8b9BxNnEwBM78JtGZbI6cbb7qKkGGQaCx5ZtVMsSpiXZ4Xqo98NI+Pu2daP+h2TELqnX/utDHUZ
+ Vuv7iBroN3rsWqShozrnmb4FBI7eMG6cH3tukkAxS4OKcGp9FipE2xiC/HSW5TzTk67b9OmRunb
+ qUgrzk3aX
+X-Received: by 2002:a17:903:1c3:b0:2f0:3647:6224 with SMTP id
+ d9443c01a7336-2f7721603bcmr3015685ad.61.1797903106604; 
+ Mon, 21 Dec 2026 17:31:46 -0800 (PST)
 Received: from zjn.huaqin.com ([103.117.77.128])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb719a2b06sm5501994a91.2.2026.12.21.17.31.10
+ d9443c01a7336-2f75afd35cfsm17591875ad.51.2026.12.21.17.31.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 17:31:16 -0800 (PST)
+ Mon, 21 Dec 2026 17:31:46 -0800 (PST)
 From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 To: cengjianeng@huaqin.corp-partner.google.com, intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 2/2] drm/i915/panel: anchor VRR on the highest
- vrefresh mode of the panel
-Date: Tue, 22 Dec 2026 09:31:01 +0800
-Message-Id: <20261222013101.1720136-1-cengjianeng@huaqin.corp-partner.google.com>
+Subject: Re: [PATCH v12 1/2] drm/edid: prefer the highest vrefresh native mode
+ for adaptive sync panels
+Date: Tue, 22 Dec 2026 09:31:29 +0800
+Message-Id: <20261222013129.1721660-1-cengjianeng@huaqin.corp-partner.google.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-281604@kernel.org>
-References: <sashiko-outbox-281604@kernel.org>
+In-Reply-To: <sashiko-outbox-281614@kernel.org>
+References: <sashiko-outbox-281614@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -95,41 +95,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-Thanks for the review. Fixed in the next revision.
+Thanks for the review. Both issues are fixed in the next revision; this
+supersedes the additive flagging I described in the reply to the earlier
+round of this patch.
 
-On Mon, Dec 21, 2026 at 12:24:53PM +0000, sashiko-bot@kernel.org wrote:
+On Mon, Dec 21, 2026 at 12:27:15PM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: Medium]
-> Can panel_anchor_fixed_mode() still select a fixed mode that requires pipe
-> joiner?
+> Does leaving DRM_MODE_TYPE_PREFERRED set on the replaced mode defeat the
+> promotion for drivers that walk connector->probed_modes in insertion order?
 >
-> intel_dp_joiner_candidate_valid(..., 1) only checks hdisplay and
-> force_joined_pipes without limiting mode_valid() to one pipe.  In
-> intel_dp_mode_valid_format(), for_each_joiner_candidate() falls back to
-> multiple pipes and returns MODE_OK if single-pipe dotclock or DSC fails.
+> For example, intel_panel_add_edid_preferred_mode() runs directly after
+> drm_edid_connector_add_modes() without sorting and breaks on the first
+> DRM_MODE_TYPE_PREFERRED entry, so intel_panel_preferred_fixed_mode() still
+> picks the original lower-refresh timing (nouveau_conn_native_mode() does
+> the same).
 >
-> Picking a joiner-only anchor during a full modeset for a lower refresh rate
-> either fails the commit when an adjacent pipe is busy or enables pipe joiner,
-> which clears crtc_state->vrr.in_range in intel_vrr_compute_config() and
-> disables VRR and LRR.
+> Even when drm_mode_sort() runs, drm_mode_compare() ties on
+> DRM_MODE_TYPE_PREFERRED and resolution, then compares integer-rounded
+> drm_mode_vrefresh() and breaks ties by pixel clock, so a lower-refresh mode
+> with larger blanking (such as 59.94 Hz vs 60.00 Hz) can still sort first.
+>
+> Keeping the flag on replaced modes also breaks the single-preferred-mode
+> contract documented in include/drm/drm_modes.h and exposes two (or three,
+> when both the base and DisplayID passes promote) preferred modes to
+> userspace.
 
-Correct, the v12 hdisplay-only precheck misses candidates which need
-joiner for dotclock/DSC/bandwidth reasons. Fixed by restricting the
-connector validation of each anchor candidate to a single pipe: for DP
-and eDP connectors, panel_anchor_fixed_mode() now saves
-connector->force_joined_pipes, sets it to 1 around the
-helper_private->mode_valid() call and restores it afterwards.
+Agreed on all points; the additive flagging was a mistake. It was
+introduced to address a review concern that a promoted mode pruned by
+mode_valid() would leave the connector without a preferred mode, but it
+breaks the drivers that walk connector->probed_modes in insertion order
+and break on the first DRM_MODE_TYPE_PREFERRED entry, breaks the
+single-preferred-mode contract, and makes the sort order ambiguous.
 
-With the forced value, intel_dp_joiner_candidate_valid() rejects every
-joiner candidate other than num_joined_pipes == 1 inside the
-for_each_joiner_candidate() loop of intel_dp_mode_valid_format(), so a
-candidate which would only pass the link validation with pipe joiner --
-whether due to hdisplay, dotclock, DSC slice count or link bandwidth --
-gets MODE_CLOCK_HIGH instead of a multi-pipe MODE_OK, and is skipped as
-an anchor. If no single-pipe anchor exists, the commit falls back to the
-normal fixed mode selection, so a valid lower refresh rate modeset is
-never blocked by the anchoring.
+Fixed by moving the flag instead of copying it: when the candidate wins,
+the PREFERRED flag is cleared from the replaced mode, from the other
+descriptor modes in the scanned range (e.g. a DisplayID native preferred
+timing that lost the promotion) and from a preferred mode carried over
+from another descriptor range, so the connector ends up with exactly one
+preferred mode.
 
-Using connector->force_joined_pipes needs no new plumbing and is exactly
-the constraint the debugfs knob exposes; the save/restore happens under
-the modeset locks of the atomic commit, so it does not leak into
-concurrent validation of other states.
+The prune concern that motivated the additive flagging is handled by the
+drivers' fallback behaviour instead: when no DRM_MODE_TYPE_PREFERRED
+entry survives mode validation, intel_panel_add_edid_preferred_mode()
+falls back to the first probed mode, which is the panel's first detailed
+timing, i.e. the original preferred timing. A preferred mode pruned by
+mode_valid() leaving the mode list without a preferred flag is the
+pre-existing behaviour for any undrivable preferred timing, not
+something this quirk introduces. And on the quirked panels the promoted
+highest refresh rate timing is the product-intended default anyway, so
+the i915 panel fixed mode follows the promotion as intended.
+
+> [Severity: Medium]
+> Can passing preferred_mode as preferred_hint here prevent promoting a
+> higher-refresh DisplayID native timing?
+>
+> On EDID 1.4+, add_detailed_modes() unconditionally marks the first
+> base-block DTD as preferred, so preferred_mode is already non-NULL when the
+> DisplayID pass runs.  When the base block holds a smaller compatibility DTD
+> and the panel's native timings live in DisplayID,
+> edid_fixup_preferred_max_vrefresh() skips scanning for DisplayID's preferred
+> mode and ignores DisplayID timings at the larger resolution.
+>
+> As a result, the higher-refresh DisplayID timing is never promoted, while
+> drm_mode_displayid_detailed() still leaves DRM_MODE_TYPE_PREFERRED set on
+> the lower-refresh DisplayID timing, letting it outrank the base DTD in
+> drm_mode_sort() and contradicting the commit message's claim that a
+> DisplayID mode only becomes preferred when it matches the current preferred
+> resolution at a higher refresh rate.
+
+Fixed by giving a preferred mode marked by the EDID parsing in the
+scanned range precedence over the hint: the DisplayID pass now anchors
+on the DisplayID native preferred timing when drm_mode_displayid_detailed()
+marked one, and promotes the highest refresh rate mode of that timing's
+resolution within the DisplayID range, so a DisplayID native timing at a
+larger resolution is no longer ignored in favour of the base block
+preferred mode. The hint is only used as the resolution anchor when the
+scanned range has no preferred mode of its own, and its PREFERRED flag
+is cleared when the scan ends up with a different preferred mode, which
+also fixes the leftover DisplayID flag outranking the base DTD in
+drm_mode_sort().
+
+The base block detailed timings are only rescanned against the
+DisplayID preferred mode when the base block had no preferred mode at
+all, as before.
