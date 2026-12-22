@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D04606A31A
-	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1695606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVr2yJV6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCUUwdEv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5756910E9DF;
-	Tue, 22 Dec 2026 14:00:35 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD45510E9DF
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:00:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1717910EFC4;
+	Tue, 22 Dec 2026 14:05:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 55BFB10EFC4
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:04:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A885042D5E;
- Tue, 22 Dec 2026 14:00:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1B81F000DB;
- Tue, 22 Dec 2026 14:00:28 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A8E2D605F5;
+ Tue, 22 Dec 2026 14:04:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C85B1F000D9;
+ Tue, 22 Dec 2026 14:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797948028;
- bh=lx6QXn1Y1i4exJ9btMcBLmlUBRHhzMc4MeS+QUtkBBc=;
+ s=k20260515; t=1797948298;
+ bh=kOrcOSOq8GM1suYefpGLRpxzRBhwZJhxCGTrb7L7mkw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=oVr2yJV6UrtGK1xSnGPSE7uXIYtm8TdcTE2TomYEnX5q4tB8L+qkp32e+ZJ5MfMEw
- 83MSqDl1KBU0dqbum+L1X3XUFIxa6BdYHudLCZ1RIav3W9xDYlE3S0TGCxGe4sI9NQ
- a7XEPUBGMfVNuMOH7UvUekI2+PPjx7uqiOhcejCo+WpkNWOZsm6gjprbdyAMQ2+WBR
- g1Ht07jLXFTgzQRJLMJL31XwvBzjnq0PpTg3XTir3XxOG3BN/5/zNktvIAsS1zWpdI
- sLtMfP9X+ef2eyyrsQuTTnadTgLeq65ylAT3S8D5LEwLo/UPlQNIE2Xmz42MqwqztP
- dP1gAZ4h5ygmw==
-Message-ID: <sashiko-outbox-284437@kernel.org>
+ b=eCUUwdEvur8S1RTPjgjnKFd5/Fy7ESOvO7kkvXJKvrEKHu5gAiH6rTFFeBxN2AiuC
+ +2PyYWPO5GD99tlSG4fUcYinJJVxc3fAnDhFZwW1pVyJrzsvHR9DiBCQXubK/0sfkW
+ V8O/JQ6FPappZ1fxo7x7iSAf1nDkpdiLZioSfcILp8B9Qob58ME767F7DvvSW232be
+ 9mZxYDLzCWA1Kw5Rq12aF43Ip2DY8uE8urRc3/vpOPJmz7TeXoiC2sWWZJhXiM84YR
+ +MIdXffOKQFmTgsUZC1lPldhY29Mbk6awk8NJL2Y3zDWpxpa1Ndw3G1RnLjZrjsB+S
+ 3HzvP+hAMEFww==
+Message-ID: <sashiko-outbox-284440@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 06/08] accel: rocket: Keep GEM buffer pages below 4
- GiB on 32-bit NPU SoCs
+Subject: Re: [PATCH v13 07/08] accel: rocket: Return the error when a job of
+ a submit fails
 To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222134433.120031-7-midgy971@gmail.com>
+In-Reply-To: <20261222134433.120031-8-midgy971@gmail.com>
 References: <20261222134433.120031-1-midgy971@gmail.com>
- <20261222134433.120031-7-midgy971@gmail.com>
+ <20261222134433.120031-8-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:00:28 +0000
+Date: Tue, 22 Dec 2026 14:04:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,117 +59,58 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] accel/rocket: totalram_pages() check misses RAM above 4 GiB
-  with MMIO holes
-- [Low] accel/rocket: rocket_gem_bo_free() accesses private bo->mm.mm
-  field
-- [Low] accel/rocket: commit message contradicts diff and keeps v11
-  changelog text
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/rocket: mid-batch error and -EINTR retry bug in
+  rocket_ioctl_submit()
 --
 
-commit 410c881b46fca3ebb9fba856eb8d54803f3adc98
+commit 8d0d3c519e1906d0ea2bb4e2d43250245e43367e
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+accel: rocket: Return the error when a job of a submit fails
 
-This commit constrains GEM shmem page allocations to low memory on SoCs
-with a 32-bit NPU AXI master and routes rocket_ioctl_create_bo() error
-cleanup through rocket_gem_bo_free().
+This commit checks the return value of rocket_ioctl_submit_job() inside
+rocket_ioctl_submit(), breaking out of the loop on the first failure and
+returning that error instead of ignoring it.
 
-> Fixes (v11, Sidong Yang review): the create_bo error path put the VM and
-> NULLed bo->vm before drm_gem_object_put(), whose release path
-> (rocket_gem_bo_free) then dereferenced the NULL vm (oops, and the task di=
-ed
-> with reset_lock held).  All error labels now funnel to a single err path
-> that
-> only calls drm_gem_object_put(); rocket_gem_bo_free() skips the unmap when
-> the
-> map never happened (bo->size is set only after a successful map) and the
-> drm_mm removal when the node was never inserted.  Also fixes the hunk
-> header
-> off-by-one (wrapped drmm_kzalloc line) that made the patch corrupt for git
-> am.
-
-[Severity: Low]
-Should this revision changelog paragraph be moved below the --- line and
-trimmed?  The parent commit's err path calls drm_gem_shmem_object_free()
-rather than drm_gem_object_put(), so it never triggered a NULL vm
-dereference in rocket_gem_bo_free(), and this patch does not touch
-drmm_kzalloc.
-
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 995807250a54e..33142687cb18a 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
-
-[ ... ]
-
-> @@ -20,18 +23,33 @@ static void rocket_gem_bo_free(struct drm_gem_object =
-*obj)
-
-[ ... ]
-
-> -	mutex_lock(&vm->lock);
-> -	drm_mm_remove_node(&bo->mm);
-> -	mutex_unlock(&vm->lock);
-> +		if (bo->mm.mm) {
-> +			mutex_lock(&vm->lock);
-> +			drm_mm_remove_node(&bo->mm);
-> +			mutex_unlock(&vm->lock);
-> +		}
-
-[Severity: Low]
-Can this use drm_mm_node_allocated(&bo->mm) instead of checking bo->mm.mm
-directly?  struct drm_mm_node marks mm as private, and
-drm_mm_remove_node() clears DRM_MM_NODE_ALLOCATED_BIT without clearing
-node->mm.
-
-[ ... ]
-
-> @@ -91,12 +109,44 @@ int rocket_ioctl_create_bo(struct drm_device *dev, v=
-oid *data, struct drm_file *
-
-[ ... ]
-
-> +	if (rdev->soc_data->dma_bits <=3D 32 &&
-> +	    totalram_pages() > (1ULL << (32 - PAGE_SHIFT))) {
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +		gfp_t mask =3D mapping_gfp_mask(mapping);
-> +
-> +		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A32;
-> +		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A;
-> +		else {
-> +			/* No low-memory zone, but RAM can exceed 4 GiB. */
-> +			drm_gem_object_put(&shmem_obj->base);
-> +			return -ENOMEM;
-> +		}
-> +
-> +		mapping_set_gfp_mask(mapping, mask);
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index 8fa7f844cceab..2729ea09c0314 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -746,8 +746,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void=
+ *data, struct drm_file *fil
+>  	}
+> =20
+> =20
+> -	for (i =3D 0; i < args->job_count; i++)
+> -		rocket_ioctl_submit_job(dev, file, &jobs[i]);
+> +	for (i =3D 0; i < args->job_count; i++) {
+> +		ret =3D rocket_ioctl_submit_job(dev, file, &jobs[i]);
+> +		if (ret)
+> +			break;
 > +	}
 
-[Severity: High]
-Can this totalram_pages() check miss physical RAM located above 4 GiB?
+[Severity: Medium]
+Can returning an error mid-batch leave earlier jobs queued on the
+scheduler without reporting partial progress to userspace?
 
-totalram_pages() counts usable buddy-allocator pages rather than the
-highest physical address.  On a 4 GiB RK3568 board, peripheral and PCIe
-MMIO windows occupy 0xf0000000..0xffffffff, pushing upper DRAM above
-4 GiB while totalram_pages() remains below 1ULL << (32 - PAGE_SHIFT).
+Each rocket_ioctl_submit_job() call immediately pushes the job in
+rocket_job_push() and attaches fences to its BOs.  Since
+DRM_IOCTL_ROCKET_SUBMIT is DRM_IOW with no output field in struct
+drm_rocket_submit, userspace cannot tell how many jobs were queued.
 
-When the check is bypassed, drm_gem_shmem_get_pages_sgt() can allocate
-pages above 4 GiB.  iommu_map_sg() maps sg_phys(sg) directly into the
-IOMMU, bypassing SWIOTLB, so the 32-bit NPU AXI master truncates the
-address and causes DMA errors, a wedged NPU, or low-RAM aliasing.
+In particular, rocket_job_push() -> drm_gem_lock_reservations() calls
+dma_resv_lock_interruptible(), which returns -EINTR on a pending signal.
+Wrappers such as libdrm drmIoctl() retry -EINTR with the same arguments,
+executing the already-queued jobs a second time.
 
-Checking dma_addressing_limited(dev->dev) instead would compare the
-device DMA mask set in rocket_device_init() against max_pfn directly.
+On other errors, userspace sees a failed ioctl while the earlier jobs
+continue running and mutating output BOs.  Preparing all jobs and locking
+their BO reservations before pushing any job would avoid partial
+submission and keep the ioctl restartable.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222134433.1200=
-31-1-midgy971@gmail.com?part=3D6
+31-1-midgy971@gmail.com?part=3D7
