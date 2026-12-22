@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A4B606A33A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A6A606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=mFbS1Q1z;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=NABlbKi8
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=Qd34aNZX;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=a/Jkrilj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F350510F07F;
-	Wed, 23 Dec 2026 08:45:29 +0000 (UTC)
-Received: from sendmail.purelymail.com (sendmail.purelymail.com
- [34.202.193.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4DF4110F846
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:32:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8DE2910EF7D;
+	Wed, 23 Dec 2026 08:45:34 +0000 (UTC)
+Received: from sendmail-50.purelymail.com (sendmail-50.purelymail.com
+ [167.104.49.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0F8310F082
+ for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:32:30 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=mFbS1Q1z8dlX1GVBAGxbKdg33kCUuS9h5TPZ8/8TOk9vywrcWsAkybGdnmUw8bv+UKxumJM2m4nqloVEntdQx+iFTa51985flJsj6IeiRRzJvPuaPBrGn66zG9ag7/MBR8qbiwYEeEpR26m4EuHX4H420nG9mZ9Cyaq0RIUQ1tEvPju45HcxroqB0qKjS2jms7gsj6JIatGM9sISiE7rcG3doXCSfHF3ZhNJBpRSHJSPsXdwgib7PlLRcN1OcOJ+NDrGA2bnD5TTgKJUMo65HOk++ClyXFZ6lIawlqaSdAaHLBjxAg2XhFFx3w1w2c3ZshbexXmTsAichoO1kN0EJA==;
- s=purelymail3; d=kmn.io; v=1; bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=;
+ b=Qd34aNZX99qyxDV3Lfu/l/fuzU/wDtdAtCRkDizC6G5fgwhq0nLH4HLXxwXRP7yrg07RYYL1A/rikAFfayJ9OM5M7zpQ0dq0DP3lQwyILUZHpD0eRuyRCYKhsHwBCxuu4YCBrTEvNW4I8IUqgO/djPuDDzdDym/xi7dxAz2CM7FpvH9psPsa/l9v1ntKPjK1hZw1ASiMs0uQnWbohfEagJLs6WciacF2/8mTqP+gGrvOEO8xg+keBdQnmQh/cXOUtXCMb7zhF7maI/Vmct64M0CqcMYayaVn3v/SK3SYT2dE4+ANDzP2Nut+IAE2U0t8R0iiyMTVFNYs2IyQR8UMAA==;
+ s=purelymail3; d=kmn.io; v=1; bh=X79ZDJtfqjUk/YmQEfXo56IayHXkU8rtgwihfAbvc7k=;
  h=Received:From:To:Subject:Date:Message-ID; 
 DKIM-Signature: a=rsa-sha256;
- b=NABlbKi8BqC8VfdwzxvhyuXf/gavcqIVd23eHuH8+4cZDRHJyDQSVifjh1SqwXszytZ2eUuDhcrCfQ/b6Z0GSJfDc/GQ4kVFcd7B7D78nWR+3qlwV5rkcY12SZRk2OByiRX1DjSJH2iqVdjqyrymYCmsAPKFASHG/JUBH5NsFiZ9xPvKfiDhf98RjuctPyQYah9/9ZCFWCPTn1Igf3+d+4WizuW+Sw47zgLJnQWxnC8utza1i0RTHo+bnKDqTVSAuV79TBXfWprcESlOqMUm5B6gkcK8Wsn9j9sVNHA5aHop/E7ZSZkTIkTxZXUfOhSLuzqV9tsHom7YB32DBkcKFg==;
+ b=a/JkriljL4GKunuizITyO6KXR/rV/cpCbaldbeqtPMfAI2JV26jjCiL6PgwmYdbgEGm2sj9eRlU34teC3K9Agrg9ELFYIXvEnihK7BonTVm2aLEd2LTqUl3l8fgWeDzUVlKIsocyvDM4vdDHPeA8ioqIZpnnl17Hkfy3S2METFZK8MIyo3xbEgMOlKnFq6xmBmsM+SWfAGkYLA7M4EgICWw0r1ep/vb9m7+PQs3Nr35A9Wd7oSD1H0Z5kLdutMuHhF56x5U/5PGEBGj7V1Eo9SXpxmsZlnyyBPZW6Sf6QEub4/0f3wjCNvU7JVJ2CQJmOS8MlSIouhvpCvkW4aYYOg==;
  s=purelymail3; d=purelymail.com; v=1;
- bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=;
+ bh=X79ZDJtfqjUk/YmQEfXo56IayHXkU8rtgwihfAbvc7k=;
  h=Feedback-ID:Received:From:To:Subject:Date:Message-ID; 
 Feedback-ID: 79623:10953:null:purelymail
 X-Pm-Original-To: dri-devel@lists.freedesktop.org
 Authentication-Results: purelymail.com; auth=pass
 Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 914503041; 
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 22 Dec 2026 21:21:06 +0000 (UTC)
+ Tue, 22 Dec 2026 21:21:11 +0000 (UTC)
 From: Alexander Kamanin <alex@kmn.io>
 To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
  dri-devel@lists.freedesktop.org
 Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
  airlied@gmail.com, simona@ffwll.ch, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] drm/gma500: fix suspend to RAM on Oak Trail
-Date: Wed, 23 Dec 2026 06:20:58 +0900
-Message-ID: <20261222212100.3012608-1-alex@kmn.io>
+Subject: [PATCH 2/2] drm/gma500: bound the Oak Trail suspend and resume waits
+Date: Wed, 23 Dec 2026 06:21:00 +0900
+Message-ID: <20261222212100.3012608-3-alex@kmn.io>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222212100.3012608-1-alex@kmn.io>
+References: <20261222212100.3012608-1-alex@kmn.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -55,62 +57,190 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The display power island and the panel power sequencer are polled with
+no limit on the way into and out of suspend. If the hardware never
+reports the requested state, the machine hangs there forever.
 
-A Fujitsu STYLISTIC Q550 (Oak Trail) does not come back from suspend
-to RAM with gma500 loaded. The driver switches the display power island
-through I/O ports relative to a base that is only set on Cedarview. On
-Oak Trail it is 0, so suspend writes to the interrupt controller and
-then waits forever on an unrelated port.
+Give up after 100 ms for the island and 5 s for the panel, log the
+status and go on. The 5 s are what i915 uses for LVDS panel power on,
+the 100 ms are an arbitrary limit. Neither was reached in six suspend
+cycles on a Fujitsu STYLISTIC Q550.
 
-Patch 1 reads the base from the hardware. Patch 2 puts a limit on the
-remaining endless waits in the same suspend and resume code.
+Fixes: 1b082ccf5901 ("gma500: Add Oaktrail support")
+Signed-off-by: Alexander Kamanin <alex@kmn.io>
+---
+ drivers/gpu/drm/gma500/oaktrail_device.c | 76 +++++++++++++-----------
+ 1 file changed, 40 insertions(+), 36 deletions(-)
 
-Suspend to RAM on the Q550, with an RTC wakeup:
-
-                               resumed
-  without the fix              0 of 2
-  patch 1                      2 of 2
-  patches 1 and 2              6 of 6, three of them with X running
-
-No wait timed out with the patches, and a test picture on the console
-was clean after the resume. Patch 2 changes nothing visible there, it
-only removes the ways to hang.
-
-The runs with the patches were on drm-misc-next 9ca8ec2d6579 with a
-32-bit x86 kernel and with the gma500 unload fixes applied, which I sent
-separately. The two series do not depend on each other. One of the two
-runs without the fix was the unmodified driver on the same tree, the
-other an older drm-misc-next with other gma500 patches; the suspend code
-is the same in both.
-
-The board also logs "NMI: IOCK error" on each resume. It does so without
-gma500 as well.
-
-Not tested: HDMI output after a resume, hibernation, and any other Oak
-Trail machine. Poulsbo and Cedarview do not run this code.
-
-I used Claude Code (Anthropic) to find these problems, write the patches
-and all the texts, and script and run the tests. The machines are
-mine: I set them up, handled them during the runs and checked the
-screens. I reviewed the patches and take responsibility for them.
-
-Alexander Kamanin (2):
-  drm/gma500: read the display power island port on Oak Trail
-  drm/gma500: bound the Oak Trail suspend and resume waits
-
- drivers/gpu/drm/gma500/oaktrail_device.c | 107 +++++++++++++++--------
- 1 file changed, 71 insertions(+), 36 deletions(-)
-
-
-base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
+diff --git a/drivers/gpu/drm/gma500/oaktrail_device.c b/drivers/gpu/drm/gma=
+500/oaktrail_device.c
+index 5e224a23c736..50caa28a18cc 100644
+--- a/drivers/gpu/drm/gma500/oaktrail_device.c
++++ b/drivers/gpu/drm/gma500/oaktrail_device.c
+@@ -7,6 +7,7 @@
+=20
+ #include <linux/delay.h>
+ #include <linux/dmi.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+=20
+ #include <drm/drm.h>
+@@ -112,6 +113,18 @@ static int oaktrail_backlight_init(struct drm_device *=
+dev)
+  *=09for power management
+  */
+=20
++/* Wait for the panel power sequencer to clear the given status bits */
++static void oaktrail_wait_panel(struct drm_device *dev, u32 bits)
++{
++=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
++=09u32 pp_stat;
++
++=09if (read_poll_timeout(PSB_RVDC32, pp_stat, !(pp_stat & bits), 1000,
++=09=09=09      5 * USEC_PER_SEC, false, PP_STATUS))
++=09=09drm_err(dev, "panel power sequencer timed out, status 0x%08x\n",
++=09=09=09pp_stat);
++}
++
+ /**
+  *=09oaktrail_save_display_registers=09-=09save registers lost on suspend
+  *=09@dev: our DRM device
+@@ -125,7 +138,6 @@ static int oaktrail_save_display_registers(struct drm_d=
+evice *dev)
+ =09struct psb_save_area *regs =3D &dev_priv->regs;
+ =09struct psb_pipe *p =3D &regs->pipe[0];
+ =09int i;
+-=09u32 pp_stat;
+=20
+ =09/* Display arbitration control + watermarks */
+ =09regs->psb.saveDSPARB =3D PSB_RVDC32(DSPARB);
+@@ -204,9 +216,7 @@ static int oaktrail_save_display_registers(struct drm_d=
+evice *dev)
+ =09=09/* Shut down the panel */
+ =09=09PSB_WVDC32(0, PP_CONTROL);
+=20
+-=09=09do {
+-=09=09=09pp_stat =3D PSB_RVDC32(PP_STATUS);
+-=09=09} while (pp_stat & 0x80000000);
++=09=09oaktrail_wait_panel(dev, PP_ON);
+=20
+ =09=09/* Turn off the plane */
+ =09=09PSB_WVDC32(0x58000000, DSPACNTR);
+@@ -238,7 +248,6 @@ static int oaktrail_restore_display_registers(struct dr=
+m_device *dev)
+ =09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
+ =09struct psb_save_area *regs =3D &dev_priv->regs;
+ =09struct psb_pipe *p =3D &regs->pipe[0];
+-=09u32 pp_stat;
+ =09int i;
+=20
+ =09/* Display arbitration + watermarks */
+@@ -314,14 +323,10 @@ static int oaktrail_restore_display_registers(struct =
+drm_device *dev)
+ =09}
+=20
+ =09/* Wait for cycle delay */
+-=09do {
+-=09=09pp_stat =3D PSB_RVDC32(PP_STATUS);
+-=09} while (pp_stat & 0x08000000);
++=09oaktrail_wait_panel(dev, PP_CYCLE_DELAY_ACTIVE);
+=20
+ =09/* Wait for panel power up */
+-=09do {
+-=09=09pp_stat =3D PSB_RVDC32(PP_STATUS);
+-=09} while (pp_stat & 0x10000000);
++=09oaktrail_wait_panel(dev, PP_SEQUENCE_ON);
+=20
+ =09/* Restore HW overlay */
+ =09PSB_WVDC32(regs->psb.saveOV_OVADD, OV_OVADD);
+@@ -365,6 +370,23 @@ static void oaktrail_init_pm(struct drm_device *dev)
+ =09=09=09 "no power island port, display island stays on\n");
+ }
+=20
++static int oaktrail_wait_display_island(struct drm_device *dev, u32 state)
++{
++=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
++=09u32 pwr_sts;
++=09int ret;
++
++=09ret =3D read_poll_timeout(inl, pwr_sts,
++=09=09=09=09(pwr_sts & PSB_PWRGT_DISPLAY_MASK) =3D=3D state, 10,
++=09=09=09=09100 * USEC_PER_MSEC, false,
++=09=09=09=09dev_priv->ospm_base + PSB_PM_SSS);
++=09if (ret)
++=09=09drm_err(dev, "display power island timed out, status 0x%08x\n",
++=09=09=09pwr_sts);
++
++=09return ret;
++}
++
+ /**
+  *=09oaktrail_power_down=09-=09power down the display island
+  *=09@dev: our DRM device
+@@ -374,23 +396,13 @@ static void oaktrail_init_pm(struct drm_device *dev)
+ static int oaktrail_power_down(struct drm_device *dev)
+ {
+ =09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
+-=09u32 pwr_mask ;
+-=09u32 pwr_sts;
+=20
+ =09if (!dev_priv->ospm_base)
+ =09=09return 0;
+=20
+-=09pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
+-=09outl(pwr_mask, dev_priv->ospm_base + PSB_PM_SSC);
++=09outl(PSB_PWRGT_DISPLAY_MASK, dev_priv->ospm_base + PSB_PM_SSC);
+=20
+-=09while (true) {
+-=09=09pwr_sts =3D inl(dev_priv->ospm_base + PSB_PM_SSS);
+-=09=09if ((pwr_sts & pwr_mask) =3D=3D pwr_mask)
+-=09=09=09break;
+-=09=09else
+-=09=09=09udelay(10);
+-=09}
+-=09return 0;
++=09return oaktrail_wait_display_island(dev, PSB_PWRGT_DISPLAY_MASK);
+ }
+=20
+ /*
+@@ -401,24 +413,16 @@ static int oaktrail_power_down(struct drm_device *dev=
+)
+ static int oaktrail_power_up(struct drm_device *dev)
+ {
+ =09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
+-=09u32 pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
+-=09u32 pwr_sts, pwr_cnt;
++=09u32 pwr_cnt;
+=20
+ =09if (!dev_priv->ospm_base)
+ =09=09return 0;
+=20
+ =09pwr_cnt =3D inl(dev_priv->ospm_base + PSB_PM_SSC);
+-=09pwr_cnt &=3D ~pwr_mask;
+-=09outl(pwr_cnt, (dev_priv->ospm_base + PSB_PM_SSC));
+-
+-=09while (true) {
+-=09=09pwr_sts =3D inl(dev_priv->ospm_base + PSB_PM_SSS);
+-=09=09if ((pwr_sts & pwr_mask) =3D=3D 0)
+-=09=09=09break;
+-=09=09else
+-=09=09=09udelay(10);
+-=09}
+-=09return 0;
++=09pwr_cnt &=3D ~PSB_PWRGT_DISPLAY_MASK;
++=09outl(pwr_cnt, dev_priv->ospm_base + PSB_PM_SSC);
++
++=09return oaktrail_wait_display_island(dev, 0);
+ }
+=20
+ /* Oaktrail */
 --=20
 2.56.1
 
