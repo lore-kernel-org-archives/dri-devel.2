@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1BD60A2609
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C7260A3802
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HDE3vYP4
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gq8+KRui
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FD7E10F853;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6496A10F8B2;
 	Wed, 23 Dec 2026 12:39:03 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A52910F6AE
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC7ED10F160
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029531;
- bh=ic0ZlqBFgYHVWAywpsMfxs6bN5YQaEwte8E0G6JQ4+8=;
+ s=mail; t=1798029533;
+ bh=VQBOxPkvUjNCKzqTy8zIxiqpRq/asMaZTFzPnDNk3p0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=HDE3vYP498eNGOrjj9vey56rXO5w8dP4sJ7NlS9Ndn9Cnzdj4zdDQN/tmAQBlDhmZ
- lkipKnGCxfwWEY9Y0LOICMEibmmaabLv7OS3zNgQHXVGszb0RIZxi0OpnYXpGqvf2N
- n2bbvFzC6+nhPopsvW9eH16TSQeeY3pbrN6NLJJFnHrkaEAiVXUyBBF5uBqYPg0cre
- Ipo66dV7XGxBMythIqqALe3gIaYWZUB7wIIWFKv2u7rKKPRVodwnfAAmH1RqocP/ob
- Yjx8hcAYcVTrvdGzl/g9/iLkxpZ+6bVNK6IjwE2lcuqgokTQtzbI7OMUgNHV62RcDQ
- MOghP64las0kA==
+ b=gq8+KRuiNvS1fIUTGt2rL/ZDzt8Wlv7YNFltswtRYOnhKsUaVD3wZykL+52mlFES5
+ GegTATHXDpgxKibTbKR0sKvQ/syWniqbzUFGBcXhCBIdW3bmRzax91fxeBG70UWCyM
+ tob7G+kkB5hsTtnexYfXxU29PijHaLwflMAFmT/A95VjMOrYYaPGyxvjFQ4a+p8DQ4
+ 7PF6dQuEcDD/RopjsGK6cC+jlRNPnNxTdGHOl6tYY0KhzSfpFJhPMBBF739uGl55DC
+ f+29mR60NEtd+XuzRstHcmS5Y9JdJHkC0a/fDesfjwwhqVT1f7L5mks61bYLhDeE7W
+ fPP/C1OIkuZ/g==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 008D117E3C93;
- Wed, 23 Dec 2026 13:38:51 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 39B3317E3CB8;
+ Wed, 23 Dec 2026 13:38:53 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:40 +0200
-Subject: [PATCH 12/27] drm/display: bridge-connector: Wire up FRL rate
- validation
+Date: Wed, 23 Dec 2026 14:38:43 +0200
+Subject: [PATCH 15/27] drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable()
+ encoder hook
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-12-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-15-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -75,96 +75,69 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Similarly to .hdmi_tmds_char_rate_valid(), add an optional
-.hdmi_frl_rate_valid() hook to struct drm_bridge_funcs, and implement
-the .frl_rate_valid() connector callback in the bridge connector by
-forwarding the call to the HDMI bridge.
+In preparation for introducing support for HDMI 2.1 FRL, which requires
+access to the connector state, switch to the atomic variant of the
+encoder's enable hook.
+
+While at it, get the CRTC state from the atomic commit instead of
+relying on crtc->state.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 23 ++++++++++++++++++++++
- include/drm/drm_bridge.h                       | 27 ++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 1caa6d16845c..1421a254a136 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -450,6 +450,28 @@ drm_bridge_connector_tmds_char_rate_valid(const struct drm_connector *connector,
- 		return MODE_OK;
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 8ce991a5275c..166cb1b2f845 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -21,6 +21,7 @@
+ 
+ #include <drm/bridge/dw_hdmi_qp.h>
+ #include <drm/display/drm_hdmi_helper.h>
++#include <drm/drm_atomic.h>
+ #include <drm/drm_bridge_connector.h>
+ #include <drm/drm_managed.h>
+ #include <drm/drm_of.h>
+@@ -145,19 +146,26 @@ static int __pure dw_hdmi_qp_rockchip_bus_fmt_to_reg(u32 bus_fmt)
+ 	return -EINVAL;
  }
  
-+static enum drm_mode_status
-+drm_bridge_connector_frl_rate_valid(const struct drm_connector *connector,
-+				    const struct drm_display_mode *mode,
-+				    unsigned int min_frl_gbps,
-+				    unsigned int max_frl_gbps,
-+				    unsigned int *pref_frl_gbps)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return MODE_ERROR;
-+
-+	if (bridge->funcs->hdmi_frl_rate_valid)
-+		return bridge->funcs->hdmi_frl_rate_valid(bridge, mode, min_frl_gbps,
-+							  max_frl_gbps, pref_frl_gbps);
-+	else
-+		return MODE_OK;
-+}
-+
- static int drm_bridge_connector_clear_avi_infoframe(struct drm_connector *connector)
+-static void dw_hdmi_qp_rockchip_encoder_enable(struct drm_encoder *encoder)
++static void
++dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
++					  struct drm_atomic_commit *state)
  {
- 	struct drm_bridge_connector *bridge_connector =
-@@ -696,6 +718,7 @@ static const struct drm_connector_hdmi_funcs drm_bridge_connector_hdmi_funcs = {
- 	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
- 	.max_bpc = 8,
- 	.tmds_char_rate_valid = drm_bridge_connector_tmds_char_rate_valid,
-+	.frl_rate_valid = drm_bridge_connector_frl_rate_valid,
- 	.read_edid = drm_bridge_connector_read_edid,
- 	.avi = {
- 		.clear_infoframe = drm_bridge_connector_clear_avi_infoframe,
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index 4cd4d61843a7..915f2cc1f566 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -688,6 +688,33 @@ struct drm_bridge_funcs {
- 	 */
- 	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
+ 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
+ 	struct drm_crtc *crtc = encoder->crtc;
++	struct drm_crtc_state *crtc_state;
  
-+	/**
-+	 * @hdmi_frl_rate_valid:
-+	 *
-+	 * Check whether a particular mode is supported by the driver within
-+	 * the inclusive [@min_frl_gbps, @max_frl_gbps] FRL rate range.
-+	 *
-+	 * The driver may optionally write a preferred rate into @pref_frl_gbps,
-+	 * see &drm_connector_hdmi_funcs.frl_rate_valid for how it gets handled
-+	 * by the core.
-+	 *
-+	 * This callback is optional and should only be implemented by the
-+	 * bridges that take part in the HDMI connector implementation.
-+	 * Bridges that implement it shall set the DRM_BRIDGE_OP_HDMI flag in
-+	 * their &drm_bridge->ops.
-+	 *
-+	 * Returns:
-+	 *
-+	 * Either &drm_mode_status.MODE_OK or one of the failure reasons
-+	 * in &enum drm_mode_status.
-+	 */
-+	enum drm_mode_status
-+	(*hdmi_frl_rate_valid)(const struct drm_bridge *bridge,
-+			       const struct drm_display_mode *mode,
-+			       unsigned int min_frl_gbps,
-+			       unsigned int max_frl_gbps,
-+			       unsigned int *pref_frl_gbps);
+ 	/* Unconditionally switch to TMDS as FRL is not yet supported */
+ 	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, 0);
+ 
+-	if (!crtc || !crtc->state)
++	if (!crtc)
++		return;
 +
- 	/**
- 	 * @hdmi_clear_avi_infoframe:
- 	 *
++	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
++	if (!crtc_state)
+ 		return;
+ 
+ 	if (hdmi->ctrl_ops->enc_init)
+-		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc->state));
++		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
+ }
+ 
+ /**
+@@ -266,7 +274,7 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
+ 
+ static const struct
+ drm_encoder_helper_funcs dw_hdmi_qp_rockchip_encoder_helper_funcs = {
+-	.enable		= dw_hdmi_qp_rockchip_encoder_enable,
++	.atomic_enable	= dw_hdmi_qp_rockchip_encoder_atomic_enable,
+ 	.atomic_check	= dw_hdmi_qp_rockchip_encoder_atomic_check,
+ };
+ 
 
 -- 
 2.56.0
