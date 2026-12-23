@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B6C60A2612
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74F7606A686
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DQDH20oe
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eR4/wjsx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1342C10F727;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1161710F6AE;
 	Wed, 23 Dec 2026 12:39:09 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2354210F160
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6C2610F5F6
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029526;
- bh=io3+XCtLppldf3iaoYRiZbxVlKWYtaKqzxLxLZnMWA0=;
+ s=mail; t=1798029535;
+ bh=2EnoXlbgx/j4XoPgHDMYg5W5XGfHWLxGZPqqBQRriTs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=DQDH20oeTe83Ao7Kq92anKG1Y+WfimuB+KigEB4QzmSpk5unV+kzsVhRG0IkZVzL8
- 524cOIsONJtqnzFM2tLJT7aVufm2IlyXOsGzVQsRdv04udS7O1R9fWam0wddehZg1w
- mDLgNtENbZrTCwnJNcEe1MchxXD95mYCpGNTCAuV+aLBEs4z1Pl8F3bTuq2MXiT0/e
- 7ovH+SZiY58ga8Bo3HYuIVEbuWXr5DnB7dbokMm0y9gFBZgCSrcvzyzeMoRCmx08Jr
- GjQiQHTEoScKwPQDtq85CfLPbDpazKR2gwMROx4EKdy7trxWT9m3Lb33c3FfLpAv5S
- Wbt8JRq26Zlqw==
+ b=eR4/wjsx/ckgmTRmpHsWOWrB0pF5t4ERd5g4SttuXKjVxXVXHivpLsrITETzASKYg
+ gHYNn14D7byd/MF+nEp8gN+C/bULy6bLPAaIazntMRTF6rWchogPY+NzB3sYOYhaRW
+ GuA71t34cy+K/ytJEZUy9dyVDEIWIzPiQa+E9ox3zc6aJWysQC2M6hrizFZvreCn8y
+ +gCRgYHg/QZJ01hT1Upz8d73m3QW9JLkGW9Z+OKvS5aW7+xVv08Q9bTvmV4zXT17po
+ fLJ9n2Qgks1P5Q/YGLgwxIvQJBDOHae+AKGz9rc0FwQ/w3xDJotqTLjsaKERLoiCt6
+ h9kn8NIFU+S+w==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 7D0D217E1294;
- Wed, 23 Dec 2026 13:38:46 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 6B82717E3CBF;
+ Wed, 23 Dec 2026 13:38:55 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:34 +0200
-Subject: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1 FRL
- mode validation
+Date: Wed, 23 Dec 2026 14:38:46 +0200
+Subject: [PATCH 18/27] drm/connector: Add optional HDMI 2.1 TxFFE level control
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-18-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -75,143 +74,104 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hdmi_clock_valid() rejects any mode whose TMDS character rate exceeds
-the source or sink TMDS limits, although it could still be carried over
-FRL when both ends support HDMI 2.1.
+Provide infrastructure to support TxFFE (Transmitter Feed-Forward
+Equalization) level control during HDMI 2.1 FRL link training.
 
-Make hdmi_clock_valid() switch to FRL validation when the rate exceeds
-the HDMI 2.0 TMDS maximum or any of the source and sink TMDS limits. The
-mode is accepted if both source and sink support FRL and the bandwidth
-required by the mode fits within their common capabilities.  Note the
-driver specific .tmds_char_rate_valid() hook is not consulted in this
-case, as it only applies to TMDS.
+Add the supported_ffe_level field to struct drm_connector_hdmi_funcs,
+indicating the maximum TxFFE level supported by the source for all FRL
+rates (0..3, per HDMI 2.1 spec), along with the optional
+frl_set_ffe_level() callback to be invoked by the FRL link training
+helper when the sink requests a TxFFE level increase.
 
-Additionally, report the highest FRL bandwidth allowed by both source
-and sink back to hdmi_compute_clock(), since the computed minimum is
-only an estimate, and use it to set the frl_{rate_per_lane,lanes} fields
-of the connector state, to be consumed by the upcoming FRL
-enable/disable helpers.  Since scrambling does not apply to FRL, keep
-scrambler_needed cleared in this case.
-
-Note that modes exceeding 600 MHz are now rejected even when neither the
-source nor the sink TMDS limits are known, as TMDS cannot carry them
-anyway.
+The callback is mandatory when supported_ffe_level is non-zero, which
+in turn is only allowed for HDMI 2.1+ capable connectors.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_state_helper.c | 63 ++++++++++++++++++++-----
- 1 file changed, 51 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/drm_connector.c | 12 ++++++++++--
+ include/drm/drm_connector.h     | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-index 40f5b76a1cf4..19b174fd4b5a 100644
---- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-@@ -553,17 +553,42 @@ sink_supports_format_bpc(const struct drm_connector *connector,
- static enum drm_mode_status
- hdmi_clock_valid(const struct drm_connector *connector,
- 		 const struct drm_display_mode *mode,
--		 unsigned long long clock)
-+		 unsigned long long clock,
-+		 unsigned int *frl_gbps_out)
- {
--	const struct drm_connector_hdmi_funcs *funcs = connector->hdmi.funcs;
- 	const struct drm_display_info *info = &connector->display_info;
-+	const struct drm_connector_hdmi *hdmi = &connector->hdmi;
-+	const struct drm_connector_hdmi_funcs *funcs = hdmi->funcs;
-+	int ret;
- 
--	if (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)
--		return MODE_CLOCK_HIGH;
-+	if (clock > HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ ||
-+	    (hdmi->max_tmds_char_rate && clock > hdmi->max_tmds_char_rate) ||
-+	    (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)) {
-+		unsigned int src_gbps = hdmi->max_frl_rate_per_lane * hdmi->max_frl_lanes;
-+		unsigned int sink_gbps = info->hdmi.max_frl_rate_per_lane * info->hdmi.max_lanes;
-+		unsigned int min_frl_gbps, max_frl_gbps;
- 
--	if (connector->hdmi.max_tmds_char_rate &&
--	    clock > connector->hdmi.max_tmds_char_rate)
--		return MODE_CLOCK_HIGH;
-+		if (!drm_connector_hdmi_frl_supported(connector) ||
-+		    !hdmi_is_valid_frl_config(info->hdmi.max_frl_rate_per_lane,
-+					      info->hdmi.max_lanes))
-+			return MODE_CLOCK_HIGH;
-+
-+		ret = hdmi_frl_bandwidth_range_from_clock(clock, src_gbps, sink_gbps,
-+							  &min_frl_gbps, &max_frl_gbps);
-+		if (ret)
-+			return MODE_CLOCK_HIGH;
-+
-+		/*
-+		 * Use the highest FRL bandwidth allowed by both source and sink,
-+		 * as the minimum one above is only an estimate that doesn't
-+		 * account for the FRL link layer overhead beyond the 16b/18b
-+		 * encoding.
-+		 */
-+		if (frl_gbps_out)
-+			*frl_gbps_out = max_frl_gbps;
-+
-+		return MODE_OK;
-+	}
- 
- 	if (funcs && funcs->tmds_char_rate_valid) {
- 		enum drm_mode_status status;
-@@ -573,6 +598,9 @@ hdmi_clock_valid(const struct drm_connector *connector,
- 			return status;
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index a853cbeeb015..887d68b6696e 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -614,18 +614,26 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 	     !hdmi_funcs->frl_set_ltp ||
+ 	     !hdmi_funcs->frl_tx_start ||
+ 	     !hdmi_funcs->frl_tx_stop ||
+-	     !hdmi_funcs->frl_fallback_tmds)) {
++	     !hdmi_funcs->frl_fallback_tmds ||
++	     (!hdmi_funcs->frl_set_ffe_level && hdmi_funcs->supported_ffe_level))) {
+ 		drm_err(dev, "FRL callbacks missing for HDMI 2.1+\n");
+ 		return -EINVAL;
  	}
  
-+	if (frl_gbps_out)
-+		*frl_gbps_out = 0;
-+
- 	return MODE_OK;
- }
- 
-@@ -584,21 +612,32 @@ hdmi_compute_clock(const struct drm_connector *connector,
- {
- 	enum drm_mode_status status;
- 	unsigned long long clock;
-+	unsigned int frl_gbps;
- 
- 	clock = drm_hdmi_compute_mode_clock(mode, bpc, fmt);
- 	if (!clock)
+ 	if (hdmi_funcs->supported_hdmi_ver < HDMI_VERSION_2_1 &&
+ 	    (hdmi_funcs->supported_frl_rate_per_lane ||
+-	     hdmi_funcs->supported_frl_lanes)) {
++	     hdmi_funcs->supported_frl_lanes ||
++	     hdmi_funcs->supported_ffe_level)) {
+ 		drm_err(dev, "FRL limits not allowed for HDMI < 2.1\n");
  		return -EINVAL;
+ 	}
  
--	status = hdmi_clock_valid(connector, mode, clock);
-+	status = hdmi_clock_valid(connector, mode, clock, &frl_gbps);
- 	if (status != MODE_OK)
- 		return -EINVAL;
- 
- 	conn_state->hdmi.tmds_char_rate = clock;
- 
--	/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
--	conn_state->hdmi.scrambler_needed = (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	if (!frl_gbps) {
-+		/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
-+		conn_state->hdmi.scrambler_needed = (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
- 
--	return 0;
-+		conn_state->hdmi.frl_rate_per_lane = 0;
-+		conn_state->hdmi.frl_lanes = 0;
-+		return 0;
++	if (hdmi_funcs->supported_ffe_level > HDMI_2_1_FRL_FFE_LEVEL_MAX) {
++		drm_err(dev, "FFE level exceeds %u spec limit\n",
++			HDMI_2_1_FRL_FFE_LEVEL_MAX);
++		return -EINVAL;
 +	}
 +
-+	conn_state->hdmi.scrambler_needed = false;
+ 	if (!(connector_type == DRM_MODE_CONNECTOR_HDMIA ||
+ 	      connector_type == DRM_MODE_CONNECTOR_HDMIB))
+ 		return -EINVAL;
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index f19bae9701e3..1b0df6b3a8b0 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -1551,6 +1551,17 @@ struct drm_connector_hdmi_funcs {
+ 	 */
+ 	u8 supported_frl_lanes;
+ 
++	/**
++	 * @supported_ffe_level: Maximum TxFFE (Transmitter Feed-Forward
++	 * Equalization) level supported by the source, applied to all FRL
++	 * rates.
++	 *
++	 * Valid range is 0..3, as defined by the HDMI 2.1 specification. A
++	 * non-zero value requires @frl_set_ffe_level and is only allowed for
++	 * HDMI 2.1+ sources.
++	 */
++	u8 supported_ffe_level;
 +
-+	return hdmi_frl_config_from_bandwidth(frl_gbps,
-+					      &conn_state->hdmi.frl_rate_per_lane,
-+					      &conn_state->hdmi.frl_lanes);
- }
+ 	/**
+ 	 * @supported_formats:
+ 	 *
+@@ -1734,6 +1745,24 @@ struct drm_connector_hdmi_funcs {
+ 	 */
+ 	int (*frl_fallback_tmds)(struct drm_connector *connector);
  
- static bool
-@@ -969,7 +1008,7 @@ drm_hdmi_connector_mode_valid(struct drm_connector *connector,
- 	if (!clock)
- 		return MODE_ERROR;
- 
--	return hdmi_clock_valid(connector, mode, clock);
-+	return hdmi_clock_valid(connector, mode, clock, NULL);
- }
- EXPORT_SYMBOL(drm_hdmi_connector_mode_valid);
- 
++	/**
++	 * @frl_set_ffe_level:
++	 *
++	 * Callback invoked by the FRL link training helper to set the TxFFE
++	 * (Transmitter Feed-Forward Equalization) level. The level is reset
++	 * to 0 whenever training starts at a given FRL rate, then raised one
++	 * step at a time, up to @supported_ffe_level, each time the sink
++	 * requests a TxFFE level increase during LTS:3.
++	 *
++	 * This is mandatory if @supported_ffe_level is non-zero, and ignored
++	 * otherwise. In the latter case, any TxFFE level update request from
++	 * the sink makes the helper fall back to LTS:L (legacy TMDS).
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_set_ffe_level)(struct drm_connector *connector, u8 ffe_level);
++
+ 	/**
+ 	 * @avi:
+ 	 *
 
 -- 
 2.56.0
