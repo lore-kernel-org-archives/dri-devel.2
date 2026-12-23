@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1ED606A69A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E974660A2603
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jCZ6grFI
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b2Hjup2e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6649C10F116;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B7BDC10F5F6;
 	Wed, 23 Dec 2026 12:39:02 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2108A10F5A7
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDA1B10F160
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029530;
- bh=2ZiQ+Q1CIHzYI5tUb8xVUqQ693fJ4a/FbO8Omc7AmGM=;
+ s=mail; t=1798029524;
+ bh=UPv9E6g1VZAcI4h+/c9N6Lh+9zbSJxyd/XsSTeRkwCg=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=jCZ6grFIwIAcAWycHZDqMdiX3DD2uzjebHTlqXLz+3ZQNBt9/MGKaxbGrSBzjpfMN
- 09VofDz2D1Ih0zsfrkc2LwkF458PnHzbpFdLS2aTU4+Ud1HsRm3O9TAkyfpjt7o/uf
- ZlMON/AFtHO5cCool5ccps6bKcdJF1vuA6MPCJGDB1qO/KZqnAIKlSAhQsuJiHI0AN
- Td5HB6e9t74O4fVaUfM//+2YEOBc8MB7xnPjlttFWxwt1ByR7Xi2A24qQMZ2fyEZfp
- 09l+bqGQfNt2TlxXh003w/CMfHrZScFLKJ/jGOK/A/sFMWDqHE4PmhKxQlZ4a7WQ7P
- sVDTSrrr9bVNw==
+ b=b2Hjup2eu9Y/8hvZRzE0bZExrOFKXReS0SJ5RJ4KH5Y/wFDmQGonFDslMRuNMWn4A
+ En3NisTv0R2iUiihx3DeoEsCTok7ZMJvnuuVWidjDSaYirC0PpzLzvD627fanhOD2d
+ 7q6juUgaKOMyy925t24+SUj1gM0kmOu4F2SLSQI7EjQoVRSv4S6NhUaNTVimJ9+7LQ
+ tS8XnT2ouk1iakP1vTHIgs/P3SVR5SyCDX02Sq+otxQA06aZHQ2Y22uq39wanNC2LO
+ 188qKZYWuTWgD9QkNlBMgXJ7PYLRTCyCIMvRA3MmJp4/YPGK0T0HqRCtJ8csz5lp1l
+ mIGXICykvQJ2w==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 4008517E3C8F;
- Wed, 23 Dec 2026 13:38:50 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 4EA6A17E0F9F;
+ Wed, 23 Dec 2026 13:38:44 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:39 +0200
-Subject: [PATCH 11/27] drm/display: bridge-connector: Wire up HDMI 2.1 FRL
- bridge ops
+Date: Wed, 23 Dec 2026 14:38:31 +0200
+Subject: [PATCH 03/27] drm/display: scdc: Convert bit-field macros to use
+ BIT() and GENMASK()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-11-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-3-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -70,162 +70,175 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For bridges advertising HDMI 2.1, wire up the bridge connector's
-.frl_{configure,set_ltp,tx_start,tx_stop,fallback_tmds}() callbacks to
-the corresponding .hdmi_frl_*() bridge ops, and make sure the latter are
-all provided.
+Replace the open-coded bit shifts and masks with the BIT() and GENMASK()
+macros, and realign the definitions so that the values line up
+consistently across the file.
 
-Additionally, propagate the bridge's max FRL rate per lane and lane
-count to the connector, so that the FRL helpers take the bridge limits
-into account.
+While at it, drop SCDC_TMDS_BIT_CLOCK_RATIO_BY_10, which is defined as
+(0 << 1) to denote a cleared bit.  BIT() cannot meaningfully express
+this, and the symbol has no users in the tree.
+
+No functional change intended.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 98 +++++++++++++++++++++++++-
- 1 file changed, 97 insertions(+), 1 deletion(-)
+ include/drm/display/drm_scdc.h | 118 +++++++++++++++++++++--------------------
+ 1 file changed, 60 insertions(+), 58 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..1caa6d16845c 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -611,6 +611,73 @@ static int drm_bridge_connector_scrambler_disable(struct drm_connector *connecto
- 	return bridge->funcs->hdmi_scrambler_disable(bridge);
- }
+diff --git a/include/drm/display/drm_scdc.h b/include/drm/display/drm_scdc.h
+index 7f0b05b2f280..3532f2ee771d 100644
+--- a/include/drm/display/drm_scdc.h
++++ b/include/drm/display/drm_scdc.h
+@@ -24,84 +24,86 @@
+ #ifndef DRM_SCDC_H
+ #define DRM_SCDC_H
  
-+static int drm_bridge_connector_frl_configure(struct drm_connector *connector,
-+					      u8 rate_per_lane, u8 lanes)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return -EINVAL;
-+
-+	return bridge->funcs->hdmi_frl_configure(bridge, rate_per_lane, lanes);
-+}
-+
-+static int drm_bridge_connector_frl_set_ltp(struct drm_connector *connector,
-+					    u8 ln0, u8 ln1, u8 ln2, u8 ln3)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return -EINVAL;
-+
-+	return bridge->funcs->hdmi_frl_set_ltp(bridge, ln0, ln1, ln2, ln3);
-+}
-+
-+static int drm_bridge_connector_frl_tx_start(struct drm_connector *connector)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return -EINVAL;
-+
-+	return bridge->funcs->hdmi_frl_tx_start(bridge);
-+}
-+
-+static int drm_bridge_connector_frl_tx_stop(struct drm_connector *connector)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return -EINVAL;
-+
-+	return bridge->funcs->hdmi_frl_tx_stop(bridge);
-+}
-+
-+static int drm_bridge_connector_frl_fallback_tmds(struct drm_connector *connector)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return -EINVAL;
-+
-+	return bridge->funcs->hdmi_frl_fallback_tmds(bridge);
-+}
-+
- static const struct drm_edid *
- drm_bridge_connector_read_edid(struct drm_connector *connector)
- {
-@@ -638,7 +705,7 @@ static const struct drm_connector_hdmi_funcs drm_bridge_connector_hdmi_funcs = {
- 		.clear_infoframe = drm_bridge_connector_clear_hdmi_infoframe,
- 		.write_infoframe = drm_bridge_connector_write_hdmi_infoframe,
- 	},
--	/* scrambler, audio, hdr_drm and spd are set dynamically during init */
-+	/* frl, scrambler, audio, hdr_drm and spd are set dynamically during init */
- };
+-#define SCDC_SINK_VERSION 0x01
++#include <linux/bits.h>
  
- static const struct drm_connector_infoframe_funcs drm_bridge_connector_hdmi_audio_infoframe = {
-@@ -947,6 +1014,14 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 			     !bridge->funcs->hdmi_scrambler_disable))
- 				return ERR_PTR(-EINVAL);
+-#define SCDC_SOURCE_VERSION 0x02
++#define SCDC_SINK_VERSION			0x01
  
-+			if (bridge->supported_hdmi_ver >= HDMI_VERSION_2_1 &&
-+			    (!bridge->funcs->hdmi_frl_configure ||
-+			     !bridge->funcs->hdmi_frl_set_ltp ||
-+			     !bridge->funcs->hdmi_frl_tx_start ||
-+			     !bridge->funcs->hdmi_frl_tx_stop ||
-+			     !bridge->funcs->hdmi_frl_fallback_tmds))
-+				return ERR_PTR(-EINVAL);
-+
- 			bridge_connector->bridge_hdmi = drm_bridge_get(bridge);
- 		}
+-#define SCDC_UPDATE_0 0x10
+-#define  SCDC_RSED_UPDATE (1 << 6)
+-#define  SCDC_FLT_UPDATE (1 << 5)
+-#define  SCDC_READ_REQUEST_TEST (1 << 2)
+-#define  SCDC_CED_UPDATE (1 << 1)
+-#define  SCDC_STATUS_UPDATE (1 << 0)
++#define SCDC_SOURCE_VERSION			0x02
  
-@@ -1050,6 +1125,14 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 			bridge_connector->hdmi_funcs.supported_tmds_char_rate =
- 				bridge_connector->bridge_hdmi->max_tmds_char_rate;
+-#define SCDC_UPDATE_1 0x11
++#define SCDC_UPDATE_0				0x10
++#define  SCDC_RSED_UPDATE			BIT(6)
++#define  SCDC_FLT_UPDATE			BIT(5)
++#define  SCDC_READ_REQUEST_TEST			BIT(2)
++#define  SCDC_CED_UPDATE			BIT(1)
++#define  SCDC_STATUS_UPDATE			BIT(0)
  
-+		if (bridge_connector->bridge_hdmi->max_frl_rate_per_lane)
-+			bridge_connector->hdmi_funcs.supported_frl_rate_per_lane =
-+				bridge_connector->bridge_hdmi->max_frl_rate_per_lane;
-+
-+		if (bridge_connector->bridge_hdmi->max_frl_lanes)
-+			bridge_connector->hdmi_funcs.supported_frl_lanes =
-+				bridge_connector->bridge_hdmi->max_frl_lanes;
-+
- 		if (bridge_connector->bridge_hdmi->max_bpc)
- 			bridge_connector->hdmi_funcs.max_bpc =
- 				bridge_connector->bridge_hdmi->max_bpc;
-@@ -1073,6 +1156,19 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 				drm_bridge_connector_scrambler_disable;
- 		}
+-#define SCDC_TMDS_CONFIG 0x20
+-#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40 (1 << 1)
+-#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_10 (0 << 1)
+-#define  SCDC_SCRAMBLING_ENABLE (1 << 0)
++#define SCDC_UPDATE_1				0x11
  
-+		if (bridge_connector->bridge_hdmi->supported_hdmi_ver >= HDMI_VERSION_2_1) {
-+			bridge_connector->hdmi_funcs.frl_configure =
-+				drm_bridge_connector_frl_configure;
-+			bridge_connector->hdmi_funcs.frl_set_ltp =
-+				drm_bridge_connector_frl_set_ltp;
-+			bridge_connector->hdmi_funcs.frl_tx_start =
-+				drm_bridge_connector_frl_tx_start;
-+			bridge_connector->hdmi_funcs.frl_tx_stop =
-+				drm_bridge_connector_frl_tx_stop;
-+			bridge_connector->hdmi_funcs.frl_fallback_tmds =
-+				drm_bridge_connector_frl_fallback_tmds;
-+		}
+-#define SCDC_SCRAMBLER_STATUS 0x21
+-#define  SCDC_SCRAMBLING_STATUS (1 << 0)
++#define SCDC_TMDS_CONFIG			0x20
++#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40	BIT(1)
++#define  SCDC_SCRAMBLING_ENABLE			BIT(0)
+ 
+-#define SCDC_CONFIG_0 0x30
+-#define  SCDC_READ_REQUEST_ENABLE (1 << 0)
++#define SCDC_SCRAMBLER_STATUS			0x21
++#define  SCDC_SCRAMBLING_STATUS			BIT(0)
+ 
+-#define SCDC_CONFIG_1 0x31
+-#define  SCDC_FRL_RATE   0x0f
+-#define  SCDC_FFE_LEVELS 0xf0
++#define SCDC_CONFIG_0				0x30
++#define  SCDC_READ_REQUEST_ENABLE		BIT(0)
+ 
+-#define SCDC_STATUS_FLAGS_0 0x40
+-#define  SCDC_DSC_FAIL (1 << 7)
+-#define  SCDC_FLT_READY (1 << 6)
+-#define  SCDC_LN3_LOCK (1 << 4)
+-#define  SCDC_CH2_LOCK (1 << 3)
+-#define  SCDC_CH1_LOCK (1 << 2)
+-#define  SCDC_CH0_LOCK (1 << 1)
+-#define  SCDC_CH_LOCK_MASK (SCDC_LN3_LOCK | SCDC_CH2_LOCK | SCDC_CH1_LOCK | \
+-			    SCDC_CH0_LOCK)
+-#define  SCDC_CLOCK_DETECT (1 << 0)
++#define SCDC_CONFIG_1				0x31
++#define  SCDC_FRL_RATE				GENMASK(3, 0)
++#define  SCDC_FFE_LEVELS			GENMASK(7, 4)
+ 
+-#define SCDC_STATUS_FLAGS_1 0x41
+-#define  SCDC_LN_EVEN_TRAIN_PTRN 0x0f
+-#define  SCDC_LN_ODD_TRAIN_PTRN 0xf0
+-#define SCDC_STATUS_FLAGS_2 0x42
++#define SCDC_STATUS_FLAGS_0			0x40
++#define  SCDC_DSC_FAIL				BIT(7)
++#define  SCDC_FLT_READY				BIT(6)
++#define  SCDC_LN3_LOCK				BIT(4)
++#define  SCDC_CH2_LOCK				BIT(3)
++#define  SCDC_CH1_LOCK				BIT(2)
++#define  SCDC_CH0_LOCK				BIT(1)
++#define  SCDC_CH_LOCK_MASK			(SCDC_LN3_LOCK | SCDC_CH2_LOCK | \
++						 SCDC_CH1_LOCK | SCDC_CH0_LOCK)
++#define  SCDC_CLOCK_DETECT			BIT(0)
+ 
+-#define SCDC_ERR_DET_0_L 0x50
+-#define SCDC_ERR_DET_0_H 0x51
+-#define SCDC_ERR_DET_1_L 0x52
+-#define SCDC_ERR_DET_1_H 0x53
+-#define SCDC_ERR_DET_2_L 0x54
+-#define SCDC_ERR_DET_2_H 0x55
+-#define  SCDC_CHANNEL_VALID (1 << 7)
++#define SCDC_STATUS_FLAGS_1			0x41
++#define  SCDC_LN_EVEN_TRAIN_PTRN		GENMASK(3, 0)
++#define  SCDC_LN_ODD_TRAIN_PTRN			GENMASK(7, 4)
+ 
+-#define SCDC_ERR_DET_CHECKSUM 0x56
++#define SCDC_STATUS_FLAGS_2			0x42
+ 
+-#define SCDC_ERR_DET_3_L 0x57
+-#define SCDC_ERR_DET_3_H 0x58
++#define SCDC_ERR_DET_0_L			0x50
++#define SCDC_ERR_DET_0_H			0x51
++#define SCDC_ERR_DET_1_L			0x52
++#define SCDC_ERR_DET_1_H			0x53
++#define SCDC_ERR_DET_2_L			0x54
++#define SCDC_ERR_DET_2_H			0x55
++#define  SCDC_CHANNEL_VALID			BIT(7)
+ 
+-#define SCDC_ERR_DET_RS_L 0x59
+-#define SCDC_ERR_DET_RS_H 0x5a
++#define SCDC_ERR_DET_CHECKSUM			0x56
+ 
+-#define SCDC_TEST_CONFIG_0 0xc0
+-#define  SCDC_TEST_READ_REQUEST (1 << 7)
+-#define  SCDC_TEST_READ_REQUEST_DELAY(x) ((x) & 0x7f)
++#define SCDC_ERR_DET_3_L			0x57
++#define SCDC_ERR_DET_3_H			0x58
+ 
+-#define SCDC_MANUFACTURER_IEEE_OUI 0xd0
+-#define SCDC_MANUFACTURER_IEEE_OUI_SIZE 3
++#define SCDC_ERR_DET_RS_L			0x59
++#define SCDC_ERR_DET_RS_H			0x5a
+ 
+-#define SCDC_DEVICE_ID 0xd3
+-#define SCDC_DEVICE_ID_SIZE 8
++#define SCDC_TEST_CONFIG_0			0xc0
++#define  SCDC_TEST_READ_REQUEST			BIT(7)
++#define  SCDC_TEST_READ_REQUEST_DELAY(x)	((x) & 0x7f)
+ 
+-#define SCDC_DEVICE_HARDWARE_REVISION 0xdb
++#define SCDC_MANUFACTURER_IEEE_OUI		0xd0
++#define SCDC_MANUFACTURER_IEEE_OUI_SIZE		3
 +
- 		ret = drmm_connector_hdmi_init(drm, connector,
- 					       &drm_bridge_connector_funcs,
- 					       &bridge_connector->hdmi_funcs,
++#define SCDC_DEVICE_ID				0xd3
++#define SCDC_DEVICE_ID_SIZE			8
++
++#define SCDC_DEVICE_HARDWARE_REVISION		0xdb
+ #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MAJOR(x) (((x) >> 4) & 0xf)
+ #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MINOR(x) (((x) >> 0) & 0xf)
+ 
+-#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION 0xdc
+-#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION 0xdd
++#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION	0xdc
++#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION	0xdd
+ 
+-#define SCDC_MANUFACTURER_SPECIFIC 0xde
+-#define SCDC_MANUFACTURER_SPECIFIC_SIZE 34
++#define SCDC_MANUFACTURER_SPECIFIC		0xde
++#define SCDC_MANUFACTURER_SPECIFIC_SIZE		34
+ 
+ #endif
 
 -- 
 2.56.0
