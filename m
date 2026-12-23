@@ -2,64 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F19606A333
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23712606A686
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=W1iAHRu6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V768TZZa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 96B4510F163;
-	Wed, 23 Dec 2026 10:18:08 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A5B510F083;
- Wed, 23 Dec 2026 10:18:02 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 796C74E414D4;
- Wed, 23 Dec 2026 10:18:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 345506088F;
- Wed, 23 Dec 2026 10:18:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 57FF5103C100A; Wed, 23 Dec 2026 11:17:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1798021078; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=bm3kFdqKS1F63kl2+UPXm+n94xteiroKbb/ecmT08OU=;
- b=W1iAHRu6CGYdtrDtDb3U4Rzoh4BYmL07mghjqH2slO9647zJu5Z36qitiFXCe6FewrBngX
- FVnHEUrWEPK4C1YB7oNnDTbJ7Ru5PBKChZM2NHCCC/qaayj5Z5Gu2CatnWtCXEHXogzjIr
- uBKlLflgQ6hXMRuJZ8X7u3R0vix83b1FvNbxSBTi6WcpEZEuX6MBwOFxPLkeHSoAoXS+5a
- sM9RV5wTCDm9cYloYUYb1V/JtMnXyRFNZ8ODkieQetmGGz+W4K30bnOcUaLX9pv2Wd1SXL
- j58+DnUgX/6kKokU7gsGJHV1HGXlQTQbLx665+tQtPv67zXIGdx30GPPY2BwNA==
-Message-ID: <45dfb446-3857-4b05-a513-6ceca38033a7@bootlin.com>
-Date: Wed, 23 Dec 2026 11:17:46 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E4A310F083;
+	Wed, 23 Dec 2026 10:18:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2859C10F083
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 10:18:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 4F622605DD;
+ Wed, 23 Dec 2026 10:18:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06521F000D9;
+ Wed, 23 Dec 2026 10:18:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798021117;
+ bh=d8EI993Za5rXkM/U8Buq8LeZRUTSpYXy1Y20J9JABFY=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=V768TZZavxgoJnvt+jye/oRD8QoNWohY2ezOFtdAxGFbn9SqyBQ5wp95YIRJQzlkM
+ JPGYJQWwg9SD2AYMkpoNYGk8SmnyuyYqpeFXUKcjPRZSv/Rmx2HkaymU4BK+nYj3xY
+ uc7Z82qJAiu/iSyGAWB3G/rg1/4FcA8i5sn15Nyrb8I30tRWVxtUPzy/3esbzzmCMA
+ 1Bev9ZdLnQVH7B3xxBvUdUlqIYPOmD+pMw3+9g4+ksf0ClWN4OvGPU+LO7Z4H48Bdv
+ +4QwRe/XFEvDvDIdJDpbbo5PJEqrhMlsKHHr+dPxNh8nJA/rmEQUBVGu7V8nKHJ2jE
+ pD5R208UKiYXw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+ media-ci@linuxtv.org
+Subject: Re: [PATCH v12 21/37] dma-contiguous: Prepare allocation and free
+ interfaces for shared memory
+In-Reply-To: <sashiko-outbox-274547@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-22-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274547@kernel.org>
+Date: Wed, 23 Dec 2026 15:48:22 +0530
+Message-ID: <yq5azetwjo5t.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v2 01/10] drm/dp: Move max DPRX link rate helper out of
- i915
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>,
- Manasi Navare <navaremanasi@google.com>,
- Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
- <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
- <179795865565.362218.9987237846579725559.b4-review@b4>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179795865565.362218.9987237846579725559.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,85 +79,50 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+sashiko-bot@kernel.org writes:
 
+ [ ... 15 lines skipped ... ] 
 
-On 12/22/26 17:57, Luca Ceresoli wrote:
-> Hi Kory,
-> 
->> Move the drm_dprx_max_rate() helper from the i915 driver into the
->> generic DRM helpers. It returns the maximum DPRX link rate, either from
->> the DP tunnel capabilities when bandwidth allocation is enabled or from
->> the DPCD DP_MAX_LINK_RATE register.
->>
->> Keep the Intel eDP HBR2 limitation quirk handling in the driver.
->>
->> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
->>
->> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
->> index c22a62169920..b090769071a4 100644
->> --- a/drivers/gpu/drm/display/drm_dp_helper.c
->> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
->> @@ -37,6 +37,7 @@
->>
->>   #include <drm/display/drm_dp_helper.h>
->>   #include <drm/display/drm_dp_mst_helper.h>
->> +#include <drm/display/drm_dp_tunnel.h>
-> 
-> Looks like this patch is making drm_dp_helper depend on drm_dp_tunnel in
-> the code, but not in Kconfig. Did you try an allmodconfig build?
- >
-> Also, there is already the reverse dependency in Kconfig:
-> 
->    config DRM_DISPLAY_DP_TUNNEL
->            bool
->            select DRM_DISPLAY_DP_HELPER
-> 
-> So I think this patch would create a circular dependency, no?
+>
+>> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+>> index 90937dc7c627d..70fb55392e65b 100644
+>> --- a/kernel/dma/contiguous.c
+>> +++ b/kernel/dma/contiguous.c
+>> @@ -366,7 +367,7 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>>   * function.
+>>   */
+>>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+>> -				       unsigned int align, bool no_warn)
+>> +		unsigned int align, unsigned long attrs, bool no_warn)
+>>  {
+>>  	if (align > CONFIG_CMA_ALIGNMENT)
+>>  		align = CONFIG_CMA_ALIGNMENT;
+>
+> [Severity: Low]
+> As reported by Jason Gunthorpe on v11 [1], does dma_alloc_from_contiguous()
+> need the new attrs parameter at all?
+>
+> Later in this series, atomic pools in kernel/dma/pool.c move to
+> dma_alloc_contiguous(), leaving no callers that pass a non-zero attrs to
+> dma_alloc_from_contiguous().  The remaining call sites in
+> arch/arm/mm/dma-mapping.c and kernel/kexec_file.c just pass 0.
+>
+> The follow-up patch also only enforces alignment and count for
+> __DMA_ATTR_ALLOC_CC_SHARED here without converting pages to shared memory,
+> and dma_release_from_contiguous() does not take attrs or convert them back.
+> This contradicts the commit message and diverges from dma_alloc_contiguous().
+>
+> Dropping attrs from dma_alloc_from_contiguous() avoids the unused parameter,
+> the API inconsistency, and the churn in unrelated callers.
+>
 
-There shouldn't be a circular dependency, the patch adds no Kconfig 
-config. The code dependency is optional, drm_dp_tunnel.h provides static 
-inline no-op stubs when CONFIG_DRM_DISPLAY_DP_TUNNEL=n and the full 
-functions when CONFIG_DRM_DISPLAY_DP_TUNNEL=y
-I verified with an allmodconfig build, it compiles cleanly.
+I will drop the attrs argument in the next revision.
 
-...
-
->> -static int max_dprx_rate(struct intel_dp *intel_dp)
->> -{
->> -	struct intel_display *display = to_intel_display(intel_dp);
->> -	int max_rate;
->> -
->> -	if (intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
->> -		max_rate = drm_dp_tunnel_max_dprx_rate(intel_dp->tunnel);
->> -	else
->> -		max_rate = drm_dp_bw_code_to_link_rate(intel_dp->dpcd[DP_MAX_LINK_RATE]);
->> -
->> -	/*
->> -	 * Some platforms + eDP panels may not reliably support HBR3
->> -	 * due to signal integrity limitations, despite advertising it.
->> -	 * Cap the link rate to HBR2 to avoid unstable configurations for the
->> -	 * known machines.
->> -	 */
->> -	if (intel_dp_is_edp(intel_dp) && intel_has_quirk(display, QUIRK_EDP_LIMIT_RATE_HBR2))
->> -		max_rate = min(max_rate, 540000);
->> -
->> -	return max_rate;
->> -}
-> 
-> It would be nice to split this in two: move the code to dp_helper with
-> minimal changes to intel_dp.c, then inline max_dprx_rate() into the
-> caller. This would make the diff more readable.
-Ok if you prefer I will.
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+-aneesh
