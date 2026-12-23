@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C7260A3802
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F6660A3802
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gq8+KRui
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GecHe1Dr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6496A10F8B2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E84310F8C2;
 	Wed, 23 Dec 2026 12:39:03 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC7ED10F160
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 882E010F697
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029533;
- bh=VQBOxPkvUjNCKzqTy8zIxiqpRq/asMaZTFzPnDNk3p0=;
+ s=mail; t=1798029529;
+ bh=AeCmfC7cGW4tHsL428CgiCfFXSorckwXnYLlljMgeQU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=gq8+KRuiNvS1fIUTGt2rL/ZDzt8Wlv7YNFltswtRYOnhKsUaVD3wZykL+52mlFES5
- GegTATHXDpgxKibTbKR0sKvQ/syWniqbzUFGBcXhCBIdW3bmRzax91fxeBG70UWCyM
- tob7G+kkB5hsTtnexYfXxU29PijHaLwflMAFmT/A95VjMOrYYaPGyxvjFQ4a+p8DQ4
- 7PF6dQuEcDD/RopjsGK6cC+jlRNPnNxTdGHOl6tYY0KhzSfpFJhPMBBF739uGl55DC
- f+29mR60NEtd+XuzRstHcmS5Y9JdJHkC0a/fDesfjwwhqVT1f7L5mks61bYLhDeE7W
- fPP/C1OIkuZ/g==
+ b=GecHe1Drj92W1woKlLpe6sXooTrcrnUWk6/sfXiJK2Lk8tte685p9W+7lH78+vMg4
+ v97p4vSYsstQ3i8fNiERgspcpuI+6rGqeF1yr0g7SxNDrNfK8KprJmROxVVdTB2OTn
+ HxD7CBB8xnaX4lDEvrwWHZjkR7aBE0VY/rvDMssKdhB4Crti5A+gnELGiQrzTRQTsH
+ DhLANcw2MMesNHU0QOXxtc9CYAeejYlx++mn2FcrPnTWM9JqFTTW5EjoCacoYQiLHA
+ 3ul5I3o4HRvZNfQwFCRz7W6UNK04Ok9cQskLgHPQ58GdM6KQFIE/V20KMUYAudwXPa
+ qkyb/cm+JiqjA==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 39B3317E3CB8;
- Wed, 23 Dec 2026 13:38:53 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 7E09F17E3C8C;
+ Wed, 23 Dec 2026 13:38:49 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:43 +0200
-Subject: [PATCH 15/27] drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable()
- encoder hook
+Date: Wed, 23 Dec 2026 14:38:38 +0200
+Subject: [PATCH 10/27] drm/bridge: Add bridge ops for source-side HDMI 2.1 FRL
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-15-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-10-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -75,69 +74,151 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for introducing support for HDMI 2.1 FRL, which requires
-access to the connector state, switch to the atomic variant of the
-encoder's enable hook.
+Allow HDMI bridges advertising HDMI 2.1 to support Fixed Rate Link (FRL)
+by introducing the max_frl_{rate_per_lane,lanes} capability fields and
+the following callbacks, covering the source-side programming only, as
+the sink-side SCDC handshake is handled by the HDMI connector helpers:
 
-While at it, get the CRTC state from the atomic commit instead of
-relying on crtc->state.
+- hdmi_frl_configure() to switch the PHY to a given FRL rate and lane
+  count, when starting the link training and on each rate fallback
+- hdmi_frl_set_ltp() to apply the per-lane Link Training Patterns
+  requested by the sink
+- hdmi_frl_tx_{start,stop}() to resume and quiesce the video
+  transmission around the link training
+- hdmi_frl_fallback_tmds() to switch the link to TMDS mode when FRL is
+  not required or the link training failed
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ include/drm/drm_bridge.h | 108 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-index 8ce991a5275c..166cb1b2f845 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-@@ -21,6 +21,7 @@
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index a22a0bdf3251..4cd4d61843a7 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -596,6 +596,98 @@ struct drm_bridge_funcs {
+ 	 */
+ 	int (*hdmi_scrambler_disable)(struct drm_bridge *bridge);
  
- #include <drm/bridge/dw_hdmi_qp.h>
- #include <drm/display/drm_hdmi_helper.h>
-+#include <drm/drm_atomic.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_managed.h>
- #include <drm/drm_of.h>
-@@ -145,19 +146,26 @@ static int __pure dw_hdmi_qp_rockchip_bus_fmt_to_reg(u32 bus_fmt)
- 	return -EINVAL;
- }
- 
--static void dw_hdmi_qp_rockchip_encoder_enable(struct drm_encoder *encoder)
-+static void
-+dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
-+					  struct drm_atomic_commit *state)
- {
- 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
- 	struct drm_crtc *crtc = encoder->crtc;
-+	struct drm_crtc_state *crtc_state;
- 
- 	/* Unconditionally switch to TMDS as FRL is not yet supported */
- 	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, 0);
- 
--	if (!crtc || !crtc->state)
-+	if (!crtc)
-+		return;
++	/**
++	 * @hdmi_frl_configure:
++	 *
++	 * Configure the bridge / source PHY for the given HDMI 2.1 Fixed
++	 * Rate Link (FRL) operating point, i.e. the per-lane rate in Gbps
++	 * and the number of lanes (3 or 4).
++	 *
++	 * Called by the FRL helpers when starting the link training and on
++	 * every rate fallback requested by the sink.
++	 *
++	 * Note that all the FRL callbacks are invoked from the FRL link
++	 * training work item, asynchronously to the atomic enable/disable
++	 * paths, hence implementations must serialize against those.
++	 *
++	 * Mandatory for bridges that set the DRM_BRIDGE_OP_HDMI flag in their
++	 * &drm_bridge->ops and advertise HDMI_VERSION_2_1 or later via
++	 * &drm_bridge->supported_hdmi_ver; unused otherwise.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_configure)(struct drm_bridge *bridge,
++				  u8 rate_per_lane, u8 lanes);
 +
-+	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+	if (!crtc_state)
- 		return;
++	/**
++	 * @hdmi_frl_set_ltp:
++	 *
++	 * Apply the per-lane Link Training Pattern (LTP) requested by the sink.
++	 *
++	 * The four arguments are the raw request values read from SCDC, with
++	 * @ln3 only being meaningful in 4-lane mode. The bridge is expected to
++	 * translate them into the IP-specific lane training register format
++	 * and write them to hardware.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_set_ltp)(struct drm_bridge *bridge,
++				u8 ln0, u8 ln1, u8 ln2, u8 ln3);
++
++	/**
++	 * @hdmi_frl_tx_start:
++	 *
++	 * Resume the video pipeline once the sink signals FRL_START, i.e.
++	 * when FRL link training completes in LTS:P.
++	 *
++	 * Implementations are expected to unmute AV and start the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_start)(struct drm_bridge *bridge);
++
++	/**
++	 * @hdmi_frl_tx_stop:
++	 *
++	 * Quiesce the bridge video pipeline during FRL link training.
++	 *
++	 * Implementations are expected to mute AV and stop the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_stop)(struct drm_bridge *bridge);
++
++	/**
++	 * @hdmi_frl_fallback_tmds:
++	 *
++	 * Fall back the link operation mode to TMDS when FRL is not supported
++	 * by the sink, not required for the current mode, or when FRL link
++	 * training has failed.
++	 *
++	 * Implementations are expected to program the PHY for the TMDS
++	 * character rate of the current mode and leave the link ready to
++	 * transmit video. This callback may be invoked when TMDS operation
++	 * is already active and must be idempotent.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
++
+ 	/**
+ 	 * @hdmi_clear_avi_infoframe:
+ 	 *
+@@ -1139,6 +1231,22 @@ struct drm_bridge {
+ 	 */
+ 	unsigned long long max_tmds_char_rate;
  
- 	if (hdmi->ctrl_ops->enc_init)
--		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc->state));
-+		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
- }
- 
- /**
-@@ -266,7 +274,7 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
- 
- static const struct
- drm_encoder_helper_funcs dw_hdmi_qp_rockchip_encoder_helper_funcs = {
--	.enable		= dw_hdmi_qp_rockchip_encoder_enable,
-+	.atomic_enable	= dw_hdmi_qp_rockchip_encoder_atomic_enable,
- 	.atomic_check	= dw_hdmi_qp_rockchip_encoder_atomic_check,
- };
- 
++	/**
++	 * @max_frl_rate_per_lane: Maximum FRL rate per lane, in Gbps, the
++	 * HDMI bridge supports. A value of 0 means the core should use the
++	 * default limit implied by @supported_hdmi_ver. This is only relevant
++	 * if @DRM_BRIDGE_OP_HDMI is set.
++	 */
++	u8 max_frl_rate_per_lane;
++
++	/**
++	 * @max_frl_lanes: Maximum FRL lane count the HDMI bridge supports.
++	 * A value of 0 means the core should use the default limit implied
++	 * by @supported_hdmi_ver. This is only relevant if @DRM_BRIDGE_OP_HDMI
++	 * is set.
++	 */
++	u8 max_frl_lanes;
++
+ 	/**
+ 	 * @max_bpc: Maximum bits per char the HDMI bridge supports. Allowed
+ 	 * values are 8, 10 and 12. This is only relevant if
 
 -- 
 2.56.0
