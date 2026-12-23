@@ -2,50 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E98606A339
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2890606A333
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ivPIEaEo
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b/MsUXdn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F091810E4EE;
-	Wed, 23 Dec 2026 02:14:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0394F10E638;
+	Wed, 23 Dec 2026 02:14:44 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1258610E4EE
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:14:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9A2110F0C0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797992070;
- bh=uwwFF0uPHlFVxKD94CegIB2Fv4yM4+s1H3BcEbYdQqc=;
- h=From:Subject:Date:To:Cc:From;
- b=ivPIEaEoMH4uSOiNVkvayzb7A+jknEgIamM95NhWPusuyD98n7U6qiZqWc6u1uDpL
- OrXnaBc068IsApizotlNCe25bdBKCSqJ+ywkzxxpBSH4x1W0ltkyq6DzFAlJpJe4gX
- qaxrFUr4BpZ/obX9ISxkCsButODt5EphngJpiwLZqT/Bj7pF1MuoDQebQ03zUucHZr
- Hm4toE9dq8Qg3RcYxZStBoCUo4UeuEoGxo5MTu3x7o3KGFERa7voCK5xaL8eyaq5ec
- w/vgzspJDr1rjsgvfE6v8NZqc0JZs45QSyG6FhDwLaT+wl/mgTsXt4D21arpnD+l9j
- j1oQ9etHbXPyw==
+ s=mail; t=1797992073;
+ bh=cnDAUiCDIfzS4avyX4L4/PL5Vd3pDyNAE4BfVadtECg=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+ b=b/MsUXdnDOylUYgb0sEXiBKSkCdYH9up4IUQQE7f+kUVcQ0R0jaxbkmAyigr66sWc
+ jy4uVr1bu4j83YSPBWDrm+ZTkRMdLWrf07TAi8yTSOkOVUZk8l0/avMgO9dFcxVFcD
+ fRmIC6Scn54Z6VHz6pYEJtPspqFmchxtW6LgHlufcqzpU6sJetIwmqGTPmt3HX/weE
+ WkaFIev3lJdLMYMhmKiWQWnchj8C/eEc89G1SU3PgDLluid4MT5SBN6YldimQ9gfXP
+ Ef7R/GYGhzj9LWx53BT1oAj3l8V0LHX/LPQr6X/DcOXbxcNbFUm3UbXXb2VTD4D6qd
+ gn/RHxe8y7OYA==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 586FC17E0E33;
- Wed, 23 Dec 2026 03:14:30 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 851D117E3C7D;
+ Wed, 23 Dec 2026 03:14:33 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
+Date: Wed, 23 Dec 2026 04:14:17 +0200
+Subject: [PATCH v5 4/5] drm/tests: bridge: Add HDMI 2.0 bridge connector
  coverage
-Date: Wed, 23 Dec 2026 04:14:13 +0200
-Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43R207DMAwA0F+p8kwg196e+A/EQy4eDWrakbTV0
- LR/x22FhtAmeLFiyTm27DPJkAJk0hZnkmAJOYwDJvqhIK4zwxvQ4DEngomSc66oT5G6cRho52O
- grgczzEfqG98oV3PvwBL8e0xwCKfNfXnd8zzbd3DTiq0VXcjTmD63xgtf6/7qsXDKqGBQGymNE
- HX57Ma+N3ZM5tGNkax9FnGVMNyTBErWVF4KrRkYdUuSPyRe3ZMkShJqWXshJLfilqT+JSmUVNU
- o7eWhtBX/LV32NSb4mPFK077b65HaYl8fU7ubnXcYkomWbqeglWZaaSNkyWSLK0fPmgw4S4xha
- ot1rhiye/p+0AFOEza+fAE545h2JgIAAA==
-X-Change-ID: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-4-542723c217b7@collabora.com>
+References: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
+In-Reply-To: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
  Thomas Zimmermann <tzimmermann@suse.de>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -73,145 +68,258 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
-DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
-and extend the KUnit coverage of the HDMI connector, bridge and
-probe-helper code.
+The bridge connector derives the HDMI connector scrambling capability
+and max TMDS character rate from the HDMI bridge, and forwards the
+scrambler callbacks to it.
 
-Please note that a few unit tests are expected to fail until the
-following commits from drm-misc-fixes land in drm-misc-next:
+Let the HDMI bridge init helper take the supported HDMI version and max
+TMDS character rate, and add tests to make sure that:
 
-- 59d532e39ea7 ("drm/display: hdmi: Use committed state to decide on SCDC resync")
-- b4146c6155b1 ("drm/display: hdmi: Reset sink scrambling on non-scrambled modesets")
-
-For now I added them as a dependency in b4 to help with Sashiko's review.
-
-[1] https://lore.kernel.org/all/20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com/
+- an HDMI 2.0 bridge results in a scrambling capable connector, limited
+  to the HDMI 2.0 max TMDS character rate, whose scrambler callbacks are
+  forwarded to the bridge
+- an HDMI 1.4 bridge results in a connector without scrambling support,
+  even when the bridge provides scrambler callbacks
+- the bridge max TMDS character rate overrides the version-inferred one
+- the connector creation fails for an HDMI 2.0 bridge missing any of the
+  scrambler callbacks
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Changes in v5:
-- Rebased onto the most recent drm-misc-next and dropped the already
-  merged patches, while fixing some conflicts on the remaining ones
-- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage" to
-  check the SCDC work got armed via the cancel_delayed_work_sync()
-  result instead of flush_delayed_work(), which could miss a re-armed
-  work and forced an extra run masking the initial sink setup (Sashiko)
-- Modelled an active scrambling setup via SCDC_TMDS_CONFIG_SCRAMBLED,
-  i.e. including the TMDS bit clock ratio required by VIC 97, in patch
-  "drm/tests: hdmi: Verify SCDC resync on hotplug" (Sashiko)
-- Link to v4: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com
+ drivers/gpu/drm/tests/drm_bridge_test.c | 185 +++++++++++++++++++++++++++++++-
+ 1 file changed, 182 insertions(+), 3 deletions(-)
 
-Changes in v4:
-- Collected R-b and A-b tags from Luca
-- Corrected the helper name in "drm/connector: Remove
-  drmm_connector_hdmi_ini2()" commit message (Sashiko)
-- Referred to YCbCr 4:2:0 Capability Map Data Block instead of Video
-  Data Block in "drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
-  EDID" commit message (Sashiko)
-- Addressed Sashiko findings in "drm/tests: edid: Add 4K@60Hz EDID with
-  600MHz TMDS":
-  * Kept HDMI 1.4b VSDB Max_TMDS_Clock at 340 MHz, as required by spec
-  * Updated commit message to reflect the actual delta from the parent
-    EDID
-- Partially handled Sashiko report on "drm/tests: hdmi: Add HDMI 2.0
-  scrambling helpers coverage"
-  * Used .xfer instead of the deprecated .master_xfer in fake DDC algos
-  * Registered the fake DDC adapter only when a DDC algo is provided
-  * Replaced racy work_busy() checks with flush_delayed_work() and
-    stopped the SCDC work before inspecting the fake sink registers
-- Fixed Sashiko findings in "drm/tests: probe-helper: Add .force_ctx()
-  callback coverage"
-  * Handled -EDEADLK injected by CONFIG_DEBUG_WW_MUTEX_SLOWPATH in the
-    contender kthread
-  * Collected the contender result and wait for its exit via
-    kthread_stop_put(), to avoid UAF on timeout, module text UAF on exit
-    and a data race on the shared result field
-- Link to v3: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com
+diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
+index 647ab70e54b7..a77dadcb6f0e 100644
+--- a/drivers/gpu/drm/tests/drm_bridge_test.c
++++ b/drivers/gpu/drm/tests/drm_bridge_test.c
+@@ -33,6 +33,8 @@
+ struct drm_bridge_priv {
+ 	unsigned int enable_count;
+ 	unsigned int disable_count;
++	unsigned int scrambler_enable_count;
++	unsigned int scrambler_disable_count;
+ 	struct drm_bridge bridge;
+ 	/* Position in the chain, as an index into test_bridges */
+ 	unsigned int chain_index;
+@@ -579,8 +581,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
+ }
+ 
+ static struct drm_bridge_init_priv *
+-drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
+-			  unsigned int supported_formats, int max_bpc)
++__drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			    unsigned int supported_formats, int max_bpc,
++			    enum hdmi_version hdmi_ver,
++			    unsigned long long max_tmds_char_rate)
+ {
+ 	struct drm_bridge_init_priv *priv;
+ 	struct drm_encoder *enc;
+@@ -635,7 +639,8 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
+ 	bridge->vendor = "LNX";
+ 	bridge->product = "KUnit";
+-	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
++	bridge->supported_hdmi_ver = hdmi_ver;
++	bridge->max_tmds_char_rate = max_tmds_char_rate;
+ 
+ 	ret = drm_kunit_bridge_add(test, bridge);
+ 	if (ret)
+@@ -658,6 +663,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	return priv;
+ }
+ 
++static struct drm_bridge_init_priv *
++drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			  unsigned int supported_formats, int max_bpc)
++{
++	return __drm_test_bridge_hdmi_init(test, funcs, supported_formats,
++					   max_bpc, HDMI_VERSION_1_4, 0);
++}
++
+ /*
+  * Test that drm_bridge_get_current_state() returns the last committed
+  * state for an atomic bridge.
+@@ -1490,12 +1503,178 @@ static struct kunit_suite drm_bridge_bus_fmt_test_suite = {
+ 	.test_cases = drm_bridge_bus_fmt_tests,
+ };
+ 
++static int drm_test_bridge_hdmi_scrambler_enable(struct drm_bridge *bridge)
++{
++	bridge_to_priv(bridge)->scrambler_enable_count++;
++
++	return 0;
++}
++
++static int drm_test_bridge_hdmi_scrambler_disable(struct drm_bridge *bridge)
++{
++	bridge_to_priv(bridge)->scrambler_disable_count++;
++
++	return 0;
++}
++
++#define DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(_enable, _disable)				\
++	{										\
++		.atomic_destroy_state	= drm_atomic_helper_bridge_destroy_state,	\
++		.atomic_duplicate_state	= drm_atomic_helper_bridge_duplicate_state,	\
++		.atomic_create_state	= drm_atomic_helper_bridge_create_state,	\
++		.hdmi_write_avi_infoframe	= dummy_write_infoframe,		\
++		.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,		\
++		.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,		\
++		.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,		\
++		.hdmi_scrambler_enable		= (_enable),				\
++		.hdmi_scrambler_disable		= (_disable),				\
++	}
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_scrambler_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
++					     drm_test_bridge_hdmi_scrambler_disable);
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_enable_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(NULL,
++					     drm_test_bridge_hdmi_scrambler_disable);
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_disable_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
++					     NULL);
++
++/*
++ * Test that the connector created for an HDMI 2.0 bridge reports the
++ * scrambling capability along with the HDMI 2.0 max TMDS character rate,
++ * and forwards the scrambler callbacks to the bridge.
++ */
++static void drm_test_bridge_connector_hdmi_scrambler(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_connector *connector;
++	int ret;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	connector = priv->connector;
++	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(connector));
++	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
++			HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ);
++
++	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_enable);
++	ret = connector->hdmi.funcs->scrambler_enable(connector);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 0);
++
++	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_disable);
++	ret = connector->hdmi.funcs->scrambler_disable(connector);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 1);
++}
++
++/*
++ * Test that the connector created for an HDMI 1.4 bridge doesn't report the
++ * scrambling capability and ignores the bridge scrambler callbacks.
++ */
++static void drm_test_bridge_connector_hdmi_no_scrambler(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_connector *connector;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_1_4, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	connector = priv->connector;
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(connector));
++	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
++			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_enable);
++	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_disable);
++}
++
++/*
++ * Test that the max TMDS character rate of an HDMI bridge overrides the
++ * one inferred from the supported HDMI version.
++ */
++static void drm_test_bridge_connector_hdmi_max_tmds_char_rate(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0,
++					   HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	KUNIT_EXPECT_EQ(test, priv->connector->hdmi.max_tmds_char_rate,
++			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++}
++
++struct drm_bridge_connector_hdmi_missing_scrambler_test {
++	const char *desc;
++	const struct drm_bridge_funcs *funcs;
++};
++
++static const struct drm_bridge_connector_hdmi_missing_scrambler_test
++drm_bridge_connector_hdmi_missing_scrambler_params[] = {
++	{ "hdmi_scrambler_enable", &drm_test_bridge_hdmi_no_scrambler_enable_funcs },
++	{ "hdmi_scrambler_disable", &drm_test_bridge_hdmi_no_scrambler_disable_funcs },
++};
++
++static void
++drm_bridge_connector_hdmi_missing_scrambler_desc(const struct drm_bridge_connector_hdmi_missing_scrambler_test *t,
++						 char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_bridge_connector_hdmi_missing_scrambler,
++		  drm_bridge_connector_hdmi_missing_scrambler_params,
++		  drm_bridge_connector_hdmi_missing_scrambler_desc);
++
++/*
++ * Test that creating the connector for an HDMI 2.0 bridge fails when any of
++ * the bridge scrambler callbacks is missing.
++ */
++static void drm_test_bridge_connector_hdmi_missing_scrambler(struct kunit *test)
++{
++	const struct drm_bridge_connector_hdmi_missing_scrambler_test *params =
++		test->param_value;
++	struct drm_bridge_init_priv *priv;
++
++	priv = __drm_test_bridge_hdmi_init(test, params->funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0, 0);
++	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(priv), -EINVAL);
++}
++
++static struct kunit_case drm_bridge_connector_hdmi_tests[] = {
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_scrambler),
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_no_scrambler),
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_max_tmds_char_rate),
++	KUNIT_CASE_PARAM(drm_test_bridge_connector_hdmi_missing_scrambler,
++			 drm_bridge_connector_hdmi_missing_scrambler_gen_params),
++	{ }
++};
++
++static struct kunit_suite drm_bridge_connector_hdmi_test_suite = {
++	.name = "drm_bridge_connector_hdmi",
++	.test_cases = drm_bridge_connector_hdmi_tests,
++};
++
+ kunit_test_suites(
+ 	&drm_bridge_get_current_state_test_suite,
+ 	&drm_bridge_helper_reset_crtc_test_suite,
+ 	&drm_bridge_alloc_test_suite,
+ 	&drm_bridge_bus_fmt_test_suite,
+ 	&drm_bridge_chain_test_suite,
++	&drm_bridge_connector_hdmi_test_suite,
+ );
+ 
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
 
-Changes in v3:
-- Dropped patch "drm/display: hdmi-state-helper: Reject connectors
-  lacking HDMI funcs" (Maxime)
-- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage"
-  * Moved fake DDC adapter registration to a dedicated function and
-    called it unconditionally in __connector_hdmi_init()
-  * Replaced dummy accept_scrambler_{enable,disable}() callbacks with
-    count_scrambler_{enable,disable}()
-  * Reused connector states in test cases instead of creating new ones
-  * Created dedicated set of functions to avoid modifying input data,
-    including an alternative DDC algorithm where .master_xfer() is
-    always failing
-- Reworked sync_scdc_test_init() helper in "drm/tests: hdmi: Verify SCDC
-  resync on hotplug") to make use of the alternative DDC algo for
-  testing the IO error conditions
-- Added the aforementioned patches required for the KUnit runtime as b4
-  dependencies to help with Sashiko's review
-- Rebased onto the most recent drm-misc-next
-- Link to v2: https://patch.msgid.link/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com
-
-Changes in v2:
-- Collected R-b and A-b trailers from Maxime
-- Pointed the Fixes tag in "video/hdmi: Copy SPD vendor/product with
-  strtomem_pad()" to the actual commit introducing the unbounded
-  strlen() calls (Sashiko)
-- Reworked "drm/display: hdmi-state-helper: Reject connectors lacking
-  HDMI funcs" to bail out in hdmi_compute_format_bpc() instead of
-  drm_atomic_helper_connector_hdmi_check() (Maxime)
-- Rebased series onto latest drm-misc-next; note the two fixes from
-  drm-misc-fixes still didn't show up, so Sashiko will continue to
-  complain about a few unit tests in the last patches
-- Link to v1: https://patch.msgid.link/20261114-drm-conn-hdmi-cleanup-v1-0-20e8a33a2286@collabora.com
-
-Changes since [1]:
-- Added new patch 'drm/display: hdmi-state-helper: Reject connectors
-  lacking HDMI funcs'
-- Split 'video/hdmi: Define SPD InfoFrame field lengths and use
-  strtomem_pad()' into
-  * Copy SPD vendor/product with strtomem_pad()
-  * Define SPD InfoFrame vendor/product field lengths
-- Fixed comment block in drmm_connector_hdmi_init()
-- Dropped the now redundant !connector->hdmi.funcs check in
-  'drm/connector: Drop redundant hdmi supported_formats field'
-- Updated some of the existing test cases
-  * connector: test NULL hdmi_funcs rejection, max_tmds_char_rate
-    inference for all HDMI versions, HDMI 2.0 rate capping, and
-    scrambler callbacks being ignored below HDMI 2.0
-  * hdmi_state_helper: verify the scrambling decision accounts for
-    output format and bpc, and gets cleared when switching to a low TMDS
-    rate mode
-  * SPD InfoFrame: also check the packed buffer handed over to
-    .write_infoframe(), and drop the redundant atomic check that
-    triggered drm_WARN_ON(state->checked)
-- New patch adding HDMI 2.0 scrambling helpers coverage, using a fake
-  SCDC sink on the DDC bus: drm_hdmi_mode_needs_scrambling(),
-  drm_connector_hdmi_{enable,disable}_scrambling() including error paths
-  and rollback, and the SCDC status monitoring work
-- New patch adding SCDC resync on hotplug coverage, i.e.
-  drm_connector_hdmi_sync_scdc() via the hotplug and .force_ctx()
-  helpers
-- New patch adding probe helper .force_ctx() coverage, including the
-  -EDEADLK backoff and retry path
-- New patch adding HDMI 2.0 bridge connector coverage: scrambler
-  callback forwarding, missing ops rejection, and version and max TMDS
-  character rate propagation
-
----
-Cristian Ciocaltea (5):
-      drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
-      drm/tests: hdmi: Verify SCDC resync on hotplug
-      drm/tests: bridge: Set supported HDMI version
-      drm/tests: bridge: Add HDMI 2.0 bridge connector coverage
-      drm/tests: probe-helper: Add .force_ctx() callback coverage
-
- drivers/gpu/drm/tests/drm_bridge_test.c            |  185 +++-
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 1030 +++++++++++++++++++-
- drivers/gpu/drm/tests/drm_probe_helper_test.c      |  310 ++++++
- 3 files changed, 1516 insertions(+), 9 deletions(-)
----
-base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
-change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
-prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
-prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
-prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
-prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
+-- 
+2.56.0
 
