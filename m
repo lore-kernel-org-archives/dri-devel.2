@@ -2,78 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6DE606A33D
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FF2606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJpG7fUg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEjkoFGf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2576010E642;
-	Wed, 23 Dec 2026 20:14:49 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40F7F10E642
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 20:14:43 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4efce145bdbso1263104f8f.0
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:14:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798056881; x=1798661681; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vF+FmqM5gXzXyswpILwANISoVwBxdwgivsuDXye6MFc=;
- b=sJpG7fUgXjJyZWR3o8203TBBfhhs5aFLuHw4WHMciqy/r4n7tpVEJb51Cgyr8g7EcM
- 61OkkdqTZCW4L8UQ/Fqqa3xGw21TQgL3qwiRzNlJalyE00LvDfiYj5BelLeAK+cYotjg
- RNZyHFx/9jmbSiVW/hcNnXNaBVuIlBB8XRnzNAOb2yCIRzaeUkOju0joEQ64fMaw/IfS
- t1gIdwV0HOCAFjfQjMjn+yf9P9Hr9ihaJquk9mGimvOvR+5IQ+Y6bWMvrvu83WMad0nB
- uXPiqX/1f1VreRPLol7EjxrturGNz/opWt1RfW0KoHho9rK90Spromb5ds+HrNAfBZiy
- H7vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798056881; x=1798661681;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=vF+FmqM5gXzXyswpILwANISoVwBxdwgivsuDXye6MFc=;
- b=y00uiHDqvErGLj66t9udrzmpHG9rQkldyRCRI9LZYRK0pnwipErAvqHJT5I2MFpSCS
- Jbrop6hWLhFohF4iSYbtOZoyH7jvf0Iz8SJdfHz0dksBBDCtl7al8P+nWSArbKQYI5nu
- vKH0jreaWWUNOWhnfwIj7yAkKsll3dbM7GJgr6RLXLNG65lYN2P4agIMscOlk7GdEf0b
- atFmLhVAyyi+aYZgPDoKs30BogFlVPzYqM/dmkY1rhW22HcfpWrXmBtooEozb0T1QWU7
- ZgN2hzGnxebiigMSD1eWT8njp5ODuOy3OQD0shTKhjGO6Rx7c1LA8rt3gSC/yNsyDImc
- YFlA==
-X-Forwarded-Encrypted: i=1;
- AL+hErH75tciHZUmgVfOK5zs9Au4fhrTJNqpS6nUxReI7rk6T8ZjQghpcPjjTeaHfSzJ9d968iZu9uBs0Fk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGV9bizts7470bNgCUEaO0DV8bXshFm0m7+xVq2EKDM34J5Wov7
- HoGPqx2TQkSaEPqVOSaDbWQESskI2vqqPhQUn3Ng1gvz/ZQAXWHnAkyB
-X-Gm-Gg: AZFdTZfXnlKm+XcqJnxpt3L5lrhElByeO1MKdpWaBTrV106Y6/2Lio3gAbESMU33DMB
- h2L2a8/gDyLaq67qLXfrKYf7BoflObzZbixIIbd2leLNG9HEb+mM7wbxKhb4ib891JDzzf5/a5a
- EzYImeX6rAh4Xa6IPLfaepjZAJFtT1fccCqnQjq3FS2YkbPigU1HTJN7y59hBWcHTZvUGAz9kGq
- BHFIkvgWbn4KhRymW3IfoI8Oa+yYcqPecjhJdV+yzUwnob8rZo6YMi+16rXqNK7pGDNgoSXJmww
- ayWMJ5QdVZEtWaf2nL8BlwZdFlYDJt970hsGFmwNcp/N0bcxhUrL0gHAuFNFp4GW0lSxZx2dVqJ
- hZXH3mWVPp34yMcPzi+7P9qPsnNxOvJnBOPTRLiiBHtVsfcJlg2E6mGVcbNN8vinhNbaDLA27Xk
- GMXgfZqkpsKbZx+gGG+gz8QOmQCh9LrBkx5YhOYI29g/txJQvwSQN9ED/S4H3e2ssEaNAZ7Sl8O
- Qf0QfN/NN0xTBJIGyh0HM02f9iufQdSGnY+l7nsrKx3CBNpjILT+u+4C4JaTD7V7ptp41Oj/lSb
- pPdZ1Hmk3gNypd1SgGlhn+DBluUcBp8ayNuWV8BGlGru0SaHoiLTsNxheS7/DV8Ep6XjnEvQ
-X-Received: by 2002:a05:6000:26ca:b0:4ef:f30f:28df with SMTP id
- ffacd0b85a97d-4f00def293dmr13100733f8f.56.1798056881360; 
- Wed, 23 Dec 2026 12:14:41 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm32835867f8f.23.2026.12.23.12.14.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 12:14:39 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH] drm/mipi-dbi: Send the damaged areas separately
-Date: Wed, 23 Dec 2026 21:14:38 +0100
-Message-ID: <20261223201438.1149639-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAAF910E0DB;
+	Wed, 23 Dec 2026 20:27:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0C72210E5B2
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 20:27:39 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9F7B8416DB;
+ Wed, 23 Dec 2026 20:27:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71AE91F000D9;
+ Wed, 23 Dec 2026 20:27:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798057658;
+ bh=xM9rCFqLf45/NwZcfMCMaFgNBm/K/OIPScO5xNkSufY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=NEjkoFGfMrzf0CP/xR0HVcPXJ2beBVdiLyEpi5Kh37gA9Hc64zeye1H0ULEjQT9uT
+ fgMvNUe+/mKhiZKtXzUmqIinilo6dVJJkWNtdM+MIb7st7Tx23nkXDXw5DscWkAao+
+ uSTTCdM/fxybpYyzVEgYROSPK+rEhbqQyrdkH9QZnzcBuFk8DAKyG1UHRKnaf3uESw
+ ch8drUB+hptLZHCM2RvTISvEOxsSGkXiAp+5uoKGorbk2ZccG6Z8ft/gZBbctnDWEk
+ Eg5AhZ/LXKBnRh9K1Z1yuhtNBXLHTKpx3+9mJHstrhjVvdd180xwrkU5hquBhcLSaT
+ mM8Xp7LbDwBIQ==
+Message-ID: <sashiko-outbox-286571@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/mipi-dbi: Send the damaged areas separately
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261223201438.1149639-1-angelo.compagnucci@gmail.com>
+References: <20261223201438.1149639-1-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 20:27:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,69 +49,135 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The plane update merges all the damage clips into one rectangle, and
-sends all of it. When something changes at two corners of the screen,
-the whole screen goes over SPI.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/mipi-dbi: per-clip updates corrupt pixels in
+  waveshare_command()
+- [Medium] drm/mipi-dbi: unbounded damage clip loop risks hang and SPI
+  amplification
+- [Medium] drm/mipi-dbi: per-clip DMA-BUF CPU access syncs in
+  mipi_dbi_buf_copy()
+--
 
-Send each damage clip separately, with the damage iterator, as many
-other drivers do.
+commit 970db6c64b36bc612c59e034d4e09babc89c4aad
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-The X server (modesetting driver), Weston and wlroots already pass
-separate clips, so they can benefit without changes.
+drm/mipi-dbi: Send the damaged areas separately
 
-Time for one update on a 480x320 ILI9486 display, RGB565, with the SPI
-clock at 20 MHz, best of 20:
+This commit changes drm_mipi_dbi_plane_helper_atomic_update() to iterate
+over individual plane damage clips instead of merging them into a single
+bounding rectangle.
 
-                                   before      after
-  2 small areas, far corners       144 ms     2.4 ms
-  32 areas on the whole screen     114 ms      36 ms
-  7 areas of a user interface       64 ms      43 ms
-  1 small area                     2.1 ms     2.2 ms
-  whole screen                     144 ms     144 ms
-  32 areas of 4x4, side by side    1.7 ms     7.5 ms
+> diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_db=
+i.c
+> index 1583f7248573b..81a185cedbcb8 100644
+> --- a/drivers/gpu/drm/drm_mipi_dbi.c
+> +++ b/drivers/gpu/drm/drm_mipi_dbi.c
+> @@ -357,6 +357,7 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct d=
+rm_plane *plane,
+>  	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
+ne_state(plane_state);
+>  	struct drm_framebuffer *fb =3D plane_state->fb;
+>  	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
+ate(state, plane);
+> +	struct drm_atomic_helper_damage_iter iter;
+>  	struct drm_rect rect;
+>  	int idx;
+> =20
+> @@ -364,7 +365,8 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct d=
+rm_plane *plane,
+>  		return;
+> =20
+>  	if (drm_dev_enter(plane->dev, &idx)) {
+> -		if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rec=
+t))
+> +		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state=
+);
+> +		drm_atomic_for_each_plane_damage(&iter, &rect)
+>  			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
+>  					  &shadow_plane_state->fmtcnv_state);
+>  		drm_dev_exit(idx);
 
-Setting the window of each area takes about 0.2 ms, so only many tiny
-areas close to each other get slower.
+[Severity: Medium]
+Can sending damage clips individually corrupt pixels on ili9486 panels?
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
-Tested on 7.4-rc7 with an ILI9486 display on an Allwinner T113-S3 board.
-Compile-tested on drm-misc-next.
+With merged damage, multi-clip updates whose bounding box exceeded 16
+RGB565 pixels (32 bytes) bypassed the 8-bit parameter check in
+waveshare_command().  Sending clips separately calls mipi_dbi_fb_dirty()
+with len <=3D 32 whenever a clip has 16 or fewer pixels (such as 4x4 areas):
 
- drivers/gpu/drm/drm_mipi_dbi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+drivers/gpu/drm/tiny/ili9486.c:waveshare_command() {
+    ...
+	/* 8-bit configuration data, not 16-bit pixel data */
+	if (num <=3D 32) {
+		for (i =3D 0; i < num; i++)
+			buf[i] =3D cpu_to_be16(par[i]);
+		num *=3D 2;
+		data =3D buf;
+	}
 
-diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 1583f7248573b..81a185cedbcb8 100644
---- a/drivers/gpu/drm/drm_mipi_dbi.c
-+++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -357,6 +357,7 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
- 	struct drm_framebuffer *fb = plane_state->fb;
- 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
-+	struct drm_atomic_helper_damage_iter iter;
- 	struct drm_rect rect;
- 	int idx;
- 
-@@ -364,7 +365,8 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 		return;
- 
- 	if (drm_dev_enter(plane->dev, &idx)) {
--		if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
-+		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-+		drm_atomic_for_each_plane_damage(&iter, &rect)
- 			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
- 					  &shadow_plane_state->fmtcnv_state);
- 		drm_dev_exit(idx);
--- 
-2.53.0
+	/*
+	 * Check whether pixel data bytes needs to be swapped or not
+	 */
+	if (*cmd =3D=3D MIPI_DCS_WRITE_MEMORY_START && !mipi->swap_bytes)
+		bpw =3D 16;
+    ...
+}
 
+Because that branch does not check *cmd !=3D MIPI_DCS_WRITE_MEMORY_START,
+waveshare_command() widens each pixel byte to 16 bits, doubles num, and
+still sets bpw =3D 16, writing twice as many corrupted bytes to GRAM.
+
+Guarding the num <=3D 32 branch with *cmd !=3D MIPI_DCS_WRITE_MEMORY_START
+would avoid this regression.
+
+[Severity: Medium]
+Should this loop cap the clip count or fall back to a merged update?
+
+DRM does not limit the number of rects in FB_DAMAGE_CLIPS or reject
+overlapping clips, whereas drm_atomic_helper_damage_merged() previously
+capped each commit to one mipi_dbi_fb_dirty() call.
+
+A local DRM master submitting a large FB_DAMAGE_CLIPS blob can now keep
+this loop running uninterruptible SPI transfers for hours while holding
+drm_dev_enter() (the global drm_unplug_srcu read lock), stalling
+drm_dev_unplug() system-wide and blocking modeset locks or commit workers.
+
+Even on benign overlapping or tiled updates, each clip repeats
+window-address SPI setup and loses the zero-copy tr =3D src->vaddr path in
+mipi_dbi_fb_dirty() because full is false.
+
+Falling back to a merged or full-screen update when the clip count or
+combined area exceeds a threshold would bound both the SPI work and the
+drm_unplug_srcu hold time.
+
+[Severity: Medium]
+Does calling mipi_dbi_fb_dirty() per clip now repeat full-framebuffer
+DMA-BUF CPU access syncs for every damage rect?
+
+Every partial clip has full =3D=3D false and enters mipi_dbi_buf_copy(), wh=
+ich
+calls drm_gem_fb_begin_cpu_access() and drm_gem_fb_end_cpu_access() on each
+iteration instead of once per plane update.
+
+For PRIME-imported framebuffers (such as buffers exported by panfrost),
+each begin/end pair locks obj->resv and syncs the entire framebuffer BO,
+turning one full-buffer cache sync per frame into one per damage clip.
+
+Hoisting drm_gem_fb_begin_cpu_access() and drm_gem_fb_end_cpu_access()
+outside the damage loop via an internal copy helper (preserving the
+exported mipi_dbi_buf_copy() for callers like ili9225) would avoid the
+repeated syncs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223201438.1149=
+639-1-angelo.compagnucci@gmail.com?part=3D1
