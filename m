@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5502A606A689
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE0D606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqeeNyk3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjgR2VKx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B235D10F9A2;
-	Wed, 23 Dec 2026 12:56:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C4F0910F99C;
+	Wed, 23 Dec 2026 12:56:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 89FD710F99C
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24B3210F99C
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:56:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 46D02409F2;
- Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1644F1F000D9;
- Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D12741332;
+ Wed, 23 Dec 2026 12:56:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15011F000D9;
+ Wed, 23 Dec 2026 12:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798030559;
- bh=yHrzrEIekHTvwCa6xPRQ4pp3a+bWazJ+egitsSKSFUM=;
+ s=k20260515; t=1798030564;
+ bh=9SZDOTlGliq/hUTRFCAvbt+L57xHPINLML2XeIykpHo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SqeeNyk39Ic26H6CTbfCzcvyLgJ3cHUqNohhzTach+7o7q/mhKIrfgKGD5QcKHCN5
- V7tlxA01Eev0wUMK2qE2nfeRp/cLK0UFmoqmbLeZP5J4OfxzJMNuAuFdA+T5CjGXhZ
- kLq/BSxvMMe3x7ADbaF1c/1QoQWIxP8coVWC7POf2mh7AtAk1jW9xsJdpy3+LvMMqG
- dBSD+aUw4nRJNAG9ZA5eVjh0zNzpx9LTrttjVU3q9NDqZYw0gYGGSPaKsFy7m9iQ+Q
- qxQ9r41X12s33LK7xukrx+/CXt5LRatY8553Ja95KxWrYtYzbhFobA6WXI8k1bU5vW
- Ee9sr3UlsmH+A==
-Message-ID: <sashiko-outbox-286165@kernel.org>
+ b=hjgR2VKxwcQBKCo/MSLoB5evjAPdPlIRmMHhgbCsX7MqAf7gZ4fBCkcRCFyAEo4wk
+ 1Ee6qI/f2bqld3bqxk4D1o0VAOoOBBn2verI7RuI0RWEwUGoAvyi+YqEln582vN1qf
+ eYoz8jalk1iUlW7vp3H4gbSY6OHYABt0QNRGRdWfpL1tzoozGWxfdUozxCQjrbaOJM
+ TIF2SCMtFHxusxqpLOzbStz8zSMFg+pOtmCay1HnzkrOpKHTCS1pc8Su46nHAk3qAn
+ vwOpcKCgLDZx9Hi4J1wSLg5K7pgQSy3FeRNABr5/gsQb3wa+SitoIqnZVjy2mUrjm0
+ DbKfph1W5K/mw==
+Message-ID: <sashiko-outbox-286167@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
- FRL mode validation
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+In-Reply-To: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:55:58 +0000
+Date: Wed, 23 Dec 2026 12:56:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,197 +59,270 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] drm/display: FRL check in hdmi_clock_valid() falsely rejects
-  CTA-861 modes
-- [Medium] drm/display: hdmi_clock_valid() selects HDMI 2.2 FRL rates
-  rejected by SCDC
-- [Medium] drm/display: drm_atomic_helper_connector_hdmi_check() misses
-  FRL mode_changed
-- [Medium] drm/display: hdmi_clock_valid() skips SCDC, HDMI, and DDC
-  checks for FRL
-- [Medium] drm/display: hdmi_clock_valid() picks TMDS over FRL without
-  sink scrambling
+- [High] drm/rockchip: dw_hdmi_qp: FRL rate/lane limits left
+  uninitialized
+- [High] drm/rockchip: dw_hdmi_qp: atomic_check() early return ignores
+  FRL state
+- [Medium] drm/bridge: dw-hdmi-qp: phy->power_count underflow on PHY
+  init failure
+- [Medium] drm/rockchip: unrolled-back PHY mode/config mutation in
+  atomic_check()
+- [Medium] drm/rockchip: FRL-to-TMDS fallback leaves PHY, GPIO, and VO
+  GRF in FRL mode
+- [Medium] drm/rockchip: stale frl_enabled in CRTC state leaks VOP2 FRL
+  ACLK boost
+- [Medium] drm/rockchip: PHY mode/config race between atomic_check() and
+  async FLT work
+- [Medium] drm/rockchip: FRL enabled unconditionally when
+  frl-enable-gpios is absent
+- [Medium] drm/rockchip: vop2_hdmi_phy_pll_usable() does not exclude FRL
+  modes <=3D 600 MHz
 --
 
-commit a0bb38ad31046f80da403951b92cf3ce6ddbe6cf
+commit b29cb900d11af8bba1f507c9cf68e8ec387371e0
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-drm/display: hdmi-state-helper: Support HDMI 2.1 FRL mode validation
+drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
 
-This commit updates hdmi_clock_valid() to validate modes exceeding TMDS
-limits against HDMI 2.1 FRL source and sink capabilities, and populates the
-FRL rate, lane count, and scrambler state in hdmi_compute_clock().
+This commit wires up HDMI 2.1 FRL mode in the Rockchip DesignWare HDMI QP
+glue driver, selecting PHY_HDMI_MODE_FRL or PHY_HDMI_MODE_TMDS in
+atomic_check(), driving frl_enable_gpio and the VO GRF mode bits in
+atomic_enable(), implementing .set_frl_rate(), and forwarding FRL limits at
+bind time.
 
-> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
-u/drm/display/drm_hdmi_state_helper.c
-> index 40f5b76a1cf47..19b174fd4b5ae 100644
-> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> @@ -553,17 +553,42 @@ sink_supports_format_bpc(const struct drm_connector=
- *connector,
->  static enum drm_mode_status
->  hdmi_clock_valid(const struct drm_connector *connector,
->  		 const struct drm_display_mode *mode,
-> -		 unsigned long long clock)
-> +		 unsigned long long clock,
-> +		 unsigned int *frl_gbps_out)
->  {
-> -	const struct drm_connector_hdmi_funcs *funcs =3D connector->hdmi.funcs;
->  	const struct drm_display_info *info =3D &connector->display_info;
-> +	const struct drm_connector_hdmi *hdmi =3D &connector->hdmi;
-> +	const struct drm_connector_hdmi_funcs *funcs =3D hdmi->funcs;
-> +	int ret;
-> +
-> +	if (clock > HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ ||
-> +	    (hdmi->max_tmds_char_rate && clock > hdmi->max_tmds_char_rate) ||
-> +	    (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)) {
-
-[Severity: Medium]
-Does this miss routing modes above 340 MHz to FRL when the sink does not
-support TMDS scrambling?
-
-An HDMI 2.1 sink whose EDID omits or zeroes H14b-VSDB Max_TMDS_Clock and
-sets HF-VSDB Max_TMDS_Character_Rate to 0 leaves info->max_tmds_clock at 0
-and info->hdmi.scdc.scrambling.supported false while advertising FRL.  For
-a 594 MHz mode like 4K@60Hz 8bpc RGB, hdmi_clock_valid() skips the FRL
-branch, hdmi_compute_clock() sets scrambler_needed, and
-drm_connector_hdmi_enable_scrambling() then fails with -EINVAL at enable
-time even though FRL could carry the mode.
-
-Clocks above HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ should enter the FRL branch
-when the sink does not support scrambling.
-
-> +		unsigned int src_gbps =3D hdmi->max_frl_rate_per_lane * hdmi->max_frl_=
-lanes;
-> +		unsigned int sink_gbps =3D info->hdmi.max_frl_rate_per_lane * info->hd=
-mi.max_lanes;
-> +		unsigned int min_frl_gbps, max_frl_gbps;
-> +
-> +		if (!drm_connector_hdmi_frl_supported(connector) ||
-> +		    !hdmi_is_valid_frl_config(info->hdmi.max_frl_rate_per_lane,
-> +					      info->hdmi.max_lanes))
-> +			return MODE_CLOCK_HIGH;
-
-[Severity: Medium]
-Should this also verify connector->ddc, info->is_hdmi, and
-info->hdmi.scdc.supported before accepting an FRL mode?
-
-drmm_connector_hdmi_init() allows a NULL ddc adapter, and
-drm_parse_hdmi_forum_scds() populates the sink FRL fields without checking
-SCDC_Present or setting info->is_hdmi.  Without these checks, validation
-accepts FRL modes instead of falling back to lower bpc or YCbCr 4:2:0 TMDS,
-only for FRL enable and SCDC link training to fail at commit time.
-
-> =20
-> -	if (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)
-> -		return MODE_CLOCK_HIGH;
-> +		ret =3D hdmi_frl_bandwidth_range_from_clock(clock, src_gbps, sink_gbps,
-> +							  &min_frl_gbps, &max_frl_gbps);
-> +		if (ret)
-> +			return MODE_CLOCK_HIGH;
-
-[Severity: High]
-Does this reject standard CTA-861 HDMI 2.1 modes on the exact FRL tiers
-designed to carry them?
-
-hdmi_frl_bandwidth_range_from_clock() checks clock * 27 against
-gbps * 1000000000ULL, charging blanking at the full active-video rate
-instead of the lower FRL blanking cost.  Because standard CTA-861 4K and 8K
-pixel clocks are multiples of 297 MHz, multiplying by 27 overshoots every
-FRL tier by 0.24%: for example, 4K@120Hz 12bpc RGB (1782 MHz) yields
-48.114 Gbps and is rejected even on a 48 Gbps 12x4 link, and 4K@120Hz 8bpc
-RGB (1188 MHz) yields 32.076 Gbps and is rejected on 32 Gbps links.
-
-Conversely, for tight reduced-blanking modes just below cap_max_gbps,
-omitting the ~2.2% FRL link-layer overhead can accept modes that will not
-fit on max_frl_gbps.  Since hdmi_clock_valid() already has mode, FRL
-capacity should be evaluated from active and blanking timings plus
-link-layer overhead per the HDMI 2.1 specification.
-
-> =20
-> -	if (connector->hdmi.max_tmds_char_rate &&
-> -	    clock > connector->hdmi.max_tmds_char_rate)
-> -		return MODE_CLOCK_HIGH;
-> +		/*
-> +		 * Use the highest FRL bandwidth allowed by both source and sink,
-> +		 * as the minimum one above is only an estimate that doesn't
-> +		 * account for the FRL link layer overhead beyond the 16b/18b
-> +		 * encoding.
-> +		 */
-> +		if (frl_gbps_out)
-> +			*frl_gbps_out =3D max_frl_gbps;
-
-[Severity: Medium]
-Can this select HDMI 2.2 FRL rates that the SCDC helpers reject?
-
-drmm_connector_hdmi_init() accepts HDMI_VERSION_2_2 (setting 24x4 =3D 96 Gb=
-ps)
-and drm_get_max_frl_rate() parses 16x4, 20x4, and 24x4 from EDID, so
-max_frl_gbps can be 64, 80, or 96 Gbps.  However, drm_scdc_frl_rates[] in
-drivers/gpu/drm/display/drm_scdc_helper.c only supports up to 12x4
-(48 Gbps), causing drm_scdc_set_frl() to reject any higher rate and force
-every FRL mode on an HDMI 2.2 link to fall back to TMDS.
-
-Until HDMI 2.2 SCDC encoding is supported, FRL bandwidth selection should
-be capped to 48 Gbps.
+> diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu=
+/drm/rockchip/dw_hdmi_qp-rockchip.c
+> index 166cb1b2f845e..bee257d89a7a8 100644
+> --- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
 
 [ ... ]
 
-> @@ -584,21 +612,32 @@ hdmi_compute_clock(const struct drm_connector *conn=
-ector,
->  {
->  	enum drm_mode_status status;
->  	unsigned long long clock;
-> +	unsigned int frl_gbps;
+> @@ -164,8 +179,17 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm=
+_encoder *encoder,
+>  	if (!crtc_state)
+>  		return;
 > =20
->  	clock =3D drm_hdmi_compute_mode_clock(mode, bpc, fmt);
->  	if (!clock)
->  		return -EINVAL;
-> =20
-> -	status =3D hdmi_clock_valid(connector, mode, clock);
-> +	status =3D hdmi_clock_valid(connector, mode, clock, &frl_gbps);
->  	if (status !=3D MODE_OK)
->  		return -EINVAL;
-> =20
->  	conn_state->hdmi.tmds_char_rate =3D clock;
-> =20
-> -	/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
-> -	conn_state->hdmi.scrambler_needed =3D (clock > HDMI_1_3_TMDS_CHAR_RATE_=
-MAX_HZ);
-> +	if (!frl_gbps) {
-> +		/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
-> +		conn_state->hdmi.scrambler_needed =3D (clock > HDMI_1_3_TMDS_CHAR_RATE=
-_MAX_HZ);
-> =20
-> -	return 0;
-> +		conn_state->hdmi.frl_rate_per_lane =3D 0;
-> +		conn_state->hdmi.frl_lanes =3D 0;
-> +		return 0;
-> +	}
+> +	rks =3D to_rockchip_crtc_state(crtc_state);
 > +
-> +	conn_state->hdmi.scrambler_needed =3D false;
+> +	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, rks->frl_enabled);
 > +
-> +	return hdmi_frl_config_from_bandwidth(frl_gbps,
-> +					      &conn_state->hdmi.frl_rate_per_lane,
-> +					      &conn_state->hdmi.frl_lanes);
->  }
+>  	if (hdmi->ctrl_ops->enc_init)
+> -		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
+> +		hdmi->ctrl_ops->enc_init(hdmi, rks);
 
 [Severity: Medium]
-Should drm_atomic_helper_connector_hdmi_check() also set
-crtc_state->mode_changed when frl_rate_per_lane, frl_lanes, or
-scrambler_needed changes?
+When FRL link training fails and falls back to TMDS, how do the PHY,
+frl_enable_gpio, and VO GRF FRL mode bit get reverted to TMDS?
 
-Now that these fields depend on connector->display_info rather than solely
-on mode, bpc, and format, a sink change while the CRTC stays active on the
-same mode (such as swapping a 48 Gbps sink for a 32 Gbps sink on 4K@60Hz
-10bpc RGB) followed by a connector property commit updates the new state
-without changing broadcast_rgb, output_bpc, or output_format.  Because
-drm_atomic_helper_connector_hdmi_check() only compares those three fields,
-no modeset is triggered and the PHY stays programmed with the old TMDS or
-FRL operating point.
+drm_connector_hdmi_frl_ltsl() calls dw_hdmi_qp_bridge_frl_fallback_tmds(),
+which only calls dw_hdmi_qp_setup_tmds() in the controller.  Without a
+platform callback to switch the PHY back to PHY_HDMI_MODE_TMDS, deassert
+frl_enable_gpio, and clear RK3588_HDMI21_MASK or RK3576_HDMI_FRL_MOD, the
+physical link stays stuck in FRL mode while the controller and sink fall
+back to TMDS.  dw_hdmi_qp_bridge_frl_fallback_tmds() also leaves
+hdmi->frl_rate_per_lane non-zero, so audio ACR setup continues using FRL
+parameters.
+
+[ ... ]
+
+> @@ -256,20 +281,37 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm=
+_encoder *encoder,
+>  		return -EINVAL;
+>  	}
+> =20
+> -	phy_cfg.hdmi.tmds_char_rate =3D conn_state->hdmi.tmds_char_rate;
+> -	phy_cfg.hdmi.bpc =3D dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
+> +	if (conn_state->hdmi.frl_rate_per_lane) {
+> +		s->frl_enabled =3D true;
+> +		mode =3D PHY_HDMI_MODE_FRL;
+> +		phy_cfg.hdmi.frl.rate_per_lane =3D conn_state->hdmi.frl_rate_per_lane;
+> +		phy_cfg.hdmi.frl.lanes =3D conn_state->hdmi.frl_lanes;
+> +	} else {
+> +		s->frl_enabled =3D false;
+> +		mode =3D PHY_HDMI_MODE_TMDS;
+> +		phy_cfg.hdmi.tmds_char_rate =3D conn_state->hdmi.tmds_char_rate;
+> +		phy_cfg.hdmi.bpc =3D dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
+> +	}
+
+[Severity: High]
+Can the early return earlier in dw_hdmi_qp_rockchip_encoder_atomic_check()
+skip this FRL configuration when FRL state changes?
+
+That check only compares hdmi->tmds_char_rate, s->output_bpc, and
+s->bus_format, and hdmi_compute_clock() still populates tmds_char_rate for
+FRL modes.  Switching between a TMDS sink and an FRL sink at the same mode,
+or re-enabling after FRL link training fell back to a lower rate via
+dw_hdmi_qp_rk3588_set_frl_rate(), hits the early return and leaves the PHY
+mode, FRL rate, frl_enable_gpio, and VO GRF out of sync with the bridge.
+
+[Severity: Medium]
+What clears s->frl_enabled back to false if this CRTC later switches from
+HDMI FRL to a non-HDMI-QP encoder such as DisplayPort or DSI?
+
+vop2_crtc_duplicate_state() copies rockchip_crtc_state with kmemdup(), and
+neither vop2_crtc_atomic_check() nor any other Rockchip encoder resets
+frl_enabled.  vop2_frl_aclk_get() then sees stale frl_enabled =3D=3D true on
+the new output, increments vop2->frl_vp_count, and keeps VOP2 ACLK boosted
+to VOP2_ACLK_RATE_FRL.
+
+[Severity: Medium]
+Does vop2_hdmi_phy_pll_usable() exclude FRL modes whose tmds_char_rate is
+at or below 600 MHz?
+
+When an HDMI 2.1 sink advertises max_tmds_clock below 600 MHz,
+hdmi_clock_valid() selects FRL for modes like 4K@60Hz 8bpc while keeping
+tmds_char_rate at 594 MHz.  vop2_hdmi_phy_pll_usable() only checks
+rate <=3D HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ, so VOP2 reparents vp->dclk to
+pll_hdmiphy even though the PHY is in FRL LCPLL mode, giving VOP2 the FRL
+link rate as DCLK and holding an extra usage_count on the PHY during FRL
+rate fallback.
+
+> +
+> +	ret =3D phy_set_mode_ext(hdmi->phy, PHY_MODE_HDMI, mode);
+> +	if (ret) {
+> +		dev_err(hdmi->dev, "Failed to switch phy mode: %d\n", ret);
+> +		return ret;
+> +	}
+> =20
+>  	ret =3D phy_configure(hdmi->phy, &phy_cfg);
+> -	if (!ret) {
+> -		hdmi->tmds_char_rate =3D conn_state->hdmi.tmds_char_rate;
+> -		s->output_type =3D DRM_MODE_CONNECTOR_HDMIA;
+> -		s->output_bpc =3D conn_state->hdmi.output_bpc;
+> -		s->bus_format =3D ingest_fmt;
+> -	} else {
+> +	if (ret) {
+>  		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
+> +		return ret;
+>  	}
+> =20
+> -	return ret;
+> +	hdmi->tmds_char_rate =3D conn_state->hdmi.tmds_char_rate;
+
+[Severity: Medium]
+Does phy_set_mode_ext() leave hdptx->hdmi_cfg.mode overwritten if
+phy_configure() fails or if a TEST_ONLY or later-rejected commit runs?
+
+If a TEST_ONLY check proposes a TMDS mode while FRL is active,
+rk_hdptx_phy_set_mode() flips hdptx->hdmi_cfg.mode to PHY_HDMI_MODE_TMDS
+with no rollback.  A subsequent FRL fallback in
+dw_hdmi_qp_rk3588_set_frl_rate() then calls phy_configure() with
+tmds_char_rate =3D=3D 0 and fails with -EINVAL in
+rk_hdptx_phy_verify_hdmi_config().
+
+[ ... ]
+
+> @@ -355,12 +397,28 @@ static void dw_hdmi_qp_rk3588_disable_hpd(struct dw=
+_hdmi_qp *dw_hdmi, void *data
+>  	cancel_delayed_work(&hdmi->hpd_work);
+>  }
+> =20
+> +static int dw_hdmi_qp_rk3588_set_frl_rate(struct dw_hdmi_qp *dw_hdmi, vo=
+id *data,
+> +					  u8 rate_per_lane, u8 lanes)
+> +{
+> +	struct rockchip_hdmi_qp *hdmi =3D (struct rockchip_hdmi_qp *)data;
+> +	union phy_configure_opts phy_cfg =3D {};
+> +
+> +	if (!rate_per_lane || !lanes)
+> +		return -EINVAL;
+> +
+> +	phy_cfg.hdmi.frl.rate_per_lane =3D rate_per_lane;
+> +	phy_cfg.hdmi.frl.lanes =3D lanes;
+> +
+> +	return phy_configure(hdmi->phy, &phy_cfg);
+> +}
+
+[Severity: Medium]
+Can dw_hdmi_qp_rk3588_set_frl_rate() race with
+dw_hdmi_qp_rockchip_encoder_atomic_check() on hdptx->hdmi_cfg?
+
+dw_hdmi_qp_bridge_frl_configure() runs from drm_connector_hdmi_scdc_work()
+without DRM modeset locks, and phy->mutex only serializes individual PHY
+calls:
+
+CPU0 (atomic_check)                 CPU1 (scdc_work)
+dw_hdmi_qp_rockchip_encoder_atomic_check()
+  phy_set_mode_ext(..., TMDS)
+                                    dw_hdmi_qp_bridge_frl_configure()
+                                      phy.ops->disable()
+                                      dw_hdmi_qp_rk3588_set_frl_rate()
+                                        phy_configure(...) <-- -EINVAL
+                                      phy.ops->init()      <-- TMDS mode
+
+Because set_frl_rate() does not hold a shared lock with atomic_check() or
+set PHY_HDMI_MODE_FRL, an interleaved TMDS check makes phy_configure() fail
+and leaves the error-recovery phy.ops->init() powering the PHY in TMDS mode
+during FRL training.  In the reverse order, an in-flight fallback can
+overwrite hdptx->hdmi_cfg after atomic_check() and before atomic_disable()
+cancels scdc_work.
+
+> +
+>  static const struct dw_hdmi_qp_phy_ops rk3588_hdmi_phy_ops =3D {
+>  	.init		=3D dw_hdmi_qp_rk3588_phy_init,
+>  	.disable	=3D dw_hdmi_qp_rk3588_phy_disable,
+>  	.read_hpd	=3D dw_hdmi_qp_rk3588_read_hpd,
+>  	.enable_hpd	=3D dw_hdmi_qp_rk3588_enable_hpd,
+>  	.disable_hpd	=3D dw_hdmi_qp_rk3588_disable_hpd,
+> +	.set_frl_rate	=3D dw_hdmi_qp_rk3588_set_frl_rate,
+>  };
+
+[Severity: Medium]
+Now that .set_frl_rate enables PHY power-cycling in
+dw_hdmi_qp_bridge_frl_configure(), can a failed phy.ops->init() underflow
+phy->power_count?
+
+dw_hdmi_qp_bridge_frl_configure() calls phy.ops->disable() (dropping
+phy->power_count to 0) and then phy.ops->init().  If phy_power_on() fails,
+phy->power_count stays at 0, yet dw_hdmi_qp_bridge_atomic_disable() later
+calls phy_power_off() unconditionally, decrementing phy->power_count to -1
+with an unbalanced phy_pm_runtime_put() and preventing future
+phy_power_on() calls from powering the PHY back on.
+
+[ ... ]
+
+> @@ -580,6 +647,8 @@ struct rockchip_hdmi_qp_cfg {
+>  	unsigned int port_ids[MAX_HDMI_PORT_NUM];
+>  	const struct rockchip_hdmi_qp_ctrl_ops *ctrl_ops;
+>  	const struct dw_hdmi_qp_phy_ops *phy_ops;
+> +	u8 max_frl_rate_per_lane;
+> +	u8 max_frl_lanes;
+>  };
+
+[Severity: High]
+Should rk3588_hdmi_cfg and rk3576_hdmi_cfg initialize max_frl_rate_per_lane
+and max_frl_lanes?
+
+Neither static config struct sets these fields, so both remain 0 and are
+forwarded as 0 to dw_hdmi_qp_bind().  __drm_connector_hdmi_init() treats 0
+as unset and falls back to the HDMI 2.1 default of 12 Gbps across 4 lanes,
+which contradicts the commit message and fails to cap RK3588 at 10 Gbps per
+lane to avoid the flicker issue.
+
+[ ... ]
+
+> @@ -665,6 +734,8 @@ static int dw_hdmi_qp_rockchip_bind(struct device *de=
+v, struct device *master,
+>  	plat_data.phy_ops =3D cfg->phy_ops;
+>  	plat_data.phy_data =3D hdmi;
+>  	plat_data.max_bpc =3D 10;
+> +	plat_data.max_frl_rate_per_lane =3D cfg->max_frl_rate_per_lane;
+> +	plat_data.max_frl_lanes =3D cfg->max_frl_lanes;
+
+[Severity: Medium]
+Should FRL support be gated on hdmi->frl_enable_gpio being present?
+
+Documentation/devicetree/bindings/display/rockchip/rockchip,rk3588-dw-hdmi-=
+qp.yaml
+states that when frl-enable-gpios is absent, the HDMI encoder operates in
+TMDS mode only.  Here plat_data.phy_ops (with .set_frl_rate) and the FRL
+limits are populated unconditionally before devm_gpiod_get_optional() is
+called, so in-tree boards without frl-enable-gpios will still advertise and
+drive FRL mode.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-hdmi21-frl=
--v1-0-ec4c74878c2e@collabora.com?part=3D6
+-v1-0-ec4c74878c2e@collabora.com?part=3D16
