@@ -2,48 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FAD606A333
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 14:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E19606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 14:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBqUsUgO
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D007310E065;
-	Wed, 23 Dec 2026 14:14:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A62F10E065
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 14:14:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 34C1F61F6C;
- Wed, 23 Dec 2026 14:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9AA1F000DA;
- Wed, 23 Dec 2026 14:14:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798035289;
- bh=LXm2xswHonivIQuR7VJE32CZUoABP/vsueApD5dtJnw=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=oBqUsUgOtBd+6Np+L/ypDAtGpgjTU68mryPnyXMRu1/3Hpkt7HZAY1onEdQyOVYaG
- majxVZHiM+TqLEELuS4B1NkFYAHYXWFFcel9J2HzD0VML5TsIh2UyIXeiRett9vTL7
- 6AsqYxSOF6W2GFO7GiMCNXt+jNrL8t4pdjKlOlSxDjcOnPZ7HUULESIg81VSl3FVEO
- Ac+pEztM7d74vY6AyXvwTCA870YYzACLp+WfjUtnV66CgSBv4TuUsB0tUmkiESSjvl
- HdnjRDZ8jHlTyyi1f+ufiRQRXoOlAxHgYTumJMl/KYyS79BanyehZ1WGQA+0ithxT8
- z+p7aPUKnqJvg==
-Date: Wed, 23 Dec 2026 19:44:40 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: chunfeng.yun@mediatek.com, vkoul@kernel.org, neil.armstrong@linaro.org, 
- chunkuang.hu@kernel.org, p.zabel@pengutronix.de, matthias.bgg@gmail.com, 
- angelogioacchino.delregno@collabora.com, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: mediatek: dp: select REGMAP_MMIO
-Message-ID: <ayvXAk3qpo7eAMG0@debian>
-References: <20261130133459.85739-1-hppiscas@163.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6EA1510F1AB;
+	Wed, 23 Dec 2026 14:50:18 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D687010E6C0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 14:50:11 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 9612A1A1BC7;
+ Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 647376088F;
+ Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 7F425103C1A89; Wed, 23 Dec 2026 15:49:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1798037403; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
+ b=tiz4Y3AhGfvKcck8nUQe66L44ySVYxcqTnFOT7Ne7Tnd/sGOuayhRSrUCCx675W7gSZA96
+ qgdg871L4OGP6+5jaQYV2JgeRcJiejvy/lYpbJRfy/N7FsLfpLyzbUcbrEOc64XY6ijHzV
+ kEa4lOs+QQ/S4Ucrzoww75uNU+yqfCsuGWAZb4V/W8oMGNi051phF3b7JnM9U65uRjjaW9
+ kFLMYB6jG78c/ehuTbyGu0mqj31h3TK1jZZFfZYsdHHPYlWEn7npKY9ZjS9sLQHw+2SCKZ
+ JO0zLU3YjfXJQP+q0z8NeTHR2MtJiWr4r+/orkHrAq4Q+SiW4dhT7eLkXFUNrQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130133459.85739-1-hppiscas@163.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 15:49:50 +0100
+Message-Id: <DNS7267YHYJA.1U3HXF8DSL13S@bootlin.com>
+Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
+ <aw7kBGM8u2XJX_qg@houat>
+In-Reply-To: <aw7kBGM8u2XJX_qg@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,32 +75,136 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 09:34:59PM +0800, Pengpeng Hou wrote:
-> The device-tree probe path creates its own register map with
-> devm_regmap_init_mmio(), but PHY_MTK_DP does not select REGMAP_MMIO.
-> The legacy platform-data path receives a regmap from its parent, but
-> that runtime alternative does not remove the MMIO initialization
-> reference from the driver object.
-> 
-> Select REGMAP_MMIO so the PHY driver has the backend required by its
-> device-tree probe path without relying on another driver to enable
-> it.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 5cba2e8177fa ("phy: phy-mtk-dp: Allow probing with devicetree match")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Hi Maxime,
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+On Tue Dec 1, 2026 at 4:19 PM CET, Maxime Ripard wrote:
+> On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
+>> To support bridge hotplug we need to stop the components of a card that =
+are
+>> affected by the removal of a bridge: the connector, the encoder and
+>> possibly the CRTC (unless it is still in use after the removal due to
+>> cloning).
+>>
+>> drm_atomic_helper_shutdown() does it, but it disables the entire card,
+>> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
+>> drm_kms_helper module, which makes it unaccessible from the core code wh=
+ere
+>> we need this.
+>>
+>> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need=
+.
+>>
+>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>>
+>> ---
+>>
+>> New patch in v3
+>> ---
+>>  drivers/gpu/drm/drm_atomic.c | 145 ++++++++++++++++++++++++++++++++++++=
++++++++
+>>  include/drm/drm_atomic.h     |   1 +
+>>  2 files changed, 146 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+>> index 096f85419b36..536813562f6f 100644
+>> --- a/drivers/gpu/drm/drm_atomic.c
+>> +++ b/drivers/gpu/drm/drm_atomic.c
+>> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mo=
+de_set *set,
+>>  }
+>>  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
+>>
+>> +static int drm_atomic_disable_encoder(struct drm_device *drm,
+>> +				      struct drm_encoder *encoder,
+>> +				      struct drm_modeset_acquire_ctx *ctx)
+>> +{
+>> +	struct drm_connector_list_iter conn_iter;
+>> +	struct drm_connector *connector;
+>> +	struct drm_crtc *crtc =3D NULL;
+>> +	struct drm_atomic_commit *commit;
+>> +	struct drm_crtc_state *crtc_state;
+>> +	bool crtc_still_used =3D false;
+>> +	int ret;
+>> +
+>> +	drm_connector_list_iter_begin(drm, &conn_iter);
+>> +	drm_for_each_connector_iter(connector, &conn_iter) {
+>> +		if (!connector->state ||
+>> +		    connector->state->best_encoder !=3D encoder ||
+>> +		    !connector->state->crtc)
+>> +			continue;
+>> +
+>> +		crtc =3D connector->state->crtc;
+>> +		break;
+>> +	}
+>> +	drm_connector_list_iter_end(&conn_iter);
+>
+> You should use drm_atomic_get_connector_for_encoder.
 
-- Mani
+OK, replacing the above loop with:
 
--- 
-மணிவண்ணன் சதாசிவம்
+        connector =3D drm_atomic_get_connector_for_encoder_locked(encoder);
+        if (IS_ERR(connector))
+                return 0;
+
+        if (!connector->state)
+                return 0;
+
+        crtc =3D connector->state->crtc;
+
+>> +	if (!crtc)
+>> +		return 0;
+>> +
+>> +	commit =3D drm_atomic_commit_alloc(drm);
+>> +	if (!commit)
+>> +		return -ENOMEM;
+>> +
+>> +	commit->acquire_ctx =3D ctx;
+>> +
+>> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
+>> +	if (IS_ERR(crtc_state)) {
+>> +		ret =3D PTR_ERR(crtc_state);
+>> +		goto free;
+>> +	}
+>> +
+>> +	drm_connector_list_iter_begin(drm, &conn_iter);
+>> +	drm_for_each_connector_iter(connector, &conn_iter) {
+>> +		struct drm_connector_state *conn_state;
+>> +
+>> +		if (!connector->state || connector->state->crtc !=3D crtc)
+>> +			continue;
+>> +
+>> +		if (connector->state->best_encoder !=3D encoder) {
+>> +			crtc_still_used =3D true;
+>> +			continue;
+>> +		}
+>
+> To access connector->state, you need to hold
+> drm_mode_config.connection_mutex, how is it enforced here?
+
+drm_atomic_disable_encoder() is only to be called by
+drm_atomic_shutdown_encoder() (below in the same patch), which surrounds it
+by DRM_MODESET_LOCK_ALL_BEGIN/END(), which in turn calls
+drm_modeset_lock_all_ctx() -> drm_modeset_lock(...connection_mutex, ctx).
+
+The design is deliberately similar to drm_atomic_helper_shutdown() doing
+DRM_MODESET_LOCK_ALL_BEGIN/END around the call to
+drm_atomic_helper_disable_all.
+
+Is this OK?
+
+I'll add a drm_modeset_lock_assert_held() in drm_atomic_disable_encoder(),
+to be more future proof.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
