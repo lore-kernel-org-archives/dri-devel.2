@@ -2,61 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651B6606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB75606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noNJVWkl
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N/7BhoX5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D0CC410E690;
-	Wed, 23 Dec 2026 16:26:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C4C8310E690
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 16:26:13 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9CFA1600F2;
- Wed, 23 Dec 2026 16:26:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3003F1F000D9;
- Wed, 23 Dec 2026 16:26:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798043172;
- bh=FUOi+fvbj/qvzwA557qnT5UR6ejTa4NWt23T6MD3zeI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=noNJVWklJ6qvBzAPuHQo5fvpYcPHmlGRl0zCyQT1CiXExHDjWHm6qz4Vqex1fYR4G
- vjN0UwZCdE5dYK821/2aaD/bSKkLFG7NCEIE0iUgCNHDDWNwKbyxgPsxTk7DbIFfk3
- XdPWfrp3JvKaiBtb1ZDfTsrm98FSLdhoiw1yN3VCqf6KlSDr51fN+Ob60CNHvGLy+g
- Nj2bIutOtSc6nfpzg5v/paPpjTxPXNiQGXFA1u0oC+oQm822oAlo+lsZroNEf/XfX6
- S0iZXmZ7zD72mGzVKx8m8fLB+JVd0sM7iKNxGfPgUtC3rlLThe6ypWHwWUIYCTwesQ
- DoRVioXeknDYw==
-Message-ID: <sashiko-outbox-286398@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/10] scripts/gdb: Decode compressed stack depot frames
-To: "Matt Fleming" <matt@readmodwrite.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "Marco
- Elver" <elver@google.com>
-Cc: "Alexander Potapenko" <glider@google.com>,
- "Andrey Konovalov" <andreyknvl@gmail.com>, "Dmitry
- Vyukov" <dvyukov@google.com>, "Oscar Salvador" <osalvador@suse.de>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>,
- "Hao Li" <hao.li@linux.dev>, "Christoph
- Lameter" <cl@gentwo.org>, "David Rientjes" <rientjes@google.com>, "Roman
- Gushchin" <roman.gushchin@linux.dev>,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Jani Nikula" <jani.nikula@intel.com>, "Jan
- Kiszka" <jan.kiszka@siemens.com>, "Kieran Bingham" <kbingham@kernel.org>, "Omar
- Sandoval" <osandov@osandov.com>, "Caleb Kan" <calebkan1106@gmail.com>,
- linux-mm@kvack.org, kasan-dev@googlegroups.com,
- dri-devel@lists.freedesktop.org, kernel-team@cloudflare.com
-In-Reply-To: <20261222162451.986282-11-matt@readmodwrite.com>
-References: <20261222162451.986282-1-matt@readmodwrite.com>
- <20261222162451.986282-11-matt@readmodwrite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A35E910E4B0;
+	Wed, 23 Dec 2026 16:34:22 +0000 (UTC)
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C332210E4B0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 16:34:15 +0000 (UTC)
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-5602169ed7bso31322071cf.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:34:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1798043655; x=1798648455;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=GiyUwvmu41T+VnxY9Y4fkDPUFNXHFYi1YqvjEIkuqtM=;
+ b=N/7BhoX5i9KWdLaGUrbOKJr1PsGouHeD/yrsK9qQJ1Uz5CnsGMfvZrANSEcri5e73h
+ A6aSBETK8i7Lq18fFFb5gH/0kEKuo3gZU/1PJ1/v7j/ofbbgHdfxwpDj5WYf7uoHAK/B
+ 3aYqUDFOCC/97xbx/h2B9OncGcZ0S/aG+P5ajdalCgOaNNWa2lip7qna49mX09xbC7wA
+ DEapgrLTZ+skcWhDVH8We9t2Rpe7FOPdingOjsx6YWzPXa73PS22FopIV9D/YO5v83b6
+ lhNJXvuGEd7h6pXNloDO96dNMTL+bS+ffUDwUWo5rM9u731NBjAlTVm6jRaYvATnZYLP
+ eltw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798043655; x=1798648455;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=GiyUwvmu41T+VnxY9Y4fkDPUFNXHFYi1YqvjEIkuqtM=;
+ b=HMh1GKBCMsMTwtGBL/sCIgVvLXYK3cjySBxnTwCwT9NBYRiZXyCc+/D2uY57ZtGQLD
+ IdXl4a6KSRWjEeGIl4Yl06NznpTPosOYBzxcSS9xDZ2wKxRtijXb6xQdPlJxQPy1DSIM
+ rpLuCpIp5PGCgegIsvPyV+FIxMFtwYy1mH/iMcytD00l/u2pWMtyZk4BerRIGENMX9rM
+ NKi10PKLGJVB6LwK9D6rfXVoOT+CgPHh0WyF5aa+vmXTxonFAkn6ka5mIRUVQ62i1D30
+ vNPHTswg18gZYiX1xhhgI2koFe+kj6Ueyhg4DxAKcGW6OQwO1w2gIttZNSAPwpDOYnog
+ 6bOA==
+X-Gm-Message-State: AB4q+uHYP+LG2X3qzOzxHz0zurgsMOwgkfw3nw/4Drk6tld13Vn/Gcuv
+ 90Wyd3HbZvYBDI8k50xZ6TTWceW4S4HrHQsG8y08vhakdiBMVonV03hKcAHR9WmNMuX7sYyHIkp
+ RlLz66ZKJQ96b0EcruQ==
+X-Received: from qvre2.prod.google.com ([2002:ad4:42a2:0:b0:924:8347:35f3])
+ (user=eagleshaw job=prod-delivery.src-stubby-dispatcher) by
+ 2002:ac8:6545:0:b0:560:8bda:5b8 with SMTP id
+ d75a77b69052e-5608f48d6e8mr106786011cf.54.1798043654311; 
+ Wed, 23 Dec 2026 08:34:14 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:34:12 +0000
+In-Reply-To: <20261117155431.1654298-1-eagleshaw@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:26:10 +0000
+Mime-Version: 1.0
+References: <20261117155431.1654298-1-eagleshaw@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223163412.2131173-1-eagleshaw@google.com>
+Subject: [PATCH v2] dma-buf: heaps: system: zero pages after
+ set_memory_decrypted()
+From: Ying Xiao <eagleshaw@google.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, "T . J . Mercier" <tjmercier@google.com>, 
+ John Stultz <jstultz@google.com>,
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Brian Starkey <Brian.Starkey@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Jiri Pirko <jiri@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Jacob Moroni <jmoroni@google.com>, 
+ Xuehao Hu <xuehaohu@google.com>, Ying Xiao <eagleshaw@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,74 +82,70 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scripts/gdb: per-frame flags read and _stext eval in
-  stack_record_entry()
---
+system_heap_allocate() allocates pages via order_flags[] with __GFP_ZERO
+while the direct map still has the memory encryption bit set. For the
+system_cc_shared heap, set_memory_decrypted() subsequently clears the
+encryption bit without re-zeroing, leaving ciphertext in DRAM on
+confidential computing (CoCo) guests instead of plaintext zeros.
 
-commit 64e8844239115d93094da79329ca9586c5ed07db
-Author: Matt Fleming <mfleming@cloudflare.com>
+Keep __GFP_ZERO during alloc_pages() so private guest memory is zeroed
+before becoming visible to the host on platforms whose
+set_memory_decrypted() preserves page contents (e.g. arm64 pKVM and
+s390), and zero the pages in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds.
 
-scripts/gdb: Decode compressed stack depot frames
+Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap for explicitly shared memory")
+Signed-off-by: Ying Xiao <eagleshaw@google.com>
+---
+Changes in v2:
+- Drop the `flags &= ~__GFP_ZERO` optimization in alloc_largest_available()
+  that skipped encrypted-side zeroing for cc_shared pages; on platforms
+  whose set_memory_decrypted() preserves page contents without pre-zeroing
+  (arm64 pKVM and s390), skipping __GFP_ZERO exposes unzeroed private guest
+  pages to the host between set_memory_decrypted() and memset().
+- Drop v1 Reviewed-by/Acked-by tags due to the allocation change.
+- Link to v1: https://lore.kernel.org/all/20261117155431.1654298-1-eagleshaw@google.com/
 
-This commit exports STACK_RECORD_COMPRESSED to the GDB scripts and updates
-stack_depot_fetch() to decompress compressed stack depot frames using
-&_stext.
+ drivers/dma-buf/heaps/system_heap.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-> diff --git a/scripts/gdb/linux/stackdepot.py b/scripts/gdb/linux/stackdep=
-ot.py
-> index aaa18af25cd12..49927f03baf47 100644
-> --- a/scripts/gdb/linux/stackdepot.py
-> +++ b/scripts/gdb/linux/stackdepot.py
-> @@ -20,6 +20,17 @@ def help():
->      gdb.write("Unrecognized command\n")
->      raise gdb.GdbError(t)
-> =20
-> +def stack_record_entry(stack, i):
-> +    if not int(stack['flags']) & constants.LX_STACK_RECORD_COMPRESSED:
-> +        return int(stack['entries'][i])
-> +
-> +    # Mirror depot_frame_decompress().
-> +    payload =3D int(stack['compressed_entries'][i])
-> +    if payload & 0x80000000:
-> +        payload -=3D 1 << 32
-> +    stext =3D int(gdb.parse_and_eval("(unsigned long)&_stext"))
-> +    return (stext + payload) & 0xffffffffffffffff
-> +
->  def stack_depot_fetch(handle):
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..08881bf76e74 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -72,11 +72,19 @@ static int system_heap_set_page_decrypted(struct page *page)
+ 	int ret;
+ 
+ 	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
++	if (ret) {
+ 		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+ 				    page_address(page));
++		return ret;
++	}
+ 
+-	return ret;
++	/*
++	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
++	 * from when the page was encrypted. Zero it now that it is decrypted.
++	 */
++	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
++
++	return 0;
+ }
+ 
+ static int system_heap_set_page_encrypted(struct page *page)
 
-[ ... ]
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-> @@ -48,10 +59,10 @@ def stack_depot_fetch(handle):
->          pool =3D stack_pools[pool_index]
->          stack =3D (pool + gdb.Value(offset).cast(utils.get_size_t_type()=
-)).cast(stack_record_type.get_type().pointer())
->          size =3D int(stack['size'].cast(utils.get_ulong_type()))
-> -        return stack['entries'], size
-> +        return [stack_record_entry(stack, i) for i in range(size)], size
-
-[Severity: Low]
-Can stack['flags'] and &_stext be evaluated once per record instead of on
-every frame in stack_record_entry()?
-
-stack['flags'] is constant for a stack_record and &_stext is invariant for
-the kernel image, so reading flags from target memory and re-parsing &_stext
-in the per-frame loop repeats that work for every entry.
-
-Bulk callers such as lx-dump-page-owner invoke stack_depot_print() for every
-allocated PFN, which amplifies the extra target reads and expression parses,
-especially over remote kgdb or QEMU gdbstub links.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222162451.9862=
-82-1-matt@readmodwrite.com?part=3D10
