@@ -2,93 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDA3606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5502A606A689
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICpCUzGK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqeeNyk3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC69A10E6A0;
-	Wed, 23 Dec 2026 12:55:31 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 79A2010E6A0;
- Wed, 23 Dec 2026 12:55:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B235D10F9A2;
+	Wed, 23 Dec 2026 12:56:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89FD710F99C
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B7C6660CF5;
- Wed, 23 Dec 2026 12:55:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798030524;
- b=OqFY7iL9q5l8m3qBzBe3XIjJ8xKuEVP8EjeMRYzc9iCmDuiB8gFMn/wDBOe974+jdvlV
- 9sljoIb/I0FzsQA2e1sLTw4U9He9GaQKLbohlvONjKH/kToDMAzbFN25bhkJahlei5Fi4
- MBWAIhsCK64ret6ajYKuaJedULTvUgNIGCklO9OUu9mmKsIldgDcaYFygHEh4SQF9G1vW
- +HxyW/DJK+zF0dYc/EBZvcN8+EqTxR7oTnVnhLwjq5nlRs/d1Z3KDtSZmt8ZjwwjeN0jl
- 0MGHA+ZmPVMx3cUZ7H6WForuqgOgUyBraSsYh0qoLRsNRhWCWk0LXjM4IqTj2lzdt1g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798030524;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
- b=jtH1Q8KXvPi9uHq8QcIz7ABNOO/fipHimnNZ6aQBFTxuZ5Jmi2lw79i9FGImvI9m0jYX
- q53dBcU/ydDopt3X6NdDux9nfDiObrQPpJi76LTyPGFvGFQYUQObLkXDz8Kq9ZAG1ChgA
- 0nnZFCv1vhOvF7X/QpBEmQmXZE1P0KIB2oLsM9/WNh2b5h+UCOxJajL+hD0mW7MH3XM2M
- SAtP8raQwcR0LunNdbPoiCXMgpR9c2VHH+P3JGKTnNgcrMdtUlo/bb2g+rbcRIPZDIFBs
- ZRyVqpmyD+1GeB8oFew736vtibMxyYS8o+Boj6nfMzQ48ZS19lnq76A5Hfn8hfCc7SA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C593E1F000D9;
- Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 46D02409F2;
+ Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1644F1F000D9;
+ Wed, 23 Dec 2026 12:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798030524;
- bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=ICpCUzGKhxJ6GxyKrvemsFxUKKvcI2Ez/xWgosNcg1NCwdqCN5HMPzv2H1BSNGvPl
- 0+8eah5JhcaTk7c2JUXXu9njNQQ8cfUBAnC/i0cshnEARBrmo3AfDJyUDwJkRTXJhS
- rkb+IfzJHBon+RfAjDCK6iB92aOiW0b0oIvW7rmEI2UQfR6EKYKjNn/1LsmwRNnI+A
- HYy9GBG9XqJ6p0N28dB6u5mRqmrq90MswsR7nuHw5Ir2GbSHSxGeYzVp2RlU4gM3gZ
- lOtJAXvp1a9k3ID/czjGUPw9AIftMwmaE/G80h2/hVADSo+RFwvbX6kQFuWoq+x3xw
- NCZNltHgcnvRg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 40F5C56F1B;
- Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
-From: Dzmitry Padvinski via B4 Relay <devnull+schinerea.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 15:55:17 +0300
-Subject: [PATCH] drm/msm/dsi: Fix the link clock of 10 bpc DSC command mode
- panels
+ s=k20260515; t=1798030559;
+ bh=yHrzrEIekHTvwCa6xPRQ4pp3a+bWazJ+egitsSKSFUM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=SqeeNyk39Ic26H6CTbfCzcvyLgJ3cHUqNohhzTach+7o7q/mhKIrfgKGD5QcKHCN5
+ V7tlxA01Eev0wUMK2qE2nfeRp/cLK0UFmoqmbLeZP5J4OfxzJMNuAuFdA+T5CjGXhZ
+ kLq/BSxvMMe3x7ADbaF1c/1QoQWIxP8coVWC7POf2mh7AtAk1jW9xsJdpy3+LvMMqG
+ dBSD+aUw4nRJNAG9ZA5eVjh0zNzpx9LTrttjVU3q9NDqZYw0gYGGSPaKsFy7m9iQ+Q
+ qxQ9r41X12s33LK7xukrx+/CXt5LRatY8553Ja95KxWrYtYzbhFobA6WXI8k1bU5vW
+ Ee9sr3UlsmH+A==
+Message-ID: <sashiko-outbox-286165@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
+ FRL mode validation
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-dsi-link-clock-v1-1-c8c567de449f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALTEK2sC/yXMQQqDMBBA0avIrDuQRLHYq0gXmox2qkTJqAiSu
- xt1+Rb/HyAUmAQ+2QGBNhaefIJ+ZWB/je8J2SWDUabUxuTohHFkP6AdJztgWRRKV29HedVBiuZ
- AHe/3sP4+lrX9k12uC8R4AtUYB3tyAAAA
-X-Change-ID: 20261223-dsi-link-clock-6440197de39f
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- Pengyu Luo <mitltlatltl@gmail.com>, Jonathan Marek <jonathan@marek.ca>, 
- Eugene Lepshy <fekz115@gmail.com>, Danila Tikhonov <danila@jiaxyga.com>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Dzmitry Padvinski <schinerea@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798030522; l=6702;
- i=schinerea@gmail.com; s=atropa-linux; h=from:subject:message-id;
- bh=GmhZMmkEPsAA1Zs7xXBXZHFBllWalT6/YCe7LkwZpGA=;
- b=ASsKLAKTjjDJBCb1XFrjkNhySsqdtQIyDHjiFhOfJK5Lx2kfucaVL4Dezzm4KurGuoMKzGNY4
- gYqOd+w62KQBAg00RPinGjuxE3EPdt+wqoF/g/fFKMY5Tzy0Tm+iBtB
-X-Developer-Key: i=schinerea@gmail.com; a=ed25519;
- pk=5CASicq8nCBab3igHJGIWqYExRitYvFBiS1VGSn10js=
-X-Endpoint-Received: by B4 Relay for schinerea@gmail.com/atropa-linux with
- auth_id=1978
-X-Original-From: Dzmitry Padvinski <schinerea@gmail.com>
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 12:55:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,160 +51,206 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: schinerea@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dzmitry Padvinski <schinerea@gmail.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/display: FRL check in hdmi_clock_valid() falsely rejects
+  CTA-861 modes
+- [Medium] drm/display: hdmi_clock_valid() selects HDMI 2.2 FRL rates
+  rejected by SCDC
+- [Medium] drm/display: drm_atomic_helper_connector_hdmi_check() misses
+  FRL mode_changed
+- [Medium] drm/display: hdmi_clock_valid() skips SCDC, HDMI, and DDC
+  checks for FRL
+- [Medium] drm/display: hdmi_clock_valid() picks TMDS over FRL without
+  sink scrambling
+--
 
-dsi_adjust_pclk_for_compression() scales hdisplay down by the depth of the
-DSC source, bits_per_component * 3. dsi_byte_clk_get_rate() then turns the
-pixel clock into the byte clock with the bpp of the DSI format. The two
-differ for a panel which takes a 10 bpc DSC stream with
-MIPI_DSI_FMT_RGB888: the compressed line is divided by 30 bits, multiplied
-by 24, and the link ends up with too little bandwidth.
+commit a0bb38ad31046f80da403951b92cf3ce6ddbe6cf
+Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-On the Nothing Phone (1), visionox-rm692e5 at 1080x2400 and 120 Hz, the
-byte clock is 85.88 MHz, or 687 Mbit/s per lane. A frame takes about 7.6 ms
-of the 8.33 ms period to transfer. A commit which starts slightly late then
-misses the next refresh, and 1.6-3.3% of the frames are lost during
-continuous motion.
+drm/display: hdmi-state-helper: Support HDMI 2.1 FRL mode validation
 
-The discussion linked below already suspected this calculation of giving a
-20% lower clock, though for an RGB101010 panel, which is not affected.
+This commit updates hdmi_clock_valid() to validate modes exceeding TMDS
+limits against HDMI 2.1 FRL source and sink capabilities, and populates the
+FRL rate, lane count, and scrambler state in hdmi_compute_clock().
 
-In command mode pclk does not describe any timings of the panel, it only
-sets the speed of the link. Use the bpp of the DSI format there, so that
-the conversion to the byte clock cancels out. The byte clock of the panel
-above becomes 101.77 MHz, the same as for an 8 bpc source, and a frame
-takes 6.45 ms.
+> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
+u/drm/display/drm_hdmi_state_helper.c
+> index 40f5b76a1cf47..19b174fd4b5ae 100644
+> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> @@ -553,17 +553,42 @@ sink_supports_format_bpc(const struct drm_connector=
+ *connector,
+>  static enum drm_mode_status
+>  hdmi_clock_valid(const struct drm_connector *connector,
+>  		 const struct drm_display_mode *mode,
+> -		 unsigned long long clock)
+> +		 unsigned long long clock,
+> +		 unsigned int *frl_gbps_out)
+>  {
+> -	const struct drm_connector_hdmi_funcs *funcs =3D connector->hdmi.funcs;
+>  	const struct drm_display_info *info =3D &connector->display_info;
+> +	const struct drm_connector_hdmi *hdmi =3D &connector->hdmi;
+> +	const struct drm_connector_hdmi_funcs *funcs =3D hdmi->funcs;
+> +	int ret;
+> +
+> +	if (clock > HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ ||
+> +	    (hdmi->max_tmds_char_rate && clock > hdmi->max_tmds_char_rate) ||
+> +	    (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)) {
 
-Video mode keeps using the source depth, which matches what the hardware
-consumes per pclk. Panels with an 8 bpc source or with
-MIPI_DSI_FMT_RGB101010 get the same clocks as before.
+[Severity: Medium]
+Does this miss routing modes above 340 MHz to FRL when the sink does not
+support TMDS scrambling?
 
-Tested on the phone with Linux 7.2.9: the byte clock is 101.77 MHz, and the
-lost frames drop to 0.5% (4 runs of 9 s, against two series of 4 runs
-before).
+An HDMI 2.1 sink whose EDID omits or zeroes H14b-VSDB Max_TMDS_Clock and
+sets HF-VSDB Max_TMDS_Character_Rate to 0 leaves info->max_tmds_clock at 0
+and info->hdmi.scdc.scrambling.supported false while advertising FRL.  For
+a 594 MHz mode like 4K@60Hz 8bpc RGB, hdmi_clock_valid() skips the FRL
+branch, hdmi_compute_clock() sets scrambler_needed, and
+drm_connector_hdmi_enable_scrambling() then fails with -EINVAL at enable
+time even though FRL could carry the mode.
 
-Link: https://lore.kernel.org/r/7fb9dd9d-13f9-7bba-93d1-08f42dd6ee38@marek.ca
-Fixes: b0e71c2637d1 ("drm/msm/dsi: Allow values of 10 and 12 for bits per component")
-Signed-off-by: Dzmitry Padvinski <schinerea@gmail.com>
----
-An AI coding assistant, Claude Code (Claude Opus 5.6), was used for most
-of this work, in one long interactive session. It started from my
-report that a phone UI drops frames while scrolling. The assistant recorded
-ftrace on the phone, found that the panel transfer takes almost the whole
-refresh period, traced that to the clock calculation, and wrote the patch
-and the changelog. I decided what to look at, approved the steps on the
-phone and checked the picture on its screen.
+Clocks above HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ should enter the FRL branch
+when the sink does not support scrambling.
 
-The patch was tested on a Nothing Phone (1) with sc7280-mainline 7.2.9,
-built with clang and booted with "fastboot boot". The panel ran at 120 Hz,
-with no artifacts seen and no new DSI or DPU messages in the log. Lost
-frames were counted from the compositor's frame times. The changed functions
-were also compiled in userspace before and after the patch: 8 bpc sources,
-MIPI_DSI_FMT_RGB101010, video mode, bonded DSI, C-PHY and no DSC give the
-same byte clock. Those cases, other panels and the 60 and 90 Hz modes were
-not tested on hardware. On mainline the patch was checked to apply, but was
-not built or booted there.
----
- drivers/gpu/drm/msm/dsi/dsi_host.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+> +		unsigned int src_gbps =3D hdmi->max_frl_rate_per_lane * hdmi->max_frl_=
+lanes;
+> +		unsigned int sink_gbps =3D info->hdmi.max_frl_rate_per_lane * info->hd=
+mi.max_lanes;
+> +		unsigned int min_frl_gbps, max_frl_gbps;
+> +
+> +		if (!drm_connector_hdmi_frl_supported(connector) ||
+> +		    !hdmi_is_valid_frl_config(info->hdmi.max_frl_rate_per_lane,
+> +					      info->hdmi.max_lanes))
+> +			return MODE_CLOCK_HIGH;
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 486cbc5..74b8107 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -585,6 +585,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
-  * dsi_adjust_pclk_for_compression() - Adjust the pclk rate for compression case
-  * @mode: The selected mode for the DSI output
-  * @dsc: DRM DSC configuration for this DSI output
-+ * @uncompressed_bpp: Bits which one pclk cycle accounts for
-  * @is_bonded_dsi: True if two DSI controllers are bonded
-  *
-  * Adjust the pclk rate by calculating a new hdisplay proportional to
-@@ -604,7 +605,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
- static unsigned long
- dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 				const struct drm_dsc_config *dsc,
--				bool is_bonded_dsi)
-+				u32 uncompressed_bpp, bool is_bonded_dsi)
- {
- 	int hdisplay, new_hdisplay, new_htotal;
- 
-@@ -619,7 +620,7 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 		hdisplay /= 2;
- 
- 	new_hdisplay = DIV_ROUND_UP(hdisplay * drm_dsc_get_bpp_int(dsc),
--				    dsc->bits_per_component * 3);
-+				    uncompressed_bpp);
- 
- 	if (is_bonded_dsi)
- 		new_hdisplay *= 2;
-@@ -629,15 +630,28 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 	return mult_frac(mode->clock * 1000u, new_htotal, mode->htotal);
- }
- 
--static unsigned long dsi_get_pclk_rate(const struct drm_display_mode *mode,
--		const struct drm_dsc_config *dsc, bool is_bonded_dsi)
-+static unsigned long dsi_get_pclk_rate(const struct msm_dsi_host *msm_host,
-+				       const struct drm_display_mode *mode, bool is_bonded_dsi)
- {
-+	const struct drm_dsc_config *dsc = msm_host->dsc;
- 	unsigned long pclk_rate;
-+	u32 bpp;
- 
- 	pclk_rate = mode->clock * 1000u;
- 
--	if (dsc)
--		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, is_bonded_dsi);
-+	if (dsc) {
-+		/*
-+		 * In CMD mode pclk only sets the speed of the link. Use the bpp
-+		 * which dsi_byte_clk_get_rate() turns it into the byte clock with,
-+		 * or the link gets too slow for sources deeper than the format.
-+		 */
-+		if (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO)
-+			bpp = dsc->bits_per_component * 3;
-+		else
-+			bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
-+
-+		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, bpp, is_bonded_dsi);
-+	}
- 
- 	/*
- 	 * For bonded DSI mode, the current DRM mode has the complete width of the
-@@ -657,7 +671,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
- 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
- 	u8 lanes = msm_host->lanes;
- 	u32 bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
--	unsigned long pclk_rate = dsi_get_pclk_rate(mode, msm_host->dsc, is_bonded_dsi);
-+	unsigned long pclk_rate = dsi_get_pclk_rate(msm_host, mode, is_bonded_dsi);
- 	unsigned long pclk_bpp;
- 
- 	if (lanes == 0) {
-@@ -676,7 +690,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
- 
- static void dsi_calc_pclk(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
- {
--	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host->mode, msm_host->dsc, is_bonded_dsi);
-+	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host, msm_host->mode, is_bonded_dsi);
- 	msm_host->byte_clk_rate = dsi_byte_clk_get_rate(&msm_host->base, is_bonded_dsi,
- 							msm_host->mode);
- 
+[Severity: Medium]
+Should this also verify connector->ddc, info->is_hdmi, and
+info->hdmi.scdc.supported before accepting an FRL mode?
 
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-dsi-link-clock-6440197de39f
+drmm_connector_hdmi_init() allows a NULL ddc adapter, and
+drm_parse_hdmi_forum_scds() populates the sink FRL fields without checking
+SCDC_Present or setting info->is_hdmi.  Without these checks, validation
+accepts FRL modes instead of falling back to lower bpc or YCbCr 4:2:0 TMDS,
+only for FRL enable and SCDC link training to fail at commit time.
 
-Best regards,
---  
-Dzmitry Padvinski <schinerea@gmail.com>
+> =20
+> -	if (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)
+> -		return MODE_CLOCK_HIGH;
+> +		ret =3D hdmi_frl_bandwidth_range_from_clock(clock, src_gbps, sink_gbps,
+> +							  &min_frl_gbps, &max_frl_gbps);
+> +		if (ret)
+> +			return MODE_CLOCK_HIGH;
 
+[Severity: High]
+Does this reject standard CTA-861 HDMI 2.1 modes on the exact FRL tiers
+designed to carry them?
 
+hdmi_frl_bandwidth_range_from_clock() checks clock * 27 against
+gbps * 1000000000ULL, charging blanking at the full active-video rate
+instead of the lower FRL blanking cost.  Because standard CTA-861 4K and 8K
+pixel clocks are multiples of 297 MHz, multiplying by 27 overshoots every
+FRL tier by 0.24%: for example, 4K@120Hz 12bpc RGB (1782 MHz) yields
+48.114 Gbps and is rejected even on a 48 Gbps 12x4 link, and 4K@120Hz 8bpc
+RGB (1188 MHz) yields 32.076 Gbps and is rejected on 32 Gbps links.
+
+Conversely, for tight reduced-blanking modes just below cap_max_gbps,
+omitting the ~2.2% FRL link-layer overhead can accept modes that will not
+fit on max_frl_gbps.  Since hdmi_clock_valid() already has mode, FRL
+capacity should be evaluated from active and blanking timings plus
+link-layer overhead per the HDMI 2.1 specification.
+
+> =20
+> -	if (connector->hdmi.max_tmds_char_rate &&
+> -	    clock > connector->hdmi.max_tmds_char_rate)
+> -		return MODE_CLOCK_HIGH;
+> +		/*
+> +		 * Use the highest FRL bandwidth allowed by both source and sink,
+> +		 * as the minimum one above is only an estimate that doesn't
+> +		 * account for the FRL link layer overhead beyond the 16b/18b
+> +		 * encoding.
+> +		 */
+> +		if (frl_gbps_out)
+> +			*frl_gbps_out =3D max_frl_gbps;
+
+[Severity: Medium]
+Can this select HDMI 2.2 FRL rates that the SCDC helpers reject?
+
+drmm_connector_hdmi_init() accepts HDMI_VERSION_2_2 (setting 24x4 =3D 96 Gb=
+ps)
+and drm_get_max_frl_rate() parses 16x4, 20x4, and 24x4 from EDID, so
+max_frl_gbps can be 64, 80, or 96 Gbps.  However, drm_scdc_frl_rates[] in
+drivers/gpu/drm/display/drm_scdc_helper.c only supports up to 12x4
+(48 Gbps), causing drm_scdc_set_frl() to reject any higher rate and force
+every FRL mode on an HDMI 2.2 link to fall back to TMDS.
+
+Until HDMI 2.2 SCDC encoding is supported, FRL bandwidth selection should
+be capped to 48 Gbps.
+
+[ ... ]
+
+> @@ -584,21 +612,32 @@ hdmi_compute_clock(const struct drm_connector *conn=
+ector,
+>  {
+>  	enum drm_mode_status status;
+>  	unsigned long long clock;
+> +	unsigned int frl_gbps;
+> =20
+>  	clock =3D drm_hdmi_compute_mode_clock(mode, bpc, fmt);
+>  	if (!clock)
+>  		return -EINVAL;
+> =20
+> -	status =3D hdmi_clock_valid(connector, mode, clock);
+> +	status =3D hdmi_clock_valid(connector, mode, clock, &frl_gbps);
+>  	if (status !=3D MODE_OK)
+>  		return -EINVAL;
+> =20
+>  	conn_state->hdmi.tmds_char_rate =3D clock;
+> =20
+> -	/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
+> -	conn_state->hdmi.scrambler_needed =3D (clock > HDMI_1_3_TMDS_CHAR_RATE_=
+MAX_HZ);
+> +	if (!frl_gbps) {
+> +		/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
+> +		conn_state->hdmi.scrambler_needed =3D (clock > HDMI_1_3_TMDS_CHAR_RATE=
+_MAX_HZ);
+> =20
+> -	return 0;
+> +		conn_state->hdmi.frl_rate_per_lane =3D 0;
+> +		conn_state->hdmi.frl_lanes =3D 0;
+> +		return 0;
+> +	}
+> +
+> +	conn_state->hdmi.scrambler_needed =3D false;
+> +
+> +	return hdmi_frl_config_from_bandwidth(frl_gbps,
+> +					      &conn_state->hdmi.frl_rate_per_lane,
+> +					      &conn_state->hdmi.frl_lanes);
+>  }
+
+[Severity: Medium]
+Should drm_atomic_helper_connector_hdmi_check() also set
+crtc_state->mode_changed when frl_rate_per_lane, frl_lanes, or
+scrambler_needed changes?
+
+Now that these fields depend on connector->display_info rather than solely
+on mode, bpc, and format, a sink change while the CRTC stays active on the
+same mode (such as swapping a 48 Gbps sink for a 32 Gbps sink on 4K@60Hz
+10bpc RGB) followed by a connector property commit updates the new state
+without changing broadcast_rgb, output_bpc, or output_format.  Because
+drm_atomic_helper_connector_hdmi_check() only compares those three fields,
+no modeset is triggered and the PHY stays programmed with the old TMDS or
+FRL operating point.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-hdmi21-frl=
+-v1-0-ec4c74878c2e@collabora.com?part=3D6
