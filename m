@@ -2,46 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD28606A339
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A000606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z6vSWQIa
+	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 11BA110EE45;
-	Fri, 25 Dec 2026 09:33:22 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95FED10E281
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:41:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
- Message-ID; bh=vs8ZuqsZUy1uFLadi05Pe9zAlVZck7JsYycDlucrR2Q=; b=Z
- 6vSWQIadohm2V1z0e2D+JFJjGnKs2gHBWNPN4aGrez4/T2QATE26oQ2XcTQw7XJl
- FIvDCO10OWBBJMxbf73IX5fN38sVmR9O/nUXF9eNPa7+NDG4nnoTYCUQlIxNFOdi
- vXjJxQ52mGOdIlAY/Oov0hY1evtlZWgiGBu1oQ90x0=
-Date: Fri, 25 Dec 2026 13:40:31 +0800 (CST)
-From: River <riverzhou2000@163.com>
-To: anandu.e@oss.qualcomm.com, srini@kernel.org, arnd@arndb.de,
- gregkh@linuxfoundation.org, ekansh.gupta@oss.qualcomm.com,
- jorge.ramirez@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: =?GBK?Q?Re:_[PATCH_v4_3/3]_misc:_fastrpc:?=
- =?GBK?Q?_fix_context_leak_and_hang_on_sign?=
- =?GBK?Q?al-interrupted_invoke_=A1=AA_tested_on?=
- =?GBK?Q?_SM8250_s2idle_(plain_text_resend)?=
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-X-NTES-SC: AL_Qu2SCv2cuEoo5ymcZukdnEwag+82WMC0vP0i1YFWc8IFhyP89yMlUXJTMmTGzN60DCOOsCCeXyVF7strYbFdWC1rnWwCRp159Q4NUT02wQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0234710ECED;
+	Fri, 25 Dec 2026 09:33:21 +0000 (UTC)
+Received: from mail-244102.protonmail.ch (mail-244102.protonmail.ch
+ [109.224.244.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9149910E32B
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 22:55:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+ s=protonmail2; t=1798066536; x=1798325736;
+ bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=AARdxOYDAE+USq8u1zqEibNSbdWa5nZpJWd5ClpujHdP89ZLUadn/nps5DZzBHR5m
+ VHSk/YzP3Qhia+JnXbSU0/yEwhFp8jUb/JKjpRmb4sUGZZS+WsML5wq8HAm2+jGx3b
+ 9+0xM92qlfTOzPPDGnUIeQ1L1fiPfkF8LYHmwsvlRYXcQQlR+Ph2aT24O0APegQ6H0
+ F24qQqUH2a1mt3EZ9Ae4eM2RM050DJzNBKSgErzioHaGG0I8ad+FkIEqM1gg6/+RCS
+ CsX25dLCPgMUXew7zIN1Og01bBEtGQ7b4GCalDSA0040cyDBnDgPHDymSgbx5FHDPf
+ oAcuO1IufRvag==
+Date: Wed, 23 Dec 2026 22:55:31 +0000
+To: =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Cc: Danilo Krummrich <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>,
+ "jgg@nvidia.com" <jgg@nvidia.com>,
+ "kevin.tian@intel.com" <kevin.tian@intel.com>,
+ "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
+ "acourbot@nvidia.com" <acourbot@nvidia.com>,
+ "airlied@redhat.com" <airlied@redhat.com>,
+ "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
+ "aliceryhl@google.com" <aliceryhl@google.com>,
+ "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
+ "bhelgaas@google.com" <bhelgaas@google.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "zhiw@nvidia.com" <zhiw@nvidia.com>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
+In-Reply-To: <1725902202.211188.1798014227305@webmail.strato.de>
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+ <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+ <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+ <1725902202.211188.1798014227305@webmail.strato.de>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 45d857e476c1bcbf64815dff0a5983561d5b4bb1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <2dc45838.4099.1a2abb71451.Coremail.riverzhou2000@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: hCgvCgD3n1DQAS5rhE6KAA--.15826W
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BDa3msuAdAlMwAA36
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: multipart/signed; protocol="application/pgp-signature";
+ micalg=pgp-sha512;
+ boundary="------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f";
+ charset=utf-8
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,46 +72,156 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQW5hbmR1LCBTcmluaXZhcywKCkkgdGVzdGVkIHRoaXMgb24gYSBMZW5vdm8gTGVnaW9uIFk3
-MDAgKFRCLTk3MDdGLCBTTTgyNTApIHJ1bm5pbmcgTGludXggNy4zLjEwIHdpdGggdGhlIGhleGFn
-b25ycGNkLXNkc3AgKyBsaWJzc2MgKyBpaW8tc2Vuc29yLXByb3h5IHN0YWNrLgoKV2l0aG91dCAz
-LzMsIGV2ZXJ5IHMyaWRsZSByZXN1bWUgd2hpbGUgdGhlIHNlbnNvciBkYWVtb25zIHdlcmUgcnVu
-bmluZyBwcm9kdWNlZDoKCiAgUERNOiBzZXJ2aWNlICdzZW5zb3JfcHJvY2VzcycgY3Jhc2g6ICdF
-WDpzZW5zb3JfcHJvY2VzczoweDE6ZnJwY19kc3A6MHg3MzpQQz0weGIyMDZkMTRjJwogIHFjb21f
-cTZ2NV9wYXMgNWMwMDAwMC5yZW1vdGVwcm9jOiBmYXRhbCBlcnJvciByZWNlaXZlZDogZXJyX3Fk
-aS5jOjEwMzg6RVg6c2Vuc29yX3Byb2Nlc3M6Li4uCiAgcmVtb3RlcHJvYyByZW1vdGVwcm9jMDog
-Y3Jhc2ggZGV0ZWN0ZWQgaW4gc2xwaTogdHlwZSBmYXRhbCBlcnJvcgoKZm9sbG93ZWQgYnkgU0xQ
-SSByZWNvdmVyeSBhbmQgYSBmYXN0cnBjIHJlLXByb2JlLiBBZnRlciByZXBlYXRlZCBjeWNsZXMg
-dGhlIElPVkEgYWxsb2NhdG9yIHdhcyBjb3JydXB0ZWQgKFdBUk5JTkc6IGRyaXZlcnMvaW9tbXUv
-aW92YS5jOjYzMiBhdCBpb3ZhX21hZ2F6aW5lX2ZyZWVfcGZucywgdGhlbiBfX2FybV9scGFlX21h
-cCBkdXBsaWNhdGUtbWFwcGluZyB3YXJuaW5ncyBhbmQgYXRoMTFrIERNQSBmYWlsdXJlcyksIGxl
-YXZpbmcgdGhlIGRpc3BsYXkgYmxhY2sgKE5WVC9URERJIHJlc2V0KSBvciBoYW5naW5nIHRoZSBk
-ZXZpY2UuIFN0b3BwaW5nIGhleGFnb25ycGNkLXNkc3AgYW5kIGlpby1zZW5zb3ItcHJveHkgYmVm
-b3JlIHN1c3BlbmQgYXZvaWRlZCBpdCBjb21wbGV0ZWx5ICg4MC84MCBzdXNwZW5kIGN5Y2xlcyBj
-bGVhbikuCgo3LjMuMTAgYWxyZWFkeSBjb250YWlucyAxLzMgYW5kIDIvMyBidXQgbm90IDMvMy4g
-V2l0aCAzLzMgYXBwbGllZCBvbiB0b3AgKG9uZSBtYW51YWwgY29udGV4dCBhZGp1c3RtZW50OiB0
-aGUgaW52b2tlX2ludGVycnVwdGVkX21tYXBzIGxpc3Qgd2FzIGFscmVhZHkgZ29uZSBmcm9tIG15
-IGJhc2UpOgoKLSBvbmUgczJpZGxlIHJlc3VtZTogMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVzIChw
-cmV2aW91c2x5IGV4YWN0bHkgb25lIHBlciByZXN1bWUpCi0gODAgZnVydGhlciBzdXNwZW5kIGN5
-Y2xlcyB3aXRoIGhleGFnb25ycGNkLXNkc3AgKyBpaW8tc2Vuc29yLXByb3h5IGFjdGl2ZSBhbmQg
-bm8gc2xlZXAgaG9vazogc3VjY2Vzcz04MSwgMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVzLCAwIGlv
-dmEgd2FybmluZ3MsIDAgTlZUL1REREkgcmVzZXRzLCAwIGF0aDExayByZXN1bWUgZmFpbHVyZXM7
-IGJvdGggc2VydmljZXMgYWN0aXZlIGFmdGVyd2FyZHMKLSAzMCBtb3JlIGN5Y2xlcyBpbiBhIGxv
-Z2dlZC1pbiBHTk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby4KClNvIHRoZSBzdXNw
-ZW5kIHRhc2sgZnJlZXplciBpbnRlcnJ1cHRpbmcgdGhlIGZhc3RycGMgd2FpdCAod2FpdF9mb3Jf
-Y29tcGxldGlvbl9pbnRlcnJ1cHRpYmxlKSBhbmQgdGhlIHJldHJpZWQgc3lzY2FsbCByZS1zZW5k
-aW5nIHRoZSBSUEMgdG8gdGhlIERTUCBpcyB0aGUgcm9vdCBjYXVzZSBvZiB0aGUgcGVyLXJlc3Vt
-ZSBzZW5zb3JfcHJvY2VzcyBjcmFzaCBoZXJlLiBUaGUgbmV3IGZsLT5pbnRlcnJ1cHRlZCBwYXJr
-aW5nIGFuZCBtYXRjaGluZy1oYW5kbGUvc2MgcmV0cnkgcGF0aCBmaXhlcyBpdC4KClBsZWFzZSBh
-ZGQ6CgpUZXN0ZWQtYnk6IFJpdmVyIFpob3UgPHJpdmVyemhvdTIwMDBAMTYzLmNvbT4KCkl0IHdv
-dWxkIGFsc28gYmUgdXNlZnVsIHRvIG1lbnRpb24gdGhlIHMyaWRsZS9mcmVlemVyIGNhc2UgaW4g
-dGhlIGNvbW1pdCBtZXNzYWdlOiBzYW1lIGludGVycnVwdGVkLXdhaXQgcGF0aCwganVzdCB0cmln
-Z2VyZWQgYnkgdGhlIHN1c3BlbmQgZnJlZXplciByYXRoZXIgdGhhbiBhIHVzZXIgc2lnbmFsLgoK
-VGhhbmtzLApSaXZlciBaaG91
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
+Content-Type: multipart/mixed;boundary=---------------------efcd4e89542132451677f573907bf294
+
+-----------------------efcd4e89542132451677f573907bf294
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
+
+On Wed, 23 Dec 2026 09:23:47 +0100, Silas Mueller wrote:
+> The approach to emulate the GSP for a full guest without driver
+> modification is also the right path in my opinion. But I am not sure if
+> such a thing should happen in kernelspace.
+
+Hi Silas, Danilo, and all,
+
+Thank you both for taking the time to review the RFC and give candid
+feedback. We want to be constructive long-term contributors here and
+align our work cleanly with nova-core, DRM, and VFIO from the start.
+
+First, on Danilo's feedback: we fully accept nova-core as the single
+upstream PCI and GSP owner, and we are not asking to merge our
+out-of-tree C driver as-is or duplicate PCI/GSP boot code in linux-next.
+One correction on our earlier nova-core auxbus prototype (PR #12): it
+passed raw GSP command-queue RPCs across the 2nd-level boundary, which
+conflicts with Documentation/gpu/nova/core/guidelines.rst (no firmware
+version leakage through the driver API). Any upstream vgsp driver should
+sit strictly behind typed, firmware-independent nova-core interfaces,
+built incrementally in Rust per Documentation/gpu/nova/guidelines.rst
+(using the planned nova-core C wrapper only where VFIO/mdev glue needs
+it) as the base primitives in Documentation/gpu/nova/core/todo.rst
+mature.
+
+To ground the architectural discussion, our project goals are published
+at [1]:
+
+  1) Unmodified guest compatibility: run stock Linux
+     (open-gpu-kernel-modules, and nova-drm once guest-ready), Windows
+     WHQL, and open-source drivers (nvdriver-windows) over PCIe/GSP-RM,
+     with no driver patches or license servers.
+  2) Real hardware execution: native GPU virtual addresses on physical
+     channels at near bare-metal performance, not API remoting.
+  3) Strict multi-tenant isolation: disjoint VRAM slices, validated GMMU
+     tables, teardown zero-scrub, and per-channel fault containment.
+  4) Broad hardware and version portability: consumer GeForce,
+     workstation, embedded, and datacenter GPUs across generations and
+     driver releases.
+  5) Predictable operations and durable user freedom: clean host PCI
+     rebind and a long-term GPLv2 in-kernel virtualization stack.
+
+Within those goals, we believe keeping mediated vGPU in-kernel under
+GPLv2 on top of nova-core is the best path for both users and long-term
+kernel maintainability, rather than splitting GSP-RM mediation into a
+userspace daemon. Here is the five-point framework we use to evaluate
+that tradeoff:
+
+  1) Security and isolation boundary: VRAM slice bounds, mandatory Copy
+     Engine teardown zero-scrub, PTE kind/comptag sanitization, VER2/
+     VER3 GMMU validation, BAR1 aperture translation, and per-channel
+     fault containment (TSG preempt + single-tenant reset) cannot be
+     trusted to userspace.
+  2) Avoiding a permanent custom uAPI burden: exposing raw GPU page
+     tables, channel/TSG lifecycles, and fault handling to a userspace
+     mediator forces the kernel to freeze a large custom uAPI before
+     nova-core and nova-drm have finalized their internal abstractions.
+     Keeping vgsp as an in-kernel 2nd-level nova-core auxiliary driver
+     exposes only standard VFIO/mdev to QEMU, while every GPU primitive
+     stays kernel-internal and freely refactorable alongside nova-drm.
+  3) Shared infrastructure and bounded churn: the low-level primitives
+     vgsp needs (VRAM buddy allocator, BAR2/instmem, GMMU/PT, FIFO/GR/
+     CE, VFN IRQ, and vGPU manager API) are already on nova-core's
+     todo.rst. On the guest-facing side, a single 570.144 physical GSP
+     release (in linux-firmware.git for tu102/ga102, plus matching
+     570.144 on Blackwell) already mediates unmodified guests from R570
+     through R621 (Linux 570.144..620.85.02, Windows WHQL 572.83..
+     621.47, and nvdriver-windows) across Turing, Ampere, Ada, and
+     Blackwell. Guest branch deltas have been narrow framing shims that
+     map well onto nova-core's planned versioned trait model.
+  4) Hot-path performance: physical channel submission, USERD/doorbells,
+     and non-stall IRQ delivery (eventfd/irqfd) belong directly on the
+     in-kernel path without userspace round-trips.
+  5) Durable GPLv2 user freedom (avoiding VGX/GRID lock-in): NVIDIA's
+     VGX/GRID stack placed vGPU mediation in userspace (nvidia-vgpud,
+     nvidia-vgpu-mgr, libnvidia-vgpu.so) over a thin kernel stub. That
+     split enabled license servers, SKU allowlists, and locking GeForce
+     and embedded GPUs out of hardware virtualization. On CPUs, keeping
+     core virtualization in the GPLv2 kernel (kvm.ko, Xen) gave users
+     durable hypervisor support across generations; repeating a
+     userspace split for GPUs risks bringing those same limits back.
+
+Just as with KVM and QEMU, we see userspace owning hypervisor policy and
+orchestration: VM lifecycle, PCI topology, sysfs mdev profile selection
+and sizing, and display frontends (SPICE, Looking Glass, etc.), while
+device access, isolation, hardware execution, and virtual GSP-RM
+mediation stay together in-kernel on nova-core (overview at [2]).
+
+We would love to start contributing usefully right away. We have live
+test hardware across Turing (TU104), Ampere (GA102), Ada (AD102), and
+Blackwell (GB202, GB10) running multi-VM VFIO workloads, and we are
+happy to help with review, hardware testing, and multi-VM VFIO test
+coverage (aligned with the CI pipeline task in todo.rst) as nova-core
+brings up VRAM allocation, MMU/PT, FIFO/GR/CE, VFN IRQ, and the vGPU
+manager API.
+
+To make sure our work aligns cleanly with your roadmap:
+
+1) As nova-core designs the base API and vGPU manager API in todo.rst,
+   what typed, firmware-independent traits should we align on so an
+   in-kernel 2nd-level mediated vGPU driver (for non-SR-IOV GeForce,
+   workstation, and embedded GPUs) and SR-IOV vfio/nova-vgpu share one
+   clean foundation?
+
+2) Internally within an in-kernel vgsp driver, what module boundary
+   between the nova-core-backed isolation/execution core and the
+   versioned guest GSP-RM mediation layer would make upstream review
+   and long-term maintenance cleanest for DRM and VFIO maintainers?
+
+3) Where can our testing, hardware validation, or incremental patches
+   add the most value to nova-core right now without adding review load
+   or slowing down nova-core and nova-drm?
+
+[1] https://open-iov.org/index.php/Project_Goals
+[2] https://open-iov.org/index.php/System_Overview
+
+Best regards,
+Arthur
+
+-----------------------efcd4e89542132451677f573907bf294--
+
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmssUVQJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmfnNml0tKmx6pI5Dmd7/7FXP8WjQBwlP7Fsh2j9
+XNGtVhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABAMwD/f4/7HsAOJFmbHUCR
+sqAGqWzxNoXdhpHb09Nm8O5XosUBAKCeIrKNZTtuTG9bx39DWkVcp1KiVkna
+2b1a1z1q/sYB
+=ctW4
+-----END PGP SIGNATURE-----
+
+
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f--
+
