@@ -2,50 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4B5606A320
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF1606A31F
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wSq/Pi6p
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5EA8510ECDE;
-	Fri, 25 Dec 2026 09:33:19 +0000 (UTC)
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE49410E008
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 04:47:17 +0000 (UTC)
-Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:42:12 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-Date: Fri, 25 Dec 2026 04:41:54 +0000
-Subject: [PATCH 2/6] phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C129610E4F4;
+	Fri, 25 Dec 2026 09:33:17 +0000 (UTC)
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com
+ [209.85.214.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C3A7810E763
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 17:46:28 +0000 (UTC)
+Received: by mail-pl1-f182.google.com with SMTP id
+ d9443c01a7336-2f7a4fad4a4so3329975ad.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 09:46:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798047988; x=1798652788; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=4eYaGUvV34yH+AAXyoFUVfXjTs8qryiX6qoPnFTm2eM=;
+ b=wSq/Pi6pm3SLgMA2oJr0BziD9ON87Sr4MJUCVeNFRf8xa4a5Ia+g4vW0AKdh6BYtib
+ Vy9PfgWRw25m1WCKE91v/SVjGJLR/TnoamFukHTe+V+ToEujBcpNaEqoaIcp0mPYY4nQ
+ xpETQo5Tm7xvHxIijK5GvZ2PAjt4slvnQxEQzXJF4/e56jQlAbPZhoqXN3X6qiuvDril
+ /5DZpV4dSspp0MPnXAOQ4oBoHwWjVIJTEpyJhpdoTcgafc3ebPqBSy8qaVsZRLwsnd4F
+ HIE0Ml4PVmodhKRQlU79ay2eJKF4K+KbzJCVFLTaV3X+7jI90omomDqXdSbCZolGZR+o
+ MXKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798047988; x=1798652788;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=4eYaGUvV34yH+AAXyoFUVfXjTs8qryiX6qoPnFTm2eM=;
+ b=eX0F1EeSitx389omtLe4WbE6PYRPx0lvNW4ds5BOg64T8OkttUTcz7/IUJDVGtfZd5
+ NE7OQrCXEBw8acWpJ5GAM8GBKHe012ErmhNMWHor3OS8Syiz6Y8GZ2LQ9PGbEaCTS+px
+ 2F6s5Q45mH3L9QcwVaBfnJCwieWx6IbyljKarHHGYEo0NqmCMfxbDNHWeVXdCTj08Eme
+ OAKLFPQZvClZU4yDyqp4/DT3yL1F4z/BvkbB0LRWXgZl6MDCfvLGUjD7/Vgx1x+fqj88
+ oKP0zgC/jTMPVeoMPpW3v34G4Ld3UU0J+S6yXbtEfh9+l5k6NUpgy8U6e4OtrXx8dyRO
+ 8Mtg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG2mg+0ueolUA2vB+HJ/+y5JpdwCXLZZsDS65UCwSanceSr/X7GsIIck8dzirT5s0hi4OWiB9YE3mM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGUB69UYfilu3Ru56G+NbeB/83jF8f2T5HjcPHsD1vKDq/EeI2a
+ 3edH0m9FjIeF4/wBAf0n1p4GgkGdqrgPkW1TvoV1nYNpxkn4qfmfT5i0
+X-Gm-Gg: AZFdTZfIMAoWoJBYrBS9uVKCt/HUGX8SiJcd8WRgOaB8MHba97c6BI9Oy4fQsH72nRP
+ V11x+UpyU+VL6cXizEqSmILJlmQzvHaJJrAFAr8gPVP3o6Yg2df4DyMrW2OJlfwqW6bR3fhjqoY
+ gXlsBYcfNyFVsw8dTNi6zckaIyFcY18yAoW0Q/vso/KZ4eHzdjR+AY/Gn7nHUMvLrNkYL1CvbFM
+ g+l9lFixZKuf94BxOexy0aOcTO2H+nYGehUVQsubCC6P/BQkNPYZOs5JK9FotLzFCS6ULT40CE2
+ eWPYpWr0o/D5OW7GlBg8HfZpdBU9RGPYIN7aA8lmJrDuGL/3+HGcMMsvMABjLly6OcJbmk6nnie
+ xlZQQqvM4c7gmdpwoTw21oMxNGy9J81kT+PxOEdgwMoNYnLnt/UO46kJjAWClVEMqiRR7QhDKBo
+ aV/SKtqVx7fbTLVN8jnSfkqzPFS+cJaYyI01GaN62kbXyOFa+ryuvN0SkWY0jVGScT+mC+0qzYc
+ iiQezv1EtGOdyrX/1fjvJlowhSCKJwhUD0nNY0zLJ5YDGCV0AAcpkJjERChrAmuTNS/qxpmtBWU
+ O9wSWe5eU7SZtVpuTlDTAD9lxH0/kbfhP0q0iRDUqnWXClNbJG3mMAFb83X+mw==
+X-Received: by 2002:a17:902:ce92:b0:2f0:a112:cf02 with SMTP id
+ d9443c01a7336-2f765998eb8mr52085975ad.21.1798047987966; 
+ Wed, 23 Dec 2026 09:46:27 -0800 (PST)
+Received: from vikash-ThinkPad-P14s-Gen-2i..
+ ([2406:7400:56:d913:9274:a43f:e52c:b2c5])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24628eef4sm11271139b3a.46.2026.12.23.09.46.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Dec 2026 09:46:27 -0800 (PST)
+From: vikashdyota-star <vikash.dyota@gmail.com>
+To: lee@kernel.org
+Cc: danielt@kernel.org, jingoohan1@gmail.com, deller@gmx.de,
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ vikashdyota-star <vikash.dyota@gmail.com>
+Subject: [PATCH] mfd: Add EP93xx MFD driver
+Date: Wed, 23 Dec 2026 23:16:12 +0530
+Message-Id: <20261223174612.639100-1-vikash.dyota@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261225-cvbs-community-v1-2-d672929ce26f@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
-In-Reply-To: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
- <cheng.li@amlogic.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=17756;
- i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=ufSQ8/Ixn0qe6ljwpX5OCMBgg/B9jjnJYwp4vmvcppw=;
- b=XkzxMtAaoTTEd2hccI926QbI89QGI3OezdwjsY0zr4Sqd24uR7DbH8LEAp6htFDKJy6bl9M6k
- mST8gDZHBX5Ac0XXGm2fD/BeYfJs1afmNL5PZ74jKnGpci18TFCc5De
-X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
- pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -58,532 +86,368 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-
-Amlogic Meson SoCs embed a CVBS DAC which converts the signal from the
-VPU to analog. The IP has evolved over time with the SoC generations:
-- Meson8/8b/8m2 has per-chip calibrated data for the CDAC_GSW register
-- GXBB is overall similar to Meson8/8b/8m2 except that it doesn't have
-  per-chip calibration data and uses 0x0 in CDAC_GSW always
-- GXL/GXM are overall similar to GXBB but require a CDAC_VREF_ADJ value
-  of 0xf (of which the actual meaning is unknown)
-- G12A/G12B/SM1 use different register offsets and different values for
-  CDAC_CTRL_RESV2, CDAC_VREF_ADJ and CDAC_RL_ADJ. Like other SoCs from
-  GXBB onwards they don't need any per-chip data.
-- S4 uses the G12A style programming interface with its own compatible.
-
-For backwards compatibility with old .dtbs the driver gets
-platform_device_id's so the VPU driver can register the PHY as platform
-device if not provided via .dtb.
-
-The platform_device path does not provide a "reg" property, so use
-the register offset from the per-SoC data table directly instead
-of trying to read it from the device properties.
-
-Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+Signed-off-by: vikashdyota-star <vikash.dyota@gmail.com>
 ---
- drivers/phy/amlogic/Kconfig              |  15 ++
- drivers/phy/amlogic/Makefile             |   1 +
- drivers/phy/amlogic/phy-meson-cvbs-dac.c | 444 +++++++++++++++++++++++++++++++
- 3 files changed, 460 insertions(+)
+ drivers/mfd/Kconfig                 | 11 +++++
+ drivers/mfd/Makefile                |  1 +
+ drivers/mfd/ep93xx-mfd.c            | 68 +++++++++++++++++++++++++++++
+ drivers/video/backlight/ep93xx_bl.c | 62 +++++++++++---------------
+ drivers/video/fbdev/ep93xx-fb.c     | 47 ++++++++------------
+ 5 files changed, 123 insertions(+), 66 deletions(-)
+ create mode 100644 drivers/mfd/ep93xx-mfd.c
 
-diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
-index ce7ba3eb2a8e5..2555a40890751 100644
---- a/drivers/phy/amlogic/Kconfig
-+++ b/drivers/phy/amlogic/Kconfig
-@@ -25,6 +25,21 @@ config PHY_MESON8B_USB2
- 	  Meson8b and GXBB SoCs.
- 	  If unsure, say N.
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 7758b06774f3..f639546eda47 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -6,6 +6,17 @@
+ if HAS_IOMEM
+ menu "Multifunction device drivers"
  
-+config PHY_MESON_CVBS_DAC
-+	tristate "Amlogic Meson CVBS DAC PHY driver"
-+	depends on ARCH_MESON || COMPILE_TEST
-+	depends on OF
-+	select MFD_SYSCON
++config MFD_EP93XX
++	tristate "Cirrus Logic EP93xx Display MFD support"
++	depends on ARCH_EP93XX || COMPILE_TEST
++	select MFD_CORE
++	select REGMAP_MMIO
 +	help
-+	  Enable this to support the CVBS DAC (PHY) found in Amlogic
-+	  Meson SoCs. The CVBS DAC converts the digital video signal
-+	  from the VPU encoder into the analog composite video signal
-+	  (CVBS) and is controlled through the HHI register area. This
-+	  driver exposes it as a generic PHY so that the DRM CVBS
-+	  encoder can manage its power state through the PHY
-+	  consumer API instead of writing the registers directly.
-+	  If unsure, say N.
++	  Say yes here to enable support for the Cirrus Logic EP93xx
++	  shared display and backlight Multi-Function Device core.
++	  This driver claims the shared MMIO register space and registers
++	  the ep93xx-fb and ep93xx-bl child platform devices.
 +
- config PHY_MESON_GXL_USB2
- 	tristate "Meson GXL and GXM USB2 PHY drivers"
- 	default ARCH_MESON
-diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
-index 91e3b9790c03e..f6c38f7386a67 100644
---- a/drivers/phy/amlogic/Makefile
-+++ b/drivers/phy/amlogic/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+= phy-meson8-hdmi-tx.o
- obj-$(CONFIG_PHY_MESON8B_USB2)			+= phy-meson8b-usb2.o
-+obj-$(CONFIG_PHY_MESON_CVBS_DAC)		+= phy-meson-cvbs-dac.o
- obj-$(CONFIG_PHY_MESON_GXL_USB2)		+= phy-meson-gxl-usb2.o
- obj-$(CONFIG_PHY_MESON_G12A_USB2)		+= phy-meson-g12a-usb2.o
- obj-$(CONFIG_PHY_MESON_G12A_USB3_PCIE)		+= phy-meson-g12a-usb3-pcie.o
-diff --git a/drivers/phy/amlogic/phy-meson-cvbs-dac.c b/drivers/phy/amlogic/phy-meson-cvbs-dac.c
+ config MFD_CORE
+ 	tristate
+ 	select IRQ_DOMAIN
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 166b25638f7f..99c23d0a7811 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -4,6 +4,7 @@
+ #
+ 
+ 88pm860x-objs			:= 88pm860x-core.o 88pm860x-i2c.o
++obj-$(CONFIG_MFD_EP93XX)	+= ep93xx-mfd.o
+ obj-$(CONFIG_MFD_88PM860X)	+= 88pm860x.o
+ obj-$(CONFIG_MFD_88PM800)	+= 88pm800.o 88pm80x.o
+ obj-$(CONFIG_MFD_88PM805)	+= 88pm805.o 88pm80x.o
+diff --git a/drivers/mfd/ep93xx-mfd.c b/drivers/mfd/ep93xx-mfd.c
 new file mode 100644
-index 0000000000000..db3531212748e
+index 000000000000..db6028665f7e
 --- /dev/null
-+++ b/drivers/phy/amlogic/phy-meson-cvbs-dac.c
-@@ -0,0 +1,444 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Copyright (C) 2016 BayLibre, SAS
-+ * Copyright (C) 2021-2025 Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-+ * Copyright (C) 2026 Amlogic, Inc.
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
++++ b/drivers/mfd/ep93xx-mfd.c
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-2.0
 +#include <linux/io.h>
-+#include <linux/kernel.h>
++#include <linux/ioport.h>
++#include <linux/mfd/core.h>
 +#include <linux/module.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/phy/phy.h>
++#include <linux/of.h>
 +#include <linux/platform_device.h>
 +#include <linux/regmap.h>
-+#include <linux/property.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/nvmem-consumer.h>
 +
-+enum phy_meson_cvbs_dac_reg {
-+	MESON_CDAC_CTRL_RESV1,
-+	MESON_CDAC_CTRL_RESV2,
-+	MESON_CDAC_VREF_ADJ,
-+	MESON_CDAC_RL_ADJ,
-+	MESON_CDAC_CLK_PHASE_SEL,
-+	MESON_CDAC_DRIVER_ADJ,
-+	MESON_CDAC_EXT_VREF_EN,
-+	MESON_CDAC_BIAS_C,
-+	MESON_VDAC_CNTL0_RESERVED,
-+	MESON_CDAC_GSW,
-+	MESON_CDAC_PWD,
-+	MESON_VDAC_CNTL1_RESERVED,
-+	MESON_CVBS_DAC_NUM_REGS
++static const struct mfd_cell ep93xx_cells[] = {
++	{ .name = "ep93xx-fb", },
++	{ .name = "ep93xx-bl", },
 +};
 +
-+struct phy_meson_cvbs_dac_data {
-+	const struct reg_field	*reg_fields;
-+	u8	cdac_ctrl_resv1_enable_val;
-+	u8	cdac_ctrl_resv2_enable_val;
-+	u8	cdac_vref_adj_enable_val;
-+	u8	cdac_rl_adj_enable_val;
-+	u8	cdac_pwd_disable_val;
-+	u8	cdac_gsw_enable_val;
-+	u8	cdac_pwd_enable_val;
-+	u8	cdac_vdac_cntl1_reserved_val;
-+	bool	needs_cvbs_trimming_nvmem_cell;
-+	bool	own_regmap;
++static const struct regmap_config ep93xx_mfd_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = 0x400,
 +};
 +
-+struct phy_meson_cvbs_dac_priv {
-+	struct regmap_field			*regs[MESON_CVBS_DAC_NUM_REGS];
-+	const struct phy_meson_cvbs_dac_data	*data;
-+	u8					cdac_gsw_enable_val;
-+};
-+
-+#define MESON_CVBS_DAC_REG_FIELDS(base)\
-+	[MESON_CDAC_CTRL_RESV1] =	REG_FIELD(base + 0, 0, 7),	\
-+	[MESON_CDAC_CTRL_RESV2] =	REG_FIELD(base + 0, 8, 15),	\
-+	[MESON_CDAC_VREF_ADJ] =		REG_FIELD(base + 0, 16, 20),	\
-+	[MESON_CDAC_RL_ADJ] =		REG_FIELD(base + 0, 21, 23),	\
-+	[MESON_CDAC_CLK_PHASE_SEL] =	REG_FIELD(base + 0, 24, 24),	\
-+	[MESON_CDAC_DRIVER_ADJ] =	REG_FIELD(base + 0, 25, 25),	\
-+	[MESON_CDAC_EXT_VREF_EN] =	REG_FIELD(base + 0, 26, 26),	\
-+	[MESON_CDAC_BIAS_C] =		REG_FIELD(base + 0, 27, 27),	\
-+	[MESON_VDAC_CNTL0_RESERVED] =	REG_FIELD(base + 0, 28, 31),	\
-+	[MESON_CDAC_GSW] =		REG_FIELD(base + 4, 0, 2),	\
-+	[MESON_CDAC_PWD] =		REG_FIELD(base + 4, 3, 3),	\
-+	[MESON_VDAC_CNTL1_RESERVED] =	REG_FIELD(base + 4, 4, 31)
-+
-+static const struct reg_field phy_meson_cvbs_dac_reg_fields_2f4[MESON_CVBS_DAC_NUM_REGS] = {
-+	MESON_CVBS_DAC_REG_FIELDS(0x2f4),
-+};
-+
-+static const struct reg_field phy_meson_cvbs_dac_reg_fields_2ec[MESON_CVBS_DAC_NUM_REGS] = {
-+	MESON_CVBS_DAC_REG_FIELDS(0x2ec),
-+};
-+
-+/*
-+ * The S4 VDAC registers live in the ANACTRL register area, outside of the
-+ * HHI register block. The node describes the two VDAC registers directly
-+ * (CTRL0 at 0xfe0082c0, CTRL1 at 0xfe0082c4). The CTRL0 layout matches
-+ * G12A, but the power down bit moved from CTRL1 bit 3 to CTRL1 bit 7.
-+ */
-+static const struct reg_field phy_meson_cvbs_dac_reg_fields_s4[MESON_CVBS_DAC_NUM_REGS] = {
-+	[MESON_CDAC_CTRL_RESV1] =	REG_FIELD(0x0, 0, 7),
-+	[MESON_CDAC_CTRL_RESV2] =	REG_FIELD(0x0, 8, 15),
-+	[MESON_CDAC_VREF_ADJ] =		REG_FIELD(0x0, 16, 20),
-+	[MESON_CDAC_RL_ADJ] =		REG_FIELD(0x0, 21, 23),
-+	[MESON_CDAC_CLK_PHASE_SEL] =	REG_FIELD(0x0, 24, 24),
-+	[MESON_CDAC_DRIVER_ADJ] =	REG_FIELD(0x0, 25, 25),
-+	[MESON_CDAC_EXT_VREF_EN] =	REG_FIELD(0x0, 26, 26),
-+	[MESON_CDAC_BIAS_C] =		REG_FIELD(0x0, 27, 27),
-+	[MESON_VDAC_CNTL0_RESERVED] =	REG_FIELD(0x0, 28, 31),
-+	[MESON_CDAC_GSW] =		REG_FIELD(0x4, 0, 2),
-+	[MESON_CDAC_PWD] =		REG_FIELD(0x4, 7, 7),
-+	[MESON_VDAC_CNTL1_RESERVED] =	REG_FIELD(0x4, 3, 6),
-+};
-+
-+static const struct regmap_config phy_meson_cvbs_dac_regmap_config = {
-+	.reg_bits	= 32,
-+	.val_bits	= 32,
-+	.max_register	= 0x4,
-+};
-+
-+static const struct phy_meson_cvbs_dac_data phy_meson8_cvbs_dac_data = {
-+	.reg_fields			= phy_meson_cvbs_dac_reg_fields_2f4,
-+	.cdac_ctrl_resv1_enable_val	= 0x1,
-+	.cdac_ctrl_resv2_enable_val	= 0x0,
-+	.cdac_vref_adj_enable_val	= 0x0,
-+	.cdac_rl_adj_enable_val		= 0x0,
-+	.cdac_pwd_disable_val		= 0x1,
-+	.needs_cvbs_trimming_nvmem_cell	= true,
-+};
-+
-+static const struct phy_meson_cvbs_dac_data phy_meson_gxbb_cvbs_dac_data = {
-+	.reg_fields			= phy_meson_cvbs_dac_reg_fields_2f4,
-+	.cdac_ctrl_resv1_enable_val	= 0x1,
-+	.cdac_ctrl_resv2_enable_val	= 0x0,
-+	.cdac_vref_adj_enable_val	= 0x0,
-+	.cdac_rl_adj_enable_val		= 0x0,
-+	.cdac_pwd_disable_val		= 0x1,
-+	.needs_cvbs_trimming_nvmem_cell	= false,
-+};
-+
-+static const struct phy_meson_cvbs_dac_data phy_meson_gxl_cvbs_dac_data = {
-+	.reg_fields			= phy_meson_cvbs_dac_reg_fields_2f4,
-+	.cdac_ctrl_resv1_enable_val	= 0x1,
-+	.cdac_ctrl_resv2_enable_val	= 0x0,
-+	.cdac_vref_adj_enable_val	= 0xf,
-+	.cdac_rl_adj_enable_val		= 0x0,
-+	.cdac_pwd_disable_val		= 0x1,
-+	.needs_cvbs_trimming_nvmem_cell	= false,
-+};
-+
-+static const struct phy_meson_cvbs_dac_data phy_meson_g12a_cvbs_dac_data = {
-+	.reg_fields			= phy_meson_cvbs_dac_reg_fields_2ec,
-+	.cdac_ctrl_resv1_enable_val	= 0x1,
-+	.cdac_ctrl_resv2_enable_val	= 0x60,
-+	.cdac_vref_adj_enable_val	= 0x10,
-+	.cdac_rl_adj_enable_val		= 0x4,
-+	.cdac_pwd_disable_val		= 0x0,
-+	.needs_cvbs_trimming_nvmem_cell	= false,
-+};
-+
-+/*
-+ * Vendor enable sequence (vdac_config.c): byp_bias = 1 (CTRL_RESV2),
-+ * clk_delay_adj = 2 (CTRL_RESV1), power down released by writing 0 to
-+ * the PWD bit. No vref/rl trimming is applied.
-+ */
-+static const struct phy_meson_cvbs_dac_data phy_meson_s4_cvbs_dac_data = {
-+	.reg_fields			= phy_meson_cvbs_dac_reg_fields_s4,
-+	.cdac_ctrl_resv1_enable_val	= 0x2,
-+	.cdac_ctrl_resv2_enable_val	= 0x68,
-+	.cdac_vref_adj_enable_val	= 0x0,
-+	.cdac_rl_adj_enable_val		= 0x2,
-+	.cdac_gsw_enable_val		= 0x6,
-+	.cdac_pwd_enable_val		= 0x1,
-+	.cdac_vdac_cntl1_reserved_val	= 0xa,
-+	.cdac_pwd_disable_val		= 0x0,
-+	.needs_cvbs_trimming_nvmem_cell	= false,
-+	.own_regmap			= true,
-+};
-+
-+static int phy_meson_cvbs_dac_power_on(struct phy *phy)
++static int ep93xx_mfd_probe(struct platform_device *pdev)
 +{
-+	struct phy_meson_cvbs_dac_priv *priv = phy_get_drvdata(phy);
-+	u8 gsw = priv->data->cdac_gsw_enable_val;
++	struct regmap_config const regmap_config = ep93xx_mfd_regmap_config;
++	struct resource *mem_res;
++	void __iomem *base;
++	struct regmap *regmap;
 +
-+	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV1],
-+			   priv->data->cdac_ctrl_resv1_enable_val);
-+	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV2],
-+			   priv->data->cdac_ctrl_resv2_enable_val);
-+	regmap_field_write(priv->regs[MESON_CDAC_VREF_ADJ],
-+			   priv->data->cdac_vref_adj_enable_val);
-+	regmap_field_write(priv->regs[MESON_CDAC_RL_ADJ],
-+			   priv->data->cdac_rl_adj_enable_val);
-+	if (!gsw)
-+		gsw = priv->cdac_gsw_enable_val;
-+	regmap_field_write(priv->regs[MESON_CDAC_GSW], gsw);
-+	regmap_field_write(priv->regs[MESON_VDAC_CNTL1_RESERVED],
-+			   priv->data->cdac_vdac_cntl1_reserved_val);
-+	regmap_field_write(priv->regs[MESON_CDAC_PWD],
-+			   priv->data->cdac_pwd_enable_val);
++	/* Get the MMIO resource from the platform device */
++	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!mem_res)
++		return -ENXIO;
 +
-+	return 0;
-+}
++	/* Reserve the MMIO resource */
++	if (!devm_request_mem_region(&pdev->dev, mem_res->start,
++				     resource_size(mem_res),
++				     dev_name(&pdev->dev)))
++		return -EBUSY;
 +
-+static int phy_meson_cvbs_dac_power_off(struct phy *phy)
-+{
-+	struct phy_meson_cvbs_dac_priv *priv = phy_get_drvdata(phy);
-+
-+	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV1], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV2], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_VREF_ADJ], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_RL_ADJ], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_GSW], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_PWD],
-+			   priv->data->cdac_pwd_disable_val);
-+
-+	return 0;
-+}
-+
-+static int phy_meson_cvbs_dac_init(struct phy *phy)
-+{
-+	struct phy_meson_cvbs_dac_priv *priv = phy_get_drvdata(phy);
-+
-+	regmap_field_write(priv->regs[MESON_CDAC_CLK_PHASE_SEL], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_DRIVER_ADJ], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_EXT_VREF_EN], 0x0);
-+	regmap_field_write(priv->regs[MESON_CDAC_BIAS_C], 0x0);
-+	regmap_field_write(priv->regs[MESON_VDAC_CNTL0_RESERVED], 0x0);
-+	regmap_field_write(priv->regs[MESON_VDAC_CNTL1_RESERVED], 0x0);
-+
-+	return phy_meson_cvbs_dac_power_off(phy);
-+}
-+
-+static const struct phy_ops phy_meson_cvbs_dac_ops = {
-+	.init		= phy_meson_cvbs_dac_init,
-+	.power_on	= phy_meson_cvbs_dac_power_on,
-+	.power_off	= phy_meson_cvbs_dac_power_off,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static u8 phy_meson_cvbs_trimming_version(u8 trimming1)
-+{
-+	if ((trimming1 & 0xf0) == 0xa0)
-+		return 5;
-+	else if ((trimming1 & 0xf0) == 0x40)
-+		return 2;
-+	else if ((trimming1 & 0xc0) == 0x80)
-+		return 1;
-+	else if ((trimming1 & 0xc0) == 0x00)
-+		return 0;
-+	else
-+		return 0xff;
-+}
-+
-+static int phy_meson_cvbs_read_trimming(struct device *dev,
-+					struct phy_meson_cvbs_dac_priv *priv)
-+{
-+	struct nvmem_cell *cell;
-+	u8 *trimming;
-+	size_t len;
-+
-+	cell = devm_nvmem_cell_get(dev, "cvbs_trimming");
-+	if (IS_ERR(cell))
-+		return dev_err_probe(dev, PTR_ERR(cell),
-+				     "Failed to get the 'cvbs_trimming' nvmem-cell\n");
-+
-+	trimming = nvmem_cell_read(cell, &len);
-+	if (IS_ERR(trimming)) {
-+		/*
-+		 * TrustZone firmware may block access to the CVBS trimming
-+		 * data stored in the eFuse. On those devices the trimming data
-+		 * is stored in the u-boot environment. However, the known
-+		 * examples of trimming data in the u-boot environment are all
-+		 * zero.
-+		 */
-+		dev_dbg(dev,
-+			"Failed to read the 'cvbs_trimming' nvmem-cell - falling back to a default value\n");
-+		priv->cdac_gsw_enable_val = 0x0;
-+		return 0;
-+	}
-+
-+	if (len != 2) {
-+		kfree(trimming);
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Read the 'cvbs_trimming' nvmem-cell with invalid length\n");
-+	}
-+
-+	switch (phy_meson_cvbs_trimming_version(trimming[1])) {
-+	case 1:
-+	case 2:
-+	case 5:
-+		priv->cdac_gsw_enable_val = trimming[0] & 0x7;
-+		break;
-+	default:
-+		priv->cdac_gsw_enable_val = 0x0;
-+		break;
-+	}
-+
-+	kfree(trimming);
-+
-+	return 0;
-+}
-+
-+static int phy_meson_cvbs_dac_probe(struct platform_device *pdev)
-+{
-+	struct device_node *np = pdev->dev.of_node;
-+	struct phy_meson_cvbs_dac_priv *priv;
-+	struct phy_provider *phy_provider;
-+	struct device *dev = &pdev->dev;
-+	struct regmap *hhi;
-+	struct phy *phy;
-+	int ret;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
++	/* Map the MMIO resource into kernel virtual address space */
++	base = devm_ioremap(&pdev->dev, mem_res->start,
++			    resource_size(mem_res));
++	if (!base)
 +		return -ENOMEM;
 +
-+	if (np) {
-+		priv->data = device_get_match_data(dev);
-+		if (!priv->data)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Could not find the OF match data\n");
++	/* Initialize regmap using the MMIO base address */
++	regmap = devm_regmap_init_mmio(&pdev->dev, base,
++				       &regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
 +
-+		if (priv->data->own_regmap) {
-+			void __iomem *base;
-+
-+			base = devm_platform_ioremap_resource(pdev, 0);
-+			if (IS_ERR(base))
-+				return dev_err_probe(dev, PTR_ERR(base),
-+						     "Failed to map the CVBS DAC registers\n");
-+
-+			hhi = devm_regmap_init_mmio(dev, base,
-+						    &phy_meson_cvbs_dac_regmap_config);
-+			if (IS_ERR(hhi))
-+				return dev_err_probe(dev, PTR_ERR(hhi),
-+						     "Failed to create the regmap\n");
-+		} else {
-+			hhi = syscon_node_to_regmap(np->parent);
-+			if (IS_ERR(hhi))
-+				return dev_err_probe(dev, PTR_ERR(hhi),
-+						     "Failed to get the parent syscon\n");
-+		}
-+	} else {
-+		const struct platform_device_id *pdev_id;
-+
-+		pdev_id = platform_get_device_id(pdev);
-+		if (!pdev_id)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Failed to find platform device ID\n");
-+
-+		priv->data = (void *)pdev_id->driver_data;
-+		if (!priv->data)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Could not find the platform driver data\n");
-+
-+		hhi = syscon_regmap_lookup_by_compatible("amlogic,meson-gx-hhi-sysctrl");
-+		if (IS_ERR(hhi))
-+			return dev_err_probe(dev, PTR_ERR(hhi),
-+					     "Failed to get the \"amlogic,meson-gx-hhi-sysctrl\" syscon\n");
-+	}
-+
-+	ret = devm_regmap_field_bulk_alloc(dev, hhi, priv->regs,
-+					   priv->data->reg_fields,
-+					   MESON_CVBS_DAC_NUM_REGS);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to create regmap fields\n");
-+
-+	if (priv->data->needs_cvbs_trimming_nvmem_cell) {
-+		ret = phy_meson_cvbs_read_trimming(dev, priv);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	phy = devm_phy_create(dev, np, &phy_meson_cvbs_dac_ops);
-+	if (IS_ERR(phy))
-+		return PTR_ERR(phy);
-+
-+	phy_set_drvdata(phy, priv);
-+
-+	if (np) {
-+		phy_provider = devm_of_phy_provider_register(dev,
-+							     of_phy_simple_xlate);
-+		ret = PTR_ERR_OR_ZERO(phy_provider);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "Failed to register PHY provider\n");
-+	} else {
-+		platform_set_drvdata(pdev, phy);
-+	}
-+
-+	return 0;
++	/* Spawn BOTH "ep93xx-fb" and "ep93xx-bl" platform_devices */
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
++				    ep93xx_cells, ARRAY_SIZE(ep93xx_cells),
++				    NULL, 0, NULL);
 +}
 +
-+static const struct of_device_id phy_meson_cvbs_dac_of_match[] = {
-+	{
-+		.compatible = "amlogic,meson8-cvbs-dac",
-+		.data = &phy_meson8_cvbs_dac_data,
-+	},
-+	{
-+		.compatible = "amlogic,meson8b-cvbs-dac",
-+		.data = &phy_meson8_cvbs_dac_data,
-+	},
-+	{
-+		.compatible = "amlogic,meson-gxbb-cvbs-dac",
-+		.data = &phy_meson_gxbb_cvbs_dac_data,
-+	},
-+	{
-+		.compatible = "amlogic,meson-gxl-cvbs-dac",
-+		.data = &phy_meson_gxl_cvbs_dac_data,
-+	},
-+	{
-+		.compatible = "amlogic,meson-g12a-cvbs-dac",
-+		.data = &phy_meson_g12a_cvbs_dac_data,
-+	},
-+	{
-+		.compatible = "amlogic,meson-s4-cvbs-dac",
-+		.data = &phy_meson_s4_cvbs_dac_data,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, phy_meson_cvbs_dac_of_match);
-+
-+/*
-+ * The platform_device_id table is used for backwards compatibility with old
-+ * .dtbs which don't have a CVBS DAC node (where the VPU DRM driver registers
-+ * this as a platform device. Support for additional SoCs should only be added
-+ * to the of_device_id table above.
-+ */
-+static const struct platform_device_id phy_meson_cvbs_dac_device_ids[] = {
-+	{
-+		.name = "meson-gxbb-cvbs-dac",
-+		.driver_data = (kernel_ulong_t)&phy_meson_gxbb_cvbs_dac_data,
-+	},
-+	{
-+		.name = "meson-gxl-cvbs-dac",
-+		.driver_data = (kernel_ulong_t)&phy_meson_gxl_cvbs_dac_data,
-+	},
-+	{
-+		.name = "meson-g12a-cvbs-dac",
-+		.driver_data = (kernel_ulong_t)&phy_meson_g12a_cvbs_dac_data,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(platform, phy_meson_cvbs_dac_device_ids);
-+
-+static struct platform_driver phy_meson_cvbs_dac_driver = {
++static struct platform_driver ep93xx_mfd = {
 +	.driver = {
-+		.name		= "phy-meson-cvbs-dac",
-+		.of_match_table	= phy_meson_cvbs_dac_of_match,
++		.name = "ep93xx_mfd",
 +	},
-+	.id_table = phy_meson_cvbs_dac_device_ids,
-+	.probe = phy_meson_cvbs_dac_probe,
++	.probe = ep93xx_mfd_probe,
 +};
-+module_platform_driver(phy_meson_cvbs_dac_driver);
++module_platform_driver(ep93xx_mfd);
 +
-+MODULE_AUTHOR("Martin Blumenstingl <martin.blumenstingl@googlemail.com>");
-+MODULE_DESCRIPTION("Amlogic Meson CVBS DAC driver");
++MODULE_AUTHOR("VikashKV");
++MODULE_DESCRIPTION("Parent MFD driver for shared framebuffer and backlight");
 +MODULE_LICENSE("GPL");
-
+diff --git a/drivers/video/backlight/ep93xx_bl.c b/drivers/video/backlight/ep93xx_bl.c
+index bcfbea77abd1..83cb5399d3d1 100644
+--- a/drivers/video/backlight/ep93xx_bl.c
++++ b/drivers/video/backlight/ep93xx_bl.c
+@@ -8,25 +8,30 @@
+  * BRIGHT, on the Cirrus EP9307, EP9312, and EP9315 processors.
+  */
+ 
++#include <linux/backlight.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+-#include <linux/io.h>
+-#include <linux/backlight.h>
++#include <linux/regmap.h>
+ 
++#define EP93XX_BRIGHTNESS_REG		0x28
+ #define EP93XX_MAX_COUNT		255
+ #define EP93XX_MAX_BRIGHT		255
+ #define EP93XX_DEF_BRIGHT		128
+ 
+ struct ep93xxbl {
+-	void __iomem *mmio;
++	struct regmap *regmap;
+ 	int brightness;
+ };
+ 
+ static int ep93xxbl_set(struct backlight_device *bl, int brightness)
+ {
+ 	struct ep93xxbl *ep93xxbl = bl_get_data(bl);
++	int ret;
+ 
+-	writel((brightness << 8) | EP93XX_MAX_COUNT, ep93xxbl->mmio);
++	ret = regmap_write(ep93xxbl->regmap, EP93XX_BRIGHTNESS_REG,
++			   (brightness << 8) | EP93XX_MAX_COUNT);
++	if (ret)
++		return ret;
+ 
+ 	ep93xxbl->brightness = brightness;
+ 
+@@ -50,53 +55,38 @@ static const struct backlight_ops ep93xxbl_ops = {
+ 	.get_brightness	= ep93xxbl_get_brightness,
+ };
+ 
+-static int ep93xxbl_probe(struct platform_device *dev)
++static int ep93xxbl_probe(struct platform_device *pdev)
+ {
++	struct device *dev = &pdev->dev;
+ 	struct ep93xxbl *ep93xxbl;
+ 	struct backlight_device *bl;
+-	struct backlight_properties props;
+-	struct resource *res;
++	struct backlight_properties props = {
++		.type = BACKLIGHT_RAW,
++		.max_brightness = EP93XX_MAX_BRIGHT,
++	};
+ 
+-	ep93xxbl = devm_kzalloc_obj(&dev->dev, *ep93xxbl);
++	ep93xxbl = devm_kzalloc(dev, sizeof(*ep93xxbl), GFP_KERNEL);
+ 	if (!ep93xxbl)
+ 		return -ENOMEM;
+ 
+-	res = platform_get_resource(dev, IORESOURCE_MEM, 0);
+-	if (!res)
+-		return -ENXIO;
+-
+-	/*
+-	 * FIXME - We don't do a request_mem_region here because we are
+-	 * sharing the register space with the framebuffer driver (see
+-	 * drivers/video/ep93xx-fb.c) and doing so will cause the second
+-	 * loaded driver to return -EBUSY.
+-	 *
+-	 * NOTE: No locking is required; the framebuffer does not touch
+-	 * this register.
+-	 */
+-	ep93xxbl->mmio = devm_ioremap(&dev->dev, res->start,
+-				      resource_size(res));
+-	if (!ep93xxbl->mmio)
+-		return -ENXIO;
+-
+-	memset(&props, 0, sizeof(struct backlight_properties));
+-	props.type = BACKLIGHT_RAW;
+-	props.max_brightness = EP93XX_MAX_BRIGHT;
+-	bl = devm_backlight_device_register(&dev->dev, dev->name, &dev->dev,
+-					ep93xxbl, &ep93xxbl_ops, &props);
++	ep93xxbl->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!ep93xxbl->regmap)
++		return -ENODEV;
++
++	bl = devm_backlight_device_register(dev, pdev->name, dev, ep93xxbl,
++					    &ep93xxbl_ops, &props);
+ 	if (IS_ERR(bl))
+ 		return PTR_ERR(bl);
+ 
+ 	bl->props.brightness = EP93XX_DEF_BRIGHT;
+ 
+-	platform_set_drvdata(dev, bl);
++	platform_set_drvdata(pdev, bl);
+ 
+ 	ep93xxbl_update_status(bl);
+ 
+ 	return 0;
+ }
+ 
+-#ifdef CONFIG_PM_SLEEP
+ static int ep93xxbl_suspend(struct device *dev)
+ {
+ 	struct backlight_device *bl = dev_get_drvdata(dev);
+@@ -111,14 +101,14 @@ static int ep93xxbl_resume(struct device *dev)
+ 	backlight_update_status(bl);
+ 	return 0;
+ }
+-#endif
+ 
+-static SIMPLE_DEV_PM_OPS(ep93xxbl_pm_ops, ep93xxbl_suspend, ep93xxbl_resume);
++static DEFINE_SIMPLE_DEV_PM_OPS(ep93xxbl_pm_ops, ep93xxbl_suspend,
++				ep93xxbl_resume);
+ 
+ static struct platform_driver ep93xxbl_driver = {
+ 	.driver		= {
+ 		.name	= "ep93xx-bl",
+-		.pm	= &ep93xxbl_pm_ops,
++		.pm	= pm_sleep_ptr(&ep93xxbl_pm_ops),
+ 	},
+ 	.probe		= ep93xxbl_probe,
+ };
+diff --git a/drivers/video/fbdev/ep93xx-fb.c b/drivers/video/fbdev/ep93xx-fb.c
+index 801ef427f1ba..702f50648b0d 100644
+--- a/drivers/video/fbdev/ep93xx-fb.c
++++ b/drivers/video/fbdev/ep93xx-fb.c
+@@ -19,7 +19,7 @@
+ #include <linux/slab.h>
+ #include <linux/clk.h>
+ #include <linux/fb.h>
+-#include <linux/io.h>
++#include <linux/regmap.h>
+ 
+ #include <linux/platform_data/video-ep93xx.h>
+ 
+@@ -109,8 +109,7 @@
+ struct ep93xx_fbi {
+ 	struct ep93xxfb_mach_info	*mach_info;
+ 	struct clk			*clk;
+-	struct resource			*res;
+-	void __iomem			*mmio_base;
++	struct regmap			*regmap;
+ 	unsigned int			pseudo_palette[256];
+ };
+ 
+@@ -122,13 +121,16 @@ MODULE_PARM_DESC(check_screenpage_bug,
+ static inline unsigned int ep93xxfb_readl(struct ep93xx_fbi *fbi,
+ 					  unsigned int off)
+ {
+-	return __raw_readl(fbi->mmio_base + off);
++	unsigned int val = 0;
++
++	regmap_read(fbi->regmap, off, &val);
++	return val;
+ }
+ 
+ static inline void ep93xxfb_writel(struct ep93xx_fbi *fbi,
+ 				   unsigned int val, unsigned int off)
+ {
+-	__raw_writel(val, fbi->mmio_base + off);
++	regmap_write(fbi->regmap, off, val);
+ }
+ 
+ /*
+@@ -464,13 +466,20 @@ static int ep93xxfb_probe(struct platform_device *pdev)
+ 	struct ep93xxfb_mach_info *mach_info = dev_get_platdata(&pdev->dev);
+ 	struct fb_info *info;
+ 	struct ep93xx_fbi *fbi;
+-	struct resource *res;
++	struct regmap *regmap;
+ 	char *video_mode;
+ 	int err;
+ 
++	if (!mach_info && pdev->dev.parent)
++		mach_info = dev_get_platdata(pdev->dev.parent);
++
+ 	if (!mach_info)
+ 		return -EINVAL;
+ 
++	regmap = dev_get_regmap(pdev->dev.parent, NULL);
++	if (!regmap)
++		return -ENODEV;
++
+ 	info = framebuffer_alloc(sizeof(struct ep93xx_fbi), &pdev->dev);
+ 	if (!info)
+ 		return -ENOMEM;
+@@ -478,6 +487,7 @@ static int ep93xxfb_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, info);
+ 	fbi = info->par;
+ 	fbi->mach_info = mach_info;
++	fbi->regmap = regmap;
+ 
+ 	err = fb_alloc_cmap(&info->cmap, 256, 0);
+ 	if (err)
+@@ -487,29 +497,6 @@ static int ep93xxfb_probe(struct platform_device *pdev)
+ 	if (err)
+ 		goto failed_videomem;
+ 
+-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+-	if (!res) {
+-		err = -ENXIO;
+-		goto failed_resource;
+-	}
+-
+-	/*
+-	 * FIXME - We don't do a request_mem_region here because we are
+-	 * sharing the register space with the backlight driver (see
+-	 * drivers/video/backlight/ep93xx_bl.c) and doing so will cause
+-	 * the second loaded driver to return -EBUSY.
+-	 *
+-	 * NOTE: No locking is required; the backlight does not touch
+-	 * any of the framebuffer registers.
+-	 */
+-	fbi->res = res;
+-	fbi->mmio_base = devm_ioremap(&pdev->dev, res->start,
+-				      resource_size(res));
+-	if (!fbi->mmio_base) {
+-		err = -ENXIO;
+-		goto failed_resource;
+-	}
+-
+ 	strcpy(info->fix.id, pdev->name);
+ 	info->fbops		= &ep93xxfb_ops;
+ 	info->fix.type		= FB_TYPE_PACKED_PIXELS;
+@@ -569,7 +556,7 @@ static int ep93xxfb_probe(struct platform_device *pdev)
+ failed_videomem:
+ 	fb_dealloc_cmap(&info->cmap);
+ failed_cmap:
+-	kfree(info);
++	framebuffer_release(info);
+ 
+ 	return err;
+ }
 -- 
-2.49.0
+2.34.1
 
