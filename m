@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1207D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED1F606A31A
 	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:54:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HUwGPJLd
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aa23I6+z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7228B10EE0D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8076C10F15C;
 	Wed, 23 Dec 2026 08:54:14 +0000 (UTC)
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE43310EE0D
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:53:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 04E0010EE0D
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:54:08 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 8E0174E41A87;
- Wed, 23 Dec 2026 08:53:57 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id C3F6D4E41A8C;
+ Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 6402C6088F;
- Wed, 23 Dec 2026 08:53:57 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 8F15E6088F;
+ Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id C55F1103C1941; Wed, 23 Dec 2026 09:53:47 +0100 (CET)
+ with ESMTPSA id F10CE103C1306; Wed, 23 Dec 2026 09:53:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1798016035; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1798016044; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=6cjR+pEFKNS7RvM60FAwOeW7CSAyJsJ958Rahm5OS6I=;
- b=HUwGPJLd9WMWDKsMIERqNRrkcmz6V9OXlol/zQ45Nuw0eQFgMr6WuNcCquc+4gbXKu8VOV
- /UzMpjP7hUfUjVMnT5Vk9Sak2T0+gScUqmWWn/vvlyHF/3ZhpYMIpx7bmTj33wXmeJkRF2
- 1kwfQNPOuBhhqF+RlOhp3+omDrktQb5VVAM+ieC0W32QH39mfoixft5Y27kN9JPL9+aMA2
- jYVW4rLT6ld1IZ4EIx7o/9y6wLRXtUP17MJYQEbe29jGslZwafGlP5SH+on7vOS7hdlxRI
- AugbP9zyGTvypUNdIFoBmdGLI5AOEkXAbo/VkrTdT/I8vr5DjlBav3iK4p3DEg==
+ bh=aVCDzZfdubTMrazAULn99l2QPoEGNsN+rlwQ8/4NI0o=;
+ b=aa23I6+zH/+my6mGhsmtGjJ0gNeCV0ytX1xUtm+UsKbS0L7WpkwFztnTIOEF/TyEN0Q1xH
+ aa24jlz4LgVXr+W/OiFuSl1ThSI775v152ogOAFkfRvVn8eqCNcxY5fIY9JKqPmZLVaQU6
+ ShESU2+9Ph6trb0s08XPI/w0CPG+azpP0So0FE5KFsDhZJWe2j4r/zBMZkKmdUkzrtswIf
+ Aw+OQpVG5/hlQADJ4v94BQHZ7TGJpVUrxdyqkcFEJZZ/a8jMWr3okXOMnvYiqpgReHBJhe
+ Khd9e5SAUnV0owIVW3XP0GUDBk20KPVlWSRctymAsYIaqqtMALh/6h9vRpEAAg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 3/4] ARM: dts: imx7d-colibri-emmc: Add Toradex
+Subject: Re: [PATCH v2 4/4] ARM: dts: imx6ull-colibri-emmc: Add Toradex
  Capacitive Touch Display 10" LVDS
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Francesco Dolcini <francesco@dolcini.it>
@@ -54,11 +54,11 @@ Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
  linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261005095006.20290-4-francesco@dolcini.it>
+In-Reply-To: <20261005095006.20290-5-francesco@dolcini.it>
 References: <20261005095006.20290-1-francesco@dolcini.it>
- <20261005095006.20290-4-francesco@dolcini.it>
+ <20261005095006.20290-5-francesco@dolcini.it>
 Date: Wed, 23 Dec 2026 09:53:25 +0100
-Message-Id: <179801600544.362218.4135479306664276361.b4-review@b4>
+Message-Id: <179801600546.362218.14065403140750118829.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -79,18 +79,16 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 05 Oct 2026 11:50:03 +0200, Francesco Dolcini <francesco@dolcini.it> wrote:
+On Mon, 05 Oct 2026 11:50:04 +0200, Francesco Dolcini <francesco@dolcini.it> wrote:
 > Add a device tree overlay for the Toradex Capacitive Touch Display 10.1"
 > LVDS connected through the DPI to LVDS transmitter on the Iris v2 carrier
 > board. The panel is a LogicTechno LT170410-2WHC 10.1" WXGA IPS LCD and
 > the touch input is provided by an Atmel MaxTouch capacitive touch
 > controller.
 > 
-> The LVDS transmitter, panel, backlight and LCDIF description is kept in
-> a separate dtsi shared between the Colibri iMX6ULL and Colibri iMX7
-> modules, so that it can be reused by the Colibri iMX6ULL overlay. Only
-> the LVDS transmitter control GPIOs and the Atmel MaxTouch controller
-> wiring are SoC specific and are described in the overlay itself.
+> The LVDS transmitter, panel, backlight and LCDIF description is shared
+> with the Colibri iMX7 overlay, only the LVDS transmitter control GPIOs
+> and the Atmel MaxTouch controller wiring are SoC specific.
 > 
 > [...]
 
