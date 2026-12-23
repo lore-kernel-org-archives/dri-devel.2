@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DA4606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CD0606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=le5zNUbM
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Q49nDkmv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7E3410F8E1;
-	Wed, 23 Dec 2026 12:39:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 513F610F8E9;
+	Wed, 23 Dec 2026 12:40:00 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41D3910F727
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:39:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 055C110F697
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029540;
- bh=yMmBnEENw+/gG6U4sf8MYrwM428Lv+7MV19xNxjUhb4=;
+ s=mail; t=1798029537;
+ bh=A5htFML6OGG/O3Ua3AEeo+98PV6wErftCejEFnJXgT4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=le5zNUbMDOzBvBS9NbIgxdJYaHkUhyBFcxEuEoEbTzN8afgOeSU2LssPEl3pByAuq
- 2tVoAUewxplUocjOW0uWc3LKc4HAMvBwyP6/jEMYbbXFby4q+94Jo14T9LXzgFFPGx
- fFbwqmrTuxClA+sO9bwmfpBIim+9RE8UDg6aWv1cXI96qogvN1HUPXZhpUov2wW/9c
- TOkzrQPPw3vZw1B6oAEN/ZYEHzPpczkJinM9qFATDllRNntebVvXjBBO719CIAqYNU
- 2xlRdNCH9Ab5H240hUwDvP8CsNgh2J0T9Rus9EENS/JqE50IvJwJWsPwlll3ROumLt
- 7MZ5qx/2u9rvQ==
+ b=Q49nDkmvZIVx9xqJkZjHjn9YZjnjiqkOPjq45YUViwAX/m1ylwpV7za7jFCqFkeET
+ pMn8UHGiBHK6NEAirPIr030QC0e9IIsSEqgFedeZmxDoYRwMl3kokohEHFA0MRg5Os
+ fIUplkhp/NoG8OXBT5ytwca19/rR81JgZL6itEHje455gWSG6ES1sceQkJm2hXPHBF
+ aft5mrtBkxMWvA8z+9YiVB/t47i3tI+/xDYDqHx/JUMy4n/ktiCd5nUGuc/iGqPGAL
+ xxMDfh7590zbgcpGsmN44VnjBmNPVne1zhvQMb+qpL5d1AD6LCFlzh4wJpWpQYeHVC
+ QJdpXVUKh8JQQ==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id D9E1B17E3CCB;
- Wed, 23 Dec 2026 13:38:59 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id A1B4C17E3CC5;
+ Wed, 23 Dec 2026 13:38:57 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:52 +0200
-Subject: [PATCH 24/27] drm/tests: connector: Add HDMI 2.1 FRL init coverage
+Date: Wed, 23 Dec 2026 14:38:49 +0200
+Subject: [PATCH 21/27] drm/bridge: dw-hdmi-qp: Add TxFFE level control support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-24-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-21-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -74,413 +74,83 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add KUnit tests for the FRL validation performed by
-drmm_connector_hdmi_init():
+Extend the QP bridge configuration with a .hdmi_frl_set_ffe_level()
+callback that forwards to a new optional .set_ffe_level() PHY op,
+allowing platform drivers to adjust the source TxFFE level during FRL
+link training.
 
-- All .frl_* callbacks are mandatory when HDMI 2.1 is advertised, so
-  exercise each of them individually.
-- The FRL rate/lane limits are inferred from the specification version
-  unless the driver provides its own, which are then only accepted when
-  describing valid combinations, and only for HDMI 2.1+ connectors.
-- A maximum TxFFE level and the callback used to apply it are only
-  accepted together, within the specification limit, and only for HDMI
-  2.1+ connectors.
+Also add a max_ffe_level field so platform drivers can advertise the
+maximum supported TxFFE level, allowing the common FRL link training
+helper to incrementally increase the level on sink TxFFE update requests
+during LTS:3, instead of dropping straight back to legacy TMDS.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_connector_test.c | 365 +++++++++++++++++++++++++++++
- 1 file changed, 365 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 14 ++++++++++++++
+ include/drm/bridge/dw_hdmi_qp.h              |  4 ++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
-index c4f18b7aa5e3..9649c1c13bc9 100644
---- a/drivers/gpu/drm/tests/drm_connector_test.c
-+++ b/drivers/gpu/drm/tests/drm_connector_test.c
-@@ -109,6 +109,11 @@ static int accept_frl_fallback_tmds(struct drm_connector *connector)
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index a45f8f067ab6..77cfc30661fc 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -799,6 +799,17 @@ static int dw_hdmi_qp_bridge_frl_fallback_tmds(struct drm_bridge *bridge)
  	return 0;
  }
  
-+static int accept_frl_set_ffe_level(struct drm_connector *connector, u8 ffe_level)
++static int dw_hdmi_qp_bridge_frl_set_ffe_level(struct drm_bridge *bridge,
++					       u8 ffe_level)
 +{
-+	return 0;
++	struct dw_hdmi_qp *hdmi = bridge->driver_private;
++
++	if (!hdmi->phy.ops->set_ffe_level)
++		return -EOPNOTSUPP;
++
++	return hdmi->phy.ops->set_ffe_level(hdmi, hdmi->phy.data, ffe_level);
 +}
 +
- static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs_frl = {
- 	.vendor = "Vendor",
- 	.product = "Product",
-@@ -1604,6 +1609,353 @@ KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_scrambler_missing_cb,
- 		  drm_connector_hdmi_init_scrambler_missing_cb_tests,
- 		  drm_connector_hdmi_init_scrambler_missing_cb_desc);
+ static int dw_hdmi_qp_bridge_scrambler_enable(struct drm_bridge *bridge)
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+@@ -1209,6 +1220,7 @@ static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
+ 	.hdmi_frl_tx_start = dw_hdmi_qp_bridge_frl_tx_start,
+ 	.hdmi_frl_tx_stop = dw_hdmi_qp_bridge_frl_tx_stop,
+ 	.hdmi_frl_fallback_tmds = dw_hdmi_qp_bridge_frl_fallback_tmds,
++	.hdmi_frl_set_ffe_level = dw_hdmi_qp_bridge_frl_set_ffe_level,
+ 	.hdmi_scrambler_enable = dw_hdmi_qp_bridge_scrambler_enable,
+ 	.hdmi_scrambler_disable = dw_hdmi_qp_bridge_scrambler_disable,
+ 	.hdmi_clear_avi_infoframe = dw_hdmi_qp_bridge_clear_avi_infoframe,
+@@ -1355,6 +1367,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+ 			hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_2_1;
+ 			hdmi->bridge.max_frl_rate_per_lane = plat_data->max_frl_rate_per_lane;
+ 			hdmi->bridge.max_frl_lanes = plat_data->max_frl_lanes;
++			if (plat_data->phy_ops->set_ffe_level)
++				hdmi->bridge.max_ffe_level = plat_data->max_ffe_level;
+ 		}
+ 	}
  
-+struct drm_connector_hdmi_init_frl_valid_case {
-+	const char *desc;
-+	enum hdmi_version ver;
-+	u8 max_rate_per_lane;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.1+
-+ * support succeeds when all the .frl_* callbacks are provided, and that the
-+ * FRL rate/lane limits are inferred from the HDMI specification version.
-+ */
-+static void drm_test_connector_hdmi_init_frl_valid(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_frl_valid_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	struct drm_connector_hdmi *hdmi = &priv->connector.hdmi;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_hdmi_ver = params->ver;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_frl_supported(&priv->connector));
-+
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_rate_per_lane, params->max_rate_per_lane);
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_lanes, HDMI_2_1_FRL_LANE_COUNT_MAX);
-+}
-+
-+static const struct drm_connector_hdmi_init_frl_valid_case
-+drm_connector_hdmi_init_frl_valid_tests[] = {
-+	{ "2.1", HDMI_VERSION_2_1, HDMI_2_1_FRL_LANE_RATE_MAX_GBPS },
-+	{ "2.2", HDMI_VERSION_2_2, HDMI_2_2_FRL_LANE_RATE_MAX_GBPS },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_valid_desc(const struct drm_connector_hdmi_init_frl_valid_case *t,
-+				       char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_valid,
-+		  drm_connector_hdmi_init_frl_valid_tests,
-+		  drm_connector_hdmi_init_frl_valid_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.1
-+ * support succeeds, and the connector is not reported as FRL capable.
-+ */
-+static void drm_test_connector_hdmi_init_frl_unsupported(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &dummy_hdmi_funcs_scrambler,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_frl_supported(&priv->connector));
-+}
-+
-+enum drm_connector_hdmi_frl_callback {
-+	FRL_CALLBACK_CONFIGURE,
-+	FRL_CALLBACK_SET_LTP,
-+	FRL_CALLBACK_TX_START,
-+	FRL_CALLBACK_TX_STOP,
-+	FRL_CALLBACK_FALLBACK_TMDS,
-+	FRL_CALLBACK_ALL,
-+};
-+
-+struct drm_connector_hdmi_init_frl_callback_case {
-+	const char *desc;
-+	enum drm_connector_hdmi_frl_callback cb;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.1 support
-+ * fails when any single .frl_* callback is missing.
-+ */
-+static void drm_test_connector_hdmi_init_frl_missing_callback(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_frl_callback_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+
-+	switch (params->cb) {
-+	case FRL_CALLBACK_CONFIGURE:
-+		priv->hdmi_funcs.frl_configure = NULL;
-+		break;
-+	case FRL_CALLBACK_SET_LTP:
-+		priv->hdmi_funcs.frl_set_ltp = NULL;
-+		break;
-+	case FRL_CALLBACK_TX_START:
-+		priv->hdmi_funcs.frl_tx_start = NULL;
-+		break;
-+	case FRL_CALLBACK_TX_STOP:
-+		priv->hdmi_funcs.frl_tx_stop = NULL;
-+		break;
-+	case FRL_CALLBACK_FALLBACK_TMDS:
-+		priv->hdmi_funcs.frl_fallback_tmds = NULL;
-+		break;
-+	case FRL_CALLBACK_ALL:
-+		priv->hdmi_funcs.frl_configure = NULL;
-+		priv->hdmi_funcs.frl_set_ltp = NULL;
-+		priv->hdmi_funcs.frl_tx_start = NULL;
-+		priv->hdmi_funcs.frl_tx_stop = NULL;
-+		priv->hdmi_funcs.frl_fallback_tmds = NULL;
-+		break;
-+	}
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+static const struct drm_connector_hdmi_init_frl_callback_case
-+drm_connector_hdmi_init_frl_callback_tests[] = {
-+	{ "frl_configure",	FRL_CALLBACK_CONFIGURE },
-+	{ "frl_set_ltp",	FRL_CALLBACK_SET_LTP },
-+	{ "frl_tx_start",	FRL_CALLBACK_TX_START },
-+	{ "frl_tx_stop",	FRL_CALLBACK_TX_STOP },
-+	{ "frl_fallback_tmds",	FRL_CALLBACK_FALLBACK_TMDS },
-+	{ "frl_*",		FRL_CALLBACK_ALL },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_callback_desc(const struct drm_connector_hdmi_init_frl_callback_case *t,
-+					  char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_missing_callback,
-+		  drm_connector_hdmi_init_frl_callback_tests,
-+		  drm_connector_hdmi_init_frl_callback_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector providing its own FRL
-+ * rate/lane limits succeeds, and those limits are left untouched.
-+ */
-+static void drm_test_connector_hdmi_init_frl_limits_override(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	struct drm_connector_hdmi *hdmi = &priv->connector.hdmi;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = 10;
-+	priv->hdmi_funcs.supported_frl_lanes = 4;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_rate_per_lane, 10);
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_lanes, 4);
-+}
-+
-+struct drm_connector_hdmi_init_frl_limits_case {
-+	const char *desc;
-+	u8 max_rate_per_lane;
-+	u8 max_lanes;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector providing FRL rate/lane
-+ * limits fails when those do not describe a valid capability window.
-+ */
-+static void drm_test_connector_hdmi_init_frl_limits_invalid(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_frl_limits_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = params->max_rate_per_lane;
-+	priv->hdmi_funcs.supported_frl_lanes = params->max_lanes;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+static const struct drm_connector_hdmi_init_frl_limits_case
-+drm_connector_hdmi_init_frl_limits_invalid_tests[] = {
-+	{ "rate-limit-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS - 1, HDMI_2_1_FRL_LANE_COUNT_MIN },
-+	{ "lanes-limit-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS, HDMI_2_1_FRL_LANE_COUNT_MIN - 1 },
-+	{ "both-limits-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS - 1, HDMI_2_1_FRL_LANE_COUNT_MIN - 1 },
-+	{ "rate-limit-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS + 1, HDMI_2_1_FRL_LANE_COUNT_MAX },
-+	{ "lanes-limit-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS, HDMI_2_1_FRL_LANE_COUNT_MAX + 1 },
-+	{ "both-limits-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS + 1, HDMI_2_1_FRL_LANE_COUNT_MAX + 1 },
-+	/* 3 Gbps per lane is only valid with 3 lanes */
-+	{ "invalid-combination", 3, 4 },
-+	{ "rate-not-in-spec", 5, 4 },
-+	/* Inferred 12 Gbps per lane is only valid with 4 lanes */
-+	{ "lanes-override-invalid-combination", 0, 3 },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_limits_desc(const struct drm_connector_hdmi_init_frl_limits_case *t,
-+					char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_limits_invalid,
-+		  drm_connector_hdmi_init_frl_limits_invalid_tests,
-+		  drm_connector_hdmi_init_frl_limits_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * succeeds when a maximum TxFFE level is paired with the callback used to
-+ * apply it.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_valid(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_ffe_level = HDMI_2_1_FRL_FFE_LEVEL_MAX;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * fails when a maximum TxFFE level is provided without the callback used to
-+ * apply it.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_no_callback(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_ffe_level = 3;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * fails when the TxFFE callback is provided with an invalid level.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_above_max(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_ffe_level = HDMI_2_1_FRL_FFE_LEVEL_MAX + 1;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+struct drm_connector_hdmi_init_frl_pre21_case {
-+	const char *desc;
-+	u8 max_rate_per_lane;
-+	u8 max_lanes;
-+	u8 max_ffe_level;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.1
-+ * support fails when FRL rate/lane limits or a maximum TxFFE level are
-+ * provided.
-+ */
-+static void drm_test_connector_hdmi_init_frl_pre_hdmi21(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_frl_pre21_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = params->max_rate_per_lane;
-+	priv->hdmi_funcs.supported_frl_lanes = params->max_lanes;
-+	priv->hdmi_funcs.supported_ffe_level = params->max_ffe_level;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+static const struct drm_connector_hdmi_init_frl_pre21_case
-+drm_connector_hdmi_init_frl_pre_hdmi21_tests[] = {
-+	{ "rate-limit", HDMI_2_1_FRL_LANE_RATE_MIN_GBPS, 0, 0 },
-+	{ "lanes-limit", 0, HDMI_2_1_FRL_LANE_COUNT_MIN, 0 },
-+	{ "ffe-level", 0, 0, HDMI_2_1_FRL_FFE_LEVEL_MAX },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_pre_hdmi21_desc(const struct drm_connector_hdmi_init_frl_pre21_case *t,
-+					    char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_pre_hdmi21,
-+		  drm_connector_hdmi_init_frl_pre_hdmi21_tests,
-+		  drm_connector_hdmi_init_frl_pre_hdmi21_desc);
-+
- static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
-@@ -1641,6 +1993,19 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_cb_ignored),
- 	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_scrambler_missing_cb,
- 			 drm_connector_hdmi_init_scrambler_missing_cb_gen_params),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_valid,
-+			 drm_connector_hdmi_init_frl_valid_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_unsupported),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_missing_callback,
-+			 drm_connector_hdmi_init_frl_missing_callback_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_limits_override),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_limits_invalid,
-+			 drm_connector_hdmi_init_frl_limits_invalid_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_valid),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_no_callback),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_above_max),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_pre_hdmi21,
-+			 drm_connector_hdmi_init_frl_pre_hdmi21_gen_params),
- 	{ }
+diff --git a/include/drm/bridge/dw_hdmi_qp.h b/include/drm/bridge/dw_hdmi_qp.h
+index a8173257f9c0..dc301e00a964 100644
+--- a/include/drm/bridge/dw_hdmi_qp.h
++++ b/include/drm/bridge/dw_hdmi_qp.h
+@@ -21,6 +21,8 @@ struct dw_hdmi_qp_phy_ops {
+ 	void (*enable_hpd)(struct dw_hdmi_qp *hdmi, void *data);
+ 	void (*disable_hpd)(struct dw_hdmi_qp *hdmi, void *data);
+ 	int (*set_frl_rate)(struct dw_hdmi_qp *hdmi, void *data, u8 rate_per_lane, u8 lanes);
++	/* Optional, required for TxFFE level control during FRL training */
++	int (*set_ffe_level)(struct dw_hdmi_qp *hdmi, void *data, u8 ffe_level);
  };
  
+ struct dw_hdmi_qp_plat_data {
+@@ -36,6 +38,8 @@ struct dw_hdmi_qp_plat_data {
+ 	/* FRL limits */
+ 	u8 max_frl_rate_per_lane;
+ 	u8 max_frl_lanes;
++	/* Max TxFFE level (0..3), requires phy_ops->set_ffe_level() */
++	u8 max_ffe_level;
+ };
+ 
+ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
 
 -- 
 2.56.0
