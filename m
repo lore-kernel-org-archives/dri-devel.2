@@ -2,72 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156BF606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:16:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE36606A339
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouUIkTHY
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=sY8xuyVs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 793ED10E72D;
-	Wed, 23 Dec 2026 08:16:05 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A36710E72D
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:15:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C496841356;
- Wed, 23 Dec 2026 08:15:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5FB1F000D9;
- Wed, 23 Dec 2026 08:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798013758;
- bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=ouUIkTHY9ofdUR8B0dWXsX/ztagfjnvsXveWjiL12LtbcIzuhDXe/zuDE9RjM6SyD
- UvEZMwiHEcdUaqQ4M5R8G2Y8PtojzU6MZ+T9+RWlsVcZFhQ8c1HSAwqqxu+08F1aln
- NzvmKCNfFhMnAyoRRoxHWkZsQ9hY4xRMU2J41FXGw27vcO2YT5NYI9SLXVQdJiedrF
- js4odVgO+K+pE/4FZ9BoZ8l4EIK1PxGE3Xl73wF95P2HBDZ9jaV8thE4pRmmMSRBKC
- zyH0y3614iF8IGYpqC5mZC4va7DDJP8gpdUz1M7r4rZpuSQuX0mA0YP3mnXh64plfs
- 2+1YZTHiO1Mbw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev, Marc Zyngier <maz@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
- media-ci@linuxtv.org
-Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-In-Reply-To: <sashiko-outbox-274546@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-21-aneesh.kumar@kernel.org>
- <sashiko-outbox-274546@kernel.org>
-Date: Wed, 23 Dec 2026 13:45:45 +0530
-Message-ID: <yq5acxqsl8em.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2CD5510EA79;
+	Wed, 23 Dec 2026 08:16:35 +0000 (UTC)
+Received: from mta0.migadu.com (out-112.mta0.migadu.com [91.218.175.112])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16D5310EDFF
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:16:28 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=vxPTyW9rmZ/c6RjE7HBAtDKq0o9/3r/GDng6mIKZ6SQ=; 
+ c=simple/simple; d=cwooper.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798013787; v=1; x=1798618587;
+ b=sY8xuyVsa//B7pnSbkr7KADtQoxgquK39ixp6vVnPzAbGrlJYl5pvqVnc387l5cHWRIoXLs9
+ Kmj20ceacuDgYQRUbk9QzeUjlXmRQz1D08fOOcyIhUjBFr8UjvjwALGKJUQ1UgbktRBiTY2/ZK0
+ qE+O3LD/FgfK0/s8864xFfk3NowLCiMZYtuZxMPQdALJKnh6H5zFsn0neE5JfDOzWiJaWY+NVJU
+ P9OR+31x4c/b7oBzw28hKXyiwi0Xa4d7VLdAW0Rc/RSmDfbCXg66EJH+Q2FleuxYr033GmRA376
+ 5HOuB6hGaTvEUppdQ0hmLEXkeB1NiI3DXU5sCdf1hhuLQ==
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id e10d9fc6f9064b7b;
+ Wed, 23 Dec 2026 08:16:24 +0000
+X-Mizu-Trace-ID: e10d9fc6f9064b7b
+X-Migadu-Flow: FLOW_OUT
+From: Cooper Morgan <ext-github@cwooper.dev>
+To: amd-gfx@lists.freedesktop.org
+Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Wayne Lin <wayne.lin@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+ Jun Lei <jun.lei@amd.com>, Dillon Varone <dillon.varone@amd.com>,
+ Nicolas da Luz Duque <nicolas@daluzduque.be>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/amd/display: Remove phantom streams that have no plane
+Date: Wed, 23 Dec 2026 00:16:12 -0800
+Message-ID: <20261223081613.3010603-1-ext-github@cwooper.dev>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,77 +57,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sashiko-bot@kernel.org writes:
+When the phantom plane allocation fails in
+dml21_handle_phantom_streams_planes(), the phantom stream has already
+been added to the state and stays there without a plane.
+dc_state_remove_phantom_streams_and_planes() skips pipes that have no
+plane, so it never removes that stream. The next validation maps it as an
+ordinary stream, and dml21_program_dc_pipe() then copies from its phantom
+pipe_regs, which are NULL:
 
+  amdgpu 0000:03:00.0: [drm] *ERROR* Failed to allocate phantom plane.
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  RIP: 0010:memcpy+0xc/0x30
+  Call Trace:
+   dml21_program_dc_pipe+0x1e6/0x300 [amdgpu]
+   dml21_calculate_rq_and_dlg_params.isra.0+0x1f2/0x8e0 [amdgpu]
+   dml21_mode_check_and_programming+0x206/0x270 [amdgpu]
+   dcn401_validate_bandwidth+0xca/0x230 [amdgpu]
 
- [ ... 142 lines skipped ... ] 
+This became common in 7.3.9, where commit 693c2e04e3f1 ("mm: kvmalloc:
+Bail if called with soft or hard IRQs disabled") stops the 336 KiB
+allocation from falling back to vmalloc inside DC_FP_START().
 
->
->> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
->>  
->>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
->>  {
->> -	struct page *prop_page;
->> +	void *addr;
->>  
->> -	prop_page = its_alloc_pages(gfp_flags,
->> -				    get_order(LPI_PROPBASE_SZ));
->> -	if (!prop_page)
->> +	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
->> +	if (!addr)
->>  		return NULL;
->>  
->> -	gic_reset_prop_table(page_address(prop_page));
->> +	gic_reset_prop_table(addr);
->>  
->> -	return prop_page;
->> +	return virt_to_page(addr);
->>  }
->
-> [Severity: Medium]
-> Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
-> cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
-> and LPI_PENDBASE_SZ?
->
-> alloc_cc_shared_node() rounds up and shares a full sharing granule, which
-> can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
-> the unreserved tail pages of those granules can be handed out as normal
-> private RAM while the granule remains shared with the untrusted host.
->
+Drop the plane check, so that phantom streams are removed whether or not
+they have a plane.
 
-I can use page_size() here so the EFI reservation covers the full
-backing allocation, including any rounding by the shared-memory
-allocator.
+Tested on an RX 9070 XT by splitting every free order-7 block so that the
+allocation fails, then switching the refresh rate. 7.3.9 panics on the
+first switch. With this change it kept running through 24 failed
+allocations in a minute.
 
-Marc, would you prefer this as a separate patch, or folded into the
-patch introducing shared allocations for these tables?
+Fixes: 012a04b1d6af ("drm/amd/display: Refactor phantom resource allocation")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+Suggested-by: Nicolas da Luz Duque <nicolas@daluzduque.be>
+Cc: stable@vger.kernel.org
+Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
+---
 
+Notes:
+    I used Claude to help track this down, and to write the patch and the
+    module that forces the failure. I ran all the tests on my own RX 9070 XT.
+    The module is attached to the issue above if you want to reproduce it.
 
-modified    drivers/irqchip/irq-gic-v3-its.c
-@@ -2328,7 +2328,7 @@ static int __init its_setup_lpi_prop_table(void)
- 		gic_rdists->prop_table_pa = page_to_phys(page);
- 		gic_rdists->prop_table_va = page_address(page);
- 		WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
--					  LPI_PROPBASE_SZ));
-+					 page_size(page)));
- 	}
+ drivers/gpu/drm/amd/display/dc/core/dc_state.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_state.c b/drivers/gpu/drm/amd/display/dc/core/dc_state.c
+index 7eadf802c3e9..f045667aa7de 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_state.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_state.c
+@@ -1002,7 +1002,7 @@ bool dc_state_remove_phantom_streams_and_planes(
+ 	for (i = 0; i < dc->res_pool->pipe_count; i++) {
+ 		struct pipe_ctx *pipe = &state->res_ctx.pipe_ctx[i];
  
- 	pr_info("GICv3: using LPI property table @%pa\n",
-@@ -5471,7 +5471,8 @@ static int its_cpu_memreserve_lpi(unsigned int cpu)
- 		gic_data_rdist()->pend_page = NULL;
- 	} else {
- 		phys_addr_t paddr = page_to_phys(pend_page);
--		WARN_ON(gic_reserve_range(paddr, LPI_PENDBASE_SZ));
-+
-+		WARN_ON(gic_reserve_range(paddr, page_size(pend_page)));
- 	}
+-		if (pipe->plane_state && pipe->stream && dc_state_get_pipe_subvp_type(state, pipe) == SUBVP_PHANTOM) {
++		if (pipe->stream && dc_state_get_pipe_subvp_type(state, pipe) == SUBVP_PHANTOM) {
+ 			phantom_stream = pipe->stream;
  
- out:
+ 			dc_state_rem_all_phantom_planes_for_stream(dc, phantom_stream, state, false);
+-- 
+2.56.1
 
