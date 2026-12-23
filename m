@@ -2,61 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52F9606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E98606A339
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VeYP39p7
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ivPIEaEo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3473210F126;
-	Wed, 23 Dec 2026 02:07:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 93FAE10EAB3;
- Wed, 23 Dec 2026 02:07:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797991667; x=1829527667;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=9FRybqZ9yDJyMXOdxZePF7VyXKbgGN/i4jaXlR6Plxo=;
- b=VeYP39p7JCeoOj1LdREKh9tIXO6EqhwgEwawGC2iocxaUD9hW535I4kU
- gKDWYZlZ8GXMigqcrNLT57BObT7iO+9QpLEx4mGiKW8z4IOA94zYoRpZA
- svEAjPTumxLPXvbOjoUhvQHDgEav3Duzu9ZkFK0Wn2RcC2JW59EV0IrpS
- Zxs8HOPDhLy62N/cOu69hEURsqtaDBu1nwH/KjksVex0d4sUnDxh1WFJL
- z8WYpR6rYzH1mGrubv3MdyGeTDAk1fCpfrcq/K/cf6jfUyiHwt/6jyX3T
- KcnWpAzumgiMab/x6W5qeFWiKN9uqmyHboIzPqn4aU31cCoPmB5uoOlzX w==;
-X-CSE-ConnectionGUID: Rz3E9yTESTeDqIDchaM4OA==
-X-CSE-MsgGUID: J0ffwO1URduC+PrULYlI+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7022530"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7022530"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 18:07:46 -0800
-X-CSE-ConnectionGUID: YO82w9I1SumVmbXoFtAsCw==
-X-CSE-MsgGUID: pmeinRhIQBSi8W0+sH83gQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19890605"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 18:07:43 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
- rodrigo.vivi@intel.com, airlied@gmail.com, simona@ffwll.ch,
- arvind.yadav@intel.com, himal.prasad.ghimiray@intel.com,
- Baoli Zhang <baoli.zhang@linux.intel.com>, stable@vger.kernel.org
-Subject: [PATCH v2 2/2] drm/xe: Leave a remap remnant without pages
- invalidated on a fault-mode VM
-Date: Wed, 23 Dec 2026 10:07:24 +0800
-Message-ID: <20261223020724.3967107-3-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
-References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id F091810E4EE;
+	Wed, 23 Dec 2026 02:14:37 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1258610E4EE
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:14:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797992070;
+ bh=uwwFF0uPHlFVxKD94CegIB2Fv4yM4+s1H3BcEbYdQqc=;
+ h=From:Subject:Date:To:Cc:From;
+ b=ivPIEaEoMH4uSOiNVkvayzb7A+jknEgIamM95NhWPusuyD98n7U6qiZqWc6u1uDpL
+ OrXnaBc068IsApizotlNCe25bdBKCSqJ+ywkzxxpBSH4x1W0ltkyq6DzFAlJpJe4gX
+ qaxrFUr4BpZ/obX9ISxkCsButODt5EphngJpiwLZqT/Bj7pF1MuoDQebQ03zUucHZr
+ Hm4toE9dq8Qg3RcYxZStBoCUo4UeuEoGxo5MTu3x7o3KGFERa7voCK5xaL8eyaq5ec
+ w/vgzspJDr1rjsgvfE6v8NZqc0JZs45QSyG6FhDwLaT+wl/mgTsXt4D21arpnD+l9j
+ j1oQ9etHbXPyw==
+Received: from localhost (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 586FC17E0E33;
+ Wed, 23 Dec 2026 03:14:30 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
+ coverage
+Date: Wed, 23 Dec 2026 04:14:13 +0200
+Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43R207DMAwA0F+p8kwg196e+A/EQy4eDWrakbTV0
+ LR/x22FhtAmeLFiyTm27DPJkAJk0hZnkmAJOYwDJvqhIK4zwxvQ4DEngomSc66oT5G6cRho52O
+ grgczzEfqG98oV3PvwBL8e0xwCKfNfXnd8zzbd3DTiq0VXcjTmD63xgtf6/7qsXDKqGBQGymNE
+ HX57Ma+N3ZM5tGNkax9FnGVMNyTBErWVF4KrRkYdUuSPyRe3ZMkShJqWXshJLfilqT+JSmUVNU
+ o7eWhtBX/LV32NSb4mPFK077b65HaYl8fU7ubnXcYkomWbqeglWZaaSNkyWSLK0fPmgw4S4xha
+ ot1rhiye/p+0AFOEza+fAE545h2JgIAAA==
+X-Change-ID: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,94 +65,153 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a fault-mode VM, unbind part of a DONTNEED VMA whose BO the shrinker
-moved to XE_PL_SYSTEM, madvise the remaining VMAs WILLNEED, and access
-them from the GPU. With the previous patch applied, the access never
-completes: the GPU keeps faulting on the same addresses, about 290k page
-faults in 5 seconds in testing.
+This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
+DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
+and extend the KUnit coverage of the HDMI connector, bridge and
+probe-helper code.
 
-The partial unbind is a remap. It binds the new prev and next VMAs
-without validating the BO, and as the BO has no pages they get cleared
-PTEs, or scratch PTEs on a scratch VM. bind_op_commit() still clears
-their tile_invalidated bits, so they look mapped. When the GPU faults on
-them, xe_pagefault_handle_vma() sees a valid mapping and returns without
-validating the BO, and the access faults again.
+Please note that a few unit tests are expected to fail until the
+following commits from drm-misc-fixes land in drm-misc-next:
 
-Fix it by binding such remnants with invalidate_on_bind on a fault-mode
-VM, the same way as a MAP that isn't bound immediately. Their PTEs are
-cleared and they stay invalidated, so the first GPU access faults the BO
-back in, or gets scratch PTEs on a scratch VM while the BO is still
-DONTNEED.
+- 59d532e39ea7 ("drm/display: hdmi: Use committed state to decide on SCDC resync")
+- b4146c6155b1 ("drm/display: hdmi: Reset sink scrambling on non-scrambled modesets")
 
-Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+For now I added them as a dependency in b4 to help with Sashiko's review.
+
+[1] https://lore.kernel.org/all/20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/xe/xe_pt.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+Changes in v5:
+- Rebased onto the most recent drm-misc-next and dropped the already
+  merged patches, while fixing some conflicts on the remaining ones
+- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage" to
+  check the SCDC work got armed via the cancel_delayed_work_sync()
+  result instead of flush_delayed_work(), which could miss a re-armed
+  work and forced an extra run masking the initial sink setup (Sashiko)
+- Modelled an active scrambling setup via SCDC_TMDS_CONFIG_SCRAMBLED,
+  i.e. including the TMDS bit clock ratio required by VIC 97, in patch
+  "drm/tests: hdmi: Verify SCDC resync on hotplug" (Sashiko)
+- Link to v4: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com
 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 8dd3d306ba764..6b793eece3542 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -2142,6 +2142,17 @@ static int vma_reserve_fences(struct xe_device *xe, struct xe_vma *vma)
- 	return 0;
- }
- 
-+/*
-+ * A remap remnant whose BO has no pages to map gets no valid PTEs. On a
-+ * fault-mode VM, bind it cleared and leave it invalidated, as a MAP that
-+ * isn't bound immediately: else the page fault handler takes the remnant for
-+ * mapped and never faults the BO back in.
-+ */
-+static bool remap_invalidate_on_bind(struct xe_vm *vm, struct xe_vma *vma)
-+{
-+	return xe_vm_in_fault_mode(vm) && xe_bo_is_no_dma(xe_vma_bo(vma));
-+}
-+
- static int bind_op_prepare(struct xe_vm *vm, struct xe_tile *tile,
- 			   struct xe_vm_pgtable_update_ops *pt_update_ops,
- 			   struct xe_vma *vma, bool invalidate_on_bind)
-@@ -2409,12 +2420,14 @@ static int op_prepare(struct xe_vm *vm,
- 
- 		if (!err && op->remap.prev && !op->remap.skip_prev) {
- 			err = bind_op_prepare(vm, tile, pt_update_ops,
--					      op->remap.prev, false);
-+					      op->remap.prev,
-+					      remap_invalidate_on_bind(vm, op->remap.prev));
- 			vops->flags |= XE_VMA_OPS_FLAG_WAIT_VM_BOOKKEEP;
- 		}
- 		if (!err && op->remap.next && !op->remap.skip_next) {
- 			err = bind_op_prepare(vm, tile, pt_update_ops,
--					      op->remap.next, false);
-+					      op->remap.next,
-+					      remap_invalidate_on_bind(vm, op->remap.next));
- 			vops->flags |= XE_VMA_OPS_FLAG_WAIT_VM_BOOKKEEP;
- 		}
- 		break;
-@@ -2694,10 +2707,12 @@ static void op_commit(struct xe_vm *vm, struct xe_vma_op *op,
- 
- 		if (op->remap.prev && !op->remap.skip_prev)
- 			bind_op_commit(vm, op->remap.prev, fences, fence_count,
--				       usage, tile_mask, false);
-+				       usage, tile_mask,
-+				       remap_invalidate_on_bind(vm, op->remap.prev));
- 		if (op->remap.next && !op->remap.skip_next)
- 			bind_op_commit(vm, op->remap.next, fences, fence_count,
--				       usage, tile_mask, false);
-+				       usage, tile_mask,
-+				       remap_invalidate_on_bind(vm, op->remap.next));
- 		break;
- 	}
- 	case DRM_GPUVA_OP_UNMAP:
--- 
-2.43.0
+Changes in v4:
+- Collected R-b and A-b tags from Luca
+- Corrected the helper name in "drm/connector: Remove
+  drmm_connector_hdmi_ini2()" commit message (Sashiko)
+- Referred to YCbCr 4:2:0 Capability Map Data Block instead of Video
+  Data Block in "drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
+  EDID" commit message (Sashiko)
+- Addressed Sashiko findings in "drm/tests: edid: Add 4K@60Hz EDID with
+  600MHz TMDS":
+  * Kept HDMI 1.4b VSDB Max_TMDS_Clock at 340 MHz, as required by spec
+  * Updated commit message to reflect the actual delta from the parent
+    EDID
+- Partially handled Sashiko report on "drm/tests: hdmi: Add HDMI 2.0
+  scrambling helpers coverage"
+  * Used .xfer instead of the deprecated .master_xfer in fake DDC algos
+  * Registered the fake DDC adapter only when a DDC algo is provided
+  * Replaced racy work_busy() checks with flush_delayed_work() and
+    stopped the SCDC work before inspecting the fake sink registers
+- Fixed Sashiko findings in "drm/tests: probe-helper: Add .force_ctx()
+  callback coverage"
+  * Handled -EDEADLK injected by CONFIG_DEBUG_WW_MUTEX_SLOWPATH in the
+    contender kthread
+  * Collected the contender result and wait for its exit via
+    kthread_stop_put(), to avoid UAF on timeout, module text UAF on exit
+    and a data race on the shared result field
+- Link to v3: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com
+
+Changes in v3:
+- Dropped patch "drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs" (Maxime)
+- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage"
+  * Moved fake DDC adapter registration to a dedicated function and
+    called it unconditionally in __connector_hdmi_init()
+  * Replaced dummy accept_scrambler_{enable,disable}() callbacks with
+    count_scrambler_{enable,disable}()
+  * Reused connector states in test cases instead of creating new ones
+  * Created dedicated set of functions to avoid modifying input data,
+    including an alternative DDC algorithm where .master_xfer() is
+    always failing
+- Reworked sync_scdc_test_init() helper in "drm/tests: hdmi: Verify SCDC
+  resync on hotplug") to make use of the alternative DDC algo for
+  testing the IO error conditions
+- Added the aforementioned patches required for the KUnit runtime as b4
+  dependencies to help with Sashiko's review
+- Rebased onto the most recent drm-misc-next
+- Link to v2: https://patch.msgid.link/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com
+
+Changes in v2:
+- Collected R-b and A-b trailers from Maxime
+- Pointed the Fixes tag in "video/hdmi: Copy SPD vendor/product with
+  strtomem_pad()" to the actual commit introducing the unbounded
+  strlen() calls (Sashiko)
+- Reworked "drm/display: hdmi-state-helper: Reject connectors lacking
+  HDMI funcs" to bail out in hdmi_compute_format_bpc() instead of
+  drm_atomic_helper_connector_hdmi_check() (Maxime)
+- Rebased series onto latest drm-misc-next; note the two fixes from
+  drm-misc-fixes still didn't show up, so Sashiko will continue to
+  complain about a few unit tests in the last patches
+- Link to v1: https://patch.msgid.link/20261114-drm-conn-hdmi-cleanup-v1-0-20e8a33a2286@collabora.com
+
+Changes since [1]:
+- Added new patch 'drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs'
+- Split 'video/hdmi: Define SPD InfoFrame field lengths and use
+  strtomem_pad()' into
+  * Copy SPD vendor/product with strtomem_pad()
+  * Define SPD InfoFrame vendor/product field lengths
+- Fixed comment block in drmm_connector_hdmi_init()
+- Dropped the now redundant !connector->hdmi.funcs check in
+  'drm/connector: Drop redundant hdmi supported_formats field'
+- Updated some of the existing test cases
+  * connector: test NULL hdmi_funcs rejection, max_tmds_char_rate
+    inference for all HDMI versions, HDMI 2.0 rate capping, and
+    scrambler callbacks being ignored below HDMI 2.0
+  * hdmi_state_helper: verify the scrambling decision accounts for
+    output format and bpc, and gets cleared when switching to a low TMDS
+    rate mode
+  * SPD InfoFrame: also check the packed buffer handed over to
+    .write_infoframe(), and drop the redundant atomic check that
+    triggered drm_WARN_ON(state->checked)
+- New patch adding HDMI 2.0 scrambling helpers coverage, using a fake
+  SCDC sink on the DDC bus: drm_hdmi_mode_needs_scrambling(),
+  drm_connector_hdmi_{enable,disable}_scrambling() including error paths
+  and rollback, and the SCDC status monitoring work
+- New patch adding SCDC resync on hotplug coverage, i.e.
+  drm_connector_hdmi_sync_scdc() via the hotplug and .force_ctx()
+  helpers
+- New patch adding probe helper .force_ctx() coverage, including the
+  -EDEADLK backoff and retry path
+- New patch adding HDMI 2.0 bridge connector coverage: scrambler
+  callback forwarding, missing ops rejection, and version and max TMDS
+  character rate propagation
+
+---
+Cristian Ciocaltea (5):
+      drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
+      drm/tests: hdmi: Verify SCDC resync on hotplug
+      drm/tests: bridge: Set supported HDMI version
+      drm/tests: bridge: Add HDMI 2.0 bridge connector coverage
+      drm/tests: probe-helper: Add .force_ctx() callback coverage
+
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  185 +++-
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 1030 +++++++++++++++++++-
+ drivers/gpu/drm/tests/drm_probe_helper_test.c      |  310 ++++++
+ 3 files changed, 1516 insertions(+), 9 deletions(-)
+---
+base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
+prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
+prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
+prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
 
