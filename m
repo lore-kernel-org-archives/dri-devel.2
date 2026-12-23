@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFD360A5BC9
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE32606A33C
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VzHGW7BH
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Px2lj0BV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2FFF810F605;
-	Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F12B10EA59;
+	Wed, 23 Dec 2026 12:39:02 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1E4110EA59
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A7D6810F116
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029523;
- bh=AAylQJoH9tDtoz7C/4oBD8p7lq92erfU+KsgmQfDA6g=;
+ s=mail; t=1798029534;
+ bh=bfyQPc5SDI6J4AnauFhmsTog57mVhjBsBTD4vAbZpFw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=VzHGW7BHX7Y9y3OmU9h1gAeKbg1LVrDKJMpE+9Sd+R3XFgRRmEW7Ktza7oBcTaiyZ
- kirQ52JUy02yrpXnl21VwoKOeLyIsN7cOoimkEHtrCOAVxJhHRPVKWuH9M3NytRqBb
- CkHw0Mqr1bJ6fzkeDJ/s0JhKULesfkp6Uzv0Gz5h7w6PszHQleomMk6XC3DBfB6XO2
- 57tm7OcnvOSp8T7/3/PjghdzcDO3jjm2rxyuYzipP7U6ZCeutcQ+0mssOtf5wU4e3u
- cRtgg4+JrnPTQbxbGcGxj/vZ8b5pKUjyRWKKQeU3o2GCJHpPlznRHNtWkGEptDCm3C
- op6GOEa7ck6Kw==
+ b=Px2lj0BVxYWhQR/EIweTXOGvPSQXGrz6QNvsfLs8EgACD/15UnpmlLY5kUlgPA9c0
+ /bDvwMJUv9iIW5xnRSIk0J8Whblk9gR1nTQZMWe2ThtYIqoZJpe5Y54wMDIvgzf+xS
+ uJYvKMqVUXWLJ1twNTo1/4wFxu0ElZUWoQ5pdosUQ/zlVw8kpgZH1gXjKT+rRbw4+k
+ ADqTCuwpbNHnUC5xzW0cTwDDBhatVvhfjR6Zeqj/P96O0AR0gaNyZy8tEb6en+9pc0
+ AgpUEngmPk7mhvNys0UC3PLWjxvziCbxVECTldP9iHCy1VmmzPGPFz+UZIt8Pa6d1V
+ fmdBsgmDgk0Dg==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id CCA0717E05BD;
- Wed, 23 Dec 2026 13:38:42 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id E8FF117E3CBB;
+ Wed, 23 Dec 2026 13:38:53 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:29 +0200
-Subject: [PATCH 01/27] video/hdmi: Add HDMI 2.1+ FRL constants and helpers
+Date: Wed, 23 Dec 2026 14:38:44 +0200
+Subject: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-1-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -74,245 +74,243 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define the HDMI 2.1 and 2.2 FRL lane rate, lane count and TxFFE level
-limits, along with helpers returning the max lane rate and count for a
-given HDMI version.
+Enable HDMI 2.1 FRL mode in the Rockchip platform glue driver for the
+DesignWare HDMI QP controller:
 
-Since the spec only permits a fixed set of rate/lane pairs (3G x3,
-6G x3, and 6/8/10/12/16/20/24G x4), add a table enumerating them and
-the following helpers built on top of it:
+- Switch PHY mode selection to use phy_set_mode_ext() with
+  PHY_HDMI_MODE_FRL or PHY_HDMI_MODE_TMDS depending on the active link
+  operation mode, tracked via the frl_enabled flag in the CRTC state.
 
-- hdmi_is_valid_frl_config() to validate a rate/lane pair
-- hdmi_frl_config_from_bandwidth() to decompose a total bandwidth into
-  its rate/lane pair
-- hdmi_frl_bandwidth_range_from_clock() to find the minimum and maximum
-  FRL bandwidth able to carry a mode within the source/sink limits
+- Drive the frl_enable GPIO and set the HDMI 2.1 mode bit in the
+  relevant GRF SoC control registers to reflect the active link mode.
 
-The latter estimates the required bandwidth as the TMDS character rate
-multiplied by 24 bits and the 16b/18b encoding overhead.
+- Implement .set_frl_rate() to allow the bridge's FLT state machine to
+  reconfigure the PHY to a lower FRL rate during training fallback.
+
+- Provide the FRL rate limits at bind time, capping RK3588 at 10 Gbps
+  per lane due to a known flicker issue at higher rates.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/video/hdmi.c | 140 +++++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/hdmi.h |  54 ++++++++++++++++++++
- 2 files changed, 194 insertions(+)
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 101 +++++++++++++++++++++----
+ 1 file changed, 86 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index 7eeadac2de69..55036b6870eb 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -32,6 +32,146 @@
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 166cb1b2f845..bee257d89a7a 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ /*
+  * Copyright (c) 2021-2022 Rockchip Electronics Co., Ltd.
+- * Copyright (c) 2024 Collabora Ltd.
++ * Copyright (c) 2024-2026 Collabora Ltd.
+  *
+  * Author: Algea Cao <algea.cao@rock-chips.com>
+  * Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+@@ -60,6 +60,7 @@
+ #define RK3588_HDMI0_HPD_INT_CLR	BIT(12)
+ #define RK3588_HDMI1_HPD_INT_MSK	BIT(15)
+ #define RK3588_HDMI1_HPD_INT_CLR	BIT(14)
++
+ #define RK3588_GRF_SOC_CON7		0x031c
+ #define RK3588_HPD_HDMI0_IO_EN_MASK	BIT(12)
+ #define RK3588_HPD_HDMI1_IO_EN_MASK	BIT(13)
+@@ -68,7 +69,11 @@
+ #define RK3588_HDMI0_OHPD_INT		BIT(17)
+ #define RK3588_HDMI1_LEVEL_INT		BIT(24)
+ #define RK3588_HDMI1_OHPD_INT		BIT(25)
++
+ #define RK3588_GRF_VO1_CON3		0x000c
++#define RK3588_GRF_VO1_CON4		0x0010
++#define RK3588_HDMI21_MASK		BIT(0)
++
+ #define RK3588_GRF_VO1_CON6		0x0018
+ #define RK3588_COLOR_DEPTH_MASK		GENMASK(7, 4)
+ #define RK3588_8BPC			0x0
+@@ -78,6 +83,8 @@
+ #define RK3588_SDAIN_MASK		BIT(10)
+ #define RK3588_MODE_MASK		BIT(11)
+ #define RK3588_I2S_SEL_MASK		BIT(13)
++
++#define RK3588_GRF_VO1_CON7		0x001c
+ #define RK3588_GRF_VO1_CON9		0x0024
+ #define RK3588_HDMI0_GRANT_SEL		BIT(10)
+ #define RK3588_HDMI1_GRANT_SEL		BIT(12)
+@@ -152,10 +159,18 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
+ {
+ 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
+ 	struct drm_crtc *crtc = encoder->crtc;
++	struct drm_connector_state *conn_state;
+ 	struct drm_crtc_state *crtc_state;
++	struct drm_connector *connector;
++	struct rockchip_crtc_state *rks;
  
- #define hdmi_log(fmt, ...) dev_printk(level, dev, fmt, ##__VA_ARGS__)
+-	/* Unconditionally switch to TMDS as FRL is not yet supported */
+-	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, 0);
++	connector = drm_atomic_get_new_connector_for_encoder(state, encoder);
++	if (WARN_ON(!connector))
++		return;
++
++	conn_state = drm_atomic_get_new_connector_state(state, connector);
++	if (WARN_ON(!conn_state))
++		return;
  
-+/*
-+ * Valid HDMI 2.1+ FRL configurations, ordered by increasing total bandwidth
-+ * (rate_per_lane * lanes).  hdmi_frl_bandwidth_range_from_clock() relies on
-+ * this ordering.
-+ */
-+static const struct hdmi_frl_config {
-+	u8 rate_per_lane;
-+	u8 lanes;
-+} hdmi_frl_configs[] = {
-+	{  3, 3 },
-+	{  6, 3 },
-+	{  6, 4 },
-+	{  8, 4 },
-+	{ 10, 4 },
-+	{ 12, 4 },
-+	{ 16, 4 },
-+	{ 20, 4 },
-+	{ 24, 4 },
-+};
+ 	if (!crtc)
+ 		return;
+@@ -164,8 +179,17 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
+ 	if (!crtc_state)
+ 		return;
+ 
++	rks = to_rockchip_crtc_state(crtc_state);
 +
-+/**
-+ * hdmi_is_valid_frl_config() - Check if the FRL lane rate/count combination
-+ *                              is valid per the HDMI 2.1+ spec
-+ * @rate_per_lane: Per-lane rate, in Gbps
-+ * @lanes: Number of FRL lanes
-+ *
-+ * Returns: true if the rate_per_lane/lanes pair is a valid HDMI 2.1+ FRL
-+ * configuration, false otherwise.
-+ */
-+bool hdmi_is_valid_frl_config(u8 rate_per_lane, u8 lanes)
-+{
-+	int i;
++	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, rks->frl_enabled);
 +
-+	for (i = 0; i < ARRAY_SIZE(hdmi_frl_configs); i++) {
-+		if (hdmi_frl_configs[i].rate_per_lane == rate_per_lane &&
-+		    hdmi_frl_configs[i].lanes == lanes)
-+			return true;
+ 	if (hdmi->ctrl_ops->enc_init)
+-		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
++		hdmi->ctrl_ops->enc_init(hdmi, rks);
++
++	dev_dbg(hdmi->dev, "%s port=%d tmds=%llu frl=%ux%u bpc=%u\n",
++		__func__, hdmi->port_id, conn_state->hdmi.tmds_char_rate,
++		conn_state->hdmi.frl_rate_per_lane, conn_state->hdmi.frl_lanes,
++		conn_state->hdmi.output_bpc);
+ }
+ 
+ /**
+@@ -225,6 +249,7 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
+ 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
+ 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
+ 	union phy_configure_opts phy_cfg = {};
++	enum phy_hdmi_mode mode;
+ 	int ingest_fmt;
+ 	int ret;
+ 
+@@ -256,20 +281,37 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
+ 		return -EINVAL;
+ 	}
+ 
+-	phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+-	phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
+-
+-	ret = phy_configure(hdmi->phy, &phy_cfg);
+-	if (!ret) {
+-		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+-		s->output_type = DRM_MODE_CONNECTOR_HDMIA;
+-		s->output_bpc = conn_state->hdmi.output_bpc;
+-		s->bus_format = ingest_fmt;
++	if (conn_state->hdmi.frl_rate_per_lane) {
++		s->frl_enabled = true;
++		mode = PHY_HDMI_MODE_FRL;
++		phy_cfg.hdmi.frl.rate_per_lane = conn_state->hdmi.frl_rate_per_lane;
++		phy_cfg.hdmi.frl.lanes = conn_state->hdmi.frl_lanes;
+ 	} else {
+-		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
++		s->frl_enabled = false;
++		mode = PHY_HDMI_MODE_TMDS;
++		phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
++		phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
+ 	}
+ 
+-	return ret;
++	ret = phy_set_mode_ext(hdmi->phy, PHY_MODE_HDMI, mode);
++	if (ret) {
++		dev_err(hdmi->dev, "Failed to switch phy mode: %d\n", ret);
++		return ret;
 +	}
 +
-+	return false;
-+}
-+EXPORT_SYMBOL(hdmi_is_valid_frl_config);
-+
-+/**
-+ * hdmi_frl_config_from_bandwidth() - Decompose an FRL total bandwidth into
-+ *                                    its per-lane rate/lane-count components
-+ * @frl_gbps: Total FRL bandwidth, in Gbps (rate_per_lane * lanes)
-+ * @rate_per_lane: Per-lane rate, in Gbps (output)
-+ * @lanes: Number of FRL lanes (output)
-+ *
-+ * Reverses the rate_per_lane*lanes computation for one of the valid HDMI 2.1+
-+ * FRL configurations. Since only a few rate_per_lane/lanes combinations are
-+ * valid per the HDMI 2.1+ spec, and their products are pairwise distinct,
-+ * @frl_gbps unambiguously identifies the source pair.
-+ *
-+ * Returns: 0 on success, or -EINVAL if @frl_gbps does not correspond to
-+ * a valid HDMI 2.1+ FRL configuration.
-+ */
-+int hdmi_frl_config_from_bandwidth(unsigned int frl_gbps,
-+				   u8 *rate_per_lane, u8 *lanes)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(hdmi_frl_configs); i++) {
-+		const struct hdmi_frl_config *cfg = &hdmi_frl_configs[i];
-+
-+		if (frl_gbps == cfg->rate_per_lane * cfg->lanes) {
-+			*rate_per_lane = cfg->rate_per_lane;
-+			*lanes = cfg->lanes;
-+			return 0;
-+		}
++	ret = phy_configure(hdmi->phy, &phy_cfg);
++	if (ret) {
++		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
++		return ret;
 +	}
 +
-+	return -EINVAL;
-+}
-+EXPORT_SYMBOL(hdmi_frl_config_from_bandwidth);
++	hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
 +
-+/**
-+ * hdmi_frl_bandwidth_range_from_clock() - Find the range of FRL bandwidths
-+ *                                         that can carry a mode
-+ * @clock: TMDS character rate equivalent of the mode, in Hz
-+ * @source_max_gbps: Maximum FRL bandwidth the source can drive, in Gbps
-+ * @sink_max_gbps: Maximum FRL bandwidth the sink can accept, in Gbps
-+ * @min_gbps: Minimum sufficient FRL bandwidth, in Gbps (output)
-+ * @max_gbps: Maximum usable FRL bandwidth, in Gbps (output)
-+ *
-+ * Computes the FRL bandwidth required to carry a mode with the given TMDS
-+ * character rate, assuming 24 bits per character, expanded by the 16b/18b
-+ * encoding:
-+ *
-+ *   rate (bps) = clock (Hz) * 24 (bits) * 18 / 16
-+ *
-+ * and returns the range of valid HDMI 2.1+ FRL configurations that can carry
-+ * it within the source and sink capability window.
-+ *
-+ * @min_gbps is the lowest configuration sufficient for the mode; @max_gbps
-+ * is the highest configuration permitted by the capabilities, independent of
-+ * the mode. Both are valid FRL total bandwidths, and @min_gbps <= @max_gbps.
-+ *
-+ * Note this is only an estimate: blanking is accounted for at the full
-+ * active-video cost, while any FRL link layer overhead beyond the 16b/18b
-+ * encoding is ignored.
-+ *
-+ * Returns: 0 on success, or -EINVAL if the capability window is empty or no
-+ * valid FRL configuration can carry the mode within it.
-+ */
-+int hdmi_frl_bandwidth_range_from_clock(unsigned long long clock,
-+					unsigned int source_max_gbps,
-+					unsigned int sink_max_gbps,
-+					unsigned int *min_gbps,
-+					unsigned int *max_gbps)
++	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
++	s->output_bpc = conn_state->hdmi.output_bpc;
++	s->bus_format = ingest_fmt;
++
++	return 0;
+ }
+ 
+ static const struct
+@@ -355,12 +397,28 @@ static void dw_hdmi_qp_rk3588_disable_hpd(struct dw_hdmi_qp *dw_hdmi, void *data
+ 	cancel_delayed_work(&hdmi->hpd_work);
+ }
+ 
++static int dw_hdmi_qp_rk3588_set_frl_rate(struct dw_hdmi_qp *dw_hdmi, void *data,
++					  u8 rate_per_lane, u8 lanes)
 +{
-+	unsigned long long mode_frl_bps = clock * (24 * 18 / 16);
-+	unsigned int cap_max_gbps = min(source_max_gbps, sink_max_gbps);
-+	unsigned int found_min = 0, found_max = 0;
-+	int i;
++	struct rockchip_hdmi_qp *hdmi = (struct rockchip_hdmi_qp *)data;
++	union phy_configure_opts phy_cfg = {};
 +
-+	for (i = 0; i < ARRAY_SIZE(hdmi_frl_configs); i++) {
-+		unsigned int gbps = hdmi_frl_configs[i].rate_per_lane *
-+				    hdmi_frl_configs[i].lanes;
-+
-+		if (gbps > cap_max_gbps)
-+			break;
-+
-+		found_max = gbps;
-+
-+		if (!found_min && mode_frl_bps <= gbps * 1000000000ULL)
-+			found_min = gbps;
-+	}
-+
-+	if (!found_min)
++	if (!rate_per_lane || !lanes)
 +		return -EINVAL;
 +
-+	*min_gbps = found_min;
-+	*max_gbps = found_max;
++	phy_cfg.hdmi.frl.rate_per_lane = rate_per_lane;
++	phy_cfg.hdmi.frl.lanes = lanes;
 +
-+	return 0;
++	return phy_configure(hdmi->phy, &phy_cfg);
 +}
-+EXPORT_SYMBOL(hdmi_frl_bandwidth_range_from_clock);
 +
- static u8 hdmi_infoframe_checksum(const u8 *ptr, size_t size)
- {
- 	u8 csum = 0;
-diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
-index 7d96821b486d..8952d214c7a6 100644
---- a/include/linux/hdmi.h
-+++ b/include/linux/hdmi.h
-@@ -68,6 +68,60 @@ enum hdmi_infoframe_type {
- #define HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ    340000000
- #define HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ    600000000
+ static const struct dw_hdmi_qp_phy_ops rk3588_hdmi_phy_ops = {
+ 	.init		= dw_hdmi_qp_rk3588_phy_init,
+ 	.disable	= dw_hdmi_qp_rk3588_phy_disable,
+ 	.read_hpd	= dw_hdmi_qp_rk3588_read_hpd,
+ 	.enable_hpd	= dw_hdmi_qp_rk3588_enable_hpd,
+ 	.disable_hpd	= dw_hdmi_qp_rk3588_disable_hpd,
++	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
+ };
  
-+/* HDMI spec min/max FRL lane rates, in Gbps */
-+#define HDMI_2_1_FRL_LANE_RATE_MIN_GBPS		  3
-+#define HDMI_2_1_FRL_LANE_RATE_MAX_GBPS		 12
-+#define HDMI_2_2_FRL_LANE_RATE_MAX_GBPS		 24
-+/* HDMI spec min/max FRL lane counts */
-+#define HDMI_2_1_FRL_LANE_COUNT_MIN		  3
-+#define HDMI_2_1_FRL_LANE_COUNT_MAX		  4
-+/* HDMI spec min/max TxFFE level */
-+#define HDMI_2_1_FRL_FFE_LEVEL_MIN		  0
-+#define HDMI_2_1_FRL_FFE_LEVEL_MAX		  3
+ static enum drm_connector_status
+@@ -418,6 +476,7 @@ static const struct dw_hdmi_qp_phy_ops rk3576_hdmi_phy_ops = {
+ 	.read_hpd	= dw_hdmi_qp_rk3576_read_hpd,
+ 	.enable_hpd	= dw_hdmi_qp_rk3576_enable_hpd,
+ 	.disable_hpd	= dw_hdmi_qp_rk3576_disable_hpd,
++	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
+ };
+ 
+ static void dw_hdmi_qp_rk3588_hpd_work(struct work_struct *work)
+@@ -531,6 +590,9 @@ static void dw_hdmi_qp_rk3576_enc_init(struct rockchip_hdmi_qp *hdmi,
+ 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
+ 	u32 val;
+ 
++	val = FIELD_PREP_WM16(RK3576_HDMI_FRL_MOD, state->frl_enabled);
++	regmap_write(hdmi->vo_regmap, RK3576_VO0_GRF_SOC_CON1, val);
 +
-+/**
-+ * hdmi_frl_get_max_lane_rate_gbps() - Get the maximum FRL per-lane rate
-+ *                                     for a given HDMI version
-+ * @ver: HDMI specification version
-+ *
-+ * Return: Maximum FRL lane rate in Gbps for @ver, or 0 if @ver does not
-+ * support FRL (i.e. is older than HDMI_VERSION_2_1).
-+ */
-+static inline u8 hdmi_frl_get_max_lane_rate_gbps(enum hdmi_version ver)
-+{
-+	if (ver >= HDMI_VERSION_2_2)
-+		return HDMI_2_2_FRL_LANE_RATE_MAX_GBPS;
-+	else if (ver == HDMI_VERSION_2_1)
-+		return HDMI_2_1_FRL_LANE_RATE_MAX_GBPS;
+ 	if (state->output_bpc == 10)
+ 		val = FIELD_PREP_WM16(RK3576_COLOR_DEPTH_MASK, RK3576_10BPC);
+ 	else
+@@ -548,6 +610,11 @@ static void dw_hdmi_qp_rk3588_enc_init(struct rockchip_hdmi_qp *hdmi,
+ 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
+ 	u32 val;
+ 
++	val = FIELD_PREP_WM16(RK3588_HDMI21_MASK, state->frl_enabled);
++	regmap_write(hdmi->vo_regmap,
++		     hdmi->port_id ? RK3588_GRF_VO1_CON7 : RK3588_GRF_VO1_CON4,
++		     val);
 +
-+	return 0;
-+}
-+
-+/**
-+ * hdmi_frl_get_max_lane_count() - Get the maximum number of FRL lanes for
-+ *                                 a given HDMI version
-+ * @ver: HDMI specification version (enum hdmi_version)
-+ *
-+ * Return: Maximum FRL lane count for @ver, or 0 if @ver does not support
-+ * FRL (i.e. is older than HDMI_VERSION_2_1).
-+ */
-+static inline u8 hdmi_frl_get_max_lane_count(enum hdmi_version ver)
-+{
-+	if (ver >= HDMI_VERSION_2_1)
-+		return HDMI_2_1_FRL_LANE_COUNT_MAX;
-+
-+	return 0;
-+}
-+
-+bool hdmi_is_valid_frl_config(u8 rate_per_lane, u8 lanes);
-+int hdmi_frl_config_from_bandwidth(unsigned int frl_gbps,
-+				   u8 *rate_per_lane, u8 *lanes);
-+int hdmi_frl_bandwidth_range_from_clock(unsigned long long clock,
-+					unsigned int source_max_gbps,
-+					unsigned int sink_max_gbps,
-+					unsigned int *min_gbps,
-+					unsigned int *max_gbps);
-+
- #define HDMI_IEEE_OUI 0x000c03
- #define HDMI_FORUM_IEEE_OUI 0xc45dd8
- #define HDMI_INFOFRAME_HEADER_SIZE  4
+ 	if (state->output_bpc == 10)
+ 		val = FIELD_PREP_WM16(RK3588_COLOR_DEPTH_MASK, RK3588_10BPC);
+ 	else
+@@ -580,6 +647,8 @@ struct rockchip_hdmi_qp_cfg {
+ 	unsigned int port_ids[MAX_HDMI_PORT_NUM];
+ 	const struct rockchip_hdmi_qp_ctrl_ops *ctrl_ops;
+ 	const struct dw_hdmi_qp_phy_ops *phy_ops;
++	u8 max_frl_rate_per_lane;
++	u8 max_frl_lanes;
+ };
+ 
+ static const struct rockchip_hdmi_qp_cfg rk3576_hdmi_cfg = {
+@@ -665,6 +734,8 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+ 	plat_data.phy_ops = cfg->phy_ops;
+ 	plat_data.phy_data = hdmi;
+ 	plat_data.max_bpc = 10;
++	plat_data.max_frl_rate_per_lane = cfg->max_frl_rate_per_lane;
++	plat_data.max_frl_lanes = cfg->max_frl_lanes;
+ 
+ 	plat_data.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
+ 				      BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
 
 -- 
 2.56.0
