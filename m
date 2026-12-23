@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA6260A260E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B6C60A2612
 	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZCp+3XW
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DQDH20oe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 198D610F790;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1342C10F727;
 	Wed, 23 Dec 2026 12:39:09 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B55310F790
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2354210F160
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798029532;
- bh=uvyCSE8bt1c2dJRM1B5JP+n20edqtV5Wy1qg6cxHbxU=;
+ s=mail; t=1798029526;
+ bh=io3+XCtLppldf3iaoYRiZbxVlKWYtaKqzxLxLZnMWA0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=VZCp+3XWAglY/21C2KFkAea7af0j7HgcNbZOdaoGIPs9jEFTjDwF6r6Zna+8yXReb
- aDHj3UsviTRNIZqdMKZHOvp3j1To+SGkOG88GWQXEZjH6jTyf1xZomBo4ExtMpcPSt
- BFPXzMnkzaqDx/pFh32OqozbaaMNn9TKekX37wa52ZeRoNotLgkzDuu2b8GsL5okKW
- SiycUB8msvC5e4Wy6dz/b7oq12Dg14ooyaKZ8kexLFUMKEJA625Qw5SmkAIw3s+8sZ
- phIUgNTmoBn6zc+XwPxZEI64ycJzEasL2wg92j19UM7Vqbq20GOrw0BfNYbdxkghpN
- OPxnhtMCCxRhw==
+ b=DQDH20oeTe83Ao7Kq92anKG1Y+WfimuB+KigEB4QzmSpk5unV+kzsVhRG0IkZVzL8
+ 524cOIsONJtqnzFM2tLJT7aVufm2IlyXOsGzVQsRdv04udS7O1R9fWam0wddehZg1w
+ mDLgNtENbZrTCwnJNcEe1MchxXD95mYCpGNTCAuV+aLBEs4z1Pl8F3bTuq2MXiT0/e
+ 7ovH+SZiY58ga8Bo3HYuIVEbuWXr5DnB7dbokMm0y9gFBZgCSrcvzyzeMoRCmx08Jr
+ GjQiQHTEoScKwPQDtq85CfLPbDpazKR2gwMROx4EKdy7trxWT9m3Lb33c3FfLpAv5S
+ Wbt8JRq26Zlqw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 79A8517E3CB4;
- Wed, 23 Dec 2026 13:38:52 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 7D0D217E1294;
+ Wed, 23 Dec 2026 13:38:46 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:42 +0200
-Subject: [PATCH 14/27] drm/rockchip: vop2: Scale ACLK rate up for RK3588
- FRL display modes
+Date: Wed, 23 Dec 2026 14:38:34 +0200
+Subject: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1 FRL
+ mode validation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-14-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -75,150 +75,143 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-At the default 500 MHz ACLK_VOP rate, the VOP2 AXI bus on RK3588 cannot
-sustain the memory bandwidth required by high-resolution FRL modes (e.g.
-4K@120Hz), leading to rendering artifacts and POST_BUF_EMPTY interrupt
-errors.
+hdmi_clock_valid() rejects any mode whose TMDS character rate exceeds
+the source or sink TMDS limits, although it could still be carried over
+FRL when both ends support HDMI 2.1.
 
-Increase the ACLK_VOP rate to 750 MHz when any video port enters HDMI
-2.1 FRL mode, and restore the default rate when the last FRL video port
-is disabled.
+Make hdmi_clock_valid() switch to FRL validation when the rate exceeds
+the HDMI 2.0 TMDS maximum or any of the source and sink TMDS limits. The
+mode is accepted if both source and sink support FRL and the bandwidth
+required by the mode fits within their common capabilities.  Note the
+driver specific .tmds_char_rate_valid() hook is not consulted in this
+case, as it only applies to TMDS.
 
-In order for the FRL link state to be propagated from the HDMI encoder
-into rockchip_crtc_state, introduce a new frl_enabled flag, to be set by
-the encoder in a subsequent patch, and use a reference counter
-(frl_vp_count) in struct vop2 to track how many video ports are driving
-FRL outputs, so the rate boost is applied for the first FRL VP and
-removed only after the last one goes idle.
+Additionally, report the highest FRL bandwidth allowed by both source
+and sink back to hdmi_compute_clock(), since the computed minimum is
+only an estimate, and use it to set the frl_{rate_per_lane,lanes} fields
+of the connector state, to be consumed by the upcoming FRL
+enable/disable helpers.  Since scrambling does not apply to FRL, keep
+scrambler_needed cleared in this case.
+
+Note that modes exceeding 600 MHz are now rejected even when neither the
+source nor the sink TMDS limits are known, as TMDS cannot carry them
+anyway.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_drv.h  |  1 +
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 47 ++++++++++++++++++++++++++++
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  3 ++
- 3 files changed, 51 insertions(+)
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c | 63 ++++++++++++++++++++-----
+ 1 file changed, 51 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-index 4705dc6b8bd7..49fb5064cd5c 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-@@ -57,6 +57,7 @@ struct rockchip_crtc_state {
- 	u32 bus_format;
- 	u32 bus_flags;
- 	int color_space;
-+	bool frl_enabled;
- };
- #define to_rockchip_crtc_state(s) \
- 		container_of(s, struct rockchip_crtc_state, base)
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index 76d151b8bc52..d9dd3a1885ed 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -104,6 +104,8 @@ enum vop2_afbc_format {
- 	VOP2_AFBC_FMT_INVALID = -1,
- };
+diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+index 40f5b76a1cf4..19b174fd4b5a 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+@@ -553,17 +553,42 @@ sink_supports_format_bpc(const struct drm_connector *connector,
+ static enum drm_mode_status
+ hdmi_clock_valid(const struct drm_connector *connector,
+ 		 const struct drm_display_mode *mode,
+-		 unsigned long long clock)
++		 unsigned long long clock,
++		 unsigned int *frl_gbps_out)
+ {
+-	const struct drm_connector_hdmi_funcs *funcs = connector->hdmi.funcs;
+ 	const struct drm_display_info *info = &connector->display_info;
++	const struct drm_connector_hdmi *hdmi = &connector->hdmi;
++	const struct drm_connector_hdmi_funcs *funcs = hdmi->funcs;
++	int ret;
  
-+#define VOP2_ACLK_RATE_FRL		750000000UL
+-	if (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)
+-		return MODE_CLOCK_HIGH;
++	if (clock > HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ ||
++	    (hdmi->max_tmds_char_rate && clock > hdmi->max_tmds_char_rate) ||
++	    (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)) {
++		unsigned int src_gbps = hdmi->max_frl_rate_per_lane * hdmi->max_frl_lanes;
++		unsigned int sink_gbps = info->hdmi.max_frl_rate_per_lane * info->hdmi.max_lanes;
++		unsigned int min_frl_gbps, max_frl_gbps;
+ 
+-	if (connector->hdmi.max_tmds_char_rate &&
+-	    clock > connector->hdmi.max_tmds_char_rate)
+-		return MODE_CLOCK_HIGH;
++		if (!drm_connector_hdmi_frl_supported(connector) ||
++		    !hdmi_is_valid_frl_config(info->hdmi.max_frl_rate_per_lane,
++					      info->hdmi.max_lanes))
++			return MODE_CLOCK_HIGH;
 +
- /*
-  * bus-format types.
-  */
-@@ -1045,6 +1047,43 @@ static bool vop2_gamma_lut_in_use(struct vop2 *vop2, struct vop2_video_port *vp)
- 	return gamma_en_vp_id != nr_vps && gamma_en_vp_id != vp->id;
++		ret = hdmi_frl_bandwidth_range_from_clock(clock, src_gbps, sink_gbps,
++							  &min_frl_gbps, &max_frl_gbps);
++		if (ret)
++			return MODE_CLOCK_HIGH;
++
++		/*
++		 * Use the highest FRL bandwidth allowed by both source and sink,
++		 * as the minimum one above is only an estimate that doesn't
++		 * account for the FRL link layer overhead beyond the 16b/18b
++		 * encoding.
++		 */
++		if (frl_gbps_out)
++			*frl_gbps_out = max_frl_gbps;
++
++		return MODE_OK;
++	}
+ 
+ 	if (funcs && funcs->tmds_char_rate_valid) {
+ 		enum drm_mode_status status;
+@@ -573,6 +598,9 @@ hdmi_clock_valid(const struct drm_connector *connector,
+ 			return status;
+ 	}
+ 
++	if (frl_gbps_out)
++		*frl_gbps_out = 0;
++
+ 	return MODE_OK;
  }
  
-+/*
-+ * On RK3588, the default ACLK rate cannot sustain the memory bandwidth
-+ * required by the high-resolution FRL modes, hence scale it up while any
-+ * video port drives an FRL output.  Must be called with vop2_lock held.
-+ */
-+static void vop2_frl_aclk_get(struct vop2 *vop2,
-+			      const struct rockchip_crtc_state *vcstate)
-+{
-+	int ret;
-+
-+	if (vop2->version != VOP_VERSION_RK3588 || !vcstate->frl_enabled)
-+		return;
-+
-+	if (vop2->frl_vp_count++)
-+		return;
-+
-+	ret = clk_set_rate(vop2->aclk, VOP2_ACLK_RATE_FRL);
-+	if (ret)
-+		drm_warn(vop2->drm, "failed to set aclk rate for FRL: %d\n", ret);
-+}
-+
-+static void vop2_frl_aclk_put(struct vop2 *vop2,
-+			      const struct rockchip_crtc_state *vcstate)
-+{
-+	int ret;
-+
-+	if (vop2->version != VOP_VERSION_RK3588 || !vcstate->frl_enabled)
-+		return;
-+
-+	if (--vop2->frl_vp_count)
-+		return;
-+
-+	ret = clk_set_rate(vop2->aclk, vop2->aclk_rate);
-+	if (ret)
-+		drm_warn(vop2->drm, "failed to restore aclk rate: %d\n", ret);
-+}
-+
- static void vop2_crtc_atomic_disable(struct drm_crtc *crtc,
- 				     struct drm_atomic_commit *state)
+@@ -584,21 +612,32 @@ hdmi_compute_clock(const struct drm_connector *connector,
  {
-@@ -1088,6 +1127,8 @@ static void vop2_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	enum drm_mode_status status;
+ 	unsigned long long clock;
++	unsigned int frl_gbps;
  
- 	clk_disable_unprepare(vp->dclk);
+ 	clock = drm_hdmi_compute_mode_clock(mode, bpc, fmt);
+ 	if (!clock)
+ 		return -EINVAL;
  
-+	vop2_frl_aclk_put(vop2, to_rockchip_crtc_state(old_crtc_state));
+-	status = hdmi_clock_valid(connector, mode, clock);
++	status = hdmi_clock_valid(connector, mode, clock, &frl_gbps);
+ 	if (status != MODE_OK)
+ 		return -EINVAL;
+ 
+ 	conn_state->hdmi.tmds_char_rate = clock;
+ 
+-	/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
+-	conn_state->hdmi.scrambler_needed = (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	if (!frl_gbps) {
++		/* TODO: also check drm_display_info.hdmi.scdc.scrambling.low_rates */
++		conn_state->hdmi.scrambler_needed = (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
+ 
+-	return 0;
++		conn_state->hdmi.frl_rate_per_lane = 0;
++		conn_state->hdmi.frl_lanes = 0;
++		return 0;
++	}
 +
- 	vp->enabled = false;
- 
- 	vop2->enable_count--;
-@@ -1867,6 +1908,8 @@ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
- 
- 	vop2->enable_count++;
- 
-+	vop2_frl_aclk_get(vop2, vcstate);
++	conn_state->hdmi.scrambler_needed = false;
 +
- 	vcstate->yuv_overlay = is_yuv_output(vcstate->bus_format);
++	return hdmi_frl_config_from_bandwidth(frl_gbps,
++					      &conn_state->hdmi.frl_rate_per_lane,
++					      &conn_state->hdmi.frl_lanes);
+ }
  
- 	vop2_crtc_enable_irq(vp, VP_INT_POST_BUF_EMPTY);
-@@ -2018,6 +2061,8 @@ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
- 	return;
+ static bool
+@@ -969,7 +1008,7 @@ drm_hdmi_connector_mode_valid(struct drm_connector *connector,
+ 	if (!clock)
+ 		return MODE_ERROR;
  
- err_put_enable_count:
-+	vop2_frl_aclk_put(vop2, vcstate);
-+
- 	if (!--vop2->enable_count)
- 		vop2_disable(vop2);
+-	return hdmi_clock_valid(connector, mode, clock);
++	return hdmi_clock_valid(connector, mode, clock, NULL);
+ }
+ EXPORT_SYMBOL(drm_hdmi_connector_mode_valid);
  
-@@ -2965,6 +3010,8 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
- 		return dev_err_probe(drm->dev, PTR_ERR(vop2->aclk),
- 				     "failed to get aclk source\n");
- 
-+	vop2->aclk_rate = clk_get_rate(vop2->aclk);
-+
- 	vop2->pclk = devm_clk_get_optional(vop2->dev, "pclk_vop");
- 	if (IS_ERR(vop2->pclk))
- 		return dev_err_probe(drm->dev, PTR_ERR(vop2->pclk),
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-index 1c2d7d97a6c2..d10eb5104676 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-@@ -333,8 +333,11 @@ struct vop2 {
- 	 * we need a ref counter here.
- 	 */
- 	unsigned int enable_count;
-+	unsigned int frl_vp_count;
- 	struct clk *hclk;
- 	struct clk *aclk;
-+	/* Default ACLK rate, restored when no video port drives FRL */
-+	unsigned long aclk_rate;
- 	struct clk *pclk;
- 	struct clk *pll_hdmiphy0;
- 	struct clk *pll_hdmiphy1;
 
 -- 
 2.56.0
