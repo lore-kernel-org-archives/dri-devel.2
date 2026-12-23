@@ -2,44 +2,156 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E927606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763B9606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP8nBLtz
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ANFe/+74
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA78310FAA0;
-	Wed, 23 Dec 2026 12:58:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C70C10FAA0
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:58:31 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8599E61EED;
- Wed, 23 Dec 2026 12:58:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214B21F000D9;
- Wed, 23 Dec 2026 12:58:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798030710;
- bh=kqYUam5gJ63q86zjSFa8CxZ0qa8AN3ygEjFuxg5Tmd8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HP8nBLtzhmnIzD+nzjoWKjf01daxk8eSPN2yI+YCYwzWedY4wBatHeLdQPMO2qbIv
- +zSqR9UAgsKXfM2QdRsyzSO/Xch1bTJdavXOA/mptUmfTLwtq7FwmsWarbRmUbw8aB
- z+FdP/HdzTjMLb4C5AhZo2/EDrGKk/YDEF1jlWCDwopg0ylvp2FgUqL5wUDNZhPN/t
- VPAFzyMfuYXKjTsIE5wjEZKUyyUodXnbNbYlRhKFvozHvNhUWkgkKAqgQMCntE3qTu
- WVShV2AhqNuiyjtxLvrEX98nZm7iBMXrSv57vuGuC1tXegRlmIcKKvf3mrNPXV3oph
- vK3gUjGnyooqQ==
-Message-ID: <sashiko-outbox-286179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 17/27] drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223-hdmi21-frl-v1-17-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-17-ec4c74878c2e@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id D372C10FAF3;
+	Wed, 23 Dec 2026 12:59:17 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011045.outbound.protection.outlook.com
+ [40.93.194.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7FEF10FAF1
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:59:10 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kSechc7pNNdKil0kfCmxVCh4G3YoE60nRjBxWWK7x9eF4Yl63h+OyDbFkA+6kpLHdP4hGicPh4sJypo+X8TCak5p/K0ss3EA0E6oES6zh5WmEj58a+X6N6PekLbS0OUeSN8lxBJMtRSWVIr1t6giAyH+ReZQjCkJAMcIgjoyF4LffmjxbOWV2TsIa0e1jzgFj11Mp5TY/OPlchFXFYo4nZ1IUdsNhACcM0qJVVe+l2Jq4juAqpQZ9vFZsJGGDqSSiZKQyBnJF3gJskj/uoJwKOAacu865GwRO3tMl/0CjRERktx+gGxSFuf3K9HMUY5rH+aXEOf0PUmblqXvioCzXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NCtWwmKtfRVJSzXrz69TTFBYb8gULG93+4NC6Nt7EZk=;
+ b=CfrtomFSyz5DGLsWT1FiYnQzFLjLcAkWKsvIjbOjwhEllvAQknpvKU4LuYFWfLerhPiLXDYQUxnLU81UuoD2aweFOe5hVKWj14tE4BXtgMnCSVX2FG9psFJME08xW/f1GJRk7CuFYSrbM0sgkLo0qCEKZHefdyFpP3evQBdcBHFj5rie3rBRntQioKBRfZ0G/zAzZwRYOizR4Pqj6bP29xoeonnrJgbfSH0TXekVfHwi6KdEDRsmMD/EeJa+8gKOPjnFMEQDn7P2U+NN3BTGbV3rl+y0i8SXnmovK20rfS4ZvYAI2HlW1HYA4/9jy/DLSMalGbNQxnlO4HV5Rq9TAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NCtWwmKtfRVJSzXrz69TTFBYb8gULG93+4NC6Nt7EZk=;
+ b=ANFe/+74upjXezLnqfzzjQR+VCECbowr0Uv7yJIn5kalgmRDDrH1Ih8enFJU/rx7pPh3+1zenEp9PXPio7sg9sFnlgwDswUikyk2JUS5DoIeHd9NJKU2kLVSTPua9chK0ioHQTjDUfDcHmjHY/k5dDlWCGmTCjT4opQBdxZnGs0EyO/9SZZ6oqZpJGqNAZ0efMITKsztiBvFK0ECktyue6wa0MX7tMUwyvIHianxrp1MEv47NDZ4NkFiQgNOTrTspM4ER5spvzhOQxRNnAFHo23z9lYoyYrqdqtPStts06WzhDw8dObN2tudbFi2gPc0nBHNLq7hVki26doDZl0JFw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS2PR12MB9661.namprd12.prod.outlook.com
+ (2603:10b6:8:27b::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 12:59:05 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 12:59:05 +0000
+Date: Wed, 23 Dec 2026 08:59:04 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ "Reshetova, Elena" <elena.reshetova@intel.com>,
+ Alexey Kardashevskiy <aik@amd.com>, "Hansen, Dave" <dave.hansen@intel.com>,
+ Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, "Cui, Dexuan" <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, "x86@kernel.org" <x86@kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
+ "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, 
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>,
+ "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261223125904.GB407842@nvidia.com>
+References: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+ <20261221151744.GD130723@nvidia.com>
+ <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
+ <yq5awlp1k1f2.fsf@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5awlp1k1f2.fsf@kernel.org>
+X-ClientProxiedBy: YT4PR01CA0219.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:eb::24) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:58:29 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS2PR12MB9661:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51fbc4ea-6617-4625-730f-08df60f48625
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|376014|7416014|366016|261102123227099003|10067099003|4143699003|56012099006|11063799006|261026121527099003|261021121427099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: 63VdRVDXOMY3A0smBqFpBiWyULWWC8ERkn2kK11JfZ3wbzdIAvNR0SGEk1HgnVuwkFvYEfIoDM3YFvviQeW02yC6sft3TZlsTzRxwi1ABsaycW+ZbAkiCGuu8CblQj3ptgYkOi8JIksL/gKVehDTxhTEji4BWOS8c+RELCEuK67U+Fu4BwKK2tbi55n8lpM1yo5pdofVbYXztSg/7l4B4mg+vl2qJFbtDEXiy1SnBFCiriX0NF601fI0Nqv9/haM/RV0tpufiEQvSEoMDrOS420zi/EzIpCFCInz+r4VL2wdH3U9pNquRlKSNnmlaL7/6YzoXRUOw2hW0MqHUXzVghRvcamcYRp19bz+2uIpZGantCPUOGhzMm80FZkbJBOfA6JYnLKX71uLM/ha0U6Ay16r7jcxkEPQ2w78oM/fk2Bb+0ZHI9a7xcWGbLNYG/H4J7NhIsh3H1JKLi0oHRNNMD12aNRztOFEC2g2UR0rnuO0TraxEJixTsLsXqP6vJNIExz674VMu4WX8z8gYahRWBASTWuXI4GDZceXF51ZwBru7SvQxP/KMjuK5kpqu84cEw5nK6fhriEmCUqWUECTJ2EPhVwoZG1NR+eKqRbOFJIMd7Y9pdURmfXRkefSwAsCbUl6P1p7W9cKvvnvL5aQdT9Zy1F5yF/jty5P4LZJcrE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHBPR12MB731189.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(261102123227099003)(10067099003)(4143699003)(56012099006)(11063799006)(261026121527099003)(261021121427099003)(22082099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?j9dD0qenYRnDWgXQZeYyZ20jy1RHEfA7pfKOLBf/4OJE4gHEEoYxojPG9O9F?=
+ =?us-ascii?Q?FsM0qh6+UKQAqPJAKlNk8dC5CYLO3Jzq2GghGZwKz4kU6oUxEKlsczViZsaW?=
+ =?us-ascii?Q?BchUrmEH2PrwVtca+JUTDD9otMYofRIOf2GYwfmIdEt0XalmI3cN2ITNcsw3?=
+ =?us-ascii?Q?IgU+5OpPnjZTR1guhWPNgUXKw1I0pqib3c4kKvVJ4ff0OEOdarVn9+TeykcS?=
+ =?us-ascii?Q?AC/PUEaTFvgzHiv7KeXblbxbTQSSSK7s0Ql30yOm3v8SjdeuWItZR4nwTj86?=
+ =?us-ascii?Q?j4Qo0GVPA+i36HV7h9RMKSGWy8BzOef4LPbaALyEpt+Df3rZeFPGd+uGR3sj?=
+ =?us-ascii?Q?qMfhwZtCoxRwGtCc5uqwOfhXevdwMMs/fmiGPyUiD/gGCR9cKEVm53Tj1wYW?=
+ =?us-ascii?Q?zw9aO9d+w9vMrUCIaqas9hcpODDMuplfH8XjL1eqfJklMmla7A/Kt6/aC26r?=
+ =?us-ascii?Q?P7u7ka57k0BJ1JjzkS3D4UnBTFEpBdmpBZ2Bk6jRpSy4yfUs43mxTWEAy7Vc?=
+ =?us-ascii?Q?8PnkF9xNrXquanOo15PqpWJn8u+Vr/wRkYsEZvo6nmVouMt9MwqUi2va3b4y?=
+ =?us-ascii?Q?wP6G6tdK5xn1OWoalDrr7Rz79j//yW6OsP853niVANBJ2B+uvgNHl7crh7U3?=
+ =?us-ascii?Q?mphoTJz1cSf3sZmptX3grXkMNsAYoBd6ts0ziDN0enlfb7HJH9ySNahDoi1z?=
+ =?us-ascii?Q?8L4wjDNQiKhI5WOgN0s4WbvrM+KA95tAK2Lr2xQb9mXgDOQBQyo3zXAhBLhi?=
+ =?us-ascii?Q?s7ziCptTd7zrskmr3DZCHe7wzp/uyH/2mvZYg9PyHkg/KiBSGq5oqBVfWZaI?=
+ =?us-ascii?Q?rL6nXt4FYsj7Fy9PuAYINYubTj5ePWjLY/dZmDjALZW79ol2bFgYqgC7oVVu?=
+ =?us-ascii?Q?QjcA5SxBIxGuMHytHvVK8/gfaZB3I/NcdGu7cnUnm/c1M8P0JHE1yjCW6kG0?=
+ =?us-ascii?Q?aGhkQBPjr+emYrbtRo+RhRpSSTPFb1vKzZQbiNnPmCOyNOziztWlXJihOpXi?=
+ =?us-ascii?Q?R2Jm4C5WFXPkzwxfMnWO2c/Ar1Kdi656klQhDoMr+RcAHuKKjaHPusAqlU2o?=
+ =?us-ascii?Q?PHm8CS9MGB5YebYu/fC1gvvUtD7VL98H/ouymnOF0gF3vGCUCABANyW6+aeQ?=
+ =?us-ascii?Q?7XAIYumDX9PjlhOsLejY2lSDb33eTtfDNlRiz+6iaQHNZUQf+gKufyx/rd2g?=
+ =?us-ascii?Q?fTiLfkDW92df8FZO3t3Qdv5eddP+zgfWVwu+0XHsZXfs17GBHX4RTmxwTR91?=
+ =?us-ascii?Q?cXGswrmMBDNTLyhsf39LqUQ2f+MlxrvlsW1F6gvZtp8/XMPEvdQPiRUYWVFC?=
+ =?us-ascii?Q?qTLskz673Erg5Jzjzdjg/zkN2GpOLw9kS5oA/IHUA/Gjlu9+Bpn6Afst9ngz?=
+ =?us-ascii?Q?0mImdKrx7gRDpeSlXf5cSHV9A88KVoE/HTB7QZXQ3kHk4lau9F80/eXTy811?=
+ =?us-ascii?Q?cdTz9p2dnQcU9tDjMQtVMOE/ptwKKoDhMULUgq7sdPxtGhUtQnNqSqlx1j2w?=
+ =?us-ascii?Q?c7gfdYmEuovLNroi8jWZY8tf7w5vl5SI7pLR7Ot2pupkfdRw5fo4eGp56qGN?=
+ =?us-ascii?Q?t/Rie6Q84zcantYpjOw2nL+sn/iXUkV9ek2ifbCwfRzej+mNey+bRp7/VmYH?=
+ =?us-ascii?Q?08sRRxqCJum7awxtF8vWCJuXS0sKGOx2M/0M2U70mB03Vza+evwLQwHxWUOl?=
+ =?us-ascii?Q?9ZiH4qDiNVOhj9HCQk0QIbZ6R70vIXAurYTLdkvIKyz5f+BH?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51fbc4ea-6617-4625-730f-08df60f48625
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:59:05.0050 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +4ij7F7EQQxpsCiwe6A+WYoCqQNElzxKkJ9fpBdVJf2cOOofvvHGC/L1/8itmkkG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9661
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,277 +162,26 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] drm/rockchip: dw_hdmi_qp: unset FRL limits default RK3588 to 12
-  Gbps
-- [High] drm/bridge: dw-hdmi-qp: unlocked PHY power-off races with HDMI
-  audio
-- [High] drm/rockchip: dw_hdmi_qp atomic_check() skips FRL reconfig and
-  mode restore
-- [High] drm/rockchip: vop2_hdmi_phy_pll_usable() reparents DCLK to PHY
-  PLL in FRL
-- [Medium] drm/bridge: dw-hdmi-qp: HDMI 2.1 advertised without
-  frl-enable-gpios
-- [Medium] drm/bridge: dw-hdmi-qp: incomplete TMDS fallback in
-  frl_fallback_tmds()
-- [Medium] drm/bridge: dw-hdmi-qp: PHY power_count underflow on init()
-  failure
-- [Medium] drm/bridge: dw-hdmi-qp: TX disabled before cancelling FRL
-  link training
-- [Medium] drm/bridge: dw-hdmi-qp: stale audio ACR N/CTS after FRL rate
-  fallback
-- [Medium] drm/display: drm_connector_hdmi_sync_scdc() skips FRL
-  recovery without scrambling
-- [Medium] drm/rockchip: dw_hdmi_qp atomic_check() races with FRL work
-  on PHY mode/rate
-- [Medium] drm/rockchip: vop2_crtc_duplicate_state() leaks frl_enabled
-  across encoders
---
+On Tue, Dec 22, 2026 at 04:49:45PM +0530, Aneesh Kumar K.V wrote:
 
-commit 222c746b3dc1b29013d0df9a1418b0f3b18907e6
-Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> In the free path, shared-to-private conversion restores pages to private
+> memory before returning them to the buddy allocator. That path does not
+> require zeroed contents, so an explicit memset() is unnecessary there. A
+> subsequent allocation requesting __GFP_ZERO will zero the pages.
 
-drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
+My concern was the VM crashes if it touches the newly private memory
+if it hasn't also filled it with something. eg because some crypto
+doesn't validate or something like that.
 
-This commit advertises HDMI 2.1 and propagates platform FRL limits on
-the DW HDMI QP bridge when the platform PHY provides .set_frl_rate().
+If so we need to make it non-crashing before returning it to the buddy
+allocator.
 
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/d=
-rm/bridge/synopsys/dw-hdmi-qp.c
-> index b5fadb2b36790..a45f8f067ab6c 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -1347,8 +1347,15 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform=
-_device *pdev,
->  	if (hdmi->no_hpd) {
->  		hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_1_4;
->  	} else {
-> -		hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_0;
->  		hdmi->bridge.ops |=3D DRM_BRIDGE_OP_HPD;
-> +
-> +		if (!plat_data->phy_ops->set_frl_rate) {
-> +			hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_0;
-> +		} else {
-> +			hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_1;
-
-[Severity: Medium]
-Should HDMI 2.1 be advertised when frl-enable-gpios is absent in DT?
-
-The rockchip,rk3588-dw-hdmi-qp.yaml binding states that the encoder must
-operate in TMDS mode only when frl-enable-gpios is not present, and
-in-tree boards such as rk3588s-lubancat-4.dts omit it.
-
-Because dw_hdmi_qp_rockchip_bind() unconditionally passes cfg->phy_ops
-with .set_frl_rate populated even when hdmi->frl_enable_gpio is NULL,
-these boards now advertise HDMI 2.1 and attempt FRL modeset without the
-required external voltage bias control.
-
-[Severity: High]
-Can dw_hdmi_qp_bridge_frl_configure() race with HDMI audio callbacks and
-trigger an Asynchronous SError panic on RK3588?
-
-Advertising HDMI 2.1 activates drm_connector_hdmi_scdc_work, which calls
-dw_hdmi_qp_bridge_frl_configure() during LTS:4 rate fallback or link
-re-training.  That function reads hdmi->frl_rate_per_lane and
-hdmi->frl_lanes, powers off the PHY, reconfigures it, and powers it back
-on without holding hdmi->mutex while hdmi->tmds_char_rate stays non-zero:
-
-CPU0 (scdc_work)                  CPU1 (ALSA audio)
-dw_hdmi_qp_bridge_frl_configure()
-  hdmi->phy.ops->disable()
-                                  dw_hdmi_qp_audio_prepare()
-                                    lock(&hdmi->mutex)
-                                    hdmi->tmds_char_rate !=3D 0
-                                    dw_hdmi_qp_set_audio_interface()
-                                      <-- MMIO access while PHY is off
-
-As established by 5da8721da339 ("drm/bridge: dw-hdmi-qp: serialize HDMI
-audio callbacks with PHY enable/disable"), accessing DW HDMI QP registers
-while the PHY is powered down causes an Asynchronous SError panic on
-RK3588.  If hdmi->phy.ops->init() fails in
-dw_hdmi_qp_bridge_frl_configure(), the PHY also remains powered off while
-hdmi->tmds_char_rate stays non-zero, leaving every subsequent audio
-callback exposed to the same panic.
-
-[Severity: Medium]
-Can active FRL link-training work re-enable TX after
-dw_hdmi_qp_bridge_atomic_disable() calls dw_hdmi_qp_tx_disable()?
-
-dw_hdmi_qp_bridge_atomic_disable() disables TX and clears hdmi->curr_conn
-before calling drm_connector_hdmi_disable_frl() to stop scdc_work:
-
-CPU0 (atomic_disable)             CPU1 (scdc_work)
-dw_hdmi_qp_tx_disable()
-                                  drm_connector_hdmi_frl_ltsp()
-                                    frl_tx_start()
-                                      dw_hdmi_qp_tx_enable()
-                                        <-- re-enables TX datapath
-drm_connector_hdmi_disable_frl()
-hdmi->phy.ops->disable()
-
-A similar TOCTOU race exists in dw_hdmi_qp_setup_tmds(), which checks
-hdmi->curr_conn under hdmi->mutex and drops the lock before writing
-LINK_CONFIG0 and calling dw_hdmi_qp_tx_enable().  Calling
-drm_connector_hdmi_disable_frl() before dw_hdmi_qp_tx_disable() and
-before clearing hdmi->curr_conn would match its kernel-doc contract and
-avoid corrupting disabled controller state.
-
-[Severity: Medium]
-Can an hdmi->phy.ops->init() failure in dw_hdmi_qp_bridge_frl_configure()
-underflow phy->power_count?
-
-dw_hdmi_qp_bridge_frl_configure() powers off the PHY and then calls
-hdmi->phy.ops->init() (either to apply the new rate or to recover if
-set_frl_rate() fails).  When phy_power_on() fails, phy-core leaves
-phy->power_count at 0, but dw_hdmi_qp does not track PHY power state, so
-dw_hdmi_qp_bridge_atomic_disable() later calls phy_power_off()
-unconditionally.
-
-That decrements phy->power_count to -1 and drops extra runtime PM and
-regulator references, causing the next phy_power_on() to skip
-phy->ops->power_on() and leave the PHY unpowered.  The same underflow
-occurs when hdmi->phy.ops->init() fails in
-dw_hdmi_qp_bridge_atomic_enable().
-
-[Severity: Medium]
-Does dw_hdmi_qp_bridge_frl_fallback_tmds() leave the PHY, GRF, GPIO, and
-cached FRL state configured for FRL after LTS:L fallback?
-
-When FRL link training fails, drm_connector_hdmi_frl_ltsl() calls
-dw_hdmi_qp_bridge_frl_fallback_tmds(), which only calls
-dw_hdmi_qp_setup_tmds() to clear OPMODE_FRL on the controller.  It does
-not switch the Samsung HDPTX PHY back from PHY_HDMI_MODE_FRL to
-PHY_HDMI_MODE_TMDS, clear the VO GRF FRL mode bit, or deassert
-frl_enable_gpio, preventing functional TMDS fallback output.
-
-It also leaves hdmi->frl_rate_per_lane non-zero, so
-dw_hdmi_qp_set_sample_rate() continues programming FRL ACR N/CTS values
-while the link is in TMDS mode.
-
-[Severity: Medium]
-Does dw_hdmi_qp_bridge_frl_configure() leave stale audio ACR N/CTS
-registers programmed after an FRL rate downgrade?
-
-dw_hdmi_qp_audio_prepare() programs rate-dependent N and
-software-overridden CTS values via drm_hdmi_acr_get_frl_n_cts() and
-AUDPKT_ACR_CTS_OVR_EN.  When LTS:4 steps down the FRL lane rate during
-training or runtime re-training, dw_hdmi_qp_bridge_frl_configure()
-updates hdmi->frl_rate_per_lane without reprogramming
-AUDPKT_ACR_CONTROL0/1, breaking sink audio clock recovery.
-
-[Severity: Medium]
-Will drm_connector_hdmi_sync_scdc() skip FRL recovery on HDMI 2.1 sinks
-that do not advertise TMDS scrambling?
-
-In drm_parse_hdmi_forum_scds(), info->hdmi.scdc.scrambling.supported is
-only set when hf_scds[5] (Max_TMDS_Character_Rate) is non-zero, whereas
-FRL capabilities are parsed independently from hf_scds[7].  In
-drm_connector_hdmi_sync_scdc(), the early check for
-drm_scdc_sink_supports_scrambling() returns 0 before reaching the
-conn_state->hdmi.frl_rate_per_lane branch, so reconnect recovery skips
-reading SCDC_CONFIG_1 and leaves the display blank on such sinks.
-
-[Severity: High]
-Can dw_hdmi_qp_rockchip_encoder_atomic_check() skip FRL mode and rate
-reconfiguration or leave the PHY mode corrupted on error?
-
-The early return in dw_hdmi_qp_rockchip_encoder_atomic_check() only
-checks tmds_char_rate, output_bpc, and bus_format, ignoring
-frl_rate_per_lane, frl_lanes, and prior LTS:4 rate drops.  For example,
-switching between an HDMI 2.0 sink and an HDMI 2.1 FRL sink at 4K@60Hz
-8bpc RGB (594 MHz), or re-enabling after an LTS:4 rate drop, returns
-early without updating s->frl_enabled or reconfiguring the PHY, leaving
-the PHY, VO GRF, frl_enable_gpio, and VOP2 ACLK in the wrong mode or
-rate.  Because dw_hdmi_qp_bridge_atomic_enable() overwrites
-hdmi->frl_rate_per_lane from conn_state->hdmi,
-dw_hdmi_qp_bridge_frl_configure() in LTS:2 also hits its cache check and
-skips set_frl_rate().
-
-In addition, dw_hdmi_qp_rockchip_encoder_atomic_check() calls
-phy_set_mode_ext() before phy_configure() validates the settings and
-never restores the prior PHY mode if phy_configure() or a later check
-fails, which causes subsequent set_frl_rate() calls to fail with -EINVAL.
-
-[Severity: Medium]
-Can dw_hdmi_qp_rockchip_encoder_atomic_check() race with scdc_work on
-Samsung HDPTX PHY mode and rate configuration?
-
-atomic_check() runs for DRM_MODE_ATOMIC_TEST_ONLY commits (and before
-atomic_disable() cancels scdc_work on real modesets) and directly calls
-phy_set_mode_ext() and phy_configure() without synchronizing against
-dw_hdmi_qp_bridge_frl_configure():
-
-CPU0 (scdc_work)                  CPU1 (atomic_check)
-dw_hdmi_qp_bridge_frl_configure()
-  hdmi->phy.ops->disable()
-                                  phy_set_mode_ext(..., TMDS)
-                                  phy_configure(&tmds_cfg)
-  set_frl_rate() -> phy_configure()
-    <-- -EINVAL (mode is TMDS)
-  hdmi->phy.ops->init()
-    <-- powers on PHY in TMDS mode
-
-Because rk_hdptx_phy_verify_hdmi_config() checks hdptx->hdmi_cfg.mode,
-set_frl_rate() fails with -EINVAL and the error path powers the PHY back
-on in TMDS mode while the controller, GRF, and VOP2 remain in FRL mode.
-A real modeset between two FRL modes can similarly have in-flight
-scdc_work overwrite the new FRL rate before atomic_enable() runs.
-
-[Severity: Medium]
-Does vop2_crtc_duplicate_state() leak vcstate->frl_enabled when a Video
-Port switches from HDMI 2.1 FRL to another encoder?
-
-vop2_crtc_duplicate_state() copies rockchip_crtc_state via kmemdup(),
-and only dw_hdmi_qp_rockchip_encoder_atomic_check() ever writes
-frl_enabled.  When an RK3588 VOP2 Video Port is reassigned from HDMI FRL
-to DP, eDP, or DSI, the new CRTC state inherits frl_enabled =3D true and
-vop2_frl_aclk_get() keeps vop2->aclk pinned at VOP2_ACLK_RATE_FRL.
-
-[Severity: High]
-Does vop2_hdmi_phy_pll_usable() mistakenly reparent VOP2 DCLK to the
-HDMI PHY PLL for FRL modes at or below 600 MHz?
-
-On an HDMI 2.1 sink with max_tmds_clock of 340 MHz, hdmi_compute_clock()
-selects FRL for 4K@60Hz 8bpc RGB (594 MHz) while still setting
-conn_state->hdmi.tmds_char_rate to 594 MHz.  Because
-vop2_hdmi_phy_pll_usable() only checks
-rate <=3D HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ without checking
-!conn_state->hdmi.frl_rate_per_lane, vop2_crtc_atomic_enable() reparents
-vp->dclk to pll_hdmiphy.
-
-In PHY_HDMI_MODE_FRL, rk_hdptx_phy_clk_determine_rate() forces the clock
-to the FRL link rate (900 MHz to 4.8 GHz) instead of the pixel clock,
-and LTS:4 fallback powers off and reprograms that PLL while VOP2 is
-clocked from it, breaking video output.
-
-> +			hdmi->bridge.max_frl_rate_per_lane =3D plat_data->max_frl_rate_per_la=
-ne;
-> +			hdmi->bridge.max_frl_lanes =3D plat_data->max_frl_lanes;
-
-[Severity: High]
-Are max_frl_rate_per_lane and max_frl_lanes ever initialized in
-rk3588_hdmi_cfg?
-
-Commit "drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode" states
-that RK3588 is capped at 10 Gbps per lane due to a known flicker issue
-at higher rates, but neither rk3588_hdmi_cfg nor rk3576_hdmi_cfg sets
-.max_frl_rate_per_lane or .max_frl_lanes.
-
-When both fields remain 0, drmm_connector_hdmi_init() defaults an
-HDMI 2.1 connector to 12 Gbps x 4 lanes.  Because the Samsung HDPTX PHY
-accepts 48 Gbps in rk_hdptx_frl_lcpll_cfg[], RK3588 drives 48 Gbps sinks
-at 12 Gbps per lane and triggers the flicker issue.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-hdmi21-frl=
--v1-0-ec4c74878c2e@collabora.com?part=3D17
+Jason
