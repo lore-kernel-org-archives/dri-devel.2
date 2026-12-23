@@ -2,43 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B64606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9A8606A683
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUaXfIId
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=ikut7f22
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D34A10E444;
-	Wed, 23 Dec 2026 16:41:17 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B3CE10FD6A
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 16:41:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 73B00601CF;
- Wed, 23 Dec 2026 16:41:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17CE91F000DE;
- Wed, 23 Dec 2026 16:41:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798044070;
- bh=szGRCmhM+oP9/pKRBjbeOovPXilf+sgiXaLMaXAMc2g=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CUaXfIId84Qo7XD9PM1p7fyfwWygqJivBtI71UrFNUtVOVj/VrM2EqwzhTU6AbmYb
- RUYXAPQsk4/WArc0yThmBEqKRe3HN3pCT7GwmhV0gPFgKGgNwuyP8BfjopaBxvBleo
- J4fwnQeiOQv9ETJTIhNIsyhaTMs+EII+fbS7jkbTzdbGuQVoH/ZSLNbHplt8Q+U3yQ
- /EP+HIiMWJ6TfVMkch5eqw5wszgHVuIINi/UT+D9Uolq8t69gso9fw3U8JdneGLO1J
- io+A6Nu7Kup2DJaNVAo6f9eOSLIm1fx0R/QqsU0gHGYneQe2bqnFg2fGVCYsytzyfl
- T1950GYHcIPEg==
-Message-ID: <sashiko-outbox-286424@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/exynos: fimd: Check vblank support in IRQ handling
-To: "Luyao Bai" <bailuyao1997@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223163107.3461293-1-bailuyao1997@gmail.com>
-References: <20261223163107.3461293-1-bailuyao1997@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B893010E38A;
+	Wed, 23 Dec 2026 16:44:55 +0000 (UTC)
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F128810E5F4
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 16:44:48 +0000 (UTC)
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net
+ [178.82.167.143])
+ by mail11.truemail.it (Postfix) with ESMTPA id 76B722056E;
+ Wed, 23 Dec 2026 17:44:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+ s=default; t=1798044287;
+ bh=82VV6EGHxfmeEPb5HZc7Uwz+U0/jqaSSZuaOhDxen3o=; h=From:To:Subject;
+ b=ikut7f221Ri08dmfgEypYYTtCApV3WK3mXhmU9zC+I6s1eZV/DMRyEZVrSA/5CQK5
+ /HLzgrwlruO/d6ZW+8bG0fu8K7QQQ2CLFhYse4nADATpt3oDK0CkHlzvoqFq3MjkIc
+ MMf/GKSKR/zbIWj9ubVh+I/ZbqylNxY4/oeYmxyTf707e3hxjL847UwUlQiZxA+NNe
+ Wxi/Fn1rCRC5K15pBntD905rNVVK4uQmqbYPmHanTLVZOFS028oARTJTwwj2f271FZ
+ yDcK9REFvdhXZndGFfNzxus6u//KiZzR7ikH9x8V64mI7kpWs2YNSjZQLWnWlcpclO
+ 1qPR2/hawINtw==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco@dolcini.it>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-bsp@toradex.com,
+ Conor Dooley <conor.dooley@microchip.com>
+Subject: [PATCH v3 1/4] dt-bindings: display: bridge: Add THine THC63LVD827
+Date: Wed, 23 Dec 2026 17:44:32 +0100
+Message-ID: <20261223164437.382072-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223164437.382072-1-francesco@dolcini.it>
+References: <20261223164437.382072-1-francesco@dolcini.it>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:41:09 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,80 +65,196 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/exynos: unsynchronized drm_dev_has_vblank() races with
-  drm_vblank_init()
---
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-commit 9c7bea623fbfbae0a36503b4ce5ac359e84ed686
-Author: Luyao Bai <bailuyao1997@gmail.com>
+Add THine THC63LVD827 DPI to LVDS encoder.
 
-drm/exynos: fimd: Check vblank support in IRQ handling
+The THC63LVD827 is a simple DPI to LVDS encoder that can be configured
+with input pins.
 
-This commit guards the drm_crtc_handle_vblank() call in fimd_irq_handler()
-with drm_dev_has_vblank(ctx->drm_dev) so frame interrupts arriving during
-bind do not dereference an uninitialized CRTC.
+Link: https://www.thine.co.jp/en/products/detail/THC63LVD827.html
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+v3: add Acked-by from Conor
+v2:
+ - use folded style for the description (Frank)
+ - document the power supplies
+---
+ .../display/bridge/thine,thc63lvd827.yaml     | 138 ++++++++++++++++++
+ MAINTAINERS                                   |   5 +
+ 2 files changed, 143 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
 
-> diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/e=
-xynos/exynos_drm_fimd.c
-> index 1c78a3a0efabd..5ba1998cff68c 100644
-> --- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-> +++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-> @@ -1097,7 +1097,8 @@ static irqreturn_t fimd_irq_handler(int irq, void *=
-dev_id)
->  	if (!ctx->drm_dev)
->  		goto out;
-> =20
-> -	if (!ctx->i80_if)
-> +	/* crtc and vblank are not set up yet while fimd_bind() runs */
-> +	if (!ctx->i80_if && drm_dev_has_vblank(ctx->drm_dev))
->  		drm_crtc_handle_vblank(&ctx->crtc->base);
+diff --git a/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml b/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
+new file mode 100644
+index 000000000000..37d018eee813
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
+@@ -0,0 +1,138 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/thine,thc63lvd827.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: THine THC63LVD827 DPI to LVDS encoder
++
++maintainers:
++  - Francesco Dolcini <francesco.dolcini@toradex.com>
++
++description: >
++  The THC63LVD827 converts a 24-bit parallel RGB interface plus HSYNC,
++  VSYNC and data-enable to single-link or dual-link LVDS.
++
++  The LVDS output data mapping is configured using the MAP and 6B/8B inputs,
++  that can be controlled by GPIOs.
++
++  The LVDS output link mode (single/dual) is configured using the MODE input.
++
++  The parallel interface pixel clock sample polarity is configurable with the
++  R/F input strap option.
++
++properties:
++  compatible:
++    const: thine,thc63lvd827
++
++  map-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the MAP input. A high level selects Mapping Mode 1
++      and a low level selects Mapping Mode 2.
++
++  mode-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the MODE input. A high level selects single-link
++      LVDS output and a low level selects dual-link LVDS output.
++
++  b6b8-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the 6B/8B input. A high level selects 6-bit (21-bit)
++      mode and a low level selects 8-bit (27-bit) mode.
++
++  powerdown-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the active-low /PDWN input. A high level selects
++      normal operation and a low level power down the chip.
++
++  vcc-supply:
++    description: Power supply for the digital circuitry (1.8V).
++
++  pllvcc-supply:
++    description: Power supply for the PLL circuitry (1.8V).
++
++  lvdsvcc-supply:
++    description: Power supply for the LVDS outputs (1.8V).
++
++  iovcc-supply:
++    description: Power supply for the IO inputs circuitry (1.8V, 2.5V or 3.3V).
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: Parallel RGB input
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml
++            unevaluatedProperties: false
++
++            properties:
++              pclk-sample:
++                description:
++                  Sample data on falling (0) or rising (1) edges of the pixel
++                  clock signal.
++                enum: [ 0, 1 ]
++                default: 0
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: LVDS output 1st link, used in single- and dual-link mode.
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Optional LVDS output 2nd link, for dual-link mode.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    lvds-encoder {
++        compatible = "thine,thc63lvd827";
++
++        map-gpios = <&gpio4 10 GPIO_ACTIVE_HIGH>;
++        mode-gpios = <&gpio4 11 GPIO_ACTIVE_HIGH>;
++        powerdown-gpios = <&gpio4 12 GPIO_ACTIVE_LOW>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    pclk-sample = <1>;
++                    remote-endpoint = <&dpi_out>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&lvds_display_in>;
++                };
++            };
++        };
++    };
++
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..20b9f5b32879 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8982,6 +8982,11 @@ F:	Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
+ F:	drivers/gpu/drm/bridge/synopsys/dw-dp.c
+ F:	include/drm/bridge/dw_dp.h
+ 
++DRM DRIVER FOR THINE THC63LVD827 DPI TO LVDS BRIDGE
++M:	Francesco Dolcini <francesco@dolcini.it>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
++
+ DRM DRIVER FOR TI DLPC3433 MIPI DSI TO DMD BRIDGE
+ M:	Jagan Teki <jagan@amarulasolutions.com>
+ S:	Maintained
+-- 
+2.47.3
 
-[Severity: Medium]
-Can drm_dev_has_vblank() race with drm_vblank_init() and still dereference
-a NULL pointer in fimd_irq_handler()?
-
-fimd_probe() auto-enables fimd_irq_handler(), so a frame interrupt left
-active by the bootloader can run concurrently with drm_vblank_init().
-drm_vblank_init() sets dev->vblank and dev->num_crtcs with plain stores and
-no release barrier, and drm_dev_has_vblank() reads dev->num_crtcs plainly.
-
-CPU0                            CPU1 (<hardirq>)
-exynos_drm_bind()
-  drm_vblank_init()
-    dev->vblank =3D drmm_kcalloc(...)
-    dev->num_crtcs =3D num_crtcs
-                                fimd_irq_handler()
-                                  drm_dev_has_vblank(ctx->drm_dev)
-                                    (observes dev->num_crtcs !=3D 0)
-                                  drm_crtc_handle_vblank(...)
-                                    drm_handle_vblank()
-                                      vblank =3D drm_vblank_crtc(...)
-                                        (sees dev->vblank =3D=3D NULL)
-                                      ...
-                                      if (!vblank->enabled)
-                                        <-- NULL pointer dereference
-
-Because drm_handle_vblank() loads dev->vblank with only a control dependency
-on dev->num_crtcs, weakly-ordered ARM/ARM64 CPUs can see dev->num_crtcs !=
-=3D 0
-before dev->vblank or dev->vblank_time_lock is visible, causing a NULL
-pointer dereference or uninitialized spinlock access in hardirq context.
-
-Preventing or synchronizing IRQ handling across bind and drm_vblank_init()
-(for example with IRQF_NO_AUTOEN or masking and synchronizing the IRQ) would
-avoid relying on drm_dev_has_vblank() as a lockless synchronization guard.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223163107.3461=
-293-1-bailuyao1997@gmail.com?part=3D1
