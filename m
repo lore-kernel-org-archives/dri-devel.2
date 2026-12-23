@@ -2,94 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAB1606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5740606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5u1hhii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F63410F0C9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E4D0B10F0D3;
 	Wed, 23 Dec 2026 08:47:05 +0000 (UTC)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AACC810FB0E
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 14:10:11 +0000 (UTC)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b931543721so463147a91.3
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 06:10:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797948611; cv=none;
- d=google.com; s=arc-20260327;
- b=ONyg+mkbL3HR/UW6omos+IgDpiP92GLC6pHEcRg6eWcAScq0jYVXCknPME0nfbAvvn
- SCkp9FHiXwewCTxdTaItq6o77Ec9emsn7iBTy117/XudCY+2XHjXX1m/WlxNWS8r+gbG
- c4FzZDTepdVhxyNFwvYsZhE7Af/Fibq2XLt+Oef960fzOdHV0NxNyoILQvR5DTMkCKLY
- ZFTqCTJXGWVKU3OUmSPKMJ0PxlJO5GJM2cFAUUoaW6O+bExlJnoo7fZsqscDuLryqBPY
- o7gIfkZrQsSB+banE3y9pesEUKpd3LMz0IJU2hRD7qSU1siYMetE/Lx046gU1KD7be2U
- nQMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=6p1WEiyFo6lu/ufbueWcFggtNkyK3rCqA0YG0EzuAhc=;
- fh=h0uPQDrUcALsfVpKeZ8BWOFSn3LClOPhe0AW6i9UIE0=;
- b=SuBfo0Hb9IzHA8EAaS3F9iByXP0lua4gAJHLVxyw8UdbDxX+tGA7LTRCcN3sheTRJH
- 1ILSztS1FGXgAqj85iBBP4AfndvlwZDNMx6pyjIFinBULHIZZAY8aJsRyrzy5+2zO4Oq
- X2/X4Zc6VAIqOP8Y2MJMtpWxCT52Qm4nXPRRBRYtSawg8DhJj+Y1PNt2xEjsdcuXCEQm
- WwAWb3nOSxtvIOYz2XHpxV6Kg9VJ8vZE9OLvpzRGS3B6bxY48fW1U9xhzoyEaHHEXl5Y
- R7R+MKShXDSiAejIFZabFcLWaCCWWRRPgNL2oaX72iKnDZEZNeCnRCSPnpolz0YGuXfR
- CS5w==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797948611; x=1798553411; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=6p1WEiyFo6lu/ufbueWcFggtNkyK3rCqA0YG0EzuAhc=;
- b=w5u1hhiiyW+QuSAl1O7AlNhTZLNsg1yV6aZJ1h4slO67aMEul8FDay5+3KC373Nr1T
- ewoVQWqCPaNG/9aIQWSa97D2xODXhjdSBmTGqJubuNaEOyZZJ3L0sJY2Ab2r1cuFNzu0
- 0FPMQRD2PBsxzgzWu/pu7bUaQrTg4xDv+NxswozT66F49XuRbhdN8PsvKh1fcm6CmOGw
- rNWoE4Wa6CQQNDkLZyT5IStBqtcIfKMgRshu8kAYqJb209VPaVobhKIxeFx6+/iSKRP5
- QqFgF0Cm7EWskJV4qDwqaVgqpTRWZKeClWXutUTD3wTDu2gIPUH3mkAIsweznF86gRCe
- hbLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797948611; x=1798553411;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=6p1WEiyFo6lu/ufbueWcFggtNkyK3rCqA0YG0EzuAhc=;
- b=d4QWindoLDPSib95a/1+awVVep1NtW6sXvbWURSMJ1TUNMKngsnyEZrzMtNJyYTSk5
- rh3cSIlTrb3OBYU3XuO98Fl9r7N3btngTtDvhb5bvNGeUbhD7DTYBgM/ReoAo9+rv2ld
- BzF+cvi8HFdaKajQvvXvXXaObUGir0WZ8kcq5+HIi80pyA58M17BAwM/l2XCicws+hMJ
- QDmWXJRZjAddCbQNq3w8JV8qUdS+Tbps0p7kXJVZxHJ4P7OUiRndGaT3MqUgHRgPl6A5
- XI0BJvRZ+vEqCtilPhFz/q+3hp/Or9qTB3km1US5b4z9m4OIY6tkpqIxi3KqfNYslrHi
- KZzA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEj//0M3b2zQSiuOujHOUuGb8hugLpojT1cmyPT08D7iKpK2S56ABLHLs22fKQdfs4OEqy4c5RVSl0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHGQ8d9EhY0LT9LRzKEhfT/PJ1ZHDENdCdiMGlx88J7yRoftCRS
- 1SH99ps9MdMmpYA/bY7NUNzGmPwvD3cBcWjDxbRZX/yWULBfVA01H5IDZwHN0pgZt6Vpfi82qT5
- mPEXay8QP4oO4O3x49MXDu7D5AxtaidQ=
-X-Gm-Gg: AZFdTZd8OocmIysHCmo274cC/mhBdcZjrncN4W8k1HxHmP3oztUVzycjtscIhH5xI/P
- 88WehTtNxBT0gfGAS5Ml8VuwtuQeeqlDGi4Svfh+/muK3T5JakR0XrP2usIPe0oTjD3Gy6slLFc
- SH8iIMvSKa/tlQ9fiZbHiyq4asGpDad1iG/s9lenW/DCqCGH/NYI35x9IR8BGrOqENL/dfL3O9P
- BzUutJ6PL7BTYmmWFp+r3nTNT7MviVYYiHSthBv7SC4H0juBlwwBHbPcQBMV+6sjGMwoNidkhu3
- TJUzfgNbGyHusWQ5HR1gC1ZflaQdH6demFWSmw3hixJ0tAkaMK0cT0u3gmQ+QzMH5Ao2U8qgko4
- 3JPNM6p57lxiJWIe59poOXNQxUw7Jn4zqKMs2NUkXW1wL4spThvK3/PxXgHIIf3MawW/7hQx/+d
- UoVj04+A==
-X-Received: by 2002:a17:90b:39af:b0:3bb:7669:2256 with SMTP id
- 98e67ed59e1d1-3bbbb7dc1eemr1803357a91.52.1797948610958; Tue, 22 Dec 2026
- 06:10:10 -0800 (PST)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A053310E0C7
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:46:58 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B30FF6010E;
+ Wed, 23 Dec 2026 08:46:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32821F000D9;
+ Wed, 23 Dec 2026 08:46:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798015617;
+ bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=F1F2Xm2bZR6bkI7U7iYFlW2rC72W8NDGmto4i4Hy0zKnQjr0jYvYAfjxeBEasRB5z
+ YEAbQhYBwUyS0proFB7fog9vKBDElxfG7yoO8EcniNNyyRNnebQ4XDRwqBQK11uram
+ zvb3f9W+T2xuv2CZIduusho+ux+RfJxPjyz+3mhpCGG9j37HR5uJbMvbojbqeOQLs8
+ LTj1cUMaVHYGwkdPhrwyagx6g+NvGcGCfF6f6eUAhMcfJ91sUU0JBwnewiP8OQM/4f
+ MGMgjVnbhn9FxvXz+5/zbAAAHKIGVWsBcDLlA7jvsocKll9Nmd2N8U4Oe5Hyw4/kYI
+ DQhI9XXqUaeeg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+ media-ci@linuxtv.org
+Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+In-Reply-To: <sashiko-outbox-274528@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-3-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274528@kernel.org>
+Date: Wed, 23 Dec 2026 14:16:43 +0530
+Message-ID: <yq5a5wwkl6z0.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
- <2026122243-talcum-violin-dc65@gregkh>
-In-Reply-To: <2026122243-talcum-violin-dc65@gregkh>
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-Date: Tue, 22 Dec 2026 15:10:00 +0100
-X-Gm-Features: Aa3M54pAQlGrgur42IsV2avuaea9ivAtdENI78oicEmpryGoypkDCGzweC-L8FA
-Message-ID: <CAJMm==d-=sru3ZPO4KPyAy_YRq_6HkCojnhbyCnk=M6TUpkGyg@mail.gmail.com>
-Subject: Re: [PATCH] staging: fbtft: align arguments with open parenthesis
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Andy Shevchenko <andy@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Content-Type: multipart/alternative; boundary="00000000000047d83a066339882c"
-X-Mailman-Approved-At: Wed, 23 Dec 2026 08:44:22 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,113 +78,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000047d83a066339882c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+sashiko-bot@kernel.org writes:
 
-Hi Greg,
+ [ ... 41 lines skipped ... ] 
 
-My apologies for the noise =E2=80=94 I found the previous threads in the
-archives now and will make sure to search lore.kernel.org before
-sending patches in the future.
-
-Best regards,
-Lorenz
-
-Am Di., 22. Dez. 2026 um 14:39 Uhr schrieb Greg Kroah-Hartman <
-gregkh@linuxfoundation.org>:
-
-> On Tue, Dec 22, 2026 at 01:05:16PM +0100, Lorenz Barta wrote:
-> > Fix alignment of arguments on the second line of write_reg() in
-> > init_display() to match the open parenthesis and clear checkpatch.pl
-> > warning.
-> >
-> > Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
-> > ---
-> >  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/staging/fbtft/fb_tinylcd.c
-> b/drivers/staging/fbtft/fb_tinylcd.c
-> > index afa8f1c74..d58b12472 100644
-> > --- a/drivers/staging/fbtft/fb_tinylcd.c
-> > +++ b/drivers/staging/fbtft/fb_tinylcd.c
-> > @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
-> >       write_reg(par, 0xE5, 0x00);
-> >       write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
-> >       write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
-> > -                    0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> > +               0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> >       write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
-> >       write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
-> >       fsleep(250);
-> > --
-> > 2.53.0
-> >
-> >
+>> +int cc_make_shared(void *addr, size_t size)
+>> +{
+>> +	int ret = cc_validate_transition(addr, size);
+>> +
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
+>> +}
 >
-> Please look in the archives for where this keeps getting rejected :)
+> [Severity: Medium]
+> Does passing a KASAN-tagged addr to set_memory_decrypted() and
+> set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+>
+> Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
+> returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
+> cc_validate_transition() succeeds because virt_addr_valid() and
+> virt_to_page() strip the tag, but __set_memory_enc_dec() checks
+> __is_lm_address(addr) without stripping it and returns -EINVAL.
+> alloc_cc_shared_node() and free_cc_shared() then permanently leak the
+> compound allocation.
+>
+> Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
+> are also not preserved across a destructive private-to-shared transition,
+> risking tag check faults on subsequent accesses.  Passing
+> (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
+> cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
+> would avoid both issues.
 >
 
---00000000000047d83a066339882c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
+not enabled in that configuration. However, I have not found a statement
+in the RMM specification that rules out MTE support for Realm guests.
 
-<div dir=3D"ltr">Hi Greg,<br><br>My apologies for the noise =E2=80=94 I fou=
-nd the previous threads in the<br>archives now and will make sure to search=
- <a href=3D"http://lore.kernel.org">lore.kernel.org</a> before<br>sending p=
-atches in the future.<br><br>Best regards,<br>Lorenz<br></div><br><div clas=
-s=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_att=
-r">Am Di., 22. Dez. 2026 um 14:39=C2=A0Uhr schrieb Greg Kroah-Hartman &lt;<=
-a href=3D"mailto:gregkh@linuxfoundation.org">gregkh@linuxfoundation.org</a>=
-&gt;:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
-x 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">On Tue, De=
-c 22, 2026 at 01:05:16PM +0100, Lorenz Barta wrote:<br>
-&gt; Fix alignment of arguments on the second line of write_reg() in<br>
-&gt; init_display() to match the open parenthesis and clear <a href=3D"http=
-://checkpatch.pl" rel=3D"noreferrer" target=3D"_blank">checkpatch.pl</a><br=
->
-&gt; warning.<br>
-&gt; <br>
-&gt; Signed-off-by: Lorenz Barta &lt;<a href=3D"mailto:lorenz.b.barta@gmail=
-.com" target=3D"_blank">lorenz.b.barta@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 drivers/staging/fbtft/fb_tinylcd.c | 2 +-<br>
-&gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br>
-&gt; <br>
-&gt; diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtf=
-t/fb_tinylcd.c<br>
-&gt; index afa8f1c74..d58b12472 100644<br>
-&gt; --- a/drivers/staging/fbtft/fb_tinylcd.c<br>
-&gt; +++ b/drivers/staging/fbtft/fb_tinylcd.c<br>
-&gt; @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0write_reg(par, 0xE5, 0x00);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0write_reg(par, 0xF0, 0x36, 0xA5, 0x53);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00,=
- 0x00, 0x00,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- 0x00, 0x35, 0x33, 0x00, 0x00, 0x00);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A00x00, 0x35, 0x=
-33, 0x00, 0x00, 0x00);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x=
-55);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);<br=
->
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0fsleep(250);<br>
-&gt; -- <br>
-&gt; 2.53.0<br>
-&gt; <br>
-&gt; <br>
-<br>
-Please look in the archives for where this keeps getting rejected :)<br>
-</blockquote></div>
+For an implementation that supports MTE, would we need to restore
+allocation tags after a private/shared transition?
 
---00000000000047d83a066339882c--
+@@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
+ 	if (!is_realm_world())
+ 		return 0;
+ 
++	/* Callers may supply a KASAN-tagged linear-map address. */
++	addr = (unsigned long)kasan_reset_tag((void *)addr);
++
+ 	if (!__is_lm_address(addr))
+ 		return -EINVAL;
+ 
+@@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
+ 	if (ret)
+ 		return ret;
+ 
+-	return __change_memory_common(addr, PAGE_SIZE * numpages,
+-				      __pgprot(PTE_PRESENT_VALID_KERNEL),
+-				      __pgprot(PTE_PRESENT_INVALID));
++	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
++				     __pgprot(PTE_PRESENT_VALID_KERNEL),
++				     __pgprot(PTE_PRESENT_INVALID));
++	if (ret)
++		return ret;
++
++	/* The transition may have destroyed the allocation tags. */
++	if (kasan_hw_tags_enabled()) {
++		struct page *page = virt_to_page((void *)addr);
++		int i;
++
++		for (i = 0; i < numpages; i++)
++			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
++	}
++
++	return 0;
+ }
+ 
+ #ifdef CONFIG_DEBUG_PAGEALLOC
+
