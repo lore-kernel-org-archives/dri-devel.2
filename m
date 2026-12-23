@@ -2,54 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0292606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156BF606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aspffp4t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouUIkTHY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A68ED10E377;
-	Wed, 23 Dec 2026 08:14:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 793ED10E72D;
+	Wed, 23 Dec 2026 08:16:05 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B23E710E377
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:14:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A36710E72D
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:15:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6B63944749;
- Wed, 23 Dec 2026 08:14:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DF791F000D9;
- Wed, 23 Dec 2026 08:14:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C496841356;
+ Wed, 23 Dec 2026 08:15:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5FB1F000D9;
+ Wed, 23 Dec 2026 08:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798013669;
- bh=y9ScWhoEpnQ3ywADly2tSopNuWd1iqFZJof06WKfrNc=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=Aspffp4tF3Ey8xiJ4t5uxC4PG20kkH8j04TXBocqxeL0CJFuQWemUldEKWGkeRK0g
- 0Z939fj6Tlvode0HaDmK2qxPlm798f70lQ1MSSGhUtVtdv8kD2QGR5Eyu9OmAMwra9
- jIAdYXJyFAunh9ouqTWNnPUWYJLNNgnDhcEivLQukJbAuzkGh3XJM+gOfwdGy2JRE0
- FJykSsdPJrVY7zF4MvjHaITTxmQtjFMnyzHzjV9ekRXwHmyGA8x3R2ko9qDezOqt2o
- CLmM4nfdnBeascOCgqr80gYjgaDcnAsAx/tWdNFpsK2UGP4K86RzgaoZQ+S0LLWlYP
- EpPFajw2KJRQw==
-Date: Wed, 23 Dec 2026 09:14:26 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ao Xu <ao.xu@amlogic.com>
-Cc: David Airlie <airlied@gmail.com>, Rob Herring <robh@kernel.org>, 
- dri-devel@lists.freedesktop.org, Neil Armstrong <neil.armstrong@linaro.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Maxime Ripard <mripard@kernel.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- devicetree@vger.kernel.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 05/20] arm64: dts: amlogic: add RDMA interrupt to VPU nodes
-Message-ID: <20261223-soft-cuddly-tanuki-6fa58a@quoll>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
+ s=k20260515; t=1798013758;
+ bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=ouUIkTHY9ofdUR8B0dWXsX/ztagfjnvsXveWjiL12LtbcIzuhDXe/zuDE9RjM6SyD
+ UvEZMwiHEcdUaqQ4M5R8G2Y8PtojzU6MZ+T9+RWlsVcZFhQ8c1HSAwqqxu+08F1aln
+ NzvmKCNfFhMnAyoRRoxHWkZsQ9hY4xRMU2J41FXGw27vcO2YT5NYI9SLXVQdJiedrF
+ js4odVgO+K+pE/4FZ9BoZ8l4EIK1PxGE3Xl73wF95P2HBDZ9jaV8thE4pRmmMSRBKC
+ zyH0y3614iF8IGYpqC5mZC4va7DDJP8gpdUz1M7r4rZpuSQuX0mA0YP3mnXh64plfs
+ 2+1YZTHiO1Mbw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev, Marc Zyngier <maz@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+ media-ci@linuxtv.org
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <sashiko-outbox-274546@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274546@kernel.org>
+Date: Wed, 23 Dec 2026 13:45:45 +0530
+Message-ID: <yq5acxqsl8em.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,35 +79,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Fri, 18 Dec 2026 13:47:56 +0000, Ao Xu wrote:
-> The Amlogic VPU has a Register DMA (RDMA) that can automatically replay
-> register writes on VSYNC events. The RDMA completion interrupt is routed
-> to GIC SPI 89, separate from the VENC VSYNC interrupt on SPI 3.
-> 
-> Add the RDMA interrupt to the VPU nodes for G12 and GX SoC families and
-> name both interrupts, so the DRM driver can request the RDMA interrupt
-> by name when RDMA support is enabled.
-> 
-> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
-> ---
->  arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 4 +++-
->  arch/arm64/boot/dts/amlogic/meson-gx.dtsi         | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+sashiko-bot@kernel.org writes:
 
 
+ [ ... 142 lines skipped ... ] 
 
+>
+>> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+>>  
+>>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+>>  {
+>> -	struct page *prop_page;
+>> +	void *addr;
+>>  
+>> -	prop_page = its_alloc_pages(gfp_flags,
+>> -				    get_order(LPI_PROPBASE_SZ));
+>> -	if (!prop_page)
+>> +	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
+>> +	if (!addr)
+>>  		return NULL;
+>>  
+>> -	gic_reset_prop_table(page_address(prop_page));
+>> +	gic_reset_prop_table(addr);
+>>  
+>> -	return prop_page;
+>> +	return virt_to_page(addr);
+>>  }
+>
+> [Severity: Medium]
+> Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
+> cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
+> and LPI_PENDBASE_SZ?
+>
+> alloc_cc_shared_node() rounds up and shares a full sharing granule, which
+> can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
+> the unreserved tail pages of those granules can be handed out as normal
+> private RAM while the granule remains shared with the untrusted host.
+>
+
+I can use page_size() here so the EFI reservation covers the full
+backing allocation, including any rounding by the shared-memory
+allocator.
+
+Marc, would you prefer this as a separate patch, or folded into the
+patch introducing shared allocations for these tables?
+
+
+modified    drivers/irqchip/irq-gic-v3-its.c
+@@ -2328,7 +2328,7 @@ static int __init its_setup_lpi_prop_table(void)
+ 		gic_rdists->prop_table_pa = page_to_phys(page);
+ 		gic_rdists->prop_table_va = page_address(page);
+ 		WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
+-					  LPI_PROPBASE_SZ));
++					 page_size(page)));
+ 	}
+ 
+ 	pr_info("GICv3: using LPI property table @%pa\n",
+@@ -5471,7 +5471,8 @@ static int its_cpu_memreserve_lpi(unsigned int cpu)
+ 		gic_data_rdist()->pend_page = NULL;
+ 	} else {
+ 		phys_addr_t paddr = page_to_phys(pend_page);
+-		WARN_ON(gic_reserve_range(paddr, LPI_PENDBASE_SZ));
++
++		WARN_ON(gic_reserve_range(paddr, page_size(pend_page)));
+ 	}
+ 
+ out:
 
