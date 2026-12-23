@@ -2,85 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1DB606A336
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232C1606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:48:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwZ1RmaA
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=silasmueller.de header.i=@silasmueller.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=npHQORYu;
+	dkim=fail reason="signature verification failed" header.d=silasmueller.de header.i=@silasmueller.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=cBHu3lsz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E99B910F141;
-	Wed, 23 Dec 2026 08:48:44 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FD8A10E5C8
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 21:55:39 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4ecce8cff9aso863907f8f.1
- for <dri-devel@lists.freedesktop.org>; Tue, 22 Dec 2026 13:55:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797976537; x=1798581337; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=tkvFewcXZxfhqoLO3PjtplPtR4j0nSx0LppTVLNCQp4=;
- b=UwZ1RmaAQ5JHc9H5lab1AcgG2H1gBLapN7E8xOqHNHtwjjfUK3pYKhps5FPiYKAdAq
- KqZSmurBZpugO3N/7EEXL06oBZP2dDNV2QCki7bafb6g1I7JpvjZLpRrtKJIEW1Q1Wq8
- k4eYF1rE3ihbMceJ56HQSrqCr3G+uvAHGACGll2pwgTBGgjP7T249I6n181v+K0vCgAr
- JWFiVDl2dEmwHQC00Fp8x+nNsEXxO26sGqD9+2feUK6rdPlM5viWsGNDeT8NsPWYYR07
- H20+tNWozcunO5x0dwwYg4lCVD2oHWAUSlrAMIFbm7BCvAdFCBctsPpLEYmaPQuYaU4+
- rOxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797976537; x=1798581337;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=tkvFewcXZxfhqoLO3PjtplPtR4j0nSx0LppTVLNCQp4=;
- b=f9wjbft47uRwjeXSMp63512r78AzKhXX5TcEL8hFO+tkU/yDeHtKnBNjxDlwZYdFM8
- odqX/9l6Cn89Y7wsMIfvXOvoSov3VhxuN7vj8dzNXxi5qrAujX2i9rjMotJQjIMVOh2r
- K7q5KH2QHZLydjhUm8lNoJlbvPC3w9iYu/QHHHYFXMrzNPSyzF7HyCL82wik4Jg7dnuq
- C9Kh/Y77OumA0dlH/6QQIrlZGxeUpDRa2p0WqEwOVLRAR/3iMs2n2uV3DA5GYqlL/UDd
- nNT1Uth7vF1wxE0yX2rZFipNT6srZmPMlKYKuyb0qwCpAPYQ8XrSKtRXl3BEyhZjXtzX
- Udgw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHAxAdJhLaNhbDMiDveV5sgnZI2JHvRGDkto4zKTgUzydSpLrMZ22PXCXPj9aDKzo4D51P+UNbe9Vw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHtgwH4Ndl/jvVvtk/b4WVJN7QNENzOEcj1PPCsypEtDOQusYUO
- lps39shIrJ/p32QJQo+GbnNnXMnZDShHZQAtWIZm3KmxJ1LqgS33oe8=
-X-Gm-Gg: AZFdTZePvRmkspqjk+ZbEAK/oXqQIKeiSru71nG17OlEPGUf0ua3m5kJfGrF5AWJOos
- SgCcIBhjQd5jzshx7/D5vd/g87nsnzchk6BKgwaaYAYMoKc9XouEex8eic5exL0KXMSu85X80w0
- 1jS/YBEqFIar2njsV0omd4L0r+uBgIIPM6zsFRpwA3Yy/L2cab3PK3TwHUOYjyQPENNAKPHiup1
- /889YlAuflQfOC+YkjJd6lIimS2UHFia9S/TQjLxoT143HzbGCHYprNv0n+fJUS85P377yZIbQx
- f1KvwfFg3RmZY5u7US2E8t4JJeibajTCPvH+vkq5jIjnp6WGRqwvuXcyhbS1Vfds+gOd8Of87Ic
- pPjMw2XRPSDJ25psKMl0Qn6A9JoVfsG1T8uK3rKl8NkLQLvH3VtYgllXxXm468CNzBKnSyOb2wk
- ge6BSaGzichzzUUKDlhDlirCuVivLj/pKPXiCBRljW9pZPs/y2z1mCihZwd8l2/qQOpb7LjqyMZ
- qXFKx1QOSUBtnqoJQFn/YooKOiyj/6+DAXn323nvi43yaw29Yvf+gsPq1ZRLVr1CLNNI+NTsmTV
- TDoPbPP3pF7fmT7hVDyEm1hicvaRGXxuhTUg/RNzpEAsxEbatmqfZsv3TwctsR7rUW6yxHk8SEg
- ohbzJiaZQX3MbHjyVel6u0BL+nUlZYNPSOY9uT76W/c2O9JdiwZqcnHOrQsWYuseihijRXpE3pX
- q2tyh6Ji97U3WOUIYPHRVvaQwm6qSN7Kw=
-X-Received: by 2002:a05:6000:2003:b0:4e8:cea6:2451 with SMTP id
- ffacd0b85a97d-4f00dbfd842mr6776464f8f.18.1797976536979; 
- Tue, 22 Dec 2026 13:55:36 -0800 (PST)
-Received: from sulf.tail786eaf.ts.net
- ([2a02:2455:84a1:4000:beb0:f7f8:dfbd:609e])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0e76c8086sm5189479f8f.55.2026.12.22.13.55.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 13:55:36 -0800 (PST)
-From: Daniel Betz <dnlbtz@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Lukas Wunner <lukas@wunner.de>,
- Theo Andersen Carton <andersen.theo@gmail.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: skip the suspend state guard for a
- switcheroo-parked GPU
-Date: Tue, 22 Dec 2026 22:55:29 +0100
-Message-ID: <20261222215532.1231420-1-dnlbtz@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A93F10F156;
+	Wed, 23 Dec 2026 08:48:45 +0000 (UTC)
+X-Greylist: delayed 359 seconds by postgrey-1.36 at gabe;
+ Wed, 23 Dec 2026 08:35:55 UTC
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de
+ [81.169.146.165])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0CC0510E0C7;
+ Wed, 23 Dec 2026 08:35:54 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1798014227; cv=none;
+ d=strato.com; s=strato-dkim-0002;
+ b=bwjZH2aDDFnvT0JoKIWJb3fpWRDdczvCkoH14LKciFvOXZVCWt8hFLdWKeH8JpxBnB
+ Ieb68rGPljbsGZuDolPDJ7f3qalcICacnCC6jAdRYD306kpJgKjJlmo4G4asxRMUGG8K
+ +Ulr2sa3t8Bh7NKpNLNuPkMcFS1d7q63o8iDG53gdeihK/Ahoi+TKz1yAyw63yWg2/cY
+ fruahqVlY6HBXpChFCJJ4aNTGvQuoE1OwDQz3EzZT38dplaHtceoVCKdaxb2V5bc24y3
+ pJ6T+4Te3PTfzqWnXuAlHExmkGcp4qZ1DCjp3E1EiSz/NUBG/kd9BpgZ0TubmkHGdDcX
+ hQsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798014227;
+ s=strato-dkim-0002; d=strato.com;
+ h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
+ b=LYBX30EBzYrswG/MdPbH0h+HeAj+lRbnue/6Ql2tk9qZK53Nzq8pF4dtrvI6odqTYP
+ vB7sU0MffSngh1QGc3frutmwtZkSaiRA4f5vvZBxtP1F7qJKsfjrwawF4L6kucOWHQY1
+ GLaMCncN/gcM+gmi4CTaTivJJSh4lioA7A3Jfx5pAnAQIsTRRoSpJEDy1RlPvtxj4qPO
+ r5yld5KTB43GnNPw+zYRD/VOChTvML+i8tQ40WEWQlImBL2D+EYw0zU8c02GqMC6OxBm
+ TH9ncPCa7HkQnt6DP1uWRDsbJHuZeg7aiHJg+XWGvHx38+xYMY1po1+n78YEofr4bWmj
+ WyKg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798014227;
+ s=strato-dkim-0002; d=silasmueller.de;
+ h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
+ b=npHQORYue464EgoIL+Jv2Ki6dvAT58Z2TtJPPFOHgyCvYUhPBWccKDQM2GK0AG6Ggs
+ 7L0lmTcEekdzscfBxOq1HgWdurIg3bHm/6M0YhjAdLgsT+wfBJ4mPD9XRVx62Z2m9/d3
+ bxps4tliBe4KiLUN1WkgZ93Mlrz25nd0WegB+sWRpp1wt4QjyhxRugjQTCMyNl5GDJYh
+ nHKz1rm8OUiJWTWQ3DDwSfy8l7IpxSjbqUqlxTYOKl+MHNHYCf5xlb4efokcEzlf+OwS
+ /r8M6laoNL6Et6B2th31opZK2dolsjc1M+L/TygX5wIsCELk/ABak0bvpwcHj0QyFYrj
+ gxYw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798014227;
+ s=strato-dkim-0003; d=silasmueller.de;
+ h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
+ b=cBHu3lszWeNxMLb7B/CrmSr14l38A7DK8aZUsXgOWUWQjjlD8AJuYNdrbzeBvKtYhb
+ ffB9R8lsfx8Jv4yjE4CQ==
+X-RZG-AUTH: ":K2UQfVWqW+xBL7FsIGMkiIfpnrOk5YR9njkZ1CfI9YgF9JSN8527q1LYilyENBJlTxuwxeq1"
+Received: from
+ open-xchange-core-mw-gw-9.open-xchange-core-mw-hazelcast-headless.open-xchange.svc.cluster.local
+ by smtp-ox.front (RZmta 55.6.9 AUTH) with ESMTPSA id Id65162BN8Nl622
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256 bits))
+ (Client did not present a certificate);
+ Wed, 23 Dec 2026 09:23:47 +0100 (CET)
+Date: Wed, 23 Dec 2026 09:23:47 +0100 (CET)
+From: =?UTF-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
+To: Arthur Rasmusson <arthur@vgpu.io>, Danilo Krummrich <dakr@kernel.org>
+Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, 
+ "kevin.tian@intel.com" <kevin.tian@intel.com>,
+ "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
+ "acourbot@nvidia.com" <acourbot@nvidia.com>,
+ "airlied@redhat.com" <airlied@redhat.com>,
+ "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
+ "aliceryhl@google.com" <aliceryhl@google.com>,
+ "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
+ "bhelgaas@google.com" <bhelgaas@google.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Message-ID: <1725902202.211188.1798014227305@webmail.strato.de>
+In-Reply-To: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+ <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+ <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.46.154
+X-Originating-Port: 48890
+X-Originating-Client: open-xchange-appsuite
 X-Mailman-Approved-At: Wed, 23 Dec 2026 08:44:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,70 +109,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_pmops_suspend() refuses a suspend into another state than the
-previous one. Since commit e6d737e50a16 ("drm/amd: Apply the suspend
-state guard to dGPUs") it does so for every dGPU, also for one that
-vga_switcheroo has powered off. On a MacBookPro14,3, with the Radeon Pro
-560 switched off through apple-gmux and the panel on the Intel GPU, S3
-fails after an s2idle in the same boot:
+Hi Arthur, Hi Danilo,
 
-  amdgpu 0000:01:00.0: [drm] *ERROR* Unsupported suspend state 3
-  amdgpu 0000:01:00.0: PM: pci_pm_suspend(): amdgpu_pmops_suspend [amdgpu] returns -22
-  PM: Some devices failed to suspend, or early wake event detected
+@Arthur I briefly reviewed your work, and agree that there must be a
+way to virtualize GPUs when the hardware is capable to do so, no matter
+the fact that there is no support in the product description.
 
-The guard is for a GPU whose S3 attempt failed: it does not come back
-from an s2idle that follows. A parked GPU is neither suspended nor
-resumed: amdgpu_device_prepare(), amdgpu_device_suspend() and
-amdgpu_device_resume() return early on DRM_SWITCH_POWER_OFF, and so does
-amdgpu_pmops_suspend_noirq() since commit eadb85cca111 ("drm/amdgpu:
-skip the noirq suspend reset for a switcheroo-parked GPU").
+The approach to emulate the GSP for a full guest without driver
+modification is also the right path in my opinion. But I am not sure if
+such a thing should happen in kernelspace.
 
-Return early in amdgpu_pmops_suspend() too, before the guard. in_s0ix
-and in_s3 stay clear, so amdgpu_pmops_resume() returns early as well.
-last_suspend_state keeps its value: a GPU that is switched on again is
-still guarded by the state it was last suspended for.
+I implemented this approach using vfio-user-rs as a userspace device
+that emulates PCI and GSP to utilize the GPU in guest environments. This
+works with nvidia-open, nouveau and Windows guests. For nova and
+nvdriver I just tested if the driver initializes, which it does.
+Research prototype Leandro VFIO: https://github.com/silasmue/Caraxes
+[AI coded prototype]
 
-Tested on the MacBookPro14,3 with CachyOS's 7.4.0 and the Radeon
-switched off: s2idle, S3, s2idle and S3 in one boot, all suspended and
-resumed. Without the change the S3 after the first s2idle failed as
-above.
+Most of this does not need kernel code. For example a short CUDA launch
+takes about 9us in the guest and 7us on bare-metal which is totally
+acceptable. If the kernel gets extended to support such use cases I
+think it should be a small interface that provides what userspace cannot
+do very well:
 
-Fixes: e6d737e50a16 ("drm/amd: Apply the suspend state guard to dGPUs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
----
-amdgpu_pmops_freeze() has the same gap: with the GPU switched off, its
-reset fails with -EINVAL and the hibernation is aborted (seen on 7.3).
-That is not part of this patch, I have not tested a fix for it yet.
+ - fixed VRAM and time-slices for processes (mostly VMs)
+ - GPU pagetable updates that are checked by the kernel, not safe in
+   userspace with CAP_SYS_ADMIN
+ - GPU page faults delivered to the process that owns the channel, this
+   may give us real UVM in VMs which vGPU only supports 1:1 (one GPU or
+   MIG instance per VM)
+ - GPU interrupts passed directly to the VM
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+For full SR-IOV capable devices this may not be necessary because the VF
+can handle most of that. If it works only partly, the VF could sit
+behind this interface and give vfio-user a point to interact with the
+card directly, comparable to KVM.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index d671471fb..30d253caa 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -2665,6 +2665,13 @@ static int amdgpu_pmops_suspend(struct device *dev)
- 	struct drm_device *drm_dev = dev_get_drvdata(dev);
- 	struct amdgpu_device *adev = drm_to_adev(drm_dev);
- 
-+	/*
-+	 * A GPU parked by vga_switcheroo is not suspended at all, so the
-+	 * state guard below must not refuse the system suspend for it.
-+	 */
-+	if (drm_dev->switch_power_state == DRM_SWITCH_POWER_OFF)
-+		return 0;
-+
- #if IS_ENABLED(CONFIG_SUSPEND)
- 	/*
- 	 * Don't allow going deep first time followed by s2idle the next time.
+I will create a PoC for the nvidia-open driver at some point, if this
+works it could be a suitable approach for nova as well.
 
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+Best regards,
+
+Silas
