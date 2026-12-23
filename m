@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6993606A33F
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F89D606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=IFyyhBP4
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YI9Lz5UG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47E0110E3AC;
-	Wed, 23 Dec 2026 12:01:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5AA9010E31A;
+	Wed, 23 Dec 2026 12:01:06 +0000 (UTC)
 Received: from OS0P286CU010.outbound.protection.outlook.com
  (mail-japanwestazon11011041.outbound.protection.outlook.com [40.107.74.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5427B10E31A
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:00:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 960E010E31A
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:00:55 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fgva18QgDKawkPAfxXSCH15LbGs5/isCvOHfyYLVuXcN73ZuQqMTD01EbKQ/OnsmKthmtatpmeWpRiCpXjE9iA7801wtTM1MxFd0Adzl8rX9cfoBseqNRtWEUtIL5cjt6XbCHydcyUgJB3UAz+ywAx0yaAqEvpVnMfoZFzuRS0WVALpPZAGVnYbPpjLQMTjPt/uIliLbYq1wfXKNB2xHSh6pfxwpICa25+8qx5n6S0A3Rs1fzIUnc9tIQBInWNEZsnZ9Dhv0+Y06mT9DtzMACwuhqYUG9do8CoPbyc5bsJzNeC9PYQ/dBnfjvjOyhNKE0gATnesHw41t90U0LonMag==
+ b=HWVuobSTvgqq1K2NYvjdVgwfzq5cpZoc5VlNqPsbgC6MQGC0HluMZPbE4OaN9N1j+FRBES+i5gSJZjkcA8FGUaLG6LWQfx2wjDAHSkne6AmxgzzNsxLhl+mJ+cP4TxSoyJxayVx1wQ1FcWuiBu6TvgoY/DOQaj/qevj3+Ka8ofRaj862xLN7/D3qRnWFKOfSLKrzD2uttDXPCU/H4u1ECvy/myiqaBV1KsA2WLqJwdIapVQ0ffi0p//1YVs3uSEy1DWVXzsC4UeUgfgQ73dgVeSKMz+y6zV1r3sDS8JJCKQ/jDruBO7RAGXFG/tJGHud36AjhWHNzh/rB8cxv9FkPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6Z4dYwR40sGvqeUZdBFpDp6FoRADXN2Oo5c/whD7Nvs=;
- b=e+5Mw3UcfqXOpl6+m6ki+B44bOvGUuZha7RzCZ9/eLtgsaF3Pexc79uckeVXKI9n7wCZ1t92T1uEmtdP+cznJen9/056niUWC1LFAP/aGP2fYpFQQqJBFY8EF6OKPsSBFEY/gVWTIP4T/vyfHakz0J9j57i64AOet7zEEDddi3hbXUntepCmxZoGCoHJVRRyKY692c+84ILg+yXln+tQsKIreiuksZ6n9qu+mz0zgHkVMZkBorOqrF1MzfXZ9OjD9qtjz/QnCB8PQ6wfgjXt0wUI7MylBF+IepyWRV/Rdytl9uauYNsQ66SNRFWTSSpk6h29daSbb6FJ9dLx1OqMRg==
+ bh=p+IT3CHH/DzJh3wOJ6T+Wf43SHTV+jXhvrlZsfBVxYc=;
+ b=FQy89ICjqIRz7x5RVx+XtHmuvFa+fmFPFG9ETDHvz9ZDi8BXy/ix4p8AEMhTWcb4YVz1C5iHqnvJtNBMI4EvGljIEf5KTMTJz+fEgo19s5nvpjzgAAuToPivQCeHGTK7LGMI6fp9E5EMolhWN+gpgMAdc/bssflrcfnHzmGU4Q8TWtUcgMb+YHmkihrCj/AbY4X1RgDKpYs5CNJ6V8gIVTYzYgz85kby20NSgx4Ksjp3s0rx6vqcgpQ5OlaXN+QMUtG55tgwoO9L2rfDlgsw4gk/7AnuFqeowbULjtTYnwh8C9DDXaswoKC1gpOf6TbIykjWU/EIIWnhk9NYEBV/GQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
  header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6Z4dYwR40sGvqeUZdBFpDp6FoRADXN2Oo5c/whD7Nvs=;
- b=IFyyhBP4eMsZBzND/5nqwax9uOSRVGXUE+emvCQ/9iVv4GvSKRADFKjtnSbAzLggqtmmK0V+CWoQoXk6OyytOIw06e5Y5VaV1t/8+Zizj/vTu2KvHjtDs6XlLeUuQwkPWS4lfTUuESDTuEGC1VNvhM+v3QNCcIBWTAtaGCE5Y/s=
+ bh=p+IT3CHH/DzJh3wOJ6T+Wf43SHTV+jXhvrlZsfBVxYc=;
+ b=YI9Lz5UG5a39Aj5oxJT0doF7LE/CSYVUfpT4PpqNSR7OFbUaGWbV5gQ0vSRueB6WfM5pHuzgSwGjV0xSTmgZbFainzTy9YpyRVYf5KJDFbLHG555OXlXvFDkx9OMRZbHbrDiPqjCiWWLO+h8iivGGzkc93NnAkbJ0rp5FNbkkUg=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=bp.renesas.com;
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  (2603:1096:604:521::15) by TYRPR01MB15880.jpnprd01.prod.outlook.com
  (2603:1096:405:2d5::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 12:00:46 +0000
+ 2026 12:00:53 +0000
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 12:00:46 +0000
+ 12:00:53 +0000
 From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 To: tomm.merciai@gmail.com,
 	prabhakar.mahadev-lad.rj@bp.renesas.com
@@ -54,12 +54,11 @@ Cc: linux-renesas-soc@vger.kernel.org, biju.das.jz@bp.renesas.com,
  Magnus Damm <magnus.damm@gmail.com>,
  Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v12 03/13] dt-bindings: display: renesas,
- rzg2l-du: Add support for RZ/G3E SoC
-Date: Wed, 23 Dec 2026 12:59:46 +0100
-Message-ID: <0060e9d872a2e12bd18c7eb2f0c9d6d24225cb2b.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v12 04/13] drm: renesas: rz-du: vsp: Match the VSP when
+ looking up the primary plane
+Date: Wed, 23 Dec 2026 12:59:47 +0100
+Message-ID: <641c52bde6d7e2bf9df3e170e8782548056b83fd.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
 References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
@@ -72,57 +71,57 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB15880:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4989d545-c067-4f7e-7fe6-08df60ec60be
+X-MS-Office365-Filtering-Correlation-Id: efc6121f-c531-4b2a-b821-08df60ec64c4
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|52116014|7416014|376014|23010399003|56012099006|11063799006|6133799003|5023799004|3023799007|38350700014|22082099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: xb029zoiNBSuE7lVZL34v/iP9ZIlAUtRW572ZkehE//MuoqWJ0eBfS9hWGPwlOMqU3PKKOqu8zbtQyiwYOg67H1y7Lo+7e0ipEm99o6o1dDB9exMxP1sh6aBbiMI+6HnlkBrf/PXc8lPGkLoMOflnFBlTEe6ZZFInuEQODh6EP8Mhwiw/IO3edECVFDAcTZYGkPk3H/wzSBwFi7vV/kWLOWJLZubqCBKQ+SYu09suuBoGvBwJd3WLlyMotQjTU4nQHbwhUFmOwesHQYFxo4g5OtRoF/UWjX+mK/j+6moQiqjAEBGP91PVPNmCqJlZjy7j49DCpv20mwe13xwHdfEQMPD+L1oG6ysEZZmBswCeqHyh6BbuKs6Yd/8Azk+3jEFKJ395de3exTxnGzCPwPpL1/dFCeCU1Wu6MCVQsSfp7QLinqcnmCrSfdh9Fh2Wq5tj8Il58cNnyPWm/tOVFmosQShJKDqABEeqLh0//e8u9oRVa98+lb6U48ip7mOruYjxoQu4AJ2fnvn8qMIPCEnRsAa0HMEF1P+wWPq77odSRCr3karp0m7agWG8vNlJChrApV65aeEE4pK0VyBx2R84zKjRFS6aUvhvA5xHBcSL6+ineW24iDz7tcNynxhnGMl5rSiY++ZwIErAxDamJFZGRaBcY6r10LXs76cMa+R5JY=
+ ARA:13230040|366016|1800799024|52116014|7416014|376014|23010399003|56012099006|11063799006|38350700014|22082099003|18002099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: oLvj0w835tJSKDMx0+fjz107aGK4FFYeV12Q3iwmf00WwtS3QVzZtTfVHXsV19EIIgT/q0Z1o46AXgZBa0LPSPB00r6yJ/xieCjUbPdy0cY8M3VWZVoD85XDx1qGJoA0vD4YCBGXOAEG9NH32A/LpbTaFJYUVVbhpfXbBQigD+RTett2L9FOWMXYifVS/i0XRHyQpAoRPg9e+mqYvVS9s0iZiAiSHd0+6kdV3qmrvq4WnFioVwYUPYwUE9TMoGQ7w3pcCef1IO04LqGq8+ntWz3KLem+ZOBvL/ll4Z+z8IRUvNibPDPadvnz6oqdT3Q+VcreWDbluh+H2vTbIddfqBLU60GTgXc6rAsehV4j+2V/ffjle+vWJTDg9gDnVaI8qsMeV6adG/XIToAGzVRgTZ56Sw5C1joBHfSQxgODIPo/1/lpd5oTNi2axJMFzsA8h97EcW4L7CSXVcG7wwvq+74fH7xqjp8zcn+gtyGGT4a8ry1LrMX5feWwBa5P2q33HjT/NRbnSP5Qga2ogNINP1HelBZI35DTrn3lB9DBEZjgTTA7ruGAvCvZLCEEgDR/M8k0fHu2AojxdJTVnm22m6sHFkRLWHgxxYlJQ0NIiC+hYHbHXPtzXtRAoPDNTdgHBqaO7W/e1/f/tNZ9PZNPyCPUqjfO7dpQiNKac0+boVmrxzrMmOyswesm1QLYyt0iA6pk0QIn/PpIKsAuzVv7KlyQL/ZzowqS4Eg4pOyRAEw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:OSOPR01MB295138.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(52116014)(7416014)(376014)(23010399003)(56012099006)(11063799006)(6133799003)(5023799004)(3023799007)(38350700014)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(366016)(1800799024)(52116014)(7416014)(376014)(23010399003)(56012099006)(11063799006)(38350700014)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pAipeDq7qVoWRD4JKZFi5RPH1TnS8WRoOCdE+FC7TadfnsYdfvk6vYak49kc?=
- =?us-ascii?Q?60ZAgRDQ9U/enVMW5yTwu6SzO/YGJZSmAy/3zDSRE6bVMbUpGbwPYlFyHQQ0?=
- =?us-ascii?Q?pJP155QI5rfl4QnvAglaStnkgH6H/4hQdT/Jz74dRMZpR+/WsjdW6mCghPgC?=
- =?us-ascii?Q?FDncQQ13u4hTGu77CjFNZ1na4mMonf+AVvySxlSvxVQrgxmJnAkcUmcn2D+Z?=
- =?us-ascii?Q?fGiqtPAu34FHHXkRJzRMUs5ZNB2w+S1iZG03k8/qJ0sdGizUjs/UeQ2fVzp4?=
- =?us-ascii?Q?rQNCJd6kHTjue/PH5lWrUI3TMJe3V1z3dkIMhxqGwCEMPJZPA3MTJEZxj3u2?=
- =?us-ascii?Q?vsDgU8S8zImqfVIgoJrqBCzTp9pas2F1LFQbtpN+8UudKya2u4Q9+cdNo+Q/?=
- =?us-ascii?Q?QJF4fME0U1XJYjHgKwMjeZRTJXt9p500zDnkg04NBeE00eM41aZihwpxmHPu?=
- =?us-ascii?Q?7ETztYIvDmKnYxJNXExdUGkPam3iFUgQl87nSV+/5FLEnjtl3sX0wrs9oVGL?=
- =?us-ascii?Q?PHDVgWeBTpO1ECXigBpnrXvfJwoGFsW1ibkftyGcGB3TouIhJdSx9+qqi5tt?=
- =?us-ascii?Q?x1CRQHOrptEvGw/icvfh5WVFs4YUtynGCXRJt+mo/xz7NtgNNR3HbuQZje3o?=
- =?us-ascii?Q?jL0gqZcB46ZQWxLgSSEKzgVvwJF6We5qgYinrxrDlI6GihAfK/YT9G88C1Gh?=
- =?us-ascii?Q?zleUUO8ltu/V9xLTB+X6BHcBt+DpKTh1rXbNLKrUf3bxPAvk0TxwpZMcdOdv?=
- =?us-ascii?Q?pFA1VtAqkJ6eDwkvtYLQtrdxjtQSZZsE+3LyqFJWBCGxwt4rDrq7SIczdXo3?=
- =?us-ascii?Q?ZdgxDCMRjnuEG2tJqdiwK0EkTvClmPl0iXfd6NaSg6P4zeZHJTJiaB8wVjq8?=
- =?us-ascii?Q?jGeGsIlAy+Gg4t27Sf0t+ENKAXVlGc6gPlzRrDZ8CTmoXvIrpd7cSExzTnLj?=
- =?us-ascii?Q?UYUTsr+yAgVEse8j4I+TNgZ84gmhJSfW5wmYj7meDYEnMEEb+BUOSGJC7wh4?=
- =?us-ascii?Q?ypazyUuckiB6RIMzADFqisoH0gNc23mJcqNSZ9OT5n/jv9zJdhzhnzaNnEQQ?=
- =?us-ascii?Q?+UBNohE+A0I624bxlMnAZoLWfJm3Jhx914tieR1MJuzaxmdX6MyqM4vdqiTC?=
- =?us-ascii?Q?w1Guffdytlq8zbn5NPKl1yE2P5fIaZq/uzP/rIyhTNR7E52YnYVfy8zYU9xP?=
- =?us-ascii?Q?V4TexEneGOJon/nkoCJ+qbB8sOEzgyEBpVdHListt84HFzURYcxoOacwOglP?=
- =?us-ascii?Q?wd+qnJ25qY2VdYQldRBhinGhuofoU3rkbvL+bIrDs39+utET+K2B7r01DXeE?=
- =?us-ascii?Q?lXX+SAVLsB7KVmDaTYSxJkW10OlA7wtOLOI3KZ/PBIPwrdCveJh8rkgxoogz?=
- =?us-ascii?Q?Mtf3ls4slKwqFvGVrEqpfuPWEaZTeXBTW0kj2GeQDAIIPk6hcqCUElyYHdOs?=
- =?us-ascii?Q?MflsOXvuRM2TPWpgd7oHItG/kMOFalmyobzLqnbKrObq4bgCilGNETce1Tws?=
- =?us-ascii?Q?e1wykpBNQ7nB2CBLPCQsYQEOTsA76nxmpSsfh5LXUChs81zShxBsxJYcl/hr?=
- =?us-ascii?Q?8M4abBdEXI8mBfrvkQPuJKYCplHRygGPR9wx2+e+dY6cWGCopSYH0hGfdSIH?=
- =?us-ascii?Q?YfFL+xcMIJiImoRLqujaUutQpCAuhUTXU4PJ/Iwo/rMirVdzpuiZMh6JptWb?=
- =?us-ascii?Q?rF7Fn6iwrjpOOS6r4IM3SL2TUQeMWv4HVUVHIPmMNFiDFe2POhEEIOxuphj1?=
- =?us-ascii?Q?Kvy5AMCMkxYqgBZDwk2Z/hNJhkWLep6SVjYnqzr2eWLj9RpKna4D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?YWw23jMFSCrUDSVMxfUN6Cy36DWQbawPtvM/a2SlYEnlSROuW823RdeHMevJ?=
+ =?us-ascii?Q?pLTiM6zRWoKkzUWcZ74EODj5RmnqCxrp8/X8wLXyaqrKGV3cLtrITt5M/bik?=
+ =?us-ascii?Q?v2poFX2CE7twyTT0dsFJHwA0kMW8D2BxH0qqULYr1ybD8v0Bo0QSmPB2lKpy?=
+ =?us-ascii?Q?NfFr4UueHrtLBxsVSdRBMHYlDSzA/iDAFy+p+tI+UMJDzo6p/LrqVFfOxisy?=
+ =?us-ascii?Q?Ohq93Ezdzxvlb2k/GxxEBdI9tO9LVtzIA7h6ZR8gag70dTP0+cRhnGcIGPbC?=
+ =?us-ascii?Q?BSz0gjZNOwOfKgD7Gl3NcloafCS+zeKIhF3FvA3RZJUq9pP7nPllRyUKBeQx?=
+ =?us-ascii?Q?dlOIQslvNsCVzLOUxsh2xN1IZkq5nAWmKNu/k8vAKbvO5WeDNYQPR840xMgZ?=
+ =?us-ascii?Q?HOCaMmpeS382KcBzkF+oMleuFTHjcgmsZIw7RJgTHqbj3VudG0ppmZURD8bj?=
+ =?us-ascii?Q?Aw4+8gsZeMcFTeJXPxReRxIACsPeMxrrL9LmH/r4YavZAA6Rr9KfU2BRBz3n?=
+ =?us-ascii?Q?54q7eb536wa7lQTpmdnkLLz6bR4HKrgcsd7EDH76dg5W+AyyPOBitZDQzV/Z?=
+ =?us-ascii?Q?6MvtmIcU3ueV9Hxy2uOVjj5t9ogjFpNslpQLuj+BlfBK5bd6bi6zdxidxZUB?=
+ =?us-ascii?Q?+iWUc5G+YrO98eg+cornUFRNHXZt37IP85ELpTTn2wY7jAzaqMsQIFLN1aXB?=
+ =?us-ascii?Q?gmlho4PAfzcwPvZNkhJkj8SLbFo7gPz/t3TrEkimF+x2u6P29M9BuwprxIng?=
+ =?us-ascii?Q?xPVHAuIhO8s2lYT1ZyGQGaQHmyx3PIFovpm10But2KWrjBA8+udnHnepc/po?=
+ =?us-ascii?Q?938rVs5ad7ueKZTgPEL0sEM1We/+kQzqaaZhxzOR8x3iH2St5TX4OVe5zXBi?=
+ =?us-ascii?Q?YGHxfD+a6aHDzf0yWFOLcja/CjZ3kSEiNGHi9D3u2Mh9N6FtniDOsYFVHsBw?=
+ =?us-ascii?Q?g2Sg/L2h4cSC/x5C8FQrtRQoWQqtUztO4lAZkn+8oF8K6bKdQjIateCiHnAj?=
+ =?us-ascii?Q?NLPG2I2BxfA5BHcaXsp8Iy+D1vhCMLiVn4pfI3id8yN5MPi6hyBDulFxNtI8?=
+ =?us-ascii?Q?ZVFwzxAyJ1hfLRnNW+fHmUY6Wolmxa9RPwyUx2aId7FhA90DfHXNvBYK1mAk?=
+ =?us-ascii?Q?vVSTX0mXILK5ShNgly4mW2vMxOGL/E91GoVhejhQh7zcn46vovsL5ZmVcRGh?=
+ =?us-ascii?Q?USQYA3bLgZ2dlKSImh0QsubBCprWPaY2bsKrYIIyl9mqzDkFL4FIrbFgSHY2?=
+ =?us-ascii?Q?+YZz/wItTaw+SPINJfUH7W4RFn61Ie5eECrKyq/1qjvpteDXVOCXHvGEWEHh?=
+ =?us-ascii?Q?6O35G6dpcwXPNN/O2ilug7UoECv/wb+1WukMxdRle2k8W171VBYo2N1qO5AG?=
+ =?us-ascii?Q?ZHL6nj3AJbm61amq89Vtxj8cNk9faL4043miw7DKpiKvTdOwVlEDfKygYZgQ?=
+ =?us-ascii?Q?P0FAZrfjSMkkBEov46xn2ptEI1D2QQVaRmQeNDAw/pd6bABuMW2vXhOuVCl6?=
+ =?us-ascii?Q?SnsMvsYxZ8Bp0nqKdF47+EApZMaAMmUwykUu0l7STDDqQeADpEfpOnrcWfJz?=
+ =?us-ascii?Q?q7r3Z6NlKoOyamkg2vahuKF1/96fQoN3EqOhlrIvf20o/qd9/WAMUwuRr6Pg?=
+ =?us-ascii?Q?XaZ8FSPLctYWa/82ngX2GnP2mPl3sy/ffa6NwIocdMu14ZPLIOGob+l/VY/Z?=
+ =?us-ascii?Q?TSyH+6XLDAS840wtupUJfKRzC1FMj5glLrP16MMaUAiN2q6ZmsTZXj59LjgZ?=
+ =?us-ascii?Q?FnB52zqFk5epBm6biQBQdn6JwE7pdr38Z4Rfm05H+aisZ/2eER/F?=
 X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4989d545-c067-4f7e-7fe6-08df60ec60be
+X-MS-Exchange-CrossTenant-Network-Message-Id: efc6121f-c531-4b2a-b821-08df60ec64c4
 X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:00:46.4381 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:00:53.2519 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NqHNrBmIQYWmIYxRMz7S3bh1e7dRmdgcv+5FUcihvO5Oip1gIBVSVMUnJK1mh16xttX9ZVyukSja0zcOwecPsVzHdr33F+jEQidb4L2Nx1KfnnH5mFgPmyh0YT8meyrU
+X-MS-Exchange-CrossTenant-UserPrincipalName: sjpDmOIcql/Ev8OglTbTIIaWdk+6abVvkWIlhJL0CLWJDkZuK9GSLK4m1l3NlW3Ja743lTjYd1xUSyQef4/V9lsGNuVJ+zeUpvP6RasySZVWxMlt4wg9Yecyg0uEq90H
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB15880
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -135,155 +134,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RZ/G3E Soc has 2 LCD controller (LCDC), contain a Frame Compression
-Processor (FCPVD), a Video Signal Processor (VSPD), Video Signal
-Processor (VSPD), and Display Unit (DU).
+rzg2l_du_vsp_get_drm_plane() only compares the plane index, but each VSP
+numbers its planes from zero. With more than one VSP, as on RZ/G3E, the
+second CRTC gets the primary plane of the first VSP.
 
- - LCDC0 supports DSI and LVDS (single or dual-channel) outputs.
- - LCDC1 supports DSI, LVDS (single-channel), and RGB outputs.
+Match the VSP as well.
 
-Add new SoC-specific compatible string 'renesas,r9a09g047-du'.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
 Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 ---
 v11->v12:
- - No changes.
+ - Collected tag.
 
 v10->v11:
- - No changes.
+ - New patch.
 
-v9->v10:
- - Collected Krzysztof's tag.
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-v8->v9:
- - Step back to v5 + added refusal of port3 for others SoCs.
- - Adjusted order and ports description.
-   [v5] https://patchwork.kernel.org/project/linux-renesas-soc/patch/ca022fdbba5236c36e0cb3095db4c31e8e0cb1b8.1770996493.git.tommaso.merciai.xr@bp.renesas.com/
-
-v7->v8:
- - Rebased on top of RZ/G3L du support [1]
- - Modelled using ports/port instead of port/ep.
-   [1] https://lore.kernel.org/all/20260826174854.199139-1-biju.das.jz@bp.renesas.com/
- - Improved commit msg and commit body.
-
-v6->v7:
- - Rebased on top of [1]
-   [1] https://lore.kernel.org/all/20260429170012.366537-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
- - Use single DRM device aggregating both DU instances (1 DU dt node),
-   modelling single port for each DU0, DU1 and multiple endpoints for
-   outputs.
-
-v5->v6:
- - Extend patternProperties from "^port@[0-1]$" to "^port@[0-3]$" and
-   explicitly disable port@2 and port@3 for existing SoCs that do not expose
-   them.
- - Reworked ports numbering + improved/fixed ports descriptions in the
-   bindings documentation.
- - Improved commit body.
-
-v4->v5:
- - Dropped renesas,id property and updated bindings
-   accordingly.
-
-v2->v3:
- - No changes.
-
-v1->v2:
- - Use single compatible string instead of multiple compatible strings
-   for the two DU instances, leveraging a 'renesas,id' property to
-   differentiate between DU0 and DU1.
- - Updated commit message accordingly.
-
- .../bindings/display/renesas,rzg2l-du.yaml    | 28 ++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml b/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
-index 5c9b15a09dee..14315b2898e1 100644
---- a/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
-+++ b/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
-@@ -21,6 +21,7 @@ properties:
-           - renesas,r9a07g043u-du # RZ/G2UL
-           - renesas,r9a07g044-du # RZ/G2{L,LC}
-           - renesas,r9a08g046-du # RZ/G3L
-+          - renesas,r9a09g047-du # RZ/G3E
-           - renesas,r9a09g057-du # RZ/V2H(P)
-           - renesas,r9a09g077-du # RZ/T2H
-       - items:
-@@ -66,7 +67,7 @@ properties:
-       model-dependent. Each port shall have a single endpoint.
+diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c
+index a60fc913bfde..a18cfcb7ea16 100644
+--- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c
++++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c
+@@ -80,7 +80,8 @@ struct drm_plane *rzg2l_du_vsp_get_drm_plane(struct rzg2l_du_crtc *crtc,
+ 	drm_for_each_plane(plane, &rcdu->ddev) {
+ 		struct rzg2l_du_vsp_plane *vsp_plane = to_rzg2l_vsp_plane(plane);
  
-     patternProperties:
--      "^port@[0-2]$":
-+      "^port@[0-3]$":
-         $ref: /schemas/graph.yaml#/properties/port
-         unevaluatedProperties: false
+-		if (vsp_plane->index == pipe_index)
++		if (vsp_plane->vsp == crtc->vsp &&
++		    vsp_plane->index == pipe_index)
+ 			return plane;
+ 	}
  
-@@ -110,6 +111,7 @@ allOf:
-               description: DPI
-             port@1: false
-             port@2: false
-+            port@3: false
- 
-           required:
-             - port@0
-@@ -127,6 +129,7 @@ allOf:
-             port@1:
-               description: DPI
-             port@2: false
-+            port@3: false
- 
-           required:
-             - port@0
-@@ -146,11 +149,33 @@ allOf:
-               description: DPI
-             port@2:
-               description: LVDS
-+            port@3: false
- 
-           required:
-             - port@0
-             - port@1
-             - port@2
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: renesas,r9a09g047-du
-+    then:
-+      properties:
-+        ports:
-+          properties:
-+            port@0:
-+              description: DSI
-+            port@1:
-+              description: DPAD
-+            port@2:
-+              description: LVDS 0
-+            port@3:
-+              description: LVDS 1
-+
-+          required:
-+            - port@0
-+            - port@3
-   - if:
-       properties:
-         compatible:
-@@ -164,6 +189,7 @@ allOf:
-               description: DSI
-             port@1: false
-             port@2: false
-+            port@3: false
- 
-           required:
-             - port@0
 -- 
 2.54.0
 
