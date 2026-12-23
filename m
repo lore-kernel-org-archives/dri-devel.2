@@ -2,45 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA88606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D38606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 03:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biVqOa46
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEOoQofn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DDAB410E28A;
-	Wed, 23 Dec 2026 02:43:05 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8939710E28A
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:42:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5211043A35;
- Wed, 23 Dec 2026 02:42:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF16D1F000D9;
- Wed, 23 Dec 2026 02:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797993779;
- bh=nFhbm+8WZ6POuUHx5D+lnNEBDucRzI4bBGbzqMDY+Uo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=biVqOa46d2REScSo5uOlI2YI4evw+riC2ZYm78Ghp8ruEhwX4Z7U1oG96e/e5I4Rx
- FUqwHSxZiyaUCYFpQbqlB1TEAMsYaRt47dRlaKUBuZhLNdQdQjPU2Mya7FL161WNGf
- U1Y30A/hJHwlfltrOAxiigvpWzF/KyQHPMr4ojhnRql34CuS2gTgyfOl49SCrgP8+y
- NcftD1It5edtbCQbeQBhWYWt/rrbztEBgxvraWX2fik7Y1o7kJKIYmZH+JULQ1YkaR
- xIraGVDH3z/6x7XG/z3sP6hMZnI2YWXcl1Wdf+8bG4Vaump3MeROAQJtvMShtuaKog
- 1oJ3QLn0YjEFw==
-Message-ID: <sashiko-outbox-285285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] drm/panel: Add Freenove EK79007 panel driver
-To: "Zhentao Lin" <173039613@qq.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <tencent_6159BC9DD00341DFF26D0AA3BB9CC832F205@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
- <tencent_6159BC9DD00341DFF26D0AA3BB9CC832F205@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AB5810E438;
+	Wed, 23 Dec 2026 03:05:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C79F10E03F;
+ Wed, 23 Dec 2026 03:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797995125; x=1829531125;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=9GUCdjY8W/4FTu3IebpGosKnDT5wFt0bcEglawsHDvg=;
+ b=GEOoQofnQ6R/LaNpyCE+yLt80yqvIb3/2v12aWwdcNAkGubdmvtuiZlF
+ wwd9gbKOhDWILZGRdbCKfqYKuBQDtdQisnj1yaEwfImuSWY72/bL0a2go
+ Hau9d6Vxp/bgqW/HVXvlmkN9wfgYMpr7Oksekkbf/LVHrTGEfB/5o2JGo
+ ZItgBGuHEOjV1DfDkPbPxR6UjBMtHF4SgDpQo2eEw1tZOOvDxdqwTKkxl
+ uhuI7umw7+Lh05hf4Gp1JJP8OsDVZ+P3cIu88mBFn1BZ4lLf9tw6ri1pm
+ wCQsX7jYoMos61Dr1HfRzjdZnc7UXwenuii8b2n4/TicLnyfFmSya6F7b A==;
+X-CSE-ConnectionGUID: V/DJuBZjSEGg4sfUVO/ZJg==
+X-CSE-MsgGUID: /9gmkb8dSW2RoX+UmkhMxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="238571"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="238571"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:05:25 -0800
+X-CSE-ConnectionGUID: 4Lws9GOsTvmZ3S0yRXZSvg==
+X-CSE-MsgGUID: gE+4BhPARcK5+dQjzavHsg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="21137138"
+Received: from linux.intel.com ([10.54.29.200])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:05:24 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+ by linux.intel.com (Postfix) with ESMTP id 5D94E20B8CEE;
+ Tue, 22 Dec 2026 19:05:21 -0800 (PST)
+Message-ID: <0cf07d5d-0c76-4705-a2c3-baa3a6454cbb@linux.intel.com>
+Date: Wed, 23 Dec 2026 11:05:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:42:58 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] drm/xe: Fix binding a DONTNEED VMA whose BO has no
+ pages
+To: intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ rodrigo.vivi@intel.com, airlied@gmail.com, simona@ffwll.ch,
+ arvind.yadav@intel.com, himal.prasad.ghimiray@intel.com
+References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,206 +70,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/panel: MODULE_AUTHOR mismatches commit author and
-  Signed-off-by metadata
-- [Medium] drm/panel: post-registration orientation attach in
-  freenove_panel_get_modes()
-- [Low] drm/panel: open-coded fixed mode setup in
-  freenove_panel_get_modes()
-- [Low] drm/panel: manual registration and DSI attach instead of devm
-  helpers
-- [Low] drm/panel: raw msleep(120) ignores dsi_ctx error in
-  freenove_panel_unprepare()
-- [Low] drm/panel: missing GPIOLIB dependency for
-  DRM_PANEL_FREENOVE_EK79007
---
 
-commit c992d9c8a7e26a483ad4a5a9240ea812fb89c147
-Author: Zhentao Lin <173039613@qq.com>
+Please don't apply this version.   Sashiko's review found issues, and I 
+will study it and send a v3 later.
 
-drm/panel: Add Freenove EK79007 panel driver
+Sorry for that.
 
-This commit adds a MIPI-DSI DRM panel driver for the Freenove FNK0118C
-7-inch 1024x600 panel based on the EK79007 controller, along with its
-Kconfig, Makefile, and MAINTAINERS entries.
-
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 7a520b4d60fef..d8e7468de24b0 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -190,6 +190,16 @@ config DRM_PANEL_FOCALTECH_OTA7290B
->  	  to enable support for this panel. To compile this driver as a module,
->  	  choose M here.
-> =20
-> +config DRM_PANEL_FREENOVE_EK79007
-> +	tristate "Freenove FNK0118C EK79007 MIPI-DSI panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on BACKLIGHT_CLASS_DEVICE
-> +	help
-> +	  Say Y here if you want to enable support for the Freenove FNK0118C
-> +	  7" 1024x600 MIPI-DSI touch panel, which is based on the EK79007
-> +	  controller. To compile this driver as a module, choose M here.
-> +
-
-[Severity: Low]
-Should DRM_PANEL_FREENOVE_EK79007 depend on GPIOLIB?
-
-None of DRM, DRM_PANEL, DRM_MIPI_DSI, OF, or BACKLIGHT_CLASS_DEVICE select
-or depend on GPIOLIB, while freenove_panel_probe() unconditionally requires
-a reset GPIO via devm_gpiod_get().  With CONFIG_GPIOLIB=3Dn, the stub retur=
-ns
-ERR_PTR(-ENOSYS) and probe always fails.
-
-> diff --git a/drivers/gpu/drm/panel/panel-freenove-ek79007.c b/drivers/gpu=
-/drm/panel/panel-freenove-ek79007.c
-> new file mode 100644
-> index 0000000000000..e5d699b7e9f77
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
-
-[ ... ]
-
-> +static int freenove_panel_unprepare(struct drm_panel *panel)
-> +{
-> +	struct freenove_panel *ctx =3D to_freenove_panel(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	msleep(120);
-
-[Severity: Low]
-Should this use mipi_dsi_msleep(&dsi_ctx, 120) instead of raw msleep(120)?
-
-With raw msleep(), dsi_ctx.accum_err is ignored and a failed
-MIPI_DCS_ENTER_SLEEP_MODE transfer still stalls for 120 ms before asserting
-reset and disabling the regulators.
-
-[ ... ]
-
-> +static int freenove_panel_get_modes(struct drm_panel *panel,
-> +				    struct drm_connector *connector)
-> +{
-> +	struct freenove_panel *ctx =3D to_freenove_panel(panel);
-> +	struct drm_display_mode *mode;
-> +
-> +	mode =3D drm_mode_duplicate(connector->dev, &freenove_panel_mode);
-> +	if (!mode)
-> +		return -ENOMEM;
-> +
-> +	mode->type |=3D DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
-> +	drm_mode_set_name(mode);
-> +	drm_mode_probed_add(connector, mode);
-> +
-> +	connector->display_info.width_mm =3D 154;
-> +	connector->display_info.height_mm =3D 86;
-
-[Severity: Low]
-Can this reuse drm_connector_helper_get_modes_fixed() instead of open-coding
-the fixed-mode setup?
-
-Setting .width_mm =3D 154, .height_mm =3D 86, and .type =3D DRM_MODE_TYPE_D=
-RIVER
-on freenove_panel_mode lets freenove_panel_get_modes() delegate directly to
-drm_connector_helper_get_modes_fixed(connector, &freenove_panel_mode).
-
-> +
-> +	drm_connector_set_panel_orientation(connector, ctx->orientation);
-> +
-> +	return 1;
-> +}
-
-[Severity: Medium]
-Does calling drm_connector_set_panel_orientation() here attach a property
-to an already-registered connector?
-
-freenove_panel_funcs already implements .get_orientation, and
-drm_connector_set_panel_orientation() must not be called from a panel after
-drm_dev_register().  With a rotation property in Device Tree and a DSI host
-that does not set orientation before registration (such as
-sun6i_mipi_dsi.c), the first mode probe calls drm_object_attach_property()
-on a registered connector and hits WARN_ON() in
-drm_object_attach_property().
-
-drm_object_attach_property() also updates obj->properties with plain writes
-under mode_config.mutex while concurrent ioctls read obj->properties without
-it:
-
-CPU0                                   CPU1
-drm_mode_getconnector()
-  lock(mode_config.mutex)
-  freenove_panel_get_modes()
-    drm_object_attach_property()
-      properties[count] =3D prop
-      count++
-                                       drm_mode_obj_get_properties_ioctl()
-                                         drm_mode_object_get_properties()
-                                           prop =3D properties[i]
-                                           prop->flags  <-- NULL deref
-
-On weakly ordered architectures such as ARM64, observing the incremented
-count before properties[count] is visible can cause a NULL pointer
-dereference.  Removing this call and relying on .get_orientation avoids
-both the warning and the race.
-
-[ ... ]
-
-> +	drm_panel_add(&ctx->base);
-> +
-> +	ret =3D mipi_dsi_attach(dsi);
-> +	if (ret < 0) {
-> +		drm_panel_remove(&ctx->base);
-> +		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void freenove_panel_remove(struct mipi_dsi_device *dsi)
-> +{
-> +	struct freenove_panel *ctx =3D mipi_dsi_get_drvdata(dsi);
-> +	int ret;
-> +
-> +	ret =3D mipi_dsi_detach(dsi);
-> +	if (ret < 0)
-> +		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
-> +
-> +	drm_panel_remove(&ctx->base);
-> +}
-
-[Severity: Low]
-Can this use devm_drm_panel_add() and devm_mipi_dsi_attach() instead of
-manual registration and rollback?
-
-Since ctx is already allocated with devm_drm_panel_alloc(), both helpers
-unwind in reverse order on probe failure and unbind, removing the error
-cleanup, mipi_dsi_set_drvdata(), and freenove_panel_remove().
-
-[ ... ]
-
-> +MODULE_AUTHOR("SuhaylZhao <895761900@qq.com>");
-
-[Severity: Medium]
-Why does MODULE_AUTHOR credit SuhaylZhao when the commit Author, sole
-Signed-off-by, MAINTAINERS entry, and DT binding all list Zhentao Lin?
-
-Commit "dt-bindings: Add freenove vendor prefix" earlier in this series
-shows SuhaylZhao and Zhentao Lin are distinct contributors.  If SuhaylZhao
-authored or co-authored this driver, their Signed-off-by (and From or
-Co-developed-by) trailer is required; otherwise MODULE_AUTHOR should match
-the actual author.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_3C94F3588A3=
-C2BB563790CEA93BC85631C0A@qq.com?part=3D6
+On 12/23/2026 10:07 AM, Baoli Zhang wrote:
+> When part of a DONTNEED VMA is unbound after the shrinker moved its BO
+> to system memory, the remaining prev and next VMAs are bound without
+> validating the BO, and that BO has no sg table.
+>
+> Patch 1 fixes the resulting NULL sg table dereference in
+> xe_pt_stage_bind(), with the helper Matt suggested: a BO in XE_PL_SYSTEM
+> is bound like a purged one. Patch 2 fixes a page fault loop on
+> fault-mode VMs that shows up once patch 1 is in: the remnants were
+> marked valid even though they have no pages.
+>
+> The IGT is "tests/intel/xe_madvise: Add tests for partial unbind of a
+> DONTNEED VMA", reviewed by Matt:
+> https://lore.kernel.org/all/20261218063317.109394-1-baoli.zhang@linux.intel.com/
+>
+> Tested on NVL-H (8086:d742) with drm-xe-next 98209c0af1b6, KASAN and
+> swap enabled:
+>
+>                                     drm-xe-next  + patch 1   + patch 1-2
+>    partial-unbind-dontneed-rebind          pass                     pass
+>    ...-rebind-scratch                      pass                     pass
+>    ...-shrunk                              oops                     pass
+>    ...-shrunk-mixed                        oops                     pass
+>    ...-shrunk-scratch                      oops                     pass
+>    fault-mode VM, unbind the middle        oops   exec stalls       pass
+>    of the VMA, then WILLNEED and a
+>    GPU write to both remnants
+>
+> - oops: the WARNING at xe_res_cursor.h:219 in xe_pt_stage_bind(),
+>    followed by a KASAN null-ptr-deref.
+> - exec stalls: the GPU keeps faulting on the remnants, about 290k VMA
+>    page faults in 5 seconds.
+> - With both patches, the five IGT subtests passed 20 rounds in a row,
+>    all of xe_madvise passed (13 pass, 3 skip; the atomic-* tests need
+>    VRAM), and there was nothing in dmesg.
+> - The fault-mode case is a standalone test program, not in IGT.
+> - Not tested: a scratch fault-mode VM. NVL can't create one; only LNL,
+>    BMG and PTL set needs_scratch.
+> - Both patches build with allmodconfig and W=1, each on its own.
+>
+> Changes in v2:
+> - Patch 1: instead of clearing the PTEs of any VMA that isn't WILLNEED,
+>    bind a BO in XE_PL_SYSTEM like a purged one, through a new
+>    xe_bo_is_no_dma() helper (Matt). It is also used in
+>    xelp_pte_encode_vma(), so a scratch VM gets scratch PTEs rather than
+>    PRESENT PTEs to address 0.
+> - Patch 2 is new. v1 cleared the PTEs of the remnants but left them
+>    marked valid, so on a fault-mode VM they were never faulted in (found
+>    by Sashiko).
+> - Rebased on drm-xe-next.
+>
+> v1: https://lore.kernel.org/all/20261217013224.2207406-1-baoli.zhang@linux.intel.com/
+>
+> Baoli Zhang (2):
+>    drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
+>    drm/xe: Leave a remap remnant without pages invalidated on a
+>      fault-mode VM
+>
+>   drivers/gpu/drm/xe/xe_bo.h | 17 +++++++++++++++++
+>   drivers/gpu/drm/xe/xe_pt.c | 39 ++++++++++++++++++++++++++------------
+>   drivers/gpu/drm/xe/xe_vm.c |  5 +++--
+>   3 files changed, 47 insertions(+), 14 deletions(-)
+>
+>
+> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
