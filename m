@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60212606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E927606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aw1t1bs4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP8nBLtz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C719210FB21;
-	Wed, 23 Dec 2026 12:58:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA78310FAA0;
+	Wed, 23 Dec 2026 12:58:37 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9482E10FAF1
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:58:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C70C10FAA0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:58:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AD2DA61EED;
- Wed, 23 Dec 2026 12:58:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 406EA1F000D9;
- Wed, 23 Dec 2026 12:58:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8599E61EED;
+ Wed, 23 Dec 2026 12:58:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214B21F000D9;
+ Wed, 23 Dec 2026 12:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798030683;
- bh=fn3G2713JLSDCvF2idHb/eBLx985nAUlW7iCIdYUqUM=;
+ s=k20260515; t=1798030710;
+ bh=kqYUam5gJ63q86zjSFa8CxZ0qa8AN3ygEjFuxg5Tmd8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Aw1t1bs4GaLNBggjGGLXCtgluvw5aQlMhNMp/L3EwcfQuIiw9EMOk0jr+ibI/bGSj
- bv8gHOGAj33qw27JxwYdLkj4Ry3KXc6BBlURRjfaSPSwLjcb7yrwkXdEiMeZX4Wv3R
- CZdXP24kFYqfoltICkUmYfpEmYMX3/Hu0LHk7WhyURihzV5Fx+n50rfGjREGt94D3U
- molL7cTG73kPlkIwdkRx6yZNiEBXeQVXjawTdLhek3nNEco33nG47Uesojc6Br4rc2
- fnkQGP5LcwWVSBOl6p4nTIT/f3jX/xS7b8he3+z9ewpj63Pw5tXSAExQkpt1JpJlqy
- F3A76OiSVWqyg==
-Message-ID: <sashiko-outbox-286177@kernel.org>
+ b=HP8nBLtzhmnIzD+nzjoWKjf01daxk8eSPN2yI+YCYwzWedY4wBatHeLdQPMO2qbIv
+ +zSqR9UAgsKXfM2QdRsyzSO/Xch1bTJdavXOA/mptUmfTLwtq7FwmsWarbRmUbw8aB
+ z+FdP/HdzTjMLb4C5AhZo2/EDrGKk/YDEF1jlWCDwopg0ylvp2FgUqL5wUDNZhPN/t
+ VPAFzyMfuYXKjTsIE5wjEZKUyyUodXnbNbYlRhKFvozHvNhUWkgkKAqgQMCntE3qTu
+ WVShV2AhqNuiyjtxLvrEX98nZm7iBMXrSv57vuGuC1tXegRlmIcKKvf3mrNPXV3oph
+ vK3gUjGnyooqQ==
+Message-ID: <sashiko-outbox-286179@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/27] drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
+Subject: Re: [PATCH 17/27] drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223-hdmi21-frl-v1-13-ec4c74878c2e@collabora.com>
+In-Reply-To: <20261223-hdmi21-frl-v1-17-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-13-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-17-ec4c74878c2e@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:58:02 +0000
+Date: Wed, 23 Dec 2026 12:58:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,302 +59,268 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] drm/bridge: dw-hdmi-qp: broken TMDS fallback in
+- [High] drm/rockchip: dw_hdmi_qp: unset FRL limits default RK3588 to 12
+  Gbps
+- [High] drm/bridge: dw-hdmi-qp: unlocked PHY power-off races with HDMI
+  audio
+- [High] drm/rockchip: dw_hdmi_qp atomic_check() skips FRL reconfig and
+  mode restore
+- [High] drm/rockchip: vop2_hdmi_phy_pll_usable() reparents DCLK to PHY
+  PLL in FRL
+- [Medium] drm/bridge: dw-hdmi-qp: HDMI 2.1 advertised without
+  frl-enable-gpios
+- [Medium] drm/bridge: dw-hdmi-qp: incomplete TMDS fallback in
   frl_fallback_tmds()
-- [High] drm/bridge: dw-hdmi-qp: unlocked PHY toggle in frl_configure()
-  races audio
+- [Medium] drm/bridge: dw-hdmi-qp: PHY power_count underflow on init()
+  failure
+- [Medium] drm/bridge: dw-hdmi-qp: TX disabled before cancelling FRL
+  link training
 - [Medium] drm/bridge: dw-hdmi-qp: stale audio ACR N/CTS after FRL rate
-  change
-- [Medium] drm/bridge: dw-hdmi-qp: atomic_disable() stops TX before FRL
-  work
-- [Medium] drm/bridge: dw-hdmi-qp: MMIO writes after failed PHY init
-  trigger SError
-- [Medium] drm/bridge: dw-hdmi-qp: PHY power_count underflow on PHY
-  init() failure
-- [Medium] drm/bridge: dw-hdmi-qp: race reading is_hdmi in
-  dw_hdmi_qp_setup_tmds()
-- [Low] drm/bridge: dw-hdmi-qp: SET_AVMUTE preempted in
-  dw_hdmi_qp_tx_disable()
+  fallback
+- [Medium] drm/display: drm_connector_hdmi_sync_scdc() skips FRL
+  recovery without scrambling
+- [Medium] drm/rockchip: dw_hdmi_qp atomic_check() races with FRL work
+  on PHY mode/rate
+- [Medium] drm/rockchip: vop2_crtc_duplicate_state() leaks frl_enabled
+  across encoders
 --
 
-commit f5b3b5738e2c5a068784499b8be4f6e21cc0798c
+commit 222c746b3dc1b29013d0df9a1418b0f3b18907e6
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
+drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
 
-This commit adds HDMI 2.1 Fixed Rate Link (FRL) bridge callbacks and
-platform data fields to the DesignWare HDMI QP bridge driver, driving FRL
-link training from atomic enable and disable.  It also moves GCP/AVMUTE
-handling out of the AVI infoframe helpers into the TMDS setup and FRL TX
-start/stop paths.
+This commit advertises HDMI 2.1 and propagates platform FRL limits on
+the DW HDMI QP bridge when the platform PHY provides .set_frl_rate().
 
 > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/d=
 rm/bridge/synopsys/dw-hdmi-qp.c
-> index 50fcbff7c4160..b5fadb2b36790 100644
+> index b5fadb2b36790..a45f8f067ab6c 100644
 > --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
 > +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-
-[ ... ]
-
-> @@ -542,6 +551,38 @@ static struct i2c_adapter *dw_hdmi_qp_i2c_adapter(st=
-ruct dw_hdmi_qp *hdmi)
-
-[ ... ]
-
-> +static void dw_hdmi_qp_tx_disable(struct dw_hdmi_qp *hdmi)
-> +{
-> +	dw_hdmi_qp_write(hdmi, PKTSCHED_GCP_SET_AVMUTE, PKTSCHED_PKT_CONTROL0);
-> +	dw_hdmi_qp_mod(hdmi, 0, PKTSCHED_GCP_TX_EN, PKTSCHED_PKT_EN);
-> +	dw_hdmi_qp_mod(hdmi, AVP_DATAPATH_VIDEO_SWDISABLE,
-> +		       AVP_DATAPATH_VIDEO_SWDISABLE, GLOBAL_SWDISABLE);
-> +}
-
-[Severity: Low]
-Can the PKTSCHED_GCP_SET_AVMUTE packet actually reach the sink before
-transmission is shut off here?
-
-General Control Packets are sent by the packet scheduler during VBLANK while
-PKTSCHED_GCP_TX_EN is set and the AVP video datapath is active.  Clearing
-PKTSCHED_GCP_TX_EN and setting AVP_DATAPATH_VIDEO_SWDISABLE on the very next
-register writes (and pulsing AVP_DATAPATH_SWINIT_P right after in
-dw_hdmi_qp_bridge_frl_tx_stop()) leaves no frame time for the packet to go
-out, which can cause audio pops or brief visual glitches on sinks that expe=
-ct
-AVMUTE before link teardown or retraining.
-
-> +static void dw_hdmi_qp_setup_tmds(struct dw_hdmi_qp *hdmi)
-> +{
-> +	bool is_hdmi;
+> @@ -1347,8 +1347,15 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform=
+_device *pdev,
+>  	if (hdmi->no_hpd) {
+>  		hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_1_4;
+>  	} else {
+> -		hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_0;
+>  		hdmi->bridge.ops |=3D DRM_BRIDGE_OP_HPD;
 > +
-> +	scoped_guard(mutex, &hdmi->mutex) {
-> +		if (!hdmi->curr_conn)
-> +			return;
-> +
-> +		is_hdmi =3D hdmi->curr_conn->display_info.is_hdmi;
-> +	}
-> +
-> +	dw_hdmi_qp_mod(hdmi, is_hdmi ? 0 : OPMODE_DVI,
-> +		       OPMODE_DVI | OPMODE_FRL, LINK_CONFIG0);
-> +
-> +	dw_hdmi_qp_tx_enable(hdmi);
-> +}
+> +		if (!plat_data->phy_ops->set_frl_rate) {
+> +			hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_0;
+> +		} else {
+> +			hdmi->bridge.supported_hdmi_ver =3D HDMI_VERSION_2_1;
 
 [Severity: Medium]
-Is reading curr_conn->display_info.is_hdmi here safe without holding
-drm_mode_config.mutex?
+Should HDMI 2.1 be advertised when frl-enable-gpios is absent in DT?
 
-dw_hdmi_qp_bridge_frl_fallback_tmds() calls dw_hdmi_qp_setup_tmds() from the
-asynchronous scdc_work workqueue, where drm_mode_config.mutex is not held.
-Concurrently, an HPD event or GETCONNECTOR probe refreshes the EDID under
-drm_mode_config.mutex:
+The rockchip,rk3588-dw-hdmi-qp.yaml binding states that the encoder must
+operate in TMDS mode only when frl-enable-gpios is not present, and
+in-tree boards such as rk3588s-lubancat-4.dts omit it.
 
-kworker (scdc_work)               HPD / GETCONNECTOR
-dw_hdmi_qp_bridge_frl_fallback_tmds()
-  dw_hdmi_qp_setup_tmds()         update_display_info()
-                                    drm_reset_display_info()
-                                      info->is_hdmi =3D false
-    lock(&hdmi->mutex)
-    is_hdmi =3D curr_conn->display_info.is_hdmi  <-- reads false
-    unlock(&hdmi->mutex)
-                                    drm_parse_cea_ext()
-                                      info->is_hdmi =3D true
-  LINK_CONFIG0 |=3D OPMODE_DVI
-
-Observing the transiently cleared false value puts an HDMI sink into DVI
-mode, breaking HDMI audio and InfoFrames on the TMDS fallback link.  Caching
-is_hdmi in struct dw_hdmi_qp under hdmi->mutex in
-dw_hdmi_qp_bridge_atomic_enable() would avoid this data race.
-
-[ ... ]
-
-> @@ -604,6 +657,8 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct d=
-rm_bridge *bridge,
->  	struct dw_hdmi_qp *hdmi =3D bridge->driver_private;
->  	struct drm_connector *connector;
-> =20
-> +	dw_hdmi_qp_tx_disable(hdmi);
-> +
->  	scoped_guard(mutex, &hdmi->mutex) {
->  		if (hdmi->curr_conn) {
->  			drm_connector_put(hdmi->curr_conn);
-> @@ -615,6 +670,18 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct =
-drm_bridge *bridge,
->  	connector =3D drm_atomic_get_old_connector_for_encoder(state, bridge->e=
-ncoder);
->  	drm_connector_hdmi_disable_scrambling(connector);
-> =20
-> +	/*
-> +	 * Stop the FLT work before resetting the cached FRL rate, as the
-> +	 * latter is used by .hdmi_frl_configure() to decide whether the PHY
-> +	 * must be reconfigured.
-> +	 */
-> +	drm_connector_hdmi_disable_frl(connector);
-> +
-> +	scoped_guard(mutex, &hdmi->mutex) {
-> +		hdmi->frl_rate_per_lane =3D 0;
-> +		hdmi->frl_lanes =3D 0;
-> +	}
-> +
->  	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
->  }
-
-[Severity: Medium]
-Should drm_connector_hdmi_disable_frl() run before dw_hdmi_qp_tx_disable()
-and clearing hdmi->curr_conn?
-
-Because connector->hdmi.frl_enabled stays true until
-drm_connector_hdmi_disable_frl() cancels scdc_work, an in-flight link
-training callback can re-enable transmission after teardown has started:
-
-CPU0                            kworker (scdc_work)
-dw_hdmi_qp_bridge_atomic_disable()
-  dw_hdmi_qp_tx_disable()
-                                drm_connector_hdmi_frl_ltsp()
-                                  dw_hdmi_qp_bridge_frl_tx_start()
-                                    dw_hdmi_qp_tx_enable()  <-- re-enables =
-TX
-  drm_connector_hdmi_disable_frl()
-  hdmi->phy.ops->disable()
-
-dw_hdmi_qp_setup_tmds() has a similar TOCTOU window after dropping
-hdmi->mutex.  Leaving TX enabled and unmuted until the PHY is powered off
-can be avoided by stopping FRL work first, before dw_hdmi_qp_tx_disable().
-
-[ ... ]
-
-> @@ -649,6 +716,89 @@ dw_hdmi_qp_bridge_edid_read(struct drm_bridge *bridg=
-e,
->  	return drm_edid;
->  }
-> =20
-> +static int dw_hdmi_qp_bridge_frl_configure(struct drm_bridge *bridge,
-> +					   u8 rate_per_lane, u8 lanes)
-> +{
-> +	struct dw_hdmi_qp *hdmi =3D bridge->driver_private;
-> +	int ret;
-> +
-> +	if (hdmi->frl_rate_per_lane =3D=3D rate_per_lane && hdmi->frl_lanes =3D=
-=3D lanes)
-> +		goto link_config;
-> +
-> +	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-> +
-> +	ret =3D hdmi->phy.ops->set_frl_rate(hdmi, hdmi->phy.data, rate_per_lane,
-> +					  lanes);
+Because dw_hdmi_qp_rockchip_bind() unconditionally passes cfg->phy_ops
+with .set_frl_rate populated even when hdmi->frl_enable_gpio is NULL,
+these boards now advertise HDMI 2.1 and attempt FRL modeset without the
+required external voltage bias control.
 
 [Severity: High]
-Can toggling the PHY here without holding hdmi->mutex race with HDMI audio
-callbacks and trigger an Asynchronous SError?
+Can dw_hdmi_qp_bridge_frl_configure() race with HDMI audio callbacks and
+trigger an Asynchronous SError panic on RK3588?
 
-When FRL link training downgrades the rate in drm_connector_hdmi_frl_lts4(),
-this function powers off the PHY while hdmi->tmds_char_rate is still
-non-zero.  As established in commit "drm/bridge: dw-hdmi-qp: serialize HDMI
-audio callbacks with PHY enable/disable", accessing controller MMIO
-registers while the PHY is off panics RK3588 with an Asynchronous SError:
+Advertising HDMI 2.1 activates drm_connector_hdmi_scdc_work, which calls
+dw_hdmi_qp_bridge_frl_configure() during LTS:4 rate fallback or link
+re-training.  That function reads hdmi->frl_rate_per_lane and
+hdmi->frl_lanes, powers off the PHY, reconfigures it, and powers it back
+on without holding hdmi->mutex while hdmi->tmds_char_rate stays non-zero:
 
-kworker (scdc_work)               ALSA task
+CPU0 (scdc_work)                  CPU1 (ALSA audio)
 dw_hdmi_qp_bridge_frl_configure()
   hdmi->phy.ops->disable()
                                   dw_hdmi_qp_audio_prepare()
                                     lock(&hdmi->mutex)
-                                    /* tmds_char_rate !=3D 0 */
-                                    dw_hdmi_qp_set_sample_rate()
-                                      MMIO write  <-- SError (PHY off)
-                                    unlock(&hdmi->mutex)
-  hdmi->phy.ops->set_frl_rate()
-  hdmi->phy.ops->init()
+                                    hdmi->tmds_char_rate !=3D 0
+                                    dw_hdmi_qp_set_audio_interface()
+                                      <-- MMIO access while PHY is off
 
-The initial check of hdmi->frl_rate_per_lane and hdmi->frl_lanes also reads
-both fields outside hdmi->mutex.  Holding hdmi->mutex across the check and
-the PHY disable/reconfigure/init sequence would serialize both.
-
-> +	if (ret) {
-> +		dev_err(hdmi->dev, "Failed to set PHY FRL rate: %d\n", ret);
-> +		/* Keep PHY power on/off calls balanced */
-> +		hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	if (ret) {
-> +		dev_err(hdmi->dev, "Failed to re-init PHY for FRL: %d\n", ret);
-> +		return ret;
-> +	}
+As established by 5da8721da339 ("drm/bridge: dw-hdmi-qp: serialize HDMI
+audio callbacks with PHY enable/disable"), accessing DW HDMI QP registers
+while the PHY is powered down causes an Asynchronous SError panic on
+RK3588.  If hdmi->phy.ops->init() fails in
+dw_hdmi_qp_bridge_frl_configure(), the PHY also remains powered off while
+hdmi->tmds_char_rate stays non-zero, leaving every subsequent audio
+callback exposed to the same panic.
 
 [Severity: Medium]
-What happens to subsequent MMIO accesses if hdmi->phy.ops->init() fails here
-or in dw_hdmi_qp_bridge_atomic_enable()?
+Can active FRL link-training work re-enable TX after
+dw_hdmi_qp_bridge_atomic_disable() calls dw_hdmi_qp_tx_disable()?
 
-When re-init fails (or when the recovery init() after set_frl_rate() fails),
-rk_hdptx_phy_power_on() leaves the PHY powered off while hdmi->tmds_char_ra=
-te
-stays non-zero.  Returning an error from dw_hdmi_qp_bridge_frl_configure()
-causes drm_connector_hdmi_frl_lts4() to immediately fall back to
-DRM_HDMI_FRL_LTSL -> dw_hdmi_qp_setup_tmds(), which writes controller MMIO
-registers with the PHY off and triggers an Asynchronous SError on RK3588.
-dw_hdmi_qp_bridge_atomic_enable() similarly logs a warning on init() failure
-and continues writing controller registers and publishing tmds_char_rate.
+dw_hdmi_qp_bridge_atomic_disable() disables TX and clears hdmi->curr_conn
+before calling drm_connector_hdmi_disable_frl() to stop scdc_work:
 
-[Severity: Medium]
-Does a failed hdmi->phy.ops->init() here (or in
-dw_hdmi_qp_bridge_atomic_enable()) also cause a PHY power_count underflow on
-disable?
+CPU0 (atomic_disable)             CPU1 (scdc_work)
+dw_hdmi_qp_tx_disable()
+                                  drm_connector_hdmi_frl_ltsp()
+                                    frl_tx_start()
+                                      dw_hdmi_qp_tx_enable()
+                                        <-- re-enables TX datapath
+drm_connector_hdmi_disable_frl()
+hdmi->phy.ops->disable()
 
-When phy_power_on() fails, phy-core rolls back and leaves phy->power_count =
-at
-0, whereas phy_power_off() unconditionally decrements phy->power_count, puts
-PM runtime, and disables phy->pwr.  Because the failed init() is not tracke=
-d,
-dw_hdmi_qp_bridge_atomic_disable() still calls hdmi->phy.ops->disable(),
-underflowing phy->power_count to -1 so the next phy_power_on() skips
-phy->ops->power_on().  Tracking PHY enabled state in struct dw_hdmi_qp would
-keep init/disable calls balanced.
-
-> +	scoped_guard(mutex, &hdmi->mutex) {
-> +		hdmi->frl_rate_per_lane =3D rate_per_lane;
-> +		hdmi->frl_lanes =3D lanes;
-> +	}
+A similar TOCTOU race exists in dw_hdmi_qp_setup_tmds(), which checks
+hdmi->curr_conn under hdmi->mutex and drops the lock before writing
+LINK_CONFIG0 and calling dw_hdmi_qp_tx_enable().  Calling
+drm_connector_hdmi_disable_frl() before dw_hdmi_qp_tx_disable() and
+before clearing hdmi->curr_conn would match its kernel-doc contract and
+avoid corrupting disabled controller state.
 
 [Severity: Medium]
-Does an FRL rate downgrade leave AUDPKT_ACR_CONTROL0/1 programmed with stale
-N/CTS values for an active HDMI audio stream?
+Can an hdmi->phy.ops->init() failure in dw_hdmi_qp_bridge_frl_configure()
+underflow phy->power_count?
 
-dw_hdmi_qp_set_sample_rate() computes fixed N and CTS override values from
-hdmi->frl_rate_per_lane, and struct dw_hdmi_qp does not save the active
-sample_rate.  When drm_connector_hdmi_frl_lts4() lowers the FRL rate (for
-example during mid-stream retraining after SCDC_FLT_UPDATE) and resumes TX,
-neither this function nor the DRM FRL helpers reprogram ACR, causing
-distorted, choppy, or silent HDMI audio until userspace re-prepares the
-stream.
+dw_hdmi_qp_bridge_frl_configure() powers off the PHY and then calls
+hdmi->phy.ops->init() (either to apply the new rate or to recover if
+set_frl_rate() fails).  When phy_power_on() fails, phy-core leaves
+phy->power_count at 0, but dw_hdmi_qp does not track PHY power state, so
+dw_hdmi_qp_bridge_atomic_disable() later calls phy_power_off()
+unconditionally.
 
-[ ... ]
+That decrements phy->power_count to -1 and drops extra runtime PM and
+regulator references, causing the next phy_power_on() to skip
+phy->ops->power_on() and leave the PHY unpowered.  The same underflow
+occurs when hdmi->phy.ops->init() fails in
+dw_hdmi_qp_bridge_atomic_enable().
 
-> +static int dw_hdmi_qp_bridge_frl_fallback_tmds(struct drm_bridge *bridge)
-> +{
-> +	struct dw_hdmi_qp *hdmi =3D bridge->driver_private;
-> +
-> +	dw_hdmi_qp_setup_tmds(hdmi);
-> +
-> +	return 0;
-> +}
+[Severity: Medium]
+Does dw_hdmi_qp_bridge_frl_fallback_tmds() leave the PHY, GRF, GPIO, and
+cached FRL state configured for FRL after LTS:L fallback?
+
+When FRL link training fails, drm_connector_hdmi_frl_ltsl() calls
+dw_hdmi_qp_bridge_frl_fallback_tmds(), which only calls
+dw_hdmi_qp_setup_tmds() to clear OPMODE_FRL on the controller.  It does
+not switch the Samsung HDPTX PHY back from PHY_HDMI_MODE_FRL to
+PHY_HDMI_MODE_TMDS, clear the VO GRF FRL mode bit, or deassert
+frl_enable_gpio, preventing functional TMDS fallback output.
+
+It also leaves hdmi->frl_rate_per_lane non-zero, so
+dw_hdmi_qp_set_sample_rate() continues programming FRL ACR N/CTS values
+while the link is in TMDS mode.
+
+[Severity: Medium]
+Does dw_hdmi_qp_bridge_frl_configure() leave stale audio ACR N/CTS
+registers programmed after an FRL rate downgrade?
+
+dw_hdmi_qp_audio_prepare() programs rate-dependent N and
+software-overridden CTS values via drm_hdmi_acr_get_frl_n_cts() and
+AUDPKT_ACR_CTS_OVR_EN.  When LTS:4 steps down the FRL lane rate during
+training or runtime re-training, dw_hdmi_qp_bridge_frl_configure()
+updates hdmi->frl_rate_per_lane without reprogramming
+AUDPKT_ACR_CONTROL0/1, breaking sink audio clock recovery.
+
+[Severity: Medium]
+Will drm_connector_hdmi_sync_scdc() skip FRL recovery on HDMI 2.1 sinks
+that do not advertise TMDS scrambling?
+
+In drm_parse_hdmi_forum_scds(), info->hdmi.scdc.scrambling.supported is
+only set when hf_scds[5] (Max_TMDS_Character_Rate) is non-zero, whereas
+FRL capabilities are parsed independently from hf_scds[7].  In
+drm_connector_hdmi_sync_scdc(), the early check for
+drm_scdc_sink_supports_scrambling() returns 0 before reaching the
+conn_state->hdmi.frl_rate_per_lane branch, so reconnect recovery skips
+reading SCDC_CONFIG_1 and leaves the display blank on such sinks.
 
 [Severity: High]
-Should dw_hdmi_qp_bridge_frl_fallback_tmds() reprogram the PHY back to TMDS
-mode and clear the cached FRL state?
+Can dw_hdmi_qp_rockchip_encoder_atomic_check() skip FRL mode and rate
+reconfiguration or leave the PHY mode corrupted on error?
 
-drm_bridge_funcs.hdmi_frl_fallback_tmds requires implementations to program
-the PHY for the current mode's TMDS character rate.  dw_hdmi_qp_setup_tmds()
-only clears OPMODE_FRL in LINK_CONFIG0, leaving the PHY configured for FRL
-(such as LCPLL instead of ROPLL TMDS in phy-rockchip-samsung-hdptx.c), which
-breaks TMDS video output whenever FRL link training falls back to LTS:L.
+The early return in dw_hdmi_qp_rockchip_encoder_atomic_check() only
+checks tmds_char_rate, output_bpc, and bus_format, ignoring
+frl_rate_per_lane, frl_lanes, and prior LTS:4 rate drops.  For example,
+switching between an HDMI 2.0 sink and an HDMI 2.1 FRL sink at 4K@60Hz
+8bpc RGB (594 MHz), or re-enabling after an LTS:4 rate drop, returns
+early without updating s->frl_enabled or reconfiguring the PHY, leaving
+the PHY, VO GRF, frl_enable_gpio, and VOP2 ACLK in the wrong mode or
+rate.  Because dw_hdmi_qp_bridge_atomic_enable() overwrites
+hdmi->frl_rate_per_lane from conn_state->hdmi,
+dw_hdmi_qp_bridge_frl_configure() in LTS:2 also hits its cache check and
+skips set_frl_rate().
 
-In addition, hdmi->frl_rate_per_lane and hdmi->frl_lanes are left non-zero,
-so subsequent dw_hdmi_qp_audio_prepare() calls program FRL ACR N/CTS values
-onto the TMDS link, and FLT_CONFIG1 is not cleared back to 0 if LTS:3 wrote
-link training patterns before falling back.
+In addition, dw_hdmi_qp_rockchip_encoder_atomic_check() calls
+phy_set_mode_ext() before phy_configure() validates the settings and
+never restores the prior PHY mode if phy_configure() or a later check
+fails, which causes subsequent set_frl_rate() calls to fail with -EINVAL.
+
+[Severity: Medium]
+Can dw_hdmi_qp_rockchip_encoder_atomic_check() race with scdc_work on
+Samsung HDPTX PHY mode and rate configuration?
+
+atomic_check() runs for DRM_MODE_ATOMIC_TEST_ONLY commits (and before
+atomic_disable() cancels scdc_work on real modesets) and directly calls
+phy_set_mode_ext() and phy_configure() without synchronizing against
+dw_hdmi_qp_bridge_frl_configure():
+
+CPU0 (scdc_work)                  CPU1 (atomic_check)
+dw_hdmi_qp_bridge_frl_configure()
+  hdmi->phy.ops->disable()
+                                  phy_set_mode_ext(..., TMDS)
+                                  phy_configure(&tmds_cfg)
+  set_frl_rate() -> phy_configure()
+    <-- -EINVAL (mode is TMDS)
+  hdmi->phy.ops->init()
+    <-- powers on PHY in TMDS mode
+
+Because rk_hdptx_phy_verify_hdmi_config() checks hdptx->hdmi_cfg.mode,
+set_frl_rate() fails with -EINVAL and the error path powers the PHY back
+on in TMDS mode while the controller, GRF, and VOP2 remain in FRL mode.
+A real modeset between two FRL modes can similarly have in-flight
+scdc_work overwrite the new FRL rate before atomic_enable() runs.
+
+[Severity: Medium]
+Does vop2_crtc_duplicate_state() leak vcstate->frl_enabled when a Video
+Port switches from HDMI 2.1 FRL to another encoder?
+
+vop2_crtc_duplicate_state() copies rockchip_crtc_state via kmemdup(),
+and only dw_hdmi_qp_rockchip_encoder_atomic_check() ever writes
+frl_enabled.  When an RK3588 VOP2 Video Port is reassigned from HDMI FRL
+to DP, eDP, or DSI, the new CRTC state inherits frl_enabled =3D true and
+vop2_frl_aclk_get() keeps vop2->aclk pinned at VOP2_ACLK_RATE_FRL.
+
+[Severity: High]
+Does vop2_hdmi_phy_pll_usable() mistakenly reparent VOP2 DCLK to the
+HDMI PHY PLL for FRL modes at or below 600 MHz?
+
+On an HDMI 2.1 sink with max_tmds_clock of 340 MHz, hdmi_compute_clock()
+selects FRL for 4K@60Hz 8bpc RGB (594 MHz) while still setting
+conn_state->hdmi.tmds_char_rate to 594 MHz.  Because
+vop2_hdmi_phy_pll_usable() only checks
+rate <=3D HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ without checking
+!conn_state->hdmi.frl_rate_per_lane, vop2_crtc_atomic_enable() reparents
+vp->dclk to pll_hdmiphy.
+
+In PHY_HDMI_MODE_FRL, rk_hdptx_phy_clk_determine_rate() forces the clock
+to the FRL link rate (900 MHz to 4.8 GHz) instead of the pixel clock,
+and LTS:4 fallback powers off and reprograms that PLL while VOP2 is
+clocked from it, breaking video output.
+
+> +			hdmi->bridge.max_frl_rate_per_lane =3D plat_data->max_frl_rate_per_la=
+ne;
+> +			hdmi->bridge.max_frl_lanes =3D plat_data->max_frl_lanes;
+
+[Severity: High]
+Are max_frl_rate_per_lane and max_frl_lanes ever initialized in
+rk3588_hdmi_cfg?
+
+Commit "drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode" states
+that RK3588 is capped at 10 Gbps per lane due to a known flicker issue
+at higher rates, but neither rk3588_hdmi_cfg nor rk3576_hdmi_cfg sets
+.max_frl_rate_per_lane or .max_frl_lanes.
+
+When both fields remain 0, drmm_connector_hdmi_init() defaults an
+HDMI 2.1 connector to 12 Gbps x 4 lanes.  Because the Samsung HDPTX PHY
+accepts 48 Gbps in rk_hdptx_frl_lcpll_cfg[], RK3588 drives 48 Gbps sinks
+at 12 Gbps per lane and triggers the flicker issue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-hdmi21-frl=
--v1-0-ec4c74878c2e@collabora.com?part=3D13
+-v1-0-ec4c74878c2e@collabora.com?part=3D17
