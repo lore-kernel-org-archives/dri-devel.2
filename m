@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D945C606A31A
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0D1606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZELdkAe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nScyllk5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 482CE10E5BE;
-	Wed, 23 Dec 2026 12:53:35 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 449FD10F127
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:53:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 78E1E10F0E4;
+	Wed, 23 Dec 2026 12:53:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4950E10F179
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 12:53:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1847943DB7;
- Wed, 23 Dec 2026 12:53:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBA001F000DA;
- Wed, 23 Dec 2026 12:53:28 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 800F760CF5;
+ Wed, 23 Dec 2026 12:53:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B091F000D9;
+ Wed, 23 Dec 2026 12:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798030409;
- bh=g+AwFAyBwXa5BrnflNAl0fFQxunYIag19flwj+HdYlM=;
+ s=k20260515; t=1798030425;
+ bh=E+NvL7ojasjzptRDUahfFn9oaO4wMIdsupUDusjRvoU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZZELdkAe9If3Xe+EMqtwzBYxs64uYNp1kTvPTkk30ZjtLuBRgop0SAO4tROg6hFWE
- kioSgnCvY2KjdRtH0IQxSGVVwST7OBxtB0jb00dpUWbBsb91gMNTkibm4Y8IZ9IKOH
- ixBMbLiwdXKl6+5Qa9+fUepqiRmqkoh7Re7oBjWa91A/346l3yZzUqvOeK+pVfMKrF
- gx7V/+Zz/YMDF+3q+ehVkCcnhcQ/nrUvPjghXC9gQ4fJFM93lAimum/CS11zXlUrwp
- DpnR/gLcfRqQU43ZpmN3P+OTPLwiBOkGLO+N0VlnGpAz5QteF9Jz5gqwWhoAY4CDB/
- C58/o/hcllm3A==
-Message-ID: <sashiko-outbox-286157@kernel.org>
+ b=nScyllk5Dxt7tlOl3MQ48whaB4aJ67EMvLRFd3Be2CecqJg8w5nM3+HJ/sidbjk8Z
+ Bup1jjFeaxRbTFYN1CYbofGPfCOL2OLDc/t0wTuP0KuuqFil0dAbQkE69BdzFUkwTa
+ Q3ssUhbRPQXTiRCamRO0P8x93Tz4u2xxwiCEaCZ2quq5iT12z3+e4b4x8a9O10jE0J
+ mpX8dN66jgvrhcOAjE6Bw0PxPwwcDGzNKDH6i4vM+vgYYIgcDJLfRYCDaQX59CIGjj
+ jox6QYNMbTkepOcS9Qs5aD9S9UwO/WJRPRw759fpIIBnyNHd025ha7nxvHbYO8UdW6
+ RraB5BsnprJlQ==
+Message-ID: <sashiko-outbox-286158@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/27] drm/connector: hdmi: Add custom hook to filter
- FRL rates
+Subject: Re: [PATCH 18/27] drm/connector: Add optional HDMI 2.1 TxFFE level
+ control
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223-hdmi21-frl-v1-7-ec4c74878c2e@collabora.com>
+In-Reply-To: <20261223-hdmi21-frl-v1-18-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-7-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-18-ec4c74878c2e@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:53:28 +0000
+Date: Wed, 23 Dec 2026 12:53:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,78 +62,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/hdmi: missing mode_changed check for FRL rate/lanes
+- [Medium] drm/connector: frl_set_ffe_level() lacks per-lane HDMI 2.1
+  TxFFE control
 --
 
-commit abb2abae4c0891951072a871e641265816cc678b
+commit 9901bc5e1d3f398cb0c058d3d8914120936273a7
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-drm/connector: hdmi: Add custom hook to filter FRL rates
+drm/connector: Add optional HDMI 2.1 TxFFE level control
 
-This commit adds an optional .frl_rate_valid() callback to struct
-drm_connector_hdmi_funcs so drivers can constrain the negotiated FRL rate
-range or supply a preferred FRL rate.
+This commit adds the supported_ffe_level field and optional
+frl_set_ffe_level() callback to struct drm_connector_hdmi_funcs, along
+with validation in drmm_connector_hdmi_init() for HDMI 2.1 TxFFE level
+control.
 
-> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
-u/drm/display/drm_hdmi_state_helper.c
-> index 19b174fd4b5ae..1074e1147ede6 100644
-> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+> index f19bae9701e3f..1b0df6b3a8b0e 100644
+> --- a/include/drm/drm_connector.h
+> +++ b/include/drm/drm_connector.h
 
 [ ... ]
 
-> @@ -578,21 +580,36 @@ hdmi_clock_valid(const struct drm_connector *connec=
-tor,
->  		if (ret)
->  			return MODE_CLOCK_HIGH;
+> @@ -1734,6 +1745,24 @@ struct drm_connector_hdmi_funcs {
+>  	 */
+>  	int (*frl_fallback_tmds)(struct drm_connector *connector);
 > =20
-> +		if (funcs && funcs->frl_rate_valid) {
-> +			status =3D funcs->frl_rate_valid(connector, mode, min_frl_gbps,
-> +						       max_frl_gbps, &pref_frl_gbps);
-> +			if (status !=3D MODE_OK)
-> +				return status;
-> +		}
-> +
-> +		if (!frl_gbps_out)
-> +			return MODE_OK;
-> +
-> +		if (pref_frl_gbps &&
-> +		    hdmi_frl_config_from_bandwidth(pref_frl_gbps, &rate_per_lane, &lan=
-es))
-> +			pref_frl_gbps =3D 0;
-> +
->  		/*
-> -		 * Use the highest FRL bandwidth allowed by both source and sink,
-> -		 * as the minimum one above is only an estimate that doesn't
-> -		 * account for the FRL link layer overhead beyond the 16b/18b
-> -		 * encoding.
-> +		 * Unless the driver has a preference, use the highest FRL
-> +		 * bandwidth allowed by both source and sink, as the minimum one
-> +		 * above is only an estimate that doesn't account for the FRL
-> +		 * link layer overhead beyond the 16b/18b encoding. A preferred
-> +		 * rate is clamped to the offered range, as anything below
-> +		 * cannot carry the mode, while anything above exceeds the
-> +		 * source or sink capabilities.
->  		 */
-> -		if (frl_gbps_out)
-> -			*frl_gbps_out =3D max_frl_gbps;
-> +		*frl_gbps_out =3D clamp(min_not_zero(pref_frl_gbps, max_frl_gbps),
-> +				      min_frl_gbps, max_frl_gbps);
+> +	/**
+> +	 * @frl_set_ffe_level:
+> +	 *
+> +	 * Callback invoked by the FRL link training helper to set the TxFFE
+> +	 * (Transmitter Feed-Forward Equalization) level. The level is reset
+> +	 * to 0 whenever training starts at a given FRL rate, then raised one
+> +	 * step at a time, up to @supported_ffe_level, each time the sink
+> +	 * requests a TxFFE level increase during LTS:3.
+> +	 *
+> +	 * This is mandatory if @supported_ffe_level is non-zero, and ignored
+> +	 * otherwise. In the latter case, any TxFFE level update request from
+> +	 * the sink makes the helper fall back to LTS:L (legacy TMDS).
+> +	 *
+> +	 * Returns:
+> +	 * 0 on success, a negative error code otherwise.
+> +	 */
+> +	int (*frl_set_ffe_level)(struct drm_connector *connector, u8 ffe_level);
 
 [Severity: Medium]
-Should drm_atomic_helper_connector_hdmi_check() also set
-crtc_state->mode_changed when frl_rate_per_lane or frl_lanes changes?
+Should frl_set_ffe_level() accept per-lane TxFFE levels instead of a single
+link-wide ffe_level?
 
-With .frl_rate_valid(), a driver can return a different pref_frl_gbps
-while mode, broadcast_rgb, output_bpc, and output_format stay unchanged.
-drm_atomic_helper_connector_hdmi_check() only compares broadcast_rgb,
-output_bpc, and output_format when setting crtc_state->mode_changed.
+In HDMI 2.1 LTS:3, each FRL lane has its own SCDC Ln0..Ln3_LTP_req nibble,
+and 0xE requests advancing TxFFE on that specific lane independently.
 
-Without comparing frl_rate_per_lane and frl_lanes, a commit with
-allow_modeset cleared succeeds instead of returning -EINVAL, and a commit
-with allow_modeset set skips the CRTC disable/enable cycle and FRL link
-retraining, leaving connector->state out of sync with the hardware link.
+If a sink requests 0xE on individual lanes across separate FLT_update cycles
+(e.g., Ln0, then Ln1, Ln2, Ln3), a single link-wide level alters untouched
+lanes and prematurely exhausts supported_ffe_level, forcing link training to
+fall back to legacy TMDS and drop high-bandwidth HDMI 2.1 modes.
+
+The sibling frl_set_ltp() callback already takes per-lane parameters, and
+PHY hardware such as rk_hdptx_frl_ffe_config() exposes per-lane TxFFE
+registers.  Passing per-lane levels (like frl_set_ltp()) or a (lane,
+ffe_level) pair avoids baking a link-wide limit into this interface.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-hdmi21-frl=
--v1-0-ec4c74878c2e@collabora.com?part=3D7
+-v1-0-ec4c74878c2e@collabora.com?part=3D18
