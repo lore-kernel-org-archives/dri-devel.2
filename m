@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2890606A333
-	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C24606A31A
+	for <dri-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b/MsUXdn
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cVQEPXiJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0394F10E638;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F1B610F0C0;
 	Wed, 23 Dec 2026 02:14:44 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9A2110F0C0
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:14:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A0FE10E638
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 02:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797992073;
- bh=cnDAUiCDIfzS4avyX4L4/PL5Vd3pDyNAE4BfVadtECg=;
+ s=mail; t=1797992074;
+ bh=w0F+GPWBJRI65INBGsdr63P4dZ0LtgPXV9d0LSBhuGE=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=b/MsUXdnDOylUYgb0sEXiBKSkCdYH9up4IUQQE7f+kUVcQ0R0jaxbkmAyigr66sWc
- jy4uVr1bu4j83YSPBWDrm+ZTkRMdLWrf07TAi8yTSOkOVUZk8l0/avMgO9dFcxVFcD
- fRmIC6Scn54Z6VHz6pYEJtPspqFmchxtW6LgHlufcqzpU6sJetIwmqGTPmt3HX/weE
- WkaFIev3lJdLMYMhmKiWQWnchj8C/eEc89G1SU3PgDLluid4MT5SBN6YldimQ9gfXP
- Ef7R/GYGhzj9LWx53BT1oAj3l8V0LHX/LPQr6X/DcOXbxcNbFUm3UbXXb2VTD4D6qd
- gn/RHxe8y7OYA==
+ b=cVQEPXiJHGBpFTuuAP3LWv0Xe2NHd6hP3wdEF/Nk7Gg/aIAv7Xl/ZynDVZeB+j+LM
+ Fm3e/3su8T9pK6fWwD4nihN76B7VkpZauiyFBhfUNG21tJae2W4zlLjF9KqJkhXwlR
+ aGJR/W9e3mRGDI5eMckk8O1HgJjZf/YMosdyHw007SAQKlfAqAnS+C96v3cMvoqUNC
+ 9U16hFHWiHNN+rJGuTnw5Qk9QbLAaIBH1ApiCqIn3uR3yfWzHcxUSe6yHPlMXMtNiV
+ oyV67Xh1HYZgyrS0NS3lS1T/riuUVbM9H2SdajjL584LWAA+kPW+TCCo+HLC33CpRI
+ g1OCqDZD4TkhQ==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 851D117E3C7D;
- Wed, 23 Dec 2026 03:14:33 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 5735D17E3C81;
+ Wed, 23 Dec 2026 03:14:34 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 04:14:17 +0200
-Subject: [PATCH v5 4/5] drm/tests: bridge: Add HDMI 2.0 bridge connector
+Date: Wed, 23 Dec 2026 04:14:18 +0200
+Subject: [PATCH v5 5/5] drm/tests: probe-helper: Add .force_ctx() callback
  coverage
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-4-542723c217b7@collabora.com>
+Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-5-542723c217b7@collabora.com>
 References: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 In-Reply-To: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -68,257 +68,373 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The bridge connector derives the HDMI connector scrambling capability
-and max TMDS character rate from the HDMI bridge, and forwards the
-scrambler callbacks to it.
+The .force_ctx() connector helper callback takes precedence over the
+.force() connector callback when probing a forced connector.
 
-Let the HDMI bridge init helper take the supported HDMI version and max
-TMDS character rate, and add tests to make sure that:
+Add tests to make sure that:
 
-- an HDMI 2.0 bridge results in a scrambling capable connector, limited
-  to the HDMI 2.0 max TMDS character rate, whose scrambler callbacks are
-  forwarded to the bridge
-- an HDMI 1.4 bridge results in a connector without scrambling support,
-  even when the bridge provides scrambler callbacks
-- the bridge max TMDS character rate overrides the version-inferred one
-- the connector creation fails for an HDMI 2.0 bridge missing any of the
-  scrambler callbacks
+- .force_ctx() is called instead of .force(), with the forced status
+  already set and the connection_mutex held through the acquire context
+- errors other than -EDEADLK don't prevent the connector from being
+  probed
+- .force() is still called when .force_ctx() is not provided
+- -EDEADLK makes the probe back off and retry, while restoring the
+  connector status beforehand, so that the status change gets detected
+
+For the latter, a genuine deadlock is needed, since
+drm_modeset_backoff() expects a contended lock.  Create one with an
+older acquire context in a kthread, which wounds the probe context by
+requesting the connection_mutex while holding a lock that the probe
+context tries to take from .force_ctx().
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_bridge_test.c | 185 +++++++++++++++++++++++++++++++-
- 1 file changed, 182 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/tests/drm_probe_helper_test.c | 310 ++++++++++++++++++++++++++
+ 1 file changed, 310 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index 647ab70e54b7..a77dadcb6f0e 100644
---- a/drivers/gpu/drm/tests/drm_bridge_test.c
-+++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -33,6 +33,8 @@
- struct drm_bridge_priv {
- 	unsigned int enable_count;
- 	unsigned int disable_count;
-+	unsigned int scrambler_enable_count;
-+	unsigned int scrambler_disable_count;
- 	struct drm_bridge bridge;
- 	/* Position in the chain, as an index into test_bridges */
- 	unsigned int chain_index;
-@@ -579,8 +581,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- }
+diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+index ebc0392585e7..e84bbb2e497a 100644
+--- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+@@ -3,6 +3,10 @@
+  * Kunit test for drm_probe_helper functions
+  */
  
- static struct drm_bridge_init_priv *
--drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
--			  unsigned int supported_formats, int max_bpc)
-+__drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			    unsigned int supported_formats, int max_bpc,
-+			    enum hdmi_version hdmi_ver,
-+			    unsigned long long max_tmds_char_rate)
- {
- 	struct drm_bridge_init_priv *priv;
- 	struct drm_encoder *enc;
-@@ -635,7 +639,8 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
- 	bridge->vendor = "LNX";
- 	bridge->product = "KUnit";
--	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
-+	bridge->supported_hdmi_ver = hdmi_ver;
-+	bridge->max_tmds_char_rate = max_tmds_char_rate;
- 
- 	ret = drm_kunit_bridge_add(test, bridge);
- 	if (ret)
-@@ -658,6 +663,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	return priv;
- }
- 
-+static struct drm_bridge_init_priv *
-+drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			  unsigned int supported_formats, int max_bpc)
-+{
-+	return __drm_test_bridge_hdmi_init(test, funcs, supported_formats,
-+					   max_bpc, HDMI_VERSION_1_4, 0);
-+}
++#include <linux/completion.h>
++#include <linux/kthread.h>
++#include <linux/sched/task.h>
 +
- /*
-  * Test that drm_bridge_get_current_state() returns the last committed
-  * state for an atomic bridge.
-@@ -1490,12 +1503,178 @@ static struct kunit_suite drm_bridge_bus_fmt_test_suite = {
- 	.test_cases = drm_bridge_bus_fmt_tests,
+ #include <drm/drm_atomic_state_helper.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_device.h>
+@@ -11,14 +15,24 @@
+ #include <drm/drm_mode.h>
+ #include <drm/drm_modes.h>
+ #include <drm/drm_modeset_helper_vtables.h>
++#include <drm/drm_modeset_lock.h>
+ #include <drm/drm_probe_helper.h>
+ 
+ #include <kunit/test.h>
+ 
++struct drm_probe_helper_contender;
++
+ struct drm_probe_helper_test_priv {
+ 	struct drm_device *drm;
+ 	struct device *dev;
+ 	struct drm_connector connector;
++
++	unsigned int force_count;
++	unsigned int force_ctx_count;
++	int force_ctx_ret;
++	bool force_ctx_locked;
++	enum drm_connector_status force_ctx_status;
++	struct drm_probe_helper_contender *contender;
  };
  
-+static int drm_test_bridge_hdmi_scrambler_enable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_enable_count++;
-+
-+	return 0;
-+}
-+
-+static int drm_test_bridge_hdmi_scrambler_disable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_disable_count++;
-+
-+	return 0;
-+}
-+
-+#define DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(_enable, _disable)				\
-+	{										\
-+		.atomic_destroy_state	= drm_atomic_helper_bridge_destroy_state,	\
-+		.atomic_duplicate_state	= drm_atomic_helper_bridge_duplicate_state,	\
-+		.atomic_create_state	= drm_atomic_helper_bridge_create_state,	\
-+		.hdmi_write_avi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_scrambler_enable		= (_enable),				\
-+		.hdmi_scrambler_disable		= (_disable),				\
-+	}
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_scrambler_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_enable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(NULL,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_disable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     NULL);
-+
+ static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
+@@ -212,6 +226,302 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+ 
+ kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
+ 
 +/*
-+ * Test that the connector created for an HDMI 2.0 bridge reports the
-+ * scrambling capability along with the HDMI 2.0 max TMDS character rate,
-+ * and forwards the scrambler callbacks to the bridge.
++ * Runs an acquire context older than the probe one, which first takes @lock,
++ * then waits to be told to also request the connection_mutex held by the
++ * probe context.  Being older, it wounds the probe context, which will get
++ * -EDEADLK as soon as it tries to take @lock.
 + */
-+static void drm_test_bridge_connector_hdmi_scrambler(struct kunit *test)
++struct drm_probe_helper_contender {
++	struct drm_device *drm;
++	struct drm_modeset_lock lock;
++	struct completion locked;
++	struct completion go;
++};
++
++static int drm_probe_helper_contender_fn(void *data)
 +{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
++	struct drm_probe_helper_contender *contender = data;
++	struct drm_modeset_acquire_ctx ctx;
 +	int ret;
 +
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++	drm_modeset_acquire_init(&ctx, 0);
 +
-+	connector = priv->connector;
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ);
++	ret = drm_modeset_lock(&contender->lock, &ctx);
++	complete(&contender->locked);
++	if (ret)
++		goto out;
 +
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	ret = connector->hdmi.funcs->scrambler_enable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 0);
++	if (!wait_for_completion_timeout(&contender->go, 5 * HZ)) {
++		ret = -ETIMEDOUT;
++		goto out;
++	}
 +
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_disable);
-+	ret = connector->hdmi.funcs->scrambler_disable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 1);
++	/*
++	 * Being the older context, only a deadlock injected by
++	 * CONFIG_DEBUG_WW_MUTEX_SLOWPATH may happen here, which still needs
++	 * a proper backoff.
++	 */
++retry:
++	ret = drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
++			       &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++
++out:
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++
++	return ret;
 +}
 +
-+/*
-+ * Test that the connector created for an HDMI 1.4 bridge doesn't report the
-+ * scrambling capability and ignores the bridge scrambler callbacks.
-+ */
-+static void drm_test_bridge_connector_hdmi_no_scrambler(struct kunit *test)
++static struct drm_probe_helper_test_priv *
++connector_to_probe_priv(struct drm_connector *connector)
 +{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_1_4, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	connector = priv->connector;
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_disable);
++	return container_of(connector, struct drm_probe_helper_test_priv, connector);
 +}
 +
-+/*
-+ * Test that the max TMDS character rate of an HDMI bridge overrides the
-+ * one inferred from the supported HDMI version.
-+ */
-+static void drm_test_bridge_connector_hdmi_max_tmds_char_rate(struct kunit *test)
++static void drm_probe_helper_test_force(struct drm_connector *connector)
 +{
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0,
-+					   HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	KUNIT_EXPECT_EQ(test, priv->connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	connector_to_probe_priv(connector)->force_count++;
 +}
 +
-+struct drm_bridge_connector_hdmi_missing_scrambler_test {
-+	const char *desc;
-+	const struct drm_bridge_funcs *funcs;
++static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
++					   struct drm_modeset_acquire_ctx *ctx)
++{
++	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
++	struct drm_probe_helper_contender *contender = priv->contender;
++	int ret;
++
++	priv->force_ctx_count++;
++	priv->force_ctx_status = connector->status;
++	priv->force_ctx_locked =
++		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
++
++	if (contender && priv->force_ctx_count == 1) {
++		complete(&contender->go);
++
++		ret = drm_modeset_lock(&contender->lock, ctx);
++		if (ret)
++			return ret;
++	}
++
++	return priv->force_ctx_ret;
++}
++
++static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
++	.force_ctx	= drm_probe_helper_test_force_ctx,
 +};
 +
-+static const struct drm_bridge_connector_hdmi_missing_scrambler_test
-+drm_bridge_connector_hdmi_missing_scrambler_params[] = {
-+	{ "hdmi_scrambler_enable", &drm_test_bridge_hdmi_no_scrambler_enable_funcs },
-+	{ "hdmi_scrambler_disable", &drm_test_bridge_hdmi_no_scrambler_disable_funcs },
++static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
 +};
 +
-+static void
-+drm_bridge_connector_hdmi_missing_scrambler_desc(const struct drm_bridge_connector_hdmi_missing_scrambler_test *t,
-+						 char *desc)
++static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
++	.force			= drm_probe_helper_test_force,
++	.atomic_create_state	= drm_atomic_helper_connector_create_state,
++	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
++	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
++};
++
++static int drm_probe_helper_force_test_init(struct kunit *test)
 +{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++	struct drm_probe_helper_test_priv *priv;
++	int ret;
++
++	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++	test->priv = priv;
++
++	priv->dev = drm_kunit_helper_alloc_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
++
++	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
++							sizeof(*priv->drm), 0,
++							DRIVER_MODESET | DRIVER_ATOMIC);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
++
++	ret = drmm_connector_init(priv->drm, &priv->connector,
++				  &drm_probe_helper_force_connector_funcs,
++				  DRM_MODE_CONNECTOR_HDMIA,
++				  NULL);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_ctx_helper_funcs);
++
++	priv->connector.force = DRM_FORCE_ON;
++
++	return 0;
 +}
 +
-+KUNIT_ARRAY_PARAM(drm_bridge_connector_hdmi_missing_scrambler,
-+		  drm_bridge_connector_hdmi_missing_scrambler_params,
-+		  drm_bridge_connector_hdmi_missing_scrambler_desc);
++static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
++{
++	int count;
++
++	mutex_lock(&priv->drm->mode_config.mutex);
++
++	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
++
++	mutex_unlock(&priv->drm->mode_config.mutex);
++
++	return count;
++}
 +
 +/*
-+ * Test that creating the connector for an HDMI 2.0 bridge fails when any of
-+ * the bridge scrambler callbacks is missing.
++ * Test that probing a forced connector calls .force_ctx(), in favour of
++ * .force(), with the forced status already set and the connection_mutex held
++ * through the acquire context.
 + */
-+static void drm_test_bridge_connector_hdmi_missing_scrambler(struct kunit *test)
++static void drm_test_probe_helper_force_ctx(struct kunit *test)
 +{
-+	const struct drm_bridge_connector_hdmi_missing_scrambler_test *params =
-+		test->param_value;
-+	struct drm_bridge_init_priv *priv;
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
 +
-+	priv = __drm_test_bridge_hdmi_init(test, params->funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(priv), -EINVAL);
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
 +}
 +
-+static struct kunit_case drm_bridge_connector_hdmi_tests[] = {
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_no_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_max_tmds_char_rate),
-+	KUNIT_CASE_PARAM(drm_test_bridge_connector_hdmi_missing_scrambler,
-+			 drm_bridge_connector_hdmi_missing_scrambler_gen_params),
++/*
++ * Test that probing a connector forced off calls .force_ctx() with the
++ * disconnected status set.
++ */
++static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->connector.force = DRM_FORCE_OFF;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_EQ(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
++}
++
++/*
++ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
++ * forced connector from being probed.
++ */
++static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->force_ctx_ret = -EIO;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++/*
++ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
++ * retry, while restoring the connector status beforehand, so that the status
++ * change still gets detected.
++ */
++static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	struct drm_probe_helper_contender *contender;
++	struct task_struct *task;
++	int count, ret;
++
++	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
++	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
++
++	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, contender);
++
++	contender->drm = priv->drm;
++	drm_modeset_lock_init(&contender->lock);
++	init_completion(&contender->locked);
++	init_completion(&contender->go);
++
++	task = kthread_create(drm_probe_helper_contender_fn, contender,
++			      "drm-probe-contender");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
++
++	/* Required by kthread_stop_put(), in case the contender exits early */
++	get_task_struct(task);
++	wake_up_process(task);
++
++	/* Make sure the contender context is the older one */
++	wait_for_completion(&contender->locked);
++
++	priv->contender = contender;
++	count = drm_probe_helper_test_probe(priv);
++
++	/*
++	 * The contender must be gone before releasing its resources, which
++	 * also ensures it doesn't run module code past this point.
++	 */
++	ret = kthread_stop_put(task);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_GT(test, count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
++}
++
++/*
++ * Test that probing a forced connector still calls .force() when no
++ * .force_ctx() is provided.
++ */
++static void drm_test_probe_helper_force(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_helper_funcs);
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++static struct kunit_case drm_test_probe_helper_force_tests[] = {
++	KUNIT_CASE(drm_test_probe_helper_force_ctx),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
++	KUNIT_CASE(drm_test_probe_helper_force),
 +	{ }
 +};
 +
-+static struct kunit_suite drm_bridge_connector_hdmi_test_suite = {
-+	.name = "drm_bridge_connector_hdmi",
-+	.test_cases = drm_bridge_connector_hdmi_tests,
++static struct kunit_suite drm_test_probe_helper_force_suite = {
++	.name = "drm_probe_helper_force",
++	.init = drm_probe_helper_force_test_init,
++	.test_cases = drm_test_probe_helper_force_tests,
 +};
 +
- kunit_test_suites(
- 	&drm_bridge_get_current_state_test_suite,
- 	&drm_bridge_helper_reset_crtc_test_suite,
- 	&drm_bridge_alloc_test_suite,
- 	&drm_bridge_bus_fmt_test_suite,
- 	&drm_bridge_chain_test_suite,
-+	&drm_bridge_connector_hdmi_test_suite,
- );
- 
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
++kunit_test_suite(drm_test_probe_helper_force_suite);
++
+ MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
+ MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
