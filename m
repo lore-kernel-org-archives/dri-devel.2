@@ -2,61 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856F6606A31F
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BBE606A32A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dki5cew1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPbaUKgz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7422010F15B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7F33510F191;
 	Fri, 25 Dec 2026 09:33:29 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D34E10E231
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:46:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798163218; bh=+pyxBXB2TGr6IsBncgmQbqAFMO7jHRkHdYIEKFM+34s=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dki5cew1rjqYgMR0qhYA/2scHxJ75oyW2V9k6IVyqH8/Uc3xXYTTtm7b0QHCo/7XE
- l7/rFpwmkQ5wSgyteKUH7qYygKA+GFKHa39fbY00Q2Ai0fHHhC01NvE+f9l5dyZjkK
- qv3wB3sVHdUfIltxdCwTnsDfViQG7AN8JBridFPY=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
- by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
- id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
-X-QQ-mid: xmsmtpt1798163213t76ushxl2
-Message-ID: <tencent_E9B7060CFB722A4BD767A1F6368F2DFDAC07@qq.com>
-X-QQ-XMAILINFO: NQQUvflVuqBOOVA3w/wzDGBgeKzzh2HelXd+J288+zLsSKHukDmcyo5dSwTzfj
- WqHmHmJqKRXMfHgEOTfpXCXtwwB8Dcmro/6SPKaRUPVWaifpklBFJTnVUDTH1xqvMZvwWdLOBOS2
- aDcls65DavKjaNNzYh/anEFjzU7yPV68dFthWiwYm7/UODt+ccVOA3UtFdi7jIRXHRu3bOJD7u2F
- unM1VXKOCNuMa1tcEw6Q1ZjVa06TTPZYRsIlst2dXxkb5WiWbNQWYGuxfHPf0hMdirEKw7RSTz9o
- F53cZEjhIZO3t6/HCc/e8Tbo5KeTOXQ1Vkps2uMkV/ZFCWZaC+CergaUZaxWOK/Y04XBEDpOrkVq
- Xy9NTU9qL8dNduJwJ8RWoHGT3WG2fPt5OjvhLBCPL/+267P/s63r+1Ec4j4Fzrt3tt3fzM6GlfcA
- 62sccdwYGGSKffrFEIZmxB3dP5rCCSb9IVOth7QiYHmw/etDNI/j4Elz7VkbX/19bSwaJocZhwvO
- uSj1NTpy6ECuts1rpPfprOoNJ5QOc+hH/QiaDTkj8ZbbtvPw6AhgYeBb+XtNtrzca61KBgW0IPKH
- mmtnRAXl+66MEuj3GrY09zUVQ6C+4p9FlBzoE8TK+0NGngGIsMnB84jbk2EHxaNHPw33Fru8t5nv
- AeyGU08ZgDgsZCRnV0m82BiQg2GvNSnJFGPGmXCuU48vw3pjmxUzheTchVTrWyO8npgbYOUbuw3e
- hZBqrCL07Nv2hp2T2tXNnMHdby9MYypcyaDdokZzpoWHwe/nmU2aEQUx1wBqaSBpwBQYfDymVkNJ
- 9IG1rw4aKy2oyKGoAiN/vN4KfyEtRdZGoHUKzjJOG4hxr33c1Sl6WRLVjAdoQhzPKCxxL9qUOhq2
- 9+yT/jW9x/tkREKiG0oWFgXvUrmAODB/eouj8ZB0qY1dnJSNfHWdcaTLQDLhSOj0/zuO52c4euzP
- QLj7nvxMXrGd3KVEb8indIzUMQamb3rgOogQDao5xSqNInPGd9870XeINN1yUuTBXbqZsOJ6en6t
- tzY71tgCGu+duaePkbl+4tDRIGAfm51EhuuKbXGsLLLn1q0jHNvmI0y1M2G8hLjIpuwZ7GlBaKIm
- W906zGgBQWmWzo2jc5IVskjPk+OzWYaxzwU1C3ZvMijGnz74XLffgssgDHEMALl0aiURtsb/2CTZ
- bK9e+KuiTw4R7FhxC2TAa0/NCA
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
- brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
- dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH v2 3/6] gpio: waveshare-dsi: Add support for the Freenove
- panel MCU
-Date: Fri, 25 Dec 2026 09:46:25 +0800
-X-OQ-MSGID: <20261225014629.197-3-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
-References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
+ [209.85.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98FBA10E847
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 16:28:45 +0000 (UTC)
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bd85564de9so22975845e9.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798129724; x=1798734524; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=85K14vP3QkFjSwzAbRmEs7atDoujgVkgKf+ZlSEZgbA=;
+ b=aPbaUKgz4MSVM2xg+N6c5GyoJ57TcKMQdx1yQOARNvfJODuTmkHFN3Oji7F04OeGFV
+ KFzesOhDh3lNVrD3kol0lJajLRzh5Cjfbbv1rRNfCcyY0v2boHAacbfWq1ExRp38/SdO
+ OoSYYVsak+9eP1U/Zr+zKBByaZASf2+Vd3ESlFEtz+oV/xUqfQtgJBRUvZpsX5Nq2Lj+
+ vZ92aKhCNf2SzR3NIrOd41H4LCrLX71WF0Wy3R2JIaZEJM+sfG3ghMUsZX7ugfppbqTI
+ KRwZs42XKaws4jPY4YJ4zm9LKb6kiwj4AqA+HAxGcdZaX4o1fZNCgbW38SQdDyJOr22H
+ oqnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798129724; x=1798734524;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=85K14vP3QkFjSwzAbRmEs7atDoujgVkgKf+ZlSEZgbA=;
+ b=dPcoTbJx2YL4rq+bLfeJkAhtjymNQ/blPUqbL83tP7T9Mo+K399CII4Yu7D0MyjgPc
+ n9dqRzItefDZG0olrW0PP94f64J+wPfm8IhghJf3TLohs/ZteyYMCe5qD3it4rL8bkND
+ VLldJlWHET8BiDNcSRBhAEXnAEzTB7LkWsePLQKoByHGXGqmBukPPdmhdBtI/Przyq8B
+ iGk0iJ2qRrMCfttF9jyEySmg/gKGq9uoq0NfxoY3Eai0irehuSFB3+P2CytdQlrp8/rt
+ HZ4PywNH26co3+rSD74bCs++lebAXikYsXcsRktX3ZnC7ZAxN+P1F2y/UuFaUaGexy+N
+ qubA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFjGmnh2QPX648Lun2aQqX2t8JKW8WV1mvjd3k7u1nLeyngD38bU8KJ0bXYmr0r/oriqkmscuqgtDo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHURCKvFnnqljakcfvGi7R0WKCfw5M8QbniJ36W+jiY9F7HAu5R
+ 5726QzzKIZX4w0Xj+m9VvKVum9F3SwNcCuKY0CvBR5LLER6b5ayNZpk=
+X-Gm-Gg: AZFdTZdVboH61+CeYQ06HInhyoPVrFeaxMJ3fTvyTEU+gcnIr9fmQ7lvmXaYTYWm4WX
+ sRCiWlX24R9zHMbGcYHsp686zSh7DphR2lK8LVTBtevh/FeqiPhgz4g0rH8Csx4bZ+m5S0VucqE
+ 7NhFMmb2z0OwQwY+JsJ3W7H0nc3/rX3NuNOp80o7C7A1JWciBRzjPRHdzV/OoPquCXO6raGsvzG
+ 8evW1HyYr0CbC6jqlIoStUYWnu1hHTbxXEy/vtAj0RdlQXkrUbQ+qC628LnTe04fCc5QW7qUFz0
+ NhGa3IUh41HKeSIz4Iu0H0Pq/yPTnbMtvU0lTiRhVTJyjqszboP47XpifekSMOgIRWB7BJje7sy
+ Nn8vp+l4OQEvEInXyVErCgMG3fNdF0uoNMVR8284BPB+feTId8UnGKIYO4SkdJgtE8NDKhXFiFW
+ D7f69qmJR0Qwv4UV6evUuDJvO4i9FQkhn67tBUKzOOx/JL4owiInDh0oS0lbCiexrKAI641wd7s
+ we9NVL8Sm83pJJs9V/9ckQKfCjrsyIsBDhBI+l4yuxVXl7BDarOpPzpBLBChc1NnVU/Ln7rW5En
+ W6ZxHRtf//HG9+7F91Ih1qB3f1EAUaEQ8m+l
+X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id
+ 5b1f17b1804b1-4bdcf8bff47mr169198865e9.34.1798129723691; 
+ Thu, 24 Dec 2026 08:28:43 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efa786d8b7sm34868942f8f.12.2026.12.24.08.28.43
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 08:28:43 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
+ Ben Skeggs <bskeggs@redhat.com>
+Cc: Dave Airlie <airlied@redhat.com>, Simona Vetter <simona@ffwll.ch>,
+ nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v3] drm/nouveau/gsp/r535: validate ACPI backlight DSM return
+ type and bounds
+Date: Thu, 24 Dec 2026 16:28:34 +0000
+Message-ID: <20261224162834.1785655-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -80,274 +94,70 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Freenove FNK0118C panel MCU uses the Waveshare register map, but its
-I2C slave only handles a write after the STOP condition, from its main
-loop, so back-to-back transfers can be lost. The vendor protocol
-specification requires at least 1 ms between transfers. It also does not
-support repeated-start reads.
+From: Tristan Madani <tristan@talencesecurity.com>
 
-Add per-compatible match data. Serialise all register writes and delay
-after each one when required, and only read the identification registers
-on controllers that support combined transfers. Mark all registers of
-the Freenove MCU as unreadable, so that regmap debugfs does not issue
-such reads either. Add an I2C ID table to keep devices created through
-sysfs working. Behaviour for waveshare,dsi-touch-gpio is unchanged.
+The ACPI backlight DSM handler does not validate the return object type
+before accessing package fields, nor does it check individual element
+types or buffer bounds.  A non-package return causes a type-confused
+access, non-integer elements cause garbage reads, and a large package
+can overflow the fixed-size backLightData buffer.
 
-Signed-off-by: Zhentao Lin <173039613@qq.com>
+Add type checks for the return object (ACPI_TYPE_PACKAGE) and each
+element (ACPI_TYPE_INTEGER), and verify that the accumulated data size
+does not exceed the buffer before each memcpy.  On validation failure,
+reset backLightDataSize and leave ctrl->status at NV_ERR_NOT_SUPPORTED
+to avoid sending partial data to GSP RM.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
- drivers/gpio/Kconfig              |   4 +-
- drivers/gpio/gpio-waveshare-dsi.c | 129 ++++++++++++++++++++++++------
- 2 files changed, 108 insertions(+), 25 deletions(-)
+ .../nouveau/nvkm/subdev/gsp/rm/r535/disp.c    | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 221f48e6c..b36eb19b9 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -883,8 +883,8 @@ config GPIO_WAVESHARE_DSI_TOUCH
- 	select REGMAP_I2C
- 	help
- 	  Enable support for the GPIO and PWM controller found on Waveshare DSI
--	  TOUCH panel kits. It provides GPIOs (used for regulator control and
--          resets) and backlight support.
-+	  TOUCH panel kits and on the Freenove FNK0118C panel. It provides GPIOs
-+	  (used for regulator control and resets) and backlight support.
- 
- config GPIO_WCD934X
- 	tristate "Qualcomm WCD9340/WCD9341 GPIO controller driver"
-diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-waveshare-dsi.c
-index bf7fbcc95..781f4b38c 100644
---- a/drivers/gpio/gpio-waveshare-dsi.c
-+++ b/drivers/gpio/gpio-waveshare-dsi.c
-@@ -5,9 +5,11 @@
-  */
- 
- #include <linux/backlight.h>
-+#include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/fb.h>
- #include <linux/gpio/driver.h>
-+#include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/regmap.h>
-@@ -31,10 +33,18 @@ enum {
- 
- #define NUM_GPIO 16
- 
-+struct waveshare_gpio_info {
-+	const struct regmap_config *regmap_config;
-+	bool read_id;
-+	unsigned int xfer_delay_us;
-+};
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
+index f5f22173fc2c1..fc13f67737e99 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
+@@ -1556,21 +1556,35 @@ r535_disp_oneinit(struct nvkm_disp *disp)
+ 								0x00000102, 0x14, &argv4);
+ 					if (!obj) {
+ 						acpi_handle_info(handle, "failed to evaluate _DSM\n");
+-					} else {
+-						for (int i = 0; i < obj->package.count; i++) {
++					} else if (obj->type == ACPI_TYPE_PACKAGE) {
++						int i;
 +
- struct waveshare_gpio {
- 	struct mutex dir_lock;
- 	struct mutex pwr_lock;
-+	struct mutex xfer_lock;		/* serialises register writes */
- 	struct regmap *regmap;
-+	const struct waveshare_gpio_info *info;
- 	u16 poweron_state;
++						for (i = 0; i < obj->package.count; i++) {
+ 							union acpi_object *elt = &obj->package.elements[i];
+ 							u32 size;
  
- 	struct gpio_chip gc;
-@@ -46,6 +56,23 @@ static const struct regmap_config waveshare_gpio_regmap_config = {
- 	.max_register = REG_VERSION,
- };
++							if (elt->type != ACPI_TYPE_INTEGER)
++								break;
++
+ 							if (elt->integer.value & ~0xffffffffULL)
+ 								size = 8;
+ 							else
+ 								size = 4;
  
-+static const struct regmap_range freenove_fnk0118c_no_rd_ranges[] = {
-+	regmap_reg_range(0, REG_VERSION),
-+};
++							if (ctrl->backLightDataSize + size > sizeof(ctrl->backLightData))
++								break;
 +
-+static const struct regmap_access_table freenove_fnk0118c_rd_table = {
-+	.no_ranges = freenove_fnk0118c_no_rd_ranges,
-+	.n_no_ranges = ARRAY_SIZE(freenove_fnk0118c_no_rd_ranges),
-+};
-+
-+/* Keeps debugfs from issuing repeated-start reads */
-+static const struct regmap_config freenove_fnk0118c_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = REG_VERSION,
-+	.rd_table = &freenove_fnk0118c_rd_table,
-+};
-+
- static int waveshare_gpio_get(struct waveshare_gpio *state, unsigned int offset)
- {
- 	u16 pwr_state;
-@@ -56,6 +83,20 @@ static int waveshare_gpio_get(struct waveshare_gpio *state, unsigned int offset)
- 	return !!pwr_state;
- }
+ 							memcpy(&ctrl->backLightData[ctrl->backLightDataSize], &elt->integer.value, size);
+ 							ctrl->backLightDataSize += size;
+ 						}
  
-+static int waveshare_gpio_write(struct waveshare_gpio *state, unsigned int reg,
-+				unsigned int val)
-+{
-+	int err;
+-						ctrl->status = 0;
++						if (i == obj->package.count)
++							ctrl->status = 0;
++						else
++							ctrl->backLightDataSize = 0;
 +
-+	guard(mutex)(&state->xfer_lock);
-+
-+	err = regmap_write(state->regmap, reg, val);
-+	if (state->info->xfer_delay_us)
-+		fsleep(state->info->xfer_delay_us);
-+
-+	return err;
-+}
-+
- static int waveshare_gpio_set(struct waveshare_gpio *state, unsigned int offset, int value)
- {
- 	u16 last_val;
-@@ -71,9 +112,9 @@ static int waveshare_gpio_set(struct waveshare_gpio *state, unsigned int offset,
++						ACPI_FREE(obj);
++					} else {
+ 						ACPI_FREE(obj);
+ 					}
  
- 	state->poweron_state = last_val;
- 
--	err = regmap_write(state->regmap, REG_TP, last_val >> 8);
-+	err = waveshare_gpio_write(state, REG_TP, last_val >> 8);
- 	if (!err)
--		err = regmap_write(state->regmap, REG_LCD, last_val & 0xff);
-+		err = waveshare_gpio_write(state, REG_LCD, last_val & 0xff);
- 
- 	return err;
- }
-@@ -104,13 +145,39 @@ static int waveshare_gpio_update_status(struct backlight_device *bl)
- 
- 	waveshare_gpio_set(state, GPIO_BL_ENABLE, brightness);
- 
--	return regmap_write(state->regmap, REG_PWM, brightness);
-+	return waveshare_gpio_write(state, REG_PWM, brightness);
- }
- 
- static const struct backlight_ops waveshare_gpio_bl = {
- 	.update_status = waveshare_gpio_update_status,
- };
- 
-+static int waveshare_gpio_read_id(struct device *dev, struct regmap *regmap)
-+{
-+	unsigned int data;
-+	int ret;
-+
-+	ret = regmap_read(regmap, REG_ID, &data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to read register\n");
-+
-+	dev_dbg(dev, "waveshare panel hw id = 0x%x\n", data);
-+
-+	ret = regmap_read(regmap, REG_SIZE, &data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to read register\n");
-+
-+	dev_dbg(dev, "waveshare panel size = %d\n", data);
-+
-+	ret = regmap_read(regmap, REG_VERSION, &data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to read register\n");
-+
-+	dev_dbg(dev, "waveshare panel mcu version = 0x%x\n", data);
-+
-+	return 0;
-+}
-+
- static int waveshare_gpio_probe(struct i2c_client *i2c)
- {
- 	struct backlight_properties props = {};
-@@ -118,13 +185,16 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	struct device *dev = &i2c->dev;
- 	struct backlight_device *bl;
- 	struct regmap *regmap;
--	unsigned int data;
- 	int ret;
- 
- 	state = devm_kzalloc_obj(dev, *state);
- 	if (!state)
- 		return -ENOMEM;
- 
-+	state->info = i2c_get_match_data(i2c);
-+	if (!state->info)
-+		return -ENODEV;
-+
- 	ret = devm_mutex_init(dev, &state->dir_lock);
- 	if (ret)
- 		return ret;
-@@ -133,30 +203,22 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return ret;
- 
--	regmap = devm_regmap_init_i2c(i2c, &waveshare_gpio_regmap_config);
-+	ret = devm_mutex_init(dev, &state->xfer_lock);
-+	if (ret)
-+		return ret;
-+
-+	regmap = devm_regmap_init_i2c(i2c, state->info->regmap_config);
- 	if (IS_ERR(regmap))
- 		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to allocate register map\n");
- 
- 	state->regmap = regmap;
- 	i2c_set_clientdata(i2c, state);
- 
--	ret = regmap_read(regmap, REG_ID, &data);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Failed to read register\n");
--
--	dev_dbg(dev, "waveshare panel hw id = 0x%x\n", data);
--
--	ret = regmap_read(regmap, REG_SIZE, &data);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Failed to read register\n");
--
--	dev_dbg(dev, "waveshare panel size = %d\n", data);
--
--	ret = regmap_read(regmap, REG_VERSION, &data);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Failed to read register\n");
--
--	dev_dbg(dev, "waveshare panel mcu version = 0x%x\n", data);
-+	if (state->info->read_id) {
-+		ret = waveshare_gpio_read_id(dev, regmap);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ret = waveshare_gpio_set(state, GPIO_TS_RESET, 1);
- 	if (ret)
-@@ -188,18 +250,39 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	return PTR_ERR_OR_ZERO(bl);
- }
- 
-+/* The Freenove MCU rejects repeated-start reads and needs >= 1 ms between transfers */
-+static const struct waveshare_gpio_info freenove_fnk0118c_info = {
-+	.regmap_config = &freenove_fnk0118c_regmap_config,
-+	.xfer_delay_us = 1000,
-+};
-+
-+static const struct waveshare_gpio_info waveshare_dsi_touch_info = {
-+	.regmap_config = &waveshare_gpio_regmap_config,
-+	.read_id = true,
-+};
-+
- static const struct of_device_id waveshare_gpio_dt_ids[] = {
--	{ .compatible = "waveshare,dsi-touch-gpio" },
-+	{ .compatible = "freenove,fnk0118c", .data = &freenove_fnk0118c_info },
-+	{ .compatible = "waveshare,dsi-touch-gpio", .data = &waveshare_dsi_touch_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, waveshare_gpio_dt_ids);
- 
-+/* For devices created without firmware description, e.g. through sysfs */
-+static const struct i2c_device_id waveshare_gpio_i2c_ids[] = {
-+	{ .name = "fnk0118c", .driver_data = (kernel_ulong_t)&freenove_fnk0118c_info },
-+	{ .name = "dsi-touch-gpio", .driver_data = (kernel_ulong_t)&waveshare_dsi_touch_info },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(i2c, waveshare_gpio_i2c_ids);
-+
- static struct i2c_driver waveshare_gpio_regulator_driver = {
- 	.driver = {
- 		.name = "waveshare-regulator",
- 		.of_match_table = of_match_ptr(waveshare_gpio_dt_ids),
- 	},
- 	.probe = waveshare_gpio_probe,
-+	.id_table = waveshare_gpio_i2c_ids,
- };
- 
- module_i2c_driver(waveshare_gpio_regulator_driver);
 -- 
-2.56.1.windows.1
-
+2.47.3
 
