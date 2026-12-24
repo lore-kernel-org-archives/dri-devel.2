@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3AA606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B71606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQWuuy+E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNuH1d1U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6AD910E6DF;
-	Thu, 24 Dec 2026 06:15:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2891A10F060;
+	Thu, 24 Dec 2026 06:16:26 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CE9D10E6DF
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:15:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 13FE810F060
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:16:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8F6846110B;
- Thu, 24 Dec 2026 06:15:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8331F000D9;
- Thu, 24 Dec 2026 06:15:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7E14060F2F;
+ Thu, 24 Dec 2026 06:16:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8C21F000D9;
+ Thu, 24 Dec 2026 06:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798092953;
- bh=7FdoAPi0SZjjJB7QSMSHUa0FKlTFesdL9aMAen1n+Fc=;
+ s=k20260515; t=1798092979;
+ bh=+RsxAO47qEt6bnyGeHAGS9PZilQ32o/1LGFufrTzEWA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DQWuuy+ExUwbjMt6rB6f8/3xa3YrUbc5ZJokXCjIPKJ45CgDsMgQv/IbNTBEpp9A4
- WVezF2Md8Qv3SwNj5Yd1sIdpHp9sZjeT87MzRC1bfwPzmH7k/zU8fe+FXlA8A1TTPM
- 0vRH/O2ePVh4QpiwY/uHJT6LwF1lv1Kpdyr091tPegpvHIASoslE129AORtuNwVpnG
- idhtWKGB5roPcnmCjVT7ouv1LvMw1VjtR86PhX/FHmnP5BYui94ZVts5JSRgorUNj3
- ha+2xmRagjziFHRMUW74sm8xZUnLyQ6oIWsfyrXAhE7HJkyIutCyM/3R68T/IdkCsr
- 5/b5+QOUFlhiA==
-Message-ID: <sashiko-outbox-286921@kernel.org>
+ b=gNuH1d1UkmHrpWAjc3y77z7n8NC7CXG7Ae7a/q0Fw31cLRcwIsYYbPJ49ZlAUDnuo
+ 0pWEqIVnU8FyPct79QjtDTlaULKwb6ey8PQkCVjlqZzOg8Ex8O4ByRD9jBEuRpVMak
+ X5PuhoETtQEIOsEMRdjyaXdvH0IaZwAJ8wBp/KzQRisqWbD/pND5aK8SW6lo8xLE4t
+ FhDyaUBGFAygcU8vZ52QW+Y3+uHjOSpc/XuaDCsET/YpVaVnKPtF4DHs+ZmSn+t8nE
+ +2Utxg8MruWY/pQe+k8RJnjuWTeRZb4169cKqJZl+U9W4QodmuvdF1N4SPm+sJOdxO
+ jNk4viURDNPlA==
+Message-ID: <sashiko-outbox-286922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/25] drm/msm/dcp: Handle asynchronous HFI responses
+Subject: Re: [PATCH v4 10/25] drm/msm/dcp: Add generic HFI display commands
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-9-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-10-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-9-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-10-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:15:52 +0000
+Date: Thu, 24 Dec 2026 06:16:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,365 +62,416 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] drm/msm/dcp: uninitialized caps_cache completions crash in
-  complete()
-- [High] drm/msm/dcp: cancel resource_vote_work after resp_work on
-  teardown
-- [High] drm/msm/dcp: missing resource_vote_work cancel in
-  dcp_hfi_quiesce_queues()
 - [High] drm/msm/dcp: stack UAF on timeout in dcp_hfi_send_sync_on_vq()
-- [Medium] drm/msm/dcp: malformed RESOURCE_VOTE clobbers pending valid
-  resource vote
-- [Medium] drm/msm/dcp: unlocked double read of resource_vote_cb in
-  worker
-- [Medium] drm/msm/dcp: DMA double-fetch OOB read in
-  hfi_unpacker_get_packet_info()
-- [Low] drm/msm/dcp: duplicate resource_vote_cb run on overlapping votes
-- [Low] drm/msm/dcp: embedding caps_cache forces order-3 devm_kzalloc()
-- [Low] drm/msm/dcp: commit message claims unimplemented power-control
-  HFI handling
+- [High] drm/msm/dcp: memset zeroes completions without caps_lock in
+  dcp_hfi_kms.c
+- [High] drm/msm/dcp: pipe count clobbering in
+  dcp_hfi_parse_init_caps_kv()
+- [Medium] drm/msm/dcp: uninitialized caps_cache completions in
+  dcp_hfi_init()
+- [Medium] drm/msm/dcp: dcp_hfi_get_capabilities() ignores pipe
+  capability arrival
+- [Medium] drm/msm/dcp: unlocked caps_cache reads in
+  dcp_hfi_get_capabilities()
+- [Medium] drm/msm/dcp: dcp_hfi_parse_kv_buf() skips properties when
+  HFI_PROP_SZ is 0
+- [Medium] drm/msm/dcp: uninitialized stack buffer in
+  dcp_hfi_log_pipe_ids()
+- [Medium] drm/msm/dcp: dcp_hfi_crtc_set_power_mode() omits
+  HFI_TX_FLAGS_NON_DISCARDABLE
+- [Low] drm/msm/dcp: event_id vs event_cmd mismatch in display event
+  helpers
+- [Low] drm/msm/dcp: dcp_hfi_crtc_set_resource() contradicts
+  hfi_resource_cfg
+- [Low] drm/msm/dcp: dcp_hfi_plane_disable() duplicates
+  dcp_hfi_set_display_property()
 --
 
-commit e1e32cc4b1475848eb5e30dd3185fb139be4650e
+commit 87bc876658c722b2e772f3f62aafef2064b387a7
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Handle asynchronous HFI responses
+drm/msm/dcp: Add generic HFI display commands
 
-This commit adds asynchronous HFI event dispatch to the response worker,
-caching device and pipe capability payloads and deferring resource-vote
-processing to a work item before falling through to synchronous command
-completions.
+This patch adds HFI display command helpers for CRTC properties, display
+events, plane detach and property submission, frame commits, and device
+capability parsing for the Qualcomm DCP driver.
 
-> Capability discovery, resource voting, and display power
-> control produce asynchronous responses that must not be mistaken for
-> ordinary command replies.
->
-> Dispatch display events, cache capability payloads, deliver
-> power-control notifications, and defer resource-vote processing while
-> preserving the existing completion path for synchronous commands.
-
-[Severity: Low]
-Does this commit actually handle display power-control responses?
-dcp_hfi_dispatch_event() has no cases for HFI_COMMAND_DISPLAY_POWER_CONTROL
-or HFI_COMMAND_DISPLAY_EVENT_POWER, and struct dcp_hfi has no power-control
-notification callback, so any such packet falls through to the synchronous
-or unhandled-packet paths.  Either the dispatch cases are missing or the
-commit message should drop the power-control claims.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi.h b/drivers/gpu/drm/msm/dcp/=
-dcp_hfi.h
-> index f660c86137055..fee1be5d4f06d 100644
-> --- a/drivers/gpu/drm/msm/dcp/dcp_hfi.h
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi.h
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c b/drivers/gpu/drm/msm=
+/dcp/dcp_hfi_crtc.c
+> new file mode 100644
+> index 0000000000000..4541e881830f0
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c
+> @@ -0,0 +1,169 @@
 
 [ ... ]
 
-> @@ -136,6 +162,21 @@ struct dcp_hfi {
->  	atomic_t packet_id;
->  	/* Blocks new work once transport teardown begins. */
->  	atomic_t shutdown_in_progress;
-> +	struct work_struct resource_vote_work;
-> +	/* Protects resource_vote_buf, resource_vote_len, and callback state. */
-> +	spinlock_t resource_vote_lock;
-> +	u8 resource_vote_buf[DCP_HFI_RESOURCE_VOTE_BUF_SIZE];
-> +	u32 resource_vote_len;
-> +	u32 resource_vote_generation;
-> +	void (*resource_vote_cb)(struct dcp_drv *drv,
-> +				 const struct dcp_resource_vote_pair *pairs,
-> +				 u32 count);
-> +	/* Protects capability payload buffers during event delivery. */
-> +	spinlock_t caps_lock;
-> +	/* Serializes capability transactions. */
-> +	struct mutex caps_cache_lock;
-> +	struct dcp_hfi_caps_cache caps_cache;
+> +#include "hfi/hfi_commands_display_events.h"
+> +#include "hfi/hfi_defs_common.h"
+> +#include "hfi/hfi_defs_display.h"
+> +#include "hfi/hfi_properties_display.h"
 > +
->  };
+> +int dcp_hfi_display_event_register(struct dcp_hfi *hfi, u32 session_id,
+> +				   u32 event_cmd)
 
 [Severity: Low]
-Should caps_cache be allocated separately instead of embedded by value in
-struct dcp_hfi?
+Should the third parameter of these four display event helpers be typed as
+enum hfi_display_event_id event_id?
 
-Embedding six 4096-byte arrays pushes sizeof(*hfi) past 25 KB, turning
-devm_kzalloc() in dcp_hfi_init() into an order-3 (32 KB,
-PAGE_ALLOC_COSTLY_ORDER on 4 KB-page kernels) contiguous page allocation and
-retaining 24 KB of init-only buffers for the lifetime of the device.
-Allocating it with kvzalloc() during capability discovery and freeing it
-afterward avoids both.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c b/drivers/gpu/drm/msm=
-/dcp/dcp_hfi_core.c
-> index 22a9e9e613d23..75261de74b202 100644
-> --- a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
+dcp_hfi.h declares it as u32 event_id, while dcp_hfi_crtc.c names it
+event_cmd and includes the unused hfi/hfi_commands_display_events.h header,
+which defines a different HFI_COMMAND_DISPLAY_EVENT_* value range.  Typing
+it as enum hfi_display_event_id in both files and dropping the unused
+include prevents callers from silently passing the wrong namespace.
 
 [ ... ]
 
-> @@ -228,6 +233,191 @@ void dcp_hfi_cmd_callback(struct virtqueue *vq)
->  	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
->  }
-> =20
-> +static void dcp_hfi_store_caps_payload(struct dcp_hfi *hfi,
-> +				       struct completion *done,
-> +				       u8 *dst, u32 *dst_len,
-> +				       const struct hfi_packet_info *pkt_info,
-> +				       const char *name)
+> +int dcp_hfi_crtc_set_resource(struct dcp_hfi *hfi, u32 session_id,
+> +			      u32 lm_idx, u32 width, u32 height,
+> +			      u32 roi_x, u32 roi_y)
 > +{
-> +	u32 n;
+> +	u32 payload[7];
 > +
-> +	if (!pkt_info->payload_ptr || !pkt_info->payload_size) {
-> +		dev_dbg(hfi->dev, "%s: empty payload\n", name);
-> +		return;
-> +	}
-> +
-> +	if (pkt_info->payload_size > DCP_HFI_CAPS_BUF_SIZE) {
-> +		dev_warn(hfi->dev, "%s: payload too large: %u\n",
-> +			 name, pkt_info->payload_size);
-> +		return;
-> +	}
-> +
-> +	n =3D pkt_info->payload_size;
-> +	memcpy(dst, pkt_info->payload_ptr, n);
+> +	payload[0] =3D 1;
+> +	HFI_PACK(&payload[1], HFI_PROPERTY_DISPLAY_SET_RESOURCE_DATA,
+> +		 HFI_RESOURCE_LM, lm_idx, width, height,
+> +		 (roi_x << 16) | (roi_y & 0xFFFF));
 
-[Severity: Medium]
-Can this memcpy() read past the coherent DMA response buffer if the device
-or VirtIO host modifies buf->data during unpacking?
+[Severity: Low]
+Does this fifth payload word match the firmware layout in struct
+hfi_resource_cfg?
 
-dcp_hfi_resp_work() passes coherent DMA memory (buf->data) directly to
-hfi_unpacker_get_packet_info(), which re-reads hdr->cmd_buff_info,
-hdr->num_packets, and packet->payload_info multiple times across
-hfi_sanitize_cmd_buff(), hfi_packet_at(), and the payload_size calculation
-without checking that payload_ptr + payload_size stays within
-cmd_buf_hdl->size.  A concurrent DMA write between validation and those
-re-reads can advance hfi_packet_at() past buf->data or underflow
-packet_size - sizeof(*packet), causing out-of-bounds reads here as well as
-in the resource-vote and completion paths.  Copying len bytes from buf->data
-into a private non-DMA bounce buffer before unpacking avoids the
-double-fetch.
+struct hfi_resource_cfg in hfi/hfi_defs_display.h defines that fifth u32
+word as reserved rather than packed ROI coordinates.  Either struct
+hfi_resource_cfg should be updated to document the packed ROI field (and
+used here), or this should pass 0 if firmware expects a reserved field.
 
 [ ... ]
 
-> +	case HFI_COMMAND_DEVICE_CALLBACK_RESOURCE_VOTE: {
-> +		unsigned long vote_flags;
-> +		u32 payload_size =3D pkt_info->payload_size;
-> +		bool valid =3D pkt_info->payload_ptr && payload_size &&
-> +			payload_size <=3D DCP_HFI_RESOURCE_VOTE_BUF_SIZE &&
-> +			payload_size % sizeof(struct dcp_resource_vote_wire) =3D=3D 0;
+> +int dcp_hfi_crtc_set_power_mode(struct dcp_hfi *hfi, u32 session_id,
+> +				enum hfi_display_power_mode mode)
+> +{
+> +	u32 payload[3];
 > +
-> +		if (!valid) {
-> +			dev_warn_ratelimited(hfi->dev,
-> +					     "dropping malformed RESOURCE_VOTE payload size=3D%u max=3D%u\n=
-",
-> +					     payload_size, DCP_HFI_RESOURCE_VOTE_BUF_SIZE);
-> +			payload_size =3D 0;
-> +		}
+> +	payload[0] =3D 1;
+> +	payload[1] =3D HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_POWER_MODE, 0, 1);
+> +	payload[2] =3D (u32)mode;
 > +
-> +		spin_lock_irqsave(&hfi->resource_vote_lock, vote_flags);
-> +		if (payload_size)
-> +			memcpy(hfi->resource_vote_buf, pkt_info->payload_ptr,
-> +			       payload_size);
-> +		hfi->resource_vote_len =3D payload_size;
-> +		hfi->resource_vote_generation++;
-> +		spin_unlock_irqrestore(&hfi->resource_vote_lock, vote_flags);
-> +
-> +		if (payload_size)
-> +			schedule_work(&hfi->resource_vote_work);
-> +		return true;
-> +	}
+> +	return dcp_hfi_send_no_wait(hfi,
+> +				      HFI_COMMAND_DISPLAY_SET_PROPERTY,
+> +				      HFI_CMD_BUFF_DISPLAY,
+> +				      session_id,
+> +				      HFI_PAYLOAD_U32_ARRAY,
+> +				      payload, sizeof(payload));
+> +}
 
 [Severity: Medium]
-Does falling through on !valid clobber a previously buffered valid resource
-vote?
+Should dcp_hfi_crtc_set_power_mode() pass HFI_TX_FLAGS_NON_DISCARDABLE?
 
-Setting payload_size =3D 0 and continuing overwrites hfi->resource_vote_len
-with 0 and bumps hfi->resource_vote_generation.  If a malformed packet
-arrives before dcp_hfi_resource_vote_work() snapshots an earlier valid vote,
-the worker observes len =3D=3D 0 and exits without applying that vote.
-Returning true immediately when !valid leaves any pending vote intact.
+dcp_hfi_send_no_wait() transmits with HFI_TX_FLAGS_NONE, unlike the other
+stateful display helpers in this file.  Because power mode transitions are
+sent once on CRTC enable or disable rather than refreshed every frame,
+firmware discarding this packet under queue pressure would leave the
+display power state out of sync with DRM.
 
 [ ... ]
 
-> @@ -298,6 +488,8 @@ static void dcp_hfi_resp_work(struct work_struct *wor=
-k)
->  						"HFI error: cmd=3D0x%x pkt_id=3D%u\n",
->  						pkt_info.cmd, pkt_info.packet_id);
->  					dcp_hfi_complete_pending(hfi, &pkt_info, -EIO);
-> +				} else if (dcp_hfi_dispatch_event(hfi, &pkt_info)) {
-> +					/* Event dispatch runs before flag handling. */
->  				} else if (pkt_info.flags & HFI_RX_FLAGS_SUCCESS) {
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c b/drivers/gpu/drm/msm/=
+dcp/dcp_hfi_kms.c
+> new file mode 100644
+> index 0000000000000..82a7fb420e650
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c
+> @@ -0,0 +1,325 @@
+
+[ ... ]
+
+> +static void dcp_hfi_caps_cache_start(struct dcp_hfi *hfi)
+> +{
+> +	memset(&hfi->caps_cache, 0, sizeof(hfi->caps_cache));
+> +	dcp_hfi_caps_cache_init(&hfi->caps_cache);
+> +}
+> +
+> +static void dcp_hfi_caps_cache_stop(struct dcp_hfi *hfi)
+> +{
+> +	memset(&hfi->caps_cache, 0, sizeof(hfi->caps_cache));
+> +}
 
 [Severity: High]
-Can dcp_hfi_complete_pending() write to a popped stack frame when
-dcp_hfi_send_sync_on_vq() times out?
+Can memset() on hfi->caps_cache cause a NULL pointer dereference in
+complete()?
 
-dcp_hfi_resp_work() drops hfi->resp_drain_lock before unpacking packets and
-calling dcp_hfi_complete_pending(), while dcp_hfi_send_sync_on_vq() takes
-resp_drain_lock on timeout and ignores a NULL return from
-dcp_hfi_pending_find():
+hfi->caps_cache embeds struct completion device_done and display_done.
+dcp_hfi_caps_cache_stop() zeroes both structs without holding
+hfi->caps_lock and leaves their swait_queue_head task_list pointers NULL.
+It runs on DEVICE_INIT failure and unconditionally at the end of
+dcp_hfi_get_capabilities(), including after a non-fatal display_done
+timeout.
 
-CPU0                                 CPU1
-dcp_hfi_resp_work()                  dcp_hfi_send_sync_on_vq()
-  spin_unlock(&resp_drain_lock)
-  dcp_hfi_complete_pending()
-    dcp_hfi_pending_find()
-      (erases comp)
-                                       wait_for_completion_timeout() =3D=3D=
- 0
-                                       spin_lock(&resp_drain_lock)
-                                       dcp_hfi_pending_find() -> NULL
-                                       spin_unlock(&resp_drain_lock)
-                                       return -ETIMEDOUT  (pops comp)
-    memcpy(comp->resp_data, ...)     <-- use-after-free
-    comp->status =3D status;
-    complete(&comp->done);
+Meanwhile, dcp_hfi_resp_work() only takes hfi->caps_lock before calling
+complete():
 
-Because resp_drain_lock does not serialize against completion delivery,
-comp on CPU1's stack (and caller resp_data) can be freed before CPU0 writes
-to it and calls complete().  On timeout, if dcp_hfi_pending_find() returns
-NULL, dcp_hfi_send_sync_on_vq() should wait on comp.done (or pending_lock
-should be held across the completion update).
+CPU0                              CPU1
+dcp_hfi_get_capabilities()
+  wait_for_completion_timeout()
+  dcp_hfi_caps_cache_stop()
+    memset(&hfi->caps_cache, 0)
+                                  dcp_hfi_resp_work()
+                                    dcp_hfi_dispatch_event()
+                                      spin_lock(&hfi->caps_lock)
+                                      dcp_hfi_store_caps_payload()
+                                        complete(&cache->display_done)
+                                          swake_up_locked() <-- NULL deref
+
+In swake_up_locked(), list_empty() sees next =3D=3D NULL !=3D &q->task_list=
+ and
+dereferences a near-NULL pointer.  dcp_hfi_caps_cache_start() also zeroes
+the live completions without hfi->caps_lock.  Initializing the completions
+once in dcp_hfi_init(), avoiding memset() over them, and resetting them
+with reinit_completion() under hfi->caps_lock behind an active flag would
+prevent this.
+
+> +int dcp_hfi_send_device_init(struct dcp_hfi *hfi)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&hfi->caps_cache_lock);
+> +	dcp_hfi_caps_cache_start(hfi);
+
+[Severity: Medium]
+Are hfi->caps_cache.device_done and display_done initialized before
+response buffers are armed in dcp_hfi_init()?
+
+In commit "drm/msm/dcp: Add HFI VirtIO transport", dcp_hfi_init()
+allocates hfi with devm_kzalloc() and calls dcp_hfi_prepost_resp_bufs()
+without calling init_completion() on either completion; they are only
+initialized here in dcp_hfi_caps_cache_start().  If an early or
+unsolicited DEVICE_INIT_DEVICE_CAPS or DEVICE_INIT_DISPLAY_CAPS event
+arrives before dcp_hfi_send_device_init() runs, dcp_hfi_store_caps_payload()
+calls complete() on a zeroed struct completion and crashes with a NULL
+pointer dereference in swake_up_locked().
 
 [ ... ]
 
-> @@ -651,6 +844,47 @@ int dcp_hfi_send_no_wait(struct dcp_hfi *hfi,
->  			payload_type, payload, payload_size, HFI_TX_FLAGS_NONE);
->  }
-> =20
-> +static void dcp_hfi_resource_vote_work(struct work_struct *work)
+> +	ret =3D dcp_hfi_send_sync(hfi,
+> +				HFI_COMMAND_DEVICE_INIT,
+> +				HFI_CMD_BUFF_DEVICE, 0,
+> +				HFI_PAYLOAD_NONE, NULL, 0,
+> +				HFI_TX_FLAGS_RESPONSE_REQUIRED |
+> +				HFI_TX_FLAGS_NON_DISCARDABLE,
+> +				NULL, 0,
+> +				DCP_HFI_TIMEOUT_INIT_MS);
+
+[Severity: High]
+Can the synchronous HFI helpers introduced in this patch trigger a stack
+use-after-free in dcp_hfi_send_sync_on_vq() on timeout?
+
+In commit "drm/msm/dcp: Add HFI VirtIO transport",
+dcp_hfi_send_sync_on_vq() puts struct dcp_hfi_completion comp on the stack
+and inserts &comp into hfi->pending_xa.  In dcp_hfi_resp_work(),
+hfi->resp_drain_lock is dropped before calling dcp_hfi_complete_pending(),
+so the timeout path does not serialize against completion:
+
+CPU0                              CPU1
+dcp_hfi_send_sync_on_vq()
+  wait_for_completion_timeout()
+                                  dcp_hfi_resp_work()
+                                    spin_unlock(&hfi->resp_drain_lock)
+                                    dcp_hfi_complete_pending()
+                                      dcp_hfi_pending_find()
+  /* timeout */
+  spin_lock(&hfi->resp_drain_lock)
+  dcp_hfi_pending_find() -> NULL
+  spin_unlock(&hfi->resp_drain_lock)
+  return -ETIMEDOUT
+  /* stack frame unwound */
+                                      comp->status =3D status;  <-- UAF
+                                      complete(&comp->done);  <-- UAF
+
+Because dcp_hfi_send_sync_on_vq() ignores the NULL return from
+dcp_hfi_pending_find(), it unwinds comp while CPU1 is still writing to it.
+When dcp_hfi_pending_find() returns NULL on timeout, another thread has
+already removed comp, so dcp_hfi_send_sync_on_vq() must wait for
+wait_for_completion(&comp.done) before returning.
+
+[ ... ]
+
+> +	case HFI_PROPERTY_DEVICE_INIT_VIG_INDICES:
+> +		if (max_words < 1)
+> +			break;
+> +		count =3D payload[0];
+> +		if (count > max_words - 1)
+> +			count =3D max_words - 1;
+> +		caps->num_vig_pipes =3D 0;
+> +		caps->virt_vig_count =3D 0;
+
+[ ... ]
+
+> +	case HFI_PROPERTY_DEVICE_INIT_DMA_INDICES:
+> +		if (max_words < 1)
+> +			break;
+> +		count =3D payload[0];
+> +		if (count > max_words - 1)
+> +			count =3D max_words - 1;
+> +		caps->num_dma_pipes =3D 0;
+> +		caps->virt_dma_count =3D 0;
+
+[Severity: High]
+Do these resets clobber rect-0 pipe counts when vig_r1_buf and dma_r1_buf
+are parsed?
+
+dcp_hfi_get_capabilities() parses device_buf, vig_buf, dma_buf,
+vig_r1_buf, and dma_r1_buf sequentially into the same struct dcp_caps, and
+both rect-0 and rect-1 pipes use HFI_PROPERTY_DEVICE_INIT_VIG_INDICES and
+HFI_PROPERTY_DEVICE_INIT_DMA_INDICES.  When vig_r1_buf and dma_r1_buf are
+parsed last, zeroing caps->num_vig_pipes and caps->num_dma_pipes wipes out
+the rect-0 counts, causing caps->max_planes to become 0 and probe to fail
+with -EINVAL.
+
+[ ... ]
+
+> +static void dcp_hfi_log_pipe_ids(struct device *dev, const char *label,
+> +				 const u32 *ids, u32 count)
 > +{
-> +	struct dcp_hfi *hfi =3D container_of(work, struct dcp_hfi,
-> +					     resource_vote_work);
-> +	u8 buf[DCP_HFI_RESOURCE_VOTE_BUF_SIZE];
-> +	struct dcp_resource_vote_pair pairs[DCP_HFI_RESOURCE_VOTE_BUF_SIZE /
-> +							 sizeof(struct dcp_resource_vote_wire)];
-> +	const struct dcp_resource_vote_wire *wire;
-> +	u32 len, generation, count, i;
-> +	bool dirty;
-> +	unsigned long flags;
+> +	char buf[128];
+> +	int pos =3D 0;
+> +	u32 i;
 > +
-> +	do {
-> +		spin_lock_irqsave(&hfi->resource_vote_lock, flags);
-> +		len =3D hfi->resource_vote_len;
-> +		generation =3D hfi->resource_vote_generation;
-> +		if (len)
-> +			memcpy(buf, hfi->resource_vote_buf, len);
-> +		spin_unlock_irqrestore(&hfi->resource_vote_lock, flags);
+> +	for (i =3D 0; i < count && pos < (int)sizeof(buf) - 8; i++)
+> +		pos +=3D scnprintf(buf + pos, sizeof(buf) - pos,
+> +				  "%s0x%x", i ? "," : "", ids[i]);
 > +
-> +		if (!len || !hfi->resource_vote_cb)
-> +			return;
-> +		if (len % sizeof(struct dcp_resource_vote_wire)) {
-> +			dev_warn_ratelimited(hfi->dev,
-> +					     "dropping malformed RESOURCE_VOTE size=3D%u\n", len);
-> +			return;
-> +		}
-> +		count =3D len / sizeof(struct dcp_resource_vote_wire);
-> +		wire =3D (const struct dcp_resource_vote_wire *)buf;
-> +		for (i =3D 0; i < count; i++) {
-> +			pairs[i].key =3D le32_to_cpu(wire[i].key);
-> +			pairs[i].value =3D get_unaligned_le64(&wire[i].value);
-> +		}
-> +
-> +		hfi->resource_vote_cb(hfi->drv, pairs, count);
+> +	dev_dbg(dev, "%s: count=3D%u ids=3D[%s]\n", label, count, buf);
+> +}
 
 [Severity: Medium]
-Can the unlocked double read of hfi->resource_vote_cb dereference a NULL
-function pointer if a writer clears the callback concurrently?
+Does dev_dbg() read an uninitialized stack buffer when count is 0?
 
-struct dcp_hfi documents resource_vote_lock as protecting callback state,
-but dcp_hfi_resource_vote_work() reads hfi->resource_vote_cb twice outside
-the lock (once for the NULL check and again for the indirect call).
-Snapshotting resource_vote_cb into a local variable under
-resource_vote_lock avoids this race.
+buf is never NUL-terminated before the loop (for example, buf[0] =3D '\0').
+If any non-empty pipe capability buffer parses cleanly with zero matching
+entries, dev_dbg() formats uninitialized stack memory with %s and can read
+past the end of buf.
 
-> +		spin_lock_irqsave(&hfi->resource_vote_lock, flags);
-> +		dirty =3D generation !=3D hfi->resource_vote_generation;
-> +		spin_unlock_irqrestore(&hfi->resource_vote_lock, flags);
-> +	} while (dirty);
+[ ... ]
+
+> +	while (!ret && prop_key) {
+> +		dcp_hfi_parse_init_caps_kv(caps, prop_key,
+> +					   prop_payload, max_words);
+> +		last_read =3D HFI_PROP_SZ(prop_key) ?: max_words;
+> +		ret =3D hfi_util_kv_parser_get_next(&kv_parser, last_read,
+> +						  &prop_key, &prop_payload,
+> +						  &max_words);
+> +	}
+
+[Severity: Medium]
+Does falling back to max_words drop the remaining properties in the buffer
+when HFI_PROP_SZ(prop_key) is 0?
+
+In hfi_util_kv_parser_get_next(), a zero HFI_PROP_SZ leaves *max_words set
+to all remaining words in the buffer and expects the caller to pass the
+actual number of consumed words in move.  Passing max_words instead jumps
+cur_offset straight to the end of the buffer, silently skipping any
+subsequent capability properties.
+
+[ ... ]
+
+> +	if (!cache->device_len) {
+> +		dev_err(hfi->dev, "DEVICE_INIT_DEVICE_CAPS: empty payload\n");
+> +		ret =3D -ENODATA;
+> +		goto out_free_cache;
+> +	}
+> +
+> +	ret =3D dcp_hfi_parse_kv_buf(hfi, caps, cache->device_buf,
+> +				   cache->device_len);
+
+[Severity: Medium]
+Is there a data race between dcp_hfi_get_capabilities() reading
+hfi->caps_cache and dcp_hfi_resp_work() writing it?
+
+dcp_hfi_get_capabilities() holds only hfi->caps_cache_lock while reading
+cache->*_len and parsing the live cache->*_buf arrays, whereas
+dcp_hfi_dispatch_event() -> dcp_hfi_store_caps_payload() writes them under
+hfi->caps_lock alone.  For the pipe capability buffers there is no
+completion wait either, so on ARM64 the reader can see a non-zero length
+before the payload bytes are visible or parse a buffer while
+dcp_hfi_resp_work() overwrites it.  Acquiring hfi->caps_lock to snapshot
+the lengths and copy out the buffers before parsing would close the race.
+
+> +	if (!wait_for_completion_timeout(&cache->display_done,
+> +					 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS))) {
+> +		dev_warn(hfi->dev,
+> +			 "DEVICE_INIT_DISPLAY_CAPS not received\n");
+> +	} else if (cache->display_len > 0) {
+> +		opt_ret =3D dcp_hfi_parse_kv_buf(hfi, caps, cache->display_buf,
+> +					       cache->display_len);
+> +		if (opt_ret) {
+> +			dev_warn(hfi->dev,
+> +				 "DISPLAY_CAPS parse failed: %d (non-fatal)\n",
+> +				 opt_ret);
+> +		}
+> +	}
+> +	if (cache->vig_len > 0) {
+
+[Severity: Medium]
+Can dcp_hfi_get_capabilities() miss pipe capability events that arrive
+after display_done completes?
+
+In dcp_hfi_dispatch_event(), the VIG, DMA, VIG_R1, and DMA_R1 capability
+events do not signal any completion and only set bits in
+hfi->caps_cache.pipe_caps_received, which is never checked.  Because
+dcp_hfi_get_capabilities() reads cache->vig_len and friends immediately
+after display_done and then clears caps_cache, any pipe capability event
+processed afterward is silently lost, which can drop rect-1 pipes or fail
+probe with -EINVAL when max_planes is zero.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c b/drivers/gpu/drm/ms=
+m/dcp/dcp_hfi_plane.c
+> new file mode 100644
+> index 0000000000000..960628ccd98e3
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c
+> @@ -0,0 +1,63 @@
+
+[ ... ]
+
+> +int dcp_hfi_plane_disable(struct dcp_hfi *hfi, u32 session_id, u32 pipe_=
+idx)
+> +{
+> +	u32 payload[3];
+> +	int ret;
+> +
+> +	payload[0] =3D 1;
+> +	payload[1] =3D HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_DETACH_LAYER, 0, 1);
+> +	payload[2] =3D pipe_idx;
+> +
+> +	ret =3D dcp_hfi_send_sync(hfi,
+> +				HFI_COMMAND_DISPLAY_SET_PROPERTY,
+> +				HFI_CMD_BUFF_DISPLAY,
+> +				session_id,
+> +				HFI_PAYLOAD_U32_ARRAY,
+> +				payload, sizeof(payload),
+> +				HFI_TX_FLAGS_RESPONSE_REQUIRED |
+> +				HFI_TX_FLAGS_NON_DISCARDABLE,
+> +				NULL, 0,
+> +				DCP_HFI_TIMEOUT_DISPLAY_MS);
+> +	if (ret)
+> +		dev_warn(hfi->dev,
+> +			 "HFI DETACH_LAYER pipe=3D%u failed: %d\n",
+> +			 pipe_idx, ret);
+> +	return ret;
 > +}
 
 [Severity: Low]
-Does an overlapping vote cause dcp_hfi_resource_vote_work() to invoke
-resource_vote_cb() twice with the same vote?
-
-If a second vote arrives while run 1 is executing, dcp_hfi_dispatch_event()
-queues a second run of resource_vote_work and run 1 also drains that new
-generation in its do/while (dirty) loop.  Because hfi->resource_vote_len is
-never cleared and the applied generation is not persisted on hfi, the queued
-run 2 then reads the unchanged buffer and delivers the same vote again.
-Clearing hfi->resource_vote_len =3D 0 when snapshotting (or recording the
-applied generation) avoids the duplicate work.
-
-[ ... ]
-
-> @@ -738,7 +972,10 @@ int dcp_hfi_init(struct dcp_drv *drv,
-> =20
->  	spin_lock_init(&hfi->cmd_lock);
->  	spin_lock_init(&hfi->pending_lock);
-> +	spin_lock_init(&hfi->resource_vote_lock);
->  	spin_lock_init(&hfi->resp_drain_lock);
-> +	spin_lock_init(&hfi->caps_lock);
-> +	mutex_init(&hfi->caps_cache_lock);
-
-[Severity: High]
-Are hfi->caps_cache.device_done and hfi->caps_cache.display_done left
-uninitialized here?
-
-hfi is allocated with devm_kzalloc(), so both completions remain all-zero
-(wait.task_list.next is NULL and wait.lock is uninitialized) when
-dcp_hfi_prepost_resp_bufs() arms resp_vq.  If
-HFI_COMMAND_DEVICE_INIT_DEVICE_CAPS or HFI_COMMAND_DEVICE_INIT_DISPLAY_CAPS
-arrives before init_completion() is called, dcp_hfi_store_caps_payload()
-calls complete(done) -> swake_up_locked(), where list_empty(&q->task_list)
-sees NULL !=3D &q->task_list and dereferences a near-NULL pointer.
-
-Similarly, dcp_hfi_deinit() zeroes the entire hfi->caps_cache with memset(),
-which clobbers the embedded completions' spinlocks and waitqueue heads.
-
-[ ... ]
-
-> @@ -818,6 +1059,7 @@ void dcp_hfi_stop(struct dcp_hfi *hfi)
->  	atomic_set(&hfi->shutdown_in_progress, 1);
->  	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
-> =20
-> +	cancel_work_sync(&hfi->resource_vote_work);
->  	cancel_work_sync(&hfi->resp_work);
->  	cancel_delayed_work_sync(&hfi->resp_repost_work);
->  	dcp_hfi_cancel_pending(hfi, -ENODEV);
-
-[Severity: High]
-Can cancelling resource_vote_work before resp_work leave resource_vote_work
-running after hfi is freed?
-
-dcp_hfi_resp_work() checks shutdown_in_progress only once on entry, and
-dcp_hfi_dispatch_event() schedules resource_vote_work unconditionally:
-
-CPU0                                 CPU1
-dcp_hfi_resp_work()                  dcp_hfi_stop()
-  (past shutdown_in_progress check)    atomic_set(&shutdown_in_progress, 1)
-                                       cancel_work_sync(&resource_vote_work)
-  dcp_hfi_dispatch_event()
-    schedule_work(&resource_vote_work)
-                                       cancel_work_sync(&resp_work)
-                                     devres frees hfi
-dcp_hfi_resource_vote_work()
-  spin_lock(&hfi->resource_vote_lock)  <-- use-after-free
-
-The error unwind path in dcp_hfi_init() has the same inverted order.
-cancel_work_sync(&hfi->resp_work) must run before
-cancel_work_sync(&hfi->resource_vote_work) in both places.
-
-[Severity: High]
-Does dcp_hfi_quiesce_queues() also need to cancel hfi->resource_vote_work
-after cancel_work_sync(&hfi->resp_work)?
-
-dcp_hfi_quiesce_queues() drains resp_work after virtio_synchronize_cbs()
-during suspend, restore failure, and cleanup, but never cancels
-resource_vote_work.  An in-flight resp_work can schedule resource_vote_work
-right before cancel_work_sync(&hfi->resp_work) returns, allowing
-dcp_hfi_resource_vote_work() to execute against a suspended device or freed
-struct dcp_hfi.
+This isn't a bug, but dcp_hfi_plane_disable() duplicates the payload
+packing and dcp_hfi_send_sync() call from dcp_hfi_set_display_property()
+in dcp_hfi_encoder.c.  Could it delegate to
+dcp_hfi_set_display_property(hfi, session_id,
+HFI_PROPERTY_DISPLAY_DETACH_LAYER, pipe_idx)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D9
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D10
