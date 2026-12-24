@@ -2,161 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F57606A333
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87063606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HEc5PViQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpjFi7FM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 710D610F302;
-	Thu, 24 Dec 2026 06:26:41 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E84310F2FA;
- Thu, 24 Dec 2026 06:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798093596; x=1829629596;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=dKoNkEoM7Ei7+7t4xCpT9k3bD/BhNopEqbeDrlCsdOc=;
- b=HEc5PViQHDQpsmmDeL8DU1O3kvXm7dEOZV7TC+Sp0PY1uNO0VXDuevgZ
- 2YKV7tz8Ubb8efOohDuZAPtzk+cfu84QHgtZF1FaODuYmhr3jToetDFWz
- ihOFQxK0QVyua+2FG/LyVx633U5bpHfq6jTSpJnUtK7jEI4apEWkFMwS6
- SmoQZuogtsDpfym8pfkDnkvsTcVi90RUqEPivsHRHExmwdjIIktwurrzp
- UOS4fm9zWhJ/CbERSsnLW7STKWejv5+wLfDbY7RVGcsAlhACO+hOyQsIG
- fb/fxO3a0lqGkLjCbKDY+ngxalOKGnYoc2amZPvu47nAbNTh0nG8Tx8S9 g==;
-X-CSE-ConnectionGUID: bHnxh4t5SDS8vYxVKneCLA==
-X-CSE-MsgGUID: O8hSFfxcTfaKnJvIZvhsSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7207762"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7207762"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 22:26:36 -0800
-X-CSE-ConnectionGUID: Lkg0WcaYQLuHp1Xdi+lOqg==
-X-CSE-MsgGUID: mp5rxPpVQsy7gWilcdsaWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="19237255"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 22:26:35 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 22:26:34 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 22:26:34 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.60) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 22:26:34 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Fs9W4XKA/4WLnHGUICrx5yYyOishsNwwPAUEwgzN6dp84oXFrVyAoqElvTk6tqWFx6hR+mgD23aotKqVvowOK7QoB0JePig6q9tB8YA/laGKsJb3nUYq35L0Hb12dvQD/oCEkxxDYSPkJq3MP33opeOAzbxrBG2fLCXP5Goz1UhUQ5jF8dl4ttprxpiixCHwqSS9BDpHhQSrk0JfeE+8tPqrhsh1gLpsr8JOFxroLSCagG6qNLKF6ZrqJONs6sHp3dZ5+DO+TXo/3eZkwYD/CvdjhlHm6w53jeY34EBszpchBtluMVV5HOxmt+zwthm6+OTERnfGhF38Fl9bDUTyxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dKoNkEoM7Ei7+7t4xCpT9k3bD/BhNopEqbeDrlCsdOc=;
- b=Qx/fxWnVSZVaedeCU5qB5UD8g+TFWL0XUrDgI002z5QVcIClA8twwNVYBzJq8YxQUIr2XAAvDd8iyEDZmEyF81sfnrvfh3PJtAwM0Ex4fdINbTBWGnwo8cFzZKRkJzNKlbU28jpGtgQOEhzsckeDZHhp7unI3IxdhsSXLi/XD+pSsfvJCtRi2EWkiDB1DTtfrCIKEVjkil8WKwnEjp+GsLAEDTxpY36LGkE2lbeojyuzq1wWbMa06q6nbnI8z+qie+xsinxZmHW1ss70oew/aysnu2YIffxEuSZp7hNnH5WfyD/6bzFdpsH9B0SsNI5FuFF2WPgF6BJ12EHH+BlJxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from SJ0PR11MB5039.namprd11.prod.outlook.com (2603:10b6:a03:2da::22)
- by SJ1PR11MB6108.namprd11.prod.outlook.com (2603:10b6:a03:489::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 06:26:30 +0000
-Received: from SJ0PR11MB5039.namprd11.prod.outlook.com
- ([fe80::d9f2:247d:ca72:fc1e]) by SJ0PR11MB5039.namprd11.prod.outlook.com
- ([fe80::d9f2:247d:ca72:fc1e%3]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 06:26:30 +0000
-From: "Murthy, Arun R" <arun.r.murthy@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
- "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Subject: RE: [PATCH v7 13/13] drm/i915/dp: Enable the DP symbol TG
-Thread-Topic: [PATCH v7 13/13] drm/i915/dp: Enable the DP symbol TG
-Thread-Index: AQHdiH6IXK2iwzesZUuf/2cYUlV6n7dV+vwAgBXKB4A=
-Date: Thu, 24 Dec 2026 06:26:30 +0000
-Message-ID: <SJ0PR11MB5039A9CFF47BB74BB2F5CFD1BA26A@SJ0PR11MB5039.namprd11.prod.outlook.com>
-References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
- <20261210-vlk-64036-dp-symbol-tg-v7-13-3565f5ad9bf3@intel.com>
- <sashiko-outbox-260618@kernel.org>
-In-Reply-To: <sashiko-outbox-260618@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR11MB5039:EE_|SJ1PR11MB6108:EE_
-x-ms-office365-filtering-correlation-id: 24f4797f-1155-4466-9c50-08df6186d920
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|261223233116899003|376014|1800799024|23010399003|366016|260925022911599003|260925021311599003|261021121427099003|10067099003|261009221227099003|261009223027099003|3023799007|261022105027099003|260925021911599003|261028144727099003|261026121527099003|261102123227099003|261022075727099003|261026140227099003|4143699003|11063799006|56012099006|6133799003|38070700021|18002099003|22082099003;
-x-microsoft-antispam-message-info: vt8gEMx1rPp++fEnJ2S7pg4m+HcscFRgkbKMbeea3ZqeHexfEgPoYEOmY8vTDm1J3x3Gi3nkS5wTh8fGTQcGqsVAtNPtjfRrg4SQBxZpQnGMf1sBanVDfTn7HR3kCbQGkobxav76DT2VPteEqcqHymVMQhs1gatOpfm1CbYRCput6aBHWlWCzSS4q8nQtwuc4+pTozOo2KlmIbjrpxlJ6GZYJZ8cMzHyM+s35syoamravqgts9KegbYxJl7JTAwFd92dGwjy/NSD/9iOqLVjWMpwyHqt8YGXBZgOSZXON/CXqUhEk6QuEBzQGfgmsmnA6jz4cKnfvjMzTXNcpDODLeGV+0xb2DLLg0mslmgqgCPpEbZB6aVG0cK7+tQ5x9r1af7nTQMuSxUWmqN1XDcNx66Qp5F02PcnGhzozmCbWfYb9/+SdwyaPnZ+KBHCVn0pY1LJbQe1Jv1n+WCYYvmjh3n2kBo37WZYct4DuTDc4E/HDeFcGI5ZPkXp7FVvHmDGGgZb+ERnISX80JPjX5hmJD/BiDX8krs25iLz2I/4KvlGXa31UmHSDw8OyBKCp/yGlLCPa5oX14844mmeneEOQnba7EUBBN8kb6ZXmKkQ/Yrq5ZRbVqWLrqmpYEyuediZqWyqd4JAQ97Nm000FMbRoXFeyx7uYlyWP9qXusQDKwk=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SJ0PR11MB5039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(376014)(1800799024)(23010399003)(366016)(260925022911599003)(260925021311599003)(261021121427099003)(10067099003)(261009221227099003)(261009223027099003)(3023799007)(261022105027099003)(260925021911599003)(261028144727099003)(261026121527099003)(261102123227099003)(261022075727099003)(261026140227099003)(4143699003)(11063799006)(56012099006)(6133799003)(38070700021)(18002099003)(22082099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?R3VaOHloK3ZPVGdyYXdudUV4UHRLOGxWQjZBM3ZsY00vUS83bGtNUE1nbzJE?=
- =?utf-8?B?KzFzR1lETGJHcGNsTHJsWTdtYWpYZ1lEeUluQ2hvZ2lCblFkTkwwOWJnTkpY?=
- =?utf-8?B?V3V6U3p6dEUrT2R5NG91TXpZcFhzaFZNSXNzS1lpUHhIb3JtL0p5TmM3Nkl2?=
- =?utf-8?B?T1J4MWdPNFZGbGJMZUV4aU4zMThLeUNyY3RTL0VlZ2o4VmQrWGFDcXlPNmJF?=
- =?utf-8?B?cTFoNCtDTVJpTTR0RzNqTXA1a1VQcWMzcEptVjBpZWVmS3l4REE4NVh6Um5M?=
- =?utf-8?B?cXppMldib1F3VGtKTVRXRG1TeUdOTHg2dmpGRnkvTjM5a1MwTERuMzV4aFYz?=
- =?utf-8?B?cU9QaUNCd3RGdjJwYWRMOEwzQ1JvVVlrWEsxbEZzVStlYzlHdU80YjJ1dHJO?=
- =?utf-8?B?UmtoK1pLajZ5RWhub01jR01JcjVxWjEya1I1QVp1aTRrTGlINEdoMUlHYmlt?=
- =?utf-8?B?Y2VvSTF5SE9ZeXdJaWUrUlBiVVRYRis5aTlBcDBYSVhqNzhTd3ZBZUs4UHZC?=
- =?utf-8?B?ZXNlTXZ4aUttVEZNZHhDWTlkYzErbnRWVHJhMHVKRXgyU2dTN1JNaEhrOURV?=
- =?utf-8?B?ZElUa2dvbGhEdWV2YkZ5bk4wOUUrWlZMMnBpMlBHRnBPdHhMVjAzcURyUTdS?=
- =?utf-8?B?cUIzY3pNT2JDT2NlZ0pmMTdRbW0wTVhoNFZyR2dudUJCTUNnWVg1V3VaTDc4?=
- =?utf-8?B?c1VpVnY0Zm9Ld3Z4N1ZzNDZXaVRjS3dJWllRWFpUbXoyZ1J1b3JRREQ4Yndy?=
- =?utf-8?B?d1JRUjI1MVRIUHQ0TGxwWitMQ3VVSlFjUDJrMTNPOTlyZ1QrNW9OeS8wdUNM?=
- =?utf-8?B?NW92Y2FSRHB2UWszWnhDS29xMkNoQUlNREwrS2xQSjlQT1o0RytHVWZqRG1L?=
- =?utf-8?B?d0p5UzA4M1dQUTJ5eG1qeGVBVEx2OGtLbG5lM0Q5UkdqT1lQbmhEdldSandj?=
- =?utf-8?B?VC81SE80SWIyb0VzY1Jxam4wUHB0YmFCc3Nsa3pGU3A1U29OV3Jod0huVUlL?=
- =?utf-8?B?bnFFbzBUTXZwcnFBYWRHeDBLYmVCV3d0YkpIdkUxeTc0Z1RLa3VLczZobzk4?=
- =?utf-8?B?ZmcyK2NKSnVvN3RuNm0vbWF5LzZaa1ZkWlFFQVVFQUhvQzk5cndOY3lFYXhB?=
- =?utf-8?B?ZUcrdy8rdzdzRVlrQ3pSMXFlVWswNFFnWTQwOVhFS0U5cjVDVWFKQUpqR01k?=
- =?utf-8?B?OWNydkk0OTVuRUo5M2c5a3V4T3NZT0JrWUtoVlQ2bHFOTWFkU29FRmlhdUFS?=
- =?utf-8?B?TlZkcmtEYnFNaGx1YXpPcWRtT0prQ1g4b0xCd0c1Syt3UUhqeUtDK0VwdDFX?=
- =?utf-8?B?K0llRm1ETDJkajJLR2Y1MllzZjk2Z0FRUDlETUhyc3U5aUxMaEdabjd2T2d5?=
- =?utf-8?B?bTNBSG9MbFgwR0JYMzBrOFpDMHJaODdVbVJhYzgyR2VFWjRvanlFTkhmUk94?=
- =?utf-8?B?SmozOUVXdk5BMDJEZjM4SFp1OXNVQ2xpdTd1ZUJNeEMwU0tkT25GbC9IU2hF?=
- =?utf-8?B?dUdlREV1Q056c2dxRXBaWWFQUlo1S3dYanZ6TUhWclZTZzhPT3laZ1A1TkJr?=
- =?utf-8?B?UW41ZkQvR1hpbzJoZjBXS2JUdnM3SHBvMno5Y3h6eXJYdTBydkh5QTlqd2dh?=
- =?utf-8?B?d0YydDBtblU1U3VKS01NUHF6UG5IMkhjbEd1aEY0OXdqUnFEcGhVR3N0ZWVz?=
- =?utf-8?B?V0FYSEpybzdkdW1MVDN5ZHhicGF2dk1GaTRwZWNpdFpZM3NyUW5NSXBLNUdq?=
- =?utf-8?B?NXBkL3ZZM2gyYlhtRXBHdlNrQXg0K2llMm5hZVU0YUFnSE45SC9sZkEyMTFa?=
- =?utf-8?B?aHJnV01HaUhHczVNRUp4L3N3dDRnTWxQSERYZnlrRkZSclE0VWpSeTNGSEY3?=
- =?utf-8?B?M21UZ0VTcFVQSEkvNGxvWXZPY3orTDYrMGpuVmNXMUd0TU1qYURjbko2SmtD?=
- =?utf-8?B?aFBvRUFqUHZ1TDJuMTdaSHJVN0VlMi8vakhERjRJSFhQRVhHeDdVSWo5cmJV?=
- =?utf-8?B?R0F6QkNuNHZIVWRyL1NiQlNCQ0tBdjhUbkNWZzl0SUQ3ZUw2c0c0Z0lHUHRD?=
- =?utf-8?B?QzdBaDZkVTEvWFZ4MnVMaUduQ0hyRzF1OXpFNDZzMFlpM0lXY0RxRFAyL1RB?=
- =?utf-8?B?SHRRbFMyOWFBNTlaQ2Y1TTZicmpVMGNueGZ2VjBsbkh0Tjg1K01mZ2g3bk1p?=
- =?utf-8?B?VWNKay85dyswT2lEUitPN21NdXVuMkVkVlJXZHJ5MnpyNkpaV0FHTGxteUE1?=
- =?utf-8?B?WkNPcGpTZE1mUEp2eEVqaE04UjlwZEZPR2E1WHRzYkY3OGQ1VllTNmk4MkJT?=
- =?utf-8?B?QTNGajJQM3kwNUFhMTZPQWZaYVFGWUxhZzBMYXl1K01paXNINUZIUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id E66D610F2FA;
+	Thu, 24 Dec 2026 06:27:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67DE910F304
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:27:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 799796021C;
+ Thu, 24 Dec 2026 06:27:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAFD41F000D9;
+ Thu, 24 Dec 2026 06:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798093622;
+ bh=YSf7ehvhB84bWmK65GZPb4Me7eBI5oa+bnqUeAnUipM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=NpjFi7FMdxsmt1Lv37LNgXAS7EtUgj3UT21WG3q3iM+0cwIy6f+Nyk6W1gUSoIVRs
+ 8IuznAN6kxEiLB+go9z5qB+uwTaXlrFcbMa78oajT2Q+ApY4xBORiSOYo7j/mfHJ1u
+ uQ4BmxvDUjcaAe1quNbYaKpJR2/056LSIahmU3o0AX0/VbkItkL2MvFK04DuiwC1eK
+ WQHE85YahJlQNu4gr8ceCO1a7WvLOzTk5SasEuGjQyRIfSaFY19NSDfSKY6MPg4HOW
+ iapCy4ICB3oetMmXncMrBmRH2nwB89D+l5IbSHF7OndpQxa/4SbiS6PauFSgURuyEG
+ aNu9YK6QgWwkA==
+Message-ID: <sashiko-outbox-286935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 16/25] drm/msm/dcp: Add DCP DSI host and panel support
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-16-cc623f1deaa0@oss.qualcomm.com>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-16-cc623f1deaa0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: VfCfsNhBq/woNjHNDXNs4kmTvvill50/39oJpfr8rJAzWNVyJhr8C7lraq8lvi4ssgXa3URhoekKgD2Yl7gGqrqbkUxdjyuMjjiQjsZ4yP20WgfDM2Zt5kcuNsiyZk9Lex5WspAk0Vtt5TRjGPMQSXfurk9xb7T1/OcFFR+DCR0Ukm0pIA6G/45falYyFlm2puivruAgjz1+CwORbfylRB7i/a1hqvn7+7UTDPexhnTWDruEP/kwhg//0sDewCYbCNi3hIx1E8sjbTuuHtqWtDbqUIfw7bcu+PtHzjm4w7OIDmCazxaRRNPLr3VxNYmqDTsztbY0Gb7krLGCqwRWug==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB5039.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 24f4797f-1155-4466-9c50-08df6186d920
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 06:26:30.5780 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: F4BqqOyNo7s8jREquZOBBJ0Qj/wRu7lrpa5+doHeIMEYizPqhfZZuwDgFCtgX7SjvkriymZJDaf+GBYnZ4M4bg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6108
-X-OriginatorOrg: intel.com
+Date: Thu, 24 Dec 2026 06:27:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,202 +53,757 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBzYXNoaWtvLWJvdEBrZXJuZWwu
-b3JnIDxzYXNoaWtvLWJvdEBrZXJuZWwub3JnPg0KPiBTZW50OiBUaHVyc2RheSwgRGVjZW1iZXIg
-MTAsIDIwMjYgMjozOCBQTQ0KPiBUbzogTXVydGh5LCBBcnVuIFIgPGFydW4uci5tdXJ0aHlAaW50
-ZWwuY29tPjsgaW50ZWwtZ2Z4QGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsNCj4gaW50ZWwteGVAbGlz
-dHMuZnJlZWRlc2t0b3Aub3JnOyBkcmktZGV2ZWxAbGlzdHMuZnJlZWRlc2t0b3Aub3JnDQo+IFN1
-YmplY3Q6IFJlOiBbUEFUQ0ggdjcgMTMvMTNdIGRybS9pOTE1L2RwOiBFbmFibGUgdGhlIERQIHN5
-bWJvbCBURw0KPiANCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgNiBwb3RlbnRpYWwgaXNzdWVzIHRvDQo+IGNvbnNpZGVyOg0KPiAtIFtI
-aWdoXSBkcm0vaTkxNS9kcDogVUhCUiBTU1QgbGluayBzZWFyY2ggb21pdHMgU1NDIG92ZXJoZWFk
-IGZvciBzeW1ib2wNCj4gICBURw0KPiAtIFtNZWRpdW1dIGRybS9pOTE1L2RwOiBjb21taXQgbWVz
-c2FnZSBjbGFpbXMgZGVidWdmcyBrbm9iIGRyb3BwZWQgd2hpbGUNCj4gICBkaWZmIGFkZHMgaXQN
-Cj4gLSBbTWVkaXVtXSBkcm0vaTkxNS9kcDogdW5sb2NrZWQgZGVidWdmcyBkaXNhYmxlX3N5bWJv
-bF90ZyByYWNlcyB3aXRoDQo+ICAgYXRvbWljIGNoZWNrDQo+IC0gW01lZGl1bV0gZHJtL2k5MTUv
-ZHA6IDMyLWJpdCBvdmVyZmxvdyBhbmQgMTYtYml0IHRydW5jYXRpb24gd2l0aA0KPiAgIHN5bWJv
-bCBURyBicHANCj4gLSBbTWVkaXVtXSBkcm0vaTkxNS9kcDogZURQIERTQyBzaG9ydGN1dCBieXBh
-c3NlcyBzeW1ib2wgVEcgY2hlY2tzIGZvcg0KPiAgIFVIQlIgcmF0ZXMNCj4gLSBbTWVkaXVtXSBk
-cm0vaTkxNS9kcDogaW50ZWxfZHBfbXN0X2RzY19nZXRfc2xpY2VfY291bnQoKSB1c2VzIGNsb2Nr
-LA0KPiAgIG5vdCBjcnRjX2Nsb2NrDQo+IC0tDQo+IA0KPiBjb21taXQgM2ZiZWIxZTJkMTZlNWM1
-YjU0NjhkMGExZWNiMzllNDJjMTIzNGU3Yg0KPiBBdXRob3I6IEFydW4gUiBNdXJ0aHkgPGFydW4u
-ci5tdXJ0aHlAaW50ZWwuY29tPg0KPiANCj4gZHJtL2k5MTUvZHA6IEVuYWJsZSB0aGUgRFAgc3lt
-Ym9sIFRHDQo+IA0KPiBUaGlzIGNvbW1pdCBlbmFibGVzIHRoZSBEUCBsaW5rIGxheWVyIHN5bWJv
-bC1iYXNlZCB0aW1pbmcgZ2VuZXJhdG9yIGZvcg0KPiA4Yi8xMGIgTVNUIGFuZCAxMjhiLzEzMmIg
-U1NUL01TVCBvbiBwbGF0Zm9ybXMgdGhhdCBzdXBwb3J0IGl0LCBhZGRzIGENCj4gZGVidWdmcyBr
-bm9iIHRvIGRpc2FibGUgaXQsIGFuZCBjb252ZXJ0cyBvdXQtb2YtcmFuZ2UgY2hlY2tzIGluDQo+
-IGludGVsX2RwX2NvbXB1dGVfc3ltYm9sX3RnKCkgZnJvbSBkZWJ1ZyBmYWxsYmFja3MgaW50byBk
-cm1fV0FSTigpIGVycm9ycy4NCj4gDQo+ID4gdjY6IGRyb3BwZWQgZGVidWdmcyBrbm9iIChKYW5p
-IE4pDQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gV2FzIHRoZSBkZWJ1Z2ZzIGtub2IgbWVh
-bnQgdG8gYmUgcmVtb3ZlZCBpbiB0aGlzIHBhdGNoPyAgVGhlIHY2IG5vdGUgc2F5cyBpdA0KPiB3
-YXMgZHJvcHBlZCwgYnV0IHRoZSBkaWZmIHN0aWxsIGFkZHMgZGlzcGxheS0+ZHAuZGlzYWJsZV9z
-eW1ib2xfdGcsIHJlZ2lzdGVycw0KPiBpOTE1X2RwX2Rpc2FibGVfc3ltYm9sX3RnIGluIGludGVs
-X2Rpc3BsYXlfZGVidWdmc19yZWdpc3RlcigpLCBhbmQgY2hlY2tzIGl0IGluDQo+IGludGVsX2Rw
-X3VzZV9zeW1ib2xfdGcoKS4NCj4gDQpTb3JyeSBpdCB3YXMgYSBtaXNzLCB0aGUgYXV0byBmZXRj
-aCByZWJhc2UgcHVsbGVkIHRoZSBjaGFuZ2VzIGJhY2shDQpCYXNlZCBvbiBDaGFpdGFueWEgY29t
-bWVudCBpbXBsZW1lbnRpbmcgcGVyIGNvbm5lY3RvciBrbm9iLg0KDQo+ID4gZGlmZiAtLWdpdCBh
-L2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZGlzcGxheV9kZWJ1Z2ZzLmMNCj4g
-PiBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZGlzcGxheV9kZWJ1Z2ZzLmMN
-Cj4gPiBpbmRleCAzMjg5NTM1NjUwYWEyLi4wOGUxMTcwMGQ0ZWE5IDEwMDY0NA0KPiA+IC0tLSBh
-L2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZGlzcGxheV9kZWJ1Z2ZzLmMNCj4g
-PiArKysgYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2Rpc3BsYXlfZGVidWdm
-cy5jDQo+ID4gQEAgLTgzOCw2ICs4MzgsOSBAQCB2b2lkIGludGVsX2Rpc3BsYXlfZGVidWdmc19y
-ZWdpc3RlcihzdHJ1Y3QNCj4gaW50ZWxfZGlzcGxheSAqZGlzcGxheSkNCj4gPiAgCWRlYnVnZnNf
-Y3JlYXRlX2ZpbGUoImk5MTVfZmlmb191bmRlcnJ1bl9yZXNldCIsIDA2NDQsIGRlYnVnZnNfcm9v
-dCwNCj4gPiAgCQkJICAgIGRpc3BsYXksICZpOTE1X2ZpZm9fdW5kZXJydW5fcmVzZXRfb3BzKTsN
-Cj4gPg0KPiA+ICsJZGVidWdmc19jcmVhdGVfYm9vbCgiaTkxNV9kcF9kaXNhYmxlX3N5bWJvbF90
-ZyIsIDA2NDQsDQo+IGRlYnVnZnNfcm9vdCwNCj4gPiArCQkJICAgICZkaXNwbGF5LT5kcC5kaXNh
-YmxlX3N5bWJvbF90Zyk7DQo+ID4gKw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENhbiBj
-b25jdXJyZW50IHdyaXRlcyB0byBpOTE1X2RwX2Rpc2FibGVfc3ltYm9sX3RnIHJhY2Ugd2l0aCBh
-biBhdG9taWMNCj4gbW9kZXNldCBjaGVjaz8NCj4gDQo+IGRlYnVnZnNfd3JpdGVfZmlsZV9ib29s
-KCkgd3JpdGVzIGRpc3BsYXktPmRwLmRpc2FibGVfc3ltYm9sX3RnIHdpdGhvdXQNCj4gbW9kZXNl
-dCBsb2NrcyBvciBXUklURV9PTkNFKCksIHdoaWxlIGludGVsX2RwX3VzZV9zeW1ib2xfdGcoKSBy
-ZS1yZWFkcyBpdA0KPiBhY3Jvc3MgbXVsdGlwbGUgZGVwZW5kZW50IHBoYXNlcyBvZiBhIHNpbmds
-ZSBjb21wdXRlX2NvbmZpZyBwYXNzDQo+IChpbnRlbF9kcF9nZXRfbWF4X21fbl9yYXRpbygpLCBp
-bnRlbF9kcF9zdHJlYW1fbGlua19yZXF1aXJlZCgpLA0KPiBpbnRlbF9kcF9tdHBfdHVfY29tcHV0
-ZV9jb25maWcoKSwgYW5kIGludGVsX2RwX2NvbXB1dGVfc3ltYm9sX3RnKCkpOg0KPiANCj4gQ1BV
-MCAoYXRvbWljIGNoZWNrKSAgICAgICAgICAgICAgICAgQ1BVMSAoZGVidWdmcyB3cml0ZSkNCj4g
-aW50ZWxfZHBfY29tcHV0ZV9jb25maWcoKQ0KPiAgIGxpbmsgY29uZmlnIHNlYXJjaA0KPiAgICAg
-aW50ZWxfZHBfdXNlX3N5bWJvbF90ZygpIC0+IGZhbHNlDQo+ICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIGRlYnVnZnNfd3JpdGVfZmlsZV9ib29sKCkNCj4gICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBkaXNhYmxlX3N5bWJvbF90ZyA9IGZhbHNlDQo+ICAg
-aW50ZWxfZHBfY29tcHV0ZV9zeW1ib2xfdGcoKQ0KPiAgICAgaW50ZWxfZHBfdXNlX3N5bWJvbF90
-ZygpIC0+IHRydWUNCj4gICAgIGRybV9XQVJOKC4uLikgLT4gLUVJTlZBTCAgICAgICAgPC0tIHNw
-dXJpb3VzIHdhcm4gLyBmYWlsdXJlDQo+IA0KPiBUb2dnbGluZyB0aGUgZmxhZyB0aGUgb3RoZXIg
-d2F5IG1pZC1jaGVjayBjYW4gdHJpZ2dlciBkcm1fV0FSTl9PTigpIGluDQo+IGludGVsX2RwX210
-cF90dV9jb21wdXRlX2NvbmZpZygpIG9yIHByb2dyYW0gdGhlIHBpeGVsIFRHIHdpdGggTGluayBN
-L04NCj4gcmF0aW8gbGltaXRzIGJ5cGFzc2VkIGFuZCBzeW1ib2wtVEcgVFUgcGFyYW1ldGVycy4N
-Cj4gDQo+IERyb3BwaW5nIHRoZSBrbm9iIGF2b2lkcyB0aGlzOyBpZiBrZXB0LCBzZXJpYWxpemUg
-d3JpdGVzIHdpdGggbW9kZXNldCBsb2NrcyBvcg0KPiBzYW1wbGUgaXQgb25jZSBwZXIgQ1JUQyBj
-aGVjayB3aXRoIFJFQURfT05DRSgpLg0KPiANClRoaXMgaXMgYW4gZXhpc3RpbmcgcmFjZSBvbiBl
-dmVyeSBkZWJ1Z2ZzIGtub2IgYW5kIHRoZSBhdG9taWNfaW9jdGwsIGJ1dCBzaW5jZSB0aGlzIGlz
-IGEgZGVidWdmcyB1c2VkIGZvciBkZWJ1ZyBvbmx5LCBzaG91bGQgYmUgZmluZSwgYW5kIGlmIG5l
-ZWRzIHRvIGJlIGFkZHJlc3NlZCBzaG91bGQgYmUgY29uc2lkZXJlZCBvdXQgb2YgdGhpcyBzZXJp
-ZXMuDQoNCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRl
-bF9kcC5jDQo+ID4gYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwLmMNCj4g
-PiBpbmRleCBkODEyMDc4ZGUyNDVhLi5lZmNjNzA0ZjE4NjkzIDEwMDY0NA0KPiA+IC0tLSBhL2Ry
-aXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYw0KPiA+ICsrKyBiL2RyaXZlcnMv
-Z3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYw0KPiA+IEBAIC0xMzA4LDEzICsxMzA4LDEz
-IEBAIGJvb2wgaW50ZWxfZHBfaGFzX2RzYyhjb25zdCBzdHJ1Y3QNCj4gPiBpbnRlbF9jb25uZWN0
-b3IgKmNvbm5lY3RvcikgIH0NCj4gPg0KPiA+ICAvKg0KPiA+IC0gKiBUaGUgc3ltYm9sIGJhc2Vk
-IHRpbWluZyBnZW5lcmF0b3IgaXMgdG8gYmUgdXNlZCBmb3IgOGIvMTBiIE1TVCBhbmQNCj4gPiAx
-MjhiLzEzMmINCj4gPiAtICogU1NUL01TVCwgYnV0IG9ubHkgb25jZSBhbGwgdGhlIHBpZWNlcyBu
-ZWVkZWQgZm9yIHRoYXQgYXJlIGluDQo+ID4gcGxhY2UsIHdoaWNoIGlzDQo+ID4gLSAqIGRvbmUg
-YnkgYSBsYXRlciBwYXRjaC4NCj4gPiArICogVGhlIHN5bWJvbCBiYXNlZCB0aW1pbmcgZ2VuZXJh
-dG9yIGlzIHVzZWQgZm9yIDhiLzEwYiBNU1QgYW5kDQo+ID4gKyAxMjhiLzEzMmINCj4gPiArICog
-U1NUL01TVCwgdW5sZXNzIGRpc2FibGVkIGJ5IHRoZSBpOTE1X2RwX2Rpc2FibGVfc3ltYm9sX3Rn
-IGRlYnVnZnMNCj4ga25vYi4NCj4gPiAgICovDQo+ID4gIGJvb2wgaW50ZWxfZHBfdXNlX3N5bWJv
-bF90ZyhzdHJ1Y3QgaW50ZWxfZGlzcGxheSAqZGlzcGxheSwgYm9vbA0KPiA+IGlzX21zdCwgYm9v
-bCBpc191aGJyKSAgew0KPiA+IC0JcmV0dXJuIGZhbHNlOw0KPiA+ICsJcmV0dXJuIEhBU19EUF9T
-WU1CT0xfVEcoZGlzcGxheSkgJiYgIWRpc3BsYXktDQo+ID5kcC5kaXNhYmxlX3N5bWJvbF90ZyAm
-Jg0KPiA+ICsJCShpc19tc3QgfHwgaXNfdWhicik7DQo+ID4gIH0NCj4gDQo+IFtTZXZlcml0eTog
-TWVkaXVtXQ0KPiBDYW4gZW5hYmxpbmcgaW50ZWxfZHBfdXNlX3N5bWJvbF90ZygpIGNhdXNlIDMy
-LWJpdCBvdmVyZmxvdyBpbg0KPiBpbnRlbF9kcF9lZmZlY3RpdmVfZGF0YV9yYXRlKCkgYW5kIDE2
-LWJpdCB0cnVuY2F0aW9uIGluDQo+IGludGVsX2xpbmtfY29tcHV0ZV9tX24oKT8NCj4gDQozMi1i
-aXQgb3ZlcmZsb3cgaW4gaW50ZWxfZHBfZWZmZWN0aXZlX2RhdGFfcmF0ZSgpIGlzIGhhbmRsZWQg
-YXMgcGFydCBvZiB0aGUgcHJldmlvdXMgcGF0Y2ggY29tbWVudC4NCldpbGwgaGFuZGxlIHRoZSAx
-NmIgdHJ1bmNhdGlvbi4NCg0KPiBGb3IgYSBjdXN0b20gdXNlcnNwYWNlIG1vZGUgd2l0aCBhIHNt
-YWxsIGh0b3RhbCwNCj4gaW50ZWxfY3B1X3RyYW5zY29kZXJfbW9kZV92YWxpZCgpIGRvZXMgbm90
-IHJ1biBkdXJpbmcgYXRvbWljIG1vZGVzZXQgY2hlY2ssDQo+IHNvIGludGVsX2RwX3N5bWJvbF90
-Z19id19wYXJhbXMoKSBjYW4gcHJvZHVjZSBhbiBlZmZlY3RpdmUNCj4gYndfYnBwX3gxNiB1cCB0
-byA4MTkyIG9uIFVIQlIsIG9yIHVwIHRvIDI2ODI4OCB3aGVuIHNpbmsgcnhfbWluX2hibGFuayBp
-cw0KPiBlbmFibGVkLg0KPiANCj4gaW50ZWxfZHBfZWZmZWN0aXZlX2RhdGFfcmF0ZSgpIG11bHRp
-cGxpZXMgaW50IHBpeGVsX2Nsb2NrICogYnBwX3gxNiBpbiAzMi1iaXQNCj4gc2lnbmVkIGFyaXRo
-bWV0aWMgYmVmb3JlIHdpZGVuaW5nLCB3aGljaCBjYW4gb3ZlcmZsb3cgYW5kIHdyYXAgdG8gemVy
-by4NCj4gU2ltaWxhcmx5LCBpbnRlbF9kcF9tc3RfY29tcHV0ZV9tX24oKSBwYXNzZXMgaW50IGxv
-Y2FsX2J3X2JwcF94MTYgdG8NCj4gaW50ZWxfbGlua19jb21wdXRlX21fbigpJ3MgdTE2IGJpdHNf
-cGVyX3BpeGVsX3gxNiBwYXJhbWV0ZXIsIHNpbGVudGx5DQo+IHRydW5jYXRpbmcgdmFsdWVzID49
-IDY1NTM2Lg0KPiANCj4gQm90aCBhbGxvdyBpbXBvc3NpYmxlIG1vZGVzIHBhc3QgdGhlIGxpbmsg
-Y29uZmlnIHNlYXJjaCwgaGl0dGluZyB0aGUgbmV3DQo+IGRybV9XQVJOKCkgaW4gaW50ZWxfZHBf
-Y29tcHV0ZV9zeW1ib2xfdGcoKSBpbnN0ZWFkIG9mIHJlamVjdGluZyB0aGUgbW9kZQ0KPiBjbGVh
-bmx5Lg0KPiANCj4gWyAuLi4gXQ0KPiANCj4gPiBAQCAtNDA3NSwxMiArNDA3NSwxMSBAQCBpbnQg
-aW50ZWxfZHBfY29tcHV0ZV9zeW1ib2xfdGcoc3RydWN0IGludGVsX2RwDQo+ICppbnRlbF9kcCwN
-Cj4gPiAgCWhibGFua19jeWNsZXMgPSBjeWNsZXMuaGJsYW5rOw0KPiA+ICAJY2h1bmtfY3ljbGVz
-ID0gY3ljbGVzLmNodW5rOw0KPiA+DQo+ID4gLQlpZiAoIWludGVsX2RwX3N5bWJvbF90Z19jeWNs
-ZXNfaW5fcmFuZ2UoJmN5Y2xlcykpIHsNCj4gPiAtCQlkcm1fZGJnX2ttcyhkaXNwbGF5LT5kcm0s
-DQo+ID4gLQkJCSAgICAiTEwgc3ltYm9sIHRpbWluZ3Mgb3V0IG9mIHJhbmdlIChoYWN0aXZlICVk
-LCBoYmxhbmsNCj4gJWQsIGNodW5rICVkKSwgdXNpbmcgcGl4ZWwgVEdcbiIsDQo+ID4gLQkJCSAg
-ICBoYWN0aXZlX2N5Y2xlcywgaGJsYW5rX2N5Y2xlcywgY2h1bmtfY3ljbGVzKTsNCj4gPiAtCQly
-ZXR1cm4gMDsNCj4gPiAtCX0NCj4gPiArCS8qIFRoZSBsaW5rIGNvbmZpZyBzZWFyY2ggYWxyZWFk
-eSBjaGVja2VkIHRoYXQgdGhlIHRpbWluZ3MgZml0LiAqLw0KPiA+ICsJaWYgKGRybV9XQVJOKGRp
-c3BsYXktPmRybSwNCj4gIWludGVsX2RwX3N5bWJvbF90Z19jeWNsZXNfaW5fcmFuZ2UoJmN5Y2xl
-cyksDQo+ID4gKwkJICAgICAiTEwgc3ltYm9sIHRpbWluZ3Mgb3V0IG9mIHJhbmdlIChoYWN0aXZl
-ICVkLCBoYmxhbmsgJWQsDQo+IGNodW5rICVkKVxuIiwNCj4gPiArCQkgICAgIGhhY3RpdmVfY3lj
-bGVzLCBoYmxhbmtfY3ljbGVzLCBjaHVua19jeWNsZXMpKQ0KPiA+ICsJCXJldHVybiAtRUlOVkFM
-Ow0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IERvZXMgdGhlIGVEUCBEU0Mgc2hvcnRjdXQg
-aW4gZHNjX2NvbXB1dGVfY29tcHJlc3NlZF9icHAoKSBieXBhc3MgdGhlIGxpbmsNCj4gY29uZmln
-IHNlYXJjaCBmb3IgVUhCUiBlRFAgcGFuZWxzPw0KPiANClRoaXMgaXMgYW4gZXhpc3RpbmcgaXNz
-dWUgZXZlbiB3aXRob3V0IHN5bWJvbCBURy4gQWRkcmVzc2VkIGluIHRoZSBzZXJpZXMgaHR0cHM6
-Ly9wYXRjaHdvcmsuZnJlZWRlc2t0b3Aub3JnL3Nlcmllcy8xODI1MzQvDQoNCj4gT24gRElTUExB
-WV9WRVIgPj0gMzUsIG10bF9tYXhfc291cmNlX3JhdGUoKSByZXR1cm5zIDIwMDAwMDAga0h6IGZv
-ciBlRFANCj4gKGludGVsX2VuY29kZXJfaXNfYzEwcGh5KCkgaXMgZmFsc2UgYW5kIGludGVsX2Rw
-X2lzX2VkcCgpIGlzIG5vdCBjaGVja2VkKSBhbmQNCj4gaW50ZWxfZWRwX3NldF9zaW5rX3JhdGVz
-KCkgZG9lcyBub3QgY2FwIHNpbmsgcmF0ZXMgdG8gSEJSMy4gIFdoZW4gYW4gZURQIHBhbmVsDQo+
-IGFkdmVydGlzZXMgYSBVSEJSIHJhdGUgd2l0aG91dCBhIFZCVCByYXRlIGNhcCwNCj4gZHNjX2Nv
-bXB1dGVfY29tcHJlc3NlZF9icHAoKSB0YWtlcyB0aGUgaW50ZWxfZHBfaXNfZWRwKCkgc2hvcnRj
-dXQgYW5kIHBpY2tzDQo+IG1heF9saW5rX2NvbmZpZyBhbmQgbWF4X2JwcF94MTYgd2l0aG91dCBj
-YWxsaW5nDQo+IGRzY19jb21wdXRlX2xpbmtfY29uZmlnKCkgb3IgaW50ZWxfZHBfbXRwX3R1X2Nv
-bXB1dGVfY29uZmlnKCkuDQo+IA0KPiBCZWNhdXNlIGludGVsX2x0X3BoeV9wbGxfY2FsY19zdGF0
-ZSgpIG9ubHkgcnVucyBsYXRlciBpbg0KPiBpbnRlbF9jcnRjX2NvbXB1dGVfY29uZmlnKCksIHN1
-Y2ggYSBtb2RlIHJlYWNoZXMNCj4gaW50ZWxfZHBfY29tcHV0ZV9zeW1ib2xfdGcoKSB1bnZhbGlk
-YXRlZCBhbmQgY2FuIHRyaXAgdGhlIG5ldyBkcm1fV0FSTigpDQo+IGNoZWNrcyBhbmQgZmFpbCB3
-aXRoIC1FSU5WQUwuDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC00MTMzLDEyICs0MTMyLDEx
-IEBAIGludCBpbnRlbF9kcF9jb21wdXRlX3N5bWJvbF90ZyhzdHJ1Y3QgaW50ZWxfZHANCj4gKmlu
-dGVsX2RwLA0KPiA+ICAJCQkJICAgICAodTY0KWNoX251bSAqIChzc2NfbnVtIC8gc3NjX2djZCks
-DQo+ID4gIAkJCQkgICAgIGRhdGFfbltzc2NdKTsNCj4gPg0KPiA+IC0JCWlmIChpbnRlbF9kcF9j
-bXBfdTEyOChkYXRhX21bc3NjXSwgZGF0YV9uW3NzY10pID4gMCkgew0KPiA+IC0JCQlkcm1fZGJn
-X2ttcyhkaXNwbGF5LT5kcm0sDQo+ID4gLQkJCQkgICAgIkxMIHN5bWJvbCBkYXRhIE0vTiByYXRp
-byBleGNlZWRzIDEuMCAoU1NDDQo+ICVzKSwgdXNpbmcgcGl4ZWwgVEdcbiIsDQo+ID4gLQkJCQkg
-ICAgc3RyX2VuYWJsZWRfZGlzYWJsZWQoc3NjKSk7DQo+ID4gLQkJCXJldHVybiAwOw0KPiA+IC0J
-CX0NCj4gPiArCQkvKiBUaGUgbGluayBjb25maWcgc2VhcmNoIGFscmVhZHkgY2hlY2tlZCB0aGF0
-IHRoZSBzdHJlYW0gZml0cy4NCj4gKi8NCj4gPiArCQlpZiAoZHJtX1dBUk4oZGlzcGxheS0+ZHJt
-LCBpbnRlbF9kcF9jbXBfdTEyOChkYXRhX21bc3NjXSwNCj4gZGF0YV9uW3NzY10pID4gMCwNCj4g
-PiArCQkJICAgICAiTEwgc3ltYm9sIGRhdGEgTS9OIHJhdGlvIGV4Y2VlZHMgMS4wIChTU0MgJXMp
-XG4iLA0KPiA+ICsJCQkgICAgIHN0cl9lbmFibGVkX2Rpc2FibGVkKHNzYykpKQ0KPiA+ICsJCQly
-ZXR1cm4gLUVJTlZBTDsNCj4gPiAgCX0NCj4gDQo+IFtTZXZlcml0eTogSGlnaF0NCj4gRG9lcyB0
-aGUgMTI4Yi8xMzJiIFNTVCBsaW5rIGNvbmZpZyBzZWFyY2ggYWNjb3VudCBmb3IgdGhlIDAuNSUg
-U1NDIG92ZXJoZWFkDQo+IGNoZWNrZWQgaGVyZT8NCj4gDQpTU0MgZmluZGluZ3MgYWRkcmVzc2Vk
-IHdpdGggcHJldmlvdXMgcGF0Y2ggY29tbWVudC4NCg0KPiBGb3IgMTI4Yi8xMzJiIFNTVCAoaXNf
-bXN0ID09IGZhbHNlKSwgaW50ZWxfZHBfY29tcHV0ZV9saW5rX2NvbmZpZ193aWRlKCkNCj4gY2Fs
-bHMgaW50ZWxfZHBfc3RyZWFtX2xpbmtfcmVxdWlyZWQoKSB3aXRoIGJ3X292ZXJoZWFkX2ZsYWdz
-ID0gMCwgYW5kDQo+IGludGVsX2RwX210cF90dV9jb21wdXRlX2NvbmZpZygpIGNhbGxzIGludGVs
-X2RwX21zdF9id19wYXJhbXMoKSB3aXRoIHNzYyA9DQo+IGZhbHNlIHdoaWxlIHNraXBwaW5nIHRo
-ZSBpZiAoaXNfbXN0KSBibG9jayB0aGF0IGNoZWNrcyBzc2MgPSB0cnVlLg0KPiBCb3RoIGFjY2Vw
-dCB1dGlsaXphdGlvbiB1cCB0byAxMDAlIG9mIGRybV9kcF9tYXhfZHByeF9kYXRhX3JhdGUoKS4N
-Cj4gDQo+IEhlcmUsIHdoZW4gc3NjX2FsbG93ZWQgaXMgdHJ1ZSwgdGhlIHNzYyA9IDEgaXRlcmF0
-aW9uIHJlZHVjZXMgZGF0YV9uWzFdIGJ5DQo+IDAuOTk3NS4gIEEgdmFsaWQgVUhCUiBTU1QgbW9k
-ZSBuZWFyIGxpbmsgc2F0dXJhdGlvbiAoZXNwZWNpYWxseSB3aXRoIERTQywNCj4gd2hlcmUgZHNj
-X2NvbXB1dGVfY29tcHJlc3NlZF9icHAoKSBzdGVwcyBkb3duIGluIDEvMTYgYnBwIGluY3JlbWVu
-dHMgdG8NCj4gZmlsbCA2NCBUVXMpIHdpbGwgcGFzcyBsaW5rIGNvbmZpZyBzZWFyY2gsIHRoZW4g
-dHJpcCB0aGlzIGRybV9XQVJOKCkgYW5kIGZhaWwNCj4gYXRvbWljIGNoZWNrIHdpdGggLUVJTlZB
-TCBpbnN0ZWFkIG9mIHNlbGVjdGluZyBhIGxvd2VyIGNvbXByZXNzZWQgYnBwIG9yDQo+IGhpZ2hl
-ciBsaW5rIGNvbmZpZy4NCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gaW50ZWxfZHBf
-bXN0X2RzY19nZXRfc2xpY2VfY291bnQoKSBhbHNvIGRpc2FncmVlIHdpdGggdGhlIHNsaWNlIGNv
-dW50IHVzZWQNCj4gaGVyZSB3aGVuIGEgY3VzdG9tIG1vZGUgc2V0cyBEUk1fTU9ERV9GTEFHXzNE
-X0ZSQU1FX1BBQ0tJTkc/DQo+IA0KPiBpbnRlbF9tb2Rlc2V0X3BpcGVfY29uZmlnKCkgY2FsbHMg
-ZHJtX21vZGVfc2V0X2NydGNpbmZvKCkgd2l0aA0KPiBDUlRDX1NURVJFT19ET1VCTEUsIGRvdWJs
-aW5nIGFkanVzdGVkX21vZGUtPmNydGNfY2xvY2sgd2hpbGUgbGVhdmluZw0KPiBhZGp1c3RlZF9t
-b2RlLT5jbG9jayB1bmNoYW5nZWQsIGFuZCBuZWl0aGVyIERQIG5vciBEUCBNU1QgY29tcHV0ZV9j
-b25maWcNCj4gcmVqZWN0cyAzRCBzdGVyZW8gZmxhZ3MuDQo+IA0KUmVqZWN0IDNEIHN0ZXJlbyBp
-cyBvdXQgb2Ygc2NvcGUgb2YgdGhpcyBzZXJpZXMuDQoNClRoYW5rcyBhbmQgUmVnYXJkcywNCkFy
-dW4gUiBNdXJ0aHkNCi0tLS0tLS0tLS0tLS0tLS0tLS0tDQoNCj4gaW50ZWxfZHBfbXRwX3R1X2Nv
-bXB1dGVfY29uZmlnKCkgb2J0YWlucyB0aGUgRFNDIHNsaWNlIGNvdW50IHZpYQ0KPiBpbnRlbF9k
-cF9tc3RfZHNjX2dldF9zbGljZV9jb3VudCgpIHVzaW5nIGFkanVzdGVkX21vZGUtPmNsb2NrLCB3
-aGVyZWFzDQo+IGludGVsX2RwX2NvbXB1dGVfZHNjX3NsaWNlc19hbmRfbGlua19icHAoKSB1c2Vz
-IGFkanVzdGVkX21vZGUtPmNydGNfY2xvY2suDQo+IFdoZW4gdGhlIGRvdWJsZWQgY2xvY2sgcmVx
-dWlyZXMgbW9yZSBEU0Mgc2xpY2VzLCBoYWN0aXZlX2N5Y2xlcyBpbmNyZWFzZXMgaGVyZQ0KPiBh
-bmQgYSBtb2RlIG5lYXIgbGluayBjYXBhY2l0eSBjYW4gdHJpcCB0aGlzIGRybV9XQVJOKCkgYW5k
-IGZhaWwgd2l0aCAtRUlOVkFMLg0KPiANCj4gVXNpbmcgYWRqdXN0ZWRfbW9kZS0+Y3J0Y19jbG9j
-ayBpbiBpbnRlbF9kcF9tc3RfZHNjX2dldF9zbGljZV9jb3VudCgpIChvcg0KPiByZWplY3Rpbmcg
-M0Qgc3RlcmVvIGZsYWdzIHdoZW4gIWNvbm5lY3Rvci0+YmFzZS5zdGVyZW9fYWxsb3dlZCkgd291
-bGQgcHJldmVudA0KPiB0aGUgbWlzbWF0Y2guDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmll
-dyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTAtdmxrLTY0MDM2LWRw
-LQ0KPiBzeW1ib2wtdGctdjctMC0zNTY1ZjVhZDliZjNAaW50ZWwuY29tP3BhcnQ9MTMNCg==
+Thank you for your contribution! Sashiko AI review found 26 potential
+issues to consider:
+- [High] drm/msm/dcp: unchecked and unsynchronized dcs_mapped in DCS
+  transfer path
+- [High] drm/msm/dcp: IOMMU mapping size mismatch on 16K/64K pages in
+  dcp_dsi_dual_map_buf()
+- [High] drm/msm/dcp: unreserved raw IOVAs mapped into display IOMMU
+  domain
+- [High] drm/msm/dcp: missing IOMMU_CACHE for coherent DCS buffers in
+  dual-map
+- [High] drm/msm/dcp: component_mutex deadlock and unsafe teardown on
+  cleanup
+- [High] drm/msm/dcp: UAF from conflicting refcounts on embedded
+  dsi_host_dev
+- [High] drm/msm/dcp: off-by-one DSC chroma and color space enums in HFI
+  config
+- [Medium] drm/msm/dcp: deprecated devm_drm_of_get_bridge() risks
+  unrefcounted bridge UAF
+- [Medium] drm/msm/dcp: duplicate dsi_host_dev name from %pOFn in
+  dcp_dsi_bridge_init()
+- [Medium] drm/msm/dcp: hardcoded 8 bpc for non-DSC panels breaks 10-bit
+  alpha scaling
+- [Medium] drm/msm/dcp: missing DSC slice geometry divisibility checks
+  in atomic_check
+- [Medium] drm/msm/dcp: temporary DCS session skips post_disable on
+  disable failure
+- [Medium] drm/msm/dcp: wrong read byte count and 0-param generic
+  failure in transfer
+- [Medium] drm/msm/dcp: OF node reference leak of dcp_np on error in
+  dcp_dsi_bridge_init()
+- [Medium] drm/msm/dcp: unsafe teardown order and dangling state in
+  dcp_dsi_bridge_cleanup()
+- [Medium] drm/msm/dcp: missing session_lock in bridge enable/disable
+  callbacks
+- [Medium] drm/msm/dcp: unsynchronized access to dsi_device->dsc during
+  atomic commits
+- [Medium] drm/msm/dcp: unsynchronized dsi_device access races with DSI
+  host detach
+- [Medium] drm/msm/dcp: blocking HFI mode_validate IPC on non-modeset
+  atomic checks
+- [Medium] drm/msm/dcp: broken DSC 1.2 4:2:0/4:2:2 setup and missing
+  slice checks
+- [Medium] drm/msm/dcp: missing runtime PM and PANEL_INIT before DSI HFI
+  calls
+- [Medium] drm/msm/dcp: hardcoded 8-bit HFI operating mode for 10-bit
+  DSI panels
+- [Low] drm/msm/dcp: stale comment in dcp_dsi_host_transfer() about
+  session creation
+- [Low] drm/msm/dcp: mix of guard/scoped_guard and goto error handling
+  in DSI bridge
+- [Low] drm/msm/dcp: stale session_id left set on -ENODEV in
+  prepare_session
+- [Low] drm/msm/dcp: hardcoded BUILT_IN_0 display type ignores dsi_idx
+--
+
+commit 7c39aa0c3183047aadc250294ba0746ab7e68080
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+
+drm/msm/dcp: Add DCP DSI host and panel support
+
+This commit adds the DCP DSI bridge driver and MIPI DSI host implementation
+for firmware-delegated DSI displays, including bridge atomic state, DSC
+setup, DCS command transfers, and dual-mapped DCS buffers.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c b/drivers/gpu/drm/m=
+sm/dcp/dcp_dsi_bridge.c
+> new file mode 100644
+> index 0000000000000..9dc91c18b6ff0
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c
+
+[ ... ]
+
+> +	switch (dsi->format) {
+> +	case MIPI_DSI_FMT_RGB888:
+> +	case MIPI_DSI_FMT_RGB666:
+> +	case MIPI_DSI_FMT_RGB666_PACKED:
+> +	case MIPI_DSI_FMT_RGB565:
+> +	case MIPI_DSI_FMT_RGB101010:
+> +		break;
+> +	default:
+> +		dev_err(&dsi->dev, "unsupported pixel format %u\n", dsi->format);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Does dcp_hfi_dsi_configure() send the wrong HFI operating mode for 10-bit
+panels?
+
+dcp_dsi_host_attach() accepts MIPI_DSI_FMT_RGB101010 and
+dcp_dsi_bridge_setup_dsc() supports 10-bpc DSC, but dcp_hfi_dsi_configure()
+always packs an 8-bit mode instead of the 10-bit modes defined in
+hfi_defs_panel.h:
+
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dsi_configure() {
+    ...
+	p +=3D HFI_PACK(p, HFI_PROPERTY_PANEL_OPERATING_MODE,
+		       is_cmd_mode ? HFI_PANEL_CMD_MODE_8_BIT :
+		       HFI_PANEL_VIDEO_MODE_8_BIT);
+    ...
+}
+
+This leaves 10-bit panels configured in 8-bit mode in DCP firmware.
+
+[ ... ]
+
+> +static int dcp_dsi_host_detach(struct mipi_dsi_host *host,
+> +			       struct mipi_dsi_device *dsi)
+> +{
+> +	struct dcp_dsi_bridge *dsi_bridge =3D to_dcp_dsi_host(host);
+> +
+> +	component_del(&dsi_bridge->dsi_host_dev, &dcp_dsi_component_ops);
+> +	dsi_bridge->dsi_device =3D NULL;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can clearing dsi_bridge->dsi_device without a lock cause a NULL pointer
+dereference in dcp_dsi_link_clock()?
+
+msm_drm_uninit() calls drm_dev_unregister() rather than drm_dev_unplug(),
+so an in-flight atomic ioctl on an already-open DRM fd can run concurrently
+with panel unbind:
+
+CPU0                              CPU1
+dcp_dsi_bridge_atomic_check()
+  if (dsi_bridge->dsi_device)
+                                  dcp_dsi_host_detach()
+                                    component_del(...)
+                                    dsi_bridge->dsi_device =3D NULL
+  dcp_dsi_link_clock()
+    dsi =3D dsi_bridge->dsi_device
+    dsi->format  <-- NULL pointer dereference
+
+dcp_dsi_bridge_prepare_session() also dereferences dsi_bridge->dsi_device
+under session_lock, which dcp_dsi_host_detach() does not acquire.
+
+> +static ssize_t dcp_dsi_host_transfer(struct mipi_dsi_host *host,
+> +				     const struct mipi_dsi_msg *msg)
+> +{
+> +	struct dcp_dsi_bridge *dsi_bridge =3D to_dcp_dsi_host(host);
+> +	struct dcp_dpu_kms *kms =3D dsi_bridge->kms;
+> +	u32 session_id;
+> +	bool temporary_session =3D false;
+> +	ssize_t ret;
+> +
+> +	guard(mutex)(&dsi_bridge->session_lock);
+> +	if (!dsi_bridge->dcs_tx_buf)
+> +		return -ENODEV;
+> +
+> +	/* Serialize DCS transfers */
+> +	guard(mutex)(&dsi_bridge->dcs_lock);
+
+[Severity: High]
+Can dcp_dsi_host_transfer() submit unmapped IOVAs to DCP firmware before
+dcp_dsi_bridge_map_buffers() runs?
+
+dcp_dsi_bridge_init() registers the MIPI DSI host and synchronously probes
+child panel devices before dcp_dpu_kms_hw_init() calls
+dcp_dsi_bridge_map_buffers().  A panel issuing a DCS transfer during probe
+(or after dcp_dsi_bridge_unmap_buffers() on an error unwind) passes the
+!dsi_bridge->dcs_tx_buf check while dcs_mapped is false.
+
+In addition, dcp_dsi_bridge_map_buffers() and
+dcp_dsi_bridge_unmap_buffers() mutate dcs_mapped and the display IOMMU
+mappings without holding session_lock or dcs_lock, racing with concurrent
+transfers and risking SMMU translation faults.
+
+> +	if (dsi_bridge->session_open) {
+> +		session_id =3D dsi_bridge->session_id;
+> +	} else {
+> +		/*
+> +		 * mipi_dsi_host_ops::transfer() may be called while the host is
+> +		 * disabled. Open a transaction-only DCP session in that case;
+> +		 * atomic_pre_enable() will create the full display session later.
+> +		 */
+
+[Severity: Low]
+This comment says atomic_pre_enable() will create the full display session
+later, which contradicts dcp_dsi_bridge_atomic_pre_enable().  That callback
+only checks dsi_bridge->session_open and records -ENODEV if false;
+dcp_dsi_bridge_prepare_session() creates the session.
+
+> +		ret =3D dcp_hfi_display_enable(kms->hfi, dsi_bridge->intf_idx,
+> +					     dsi_bridge->fw_display_id,
+> +					     &session_id);
+> +		if (ret)
+> +			return ret;
+> +
+> +		temporary_session =3D true;
+> +	}
+
+[Severity: Medium]
+Can HFI commands here and in dcp_dsi_bridge_atomic_check() run while
+kms->pm_dev is runtime-suspended or before PANEL_INIT?
+
+Neither dcp_dsi_host_transfer() nor dcp_dsi_bridge_atomic_check() calls
+pm_runtime_resume_and_get(kms->pm_dev), even though dcp_subsystem_dev uses
+runtime PM autosuspend and dcp_hfi_send_sync() does not resume it.  An
+off-screen backlight update or an atomic check after autosuspend can
+therefore fail or time out.
+
+A DCS transfer before the first active modeset also runs DISPLAY_ENABLE and
+DCS_TRANSFER before dcp_dsi_bridge_prepare_session() has called
+dcp_hfi_dsi_configure() to program the controller and DCS buffer addresses.
+
+> +	ret =3D dcp_hfi_dcs_transfer(kms->hfi, session_id, msg,
+> +				   dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova,
+> +				   dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova, 0,
+> +				   dsi_bridge->hfi_config.ctrl_indices[0]);
+
+[Severity: Medium]
+Does dcp_hfi_dcs_transfer() violate the mipi_dsi_host_ops::transfer()
+contract for read packets and 0-parameter generic transfers?
+
+mipi_dsi_host_ops::transfer() must return the number of bytes received for
+read packets, but dcp_hfi_dcs_transfer() always returns msg->tx_len:
+
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dcs_transfer() {
+    ...
+	if (msg->rx_len > 0)
+		memcpy(msg->rx_buf, rx_buf, msg->rx_len);
+
+	return msg->tx_len;
+}
+
+This breaks panel drivers that verify the returned byte count on multi-byte
+reads.  dcp_hfi_dcs_transfer() also rejects !msg->tx_buf || !msg->tx_len
+with -EINVAL, breaking valid 0-parameter generic DSI packets.
+
+> +	if (temporary_session) {
+> +		int cleanup_ret =3D dcp_hfi_display_disable(kms->hfi, session_id);
+> +
+> +		if (!cleanup_ret)
+> +			cleanup_ret =3D dcp_hfi_display_post_disable(kms->hfi, session_id);
+> +
+> +		if (ret >=3D 0 && cleanup_ret)
+> +			ret =3D cleanup_ret;
+> +	}
+
+[Severity: Medium]
+Does skipping dcp_hfi_display_post_disable() when dcp_hfi_display_disable()
+fails leak the temporary firmware session?
+
+Both the normal disable sequence and the rollback path in
+dcp_dsi_bridge_atomic_enable() still invoke dcp_hfi_display_post_disable()
+after a DISPLAY_DISABLE error so firmware tears down the session.
+
+[ ... ]
+
+> +	/* Fall back to the DCP INTF graph for directly attached panels. */
+> +	dsi_bridge->downstream_bridge =3D
+> +		devm_drm_of_get_bridge(dev, dsi_bridge->dcp_np,
+> +				       dsi_bridge->intf_idx, 0);
+
+[Severity: Medium]
+Should this call of_drm_get_bridge_by_endpoint() instead of the deprecated
+devm_drm_of_get_bridge()?
+
+devm_drm_of_get_bridge() is deprecated for new drivers now that every
+drm_panel embeds a drm_bridge.  If the endpoint at dcp_np resolves to a
+non-panel bridge, devm_drm_of_get_bridge() falls back to
+of_drm_find_bridge(), which drops its bridge reference before returning and
+leaves dsi_bridge->downstream_bridge unrefcounted, risking a use-after-free
+if that bridge driver is unbound.
+
+Using of_drm_get_bridge_by_endpoint(dsi_bridge->dcp_np,
+dsi_bridge->intf_idx, 0) acquires a counted reference uniformly and allows
+removing downstream_bridge_ref.
+
+[ ... ]
+
+> +static int dcp_dsi_bridge_setup_dsc(struct drm_dsc_config *dsc,
+> +				    const struct drm_display_mode *mode)
+> +{
+> +	enum drm_dsc_params_type params_type;
+> +	int ret;
+> +
+> +	dsc->pic_width =3D mode->hdisplay;
+> +	dsc->pic_height =3D mode->vdisplay;
+> +	dsc->convert_rgb =3D !dsc->native_422 && !dsc->native_420;
+> +	dsc->slice_chunk_size =3D DIV_ROUND_UP(dsc->slice_width *
+> +					dsc->bits_per_pixel, 8 * 16);
+
+[Severity: Medium]
+Should dcp_dsi_bridge_setup_dsc() validate that mode->hdisplay and
+mode->vdisplay are divisible by the DSC slice dimensions?
+
+Userspace atomic commits can supply custom modes.  Without checking
+divisibility by slice_width, slice_count, and slice_height, an incompatible
+mode passes atomic_check and produces unequal integer-divided mixer ROIs in
+dcp_crtc_setup_mixer_rois() along with invalid DSC geometry in firmware.
+
+[ ... ]
+
+> +	case 2:
+> +		if (dsc->native_422)
+> +			params_type =3D DRM_DSC_1_2_422;
+> +		else if (dsc->native_420)
+> +			params_type =3D DRM_DSC_1_2_420;
+> +		else
+> +			params_type =3D DRM_DSC_1_2_444;
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	drm_dsc_set_const_params(dsc);
+> +	drm_dsc_set_rc_buf_thresh(dsc);
+> +	ret =3D drm_dsc_setup_rc_params(dsc, params_type);
+> +	if (ret)
+> +		return ret;
+> +
+> +	dsc->initial_scale_value =3D drm_dsc_initial_scale_value(dsc);
+> +	dsc->line_buf_depth =3D dsc->bits_per_component + 1;
+> +	ret =3D drm_dsc_compute_rc_parameters(dsc);
+
+[Severity: Medium]
+Is DSC 1.2 native_422/native_420 handling consistent with
+drm_dsc_compute_rc_parameters() and dcp_dsi_link_clock()?
+
+drm_dsc_setup_rc_params() looks up rc_parameters_1_2_422[] and
+rc_parameters_1_2_420[] using un-doubled effective bpp, whereas
+drm_dsc_compute_rc_parameters() divides slice_width by 2 and expects 2x
+container-pixel bpp.  Passing the same dsc->bits_per_pixel to both produces
+either half the required slice_chunk_size and PPS bpp, or a doubled link
+clock in dcp_dsi_link_clock().
+
+For native_420, second_line_bpg_offset, nsl_bpg_offset, and
+second_line_offset_adj are also left zeroed; native_420 and native_422 are
+not checked for mutual exclusion; and line_buf_depth =3D
+dsc->bits_per_component + 1 overflows the 4-bit PPS3 field at 16 bpc.
+
+[ ... ]
+
+> +	guard(mutex)(&dsi_bridge->session_lock);
+> +	if (dsi_bridge->session_open)
+> +		return 0;
+> +
+> +	dsi_bridge->session_id =3D dsi_bridge->fw_display_id;
+> +
+> +	if (!dsi_bridge->dsi_device)
+> +		return -ENODEV;
+
+[Severity: Low]
+Does returning -ENODEV here leave dsi_bridge->session_id set to
+fw_display_id while session_open is false?
+
+Every other failure path jumps to err_clear_session and resets session_id
+to 0.  Checking !dsi_bridge->dsi_device before assigning session_id keeps
+the closed-session invariant intact.
+
+> +	dcp_dsi_bridge_build_hfi_config(dsi_bridge, state, &cfg);
+> +	/* Publish checked DSC values for the panel's PPS command. */
+> +	if (dsi_bridge->dsi_device->dsc)
+> +		*dsi_bridge->dsi_device->dsc =3D state->dsc;
+
+[Severity: Medium]
+Can overwriting *dsi_bridge->dsi_device->dsc here race with
+dcp_dsi_bridge_atomic_check()?
+
+On a non-blocking commit, drm_atomic_helper_commit() swaps state and drops
+DRM modeset locks before queuing commit work, so prepare_session() writes
+the shared struct drm_dsc_config under session_lock while the next
+atomic_check() reads it without session_lock:
+
+kworker                           CPU1
+dcp_dsi_bridge_prepare_session()  dcp_dsi_bridge_atomic_check()
+  lock(&session_lock)               /* holds modeset locks only */
+  *dsi_device->dsc =3D state->dsc     state->dsc =3D *dsi_device->dsc
+                                      <-- data race / torn copy
+
+dcp_dsi_bridge_atomic_create_state() also copies *dsi_device->dsc without
+session_lock.
+
+> +	ret =3D dcp_hfi_dsi_configure(kms->hfi, dsi_bridge->dsi_idx,
+> +				    mode,
+> +				    dsi_bridge->dsi_device,
+> +				    &cfg);
+
+[Severity: High]
+Does dcp_hfi_dsi_configure() pack off-by-one DSC chroma format and color
+space enums into HFI_PROPERTY_PANEL_COMPRESSION_DATA?
+
+hfi_defs_panel.h defines 1-based enums (HFI_PANEL_CHROMA_FORMAT_444 =3D 1,
+HFI_PANEL_COLOR_SPACE_RGB =3D 1), but dcp_hfi_dsi_configure() sends 0-based
+values:
+
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dsi_configure() {
+    ...
+	if (cfg->dsc) {
+		u32 chroma_format =3D 0;
+		u32 color_space =3D 0;
+
+		if (cfg->dsc->native_422)
+			chroma_format =3D 1;
+		else if (cfg->dsc->native_420)
+			chroma_format =3D 2;
+		if (cfg->dsc->native_422 || cfg->dsc->native_420)
+			color_space =3D 1;
+    ...
+}
+
+Every RGB 4:4:4 DSC panel therefore sends invalid 0/0 to firmware, and
+4:2:2/4:2:0 panels send mismatched values.
+
+[ ... ]
+
+> +err_clear_session:
+> +	dsi_bridge->session_id   =3D 0;
+> +	dsi_bridge->session_open =3D false;
+> +	dcp_dsi_bridge_clear_session(dsi_bridge);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+This isn't a bug, but dcp_dsi_bridge_prepare_session() mixes guard(mutex)
+with goto err_clear_session, and dcp_dsi_bridge_atomic_enable() mixes goto
+err_disable with scoped_guard(mutex).  Kernel Cleanup API conventions
+prefer either scope-based cleanup or goto unwinding per function, not both.
+
+[ ... ]
+
+> +	if (dcp_dsi_bridge_get_state(dsi_bridge)->prepare_error)
+> +		return;
+> +	if (!dsi_bridge->session_open)
+> +		return;
+> +
+> +	ret =3D dcp_hfi_display_post_enable(kms->hfi, dsi_bridge->session_id);
+
+[ ... ]
+
+> +err_disable:
+> +	drm_err(bridge->dev,
+> +		"INTF%u: bridge enable failed; rolling back session\n",
+> +		dsi_bridge->intf_idx);
+> +	ret =3D dcp_hfi_display_disable(kms->hfi, dsi_bridge->session_id);
+> +	if (ret)
+> +		drm_warn(bridge->dev,
+> +			 "INTF%u: rollback DISPLAY_DISABLE failed: %d\n",
+> +			 dsi_bridge->intf_idx, ret);
+> +	ret =3D dcp_hfi_display_post_disable(kms->hfi, dsi_bridge->session_id);
+> +	if (ret)
+> +		drm_warn(bridge->dev,
+> +			 "INTF%u: rollback DISPLAY_POST_DISABLE failed: %d\n",
+> +			 dsi_bridge->intf_idx, ret);
+> +	scoped_guard(mutex, &dsi_bridge->session_lock) {
+> +		dsi_bridge->session_id   =3D 0;
+> +		dsi_bridge->session_open =3D false;
+> +	}
+> +	dcp_dsi_bridge_clear_session(dsi_bridge);
+
+[Severity: Medium]
+Can dcp_dsi_bridge_atomic_enable() race with dcp_dsi_host_transfer() during
+error rollback?
+
+dcp_dsi_bridge_atomic_enable() reads session_open and session_id outside
+session_lock and sends DISPLAY_DISABLE and DISPLAY_POST_DISABLE before
+taking session_lock to clear session_open:
+
+CPU0                              CPU1
+dcp_dsi_bridge_atomic_enable()
+  err_disable:
+    dcp_hfi_display_disable(...)
+                                  dcp_dsi_host_transfer()
+                                    lock(&session_lock)
+                                    if (session_open)  /* still true */
+                                      dcp_hfi_dcs_transfer(session_id)
+                                        <-- uses closing session
+    dcp_hfi_display_post_disable(...)
+
+dcp_dsi_bridge_atomic_pre_enable() also reads session_open without
+session_lock, and dcp_dsi_bridge_atomic_disable() logs session_open and
+session_id before acquiring session_lock.
+
+[ ... ]
+
+> +	mixer_count =3D dcp_dsi_bridge_get_mixer_count(&cfg, mode);
+> +	bpc =3D cfg.dsc ? cfg.dsc->bits_per_component : 8;
+> +	dcp_crtc_set_topology_state(crtc_state, mixer_count, bpc);
+
+[Severity: Medium]
+Does hardcoding bpc to 8 when DSC is absent break 10-bit alpha scaling on
+MIPI_DSI_FMT_RGB101010 panels?
+
+dcp_hfi_scale_alpha() in dcp_plane.c checks topology_bits_per_component >=3D
+10 to choose between unshifted 10-bit alpha and alpha << 8, so non-DSC
+10-bit panels get the wrong alpha scaling unless bpc is derived from
+dsi_bridge->dsi_device->format.
+
+[ ... ]
+
+> +	if (dsi_bridge->dsi_device) {
+> +		u64 link_clock =3D dcp_dsi_link_clock(dsi_bridge,
+> +						    &cfg, mode);
+> +
+> +		ret =3D dcp_hfi_display_mode_validate(kms->hfi,
+> +						    dsi_bridge->fw_display_id,
+> +						    mode, link_clock);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Should dcp_hfi_display_mode_validate() be gated on
+crtc_state->mode_changed || crtc_state->connectors_changed?
+
+drm_atomic_helper_check_modeset() calls mode_fixup() ->
+drm_atomic_bridge_chain_check() for every connector in the atomic state
+even without a modeset, so non-modeset commits touching a connector
+property (or TEST_ONLY checks) block on a synchronous VirtIO HFI round-trip
+while holding DRM modeset locks.
+
+[ ... ]
+
+> +	domain =3D iommu_get_domain_for_dev(kms->iommu_dev);
+> +	if (!domain)
+> +		return -ENODEV;
+> +
+> +	ret =3D dma_get_sgtable(dma_dev, &sgt, cpu_addr, iova, size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	mapped =3D iommu_map_sgtable(domain, iova, &sgt, prot);
+
+[Severity: High]
+Can mapping raw firmware-domain IOVAs directly into kms->iommu_dev's domain
+collide with msm_gem_vm scanout framebuffers?
+
+msm_kms_init_vm() gives msm_gem_vm's drm_mm allocator ownership of
+[0x1000, 0x100000000) on kms->iommu_dev, but dcp_dsi_dual_map_buf() maps
+iova directly without reserving [iova, iova + PAGE_ALIGN(size)) in vm->mm,
+and dcp_dsi_dual_unmap_buf() unmaps it directly.  When msm_gem_vma_new()
+allocates a scanout GEM VMA overlapping dcs_tx_iova or dcs_rx_iova,
+msm_iommu_map() hits an already-populated PTE and fails, or
+dcp_dsi_dual_unmap_buf() tears down an active GEM mapping.
+
+> +	if (mapped !=3D PAGE_ALIGN(size)) {
+> +		if (mapped > 0)
+> +			iommu_unmap(domain, iova, mapped);
+> +		ret =3D mapped < 0 ? mapped : -EIO;
+
+[Severity: High]
+Does this size check fail unconditionally on 16K and 64K PAGE_SIZE kernels?
+
+dcp_dsi_bridge_init() allocates SZ_4K buffers via dma_alloc_coherent(), and
+dma_get_sgtable() with unaligned size (4096) produces a 4096-byte
+scatterlist for vmalloc-backed IOMMU allocations in
+iommu_dma_get_sgtable().  On a 4K-granule SMMU, iommu_map_sgtable() maps
+4096 bytes and returns 4096, which does not match PAGE_ALIGN(size) (16384
+or 65536), failing dcp_dsi_bridge_map_buffers() with -EIO and breaking
+display initialization.
+
+Passing PAGE_ALIGN(size) to dma_get_sgtable() would match
+dcp_dsi_dual_unmap_buf().
+
+[ ... ]
+
+> +	cfg->display_type =3D HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0;
+> +	cfg->num_ctrls =3D 1;
+> +	cfg->ctrl_indices[0] =3D dsi_idx;
+> +	cfg->num_phys =3D 1;
+> +	cfg->phy_indices[0] =3D dsi_idx;
+
+[Severity: Low]
+Should cfg->display_type be derived from dsi_idx instead of hardcoding
+HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0?
+
+hfi_defs_panel.h defines HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0 through
+BUILT_IN_4 for separate built-in displays, so a second DSI instance
+collides with DSI0's display type in firmware.
+
+[ ... ]
+
+> +	dsi_bridge->dsi_host_dev.parent  =3D dev;
+> +	dsi_bridge->dsi_host_dev.of_node =3D of_node_get(np);
+> +	dev_set_name(&dsi_bridge->dsi_host_dev, "%pOFn", np);
+> +	dsi_bridge->dsi_host.ops =3D &dcp_dsi_host_ops;
+> +	dsi_bridge->dsi_host.dev =3D &dsi_bridge->dsi_host_dev;
+> +
+> +	ret =3D device_add(&dsi_bridge->dsi_host_dev);
+
+[Severity: Medium]
+Does %pOFn cause a sysfs name collision when two DSI bridges are
+initialized?
+
+lib/vsprintf.c truncates %pOFn at '@', so both dsi@0 and dsi@1 under
+kms->pm_dev are named "dsi", causing the second device_add() to fail with
+-EEXIST.  Using %pOFP or incorporating dsi_idx avoids the collision.
+
+[ ... ]
+
+> +err_unwind_dma:
+> +	if (dsi_bridge->dcs_rx_buf) {
+> +		dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
+> +				  dsi_bridge->dcs_rx_buf,
+> +				  dsi_bridge->dcs_rx_iova);
+> +	}
+> +	if (dsi_bridge->dcs_tx_buf) {
+> +		dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
+> +				  dsi_bridge->dcs_tx_buf,
+> +				  dsi_bridge->dcs_tx_iova);
+> +	}
+> +	mutex_destroy(&dsi_bridge->session_lock);
+> +	mutex_destroy(&dsi_bridge->dcs_lock);
+> +	return ERR_PTR(ret);
+> +}
+
+[Severity: Medium]
+Does err_unwind_dma leak the of_node_get(dcp_np) reference taken earlier in
+dcp_dsi_bridge_init()?
+
+On error, dcp_dpu_kms_init_dsi_bridges() returns without calling
+dcp_dsi_bridge_cleanup(), so err_unwind_dma needs
+of_node_put(dsi_bridge->dcp_np).
+
+[ ... ]
+
+> +	ret =3D dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_tx_buf,
+> +				   dsi_bridge->dcs_tx_iova,
+> +				   DCP_DSI_DCS_TX_BUF_SIZE, IOMMU_READ);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_rx_buf,
+> +				   dsi_bridge->dcs_rx_iova,
+> +				   DCP_DSI_DCS_RX_BUF_SIZE, IOMMU_WRITE);
+
+[Severity: High]
+Does omitting IOMMU_CACHE here break DMA coherency for DCS transfers on
+DMA-coherent platforms?
+
+dcp_dsi_bridge_init() allocates dcs_tx_buf and dcs_rx_buf with
+dma_alloc_coherent(dma_dev, ...), which produces cacheable CPU mappings
+when dma_dev (dcp_virtio) is dma-coherent, and dcp_hfi_dcs_transfer()
+accesses them with plain memcpy()/memset().  Dual-mapping those pages into
+kms->iommu_dev without IOMMU_CACHE (or coherency reconciliation) lets the
+display SMMU read stale RAM on TX and bypass CPU caches on RX.
+
+[ ... ]
+
+> +void dcp_dsi_bridge_cleanup(struct dcp_dsi_bridge *dsi_bridge)
+> +{
+> +	struct device *dma_dev =3D dsi_bridge->kms->hfi->dma_dev;
+> +
+> +	drm_bridge_remove(&dsi_bridge->bridge);
+> +	of_node_put(dsi_bridge->bridge.of_node);
+> +	of_node_put(dsi_bridge->dcp_np);
+
+[Severity: Medium]
+Can dropping bridge.of_node and dcp_np here before
+mipi_dsi_host_unregister() cause a use-after-free?
+
+dcp_dsi_component_bind() can still dereference dsi_bridge->dcp_np until
+mipi_dsi_host_unregister() detaches the component, and
+drm_bridge_atomic_print_priv_state() dereferences bridge->of_node whenever
+it is non-NULL while the bridge remains on bridge_lingering_list before
+drm_dev_put().  Neither pointer is cleared to NULL after of_node_put().
+
+> +	mipi_dsi_host_unregister(&dsi_bridge->dsi_host);
+> +	device_del(&dsi_bridge->dsi_host_dev);
+> +	put_device(&dsi_bridge->dsi_host_dev);
+> +
+> +	dcp_dsi_bridge_unmap_buffers(dsi_bridge);
+> +	dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
+> +			  dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova);
+> +
+> +	dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
+> +			  dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova);
+> +
+> +	mutex_destroy(&dsi_bridge->session_lock);
+> +	mutex_destroy(&dsi_bridge->dcs_lock);
+> +}
+
+[Severity: High]
+Does calling mipi_dsi_host_unregister() from dcp_dsi_bridge_cleanup()
+self-deadlock on component_mutex?
+
+On both driver unbind and bind error paths, dcp_dsi_bridge_cleanup() is
+invoked while component_mutex is already held, and
+mipi_dsi_host_unregister() detaches child DSI devices into
+dcp_dsi_host_detach() -> component_del():
+
+component_master_del()
+  lock(&component_mutex)
+  ...
+    dcp_dpu_kms_destroy()
+      dcp_dsi_bridge_cleanup()
+        mipi_dsi_host_unregister()
+          dcp_dsi_host_detach()
+            component_del()
+              lock(&component_mutex)  <-- self-deadlock
+
+In addition, msm_drm_uninit() runs dcp_dsi_bridge_cleanup() before
+component_unbind_all(), deleting dsi_host_dev before
+dcp_dsi_component_unbind() runs; dcs_tx_buf and dcs_rx_buf are freed
+without locking or setting dcs_tx_buf =3D NULL; and session_lock/dcs_lock a=
+re
+destroyed while the drm_bridge still has live references.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h b/drivers/gpu/drm/m=
+sm/dcp/dcp_dsi_bridge.h
+> new file mode 100644
+> index 0000000000000..9e62161a46518
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h
+
+[ ... ]
+
+> +struct dcp_dsi_bridge {
+> +	struct drm_bridge    bridge;
+> +	struct device        dsi_host_dev;
+> +	struct mipi_dsi_host  dsi_host;
+
+[Severity: High]
+Can embedding struct device dsi_host_dev inside a devm_drm_bridge_alloc()
+container cause a use-after-free when their refcounts drop in different
+orders?
+
+kfree(dsi_bridge) is tied solely to bridge.refcount in __drm_bridge_free(),
+while dsi_host_dev has an independent kobject refcount exposed in sysfs.
+dcp_dsi_bridge_init() does not take a drm_bridge_get() reference for
+dsi_host_dev:
+
+CPU0                              CPU1
+open("/sys/.../dsi/uevent")
+  get_device(&dsi_host_dev)
+                                  dcp_dsi_bridge_cleanup()
+                                    drm_bridge_remove(&bridge)
+                                    device_del(&dsi_host_dev)
+                                    put_device(&dsi_host_dev)
+                                  /* devm releases last bridge ref */
+                                  __drm_bridge_free()
+                                    kfree(dsi_bridge)
+close(fd)
+  put_device(&dsi_host_dev)  <-- use-after-free
+
+Calling drm_bridge_get(&dsi_bridge->bridge) when initializing dsi_host_dev
+and drm_bridge_put() in dcp_dsi_host_dev_release() keeps the container
+alive until dsi_host_dev is released.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D16
