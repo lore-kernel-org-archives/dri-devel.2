@@ -2,75 +2,113 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE12606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EF0606A682
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsaWfFcg
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U94cbUlh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4081B10E62A;
-	Thu, 24 Dec 2026 08:39:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C4C610E62A
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:39:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5122D40B8B;
- Thu, 24 Dec 2026 08:39:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4881F000D9;
- Thu, 24 Dec 2026 08:38:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798101547;
- bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=QsaWfFcgYcl5y8187nZUkiVg3t0YM8nen6yPQ5vK9L3LLCeee20Gj5IAXbNCZdtmH
- dSWAb898vAKa1+2oWKpb0aUZjt4PKNH3uf5cUqjvO1dlT/rPlbUtxKZC2tG39aQ29c
- +PjowSNePfILCIR8GYO7+I+Evf8pJv4pDXo5c20jQ2R+BH1grL1G7ZZiIPn6G67nkD
- /SupwUr0k+8QdV9YTrzjoQQ+BsDYXDCueYjTQ31unFSAxGFPLPq7lpjgOxQhsyqOIb
- i8rNgqfvlypMbScaUS1Ysc7RgIn4EUZk2HAc15/+1YO1Umc1b8bc7Yig0UAsa71t5+
- vUHbMT0NJv0wA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-In-Reply-To: <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
- <yq5ah5gdk794.fsf@kernel.org>
- <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
-Date: Thu, 24 Dec 2026 14:08:52 +0530
-Message-ID: <yq5ah5g33wf7.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D94310EAE3;
+	Thu, 24 Dec 2026 08:46:22 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5774010E869
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:46:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798101975;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=Mp1vwx+L4yfdNZfLF9LYI6HRDnlVYJWNOtzr6ORDbGg=;
+ b=U94cbUlh4D868rNKDy4jySCq6a94AqNQ5vx9npa4SDMi+Q+TgPa01irUHRQOrAcq0Q9+7N
+ 1xXMvbldCRZEb08h8JFghebWx5QuOWMWB7Y4jnrOVHyoarMJovruLGkKAWxBstgGVE3DGV
+ v8XEOfUeWfdpK4mYtuKx7DpxaKXSWYs=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-653-8AQi3qnoMVaSJKotiFU2Vw-1; Thu, 24 Dec 2026 08:46:12 +0000
+X-MC-Unique: 8AQi3qnoMVaSJKotiFU2Vw-1
+X-Mimecast-MFC-AGG-ID: 8AQi3qnoMVaSJKotiFU2Vw_1798101972
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4b764ffc014so22067155e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 00:46:12 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798101971; x=1798706771;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Mp1vwx+L4yfdNZfLF9LYI6HRDnlVYJWNOtzr6ORDbGg=;
+ b=a5/aahoSNQxxXkESf2MJ1EDDhuqkrrq218+7RCiGfp5kZcPZ/i8GSr1XJ82Bnj/kgp
+ sheqB6dU3Sq2IPNZECy8Ct9/wrUzHWmM6HVU4s8UTZMebvxlv0QcWjBL7IrV5tcV6JY5
+ w8Itx8kn824Dk993O93ZNKKcfGI8Lu7n1O51gZkGz5Gu+mEpPfAPSrvQ8t2J9DuqIlSl
+ ZkFsWWVgXhlUNR98LCHrB2e+tP4Pkx+pob4i0Nebob3WCac9XX9TJqcGG1wv0vrhASio
+ sPd6Pj1A9enfNq4U7ZDTHA+g1/SAze55Js3diwafVNV/aosAxbyWpyrJxBWofK8b7crL
+ 60MQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFJPNtZFExZZPMygAkcBszwf54DV+TvAY/v5lL5opYqcegV/iPGrcIuRKxlICp37oOkCXOgv3tBwlQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGZrv7+U8fFJ8fNOfAm2+P3RfVzPu8XrsoHbR1CQ1D1GgPBNTp1
+ ICiz9Es8a/jbup0SZrXqd6G1sPvrgQ71xiA6amqsJ4167RXNQqc8eN5+EA65zV6ih9+XQWlmwRK
+ Xjp3mdOl/BS/FtfVrDw/SLm0EvavP9Qcx4+MzX0yArUONlvuCj4cUx9/55u/UuR+CKf++gw==
+X-Gm-Gg: AZFdTZeJ5eJ4Whl2ARaskirZS/imz5iVymmBwq/cbo4Qza1uvusyjCoiWstDOMm1YLw
+ 2XQCeB4LiHxgPEKeOUmEIdtpNfv8kMstVtV4bIsBrz5FtYevv8EukJbqiNdlSmPCe5cTm8zfAzW
+ xAj802SnRjr4aBobHUQNJZmQxHUYqY2dfwqOInzGp7nGmBxyMZys7iUdjJwJ19CRBz6X4XlnBOh
+ Jf24nyBsA7sau+46QUl0GJbyvzGKWD50/qUI0cKA0vSeuWcBzp2LI/pEnhyRtMuekh2FnCFJsoS
+ fVi5lBE0mMrzK+Rc4hYbp0FOmMsQpIsZXiQsgy5aXPZt1QdqHmumsvZt+XV4lpIOnY4ogm6qFc8
+ 5LZaMmGTmztjjIEj5sbRUi1FYb1MwUwEGAKdVnC9yXOiIUcDR9My5og==
+X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id
+ 5b1f17b1804b1-4bdcf8b07cemr146675665e9.20.1798101971370; 
+ Thu, 24 Dec 2026 00:46:11 -0800 (PST)
+X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id
+ 5b1f17b1804b1-4bdcf8b07cemr146675305e9.20.1798101970907; 
+ Thu, 24 Dec 2026 00:46:10 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efe6eb15bbsm26556868f8f.42.2026.12.24.00.46.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 00:46:10 -0800 (PST)
+Date: Thu, 24 Dec 2026 03:46:05 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+ Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jean-Philippe Brucker <jpb@kernel.org>,
+ Sumit Semwal <sumits@kernel.org>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Saravana Kannan <saravanak@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev
+Subject: Re: [PATCH v4 01/25] virtio: Add vendor-specific device ID
+Message-ID: <20261224034535-mutt-send-email-mst@kernel.org>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-1-cc623f1deaa0@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-1-cc623f1deaa0@oss.qualcomm.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: gx9eR4aZdCZ_cEroAi8hg7jJHsrMj2OzlI_yZMIsoXY_1798101972
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,78 +120,45 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+On Thu, Dec 24, 2026 at 11:27:01AM +0530, Jayant Shekhar wrote:
+> Define VIRTIO_ID_VENDOR with the proposed device ID value 52 for generic
+> vendor-specific VirtIO devices. This allows vendor-specific functions to
+> share one VirtIO device ID and be distinguished using their vendor ID and
+> platform description.
+> 
+> The value is proposed for VirtIO TC allocation and must not be merged
+> until the ID is formally allocated. The DCP function driver should match
+> the generic device ID together with Qualcomm vendor identification and
+> the DT-described transport.
+> 
+> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-> On 16/12/26 18:35, Aneesh Kumar K.V wrote:
->> Alexey Kardashevskiy <aik@amd.com> writes:
->> 
->>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
->> 
->>   [ ... 117 lines skipped ... ]
->> 
->>>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>>>    		swiotlb_adjust_nareas(num_possible_cpus());
->>>>    
->>>>    	nslabs = default_nslabs;
->>>> -	nareas = limit_nareas(default_nareas, nslabs);
->>>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->>>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->>>> +					     remap)) == NULL) {
->>>>    		if (nslabs <= IO_TLB_MIN_SLABS)
->>>>    			return;
->>>>    		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
->>>
->>>
->>> The loop is trying to allocate 2 times fewer memory on every iteration
->>> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
->>> the requested memory for nslabs is smaller than
->>> cc_shared_granule_size()). Hardly possible in the real life I suppose
->>> (although I am considering making cc_shared_granule_size() return 2MB
->>> on AMD) but confusing, do I miss something?
->>>
->> 
->> 
->> No, you are correct. Once the request becomes smaller than the sharing
->> granule, reducing it further does not necessarily reduce the backing
->> allocation.
->> 
->> In the series, rounding to cc_shared_granule_size() is internal to the
->> allocation APIs. Callers retain their requested sizes and existing
->> fallback policies. After a successful allocation, callers that can use
->> the additional capacity obtain the actual size with
->> cc_shared_alloc_size().
->> 
->> The dma-buf system heap is the other example. alloc_largest_available()
->> tries the existing candidate orders even when rounding produces the same
->> backing size. Those attempts are still useful because the final fallback
->> allows reclaim and does not set __GFP_NORETRY.
->> 
->> Other examples are atomic_pool_expand(), which reduces the requested
->> order, and the SWIOTLB allocation loops, which retain their
->> IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
->> the requested order rather than the rounded allocation size.
->
->
-> May be make IO_TLB_MIN_SLABS = max(IO_TLB_MIN_SLABS, cc_shared_granule_size()) ? thanks,
->
+Right. This needs to wait a bit more.
 
-The intent, as mentioned in my earlier reply, is to keep rounding to
-cc_shared_granule_size() inside the allocation APIs. Callers retain
-their requested sizes and existing fallback policies. After a successful
-allocation, callers that can use the additional capacity obtain the
-actual size through cc_shared_alloc_size(). Allocating more than the
-requested size is an implementation detail;
 
-Using a granule-aware minimum would avoid some repeated attempts, as you
-suggest. I would prefer to keep that as a separate optimization rather
-than make callers depend on the rounding policy as part of this series.
-
--aneesh
-
+> ---
+>  include/uapi/linux/virtio_ids.h | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/include/uapi/linux/virtio_ids.h b/include/uapi/linux/virtio_ids.h
+> index f9056af0c622..9a8b6a6a03a4 100644
+> --- a/include/uapi/linux/virtio_ids.h
+> +++ b/include/uapi/linux/virtio_ids.h
+> @@ -70,6 +70,7 @@
+>  #define VIRTIO_ID_GPIO			41 /* virtio gpio */
+>  #define VIRTIO_ID_SPI			45 /* virtio spi */
+>  #define VIRTIO_ID_MEDIA			48 /* virtio media */
+> +#define VIRTIO_ID_VENDOR		52 /* virtio vendor-specific device */
+>  
+>  /*
+>   * Virtio Transitional IDs
+> 
+> -- 
+> 2.43.0
