@@ -2,44 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DD8606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990CD606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPBLql0v
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cgd9Z6o4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T8M/5kek
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5338710E8DB;
-	Thu, 24 Dec 2026 09:54:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F73910EBBC;
- Thu, 24 Dec 2026 09:53:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 57C7D60D54;
- Thu, 24 Dec 2026 09:53:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1711F000D9;
- Thu, 24 Dec 2026 09:53:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798106030;
- bh=H5n/teJ1wEXgyieJr5HSB8dqwSDTvPfGIaJkxEYdGM0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=bPBLql0v+8jUSnqQuAgNP0Z98X2/+9pX7CgyyWpnJdJuX2lE9x0eRUm4i87oddHrs
- nAP/99H6vKD9FML9xErqZojWnOzGEr5djpaBOtOc+F/XACGfbsxQYiNTN1J+Xqeb+V
- d8kFQonmA/jflVf2eoEbCDIPn2IgtF1KDOR3F1P/oSbS+g7bAeko+vfzh7MSfCYuY+
- U9ZzhN76BUXSM1YLt/IgMhQFJDjOoFz1M+ExSKEdJ63fjXIoR536g/H2/C8BKzBeDV
- ZkSKBWaZ4H4Nm0yrX6A9MsKc5qv6GGJPPxlVf6HvDtbt9OJohKnnSSeIYmL1U2PNg/
- DbGVihGlraiLA==
-Message-ID: <sashiko-outbox-287165@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 18/19] drm/i915/dp: Enable the DP symbol TG
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-18-c193173c6215@intel.com>
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
- <20261224-vlk-64036-dp-symbol-tg-v8-18-c193173c6215@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06EAE10EBBC;
+	Thu, 24 Dec 2026 09:55:52 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 630B610EBBC
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:55:40 +0000 (UTC)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BO93Whl1951046
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:55:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=; b=Cgd9Z6o4TipG2Q+u
+ 9/cvG9i83zsEdXjnTYiDsy138PfPtcBDO5w8aak5vQQzpmtLRzNVzfRSxFmjgCoD
+ xP3TZ3BKhNOWAAQ07D0NdCFcAFKKNJDoynYmSF2/3pE74TfwEajant8GZxiw81wa
+ PBydEmZM1Aenq7/COKyenMg7le8L04ccN/6U+AhoagWAB35mjqGkW7ZClbuz7XRH
+ 5fmBXDqAecfoXVzcvecujv1AIGVQU6pSKyGaHwcHTIkxf5+mHjpCTmrKPhN6hgFq
+ FZ5QKWsXHJFWG+PtadlpJaghvg213o/0bMs4fRK5OpRPb/ojfdnlNbEynP4vYLOv
+ 2lB8TA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
+ [209.85.216.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9mrv-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:55:39 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id
+ 98e67ed59e1d1-3b9c4f48b8aso3409629a91.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 01:55:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1798106139; x=1798710939;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=;
+ b=T8M/5kekj5bt7BYk5D88FLfHWMX70uoavFB5/F1SJRx7jkhv7wyT729ACKO8WA5K9g
+ GMjbCJWltO1y8iGe/uJ7q31Vcg8n9qQuPo41kEeugPwV7HUEiP2JbqkB3z3jzfLMdcSA
+ csEAGC6SJLqMAVpXo75FLvkLRqz4snyqu2m6NQqrMUFdg8+Ccuw8QIlwYrC9LTCBea4S
+ dhNdyaA6wmjFMVdCQ5qGtOW4mfyjLWhQUAAdZmmlFwVAtsGvpaG0Eri3HTkiC0qU1niS
+ 1YZ5wIoNyUsVSzLO4+808PtG1s0MWaGPuBLTc9sDbZGrMJN8EqIAy4sVXWG7DLXtH6AI
+ nBUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798106139; x=1798710939;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=;
+ b=eHSa6qLGHMbGG5FSatXbylIW+lUm7NIJJQqvRw4EOJZLloyr84RH2wo0QpfHZPefHz
+ G9sJDVgp/3G56MqyDvy4sBbUpP6WUiLuKF9xMilaJsfMd6QMkepo44dgoaN3bTDcen7r
+ 8vl8ZhjuW9yHx4fRnGScupSqszPFIUbymDU7Cy3rk4/OxImcK2/vdKmyZSGocYy/4u0H
+ ISDNE5c4511jH7AcK/yogceWNFv0AtHjTIPxQIX/DuNqt9hPd38TFV4rTeEEqUn24FTO
+ Spsz6s1C6YFOyxvGazfRlojT42YN57ZKOz2oOpkDJ7JZkvMqqvJbi1dYmj/mBdPLhzHf
+ Z7dw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEXF10Agqh59mOOAKW53oOihB+0nnQdyMQZ6lqy7LjUzgwklqTo2RwhGzPtbr3R0HVQfTy4SW8qtGY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGEMBfXD0gTh26mQqK26aU3Qy7Kt4hfsY9GnUHTGE2Lk8wDP11o
+ LAH4J9GjHhNX8VhbY0g4stobxHdWk9lekFnmwxVAitRWnUpVobS4j/sX1M1zy6exUslw4uJIM4x
+ nZe0hjDagoUzX1GxUHk2pKc5OPuHgSi3f6aP4RxBwNkR9QXue9XwUgNrO5dVCy74hT2D9cfg=
+X-Gm-Gg: AZFdTZdoIhQxYXvjL0unVYWG5yAEO/GckUHPYrQpCAiga7Q28lrr64fFFBMJjXr5d1L
+ Qvr5tFmO3a61zN9mBDzXDcEbhqSad1D+CMly9WUEMpk9PUuxH44kI9395M9AoXnz21waHdXtFQW
+ zUXGjTXbrf70p8pD2Qjr7ESZzSO/Q7kgmcT8hpyO6JZpqvckUSdPtFZQH2HYDrgWAv1X2PI878L
+ OrbSzzQWd/mIqKmLw4VqVcoYqxmwTfI+e6rJvyBy8LoUP6YQXWg+2TOUVYfDgbs5P+VrwxAuir5
+ KAiKnOzIIneBYDiTu6dzkVCtLLDGYYr3goiRHUA2d3nqPlV3tDPcxki1T+/VHlFLNWpeHlk3n+O
+ TUPypiKUFpwuo5d8eCHYujWkHDAP1rVwDvpAnDYYuMoi8KMFjWoC7TVyN9PmAqWO+p99PkDYRsg
+ 15ZNgHRFknGSF6ywU9rG8=
+X-Received: by 2002:a17:90b:442c:b0:3b0:968f:fdef with SMTP id
+ 98e67ed59e1d1-3bbbb7dc4e1mr8283413a91.49.1798106138718; 
+ Thu, 24 Dec 2026 01:55:38 -0800 (PST)
+X-Received: by 2002:a17:90b:442c:b0:3b0:968f:fdef with SMTP id
+ 98e67ed59e1d1-3bbbb7dc4e1mr8283376a91.49.1798106138235; 
+ Thu, 24 Dec 2026 01:55:38 -0800 (PST)
+Received: from [10.91.115.204] ([202.46.23.19])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bbbae813c7sm14026658a91.8.2026.12.24.01.55.26
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 24 Dec 2026 01:55:37 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <81899516-cf68-4afb-a813-1521a767ba8e@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 15:25:24 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:53:49 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
+ <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jean-Philippe Brucker <jpb@kernel.org>,
+ Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ Saravana Kannan <saravanak@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-tidy-meteoric-perch-7bfecd@quoll>
+Content-Language: en-US
+In-Reply-To: <20261224-tidy-meteoric-perch-7bfecd@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: nYPuAS6yROZAYv3m3w_ggTt8h2tV-Jt4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfX4AEXopv4eHCT
+ vZuT14az8B6OaqfPxvxIELoXO+POJnZZK2Ry2Tm9jwZU9ye7c2SkSu0rboTjIFzqoOYfEIMnqmI
+ aulUj7vfIaJa7xKb92VNJuRvaaknE4l2twPoNB/GHkhL8NLktov78A/eKXCT9CLRDH9jtJK1TDK
+ RsjZ4ABP6gCNuZQ5sQGLAjI7KLaeJ6u/XRsTtcESZ4Q9krQSVzLC3xjnDq5+wtrthQRfS4Bx0IM
+ 5SoeO+Sm+gq93K4uDmRF2xzU2Q44UIGvIgQ0wwk1dG92CLTkQUnvgIe16ZymmWNyMdCWZ9gh3tN
+ PCLYENJHNh4wqn5FtB+56GqlM70DA0HBoRaj3a0IdaK5ckOYfVu4G9gZEG432WoqMUDkZX1SYPM
+ z8YctWPNO2dJoyRc10cIXAezESpi2S5jVWwQH08cIqJ4a4Jsu2fNxIj+fQkwB5nqEFx8O86uy2P
+ toVBLWD9u6ovAgAxSeg==
+X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cec1b cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=ifDcVXwDOcBMfMFkqWMA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfX/SpXL+R05xgL
+ ltwWjwbKFWLxYIbHUhh4/Q1F+wzttriAkqc+PjtyvsRlOvMs0mT8L1sFGpy2jCkFuJ8bTGMr+90
+ sqv/O+KqL71fUzEuh72BWMDzgdpOOsU=
+X-Proofpoint-GUID: nYPuAS6yROZAYv3m3w_ggTt8h2tV-Jt4
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240039
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,166 +165,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/i915/dp: NULL deref in intel_dp_stream_link_required() on
-  MST tunnel
-- [Medium] drm/i915/dp: data race on dp_symbol_tg data_m/n in
-  commit_tail vs check
-- [Medium] drm/i915/dp: intel_dp_mode_valid_format() only checks UHBR
-  symbol TG rate
-- [Low] drm/i915/dp: missing BPP step-down for UHBR eDP DSC in symbol TG
-  check
-- [Low] drm/i915/dp: missing UHBR rate filter for eDP MSO triggers
-  symbol TG WARN
---
 
-commit 33ac5fa3f579a1cb78e7ef0ad19e3383a025af69
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+On 24-12-2026 14:39, Krzysztof Kozlowski wrote:
+> On Thu, Dec 24, 2026 at 11:27:03AM +0530, Jayant Shekhar wrote:
+>> +maintainers:
+>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>> +
+>> +description: |
+>> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+>> +  subsystem. Its host interface consists of a VirtIO-MMIO device and an IPCC
+>> +  channel used for power notifications. The VirtIO-MMIO device is described
+>> +  as a child in the DCP address space and references the DCP power domain.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: qcom,dcp-power
+>> +
+>> +  '#power-domain-cells':
+>> +    const: 0
+> Drop, not a power domain provider.
+>
 
-drm/i915/dp: Enable the DP symbol TG
+I may not have explained the purpose of this node clearly.
 
-This commit enables the DisplayPort symbol-based timing generator for
-8b/10b MST and 128b/132b SST/MST streams on platforms that support it
-(DISPLAY_VER >=3D 35).
+|qcom,dcp-power| is intentionally registered as a generic PM domain 
+provider. The driver initializes a |generic_pm_domain| and registers it 
+using |of_genpd_add_provider_simple()|. Its |power_on| callback sends an 
+IPCC notification and waits for firmware acknowledgement.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 7afd3303b9922..0eaa10267ec3a 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -1307,15 +1307,13 @@ bool intel_dp_has_dsc(const struct intel_connecto=
-r *connector)
->  	return true;
->  }
-> =20
-> -/*
-> - * The symbol based timing generator is to be used for 8b/10b MST and 12=
-8b/132b
-> - * SST/MST, but only once all the pieces needed for that are in place, w=
-hich is
-> - * done by a later patch.
-> - */
-> +/* The symbol based timing generator is used for 8b/10b MST and 128b/132=
-b SST/MST */
->  bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
->  			    bool is_mst, bool is_uhbr)
->  {
-> -	return false;
-> +	struct intel_display *display =3D to_intel_display(connector);
-> +
-> +	return HAS_DP_SYMBOL_TG(display) && (is_mst || is_uhbr);
->  }
+The VirtIO-MMIO child references this power domain to ensure the 
+notification is completed before accessing its registers. Since 
+|#power-domain-cells = <0>| defines the provider's zero-cell specifier, 
+I believe it should remain in both the binding and DT.
 
-[Severity: High]
-Can enabling intel_dp_use_symbol_tg() for MST trigger a NULL pointer
-dereference in intel_dp_stream_link_required() during DP tunnel detection?
+I'll update the binding description to make this clearer.
 
-When an MST pipe is active, allocate_initial_tunnel_bw_for_pipes() calls
-intel_dp_config_required_rate() with the root SST connector
-(intel_dp->attached_connector), whose connector->mst.dp is NULL.
-intel_dp_config_required_rate() then passes is_mst =3D true with that
-connector to intel_dp_stream_link_required():
 
-drivers/gpu/drm/i915/display/intel_dp.c:intel_dp_stream_link_required() {
-    ...
-	struct intel_dp *intel_dp =3D is_mst ? connector->mst.dp :
-					     intel_attached_dp(connector);
-    ...
-}
-
-Now that intel_dp_use_symbol_tg() returns true for MST,
-intel_dp_stream_link_required() passes NULL to
-intel_dp_symbol_tg_bw_params() -> intel_dp_symbol_tg_ssc_allowed(),
-crashing on the NULL dereference.
-
-Using intel_attached_dp(connector) directly in
-intel_dp_stream_link_required() would handle both SST and MST connectors.
-
-[Severity: Medium]
-Is there a data race on dp_symbol_tg.data_m and data_n between
-intel_atomic_commit_tail() and a concurrent intel_atomic_check()?
-
-On a non-blocking Type-C modeset, commit 1 publishes crtc->state and
-drops crtc->mutex before intel_atomic_commit_tail() runs.  Commit 1 then
-updates intel_dpll and dp_symbol_tg.data_m/n in place without locking
-while commit 2 is checking against the same state as old_crtc_state:
-
-CPU0 (commit 1)                    CPU1 (commit 2)
-intel_atomic_swap_state()
-  publish crtc->state
-  unlock crtc->mutex
-intel_atomic_commit_tail()
-  ...
-  icl_set_active_port_dpll()
-    crtc_state->intel_dpll =3D ...
-                                   intel_atomic_check()
-                                     intel_crtc_duplicate_state()
-                                     xe3plpd_compute_tc_phy_dplls()
-                                       reads old_crtc_state->intel_dpll
-    intel_dp_symbol_tg_select_mn()
-      tg->data_m[0..1] =3D ...
-                                     intel_pipe_config_compare()
-                                       reads dp_symbol_tg.data_m/n <-- race
-      tg->data_n[0..1] =3D ...
-
-For non-modeset CRTCs, intel_encoders_update_prepare() similarly copies
-into new_crtc_state->dp_symbol_tg.data_m/n in intel_atomic_commit_tail()
-without crtc->mutex.
-
-Commit 2 can copy torn values in intel_crtc_duplicate_state() or see the
-new intel_dpll with stale data_m/n in intel_pipe_config_compare(),
-causing a spurious fastset mismatch that fails a non-modeset commit with
--EINVAL or forces an unnecessary full modeset.
-
-[Severity: Medium]
-Could intel_dp_mode_valid_format() spuriously prune valid uncompressed
-SST modes over a DP tunnel when a sink supports UHBR?
-
-With symbol TG enabled for UHBR SST, intel_dp_symbol_tg_bw_params() adds
-symbol-cycle padding and the 0.6% SSC margin, so a UHBR config requires
-more bandwidth than an 8b/10b pixel TG config for the same mode.
-
-Over a bandwidth-allocated DP tunnel, intel_dp_max_link_data_rate()
-clamps max_rate to drm_dp_tunnel_available_bw(), giving UHBR and 8b/10b
-the same ceiling when tunnel bandwidth is below the 8b/10b link rate.
-
-Because intel_dp_mode_valid_format() only checks max_bw_config (UHBR),
-it rejects a mode with MODE_CLOCK_HIGH whenever tunnel bandwidth falls
-between the 8b/10b and UHBR rates (e.g. 3840x2160@60Hz at 18 bpp needs
-1,336,500 kB/s on HBR3 vs 1,349,188 kB/s on UHBR10).
-
-[Severity: Low]
-Will dsc_compute_compressed_bpp() reject valid UHBR eDP DSC modes when
-max_bpp_x16 exceeds symbol TG bandwidth?
-
-With intel_dp_use_symbol_tg() enabled for UHBR, the eDP path in
-dsc_compute_compressed_bpp() checks is_bw_sufficient_for_dsc_config()
-only at max_bpp_x16 and returns -EINVAL if it does not fit, rather than
-stepping down toward min_bpp_x16 by bpp_step_x16 like the non-eDP loop.
-
-[Severity: Low]
-Should UHBR link rates be filtered out for eDP MSO panels now that
-intel_dp_use_symbol_tg() enables the symbol TG for all UHBR streams?
-
-On DISPLAY_VER >=3D 35, UHBR rates are included in intel_dp->source_rates
-for eDP, and neither intel_edp_mso_init() nor link config selection
-excludes them when intel_dp->mso_link_count is non-zero.
-
-If an eDP MSO panel advertises UHBR, intel_dp_compute_config() can pick
-a UHBR rate and then hit drm_WARN_ON(display->drm,
-crtc_state->splitter.enable) and return -EINVAL in
-intel_dp_compute_symbol_tg() instead of falling back to an 8b/10b rate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
-dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D18
+>> +
+>> +  '#address-cells':
+>> +    const: 2
+>> +
+>> +  '#size-cells':
+>> +    const: 2
+>> +
+>> +  ranges: true
+>> +
+>> +  mboxes:
+>> +    maxItems: 1
+>> +
+>> +  mbox-names:
+>> +    const: dcp-power-tx
+> Drop
+>
+>> +
+>> +  interrupts-extended:
+>  From where did you take such code?
+>
+>> +    maxItems: 1
+>> +    description: IPCC interrupt used for power-notification acknowledgements.
+>> +
+>> +  interrupt-names:
+>> +    const: dcp-power-rx
+> Drop
+>
+>> +
+>> +patternProperties:
+>> +  '^virtio@[0-9a-f]+$':
+> Best regards,
+> Krzysztof
