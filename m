@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9564606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 23:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94FA1606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 23:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPt73T4O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNr1/HCk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 420DB10E140;
-	Thu, 24 Dec 2026 23:42:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D22D910E140
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 23:42:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E453D10EC3A;
+	Thu, 24 Dec 2026 23:44:47 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B976810EC3A
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 23:44:41 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9064440B2D;
- Thu, 24 Dec 2026 23:42:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5444F1F000D9;
- Thu, 24 Dec 2026 23:42:39 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C516A600FC;
+ Thu, 24 Dec 2026 23:44:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5251F000D9;
+ Thu, 24 Dec 2026 23:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798155759;
- bh=zpZJVwMS2SmCrDJVUrNIbak19Oox9mOR1o9oD0HVxLo=;
+ s=k20260515; t=1798155880;
+ bh=D1Xg6fBxjnu71VmDUXy1LXOkEg8A7Une5oNfZ1mPWS4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KPt73T4OpFDfW9u3VUgeOlnyt+ObFgoxD9P67Dr7Hs4j8lIE95RNNI0+L4WmdP/V2
- x8AI5LG4KdbTfkLuAmeCWrAuvTe8pK1rFTbfzx48s1J5sa0ogKj3IAbDGdo83UkUUe
- EClC7ke8ftxkLQTCNiyz0QY1dL4tBAwY5qUrH+QW70c2aNrNv0hSDY8/3TRIBpW+iU
- nbzBu1KwDfMq5k0y1eZaH8Pzc5aNvt75oQPzNWu5ZkhBZuchjzfaapQY91/YQL6Jn+
- MnZt//cdKuf6VuDj0RgqeQa57cnhAn4kum0opmYpE8s8Km7gTu6q7kVw+8wQZYnFMj
- nRv/aRsafJqDQ==
-Message-ID: <sashiko-outbox-287755@kernel.org>
+ b=CNr1/HCkaGYhRJ+gr3Mk7ZiqEqN37bkjz0hcMjlbh+UsGC5nhUpXUQEBSPgdV95nN
+ nQPxqErC2eswdRcKMMDfdojDC6ZF76j+dEaal9gPS2tKJHFs2riPoGBgvcQOmcU0rs
+ 0W6tt60nz6jfWVZzh224qf32Tcl9q99kFPCOTB1rk5mw1gbxyRryLDYWjXwkZawLYg
+ 7zpvNimQCWBGluNGWEtMAt67pVgg9FSY/3AxrqYXcNWxxZnKnI5NGp9ZnG3Q7PPliE
+ yGAFpwB5BSB3siHwkPLWA03AAX5fAmcfHiIwuy+rILv5yNV6HSqu2a2oUOI4uTrtNp
+ CZ2cYNPAuAB3w==
+Message-ID: <sashiko-outbox-287757@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] iommu/msm: unwind the attach path when
- programming a context fails
+Subject: Re: [PATCH v3 3/6] iommu/msm: use the IOMMU device for page table
+ allocation
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225-fix-qcom-smmu-v3-5-66f5809aaf3d@oss.qualcomm.com>
+In-Reply-To: <20261225-fix-qcom-smmu-v3-3-66f5809aaf3d@oss.qualcomm.com>
 References: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
- <20261225-fix-qcom-smmu-v3-5-66f5809aaf3d@oss.qualcomm.com>
+ <20261225-fix-qcom-smmu-v3-3-66f5809aaf3d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:42:37 +0000
+Date: Thu, 24 Dec 2026 23:44:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,84 +62,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] iommu/msm: msm_iommu_attach_dev() fails to unwind earlier
-  attached IOMMUs
+- [Medium] iommu/msm: unlocked iommu dereference and TOCTOU in
+  msm_iommu_attach_dev()
 --
 
-commit 53c350487d09d5bfd6e48b40b856a6192e100c0f
+commit 72c57b2bebb6e2a2c5ac950173b2e7cafc21b08e
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-iommu/msm: unwind the attach path when programming a context fails
+iommu/msm: use the IOMMU device for page table allocation
 
-This commit disables clocks on the error paths in msm_iommu_attach_dev(),
-stores the allocated context bank number in master->num only after
-checking for errors, and propagates the allocator's error code.
+This patch looks up the msm_iommu_dev for the attaching client device and
+passes its struct device to io-pgtable for page table allocation instead of
+the client device, dropping priv->dev.
 
 > diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-> index 31eae65abdbf0..dce9aa5475a65 100644
+> index 70355384616de..ece7b2d4913e5 100644
 > --- a/drivers/iommu/msm_iommu.c
 > +++ b/drivers/iommu/msm_iommu.c
-> @@ -422,6 +422,8 @@ static int msm_iommu_attach_dev(struct iommu_domain *=
-domain, struct device *dev,
+
+[ ... ]
+
+> @@ -407,8 +407,15 @@ static int msm_iommu_attach_dev(struct iommu_domain =
+*domain, struct device *dev,
+>  	struct msm_priv *priv =3D to_msm_priv(domain);
+>  	struct msm_iommu_ctx_dev *master;
+> =20
+> -	priv->dev =3D dev;
+> -	msm_iommu_domain_config(priv);
+> +	spin_lock_irqsave(&msm_iommu_lock, flags);
+> +	iommu =3D find_iommu_for_dev(dev);
+> +	spin_unlock_irqrestore(&msm_iommu_lock, flags);
+> +	if (!iommu)
+> +		return -ENODEV;
+> +
+> +	ret =3D msm_iommu_domain_config(priv, iommu);
+> +	if (ret)
+> +		return ret;
 > =20
 >  	spin_lock_irqsave(&msm_iommu_lock, flags);
 >  	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
-> +		int num;
-> +
->  		master =3D find_master_for_dev(iommu, dev);
->  		if (!master)
->  			continue;
-> @@ -433,15 +435,15 @@ static int msm_iommu_attach_dev(struct iommu_domain=
- *domain, struct device *dev,
->  		if (master->num) {
->  			dev_err(dev, "domain already attached");
->  			ret =3D -EEXIST;
-> -			goto fail;
-> +			goto fail_disable;
->  		}
-> =20
-> -		master->num =3D msm_iommu_alloc_ctx(iommu->context_map,
-> -						  0, iommu->ncb);
-> -		if (IS_ERR_VALUE(master->num)) {
-> -			ret =3D -ENODEV;
-> -			goto fail;
-> +		num =3D msm_iommu_alloc_ctx(iommu->context_map, 0, iommu->ncb);
-> +		if (num < 0) {
-> +			ret =3D num;
-> +			goto fail_disable;
->  		}
-> +		master->num =3D num;
-> =20
->  		config_mids(iommu, master);
->  		__program_context(iommu->base, master->num, priv);
-> @@ -449,6 +451,12 @@ static int msm_iommu_attach_dev(struct iommu_domain =
-*domain, struct device *dev,
->  		list_add(&iommu->dom_node, &priv->list_attached);
->  	}
-> =20
-> +	spin_unlock_irqrestore(&msm_iommu_lock, flags);
-> +
-> +	return 0;
-> +
-> +fail_disable:
-> +	__disable_clocks(iommu);
->  fail:
->  	spin_unlock_irqrestore(&msm_iommu_lock, flags);
 
 [Severity: Medium]
-Should fail_disable and fail also roll back IOMMUs attached in earlier
-iterations of the qcom_iommu_devices loop?
+Can this cause a use-after-free of iommu when msm_iommu_lock is dropped
+before msm_iommu_domain_config()?
 
-Devices such as mdp and gpu on APQ8064 span multiple IOMMUs.  If a second
-or later IOMMU fails (for example, msm_iommu_alloc_ctx() returns -ENOSPC),
-earlier IOMMUs stay linked on priv->list_attached with their context_map
-bit set, master->num populated, and hardware context banks enabled.
+msm_iommu_probe() allocates struct msm_iommu_dev with devm_kzalloc_obj(),
+and msm_iommu_driver has no suppress_bind_attrs or remove callback.
+Unbinding the platform device via sysfs frees iommu while
+msm_iommu_attach_dev() still holds an unpinned pointer:
 
-Because __iommu_group_set_domain_internal() does not detach a device after
-attach_dev() fails, callers like msm_iommu_new() immediately call
-iommu_domain_free(), which frees priv and its page tables while the
-earlier IOMMU's context bank is still active and its dom_node is dangling.
+CPU0                                CPU1
+msm_iommu_attach_dev()
+  spin_lock_irqsave(&msm_iommu_lock)
+  iommu =3D find_iommu_for_dev(dev)
+  spin_unlock_irqrestore(&msm_iommu_lock)
+                                    device_release_driver() (sysfs unbind)
+                                      devres_release_all()
+                                        kfree(iommu)
+  msm_iommu_domain_config(priv, iommu)
+    .iommu_dev =3D iommu->dev         <-- use-after-free
+
+msm_iommu_domain_config() also stores iommu->dev in priv->cfg.iommu_dev
+without taking a device reference.
+
+In addition, if iommu is removed from qcom_iommu_devices between dropping
+and re-acquiring msm_iommu_lock, the attach loop matches no masters and
+msm_iommu_attach_dev() returns 0 with priv->list_attached empty, leading
+to a type-confused list_first_entry() in msm_iommu_iova_to_phys().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-fix-qcom-s=
-mmu-v3-0-66f5809aaf3d@oss.qualcomm.com?part=3D5
+mmu-v3-0-66f5809aaf3d@oss.qualcomm.com?part=3D3
