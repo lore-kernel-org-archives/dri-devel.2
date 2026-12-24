@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C31F606A333
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F60606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiyUBpdi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtpW4s20
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DA83510F2F3;
-	Thu, 24 Dec 2026 06:22:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3EDE510E4F1;
+	Thu, 24 Dec 2026 06:25:08 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 449B310F2F3
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:22:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B10F10E4F1
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:25:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 717356060D;
- Thu, 24 Dec 2026 06:22:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE941F000DA;
- Thu, 24 Dec 2026 06:22:47 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 314D76060D;
+ Thu, 24 Dec 2026 06:25:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A7E1F000D9;
+ Thu, 24 Dec 2026 06:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798093368;
- bh=lTEOiRfI6UswT3i26fMPHkaJdVmL0dpSgw4Ly//vy2s=;
+ s=k20260515; t=1798093500;
+ bh=OR2HZiEE/UWGk1KeJszNnv9l8kYM5KUABDmz5TafeNw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iiyUBpdiA95qmORjOI0jTLvWXGREx4pWfcmSGghak4oZgRjEmLU6fyr4yP7fY/2qB
- NAGzmakZEuF0IXgfuWVgWLZyq4PNu8PjDRpDlc0tisLH5i45wrl+PnUK81/7vmGRLf
- h9G8kQ9dTStK/0ja8jGLtdFRaIiqMt3fuY2X8DlO7/bY6YSB+yxDyP2EtyNJGVLDTg
- ZCOR7zg/10evjeKvwWfjUje9EjnhFUbDgPhlG7qVQdd+8zKkrR/IHUFF3nsFEucPji
- U7INjn8FldksNcXkn0xTmfJzSeRk+X9br+ngwDnXlAdchaha17Tmt2cfUYPzU9mXW0
- fXZhEOVQ/Hszw==
-Message-ID: <sashiko-outbox-286932@kernel.org>
+ b=JtpW4s20EuNQ3nPt5MlhlW93BZo7jVtdo4MN9rigC9Gmt3aQGaciqapkT1lo2S1CY
+ F82Wj/SbVCwfEY1DMVJXpGCgraB2FClV6700XCtqR5weN5orw9Y7AjN13XrnBlD/J+
+ 0t1RA3Wii+RTp1V31J9ut99yzmitalBio0vEOyNUeVI8PQ2aE7u6K/NdaPi2fWRa3k
+ Weljd4nilbLFaVMCGMWuqa08lrk91XTGdxmbiQbcC18akESpM1E6GvqUSsBy8rcgXb
+ ex71XLxPLb3G345SBZZqcdkOH7p3Lk5RoUt2TycQd1mPjoeqWFt7QrihAOttekCyp9
+ xZyig4J/Cowvw==
+Message-ID: <sashiko-outbox-286934@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/25] drm/msm/dcp: Add DCP CRTCs
+Subject: Re: [PATCH v4 18/25] drm/msm/dcp: Register DCP display pipeline
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-12-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-18-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-12-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-18-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:22:47 +0000
+Date: Thu, 24 Dec 2026 06:24:59 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,435 +62,479 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 16 potential
+Thank you for your contribution! Sashiko AI review found 14 potential
 issues to consider:
-- [High] drm/msm/dcp: dcp_crtc_get_vblank_counter() returns software
-  vblank count
-- [High] drm/msm/dcp: unsynchronized drv->kms access and teardown UAF in
-  HFI CRTC cbs
-- [Medium] drm/msm/dcp: skipped drm_crtc_vblank_on() in
-  dcp_crtc_atomic_enable()
-- [Medium] drm/msm/dcp: stale cached timestamp in
-  dcp_crtc_get_vblank_timestamp()
-- [Medium] drm/msm/dcp: dcp_crtc_atomic_check() skips validation when
-  active is false
-- [Medium] drm/msm/dcp: dcp_crtc_atomic_disable() writes hfi_error to
-  new crtc->state
-- [Medium] drm/msm/dcp: pending_kickoff_cnt/pending_seq_id race and
-  underflow in kickoff
-- [Medium] drm/msm/dcp: raw firmware timestamp in
-  dcp_crtc_get_vblank_timestamp()
-- [Medium] drm/msm/dcp: stale timestamp and teardown order in
-  dcp_crtc_atomic_disable()
-- [Medium] drm/msm/dcp: dcp_crtc_atomic_begin() skips zero bandwidth
-  vote updates
-- [Low] drm/msm/dcp: private vblank->enabled read in
-  dcp_crtc_vblank_callback()
-- [Low] drm/msm/dcp: missing hfi_error and seq rollback in
-  dcp_crtc_commit_kickoff()
-- [Low] drm/msm/dcp: 64-bit READ_ONCE/WRITE_ONCE tearing on
-  hw_vblank_timestamp_ns
-- [Low] drm/msm/dcp: unvalidated firmware u64 timestamp_ns in vblank
-  timestamp path
-- [Low] drm/msm/dcp: unratelimited drm_warn() in
-  dcp_crtc_hfi_frame_scan_start_cb()
-- [Low] drm/msm/dcp: missing max_height checks in dcp_crtc_mode_valid()
-  and check
+- [High] drm/msm/dcp: non-zero max_vblank_count corrupts vblank counter
+  accounting
+- [High] drm/msm/dcp: dcp_dpu_kms_cleanup_bridges() deadlocks under
+  component_mutex
+- [High] drm/msm/dcp: missing remote check and mismatched CRTC/encoder
+  pairing
+- [High] drm/msm/dcp: unsynchronized commit_pm_active races across
+  commits
+- [High] drm/msm/dcp: dangling drv->kms and crtcs pointers cause HFI UAF
+- [High] drm/msm/dcp: duplicated msm_kms_init() and unbalanced runtime
+  PM in dcp_kms_init()
+- [Medium] drm/msm/dcp: vblank_disable_immediate causes per-frame HFI
+  VSYNC RPCs
+- [Medium] drm/msm/dcp: encoder-to-CRTC display_id pairing mismatch in
+  pipeline setup
+- [Medium] drm/msm/dcp: invalid possible_crtcs masks when max_crtc_count
+  is clamped
+- [Medium] drm/msm/dcp: signed min_t(int) on caps->num_displays causes
+  stack UAF/UB
+- [Medium] drm/msm/dcp: dcp_dsi_bridge_init() leaks dcp_np ref on error
+  unwind
+- [Medium] drm/msm/dcp: dcp_dpu_kms_hw_init() maps/unmaps DCS buffers
+  unlocked
+- [Medium] drm/msm/dcp: unreserved DCS IOVAs in kms->vm allow IOMMU
+  collisions
+- [Low] drm/msm/dcp: check_mode_changed() reads modeset flags before
+  calculation
 --
 
-commit 61c78c96f3a7ab2821bd5bc871ecd7e58948547d
+commit 43301feb79c86b4bd87175328924f7215a656bba
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add DCP CRTCs
+drm/msm/dcp: Register DCP display pipeline
 
-This commit adds DRM CRTC objects for firmware-owned DCP displays,
-handling display lookup, session tracking, atomic modesetting, and vblank
-events.
+This commit wires up the DCP KMS backend by adding power and IOMMU setup,
+parsing firmware capabilities and the device-tree display graph, and
+registering the DRM planes, CRTCs, encoders, bridges, and connectors.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp=
-/dcp_crtc.c
-> new file mode 100644
-> index 0000000000000..81ee894e54df8
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/=
+dcp/dcp_dpu_kms.c
+> index 61a4d85653594..67a4abd4fac2d 100644
+> --- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
 
 [ ... ]
 
-> +static enum drm_mode_status
-> +dcp_crtc_mode_valid(struct drm_crtc *crtc,
-> +		    const struct drm_display_mode *mode)
+> @@ -59,3 +78,644 @@ bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dc=
+p_kms,
+> +	vm =3D msm_kms_init_vm(dev, NULL);
+> +	if (IS_ERR(vm)) {
+> +		drm_err(dev, "SMMU/IOMMU init failed: %pe\n", vm);
+> +		ret =3D PTR_ERR(vm);
+> +		goto err_cleanup;
+> +	}
+> +	kms->vm =3D vm;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
+> +		if (!dcp_kms->dsi_bridge[i])
+> +			continue;
+> +
+> +		ret =3D dcp_dsi_bridge_map_buffers(dcp_kms->dsi_bridge[i]);
+
+[Severity: Medium]
+Can scanout GEM allocations collide with the raw-mapped DCS buffer IOVAs
+in kms->vm?
+
+msm_kms_init_vm() gives kms->vm ownership of [0x1000, 0x100000000), which
+includes the HFI iommu-ranges window [0x84000000, 0x88000000).
+dcp_dsi_bridge_map_buffers() maps dcs_tx_iova and dcs_rx_iova directly
+into that same IOMMU domain via iommu_map_sgtable() without reserving
+those intervals in to_msm_vm(kms->vm)->mm.  If vm->mm later hands out an
+overlapping IOVA for a framebuffer, msm_iommu_map() fails with -EEXIST or
+subsequent unmap tears down active DCS PTEs and causes SMMU faults.
+
+[ ... ]
+
+> +	dev->max_vblank_count =3D 0xffffffff;
+
+[Severity: High]
+Does setting max_vblank_count to 0xffffffff corrupt vblank accounting when
+DCP has no hardware vblank counter?
+
+dcp_crtc_get_vblank_counter() returns drm_crtc_vblank_count(crtc) rather
+than an independently advancing hardware counter.  During
+drm_crtc_vblank_on(), drm_reset_vblank_timestamp() sets vblank->last =3D N
+and increments vblank->count to N + 1, creating a permanent +1 offset.
+Because max_vblank_count is non-zero, drm_update_vblank_count() takes the
+hardware-counter path and computes diff =3D (cur_vblank - vblank->last) =3D=
+ 1
+on every vblank disable, enable, or query, spuriously advancing
+vblank->count without any hardware vblank while never interpolating real
+vblanks missed while VSYNC is disabled.
+
+> +	dev->vblank_disable_immediate =3D true;
+
+[Severity: Medium]
+Does vblank_disable_immediate cause unnecessary VirtIO HFI VSYNC RPCs on
+every frame?
+
+msm_atomic_commit_tail() calls vblank_get() before flush_commit() and
+vblank_put() after wait_flush().  With vblank_disable_immediate set, DRM
+skips drm_vblank_offdelay and disables vblank right away in
+drm_handle_vblank(), so continuous page flipping triggers
+dcp_hfi_display_event_deregister_async() and
+dcp_hfi_display_event_register_async() over VirtIO on every commit.
+
+[ ... ]
+
+> +err_cleanup:
+> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
+> +		if (dcp_kms->dsi_bridge[i])
+> +			dcp_dsi_bridge_unmap_buffers(dcp_kms->dsi_bridge[i]);
+> +	}
+> +
+> +	if (kms->vm) {
+> +		struct msm_gem_vm *msm_vm =3D to_msm_vm(kms->vm);
+> +
+> +		if (msm_vm->mmu && msm_vm->mmu->funcs->detach)
+> +			msm_vm->mmu->funcs->detach(msm_vm->mmu);
+
+[Severity: Medium]
+Can dcp_dsi_bridge_map_buffers() and this err_cleanup path race with
+concurrent DCS transfers in dcp_dsi_host_transfer()?
+
+The MIPI DSI host is already registered in dcp_dpu_kms_init_dsi_bridges()
+before dcp_dpu_kms_hw_init() runs, so a probed panel can invoke
+dcp_dsi_host_transfer() under dsi_bridge->session_lock and dcs_lock.
+Neither dcp_dsi_bridge_map_buffers() nor dcp_dsi_bridge_unmap_buffers()
+acquires those locks before mutating dcs_mapped, unmapping the DCS IOVAs,
+or detaching the IOMMU domain, which can cause SMMU faults during an
+in-flight DCS transfer.
+
+[ ... ]
+
+> +static void dcp_dpu_kms_enable_commit(struct msm_kms *kms)
 > +{
-> +	struct dcp_dpu_kms *kms =3D dcp_crtc_get_kms(crtc);
+> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
+> +	int ret;
 > +
-> +	if (mode->hdisplay > kms->caps->max_width)
-> +		return MODE_BAD_WIDTH;
+> +	ret =3D pm_runtime_resume_and_get(dcp_kms->pm_dev);
+> +	if (ret < 0) {
+> +		dcp_kms->commit_pm_active =3D false;
+> +		drm_err_ratelimited(dcp_kms->dev,
+> +				    "pm_runtime_resume_and_get failed: %d\n",
+> +				    ret);
+> +		return;
+> +	}
 > +
-> +	return MODE_OK;
+> +	dcp_kms->commit_pm_active =3D true;
+> +}
+> +
+> +static void dcp_dpu_kms_disable_commit(struct msm_kms *kms)
+> +{
+> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
+> +
+> +	if (dcp_kms->commit_pm_active) {
+> +		pm_runtime_put_autosuspend(dcp_kms->pm_dev);
+> +		dcp_kms->commit_pm_active =3D false;
+> +	}
 > +}
 
-[Severity: Low]
-Should dcp_crtc_mode_valid() and dcp_crtc_atomic_check() also validate
-mode->vdisplay against caps->max_height?
+[Severity: High]
+Can overlapping commits race on the unlocked commit_pm_active boolean and
+leak runtime PM references or abort frames?
 
-dcp_hfi_get_capabilities() requires both max_width and max_height from
-firmware, and dcp_dpu_kms_hw_init() sets mode_config.max_height to
-max(caps->max_width, caps->max_height).  When caps->max_width exceeds
-caps->max_height, modes taller than max_height are not pruned here and
-pass local CRTC validation.
+msm_atomic_commit_tail() calls enable_commit() before lock_crtcs() and
+disable_commit() after unlock_crtcs(), and commits on separate CRTCs or
+async cursor updates can run concurrently:
 
-[ ... ]
+CPU0 (commit A)                   CPU1 (commit B)
+msm_atomic_commit_tail()
+  enable_commit()
+    pm_runtime_resume_and_get()
+    commit_pm_active =3D true
+  lock_crtcs()
+                                  msm_atomic_commit_tail()
+                                    enable_commit()
+                                      pm_runtime_resume_and_get()
+                                      commit_pm_active =3D true
+                                    lock_crtcs() ... waits
+  unlock_crtcs()
+  disable_commit()
+    pm_runtime_put_autosuspend()
+    commit_pm_active =3D false
+                                    dcp_crtc_atomic_begin()
+                                      !commit_pm_active  <-- aborts -EIO
+                                    disable_commit()
+                                      skips put  <-- PM ref leaked
 
-> +	if (cstate->core_clk > 0 || cstate->dram_ib > 0) {
-> +		ret =3D dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id,
-> +					  cstate->dram_ib,  cstate->dram_ab,
-> +					  cstate->llcc_ib,  cstate->llcc_ab,
-> +					  cstate->core_clk);
-> +		if (ret) {
-> +			cstate->hfi_error =3D ret;
-> +			return;
-> +		}
-> +	}
+Two concurrent disable_commit() calls can also both observe
+commit_pm_active as true and double-put, causing a runtime PM refcount
+underflow or premature suspend while another commit is active.
 
-[Severity: Medium]
-Can this guard leave stale bandwidth and core clock votes pinned in
-firmware when all planes on an active CRTC are disabled or clipped
-off-screen?
-
-In that case dcp_crtc_aggregate_bw() computes zero for all bandwidth and
-clock fields while the CRTC remains active, so dcp_crtc_atomic_disable()
-does not run and this check skips dcp_hfi_crtc_set_bw().  Firmware then
-retains the previous plane votes until a visible plane is committed again
-or the CRTC is disabled.
-
-[ ... ]
-
-> +	/* MSM serializes commits, so only one scan-start may be pending. */
-> +	if (atomic_cmpxchg(&dcp_crtc->pending_kickoff_cnt, 0, 1)) {
-> +		drm_err(crtc->dev,
-> +			"CRTC%u: frame scan-start already pending (dropped commit_seq_id=3D%u=
-, in-flight pending_seq_id=3D%u)\n",
-> +			dcp_crtc->display_id, dcp_crtc->commit_seq_id,
-> +			dcp_crtc->pending_seq_id);
-> +		cstate->hfi_error =3D -EBUSY;
-> +		return;
-> +	}
-> +	dcp_crtc->pending_seq_id =3D dcp_crtc->commit_seq_id;
-> +
-> +	ret =3D dcp_hfi_display_commit(dcp_kms->hfi, session_id);
-> +	if (ret) {
-> +		drm_err(crtc->dev,
-> +			"HFI commit failed for CRTC%u (session=3D%u): %d\n",
-> +			dcp_crtc->display_id, session_id, ret);
-> +		atomic_dec(&dcp_crtc->pending_kickoff_cnt);
-> +		wake_up(&dcp_crtc->frame_done_wq);
-> +	}
-
-[Severity: Medium]
-Can a delayed FRAME_SCAN_START from a timed-out commit race with
-dcp_crtc_commit_kickoff() and clear pending_kickoff_cnt for the next
-commit, or cause atomic_dec() to underflow it to -1?
-
-When commit N times out in dcp_crtc_wait_for_commit_done(),
-pending_kickoff_cnt is reset to 0 while pending_seq_id stays at N:
-
-CPU0 (commit N+1)              CPU1 (resp_work, late seq N)
-dcp_crtc_commit_kickoff()      dcp_crtc_hfi_frame_scan_start_cb()
-  atomic_cmpxchg(..., 0, 1)      if (seq !=3D pending_seq_id)  // N =3D=3D N
-                                 atomic_cmpxchg(..., 1, 0)  <-- clears N+1
-  pending_seq_id =3D N + 1
-  dcp_hfi_display_commit()
-    -> error
-  atomic_dec(&pending_kickoff_cnt)  <-- underflow to -1
-
-If the commit succeeds, dcp_crtc_wait_for_commit_done() returns early and
-DRM can unpin active scanout buffers while hardware is still scanning
-them.  If the commit fails, pending_kickoff_cnt underflows to -1 and
-subsequent waits stall for the full timeout.  Even if pending_seq_id were
-written before pending_kickoff_cnt, checking pending_seq_id and clearing
-pending_kickoff_cnt in separate unlocked steps leaves the same race.
-Updating and checking both fields under dcp_crtc->spin_lock would close
-this.
-
-[Severity: Low]
-When dcp_hfi_display_commit() fails, should this error path also set
-cstate->hfi_error =3D ret and restore pending_seq_id?
-
-Right now pending_seq_id stays updated to commit_seq_id and hfi_error
-remains 0, so dcp_crtc_complete_commit() logs a failed commit as
-confirmed with hfi_error=3D0.
-
-[ ... ]
-
-> +	/* DRM owns the vblank enable state and filters late HFI callbacks. */
-> +	if (!READ_ONCE(drm_crtc_vblank_crtc(crtc)->enabled))
-> +		return;
-> +
-> +	if (timestamp_ns)
-> +		WRITE_ONCE(dcp_crtc->hw_vblank_timestamp_ns, timestamp_ns);
-
-[Severity: Low]
-Why read the internal drm_vblank_crtc->enabled field directly here
-without holding dev->vblank_time_lock or checking drm_dev_has_vblank()?
-
-drm_crtc_vblank_crtc() indexes dev->vblank[pipe] without bounds checks,
-and drm_handle_vblank() already checks drm_dev_has_vblank(), pipe bounds,
-and vblank->enabled under the proper locks.  Reading vblank->enabled
-locklessly also races with drm_vblank_disable_and_save(), allowing
-hw_vblank_timestamp_ns and vblank_cb_count to be updated for a vblank
-that drm_crtc_handle_vblank() will drop.
-
-[Severity: Low]
-Can 64-bit WRITE_ONCE()/READ_ONCE() on hw_vblank_timestamp_ns tear on
-32-bit builds?
-
-CONFIG_DRM_MSM_DCP does not depend on 64BIT, and on 32-bit architectures
-without 64-bit single-instruction atomicity, concurrent 64-bit
-WRITE_ONCE() here and READ_ONCE() in dcp_crtc_get_vblank_timestamp()
-split into two 32-bit accesses.  Protecting hw_vblank_timestamp_ns with
-dcp_crtc->spin_lock or using atomic64_t would avoid torn timestamps.
-
-[ ... ]
-
-> +void dcp_crtc_hfi_vblank_cb(struct dcp_drv *drv, u32 session_id, u64 tim=
-estamp_ns)
+> +static int dcp_dpu_kms_check_mode_changed(struct msm_kms *kms,
+> +					  struct drm_atomic_commit *state)
 > +{
+> +	struct drm_crtc_state *new_crtc_state, *old_crtc_state;
 > +	struct drm_crtc *crtc;
+> +	int i;
 > +
-> +	/* Ignore async events until KMS is linked during probe or teardown. */
-> +	if (!drv || !drv->kms)
-> +		return;
-> +
-> +	crtc =3D dcp_crtc_find_by_session_id(drv->kms, session_id);
-> +	if (!crtc) {
-> +		drm_err_ratelimited(drv->kms->dev,
-> +				    "unknown CRTC for HFI VSYNC session %u\n",
-> +				    session_id);
-> +		return;
+> +	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
+> +				      new_crtc_state, i) {
+> +		if (!drm_atomic_crtc_needs_modeset(new_crtc_state))
+> +			continue;
+> +		if (!new_crtc_state->active)
+> +			continue;
+> +		new_crtc_state->planes_changed =3D true;
 > +	}
 > +
-> +	dcp_crtc_vblank_callback(crtc, timestamp_ns);
+> +	return 0;
+> +}
+
+[Severity: Low]
+Is dcp_dpu_kms_check_mode_changed() effective when called from
+msm_atomic_check()?
+
+msm_atomic_check() invokes kms->funcs->check_mode_changed() before
+drm_atomic_helper_check_modeset() computes mode_changed, active_changed,
+and connectors_changed, so those flags are still false from
+__drm_atomic_helper_crtc_duplicate_state() on normal modesets.  Setting
+planes_changed is also never read anywhere in DCP, and
+drm_atomic_helper_check_modeset() already adds affected planes on
+modesets.
+
+[ ... ]
+
+> +static void dcp_dpu_kms_destroy(struct msm_kms *kms)
+> +{
+> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
+> +
+> +	dcp_dpu_kms_cleanup_bridges(dcp_kms);
+
+[Severity: High]
+Does calling dcp_dpu_kms_cleanup_bridges() here (and on error in
+dcp_dpu_kms_setup_bridges() and dcp_dpu_setup_pipeline()) self-deadlock
+on component_mutex?
+
+Both component bind and unbind hold component_mutex across these paths:
+
+msm_drm_unbind()  [holds component_mutex]
+  msm_drm_uninit()
+    msm_drm_kms_uninit()
+      dcp_dpu_kms_destroy()
+        dcp_dpu_kms_cleanup_bridges()
+          dcp_dsi_bridge_cleanup()
+            mipi_dsi_host_unregister()
+              dcp_dsi_host_detach()
+                component_del()
+                  mutex_lock(&component_mutex)  <-- self-deadlock
+
+Because msm_drm_uninit() calls msm_drm_kms_uninit() before
+component_unbind_all() and drm_dev_put(), this also tears down
+dsi_host_dev, the bridge, DMA buffers, and mutexes while the component is
+still bound and the bridge is still on encoder->bridge_chain.  In
+addition, cleaning up and clearing dcp_kms->dsi_bridge[] on -EPROBE_DEFER
+breaks deferred bind retries; dcp_dpu_kms_destroy() should only unmap the
+display-domain DCS buffers and leave bridge teardown to
+dcp_component_unregister().
+
+[ ... ]
+
+> +	msm_kms_destroy(&dcp_kms->base);
 > +}
 
 [Severity: High]
-Can asynchronous HFI callbacks race with driver teardown and trigger a
-use-after-free on dcp_crtc and drm_device, or a NULL pointer dereference
-on drv->kms?
+Can asynchronous HFI events use-after-free ddev and dcp_crtc after
+dcp_dpu_kms_destroy() or early dcp_kms_init() failures?
 
-dcp_crtc_hfi_vblank_cb(), dcp_crtc_hfi_frame_scan_start_cb(), and
-dcp_crtc_hfi_frame_scan_complete_cb() run from dcp_hfi_resp_work without
-any lock or drm_device reference, while dcp_virtio_remove() tears down
-and frees DRM objects before stopping HFI:
+dcp_kms_init() publishes dcp_kms->dev and drv->kms, and
+dcp_dpu_setup_pipeline() stores drmm-allocated CRTCs in dcp_kms->crtcs[]
+without synchronization.  Neither dcp_dpu_kms_destroy() nor the error paths
+clear drv->kms, dcp_kms->dev, or dcp_kms->crtcs[] or flush hfi->resp_work
+before drm_dev_put() frees ddev and the CRTCs:
 
-CPU0 (remove)                     CPU1 (resp_work)
-dcp_virtio_remove()               dcp_crtc_hfi_vblank_cb()
-  dcp_component_unregister()        dcp_crtc_find_by_session_id()
-    msm_drm_uninit()                  dcp_crtc_get_session(crtc)
-      drm_dev_put(ddev) // frees        spin_lock(&dcp_crtc->spin_lock)
-  dcp_virtio_hfi_cleanup()                <-- use-after-free
-    dcp_hfi_stop()
+CPU0                              CPU1 (hfi->resp_work)
+msm_drm_uninit()
+  dcp_dpu_kms_destroy()
+    (drv->kms, crtcs[] not cleared)
+  drm_dev_put(ddev)
+    frees ddev and dcp_crtc
+                                  dcp_hfi_resp_work()
+                                    dcp_crtc_hfi_vblank_cb()
+                                      drv->kms !=3D NULL
+                                      dcp_crtc_find_by_session_id()
+                                        spin_lock(&dcp_crtc->spin_lock)
+                                          <-- use-after-free
 
-These callbacks also reload drv->kms multiple times without READ_ONCE()
-or smp_load_acquire(), so a concurrent clear of drv->kms can cause a NULL
-pointer dereference, and probe publishes drv->kms and dcp_kms->crtcs[]
-with plain stores after resp_work is already active.  Stopping HFI before
-DRM teardown (or synchronizing drv->kms publication and teardown) would
-prevent this.
-
-[ ... ]
-
-> +	if (sequence_id !=3D dcp_crtc->pending_seq_id) {
-> +		drm_warn(crtc->dev,
-> +			 "CRTC%u: ignoring stale FRAME_SCAN_START seq=3D%u expected=3D%u\n",
-> +			 dcp_crtc->display_id, sequence_id,
-> +			 dcp_crtc->pending_seq_id);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this use drm_warn_ratelimited() like the other HFI RX callbacks?
-If firmware sends repeated stale or desynchronized FRAME_SCAN_START
-events, an unratelimited warning can flood the kernel log.
+During dcp_virtio_remove(), dcp_component_unregister() runs before HFI
+queues are stopped, leaving this window open whenever VSYNC or frame
+events are in flight.
 
 [ ... ]
 
-> +	if (!crtc_state->enable || !crtc_state->active)
-> +		return 0;
-
-[Severity: Medium]
-Does returning early on !crtc_state->active violate the DRM atomic
-contract?
-
-Userspace expects a DPMS ON transition (active false to true while enable
-is already true) to always succeed.  Skipping topology_mixer_count,
-mixer_roi setup, and max_width checks while active is false accepts
-invalid modes during DPMS OFF and can then reject a later DPMS ON commit
-with -EINVAL or -E2BIG.  Gating this early return only on
-!crtc_state->enable avoids that.
-
-[ ... ]
-
-> +static u32 dcp_crtc_get_vblank_counter(struct drm_crtc *crtc)
+> +int dcp_dpu_kms_init_dsi_bridges(struct dcp_dpu_kms *dcp_kms,
+> +				 struct component_match **matchptr)
 > +{
-> +	return drm_crtc_vblank_count(crtc);
-> +}
+> +	struct device_node *dpu_np =3D dcp_kms->dpus_np;
+> +	struct device_node *ep_np, *dsi_np, *child_np, *proto_np;
+> +	struct of_endpoint ep;
+> +	int ret;
+> +
+> +	for_each_of_graph_port(dpu_np, port_np) {
+> +		u32 intf_idx, dsi_idx, fw_display_id;
+> +		struct drm_bridge *bridge;
+> +
+> +		ep_np =3D of_get_next_child(port_np, NULL);
+> +		if (!ep_np)
+> +			continue;
+> +
+> +		ret =3D of_graph_parse_endpoint(ep_np, &ep);
+> +		of_node_put(ep_np);
+> +		if (ret)
+> +			continue;
 
 [Severity: High]
-Does returning drm_crtc_vblank_count(crtc) from .get_vblank_counter
-corrupt DRM vblank sequence accounting?
+Does omitting the remote-endpoint availability check here permanently hang
+component master binding when any port has no enabled panel?
 
-.get_vblank_counter is expected to return a raw hardware frame counter,
-not DRM core's software vblank->count.  On drm_crtc_vblank_on(),
-drm_reset_vblank_timestamp() records vblank->last =3D N while advancing
-vblank->count to N + 1.  With dev->max_vblank_count set to 0xffffffff in
-dcp_dpu_kms_hw_init(), every subsequent drm_update_vblank_count() sees
-cur_vblank - vblank->last =3D=3D 1 and spuriously increments vblank->count =
-on
-every vblank enable, disable, or query.  With max_vblank_count =3D=3D 0, it
-instead triggers drm_WARN_ON_ONCE(dev, cur_vblank !=3D vblank->last).
-Leaving .get_vblank_counter NULL and max_vblank_count at 0 lets DRM core
-handle software vblank counting.
+Unlike dcp_dpu_kms_setup_bridges(), this loop never checks
+of_graph_get_remote_port_parent(ep_np) or
+of_device_is_available(remote_np) before calling
+drm_of_component_match_add().  Because component_add() is only called in
+dcp_dsi_host_attach() when a downstream panel probes and attaches, an
+empty endpoint or disabled remote panel adds a match entry that is never
+satisfied, preventing component_master_add_with_match() from ever binding.
+This asymmetry also causes dsi_bridge[] entries for inactive ports to
+diverge from the encoders created in dcp_dpu_kms_setup_bridges().
 
-> +static bool dcp_crtc_get_vblank_timestamp(struct drm_crtc *crtc, int *ma=
-x_error,
-> +					  ktime_t *vblank_time, bool in_vblank_irq)
-> +{
-> +	struct dcp_crtc *dcp_crtc =3D to_dcp_crtc(crtc);
-> +	u64 timestamp_ns =3D READ_ONCE(dcp_crtc->hw_vblank_timestamp_ns);
-> +
-> +	if (!timestamp_ns)
-> +		return false;
-> +
-> +	*vblank_time =3D ns_to_ktime(timestamp_ns);
-> +	return true;
-> +}
+[ ... ]
+
+> +		bridge =3D dcp_dsi_bridge_init(dcp_kms, dsi_np, dpu_np,
+> +					     intf_idx, dsi_idx, fw_display_id);
+> +		if (IS_ERR(bridge)) {
+> +			ret =3D PTR_ERR(bridge);
+> +			of_node_put(dsi_np);
+> +			return ret;
+> +		}
 
 [Severity: Medium]
-Can dcp_crtc_get_vblank_timestamp() return a stale cached timestamp on
-non-IRQ queries and corrupt vblank timing?
+Does dcp_dsi_bridge_init() leak the OF node reference taken on dpu_np when
+initialization fails?
 
-This function ignores in_vblank_irq and returns the last cached
-hw_vblank_timestamp_ns even across idle vblank disable/enable cycles or
-async commits, where drm_crtc_next_vblank_start() can then compute a
-wakeup time in the past.  With max_vblank_count =3D=3D 0, returning a
-non-zero timestamp on the first VSYNC after vblank->time was 0 also jumps
-vblank->count by T1 / framedur_ns, and keeping the old timestamp when an
-HFI VSYNC arrives with timestamp_ns =3D=3D 0 causes drm_update_vblank_count=
-()
-to see a zero delta and drop the vblank.
+dcp_dsi_bridge_init() sets dsi_bridge->dcp_np =3D of_node_get(dcp_np), but
+its err_unwind_dma path returns ERR_PTR(ret) without calling
+of_node_put(dsi_bridge->dcp_np), and dcp_dsi_bridge_funcs has no .destroy
+callback to release it when devm frees the bridge.
 
-[Severity: Medium]
-Is hw_vblank_timestamp_ns guaranteed to be in the Linux CLOCK_MONOTONIC
-domain?
+[ ... ]
 
-dcp_crtc_vblank_callback() stores the raw firmware VSYNC timestamp
-without any clock-domain conversion or offset tracking, whereas DRM core
-falls back to ktime_get() and delivers vblank->time as CLOCK_MONOTONIC to
-userspace, retire fences, and absolute hrtimers in
-msm_atomic_commit_tail().  Whenever the firmware timer epoch differs from
-CLOCK_MONOTONIC (for example after system suspend/resume), frame pacing
-and hrtimer wakeups will be miscomputed.
-
-[Severity: Low]
-Can an out-of-range or non-monotonic firmware timestamp_ns overflow
-signed ktime_t or wrap vblank delta calculations?
-
-timestamp_ns is passed directly to ns_to_ktime() without checking
-timestamp_ns <=3D S64_MAX or monotonicity.  A value above S64_MAX becomes a
-negative ktime_t in UAPI vblank events, and a backwards timestamp wraps
-the unsigned diff_ns subtraction in drm_update_vblank_count() when
-max_vblank_count is 0.
-
-> +static void dcp_crtc_atomic_enable(struct drm_crtc *crtc,
-> +				   struct drm_atomic_commit *state)
-> +{
-> +	struct dcp_dpu_kms *dcp_kms =3D dcp_crtc_get_kms(crtc);
-> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc->state);
-> +	u32 session_id;
-> +	int ret;
-> +
-> +	if (!dcp_crtc_get_session(crtc, &session_id))
-> +		return;
-> +
-> +	ret =3D dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
-> +					  HFI_MODE_DPMS_ON);
-> +	if (ret) {
-> +		drm_err(crtc->dev, "CRTC%u: DPMS ON failed: %d\n",
-> +			to_dcp_crtc(crtc)->display_id, ret);
-> +		cstate->hfi_error =3D ret;
-> +	}
-> +
-> +	drm_crtc_vblank_on(crtc);
-> +}
+> +	max_crtc_count =3D min(max_crtc_count, DCP_DPU_MAX_CRTCS);
+> +	max_crtc_count =3D min_t(int, max_crtc_count,
+> +			       dcp_kms->caps->num_displays);
+> +	max_crtc_count =3D min_t(int, max_crtc_count,
+> +			       ARRAY_SIZE(dcp_kms->dsi_bridge));
 
 [Severity: Medium]
-Can returning early here without calling drm_crtc_vblank_on(crtc) corrupt
-vblank->refcount?
+Can min_t(int, ...) on u32 caps->num_displays produce a negative
+max_crtc_count and pass uninitialized primary_planes[] pointers to
+dcp_crtc_init()?
 
-dcp_crtc_atomic_disable() unconditionally calls drm_crtc_vblank_off(),
-which sets vblank->inmodeset =3D 1 and holds vblank->refcount at 1.  If a
-later enable commit has no published session (for example after a runtime
-PM resume or session-setup failure) and returns early here,
-msm_atomic_commit_tail() still calls vblank_get() and vblank_put() for
-the active CRTC: drm_crtc_vblank_get() fails with -EINVAL without keeping
-a reference, and vblank_put() drops the inmodeset reference to 0.  On the
-next successful drm_crtc_vblank_on(), drm_crtc_vblank_on_config() sees
-inmodeset =3D=3D 1 and decrements vblank->refcount to -1.  Calling
-drm_crtc_vblank_on(crtc) unconditionally (and recording
-cstate->hfi_error =3D -ENODEV) keeps the lifecycle balanced.
+dcp_hfi_parse_init_caps_kv() stores payload[0] into caps->num_displays
+with no upper-bound check.  If bit 31 is set, casting to signed int makes
+max_crtc_count negative, which causes undefined behavior in
+(1UL << max_crtc_count), leaves primary_planes[] unwritten with
+primary_idx =3D=3D 0, and then bypasses the CRTC loop bound because
+dcp_kms->num_crtcs >=3D max_crtc_count promotes max_crtc_count to unsigned
+int.  Using unsigned int for max_crtc_count, total_planes, and primary_idx
+with min_t(unsigned int, ...) avoids the sign conversion.
 
-> +static void dcp_crtc_atomic_disable(struct drm_crtc *crtc,
-> +				    struct drm_atomic_commit *state)
-> +{
-> +	struct dcp_dpu_kms *dcp_kms =3D dcp_crtc_get_kms(crtc);
-> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc->state);
-> +	u32 session_id;
-> +	int ret;
+> +	for (i =3D 0; i < total_planes; i++) {
+> +		enum drm_plane_type type;
+> +		unsigned long possible_crtcs;
 > +
-> +	if (dcp_crtc_get_session(crtc, &session_id)) {
-> +		ret =3D dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id, 0, 0, 0, 0, 0);
-> +		if (ret) {
-> +			drm_err(crtc->dev,
-> +				"CRTC%u: clearing bandwidth vote failed: %d\n",
-> +				to_dcp_crtc(crtc)->display_id, ret);
-> +			cstate->hfi_error =3D ret;
+> +		possible_crtcs =3D ((1UL << max_crtc_count) - 1)
+> +				 << dev->mode_config.num_crtc;
+> +
+> +		if (primary_idx < max_crtc_count)
+> +			type =3D DRM_PLANE_TYPE_PRIMARY;
+> +		else
+> +			type =3D DRM_PLANE_TYPE_OVERLAY;
+> +
+> +		plane =3D dcp_plane_init(dev, U32_MAX, type, possible_crtcs);
+> +		if (IS_ERR(plane)) {
+> +			ret =3D PTR_ERR(plane);
+> +			drm_err(dev, "plane init failed: %d\n", ret);
+> +			goto err_cleanup_bridges;
 > +		}
 > +
-> +		ret =3D dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
-> +						  HFI_MODE_DPMS_OFF);
-> +		if (ret) {
-> +			drm_err(crtc->dev, "CRTC%u: DPMS OFF failed: %d\n",
-> +				to_dcp_crtc(crtc)->display_id, ret);
-> +			cstate->hfi_error =3D ret;
-> +		}
+> +		if (type =3D=3D DRM_PLANE_TYPE_PRIMARY)
+> +			primary_planes[primary_idx++] =3D plane;
 > +	}
 > +
-> +	drm_crtc_vblank_off(crtc);
-> +}
+> +	max_crtc_count =3D min(max_crtc_count, primary_idx);
 
 [Severity: Medium]
-Does writing cstate->hfi_error here contaminate the new CRTC state on an
-active-to-active modeset?
+Can planes and encoders end up with invalid possible_crtcs bitmasks when
+max_crtc_count is clamped?
 
-drm_atomic_helper_swap_state() has already run before atomic_disable(),
-so crtc->state points to new_crtc_state.  If clearing bandwidth or
-setting HFI_MODE_DPMS_OFF fails while tearing down the old mode,
-new_crtc_state->hfi_error stays non-zero through atomic_begin() and
-atomic_enable(), causing atomic_flush() to skip setting the scan sequence
-ID and dcp_crtc_commit_kickoff() to suppress FRAME_TRIGGER for the new
-mode.
+possible_crtcs is computed before max_crtc_count is clamped to
+primary_idx, so when total_planes < max_crtc_count, planes advertise CRTC
+bits that are never created; when max_crtc_count is 0, orphan overlay
+planes with possible_crtcs =3D 0 are registered.  In dcp_dpu_drm_obj_init(),
+setting encoder->possible_crtcs =3D BIT(enc_idx) for every encoder also sets
+out-of-range bits whenever max_crtc_count was clamped below the encoder
+count, triggering WARN() in validate_encoder_possible_crtcs() during
+drm_dev_register().
+
+> +	dcp_kms->num_crtcs =3D 0;
+> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
+> +		u32 display_id;
+> +
+> +		if (dcp_kms->num_crtcs >=3D max_crtc_count)
+> +			break;
+> +		if (!dcp_kms->dsi_bridge[i])
+> +			continue;
+> +
+> +		display_id =3D dcp_kms->dsi_bridge[i]->fw_display_id;
+> +		if (dcp_dpu_kms_get_crtc(dcp_kms, display_id)) {
+> +			drm_err(dev, "duplicate firmware display ID %u\n",
+> +				display_id);
+> +			ret =3D -EINVAL;
+> +			goto err_cleanup_bridges;
+> +		}
+> +
+> +		crtc =3D dcp_crtc_init(dcp_kms, primary_planes[dcp_kms->num_crtcs],
+> +				     display_id);
+> +		if (IS_ERR(crtc)) {
+> +			ret =3D PTR_ERR(crtc);
+> +			drm_err(dev, "CRTC init failed: %d\n", ret);
+> +			goto err_cleanup_bridges;
+> +		}
+> +		dcp_kms->crtcs[dcp_kms->num_crtcs].crtc =3D crtc;
+> +		dcp_kms->crtcs[dcp_kms->num_crtcs++].display_id =3D display_id;
+> +	}
 
 [Severity: Medium]
-Should dcp_crtc_atomic_disable() clear hw_vblank_timestamp_ns to 0, turn
-vblank off before HFI_MODE_DPMS_OFF, and clear bandwidth votes after
-HFI_MODE_DPMS_OFF?
+Can encoders be paired with the wrong CRTC fw_display_id on multi-DSI
+device trees?
 
-Because hw_vblank_timestamp_ns is never cleared on disable, the next
-drm_crtc_vblank_on() -> drm_reset_vblank_timestamp() reads the stale
-pre-disable timestamp into vblank->time instead of leaving it zeroed
-until the first VSYNC.  Calling dcp_hfi_crtc_set_bw(0) before
-HFI_MODE_DPMS_OFF and drm_crtc_vblank_off() after HFI_MODE_DPMS_OFF also
-inverts the hardware power-down order.
+dcp_dpu_kms_setup_bridges() creates encoders in DT graph port order and
+skips ports without an available remote, while this loop creates CRTCs in
+ascending dsi_bridge[] index order without checking whether each bridge
+was attached, and dcp_dpu_drm_obj_init() assigns
+encoder->possible_crtcs =3D BIT(enc_idx) by ordinal position.  If
+dsi_bridge[0] has no active remote while dsi_bridge[1] is active, the
+DSI1 encoder is bound to a CRTC carrying DSI0's fw_display_id, so
+dcp_dpu_kms_prepare_crtc_session() targets the wrong bridge.
+
+[ ... ]
+
+> +	ret =3D msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pm_runtime_enable(dcp_kms->pm_dev);
+> +	dcp_kms->rpm_enabled =3D true;
+
+[Severity: High]
+Does dcp_kms_init() duplicate msm_kms_init() and pm_runtime_enable() that
+already ran during probe?
+
+dcp_virtio_probe() calls dcp_subsystem_dev_init() (which enables runtime
+PM on dcp_subsystem_dev->dev) and msm_kms_init(&dcp_kms->base,
+&dcp_dpu_kms_funcs) before registering the component master.  Calling
+msm_kms_init() again here overwrites kms->wq and all MAX_CRTCS
+pending_timers[] workers, leaking the first workqueue and kthreads on
+every boot, while the second pm_runtime_enable() triggers an unbalanced
+pm_runtime_enable warning.  On removal, both dcp_dpu_kms_destroy() and
+dcp_subsystem_dev_deinit() also call pm_runtime_disable() on the same
+device.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D12
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D18
