@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265BD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F12606A324
 	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z2LyCaXT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4YX2Iv6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4DAF510FDC5;
-	Thu, 24 Dec 2026 09:02:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E9B710FDD5;
+	Thu, 24 Dec 2026 09:02:32 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5856910EBAD;
- Thu, 24 Dec 2026 09:02:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E86D410FDC5;
+ Thu, 24 Dec 2026 09:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102930; x=1829638930;
+ t=1798102946; x=1829638946;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=wX0FrRlscuMqF94LVvdQRVoTlcDBJ9Y5SNew6+OZDzA=;
- b=Z2LyCaXTD56sTuw8frtt2hjvQ1n9puPQFdrcdv4LQ3dRqv/7VfApmHSN
- kBkvqO/pKeCZdgREnZ5IDak4udzezuI0PKOYXE1f7GluL9EUvJodxGH+p
- vG6A+z3Qfq3y8N9Vy6Yj5NFMxslZWX1TDW+oR2+2kDYOj7BucrgQEl9Jj
- zXn/pM4U1mwa9w4LK0v1RCItLNA0NZmMjJ78ZNrkIu1d+BKQD/o4bAu1c
- qF+B0m0voRb2Jmey1FgPrAY5Pm33CncTaW0+s0AOW9ufstEFA+b1w6O1m
- mDVN9Q7r9D7ruLNffTRqtEpl6g4LrReRezzr5EPOpMoegEnjARX03zYsy A==;
-X-CSE-ConnectionGUID: Ch04gYKWQCCfUab6L7hj8A==
-X-CSE-MsgGUID: rn/4Vc5dR/eP07TgaYawfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354275"
+ bh=A7H09xCPGNZT+DfH5aO2DbyEZxdAT9lc/GymWxtUFQ0=;
+ b=d4YX2Iv6IshC4ezluhgQT5Bvfqr/qyuUoKtjOJWc+6IF0a+AcRGTBL8H
+ XAcUdbjbA2QuTSx8+JJZP7J14TZ9QGSIzHXh8DxIk5NDZuABc4bILbFNc
+ 2HIyHreNwjJGvpv/ILYkXyPDAFSayPQhGIsSQFZfI6c7JR2rr4xOmcEGt
+ EatWv9oGIdzLQVp8mi6MGHyzfokG1OFnXJD3SF5syoNWfJp9qGWNsfTqB
+ uGHwWZ3FzmhxMGhSb3KqhNuxKWCGsaqS0wzWAEvu3MRzJ7WyujNKJfnAC
+ iyil3CZZcwDfo5cRdgxAie2WvZMtzwz0Hh8/gRhKaH6YRb0ecmXzPt/q/ A==;
+X-CSE-ConnectionGUID: 3KeBIaT7QFigIBm9PbfmpQ==
+X-CSE-MsgGUID: n2fPZTyER5m104jP9MYcXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354314"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354275"
+   d="scan'208";a="7354314"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:10 -0800
-X-CSE-ConnectionGUID: ISmcTpVcR7y6Ff3HgJjgVQ==
-X-CSE-MsgGUID: /uSd/Gv4QzaSgfhYw4RXdg==
+ 24 Dec 2026 01:02:26 -0800
+X-CSE-ConnectionGUID: ET78F7wRRKm2L59StTeGFA==
+X-CSE-MsgGUID: AjCxvPMJTJyD34NeRlkeFQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274743"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274815"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:08 -0800
+ by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:24 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:26:50 +0530
-Subject: [PATCH v8 05/19] drm/dp: Add a helper for the DP BW margin
- overhead
+Date: Thu, 24 Dec 2026 14:26:57 +0530
+Subject: [PATCH v8 12/19] drm/i915/dpll: Add a hook to query if a DPLL
+ state has SSC enabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-5-c193173c6215@intel.com>
+Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-12-c193173c6215@intel.com>
 References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -69,154 +69,95 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
-drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
-This allows calculating the BW of a stream whose symbol alignment padding
-is accounted for by other means, for instance by an effective bpp.
+Add an is_ssc_enabled() DPLL manager hook and
+intel_dpll_hw_state_ssc_enabled() to query if a DPLL state has SSC
+enabled, implemented for the xe3plpd DPLLs. This is needed to select the
+Data M/N of the DP symbol based timing generator matching the PLL used.
 
-v8: Fix the flag names in the kernel-doc, DRM_DP_OVERHEAD_x ->
-    DRM_DP_BW_OVERHEAD_x (Sashiko)
+v8: Split from the Data M/N selection patch (Chaitanya)
 
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/display/drm_dp_helper.c | 94 +++++++++++++++++++++------------
- include/drm/display/drm_dp_helper.h     |  1 +
- 2 files changed, 61 insertions(+), 34 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.c | 27 +++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.h |  2 ++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..102af93402d3292ee70a13d34191c66d977600b3 100644
---- a/drivers/gpu/drm/display/drm_dp_helper.c
-+++ b/drivers/gpu/drm/display/drm_dp_helper.c
-@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
- EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
+diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+index b28fa4785c60a7b0edc38a2fce54653ee92080bd..91df89a321327a0c94d98f37d0ba32a88b92296d 100644
+--- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
++++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+@@ -120,6 +120,7 @@ struct intel_dpll_mgr {
+ 			      const struct intel_dpll_hw_state *dpll_hw_state);
+ 	bool (*compare_hw_state)(const struct intel_dpll_hw_state *a,
+ 				 const struct intel_dpll_hw_state *b);
++	bool (*is_ssc_enabled)(const struct intel_dpll_hw_state *dpll_hw_state);
+ };
  
- /**
-- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-- * @lane_count: DP link lane count
-- * @hactive: pixel count of the active period in one scanline of the stream
-- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-- * @bpp_x16: bits per pixel in .4 binary fixed point
-- * @flags: DRM_DP_OVERHEAD_x flags
-- *
-- * Calculate the BW allocation overhead of a DP link stream, depending
-- * on the link's
-- * - @lane_count
-- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-- * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
-- * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
-- * as well as the stream's
-- * - @hactive timing
-- * - @bpp_x16 color depth
-- * - compression mode (@dsc_slice_count != 0)
-- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-- * channel coding efficiency, for that see
-- * @drm_dp_link_bw_channel_coding_efficiency().
-+ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the part of the BW allocation overhead of a DP link stream which
-+ * only depends on the link's
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * and not on the stream's timings, that is the overhead excluding the one
-+ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
-+ * is useful if the symbol alignment is accounted for in another way, for
-+ * instance by the stream's effective bpp.
-  *
-  * Returns the overhead as 100% + overhead% in 1ppm units.
-  */
--int drm_dp_bw_overhead(int lane_count, int hactive,
--		       int dsc_slice_count,
--		       int bpp_x16, unsigned long flags)
-+int drm_dp_bw_margin_overhead(unsigned long flags)
- {
--	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
--	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
- 	u32 overhead = 1000000;
--	int symbol_cycles;
--
--	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
--		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
--			      lane_count, hactive,
--			      FXP_Q4_ARGS(bpp_x16));
--		return 0;
--	}
+ static void
+@@ -4726,6 +4727,11 @@ static bool xe3plpd_compare_hw_state(const struct intel_dpll_hw_state *_a,
+ 	return intel_lt_phy_pll_compare_hw_state(a, b);
+ }
  
- 	/*
- 	 * DP Standard v2.1 2.6.4.1
-@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
- 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
- 		(flags & DRM_DP_BW_OVERHEAD_FEC));
- 
-+	return overhead;
-+}
-+EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
-+
-+/**
-+ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-+ * @lane_count: DP link lane count
-+ * @hactive: pixel count of the active period in one scanline of the stream
-+ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-+ * @bpp_x16: bits per pixel in .4 binary fixed point
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the BW allocation overhead of a DP link stream, depending
-+ * on the link's
-+ * - @lane_count
-+ * - SST/MST mode (@flags / %DRM_DP_BW_OVERHEAD_MST)
-+ * - symbol size (@flags / %DRM_DP_BW_OVERHEAD_UHBR)
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * as well as the stream's
-+ * - @hactive timing
-+ * - @bpp_x16 color depth
-+ * - compression mode (@dsc_slice_count != 0)
-+ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-+ * channel coding efficiency, for that see
-+ * @drm_dp_link_bw_channel_coding_efficiency().
-+ *
-+ * Returns the overhead as 100% + overhead% in 1ppm units.
-+ */
-+int drm_dp_bw_overhead(int lane_count, int hactive,
-+		       int dsc_slice_count,
-+		       int bpp_x16, unsigned long flags)
++static bool xe3plpd_is_ssc_enabled(const struct intel_dpll_hw_state *dpll_hw_state)
 +{
-+	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
-+	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
-+	u32 overhead;
-+	int symbol_cycles;
++	return dpll_hw_state->ltpll.ssc_enabled;
++}
 +
-+	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
-+		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
-+			      FXP_Q4_FMT "\n",
-+			      lane_count, hactive,
-+			      FXP_Q4_ARGS(bpp_x16));
-+		return 0;
-+	}
-+
-+	overhead = drm_dp_bw_margin_overhead(flags);
-+
- 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
- 						  dsc_slice_count,
- 						  bpp_x16, symbol_size,
-diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
-index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
---- a/include/drm/display/drm_dp_helper.h
-+++ b/include/drm/display/drm_dp_helper.h
-@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
- #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
- #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
+ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
+ 	.dpll_info = xe3plpd_plls,
+ 	.compute_dplls = xe3plpd_compute_dplls,
+@@ -4735,6 +4741,7 @@ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
+ 	.update_ref_clks = icl_update_dpll_ref_clks,
+ 	.dump_hw_state = xe3plpd_dump_hw_state,
+ 	.compare_hw_state = xe3plpd_compare_hw_state,
++	.is_ssc_enabled = xe3plpd_is_ssc_enabled,
+ };
  
-+int drm_dp_bw_margin_overhead(unsigned long flags);
- int drm_dp_bw_overhead(int lane_count, int hactive,
- 		       int dsc_slice_count,
- 		       int bpp_x16, unsigned long flags);
+ enum intel_dpll_id dg2_port_to_pll_id(enum port port)
+@@ -5107,6 +5114,26 @@ void intel_dpll_release(struct intel_atomic_state *state,
+ 	dpll_mgr->put_dplls(state, crtc);
+ }
+ 
++/**
++ * intel_dpll_hw_state_ssc_enabled - check if a DPLL state has SSC enabled
++ * @display: intel_display device
++ * @dpll_hw_state: the DPLL state to check
++ *
++ * Returns:
++ * True if the DPLL state is for a DPLL with spread spectrum clocking enabled,
++ * false otherwise, or if this isn't tracked for the platform's DPLLs.
++ */
++bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
++				     const struct intel_dpll_hw_state *dpll_hw_state)
++{
++	const struct intel_dpll_mgr *dpll_mgr = display->dpll.mgr;
++
++	if (drm_WARN_ON_ONCE(display->drm, !dpll_mgr || !dpll_mgr->is_ssc_enabled))
++		return false;
++
++	return dpll_mgr->is_ssc_enabled(dpll_hw_state);
++}
++
+ /**
+  * intel_dpll_update_active - update the active DPLL for a CRTC/encoder
+  * @state: atomic state
+diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
+index f4b84733a58c420491e29313cc1265a9ceaea2f8..6a1d7786f07ef41bdd9bd70f554632e6ceafb7ec 100644
+--- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
++++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
+@@ -463,6 +463,8 @@ void intel_dpll_update_ref_clks(struct intel_display *display);
+ void intel_dpll_readout_hw_state(struct intel_display *display);
+ void intel_dpll_sanitize_state(struct intel_display *display);
+ 
++bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
++				     const struct intel_dpll_hw_state *dpll_hw_state);
+ void intel_dpll_dump_hw_state(struct intel_display *display,
+ 			      struct drm_printer *p,
+ 			      const struct intel_dpll_hw_state *dpll_hw_state);
 
 -- 
 2.25.1
