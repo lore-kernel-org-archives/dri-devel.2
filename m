@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12716606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBB6606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPRMFf0D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZZqdsv7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 69F6E10E40C;
-	Thu, 24 Dec 2026 08:47:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E35110E9FE;
+	Thu, 24 Dec 2026 08:48:01 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5A7310E670
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 592A210E548
  for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:47:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A615144D10;
+ by sea.source.kernel.org (Postfix) with ESMTP id 4176844706;
  Thu, 24 Dec 2026 08:47:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1798102062;
- b=YH4f0+tB3ztKVk7Po8sXOgnavZldnmUTKg1tFE+7RuV/XliKwnqDik87EJ3S02jzEidw
- VGkekqB+0K8g7Ymfm+pwb73d6EqpztdR3dlqNWuTZX8QsKGztSM3HCP+yfV7+mwsRqbM9
- 7fgL7Znt17aEYlEUAxzXFL+/Ss0ywjCe9hSFyFTKX/HnJZH03xQwn/73HVvTIkGzLRV6o
- 53kwf/aIIi5KGWrkpB75YpD+EvghHhsV3c8pKVz8lTHxczFtr1b+vMi1FGfMGmyGOp2J9
- lV28m9kG91oJT9qNkGRhQUZIfFBDf0UCdAjxjOJWGmbVKXkQ8CA7FiW+WQw0XSwxEIA==
+ b=VLJc+IU4DEVw5UV2TiHhjJfmn4YTm1MukqeRGHzgPigPrW8PWiUZ+vPu4YDca6r3s24t
+ HwNX4jhVZgYwj/8JGkjE8SDFzt8RVK3yjsDwlfINRfU8ruaEP1I8eeLXky4OAciirxcp4
+ ovlNSVtZ+i3uKTzsahbszNO4Yx7vdDUgxdwMcbgdjyl8Gq+pfBa+vgCRP6S2ixZkbyhWj
+ x9CRvjYMXqbbZ4ROfs/skm7brOa61t2CWi6Z9F3/LfvBhajbBk16SL735lQYkHTe5PCsI
+ r6S7JdeJ/OU/7RjLHOxBjsgqhbr1jLVrpj8kS2idjW2oFIC/3LaFYCNM69c2TBwDb4Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1798102062;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=HgzimrTNDhHew4FtjC5mvsiiTyKDztZBDH5CP1unrws=;
- b=s7KcEWYT9EaWyCeYNutF8PwPQbnxgoQSL0XHdTgprpe3K2NvYUIvxvMZBb2XZkQMMMSF
- gbtvSfhalxxuNRKEdH1f3UKHraHJnNK5xU13UbhAp/7wqBQq96HLKZAW2hMr1JZ6cZJ4/
- QLZ9Zr1FzJ2I+0/UzEWbwoCb9eGFEe30mXZHR9Ip2/JRuGeh2fuqCoT6HNECGvCOxrrK1
- SdjCbfMfMqtPUzExJFMAW5RrRG+yN2yfm15zIg6tWxXofd17rH4N1Bjx60lS6p81scj1t
- Xu55olBVEXd4KL75qI6y8IElIn8b0bpBHA+9jnrLXLkPCM50VfwkGQiweP4Dz/WOp0g==
+ bh=Ce46ybprI6apgHMJiqi3aHjB+tkGIeTC8OBwOK6jWhk=;
+ b=h93Va4IoWMpgNlb2KYKRRWe6Bnmxl0MIcRTWZwnB7IchWTvDMUCsa6SYN7Nbdl6AyrA0
+ G15NtbA2VRbrMDAWwilsyTeelnaK8x3uUUMivdnLZCwp0N0BIMJchZtj1Hfe0Qmfd0J+1
+ xvVi57C5A4HfiW+iYIzAwFg0K+4F45Wma/+yw0is3J3Ym560SZVDV0vRq3d0lHjcfA5s9
+ uvt3elmrK79gFnkCny+9TO+dCJRs7WRMM+QfMw8Cx1gs5GhN+KrV9jhDaDs1px1jQXX1r
+ l5ZiiK4Khdk/gHZEmHH73oZnDlX3su2KrE6nEMm9ob/mbZiPpFiv8dlP1fS8JfWJpEA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B55371F000DD;
+ by smtp.kernel.org (Postfix) with ESMTPS id 77F7A1F000DA;
  Thu, 24 Dec 2026 08:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1798102062;
- bh=HgzimrTNDhHew4FtjC5mvsiiTyKDztZBDH5CP1unrws=;
+ bh=Ce46ybprI6apgHMJiqi3aHjB+tkGIeTC8OBwOK6jWhk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=NPRMFf0DigDtUuD2qn1XHE942pJZql1vcyZUtS8UpRPuHy948j/Qaqlv7V+0SIEw+
- Z1T9efG1WyGAxdlB7hRLptC6r76zV66JOjFRv87QNImdmXSySz1CPOJJGUs1x5IdID
- wGC787tUY2BvJ+ht1q5yF65a/MFS7vlMap7F9ANj03veS+oEa13vLadOlarK7fzkJQ
- BWRo7FnSzK2DAHTnR1DcC745NVjc/9ndmifhbcW5Q2RZk5bM9FdWW+gJEGoBh3+B+h
- ZDeEpnWPywgPUhXCprY8qVtA2QYkeEKEXNYV467gO1yjPQtIEX7WTpbiB/NcqlEfVn
- Aql80LjqVKy9w==
+ b=lZZqdsv7CPWiY21AfiYGlpckY84aOW/Ln6tIBFWLJKJwF5SNskBeWUdHruWqbFgbQ
+ SKgfTZNYvp6JI6lChoxXmrBI4S5V8w7RsELn9skaNm6gWa1JqIRpD4aJo9kxuMBzeK
+ 8A1hOc1jBzWgz8BHc1wqE47AmDWuz5rVkpA0/ag+wetkVmEAeUabqgQ3AZZAFqIHCN
+ FotFAATtL+4NxX9O2RccXIXif4ExIBdGRAA55U5lNdRNUJ162NzB/swuS8+1gxxIMM
+ 150SoBtLMfn6qkG+Y3alEN4ZEtuG/lPFST5eC6GUVkKF5yZkGJ01kLWJi3aI3lWmZW
+ 3kSX2j/4lBo/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3C86757449;
- Thu, 24 Dec 2026 08:47:41 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id F25C857445;
+ Thu, 24 Dec 2026 08:47:40 +0000 (UTC)
 From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Date: Thu, 24 Dec 2026 02:47:21 -0600
-Subject: [PATCH 4/5] drm/panel: himax-hx83112a: Support power sequencing
+Date: Thu, 24 Dec 2026 02:47:20 -0600
+Subject: [PATCH 3/5] drm/panel: himax-hx83112a: Modularize panel config
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-duolite-top-panel-v1-4-a06d7cbf8022@gmail.com>
+Message-Id: <20261224-duolite-top-panel-v1-3-a06d7cbf8022@gmail.com>
 References: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
 In-Reply-To: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -75,11 +75,11 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  Aaron Kling <webgeek1234@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102059; l=5021;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102059; l=3094;
  i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=LFOjgwqZWzLhkw6mDMSfvEITmISSt/AtV6PBcnRF5AY=;
- b=7ecbcXgaWzvoAdZyXD7dyD1FugRg9TlfjAeVOJrfb2Sa3g0cfvCwPME2Ua8lb4XU6e7mrgPZQ
- KbGAr7QuR/zCTbwT8neT8rLFiJk6VM7rRW/abbcpOryJWRrsLdDwiC8
+ bh=WUL63EdOk0+LA4bAIar2l36DW3MZJIeapbFYN2vkFqg=;
+ b=84Ot5/uzMplsxpiWHTcgDqorsQeuzVDGCqA7BS0Xjh/IVR4w7VhlpveG22Zd7EAdKwA18uea4
+ cqqvqeDXbZwCUMffnCOpeyvRFi2akC3b0n7JH9smmh5E9sUu7IzRFYC
 X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
  pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
 X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
@@ -108,159 +108,93 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Aaron Kling <webgeek1234@gmail.com>
 
-Some panels using the ddic are more picky about the power up order.
-Since the existing config had no delays, this sets them all to 0. This
-still does change the regulator enable to be sequential instead of
-parallel.
+The hx83112a is a DDIC, a common chip that is used by multiple panels.
+Prepare the driver for more panels.
 
 Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-himax-hx83112a.c | 66 +++++++++++++++++++++-------
- 1 file changed, 50 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/panel/panel-himax-hx83112a.c | 32 ++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/panel/panel-himax-hx83112a.c b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
-index 619a71da17e6d..61f1c5908b219 100644
+index bcc318b5e79f3..619a71da17e6d 100644
 --- a/drivers/gpu/drm/panel/panel-himax-hx83112a.c
 +++ b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
-@@ -35,10 +35,18 @@
- #define HX83112A_SETTP1		0xe7
- #define HX83112A_UNKNOWN1	0xe9
- 
-+#define HX83112A_VREG_MAX	3
-+
-+struct hx83112a_supply_desc {
-+	const char *name;
-+	unsigned int post_enable_us;
-+	unsigned int post_disable_us;
-+};
-+
- struct hx83112a_panel {
- 	struct drm_panel panel;
- 	struct mipi_dsi_device *dsi;
--	struct regulator_bulk_data supplies[3];
-+	struct regulator_bulk_data supplies[HX83112A_VREG_MAX];
+@@ -41,6 +41,14 @@ struct hx83112a_panel {
+ 	struct regulator_bulk_data supplies[3];
  	struct gpio_desc *reset_gpio;
  	enum drm_panel_orientation orientation;
- 	struct hx83112a_desc *desc;
-@@ -48,6 +56,8 @@ struct hx83112a_desc {
- 	unsigned long mode_flags;
- 
- 	const struct drm_display_mode *mode;
-+	const struct hx83112a_supply_desc *supplies_desc;
-+	unsigned int num_supplies;
- 	int (*init_sequence)(struct mipi_dsi_device *dsi);
++	struct hx83112a_desc *desc;
++};
++
++struct hx83112a_desc {
++	unsigned long mode_flags;
++
++	const struct drm_display_mode *mode;
++	int (*init_sequence)(struct mipi_dsi_device *dsi);
  };
  
-@@ -218,18 +228,30 @@ static int hx83112a_disable(struct drm_panel *panel)
- static int hx83112a_prepare(struct drm_panel *panel)
- {
- 	struct hx83112a_panel *ctx = to_hx83112a_panel(panel);
--	int ret;
-+	int ret, i;
- 
--	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
--	if (ret < 0)
--		return ret;
-+	for (i = 0; i < ctx->desc->num_supplies; i++) {
-+		ret = regulator_enable(ctx->supplies[i].consumer);
-+		if (ret < 0)
-+			goto fail;
-+
-+		fsleep(ctx->desc->supplies_desc[i].post_enable_us);
-+	}
+ static inline struct hx83112a_panel *to_hx83112a_panel(struct drm_panel *panel)
+@@ -218,7 +226,7 @@ static int hx83112a_prepare(struct drm_panel *panel)
  
  	hx83112a_reset(ctx);
  
- 	ret = ctx->desc->init_sequence(ctx->dsi);
+-	ret = hx83112a_on(ctx->dsi);
++	ret = ctx->desc->init_sequence(ctx->dsi);
  	if (ret < 0) {
  		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
--		regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
-+		goto fail;
-+	}
-+
-+	return ret;
-+
-+fail:
-+	while (--i >= 0) {
-+		regulator_disable(ctx->supplies[i].consumer);
-+		fsleep(ctx->desc->supplies_desc[i].post_disable_us);
- 	}
- 
- 	return ret;
-@@ -238,9 +260,14 @@ static int hx83112a_prepare(struct drm_panel *panel)
- static int hx83112a_unprepare(struct drm_panel *panel)
- {
- 	struct hx83112a_panel *ctx = to_hx83112a_panel(panel);
-+	int i;
- 
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
--	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
-+
-+	for (i = ctx->desc->num_supplies - 1; i >= 0; i--) {
-+		regulator_disable(ctx->supplies[i].consumer);
-+		fsleep(ctx->desc->supplies_desc[i].post_disable_us);
-+	}
- 
- 	return 0;
- }
-@@ -260,11 +287,19 @@ static const struct drm_display_mode hx83112a_mode = {
+ 		regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
+@@ -252,10 +260,20 @@ static const struct drm_display_mode hx83112a_mode = {
  	.type = DRM_MODE_TYPE_DRIVER,
  };
  
-+static const struct hx83112a_supply_desc hx83112a_supply_descs[] = {
-+	{ .name = "vdd1",	.post_enable_us = 0,	.post_disable_us = 0	},
-+	{ .name = "vsn",	.post_enable_us = 0,	.post_disable_us = 0	},
-+	{ .name = "vsp",	.post_enable_us = 0,	.post_disable_us = 0	},
++static struct hx83112a_desc hx83112a_panel_desc = {
++	.mode = &hx83112a_mode,
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_MODE_VIDEO_HSE |
++		      MIPI_DSI_CLOCK_NON_CONTINUOUS,
++	.init_sequence = hx83112a_on,
 +};
 +
- static struct hx83112a_desc hx83112a_panel_desc = {
- 	.mode = &hx83112a_mode,
- 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
- 		      MIPI_DSI_MODE_VIDEO_HSE |
- 		      MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.supplies_desc = hx83112a_supply_descs,
-+	.num_supplies = ARRAY_SIZE(hx83112a_supply_descs),
- 	.init_sequence = hx83112a_on,
- };
- 
-@@ -295,7 +330,7 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
+ static int hx83112a_get_modes(struct drm_panel *panel,
+ 				  struct drm_connector *connector)
  {
- 	struct device *dev = &dsi->dev;
- 	struct hx83112a_panel *ctx;
--	int ret;
-+	int ret, i;
+-	return drm_connector_helper_get_modes_fixed(connector, &hx83112a_mode);
++	struct hx83112a_panel *ctx = to_hx83112a_panel(panel);
++
++	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->mode);
+ }
  
- 	ctx = devm_drm_panel_alloc(dev, struct hx83112a_panel, panel,
- 				   &hx83112a_panel_funcs,
-@@ -303,10 +338,13 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
+ static enum drm_panel_orientation hx83112a_get_orientation(struct drm_panel *panel)
+@@ -298,14 +316,16 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+ 				     "Failed to get reset-gpios\n");
  
--	ctx->supplies[0].supply = "vdd1";
--	ctx->supplies[1].supply = "vsn";
--	ctx->supplies[2].supply = "vsp";
--	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ctx->supplies),
 +	ctx->desc = (struct hx83112a_desc *)of_device_get_match_data(dev);
 +	if (!ctx->desc)
 +		return -ENODEV;
 +
-+	for (i = 0; i < ctx->desc->num_supplies; i++)
-+		ctx->supplies[i].supply = ctx->desc->supplies_desc[i].name;
-+	ret = devm_regulator_bulk_get(dev, ctx->desc->num_supplies,
- 				      ctx->supplies);
- 	if (ret < 0)
- 		return dev_err_probe(dev, ret, "Failed to get regulators\n");
-@@ -316,10 +354,6 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
- 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
- 				     "Failed to get reset-gpios\n");
- 
--	ctx->desc = (struct hx83112a_desc *)of_device_get_match_data(dev);
--	if (!ctx->desc)
--		return -ENODEV;
--
  	ctx->dsi = dsi;
  	mipi_dsi_set_drvdata(dsi, ctx);
  
+ 	dsi->lanes = 4;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+-	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
+-			  MIPI_DSI_MODE_VIDEO_HSE |
+-			  MIPI_DSI_CLOCK_NON_CONTINUOUS;
++	dsi->mode_flags = ctx->desc->mode_flags;
+ 
+ 	ctx->panel.prepare_prev_first = true;
+ 
+@@ -331,7 +351,7 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
+ }
+ 
+ static const struct of_device_id hx83112a_of_match[] = {
+-	{ .compatible = "djn,9a-3r063-1102b" },
++	{ .compatible = "djn,9a-3r063-1102b", .data = &hx83112a_panel_desc },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, hx83112a_of_match);
 
 -- 
 2.56.1
