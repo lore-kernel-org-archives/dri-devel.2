@@ -2,88 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC16E606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45D3606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OcCFbnsl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1zkDfYM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3441710F3A2;
-	Fri, 25 Dec 2026 09:35:43 +0000 (UTC)
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
- [209.85.215.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52D1E10E11E
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 07:22:36 +0000 (UTC)
-Received: by mail-pg1-f170.google.com with SMTP id
- 41be03b00d2f7-ce14e1622d4so1099218a12.1
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 23:22:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798096956; cv=none;
- d=google.com; s=arc-20260327;
- b=sa+KvWBd9DyLpBLbvuZOtp+369oeeS9SD2yg0tEcnLHSdBO5uIwWgKcAH/QeWFQbvi
- KJnhagHScfImkuSL/DefsDz2wcE53de1kTX7kzRHwbITPP+EFnBH3egmZoSkrHZjjsNy
- Xp2Pvl5WXmi85UtlEHwQXcQexuGKiojIAwW3Zw3jtfOD0Dtc+U9XBCrepyxgdRgXcFaz
- aNXuF2qc/bQyZT6fOT+UqQGngHZddiI8X0nUrq7gjG7QC52H1CIdpv4biGBLIXrwmM39
- /vHDYwcKvKJUVl8Dvv+/7/e0IjiN5nxHfOTrBiOqg6K9N6Ot8DEOlYsy2XnsozpbYwNy
- xjPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=Ph2z+PFbHPMZYS9LFWaAhGI9yKdyRowo8V3j6d50pCY=;
- fh=kwu0bQc2k/sF6FvHie0vfJxs+rxs9g/dLazXi+ArNsI=;
- b=V3kGWnWcLV4pqJ2Yk3KaD3fW1ejUMQiWZmtzuV7bvvk7rQmzM3+O5dovLEN6M8XqRd
- Ail4UZTaYktnsV5tfl2dOLwG9T4NO7KAwB07ePTsWezIBSZAzQhAS5ZcMfYQ4PJnM+XV
- ttfNnttAlP0h7T5bL7eRc99kLUxCC9jiEEoS2QMim7ulMkoUc+GWkzRC2UodnEBCU5CC
- Pw1hBiP9ZBDzrKXL6XH8t3JbtQH3bFgppLgnvrs9RkbcQ96EikazMTtquJzbGCrmI0UL
- 9vpnOh05czmoAdvKRf9kBCK24lR6Kxm5pBM/L/apzJy6TJI3Df2M0yXSUoQMAZ8vF+qH
- ec2w==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2E2110F3A6;
+	Fri, 25 Dec 2026 09:35:50 +0000 (UTC)
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
+ [209.85.128.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1AC5F10E4C3
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 12:21:25 +0000 (UTC)
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bd84544573so20370905e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 04:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798096956; x=1798701756; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ph2z+PFbHPMZYS9LFWaAhGI9yKdyRowo8V3j6d50pCY=;
- b=OcCFbnslYs92TEl0+c91t7rN1t1MvGZdp9onfvknsIgwTB8rKHnkKSQiJf4RDIXhAC
- DKGtzqzhGfQIOuilhs1ftnnsuR0Zk66lirrErhcWGUOr7LpZkdrIl+DJUz0iuaY0gH1t
- mrBV7OnDSCGdd82TklQXRbf8v/ohHdn27DIkoAwoq7z7J4VdX2FvNjzyD5YJDz/ihgnh
- 2IHYHwp3DEFi2rj/PmtlqPt2YN0dX4GcwEkyKh5V+gK2XpSrOOfRqSrt5bcp2OHmu/nT
- jzV84BTO+pUXvW2GkLxwp7sl06NsJbqqpbrrs3UJ403qgrtOGaa2E0xDvdmllL8UGWTK
- UN1g==
+ d=gmail.com; s=20260707; t=1798114883; x=1798719683; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
+ b=k1zkDfYMijEfKszY1bEUGQjz7lHJsr3jx/deVv2Xco7tv1T5w7t4mpuUfr6vjR3pMl
+ w6Ozc1jC1jPaTbRujEmUpssNu+qpIzhA0P4ACgaNLdRZyCket6J3m87rVhvfzRcqN5kD
+ l+MvI12HZjlcpeFtYW0igKvNExi/KISmGLoRAfa44QhARv3rOk7UDsDLLzBeHrZ+yakr
+ +OnZF+cQGfvmw/iMRzrGhMlufu2Gj6L2bs67I/rLdw8kq80ifOoi8Ei+Qp6kOyDwaN/S
+ QW/vdf/HODZaipN0v+UONrz4CAwnWrohNnkU9Oo1jJARF4Ww/b+dslUGXtIrhmGOzwEG
+ ooaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798096956; x=1798701756;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Ph2z+PFbHPMZYS9LFWaAhGI9yKdyRowo8V3j6d50pCY=;
- b=s195rQ50pjc6Jh1ahfLXrNqBbhBfkhPQ+JckzO3IqTIwilMImcFJfcRlElGM416NWK
- lBL+d/y6c6lt0cgCxMwQVe7xNhMUrczTn5bz7c1yYZ1DFi5yTAEUWwsB4u9W97KM5Xhe
- 78tWNs01oAewdUBq/QpJh91aCkDomwMK+6DWMd+55BLUR0Q0ITYUgZ8/wNhgvvcpK5/+
- hMAG+xMSASRw1DsXcqvo6RZyVKtYfgMzIdfSov4cKZxNA4g46oCFKd42bD0CKiGZ7jU2
- atWfqDmdsKaTrbFS97/L7GZrmH+T+doMxtOqEZNR9AECtkL5z9a3fwA6eP+fTo34HweV
- XnKA==
-X-Gm-Message-State: AB4q+uFar3NKGYsw9i0wkXV8YGW6T5hZSqQK2/3Z4wPtnNDQjcAjI3b/
- 33suW+C673YMfbzQgpCoRKl/xRwFGZdMCT79VagZKD4as4KIE7/W2O/72C8HMLz74Ka4eYCQTlw
- hC+7Zs4AGKhtyNf4IzisFZfgQsxT23XbBAGzrWyLE53ZWI6E=
-X-Gm-Gg: AZFdTZcVpWdzydD5iBZIysBuffdkIjeigMXmqsthKmMV8zqTULwptGmJ2u1hXjuLh+o
- Du9LrSHNk/c2MFfs9P00tpgy6B3dX5ZN53Pfp3v0ya1fRrPwGtS77IN9x5mbjYljiGVzB0oFZGX
- a87co4n5I7PKPpqSxWj4jyXj+eDsTf3jezppb7PjMBTafOiE98i8p0ADzxIBWl9Fa2rNW06pNMW
- 8XSumNVh9ivFgyiVTgoRbbjl7uAMuimZeJPskJ7ai9uJJQM/tj3/77Njwa9mPdJHl1e0Xy5fnCF
- HWQrTsactlx7vf412Ohvxka15s5QokedRX3+y6O2MSskfeSQm4LAxaoeu9e4Vs15VzBgJQR6w9y
- qm0DsJ3b9MrxIragLOz8MKILE4p+L/CFdTnW51bVn6+Ruz3ql7Sl56cXCIr9yAwKJJV3lvht7lm
- TeQh2GI3pRVytczxb9
-X-Received: by 2002:a17:90b:4cc4:b0:3bb:7615:16ad with SMTP id
- 98e67ed59e1d1-3bbbb7c3c37mr6993501a91.38.1798096955424; Wed, 23 Dec 2026
- 23:22:35 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798114883; x=1798719683;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
+ b=ol8Bsk2JioiOatL7mkpnaCRKixxSUuHBvrgdcx4N5GgNLbJXAtanmvE03Vt5Y5NGZP
+ aRBIezZxz44LMf/kZYggoFY62fe2zHYbGUW2mhoKx2qj+v6lOZrAP5jbHOVod/ENJr9m
+ 4B/nyvED96NavS/OgYFg2s5G97TgFjuA7oq6ShFmX4wAV9OMBbBJcDW/MeP09Gz2koFF
+ o9sqDApFOi7RZz+apg8lGr+X28HYiR8eg+07uwRHS1iGuuhU7PMlyvyE8WSc01kIjtjl
+ iuv96vhN+x1E7DNZBRYlx0cyZrbrxtVYuQHooiKlCWdyGP5DCQWJ49loorbWROdoRIr6
+ VKWg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFqyJCIpujXVOKrlyg+JT40BfmnhvtKOR5aKHAuweYQtNvquGsG7Szf2VCWg8GkeYhuAVUPc9MM/ME=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEC4CnEt5qliPaSZKgPeHdfzhfldN4ZFtj1q+yUhe7mI+Y+Jh5w
+ /M+FKwRzEdVeas7Mrwfhi0DEYse/WNuKE2XLkPA/WYDcqWm8MwFTaF3H
+X-Gm-Gg: AZFdTZerZ49mgmGofBFfJhAs27X6T72Lwk5pfk6MSNYHaUOjGVHJJCDX/7N8ocHRyrE
+ 2YCTGRxAi7YaioKjdxpU49NGRwzHuRQeN7Uo40SVlxaMoU66ZrU8Wcr7s6Zxp9nc9u/6Uk+ynDd
+ lnNzNb3kKZ0ZFwLxZhN/RwibUlZPy1q/zDCuI/a+ke3utuib5678VhXtzZcPOLogLh8nQPafGAD
+ HMHmSLTfKZx3vqP4SdLsBrUT6lSOgEtzVHfbNw9UWMCtrXfOLFewXlZyrTOibXiYHRaALhEoJov
+ mlILG3GK3nq0P5KRCjt0S+zB965AZRA86PNlbm56VsqzRuDfIbsY3EvKsYzEioIbNhC60FJUtc3
+ gjVix68rvv/UvSK86WJoxzFLvtKSJQo/NYci/RcF9iiKQLNih3f2/5xqiBYUIdpEmaLuCvfoC27
+ umWOJnuXIp1IN5RVIW2euDRoCGHEGyULCeDULMsfAnKfJCDukLoHXrQI6kueLbZeKbFPHfgR+pm
+ DYXNQuQLUp7v6ztzKzQjKbAeo9pNc8bVYTZfryqdstI49uHuXLprBrr1/KBeRJz6o/Fj0fkwoJG
+ XmI9UEUzuj0ohSAq6i0mBPpsKsrMsHNCNy//oEIrRjgi4cl90SuW3caTItr6BhR3WxW1m/RNiO6
+ ZU1T0zYKC66m1l8KR6eKLucjoSNOCqVgQ
+X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id
+ 5b1f17b1804b1-4bdcf896660mr142530455e9.15.1798114883030; 
+ Thu, 24 Dec 2026 04:21:23 -0800 (PST)
+Received: from lorenzcoder.home (217-149-162-234.nat.highway.telekom.at.
+ [217.149.162.234]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efae474099sm30522371f8f.1.2026.12.24.04.21.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 04:21:22 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Anitha Chrisanthus <anitha.chrisanthus@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] drm/kmb: convert to drm_mode_config_helper_suspend/resume()
+Date: Thu, 24 Dec 2026 13:21:19 +0100
+Message-ID: <20261224122119.112309-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: kittener White <xkittener@gmail.com>
-Date: Thu, 24 Dec 2026 15:22:23 +0800
-X-Gm-Features: Aa3M54rx16P6Sd98W6ToW1ysxmaZTER5aItp50f4OWArBEOXAWKjkqw8OzlfQbI
-Message-ID: <CA+cu=Hnm8vJbUeEW+U1PzYzz4mV4VaWQ2Oen9OEG6=ZJnXVR7A@mail.gmail.com>
-Subject: [BUG] drm/amdkfd: resume prefix reaches !peer_pdd warnings in
- map/unmap TLB flush loops
-To: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: multipart/alternative; boundary="0000000000004cc1de06635c1235"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,137 +87,89 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000004cc1de06635c1235
-Content-Type: text/plain; charset="UTF-8"
+Use drm_mode_config_helper_suspend() and
 
-Reporter: Kaiyu Xie
+drm_mode_config_helper_resume() instead of open-coding
 
-Affected versions:
-- Reproduced on Linux 7.0.14-amd-kcov-kasan, based on mainline Linux 7.0.14.
-- Source inspection of Linux v7.4 shows the same WARN_ON_ONCE(!peer_pdd)
-post-sync lookups in both functions.
-- v7.4 has not yet been runtime-tested with the reproducer.
-- Hardware used for the 7.0.14 test: AMD Radeon AI PRO R9700, gfx1201.
+suspend/resume with drm_atomic_helper_suspend/resume() and
 
-Summary:
-The map and unmap ioctls use args->n_success as the starting index for
-their validation/mapping loops, but their post-sync TLB-flush loops restart
-at index zero. With n_success == n_devices, the first loop is skipped while
-the second loop processes a user-supplied device ID that was never
-validated by the first loop.
+drm_kms_helper_poll_disable/enable(), and remove the now
 
-An invalid ID in this resume prefix produces WARN_ON_ONCE(!peer_pdd) in
-both:
-- kfd_ioctl_map_memory_to_gpu()
-- kfd_ioctl_unmap_memory_from_gpu()
+unused state field from struct kmb_drm_private.
 
-These are two call sites of the same loop-bound/index-validation issue and
-are therefore reported together.
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+---
+ drivers/gpu/drm/kmb/kmb_drv.c | 20 ++++----------------
+ drivers/gpu/drm/kmb/kmb_drv.h |  1 -
+ 2 files changed, 4 insertions(+), 17 deletions(-)
 
-Relevant control flow:
-    for (i = args->n_success; i < args->n_devices; i++) {
-        peer_pdd = kfd_process_device_data_by_id(p, devices_arr[i]);
-        if (!peer_pdd)
-            ... return error ...
-        ...
-    }
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.c b/drivers/gpu/drm/kmb/kmb_drv.c
+index 7c2eb1152f..c62062fd66 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.c
++++ b/drivers/gpu/drm/kmb/kmb_drv.c
+@@ -19,6 +19,7 @@
+ #include <drm/drm_fbdev_dma.h>
+ #include <drm/drm_gem_dma_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_modeset_helper.h>
+ #include <drm/drm_module.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+@@ -591,31 +592,18 @@ MODULE_DEVICE_TABLE(of, kmb_of_match);
+ static int __maybe_unused kmb_pm_suspend(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = to_kmb(drm);
+-
+-	drm_kms_helper_poll_disable(drm);
+-
+-	kmb->state = drm_atomic_helper_suspend(drm);
+-	if (IS_ERR(kmb->state)) {
+-		drm_kms_helper_poll_enable(drm);
+-		return PTR_ERR(kmb->state);
+-	}
+ 
+-	return 0;
++	return drm_mode_config_helper_suspend(drm);
+ }
+ 
+ static int __maybe_unused kmb_pm_resume(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = drm ? to_kmb(drm) : NULL;
+ 
+-	if (!kmb)
++	if (!drm)
+ 		return 0;
+ 
+-	drm_atomic_helper_resume(drm, kmb->state);
+-	drm_kms_helper_poll_enable(drm);
+-
+-	return 0;
++	return drm_mode_config_helper_resume(drm);
+ }
+ 
+ static SIMPLE_DEV_PM_OPS(kmb_pm_ops, kmb_pm_suspend, kmb_pm_resume);
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.h b/drivers/gpu/drm/kmb/kmb_drv.h
+index 52ec4c2369..1ef38e3734 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.h
++++ b/drivers/gpu/drm/kmb/kmb_drv.h
+@@ -52,7 +52,6 @@ struct kmb_drm_private {
+ 	struct kmb_clock		kmb_clk;
+ 	struct drm_crtc			crtc;
+ 	struct kmb_plane		*plane;
+-	struct drm_atomic_commit		*state;
+ 	spinlock_t			irq_lock;
+ 	int				irq_lcd;
+ 	int				sys_clk_mhz;
+-- 
+2.53.0
 
-    ...
-
-    for (i = 0; i < args->n_devices; i++) {
-        peer_pdd = kfd_process_device_data_by_id(p, devices_arr[i]);
-        if (WARN_ON_ONCE(!peer_pdd))
-            continue;
-        ...
-    }
-
-Observed traces on 7.0.14:
-    WARNING: .../amdkfd/kfd_chardev.c:1361 at
-kfd_ioctl_map_memory_to_gpu+0x9aa/0xc70 [amdgpu]
-
-and:
-
-    WARNING: .../amdkfd/kfd_chardev.c:1455 at
-kfd_ioctl_unmap_memory_from_gpu+0x87e/0xaa0 [amdgpu]
-
-Expected behavior:
-Every device ID consumed by the post-sync loop should have passed the same
-validation as IDs consumed by the initial loop, or the resume prefix should
-be handled without treating an invalid userspace-supplied state as a kernel
-invariant violation.
-
-Actual behavior:
-A user-controlled resume state allows an unvalidated ID to reach
-WARN_ON_ONCE(!peer_pdd).
-
-Impact:
-The demonstrated impact is a kernel warning. Configurations with
-panic_on_warn=1 can turn this into a denial of service. No memory
-corruption or privilege escalation has been demonstrated.
-
-Suggested fix direction:
-Make validation and consumption use consistent index ranges, or explicitly
-validate the resume prefix before entering the post-sync loop. Please also
-cover both map and unmap with a regression test using n_success ==
-n_devices and an invalid ID.
-
-Reproducer:
-Small fixed-parameter C reproducers for both call sites are available and
-can be shared with maintainers on request. They are not included in this
-public posting.
-
---0000000000004cc1de06635c1235
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Reporter: Kaiyu Xie<br><br>Affected versions:<br>- Reprodu=
-ced on Linux 7.0.14-amd-kcov-kasan, based on mainline Linux 7.0.14.<br>- So=
-urce inspection of Linux v7.4 shows the same WARN_ON_ONCE(!peer_pdd) post-s=
-ync lookups in both functions.<br>- v7.4 has not yet been runtime-tested wi=
-th the reproducer.<br>- Hardware used for the 7.0.14 test: AMD Radeon AI PR=
-O R9700, gfx1201.<br><br>Summary:<br>The map and unmap ioctls use args-&gt;=
-n_success as the starting index for their validation/mapping loops, but the=
-ir post-sync TLB-flush loops restart at index zero. With n_success =3D=3D n=
-_devices, the first loop is skipped while the second loop processes a user-=
-supplied device ID that was never validated by the first loop.<br><br>An in=
-valid ID in this resume prefix produces WARN_ON_ONCE(!peer_pdd) in both:<br=
->- kfd_ioctl_map_memory_to_gpu()<br>- kfd_ioctl_unmap_memory_from_gpu()<br>=
-<br>These are two call sites of the same loop-bound/index-validation issue =
-and are therefore reported together.<br><br>Relevant control flow:<br>=C2=
-=A0 =C2=A0 for (i =3D args-&gt;n_success; i &lt; args-&gt;n_devices; i++) {=
-<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 peer_pdd =3D kfd_process_device_data_by_id(=
-p, devices_arr[i]);<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!peer_pdd)<br>=C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ... return error ...<br>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 ...<br>=C2=A0 =C2=A0 }<br><br>=C2=A0 =C2=A0 ...<br><br>=C2=A0=
- =C2=A0 for (i =3D 0; i &lt; args-&gt;n_devices; i++) {<br>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 peer_pdd =3D kfd_process_device_data_by_id(p, devices_arr[i])=
-;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (WARN_ON_ONCE(!peer_pdd))<br>=C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 ..=
-.<br>=C2=A0 =C2=A0 }<br><br>Observed traces on 7.0.14:<br>=C2=A0 =C2=A0 WAR=
-NING: .../amdkfd/kfd_chardev.c:1361 at kfd_ioctl_map_memory_to_gpu+0x9aa/0x=
-c70 [amdgpu]<br><br>and:<br><br>=C2=A0 =C2=A0 WARNING: .../amdkfd/kfd_chard=
-ev.c:1455 at kfd_ioctl_unmap_memory_from_gpu+0x87e/0xaa0 [amdgpu]<br><br>Ex=
-pected behavior:<br>Every device ID consumed by the post-sync loop should h=
-ave passed the same validation as IDs consumed by the initial loop, or the =
-resume prefix should be handled without treating an invalid userspace-suppl=
-ied state as a kernel invariant violation.<br><br>Actual behavior:<br>A use=
-r-controlled resume state allows an unvalidated ID to reach WARN_ON_ONCE(!p=
-eer_pdd).<br><br>Impact:<br>The demonstrated impact is a kernel warning. Co=
-nfigurations with panic_on_warn=3D1 can turn this into a denial of service.=
- No memory corruption or privilege escalation has been demonstrated.<br><br=
->Suggested fix direction:<br>Make validation and consumption use consistent=
- index ranges, or explicitly validate the resume prefix before entering the=
- post-sync loop. Please also cover both map and unmap with a regression tes=
-t using n_success =3D=3D n_devices and an invalid ID.<br><br>Reproducer:<br=
->Small fixed-parameter C reproducers for both call sites are available and =
-can be shared with maintainers on request. They are not included in this pu=
-blic posting.<br></div>
-
---0000000000004cc1de06635c1235--
