@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C0A606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB21606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:55:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ6zmM5S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lT5TzWHj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2475110E72A;
-	Thu, 24 Dec 2026 08:54:05 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C17F10EB41
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:53:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E92FD10EB41;
+	Thu, 24 Dec 2026 08:55:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FE6110EB41
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:55:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 30EC061B60;
- Thu, 24 Dec 2026 08:53:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F891F000DD;
- Thu, 24 Dec 2026 08:53:56 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DD9BD40A78;
+ Thu, 24 Dec 2026 08:55:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4D91F000D9;
+ Thu, 24 Dec 2026 08:55:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798102436;
- bh=ywDsRM3xkOvx03NAT98PEaMGNTM9G7DBWzw8gE15RNw=;
+ s=k20260515; t=1798102535;
+ bh=CrgZPjWN0fkSBohnnGMlDXU6BlZNHZrdAVucWNuRQJ4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=TJ6zmM5SAvZCpXosYsjHCBdrDpXJt8RtffcxLr9BJuhd+XMAuq4t2KkFO+Px5oUEN
- uGPOi43NOuNb1ZokP200NRvyalBOmVu5tNhgyYfZtPaopsddEi5LD0LbwiFwLHl9pa
- DHXR8sSSFiSAsvg3DYXyrf6svICZPDhhgQc1mvqLmUESJHMEcO1ND2gXG3Cf09ZPp7
- VwfrgKUTTYPhj0nmp/mqmqdBm5g813oFAQI0ixPg9mTA6zJHMGJXpxgmbaUHp6zZXg
- Pevwg4npBm8hzhCvdStGvahXv7HPOc8oP678zfMYF+MFyEZCLkhYSjpeWf/S3K30kG
- trSqLmCnAzfjA==
-Message-ID: <sashiko-outbox-287084@kernel.org>
+ b=lT5TzWHj+VDwCbQNKwSeP4YKyWVZm7G1GlLkkGyApLTVl4sWvTyAnjzzrjDfMrIE6
+ RBWEkmBzCbn40AXo0j+8GxlxRwnbYfjGdAiP9r+M6NxlMYopqOVGorV9YFp17fROEZ
+ GpVZg9inAnVy02mXYZGpSHgNsrfrX0rtIxsZklObe4kJk+516YK5Xg3xj7EV3Mvp7v
+ tCI7usfBmemq2SJiqQdLc2g1bpMz//PwIUZ+KyMv0AmiqmivXky4JBae6GGindFJbw
+ kJ1LuFd9nVZBBaAVjdGFmm7rgfopwA6Mk7419UOm56IadYTKXDh0zhuxnV3v2Y66l7
+ NqnY0plauyZlg==
+Message-ID: <sashiko-outbox-287089@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] drm/panel: himax-hx83112a: Add Retroid Pocket Duo
- Lite Top Panel
+Subject: Re: [PATCH 1/5] dt-bindings: display: himax,hx83112a: Add Retroid
+ Pocket Duo Lite top panel
 To: "Aaron Kling" <webgeek1234@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-duolite-top-panel-v1-5-a06d7cbf8022@gmail.com>
+In-Reply-To: <20261224-duolite-top-panel-v1-1-a06d7cbf8022@gmail.com>
 References: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
- <20261224-duolite-top-panel-v1-5-a06d7cbf8022@gmail.com>
+ <20261224-duolite-top-panel-v1-1-a06d7cbf8022@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 08:53:56 +0000
+Date: Thu, 24 Dec 2026 08:55:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,94 +63,65 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] drm/panel: duplicated gamma LUT payload in
-  retroidpocket_duolite_top_on()
-- [Low] drm/panel: retroidpocket_duolite_panel_top_desc is not declared
-  const
+- [Low] dt-bindings: himax,hx83112a: commit message falsely claims
+  rotation added
+- [Low] dt-bindings: himax,hx83112a: new supplies lack per-panel rules
+  and docs
 --
 
-commit 89e5064f393dba0bc6cb35f44c2a8bb03eb1fe0f
+commit 8041172172d5a06e647901f000736d7f707df3c3
 Author: Aaron Kling <webgeek1234@gmail.com>
 
-drm/panel: himax-hx83112a: Add Retroid Pocket Duo Lite Top Panel
+dt-bindings: display: himax,hx83112a: Add Retroid Pocket Duo Lite top panel
 
-This commit adds support for the 1080x1920 top panel used in the Retroid
-Pocket Duo Lite, including its initialization sequence, display mode, power
-supply sequence, and device tree match entry.
+This commit adds the retroidpocket,duolite-panel-top compatible string and
+three additional supply properties (vci-supply, vdd-supply, and vddio-suppl=
+y)
+to the Himax HX83112A panel binding.
 
-> diff --git a/drivers/gpu/drm/panel/panel-himax-hx83112a.c b/drivers/gpu/d=
-rm/panel/panel-himax-hx83112a.c
-> index 61f1c5908b219..d0f7a160bf484 100644
-> --- a/drivers/gpu/drm/panel/panel-himax-hx83112a.c
-> +++ b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
-
-[ ... ]
-
-> +static int retroidpocket_duolite_top_on(struct mipi_dsi_device *dsi)
-> +{
-
-[ ... ]
-
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x01);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
-> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
-> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
-> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
-> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
-> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
-> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
-> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
-> +				     0x40);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x02);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
-> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
-> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
-> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
-> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
-> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
-> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
-> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
-> +				     0x40);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x03);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
-> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
-> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
-> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
-> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
-> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
-> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
-> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
-> +				     0x40);
+> The panel is rotation 270 degrees to
+> natural, so also add rotation as an allowed property.
 
 [Severity: Low]
-Can this identical 57-byte HX83112A_SETDGCLUT sequence for banks 1, 2, and 3
-be shared in a single static const u8 array?
+Does this sentence match the diff?  The patch does not touch rotation,
+and panel-common.yaml already permits it via allOf and
+unevaluatedProperties: false, so this sentence can be dropped.
 
-Because mipi_dsi_dcs_write_seq_multi() defines a block-local static const
-array at each call site, repeating it three times emits three copies in
-.rodata.  Writing a shared array with mipi_dsi_dcs_write_buffer_multi() over
-banks 1 through 3 avoids the duplication.
+> diff --git a/Documentation/devicetree/bindings/display/panel/himax,hx8311=
+2a.yaml b/Documentation/devicetree/bindings/display/panel/himax,hx83112a.ya=
+ml
+> index 008a94608c424..9036dadd7f64f 100644
+> --- a/Documentation/devicetree/bindings/display/panel/himax,hx83112a.yaml
+> +++ b/Documentation/devicetree/bindings/display/panel/himax,hx83112a.yaml
 
 [ ... ]
 
-> +static struct hx83112a_desc retroidpocket_duolite_panel_top_desc =3D {
-> +	.mode =3D &retroidpocket_duolite_top_mode,
-> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-> +	.supplies_desc =3D retroidpocket_duolite_panel_top_supply_descs,
-> +	.num_supplies =3D ARRAY_SIZE(retroidpocket_duolite_panel_top_supply_des=
-cs),
-> +	.init_sequence =3D retroidpocket_duolite_top_on,
-> +};
+> @@ -33,6 +36,10 @@ properties:
+>    vsp-supply:
+>      description: Negative source voltage rail
+> =20
+> +  vci-supply: true
+> +  vdd-supply: true
+> +  vddio-supply: true
+> +
+>  required:
+>    - compatible
+>    - reg
 
 [Severity: Low]
-Can retroidpocket_duolite_panel_top_desc be declared static const?  Leaving
-it non-const places the descriptor and its init_sequence function pointer in
-writable .data instead of .rodata.
+Should vci-supply, vdd-supply, and vddio-supply be constrained per
+compatible with if/then rules instead of being globally optional?
 
-Making struct hx83112a_desc instances static const and changing ctx->desc to
-const struct hx83112a_desc * would keep the descriptors read-only and remove
-the const-stripping cast on of_device_get_match_data() in hx83112a_probe().
+Commit "drm/panel: himax-hx83112a: Add Retroid Pocket Duo Lite Top Panel"
+unconditionally requests all six supplies for retroidpocket,duolite-panel-t=
+op,
+whereas djn,9a-3r063-1102b only has the original three rails.  Leaving them
+globally optional weakens dtbs_check for both panels.
+
+These three properties also lack descriptions explaining which physical
+rails they represent and how vdd-supply and vddio-supply differ from
+vdd1-supply.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-duolite-to=
-p-panel-v1-0-a06d7cbf8022@gmail.com?part=3D5
+p-panel-v1-0-a06d7cbf8022@gmail.com?part=3D1
