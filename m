@@ -2,150 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3ED606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570F7606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YCCBqISN
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SXke6AdB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E53310E0DE;
-	Thu, 24 Dec 2026 09:41:54 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011069.outbound.protection.outlook.com [52.101.52.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E86D710E0DE
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:41:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B5AC710FE63;
+	Thu, 24 Dec 2026 09:51:36 +0000 (UTC)
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazon11013004.outbound.protection.outlook.com
+ [40.107.162.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2963C10E8DB
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:51:30 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Y89WIFRg1FFwfUcpCapMyWd0IGVgFGCu9K1hiliMk6PlzZS8LkidRTxakxEWPJhpBPk5J+hkVfWOj2iiiKhxwolH/8JKK19/YGeSi53QTtXTkXdAeGis3ZYbxOj3giJFJuwg2D+LMOrbaQ5ilPZr0Di0gLBQJCPEqXGLDmAS5zdq0dkDXsXQv/6/4nSK1oKLODjeSuU3wu5v8DUZizz2ogUiJLFP4LUEqqyra3xay1qazC5G6CyiCLjdA+go1jn1mgEHN2X5WIKnli+2otZxOOBmca1QR1d7rBuWcCzxq5TkfztO1Wh0IYbqi/HaEMGw2sn6fOkx56cr0tNsG7RsEw==
+ b=bXKkCsKXbnFLxjZsxNR0jdaP4uFeVzTGQzlL6cfzLwkUfcPwUjpMKiNSQCmsvSYHu0Em8NiPJWxCcQ7zx5qr6tIdMNwWJwqAgyshAPu0nhDnaRh2Ia5Cxq0DF1yth9l/tySEMBkjP7mI3IPmIj7gBE9V4LsmPXqyJjgSQd3KlkxbGgwf+NJdFbv81zQeDpcRkig/yFQMe+8ZgacTqSLg5JWmp5xe59ukhtEFnaXwxF9zx3Rln91WrZ1uwtjw8IpKCxWuoF3TnDlDlwXOWdPzxs/8vIEmSIf0vdMNRdo+9IZmPWUY38PZbKEB2w+LLD7GwDwT9J+YtYmsknlN6UK8aQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BVnF1FklbaC5UFbk5XuSO1e5sNcR8rqI6puEOOfxvkU=;
- b=FZJ8a/j2rlenTbNTgB5n4wfrZshs1SG5ZOI289uPe16oWsaJTD8rpBv0seB5rC52dGzwPNYvO4BDK+YhafrTsMSQ/Rf0/i5PJ2MRyr2RbusWHPAOlAkZ8duUQLEoWOCGitmJ+mOgDZAM3sXfLJe5EI6F/fvw0Am6geoQtrFCZy7HdN2Imsdavn5+AjhvFAQKrV3B37nMpMt79VVHkAjRZvhAg/FyV3EUCXgLXDiWyjdideLntMhcYNdJENaTSsH7JnJwejdxlX7ImTcXnZb7DwfW5vxxtHdK58BYTYrQ7CsPw9lMaZ4ftPvZdbt+NyRQ2JznOVZc09iq/6s4BUzuqA==
+ bh=VEyVTUGFnmZpa7XVk2rBwMexTXagm1XBVZ8Bqh9Z+tA=;
+ b=A+4LF02IB/k0qia1piY9q9juTsT3qWXcBUBG+Oevgy0M4/dXwVT1NvdDwOHkFgjkpfVZZTCDSYgW2x9ed3Cp77jt99Q8jeO5ooo3w6ox17lEGHy5jPTfEfLydfk6TWu1+FpEGi1yhuNkxihSWeHZXXGswPrmJfCfNZZyL+LkbD5D6Q5lY6EZZ1C7NZmIgFipuS10LUC+qUCyyej2IrWKeiHIC2cuw1UEymUkz1/l9XFdVrL4wKqu9c/khzf2nNzwypTyLBo7bEIaZI3PQifl9eK2sF45NtiEcJtUYSIF7Py225ttjLA0l3BXDfyoeW8gpJyYa5ftA6SDMYPGUZLcTg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BVnF1FklbaC5UFbk5XuSO1e5sNcR8rqI6puEOOfxvkU=;
- b=YCCBqISNMB1Bndp4YsDD2JFgt1hurn7HDvefdp8JB6bWvz45kA+q9Kj2Tu26gqbvcSx6TJASCJtYkRKHk7AK2hzNgb3x7/mZIGpPuxrk4Yr4lE4gpYSpp4znkcltGVWZkI4qzfAtMSUtn1BB2tSuSbrRy2t6mxv3IrFRaDVPl28=
+ bh=VEyVTUGFnmZpa7XVk2rBwMexTXagm1XBVZ8Bqh9Z+tA=;
+ b=SXke6AdBtQuT2D0/sROmGx7GoxNkOjAHIoE4uo90So47dGbxdDGmHHF7jai+L/ngk7Mfq04kMGTt6IRHaPWq7yAFUPBQ/MCeafaty8dmG6IZSIzAwYGBJPGko34MSlyLrxwWZseEZg+XmSwCPDAAu5ZaaCvOWmlHhtcAv+dGebj/UEycftaykq1b1VjOMGrKnKI3Ij1a0XJSwju+6OcTOI0pq5f+5MQum+fM/FeBK8qLg0BDMwiqQuOgtcyTOzindlNfqyuC41MSUK+1WNTrfyuZbkrw2dMAaH6ajIDaJWxyb9mitJCHJ5fQvia+dX95lUw+umC/d3GkpOwQzVLYCg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by LV8PR12MB9182.namprd12.prod.outlook.com
- (2603:10b6:408:192::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 09:41:43 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 09:41:43 +0000
-Message-ID: <1dbd72cf-1d4c-4b54-8fe8-d53e4a5c9b7d@amd.com>
-Date: Thu, 24 Dec 2026 20:41:31 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com> <yq5ah5gdk794.fsf@kernel.org>
- <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com> <yq5ah5g33wf7.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5ah5g33wf7.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0122.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:209::15) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+ by AM0PR04MB12074.eurprd04.prod.outlook.com with HTTP via P2P;
+ Thu, 24 Dec 2026 09:51:27 +0000
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 09:51:27 +0000
+From: Liu Ying <victor.liu@nxp.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Liu Ying <victor.liu@nxp.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
+Date: Thu, 24 Dec 2026 17:51:39 +0800
+Message-ID: <179810582126.1092688.5003289422658648891.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+References: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SG2PR06CA0246.apcprd06.prod.outlook.com
+ (2603:1096:4:c8::25) To MI9PR04MB350878.eurprd04.prod.outlook.com
+ (2603:10a6:290:c0::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|AM0PR04MB12074:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|LV8PR12MB9182:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9c368427-5d6b-403a-47cc-08df61a21e5a
+client-request-id: f697644b-800c-4360-bcb3-8e066c35d3c7
+request-id: 556037ea-c296-4581-9c40-08df61a37a63
+X-MS-Office365-Filtering-Correlation-Id: 556037ea-c296-4581-9c40-08df61a37a63
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261021130227099003|261022115727099003|261021135927099003|261021123027099003|261022075727099003|261022105027099003|261028144727099003|261022113327099003|261026140227099003|261026121527099003|261026130827099003|6133799003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: UasuHfy9qOtT7xb9yv53Zz44gw6b2ERuus74T5MWODEh3WeNggFaFI+f4odlhvv0FC8+VcpGKT8LuD+XTWGs1tPsv6q158US29mL5oYWBbzCwumNTCew+EwY7X1j5Uj5EonP1wghFsH/huXCvrfhXGsXcomTxR3Myz5KjuG4U+29Eadd/nENVqdOo87t1F7gFXxQAaQsVP/xq4Md3jSjOm+Znkq47s5Q7vlqxnaNspejN/eSFsU2YfHFjUd6t2YQh54rDIMhoTCOVFvcXI+4vmy2TDxLwdO3UpobKrT9mJrOvPPbI6+u06U/GB+f9LderDVT6vO7kBj6GLb/2i2R411P6EwT6eClG8gGjf0ZLIe4esoHxjgxjos7mKPO4OlVYftU9BqD+Fs0vlzXQX2ZU56lFBC6sbFTIe2yrlg1NiMY8MWpcxSz39D7QawhM2wuYdH+0hVGpqkYqv71DMCHikjV7mr9NNWDb+DErx8SFdi+e6BOjt98/BQwkwci23EHpMd2NBxRE6+cgd/7MOrPfwCvoqOzS+pQHk4q2h046lFEY+VHdpUnL9mhgewjyQfAz7KUMmxRFXarHUq5wzQRz5I13T7EfoRJyDWIbDM4EaUmQ1EeogknnrgmURB5/9LOxoNxQ9P1XPT0OGswk2mLqFi/rAXxxPMlG+q4RRebeWA=
+ ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: ot6f3mpbX/BXcTW6F75y+mksxaosabQRqa0gpuk6uoGwVZPJ0DALE3cc3aQrclISBLB4+AeFXkbDDSXWUZpeUnBg3z9wwzMYIZHu+oOolsr2GmOu6LIkhPxueu/o7ATahcUAM9ctdzlsbMHKWmsaFTEbt8JNv+YjF4a8XkUapq3qRa0QuVFR83GU54IPH530YlXWk9MgjSiRK+Ku9JsmG6SmKwOb1948H9Rdxr5T18eoTQBuGZuYiL53OchXKCYBkU4x4xf1NmZoTLzndUmq8aru9akow7pzPwnfmNelHhjI7LmrfI8F8/Fz/Dd1a5Ny68/nGt2v/hZ7uWSwJNkhhxxH9/k1fQmR/joLj/36vIhJmGpet7etYeZ/ZqWxSFamBsdGvL4z2EEYO6CRm9r08PuMrB9V6DSwSo1LMejoExnMbWdBqpNlpPwKxU0s4iFOEDXKAjGroeyy3Sn9hUGkdxB+JGNLS5+ssLPpVMtDrXX3Ht6med0KxYpYButCFMQDso3z09JBywc1INADO4PRI3OCbm2tzDj3/B8ouJ9Vkdl5Z99rsACitV+EQ7L4Z9bHSfefbVdWsn4HQxtmfayCFh5F0S4noscInn4LP7jicDj2bTznj1Qb0cl7oy1PC9ngv444ZWRVyyj7iiZyfZXCmTO7dBBAJWi24NBcTMru4Bk=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261021130227099003)(261022115727099003)(261021135927099003)(261021123027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261022113327099003)(261026140227099003)(261026121527099003)(261026130827099003)(6133799003)(4143699003)(56012099006)(11063799006);
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NFJZQXJrSmxFc2VaUDJ2MXV6bEF5dTVIK1RhNmtJNFI4OTRsTWlPR1AvRjF5?=
- =?utf-8?B?OHZYM2hOQU5oT2JFbk9UUHpueHZncmNoTzdaZmQvcVdrRnNqWGdFaHdmY1J0?=
- =?utf-8?B?aFdHaVJLT09mcEIrbHpxYk9xNWdXVnIySXR3WU1FK29rQmxvTEx4eGQ1d3Ez?=
- =?utf-8?B?Z3g4OHVKRkpESDNVb1ZBc21zSVAvZWpZcEx0TkRNRVY5WUlQcVRGREtaVHNL?=
- =?utf-8?B?VDZLWVZ2cmQvS0NTTDdTQTI0MmlUZ3Z3RGRDWXVUSU9NSCtOZERKaUFFZmNq?=
- =?utf-8?B?YW9EZWhXc3Nyb3ZHb2NmcWJOMVdiaTN0L09jazZvZUQ4QTFvVHlpSldYSXlH?=
- =?utf-8?B?anpRMlNtQ0UxSUY1Z2IyOHZEUXliWSs0MHBqcVM3UzhiZUN1c1pEOHI0TlJQ?=
- =?utf-8?B?Zk9uR2tvNW81a09qOUlFbCsvSHVnMHk2MUFtWWlrV0pnejM5YitZOUIwdVFI?=
- =?utf-8?B?SndzVnRRSlpDMHdNK2tlMlhUc0NnR0JFRGw2NnM0am14aitsT20ydGp2ckNo?=
- =?utf-8?B?Szg3S1dDNk5sTW9BSlJNNTh3ZnZkN0ExZG5Nd1B2dTl5WStzakVDWGxFYldJ?=
- =?utf-8?B?Z05PbnZndXFzWGxGb1NyOUVYV0RWTUhJNHZHWWdFaTYvZytxa09TNHhtM0xk?=
- =?utf-8?B?MFRETWJDa2dwUVlyVElMK3ExdzZMeEl6TzJCdmV6TmFPS09rbFhnQXkvUHJy?=
- =?utf-8?B?SzBHQTBQSjY2aEZ0MVJuVXNIZUVxQ2FFT21tM2dUcDdWeVlENjQxR2sycnI4?=
- =?utf-8?B?UFlmMnpxditCTnkyUUp5dzFneFBmLzJqYmxEaFZmRHBXV0pOeTZZWHVuT0ll?=
- =?utf-8?B?dWJ6T0ROSnNtUEwrWmNlOGNsZU96eDRvdVVOR0wrK1pyL0Viei9OUGFCR1JC?=
- =?utf-8?B?dEY3Z1lzNFozbXg0Q0tBY2IwdFlZVVZCc1BjMUhwbmc5UkQ4dzNyaHI5cWty?=
- =?utf-8?B?UmcrSXNCdFlmSnJpWDB5NmZ1V0ZnckYvNXFMeHlhNktTNE95NkxqV0t1RktO?=
- =?utf-8?B?WG0ycTVQK3pVZGZGaDNLZzE0MFdoeTM5WGRoZWJvRFFxdy93bWN4eEgxdjJM?=
- =?utf-8?B?V1lxbEZEOWZvbk9NM2xvclp5azJrQVNrdVlKdm8wRGhyUSs0QkdncXRNNWVp?=
- =?utf-8?B?VFczMWxBc2dYdnNqRWc2em5xdjE1YWxWV253WG4yeFZJelVCanNURFhZTWhy?=
- =?utf-8?B?Nnc1WGdYbDh0dktHdVdDdStJWWdzcmI1R2ZxMjZ3RXJJQ1RraVpwa1lBT29s?=
- =?utf-8?B?MDAyNUxKOWREWERiYTJzZFdOYytJNEx3NzllTkJWRHVMOFhlblBWZ3FUd1FB?=
- =?utf-8?B?STE4bjNJSkVnOUw2MHVNTkJqRi9MdzJ3TlhMQnNuZGFQQnN3bFo3eFZYZEE5?=
- =?utf-8?B?aGtzR1g1U0gwMlpIRW9YSTRXcWw4QWhKRUhyZDIwR2RaUURTU3dOQWJtNEZ0?=
- =?utf-8?B?QktQZ3NCbGdYc0dYdjhZcGFNWXdXRWVpUVV0ckpTaTRBcUl4MmVZVDREMEtt?=
- =?utf-8?B?dnVPU3JOM0gwR0hUeHEzRE1Bc3pjNlFFL2VRWGF3VWNJUWdnOS9RRmw4SXJU?=
- =?utf-8?B?OWdpN0RXQkNnU3FVNjc0d3BiblJtdUc0eEkzWHlrbjJPNHZtOW1DQkRxeDJX?=
- =?utf-8?B?Y1VLY0x3cmNQMWw1eXJUbUNoYm5YS1ZpTHlsbG1xTjJ3OWI2Vm9jWUFFZ3l6?=
- =?utf-8?B?K00rZVQvbFpnR01OOEJxczY4dzZrV3lrdUNYcCtqdWF0bExONHlPS0NMMEVz?=
- =?utf-8?B?bk9iQkljMHdkT2Q3T1BRRVlLc3dhR2o2UXZGM0xIdEVOVFZKTXZDNDIrSllE?=
- =?utf-8?B?enBmL2FyczJSK0RlYTRpa2hmOUd0SGNhT0hiUVQya1h3bit4WEhoQXhiUWRL?=
- =?utf-8?B?aUR3SVJ5bW1rUVZTRnluS1o3b2NjNG14WlYzN0JVbk9qa25pdlBsMzNSMlFp?=
- =?utf-8?B?QVB4TW5MRUdMWHFKb1pJUUVmVlpwb0p0bmNESHhwOGl3RU9GeWIycjNTSGcx?=
- =?utf-8?B?YldvajBLTVZ6UHFyYkhJa0Z5bDAyajVyT28xbEFhUFpxa3QvcFZyb0lZQlR3?=
- =?utf-8?B?RFhidkhLQUJRdTByTTVhdVFWdG5ISkdCSDRXdGdzTFdIWm8xNDRLWm41Uml3?=
- =?utf-8?B?Ti9UYVpPUUFOMDJSVGhENW9IbTRSVEF5ajkvL1JKSndWM1B0M1VkSjdTSWV3?=
- =?utf-8?B?TkV0ZDNzWmxLcjVkMlpyU3EyMlVnS3BiMFJ0aVhaVkFrZjZzTzhybElCVUtm?=
- =?utf-8?B?Z093anI4TzE5WXpzTVRQNGJodnN4QmZ3U1VGbjdYM0xERFZEMmQ1Z1RNS1Bo?=
- =?utf-8?Q?fa7C6C4ysMbfHo5Y2T?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9c368427-5d6b-403a-47cc-08df61a21e5a
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Qit2Y0dQcFRZNmM0OWhtcXdHMEY3RisxS2NoTzB0a1VJcnVreWoySXZseE0x?=
+ =?utf-8?B?S01pWUk1djh5dGtsUE83RWhCanJJQWNUZ2kxVHRMWmR2RjgrdWc3NDlxcHZj?=
+ =?utf-8?B?M0N6WVVhdkFaZDFWT3pXbm85ejBTblpnbURMOENLK1VZZ3ZIQ3ZtbEtrTjVX?=
+ =?utf-8?B?SG9ERGJJWngxTmoyNS9ZdFhpWFJrMkRtUTJGVkpSZXlKOU9vNDAxWFl4UzVC?=
+ =?utf-8?B?eTA0dFZiaEVXaFk1bVhHWFk5d1Q1Vm9hRUs3d1dmRkFnVmo4TEZnZldDWW9L?=
+ =?utf-8?B?UDE3a1dhaUJPbE1vbG82NnI5Skk1Q2hGRWsydE5GU3BPcHpSSkRaSktjM2or?=
+ =?utf-8?B?aUt4bExyMWE5aDRWR0NJdlNZMXBnQ0t5WkRRQXNBVFJjQ2RQRnExQUtkOS8x?=
+ =?utf-8?B?Q05JQkNjVjJqYk8vQWtzanJyTlorU0ljSFFnQVYrU3VUd0NYYndWQ1NtRzZQ?=
+ =?utf-8?B?ZWxJV1g5ejhtdk1qdnVuM0J5c2twa0dwNGE4Sk5nUWcxZU4vSWJ1cGFicEFv?=
+ =?utf-8?B?U1Q2dlRrNUg0bmszai95dFVFZS9naXZQc2U4UkVweTlWL0JVMTdvTFh5bjRm?=
+ =?utf-8?B?Um5XdS9XN1RhN1lTL2JLTUNpR3p5K3dQRC8wdmFYcXlhYWpiY2p3d1NmVlZM?=
+ =?utf-8?B?bDdUZlRFMkE2WmxhbExJYnNRd1crdHVvVXVERHEwNUdUVEt3WFZwaHRUd0tM?=
+ =?utf-8?B?NEpiZHFGY2dvSENKUUtXQzFVOGEwTGNRUzYwY3JlYUhiRVIvZHZ1UVhXSHJV?=
+ =?utf-8?B?Rmx4YTJZSldRMk9sZU1Mdmkya2s2TmhvdjRrQ0Q0cm5ZNm41OUhlSDdFa1Ro?=
+ =?utf-8?B?UnptMytVYXNKbVlwSWNrZWpDK01vVXBFd0R4M3lXQ3JnU3ZPR3FtOUxrMnYz?=
+ =?utf-8?B?Q1VhdTVzdURVblQvbEpwSHNDdG11UUtLNEVnazYwM2ZvOTNFRFVDZ0c3dGJP?=
+ =?utf-8?B?RW9hbDZVUTJOeVd5ckRFd091R1lQZCtIa3c0M3B6VHZmWTFhNkFRVnRsVUFy?=
+ =?utf-8?B?OXlmOVo5S3BTckRCTXdvVFdGQzd1RXVYaE02OW16K2dFUTZsRGU4Z1JWbXc4?=
+ =?utf-8?B?U2VJbnkzVkppaE96SVZ4RmdhU0JaR25BTXhFd3l3a2djTnppTU1tTFNFKzFP?=
+ =?utf-8?B?SW10VGo0c0hBK01NS1FtdTYyUFEvYUZvVllmMm50V00wUmF2QXVCaU1mRHd3?=
+ =?utf-8?B?elJQbmVSZitiUlpOaS9FNmRkRGxUUDdRNnZtU0x3Njc3ZzJzQ0lsRHk3c3hM?=
+ =?utf-8?B?a1E0RzUwUkFQZ2pVWnhJQTlXRmF3djhTWGpYVWJlVkV4YlUydkhlMnArUXRt?=
+ =?utf-8?B?NVBzSFhUaFJDSS9ER3ByZGNHbURhWENoRWlpTTY2ZE5iSnZRZ3N6RmJMWWt4?=
+ =?utf-8?B?MTJKYUlhbDh0Wml6Mm1rNWtmditmTlFTSUFvWXE3UU9LcnpxOTBJb201aDg4?=
+ =?utf-8?B?TDhSazExVU4rOWpGdHlIWXkwbXlhQ0dtcitxakluZld1dlh2MDFQaDcyM2NU?=
+ =?utf-8?B?bTNHdGVqYVVsTkNjaGh2ZlpmV1FUbkxMcFpIUll5YzMwQURtRHNTN2c0eHBj?=
+ =?utf-8?B?WlZHRGZ2SksvOFBwTlNpSGswaEtETHM1YXBxNGk2K3pTc3QwL3pPK2c5VURK?=
+ =?utf-8?B?NVFSU0pRRVJWZmszaEoyanFzbzBhSkFiWjF4K3JkMy9kTTNJem9vdktWWHZB?=
+ =?utf-8?B?K2pVNWRpUGZKQkNnN2Ntbkx4eVlQYlIzTU1BakRkVkJrZFd5blVIK29FTmIy?=
+ =?utf-8?B?TTZPdVZpdGlvRUx0d1YwRWdSaE03TEhEcjZxV0tLZSs3NFJHL1BKKzlFTU5u?=
+ =?utf-8?B?b3A5aTRza05OM0JWU0R5ODI4ZEJrc3hHVk14TmdHUkIwdlZKZUduVm4yMmh1?=
+ =?utf-8?B?M0h0SUFhSVlSZFl6eTZFNTJ1K3Z4UlpLZjdEYUhZQkxVaWNCdWVKLy9wSk01?=
+ =?utf-8?B?YzMyUHlwU3BDcktSM3dWK21CUFRxLy9vdTJhc2VSTEhEd2JVMGRCZEYrRGh0?=
+ =?utf-8?B?L3BXSWdFcTYvZHNSSW42eGJhb1MxVWpDRGF2MlBmY3dQQzJyMHVhWE90dVZB?=
+ =?utf-8?B?RHh3Z3hrdmY2R2NnNHZ5SGJPQUpuVEtuYmcrdlZneHNDNUVmOW5kZ05lUHJy?=
+ =?utf-8?B?MlpXOFhMTDRUaGh0ODI1ZkxSS1VwSS9DdDQ0WEJBd0JPSmtHT3AxUW9iaVo5?=
+ =?utf-8?B?c3RMaytSL0s4VlllcGxPeFhaTDUwcnB5SWNGTFdmYjEwb010RE5IdGdtbGFh?=
+ =?utf-8?B?dmpDOTI2dGE3OGE4dEhDTVJ2SUlsbmY3dnFEZzJSNFk3cC9MdVZTYkliWTE4?=
+ =?utf-8?B?THVicEN5eWs4S0JNTlVsZTl4Ynp3NTNJRElYQ1dpYnp0ZE9iN3l4dz09?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 556037ea-c296-4581-9c40-08df61a37a63
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:41:43.4216 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:51:27.3302 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cu8wL69ohJdSzQANQ2oFg5RHZHAQ0q7HlqdjkknKQDm6Lmyf1MqAr778DG2EwuBgndy+hfnzaSwYl+/xHt6S8g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9182
+X-MS-Exchange-CrossTenant-UserPrincipalName: goy8UTP61TqupctJwZdPoP4oVbkulIA24nC+yGEW5vBjAJZ9Bl3SCfsx/vn1xQclXhLwVplcO+GNrA7tKAd0bQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB12074
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -157,88 +139,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 24/12/26 19:38, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
+On Wed, 09 Dec 2026 10:50:46 +0800, ShanShanZhang wrote:
+> dc_ic_irq_handler() is installed as a chained interrupt handler with
+> irq_set_chained_handler_and_data(). Chained handlers run in hardirq
+> context. It reads interrupt status and enable registers through a
+> fast_io regmap.
 > 
->> On 16/12/26 18:35, Aneesh Kumar K.V wrote:
->>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>
->>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
->>>
->>>    [ ... 117 lines skipped ... ]
->>>
->>>>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>>>>     		swiotlb_adjust_nareas(num_possible_cpus());
->>>>>     
->>>>>     	nslabs = default_nslabs;
->>>>> -	nareas = limit_nareas(default_nareas, nslabs);
->>>>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->>>>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->>>>> +					     remap)) == NULL) {
->>>>>     		if (nslabs <= IO_TLB_MIN_SLABS)
->>>>>     			return;
->>>>>     		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
->>>>
->>>>
->>>> The loop is trying to allocate 2 times fewer memory on every iteration
->>>> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
->>>> the requested memory for nslabs is smaller than
->>>> cc_shared_granule_size()). Hardly possible in the real life I suppose
->>>> (although I am considering making cc_shared_granule_size() return 2MB
->>>> on AMD) but confusing, do I miss something?
->>>>
->>>
->>>
->>> No, you are correct. Once the request becomes smaller than the sharing
->>> granule, reducing it further does not necessarily reduce the backing
->>> allocation.
->>>
->>> In the series, rounding to cc_shared_granule_size() is internal to the
->>> allocation APIs. Callers retain their requested sizes and existing
->>> fallback policies. After a successful allocation, callers that can use
->>> the additional capacity obtain the actual size with
->>> cc_shared_alloc_size().
->>>
->>> The dma-buf system heap is the other example. alloc_largest_available()
->>> tries the existing candidate orders even when rounding produces the same
->>> backing size. Those attempts are still useful because the final fallback
->>> allows reclaim and does not set __GFP_NORETRY.
->>>
->>> Other examples are atomic_pool_expand(), which reduces the requested
->>> order, and the SWIOTLB allocation loops, which retain their
->>> IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
->>> the requested order rather than the rounded allocation size.
->>
->>
->> May be make IO_TLB_MIN_SLABS = max(IO_TLB_MIN_SLABS, cc_shared_granule_size()) ? thanks,
->>
+> Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
+> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+> context.
 > 
-> The intent, as mentioned in my earlier reply, is to keep rounding to
-> cc_shared_granule_size() inside the allocation APIs. Callers retain
-> their requested sizes and existing fallback policies. After a successful
-> allocation, callers that can use the additional capacity obtain the
-> actual size through cc_shared_alloc_size(). Allocating more than the
-> requested size is an implementation detail;
-> 
-> Using a granule-aware minimum would avoid some repeated attempts, as you
-> suggest. I would prefer to keep that as a separate optimization rather
-> than make callers depend on the rounding policy as part of this series.
+> [...]
 
-ah, I misread, EOY. We break out of that loop when requested size is <=IO_TLB_MIN_SLABS. Sorry for the noise. Thanks,
+Applied to misc/kernel.git (drm-misc-fixes), thanks!
 
-
-> 
-> -aneesh
-> 
+[1/1] drm/imx/dc: use raw spinlock for interrupt regmap
+      commit: 1c6eef694f835fe8d811f32a6857cfd8db050a9d
 
 -- 
-Alexey
+Regards,
+Liu Ying
 
