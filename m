@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136FE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3417606A31A
 	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 00:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZrKOKLpH
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=j31/BdkQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 474A310E7B1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F2B910EB71;
 	Thu, 24 Dec 2026 00:29:17 +0000 (UTC)
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com
- [165.173.180.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0699C10EB71
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 00:29:08 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1798072146; cv=none; 
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
+ [165.173.180.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF66210E7B1
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 00:29:06 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1798072144; cv=none; 
  d=zohomail.com; s=zohoarc; 
- b=dt6N3POOfaRddNotWJ8Lhhb4bJeOqnqHwR9Pk52rhD0DD5niFP1eEwOSPaxfV+MNs6ybn/ckgaLqdFt6+W7n/gV2anIHnvAchxvGtY7b8j3FMVnax4lvl1Sdo4qqGLryk/hDliPiPD3C8pbKKdbTo/SLsvc673cSWrNM2U2L7Y0=
+ b=JSYE8AKygnMJTntDghIAFw8tLVXw2ARX4SofeVPYxkxVccquuGCE+65E+tz77D3e9YrgDUIGOyycD+kkYIO+AI7cr2AmcWv9KbYGdCC4GhJXq2eNyqYBCy/nGn3p7IVBB65NKa2FpQsueyzs4Bt687GTCXHu/wzLRtcvn46LKNg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1798072146;
+ s=zohoarc; t=1798072144;
  h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=; 
- b=HtPJmP/9hb+liOHuW7OSul6ncHFBN8rNP35Evbk+m2WB7WNGvndNHA0kssKvpUXF/5RSAMalY5B3plU2jyaQngG7sCxUIGh5LaJoSNpSqMocDoLAkB8zuUMMmY3KCdK5e2kZEpZUNWC42UscsQu9dS8yIJN03Q0fO2A0xtaQiks=
+ bh=XEAzdSKhiNTq+cmdKmJRO+qZ7yMcO85K4iL4QOkHt/o=; 
+ b=msN7T7n3cSFp1xbs9Gk9NtKfzfPOLUXz3fTRLFdOyp9RDd/DeEwomQiWcMSTiyhrWAAXabbAU2RtIu/NXfwmCorwL1RX2/kXYhHFMCmS64lFemgSITJM62OCJjExXAT1wVGvakKKkckFl9yoB/LrZEcyNliDgHgpkjG5BwpAiT0=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
  dkim=pass  header.i=collabora.com;
  spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
  dmarc=pass header.from=<deborah.brouwer@collabora.com>
 DKIM-Signature: a=rsa-sha256;
- b=ZrKOKLpHMkcJ9eQU4DScz1jW5hs84PuK8wXjpujEEVOTeXn+vi/7cLfrMgNUcvszy5hmo7xo0wtXZW0koYiWgYR5Tj1YxIAcIx9wwxt4IT9efjBi21gVeFZ5mfPA48/NuT8d1W6ug4PGxU12q9UhP/VMIbk8GvDg//4oXR/v9UI=;
+ b=j31/BdkQt+yzOgmwj0sWNrbHmqxVBoAxZZFUAr1vev9zG08DKYrpYpNj1MMc6hRnNhZL3Wh6gOOYXZbvKjYAO+D7FF38LpF3ScJMmafRjAnVVcithZ9l3LtlCIozHP4ZenxgNlp1Uxz7NTLnSTp/K/3iklwac3gEXmnOc/SWbLc=;
  c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=;
+ bh=XEAzdSKhiNTq+cmdKmJRO+qZ7yMcO85K4iL4QOkHt/o=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798072144790780.209242661701;
- Wed, 23 Dec 2026 16:29:04 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 179807214243958.55732240643101;
+ Wed, 23 Dec 2026 16:29:02 -0800 (PST)
 From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Wed, 23 Dec 2026 17:28:50 -0700
-Subject: [PATCH 3/3] drm/tyr: implement DriverObject mmap() function
+Date: Wed, 23 Dec 2026 17:28:48 -0700
+Subject: [PATCH 1/3] rust: drm: gem: add mmap() to DriverObject
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-b4-mmap_callback-v1-3-b20e6c9e5943@collabora.com>
+Message-Id: <20261223-b4-mmap_callback-v1-1-b20e6c9e5943@collabora.com>
 References: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
 In-Reply-To: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -58,13 +58,13 @@ Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
  Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
  Deborah Brouwer <deborah.brouwer@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1255;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=991;
  i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=dXvs6GMz3E3Gmm1touJvX9ZLArk1AErsMJX2omTpCz0=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d7Xpac0tZ5ovnymVG9XUfPVjWu/OTtVvZ0wdcKF6
- ZYmO2zmd5SyMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCRd5sY/vvuvrboYQp74F7l
- qMNHV5+cJq4/Magve5r+NieblWG5yu0M/4tWJi5Xv66uLd+uz3A0nDd5c8PPFdvkMp6uEbY8c1L
- kEgsA
+ bh=xCUK3fqoPaWTXB/q0bE03K4/qzxb2KPJgby/o9LPdBk=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d7GGvnfliSxzI6bm2iTKM0sWC+jftwuri+28H16a
+ 14/Q31HKQuDGBeDrJgiy1l7ox7xqvdGuvP/N8PMYWUCGcLAxSkAE2nmYfjF9IsrMSh58zLLlYmK
+ LBvaLonZ9P0+PPm3gNHdfPP5/guyGf5wc/wRWSWnXOT3hO2M7Tz2zWIa4q/3HtsRu0p/iZYe/2N
+ WAA==
 X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
  fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -85,47 +85,32 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement the new DriverObject::mmap() function in Tyr and use it to
-prevent userspace from mapping a buffer that has the flag
-DRM_PANTHOR_BO_NO_MMAP.
+Currently Rust DRM drivers have no GEM object mmap() hook.
 
-This also prevents direct mmap() calls on the DRM or dma-buf fd from
-bypassing the flag.
+Provide an associated function mmap() with a default implementation in the
+DriverObject trait to allow drivers to create an mmap() hook.
 
 Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 ---
- drivers/gpu/drm/tyr/gem.rs | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ rust/kernel/drm/gem/mod.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
-index a1840ae81094..3fbabfb9f825 100644
---- a/drivers/gpu/drm/tyr/gem.rs
-+++ b/drivers/gpu/drm/tyr/gem.rs
-@@ -12,7 +12,8 @@
-         shmem, //
-     },
-     prelude::*,
--    sync::aref::ARef, //
-+    sync::aref::ARef,
-+    uapi, //
- };
+diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
+index 00e38e10e58d..fc28b7de73ae 100644
+--- a/rust/kernel/drm/gem/mod.rs
++++ b/rust/kernel/drm/gem/mod.rs
+@@ -114,6 +114,11 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
  
- use crate::{
-@@ -49,6 +50,14 @@ fn new(_dev: &TyrDrmDevice, _size: usize, args: BoCreateArgs) -> impl PinInit<Se
-     fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self { flags: 0 })
-     }
+     /// Close a handle to an existing object, associated with a File.
+     fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
 +
-+    fn mmap(obj: &Bo) -> Result {
-+        if obj.flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_NO_MMAP != 0 {
-+            return Err(EINVAL);
-+        }
-+
++    /// Called before a GEM object is mapped into userspace.
++    fn mmap(_obj: &DriverAllocImpl<Self>) -> Result {
 +        Ok(())
 +    }
  }
  
- /// Type alias for Tyr GEM buffer objects.
+ /// Trait that represents a GEM object subtype
 
 -- 
 2.56.0
