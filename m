@@ -2,59 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE35F606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA9A606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HxEIZCdO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE1C810FDED;
-	Thu, 24 Dec 2026 09:02:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 09C4D10FDD7;
- Thu, 24 Dec 2026 09:02:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102955; x=1829638955;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=athGvqg0KptLxcZl5ZDaJcEGf3Lpt9LZA5Eyhne19Y8=;
- b=HxEIZCdOMzB3XzPQAsojro5eNxapLkqI7BDaQ+xu5v99MuCXRqHTLj5i
- jvtJcl+haP+XeSl5bFKWIjVw0v6jy2/nw3SEv6UQEEPVeoDVICkbckc1m
- +crNwVkY5Dm9W9Imf8ahZgXvqepDc8sUrJjiDhU65E9HHFNCFVuEeGbQQ
- KVaL0qGWF4bHMAxY3hVnclVSphxaB2eKCeISJF73CK4R+pBe3i+mxIAmc
- sd3VAbueO9qHU3U8bStofI0Rbh2GKwjqjJItGJSpxNpytokKulbHAd7Qs
- sZedCJAFNLZAhEaOrC+ODocDdKWiDi32UQHgDr1Tdgfys7CR3gJ88dNpj Q==;
-X-CSE-ConnectionGUID: VbXz+vB3QKuI8CVyl2jcWQ==
-X-CSE-MsgGUID: 4fXOmI/yTlqITjDvyPcVfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354336"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354336"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:35 -0800
-X-CSE-ConnectionGUID: xglL+KlPS66PIW3e3fWpmw==
-X-CSE-MsgGUID: lT733Fs0RyyR7l2zmhdieQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274848"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:33 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:27:01 +0530
-Subject: [PATCH v8 16/19] drm/i915/audio: Program the Hblank Early count
- for the symbol TG
+	by gabe.freedesktop.org (Postfix) with ESMTP id EEB1010FDF1;
+	Thu, 24 Dec 2026 09:02:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 60CD310FDCF
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1188E44D82;
+ Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CED1F000D9;
+ Thu, 24 Dec 2026 09:02:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798102964;
+ bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=L2XBXdvEK/jqKAPgGcbtO+rls8MWwIsA7Iwxk6DaCChK0dONTRTlPcRNg5aanJq1b
+ 9zracnGrEinv3A7cNqFSCOlqm4xLtO3lbgM/KhwMRtK3XnAHnssPNXbJKWcRHRQ2Jh
+ G9n5hx+feQ80g09hOz3O748EOF5bt6Rs9ohWVsO+fEtYKAPsJ4OkM4VUhKAO8qgt7o
+ x2EawRI0DdxzTREhwvxhygC/9iou8ZQ5/tBb2d8vzGOj/o2Ks7YTdjyZ+Pwesc84kl
+ w4kn95w0vhVldya2M8JSjxNtYiraG8zVA3urIkiY5IXp5vb7RVLNfnsaKX+HuSGLuG
+ ekpmQjXxAjjVA==
+Date: Thu, 24 Dec 2026 10:02:41 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenjie Qiao <wenjie.qiao@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
+Message-ID: <20261224-inescapable-cobra-of-philosophy-197753@quoll>
+References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
+ <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-16-c193173c6215@intel.com>
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,193 +62,113 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Hblank Early count of the audio and the Early Count Scaling of the
-transcoder are a pair: with the symbol based timing generator the count
-is in symbols, 96 of them (rolled down to fit the Hactive symbol count)
-with x1 scaling. Program the count along with the scaling, and clear the
-scaling again when disabling the transcoder.
+On Wed, Dec 23, 2026 at 07:52:26AM +0000, Wenjie Qiao wrote:
+> Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
+> the T7C, S7D and A9 SoCs.
+> 
+> The transmitter is composed of a TOP control block that handles interrupts
+> and the HPD signal, and a CORE block that generates the TMDS output.
+> Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
+> signal is driven by an external HDMI PHY.
+> 
 
-Run the audio programming also for MST streams using the symbol timing
-generator, and program the samples per line limit for it as for the 4k
-DSC case. Clear the per-transcoder audio state when disabling the audio,
-so that it doesn't leak to the next mode.
+All your commit subjects have some trialing stuff. Please clean up the
+code before posting.
 
-v4: Program the Hblank Early count paired with the x1 scaling
-v5: Audio: pick the Hblank Early count in symbols, rolled down to fit the
-    Hactive symbol count of the symbol TG, in enable_audio_dsc_wa()
-v8: Run the audio WA also for the symbol TG on MST (Suraj, Sashiko)
-    Clear the per-transcoder AUD_CONFIG_BE fields on audio disable
-    (Sashiko)
-    Program the samples per line limit for the symbol TG as for 4k DSC
-    (Sashiko)
-    Split from the timing generator programming patch (Chaitanya)
+> The HPD and DDC pins are muxed through a pinctrl state named "default".
+> 
+> Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
+> ---
+>  .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
+>  1 file changed, 98 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> new file mode 100644
+> index 000000000000..70b3906f5f86
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> @@ -0,0 +1,98 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2026 Amlogic, Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic IVCS HDMI TX Controller
+> +
+> +maintainers:
+> +  - Wenjie Qiao <wenjie.qiao@amlogic.com>
+> +
+> +description: |
+> +  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
+> +  the Amlogic T7C, S7D and A9 SoCs. It is composed of
+> +  - A TOP control block handling the interrupts and the HPD signal
+> +  - The HDMI controller CORE block generating the TMDS signal
+> +
+> +   ___________________________________
+> +  |            HDMI TOP               |<= HPD
+> +  |___________________________________|
+> +  |                  |                |
+> +  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
+> +  |                  |________________|
+> +  |___________________________________|<=> DDC
+> +                    |
+> +             External HDMI PHY  => TMDS
+> +
+> +  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
+> +  interface block feeds it to the HDMI TX core. The TMDS output is driven
+> +  by the external HDMI PHY connected through the "hdmi" PHY.
+> +
+> +  The HPD and DDC pins are muxed with a pinctrl state named
+> +  "default".
+> +
+> +  The HDMI audio output is exposed as a sound DAI connected through the
+> +  port@2 graph port to the SoC audio controller.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,a9-hdmi-tx
+> +
+> +  reg:
+> +    maxItems: 2
+> +
+> +  reg-names:
+> +    items:
+> +      - const: top
+> +      - const: core
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  pinctrl-names:
+> +    const: default
+> +
+> +  pinctrl-0:
+> +    minItems: 1
+> +    maxItems: 2
 
-Bspec: 68849, 68922, 68943, 69961
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_audio.c   | 57 ++++++++++++++++++++++++++--
- drivers/gpu/drm/i915/display/intel_display.c | 22 ++++++++---
- 2 files changed, 69 insertions(+), 10 deletions(-)
+Why?
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319fbbf5a10558d067cc5e05f242b01..3363d4fd7cce48b5b05a0d7d1758dc085e9fb359 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -401,6 +401,24 @@ static void intel_audio_sdp_split_update(const struct intel_crtc_state *crtc_sta
- 		     enable && crtc_state->sdp_split_enable ? AUD_ENABLE_SDP_SPLIT : 0);
- }
- 
-+static void disable_audio_dsc_wa(struct intel_display *display,
-+				 enum transcoder cpu_transcoder)
-+{
-+	u32 clear = HBLANK_START_COUNT_MASK(cpu_transcoder) |
-+		NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
-+
-+	if (DISPLAY_VER(display) < 11)
-+		return;
-+
-+	if (DISPLAY_VER(display) == 11)
-+		clear |= HBLANK_EARLY_ENABLE_ICL(cpu_transcoder);
-+	else
-+		clear |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
-+
-+	/* Don't leave the per-transcoder state behind for the next mode */
-+	intel_de_rmw(display, AUD_CONFIG_BE, clear, 0);
-+}
-+
- static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 				    const struct intel_crtc_state *old_crtc_state,
- 				    const struct drm_connector_state *old_conn_state)
-@@ -438,6 +456,8 @@ static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 	if (intel_display_wa(display, INTEL_DISPLAY_WA_14020863754))
- 		intel_de_rmw(display, AUD_CHICKENBIT_REG3, DACBE_DISABLE_MIN_HBLANK_FIX, 0);
- 
-+	disable_audio_dsc_wa(display, cpu_transcoder);
-+
- 	intel_audio_sdp_split_update(old_crtc_state, false);
- 
- 	mutex_unlock(&display->audio.mutex);
-@@ -506,6 +526,20 @@ static unsigned int calc_samples_room(const struct intel_crtc_state *crtc_state)
- 		(pixel_clk * (48 / lanes + 2));
- }
- 
-+static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg *tg)
-+{
-+	if (tg->hactive >= 96)
-+		return HBLANK_START_COUNT_96;
-+	else if (tg->hactive >= 64)
-+		return HBLANK_START_COUNT_64;
-+	else if (tg->hactive >= 32)
-+		return HBLANK_START_COUNT_32;
-+	else if (tg->hactive >= 16)
-+		return HBLANK_START_COUNT_16;
-+	else
-+		return HBLANK_START_COUNT_8;
-+}
-+
- static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 				const struct intel_crtc_state *crtc_state)
- {
-@@ -513,6 +547,7 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	enum transcoder cpu_transcoder = crtc_state->cpu_transcoder;
- 	unsigned int hblank_early_prog, samples_room;
- 	unsigned int val;
-+	bool set_samples_per_line = false;
- 
- 	if (DISPLAY_VER(display) < 11)
- 		return;
-@@ -524,9 +559,18 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	else if (DISPLAY_VER(display) >= 12)
- 		val |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
- 
--	if (crtc_state->dsc.compression_enable &&
--	    crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
--	    crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
-+	if (crtc_state->dp_symbol_tg.enable) {
-+		/*
-+		 * The Hblank Early count and the Early Count Scaling (x1,
-+		 * programmed in intel_enable_transcoder()) are a pair.
-+		 */
-+		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
-+		val |= HBLANK_START_COUNT(cpu_transcoder,
-+					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
-+		set_samples_per_line = true;
-+	} else if (crtc_state->dsc.compression_enable &&
-+		   crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
-+		   crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
- 		/* Get hblank early enable value required */
- 		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
- 		hblank_early_prog = calc_hblank_early_prog(encoder, crtc_state);
-@@ -539,6 +583,10 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 		else
- 			val |= HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
- 
-+		set_samples_per_line = true;
-+	}
-+
-+	if (set_samples_per_line) {
- 		/* Get samples room value required */
- 		val &= ~NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
- 		samples_room = calc_samples_room(crtc_state);
-@@ -562,7 +610,8 @@ static void hsw_audio_codec_enable(struct intel_encoder *encoder,
- 	mutex_lock(&display->audio.mutex);
- 
- 	/* Enable Audio WA for 4k DSC usecases */
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP))
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP) ||
-+	    crtc_state->dp_symbol_tg.enable)
- 		enable_audio_dsc_wa(encoder, crtc_state);
- 
- 	intel_audio_sdp_split_update(crtc_state, true);
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 9c426f9ecacc543f5bac35da253a089b0c4a302a..b6f718988c64ecde7329e9dcfbb20736ce34a097 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -521,9 +521,18 @@ void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
- 		return;
- 	}
- 
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    new_crtc_state->dsc.compression_enable) {
-+	/*
-+	 * The Hblank Early count is in symbols with the DP symbol TG, no scaling.
-+	 * The matching count is programmed by the audio code, see
-+	 * enable_audio_dsc_wa().
-+	 */
-+	if (new_crtc_state->dp_symbol_tg.enable) {
-+		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
-+		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
-+				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
-+	} else if (DISPLAY_VER(display) >= 13 &&
-+		   new_crtc_state->dsc.compression_enable) {
-+		/* Wa_1409098942:adlp+ */
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
- 				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
-@@ -575,9 +584,10 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
- 	if (!display->platform.i830)
- 		val &= ~TRANSCONF_ENABLE;
- 
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    old_crtc_state->dsc.compression_enable)
-+	/* Wa_1409098942:adlp+, and the Hblank Early scaling of the DP symbol TG */
-+	if ((DISPLAY_VER(display) >= 13 &&
-+	     old_crtc_state->dsc.compression_enable) ||
-+	    old_crtc_state->dp_symbol_tg.enable)
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 
- 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
+> +    description:
+> +      HPD and DDC pin groups for the HDMI transmitter
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
 
--- 
-2.25.1
+This is some random schema :/
+
+Best regards,
+Krzysztof
 
