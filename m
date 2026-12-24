@@ -2,48 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC0D606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A583606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcbC0tH+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0oHMlUw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4893510EA54;
-	Thu, 24 Dec 2026 06:11:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D868A10EA54
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:11:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2CF310E375;
+	Thu, 24 Dec 2026 06:12:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38EF910E375
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:12:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A76A742352;
- Thu, 24 Dec 2026 06:11:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247531F000D9;
- Thu, 24 Dec 2026 06:11:11 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A4A5460119;
+ Thu, 24 Dec 2026 06:12:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343F41F000D9;
+ Thu, 24 Dec 2026 06:12:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798092671;
- bh=BzZobO8KDWcPf46msmr4LrCIzfmbugTnc8ve8V/djnI=;
+ s=k20260515; t=1798092731;
+ bh=IjY13wupncKMH88ZGpuA9hjRwBvegnZVR1s44+92Fbs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fcbC0tH+9gOy/yrs6GuDPTSYD26zqvkFO5elgeF32qfS0Hch9ji6uelQf7oYtiCKH
- br75ADoq0HiIzra1bEZEMZ2zxqQU9MsLDp2TeJxWscnsAKVN7atxiTd27v38dlKo3m
- PH6UbkrQYn22+SAeMN405cChVOckZuxerpiX9KE7BkKnmgE5Log6v0oZp16x/hSExf
- 3vDNGWVg3qaDmdqj/S0lvz6wzjZE56Q4bZvzqYFTboTlfWi+zw0QsgjBt1kOJF7Kc7
- o+WPn0d4IMXQc6BnpjsUf6PYXXkbd1wh5maiZN7FFK9ZqwxZk7bNJZNZFKuIYQcnbH
- gfxcDdVyuUhDA==
-Message-ID: <sashiko-outbox-286918@kernel.org>
+ b=a0oHMlUwo4FlBEiV/WTuf8t7oQZ8HZ+9z4k8WRcCfuPHl+H9y7I+eaONJPVvehuG9
+ N5U1hFJD/9giYiC13Dqt5B5mADbG66EP3L8PjApI+Ca3kqur6OZgKT0FZEmg883B6S
+ opBLAcQ/R30Oxn+SOsOjP3kzGUvEc5WoL9FFsgdx/cbM3BLN9lArHABm6OE5zsTLvr
+ 4A4g0Fpho9UT8114HV9mthLAF3W7b52UlHPkjELxVsHW1JvQ/cE3F4dp0pOPs/cKes
+ ZGfxk/HEsLqEFSFvCpcRmN/ESwACGEdEnWiUwe72JWQVaeP4M7JxUuQKxlHWprYCg6
+ xHnzV8CrP9coA==
+Message-ID: <sashiko-outbox-286919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 02/25] dt-bindings: virtio: mmio: add optional
- power-domains and iommu-ranges
+Subject: Re: [PATCH v4 07/25] drm/msm/dcp: Add HFI panel definitions
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-7-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-7-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:11:10 +0000
+Date: Thu, 24 Dec 2026 06:12:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,105 +62,88 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: virtio: private unprefixed iommu-ranges with no
-  kernel consumer
-- [Medium] dt-bindings: virtio: contradictory bus translation and cells
-  in iommu-ranges
-- [Medium] dt-bindings: virtio: iommu-ranges uses uint32-array and omits
-  iommus dependency
-- [Low] dt-bindings: virtio: redundant ref and missing maxItems: 1 on
-  power-domains
+- [Low] drm/msm/dcp: decimal-as-hex gaps in enum
+  hfi_panel_dcs_command_type
+- [Low] drm/msm/dcp: missing BGR order in enum
+  hfi_panel_color_order_type
 --
 
-commit f134924e36fcb155817ed775db362ebf489acc85
+commit 87329ab892261611c066c77f13d98baafe50658d
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-dt-bindings: virtio: mmio: add optional power-domains and iommu-ranges
+drm/msm/dcp: Add HFI panel definitions
 
-This commit adds optional iommu-ranges and power-domains properties to the
-VirtIO-MMIO devicetree binding schema.
+This commit adds HFI panel command, data structure, and property definitions
+for initializing DSI panels and issuing DCS transfers through DCP firmware.
 
-> diff --git a/Documentation/devicetree/bindings/virtio/mmio.yaml b/Documen=
-tation/devicetree/bindings/virtio/mmio.yaml
-> index 0aa8433f0a5eb..f71c8487a50ca 100644
-> --- a/Documentation/devicetree/bindings/virtio/mmio.yaml
-> +++ b/Documentation/devicetree/bindings/virtio/mmio.yaml
-> @@ -33,6 +33,19 @@ properties:
->      description: Required for devices making accesses thru an IOMMU.
->      maxItems: 1
-> =20
-> +  iommu-ranges:
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h b/drivers/gpu/d=
+rm/msm/dcp/hfi/hfi_defs_panel.h
+> new file mode 100644
+> index 0000000000000..a38d778898b2d
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h
+> @@ -0,0 +1,287 @@
 
-[Severity: Medium]
-Should an unprefixed iommu-ranges property be defined privately inside
-virtio/mmio.yaml when nothing in the kernel consumes it?
+[ ... ]
 
-Usable IOVA range constraints are a generic IOMMU master concern rather
-than something specific to VirtIO-MMIO.  Defining iommu-ranges locally
-risks a DT ABI conflict if a common IOMMU binding later standardizes the
-name with different semantics.
-
-For per-device IOVA regions, the kernel already supports reserved-memory
-with iommu-addresses in of_iommu_get_resv_regions()
-(drivers/iommu/of_iommu.c) and #iommu-cells DMA windows in
-Documentation/devicetree/bindings/iommu/iommu.txt.
-
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-
-[Severity: Medium]
-Will uint32-array cause dtbs_check to reject multi-range iommu-ranges
-properties?
-
-Under Documentation/devicetree/bindings/dts-coding-style.rst, each
-multi-cell <address size> tuple goes in its own angle brackets, which
-requires uint32-matrix (as used by other *-ranges bindings like
-mbi-ranges in arm,gic-v3.yaml).
-
-The schema also omits a dependency requiring iommus whenever iommu-ranges
-is present, which lets nodes without iommus (including virtio-iommu
-providers with #iommu-cells) pass validation with iommu-ranges set.
-
-> +    description: |
-> +      Usable I/O virtual address ranges for the device. Each range is
-> +      encoded as an address followed by a size, using the parent bus's
-> +      #address-cells and #size-cells values. The address is translated
-> +      through the device tree bus hierarchy.
-
-[Severity: Medium]
-Does translating IOVAs through the parent bus hierarchy conflict with DT
-IOMMU semantics and break 64-bit IOVAs on 32-bit MMIO buses?
-
-The description does not say whether translation uses ranges or
-dma-ranges, and neither fits: parent ranges map CPU MMIO registers, while
-Documentation/devicetree/bindings/iommu/iommu.txt states that parent
-dma-ranges is ignored when iommus is present.
-
-Tying cell widths to the parent MMIO bus also prevents a 64-bit
-DMA-capable virtio,mmio node on a 32-bit peripheral bus (such as
-virtio@130000 in arch/arm64/boot/dts/arm/foundation-v8.dtsi) from
-encoding 64-bit IOVA ranges.
-
-> +
-> +  power-domains:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    description:
-> +      Power domain required to access the VirtIO-MMIO registers.
+> +enum hfi_panel_color_order_type {
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_RGB   =3D 0x1,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_RBG   =3D 0x2,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_BRG   =3D 0x3,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_GRB   =3D 0x4,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_GBR   =3D 0x5,
+> +};
 
 [Severity: Low]
-Can the $ref on power-domains be dropped and maxItems: 1 added instead?
+Is BGR intentionally omitted from enum hfi_panel_color_order_type?
 
-Per Documentation/devicetree/bindings/writing-schema.rst, common
-properties like power-domains already inherit their type from core
-dtschema and should only specify binding-specific constraints (matching
-reg, interrupts, and iommus in this file).
+The MSM DSI hardware definition (dsi_rgb_swap in
+drivers/gpu/drm/msm/registers/display/dsi.xml) places SWAP_BGR between
+SWAP_RBG and SWAP_BRG, and other DSI-backed enums in this header preserve
+the 1-based hardware order.
 
-Without maxItems: 1, a DT listing multiple power domains passes schema
-validation, but genpd_dev_pm_attach() in drivers/pmdomain/core.c returns 0
-without attaching or powering on any domain when the count is not 1,
-leaving the VirtIO-MMIO registers unpowered.
+If DCP firmware follows that ordering, omitting BGR shifts BRG, GRB, and
+GBR off by one on the wire and configures the wrong channel swap.  Even if
+firmware only defines these five entries, BGR panels cannot be represented.
+
+[ ... ]
+
+> +enum hfi_panel_dcs_command_type {
+
+[ ... ]
+
+> +	HFI_DCS_CMD_PRE_RES_SWITCH              =3D 0x00000008,
+> +	HFI_DCS_CMD_RES_SWITCH                  =3D 0x0000009,
+> +	HFI_DCS_CMD_POST_RES_SWITCH             =3D 0x00000010,
+
+[ ... ]
+
+> +	HFI_DCS_CMD_PPS                         =3D 0x00000019,
+> +	HFI_DCS_CMD_ROI                         =3D 0x00000020,
+
+[ ... ]
+
+> +	HFI_DCS_CMD_QSYNC_OFFS                  =3D 0x00000024,
+> +	HFI_DCS_CMD_MAX                         =3D 0x00000025
+> +};
+
+[Severity: Low]
+Are the decimal-as-hex gaps in enum hfi_panel_dcs_command_type intentional?
+
+The values jump from 0x0000009 to 0x00000010 and from 0x00000019 to
+0x00000020, skipping 0x0a..0x0f and 0x1a..0x1f, while sibling HFI enums
+such as enum hfi_display_event_id in hfi_defs_display.h use contiguous
+hexadecimal numbering.
+
+If DCP firmware expects contiguous IDs (0x00..0x18 with MAX =3D 0x19),
+commands from HFI_DCS_CMD_POST_RES_SWITCH onward will send the wrong wire
+ID.  Even if firmware froze these values, HFI_DCS_CMD_MAX evaluates to 37
+for 25 entries, so documenting the 12 unmapped gaps would avoid confusion.
+
+Also, HFI_DCS_CMD_RES_SWITCH is formatted with 7 hex digits instead of 8.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D2
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D7
