@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 109EC606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCEB606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFdrunTS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Syf0dMDv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 75ED310F2EC;
-	Thu, 24 Dec 2026 06:20:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB83310F2EC
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:20:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9642F10F2EF;
+	Thu, 24 Dec 2026 06:20:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A76DE10F2EE
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:20:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B9FEF407E8;
- Thu, 24 Dec 2026 06:20:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291621F000D9;
- Thu, 24 Dec 2026 06:20:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E48786135E;
+ Thu, 24 Dec 2026 06:20:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2651C1F000D9;
+ Thu, 24 Dec 2026 06:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798093224;
- bh=1h3pFgKK2yZMoMqbC8KJiJ8T+gQD3J/jllgYi483Zhs=;
+ s=k20260515; t=1798093230;
+ bh=tjhi2exawW6t7wIFRBMFtCBJNCaMTZUcGTYn7V08ZRE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LFdrunTSrxgVCWCwAWLYixVNTNTWkgYcehJrJc8TgfnwbS68zJ5i5SyHjwX1zWFlZ
- 3GjOGsx3Ci2nDHjmmf/WAH1B2eldt774rmuI3FvdK8iaL4tkptetvsY2FNMCNdqems
- Mln9Q9Jm0oRQEI0S/3Z187tBJkghQM38P0WfA8hOqU3hLW97XfAbbS3mnIludthVL2
- 5slwj/+IV2O6Ba4/lQ5i5qSYTOhZJrnZltcBsVhslk3RocsTtDMjh13SGZnZewfaE2
- h0miE9nmBdTWUK2s//Jf69353qRX/Jy4yk1iNhHYlGdh+erDVy4kIVHfXp9lK1rHex
- A0hAhF1dCNMkA==
-Message-ID: <sashiko-outbox-286928@kernel.org>
+ b=Syf0dMDvGm2z1xgZNQrK0i5bEpr8+oUuizcL00G1RU/oKabysf9VTPRck/LrLarql
+ HeSpDetcngVdEHA8ShlEb1YkZzvuAnoGwQ52zRlzgLAUnPzFkLkWCO4Md9uctEE8DH
+ FplB1mydVnlQrqi9RmA/br9KDMkeiA7+qa0ubGdHQ8ZwZv44NzTBh7u35AD/WL2nEG
+ eVD+UJhNbtPDbd+T0EQEEMGjz0xm2Rg7u3KvInBwMGt+FyT/ZuOAHupUoelZGJd6WB
+ 11iVlqQvys6HXYSHundVG5Y1RGaY68DycMfkuoLTTa3tZeclK3EwNoEhIfeajWnnH0
+ wnD/HRaimrr8g==
+Message-ID: <sashiko-outbox-286929@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 08/25] drm/msm/dcp: Add HFI VirtIO transport
+Subject: Re: [PATCH v4 13/25] drm/msm/dcp: Add DCP planes
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-8-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-13-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-8-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-13-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:20:23 +0000
+Date: Thu, 24 Dec 2026 06:20:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,430 +62,686 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 14 potential
+Thank you for your contribution! Sashiko AI review found 23 potential
 issues to consider:
-- [High] drm/msm/dcp: stack use-after-free on HFI sync timeout or submit
-  failure
-- [Medium] drm/msm/dcp: double-fetch TOCTOU on coherent DMA response
-  buffers
-- [Medium] drm/msm/dcp: dcp_hfi_prepost_resp_bufs() fails init on rings
-  under 64 entries
-- [Medium] drm/msm/dcp: unbounded 20ms repost retry loop on broken
-  resp_vq
-- [Medium] drm/msm/dcp: dcp_hfi_resp_work() ignores shutdown_in_progress
-  in drain loop
-- [Medium] drm/msm/dcp: broken virtqueue interrupt suppression in HFI
-  drain loops
-- [Medium] drm/msm/dcp: unordered vq and shutdown updates in
-  dcp_hfi_restore_queues()
-- [Medium] drm/msm/dcp: O(N^2) packet unpacking over DMA memory in
-  dcp_hfi_resp_work()
-- [Medium] drm/msm/dcp: open-coded 30-40ms polling loop in
-  _dcp_hfi_buf_alloc()
-- [Medium] drm/msm/dcp: TX descriptors only reclaimed in
-  dcp_hfi_cmd_callback()
-- [Low] drm/msm/dcp: transport shutdown misreported as -ENOMEM in HFI
-  send paths
-- [Low] drm/msm/dcp: triplicated packet packing and unused vq arg in HFI
-  send
-- [Low] drm/msm/dcp: redundant xa_init() re-initializes live
-  pending_xa.xa_lock
-- [Low] drm/msm/dcp: unratelimited hex dump and errors in
-  dcp_hfi_resp_work()
+- [Critical] drm/msm/dcp: unlocked plane->state UAF and pipe race in
+  dcp_plane_pipe_busy()
+- [High] drm/msm/dcp: missing dcp_plane_state.h include breaks
+  dcp_crtc.c build
+- [High] drm/msm/dcp: missing old HFI pipe detach in
+  dcp_plane_atomic_update()
+- [High] drm/msm/dcp: out-of-order and stale pipe detach in
+  dcp_plane_atomic_disable()
+- [High] drm/msm/dcp: 90/270 rotation ignored in plane scaling and perf
+  calculations
+- [High] drm/msm/dcp: dcp_hfi_scale_alpha() left-shifts 16-bit alpha on
+  8-bpc displays
+- [High] drm/msm/dcp: stale plane visibility used during HFI pipe
+  assignment
+- [High] drm/msm/dcp: divide-by-zero on zero vblank mode in
+  dcp_plane_calc_bw()
+- [Medium] drm/msm/dcp: stale bandwidth/clock vote when all planes on
+  active CRTC hide
+- [Medium] drm/msm/dcp: missing mode scanout clock floor in
+  dcp_crtc_aggregate_bw()
+- [Medium] drm/msm/dcp: greedy VIG-first pipe allocation starves
+  YUV/scaled planes
+- [Medium] drm/msm/dcp: dcp_plane_atomic_create_state() returns NULL on
+  OOM
+- [Medium] drm/msm/dcp: unratelimited drm_err() in
+  dcp_plane_atomic_check()
+- [Medium] drm/msm/dcp: plane HFI commits lack commit_pm_active and
+  active CRTC guards
+- [Medium] drm/msm/dcp: sub-pixel RGB source size truncates to zero in
+  HFI SRC_ROI
+- [Medium] drm/msm/dcp: under-calculated YUV and downscaled BW in
+  dcp_plane_calc_bw()
+- [Medium] drm/msm/dcp: blocking HFI sync wait per disabled plane in
+  atomic commit
+- [Medium] drm/msm/dcp: non-alpha formats not forced opaque in dcp_plane
+  HFI props
+- [Medium] drm/msm/dcp: missing UBWC plane address/stride handling in
+  HFI packet
+- [Medium] drm/msm/dcp: HFI ATTACH_LAYER packed after SRC_ROI and
+  DEST_ROI
+- [Low] drm/msm/dcp: IS_ERR() used on NULL-returning
+  drm_atomic_get_new_crtc_state()
+- [Low] drm/msm/dcp: ignored property creation errors in
+  dcp_plane_init()
+- [Low] drm/msm/dcp: negative fps sign-extension and u64 overflow in
+  perf calc
 --
 
-commit f8af7e43bcc6856fe6ebaec84adc5ddbf4f154ff
+commit 4b935f359df3d6f75ae1294fe227d0b388dc89e9
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add HFI VirtIO transport
+drm/msm/dcp: Add DCP planes
 
-This commit adds the core DCP HFI transport over VirtIO, managing coherent
-DMA command and response buffer pools, virtqueue callbacks, synchronous and
-asynchronous packet submission, and queue teardown and restoration.
+This commit adds DRM plane support for DCP, including format and scaling
+validation, firmware pipe assignment, framebuffer preparation, bandwidth
+and clock calculation, atomic state handling, and HFI property packet
+submission.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c b/drivers/gpu/drm/msm=
-/dcp/dcp_hfi_core.c
-> new file mode 100644
-> index 0000000000000..22a9e9e613d23
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-> @@ -0,0 +1,886 @@
-[ ... ]
-> +	if (atomic_read(&hfi->shutdown_in_progress)) {
-> +		dev_dbg(hfi->dev,
-> +			"HFI shutdown in progress =E2=80=94 refusing %s buffer allocation\n",
-> +			pool_name);
-> +		return NULL;
-> +	}
-
-[Severity: Low]
-Does returning NULL here cause callers to misreport transport shutdown as
--ENOMEM?  dcp_hfi_send_sync_on_vq(), dcp_hfi_send_no_wait_flags(), and
-dcp_hfi_send_no_wait_atomic_flags() all treat a NULL buffer as TX pool
-exhaustion, returning -ENOMEM and logging spurious pool-exhausted errors
-instead of -ENODEV.  Returning ERR_PTR(-ENODEV) vs ERR_PTR(-ENOMEM) (or
-checking shutdown_in_progress directly in the send paths) would distinguish
-teardown from pool exhaustion.
-
-[ ... ]
-
-> +		if (retry < DCP_HFI_BUF_ALLOC_RETRIES)
-> +			usleep_range(DCP_HFI_BUF_ALLOC_SLEEP_US_MIN,
-> +				     DCP_HFI_BUF_ALLOC_SLEEP_US_MAX);
-> +	}
-
-[Severity: Medium]
-Does this open-coded polling loop stall display threads for 30-40 ms per
-retry even when TX buffers are freed right away?  Neither
-dcp_hfi_cmd_callback(), dcp_hfi_buf_free(), nor dcp_hfi_stop() wakes a
-waiter, and _dcp_hfi_buf_alloc() does not reclaim completed descriptors from
-hfi->cmd_vq before sleeping.  A brief burst that empties the 64-entry TX
-pool can drop several display frames and delay shutdown detection by up to
-40 ms; reclaiming completed TX buffers and using wait_event_timeout() woken
-on buffer return and shutdown would avoid the stall.
-
-[ ... ]
-
-> +struct dcp_hfi_buf *dcp_hfi_buf_alloc_atomic(struct dcp_hfi *hfi)
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp=
+/dcp_crtc.c
+> index 81ee894e54df8..8a03dca280376 100644
+> --- a/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+> @@ -84,6 +84,36 @@ dcp_crtc_atomic_create_state(struct drm_crtc *crtc)
+>  	return &cstate->base;
+>  }
+> =20
+> +static void dcp_crtc_aggregate_bw(struct drm_crtc_state *crtc_state,
+> +				  bool enable)
 > +{
-> +	struct dcp_hfi_buf *buf =3D NULL;
-> +	unsigned long flags;
+> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc_state);
+> +	struct drm_plane *plane;
+> +	const struct drm_plane_state *pstate;
 > +
-> +	if (atomic_read(&hfi->shutdown_in_progress))
-> +		return NULL;
+> +	cstate->dram_ib  =3D 0;
+> +	cstate->dram_ab  =3D 0;
+> +	cstate->llcc_ib  =3D 0;
+> +	cstate->llcc_ab  =3D 0;
+> +	cstate->core_clk =3D 0;
 > +
-> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
-> +	if (!list_empty(&hfi->cmd_free_list)) {
-> +		buf =3D list_first_entry(&hfi->cmd_free_list,
-> +				       struct dcp_hfi_buf, node);
-> +		list_del(&buf->node);
-> +	}
-> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
+> +	if (!enable)
+> +		return;
 > +
-> +	return buf;
-> +}
-
-[Severity: Medium]
-Can TX submission fail with -ENOMEM or -ENOSPC even when completed TX
-descriptors are already waiting in hfi->cmd_vq?  At runtime,
-virtqueue_get_buf() on cmd_vq is only called in dcp_hfi_cmd_callback(), not
-in dcp_hfi_buf_alloc_atomic() or dcp_hfi_send_cmd_async().  In IRQ-disabled
-callers such as DRM vblank enable/disable (which cannot run the TX callback
-on the local CPU), or when cmd_vq has fewer than 64 entries, commands are
-dropped even after firmware has consumed prior descriptors.  Reclaiming
-completed buffers from hfi->cmd_vq under hfi->cmd_lock when cmd_free_list is
-empty or before submission would prevent these spurious failures.
-
-[ ... ]
-
-> +	xa_destroy(&hfi->pending_xa);
-> +	xa_init(&hfi->pending_xa);
-> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
-> +}
-
-[Severity: Low]
-Is xa_init(&hfi->pending_xa) redundant here?  xa_destroy() already resets
-xa_head to NULL, clears marks, and frees internal nodes, leaving the XArray
-empty and reusable.  Calling xa_init() again re-initializes the live
-pending_xa.xa_lock spinlock in place via spin_lock_init() on every
-dcp_hfi_stop(), assigning a second lockdep class key across suspend/resume.
-
-[ ... ]
-
-> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
-> +	virtqueue_disable_cb(vq);
-> +	do {
-> +		while ((buf =3D virtqueue_get_buf(vq, &len)) !=3D NULL)
-> +			_dcp_hfi_buf_free_locked(buf, &hfi->cmd_free_list);
-> +	} while (!virtqueue_enable_cb(vq));
-> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
-> +}
-
-[Severity: Medium]
-Does calling virtqueue_disable_cb(vq) outside the loop leave virtqueue
-interrupts enabled on retry passes?  virtqueue_enable_cb() re-enables
-interrupts via virtqueue_enable_cb_prepare() before polling, so when it
-returns false the next iteration drains with interrupts enabled.
-
-The same pattern appears in dcp_hfi_resp_work(), where retry passes span the
-unlocked packet-processing section with local IRQs enabled, and
-dcp_hfi_resp_callback() also schedules resp_work without disabling RX
-callbacks first, allowing bursty responses to fire redundant IRQs and
-schedule_work() calls while resp_work is queued.  Moving
-virtqueue_disable_cb(vq) inside the loops (and suppressing callbacks in
-dcp_hfi_resp_callback()) would restore VirtIO interrupt suppression.
-
-[ ... ]
-
-> +			hdl.cmd_buffer =3D buf->data;
-> +			hdl.size =3D (u32)len;
-> +			rc =3D hfi_unpacker_get_header_info(&hdl, &hdr_info);
-
-[Severity: Medium]
-Can unpacking directly from coherent DMA memory buf->data suffer from a
-double-fetch TOCTOU?  hfi->resp_pool[i].data is allocated via
-dma_alloc_coherent(), and hfi_unpacker_get_packet_info() re-reads
-hdr->cmd_buff_info and packet->payload_info across hfi_sanitize_cmd_buff(),
-hfi_packet_at(), and the payload_size calculation:
-
-drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c:hfi_unpacker_get_packet_info() {
-    ...
-	if (GET_HEADER_SIZE(hdr->cmd_buff_info) > cmd_buf_hdl->size ||
-	    packet_num > hdr->num_packets || hfi_sanitize_cmd_buff(hdr))
-		return -EINVAL;
-
-	packet =3D hfi_packet_at(hdr, packet_num);
-	packet_size =3D GET_PACKET_SIZE(packet->payload_info);
-    ...
-	packet_info->payload_size =3D packet_size - sizeof(*packet);
-    ...
-}
-
-If the device mutates the buffer while it is being unpacked, hfi_packet_at()
-can walk past the 4096-byte buffer or payload_size can underflow, causing
-out-of-bounds reads during unpacking or in dcp_hfi_complete_pending().
-Copying the len response bytes into a private kernel buffer once before
-unpacking would prevent concurrent DMA modification.
-
-> +			if (rc) {
-> +				dev_warn_ratelimited(hfi->dev,
-> +						     "HFI resp: invalid header (rc=3D%d) len=3D%u\n",
-> +					     rc, len);
-> +				print_hex_dump(KERN_WARNING, "HFI resp raw: ",
-> +					       DUMP_PREFIX_OFFSET, 16, 4,
-> +					       buf->data, min_t(u32, len, 64), false);
-> +				goto repost;
-> +			}
-
-[Severity: Low]
-Can this unratelimited print_hex_dump() flood the kernel log when receiving
-repeated malformed headers, defeating the dev_warn_ratelimited() just above
-it?  Similarly, the HFI_RX_FLAGS_SYSTEM_ERROR and HFI_RX_FLAGS_DEVICE_ERROR
-branches inside the packet loop below call unratelimited dev_err(), which
-can emit up to 127 error lines per 4 KB response buffer.
-
-> +			for (pkt_num =3D 1; pkt_num <=3D hdr_info.num_packets; pkt_num++) {
-> +				memset(&pkt_info, 0, sizeof(pkt_info));
-> +				rc =3D hfi_unpacker_get_packet_info(&hdl, pkt_num,
-> +								  &pkt_info);
-
-[Severity: Medium]
-Does calling hfi_unpacker_get_packet_info() in this loop make multi-packet
-response unpacking O(N^2) over uncached DMA memory?  Every call runs
-hfi_sanitize_cmd_buff() across all N packets and then walks from packet 1 to
-pkt_num in hfi_packet_at().  A 4096-byte response holds up to 127 packets,
-causing up to 24,130 packet-header reads from dma_alloc_coherent() memory
-for a single response; validating once and iterating sequentially would
-reduce this to O(N).
-
-[ ... ]
-
-> +repost:
-> +			spin_lock_irqsave(&hfi->resp_drain_lock, drain_flags);
-> +			dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +			if (virtqueue_add_inbuf_premapped(vq, &buf->sg, 1, buf,
-> +							  NULL, GFP_ATOMIC)) {
-> +				list_add_tail(&buf->node, &hfi->resp_repost_list);
-> +				schedule_delayed_work(&hfi->resp_repost_work,
-> +						      msecs_to_jiffies(20));
-> +			}
-> +		}
+> +	drm_atomic_crtc_state_for_each_plane_state(plane, pstate, crtc_state) {
+> +		if (!pstate->visible)
+> +			continue;
 > +
-> +		if (virtqueue_kick_prepare(vq))
-> +			virtqueue_notify(vq);
-> +		if (virtqueue_enable_cb(vq))
-> +			break;
-> +	}
-
-[Severity: Medium]
-Can dcp_hfi_resp_work() keep reposting buffers, notifying firmware, and
-re-enabling callbacks after dcp_hfi_stop() sets shutdown_in_progress?
-shutdown_in_progress is only checked once at function entry, so while
-dcp_hfi_stop() waits in cancel_work_sync(&hfi->resp_work) before the VirtIO
-device is reset, ongoing async events can keep the drain loop running and
-stall suspend or driver removal.
-
-Also, dcp_hfi_cmd_callback() checks shutdown_in_progress before acquiring
-hfi->cmd_lock rather than re-checking under the lock, and
-dcp_hfi_quiesce_queues() holds resp_drain_lock instead of cmd_lock around
-virtqueue_disable_cb(hfi->cmd_vq).  Rechecking shutdown_in_progress under
-resp_drain_lock in the drain loop (and under cmd_lock in
-dcp_hfi_cmd_callback()) would let teardown stop cleanly.
-
-[ ... ]
-
-> +static int dcp_hfi_send_sync_on_vq(struct dcp_hfi *hfi,
-> +				   struct virtqueue *vq __maybe_unused,
-> +				   u32 cmd,
-> +				   enum hfi_cmd_buff_type cmd_type,
-> +				   u32 object_id,
-> +				   enum hfi_packet_payload_type payload_type,
-> +				   void *payload,
-> +				   u32 payload_size,
-> +				   u32 tx_flags,
-> +				   void *resp_data,
-> +				   size_t resp_len,
-> +				   unsigned int timeout_ms)
-
-[Severity: Low]
-Can dcp_hfi_send_sync_on_vq() be folded into dcp_hfi_send_sync() and the
-packet-packing boilerplate extracted into a helper?  The vq parameter is
-unused and always passed NULL by dcp_hfi_send_sync(), and the single-packet
-HFI header and packet setup is duplicated three times across
-dcp_hfi_send_sync_on_vq(), dcp_hfi_send_no_wait_flags(), and
-dcp_hfi_send_no_wait_atomic_flags().
-
-[ ... ]
-
-> +	if (!wait_for_completion_timeout(&comp.done, msecs_to_jiffies(timeout_m=
-s))) {
-> +		dev_err(hfi->dev,
-> +			"HFI cmd=3D0x%x buf_type=3D%s object_id=3D%u timed out after %ums (pk=
-t_id=3D%u)\n",
-> +			cmd, dcp_hfi_cmd_buff_type_name(cmd_type), object_id,
-> +			timeout_ms, packet_id);
-> +		spin_lock_irqsave(&hfi->resp_drain_lock, flags);
-> +		dcp_hfi_pending_find(hfi, packet_id);
-> +		spin_unlock_irqrestore(&hfi->resp_drain_lock, flags);
-> +		return -ETIMEDOUT;
-> +	}
+> +		const struct dcp_plane_state *dcp_pstate =3D to_dcp_plane_state(pstate=
+);
 
 [Severity: High]
-Can this timeout path trigger a stack use-after-free on comp?
+Does dcp_crtc.c fail to build at this commit when CONFIG_DRM_MSM_DCP is
+enabled?  None of the headers included by dcp_crtc.c pull in
+dcp_plane_state.h, so to_dcp_plane_state() and struct dcp_plane_state are
+undeclared here.  The missing include is only added later in commit
+"drm/msm/dcp: Integrate the DSI bridge with KMS", which breaks git bisect
+across the intermediate patches.
 
-dcp_hfi_resp_work() drops resp_drain_lock before unpacking packets, and
-dcp_hfi_complete_pending() erases comp from pending_xa and drops
-pending_lock before copying payload bytes and calling complete(&comp->done).
-Because the timeout path ignores a NULL return from dcp_hfi_pending_find(),
-it can unwind the stack frame owning comp while the worker is still writing
-to it:
+> +
+> +		cstate->dram_ib  =3D max(cstate->dram_ib, dcp_pstate->fetch_bw);
+> +		cstate->dram_ab +=3D dcp_pstate->fetch_bw;
+> +		cstate->llcc_ib  =3D max(cstate->llcc_ib, dcp_pstate->fetch_bw);
+> +		cstate->llcc_ab +=3D dcp_pstate->fetch_bw;
+> +		cstate->core_clk =3D max(cstate->core_clk, dcp_pstate->clk);
 
-CPU0 (sender)                     CPU1 (dcp_hfi_resp_work)
-wait_for_completion_timeout()
-  -> times out (0)
-                                  dcp_hfi_complete_pending()
-                                    dcp_hfi_pending_find() -> comp
-                                    /* pending_lock dropped */
-spin_lock(&hfi->resp_drain_lock)
-dcp_hfi_pending_find() -> NULL
-spin_unlock(&hfi->resp_drain_lock)
-return -ETIMEDOUT
-/* comp stack frame unwound */
-                                  memcpy(comp->resp_data, ...)
-                                  comp->status =3D status;  <-- use-after-f=
-ree
-                                  complete(&comp->done);  <-- use-after-free
+[Severity: Medium]
+Should cstate->core_clk start from the CRTC mode scanout clock floor rather
+than 0?  dcp_plane_calc_clk() scales with plane dst_w, so when an active
+CRTC displays only partial-screen planes (such as a small overlay or
+cursor), cstate->core_clk under-votes the MDP core clock compared to the
+full mode->hdisplay scanout rate, risking display underruns.  Compare
+_dpu_core_perf_calc_clk(), which initializes mode_clk from
+(u64)mode->vtotal * mode->hdisplay * drm_mode_vrefresh(mode).
 
-The same race exists in dcp_hfi_send_cmd_async() when
-virtqueue_add_outbuf_premapped() fails after publishing comp in pending_xa
-and ignores a NULL return from dcp_hfi_pending_find().  Checking the return
-value of dcp_hfi_pending_find() and waiting with
-wait_for_completion(&comp.done) when it returns NULL (or holding
-pending_lock across the payload copy, status write, and complete() call)
-would prevent the stack corruption.
+> +	}
+> +}
+
+[Severity: Medium]
+When an active CRTC transitions from visible planes to zero visible planes,
+does firmware retain the previous frame's bandwidth and clock votes?
+dcp_crtc_aggregate_bw() resets all fields to 0, but dcp_crtc_atomic_begin()
+gates dcp_hfi_crtc_set_bw() on (cstate->core_clk > 0 || cstate->dram_ib > 0)
+and therefore skips sending the zero vote, leaving the old votes pinned
+until a visible plane is committed or the CRTC is disabled.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane.c b/drivers/gpu/drm/msm/dc=
+p/dcp_plane.c
+> new file mode 100644
+> index 0000000000000..ff6ce28d61c8b
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_plane.c
 
 [ ... ]
 
-> +static int dcp_hfi_prepost_resp_bufs(struct dcp_hfi *hfi)
+> +static bool dcp_plane_pipe_busy(struct drm_atomic_commit *state,
+> +				struct drm_plane *self, u32 pipe_id)
 > +{
-> +	int i, ret;
+> +	struct drm_plane *plane;
+> +	struct drm_plane_state *plane_state;
+> +	struct drm_plane *iter_plane;
+> +	struct drm_plane_state *new_plane_state;
+> +	int i;
 > +
-> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
-> +		struct dcp_hfi_buf *buf =3D &hfi->resp_pool[i];
+> +	drm_for_each_plane(plane, state->dev) {
+> +		if (plane =3D=3D self)
+> +			continue;
 > +
-> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +
-> +		ret =3D virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
-> +						    buf, NULL, GFP_KERNEL);
-> +		if (ret) {
-> +			dev_warn(hfi->dev,
-> +				 "resp_vq full at buf %d/%d: %d\n",
-> +				 i, DCP_HFI_RESP_POOL_SIZE, ret);
-> +			break;
+> +		plane_state =3D plane->state;
+> +		for_each_new_plane_in_state(state, iter_plane, new_plane_state, i) {
+> +			if (iter_plane =3D=3D plane) {
+> +				plane_state =3D new_plane_state;
+> +				break;
+> +			}
 > +		}
+> +
+> +		if (plane_state && plane_state->crtc && plane_state->visible &&
+> +		    to_dcp_plane_state(plane_state)->hfi_pipe_id =3D=3D pipe_id)
+> +			return true;
 > +	}
-> +	return ret;
+> +
+> +	return false;
+> +}
+
+[Severity: Critical]
+Can reading plane->state for planes not in the current atomic state cause a
+use-after-free and double pipe assignment?
+
+During atomic_check, DRM only locks plane->mutex for planes included in
+state.  A concurrent commit on another plane (such as an unbound overlay or
+a plane on another CRTC) can swap and free that plane's state while
+dcp_plane_pipe_busy() dereferences it without holding plane->mutex:
+
+CPU0 (Commit A on CRTC 0)         CPU1 (Commit B on plane_B)
+dcp_plane_atomic_check()
+  dcp_plane_pipe_busy()
+    plane_state =3D plane_B->state
+                                  drm_atomic_helper_swap_state()
+                                  ...
+                                  dcp_plane_atomic_destroy_state()
+                                    kfree(old_plane_state)
+    plane_state->crtc  <-- use-after-free
+
+On multi-CRTC configurations, two concurrent commits on different CRTCs
+also hold disjoint locks and can both see the same VIG or DMA pipe as free
+in dcp_plane_assign_pipe(), assigning the same physical HFI pipe to two
+active CRTCs.  Tracking device-wide HFI pipe ownership in a drm_private_obj
+protected by its drm_modeset_lock would serialize both.
+
+> +
+> +static u32 dcp_plane_assign_pipe(struct dcp_dpu_kms *dcp_kms,
+> +				 struct drm_atomic_commit *state,
+> +				 struct drm_plane *plane,
+> +				 struct dcp_plane_state *pstate,
+> +				 bool yuv, bool scaling)
+> +{
+> +	const struct dcp_caps *caps =3D dcp_kms->caps;
+> +	u32 i, pipe_id;
+> +
+> +	/* YUV scanout requires a VIG pipe with the CSC path. */
+> +	if (dcp_plane_hfi_pipe_valid(dcp_kms, pstate->hfi_pipe_id) &&
+> +	    (!yuv || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
+> +	    (!scaling || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
+> +	    !dcp_plane_pipe_busy(state, plane, pstate->hfi_pipe_id))
+> +		return pstate->hfi_pipe_id;
+> +
+> +	/*
+> +	 * R1/virtual pipes are intentionally not allocated as independent
+> +	 * planes yet. They require transactional physical-pipe/R1 ownership
+> +	 * and multirect programming, which will be added with the resource
+> +	 * manager.
+> +	 */
+> +	for (i =3D 0; i < caps->num_vig_pipes; i++) {
+> +		pipe_id =3D caps->vig_pipe_ids[i];
+> +		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
+> +			return pipe_id;
+> +	}
+> +
+> +	if (yuv || scaling)
+> +		return U32_MAX;
+> +
+> +	for (i =3D 0; i < caps->num_dma_pipes; i++) {
+> +		pipe_id =3D caps->dma_pipe_ids[i];
+> +		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
+> +			return pipe_id;
+> +	}
+> +
+> +	return U32_MAX;
 > +}
 
 [Severity: Medium]
-Does this fail dcp_hfi_init() and dcp_hfi_restore_queues() with -ENOSPC
-whenever the VirtIO device advertises a resp_vq ring smaller than 64
-entries?  The loop always posts DCP_HFI_RESP_POOL_SIZE (64) buffers without
-clamping to virtqueue_get_vring_size(hfi->resp_vq), and returns the -ENOSPC
-from virtqueue_add_inbuf_premapped() directly even though it logs a warning
-as if partial fill were acceptable.  Clamping the count to
-min_t(unsigned int, DCP_HFI_RESP_POOL_SIZE,
-virtqueue_get_vring_size(hfi->resp_vq)) would allow probe and resume on
-smaller rings.
+Does searching vig_pipe_ids[] before dma_pipe_ids[] for unscaled RGB planes
+starve YUV and scaled planes?  Because planes start with hfi_pipe_id set to
+U32_MAX, initial unscaled RGB planes grab and indefinitely retain all VIG
+pipes while DMA pipes remain idle, causing later YUV or scaled overlay
+planes to fail atomic_check with -ENOSPC.  Unscaled RGB planes should
+prefer DMA pipes first.
 
 [ ... ]
 
-> +	list_for_each_entry_safe(buf, tmp, &hfi->resp_repost_list, node) {
-> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +		if (virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
-> +						  buf, NULL, GFP_ATOMIC)) {
-> +			retry =3D true;
-> +			break;
-> +		}
-> +		list_del_init(&buf->node);
-> +	}
-> +	if (virtqueue_kick_prepare(hfi->resp_vq))
-> +		virtqueue_notify(hfi->resp_vq);
-> +	spin_unlock_irqrestore(&hfi->resp_drain_lock, flags);
-> +	if (retry && !atomic_read(&hfi->shutdown_in_progress))
-> +		schedule_delayed_work(&hfi->resp_repost_work, msecs_to_jiffies(20));
+> +static u32 dcp_hfi_scale_alpha(const struct drm_plane_state *state, u32 =
+alpha)
+> +{
+> +	if (to_dcp_crtc_state(state->crtc->state)->topology_bits_per_component =
+>=3D 10)
+> +		return alpha;
+> +
+> +	return alpha << 8;
 > +}
 
-[Severity: Medium]
-Can this reschedule resp_repost_work every 20 ms indefinitely if resp_vq
-becomes broken?  Both dcp_hfi_resp_work() and dcp_hfi_resp_repost_work()
-treat a permanent -EIO from a broken virtqueue the same as a transient
-ring-full failure, causing a continuous 50 Hz wakeup loop until suspend or
-removal.  Checking for -EIO or virtqueue_is_broken(hfi->resp_vq) would stop
-retrying on a broken queue.
+[Severity: High]
+Should the 8-bpc branch shift right instead of left?  DRM plane alpha and
+dcp_compute_bg_alpha() are 16-bit values in [0, 0xffff], so on the default
+8-bpc topology (topology_bits_per_component =3D=3D 8) alpha << 8 overflows =
+16
+bits and zeroes the low byte (0x00ffff00 for opaque alpha), corrupting
+HFI_PROPERTY_LAYER_ALPHA and HFI_PROPERTY_LAYER_BG_ALPHA on every plane
+commit.
+
+> +
+> +static u64 dcp_plane_calc_bw(u32 bpp,
+> +			     const struct drm_display_mode *mode,
+> +			     const struct drm_rect *src,
+> +			     const struct drm_rect *dst)
+> +{
+> +	int src_w =3D drm_rect_width(src) >> 16;
+> +	int src_h =3D drm_rect_height(src) >> 16;
+> +	int dst_h =3D drm_rect_height(dst);
+> +	int fps   =3D drm_mode_vrefresh(mode);
+> +	int vbp   =3D mode->vtotal - mode->vsync_end;
+> +	int vpw   =3D mode->vsync_end - mode->vsync_start;
+> +	int vfp   =3D mode->vsync_start - mode->vdisplay;
+> +	u32 hw_latency =3D 25;
+> +	u64 scale_factor =3D (src_h > dst_h) ? mult_frac(src_h, 1, dst_h) : 1;
+> +	u64 plane_bw, prefill_bw;
+> +
+> +	plane_bw =3D (u64)src_w * mode->vtotal * fps * bpp * scale_factor;
+> +	prefill_bw =3D plane_bw * hw_latency;
+> +
+> +	if ((vbp + vpw) > hw_latency)
+> +		do_div(prefill_bw, (vbp + vpw));
+> +	else if ((vbp + vpw + vfp) < hw_latency)
+> +		do_div(prefill_bw, (vbp + vpw + vfp));
+> +	else
+> +		do_div(prefill_bw, hw_latency);
+
+[Severity: High]
+Can do_div(prefill_bw, (vbp + vpw + vfp)) divide by zero?
+drm_mode_validate_basic() and dcp_crtc_mode_valid() both allow a mode with
+vdisplay =3D=3D vsync_start =3D=3D vsync_end =3D=3D vtotal, where vbp + vpw=
+ + vfp is 0
+and the else-if branch triggers a kernel divide-by-zero exception or UBSAN
+fault.
+
+> +
+> +	/* HFI DRAM/LLCC votes are expressed in Kbps. */
+> +	return div_u64(max(plane_bw, prefill_bw), 1000);
+> +}
 
 [ ... ]
 
-> +	hfi->cmd_vq =3D cmd_vq;
-> +	hfi->resp_vq =3D resp_vq;
+> +void dcp_plane_calc_perf(const struct drm_plane_state *state,
+> +			 const struct drm_display_mode *mode,
+> +			 struct dcp_plane_perf *perf)
+> +{
+> +	struct drm_rect src, dst;
+> +	u32 bpp;
 > +
-> +	INIT_LIST_HEAD(&hfi->resp_repost_list);
-> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
-> +		buf =3D &hfi->resp_pool[i];
-> +		INIT_LIST_HEAD(&buf->node);
-> +	}
+> +	memset(perf, 0, sizeof(*perf));
 > +
-> +	ret =3D dcp_hfi_prepost_resp_bufs(hfi);
-> +	if (ret)
+> +	if (!state || !state->visible || !state->fb || !mode || !mode->clock ||
+> +	    !drm_mode_vrefresh(mode))
+> +		return;
+
+[Severity: Low]
+Can drm_mode_vrefresh(mode) return a negative int on extreme synthetic
+modes where the result overflows 32-bit signed int?  Checking
+drm_mode_vrefresh(mode) <=3D 0 instead of !drm_mode_vrefresh(mode) avoids
+sign-extending a negative fps into u64 inside dcp_plane_calc_bw() and
+dcp_plane_calc_clk().  Unchecked multiplications (plane_bw * hw_latency,
+clk *=3D src_h) and summation in dcp_crtc_aggregate_bw() can also wrap u64 =
+on
+synthetic modes.
+
+> +
+> +	src =3D drm_plane_state_src(state);
+> +	dst =3D drm_plane_state_dest(state);
+> +	bpp =3D drm_format_info_bpp(state->fb->format, 0);
+
+[Severity: Medium]
+Does querying only plane 0 bpp under-calculate bandwidth for multi-planar
+YUV formats?  For 4:2:0 formats (NV12, NV21, P010, YUV420, YVU420), plane 0
+omits the chroma planes and under-votes DRAM/LLCC bandwidth by 33%.
+
+In dcp_plane_calc_bw(), scale_factor =3D mult_frac(src_h, 1, dst_h) also
+truncates fractional vertical downscale ratios (such as 1080p to 720p) to
+an integer floor, under-voting bandwidth by up to nearly 50%; multiplying
+before dividing like dcp_plane_calc_clk() avoids this.  It is also worth
+confirming that DCP firmware expects Kbps (bits/sec / 1000) rather than
+DPU's kBps (bytes/sec / 1000).
+
+[ ... ]
+
+> +static int dcp_plane_build_one_hfi_props_packet(struct dcp_plane_state *=
+pstate,
+> +						const struct drm_plane_state *state,
+> +						u32 session_id, u32 packet_id,
+> +						u8 *packet)
+> +{
+
+[ ... ]
+
+> +	hfi_rotation =3D dcp_drm_to_hfi_rotation(state->rotation);
+> +	hfi_blend_op =3D dcp_drm_to_hfi_blend_op(state->pixel_blend_mode);
+> +
+> +	src_x =3D state->src_x >> 16;
+> +	src_y =3D state->src_y >> 16;
+> +	src_w =3D state->src_w >> 16;
+> +	src_h =3D state->src_h >> 16;
+> +	dst_x =3D state->crtc_x;
+> +	dst_y =3D state->crtc_y;
+> +	dst_w =3D state->crtc_w;
+> +	dst_h =3D state->crtc_h;
+> +
+> +	hfi_alpha =3D dcp_hfi_scale_alpha(state, state->alpha);
+> +	hfi_bg_alpha =3D dcp_hfi_scale_alpha(state,
+> +					   dcp_compute_bg_alpha(state->pixel_blend_mode,
+> +								state->alpha));
+
+[Severity: Medium]
+Should non-alpha formats (!fb->format->has_alpha, such as XRGB8888, RGB565,
+and NV12) force DRM_MODE_BLEND_PIXEL_NONE here?  The default pixel blend
+mode is DRM_MODE_BLEND_PREMULTI, so passing state->pixel_blend_mode
+unchanged programs HFI_BLEND_OP_PREMULTIPLIED and an inverted bg_alpha
+instead of HFI_BLEND_OP_OPAQUE with DRM_BLEND_ALPHA_OPAQUE - fg_alpha,
+breaking composition when plane alpha is translucent or the unused X byte
+is non-0xff.
+
+> +
+> +	for (i =3D 0; i < 4 && i < fb->format->num_planes; i++)
+> +		pitches[i] =3D fb->pitches[i];
+> +
+> +	for (i =3D 0; i < HFI_MAX_PLANES && i < fb->format->num_planes; i++)
+> +		fb_iova[i] =3D msm_framebuffer_iova(fb, i);
+
+[Severity: Medium]
+Does this handle DRM_FORMAT_MOD_QCOM_COMPRESSED (UBWC) buffer layouts
+correctly?  msm_framebuffer_init() packs all UBWC metadata and bitstream
+planes in bos[0] and explicitly leaves offsets[1] and pitches[1] unused and
+unvalidated for UBWC YUV formats.  Copying fb->pitches[i] and
+msm_framebuffer_iova(fb, i) linearly leaves metadata slots 2..3 zeroed and
+forwards unvalidated plane 1 offset/pitch values for UBWC NV12 and P010.
+
+> +
+> +	num_props_ptr =3D p++;
+> +
+> +	p =3D prop_roi(p, HFI_PROPERTY_LAYER_SRC_ROI, lid,
+> +		     src_x, src_y, src_w, src_h);
+> +	num_props++;
+> +
+> +	p =3D prop_roi(p, HFI_PROPERTY_LAYER_DEST_ROI, lid,
+> +		     dst_x, dst_y, dst_w, dst_h);
+> +	num_props++;
+> +
+> +	p =3D prop_attach(p, lid);
+> +	num_props++;
+
+[Severity: Medium]
+Should prop_attach() be packed before HFI_PROPERTY_LAYER_SRC_ROI and
+HFI_PROPERTY_LAYER_DEST_ROI?  hfi_properties_display.h documents
+HFI_PROPERTY_DISPLAY_ATTACH_LAYER as associating a layer before its
+properties are programmed, so firmware that parses the property array
+sequentially may reject or ignore the ROI properties on initial attach.
+
+[ ... ]
+
+> +static int dcp_plane_atomic_check(struct drm_plane *plane,
+> +				  struct drm_atomic_commit *state)
+> +{
+
+[ ... ]
+
+> +	if (!new_state->crtc)
+> +		return 0;
+> +
+> +	crtc_state =3D drm_atomic_get_new_crtc_state(state, new_state->crtc);
+> +	if (IS_ERR(crtc_state)) {
+> +		ret =3D PTR_ERR(crtc_state);
+> +		drm_err(plane->dev, "plane%u: failed to get CRTC state: %d\n",
+> +			plane->base.id, ret);
 > +		return ret;
+> +	}
+
+[Severity: Low]
+drm_atomic_get_new_crtc_state() returns NULL rather than an ERR_PTR when
+the CRTC is absent from state, so IS_ERR(crtc_state) is always false and
+would not catch a NULL pointer.  Checking !crtc_state (or calling
+drm_atomic_get_crtc_state()) fixes this.
+
+Similarly, dcp_plane_assign_pipe() dereferences caps unconditionally right
+after dcp_plane_hfi_pipe_valid() explicitly checks !dcp_kms->caps.
+
 > +
-> +	atomic_set(&hfi->shutdown_in_progress, 0);
+> +	if (!new_state->fb)
+> +		return 0;
 > +
-> +	return 0;
-> +}
+> +	scaling =3D new_state->src_w !=3D ((u32)new_state->crtc_w << 16) ||
+> +			  new_state->src_h !=3D ((u32)new_state->crtc_h << 16);
+
+[Severity: High]
+Does this scaling check account for 90-degree and 270-degree rotation?
+dcp_plane_init() advertises DRM_MODE_ROTATE_90 and DRM_MODE_ROTATE_270, but
+src_w and src_h are compared to crtc_w and crtc_h without swapping
+dimensions when drm_rotation_90_or_270(new_state->rotation) is set.  A 1:1
+non-square rotated plane falsely requires a VIG pipe (failing with -ENOSPC
+if only DMA pipes are free), while a scaled rotated plane with matching
+unrotated dimensions can be assigned a DMA pipe and fail
+drm_atomic_helper_check_plane_state() with -ERANGE.
+
+dcp_plane_calc_perf() also passes unrotated source coordinates to
+dcp_plane_calc_bw() and dcp_plane_calc_clk(), miscalculating bandwidth and
+clock votes under 90/270 rotation.  In addition, dcp_plane_init() exposes
+90/270 rotation on all planes without checking any pipe or format
+inline-rotation constraints.
+
+> +
+> +	pstate->hfi_pipe_id =3D dcp_plane_assign_pipe(dcp_kms, state, plane,
+> +						    pstate, new_state->fb->format->is_yuv,
+> +						    scaling);
+> +	if (pstate->hfi_pipe_id =3D=3D U32_MAX) {
+> +		drm_err(plane->dev, "plane%u: no compatible HFI pipe available\n",
+> +			plane->base.id);
+> +		return -ENOSPC;
+> +	}
 
 [Severity: Medium]
-Can concurrent TX or RX paths see shutdown_in_progress =3D=3D 0 alongside a
-stale NULL or old virtqueue pointer on ARM64?
+Should the userspace validation rejections in dcp_plane_atomic_check() use
+drm_dbg_atomic() instead of unratelimited drm_err()?  Routine
+DRM_MODE_ATOMIC_TEST_ONLY overlay probing hits these paths (pipe
+exhaustion, scaling, bounds, format, framebuffer size, pitch, and YUV
+alignment) every frame and will flood the kernel log.  The unsupported
+format path also logs a duplicate drm_err() immediately after an identical
+drm_dbg_atomic().
 
-dcp_hfi_restore_queues() writes hfi->cmd_vq, hfi->resp_vq, and
-hfi->resp_repost_list without holding cmd_lock or resp_drain_lock, and then
-clears shutdown_in_progress with a relaxed atomic_set():
+> +
+> +	if (dcp_plane_pipe_is_vig(dcp_kms->caps, pstate->hfi_pipe_id)) {
+> +		min_scale =3D FRAC_16_16(1, DCP_MAX_UPSCALE_RATIO);
+> +		max_scale =3D DCP_MAX_DOWNSCALE_RATIO << 16;
+> +	}
+> +
+> +	ret =3D drm_atomic_helper_check_plane_state(new_state, crtc_state,
+> +						  min_scale, max_scale,
+> +						  true, true);
 
-CPU0 (dcp_hfi_restore_queues)     CPU1 (dcp_hfi_send_cmd_async)
-hfi->cmd_vq =3D cmd_vq;             spin_lock(&hfi->cmd_lock)
-atomic_set(&shutdown_in_progress, 0)
-                                  atomic_read(&shutdown_in_progress) -> 0
-                                  virtqueue_add_outbuf(hfi->cmd_vq, ...)
-                                    <-- may see stale NULL cmd_vq
+[Severity: High]
+Can stale plane visibility cause spurious -ENOSPC failures during HFI pipe
+assignment?
 
-In addition, dcp_hfi_resp_work() loads vq =3D hfi->resp_vq before checking
-shutdown_in_progress and before acquiring resp_drain_lock, so it can also
-observe a stale resp_vq after restore.  Updating the queue pointers and
-clearing shutdown_in_progress under cmd_lock and resp_drain_lock (and
-loading hfi->resp_vq under resp_drain_lock after the shutdown check in
-dcp_hfi_resp_work()) would close both races.
+Three issues interact here:
+- Returning early on !new_state->crtc or !new_state->fb leaves
+  new_state->visible set to the duplicated old value (true), so a disabled
+  plane retains visible =3D=3D true and its old hfi_pipe_id.
+- dcp_plane_assign_pipe() runs before drm_atomic_helper_check_plane_state()
+  computes visibility, so a plane clipped completely off-screen or attached
+  to a disabled CRTC can fail with -ENOSPC when all compatible pipes are
+  busy.
+- drm_atomic_helper_check_planes() checks planes in ascending index order,
+  so dcp_plane_pipe_busy() reads higher-indexed planes' unchecked old
+  visible and hfi_pipe_id values, causing lower-indexed planes to see a
+  freeing pipe as busy or steal a VIG pipe from a higher-indexed YUV plane
+  becoming visible.
+
+> +	if (ret) {
+> +		drm_err(plane->dev, "plane%u: plane state check failed: %d\n",
+> +			plane->base.id, ret);
+> +		return ret;
+> +	}
+> +
+> +	if (!new_state->visible)
+> +		return 0;
+> +	if (new_state->crtc_x < 0 || new_state->crtc_y < 0 ||
+> +	    new_state->crtc_w <=3D 0 || new_state->crtc_h <=3D 0 ||
+> +	    (u64)new_state->crtc_x + new_state->crtc_w >
+> +			crtc_state->adjusted_mode.hdisplay ||
+> +	    (u64)new_state->crtc_y + new_state->crtc_h >
+> +			crtc_state->adjusted_mode.vdisplay) {
+
+[ ... ]
+
+> +	if (new_state->fb->format->is_yuv) {
+> +		u32 src_x =3D src.x1 >> 16;
+> +		u32 src_y =3D src.y1 >> 16;
+> +		u32 src_w =3D drm_rect_width(&src) >> 16;
+> +		u32 src_h =3D drm_rect_height(&src) >> 16;
+> +
+> +		if (src_w < 2 || src_h < 2) {
+
+[Severity: Medium]
+Can an RGB plane with a sub-pixel 16.16 source width or height (< 1.0 px)
+pass atomic_check and program a zero-sized SRC_ROI?  Minimum integer source
+size is only checked for YUV formats, so an RGB plane on a VIG pipe with
+src_w =3D 0x8000 and crtc_w =3D 1 passes scaling checks, truncates to 0 in
+dcp_plane_calc_bw() (producing a zero bandwidth vote), and packs a
+zero-width HFI_PROPERTY_LAYER_SRC_ROI.
+
+Separately, the bounds check above rejects partially off-screen planes
+using unclipped crtc_x/y/w/h instead of programming the clipped
+new_state->src and new_state->dst computed by
+drm_atomic_helper_check_plane_state().
+
+[ ... ]
+
+> +static void dcp_plane_atomic_update(struct drm_plane *plane,
+> +				    struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane_state *new_state =3D
+> +		drm_atomic_get_new_plane_state(state, plane);
+> +	struct dcp_plane_state *pstate =3D to_dcp_plane_state(new_state);
+> +	int ret;
+> +
+> +	drm_dbg_driver(plane->dev,
+> +		       "plane%u: atomic_update visible=3D%d fb=3D%u pipe_id=3D%u\n",
+> +		       plane->base.id, new_state->visible,
+> +		       new_state->fb ? new_state->fb->base.id : 0,
+> +		       pstate->hfi_pipe_id);
+> +
+> +	pstate->prop_pkt_size =3D 0;
+> +
+> +	if (!new_state->visible || !new_state->fb)
+> +		return;
+> +
+> +	ret =3D dcp_plane_submit_update(plane, new_state);
+
+[Severity: High]
+Does dcp_plane_atomic_update() leak an attached HFI pipe when a plane stays
+bound to a CRTC but becomes invisible, switches pipes, or migrates to
+another CRTC?  DRM calls atomic_update rather than atomic_disable whenever
+new_state->crtc is non-NULL, and dcp_plane_atomic_update() never inspects
+old_state to detach old_pstate->hfi_pipe_id.  After the commit finishes,
+dcp_plane_cleanup_fb() unpins and unmaps old_state->fb while the undetached
+firmware pipe can still DMA-read it, risking SMMU faults or DMA
+use-after-free.
+
+[Severity: Medium]
+Should dcp_plane_atomic_update() and dcp_plane_atomic_disable() check
+dcp_kms->commit_pm_active, crtc->state->active, and cstate->hfi_error
+before sending HFI commands?  When pm_runtime_resume_and_get() fails in
+dcp_dpu_kms_enable_commit(), dcp_crtc_atomic_begin() aborts with -EIO, but
+the plane callbacks only check dcp_crtc_get_session() and still transmit
+HFI packets without runtime PM active.
+
+> +	if (ret) {
+> +		drm_err(plane->dev,
+> +			"plane%u: HFI update failed: %d\n", plane->base.id, ret);
+> +		dcp_plane_set_hfi_error(new_state, ret);
+> +		return;
+> +	}
+> +}
+> +
+> +static void dcp_plane_atomic_disable(struct drm_plane *plane,
+> +				     struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane_state *old_state =3D
+> +		drm_atomic_get_old_plane_state(state, plane);
+> +	struct dcp_plane_state *pstate =3D to_dcp_plane_state(old_state);
+> +	int ret;
+> +
+> +	drm_dbg_driver(plane->dev,
+> +		       "plane%u: atomic_disable pipe_id=3D%u\n",
+> +		       plane->base.id, pstate->hfi_pipe_id);
+> +
+> +	ret =3D dcp_plane_submit_disable(plane, old_state);
+
+[Severity: High]
+Can dcp_plane_atomic_disable() tear down a pipe that was just assigned to
+another plane?
+
+dcp_plane_pipe_busy() only checks new_plane_state, so a lower-index plane B
+can reuse a pipe released by a higher-index disabling plane A in the same
+atomic commit.  Because drm_atomic_helper_commit_planes() iterates in
+ascending plane-index order, plane B attaches the pipe first and plane A's
+dcp_plane_atomic_disable() then sends HFI_PROPERTY_DISPLAY_DETACH_LAYER for
+the same pipe.  Additionally, dcp_plane_atomic_disable() detaches
+unconditionally without checking old_state->visible, so disabling a
+previously invisible plane can detach a pipe already claimed by another
+plane.
+
+[Severity: Medium]
+Does calling synchronous dcp_hfi_plane_disable() here stall the atomic
+commit thread for each disabled plane?  Every other per-frame HFI command
+submits asynchronously on the ordered command virtqueue, whereas
+dcp_plane_submit_disable() waits in dcp_hfi_send_sync() for a firmware
+response round-trip before remaining plane updates and FRAME_TRIGGER can be
+queued, risking dropped frames when hiding overlays or cursors.
+
+[ ... ]
+
+> +static struct drm_plane_state *
+> +dcp_plane_atomic_create_state(struct drm_plane *plane)
+> +{
+> +	struct dcp_plane_state *pstate;
+> +	u32 hfi_pipe_id =3D to_dcp_plane(plane)->hfi_pipe_id;
+> +
+> +	pstate =3D kzalloc_obj(*pstate, GFP_KERNEL);
+> +	if (!pstate)
+> +		return NULL;
+
+[Severity: Medium]
+Should this return ERR_PTR(-ENOMEM) instead of NULL?
+drm_mode_config_plane_create_state() only checks IS_ERR(plane_state), so
+returning NULL reports success with plane->state left NULL (compare
+dcp_crtc_atomic_create_state(), which returns ERR_PTR(-ENOMEM)).
+
+[ ... ]
+
+> +	ret =3D drm_plane_create_zpos_property(plane, 0, 0, DCP_ZPOS_MAX);
+> +	if (ret)
+> +		drm_dbg_driver(plane->dev, "plane%u: zpos property failed\n", hfi_pipe=
+_id);
+> +
+> +	drm_plane_create_alpha_property(plane);
+> +
+> +	drm_plane_create_blend_mode_property(plane,
+> +					     BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+> +		BIT(DRM_MODE_BLEND_PREMULTI) |
+> +		BIT(DRM_MODE_BLEND_COVERAGE));
+> +
+> +	drm_plane_create_rotation_property(plane,
+> +					   DRM_MODE_ROTATE_0,
+> +		DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90 |
+> +		DRM_MODE_ROTATE_180 | DRM_MODE_ROTATE_270 |
+> +		DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y);
+
+[Severity: Low]
+Should dcp_plane_init() propagate errors from these four property creation
+helpers via ERR_PTR(ret) instead of ignoring them?  Otherwise an allocation
+failure during probe silently exposes a partially initialized plane missing
+standard properties.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D8
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D13
