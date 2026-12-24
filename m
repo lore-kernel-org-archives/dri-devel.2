@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C79C606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EA6606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQ8MF0Ok
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUNH4G06
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C3E2310F2E5;
-	Thu, 24 Dec 2026 06:17:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 025B010F233
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:17:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 498B510F154;
+	Thu, 24 Dec 2026 06:18:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F06B210F2E7
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:18:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9B72643584;
- Thu, 24 Dec 2026 06:17:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E861F000DA;
- Thu, 24 Dec 2026 06:17:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 65E2460F2F;
+ Thu, 24 Dec 2026 06:18:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07771F000D9;
+ Thu, 24 Dec 2026 06:18:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798093064;
- bh=zwG9Zs/b4W36ry7BzlOhsAifuPdFBbE4ORUZFTRUc8c=;
+ s=k20260515; t=1798093086;
+ bh=/uiyErGU5uYtEAGp8aDlLmIAGw9q9dP8wjP1ZMw5g7U=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JQ8MF0OkyoF4+1y67sDLyf03xeTh25pP7d2eUJlRWAS1k+FyPiHCWvWNg5J5ioFVu
- qZnlqu2v3gvG6IwKZAvaFdblyremSTo8ySAB6/F9u9BQc7MyIVFDG9i4ASIKcTbV9z
- kwceR+3jWznvNmHUVnZ0jLLcLoYKV9zzhg07w6pb8XVEozB1PA5n1dEZCCZBErhJHc
- RixUGPtAhhWk5iJ1/fgnKhaNehuphYYTo125LV3y0I7CXBXMuBurJ39xURLHPs2Bkv
- h9JoHx8Ttl4Bi+Ar0NPwutpzbJ/miZhBhF7W3jAHVcBiWO7lrgkSQCTdDvOMSC01fG
- 5/xn5JgnYvfqw==
-Message-ID: <sashiko-outbox-286925@kernel.org>
+ b=kUNH4G06eH3cnIjwt5dw5oYzBGIcJCoGOutwhd4p3mlo2mAUVSxWt+rtMJ59mFJ59
+ s8RmEBaUCJyqQYB/vqbKzt3FXIWy5kAjlvCW58r5CNq2yfBPVxBBPxxhAeB5f8pyTy
+ JHRAe2OhkmMoNIF/44m9i2kHpoPMNN2Kr+LuBRdR1t2PXATGohQ0rydMcdzpPkPu7X
+ 6qY+OgQ1UPYHrU02vpi6WTct0hTYYTlj4BdCuGu4mFTfSIlbu6Qjl8qAHfal470Slt
+ svnRH0LoSy7oaJDQK0V/8IXNBch8psA2NhX4rE8cMSns2nfRQgYc/Ev3El8qi4jiY3
+ XU9LnjqgWKqgQ==
+Message-ID: <sashiko-outbox-286926@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 11/25] drm/msm/dcp: Add HFI DSI and panel commands
+Subject: Re: [PATCH v4 04/25] drm/msm/dcp: Add HFI packet helpers
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-11-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-4-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-11-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-4-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:17:43 +0000
+Date: Thu, 24 Dec 2026 06:18:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,356 +62,404 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] drm/msm/dcp: dcp_hfi_dcs_transfer() returns tx_len instead of
-  rx_len on read
-- [High] drm/msm/dcp: stack UAF on timeout in dcp_hfi_send_sync_on_vq()
-- [High] drm/msm/dcp: off-by-one DSC chroma_format and color_space enums
-- [High] drm/msm/dcp: stack use-after-free on timeout in
-  dcp_hfi_dsi_wait()
-- [Medium] drm/msm/dcp: dcp_hfi_dcs_transfer() rejects 0-parameter
-  generic DSI transfers
-- [Medium] drm/msm/dcp: dcp_hfi_dsi_configure() hardcodes 8-bit mode for
-  10-bit panels
-- [Medium] drm/msm/dcp: hardcoded 8-bit operating mode for 10-bit panels
-- [Medium] drm/msm/dcp: DMA double-fetch TOCTOU in HFI response
-  unpacking
-- [Low] drm/msm/dcp: dcp_hfi_dsi_configure() ignores cfg->dma_sched_line
-- [Low] drm/msm/dcp: struct dcp_dsi_hfi_config kernel-doc omits all
-  struct members
-- [Low] drm/msm/dcp: unchecked pending removal of comp3 on header A
-  failure
+- [Medium] drm/msm/dcp: Kconfig =3Dy dependencies disable allmodconfig and
+  modular builds
+- [Medium] drm/msm/dcp: TOCTOU double-fetch of wire fields in
+  hfi_unpacker.c
+- [Medium] drm/msm/dcp: display driver remains coupled to VIRTIO_MMIO
+  and QCOM_IPCC
+- [Low] drm/msm/dcp: Kconfig help text contradicts DT bindings and
+  default y
+- [Low] drm/msm/dcp: HFI_PACKET_SIZE_MAX 20-bit mask contradicts 21-bit
+  wire format
+- [Low] drm/msm/dcp: hfi_sanitize_cmd_buff() misses 4-byte alignment
+  check on packet_size
+- [Low] drm/msm/dcp: HFI_PACK duplicates HFI_PACK_VERSION verbatim in
+  hfi_packer.h
+- [Low] drm/msm/dcp: missing 4-byte alignment check in
+  hfi_sanitize_cmd_buff()
+- [Low] drm/msm/dcp: missing little-endian types and conversions in HFI
+  helpers
+- [Low] drm/msm/dcp: O(N^2) packet traversal in
+  hfi_unpacker_get_packet_info()
+- [Low] drm/msm/dcp: unused HFI_VAL_L32/H32 macros duplicate wordpart
+  helpers
+- [Low] drm/msm/dcp: unreachable bounds check in
+  hfi_util_kv_parser_get_next()
 --
 
-commit c41fed57eb29ed2947d5163a0a788f4c88414c87
+commit 13d7b12c6b5fe6aaf64d763512eb48a96f36e2e3
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add HFI DSI and panel commands
+drm/msm/dcp: Add HFI packet helpers
 
-This commit adds HFI command helpers for DSI mode validation, display
-session power transitions, panel initialization, and DCS transfers.
+This commit adds the DRM_MSM_DCP Kconfig option and implements HFI packet
+definitions, packing and unpacking helpers, and key/value parsing utilities
+for communicating with Qualcomm DCP firmware.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_config.h b/drivers/gpu/drm/m=
-sm/dcp/dcp_dsi_config.h
-> new file mode 100644
-> index 0000000000000..cfd822fd2fc86
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_config.h
-> @@ -0,0 +1,72 @@
+> diff --git a/drivers/gpu/drm/msm/Kconfig b/drivers/gpu/drm/msm/Kconfig
+> index ed1c4775d1e92..4d678a8074fc8 100644
+> --- a/drivers/gpu/drm/msm/Kconfig
+> +++ b/drivers/gpu/drm/msm/Kconfig
+> @@ -114,6 +114,31 @@ config DRM_MSM_DPU
+>  	  the MSM DRM driver. It is the display controller found in devices
+>  	  using e.g. SDM845 and newer platforms.
+> =20
+> +config DRM_MSM_DCP
+> +	bool "Enable DCP firmware-delegated display support in MSM DRM driver"
+> +	depends on DRM_MSM
+> +	depends on VIRTIO_MMIO=3Dy && QCOM_IPCC=3Dy
 
-[ ... ]
+[Severity: Medium]
+Does forcing VIRTIO_MMIO=3Dy and QCOM_IPCC=3Dy disable DRM_MSM_DCP under
+allmodconfig and modular builds?
 
-> +/**
-> + * struct dcp_dsi_hfi_config - DSI configuration passed to HFI.
-> + *
-> + * This contains the DSI output configuration plus mode-dependent values
-> + * assembled before the HFI configuration commands are sent.
-> + */
-> +struct dcp_dsi_hfi_config {
+Both VIRTIO_MMIO and QCOM_IPCC are tristate, so allmodconfig sets them and
+DRM_MSM to m, causing DRM_MSM_DCP to evaluate to n and skipping compile
+coverage of drivers/gpu/drm/msm/dcp/.  Allowing modular dependencies when
+DRM_MSM=3Dm (as ROCKCHIP_CDN_DP does with EXTCON=3Dy || (EXTCON=3Dm &&
+DRM_ROCKCHIP=3Dm)) would fix this.
+
+[Severity: Medium]
+As reported by Dmitry Baryshkov on v2 [1], should the DCP display driver
+avoid depending on VIRTIO_MMIO and QCOM_IPCC altogether?
+
+Keeping the IPCC and VirtIO MMIO host coupled into DRM_MSM_DCP prevents the
+VirtIO display driver from working over standalone virtio-mmio or virtio-pci
+(such as VM passthrough).  Later patches in this series keep dcp_power.c
+under DRM_MSM_DCP and have dcp_virtio_probe() and dcp_power_get_from_vdev()
+require a virtio,device34 OF node whose grandparent is the qcom,dcp-power
+platform device, failing probe with -ENODEV or -EPROBE_DEFER otherwise.
+
+> +	select DRM_MSM_KMS
+> +	select DRM_BRIDGE_CONNECTOR
+> +	select DRM_MIPI_DSI
+> +	select DRM_DISPLAY_DSC_HELPER
+> +	default y
+> +	help
+> +	  Compile in support for the DCP (Display Coprocessor) firmware-delegat=
+ed
+> +	  display architecture in the MSM DRM driver.
+> +
+> +	  DCP is used on Hawi (qcom,hawi) SoC where all display hardware is
+> +	  owned by a separate Display Coprocessor firmware. The host AP
+> +	  communicates with DCP via two interfaces:
+> +	    - IPCC SMP2P mailbox: power notifications and response wakeups
+> +	    - HFI over VirtIO MMIO: display command/response exchange
+> +
+> +	  DPU and bridge nodes in the Device Tree are topology-only (no
+> +	  compatible string, no reg). The driver detects them by node name
+> +	  prefix using of_node_name_prefix().
+> +
+> +	  If unsure, say N.
 
 [Severity: Low]
-This opens a kernel-doc comment with /** without documenting any of the
-struct members, which triggers scripts/kernel-doc warnings on W=3D1 and
-htmldocs builds.  Either document the members or use a regular /* comment.
+Does the help text here contradict the DT bindings and the default y
+setting?
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_dsi.c b/drivers/gpu/drm/msm/=
-dcp/dcp_hfi_dsi.c
+qcom,dcp-power.yaml and dcp_power.c use a direct IPCC mailbox channel and
+interrupt rather than SMP2P.  qcom,dcp.yaml requires
+compatible =3D "virtio,device34", reg on interface@N and dsi@N children, and
+OF graph ports rather than topology-only nodes matched by name prefix.
+Also, "If unsure, say N." conflicts with default y, and select
+DRM_BRIDGE_CONNECTOR is already implied by select DRM_MSM_KMS.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h b/drive=
+rs/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h
 > new file mode 100644
-> index 0000000000000..2f8aaca6f3470
+> index 0000000000000..b767e6ee8e405
 > --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_dsi.c
-> @@ -0,0 +1,166 @@
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h
+> @@ -0,0 +1,79 @@
 
 [ ... ]
 
-> +int dcp_hfi_display_mode_validate(struct dcp_hfi *hfi, u32 session_id,
-> +				  const struct drm_display_mode *mode, u64 clk_rate_hz)
-> +{
-> +	struct hfi_display_mode_info info;
-> +	int ret;
+> +/* Header size field width. */
+> +#define HFI_HEADER_SIZE_MAX                                   0x00ffffff
+> +/* Packet size field width. */
+> +#define HFI_PACKET_SIZE_MAX                                   0x000fffff
 > +
-> +	dcp_hfi_fill_mode_info(&info, mode);
-> +	info.clk_rate_hz_lo =3D lower_32_bits(clk_rate_hz);
-> +	info.clk_rate_hz_hi =3D upper_32_bits(clk_rate_hz);
-> +	dcp_hfi_dump_mode_info(hfi, "HFI MODE_VALIDATE", session_id, &info);
+> +#define HFI_HEADER_CMD_BUFF_TYPE_START_BIT                              =
+     24
+> +#define HFI_PACKET_PAYLOAD_TYPE_START_BIT                               =
+ 21
 > +
-> +	ret =3D dcp_hfi_send_sync(hfi,
-> +				HFI_COMMAND_DISPLAY_MODE_VALIDATE,
-> +				HFI_CMD_BUFF_DISPLAY, session_id,
-> +				HFI_PAYLOAD_U32_ARRAY,
-> +				&info, sizeof(info),
-> +				HFI_TX_FLAGS_RESPONSE_REQUIRED |
-> +				HFI_TX_FLAGS_NON_DISCARDABLE,
-> +				NULL, 0,
-> +				DCP_HFI_TIMEOUT_MODE_MS);
-
-[Severity: High]
-Can a timeout in dcp_hfi_send_sync() cause a stack use-after-free in
-dcp_hfi_complete_pending()?
-
-All of the new synchronous helpers here and dcp_hfi_dcs_transfer() call
-dcp_hfi_send_sync() -> dcp_hfi_send_sync_on_vq() (from commit "drm/msm/dcp:
-Add HFI VirtIO transport"), which allocates comp on the stack and relies on
-hfi->resp_drain_lock on timeout.  However, dcp_hfi_resp_work() drops
-resp_drain_lock right after virtqueue_get_buf() and before calling
-dcp_hfi_complete_pending(), which erases comp under pending_lock and then
-writes to comp with no lock held:
-
-CPU0                                CPU1
-dcp_hfi_send_sync_on_vq()           dcp_hfi_resp_work()
-  wait_for_completion_timeout()       spin_unlock_irqrestore(resp_drain_loc=
-k)
-                                      dcp_hfi_complete_pending()
-                                        comp =3D dcp_hfi_pending_find()
-  (times out)
-  spin_lock_irqsave(resp_drain_lock)
-  dcp_hfi_pending_find() -> NULL
-  spin_unlock_irqrestore(...)
-  return -ETIMEDOUT (comp popped)
-                                        comp->status =3D status; <-- UAF
-                                        complete(&comp->done); <-- UAF
-
-Because the NULL return from dcp_hfi_pending_find() is ignored, the stack
-frame unwinds while CPU1 still writes to comp->status, comp->resp_data, and
-comp->done.  Holding hfi->pending_lock across completing comp (or waiting
-for completion when dcp_hfi_pending_find() returns NULL) would prevent this.
-
-[Severity: Medium]
-Can concurrent DMA mutation of a VirtIO response buffer cause out-of-bounds
-reads when unpacking responses to these HFI commands?
-
-In commit "drm/msm/dcp: Add HFI VirtIO transport" and commit "drm/msm/dcp:
-Add HFI packet helpers", dcp_hfi_resp_work() passes the live coherent DMA
-buffer buf->data directly to hfi_unpacker_get_packet_info() without copying
-it into private kernel memory:
-
-drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c:hfi_sanitize_cmd_buff() {
-	packet_size =3D GET_PACKET_SIZE(packet->payload_info);
-	if (packet_size < sizeof(*packet) ||
-	    packet_size > hdr_size - total_pkt_size)
-		return -EINVAL;
-
-	total_pkt_size +=3D packet_size;
-	packet =3D hfi_packet_next(packet);
-}
-
-hfi_packet_next() re-reads packet->payload_info instead of advancing by
-packet_size, and hfi_unpacker_get_packet_info() then walks the DMA buffer
-again via hfi_packet_at() and re-reads packet->payload_info to compute
-packet_size - sizeof(*packet).  A faulty or non-conforming VirtIO host
-modifying payload_info between reads can advance past the 4 KiB buffer or
-underflow payload_size.  Snapshotting the response buffer before parsing
-would avoid the double fetch.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c b/drivers/gpu/d=
-rm/msm/dcp/dcp_hfi_dsi_config.c
-> new file mode 100644
-> index 0000000000000..2812ba0c0ceb1
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c
-> @@ -0,0 +1,633 @@
-
-[ ... ]
-
-> +static bool dcp_hfi_dsi_wait(struct dcp_hfi *hfi,
-> +			     struct dcp_hfi_completion *comp)
-> +{
-> +	unsigned long flags;
-> +
-> +	if (wait_for_completion_timeout(&comp->done,
-> +					msecs_to_jiffies(DCP_HFI_TIMEOUT_DISPLAY_MS)))
-> +		return false;
-> +
-> +	/* Serialize removal with response dispatch before the stack object die=
-s. */
-> +	spin_lock_irqsave(&hfi->resp_drain_lock, flags);
-> +	dcp_hfi_pending_find(hfi, comp->packet_id);
-> +	spin_unlock_irqrestore(&hfi->resp_drain_lock, flags);
-> +	return true;
-> +}
-
-[Severity: High]
-Does dcp_hfi_dsi_wait() have a stack use-after-free when a firmware
-response races with the timeout?
-
-dcp_hfi_dsi_configure() allocates comp1, comp2, and comp3 on the stack and
-returns -ETIMEDOUT as soon as dcp_hfi_dsi_wait() returns true.  As in
-dcp_hfi_send_sync_on_vq(), dcp_hfi_resp_work() drops hfi->resp_drain_lock
-before calling dcp_hfi_complete_pending(), which removes comp under
-pending_lock and then writes comp->status and calls complete(&comp->done)
-unlocked:
-
-CPU0                                CPU1
-dcp_hfi_dsi_wait()                  dcp_hfi_resp_work()
-  wait_for_completion_timeout()       spin_unlock_irqrestore(resp_drain_loc=
-k)
-                                      dcp_hfi_complete_pending()
-                                        comp =3D dcp_hfi_pending_find()
-  (times out)
-  spin_lock_irqsave(resp_drain_lock)
-  dcp_hfi_pending_find() -> NULL
-  spin_unlock_irqrestore(...)
-  return true
-dcp_hfi_dsi_configure() returns
-  (comp1/2/3 popped off stack)
-                                        comp->status =3D status; <-- UAF
-                                        complete(&comp->done); <-- UAF
-
-If dcp_hfi_pending_find() returns NULL, the completion is already claimed
-and dcp_hfi_dsi_wait() must wait_for_completion(&comp->done) before
-returning (or dcp_hfi_complete_pending() must hold pending_lock across
-complete()).
-
-[ ... ]
-
-> +	num_props++;
-> +	p +=3D HFI_PACK(p, HFI_PROPERTY_PANEL_OPERATING_MODE,
-> +		       is_cmd_mode ? HFI_PANEL_CMD_MODE_8_BIT :
-> +		       HFI_PANEL_VIDEO_MODE_8_BIT);
-
-[Severity: Medium]
-Should HFI_PROPERTY_PANEL_OPERATING_MODE select the 10-bit mode constants
-for 10-bit panels?
-
-enum hfi_panel_modes defines HFI_PANEL_VIDEO_MODE_10_BIT and
-HFI_PANEL_CMD_MODE_10_BIT, and dcp_bpp_to_hfi() handles 30 bpp while DSC
-can configure 10 bits per component.  Hardcoding the 8-bit modes sends
-firmware an inconsistent bit depth for 10-bit panels.
-
-[Severity: Medium]
-Does hardcoding HFI_PANEL_CMD_MODE_8_BIT and HFI_PANEL_VIDEO_MODE_8_BIT
-here mismatch HFI_PANEL_BPP_30 and 10-bpc DSC configurations?
-
-dcp_bpp_to_hfi() maps 30 bpp (MIPI_DSI_FMT_RGB101010) to HFI_PANEL_BPP_30
-and HFI_PROPERTY_PANEL_COMPRESSION_DATA forwards
-cfg->dsc->bits_per_component directly, while enum hfi_panel_modes provides
-HFI_PANEL_VIDEO_MODE_10_BIT and HFI_PANEL_CMD_MODE_10_BIT.  Pairing 30 bpp
-or 10-bpc DSC with an 8-bit operating mode can cause firmware to reject
-panel initialization or misconfigure color depth.
-
-[ ... ]
-
-> +	num_props++;
-> +	p +=3D HFI_PACK(p, HFI_PROPERTY_PANEL_DMA_SCHEDULE_WINDOW, dma_win);
-> +	payload[0] =3D num_props;
+> +#define GET_HEADER_SIZE(data)           \
+> +	((data) & ((1 << HFI_HEADER_CMD_BUFF_TYPE_START_BIT) - 1))
+> +#define GET_HEADER_CMD_BUFF_TYPE(data)         \
+> +	((data) >> HFI_HEADER_CMD_BUFF_TYPE_START_BIT)
+> +#define GET_PACKET_SIZE(data)           \
+> +	((data) & ((1 << HFI_PACKET_PAYLOAD_TYPE_START_BIT) - 1))
 
 [Severity: Low]
-Is cfg->dma_sched_line intentionally omitted here?
+Should HFI_PACKET_SIZE_MAX be 0x001fffff rather than 0x000fffff?
 
-struct dcp_dsi_hfi_config exposes dma_sched_line alongside dma_sched_window
-and hfi_properties_panel.h defines HFI_PROPERTY_PANEL_DMA_SCHEDULE_LINE,
-but cfg->dma_sched_line is never read or packed anywhere in the driver.
-
-[ ... ]
-
-> +	if (cfg->dsc) {
-> +		u32 chroma_format =3D 0;
-> +		u32 color_space =3D 0;
-> +
-> +		if (cfg->dsc->native_422)
-> +			chroma_format =3D 1;
-> +		else if (cfg->dsc->native_420)
-> +			chroma_format =3D 2;
-> +		if (cfg->dsc->native_422 || cfg->dsc->native_420)
-> +			color_space =3D 1;
-
-[Severity: High]
-Are chroma_format and color_space off by one here?
-
-In drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h, both enums are 1-based:
-
-enum hfi_panel_chroma_format_type {
-	HFI_PANEL_CHROMA_FORMAT_444     =3D 1,
-	HFI_PANEL_CHROMA_FORMAT_422     =3D 2,
-	HFI_PANEL_CHROMA_FORMAT_420     =3D 3,
-};
-
-enum hfi_panel_color_space_type {
-	HFI_PANEL_COLOR_SPACE_RGB     =3D 1,
-	HFI_PANEL_COLOR_SPACE_YUV     =3D 2,
-};
-
-Sending 0/1/2 and 0/1 causes standard RGB 4:4:4 DSC to send undefined 0
-values, and YUV 4:2:2 / 4:2:0 to send RGB 4:4:4 / 4:2:2 instead.  Using the
-HFI_PANEL_CHROMA_FORMAT_* and HFI_PANEL_COLOR_SPACE_* constants directly
-would fix this.
+struct hfi_packet documents payload_info size as bits [20:0] (21 bits) and
+GET_PACKET_SIZE() masks with (1 << 21) - 1, so the 20-bit constant causes
+hfi_create_packet() to reject packets between 0x00100000 and 0x001fffff
+bytes.
 
 [ ... ]
 
-> +	ret =3D dcp_hfi_pending_add(hfi, &comp3);
-> +	if (ret) {
-> +		dev_err(hfi->dev,
-> +			"dsi%u: PANEL_INIT: failed to register GENERIC_CAPS completion: %d\n",
-> +			dsi_idx, ret);
-> +		goto err_free_both;
-> +	}
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h b/drivers/gpu/drm/m=
+sm/dcp/hfi/hfi_packer.h
+> new file mode 100644
+> index 0000000000000..460c11c724162
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h
+> @@ -0,0 +1,65 @@
+
+[ ... ]
+
+> +/* Pack a version-zero property and return its serialized word count. */
+> +#define HFI_PACK(payload, property_id, ...) \
+> +({ \
+> +	const u32 __hfi_values[] =3D { __VA_ARGS__ }; \
+> +	u32 *__hfi_payload =3D (payload); \
+> +	u32 __hfi_count =3D ARRAY_SIZE(__hfi_values); \
+> +\
+> +	*__hfi_payload++ =3D HFI_PACK_KEY(property_id, 0, __hfi_count); \
+> +	memcpy(__hfi_payload, __hfi_values, sizeof(__hfi_values)); \
+> +	__hfi_count + 1; \
+> +})
 > +
-> +	ret =3D dcp_hfi_send_cmd_async(hfi, buf1,
-> +				     hfi_get_header_size(&hdl1), &comp1);
-> +	if (ret) {
-> +		dev_err(hfi->dev,
-> +			"dsi%u: PANEL_INIT caps/generic (header A) failed\n",
-> +			dsi_idx);
-> +		dcp_hfi_pending_find(hfi, packet_id3);
-> +		dcp_hfi_buf_free(hfi, buf2);
-> +		return ret;
+> +/* Pack a property with an explicitly selected protocol version. */
+> +#define HFI_PACK_VERSION(payload, property_id, version, ...) \
+> +({ \
+> +	const u32 __hfi_values[] =3D { __VA_ARGS__ }; \
+> +	u32 *__hfi_payload =3D (payload); \
+> +	u32 __hfi_count =3D ARRAY_SIZE(__hfi_values); \
+> +\
+> +	*__hfi_payload++ =3D HFI_PACK_KEY(property_id, version, __hfi_count); \
+> +	memcpy(__hfi_payload, __hfi_values, sizeof(__hfi_values)); \
+> +	__hfi_count + 1; \
+> +})
+
+[Severity: Low]
+Can HFI_PACK() forward to HFI_PACK_VERSION(payload, property_id, 0,
+__VA_ARGS__) instead of duplicating the macro body verbatim?
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h b/drivers/gpu/drm/m=
+sm/dcp/hfi/hfi_packet.h
+> new file mode 100644
+> index 0000000000000..80c6b2b64cfd6
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h
+> @@ -0,0 +1,76 @@
+
+[ ... ]
+
+> +/* HFI header: size [23:0], command-buffer type [31:24]. */
+> +struct hfi_header {
+> +	u32 cmd_buff_info;
+> +	u16 device_id;
+> +	u16 object_id;
+> +	u32 timestamp_hi;
+> +	u32 timestamp_lo;
+> +	u32 header_id;
+> +	u32 reserved[2];
+> +	u32 num_packets;
+> +};
+
+[Severity: Low]
+Should these wire-format HFI structures use __le32/__le16 with explicit
+little-endian conversions?
+
+struct hfi_header, struct hfi_packet, and the shared DMA descriptors in
+hfi_defs_common.h use host-endian u32/u16 fields, and hfi_packer.c,
+hfi_unpacker.c, and hfi_utils.c perform raw host-endian loads, stores, and
+arithmetic (such as hdr->cmd_buff_info +=3D pkt_size).  Because DRM_MSM_DCP
+does not depend on !CPU_BIG_ENDIAN and DCP negotiates VIRTIO_F_VERSION_1
+(little-endian), big-endian kernels will byte-swap every HFI command and
+response.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c b/drivers/gpu/drm=
+/msm/dcp/hfi/hfi_unpacker.c
+> new file mode 100644
+> index 0000000000000..e5b1a1c48b014
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c
+> @@ -0,0 +1,157 @@
+
+[ ... ]
+
+> +	packet =3D hfi_packet_first(hdr);
+> +	for (i =3D 0; i < hdr->num_packets; i++) {
+> +		if (total_pkt_size > hdr_size - sizeof(*packet))
+> +			return -EINVAL;
+> +
+> +		packet_size =3D GET_PACKET_SIZE(packet->payload_info);
+> +		if (packet_size < sizeof(*packet) ||
+> +		    packet_size > hdr_size - total_pkt_size)
+> +			return -EINVAL;
+> +
+> +		total_pkt_size +=3D packet_size;
+> +		packet =3D hfi_packet_next(packet);
 > +	}
 
 [Severity: Low]
-On header A submission failure, does ignoring the return value of
-dcp_hfi_pending_find(hfi, packet_id3) risk a stack use-after-free on comp3?
+Can a non-4-byte-aligned packet_size in a firmware response misalign
+subsequent struct hfi_packet pointers here?
 
-Because comp3 is published in hfi->pending_xa before
-dcp_hfi_send_cmd_async() runs, an unsolicited or stale response matching
-packet_id3 could be claimed by dcp_hfi_complete_pending() before this error
-path runs.  Since dcp_hfi_complete_pending() writes comp3.status and calls
-complete(&comp3.done) after dropping pending_lock, returning without
-checking for NULL leaves comp3 popped off the stack while it is still being
-completed.
+struct hfi_packet is not __packed, so if an earlier packet in a multi-packet
+response has a packet_size that is not a multiple of sizeof(u32),
+hfi_packet_next() advances to an unaligned address and triggers misaligned
+u32 loads (UBSAN alignment warnings or faults on strict-alignment targets).
+Checking IS_ALIGNED(packet_size, sizeof(u32)) here would prevent that.
 
 [ ... ]
 
-> +ssize_t dcp_hfi_dcs_transfer(struct dcp_hfi *hfi, u32 session_id,
-> +			     const struct mipi_dsi_msg *msg,
-> +			     void *tx_buf, dma_addr_t tx_iova,
-> +			     void *rx_buf, dma_addr_t rx_iova,
-> +			     u32 post_wait_ms, u32 ctrl_idx)
-> +{
-> +	struct hfi_dsi_cmd_desc cmd_desc =3D {};
-> +	static atomic_t seq_no =3D ATOMIC_INIT(0);
-> +	int ret;
+> +	hdr =3D cmd_buf_hdl->cmd_buffer;
+> +	if (GET_HEADER_SIZE(hdr->cmd_buff_info) > cmd_buf_hdl->size ||
+> +	    packet_num > hdr->num_packets || hfi_sanitize_cmd_buff(hdr))
+> +		return -EINVAL;
 > +
-> +	if (!msg || !msg->tx_buf || !msg->tx_len)
+> +	packet =3D hfi_packet_at(hdr, packet_num);
+> +	packet_size =3D GET_PACKET_SIZE(packet->payload_info);
+> +	packet_info->cmd =3D packet->cmd;
+> +	packet_info->flags =3D packet->flags;
+> +	packet_info->id =3D packet->id;
+> +	packet_info->packet_id =3D packet->packet_id;
+> +	packet_info->payload_type =3D GET_PACKET_PAYLOAD_TYPE(packet->payload_i=
+nfo);
+> +	packet_info->payload_size =3D packet_size - sizeof(*packet);
+> +	packet_info->payload_ptr =3D packet_info->payload_size ?
+> +		(void *)(packet + 1) : NULL;
+
+[Severity: Medium]
+Can concurrent DMA writes to the shared response buffer cause out-of-bounds
+reads or payload_size underflow here?
+
+dcp_hfi_resp_work() passes dma_alloc_coherent() buffers directly to
+hfi_unpacker_get_packet_info() without copying them to private memory.  Wire
+fields are fetched multiple times between validation and use:
+
+CPU0                                  DCP firmware (DMA)
+hfi_unpacker_get_packet_info()
+  hfi_sanitize_cmd_buff(hdr)
+    validates packet->payload_info
+                                      shrinks packet->payload_info
+                                        below sizeof(*packet)
+  packet =3D hfi_packet_at(...)
+  packet_size =3D GET_PACKET_SIZE(...)
+  payload_size =3D packet_size -
+                 sizeof(*packet)      <-- u32 underflow (~4 GiB)
+
+Similarly, hfi_sanitize_cmd_buff() re-reads hdr->cmd_buff_info without
+re-checking cmd_buf_hdl->size and advances via hfi_packet_next() instead of
+the validated local packet_size, and hfi_unpacker_get_kv_pairs()
+double-fetches *kv_pairs_key between bounds checking and storing
+kv_pairs[i].key.  Reading each wire field once via READ_ONCE() and locating
+the packet during a single bounds-checked pass would close these windows.
+
+[Severity: Low]
+Does calling hfi_sanitize_cmd_buff() and hfi_packet_at() on every lookup
+cause O(N^2) packet-header reads over non-cacheable DMA memory?
+
+dcp_hfi_resp_work() calls hfi_unpacker_get_packet_info() sequentially for
+packets 1..num_packets on dma_alloc_coherent() buffers, rescanning the
+entire command buffer on each packet.  Validating the buffer once and
+advancing a sequential cursor in O(1) per packet would avoid the redundant
+uncached reads.
+
+[ ... ]
+
+> +int hfi_unpacker_get_kv_pairs_count(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
+> +				    struct hfi_packet_info *packet_info,
+> +				    u32 kv_payload_offset, u32 *num_props)
+> +{
+> +	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !packet_info ||
+> +	    !packet_info->payload_ptr || !num_props ||
+> +	    kv_payload_offset > packet_info->payload_size ||
+> +	    !IS_ALIGNED(kv_payload_offset, sizeof(u32)) ||
+> +	    packet_info->payload_size - kv_payload_offset < sizeof(u32))
+> +		return -EINVAL;
+> +
+> +	*num_props =3D *(u32 *)((u8 *)packet_info->payload_ptr + kv_payload_off=
+set);
+
+[Severity: Low]
+Does the IS_ALIGNED(kv_payload_offset, sizeof(u32)) check assume
+packet_info->payload_ptr is already 4-byte aligned?
+
+Because hfi_sanitize_cmd_buff() does not enforce IS_ALIGNED(packet_size,
+sizeof(u32)), a preceding packet with an unaligned size makes
+packet_info->payload_ptr unaligned, defeating this guard (and the matching
+check in hfi_unpacker_get_kv_pairs()) and causing misaligned u32
+dereferences here and in callers such as dcp_hfi_dispatch_frame_event().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c b/drivers/gpu/drm/ms=
+m/dcp/hfi/hfi_utils.c
+> new file mode 100644
+> index 0000000000000..71e720ffe3f0e
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c
+> @@ -0,0 +1,62 @@
+
+[ ... ]
+
+> +	if (kv_parser->cur_offset > kv_parser->max_index ||
+> +	    move > kv_parser->max_index - kv_parser->cur_offset)
+> +		return -EINVAL;
+> +
+> +	kv_parser->cur_offset +=3D move;
+> +	*hfi_prop  =3D 0;
+> +	*payload   =3D NULL;
+> +	*max_words =3D 0;
+> +
+> +	/* End of payload is a valid result. */
+> +	if (kv_parser->cur_offset =3D=3D kv_parser->max_index)
+> +		return 0;
+> +
+> +	if (kv_parser->cur_offset > kv_parser->max_index)
 > +		return -EINVAL;
 
-[Severity: Medium]
-Does rejecting !msg->tx_buf || !msg->tx_len break 0-parameter MIPI DSI
-generic transfers?
+[Severity: Low]
+Is the second check on kv_parser->cur_offset > kv_parser->max_index
+unreachable?
 
-mipi_dsi_generic_write() with size =3D=3D 0 and mipi_dsi_generic_read() with
-num_params =3D=3D 0 construct valid MIPI_DSI_GENERIC_SHORT_WRITE_0_PARAM and
-MIPI_DSI_GENERIC_READ_REQUEST_0_PARAM messages with tx_len =3D=3D 0, which =
-this
-check rejects with -EINVAL.  Only requiring msg->tx_buf when msg->tx_len > 0
-would allow those transfers.
+The earlier check guarantees cur_offset + move <=3D max_index without u32
+overflow, so this branch is dead code and can be removed.
 
 [ ... ]
 
-> +	if (msg->rx_len > 0)
-> +		memcpy(msg->rx_buf, rx_buf, msg->rx_len);
-> +
-> +	return msg->tx_len;
-> +}
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h b/drivers/gpu/drm/ms=
+m/dcp/hfi/hfi_utils.h
+> new file mode 100644
+> index 0000000000000..61fdc483ad476
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h
+> @@ -0,0 +1,56 @@
 
-[Severity: High]
-Should dcp_hfi_dcs_transfer() return msg->rx_len when msg->rx_len > 0?
+[ ... ]
 
-struct mipi_dsi_host_ops.transfer() is documented to return the number of
-bytes received for read packets.  Returning msg->tx_len makes multi-byte
-mipi_dsi_dcs_read() calls (where tx_len is 1) look like short reads, and
-over-reports the received length when tx_len > rx_len.
+> +#define HFI_UTIL_MAX_ALLOC   4096
+> +#define HFI_PROP_ID(val)    ((val) & 0xfffff)
+> +#define HFI_PROP_SZ(val)    ((val) >> 24)
+> +#define HFI_VAL_L32(val)    ((val) & 0xffffffff)
+> +#define HFI_VAL_H32(val)    ((val) >> 32)
+
+[Severity: Low]
+Can HFI_VAL_L32() and HFI_VAL_H32() be dropped in favor of lower_32_bits()
+and upper_32_bits() from include/linux/wordpart.h?
+
+Neither macro is used in the series (later DCP files already use
+lower_32_bits() and upper_32_bits()), and shifting directly by 32 in
+HFI_VAL_H32() is undefined behavior on 32-bit operands.
+
+[1] https://lore.kernel.org/r/55uzx3sa4jor5p7i5erhyuangyfvc3ssp5rgelagk4ysp=
+ly2ip@3x46t7swwj56
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D11
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D4
