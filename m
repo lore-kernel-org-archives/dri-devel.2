@@ -2,45 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837A4606A337
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 18:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D172606A32A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 18:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahpgt1y4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H/0YPm2v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D45C910EB7A;
-	Thu, 24 Dec 2026 18:38:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDDC710EB7A
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 18:38:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4D9F940BEB;
- Thu, 24 Dec 2026 18:38:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1608D1F000D9;
- Thu, 24 Dec 2026 18:38:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798137514;
- bh=MU+6BKzSwjWsbl6ddLwOsrTcVhA34+8X95rL1PSrFwE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ahpgt1y48WyS6KC0PyC971f35bGDV2bRqijKyuJRDEjMLArRD9am0NVdXSIu/IBU4
- cpx4FTR5mKp1kWF22cA2b2RpdO01kIN/9GkZ6HKDUT3KvZnKa69wGE8Cx2AmEhfJhH
- /o/XVH/NzfntXwLEx4T7GywXbOYpwZj+pmRyEbkblsrSbTeIxz0yad5IG1Bon4EX0c
- 8G4OxeSbAMRg+qKjlyi/DNVDJmUDRRi47LBRx2zv/OSiZES1DrYsHowewo4BafGHlb
- SpNp9wNlFkGUKw5EV5U918N24U7bMjrlt6wtvhPVDFPzYJYsHI2v85nMZRreaSqgu7
- gpIt8qCvIQkuQ==
-Message-ID: <sashiko-outbox-287592@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/4] drm/msm/dpu: always reserve the DSPPs wired to
- the mixers of a CRTC
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
-References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
- <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id ACD5710EC1F;
+	Thu, 24 Dec 2026 18:50:39 +0000 (UTC)
+Received: from mail-oa1-f67.google.com (mail-oa1-f67.google.com
+ [209.85.160.67])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F4AC10F36D
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 18:50:33 +0000 (UTC)
+Received: by mail-oa1-f67.google.com with SMTP id
+ 586e51a60fabf-51ac98da823so2474934fac.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 10:50:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798138232; x=1798743032; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:subject:references:cc:to:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=1OZtuHeEiB1iSObQmR5HbbRykivy//IDAcX/4BhLEH0=;
+ b=H/0YPm2v9nMxW4/AYinc8yM0drEMU8zR2JvVUPRgOTMTE0u0FEu9UdZVL4Xcv7f1Yz
+ x+Yg9iYFO8jNNzpklJvT42Ixsp34ZcUOAG/9Fwt3VxInG6/J2XtCzc44txy0sFk62wpk
+ XRoifyCnu0iQxBIwaSKvWjaw+13kyO1IYF0aw9kco+lw/RAg7ZyQvIHcO2FGKPpaW/nU
+ hfNnsh4WADhuch7BjkFHjR415I68TebdljfuRjWQijP6tOM2hqjgaZJoQm/DSaKBy1V/
+ sIar3VFsEKDDJQvxRM2QYA+oZTLY8eYe8ixgtLmpqvQr6Cd9Nb5t7JE3eut4TmIz5tn5
+ A9NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798138232; x=1798743032;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:subject:references:cc:to:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1OZtuHeEiB1iSObQmR5HbbRykivy//IDAcX/4BhLEH0=;
+ b=JdiM6Lls+np5RdWpMLYVRfcJidIezUMUpSonIioxTDwSj7U/Wf5/oH0eQ8GkedV7K1
+ vD+OTEYrypXEuG9YyLKWa5NCxsBffuzdb+QgrH1Q4qA1zYBCHMt0Uv/1Pa1HLPbxrj2Z
+ GMm054oYGGFmYiqgssxkfO1RzvAq+WQo2RC3Wrl0bv/FJJHfV3c43nTGDPT+r17hltQF
+ NtDI7J/TV7XXqlVaBMobl1mbiodDQIoW2TiKvmmkKhErwO54zlXalMqn52Pc1eTP2Jqo
+ LmwaeXyGH8KYXFstHW8b07zR2sUE42heKVInoPkHdXG9VRe5ras2z8acIod41fJYGeHB
+ zGFw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGV3AH4wZu5mwlbPTIFrZKxIjHYt1kku3nhy3IR27PvGfMQkyTVie/hLeKp53nRvm2gYGjB4Rese1A=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uECILCzbzMxAg5J1GS9gI4ZYuHvKLtyuYAkrMWf8fJQGhna4jOo
+ Ejji/KoqaGfWZkw0arjrJifXUbNoLRAOGyKbPmEW3FouOxwTNoAabnWm
+X-Gm-Gg: AZFdTZcwRQH6y9tjgkWLF/VB7qYn3ZUKggQJzviLXE/c6Cb4LNli5+UJUYfuxo3ggCJ
+ QfrRPlDE87AYzFf6dkkmnAmhpf1JX8eAZSsiZprGJJDvhlMYWuIrGk6cbWqD+vOpDoGpVaf0cIG
+ YRRbAPzo8lZnzlmDhDJgDBZbSUX9a3PwzHF9+sDer8cfsb8HfDsLgM3vdrdzj4zXU2OqKEpqbw5
+ tp7XHwHjI7ktave6UMZXfklsvdR0i/plcL9kB7PNZ6Iur/0FvjjYuc7Mzn9JEG1ZYMzxRZ5GYGA
+ DkLzLsxNsNdtkMTeoDk6FUwTDEua9IuO73wQ7R+664nQTX7Cl3KC4NY76Dfcgci/2ctwSOAjYYo
+ 5b7sMYr8jG+6kSQhUEmfSUhvz3vlIyd1/xDIlMfE8o1sWcnz9BzRBb6NDGWfapG6MjVVx0MFJfe
+ 7QKNQHgtfSLw0Vct59YT85FnHx1J8NOKJ+g+w958t4sitxSEI6vTi9fQ7Ib13b3cCSyksnAWs5g
+ QVqE1hqLHR6B3LqjBO9shXwwnUcKJG8oeN/cwKC8vmlNQOI4I9u0v5jvFIcpcBImjzrqhTNNGqL
+ qoqDOCIqmB1E0xNvsVh32ypAwb/XBf4a3jhLvfTrhCoDzjykjFo2/NM2Vt8CGI+qSXMHEP7UUZy
+ RLg==
+X-Received: by 2002:a05:6871:b2c:b0:514:9348:5343 with SMTP id
+ 586e51a60fabf-519824a21c3mr6642193fac.27.1798138232559; 
+ Thu, 24 Dec 2026 10:50:32 -0800 (PST)
+Received: from [192.168.0.98] ([50.26.120.197])
+ by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-5220f0d9bc2sm4056818fac.8.2026.12.24.10.50.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 24 Dec 2026 10:50:31 -0800 (PST)
+Message-ID: <067fff96-63b5-4d70-bb57-a721281bc645@gmail.com>
+Date: Thu, 24 Dec 2026 12:50:28 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 18:38:33 +0000
+User-Agent: Mozilla Thunderbird
+To: gye976@gmail.com
+Cc: Brendan.King@imgtec.com, airlied@gmail.com, alessio.belle@imgtec.com,
+ arpe1618@gmail.com, christian.koenig@amd.com, donald.robson@imgtec.com,
+ dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, luigi.santivetti@imgtec.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ opensource@mtcoster.net, phasta@kernel.org, sarah.walker@imgtec.com,
+ sashiko-bot@kernel.org, simona@ffwll.ch, sumits@kernel.org,
+ tzimmermann@suse.de
+References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+Subject: Re: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,77 +95,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm/dpu: _dpu_rm_reserve_lms() exposes stale hw_dspp
-  before patch 2
---
+Hi Gyeyoung,
+On Sat, Dec 19, 2026 at 04:36:05PM +0900, Gyeyoung Baek wrote:
+ > This series moves allocation to the front and release to the end,
+ > leaving only the application itself in the apply stage:
 
-commit e26560c7c57bc6307a2d284b273586706c8edffa
-Author: Beat M. Liechti <beat@softbase.tech>
+I tested this on a GX6250 (MT8173, Amazon Fire HD 10 2017, META
+firmware), with drm-misc-next merged into v7.4-rc7 plus board patches,
+and KASAN and lockdep on. I could reproduce the bugs without the
+series, and they are all gone with it.
 
-drm/msm/dpu: always reserve the DSPPs wired to the mixers of a CRTC
+- With a kprobe on the GEM free and on pvr_mmu_flush_exec(), unmapping
+   the last user of a BO frees it before the flush, 20 times out of 20.
+   Mapping over it frees it with no flush in that call at all. With the
+   series the flush comes first every time.
+- With failslab on, destroying a VM that has mappings never returns.
+   With the series it returns in a few ms, with no warning.
+- A map that replaces the last user of a BO gives a "possible recursive
+   locking" lockdep report on the reservation lock, because the BO is
+   freed under drm_gpuvm_exec_lock(). It is gone with the series.
 
-This commit changes _dpu_rm_check_lm_and_get_connected_blks() and
-_dpu_rm_reserve_lms() to reserve the DSPP hardwired to each assigned layer
-mixer even when CTM and GAMMA_LUT are unused.
+Four processes doing random overlapping maps and unmaps next to a GL
+client, and a KDE Plasma Mobile desktop, ran without any report.
 
-Link: https://lore.kernel.org/r/179812256487.2039800.15463528572196046351@o=
-ss.qualcomm.com
+One small thing, VM_UNMAP on a range with no mapping went from about
+27 us to 81 us here. That's a debug kernel and one run, so take it as a
+hint only, but it matches Sashiko's note about the flush on -ENOENT.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c b/drivers/gpu/drm/msm=
-/disp/dpu1/dpu_rm.c
-> index 7e77d88f89592..d905af876d0a7 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+Killing a GL client while it renders still causes GPU resets, with and
+without the series. That is a separate bug, and this patch fixes it on
+top of yours (no resets in 10 kills):
+https://lore.kernel.org/r/20261218-rbrue-sheldon-upstreaming-pvr-close-drain-v1-1-f4f3afa696de@gmail.com
 
-[ ... ]
+Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # amazon-suez
 
-> @@ -418,8 +416,8 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
->  	for (i =3D 0; i < lm_count; i++) {
->  		global_state->mixer_to_crtc_id[lm_idx[i]] =3D crtc_id;
->  		global_state->pingpong_to_crtc_id[pp_idx[i]] =3D crtc_id;
-> -		global_state->dspp_to_crtc_id[dspp_idx[i]] =3D
-> -			topology->num_dspp ? crtc_id : 0;
-> +		if (dspp_idx[i] >=3D 0)
-> +			global_state->dspp_to_crtc_id[dspp_idx[i]] =3D crtc_id;
-> =20
->  		trace_dpu_rm_reserve_lms(lm_idx[i] + LM_0, crtc_id,
->  					 pp_idx[i] + PINGPONG_0);
-
-[Severity: Medium]
-Can always reserving the mixer's DSPP here expose a stale mixers[i].hw_dspp
-pointer before the next patch in the series is applied?
-
-Previously, a CRTC without CTM or GAMMA_LUT left mixers[i].hw_dspp NULL.
-With this change, assigning a DSPP-equipped mixer (such as LM_0 on sc7280)
-populates it.
-
-If a later modeset moves that CRTC to DSPP-less mixers,
-dpu_crtc_duplicate_state() copies the old pointer, dpu_rm_release() frees
-the DSPP for another CRTC, and dpu_crtc_assign_resources() leaves the stale
-mixers[i].hw_dspp entry behind for i >=3D num_dspp.
-
-Once a second CRTC reserves that DSPP, both CRTCs alias the same
-dpu_hw_dspp.  Because lock_crtcs() serializes commits per CRTC, the first
-CRTC's _dpu_crtc_setup_cp_blocks() can write PCC_DIS and GC_DIS into the
-second CRTC's active DSPP and stage DSPP flush bits on the wrong CTL.
-
-Commit "drm/msm/dpu: clear stale mixer state when reassigning CRTC resource=
-s"
-later in this series fixes this and does not depend on this patch.  Since
-this commit carries Cc: stable@vger.kernel.org, should that patch be ordered
-first to avoid breaking git bisect and standalone stable backports?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-dpu-no-res=
-ource-swap-v3-v5-0-986dfb46f037@softbase.tech?part=3D1
+I tested this with the help of an LLM.
