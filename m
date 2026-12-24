@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0629E606A321
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:53:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C0A606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnEivnfi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ6zmM5S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C0E210EB28;
-	Thu, 24 Dec 2026 08:53:33 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8984810EB56
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:53:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2475110E72A;
+	Thu, 24 Dec 2026 08:54:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C17F10EB41
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 08:53:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 435A5432EF;
- Thu, 24 Dec 2026 08:53:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93D41F000D9;
- Thu, 24 Dec 2026 08:53:25 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 30EC061B60;
+ Thu, 24 Dec 2026 08:53:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F891F000DD;
+ Thu, 24 Dec 2026 08:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798102406;
- bh=N8ui1OpmO1ULR5tEx6qqjmrPBddg87Emc5M7lrUkgKM=;
+ s=k20260515; t=1798102436;
+ bh=ywDsRM3xkOvx03NAT98PEaMGNTM9G7DBWzw8gE15RNw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HnEivnfis0Qf9ifgXnnb6cJsPyNhk1TODINkdr+zWv/u35Jw2blMQaHM/G4/+X05d
- u5NGY2L4R0ncNdhnNpTNvHq8S0nlOcI9sUigfQUYrAAWLRJQjaaVrOTQbJ5y1TatoE
- wORTpg+IJD8Hh1IP6Z/80ZJgjmesW4diBP5zQ/FPFECU2S9em9fiW48BPVfDNHrgP+
- j+qmeRYoMDqgZb5v+jzmbJJK5UQwzoCMz0bgJi9bId0LAr/m8Kk224dW/15AUDeyRb
- eJUxuSK9CDLjvuQsmr/ls+LzxqTnG2SjXBlwITNf1McvvJYhaE0NcmUy6+TVU5hKWz
- e41yvUVlirYFg==
-Message-ID: <sashiko-outbox-287083@kernel.org>
+ b=TJ6zmM5SAvZCpXosYsjHCBdrDpXJt8RtffcxLr9BJuhd+XMAuq4t2KkFO+Px5oUEN
+ uGPOi43NOuNb1ZokP200NRvyalBOmVu5tNhgyYfZtPaopsddEi5LD0LbwiFwLHl9pa
+ DHXR8sSSFiSAsvg3DYXyrf6svICZPDhhgQc1mvqLmUESJHMEcO1ND2gXG3Cf09ZPp7
+ VwfrgKUTTYPhj0nmp/mqmqdBm5g813oFAQI0ixPg9mTA6zJHMGJXpxgmbaUHp6zZXg
+ Pevwg4npBm8hzhCvdStGvahXv7HPOc8oP678zfMYF+MFyEZCLkhYSjpeWf/S3K30kG
+ trSqLmCnAzfjA==
+Message-ID: <sashiko-outbox-287084@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] drm/panel: himax-hx83112a: Modularize panel config
+Subject: Re: [PATCH 5/5] drm/panel: himax-hx83112a: Add Retroid Pocket Duo
+ Lite Top Panel
 To: "Aaron Kling" <webgeek1234@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-duolite-top-panel-v1-3-a06d7cbf8022@gmail.com>
+In-Reply-To: <20261224-duolite-top-panel-v1-5-a06d7cbf8022@gmail.com>
 References: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
- <20261224-duolite-top-panel-v1-3-a06d7cbf8022@gmail.com>
+ <20261224-duolite-top-panel-v1-5-a06d7cbf8022@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 08:53:25 +0000
+Date: Thu, 24 Dec 2026 08:53:56 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,74 +61,96 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/panel: himax-hx83112a: non-const panel descriptor casts away
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/panel: duplicated gamma LUT payload in
+  retroidpocket_duolite_top_on()
+- [Low] drm/panel: retroidpocket_duolite_panel_top_desc is not declared
   const
 --
 
-commit ed27c14ae8ed7ce69eedab30105cd0918154e686
+commit 89e5064f393dba0bc6cb35f44c2a8bb03eb1fe0f
 Author: Aaron Kling <webgeek1234@gmail.com>
 
-drm/panel: himax-hx83112a: Modularize panel config
+drm/panel: himax-hx83112a: Add Retroid Pocket Duo Lite Top Panel
 
-This commit moves the panel display mode, DSI mode flags, and init sequence
-into a struct hx83112a_desc looked up via OF match data so the driver can
-support additional HX83112A-based panels.
+This commit adds support for the 1080x1920 top panel used in the Retroid
+Pocket Duo Lite, including its initialization sequence, display mode, power
+supply sequence, and device tree match entry.
 
 > diff --git a/drivers/gpu/drm/panel/panel-himax-hx83112a.c b/drivers/gpu/d=
 rm/panel/panel-himax-hx83112a.c
-> index bcc318b5e79f3..619a71da17e6d 100644
+> index 61f1c5908b219..d0f7a160bf484 100644
 > --- a/drivers/gpu/drm/panel/panel-himax-hx83112a.c
 > +++ b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
-> @@ -41,6 +41,14 @@ struct hx83112a_panel {
->  	struct regulator_bulk_data supplies[3];
->  	struct gpio_desc *reset_gpio;
->  	enum drm_panel_orientation orientation;
-> +	struct hx83112a_desc *desc;
-> +};
-> +
-> +struct hx83112a_desc {
-> +	unsigned long mode_flags;
-> +
-> +	const struct drm_display_mode *mode;
-> +	int (*init_sequence)(struct mipi_dsi_device *dsi);
->  };
 
 [ ... ]
 
-> @@ -252,10 +260,20 @@ static const struct drm_display_mode hx83112a_mode =
-=3D {
->  	.type =3D DRM_MODE_TYPE_DRIVER,
->  };
-> =20
-> +static struct hx83112a_desc hx83112a_panel_desc =3D {
-> +	.mode =3D &hx83112a_mode,
-> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-> +		      MIPI_DSI_MODE_VIDEO_HSE |
-> +		      MIPI_DSI_CLOCK_NON_CONTINUOUS,
-> +	.init_sequence =3D hx83112a_on,
-> +};
+> +static int retroidpocket_duolite_top_on(struct mipi_dsi_device *dsi)
+> +{
 
 [ ... ]
 
-> @@ -298,14 +316,16 @@ static int hx83112a_probe(struct mipi_dsi_device *d=
-si)
->  		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
->  				     "Failed to get reset-gpios\n");
-> =20
-> +	ctx->desc =3D (struct hx83112a_desc *)of_device_get_match_data(dev);
-> +	if (!ctx->desc)
-> +		return -ENODEV;
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
+> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
+> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
+> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
+> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
+> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
+> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
+> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
+> +				     0x40);
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
+> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
+> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
+> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
+> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
+> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
+> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
+> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
+> +				     0x40);
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETBANK, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, HX83112A_SETDGCLUT,
+> +				     0xff, 0xfa, 0xf5, 0xef, 0xeb, 0xe6, 0xe1, 0xd7,
+> +				     0xd2, 0xcd, 0xc7, 0xc2, 0xbe, 0xb8, 0xb3, 0xae,
+> +				     0xa9, 0xa3, 0x9e, 0x95, 0x8c, 0x83, 0x7b, 0x73,
+> +				     0x6b, 0x63, 0x5b, 0x54, 0x4d, 0x47, 0x40, 0x3a,
+> +				     0x33, 0x2d, 0x26, 0x20, 0x1a, 0x14, 0x0e, 0x09,
+> +				     0x06, 0x04, 0x02, 0x01, 0x00, 0x03, 0x56, 0xaf,
+> +				     0x24, 0x3d, 0x14, 0x0e, 0x1d, 0x5a, 0xb8, 0x3a,
+> +				     0x40);
 
 [Severity: Low]
-Can hx83112a_panel_desc and struct hx83112a_panel::desc be const?
+Can this identical 57-byte HX83112A_SETDGCLUT sequence for banks 1, 2, and 3
+be shared in a single static const u8 array?
 
-of_device_get_match_data() returns const void *, so the cast in
-hx83112a_probe() discards const (-Wcast-qual).  Leaving hx83112a_panel_desc
-non-const also puts its init_sequence function pointer in writable .data
-instead of read-only .rodata.
+Because mipi_dsi_dcs_write_seq_multi() defines a block-local static const
+array at each call site, repeating it three times emits three copies in
+.rodata.  Writing a shared array with mipi_dsi_dcs_write_buffer_multi() over
+banks 1 through 3 avoids the duplication.
+
+[ ... ]
+
+> +static struct hx83112a_desc retroidpocket_duolite_panel_top_desc =3D {
+> +	.mode =3D &retroidpocket_duolite_top_mode,
+> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_CLOCK_NON_CONTINUOUS,
+> +	.supplies_desc =3D retroidpocket_duolite_panel_top_supply_descs,
+> +	.num_supplies =3D ARRAY_SIZE(retroidpocket_duolite_panel_top_supply_des=
+cs),
+> +	.init_sequence =3D retroidpocket_duolite_top_on,
+> +};
+
+[Severity: Low]
+Can retroidpocket_duolite_panel_top_desc be declared static const?  Leaving
+it non-const places the descriptor and its init_sequence function pointer in
+writable .data instead of .rodata.
+
+Making struct hx83112a_desc instances static const and changing ctx->desc to
+const struct hx83112a_desc * would keep the descriptors read-only and remove
+the const-stripping cast on of_device_get_match_data() in hx83112a_probe().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-duolite-to=
-p-panel-v1-0-a06d7cbf8022@gmail.com?part=3D3
+p-panel-v1-0-a06d7cbf8022@gmail.com?part=3D5
