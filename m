@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43514606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 01:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD836606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 01:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc0nvCxv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rh83is8Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A941410E11A;
-	Thu, 24 Dec 2026 01:46:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A53A10E8D0;
+	Thu, 24 Dec 2026 01:46:57 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A46110E11A
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 01:46:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89C8F10E8D0
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 01:46:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 486DC60098;
- Thu, 24 Dec 2026 01:46:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83171F000D9;
- Thu, 24 Dec 2026 01:46:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0EE3760098;
+ Thu, 24 Dec 2026 01:46:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870C31F000D9;
+ Thu, 24 Dec 2026 01:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798076770;
- bh=YdrH1b6tipJNJjoiUuaX3yH6phQz5GuFJ5WbiPlsEEQ=;
+ s=k20260515; t=1798076810;
+ bh=grSNpIrDNl7XpwFEnhHRTYt29XGut/YefRgcNaqhoBI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Mc0nvCxvRIrbB7ePrTXz86Zz79qUgCHl/nu5w5ZoRK2c7GTUqrrreI1r7ntqzqJV2
- Fo4sN0ug/y8YWOV3D+ieN3oPKTKgbiJ76wNqdA5Q3voULkP4pOfzNs3cDmBUPhn5Qv
- Q7gsVb54hOghrS3ngZf842cZYjpkvC+eP3j5WiuhycpYP2GWjukbl+ep7XIRPFUpvE
- lurbTMrzn0O7/Jnn0teuUWlQMK4JrKz1Cz3vjZtHGpyVkBU8SZxC6yTs50opDs6z+9
- iJx4mM+uKupcFxnpndsJqdWEcC4B3I347q6oP1wq+MKu+1jJBWoOs7BUyA0gH/0J2j
- badGty351E9hg==
-Message-ID: <sashiko-outbox-286734@kernel.org>
+ b=Rh83is8YhpA3AL0kzPFLDuDxbd+zmZhnYlLiq13MphrQy/pUASRsU1J0CnrE1D2m8
+ kBWjgAu2t4LQsB4kzMFQkx+9bUOLzCZiVE9JlfhfRSmPz/+V1SseMH0gL59ycrLfvU
+ yC2gPBjslrRqYlEiyepcXJPgRrfMv6Q1lpkFpLHzqOSV1xb2PSViJwYXHIC9NDi+ul
+ vOX3qsk7F0aSGgIqjXRNK66mKB/V4UNXCxaQtXeivTDpXeKQkBhZTbFLxMsGwmGXS4
+ 2alh8Swt6i4sQ/WqIYk0O441ORaJsZPPb8HoE1Rl7O3IRboKgL/+L+v8Vws42TwQJ1
+ vb2aMfxfWhOFw==
+Message-ID: <sashiko-outbox-286735@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dma-buf/sw_sync: Use dma_fence_get_rcu() when signaling
- timeline
-To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261224013552.137142-1-muniquefeitoz4@gmail.com>
-References: <20261224013552.137142-1-muniquefeitoz4@gmail.com>
+Subject: Re: [PATCH v3 1/3] drm/virtio: Fix silent error in vram_map_deferred()
+To: "Dorinda Bassey" <dbassey@redhat.com>, dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
+ "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224013529.3536069-1-dbassey@redhat.com>
+References: <20261224013529.3536069-1-dbassey@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:46:09 +0000
+Date: Thu, 24 Dec 2026 01:46:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,120 +59,114 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dma-buf/sw_sync: sync_timeline_signal() leaves dead signaled
-  pt in tree/list
-- [Low] dma-buf/sw_sync: missing Fixes trailers for bug fixes
-- [Low] dma-buf/sw_sync: commit message misstates
-  sw_sync_debugfs_release() change
+- [Medium] drm/virtio: sticky STATE_ERR in
+  virtio_gpu_vram_map_deferred() breaks retries
+- [Medium] drm/virtio: virtio_gpu_vram_map_deferred() writes map_state
+  unlocked
+- [Medium] drm/virtio: virtio_gpu_vram_map_deferred() leaves map_state
+  stale on retry
+- [Low] drm/virtio: missing Fixes trailer for commit 4c26e162947f
 --
 
-commit 428e31a5dd0ea16b96ba839a65db51c64fc5c994
-Author: Munique Feitoza <muniquefeitoz4@gmail.com>
+commit 4cd39231bad043ff33d54481fade18f09203e9af
+Author: Dorinda Bassey <dbassey@redhat.com>
 
-> dma-buf/sw_sync: Use dma_fence_get_rcu() when signaling timeline
+> drm/virtio: Fix silent error in vram_map_deferred()
 >
-> A thread dropping the last reference to a sync_pt decrements
-> pt->base.refcount to zero and enters timeline_fence_release(), where it
-> waits to acquire obj->lock before removing the point from obj->pt_list.
+> virtio_gpu_vram_map_deferred() discards the return value
+> from virtio_gpu_vram_map(). If the map fails (e.g. blob
+> larger than host_visible_region), map_state stays at
+> STATE_INITIALIZING and the subsequent wait_event() in
+> virtio_gpu_vram_mmap() hangs forever in uninterruptible
+> sleep.
 >
-> If sync_timeline_signal() (or sw_sync_debugfs_release()) acquires
-> obj->lock first, it still sees the dead sync_pt on obj->pt_list.
-> Calling dma_fence_get() unconditionally triggers a refcount_t
-> addition-on-zero / use-after-free warning and crash.
+> Set map_state to STATE_ERR on failure so callers detect
+> the error immediately.
 >
-> Use dma_fence_get_rcu() in sync_timeline_signal() and
-> sw_sync_debugfs_release() to skip points whose refcount has already
-> reached zero, and release the acquired references outside obj->lock.
+> Signed-off-by: Dorinda Bassey <dbassey@redhat.com>
 
 [Severity: Low]
-Is this description of sw_sync_debugfs_release() accurate?  Before this
-patch, sw_sync_debugfs_release() did not call dma_fence_get(); it called
-dma_fence_set_error() and dma_fence_signal_locked() directly under
-obj->lock.
+This fixes a bug introduced when deferred mapping was added.  Should this
+include:
 
-This patch also introduces the signalled list, rb_erase(), and deferred
-dma_fence_put() in sw_sync_debugfs_release().  That fixes a recursive
-obj->lock deadlock when a callback drops the last reference, avoids
-signaling zero-refcount fences, and removes errored fences from
-<debugfs>/sync/info on timeline release.
+  Fixes: 4c26e162947f ("drm/virtio: Extend blob UAPI with deferred-mapping =
+hinting")
 
-> Verified with the syzbot reproducer under KASAN in QEMU/KVM (crashed in
-> 0.006s unpatched; completed 100/100 epochs / 100,000 rounds with zero
-> errors after the fix).
->
-> Reported-by: syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dcba1a1f459230395a076
-> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
-
-[Severity: Low]
-This fixes bugs in both sync_timeline_signal() and
-sw_sync_debugfs_release().  Should it include:
-
-  Fixes: e531fdb5cd5e ("dma-buf/sw_sync: Avoid recursive lock during fence =
-signal")
-  Fixes: ea4d5a270b57 ("dma-buf/sw_sync: force signal all unsignaled fences=
- on dying timeline")
-
-> diff --git a/drivers/dma-buf/sw_sync.c b/drivers/dma-buf/sw_sync.c
-> index ce43af7e735ea..07c00e7eb7766 100644
-> --- a/drivers/dma-buf/sw_sync.c
-> +++ b/drivers/dma-buf/sw_sync.c
-> @@ -221,7 +221,8 @@ static void sync_timeline_signal(struct sync_timeline=
- *obj, unsigned int inc)
->  		if (!timeline_fence_signaled(&pt->base))
->  			break;
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virt=
+io/virtgpu_vram.c
+> index 01241ce4d07cd..20bba087e8f5f 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_vram.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
+> @@ -245,11 +245,16 @@ int virtio_gpu_vram_create(struct virtio_gpu_device=
+ *vgdev,
 > =20
-> -		dma_fence_get(&pt->base);
-> +		if (!dma_fence_get_rcu(&pt->base))
-> +			continue;
+>  void virtio_gpu_vram_map_deferred(struct virtio_gpu_object_vram *vram)
+>  {
+> +	int ret;
+> +
+>  	if (!(vram->base.blob_flags & VIRTGPU_BLOB_FLAG_USE_MAPPABLE))
+>  		return;
 > =20
->  		list_move_tail(&pt->link, &signalled);
->  		rb_erase(&pt->node, &obj->pt_tree);
+>  	mutex_lock(&map_lock);
+> -	if (!drm_mm_node_allocated(&vram->vram_node))
+> -		virtio_gpu_vram_map(&vram->base);
+> +	if (!drm_mm_node_allocated(&vram->vram_node)) {
+> +		ret =3D virtio_gpu_vram_map(&vram->base);
+> +		if (ret)
+> +			vram->map_state =3D STATE_ERR;
+> +	}
 
 [Severity: Medium]
-Can continuing without unlinking pt here leave a dead, already-passed
-sync_pt on obj->pt_list and obj->pt_tree after obj->lock is dropped?
+Can leaving vram->map_state set to STATE_ERR break mmap() retries after a
+transient -ENOSPC from drm_mm_insert_node()?
 
-While that zero-refcount pt stays linked with seqno <=3D obj->value,
-reading <debugfs>/sync/info can signal it concurrently with
-dma_fence_release():
+When virtio_gpu_vram_map() fails, vram->vram_node stays unallocated.  A
+retry allocates vram_node, takes a GEM reference, and queues the map
+command, but virtio_gpu_vram_mmap() still sees STATE_ERR and returns
+-EINVAL, pinning the aperture space and reference until another kick.
 
-CPU0                              CPU1
-dma_fence_put(&pt->base)
-  /* refcount hits 0 */
-  dma_fence_release()
-                                  sync_timeline_signal()
-                                    spin_lock_irq(&obj->lock)
-                                    obj->value +=3D inc
-                                    dma_fence_get_rcu() -> NULL
-                                    /* pt left on pt_list/pt_tree */
-                                    spin_unlock_irq(&obj->lock)
-    if (!list_empty(&cb_list))    sync_print_obj()
-                                    spin_lock(&obj->lock)
-                                    sync_print_fence(&pt->base)
-                                      dma_fence_signal_locked()  <-- race
-    timeline_fence_release()
-      spin_lock_irqsave(&obj->lock)
+Converting ret to STATE_ERR also collapses -ENOSPC and -ENOMEM into
+-EINVAL instead of propagating the error like virtio_gpu_vram_create().
+Returning ret from virtio_gpu_vram_map_deferred() and checking it in
+virtio_gpu_vram_mmap() avoids modifying map_state on failure.
 
-dma_fence_signal_locked() overwrites the cb_list/timestamp union while
-dma_fence_release() reads cb_list without holding fence->lock.
+[Severity: Medium]
+Should this write to vram->map_state take vgdev->host_visible_lock?
 
-Leaving a node with seqno <=3D obj->value in obj->pt_tree also breaks the
-signed 32-bit ordering invariant in sync_pt_create(), which can
-permanently misorder newly inserted fences or make a later
-SW_SYNC_IOC_INC wrap past INT_MAX and stop signaling live fences behind
-the stale entry.  A stuck live fence can then hit WARN_ON in
-dma_fence_set_error() on timeline release or deadlock recursively on
-obj->lock if signaled via sync_print_obj().
+struct virtio_gpu_device documents host_visible_lock as protecting
+map_state, and virtio_gpu_cmd_resource_map_cb() updates it under that
+lock.  Two threads racing on mmap() of the same BO when mapping fails
+trigger a data race on vram->map_state:
 
-When dma_fence_get_rcu() fails in sync_timeline_signal() (and
-sw_sync_debugfs_release()), unlinking pt with list_del_init(&pt->link)
-and rb_erase(&pt->node, &obj->pt_tree) under obj->lock avoids this;
-timeline_fence_release() already guards removal with
-!list_empty(&pt->link) under obj->lock.
+CPU0                                 CPU1
+virtio_gpu_vram_mmap()
+  virtio_gpu_vram_map_deferred()
+    mutex_lock(&map_lock)
+    virtio_gpu_vram_map() -> -ENOSPC
+    vram->map_state =3D STATE_ERR
+    mutex_unlock(&map_lock)
+                                     virtio_gpu_vram_mmap()
+                                       virtio_gpu_vram_map_deferred()
+                                         mutex_lock(&map_lock)
+                                         virtio_gpu_vram_map() -> -ENOSPC
+  if (vram->map_state =3D=3D ...)            vram->map_state =3D STATE_ERR
+                                           <-- data race
+
+Commit "drm/virtio: Hold reservation lock in vram_mmap" later serializes
+concurrent virtio_gpu_vram_mmap() calls on the same BO, though
+virtio_gpu_vram_map_deferred() still omits host_visible_lock.
+
+[Severity: Medium]
+Does a successful retry of virtio_gpu_vram_map() leave vram->map_state
+stuck at STATE_ERR?
+
+When ret is 0 after an earlier failure, vram->map_state is not reset to
+STATE_INITIALIZING, so virtio_gpu_vram_mmap() skips virtio_gpu_notify()
+and returns -EINVAL.  Further mmap() calls see vram->vram_node allocated
+and keep failing until another kick completes the queued map command.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224013552.1371=
-42-1-muniquefeitoz4@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224013529.3536=
+069-1-dbassey@redhat.com?part=3D1
