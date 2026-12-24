@@ -2,139 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA653606A685
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 01:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FB8606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 01:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CT+rm4ax
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3nQ9LVt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 406F110E392;
-	Thu, 24 Dec 2026 01:06:21 +0000 (UTC)
-Received: from DM5PR21CU001.outbound.protection.outlook.com
- (mail-centralusazon11011061.outbound.protection.outlook.com [52.101.62.61])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE12E10E392;
- Thu, 24 Dec 2026 01:06:14 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cnvLKESdsJKAGm3BHff4csZrOQxX0LkCnc6pZyJudtIhiTnnI/JFCTErp/94WkA+ykUM6hMKtLzn1WosXdAwL3HIUPnbeO1HsRIPiTPkDcIzKpsWnrUTSgyJpHGgG3Y9AxPbaTUdicdPuyavMjkdPB+7DBbrDO65F5wKA5EIBE1NSgegHD2NDM5nhnp/sZUUDXaCnxcWhG8uJfovvKdYIIlcsATXfkQq4nQa3WDiuBCa6ZjOgoHEDZImZ68/+BUXGCjfajYnDTEGRxMAtXsR7EFJzQs0ZeTEJzqA5gI6krOy6wxzeF1LNTGJCqSw6haKurzoZFoRqlC7UCOoZP9XNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jcYs4gXhDMjyyxoXqLKRiBdcKaXob6sBY6GkTeqjPRI=;
- b=cORDavTVZYN+2IPqZcD/86vJhQGVEdRRFOU+UWnHT5viAvTC1PGUhsC2jT9MykGDu+12sKwQIrCIx4zA5SITzZp72EHNmcvVt2ezuAJzOHVSiGhdtdovTJNKF38GE9M67dvHHiI51tvzUUV7RdQknPEU9Vcai9Bp6/KqeAHRsg2mYmDOBeUaZOXzmqaOFAO0wpei9NCWCS09O32yGVI3TwJX487FJkWj+9wBaJ654N/Pzx84+XHJNDixofu8MoFhZSnmN6Bw7EVHSH+RgrkMTQyheuQVqJ7s2NRwFMNvzG4qcaENpXOW2trT7qISbhvrLYBZPxlI2peR8+uV1XoKnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jcYs4gXhDMjyyxoXqLKRiBdcKaXob6sBY6GkTeqjPRI=;
- b=CT+rm4axywBu/FIFze04w0MGNqX7KWIaTH+3JJ9i7LZS2lhHxpVBfLUpHgyOA1MUc+fBB/qEu/bKRPC0uYgOMpGNIgFUYYEAJ2gdkVQlO5twhMFvRwTkMjOijr288gy4j/5Va+TL9J6uim+RUZ53dkjqJlBiqOvW962KYfk8axJz4Dy6UEN9FOcM0kqsO7SxXOWhbv2MEuVMe0mfp+gHP52gCF+Nu4FFATAHPF99iuhLnHZmHT1QcRIrk1Fb+kggNKA/u7oFPrvAKlYbkfUP9poVjaWA++5gxDzhI0xtobvgofo0DHgaz/do7PmgoAIU5I/3bbsAeDvo448uXRqdjg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by SJ2PR12MB8846.namprd12.prod.outlook.com (2603:10b6:a03:549::20)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 01:06:08 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 01:06:08 +0000
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 10:06:05 +0900
-Message-Id: <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com>
-To: "Arthur Rasmusson" <arthur@vgpu.io>
-Cc: =?utf-8?q?Silas_M=C3=BCller?= <github@silasmueller.de>, "Danilo
- Krummrich" <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>,
- "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com"
- <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
- "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch"
- <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>,
- "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
- "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev"
- <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org"
- <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "zhiw@nvidia.com" <zhiw@nvidia.com>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-Content-Transfer-Encoding: quoted-printable
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
- <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
- <1725902202.211188.1798014227305@webmail.strato.de>
- <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
-In-Reply-To: <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
-X-ClientProxiedBy: TYCP301CA0006.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:400:386::15) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DEB9010E1AA;
+	Thu, 24 Dec 2026 01:34:11 +0000 (UTC)
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
+ [74.125.82.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 329FB10E1AA
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 01:34:05 +0000 (UTC)
+Received: by mail-dy1-f176.google.com with SMTP id
+ 5a478bee46e88-38aa42d64daso3949123eec.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 17:34:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798076044; x=1798680844; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=IDGIAsCBxsU0dhzOvIatgmMOXbxc9q3zW3pvzFx5mAQ=;
+ b=H3nQ9LVtfhSV7g4GyjB3Hie1ZnO64nTE4VrJjrqP+rg3d/bnDUQsL9d4h3PsNqZ04P
+ CEExQ0De1Upjswvz7IpM5ZBmEK0RQ5UdyAsSSlmPviPYSmf4RCYBaqU8EOiCcaHfMlNk
+ afmj+WTjAQlgmUeZBZcjB4djU6h7ZpmNuyUVOsK/54TeKWJEzAaNc/MONl7n1ysS2DRr
+ VE8YFdga7/2fvWHaQ/1a7Xinpo48ZOqE63CVE8dQWsmE/y6xhDlLYZDm+QVyFlggdMbk
+ N55+d6uKl3Vr3alyUpstW3ydPKyh/1dm6NwRFjKO5dRxoJN6gIc/Pvs+gAs5fLx4s115
+ G3Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798076044; x=1798680844;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=IDGIAsCBxsU0dhzOvIatgmMOXbxc9q3zW3pvzFx5mAQ=;
+ b=cR+e/nZF+flrAprTP4+QeOlPxQNpnMWHP9dZ3XlaWxQ0tY/NJb9g8klL6oPIrV/n5K
+ 2mgY/8GJ0aLBJsUsjCfFWr+KqjW0Vgi07hBLM5ItGZ10Juzp5AprFUwZOkhBIt8qtqnH
+ g3m5FwDjJxHbUZd/OCKQeJjvriyq5sH35S6njCrCH9OyvTQ8zzJFvtDL8/2DrVmXv+qI
+ DIa6FCM8mJaPan3HraDkQHcN05sFQHkE3WNColGThhUhW3jCUSD1k32fgWBKC6rnN+hD
+ TqKJsgJD0VXfWsGQzevCYq2QDIc8Ok4uh1YLuYCVW+RoPQG0ahUQSep4AnoWWSKulPV2
+ e6sQ==
+X-Gm-Message-State: AB4q+uFE8EYjA53BwnZ6kOyYuRhXuLn8F3j2zgokmhzbxTIcv9a3eaJM
+ DqvrcM3ThjaZgjnxqnYvaPAGgsWKviFuKX2lODrFtudS5jsSi2SpSMLT
+X-Gm-Gg: AZFdTZe0dJ7lEf3y9ni02gWKBse5JzfQlfsWrOBeNqC1dEmUTNiv4gTG872ze4oxBo8
+ hbxLdSpB80uswb81NMTgJdtyufnxZZW0bOOS2l8Rzm43vXQeUm2B84Iu5BD/XUpaT4twlu3aUW7
+ 6/4FcJBlsn2aRlqrYUwrYi7bxCUuJkA2xLLPAtY3wIP2aVO/WyDBOeB0s997MJJiJIwtCO1pPsD
+ Sqn5AUUyjCztGHEv/Q9+rkA8e/2j022UVqdVXoTpXUzXyhfseYUDzrTDJXkajDnV/AXE6fIf2JK
+ iVgFjIgEsMqS3iHhgXBh/idM/urzrQkf0z61lCDmbWwF7QWVeKejkQHJaq13krNZVIGlR+ubVQW
+ MTBbn2OZYjufK4xBA9xUOljH+dci0ds7WNMQRM4e6bhSgzQIN7BxBJm7bx9uxviyx9N3nmj+zWo
+ odRv9sSTndqnMZ1ToS0+DFKfw83lvrsG5Uk3BrS0wi7PVhN8C4vGFwr2hyPK6fqgR7jJqHQXbFY
+ RaF1OkdKR3TvdQRpe9yRTQ0265JZ1YHaYR2zFSqxJZeOoqhEC/0WUPOTFiyGOV9VAsURIBQdTvb
+ Mk9hepm5HJhoHJiaxq2J9EHmmUdNroSR/6PH4bP0KZCGEb0UBICuiqE1JvM=
+X-Received: by 2002:a05:7300:7256:b0:38a:44df:5d19 with SMTP id
+ 5a478bee46e88-38b277eaaa9mr8238570eec.19.1798076044248; 
+ Wed, 23 Dec 2026 17:34:04 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:21a0:c046:b8ee:b921])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d065532a6sm12228697eec.25.2026.12.23.17.34.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Dec 2026 17:34:04 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Munique Feitoza <muniquefeitoz4@gmail.com>,
+ syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
+Subject: [PATCH] drm/atomic-helper: Cache CRTC active state before signaling
+ hw_done
+Date: Wed, 23 Dec 2026 22:33:33 -0300
+Message-ID: <20261224013333.136410-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SJ2PR12MB8846:EE_
-X-MS-Office365-Filtering-Correlation-Id: 30a630a7-98a0-4ffc-bad5-08df615a179e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|376014|7416014|23010399003|366016|1800799024|4143699003|56012099006|11063799006|22082099003|18002099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ntFPDVeU4NZ5VopJK2yJXdrJ9ZAHBp5XObW5GT/kbbcW5a1LKKWIx2bn5d7NBihfUzwoJtCxkfMyk+hImuV9O8NM+f6rcN8kajKUcnDcfDMjqvTc0AQwm7qP1SvyeJtVWRcpB8yg2if7hoYDm/7nqQyZa9UGQkCvu7WZTy180Q/kLyR31zTOH49pERNqE1UTvugN8mHoeiO603kwAgUMqfDWkRPMmmB5ZJph7IjDUkClMINFJMyZZFkPe3meJta48GmEL+lohxancAdLcABwFpYUzbddbPToGrc/y90QjgfTjWIrbH9x65gQVvOPeT86wxl/rC2tksAVuNmjfjJXacms3k+0CZX4Vyo9fHTBUi7weyAxfhynZwbMAalBOoWeL/iupndapxWdPhDmdvgOs/6RR0oGDqDDOknqsHRFHjqismUuV2i35A/pWOs+DkJxc3hGGuBc8QHJwIAVLrYIFA4b7UbHHXGA1IhWjjFf3KQuj5zSnugCEqyF3b68bVR20FCq3KxJBjCUm+FIhzI/LtUj7DuKwWThDGx/d68aJRho2S9x59ZRfs8d7VumE7bd71W0pBXd/QnW13CLedwJyQQ+ftqAsdA7dCgGCdK75FMQiox416SK0NW+oGIrIAyE3N4kDq0ZjZpV7Y6gW837KYCmdj86LMtNxK4MEAwnxbo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(376014)(7416014)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RG0vc0xrT3MvWU9mUWJydjRKekdlZFdaUnlJbVJKMHRscjNMV2NIOG5Jdk9I?=
- =?utf-8?B?bXFDTWxpN2dFSFdkNTloYVpId005N2pGenpYZlRrNVRaOCtUUjBYUTgyck1z?=
- =?utf-8?B?VnNvcS9mK0w5bnM4d2FtRVQwODBua2VkRHJieGRPTnpSVDJ6bklqUWttV2ZO?=
- =?utf-8?B?VVVuU3dzaHUvWWxlUy9CbTFERWxudXdNMnE5UzRkYjlyd1VpQmlVU2ttNE9B?=
- =?utf-8?B?YTF0MWxZSVJCMEJzWVF3azVIMUF4amNjSEpxcHF4V3NtcDNNdmVBZzQ3NjQ3?=
- =?utf-8?B?UmpVTjVwTjNJUWJIai9kbHZYVW52R0dTVDdMV3NLVkthS014U3VnYUZ5K3V6?=
- =?utf-8?B?L3NsWVV4aXhxYy9BaHJyQ1Y2L1R3YjdXRlZiNU9neDFOMUltaUlDNW5VeXQv?=
- =?utf-8?B?aXBhc0dLUEVRazBDK0ZRK1U0VnFKNVFEQjUvNkZMK0paVXoxeWVkdGhhMlFO?=
- =?utf-8?B?bktDQ3crWFcrbEhtUHQwa0EyTGV6MU1ZMEM1eGJUZDMzR2dRWXNTOGlCdHJo?=
- =?utf-8?B?OWVGd3kvaE9XZ0NmMmZ0WHpGalNCSStnaHcxbklXWENrazBPM0pUSG5KTnA3?=
- =?utf-8?B?Z1BNRGRGbElSblJac2U4RCtER2tZc083dGdpMXBsU211U1FCZVpndTRRWjJS?=
- =?utf-8?B?ZUxkcXF3dW9VQjJUYXdEOTNwYmh5TzF1MXdxYmdsY01wL1lxbENxMysvb1pZ?=
- =?utf-8?B?YUlqT1o0eXQ4dFZELzJpblhvRGpqQ2pSS1FvNzFicTVuSjhhVll5amIveXlT?=
- =?utf-8?B?RjVKUEFEVEJnc0RHNUc4bExrZ28zckZlYVJnTzJVenZiall0Z2UyOWFyVFhI?=
- =?utf-8?B?akdyM0E2aFBYRUNXUDIrZXVMSWgyMnBaSWE2NExLaEwrMXFBMDV6anFKbC90?=
- =?utf-8?B?MmE0cnByNUhRMmIzM0FPME5ad21TRGhoMFNQZzdtTStGVnRwQnRCZGNvU1ds?=
- =?utf-8?B?SlpMV01OSmx3aFkrb04zRTJLUlNleXJYL2dXNmFTRU9qbnNlaXZwOG1pckl1?=
- =?utf-8?B?dWZhN1AwZ1h5NVVaRXRZUHVpYVRNUnZ0cHFHZHZqTGlKTGk1QjFEWXlyTmNM?=
- =?utf-8?B?QkpoeTcvTHZQR0NUaE42R1g0QnMyZnQ5Z1FrQ0NaWFJuRnRSZ0hzQ3p1aCtr?=
- =?utf-8?B?SUtEa3BRV2I4dmMyWmQwbVI4cTdoOWVBdWw2ZEo4K25qanhVbk55WEVpbUJt?=
- =?utf-8?B?TnplQjRzZFV5Q1daSnc2SlhuTUJ0WE1ISm9TQmMrTmpnUzhNd01rNXZFVTQ3?=
- =?utf-8?B?aEYrR3FRcm5sQ3NIKzd3TksxK3NYUlQ5am9TczVmZXlld0w0YW9SMjJCZFYv?=
- =?utf-8?B?aUxUK012V3dZNTVVbjZWVEtOU3RvWWFxRkRTd01HZWpNOTNaV0hHTFRLdVNB?=
- =?utf-8?B?aXRCRlFBazN3Z08rcFN5c3luTTVZUVZMaVViUVVHU0lrQzRBNUFRUEk2Q0Y1?=
- =?utf-8?B?ckdpNThYejg1WnczQTkyenVRQVFod3VCYUk2WHhlVm9ocUF0NUEra3VvaTBR?=
- =?utf-8?B?U0RraHJoRDIvcEduUzl0T1ZQaG8zeWxFczNoSXB3TEhrTnpHWGNNOWpmNlFp?=
- =?utf-8?B?bjdOM2l1RTAzK2M1WU96TzJ5bWpxaFl6QmtoVmltaTE5Tm9vUXQ3aU45dHU0?=
- =?utf-8?B?Zng3b2Z3djJRUXYzVmQ2NzUxWENxZTdGdGxDaklGMFdaRG10MURwOVd2Kzlh?=
- =?utf-8?B?elRjUmZkcnFjVnNBdXl6MHZBVzFJZFpSL3lwVnQzWGxwRlZ3bEJUd1ZDRHdP?=
- =?utf-8?B?WTc2TGxkMmxZeTkvYXJNd3U4dVJUM3BhR2ptT0RoeWpFS25vaGxlSktCR285?=
- =?utf-8?B?RDVvNVRkY2ZxZmMyRjZQWWdUR3ZjL3AvRjlVenJFTC90MzNQZk5TOXNuVzlh?=
- =?utf-8?B?dzRmV1N4ZzBEV1JNcXlzalYwZ1ZtWjRXMFpmbVE4Z3FJdUsrelRmK2xOVnBY?=
- =?utf-8?B?RStIZ2psTUNKcTNKWHd6WmE2NHNxT0crTFA0WFk1Wi9jMVdqblM3d0ZjUU04?=
- =?utf-8?B?NDEyaFlFLzJzeEZtblcyRDlUZ2dXVUJRcHQ0d2tLSmxVS0gyNVJVbVExeGpY?=
- =?utf-8?B?UlBzNVhuS3NOVUpLTXRMd0ZTQ3k4ZU1JUkNWVUNoKzExVThjdWtIVGJsSS9V?=
- =?utf-8?B?clRDd2xHSnlocE5SV25WenhYK01RTDBxNlhtbFRGbG1MSUE3RVg4REVNd1NZ?=
- =?utf-8?B?Q1JrQWptVEdHN3cwTXVPWHZ5SU41YXRJR1VESTlVdHdBV3E3ZWpuN2tYRWpl?=
- =?utf-8?B?dEh0UUlmRXdhUFY2b0Y0aVZVdGtleitDdHAwUFpGWDVlVHgwbzBnQ2hqb3RM?=
- =?utf-8?B?bjFENTZjUXFFS1BIVmtLeC9Vc1ZNNmpUeDNDK0VCWjhRRUxLNnkyYzY1NEhk?=
- =?utf-8?Q?2/zDZbXfTC4u/wNZCR7ZGSttOnj7JpNGjKBn6XdogakJF?=
-X-MS-Exchange-AntiSpam-MessageData-1: UBQnRsz5PO7x2Q==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 30a630a7-98a0-4ffc-bad5-08df615a179e
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 01:06:08.3339 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Az5ibkCWSKcfsVZEZsr2Wj/ZVoiVY8YghpPRP5RL+QNuWdj+ewhawRXg0KgDWvOvP3L2CFeIQsfZqSA2/QlOKA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8846
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,30 +83,102 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 24, 2026 at 7:55 AM JST, Arthur Rasmusson wrote:
-<...>
-> We would love to start contributing usefully right away. We have live
-> test hardware across Turing (TU104), Ampere (GA102), Ada (AD102), and
-> Blackwell (GB202, GB10) running multi-VM VFIO workloads, and we are
-> happy to help with review, hardware testing, and multi-VM VFIO test
-> coverage (aligned with the CI pipeline task in todo.rst) as nova-core
-> brings up VRAM allocation, MMU/PT, FIFO/GR/CE, VFN IRQ, and the vGPU
-> manager API.
+drm_atomic_helper_commit_tail() and drm_atomic_helper_commit_tail_rpm()
+(as well as tegra_atomic_commit_tail()) call
+drm_atomic_helper_wait_for_vblanks() after drm_atomic_helper_commit_hw_done().
 
-No thanks. I won't entertain any more of that nonsensical LLM word
-salad.
+Once hw_done (and flip_done) is signaled, a concurrent commit can complete
+drm_crtc_commit_wait(), tear down its old_crtc_state (which is this
+commit's new_crtc_state), and free it while drm_atomic_helper_wait_for_vblanks()
+is still dereferencing new_crtc_state->active.
 
-And to be completely clear: firm and final NACK. We won't support an
-in-kernel GSP emulator that targets moving and undocumented firmware
-ABIs for a forever-growing list of proprietary guest drivers. If someone
-wants to do that, that belongs in user-space, as Silas has clearly
-demonstrated is doable.
+Cache new_crtc_state->active in state->crtcs[i].active inside
+drm_atomic_helper_commit_hw_done() before signaling hw_done, and read it
+from there in drm_atomic_helper_wait_for_vblanks() using
+for_each_old_crtc_in_state().
 
-Please stop wasting maintainer bandwidth with this.
+Tested with DRM KUnit (667/667 passed) and the syzbot reproducer under
+KASAN with VKMS and fbdev emulation in QEMU/KVM (zero errors).
+
+Reported-by: syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0f999d26a4fd79c3a23b
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+ drivers/gpu/drm/drm_atomic.c        |  1 +
+ drivers/gpu/drm/drm_atomic_helper.c | 13 ++++++++++---
+ include/drm/drm_atomic.h            |  1 +
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index 9bb761eda59f4d..25414f803f11cb 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -318,6 +318,7 @@ void drm_atomic_commit_default_clear(struct drm_atomic_commit *state)
+ 		state->crtcs[i].state_to_destroy = NULL;
+ 		state->crtcs[i].old_state = NULL;
+ 		state->crtcs[i].new_state = NULL;
++		state->crtcs[i].active = false;
+ 
+ 		if (state->crtcs[i].commit) {
+ 			drm_crtc_commit_put(state->crtcs[i].commit);
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index ccfe3840d50522..0f5e62144ddac1 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -1890,7 +1890,7 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
+ 				   struct drm_atomic_commit *state)
+ {
+ 	struct drm_crtc *crtc;
+-	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
++	struct drm_crtc_state *old_crtc_state;
+ 	int i, ret;
+ 	unsigned int crtc_mask = 0;
+ 
+@@ -1901,8 +1901,8 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
+ 	if (state->legacy_cursor_update)
+ 		return;
+ 
+-	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
+-		if (!new_crtc_state->active)
++	for_each_old_crtc_in_state(state, crtc, old_crtc_state, i) {
++		if (!state->crtcs[i].active)
+ 			continue;
+ 
+ 		ret = drm_crtc_vblank_get(crtc);
+@@ -2740,6 +2740,13 @@ void drm_atomic_helper_commit_hw_done(struct drm_atomic_commit *state)
+ 	int i;
+ 
+ 	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
++		/*
++		 * Cache new_crtc_state->active before signaling hw_done, since
++		 * drm_atomic_helper_wait_for_vblanks() runs after hw_done and
++		 * a concurrent commit may already have freed new_crtc_state.
++		 */
++		state->crtcs[i].active = new_crtc_state->active;
++
+ 		commit = new_crtc_state->commit;
+ 		if (!commit)
+ 			continue;
+diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
+index 3ae35b09c0cfb7..7b22892cff25bc 100644
+--- a/include/drm/drm_atomic.h
++++ b/include/drm/drm_atomic.h
+@@ -231,6 +231,7 @@ struct __drm_crtcs_state {
+ 
+ 	s32 __user *out_fence_ptr;
+ 	u64 last_vblank_count;
++	bool active;
+ };
+ 
+ struct __drm_connnectors_state {
+-- 
+2.56.1
+
