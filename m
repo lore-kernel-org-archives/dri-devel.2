@@ -2,74 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC16606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6474A606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=ccnpxxV4
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=PUsIPrqB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A8C4D10F010;
-	Thu, 24 Dec 2026 13:07:12 +0000 (UTC)
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
- [209.85.128.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 177DF10E655
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 13:07:02 +0000 (UTC)
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bd882d75dcso24972405e9.0
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 05:07:02 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BEDED10F08B;
+	Thu, 24 Dec 2026 13:07:24 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B624310E655
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 13:07:10 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4f14f9d6c29so375791f8f.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 05:07:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=flipper.net; s=google; t=1798117620; x=1798722420; darn=lists.freedesktop.org;
+ d=flipper.net; s=google; t=1798117629; x=1798722429; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
- b=ccnpxxV44+odSjAetOcAnFYdpPxlwu9AIVqHkj19q9X4iJgQVsgyWXvP6xW5PoRf0A
- bnvUBhkWsANWeC/tggQJKq055DYhYweyWTHQ5lNZxysQp962vuBBbnXMAx7RjKQlJFGH
- JQdJMD9TOY5RcDY6AgG1c4m5PuanbgqiUfI56nEdK20SRQhshH77mVOPexAxSQT4k71z
- lAhVl3snHmDGcfZUUWyHmm+hEIVliGIGj5EjK2MxVdCGJlFc0snUpjhQ9ADAvU+A1p+N
- gemQsEAaUx/5EOEiYiFYaof7FDc11c/Z7ovYL3/4r83HFbpTeo6CUnuC5olh/MyHYIZS
- 0WAw==
+ bh=JIAJ2nQJKZrsNib3yQ/FpWnT75yuAfaHJ9KMOs93zxI=;
+ b=PUsIPrqB/ChwH6iO5mYRyEwWdLOS/bvJXnvM5bgBFT+BAyQNcAa2xhX/eQvMZIeXqf
+ 9n8GHnmGutmcjjHwfSDcE57qvKnAyMrikH7opjhObusV+dGcAVK/Ufm/E1m5o/bmumWC
+ Kn61O3AmTyIm5X7QtlR6x/RNSmuEYyDKIZveU6wCsColDOYswxXQ+RU2aBKf582FNmzl
+ O43vvDYALnC6INIcz2xMdCekKMTsK2q8R9yXRTcgmgIGLUu5Z/B6kzvmtKmcxR/vWjQV
+ ih5CVUqiYc7OoXkMHwile+l2i766W7dqfGdOUQBiRKuG0SNnBhARebYbUaLO6X8GOA+U
+ gzbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798117620; x=1798722420;
+ d=1e100.net; s=20260707; t=1798117629; x=1798722429;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
- b=YXpcqBwiXV5Bzk6jK+U9wJRMoeUmHM9XW+a7NNQCdeUS+uEmJ3wAt3VWE93oM0+ixH
- bTgIbQ3oIRkUHtn/dcjE6Uu1KYmnhy6yUyrcN8017u7Kiuzl2qApsUBaPFP+A61d6+J6
- IzfXUHDm/GfZFcvE7IqWdTlAvTeP6GO+WDa4V0HWNrLYWUM+ES8r849S18i7XnRIoFin
- jB9Lp8sCaMmW/ErRMsuy6YCEjsglvXkAKeY4w82lClfxqKJgiaQz3SFGD71oQI/KkVD1
- ClGu16Y47RX7ihTyti61JaVXHhzqQN3h+CfnNlfJFfQrE2d9ZPBfTi/IDZ3eqAmHzNKg
- Yg4w==
+ bh=JIAJ2nQJKZrsNib3yQ/FpWnT75yuAfaHJ9KMOs93zxI=;
+ b=U1qFVHI5iMB9mRTEdQiXLqGAjS8VfIJsrcU1nChgrUmoVSpaXhubLgvNuy3c8HyKTC
+ 7ZLX/skjq+sR6TJb+QDjuBy0lpQmPTAFNWVs1q9cEiEzNuJTsn/NYoH6VdOkOXP4kvtp
+ VwLel/zfxrUWiCLCC3tx9WQBeuo6DUhL2HUysczANILVGTUngnyST6UgihPiox3VJFpt
+ DHmK2EPJJMLbjK02bEMqrF3z35yIPj8t0X3+bx3sTTbHhyKaWeBih8VAQ0RKakSzm0Ew
+ 5+yhqcjfjQ5z1XJfaz+AFtDRCtol9mQp9uI8OsK2/8EwM6Bj1ow8bBOelYoGYahtWzZC
+ VOHA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGiGKVqxgx4N3CbgGsLj0BAkqfegXDCghq4KXQZPQWpZVsg2t7y36poJwbaZ1zaYLRy3592YzCvX8k=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE2KHPVS5Lz6vvsfxrDzt3X5RLkO0Qkece+bi6I7LRI6zCGgi2I
- 3pL5+GroNlOtU1WH6tRPuIIeUYcyEVXV+ho48cPupWQopTZt6vz48LgLjrwhYQb4tPk=
-X-Gm-Gg: AZFdTZffEgwcVNL0ZsmMn1SbispGTlkVkdltSVZ5uKLm8Y/63IYF8qYr0ea2m/tsvYq
- i3a0cjAuBY9zZu+eJo7ibg1PKY0/4+7A8YW7UW+77PQ5opwt5zSIVodTfvKoznr1VN1IPCJP+Dh
- z3yxk72vxPCRtrNg3PLOoYaAlNysfb58ivndb0tJQmNusQKdciDLHwhmK/5+6PDoy4PNccf1ggQ
- NVNUEq+viM+isSEYxCYTosWeOhRNjbSs8QK37fAEDoogUlbZ21n33QhURh5k88nXZCL9tINqxum
- CintjkYfSWY2Vn0/WpmVBk4KXt9dN1ITFBhnIR8BGPRuhEu+6rCN6n6RrF1jMr8gAM5HxLfDw0R
- 8T5mIKNygHGp9IzIUhQbWz3Xdnp7c+jA+ZQZ7chPsVRJBkV8sQYEICB5hVNGGVleTQBHw1VcpEy
- DsFOEkR2qNmPUCikQ03X7HSDGtq8BYd1BcJXb+j4jJVxlqvtu4jX+Ll7xuhOVqk+xjzC9t5CUNN
- spYmTxzTdwRp+Uyle0lz+WtV9V8VndWbTZvQhJDncNXOMas5Ago+r4G6ewRVIspXqzVT/AzGeQQ
- ZDK/FFgPe8r1ZVpEm0JWhtMVU/VTqosbH+1TRuit7xfmeDg87sJrzdDLcxdRLxhyRlw=
-X-Received: by 2002:a05:600c:a114:b0:4bd:97b4:bf3c with SMTP id
- 5b1f17b1804b1-4bdcce21d0dmr157789905e9.1.1798117620423; 
- Thu, 24 Dec 2026 05:07:00 -0800 (PST)
+ AL+hErGi+DAJKMW+sJ53Lca0yqvx7kkx2eAa4BjtThbACbv652OQVxZIHrw4cc7BQCBdxzcQGVc4X+x143s=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFhdbxYXhPxKzZKZrS31Mp01FbBHQM4oiZfi3CYLD91gbb0FJpT
+ 3Gl32n50J7KBF9TgQkk1uqRlhPpwi9hGhJqKnke2Gry1S6+SWwaT/kEe3DAm122SccU=
+X-Gm-Gg: AZFdTZeo1SPZwPk8TbJGCyvr3H90LK+G6ksR4kIax6MLZpJgOBu6DCjvsi/1ITasJQW
+ OCK34IhO+ECGq5RUjunzTUGhxojRoDt95nxx80Wom0MxkC3sZOw03IW1OduJ9KfTBBzdgL9jwuA
+ XTy5hbPKfF56IzSzSIGcVtCjIMToSWbBI/v1iOzgPQ0TVlkw6w5LK7e4wIPIMu3hh2g59GfaGwu
+ 9RPjWAHnIPYGAhgx6TD2gi8ty+m4Y0sNM2A8xb03aJm5xihL0JufeaqfWADLIxYVBA+yRLeKg48
+ bssa3wnX7znPqDeFWBmwovFk/zKgDhUhigAfyUqgkbeMwUW6H9NKT5nj6lTV3RA7Q4Hshxg0LHf
+ T7sE3idE0cb577imLIL0C2jRkSSKdRbM6lyH3FhIMF98TALkopXk8cwIwt8QKWufXx7NAjpBSo6
+ 8IJ1EYqQYpFG/Q4mN42NeY26koDyzM9hqp8YvDuOyqsQvDo3n5E/Pu7JqYQcTNm5kJu6NMcL6hP
+ AVQFEhcAC4eU6WLAJBJ9zEWlGTtG8vcY/2jnwXfULYPVMJodZNW4P1cN5fmGcxYx65f2z4ljjfJ
+ EiT9M4UAaAu+S20UGp6dWSmnlTaDPqTZLIv/haI7P2P1xUFxzstbh1tS7O1MutqgQcUdJoZCigM
+ qh4XVsiz/h82B
+X-Received: by 2002:a5d:59c5:0:b0:4e9:b74e:67e with SMTP id
+ ffacd0b85a97d-4f00dbfc844mr14701637f8f.21.1798117629121; 
+ Thu, 24 Dec 2026 05:07:09 -0800 (PST)
 Received: from alchark-surface.localdomain ([5.194.92.14])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.06.56
+ ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.07.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 05:07:00 -0800 (PST)
+ Thu, 24 Dec 2026 05:07:08 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 24 Dec 2026 17:06:46 +0400
-Subject: [PATCH 1/6] dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add supplies
+Date: Thu, 24 Dec 2026 17:06:48 +0400
+Subject: [PATCH 3/6] drm/rockchip: dw_hdmi_qp: Keep the PHY initialized
+ while bound
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+Message-Id: <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
 References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -88,12 +90,12 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  dri-devel@lists.freedesktop.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1827; i=alchark@flipper.net;
- h=from:subject:message-id; bh=PRtOLUds8f+0KMTfQkSnEGkmgdszyI1pUUxCTRzZ1HI=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSrxm5/a/8OHDcf0Upe7jTNkd52qiX3DwCwbt3s4ks
- PGt8PPejoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHWMeIgYtTAKY68yXDX/EtSS/Zv+6NEKj4oB6jKlfZEJostajtwYaMHoZXJk/UzRn+cGxTEjT
- gic/m8DezXvPrfYdVWKyGG4/qd9WlXqJtZ4w4AQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2470; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=z3IVHw4xzXMLGRE31irvIuy7PSoeD9RZ/sfRCFoAjuo=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSry5tpLb/LPRFqUDWaJFGR9Y2YMW/z2ofbQ0T3ujX
+ er9E2GJHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ oZGOsY4RAxenAEz1KSOGf+bvTv/Q0Z23qSVH5XvHhyDtS9rz7YuWP/rV6r1i6/7ehtOMDFcXf4q
+ 715nPFXs5fW3FiZhKa5VfV35caTuXdpD/zhelUhYA
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -115,49 +117,66 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The HDMI/eDP TX PHY on RK3588 and RK3576 has two supply domains: a 0.75V
-one feeding its digital and analog parts, and a 1.8V one feeding its
-common and I/O parts. Boards typically power them from switchable PMIC
-regulators, so they can be controlled at runtime.
+The controller depends on the supplies of its PHY for more than driving
+the link: with the PHY's 0.75V rail off, EDID reads over the controller's
+DDC fail, and its register accesses lock up the system, even while the
+PHY itself is powered off. That is the case on hotplug, on CEC traffic
+and right after a display gets disabled, as the PHY only gets powered
+while a display is enabled.
 
-Describe both supplies.
+Initialize the PHY for as long as the controller is bound, which keeps
+the PHY supplies enabled without powering the PHY itself. Keeping the
+0.75V rail on with HDMI idle costs about 4mW, as measured on an RK3576
+board with a power monitor on this rail.
+
+Release the PHY through devres rather than in unbind, so that its
+supplies outlast the controller's interrupts, whose handlers access the
+controller registers.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- .../devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml  | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
-index 7a307f45cdec..70233e923d1d 100644
---- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
-@@ -46,6 +46,17 @@ properties:
-     minItems: 4
-     maxItems: 7
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 8ce991a5275c..033072b20438 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -605,6 +605,13 @@ static const struct of_device_id dw_hdmi_qp_rockchip_dt_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(of, dw_hdmi_qp_rockchip_dt_ids);
  
-+  avdd-0v75-supply:
-+    description:
-+      Supply for the 0.75V digital and analog power pins of the PHY, i.e.
-+      VDD_0V75 and AVDD_0V75 on RK3588, AVDDD0V75 and AVDDC0V75 on RK3576.
++static void dw_hdmi_qp_rockchip_phy_exit(void *data)
++{
++	struct rockchip_hdmi_qp *hdmi = data;
 +
-+  vddio-1v8-supply:
-+    description:
-+      Supply for the 1.8V common and I/O power pins of the PHY, i.e.
-+      VDD_CMN_1V8 and VDD_IO_1V8 on RK3588, AVDDCMN1V8 and AVDDIO1V8 on
-+      RK3576.
++	phy_exit(hdmi->phy);
++}
 +
-   rockchip,grf:
-     $ref: /schemas/types.yaml#/definitions/phandle
-     description: Some PHY related data is accessed through GRF regs.
-@@ -115,6 +126,8 @@ examples:
-                  <&cru SRST_HDPTX0_LANE>, <&cru SRST_HDPTX0_ROPLL>,
-                  <&cru SRST_HDPTX0_LCPLL>;
-         reset-names = "phy", "apb", "init", "cmn", "lane", "ropll", "lcpll";
-+        avdd-0v75-supply = <&avdd_0v75_s0>;
-+        vddio-1v8-supply = <&avcc_1v8_s0>;
-         rockchip,grf = <&hdptxphy_grf>;
-       };
-     };
+ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+ 				    void *data)
+ {
+@@ -740,6 +747,20 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to init encoder\n");
+ 
++	/*
++	 * The controller relies on supplies of the PHY for more than the
++	 * link itself: without them, its DDC and register accesses fail even
++	 * while the PHY is powered off. Keep the PHY initialized until the
++	 * interrupts requested by dw_hdmi_qp_bind() are freed.
++	 */
++	ret = phy_init(hdmi->phy);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to init phy\n");
++
++	ret = devm_add_action_or_reset(dev, dw_hdmi_qp_rockchip_phy_exit, hdmi);
++	if (ret)
++		return ret;
++
+ 	hdmi->hdmi = dw_hdmi_qp_bind(pdev, encoder, &plat_data);
+ 	if (IS_ERR(hdmi->hdmi))
+ 		return dev_err_probe(dev, PTR_ERR(hdmi->hdmi),
 
 -- 
 2.56.1
