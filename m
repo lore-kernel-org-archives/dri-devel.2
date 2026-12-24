@@ -2,67 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B90606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:09:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E14606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evOtbccx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLJYgJvI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A82B210FE03;
-	Thu, 24 Dec 2026 09:09:49 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0554810FE01;
- Thu, 24 Dec 2026 09:09:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8630D10FE08;
+	Thu, 24 Dec 2026 09:11:25 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3B2F10FE02;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 45CEA61B4D;
- Thu, 24 Dec 2026 09:09:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254081F000DA;
- Thu, 24 Dec 2026 09:09:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id AE7934445B;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698F61F000D9;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798103382;
- bh=hrfmLAtr0ZUjkBGv+cYWiG+7vu0lsceEw5LWCWMoMHk=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=evOtbccxz5ysurcQlVXQRhsbCmF88NZn5ASOUgFXS+n2LZPDVvPUZX4QGjxggqdlz
- mngU280nSlxQ33LDq6QCV1vtYEt4E7P4C5J8n4jYiEKAzyMgPDvkQumC6gdMsu9NVT
- Xp16MLWP1bLKFo90MggUKy6592y/m45lPrIDf/rHEOc+d1QuE+OXHR9qetuC1+pTI2
- yYbL7vwfaJ/f4svzw/5tL/MnGAU95iF96av/SH8b/Culho8yK4cb1XgeAPMceYdLId
- wABO+xZM0dErekgqteMjOf+0XfbAjJkiJiNfKuuHEJZbMQMlhoAKB9Bei5k9GRpK+A
- 80baicJbvYOdQ==
-Date: Thu, 24 Dec 2026 10:09:39 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: iommu@lists.linux.dev, freedreno@lists.freedesktop.org, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Robin Murphy <robin.murphy@arm.com>, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- Marijn Suijten <marijn.suijten@somainline.org>,
- Jason Wang <jasowangio@gmail.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- Jean-Philippe Brucker <jpb@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- "Michael S. Tsirkin" <mst@redhat.com>, virtualization@lists.linux.dev,
- Will Deacon <will@kernel.org>, 
- linux-arm-msm@vger.kernel.org, Sumit Semwal <sumits@kernel.org>, 
- David Airlie <airlied@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Sean Paul <sean@poorly.run>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
- Conor Dooley <conor+dt@kernel.org>, 
- linaro-mm-sig@lists.linaro.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>
-Subject: Re: [PATCH v4 03/25] dt-bindings: display: msm: Add Qualcomm DCP
-Message-ID: <20261224-nostalgic-hippogriff-from-neptune-7152fc@quoll>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
+ s=k20260515; t=1798103478;
+ bh=36awEGJKOXajResmYcq4QV2jipO3qIFZmmd3g6r6KKI=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=jLJYgJvIEyvarXcpKKmP89ThHGjq1RTqdDbanHa3Jy2x2lkD70AXIlNKCxwv7ers7
+ PEIkyzd95LuUQFm2qesClXxmXI4XVWylha7b9EXUFzk1gSwi/VMiN4I5AOyMYVJPg4
+ DXhEDaWBtYcKkm0uqIi8p24X3IXuWpnp6C3u+0994Wqt7MSukDSluGR6NCM0ZWk0gA
+ 1Oy9QnWxcDuOQ9HFt1+gRlaFROCJbi2JuR4yLRArJ7KesBs46bOJ97t7GUgaf4BCDY
+ kqDbgM+4lLddEPU1edS01Xwrn5Z2xUaL09VLdgui9eo4DezsxbBmFxURLNQ0Jv2bk7
+ ZRr9Nw9FUMDJQ==
+Message-ID: <sashiko-outbox-287107@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 03/19] drm/i915/display: Add the DP symbol timing
+ generator crtc state
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+ <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 09:11:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,51 +51,86 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/i915/display: asymmetric dp_symbol_tg gate in
+  intel_pipe_config_compare()
+- [Low] drm/i915/display: leaked PIPE_CONF_CHECK_LLX macro in
+  intel_display.c
+--
 
-On Thu, 24 Dec 2026 11:27:03 +0530, Jayant Shekhar wrote:
-> Add a binding for the Qualcomm DCP VirtIO display function.
-> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-> indices, and connections to the external display chain. Firmware-owned
-> display resources and internal paths are discovered at runtime.
-> 
-> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-> ---
->  .../bindings/display/msm/qcom,dcp-power.yaml       | 115 +++++++++++++
->  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
->  2 files changed, 292 insertions(+)
-> 
+commit 3cee985f41c4317ab58f6dcb1321398cf5a85eff
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-My bot found errors running 'make DT_CHECKER_FLAGS=-m dt_binding_check'
-on your patch (DT_CHECKER_FLAGS is new in v5.13):
+drm/i915/display: Add the DP symbol timing generator crtc state
 
-yamllint warnings/errors:
+This commit adds the DP link layer symbol timing generator parameters to
+struct intel_crtc_state, dumps them in intel_crtc_state_dump(), and
+compares them in intel_pipe_config_compare().
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/display/msm/qcom,dcp-power.example.dtb: dcp-power (qcom,dcp-power): virtio@9be8000:iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
-	from schema $id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml
-Documentation/devicetree/bindings/display/msm/qcom,dcp-power.example.dtb: virtio@9be8000 (virtio,mmio): iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
-	from schema $id: http://devicetree.org/schemas/virtio/mmio.yaml
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 91dd9d3c9f351..402b42ad35162 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5306,6 +5306,16 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+>  	} \
+>  } while (0)
+> =20
+> +#define PIPE_CONF_CHECK_LLX(name) do { \
+> +	if (current_config->name !=3D pipe_config->name) { \
+> +		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
+> +				     "(expected 0x%016llx, found 0x%016llx)", \
+> +				     current_config->name, \
+> +				     pipe_config->name); \
+> +		ret =3D false; \
+> +	} \
+> +} while (0)
+> +
 
-doc reference errors (make refcheckdocs):
+[Severity: Low]
+Should PIPE_CONF_CHECK_LLX also be undefined in the #undef block at the
+end of intel_pipe_config_compare()?  The sibling PIPE_CONF_CHECK_LLI
+macro is undefined there, so leaving PIPE_CONF_CHECK_LLX defined leaks
+the function-local macro into the rest of intel_display.c.
 
-See https://patchwork.ozlabs.org/patch/15123705
+[ ... ]
 
-This check can fail if there are any dependencies. The base for a patch
-series is generally the most recent rc1.
+> @@ -5483,6 +5493,17 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+> =20
+>  	PIPE_CONF_CHECK_I(min_hblank);
+> =20
+> +	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
+> +	if (pipe_config->dp_symbol_tg.enable) {
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[1]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[1]);
+> +	}
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
+[Severity: Low]
+Should this condition check both current_config->dp_symbol_tg.enable and
+pipe_config->dp_symbol_tg.enable?
 
-pip3 install dtschema --upgrade
+When intel_crtc_check_fastset() transitions from a non-symbol-TG mode to
+a symbol-TG mode, gating only on pipe_config runs all seven subfield
+checks against zeroed current_config fields and logs redundant mismatch
+messages, whereas the reverse transition only logs the enable mismatch.
 
-Please check and re-submit.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
+dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D3
