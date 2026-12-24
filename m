@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FF6606A680
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D2F606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeSQTwTN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eE1mMx9H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B028B10E31C;
-	Thu, 24 Dec 2026 06:32:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5937D10F481
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:32:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92C1510F5B7;
+	Thu, 24 Dec 2026 06:38:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E266F10F5B7
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 06:37:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0DF39401C4;
- Thu, 24 Dec 2026 06:32:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859A91F000D9;
- Thu, 24 Dec 2026 06:32:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DF6586021C;
+ Thu, 24 Dec 2026 06:37:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39FC91F000D9;
+ Thu, 24 Dec 2026 06:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798093963;
- bh=NnZ/Hx1fFbzvJ9uKsbHCne7O418edlLVaP8wyYLvZ7M=;
+ s=k20260515; t=1798094274;
+ bh=tUdGvI+YItXzbbjFaPY+K7TS5pwIp5T3essVqxZ9Mxs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BeSQTwTNPRlQkXQS7JDSICBdLN3uQqBtGxzVhe82zaPr8ssthkWBye3Si/lqC+UCU
- eg7v0MvM4gwcmS/ewmLwxpWStnu5uZ1usPTxmpv0/Io9Rm/KvmXbVvQbktR89RHBbV
- X9rc/AGA3BEFcsPCgPDHFrp1KC12Ok/RMIokq56WHCRQbGbYLJOueF0AwuKYdh9BJo
- AAEMASuzNcJgoiL0yZM4Heo7sBDgJdaCZ97XXvW/44WoJgvpHBVwRwA9f/Y3PbhJHY
- ac/q1ImJ6QorBKJUxE97PSGMo8Go3f3FIbOH5onE2URLPJGQB5wAIP/0LB8giEw4/s
- lsy/PZXJfeVIQ==
-Message-ID: <sashiko-outbox-286940@kernel.org>
+ b=eE1mMx9HZJL7VRiy+jW91HOcqx5veDYgscwt93+RAwztpivfl9OBO1oo68Z/19VS7
+ Ldp4c19faqLt1Ljwo1Fd/QYURw++oXwV2tyDcSKyh9s6aBKekXiuQKwjCBFjLTsAHS
+ rD0UuT7lWG+F+ZVFyOGrdaQSL5Hwr9+thk3AQd2A/FurmVr4X45KxH0FxLqbT4+R/y
+ 1OK0uw0TIixt1bqkX4FUgryDFO1GQe8hLfZfQ/97ATeCK3iwEg1do5SMpR8mRK15fh
+ 7e/lqElYbqmZ8O+TOrm5zuEuGXSvdhJ7EFpgv6HM1EWXIpLSv9JdUQRnze/pWWpO3y
+ wygUQRhNqbkjA==
+Message-ID: <sashiko-outbox-286943@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 21/25] drm/msm/dcp: Add DCP power provider
+Subject: Re: [PATCH v4 25/25] arm64: dts: qcom: hawi: Add DCP support
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-21-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-25-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-21-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-25-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:32:43 +0000
+Date: Thu, 24 Dec 2026 06:37:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,273 +62,298 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [Medium] drm/msm/dcp: missing parent driver check in
-  dcp_power_get_from_vdev()
-- [Medium] drm/msm/dcp: premature genpd publish and UAF unwind in
-  dcp_power_probe()
-- [Medium] drm/msm/dcp: devm genpd UAF on pm_genpd_remove() error in
-  dcp_power_remove()
-- [Medium] drm/msm/dcp: dangling power->virtio_pdev UAF in
-  dcp_power_remove()
-- [Medium] drm/msm/dcp: race on power_notify_done in
-  dcp_power_send_notify()
-- [Medium] drm/msm/dcp: dcp_power_suspend() notifies IPCC even when
-  genpd is off
-- [Low] drm/msm/dcp: pass 0 instead of slot index to
-  mbox_client_txdone()
+- [High] arm64: dts: qcom: hawi: unparsed iommu-ranges on dcp_virtio
+- [High] drm/msm/dcp: component_mutex self-deadlock in
+  dcp_dpu_kms_cleanup_bridges()
+- [High] drm/msm/dcp: unreserved IOVA and missing IOMMU_CACHE in
+  dcp_dsi_dual_map_buf()
+- [High] arm64: dts: qcom: hawi: display-subsystem inherits dma-coherent
+- [Medium] arm64: dts: qcom: hawi: dcp enabled in dtsi with empty
+  endpoint
+- [Medium] drm/msm/dcp: double msm_kms_init() and pm_runtime_enable()
+  leak and warn
+- [Medium] drm/msm/dcp: OF node refcount leak of dcp_np in
+  dcp_dsi_bridge_init()
+- [Medium] arm64: dts: qcom: hawi: dcp_virtio bypasses soc@0 36-bit
+  dma-ranges
+- [Low] arm64: dts: qcom: hawi: sde_disp0_vdd_active violates pmic-gpio
+  schema
+- [Low] arm64: dts: qcom: hawi: duplicate tlmm block and unsorted DT
+  nodes
+- [Low] arm64: dts: qcom: hawi: duplicate panel sleep pinctrl and
+  missing reset state
+- [Low] arm64: dts: qcom: hawi: raw IPCC client ID 13 used instead of
+  IPCC_MPROC_DCP
 --
 
-commit d2d32e8a7a5719a84c870cb269589b2a4b5f9672
+commit d58f31e7f12dbf1b6d0478273abd811cd5873fd3
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add DCP power provider
+arm64: dts: qcom: hawi: Add DCP support
 
-This patch adds the Qualcomm DCP power platform driver to handle IPCC
-power notifications, expose a generic power domain for the VirtIO-MMIO
-child device, and coordinate system suspend and resume.
+This commit adds the Qualcomm DCP power, VirtIO-MMIO, and display-subsystem
+nodes to hawi.dtsi and hooks up the Novatek NT37801 DSI panel on hawi-mtp.d=
+ts.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_power.c b/drivers/gpu/drm/msm/dc=
-p/dcp_power.c
-> new file mode 100644
-> index 0000000000000..55b27256029d1
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_power.c
-> @@ -0,0 +1,358 @@
+> diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/=
+qcom/hawi-mtp.dts
+> index c38e5fab7a2cb..50484d006db6b 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
 
 [ ... ]
 
-> +static void dcp_power_handle_rx(struct dcp_power *power)
-> +{
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&power->irq_lock, flags);
-> +	if (!power->shutting_down) {
-> +		complete(&power->power_notify_done);
-> +		if (power->resp_vq)
-> +			vring_interrupt(0, power->resp_vq);
-> +	}
-> +	spin_unlock_irqrestore(&power->irq_lock, flags);
-> +}
+> @@ -995,3 +1007,99 @@ &usb_dp_qmpphy {
 
 [ ... ]
 
-> +static int dcp_power_send_notify(struct dcp_power *power)
-> +{
-> +	unsigned long timeout;
-> +	int ret;
+> +&dcp_dsi0 {
+> +	panel@0 {
+> +		compatible =3D "novatek,nt37801";
+> +		reg =3D <0>;
+
+[Severity: High]
+Does attaching a MIPI DSI panel to dcp_dsi0 trigger a component_mutex
+self-deadlock in dcp_dpu_kms_cleanup_bridges()?
+
+Once panel-novatek-nt37801 calls devm_mipi_dsi_attach(), device removal or
+unbind re-enters component_del() while component_master_del() already holds
+component_mutex:
+
+dcp_virtio_remove()
+  component_master_del()
+    mutex_lock(&component_mutex)
+    ...
+    dcp_dpu_kms_destroy()
+      dcp_dpu_kms_cleanup_bridges()
+        mipi_dsi_host_unregister()
+          dcp_dsi_host_detach()
+            component_del()
+              mutex_lock(&component_mutex)  <-- self-deadlock
+
+The same deadlock occurs on error or -EPROBE_DEFER in
+dcp_dpu_kms_setup_bridges() under component_master_add_with_match(), which
+also tears down dsi_host_dev prematurely on defer.  Since
+dcp_component_register() and dcp_component_unregister() already clean up
+bridges outside component_mutex, dropping the cleanup calls inside the
+component callbacks should avoid this.
+
 > +
-> +	mutex_lock(&power->power_notify_lock);
-> +	reinit_completion(&power->power_notify_done);
+> +		pinctrl-0 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-1 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-names =3D "default", "sleep";
 
-[Severity: Medium]
-Can reinit_completion() here race with complete() in dcp_power_handle_rx()?
+[ ... ]
 
-reinit_completion() writes x->done =3D 0 without holding power->irq_lock or
-the completion's wait.lock, while dcp_power_handle_rx() increments x->done
-from hardirq context on every IPCC RX interrupt, including HFI response
-wakeups:
-
-CPU0                                 <hardirq>
-dcp_power_send_notify()
-  mutex_lock(&power_notify_lock)
-                                     dcp_power_irq()
-                                       dcp_power_handle_rx()
-                                         complete(&power_notify_done)
-                                           tmp =3D x->done  (N > 0)
-  reinit_completion(&power_notify_done)
-    x->done =3D 0
-                                           x->done =3D tmp + 1  <-- lost re=
-set
-  mbox_send_message(...)
-  wait_for_completion_timeout(...)  <-- returns immediately without ACK
-
-An unrelated HFI interrupt arriving between reinit_completion() and
-mbox_send_message() also satisfies wait_for_completion_timeout() before the
-firmware acknowledges the power transition.  Tracking an armed notification
-state under power->irq_lock and only calling complete() when armed avoids
-both races.
-
-> +	ret =3D mbox_send_message(power->power_chan, NULL);
-> +	if (ret < 0) {
-> +		dev_err(power->dev, "IPCC power notification failed: %d\n", ret);
-> +		goto out_unlock;
-> +	}
-> +
-> +	mbox_client_txdone(power->power_chan, ret);
+> +		reset-gpios =3D <&tlmm 210 GPIO_ACTIVE_LOW>;
 
 [Severity: Low]
-Should mbox_client_txdone() receive 0 here instead of ret?
+Why is pinctrl-1 ("sleep") an exact copy of pinctrl-0 ("default"), and
+should reset-gpios (tlmm 210) also have a pinctrl state?
 
-When tx_block is false, mbox_send_message() returns the non-negative TX
-ring-buffer slot index from add_to_rbuf() rather than a 0 status code, so
-the second and later calls pass 1..19 as the completion status.  That is
-harmless today because tx_done is NULL, but passing 0 matches the mailbox
-API contract and other Qualcomm IPCC clients.
+Any future switch to the sleep state would apply the active pin settings,
+and leaving tlmm 210 without a pinctrl state leaves its bias and drive
+strength at bootloader defaults.
 
 [ ... ]
 
-> +static struct dcp_power *dcp_power_get_from_vdev(struct device *dev)
-> +{
-> +	struct device *power_dev;
-> +	struct dcp_power *power;
+> +&pmd8028_e1_gpios {
+> +	sde_disp0_vdd_active: sde_disp0_vdd_active {
+> +		pins =3D "gpio2";
+> +		function =3D "normal";
+> +		input-disable;
+> +		output-enable;
+> +		bias-disable;
+> +		power-source =3D <2>;
+> +		qcom,drive-strength =3D <2>;
+> +	};
+> +};
+
+[Severity: Low]
+Will sde_disp0_vdd_active fail dtbs_check against qcom,pmic-gpio.yaml?
+
+That binding sets additionalProperties: false and requires child pin state
+nodes to match '-state$', so this node should use hyphens and end with
+-state.  In the same node, qcom,drive-strength =3D <2> can use
+PMIC_GPIO_STRENGTH_MED from dt-bindings/pinctrl/qcom,pmic-gpio.h.
+
+[ ... ]
+
+> +&tlmm {
+> +	sde_te_active: sde-te-active-state {
+> +		pins =3D "gpio86";
+> +		function =3D "mdp_vsync";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
 > +
-> +	if (!dev->parent || !dev->parent->parent)
-> +		return ERR_PTR(-ENODEV);
+> +	sde_esync0_suspend: sde-esync0-suspend-state {
+> +		pins =3D "gpio88";
+> +		function =3D "mdp_esync0";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
 > +
-> +	power_dev =3D dev->parent->parent;
-> +	power =3D dev_get_drvdata(power_dev);
-> +	if (!power)
-> +		return ERR_PTR(-EPROBE_DEFER);
-> +
-> +	return power;
-> +}
+> +};
+
+[Severity: Low]
+Can these pin states be merged into the existing &tlmm block in
+hawi-mtp.dts instead of adding a second &tlmm node?
+
+The newly added &label blocks in hawi-mtp.dts, display_panel_vdd in the
+root node of hawi-mtp.dts, and dcp-power in hawi.dtsi are also placed out
+of alphabetical order relative to the rest of those files.
+
+> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
+m/hawi.dtsi
+> index 77d704fa6cf74..ca4effff845ca 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+> @@ -6854,4 +6854,58 @@ timer {
+
+[ ... ]
+
+> +	dcp: dcp-power {
+> +		compatible =3D "qcom,dcp-power";
+> +		#power-domain-cells =3D <0>;
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <2>;
+> +		ranges;
 
 [Severity: Medium]
-Can dcp_power_get_from_vdev() return unrelated driver data as struct
-dcp_power?
+Does placing dcp-power directly under / instead of soc@0 leave dcp_virtio
+without Hawi's 36-bit dma-ranges?
 
-It casts dev_get_drvdata(dev->parent->parent) without checking that
-power_dev is bound to dcp_power_driver.  If a virtio,device34 node is
-instantiated under a transport whose grandparent is bound to another driver
-(such as simple-pm-bus), callers like dcp_power_set_resp_vq() and
-dcp_power_notify() will lock and write fields inside the wrong object,
-corrupting kernel memory; if the grandparent has NULL drvdata, this returns
--EPROBE_DEFER indefinitely instead of -ENODEV.
+Without dma-ranges in its ancestry, dev->bus_dma_limit stays 0 while
+virtio_mmio_probe() sets a 64-bit DMA mask.  iommu_dma_alloc_iova() then
+allocates top-down from the full Stage-1 SMMU aperture, truncating upper
+IOVA bits on apps_smmu configurations wider than 36 bits.
 
-Verifying power_dev->driver =3D=3D &dcp_power_driver.driver before reading
-drvdata avoids this, and works during synchronous child probing because
-really_probe() sets dev->driver before invoking probe().
-
-[ ... ]
-
-> +static int dcp_power_suspend(struct device *dev)
-> +{
-> +	struct dcp_power *power =3D dev_get_drvdata(dev);
-> +	int ret;
 > +
-> +	ret =3D enable_irq_wake(power->power_notify_irq);
-> +	if (ret)
-> +		return ret;
-> +	power->irq_wake_enabled =3D true;
+> +		mboxes =3D <&ipcc 13 5>;
+> +		mbox-names =3D "dcp-power-tx";
+> +		interrupts-extended =3D <&ipcc 13 5 IRQ_TYPE_EDGE_RISING>;
+> +		interrupt-names =3D "dcp-power-rx";
+
+[Severity: Low]
+Should these IPCC references use IPCC_MPROC_DCP from hawi-ipcc.h instead of
+the raw client ID 13, matching the other &ipcc users in hawi.dtsi?
+
 > +
-> +	ret =3D dcp_power_send_notify(power);
-> +	if (ret) {
-> +		disable_irq_wake(power->power_notify_irq);
-> +		power->irq_wake_enabled =3D false;
-> +	}
+> +		dcp_virtio: virtio@9be8000 {
+> +			compatible =3D "virtio,mmio";
+> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
+> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+> +			power-domains =3D <&dcp>;
+> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
+> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
+
+[Severity: High]
+Does anything in the kernel actually parse iommu-ranges on dcp_virtio?
+
+iommu_dma_init_domain() only constrains IOVAs from dma-ranges and
+memory-region nodes with iommu-addresses, so virtio_mmio_probe() sets a
+64-bit DMA mask and coherent allocations in virtio_find_vqs() and
+dcp_hfi_init() fall outside [0x84000000, 0x88000000), breaking DCP DMA.
+
+> +			dma-coherent;
 > +
-> +	power->system_suspended =3D !ret;
-> +	return ret;
-> +}
+> +			display-subsystem {
+> +				compatible =3D "virtio,device34";
+> +				iommus =3D <&apps_smmu 0x400 0x2>;
+
+[Severity: High]
+Does display-subsystem unintentionally inherit dma-coherent from its parent
+dcp_virtio?
+
+of_dma_is_coherent() walks up to dcp_virtio and marks dcp_subsystem_dev as
+coherent, so dma_map_sgtable() in msm_gem.c:get_pages() skips CPU cache
+cleaning after shmem zeroing for MSM_BO_WC buffers.
+
+Since msm_gem_pgprot() maps MSM_BO_WC as writecombine and the display SMMU
+omits IOMMU_CACHE, userspace can read stale DRAM via dumb buffers and later
+cacheline evictions can corrupt framebuffers.  Adding dma-noncoherent to
+display-subsystem would prevent this inheritance.
+
+[Severity: High]
+Does dcp_dsi_bridge_map_buffers() break cache coherency and risk IOVA
+collisions when dual-mapping DCS buffers into display-subsystem's SMMU?
+
+With dma-coherent on dcp_virtio, dcp_dsi_bridge_init() allocates cacheable
+dcs_tx_buf and dcs_rx_buf, yet dcp_dsi_bridge_map_buffers() maps them into
+display-subsystem's SMMU without IOMMU_CACHE while dcp_hfi_dcs_transfer()
+uses plain memcpy(), risking stale DCS TX/RX data.
+
+In addition, dcp_dsi_dual_map_buf() calls iommu_map_sgtable() directly at
+dcs_tx_iova and dcs_rx_iova without reserving those ranges in kms->vm's
+drm_mm allocator, so GEM framebuffer allocations can collide with live DCS
+DMA IOVAs.
 
 [Severity: Medium]
-Should dcp_power_suspend() skip the IPCC notification when power->genpd is
-off?
+Does probing DCP call msm_kms_init() and pm_runtime_enable() twice?
 
-dcp_power_probe() initializes power->genpd in GENPD_STATE_OFF and remains
-bound even if the child virtio_pdev fails or defers probe (or is later
-unbound), leaving the domain powered off.  If DCP firmware is unresponsive
-and deferred virtio_mmio probe, system suspend will still send an IPCC
-notification, stall for 10 seconds, and abort with -ETIMEDOUT; if firmware
-does respond, it receives unsolicited suspend and resume notifications while
-no consumer is bound.
+dcp_virtio_probe() calls msm_kms_init() (and misses msm_kms_destroy() on
+late probe errors) before dcp_kms_init() calls msm_kms_init() again on the
+same dcp_kms->base, leaking kms->wq and the pending_timers kthread workers
+on every boot.
 
-[ ... ]
-
-> +	power->genpd.name =3D dev_name(dev);
-> +	power->genpd.power_on =3D dcp_power_domain_on;
-> +	ret =3D pm_genpd_init(&power->genpd, NULL, true);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to initialize DCP power domain\=
-n");
-> +
-> +	ret =3D of_genpd_add_provider_simple(dev->of_node, &power->genpd);
-> +	if (ret)
-> +		goto err_genpd_remove;
-> +
-> +	platform_set_drvdata(pdev, power);
-> +
-> +	/*
-> +	 * Do not let virtio-mmio enumerate its registers until the power-domain
-> +	 * provider is available. Attaching the child to this genpd performs the
-> +	 * initial IPCC handshake before the virtio-mmio probe runs.
-> +	 */
-> +	if (of_get_available_child_count(dev->of_node) !=3D 1) {
-> +		dev_err(dev, "expected exactly one VirtIO-MMIO child\n");
-> +		ret =3D -EINVAL;
-> +		goto err_del_provider;
-> +	}
+Similarly, both dcp_subsystem_dev_init() and dcp_kms_init() call
+pm_runtime_enable() on dcp_subsystem_dev->dev, triggering an unbalanced
+pm_runtime_enable() warning and double pm_runtime_disable() on teardown.
 
 [ ... ]
 
-> +err_del_provider:
-> +	platform_set_drvdata(pdev, NULL);
-> +	of_genpd_del_provider(dev->of_node);
-> +err_genpd_remove:
-> +	pm_genpd_remove(&power->genpd);
-> +	return ret;
+> +				ports {
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					port@1 {
+> +						reg =3D <1>;
+> +						dcp_intf1_out: endpoint {
+> +						};
+> +					};
+> +				};
 
 [Severity: Medium]
-Can this error unwind cause a use-after-free of power->genpd if a consumer
-attaches before probe fails?
+Should dcp: dcp-power be status =3D "disabled" in hawi.dtsi and enabled in
+hawi-mtp.dts, as the commit message describes?
 
-of_genpd_add_provider_simple() publishes power->genpd before validating the
-child DT node or creating the child device.  If a consumer attaches during
-that window and probe then fails, pm_genpd_remove() returns -EBUSY and
-leaves power->genpd on the global gpd_list, after which devres frees the
-devm_kzalloc()'d struct dcp_power.
+Leaving it enabled in the SoC dtsi with an empty dcp_intf1_out endpoint
+violates qcom,dcp.yaml (which requires remote-endpoint) and causes
+dcp_power_probe() to block up to 10 seconds waiting for IPCC power-notify
+on boards without DCP firmware.
 
-Validating the child DT node before initializing and publishing the genpd
-closes the malformed-DT window, and the backing memory must not be freed by
-devres if pm_genpd_remove() fails.
+On boards with DCP firmware but no panel on dcp_dsi0,
+dcp_dpu_kms_init_dsi_bridges() also adds dsi@0 to the DRM component match
+list without checking remote-endpoint, stalling component binding.
 
-[ ... ]
-
-> +static void dcp_power_remove(struct platform_device *pdev)
-> +{
-> +	struct dcp_power *power =3D platform_get_drvdata(pdev);
-> +	unsigned long flags;
-> +	int ret;
 > +
-> +	/* Unbind VirtIO and its function driver while IPCC is still available.=
- */
-> +	if (power->virtio_pdev)
-> +		of_platform_device_destroy(&power->virtio_pdev->dev, NULL);
+> +				interface@1 {
+> +					reg =3D <1>;
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					dcp_dsi0: dsi@0 {
+> +						reg =3D <0>;
+> +						#address-cells =3D <1>;
+> +						#size-cells =3D <0>;
+> +					};
+> +				};
 
 [Severity: Medium]
-Can power->virtio_pdev be a dangling pointer here under CONFIG_OF_DYNAMIC?
+Does dcp_dsi_bridge_init() leak the OF node reference on dsi_bridge->dcp_np
+on error?
 
-dcp_power_probe() caches the raw pointer returned by
-of_platform_device_create() without taking a device reference.  If the child
-DT node is removed dynamically, of_platform_notify() destroys and frees the
-child platform_device on OF_RECONFIG_CHANGE_REMOVE, so dcp_power_remove()
-later passes a freed pointer to of_platform_device_destroy().
-
-Using device_for_each_child_reverse(&pdev->dev, NULL,
-of_platform_device_destroy) instead of caching virtio_pdev avoids the
-use-after-free.
-
-[ ... ]
-
-> +	of_genpd_del_provider(pdev->dev.of_node);
-> +	ret =3D pm_genpd_remove(&power->genpd);
-> +	if (ret)
-> +		dev_err(&pdev->dev, "failed to remove DCP power domain: %d\n", ret);
-> +}
-
-[Severity: Medium]
-Does logging and returning on pm_genpd_remove() failure here lead to a
-use-after-free of power->genpd?
-
-of_genpd_del_provider() runs only after child teardown, and if another
-consumer attached in the meantime (or remained attached), pm_genpd_remove()
-returns -EBUSY while leaving power->genpd on gpd_list and its power_off_work
-active.  Because struct dcp_power is devm_kzalloc()'d, device_unbind_cleanu=
-p()
-immediately frees it after dcp_power_remove() returns.
+dcp_dsi_bridge_init() takes a reference via of_node_get(dcp_np), but the
+err_unwind_dma path frees the DMA buffers and destroys the mutexes without
+calling of_node_put(dsi_bridge->dcp_np).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D21
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D25
