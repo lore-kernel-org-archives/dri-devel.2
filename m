@@ -2,46 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBF1606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 13:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DEE606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 13:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFqnHtka
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A122810E221;
-	Thu, 24 Dec 2026 13:24:03 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D077C10E221
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 13:23:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE49010F2F6;
+	Thu, 24 Dec 2026 13:52:47 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1820F10E869
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 13:52:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 52AE440271;
- Thu, 24 Dec 2026 13:23:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D171F000D9;
- Thu, 24 Dec 2026 13:23:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3D75160D13;
+ Thu, 24 Dec 2026 13:52:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B3C1F000D9;
+ Thu, 24 Dec 2026 13:52:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798118636;
- bh=brDMicpDGi1/3FoHAhYr6oQ4cvvs6IbtoqAC4yAqNEA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oFqnHtkaopNsUcIiK3aZfXyrD5oQxgTJ+wtOEVoegTrfC6UU8EbzqcN1JHlZqVGak
- Kuh9vEY3CYq4Z1V70K1SY8UWfG00H7CIM9P9x+0e/DkpeFnkWKAUsSjvxX2y34P3dN
- VbdvrQPGpf/U5EUY3Eg/NzYdwGImnt7Z+65gJ53RjXHR7XTNPi5tXWpsGUTS6MMpTb
- JlxVaBta41yJmFrxZ8u/o52yelbXd4scGgfh+hXT3ASZRn6abfn/h4yZcIp7x3oztm
- OCMUYNu3l4w639hq0zLIDHWVLE7ImRCJUvCQpMBdhUp+/SXl6drzaoGmdLu3zTM90/
- wdWqJAeNP6yGA==
-Message-ID: <sashiko-outbox-287372@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
-To: "Alexey Charkov" <alchark@flipper.net>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
-References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
- <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798120360;
+ bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=ecCPOhVf0KVRfnnKYJGCg9VTr8kl1IwEDYMfzJ2J+3U3EyE1cqgWy3eHsZzcwMHlZ
+ Gz3Dje6H0+miYkaTttKQbdtf1IcDSvhfk1THgap7RUP9Ja0gl8vF3HbdVGv+amWDBF
+ Xc2HhzqjIUM2zIRT2/Dot9VCIBCunidiUFxyRiRVtoHvZfVcX5DGwvIkw/DKBV2Idt
+ 6HTob4dpejwXEI8I0Grlnbl8iVyHFILHUFIuW+EzA9whb4ygqK3lrtnF3qMAblhEHK
+ RvoPbwxPioztpD2nTBJw6438YldCPSfTxrZdOpSG1i12Hxuo1J/Uk5+FR7SMNRe93L
+ gRhBWdFKbBNpQ==
+Message-ID: <bd22ad5c-b49c-4673-949c-d1ed1d40146f@kernel.org>
+Date: Thu, 24 Dec 2026 14:52:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:23:55 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org
+References: <20261223153916.31285-1-dingf3ng@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261223153916.31285-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,173 +109,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] phy: rockchip: prepare_lock deadlock in hdptx runtime PM
-  regulator calls
-- [Medium] phy: rockchip: ignored regulator_bulk_disable() error in
-  runtime suspend
-- [Medium] phy: rockchip: runtime suspend cuts PHY rails while leaving
-  GRF PLL active
-- [Medium] phy: rockchip: unbind can put enabled hdptx supplies while
-  RPM_ACTIVE
---
+On 12/23/26 16:39, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+> checking that its caller may write to them. udmabuf and a writable
+> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+> checks that the file is open for writing, and iommufd ignores the write
+> seals.
+> 
+> Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
+> the checks of a new shared mapping: EACCES if the file is not open for
+> reading, and for a writable pin also EACCES if it is not open for
+> writing or is append-only, and EPERM if it is sealed against writing.
+> For a writable pin, i_mmap_writable stays raised for the duration of
+> the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
+> After that, memfd_add_seals() sees the pins.
+> 
+> A caller that leaves the flag out gets the write checks, so forgetting
+> it cannot skip them. udmabuf exports a dma-buf that its importers may
+> write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
+> mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
+> read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
+> every shared, fd-backed RAM block.
+> 
+> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+> its own references to hand the contents to the next kernel and never
+> writes through them.
+> 
+> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+> there, where Jason Gunthorpe asked for the check to live in
+> memfd_pin_folios(). David Hildenbrand and Christian König asked for
+> every pin to count as a write.
+> 
+> The udmabuf case was found with the AI coding assistant Claude, which
+> was also used to write the patch and this text.
+> 
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Suggested-by: Christian König <christian.koenig@amd.com>
+> Acked-by: Christian König <christian.koenig@amd.com>
+> Cc: stable@vger.kernel.org # 6.11.x
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> Resent with the lists on Cc; the first copy reached only the To:
+> recipients.
 
-commit d1330b090be358e7976f5d219479670d1071b302
-Author: Alexey Charkov <alchark@flipper.net>
+I'll look at this after the holidays season, as I am sure it can wait a bit
+longer and is not super urgent :)
 
-phy: rockchip: samsung-hdptx: Manage the PHY supplies
+-- 
+Cheers,
 
-This commit acquires the avdd-0v75 and vddio-1v8 supplies in
-rk_hdptx_phy_probe() and enables/disables them in the PHY init/exit and
-runtime PM suspend/resume callbacks.
-
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-hdptx.c
-> index 515646f9cb649..dbfa7e8e53c92 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-
-[ ... ]
-
-> @@ -2480,6 +2509,7 @@ static int rk_hdptx_phy_runtime_suspend(struct devi=
-ce *dev)
->  	struct rk_hdptx_phy *hdptx =3D dev_get_drvdata(dev);
-> =20
->  	clk_bulk_disable_unprepare(hdptx->nr_clks, hdptx->clks);
-> +	regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies), hdptx->suppli=
-es);
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Can ignoring the return value of regulator_bulk_disable() leak a regulator
-enable reference on every supply?
-
-When regulator_bulk_disable() fails, it re-enables any supplies it already
-disabled, leaving enable_count unchanged.  Returning 0 lets rpm_suspend()
-mark the device RPM_SUSPENDED, so the next resume leaks an enable reference
-per supply and hits WARN_ON(regulator->enable_count) on unbind.
-
-Propagating the error after re-enabling the clocks (or disabling the suppli=
-es
-before the clocks) would keep runtime PM state aligned with the hardware.
-
-[Severity: Medium]
-Does cutting the PHY rails here wipe CMN_REG state while leaving
-HDPTX_I_PLL_EN set in GRF_HDPTX_CON0 and pll_config_dirty cleared?
-
-When clk_set_rate() runs on an unprepared PHY clock without phy_init() held,
-clk_change_rate() resumes the PHY, rk_hdptx_pll_cmn_config() programs
-CMN_REG and clears pll_config_dirty, and clk_pm_runtime_put() immediately
-cuts the supplies.
-
-Because GRF_HDPTX_CON0 lives in a separate syscon and keeps HDPTX_I_PLL_EN
-set, a later rk_hdptx_phy_clk_recalc_rate() reads reset-default CMN_REG
-values, and rk_hdptx_phy_power_on() skips retrying PLL configuration.
-
-Separately, rk_hdptx_phy_clk_register() during probe triggers a
-clk_pm_runtime_get()/put() cycle before any consumer calls phy_init(),
-cutting a boot-on supply under a bootloader-active HDMI link.
-
-> @@ -2489,9 +2519,19 @@ static int rk_hdptx_phy_runtime_resume(struct devi=
-ce *dev)
->  	struct rk_hdptx_phy *hdptx =3D dev_get_drvdata(dev);
->  	int ret;
-> =20
-> +	ret =3D regulator_bulk_enable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				    hdptx->supplies);
-> +	if (ret) {
-> +		dev_err(hdptx->dev, "Failed to enable supplies: %d\n", ret);
-> +		return ret;
-> +	}
-> +
->  	ret =3D clk_bulk_prepare_enable(hdptx->nr_clks, hdptx->clks);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(hdptx->dev, "Failed to enable clocks: %d\n", ret);
-> +		regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				       hdptx->supplies);
-> +	}
-> =20
->  	return ret;
->  }
-
-[Severity: High]
-Can calling regulator_bulk_enable() from rk_hdptx_phy_runtime_resume()
-deadlock on the common clock framework's prepare_lock?
-
-Because rk_hdptx_phy_probe() enables runtime PM before registering the
-clock, clock operations such as __clk_core_init() and clk_recalc() call
-clk_pm_runtime_get() while holding prepare_lock.  regulator_bulk_enable()
-runs regulator_bulk_enable_async() on a kworker and waits for it.
-
-On RK3588 boards where the RK806 PMIC sits on spi2 with auto_runtime_pm,
-waking the SPI controller calls clk_prepare_enable() on the kworker, where
-current !=3D prepare_owner:
-
-CPU0                               kworker
-clk_prepare_lock()
-clk_pm_runtime_get()
-  rk_hdptx_phy_runtime_resume()
-    regulator_bulk_enable()
-      async_schedule_domain(...)
-      async_synchronize_full_domain()
-                                   regulator_bulk_enable_async()
-                                     ...
-                                       rockchip_spi_runtime_resume()
-                                         clk_prepare_enable()
-                                           clk_prepare_lock() <-- deadlock
-
-Both runtime resume and synchronous runtime suspend also acquire
-regulator_list_mutex and rdev->mutex under prepare_lock.  This inverts the
-ordering against any regulator path that takes prepare_lock (such as RK806
-over suspended spi2), creating an ABBA deadlock on the global clock lock.
-
-> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct platform_devi=
-ce *pdev)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to get resets\n");
-> =20
-> +	ret =3D devm_regulator_bulk_get_const(dev, ARRAY_SIZE(rk_hdptx_phy_supp=
-lies),
-> +					    rk_hdptx_phy_supplies, &hdptx->supplies);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to get supplies\n");
-> +
->  	hdptx->grf =3D syscon_regmap_lookup_by_phandle(dev->of_node,
->  						     "rockchip,grf");
->  	if (IS_ERR(hdptx->grf))
-
-[Severity: Medium]
-Can unbinding the driver release hdptx->supplies while they are still
-enabled?
-
-There is no .remove() callback or devm cleanup to suspend an RPM_ACTIVE
-device before devm_pm_runtime_enable() disables runtime PM.  If power/contr=
-ol
-is set to on (pm_runtime_forbid()), __device_release_driver() leaves
-usage_count non-zero and never runs rk_hdptx_phy_runtime_suspend().
-
-The subsequent devres teardown of devm_regulator_bulk_get_const() then calls
-_regulator_put() with enable_count still non-zero, triggering
-WARN_ON(regulator->enable_count) and permanently leaking rdev->use_count in
-destroy_regulator().
-
-This can also happen under power/control=3Dauto if a consumer's phy_exit()
-leaves the child PHY's asynchronous pm_runtime_put() pending when
-pm_runtime_put_sync() runs on the parent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rk3576-hdm=
-i-supplies-v1-0-de2670cf7eb9@flipper.net?part=3D2
+David
