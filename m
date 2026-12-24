@@ -2,55 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA9A606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:03:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93B9606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VWfejc05
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EEB1010FDF1;
-	Thu, 24 Dec 2026 09:02:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 60CD310FDCF
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1188E44D82;
- Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CED1F000D9;
- Thu, 24 Dec 2026 09:02:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798102964;
- bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=L2XBXdvEK/jqKAPgGcbtO+rls8MWwIsA7Iwxk6DaCChK0dONTRTlPcRNg5aanJq1b
- 9zracnGrEinv3A7cNqFSCOlqm4xLtO3lbgM/KhwMRtK3XnAHnssPNXbJKWcRHRQ2Jh
- G9n5hx+feQ80g09hOz3O748EOF5bt6Rs9ohWVsO+fEtYKAPsJ4OkM4VUhKAO8qgt7o
- x2EawRI0DdxzTREhwvxhygC/9iou8ZQ5/tBb2d8vzGOj/o2Ks7YTdjyZ+Pwesc84kl
- w4kn95w0vhVldya2M8JSjxNtYiraG8zVA3urIkiY5IXp5vb7RVLNfnsaKX+HuSGLuG
- ekpmQjXxAjjVA==
-Date: Thu, 24 Dec 2026 10:02:41 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wenjie Qiao <wenjie.qiao@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, 
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
-Message-ID: <20261224-inescapable-cobra-of-philosophy-197753@quoll>
-References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
- <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C93610FDF4;
+	Thu, 24 Dec 2026 09:03:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB9AD10FDC0;
+ Thu, 24 Dec 2026 09:02:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798102944; x=1829638944;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=0oJmp7w332i7DAE9zggYacoHzJmTF0sM0CwoQ4gENzs=;
+ b=VWfejc05P3ItnYF6TM0f0TawH4T8fh1rBcwcEP88Lz7DL7WzHg3SdpKx
+ 96XBICvEi/SCDIMICKQ2lYQYW6ljD1iMPKluO/PqDk4eaqUfJEhS7INE8
+ /P1AYu63TPnqhTYQA4Em8UnakmjlWUu233eDvLgrs0nK2NEnUKTUk1DaW
+ 4lsfqW+MnHjF1hPG9F1r7+26GNTdrj5XybrUlxI2805Ji6/yonsbSO0qn
+ 1PbsmkIRNi+PtPTqrTAWtSxatq7YjKtbaQUOF9axh2Sf9Fg4Y6u9JhjF4
+ pz8ibZB+u0niFXRB9W4l6wzoeOOe1c0vV4aO9B1iFwUUJ5Y7Sbrmmk0mu g==;
+X-CSE-ConnectionGUID: Qm3S+PJCTHSas5UqA+o40Q==
+X-CSE-MsgGUID: Vh+my9JOTRe5OB7e9+ysIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354312"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7354312"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 24 Dec 2026 01:02:23 -0800
+X-CSE-ConnectionGUID: 1E4U+RWzSw6K3hylQ+w3aw==
+X-CSE-MsgGUID: YI1rA6JWQ+eNIBfnBVPJlg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274800"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:22 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Date: Thu, 24 Dec 2026 14:26:56 +0530
+Subject: [PATCH v8 11/19] drm/i915/dp: Don't compute the Min Hblank with
+ the symbol TG
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-11-c193173c6215@intel.com>
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
+ chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
+ suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
+X-Mailer: b4 0.15-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,113 +66,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 07:52:26AM +0000, Wenjie Qiao wrote:
-> Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
-> the T7C, S7D and A9 SoCs.
-> 
-> The transmitter is composed of a TOP control block that handles interrupts
-> and the HPD signal, and a CORE block that generates the TMDS output.
-> Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
-> signal is driven by an external HDMI PHY.
-> 
+The Min Hblank mechanism must not be used together with the symbol based
+timing generator, which has its own Hblank handling. Skip computing the
+Min Hblank for a stream using the symbol timing generator, leaving it 0.
 
-All your commit subjects have some trialing stuff. Please clean up the
-code before posting.
+v5: Skip computing min_hblank if the symbol TG is used, instead of
+    clearing it (Chaitanya)
+v8: Split from the symbol TG parameter computation patch (Chaitanya)
 
-> The HPD and DDC pins are muxed through a pinctrl state named "default".
-> 
-> Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
-> ---
->  .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
->  1 file changed, 98 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
-> new file mode 100644
-> index 000000000000..70b3906f5f86
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
-> @@ -0,0 +1,98 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright 2026 Amlogic, Inc.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Amlogic IVCS HDMI TX Controller
-> +
-> +maintainers:
-> +  - Wenjie Qiao <wenjie.qiao@amlogic.com>
-> +
-> +description: |
-> +  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
-> +  the Amlogic T7C, S7D and A9 SoCs. It is composed of
-> +  - A TOP control block handling the interrupts and the HPD signal
-> +  - The HDMI controller CORE block generating the TMDS signal
-> +
-> +   ___________________________________
-> +  |            HDMI TOP               |<= HPD
-> +  |___________________________________|
-> +  |                  |                |
-> +  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
-> +  |                  |________________|
-> +  |___________________________________|<=> DDC
-> +                    |
-> +             External HDMI PHY  => TMDS
-> +
-> +  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
-> +  interface block feeds it to the HDMI TX core. The TMDS output is driven
-> +  by the external HDMI PHY connected through the "hdmi" PHY.
-> +
-> +  The HPD and DDC pins are muxed with a pinctrl state named
-> +  "default".
-> +
-> +  The HDMI audio output is exposed as a sound DAI connected through the
-> +  port@2 graph port to the SoC audio controller.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - amlogic,a9-hdmi-tx
-> +
-> +  reg:
-> +    maxItems: 2
-> +
-> +  reg-names:
-> +    items:
-> +      - const: top
-> +      - const: core
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  pinctrl-names:
-> +    const: default
-> +
-> +  pinctrl-0:
-> +    minItems: 1
-> +    maxItems: 2
+Bspec: 68922
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_dp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Why?
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 76d35f8a73ff291fdeba8471b9346e0156f24411..8ba83ad1c0dc7565eb75018c98944d4d9aef11b4 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -3814,6 +3814,10 @@ int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+ 	if (DISPLAY_VER(display) < 30)
+ 		return 0;
+ 
++	/* The Min Hblank mechanism must not be used with the symbol based timing generator */
++	if (crtc_state->dp_symbol_tg.enable)
++		return 0;
++
+ 	/* MIN_HBLANK should be set only for 8b/10b MST or for 128b/132b SST/MST */
+ 	if (!is_mst && !intel_dp_is_uhbr(crtc_state))
+ 		return 0;
 
-> +    description:
-> +      HPD and DDC pin groups for the HDMI transmitter
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-
-This is some random schema :/
-
-Best regards,
-Krzysztof
+-- 
+2.25.1
 
