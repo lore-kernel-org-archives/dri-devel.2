@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC2E0606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D578606A322
+	for <dri-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/bcBkLK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2jHnhEp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 535A710EB9D;
-	Thu, 24 Dec 2026 09:22:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E89B310FE5A;
+	Thu, 24 Dec 2026 09:23:40 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 490C810E110;
- Thu, 24 Dec 2026 09:22:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1D76110FE43;
+ Thu, 24 Dec 2026 09:23:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 087CC60D75;
- Thu, 24 Dec 2026 09:22:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B121F000D9;
- Thu, 24 Dec 2026 09:22:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 160F960D75;
+ Thu, 24 Dec 2026 09:23:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFA61F000D9;
+ Thu, 24 Dec 2026 09:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798104141;
- bh=WuDsPpLDeC9D0pk89taUJwgpy3JPmaNxV3j3YUIChSI=;
+ s=k20260515; t=1798104213;
+ bh=VsD8Lrr0COTf1sPQ+tfDt2Osg0IJ/x9xVzzknVnwqO0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=h/bcBkLKmRU93MlPuHTn7XFsvkZgrCpZBLpdrUBGI1USWIIuwXPraLu9fIKZd5p2u
- rtCl2LnpE3weDWavcDopnDYbdakPANfWZy0mqEK6uOUclnI50Lz7pcaNJtODOKBflH
- QHZq88ZYAiBAxgBlqHqGX+Ffifvjw6cX5yqAZM+yM6ov1UgVTweCwpCvZ7IQZboEpr
- c8I/o8H7mwpkn6h0H0tncqVTsyQxPHUmOm476P85P2opVDV3SMdm6JcmYgANOdlmtR
- BfdI/sSkvgoFwlorHwHDZB2qP6ASR1oeCLMcfyIorz8Y325TcDT+lOWHF7XnWKW/Dz
- vP3HCUp5avAsw==
-Message-ID: <sashiko-outbox-287130@kernel.org>
+ b=W2jHnhEpw3YyFNb2M1sxvW7pK8WV7PWS6DZAqjmg8Sd/sIwkRyYukN2UZTv4uNuMC
+ RK0I1siZnUL8gkPhqSu7RuFPTAxvxIYav/F8pzTPf2oTXWGSDi8hQODQSFJaEsXOW8
+ 2gb/viOfsclCknskZHWbW4rbSTPwd+NaUKl/cCv/9nxFK53aAyH3tA5qZVG+eEnJ/m
+ 1BjYfA+JqKslGpec4IeD0izn/Jsz/RuuOMS5+//kFuXP543ZIPUuhdhtG8uXEERYn0
+ B6WXCPLJF3pnvkqhm5qF5d25FJYO4GfLyq/ktqICwdHB0dlKZmItdslpeuoPjpC5nA
+ 5AyBQbCch/seA==
+Message-ID: <sashiko-outbox-287131@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 19/19] drm/i915/dp: Add a connector debugfs knob to
- disable the DP symbol TG
+Subject: Re: [PATCH v8 16/19] drm/i915/audio: Program the Hblank Early count
+ for the symbol TG
 To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-19-c193173c6215@intel.com>
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-16-c193173c6215@intel.com>
 References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
- <20261224-vlk-64036-dp-symbol-tg-v8-19-c193173c6215@intel.com>
+ <20261224-vlk-64036-dp-symbol-tg-v8-16-c193173c6215@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:22:18 +0000
+Date: Thu, 24 Dec 2026 09:23:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,156 +60,188 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/i915/dp: NULL deref in intel_dp_stream_link_required() for
-  MST tunnels
-- [Medium] drm/i915/dp: unlocked i915_dp_disable_symbol_tg writes race
-  atomic checks
-- [Medium] drm/i915/dp: tunnel initial BW uses live disable_symbol_tg
-  over crtc_state
-- [Low] drm/i915/dp: i915_dp_disable_symbol_tg created without
-  HAS_DP_SYMBOL_TG
+- [Medium] drm/i915/audio: unit mismatch in
+  symbol_tg_hblank_start_count()
+- [Medium] drm/i915/audio: calc_samples_room() overflow and UHBR/MST
+  mismatch
+- [Medium] drm/i915/display: missing fastboot check for symbol TG pixel
+  count scaling
 --
 
-commit c17605e3f562b1897ed78402c3934212a458573a
+commit e6895422c80c3300cd1e7b39a586fe3fa717dd6f
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+drm/i915/audio: Program the Hblank Early count for the symbol TG
 
-This commit adds a per-connector i915_dp_disable_symbol_tg debugfs file
-for DP and eDP connectors and checks it in intel_dp_use_symbol_tg() to
-allow falling back to the pixel based timing generator.
+This commit programs the audio Hblank Early count and samples-per-line
+limit for streams using the DP symbol based timing generator, pairs it
+with x1 early count scaling in TRANSCONF, and clears the per-transcoder
+audio state on disable.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drive=
-rs/gpu/drm/i915/display/intel_display_debugfs.c
-> index 3289535650aa2..48c3b1ddae688 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> @@ -1354,6 +1354,9 @@ void intel_connector_debugfs_add(struct intel_conne=
-ctor *connector)
->  	    connector_type =3D=3D DRM_MODE_CONNECTOR_eDP) {
->  		debugfs_create_file("i915_joiner_force_enable", 0644, root,
->  				    connector, &i915_joiner_fops);
-> +
-> +		debugfs_create_bool("i915_dp_disable_symbol_tg", 0644, root,
-> +				    &connector->dp.disable_symbol_tg);
->  	}
-> =20
->  	if (connector_type =3D=3D DRM_MODE_CONNECTOR_DSI ||
-
-[Severity: Low]
-Should i915_dp_disable_symbol_tg be gated on HAS_DP_SYMBOL_TG(display)?
-
-Without that check, the writable debugfs file is created on all pre-Xe3p
-platforms (DISPLAY_VER < 35) where intel_dp_use_symbol_tg() always returns
-false.  Writes succeed with no effect, and userspace or IGT cannot use file
-presence to detect symbol TG support, unlike sibling version-gated entries
-such as i915_dsc_* in the same function.
-
-[Severity: Medium]
-Can concurrent writes to i915_dp_disable_symbol_tg race with an active
-atomic modeset check?
-
-debugfs_create_bool() uses debugfs_write_file_bool(), which performs a
-plain unlocked store to connector->dp.disable_symbol_tg without holding
-mode_config.connection_mutex.  Within a single atomic check,
-intel_dp_use_symbol_tg() re-reads connector->dp.disable_symbol_tg across
-coupled phases:
-
-CPU0 (atomic check)               CPU1 (debugfs write)
-intel_dp_mtp_tu_compute_config()
-  intel_dp_mst_bw_params(... false)
-    intel_dp_use_symbol_tg() -> true
-                                  debugfs_write_file_bool()
-                                    *val =3D true
-  intel_dp_mst_bw_params(... true)
-    intel_dp_use_symbol_tg() -> false
-  drm_WARN_ON(..., remote_tu < dp_m_n.tu)  <-- warning
-
-A flip between link config search and intel_dp_compute_symbol_tg() can
-likewise trigger drm_WARN(), fail the modeset with -EINVAL, or program the
-pixel TG with bypassed Link M/N ratio limits, and the plain concurrent
-accesses also form a KCSAN data race.  Serializing writes with
-mode_config.connection_mutex (as in force_link_bpp_write()) and using
-WRITE_ONCE()/READ_ONCE() or snapshotting the flag per check would prevent
-this.
+> diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm=
+/i915/display/intel_audio.c
+> index 32f8c5e55319f..3363d4fd7cce4 100644
+> --- a/drivers/gpu/drm/i915/display/intel_audio.c
+> +++ b/drivers/gpu/drm/i915/display/intel_audio.c
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 0eaa10267ec3a..5094c2a0cc14b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -1307,13 +1307,18 @@ bool intel_dp_has_dsc(const struct intel_connecto=
-r *connector)
->  	return true;
+> @@ -506,6 +526,20 @@ static unsigned int calc_samples_room(const struct i=
+ntel_crtc_state *crtc_state)
+>  		(pixel_clk * (48 / lanes + 2));
 >  }
 > =20
-> -/* The symbol based timing generator is used for 8b/10b MST and 128b/132=
-b SST/MST */
-> +/*
-> + * The symbol based timing generator is used for 8b/10b MST and 128b/132b
-> + * SST/MST, unless disabled by the i915_dp_disable_symbol_tg connector d=
-ebugfs
-> + * knob.
-> + */
->  bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
->  			    bool is_mst, bool is_uhbr)
->  {
->  	struct intel_display *display =3D to_intel_display(connector);
-> =20
-> -	return HAS_DP_SYMBOL_TG(display) && (is_mst || is_uhbr);
-> +	return HAS_DP_SYMBOL_TG(display) && !connector->dp.disable_symbol_tg &&
-> +		(is_mst || is_uhbr);
->  }
+> +static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg =
+*tg)
+> +{
+> +	if (tg->hactive >=3D 96)
+> +		return HBLANK_START_COUNT_96;
+> +	else if (tg->hactive >=3D 64)
+> +		return HBLANK_START_COUNT_64;
+> +	else if (tg->hactive >=3D 32)
+> +		return HBLANK_START_COUNT_32;
+> +	else if (tg->hactive >=3D 16)
+> +		return HBLANK_START_COUNT_16;
+> +	else
+> +		return HBLANK_START_COUNT_8;
+> +}
+> +
+>  static void enable_audio_dsc_wa(struct intel_encoder *encoder,
+>  				const struct intel_crtc_state *crtc_state)
 
 [Severity: Medium]
-Can reading the live connector->dp.disable_symbol_tg here miscompute
-initial DP tunnel bandwidth for already-active pipes?
+Is there a unit mismatch in symbol_tg_hblank_start_count() when comparing
+tg->hactive directly against 96, 64, 32, and 16?
 
-During tunnel detection or suspend/resume,
-allocate_initial_tunnel_bw_for_pipes() calls
-intel_dp_config_required_rate(intel_dp->attached_connector, crtc_state) ->
-intel_dp_stream_link_required() -> intel_dp_use_symbol_tg() instead of
-checking crtc_state->dp_symbol_tg.enable.  If i915_dp_disable_symbol_tg is
-toggled on an active connector before a modeset, initial tunnel bandwidth
-is under- or over-allocated relative to the timing generator currently
-running in hardware.
+struct intel_dp_symbol_tg stores tg->hactive in LL symbol cycles
+(LL_SYMBOLS_PER_CYCLE =3D=3D 4 symbols per cycle), whereas the commit messa=
+ge
+and intel_enable_transcoder() state that the Hblank Early count with x1
+scaling is in symbols.
 
-For MST streams, allocate_initial_tunnel_bw_for_pipes() also passes the
-root intel_dp->attached_connector rather than the MST connector, so
-per-MST-connector i915_dp_disable_symbol_tg settings are ignored.
+If hardware counts symbols, modes with 24 <=3D tg->hactive < 96 cycles (e.g.
+1280x720 DSC 8bpp 2-slice UHBR, 82 cycles / 328 symbols) roll down 4x too
+early to HBLANK_START_COUNT_64 instead of 96, reducing early-hblank margin
+and risking DP audio glitches or underruns.
 
-[Severity: High]
-Can intel_dp_stream_link_required() dereference a NULL intel_dp when
-computing initial DP tunnel bandwidth for active MST pipes?
+Conversely, if hardware counts LL symbol cycles directly (contradicting the
+commit message and comment), intel_cpu_transcoder_mode_valid() accepts modes
+down to hdisplay =3D=3D 64 (tg->hactive of 5-6 cycles under UHBR DSC or
+YCbCr420), where the HBLANK_START_COUNT_8 fallback exceeds tg->hactive.
 
-intel_dp_get_active_pipes() includes active MST pipes via
-intel_dp_has_connector(), and allocate_initial_tunnel_bw_for_pipes() passes
-the root connector intel_dp->attached_connector (where connector->mst.dp is
-always NULL) to intel_dp_config_required_rate().  For an active MST pipe,
-is_mst is true:
+[ ... ]
 
-drivers/gpu/drm/i915/display/intel_dp.c:intel_dp_stream_link_required() {
-    ...
-	struct intel_dp *intel_dp =3D is_mst ? connector->mst.dp :
-					     intel_attached_dp(connector);
-    ...
-	if (!intel_dp_use_symbol_tg(connector, is_mst, is_uhbr))
-		return intel_dp_link_required(...);
+> @@ -524,9 +559,18 @@ static void enable_audio_dsc_wa(struct intel_encoder=
+ *encoder,
+>  	else if (DISPLAY_VER(display) >=3D 12)
+>  		val |=3D HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
+> =20
+> -	if (crtc_state->dsc.compression_enable &&
+> -	    crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> -	    crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+> +	if (crtc_state->dp_symbol_tg.enable) {
+> +		/*
+> +		 * The Hblank Early count and the Early Count Scaling (x1,
+> +		 * programmed in intel_enable_transcoder()) are a pair.
+> +		 */
+> +		val &=3D ~HBLANK_START_COUNT_MASK(cpu_transcoder);
+> +		val |=3D HBLANK_START_COUNT(cpu_transcoder,
+> +					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
+> +		set_samples_per_line =3D true;
+> +	} else if (crtc_state->dsc.compression_enable &&
+> +		   crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> +		   crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
 
-	ret =3D intel_dp_symbol_tg_bw_params(intel_dp, ...);
-    ...
-}
+[ ... ]
 
-On DISPLAY_VER >=3D 35 with the default disable_symbol_tg =3D=3D false,
-intel_dp_use_symbol_tg() returns true and passes NULL into
-intel_dp_symbol_tg_bw_params() -> intel_dp_symbol_tg_ssc_allowed(NULL),
-causing a NULL pointer dereference crash during tunnel detection or
-recreation.
+> @@ -539,6 +583,10 @@ static void enable_audio_dsc_wa(struct intel_encoder=
+ *encoder,
+>  		else
+>  			val |=3D HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
+> =20
+> +		set_samples_per_line =3D true;
+> +	}
+> +
+> +	if (set_samples_per_line) {
+>  		/* Get samples room value required */
+>  		val &=3D ~NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
+>  		samples_room =3D calc_samples_room(crtc_state);
+
+[Severity: Medium]
+Can routing all dp_symbol_tg.enable streams into calc_samples_room()
+overflow or miscompute NUMBER_SAMPLES_PER_LINE?
+
+calc_samples_room() computes ((h_total - h_active) * link_clk - 12 *
+pixel_clk) / (pixel_clk * (48 / lanes + 2)) in 32-bit unsigned int.  On
+UHBR20 (port_clock =3D=3D 2000000), hblank >=3D 2148 (such as CEA-861 VIC 61
+1280x720@25Hz, hblank =3D=3D 2680) overflows UINT_MAX.
+
+When the wrapped result falls below 3, enable_audio_dsc_wa() throttles
+NUMBER_SAMPLES_PER_LINE to 1 or 2 samples per line, risking DP audio
+dropouts or underruns.
+
+On narrow-hblank modes where (h_total - h_active) * link_clk < 12 *
+pixel_clk, the unsigned subtraction underflows and wraps above 2,
+programming 0x0 (all samples available) when blanking room is insufficient.
+
+In addition, calc_samples_room() assumes 8b/10b SST (port_clock as symbol
+clock and full link bandwidth), which does not match 128b/132b UHBR or MST
+time-slot allocation, and reads hw.adjusted_mode.hdisplay/htotal/clock
+instead of the crtc_* fields.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index ace0f0d84f6ea..4523b3749c0b1 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -521,9 +521,18 @@ void intel_enable_transcoder(const struct intel_crtc=
+_state *new_crtc_state)
+>  		return;
+>  	}
+> =20
+> -	/* Wa_1409098942:adlp+ */
+> -	if (DISPLAY_VER(display) >=3D 13 &&
+> -	    new_crtc_state->dsc.compression_enable) {
+> +	/*
+> +	 * The Hblank Early count is in symbols with the DP symbol TG, no scali=
+ng.
+> +	 * The matching count is programmed by the audio code, see
+> +	 * enable_audio_dsc_wa().
+> +	 */
+> +	if (new_crtc_state->dp_symbol_tg.enable) {
+> +		val &=3D ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
+> +		val |=3D REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
+> +				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
+> +	} else if (DISPLAY_VER(display) >=3D 13 &&
+> +		   new_crtc_state->dsc.compression_enable) {
+> +		/* Wa_1409098942:adlp+ */
+>  		val &=3D ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
+>  		val |=3D REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
+>  				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
+
+[Severity: Medium]
+Can fastboot leave TRANSCONF_PIXEL_COUNT_SCALING_X1 unprogrammed on a
+BIOS-inherited DP symbol TG pipe when audio is enabled via fastset?
+
+Unlike DSC, where intel_dp_initial_fastset_check() forces a full modeset,
+intel_get_transcoder_timings() reads out dp_symbol_tg.enable without
+checking TRANSCONF_PIXEL_COUNT_SCALING_MASK, and intel_pipe_config_compare()
+allows has_audio to change via fastset.
+
+If firmware boots an uncompressed symbol TG pipe with audio off and the
+scaling bits left at 0, enabling audio via fastset
+(intel_post_plane_update() -> hsw_audio_codec_enable()) programs
+AUD_CONFIG_BE for x1 scaling while TRANSCONF keeps the BIOS value.
+
+This leaves the transcoder and audio settings unpaired, risking broken or
+degraded DP audio until a full modeset.  Reading out and checking
+TRANSCONF_PIXEL_COUNT_SCALING_MASK (or forcing an initial full modeset when
+it is not X1) would keep them in sync.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
-dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D19
+dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D16
