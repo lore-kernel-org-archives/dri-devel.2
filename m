@@ -2,50 +2,104 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E3C606A321
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACDF606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=onet.pl header.i=@onet.pl header.a=rsa-sha256 header.s=2011 header.b=pepxNjg5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xW7TuV1M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 966EF10EE53;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9498E10EDFE;
 	Fri, 25 Dec 2026 09:33:23 +0000 (UTC)
-X-Greylist: delayed 306 seconds by postgrey-1.36 at gabe;
- Wed, 23 Dec 2026 12:41:46 UTC
-Received: from smtpa42.poczta.onet.pl (smtpa42.poczta.onet.pl [213.180.142.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 762FD10F93A;
- Wed, 23 Dec 2026 12:41:46 +0000 (UTC)
-Received: from DESKTOP (83.29.53.156.ipv4.supernova.orange.pl [83.29.53.156])
- (using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256
- bits)) (No client certificate requested)
- (Authenticated sender: lukasz.michalski@onet.pl)
- by smtp.poczta.onet.pl (Onet) with ESMTPSA id 4jvWhB05WPzkQw;
- Wed, 23 Dec 2026 13:36:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onet.pl; s=2011;
- t=1798029393; x=1798374993;
- bh=bkz7hwHfYcERDldNWMkVFIk2Imtwc8zIQ/2H0MxDf1E=;
- h=From:To:Cc:Subject:Date:From:To:Cc:Subject:Reply-To:Date;
- b=pepxNjg5dlVwFO1YvtOzx/ElXfHb56T2US6uvb4Z6UFpuBuTMQXd0Ysy+HtawWz37
- lk6aNdiFbe7zHI//HBuFR9k7dLTs6KThMoATuFFD5xhkxBO1F8pKmHroPSnoi1i4PD
- S3mMh5kk6UWv8sV/szJaXWzJVksLMz+PylZ43hWY=
-From: =?iso-8859-2?Q?=A3ukasz_Michalski?= <lukasz.michalski@onet.pl>
-To: "'Qiang Yu'" <yuq825@gmail.com>
-Cc: "'Maarten Lankhorst'" <maarten.lankhorst@linux.intel.com>,
- "'Maxime Ripard'" <mripard@kernel.org>,
- "'Thomas Zimmermann'" <tzimmermann@suse.de>,
- "'David Airlie'" <airlied@gmail.com>, "'Simona Vetter'" <simona@ffwll.ch>,
- <dri-devel@lists.freedesktop.org>, <lima@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH] drm/lima: tear down the PP entity before the GP entity
-Date: Wed, 23 Dec 2026 13:36:24 +0100
-Message-ID: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com
+ [74.125.224.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4290C10E0F2
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 04:07:55 +0000 (UTC)
+Received: by mail-yx1-f48.google.com with SMTP id
+ 956f58d0204a3-68215b119ddso1825536d50.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 20:07:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798085274; cv=none;
+ d=google.com; s=arc-20260327;
+ b=QJ9l1q/EoRBI5alla/K3muONoX4wSORVGh6dCJ2EVVZgr0iUUe7xTDN7YOeHjN75Uc
+ ZB/caigXefMLgfnai4DOr8drnN1Zt2gIHnkAIkJLjqZ93JhdCDXuiNS++9U0JSBQk2Kj
+ j2EkLJSEuaD6nYdqCZoIQvNRpmOJZkOwFnzEu24HlLkEpGlN5WHRzi1LEDOgC6Sxo/+V
+ CWpz5OBI+T3znN2kLlf5PKY/FTyVQhYwiqSev6kd1zxtRlQ+c/7F1GmrhCGWeHSUCLRR
+ CLzCgUCrwxUSXM8Mqngo4hjkFIdy5IW0zQXNOkhP0YP+AqdiGR2mz+9iZ46PoeyHHjq1
+ 9wRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+ :dkim-signature;
+ bh=guKBq87eLveJu0/H5LisRmYVmkzljXskQzX4MWcif9s=;
+ fh=JuAroTZo8nVUlZlTCQtxdXtbjdybsKnC4+9FVVrdQ5o=;
+ b=RKBG1I9SrBS2nJ1oU/HtRElyOfMGanbs8poyAwnI09BZxwn2TNpSdCdryqprv301MQ
+ rHbWCJeKBWcRX1WyKXlbn5rNpaaYkTeWDichjBONnw+a3GSwNXgkKKhi7qEvDCobzoXg
+ 1Pf+MuFyxcaG/kFPgW/HLisTXgnfwhq+zXFCvPDWPJ+hL4FfeNg4hmR8J/enXgwerS18
+ 3srKpsyNBM9bNx+gN8wqGuDDlhnwhzXlsjDYxm/foqdmXLboMFoxbIBxt/+QPYzyuAoD
+ NkHbQyq8eZ6draua7m2/dQ0fh/6h50RMkJlgFwXTgwUbLmmeMAb1TLzBu+DpndvERkup
+ bayQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798085274; x=1798690074; darn=lists.freedesktop.org;
+ h=content-type:to:subject:message-id:date:from:mime-version
+ :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=guKBq87eLveJu0/H5LisRmYVmkzljXskQzX4MWcif9s=;
+ b=xW7TuV1M/9cxsknR/B6tzslYyf4RduJ+8fAq+ponLYUYxDptvultJhrMruTqrmKhJ7
+ QYdrvnheDRVSj4dybmHZEzMbiSKcQId4DWTlQ4ScAAIBJKcfvRBW9qKEgGZdttE667ks
+ ls8giuLBYehUYdtNkT4y68Gv/xsdbrjt/Rj8wicBpmQO4d/FzwlQPcuzIp3a1NoPOXAh
+ Ro8BrgxGoL+AE2Lrgw9MFpTLvibvTvGX4x8JmdtiGshhMblhJigXMTLL6wesscBFfdyS
+ bOD1WgCyZaA1VQm4+vNDqbvTnvodTlMWUPBsVTl42WrpjAkB2b7ZqASxwO86ZHEdfwaf
+ lA3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798085274; x=1798690074;
+ h=content-type:to:subject:message-id:date:from:mime-version
+ :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=guKBq87eLveJu0/H5LisRmYVmkzljXskQzX4MWcif9s=;
+ b=0OhJdiqt4CXFUZtEkW48aAxiN3W/BY7MCqRhcKEUodJr9j+F3Jyuz0sjp8aIVbmlzv
+ oFLlxcD8mTI+QZADA/Hkj4/2pfwuronNDs84gPQekGbE2P7gcYa2YZeEXpnDlOP7y1z3
+ YxOF5ZmO5neKlCZerjnv+rB1uDn68PJdpilaK1IOViwbgRl0yeYxZlqD8lzhcK/JI9yw
+ idEINJRpKvhcratksAGsU3qJtZzgAPUFGQFw/2ApHQuelPfZO/BqsjzR9JLd+UE1fJtA
+ rOjzLS4SR3wEBPyXMF8OCt1Fde0opOXLmASSgE+PYSL3Gv9ivj/h0LQXIXx+RnpxXS+J
+ Cslw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGYdWZl8UAMcPfI/aEZLInOCWTOscbaGojF9pKpGt1I0TPk/QHOo+YUfKV+lhIO4nU7AI0yeUoMyms=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGaD5on09bZ7cC7kgCCiyeP8ywIiDFIUXr3chfl7DWJgiND45iG
+ QfDioWd2TpQHkSsG4mXpxSegvuCtsdlt1vO82WnK+NsSYz12tyDjpMG2hAeb4tswPG6WJklbCXe
+ FCDga644PJcZaIS8jeXDFB+fuP4LA/aQ=
+X-Gm-Gg: AZFdTZc65rzVGG1n40T9L/ctlljxJUixkbfwNjwub4pVR2Pd6eeCFBof5sOzIbpf0rb
+ 8cJMsG4YMOoprD25f2J77yuMLEqa2hyjUIwejtIbmRhJJIWWa0FUMMyvY8DQiazA42GV4MOmvaB
+ 2bZrv2ps97t/pDN56L0a9UXii5dGRUJ1Tz6jiS98CDx7gNaZUkeJlleoJsc7KBUPzO88t1UosPN
+ q7L+OXXrLjRiePBLq3XZoI5GcwtebXw2Iqx0PSIrc/LOFdoeHD/WPmOH2rMt3UZQZrgVwwmTJu1
+ o9N33aoVQXvgy8BzA7y6+X+3pO5bTtVfKsUKjcIl3nH03LI4c9CcFlXA22gsf3Xm0X3u0zn3SQ3
+ cDnBiNty1HKjicdBlYkxIwYXPHf1qh35s1rqx8wRV5NsTO4/xws2YnUOpCVKdiD9YMA6n+N2LDE
+ 5JMhbD6qAtbp7VIsnG5Hgm584Ch6KeEWlpJVxdQZEi8OwAS/hzO1L4wp4wYV7uvZ8Y1YajzRmA2
+ o/1apTFuJn1qu2vNgy4Qq5P6vSADeMhtNwEeQkiezk=
+X-Received: by 2002:a05:690e:4106:b0:682:15c7:8e4a with SMTP id
+ 956f58d0204a3-68215c79296mr2105883d50.100.1798085274049; Wed, 23 Dec 2026
+ 20:07:54 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 23 Dec 2026 20:07:53 -0800
+In-Reply-To: <CH3PR11MB71771EDDD15A6F98C3992875F826A@CH3PR11MB7177.namprd11.prod.outlook.com>
+References: <20261218062521.515-1-luob87709@gmail.com>
+ <CH3PR11MB71771EDDD15A6F98C3992875F826A@CH3PR11MB7177.namprd11.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-2"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: Ad2S2fXJIi4DnrXkR8qc7uIukuAGUw==
-Content-Language: pl
+From: bin luo <luob87709@gmail.com>
+Date: Wed, 23 Dec 2026 20:07:53 -0800
+X-Gm-Features: Aa3M54qg9rX5giehAas-pcM-tYF1Yq_CBpKf6aPhXFdShxS97xSqkYwJKXff-II
+Message-ID: <CALa7h7F=PGcmfoPiKt7Ws7ER7Si5MU2rXxbkPL8cb35UizCUNg@mail.gmail.com>
+Subject: RE: [PATCH v3] dma-buf/udmabuf: serialize sg_table init and map
+ bidirectionally
+To: "Kasireddy, Vivek" <vivek.kasireddy@intel.com>,
+ "luob87709@gmail.com" <luob87709@gmail.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, 
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>, 
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>, 
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -58,80 +112,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lukasz Michalski <lukasz.michalski@onet.pl>
+Hi Vivek,
 
-When a client goes away with work still queued, its contexts are
-released with the GP entity first and the PP entity second.
+On Thu, Dec 24, 2026 at 12:48:34AM +0000, Kasireddy, Vivek wrote:
+> >  	if (!ubuf->sg) {
+> > -		ubuf->sg = get_sg_table(dev, buf, direction);
+> > -		if (IS_ERR(ubuf->sg)) {
+> > -			int ret;
+> > -
+> > -			ret = PTR_ERR(ubuf->sg);
+> > -			ubuf->sg = NULL;
+> > -			return ret;
+> > -		} else {
+> > -			ubuf->sg_dir = direction;
+> > +		struct sg_table *sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
+> You are ignoring the direction and unconditionally mapping it DMA_BIDIRECTIONAL here.
+> It is not clear to me if this is problematic given the mismatch between the direction in
+> dma_map_sgtable() and dma_sync_sgtable_for_cpu() below. Can you check how
+> other dmabuf exporters handle this situation?
 
-When the process is exiting, drm_sched_entity_destroy() gives the GP
-entity up to one second to drain and then kills it. That signals the
-finished fences of all GP jobs that are still queued, with an error but
-without running them. The PP entity is still alive at this point, so
-the PP jobs that depend on those fences become ready and get scheduled.
-They read tile lists that were never written, and each of them ends in
-an MMU page fault:
+I checked both DMA-API and other dma-buf exporters in the tree:
 
-  lima f9200000.gpu: ppmmu0 page fault at 0x302b800 from bus id 0 of type read
-  lima f9200000.gpu: ppmmu1 page fault at 0x302b800 from bus id 0 of type read
-  lima f9200000.gpu: pp0 task error 0 int_state=0 status=1
+1. Mapping with DMA_BIDIRECTIONAL and syncing with a specific direction
+   (DMA_FROM_DEVICE / DMA_TO_DEVICE / DMA_BIDIRECTIONAL) is valid under
+   the DMA-API. In kernel/dma/debug.c:check_sync(), a DMA_BIDIRECTIONAL
+   mapping explicitly permits any sync direction (`if (entry->direction
+   == DMA_BIDIRECTIONAL) goto out;`), while a unidirectional mapping
+   triggers a direction-mismatch warning if a later sync uses a
+   different direction. On the execution side, dma_direct, dma-iommu,
+   and swiotlb all apply the sync call's `direction` directly, and since
+   get_sg_table()/put_sg_table() pass DMA_ATTR_SKIP_CPU_SYNC, mapping
+   and unmapping with DMA_BIDIRECTIONAL does not perform extra cache
+   maintenance.
 
-It takes a second client that keeps the GPU busy, otherwise the queue
-usually drains in time. It first showed up on Android, when a client was
-killed while the launcher was drawing.
+2. Other dma-buf exporters that maintain a single cached exporter-side
+   sg_table follow the same pattern:
+   - drivers/gpu/drm/drm_gem_shmem_helper.c (drm_gem_shmem_get_pages_sgt_locked)
+     maps shmem->sgt with DMA_BIDIRECTIONAL, and
+     drivers/gpu/drm/panfrost/panfrost_gem.c
+     (panfrost_gem_prime_{begin,end}_cpu_access) syncs that sg_table
+     with the caller's `dir`.
+   - drivers/gpu/drm/panthor/panthor_gem.c does the same:
+     panthor_gem_dev_map_get_sgt_locked() maps bo->dmap.sgt with
+     DMA_BIDIRECTIONAL, and panthor_gem_prime_{begin,end}_cpu_access()
+     syncs it with the caller's `dir`.
+   (By contrast, dma-buf heaps like system_heap and cma_heap don't keep
+   a cached exporter sg_table; they only sync each importer's already
+   mapped attachment.)
 
-Release the entities in the opposite order. The PP jobs are then
-cancelled while their GP jobs are still pending, and nothing is left
-that depends on a GP job when the GP entity is killed.
+Because udmabuf caches a single buffer-wide ubuf->sg on
+ubuf->device->this_device across arbitrary read/write DMA_BUF_IOCTL_SYNC
+calls, mapping it with DMA_BIDIRECTIONAL avoids direction mismatches
+when callers alternate between DMA_FROM_DEVICE, DMA_TO_DEVICE, and
+DMA_BIDIRECTIONAL.
 
-With five clients killed while another one was rendering, the
-gpu_scheduler trace events show 50 PP jobs that ran although their GP
-job never did, matching the 50 page faults in the log. With this change
-both numbers are zero.
-
-The bug was found, analysed and fixed with the help of an AI assistant,
-which also wrote the reproducer and this changelog.
-
-Fixes: a1d2a6339961 ("drm/lima: driver for ARM Mali4xx GPUs")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Lukasz Michalski <lukasz.michalski@onet.pl>
----
-Tested on real hardware (Mali-450 MP2) on v6.18.39. Not tested
-on mainline, where the code involved is the same. The reproducer needs
-nothing but EGL and GLES2, I can send it if it is useful.
-
- drivers/gpu/drm/lima/lima_ctx.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_ctx.c
-index 68ede7a..ac4bc86 100644
---- a/drivers/gpu/drm/lima/lima_ctx.c
-+++ b/drivers/gpu/drm/lima/lima_ctx.c
-@@ -45,7 +45,12 @@ static void lima_ctx_do_release(struct kref *ref)
- 	struct lima_ctx *ctx = container_of(ref, struct lima_ctx, refcnt);
- 	int i;
- 
--	for (i = 0; i < lima_pipe_num; i++)
-+	/*
-+	 * Tear down PP before GP: killing the GP entity signals the fences
-+	 * of jobs that never ran, and a PP job waiting for one of them would
-+	 * then run without its tile lists.
-+	 */
-+	for (i = lima_pipe_num - 1; i >= 0; i--)
- 		lima_sched_context_fini(ctx->dev->pipe + i, ctx->context + i);
- 	kfree(ctx);
- }
-
-base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
--- 
-2.53.0
-
-
+Thanks,
+Bin
