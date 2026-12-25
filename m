@@ -2,43 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F18606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E83606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=waFG/gfG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOXehWSc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 692F510EA4B;
-	Sun, 27 Dec 2026 17:19:53 +0000 (UTC)
-X-Greylist: delayed 658 seconds by postgrey-1.36 at gabe;
- Fri, 25 Dec 2026 12:48:34 UTC
-Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC96A10E110;
- Fri, 25 Dec 2026 12:48:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv; 
- s=mail;
- h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
- Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=0TgMw9ZV89UBGztFoYcG3fGr8hLsIw1xNBNFh/V/10Y=; b=waFG/gfGmmDdDrc2yn3Q8JoL8n
- VJwtGeki9PqBCuC44ru/oOIi1EyniXVm5IgiVlxuL1gDqZJtRadzSfrhm9Vx9Bb6ddaNIpzdYVDT0
- 8OC7bjoWJXI1mZA+MdiYTnkkleTiAZDAhlIcBnk3USJBSq98RIKIlYiTTJ91Pm/xdykg=;
-Received: from arkadi by mail.hosting.lv with local id 1xh4Y1-000N6M-Tl;
- Fri, 25 Dec 2026 14:37:25 +0200
-From: Arkadi Shishlov <arkadi@hosting.lv>
-To: lyude.paul@maintainer.cc,
-	dakr@kernel.org
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, filip@gawin.net,
- Arkadi Shishlov <arkadi.shishlov@gmail.com>
-Subject: [PATCH] drm/nouveau/fence: repeat the semaphore acquire on NV34
-Date: Fri, 25 Dec 2026 14:37:26 +0200
-Message-ID: <20261225123726.1005476-1-arkadi@hosting.lv>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A269310E5AD;
+	Sun, 27 Dec 2026 17:19:54 +0000 (UTC)
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
+ [74.125.82.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 487A210E0B4
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 16:48:44 +0000 (UTC)
+Received: by mail-dy1-f175.google.com with SMTP id
+ 5a478bee46e88-38acbc73b74so3617234eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 08:48:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798217323; cv=none;
+ d=google.com; s=arc-20260327;
+ b=AjzJDMU8SA58A1zLcTzvEYAivp9h12yJCiY4uQSPtTx87k3+1hhCSFZvnljPAvf0pQ
+ Nd7kUv7/7UKVKAr/bAuHdLG1uGTyVqaSTFMGKhj293JXFooyvzWvFUEOtuRHc4H6oJgE
+ ngIkZIQ2Na+OccjLNTUPmPZOQGP/FzzzIiLF9T95Q2GQCTYBZOIZEN3zoyx73K42CVxS
+ a3ODaBRmBuLwd5rfxtvhtQaaLonQNPT39D+HLeKIss/iaDgK6v/XD1qrtm6RYDoqeCfi
+ e51lVEVfNycbdIpMCRCT4dc2YCHA1bDGFGqkRyfswOIpuENJ5fW/CIyHE+LkVAOwdIs7
+ 0nCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=sPaZ/OY4D4gL0+LBS6sElFg9fyRCp+8h1ykNzBjkRdg=;
+ fh=YU8wRKtdTu2tNCncKouvNnJE3JVGDLUMRLVZ12n1Odg=;
+ b=sCnYA0t+Odw9u+fnofGryKx6N+IdlvnZG8l0aRp0XsFRZle9gi6B7GTgw6jRm9wY2E
+ 2nvyTdK4gxF3CLjcSmaYQJ0nA7M9r1hsBSzBzl06ZLQC+cCJ5EoJxCE678WKgw5/tNyA
+ 5cNzkiUIGJ9lqAqHQEmrid/Ais62LnnFrHbUwIxmcpf0weXfCexv3ygzKh+aRNkCbjqU
+ Af/fmiCINoNj4E1cZnN0A3JvOinsWEa6dQVK/mTyyJIIkWp1ypQshQtU5ojKkMGpMJFF
+ 7Dre8mv11BCTMZQzPc0AGeazK1wryBqxyrkZqpjYpHGpMKUlAX1eh/O1GpmATXWsZvWr
+ AWWg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798217323; x=1798822123; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sPaZ/OY4D4gL0+LBS6sElFg9fyRCp+8h1ykNzBjkRdg=;
+ b=JOXehWSc+NUh310fs/7YchU+SsymHqPzPziOZdSE9GzWGR5WFSJ9WdAe7LDzhgLu+P
+ pA+KS05jrpfDqXDFxZEz2G6+RGOlspeOMITahcYBhbAZCf+jsH8FwAba17GwFaSXxjmv
+ Demx76sretT2Fl8yC6FJfOiQdcKiGKshFoX3ymZh4F/AA4WccuwKCssxNqirA+3voH7f
+ q3ixznABF0ANzQsyAiaVfUUqyFOP3x50OAeSGQhXo/k/6gqJUI3e4mqM/8DlleWjnKe+
+ hjhKmO9zkgqoY+tteieM7V0NzBCPUVQTIWfcc0Pp7L3Q+JkviN118TNV37ME5yaysYsH
+ z9mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798217323; x=1798822123;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=sPaZ/OY4D4gL0+LBS6sElFg9fyRCp+8h1ykNzBjkRdg=;
+ b=rycadR80q/wIpUBpAr/Hsd5/fMQSpxzAittkqbGe0A90CEzhPl05EfMojuMa0sWMSI
+ dZSlljSz6xAlNMymYoOegQiLnKmq3jcYjADl64ExGcNlCozPxUQxcKeL8iGkVg5nUUtF
+ TtvBWZxM7C3RAfbA9aB8ogh28rR6s1QUoALq/hF+dwAciZwqC5PE8+H0Xi1/2CXMBi44
+ u8r43ayvtXrsK/q/FjbjFQE+NFZeFCFEgC/iv6OmAeTP9gKfZ9Is7W/C3W2zvaqwr2Ej
+ p2PCuXES6UAjn4LFXvBWC8Tnw7RucCIyHXvLHGtgAeeyUgSFOmIO8OHEWqkoNUEfl6xv
+ jVFw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFb3K8xCIIMcotYKJv1jCw/jDIaW/XMnL/xb1hRQyautfBSeDIKtSiRNx9CwLDoBOemA1UGUWFTtmg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGQSzlcGQ7LZQUjbrf3MKiyoQt7Kv444ASPfNuE5AALVE7gwqE4
+ mbFsf38j86zHEaNcV72dogcvl6DdxMVuIMX45fhi82InQtb6UAudrlf/c86ktkdN3avU+cQIYbn
+ mw+MhWNAn7997VSe7V8gLAc9dsljVTfI=
+X-Gm-Gg: AZFdTZehcm9peOKEmCKV85wNviZRi2tJrH81Eos+b30w9r3RURRrAzum6SV49cegbue
+ ATJgnjbMyZ6+3YhmfSQhKbusntLm1fq4dCjTS1sxPm/BrXTbUEGXHuIcfmrw8UQ3BR2h9UsqR40
+ zzbUvt9KBtkBjv+JSYjGf9eVhChQK7iTRQUOaBd7O+S6MEPELNqgbYr3EVk4LTcR5rysnwGGvq2
+ JdxjbKkP7i2W2uMiOeNcj6udd3tZUMGX5Q8fs4MPL6RQSNVuv6H6EPdf7UaJz7EfSCM/eLHKxsr
+ AUPmtV4SFHOob2fxkw+aRysbo49fDkxuo6jswd8udOX4LVayCdZs60vCkdwT/jQBAM1jvp+EkZs
+ dXAQE6Dy94iJ6F1oEcMEqrM8HvcKdPyVf1rwBYLR/sr+QhgwpjFUp53QUQQxeXcEfcBLJlDkHFw
+ wNNre1prr3Cws=
+X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id
+ 5a478bee46e88-38b27a7cd2dmr18938817eec.12.1798217323473; Fri, 25 Dec 2026
+ 08:48:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+Date: Fri, 25 Dec 2026 21:48:30 +0500
+X-Gm-Features: Aa3M54qp9QLIIZcEf7UnQwFSw7ZsxukbEcf1qa0RxvjaXHnaRq-UGZ4sebB72D4
+Message-ID: <CACU=E9zjJa-6XoPV+pP9J+ZeeHJ===Jg6L-yYbCGEA-zewHUOg@mail.gmail.com>
+Subject: [PATCH 2/2] rust: docs: pluralize rustdoc section headers
+To: ojeda@kernel.org
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ gregkh@linuxfoundation.org, boqun@kernel.org, gary@garyguo.net, 
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+ aliceryhl@google.com, tmgross@umich.edu, dakr@kernel.org, 
+ daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com, 
+ work@onurozkan.dev, lyude.paul@maintainer.cc, abdiel.janulgue@gmail.com, 
+ christian.koenig@amd.com, igor.korotin@linux.dev, johan@kernel.org, 
+ liam@infradead.org, phasta@kernel.org, rafael@kernel.org, 
+ robin.murphy@arm.com, sumits@kernel.org, dri-devel@lists.freedesktop.org, 
+ driver-core@lists.linux.dev, linaro-mm-sig@lists.linaro.org, 
+ linux-block@vger.kernel.org, linux-media@vger.kernel.org, linux-mm@kvack.org
+Content-Type: multipart/alternative; boundary="000000000000cb6e6506637818e8"
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -51,125 +106,205 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+--000000000000cb6e6506637818e8
+Content-Type: text/plain; charset="UTF-8"
 
-On an AGP GeForce FX 5200 (NV34, 10de:0322) the GPU hangs within the first
-few page flips when a Mesa client is the first user of the card after boot.
-Both the client channel and the kernel channel end up waiting on the fence
-semaphore, and "failed to idle channel" is logged.
+Use the preferred plural section names `# Examples` and `# Invariants` in
+Rust kernel documentation.
 
-Reading the semaphore while this happens shows that the kernel channel gets
-past its SEMAPHORE_ACQUIRE and performs its RELEASE of 2 while the
-semaphore is still 0.  The client's RELEASE of 1 lands afterwards, so the
-value moves backwards and neither later ACQUIRE can ever be satisfied.
-
-Emitting the ACQUIRE twice on NV34 avoids the hang.  Writing the RELEASE
-twice does not, nor does adding an unrelated method in front of the
-ACQUIRE, a non-zero acquire timeout, or a satisfied ACQUIRE at channel
-creation.  Why the hardware behaves this way is not known.
-
-Tested on 6.18.71 and on drm-misc-fixes (7.4-rc1, 1c6eef694f83): 3000
-page-flipped frames at 1024x512 and at 1024x768 after a fresh boot, where
-an unpatched kernel stops at frame 2.
-The hang and the fix are the same with AGP disabled and the push buffers
-in VRAM.
-
-The issue was diagnosed and fixed with Claude.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1110
+Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 ---
-The hang was seen on two GeForce FX 5200 (NV34) cards, which behaved
-identically; the fix was tested on one of them. No other chip was tested,
-hence the check for NV34.
-The plan is to test a GeForce FX 5900XT next, if the card turns out to
-work, and to crowd-source testing on other chips.
+ rust/kernel/debugfs/file_ops.rs  | 2 +-
+ rust/kernel/dma_buf/dma_fence.rs | 2 +-
+ rust/kernel/i2c.rs               | 2 +-
+ rust/kernel/io.rs                | 2 +-
+ rust/kernel/page.rs              | 2 +-
+ rust/kernel/sync/set_once.rs     | 2 +-
+ rust/kernel/uaccess.rs           | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-The patch also changes the code path for other chips, as RELEASE now has
-its own method header. This is harmless: the methods and values sent are
-the same.
+diff --git a/rust/kernel/debugfs/file_ops.rs
+b/rust/kernel/debugfs/file_ops.rs
+index 47acc48..7a863aa 100644
+--- a/rust/kernel/debugfs/file_ops.rs
++++ b/rust/kernel/debugfs/file_ops.rs
+@@ -20,7 +20,7 @@ use crate::{
 
-Possibly related, not verified to be the same problem (NV34 AGP,
-"failed to idle channel", reported on 3.10/3.11):
-  https://gitlab.freedesktop.org/mesa/mesa/-/work_items/1056
+ use core::marker::PhantomData;
 
---- a/drivers/gpu/drm/nouveau/nv17_fence.c	2026-12-25 05:38:33.392966143 +0000
-+++ b/drivers/gpu/drm/nouveau/nv17_fence.c	2026-12-25 05:38:33.420965959 +0000
-@@ -32,6 +32,34 @@
- 
- #include <nvhw/class/cl176e.h>
- 
-+/*
-+ * NV34 can let a channel past a semaphore ACQUIRE before the awaited value
-+ * has been written.  The late write then moves the semaphore backwards and
-+ * both channels deadlock.  Repeating the ACQUIRE avoids this; the underlying
-+ * hardware behaviour is not understood.
-+ */
-+static int
-+nv17_fence_acquire_release(struct nouveau_channel *chan, u32 handle, u32 value)
-+{
-+	struct nvif_push *push = &chan->chan.push;
-+	int ret;
-+
-+	ret = PUSH_WAIT(push, 8);
-+	if (ret)
-+		return ret;
-+
-+	PUSH_MTHD(push, NV176E, SET_CONTEXT_DMA_SEMAPHORE, handle,
-+				SEMAPHORE_OFFSET, 0,
-+				SEMAPHORE_ACQUIRE, value);
-+
-+	if (chan->cli->drm->client.device.info.chipset == 0x34)
-+		PUSH_MTHD(push, NV176E, SEMAPHORE_ACQUIRE, value);
-+
-+	PUSH_MTHD(push, NV176E, SEMAPHORE_RELEASE, value + 1);
-+	PUSH_KICK(push);
-+	return 0;
-+}
-+
- int
- nv17_fence_sync(struct nouveau_fence *fence,
- 		struct nouveau_channel *prev, struct nouveau_channel *chan)
-@@ -39,8 +67,6 @@
- 	struct nouveau_cli *cli = prev->cli;
- 	struct nv10_fence_priv *priv = cli->drm->fence;
- 	struct nv10_fence_chan *fctx = chan->fence;
--	struct nvif_push *ppush = &prev->chan.push;
--	struct nvif_push *npush = &chan->chan.push;
- 	u32 value;
- 	int ret;
- 
-@@ -52,22 +78,10 @@
- 	priv->sequence += 2;
- 	spin_unlock(&priv->lock);
- 
--	ret = PUSH_WAIT(ppush, 5);
--	if (!ret) {
--		PUSH_MTHD(ppush, NV176E, SET_CONTEXT_DMA_SEMAPHORE, fctx->sema.handle,
--					 SEMAPHORE_OFFSET, 0,
--					 SEMAPHORE_ACQUIRE, value + 0,
--					 SEMAPHORE_RELEASE, value + 1);
--		PUSH_KICK(ppush);
--	}
--
--	if (!ret && !(ret = PUSH_WAIT(npush, 5))) {
--		PUSH_MTHD(npush, NV176E, SET_CONTEXT_DMA_SEMAPHORE, fctx->sema.handle,
--					 SEMAPHORE_OFFSET, 0,
--					 SEMAPHORE_ACQUIRE, value + 1,
--					 SEMAPHORE_RELEASE, value + 2);
--		PUSH_KICK(npush);
--	}
-+	ret = nv17_fence_acquire_release(prev, fctx->sema.handle, value);
-+	if (!ret)
-+		ret = nv17_fence_acquire_release(chan, fctx->sema.handle,
-+						 value + 1);
- 
- 	mutex_unlock(&cli->mutex);
- 	return 0;
+-/// # Invariant
++/// # Invariants
+ ///
+ /// `FileOps<T>` will always contain an `operations` which is safe to use
+for a file backed
+ /// off an inode which has a pointer to a `T` in its private data that is
+safe to convert
+diff --git a/rust/kernel/dma_buf/dma_fence.rs
+b/rust/kernel/dma_buf/dma_fence.rs
+index d396355..9c1b6b2 100644
+--- a/rust/kernel/dma_buf/dma_fence.rs
++++ b/rust/kernel/dma_buf/dma_fence.rs
+@@ -275,7 +275,7 @@ impl<T> From<AllocError> for CallbackError<T> {
+ ///
+ /// When the fence signals, the callback will be invoked.
+ ///
+-/// # Example
++/// # Examples
+ ///
+ /// ```rust
+ /// use kernel::dma_buf::FenceCallback;
+diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+index b15e73b..047a98b 100644
+--- a/rust/kernel/i2c.rs
++++ b/rust/kernel/i2c.rs
+@@ -237,7 +237,7 @@ macro_rules! module_i2c_driver {
+ ///
+ /// Drivers must implement this trait in order to get a i2c driver
+registered.
+ ///
+-/// # Example
++/// # Examples
+ ///
+ ///```
+ /// # use kernel::{acpi, bindings, device::Core, i2c, of};
+diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
+index 1dae2dc..fbf17e8 100644
+--- a/rust/kernel/io.rs
++++ b/rust/kernel/io.rs
+@@ -1232,7 +1232,7 @@ impl<'a, T: IoBase<'a>> Io<'a> for T {}
+
+ /// A view of memory-mapped I/O region.
+ ///
+-/// # Invariant
++/// # Invariants
+ ///
+ /// `ptr` points to a valid and aligned memory-mapped I/O region for the
+duration lifetime `'a`.
+ pub struct Mmio<'a, T: ?Sized> {
+diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
+index 1c0796e..ab1562c 100644
+--- a/rust/kernel/page.rs
++++ b/rust/kernel/page.rs
+@@ -70,7 +70,7 @@ pub const fn page_align(addr: usize) -> Option<usize> {
+ /// This type provides a borrowed version of a [`Page`] that is owned by
+some other entity, e.g. a
+ /// [`Vmalloc`] allocation such as [`VBox`].
+ ///
+-/// # Example
++/// # Examples
+ ///
+ /// ```
+ /// # use kernel::{bindings, prelude::*};
+diff --git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs
+index 139cef0..7bb6796 100644
+--- a/rust/kernel/sync/set_once.rs
++++ b/rust/kernel/sync/set_once.rs
+@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell, mem::MaybeUninit};
+ /// - `init == 2` if and only if `value` is initialized and valid for
+shared
+ ///   access.
+ ///
+-/// # Example
++/// # Examples
+ ///
+ /// ```
+ /// # use kernel::sync::SetOnce;
+diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
+index 9c79309..e4b8267 100644
+--- a/rust/kernel/uaccess.rs
++++ b/rust/kernel/uaccess.rs
+@@ -559,7 +559,7 @@ impl UserSliceWriter {
+     /// Note: The memory may be concurrently modified by hardware (e.g.,
+DMA). In such cases,
+     /// the copied data may be inconsistent, but this does not cause
+undefined behavior.
+     ///
+-    /// # Example
++    /// # Examples
+     ///
+     /// Copy the first 256 bytes of a DMA coherent allocation into a
+userspace buffer:
+     ///
+-- 
+2.98.0
+
+--000000000000cb6e6506637818e8
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Use the preferred plural section names `# Examples` and `#=
+ Invariants` in<br>Rust kernel documentation.<br><br>Suggested-by: Miguel O=
+jeda &lt;<a href=3D"mailto:ojeda@kernel.org">ojeda@kernel.org</a>&gt;<br>Li=
+nk: <a href=3D"https://github.com/Rust-for-Linux/linux/issues/1110">https:/=
+/github.com/Rust-for-Linux/linux/issues/1110</a><br>Signed-off-by: Mubashir=
+ Ahmed &lt;<a href=3D"mailto:mubashirrindbaloch@gmail.com">mubashirrindbalo=
+ch@gmail.com</a>&gt;<br>---<br>=C2=A0rust/kernel/debugfs/file_ops.rs =C2=A0=
+| 2 +-<br>=C2=A0rust/kernel/dma_buf/dma_fence.rs | 2 +-<br>=C2=A0rust/kerne=
+l/i2c.rs =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | 2 +-<br>=C2=A0r=
+ust/kernel/io.rs =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 2=
+ +-<br>=C2=A0rust/kernel/page.rs =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0| 2 +-<br>=C2=A0rust/kernel/sync/set_once.rs =C2=A0 =C2=A0 | 2 +-<br>=
+=C2=A0rust/kernel/uaccess.rs =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | 2 +-<br>=
+=C2=A07 files changed, 7 insertions(+), 7 deletions(-)<br><br>diff --git a/=
+rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs<br>index =
+47acc48..7a863aa 100644<br>--- a/rust/kernel/debugfs/file_ops.rs<br>+++ b/r=
+ust/kernel/debugfs/file_ops.rs<br>@@ -20,7 +20,7 @@ use crate::{<br>=C2=A0<=
+br>=C2=A0use core::marker::PhantomData;<br>=C2=A0<br>-/// # Invariant<br>+/=
+// # Invariants<br>=C2=A0///<br>=C2=A0/// `FileOps&lt;T&gt;` will always co=
+ntain an `operations` which is safe to use for a file backed<br>=C2=A0/// o=
+ff an inode which has a pointer to a `T` in its private data that is safe t=
+o convert<br>diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dm=
+a_buf/dma_fence.rs<br>index d396355..9c1b6b2 100644<br>--- a/rust/kernel/dm=
+a_buf/dma_fence.rs<br>+++ b/rust/kernel/dma_buf/dma_fence.rs<br>@@ -275,7 +=
+275,7 @@ impl&lt;T&gt; From&lt;AllocError&gt; for CallbackError&lt;T&gt; {<=
+br>=C2=A0///<br>=C2=A0/// When the fence signals, the callback will be invo=
+ked.<br>=C2=A0///<br>-/// # Example<br>+/// # Examples<br>=C2=A0///<br>=C2=
+=A0/// ```rust<br>=C2=A0/// use kernel::dma_buf::FenceCallback;<br>diff --g=
+it a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs<br>index b15e73b..047a98b 1006=
+44<br>--- a/rust/kernel/i2c.rs<br>+++ b/rust/kernel/i2c.rs<br>@@ -237,7 +23=
+7,7 @@ macro_rules! module_i2c_driver {<br>=C2=A0///<br>=C2=A0/// Drivers m=
+ust implement this trait in order to get a i2c driver registered.<br>=C2=A0=
+///<br>-/// # Example<br>+/// # Examples<br>=C2=A0///<br>=C2=A0///```<br>=
+=C2=A0/// # use kernel::{acpi, bindings, device::Core, i2c, of};<br>diff --=
+git a/rust/kernel/io.rs b/rust/kernel/io.rs<br>index 1dae2dc..fbf17e8 10064=
+4<br>--- a/rust/kernel/io.rs<br>+++ b/rust/kernel/io.rs<br>@@ -1232,7 +1232=
+,7 @@ impl&lt;&#39;a, T: IoBase&lt;&#39;a&gt;&gt; Io&lt;&#39;a&gt; for T {}=
+<br>=C2=A0<br>=C2=A0/// A view of memory-mapped I/O region.<br>=C2=A0///<br=
+>-/// # Invariant<br>+/// # Invariants<br>=C2=A0///<br>=C2=A0/// `ptr` poin=
+ts to a valid and aligned memory-mapped I/O region for the duration lifetim=
+e `&#39;a`.<br>=C2=A0pub struct Mmio&lt;&#39;a, T: ?Sized&gt; {<br>diff --g=
+it a/rust/kernel/page.rs b/rust/kernel/page.rs<br>index 1c0796e..ab1562c 10=
+0644<br>--- a/rust/kernel/page.rs<br>+++ b/rust/kernel/page.rs<br>@@ -70,7 =
++70,7 @@ pub const fn page_align(addr: usize) -&gt; Option&lt;usize&gt; {<b=
+r>=C2=A0/// This type provides a borrowed version of a [`Page`] that is own=
+ed by some other entity, e.g. a<br>=C2=A0/// [`Vmalloc`] allocation such as=
+ [`VBox`].<br>=C2=A0///<br>-/// # Example<br>+/// # Examples<br>=C2=A0///<b=
+r>=C2=A0/// ```<br>=C2=A0/// # use kernel::{bindings, prelude::*};<br>diff =
+--git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs<br>inde=
+x 139cef0..7bb6796 100644<br>--- a/rust/kernel/sync/set_once.rs<br>+++ b/ru=
+st/kernel/sync/set_once.rs<br>@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell=
+, mem::MaybeUninit};<br>=C2=A0/// - `init =3D=3D 2` if and only if `value` =
+is initialized and valid for shared<br>=C2=A0/// =C2=A0 access.<br>=C2=A0//=
+/<br>-/// # Example<br>+/// # Examples<br>=C2=A0///<br>=C2=A0/// ```<br>=C2=
+=A0/// # use kernel::sync::SetOnce;<br>diff --git a/rust/kernel/uaccess.rs =
+b/rust/kernel/uaccess.rs<br>index 9c79309..e4b8267 100644<br>--- a/rust/ker=
+nel/uaccess.rs<br>+++ b/rust/kernel/uaccess.rs<br>@@ -559,7 +559,7 @@ impl =
+UserSliceWriter {<br>=C2=A0 =C2=A0 =C2=A0/// Note: The memory may be concur=
+rently modified by hardware (e.g., DMA). In such cases,<br>=C2=A0 =C2=A0 =
+=C2=A0/// the copied data may be inconsistent, but this does not cause unde=
+fined behavior.<br>=C2=A0 =C2=A0 =C2=A0///<br>- =C2=A0 =C2=A0/// # Example<=
+br>+ =C2=A0 =C2=A0/// # Examples<br>=C2=A0 =C2=A0 =C2=A0///<br>=C2=A0 =C2=
+=A0 =C2=A0/// Copy the first 256 bytes of a DMA coherent allocation into a =
+userspace buffer:<br>=C2=A0 =C2=A0 =C2=A0///<br>-- <br>2.98.0<br><br></div>
+
+--000000000000cb6e6506637818e8--
