@@ -2,43 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB98B606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 19:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365E7606A320
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP8IeB7C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwcKzCjl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 367A410E057;
-	Fri, 25 Dec 2026 19:48:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C1B210E057
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 19:48:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 89F7843C99;
- Fri, 25 Dec 2026 19:48:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6E81F000D9;
- Fri, 25 Dec 2026 19:48:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798228096;
- bh=pcgQ8Dsb+VaX3MG1eukwYz2yQ4M+1S4896fWHk/l2PU=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=BP8IeB7CsnzkJG35e7yITRqvEDPGbNI7gmYZFJq4VI0aMQl8eTwNrSGFKkO5YcGwU
- Lei+ydE4i4ru4gl0pDB9dPV9ZAigUNWEiFZ422E97Rg0UNFP+UpAF3H+PRYtKNTqwO
- tt0FTvHpajV2cT9WgzKxOeo6L7rBmqfVjbtYdfMx6OFcILkPd1uPbYnjcH8mMhEpFF
- Pbngyva+oZ6cNWBEw4M5iAn4N8N8V/rCXVJ2j727aVddIHaDLzj7KZFQApNlWg4Z5h
- k4Q4e+X2RlmKn0XZGZa8P7s9urs9fCW6VMgIdIRIgo3mbTSVQSlWSb9eHIIr1Ne5EZ
- S7SfiWKaO0HbA==
-Message-ID: <sashiko-outbox-288410@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/ttm: flush highmem pages before write-combined or
- uncached use
-To: "Arkadi Shishlov" <arkadi@hosting.lv>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225183135.1049210-1-arkadi@hosting.lv>
-References: <20261225183135.1049210-1-arkadi@hosting.lv>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6F4310E035;
+	Fri, 25 Dec 2026 23:00:24 +0000 (UTC)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
+ [74.125.82.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0EA5F10E035
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:00:18 +0000 (UTC)
+Received: by mail-dy1-f179.google.com with SMTP id
+ 5a478bee46e88-38acbc73b74so3743072eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:00:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798239617; x=1798844417; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=RDZS4QmXdIDU5zEzvHJkch1lDXe6Pg3pgkgghUQbjpY=;
+ b=BwcKzCjlqhViadd/9mU9SwGeW/wf2iUi1B36icNBn7lK1HBYVsy9EJguvKZsgrCWmr
+ f0uFjlMOCTPRuxETIa9Om2epaunvoWgnbJTAAiYupBlejL2O5SIvhKvC4tBek1FaWuJU
+ Hci3lX8W8dHPioLRPwaLPo2aPD62bmaaAIOls20dGpLmuiMOxoFF0+qF23mdn1RtE5ub
+ zw0QJID2Omo1G8SPqIhX3WvhIqD9aTbZktCpOJtg472e/163k+KCl5SC879tjO3yA/im
+ noxq2XdUmbUTjrDE8EuYufiK+9aa7AnpUj5HaB7C0WuPIW4mO4usN/JF5NigwUAl2Bjo
+ /4pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798239617; x=1798844417;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=RDZS4QmXdIDU5zEzvHJkch1lDXe6Pg3pgkgghUQbjpY=;
+ b=V+hgiDY/oJe0RYxzKluCYCDrLhjO1Us56ofn1qO783stYA6JMiehQURypeRd+NCfDW
+ efRLuoUtlRzZNpyDGp+5S49T3fp0YhQuW8Yd7hlAvpTAKZukEOI5d9qZIK0m0zh9G8uM
+ KPincajCPM0E+c74ZMhH7Lth832bRvjZk2rR3kfYOgTWC5EJVMEzfFOPY8jfJP0W28es
+ T0DnQvPxs3XvpDNG9co6b3slys1kuKjSS0yQg/weU9HJk/gSpetrlBHF5EIdYSVBfZFo
+ 62fD1Q+4VRA6quYacVfQokZnb7c3pCcnZCTAzDMXbI0vxQKCAqDxKlkrYTfB+nucx3HS
+ LbvA==
+X-Gm-Message-State: AB4q+uEYsaI/QgXQbVC2zQqxAqujTnJmG9r5brGTn1gxsB+EjoOKDKGd
+ uRmDrrogKLQG82KHsLRDGwejfauf96DJ/BK66JGdDrjXWEn2BAQB6Gfa
+X-Gm-Gg: AZFdTZe8n9CJQvBMaRDniwpWE2i2+OgnJYxH5hKC74pQeRMAjwHbciPKU3kTM4bCR2L
+ wXbUWGAjL+/V70TGJwn1WffTOO+6AlxD8GLRSOMbnmGgwVXSdHdLRePm+lIcHGgdIc4BbboES/C
+ 8DiyOfARNpFull8xcQ06HJsIdknha4ten1CNQ/j8YbCbzgDlc3z96Qvj1Je7Hic/wCvYOHSmzxQ
+ q+psB/kXaSOn8AZAoaPzfsPuKAq1zsVEC9ggXQkSp3wZWXRJ34NDiRK9EUQwAoHPETOxK2MmENb
+ BU56GmbpS2wPotC5BdrQ1v/Oy8bsGK4v/8fdaPWzV/gOA1/vHyjuZ23H0NO4yKXn+ak9J64c6pX
+ VOQC5qr7X8K7I4cpOmpH4Q2CT1MsaqtI1QGNPR3v05vX9BdEnFZOaHxi2c8/+arFG4UUvXI87H8
+ uL3k7g7MY0Y3svaNJKdo4i/uBhn890nulhFfoHx9RwP+gqkYJPKfVKNgsbD3stpnGchFrDVXfZb
+ fnLzbjJxeI+XB6z3gRh0SMNLM8UFjcQkztPaoF+8Bji+6vTJycmDRx2A79+fwpNYB13sVIIYV5p
+ zInbV2MFrCn645JmLcfmBkpEAgnX8CIAa/5UoNEq5KdyCPz/oItpC1z8F1zHyTbAasLrhkxv4RC
+ 50pEF
+X-Received: by 2002:a05:701a:6962:10b0:1c6:77d1:15a2 with SMTP id
+ a92af1059eb24-1c9b9c97489mr12340882c88.5.1798239617054; 
+ Fri, 25 Dec 2026 15:00:17 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:21a0:c046:b8ee:b921])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c16074af22sm61189486c88.14.2026.12.25.15.00.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Dec 2026 15:00:16 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: christian.koenig@amd.com,
+	phasta@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, Munique Feitoza <muniquefeitoz4@gmail.com>,
+ syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
+Subject: [PATCH v2] dma-buf/sw_sync: Use dma_fence_get_rcu() when signaling
+ timeline
+Date: Fri, 25 Dec 2026 20:00:05 -0300
+Message-ID: <20261225230005.13541-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 19:48:16 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,142 +83,99 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/ttm: ttm_tt_swapin() re-dirties highmem WC/UC pages after
-  flush
-- [Medium] drm/ttm: ttm_pool_restore_and_alloc() skips highmem flush on
-  resume
-- [Medium] drm/ttm: ttm_pool_flush_highmem() over-flushes lowmem pages
-  on CLFLUSH x86
-- [Medium] drm/ttm: per-alloc wbinvd in __ttm_pool_alloc() defeats
-  pooling on old x86
---
+A thread dropping the last reference to a sync_pt decrements
+pt->base.refcount to zero and enters timeline_fence_release(), where it
+waits to acquire obj->lock before removing the point from obj->pt_list.
 
-commit cf14f8c03be253ebd76329557f75107fe20db2ac
-Author: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+If sync_timeline_signal() acquires obj->lock first, it still sees the
+dead sync_pt on obj->pt_list, and calling dma_fence_get()
+unconditionally triggers a refcount_t addition-on-zero / use-after-free
+warning and crash.
 
-drm/ttm: flush highmem pages before write-combined or uncached use
+Similarly, sw_sync_debugfs_release() called dma_fence_set_error() and
+dma_fence_signal_locked() directly under obj->lock without checking the
+refcount or deferring dma_fence_put() outside the lock, risking a
+recursive obj->lock deadlock or signaling a zero-refcount fence.
 
-This commit adds ttm_pool_flush_highmem() and calls it at the end of
-__ttm_pool_alloc() to flush CPU caches for write-combined and uncached
-allocations containing highmem pages on 32-bit x86.
+Use dma_fence_get_rcu() in both sync_timeline_signal() and
+sw_sync_debugfs_release(). When a point's refcount has already reached
+zero, unlink it from obj->pt_list and obj->pt_tree under obj->lock and
+skip it; otherwise move it to a local list and release the acquired
+references after dropping obj->lock.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 6894536e85ce3..a20e41d21585b 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+Fixes: e531fdb5cd5e ("dma-buf/sw_sync: Avoid recursive lock during fence signal")
+Fixes: ea4d5a270b57 ("dma-buf/sw_sync: force signal all unsignaled fences on dying timeline")
+Reported-by: syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cba1a1f459230395a076
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+Changes in v2:
+- Unlink zero-refcount sync_pt entries from obj->pt_list and
+  obj->pt_tree when dma_fence_get_rcu() fails.
+- Clarify the sw_sync_debugfs_release() changes in the commit message
+  and add Fixes tags.
+ drivers/dma-buf/sw_sync.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-[ ... ]
+diff --git a/drivers/dma-buf/sw_sync.c b/drivers/dma-buf/sw_sync.c
+index 8df20b0218a9ee..109e9889ce8bc0 100644
+--- a/drivers/dma-buf/sw_sync.c
++++ b/drivers/dma-buf/sw_sync.c
+@@ -221,7 +221,11 @@ static void sync_timeline_signal(struct sync_timeline *obj, unsigned int inc)
+ 		if (!timeline_fence_signaled(&pt->base))
+ 			break;
+ 
+-		dma_fence_get(&pt->base);
++		if (!dma_fence_get_rcu(&pt->base)) {
++			list_del_init(&pt->link);
++			rb_erase(&pt->node, &obj->pt_tree);
++			continue;
++		}
+ 
+ 		list_move_tail(&pt->link, &signalled);
+ 		rb_erase(&pt->node, &obj->pt_tree);
+@@ -326,17 +330,32 @@ static int sw_sync_debugfs_open(struct inode *inode, struct file *file)
+ static int sw_sync_debugfs_release(struct inode *inode, struct file *file)
+ {
+ 	struct sync_timeline *obj = file->private_data;
++	LIST_HEAD(signalled);
+ 	struct sync_pt *pt, *next;
+ 
+ 	spin_lock_irq(&obj->lock);
+ 
+ 	list_for_each_entry_safe(pt, next, &obj->pt_list, link) {
++		if (!dma_fence_get_rcu(&pt->base)) {
++			list_del_init(&pt->link);
++			rb_erase(&pt->node, &obj->pt_tree);
++			continue;
++		}
++
++		list_move_tail(&pt->link, &signalled);
++		rb_erase(&pt->node, &obj->pt_tree);
++
+ 		dma_fence_set_error(&pt->base, -ENOENT);
+ 		dma_fence_signal_locked(&pt->base);
+ 	}
+ 
+ 	spin_unlock_irq(&obj->lock);
+ 
++	list_for_each_entry_safe(pt, next, &signalled, link) {
++		list_del_init(&pt->link);
++		dma_fence_put(&pt->base);
++	}
++
+ 	sync_timeline_put(obj);
+ 	return 0;
+ }
+-- 
+2.56.1
 
-> @@ -781,6 +782,28 @@ static unsigned int ttm_pool_alloc_find_order(unsign=
-ed int highest,
->  	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
->  }
-> =20
-> +/*
-> + * Highmem pages have no linear mapping, so nothing has flushed the CPU =
-cache
-> + * for them, neither after zeroing nor when changing the caching attribu=
-tes.
-> + * Flush before they are used write-combined or uncached, or the dirty l=
-ines
-> + * are written back over newer data.
-> + */
-> +static void ttm_pool_flush_highmem(struct ttm_tt *tt)
-> +{
-> +	pgoff_t i;
-> +
-> +	if (!IS_ENABLED(CONFIG_X86) || !IS_ENABLED(CONFIG_HIGHMEM) ||
-> +	    tt->caching =3D=3D ttm_cached)
-> +		return;
-> +
-> +	for (i =3D 0; i < tt->num_pages; ++i) {
-> +		if (PageHighMem(tt->pages[i])) {
-> +			drm_clflush_pages(tt->pages, tt->num_pages);
-> +			return;
-> +		}
-> +	}
-> +}
-
-[Severity: Medium]
-On x86 CPUs with CLFLUSH, does passing the full tt->pages array to
-drm_clflush_pages() flush every lowmem page in the buffer unnecessarily?
-
-drm_cache_flush_clflush() runs kmap_atomic(), clflushopt(), and
-kunmap_atomic() on every page from index 0, even though newly allocated
-lowmem pages were already flushed by ttm_pool_apply_caching() and pooled
-WC/UC lowmem pages did not need flushing.
-
-On lowmem-only and DMA32 allocations this loop also scans every 4 KiB
-struct page, even though ttm_pool_page_allocated() already checks
-PageHighMem(p) once per multi-order chunk.
-
-[ ... ]
-
-> @@ -859,6 +882,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
-ruct ttm_tt *tt,
->  	if (r)
->  		goto error_free_all;
-> =20
-> +	ttm_pool_flush_highmem(tt);
-> +
->  	kfree(tt->restore);
->  	tt->restore =3D NULL;
-
-[Severity: High]
-Does flushing inside __ttm_pool_alloc() miss highmem pages that
-ttm_tt_swapin() re-dirties right afterward?
-
-In ttm_tt_populate(), ttm_tt_swapin() runs after ttm_pool_alloc() has
-already called ttm_pool_flush_highmem(), and copies swapped-in data via
-copy_highpage().  On 32-bit x86 with CONFIG_HIGHMEM, kmap_local_page()
-uses a write-back cached mapping, leaving dirty cache lines again.
-
-Because ttm_agp_bind() sets mem->is_flushed =3D 1, non-snooped GPU reads
-can see stale DRAM and later writebacks can corrupt newer writes.  When
-TTM_TT_FLAG_ZERO_ALLOC is unset (as after VRAM-to-TT eviction), unzeroed
-prior DRAM can also be exposed to non-coherent GPU DMA.
-
-[Severity: Medium]
-Should ttm_pool_restore_and_alloc() also call ttm_pool_flush_highmem() on
-its resumed completion path?
-
-If ttm_pool_restore_commit() returns -EINTR on the final block,
-__ttm_pool_alloc() exits before flushing.  On retry (via
-ttm_tt_restore()), ttm_pool_restore_and_alloc() finishes the cached
-copy_highpage() restore and returns 0 after ttm_pool_apply_caching().
-
-That leaves the buffer's highmem pages dirty in CPU caches, risking stale
-GPU reads, writeback corruption, and exposure of unzeroed prior DRAM.
-
-[Severity: Medium]
-On non-CLFLUSH x86 CPUs, does flushing here on every allocation defeat
-WC/UC page pooling and duplicate cpa_flush_all()?
-
-Because ttm_pool_type_give() zeroes pooled highmem pages through cached
-clear_highpage(), even a 100% pool hit triggers wbinvd_on_all_cpus(),
-stalling all CPUs and evicting the entire cache on every allocation under
-2D compositing or pixmap churn.
-
-When newly allocated lowmem pages change caching, ttm_pool_apply_caching()
-already runs wbinvd() on every CPU via cpa_flush_all(), making the
-immediate wbinvd_on_all_cpus() redundant.
-
-Clearing pooled highmem pages via a WC/UC mapping (or flushing on give)
-and skipping the flush when cpa_flush_all() already ran would avoid both
-costs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225183135.1049=
-210-1-arkadi@hosting.lv?part=3D1
