@@ -2,55 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E9F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD43A606A31A
 	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqUNhAQG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C622210F39E;
-	Fri, 25 Dec 2026 09:35:24 +0000 (UTC)
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 63D5510E24D
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 17:33:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com; 
- s=2016050301;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
- References:To:Subject:MIME-Version:Date:Message-ID:Cc;
- bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=; b=PsP9vLjWPKeX+djTUC8OS7nKpP
- zdDpBIepIg5F9BqA/g+Pg9es7uN8J8e27TO5JXuSCSO/oZZTrC+fKW8YoFbchaTH3ttnG1ES/NHUH
- Stja2CDos37SruHKNXr70eFgyK/1oK15NQBjCt+/PpLnnqoQxpnU0Zl5SiVLN1HPK1KY=;
-Received: from [2a00:23c8:5aa4:901:2011:13a3:8c88:a057]
- by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
- (Exim 4.100.3 (FreeBSD)) (envelope-from <dieselnutjob@tuxtab.com>)
- id 1xgQCz-00000000Dol-3p2Y; Wed, 23 Dec 2026 17:33:01 +0000
-Message-ID: <099a18c3-2fcd-4fa6-b3fe-17defee0e85f@tuxtab.com>
-Date: Wed, 23 Dec 2026 17:32:55 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EDF910F3A0;
+	Fri, 25 Dec 2026 09:35:25 +0000 (UTC)
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
+ [209.85.214.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DB0910E602
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 07:38:40 +0000 (UTC)
+Received: by mail-pl1-f170.google.com with SMTP id
+ d9443c01a7336-2f721f49a7eso19382385ad.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 23:38:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798184320; x=1798789120; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=YFo3FKHPHoQRoqFQHhotiDiq6Nji09PJfLB/pNwrj4k=;
+ b=XqUNhAQGSxcuVH12mffWgvFQ/pI1YzZouyIIIZDQoMgTE3KkLwvrOoBcW0mzKREnHY
+ 5tte7zk9cWoNyjxr2KY7iHyqcSVZa7ovj2sDfz8CfTtICKLYrWQ75IdZTxX7DNjC0ATA
+ VRtwRGVkDWF/Xqs6ivR/J3rMBSdEH0KGf8Yoed3mBVxzwiwRySlyfdkHh8SmahLpnxmU
+ 961lLi4FfpJHxdkKF7o+yweGdxHSOtJWjyuro6ypZoa95GyTxHhNELngRHLpuufBEfXc
+ 9WqmQmXCIDuLscK+Rd/QgQRfj6YVYwVjNmDumlJ6vyMHNFAN9J2MEPTexayirBeIl6+x
+ Kcmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798184320; x=1798789120;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YFo3FKHPHoQRoqFQHhotiDiq6Nji09PJfLB/pNwrj4k=;
+ b=yxYlr7xTJO21bFNPoSz6nH7yXLITEOQWqHk3grNZno0R94f4pPjBS9feWlwvPKbtFP
+ KmUh4/n+vfta+gMvwLyhZGme8cTNrCsEiBJcR66ssB2qHZWp+HCNDKgv4VekThaOIOpH
+ n5VjMEO/lEV1CAGpYRwTrKWTNAiVsAqLS6ZYgy22SLRy2zWzG+x5S0l+D6R+ULUgD2wb
+ g9OGr7uCffAAab1JCk9W9eaHMXiC+CUgT7x4ZpLyjUNL+IHzQWMHql0FkLHk4YdgblyB
+ AnXQCA6E7ACJdCuZU79x1Gdt70c9SBLlNwFDEbrdlk2sexe1V52MdDSNkkytf/a0CxR5
+ 6HdA==
+X-Gm-Message-State: AB4q+uFM4VlD1S+OO6QFSW1C7ErkJAt+WlsipznSrh/NETQ5soa3NeQD
+ eJjPxG62cAOXNCqtoWW3zVnUGYfpP6DN0ISO88Z8RmXHJK1xSFw4CPXJ
+X-Gm-Gg: AZFdTZePhIHcHIjY0aAI28u36XifFKduuTH72EFAu617cWssG3uCAmJqmUEQ1HGAOx3
+ mzrUG4y0xg0a044x+tmtZxDkGWYqm2IwvhLX7Pf04BEgroaD+LLONS3P8rp2acH5DZgZ6ONo0h7
+ Mz+BWN1RmpsKM22JP3vmPbrNBAtfz79e/MX3ZNoyeQrYpnOgzvNijAckK5pSArb03Lgr5YRL1I0
+ wOM574axBzQmxyrnjr9tdxD98gq8NxYYXZTAGEBYk9/mp7b/gWjQY0eqszO36ETs+i/1R3RitHa
+ +cIQqmu0dPcoPId4BIdj6Tn458BA5iEfI+/zt8T6tT4sr8dtnMZPVXhkAn8NezTXzVpFhdalz0B
+ As5XdNVkt0KjKGZ93lG0NLNTNnKJHc9gN98qFBes20GCmd7cO92fw8QPEetEQBtW5CvnvYXlEh2
+ 496QUMbGDoZy6tDOWKgzHYCmWoBfzeBqg6bINeyj1EzdYQATyCorXC7ab5Z8aMwfOBAOcY0LxgB
+ XB6Ycn5GZcwwOSvJosX+jXpeWBrT1ZO8NJKgC4p6PGyFWENcTqy2Bt4G95JQE7y/pOGEP2sT27A
+ oG6xvdZbhAQ859FmtPmFR1VAXnVyEC4ENNUFqPfQeq3Iy7+CmRPIny7PP7dlyxhny14w2IFYQ3r
+ NOJyhcsE=
+X-Received: by 2002:a17:902:ce01:b0:2e3:1bb4:6121 with SMTP id
+ d9443c01a7336-2f7723a5109mr84398095ad.49.1798184319690; 
+ Thu, 24 Dec 2026 23:38:39 -0800 (PST)
+Received: from localhost.localdomain ([175.159.215.10])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f7e3ea3a54sm3053425ad.66.2026.12.24.23.38.37
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Thu, 24 Dec 2026 23:38:39 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/mcde: Disable interrupts while holding flow_lock
+Date: Fri, 25 Dec 2026 15:38:34 +0800
+Message-ID: <20261225073834.35070-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
- and MXC6655
-To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- David Lechner <dlechner@baylibre.com>, Heiko Stuebner <heiko@sntech.de>,
- Jagan Teki <jagan@edgeble.ai>, Jessica Zhang <jesszhan0024@gmail.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-References: <5cf7137f-7ff2-4476-b715-8d4ff0e23a99@tuxtab.com>
- <zLDeZOZ-Q8WcuO_e9__rhg@sntech.de>
- <80106852-1f82-4b0a-9ca1-11739d759a37@tuxtab.com>
- <20261223163938.75bda5aa@jic23-hlaptop>
-Content-Language: en-GB
-From: Philip Christian <dieselnutjob@tuxtab.com>
-In-Reply-To: <20261223163938.75bda5aa@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -64,131 +81,76 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all, looping the lists back in as requested.
+mcde_display_irq() is a hard-IRQ handler and takes mcde->flow_lock with a
+plain spin_lock(). The process-context helpers mcde_enable_fifo() and
+mcde_disable_fifo() take the same lock with interrupts enabled. An MCDE
+interrupt delivered to a CPU holding flow_lock in either helper then
+spins forever.
 
-For v2, Jonathan asked for vdd-supply to be required in the new
-memsic,mxc4005 binding. There are two in-tree users:-
+Take flow_lock with spin_lock_irqsave() in both helpers and release it
+with spin_unlock_irqrestore().
 
-  - px30-pp1516.dtsi (MXC4005): Heiko has confirmed the supply is
-    vcc_1v8, so v2 will add a patch for that board.
+This potential bug was found by an experimental static analyzer 
+for concurrency bugs.
 
-  - rk3566-higole-f8r.dts (MXC6655, new in this series): I have no
-    schematics, and the vendor device tree gives no supply for the
-    sensor, so I can't say for certain which rail feeds VDD.
+Fixes: 5fc537bfd000 ("drm/mcde: Add new driver for ST-Ericsson MCDE")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+---
+ drivers/gpu/drm/mcde/mcde_display.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-What I can show is that the sensor's I2C bus runs at 1.8 V:-
-
-  1. the vendor device tree puts I2C5 on GPIO3_B3/B4 (i2c5m0-xfer);
-  2. the RK3566 datasheet puts those pins in the VCCIO5 domain;
-  3. the vendor device tree and boot log give VCCIO5 as vcc_1v8.
-
-The MXC6655 datasheet allows a VDD of 1.62-3.6 V and requires the
-I2C level to be no higher than VDD. That fits either 1.8 V or 3.3 V
-for VDD. Both candidate rails are always-on.
-
-For the Higole F8R, I can see three options:-
-
-  a) vdd-supply = <&vcc_1v8>, with a comment that this is inferred from
-     the bus voltage, not taken from schematics;
-  b) Jonathan's suggestion: a regulator-fixed node, with a comment that
-     the real rail is not 100% certain;
-  c) keep vdd-supply optional in the binding.
-
-Which would folks prefer? I lean towards (a), because it points at a
-real rail on the board rather than a node that describes no hardware.
-I'm happy to do whichever maintainers think is right.
-
-To address some other comments about the series that I hadn't signed 
-with my full name, I'm happy to do that for V2 so that problem will also 
-go away.
-
-Thanks,
-Philip
-
-On 23/12/2026 16:39, Jonathan Cameron wrote:
-> On Tue, 22 Dec 2026 18:32:19 +0000
-> Philip Christian <dieselnutjob@tuxtab.com> wrote:
-> 
->> Hi Jonathan,
->>
->> So now I have a slightly different problem.
->>
->> As Heiko has replied back about px30-pp1516.dtsi, I could now set
->> vdd-supply to be required in mxc4005, and then set vdd-supply =
->> <&vcc_1v8> in px30-pp1516.dtsi and px30-pp1516 will then be fine.
->>
->> Concerning the Higole F8R I have no certain way to know whether the
->> accelerometer is supplied 1.8 or 3.3V because the original vendor DTB
->> doesn't specify it. The chip data sheet says Min 1.62V, typical 1.8V and
->> max 3.6V, but it also says that the I2C bus must not be a higher voltage
->> than the chip supply.
->>
->> I can only infer that it runs from 1.8V in the F8R as well because:-
->> 1. the vendor DTB says that it uses pins GPIO3_B3/B4 for I²C5 (i2c5m0-xfer)
->> 2. According to the RK3566 datasheet those pins belong to VCCIO5.
->> 3. The vendor DTB and boot log says that VCCIO5 runs at 1.8 V (vcc_1v8).
->>
->> It's the best that I can do without schematics which I don't have.
->>
->> Are you happy for me to also put vdd-supply = <&vcc_1v8> in the Higole
->> F8R dtsi and document how I inferred that?
-> If it's always on, maybe add a fixed power supply to the dt with a note
-> saying we don't know what it is.
-> 
-> In general keep this discussion on list rather that private.
-> That provides all the context to anyone else reviewing the driver.
-> 
-> In this particular case we would want the devicetree maintainers viewpoint
-> on how we should resolve this.
-> 
-> Thanks,
-> 
-> Jonathan
-> 
->>
->> thanks, Philip
->>
->> On 22/12/2026 14:00, Heiko Stübner wrote:
->>> Hi Philip,
->>>
->>> Am Dienstag, 22. Dezember 2026, 12:43:21 Mitteleuropäische Normalzeit schrieb Philip Christian:
->>>> Hello Heiko,
->>>>
->>>> Apologies if this arrives twice. I have had some mail problems (my
->>>> server shares a subnet with someone else's that got listed by
->>>> Spamhaus), so I'm not sure my earlier message reached you.
->>>>
->>>> I'm also new to submitting kernel patches, so please bear with me if
->>>> I get the process wrong.
->>>>
->>>> My series moves memsic,mxc4005 and memsic,mxc6655 out of
->>>> trivial-devices.yaml into a dedicated binding
->>>> (Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml), and
->>>> for v2 Jonathan has asked for vdd-supply to be required.
->>>>
->>>> arch/arm64/boot/dts/rockchip/px30-pp1516.dtsi is the only other in-tree
->>>> user (accel@15), and it has no supply property. Do you happen to know
->>>> which regulator feeds the MXC4005 VDD pin on that board?
->>>>
->>>> If you can confirm the rail, I'd be happy to include a patch adding
->>>> vdd-supply to px30-pp1516.dtsi, so that the new binding can require it
->>>> without a dtbs_check regression.
->>>
->>> vcc_1v8 is the correct supply  for the MXC4005 on pp1516.
->>> And thanks in advance for including that :-)
->>>
->>>
->>> Heiko
->>>
->>>
->>>    
->>
-> 
+diff --git a/drivers/gpu/drm/mcde/mcde_display.c b/drivers/gpu/drm/mcde/mcde_display.c
+--- a/drivers/gpu/drm/mcde/mcde_display.c
++++ b/drivers/gpu/drm/mcde/mcde_display.c
+@@ -844,7 +844,8 @@ static void mcde_enable_fifo(struct mcde *mcde, enum mcde_fifo fifo)
+ static void mcde_enable_fifo(struct mcde *mcde, enum mcde_fifo fifo)
+ {
+ 	u32 val;
+ 	u32 cr;
++	unsigned long flags;
+ 
+ 	switch (fifo) {
+ 	case MCDE_FIFO_A:
+@@ -862,7 +863,7 @@ static void mcde_enable_fifo(struct mcde *mcde, enum mcde_fifo fifo)
+-	spin_lock(&mcde->flow_lock);
++	spin_lock_irqsave(&mcde->flow_lock, flags);
+ 	val = readl(mcde->regs + cr);
+ 	val |= MCDE_CRX0_FLOEN;
+ 	writel(val, mcde->regs + cr);
+ 	mcde->flow_active++;
+-	spin_unlock(&mcde->flow_lock);
++	spin_unlock_irqrestore(&mcde->flow_lock, flags);
+ }
+@@ -870,9 +871,10 @@ static void mcde_disable_fifo(struct mcde *mcde, enum mcde_fifo fifo,
+ static void mcde_disable_fifo(struct mcde *mcde, enum mcde_fifo fifo,
+ 			      bool wait_for_drain)
+ {
+ 	int timeout = 100;
+ 	u32 val;
+ 	u32 cr;
++	unsigned long flags;
+ 
+ 	switch (fifo) {
+ 	case MCDE_FIFO_A:
+@@ -890,8 +892,8 @@ static void mcde_disable_fifo(struct mcde *mcde, enum mcde_fifo fifo,
+-	spin_lock(&mcde->flow_lock);
++	spin_lock_irqsave(&mcde->flow_lock, flags);
+ 	val = readl(mcde->regs + cr);
+ 	val &= ~MCDE_CRX0_FLOEN;
+ 	writel(val, mcde->regs + cr);
+ 	mcde->flow_active = 0;
+-	spin_unlock(&mcde->flow_lock);
++	spin_unlock_irqrestore(&mcde->flow_lock, flags);
+ 
+ 	if (!wait_for_drain)
+-- 
+2.46.0
 
