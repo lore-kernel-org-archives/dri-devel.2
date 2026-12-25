@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0DB606A338
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4151B606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=S/vQUDwe
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GXtmG5nW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 636CE10F262;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F88710F14C;
 	Fri, 25 Dec 2026 09:33:30 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E391110E231
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:44:49 +0000 (UTC)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 48CFE10E8A1
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798163087; bh=D5fF4NkpqOTCrF8gC7K7SCGPBGPXe2tX1txGcNiAy2Y=;
- h=From:To:Cc:Subject:Date;
- b=S/vQUDwe5dlCL0aI3g2pyIPd63QtzbWtVU6c2tDKaXcVQUxkkL+AGMNtCqkO+PQJK
- 673aGUL+qxbT/0Kb2EHhoHxZkJjxhLLezKApeyzaIHd8XusznIHJPBo0/+T4NDXE4+
- 4qiXE6odhRgq51avIwvQGC38gUMHAK2ThyEAfr/Y=
+ t=1798163223; bh=Mi5ut6RWu7pLVYCYdzXGECIRaf5xVFgO/AApeNRJOqQ=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=GXtmG5nWStve5AavvUIC9M1WAAHcHs+3/t5Idp5spqm16Ze3WHtV6JqCMJHeoK/DR
+ CF5o6qjwg+3/QnWPmb1Nlbdl6W/rFAj2uZ+cvJtH1Qc1JfLG/7WCmXsy0Vmu82B3dd
+ 1Hfnj5GsWDTM7/gvi2g3LKpXL/K023iGOmi4j58M=
 Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
- by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
- id B2BA0C8B; Fri, 25 Dec 2026 09:44:43 +0800
-X-QQ-mid: xmsmtpt1798163083tfqlsk8jz
-Message-ID: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
-X-QQ-XMAILINFO: N4UdDbI9DICHkm1dn6L54/mEo8Ymlc5f8j3qeZQMZswX42SUX8P3wVjVb77I4c
- Twe7yD7MfqU5csOhEvlaEZIr10sxViI3xp+EEiFIJTg2XnTHLUitprU7D3yR7pd/HZIO9Hhe8cjJ
- YK2oNHiWlhhyoubxyLddIntpOkEX6+FroCZ8Wai/XFRN9XJLfzvLt85VBqoplP4id/trPObF8SWU
- e5IuJHAzoixL75XNxI0t/c+hCu41Anw4VTBTL7Jt8XXEt7RcGH9iOzykXWVe0byU40eoLM57tksO
- Cy1PqR+fP4OZZB15JeRJQEe8cmFuAkBvGKjDSiJW5CvrhnkLPiNVxwP6NVogwhWx58LjBDJ0otHo
- BWZnXOCC/qzUj2XHtOJfCo+lOfzQA0K50VEgnvs4rJX8670ctDrxGlfgv6s2fwwSTRugsv86nXvQ
- aoLXBm+MBbcDpI17JaSwHAcOPsv5iAALgNBQ05SItTnr29Dtc17HWyQzeXoyv/UVVdbNNVqfy+Af
- KzXlDmTDrb95geJFtqb4Q+utlrX53zyH4eeV7RV9gVNidd4MPwVp+mRDEiTwUVyQ60ugUmPhhA8y
- 4Vk+zFCekIi7pyHh7IzSQStkJOhNB4GafvGfFidWfokFuajoqMcza1VNhqD78MBDiVkPm1hXz1Nm
- /49PAL3b+Ktl5Vj9F87xxlNRS4fhtk70BYH7P7HqDkM5sFy+A4J+3mEV1X3deS3bxv4tEok6eCrl
- sdxBpsFsPsi7i80m8q2AMzbKuMJql3Fw3gkSlPhVswAQc9ez+TkXFLVVu0yBbeB+m1KqpYww+swn
- 3nJphHctae0c5eN9zjJIX8M1hFOEcpFQsNpzisl0su16bRFu0AEToAt2b8tAd6kREBqavgAKqF51
- ppPSbfEsk9fOR/i8XgYNebC6eHKhaRfAwLbFxLfXUmeoeGNti0OxVEUbBCxpgueyCelmnTl0N5dv
- kitcDP9RG2rT8/nfA3hV0yZ/NLfN3SDihG8rp3/lrCa4qxMrvDM4Y0GgTlKW5L5az75pXwieU44I
- IQGZuv9apUmC5JccLHbikGjCZBsJND96qm7FDbtAA5WeR/tdF0ft0WfUN4oycWntKfeiI+uIZxWJ
- 74rIuV286kWGmM4lp7CDHkNjT4ruMtn7YEy6aQPlE3aX5M9sVL+Cq//tFifYZCQVjNqZzCN62hQa
- HKwWaUqokjZsSrj/VdO1HTmPSs5OEgdNC426EHv+tydhURbQ==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
+X-QQ-mid: xmsmtpt1798163219t258uhx9e
+Message-ID: <tencent_925DC0435B5FEAAD0E23B57CD4B2F9D9AD05@qq.com>
+X-QQ-XMAILINFO: NXA7szr/eDh1DbWvTCLMQeHmQbKzOqB0RUTd9M+nZ2pBKNMxFSY9VRTZ/J9AR0
+ +TwLR0n+AHD88gh+JYWcHzW6LtLvVXJqdeSA4fxIiO4Etwdi1FWHAiddCP9kgt4dmeuyyeVQ6Fuu
+ VQnUu4QOxQXd4oLxcI7AXg8Oa85JlV6/EiuBlQiP5yLTaHkbTMX7e0gO6/N3/BsDoqghsFODprBn
+ fvmaT9jaN2azO0rM/3HF3f5BcynSR5AWv5zKEfOPlI+z82mp+MuICZddExDRRXhR3OLmudLZ57Ea
+ OuufT/EkBMyQpsnEf1EpihHVH2IwbEvrc/QiWG3kEUUjPblKV+UKbs3UmhyB+uz6/vKg9rdDjTwW
+ n3dETr5ZtsfN5aSSH4sWKXtcsXkdf/zOOy3rG2MVF/ctmji7e6fj51noCH7k38btjQ/OTPqlqoTx
+ t0LYwdLS/oZBJ0UzE3GIEQmVPeJxzqsjx40/4adQt6z5M793kbSGVZXz8s5DBWa0O53UQp/s5ykE
+ bRhxYw6liM6+0LVNPsVpqsl24Pnv3LfWpocqMuGG/NLXlFNFpgbmnyMnfTJjkN2O6AItNyke9V+q
+ I9tL3DeGVaAdDn+3en2FHFS7qfNr53OZGiEmTa9j1sch/fS2w4PZKrXKKR9y1wiCfAP9bi/0hD0a
+ viIOdhFgC/BvqeItM4HMG2gb1UqdLb5ef0qfqyxwfqvXDae08a2UdV1AQEi+LqcuYKFtLcyngoBQ
+ Q+FkxgN0o+b+0Ij34nWnAAUitwxKpFAnZhIPMPyI7yEJ1ZUX5rwk35lDVLeZQcUYlu0CQDiSRo4a
+ XE+Dj9en1+NbtnjAmedddeTJPvjgW4p2JM2+tvKjaKDhCrMqrKn/a3Em4RtNYpxqHJ6Tc7Cdyw0+
+ szk0Bu6sCzsGG1sCHEPhvjWcr+M0/CUzdth29n+Zaa5oUZ7HcPO4hMSXEASG5JCcxhzPXBBv+XWm
+ Abddx5D/8r0x36hV2vTC936XVsLvjgh2z9jc/gU/DJrDA5rsLs0WyOBKeRF8Qipj7zw904UVIKMA
+ KQTY6xdzJV1WE74wx1MXmcXW9FlYFl3VakxIYJ0J0EyVv0zjMs12gQA5vVnPpy1wsHRBaNEKL7OD
+ GfHe1cD0M7ENxAGTKlcqZwSgMTQ0nlgrx1WOqtcaQ+kN4QERBzbs5H0wTO7rT+Qz+IWKDc9dyYAV
+ 0L5l0PkRSxh2Rw39vhCZJP92Xc4wvwBiXSjwuA2zSjDjp9BcqdlTEQq0ei
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 From: Zhentao Lin <173039613@qq.com>
 To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
  brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
@@ -50,10 +50,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
  dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
  linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH v2 0/6] Add support for the Freenove FNK0118C DSI panel
-Date: Fri, 25 Dec 2026 09:44:39 +0800
-X-OQ-MSGID: <20261225014440.2038-1-173039613@qq.com>
+Subject: [PATCH v2 5/6] dt-bindings: display: panel: Add Freenove EK79007 panel
+Date: Fri, 25 Dec 2026 09:46:27 +0800
+X-OQ-MSGID: <20261225014629.197-5-173039613@qq.com>
 X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -71,95 +73,118 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Freenove FNK0118C is a 7-inch 1024x600 MIPI-DSI touch panel based on
-the EK79007 controller. An on-board MCU drives the panel supplies, reset
-and backlight, and implements the same register map as the Waveshare DSI
-TOUCH GPIO controller.
+Document the Freenove FNK0118C panel, a 7-inch 1024x600 panel based on
+the EK79007 controller. The panel is powered from two supplies and reset
+through a GPIO provided by the on-board MCU.
 
-Patches 1-4 add the vendor prefix and support for the MCU in
-gpio-waveshare-dsi. Patches 5-6 add the panel binding and driver; they
-depend on patch 1 for the vendor prefix.
-
-panel-lxd-m9189a also drives an EK79007 panel. This panel has its own
-driver because it uses two data lanes instead of four, has separate vdd
-and avdd supplies, has no standby GPIO, and is not sent the display on
-command.
-
-Changes in v2:
-- Expand the vendor prefix commit message to name Freenove and
-  https://www.freenove.com.
-- Rename the MCU compatible from freenove,panel-mcu to freenove,fnk0118c.
-- Add an I2C ID table and use i2c_get_match_data(), so devices created
-  without firmware description still probe.
-- Mark all registers of the Freenove MCU as unreadable, so that regmap
-  debugfs does not issue repeated-start reads.
-- Use drm_connector_helper_get_modes_fixed() and report orientation only
-  through .get_orientation.
-- Use mipi_dsi_msleep() after sleep-in.
-- Add GPIOLIB and DRM_KMS_HELPER to the panel Kconfig dependencies.
-- Use devm_drm_panel_add() and devm_mipi_dsi_attach().
-- Add Co-developed-by for SuhaylZhao on the panel binding and driver.
-- Collect the Reviewed-by tag on the panel binding.
-
-v1: https://lore.kernel.org/all/tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com/
-
-Testing: the same driver code was tested on a Raspberry Pi 5 running the
-Raspberry Pi OS kernel 6.18.65+rpt-rpi-2712, with the modules built out of
-tree: cold boot, reboot, power-off/power-on, display off/on, backlight,
-touch and panel rotation. After the compatible rename to
-freenove,fnk0118c, display and touch were checked again on the same
-setup. The series has not been run on a mainline kernel.
-
-On gpio/for-next (7744d7b5c), both drivers build with W=1 without
-warnings, and dt_binding_check passes for the changed bindings.
-
-AI assistance disclosure
-(Documentation/process/generated-content.rst)
-
-An AI coding assistant (Cursor agent) was used interactively to rework our
-downstream driver after review on
-https://github.com/raspberrypi/linux/pull/7870 (now continued in
-https://github.com/raspberrypi/linux/pull/7900) and to prepare this series.
-It drafted the Freenove match data and shutdown handler in
-gpio-waveshare-dsi, rewrote the panel driver around the current DRM panel
-helpers, drafted the DT binding changes and commit messages, and ported the
-patches to this base. The display mode, init table and power sequencing
-come from our earlier driver. As raised in review, the sleep-out delay was
-reduced to 5 ms and display on was removed; display off was removed with
-it. The hardware facts come from our schematic and MCU firmware. I have
-reviewed and tested the changes and take responsibility for them.
-
-SuhaylZhao (1):
-  dt-bindings: Add freenove vendor prefix
-
-Zhentao Lin (5):
-  dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
-  gpio: waveshare-dsi: Add support for the Freenove panel MCU
-  gpio: waveshare-dsi: Power off the Freenove panel on shutdown
-  dt-bindings: display: panel: Add Freenove EK79007 panel
-  drm/panel: Add Freenove EK79007 panel driver
-
- .../panel/freenove,ek79007-7inch-c.yaml       |  70 ++++++
- .../gpio/waveshare,dsi-touch-gpio.yaml        |   9 +-
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- MAINTAINERS                                   |   6 +
- drivers/gpio/Kconfig                          |   4 +-
- drivers/gpio/gpio-waveshare-dsi.c             | 147 ++++++++++--
- drivers/gpu/drm/panel/Kconfig                 |  12 +
- drivers/gpu/drm/panel/Makefile                |   1 +
- .../gpu/drm/panel/panel-freenove-ek79007.c    | 217 ++++++++++++++++++
- 9 files changed, 440 insertions(+), 28 deletions(-)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Co-developed-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: Zhentao Lin <173039613@qq.com>
+---
+ .../panel/freenove,ek79007-7inch-c.yaml       | 70 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 75 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
- create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
 
-
-base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
+diff --git a/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+new file mode 100644
+index 000000000..a584c3e7a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/freenove,ek79007-7inch-c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Freenove FNK0118C 7-inch 1024x600 DSI panel (EK79007)
++
++maintainers:
++  - Zhentao Lin <173039613@qq.com>
++
++description:
++  The Freenove FNK0118C is a 7-inch 1024x600 panel based on the EK79007
++  controller, connected through a 2-lane MIPI DSI link in video mode.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: freenove,ek79007-7inch-c
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: 3.3V logic supply of the panel
++
++  avdd-supply:
++    description: Analog supply generating AVDD, VGH, VGL and VCOM
++
++  reset-gpios: true
++  backlight: true
++  rotation: true
++  port: true
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - avdd-supply
++  - reset-gpios
++  - port
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "freenove,ek79007-7inch-c";
++            reg = <0>;
++            vdd-supply = <&panel_vdd>;
++            avdd-supply = <&panel_avdd>;
++            reset-gpios = <&panel_mcu 1 GPIO_ACTIVE_LOW>;
++            backlight = <&panel_mcu>;
++
++            port {
++                panel_in: endpoint {
++                    remote-endpoint = <&dsi_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ebe2983ea..ac0dcfbde 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8336,6 +8336,11 @@ F:	include/linux/aperture.h
+ F:	include/linux/sysfb.h
+ F:	include/video/nomodeset.h
+ 
++DRM DRIVER FOR FREENOVE EK79007 PANELS
++M:	Zhentao Lin <173039613@qq.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
++
+ DRM DRIVER FOR GENERIC EDP PANELS
+ R:	Douglas Anderson <dianders@chromium.org>
+ F:	Documentation/devicetree/bindings/display/panel/panel-edp.yaml
 -- 
 2.56.1.windows.1
 
