@@ -2,66 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6E6606A31F
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F0A606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hpTWohPl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J5exCzcA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23E4710F38B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5BFF10F397;
 	Fri, 25 Dec 2026 09:34:43 +0000 (UTC)
-Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com
- [162.62.58.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AFC4D10E231
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:50:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798163422; bh=atXDyW275U3FoY00nx6XEQmetzDprVY9Rmqch9MfsKU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hpTWohPlPEct2eQjeXIK9b922X4EQESDayCxik9A4fpVbfVSD3EtwbkWCK/hp3ygF
- e2qN+QUgi7txL8getFnIYwT38BniPHF3fjd+4R2D+qrIN8DlpEAMetzAAzVgflREpS
- xA/2wWez5NdMkeMsals9TYaloWMv/BPtVxSwszTo=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
- by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
- id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
-X-QQ-mid: xmsmtpt1798163217tlyvq04op
-Message-ID: <tencent_8BC3A3DCD512E379B17DDA035AFFE60D0B05@qq.com>
-X-QQ-XMAILINFO: Mf1Q+P0GqW6MJMEdgoP38a9VIGspBrOUQ2PeKBpoKlgC4lWPHEtSMK62M3CCWr
- gyAwDaxp2VnK4Zh2D7J/dAZyOmdttfkJlOBU79P+7HpsXH2w71USGKQPhKFTdUwCf8EafrJSkfyp
- zX0o3kqnn4gBQepVnAypl1afHuVI5f/lxE1F0FQ3US3mn8v4AVQIZr2Fn+Zh44IG410OVpMzYF2k
- pOFehFzU3ix07j3hq0qfj6y+kVoTh2NslnpxE4AMXDZcG9ExTk3n0bV2oq1AcYcQzswCQUAo0gPS
- cmZXxsjxAshopw0Qg6pzG6BYwmKbg8GIpKDe2oeJ8md1z2kdNIcwW0HH73TbPUZWFFV2e7PIzP4l
- 7mZy/i0mCIQxJ8vOActUPkFYYb1dHxrJsggKpNBDqk6MLwhUgUQ5U/pLwuPnOfN5EV1eHR5HR80k
- OIQYtHnTwqRBiXrEU5Ah3cIJWE55hNKo/yPxfcgoPNQki322i++Vw8v2d1f/0QBYmFI/4wtOKbSs
- IpuEw/ZkwsJ2w9A7VIRcoydVOmHQTr3zWHO+I+vMpFOyGV0UzpyzFdgXi0e34Lkg17jnmf2DAaC8
- sneDGEZkbddPPaSGWckBC/JPraf675lfwAKAC1dMqY91s7CYKOIr0owpbdRJoMhk89nAVf3Ix1UB
- i5KIeKn0ZEdLd9AoplRAlZeok+6g9OQdnwLHDyWeKUxI+yjL+inVR5WzNI+3/2u5dsMD0SN6lWR8
- JY08jeeeBUWmXgs91/cDsu+IgMFereWUoEORJRLUxNHMx4isMlDt+uFkIeT9wVj1HSYX4OEvbiQV
- QiI6qwutoHl1JqoROIVEmj3f+8Fd+nHGnv8TZ30ldP0jon1mX2oSs5THjjMN0J83QENo4iYt5cUq
- fDYUi0lZuY/dTAa/b+3lIGUt6bctiMMJrYYYiWGlUniZPS5puj5zp+WU+Ek7b4CBPVf4/bPGPmBY
- 2M4H6i7gSRBjCJua7fUm9W2a+bWqA0Yh4fTe3kamCgTgUw3ilahWi6YQF/3LWlQyTvWmRkT4tOuc
- wtKluXrCNDZGEhowwvCeux/l8sVtMl7GZA5c/Wt1oL0UY/C4rUvjqf2exRO8nebLeVK/qfT04mH6
- 3glcJXQ96Q7Ag8oW/ecqXcZ84hplApPswHq2SAc1WRgcPOaTqsqLCFVdB56j1a3Kk5PwdWs0eakG
- uiCxAKkiyAjpmgj9QsBmLsvZKuhMFkgTRK0yWeM0LImVEqfz/cbuYUbqdP
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-USESPAMBG: true
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
- brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
- dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, 173039613@qq.com
-Subject: [PATCH v2 4/6] gpio: waveshare-dsi: Power off the Freenove panel on
- shutdown
-Date: Fri, 25 Dec 2026 09:46:26 +0800
-X-OQ-MSGID: <20261225014629.197-4-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
-References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D85510E1E9
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:29:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+ Message-ID; bh=iwGHYoXFgVe57lzaVnyfz17CCq2Q1I3S7kvG3xQUzgs=; b=J
+ 5exCzcARNV1KTgTbiznQCiGQm4oD8skBGCcB/gehCNR7P8mAW9+L4PiG7qYWvO63
+ mqQEiG/tsdslAM8LPIqf1IErnmTuYEwqztec9PzFDCBfncG1hxP0JJrD1stpNZU3
+ hpe4y1xCVc/Dn5eGinWpL++dIR/FK6h5Ru/bpWVt7o=
+Date: Fri, 25 Dec 2026 13:28:17 +0800 (CST)
+From: River <riverzhou2000@163.com>
+To: anandu.e@oss.qualcomm.com, srini@kernel.org, arnd@arndb.de,
+ gregkh@linuxfoundation.org, ekansh.gupta@oss.qualcomm.com,
+ jorge.ramirez@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: =?GBK?Q?Re:_[PATCH_v4_3/3]_misc:_fastrpc:_fix_context_leak_and_ha?=
+ =?GBK?Q?ng_on_signal-interrupted_invoke_=A1=AA_tested_on_SM8250_s2idle?=
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+X-CM-CTRLMSGS: dYhAWm1haWxUcmFja2luZz0xJnRyYWNlS2V5PTA5MDNmNDExNjg1YTRjZjQwZ
+ TJhMjY2ZWQyNWJmYTZl
+X-NTES-MT-INF: 0903f411685a4cf40e2a266ed25bfa6e
+X-NTES-SC: AL_Qu2SCv2cuUwi4SOfYekdnEwag+82WMC0vP0i1YFWc8IFhyP89yMlUXJTMmTGzN60DCOOsCCeXyVF7strYbFd0xkQGsthM7N7JsI8Uo1zHg==
+Content-Type: multipart/alternative; 
+ boundary="----=_Part_60557_1409119361.1798176497383"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <40ca5e21.3f52.1a2ababdee8.Coremail.riverzhou2000@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: hCgvCgD339Px_i1rvUyKAA--.15956W
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xEiJmst-vGdMQAA3b
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -74,75 +55,118 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Freenove panel MCU is not reset when the SoC reboots, so the panel
-supplies and the backlight stay on across a reboot. The Goodix touch
-controller shares the panel supply and is polled over the same I2C bus.
-If a reboot interrupts a transfer, the touch controller can hold SDA low,
-and the MCU driver then fails to probe on the next boot.
+------=_Part_60557_1409119361.1798176497383
+Content-Type: text/plain; charset=GBK
+Content-Transfer-Encoding: base64
 
-Power the outputs down in a shutdown handler, as the Raspberry Pi panel
-regulator drivers already do. Do this only for the Freenove variant;
-waveshare,dsi-touch-gpio is unchanged.
+SGkgQW5hbmR1LCBTcmluaXZhcywKCgpJIHRlc3RlZCB0aGlzIG9uIGEgTGVub3ZvIExlZ2lvbiBZ
+NzAwIChUQi05NzA3RiwgU004MjUwKSBydW5uaW5nIExpbnV4IDcuMy4xMCB3aXRoIHRoZSBoZXhh
+Z29ucnBjZC1zZHNwICsgbGlic3NjICsgaWlvLXNlbnNvci1wcm94eSBzdGFjay4KCgpXaXRob3V0
+IDMvMywgZXZlcnkgczJpZGxlIHJlc3VtZSB3aGlsZSB0aGUgc2Vuc29yIGRhZW1vbnMgd2VyZSBy
+dW5uaW5nIHByb2R1Y2VkOgoKCiAgUERNOiBzZXJ2aWNlICdzZW5zb3JfcHJvY2VzcycgY3Jhc2g6
+ICdFWDpzZW5zb3JfcHJvY2VzczoweDE6ZnJwY19kc3A6MHg3MzpQQz0weGIyMDZkMTRjJwogIHFj
+b21fcTZ2NV9wYXMgNWMwMDAwMC5yZW1vdGVwcm9jOiBmYXRhbCBlcnJvciByZWNlaXZlZDogZXJy
+X3FkaS5jOjEwMzg6RVg6c2Vuc29yX3Byb2Nlc3M6Li4uCiAgcmVtb3RlcHJvYyByZW1vdGVwcm9j
+MDogY3Jhc2ggZGV0ZWN0ZWQgaW4gc2xwaTogdHlwZSBmYXRhbCBlcnJvcgoKCmZvbGxvd2VkIGJ5
+IFNMUEkgcmVjb3ZlcnkgYW5kIGEgZmFzdHJwYyByZS1wcm9iZS4gQWZ0ZXIgcmVwZWF0ZWQgY3lj
+bGVzIHRoZSBJT1ZBIGFsbG9jYXRvciB3YXMgY29ycnVwdGVkIChXQVJOSU5HOiBkcml2ZXJzL2lv
+bW11L2lvdmEuYzo2MzIgYXQgaW92YV9tYWdhemluZV9mcmVlX3BmbnMsIHRoZW4gX19hcm1fbHBh
+ZV9tYXAgZHVwbGljYXRlLW1hcHBpbmcgd2FybmluZ3MgYW5kIGF0aDExayBETUEgZmFpbHVyZXMp
+LCBsZWF2aW5nIHRoZSBkaXNwbGF5IGJsYWNrIChOVlQvVERESSByZXNldCkgb3IgaGFuZ2luZyB0
+aGUgZGV2aWNlLiBTdG9wcGluZyBoZXhhZ29ucnBjZC1zZHNwIGFuZCBpaW8tc2Vuc29yLXByb3h5
+IGJlZm9yZSBzdXNwZW5kIGF2b2lkZWQgaXQgY29tcGxldGVseSAoODAvODAgc3VzcGVuZCBjeWNs
+ZXMgY2xlYW4pLgoKCjcuMy4xMCBhbHJlYWR5IGNvbnRhaW5zIDEvMyBhbmQgMi8zIGJ1dCBub3Qg
+My8zLiBXaXRoIDMvMyBhcHBsaWVkIG9uIHRvcCAob25lIG1hbnVhbCBjb250ZXh0IGFkanVzdG1l
+bnQ6IHRoZSBpbnZva2VfaW50ZXJydXB0ZWRfbW1hcHMgbGlzdCB3YXMgYWxyZWFkeSBnb25lIGZy
+b20gbXkgYmFzZSk6CgoKLSBvbmUgczJpZGxlIHJlc3VtZTogMCBzZW5zb3JfcHJvY2VzcyBjcmFz
+aGVzIChwcmV2aW91c2x5IGV4YWN0bHkgb25lIHBlciByZXN1bWUpCi0gODAgZnVydGhlciBzdXNw
+ZW5kIGN5Y2xlcyB3aXRoIGhleGFnb25ycGNkLXNkc3AgKyBpaW8tc2Vuc29yLXByb3h5IGFjdGl2
+ZSBhbmQgbm8gc2xlZXAgaG9vazogc3VjY2Vzcz04MSwgMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVz
+LCAwIGlvdmEgd2FybmluZ3MsIDAgTlZUL1REREkgcmVzZXRzLCAwIGF0aDExayByZXN1bWUgZmFp
+bHVyZXM7IGJvdGggc2VydmljZXMgYWN0aXZlIGFmdGVyd2FyZHMKLSAzMCBtb3JlIGN5Y2xlcyBp
+biBhIGxvZ2dlZC1pbiBHTk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby4KCgpTbyB0
+aGUgc3VzcGVuZCB0YXNrIGZyZWV6ZXIgaW50ZXJydXB0aW5nIHRoZSBmYXN0cnBjIHdhaXQgKHdh
+aXRfZm9yX2NvbXBsZXRpb25faW50ZXJydXB0aWJsZSkgYW5kIHRoZSByZXRyaWVkIHN5c2NhbGwg
+cmUtc2VuZGluZyB0aGUgUlBDIHRvIHRoZSBEU1AgaXMgdGhlIHJvb3QgY2F1c2Ugb2YgdGhlIHBl
+ci1yZXN1bWUgc2Vuc29yX3Byb2Nlc3MgY3Jhc2ggaGVyZS4gVGhlIG5ldyBmbC0+aW50ZXJydXB0
+ZWQgcGFya2luZyBhbmQgbWF0Y2hpbmctaGFuZGxlL3NjIHJldHJ5IHBhdGggZml4ZXMgaXQuCgoK
+UGxlYXNlIGFkZDoKCgpUZXN0ZWQtYnk6IFJpdmVyIFpob3UgPHJpdmVyemhvdTIwMDBAMTYzLmNv
+bT4KCgpJdCB3b3VsZCBhbHNvIGJlIHVzZWZ1bCB0byBtZW50aW9uIHRoZSBzMmlkbGUvZnJlZXpl
+ciBjYXNlIGluIHRoZSBjb21taXQgbWVzc2FnZTogc2FtZSBpbnRlcnJ1cHRlZC13YWl0IHBhdGgs
+IGp1c3QgdHJpZ2dlcmVkIGJ5IHRoZSBzdXNwZW5kIGZyZWV6ZXIgcmF0aGVyIHRoYW4gYSB1c2Vy
+IHNpZ25hbC4KCgpUaGFua3MsClJpdmVyIFpob3U=
+------=_Part_60557_1409119361.1798176497383
+Content-Type: text/html; charset=GBK
+Content-Transfer-Encoding: base64
 
-Signed-off-by: Zhentao Lin <173039613@qq.com>
----
- drivers/gpio/gpio-waveshare-dsi.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+PGRpdiBkYXRhLW50ZXM9Im50ZXNfbWFpbF9ib2R5X3Jvb3QiIHN0eWxlPSJsaW5lLWhlaWdodDox
+Ljc7Y29sb3I6IzAwMDAwMDtmb250LXNpemU6MTRweDtmb250LWZhbWlseTpBcmlhbCI+PGRpdiBz
+dHlsZT0ibWFyZ2luOjA7Ij5IaSBBbmFuZHUsIFNyaW5pdmFzLDwvZGl2PjxkaXYgc3R5bGU9Im1h
+cmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+SSB0ZXN0ZWQgdGhpcyBv
+biBhIExlbm92byBMZWdpb24gWTcwMCAoVEItOTcwN0YsIFNNODI1MCkgcnVubmluZyBMaW51eCA3
+LjMuMTAgd2l0aCB0aGUgaGV4YWdvbnJwY2Qtc2RzcCArIGxpYnNzYyArIGlpby1zZW5zb3ItcHJv
+eHkgc3RhY2suPC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOjA7Ij48YnI+PC9kaXY+PGRpdiBzdHls
+ZT0ibWFyZ2luOjA7Ij5XaXRob3V0IDMvMywgZXZlcnkgczJpZGxlIHJlc3VtZSB3aGlsZSB0aGUg
+c2Vuc29yIGRhZW1vbnMgd2VyZSBydW5uaW5nIHByb2R1Y2VkOjwvZGl2PjxkaXYgc3R5bGU9Im1h
+cmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Jm5ic3A7IFBETTogc2Vy
+dmljZSAnc2Vuc29yX3Byb2Nlc3MnIGNyYXNoOiAnRVg6c2Vuc29yX3Byb2Nlc3M6MHgxOmZycGNf
+ZHNwOjB4NzM6UEM9MHhiMjA2ZDE0Yyc8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPiZuYnNw
+OyBxY29tX3E2djVfcGFzIDVjMDAwMDAucmVtb3RlcHJvYzogZmF0YWwgZXJyb3IgcmVjZWl2ZWQ6
+IGVycl9xZGkuYzoxMDM4OkVYOnNlbnNvcl9wcm9jZXNzOi4uLjwvZGl2PjxkaXYgc3R5bGU9Im1h
+cmdpbjowOyI+Jm5ic3A7IHJlbW90ZXByb2MgcmVtb3RlcHJvYzA6IGNyYXNoIGRldGVjdGVkIGlu
+IHNscGk6IHR5cGUgZmF0YWwgZXJyb3I8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48
+L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPmZvbGxvd2VkIGJ5IFNMUEkgcmVjb3ZlcnkgYW5k
+IGEgZmFzdHJwYyByZS1wcm9iZS4gQWZ0ZXIgcmVwZWF0ZWQgY3ljbGVzIHRoZSBJT1ZBIGFsbG9j
+YXRvciB3YXMgY29ycnVwdGVkIChXQVJOSU5HOiBkcml2ZXJzL2lvbW11L2lvdmEuYzo2MzIgYXQg
+aW92YV9tYWdhemluZV9mcmVlX3BmbnMsIHRoZW4gX19hcm1fbHBhZV9tYXAgZHVwbGljYXRlLW1h
+cHBpbmcgd2FybmluZ3MgYW5kIGF0aDExayBETUEgZmFpbHVyZXMpLCBsZWF2aW5nIHRoZSBkaXNw
+bGF5IGJsYWNrIChOVlQvVERESSByZXNldCkgb3IgaGFuZ2luZyB0aGUgZGV2aWNlLiBTdG9wcGlu
+ZyBoZXhhZ29ucnBjZC1zZHNwIGFuZCBpaW8tc2Vuc29yLXByb3h5IGJlZm9yZSBzdXNwZW5kIGF2
+b2lkZWQgaXQgY29tcGxldGVseSAoODAvODAgc3VzcGVuZCBjeWNsZXMgY2xlYW4pLjwvZGl2Pjxk
+aXYgc3R5bGU9Im1hcmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Ny4z
+LjEwIGFscmVhZHkgY29udGFpbnMgMS8zIGFuZCAyLzMgYnV0IG5vdCAzLzMuIFdpdGggMy8zIGFw
+cGxpZWQgb24gdG9wIChvbmUgbWFudWFsIGNvbnRleHQgYWRqdXN0bWVudDogdGhlIGludm9rZV9p
+bnRlcnJ1cHRlZF9tbWFwcyBsaXN0IHdhcyBhbHJlYWR5IGdvbmUgZnJvbSBteSBiYXNlKTo8L2Rp
+dj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsi
+Pi0gb25lIHMyaWRsZSByZXN1bWU6IDAgc2Vuc29yX3Byb2Nlc3MgY3Jhc2hlcyAocHJldmlvdXNs
+eSBleGFjdGx5IG9uZSBwZXIgcmVzdW1lKTwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+LSA4
+MCBmdXJ0aGVyIHN1c3BlbmQgY3ljbGVzIHdpdGggaGV4YWdvbnJwY2Qtc2RzcCArIGlpby1zZW5z
+b3ItcHJveHkgYWN0aXZlIGFuZCBubyBzbGVlcCBob29rOiBzdWNjZXNzPTgxLCAwIHNlbnNvcl9w
+cm9jZXNzIGNyYXNoZXMsIDAgaW92YSB3YXJuaW5ncywgMCBOVlQvVERESSByZXNldHMsIDAgYXRo
+MTFrIHJlc3VtZSBmYWlsdXJlczsgYm90aCBzZXJ2aWNlcyBhY3RpdmUgYWZ0ZXJ3YXJkczwvZGl2
+PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+LSAzMCBtb3JlIGN5Y2xlcyBpbiBhIGxvZ2dlZC1pbiBH
+Tk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby48L2Rpdj48ZGl2IHN0eWxlPSJtYXJn
+aW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPlNvIHRoZSBzdXNwZW5kIHRh
+c2sgZnJlZXplciBpbnRlcnJ1cHRpbmcgdGhlIGZhc3RycGMgd2FpdCAod2FpdF9mb3JfY29tcGxl
+dGlvbl9pbnRlcnJ1cHRpYmxlKSBhbmQgdGhlIHJldHJpZWQgc3lzY2FsbCByZS1zZW5kaW5nIHRo
+ZSBSUEMgdG8gdGhlIERTUCBpcyB0aGUgcm9vdCBjYXVzZSBvZiB0aGUgcGVyLXJlc3VtZSBzZW5z
+b3JfcHJvY2VzcyBjcmFzaCBoZXJlLiBUaGUgbmV3IGZsLSZndDtpbnRlcnJ1cHRlZCBwYXJraW5n
+IGFuZCBtYXRjaGluZy1oYW5kbGUvc2MgcmV0cnkgcGF0aCBmaXhlcyBpdC48L2Rpdj48ZGl2IHN0
+eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPlBsZWFzZSBh
+ZGQ6PC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOjA7Ij48YnI+PC9kaXY+PGRpdiBzdHlsZT0ibWFy
+Z2luOjA7Ij5UZXN0ZWQtYnk6IFJpdmVyIFpob3UgJmx0O3JpdmVyemhvdTIwMDBAMTYzLmNvbSZn
+dDs8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJn
+aW46MDsiPkl0IHdvdWxkIGFsc28gYmUgdXNlZnVsIHRvIG1lbnRpb24gdGhlIHMyaWRsZS9mcmVl
+emVyIGNhc2UgaW4gdGhlIGNvbW1pdCBtZXNzYWdlOiBzYW1lIGludGVycnVwdGVkLXdhaXQgcGF0
+aCwganVzdCB0cmlnZ2VyZWQgYnkgdGhlIHN1c3BlbmQgZnJlZXplciByYXRoZXIgdGhhbiBhIHVz
+ZXIgc2lnbmFsLjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5
+bGU9Im1hcmdpbjowOyI+VGhhbmtzLDwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Uml2ZXIg
+WmhvdTwvZGl2PjwvZGl2PjxpbWcgc3R5bGU9IndpZHRoOjFweDtoZWlnaHQ6MXB4IiBzcmM9Imh0
+dHBzOi8vaGVybWVzLm1haWwuMTYzLmNvbS9tdC9pY29uLmdpZj9rZXk9MDkwM2Y0MTE2ODVhNGNm
+NDBlMmEyNjZlZDI1YmZhNmUmYW1wOy0zR1VXaTFNbGFRSVBGaFpMRHIwaiUyQiUyRklkYW9lTDZL
+czR1Mlo3eXRqd2U5akR2b0cwQTJ2aE8zQ0VTaVlTRU92VC1JdlpLU3ZiclFibHhtZmd1cHZMR2xx
+QWdyOThlMnpnWjQ3cUhaZFpCUTJNJTNELWpEZGE2bXhCTzdyOFpyaFkmaWQ9M0dVV2kxTWxhUUlQ
+RmhaTERyMGolMkIlMkZJZGFvZUw2S3M0dTJaN3l0andlOWpEdm9HMEEydmhPM0NFU2lZU0VPdlQm
+cmNwdD1JdlpLU3ZiclFibHhtZmd1cHZMR2xxQWdyOThlMnpnWjQ3cUhaZFpCUTJNJTNEJmk9akRk
+YTZteEJPN3I4WnJoWSI+
 
-diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-waveshare-dsi.c
-index 781f4b38c..f33c87a12 100644
---- a/drivers/gpio/gpio-waveshare-dsi.c
-+++ b/drivers/gpio/gpio-waveshare-dsi.c
-@@ -36,6 +36,7 @@ enum {
- struct waveshare_gpio_info {
- 	const struct regmap_config *regmap_config;
- 	bool read_id;
-+	bool power_off_on_shutdown;
- 	unsigned int xfer_delay_us;
- };
- 
-@@ -250,9 +251,25 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	return PTR_ERR_OR_ZERO(bl);
- }
- 
-+static void waveshare_gpio_shutdown(struct i2c_client *i2c)
-+{
-+	struct waveshare_gpio *state = i2c_get_clientdata(i2c);
-+
-+	if (!state->info->power_off_on_shutdown)
-+		return;
-+
-+	guard(mutex)(&state->pwr_lock);
-+	state->poweron_state = 0;
-+
-+	waveshare_gpio_write(state, REG_PWM, 0);
-+	waveshare_gpio_write(state, REG_TP, 0);
-+	waveshare_gpio_write(state, REG_LCD, 0);
-+}
-+
- /* The Freenove MCU rejects repeated-start reads and needs >= 1 ms between transfers */
- static const struct waveshare_gpio_info freenove_fnk0118c_info = {
- 	.regmap_config = &freenove_fnk0118c_regmap_config,
-+	.power_off_on_shutdown = true,
- 	.xfer_delay_us = 1000,
- };
- 
-@@ -282,6 +299,7 @@ static struct i2c_driver waveshare_gpio_regulator_driver = {
- 		.of_match_table = of_match_ptr(waveshare_gpio_dt_ids),
- 	},
- 	.probe = waveshare_gpio_probe,
-+	.shutdown = waveshare_gpio_shutdown,
- 	.id_table = waveshare_gpio_i2c_ids,
- };
- 
--- 
-2.56.1.windows.1
+------=_Part_60557_1409119361.1798176497383--
 
