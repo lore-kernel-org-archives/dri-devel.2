@@ -2,64 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3703F606A320
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5D1606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2ABxfc6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBPw6JlD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FDBC10E89C;
-	Fri, 25 Dec 2026 23:31:43 +0000 (UTC)
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
- [209.85.128.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC32810E89E
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:31:37 +0000 (UTC)
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a14so34900465e9.1
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:31:37 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B70A810E8BE;
+	Fri, 25 Dec 2026 23:31:50 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B5CB610E8A8
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:31:39 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso32556205e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:31:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798241496; x=1798846296; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=MSucLg+ToUyB+9Trip8JUcQn4Q/5xN0LRrQRnnVbyJ8=;
- b=A2ABxfc6L868zSxxf9l9E7GIHIsZEUv/Co1zvDRFfOdHP2uxYUbmNqnmfcIvsF+1zM
- Irc/fEvBloRpd2/6xTHfPZuo/7scbG8MLUhUtTqSR1BUFRTr315mWcwa6Xl20MFy8eV2
- wcPLXA7VT+rq5+7XTUJarSix0MR84YQ3y1RnhZJ19VjAcnb4jYJZ54gGHYay4PfXFWR/
- 4TvXGZNC0KJ0XJm24i+ARWw16Y8O45MyXC7VU/zxgEa63a54c7e2Rj1p1087BuHlaruk
- bQkJLC5zciuU/L2ViZU8VKN5wAGRqK/eCsIy7d0qlcGjshbngRbPCOM2dah4zDQEp26Y
- B1lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798241496; x=1798846296;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1798241498; x=1798846298; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=MSucLg+ToUyB+9Trip8JUcQn4Q/5xN0LRrQRnnVbyJ8=;
- b=QSOHQsOiEyFIMlgbspV+lJ0wXpfEeJNr5zkgTze4lYVFmOvbjdr4B1a+Xgj+EV177S
- b8DmM13jxUUwDAGBNq7MNcM5GYacLOz1/Egu+fRnYbRRFMr5roA2KG3rAKvLjqG2X7Xp
- azK8GYcZypYHMyonohO8ocCzYzMXo5kSisflJ4gp+NGIl3s76zY875oh9qO5MpyKiGnC
- 6yQvtfwoBfwt/A57EdiV7znhk6J580pSR8m17gtLWBNk2WPrdXs25Hjwu82xQEG803+6
- GvNrfippTl+iQkc+mWvaHqCICsXmZpbbADhg07HvCv4P2eAn1XGOMpzXaeZsd0mY82mS
- SOyA==
+ bh=FNkR5c9m08wx6IsmZ/oxRCvdKSKb+FvhbiPpjs2wz00=;
+ b=rBPw6JlDj9dZJCvDFg3AszHMkTFGp6qT8B5DAGUXNMfCdJHEc1XZ4pOGdkyRwBNVxV
+ ngWsSgCwDbklhm/AWjpGGZTl203KwQ/6rOpaXsYdAsrA1bUyemtCvELIUZ81J/BSOEYq
+ WVfVx+Y6ruDVrH7DCD2/MVjr4UOorigftm96jJFykP66trdKdaCN9u4dj7wBIVjiQhe1
+ 0UWl98Q5ylz70e31W6/QP6AkX4HP5Lf9UEHpBx+xjWKNSVkpD2n4bNWKXCSiCkbktALa
+ a2myKbyuyNMpSE92FKwkli/efZtDiktoS4DeGMnpBZplq20WExpjeRJYDm0s2vlsv2CL
+ 6olw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798241498; x=1798846298;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=FNkR5c9m08wx6IsmZ/oxRCvdKSKb+FvhbiPpjs2wz00=;
+ b=vEYbPkd0KFO16GUsMIaIBbXJotmsSvrio02tnmUVKW34MFE0RgqXtO1iO7D/hkIj4p
+ S+KJ6C4EZU4f94SELFuygH8BGZq39Q1nG9mp+nBt4V9kf1kXsyAS6z0lT+6f55jLiWNh
+ Tj/0TKfnN3iQqo1L7qpG8jqlA8EUE1bEsTKZJo3TRFoxNyD0pKDUjkfWcs3eruvPw1Qz
+ jZQVKYxTgGYz25+ugq5Wfd07T887z212SMEFdPh0bc+i6kUr83Q4uKKcLpxV2PWJguw7
+ iMQ1iFKvlTkiHpdYRq0N/UtsGd4V8pLExo+GP2Ali2bv/NEVrC46NqF/fQp3V99xsQXY
+ 0VJw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFdRZTM8f01XYzOMVHokFeEQ2PTrX/kZDYSxIQiX7QwNh+p1QTsmRzu9mP/CrFvTwU4meR9xnDT5j8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEVypjC6NcMFrS+tFIB+W7eB6AxFt6JGIEk3ehP1hE7Q0TY0T4A
- 4+ka196zjIlT/XEoXj9BUfAPUVYu+3gd8NM/PDnq+Kkd3p5xopCjH3Q=
-X-Gm-Gg: AZFdTZecjAm1tE5/cUELsXmjDv/N0xEzYVMiM9H/8pbV2/++5u0aNBJsI9Ff3V6B0H0
- 1457F2WPpz/vJ2Lg4jKFb8LyIJuL5GQv64JAd0LFZiggojD0z+dDfrp04o+/bg4F1xd3okSq3Up
- CgG0czT6W+0SxsafUFNWiy8GvKpKQ7+4UcwvZvo7630ycs3M7Sl71gpNUAlz1XmlHD87Xv/RqBt
- wSIxWqWPzFjmIlIIF3jlnB3ltMrbioHtDAB5YUa8Bxlbs6uZJfdlTRlQA6L/67b7WpJ+WpcMhKs
- xrXaL8FDVOnt7t+qwkEYPyDwQ02HJNV9ZSjD81l/lg41/EqJLtMJdASNb7DGovAjvtdGlMsTopY
- pcN1XQNqbZCSToEU2qWLrVYVi6qEQKSL8gnWRCyVQ2t+MpL6jvergGHlTXnjU2E/wuQzo9AGcYy
- Ai263abHBHFrhQJTxeihahL+wU5C05Mt5nPKLsbfTqnBAl/QEsXZojR3cvK6W82o7xFcVHTRNX7
- zHr0XSsEUkuzpY2Yv8y7kNPGYeytFwNqzrjaAYtB4ZnwM2/zypVwYxUobcMzTcn4iRWVS8e2YmQ
- 36Z0+4JMtcgh8WPecSwA7fWH4bFgEefmCb2LkbaLV56ovogsm9VDWh1zuIOz4p456H5uzQztWBI
- 3AhBPgjrgPll+0nUOvgbsh6xXrT80LBdNFxkvZT29
-X-Received: by 2002:a05:600c:8b74:b0:4bc:2d6b:66d2 with SMTP id
- 5b1f17b1804b1-4bdcf8914demr202244725e9.11.1798241496117; 
- Fri, 25 Dec 2026 15:31:36 -0800 (PST)
+ AL+hErENH+SmtVvCgkm4kIJwr27JOWSLYgIHyrg+LSevItJialm4jJ77gz5YxKZRlPIvq1uFPXkCHKe8Ztk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFouKH/J7T1vXiF4fFyZxOMtZss/Z0xXSZY16cnL3ezAiw2ZN+k
+ YMPlK0UPc/Q5YHktx53I4PW4i7Hw06FpBQXmnEGezViDLoxdL1G5aEw=
+X-Gm-Gg: AZFdTZeOFPMEYpXAvw9lFB1QucUSckyOtF2DNe9ETuY7EGZO/QBukvYMZtslySlLgnd
+ yZcbOyU1Dl3yNSVWoOZgkQgqAMBluo3ZAdYdoZ2/9631u58ZEeaUPbMbFGn3IcMqvh8C4ZYD1ot
+ fsdpl7N95aUOLC06tuLJAT6HZXpHOROwZFjQb1IU1wuYTvl3DDO8+noivNs5Gh3WCG1oc/Pm6q/
+ uqZBsR4IVwyTcxRTWuJChTVTiSD5cFNsjAVRzSQGTVAmaxdEDt+Qn89ZMfpckcDXf2DOOauh1Bj
+ QLZo0YYz7/LkdI1LGrAwXj3tNuNKG+OwiEpcbbYw+mvisF3BNx/sXjAkf0lEwtW3PFoq4x1k419
+ 2d4zbkrJU58tbdKPyKRVGvptfBZtbAKfAD3F9GnHwjfz66vuWhAaHYn4ztzggVMnQRBjj17PYSb
+ KzeiYzPWztu0+WxaHWrxvsvnvaHm8bdASzCgl0pQ3SAqv5tfMwvYRqoNAU51HYBfEYKwb89djq0
+ GgMKgXLE3paYz4SqhtMGfn0vtT4+0TNI3fDYlz7aVRAnWrord0kNJ4yvUYL0sW1sjLWpBHULYtb
+ r3imq4nAQjXxiCCAItBC4aHu99lH6DG3xUSOxJ0OoZGgnIOz3aEA07oYCJ3/4nME+iPWkvvb/Dc
+ y0Zi0Qgv7dnWNqTkH8xPsNoS43AliKcpGbXGmo8M=
+X-Received: by 2002:a05:600c:3b01:b0:4bd:8327:c400 with SMTP id
+ 5b1f17b1804b1-4bdcf895cacmr213496855e9.9.1798241497993; 
+ Fri, 25 Dec 2026 15:31:37 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb104a8f0sm435265315e9.12.2026.12.25.15.31.34
+ 5b1f17b1804b1-4bdb104a8f0sm435265315e9.12.2026.12.25.15.31.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 15:31:35 -0800 (PST)
+ Fri, 25 Dec 2026 15:31:37 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -74,10 +75,12 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org,
  Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH 0/2] drm/msm/dp: support non-aux-bus eDP panels and bridges
-Date: Sat, 26 Dec 2026 00:31:25 +0100
-Message-ID: <20261225233127.23390-1-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 1/2] drm/msm/dp: skip DDC EDID read in HPD path for eDP
+Date: Sat, 26 Dec 2026 00:31:26 +0100
+Message-ID: <20261225233127.23390-2-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261225233127.23390-1-gianfranco.mariotti94@gmail.com>
+References: <20261225233127.23390-1-gianfranco.mariotti94@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -100,33 +103,67 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the MSM DP driver only puts a controller into eDP mode when an
-aux-bus/panel child node is present in Device Tree, and still performs
-an unconditional AUX DDC EDID read in the HPD path even when is_edp is
-set.
+For eDP outputs (is_edp == true), msm_dp_bridge does not set
+DRM_BRIDGE_OP_EDID or DRM_BRIDGE_OP_MODES; panel modes and
+connector->display_info (bpc, bus formats, and panel quirks) come from
+the downstream panel or bridge driver.
 
-On boards that connect a non-aux-bus eDP panel or an eDP-to-LVDS bridge
-(such as nxp-ptn3460) to port@1, the controller is misconfigured as
-external DisplayPort and overwrites the panel/bridge display_info in the
-HPD path.
+Since commit 5bea90ad9743 ("drm/msm/dp: switch to struct drm_edid"),
+msm_dp_display_process_hpd_high() unconditionally calls
+drm_edid_read_ddc() and drm_edid_connector_update(). On eDP-to-LVDS
+bridges without an EDID ROM (or with a generic fallback ROM) this
+clobbers connector->display_info right before msm_dp_display_set_mode()
+reads display_info.bpc, and on aux-bus eDP panels it performs a
+redundant AUX EDID read on every modeset.
 
-Patch 1 skips the HPD DDC EDID read and EDID-based sink request handling
-for eDP outputs.
-Patch 2 checks the downstream DT graph from port@1 during probe (walking
-past transparent DRM_MODE_CONNECTOR_Unknown bridges such as the QMP
-combo PHY drm_aux_bridge) so eDP panels and eDP-to-LVDS bridges without
-an aux-bus node are properly detected as eDP.
+Skip the HPD DDC EDID read, connector update, and EDID-based sink
+request handling when is_edp is set.
 
+Fixes: 5bea90ad9743 ("drm/msm/dp: switch to struct drm_edid")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
+ drivers/gpu/drm/msm/dp/dp_display.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Gianfranco Mariotti (2):
-  drm/msm/dp: skip DDC EDID read in HPD path for eDP
-  drm/msm/dp: support eDP panels and bridges without aux-bus
-
- drivers/gpu/drm/msm/dp/dp_display.c | 159 +++++++++++++++++++++++-----
- 1 file changed, 135 insertions(+), 24 deletions(-)
-
-
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 503808940aba..0fa1bdfc6c59 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -286,14 +286,16 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+ 	if (rc)
+ 		goto end;
+ 
+-	drm_edid = drm_edid_read_ddc(connector, &dp->aux->ddc);
+-	drm_edid_connector_update(connector, drm_edid);
+-
+-	if (!drm_edid) {
+-		DRM_ERROR("panel edid read failed\n");
+-		/* check edid read fail is due to unplug */
+-		if (!msm_dp_aux_is_link_connected(dp->aux))
+-			return -ETIMEDOUT;
++	if (!dp->msm_dp_display.is_edp) {
++		drm_edid = drm_edid_read_ddc(connector, &dp->aux->ddc);
++		drm_edid_connector_update(connector, drm_edid);
++
++		if (!drm_edid) {
++			DRM_ERROR("panel edid read failed\n");
++			/* check edid read fail is due to unplug */
++			if (!msm_dp_aux_is_link_connected(dp->aux))
++				return -ETIMEDOUT;
++		}
+ 	}
+ 
+ 	msm_dp_link_process_request(dp->link);
+@@ -307,7 +309,8 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+ 	dp->msm_dp_display.psr_supported = dp->panel->psr_cap.version && psr_enabled;
+ 
+ 	dp->audio_supported = info->has_audio;
+-	msm_dp_panel_handle_sink_request(dp->panel, drm_edid);
++	if (!dp->msm_dp_display.is_edp)
++		msm_dp_panel_handle_sink_request(dp->panel, drm_edid);
+ 
+ 	/*
+ 	 * set sink to normal operation mode -- D0
 -- 
 2.50.1
+
