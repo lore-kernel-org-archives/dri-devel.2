@@ -2,47 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F0A606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F11F606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J5exCzcA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDKSvWLo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5BFF10F397;
-	Fri, 25 Dec 2026 09:34:43 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5D85510E1E9
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:29:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
- Message-ID; bh=iwGHYoXFgVe57lzaVnyfz17CCq2Q1I3S7kvG3xQUzgs=; b=J
- 5exCzcARNV1KTgTbiznQCiGQm4oD8skBGCcB/gehCNR7P8mAW9+L4PiG7qYWvO63
- mqQEiG/tsdslAM8LPIqf1IErnmTuYEwqztec9PzFDCBfncG1hxP0JJrD1stpNZU3
- hpe4y1xCVc/Dn5eGinWpL++dIR/FK6h5Ru/bpWVt7o=
-Date: Fri, 25 Dec 2026 13:28:17 +0800 (CST)
-From: River <riverzhou2000@163.com>
-To: anandu.e@oss.qualcomm.com, srini@kernel.org, arnd@arndb.de,
- gregkh@linuxfoundation.org, ekansh.gupta@oss.qualcomm.com,
- jorge.ramirez@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: =?GBK?Q?Re:_[PATCH_v4_3/3]_misc:_fastrpc:_fix_context_leak_and_ha?=
- =?GBK?Q?ng_on_signal-interrupted_invoke_=A1=AA_tested_on_SM8250_s2idle?=
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-X-CM-CTRLMSGS: dYhAWm1haWxUcmFja2luZz0xJnRyYWNlS2V5PTA5MDNmNDExNjg1YTRjZjQwZ
- TJhMjY2ZWQyNWJmYTZl
-X-NTES-MT-INF: 0903f411685a4cf40e2a266ed25bfa6e
-X-NTES-SC: AL_Qu2SCv2cuUwi4SOfYekdnEwag+82WMC0vP0i1YFWc8IFhyP89yMlUXJTMmTGzN60DCOOsCCeXyVF7strYbFd0xkQGsthM7N7JsI8Uo1zHg==
-Content-Type: multipart/alternative; 
- boundary="----=_Part_60557_1409119361.1798176497383"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2999D10F39A;
+	Fri, 25 Dec 2026 09:34:44 +0000 (UTC)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D1EA10E3E5
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 08:17:51 +0000 (UTC)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2f77259413aso17911305ad.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 00:17:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798186671; x=1798791471; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=5GTw/H5gF6yL9vf2LKeTqnUCTsGYO0LdqTIYzM4OGMg=;
+ b=xDKSvWLopA+2LvGAzL+6tPep6U0LHgoOgrNFJAAQzHm60t2uMgmw8W5m5dXghBtM+0
+ fbGZMxJkF8LAbzesoI5zXpp/qpVm90vKwoGRXJnkDFjmXxda9eNGhtIKn1eGfeSAIj6c
+ OsmR8xQDzKt6mjpD3T6WMV5OmTsofRd58jqmLjTLbUL50jQVvQkG5e77OGwFQqbyPD49
+ J6CjUBBRVrQX2FQHR0uc6fxwPG/Ltc6/D1/t65R8Yyw7uOrwbQOwe8nvia4hRr4nKA8K
+ ObCupRP9Md9ciVW11zRMYm6MNgeJo/xho0gSQYYFxAv1SzdD096lZ9UaIJSZUZSCyjMC
+ xsaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798186671; x=1798791471;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5GTw/H5gF6yL9vf2LKeTqnUCTsGYO0LdqTIYzM4OGMg=;
+ b=Rmq7rZ2ErufFraPZy1J1cONAjg3ejPOkOYo1Nsj2EfzrIp9pPCLntCCM3gULBYQ7Y2
+ rB9SlKfd9OZ3p8n6llDK+QtCuYnbriWCnfavZn8enSDO3eBo+FH1q3imMs9anNdbjnBv
+ Fr3JMnfg5dbb1zUJ6HnThGO9BRbAYlhTHigtoxxD7fDyFETP/RZGfE1tFiCLXo55MpxQ
+ ktOefTWl+2sUBC6ef5Br2D4bwVFiOVKPctg6LMZF3PyHKflArPX5AFNiPFswXAfyFhYI
+ RadjxM2LmMeCkxaYce4C+2SUzPAy9OdsiA/ss2dM1kSiaJ8Q/4SC76Q8aLDCCOybEBBx
+ 5U1A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGF2/sEzEOLxehkyQ2LHqCXIBCepNKbNxWhrLs2Ua7iRfJ2aRlP7sVMw9YfXseCTkh84F5c0sJ62TE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHFnPuNhxzNdvpl993tc2YgwACI65doB4/xwfquW0vecxPniIC4
+ jEmwfZRc26uEAaYohTGF8mZFpU2fSK99PnVDtjI/pGJ1XR7rHXHmDGVa4+D0DA==
+X-Gm-Gg: AZFdTZdQ16SDY0fvCsNbct7ymRDRYJKNnsoqVOXZNO2plDhfG+Frt+0DTcfCk47Tkge
+ qFAMxmBlYoNW3VtCtDr06iXfBVyHLOf27+UKFcHFhDXZOZhnluyEqa2usffy7MSFGTAIt+ZSJeB
+ 4IwZp+9EuDpOWMM6D6pED399l5a3Uv9J9GM5FrDnEnk6Ml0fLv75IUkFXXLMoqWd9QCRoFzP7Ow
+ v2A2ya8RzNLBp2LwNQ4SEr5d9KB444UGYU9sYApJbYbT+QoTKcIImao8RbZYvPoVgbk5DX6TnPB
+ 5G4Wkh5dH7rocptern9l2U002GrJgkDBesStQFfBuZvt3ZMzeQB+HvbInqLV7YJnBlqGlMdwiRb
+ 2qpeZXZnQia6PlCq0CuGHBofEXhroe+p/W6EAuIchN0i/NR25Tb22Y+gU371YAhX8ckCGFlBLEi
+ DzZX7w8AMRRvoomICMDVidijeuHjvSY/0LxGsLFEIguXTAHaVcSO9W/h8aIs/pbr7pC0OVoABDw
+ Ep/zga2AuRgYIr66j1jJBHXjVrMGpcr6lhaEsSwHORtE1+Z73IPm0P+wWVcE7HrQvYz9Mtys+EX
+ G61OosUcm/Pq7fbxRcXyQp9O9YfVHxNxaLnWLpm42ldS/9y9tC/ajQrWWsoAkws3kM4UOG0Qj+e
+ 6r0vQoJM=
+X-Received: by 2002:a17:90a:d2ce:b0:3bb:758c:9d51 with SMTP id
+ 98e67ed59e1d1-3bbbae9fa73mr8538234a91.6.1798186670703; 
+ Fri, 25 Dec 2026 00:17:50 -0800 (PST)
+Received: from localhost.localdomain ([175.159.215.10])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9afd23eb2sm31356773a91.1.2026.12.25.00.17.48
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 25 Dec 2026 00:17:50 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	siqueira@igalia.com
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amd/display: Avoid lock inversion in HPD RX offload work
+Date: Fri, 25 Dec 2026 16:17:47 +0800
+Message-ID: <20261225081747.36195-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <40ca5e21.3f52.1a2ababdee8.Coremail.riverzhou2000@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: hCgvCgD339Px_i1rvUyKAA--.15956W
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xEiJmst-vGdMQAA3b
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -55,118 +86,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-------=_Part_60557_1409119361.1798176497383
-Content-Type: text/plain; charset=GBK
-Content-Transfer-Encoding: base64
+dm_handle_hpd_rx_offload_work() holds dc_lock while
+force_connector_state() takes hpd_lock. The HPD handler 
+handle_hpd_irq_helper() takes hpd_lock first and dc_lock second, 
+possibily creating an ABBA deadlock when an automated test request 
+changes connector timing and a hotplug event arrives concurrently.
 
-SGkgQW5hbmR1LCBTcmluaXZhcywKCgpJIHRlc3RlZCB0aGlzIG9uIGEgTGVub3ZvIExlZ2lvbiBZ
-NzAwIChUQi05NzA3RiwgU004MjUwKSBydW5uaW5nIExpbnV4IDcuMy4xMCB3aXRoIHRoZSBoZXhh
-Z29ucnBjZC1zZHNwICsgbGlic3NjICsgaWlvLXNlbnNvci1wcm94eSBzdGFjay4KCgpXaXRob3V0
-IDMvMywgZXZlcnkgczJpZGxlIHJlc3VtZSB3aGlsZSB0aGUgc2Vuc29yIGRhZW1vbnMgd2VyZSBy
-dW5uaW5nIHByb2R1Y2VkOgoKCiAgUERNOiBzZXJ2aWNlICdzZW5zb3JfcHJvY2VzcycgY3Jhc2g6
-ICdFWDpzZW5zb3JfcHJvY2VzczoweDE6ZnJwY19kc3A6MHg3MzpQQz0weGIyMDZkMTRjJwogIHFj
-b21fcTZ2NV9wYXMgNWMwMDAwMC5yZW1vdGVwcm9jOiBmYXRhbCBlcnJvciByZWNlaXZlZDogZXJy
-X3FkaS5jOjEwMzg6RVg6c2Vuc29yX3Byb2Nlc3M6Li4uCiAgcmVtb3RlcHJvYyByZW1vdGVwcm9j
-MDogY3Jhc2ggZGV0ZWN0ZWQgaW4gc2xwaTogdHlwZSBmYXRhbCBlcnJvcgoKCmZvbGxvd2VkIGJ5
-IFNMUEkgcmVjb3ZlcnkgYW5kIGEgZmFzdHJwYyByZS1wcm9iZS4gQWZ0ZXIgcmVwZWF0ZWQgY3lj
-bGVzIHRoZSBJT1ZBIGFsbG9jYXRvciB3YXMgY29ycnVwdGVkIChXQVJOSU5HOiBkcml2ZXJzL2lv
-bW11L2lvdmEuYzo2MzIgYXQgaW92YV9tYWdhemluZV9mcmVlX3BmbnMsIHRoZW4gX19hcm1fbHBh
-ZV9tYXAgZHVwbGljYXRlLW1hcHBpbmcgd2FybmluZ3MgYW5kIGF0aDExayBETUEgZmFpbHVyZXMp
-LCBsZWF2aW5nIHRoZSBkaXNwbGF5IGJsYWNrIChOVlQvVERESSByZXNldCkgb3IgaGFuZ2luZyB0
-aGUgZGV2aWNlLiBTdG9wcGluZyBoZXhhZ29ucnBjZC1zZHNwIGFuZCBpaW8tc2Vuc29yLXByb3h5
-IGJlZm9yZSBzdXNwZW5kIGF2b2lkZWQgaXQgY29tcGxldGVseSAoODAvODAgc3VzcGVuZCBjeWNs
-ZXMgY2xlYW4pLgoKCjcuMy4xMCBhbHJlYWR5IGNvbnRhaW5zIDEvMyBhbmQgMi8zIGJ1dCBub3Qg
-My8zLiBXaXRoIDMvMyBhcHBsaWVkIG9uIHRvcCAob25lIG1hbnVhbCBjb250ZXh0IGFkanVzdG1l
-bnQ6IHRoZSBpbnZva2VfaW50ZXJydXB0ZWRfbW1hcHMgbGlzdCB3YXMgYWxyZWFkeSBnb25lIGZy
-b20gbXkgYmFzZSk6CgoKLSBvbmUgczJpZGxlIHJlc3VtZTogMCBzZW5zb3JfcHJvY2VzcyBjcmFz
-aGVzIChwcmV2aW91c2x5IGV4YWN0bHkgb25lIHBlciByZXN1bWUpCi0gODAgZnVydGhlciBzdXNw
-ZW5kIGN5Y2xlcyB3aXRoIGhleGFnb25ycGNkLXNkc3AgKyBpaW8tc2Vuc29yLXByb3h5IGFjdGl2
-ZSBhbmQgbm8gc2xlZXAgaG9vazogc3VjY2Vzcz04MSwgMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVz
-LCAwIGlvdmEgd2FybmluZ3MsIDAgTlZUL1REREkgcmVzZXRzLCAwIGF0aDExayByZXN1bWUgZmFp
-bHVyZXM7IGJvdGggc2VydmljZXMgYWN0aXZlIGFmdGVyd2FyZHMKLSAzMCBtb3JlIGN5Y2xlcyBp
-biBhIGxvZ2dlZC1pbiBHTk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby4KCgpTbyB0
-aGUgc3VzcGVuZCB0YXNrIGZyZWV6ZXIgaW50ZXJydXB0aW5nIHRoZSBmYXN0cnBjIHdhaXQgKHdh
-aXRfZm9yX2NvbXBsZXRpb25faW50ZXJydXB0aWJsZSkgYW5kIHRoZSByZXRyaWVkIHN5c2NhbGwg
-cmUtc2VuZGluZyB0aGUgUlBDIHRvIHRoZSBEU1AgaXMgdGhlIHJvb3QgY2F1c2Ugb2YgdGhlIHBl
-ci1yZXN1bWUgc2Vuc29yX3Byb2Nlc3MgY3Jhc2ggaGVyZS4gVGhlIG5ldyBmbC0+aW50ZXJydXB0
-ZWQgcGFya2luZyBhbmQgbWF0Y2hpbmctaGFuZGxlL3NjIHJldHJ5IHBhdGggZml4ZXMgaXQuCgoK
-UGxlYXNlIGFkZDoKCgpUZXN0ZWQtYnk6IFJpdmVyIFpob3UgPHJpdmVyemhvdTIwMDBAMTYzLmNv
-bT4KCgpJdCB3b3VsZCBhbHNvIGJlIHVzZWZ1bCB0byBtZW50aW9uIHRoZSBzMmlkbGUvZnJlZXpl
-ciBjYXNlIGluIHRoZSBjb21taXQgbWVzc2FnZTogc2FtZSBpbnRlcnJ1cHRlZC13YWl0IHBhdGgs
-IGp1c3QgdHJpZ2dlcmVkIGJ5IHRoZSBzdXNwZW5kIGZyZWV6ZXIgcmF0aGVyIHRoYW4gYSB1c2Vy
-IHNpZ25hbC4KCgpUaGFua3MsClJpdmVyIFpob3U=
-------=_Part_60557_1409119361.1798176497383
-Content-Type: text/html; charset=GBK
-Content-Transfer-Encoding: base64
+Drop dc_lock before forcing the connector off and reacquire it afterward.
+This also avoids holding dc_lock across msleep(100).
 
-PGRpdiBkYXRhLW50ZXM9Im50ZXNfbWFpbF9ib2R5X3Jvb3QiIHN0eWxlPSJsaW5lLWhlaWdodDox
-Ljc7Y29sb3I6IzAwMDAwMDtmb250LXNpemU6MTRweDtmb250LWZhbWlseTpBcmlhbCI+PGRpdiBz
-dHlsZT0ibWFyZ2luOjA7Ij5IaSBBbmFuZHUsIFNyaW5pdmFzLDwvZGl2PjxkaXYgc3R5bGU9Im1h
-cmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+SSB0ZXN0ZWQgdGhpcyBv
-biBhIExlbm92byBMZWdpb24gWTcwMCAoVEItOTcwN0YsIFNNODI1MCkgcnVubmluZyBMaW51eCA3
-LjMuMTAgd2l0aCB0aGUgaGV4YWdvbnJwY2Qtc2RzcCArIGxpYnNzYyArIGlpby1zZW5zb3ItcHJv
-eHkgc3RhY2suPC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOjA7Ij48YnI+PC9kaXY+PGRpdiBzdHls
-ZT0ibWFyZ2luOjA7Ij5XaXRob3V0IDMvMywgZXZlcnkgczJpZGxlIHJlc3VtZSB3aGlsZSB0aGUg
-c2Vuc29yIGRhZW1vbnMgd2VyZSBydW5uaW5nIHByb2R1Y2VkOjwvZGl2PjxkaXYgc3R5bGU9Im1h
-cmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Jm5ic3A7IFBETTogc2Vy
-dmljZSAnc2Vuc29yX3Byb2Nlc3MnIGNyYXNoOiAnRVg6c2Vuc29yX3Byb2Nlc3M6MHgxOmZycGNf
-ZHNwOjB4NzM6UEM9MHhiMjA2ZDE0Yyc8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPiZuYnNw
-OyBxY29tX3E2djVfcGFzIDVjMDAwMDAucmVtb3RlcHJvYzogZmF0YWwgZXJyb3IgcmVjZWl2ZWQ6
-IGVycl9xZGkuYzoxMDM4OkVYOnNlbnNvcl9wcm9jZXNzOi4uLjwvZGl2PjxkaXYgc3R5bGU9Im1h
-cmdpbjowOyI+Jm5ic3A7IHJlbW90ZXByb2MgcmVtb3RlcHJvYzA6IGNyYXNoIGRldGVjdGVkIGlu
-IHNscGk6IHR5cGUgZmF0YWwgZXJyb3I8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48
-L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPmZvbGxvd2VkIGJ5IFNMUEkgcmVjb3ZlcnkgYW5k
-IGEgZmFzdHJwYyByZS1wcm9iZS4gQWZ0ZXIgcmVwZWF0ZWQgY3ljbGVzIHRoZSBJT1ZBIGFsbG9j
-YXRvciB3YXMgY29ycnVwdGVkIChXQVJOSU5HOiBkcml2ZXJzL2lvbW11L2lvdmEuYzo2MzIgYXQg
-aW92YV9tYWdhemluZV9mcmVlX3BmbnMsIHRoZW4gX19hcm1fbHBhZV9tYXAgZHVwbGljYXRlLW1h
-cHBpbmcgd2FybmluZ3MgYW5kIGF0aDExayBETUEgZmFpbHVyZXMpLCBsZWF2aW5nIHRoZSBkaXNw
-bGF5IGJsYWNrIChOVlQvVERESSByZXNldCkgb3IgaGFuZ2luZyB0aGUgZGV2aWNlLiBTdG9wcGlu
-ZyBoZXhhZ29ucnBjZC1zZHNwIGFuZCBpaW8tc2Vuc29yLXByb3h5IGJlZm9yZSBzdXNwZW5kIGF2
-b2lkZWQgaXQgY29tcGxldGVseSAoODAvODAgc3VzcGVuZCBjeWNsZXMgY2xlYW4pLjwvZGl2Pjxk
-aXYgc3R5bGU9Im1hcmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Ny4z
-LjEwIGFscmVhZHkgY29udGFpbnMgMS8zIGFuZCAyLzMgYnV0IG5vdCAzLzMuIFdpdGggMy8zIGFw
-cGxpZWQgb24gdG9wIChvbmUgbWFudWFsIGNvbnRleHQgYWRqdXN0bWVudDogdGhlIGludm9rZV9p
-bnRlcnJ1cHRlZF9tbWFwcyBsaXN0IHdhcyBhbHJlYWR5IGdvbmUgZnJvbSBteSBiYXNlKTo8L2Rp
-dj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsi
-Pi0gb25lIHMyaWRsZSByZXN1bWU6IDAgc2Vuc29yX3Byb2Nlc3MgY3Jhc2hlcyAocHJldmlvdXNs
-eSBleGFjdGx5IG9uZSBwZXIgcmVzdW1lKTwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+LSA4
-MCBmdXJ0aGVyIHN1c3BlbmQgY3ljbGVzIHdpdGggaGV4YWdvbnJwY2Qtc2RzcCArIGlpby1zZW5z
-b3ItcHJveHkgYWN0aXZlIGFuZCBubyBzbGVlcCBob29rOiBzdWNjZXNzPTgxLCAwIHNlbnNvcl9w
-cm9jZXNzIGNyYXNoZXMsIDAgaW92YSB3YXJuaW5ncywgMCBOVlQvVERESSByZXNldHMsIDAgYXRo
-MTFrIHJlc3VtZSBmYWlsdXJlczsgYm90aCBzZXJ2aWNlcyBhY3RpdmUgYWZ0ZXJ3YXJkczwvZGl2
-PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+LSAzMCBtb3JlIGN5Y2xlcyBpbiBhIGxvZ2dlZC1pbiBH
-Tk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby48L2Rpdj48ZGl2IHN0eWxlPSJtYXJn
-aW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPlNvIHRoZSBzdXNwZW5kIHRh
-c2sgZnJlZXplciBpbnRlcnJ1cHRpbmcgdGhlIGZhc3RycGMgd2FpdCAod2FpdF9mb3JfY29tcGxl
-dGlvbl9pbnRlcnJ1cHRpYmxlKSBhbmQgdGhlIHJldHJpZWQgc3lzY2FsbCByZS1zZW5kaW5nIHRo
-ZSBSUEMgdG8gdGhlIERTUCBpcyB0aGUgcm9vdCBjYXVzZSBvZiB0aGUgcGVyLXJlc3VtZSBzZW5z
-b3JfcHJvY2VzcyBjcmFzaCBoZXJlLiBUaGUgbmV3IGZsLSZndDtpbnRlcnJ1cHRlZCBwYXJraW5n
-IGFuZCBtYXRjaGluZy1oYW5kbGUvc2MgcmV0cnkgcGF0aCBmaXhlcyBpdC48L2Rpdj48ZGl2IHN0
-eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPlBsZWFzZSBh
-ZGQ6PC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOjA7Ij48YnI+PC9kaXY+PGRpdiBzdHlsZT0ibWFy
-Z2luOjA7Ij5UZXN0ZWQtYnk6IFJpdmVyIFpob3UgJmx0O3JpdmVyemhvdTIwMDBAMTYzLmNvbSZn
-dDs8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46MDsiPjxicj48L2Rpdj48ZGl2IHN0eWxlPSJtYXJn
-aW46MDsiPkl0IHdvdWxkIGFsc28gYmUgdXNlZnVsIHRvIG1lbnRpb24gdGhlIHMyaWRsZS9mcmVl
-emVyIGNhc2UgaW4gdGhlIGNvbW1pdCBtZXNzYWdlOiBzYW1lIGludGVycnVwdGVkLXdhaXQgcGF0
-aCwganVzdCB0cmlnZ2VyZWQgYnkgdGhlIHN1c3BlbmQgZnJlZXplciByYXRoZXIgdGhhbiBhIHVz
-ZXIgc2lnbmFsLjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+PGJyPjwvZGl2PjxkaXYgc3R5
-bGU9Im1hcmdpbjowOyI+VGhhbmtzLDwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjowOyI+Uml2ZXIg
-WmhvdTwvZGl2PjwvZGl2PjxpbWcgc3R5bGU9IndpZHRoOjFweDtoZWlnaHQ6MXB4IiBzcmM9Imh0
-dHBzOi8vaGVybWVzLm1haWwuMTYzLmNvbS9tdC9pY29uLmdpZj9rZXk9MDkwM2Y0MTE2ODVhNGNm
-NDBlMmEyNjZlZDI1YmZhNmUmYW1wOy0zR1VXaTFNbGFRSVBGaFpMRHIwaiUyQiUyRklkYW9lTDZL
-czR1Mlo3eXRqd2U5akR2b0cwQTJ2aE8zQ0VTaVlTRU92VC1JdlpLU3ZiclFibHhtZmd1cHZMR2xx
-QWdyOThlMnpnWjQ3cUhaZFpCUTJNJTNELWpEZGE2bXhCTzdyOFpyaFkmaWQ9M0dVV2kxTWxhUUlQ
-RmhaTERyMGolMkIlMkZJZGFvZUw2S3M0dTJaN3l0andlOWpEdm9HMEEydmhPM0NFU2lZU0VPdlQm
-cmNwdD1JdlpLU3ZiclFibHhtZmd1cHZMR2xxQWdyOThlMnpnWjQ3cUhaZFpCUTJNJTNEJmk9akRk
-YTZteEJPN3I4WnJoWSI+
+This potential bug was found by an experimental static analyzer 
+for concurrency bugs.
 
-------=_Part_60557_1409119361.1798176497383--
+Fixes: 0618dec49415 ("drm/amd/display: Move HPD and IRQ handler code to amdgpu_dm_irq")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+@@ -1176,10 +1176,15 @@
+ 		dc_link_dp_handle_automated_test(dc_link);
+ 
+ 		if (aconnector->timing_changed) {
+-			/* force connector disconnect and reconnect */
++			/*
++			 * force connector disconnect and reconnect; drop dc_lock as
++			 * the HPD handlers take hpd_lock before dc_lock
++			 */
++			mutex_unlock(&adev->dm.dc_lock);
+ 			force_connector_state(aconnector, DRM_FORCE_OFF);
+ 			msleep(100);
+ 			force_connector_state(aconnector, DRM_FORCE_UNSPECIFIED);
++			mutex_lock(&adev->dm.dc_lock);
+ 		}
+ 
+ 		test_response.bits.ACK = 1;
+-- 
+2.46.0
 
