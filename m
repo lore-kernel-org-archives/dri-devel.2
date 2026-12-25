@@ -2,76 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EF4606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856F6606A31F
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9A7PhB/
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dki5cew1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83BF110F1B5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7422010F15B;
 	Fri, 25 Dec 2026 09:33:29 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C82110E734
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 23:02:54 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bd88ecdb6cso21976405e9.0
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 15:02:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798066973; x=1798671773; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EyzNci7QiGTkyQMuOfTWOROmerdadFiSK3n/QwRUB7k=;
- b=H9A7PhB/epVRSNA9XoiU1JEHwQeVcq/XXtbef/5MAei6kQ6+tJbjBBaRjId0KfEoDR
- GL0Ecve0GaG1hCmWfRyuKHfjWpx3HDI/G1arwAYiBm8RfxiU0JHylZcWcPHrfvwIx/3l
- IhWARsYNZgjwsaTCQMrxYOZ9V3Tvuf6o64E0VwGLHTYUmPhCwGIy7q/yFT93R4sJu72k
- QIbbstJ0reeCH4EHJX1XP4clYidnQaPdPeVsWFX/C2ExMKIqhXGOI3yDVpY4B4Fp40Sf
- IrTIr7jlIPVILWUZjwFaUXoQj/YAWd8pRZv5ZBPDCuIwouZAVvVDFVbj1KyN5AzK5lK5
- lCqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798066973; x=1798671773;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=EyzNci7QiGTkyQMuOfTWOROmerdadFiSK3n/QwRUB7k=;
- b=nd0AonF2rDpGo0YIqS6t3gAUgQtUJUnsnP/yRW/iG13CSd7NUkxTF0iBEIDPlh/qAl
- yuIy06LrSi1dAJT+xHXl6YTDKtyIi24L8eJ7tYzQUNmoT4ZYfu/C+x9xLCR4GdZVZrS1
- 6+vTKIVWgrx/9cFPkwxKtldSdwBcn+pDWPVEXj0TJvEeO9Aylj5u/3CiqaMHRolPLBAb
- jazulI1rUI2WZcv6a+AL+hWPZ2DYX7oGiLZcnQRL1qI2v5OcOGYNsWpVDlhqiJFhMkou
- 9Ah1eICreFx/caKnBEV/CmxqL/gVtqQask+qmtT13P7FJ0NkZr0iq7N6X7gHSShxlqxL
- o9pg==
-X-Forwarded-Encrypted: i=1;
- AL+hErH1TnSHA51R1emBNej3KIOWBnNIP7oUZ7WSMkpHhV969U18WkVJTX7Lm0nL838rdu9rTeKt6sdwl7I=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFUum2m1SlAyzBBr1XyuM2Q1HZikzVJGeiCBTb3B+XLbIXr164/
- 2zyJpXtl4R35A2GHTCa1jRCa1IZeGe50WkpFpT3Pg9vSqezpe6T4+225
-X-Gm-Gg: AZFdTZd4b/DZv+Du3xyVyYov1eD0gvx9pbC6NnJemInY4EoVlGfNdxw01NUivj7I5h2
- /rdXXgTp2rD94c77xENYgiIkr35xdSUjar43gMR5N4udjSzR+s5hME2BSe+zNYthb8PVL4O31k9
- Ro+xotb/meaXMZM7wupU/6rqG5PjINMPBDb9Ir7pKDCxF5eisU4Chxe8ddNdiF9w1K55cC2sWBp
- GSQmf76u39Qk1NPVujz2qXI6bHzAg9QRv6MxjZNqFCZkxxa0Gd37U/jQKnCAJe9hAXZCKyZK8Pz
- joBImU8v3VTZ/beUQgxgGvVgeAnlQOI01vXe/NBPaKjktxUb4jzund1X0de9uSOM6y8wzOC+cVk
- DNjLG5krzK980GF3us1M/r5H3ZO4E/F06aB4pm76Ox+h/M3GUboZxWeayiHEE6CxAMcQV9Dny0o
- 6BX0yW9Lbq3/14gb2FO8NA6gXQrr/DWLZR9lZgHVRdHNYMulOy2+ooCDhz9Ma58/kjUABXcmCLH
- tEhQ+ZaDK8+WMFA5vk52BCtTI02Hd3Sd2cyfp0CE93Ywbx9IXSOPGOkHOdcofl9IGyYGiTghmWf
- 8Gu6BLjhMAflDU98Gg9QQ+rUBwJrcKmiqV6G5M3t9YDprIFPOF6FRbRljcoQ/ELy4inionSUrbl
- S52llF1X4/yZFErn9oJI4LOnC43E7ZBfn4NEhJBlQRmJd7PvFcOLm5f3Pt0oXBTUgkOhhzuTIxQ
- 7gkaxnSm7o2h025Lez1Ry2ilIaS+vaJnPyOTXXwbfYglE/L1jIFEXBh9AW3xZ7IVJNh+wE1LJFY
- Aq4lBJKdb9hfPaZWZi5Jluim8vga1k7wqCJ
-X-Received: by 2002:a05:600c:c0c6:b0:4bd:d50c:4588 with SMTP id
- 5b1f17b1804b1-4bdd50c4597mr85826235e9.28.1798066972573; 
- Wed, 23 Dec 2026 15:02:52 -0800 (PST)
-Received: from [127.0.1.1] (156-17.hsh01.cust.lightningfibre.net.uk.
- [212.221.156.17]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2e934bsm390836975e9.3.2026.12.23.15.02.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 15:02:52 -0800 (PST)
-From: Sheridan Hutchinson <sheridan.ph.hutchinson@gmail.com>
-To: rodrigo.vivi@intel.com,
-	uma.shankar@intel.com
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, ville.syrjala@linux.intel.com
-Subject: [RFC PATCH] drm/i915/dp: Use an exact link M/N for the dotclock
-Date: Wed, 23 Dec 2026 23:02:51 +0000
-Message-ID: <20261223230251.259-1-sheridan.ph.hutchinson@gmail.com>
-X-Mailer: git-send-email 2.47.3
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D34E10E231
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:46:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1798163218; bh=+pyxBXB2TGr6IsBncgmQbqAFMO7jHRkHdYIEKFM+34s=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=dki5cew1rjqYgMR0qhYA/2scHxJ75oyW2V9k6IVyqH8/Uc3xXYTTtm7b0QHCo/7XE
+ l7/rFpwmkQ5wSgyteKUH7qYygKA+GFKHa39fbY00Q2Ai0fHHhC01NvE+f9l5dyZjkK
+ qv3wB3sVHdUfIltxdCwTnsDfViQG7AN8JBridFPY=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
+X-QQ-mid: xmsmtpt1798163213t76ushxl2
+Message-ID: <tencent_E9B7060CFB722A4BD767A1F6368F2DFDAC07@qq.com>
+X-QQ-XMAILINFO: NQQUvflVuqBOOVA3w/wzDGBgeKzzh2HelXd+J288+zLsSKHukDmcyo5dSwTzfj
+ WqHmHmJqKRXMfHgEOTfpXCXtwwB8Dcmro/6SPKaRUPVWaifpklBFJTnVUDTH1xqvMZvwWdLOBOS2
+ aDcls65DavKjaNNzYh/anEFjzU7yPV68dFthWiwYm7/UODt+ccVOA3UtFdi7jIRXHRu3bOJD7u2F
+ unM1VXKOCNuMa1tcEw6Q1ZjVa06TTPZYRsIlst2dXxkb5WiWbNQWYGuxfHPf0hMdirEKw7RSTz9o
+ F53cZEjhIZO3t6/HCc/e8Tbo5KeTOXQ1Vkps2uMkV/ZFCWZaC+CergaUZaxWOK/Y04XBEDpOrkVq
+ Xy9NTU9qL8dNduJwJ8RWoHGT3WG2fPt5OjvhLBCPL/+267P/s63r+1Ec4j4Fzrt3tt3fzM6GlfcA
+ 62sccdwYGGSKffrFEIZmxB3dP5rCCSb9IVOth7QiYHmw/etDNI/j4Elz7VkbX/19bSwaJocZhwvO
+ uSj1NTpy6ECuts1rpPfprOoNJ5QOc+hH/QiaDTkj8ZbbtvPw6AhgYeBb+XtNtrzca61KBgW0IPKH
+ mmtnRAXl+66MEuj3GrY09zUVQ6C+4p9FlBzoE8TK+0NGngGIsMnB84jbk2EHxaNHPw33Fru8t5nv
+ AeyGU08ZgDgsZCRnV0m82BiQg2GvNSnJFGPGmXCuU48vw3pjmxUzheTchVTrWyO8npgbYOUbuw3e
+ hZBqrCL07Nv2hp2T2tXNnMHdby9MYypcyaDdokZzpoWHwe/nmU2aEQUx1wBqaSBpwBQYfDymVkNJ
+ 9IG1rw4aKy2oyKGoAiN/vN4KfyEtRdZGoHUKzjJOG4hxr33c1Sl6WRLVjAdoQhzPKCxxL9qUOhq2
+ 9+yT/jW9x/tkREKiG0oWFgXvUrmAODB/eouj8ZB0qY1dnJSNfHWdcaTLQDLhSOj0/zuO52c4euzP
+ QLj7nvxMXrGd3KVEb8indIzUMQamb3rgOogQDao5xSqNInPGd9870XeINN1yUuTBXbqZsOJ6en6t
+ tzY71tgCGu+duaePkbl+4tDRIGAfm51EhuuKbXGsLLLn1q0jHNvmI0y1M2G8hLjIpuwZ7GlBaKIm
+ W906zGgBQWmWzo2jc5IVskjPk+OzWYaxzwU1C3ZvMijGnz74XLffgssgDHEMALl0aiURtsb/2CTZ
+ bK9e+KuiTw4R7FhxC2TAa0/NCA
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
+ brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
+ dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 173039613@qq.com
+Subject: [PATCH v2 3/6] gpio: waveshare-dsi: Add support for the Freenove
+ panel MCU
+Date: Fri, 25 Dec 2026 09:46:25 +0800
+X-OQ-MSGID: <20261225014629.197-3-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -90,200 +75,279 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dotclock of a DP output is the link symbol clock times link M/N. N is
-fixed at 0x80000 and M is rounded down, which leaves the dotclock up to
-several ppm off, depending on the mode and the link rate. The modes with a
-1000/1001 refresh rate also have their clock rounded to 1 kHz beforehand,
-e.g. 74176 kHz instead of 74175.824 kHz.
+The Freenove FNK0118C panel MCU uses the Waveshare register map, but its
+I2C slave only handles a write after the STOP condition, from its main
+loop, so back-to-back transfers can be lost. The vendor protocol
+specification requires at least 1 ms between transfers. It also does not
+support repeated-start reads.
 
-The clock that times HDA audio does not have that error, so audio and
-video drift apart for as long as a stream plays. Measured on Tiger Lake
-with a Parade PS185 DP to HDMI converter, with PIPE_FRMTMSTMP and the HDA
-wall clock counter both read against the TSC:
+Add per-compatible match data. Serialise all register writes and delay
+after each one when required, and only read the identification registers
+on controllers that support combined transfers. Mark all registers of
+the Freenove MCU as unreadable, so that regmap debugfs does not issue
+such reads either. Add an I2C ID table to keep devices created through
+sysfs working. Behaviour for waveshare,dsi-touch-gpio is unchanged.
 
-  mode                  dotclock error  audio after 2 hours
-  1920x1080 23.976 Hz   +1.64 ppm       12 ms behind video
-  3840x2160 23.976 Hz   -1.14 ppm        8 ms ahead of video
-  1920x1080 50 Hz       -1.38 ppm       10 ms ahead of video
-
-The error of the audio clock was 0.01 ppm or less. The drift was first
-seen, and matches, in a media player that logs its A/V sync.
-
-Use the largest N up to 0x80000 for which M/N is exact, and derive the
-1000/1001 rates from the CTA-861 clock that they come from. Keep the fixed
-N where there is no such value. With this the error is within 0.01 ppm in
-all three modes above.
-
-The driver announces synchronous clock mode in the MSA, where the sink is
-to take M/N as sent. Not all of them cope with every value, though:
-
- - The Analogix 7737 converter fails at HBR2 with an N above 0x80000, see
-   commit 9a86cda07af2 ("drm/i915/dp: reduce link M/N parameters"). N never
-   gets larger than that here.
- - That commit changed M/N for all sinks and regressed some, see commit
-   b31e85eda38c ("drm/i915: Detect USB-C specific dongles before reducing M
-   and N"). Sinks with DP_DPCD_QUIRK_CONSTANT_N keep the fixed N.
- - An LG eDP panel goes black with any other N, see commit e884818cc0ed
-   ("drm: add LG eDP panel to quirk database"). eDP keeps the fixed N. That
-   also keeps M/N as the BIOS programs it, for fastboot.
-
-FDI, MST and 128b/132b links are not changed either.
-
-intel_dotclock_calculate() rounds up to make up for the truncated M. Round
-to the closest kHz when N is not the fixed one, so that the clock of the
-mode is still what gets read back.
-
-The problem was tracked down, and the patch and this message were written
-and tested, with the help of an AI assistant (Claude by Anthropic).
-
-Signed-off-by: Sheridan Hutchinson <sheridan.ph.hutchinson@gmail.com>
+Signed-off-by: Zhentao Lin <173039613@qq.com>
 ---
+ drivers/gpio/Kconfig              |   4 +-
+ drivers/gpio/gpio-waveshare-dsi.c | 129 ++++++++++++++++++++++++------
+ 2 files changed, 108 insertions(+), 25 deletions(-)
 
-Notes:
-    This is an RFC because N was fixed on purpose, in commit c46af5621adc
-    ("drm/i915: Use a fixed N value always"), and I can only test with one
-    converter. Would you take something like this, or is it better limited
-    further, e.g. to branch devices with an HDMI port or to modes with audio?
-    
-    Known downside: an external output that the BIOS has lit up now has a
-    different M/N than the driver computes, so taking it over needs a full
-    modeset instead of a fastset.
-    
-    Tested on a NUC 11 (i5-1145G7, PS185) with 7.4-rc4 plus the patches of the
-    LibreELEC based distribution that it runs. The code of this patch was the
-    same there. Build tested on drm-tip, i915 on x86_64 and i386, xe on
-    x86_64. A test in userspace that runs these functions over 18 TV modes and
-    9 link rates finds M/N exact in all of them.
-
- drivers/gpu/drm/i915/display/intel_display.c | 12 ++++-
- drivers/gpu/drm/i915/display/intel_display.h |  4 ++
- drivers/gpu/drm/i915/display/intel_dp.c      | 47 ++++++++++++++++++++
- 3 files changed, 62 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 2c61f4277..72d8bb7e9 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -2639,7 +2639,7 @@ void intel_display_compute_link_m_n(u32 *link_m, u32 *link_n,
- {
- 	compute_m_n(link_m, link_n,
- 		    pixel_clock, link_symbol_clock,
--		    0x80000);
-+		    INTEL_LINK_N);
- }
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 221f48e6c..b36eb19b9 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -883,8 +883,8 @@ config GPIO_WAVESHARE_DSI_TOUCH
+ 	select REGMAP_I2C
+ 	help
+ 	  Enable support for the GPIO and PWM controller found on Waveshare DSI
+-	  TOUCH panel kits. It provides GPIOs (used for regulator control and
+-          resets) and backlight support.
++	  TOUCH panel kits and on the Freenove FNK0118C panel. It provides GPIOs
++	  (used for regulator control and resets) and backlight support.
  
- void
-@@ -4290,6 +4290,16 @@ int intel_dotclock_calculate(int link_freq,
- 	if (!m_n->link_n)
- 		return 0;
- 
-+	/*
-+	 * With INTEL_LINK_N, which the BIOS uses too, link M was rounded
-+	 * down, so round up here. Any other N should be one from
-+	 * intel_dp_compute_exact_link_m_n(). Only the 1000/1001 rates then
-+	 * have a fraction, which the mode rounds to the closest kHz.
-+	 */
-+	if (m_n->link_n != INTEL_LINK_N)
-+		return DIV_ROUND_CLOSEST_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
-+					     m_n->link_n * intel_dp_link_symbol_size(link_freq));
-+
- 	return DIV_ROUND_UP_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
- 				m_n->link_n * intel_dp_link_symbol_size(link_freq));
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
-index fbba7b9b4..d5164ef3e 100644
---- a/drivers/gpu/drm/i915/display/intel_display.h
-+++ b/drivers/gpu/drm/i915/display/intel_display.h
-@@ -517,6 +517,10 @@ bool assert_port_valid(struct intel_display *display, enum port port);
- 
- bool intel_scanout_needs_vtd_wa(struct intel_display *display);
- int intel_crtc_num_joined_pipes(const struct intel_crtc_state *crtc_state);
-+
-+/* Link N of all DP outputs, unless intel_dp_compute_exact_link_m_n() finds a better one. */
-+#define INTEL_LINK_N	0x80000
-+
- void intel_display_compute_link_m_n(u32 *link_m, u32 *link_n,
- 				    int pixel_clock, int link_symbol_clock);
- bool intel_display_can_bypass_m_n_limit(struct intel_display *display,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index a4c70a813..80e5cb6a1 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -26,6 +26,7 @@
+ config GPIO_WCD934X
+ 	tristate "Qualcomm WCD9340/WCD9341 GPIO controller driver"
+diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-waveshare-dsi.c
+index bf7fbcc95..781f4b38c 100644
+--- a/drivers/gpio/gpio-waveshare-dsi.c
++++ b/drivers/gpio/gpio-waveshare-dsi.c
+@@ -5,9 +5,11 @@
   */
  
- #include <linux/export.h>
-+#include <linux/gcd.h>
- #include <linux/i2c.h>
- #include <linux/iopoll.h>
- #include <linux/log2.h>
-@@ -3566,6 +3567,49 @@ static bool intel_dp_has_audio(struct intel_encoder *encoder,
- 		return intel_conn_state->force_audio == HDMI_AUDIO_ON;
+ #include <linux/backlight.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/fb.h>
+ #include <linux/gpio/driver.h>
++#include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/regmap.h>
+@@ -31,10 +33,18 @@ enum {
+ 
+ #define NUM_GPIO 16
+ 
++struct waveshare_gpio_info {
++	const struct regmap_config *regmap_config;
++	bool read_id;
++	unsigned int xfer_delay_us;
++};
++
+ struct waveshare_gpio {
+ 	struct mutex dir_lock;
+ 	struct mutex pwr_lock;
++	struct mutex xfer_lock;		/* serialises register writes */
+ 	struct regmap *regmap;
++	const struct waveshare_gpio_info *info;
+ 	u16 poweron_state;
+ 
+ 	struct gpio_chip gc;
+@@ -46,6 +56,23 @@ static const struct regmap_config waveshare_gpio_regmap_config = {
+ 	.max_register = REG_VERSION,
+ };
+ 
++static const struct regmap_range freenove_fnk0118c_no_rd_ranges[] = {
++	regmap_reg_range(0, REG_VERSION),
++};
++
++static const struct regmap_access_table freenove_fnk0118c_rd_table = {
++	.no_ranges = freenove_fnk0118c_no_rd_ranges,
++	.n_no_ranges = ARRAY_SIZE(freenove_fnk0118c_no_rd_ranges),
++};
++
++/* Keeps debugfs from issuing repeated-start reads */
++static const struct regmap_config freenove_fnk0118c_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = REG_VERSION,
++	.rd_table = &freenove_fnk0118c_rd_table,
++};
++
+ static int waveshare_gpio_get(struct waveshare_gpio *state, unsigned int offset)
+ {
+ 	u16 pwr_state;
+@@ -56,6 +83,20 @@ static int waveshare_gpio_get(struct waveshare_gpio *state, unsigned int offset)
+ 	return !!pwr_state;
  }
  
-+/*
-+ * INTEL_LINK_N with a truncated M leaves the dotclock several ppm off, while
-+ * the audio sample clock is exact. Audio and video then drift apart for as
-+ * long as the stream plays. Find an M/N that gives the exact dotclock instead.
-+ */
-+static void intel_dp_compute_exact_link_m_n(struct intel_dp *intel_dp,
-+					    int pixel_clock, int link_symbol_clock,
-+					    struct intel_link_m_n *m_n)
++static int waveshare_gpio_write(struct waveshare_gpio *state, unsigned int reg,
++				unsigned int val)
 +{
-+	u32 m = pixel_clock, n = link_symbol_clock;
-+	u32 clock, div;
++	int err;
 +
-+	/*
-+	 * eDP panels gain nothing from this, should keep the M/N of the BIOS
-+	 * for fastboot, and at least one goes black with any other N.
-+	 */
-+	if (intel_dp_is_edp(intel_dp) ||
-+	    drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_CONSTANT_N))
-+		return;
++	guard(mutex)(&state->xfer_lock);
 +
-+	/*
-+	 * The mode has the dotclocks of the 1000/1001 rates rounded to 1 kHz.
-+	 * Start from the CTA-861 dotclock that they derive from.
-+	 */
-+	clock = DIV_ROUND_CLOSEST_ULL(mul_u32_u32(pixel_clock, 1001), 1000);
-+	if (clock % 74250 == 0 && clock <= U32_MAX / 1000 &&
-+	    DIV_ROUND_CLOSEST(clock * 1000, 1001) == pixel_clock) {
-+		m = clock * 1000;
-+		n = link_symbol_clock * 1001;
-+	}
++	err = regmap_write(state->regmap, reg, val);
++	if (state->info->xfer_delay_us)
++		fsleep(state->info->xfer_delay_us);
 +
-+	div = gcd(m, n);
-+	m /= div;
-+	n /= div;
-+
-+	/* Some converters fail with a larger N. */
-+	if (n > INTEL_LINK_N)
-+		return;
-+
-+	m_n->link_m = m * (INTEL_LINK_N / n);
-+	m_n->link_n = n * (INTEL_LINK_N / n);
++	return err;
 +}
 +
- static int
- intel_dp_compute_output_format(struct intel_atomic_state *state,
- 			       struct intel_encoder *encoder,
-@@ -3871,6 +3915,9 @@ intel_dp_compute_config(struct intel_atomic_state *state,
- 				       pipe_config->port_clock,
- 				       intel_dp_bw_fec_overhead(pipe_config->fec_enable),
- 				       &pipe_config->dp_m_n);
-+		intel_dp_compute_exact_link_m_n(intel_dp, adjusted_mode->crtc_clock,
-+						intel_dp_link_symbol_clock(pipe_config->port_clock),
-+						&pipe_config->dp_m_n);
+ static int waveshare_gpio_set(struct waveshare_gpio *state, unsigned int offset, int value)
+ {
+ 	u16 last_val;
+@@ -71,9 +112,9 @@ static int waveshare_gpio_set(struct waveshare_gpio *state, unsigned int offset,
  
- 		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
- 	}
-
-base-commit: 0b89fc9f83f8fadce1bf8f4211239ef280d39a68
+ 	state->poweron_state = last_val;
+ 
+-	err = regmap_write(state->regmap, REG_TP, last_val >> 8);
++	err = waveshare_gpio_write(state, REG_TP, last_val >> 8);
+ 	if (!err)
+-		err = regmap_write(state->regmap, REG_LCD, last_val & 0xff);
++		err = waveshare_gpio_write(state, REG_LCD, last_val & 0xff);
+ 
+ 	return err;
+ }
+@@ -104,13 +145,39 @@ static int waveshare_gpio_update_status(struct backlight_device *bl)
+ 
+ 	waveshare_gpio_set(state, GPIO_BL_ENABLE, brightness);
+ 
+-	return regmap_write(state->regmap, REG_PWM, brightness);
++	return waveshare_gpio_write(state, REG_PWM, brightness);
+ }
+ 
+ static const struct backlight_ops waveshare_gpio_bl = {
+ 	.update_status = waveshare_gpio_update_status,
+ };
+ 
++static int waveshare_gpio_read_id(struct device *dev, struct regmap *regmap)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(regmap, REG_ID, &data);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read register\n");
++
++	dev_dbg(dev, "waveshare panel hw id = 0x%x\n", data);
++
++	ret = regmap_read(regmap, REG_SIZE, &data);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read register\n");
++
++	dev_dbg(dev, "waveshare panel size = %d\n", data);
++
++	ret = regmap_read(regmap, REG_VERSION, &data);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read register\n");
++
++	dev_dbg(dev, "waveshare panel mcu version = 0x%x\n", data);
++
++	return 0;
++}
++
+ static int waveshare_gpio_probe(struct i2c_client *i2c)
+ {
+ 	struct backlight_properties props = {};
+@@ -118,13 +185,16 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
+ 	struct device *dev = &i2c->dev;
+ 	struct backlight_device *bl;
+ 	struct regmap *regmap;
+-	unsigned int data;
+ 	int ret;
+ 
+ 	state = devm_kzalloc_obj(dev, *state);
+ 	if (!state)
+ 		return -ENOMEM;
+ 
++	state->info = i2c_get_match_data(i2c);
++	if (!state->info)
++		return -ENODEV;
++
+ 	ret = devm_mutex_init(dev, &state->dir_lock);
+ 	if (ret)
+ 		return ret;
+@@ -133,30 +203,22 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return ret;
+ 
+-	regmap = devm_regmap_init_i2c(i2c, &waveshare_gpio_regmap_config);
++	ret = devm_mutex_init(dev, &state->xfer_lock);
++	if (ret)
++		return ret;
++
++	regmap = devm_regmap_init_i2c(i2c, state->info->regmap_config);
+ 	if (IS_ERR(regmap))
+ 		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to allocate register map\n");
+ 
+ 	state->regmap = regmap;
+ 	i2c_set_clientdata(i2c, state);
+ 
+-	ret = regmap_read(regmap, REG_ID, &data);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Failed to read register\n");
+-
+-	dev_dbg(dev, "waveshare panel hw id = 0x%x\n", data);
+-
+-	ret = regmap_read(regmap, REG_SIZE, &data);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Failed to read register\n");
+-
+-	dev_dbg(dev, "waveshare panel size = %d\n", data);
+-
+-	ret = regmap_read(regmap, REG_VERSION, &data);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Failed to read register\n");
+-
+-	dev_dbg(dev, "waveshare panel mcu version = 0x%x\n", data);
++	if (state->info->read_id) {
++		ret = waveshare_gpio_read_id(dev, regmap);
++		if (ret)
++			return ret;
++	}
+ 
+ 	ret = waveshare_gpio_set(state, GPIO_TS_RESET, 1);
+ 	if (ret)
+@@ -188,18 +250,39 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
+ 	return PTR_ERR_OR_ZERO(bl);
+ }
+ 
++/* The Freenove MCU rejects repeated-start reads and needs >= 1 ms between transfers */
++static const struct waveshare_gpio_info freenove_fnk0118c_info = {
++	.regmap_config = &freenove_fnk0118c_regmap_config,
++	.xfer_delay_us = 1000,
++};
++
++static const struct waveshare_gpio_info waveshare_dsi_touch_info = {
++	.regmap_config = &waveshare_gpio_regmap_config,
++	.read_id = true,
++};
++
+ static const struct of_device_id waveshare_gpio_dt_ids[] = {
+-	{ .compatible = "waveshare,dsi-touch-gpio" },
++	{ .compatible = "freenove,fnk0118c", .data = &freenove_fnk0118c_info },
++	{ .compatible = "waveshare,dsi-touch-gpio", .data = &waveshare_dsi_touch_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, waveshare_gpio_dt_ids);
+ 
++/* For devices created without firmware description, e.g. through sysfs */
++static const struct i2c_device_id waveshare_gpio_i2c_ids[] = {
++	{ .name = "fnk0118c", .driver_data = (kernel_ulong_t)&freenove_fnk0118c_info },
++	{ .name = "dsi-touch-gpio", .driver_data = (kernel_ulong_t)&waveshare_dsi_touch_info },
++	{}
++};
++MODULE_DEVICE_TABLE(i2c, waveshare_gpio_i2c_ids);
++
+ static struct i2c_driver waveshare_gpio_regulator_driver = {
+ 	.driver = {
+ 		.name = "waveshare-regulator",
+ 		.of_match_table = of_match_ptr(waveshare_gpio_dt_ids),
+ 	},
+ 	.probe = waveshare_gpio_probe,
++	.id_table = waveshare_gpio_i2c_ids,
+ };
+ 
+ module_i2c_driver(waveshare_gpio_regulator_driver);
 -- 
-2.47.3
+2.56.1.windows.1
+
 
