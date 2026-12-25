@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D3F606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E33606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bR/Ru1bS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kviLkieH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4EA0B10E8C9;
-	Fri, 25 Dec 2026 23:42:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DC5310E8C9
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:42:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F51B10E8CA;
+	Fri, 25 Dec 2026 23:44:11 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A39310E8CA
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:44:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 52FF7406B6;
- Fri, 25 Dec 2026 23:42:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151F81F000D9;
- Fri, 25 Dec 2026 23:42:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C768560CBF;
+ Fri, 25 Dec 2026 23:44:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61BFA1F000D9;
+ Fri, 25 Dec 2026 23:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798242137;
- bh=BlGKNop3c7cLaYPSFVBmdbn+aNiiT8Zt/PV7BBFodPk=;
+ s=k20260515; t=1798242243;
+ bh=XOvXcJ8MKl42XVJvd/RZjU/qhkOVAnjAEyBzJOjgIC4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bR/Ru1bSSjYs/D0uQLEQ9JbHuISDm3fh8f4/4YDJue6dwrFZ8kMHlyyovBpB1KGnj
- aViLDWugLISxh8YwvB0fcJrFy29hLMad5HcfST5gbHh+BZXyWW/wjS18vVce0q0a7c
- durdQi1B9tQ72VWDHkrHLiV2HZ/308X+TzH9QmQytdBcFwbdrRL2vd76GPPRWdzK7l
- Xum292lkQbOpmzqcNyXq+geGWDKAQ/odzxxtdgLcYjRRftwBMDt5TpcoyGZswOh3yR
- nYq4OS/XWEwiFnu3sMD2ArgoOS94OiED9rn1r1h/smJNzYN8uZx/XQOeMPkCb6m+VZ
- hyOKdI81fydFw==
-Message-ID: <sashiko-outbox-288528@kernel.org>
+ b=kviLkieH3ZuLoShy+438KMXyrJmbMGmi4lVAKF8Mlmsv6c05WQyGg1oofQrzoqTT+
+ wok32YdyfGNRSaD7m3cD0bRwEkbhfEIyQ65kIcTkV6+d6vvby2/6IbUec7ozg3Dab5
+ WHoaI5n8P59rUBKkSxuojEzvI1//zkEzLax/YCob1UzSrbYHBbaS2jZNuoJAKbpelb
+ QFs6IguRjZo16kfHuY1vgJmAbd3rddvHrOoQHay9lE7MONLoemVrTwQwM0k8wufbXl
+ Er5NViXYS66jnz4bjFlQF1rexnDTLVP40KzSoYVt2tZW+2TNNoRbfinjiwLK6LSrmP
+ fj7slctfi6ofw==
+Message-ID: <sashiko-outbox-288530@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/6] drm/msm/dp: re-read EDID on demand in get_modes
- when blob is missing
+Subject: Re: [PATCH v4 3/6] drm/msm/dp: keep PHY initialized while plugged
+ across link unprepare
 To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225232936.23323-5-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261225232936.23323-4-gianfranco.mariotti94@gmail.com>
 References: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
- <20261225232936.23323-5-gianfranco.mariotti94@gmail.com>
+ <20261225232936.23323-4-gianfranco.mariotti94@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 23:42:16 +0000
+Date: Fri, 25 Dec 2026 23:44:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,143 +53,156 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/msm/dp: msm_dp_display_get_modes() can clear
-  audio_supported while active
-- [Medium] drm/msm/dp: data race on audio_supported between get_modes
-  and audio disable
-- [Low] drm/msm/dp: msm_dp_display_get_modes() reads private
-  connector->edid_blob_ptr
-- [Low] drm/msm/dp: unlocked read and TOCTOU on connector->force in HPD
-  handler
+- [Medium] drm/msm/dp: unlocked PHY and plugged access in runtime PM
+  callbacks
+- [Low] drm/msm/dp: Fixes trailer cites code-move commit 1bda647ce61b
 --
 
-commit ec6276b20b9381c8f6034c5ec1de30084e19b0dc
+commit 38c519314c4c41b5647a759676fed654a9de4374
 Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-drm/msm/dp: re-read EDID on demand in get_modes when blob is missing
-
-This commit re-reads the EDID in msm_dp_display_get_modes() when a sink
-is plugged in and connector->edid_blob_ptr is NULL, and suppresses the
-EDID read failure log in msm_dp_display_process_hpd_high() when
-connector->force is DRM_FORCE_OFF.
-
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index fdaf91bcfbc94..3f8fca1bb2742 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -290,7 +290,8 @@ static int msm_dp_display_process_hpd_high(struct msm=
-_dp_display_private *dp)
->  	drm_edid_connector_update(connector, drm_edid);
-> =20
->  	if (!drm_edid) {
-> -		DRM_ERROR("panel edid read failed\n");
-> +		if (connector->force !=3D DRM_FORCE_OFF)
-> +			DRM_ERROR("panel edid read failed\n");
+> drm/msm/dp: keep PHY initialized while plugged across link unprepare
+>
+> When a DisplayPort output is disabled while the monitor stays plugged in
+> (such as DPMS off), msm_dp_display_unprepare() calls
+> msm_dp_display_host_phy_exit() whenever sink_count !=3D 0. That leaves the
+> PHY uninitialized while dp->plugged and AUX transfers remain enabled, so
+> subsequent AUX reads from IRQ_HPD or connector detection time out. On
+> the sink_count =3D=3D 0 path, msm_dp_ctrl_reinit_phy() and
+> msm_dp_ctrl_deinitialize_mainlink() also skipped msm_dp_ctrl_phy_reset(),
+> causing spurious DP_INTR_PLL_UNLOCKED interrupts.
+>
+> Coordinate PHY lifecycle with link_ready under dp->plugged_lock:
+> - In msm_dp_display_unprepare() and on stream-prepare failure, replace
+>   the sink_count split and msm_dp_ctrl_reinit_phy() with a full
+>   host_phy_exit() + host_phy_init() cycle whenever dp->plugged or is_edp
+>   is set, and pulse msm_dp_ctrl_phy_exit()/init() in
+>   msm_dp_ctrl_deinitialize_mainlink().
+> - In msm_dp_hpd_unplug_handle(), only exit the PHY when !link_ready and
+>   !is_edp, and keep PHY init/exit balanced across runtime PM suspend and
+>   resume.
+> - Unwind phy_power_on() (and re-init the PHY so AUX stays powered) if
+>   enabling mainlink clocks fails, and gate mainlink teardown on
+>   ctrl->link_clks_on.
+>
+> Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
+> Fixes: 1bda647ce61b ("drm/msm/dp: move link-level teardown from display_d=
+isable to display_unprepare")
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
 [Severity: Low]
-Is this read of connector->force safe without dev->mode_config.mutex?
+Should Fixes: 1bda647ce61b ("drm/msm/dp: move link-level teardown from
+display_disable to display_unprepare") be replaced with:
 
-msm_dp_display_process_hpd_high() runs from the HPD path after
-drm_bridge_connector_handle_hpd() has unlocked dev->mode_config.mutex,
-while sysfs status_store() updates connector->force under that mutex:
+  Fixes: f21c8a276c2d ("drm/msm/dp: handle irq_hpd with sink_count =3D 0 co=
+rrectly")
 
-CPU0 (HPD IRQ)                     CPU1 (sysfs status_store)
-msm_dp_display_process_hpd_high()
-  drm_edid_read_ddc()
-    /* sees DRM_FORCE_OFF,
-     * returns NULL */
-                                   lock(&dev->mode_config.mutex)
-                                   connector->force =3D 0;
-                                   unlock(&dev->mode_config.mutex)
-  if (connector->force !=3D
-      DRM_FORCE_OFF)               <-- data race / TOCTOU
-    DRM_ERROR(...)
+It only moved the existing sink_count =3D=3D 0 teardown block verbatim from
+msm_dp_display_disable() into msm_dp_display_unprepare().
 
-This is a data race on connector->force and leaves a TOCTOU window after
-drm_edid_read_ddc(), which can still emit a spurious error or suppress a
-real EDID read failure.
+The sink_count =3D=3D 0 PHY reinit/exit split originated in f21c8a276c2d
+("drm/msm/dp: handle irq_hpd with sink_count =3D 0 correctly"), and
+msm_dp_ctrl_deinitialize_mainlink() omitting phy_reset came from
+231a04fcc6cb ("drm/msm/dp: deinitialize mainlink if link training failed").
 
 [ ... ]
 
-> @@ -936,8 +938,21 @@ int msm_dp_display_get_modes(struct msm_dp *dp)
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index ed271d52f20d6..fdaf91bcfbc94 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+
+[ ... ]
+
+> @@ -1450,10 +1451,9 @@ static int msm_dp_pm_runtime_suspend(struct device=
+ *dev)
+> =20
+>  	disable_irq(dp->irq);
+> =20
+> -	if (dp->msm_dp_display.is_edp) {
+> -		msm_dp_display_host_phy_exit(dp);
+> +	msm_dp_display_host_phy_exit(dp);
+> +	if (dp->msm_dp_display.is_edp)
+>  		msm_dp_aux_hpd_disable(dp->aux);
+> -	}
+>  	msm_dp_display_host_deinit(dp);
+> =20
+>  	return 0;
+> @@ -1469,12 +1469,15 @@ static int msm_dp_pm_runtime_resume(struct device=
+ *dev)
+>  	 *
+>  	 * for DP, only host controller is enabled here.
+>  	 * HPD block is enabled at msm_dp_bridge_hpd_enable()
+> -	 * PHY will be enabled at plugin handler later
+> +	 * PHY will be enabled at plugin handler later, or restored here
+> +	 * across system suspend if a sink is already plugged in
+>  	 */
+>  	msm_dp_display_host_init(dp);
+>  	if (dp->msm_dp_display.is_edp) {
+>  		msm_dp_aux_hpd_enable(dp->aux);
+>  		msm_dp_display_host_phy_init(dp);
+> +	} else if (dp->plugged) {
+> +		msm_dp_display_host_phy_init(dp);
 >  	}
 > =20
->  	msm_dp_display =3D container_of(dp, struct msm_dp_display_private, msm_=
-dp_display);
-> +	connector =3D msm_dp_display->panel->connector;
-> =20
-> -	return drm_edid_connector_add_modes(msm_dp_display->panel->connector);
-> +	guard(mutex)(&msm_dp_display->plugged_lock);
-> +
-> +	if (msm_dp_display->plugged && msm_dp_display->link->sink_count &&
-> +	    !connector->edid_blob_ptr) {
-
-[Severity: Low]
-Should this avoid reading connector->edid_blob_ptr directly?
-
-struct drm_connector documents edid_blob_ptr as internal to DRM core
-("This must not be used by drivers directly.").  Gating the re-read on
-!connector->edid_blob_ptr also prevents debugfs edid_override updates
-from taking effect while a sink is already plugged, because
-drm_edid_override_set() does not clear connector->edid_blob_ptr.
-
-Calling drm_edid_connector_add_modes() first and only re-reading when it
-returns zero modes, or reading the EDID via standard DRM helpers in the
-probe path, would avoid accessing this internal field.
-
-> +		const struct drm_edid *drm_edid;
-> +
-> +		drm_edid =3D drm_edid_read_ddc(connector, &msm_dp_display->aux->ddc);
-> +		drm_edid_connector_update(connector, drm_edid);
-> +		msm_dp_display->audio_supported =3D connector->display_info.has_audio;
-> +		drm_edid_free(drm_edid);
+>  	enable_irq(dp->irq);
 
 [Severity: Medium]
-Can overwriting audio_supported here break audio teardown while a stream
-is active?
+Can msm_dp_pm_runtime_suspend() and msm_dp_pm_runtime_resume() race with
+out-of-band hotplug on dp->phy_initialized and dp->plugged?
 
-Forcing the connector off via sysfs clears connector->edid_blob_ptr
-without stopping an active DP audio stream.  When modes are probed after
-re-enabling detection, a transient NULL from drm_edid_read_ddc() clears
-display_info.has_audio and sets audio_supported to false.
+All other accesses to dp->plugged and dp->phy_initialized hold
+dp->plugged_lock, but the runtime PM callbacks access them unlocked.
 
-On later disable, msm_dp_display_audio_notify_disable() calls
-msm_dp_display_handle_plugged_change(..., false), which skips
-drm_connector_hdmi_audio_plugged_notify() when audio_supported is false.
-msm_dp_audio_shutdown() is then never called to complete dp->audio_comp,
-stalling teardown for 5 seconds with an "audio comp timeout" error.
+System sleep uses pm_runtime_force_suspend(), which calls
+pm_runtime_disable() and invokes msm_dp_pm_runtime_suspend() directly.
+pm_runtime_disable() only waits for in-flight PM transitions, not for
+callers already past pm_runtime_resume_and_get().
 
-[Severity: Medium]
-Does this write to audio_supported race with unlocked teardown reads?
+USB-C DP AltMode runs dp_altmode_work on the non-freezable system_wq
+without PM suspend callbacks, delivering events via
+drm_connector_oob_hotplug_event() and bypassing both dp->irq and
+drm_bridge_hpd_disable():
 
-In non-blocking atomic commits on commit_work,
-msm_dp_display_atomic_post_disable_helper() calls
-msm_dp_display_audio_notify_disable() before msm_dp_display_disable()
-takes dp->plugged_lock, and without holding mode_config.mutex:
+CPU0 (system suspend)             CPU1 (system_wq: dp_altmode_work)
+drm_mode_config_helper_suspend()
+  ... -> msm_dp_display_unprepare()
+    link_ready =3D false
+    (phy_initialized stays true)
+                                  drm_connector_oob_hotplug_event()
+                                    ... -> msm_dp_bridge_hpd_notify()
+                                      pm_runtime_resume_and_get()
+                                      lock(&dp->plugged_lock)
+pm_runtime_force_suspend()
+  pm_runtime_disable()
+  msm_dp_pm_runtime_suspend()
+    msm_dp_display_host_phy_exit()
+      if (dp->phy_initialized)      msm_dp_hpd_unplug_handle_locked()
+                                      if (!link_ready && !is_edp)
+                                        msm_dp_display_host_phy_exit()
+                                          if (dp->phy_initialized)
+        phy_exit(phy)                       phy_exit(phy) <-- double exit
+        dp->phy_initialized =3D false         dp->phy_initialized =3D false
 
-CPU0 (get_modes)                   CPU1 (commit_work)
-lock(&dp->plugged_lock)            msm_dp_display_atomic_post_disable()
-  drm_edid_read_ddc()                msm_dp_display_audio_notify_disable()
-  drm_edid_connector_update()          msm_dp_display_handle_plugged_change=
-()
-  dp->audio_supported =3D ...              if (dp->audio_supported)  <-- ra=
-ce
-unlock(&dp->plugged_lock)
+phy_exit() unconditionally decrements phy->init_count, so a double call
+drops init_count from 1 to -1.  The next phy_init() then skips
+phy->ops->init(), leaving external DisplayPort broken until reload or
+reboot.
 
-Because the two paths share no lock, this is a data race on
-audio_supported; if teardown observes false, it skips the audio
-disconnect notification and stalls for 5 seconds on dp->audio_comp.
+msm_dp_pm_runtime_resume() has the same unlocked race when reading
+dp->plugged and calling msm_dp_display_host_phy_init() against
+concurrent out-of-band hotplug events.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225232936.2332=
-3-1-gianfranco.mariotti94@gmail.com?part=3D4
+3-1-gianfranco.mariotti94@gmail.com?part=3D3
