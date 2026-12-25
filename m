@@ -2,79 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A23A6606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E7E606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wC0b2jhM
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PbHd7UuX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEE4710EA83;
-	Sun, 27 Dec 2026 17:20:04 +0000 (UTC)
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 481CF10E2D3
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 17:23:23 +0000 (UTC)
-Received: by mail-dl1-f53.google.com with SMTP id
- a92af1059eb24-1b7839816d1so4388293c88.1
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 09:23:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798305802; x=1798910602; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pEy0ZWimyIk/dUHlVW/ltYRuR79LWevzU1voOubjUTY=;
- b=wC0b2jhMaRr6zU23lAUK7g1tJNMI8/PB62sQ/o89CCsPDSQ/Nd0XC+HWGUtUegz4ed
- kVtkvFdtJoLGl4wYWetPuIOTxpCyV3GncyYSGOwirNWGehiMnjNkzHxRV4D7caS7PpHX
- NwmNR7YLxrnIGk9gk8x4ERjJzzea6/OOUy8rJ/OoXheFCjv7FhqVR8+gioJvBucYB/iX
- 4qVKn51rG6gZe6kWJUwUl4pUw1Vw9dSAT5KYJAGUrkWzNizoOGGFqSMA9JGvB99BuZ81
- 8MHEV3W8dxU77fPbm2ZXpkZB3ocECNmfZ5NK+XDrWEG2xAXc5oLJ3AC9iEQstU4zqoGI
- 2zpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798305802; x=1798910602;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=pEy0ZWimyIk/dUHlVW/ltYRuR79LWevzU1voOubjUTY=;
- b=pYE83jBtVPhOiUSPHkRqPF0g4mx4DUITG42bJRZIodVSfpv93jRmqJKQAziNBrHoBW
- nLZ0OZQ4cqXFc7fr0mfV/PrmmHpWR2yf12j0ENnXxXBr3WX/5JfaNGE0UPsZdBnKRYAL
- kZ6LVGZCrrRqX/bJHAdv0oy1vPUofVuUo18LjQdVvy62wXO4r89OhBbq0ac1hKtTVt7z
- TNFRcoINkUetfM3pXRkIIt1f2ODpGjNwfT04/BMk3mem+gOZVrI+QZ5/gbqU/or8e59+
- zgSfMOUBJIBr5Xtf0gWIJOyi3ub5C5fl26Ct3L6odSFobsTuoufVAtrRNBbv3pD5yDzD
- L/xA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEv7YSSzxGk8fHJAhjHwuOfjbbmSclYGjuETxOXrcrOVZ4Zzc4o1netr3NGf+QMGoZ35YlDDVwAAaQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHHn+k2s//BmWZuFKQGAqlSwBKtef1+RqReWzlJZSOQ/zUwyBem
- rFOT/e599L+6sZujo8VNOG8UUGmsNaEsAJR9VnhwfOtJzvUw4vtB6Npk
-X-Gm-Gg: AZFdTZd3XgDZVYj0Gg3zvcZivgYi/exZ3wLCdoW+o3X8hTHjL6B6LT00uIXMbBIEGkr
- 5Y2bqzKenYtKN5gDl3y6ulZdFn+sB3P/sqw93FvnqXgu/jM+XWWAO1k9eLQ4qBT9Xpuo37pD6ku
- PDVawe59OqspsVXm7ObB8BKuA9m+QMYuHojlS8MnhYTZIrmkucXhwdFyYMx5EKRrXEW44o0Il4b
- H8pLNrq/2kIyVICmKOhc+yEjVyTumfxO9hSla5exHjNhIgzYA3yHOoFqzMiswYtjVaGh8spWZQX
- oCqjmFEX2rc3g5nToLSVxAby1OJ28yGsPgITGp4PSDwcH6i/ZZLNLv0koQLxV+vrz5UEKeNijAo
- AmwCdLVdPJQy11M6WqlLPylpTLvZcIQKmDwCDLFrJm5nZGJa8zFIsLpGPGuj9ljhmOY4ILU2fME
- zmBHTgY2Pt88/r+AQ4TREmJru7L/RdbO2OS85bQfHbHIzgRTZxByUKuqNJTcu8tHjEdbJSNWILU
- wUGfqiCZY5FO9jvRfNBIqYav1kottYYlrNclUIPt3Icu4ON3ibBARM+v2Nha0SX5SMkbmcAo4Tp
- ZSO/bh9jTfm0aJiErEc7mC3Ng1VowzTSjjvlt3Lq4O1s0hzna0mqiI8OWnbe6ufWyBR/DlsVWl+
- omJf5tPoX3eHH3ObfAdujYdSJiFNfkwM54/EthVBGmuMvyyTg
-X-Received: by 2002:a05:701a:cc4f:20b0:166:b307:5855 with SMTP id
- a92af1059eb24-1c9adab7401mr14470436c88.0.1798305802421; 
- Sat, 26 Dec 2026 09:23:22 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15e18dd03sm70054023c88.5.2026.12.26.09.23.19
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 26 Dec 2026 09:23:22 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: rodrigo.vivi@intel.com, matthew.brost@intel.com,
- thomas.hellstrom@linux.intel.com
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/xe: use resource_size() in xe_pagemap_create()
-Date: Sat, 26 Dec 2026 22:52:42 +0530
-Message-ID: <20261226172315.4703-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
-In-Reply-To: <20261002080731.13992-1-sinha.aryan03@gmail.com>
-References: <20261002080731.13992-1-sinha.aryan03@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AE4F210EA86;
+	Sun, 27 Dec 2026 17:20:05 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8A0510E08E;
+ Fri, 25 Dec 2026 10:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lV
+ 3+WkO29A9YRN4UnIrsAnwg6j11lB0feMVO/+hKZyI=; b=PbHd7UuXFnerRT0c1G
+ gEQB0O8+RK746xq1Kbt5UwMv75vFrJE3q8f0Wy1LgbEZLn6bzpijahdsfZu9DQNo
+ ZrSOiyURN+z+Womod05KlBp6XqS/Jq1fXTADidLuWu6wSMeles2H+bfho7d4rrVA
+ LcS99QH0Q8eG6PO7tkz2yIl9o=
+Received: from shaos.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id
+ _____wDXXxXlRy5rZTf5RQ--.20344S2; 
+ Fri, 25 Dec 2026 18:39:34 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: l.stach@pengutronix.de
+Cc: linux+etnaviv@armlinux.org.uk, christian.gmeiner@gmail.com,
+ airlied@gmail.com, simona@ffwll.ch, etnaviv@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH v2] drm/etnaviv: validate perfmon result offsets
+Date: Fri, 25 Dec 2026 10:39:33 +0000
+Message-Id: <20261225103933.2552855-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wDXXxXlRy5rZTf5RQ--.20344S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AFW7uw4DWw4UWF4rWrW3Wrg_yoW7AFyfpF
+ ZxAFyjyr4xZa4jgw47JFn5ZFy3GwnrWFyvk34qgws0vw4YyF1UCayqkFZ8Gr98Jrn5CFW3
+ twsxKF13WF1UArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jaksgUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QZxf2suR+ZTeQAA33
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -87,21 +52,169 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rodrigo, Matthew, Thomas,
+The PMR read_offset is a u32 index, but submit_perfmon_validate() compares
+it with the BO size in bytes. For a 4 KiB BO, offset 1024 passes the check
+and the later u32 store lands at byte 4096, beyond the mapping.
 
- Sorry for pinging again on this one. I had sent this v2 on 2nd October with the changes
-which Rodrigo suggested, but I did not get any reply after that.
+Compare the index with the number of u32 entries in the BO. Keep the zero
+offset invalid because it is reserved for the sequence number.
 
-It is still applying fine on next-20261221. Can you please have a look when
-you get some time? If anything more is needed then please tell me, I will
-send v3. Thanks & enjoy your weekend.	
+Fixes: c8e4a7fdea98 ("drm/etnaviv: copy pmrs from userspace")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Changes in v2:
+- Make the KUnit test built-in only and require DRM_ETNAVIV=y so it cannot
+  be linked as a module without MODULE_LICENSE() or MODULE_DESCRIPTION().
+- Correct the Fixes commit to the change that copied PMR offsets from
+  userspace.
 
-Thanks,
-Aryan
+Tested: x86_64 KUnit run of etnaviv-perfmon-offset (1 test passed);
+        x86_64 defconfig-derived builds of etnaviv_gem_submit.o and
+        etnaviv_perfmon_test.o.
+diff --git a/drivers/gpu/drm/etnaviv/Kconfig b/drivers/gpu/drm/etnaviv/Kconfig
+index faa7fc68b0093..35ff544828750 100644
+--- a/drivers/gpu/drm/etnaviv/Kconfig
++++ b/drivers/gpu/drm/etnaviv/Kconfig
+@@ -22,3 +22,13 @@ config DRM_ETNAVIV_THERMAL
+ 	help
+ 	  Compile in support for thermal throttling.
+ 	  Say Y unless you want to risk burning your SoC.
++
++config DRM_ETNAVIV_KUNIT_TEST
++	bool "KUnit tests for etnaviv" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y && DRM_ETNAVIV=y
++	default KUNIT_ALL_TESTS
++	help
++	  This option enables KUnit tests for the Etnaviv DRM driver.
++	  The tests exercise perfmon result-buffer offset validation and vmap
++	  guard-page handling.
++	  The tests run without Etnaviv hardware.
+diff --git a/drivers/gpu/drm/etnaviv/Makefile b/drivers/gpu/drm/etnaviv/Makefile
+index 903101e8751a1..660fef1657169 100644
+--- a/drivers/gpu/drm/etnaviv/Makefile
++++ b/drivers/gpu/drm/etnaviv/Makefile
+@@ -18,3 +18,4 @@ etnaviv-y := \
+ 	etnaviv_sched.o
+ 
+ obj-$(CONFIG_DRM_ETNAVIV)	+= etnaviv.o
++obj-$(CONFIG_DRM_ETNAVIV_KUNIT_TEST) += etnaviv_perfmon_test.o
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gem_submit.c b/drivers/gpu/drm/etnaviv/etnaviv_gem_submit.c
+index 1a77a09b3377e..f0359b96aa1e6 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gem_submit.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gem_submit.c
+@@ -328,8 +328,10 @@ static int submit_perfmon_validate(struct etnaviv_gem_submit *submit,
+ 			return -EINVAL;
+ 		}
+ 
+-		if (r->read_offset >= bo->obj->base.size - sizeof(u32)) {
+-			DRM_ERROR("perfmon request: offset %u outside object", i);
++		if (!etnaviv_pm_offset_in_bounds(bo->obj->base.size,
++						 r->read_offset)) {
++			DRM_ERROR("perfmon request: offset %u outside object",
++				  r->read_offset);
+ 			return -EINVAL;
+ 		}
+ 
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_perfmon.h b/drivers/gpu/drm/etnaviv/etnaviv_perfmon.h
+index 4a9d508f6e10c..e9f24cccc86f4 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_perfmon.h
++++ b/drivers/gpu/drm/etnaviv/etnaviv_perfmon.h
+@@ -7,9 +7,12 @@
+ #ifndef __ETNAVIV_PERFMON_H__
+ #define __ETNAVIV_PERFMON_H__
+ 
++#include <linux/types.h>
++
+ struct etnaviv_gpu;
+ struct drm_etnaviv_pm_domain;
+ struct drm_etnaviv_pm_signal;
++struct drm_etnaviv_gem_submit_pmr;
+ 
+ struct etnaviv_perfmon_request
+ {
+@@ -20,9 +23,15 @@ struct etnaviv_perfmon_request
+ 
+ 	/* bo to store a value */
+ 	u32 *bo_vma;
+-	u32 offset;
++	u32 offset;	/* index of a u32 result in bo_vma */
+ };
+ 
++static inline bool etnaviv_pm_offset_in_bounds(size_t bo_size, u32 offset)
++{
++	/* PMR offsets count u32 slots, not bytes. */
++	return offset < bo_size / sizeof(u32);
++}
++
+ int etnaviv_pm_query_dom(struct etnaviv_gpu *gpu,
+ 	struct drm_etnaviv_pm_domain *domain);
+ 
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_perfmon_test.c b/drivers/gpu/drm/etnaviv/etnaviv_perfmon_test.c
+new file mode 100644
+index 0000000000000..128d573e2d0e5
+--- /dev/null
++++ b/drivers/gpu/drm/etnaviv/etnaviv_perfmon_test.c
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <kunit/test.h>
++#include <linux/mm.h>
++#include <linux/uaccess.h>
++#include <linux/vmalloc.h>
++
++#include "etnaviv_perfmon.h"
++
++static void etnaviv_perfmon_offset_bounds_test(struct kunit *test)
++{
++	const u32 offset = PAGE_SIZE / sizeof(u32);
++	struct page *page;
++	struct page *pages[1];
++	u32 value = 1;
++	void *vaddr;
++	int ret;
++
++	page = alloc_page(GFP_KERNEL | __GFP_ZERO);
++	if (!page) {
++		KUNIT_FAIL(test, "failed to allocate backing page");
++		return;
++	}
++
++	pages[0] = page;
++	vaddr = vmap(pages, ARRAY_SIZE(pages), VM_MAP, PAGE_KERNEL);
++	if (!vaddr) {
++		__free_page(page);
++		KUNIT_FAIL(test, "failed to map backing page");
++		return;
++	}
++
++	KUNIT_EXPECT_FALSE(test, etnaviv_pm_offset_in_bounds(PAGE_SIZE, offset));
++	KUNIT_EXPECT_TRUE(test,
++			  etnaviv_pm_offset_in_bounds(PAGE_SIZE, offset - 1));
++
++	ret = copy_to_kernel_nofault((u32 *)vaddr + offset, &value, sizeof(value));
++	KUNIT_EXPECT_EQ(test, ret, -EFAULT);
++
++	vunmap(vaddr);
++	__free_page(page);
++}
++
++static struct kunit_case etnaviv_perfmon_test_cases[] = {
++	KUNIT_CASE(etnaviv_perfmon_offset_bounds_test),
++	{}
++};
++
++static struct kunit_suite etnaviv_perfmon_test_suite = {
++	.name = "etnaviv-perfmon-offset",
++	.test_cases = etnaviv_perfmon_test_cases,
++};
++
++kunit_test_suite(etnaviv_perfmon_test_suite);
+
