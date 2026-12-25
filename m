@@ -2,65 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B36606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694CC606A321
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8NBXhR9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0lNBmZ+z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 381C510E88A;
-	Fri, 25 Dec 2026 23:25:38 +0000 (UTC)
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
- [209.85.221.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 82DE610E852
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:25:19 +0000 (UTC)
-Received: by mail-wr1-f46.google.com with SMTP id
- ffacd0b85a97d-4f137ad46d4so1475620f8f.2
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:25:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7CC7210E7FB;
+	Fri, 25 Dec 2026 23:29:50 +0000 (UTC)
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
+ [209.85.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E46D310E884
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:29:44 +0000 (UTC)
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bd8c5f3c53so26474185e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:29:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798241118; x=1798845918; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=V7gVVIfZ6iYJRloldjI1FVZNzU+U2+vBk2gUS/xT4ao=;
- b=c8NBXhR9lrAAlfkDrrQMjBhecnrSM7OD1ILBm18tUC2lBVpA6F3Vz6niXSvlXOPsgM
- ZrNNkHkEExrnyl4H/Mv2UeFrs2WZvlzqhVNLwu4jDpa7wC9jzi9HHjNAXhHtHo+moQHM
- b/sNgjSFZvmXI8Cof50tMJ5s8F1+1qyttC5ZypF4JcJHWtaTeep53eSCM4P+l/FmWEa/
- 0wseujhhGabn1BSNqUQr3qZXswDqqyOtzk3G0V5fbMTiGPce9GETD5Q75Ha4bRsfUzgu
- j1zM37fi9STgOdCzKdmnhm1xvUJpK5A8NI2EX2+2oIYdLjL8SDnJhttHsFx/QHmSsQiJ
- EaIA==
+ d=gmail.com; s=20260707; t=1798241383; x=1798846183; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=AirZzyB4m7I7tkD3ShNDBHJhmMDWYQdKEaVN0Ww2KoQ=;
+ b=0lNBmZ+zMxtCQ/pMrwOD5ii87tg132CB1UAQsBT1USRh3hu+uxS3Uu0CTzEeM0Nwbh
+ 2YgL7Fil0KZtjVMCHpiasH3limUMASn9kcYClWhW9DiPaiTNR6GmZeuD1ZEBc8nRAyn+
+ VwPKBsQGTlu5469EZjxC6OHI2xNMxCE2jac+QVK0fsfinXaMfnf08cJOp0m7Wo+4DVwV
+ VZdcA41yRT4JYm47BvwNHlLkQSi+PrtDgggkE37JZzBxq74rnBFEdgq6+h0y2/BE4RfX
+ kycnnUu4T0AQpzy0Qi3Oh3iYohs3jS/EIu+Bdgtvx93WJVfT46UXD0JGSvTTqRbN5fg6
+ YLbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798241118; x=1798845918;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=V7gVVIfZ6iYJRloldjI1FVZNzU+U2+vBk2gUS/xT4ao=;
- b=sVHXg4a1cg4qEEaW64Uad9uTR/9SlIDkwQCOVM0QlqQ7+U73idCBPGNpTrdDAOmfVN
- bsNCgtTSaRsB0Rc7d+FWyEb9lEFS8smgZqEJCe1fEKWDlUYtmdvpd1OaJ0U5DZOIkQxY
- u9y8Ozs2Icc4ATztoqRpHahgXQFHoBo/xaEorYUUCof/Xzq3dAhsYz6/iDaoq2zHgvaI
- fAL2u4yGk8u8NuuYCQubZDKG/BJEikzmGJLaKZ0OikPLlvI0MOy1AutD2u7or5Yz10Sl
- Yh+1WXu7gPeGXDcBBUaX07FVXfFBPxiOPx8Vy7pbT1c4eoS59LrqzBNNnTyZCCp7VdFS
- NMdQ==
+ d=1e100.net; s=20260707; t=1798241383; x=1798846183;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=AirZzyB4m7I7tkD3ShNDBHJhmMDWYQdKEaVN0Ww2KoQ=;
+ b=ZzmnlK7GNQMH2IOz8h+O3TbHF2f08KMpenuhGXDZzTuNgZ6wDQWykceX5Fx4inepSh
+ LwExW/qOOQcKOn4ipBGpS6EcF25BfugFhVa0jWQSDd6zm3NujgwqdX4lZJp1gcvZ+5c2
+ HvrshwXLf+PvKfbOnW/o+czkE6vaWomalVXFBPhVjo/6DLc83HnS0jUndErI7FWSc6Eh
+ oOSQR3P0rW5648kCdwTYEFzQHnxCjQcoqop1iJOFnIgOVjUIGqNTmAgQsT0C/j9YPY+3
+ QPJVgu76XyUozJjhj59CWuKwaSG5RtRwihZriE3CzVB4zIowIGCJS9z0alJNa3VO80hA
+ buWg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFcnAV+6CQNF9J1FxAjPhaDaE+zFeGZBxOVhl4tKIPMbqlT7cInOXmgTo1CBfz+39jtNvRpv5qndhY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHXQQPGjbHD0/7Cx8Wc2qUePLFgDEWriS4YP3CPEFdav1Q5h0hV
- H7bclFb9ky41OO/Qz2RalOtKoQPTE3TOSI0o1BI64EKPDuOaRSyALhI=
-X-Gm-Gg: AZFdTZcbPMsRNgIe3ygi0grqi/dHiwhIROIfEjvJ0M1YR7d18WgXStAfKrTt/QoXgYs
- utxyAZj89EZ+FedFRXISR3YWmL5dclx9REZqBkw4NEhxI6nVIrtaFiJDAC/2AXMcqBXqNY3n1yB
- K1HNzu/11RVOnZtorRcPVabZ5Fe7no2np7hPktLLtJybxrYQsCOVxRG87rKn1BkoXB8RQP22SY/
- tFE31PTqhd1/V8506CigHSf+JlMe0rCydeol2cZsmExANMwk89GGB1YTrvbzf/OW6ttBSgNZQeF
- we5zJel6FRvhtJhvzZ3yxmvtILa0dRc+2Qvgf0cpE2+O8hyxAnRwibnjuyJMoJkjt3f4/fR0DIQ
- kJmbwh+h32/i1J9NWFF6r9xQLsWkj9HGhjapwDYtvyPASX33KhDmpJD8AhG9kDnF6mlNhQv6kZH
- ISRGULwtJbfvU8iwm6ta0CDU+oEFEy3h3GmPMEl9pRqv3I7u5yr1VMJNUn7Jvg9FezhnvX+2HH/
- 3rCiK5qwhnSWeKHXun3VsnyDIzlRM9+VqyA9WlKGa2sONE1fU9PVs7YNthglorqJaUGmAkUIPzw
- ubNe/wV/JgRZU6/3aIkhje+cVViF4c5o8d4IQzdXVVyM/qNZ1m1MQCddSmJJbHCo+WeKiZriRAS
- vroRmA6TLhirbvKiLDXSyW/bLMvCIgANkc9fEIyA=
-X-Received: by 2002:a5d:59c4:0:b0:4e4:b28e:f16e with SMTP id
- ffacd0b85a97d-4effbcca405mr21697842f8f.43.1798241117842; 
- Fri, 25 Dec 2026 15:25:17 -0800 (PST)
+ AL+hErFwjMA5mzV1KiXQcV/iF0/GJRCp2KRnQd/L34JNxSZn/44RiWUjDivawNdBUIb9JjQQYMa7OmU07rQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHbiE7el+SjdDpVePxj3fENzdQcMaRMzKHq/Nws8w92lHedgGzz
+ 6QQgekJswrqB4BU9fltt0OOlHbP/Rc/K37bMKzZOjkAC3iD2y+SHzvk=
+X-Gm-Gg: AZFdTZedo7HJ4aLzFy97pZ5aGVdRjeQlRZYK82Yu5Gn5M/98FCTmat6zHXAPcv6SwB9
+ NyiD4WvOy2PVpkpoGYaBE2JTmNj2ueuGh8LtYxYpbjdwR15UQxYBiBPYgWZyqeq3c+aC1ynGZ1E
+ a802SjM7QeVEfW/EXB3ebEnyh/ieGYNCuD48zr0mGeHBn7KCp2aMCF/RfxnbQIr6AQmRYFNR+2h
+ 46OyJE5e+RHdQaN+dllK5f0Mm9zXXK2kzl8Wb8oyC1hfjGJOujJr5+xIY/qRtO9gboYtwqrBTBT
+ 2sYrxo62r7Nll/i3J6Ar81kPVNSesSm7qKWkeWzND7YDgWvrm9pgYi5ssHAnauH1YRsoSqk3tzw
+ mY87kUtlhyaskBHuMLAWAXlQPJB08YDvhLpuQzxgGs+LDk5zCeSpke+CwU3PtJFSVPLo2iZZbrD
+ 1SgrQFBB6s2A7I/p6x2DHlwn6iQqnM075ymho9ocll7W2K3YM/WlJPu4ojy5cyrP8TVpp6SxUln
+ ZjrdY0qE8bfqXCLZRWALONYKg2FEnvIL3v8+vRn+w69Aw17zEeCMO0XMuHgsADr9rxz8FIjgcRx
+ RgTYFXZYmPlMAjK+dSEKMicSMTTBML4RvWpw3bHgjrJZeJUuumk3Vi1vyxHKktx8QIEkAKp010g
+ T4OZCfIXbUElUBc2ThA==
+X-Received: by 2002:a05:600c:4e0c:b0:4bd:d38b:41fb with SMTP id
+ 5b1f17b1804b1-4bdd38b448cmr212117005e9.30.1798241383279; 
+ Fri, 25 Dec 2026 15:29:43 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.14
+ 5b1f17b1804b1-4bdae4f74adsm517064325e9.14.2026.12.25.15.29.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 15:25:16 -0800 (PST)
+ Fri, 25 Dec 2026 15:29:42 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -73,16 +72,15 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
  Stephen Boyd <swboyd@chromium.org>,
  Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
  Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 3/5] drm/msm/dp: keep training pattern active until stream
- video is ready
-Date: Sat, 26 Dec 2026 00:24:43 +0100
-Message-ID: <20261225232445.23102-4-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 0/6] drm/msm/dp: fix HPD state tracking, PHY lifecycle,
+ and external/IRQ HPD
+Date: Sat, 26 Dec 2026 00:29:30 +0100
+Message-ID: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
-References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -97,181 +95,100 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit ca16db3d18cf ("drm/msm/dp: break up dp_display_enable into two
-parts") introduced two regressions on DisplayPort re-plug:
+This is the second half of the DisplayPort hotplug and external-HPD fix
+series (split from the 11-patch v3 submission as suggested by Jens
+Glathe), based on "[PATCH v4 0/5] drm/msm/dp: fix link training, stream
+state, and HPD IRQ deadlock".
 
-1. msm_dp_display_prepare_link() always passed force_link_train = true
-   after msm_dp_ctrl_on_link(), causing msm_dp_ctrl_prepare_stream_on()
-   to immediately train the link a second time. Drop force_link_train so
-   msm_dp_ctrl_prepare_stream_on() only retrains when channel
-   equalization is lost. Also check the return value of
-   drm_dp_dpcd_read_link_status() in msm_dp_ctrl_channel_eq_ok() and
-   unwind the link if msm_dp_ctrl_prepare_stream_on() fails.
+It covers DP_SINK_COUNT tracking on non-branch monitors, HPD / AUX /
+runtime-PM balance across plug/unplug/detect and branch dongles, keeping
+the DP PHY initialized across link unprepare while a sink stays plugged
+in, on-demand EDID re-reads after DRM_FORCE_OFF, guarding internal HPD
+register checks on external-HPD platforms, and dispatching native
+IRQ_HPD short pulses directly.
 
-2. msm_dp_ctrl_prepare_stream_on() cleared DP_TRAINING_PATTERN_SET
-   ~45 ms before msm_dp_ctrl_on_stream() enabled the pixel clock and
-   switched REG_DP_STATE_CTRL to DP_STATE_CTRL_SEND_VIDEO. During that
-   gap the sink descrambler is re-enabled while the controller still
-   transmits unscrambled training symbols, causing SST monitors to lose
-   symbol lock.
+Changes in v4:
+- Split out from v3 patches 6-11 and rebase onto msm-next (b1aa8624ea18)
+  on top of part 1.
+- Drop hunks already addressed in msm-next by commits c354a5ff0cef,
+  316f1496d730, and 1356a1657bf6.
+- Patch 2 (was 7): clear trained link_params on downstream sink
+  teardown, re-check dp->plugged and sink_count before stream enable,
+  hold dp->plugged_lock across the branch dongle disconnect check in
+  msm_dp_bridge_hpd_notify(), and use async pm_runtime_put() on error
+  paths holding dp->plugged_lock.
+- Patch 3 (was 8): use upstream msm_dp_display->link_ready instead of
+  adding dp->prepared, keep the eDP PHY initialized across unprepare,
+  pulse phy_exit()/init() in msm_dp_ctrl_deinitialize_mainlink(), and
+  unwind phy_power_on() if enabling mainlink clocks fails.
+- Patch 5 (was 10): read internal HPD enablement and live status under
+  aux->mutex via msm_dp_aux_get_hpd_status(), and also gate the
+  internal-HPD fast path in msm_dp_display_is_dongle_plugged().
+- Patch 6 (was 11): remove the dead ISR_IRQ_HPD_PULSE_COUNT branch from
+  msm_dp_bridge_hpd_notify(), clean up downstream sink state on
+  process_hpd_high() errors, and update connector->status and
+  epoch_counter before sending hotplug events on DS_PORT_STATUS_CHANGED
+  and DP_TEST_LINK_VIDEO_PATTERN.
+- Link to v3: https://lore.kernel.org/r/20261202234640.9379-1-gianfranco.mariotti94@gmail.com
 
-Track active DPRX training-pattern state in ctrl->dprx_train_active and
-clear DP_TRAINING_PATTERN_SET in msm_dp_ctrl_on_stream() right before
-switching to DP_STATE_CTRL_SEND_VIDEO on the first active stream, or in
-msm_dp_ctrl_off_link() on early teardown.
+Changes in v3:
+- Patch 1 (was 6): reset sink_count if process_hpd_high() fails.
+- Patch 2 (was 7): re-run process_hpd_high() when plugged with
+  sink_count == 0, check live sink_count on dongle unplug, and require
+  dp->plugged in msm_dp_display_enable().
+- Patch 3 (was 8): coordinate unprepare and unplug under
+  dp->plugged_lock so phy_exit() is not called while powered on.
+- Patch 5 (was 10): new patch guarding internal HPD status checks when
+  external HPD is used.
+- Link to v2: https://lore.kernel.org/r/20261127101417.24303-1-gianfranco.mariotti94@gmail.com
 
-Fixes: ca16db3d18cf ("drm/msm/dp: break up dp_display_enable into two parts")
+Changes in v2:
+- Split v1 patch 7 into four focused patches (patches 1-4 here) and move
+  the native IRQ_HPD patch to the end of the series.
+- Link to v1: https://lore.kernel.org/r/20261121214105.32596-1-gianfranco.mariotti94@gmail.com
+
+Tested on:
+- QCS8275 (SECO F86 SMARC): 4-lane native DP with internal HPD.
+- QCS6490 (SECO E81 SMARC): 2-lane and 4-lane DP over QMP combo PHY
+  (internal HPD and GPIO HPD), and USB Type-C DP AltMode via
+  pmic_glink_altmode.
+
+Depends-on: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_ctrl.c    | 30 +++++++++++++++++++----------
- drivers/gpu/drm/msm/dp/dp_ctrl.h    |  3 +--
- drivers/gpu/drm/msm/dp/dp_display.c | 11 +++++++----
- 3 files changed, 28 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index c67c174e66a5..dd28a26300b9 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -153,6 +153,7 @@ struct msm_dp_ctrl_private {
- 	bool link_clks_on;
- 	bool stream_clks_on[DP_STREAM_MAX];
- 	bool mst_mode;
-+	bool dprx_train_active;
- };
- 
- static inline u32 msm_dp_read_ahb(const struct msm_dp_ctrl_private *ctrl, u32 offset)
-@@ -1617,10 +1618,12 @@ static bool msm_dp_ctrl_train_pattern_set(struct msm_dp_ctrl_private *ctrl,
- 	if (pattern && pattern != DP_TRAINING_PATTERN_4)
- 		buf |= DP_LINK_SCRAMBLING_DISABLE;
- 
--	if (dp_phy == DP_PHY_DPRX)
-+	if (dp_phy == DP_PHY_DPRX) {
- 		reg = DP_TRAINING_PATTERN_SET;
--	else
-+		ctrl->dprx_train_active = (pattern != DP_TRAINING_PATTERN_DISABLE);
-+	} else {
- 		reg = DP_TRAINING_PATTERN_SET_PHY_REPEATER(dp_phy);
-+	}
- 
- 	ret = drm_dp_dpcd_writeb(ctrl->aux, reg, buf);
- 	return ret == 1;
-@@ -2548,7 +2551,8 @@ static bool msm_dp_ctrl_channel_eq_ok(struct msm_dp_ctrl_private *ctrl)
- 	u8 link_status[DP_LINK_STATUS_SIZE];
- 	int num_lanes = ctrl->link->link_params.num_lanes;
- 
--	drm_dp_dpcd_read_link_status(ctrl->aux, link_status);
-+	if (drm_dp_dpcd_read_link_status(ctrl->aux, link_status) < 0)
-+		return false;
- 
- 	return drm_dp_channel_eq_ok(link_status, num_lanes);
- }
-@@ -2867,8 +2871,7 @@ static void msm_dp_ctrl_mst_stream_setup(struct msm_dp_ctrl_private *ctrl,
- }
- 
- int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
--				  struct msm_dp_panel *panel,
--				  bool force_link_train)
-+				  struct msm_dp_panel *panel)
- {
- 	int ret = 0;
- 	struct msm_dp_ctrl_private *ctrl;
-@@ -2893,11 +2896,11 @@ int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
- 		}
- 	}
- 
--	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl))
--		msm_dp_ctrl_link_retrain(ctrl, panel);
--
--	/* stop txing train pattern to end link training */
--	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
-+	if (!msm_dp_ctrl_channel_eq_ok(ctrl)) {
-+		ret = msm_dp_ctrl_link_retrain(ctrl, panel);
-+		if (ret && ctrl->dprx_train_active)
-+			msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
-+	}
- 
- 	return ret;
- }
-@@ -2951,6 +2954,10 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
- 
- 	msm_dp_ctrl_mst_stream_setup(ctrl, panel, slots);
- 
-+	/* stop txing train pattern to end link training */
-+	if (ctrl->dprx_train_active)
-+		msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
-+
- 	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, DP_STATE_CTRL_SEND_VIDEO);
- 
- 	ret = msm_dp_ctrl_mst_send_act(msm_dp_ctrl, panel);
-@@ -2994,6 +3001,9 @@ void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
- 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
- 	phy = ctrl->phy;
- 
-+	if (ctrl->dprx_train_active)
-+		msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
-+
- 	msm_dp_ctrl_mainlink_disable(ctrl);
- 	msm_dp_ctrl_mst_config(ctrl, false);
- 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.h b/drivers/gpu/drm/msm/dp/dp_ctrl.h
-index 9478f127c6d3..c3d09c18ebfd 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.h
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.h
-@@ -21,8 +21,7 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl,
- int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *panel,
- 			  bool mst_active, const struct msm_dp_mst_slot_info *slots);
- int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
--				  struct msm_dp_panel *panel,
--				  bool force_link_train);
-+				  struct msm_dp_panel *panel);
- void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
- 			  struct msm_dp_panel *panel);
- void msm_dp_ctrl_off_pixel_clk(struct msm_dp_ctrl *msm_dp_ctrl, enum msm_dp_stream_id stream_id);
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 503808940aba..c04672e61dbf 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -648,7 +648,6 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
- {
- 	struct msm_dp_display_private *dp;
- 	int rc = 0;
--	bool force_link_train = false;
- 
- 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
-@@ -669,7 +668,6 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
- 
- 	if (!msm_dp_display->active_stream_mask) {
- 		msm_dp_display_host_phy_init(dp);
--		force_link_train = true;
- 
- 		rc = msm_dp_ctrl_on_link(dp->ctrl, dp->panel);
- 		if (rc) {
-@@ -679,9 +677,14 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
- 		}
- 	}
- 
--	rc = msm_dp_ctrl_prepare_stream_on(dp->ctrl, dp->panel, force_link_train);
--	if (rc)
-+	rc = msm_dp_ctrl_prepare_stream_on(dp->ctrl, dp->panel);
-+	if (rc) {
-+		if (!msm_dp_display->active_stream_mask) {
-+			msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
-+			msm_dp_ctrl_reinit_phy(dp->ctrl);
-+		}
- 		goto err_pm_put;
-+	}
- 
- 	msm_dp_display->link_ready = true;
- 
+Gianfranco Mariotti (6):
+  drm/msm/dp: track DP_SINK_COUNT capability and sync prev_sink_count
+  drm/msm/dp: fix HPD plugged, AUX gate, and runtime PM tracking
+  drm/msm/dp: keep PHY initialized while plugged across link unprepare
+  drm/msm/dp: re-read EDID on demand in get_modes when blob is missing
+  drm/msm/dp: guard internal HPD state checks when external HPD is used
+  drm/msm/dp: dispatch native IRQ_HPD directly to
+    msm_dp_irq_hpd_handle()
+
+ drivers/gpu/drm/msm/dp/dp_aux.c     |  25 ++-
+ drivers/gpu/drm/msm/dp/dp_aux.h     |   1 +
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    |  69 +++---
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |   1 -
+ drivers/gpu/drm/msm/dp/dp_display.c | 333 +++++++++++++++++++---------
+ drivers/gpu/drm/msm/dp/dp_link.c    |  26 ++-
+ drivers/gpu/drm/msm/dp/dp_link.h    |   2 +
+ drivers/gpu/drm/msm/dp/dp_panel.c   |  19 +-
+ 8 files changed, 329 insertions(+), 147 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+prerequisite-patch-id: ff8f1facf50d942a4c877ea37f7eb3b3f42bb3ac
+prerequisite-patch-id: 963107f3af14be379c7b8f369a94162d3a6fb419
+prerequisite-patch-id: 3e763e31e8a6df9144c8833fa96b816f944ae49b
+prerequisite-patch-id: a851ce24ce32eb023556c6d4783e1e469c515952
+prerequisite-patch-id: b449a4d39b68aa5b75c2b711f843660155dc1824
 -- 
 2.50.1
-
