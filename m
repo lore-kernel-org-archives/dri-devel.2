@@ -2,78 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D9A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4882606A31A
 	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uTaItmdy
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ALeCyfbN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DAE5010E567;
-	Fri, 25 Dec 2026 09:33:17 +0000 (UTC)
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9CA2B10FD76
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 17:19:15 +0000 (UTC)
-Received: by mail-dl1-f50.google.com with SMTP id
- a92af1059eb24-1bbf8d5afe9so1386842c88.0
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 09:19:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798046355; x=1798651155; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=rqDan0Zt4PDr2+xUN+rJT3EF/XgxvIZg8bM/UHr4RD0=;
- b=uTaItmdytSFl5Rv+8fWeaT+u/qiClABl+dUBSWefE4JzfYSN6njva9hppOvc1gMgMh
- UsHnRKJALCDeuxszLkLDz9dZrgFx8TYglgbfQNx9zw5/WhhVNLd9lwkRhfa/fJIx40/5
- MQ/tqop8NPz2v2hMP74MOFWDx9Dk7x8GYgZcY45bdmRiI1M3uhwA/Hk9iwxRRX+r+L7P
- 4s4K4UfmCaU9HZl5EAebwkhamyRPdPWrl/IeM4oEf0g16m8Gu4HUKS7eqn8UeQ8UPFBL
- jOre7L0Zd2Q6ioaqf4rntpDFxDnOA2so0BhFT6/5vYlnAV8d56rTVpZrp/1BfV0pT3t0
- 3mKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798046355; x=1798651155;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rqDan0Zt4PDr2+xUN+rJT3EF/XgxvIZg8bM/UHr4RD0=;
- b=YXUM/hckJTBZnOPd8T6dx/chXkCCOMpvsWkxnC1yl/EwCmDwfUe5iuFKL10RxCGHef
- 7Qb+PkfQyrFYwTdjJ/ubORj7rJGZKVUkyZkxOCZUMoMeL3OPURasSWqEL/JTP1cJi3Kr
- rxbxkm0GHTHoyNLB0YlOCq71p3KWulB9u4GZNTQcC3VMkBYhy4DoR6UB9xPrzEXmmfAV
- dVaF4S95YVATc3AfPU1eTvg/gaqRTR/0AkF01I1rsRQsA8/yiMEFqyHG7md/Op/sizu1
- e3pNtuM4vTB3b4xOgwSxyN56yY+hYYTDvfde/6y6efeCCqnDs0r/rmXNTMabaSmA5+Rj
- Bj1g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGbb/oNmkKMrRqNy+XnLxP7mV1C7ekZXAUYbK123hWlm1f0+IXFzf48Ak3rhHy5GiCCT2+TwpR/6qM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEsQydYeEWAkS3cD0/gFylPReE9q2aJ0InMppSbMFd0iIJ30d5T
- cOh49R4nx4Ga//SzS8cVEZNIFEDDdK/VGWx9EFGIl9yHD+W7v3+jEbZb
-X-Gm-Gg: AZFdTZfnOn+9yGbTwuILIFzomSIV4FdBNFczJK37SVcyfb8nvohaf6+1+/ZKuY9SBLh
- 6l+gh5SWcVyR7LTmu6T9QgG932Ry6CcuMfcK4t+kp0VqQF5fBuut4nyNCyY8apr/U3oXOOG4OKc
- fQmJk5hDyvvUCAOU/aBf454H5ZsjI0yzhPpzsdCsNozgijjdBBxYb+kvRufuk5bRn590Dryq/Kq
- jaQ3GUQB9eUtOuhyDN11EKsWsxFwKTpiXkeTG+QwFdRziCwTlJU8i//9dHNuYF1GUGvEoydDhCu
- 8HKDUG+MosFN3Ctu9q12+7WzGmZvR89EDQnel/wEHSgEhGt9fPW0qUBJLayGVEwNeULyO0OfjhC
- lnOykyz7+Nom726Qw/XR091rY53dTiUkSPgWESLYstb3rQdTOVMpYoUdNOPaGvLG2bb/Jxm1/NB
- x7GYy5U/hhoa0aQw0IeHmf0aWysvhBigWEBXCa9sHSInPZj6frYd5N17KTiB0PAE+1QFwyyp871
- fyaWaI4LFoJzoAIliP19BKK056PtBykc6YEri2xn1cWfuKogAuLlH7sc2JkrsMCVgKJmd4uiQwR
- /bhW7KcNvFFCEZcgXTnJL1csr//z7IpljCnzVqxJa0f5O29+Exg6ukW5rC3Hg4Zso2yUqEieAdS
- 3IMal5y5Kfkg=
-X-Received: by 2002:a05:701a:6956:10b0:1c2:ea20:e51 with SMTP id
- a92af1059eb24-1c9b8376324mr5453233c88.8.1798046354561; 
- Wed, 23 Dec 2026 09:19:14 -0800 (PST)
-Received: from evo.www.tendawifi.com ([103.98.7.214])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15eb472absm47565776c88.8.2026.12.23.09.19.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 09:19:14 -0800 (PST)
-From: Archit More <architmore303@gmail.com>
-To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Archit More <architmore303@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/gma500: convert to using is_hdmi and has_audio from
- display info
-Date: Wed, 23 Dec 2026 22:48:44 +0530
-Message-Id: <20261223171846.17323-1-architmore303@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9A1510ECA2;
+	Fri, 25 Dec 2026 09:33:18 +0000 (UTC)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0250A10E231
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:47:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1798163226; bh=tiZuJZPsmECOLgM3iNR3l1w2UbhHiugndjuVdKNdv5E=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=ALeCyfbNdzye0gcVUIBO8Z8I29VCMLQC3FW0ZciESIYJ0cCqYNVdCJ5HGMwLXLkM6
+ 2CkQsQVr5f5DISUZsIjBtZt/tYkgsUqq5a4jlYZhcHQQHT5j+ueCHm/dvktDvVDcJT
+ elPUsqK6LPp+pkxKGEp0TU5O6mNN2KR2kh3Fu0QM=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
+X-QQ-mid: xmsmtpt1798163222trzzp3k4i
+Message-ID: <tencent_FA8CA4F22D4B83E7AFF6360F5F7D84370D07@qq.com>
+X-QQ-XMAILINFO: Nki1zOO0UTlFiXa0h3eMcxhEjZelvu9KliDIW1Gba9IZzEaaJPIAevt2bz1qk2
+ EpN9dkW3HikENtxwDPKlrfCzIs9dlRfwqI3vlOtLwja04csc5IWcK16ck3XU1hjuBimCAIjW9gmn
+ 1xInjrUxwtBD90HgJ/X5KIbwQoqEzlOGJpFD+3kkKZ1K+/NA0B+LktT0LbwgQWBMGe1Ak7djE9E2
+ yIKWGnVw1hvkAN1cNxRZZH3biTNPLoftRHnVQT/ZOBZ4mBowpXY1J8CaoWLGeSUjzIHZFru4LUfb
+ Szdxvlks4fPpijSMq4vB+eOQTbawk+IH0DCJUCf0IlIA/YoQ9WvCH7uu/OVEDrHQwAWb5pjIuES1
+ s6Ylc+KSJhz3IIUp0t+hca7AB3XiiFalFlJnDU/89LyqVqaXR7Eu5ACa085+x4E+Ss30VB63bjqO
+ Oe1l4/HC3Du5aeB4gNm7pdoDIb7XHxVQoASuNuZDi9ffT0qQLQAUv4WrMGlWqLbsiGk8zV3D6kt9
+ 82Du7jZKPTjROQBLIsHY4uJkxpw2Gu691D48Le7Wc/8kHQu14j9UQ82XpsIQmPkTVUU9cUSi39Iy
+ mk0WjyEojR28gp1Vpg5siGOj69y45ONjEn3UXv7s2jswTsLIL6M57nw5bGeIMy5DlH1oFFZxmrLO
+ FKSufBGtHiHk1Utovr6Xfx6xWrMhcyovAwXkSM2PJagb41kuyPVM6sNLqt063MDti8kym/b5iWvA
+ ZgeygB8m6parVjjMGyrueoT8wSeLZijHKcLh7I83e3rXV+xVZ253y736WCVgj5ajPBiSN4zIvHRb
+ h3eLkmMZxBK5DsoO2lMm6panHpZvWXg1UHAt3ZBw8PzxL1U6zFzJSz7MIEPn1VvOlK0wdB+0maKb
+ kdeaXehllp9VXVx2G/w/4Ij0DZAf+45LkNbUgSDaHvTyY73sxjzjYdcgDOf3kZt4qxI8itEigs6t
+ 6eRx7Qr9PIi9rJp5aVnZeAdKrapI+Qgio/rTCxmzL6SWLCK7ZU0RoOJ9uwOjp/ZmSyMTqUJUK7Wx
+ 8wM1BGXCVTVockCw/QvrR54j//A1oAj7LLxZrGxGsDDEyALkvRx7pkNN6uk0Ij9DO239RXmHJMci
+ erpY2RqfFsIlEX3van3srQ2Kw9eQZkH8SPDAzjXkAm2PNIMeHlI1OLtrShcDwjYN78CVHGX0lyb0
+ wt9AFIoO7GGp5weEXy56nXV9vwJEXgd7day/fmuU9Cfd2lDA==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
+ brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
+ dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 173039613@qq.com
+Subject: [PATCH v2 6/6] drm/panel: Add Freenove EK79007 panel driver
+Date: Fri, 25 Dec 2026 09:46:28 +0800
+X-OQ-MSGID: <20261225014629.197-6-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -97,56 +79,296 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cdv_hdmi_detect() and psb_intel_sdvo_hdmi_sink_detect() both obtain the
-EDID through drm_get_edid(), which already calls
-drm_connector_update_edid_property() to update connector->display_info.
+Add a driver for the Freenove FNK0118C 7-inch 1024x600 MIPI-DSI panel.
+The panel uses the EK79007 controller in video mode on two data lanes.
+Power and reset are sequenced through the vdd and avdd regulators and
+the reset GPIO.
 
-Use connector->display_info.is_hdmi and
-connector->display_info.has_audio directly instead of calling
-drm_detect_hdmi_monitor() and drm_detect_monitor_audio(), respectively.
+The driver waits 5 ms after sleep-out and does not send display on, as
+raised in review of the downstream version. Display off is not sent
+either.
 
-Signed-off-by: Archit More <architmore303@gmail.com>
+Co-developed-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: Zhentao Lin <173039613@qq.com>
 ---
-Compile-tested only on x86_64 (W=1, CONFIG_DRM_GMA500=m); no hardware available.
-  
-Note: hdmi_priv->has_hdmi_sink in cdv_intel_hdmi.c appears unused in gma500;
-happy to drop it in v2 if you prefer.
+ MAINTAINERS                                   |   1 +
+ drivers/gpu/drm/panel/Kconfig                 |  12 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ .../gpu/drm/panel/panel-freenove-ek79007.c    | 217 ++++++++++++++++++
+ 4 files changed, 231 insertions(+)
+ create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
 
- drivers/gpu/drm/gma500/cdv_intel_hdmi.c | 4 ++--
- drivers/gpu/drm/gma500/psb_intel_sdvo.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/gma500/cdv_intel_hdmi.c b/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
-index 757ff9408250..4ba511e4e35e 100644
---- a/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
-+++ b/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
-@@ -140,9 +140,9 @@ static enum drm_connector_status cdv_hdmi_detect(
- 		if (edid->input & DRM_EDID_INPUT_DIGITAL) {
- 			status = connector_status_connected;
- 			hdmi_priv->has_hdmi_sink =
--						drm_detect_hdmi_monitor(edid);
-+						connector->display_info.is_hdmi;
- 			hdmi_priv->has_hdmi_audio =
--						drm_detect_monitor_audio(edid);
-+						connector->display_info.has_audio;
- 		}
- 		kfree(edid);
- 	}
-diff --git a/drivers/gpu/drm/gma500/psb_intel_sdvo.c b/drivers/gpu/drm/gma500/psb_intel_sdvo.c
-index 3ca11aad569d..1a6826b671ee 100644
---- a/drivers/gpu/drm/gma500/psb_intel_sdvo.c
-+++ b/drivers/gpu/drm/gma500/psb_intel_sdvo.c
-@@ -1289,8 +1289,8 @@ psb_intel_sdvo_hdmi_sink_detect(struct drm_connector *connector)
- 		if (edid->input & DRM_EDID_INPUT_DIGITAL) {
- 			status = connector_status_connected;
- 			if (psb_intel_sdvo->is_hdmi) {
--				psb_intel_sdvo->has_hdmi_monitor = drm_detect_hdmi_monitor(edid);
--				psb_intel_sdvo->has_hdmi_audio = drm_detect_monitor_audio(edid);
-+				psb_intel_sdvo->has_hdmi_monitor = connector->display_info.is_hdmi;
-+				psb_intel_sdvo->has_hdmi_audio = connector->display_info.has_audio;
- 			}
- 		} else
- 			status = connector_status_disconnected;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ac0dcfbde..cc3e59e38 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8340,6 +8340,7 @@ DRM DRIVER FOR FREENOVE EK79007 PANELS
+ M:	Zhentao Lin <173039613@qq.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
++F:	drivers/gpu/drm/panel/panel-freenove-ek79007.c
+ 
+ DRM DRIVER FOR GENERIC EDP PANELS
+ R:	Douglas Anderson <dianders@chromium.org>
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 7a520b4d6..a98842f6e 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -190,6 +190,18 @@ config DRM_PANEL_FOCALTECH_OTA7290B
+ 	  to enable support for this panel. To compile this driver as a module,
+ 	  choose M here.
+ 
++config DRM_PANEL_FREENOVE_EK79007
++	tristate "Freenove FNK0118C EK79007 MIPI-DSI panel"
++	depends on OF
++	depends on GPIOLIB
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	select DRM_KMS_HELPER
++	help
++	  Say Y here if you want to enable support for the Freenove FNK0118C
++	  7" 1024x600 MIPI-DSI touch panel, which is based on the EK79007
++	  controller. To compile this driver as a module, choose M here.
++
+ config DRM_PANEL_DSI_CM
+ 	tristate "Generic DSI command mode panels"
+ 	depends on OF
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index da5175909..222543653 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -21,6 +21,7 @@ obj-$(CONFIG_DRM_PANEL_ELIDA_KD35T133) += panel-elida-kd35t133.o
+ obj-$(CONFIG_DRM_PANEL_FEIXIN_K101_IM2BA02) += panel-feixin-k101-im2ba02.o
+ obj-$(CONFIG_DRM_PANEL_FEIYANG_FY07024DI26A30D) += panel-feiyang-fy07024di26a30d.o
+ obj-$(CONFIG_DRM_PANEL_FOCALTECH_OTA7290B) += panel-focaltech-ota7290b.o
++obj-$(CONFIG_DRM_PANEL_FREENOVE_EK79007) += panel-freenove-ek79007.o
+ obj-$(CONFIG_DRM_PANEL_HIMAX_HX8279) += panel-himax-hx8279.o
+ obj-$(CONFIG_DRM_PANEL_HIMAX_HX83102) += panel-himax-hx83102.o
+ obj-$(CONFIG_DRM_PANEL_HIMAX_HX83112A) += panel-himax-hx83112a.o
+diff --git a/drivers/gpu/drm/panel/panel-freenove-ek79007.c b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
+new file mode 100644
+index 000000000..b02e854a9
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
+@@ -0,0 +1,217 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Freenove FNK0118C 7" 1024x600 MIPI-DSI panel (EK79007)
++ */
++
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regulator/consumer.h>
++
++#include <drm/drm_connector.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_of.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++
++struct freenove_panel {
++	struct drm_panel base;
++	struct mipi_dsi_device *dsi;
++	struct regulator *vdd;
++	struct regulator *avdd;
++	struct gpio_desc *reset;
++	enum drm_panel_orientation orientation;
++};
++
++static inline struct freenove_panel *to_freenove_panel(struct drm_panel *panel)
++{
++	return container_of(panel, struct freenove_panel, base);
++}
++
++static const struct drm_display_mode freenove_panel_mode = {
++	.clock = 51700,
++
++	.hdisplay = 1024,
++	.hsync_start = 1024 + 160,
++	.hsync_end = 1024 + 160 + 10,
++	.htotal = 1024 + 160 + 10 + 160,
++
++	.vdisplay = 600,
++	.vsync_start = 600 + 12,
++	.vsync_end = 600 + 12 + 1,
++	.vtotal = 600 + 12 + 1 + 23,
++
++	.width_mm = 154,
++	.height_mm = 86,
++	.type = DRM_MODE_TYPE_DRIVER,
++};
++
++static int freenove_panel_init(struct freenove_panel *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x80, 0x8b);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x81, 0x78);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x82, 0x84);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x83, 0x88);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x84, 0xa8);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x85, 0xe3);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x86, 0x88);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x87, 0x5a);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x80);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb1, 0x30);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb2, 0x50);
++
++	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_usleep_range(&dsi_ctx, 5000, 6000);
++
++	return dsi_ctx.accum_err;
++}
++
++static int freenove_panel_prepare(struct drm_panel *panel)
++{
++	struct freenove_panel *ctx = to_freenove_panel(panel);
++	int ret;
++
++	ret = regulator_enable(ctx->vdd);
++	if (ret)
++		return ret;
++
++	ret = regulator_enable(ctx->avdd);
++	if (ret)
++		goto err_disable_vdd;
++
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	msleep(60);
++	gpiod_set_value_cansleep(ctx->reset, 0);
++	msleep(60);
++
++	ret = freenove_panel_init(ctx);
++	if (ret)
++		goto err_disable_avdd;
++
++	return 0;
++
++err_disable_avdd:
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	regulator_disable(ctx->avdd);
++err_disable_vdd:
++	regulator_disable(ctx->vdd);
++	return ret;
++}
++
++static int freenove_panel_unprepare(struct drm_panel *panel)
++{
++	struct freenove_panel *ctx = to_freenove_panel(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	msleep(20);
++
++	regulator_disable(ctx->avdd);
++	msleep(20);
++
++	regulator_disable(ctx->vdd);
++
++	return 0;
++}
++
++static int freenove_panel_get_modes(struct drm_panel *panel,
++				    struct drm_connector *connector)
++{
++	return drm_connector_helper_get_modes_fixed(connector, &freenove_panel_mode);
++}
++
++static enum drm_panel_orientation
++freenove_panel_get_orientation(struct drm_panel *panel)
++{
++	struct freenove_panel *ctx = to_freenove_panel(panel);
++
++	return ctx->orientation;
++}
++
++static const struct drm_panel_funcs freenove_panel_funcs = {
++	.prepare = freenove_panel_prepare,
++	.unprepare = freenove_panel_unprepare,
++	.get_modes = freenove_panel_get_modes,
++	.get_orientation = freenove_panel_get_orientation,
++};
++
++static int freenove_panel_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct freenove_panel *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct freenove_panel, base,
++				   &freenove_panel_funcs,
++				   DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	ctx->dsi = dsi;
++
++	ctx->vdd = devm_regulator_get(dev, "vdd");
++	if (IS_ERR(ctx->vdd))
++		return dev_err_probe(dev, PTR_ERR(ctx->vdd),
++				     "failed to get vdd regulator\n");
++
++	ctx->avdd = devm_regulator_get(dev, "avdd");
++	if (IS_ERR(ctx->avdd))
++		return dev_err_probe(dev, PTR_ERR(ctx->avdd),
++				     "failed to get avdd regulator\n");
++
++	ctx->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ctx->reset))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset),
++				     "failed to get reset GPIO\n");
++
++	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get orientation\n");
++
++	ret = drm_panel_of_backlight(&ctx->base);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get backlight\n");
++
++	ctx->base.prepare_prev_first = true;
++
++	dsi->mode_flags = MIPI_DSI_MODE_VIDEO_HSE | MIPI_DSI_MODE_VIDEO |
++			  MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->lanes = 2;
++
++	ret = devm_drm_panel_add(dev, &ctx->base);
++	if (ret)
++		return ret;
++
++	ret = devm_mipi_dsi_attach(dev, dsi);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
++
++	return 0;
++}
++
++static const struct of_device_id freenove_panel_of_match[] = {
++	{ .compatible = "freenove,ek79007-7inch-c" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, freenove_panel_of_match);
++
++static struct mipi_dsi_driver freenove_panel_dsi_driver = {
++	.probe = freenove_panel_probe,
++	.driver = {
++		.name = "panel-freenove-ek79007",
++		.of_match_table = freenove_panel_of_match,
++	},
++};
++module_mipi_dsi_driver(freenove_panel_dsi_driver);
++
++MODULE_AUTHOR("SuhaylZhao <895761900@qq.com>");
++MODULE_DESCRIPTION("DRM driver for the Freenove FNK0118C EK79007 MIPI-DSI panel");
++MODULE_LICENSE("GPL");
 -- 
-2.34.1
+2.56.1.windows.1
 
