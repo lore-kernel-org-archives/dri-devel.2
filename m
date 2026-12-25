@@ -2,89 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9BD606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867C2606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dr3OEcXu
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=Tx29gSP/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0083110EA7B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2505D10EA7F;
 	Sun, 27 Dec 2026 17:20:04 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5839F10E7BA
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 19:19:26 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4f13ac1b76bso1829486f8f.1
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:19:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798312765; x=1798917565; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=c6/JzYzedABD7LUMMMj8g0Q9qR2K/d5XYNAvqJ0OsLI=;
- b=Dr3OEcXul8VXw6q6X0yrQhZMVUTExmMaj1OjXYdGPIS5XjrHk6//gjJsD2zJuL/wns
- bQshr3rPENIlcT2vSdOqACkSC3DwssQyMhOzzCC7BJbGk/1O6hOIt0skoz7j+Cc2wL5R
- DEzwbRAQxsurJNRUL7RrVevvunbsPRknFcjaNdpI2SNlqzx6gpPri5SxzfEnpis15z1t
- Vq0hotFcb2rU+hI9B5wW1KlkBETnUgPb7Sl7FRKbTsM5KSEfI4kVIXg+0PeA1bCZ5Hwk
- /ZT9NYUfkY46wBcNfa4RB9IZOl0eL2GFsyckUiRsFBjUWGFLXHAZYJde+T8bRIwbYX5H
- bDuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798312765; x=1798917565;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=c6/JzYzedABD7LUMMMj8g0Q9qR2K/d5XYNAvqJ0OsLI=;
- b=i7vZVh1/ieZSBUEaRXVgErfyjkf34QEObV8FMEYGG+kAM57HjW7Ux8g8kn9/TwBd6e
- 9hFsW6Uvy+gmxLvTc+iyPNDEFpYHjZdvR/OTISJQYbCi5HohVfxZw3BfwZSAdm62qNMZ
- 7MggKi2jbHAqd8zL53o7P+uw/MyrIjq0nkTfZw3zu/Hlw+deaSxhosk/H4qJuFEtP0N4
- ++Lcp39XtjELT2dATs5A9+9nodF9mqj+J24UJjod5NYMuYYhenPuKPIWsEWUqV/wnq1d
- TkSHn//QKoOueekCa3xvhSrMPrKJy7lrwZCmKhaheh68wYnIdGZSD4/Aa5/4trq5Snn8
- IiAw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEDABtKVLWcuzIe66kobbwf0PdyO0xk/d/Eh64maEizSY1qOu/mSfq8Euse7IxfeXWH/avd0TmVNpQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGdUG59pNiPLAUNxsQyc9BRvkYq7PsZ18QXGgMgr257bgb2hMf7
- WaqnSDhbh4rtWDsPCOBxB/lELJVVD3aksIdj+26F7YUmodEvEKmSx5yV
-X-Gm-Gg: AZFdTZcqadgJMd1Z1YeuPo23GV2XpFeRRwYbScINK2eA3lSrCSVzlw3kj9oYh7/pARX
- YFgsgapzrVc7lgWk18wSwicTwQLtTLDPtNIR8c4PXT9CpEdYwLpPaEdjAYNWAfWgSDh3T45Nwfn
- m4YEDiUvZmyG1tXuettoLl1bNJFlphifT2reaMUbt0G6/vwv5S5co7ktYdzRZjsSEMUQtrJYab9
- Xn5La2k4oWHK4fPhLmXxrCpBWwmdWGW6ixWofKeXybaMhKVeKa6YpitY+O5nVH83Tz07U9/44nH
- l30uIaQQfDhUsntdPF2CNfo/QMj4P3/9G+d6WF/mGxHGACFzZDPYiM9oTM5SNYi1GNuQP2KuJWg
- 1olqzYxlj18cZJxWRDzdXJ+Br5YCNz/4Il7d0dXUUW52stkl/mL7xagM5fvS4YjKuz4OUU3LMdw
- vtV54HKmD6NUYyrapCSmFTDZYVOaFIR7w4sb+Mxhd/d6dVz8761U2L2NpVG7+46JiG6ksy+P5//
- gXiUIyt8sLY25PSRGLudBaK2oTi77QnhHlD4v4SEnSaMpj4o8Dm+KeuAEIbBTdzGVmwIJtIgt2l
- lHbE93Ywh+l/qaxHn8rg+H8F0+RZ9DGxVfTVUgvg0PvcmsY3Xl22YYdTcg7XEvadzhDtYKXNqEf
- iPlCexTVUGICQSI7ctM9TC3EfF8IqhlNZP0o=
-X-Received: by 2002:a05:6000:1868:b0:4b7:7db4:2cd8 with SMTP id
- ffacd0b85a97d-4effe8b8ab0mr25955580f8f.35.1798312764647; 
- Sat, 26 Dec 2026 11:19:24 -0800 (PST)
-Received: from al ([2a00:23ee:21a0:712:7c93:4d67:a40c:a0df])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efe04844c1sm42087355f8f.6.2026.12.26.11.19.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 11:19:24 -0800 (PST)
-From: Aaron Lloyd <aaron.ilift@gmail.com>
-To: "T.J. Mercier" <tjmercier@google.com>,
- Yonghong Song <yonghong.song@linux.dev>,
- Alexei Starovoitov <ast@kernel.org>
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf v2 1/2] bpf: Fix reference leak in the dmabuf iterator
-Date: Sat, 26 Dec 2026 19:19:05 +0000
-Message-ID: <20261226191906.37326-2-aaron.ilift@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226191906.37326-1-aaron.ilift@gmail.com>
-References: <20261226191906.37326-1-aaron.ilift@gmail.com>
+X-Greylist: delayed 10948 seconds by postgrey-1.36 at gabe;
+ Fri, 25 Dec 2026 19:58:40 UTC
+Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com
+ [203.205.221.252])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 77EF610E199
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 19:58:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+ s=s201512; t=1798228717;
+ bh=dIzgPNEYh9tXDanhJLNKoe/CKGYub/M9rTyUVZBj+FI=;
+ h=From:Date:Subject:To:Cc;
+ b=Tx29gSP/NA5vAa/K3MOCyl9lSwJ8wiiZTjNxN0jys1nT9GdNbgaLsYYSU4bB0n5dt
+ FxzjixcOeikD6fE4+tRdVQK+KgFPA5IOhDHB6OL5+LbM9hKGDfpclF+WqbIoxjEGdY
+ ZHPdA2pQcHcDu/RozrAG7EIro9KazjCG6n8ebL+o=
+Received: from localhost ([122.4.102.198])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id DB63326B; Sat, 26 Dec 2026 00:54:54 +0800
+X-QQ-mid: xmsmtpt1798217694t67mcodpf
+Message-ID: <tencent_E2402EC259496252472EC2C6B0759DEEF308@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoetFqmcQn4/SGowXEssw4el7/OoJrB7aDxr8F976WORbZnvoPCYD
+ 1QSbywS7m7pUUWNqS0ScZ2l05qUxOwL1oYZuxU9VQwHflD6OG14lOB4N1fhhdgpSnF6N85NL8Vq9
+ pp4m8EBaFBuDeQDxbwIRZwKtL2185cJ+FNNaEzTkVRDt+/Fv2hfV6jgnFU4Zc046TDjhrwQqSY/Y
+ YTc1/JRcrtm4nwg7odkC0fzXs/TFs9CmVvIU3i4F9QrrXENP8s8NWmeETV63kD5J4jaRvmi5VitM
+ HF22Hrus0/3/SVh9LhYV/xW6qNMeXUI3XdMNhs5m++1OJvq1YBnXtEj5IpXUhsV/yntoIwRrcdmB
+ AXScley3nMbqgZCBpNhGUwN/Pfd7BAz/pGkXVMwbCToHdO7Yn5v+X9AgFijoZdxcfLLkHbYY1fRi
+ WO7sZAr6bc56GgIzaulnFLBdmOykKtYywOrGbjxD63FLZ0Ai013BoxEegKN05pGjIn3yKsS/Q7Cz
+ zrkm7i7/i6wXS7Cbu7YGYtsc/1IGtOp7zUh3R7z4JH03JA8DyFPJ71PcGWT673/c8QGJhsKR1MrN
+ aWO3z5IlvD6c/WLXmu+Ew9eAwtukTfRW3rWUEQCock3YAW2GxOLiCrj3dTLrmEgx5sIrSkrdTJkO
+ KMF5l9jFv7CESkkcpBM3vDX6dhHR4Ar1MGhC58D9IQc6MDgk1zvk0O+eb2kbfjIZ2d5vv/NoYLyb
+ IqY5gtBHJseJxoXTzfX8SNTuxi3zhteQp5/rrGHbL3XOGUekLJd0AEuzCUAbzKtQbhqo7LoFiDRW
+ tDu2Oynh+aOxj3nZ2D8oerYDcBvQSDmIQFjg9+U/gKTZltjasXTaGtpYYVYXJlZ/eNA7bkpenJke
+ UMHZuhZmohg0iIGmF1os43oRrIJHlG4ibjYQTibSWNuFYL7Aoo2oM9qDuG+NcSXmM8UaI691J3iJ
+ UYQJQNpPkXIZmCEJd319Z2plW+Gd4smv3EmL6Ucixcc9i7GUq2U4b1FFuC5OfKXwfL6pdnuOwERN
+ 5uI5/DVXFTQ0mwU9J5wNo2U8/S9Cgsp4wHMlbkNu1liQk6/KVK2NGx2s11+KOpUntaJ36J/Okr7t
+ sP73djcbAr3sFIuro=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-USESPAMBG: true
+From: Ruiqi Liu <Pnut@vip.qq.com>
+Date: Sat, 26 Dec 2026 00:54:53 +0800
+Subject: [PATCH] drm/panel-edp: Add ZTR ZTRH140FHD09 (Cool Pi CM5 GenBook)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-OQ-MSGID: <20261226-b4-panel-edp-ztrh140fhd09-v1-1-2eb8f4c99892@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMSw4CIRAFrzLptZ0A8wnjVYwLPo1gFAmgMU7m7
+ oIu6+VVbVAoBypwHDbI9AolPGIDfhjAeBUvhME2BsHEwoWYUU+YVKQbkk34qdnziTlv2YqOj3J
+ cl1kaIaH5KZML71/7dP5zeeormdqD/aFVIdRZReP7dFelUoZ9/wJHUuSQlgAAAA==
+X-Change-ID: 20261225-b4-panel-edp-ztrh140fhd09-f13839658c28
+To: Douglas Anderson <dianders@chromium.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
+X-Mailer: b4 0.16.0
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,55 +86,96 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Aaron Lloyd <aaron@iterationlab.io>
+The internal 14" 1920x1080 eDP panel of the Cool Pi CM5 GenBook (RK3588)
+is not in edp_panels[], so every boot produces the deliberate WARN_ON
+splat in panel_edp_probe() and the panel falls back to conservative
+timings:
 
-If a dmabuf iterator program returns 1 to retry the first buffer, or its
-output for that buffer overflows the seq_file buffer, read() fails and user
-space can try again. dmabuf_iter_seq_stop() has saved the buffer and its
-reference in p->dmabuf, but *pos is still 0, so dmabuf_iter_seq_start()
-ignores p->dmabuf and takes a new reference.
+  WARNING: drivers/gpu/drm/panel/panel-edp.c:829 at panel_edp_probe+0x38c/0x568 [panel_edp]
+  panel-simple-dp-aux aux-fded0000.edp:
+      Unknown panel ZTR 0x0013, using conservative timings
 
-If a later read() stops before the end, the saved reference is overwritten
-and the buffer is never freed. Otherwise the read() after the end resumes
-from p->dmabuf and outputs all buffers again.
+EDID, read over the panel's DP AUX DDC bus:
 
-Advance *pos before dma_buf_iter_begin(), as cgroup_iter_seq_start() does.
-If the list is empty, later reads now stay at the end too.
+  00 ff ff ff ff ff ff 00 6a 92 13 00 00 00 00 00
+  2f 21 01 04 a5 1f 11 78 03 ee 95 a3 54 4c 99 26
+  0f 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+  01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
+  36 00 35 ae 10 00 00 1a 00 00 00 10 00 30 3c 43
+  43 0f 00 0a 20 20 20 20 20 20 00 00 00 fe 00 43
+  53 4f 54 20 54 39 0a 20 20 20 20 20 00 00 00 fe
+  00 5a 54 52 48 31 34 30 46 48 44 30 39 0a 00 4c
 
-Loading the program needs CAP_BPF and CAP_PERFMON.
+  Manufacturer: ZTR
+  Model: 0x0013
+  Made in: week 47 of 2023
+  Alphanumeric Data String: 'CSOT T9'
+  Alphanumeric Data String: 'ZTRH140FHD09'
+  DTD 1: 1920x1080 60.000000 Hz 16:9 (309 mm x 174 mm)
 
-Fixes: 234483565dbb ("bpf: Fix truncated dmabuf iterator reads")
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
-Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+No public datasheet exists for ZTRH140FHD09, so the timings are
+deliberately cautious rather than datasheet-derived. The conservative
+fallback sets unprepare=2000 and enable=200, where unprepare=2000 is an
+unknown-panel safety margin not used by any real panel entry in the
+file. delay_200_500_e200 keeps the 200 ms enable delay and 200 ms
+hpd_absent delay while using the standard 500 ms unprepare delay used
+across edp_panels[]. A shorter enable delay may work, but has not been
+validated here.
+
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
+Testing (Cool Pi CM5 GenBook RK3588):
+- Static / compile:
+  * In-tree scripts/checkpatch.pl --strict: 0 errors, 0 warnings,
+    0 checks (8 lines checked).
+  * make ARCH=arm64 W=1 drivers/gpu/drm/panel/panel-edp.o (GCC 14.2.0):
+    0 warnings, 0 errors.
+  * patch --fuzz=0 verified clean against live torvalds/linux master
+    and drm-misc-next (0 hunk drift).
+- Live physical hardware verification (Armbian 7.3.10-edge-rockchip64,
+  in-tree patched panel-edp.ko loaded from initramfs on clean boot):
+  * Boot log confirms:
+      panel-simple-dp-aux aux-fded0000.edp: Detected ZTR ZTRH140FHD09 (0x0013)
+  * panel_edp_probe() WARN_ON splat eliminated; /proc/sys/kernel/tainted
+    dropped from 512 to 0.
+  * 20/20 DPMS off/on cycles via Mutter DisplayConfig PowerSaveMode
+    (10 rapid 0.3s-off cycles stressing the 500 ms unprepare guard +
+    10 normal 1.0s-off cycles): vcc3v3_lcd regulator verified to toggle
+    disabled -> enabled on all 20/20 cycles, backlight stayed steady at
+    511/1666, 0 new dmesg errors/warnings/AUX timeouts (dmesg line count
+    842 -> 842), and human visual inspection confirmed zero flashes,
+    flicker, corruption, or turn-off/turn-on artifacts across all 20 cycles.
 
-Please queue this for stable.
+Tool-assisted development disclosure (per
+Documentation/process/generated-content.rst):
+- EDID capture/decode, public datasheet audit, patch authoring,
+  static/compile checks, and 20x HIL DPMS verification:
+  Antigravity CLI (Gemini Neon).
+- Independent blind pre-submission audit:
+  Antigravity CLI (Gemini Carbon).
+---
+ drivers/gpu/drm/panel/panel-edp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Tested on x86-64 in QEMU. With four buffers and 8-byte reads, each failed
-read() of the first buffer left one more reference to that buffer. With the
-fix, none are left, also with KASAN and lockdep. With the BPF CI config,
-test_progs, test_maps, test_sockmap and test_verifier show no new failures.
-
-Kang Chen's series for the open-coded dmabuf iterator [1] fixes a different
-bug.
-
-[1] https://lore.kernel.org/bpf/20261113035640.948458-1-k.chen@smail.nju.edu.cn/
-
- kernel/bpf/dmabuf_iter.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/kernel/bpf/dmabuf_iter.c b/kernel/bpf/dmabuf_iter.c
-index cd500248abd9..d3c1733e0530 100644
---- a/kernel/bpf/dmabuf_iter.c
-+++ b/kernel/bpf/dmabuf_iter.c
-@@ -34,6 +34,7 @@ static void *dmabuf_iter_seq_start(struct seq_file *seq, loff_t *pos)
- 		return dmabuf;
- 	}
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index f7add22cc..db6589917 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2215,6 +2215,8 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2137, &delay_200_500_e50, "TM140VDXP15"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2139, &delay_200_500_e80_pu100, "TM156VDXP25"),
  
-+	++*pos;
- 	return dma_buf_iter_begin();
- }
++	EDP_PANEL_ENTRY('Z', 'T', 'R', 0x0013, &delay_200_500_e200, "ZTRH140FHD09"),
++
+ 	{ /* sentinal */ }
+ };
  
--- 
-2.53.0
+
+---
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+change-id: 20261225-b4-panel-edp-ztrh140fhd09-f13839658c28
+
+Best regards,
+--  
+Ruiqi Liu <Pnut@vip.qq.com>
 
