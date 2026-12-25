@@ -2,80 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45D3606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C019606A31F
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1zkDfYM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwOfmnR2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2E2110F3A6;
-	Fri, 25 Dec 2026 09:35:50 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1AC5F10E4C3
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 12:21:25 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bd84544573so20370905e9.0
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 04:21:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798114883; x=1798719683; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
- b=k1zkDfYMijEfKszY1bEUGQjz7lHJsr3jx/deVv2Xco7tv1T5w7t4mpuUfr6vjR3pMl
- w6Ozc1jC1jPaTbRujEmUpssNu+qpIzhA0P4ACgaNLdRZyCket6J3m87rVhvfzRcqN5kD
- l+MvI12HZjlcpeFtYW0igKvNExi/KISmGLoRAfa44QhARv3rOk7UDsDLLzBeHrZ+yakr
- +OnZF+cQGfvmw/iMRzrGhMlufu2Gj6L2bs67I/rLdw8kq80ifOoi8Ei+Qp6kOyDwaN/S
- QW/vdf/HODZaipN0v+UONrz4CAwnWrohNnkU9Oo1jJARF4Ww/b+dslUGXtIrhmGOzwEG
- ooaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798114883; x=1798719683;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
- b=ol8Bsk2JioiOatL7mkpnaCRKixxSUuHBvrgdcx4N5GgNLbJXAtanmvE03Vt5Y5NGZP
- aRBIezZxz44LMf/kZYggoFY62fe2zHYbGUW2mhoKx2qj+v6lOZrAP5jbHOVod/ENJr9m
- 4B/nyvED96NavS/OgYFg2s5G97TgFjuA7oq6ShFmX4wAV9OMBbBJcDW/MeP09Gz2koFF
- o9sqDApFOi7RZz+apg8lGr+X28HYiR8eg+07uwRHS1iGuuhU7PMlyvyE8WSc01kIjtjl
- iuv96vhN+x1E7DNZBRYlx0cyZrbrxtVYuQHooiKlCWdyGP5DCQWJ49loorbWROdoRIr6
- VKWg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFqyJCIpujXVOKrlyg+JT40BfmnhvtKOR5aKHAuweYQtNvquGsG7Szf2VCWg8GkeYhuAVUPc9MM/ME=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEC4CnEt5qliPaSZKgPeHdfzhfldN4ZFtj1q+yUhe7mI+Y+Jh5w
- /M+FKwRzEdVeas7Mrwfhi0DEYse/WNuKE2XLkPA/WYDcqWm8MwFTaF3H
-X-Gm-Gg: AZFdTZerZ49mgmGofBFfJhAs27X6T72Lwk5pfk6MSNYHaUOjGVHJJCDX/7N8ocHRyrE
- 2YCTGRxAi7YaioKjdxpU49NGRwzHuRQeN7Uo40SVlxaMoU66ZrU8Wcr7s6Zxp9nc9u/6Uk+ynDd
- lnNzNb3kKZ0ZFwLxZhN/RwibUlZPy1q/zDCuI/a+ke3utuib5678VhXtzZcPOLogLh8nQPafGAD
- HMHmSLTfKZx3vqP4SdLsBrUT6lSOgEtzVHfbNw9UWMCtrXfOLFewXlZyrTOibXiYHRaALhEoJov
- mlILG3GK3nq0P5KRCjt0S+zB965AZRA86PNlbm56VsqzRuDfIbsY3EvKsYzEioIbNhC60FJUtc3
- gjVix68rvv/UvSK86WJoxzFLvtKSJQo/NYci/RcF9iiKQLNih3f2/5xqiBYUIdpEmaLuCvfoC27
- umWOJnuXIp1IN5RVIW2euDRoCGHEGyULCeDULMsfAnKfJCDukLoHXrQI6kueLbZeKbFPHfgR+pm
- DYXNQuQLUp7v6ztzKzQjKbAeo9pNc8bVYTZfryqdstI49uHuXLprBrr1/KBeRJz6o/Fj0fkwoJG
- XmI9UEUzuj0ohSAq6i0mBPpsKsrMsHNCNy//oEIrRjgi4cl90SuW3caTItr6BhR3WxW1m/RNiO6
- ZU1T0zYKC66m1l8KR6eKLucjoSNOCqVgQ
-X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id
- 5b1f17b1804b1-4bdcf896660mr142530455e9.15.1798114883030; 
- Thu, 24 Dec 2026 04:21:23 -0800 (PST)
-Received: from lorenzcoder.home (217-149-162-234.nat.highway.telekom.at.
- [217.149.162.234]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efae474099sm30522371f8f.1.2026.12.24.04.21.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 04:21:22 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Anitha Chrisanthus <anitha.chrisanthus@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] drm/kmb: convert to drm_mode_config_helper_suspend/resume()
-Date: Thu, 24 Dec 2026 13:21:19 +0100
-Message-ID: <20261224122119.112309-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C01810E115;
+	Fri, 25 Dec 2026 09:42:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A75D810E115
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:42:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A27D660F97;
+ Fri, 25 Dec 2026 09:42:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462741F000D9;
+ Fri, 25 Dec 2026 09:42:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798191731;
+ bh=0oobAX/Ps0nI8ChENhI4y53s9x6/ztyRQ+WmuWcM50M=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=FwOfmnR2NWYHph3lPaHJk3FlkiGFvNZqnlF47sgWL2BS/+4Kh1XjkCSwYe96jA7ow
+ 9l45iF1VL3o/tan75uGeDRoA6TYHLDjop4zNguy6IM8DKlOfXzqojM8Dx06oy1Sn4t
+ 7zU/AYU8Mwpj5Lstu68LMSW+bRCL/EFk+u85893v0Smm4VlcY9vAC8fXLJ/7zJCt6M
+ fz0RtGdhj1QbJx3syL+6bcZDk6nVwvy4+BBMK99JT56QOgieQnHRl9qKhQtRiPC/CG
+ ZN6VkO89O3UsiX0KBQO7LYzCZ5UD66f7m6O33Gc23OwuWmlrFreF0r6Bxg9B3cH1fQ
+ 9lrgbGFqVxqxg==
+Message-ID: <sashiko-outbox-288118@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] fbdev: sh_mobile_lcdcfb: request and release MMIO region
+To: "Lorenz Barta" <lorenz.b.barta@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261223121254.99896-1-lorenz.b.barta@gmail.com>
+References: <20261223121254.99896-1-lorenz.b.barta@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Fri, 25 Dec 2026 09:33:16 +0000
+Date: Fri, 25 Dec 2026 09:42:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,90 +49,91 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use drm_mode_config_helper_suspend() and
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] fbdev: sh_mobile_lcdc_probe() leaks MMIO region when
+  ioremap() fails
+- [Low] fbdev: missing Fixes trailer for commit cfb4f5d1750e
+--
 
-drm_mode_config_helper_resume() instead of open-coding
+commit 49d6a7ef9d9771ccbf524646d560447f2e294734
+Author: Lorenz Barta <lorenz.b.barta@gmail.com>
 
-suspend/resume with drm_atomic_helper_suspend/resume() and
+> fbdev: sh_mobile_lcdcfb: request and release MMIO region
+>
+> sh_mobile_lcdc_probe() maps the controller's register region with
+> ioremap() but never calls request_mem_region() beforehand, so nothing
+> prevents another driver from mapping the same physical memory range
+> at the same time. sh_mobile_lcdc_remove() correspondingly calls
+> iounmap() without a matching release_mem_region().
+>
+> Add the missing request_mem_region()/release_mem_region() pair around
+> the existing ioremap()/iounmap() calls, following the pattern used by
+> other platform-device framebuffer drivers in this subsystem.
+>
+> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
 
-drm_kms_helper_poll_disable/enable(), and remove the now
+[Severity: Low]
+This looks like a bug fix for the missing MMIO region reservation.  Should
+this include:
 
-unused state field from struct kmb_drm_private.
+  Fixes: cfb4f5d1750e ("fbdev: SuperH Mobile LCDC Driver")
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- drivers/gpu/drm/kmb/kmb_drv.c | 20 ++++----------------
- drivers/gpu/drm/kmb/kmb_drv.h |  1 -
- 2 files changed, 4 insertions(+), 17 deletions(-)
+> diff --git a/drivers/video/fbdev/sh_mobile_lcdcfb.c b/drivers/video/fbdev=
+/sh_mobile_lcdcfb.c
+> index a8ef7c5993919..bca308a3a6be8 100644
+> --- a/drivers/video/fbdev/sh_mobile_lcdcfb.c
+> +++ b/drivers/video/fbdev/sh_mobile_lcdcfb.c
+> @@ -2300,9 +2300,12 @@ static void sh_mobile_lcdc_remove(struct platform_=
+device *pdev)
+>  		clk_put(priv->dot_clk);
+>  	}
+> =20
+> -	if (priv->base)
+> +	if (priv->base) {
+> +		struct resource *res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0=
+);
+>  		iounmap(priv->base);
+> -
+> +		if (res)
+> +			release_mem_region(res->start, resource_size(res));
+> +	}
+>  	if (priv->irq)
+>  		free_irq(priv->irq, priv);
+>  	kfree(priv);
+> @@ -2586,7 +2589,11 @@ static int sh_mobile_lcdc_probe(struct platform_de=
+vice *pdev)
+>  	/* for dual channel LCDC (MAIN + SUB) force shared format setting */
+>  	if (num_channels =3D=3D 2)
+>  		priv->forced_fourcc =3D pdata->ch[0].fourcc;
+> -
+> +	if (!request_mem_region(res->start, resource_size(res), dev_name(&pdev-=
+>dev))) {
+> +		dev_err(&pdev->dev, "unable to request mem region\n");
+> +		error =3D -EBUSY;
+> +		goto err1;
+> +	}
+>  	priv->base =3D ioremap(res->start, resource_size(res));
+>  	if (!priv->base) {
+>  		error =3D -ENOMEM;
 
-diff --git a/drivers/gpu/drm/kmb/kmb_drv.c b/drivers/gpu/drm/kmb/kmb_drv.c
-index 7c2eb1152f..c62062fd66 100644
---- a/drivers/gpu/drm/kmb/kmb_drv.c
-+++ b/drivers/gpu/drm/kmb/kmb_drv.c
-@@ -19,6 +19,7 @@
- #include <drm/drm_fbdev_dma.h>
- #include <drm/drm_gem_dma_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
-+#include <drm/drm_modeset_helper.h>
- #include <drm/drm_module.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
-@@ -591,31 +592,18 @@ MODULE_DEVICE_TABLE(of, kmb_of_match);
- static int __maybe_unused kmb_pm_suspend(struct device *dev)
- {
- 	struct drm_device *drm = dev_get_drvdata(dev);
--	struct kmb_drm_private *kmb = to_kmb(drm);
--
--	drm_kms_helper_poll_disable(drm);
--
--	kmb->state = drm_atomic_helper_suspend(drm);
--	if (IS_ERR(kmb->state)) {
--		drm_kms_helper_poll_enable(drm);
--		return PTR_ERR(kmb->state);
--	}
- 
--	return 0;
-+	return drm_mode_config_helper_suspend(drm);
- }
- 
- static int __maybe_unused kmb_pm_resume(struct device *dev)
- {
- 	struct drm_device *drm = dev_get_drvdata(dev);
--	struct kmb_drm_private *kmb = drm ? to_kmb(drm) : NULL;
- 
--	if (!kmb)
-+	if (!drm)
- 		return 0;
- 
--	drm_atomic_helper_resume(drm, kmb->state);
--	drm_kms_helper_poll_enable(drm);
--
--	return 0;
-+	return drm_mode_config_helper_resume(drm);
- }
- 
- static SIMPLE_DEV_PM_OPS(kmb_pm_ops, kmb_pm_suspend, kmb_pm_resume);
-diff --git a/drivers/gpu/drm/kmb/kmb_drv.h b/drivers/gpu/drm/kmb/kmb_drv.h
-index 52ec4c2369..1ef38e3734 100644
---- a/drivers/gpu/drm/kmb/kmb_drv.h
-+++ b/drivers/gpu/drm/kmb/kmb_drv.h
-@@ -52,7 +52,6 @@ struct kmb_drm_private {
- 	struct kmb_clock		kmb_clk;
- 	struct drm_crtc			crtc;
- 	struct kmb_plane		*plane;
--	struct drm_atomic_commit		*state;
- 	spinlock_t			irq_lock;
- 	int				irq_lcd;
- 	int				sys_clk_mhz;
--- 
-2.53.0
+[Severity: Medium]
+Does this leak the requested MMIO region when ioremap() fails?
 
+If request_mem_region() succeeds and ioremap() returns NULL,
+sh_mobile_lcdc_probe() jumps to err1 -> sh_mobile_lcdc_remove() with
+priv->base NULL.  Since sh_mobile_lcdc_remove() gates release_mem_region()
+on priv->base, the region stays reserved and future probes fail with -EBUSY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223121254.9989=
+6-1-lorenz.b.barta@gmail.com?part=3D1
