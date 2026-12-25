@@ -2,89 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C75606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA928606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIGtZ8Th
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rQoQJ+Gw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4473F10E5DE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 842AE10EA3B;
 	Sun, 27 Dec 2026 17:19:52 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 31FA710E2FD
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 15:18:22 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so29735315e9.0
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 07:18:22 -0800 (PST)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F22F10E2DA
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 12:26:56 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4f13ac1b5e1so2202643f8f.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 04:26:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798201615; cv=none;
+ d=google.com; s=arc-20260327;
+ b=eeVtJtk+bdJ9vVL0xTsS24eMlc6bXjtBXnTs5xwQQRPR9BGHrM1TwJ4ybyj0e9z+9/
+ WCU5Sco7Nlua97vJ64ji8k3XRQbOWMuvLMyZG9xWpnCvGH9ebv474lvCUVEd+ycsYwZT
+ 7c7Vrt3oVw0B64/6NfG26f+9B0u09z3t+WCAR7SSv8Uj6khGvFMjY+E2VM45MhyKZ9r4
+ G3gEsVH3kFk85zeiUzU/05+To1DKlP6PPd8EhD1JJs1K8GxOU3rmSsduZTvcZaHRqlND
+ nmcuKP0RvQpgiZYEzp0Tz+Iw5cwmLZNGzGsCDcr8LhWd/9eNdSIQumxqBFFM80dXaqZ4
+ yFlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
+ fh=TxNqCQfZkSJzJ7+koIv82dSUCuKxjUSMaACzFDJY5KI=;
+ b=qv4RZ0BsTN8HPrXy5hN6jOCvG7J4ZPF2RV88mwRtnvRccpQrPAFk+dgaeOrBmDSZom
+ 4oziwZ8KUkWx0RZTKe5eJG6RO3wZ4Kmi97C5hPK4awmpv1ueH8p3MxiKUB95TsVTSlzA
+ 51fU27c+2PPGqsJRevYiWPvJp/7ilh5hhhGOo+Uu2MlvsNlJ5RE4i8izhfkR0XZeklxV
+ DQ45x86aL6afzf7hC3LW5yVcv7vqMAqwe3PDAAVfDOyJoQ8ouKGqnis/N7NdklSh9OrG
+ GVow1I4hEE0j2egqHcLo6sKYBRb6HnXKcGyTVwkQmuGclzlxmWiGEb+HX1J2BnIAbNNZ
+ 8l3g==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798298300; x=1798903100; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=yzvpG1OTgpylyB+xWAPB3VJ8W/LT/Gojjf9SU529NRo=;
- b=rIGtZ8ThWPgIjpQWB/ux6+QbQs/Xh99qPWt8MNiUb4OZ0YHxqUuo3U2siADAgU4NlM
- pMby8F1hRy82i1jTb7IaaDBwBe5klcKjEVOnw9IdTQSNggtv7Nw2cqTTzUjt/Wm+Xees
- imdhcGstSwc5nf4onYAgJPf17fkHoyH5vbJQfPFLkF5XgQrsaC6YDXOtrqAIoawzO3Gl
- vN+cFfXIvDU0vdJQ7SRMJB3aH3jFyNOdnc8ltWM6h+40M+yjmGUgJWu3CuVcGuZFIB6N
- 3Aaqha8Q7S4k4ew8aFCdJgqUwAZOf7NxMHOcu3BdIfZW//4lZWbmmoy9UBWE/q7na7Ls
- NxTQ==
+ d=gmail.com; s=20260707; t=1798201615; x=1798806415; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
+ b=rQoQJ+Gw35lopAAcRntqs+hpruytY4kIEk1EXM6fnTF4WMMlhFHUgQSUKCAtgfdPcT
+ Sj6MW77uxe7bzEHNSbg0CYPn9vh8A54ZHUKDQbK356CZtU/rTS4Uml4gTKMKqR3kq74w
+ YAZU0twW4L3lVGJNKXAGU8ruQkvPeV6tq0hvvUyLElMZ3GF+PJCjhec5MDWnzDIQYM/x
+ uYh2ZmIlQ7VaT6cFMwufl2ipqjOu8zadTFqL/GeOnNCWZ1/sqY0usqotjmZ2uKja6IlT
+ z8HWOVFy8hA/UCVWXDPuEQMIzt56UN6Gzw8U/O35pb9NX45/X+b1d5yEVeKhQ99bxNB/
+ j3xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798298300; x=1798903100;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yzvpG1OTgpylyB+xWAPB3VJ8W/LT/Gojjf9SU529NRo=;
- b=06hQ7zFjasiZP71Lxua+PLzsVsZ5JMIL7NxmGAClkoRoUWAUGJ/jV+kb822AiMMCSR
- yhIjZy2swxpAFkDnQu8cZyfvJ3TMdRuz3rvHLqb7D7mmy/XGfVQWFDmpjmlkTgyBLkXz
- YUwXdqGPWJ2f0Q5wGj3GDjFl0UZFcPylWPhIUMwxQY5GHFEGYc2oMWQCc6Jz02JfHB5G
- 7KraEfH6Ij2aBhZDjxdHiPYfkaZkm7N313PPYk0zlPb4gRWhI/Y4/y8htK7gkwj2xp1Z
- zk06SeTpveDm0Epn+KTKEequYN+GU/vjLVZQX4eTkaKR6EVz+RN/GzddkfynxfkBY2K5
- vopg==
+ d=1e100.net; s=20260707; t=1798201615; x=1798806415;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
+ b=kK5/YHYh6fBGzsI3p/KP63j9zMTMV3vLpcWZlXR5AxAYmZzGN7fiJG59Ne/XcTHwAb
+ socHe0P2YaJwwbdgutwsOsFilwtOWSM3bM0fEdeOTxYhvwCmiGzDJ97Gd4LUEO1CELk4
+ ykFfEoHx8MR/9+BQphgrvDF31xtGVhOUIffzdSXs70csDZ266F7aVmm1+z8X72EQbXY9
+ DWntqzmbACri8hUulZBZ5lOD4BjWF3WyufWhppDZ2Uf1t398ky9vEz1Co1GSE6Jo5zb9
+ v5ZCRfdGHoOyAMZZTUU71N7pfYW9Nrucxo2i+vsBQuoRqflD7+AsK8A0VpQgNv9ZOrsK
+ K3ew==
 X-Forwarded-Encrypted: i=1;
- AL+hErE9frHoIrZn3zAJkqWwHwA5CpNeNtqMdU8qEPOvH45ieTvrfPG0Gx4cNZRZLFCMCo9G4JwDxzZBg30=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGi906sMEfclViOGTuumhn4qt3sUud25HDscxcAv2lJDSWsxEoR
- X1kGU/kjH6C6DxZdsPE6shY/is0uLspneI3fy0NEeB9hw5zZZj2hSucx
-X-Gm-Gg: AZFdTZciwv+P+98aF1bjnUWdQyiBx5ka7lHAGMRONWZCXh0rQ0xZUJO0a+/F/3f0HMH
- 3E4/vWI5u7PzOkyeKpSeEyLzgc2zZkPTw3JI+szbkGXD2UgcSj2XI6HdVjsK6exzwjxobdRXCSS
- MbtEIONMXUtOv5338ZMIac5ddynzCg2FdCgtxYVsHtuLQu9Ax0nN8gv+oaY7gEjDjsdMfg0hNIr
- v5KAMAHYCnq2MKYQx+tei61cwEWNjx1QToMKaUrazCgwpfYKFgStvX7SpyVPOV+P9kDnmsI6UJ5
- f9ddLBNiv+V5++BjayjcCcat7L0aXtkWJD6iu7KWanZR0NwUQh9QcCq8wvt9uZadkh4bxbJKtBv
- TlPi7KCExXxbbtvbli5sKn/k4br0TfWLsA9s6hKVZrCsggZyRLLkrZrprx6AsEG7A0Xv1yzsZgD
- lJz0PlR6j0ijlTxHY3L+MrFMxNF7BSUVIsLeXfOZjCZPbObpVcWzf01jvHTqIOkTLKu99QnvgyR
- 7Hh7IbFKDuguZZkgnHZ3qzlc1LlxnYeIOCdZ9BkoF+oQj1ji2T/2xLAk79D/7loh1kO0BlX0aI8
- fGKObFCScLmnzQ74XC5NiqYkuCDbCvKiBfqcvS3d94qZvn7RTy9AEalGdfag66rzzCZuMUvi++G
- aI62z0McZ7NISx4Zb9cnhPGAeFNDN2AONQz/ZGf7/tRQ/PEXLP2DP+VyBxA==
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id
- 5b1f17b1804b1-4bdcf8ab6c0mr256794565e9.13.1798298300643; 
- Sat, 26 Dec 2026 07:18:20 -0800 (PST)
-Received: from al ([2a00:23ee:16c0:366f:c8eb:bfe5:8c68:930c])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5d3a5f4sm516908445e9.15.2026.12.26.07.18.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 07:18:20 -0800 (PST)
-From: Aaron Lloyd <aaron.ilift@gmail.com>
-To: "T.J. Mercier" <tjmercier@google.com>,
- Yonghong Song <yonghong.song@linux.dev>,
- Alexei Starovoitov <ast@kernel.org>
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf 1/2] bpf: Fix reference leak in the dmabuf iterator
-Date: Sat, 26 Dec 2026 15:18:00 +0000
-Message-ID: <20261226151801.371978-2-aaron.ilift@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226151801.371978-1-aaron.ilift@gmail.com>
-References: <20261226151801.371978-1-aaron.ilift@gmail.com>
+ AL+hErFIAL3RCHnVmkZYtfRLMFt6i5xih9IJ3TfDK9dLg6D4pZq4m4BAS5fVhPTXuRMoZjRzficwgYjcDtw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHO9MvKAq2ch9zcFlPEVBUrcr+CwxwNogMwxNFmsc5fSLMZvTPA
+ osrCaknTdyplw/MLUYJS7mWrhn/dM+iUTa17CzjykQXC59FMwnsxz057qrfEJoVLt5tDaZsVq7M
+ m1XclWy7xZ+gH8Rz94C1w15lVjh8EOcE=
+X-Gm-Gg: AZFdTZcBOVQqrn/Xw+ab2nIgK2kAaldrRzywnGGbyZdXchZiW89QiVzin6VQ0XlBeCL
+ Ng6CYcJaPSX5pS4NdHuJauOcPnFeI2T3vqhbKe6mm/zkbRGx7lojaMiF6Hscb5RtyBClE8iRN3R
+ zVmX649MOh5dxuS5Ool9PQ3Cf+JOQ63QMHYC+80/rUl93L8QJjZhHCSjinrslx/hmR7ePoOXNuF
+ 1+kn8kV65AJXjWhsFG2BBqCrimmJ0yjXT+isthp2jyfg0rzIMdPMqjgh4ebjrd7RL8xkur+fFUw
+ T8XKlTrbRKtmcK/+7SXRTYM06LkxjlvgMW23N1cyfNnqpfdYUlHJvsqmXpkHos7i4M+mWgMjgJm
+ 5ixCb2DQdPWuuZYf0DRmMgyO0wbaHFHC5FcBG+Ngg+/6LN6/t4II6fu7aClprNBxH9KBSQxcBoB
+ dYUMcbW663YdPP6pQ=
+X-Received: by 2002:a05:6000:240f:b0:4f1:5b83:6e2e with SMTP id
+ ffacd0b85a97d-4f15b8370e1mr2107162f8f.6.1798201614528; Fri, 25 Dec 2026
+ 04:26:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261225032700.373286-1-gyula.sbk@gmail.com>
+ <sashiko-outbox-288127@kernel.org>
+In-Reply-To: <sashiko-outbox-288127@kernel.org>
+From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
+Date: Fri, 25 Dec 2026 13:26:43 +0100
+X-Gm-Features: Aa3M54qFvWRvUJzXyVt1P9h_oK-H7XH5MQVo4GBzeo8cNUDM3bDHySw16nY2BtY
+Message-ID: <CADpv5=3ZCLmo-R=w346VB3Cu2Fz0d=OdjKS7ZrsST=8_t_Xmpg@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: bring back the bo list mutex
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,62 +102,17 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Aaron Lloyd <aaron@iterationlab.io>
+> Should list->bo_list_mutex be acquired interruptibly here?
 
-If a dmabuf iterator program returns 1 to retry the first buffer, or its
-output for that buffer overflows the seq_file buffer, read() fails and user
-space can try again. dmabuf_iter_seq_stop() has saved the buffer and its
-reference in p->dmabuf, but *pos is still 0, so dmabuf_iter_seq_start()
-ignores p->dmabuf and takes a new reference.
+Right, the wait was interruptible before this patch. I'll use
+mutex_lock_interruptible() in v2.
 
-If a later read() stops before the end, the saved reference is overwritten
-and the buffer is never freed. Otherwise the read() after the end resumes
-from p->dmabuf and outputs all buffers again.
-
-Advance *pos before dma_buf_iter_begin(), as cgroup_iter_seq_start() does.
-If the list is empty, later reads now stay at the end too.
-
-Loading the program needs CAP_BPF and CAP_PERFMON.
-
-Fixes: 234483565dbb ("bpf: Fix truncated dmabuf iterator reads")
-Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
----
-
-Please queue this for stable.
-
-Tested on x86-64 in QEMU. With four buffers and 8-byte reads, each failed
-read() of the first buffer left one more reference to that buffer. With the
-fix, none are left, also with KASAN and lockdep. With the BPF CI config,
-test_progs, test_maps, test_sockmap and test_verifier show no new failures.
-
-Kang Chen's series for the open-coded dmabuf iterator [1] fixes a different
-bug.
-
-[1] https://lore.kernel.org/bpf/20261113035640.948458-1-k.chen@smail.nju.edu.cn/
-
- kernel/bpf/dmabuf_iter.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/kernel/bpf/dmabuf_iter.c b/kernel/bpf/dmabuf_iter.c
-index cd500248abd9..d3c1733e0530 100644
---- a/kernel/bpf/dmabuf_iter.c
-+++ b/kernel/bpf/dmabuf_iter.c
-@@ -34,6 +34,7 @@ static void *dmabuf_iter_seq_start(struct seq_file *seq, loff_t *pos)
- 		return dmabuf;
- 	}
- 
-+	++*pos;
- 	return dma_buf_iter_begin();
- }
- 
--- 
-2.53.0
-
+I'll wait for other comments before sending it, moving the fields into
+the parser would make the mutex unnecessary.
