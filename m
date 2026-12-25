@@ -2,104 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561D2606A31F
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 13:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC440606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 15:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=Eg7vGLG4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMKOo9Xe
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q+zcjVxU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A84410E2E4;
-	Fri, 25 Dec 2026 13:56:42 +0000 (UTC)
-Received: from fout-b4-smtp.messagingengine.com
- (fout-b4-smtp.messagingengine.com [202.12.124.147])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B124010E5DB
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 13:56:30 +0000 (UTC)
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
- by mailfout.stl.internal (Postfix) with ESMTP id AD5E71D00198
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 08:56:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-05.internal (MEProxy); Fri, 25 Dec 2026 08:56:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
- cc:cc:content-transfer-encoding:content-type:date:date:from:from
- :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
- :to; s=fm1; t=1798206987; x=1798293387; bh=xQomWIM5EJEQeBiUUgaMP
- /gBdwtD8frOl13Yb745v8I=; b=Eg7vGLG4EJ2r0rAZle8Z3dt5yizu/fX2SEqta
- nnCI5nis8NsIH31yrrIaodDa4WD5SSXC+Xiy3SaGaMmOYBrULuGSop3xX2AKwdkp
- Fi+/xLTf8DKeRydKi4WMXyQxexkKvpAqKCIT7snf/c0RJKE1I5iLyNcNObU8mLsx
- QuuW0gzsfghBzWDtFonFqlrFib24o8PdWNlQl1S5hgCah8TSndemFa5gs7QUDkB0
- f3DJfwmsN84YCr28wYqPPg6vneLqH2fOGoWMa/kGVbvJ+fGer2SwTZuvDpTBZMd4
- gJ+npQx+cA6pwQ3y7P60dKA6rlk2oVtAHyv+SJqMVJ7UcsxLg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:date:date:feedback-id:feedback-id:from:from
- :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
- :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
- 1798206987; x=1798293387; bh=xQomWIM5EJEQeBiUUgaMP/gBdwtD8frOl13
- Yb745v8I=; b=MMKOo9XeFTdc5HsEnL+RlZ+dZhl07Tqo71hSkcbfJVEnidqHTE2
- k7tGsCuo2XxQ8Wk07FVoqWX8gUtTWbJzMGkGW5eaoI33YZ6rVhLf+yL8V1y4VR3E
- u/Wlx21L9dMAkBSXnBQPITbLo5eWUJ1fKJ/0fMRGpC+FXAhEFMlo6U3EwNzsozcj
- U+N3voZJl6gcqo2p3rVHE0zGLho8a53WfJuysOFuEx1kSvtKJxCmrJT+clxF/Gk+
- ov/9oh4K4Zzn3Vr51C9WwpK+Sd0N0sszCkHfS8kgm2Cj2037zwrssZX0cJdXjkug
- 9pvia718NlfM0esaPjscc6/yvH87JQ/5Cug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798206987; d=fastmail.com;
- mf=PGJhcmFudEBmYXN0bWFpbC5jb20+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm1:rsa-sha256:fZ4C+iwfrHlWFAPvpiFhrnus52LkQ8fmQAiNnwq5wI5fwoK
- 2xXqqgbWxdBumExye4qBoX7aw49FhbrSYCYTYh/lD91B57dPvmAgk82CjWQundjy
- iyCv8eQt7H7DFEflIetTlG3K42kq02Jh0bnSqiBelQiekO9Sdo0LtarMeQULQCcT
- mkMIdTKLE8DFbi3HtHfs9CBv4Yno/VLunjNyXaprdsRTNSWjMK8GJYidhjds/SrR
- J5JdzA3oDHj28mYyxopF6E9NqG0EwbhAmLONo1nGRj70F9GmfO+g7mg2J6vPvD6D
- 92S2q7xce2It/dlx1PnfoZtI/lzAVdyr3sWWVSw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=9;
- hn=cc,content-transfer-encoding,date,feedback-id,from,
- message-id,mime-version,subject,to;
-Message-Instance: m=1;
- h=sha256:yN+1ewtdGhuINcVodhiD8XKPHyqm5E72bhoSIcUxDEA=:abuY8qTrPVZ1oDFjuLlNLzM0vy/cu8oHuD87vCm1hmQ=;
-X-ME-Sender: <xms:CnYua-ZrsGSxgA5gg258esh-dr-tUS0uLQJqR2AjjTxR4nMJGrgh6w>
- <xme:CnYua340hLES-xuwq3K7gcu9SCd-TvSwU-fD-1dltV8j25_Zm12COncIiq71fx95Q
- YRn87ez_Y_86ruWuDga67c2ORz6KBl0ZIoSCeGIkEESMGSIr9D9ojoH>
-X-ME-Received: <xmr:CnYua2-YhZ0GX-gSV7rvVxQUN8D8i8Hu2GFgZjBJKxf0PxF_z-4KMeg>
-X-ME-Proxy-Cause: dmFkZTF4gi2DFbl8HbPLewebN5aFy9wZ/LlAUhW7UA4ghJOS+b6NUwU+RwccgTe1wqB3Nr
- Rfhj1dU5bYkHNh5myFOK/sKGcTHBwWLZzP9WB4bPsCq7f67Ql5gTS2NW+gXOPIYPxqxuOe
- Pwpdtyn+5RKZvHtdnAKHNrTdLgV9rHQK83zEdioYFOlyYY969ioSmWHeLRWrhHbscxYwOK
- CKAeMQVgmpl9a5aMTjqNyd9Z3FECtKo9p+QQew6uPO5Bxa3PhZCyi+xDAn7/+BkCbGUihk
- 8odWrqEow8ql3rBczsk+0dxmHi5SdbwehWfZcEHovn5ezktKzGq6WfWozQ1+ziZVWqwYGo
- wmy0VFFkzoqYpLktW82y/dvieAlEBL6adW6p/5thssUnpmVnWGzNXl5wKtnQe0qoA+SZSI
- srEubsarEqNkUhZwHnWMDP7bd0isnmEzLP1nEb9BXuHNLo1v884nVeWBM1L88cDxREPGm6
- HzbS1/9WiXs8S5+GE3VpdtVOXg363Zdw49Zp+ztn8Ktvx4DmgyQ43RykrRJXv31uSsJLJG
- /xll/d7Qw+uYTxz3DVZvx/a0KN4m2htECkoPwrkIiMYhKFYFfMR0dGfAApZHFU0dbNtul6
- NmYe+lq9T32/KoZ9hKaEoQAkYi4MZA3t8M3M8srjs6js/rXQ2FTI8aVOVhXg
-X-ME-Proxy: <xmx:CnYuazbt0-5PPzXK0S9ErxljGMa7DtnuQEZ7AaAuCkjTzkerTXoWpg>
- <xmx:CnYua_5mEBMyqK0ccqooIEWth89Blyin4bm4TlhoYEnYmElLdKLXvg>
- <xmx:CnYua4kBcq5MayzwkWT-cxXSzwnZTfJs_la3hhlbJdi1J-QPhFI0WA>
- <xmx:CnYua_EKr7MXAYkeSFV6Lh4Ujx4m9QmSwVzgIcewksOyvzMUfEBf6Q>
- <xmx:C3YuaxHHQTGm40wj9DEmiP6nXgR-lUw51tDUvLLxUxP1uPmXT7k8I6Oc>
-Feedback-ID: i9dce4b48:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 08:56:23 -0500 (EST)
-From: Baran Tuna <barant@fastmail.com>
-To: Austin Zheng <austin.zheng@amd.com>, Jun Lei <jun.lei@amd.com>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Qingqing Zhuo <Qingqing.Zhuo@amd.com>, Roman Li <roman.li@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v2] drm/amd/display: Report USR retraining support correctly
- in DML2
-Date: Fri, 25 Dec 2026 16:56:09 +0300
-Message-ID: <6cde428cf2e222f12fe0f1d03eed712de909a9fd.1798206848.git.barant@fastmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F33410E01F;
+	Fri, 25 Dec 2026 15:37:30 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 710F310E01F
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:37:24 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9534bc86563so311132485a.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 07:37:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1798213043; x=1798817843;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+ b=Q+zcjVxU/G1nb+QHbXds7huaYGzuZ98JzJnZNHj1MNvc4Ej2ogbfuryOkLhoaXrvOj
+ 8pIVF749Rl/8c5La5rYhyVcuwuUaonxbJ7edRdSjC8XyfYkMpQ2FVK2Sf7cUPRyVlQtK
+ DOnPRkaaAFg419KzIZ3dkacnt/BwIQ8OZNhejjnToovms2w0fEIksumayp/tKoOjFDHn
+ wp+j3+skSx5AqE0P5uST/9fHassQuvvv1T/ghD5EFJNeQpX7zQnsWdNpUod8V8c3AwAw
+ OSJsxpIEi6fd0Hf+/Y2ZKWh7VYYjYDJV26YUpRdcut1qM68yAGIJS+6pGEcg3a253Hf7
+ dGIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798213043; x=1798817843;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+ b=tiK8lmcMeom+6Ry2Vmu/xhMvAtv4c45ZhBq6KQCWqflFTn/eYAScdpK1NL1CSIZ25E
+ HDRf/Onc8XO7uhRnGvPKx4glNqJCLpJQohRqXaMjMIiy8cKGWVaKGyjC9OzGWaoe6j91
+ Fn/zvr8yeE2Z9rpnBL74j+cFLf5ffN5+g0zyiaKUdalqEcgRgznP6NNDrHF5R4p2iiMI
+ H+Qahr8dLQMeVzju0AvR/aGAqKzQ6LS1ZQNTAtoomMATY2xl76XvNcu3Bp7PTFv5EOQV
+ 9z5HLit9TiL87rAWLt6gaBJwORBiktfypqqHvhxI68MRSk1MgBblDMJOcREha6jJQIBK
+ ioLA==
+X-Gm-Message-State: AB4q+uFn2tGsjHwBTZcrt3sEl/N1qHEj0+z/tpT9+WP8nnZS+B+wQyeD
+ Fhys5lwvMn4viWy7rGIF3yHSvMQs+zatjKQShFbIcNx2uFhyISHbJWEt28+aSqvAPTJ149zU4Jg
+ +xydA5470hMmb+jfZ9g==
+X-Received: from qkkd28.prod.google.com ([2002:a05:620a:159c:b0:94c:9602:f48b])
+ (user=eagleshaw job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:258f:b0:94c:9f1b:829e with SMTP id
+ af79cd13be357-9562983dfbemr2072197685a.4.1798213042965; 
+ Fri, 25 Dec 2026 07:37:22 -0800 (PST)
+Date: Fri, 25 Dec 2026 15:37:21 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261225153721.3142512-1-eagleshaw@google.com>
+Subject: [PATCH v3] dma-buf: heaps: system: zero pages after
+ set_memory_decrypted()
+From: Ying Xiao <eagleshaw@google.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, "T . J . Mercier" <tjmercier@google.com>, 
+ John Stultz <jstultz@google.com>,
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Brian Starkey <Brian.Starkey@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Jiri Pirko <jiri@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Jacob Moroni <jmoroni@google.com>, 
+ Xuehao Hu <xuehaohu@google.com>, Ying Xiao <eagleshaw@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,50 +81,93 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dml_print_mode_support() tests the address of USRRetrainingSupport[j].
-The address is always non-NULL, so the diagnostic reports "Supported"
-even when USR retraining is required and the support flag is clear.
+system_heap_allocate() allocates pages via order_flags[] with __GFP_ZERO
+while the direct map still has the memory encryption bit set. For the
+system_cc_shared heap, set_memory_decrypted() subsequently clears the
+encryption bit without re-zeroing, leaving ciphertext in DRAM on
+confidential computing (CoCo) guests instead of plaintext zeros.
 
-Read the flag directly, as the mode validation code already does, so
-the diagnostic reports "NOT Supported" in that case.
+Keep __GFP_ZERO during alloc_pages() so private guest memory is zeroed
+before becoming visible to the host on platforms whose
+set_memory_decrypted() preserves page contents (e.g. arm64 pKVM and
+s390), and zero the pages in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds. Call cond_resched() in the decryption
+and zeroing loop to avoid soft lockups or RCU stalls on large
+allocations.
 
-Found by Coccinelle using scripts/coccinelle/misc/test_addr.cocci.
-
-Fixes: 7966f319c66d ("drm/amd/display: Introduce DML2")
-Signed-off-by: Baran Tuna <barant@fastmail.com>
+Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap for explicitly shared memory")
+Signed-off-by: Ying Xiao <eagleshaw@google.com>
 ---
+Changes in v3:
+- Call cond_resched() in the system_heap_allocate() decryption/zeroing loop
+  to avoid soft lockups or RCU stalls on large allocations under cooperative
+  preemption (reported by Sashiko AI review on v2).
+- Link to v2: https://lore.kernel.org/all/20261223163412.2131173-1-eagleshaw@google.com/
+
 Changes in v2:
-- Add the missing Fixes trailer.
-- No code changes.
+- Drop the `flags &= ~__GFP_ZERO` optimization in alloc_largest_available()
+  that skipped encrypted-side zeroing for cc_shared pages; on platforms
+  whose set_memory_decrypted() preserves page contents without pre-zeroing
+  (arm64 pKVM and s390), skipping __GFP_ZERO exposes unzeroed private guest
+  pages to the host between set_memory_decrypted() and memset().
+- Drop v1 Reviewed-by/Acked-by tags due to the allocation change.
+- Link to v1: https://lore.kernel.org/all/20261117155431.1654298-1-eagleshaw@google.com/
 
-Link to v1: https://lore.kernel.org/all/407032eaa3e64e86a518eaa1c5b6b0b6c474e8e6.1796670858.git.barant@fastmail.com/
+ drivers/dma-buf/heaps/system_heap.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
- drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-index a8519f547dce..74cb65687a50 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-@@ -412,7 +412,7 @@ void dml_print_mode_support(struct display_mode_lib_st *mode_lib, dml_uint_t j)
- 	dml_print("DML: MODE SUPPORT:     Host VM or Immediate Flip Supported        : %s\n", ((mode_lib->ms.cache_display_cfg.plane.HostVMEnable == false && !mode_lib->scratch.dml_core_mode_support_locals.ImmediateFlipRequiredFinal) || mode_lib->ms.support.ImmediateFlipSupportedForState[j]) ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT:     dram clock change support                  : %s\n", mode_lib->scratch.dml_core_mode_support_locals.dram_clock_change_support == true ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT:     f_clock change support                     : %s\n", mode_lib->scratch.dml_core_mode_support_locals.f_clock_change_support == true ? "Supported" : "NOT Supported");
--	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || &mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
-+	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT: ===============================================\n");
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..611d00ae5361 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -22,6 +22,7 @@
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
++#include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+ 
+@@ -72,11 +73,19 @@ static int system_heap_set_page_decrypted(struct page *page)
+ 	int ret;
+ 
+ 	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
++	if (ret) {
+ 		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+ 				    page_address(page));
++		return ret;
++	}
+ 
+-	return ret;
++	/*
++	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
++	 * from when the page was encrypted. Zero it now that it is decrypted.
++	 */
++	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
++
++	return 0;
  }
  
+ static int system_heap_set_page_encrypted(struct page *page)
+@@ -464,6 +473,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			ret = system_heap_set_page_decrypted(sg_page(sg));
+ 			if (ret)
+ 				goto free_pages;
++			cond_resched();
+ 		}
+ 	}
+ 
 
-base-commit: 13781efe819fdb9a5f5b786f7711214566dde6f0
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.56.1
+2.98.0.rc2.307.g244b56dba8-goog
 
