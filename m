@@ -2,80 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B626A606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E057606A321
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9yRTJwI
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rvQoUA4B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9753F10EA89;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B481910ECC7;
 	Fri, 25 Dec 2026 09:33:18 +0000 (UTC)
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com
- [209.85.210.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E2C610FD39
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 16:31:12 +0000 (UTC)
-Received: by mail-ot1-f47.google.com with SMTP id
- 46e09a7af769-866a9a463b2so19715a34.2
- for <dri-devel@lists.freedesktop.org>; Wed, 23 Dec 2026 08:31:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798043471; x=1798648271; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
- b=H9yRTJwIZroW/dayQYAdUc6TgucXeOWkbd4ZpWbwfro5tPuDF5bpSBwS/5DmJptkdw
- Qx54b/O1Ob/I/cRliC6jUtaV0czyq6GGjUbNkJoEAOtKhLxX1g3GF0OzY1G7nbIe1+A8
- iI3oM91T7XCCAoey5iMhBrjImCX53oKZwArvPzcAaVTt6O4qDSJ8ip15R7EKfSKf3z4k
- wcZcPqqL6bvlsJKyLmU2+OtD2Qp5wAsuLeY5DCMaDSE+h569J7gf0isrxWI6GLnXe2+D
- Qk39PT0/WYP/nJu5Xop3cF+XVvikmbgh7TgONfzIa8MnBfErWdIARLiW+YCoTGbRkYwA
- 0xQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798043471; x=1798648271;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
- b=Z+jr/OmvSYSefUcKj0ZWt3AG32qPxbYrcrMihXRvwK06PfTe5Ht9Cy3nrLkIP+oCn4
- EcYf29k0GQrObMnHjsm/y6DxYBnW6nxFPX/xqxdjDANZoRlzSjxlP8YCy3xhUGZK/STF
- ultTQd2n0IDxaQzxPCZ82IgPlNmkxY0O5Ubc93fXMWZ3vgwGEMchXVqBR45g1bm1epL4
- +21DfelZv3VRyNJxa9kb3ZaX3imc/ejEN60eopGwYY2XpjsEnCrOwyy3UZZ/ajh1zU+P
- qwreRLORxwSuFH+YVxavXuh3I35uI1eZxaViDABWs3MQxsWVUpezPXnyyo0P/HVEYRoi
- tF+A==
-X-Forwarded-Encrypted: i=1;
- AL+hErF2ODtWhCB4fIRoY2Hu+GKRix1O+ZS8JIWZ526QBy+BuetKiTfMjm4Cfy7gnZ2FgNk3EyS32R1Mi9s=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGNZF4zHB2Mn153Bmkecr6OPWZvTlaOy8SNqQJG9ljvFju59AVp
- v+xQ5ykFTvuZL2/6pnBqyP05pQKp+rgkAk9X3nKBEqDtCO69P+1RxuK/
-X-Gm-Gg: AZFdTZfzqdQZX4x6jL8M+9wX6ul6jv5U8HGdqpktntTqwONzBoqA2aoGfgdnf8g5Itm
- huwcDlBObotjRAmqIa2oYyVQBamhpIn8Vv/EYlUTf2xCD9BbYkrdaLJAHDL3I9t20u2Rl1Db026
- bmSMr9pBM2zvuqCWzWb8kp9LVjc/Gl5KewluUyiKnqHZyOt0edCMzKwCWY179y0PmxworCigtEe
- YrgqSf3yUG/5ktqX7JqOOpXPbDCjJV2hfn65xRRySpLIqPfg0AGASmzeevgYl/XqZIfeIJWiE81
- FuKk4gVHBaaTH+cLYvWkucP2v4Sj7x0X74B5MDLorH9I6Z7sibVOQeWJHOktWO/6y6u01VWV9oW
- +ggjLq2V9idK9GigbnjentHQmGd8FyiQmwzC+cCTgGLxOKi63fr80z4hCsGXmjcC6wXJNcdsW40
- /QSF0iXc8vPC3nxqyffvRpeDgkky3g+CttD9MyENVwVlFfPXPqmCm4hm3+fq6C80ybxiGkYGprm
- kQ50xxe9AcZUdrLR1Kzhfsyc/cgYxpFuSdCXORKBkunlGCzPGNAH70Dc6MRR4TDGhf/3PE24Jk4
- Rw9ABlUGBwJV2w0kpIjgTbdtwT9XwmaL0T1E0c+K6hTkXS1nRPQdtAdQ3uBMzHsuFRnjWECr6zG
- E9vzjXBkDwaDYmkDwp962PzK47MPSvJeeXBtaHV1taRqoMojgNSUYMGYBCtg7
-X-Received: by 2002:a05:6830:2549:b0:866:26ce:eff1 with SMTP id
- 46e09a7af769-86683fee3f5mr4930049a34.8.1798043471037; 
- Wed, 23 Dec 2026 08:31:11 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu.
- [131.193.35.125]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8664d1ab7besm14525555a34.5.2026.12.23.08.31.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 08:31:10 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Joonyoung Shim <jy0922.shim@samsung.com>,
- Gustavo Padovan <gustavo.padovan@collabora.co.uk>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/exynos: fimd: Check vblank support in IRQ handling
-Date: Wed, 23 Dec 2026 16:31:07 +0000
-Message-ID: <20261223163107.3461293-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0C9910E231
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 01:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1798163211; bh=PM5iZNDibK768R0C/HvEDcDyi2yC3HC7Mikf7+bxOjI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=rvQoUA4BoKz5TzKi5kK+5Y+C38dHzwN5x0jTIUGzomuDPLAQrsVwFUfNJ4t2lV+hv
+ 2VdRF5+tQKnYR6ekd8fptnbdc7k6Jnc3LJZOPs+gxONwclDlAnoA/Kzt6u2eSpNE05
+ Xg+gkTcd25iJI6X2DXJ53NwL0JEa7BFisCmkwYY8=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
+X-QQ-mid: xmsmtpt1798163207t3f1d3zu5
+Message-ID: <tencent_CB302ACA992C1D9E27DB133CB6F417DE6E09@qq.com>
+X-QQ-XMAILINFO: N2tAbpslmkSCBmiQq1+bGqD/2l2FLSPyATYvdukRkzuCVgMS+zi8MMUHFD0w+1
+ pw9Gn14icXQKkfBAg2X2PqJH8qagHDpIXU9/PX3/IYBEsYw3Ur/NBsEiVFpp19GPVJscyabtQJvj
+ uQBjxjJjcQ/egV+whKEq0rpXgBAa23PJmpgZOO3Rv4Y7GivVpfhNSSsSCdLmJdtkKhpcRTWOaO9h
+ 9nHfS2nJanaJZOmzvIgyqaWSBgjgENG7Ci67MmRc60Swvyuj6ZOVlHYQSocFxczwUhTme9Lu9mCz
+ VARE5ur4uJXwi3/XEG2//xJyq7IfJE3trMl3a4+9dpAPIJcJFuYsTVNzfEtgaPGHMkGLVWPLDs5A
+ oeK6k/+ya3HiGBlx1w1q3Xdw+kEcm0UyE5CYet+4HrDfJcJXLrcprCltnw5uR+95ezXMUfFuiYgv
+ k7/QxiLKyZzaDsQlINs+fMXtu8xdSwt4uP99jASpKCe9oVJMj3mXxxUjHzQE2PHmAbwF2UMF2AWE
+ DttDoBJaXVTn6sLYohnaLFDHUgjhbH7NfI3UHzuiwI4rrEkWa3b1CQHkkkGgywYLvO2518y+wKoy
+ EIpev2YHxkqF1vVjp6QXYHUtM9W94V28zMIhjeB8WsxuDaqo9de5k3cieYTy6PagQ0ugRHicIL8u
+ zsO9zNlpxaxuTzSp2OOmowmqwpxh1iCmUBqnkhGaYmHnszrmAQpl7r3F56pGIvoZrOLHUHAPkD02
+ 9jhVeDWDaX+bJaqe5i9rk5LcGoy2/GIhq+huxaFZII47PCM/IL9ZidCpld0Ii79mOytD+gIJJpjD
+ 7gd+nw8qShgPale8n65dJX1+gThKQdSpODkQmAGA+E4mqYO71VQfD0YRsOqBEdj5M0mcuwhtuKaL
+ 4lryeF7V1zaKSVAOhrazbGEW8op8QHLIaYtJc/W3PhZ3oD2BwAr1e/gXDMQkl/WYo7R20OBTnSd4
+ mZL1ntqqN0m+igEbXe3Er778GM5oiIjWAp/40VfoibT9dM/s0dX01/eho8Y1JC1bnIAiwz8KJVDJ
+ 57d6xfQhXFY2hhq1VEU8O80oTBFWvmd6kj/TyIR2eE/UuIiC1rJ7sr9tzcV6tJNqk9x29/TMhmOa
+ FIPWES4a0kWlRoCJxGE69RSk1w0rIYLYPkw6qNRF/dl0mzuOFRcvemtdKTajk+zly72ImT2s/dbC
+ Jk3+TrIR9wKtiS8nxnRnabGgkb+gCOT56rg5/wj4tVxHer0KWOmr7VYJ7v
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, linusw@kernel.org,
+ brgl@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com, 895761900@qq.com,
+ dave.stevenson@raspberrypi.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 173039613@qq.com
+Subject: [PATCH v2 1/6] dt-bindings: Add freenove vendor prefix
+Date: Fri, 25 Dec 2026 09:46:23 +0800
+X-OQ-MSGID: <20261225014629.197-1-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -99,53 +79,31 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fimd_bind() sets ctx->drm_dev before it creates ctx->crtc, and
-exynos_drm_bind() calls drm_vblank_init() only after all components are
-bound. fimd_irq_handler() checks only ctx->drm_dev before it calls
-drm_crtc_handle_vblank(&ctx->crtc->base), so a frame interrupt that
-arrives during bind, for example because the bootloader left the display
-running, dereferences a NULL crtc.
+From: SuhaylZhao <895761900@qq.com>
 
-Only call drm_crtc_handle_vblank() once vblank support is initialized,
-which also implies the crtc exists. Commit b846350aa272 ("drm/exynos:
-exynos7_drm_decon: add vblank check in IRQ handling") did the same for
-DECON. Unlike there, the wake-up of wait_vsync_queue stays outside the
-check, because fimd_clear_channels() waits for it during bind.
+Add the vendor prefix for Freenove (https://www.freenove.com). The
+prefix matches the company name and domain. The FNK0118C DSI panel
+bindings use this prefix.
 
-This was found with a static analysis script. The hit was then checked
-by an AI code review agent, and I confirmed it by reading the code.
-
-Reproduced in QEMU on x86_64 (COMPILE_TEST) with a test module that
-keeps the registers in RAM and raises the interrupt while fimd_bind()
-runs: without this patch the handler oopses with a NULL pointer
-dereference in drm_crtc_handle_vblank(), with it the bind completes.
-
-Fixes: eafd540aeaae ("drm/exynos: use KMS version of DRM vblanks functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+Signed-off-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: Zhentao Lin <173039613@qq.com>
 ---
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The fix, this changelog and the test code were drafted with an AI coding
-assistant; I reviewed the analysis and the change before sending.
-
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-index 1c78a3a0efab..5ba1998cff68 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-@@ -1097,7 +1097,8 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
- 	if (!ctx->drm_dev)
- 		goto out;
- 
--	if (!ctx->i80_if)
-+	/* crtc and vblank are not set up yet while fimd_bind() runs */
-+	if (!ctx->i80_if && drm_dev_has_vblank(ctx->drm_dev))
- 		drm_crtc_handle_vblank(&ctx->crtc->base);
- 
- 	if (ctx->i80_if) {
-
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index a7d2f773d..2f0c86129 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -636,6 +636,8 @@ patternProperties:
+     description: Freecom Gmbh
+   "^freemobile,.*":
+     description: Free Mobile
++  "^freenove,.*":
++    description: Freenove
+   "^frida,.*":
+     description: Shenzhen Frida LCD Co., Ltd.
+   "^friendlyarm,.*":
 -- 
-2.43.0
+2.56.1.windows.1
 
