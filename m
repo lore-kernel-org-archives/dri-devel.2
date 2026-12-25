@@ -2,47 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D494606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4294F606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 06:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/hN1XZX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5ZFEicw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D35D510E1E9;
-	Fri, 25 Dec 2026 05:31:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6394C10E00D;
+	Fri, 25 Dec 2026 06:06:25 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E00CE10E1E9
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:30:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2219910E00D
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 06:06:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 638D960DEF;
- Fri, 25 Dec 2026 05:30:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0ED1F000D9;
- Fri, 25 Dec 2026 05:30:57 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 477CD6062A;
+ Fri, 25 Dec 2026 06:06:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21591F000DA;
+ Fri, 25 Dec 2026 06:06:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798176658;
- bh=6LeqzFTRJJ4rJvkYXVptj0Zz40m0YRTt+PDj4M7KKGQ=;
+ s=k20260515; t=1798178778;
+ bh=qnYF+ZUUNHT5+HKb2ojZYqocB9Y5z633Kh8mWtDu5dc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=f/hN1XZXb7DYG6Lux/a7M1rP4aId8ZHd/gireBnSrVl8Ye577F3KbedoQF45S5ZhP
- Ps/W9ouwc71jVKZrGUoYoAf6tLFgehBFYleu8zkFKDdJzg07WZYcCN1mYcjF9UbO8T
- tabKxsGOXZvmjzEGXXuWJq7i3JaQTHVcT3lkBW89sum/5Sg0Mt2seEAkUCe5mFwvV3
- ZXKkgjC2RJpZiHauZi7g4Jt/7gRDsCHJJxBQ7oslXenKmyJ3HUV7b2Chi3Dks22/E5
- nAC2360+LFkATZ5kb5LSan8EY8iDcvojhmvfDNoKEbcnNImu2kax16NGaAd1YE2Q+N
- UK3CaNHWdNHyw==
-Message-ID: <sashiko-outbox-287928@kernel.org>
+ b=F5ZFEicwWpk4Wund45OOs0rIY4cz0MHjjFtaJPTg8qa3/fluEH0UQGGjQT+dVpCQj
+ jghR05vXyypw10ULoCwRFsJDkbBcyBpolRwGk1jd4rUUtYwbyVq5VWuxmoO/ufrhv+
+ fth8nxbn8kr8+Ni1y8GmQAjbcEjW+ROxfJLuAKcQX2+CNZMpxbRfdtoWQgJqNSlo6Y
+ ucN//gUZcHMlMnuVFH5aW48eiBlaaILnIjRdYJ4vSZfNJNOU7DP/1i+O+s9g9Qntde
+ B7bLs+IdSCjiEAGr6uh5WJv0g+u9Yyr/jpAaJ1SUeidYLX2fnpLnSnfmmsELblH9hM
+ /zw9QRZYApAyg==
+Message-ID: <sashiko-outbox-287940@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
- vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225044953.2099654-1-cheng.li@amlogic.com>
+Subject: Re: [PATCH] drm/nouveau/disp: program HDMI audio AVAL on MCP89
+To: "Hiraku Sato" <hirap1939@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261225054533.203088-1-hirap1939@gmail.com>
+References: <20261225054533.203088-1-hirap1939@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:30:57 +0000
+Date: Fri, 25 Dec 2026 06:06:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,167 +58,57 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] arm64: dts: amlogic: unconditional vpu phys breaks display
-  without CVBS PHY
-- [High] drm/meson: undeclared priv in
-  meson_encoder_cvbs_atomic_disable()
-- [High] drm/meson: UAF of ctx->phy in meson_encoder_cvbs_phy_release()
-- [Medium] arm64: dts: amlogic: cvbs_dac 4-cell reg under hhi triggers
-  DTC and boot WARNs
-- [Medium] phy: amlogic: PHY_MESON_CVBS_DAC missing select GENERIC_PHY
-- [Low] arm64: dts: amlogic: video-dac@2ec violates
-  meson-gx-hhi-sysctrl.yaml schema
-- [Low] arm64: dts: amlogic: redundant u200 cvbs_dac status and commit
-  scope mismatch
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/nouveau/disp: rounded 26667 AVAL causes 12.5 ppm HDMI ACR
+  drift on MCP89
 --
 
-commit 406d52628ff1ccef6dee6aa93e872e49dcad7810
-Author: Cheng Li <cheng.li@amlogic.com>
+commit 391853460d6cecc26e0785f7b602d9d8d50b6279
+Author: Hiraku Sato <hirap1939@gmail.com>
 
-arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+drm/nouveau/disp: program HDMI audio AVAL on MCP89
 
-This commit adds the cvbs_dac node under the HHI syscon and wires it to
-the VPU node in meson-g12-common.dtsi, and enables it in
-meson-g12a-u200.dts.
+This commit adds an MCP89-specific HDMI control callback that writes
+24 MHz audio clock reference (AVAL) values for each sample rate before
+calling gt215_sor_hdmi_ctrl().
 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
-64/boot/dts/amlogic/meson-g12-common.dtsi
-> index 434df25f6247e..87b8e7427e267 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> @@ -1683,6 +1683,13 @@ mipi_analog_dphy: phy {
->  						#phy-cells =3D <0>;
->  						status =3D "disabled";
->  					};
-> +
-> +					cvbs_dac: video-dac@2ec {
-> +						compatible =3D "amlogic,meson-g12a-cvbs-dac",
-> +							     "amlogic,meson-cvbs-dac";
-> +						reg =3D <0x0 0x2ec 0x0 0x8>;
-> +						#phy-cells =3D <0>;
-> +					};
->  				};
->  			};
-
-[Severity: Medium]
-Can the 4-cell reg property under hhi be translated when hhi defines no
-#address-cells, #size-cells, or ranges?
-
-Under default make dtbs, dtc falls back to #address-cells =3D 2 and
-#size-cells =3D 1 (12 bytes per entry), so the 16-byte reg triggers
-reg_format and avoid_default_addr_size warnings on every G12A, G12B, and
-SM1 DTB.
-
-At boot on arm64, of_device_alloc() -> of_address_count() hits two
-WARN_ONCE stack traces in drivers/of/base.c for the missing
-#address-cells and #size-cells, and of_translate_one() fails without
-ranges, leaving cvbs_dac with zero IO resources.
-
-[Severity: Low]
-Does video-dac@2ec pass dtbs_check against amlogic,meson-gx-hhi-sysctrl.yam=
-l?
-
-That binding sets additionalProperties: false and does not allow a
-video-dac@... child node (or #address-cells, #size-cells, and ranges on
-hhi), so schema validation fails on all G12A, G12B, and SM1 DTBs.
-
-[Severity: Medium]
-In the earlier commit "phy: amlogic: Add a new driver for the CVBS DAC
-(CVBS PHY)", is config PHY_MESON_CVBS_DAC in drivers/phy/amlogic/Kconfig
-missing select GENERIC_PHY?
-
-Because drivers/phy/amlogic/Kconfig is sourced outside any GENERIC_PHY
-guard, building with CONFIG_PHY_MESON_CVBS_DAC enabled and
-CONFIG_GENERIC_PHY=3Dn compiles devm_phy_create() to a stub returning
--ENOSYS, causing phy_meson_cvbs_dac_probe() to fail unconditionally.
-
-> @@ -2176,6 +2183,8 @@ vpu: vpu@ff900000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <0>;
->  			amlogic,canvas =3D <&canvas>;
-> +			phys =3D <&cvbs_dac>;
-> +			phy-names =3D "cvbs-dac";
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c b/drivers/g=
+pu/drm/nouveau/nvkm/engine/disp/mcp89.c
+> index e0c5fb6df3d72..73a539bb9a8be 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c
+> @@ -26,6 +26,40 @@
 > =20
->  			/* CVBS VDAC output port */
->  			cvbs_vdac_port: port@0 {
-
-[Severity: High]
-Does adding phys =3D <&cvbs_dac> unconditionally to vpu break all display
-outputs when CONFIG_PHY_MESON_CVBS_DAC is disabled?
-
-CONFIG_DRM_MESON only implies PHY_MESON_CVBS_DAC, and PHY_MESON_CVBS_DAC
-has no default ARCH_MESON and is absent from arm64 defconfig, so builds
-with CONFIG_DRM_MESON enabled and CONFIG_PHY_MESON_CVBS_DAC=3Dn are valid
-(as are older kernels booting this DTB).
-
-Without a driver bound to cvbs_dac, parse_phys in drivers/of/property.c
-creates a mandatory fw_devlink dependency that stalls vpu probing across
-all G12A, G12B, and SM1 boards.
-
-On boards with a CVBS connector, meson_encoder_cvbs_get_phy() ->
-devm_phy_optional_get() -> _of_phy_get_with_args() then returns
--EPROBE_DEFER permanently instead of -ENODEV, causing
-meson_drv_bind_master() to abort and breaking HDMI and DSI as well.
-
-[Severity: High]
-In the earlier commit "drm/meson: cvbs: switch to PHY consumer API",
-does meson_encoder_cvbs_atomic_disable() fail to compile because priv is
-undeclared?
-
-That commit removed the local struct meson_drm *priv declaration in
-drivers/gpu/drm/meson/meson_encoder_cvbs.c while leaving priv->io_base
-and priv->venc.current_mode in use, breaking builds with
-CONFIG_DRM_MESON enabled.
-
-[Severity: High]
-In the earlier commit "drm/meson: cvbs: switch to PHY consumer API",
-does meson_encoder_cvbs_phy_release() use ctx->phy after free?
-
-drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_phy_release()=
- {
-	if (ctx->pdev)
-		platform_device_unregister(ctx->pdev);
-
-	if (ctx->phy)
-		module_put(ctx->phy->ops->owner);
-}
-
-meson_encoder_cvbs_get_pdev_phy() takes no device reference on ctx->phy.
-During unbind or bind error unwind, platform_device_unregister(ctx->pdev)
-synchronously frees ctx->phy via devm_phy_consume() -> phy_release(), so
-dereferencing ctx->phy->ops->owner is a use-after-free.
-
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts b/arch/arm64=
-/boot/dts/amlogic/meson-g12a-u200.dts
-> index 91df4793dd6e9..ab829970f998a 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
-> @@ -428,6 +428,10 @@ cvbs_vdac_out: endpoint {
->  	};
->  };
+>  #include <nvif/class.h>
 > =20
-> +&cvbs_dac {
-> +	status =3D "okay";
+> +/*
+> + * Audio clock reference values (AVAL), one per sample rate, in the order
+> + * 32k, 44.1k, 88.2k, 176.4k, 48k, 96k, 192k and default.  Their reset
+> + * values assume a 54MHz clock, but the HDA audio clock is 24MHz, so each
+> + * value here is 24000000 * N / (128 * fs).  With the reset values the
+> + * ACR packets are wrong and the sink mutes the audio.
+> + */
+> +static const u32
+> +mcp89_sor_hdmi_aval[] =3D {
+> +	24000, 26667, 26667, 26667, 24000, 24000, 24000, 24000,
 > +};
-> +
->  &ethmac {
->  	status =3D "okay";
->  	phy-handle =3D <&internal_ephy>;
 
-[Severity: Low]
-Is this &cvbs_dac override redundant with meson-g12-common.dtsi?
+[Severity: Medium]
+Does rounding mcp89_sor_hdmi_aval[] to 26667 for the 44.1 kHz family
+introduce a permanent +12.5 ppm HDMI ACR CTS error?
 
-cvbs_dac has no status =3D "disabled" in meson-g12-common.dtsi, so it is
-already enabled on every G12A, G12B, and SM1 board, contradicting the
-commit message which scopes the VPU reference to G12A and the U200 board.
+With the default NVAL values (6272, 12544, 25088), the exact AVAL at
+24 MHz is 80000 / 3.  Rounding up to 26667 makes an ACR-locked sink
+recover a clock 12.5 ppm slower than the HDA stream, overflowing its
+receive FIFO and causing periodic clicks or dropped samples.
 
-Note that adding status =3D "disabled" to cvbs_dac while keeping phys =3D
-<&cvbs_dac> in meson-g12-common.dtsi would cause permanent -EPROBE_DEFER
-on the other CVBS-equipped boards, because _of_phy_get_with_args() looks
-up the provider before checking of_device_is_available().
+In drivers/gpu/drm/tegra/sor.c, tegra_sor_hdmi_audio_enable() avoids a
+fractional AVAL at 24 MHz by pairing AVAL =3D 20000 with NVAL =3D 4704, 940=
+8,
+and 18816 for 44.1, 88.2, and 176.4 kHz.  If the NVAL registers are
+writable on MCP89, programming those pairs would give an exact 0 ppm ratio.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cvbs-commu=
-nity-v1-0-d672929ce26f@amlogic.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225054533.2030=
+88-1-hirap1939@gmail.com?part=3D1
