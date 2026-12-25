@@ -2,90 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88881606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C671606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxyQJ2JJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LrihEDmE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A465710E992;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE5A110EA31;
 	Sun, 27 Dec 2026 17:53:29 +0000 (UTC)
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com
- [209.85.167.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0121910E183
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:15:10 +0000 (UTC)
-Received: by mail-lf1-f47.google.com with SMTP id
- 2adb3069b0e04-5c568ad69ddso3233813e87.3
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:15:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798380909; cv=none;
- d=google.com; s=arc-20260327;
- b=WoicNd68TkWi5rhw7VDbgYnkJz5TFE5BzPMPhOFq3Lm+Ipf7ZHMmNKHaiuRMnhUsLo
- O147zoWBZga0IgET5VxcBIT3GUTNyEG6Zh74ZAipXet9NrhlK2GC8v+Vcp2bnNLcckkm
- aOgaYkAOfM3no4G4XLj7TGO2yVxv5HYj0j1FZpBBhvmyEuCFSMMRfaJB/kPa21SEpZ6Y
- EwpgqxLxB1H6z0jEU4vug5BqZEccxegtuvYpAMIEeISAI1x4E8eQSEVihX1AKCCupTAy
- Bt68SsZvVn6lMYYM+wR72Zr2+yz7LlK1gGX7rvZprvv7ZwfgQOgtdp5dI/2FBqvSRx2R
- 0z2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
- bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
- fh=VzNj7Y5CYkvYIGV5wTWg45nSy7+2iauaKHRgdoWSAy4=;
- b=bbCIxFQV5nIF6MjOmKCntkJ2y+efLEr6AnF5DVt/4T9VznTePhxuKIbvXeVoqNDo8F
- H9Xe+5NT5Qm4L+tTiJ6bPNir3ftvJ4BA0+IUXc1byMNwgieqv/Pzcm0xxdSXqegY7iun
- il8Tm+moOXItuWqrTpdGNZ4yST8goarS4XvR0An1LTH0irrg1uAcA+QV4CJX+7CE3IKD
- L6AvcW1YpvimExQb16MdHtvRyIChFJy4wAq10uanv2X9GXjM4/edO2YOq3x7gCXy4bYA
- XlWYtW4X/pxGZe9zxajr2mYt120Wlqn/XjR06w5qY9A5cWHdFrmeixnj2ZGRm5sPkZGp
- CHiA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B35C610E1DC
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 17:30:48 +0000 (UTC)
+Received: by mail-dy2-f9.google.com with SMTP id
+ 5a478bee46e88-33e5ae86ff2so826940eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:30:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798380909; x=1798985709; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:mime-version:from:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
- b=RxyQJ2JJ743KuJxL277eYYDuiOBUENbg3fMs7FfE3KRmICEKkkiUFMC4gqucPBHmc/
- WlcXtdWq56HvH3y+mrtouQHBmXqPmB1Y5EQhEn29At3EwbGHtawCNjfVLvqhel4UmElO
- ocUYnqzJ0tkpi3URnTho+Ulm9c+74zn1kCH5Z64MFRBgcFZ3lZ5qsCxCcg9cbBwTeHKG
- am6Ay7joeiwWDYqXF7fw3W8+6UCXB7//nxF6d/oWSKxPn3WTVSAut2KtAAv5gR9sx8jS
- XPCoAkhsL2Kq8CQX90h7ROu3BuPKg+fbkMtgzO7jP/fG5YprKpJH/gAdHkvh4D5h+dJ9
- oleg==
+ d=gmail.com; s=20260707; t=1798219848; x=1798824648; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+b8kU3pur4GeoXdRGJY7eXleY+bGWLAREZyC6RtYVhQ=;
+ b=LrihEDmEC31znPcStk1fms/71QuCaxPASjNxNxqdnuZ9nMI9FiNETJk86UVOzM26ST
+ iDvofIbI8J7n5QA5pC/3EofOD0KkeFODQW0itQjdE9fIuylKzEs8dFuFP0iTqUP2N0tj
+ 9aHozqvnkjlxASRKdNa+g5nr90IsTDlGCdYxdG77Cww2XCFejIhJy18oEH3M6VcHAE3p
+ Alz39Y3rQy86I0Bwwjwdla3CekJBdiBEOQI1NnHfrq/+ZgQgfsLin1I/hBqWU7RYbAWx
+ fq5+nKEW5zbAXNsN47JYCSXwW1dySsKRETKfUF19Ui+2fd3gjgIbXzUrx8QG/L+CyvDa
+ QXRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798380909; x=1798985709;
- h=content-type:cc:to:subject:message-id:date:mime-version:from
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
- b=nyAAESjKDcGLs4mCtUsVzmyAJVfc0QQ64QImq/pU5yw1NkfAknanyABDiict15jRD8
- VzYvh2fJVxFy0GM2e+cTvxWrUx0Wr/fLjjYJ2+AC1yJmUFqY8avPKmmBZLJ57WGQVPbS
- a0amPlxSyQx9PfD+2nFDi258M/2pNjrEQCcUkdHcB1/2xOKv84dNReec1BiuUhEDFscA
- 53KE3WhjecBo6WMWMIGpWOB6NjSEtASiBQWfluNxeN2tVakBHlnnLQ/N3NrXmtUXPngJ
- X3KdZe2edMKR5xRpnX38pyEzix5zruTYcIRhKOlDQQerxVzlexTn/6HLlBRAHLMHuvx+
- Xwmg==
+ d=1e100.net; s=20260707; t=1798219848; x=1798824648;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+b8kU3pur4GeoXdRGJY7eXleY+bGWLAREZyC6RtYVhQ=;
+ b=dvlEym50IEQ+0lJwokJRABRAHxpO8UBwOuKfKCeh/J3U6EZjTx/+FvgHjeG+rGu0sK
+ eKS60Pa+pXRE4vN5Bu9rSWGKlyQ574HEJVkjHc0Vif9rxwq5QEf4QGVUuh+55psrP7Ll
+ KgLH71VvU1k2q+/TaCI75rmO5YeG8dJTl71Te6NWh3S9JZSjuqBUixF86vUigNZXndfY
+ +utaLqXGFpRr1ElSDE+sE50mpR8hIws9jBVYJuWC9abXErYcnxqttutQJg3ZopvI9/d9
+ uahbqdfh4RREh1TyqUDFdFsvm3K7eyA+vPNIpTqqejKZ5ht7+gIBJ/ZRuDSOtuzR9rB5
+ /LUQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGQQz8EZF7POkqHAteICELIUV3ny7T4Hyic8+ln4gACqbFuZtYs458uZp0ztV8W/KC76GQ/MZdCzI8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFKbfFzEVkZtKz1NAMwuDGRV8EQfmAUgGfqajpZK6tilq6lqGDo
- zUdhbZCXpu8kOuKlPoyqqT1xAwAHQOquuUEtM+792KWsyKsquNEDkgZiCW0da6N6vEpKKZFNsu1
- Ptf/wZEkCrX5rACka4IwJjTjGWkInkpA=
-X-Gm-Gg: AZFdTZdqdC96JF05amUiStHvkSdU+evChkqPqxkQzediqqCQvK8znnJjIxs7r/HJ4l5
- JodVpZMrrr1PjN/xR1Q/DHDWpm+FsdjlXICFHKvHftJEO1zoH9AXgFv5mX9nSC/SB1xmHVc38Ie
- NkqsbesoAEpuwQ5BFECBSVIdYGmFPVcLNiTkKxjkCd5gmH11RKtag2+p/Fhp9U5ey9HXqp/oh5Z
- qKbP+DuOQdGEjTGNL9C8vKLJaqUioZ8xXSATMh6Y7DYyyovqjR1amaPrxynI100PU1m2sxDsGU5
- evYleh0KwHGEYrK9nCWgbwhNC7sz+X5XJnw/BXCyrLCfFTn7JPiY7+pqGSUOH/Hz47Tx8vFXqsZ
- qMuRXGGtVQSrD5HeuRANYvuRfqY5mEt1k6xUbSCFPvzfjAhWG1k+FNIkdUEykORSGUGVY44cM
-X-Received: by 2002:ac2:51c5:0:b0:5c5:cc52:c4b6 with SMTP id
- 2adb3069b0e04-5c5cc52c5e0mr2515034e87.46.1798380908678; Sun, 27 Dec 2026
- 06:15:08 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 27 Dec 2026 08:15:07 -0600
-From: yashdodia.work@gmail.com
+ AL+hErH3Hd4ANBN3Jn+Dzjw7fiOOzqZbHSVYhkUDFKCpIAis/Q/FK6/9jDjSR/maJArCLU8L1mJMHrtDM6s=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHY0yO6QCj1HbUuQKB4DxewkOMtJawV8152knSs+GG6VvcRSOZN
+ S81P/gTBsqZtK0OzgFq8QURRbMScY6MvVrOoR6Yk9Fv1CoX99sWbU4Hr
+X-Gm-Gg: AZFdTZdcRo6val9zQENK3WRD7+a4Kb4o/ObhIERD+K9qauwsfeCwCg5o2lsE5ko9Zkp
+ gMzHAh1ksjyFSXccLNQNy9i1mFVjI+9DQqwDxaiathmNUSosLPZIVaNz/IQ0mpeohZMkRykd9sG
+ /pTB9b3d3BGXh/GEI4UrRxVyX6nl8ViT0V6gOMOeUnA05F2rPMYIhaHwBavRkUat5Uon2AZtDBU
+ 7+elQK4b5U3qTKCX+h1nS8cyF3rmWR/MlSamVs9FxZQ4cFXZb9bZeQxWt1HgEFMF/PHhwNBEaF3
+ GSFvm/yIjaBhFrElqsG5mAEXVsjb6Z1vYL4mtusEwwX/I7LkuTo51RNI7Ufp27AoL2olTwERSs2
+ eyWdF2qHAtYprX8EsKctQPbwSA2iC6fDG8Q9N9AYXQtZfArxObIm3drHf3RPHi/JettbdIshlF1
+ XiuoZOtDOmnMcEhcxiyoUCzv+py26wdMQuJzQd6SFqyzldWHh6Fb56gmiQQOWv6K6zlO0P7SxV3
+ kNzhhymczel0jWZS3SJCt63Ncudoi6Rur+CY46mdX37OMgMC07rY9eKu7wvtuadCE6gqX/3vNJm
+ JyK0MM+0x2Zkzg1057lUDrE+4Tbw8O/GA+uRCOm4N93gzILz97U2
+X-Received: by 2002:a05:7300:e60d:b0:38d:9cb:e8a6 with SMTP id
+ 5a478bee46e88-38d09cbf4admr12966379eec.16.1798219847903; 
+ Fri, 25 Dec 2026 09:30:47 -0800 (PST)
+Received: from linux-x0rzavi ([2407:cb00:200:a800:ccd5:d0d1:aa32:5b35])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d243a58afsm16692345eec.27.2026.12.25.09.30.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Dec 2026 09:30:47 -0800 (PST)
+From: Avishek Sen <x0rzavi@gmail.com>
+To: amd-gfx@lists.freedesktop.org, harry.wentland@amd.com, sunpeng.li@amd.com
+Cc: siqueira@igalia.com, alexander.deucher@amd.com, christian.koenig@amd.com,
+ airlied@gmail.com, simona@ffwll.ch, mwen@igalia.com,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH 3/4] drm/amd/display: Program changed color state on DCN1
+ without a full update
+Date: Fri, 25 Dec 2026 23:00:12 +0530
+Message-ID: <20261225173013.11377-4-x0rzavi@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225173013.11377-1-x0rzavi@gmail.com>
+References: <20261225173013.11377-1-x0rzavi@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 08:15:07 -0600
-X-Gm-Features: Aa3M54o9nzMruPvSLRvttIXNGG-w74ft3pkle1RvqiJXtZCE1_gT8849aKgNvFE
-Message-ID: <CAMB3tSm2hG5t0Jk+ZJjOoBV0Eb8bALbgA8y7MkAVRO1+V5iAkA@mail.gmail.com>
-Subject: [PATCH] staging: fbtft: zero-init init sequence sentinel
-To: andy@kernel.org, gregkh@linuxfoundation.org
-Cc: linux-staging@lists.linux.dev, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="0000000000003b902c06639e2f37"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:52:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,91 +87,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000003b902c06639e2f37
-Content-Type: text/plain; charset="UTF-8"
+dcn10_program_pipe() only programs the output transfer function, the
+input CSC and the gamut remap on a full update. That works because with
+enable_legacy_fast_update, DC promotes changes to them to full updates.
 
-fbtft_init_display_from_property() allocates count + 1 elements so
-that the pre-increment reads at the end of the init sequence stay in
-bounds. Only count elements are filled from the device property, so
-the extra sentinel element is uninitialized when it is read into val
-after the last command or delay entry.
+To be able to turn that off, check the update flags for them as well, like
+dcn20_program_pipe() does.
 
-Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
-zero, which is neither a command nor a delay marker, and the loops
-terminate on the index check without consuming uninitialized memory.
+No functional change intended while enable_legacy_fast_update is set.
 
-Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
-
-Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property
-algorithm")
-Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
+Assisted-by: Claude Code
+Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
 ---
- drivers/staging/fbtft/fbtft-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c  | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/staging/fbtft/fbtft-core.c
-b/drivers/staging/fbtft/fbtft-core.c
-index c69ba12d4..d0281168f 100644
---- a/drivers/staging/fbtft/fbtft-core.c
-+++ b/drivers/staging/fbtft/fbtft-core.c
-@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct
-fbtft_par *par)
-     if (count == 0)
-         return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
+index cac132ab5..c4962171e 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
+@@ -3125,7 +3125,9 @@ static void dcn10_update_dchubp_dpp(
+ 	size.surface_size = pipe_ctx->plane_res.scl_data.viewport;
+ 
+ 	if (plane_state->update_bits.full_update ||
+-		plane_state->update_bits.bpp_change)
++		plane_state->update_bits.bpp_change ||
++		plane_state->update_bits.input_csc_change ||
++		plane_state->update_bits.coeff_reduction_change)
+ 		dcn10_update_dpp(dpp, plane_state);
+ 
+ 	if (plane_state->update_bits.full_update ||
+@@ -3172,7 +3174,8 @@ static void dcn10_update_dchubp_dpp(
+ 			dc->hwss.set_cursor_sdr_white_level(pipe_ctx);
+ 	}
+ 
+-	if (plane_state->update_bits.full_update) {
++	if (plane_state->update_bits.full_update ||
++		plane_state->update_bits.gamut_remap_change) {
+ 		/*gamut remap*/
+ 		hwss_program_gamut_remap(pipe_ctx);
+ 
+@@ -3313,12 +3316,13 @@ void dcn10_program_pipe(
+ 		hwss_set_input_transfer_func(dc, pipe_ctx);
+ 
+ 	/* dcn10_translate_regamma_to_hw_format takes 750us to finish
+-	 * only do gamma programming for full update.
++	 * only do gamma programming for full update or when it changed.
+ 	 * TODO: This can be further optimized/cleaned up
+ 	 * Always call this for now since it does memcmp inside before
+ 	 * doing heavy calculation and programming
+ 	 */
+-	if (pipe_ctx->plane_state->update_bits.full_update)
++	if (pipe_ctx->plane_state->update_bits.full_update ||
++			pipe_ctx->stream->update_flags.bits.out_tf)
+ 		hwss_set_output_transfer_func(dc, pipe_ctx);
+ }
+ 
+-- 
+2.98.0
 
--    values = kmalloc_objs(*values, count + 1);
-+    values = kzalloc_objs(*values, count + 1);
-     if (!values)
-         return -ENOMEM;
-
---0000000000003b902c06639e2f37
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">fbtft_init_display_from_property() allocates count + 1 el=
-ements so<br>
-that the pre-increment reads at the end of the init sequence stay in<br>
-bounds. Only count elements are filled from the device property, so<br>
-the extra sentinel element is uninitialized when it is read into val<br>
-after the last command or delay entry.<br>
-<br>
-Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as<br>
-zero, which is neither a command nor a delay marker, and the loops<br>
-terminate on the index check without consuming uninitialized memory.<br>
-<br>
-Build tested with CONFIG_FB_TFT=3Dm on x86_64 defconfig; no hardware test.<=
-br>
-<br>
-Fixes: 4bcd9eae7310 (&quot;fbtft: Fix the initialization from property algo=
-rithm&quot;)<br>
-Signed-off-by: Yash Dodia &lt;<a href=3D"mailto:yashdodia.work@gmail.com">y=
-ashdodia.work@gmail.com</a>&gt;<br>
----<br>
-=C2=A0drivers/staging/fbtft/fbtft-core.c | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbt=
-ft-core.c<br>
-index c69ba12d4..d0281168f 100644<br>
---- a/drivers/staging/fbtft/fbtft-core.c<br>
-+++ b/drivers/staging/fbtft/fbtft-core.c<br>
-@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtf=
-t_par *par)<br>
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (count =3D=3D 0)<br>
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -EINVAL;<br>
-=C2=A0<br>
--=C2=A0=C2=A0=C2=A0=C2=A0values =3D kmalloc_objs(*values, count + 1);<br>
-+=C2=A0=C2=A0=C2=A0=C2=A0values =3D kzalloc_objs(*values, count + 1);<br>
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (!values)<br>
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -ENOMEM;<br>
-=C2=A0</div>
-
---0000000000003b902c06639e2f37--
