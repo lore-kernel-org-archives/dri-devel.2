@@ -2,48 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664FA606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3283E606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:29:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsChoszS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZGkE7fc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCF3010E0CF;
-	Fri, 25 Dec 2026 05:27:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D806A10E0CF
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:27:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96F2310E12A;
+	Fri, 25 Dec 2026 05:28:55 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2EEC10E12A
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:28:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A706C40A7D;
- Fri, 25 Dec 2026 05:27:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1D01F000DA;
- Fri, 25 Dec 2026 05:27:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2A14660A59;
+ Fri, 25 Dec 2026 05:28:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5BB1F000D9;
+ Fri, 25 Dec 2026 05:28:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798176446;
- bh=qUoaip9hR5FJpJNjHOUXbzAQQmHfKEa63qrSZcRBURM=;
+ s=k20260515; t=1798176528;
+ bh=0xDEtnzx/oD5LsAvsgxoo1OZi3MR1RDifckQDq8M6VY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SsChoszSX204kwDnYrnL1AuSZeLnfO+mWXhD1V87d4TmZB3hd2Oh6GHtmeQXo7zp9
- ql9wfbsNRSck8rvrAzuGkkbwU3n9sMUpQx3tvG8fHZYo97bLylXz8OFkBgiznXkvte
- ssDNhBnMp6EBfszmMBkTbhXyo/HLZT0px3xWD69EljAjsN0zF7zk7hap6h1eXGYOoZ
- efYMSrqB+19edZX/nTjlnD/bT1BUew7Qkr7oqHMywbjKzPkpiI/LSf58sv7DT9+thZ
- tuesus/KIiLHWxc3sctzKNXrefJ193NgO06k9kqV9KPTAaLRmdnR2gwvsvgXXN/1x7
- lmEUig/IyUqlg==
-Message-ID: <sashiko-outbox-287925@kernel.org>
+ b=UZGkE7fcacsATsOTW2MEzQwyIm2mxtpvmQd+wciZ16ElUtZxDTVovGOZ7gFnAPZdc
+ Zic4eEo93cHJ2UMdbJlLKJgBqSbkgorYyAttuGZkHa+VX2luiAPtod1tWe1wtT3HCT
+ YBD439yCFPJEvVPNNjoJHkK35nggqpfSV8L40eMz2yJpPdUApP1bXycGxgjQuNJWfk
+ Vz9QCFAf4voKCcxUWWZ0llIulyYAkRk5jckNaF6/fV5XQkXRBmNJaX4TWwqSBWlTYR
+ Z+UY5DVtAqNZIZ3a1y0IloI4PPQBvtx+DQC2pwRatoKcPnox1FKQpXpNJhNKJt2EXG
+ Pw5hOuOPMWxqw==
+Message-ID: <sashiko-outbox-287926@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] phy: amlogic: Add a new driver for the CVBS DAC
- (CVBS PHY)
+Subject: Re: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
 To: "Cheng Li" <cheng.li@amlogic.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org,
  robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
  vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261225-cvbs-community-v1-2-d672929ce26f@amlogic.com>
+In-Reply-To: <20261225045637.2132964-1-cheng.li@amlogic.com>
 References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225-cvbs-community-v1-2-d672929ce26f@amlogic.com>
+ <20261225045637.2132964-1-cheng.li@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:27:25 +0000
+Date: Fri, 25 Dec 2026 05:28:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,223 +62,186 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] phy: amlogic: raw drvdata PHY handoff in
-  phy_meson_cvbs_dac_probe() risks UAF
-- [Medium] phy: amlogic: missing GENERIC_PHY and HAS_IOMEM Kconfig
-  dependencies
-- [Medium] phy: amlogic: S4 VDAC PWD/RL values contradict driver
-  comments and docs
-- [Medium] phy: amlogic: missing reg_stride in
-  phy_meson_cvbs_dac_regmap_config
-- [Medium] phy: amlogic: phy_meson_cvbs_read_trimming() fails probe on
-  absent NVMEM
-- [Medium] phy: amlogic: phy_meson_cvbs_dac_power_off() leaves
-  CNTL1_RESERVED set
-- [Low] phy: amlogic: S4 reg_fields leaves VDAC_CNTL1 bits 8..31
-  unmapped
-- [Low] phy: amlogic: unused linux/clk.h and missing linux/slab.h
-  includes
-- [Low] phy: amlogic: phy_meson_cvbs_read_trimming() pins nvmem cell via
-  devm
+- [High] arm64: dts: meson-gx: unconditional vpu phys breaks VPU/HDMI
+  probe without PHY
+- [High] drm/meson: undeclared priv in
+  meson_encoder_cvbs_atomic_disable()
+- [High] drm/meson: UAF of ctx->phy in meson_encoder_cvbs_phy_release()
+- [Medium] arm64: dts: meson-gx: cvbs_dac reg lacks sysctrl address/size
+  cells and ranges
+- [Medium] drm/meson: meson_encoder_cvbs_probe() leaks bridge on PHY
+  -EPROBE_DEFER
+- [Medium] phy: amlogic: PHY_MESON_CVBS_DAC missing select GENERIC_PHY
+- [Low] dt-bindings: meson-gx: video-dac@2f4 violates
+  amlogic,meson-gx-hhi-sysctrl
+- [Low] arm64: dts: meson-gx: commit message contradicts diff on
+  board/CVBS changes
 --
 
-commit 7a5ac50ebdaca807c024ac4b0d7ade8959ff9467
-Author: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+commit 5ad4fa36fbc24d87000acae52d45d7b2036bb3b4
+Author: Cheng Li <cheng.li@amlogic.com>
 
-phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+arm64: dts: amlogic: gx: add CVBS DAC PHY support
 
-This commit adds a generic PHY driver for the Amlogic Meson CVBS DAC
-supporting Meson8/8b, GXBB, GXL, G12A, and S4, including a
-platform_device_id fallback path for older devicetrees.
+This commit adds a video-dac node under the HHI sysctrl in meson-gx.dtsi,
+wires it to the VPU node via phys and phy-names, and sets SoC-specific
+compatibles in meson-gxbb.dtsi and meson-gxl.dtsi.
 
-> diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
-> index ce7ba3eb2a8e5..2555a40890751 100644
-> --- a/drivers/phy/amlogic/Kconfig
-> +++ b/drivers/phy/amlogic/Kconfig
-> @@ -25,6 +25,21 @@ config PHY_MESON8B_USB2
->  	  Meson8b and GXBB SoCs.
->  	  If unsure, say N.
-> =20
-> +config PHY_MESON_CVBS_DAC
-> +	tristate "Amlogic Meson CVBS DAC PHY driver"
-> +	depends on ARCH_MESON || COMPILE_TEST
-> +	depends on OF
-> +	select MFD_SYSCON
-
-[Severity: Medium]
-Should PHY_MESON_CVBS_DAC select GENERIC_PHY and depend on HAS_IOMEM?
-
-drivers/phy/Makefile only descends into amlogic/ when CONFIG_GENERIC_PHY is
-enabled, so enabling PHY_MESON_CVBS_DAC with GENERIC_PHY=3Dn silently skips
-building phy-meson-cvbs-dac.o.  In addition, MFD_SYSCON depends on
-HAS_IOMEM, which causes an unmet direct dependency warning under
-COMPILE_TEST=3Dy and HAS_IOMEM=3Dn (such as ARCH=3Dum).
-
-> diff --git a/drivers/phy/amlogic/phy-meson-cvbs-dac.c b/drivers/phy/amlog=
-ic/phy-meson-cvbs-dac.c
-> new file mode 100644
-> index 0000000000000..db3531212748e
-> --- /dev/null
-> +++ b/drivers/phy/amlogic/phy-meson-cvbs-dac.c
-> @@ -0,0 +1,444 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * Copyright (C) 2016 BayLibre, SAS
-> + * Copyright (C) 2021-2025 Martin Blumenstingl <martin.blumenstingl@goog=
-lemail.com>
-> + * Copyright (C) 2026 Amlogic, Inc.
-> + */
-> +
-> +#include <linux/clk.h>
+> Add the CVBS DAC PHY node to the GXBB/GXL/GXM SoCs and hook it
+> up on the affected boards, and enable CVBS output by default.
 
 [Severity: Low]
-Is linux/clk.h needed here?  No clock APIs are used in this file, while
-phy_meson_cvbs_read_trimming() calls kfree() without including
-linux/slab.h.
+Does this commit message match the diff?
 
-[ ... ]
+The patch only modifies SoC dtsi files and touches no board DTS files.  It
+also does not enable CVBS output by default, since
+meson_encoder_cvbs_probe() still returns early unless a board defines a
+remote cvbs-connector endpoint on cvbs_vdac_port.
 
-> +	[MESON_CDAC_GSW] =3D		REG_FIELD(0x4, 0, 2),
-> +	[MESON_CDAC_PWD] =3D		REG_FIELD(0x4, 7, 7),
-> +	[MESON_VDAC_CNTL1_RESERVED] =3D	REG_FIELD(0x4, 3, 6),
-> +};
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/=
+dts/amlogic/meson-gx.dtsi
+> index c1d8e81d95cb9..3689ba8e78170 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+> @@ -595,6 +595,11 @@ pwrc: power-controller {
+>  					#power-domain-cells =3D <1>;
+>  					amlogic,ao-sysctrl =3D <&sysctrl_AO>;
+>  				};
+> +
+> +				cvbs_dac: video-dac@2f4 {
+> +					reg =3D <0x0 0x2f4 0x0 0x8>;
+> +					#phy-cells =3D <0>;
+> +				};
+>  			};
+
+[Severity: Medium]
+Can cvbs_dac use a 4-cell reg property under sysctrl when sysctrl does not
+define #address-cells, #size-cells, or ranges?
+
+Without those properties on sysctrl, dtc defaults to 2 address cells and 1
+size cell, emitting reg_format and avoid_default_addr_size warnings on the
+16-byte reg property (amlogic,meson-cvbs-dac-phy.yaml also uses 1-cell
+address and size).
+
+At boot, populating cvbs_dac under simple-mfd triggers two WARN_ONCE
+traces in of_bus_n_addr_cells() and of_bus_n_size_cells(), and
+of_translate_one() fails MMIO address translation because sysctrl lacks a
+ranges property.
 
 [Severity: Low]
-Does phy_meson_cvbs_dac_reg_fields_s4 intentionally leave bits 8..31 of
-VDAC_CNTL1 unmapped?  Because all writes go through regmap_field_write(),
-phy_meson_cvbs_dac_init() never clears any stale reset or bootloader bits
-in VDAC_CNTL1[31:8] on S4, unlike the other SoCs where
-MESON_VDAC_CNTL1_RESERVED extends to bit 31.
+Will adding video-dac@2f4 under sysctrl fail make dtbs_check?
 
-> +
-> +static const struct regmap_config phy_meson_cvbs_dac_regmap_config =3D {
-> +	.reg_bits	=3D 32,
-> +	.val_bits	=3D 32,
-> +	.max_register	=3D 0x4,
-> +};
-
-[Severity: Medium]
-Is .reg_stride =3D 4 missing from phy_meson_cvbs_dac_regmap_config?
-
-When reg_stride is omitted, __regmap_init() defaults map->reg_stride to 1
-and regmap_mmio_gen_context() skips its minimum stride check.  Reading
-/sys/kernel/debug/regmap/<dev>/registers on Meson S4 then calls
-regmap_mmio_read32le() at unaligned offsets 0x1, 0x2, and 0x3, triggering
-a synchronous alignment fault on ARM64.
+amlogic,meson-gx-hhi-sysctrl.yaml sets additionalProperties: false and
+does not permit a video-dac child node (nor #address-cells, #size-cells,
+or ranges), so schema validation fails on every GXBB, GXL, and GXM DTB.
 
 [ ... ]
 
-> +/*
-> + * Vendor enable sequence (vdac_config.c): byp_bias =3D 1 (CTRL_RESV2),
-> + * clk_delay_adj =3D 2 (CTRL_RESV1), power down released by writing 0 to
-> + * the PWD bit. No vref/rl trimming is applied.
-> + */
-> +static const struct phy_meson_cvbs_dac_data phy_meson_s4_cvbs_dac_data =
-=3D {
-> +	.reg_fields			=3D phy_meson_cvbs_dac_reg_fields_s4,
-> +	.cdac_ctrl_resv1_enable_val	=3D 0x2,
-> +	.cdac_ctrl_resv2_enable_val	=3D 0x68,
-> +	.cdac_vref_adj_enable_val	=3D 0x0,
-> +	.cdac_rl_adj_enable_val		=3D 0x2,
-> +	.cdac_gsw_enable_val		=3D 0x6,
-> +	.cdac_pwd_enable_val		=3D 0x1,
-> +	.cdac_vdac_cntl1_reserved_val	=3D 0xa,
-> +	.cdac_pwd_disable_val		=3D 0x0,
-> +	.needs_cvbs_trimming_nvmem_cell	=3D false,
-> +	.own_regmap			=3D true,
-> +};
-
-[Severity: Medium]
-Are the S4 PWD enable and disable values inverted here?
-
-The comment above states that power down is released by writing 0 to the
-PWD bit, yet phy_meson_s4_cvbs_dac_data sets cdac_pwd_enable_val =3D 0x1
-and cdac_pwd_disable_val =3D 0x0.  If bit 7 is active-high power down as
-documented, phy_meson_cvbs_dac_power_on() powers the S4 DAC down and
-phy_meson_cvbs_dac_power_off() enables it.
-
-The same comment also says no vref/rl trimming is applied despite
-cdac_rl_adj_enable_val =3D 0x2, and the commit message and Kconfig help
-describe HHI-based G12A-style access even though S4 uses own_regmap =3D true
-for standalone ANACTRL registers with a different CTRL1 layout.
-
-[ ... ]
-
-> +static int phy_meson_cvbs_dac_power_off(struct phy *phy)
-> +{
-> +	struct phy_meson_cvbs_dac_priv *priv =3D phy_get_drvdata(phy);
-> +
-> +	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV1], 0x0);
-> +	regmap_field_write(priv->regs[MESON_CDAC_CTRL_RESV2], 0x0);
-> +	regmap_field_write(priv->regs[MESON_CDAC_VREF_ADJ], 0x0);
-> +	regmap_field_write(priv->regs[MESON_CDAC_RL_ADJ], 0x0);
-> +	regmap_field_write(priv->regs[MESON_CDAC_GSW], 0x0);
-> +	regmap_field_write(priv->regs[MESON_CDAC_PWD],
-> +			   priv->data->cdac_pwd_disable_val);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should phy_meson_cvbs_dac_power_off() also clear MESON_VDAC_CNTL1_RESERVED
-to 0x0?  phy_meson_cvbs_dac_power_on() writes cdac_vdac_cntl1_reserved_val
-(0xa on S4), so omitting it here leaves VDAC_CNTL1[6:3] stuck at 0xa after
-a power_on()/power_off() cycle.
-
-[ ... ]
-
-> +	cell =3D devm_nvmem_cell_get(dev, "cvbs_trimming");
-> +	if (IS_ERR(cell))
-> +		return dev_err_probe(dev, PTR_ERR(cell),
-> +				     "Failed to get the 'cvbs_trimming' nvmem-cell\n");
-
-[Severity: Medium]
-Should this fall back to 0x0 on -ENOENT and -EOPNOTSUPP instead of failing
-probe?
-
-The DT binding lists nvmem-cells as optional and PHY_MESON_CVBS_DAC does
-not select or depend on NVMEM.  When nvmem-cells is omitted from the DT or
-CONFIG_NVMEM=3Dn, devm_nvmem_cell_get() returns -ENOENT or -EOPNOTSUPP and
-breaks Meson8/Meson8b probe, even though nvmem_cell_read() errors right
-below already fall back to 0x0.
-
-[Severity: Low]
-Does phy_meson_cvbs_read_trimming() need devm_nvmem_cell_get() when the
-cell is only read once during probe?  Keeping the devm reference pins the
-nvmem_cell, nvmem device, and NVMEM provider module until the PHY unbinds;
-nvmem_cell_get() paired with nvmem_cell_put() avoids that.
-
-[ ... ]
-
-> +	if (np) {
-> +		phy_provider =3D devm_of_phy_provider_register(dev,
-> +							     of_phy_simple_xlate);
-> +		ret =3D PTR_ERR_OR_ZERO(phy_provider);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "Failed to register PHY provider\n");
-> +	} else {
-> +		platform_set_drvdata(pdev, phy);
-> +	}
+> @@ -659,6 +664,8 @@ vpu: vpu@d0100000 {
+>  			#address-cells =3D <1>;
+>  			#size-cells =3D <0>;
+>  			amlogic,canvas =3D <&canvas>;
+> +			phys =3D <&cvbs_dac>;
+> +			phy-names =3D "cvbs-dac";
 
 [Severity: High]
-Can exposing the raw devm-managed struct phy via platform_set_drvdata()
-cause a use-after-free when the PHY device is unbound?
+Does unconditionally wiring phys =3D <&cvbs_dac> on vpu break VPU and HDMI
+initialization when CONFIG_PHY_MESON_CVBS_DAC is disabled or when booting
+an older kernel with this DTB?
 
-Without phy_create_lookup(), standard phy_get() returns -ENODEV on this
-path, and a consumer reading platform_get_drvdata() bypasses
-phy_provider_mutex, try_module_get(), get_device(&phy->dev), and
-device_link_add().  Unbinding the phy-meson-cvbs-dac platform device via
-sysfs triggers devres_release_all() -> phy_destroy() -> phy_release() ->
-kfree(phy) and frees priv while the consumer still holds the pointer, so
-subsequent phy_init() or phy_power_on() calls hit a use-after-free.
+CONFIG_DRM_MESON only implies PHY_MESON_CVBS_DAC, which has no default and
+is not enabled in arm64 defconfig.  Because fw_devlink treats phys as a
+mandatory supplier, vpu probe is blocked whenever no driver binds to
+cvbs_dac.
 
-Registering a lookup with phy_create_lookup() (paired with a devm
-phy_remove_lookup() action) lets consumers acquire the PHY through the
-standard phy_get() lifecycle.
+On boards with a CVBS connector, meson_encoder_cvbs_get_phy() calls
+devm_phy_optional_get(), which returns -EPROBE_DEFER permanently when no
+PHY provider is registered.  This aborts meson_drv_bind_master() before
+HDMI and DRM registration can run.
+
+[Severity: Medium]
+Does wiring phys =3D <&cvbs_dac> expose a bridge leak in
+meson_encoder_cvbs_probe() on -EPROBE_DEFER?
+
+In commit "drm/meson: cvbs: switch to PHY consumer API",
+meson_encoder_cvbs_probe() calls drm_bridge_add() before
+meson_encoder_cvbs_get_phy():
+
+drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_probe() {
+	drm_bridge_add(&meson_encoder_cvbs->bridge);
+
+	meson_encoder_cvbs->priv =3D priv;
+
+	/* CVBS Connector DAC PHY */
+	ret =3D meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
+	if (ret)
+		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
+}
+
+When meson_encoder_cvbs_get_phy() returns -EPROBE_DEFER, the error path
+returns without calling drm_bridge_remove().  Devm cleanup then frees priv
+and drops only one reference, leaving the bridge linked on bridge_list
+with refcount 1, a leaked next_bridge reference, and a dangling priv
+pointer.
+
+Calling meson_encoder_cvbs_get_phy() before drm_bridge_add(), or using
+devm_drm_bridge_add(), would avoid this.
+
+[Severity: High]
+Does meson_encoder_cvbs_atomic_disable() fail to compile because priv is
+undeclared?
+
+Commit "drm/meson: cvbs: switch to PHY consumer API" removed the local
+priv variable in meson_encoder_cvbs_atomic_disable(), while still
+dereferencing priv->io_base and priv->venc.current_mode:
+
+drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_atomic_disabl=
+e() {
+	struct meson_encoder_cvbs *encoder_cvbs =3D bridge_to_meson_encoder_cvbs(b=
+ridge);
+...
+	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
+	priv->venc.current_mode =3D MESON_VENC_MODE_NONE;
+}
+
+Because meson_encoder_cvbs.o is unconditionally built into meson-drm, this
+breaks every build with CONFIG_DRM_MESON enabled.
+
+[Severity: High]
+Is there a use-after-free of ctx->phy in meson_encoder_cvbs_phy_release()?
+
+In commit "drm/meson: cvbs: switch to PHY consumer API", the legacy DTB
+fallback creates ctx->phy via devm_phy_create() on ctx->pdev->dev, then
+tears it down in this order:
+
+drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_phy_release()=
+ {
+	if (ctx->pdev)
+		platform_device_unregister(ctx->pdev);
+
+	if (ctx->phy)
+		module_put(ctx->phy->ops->owner);
+}
+
+Unregistering ctx->pdev runs devm_phy_consume() -> phy_destroy() ->
+kfree(phy), so reading ctx->phy->ops->owner afterwards dereferences freed
+memory on driver unbind, module unload, or probe unwind.  Calling
+module_put() before platform_device_unregister() would avoid this.
+
+[Severity: Medium]
+Is PHY_MESON_CVBS_DAC missing select GENERIC_PHY in
+drivers/phy/amlogic/Kconfig?
+
+Commit "phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)" only
+selects MFD_SYSCON.  When CONFIG_GENERIC_PHY=3Dn, devm_phy_create() stubs
+out to -ENOSYS so phy_meson_cvbs_dac_probe() always fails.
+
+In that configuration, devm_phy_optional_get() returns NULL and sends
+meson_encoder_cvbs_get_phy() into the pdev fallback, which returns
+-EPROBE_DEFER permanently and blocks VPU probe.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cvbs-commu=
-nity-v1-0-d672929ce26f@amlogic.com?part=3D2
+nity-v1-0-d672929ce26f@amlogic.com?part=3D6
