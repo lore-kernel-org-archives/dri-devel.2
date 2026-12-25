@@ -2,65 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00392606A329
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48164606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TalNInsV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umi57RnU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4F75710E877;
-	Fri, 25 Dec 2026 23:25:23 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 248D210E7FB
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:25:16 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so27388305e9.0
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:25:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABAFF10E7AE;
+	Fri, 25 Dec 2026 23:25:27 +0000 (UTC)
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
+ [209.85.221.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0595C10E852
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:25:13 +0000 (UTC)
+Received: by mail-wr1-f49.google.com with SMTP id
+ ffacd0b85a97d-4f1416dd8a2so1432494f8f.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 15:25:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798241114; x=1798845914; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798241112; x=1798845912; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XqFivbN1jEJbw9mJINMWlncQAgLpb76sEcwT0PW3t3Y=;
- b=TalNInsVpVgeDd0hVHtUa9HqZ2OCTNaKSpm3Yn8tUIjGaWHSpDwn1tuhoXGKiC33lV
- pFKkFLYtdqGEjd0MWjjtHm4IqDXPH/k80gf4gouOdGYaFwDLZBTYXMqMaIt779ThPFkT
- HVXQOLeuS+ba4jM15u/qxAF5l60OQ5WhCskTVhS2J9acAKRcyV54h+FOK8g+C0velCTA
- /xONfDKf+WdEy3u9ZBKMzXmX9UnucSYQriWAEoUYRA26ZGCnTD8xQxcoq2BiH/teHSgI
- VFdpfnuJTvGpwCSdsCbhuJdNeH+eSyT8n1ZMDhSjT3shPHei1inrzW3BZ8OxYzZKev3W
- 6iig==
+ bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
+ b=umi57RnUGe60iZAd3ffc+GZ0O59tmlY5Q92/C5eCHWiVhkCBPmbZTiUY3uM+2tZQpH
+ mnZFBd0pe72oFnHrZR1C7J8aLmoIVpDAa4kA0F9sTgBGaObp6jdI/juPFugjL9OvlbN4
+ MGPVyhfriheYHhjxsgur0oaJvoB8vMipnyqSiCJhPmyhS6t+ErWU66c5RWa3etfUUmlX
+ 9a/NRzcYv0ZJwW47uDNcxYYrgwDvAaNC2Umt/IcE0wtL8HTEDQ+Tj+1arII/4LsvniAZ
+ O2S9ow94aIvd1n4tiBKQjL20swDMt3ZWYNBpHvcCcDSyS43KPjKXxXQDFCkxhKFC/G9G
+ /U2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798241114; x=1798845914;
+ d=1e100.net; s=20260707; t=1798241112; x=1798845912;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=XqFivbN1jEJbw9mJINMWlncQAgLpb76sEcwT0PW3t3Y=;
- b=DnZ+Su2CAD1xUp6V3lujsvwmuG67p1tu7vqQZKsFyw8y6ppnA6OOWsalqSbr1OfqoF
- yjSZ6Unm0x5hlfXFcLd/GaEDB7iE6Brql7c0M/cEGcLyQeNW2lMtzq1O9wm1OR6LdsZI
- puBvlUskmaFRhmF2oA7MGHbKQvogUtEJ8hqh/YyoCb0pH8mXKY9IBMp0O/IuerW43dQk
- Qomb0CbQpof4GIJbnbOe/vZ6/VAV8Oa4T3+3i6FGl9OrJlWEYoryP2GfsE06ig9Nj/t5
- KK1EM9ubC1du+n/gcVQWJNLUJfNQ5krglZDxh+Uj8rjaN/TG1xU2ikJfK4r4ig8Ls8pY
- VU8w==
+ bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
+ b=lavfz/7orHhTRGzP6dzXQ5qzHLi6g3TDxx81HGlJQNFi2Dq01EXMOl44cXunN9Ko5N
+ ntmZKRqfnl0+ji15gF+BjCpnh2IChwfzM1UXr5inLTOL+cQfp3KqEf6bqFuPtCSaz00P
+ D4a7fF1X1dcj7BaUZ5XDpBzgMnShy4+V4s5KoUNr9eccEITyUAlic6+MluvHKpN1QBsN
+ tjf7csfQmUIPQfSmDp33lH8eXaXhxYH60p7Yfa8JcQnJlRqa8g6BbIoV/zy4sx/zkNL4
+ fwVcuMgBEZLDWleW8gf5i8WXKt+Evu6Fzxs1AkfkvXvonNczvOUZOI26vE779T2JKeKu
+ +tOw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGC6GY7tSC2X31XPrBKC312eIrbiimBvMNNO/L0vZLhMjRzE4pHdiP7iV3cmb4bo9xr329c4cbBA84=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGo9bFhVXpd6ghIi5+7SXbQunTOBC1uuww9124U2Y6zjP6nB8eS
- tdh2F2EoqcS8cuTMkMrQRFBWQNoyU+KUB8Yeml74ApqoBpyn84U+388=
-X-Gm-Gg: AZFdTZdTz7qUrjEqAIUREB4ICnLsUqmS/D1+NPX1F/GzZxF+XtnLcgdOsn99gRDaLrM
- gkZg4IbZyuAZ+/p+dQLrdvm6IO74KCm2hyvDhGEj65rZP+q9jyjZf+XEAEM7lsDKo9dgdaYxPIK
- GX+qJ2EXptF90gmXglLb9r7R5+l+rT+59MfD3sh2f+hVjtc4jxIJ6B77fJ6/nkksShOriAsGm6Q
- RkM4iS8aku7r2SXgdqACZgIvgNbuGF3O6f9Kt3reS1LwJxtk6frPyJjEUCMCSkxAG3nRzVFh+4W
- yWoae8fBiZ+XZ9oHRpLpPrTsxOixQFpQy+fSBN6O8KkiNZNYJwdF7ID8xLAOcp1U9+YKGeuwR30
- ePSVjuZ2FDutwH+cG43hOFu0aF7/u6Vh/tt1b9dGH+7slGj+mODC359XL7EfD2Ij4H4UaAirnXg
- W3xtuGKUUBnD4w7Z0GpiMmz+vJPlXNGYJV8d0XCxt3D0k4IreAWABsT1XFz23Dim6M5gct5EAOS
- exFZypsOBZzT25ZYUAmHPZ8ZLuIQWtbEFZ3zcETvkMIrLm5SSinn4NMY782DNCakS3SVMExUCve
- WCtCSnehT17EsbYGqJAZDguTEnfYfHoTZe15wrx9fgJO61s66YEJcU/lVSc8DmXj1N/KpDqNW5t
- vGgrKfw1on/a3Jylh/g==
-X-Received: by 2002:a05:6000:98b:b0:4f1:4496:b25d with SMTP id
- ffacd0b85a97d-4f14496b334mr15075242f8f.2.1798241114449; 
- Fri, 25 Dec 2026 15:25:14 -0800 (PST)
+ AL+hErEwcq9UB6mPfjObZnxZUIuw6wYzTOWuxyQNxKO7BPGCdlrR774NGp+V8bjgPl/kALBQIlFyuvU6GK0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE2nGr7gXDmgHrVNHPvCDTbhUbzEe1587tyeazrO5LVcvkvFUlC
+ kt0jHdyFMMhsbR+R0uI9gkeoDOykloRaQo0CO1exPNcMf5S7p0CJsZw=
+X-Gm-Gg: AZFdTZcBQdYn6cFDIu3QMPr3Nane/gpazkESX4R7+0eZhduHQZEOTYPzG87Xhrbz/i3
+ mob7ti5XyWHzEApUs7aOwCJ2g6XjKcvG2IbbeeZqJ5VRubvdiNWV18ZRhUeIpvxyM0vMrrhl6B1
+ 7CldiwA/3wTMNAARUq/QSYW4g5ZnjeW0/1ZCG7czhjZ2Ibl8SSGbu8SQIOXtglbNXJGOxyR86YS
+ QZrGLMFq2748+SMxis5i82nDILVbs2bwfzx/nZ4H2x5P2d18I8hGOl0J/l8pmyBHgMXqa3otmgv
+ Mb33qFlFb17cqlVer+rRJlyQzXvop/UmwxxYjQurL0n5zoRuoouddKoTZCZ02SMk9HfF55skydP
+ rTl05UJOU3UImdtS1GL6+ulFwQoJDowL1Wp0o6aa2m+d6grRJasvLqybBMX1EKoRRTOg2o0MPda
+ ZHBgRFNgDWpDFmGCGAd/YOl4Zy0noBBXL2AVlPK/gbl6ZYhjyFo40WeoY196bbEU4+CXu4B5edv
+ F7EmPfTRzofC8bkdsYT35bI9deETfdQ974Qu0IuhNPIX7lAJ1PKK9XHB8Dg4mNmiZQ6dfmx97OA
+ /ziu5qiYwpM5Lpq9KLAsBk4CfzG+IzLAL+bSt7oianpWMlvywLZb+BGSY/x91DYOC44CP9Qem59
+ UalT4ndB4qPo6ZzIyaA==
+X-Received: by 2002:a05:6000:1849:b0:4f0:e68f:e2ce with SMTP id
+ ffacd0b85a97d-4f0e68fe4c5mr21168507f8f.48.1798241112330; 
+ Fri, 25 Dec 2026 15:25:12 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.12
+ ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 15:25:14 -0800 (PST)
+ Fri, 25 Dec 2026 15:25:11 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -76,10 +76,10 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 2/5] drm/msm/dp: reset cached link_info before reading DPCD
- capabilities
-Date: Sat, 26 Dec 2026 00:24:42 +0100
-Message-ID: <20261225232445.23102-3-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 1/5] drm/msm/dp: configure voltage swing and pre-emphasis
+ for all active lanes
+Date: Sat, 26 Dec 2026 00:24:41 +0100
+Message-ID: <20261225232445.23102-2-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
@@ -105,37 +105,51 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link
-rates table") guarded the drm_dp_max_link_rate() fallback in
-msm_dp_panel_read_dpcd() behind if (!link_info->rate) so eDP v1.4+
-SUPPORTED_LINK_RATES entries take precedence when present.
+msm_dp_ctrl_set_vx_px() only populated voltage[0] and pre[0] in struct
+phy_configure_opts_dp and relied on phy_opts->dp.lanes and
+phy_opts->dp.link_rate remaining unchanged since
+msm_dp_ctrl_enable_mainlink_clocks(), which leaves them stale if link
+parameters change during link maintenance (e.g. DP_TEST_LINK_TRAINING).
 
-However, link_info is not cleared across hotplug cycles. Once a monitor
-has been connected and link_info->rate is non-zero, unplugging it and
-connecting a different DisplayPort sink skips the fallback and reuses
-stale rate, use_rate_set, and capability flags from the previous sink.
+Populate phy_opts->dp.lanes and phy_opts->dp.link_rate from the active
+link parameters and program voltage swing and pre-emphasis across all
+active lanes to match the generic PHY DP configuration contract.
 
-Zero out link_info before parsing DPCD capabilities.
-
-Fixes: ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link rates table")
+Fixes: 937f941ca06f ("drm/msm/dp: Use qmp phy for DP PLL and PHY")
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_panel.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
-index bc7bad5ca3b1..fb494efa7c7f 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.c
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.c
-@@ -195,6 +195,7 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_panel *msm_dp_panel)
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index c10f77486c9c..c67c174e66a5 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1528,13 +1528,18 @@ static int msm_dp_ctrl_wait4video_ready(struct msm_dp_ctrl_private *ctrl)
+ }
  
- 	msm_dp_panel->vsc_sdp_supported = drm_dp_vsc_sdp_supported(panel->aux, dpcd);
- 	link_info = &msm_dp_panel->link_info;
-+	memset(link_info, 0, sizeof(*link_info));
- 	link_info->revision = dpcd[DP_DPCD_REV];
- 	major = (link_info->revision >> 4) & 0x0f;
- 	minor = link_info->revision & 0x0f;
+ static int msm_dp_ctrl_set_vx_px(struct msm_dp_ctrl_private *ctrl,
+-			     u8 v_level, u8 p_level)
++				 u8 v_level, u8 p_level)
+ {
+ 	union phy_configure_opts *phy_opts = &ctrl->phy_opts;
++	int i;
++
++	phy_opts->dp.lanes = ctrl->link->link_params.num_lanes;
++	phy_opts->dp.link_rate = ctrl->link->link_params.rate / 100;
+ 
+-	/* TODO: Update for all lanes instead of just first one */
+-	phy_opts->dp.voltage[0] = v_level;
+-	phy_opts->dp.pre[0] = p_level;
++	for (i = 0; i < phy_opts->dp.lanes; i++) {
++		phy_opts->dp.voltage[i] = v_level;
++		phy_opts->dp.pre[i] = p_level;
++	}
+ 	phy_opts->dp.set_voltages = 1;
+ 	phy_configure(ctrl->phy, phy_opts);
+ 	phy_opts->dp.set_voltages = 0;
 -- 
 2.50.1
 
