@@ -2,128 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6227F606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7A3606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GuqCfgHz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SZi+z+vc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kb81WBGM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AAB7010E198;
-	Fri, 25 Dec 2026 05:30:06 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 269C310E198
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:29:55 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BP41LTA3655027
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:29:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:date:from:in-reply-to:message-id:references:subject:to; s=
- qcppdkim1; bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=; b=Gu
- qCfgHz1DnajqOLCo5oBM4nDA7RsZUJYBbnmlclsVopeS1zAcza7A0h0ZZl7Kqk78
- na9LRk2LaMyczbATnaKFhfO8Eor2uQiUDRLC2d5RRKIW7xNSv4Vib+72hWyNwBtl
- uRoyMNGQbtBOiAV2bhDj5Rp7puSYbsYGE397sRgjYtCzR9ii+LIuGU8JOQ249Drj
- qGuqlKnTjSdZ98HHGguYBcsYh92xcxiunFCQi1T6OcAaRsdZu+f3IJOa9VTR3px8
- WiFahqXslcPaoldCjXdTPMBWjhrs7Sm8YE0ybloqxq03l8nHHu5aoFtY0KuUNQMU
- 3C44ylp2MXAT667DXQ8Q==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
- [74.125.224.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js86b99fb-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:29:54 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id
- 956f58d0204a3-68203cb4641so4971067d50.2
- for <dri-devel@lists.freedesktop.org>; Thu, 24 Dec 2026 21:29:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798176594; x=1798781394;
- darn=lists.freedesktop.org; 
- h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
- b=SZi+z+vc5+qe6377NnfecOFsihXVOBPCMFRr2bDaEl+YaiVP4JWe1R25gtdrL9vP20
- UK8YVi+tlrcSxcFjFW4tG9vbofy97Sp04dLjPmVnpvRwPzsCEAiubkpkuRahi6CMfZlV
- OfbGzKkt5HabvN4Qja1xOecsEGA+W1BnF4HG71yhLNgp2CcGgK5jfLnBteBCQ0WBPtjx
- RQt93GqKvuhJmXYO/XIMtDhI1Nz0VGW4dgOCWAGKNhYirWY7zX1mMZcOqF9hx5b4CNGg
- QJc+cnlzABsrpF0X0mLGzNqg/Ni8KJ3WTWrwJ/klx47fdZRpaZfDoNvD/8UmtvM+1Dnq
- HYVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798176594; x=1798781394;
- h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
- b=Ayxz32fNT81El2NryRvG5tJIBUun+/tbtfsqKTFyLgaEVIvgOOQBMYNZOpaYKHuQbB
- 4XoN52WV/ipUW+BfgweKT0dJ/c07cM2RfoOTZ3oHdQLoRDd3NQgZkM47W9rbtHuTKiI6
- G2j3CjEdIqIpsgJp1Yro4Dl4B/4S1nQbQg7XMy2xlWf0dLODbIOyxdF5rRC2QKa4fLKm
- 2+wrnpaItz/BaEkBq0wu0Mxy1D0T8totjZJA49XRAoXTHcaflqr75a+Eg925QE4O9mpV
- gyQGvezv+hTgUYOH+0kQzbUfMUphvCCb7NBZJWtnyfniQ0UIDZNdvH3K0YkMyInUVgg6
- xxIQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHmyC8MAlr3/pRJOT2i//qIuHTloIfoKJYMobZS+6D/703m6HJZSzQa/a0/CoN6xga+0ckmceA5T/U=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHLnMcyncVca4gDWRIFlEFkpawPQqDAzcCMBhnWUAAc2iZpUDju
- HFNjCtQCb5b2so5T6E6qa/meow/7CFEBjB+Oh3fYJLX+7vAHMzt+2wab+Ar3JgCTbkrVdZl3Jsq
- 9ocEWMZYhajZrtoZESuQFjRXCXfdx88cwZgNxsAKCm/QgNygip+7edZ5LowSamyKIpSnhK+g=
-X-Gm-Gg: AZFdTZdGmBCdyUaW9DzeEIr3zYB/VeNWAGhhN1z5oI2+Ycs/pSKeQKwycda6ylrff/d
- UHfSFWEskiDNv1euF2Jl0PlGukxxTIYtBMv2PofBQjSgwffQW6GAfRdMfzc6oQt1O59jBTFpi7D
- 65sTlgBcjMQshbHJYDx9f9UHXENT2AKIODH91nNf1AVAdyie012rrLF8IaGUu0BSwzbCCy1yEzF
- jPrk3/tlyqBgk2zVrG2xL1yUmSzIZ5wLYxIJ3ri/Qsi6JrtOOxQFAsncy5f09w+5i3zYKd5vMAD
- AKr9Rn/rA4DWEB1zoiUX55548qHBw9kTqldbPUtDUTZsEP8Uzmtx1SKMZCRK3v05OJTZeNJt/iI
- ivbl6irjtdWqHkrJYUs7ob2wQkRta0Gb8DuTpEbX8l5wINbQd0zVfQVnenjL0QtLJHMkC6pSguG
- mI+ARBoX7V1FUHK12XKCgDKjtqMBBnuimgGRJXAzNI1WLns+qwb0iQJPI=
-X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id
- 956f58d0204a3-6820eb44feemr4095914d50.51.1798176593644; 
- Thu, 24 Dec 2026 21:29:53 -0800 (PST)
-X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id
- 956f58d0204a3-6820eb44feemr4095898d50.51.1798176593046; 
- Thu, 24 Dec 2026 21:29:53 -0800 (PST)
-Received: from x2e.localdomain
- (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
- by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-681ee1bb648sm7097036d50.12.2026.12.24.21.29.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 21:29:52 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Haritha S K <haritha.k@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
-In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 00:29:49 -0500
-Message-ID: <179817658984.88008.7536500238491000394@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX1TOgZUAPGO+s
- hTtdWyKvmPaPiy0f1gTYy63k09KCqAakIa4O2uhByKLnjTaikZQ9RrrHbmybnpEChk6nk7HDne7
- ZkTKfpNgDA+2M464hNuxlZXAFY40C1Q=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX53F9oSihJOFI
- iS+qr+SqCr8OiRTnAklLFzxTdhP9cOEr9Iuf+i8MTdhPBZGwBzi7Cr5jg1MFWlSPAmqM6F+U1De
- hUzAM2N9/j4FDJfRNYx7ZakDDdND3emd2rffzsk+HsD0hR/RS976MF+ktr3XIdBrY5l4OypIKdd
- u/uX6CKdUpdvWcpcJ+FZ44lirKTE1tZvSIwKjramYzuTnH5UKAxSb1vIxxTz4KLIAF0stHgV1Q4
- Ad9zbHpMjqtOHCyikR6ihx1N9Z10AdRV0FhT+w2ApHS5T36ibqqBCqwgogi2eYkVucSDF7fn0Rr
- 6yA06ZE8VIkxB6oKiZk5vDvB9ynM5EMi6wNIHrl5y3L0fWX33sSqvwUnVw7CWtWWQBBKzMCppmt
- vUtDZV3ZVIgTVxyoJw1nqR2b4GTOpgEJWFPzzctzQifJ/J1WEXfbYrFyb/gz7MARJHGqvsHUjMz
- pZ/HQrG/4PDVQ/Mowuw==
-X-Proofpoint-ORIG-GUID: 647Y5daKzo9MDaqR98_iEDBTKM3WHcTo
-X-Authority-Analysis: v=2.4 cv=Cr8q4X4D c=1 sm=1 tr=0 ts=6b2dff52 cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=6jbKIeu7AAAA:8
- a=EUspDBNiAAAA:8 a=fR5yhG-y66bDnAyuGj4A:9 a=nd2WpGr1bMy9NW-iytEl:22
- a=-0VUF4iAjVmhXKmeMUOz:22
-X-Proofpoint-GUID: 647Y5daKzo9MDaqR98_iEDBTKM3WHcTo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 clxscore=1015 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250021
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E8AD10E266;
+	Fri, 25 Dec 2026 05:30:59 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 23A6B10E1E9
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 05:30:53 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 80B7960DEF;
+ Fri, 25 Dec 2026 05:30:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EE81F000DA;
+ Fri, 25 Dec 2026 05:30:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798176652;
+ bh=5dOenXUDgHAWB/yXaMXqBrPspTHkaXvm1cKmOax5l+U=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Kb81WBGMXzbMOSvdTqAhkHLWKjOMXKRmS/bESTogT6i9Cldrkh6R0byROBQjaIbR1
+ /4JfSg4EmMLS/4D0WSJ0iX1FLodgQZV9L8dBLIPzoc86TtVoogJt6yTRg6B4+IGMhK
+ zQ/MIzSC3hHmffVK20e3GfXuWbm2BWgGdt3wUfFIqDWxHdXNdsXMSw+oY93DICQfE/
+ UdoQT/J92aU62z9t7dCbZnFkaDi3ZpUHeis8SF47doS8dZWEs3HrD+Z1hqWxNmFKzo
+ 7a+OdCGjxQcJau/w1f6I9XK38ZWW7EES092u7HUT88BAtOqjXnGgMTS5/7x9BimrS1
+ i3ruhtf+WZFsQ==
+Message-ID: <sashiko-outbox-287927@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
+To: "Cheng Li" <cheng.li@amlogic.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
+ vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
+ <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Fri, 25 Dec 2026 05:30:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,24 +53,411 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-On Tue, Dec 15, 2026 at 07:00:41PM +0530, Akhil P Oommen wrote:
-> [...]
-> Unlike the CPU, the GPU does not throttle its speed
-> automatically when it reaches high temperatures.
+Thank you for your contribution! Sashiko AI review found 12 potential
+issues to consider:
+- [High] drm/meson: undeclared variable priv in
+  meson_encoder_cvbs_atomic_disable()
+- [High] drm/meson: missing GENERIC_PHY select and weak imply cause
+  permanent defer
+- [High] drm/meson: UAF in meson_encoder_cvbs_phy_release() and bypassed
+  PHY API
+- [High] drm/meson: UAF in meson_encoder_cvbs_phy_release() after pdev
+  unregister
+- [High] drm/meson: UAF in meson_encoder_cvbs on sysfs unbind of CVBS
+  PHY driver
+- [High] drm/meson: UAF in meson_encoder_cvbs_detach() when DRM fd stays
+  open
+- [High] drm/meson: deferred-probe livelock and boot hang in
+  meson_encoder_cvbs_get_pdev_phy()
+- [Medium] drm/meson: non-functional CVBS connector registered when PHY
+  unavailable
+- [Medium] drm/meson: TOCTOU UAF race in
+  meson_encoder_cvbs_get_pdev_phy()
+- [Medium] drm/meson: leaked pdev and ctx on error in
+  meson_encoder_cvbs_get_pdev_phy()
+- [Medium] drm/meson: removing VDAC disable in meson_venc_init() breaks
+  resume and non-CVBS boards
+- [Medium] drm/meson: missing drm_bridge_remove() in
+  meson_encoder_cvbs_probe()
+--
 
-Without this the Maili MTP shuts down under GPU load [1], with it the
-GPU throttles and the board stays up [2].
+commit 9759e5ab39d95c55fd4d7e7b3093488270a38976
+Author: Cheng Li <cheng.li@amlogic.com>
 
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+drm/meson: cvbs: switch to PHY consumer API
 
-[1] https://lava.infra.foundries.io/scheduler/job/749763#L24303
-[2] https://lava.infra.foundries.io/scheduler/job/750723#L2885
+This commit switches the Amlogic Meson CVBS encoder from direct
+HHI_VDAC_CNTL register writes to the generic PHY consumer API, removes the
+direct VDAC disable from meson_venc_init(), and adds a fallback platform
+device registration for older DTBs without a CVBS DAC PHY node.
+
+> diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
+> index 417f79829cf8f..09312aa449d6c 100644
+> --- a/drivers/gpu/drm/meson/Kconfig
+> +++ b/drivers/gpu/drm/meson/Kconfig
+> @@ -13,6 +13,7 @@ config DRM_MESON
+>  	select REGMAP_MMIO
+>  	select MESON_CANVAS
+>  	select CEC_CORE if CEC_NOTIFIER
+> +	imply PHY_MESON_CVBS_DAC
+
+[Severity: High]
+Can weak imply and the missing GENERIC_PHY select break all Meson DRM
+outputs?
+
+PHY_MESON_CVBS_DAC in drivers/phy/amlogic/Kconfig does not select
+GENERIC_PHY, and drivers/phy/Makefile only builds amlogic/ when
+CONFIG_GENERIC_PHY=3Dy.  When CONFIG_GENERIC_PHY=3Dn,
+CONFIG_PHY_MESON_CVBS_DAC=3Dn, or CONFIG_DRM_MESON=3Dy with
+CONFIG_PHY_MESON_CVBS_DAC=3Dm, no driver binds to the fallback platform
+device and meson_encoder_cvbs_get_pdev_phy() returns -EPROBE_DEFER
+permanently (on new DTBs, devm_phy_optional_get() does the same when
+CONFIG_PHY_MESON_CVBS_DAC=3Dn).
+
+Because meson_encoder_cvbs_probe() propagates -EPROBE_DEFER to
+meson_drv_bind_master(), the entire DRM bind aborts before HDMI,
+MIPI-DSI, and drm_dev_register() run, rather than only disabling CVBS.
+
+> diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm=
+/meson/meson_encoder_cvbs.c
+> index f5de3d5c2dfb0..cb71705a003b6 100644
+> --- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
+> +++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
+
+[ ... ]
+
+> @@ -87,9 +84,40 @@ static int meson_encoder_cvbs_attach(struct drm_bridge=
+ *bridge,
+
+[ ... ]
+
+> +static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
+> +{
+> +	struct meson_encoder_cvbs *meson_encoder_cvbs =3D
+> +					bridge_to_meson_encoder_cvbs(bridge);
+> +	int ret;
+> +
+> +	if (!meson_encoder_cvbs->phy)
+> +		return;
+> +
+> +	ret =3D phy_exit(meson_encoder_cvbs->phy);
+> +	if (ret)
+> +		dev_warn(meson_encoder_cvbs->priv->dev,
+> +			"Failed to exit the CVBS DAC\n");
+>  }
+
+[Severity: High]
+Can meson_encoder_cvbs_detach() run after meson_encoder_cvbs->phy and priv
+have already been released?
+
+The PHY is tied to priv->dev devres (via devm_phy_optional_get() or
+meson_encoder_cvbs_phy_release()), and priv is allocated with
+devm_kzalloc_obj().  If meson_drv_unbind() runs while userspace holds an
+open DRM fd, drm_dev_put() defers drm_mode_config_cleanup() until the fd
+closes, while take_down_aggregate_device() immediately tears down devres
+and frees both phy (on the fallback path) and priv.
+
+When the fd later closes, drm_encoder_cleanup() -> drm_bridge_detach() ->
+meson_encoder_cvbs_detach() calls phy_exit() on the freed or already-put
+PHY and can dereference freed priv->dev.  Tying the PHY cleanup to drmm
+instead of devm would avoid this.
+
+[ ... ]
+
+> @@ -176,34 +205,22 @@ static void meson_encoder_cvbs_atomic_enable(struct=
+ drm_bridge *bridge,
+
+[ ... ]
+
+>  static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
+>  					      struct drm_atomic_commit *state)
+>  {
+> -	struct meson_encoder_cvbs *meson_encoder_cvbs =3D
+> -					bridge_to_meson_encoder_cvbs(bridge);
+> -	struct meson_drm *priv =3D meson_encoder_cvbs->priv;
+> +	struct meson_encoder_cvbs *encoder_cvbs =3D bridge_to_meson_encoder_cvb=
+s(bridge);
+> =20
+>  	/* Disable CVBS VDAC */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
+> -	} else {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
+> -	}
+> +	if (encoder_cvbs->phy)
+> +		phy_power_off(encoder_cvbs->phy);
+> =20
+>  	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
+>  	priv->venc.current_mode =3D MESON_VENC_MODE_NONE;
+
+[Severity: High]
+Does this fail to compile because priv was removed while priv->io_base and
+priv->venc.current_mode are still referenced below?
+
+[ ... ]
+
+> @@ -221,6 +239,104 @@ static const struct drm_bridge_funcs meson_encoder_=
+cvbs_bridge_funcs =3D {
+>  	.atomic_create_state =3D drm_atomic_helper_bridge_create_state,
+>  };
+> =20
+> +struct meson_encoder_cvbs_pdev_ctx {
+> +	struct platform_device *pdev;
+> +	struct phy *phy;
+> +};
+> +
+> +static void meson_encoder_cvbs_phy_release(void *data)
+> +{
+> +	struct meson_encoder_cvbs_pdev_ctx *ctx =3D data;
+> +
+> +	if (ctx->pdev)
+> +		platform_device_unregister(ctx->pdev);
+> +
+> +	if (ctx->phy)
+> +		module_put(ctx->phy->ops->owner);
+> +
+> +	kfree(ctx);
+> +}
+
+[Severity: High]
+Does calling platform_device_unregister(ctx->pdev) before
+module_put(ctx->phy->ops->owner) cause a deterministic use-after-free?
+
+phy_meson_cvbs_dac_probe() allocates phy with devm_phy_create() and no
+extra get_device(&phy->dev) reference is held, so
+platform_device_unregister() synchronously runs devm_phy_consume() ->
+phy_destroy() -> phy_release() -> kfree(phy).  Dereferencing
+ctx->phy->ops->owner on the next line then reads freed memory during probe
+unwind or driver unbind.
+
+> +
+> +static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
+> +						   const char *phy_name)
+> +{
+> +	int ret;
+> +	struct phy *phy;
+> +	struct platform_device *pdev;
+> +	struct meson_encoder_cvbs_pdev_ctx *ctx;
+> +
+> +	ctx =3D kzalloc_obj(*ctx, GFP_KERNEL);
+> +	if (!ctx)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	ret =3D devm_add_action_or_reset(dev, meson_encoder_cvbs_phy_release, c=
+tx);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+> +
+> +	pdev =3D platform_device_register_simple(phy_name, PLATFORM_DEVID_NONE,=
+ NULL, 0);
+> +	if (IS_ERR(pdev))
+> +		return ERR_CAST(pdev);
+> +	ctx->pdev =3D pdev;
+
+[Severity: High]
+Can registering the platform device here cause a deferred-probe livelock
+and hang boot?
+
+When phy_meson_cvbs_dac_driver is already registered,
+platform_device_register_simple() synchronously binds it, which calls
+driver_bound() and increments deferred_trigger_count.  If a later step in
+meson_drv_bind_master() (such as meson_encoder_hdmi_probe() or
+meson_encoder_dsi_probe()) returns -EPROBE_DEFER, devres unregisters the
+temporary platform device, and driver_probe_device() sees the changed
+deferred_trigger_count and immediately re-queues the probe.
+
+deferred_probe_work_func() then loops endlessly creating and tearing down
+the platform device, so flush_work(&deferred_probe_work) in
+deferred_probe_initcall() blocks boot indefinitely.
+
+> +
+> +	phy =3D platform_get_drvdata(pdev);
+> +	if (!phy)
+> +		return ERR_PTR(-EPROBE_DEFER);
+> +
+> +	/*
+> +	 * platform_get_drvdata() does not bump the module reference
+> +	 * count like devm_phy_get() does, so do it manually here.
+> +	 */
+> +	if (!try_module_get(phy->ops->owner))
+> +		return ERR_PTR(-ENODEV);
+
+[Severity: Medium]
+Is there a use-after-free race between reading platform_get_drvdata(pdev)
+and calling try_module_get(phy->ops->owner)?
+
+CPU0                             CPU1
+meson_encoder_cvbs_get_pdev_phy()
+  platform_device_register_simple()
+  phy =3D platform_get_drvdata(pdev)
+                                 sysfs unbind / rmmod phy-meson-cvbs-dac
+                                   device_unbind_cleanup()
+                                     devres_release_all()
+                                       phy_destroy(phy) -> kfree(phy)
+                                     dev_set_drvdata(dev, NULL)
+  try_module_get(phy->ops->owner)  <-- use-after-free
+
+device_unbind_cleanup() frees the devm-allocated phy before clearing
+driver_data, and neither device_lock(&pdev->dev) nor phy_provider_mutex is
+held here.  With asynchronous probing enabled, platform_get_drvdata() can
+also race with phy_meson_cvbs_dac_probe() and spuriously observe NULL.
+
+> +	ctx->phy =3D phy;
+> +
+> +	return phy;
+> +}
+
+[Severity: High]
+What happens if the synthetic platform device is unbound via sysfs while
+meson-drm is still active?
+
+try_module_get() prevents module unload but does not block
+/sys/bus/platform/drivers/phy-meson-cvbs-dac/unbind, and
+phy_meson_cvbs_dac_driver does not set suppress_bind_attrs.  Because no
+get_device(&phy->dev) reference or managed device link is taken, unbinding
+the PHY platform device destroys phy->mutex and frees struct phy while
+encoder_cvbs->phy remains live, causing a use-after-free on the next
+modeset in phy_power_on() or phy_power_off().
+
+[Severity: High]
+Should the legacy DTB fallback register a PHY lookup via
+phy_create_lookup() and consume it through devm_phy_optional_get() instead
+of reading platform_get_drvdata()?
+
+The commit message states that registering the platform device creates a
+lookup entry to compensate for the missing DTB entry, but neither
+meson_encoder_cvbs.c nor phy-meson-cvbs-dac.c calls phy_create_lookup().
+Bypassing the PHY consumer API leaves struct phy without device reference
+counting, a supplier-consumer device link, or lifetime synchronization,
+which leads to the use-after-free in meson_encoder_cvbs_phy_release().
+
+[ ... ]
+
+> +static int meson_encoder_cvbs_get_phy(struct meson_encoder_cvbs *encoder=
+_cvbs)
+> +{
+> +	const char *phy_name;
+> +	struct meson_drm *priv =3D encoder_cvbs->priv;
+> +
+> +	encoder_cvbs->phy =3D devm_phy_optional_get(priv->dev, "cvbs-dac");
+> +	if (IS_ERR(encoder_cvbs->phy))
+> +		return PTR_ERR(encoder_cvbs->phy);
+> +	if (encoder_cvbs->phy)
+> +		return 0;
+> +
+> +	phy_name =3D meson_encoder_cvbs_get_pdev_phy_name(priv->compat);
+> +	if (!phy_name) {
+> +		dev_info(priv->dev, "CVBS DAC PHY not supported, CVBS disabled\n");
+> +		return 0;
+> +	}
+> +
+> +	encoder_cvbs->phy =3D meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_na=
+me);
+> +	if (IS_ERR(encoder_cvbs->phy)) {
+> +		if (PTR_ERR(encoder_cvbs->phy) =3D=3D -EPROBE_DEFER)
+> +			return -EPROBE_DEFER;
+> +
+> +		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
+> +		encoder_cvbs->phy =3D NULL;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does swallowing non--EPROBE_DEFER errors here leak the registered platform
+device and ctx until meson-drm is unbound?
+
+When meson_encoder_cvbs_get_pdev_phy() fails after registering the devm
+action or pdev (for example, try_module_get() returning -ENODEV), it relies
+on probe failure to unwind devres.  Returning 0 here lets probe succeed,
+leaving the unused platform device and ctx allocated for the lifetime of
+the DRM driver.
+
+[Severity: Medium]
+Does returning 0 with encoder_cvbs->phy =3D NULL still register a
+non-functional CVBS connector?
+
+Both the unsupported-SoC path and the non--EPROBE_DEFER error path log that
+CVBS is disabled and return 0, but meson_encoder_cvbs_probe() only checks
+if (ret) and proceeds to initialize the encoder, attach the bridge, and
+create a Composite connector advertising PAL and NTSC modes whose
+enable/disable callbacks never power on or off the VDAC.
+
+[ ... ]
+
+> @@ -263,6 +379,11 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
+> =20
+>  	meson_encoder_cvbs->priv =3D priv;
+> =20
+> +	/* CVBS Connector DAC PHY */
+> +	ret =3D meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
+> +	if (ret)
+> +		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
+> +
+>  	/* Encoder */
+>  	ret =3D drm_encoder_init(priv->drm, &meson_encoder_cvbs->encoder,
+>  			       &meson_encoder_cvbs_funcs,
+
+[Severity: Medium]
+Does returning early on meson_encoder_cvbs_get_phy() failure leak the
+bridge on bridge_list?
+
+drm_bridge_add() has already been called above, raising bridge->refcount to
+2, while priv->encoders[MESON_ENC_CVBS] is not set until the end of
+meson_encoder_cvbs_probe().  On -EPROBE_DEFER, meson_drv_bind_master()
+calls meson_encoder_cvbs_remove(), which sees NULL and skips
+drm_bridge_remove(), leaking meson_encoder_cvbs and its next_bridge
+reference on every deferred retry.  Moving meson_encoder_cvbs_get_phy()
+before drm_bridge_add() (or using devm_drm_bridge_add()) would avoid this.
+
+> diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/m=
+eson_venc.c
+> index 4abd0c09b442e..502e04f8064f6 100644
+> --- a/drivers/gpu/drm/meson/meson_venc.c
+> +++ b/drivers/gpu/drm/meson/meson_venc.c
+
+[ ... ]
+
+> @@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *pr=
+iv)
+> =20
+>  void meson_venc_init(struct meson_drm *priv)
+>  {
+> -	/* Disable CVBS VDAC */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
+> -	} else {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
+> -	}
+> -
+>  	/* Power Down Dacs */
+>  	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
+
+[Severity: Medium]
+Does removing the VDAC disable writes from meson_venc_init() regress
+suspend/resume and boards without a CVBS connector?
+
+On boards without a CVBS output connector node, meson_encoder_cvbs_probe()
+returns early without acquiring the PHY, so a bootloader-enabled VDAC is
+never powered down.  Across system suspend/resume, meson_drv_pm_resume()
+calls meson_venc_init() without re-running phy_init(), so an inactive VDAC
+is not disabled on wakeup and an active CVBS output never re-clears
+HHI_VDAC_CNTL0[31:24] (which phy_meson_cvbs_dac_power_on() does not write).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cvbs-commu=
+nity-v1-0-d672929ce26f@amlogic.com?part=3D4
