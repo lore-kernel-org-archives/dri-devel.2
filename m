@@ -2,44 +2,169 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87817606A31F
-	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 09:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A50606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 25 Dec 2026 10:31:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emGz4knA
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=uxjMRc5E
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F1CD610F3AC;
-	Fri, 25 Dec 2026 09:50:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A035F10F3AC;
- Fri, 25 Dec 2026 09:50:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 12CA660DB5;
- Fri, 25 Dec 2026 09:50:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994C11F000D9;
- Fri, 25 Dec 2026 09:50:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798192245;
- bh=TRBQQNkHvo3IRoaft8kJjhPTO0Onvs+7a9vD5U1Bx/U=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=emGz4knAb5SLFwbxCHQ5JU/1fP7HOrLt4FhDSTIR3Ly+pVvpkSAsGv0jxifkl1ojQ
- VpoyY3BKF5AZS/I2j23Teipwz0qlsvjZif0nERhaxBkilRzhlhB4NQgE/3ZIqR13Jr
- NOsJXhj8IH1KQAFq9KKN9b9Ghi+RPLe6HPvLao1Hx6xwb2GBZni9SLGn2y17JKVkJL
- bncYlaC+LTSoa876zISn48WvCNeqt5+IM7IpWEbLZD+GVEz1EnWag3dYQOUBybu4zy
- J8ac5rgauv4PgNOOsB0UKOcudPdACOvhJ0KxMk1DlEsCZHFEZ0oF2+QS633bfYsq2P
- 9o73+hdQf7fDA==
-Message-ID: <sashiko-outbox-288136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] drm/i915/dp: Use an exact link M/N for the dotclock
-To: "Sheridan Hutchinson" <sheridan.ph.hutchinson@gmail.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223230251.259-1-sheridan.ph.hutchinson@gmail.com>
-References: <20261223230251.259-1-sheridan.ph.hutchinson@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id BC3F410E15C;
+	Fri, 25 Dec 2026 10:31:05 +0000 (UTC)
+Received: from mout.web.de (mout.web.de [212.227.15.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C2B710E08E
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 10:30:58 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1798194657; mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+; d=web.de;
+ s=s29768273:rsa-sha256:FXSWNQ+D7JrIuXRD98EdZtfiZA14
+ HZci4nJhEnonJTx7Ttr8Q0pK9YYKShl5b6aThi/9CI9Waq9La0/OT5ukRpU5wL3byAlrL9DGr9P
+ hAnsqXHF7ZTXeBtAXTBIu+l36Dbb+AEJDbM71PKrutCE2N7nMKGLi3+GGEVd+MZGvaIVMClnm2O
+ rgjCO8opNBWhKtiKNkMPgMqyIPTR2ADdgSB9cWp7s37zzo1jFW6zD6EqhFfpsyPZpELPMRngdSf
+ rtcjJk3qeOFYSIu5MAnPd3wLlpt19bNWXFAW3q34ZNvZKJHcJDqcTBXyRVVa32xgUmuFosQ5pwJ
+ U+qv9TMUkZ/9SQ==;
+Message-Instance: m=1; h=sha256: 06Vq13MlfkzayDDDooLF6Q/IO1l73CHUuUAQTN6CR4g=:
+ n4S2fE/+fOIqPKvfz6MuySHZ1+0tbLktJANDGrYExeg=, sha512:
+ jtP3oThYepmOeCrzrdBHoQ92GQipRIOzbNLN2ETjkWlL9Kqkm7F9w2v3dzJDn+zXOckrmfv0dy9Ttw3sANS/+w==:
+ 8miUhncJ+2Z6NXk2KqWNbxx2Ei9g1nuitMQ94mVYHnwIybxCxTk/A7OsNRIB78q2tv5KChXooTmp3/xx/GSWKA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+ s=s29768273; t=1798194637; x=1798799437; i=markus.elfring@web.de;
+ bh=yPH/wEAz7H+tWp7LGhbnld3l5YVP+NlWSA+mNS+bsDY=;
+ h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+ Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+ cc:content-transfer-encoding:content-type:date:from:message-id:
+ mime-version:reply-to:subject:to;
+ b=uxjMRc5E/YmlqCta91PUDKRDB81xbbxeCxELB2/+lORbls/mMAZ487DM2+ERChbO
+ sJzhGClMebGfxAJkhhOO0gpq3WyxdiWpkh+QBe9EudRhfcyrW5q7byElzJry0GrAD
+ WS4rFgkRAGWCg8sO4ZronBSidybJjuzFufxFPPa4ERjcBSjMC8cxss4p6feM0obq+
+ xViypRYaGN1pD7RsOvtz2VKyYEGW+6CrTDP5PZzAyQ/TsWJYLknGvZlR/qZx/p6jX
+ VVFbT78r/GDV16si6RGJkbNbv/CbeMRHcIrdL6r0Ax0Q/Fzn0J9XjDlnHJBZqFyGN
+ gzooc/HBDGKQzmDahA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb006
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1N4NDG-1yNUJn02Fy-011axC; Fri, 25
+ Dec 2026 11:30:37 +0100
+Message-ID: <75ae1f54-b760-4196-ab63-b366da2079a0@web.de>
+Date: Fri, 25 Dec 2026 11:30:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:50:45 +0000
+User-Agent: Mozilla Thunderbird
+To: Ginger Li <ginger.jzllee@gmail.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, Harry Wentland <harry.wentland@amd.com>,
+ Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261225081747.36195-1-ginger.jzllee@gmail.com>
+Subject: Re: [PATCH] drm/amd/display: Avoid lock inversion in HPD RX offload
+ work
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225081747.36195-1-ginger.jzllee@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:wCgzNHjdQYFX6QoFwsMaeiewwhXod5zGX49fmZwNnlG3rLZIenl
+ KeDwvKmOfqKl3tw8EcxASGa0YBjpNb/Pn+Xdm67z9w7df58DxGtU/HZX1K5xcg1dUwCbnG9
+ DVat9zkmO2E6NE3jIWuBSQqDyjjmHifKKOmedqsBh5pBSWWbe41ZEmZA9pB6zJMtx30r2xW
+ V24OYoGP0OsxBN0OA6VoA==
+UI-OutboundReport: notjunk:1;M01:P0:Dk32uvgu3/A=;YCk+nOhV7g/KnVrqZMjddTNpBjc
+ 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
+ yGI=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,222 +175,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/i915/dp: PCH DP dp_m_n diverges from CPU pipe FDI fdi_m_n
-  on ILK/SNB/IVB
-- [Medium] drm/i915/dp: non-power-of-two link N risks unquirked external
-  sink regressions
-- [Medium] drm/i915/dp: flawed 74250 kHz 1000/1001 heuristic and
-  data_m/link_m mismatch
-- [Medium] drm/i915/dp: exact link M/N breaks fastboot fastset on
-  external DP outputs
-- [Low] drm/i915/display: intel_dotclock_calculate() misrounds
-  non-0x80000 BIOS M/N
---
+=E2=80=A6
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> @@ -1176,10 +1176,15 @@
 
-commit a16a59f97367a6ac6fb3024dff44d1039b890b12
-Author: Sheridan Hutchinson <sheridan.ph.hutchinson@gmail.com>
+Would another context hint become helpful for such a diff hunk?
+https://en.wikipedia.org/wiki/Diff#mwAcQ
 
-drm/i915/dp: Use an exact link M/N for the dotclock
 
-This commit computes an exact link M/N ratio up to 0x80000 for external
-8b/10b DP outputs, deriving 1000/1001 rates from CTA-861 base clocks, and
-switches intel_dotclock_calculate() to round to the nearest kHz when
-link_n differs from INTEL_LINK_N.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
-rm/i915/display/intel_display.c
-> index 91dd9d3c9f351..7bc6056403281 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-
-[ ... ]
-
-> @@ -4282,6 +4282,16 @@ int intel_dotclock_calculate(int link_freq,
->  	if (!m_n->link_n)
->  		return 0;
+>  		dc_link_dp_handle_automated_test(dc_link);
 > =20
-> +	/*
-> +	 * With INTEL_LINK_N, which the BIOS uses too, link M was rounded
-> +	 * down, so round up here. Any other N should be one from
-> +	 * intel_dp_compute_exact_link_m_n(). Only the 1000/1001 rates then
-> +	 * have a fraction, which the mode rounds to the closest kHz.
-> +	 */
-> +	if (m_n->link_n !=3D INTEL_LINK_N)
-> +		return DIV_ROUND_CLOSEST_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
-> +					     m_n->link_n * intel_dp_link_symbol_size(link_freq));
-> +
->  	return DIV_ROUND_UP_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
->  				m_n->link_n * intel_dp_link_symbol_size(link_freq));
->  }
+>  		if (aconnector->timing_changed) {
+> -			/* force connector disconnect and reconnect */
+> +			/*
+> +			 * force connector disconnect and reconnect; drop dc_lock as
+> +			 * the HPD handlers take hpd_lock before dc_lock
+> +			 */
+> +			mutex_unlock(&adev->dm.dc_lock);
+>  			force_connector_state(aconnector, DRM_FORCE_OFF);
+>  			msleep(100);
+>  			force_connector_state(aconnector, DRM_FORCE_UNSPECIFIED);
+> +			mutex_lock(&adev->dm.dc_lock);
+>  		}
+=E2=80=A6
 
-[Severity: Low]
-Can m_n->link_n !=3D INTEL_LINK_N misround hardware dotclock readout when
-firmware programs a different link_n with a floored link_m?
+Can an unlock guard become applicable for the implementation of the functi=
+on =E2=80=9Cdm_handle_hpd_rx_offload_work=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/drivers/gpu/drm/amd/display/a=
+mdgpu_dm/amdgpu_dm_irq.c#L1178-L1183
 
-intel_dotclock_calculate() is shared across DP, eDP, MST, and FDI readout
-paths, where Coreboot or older VBIOS can program another power-of-two
-link_n (such as 0x8000 or 0x100000) with a truncated link_m.  When
-truncation loss exceeds 0.5 kHz (for example link_n =3D 0x100000,
-link_freq =3D 810000 kHz, dotclock =3D 148500 kHz, floored link_m =3D 19223=
-8),
-DIV_ROUND_CLOSEST_ULL() returns 148499 kHz instead of 148500 kHz.
+How do you think about to increase applications of scope-based resource ma=
+nagement accordingly?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index bc7d86d83cc91..9e1d26594bba5 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-
-[ ... ]
-
-> @@ -3562,6 +3563,49 @@ static bool intel_dp_has_audio(struct intel_encode=
-r *encoder,
->  		return intel_conn_state->force_audio =3D=3D HDMI_AUDIO_ON;
->  }
-> =20
-> +/*
-> + * INTEL_LINK_N with a truncated M leaves the dotclock several ppm off, =
-while
-> + * the audio sample clock is exact. Audio and video then drift apart for=
- as
-> + * long as the stream plays. Find an M/N that gives the exact dotclock i=
-nstead.
-> + */
-> +static void intel_dp_compute_exact_link_m_n(struct intel_dp *intel_dp,
-> +					    int pixel_clock, int link_symbol_clock,
-> +					    struct intel_link_m_n *m_n)
-> +{
-> +	u32 m =3D pixel_clock, n =3D link_symbol_clock;
-> +	u32 clock, div;
-> +
-> +	/*
-> +	 * eDP panels gain nothing from this, should keep the M/N of the BIOS
-> +	 * for fastboot, and at least one goes black with any other N.
-> +	 */
-> +	if (intel_dp_is_edp(intel_dp) ||
-> +	    drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_CONSTANT_N))
-> +		return;
-
-[Severity: Medium]
-Does DP_DPCD_QUIRK_CONSTANT_N actually cover the external sinks that
-regressed when link M/N was changed?
-
-In dpcd_quirk_list[], DP_DPCD_QUIRK_CONSTANT_N only matches the Analogix
-7737 dongle and one LG eDP panel.  Commit b31e85eda38c ("drm/i915: Detect
-USB-C specific dongles before reducing M and N") did not quirk the
-external sinks that regressed under 9a86cda07af2 ("drm/i915/dp: reduce
-link M/N parameters"); it reverted universal M/N reduction so other sinks
-kept standard power-of-two N.  Programming arbitrary non-power-of-two
-link_n values on every unquirked external DP sink, even when
-pipe_config->has_audio is false, risks display blanking or clock-recovery
-regressions and contradicts the commit message's claim about
-DP_DPCD_QUIRK_CONSTANT_N.
-
-In addition, drm_dp_read_desc() leaves desc->quirks untouched on AUX read
-failure (and intel_dp_get_dpcd() ignores its error return), so quirk
-detection can be missing or stale.  The comment in
-intel_link_compute_m_n() stating that i915 always follows Windows/BIOS
-fixed M/N values is also left contradicting this change.
-
-> +	/*
-> +	 * The mode has the dotclocks of the 1000/1001 rates rounded to 1 kHz.
-> +	 * Start from the CTA-861 dotclock that they derive from.
-> +	 */
-> +	clock =3D DIV_ROUND_CLOSEST_ULL(mul_u32_u32(pixel_clock, 1001), 1000);
-> +	if (clock % 74250 =3D=3D 0 && clock <=3D U32_MAX / 1000 &&
-> +	    DIV_ROUND_CLOSEST(clock * 1000, 1001) =3D=3D pixel_clock) {
-> +		m =3D clock * 1000;
-> +		n =3D link_symbol_clock * 1001;
-> +	}
-
-[Severity: Medium]
-Is checking clock % 74250 =3D=3D 0 sufficient to identify CTA-861 1000/1001
-modes, and does raising link_m/link_n without updating data_m/data_n
-under-provision the data rate?
-
-cea_mode_alternate_clock() applies 1000/1001 scaling to all CEA modes
-with vrefresh % 6 =3D=3D 0, including non-74250 base clocks such as 59400 k=
-Hz
-(1280x720 at 23.976/29.97 Hz, rounded to 59341 kHz vs exact 59340.659 kHz,
-leaving +5.7 ppm drift), 99000, 118800, 198000, and 25200 kHz.
-Conversely, any non-CTA or custom mode that intentionally requests a
-matching integer clock (such as 74176 or 148352 kHz) is silently detuned
-to clock * 1000 / 1001 instead of checking drm_match_cea_mode().
-
-Also, when adjusted_mode->crtc_clock rounded down from the exact
-1000/1001 rate (for example 3840x2160 at 23.976 Hz: 296703 kHz vs
-296703.297 kHz), intel_link_compute_m_n() computes data_m/data_n from
-296703 kHz with zero upward margin at 24 bpp without FEC, leaving
-data_m/data_n slightly below the actual pixel data rate.
-
-> +	div =3D gcd(m, n);
-> +	m /=3D div;
-> +	n /=3D div;
-> +
-> +	/* Some converters fail with a larger N. */
-> +	if (n > INTEL_LINK_N)
-> +		return;
-> +
-> +	m_n->link_m =3D m * (INTEL_LINK_N / n);
-> +	m_n->link_n =3D n * (INTEL_LINK_N / n);
-> +}
-
-[Severity: Medium]
-Should this avoid overriding BIOS-compatible INTEL_LINK_N values when
-pipe_config->has_audio is false so fastboot fastset is not broken on
-external DP?
-
-For standard modes (such as 1920x1080 at 60 Hz, where 148500/270000
-reduces to 11/20 and yields link_n =3D 0x7fff8), link_n no longer matches
-the BIOS-programmed 0x80000.  Because has_seamless_m_n() is restricted to
-eDP DRRS panels, pipe_config->update_m_n stays false on external DP, so
-intel_pipe_config_compare() fails PIPE_CONF_CHECK_M_N(dp_m_n) and forces
-a full modeset on boot handover.  This regression is also omitted from
-the commit message body (only noted below the --- separator).
-
-[ ... ]
-
-> @@ -3867,6 +3911,9 @@ intel_dp_compute_config(struct intel_atomic_state *=
-state,
->  				       pipe_config->port_clock,
->  				       intel_dp_bw_fec_overhead(pipe_config->fec_enable),
->  				       &pipe_config->dp_m_n);
-> +		intel_dp_compute_exact_link_m_n(intel_dp, adjusted_mode->crtc_clock,
-> +						intel_dp_link_symbol_clock(pipe_config->port_clock),
-> +						&pipe_config->dp_m_n);
-> =20
->  		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
->  	}
-
-[Severity: Medium]
-Won't calling intel_dp_compute_exact_link_m_n() unconditionally here
-cause dp_m_n to diverge from fdi_m_n on ILK/SNB/IVB external PCH DP?
-
-For external DP on HAS_PCH_SPLIT platforms, g4x_dp_compute_config() sets
-crtc_state->has_pch_encoder =3D true before calling
-intel_dp_compute_config().  Later, intel_crtc_compute_config() calls
-ilk_fdi_compute_config(), which still computes fdi_m_n with fixed
-INTEL_LINK_N and truncated link_m from the integer-rounded crtc_clock.
-At modeset enable, ilk_configure_cpu_transcoder() programs fdi_m_n into
-the CPU pipe while ilk_pch_enable() programs the exact dp_m_n into the
-PCH transcoder, risking FDI/PCH FIFO underrun or overflow and
-contradicting the commit message claim that FDI links are unchanged.
-Skipping pipe_config->has_pch_encoder outputs or updating fdi_m_n
-consistently would avoid the mismatch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223230251.259-=
-1-sheridan.ph.hutchinson@gmail.com?part=3D1
+Regards,
+Markus
