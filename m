@@ -2,92 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B45606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 18:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B7E606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 18:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=np0Gcbc5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmRefPWH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C676510E521;
-	Sat, 26 Dec 2026 18:11:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7BF6110E521;
- Sat, 26 Dec 2026 18:11:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B7B310E6E7;
+	Sat, 26 Dec 2026 18:16:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4955510E661
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 18:16:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3348443E28;
- Sat, 26 Dec 2026 18:11:44 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798308704;
- b=mgXxZlsRZF3eBtKOrnHbp/W38F5qKRWL69vx33xctXfGcn8ThhnnTfCvo/bkh3PfpoyR
- 7a5DzaIlrx3CFezyKxwL1JfiH3FD2gm2Rm9sk5zC+oZBEQr21itG3bE81pbRRrV8Czmvb
- EgDI1WlvAD/y7hCGoWfiKrazxVgRpvTDdpxx4CQxCiisf3Uyq485+uH6//fqNOwvkAgjT
- ctcxB6Ovt3UQp5pjEPKqduolLDOQ6n7Kywa8XRbOEk0ZEnYA07CeuRaXuAUAxO5Nqt0dI
- UNg3zRwxWfBoa13I2mt6cGvJ5m4yeN6RCiAOlcCfXwHjye7nJH7MtoKfjeXzgHvPyMA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798308704;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=rV9JezKC7lOVJ5D8mrcTs53vApuY8Ir2IzerXwC3/Qc=;
- b=pUzNT2/wJ33vhO570bEuFun69eSMroed+cWKx6/ylCX+XHougwUhaKmKuNQKrq5ltEKH
- tgOLKhN5sjKISwKxerzQdZy4lHvbEJVyhakOZY65yZwOCVLr6IvPTP0Ixl5Tc6QCx46br
- jKxZ371QqFWPc5uyOOQSYg5PD50acVeaK6/pdUqu74gSSFa+flCkNv1dqXrpzo/PANYN7
- jtIVOn7p4cB6qpmrsgT4Ib6sBnq9PipSRxHBVvi4BfzYZY4785AAeVULQx9Wp423wN9LR
- 09A0JXPDhQwuRmk23Qp1F/rhHgMl0lQmpOZKgHRVJdBWNZWKRHq+7gQjerPxNYfcNeA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 9BEFF1F000D9;
- Sat, 26 Dec 2026 18:11:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 471AD61109;
+ Sat, 26 Dec 2026 18:16:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57C91F000D9;
+ Sat, 26 Dec 2026 18:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798308704;
- bh=rV9JezKC7lOVJ5D8mrcTs53vApuY8Ir2IzerXwC3/Qc=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=np0Gcbc5bxwf9d+yrkR9EqVA/qvtKuqqThY4m5rNOUt8vCdja/iyM0zlzIqrCo5aq
- Uild0x9fJUnuGCUzxTsf+GhmF4V8GozeST45o9Ntq4ufsL5Tm/YPJNwRwHJ03/CBJi
- JKHx0FBw8aC3ML5ALyB2W1y9ZdmiKrh4+vj/z3iulMxLj1GNrX7TMJYfRNNFTOp3Vo
- PecOKmSa3UF3klOH+RbaFXACOfMCUOzMUgs+Eqh5R0TJ4PVnSwKRqsVDd2VinCLzJr
- pQnWsK6oq+XhhwqiVATmyD9Lkp1/J37JL1SVi1znig3vvsmBre1SuR2TiLZhHX3VVJ
- HXGFE8sYBpw/g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 2C2FD57DAB;
- Sat, 26 Dec 2026 18:11:43 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:11:41 +0800
-Subject: [PATCH] drm/msm/mdp4: Enable MDP4 clocks in mdp4_irq_postinstall()
+ s=k20260515; t=1798308979;
+ bh=+Z2eiY2fkTWz5226TIecbJPWJQLcuyuKvBMY7Y5dq/Y=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=gmRefPWHg5i1yqomhVm93v0R80lTdL6/AYKA8KaQ541Ng5oAv2h0d9e07fPACdzan
+ SBcUKi+K6eBFWwfy4EPVzzPDJfUiPhOlmYc6VuFZ0BhCDWDqUP6fugVruy3rf/qIR3
+ ob+j3NaHBPZeCL3NuE1pMMBLvaKnMWgfSzU3Q/61ZzEdHjOUN1S1I9meTeSzuOadq+
+ tJUTKCdjZ//f6U+DDGUnB7Zc8Ushu+EEaWxHUP94zxRQ+ZqXroKVaef1VRb3BA2FeB
+ LwtOWHpIXZsVWUqx/gSCR0fards8zqdoIQBFR8dwuRct12mcHsjHDD+MMj8vO9daCV
+ saLOYX8qQZMjQ==
+Message-ID: <sashiko-outbox-289151@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
+To: "Bin Kong" <0x200kb@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
+References: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-12-mdp4-irq-postinstall-v1-1-934daf634b34@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFwDMGsC/yXMwQrCMAwA0F8ZORswtUz0V8RD22Ua6bradCKM/
- btVj+/yVlAuwgrnboXCL1GZUwPtOgh3l26MMjSD2ZuejDliXCZxSAanIVuU8sQ8a5Wk1cWIgZn
- 8yZO1dIB25MKjvH//5fq3Lv7BoX5T2LYPxdg50oEAAAA=
-X-Change-ID: 20261227-lumia-12-mdp4-irq-postinstall-cee1b9b14413
-To: Dmitry Baryshkov <lumag@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: freedreno@lists.freedesktop.org, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- linux-arm-msm@vger.kernel.org, Sean Paul <sean@poorly.run>, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308702; l=1799;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=AkbOq/gqAbRPBVtxalZ8G1yjfY/FSgVW65aqPIFMWyE=;
- b=ViVsXfPQAVe5sKrBl2VeSrrWh3PR4r5dhhUdqFZqJ41tpeq60YQgm1I0XejM5JaufE9Efl006
- vHcC+IwLaYyAQOteAcs7z5aU9O4JG9FYWPA+2VD6I+4PhQYCoSKZIeg
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Content-Transfer-Encoding: 7bit
+Date: Sat, 26 Dec 2026 18:16:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,65 +49,90 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: 0x200kb@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bin Kong <0x200kb@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] drm/msm/a2xx: pm_runtime_get_if_in_use() skips TLB flush
+  during autosuspend
+- [Low] drm/msm/a2xx: redundant mark_last_busy and deprecated
+  put_autosuspend
+--
 
-mdp4_irq_preinstall() and mdp4_irq_uninstall() bracket their MDP4
-interrupt register writes with mdp4_enable() and mdp4_disable(), and
-mdp5_irq_postinstall() similarly wraps mdp_irq_register() with runtime
-PM. However, mdp4_irq_postinstall() calls mdp_irq_register() without
-enabling MDP4 clocks, causing mdp4_set_irqmask() to write
-REG_MDP4_INTR_CLEAR and REG_MDP4_INTR_ENABLE while MDP4 clocks are off
-during msm_irq_install().
+commit 56d712b1348642db12b911d3c7fd8f31442faca2
+Author: Bin Kong <0x200kb@gmail.com>
 
-Bracket mdp_irq_register() with mdp4_enable() and mdp4_disable() in
-mdp4_irq_postinstall().
+drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
 
-Tested on Nokia Lumia 1020 (MSM8960 MDP4).
+This commit wraps REG_A2XX_MH_MMU_INVALIDATE writes in a2xx_gpummu_map() and
+a2xx_gpummu_unmap() with a runtime PM check so the driver does not access
+unclocked GPU registers before hw_init or while runtime suspended.
 
-Fixes: aa80a4a5190e ("drm/msm: kexec fixes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
+> diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/m=
+sm/adreno/a2xx_gpummu.c
+> index e2225c5ba6478..185af74a76837 100644
+> --- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
 
-Tool disclosure: an AI coding assistant assisted with auditing MDP4
-clocked register accesses during IRQ installation and drafting this
-patch; verified on real MSM8960 MDP4 hardware (Nokia Lumia 1020 RM-875)
-running Linux 6.12 and rebased onto linux-next (next-20261221).
----
- drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c | 2 ++
- 1 file changed, 2 insertions(+)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-index ddcdd5e87..35dcc31d2 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-@@ -51,7 +51,9 @@ int mdp4_irq_postinstall(struct msm_kms *kms)
- 	error_handler->irqmask = MDP4_IRQ_PRIMARY_INTF_UDERRUN |
- 			MDP4_IRQ_EXTERNAL_INTF_UDERRUN;
- 
-+	mdp4_enable(mdp4_kms);
- 	mdp_irq_register(mdp_kms, error_handler);
-+	mdp4_disable(mdp4_kms);
- 
- 	return 0;
- }
+> @@ -28,6 +29,23 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
+>  {
+>  }
+> =20
+> +static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
+> +{
+> +	struct device *dev =3D &gpummu->gpu->pdev->dev;
+> +
+> +	/*
+> +	 * Avoid touching GPU AHB registers before hw_init or while runtime
+> +	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
+> +	 */
+> +	if (pm_runtime_get_if_in_use(dev) > 0) {
+> +		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-12-mdp4-irq-postinstall-cee1b9b14413
+[Severity: Critical]
+Can pm_runtime_get_if_in_use() skip TLB invalidation while the GPU is still
+active in its autosuspend delay window?
 
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
+After retire_submit() drops usage_count to 0 via pm_runtime_put_autosuspend=
+(),
+the GPU stays RPM_ACTIVE for the 66 ms autosuspend delay configured in
+adreno_gpu_init().  During that window, pm_runtime_get_if_in_use() returns 0
+because usage_count is 0.
 
+If a GEM buffer is freed during that window (msm_gem_free_object() ->
+put_iova_spaces() -> a2xx_gpummu_unmap(), then put_pages()), the flush is
+skipped.  If a new submit arrives before autosuspend fires, a2xx_hw_init()
+never runs, leaving stale TLB entries to freed pages (GPU DMA use-after-fre=
+e).
 
+Should this use pm_runtime_get_if_active() instead, which still skips the
+write when not RPM_ACTIVE while flushing the TLB during the autosuspend
+window?
+
+> +		pm_runtime_mark_last_busy(dev);
+> +		pm_runtime_put_autosuspend(dev);
+> +	}
+> +}
+
+[Severity: Low]
+Can both calls be replaced with pm_runtime_put(dev)?
+
+pm_runtime_put_autosuspend() already calls pm_runtime_mark_last_busy(dev)
+internally and is marked deprecated for new code in include/linux/pm_runtim=
+e.h
+in favor of pm_runtime_put().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-04-a=
+2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com?part=3D1
