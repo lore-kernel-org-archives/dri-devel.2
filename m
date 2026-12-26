@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0B4606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 08:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA35606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 10:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ih7kGdaY
+	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=pT+m3bnj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 95DF910E08F;
-	Sat, 26 Dec 2026 08:38:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 444E710E08F
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 08:38:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DE52E43625;
- Sat, 26 Dec 2026 08:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC20F1F000D9;
- Sat, 26 Dec 2026 08:38:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798274280;
- bh=aVE6Xro+U+o82IHbSOKUbdAvVLcC4llf7gp6UzaJ8nE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ih7kGdaYOpgH4yl44BeCG6BWCAdiQuimY0Akaqpytk/iJ3xQd1XNoVkv5Jut1ODGx
- LdPU8QmHNS8KX4l7JtG3DVFJpAGfFPJrto6KXuTNULI96K++kEJJ1VrfT9NLgV8gQH
- Ego+Wqyl5Z7NWvS4/IOQ962O+KVOnxud9ou1yVoUmfyDaiZxd7tOuM7yI6SJM5Qd49
- hembXOuciKi5kwU4qQbKusOFJUcDCKCwKxwJQFGZGyxJ43nC8gNpKTjz2TZgkhjp1L
- TomqB3Tu0xnowh2nqh+Mylob2vef3Dj7uzFx095FhWO0ypKYcg3PUaJSdc6GKxRLPS
- u/RdpDd4lpXmA==
-Message-ID: <sashiko-outbox-288762@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/panfrost: Init coherency features after hw_features
-To: "Ilia Snezhkov" <iasnezhkov@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0248710E009;
+	Sat, 26 Dec 2026 10:59:31 +0000 (UTC)
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A702B10E009
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 10:59:24 +0000 (UTC)
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <j@gnu.org>)
+ id 1xhPUf-00027n-Tx; Sat, 26 Dec 2026 05:59:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+ s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+ From; bh=Z4m0WgTIiCNsbEbRNB/W4wSOdBan35Xdprw32PV94BA=; b=pT+m3bnjMz7aKOQXozXe
+ TGKIHLeGpNE8aSQZRvvZSdd7j7iDG3nZH6sxG3KgXa/B9pzsEgBiwjcYyK+lQ8IHGiJUmRInxzbMv
+ h7deKNIgQmegqCc9HzTt9dsCbq12KJbvS7XRXiFGslRQoiiqv2vZX8IJmAFB0zf69aWIjOP1bS1kn
+ EeNiZ3BVXHhnvpxTunAOBtmm1JbLi0Np0OXUcyTLF3sZZzE3zzjhhxxVBBXLcG7xWKjtzZ7rjq/XB
+ edGv6S71h2MKOj8DFhTZGsB09UfoYBdkv55GVci5Ak2d4NAIlbbPx1YzU5oWpay7Wn8XrI7ske66V
+ naRgedrbs1lSEw==;
+From: Anush V <j@gnu.org>
+To: sashiko-reviews@lists.linux.dev
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261226082828.74531-1-iasnezhkov@gmail.com>
-References: <20261226082828.74531-1-iasnezhkov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v6 1/3] fbcon: Keep a framebuffer's blank state in step
+ with the console
+In-Reply-To: <sashiko-outbox-287662@kernel.org>
+Date: Sat, 26 Dec 2026 16:19:11 +0530
+Message-ID: <871p741fmg.fsf@gnu.org>
+References: <cover.1798137943.git.j@gnu.org>
+ <4924a756bbd3b382e621958fa224a0f2dcf5b38f.1798137943.git.j@gnu.org>
+ <sashiko-outbox-287662@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:38:00 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,105 +49,30 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/panfrost: COHERENCY_ACE enabled without writing
-  GPU_COHERENCY_ENABLE
-- [Medium] drm/panfrost: COHERENCY_NONE fallback leaves pfdev->coherent
-  set on probe
---
+> From: sashiko-bot@kernel.org
+> Date: Thu, 24 Dec 2026 19:41:36 +0000
+>
+> Should the guard here check !fbcon_is_active(vc, info) instead of only
+> vc->vc_mode != KD_TEXT, and avoid overwriting par->blank_state with raw
+> blank when ret is non-zero?
 
-commit 74b4f0adfd0c88289fb54c9814e0728d5f230db4
-Author: Ilia Snezhkov <iasnezhkov@gmail.com>
+Yes to the second part. In v7 fbcon_fb_blanked() records info->blank
+only on success, including for the foreground VT. That also picks up
+the value capped by fb_blank().
 
-drm/panfrost: Init coherency features after hw_features
+I'm keeping the KD_TEXT check so the console layer still sees the
+request while fbcon is suspended. I tried this in QEMU with vfb.
+I blanked the VT, suspended fbcon via fb1/state and wrote 0 to
+fb1/blank. The write failed with EINVAL and the VT counted itself
+unblanked on both versions. On resume I traced a retry of fb_blank()
+from fbcon_switch() with v7. There was no retry with v6.
 
-This commit moves coherency feature detection and protocol selection in
-panfrost_gpu_init_features() after bitmap_from_u64() populates
-pfdev->features.hw_features, so HW_FEATURE_COHERENCY_REG is checked
-against the detected GPU model.
-
-> diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/pa=
-nfrost/panfrost_gpu.c
-> index 5c3fee65c9e3a..98fa16bb0f0aa 100644
-> --- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
-> +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
-
-[ ... ]
-
-> @@ -361,6 +341,26 @@ static int panfrost_gpu_init_features(struct panfros=
-t_device *pfdev)
->  	bitmap_from_u64(pfdev->features.hw_features, hw_feat);
->  	bitmap_from_u64(pfdev->features.hw_issues, hw_issues);
-> =20
-> +	if (panfrost_has_hw_feature(pfdev, HW_FEATURE_COHERENCY_REG))
-> +		pfdev->features.coherency_features =3D gpu_read(pfdev, GPU_COHERENCY_F=
-EATURES);
-> +	else
-> +		pfdev->features.coherency_features =3D BIT(COHERENCY_ACE_LITE);
-> +
-> +	BUILD_BUG_ON(COHERENCY_ACE_LITE !=3D DRM_PANFROST_GPU_COHERENCY_ACE_LIT=
-E);
-> +	BUILD_BUG_ON(COHERENCY_ACE !=3D DRM_PANFROST_GPU_COHERENCY_ACE);
-> +	BUILD_BUG_ON(COHERENCY_NONE !=3D DRM_PANFROST_GPU_COHERENCY_NONE);
-> +
-> +	if (!pfdev->coherent) {
-> +		pfdev->features.selected_coherency =3D COHERENCY_NONE;
-> +	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE)) {
-> +		pfdev->features.selected_coherency =3D COHERENCY_ACE;
-
-[Severity: High]
-Can selecting COHERENCY_ACE here break cache coherency when
-GPU_COHERENCY_ENABLE is never programmed?
-
-With HW_FEATURE_COHERENCY_REG now active, coherent Bifrost and Valhall
-GPUs advertising BIT(COHERENCY_ACE) will select COHERENCY_ACE.  However,
-panfrost never writes GPU_COHERENCY_ENABLE anywhere, including in
-panfrost_gpu_power_on() before L2_PWRON_LO on probe and soft reset.
-
-Because the reset value of GPU_COHERENCY_ENABLE is implementation-defined
-(commit dd7db8d911a1 ("drm/panthor: Explicitly set the coherency mode")),
-the GPU may stay in non-ACE mode while panfrost_perfcnt_sample_done()
-skips GPU_CMD_CLEAN_CACHES, risking stale CPU reads of GPU-written data.
-
-Should panfrost_gpu_power_on() write pfdev->features.selected_coherency
-to GPU_COHERENCY_ENABLE before powering on L2 when
-HW_FEATURE_COHERENCY_REG is present?
-
-> +	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE_LITE)=
-) {
-> +		pfdev->features.selected_coherency =3D COHERENCY_ACE_LITE;
-> +	} else {
-> +		drm_WARN(&pfdev->base, true, "No known coherency protocol supported");
-> +		pfdev->features.selected_coherency =3D COHERENCY_NONE;
-> +	}
-
-[Severity: Medium]
-Does this fallback leave pfdev->coherent set while selected_coherency is
-COHERENCY_NONE?
-
-Previously this branch was unreachable, but it can now be hit when
-devicetree marks a Bifrost or Valhall GPU as dma-coherent while
-GPU_COHERENCY_FEATURES advertises neither BIT(COHERENCY_ACE) nor
-BIT(COHERENCY_ACE_LITE).
-
-Returning 0 with pfdev->coherent still true causes
-panfrost_mmu_pgtable_alloc() to program AS_MEMATTR_AARCH64_SH_CPU_INNER
-(disallowed when coherency is disabled) and should_map_wc() to keep CPU
-mappings cached while userspace is told COHERENCY_NONE.
-
-Should probe fail here with an error, as panthor_gpu_coherency_init()
-does?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226082828.7453=
-1-1-iasnezhkov@gmail.com?part=3D1
+Anush
