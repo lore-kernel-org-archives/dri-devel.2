@@ -2,88 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020D7606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 07:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA23606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 08:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikR7Yzc/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pYKVuiix
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5147E10E012;
-	Sat, 26 Dec 2026 07:11:53 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A25F510E06C;
- Sat, 26 Dec 2026 07:11:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AF16860106;
- Sat, 26 Dec 2026 07:11:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798269105;
- b=f7P4ns53V/nkWIkztQqv8sYvXENTWxxPb8JgZLuiS9b2izLgKW9U1vIJl9+uHYMsn8Vt
- uuwx4a6ALw94Aer/VAmU8ZxB2Ta6PJebthnLDhSWjCrenGcQUcCXyWf0lBkGuZvTdEM/R
- 5c2QaibPirUg+YnM6Yk48n+KKSguDGnrGvXhScgDCk1fzHZz+QOEqboP/GRiBw+KQrqz9
- z+wqEOWBa6yd6ADLffpwfn1APGO6/tL1wB+j7/BVY40P1AXQdAAfAW6u0kPCs2fnQh5uc
- h9nLDZkhyWpNUzNxR687wnLEyBLX5vF/k8/6NdBhx/cmFNC1s58p/v3kQlVmOvcRxHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798269105;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=VtvmWDc4Fu5Zph6qYy9eL2P92vHI/rmNMvXrXrB1oZ4=;
- b=Fl2U0Taia83zIatlZAnpwRuUGi2PI7tJ92XOC9B99C0Np+EZkvOSjm/+rr6tAftRSWQL
- LkiQQe2TmcXMY0bKgfyoGuaGccpgR/2B9UzXfiG0wyoZJY3l9KJzvnsnOS9TGDu82/yR0
- 55ev/q7i9efgDFWcCey429+GY0vsyywlAma/Fq4FCgqt35CDilOQCF7hHRDHkM1pE2nH5
- pWg8jrZuo1LjhTaEeZHYe9maZvIPfJzLjJRVplu6hKu47soLhs1XOlgRa2fwhpFRsmyrq
- rnXG0l3z6/kOyIbonTVoxFIi1VTx1IL4sJdvLlHGK2lad+oZ1j/0XB4xtNy+m11mNvw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id D94DD1F000D9;
- Sat, 26 Dec 2026 07:11:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798269105;
- bh=VtvmWDc4Fu5Zph6qYy9eL2P92vHI/rmNMvXrXrB1oZ4=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=ikR7Yzc/vQOATxhtCUeiXPt3OWeW75oW5a4hzdDrAqa9hqCD0futFYN/UYp2xQ1uH
- jCgBd14O300f0FLke5C70rlcY/zYboNwt7gcahLPWaPqX2Cs1K+pRBDBb7psHdWjCm
- orJoTDyYY8Zt/B+VCgCqEAEUUDVxaaxA3fGdVl+AptasckUeymMvUA54JGes5js92N
- B6yuwhytvmnusiAlX7ynTJ5N2OcjM2IvaaRguGm73gfnvgdJvKlw8IO4ts2nI070Iv
- kI3j4j/g1MmCWaWOfWWcBxFfzdeeTXL6EnJJPISsjORpD53fOWSWqa+zvBOmPDhbVa
- DvTXx3ZTbHGbA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3764A57B7B;
- Sat, 26 Dec 2026 07:11:44 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 07:11:43 +0000
-Subject: [PATCH] drm/etnaviv: Reject copy-on-write mappings of native GEM
- objects
+	by gabe.freedesktop.org (Postfix) with ESMTP id B22A710E025;
+	Sat, 26 Dec 2026 08:04:40 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B746F10E025
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 08:04:34 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bdb779be7fso26851005e9.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 00:04:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798272273; x=1798877073; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
+ b=pYKVuiixBQfVb/4/ip5LtTUJwV2g4iEpsNz0fsBdy6cdfFk5/gGhIqWR1OwcfJbxWM
+ qjpMjqYbO13qBQzgUBPewuUKHYnwF6ix7Yj8V9x0MP9xnqn79dC2oSX7I9aToPGTLjNA
+ 4tnWkiuIqDpwYZD4RseRO4Xw1u+qJY0BpjCz4ZTxgGvEDUKr70oUSGq/JE1mRrGz6dd7
+ hf2GSL/B4Dnlq3eMeugG/rYAQBjByog0OZvqDUD6yAkthOM5g2JJvYabpXghcv2eOEXh
+ k09CqUYaE09nPYsqdJPpTN4pXCkQoMewU2meLLIMp3AHH/z7VwK7Z14RCBv9kbxOnWCQ
+ hDKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798272273; x=1798877073;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
+ b=StY46enct9mulLBvGWIkqsfN3DBWV6xAcXqTXzdoYZzgQM6VIL/NmleexLdA/99fcL
+ lRlosH7P3aSpc6z2vOUiEgxoRPZPWBzeUHBzEaIX5uELIA63JjM2K+H6qLkTCVrXHIcC
+ /HmVGpuJA3UEVFEMKRFn0QbIIy6Jvvvn7FZ9i9E6nYo4LTy+AKkZ8D4AabCqtpecm/Ps
+ ikE38I7tXuejPLkRcyQENT00XHebcr6vqsLjEmjVNi3zyJ0CKSHtjW7nWYad79r171E7
+ DUECZpDSBbTyxEyNoFLNyI2z9aL5xY5SIlyhqdETtwU+Pmp53wfHE5yFTahk9b/YsLFg
+ Mj0A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFvqv65G4xy3AOqvX9wWCw5DgzbbxRyjEUKn9/TuMvLo0HXQGATBnDqKAqPmjF5hHs44k9B1KdGTgM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uElZZmIlkP3sjd998L0fBuKI9dVLMa+Yo2/MpoqU4x+LBR7D5dh
+ B442f167HzB6EMzyzbDuQCYQ1UZQDiooEB4XJvr9qV3OUW9pMLh4vpc=
+X-Gm-Gg: AZFdTZcwDqrUplup6EqECjrIq0NDnKzEt0sXjBi5fUzGchPkGgGMZlZEiUD+FgptIvA
+ +/fjhgcmDBHc5FfYx6OSjr6VNsGWm3GgvlPEdOVc6qnV/SNBq8MqTqxjYQ7RgAcmo04qUDJuq8x
+ tCHPo5S/MtbkutGFlnMSuC0LcaOoWcQe4rQqF1T8kOcpRoiT+VvVV8/HD+gTx35iNkAZuSqvLLI
+ Wo8G49jYmQ87koGOYqUalUZ7NorMdx+Nx+yjHqoMQuXq8KZxJYm+WzwgcN4RuNY6eyiG2rrAIzf
+ IGI226VfZ4xbPfhbU7zkj/88RcHxTWn1RahBo3dYED+lewEN6Mr6IdgfEyfyLYe751unyhNQFMR
+ uVCDUSeQ96zmgKthEpsa8HAW/WNLVVuYZQsacP7pX5qYErFVfsaqXw1VrAHHhAQEx1HQnAoCU0p
+ wW2pS4Yo2K52iz+Z8J2KMZHa1UZovdExdTyOH83HkxMDpdXJRmZjea82xwjgpI0ksGFy2PE5sB8
+ hWkaFOlgqrdWzJyoCG8UKlRP5VPbIPsn1SqRbAvODreDXYk8//GOzhXhdBWgzomQlchH664P4XG
+ XCGuMWm7NtP2f2PvO/a9c13wUWWwHYtN0gFmABOxkZXSUsO74rNzTGywi6AHTm8wKE4Aw7eXGE/
+ Wlroceuu1mbAPKimJo9jv0NcKclSvZw==
+X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id
+ 5b1f17b1804b1-4bdcf8cd934mr166942135e9.22.1798272272849; 
+ Sat, 26 Dec 2026 00:04:32 -0800 (PST)
+Received: from localhost.localdomain ([151.57.14.6])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb101cc59sm507405395e9.4.2026.12.26.00.04.29
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sat, 26 Dec 2026 00:04:31 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, kernel@collabora.com,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+Date: Sat, 26 Dec 2026 09:04:09 +0100
+Message-ID: <20261226080411.59917-1-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-etnaviv-cow-v1-1-0d4474ddeeb0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAK5oL2sC/yXMQQ5AMBBA0avIrDVhSBeuIhZag7FopaUkTe+uW
- L7F/xE8OSYPXRHBUWDP1mTUZQF6Hc1CgqdswApljSgFHWYMHIS2l1BSYaOpbecGIRe7o5nv79Y
- Pv/2pNtLHu4CUHkn7E5hvAAAA
-X-Change-ID: 20261226-etnaviv-cow-b6b23ce44f32
-To: l.stach@pengutronix.de
-Cc: linux+etnaviv@armlinux.org.uk, etnaviv@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, christian.gmeiner@gmail.com, simona@ffwll.ch, 
- airlied@gmail.com, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798269103; l=1636;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=/qCkXrohkU8dGHBRiynuIlDCe8giygQB+QjSz4lpDXg=;
- b=zA3DGf4eocsBYEnDvlCYQxdazrDDPlTnHlST8TqqQFI77+ZVAsng82Vga/bEYATnNuB//TuUX
- B8Y8VuNGcCnDJq/bDumzFPMAwN9W9UNrRgY0tJc3w67Bgyn+lGBCSPK
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,61 +98,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: shyckless@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi Cristian,
 
-etnaviv_gem_mmap_obj() sets VM_PFNMAP, and etnaviv_gem_fault()
-inserts PFNs with vmf_insert_pfn(). However, the mmap callback does
-not reject copy-on-write mappings, which vmf_insert_pfn_prot() does
-not support with VM_PFNMAP:
+On 2026-12-23, Cristian Ciocaltea wrote:
+> +	if (conn_state->hdmi.frl_rate_per_lane) {
+> +		s->frl_enabled = true;
+> +		mode = PHY_HDMI_MODE_FRL;
 
-	BUG_ON((vma->vm_flags & VM_PFNMAP) && vma_is_cow_mapping(vma));
+On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
+3840x2160@120 (FRL) failed every time I tried:
 
-So a page fault on a private mapping of a native GEM object can hit
-this BUG_ON().
+  FRL LTS:3 timed out
+  POST_BUF_EMPTY irq err at vp0
 
-Reject copy-on-write mappings with -EINVAL before setting VM_PFNMAP,
-as drm_gem_shmem_mmap() does since commit 39bc27bd6880
-("drm/shmem-helper: Fix BUG_ON() on mmap(PROT_WRITE, MAP_PRIVATE)").
-Userptr objects can't be mapped, and imported dma-bufs are mapped by
-the exporter, so they are not affected.
+I tested your branch of 12 December, not v1, but this function is the
+same in both.
 
-Found with a static analysis tool and checked by hand.
+wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
+it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
+but frl_enabled is set in a state that is thrown away. The real commit
+then finds the same rate, takes the early return above this hunk, and
+keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
+ACLK_VOP stayed at 500 MHz.
 
-Fixes: a3b4c2f9b039 ("drm/etnaviv: switch to PFN mappings")
-Cc: stable@vger.kernel.org
-Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested only (arm64, W=1). I don't have the hardware, so I have
-not run it.
----
- drivers/gpu/drm/etnaviv/etnaviv_gem.c | 3 +++
- 1 file changed, 3 insertions(+)
+What works for me is to fill in the CRTC state on every check, only call
+phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
+atomic_mode_set(). With that, the same switch trains at 10 Gbps on 4
+lanes and runs at 120 Hz:
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gem.c b/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-index f9c8b7b2bfc7..3744487b2be0 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-@@ -131,6 +131,9 @@ static int etnaviv_gem_mmap_obj(struct etnaviv_gem_object *etnaviv_obj,
- {
- 	pgprot_t vm_page_prot;
- 
-+	if (vma_is_cow_mapping(vma))
-+		return -EINVAL;
-+
- 	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
- 
- 	vm_page_prot = vma_get_page_prot(vma);
+https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
 
+It needs a small fix in the PHY driver, where validate() ignores
+submode. I'll send that one separately.
 
+sashiko pointed at the same code [1]. This is how it shows up on
+hardware.
 
+The early return and the phy_configure() in atomic_check() are already in
+7.4. Would you rather fold this into v2, or should I send a TMDS-only
+version first?
 
+I worked on this with the help of an LLM (Claude), which also ran the
+tests on my board.
+
+[1] https://lore.kernel.org/all/sashiko-outbox-286167@kernel.org/
+
+Regards,
+Francesco
