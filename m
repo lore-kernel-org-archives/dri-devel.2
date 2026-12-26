@@ -2,47 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E43606A31F
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 11:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C76606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 11:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=kMwv/49H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iih3mrcR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C347110E2C7;
-	Sat, 26 Dec 2026 11:16:25 +0000 (UTC)
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A08410E265
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:16:19 +0000 (UTC)
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <j@gnu.org>)
- id 1xhPl4-00081M-4h; Sat, 26 Dec 2026 06:16:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
- s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
- From; bh=Ylecy2aPwO0xMukJpyCuGScHlPu76mj6qdchK0KcPh8=; b=kMwv/49HO6jDOzyt9yVs
- B3/k6FYbgdVvnp0wknAftCVtZ2W9bG3iq1rXiAKOuU/gNquKe9LMDlS+840+Q0AdST47CxAN5cYnJ
- ahIVYSVTrx3o3NT759IQD+BTGXqLQxsjr74LwprGJFsPsfUahr+c6LL2zFqDxDqH0uJphUi9mWkR2
- DYkm9+DyolTe345iTE2umbU+WzRmXvK3rU+U4XY6JOoSdDSuuBuMQ6R3VsHZ21G2pP9yoEeInEEKu
- UbfVVP3h9WOAApMGdZmQINfsUmOCQAZpk3EaVThiJE62so0IECbuW+wFHaf4aw+GIaum/IazcNI2+
- LK6SuIi2MwUxhQ==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Helge Deller <deller@gmx.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Scott Wells <gscottwells@protonmail.com>,
- Craig Andrews <candrews@integralblue.com>,
- John Mehawej <john.mehawej@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] drm/fb-helper: Keep blanked outputs off across pans
-In-Reply-To: <cover.1798282399.git.j@gnu.org>
-Date: Sat, 26 Dec 2026 16:45:21 +0530
-Message-ID: <a8f65033a3bf7e48a12a7c48c01d93560578f7b5.1798282399.git.j@gnu.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 783B810E2EF;
+	Sat, 26 Dec 2026 11:31:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 86FA110E233
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:31:06 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6022861129;
+ Sat, 26 Dec 2026 11:31:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069581F000D9;
+ Sat, 26 Dec 2026 11:31:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798284665;
+ bh=9y461IwOfrG7UM4+D3Xwb5jVJ/wIewHFPaWSkguhT+g=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Iih3mrcRyTTpf8sKTsMuPHc0Rsolgvv2QuK+fgaj3lMNEfXl9fZlJGQ53YMOPvBl0
+ U1wKbzGmy2nVQia7S/tcLNHzZCzckp2yCITvlrhG18h1qN24Xjr/kKu/EMvu4l+ZyD
+ DrllFynmptyUZoirC2Z5naBKF4h6nhvfUJ0Zj2lCMcG2/CJO6JgvAS46+9d+aAZfdl
+ egj/fOu1HFXYAtDUc+Czo6QbSMUhxFPW/lTOsL4oD7VyhJj8VBC86jdyI1U6wlqNOa
+ 2v7eSzQqDVHI4YtS+7STi1rebbXOZIBX4oxWWKp888ahM10vdcn0M8kQnUArdu7mvP
+ GZ34bm1jV3N4Q==
+Message-ID: <sashiko-outbox-288842@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/3] drm/fb-helper: Keep blanked outputs off across
+ restores
+To: "Anush Veeranala" <j@gnu.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <264634545fd15ac5d96b85317920ed79b474e3cb.1798282399.git.j@gnu.org>
 References: <cover.1798282399.git.j@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ <264634545fd15ac5d96b85317920ed79b474e3cb.1798282399.git.j@gnu.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Sat, 26 Dec 2026 11:31:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,94 +51,87 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On atomic drivers, a pan commits the fbdev client's modeset with the
-CRTCs active, which lights a blanked fbdev's outputs without telling
-fbcon. fbcon pans on a switch between text consoles, which doesn't
-unblank the console, and fb_set_var() pans after each mode set, so
-running chvt is enough to light a blanked display until a key is
-pressed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/fb-helper: forced restore leaves displays dark after
+  failed stale commit
+--
 
-This depends on "drm/fb-helper: Keep blanked outputs off across
-restores" for fb_helper->dpms_mode.
+commit 6d05323b3636da9bf26a4db6de5f05ac3db23bb8
+Author: Anush Veeranala <j@gnu.org>
 
-While that mode isn't on, check the new offsets with
-drm_client_modeset_check(), so that offsets a CRTC can't show are still
-refused, and skip the commit, leaving the offsets stored in the
-client's modesets. Committing them with the CRTCs inactive would need a
-drm_client_modeset_dpms() for callers that hold the master lock, as
-drm_fb_helper_pan_display() does.
+drm/fb-helper: Keep blanked outputs off across restores
 
-Claude Code (Claude Opus 5.5) helped me identify the cause and write
-this patch and its description, in a session I started to find out why
-a blanked laptop panel stayed lit.
+This commit records the last requested DPMS mode in drm_fb_helper and, on
+atomic drivers, restores unforced modesets in that mode so blanked outputs
+stay off across lastclose and hotplug restores.
 
-Fixes: 1edf0269f02d ("drm/fb-helper: atomic pan_display()..")
-Tested-by: Craig Andrews <candrews@integralblue.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Anush Veeranala <j@gnu.org>
----
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 14 +++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     |  6 +++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+Link: https://lore.kernel.org/r/jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWr=
+GAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=3D@protonm=
+ail.com
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 73f0db14c..31f947835 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -1294,7 +1294,16 @@ static int pan_display_atomic(struct fb_var_screeninfo *var,
- 	dy = var->yoffset - info->var.yoffset;
- 	pan_set(fb_helper, dx, dy);
- 
--	ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	/*
-+	 * Keep blanked outputs off, leaving the new offsets stored in the
-+	 * client's modesets. Check them now, so that offsets a CRTC can't show
-+	 * are refused here, as a commit refuses them, rather than making the
-+	 * unblank's commit fail and leaving the outputs off.
-+	 */
-+	if (READ_ONCE(fb_helper->dpms_mode) == DRM_MODE_DPMS_ON)
-+		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	else
-+		ret = drm_client_modeset_check(&fb_helper->client);
- 	if (!ret) {
- 		info->var.xoffset = var->xoffset;
- 		info->var.yoffset = var->yoffset;
-@@ -1336,6 +1345,9 @@ static int pan_display_legacy(struct fb_var_screeninfo *var,
-  * drm_fb_helper_pan_display - implementation for &fb_ops.fb_pan_display
-  * @var: updated screen information
-  * @info: fbdev registered by the helper
-+ *
-+ * On atomic drivers, the outputs of a blanked fbdev stay off, and the new
-+ * offsets are stored without a commit.
-  */
- int drm_fb_helper_pan_display(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 5debf6a4e..6826cbe37 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -191,9 +191,9 @@ struct drm_fb_helper {
- 	 * @dpms_mode:
- 	 *
- 	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
--	 * forced restore that committed. On atomic drivers, restores that
--	 * aren't forced keep the outputs in this mode, as nothing tells fbcon
--	 * that they turned them on.
-+	 * forced restore that committed. On atomic drivers, pans and restores
-+	 * that aren't forced keep the outputs in this mode, as nothing tells
-+	 * fbcon that they turned them on.
- 	 *
- 	 * Protected by @lock, but written without it during an oops, so read
- 	 * with READ_ONCE() and written with WRITE_ONCE().
--- 
-2.47.3
+> diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm=
+/clients/drm_fbdev_helper.c
+> index 415764ee086a8..73f0db14c84fa 100644
+> --- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
+> +++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
 
+[ ... ]
+
+> @@ -105,6 +107,23 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct d=
+rm_fb_helper *fb_helper,
+>  		 * racing here, see drm_fb_helper_set_par().
+>  		 */
+>  		ret =3D drm_client_modeset_commit_locked(&fb_helper->client);
+> +		/*
+> +		 * Forced restores light the outputs, blanked or not: fbcon
+> +		 * forces one when switching back to text mode and then
+> +		 * unblanks, and sysrq forces one to show the console. Later
+> +		 * restores, such as the delayed hotplug's below, keep them on.
+> +		 * A failed commit leaves them as they were.
+> +		 */
+> +		if (!ret)
+> +			WRITE_ONCE(fb_helper->dpms_mode, DRM_MODE_DPMS_ON);
+> +	} else if (dpms_mode !=3D DRM_MODE_DPMS_ON &&
+> +		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
+> +		/*
+> +		 * Keep blanked outputs off. Legacy DPMS doesn't commit the
+> +		 * configuration, so legacy drivers keep committing it with the
+> +		 * outputs on.
+> +		 */
+> +		ret =3D drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
+>  	} else {
+>  		ret =3D drm_client_modeset_commit(&fb_helper->client);
+>  	}
+
+[Severity: Medium]
+Can skipping the fb_helper->dpms_mode reset on a failed forced commit leave
+remaining displays dark after a delayed hotplug?
+
+If fbdev is blanked and a DP MST connector in fb_helper->client.modesets is
+unplugged under an active DRM master, drm_fb_helper_hotplug_event() sets
+delayed_hotplug without re-probing.  If master is dropped while another fd
+stays open, the unregistered connector remains in the cached modesets.
+
+When SysRq-v triggers a forced restore, drm_client_modeset_commit_locked()
+fails with -EINVAL in update_connector_routing() on the stale connector,
+leaving dpms_mode blanked.  The delayed drm_fb_helper_hotplug_event() below
+then re-probes and restores unforced, committing the valid outputs inactive.
+
+Unlike an fbcon VT switch, SysRq-v performs no follow-up unblank, so the
+remaining displays stay dark on atomic drivers.  Resetting dpms_mode to
+DRM_MODE_DPMS_ON when do_delayed is set would let the re-probed restore
+turn them on.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798282399.gi=
+t.j@gnu.org?part=3D2
