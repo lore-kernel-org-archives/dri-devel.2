@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917E6606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81A2606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0uhXbx7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iasamCq0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DAFC010E0CD;
-	Sat, 26 Dec 2026 15:37:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24D2910E102;
+	Sat, 26 Dec 2026 15:37:46 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E489810E0CD
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 15:37:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6CE5F10E102
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 15:37:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D9F72600BF;
- Sat, 26 Dec 2026 15:37:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFC31F000DA;
- Sat, 26 Dec 2026 15:37:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E5BE1600BF;
+ Sat, 26 Dec 2026 15:37:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B90A1F000D9;
+ Sat, 26 Dec 2026 15:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798299427;
- bh=C6q5kcg6KW3P2myDoWfL4mkRO6YVi4G80JPg9E9tbFw=;
+ s=k20260515; t=1798299458;
+ bh=LyOzVbkoSle4bLXRBN+txT4kIEJAdwzQBcMxR4Rogcg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=F0uhXbx7geqPalF4E9Tr7LiNCEQeT4AtKrZ+/z0Ep9OzKQm7SwYF0LmKW4PCjSYFv
- ZwanOxdtLVrzSkeQ170zYwgdrkKv5NOt7g2q8tN6VImxwXz/PF0eJmOb/x2eBxldOq
- plfKHgNPRj3ER+/WP5mZASJzxa7ipp3/KAnsPtjl2dM1HgAjZu+wNR2CS7jleQtk+f
- NY1AW+wsEqZnytiWSr3PFlD0b2jnsGEeIq43Y4HIpqy9SFk1lnmA8temyBgCjONFGj
- pIxM+RanQoZLh0g9Iaqh2I3KxHpCgZ/Pwd9ty1QSa4QoGcjRgKXFvK3lPUJAM2Ahig
- UsWQqcyRgkE4Q==
-Message-ID: <sashiko-outbox-289071@kernel.org>
+ b=iasamCq0vKUJLbhtQmsLdd+FT1Uyy8ihbV0LRtKv4RHuZAWk6kXYhX6Hb2oUvdudP
+ X0VylnsGDtmhJjRfwXps0rF71agekmCJpCt0Utw3CgvR4Zm0PnI74NM/1samwWA7me
+ PwQxvAotNXBQkq+SWClSUDfdOvEVhVLCsvAFHYql+zG1/5mAOSrjh4D6kZcjtbWlJc
+ wqw0zwKYomrdNvgZdbdAfRyhjyA1vtWBpNB/a6aWQeZLWkLy3ViY/dRXWG9JW3Xd3g
+ mFMH6/FvM5Bva7s80IjE7F2Xy20HnGMijLVNiLknXvrYgD9HIFdXfRFO/H8KZ2ImEp
+ 7yp9hBjkdkkoQ==
+Message-ID: <sashiko-outbox-289073@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/exynos: Replace create_singlethread_workqueue
+Subject: Re: [PATCH 2/2] drm/nouveau: Replace create_singlethread_workqueue
  with alloc_ordered_workqueue
 To: "George Karagounis" <taterraster@gmail.com>,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225164003.53845-2-mail@taterr.org>
+In-Reply-To: <20261225164003.53845-3-mail@taterr.org>
 References: <20261225164003.53845-1-mail@taterr.org>
- <20261225164003.53845-2-mail@taterr.org>
+ <20261225164003.53845-3-mail@taterr.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 15:37:07 +0000
+Date: Sat, 26 Dec 2026 15:37:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,43 +55,72 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/exynos: Author and Signed-off-by email addresses do not
-  match
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/nouveau: dropping WQ_MEM_RECLAIM from disp->super.wq risks
+  deadlock
+- [Low] drm/nouveau: commit message misdescribes disp->super.wq workload
 --
 
-commit 3305567c0c6c61956b7207d0cce3803eeddd9748
+commit 72621e3475247df62a7a781024b539694ea77276
 Author: George Karagounis <taterraster@gmail.com>
 
-> drm/exynos: Replace create_singlethread_workqueue with alloc_ordered_work=
-queue
+drm/nouveau: Replace create_singlethread_workqueue with alloc_ordered_workq=
+ueue
+
+This patch replaces create_singlethread_workqueue() in nvkm_disp_new_()
+with alloc_ordered_workqueue() using flags=3D0.
+
+> The nvkm-disp workqueue processes display hotplug and event work
 >
-> create_singlethread_workqueue() is deprecated. Replace it with
+> triggered from IRQ context. It is not part of the memory reclaim
 >
-> alloc_ordered_workqueue().
->
-> The g2d workqueue processes 2D command buffers submitted via
->
-> userspace ioctls. It is not part of the memory reclaim path,
->
-> so it does not require a rescuer thread. Use flags=3D0.
->
-> Signed-off-by: George Karagounis <mail@taterr.org>
+> path, so it does not require a rescuer thread. Use flags=3D0.
+
+[Severity: Low]
+Is this description of disp->super.wq accurate?  Hotplug handling runs on
+drm->hpd_work via schedule_work(), whereas disp->super.wq exclusively runs
+display modeset supervisor handlers (nv50_disp_super(), gf119_disp_super(),
+gv100_disp_super()) queued on supervisor interrupts.
+
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c b/drivers/gp=
+u/drm/nouveau/nvkm/engine/disp/base.c
+> index d44c4316a5782..eb812e4ceafb6 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
+> @@ -249,7 +249,7 @@ nvkm_disp_new_(const struct nvkm_disp_func *func, str=
+uct nvkm_device *device,
+>  	}
+> =20
+>  	if (func->super) {
+> -		disp->super.wq =3D create_singlethread_workqueue("nvkm-disp");
+> +		disp->super.wq =3D alloc_ordered_workqueue("nvkm-disp", 0);
+>  		if (!disp->super.wq)
+>  			return -ENOMEM;
 
 [Severity: High]
-Should the Author email address (taterraster@gmail.com) and the
-Signed-off-by email address (mail@taterr.org) match?
+Can dropping WQ_MEM_RECLAIM from disp->super.wq cause a deadlock or display
+hang under memory pressure?
 
-scripts/checkpatch.pl warns when the From/Author and Signed-off-by email
-addresses differ.  Aligning the git author metadata (or adding a matching
-From: header) with the Signed-off-by address would resolve this.
+create_singlethread_workqueue() passed WQ_MEM_RECLAIM, giving
+disp->super.wq a rescuer thread.  During atomic modesets,
+nv50_disp_atomic_commit_core() waits for the core notifier, which hardware
+will not complete until disp->super.work acknowledges the interrupt.
+
+Only after that completes does nv50_disp_atomic_commit_tail() signal
+out-fence dma_fences via drm_crtc_send_vblank_event() and unpin old
+scanout buffers in nv50_wndw_cleanup_fb().
+
+Under memory pressure, if reclaim or TTM eviction waits on those fences
+while unbound worker creation blocks on allocation, disp->super.work
+cannot run, causing core notifier timeouts or deadlock.  Passing
+WQ_MEM_RECLAIM to alloc_ordered_workqueue() would preserve the rescuer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225164003.5384=
-5-1-mail@taterr.org?part=3D1
+5-1-mail@taterr.org?part=3D2
