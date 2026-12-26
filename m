@@ -2,79 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB32606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADF1606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGW99xIG
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=O2jPS7ue
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E90A010EA84;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BC31310EA80;
 	Sun, 27 Dec 2026 17:20:04 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2A36A10E3EB
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:02:11 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bdbf05de88so33080355e9.2
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:02:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798380129; x=1798984929; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:subject:from:cc:to
- :content-language:user-agent:mime-version:date:message-id:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=L8NDOynLLhbMBUCTf3rNPBoOrDLEqD/ZLEL9qf/9pJQ=;
- b=iGW99xIG1ftFgHZx0IQEzV5bFpIyzuAwGO2tYJeF1RReS5001sYZJ9BQ0zek7YJMWj
- EKx4Ucj+LBl1DnL3RmMETGMBHyz45FS0/aMcSS1IZoCRW4dFp/zIfVoL7OyT96LouGyx
- cGkGvBBU0yF03fTNqAgW07xDX0mMgH2nos2iEyfI1QtGKHaU8pNfGHb6jS6zD1CTiRNc
- HWB/yZjOKgx+/cdDcopY2zOtZq8LdrDW8W0F8jwvApZ6vUkliqIxXZ65DOBTdL9ePbMb
- cGY5od1RxzOBXai7d4x+6YfHI0BCOFcxEhVeuGsD+sXW9HqlJY+y3Cgl/Tsw8r+/tq7v
- vMgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798380129; x=1798984929;
- h=content-transfer-encoding:content-type:subject:from:cc:to
- :content-language:user-agent:mime-version:date:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=L8NDOynLLhbMBUCTf3rNPBoOrDLEqD/ZLEL9qf/9pJQ=;
- b=JLDi056JVfRsvrJVbO5QFrGSXwf0yBJCMqopNc/janMkDIw8eZt9kkQk/9DraLGUEI
- A2Jr79Vg1RI1Er5VbS5F6+4Jjoov2X5PzcXNTdd3oy5318XrWeEDYNDvXZrRiXZZE2+i
- chpGo+jhbgYpfHXxUygDAvM4VT3pUDK+BewYeFSDRJXryA6j8IamjJ3/S9A+aSvRC70R
- 7HyqfMYn6a0DtBCgdcB06hOlO/dIaDVUzGcxZXcOqVoM7w/alvpy2TQYpZiD7zpavvHe
- 27iJRhTbsw6+pfilmey1yQJhEVLDk4uas6OclskOFzoqzMhOEZqL4Gj/va64hQB8jQCz
- 054w==
-X-Gm-Message-State: AB4q+uFiN7vn0okgX50LrphjAaqgiA0WnAXZCqXcwx4Y83Yh9OSGA9P+
- pAkL7uVFCMNlotHahfSZ3u7Pr26JAPJNn7zxm/aOgvvrlus+cSnxZJ3RmqDz0zzgcSCiwCTi
-X-Gm-Gg: AZFdTZfpFg+zLscZkPhcuzJRLjJGmJAOiSEjvcXziiKiuUnq0GGcvt7IeVRKgE+UZA6
- bs+Ixolt7yXLPGrecwMADii3Widsj1f5Xv4gy42vVd+sGuokw75L1AnRVvuV+ReffZe+NMeCJ8b
- 7H8wn6KPd4eWE3khYs2ho5cLX11GkuQAt2RqjbK0CJwkKHa2zxhSF87wV/MJ+3Gsk9OoX2/Ggkl
- piEViLFH2GV1i26s2I9xH/dQLgjo5FBasNRBwibsW2iVbmtLHEInn5Li5YUoA04xdUr21eUlEIe
- AI3shb1ds9NC3YmPEi65W5vDZOxwIfBSESazFzt9Cc9Y7nhwGtgzzMGhXwpW2C+67K4xAwKRje8
- 5aGwZwW4BudJH4/jh87/NJzfPV7oBNIsglgiD+CckN4nm3VSdnSBjnTy4VBJ5nrn4AoH1pdRFPP
- Iw0TEtO+N7u5uJ/y0bTpDazmZkgqV4KaE5na4+eYtbgwfkqOkuCm+gstn2ZjIRzqgEiKRByIDI+
- RY/36U/bOlRUy8Me9YOX8VwOsRNI867ID78ijZaMNL+0dZQmoVcVVl65+1KF8zlW2KkXXsAW3Yv
- 5EiVM9UNRsDvgNBHhtfZRjrw9HLNYSgjU7Nz0r9FqTaKxdlMmm7BzNcyD/9Z5QhUswzdRrg/VMT
- 9wMmR4+pagu1Tw4IXjCj5
-X-Received: by 2002:a05:600c:3111:b0:4bc:1dce:fa57 with SMTP id
- 5b1f17b1804b1-4bdcf8c1317mr275632595e9.35.1798380129479; 
- Sun, 27 Dec 2026 06:02:09 -0800 (PST)
-Received: from [192.168.1.119] (189-117-107-89.kamensktel.ru. [89.107.117.189])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5f32b42sm402038775e9.1.2026.12.27.06.02.06
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 27 Dec 2026 06:02:08 -0800 (PST)
-Message-ID: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
-Date: Sun, 27 Dec 2026 19:02:06 +0500
+Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4823610E7EE
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 20:13:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv; 
+ s=mail;
+ h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+ Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=wO6lvJ48yzZQfjrjLsSuh5JIZw8P2U7sjS4W1Kc6Nh4=; b=O2jPS7uetXlAxyjLdd1468yECU
+ 2/JRV9TXFJBg88WyUffYwZnB32ycMxGLQ0KeixqJCuo6tfk8D0SdIfjyboX3q8h39sbQSYWA9ap91
+ Xhgfwvxie0NpKJzs2H1CkizYich9FQnX52+8T/2lVvEEDZGJBlwmZ0WFinHs1Ozk+s9s=;
+Received: from arkadi by mail.hosting.lv with local id 1xhY8i-000Lai-OR;
+ Sat, 26 Dec 2026 22:13:16 +0200
+From: Arkadi Shishlov <arkadi@hosting.lv>
+To: dri-devel@lists.freedesktop.org
+Cc: Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ linux-kernel@vger.kernel.org, Arkadi Shishlov <arkadi.shishlov@gmail.com>,
+ stable@vger.kernel.org
+Subject: [PATCH v2] drm/ttm: flush highmem pages before write-combined or
+ uncached use
+Date: Sat, 26 Dec 2026 22:12:47 +0200
+Message-ID: <20261226201247.1225231-1-arkadi@hosting.lv>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: ru
-To: Andy Shevchenko <andy@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-staging@lists.linux.dev
-From: Nikita Rusakov <nrusakov079@gmail.com>
-Subject: [PATCH] staging: fbtft: drop unused argument from FBTFT_SPI_DRIVER()
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -87,59 +54,144 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The _compatible argument of the FBTFT_SPI_DRIVER() macro is never
-referenced in its body, because the OF device ID table is defined
-separately by FBTFT_DT_TABLE() in both callers.
+From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 
-Remove the unused parameter from the macro definition and its two
-call sites (FBTFT_REGISTER_DRIVER() and FBTFT_REGISTER_SPI_DRIVER())
-to simplify the interface and resolve the checkpatch.pl warning about
-an unused macro argument.
+On 32-bit x86 the CPU cache is not flushed for highmem pages which TTM
+hands out for write-combined or uncached use:
 
-Signed-off-by: Nikita Rusakov <nrusakov079@gmail.com>
+ - set_pages_array_wc()/uc() skip highmem pages, as they have no linear
+   mapping, and ttm_pool_page_allocated() does not even call them for
+   newly allocated highmem pages;
+
+ - the pages are zeroed through a cached mapping, by __GFP_ZERO or by
+   clear_highpage() in ttm_pool_type_give().
+
+The dirty cache lines are written back later, over data which the CPU or
+the GPU has written in the meantime.
+
+With AGP this shows as screen corruption, black horizontal dashes in
+multiples of the cache line size. Flush once when the pages have been
+allocated, which covers both new and recycled pages.
+
+Swapin copies into the pages through a cached mapping afterwards, so flush
+again after it.
+
+The issue was diagnosed and fixed with Claude.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 ---
- drivers/staging/fbtft/fbtft.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+v2:
+ - flush after ttm_tt_swapin() and on the resumed path of
+   ttm_pool_restore_and_alloc() (Sashiko)
+ - link: https://lore.kernel.org/all/sashiko-outbox-288410@kernel.org/
 
-diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
-index 9a9c68b703..7ad3d0299a 100644
---- a/drivers/staging/fbtft/fbtft.h
-+++ b/drivers/staging/fbtft/fbtft.h
-@@ -279,7 +279,7 @@ static const struct of_device_id dt_ids[] = {					\
- };										\
- MODULE_DEVICE_TABLE(of, dt_ids)
- 
--#define FBTFT_SPI_DRIVER(_name, _compatible, _display, _spi_ids)		\
-+#define FBTFT_SPI_DRIVER(_name, _display, _spi_ids)				\
- 										\
- static int fbtft_driver_probe_spi(struct spi_device *spi)			\
- {										\
-@@ -319,7 +319,7 @@ static void fbtft_driver_remove_pdev(struct platform_device *pdev)	   \
- 									   \
- FBTFT_DT_TABLE(_compatible);						   \
- 									   \
--FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL);			   \
-+FBTFT_SPI_DRIVER(_name, _display, NULL);				   \
- 									   \
- static struct platform_driver fbtft_driver_platform_driver = {             \
- 	.driver = {                                                        \
-@@ -363,7 +363,7 @@ static const struct spi_device_id spi_ids[] = {					\
- };										\
- MODULE_DEVICE_TABLE(spi, spi_ids);						\
- 										\
--FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
-+FBTFT_SPI_DRIVER(_name, _display, spi_ids);					\
- 										\
- module_spi_driver(fbtft_driver_spi_driver)
- 
--- 
-2.39.2 (Apple Git-143)
+Tested on a Radeon 9600 (RV350), AGP 8x, VIA KT880, Athlon XP (no
+CLFLUSH), 2 GB of RAM:
 
+ - the original corruption: about 1% wrong pixels without the patch, none
+   in 200 rounds with v1, on drm-misc-fixes 7.4-rc1 and 6.18.71.  A 6.18.71
+   backport of v2 is clean too (50 rounds).
+
+ - swapin: buffers forced through swapout, then read and written by the
+   GPU.  With v1 on 6.18.71 about 21% of the words were read wrong and GPU
+   writes were lost; with the v2 backport there were no errors in 80 MiB.
+
+The resumed restore path was not exercised.
+
+ drivers/gpu/drm/ttm/ttm_pool.c          | 27 +++++++++++++++++++++++++++
+ drivers/gpu/drm/ttm/ttm_pool_internal.h |  3 +++
+ drivers/gpu/drm/ttm/ttm_tt.c            |  2 ++
+ 3 files changed, 32 insertions(+)
+
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 0076594b0..0d7c2f4ee 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -42,6 +42,7 @@
+ #include <asm/set_memory.h>
+ #endif
+ 
++#include <drm/drm_cache.h>
+ #include <drm/ttm/ttm_backup.h>
+ #include <drm/ttm/ttm_pool.h>
+ #include <drm/ttm/ttm_tt.h>
+@@ -781,6 +782,28 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
+ 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+ }
+ 
++/*
++ * Highmem pages have no linear mapping, so nothing has flushed the CPU cache
++ * for them, neither after zeroing nor when changing the caching attributes.
++ * Flush before they are used write-combined or uncached, or the dirty lines
++ * are written back over newer data.
++ */
++void ttm_pool_flush_highmem(struct ttm_tt *tt)
++{
++	pgoff_t i;
++
++	if (!IS_ENABLED(CONFIG_X86) || !IS_ENABLED(CONFIG_HIGHMEM) ||
++	    tt->caching == ttm_cached)
++		return;
++
++	for (i = 0; i < tt->num_pages; ++i) {
++		if (PageHighMem(tt->pages[i])) {
++			drm_clflush_pages(tt->pages, tt->num_pages);
++			return;
++		}
++	}
++}
++
+ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			    const struct ttm_operation_ctx *ctx,
+ 			    struct ttm_pool_alloc_state *alloc,
+@@ -859,6 +882,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	if (r)
+ 		goto error_free_all;
+ 
++	ttm_pool_flush_highmem(tt);
++
+ 	kfree(tt->restore);
+ 	tt->restore = NULL;
+ 
+@@ -958,6 +983,8 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			if (ret)
+ 				return ret;
+ 
++			ttm_pool_flush_highmem(tt);
++
+ 			kfree(tt->restore);
+ 			tt->restore = NULL;
+ 
+diff --git a/drivers/gpu/drm/ttm/ttm_pool_internal.h b/drivers/gpu/drm/ttm/ttm_pool_internal.h
+index cbb17a212..cfcf1d7b4 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool_internal.h
++++ b/drivers/gpu/drm/ttm/ttm_pool_internal.h
+@@ -30,4 +30,7 @@ static inline unsigned int ttm_pool_beneficial_order(struct ttm_pool *pool)
+  */
+ bool ttm_backup_fault_inject_folio(void);
+ 
++/* Implemented in ttm_pool.c, also used by ttm_tt.c after swapin. */
++void ttm_pool_flush_highmem(struct ttm_tt *tt);
++
+ #endif
+diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+index b645a1818..c735ed272 100644
+--- a/drivers/gpu/drm/ttm/ttm_tt.c
++++ b/drivers/gpu/drm/ttm/ttm_tt.c
+@@ -411,6 +411,8 @@ int ttm_tt_populate(struct ttm_device *bdev,
+ 			ttm_tt_unpopulate(bdev, ttm);
+ 			return ret;
+ 		}
++		/* The copy from swap went through the CPU cache. */
++		ttm_pool_flush_highmem(ttm);
+ 	}
+ 
+ 	return 0;
