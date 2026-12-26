@@ -2,79 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C671606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AA5606A31F
 	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LrihEDmE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAaiS5Rb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE5A110EA31;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EA91110EAAF;
 	Sun, 27 Dec 2026 17:53:29 +0000 (UTC)
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B35C610E1DC
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 17:30:48 +0000 (UTC)
-Received: by mail-dy2-f9.google.com with SMTP id
- 5a478bee46e88-33e5ae86ff2so826940eec.0
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:30:48 -0800 (PST)
+Received: from mail-lr2-f9.google.com (mail-lr2-f9.google.com [74.125.230.73])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3403610E0C1
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 05:01:17 +0000 (UTC)
+Received: by mail-lr2-f9.google.com with SMTP id
+ 38308e7fff4ca-3c260d08c2eso21818381fa.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 21:01:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798261275; cv=none;
+ d=google.com; s=arc-20260327;
+ b=hsdtBB+5zrY+5FBhPcl6Z/QOZ8ZfuiBX0yzsYDcxPkSGIYO3OKaAmU9M5oTUKjOtYF
+ ZGPOi2TkwRJ1WWbu/9xLEzkXhUuzg8A0evk7f9184pNm5RwlqgtBD05jnX895QsR7GOt
+ bPGdEutD60cfTOAl0np9MuYPEgJEvGmSpvFJc0JmlK05BLPgqoWj/XB1Jj3p5rGTkNeJ
+ wsI4xdhXoArtmP4zDw8FbNICvLtkqmj0vYED0XU6ga+++/mfD0ZLrtuidh1DMZjGqDzT
+ WDFPQCsMrP/FpbunURPtZzA418Q+vVIOZP1Gxt6rH2aFLMOZRFMyvf+Os6XV1US/hIKe
+ 8WKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=beKecRjzaqLv9dvAsrT/6NVWWjkcJdjWWeg+/1Cfx1s=;
+ fh=d1Yqw7QFCRfBksgJIC9uBKZFs/vyaDfb9wr4RJbuXrM=;
+ b=VUNoA4SR+y+IXbOLmQrxFphtobGabq3pScpWpGDDsNYKZkyYx9e817+hQnBbYEcYNc
+ Ef+9146fX7mDlQt56f0jjYKQtDTYR4qYFM4aVmlVN1fAULY/ltZ0mxDUKIJAb2uwy+X+
+ 91xHR4CL7KaGrAhqMNllLo9PB+QaaNu4eYV1q3q+Wetl76lOunG5Q5v2xATME1xgyazf
+ rukRFbpA2KJPDmcxAUMGJSaUylNxG0kaZzyKTNzcUjK2dkWPDkutEWoz08ofR88k/NNa
+ fdXYUnOczdpLFbLR3zR5EEw8hpVCVeCRfQ2oDPLvhJVBOXwbqmANxD5u5VD9Qb6JaL4j
+ 2+WQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798219848; x=1798824648; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+b8kU3pur4GeoXdRGJY7eXleY+bGWLAREZyC6RtYVhQ=;
- b=LrihEDmEC31znPcStk1fms/71QuCaxPASjNxNxqdnuZ9nMI9FiNETJk86UVOzM26ST
- iDvofIbI8J7n5QA5pC/3EofOD0KkeFODQW0itQjdE9fIuylKzEs8dFuFP0iTqUP2N0tj
- 9aHozqvnkjlxASRKdNa+g5nr90IsTDlGCdYxdG77Cww2XCFejIhJy18oEH3M6VcHAE3p
- Alz39Y3rQy86I0Bwwjwdla3CekJBdiBEOQI1NnHfrq/+ZgQgfsLin1I/hBqWU7RYbAWx
- fq5+nKEW5zbAXNsN47JYCSXwW1dySsKRETKfUF19Ui+2fd3gjgIbXzUrx8QG/L+CyvDa
- QXRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798219848; x=1798824648;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ d=gmail.com; s=20260707; t=1798261275; x=1798866075; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+b8kU3pur4GeoXdRGJY7eXleY+bGWLAREZyC6RtYVhQ=;
- b=dvlEym50IEQ+0lJwokJRABRAHxpO8UBwOuKfKCeh/J3U6EZjTx/+FvgHjeG+rGu0sK
- eKS60Pa+pXRE4vN5Bu9rSWGKlyQ574HEJVkjHc0Vif9rxwq5QEf4QGVUuh+55psrP7Ll
- KgLH71VvU1k2q+/TaCI75rmO5YeG8dJTl71Te6NWh3S9JZSjuqBUixF86vUigNZXndfY
- +utaLqXGFpRr1ElSDE+sE50mpR8hIws9jBVYJuWC9abXErYcnxqttutQJg3ZopvI9/d9
- uahbqdfh4RREh1TyqUDFdFsvm3K7eyA+vPNIpTqqejKZ5ht7+gIBJ/ZRuDSOtuzR9rB5
- /LUQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErH3Hd4ANBN3Jn+Dzjw7fiOOzqZbHSVYhkUDFKCpIAis/Q/FK6/9jDjSR/maJArCLU8L1mJMHrtDM6s=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHY0yO6QCj1HbUuQKB4DxewkOMtJawV8152knSs+GG6VvcRSOZN
- S81P/gTBsqZtK0OzgFq8QURRbMScY6MvVrOoR6Yk9Fv1CoX99sWbU4Hr
-X-Gm-Gg: AZFdTZdcRo6val9zQENK3WRD7+a4Kb4o/ObhIERD+K9qauwsfeCwCg5o2lsE5ko9Zkp
- gMzHAh1ksjyFSXccLNQNy9i1mFVjI+9DQqwDxaiathmNUSosLPZIVaNz/IQ0mpeohZMkRykd9sG
- /pTB9b3d3BGXh/GEI4UrRxVyX6nl8ViT0V6gOMOeUnA05F2rPMYIhaHwBavRkUat5Uon2AZtDBU
- 7+elQK4b5U3qTKCX+h1nS8cyF3rmWR/MlSamVs9FxZQ4cFXZb9bZeQxWt1HgEFMF/PHhwNBEaF3
- GSFvm/yIjaBhFrElqsG5mAEXVsjb6Z1vYL4mtusEwwX/I7LkuTo51RNI7Ufp27AoL2olTwERSs2
- eyWdF2qHAtYprX8EsKctQPbwSA2iC6fDG8Q9N9AYXQtZfArxObIm3drHf3RPHi/JettbdIshlF1
- XiuoZOtDOmnMcEhcxiyoUCzv+py26wdMQuJzQd6SFqyzldWHh6Fb56gmiQQOWv6K6zlO0P7SxV3
- kNzhhymczel0jWZS3SJCt63Ncudoi6Rur+CY46mdX37OMgMC07rY9eKu7wvtuadCE6gqX/3vNJm
- JyK0MM+0x2Zkzg1057lUDrE+4Tbw8O/GA+uRCOm4N93gzILz97U2
-X-Received: by 2002:a05:7300:e60d:b0:38d:9cb:e8a6 with SMTP id
- 5a478bee46e88-38d09cbf4admr12966379eec.16.1798219847903; 
- Fri, 25 Dec 2026 09:30:47 -0800 (PST)
-Received: from linux-x0rzavi ([2407:cb00:200:a800:ccd5:d0d1:aa32:5b35])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d243a58afsm16692345eec.27.2026.12.25.09.30.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:30:47 -0800 (PST)
-From: Avishek Sen <x0rzavi@gmail.com>
-To: amd-gfx@lists.freedesktop.org, harry.wentland@amd.com, sunpeng.li@amd.com
-Cc: siqueira@igalia.com, alexander.deucher@amd.com, christian.koenig@amd.com,
- airlied@gmail.com, simona@ffwll.ch, mwen@igalia.com,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH 3/4] drm/amd/display: Program changed color state on DCN1
- without a full update
-Date: Fri, 25 Dec 2026 23:00:12 +0530
-Message-ID: <20261225173013.11377-4-x0rzavi@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261225173013.11377-1-x0rzavi@gmail.com>
-References: <20261225173013.11377-1-x0rzavi@gmail.com>
+ bh=beKecRjzaqLv9dvAsrT/6NVWWjkcJdjWWeg+/1Cfx1s=;
+ b=wAaiS5RbS4KHGJ2DeSMzfiLY35sVYf79KEEO0QyDGeMpdNeATNHl/8LT1E/vyFCc6d
+ JEjMvoWmS7aYyCqoLBa9+bTj9jLzlXJYYNBTT0v7uJGEx6o70rPN63rQfz/YPHm3H580
+ sKZpvgjr+iv0076As+CouokkKSpIPaLDVF+JxGOAks5lpfwiV1q1IgU9k/WvyNQd2Jq8
+ RhbmCvJk9uPJ9KYKUhxy7jz0Qh9/45PvSEYtXkDtSZA5wnHKkyVuGp2nUka815GHLuop
+ zmKtPJJ9gDtb9eTFuspeR1qwZV55GehaZnqroWk9qvacvc75N/eSyZFNGg3Cb8pY7vic
+ CoXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798261275; x=1798866075;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=beKecRjzaqLv9dvAsrT/6NVWWjkcJdjWWeg+/1Cfx1s=;
+ b=P3uXimONR4ryw0rdKz3F2vNRhwEQkDo8u8aGpY57LlLNWPfS86jU6iAiGa37JJZ5Kt
+ U6jksuZoC0bu1v/OpeBUser39hshkYQWlzYaZwW4ktpmqLLlRPuiYVhzyq7x3vOvqnOW
+ 6fSo++qy1vXuZaVYFGjiwtmvIHhsNpiPug23H2a4DekNx4bWuLZ/ryfuWoZba337a0eF
+ 6Py0TaLZONjbZ8c8mkpOaeIBmfOW9Y9P5jBNJS0PCEd3cYg6+jToroJwohFFvSHfW02O
+ Epa264fObOFTpMKdfjAwJ38jJjCfduxztjcyp/UN19VXiaSIKgdUOJ2NvdL0C2v8Vlht
+ qeDA==
+X-Gm-Message-State: AB4q+uH7CNLaJg4oA9V9+VYedEQpXnDZSGekr/2Qgjx9mZMnzsD2gEBM
+ pVwRkJuuRDhTx3Qhf/BnCM2qkRvBpbYIRWJqWPC+Og5hc/IZClnYt9THOhMxjVL2kOm/ZP/aX6I
+ K5MrNR5xdXwTzxzNA0QhmzISotJzHmW8=
+X-Gm-Gg: AZFdTZfUy9Oq8ljeHFTbcCx+p/nUoHwLUF1P9Gb1Q5zwcTQ+67jEWel2Ld8o2aZ09Gq
+ 5oRMmBnOZ35U0iAROcRkgLcPrS1Qezvsf5gRRlHhrN7Er/CQEnQEN7JyM/C+dbTeWuj6THqFVBy
+ HcqNNK5jFdrkbMKnH+4URaVURCndwGgDUiRVfsIu3HbmY5b23RVhYWNMqe+dYtPm4NqSYiGwa21
+ yJsVXO3wGlqA3z8pOm8BM/Fmcfm8upz4aO3PTNK0qDItnedZPeVOdq3EyRWnpmSJcqF2mNX3Y9a
+ ZuSccbKjQXHTQxraDLLdedfWZKYtpK02sSbh09phnMLHreU+YxHeXI0YPlU9kPPLejFiv6oOuob
+ P4Yo0VMKrm7bg5zWH2r1OF5andCL3nUHH2SzZwp6db2X/NaX62d85ab/zqo9coFNIT+KbBaarfa
+ Wc+akA60+4jVhhJhQ2rTkos67exRjzTDC9qgf2My/QC7NVPUJjJrDo9GBY1oOuXVLIIN3BjoI=
+X-Received: by 2002:a05:6512:696:b0:5be:5199:1c11 with SMTP id
+ 2adb3069b0e04-5c5a3d2cf82mr3365380e87.60.1798261274418; Fri, 25 Dec 2026
+ 21:01:14 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 25 Dec 2026 23:01:14 -0600
+From: Bingxian Yan <yanbingxian86@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 23:01:14 -0600
+X-Gm-Features: Aa3M54plVO5TJVEp4yTwASSfmk0a0mlNETD5IZVDihQmuekmXID3CoBmyWxhuCQ
+Message-ID: <CAKoTxXM5Txs6VfUSxHL8ijoGOsqdm2KsBdEBOrWvHFvBLJGseA@mail.gmail.com>
+Subject: [PATCH] MAINTAINERS: fix stale DT binding path for MEGACHIPS
+ STDPXXXX-GE-B850V3-FW
+To: Peter Senna Tschudin <peter.senna@gmail.com>,
+ Ian Ray <ian.ray@gehealthcare.com>, 
+ Martyn Welch <martyn.welch@collabora.co.uk>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:52:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,67 +103,33 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dcn10_program_pipe() only programs the output transfer function, the
-input CSC and the gamut remap on a full update. That works because with
-enable_legacy_fast_update, DC promotes changes to them to full updates.
+The binding was converted to YAML in commit 74459b0dacce ("dt-bindings:
+display: bridge: convert megachips-stdpxxxx-ge-b850v3-fw.txt to yaml"),
+but the MAINTAINERS entry still lists the removed .txt file. Update it
+to the current .yaml path.
 
-To be able to turn that off, check the update flags for them as well, like
-dcn20_program_pipe() does.
-
-No functional change intended while enable_legacy_fast_update is set.
-
-Assisted-by: Claude Code
-Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
+Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
 ---
- .../gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c  | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ MAINTAINERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-index cac132ab5..c4962171e 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-@@ -3125,7 +3125,9 @@ static void dcn10_update_dchubp_dpp(
- 	size.surface_size = pipe_ctx->plane_res.scl_data.viewport;
- 
- 	if (plane_state->update_bits.full_update ||
--		plane_state->update_bits.bpp_change)
-+		plane_state->update_bits.bpp_change ||
-+		plane_state->update_bits.input_csc_change ||
-+		plane_state->update_bits.coeff_reduction_change)
- 		dcn10_update_dpp(dpp, plane_state);
- 
- 	if (plane_state->update_bits.full_update ||
-@@ -3172,7 +3174,8 @@ static void dcn10_update_dchubp_dpp(
- 			dc->hwss.set_cursor_sdr_white_level(pipe_ctx);
- 	}
- 
--	if (plane_state->update_bits.full_update) {
-+	if (plane_state->update_bits.full_update ||
-+		plane_state->update_bits.gamut_remap_change) {
- 		/*gamut remap*/
- 		hwss_program_gamut_remap(pipe_ctx);
- 
-@@ -3313,12 +3316,13 @@ void dcn10_program_pipe(
- 		hwss_set_input_transfer_func(dc, pipe_ctx);
- 
- 	/* dcn10_translate_regamma_to_hw_format takes 750us to finish
--	 * only do gamma programming for full update.
-+	 * only do gamma programming for full update or when it changed.
- 	 * TODO: This can be further optimized/cleaned up
- 	 * Always call this for now since it does memcmp inside before
- 	 * doing heavy calculation and programming
- 	 */
--	if (pipe_ctx->plane_state->update_bits.full_update)
-+	if (pipe_ctx->plane_state->update_bits.full_update ||
-+			pipe_ctx->stream->update_flags.bits.out_tf)
- 		hwss_set_output_transfer_func(dc, pipe_ctx);
- }
- 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccacbdb..007805c71f0a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17439,7 +17439,7 @@ M:	Peter Senna Tschudin <peter.senna@gmail.com>
+ M:	Ian Ray <ian.ray@gehealthcare.com>
+ M:	Martyn Welch <martyn.welch@collabora.co.uk>
+ S:	Maintained
+-F:	Documentation/devicetree/bindings/display/bridge/megachips-stdpxxxx-ge-b850v3-fw.txt
++F:	Documentation/devicetree/bindings/display/bridge/megachips,stdp2690-ge-b850v3-fw.yaml
+ F:	drivers/gpu/drm/bridge/megachips-stdpxxxx-ge-b850v3-fw.c
+
+ MEGARAID SCSI/SAS DRIVERS
 -- 
-2.98.0
-
+2.56.1
