@@ -2,81 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6375606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC20606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVDB4juy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFz+ScZU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D08F10EA6A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 18F1210EA69;
 	Sun, 27 Dec 2026 17:19:59 +0000 (UTC)
 Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
  [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6199510E23C
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 10:25:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3726010E0CD
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 15:18:18 +0000 (UTC)
 Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bdc46187d0so30690585e9.3
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 02:25:09 -0800 (PST)
+ 5b1f17b1804b1-4bdd1aca78bso25889745e9.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 07:18:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798367108; x=1798971908; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=QcZeOym1XIcpMnKzeVzrkLq1n7+L+L00YMkAGwl/eMo=;
- b=NVDB4juyNLFvKhWjKe7Tfyj2UyGt8STJjdqBbwBz12wsplHSR7RSpxNVUQh/JezEVt
- cIOXtkL6qjrITe5Qo1SuFWlh/imrSs8t2+XkG2UxQPbmVGSWqHYspHf4+xhjCpzQUMdG
- K/w659G0HJmkF/K5YDjylOn8i91Bx7L/sar/cAeV9+dT5vlhXvaUuFXzPAj4dPCVYsc1
- NjMRAlmRYetcSvtOkVKeAvMyPGviRUZ+w6z8ghvPk7iJUr7j233qCqiJDo994i8pCBgu
- mHL5iZF+vromQwB/ggSF/+sMuys9Aoe7N7LNRKKhKOrczBtMmTwAzGWc2SdxNhS8GJLZ
- NSrA==
+ d=gmail.com; s=20260707; t=1798298296; x=1798903096; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XbLWH+VBd8uEE4tXPsCaw4yZudspcvI1edbxllAV1Zo=;
+ b=XFz+ScZUnpijb7D9dYeWvTfFDfP5c7mF5UstinijZS6JOVFesKdDKq/MKRIY2MNsO0
+ /PgPdeveFrVkaArU2GVB3hhNK4rW0SzkRrNDcvTWlonIDL6I2aNUfu8eR+YzZKE/pquZ
+ zYIvJuZ9PuQbXHvIB1Ojn7d6W1CsMgq7HwPVPUcDNJIq+sJrzJGKppFKXwcstO98RTH8
+ +9mLivX8WkuzYzvrkOtg3wkanzKYfv4b1WCuVlKYoLcA8bZH2Vg1kUT/VzDiEUTmUWeV
+ rkUMrFp/LJTmLb8EX/Yxa4nYwa+iveF5MxjW6DYwK2B2uTeyUftvH79N3iqsHJUAZFv9
+ lDsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798367108; x=1798971908;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QcZeOym1XIcpMnKzeVzrkLq1n7+L+L00YMkAGwl/eMo=;
- b=k9+WUNyKyERWHbDA08aoazXoVDj75OEaHhIt9/lAM3ejX48ff3EE3/6KbxUxKEc8Af
- 8eSmOfDPRmddBls9hKFIX1rdF2RzIO0iM1SoNoYjcMu0vcZHeUPJc/LAsSJvvkwRAMs4
- K+3Y3jaJhRfWylrEqaZkBVpCq4lk+n4rJR/PB/3nAeucohEdztfqxeHmJnoDijYL8Vzz
- 0KdqlyAruxs/Ov4Vkq44uxsUjEyDH8urAwxaZAMNk20k41D6zNyUOaZfmhY1WmrnPT5C
- lrOYFRT4P+FgsQred9JxJaVmRvVP9PoRMEZJTMt/XWrkSTFnrPjN/RLPWFJFEkCMXHi6
- Gi6A==
+ d=1e100.net; s=20260707; t=1798298296; x=1798903096;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=XbLWH+VBd8uEE4tXPsCaw4yZudspcvI1edbxllAV1Zo=;
+ b=NaGNHofCjtROU/zIEF1VWyUxl+bJbnK1z9zXuXQ/p0gXRBgS+u0Soq2e3QfHIxpwuP
+ zMiVPzAlRgDH+6oYj00BICiDj7Nj1RGkcREn1zN9lkC1hKHu9m9g+VnSIThhda+jMBtZ
+ yPBOjTD2on5xeMu4ujuVnchzzi6fDqi1zWZWW/54G2Tor9Yprb8QRZPdiSyW5fMtbU07
+ MYtSWRj5jaqVSm9t6qNe32Hgk3lIthMgFGFMCZfZAIBkqlLfKN9xZbeHExQOoXXrSn6M
+ Q+uwrhiKSXGzlrKnR2+5z4dDCJoB+8cH1IKfoiIpV9JQN+CZ4aLZcGGfXys6cAdM+vjq
+ nPpw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHjnRvcEAaErCGe9nk1FJ6MdRWUa728qwoxbyqCgt/53W2xP9F7ypqVVhrweKJu8RrK6DDiLZnBoFM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGJQN8amK4duYku5Tbj+9DdHQyA2V+dpsn/S88q8cESjX+1q5Ti
- 1feht75LEyzuMtwQ2Tvdb9fgnf+1KHngrXsiHh518paEHNsZbSU2YHQ/nD0KjA==
-X-Gm-Gg: AZFdTZfHPEfRBvW5ijk0YTKgXoyfB4ywJgIEajrtnLhgtvK0xm5mKGCJ6NvuMXCN4Co
- hLpdF7QBSqgf0efDrr9ejxCgc69BIvcLd7k/Vu+48ItAhOrCGxu9H1LXnUnBhTRioO+i6jm76jK
- RS4w7A3PFyXw7EPoR6XrGCi5ENgl85N146OjuPSyKGu9Ghhgh7BWsHl7BkZZIU/DqXyKe6BtvxH
- QsGCwMJq5y3Zx/i7ao0Lx2Ovvzz95P8L8wqDQAe1+u6LX5076/+2BKTWVksR1B4/ijs0JzyxqFg
- sicLuSB8TXxopqodhR7dJ/Vps/Mkm8rxZxcHhEwdf/KgtMT2/2OYN6DHNWVkBGJ3P6Abktx4fsp
- pr2+Orbtq6I8Y73wv+l8s1GGTVJEsLHtL9mFjj2XAG/55+Yus8so+m6u3CRuFPAITXNlvjISJI/
- SS6+XkiQgD/+pX7VzNpzotRXsr7aY+cZ65hrii8Wy9Yb6m/ICIFTMOVqZsjkLmGgPNcVVqhzTJd
- yu6GH5RxYYxCHdMfrvFt4M5JQfZzLgQjGFH6WaQeLPyFS7QnLqzhFKyNffdxUo8dyngnFwCKIAo
- lLy/l/RAXBzuRM5ONcC0oupkDkJHYz/Y8/ZWmA==
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id
- 5b1f17b1804b1-4bdcf8b89fdmr280627225e9.29.1798367107604; 
- Sun, 27 Dec 2026 02:25:07 -0800 (PST)
-Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
+ AL+hErEj89G4qmRpbi0BAsbcwR0cZ7D9vAw4w4jTtIQoyQ9esfPAVoxzT8G3O5h2mS1rGwXy0jOQ8RBbZgc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHo1tb67V31DDF5aN+Y8XgYveAF+eidv5F57AZ5IktuPSk8IuQw
+ ejwt4zyY4ia5S0XEwsNW8S9ILXMUq2iAQ+7J415meaVh1d0Ly+815ToS
+X-Gm-Gg: AZFdTZfTQYPbB3S2eSJViya/3h0MJaFZtzdBs36ViX4YHwbBujRYtRbYDvT8N0K/J79
+ EfoNprIIMTr8YOkzddGhwktREUQIdErLLnpQ1kXERYp6LmUB7T9bHiIIhRJGX4Kc5ym0pWVvCYv
+ 29Cd8qhd3MWx8Km/hLWGUP3PbR3cF4fNI7mvVN3liJNS1KRPd7tu23GSHTqUEOMMag71fnH4M5H
+ FGAUtUtDl6gMC+1mbICMBruXlJYYJRjdyBeQhKu5PXQnh+m68VwsK8DfsOtIlnzp6y0B9m4g4vy
+ Mcnl0h6VCL62c34MIfQ7YCrVGnX66Xm90bMQlkAlWxuGEK9Ow2rXy7MPqxlP/ooQELUnEtvBRUv
+ BXWfdI55n9KtG8GQ6279D6XhrfLDg3iihCEqv8Esd5fKx6Fhy7nbxX3hgrZjOHaU54DVq5w59Le
+ XptG/1dHRq+AVkv5hZZ+Ta8SCOcLaX/B8cNC+8RuANAZWNALGtFnVOCVDA63tYvxKU0EErnOwuE
+ BjZ62tpJeM9cbbIBZN6lNE1yhEu7PHq9AZ6gkfWcldTXpYhbUg/KwQ5L3M844EMPE6IhqjL6j1t
+ SUVvM7LMrrqo8ndV+vBCpqq9m+QtQ+v6aPD+uE9pU2rq2XRW8IvuUuHkFS11LJZe4sKnCHPxKRg
+ OTOadWsnuZ+xUwkyWhnmk07VUcbmoKW5fkR++
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id
+ 5b1f17b1804b1-4bdd20f7cf6mr209644625e9.4.1798298296493; 
+ Sat, 26 Dec 2026 07:18:16 -0800 (PST)
+Received: from al ([2a00:23ee:16c0:366f:c8eb:bfe5:8c68:930c])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2e93f2sm632685115e9.5.2026.12.27.02.25.06
+ 5b1f17b1804b1-4bdb5d3a5f4sm516908445e9.15.2026.12.26.07.18.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 02:25:07 -0800 (PST)
-From: George Karagounis <taterraster@gmail.com>
-X-Google-Original-From: George Karagounis <mail@taterr.org>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org
-Cc: mail@taterr.org
-Subject: [PATCH v2 1/2] drm/nouveau: Replace create_singlethread_workqueue
- with alloc_ordered_workqueue
-Date: Sun, 27 Dec 2026 12:24:53 +0200
-Message-ID: <20261227102456.7865-2-mail@taterr.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261227102456.7865-1-mail@taterr.org>
-References: <20261227102456.7865-1-mail@taterr.org>
+ Sat, 26 Dec 2026 07:18:15 -0800 (PST)
+From: Aaron Lloyd <aaron.ilift@gmail.com>
+To: "T.J. Mercier" <tjmercier@google.com>,
+ Yonghong Song <yonghong.song@linux.dev>,
+ Alexei Starovoitov <ast@kernel.org>
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, Aaron Lloyd <aaron@iterationlab.io>
+Subject: [PATCH bpf 0/2] bpf: Fix retries of the first buffer in the dmabuf
+ iterator
+Date: Sat, 26 Dec 2026 15:17:59 +0000
+Message-ID: <20261226151801.371978-1-aaron.ilift@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -92,46 +95,32 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-create_singlethread_workqueue() is deprecated. Replace it with
-alloc_ordered_workqueue() in nvkm_disp_new_().
+From: Aaron Lloyd <aaron@iterationlab.io>
 
-create_singlethread_workqueue() passes WQ_MEM_RECLAIM, so keep it.
-disp->super.wq runs the display modeset supervisor handlers
-(nv50_disp_super(), gf119_disp_super(), gv100_disp_super()).
-nv50_disp_atomic_commit_core() waits for the core notifier, which
-hardware completes only after disp->super.work acknowledges the
-interrupt; out-fences are signalled afterwards in
-nv50_disp_atomic_commit_tail(). Reclaim or TTM eviction waiting on
-those fences must not starve this workqueue, so the rescuer is required.
+When read() fails for the first buffer and user space tries again, the
+dmabuf iterator can leak that buffer or output all buffers twice.
 
-No functional change intended.
+Patch 1 fixes the iterator. Patch 2 adds a test.
 
-Signed-off-by: George Karagounis <mail@taterr.org>
----
- drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Aaron Lloyd (2):
+  bpf: Fix reference leak in the dmabuf iterator
+  selftests/bpf: Test a retry in the dmabuf iterator
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-index d44c4316a578..9c1d5efb1f1c 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-@@ -249,7 +249,7 @@ nvkm_disp_new_(const struct nvkm_disp_func *func, struct nvkm_device *device,
- 	}
- 
- 	if (func->super) {
--		disp->super.wq = create_singlethread_workqueue("nvkm-disp");
-+		disp->super.wq = alloc_ordered_workqueue("nvkm-disp", WQ_MEM_RECLAIM);
- 		if (!disp->super.wq)
- 			return -ENOMEM;
- 
+ kernel/bpf/dmabuf_iter.c                      |  1 +
+ .../selftests/bpf/prog_tests/dmabuf_iter.c    | 20 +++++++++++++++++++
+ .../testing/selftests/bpf/progs/dmabuf_iter.c |  9 +++++++++
+ 3 files changed, 30 insertions(+)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.98.0
+2.53.0
 
