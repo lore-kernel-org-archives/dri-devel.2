@@ -2,70 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867C2606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B8606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=Tx29gSP/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qLw59jgQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2505D10EA7F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C18EF10EA81;
 	Sun, 27 Dec 2026 17:20:04 +0000 (UTC)
-X-Greylist: delayed 10948 seconds by postgrey-1.36 at gabe;
- Fri, 25 Dec 2026 19:58:40 UTC
-Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com
- [203.205.221.252])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 77EF610E199
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 19:58:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
- s=s201512; t=1798228717;
- bh=dIzgPNEYh9tXDanhJLNKoe/CKGYub/M9rTyUVZBj+FI=;
- h=From:Date:Subject:To:Cc;
- b=Tx29gSP/NA5vAa/K3MOCyl9lSwJ8wiiZTjNxN0jys1nT9GdNbgaLsYYSU4bB0n5dt
- FxzjixcOeikD6fE4+tRdVQK+KgFPA5IOhDHB6OL5+LbM9hKGDfpclF+WqbIoxjEGdY
- ZHPdA2pQcHcDu/RozrAG7EIro9KazjCG6n8ebL+o=
-Received: from localhost ([122.4.102.198])
- by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
- id DB63326B; Sat, 26 Dec 2026 00:54:54 +0800
-X-QQ-mid: xmsmtpt1798217694t67mcodpf
-Message-ID: <tencent_E2402EC259496252472EC2C6B0759DEEF308@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoetFqmcQn4/SGowXEssw4el7/OoJrB7aDxr8F976WORbZnvoPCYD
- 1QSbywS7m7pUUWNqS0ScZ2l05qUxOwL1oYZuxU9VQwHflD6OG14lOB4N1fhhdgpSnF6N85NL8Vq9
- pp4m8EBaFBuDeQDxbwIRZwKtL2185cJ+FNNaEzTkVRDt+/Fv2hfV6jgnFU4Zc046TDjhrwQqSY/Y
- YTc1/JRcrtm4nwg7odkC0fzXs/TFs9CmVvIU3i4F9QrrXENP8s8NWmeETV63kD5J4jaRvmi5VitM
- HF22Hrus0/3/SVh9LhYV/xW6qNMeXUI3XdMNhs5m++1OJvq1YBnXtEj5IpXUhsV/yntoIwRrcdmB
- AXScley3nMbqgZCBpNhGUwN/Pfd7BAz/pGkXVMwbCToHdO7Yn5v+X9AgFijoZdxcfLLkHbYY1fRi
- WO7sZAr6bc56GgIzaulnFLBdmOykKtYywOrGbjxD63FLZ0Ai013BoxEegKN05pGjIn3yKsS/Q7Cz
- zrkm7i7/i6wXS7Cbu7YGYtsc/1IGtOp7zUh3R7z4JH03JA8DyFPJ71PcGWT673/c8QGJhsKR1MrN
- aWO3z5IlvD6c/WLXmu+Ew9eAwtukTfRW3rWUEQCock3YAW2GxOLiCrj3dTLrmEgx5sIrSkrdTJkO
- KMF5l9jFv7CESkkcpBM3vDX6dhHR4Ar1MGhC58D9IQc6MDgk1zvk0O+eb2kbfjIZ2d5vv/NoYLyb
- IqY5gtBHJseJxoXTzfX8SNTuxi3zhteQp5/rrGHbL3XOGUekLJd0AEuzCUAbzKtQbhqo7LoFiDRW
- tDu2Oynh+aOxj3nZ2D8oerYDcBvQSDmIQFjg9+U/gKTZltjasXTaGtpYYVYXJlZ/eNA7bkpenJke
- UMHZuhZmohg0iIGmF1os43oRrIJHlG4ibjYQTibSWNuFYL7Aoo2oM9qDuG+NcSXmM8UaI691J3iJ
- UYQJQNpPkXIZmCEJd319Z2plW+Gd4smv3EmL6Ucixcc9i7GUq2U4b1FFuC5OfKXwfL6pdnuOwERN
- 5uI5/DVXFTQ0mwU9J5wNo2U8/S9Cgsp4wHMlbkNu1liQk6/KVK2NGx2s11+KOpUntaJ36J/Okr7t
- sP73djcbAr3sFIuro=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-USESPAMBG: true
-From: Ruiqi Liu <Pnut@vip.qq.com>
-Date: Sat, 26 Dec 2026 00:54:53 +0800
-Subject: [PATCH] drm/panel-edp: Add ZTR ZTRH140FHD09 (Cool Pi CM5 GenBook)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
+ [209.85.214.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A51410E2D3
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 17:22:22 +0000 (UTC)
+Received: by mail-pl1-f180.google.com with SMTP id
+ d9443c01a7336-2f47a869962so17254615ad.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 09:22:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798305742; x=1798910542; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=D15AxkG6MATd/36reO7vQz1atAiHpf3K6SdnXxbPdD0=;
+ b=qLw59jgQqMj3BES3RxTsaTjk9yS6ff7LDZxZ51stnyv6rqDcGQUALQgUDsBchKuCby
+ LsJ9OPu3fuRR+Vv9Otrzn1po4fIlIVq+A3+Bzy2YBkwMKAIZWtal/+4B8L5Z3s0egqtU
+ ho0pV96POP5Rp4WvhQxGeXd85QI3qjkjl8m2mzjDKmsDhcADQlf5tYOl8QdaaXhmeFe1
+ TCGUM4/y29XzEpdeP2SyKvtv72HSi3PwW1bOUueo8/8bYD2OjiWaN3v3n1kuaY5p9TnM
+ V7+XRshNXt+CIKnIisfR8LQeErWr9EDpJ3OXL1+dJNSonGXfapoRXL+dAOjy0lehkiet
+ SYnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798305742; x=1798910542;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=D15AxkG6MATd/36reO7vQz1atAiHpf3K6SdnXxbPdD0=;
+ b=0/9TXR0LCQhvxvWRoyA76VYklEs/Mbq3UntDUAbQJJVw/ov/2WSkEa8QcsPt0wN6cc
+ Fxc/FqrXXqxwW4E4UnJwV3bJqe9Cp75xsROyxoePPhjryzaiKEzdJ+XCbr7Zmltb8qfJ
+ GRWZKFS7ZKWd1PLHwGuQW7QYmIwZX6Kc7w+deiM24xMQSQK/dY3rruzkqlVF5OyTvZj8
+ z28J6cTYkEMXtes0rRxDFskoEsdMMT31/sYs9pqizB0roHEIzAbcaH854rQNY2nDCvYy
+ 9vkei+8yodvyospYEYJ2o5xMVMqUW+dD6oAxVEwoos7ufc5EQpURCMVEpZQOxdle3pOA
+ kF6g==
+X-Gm-Message-State: AB4q+uGR/wH636Fpoo18w0xY4vwFWilOV/fXiFrfrEhPQPuEzDruG5qc
+ a/9k603by8ctfbS0mZ8GcSOa6sR0lXEQCNrSQE4GKWX6+yHf99pjWPCp/3ZQ4uIA
+X-Gm-Gg: AZFdTZde1bBb1T+YqIDcREX1q99P9EqW0RDMpGu/kGj3eLZqqdhsSNBqm4096IQ1Q6F
+ ckgOxyF1JU08hvpZ9IRkuA1CJDJIq++WGTf6GO7Gkv9l2icDdZGydUThMZPmzJ3GaouYrnCAe9p
+ FUhBYaoSgT9IhnpAgc+WdM/ZaWneiqb3yf7AS4SRIL/Rd6pu1CFTPI/45IfYAEKFcqfU6YaAlqr
+ kHzQKx8LVeWWEoyiK5ilYvqZODHrhgVutW2kP9f/++rjNY9CcvwfZvHmCPcs08b6UF3tPlsAfQi
+ AD/x+lX2jxfZDEifBbbYSN97WEfMameUQMjx5pptg6T3zJJU77SVP5nsatioL7acUtgrtV+ewb3
+ C/yjR6t15tzlV1lSdW9A6v4v3U9lcE5hsOXat8ctPdj9BX9TppapJfbegHzNx9hVg/zm3EiKiB5
+ OiRNtGgcoofYWSSJvvVlQ5ZaXDccOA0wv/sZWH+Npj97fBDm5H8XzWAsMumSECO24JvzlUH8jIV
+ wGT4we3iUWNLUMR8oDKnwY3SlatInqjGP6kvWbnH3iMqqUOl0ksjweFdmYtkE7IFwMIQudhLWY4
+ fiq9HmgdwySfYaAQ9ER4GRkDqk1JiGejwzjMkuLOfPcHMXF3dH/srwCEXoUFA4UKnPYmpro4iTO
+ 3Zdq1EKOBksKmY4ewCf+il8B1FVoGv6vq/LPTObdLZDLgGB1Y6g==
+X-Received: by 2002:a17:902:e5cf:b0:2f7:5b57:b340 with SMTP id
+ d9443c01a7336-2f77237252amr126327005ad.55.1798305741966; 
+ Sat, 26 Dec 2026 09:22:21 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f7610e4ff8sm106463845ad.31.2026.12.26.09.22.18
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sat, 26 Dec 2026 09:22:21 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
+ Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v2] drm/verisilicon: use ERR_CAST instead of ERR_PTR(PTR_ERR())
+Date: Sat, 26 Dec 2026 22:52:07 +0530
+Message-ID: <20261226172214.4629-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-OQ-MSGID: <20261226-b4-panel-edp-ztrh140fhd09-v1-1-2eb8f4c99892@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMSw4CIRAFrzLptZ0A8wnjVYwLPo1gFAmgMU7m7
- oIu6+VVbVAoBypwHDbI9AolPGIDfhjAeBUvhME2BsHEwoWYUU+YVKQbkk34qdnziTlv2YqOj3J
- cl1kaIaH5KZML71/7dP5zeeormdqD/aFVIdRZReP7dFelUoZ9/wJHUuSQlgAAAA==
-X-Change-ID: 20261225-b4-panel-edp-ztrh140fhd09-f13839658c28
-To: Douglas Anderson <dianders@chromium.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -81,101 +89,55 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The internal 14" 1920x1080 eDP panel of the Cool Pi CM5 GenBook (RK3588)
-is not in edp_panels[], so every boot produces the deliberate WARN_ON
-splat in panel_edp_probe() and the panel falls back to conservative
-timings:
+ERR_CAST says the same thing without the round trip through an error
+code.
 
-  WARNING: drivers/gpu/drm/panel/panel-edp.c:829 at panel_edp_probe+0x38c/0x568 [panel_edp]
-  panel-simple-dp-aux aux-fded0000.edp:
-      Unknown panel ZTR 0x0013, using conservative timings
-
-EDID, read over the panel's DP AUX DDC bus:
-
-  00 ff ff ff ff ff ff 00 6a 92 13 00 00 00 00 00
-  2f 21 01 04 a5 1f 11 78 03 ee 95 a3 54 4c 99 26
-  0f 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-  01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
-  36 00 35 ae 10 00 00 1a 00 00 00 10 00 30 3c 43
-  43 0f 00 0a 20 20 20 20 20 20 00 00 00 fe 00 43
-  53 4f 54 20 54 39 0a 20 20 20 20 20 00 00 00 fe
-  00 5a 54 52 48 31 34 30 46 48 44 30 39 0a 00 4c
-
-  Manufacturer: ZTR
-  Model: 0x0013
-  Made in: week 47 of 2023
-  Alphanumeric Data String: 'CSOT T9'
-  Alphanumeric Data String: 'ZTRH140FHD09'
-  DTD 1: 1920x1080 60.000000 Hz 16:9 (309 mm x 174 mm)
-
-No public datasheet exists for ZTRH140FHD09, so the timings are
-deliberately cautious rather than datasheet-derived. The conservative
-fallback sets unprepare=2000 and enable=200, where unprepare=2000 is an
-unknown-panel safety margin not used by any real panel entry in the
-file. delay_200_500_e200 keeps the 200 ms enable delay and 200 ms
-hpd_absent delay while using the standard 500 ms unprepare delay used
-across edp_panels[]. A shorter enable delay may work, but has not been
-validated here.
-
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+Reviewed-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 ---
-Testing (Cool Pi CM5 GenBook RK3588):
-- Static / compile:
-  * In-tree scripts/checkpatch.pl --strict: 0 errors, 0 warnings,
-    0 checks (8 lines checked).
-  * make ARCH=arm64 W=1 drivers/gpu/drm/panel/panel-edp.o (GCC 14.2.0):
-    0 warnings, 0 errors.
-  * patch --fuzz=0 verified clean against live torvalds/linux master
-    and drm-misc-next (0 hunk drift).
-- Live physical hardware verification (Armbian 7.3.10-edge-rockchip64,
-  in-tree patched panel-edp.ko loaded from initramfs on clean boot):
-  * Boot log confirms:
-      panel-simple-dp-aux aux-fded0000.edp: Detected ZTR ZTRH140FHD09 (0x0013)
-  * panel_edp_probe() WARN_ON splat eliminated; /proc/sys/kernel/tainted
-    dropped from 512 to 0.
-  * 20/20 DPMS off/on cycles via Mutter DisplayConfig PowerSaveMode
-    (10 rapid 0.3s-off cycles stressing the 500 ms unprepare guard +
-    10 normal 1.0s-off cycles): vcc3v3_lcd regulator verified to toggle
-    disabled -> enabled on all 20/20 cycles, backlight stayed steady at
-    511/1666, 0 new dmesg errors/warnings/AUX timeouts (dmesg line count
-    842 -> 842), and human visual inspection confirmed zero flashes,
-    flicker, corruption, or turn-off/turn-on artifacts across all 20 cycles.
 
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- EDID capture/decode, public datasheet audit, patch authoring,
-  static/compile checks, and 20x HIL DPMS verification:
-  Antigravity CLI (Gemini Neon).
-- Independent blind pre-submission audit:
-  Antigravity CLI (Gemini Carbon).
----
- drivers/gpu/drm/panel/panel-edp.c | 2 ++
- 1 file changed, 2 insertions(+)
+Notes:
+    v2:
+      - v1 was not applying on latest tree, so rebased on next-20261221.
+        There is no change in the code.
+      - added Reviewed-by of Icenowy, thanks for that
+    v1: https://lore.kernel.org/all/20261001163104.51165-1-sinha.aryan03@gmail.com/
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index f7add22cc..db6589917 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2215,6 +2215,8 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2137, &delay_200_500_e50, "TM140VDXP15"),
- 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2139, &delay_200_500_e80_pu100, "TM156VDXP25"),
+ drivers/gpu/drm/verisilicon/vs_bridge.c | 2 +-
+ drivers/gpu/drm/verisilicon/vs_crtc.c   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/verisilicon/vs_bridge.c b/drivers/gpu/drm/verisilicon/vs_bridge.c
+index 503a4b3da..9a6df5ad6 100644
+--- a/drivers/gpu/drm/verisilicon/vs_bridge.c
++++ b/drivers/gpu/drm/verisilicon/vs_bridge.c
+@@ -327,7 +327,7 @@ struct vs_bridge *vs_bridge_init(struct drm_device *drm_dev,
+ 				       bridge_funcs);
+ 	if (IS_ERR(bridge)) {
+ 		drm_bridge_put(next);
+-		return ERR_PTR(PTR_ERR(bridge));
++		return ERR_CAST(bridge);
+ 	}
  
-+	EDP_PANEL_ENTRY('Z', 'T', 'R', 0x0013, &delay_200_500_e200, "ZTRH140FHD09"),
-+
- 	{ /* sentinal */ }
- };
+ 	bridge->crtc = crtc;
+diff --git a/drivers/gpu/drm/verisilicon/vs_crtc.c b/drivers/gpu/drm/verisilicon/vs_crtc.c
+index c24c1588c..3220fd774 100644
+--- a/drivers/gpu/drm/verisilicon/vs_crtc.c
++++ b/drivers/gpu/drm/verisilicon/vs_crtc.c
+@@ -172,7 +172,7 @@ struct vs_crtc *vs_crtc_init(struct drm_device *drm_dev, struct vs_dc *dc,
+ 	primary = vs_primary_plane_init(drm_dev, dc);
+ 	if (IS_ERR(primary)) {
+ 		drm_err(drm_dev, "Couldn't create the primary plane\n");
+-		return ERR_PTR(PTR_ERR(primary));
++		return ERR_CAST(primary);
+ 	}
  
-
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-panel-edp-ztrh140fhd09-f13839658c28
-
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+ 	/* Create our cursor plane */
+-- 
+2.46.0
 
