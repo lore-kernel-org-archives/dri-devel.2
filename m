@@ -2,44 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D67606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 17:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52534606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 17:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qny+hSci
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btmRocjG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4AF2210E557;
-	Sat, 26 Dec 2026 17:20:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE9B110E557;
- Sat, 26 Dec 2026 17:20:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 997E910E592;
+	Sat, 26 Dec 2026 17:33:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A62810E2D3
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 17:33:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B582C600F8;
- Sat, 26 Dec 2026 17:19:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FF8D1F000D9;
- Sat, 26 Dec 2026 17:19:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0ECB442ACE;
+ Sat, 26 Dec 2026 17:33:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798306385;
+ b=JijhqswCjVJHSEZXxrsYrRIu537BmunTHh6dDu48or1UpRaQgB0f+cTZaVcRPG2IeKiT
+ gK78RH7RPXuUvDdz5FILzUrQVoowK+wIMjEZhxT40Z3xMPiIG8B676BUdLi2wNt7dAIN2
+ NkxUECuQYZPnZVcKY1zYi7b5+/9+Cl7xcLcbS3umDVgyPba1lArxRg+QJRUDZFKNIZleW
+ h9B4fbDEWEOlJ7IWbr1r8EpBe8o39eA//DAgPaag64tN9Ia4ptgC2v9VLCkhW/mwBK7sk
+ C1sWUpVxkEIoRH4JHQp/JT/XjKBw/DQUO9e+v8qbXXX1K+n0ROtO2zFfwEWJiS8eGTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798306385;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=1Hpm9hh2l81KRoCzogtQn1v5WT7qLjRQ+xjjOZNjryc=;
+ b=hMX5Jpaa8+hnYDzbZbZYJgkbDTycdweIzsMyZZclYtx8KFWgaeoAhCbUF2ziidWG8pwu
+ V25MHZEp9l3hn9114KGhBD+hxfZXeVsyJK+oQzAUs+fvNxw9LEq1MKKJax7We2wSkMMqh
+ oOe5ssYz0JawwfR35MRYlAxWWLpTVQtRKbR4fVUzJB0yUkg/WJ34hsipz26aTVxm/RMF6
+ maM1nG7xNNhmBK9wc1oCeD1/VygKIbtA+8PnmN/R6s+1ZA0KrQwAJSpA1CZa3Av8Pbwxy
+ GvUwzGs56V/8JJHrYpbx+VoLcrA2cYo03hXIvPxePS7tqe+KCm4Rs3lJ4JYui9xu2XQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 60D611F000D9;
+ Sat, 26 Dec 2026 17:33:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798305599;
- bh=uld8zBI3r2Iu4YYL3Hr4QgSB7/CwloJtlFzrEvSkndo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Qny+hSciomye4hHtVb11rUPVrn5v8UtFJoaYHcX3LYP3/R70YBojHWRhWOntRncg1
- +m2jiJoDiF5TfXud16Y4DScWrrLKNkm7lkz9nup/FMB2DXlBbkdBBWlxE4UDgDypYx
- YzHMnT66CTquPDJR1u7VXcxksNkqVoZGKrPFlC0LEcmbUL2297tc91JHPOgGAKu1E/
- Gx8alYE/NIgCZuSxy0MeIwJswWbGqhgsJJp0nm0M0l99UOBUGR4+jpMSE08Zp/SPJE
- nmDoL8qErSwiNCFJ/qz5CAga0pN7lqzJFNlhZoNEmgecdH6d4oCykh017GpNZxlh4r
- gvuaZWmGi4CaQ==
-Message-ID: <sashiko-outbox-289117@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/amd/display: Let a flip end a BTR frame early
-To: "Dmitry Bakhmatov" <desmitry@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261226-amdgpu-vrr-flips-v1-2-7e801f9b0810@gmail.com>
-References: <20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com>
- <20261226-amdgpu-vrr-flips-v1-2-7e801f9b0810@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798306385;
+ bh=1Hpm9hh2l81KRoCzogtQn1v5WT7qLjRQ+xjjOZNjryc=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=btmRocjGzJjHs8Zwut9VQOIGpR24q8s96y0zri5VpYjpjucqdDaDrnln9KCvDgHJl
+ uKH03GSSGa8ESbTycomXGN43EMUDcBvE9m21gCz/QcKbM0q7+4p2BbGB+p+OkEa/kI
+ U822ieEto3H9yjkr21koUll9HGz9CujFnau9LCj8WxreoZe8eMQVQv9F5WCYIcWAeN
+ nCQZNP6Bf+ulkTIzLruGARYeuG8NPeIj4iDw28p5xvcXhnXv18rIjA41513Jx1SyIb
+ I2EPAWuRW8xvBVzHD+1tn4VLy7EnnJH3vbiDQbtTg0QJN3tR98chzbabteLCHd655N
+ kVYQhSeQytHIQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id C7A4957D9B;
+ Sat, 26 Dec 2026 17:33:04 +0000 (UTC)
+From: Chris Jean via B4 Relay <devnull+gaarai.gaarai.com@kernel.org>
+Subject: [PATCH 0/3] drm/panel: st7703: Add Aislpc R36Max panel
+Date: Sat, 26 Dec 2026 11:33:04 -0600
+Message-Id: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:19:58 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDWpIW3iKmJRNRiJn3QQibi7Y
+ vkt3rtAKDAJlMkFgQ4WXuaILE3AD27uSXEbDajRZIhGhdxM7lSyWatzVejGd8ahts5CbNZAHZ/
+ fr6p/y96M5Ld3Avf9AEd4oYZxAAAA
+X-Change-ID: 20261226-r36max-st7703-40bcf6a207a7
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Chris Jean <gaarai@gaarai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798306384; l=2613;
+ i=gaarai@gaarai.com; s=20261226; h=from:subject:message-id;
+ bh=Uz10HFnlQhwwNXUxcTfJEuP4LNSfLr/OTjOL/LOpN7s=;
+ b=FqZ0pIBCAVHgu/yW+ywkpoybjDSl95VEH0Tu4GY0WDuD0JAKxGn8wdvDnaEYNQ29VWR+z7jEu
+ Iclt6XOmtHgAKdf4F556DFl7k1o5by8qDSsnimHQWPJ33rzsUAlfcb6
+X-Developer-Key: i=gaarai@gaarai.com; a=ed25519;
+ pk=Jlsngc10KV90nc06Nn2tgbDIar86dSCWeODyZ3qZxGw=
+X-Endpoint-Received: by B4 Relay for gaarai@gaarai.com/20261226 with
+ auth_id=2001
+X-Original-From: Chris Jean <gaarai@gaarai.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,123 +102,69 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: gaarai@gaarai.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amd/display: KUnit test calls unexported mod_freesync_*()
-  symbols
-- [Medium] drm/amd/display: mod_freesync_handle_v_update() can invert
-  BTR v_total bounds
---
+The Aislpc R36Max is an RK3326 handheld game console with a 4.0" 720x720
+MIPI DSI panel driven by a Sitronix ST7703. This series adds the panel to
+the st7703 driver.
 
-commit 0dd19da591ad55e781db391750c460163dc287a0
-Author: Dmitry Bakhmatov <desmitry@gmail.com>
+Since commit a8e72d97ce2e ("drm/panel: st7703: move init commands to
+prepare()"), the init sequence is sent before the video stream starts,
+which this panel needs. Two things still differ from the panels the
+driver already supports, and both are needed for a picture:
 
-drm/amd/display: Let a flip end a BTR frame early
+- sleep out and display on must also be sent from prepare, before the
+  video stream starts, as the vendor kernel does. With the current
+  driver flow (sleep out and display on from enable) the panel keeps
+  showing a stale frame. Patch 3 adds a display_on_in_prepare flag to
+  the panel description; it is only set for this panel, so the other
+  panels are unchanged.
+- the DSI clock has to be non-continuous.
 
-This commit keeps v_total_min at the maximum refresh rate during BTR frame
-insertion in mod_freesync_handle_v_update() so a new flip can end an
-inserted frame early, and adds a KUnit test covering this behavior.
+The board device tree will follow in a separate series.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c=
- b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-> index 92c83456a57bc..1f0080850d9fe 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-> @@ -3460,6 +3460,53 @@ static void dm_test_flip_time_btr_no_history(struc=
-t kunit *test)
->  	KUNIT_EXPECT_TRUE(test, dm_test_flip_time_btr_active(test, ctx));
->  }
-> =20
-> +static void dm_test_btr_flip_ends_inserted_frame(struct kunit *test)
-> +{
+Testing: the driver code of patch 3, unchanged, backported to 6.18 and
+run on an R36Max: picture on a cold power-on, on a warm restart and
+after resume from suspend to RAM, each checked by a camera with button
+presses moving a menu. The same panel description without the flag
+showed no live picture after a warm restart. On this mainline base: the
+driver builds for arm64 with W=1 and no warnings, and checkpatch
+--strict is clean.
 
-[ ... ]
+AI assistance: this series was prepared with an AI coding assistant,
+Claude Code (Claude Opus 5.5), working on a port of an open-source
+handheld firmware to this device. I asked it to bring up the panel on
+mainline drivers, then to prepare the change for upstream. It found the
+required differences by experiments on the device (several kernels
+tried one after another, with the screen checked by a camera), took the
+init sequence and timings from the vendor device tree, and wrote the
+code and these messages. I reviewed the series, tested it on my device,
+and am responsible for it.
 
-> +	mod =3D mod_freesync_create(dc);
-> +	KUNIT_ASSERT_NOT_NULL(test, mod);
-> +
-> +	/* 165 Hz nominal */
-> +	stream->ctx =3D dc->ctx;
-> +	stream->timing.pix_clk_100hz =3D 4083750;
-> +	stream->timing.h_total =3D 2200;
-> +	stream->timing.v_total =3D 1125;
-> +	mod_freesync_build_vrr_params(mod, stream, &config, vrr);
-> +
-> +	/* 100 ms after the last flip, so the frame is repeated */
-> +	mod_freesync_handle_preflip(mod, plane, stream, 100000, vrr);
-> +	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-> +	mod_freesync_handle_v_update(mod, stream, vrr);
-> +
-> +	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, stream->timing.v_total);
-> +	KUNIT_EXPECT_GT(test, vrr->adjust.v_total_max, stream->timing.v_total);
-> +
-> +	mod_freesync_destroy(mod);
-> +}
+Signed-off-by: Chris Jean <gaarai@gaarai.com>
+---
+Chris Jean (3):
+      dt-bindings: vendor-prefixes: Add Aislpc
+      dt-bindings: display: panel: rocktech,jh057n00900: Add Aislpc R36Max panel
+      drm/panel: st7703: Add Aislpc R36Max panel
 
-[Severity: Medium]
-Will this fail to link when CONFIG_DRM_AMD_DC_KUNIT_TEST=3Dm?
+ .../display/panel/rocktech,jh057n00900.yaml        |  2 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c      | 92 ++++++++++++++++++++++
+ 3 files changed, 96 insertions(+)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-r36max-st7703-40bcf6a207a7
 
-amdgpu_dm_test.o builds as a standalone module in modular KUnit builds
-(such as allmodconfig), while freesync.o is linked into amdgpu.ko.  None
-of the five mod_freesync_*() helpers called here are exported in
-freesync.c, so modpost will fail with undefined symbol errors.
+Best regards,
+--  
+Chris Jean <gaarai@gaarai.com>
 
-Exporting them with EXPORT_IF_KUNIT() in freesync.c would keep modular
-KUnit builds working.
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/dr=
-ivers/gpu/drm/amd/display/modules/freesync/freesync.c
-> index e918a186cf676..5e57ea9faa99b 100644
-> --- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-> +++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-> @@ -1246,12 +1246,14 @@ void mod_freesync_handle_v_update(struct mod_free=
-sync *mod_freesync,
->  		 */
->  		if (in_out_vrr->btr.frames_to_insert =3D=3D
->  				in_out_vrr->btr.frame_counter) {
-> +			/* A new flip may end an inserted frame early */
->  			in_out_vrr->adjust.v_total_min =3D
-> +				mod_freesync_calc_v_total_from_refresh(stream,
-> +				in_out_vrr->max_refresh_in_uhz);
-> +			in_out_vrr->adjust.v_total_max =3D
->  				calc_v_total_from_duration(stream,
->  				in_out_vrr,
->  				in_out_vrr->btr.inserted_duration_in_us);
-> -			in_out_vrr->adjust.v_total_max =3D
-> -				in_out_vrr->adjust.v_total_min;
->  		}
-> =20
->  		if (in_out_vrr->btr.frame_counter > 0)
-
-[Severity: Medium]
-Can this leave adjust.v_total_min greater than adjust.v_total_max?
-
-mod_freesync_calc_v_total_from_refresh() converts max_refresh_in_uhz to
-nanoseconds and rounds v_total up when refresh_in_uhz >=3D
-stream->timing.max_refresh_in_uhz.  calc_v_total_from_duration() takes
-truncated integer microseconds and truncates v_total down on DP/eDP.
-
-On a DP/eDP 1920x1080@144 Hz mode (h_total 2080, v_total 1119,
-pix_clk_100hz 3352000) with a 70-144 Hz FreeSync range, a 13888 us flip
-under BTR sets frames_to_insert =3D 2 and inserted_duration_in_us =3D 6944,
-giving v_total_min =3D 1120 and v_total_max =3D 1119.
-
-dc_stream_adjust_vmin_vmax() passes adjust straight through hwss.set_drr()
-to optc1_set_vtotal_min_max() without validation, programming inverted
-OTG_V_TOTAL_MIN and OTG_V_TOTAL_MAX bounds into hardware.  Clamping
-v_total_max to at least v_total_min here would preserve the invariant.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-amdgpu-vrr=
--flips-v1-0-7e801f9b0810@gmail.com?part=3D2
