@@ -2,109 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F10606A322
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 19:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644F3606A321
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 20:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2WViipK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TF8yJZkK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3F8510E2FC;
-	Sat, 26 Dec 2026 19:54:35 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9822F10E23D
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 19:54:29 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bdbac6d6ebso272695e9.1
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:54:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798314868; cv=none;
- d=google.com; s=arc-20260327;
- b=bkK5B48y3SlrpgCw1N5HlhpnDU4tJEqDYl+S/x/9TxGx9Z97n9WG8cwVEUkQaH8SkO
- PcCBGwbRQHSmjPsCFYQFr1qfTQ6plt86ZwkpA90ogCIKZQu7ZzEaWyUD7RSKhVa0hiTp
- hFER0j7Y576NBCA47+XWqmtEjebsLSYLbAkTPwYOe7i4Qpd1bAWRmIwrZgGOxOM90boh
- wXLItQvFu39TvEzqvmmMVYUiaGogs7HztLKnQHVjPO6xnZgEWlGGMNb6amQJoAA7bXGH
- qNKyS5I070lvY39PUBeD/Jws/2s3ArDlnMV/9CGk3wPyzpSOBgkPTsouOoiBO+QMUFFH
- r65g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
- fh=9IwzGiX7KN1+BCJw3U4GAIBgldPLpuHt1TRx7tzDkXc=;
- b=AqF8yuEL9D1KX9AsAhjrf7cxiiS0yWJosyUK18RUkluWOxlPLpog7snuibAjqpWIKG
- SbQy3KIGgDdCtzKi8T9aVOiE0A96pgxQKGkwbUFLRLOcCc/Uh07rZjuNySc5fcRtmzfQ
- TK4ToXF/5Vu1zKEH8RY0hlxBT/UladBcqAmCGQ4M26iAJOaPQ5Bd44ZLumP8KgldF5Bg
- xywI4jMP7thUcz0o7A+sAgeoUfQwx1UPdA0s48RyGN26K0lrOCoCVEGoxnoYVv3MhPH/
- VJR8DV192itgADttdu2LD0/YeneO5fRA81lvhIom31Dt+nPM+wlYuu16LbknBQw9cEX+
- TcXQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1798314868; x=1798919668;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
- b=e2WViipKlCTuWPMWl7bpzYc+OVxpEvXQxig/GAbrup4G3K6JvAbMJNFvi1x+z/LNnf
- +Bocr6Vk/PhAUBTmQxtshVBff1lRRPYU3Im1Dp/ZBNKFjct5Cy94M8lHuobiGSSrrRTX
- y3M145sP9XBXmJH593zTqxaOPFy/abxc3TIEbsEeaPSzYg1rz2NoTtXUojZk9uzsGJyQ
- uYvtiNArxIzqepdy/DGQ6lZhY/PpUVqFPWlwXH8QjHGUdo7P0rKyK2xPwV3HIK0CDWM8
- Iu2BLd7u1sDa38FVUAkxWyhLt9kpsfKDZmCaYy+0myBR2Z9900Mqa/OUbxEN/MkI0Fi8
- Pw/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798314868; x=1798919668;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
- b=hAaafQuhoXvPhUdxcFrZLwsVE2fNXyirNAhVD4cDB96cSBMzVBOEnJxxOEjDMifffO
- OxZPCcPGi8WrLU2IV4ZVvnU+aSvjK1OvToKth5xNR1tOdbNxWT4rPJRg/ReKyd/AoTBN
- 7xIVUP+0QTzPgBfL9CIe+oH4+/Z6AebRVZM1pKKxbuidB4fEaKboKsb6z7xYQSnoVmTA
- ojLyVzdMQ/piZCVjmrksOM13BbiYMmpEzODDO5elIa41NmYKavxLdWxBJUcOjay4dJYn
- 0N/cP3+ygH1QBIrMcXCBbg6wkQ2QP6SzJEEKmZ7jkVEE9PsP8c3kT+Zg4teGmMY6aUkj
- nUHA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHr+VJmn4Y53VsSnjWT9y7ihVEiLqtvo660or9InQ0zBKxP6TEgIs52aZzQm0RJELPUO4WkfV5h4bs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEDH/pmRJ89U8T0x0UVbGlsyiqgMiO+If/HYjVyA2DGn7WZlUbA
- P0TZ0cL6wpFRzBEr1n3rlQTKPrJ8Q3tu+bdHnITKFXtTeUmgjpGwqwwSijhsxyuiXIt9/kQ+xuj
- 4GyyQpaf1KoeZp4vbORIHLDcXY/1GB7UhMEFbL05Z
-X-Gm-Gg: AZFdTZepNp2N4QIRpg4hZ53fgWAnXWpDXeX2ycd7eR8ajxv5UxLtcrMpHas1bvVdpyF
- IUzO63nAF/GWaRjwlPRsLbdrVMyI0bKnpJFbEabjX2DgIWmwyhgWudqv1BWD0HC2PLjMKqXMV/t
- gjUC9s/weP2+HsLOfeoC/72yEoiy8WH18M9YhI8jQJ+bQ3JMI08pLtzP4xYgq7WOlz/dz74HjFd
- LQgZfp3/0+RbUPLByqT/s9YIaWmwzTQshOIWuUojb919HatH+KzvqFPiw9kPKAHdW1FkEBNi2oA
- +rgpIGMaesbb4tVFdJvsmJZa36650BWyFBW+8eUFodCfuPq017ORxwTApTs57h/Z9Kmhywfyu2g
- EBZZTmao9THWYRrpp6/Px6tdGsjVdQc1z4fXLn4HKSIdvqygbfYV3+LGthMcnBVFvZbCsUSDyAV
- XPJdhJvoKAJhr//g==
-X-Received: by 2002:a05:600c:848e:b0:4bd:cb68:e1fe with SMTP id
- 5b1f17b1804b1-4bdcdf7633emr3318225e9.12.1798314867567; Sat, 26 Dec 2026
- 11:54:27 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 848AC10E862;
+	Sat, 26 Dec 2026 20:29:58 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0929D10E862
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 20:29:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2FD21609DA;
+ Sat, 26 Dec 2026 20:29:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EBC1F000D9;
+ Sat, 26 Dec 2026 20:29:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798316990;
+ bh=p1h1lTfM4xehSmDOkBEZKYaPVa48pm3fKlXZFEhG/64=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=TF8yJZkK2mNmsBy6O5NbScruEeFBn9ZMq+tt0EsA3NBw04LfrOrvUevV8QtxfHnhq
+ ueVyfeDYm3N/vEOBV2yFxLym4IdR2FMq4iwUGJEwNaEeWGeIKLQS6B5GjqR+R9crRe
+ HHxt7fdXmatuW/Uir62P/7gzrGFaUSFTCrCXvJeMLtg1bCG527/gxXnjlsSp3FalAI
+ 7EbKppSEJnVil8/8BWiQPAyJjNW6kIdf8xFj9aLHhC9u858c6z13cmWOpRgNlssfKN
+ yszbFeJczUOqmFcsBdf3xW3nVdrkMovhAOrjrLrzhozcPKOWtaxyGBxHJAsJ0o/U06
+ npxM+vt5U8tLg==
+Message-ID: <sashiko-outbox-289231@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/ttm: flush highmem pages before write-combined
+ or uncached use
+To: "Arkadi Shishlov" <arkadi@hosting.lv>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261226201247.1225231-1-arkadi@hosting.lv>
+References: <20261226201247.1225231-1-arkadi@hosting.lv>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261226191906.37326-1-aaron.ilift@gmail.com>
- <20261226191906.37326-3-aaron.ilift@gmail.com>
-In-Reply-To: <20261226191906.37326-3-aaron.ilift@gmail.com>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Sat, 26 Dec 2026 11:54:14 -0800
-X-Gm-Features: Aa3M54qeNjbKME7iR0XADQKf2auhfSn_bgdHTJJjiL5nBXX4q9rshjw7I7wE06s
-Message-ID: <CABdmKX3jzS8Pi=WYmiJTG+jKoSzEPw9P=9qfu_DuAuGCu1Jb5w@mail.gmail.com>
-Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test a retry in the dmabuf
- iterator
-To: Aaron Lloyd <aaron.ilift@gmail.com>
-Cc: Yonghong Song <yonghong.song@linux.dev>,
- Alexei Starovoitov <ast@kernel.org>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, 
- Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org,
- linux-kselftest@vger.kernel.org, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Aaron Lloyd <aaron@iterationlab.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 26 Dec 2026 20:29:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,29 +49,148 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 26, 2026 at 11:19=E2=80=AFAM Aaron Lloyd <aaron.ilift@gmail.com=
-> wrote:
->
-> From: Aaron Lloyd <aaron@iterationlab.io>
->
-> Ask for one retry of the first buffer, read to the end and check that the
-> program ran for all test buffers. Then check that the next read() doesn't
-> run it again. Without the fix, the iterator starts over from the first
-> buffer:
->
->   subtest_dmabuf_iter_check_retry:FAIL:runs after the end unexpected
->       runs after the end: actual 5 !=3D expected 3
->   #135/5   dmabuf_iter/retry:FAIL
->
-> Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/ttm: ttm_pool_flush_highmem() over-flushes lowmem pages
+  and repeats wbinvd
+- [Medium] drm/ttm: redundant double highmem cache flush on swapin in
+  ttm_tt_populate()
+- [Medium] drm/ttm: unconditional flush in __ttm_pool_alloc() defeats
+  WC/UC pooling
+--
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+commit e265056661bc11c5807d1d59d6bffb9d90452440
+Author: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+
+drm/ttm: flush highmem pages before write-combined or uncached use
+
+This commit adds ttm_pool_flush_highmem() to flush CPU caches for highmem
+pages on 32-bit x86 before write-combined or uncached use, calling it after
+pool allocation, backup restoration, and swapin.
+
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 6894536e85ce3..80a74e7751a5e 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+
+[ ... ]
+
+> @@ -781,6 +782,28 @@ static unsigned int ttm_pool_alloc_find_order(unsign=
+ed int highest,
+>  	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+>  }
+> =20
+> +/*
+> + * Highmem pages have no linear mapping, so nothing has flushed the CPU =
+cache
+> + * for them, neither after zeroing nor when changing the caching attribu=
+tes.
+> + * Flush before they are used write-combined or uncached, or the dirty l=
+ines
+> + * are written back over newer data.
+> + */
+> +void ttm_pool_flush_highmem(struct ttm_tt *tt)
+> +{
+> +	pgoff_t i;
+> +
+> +	if (!IS_ENABLED(CONFIG_X86) || !IS_ENABLED(CONFIG_HIGHMEM) ||
+> +	    tt->caching =3D=3D ttm_cached)
+> +		return;
+> +
+> +	for (i =3D 0; i < tt->num_pages; ++i) {
+> +		if (PageHighMem(tt->pages[i])) {
+> +			drm_clflush_pages(tt->pages, tt->num_pages);
+> +			return;
+> +		}
+> +	}
+> +}
+> +
+>  static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+>  			    const struct ttm_operation_ctx *ctx,
+>  			    struct ttm_pool_alloc_state *alloc,
+
+[Severity: Medium]
+Does passing the full tt->pages array to drm_clflush_pages() over-flush
+lowmem pages on CPUs with X86_FEATURE_CLFLUSH?
+
+On the first highmem page, drm_cache_flush_clflush() maps and flushes every
+page in tt->pages, including lowmem pages already flushed by
+ttm_pool_apply_caching() or zeroed via their uncached linear mapping.
+Flushing only highmem pages avoids those redundant kmap_atomic() sweeps.
+
+On CPUs without X86_FEATURE_CLFLUSH, ttm_pool_apply_caching() -> cpa_flush()
+already runs wbinvd on all CPUs when lowmem pages change caching, so
+drm_clflush_pages() here repeats the wbinvd_on_all_cpus() IPI.
+
+For lowmem-only buffers, the loop also scans every 4 KiB page even though
+ttm_pool_page_allocated() already checks PageHighMem() once per chunk.
+
+[ ... ]
+
+> @@ -859,6 +882,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
+ruct ttm_tt *tt,
+>  	if (r)
+>  		goto error_free_all;
+> =20
+> +	ttm_pool_flush_highmem(tt);
+> +
+>  	kfree(tt->restore);
+>  	tt->restore =3D NULL;
+> =20
+
+[Severity: Medium]
+Will calling ttm_pool_flush_highmem() unconditionally here defeat
+write-combined and uncached page pooling for highmem allocations?
+
+Because ttm_pool_type_give() zeroes recycled highmem pages via cached
+clear_highpage(), even a 100% pool hit must flush on every allocation.  On
+CPUs without X86_FEATURE_CLFLUSH, that stalls all CPUs with a synchronous
+wbinvd_on_all_cpus() IPI under allocation churn.
+
+Zeroing pooled highmem pages with kmap_local_page_prot() using the pool's
+caching attributes would keep pool hits flush-free.  Skipping the call when
+ttm_pool_uses_dma32(pool) is set would also avoid scanning GFP_DMA32 buffers
+that can never contain highmem pages.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+> index b645a18181843..c735ed27262f4 100644
+> --- a/drivers/gpu/drm/ttm/ttm_tt.c
+> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
+> @@ -411,6 +411,8 @@ int ttm_tt_populate(struct ttm_device *bdev,
+>  			ttm_tt_unpopulate(bdev, ttm);
+>  			return ret;
+>  		}
+> +		/* The copy from swap went through the CPU cache. */
+> +		ttm_pool_flush_highmem(ttm);
+>  	}
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Can swapin end up flushing the entire buffer twice?
+
+When TTM_TT_FLAG_SWAPPED is set, ttm_tt_populate() first populates the pages
+via __ttm_pool_alloc(), which calls ttm_pool_flush_highmem(), and then
+ttm_tt_swapin() immediately overwrites every page through cached mappings
+before this second ttm_pool_flush_highmem() runs.
+
+That doubles the flush cost on every swapped highmem buffer (two full
+clflushopt sweeps or two wbinvd_on_all_cpus() IPIs).  Skipping the flush in
+__ttm_pool_alloc() when TTM_TT_FLAG_SWAPPED is set would avoid the wasted
+first flush.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226201247.1225=
+231-1-arkadi@hosting.lv?part=3D1
