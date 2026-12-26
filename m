@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FECD606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 11:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC892606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 11:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My5RYji9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtZojDRD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 81D5910E322;
-	Sat, 26 Dec 2026 11:55:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3300C10E32A;
+	Sat, 26 Dec 2026 11:56:51 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9C99E10E32A
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:55:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72CBD10E32A
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 11:56:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E3E4160D90;
- Sat, 26 Dec 2026 11:55:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898251F000DA;
- Sat, 26 Dec 2026 11:55:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8890660605;
+ Sat, 26 Dec 2026 11:56:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE131F000D9;
+ Sat, 26 Dec 2026 11:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798286109;
- bh=NKuFjAL2qxEfYTJFOekaZjbKcq/KSenhRtQTOsJkHy8=;
+ s=k20260515; t=1798286203;
+ bh=I9Z8nSLdZ/pJ8sCaCXT4SxalFgM3+YZ9uDzBTrrXlrc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=My5RYji9k+twauZ5rfi9l0+RyyAGbRbkxYOZv+YnG9q8XKDmUAeRaOf+0b1x8Sb4z
- gfapbz3uQL4w5o8uYvf0hRaxd4gjFPdI3BiDBgpGAQ14oNoKzQuFnetEOk+tGogC3J
- ddtfZOoMTvNqSBa3Cw0NLCmOwQOMgosNGd8yG+eieK74Ar87DvZ4a2ywwFGyexa/dS
- MjdaafLmeC1MW7nr9BHVisMUrGdplZx3Q3RDp9aF4/55XMovuH+wGGbbhaXPirXV1m
- F5M3qcuCogiIeYEXOGV2fJGEsV4IdTyeRhWYaE2LGoFEmC3ui76JPrbmaFg/r9gxni
- XZOttqFFUf/mg==
-Message-ID: <sashiko-outbox-288871@kernel.org>
+ b=mtZojDRDwnpGfHiW7vTG8L0SdZ2sUd/kuPdZXSkwTnVX+tpBX/yhh8johLa86orzl
+ TmDyQpNX5GGB2oxEukkxDU/tvIGlYYLCBTs11OxagryohKE2AbNYDD60wjZFvAdf78
+ cF5CCk9x/iXTNel7Mkvtg5vM7Hpk49+yUfJpswmXlqCV2vgBbonLMZRX8DvN1oN8/N
+ 7sqIthYeucZq/pdX3QHaV3R4r5SCM1zdWYj2zaqER6J7UlopIpI8BEkj7kwptTnicm
+ +Y4RhVWzi1fH5HEQMR0bWK5KyjB00f4NrY7XiedHC6o3hhXcd4cAsV5KA0fa/APX3u
+ ysxkrVHBWHikw==
+Message-ID: <sashiko-outbox-288874@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/exynos: dpi: Fix OF node refcount leak for
- panel_node
+Subject: Re: [PATCH 3/3] drm/exynos: dpi: Clean up encoder on possible_crtcs
+ failure
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261226-drm-exynos-dpi-lifecycle-v1-1-caa6323f5202@gmail.com>
-References: <20261226-drm-exynos-dpi-lifecycle-v1-0-caa6323f5202@gmail.com>
- <20261226-drm-exynos-dpi-lifecycle-v1-1-caa6323f5202@gmail.com>
+In-Reply-To: <20261226-drm-exynos-decon7-fixes-v1-3-96addf831c89@gmail.com>
+References: <20261226-drm-exynos-decon7-fixes-v1-0-96addf831c89@gmail.com>
+ <20261226-drm-exynos-decon7-fixes-v1-3-96addf831c89@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:55:09 +0000
+Date: Sat, 26 Dec 2026 11:56:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,34 +62,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/exynos: missing Fixes trailer for panel_node refcount leak
+- [Low] drm/exynos: missing Fixes trailer for exynos_dpi_bind() cleanup
   fix
 --
 
-commit 916ca44104ca7fb1f7a2bb34ecf54699e547d43d
+commit 9b88fc54de97b1ab1cf3b5212af4df71c6cb7e62
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> drm/exynos: dpi: Fix OF node refcount leak for panel_node
+> drm/exynos: dpi: Clean up encoder on possible_crtcs failure
 >
-> exynos_dpi_parse_dt() acquires a reference to ctx->panel_node via
-> of_graph_get_remote_node(), but exynos_dpi_probe() never drops it on
-> any path: parse errors (-ENOMEM or of_get_videomode() failure),
-> of_drm_find_panel() errors (including -EPROBE_DEFER), display-timings
-> with a remote panel node, or normal probe success.
+> In exynos_dpi_bind(), if exynos_drm_set_possible_crtcs() fails after
+> drm_encoder_init() succeeds, exynos_dpi_bind() returns the error
+> without calling drm_encoder_cleanup(). If a caller ignores the return
+> value (as fimd_bind() currently does), the encoder stays registered
+> with possible_crtcs =3D=3D 0 and no connector until DRM teardown.
 >
-> ctx->panel_node is never used after of_drm_find_panel(). Call
-> of_node_put(ctx->panel_node) on the parse-error path and immediately
-> after of_drm_find_panel(), clearing the pointer to NULL.
+> Match the exynos_dpi_create_connector() error path immediately below by
+> calling drm_encoder_cleanup(encoder) before returning.
 >
 > Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
 [Severity: Low]
-This looks like a bug fix for the panel_node reference count leak
-introduced when parallel output support was added.  Should this include:
+This fixes an error-path cleanup bug introduced when
+exynos_drm_set_possible_crtcs() was moved after drm_encoder_init().
+Should this include:
 
-Fixes: 14b6873a0198 ("drm/exynos: restore parallel output interface support=
-")
+  Fixes: 1ca582f10e21 ("drm/exynos: use helper to set possible crtcs")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-drm-exynos=
--dpi-lifecycle-v1-0-caa6323f5202@gmail.com?part=3D1
+-decon7-fixes-v1-0-96addf831c89@gmail.com?part=3D3
