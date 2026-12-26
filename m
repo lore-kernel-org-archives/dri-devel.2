@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B7E606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 18:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EF2606A333
+	for <dri-devel@archiver.kernel.org>; Sat, 26 Dec 2026 18:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmRefPWH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJRu21mG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B7B310E6E7;
-	Sat, 26 Dec 2026 18:16:26 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4955510E661
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 18:16:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B20FD10E64E;
+	Sat, 26 Dec 2026 18:19:27 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B93A10E64E
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 18:19:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 471AD61109;
- Sat, 26 Dec 2026 18:16:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57C91F000D9;
- Sat, 26 Dec 2026 18:16:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4FE39434F5;
+ Sat, 26 Dec 2026 18:19:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EBA1F000D9;
+ Sat, 26 Dec 2026 18:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798308979;
- bh=+Z2eiY2fkTWz5226TIecbJPWJQLcuyuKvBMY7Y5dq/Y=;
+ s=k20260515; t=1798309161;
+ bh=X9rhNc6oCgOUJdOdGWxAny/ZdO1fi6JgQ/bII43L5fw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gmRefPWHg5i1yqomhVm93v0R80lTdL6/AYKA8KaQ541Ng5oAv2h0d9e07fPACdzan
- SBcUKi+K6eBFWwfy4EPVzzPDJfUiPhOlmYc6VuFZ0BhCDWDqUP6fugVruy3rf/qIR3
- ob+j3NaHBPZeCL3NuE1pMMBLvaKnMWgfSzU3Q/61ZzEdHjOUN1S1I9meTeSzuOadq+
- tJUTKCdjZ//f6U+DDGUnB7Zc8Ushu+EEaWxHUP94zxRQ+ZqXroKVaef1VRb3BA2FeB
- LwtOWHpIXZsVWUqx/gSCR0fards8zqdoIQBFR8dwuRct12mcHsjHDD+MMj8vO9daCV
- saLOYX8qQZMjQ==
-Message-ID: <sashiko-outbox-289151@kernel.org>
+ b=FJRu21mGe9B0e0JRkDixoUz17Jd8vbEabuF3mk8wTYe45dz4quGxK0jgX91sLtNMQ
+ pliNrqxMFg/UQUku7eyOQGrRDE6ZPWD3/UXr7ZzOTdZ7ofhDYhktl72pFJnDfouBcb
+ y2Q1hWhp2lvSWuH9aI6K17L4ZAtM9vhk/htwvo7M7vlRNFfJoooKG+J6rYP15iw0f/
+ 3O6meyjWXEF2JlRTjN96bkbT8cgZNb8feZboV96MW3S7DpZCwafjgxddkORxioLvG1
+ cc+0GMgeBNAF7YQMYOIVgPuKuDeNbGg1nWwTyEDSSeVPHxUnJJrJxhOktMueyURGxl
+ f/voy2XgAdzMw==
+Message-ID: <sashiko-outbox-289153@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
+Subject: Re: [PATCH] drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
 To: "Bin Kong" <0x200kb@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
-References: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com>
+References: <20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:16:18 +0000
+Date: Sat, 26 Dec 2026 18:19:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,86 +53,56 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] drm/msm/a2xx: pm_runtime_get_if_in_use() skips TLB flush
-  during autosuspend
-- [Low] drm/msm/a2xx: redundant mark_last_busy and deprecated
-  put_autosuspend
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm: Fixes trailers cite refactorings instead of introducing
+  commits
 --
 
-commit 56d712b1348642db12b911d3c7fd8f31442faca2
+commit 195e7063d7ece60b728ab2f758494fab1e1dafea
 Author: Bin Kong <0x200kb@gmail.com>
 
-drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
-
-This commit wraps REG_A2XX_MH_MMU_INVALIDATE writes in a2xx_gpummu_map() and
-a2xx_gpummu_unmap() with a runtime PM check so the driver does not access
-unclocked GPU registers before hw_init or while runtime suspended.
-
-> diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/m=
-sm/adreno/a2xx_gpummu.c
-> index e2225c5ba6478..185af74a76837 100644
-> --- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-> +++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-
-[ ... ]
-
-> @@ -28,6 +29,23 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
->  {
->  }
-> =20
-> +static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
-> +{
-> +	struct device *dev =3D &gpummu->gpu->pdev->dev;
-> +
-> +	/*
-> +	 * Avoid touching GPU AHB registers before hw_init or while runtime
-> +	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
-> +	 */
-> +	if (pm_runtime_get_if_in_use(dev) > 0) {
-> +		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
-> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
-> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-
-[Severity: Critical]
-Can pm_runtime_get_if_in_use() skip TLB invalidation while the GPU is still
-active in its autosuspend delay window?
-
-After retire_submit() drops usage_count to 0 via pm_runtime_put_autosuspend=
-(),
-the GPU stays RPM_ACTIVE for the 66 ms autosuspend delay configured in
-adreno_gpu_init().  During that window, pm_runtime_get_if_in_use() returns 0
-because usage_count is 0.
-
-If a GEM buffer is freed during that window (msm_gem_free_object() ->
-put_iova_spaces() -> a2xx_gpummu_unmap(), then put_pages()), the flush is
-skipped.  If a new submit arrives before autosuspend fires, a2xx_hw_init()
-never runs, leaving stale TLB entries to freed pages (GPU DMA use-after-fre=
-e).
-
-Should this use pm_runtime_get_if_active() instead, which still skips the
-write when not RPM_ACTIVE while flushing the TLB during the autosuspend
-window?
-
-> +		pm_runtime_mark_last_busy(dev);
-> +		pm_runtime_put_autosuspend(dev);
-> +	}
-> +}
+> drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
+>
+> a2xx, a3xx, a4xx, and a5xx submit paths skip
+> MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
+> submit->queue->ctx->seqno. While a6xx_gpu resets
+> gpu->rb[i]->cur_ctx_seqno =3D 0 inside its hw_init(), a2xx through a5xx
+> do not. After runtime suspend/resume or GPU recovery triggers
+> msm_gpu_hw_init(), hardware state is reset, yet the first submit from
+> the previously active context skips its context restore buffer.
+>
+> Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
+> gpu->funcs->hw_init() succeeds so every Adreno generation restores
+> context state on the next submit.
+>
+> Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
+> autosuspend enabled.
+>
+> Fixes: 1d054c9b8457 ("drm/msm: Drop priv->lastctx")
+> Fixes: 3241504ea261 ("drm/msm/a6xx: Track current_ctx_seqno per ring")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Kong <0x200kb@gmail.com>
 
 [Severity: Low]
-Can both calls be replaced with pm_runtime_put(dev)?
+Are these the right Fixes tags?  1d054c9b8457 ("drm/msm: Drop priv->lastctx=
+")
+and 3241504ea261 ("drm/msm/a6xx: Track current_ctx_seqno per ring") only
+refactored context tracking; priv->lastctx was already not cleared on GPU
+re-initialization or recovery before them.
 
-pm_runtime_put_autosuspend() already calls pm_runtime_mark_last_busy(dev)
-internally and is marked deprecated for new code in include/linux/pm_runtim=
-e.h
-in favor of pm_runtime_put().
+Citing the October 2024 commit can also prevent automated stable backporting
+to older LTS kernels.  Should these be replaced with the commits that added
+runtime PM re-initialization and GPU recovery:
+
+  Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
+  Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-04-a=
-2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-10-m=
+sm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com?part=3D1
