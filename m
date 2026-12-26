@@ -2,51 +2,106 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF88606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5F0606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=oJwnOk+n
+	dkim=permerror header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha1 header.s=fm1 header.b=Mt+7BdDJ;
+	dkim=permerror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha1 header.s=fm1 header.b=QD2jrx2M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 35AC410EA9C;
-	Sun, 27 Dec 2026 17:20:28 +0000 (UTC)
-Received: from mailmtx2.nate.com (mailmtx2.nate.com [117.53.114.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3B08F10E17E
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 11:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=nate.com;
- s=s20231130tx; t=1798372407;
- bh=DuspPE9qfUZCx3bMK4uAB/Q9GksBCdlJ3pvjivFEOkw=;
- h=Date:From:To:Subject;
- b=oJwnOk+nZAeWk++iAo2df2IS9A6eD5KHo/XeYWI7HTPItQfHR3aJht0fq+yaNRe/Z
- 47Weou/d15GDbFTMNlEs0JnOtohvIrRbEv/+d3S+pMmdLIuGa+X/ad34EOP47ziyNK
- UbImDtKOsJiPZU1YwbvKg/DMOIS1yQbQ9NkDpTs0=
-Received: from [121.143.20.106] ([121.143.20.106]) 
- by mailmtx2.nate.com ([117.53.114.18]) 
- with ESMTP id 1798372399.14956.139954970900224.mailmtx2 for <>; 
- Sun, 27 Dec 2026 20:53:19 +0900 (KST) 
-From: Hwangyu Choi <asdsxc@nate.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Hwangyu Choi <asdsxc@nate.com>, Haneen Mohammed <hamohammed.sa@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
- Oarora Etimis <oaroraetimis@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- =?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/vkms: Register configfs last in vkms_init()
-X-TERRACE-DUMMYSUBJECT: Terrace Spam system *
-Date: Sun, 27 Dec 2026 20:53:07 +0900
-Message-Id: <20261227115308.1432-1-asdsxc@nate.com>
-X-Mailer: git-send-email 2.40.0.windows.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 04B6C10E924;
+	Sun, 27 Dec 2026 17:22:04 +0000 (UTC)
+Authentication-Results: gabe.freedesktop.org;
+	dkim=permerror (0-bit key) header.d=astolfo.dev header.i=@astolfo.dev header.b="Mt+7BdDJ";
+	dkim=permerror (0-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="QD2jrx2M";
+	dkim-atps=neutral
+X-Greylist: delayed 430 seconds by postgrey-1.36 at gabe;
+ Sat, 26 Dec 2026 04:41:32 UTC
+Received: from fhigh-a5-smtp.messagingengine.com
+ (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAEB410E02E
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 04:41:32 +0000 (UTC)
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id A17A2140012B
+ for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 23:34:20 -0500 (EST)
+Received: from phl-imap-17 ([10.202.2.105])
+ by phl-compute-04.internal (MEProxy); Fri, 25 Dec 2026 23:34:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
+ cc:cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:message-id:mime-version:reply-to
+ :subject:subject:to:to; s=fm1; t=1798259660; x=1798346060; bh=AT
+ X+WA+Idh4AhyJQdNlGG1aD4IXEwt1/BPkT/hqJ6FM=; b=Mt+7BdDJnwH8qqYZXZ
+ nk7H5Ppd1/hTpUfeKm1uHdpMqTFVLxmhqva7PRIg7qX+RQeQT9YrxXGFJJLNf37J
+ Cr8b6VgfSXGfVo9Uhbg/RHFC7DFa/BZk0IQUbyrUeKc1VCJvR6NEyCth+Y3FHWL6
+ WSisDMlHsY9BeeNlUUKT3hJQ8o+ZflWeHuudPLI1VuZ7WFnnV7+Te1FMSzwrO6/7
+ ycYNQB0puR/bGG9F2L6qQzWptl8PQazLXsCId+dcEg0+GS/TXjMAFL70ZjaQiO9S
+ 687+7NzOJGw3cXN0Mt5G0GPeRSRZOHeASwC3shdW1CPzzdIsp15keDxk/Tdl6nhe
+ OfmQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:message-id:mime-version:reply-to:subject
+ :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; t=1798259660; x=1798346060; bh=ATX+WA+Idh4AhyJQdNlGG1aD4IXE
+ wt1/BPkT/hqJ6FM=; b=QD2jrx2Mh8oAqQdwj0IJZBMT/HN8jRon3wPWGssH7gEh
+ rTUMFnPNyo64mtJtmxdoGfy0uvDc9rMR9Kmk7risxzLabf+TKZNv5UupfKQ3lPVM
+ IlMxOrjrLI5OOn2+oX9e4uT3RnDlQGKd2H0kBcCVBWgwfzEzYr2BBRIknyTzBhcU
+ NGd4oZMUki6SYwwETwaw9CZ8YzanmYKEE+NUab4wQoZf0gdiRmrPzTM+O8Szw7rw
+ ncXZDLCCfnCfpJZEd+YnxHYm0gnMWv+pGoRI3WW3cIS4dDCAweG6clVJ6e2QskHI
+ 1CJ8gk2OXbaECGIY2G1WKAWdEk4uI5tBWxFSntrsgQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=astolfo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798259660; d=astolfo.dev;
+ mf=PGdpdEBhc3RvbGZvLmRldj4=;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm1:rsa-sha256:ob3oJ6eopQ6S5aeImFZ1l7IZGO+JmvrWhE3nxsRkt6LC/74
+ 8QRkCXmipQcMmqCJhhcCcmTd4NzTihGuWbPSV4ZWHIYc7oO0LZBspei5xfUeusfh
+ 4jhCQhXq2Z2uQu1Vr3ybLb+OOuf9m0aPRBn+Na1saKlH34CCjFPgFg+Vu+PqGziI
+ mIBf8s6AidfFC+x7kRPvQvJHbjOmn3EDC+aoV4b7/JJhofDzcXqvb4j03oIOM0B/
+ GsoQevO0IWBWbEFjdQzFHrLHiBDt9Tx2Tfc9O/1PjU+0D6Z+PtMfU7AyMTVKoje+
+ lnGT3+rpPZzsEU1EVec4XDeUAPega/IcigfDnew==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=10;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,message-id,mime-version,subject,to;
+Message-Instance: m=1;
+ h=sha256:LdUIfg/zJYurY/3fmZPXP9VSD/hI3pCpQAuXpAzKflI=:kLg4JhBTHRPlQRt5MLejVzBLyDe+LmvoRciG0TaS1CI=;
+X-ME-Sender: <xms:y0Mva9TidPY6voMVUH5iDyJxlf8FiMuLdvsYU5Vel4lbw5RPlCqDaA>
+ <xme:y0MvaxngjcKOyo47DnA97JfbQWNOb6Okv96yWp60GrvblgFeyR58ZBoUPn2hTIa2L
+ 2YHznX9wTz2-sQOzVVUW9EfQvgQUoACBpRlIx0ZvhJVJrFCl7NhSFAW>
+X-ME-Proxy-Cause: dmFkZTFNrTLJIJAHKwaQ2TUS8NYJFdBuNDq1G7mU5qliYJkaMysTmLDod3eTmyiKAFzK8y
+ nvOtV4Hg+ocFWwt9SQFgjk4IVRkqu/XvtZUhExFOS0I8V7l4U3Pf6qxnhgPXPLBGKOf880
+ kSUtus7iClaazfrYPvlZKOFu0fwBACYLWoAiddsOmh6WN7YLdUlTRmyQWlbuxeqh5Du5xY
+ NLZuQdpBLG8mOYVjv2h0G4uKv3yRW4nyCs4tEfRuxv7+tcm2w2E2IbmqG6Oeh+efAabaut
+ iH+e8r0GtuPCRLHXqLRRivH+3jfBfSt10/NlWldxjs8sN/pXHElF7bdX4rkOvRgQNZ2QdV
+ yUzV96zGBpaI7szLoMp1uM1gczSIpwO0G/J5ABRm37kQ//MQ1tP1lqbwt5xhBwoIfOx2IW
+ 7X0T/V+XV4K+mWWJaUZsFZVb5CaNcQgHE6HVR7mzygKoHyo4dP+dydkDzkUMbKzP9acgxp
+ B4UWO6x0Q1ADo8zNlkDIy2aQplENNr9ftJ5UN7IAB0aCKAtBqa2BPnLzXxOLHstRTS6uid
+ BOkPsVVlq+pSza4Wf+NUv+p89OqCGqTPIwzfqrcczs9gaQHE7V2WqHpY3syimiDtS8DmmS
+ fUvEqkzqfiKiAT0PCHVJAScfZ5FulvYHcAfJtk0vqmhlfZUnP0KQLSUubZZg
+X-ME-Proxy: <xmx:y0Mva02wwJFiHwGblirbtnF89yJoPOv_jMak3XXfcQdu9DMRkuJ2FA>
+ <xmx:y0Mva3RP3jxr5GneVgw0pIiHyQz-ihaOmU2cjL5zdiJ6Hqs9c5AzUQ>
+ <xmx:y0Mva4fOdAajcdZAbb5Ba5S1AaA3AqXixEsci37lDpxT5uP9tDfHmQ>
+ <xmx:y0Mva4e_NYrNf1h2pvP9EqA5xlkhfdo8HO8KJ_C5s69BZxMtXysS_g>
+ <xmx:zEMva8Da9CqivjEG5SB7CShwBG_OnmULTd6PZRNHWISwVhlfHj3tpN3n>
+Feedback-ID: i353e4863:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+ id 6E46CC40071; Fri, 25 Dec 2026 23:34:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TERRACE-SPAMMARK: NOT spam-marked.                              
- (by Terrace)                                            
-X-TERRACE-PEERIP: 121.143.20.106
-X-TERRACE-SID: 1798372399.14956.139954970900224.mailmtx2
-X-TERRACE-CLASSID: Terrace Spam system                                      
+Date: Fri, 25 Dec 2026 23:33:05 -0500
+From: Astolfo <git@astolfo.dev>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, vbabka@kernel.org, hannes@cmpxchg.org,
+ nat@pixelcluster.dev, arunpravin.paneerselvam@amd.com, corbet@lwn.net,
+ dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+Subject: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -59,161 +114,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vkms_init() registers the configfs subsystem first, and then creates
-the default device. When vkms_config_default_create() or vkms_create()
-fails, vkms_init() returns the error without unregistering configfs.
-The failed load frees the module, but vkms_subsys in that freed memory
-stays linked in the configfs subsystem list.
+When a GPU workload releases its buffers, TTM can keep the backing
+pages in a pool for reuse. The pool shrinker can return these pages
+to the page allocator under memory pressure.
 
-I hit this when I tested the error paths with fault injection (failslab
-with the stack filter, to make vkms_create() fail with -ENOMEM). After
-the failed load, there are two problems:
+The kernel reports these pages as GPUReclaim in /proc/meminfo. They
+are outside both the file LRUs and KReclaimable, so si_mem_available()
+misses them. On systems with integrated graphics, the pool can hold a
+substantial fraction of system RAM.
 
-1) Loading vkms again gives a list corruption warning, and the load
-   fails with -EBUSY:
+Include NR_GPU_RECLAIM in the reclaimable kernel memory estimate
+before applying the existing low-watermark discount. This leaves
+GPUActive out of the estimate and keeps the reclaim policy unchanged.
+Update the description of MemAvailable in the proc documentation.
 
-  list_add corruption. prev->next should be next (ffffffffb9f7a1d0), but was ffffffffc0a6e0c0. (prev=ffffffffc0a6e0c0).
-  WARNING: lib/list_debug.c:32 at __list_add_valid_or_report+0x14b/0x1d0, CPU#2: insmod/1112
-  Call Trace:
-   link_group+0xb3/0x2d0
-   configfs_register_subsystem+0xc8/0x530
-   vkms_configfs_register+0x39/0x50 [vkms]
-   vkms_init+0x16/0xff0 [vkms]
-   do_one_initcall+0xc6/0x560
-   do_init_module+0x30b/0x940
-   load_module+0x5e9f/0x7f90
+This change depends on fixing TTM's DMA pool accounting first. Stale
+GPUReclaim charges could otherwise inflate the estimate.
 
-2) mkdir in the stale /sys/kernel/config/vkms accesses the freed module
-   memory and gives an oops (needs root):
+Codex helped investigate the discrepancy, wrote the reproducer and
+drafted the patch, changelog and validation harness.
 
-  BUG: unable to handle page fault for address: fffffbfff815ac17
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:kasan_check_range+0x194/0x200
-  Call Trace:
-   __kasan_check_write+0x14/0x30
-   config_item_get+0x26/0x70
-   configfs_mkdir+0x283/0xf30
-   vfs_mkdir+0x2ae/0x730
-   filename_mkdirat+0x3ee/0x5f0
-   __x64_sys_mkdir+0x6c/0xa0
-
-Unregistering configfs on these error paths is not enough. Once configfs
-is registered, userspace can create a device with mkdir while
-vkms_init() is still running. configfs_mkdir() takes two references on
-the module, and configfs_unregister_subsystem() does not remove the
-device: it prints "Tried to unregister non-empty subsystem!" and
-detaches the subsystem with the device still in it. The device can then
-no longer be removed with rmdir. The failed load frees the module
-anyway, so the device points into freed memory. With the pending module
-patch that waits for these references [1], insmod never returns instead.
-
-So register configfs after the default device is created, and destroy
-the default device if the registration fails. With create_default_dev=0,
-only configfs is registered, as before.
-
-This can also happen without fault injection, when an LSM denies the
-sysfs node of the default device in security_kernfs_init_security().
-
-[1] https://lore.kernel.org/all/20261207114202.3068-1-mjambigi@linux.ibm.com/
-
-Fixes: 13fc9b9745cc ("drm/vkms: Add and remove VKMS instances via configfs")
-Cc: José Expósito <jose.exposito89@gmail.com>
-Signed-off-by: Hwangyu Choi <asdsxc@nate.com>
+Link: https://lore.kernel.org/r/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me
+Signed-off-by: Astolfo <git@astolfo.dev>
 ---
-v2:
-- Fail the load again, and register configfs last instead (Oarora)
-- New subject, v1 was "Don't fail the module load if the default
-  device fails"
-- v1: https://lore.kernel.org/all/20261227043219.1238-1-asdsxc@nate.com/
+I observed that reported memory usage remained high after a local
+LLM inference process exited. On inspecting /proc/meminfo, I found
+that GPUReclaim accounted for much of the apparent usage.
 
-I found this with Claude Code (Claude Opus 5.5) while it ran fault
-injection tests for me in a QEMU VM. It also wrote most of the patch,
-the commit message and the tests. I picked the approach, checked the
-code and the logs, and I am responsible for this patch.
+To test whether applications could use those pages, I filled and
+released Vulkan buffers on an Intel Arc B390 running Fedora's
+unmodified 7.3.11-300.fc45.x86_64 kernel. After three seconds, I
+began allocating anonymous memory in increments, touching each page
+and retaining all allocations until the end of the test. I did not
+invoke drop_caches.
 
-Tested on x86_64 QEMU, drm-misc-next 5eb3613c6c87 (one build with
-KASAN, UBSAN and kmemleak, one build with [1] and without KASAN):
-- failslab in drm_sysfs_minor_alloc(), configfs_register_subsystem()
-  and drm_sysfs_connector_add(): the load fails, nothing is left in
-  configfs, sysfs or /dev/dri, and the next load works.
-- mkdir loop on /sys/kernel/config/vkms during failed loads: only
-  -ENOENT, no oops. Unregistering configfs on the error paths fails
-  this test, details in my reply to v1.
-- card held open during a failed load, with [1]: insmod waits until
-  it is closed, no oops.
-- The WARNING in drm_mode_object_unregister() when drm_dev_register()
-  fails is old, it also happens without this patch. So does the UBSAN
-  invalid-load in drm_connector_cleanup() on a normal rmmod (the
-  hdmi/writeback union).
+The following measurements are in MiB, rounded down.
 
-Louis: Sashiko said the vkms_init() error paths need rcu_barrier()
-with your v8 15/42 [2]. In v1 I said only vkms_exit() needs it, but
-with v2 the load fails again, so the error paths need it too. Sorry
-for the confusion.
+  Stage                      MemAvailable  GPUActive  GPUReclaim
+  Before GPU allocation             26347        947          50
+  GPU buffers filled                13020      14273          21
+  GPU buffers released              13069        933       13347
+  21504 MiB of CPU memory held       4897        696           0
+  CPU memory released               26441        483          23
 
-[1] https://lore.kernel.org/all/20261207114202.3068-1-mjambigi@linux.ibm.com/
-[2] https://lore.kernel.org/all/20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com/
+The process touched more memory than MemAvailable reported just
+after the GPU buffers were freed. Sampled swap usage stayed below
+1 MiB. A safety stop ended the run before the planned allocation
+target, by which point GPUReclaim had fallen below 1 MiB.
 
- drivers/gpu/drm/vkms/vkms_drv.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+Is there a particular reason why NR_GPU_RECLAIM is currently
+excluded from si_mem_available()? Are there any concerns with
+including it alongside other reclaimable kernel memory?
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index f851cef..dcee3d4 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -222,12 +222,8 @@ static int __init vkms_init(void)
- 	int ret;
- 	struct vkms_config *config;
+Please keep me on Cc, as I am not subscribed to the lists.
+
+Thank you for your consideration.
+
+Best regards,
+Astolfo
+
+ Documentation/filesystems/proc.rst | 4 ++--
+ mm/show_mem.c                      | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+index 7d5d3763d..06182ef28 100644
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -1130,8 +1130,8 @@ MemFree
+ MemAvailable
+               An estimate of how much memory is available for starting new
+               applications, without swapping. Calculated from MemFree,
+-              SReclaimable, the size of the file LRU lists, and the low
+-              watermarks in each zone.
++              KReclaimable, GPUReclaim, the size of the file LRU lists,
++              and the low watermarks in each zone.
+               The estimate takes into account that the system needs some
+               page cache to function well, and that not all reclaimable
+               slab will be reclaimable, due to items being in use. The
+diff --git a/mm/show_mem.c b/mm/show_mem.c
+index ae85ff955..98239387a 100644
+--- a/mm/show_mem.c
++++ b/mm/show_mem.c
+@@ -64,7 +64,8 @@ long si_mem_available(void)
+ 	 * low watermark.
+ 	 */
+ 	reclaimable = global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
+-		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE);
++		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE) +
++		global_node_page_state(NR_GPU_RECLAIM);
+ 	reclaimable -= min(reclaimable / 2, wmark_low);
+ 	available += reclaimable;
  
--	ret = vkms_configfs_register();
--	if (ret)
--		return ret;
--
- 	if (!create_default_dev)
--		return 0;
-+		return vkms_configfs_register();
- 
- 	config = vkms_config_default_create(enable_cursor, enable_writeback,
- 					    enable_overlay, enable_plane_pipeline);
-@@ -235,14 +231,27 @@ static int __init vkms_init(void)
- 		return PTR_ERR(config);
- 
- 	ret = vkms_create(config);
--	if (ret) {
--		vkms_config_destroy(config);
--		return ret;
--	}
-+	if (ret)
-+		goto out_config;
-+
-+	/*
-+	 * Register configfs last. Once it is registered, userspace can create
-+	 * devices that hold module references, and a failed init cannot
-+	 * remove them.
-+	 */
-+	ret = vkms_configfs_register();
-+	if (ret)
-+		goto out_destroy;
- 
- 	default_config = config;
- 
- 	return 0;
-+
-+out_destroy:
-+	vkms_destroy(config);
-+out_config:
-+	vkms_config_destroy(config);
-+	return ret;
- }
- 
- void vkms_destroy(struct vkms_config *config)
 
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: 57400b0d37cb4c4e455b89a9631d79f5b0e9a9da
+-- 
+2.98.0
