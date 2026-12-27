@@ -2,89 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB09606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4A6606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATOo3Z2o
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDdw+9FP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3B37B10E474;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EEA189A60;
 	Sun, 27 Dec 2026 17:52:28 +0000 (UTC)
-Received: from mail-lr2-f5.google.com (mail-lr2-f5.google.com [74.125.230.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 53B8310E161
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:29:19 +0000 (UTC)
-Received: by mail-lr2-f5.google.com with SMTP id
- 38308e7fff4ca-3c4508b700fso4568941fa.0
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:29:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798381757; cv=none;
- d=google.com; s=arc-20260327;
- b=sUZRfe8SBuQBLrIYpH/6EYO8ZmdLU1/sd/nu1pmlxUzuLluDG/SeQzI7oadk5kSbb8
- IRhdG1laM+l2KPH9DAH9ZiIcK5SfzF/9LVPR7JF/H+YpC3xbDn/wOgRmWdWgO0nwA38d
- E+kCSBTHvgUAi4dc0cyU1FuJ+yfMvmv1nqA9hjR/NsqBqTLmJ85QnD1ITZSeEAm5KeYF
- 6gpzjh3pl1agUUn6Ya8wMiaMHBBfh6Jtq5ccs/abnNvZqBatmjVYXhKv20XTzgQlpB5Z
- ufr4nW6fDX6xyGYNs+DzYEapyHuK3AFIRGjDjFRMNi6W1mZhprDiiiPDUh6KED2JmLkv
- enWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=OcyR1t8j0zFiAdAjjyvVnZ8HzugccHNnWTVz+IhQop0=;
- fh=EkteyZgnFvk3F4jZawpNPlvBBc3YIvHOUB7KI2KHzOs=;
- b=RWXF6yBXdia4nMp+yLNhhEvEkoZUptF2+8tJ9NXXnmm22MiNBPXZWSsQS0KFWl9tJn
- utBoFQQyllO35VGDYqEgxvOFCG4ASjK8mc166g8o1wsTHtVL0faiJkFVGdSCZBwKX/+V
- HgSSYIW2EcnCPrblIBgU6rumTz6UH+vCjLVDyeWDaf4fSv9/PkTae9qBuHnBpPC+ivf6
- YQTHDwHvb8wLDFwBqRhRnFvLky5TIRZuxks1naUF5ZncqlTIc0tCEGOFxZxVkJVWEmwv
- HV+WLS5kk0gPwbAJlgwS8Tkl4L939JOFFil2PtlXxJKh/xLFK+jiGOu926J3vYBtjtbU
- BIcQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9104510E00E
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 12:54:41 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-38abd922fc3so6998781eec.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 04:54:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798381757; x=1798986557; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OcyR1t8j0zFiAdAjjyvVnZ8HzugccHNnWTVz+IhQop0=;
- b=ATOo3Z2oRSON3gkUV+RNmzs4630xUkEXc9AyPi1JXJsV8gkf0JGbCYosGUxADkqxOB
- xUgxylpcgzr+yhnTHxgZTprqcagjPMNaJL2cZRRaArxI96qzMvraxAl1X4JrFUqQNJC2
- WGgFX9IR6i56b9i2y2wA/V8Ru+NNlwNKUWw0Uhy5Il21H8doCkYrmBoCvr4/aCRPg8Wq
- FAyWJ845pjdFotOzfp8UuvDsY5ByBkyPCmP3XsVcWtM7TbqFbjZtIH7ad5OqBIl8h2u9
- gwLWgnYI9PIBtcl4rrKFjHVdoNUkmrkHoHuwR9cuy133sPRxJ8SPTY+i1bznrsudVLxT
- Cf0w==
+ d=gmail.com; s=20260707; t=1798376081; x=1798980881; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
+ b=vDdw+9FPQt0GTrwHp9BloNPeefzogQWWtbol1ZxnnCK0Lg8fYgpDLNVGKC5bzcQgt/
+ FCg1VGLpq6Fz/o+I6crOwPCNe4kKpO7oihgO5C1kZ0dzi8/AN7mstV/iIhP3DV8VH9K6
+ 59M0jxyyGxz1ocaFordE81raknSE090T18z3RLZw+Qk03f/qxNRhr9KjnUferfNeivz4
+ TTQAyb6kAInfUm4VlMG7GMgkRnx6jEXmjN76p+ljMegb6LsrVUYBh3Qr6qNxJdd2sVYD
+ GqAjyVyI4/eQcRaDs3E/rx1lhp8xVbe2oJyS5rW9/T7vpfuF0tIY9658CItGC54SM0HP
+ olaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798381757; x=1798986557;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=OcyR1t8j0zFiAdAjjyvVnZ8HzugccHNnWTVz+IhQop0=;
- b=Ew07iOZv156uLt4pQ13jVdYLa0ZEVGM3f05OniUuL+y/1+qjE7jfmUXKso1MXpQbuf
- JCtpOnzZrL61yuAF5+ucZGclO+0ekJ505gtHdTN06D9trA0Qlt+cFhC8VhZhLMSSVz0f
- 2NiMsza8EenzUVCz/2HiO2Q99Y4lSoOnoHejizBtnPZIGAo01ydvCSOBsZ9NbM5PX7Dp
- LTkovEev4xSpgfuv9YhbtjlCFL17tnFvKXUWuBGG5coIRcZJhyZ1rtsyzT5U6IWOfrGC
- ryaHteijbDpDiKqK7FuIicrMnOgjMp606VPjzgPQCL7RzPFGjig6Mn/D8e+S18WYyxfK
- qEqA==
+ d=1e100.net; s=20260707; t=1798376081; x=1798980881;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
+ b=afVElCd1nyJYE3SaOfu9yBR/j34ovBKYXSV+fHyh4Ucw3QgUjDnfuVHNW/XIc0ZoBg
+ lwCUk9II1usYOMQPW3fCXU/wiuljw7ztIHpvp0DH1iNlkiYS5MBRU80tG6/cB2CMCKDY
+ JlpeiqxP8HtNi6MH02A/ICbxzTpNxjKl5m3VYrLz6m9dB+Rqc6bHlIehjPJevsQ6XVGy
+ 2xRK0kQZ9joKAmgpkE0tlljGB1fggvObZpcpDWTdVkMJqzaSt0ppslsp9HIqI/+Ex0F6
+ h2iz1qv+Yj1t7n0HlmJ7qXPRlb+oxOZc05mupKLvQd3IOp+aM/ahog/5jekXP3qThSN3
+ ngeA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFaaQBstLmfboGfHcH6qCCsSGkmqKLRXwTIUgcvVJHhRQRZUlN1VLU/2rWar7rNfNaiV0IzUhV5FCY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHBJ+2sFlqI1VWI1Egt8D/707qZ3zmRnmwI6eepHMZ7RC5Pj3OQ
- MRQymHE3PbPrJErHfXE7fI1Lj0unboh+uA2hGg0qcKbgiJhX9yuvcDeIVzog1oHz/0wU5/KrKSn
- dabZvN7OqJ6TNCigP+kswNrxgzjw3eUo=
-X-Gm-Gg: AZFdTZeKkrsBRcLgDsQbQpXM5yCLwkwG7dVmVNBk0iZ2+cpPad+G7p7WNaM6YZFRhh0
- l0t12h9OokcLM7BlGVu5SuajVHQ7SvirxpoQuYTzdXtTxvONG2b2QkgFHs9NeQw+Lmt5fFyATb1
- Y8zfNT1sqW6W4qDihMo+Lb0vAaTAVOBtIFSqQz3Bp58Tazq5CSb4EJLlA1XJCgCs6Vt/8kU77Xu
- RGrpihIEXQxLqiXs+7SsQx0SbdKRLrMsB+6F1tm1ohu7lyqBD6LJYLUlsc3wmB54k4Kr7cNDFzj
- hJqB336tqP8QKWDYwYSdeXCJFAPu5iojLrEEjWeoSxdK32tL3LP1kALff7CpaEy4vciOcaWYhQ4
- b//5IQ44xUYHDv824xX7Q40aVh73RAQCQyZ3htdUAlZ0G1qQg5qLymVa9nwJLqYszBvY8aVej+n
- wV6hjZnM1GsF/eOFjPl4SirjKOdAJ7F8eldFy989yLChnWf232/x8rqN9Ctp564dz153cDYKLh+
- NRqjS0ctuLl1Hoycb8=
-X-Received: by 2002:a05:6512:132a:b0:5c5:debe:295 with SMTP id
- 2adb3069b0e04-5c5debe05efmr1512733e87.16.1798381756978; Sun, 27 Dec 2026
- 06:29:16 -0800 (PST)
+ AL+hErFTlw6sx26cCOSyL0KMyMRdhgRl/u3WUZ7jAWjXn8nd0PCApIBSIf5EZzmzrXBS6c/1bMfAPieoWqs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEdUlKE0baTpL80y+Pszx17s7Ky3IYF0kR5SnKB4YJZttUS5dpP
+ rfn2EiPGwt9gfTtbJfrzgjnjA8hfG0S7lIHVMbqfbnF2HR8OWEzyx1d+
+X-Gm-Gg: AZFdTZdsw5uwdxZEgJoIU5hYZwq/iTsDuwX1v5B96aexpwCnAJl78lPuCsyzE6zSsUs
+ sit0Bctrj0jlHiJuVy/5u8lhLT5U2PI6sV9CPNND7RJrQzliz3mVDr3ufaSutXkfWTE/ZAqcmGJ
+ GarvTg9euO4xt6mDq3FXqF/UgK1cuFvz+kKU3WYUjOswlXO+yUnGvQzahsYXxxuH+XOKKbHjUh2
+ VCPTIZj5VvYoaTFqApwx2KJdQSzkL77KzzEULIXmGtX5Iv3t2plMceR9O3ubKjzuVhkZgTEDvvw
+ trVeYJBBNSBLLrCsmDZZqarJ/aVHJHloSoP4Pe35kjPnXiJe2MmU3I518Y83tomWOKaEzbQvsEm
+ QO9j3kxumhRed4tBR9vX0IsYiW0F9kSnuaM5uXuDSeiPc9upnvN82/ft4IUalFVxqdZLqt7SNuz
+ w3/46MBbkI7D5zHfKz9tFUFbfmvTdV2sC7JqB2ul8FuE/dOHgZZpClLe47jnKO6MSxTqTYxT3mq
+ h6TWrsvo8VOfdl95oZuPdZ4c1f9no03MPULWBXLPVIGr8PuWWNftdM39s7B/4Mdwsis7aV1iFa5
+ gnBM/BB9+LkHcu7x2jabJ2kT+WgpD+xV3VOAaaNNY9I7/GSkggR/lzBV6zgKOSozUrsA+Je0X3P
+ 0SbKruB2IQ3wLDyrGHGZIh4xf21BbzDuBGl5RbC8VD8gNe1ZQO4qc5y8PfPRD42MAk65P/0+qn1
+ scEqj+RpN6XzYxeimudezJsSFg+XaFnfA=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2963:b845 with SMTP id
+ 5a478bee46e88-38d2963bdafmr8295158eec.31.1798376080535; 
+ Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+Received: from rahuls-x2elite ([117.250.205.36])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Douglas Anderson <dianders@chromium.org>,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] arm64: dts: qcom: Add HP OmniBook 5 16
+Date: Sun, 27 Dec 2026 18:24:28 +0530
+Message-ID: <20261227125433.396-1-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Yash Dodia <yashdodia.work@gmail.com>
-Date: Sun, 27 Dec 2026 19:59:04 +0530
-X-Gm-Features: Aa3M54p1tLnXLm5wIuao48axnl_iMhD9bVIpMrb3zypoFPp_4Xlwt-hkYF_S7Do
-Message-ID: <CAMB3tSm_CWkPYEh143Nd0KvVSw=TjYCGSOwib6-YNp84b-VdDw@mail.gmail.com>
-Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
-To: andy@kernel.org, gregkh@linuxfoundation.org
-Cc: linux-staging@lists.linux.dev, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:52:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,46 +95,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Resending as plain text. The first attempt was rejected by
-linux-staging and linux-fbdev for containing HTML.
+This adds the HP OmniBook 5 Laptop 16-bf1xxx, a 16" laptop with the
+Snapdragon X2 Elite X2E84100 (Mahua).
 
-fbtft_init_display_from_property() allocates count + 1 elements so
-that the pre-increment reads at the end of the init sequence stay in
-bounds. Only count elements are filled from the device property, so
-the extra sentinel element is uninitialized when it is read into val
-after the last command or delay entry.
+Tested on next-20261221 with [1] and [2]: it boots to the desktop with
+the panel, GPU, keyboard, touchpad, lid switch, battery, Wi-Fi, NVMe,
+camera, speakers and microphones, and with USB storage on the USB-A
+port and behind a hub on both USB-C ports. Touch input, plugging the
+charger and suspend (s2idle) were tested on a 7.4-based Qualcomm
+integration kernel with the same nodes for these parts, not on linux-next.
+The version that ran on linux-next still had wakeup-event-action on the
+lid switch and qcom,uefi-rtc-info on the RTC; both are gone since.
 
-Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
-zero, which is neither a command nor a delay marker, and the loops
-terminate on the index check without consuming uninitialized memory.
+Runtime dependencies, none of them needed to build:
+- The panel runs at 2 lanes and 2.7 Gb/s and stays dark without the eDP
+  PHY update [1].
+- Lid events need the PDC mapping fix [2].
+- DisplayPort over USB-C needs the DP PHY series [3]. Without it the link
+  trains, but the monitor shows no picture. I have not tested linux-next
+  with it.
 
-Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
+Known problem: on linux-next, a full-speed USB device plugged directly
+into a port does not enumerate. It works behind a hub, and directly on the
+integration kernel, so this looks like the PHY or repeater drivers and
+not the device tree.
 
-Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
-Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
----
- drivers/staging/fbtft/fbtft-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Not described yet: the embedded controller (driver under review [4]),
+Bluetooth, the headset jack and the video codec. The RTC is described, but
+HP's firmware provides no variable for its offset, so it does not keep the
+time.
 
-diff --git a/drivers/staging/fbtft/fbtft-core.c
-b/drivers/staging/fbtft/fbtft-core.c
-index c69ba12d4..d0281168f 100644
---- a/drivers/staging/fbtft/fbtft-core.c
-+++ b/drivers/staging/fbtft/fbtft-core.c
-@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct
-fbtft_par *par)
-  if (count == 0)
-   return -EINVAL;
+The panel binding in patch 3 is for the display maintainers.
 
-- values = kmalloc_objs(*values, count + 1);
-+ values = kzalloc_objs(*values, count + 1);
-  if (!values)
-   return -ENOMEM;
+This series was written with the help of an AI coding assistant,
+from the laptop's ACPI tables and Windows drivers. I reviewed it and
+tested it on the laptop.
+
+[1] https://lore.kernel.org/r/20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com
+[2] https://lore.kernel.org/r/20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com
+[3] https://lore.kernel.org/r/20261217-glymur-phy-v3-v9-0-d3562462dfc1@oss.qualcomm.com
+[4] https://lore.kernel.org/r/20261216215233.1962-1-theflyingrahul@gmail.com
+
+Rahul Pon (4):
+  dt-bindings: arm: qcom: Add HP OmniBook 5 16
+  firmware: qcom: scm: Allow QSEECOM on HP OmniBook 5 16
+  dt-bindings: display: panel: samsung,atna33xc20: Document ATNA60KJ02
+  arm64: dts: qcom: Add HP OmniBook 5 16
+
+ .../devicetree/bindings/arm/qcom.yaml         |   1 +
+ .../display/panel/samsung,atna33xc20.yaml     |   2 +
+ arch/arm64/boot/dts/qcom/Makefile             |   1 +
+ .../dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts   | 609 ++++++++++++++++++
+ drivers/firmware/qcom/qcom_scm.c              |   1 +
+ 5 files changed, 614 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+prerequisite-patch-id: ece1045d15b14976b5969e11fca4b4d0d15b95e0
+prerequisite-patch-id: 52091e5667909d30bd861a83f75782cf8fbb4ef6
+prerequisite-patch-id: aad106ef5434bb75f4489379406f735c7399880c
+-- 
+2.53.0
+
