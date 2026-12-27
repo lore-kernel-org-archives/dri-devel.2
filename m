@@ -2,87 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055FB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6375606A31A
 	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BVRCinoU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVDB4juy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE26F10EA63;
-	Sun, 27 Dec 2026 17:19:58 +0000 (UTC)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC13810E1DC
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 17:05:16 +0000 (UTC)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f5a104417eso31444145ad.0
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:05:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D08F10EA6A;
+	Sun, 27 Dec 2026 17:19:59 +0000 (UTC)
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6199510E23C
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 10:25:09 +0000 (UTC)
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bdc46187d0so30690585e9.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 02:25:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798218316; x=1798823116; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798367108; x=1798971908; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
- b=BVRCinoUAXlWsLg3XjRgvD8lYysMl6skEsprjKZQwD+J5RuAvvZ9NgY0+JZJ8vU3lJ
- b1+34gHtehZqo3jxUGVv8Hc6UcPGpnOiMrcVWh35/sk9yC5WZqbI/DY01Wut8QTSw9+j
- seH2Q4/gJlWlBMNMDOqwlh4ZylYHh+OFQrV5A38As975Pte4JSmQ7JneQPEgBqStSQiG
- RUbOGUDYqpASAzp8n/6yhI4dP+fVWb72YeQcG4u0th3u4pOaxPj+3stC33ZvrrnRiVrm
- fsAbcrBuRpaD1rcAGwkl9Svh6jZC2RZziNXpXqSVwCQKQqjVlj2yltXTFlkPu4n6xCpn
- RSLg==
+ bh=QcZeOym1XIcpMnKzeVzrkLq1n7+L+L00YMkAGwl/eMo=;
+ b=NVDB4juyNLFvKhWjKe7Tfyj2UyGt8STJjdqBbwBz12wsplHSR7RSpxNVUQh/JezEVt
+ cIOXtkL6qjrITe5Qo1SuFWlh/imrSs8t2+XkG2UxQPbmVGSWqHYspHf4+xhjCpzQUMdG
+ K/w659G0HJmkF/K5YDjylOn8i91Bx7L/sar/cAeV9+dT5vlhXvaUuFXzPAj4dPCVYsc1
+ NjMRAlmRYetcSvtOkVKeAvMyPGviRUZ+w6z8ghvPk7iJUr7j233qCqiJDo994i8pCBgu
+ mHL5iZF+vromQwB/ggSF/+sMuys9Aoe7N7LNRKKhKOrczBtMmTwAzGWc2SdxNhS8GJLZ
+ NSrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798218316; x=1798823116;
+ d=1e100.net; s=20260707; t=1798367108; x=1798971908;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
- b=1PkAFIteRc0CiHEqgvToIH59k+URzEVOtSHPAp5R8FYLNKgBTE42bOBmgekFDYDpVg
- 7YNDvBYg1mroXBkTJ/YNvOXKU3bK3iRuvdBCC/XN58P9yfDyCCQUHOqZNQ0PuSYWRWKG
- jDxMGvS9l9i7J4bRuy+WBA2LQ508vybAJzZITSkyM3GEUfTPxbDyNiGlaly7is+Ev6QK
- b3N5ZZW+DowcJ4KWlpeP1LN+S/u0H5W/Ehq5VoJx9znJxsjp3Rot06xvH9LrFSaBV2hf
- kuR3hgi5LkUC5Sp8ViFYbUCh+Ahm3YZusG+xfVP5XI+wwyStHTpWIbJ3CP0CdD3rEXWo
- HmgQ==
+ bh=QcZeOym1XIcpMnKzeVzrkLq1n7+L+L00YMkAGwl/eMo=;
+ b=k9+WUNyKyERWHbDA08aoazXoVDj75OEaHhIt9/lAM3ejX48ff3EE3/6KbxUxKEc8Af
+ 8eSmOfDPRmddBls9hKFIX1rdF2RzIO0iM1SoNoYjcMu0vcZHeUPJc/LAsSJvvkwRAMs4
+ K+3Y3jaJhRfWylrEqaZkBVpCq4lk+n4rJR/PB/3nAeucohEdztfqxeHmJnoDijYL8Vzz
+ 0KdqlyAruxs/Ov4Vkq44uxsUjEyDH8urAwxaZAMNk20k41D6zNyUOaZfmhY1WmrnPT5C
+ lrOYFRT4P+FgsQred9JxJaVmRvVP9PoRMEZJTMt/XWrkSTFnrPjN/RLPWFJFEkCMXHi6
+ Gi6A==
 X-Forwarded-Encrypted: i=1;
- AL+hErEzpzeRxgzW+ocIWfKzHwdx+dMzcZY8tCMyrwjOSHNGRHziOj97y9IdLa7R1wufz1lIfI3wCPHkRa8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH9BvD2Hyu4uIGti+IBDbrVM3KLUZoZ4ekjpQUpWzdiqTsMM3VO
- Cdc1+KBBkIy72If+GufdXVBnKqN5BDIAqpzz6JQGytKYLUxmNn1gdEUl
-X-Gm-Gg: AZFdTZeH2a7/LZ1qPU9zc3OETtkAK/0q/QuAAVzEpJ5uyDxZvrWyNjRVt0OtJ6PZWSo
- FAPVgbrqoetO0ymia+Ra4vGz1TbMp7TVFOUyYnxfvTZuBE1dRwQaexTdgre3sL84aPEiWurq6ju
- LLBwu+OYfC25d/3f0wguqmp7I7Lo9UFkS2GL8A3ihyQpCyh71DEdQFytloRpmmZMgTK6bi5H5jZ
- +wo4/1tLAVx92ZBrRl2+AbRXp51ARZnek6U49urwQkCjkttAw1NDZVHuBc+WT35GkHZotTswOfc
- Zrqp5tSGU/pfRZ8v3iJETjLhi78oMBAy2fAZNU5rIqCz40a7WoEsMed3ALvs6kderu0P1+A/itJ
- jZNaqkt2yVAwEYvFQ74MtY26YV8tCDQN9m8V2wbmKV+kPRnAd0Q0muUbcYAExyWqtkvrCk+6VQ5
- Ry0ZGWVvacmh2tHLG/niYfWppML3LgEr8hv41iz4TozGOXSLvp3D3GVAgz9J9Uo0KzKW1HHC1k7
- KIYQSyRRvUbrWuAzuW8SSwqqUvKXcNHceBfgm7Sy474vx5q2EBssfeyJlFXjVGnPmftFWJN3SO7
- +Wo/OQSPeGXq50mJUeLHm6CSF4SNm2BcaTfcQRYs+6HEaVlDhllJ5htUcQNkHl/SO0cfJBEehjZ
- M21WO
-X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id
- d9443c01a7336-2f76588b4a2mr91109865ad.11.1798218316192; 
- Fri, 25 Dec 2026 09:05:16 -0800 (PST)
-Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
+ AL+hErHjnRvcEAaErCGe9nk1FJ6MdRWUa728qwoxbyqCgt/53W2xP9F7ypqVVhrweKJu8RrK6DDiLZnBoFM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGJQN8amK4duYku5Tbj+9DdHQyA2V+dpsn/S88q8cESjX+1q5Ti
+ 1feht75LEyzuMtwQ2Tvdb9fgnf+1KHngrXsiHh518paEHNsZbSU2YHQ/nD0KjA==
+X-Gm-Gg: AZFdTZfHPEfRBvW5ijk0YTKgXoyfB4ywJgIEajrtnLhgtvK0xm5mKGCJ6NvuMXCN4Co
+ hLpdF7QBSqgf0efDrr9ejxCgc69BIvcLd7k/Vu+48ItAhOrCGxu9H1LXnUnBhTRioO+i6jm76jK
+ RS4w7A3PFyXw7EPoR6XrGCi5ENgl85N146OjuPSyKGu9Ghhgh7BWsHl7BkZZIU/DqXyKe6BtvxH
+ QsGCwMJq5y3Zx/i7ao0Lx2Ovvzz95P8L8wqDQAe1+u6LX5076/+2BKTWVksR1B4/ijs0JzyxqFg
+ sicLuSB8TXxopqodhR7dJ/Vps/Mkm8rxZxcHhEwdf/KgtMT2/2OYN6DHNWVkBGJ3P6Abktx4fsp
+ pr2+Orbtq6I8Y73wv+l8s1GGTVJEsLHtL9mFjj2XAG/55+Yus8so+m6u3CRuFPAITXNlvjISJI/
+ SS6+XkiQgD/+pX7VzNpzotRXsr7aY+cZ65hrii8Wy9Yb6m/ICIFTMOVqZsjkLmGgPNcVVqhzTJd
+ yu6GH5RxYYxCHdMfrvFt4M5JQfZzLgQjGFH6WaQeLPyFS7QnLqzhFKyNffdxUo8dyngnFwCKIAo
+ lLy/l/RAXBzuRM5ONcC0oupkDkJHYz/Y8/ZWmA==
+X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id
+ 5b1f17b1804b1-4bdcf8b89fdmr280627225e9.29.1798367107604; 
+ Sun, 27 Dec 2026 02:25:07 -0800 (PST)
+Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f72aa4b2aesm113069465ad.36.2026.12.25.09.04.55
+ 5b1f17b1804b1-4bdae2e93f2sm632685115e9.5.2026.12.27.02.25.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:05:15 -0800 (PST)
-From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
- boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- lyude.paul@maintainer.cc, gregkh@linuxfoundation.org,
- abdiel.janulgue@gmail.com, christian.koenig@amd.com,
- igor.korotin@linux.dev, johan@kernel.org, liam@infradead.org,
- phasta@kernel.org, rafael@kernel.org, robin.murphy@arm.com,
- sumits@kernel.org, dri-devel@lists.freedesktop.org,
- driver-core@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH v2 2/2] rust: docs: pluralize rustdoc section headers
-Date: Fri, 25 Dec 2026 22:04:25 +0500
-Message-ID: <20261225170425.89314-2-mubashirrindbaloch@gmail.com>
+ Sun, 27 Dec 2026 02:25:07 -0800 (PST)
+From: George Karagounis <taterraster@gmail.com>
+X-Google-Original-From: George Karagounis <mail@taterr.org>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org
+Cc: mail@taterr.org
+Subject: [PATCH v2 1/2] drm/nouveau: Replace create_singlethread_workqueue
+ with alloc_ordered_workqueue
+Date: Sun, 27 Dec 2026 12:24:53 +0200
+Message-ID: <20261227102456.7865-2-mail@taterr.org>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
-References: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+In-Reply-To: <20261227102456.7865-1-mail@taterr.org>
+References: <20261227102456.7865-1-mail@taterr.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -98,121 +92,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the preferred plural section names `# Examples` and `# Invariants` in
-Rust kernel documentation.
+create_singlethread_workqueue() is deprecated. Replace it with
+alloc_ordered_workqueue() in nvkm_disp_new_().
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1110
-Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+create_singlethread_workqueue() passes WQ_MEM_RECLAIM, so keep it.
+disp->super.wq runs the display modeset supervisor handlers
+(nv50_disp_super(), gf119_disp_super(), gv100_disp_super()).
+nv50_disp_atomic_commit_core() waits for the core notifier, which
+hardware completes only after disp->super.work acknowledges the
+interrupt; out-fences are signalled afterwards in
+nv50_disp_atomic_commit_tail(). Reclaim or TTM eviction waiting on
+those fences must not starve this workqueue, so the rescuer is required.
+
+No functional change intended.
+
+Signed-off-by: George Karagounis <mail@taterr.org>
 ---
- rust/kernel/debugfs/file_ops.rs  | 2 +-
- rust/kernel/dma_buf/dma_fence.rs | 2 +-
- rust/kernel/i2c.rs               | 2 +-
- rust/kernel/io.rs                | 2 +-
- rust/kernel/page.rs              | 2 +-
- rust/kernel/sync/set_once.rs     | 2 +-
- rust/kernel/uaccess.rs           | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
-index 47acc48..7a863aa 100644
---- a/rust/kernel/debugfs/file_ops.rs
-+++ b/rust/kernel/debugfs/file_ops.rs
-@@ -20,7 +20,7 @@ use crate::{
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
+index d44c4316a578..9c1d5efb1f1c 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
+@@ -249,7 +249,7 @@ nvkm_disp_new_(const struct nvkm_disp_func *func, struct nvkm_device *device,
+ 	}
  
- use core::marker::PhantomData;
+ 	if (func->super) {
+-		disp->super.wq = create_singlethread_workqueue("nvkm-disp");
++		disp->super.wq = alloc_ordered_workqueue("nvkm-disp", WQ_MEM_RECLAIM);
+ 		if (!disp->super.wq)
+ 			return -ENOMEM;
  
--/// # Invariant
-+/// # Invariants
- ///
- /// `FileOps<T>` will always contain an `operations` which is safe to use for a file backed
- /// off an inode which has a pointer to a `T` in its private data that is safe to convert
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index d396355..9c1b6b2 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -275,7 +275,7 @@ impl<T> From<AllocError> for CallbackError<T> {
- ///
- /// When the fence signals, the callback will be invoked.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```rust
- /// use kernel::dma_buf::FenceCallback;
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b15e73b..047a98b 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -237,7 +237,7 @@ macro_rules! module_i2c_driver {
- ///
- /// Drivers must implement this trait in order to get a i2c driver registered.
- ///
--/// # Example
-+/// # Examples
- ///
- ///```
- /// # use kernel::{acpi, bindings, device::Core, i2c, of};
-diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-index 1dae2dc..fbf17e8 100644
---- a/rust/kernel/io.rs
-+++ b/rust/kernel/io.rs
-@@ -1232,7 +1232,7 @@ impl<'a, T: IoBase<'a>> Io<'a> for T {}
- 
- /// A view of memory-mapped I/O region.
- ///
--/// # Invariant
-+/// # Invariants
- ///
- /// `ptr` points to a valid and aligned memory-mapped I/O region for the duration lifetime `'a`.
- pub struct Mmio<'a, T: ?Sized> {
-diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
-index 1c0796e..ab1562c 100644
---- a/rust/kernel/page.rs
-+++ b/rust/kernel/page.rs
-@@ -70,7 +70,7 @@ pub const fn page_align(addr: usize) -> Option<usize> {
- /// This type provides a borrowed version of a [`Page`] that is owned by some other entity, e.g. a
- /// [`Vmalloc`] allocation such as [`VBox`].
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::{bindings, prelude::*};
-diff --git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs
-index 139cef0..7bb6796 100644
---- a/rust/kernel/sync/set_once.rs
-+++ b/rust/kernel/sync/set_once.rs
-@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell, mem::MaybeUninit};
- /// - `init == 2` if and only if `value` is initialized and valid for shared
- ///   access.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::sync::SetOnce;
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index 9c79309..e4b8267 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -559,7 +559,7 @@ impl UserSliceWriter {
-     /// Note: The memory may be concurrently modified by hardware (e.g., DMA). In such cases,
-     /// the copied data may be inconsistent, but this does not cause undefined behavior.
-     ///
--    /// # Example
-+    /// # Examples
-     ///
-     /// Copy the first 256 bytes of a DMA coherent allocation into a userspace buffer:
-     ///
 -- 
 2.98.0
 
