@@ -2,89 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FBE606A31F
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 06:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70F3606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 06:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I55EXAK7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpSsHt3C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33BA610E3D9;
-	Sun, 27 Dec 2026 06:00:17 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0E5010E308;
- Sun, 27 Dec 2026 06:00:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 492EF10E2EC;
+	Sun, 27 Dec 2026 06:02:16 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E58AF10E2EC;
+ Sun, 27 Dec 2026 06:02:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8054A43BEE;
- Sun, 27 Dec 2026 06:00:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0D6446018A;
+ Sun, 27 Dec 2026 06:02:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798351203;
- b=EwLnzjvylXn2gzfFuiR1tuBJKFuHJX+m5oMyiwgj77rJvJzabDVAwhXEzwjXs8W0hr+Q
- hXR4sVKBJ8RN9hseVjE0jNuCWjZPc/D1Q9bXAaNvyY+dIQ8Huo6pbX7T+JEq2GspPIlMU
- QwrXIhFOcCHsTbehTn+Jg4svyEBcdfxU2tgWTKbx7jIMSGdP1i3U9DgBOo0OKltrfUWfP
- Etviej2L4UyNHz1mI6VBR5j5skq3xpgf1Xt9FVjP+NYt/itOEmsCC3r/IBSR5ENwIv/HN
- bokjnVj0+fMSlmoGufBQakE8y+oFNQ3e6UyDxXPe4htSrZLzUNxiHRDqObZu0J1xlfw==
+ t=1798351328;
+ b=emHjB7zhUcfvYoXKD6VeqFaFy1VgXxNo1zwLZvenS00JIilCgiiXxe4MN0gJUlOOI5Wi
+ pp6SUt8FN2i6IhJNVSkECSURUYKWCmuSVRZjT6quuJYS7S7GiuoWIE8WHVDFflPw0ykBD
+ jSXkCx3jACjIXWQP4kXXOv4MLHBrT8EDL76NHtHW+ht/7sud5K+h2xVssKFMbmK0gPKsu
+ pPOiRjBDAizbPwp+JZfioSWMFgzGvjQho5TJuSwyllABpWMDqAOfHdYWU4AoNxMkDKu8b
+ l8jK+ZUxfwuXH8BY7MZvhcXRVY0uHgK4eyUj4+erO0zY2JMCFBWJzs2Q13/M0wkURkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798351203;
+ c=relaxed/relaxed; t=1798351328;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=XLWyKBGBtA+i/Nf2oszyhSUqSiF0fHZ3XltD9ZsTZM0=;
- b=zBj2uPr4lJWfu+OpROj8275axHZq9CxXqzTAey7O0+qJsArdwwbddatrv4f1IzLc1tEO
- FSbCEut81bChpEh0gqhtaCiw1f4hZJYSJMQkWWAm3I6BRSzlh04x7TsRPTKbyNrbplwVR
- fQACg79UvS6nTuVZpEj9zNSPW7SqZMu67PwjXQAycxw1nXmO2eznxONwVO0RElTWHC/mN
- LC8FiecMALqyvG4ZtxyjfEaO8lQZ90/gg6TKlLqBcni2WDUwwAdXJE4FiIp3VtjpULf8x
- QKOIVsXgLcZu4yI48sQsuNOH8/MKvmh1t/e8qYacw9cq0dipWub6ri6XLSdi7su+M1Q==
+ bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
+ b=bv4lh7DozSSZvHXl10B+7w7Y0+e61dJxebwY80pfMxooss+HHc+2Ie/0guWGcTqbpCaZ
+ pGLj76iQfb7hmXSkMA7mza/juJxHO1UP9nb85lyQ0pxhcLR6SDTWV+KpV6bc5LIlEPvP1
+ DIGc4QjIT/Xzu1rLU6QqPuP9GxZ6fwFT94xgaxu+mVhAeTigUtAZn2FSyM/Z4rePJ6rZc
+ vkGH7mNm9/LYAihvrOx7G40ydBHabhJf8uYNIv5Y/YowKJBcxR5HR4XGkfz1xy4v2Lhrl
+ bZCLEWGRCkukDW2rh9GKG0HD+lY5v7rvVO4/EEidWX3FoOOItwNPRg/qVNjtfKA+WVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B96321F000DB;
- Sun, 27 Dec 2026 06:00:01 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 38FA21F000D9;
+ Sun, 27 Dec 2026 06:02:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798351203;
- bh=XLWyKBGBtA+i/Nf2oszyhSUqSiF0fHZ3XltD9ZsTZM0=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=I55EXAK7+39eAutFACCUOK4l+hxrqTjSu4fHnr8btmYgLeKpp3UCAj7aqEVlmZhYE
- A7ruCbcu/ZjsJn30W/Y7qXja7SpHa7Ce2TucvldNUZzexpfnzMhqItDbVDGDl23XzD
- IAbZyEYZxovvuI393j3AZfGEq7FA2vObo/rkmpVJujiszcuOIUcxepcQn6Aga1H39V
- p2LxPfBtPF6pxwwqfqmlzkFB1y+TwYph9BmaEfjOrRT31yVWGkdKxoJJ/UB2AwmVz3
- wK9pqzoENSy8lpKmqcPbN5ayjtQKH/YMdJQxW/4h8+I+0fFi0uue5vyNsm1BQvli5F
- 8rwkD2IX2R+9w==
+ s=k20260515; t=1798351328;
+ bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=dpSsHt3ClD9RxVL5HjJ5zwX8bunik0MdQaBGc/F0SgoMIF+hrGNOa2G+NrxCMfOEU
+ V3+5MmQlPzoyQuYTLHhxbJW3IcH3dES2sP+hUMWt0RM1IF5aikn73Sd/VcIhG4KjmL
+ a8T6jor3YPikz3DVGDagofKtlQzfAJogCnm3KSvfxffLOTZ7aZyIjmOaL4eXbUbrBS
+ nrELoGAMAsM+Ej3UvL+FikdrWTQuXZEusRWup1FeJusK8cYRzweOkxyPUevWRyGqNS
+ Xuohz7GjeCT13eoVcHHYtxT2w+qtEugmuhcmN9zEW8b+3J85cHO+/g5JQhPUKHlvyZ
+ AD2XBoC+LQBpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3FB5D57FCE;
- Sun, 27 Dec 2026 06:00:01 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 11:00:01 +0500
-Subject: [PATCH v2 2/2] drm/amd/display: Let a flip end a BTR frame early
+ by lkml.kernel.org (Postfix) with ESMTP id AB1C257FAF;
+ Sun, 27 Dec 2026 06:02:07 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 14:01:59 +0800
+Subject: [PATCH v3] drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-vrr-flips-v2-2-973f2eac8335@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
-In-Reply-To: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351200; l=7538;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=roJGURp2GQicLNb3xyr7QiRjp9H0yrb6PGdW2Q2Hz2w=;
- b=rECZMOXolS9Xhli1sjVLbYA11cTmZoZB5z07p4hAP7ljwNE1ngRJrhQVkZe7TpjuQBc05vDUT
- 2p11+8aIZYIDkGp1i3RQjbA+VBXfKkr7U7hdmFbUXPLPZJ0He2FAEvU
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Message-Id: <20261227-lumia-10-msm-gpu-ctx-seqno-v3-1-7a41e9d4ad6e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANapMGsC/43NQQ6CMBCF4auQrh3TlgjiynsYF6WdwhhKkQLBE
+ O5uwY1Lln/y8r2FBewJA7slC+txokC+jZGeEqZr1VYIZGIzyWUmpMyhGR0pEBxccFB1I+hhhoD
+ v1kOaW65FKpVRyCLQ9Whp3vHH89dhLF+oh03cFjWFwfef/X0S2+7Q0SRAQJZxnRl+NUWJ98opa
+ s7aO7YdTfI4JSNV2PzCTWmk1fqfWtf1C5sdQAghAQAA
+X-Change-ID: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, freedreno@lists.freedesktop.org, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351320; l=2575;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=jyhoC5/SYW00zlvpUXRIBoeDu5cVo5EUNOdA1w0vDp8=;
+ b=Ff0zTY4Dn0KFbAVnoWy6YswjOD9SSwK4hL2vtDLKlXZJC4rw6EAOBEIA8n+BrLzDoRL/5Lwfb
+ R2yltkMR9paCLIYgvRuqSj48Gtj/seVbRqjuDUhuCi7ksV3vdoJ5bNL
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,202 +100,80 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: desmitry@gmail.com
+Reply-To: 0x200kb@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+From: Bin Kong <0x200kb@gmail.com>
 
-When flips come less often than the lowest refresh rate of the display,
-BTR repeats the last frame. v_total_min and v_total_max of a repeated
-frame are both set to its length, so a new flip waits until it is over,
-although the display could take the new frame earlier. A key pressed on an
-idle desktop shows it: the latency goes up to the longest frame.
+a2xx, a3xx, a4xx, and a5xx submit paths skip
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
+submit->queue->ctx->seqno. While a6xx_gpu resets
+gpu->rb[i]->cur_ctx_seqno = 0 inside its hw_init(), a2xx through a5xx
+do not. After runtime suspend/resume or GPU recovery triggers
+msm_gpu_hw_init(), hardware state is reset, yet the first submit from
+the previously active context skips its context restore buffer.
 
-Keep v_total_min at the highest refresh rate. A repeated frame that is not
-interrupted still takes the inserted duration. On DP and eDP that one is
-rounded down to whole lines, and v_total_min up, so make sure that the
-shortest repeated frame doesn't get a v_total_max below v_total_min.
+Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
+gpu->funcs->hw_init() succeeds so every Adreno generation restores
+context state on the next submit.
 
-Export the functions that the new test calls, for KUnit tests built as
-modules.
+Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
+autosuspend enabled.
 
-700 flips on a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, each at
-a random moment 40 to 100 ms after the one before, from the ioctl to the
-first line on the panel. "Before" is a version of the previous patch that
-recorded only the vblanks of flips, "after" is both patches:
-
-            mean   median   90%    95%    99%    worst
-  before     3.9      0.7   12.3   15.9   22.1   33.8 ms
-  after      1.9      0.4    6.5    7.7    8.6   24.9 ms
-
-The remaining 5 flips over 9.5 ms were programmed while VUPDATE of a
-repeated frame passed.
-
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
+Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 ++++++++++++++++++++++
- .../drm/amd/display/modules/freesync/freesync.c    | 18 +++++--
- 2 files changed, 72 insertions(+), 4 deletions(-)
+Base: linux-next (next-20261221)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-index 92c83456a5..a90a8eec6f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-@@ -3460,6 +3460,63 @@ static void dm_test_flip_time_btr_no_history(struct kunit *test)
- 	KUNIT_EXPECT_TRUE(test, dm_test_flip_time_btr_active(test, ctx));
- }
- 
-+/**
-+ * dm_test_btr_flip_ends_inserted_frame - Test the range of an inserted frame
-+ * @test: The KUnit test context
-+ *
-+ * A frame that BTR inserts has to end by itself after the inserted duration,
-+ * but a new flip has to be able to end it as early as at the highest refresh
-+ * rate.
-+ */
-+static void dm_test_btr_flip_ends_inserted_frame(struct kunit *test)
-+{
-+	struct mod_freesync_config config = {
-+		.state = VRR_STATE_ACTIVE_VARIABLE,
-+		.min_refresh_in_uhz = 70000000,
-+		.max_refresh_in_uhz = 144000000,
-+		.btr = true,
-+	};
-+	struct dc *dc = dm_kunit_alloc_dc_with_ctx(test);
-+	struct dc_stream_state *stream = dm_kunit_alloc_stream(test, NULL);
-+	struct dc_plane_state *plane;
-+	struct mod_freesync *mod;
-+	struct mod_vrr_params *vrr;
-+	u32 v_total_min;
-+
-+	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, plane);
-+	vrr = kunit_kzalloc(test, sizeof(*vrr), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, vrr);
-+	mod = mod_freesync_create(dc);
-+	KUNIT_ASSERT_NOT_NULL(test, mod);
-+
-+	/* 144 Hz nominal, 3352 pixels in 10 us */
-+	stream->ctx = dc->ctx;
-+	stream->timing.pix_clk_100hz = 3352000;
-+	stream->timing.h_total = 2080;
-+	stream->timing.v_total = 1119;
-+	mod_freesync_build_vrr_params(mod, stream, &config, vrr);
-+	v_total_min = vrr->adjust.v_total_min;
-+
-+	/* 100 ms after the last flip, so the frame is repeated */
-+	mod_freesync_handle_preflip(mod, plane, stream, 100000, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max,
-+			vrr->btr.inserted_duration_in_us * 3352 / 10 / 2080);
-+
-+	/* Frames of the shortest duration, rounded down below v_total_min */
-+	mod_freesync_handle_preflip(mod, plane, stream,
-+				    2 * vrr->min_duration_in_us, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max, v_total_min);
-+
-+	mod_freesync_destroy(mod);
-+}
-+
- /**
-  * dm_test_mod_power_update_streams_empty - Test an empty commit updates no streams
-  * @test: The KUnit test context
-@@ -5624,6 +5681,7 @@ static struct kunit_case amdgpu_dm_tests[] = {
- 	KUNIT_CASE(dm_test_flip_time_no_old_dc_state),
- 	KUNIT_CASE(dm_test_flip_time_btr_inherited),
- 	KUNIT_CASE(dm_test_flip_time_btr_no_history),
-+	KUNIT_CASE(dm_test_btr_flip_ends_inserted_frame),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_empty),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_no_modeset),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_enable),
-diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index e918a186cf..d90e8e9540 100644
---- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-+++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-@@ -24,6 +24,7 @@
-  */
- 
- #include "dm_services.h"
-+#include "dm_helpers.h"
- #include "dc.h"
- #include "mod_freesync.h"
- #include "core_types.h"
-@@ -78,6 +79,7 @@ struct mod_freesync *mod_freesync_create(struct dc *dc)
- fail_alloc_context:
- 	return NULL;
- }
-+EXPORT_IF_KUNIT(mod_freesync_create);
- 
- void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- {
-@@ -88,6 +90,7 @@ void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- 	core_freesync = MOD_FREESYNC_TO_CORE(mod_freesync);
- 	kfree(core_freesync);
- }
-+EXPORT_IF_KUNIT(mod_freesync_destroy);
- 
- #if 0 /* Unused currently */
- static unsigned int calc_refresh_in_uhz_from_duration(
-@@ -1147,6 +1150,7 @@ void mod_freesync_build_vrr_params(struct mod_freesync *mod_freesync,
- 
- 	in_out_vrr->adjust.allow_otg_v_count_halt = (in_config->state == VRR_STATE_ACTIVE_FIXED) ? true : false;
- }
-+EXPORT_IF_KUNIT(mod_freesync_build_vrr_params);
- 
- void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 		const struct dc_plane_state *plane,
-@@ -1185,6 +1189,7 @@ void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_preflip);
- 
- void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		const struct dc_stream_state *stream,
-@@ -1246,12 +1251,16 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		 */
- 		if (in_out_vrr->btr.frames_to_insert ==
- 				in_out_vrr->btr.frame_counter) {
-+			/* A new flip may end an inserted frame early */
- 			in_out_vrr->adjust.v_total_min =
--				calc_v_total_from_duration(stream,
--				in_out_vrr,
--				in_out_vrr->btr.inserted_duration_in_us);
-+				mod_freesync_calc_v_total_from_refresh(stream,
-+				in_out_vrr->max_refresh_in_uhz);
-+			/* The duration may get rounded below v_total_min */
- 			in_out_vrr->adjust.v_total_max =
--				in_out_vrr->adjust.v_total_min;
-+				max(in_out_vrr->adjust.v_total_min,
-+				    calc_v_total_from_duration(stream,
-+				    in_out_vrr,
-+				    in_out_vrr->btr.inserted_duration_in_us));
- 		}
- 
- 		if (in_out_vrr->btr.frame_counter > 0)
-@@ -1292,6 +1301,7 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		return;
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_v_update);
- 
- unsigned long long mod_freesync_calc_nominal_field_rate(
- 			const struct dc_stream_state *stream)
+Tool disclosure: an AI coding assistant assisted with auditing
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF skipping across runtime suspend/resume
+on Adreno 225 and drafting this patch; verified on real MSM8960 /
+Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+rebased onto linux-next (next-20261221).
+---
+Changes in v3:
+- Declare the loop counter inside the for statement (Rob Clark).
+- Resend with full dri-devel, freedreno, and linux-arm-msm CC list
+  (accidentally dropped due to terminal line wrap in v2).
+- Link to v2: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v2-1-9f750dbd2fcc@gmail.com
 
--- 
-2.56.1
+Changes in v2:
+- Update Fixes tags to point to the commits that introduced runtime PM
+  re-initialization and GPU recovery instead of later context-tracking
+  refactorings.
+- Link to v1: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com
+---
+ drivers/gpu/drm/msm/msm_gpu.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 1fa22d3d1..e5e01e016 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -169,6 +169,8 @@ int msm_gpu_hw_init(struct msm_gpu *gpu)
+ 	disable_irq(gpu->irq);
+ 	ret = gpu->funcs->hw_init(gpu);
+ 	if (!ret) {
++		for (int i = 0; i < gpu->nr_rings; i++)
++			gpu->rb[i]->cur_ctx_seqno = 0;
+ 		msm_perfcntr_resume(gpu);
+ 		gpu->needs_hw_init = false;
+ 	}
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
 
 
