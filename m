@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF584606A323
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 07:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394AD606A320
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 07:16:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qaafLNZJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCLytWBX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D03C10E053;
-	Sun, 27 Dec 2026 07:16:02 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC0EE10E30A
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 07:15:49 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bdc09f8e68so39660835e9.1
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 23:15:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4236B10E45A;
+	Sun, 27 Dec 2026 07:16:03 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BD0710E053
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 07:15:54 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so30658245e9.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 23:15:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798355748; x=1798960548; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798355753; x=1798960553; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
- b=qaafLNZJse/UYoLnnEfbCDT/71CHirxFXTCmEgTbLI2okYkesx710qAv8FU2kA3Ska
- ZlZTnM2jev5wsgMPmLvoHCpwI1z9kZ//tyySLjKUoKtnoON+h7h71JInmumPxOtIJvYm
- Q7q/oq3qPhRJB4xtQIdsocoSBF+PP8NV2ftdgEeFg7/eU4kVkLCa24x72PlDsvjLu8R6
- MGs7fcwK2MNe+xIpoOgdLkkRuRkAYhqsj/fxs58KONV/vhYR9xNVaK9X+pNIAOpUSx+b
- K8GON+iK4IvIllSsgO8bScH2uHWxXdMw0YMbGFlvsDlnKToUKqQIUgtetJAQvnkW/uz0
- Z07w==
+ bh=q1EgQCpHq0aCDv3F5xHuS10LCWSZ5P/LYmmGiWQvYqA=;
+ b=GCLytWBXm/kwlUV9cRX/V7QUxQdZj/Qcd6HNIYl8H8+tjwrFvd97CAcPDS0gDxLlvx
+ rw7BpLeMyJftSIiUGKNuE3A/SWU5DR+ilqHuXVlohBHqUwDBTaYj5uU/uQQfWYxEzMUf
+ 8HVLejhEIvPun06mCEdXLEVDKAU9M7JxQ/v6l55vM9etQIhUuxsQfVzU8z3FrNf22ebQ
+ RIHpT3bOjQn24vHN0Z3IxsH/0NwT2+2eOL6uyHayeCz9iNkkDoEPQlFXRq4Ti7sluESc
+ lpXLTNk8cf+RH+jpWZdahngpeLmOked8WVbqzv6McUEw+KmEvDK8xN5zxEzN0APvJJ85
+ kawg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798355748; x=1798960548;
+ d=1e100.net; s=20260707; t=1798355753; x=1798960553;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
- b=WSmXypQWQQ8HNNS2z94QUcFx9ghMxBRULjXOwAtxETJvKEwjY1LroXbxkfuBwN5arU
- EawGlINyF45up4z5XNSm9hkebu+I2hIzwFdaZVKUkMij1TRooewqTf9Ls9Ew+sKaG7+S
- d7OC90/mFwU2+t+WsoQ6ukqKmBhUXEdGhZgCOoMjBgcx1j55xPQjf2RtdneQz3ZKeEgO
- jD/UxYO6OYACcYfEclOa+tkDEKBD2yW+55kjA9FqDwWfTXHpB3obmhDO8Zm9c31av/Eq
- DmKS2rKD6RZU8ikvV3g4ismll9h9m4jJKFPPj/Z5CAjGm8C0/B+os6sktGqC5Cd6JcLP
- P7sA==
+ bh=q1EgQCpHq0aCDv3F5xHuS10LCWSZ5P/LYmmGiWQvYqA=;
+ b=iZRqKDaZBfI9cANlGfs1YOOKnq7aor8lbP+cuWZM2v/Gc7DrdFJ6ZxSAmUNonpDsxy
+ n8wVjl04TPoBxVEbHsUCmxKXDJ6owKa3x34XdNPLEz9BWPP9XlxJQMVY3mJicxVF5mxH
+ BBsL51iTqzmu5tjfpz2K35P2CFTjXGMH/T5b/fR8LUhH8AXhj3ascxCGYYTri43Iu3pa
+ KGZvfkUv0OF9us3FKKbzJTuZ5ugZB0zhqYOgvi+NGahgT/km5HSZ5Yjs0TRExqt2S2f0
+ S6/hWLuv8PNL/P/vLn1gRsheYlceE9lkrV1ITzd7ZnHMNl2CsBXq+xJF7cgvjavJRBCt
+ IbxA==
 X-Forwarded-Encrypted: i=1;
- AL+hErH5KOrQ1PyGyozseicrDSqJfKSLqIz1Epy2wWikMpcJL9cR//AHZtA9cKlnhSdZY97Bomr1Mp4pL2c=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFcVGGkx2+jNWO8E3Lq8jP6Cw6tJDBKGXup7cHQ0yUYXRD6ejyo
- phW1QhN6w4PJxUuwAuclN5cgqmF3tMAfCP/mNSDFCZTnh8j4nSpq6/ga
-X-Gm-Gg: AZFdTZcW3qNY1ujHFq2/KvlbnV4sT5lY1KkLY0McvE8b8MHrhD6hY777OEJT+csJ9Gw
- 3fpo5oly+txz7TJwszjI7YdKdg5d1D5flROtWYGXwkFraEUgXjSWfhWikh1/9ShubcG9u1C83QN
- 8EYx6M5wcwhbKEGI3IAPHxk1hDlKB1NDMlhZcl5hNsjvNviqmNYBmMvxFielna3jUrTPDjdNZjO
- 8YwqHJQH2G87tz7bR15kCALfB3qT5UyOXSA1Z/PIzOmy44/WP3Cya66frzCci7SPsF2/ofXRiw/
- h1n+ANQgVwInmnptYM+YQFITB70en75c1EaQys1eTphQtmcE2KCFYG5I1tgQgUx2sTLH4d0jbff
- dXsu2d0F8fVFrZOL3foIqc9urfsoUKGn68vzhvJkhERQnYFrq2zvSUFptMfaLYgMyU2gMmz6BXr
- uBn34SchENylsa10rME09Bv/I89R1ql2HNxJVOtICYJ5amrAY/XB3vLCCMzvtoFtzLPe4PET1Ph
- SzglMlLZwLbph4nsnomACosbE3xpzRlzrQEWg8Xg/q01UFT8OJGSnAoTrZGPRlpRlDaKEfbAwZL
- V3tkfT/vGk46gCU6AH+gzYed6DpG/IQgM62ea1vd3UDD1PE8rDzQZYq3eYhDrYHm8az5cUAppQy
- 3840jaNcBJcs6g3rhUVrWTDF00u9LmuZt6jPLVQNnr6Ve
-X-Received: by 2002:a05:600c:6387:b0:4bd:ca55:718c with SMTP id
- 5b1f17b1804b1-4bdcf8b637bmr243423245e9.25.1798355748167; 
- Sat, 26 Dec 2026 23:15:48 -0800 (PST)
+ AL+hErFfZ4WyvDAMQomXvV2tKfxsy/Kvc9yzvjAMKbzv41TMS2ytTe72fCWdJdpAz3wrRaLwcD0x3VbCFOM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFKSxtaV6vmxO4E3gjYQHYz0GR6k3YgsCOmbx3TLvdZ6IO6g7hW
+ em90uMNuPf+QlZssMkDgq15VIkxNhAesuAG9PlE8OUTtOf16leT9ZUvF
+X-Gm-Gg: AZFdTZfrHdiVT7BaH+bNcsel4biDrhHy7laJLfIKZD6AVXiGlob6g1fX6al93UNXYbe
+ UcUV/KPYhEC/RhqvOxNQhqCepH+0DTW0ras0AHUXVfIJSLx8IWWKoXG21OJ6jXknke06je8MbBB
+ 2eJ6AYnPH6zA2Gv/NsQDjbrtM4zAYuqxImWWqnOwBgPpwWsWH+0leR/PAWeSRxnNjkqIPF0zGqd
+ 6uZN6ron9fT4pTNX3fyGeeD5eLplZVzD4m4HmXXr0J1ziBqyFI4lSPXTKZnFwY/Euk4c4EohEse
+ gBhgnSJ1sT6QS+hkWjM1c//SsbFDaAHO9mfg4wgsc+7bqmWwxPybZDHffcGoilnJvLsXAHHXC0K
+ mTlmiqCgyUttNgL3XOd7u71Nw/2SaXyCOP/DHJAGOoOi1Oe7NWWqzI45AZIFNYQddmcJ9EBbzZs
+ 6srVoWJWoKQHGPeslym5u/7rEsBiMVvhYCR2TroSGppCzNz3SSRnNJ8NgxHvhCxbbOdF4OMQ0no
+ DHjLql3hTEQP8zu3GEOxt0PDpO+GJrzWdFcCgsbJwzt15zH1hU8g+EWoJWv2PFGmikBgQC7cIm7
+ zN7pYvYGZvUwe2xSOMITgHeF08XdoWtXO/tzs2YAIq4QJHzuRQg0+gtDECURuHB0+44QzjTTikL
+ FjwE7f2+6vWZ9W/j5QzCkxS8/Fs1aVF8l2mRzaNyGeU+0
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id
+ 5b1f17b1804b1-4bdd20f7cf6mr231012195e9.4.1798355752731; 
+ Sat, 26 Dec 2026 23:15:52 -0800 (PST)
 Received: from DESKTOP-BJ3EVC4.lan (85-67-246-30.pool.digikabel.hu.
  [85.67.246.30]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdccbcc642sm346374725e9.0.2026.12.26.23.15.47
+ 5b1f17b1804b1-4bdccbcc642sm346374725e9.0.2026.12.26.23.15.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 23:15:47 -0800 (PST)
+ Sat, 26 Dec 2026 23:15:52 -0800 (PST)
 From: Abdur Rofik <rofikcoga@gmail.com>
 To: linux-arm-msm@vger.kernel.org
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org,
@@ -73,11 +73,10 @@ Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org,
  Conor Dooley <conor+dt@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>,
  Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Abdur Rofik <rofikcoga@gmail.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v10 1/7] dt-bindings: arm: qcom: add LG V60 ThinQ 5G (timelm)
-Date: Sun, 27 Dec 2026 08:15:38 +0100
-Message-Id: <20261227071544.11513-2-rofikcoga@gmail.com>
+ Abdur Rofik <rofikcoga@gmail.com>
+Subject: [PATCH v10 5/7] Input: touchscreen: add LG SW42902 support
+Date: Sun, 27 Dec 2026 08:15:42 +0100
+Message-Id: <20261227071544.11513-6-rofikcoga@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227071544.11513-1-rofikcoga@gmail.com>
 References: <20261227071544.11513-1-rofikcoga@gmail.com>
@@ -103,27 +102,440 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the compatible for the LG V60 ThinQ 5G (timelm), based on
-the Qualcomm SM8250 platform.
+Add basic multitouch support for the LG SW42902 I2C controller.
+Implement the power and reset sequence using regulator supplies and
+use the firmware already present in controller flash; no firmware
+update is performed.
 
 Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ MAINTAINERS                         |   1 +
+ drivers/input/touchscreen/Kconfig   |  13 +
+ drivers/input/touchscreen/Makefile  |   1 +
+ drivers/input/touchscreen/sw42902.c | 366 ++++++++++++++++++++++++++++
+ 4 files changed, 381 insertions(+)
+ create mode 100644 drivers/input/touchscreen/sw42902.c
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 121ca557ce1ef..85635a871e7f3 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1139,6 +1139,7 @@ properties:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b64e3ab9f81e3..82e5faf45cd06 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15214,6 +15214,7 @@ M:	Abdur Rofik <rofikcoga@gmail.com>
+ L:	linux-input@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/input/touchscreen/lg,sw42902.yaml
++F:	drivers/input/touchscreen/sw42902.c
  
-       - items:
-           - enum:
-+              - lg,timelm
-               - qcom,qrb5165-rb5
-               - qcom,sm8250-hdk
-               - qcom,sm8250-mtp
+ LG SW43103 PANEL DRIVER
+ M:	Abdur Rofik <rofikcoga@gmail.com>
+diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
+index 9b9ae8ac3f7fd..18c2480f0f37b 100644
+--- a/drivers/input/touchscreen/Kconfig
++++ b/drivers/input/touchscreen/Kconfig
+@@ -1299,6 +1299,19 @@ config TOUCHSCREEN_SURFACE3_SPI
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called surface3_spi.
+ 
++config TOUCHSCREEN_SW42902
++	tristate "LG SW42902 touchscreen"
++	depends on I2C
++	depends on GPIOLIB || COMPILE_TEST
++	help
++	  Say Y here if you have an LG SW42902 touchscreen
++	  connected to your system (e.g. LG V60).
++
++	  If unsure, say N.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called sw42902.
++
+ config TOUCHSCREEN_SX8654
+ 	tristate "Semtech SX8654 touchscreen"
+ 	depends on I2C
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index bfd9de83389d8..1ee2590014535 100644
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -86,6 +86,7 @@ obj-$(CONFIG_TOUCHSCREEN_STMPE)		+= stmpe-ts.o
+ obj-$(CONFIG_TOUCHSCREEN_SUN4I)		+= sun4i-ts.o
+ obj-$(CONFIG_TOUCHSCREEN_SUR40)		+= sur40.o
+ obj-$(CONFIG_TOUCHSCREEN_SURFACE3_SPI)	+= surface3_spi.o
++obj-$(CONFIG_TOUCHSCREEN_SW42902)	+= sw42902.o
+ obj-$(CONFIG_TOUCHSCREEN_TI_AM335X_TSC)	+= ti_am335x_tsc.o
+ obj-$(CONFIG_TOUCHSCREEN_TOUCHIT213)	+= touchit213.o
+ obj-$(CONFIG_TOUCHSCREEN_TOUCHRIGHT)	+= touchright.o
+diff --git a/drivers/input/touchscreen/sw42902.c b/drivers/input/touchscreen/sw42902.c
+new file mode 100644
+index 0000000000000..9dda84a7f246e
+--- /dev/null
++++ b/drivers/input/touchscreen/sw42902.c
+@@ -0,0 +1,366 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Abdur Rofik <rofikcoga@gmail.com>
++ * LG SW42902 touchscreen, as used by LG V60 (timelm).
++ * Register protocol and report layout derived from the LGE vendor driver
++ * (Copyright (C) 2015 LGE, author hoyeon.jang@lge.com).
++ * This driver uses the controller's existing flash firmware.
++ */
++
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/input/mt.h>
++#include <linux/input/touchscreen.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/pm.h>
++#include <linux/regulator/consumer.h>
++#include <linux/slab.h>
++#include <linux/unaligned.h>
++
++#define SW42902_MAX_CONTACTS	10
++#define SW42902_REPORT_SIZE	(12 + 24 + 12 * SW42902_MAX_CONTACTS)
++#define SW42902_IC_STATUS	0x600
++#define SW42902_VERSION		0x642
++#define SW42902_DEVICE_CTL	0xc00
++#define SW42902_INTERRUPT_CTL	0xc01
++#define SW42902_DRIVING_CTL	0xc03
++#define SW42902_SERIAL_SPI_EN	0xfe4
++#define SW42902_DRIVING_STOP	0x04
++#define SW42902_DRIVING_U3	0x8303
++
++static const char * const sw42902_supplies[] = {
++	"vcl",
++	"vdd",
++};
++
++struct sw42902 {
++	struct i2c_client *client;
++	struct input_dev *input;
++	struct touchscreen_properties prop;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(sw42902_supplies)];
++	bool suspended;
++	u8 report[SW42902_REPORT_SIZE];
++};
++
++static int sw42902_read(struct sw42902 *ts, u16 reg, void *data, u16 len)
++{
++	u8 command[] = { (reg >> 8) | (len > 4 ? 0x20 : 0), reg & 0xff };
++	struct i2c_msg msgs[] = {
++		{ .addr = ts->client->addr, .len = sizeof(command),
++		  .buf = command },
++		{ .addr = ts->client->addr, .flags = I2C_M_RD,
++		  .len = len, .buf = data },
++	};
++	int ret;
++
++	ret = i2c_transfer(ts->client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	if (ret != ARRAY_SIZE(msgs))
++		return -EIO;
++
++	return 0;
++}
++
++static int sw42902_write(struct sw42902 *ts, u16 reg, u32 value)
++{
++	u8 command[6] = { 0x40 | (reg >> 8), reg & 0xff };
++	int ret;
++
++	put_unaligned_le32(value, command + 2);
++	ret = i2c_master_send(ts->client, command, sizeof(command));
++	if (ret < 0)
++		return ret;
++	if (ret != sizeof(command))
++		return -EIO;
++
++	return 0;
++}
++
++static void sw42902_release_contacts(struct sw42902 *ts)
++{
++	int i;
++
++	for (i = 0; i < SW42902_MAX_CONTACTS; i++) {
++		input_mt_slot(ts->input, i);
++		input_mt_report_slot_state(ts->input, MT_TOOL_FINGER, false);
++	}
++	input_mt_sync_frame(ts->input);
++	input_sync(ts->input);
++}
++
++static irqreturn_t sw42902_irq(int irq, void *data)
++{
++	struct sw42902 *ts = data;
++	struct input_dev *input = ts->input;
++	u32 status, header;
++	unsigned int count, i;
++	int error;
++
++	error = sw42902_read(ts, SW42902_IC_STATUS, ts->report,
++			     sizeof(ts->report));
++	if (error) {
++		dev_err_ratelimited(&ts->client->dev, "report read failed: %d\n", error);
++		sw42902_release_contacts(ts);
++		return IRQ_NONE;
++	}
++
++	status = get_unaligned_le32(ts->report + 4);
++	header = get_unaligned_le32(ts->report + 8);
++	/* Only normal absolute-touch reports; ignore pen/gesture/debug IRQs. */
++	if (((status >> 16) & 0xf) != 5 || (header & 0xff))
++		return IRQ_HANDLED;
++
++	count = (header >> 8) & 0x1f;
++	if (count > SW42902_MAX_CONTACTS) {
++		dev_warn_ratelimited(&ts->client->dev, "invalid contact count: %u\n", count);
++		sw42902_release_contacts(ts);
++		return IRQ_HANDLED;
++	}
++
++	/* A palm report cancels all active fingers. */
++	if (header & BIT(31)) {
++		sw42902_release_contacts(ts);
++		return IRQ_HANDLED;
++	}
++
++	/* Pre-scan for palm report to avoid queueing partial touch events */
++	for (i = 0; i < count; i++) {
++		const u8 *contact = ts->report + 36 + 12 * i;
++		u32 a = get_unaligned_le32(contact);
++
++		if ((a & 0x1f) == 15) {
++			sw42902_release_contacts(ts);
++			return IRQ_HANDLED;
++		}
++	}
++
++	for (i = 0; i < count; i++) {
++		const u8 *contact = ts->report + 36 + 12 * i;
++		u32 a = get_unaligned_le32(contact);
++		u32 b = get_unaligned_le32(contact + 4);
++		u32 c = get_unaligned_le32(contact + 8);
++		unsigned int id = a & 0x1f;
++		unsigned int event = (a >> 16) & 3;
++
++		if (id >= SW42902_MAX_CONTACTS || (event != 1 && event != 2))
++			continue;
++
++		input_mt_slot(input, id);
++		input_mt_report_slot_state(input, MT_TOOL_FINGER, true);
++		touchscreen_report_pos(input, &ts->prop, a >> 18, b & 0x3fff, true);
++		input_report_abs(input, ABS_MT_PRESSURE, (b >> 14) & 0xff);
++		input_report_abs(input, ABS_MT_TOUCH_MAJOR, (c >> 4) & 0x3fff);
++		input_report_abs(input, ABS_MT_TOUCH_MINOR, c >> 18);
++	}
++
++	input_mt_sync_frame(input);
++	input_sync(input);
++	return IRQ_HANDLED;
++}
++
++static void sw42902_power_off(void *data)
++{
++	struct sw42902 *ts = data;
++
++	if (ts->suspended)
++		return;
++
++	gpiod_set_value_cansleep(ts->reset, 1);
++	usleep_range(1000, 2000);
++	regulator_bulk_disable(ARRAY_SIZE(ts->supplies), ts->supplies);
++	ts->suspended = true;
++}
++
++static int sw42902_power_on(struct sw42902 *ts)
++{
++	int error;
++
++	error = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
++	if (error)
++		return error;
++
++	usleep_range(10000, 11000);
++	gpiod_set_value_cansleep(ts->reset, 0);
++	/* Docomo downstream DT specifies a 90 ms hardware reset delay. */
++	msleep(90);
++
++	return 0;
++}
++
++static int sw42902_start(struct sw42902 *ts)
++{
++	u8 version[4];
++	int error;
++
++	error = sw42902_read(ts, SW42902_VERSION, version, sizeof(version));
++	if (error)
++		return error;
++	if (version[2] != 10 || (version[3] & 0xf) != 4) {
++		dev_err(&ts->client->dev, "unexpected chip/protocol: %u/%u\n",
++			version[2], version[3] & 0xf);
++		return -ENODEV;
++	}
++
++	error = sw42902_write(ts, SW42902_SERIAL_SPI_EN, 0);
++	if (error)
++		return error;
++	error = sw42902_write(ts, SW42902_DEVICE_CTL, 1);
++	if (error)
++		return error;
++	error = sw42902_write(ts, SW42902_INTERRUPT_CTL, 1);
++	if (error)
++		return error;
++	error = sw42902_write(ts, SW42902_DRIVING_CTL, SW42902_DRIVING_STOP);
++	if (error)
++		return error;
++	msleep(30);
++	error = sw42902_write(ts, SW42902_DRIVING_CTL, SW42902_DRIVING_U3);
++	if (error)
++		return error;
++
++	return 0;
++}
++
++static int sw42902_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct sw42902 *ts;
++	struct input_dev *input;
++	int error, i;
++
++	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
++		return -EOPNOTSUPP;
++	if (client->irq <= 0)
++		return dev_err_probe(dev, -EINVAL, "missing interrupt\n");
++
++	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
++	if (!ts)
++		return -ENOMEM;
++	ts->client = client;
++	i2c_set_clientdata(client, ts);
++
++	ts->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ts->reset))
++		return dev_err_probe(dev, PTR_ERR(ts->reset), "reset GPIO\n");
++
++	for (i = 0; i < ARRAY_SIZE(sw42902_supplies); i++)
++		ts->supplies[i].supply = sw42902_supplies[i];
++
++	error = devm_regulator_bulk_get(dev, ARRAY_SIZE(ts->supplies), ts->supplies);
++	if (error)
++		return dev_err_probe(dev, error, "failed to get regulators\n");
++
++	input = devm_input_allocate_device(dev);
++	if (!input)
++		return -ENOMEM;
++	ts->input = input;
++	input->name = "LG SW42902";
++	input->id.bustype = BUS_I2C;
++	input_set_abs_params(input, ABS_MT_POSITION_X, 0, 1079, 0, 0);
++	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, 2459, 0, 0);
++	input_set_abs_params(input, ABS_MT_PRESSURE, 0, 255, 0, 0);
++	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 16383, 0, 0);
++	input_set_abs_params(input, ABS_MT_TOUCH_MINOR, 0, 16383, 0, 0);
++	touchscreen_parse_properties(input, true, &ts->prop);
++	error = input_mt_init_slots(input, SW42902_MAX_CONTACTS,
++				    INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
++	if (error)
++		return error;
++
++	error = sw42902_power_on(ts);
++	if (error)
++		return error;
++
++	error = devm_add_action_or_reset(dev, sw42902_power_off, ts);
++	if (error)
++		return error;
++
++	error = devm_request_threaded_irq(dev, client->irq, NULL, sw42902_irq,
++					  IRQF_ONESHOT | IRQF_NO_AUTOEN,
++					  dev_name(dev), ts);
++	if (error)
++		return error;
++
++	error = sw42902_start(ts);
++	if (error)
++		return dev_err_probe(dev, error, "controller initialization failed\n");
++	error = input_register_device(input);
++	if (error)
++		return error;
++	enable_irq(client->irq);
++	dev_info(dev, "SW42902 initialized using existing flash firmware\n");
++	return 0;
++}
++
++static int sw42902_suspend(struct device *dev)
++{
++	struct sw42902 *ts = i2c_get_clientdata(to_i2c_client(dev));
++
++	if (ts->suspended)
++		return 0;
++
++	disable_irq(ts->client->irq);
++	sw42902_release_contacts(ts);
++	sw42902_write(ts, SW42902_DRIVING_CTL, SW42902_DRIVING_STOP);
++	sw42902_power_off(ts);
++
++	return 0;
++}
++
++static int sw42902_resume(struct device *dev)
++{
++	struct sw42902 *ts = i2c_get_clientdata(to_i2c_client(dev));
++	int error;
++
++	if (!ts->suspended)
++		return 0;
++
++	error = sw42902_power_on(ts);
++	if (error)
++		return error;
++
++	ts->suspended = false;
++
++	error = sw42902_start(ts);
++	if (error) {
++		sw42902_power_off(ts);
++		return error;
++	}
++	enable_irq(ts->client->irq);
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(sw42902_pm_ops, sw42902_suspend, sw42902_resume);
++
++static const struct of_device_id sw42902_of_match[] = {
++	{ .compatible = "lg,sw42902" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, sw42902_of_match);
++
++static const struct i2c_device_id sw42902_ids[] = {
++	{ .name = "sw42902" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, sw42902_ids);
++
++static struct i2c_driver sw42902_driver = {
++	.driver = {
++		.name = "sw42902",
++		.of_match_table = sw42902_of_match,
++		.pm = pm_sleep_ptr(&sw42902_pm_ops),
++	},
++	.probe = sw42902_probe,
++	.id_table = sw42902_ids,
++};
++module_i2c_driver(sw42902_driver);
++
++MODULE_AUTHOR("Abdur Rofik <rofikcoga@gmail.com>");
++MODULE_DESCRIPTION("LG SW42902 touchscreen driver");
++MODULE_LICENSE("GPL");
 -- 
 2.39.5
 
