@@ -2,78 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B8606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB32606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qLw59jgQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGW99xIG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C18EF10EA81;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E90A010EA84;
 	Sun, 27 Dec 2026 17:20:04 +0000 (UTC)
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
- [209.85.214.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A51410E2D3
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 17:22:22 +0000 (UTC)
-Received: by mail-pl1-f180.google.com with SMTP id
- d9443c01a7336-2f47a869962so17254615ad.3
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 09:22:22 -0800 (PST)
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
+ [209.85.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A36A10E3EB
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:02:11 +0000 (UTC)
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bdbf05de88so33080355e9.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:02:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798305742; x=1798910542; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=D15AxkG6MATd/36reO7vQz1atAiHpf3K6SdnXxbPdD0=;
- b=qLw59jgQqMj3BES3RxTsaTjk9yS6ff7LDZxZ51stnyv6rqDcGQUALQgUDsBchKuCby
- LsJ9OPu3fuRR+Vv9Otrzn1po4fIlIVq+A3+Bzy2YBkwMKAIZWtal/+4B8L5Z3s0egqtU
- ho0pV96POP5Rp4WvhQxGeXd85QI3qjkjl8m2mzjDKmsDhcADQlf5tYOl8QdaaXhmeFe1
- TCGUM4/y29XzEpdeP2SyKvtv72HSi3PwW1bOUueo8/8bYD2OjiWaN3v3n1kuaY5p9TnM
- V7+XRshNXt+CIKnIisfR8LQeErWr9EDpJ3OXL1+dJNSonGXfapoRXL+dAOjy0lehkiet
- SYnw==
+ d=gmail.com; s=20260707; t=1798380129; x=1798984929; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:subject:from:cc:to
+ :content-language:user-agent:mime-version:date:message-id:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=L8NDOynLLhbMBUCTf3rNPBoOrDLEqD/ZLEL9qf/9pJQ=;
+ b=iGW99xIG1ftFgHZx0IQEzV5bFpIyzuAwGO2tYJeF1RReS5001sYZJ9BQ0zek7YJMWj
+ EKx4Ucj+LBl1DnL3RmMETGMBHyz45FS0/aMcSS1IZoCRW4dFp/zIfVoL7OyT96LouGyx
+ cGkGvBBU0yF03fTNqAgW07xDX0mMgH2nos2iEyfI1QtGKHaU8pNfGHb6jS6zD1CTiRNc
+ HWB/yZjOKgx+/cdDcopY2zOtZq8LdrDW8W0F8jwvApZ6vUkliqIxXZ65DOBTdL9ePbMb
+ cGY5od1RxzOBXai7d4x+6YfHI0BCOFcxEhVeuGsD+sXW9HqlJY+y3Cgl/Tsw8r+/tq7v
+ vMgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798305742; x=1798910542;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=D15AxkG6MATd/36reO7vQz1atAiHpf3K6SdnXxbPdD0=;
- b=0/9TXR0LCQhvxvWRoyA76VYklEs/Mbq3UntDUAbQJJVw/ov/2WSkEa8QcsPt0wN6cc
- Fxc/FqrXXqxwW4E4UnJwV3bJqe9Cp75xsROyxoePPhjryzaiKEzdJ+XCbr7Zmltb8qfJ
- GRWZKFS7ZKWd1PLHwGuQW7QYmIwZX6Kc7w+deiM24xMQSQK/dY3rruzkqlVF5OyTvZj8
- z28J6cTYkEMXtes0rRxDFskoEsdMMT31/sYs9pqizB0roHEIzAbcaH854rQNY2nDCvYy
- 9vkei+8yodvyospYEYJ2o5xMVMqUW+dD6oAxVEwoos7ufc5EQpURCMVEpZQOxdle3pOA
- kF6g==
-X-Gm-Message-State: AB4q+uGR/wH636Fpoo18w0xY4vwFWilOV/fXiFrfrEhPQPuEzDruG5qc
- a/9k603by8ctfbS0mZ8GcSOa6sR0lXEQCNrSQE4GKWX6+yHf99pjWPCp/3ZQ4uIA
-X-Gm-Gg: AZFdTZde1bBb1T+YqIDcREX1q99P9EqW0RDMpGu/kGj3eLZqqdhsSNBqm4096IQ1Q6F
- ckgOxyF1JU08hvpZ9IRkuA1CJDJIq++WGTf6GO7Gkv9l2icDdZGydUThMZPmzJ3GaouYrnCAe9p
- FUhBYaoSgT9IhnpAgc+WdM/ZaWneiqb3yf7AS4SRIL/Rd6pu1CFTPI/45IfYAEKFcqfU6YaAlqr
- kHzQKx8LVeWWEoyiK5ilYvqZODHrhgVutW2kP9f/++rjNY9CcvwfZvHmCPcs08b6UF3tPlsAfQi
- AD/x+lX2jxfZDEifBbbYSN97WEfMameUQMjx5pptg6T3zJJU77SVP5nsatioL7acUtgrtV+ewb3
- C/yjR6t15tzlV1lSdW9A6v4v3U9lcE5hsOXat8ctPdj9BX9TppapJfbegHzNx9hVg/zm3EiKiB5
- OiRNtGgcoofYWSSJvvVlQ5ZaXDccOA0wv/sZWH+Npj97fBDm5H8XzWAsMumSECO24JvzlUH8jIV
- wGT4we3iUWNLUMR8oDKnwY3SlatInqjGP6kvWbnH3iMqqUOl0ksjweFdmYtkE7IFwMIQudhLWY4
- fiq9HmgdwySfYaAQ9ER4GRkDqk1JiGejwzjMkuLOfPcHMXF3dH/srwCEXoUFA4UKnPYmpro4iTO
- 3Zdq1EKOBksKmY4ewCf+il8B1FVoGv6vq/LPTObdLZDLgGB1Y6g==
-X-Received: by 2002:a17:902:e5cf:b0:2f7:5b57:b340 with SMTP id
- d9443c01a7336-2f77237252amr126327005ad.55.1798305741966; 
- Sat, 26 Dec 2026 09:22:21 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
+ d=1e100.net; s=20260707; t=1798380129; x=1798984929;
+ h=content-transfer-encoding:content-type:subject:from:cc:to
+ :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=L8NDOynLLhbMBUCTf3rNPBoOrDLEqD/ZLEL9qf/9pJQ=;
+ b=JLDi056JVfRsvrJVbO5QFrGSXwf0yBJCMqopNc/janMkDIw8eZt9kkQk/9DraLGUEI
+ A2Jr79Vg1RI1Er5VbS5F6+4Jjoov2X5PzcXNTdd3oy5318XrWeEDYNDvXZrRiXZZE2+i
+ chpGo+jhbgYpfHXxUygDAvM4VT3pUDK+BewYeFSDRJXryA6j8IamjJ3/S9A+aSvRC70R
+ 7HyqfMYn6a0DtBCgdcB06hOlO/dIaDVUzGcxZXcOqVoM7w/alvpy2TQYpZiD7zpavvHe
+ 27iJRhTbsw6+pfilmey1yQJhEVLDk4uas6OclskOFzoqzMhOEZqL4Gj/va64hQB8jQCz
+ 054w==
+X-Gm-Message-State: AB4q+uFiN7vn0okgX50LrphjAaqgiA0WnAXZCqXcwx4Y83Yh9OSGA9P+
+ pAkL7uVFCMNlotHahfSZ3u7Pr26JAPJNn7zxm/aOgvvrlus+cSnxZJ3RmqDz0zzgcSCiwCTi
+X-Gm-Gg: AZFdTZfpFg+zLscZkPhcuzJRLjJGmJAOiSEjvcXziiKiuUnq0GGcvt7IeVRKgE+UZA6
+ bs+Ixolt7yXLPGrecwMADii3Widsj1f5Xv4gy42vVd+sGuokw75L1AnRVvuV+ReffZe+NMeCJ8b
+ 7H8wn6KPd4eWE3khYs2ho5cLX11GkuQAt2RqjbK0CJwkKHa2zxhSF87wV/MJ+3Gsk9OoX2/Ggkl
+ piEViLFH2GV1i26s2I9xH/dQLgjo5FBasNRBwibsW2iVbmtLHEInn5Li5YUoA04xdUr21eUlEIe
+ AI3shb1ds9NC3YmPEi65W5vDZOxwIfBSESazFzt9Cc9Y7nhwGtgzzMGhXwpW2C+67K4xAwKRje8
+ 5aGwZwW4BudJH4/jh87/NJzfPV7oBNIsglgiD+CckN4nm3VSdnSBjnTy4VBJ5nrn4AoH1pdRFPP
+ Iw0TEtO+N7u5uJ/y0bTpDazmZkgqV4KaE5na4+eYtbgwfkqOkuCm+gstn2ZjIRzqgEiKRByIDI+
+ RY/36U/bOlRUy8Me9YOX8VwOsRNI867ID78ijZaMNL+0dZQmoVcVVl65+1KF8zlW2KkXXsAW3Yv
+ 5EiVM9UNRsDvgNBHhtfZRjrw9HLNYSgjU7Nz0r9FqTaKxdlMmm7BzNcyD/9Z5QhUswzdRrg/VMT
+ 9wMmR4+pagu1Tw4IXjCj5
+X-Received: by 2002:a05:600c:3111:b0:4bc:1dce:fa57 with SMTP id
+ 5b1f17b1804b1-4bdcf8c1317mr275632595e9.35.1798380129479; 
+ Sun, 27 Dec 2026 06:02:09 -0800 (PST)
+Received: from [192.168.1.119] (189-117-107-89.kamensktel.ru. [89.107.117.189])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7610e4ff8sm106463845ad.31.2026.12.26.09.22.18
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 26 Dec 2026 09:22:21 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
- Icenowy Zheng <zhengxingda@iscas.ac.cn>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v2] drm/verisilicon: use ERR_CAST instead of ERR_PTR(PTR_ERR())
-Date: Sat, 26 Dec 2026 22:52:07 +0530
-Message-ID: <20261226172214.4629-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
+ 5b1f17b1804b1-4bdb5f32b42sm402038775e9.1.2026.12.27.06.02.06
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 27 Dec 2026 06:02:08 -0800 (PST)
+Message-ID: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
+Date: Sun, 27 Dec 2026 19:02:06 +0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Content-Language: ru
+To: Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-staging@lists.linux.dev
+From: Nikita Rusakov <nrusakov079@gmail.com>
+Subject: [PATCH] staging: fbtft: drop unused argument from FBTFT_SPI_DRIVER()
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,58 +87,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ERR_CAST says the same thing without the round trip through an error
-code.
+The _compatible argument of the FBTFT_SPI_DRIVER() macro is never
+referenced in its body, because the OF device ID table is defined
+separately by FBTFT_DT_TABLE() in both callers.
 
-Reviewed-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+Remove the unused parameter from the macro definition and its two
+call sites (FBTFT_REGISTER_DRIVER() and FBTFT_REGISTER_SPI_DRIVER())
+to simplify the interface and resolve the checkpatch.pl warning about
+an unused macro argument.
+
+Signed-off-by: Nikita Rusakov <nrusakov079@gmail.com>
 ---
+ drivers/staging/fbtft/fbtft.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Notes:
-    v2:
-      - v1 was not applying on latest tree, so rebased on next-20261221.
-        There is no change in the code.
-      - added Reviewed-by of Icenowy, thanks for that
-    v1: https://lore.kernel.org/all/20261001163104.51165-1-sinha.aryan03@gmail.com/
-
- drivers/gpu/drm/verisilicon/vs_bridge.c | 2 +-
- drivers/gpu/drm/verisilicon/vs_crtc.c   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/verisilicon/vs_bridge.c b/drivers/gpu/drm/verisilicon/vs_bridge.c
-index 503a4b3da..9a6df5ad6 100644
---- a/drivers/gpu/drm/verisilicon/vs_bridge.c
-+++ b/drivers/gpu/drm/verisilicon/vs_bridge.c
-@@ -327,7 +327,7 @@ struct vs_bridge *vs_bridge_init(struct drm_device *drm_dev,
- 				       bridge_funcs);
- 	if (IS_ERR(bridge)) {
- 		drm_bridge_put(next);
--		return ERR_PTR(PTR_ERR(bridge));
-+		return ERR_CAST(bridge);
- 	}
+diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
+index 9a9c68b703..7ad3d0299a 100644
+--- a/drivers/staging/fbtft/fbtft.h
++++ b/drivers/staging/fbtft/fbtft.h
+@@ -279,7 +279,7 @@ static const struct of_device_id dt_ids[] = {					\
+ };										\
+ MODULE_DEVICE_TABLE(of, dt_ids)
  
- 	bridge->crtc = crtc;
-diff --git a/drivers/gpu/drm/verisilicon/vs_crtc.c b/drivers/gpu/drm/verisilicon/vs_crtc.c
-index c24c1588c..3220fd774 100644
---- a/drivers/gpu/drm/verisilicon/vs_crtc.c
-+++ b/drivers/gpu/drm/verisilicon/vs_crtc.c
-@@ -172,7 +172,7 @@ struct vs_crtc *vs_crtc_init(struct drm_device *drm_dev, struct vs_dc *dc,
- 	primary = vs_primary_plane_init(drm_dev, dc);
- 	if (IS_ERR(primary)) {
- 		drm_err(drm_dev, "Couldn't create the primary plane\n");
--		return ERR_PTR(PTR_ERR(primary));
-+		return ERR_CAST(primary);
- 	}
+-#define FBTFT_SPI_DRIVER(_name, _compatible, _display, _spi_ids)		\
++#define FBTFT_SPI_DRIVER(_name, _display, _spi_ids)				\
+ 										\
+ static int fbtft_driver_probe_spi(struct spi_device *spi)			\
+ {										\
+@@ -319,7 +319,7 @@ static void fbtft_driver_remove_pdev(struct platform_device *pdev)	   \
+ 									   \
+ FBTFT_DT_TABLE(_compatible);						   \
+ 									   \
+-FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL);			   \
++FBTFT_SPI_DRIVER(_name, _display, NULL);				   \
+ 									   \
+ static struct platform_driver fbtft_driver_platform_driver = {             \
+ 	.driver = {                                                        \
+@@ -363,7 +363,7 @@ static const struct spi_device_id spi_ids[] = {					\
+ };										\
+ MODULE_DEVICE_TABLE(spi, spi_ids);						\
+ 										\
+-FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
++FBTFT_SPI_DRIVER(_name, _display, spi_ids);					\
+ 										\
+ module_spi_driver(fbtft_driver_spi_driver)
  
- 	/* Create our cursor plane */
 -- 
-2.46.0
+2.39.2 (Apple Git-143)
 
