@@ -2,94 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70F3606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 06:02:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38A3606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 06:13:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpSsHt3C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BId6hQX0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 492EF10E2EC;
-	Sun, 27 Dec 2026 06:02:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E58AF10E2EC;
- Sun, 27 Dec 2026 06:02:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46D2210E010;
+	Sun, 27 Dec 2026 06:13:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B6B0110E010;
+ Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0D6446018A;
- Sun, 27 Dec 2026 06:02:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798351328;
- b=emHjB7zhUcfvYoXKD6VeqFaFy1VgXxNo1zwLZvenS00JIilCgiiXxe4MN0gJUlOOI5Wi
- pp6SUt8FN2i6IhJNVSkECSURUYKWCmuSVRZjT6quuJYS7S7GiuoWIE8WHVDFflPw0ykBD
- jSXkCx3jACjIXWQP4kXXOv4MLHBrT8EDL76NHtHW+ht/7sud5K+h2xVssKFMbmK0gPKsu
- pPOiRjBDAizbPwp+JZfioSWMFgzGvjQho5TJuSwyllABpWMDqAOfHdYWU4AoNxMkDKu8b
- l8jK+ZUxfwuXH8BY7MZvhcXRVY0uHgK4eyUj4+erO0zY2JMCFBWJzs2Q13/M0wkURkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798351328;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
- b=bv4lh7DozSSZvHXl10B+7w7Y0+e61dJxebwY80pfMxooss+HHc+2Ie/0guWGcTqbpCaZ
- pGLj76iQfb7hmXSkMA7mza/juJxHO1UP9nb85lyQ0pxhcLR6SDTWV+KpV6bc5LIlEPvP1
- DIGc4QjIT/Xzu1rLU6QqPuP9GxZ6fwFT94xgaxu+mVhAeTigUtAZn2FSyM/Z4rePJ6rZc
- vkGH7mNm9/LYAihvrOx7G40ydBHabhJf8uYNIv5Y/YowKJBcxR5HR4XGkfz1xy4v2Lhrl
- bZCLEWGRCkukDW2rh9GKG0HD+lY5v7rvVO4/EEidWX3FoOOItwNPRg/qVNjtfKA+WVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 38FA21F000D9;
- Sun, 27 Dec 2026 06:02:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 717494352C;
+ Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387441F000D9;
+ Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798351328;
- bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=dpSsHt3ClD9RxVL5HjJ5zwX8bunik0MdQaBGc/F0SgoMIF+hrGNOa2G+NrxCMfOEU
- V3+5MmQlPzoyQuYTLHhxbJW3IcH3dES2sP+hUMWt0RM1IF5aikn73Sd/VcIhG4KjmL
- a8T6jor3YPikz3DVGDagofKtlQzfAJogCnm3KSvfxffLOTZ7aZyIjmOaL4eXbUbrBS
- nrELoGAMAsM+Ej3UvL+FikdrWTQuXZEusRWup1FeJusK8cYRzweOkxyPUevWRyGqNS
- Xuohz7GjeCT13eoVcHHYtxT2w+qtEugmuhcmN9zEW8b+3J85cHO+/g5JQhPUKHlvyZ
- AD2XBoC+LQBpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id AB1C257FAF;
- Sun, 27 Dec 2026 06:02:07 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 14:01:59 +0800
-Subject: [PATCH v3] drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
+ s=k20260515; t=1798351983;
+ bh=eP9djfvUaWSBFC8IQ+m5pG24Q8BP3/W1WPsNGKeTDW0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=BId6hQX0bigWF7DqPji8bdTVRDnEnqK9QavLY9R9Am+fMbP2zZ/75bt9Pu/FLbUc1
+ 4n0+jWxwLowZRPP4N0TLSv2qSqoZdPVjQSvAEebQx5kaSsCnuoIbgRzFzISq+GnFaH
+ pxbTYJZUhzslbkQDgBcRmn4uvpDCGS0QKc2dTSlBMXeKctYVdrtPfYp3+xG8YjCrhJ
+ ZpcYMdUZbgLpsmu4Q1Df2o8d7EsIVzzjBtqKJAME5rsixGBjaBVYvQ4/ZvHW13NcDW
+ gIIDZWtvvkv69T9jDHoAsZ6sKMgLzob799JzYU3zbMfpEUaFk0HuyTGV+dwrp8p/WJ
+ nAAQfVPEuWNQA==
+Message-ID: <sashiko-outbox-289436@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] drm/amd/display: Restore flip throttling with
+ VRR on DCN
+To: "Dmitry Bakhmatov" <desmitry@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227-amdgpu-vrr-flips-v2-1-973f2eac8335@gmail.com>
+References: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
+ <20261227-amdgpu-vrr-flips-v2-1-973f2eac8335@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-10-msm-gpu-ctx-seqno-v3-1-7a41e9d4ad6e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANapMGsC/43NQQ6CMBCF4auQrh3TlgjiynsYF6WdwhhKkQLBE
- O5uwY1Lln/y8r2FBewJA7slC+txokC+jZGeEqZr1VYIZGIzyWUmpMyhGR0pEBxccFB1I+hhhoD
- v1kOaW65FKpVRyCLQ9Whp3vHH89dhLF+oh03cFjWFwfef/X0S2+7Q0SRAQJZxnRl+NUWJ98opa
- s7aO7YdTfI4JSNV2PzCTWmk1fqfWtf1C5sdQAghAQAA
-X-Change-ID: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, freedreno@lists.freedesktop.org, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351320; l=2575;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=jyhoC5/SYW00zlvpUXRIBoeDu5cVo5EUNOdA1w0vDp8=;
- b=Ff0zTY4Dn0KFbAVnoWy6YswjOD9SSwK4hL2vtDLKlXZJC4rw6EAOBEIA8n+BrLzDoRL/5Lwfb
- R2yltkMR9paCLIYgvRuqSj48Gtj/seVbRqjuDUhuCi7ksV3vdoJ5bNL
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 06:13:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,80 +51,99 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: 0x200kb@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bin Kong <0x200kb@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amd/display: racy read of DRM-internal vblank->last under
+  event_lock
+- [Medium] drm/amd/display: non-VUPDATE vblank->last updates stall VRR
+  flips
+--
 
-a2xx, a3xx, a4xx, and a5xx submit paths skip
-MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
-submit->queue->ctx->seqno. While a6xx_gpu resets
-gpu->rb[i]->cur_ctx_seqno = 0 inside its hw_init(), a2xx through a5xx
-do not. After runtime suspend/resume or GPU recovery triggers
-msm_gpu_hw_init(), hardware state is reset, yet the first submit from
-the previously active context skips its context restore buffer.
+commit d063810df4ad79d2b5b4b27080fdb6cc0318e143
+Author: Dmitry Bakhmatov <desmitry@gmail.com>
 
-Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
-gpu->funcs->hw_init() succeeds so every Adreno generation restores
-context state on the next submit.
+drm/amd/display: Restore flip throttling with VRR on DCN
 
-Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
-autosuspend enabled.
+This commit restores VRR flip throttling on DCN by reading
+drm_crtc_vblank_crtc(pcrtc)->last as last_flip_vblank in
+amdgpu_dm_commit_planes() instead of
+acrtc_attach->dm_irq_params.last_flip_vblank.
 
-Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
-Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index ba140812fe7a4..e95cf70871ec2 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> @@ -4306,7 +4306,17 @@ static void amdgpu_dm_commit_planes(struct drm_ato=
+mic_commit *state,
+>  			 * on late submission of flips.
+>  			 */
+>  			spin_lock_irqsave(&pcrtc->dev->event_lock, flags);
+> -			last_flip_vblank =3D acrtc_attach->dm_irq_params.last_flip_vblank;
+> +			/*
+> +			 * DCN doesn't use the pageflip irq, which records that
+> +			 * vblank. Take the last one that DRM has counted there,
+> +			 * at VUPDATE: a flip programmed after VUPDATE but in
+> +			 * the same vblank doesn't end the front porch of the
+> +			 * next frame early, even if no flip has latched in it.
+> +			 */
+> +			if (amdgpu_ip_version(dm->adev, DCE_HWIP, 0) !=3D 0)
+> +				last_flip_vblank =3D drm_crtc_vblank_crtc(pcrtc)->last;
+> +			else
+> +				last_flip_vblank =3D acrtc_attach->dm_irq_params.last_flip_vblank;
+>  			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
 
-Tool disclosure: an AI coding assistant assisted with auditing
-MSM_SUBMIT_CMD_CTX_RESTORE_BUF skipping across runtime suspend/resume
-on Adreno 225 and drafting this patch; verified on real MSM8960 /
-Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
-rebased onto linux-next (next-20261221).
----
-Changes in v3:
-- Declare the loop counter inside the for statement (Rob Clark).
-- Resend with full dri-devel, freedreno, and linux-arm-msm CC list
-  (accidentally dropped due to terminal line wrap in v2).
-- Link to v2: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v2-1-9f750dbd2fcc@gmail.com
+[Severity: Medium]
+Can reading drm_crtc_vblank_crtc(pcrtc)->last under event_lock race with
+DRM core updates to vblank->last?
 
-Changes in v2:
-- Update Fixes tags to point to the commits that introduced runtime PM
-  re-initialization and GPU recovery instead of later context-tracking
-  refactorings.
-- Link to v1: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com
----
- drivers/gpu/drm/msm/msm_gpu.c | 2 ++
- 1 file changed, 2 insertions(+)
+struct drm_vblank_crtc::last is an internal DRM wraparound field updated
+with a plain store under dev->vblank_time_lock in store_vblank(), not
+under dev->event_lock.  With CRC capture active, dm_crtc_high_irq_handler()
+calls amdgpu_dm_crtc_handle_crc_irq() without holding event_lock:
 
-diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 1fa22d3d1..e5e01e016 100644
---- a/drivers/gpu/drm/msm/msm_gpu.c
-+++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -169,6 +169,8 @@ int msm_gpu_hw_init(struct msm_gpu *gpu)
- 	disable_irq(gpu->irq);
- 	ret = gpu->funcs->hw_init(gpu);
- 	if (!ret) {
-+		for (int i = 0; i < gpu->nr_rings; i++)
-+			gpu->rb[i]->cur_ctx_seqno = 0;
- 		msm_perfcntr_resume(gpu);
- 		gpu->needs_hw_init = false;
- 	}
+CPU0                              CPU1
+amdgpu_dm_commit_planes()         dm_crtc_high_irq_handler()
+  lock(&dev->event_lock)            amdgpu_dm_crtc_handle_crc_irq()
+                                      drm_crtc_accurate_vblank_count()
+                                        lock(&dev->vblank_time_lock)
+                                        ... -> store_vblank()
+  read vblank->last                       vblank->last =3D last  <-- data r=
+ace
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+This causes a data race (and KCSAN splat) with a potentially stale or torn
+read, and reaches directly into DRM core private state.  Recording a
+driver-owned counter under event_lock (or taking vblank_time_lock via a
+DRM core helper) would avoid both issues.
 
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
+[Severity: Medium]
+Can non-VUPDATE updates to vblank->last stall VRR flips for the entire
+extended front porch?
 
+amdgpu_get_vblank_counter_kms() increments the hardware counter by 1 as
+soon as scanout enters the front porch (vpos >=3D 0), before VSYNC and
+VUPDATE.  Any drm_update_vblank_count() call during the front porch stores
+the next frame's counter N + 1 into vblank->last before VUPDATE fires.
 
+For example, an immediate flip with VRR active calls
+drm_crtc_accurate_vblank_count() in amdgpu_dm_commit_planes(), advancing
+vblank->last to N + 1.  On an overlay flip, commit_planes_for_stream()
+skips program_manual_trigger(), leaving scanout in the front porch.
+
+A subsequent synchronous flip then computes target_vblank =3D N + 2 and
+stalls in the usleep_range(1000, 1100) polling loop until hardware reaches
+the maximum vblank duration, delaying the commit by up to 25-33 ms on a
+30-120 Hz panel.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-amdgpu-vrr=
+-flips-v2-0-973f2eac8335@gmail.com?part=3D1
