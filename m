@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2355606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 10:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E3C606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 12:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiDiiZLV
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAM49ZKb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E89110E82B;
-	Sun, 27 Dec 2026 10:36:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19E5110E452;
+	Sun, 27 Dec 2026 12:03:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 91B7F10E82B
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 10:36:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC6FA10E452
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 12:03:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2E0B3439CD;
- Sun, 27 Dec 2026 10:36:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38241F000D9;
- Sun, 27 Dec 2026 10:36:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 707D440BB3;
+ Sun, 27 Dec 2026 12:03:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402CF1F000D9;
+ Sun, 27 Dec 2026 12:03:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798367802;
- bh=jaK4l+akZuwDB2SktGnPqO5pvmUr86BwKdywHP/2xpo=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QiDiiZLV5GgCNBVjiqeox4sjMgoaE5nI/h3CSDMZonWxzWeLQbUjh+fZeee4P7/k5
- 7edeniVL4jH/PSTevDRGVkCDByb3n/zrikyow5OVH0NC0Hf0x3SVoYpOdwP4Iz3bZD
- jv0VcKAxEvLym9fzTvC17dvbj2CfdbMsPMMAqMiuw0fGY7t6t/5Nd/OQGmYcqpx7t/
- mpyxs5wQm7HacukkcNfTUqq+CsNtZMl5m+sfKR924bvy8AdRgTnnxmgq0zUNgnXoCQ
- 4YfO6uNUk/V+vpBQGKLF1kAX+kwqRf/X5aO8xwZsGAKZ7OwMA4kwQr5HAAretUuL5s
- VnamJKOjSrspA==
-Message-ID: <sashiko-outbox-289536@kernel.org>
+ s=k20260515; t=1798373029;
+ bh=8Z6kxUQyMOKU8TgBBIO/+AhH2gDMTVCPsCzyvGkDmGQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GAM49ZKbZBqgxZKETatnp1/BvqBDVT9lUeaQYo1+JJducMEZz2+wgizFKxYaoqTKb
+ PrpcuAtF5yGrZl5wSdd9fxjaxVIPpJgAr09NRgtK2ZKguMyp+MGXRQmyK7lcTTgCwC
+ pMmE+dtonoUQZy3YkKNyJPyNpy3ITtQCXVZwelJUpIhp8KEbAbJnRfwtOTY3t6nLP0
+ 1dF/Fy8qk+54yltmpPi7F1MDuuNobM7bEcv9IctcRz0wUZL8ZyoHU0nWGSJqW2KFoE
+ btYsXUb61ytKsgeV6CsHobmY8cicozQ5kIOmZfRd2THS7u4mvkPhR30cB8xs5sJUBE
+ uMxXMBWu2gl9g==
+Message-ID: <sashiko-outbox-289565@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/exynos: g2d: Replace
- create_singlethread_workqueue with alloc_ordered_workqueue
-To: "George Karagounis" <taterraster@gmail.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227102456.7865-3-mail@taterr.org>
-References: <20261227102456.7865-1-mail@taterr.org>
- <20261227102456.7865-3-mail@taterr.org>
+Subject: Re: [PATCH v2] drm/vkms: Register configfs last in vkms_init()
+To: "Hwangyu Choi" <asdsxc@nate.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227115308.1432-1-asdsxc@nate.com>
+References: <20261227115308.1432-1-asdsxc@nate.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 10:36:41 +0000
+Date: Sun, 27 Dec 2026 12:03:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,55 +60,94 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/exynos: g2d_probe() keeps WQ_MEM_RECLAIM after dropping
-  __WQ_LEGACY
+- [Medium] drm/vkms: vkms_init() exposes DRM/fbdev devices before
+  configfs registration
 --
 
-commit 8acfd6a2820f9902d249134d7684159ae328f91c
-Author: George Karagounis <taterraster@gmail.com>
+commit fed21146b91be8e4b9a3c0b4df86e7d08ad4ab22
+Author: Hwangyu Choi <asdsxc@nate.com>
 
-drm/exynos: g2d: Replace create_singlethread_workqueue with alloc_ordered_w=
-orkqueue
+drm/vkms: Register configfs last in vkms_init()
 
-This commit replaces create_singlethread_workqueue() with
-alloc_ordered_workqueue() passing WQ_MEM_RECLAIM in g2d_probe().
+This commit moves vkms_configfs_register() to the end of vkms_init() so
+that configfs is only registered after creating the default VKMS device,
+tearing down the default device if configfs registration fails.
 
-> diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/ex=
-ynos/exynos_drm_g2d.c
-> index 280c1a41342ac..a470ee58fead5 100644
-> --- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-> +++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-> @@ -1464,7 +1464,7 @@ static int g2d_probe(struct platform_device *pdev)
+> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_=
+drv.c
+> index f851cef4ffa68..dcee3d482ef8a 100644
+> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+
+[ ... ]
+
+> @@ -235,14 +231,27 @@ static int __init vkms_init(void)
+>  		return PTR_ERR(config);
 > =20
->  	g2d->dev =3D dev;
+>  	ret =3D vkms_create(config);
+> -	if (ret) {
+> -		vkms_config_destroy(config);
+> -		return ret;
+> -	}
+> +	if (ret)
+> +		goto out_config;
+> +
+> +	/*
+> +	 * Register configfs last. Once it is registered, userspace can create
+> +	 * devices that hold module references, and a failed init cannot
+> +	 * remove them.
+> +	 */
+> +	ret =3D vkms_configfs_register();
+> +	if (ret)
+> +		goto out_destroy;
 > =20
-> -	g2d->g2d_workq =3D create_singlethread_workqueue("g2d");
-> +	g2d->g2d_workq =3D alloc_ordered_workqueue("g2d", WQ_MEM_RECLAIM);
->  	if (!g2d->g2d_workq) {
->  		dev_err(dev, "failed to create workqueue\n");
->  		ret =3D -EINVAL;
+>  	default_config =3D config;
+> =20
+>  	return 0;
+> +
+> +out_destroy:
+> +	vkms_destroy(config);
+> +out_config:
+> +	vkms_config_destroy(config);
+> +	return ret;
+>  }
 
 [Severity: Medium]
-Should g2d->g2d_workq drop WQ_MEM_RECLAIM instead of keeping it?
+Can calling vkms_create() before vkms_configfs_register() cause a
+use-after-free of the module and vkms_config if configfs registration
+fails?
 
-create_singlethread_workqueue() sets __WQ_LEGACY | WQ_MEM_RECLAIM, and
-check_flush_dependency() ignores workqueues with __WQ_LEGACY set.
-Dropping __WQ_LEGACY while keeping WQ_MEM_RECLAIM is not a no-op: it
-newly arms the flush-dependency WARN_ONCE check on g2d->g2d_workq.
+vkms_create() publishes /dev/dri/cardX via drm_dev_register() while
+vkms_init() is still in MODULE_STATE_COMING.  Because module_is_live()
+is true in that state, userspace can open the device and take a module
+reference via drm_stub_open() before vkms_configfs_register() runs.
 
-g2d->g2d_workq only serves userspace 2D blits and does not participate in
-memory reclaim, so keeping WQ_MEM_RECLAIM also keeps an unnecessary
-rescuer kthread.  On async completion, g2d_runqueue_worker() runs
-g2d_free_runqueue_node() -> g2d_unmap_cmdlist_gem() -> exynos_drm_gem_put().
+CPU0                              CPU1
+do_init_module()
+  vkms_init()
+    vkms_create(config)
+      drm_dev_register()
+                                  open("/dev/dri/cardX")
+                                    drm_stub_open()
+                                      fops_get(vkms_driver_fops)
+    vkms_configfs_register()
+      /* fails */
+    vkms_destroy(config)
+    vkms_config_destroy(config)
+  free_module(mod)
+                                  ioctl() / close()
+                                    vkms_driver_fops  <-- use-after-free
 
-If userspace already closed an imported PRIME dma-buf handle,
-exynos_drm_gem_destroy() synchronously invokes drm_prime_gem_destroy()
-and exporter callbacks.  Flushing any !WQ_MEM_RECLAIM workqueue from that
-path will now emit a WARN_ONCE splat that __WQ_LEGACY used to suppress.
+On a failed init, do_init_module() drops only its own module reference
+and calls free_module() without waiting for open file descriptors.  Any
+later ioctl or close on that fd then dereferences freed module memory;
+/dev/fbX registered by drm_client_setup() has the same problem.
 
-Passing 0 in alloc_ordered_workqueue("g2d", 0) and updating the commit
-message avoids both the warning and the unused rescuer thread.
+Even with the pending module-loader patch that waits for module
+references, an open fd keeps insmod blocked.  Because vkms_destroy()
+uses drm_dev_unregister() rather than drm_dev_unplug(), an ioctl on the
+open fd can also reach vkms_connector_detect() and use freed config.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227102456.7865=
--2-mail@taterr.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227115308.1432=
+-1-asdsxc@nate.com?part=3D1
