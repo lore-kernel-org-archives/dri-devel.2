@@ -2,45 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4190606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:14:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgCJOaWq
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ACB606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:19:53 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4299210EA20;
-	Sun, 27 Dec 2026 17:14:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CF36610EA20;
- Sun, 27 Dec 2026 17:14:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 42899438F8;
- Sun, 27 Dec 2026 17:14:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070A21F000D9;
- Sun, 27 Dec 2026 17:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798391676;
- bh=37UTww7Z+pSuLRvy/UhQ1jPEvWJrKGvnO0iOSNu2b+A=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XgCJOaWqenFKs4H8GshsMpX7PR6LsPsY7c4s3y/KG7JbdyhtcBJO0CjUEze7vYRjo
- 7Pe5EtkjHX9mV4xHSgijcyxPN4BGmojRUCu2QxztzGle/n3+bdLPhHwjGd1U+LhAL6
- qnbp/aHP73OAkAFGaQH9RVIWpBnKhWTQ0M0eN98fjzshYwof3iB3ce2oJ3SnZIP3i/
- ULiI0sbCrYCGFsr6oNwmgaTFdD13V7vY03XDfJD5FuhdPSRUKEXzBlFM9iG0DzKiAJ
- NR30NObBtkrlDUJi2GGpwgIoF4Tg+N7ejvRrn9NkrsPFiCjn4bL63v/yB4RlJ9CXQt
- nCIrAFLZCoy8Q==
-Message-ID: <sashiko-outbox-289690@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/3] drm/amd/display: Restore flip throttling with
- VRR on DCN
-To: "Dmitry Bakhmatov" <desmitry@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227-amdgpu-vrr-flips-v5-1-9562975b0fbe@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com>
- <20261227-amdgpu-vrr-flips-v5-1-9562975b0fbe@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F4BA10E7AF;
+	Sun, 27 Dec 2026 17:19:52 +0000 (UTC)
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com
+ [74.125.224.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6931A10E8F4
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 16:11:07 +0000 (UTC)
+Received: by mail-yx1-f54.google.com with SMTP id
+ 956f58d0204a3-681d866374cso4366927d50.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 08:11:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798387866; cv=none;
+ d=google.com; s=arc-20260327;
+ b=XUHwhX8Y9CGEnOLfh+LeLciK/+4j2QxNkKh+HzWXMRM9CCFpMzDg+aFKA7OEwVMmiq
+ 36VS9BXDX24yNZw2p3Wh0GK4oIjh/dV9V5wdwYx6eiC17JZWaSxNJbNKxjiItEKFgwnx
+ HhWjoSI8TuEITkWGtqqtEDEvrBdJSnP6D3c7rDGKfwMyGfzf2f2iMwqo7moTgHCSi32d
+ hsDWBdOaUcVcaT5H6AzkGNEHL9p9i66aYqpFerRjAxDSXUdK3KS6lm4hgd0YCr5cK+Lp
+ Pnt8rw+yEvD1f/M1vqGMFzxxze6ewlzQtBKTsaU0eK9zHbi9Ui4/88MSOixeSQaOZPtP
+ QMxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :reply-to:in-reply-to:references:mime-version;
+ bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+ fh=6izuTXiR9oakY9gENvgTUZiVLJlSRAQpb1B7eYhE3Rg=;
+ b=aCblauPOVyu0ZzNTKFEy2b+RmOZpHU9vo7UP/jfQthV1R/nQaFp0UW3A4OjnLVIi+e
+ Te8EdAAJq/ipBR/jEIwvC5hxaD1FQsxDVN6LDYeD41nMstLMllb9ElFm9vHz6wPYrFQt
+ 53eYLN1WW01uqf8cIQwL8pS/m7QiNzgQSptiJ/7kqlbqLDpGO5QCVNjMseA6WRr5ryoR
+ 4PwaFk92YMBPncH9kc3favExewMg5AeAxlMvCMZkphEipWd5IdjMqiS6AbU18jZYbF6C
+ xYqubNTyLQ1rXPX6jgVEnNV3XEK3cKOF756tgqsGf1ryHYP2IHofbKTzsuJYYtT9yTHd
+ UIZQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798387866; x=1798992666;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+ b=mh9DuMupuL3J+xejiixd6BCzzwJRJnB13+F2Dgujwp6whAJdxnM0dRTT7G/sUISV3x
+ 8iZBCoThnRbNT0ulMslpFtMODcX9+eRJUAE0mk02ODJUFr3AG6iFQTPkFht/9+iO1fD5
+ +wqjbeh4/OlH14MaK3gjr3+iAs33CqnLkmYyvlVzjgmAUrNGI3c3FXeVyVLL23aMrFqg
+ RZzcHoWXrapjIqyncPNHOpsIOvY+PQ7QmJ354Evv2W5bfAuJbtNsjlJrMeOAyZ2/LlSj
+ COj45x99rJle400kEia2O8v3qqJkAJ0jQzGWIIGkmGRHSz7TWAK3doROem6ely8tqtSd
+ yu5g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFSBSXFxkeZn8TkMUJCgxvaCxINxPo1ejzT9koXYg/oeNnrrnhwcAfZSbBU3y0JrTk7ZqKGdE+Ds/o=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHs/NS3GKcC2MNNpnmYMdubqbaoB4QKy6CpgVvRd/1L79zMLJwN
+ fFcEjoTk0rw6tOMpZq37FjF3s7NmOUCPOBI8/r0A/tXYNjPRWQ51nREsWeW1HUq3JGni4T8YNcL
+ 5Z2uTaZjHx7kFvtnq2XiDV9JtyQ6RLck=
+X-Gm-Gg: AZFdTZdP/YvzMQeQFLsweEtH2JpUmn498RmZiyMwXCaO56Qu8TunfdmdkJQvFImpe6l
+ FK9eIBDMwVG7fLL/ucqO2y1dPuEQ5euOtnAh5vJegB52bKQIRFyA8A9QeKS+s/Zvd4MWkDUD8F8
+ UkGPgMZPDvy/rUZdmWcQ93uhjVy3fi8laA/IuDkdtQntawWMX9W2Y7DSBrBN+Gknp5tSOgbjz+G
+ J8RwCEEta/UOarBZ7KxwEgo6cO2agqZB4/NYGlXhbJeEDSowryvWNnI5qCk+DY3xfQjkwteHDYk
+ 84IBU4pRPL3+x6ewtIJiMtdcBDEAsRJ4YxaicEb31zRCPjOTEw3r5BSrmSU+2k+8i1hstODTZib
+ F5tVrtP5LacncvLCKouHQUFxVNdhroCTRYJHfL7gN07s47WF8bWGztZuRGwDu/JPozv7sQRs9Lg
+ NkNDy4MfUT18uXhaYefUWbrUNpibA4lVF6z8nsuerqebACrw==
+X-Received: by 2002:a53:ee5b:0:b0:681:de00:849b with SMTP id
+ 956f58d0204a3-68208c1883amr4707742d50.34.1798387866237; Sun, 27 Dec 2026
+ 08:11:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 17:14:35 +0000
+References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
+ <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com>
+ <sashiko-outbox-289654@kernel.org>
+In-Reply-To: <sashiko-outbox-289654@kernel.org>
+From: Brad Fitzpatrick <brad@danga.com>
+Date: Sun, 27 Dec 2026 08:10:53 -0800
+X-Gm-Features: Aa3M54pCb55-CZ-n0BcdxhKtqw42mRqiRu1Jw2MZNuJmeL-OfH8YV6a1zADRcHw
+Message-ID: <CAKPOmqNPHzrbcEyZgcbA_0WYfO2xgawy1UMFWT4kDHBU7joYPg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Sun, 27 Dec 2026 17:19:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,214 +90,24 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: brad@danga.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/amd/display: vupdate_recorded reset in
-  amdgpu_dm_commit_planes() races IRQ
-- [Medium] drm/amd/display: dm_throttle_vrr_flip() reads MMIO without
-  reset_domain->sem
-- [Low] drm/amd/display: stale vupdate_recorded across GPU reset in
-  dm_resume()
-- [Low] drm/amd/display: stale last_vrr_flip_vblank never invalidated in
-  VRR
-- [Low] drm/amd/display: redundant OTG MMIO and lock traffic on DCN VRR
-  flips
---
+On Sun, Dec 27, 2026 at 7:38=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: rockchip: enables nonexistent HDMI on NanoPi R3S
 
-commit 49dd2af8b5bbbd5dafaf32a08de2b307d79fe65a
-Author: Dmitry Bakhmatov <desmitry@gmail.com>
+Good bot. Indeed:
+https://wiki.friendlyelec.com/wiki/index.php/File:R3S_compared_to_R3SLTS.jp=
+g
 
-drm/amd/display: Restore flip throttling with VRR on DCN
+I have the R3S-LTS.
 
-This patch restores VRR pageflip throttling on DCN by recording the vblank
-counter at VUPDATE_NO_LOCK in dm_crtc_high_irq_handler() and waiting in
-dm_throttle_vrr_flip() when a flip arrives too late in the same vblank.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index ba140812fe7a4..1352e4da03aca 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -4032,6 +4032,79 @@ static void dm_release_self_refresh(struct amdgpu_=
-display_manager *dm,
->  		amdgpu_dm_replay_set_event(dm, stream, false, replay_event_hw_programm=
-ing, false);
->  }
-> =20
-> +static bool dm_is_same_vblank(u32 a, u32 b)
-> +{
-> +	/* The hardware counts to 24 bits */
-> +	return !((a ^ b) & 0xffffff);
-> +}
-> +
-> +/*
-> + * With VRR, a flip ends the front porch if it is programmed before VUPD=
-ATE. It
-> + * is too late for that after VUPDATE, and also when an earlier flip has=
- ended
-> + * the front porch, as VUPDATE follows soon. A late flip is shown only a=
-fter the
-> + * longest frame, so wait until the vblank is over. For DCN with dc_lock=
- held.
-> + */
-> +static void dm_throttle_vrr_flip(struct amdgpu_display_manager *dm,
-> +				 struct amdgpu_crtc *acrtc,
-> +				 const struct dc_stream_state *stream,
-> +				 bool wait_for_vblank)
-> +{
-> +	struct dm_irq_params *params =3D &acrtc->dm_irq_params;
-> +	int vpos, hpos, stat;
-> +	ktime_t timeout;
-> +	bool too_late;
-> +	u32 vblank;
-> +
-> +	/* It is over sooner than the shortest frame, but don't wait forever */
-> +	timeout =3D ktime_add_ns(ktime_get(),
-> +			       drm_crtc_vblank_crtc(&acrtc->base)->framedur_ns);
-> +
-> +	for (;;) {
-> +		/* As in amdgpu_get_vblank_counter_kms(), but keep the position */
-> +		do {
-> +			vblank =3D amdgpu_display_vblank_get_counter(dm->adev,
-> +								   acrtc->crtc_id);
-> +			stat =3D amdgpu_display_get_crtc_scanoutpos(dm->ddev,
-> +								  acrtc->crtc_id,
-> +								  GET_DISTANCE_TO_VBLANKSTART,
-> +								  &vpos, &hpos,
-> +								  NULL, NULL,
-> +								  &acrtc->base.hwmode);
-> +		} while (vblank !=3D amdgpu_display_vblank_get_counter(dm->adev,
-> +								     acrtc->crtc_id));
-
-[Severity: Medium]
-Can this polling loop read display MMIO concurrently with a GPU reset or IP
-soft reset?
-
-Unlike amdgpu_get_vblank_counter_kms(), dm_throttle_vrr_flip() calls
-amdgpu_display_vblank_get_counter() and amdgpu_display_get_crtc_scanoutpos()
-in task context without down_read_trylock(&adev->reset_domain->sem).  Those
-helpers reach RREG32() -> amdgpu_device_skip_hw_access(), which trips
-lockdep_assert_held(&adev->reset_domain->sem) whenever a reset holds the
-write lock after dm_resume() drops dm->dc_lock or during an IP soft reset
-that never takes dm->dc_lock.
-
-Because dm_suspend() establishes lock order reset_domain->sem -> dc_lock,
-guarding these reads with down_read_trylock(&adev->reset_domain->sem) and
-bailing out when it fails avoids both the lockdep warning and unsynchronized
-MMIO during reset.
-
-[ ... ]
-
-> +		if (!too_late && !dm_is_same_vblank(vblank, params->last_vrr_flip_vbla=
-nk))
-> +			break;
-
-[Severity: Low]
-Can a stale or zero-initialized last_vrr_flip_vblank cause a spurious stall
-here?
-
-Unlike last_vupdate_vblank, last_vrr_flip_vblank has no validity flag and is
-never invalidated across modesets, VRR off-to-on transitions, S3 resume, or
-GPU resets.  When the 24-bit OTG frame counter resets to low values or wraps
-and matches that stale value during a stretched front porch, no earlier flip
-actually ended the front porch, so dm_throttle_vrr_flip() loops in
-usleep_range(100, 200) until the framedur_ns timeout expires.
-
-[ ... ]
-
-> @@ -4304,6 +4377,9 @@ static void amdgpu_dm_commit_planes(struct drm_atom=
-ic_commit *state,
->  			 * variable vrr vblank interval for fine-grained flip
->  			 * timing control and more opportunity to avoid stutter
->  			 * on late submission of flips.
-> +			 *
-> +			 * This is only recorded on DCE. For DCN see
-> +			 * dm_throttle_vrr_flip().
->  			 */
->  			spin_lock_irqsave(&pcrtc->dev->event_lock, flags);
->  			last_flip_vblank =3D acrtc_attach->dm_irq_params.last_flip_vblank;
-
-[Severity: Low]
-Should this legacy DCE throttling path be skipped on DCN?
-
-Even though last_flip_vblank is only recorded on DCE, every DCN VRR commit
-still takes dev->event_lock and polls amdgpu_display_get_crtc_scanoutpos()
-(and amdgpu_get_vblank_counter_kms() while in vblank) before
-dm_throttle_vrr_flip() repeats the same MMIO and sw_counter_lock sequence
-under dm->dc_lock.
-
-Similarly, dm_throttle_vrr_flip() can return early when !wait_for_vblank and
-stream->adjust.v_total_min =3D=3D stream->adjust.v_total_max instead of run=
-ning
-ktime_get() and the counter/scanoutpos loop under dm->dc_lock only to disca=
-rd
-the result.
-
-[ ... ]
-
-> @@ -4411,6 +4487,15 @@ static void amdgpu_dm_commit_planes(struct drm_ato=
-mic_commit *state,
->  			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
->  		}
->  		mutex_lock(&dm->dc_lock);
-> +		/* VUPDATE isn't recorded without VRR, what is there is old */
-> +		if (!amdgpu_dm_crtc_vrr_active(dm_old_crtc_state) ||
-> +		    drm_atomic_crtc_needs_modeset(new_pcrtc_state))
-> +			WRITE_ONCE(acrtc_attach->dm_irq_params.vupdate_recorded, false);
-> +		/* Without an event, it can be a cursor ioctl that must not wait */
-> +		if (pflip_present && amdgpu_ip_version(dm->adev, DCE_HWIP, 0) !=3D 0 &&
-> +		    acrtc_state->freesync_config.state =3D=3D VRR_STATE_ACTIVE_VARIABL=
-E)
-> +			dm_throttle_vrr_flip(dm, acrtc_attach, acrtc_state->stream,
-> +					     wait_for_vblank && new_pcrtc_state->event);
-
-[Severity: Medium]
-Can clearing vupdate_recorded here race with dm_crtc_high_irq_handler() and
-discard a valid post-transition VUPDATE?
-
-CPU0 (commit thread)                      CPU1 (<hardirq>)
-amdgpu_dm_atomic_commit_tail()
-  amdgpu_dm_update_stream_irq_parameters()
-    /* publishes VRR active */
-  manage_dm_interrupts()
-  amdgpu_dm_handle_vrr_transition()
-    /* waits on PSR/Replay, dc_lock */
-                                          dm_crtc_high_irq_handler()
-                                            last_vupdate_vblank =3D ...
-                                            vupdate_recorded =3D true
-  amdgpu_dm_commit_planes()
-    vupdate_recorded =3D false  <-- clobbers valid record
-
-Until the next VUPDATE IRQ fires, a flip arriving during an unstretched fro=
-nt
-porch falls into the else branch in dm_throttle_vrr_flip() and stalls in
-usleep_range(100, 200) instead of programming immediately.  Clearing
-vupdate_recorded before publishing freesync_config under dev->event_lock
-avoids the race.
-
-[Severity: Low]
-Does vupdate_recorded also stay stale across a GPU reset?
-
-During GPU recovery, dm_suspend() disables VUPDATE_NO_LOCK and tears down
-streams, and dm_resume() restarts OTGs via dc_commit_streams() and re-enabl=
-es
-VUPDATE_NO_LOCK via dm_gpureset_toggle_interrupts() without clearing
-vupdate_recorded.  Because GPU reset is transparent to DRM atomic state,
-neither check above triggers on the first post-reset VRR flip, so
-dm_throttle_vrr_flip() compares the restarted OTG counter against the
-pre-reset last_vupdate_vblank instead of using the vpos fallback, either
-missing throttling on a late flip or stalling up to framedur_ns on a counter
-match.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-amdgpu-vrr=
--flips-v5-0-9562975b0fbe@gmail.com?part=3D1
+I can send a different board dts file for that in v2.
