@@ -2,94 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9FE606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 13:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27493606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 13:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti2p+4i6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F19xQ4Ng
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 377B810E8ED;
-	Sun, 27 Dec 2026 13:40:03 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 04E5710E707;
- Sun, 27 Dec 2026 13:39:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E4AD10E4F3;
+	Sun, 27 Dec 2026 13:47:44 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EB8F510E4F3;
+ Sun, 27 Dec 2026 13:47:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D96DA605E0;
- Sun, 27 Dec 2026 13:39:49 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798378789;
- b=OnWf2hwX/HaM9xyE8oKBjoisnO8dmnC35WJlKpYFwuNdjocDv1kTSQPI3a7Fqjt2r08n
- b5DjUElFLHjpfL677oU7HLjO0gY/7kScwTbWOeEHBGGBAovc91g6t4ktr3zQ3rrU0yPmn
- M2fIsbTeOjI4f6Zr2NCQsnaBDFf9SvjPIiH5sNWXFOrbceFJuftVpH6H/xuBIu2aXSN3r
- SzPDfRKdNr40gr57+/iLQKiIy4Wip+qVfF2nJkC3jxEK0MnC0NwLkZvgcilg28sbnp4PO
- sHZCK8mbe/alYLE1Nh8fxlVgo+SsiXIGguzIMHeHgSx+Nm1jLaz/ONVw96EfUN1Tthg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798378789;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=DgyLCdDBr8FAmVOZyGTM+ol4n1XyqO3txg13I/ZV2DY=;
- b=aHOLyhhC7351KFCJxsoSXorQRXHBvJqfX6mWbeiLNju0tuIV8DEcgTvhSn3qWP9AY6Hv
- DmDfJaDfK1aWHWXvg+6jsn1rPOzaADyenWb0NioMYb+/kddYIR6moAcypd6df1WunKHak
- u0oR1K5BhmdOVm+I8o1m72wDXmCrqLxtmoFn55zb6KU/aJem5r8Bc9Lrcs4gkAjx9ZvNP
- jvkPifgA1ET0SIfN+14s4w/3hY5Ajyz5XWRisO+CsJXRpcL8dnmtKEjK2pCrOPXtA3c4j
- h9neEZGb9yXavOp81vT33/4YEvxQWaVcnDMQGC9i4NI4oR8d6Vw5hbRH8K39NfkrQCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id BF3391F000D9;
- Sun, 27 Dec 2026 13:39:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BCDE544118;
+ Sun, 27 Dec 2026 13:47:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F3F1F000D9;
+ Sun, 27 Dec 2026 13:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798378789;
- bh=DgyLCdDBr8FAmVOZyGTM+ol4n1XyqO3txg13I/ZV2DY=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=Ti2p+4i6O4QJ/4RJhCzlAtP4mQ3XyGdtzzir9AlKOTo9aZ/1ro7UE5ncJzN4iEUnS
- 8C9Vw2juz4/gBvivtBR3HLF3zgQ7X3w3sXXMBs+JxIFaKK9ONJEXtABulUtAqGsdQX
- RC//EmCiPJzU2WQHQS2yq8Rhqfzu7IZB4C3eaIk6iws3oSU4DJYPP6NzNo+dHQi1Mu
- KI48EUUBv3QXVwtS/g7sHLpWFfh/X1sWM0YKWlq4in/Smjb3bsK6lwXyfphyzMkASw
- BfWN9FVznI56VbO4n8chuUGb+9ZXG0NaImUo1sgGWJ5eItE4yKPSYuDwKZ//+WhHlg
- 1NTQhiDUBiV6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 23F1F580AA;
- Sun, 27 Dec 2026 13:39:48 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Subject: [PATCH v4 0/3] drm/amd/display: Flips that wait for the longest
- frame with VRR
-Date: Sun, 27 Dec 2026 18:39:45 +0500
-Message-Id: <20261227-amdgpu-vrr-flips-v4-0-a89a17af9bf2@gmail.com>
+ s=k20260515; t=1798379257;
+ bh=rhj3NEMnRyGAxy2IvAd6CqjD9XUVovGykos1dLzUUKE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=F19xQ4NgO0TkuL/IbkmhsoOPATtXZf+aVeOPMuGEKNNtn/tpuml7rP7wu5Xib/FQa
+ Cp1q8sZxCJjamzzLulIclhlWFK3eNhqHYZBwrgCTmwBuW+HGmXO2ChaiBMfoDVSYYR
+ 7nUKWA5OXODtTjJIURZrMMfTLo6HtAnTJ/6SgubNqsPo0SzJ5McVOo7AQY4fK+uWZJ
+ I22hkxBTD1tuQokqwEqTftiZp5WnQ9X/ycezm9U673k3IYxaDDdnxOOaCUFVxrnM1X
+ PeiSyK3cTW3e+INKFF9KTOMEfg9m9xI9Jr2hQASVrLzTzv1uA3sSf53p3XAkWD4u00
+ l5NulIu5GDk+g==
+Message-ID: <sashiko-outbox-289593@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] drm/amdgpu: Don't cut the scanout position to 13
+ bits
+To: "Dmitry Bakhmatov" <desmitry@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227-amdgpu-vrr-flips-v4-3-a89a17af9bf2@gmail.com>
+References: <20261227-amdgpu-vrr-flips-v4-0-a89a17af9bf2@gmail.com>
+ <20261227-amdgpu-vrr-flips-v4-3-a89a17af9bf2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNSw6CMBSF4a2Qjq3pA6E4ch/GQWlvoYZXWmg0h
- L1bcEKM0eGfnPvdGXlwFjw6JzNyEKy3fRcjPSRI1bKrAFsdGzHCMspYhmWrq2HCwTlsGjt4DEI
- wmsnSSKVRPBscGPvYyOvt3X4q76DG1VkXtfVj757bz0DX3Q8+UExwDoJQU5REUHKpWmmbo+pbt
- PKB7YH8C8AiUOTcMJBKcH76BPg/gEdApCUoURRcabEHlmV5AVezllZEAQAA
-X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798378785; l=5354;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=hSPaV1Gl6whF19XOcQQ11L0htqAxHBteVbJjUPshtEg=;
- b=5rE5l2vCPEqRhVx262rPPbhJrIvpxrY8FILA5A2iBegMGdTSFTs4EWatcmNC41C2seYLcPv6G
- 7ycUhLJsfRzBjMgFXXZ6lkmuc1Aoocr1Fg/RAF7sM3xGfA4p3uIpHCw
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Date: Sun, 27 Dec 2026 13:47:37 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,118 +51,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: desmitry@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With adaptive sync, two things make a new frame wait on DCN for up to the
-longest refresh of the display, 33 ms on a 30-120 Hz panel:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amdgpu: missing Fixes trailer for commit d38ceaf99ed0
+--
 
-- since 7.2, a flip that is queued right after the one before it;
-- a flip that comes while BTR repeats a frame, for instance the first one
-  after a key press on an idle desktop.
+commit df195f5fe9da031f5171c76bafe03b899d133e2a
+Author: Dmitry Bakhmatov <desmitry@gmail.com>
 
-The first showed up as a stutter: a compositor that scans out the buffers
-of a fullscreen client directly commits right after the flip event.
+> drm/amdgpu: Don't cut the scanout position to 13 bits
+>
+> DCN counts the lines with 15 bits, and a frame that VRR stretches can have
+> more than 8191 of them: 3840x2160 at 240 Hz has over 11000 at 48 Hz. But
+> amdgpu_display_get_crtc_scanoutpos() takes only 13 bits, the width of the
+> registers in old versions of DCE. Line 9000 is read as line 808, as if the
+> picture was being sent. The vblank counter goes back by one then, and a
+> flip that comes too late to end the front porch is not throttled.
+>
+> All positions come from dm_crtc_get_scanoutpos() now, which packs two
+> values of 16 bits. Take all the bits.
+>
+> Found by sashiko in a review of the first patch of this series. I could
+> only compile it: the longest frame of my display has 7680 lines.
+>
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 
-The third patch is about frames with more than 8191 lines.
+[Severity: Low]
+This fixes the 13-bit scanout position and vblank boundary masking
+introduced in amdgpu_display_get_crtc_scanoutpos().  Should this include:
 
-Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
-eDP 2880x1800, 30-120 Hz), some of it also with the sync near the end of
-the blanking, as in CVT-RB2. A small program is the DRM master, flips
-between black buffers at given moments and compares the timestamps of the
-flip events. It can be shared.
+  Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
 
-Flips that were shown only after the longest frame:
-
-  0 to 4 ms after the event of the flip before             0 of 3640
-  after a pause, around the switch of VRR, and on the
-  event of a vblank                                        0 of 4500
-  0 to 1 ms after an immediate flip in the front porch     0 of 3600
-  0 to 12 ms after an immediate flip during the picture   12 of 1400
-  0 to 4 ms after a move of an overlay cursor             10 of 1500
-
-Without the patches, 107 of 280 flips got stuck that came 0 and 50 us after
-the event of the flip before. The last two rows are what the first patch
-leaves open. That could be closed without any waiting: if a flip is still
-pending at VUPDATE, the interrupt handler could let the next frame end
-early, by v_total_max = v_total_min or by another manual trigger as soon as
-the picture has begun. I have not tried it, and can do so if you prefer
-that to the wait.
-
-KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
-and without the patches alike. Built as modules, they link.
-
-Not tested: other generations of DCN, DCE, external displays, and the third
-patch on a display that needs it.
-
-Investigated and written with the help of Claude Code (Opus 5.6 Max).
-
----
-Changes in v4:
-- 1/3: Wait in one place, right before programming, with dc_lock held and
-  not longer than the shortest frame takes. The interrupt handler only
-  records the VUPDATE, without a lock and only while VRR is active.
-- 1/3: Record the vblank whose front porch a flip ends when the flip is
-  programmed, not when its event is sent. This covers what sashiko-bot
-  found in v3: full updates, a commit that is preempted, and updates of an
-  overlay cursor, which have no event.
-- 1/3: Do that for flips during the picture as well. v3 missed them: an
-  ordinary flip in the vblank after one got stuck.
-- 2/3: No change in the code, measured again.
-- 3/3: New, also found by sashiko.
-- Link to v3: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com
-
-Changes in v3:
-- 1/2: Record the vblank in the driver again, under event_lock, instead of
-  reading the private vblank->last of DRM, which is written under another
-  lock and can be ahead by one vblank (sashiko-bot). It is recorded at
-  VUPDATE before anyone is woken up, only for displays with VRR, and where
-  amdgpu_dm_commit_planes() sends the event itself.
-- 1/2: That includes immediate flips. sashiko-bot expected a stall after one
-  on an overlay, where the front porch might not end early. I could not
-  reproduce it: none of 1200 ordinary flips after immediate ones on an
-  overlay got stuck, and none of 1200 after those on the primary plane.
-- 2/2: No change in the code, measured again.
-- Link to v2: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com
-
-Changes in v2, all for defects that sashiko-bot found:
-- 1/2: Take the last vblank that DRM has counted instead of recording one
-  in the interrupt handler. It is known before anyone who waits for that
-  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
-  event itself, and it needs no additional register reads.
-- 1/2: Drop the KUnit test. It compared two error codes and did not link
-  as a module, and what it tested is gone.
-- 2/2: Keep v_total_max of an inserted frame from getting one line below
-  v_total_min by rounding, and test that.
-- 2/2: Export the functions that the KUnit test calls, so that it links
-  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
-- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
-
----
-Dmitry Bakhmatov (3):
-      drm/amd/display: Restore flip throttling with VRR on DCN
-      drm/amd/display: Let a flip end a BTR frame early
-      drm/amdgpu: Don't cut the scanout position to 13 bits
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_display.c        |  8 +--
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 75 ++++++++++++++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  |  9 +++
- .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  3 +
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 +++++++++++++++++
- .../drm/amd/display/modules/freesync/freesync.c    | 18 ++++--
- 6 files changed, 163 insertions(+), 8 deletions(-)
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
-
-Best regards,
---  
-Dmitry Bakhmatov <desmitry@gmail.com>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-amdgpu-vrr=
+-flips-v4-0-a89a17af9bf2@gmail.com?part=3D3
