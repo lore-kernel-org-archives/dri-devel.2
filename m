@@ -2,49 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7A9606A31F
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 16:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A390606A31F
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 16:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=id5oiSB+
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=qp4cze18
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0311110E9D2;
-	Sun, 27 Dec 2026 16:36:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D73110E9E1;
+	Sun, 27 Dec 2026 16:36:53 +0000 (UTC)
 Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16D3710E9AA;
- Sun, 27 Dec 2026 16:35:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F041310E9E6;
+ Sun, 27 Dec 2026 16:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
  s=key1; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject
  :Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive;
- bh=xKP6Z2p4ROj6OHJ6FYg/0ATg87dkUkBkQX6K82HGHOw=; b=id5oiSB+4LPBzyi2FkZJRQh1cw
- HWrRxmADhpibsl63Jcgx8t6lVD+kBp4hFn8pQ1mhltYmnrkmINgOu/LKNUmxPjTkZR6OXHqp5GQkF
- pUMn+AYd736qA2Z4LLW3RyddXZDCv49K1RqYpk0CqqPU5GeME9QKYlEwNILyyOGKLU7D+3EciI6w5
- fNgC7SKC4gWEoC0tYHjQ3vu9+Bol/eHgeLBB3SRXYgqBP9oHNA4M1xtSCWYDeYunXkS24POOSWPks
- hfb/jKT5w+oReox+9DH19iPLE32BozyRfDZrk2+F2vPrmkPZP+QqSzdmXgH3mtn0o6AR/CAPsc/w3
- aHbT1OtQ==;
+ bh=fQaXlnCL/heTmBdNiotJB9Do3VYtrDQBLnHj+qutAzY=; b=qp4cze18MMSCRcfsnaGr34VfEo
+ isy1VMtf4kXl3SVRYjDEM7pQYDD3fm+H9aIDw3SmJ37vZ4rg6KTJcbFmKBbmDPwLCdkLt5+JXIWFx
+ TtJkaXboMsCCG2XWegPKUoraBmO1yJCsReCuR5VioE8aAT2l+OE1VyoGOBFQeXXaL6mw2pZ6cFIZe
+ Df7Sg5L8uqfkuczqbmUcPqMrKYUuZwzAVce9U5NgbfTXofqxC+P5bqjQgr+onKvCWLyM8McFIDTKy
+ oSwgxaNSag2gLKLafxvRT7rRRW8QUGrneD0YERN1F8iq9tsR7CRC2gbi4mU1ftJmbkQq3IbGJXJ7o
+ Rrp2vWLQ==;
 Received: (helo=countzero) by io.pong.be with esmtpsa
  (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
  (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xhrDu-0000000748d-1ivq; Sun, 27 Dec 2026 16:35:54 +0000
-Date: Sun, 27 Dec 2026 11:35:53 -0500
+ id 1xhrEi-000000074A9-3FXM; Sun, 27 Dec 2026 16:36:44 +0000
+Date: Sun, 27 Dec 2026 11:36:44 -0500
 From: Ward Vandewege <ward@jhvc.com>
 To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- julia.filipchuk@intel.com, matthew.brost@intel.com,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com
-Subject: Re: [PATCH v3] drm/xe/gsc: reload GSC FW after S3 when proxy init
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ jonathan.cavitt@intel.com, alan.previn.teres.alexis@intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com
+Subject: Re: [PATCH v2] drm/i915/gsc: reload GSC FW after S3 when proxy init
  failed
-Message-ID: <azE-aXIWNB1CSZj3@countzero.vandewege.net>
-References: <20261218035631.6263-1-ward@jhvc.com>
- <787b1b43-e769-4ee1-aaa3-d9224a22fe0a@intel.com>
- <c0103d3c-c2e6-4641-bfad-a135790eb173@intel.com>
+Message-ID: <azE-nG_N26kMB5Yc@countzero.vandewege.net>
+References: <20261218035554.6224-1-ward@jhvc.com>
+ <895b06fb-3657-4379-9786-8cac38b71b74@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c0103d3c-c2e6-4641-bfad-a135790eb173@intel.com>
+In-Reply-To: <895b06fb-3657-4379-9786-8cac38b71b74@intel.com>
 X-URL: http://jhvc.com/
 User-Agent: Mutt/2.2.13 (2024-03-09)
 X-detected-kernel: by mail.pong.be: No match
@@ -68,400 +68,253 @@ X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 04:31:59PM -0800, Ceraolo Spurio, Daniele wrote:
+On Tue, Dec 22, 2026 at 04:47:28PM -0800, Ceraolo Spurio, Daniele wrote:
 > 
 > 
-> On 12/22/2026 4:24 PM, Ceraolo Spurio, Daniele wrote:
+> On 12/17/2026 7:55 PM, Ward Vandewege wrote:
+> > On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
+> > for MC6/RC6 entry. When GSC proxy initialization fails on boot (e.g.,
+> > missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
+> > Intel ME), gsc_work() marks &gsc->fw as INTEL_UC_FIRMWARE_LOAD_FAIL.
 > > 
+> > Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
+> > tile and resets GSC hardware (HECI1 FWSTS1 returns to 0). On resume,
+> > intel_gsc_uc_load_start() currently returns early on
+> > intel_uc_fw_is_in_error(&gsc->fw) and skips reloading GSC firmware,
+> > leaving media GT1 pinned at 0% RC6 and preventing CPU package C-states
+> > deeper than PC2.
 > > 
-> > On 12/17/2026 7:56 PM, Ward Vandewege wrote:
-> > > On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
-> > > for MC6 (gt-c6) entry. When GSC proxy initialization fails on boot (e.g.,
-> > > missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
-> > > Intel ME), gsc_work() marks &gsc->fw as XE_UC_FIRMWARE_LOAD_FAIL.
-> > > 
-> > > Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
-> > > tile on iGPUs and resets GSC hardware (HECI1 FWSTS1 returns to 0). On
-> > > resume, xe_gsc_load_start() currently returns early on
-> > > xe_uc_fw_is_in_error_state(&gsc->fw), leaving media GT1 pinned in gt-c0
-> > > (0% gt-c6) and preventing CPU package C-states deeper than PC2.
-> > > 
-> > > Track proxy initialization failure separately in gsc->proxy.init_failed
-> > > (protected by gsc->lock). When gsc->fw is in error solely due to a
-> > > prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware is
-> > > back in reset, allow xe_gsc_load_start() to reload GSC firmware while
-> > > skipping proxy initialization on subsequent reloads and updating the
-> > > stale comment in xe_gsc_load_start().
-> > > 
-> > > Keep &gsc->fw in XE_UC_FIRMWARE_LOAD_FAIL across proxy-failed reloads so
-> > > PXP readiness queries continue returning -EIO and concurrent GT resets
-> > > cannot overwrite the error state, track in-flight reloads with
-> > > gsc->proxy.reload_in_progress / reload_done so xe_gsc_stop_prepare()
-> > > and xe_gt_sanitize_freq() wait or defer appropriately, and clear
-> > > gsc->proxy.init_failed if a subsequent gsc_upload() fails.
-> > > 
-> > > Fixes: 2160f6f6e3cf ("drm/xe/gsc: Do not attempt to load the GSC multiple times")
-> > > Closes:https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9965
-> > > Signed-off-by: Ward Vandewege<ward@jhvc.com>
-> > > ---
-> > > v3:
-> > > - Keep &gsc->fw in XE_UC_FIRMWARE_LOAD_FAIL during proxy-failed post-S3
-> > >    reloads (returning early from the error-state branch in
-> > >    xe_gsc_load_start()) so PXP readiness queries continue returning -EIO
-> > >    and concurrent GT resets cannot overwrite LOAD_FAIL (Sashiko).
-> > > - Track in-flight proxy-failed reloads with gsc->proxy.reload_in_progress
-> > >    and reload_done under gsc->lock so xe_gsc_stop_prepare() waits cleanly
-> > >    and xe_gt_sanitize_freq() does not lift WA_22019338487 prematurely
-> > >    (Sashiko).
-> > > - Clear gsc->proxy.init_failed on gsc_upload() failure (and return -ENODEV
-> > >    on -EEXIST when proxy failed), and reset proxy reload state in
-> > >    xe_gsc_reinit() (Sashiko).
-> > > - Avoid redundant unlocked XE_UC_FIRMWARE_LOAD_FAIL write when gsc->fw is
-> > >    already in error state (Sashiko).
-> > > 
-> > > v2:
-> > > - Drop xe_gsc_proxy_component_bound() and never re-attempt proxy init
-> > >    after a prior proxy init failure (Daniele).
-> > > - Drop redundant gsc->proxy.init_failed = false reset (Daniele).
-> > > 
-> > > Tested v3 on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
-> > > NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles: GT1
-> > > gt-c6 ~100% and CPU PC8 ~69-78% after both resumes, with clean HuC
-> > > re-authentication and GSC reload without proxy.
-> > > 
-> > > Note: My address is not yet on the CI allowlist, so Patchwork will not
-> > > auto-trigger CI; a manual retest from a Patchwork project owner would be
-> > > appreciated once v3 looks good.
-> > > 
-> > > Note: An AI coding assistant was used to assist with source analysis and
-> > > drafting; all drm-tip builds, S3 cycles, and hardware measurements were
-> > > run and verified on physical hardware by the author.
-> > > 
-> > >   drivers/gpu/drm/xe/xe_gsc.c       | 132 +++++++++++++++++++++++++++---
-> > >   drivers/gpu/drm/xe/xe_gsc.h       |   1 +
-> > >   drivers/gpu/drm/xe/xe_gsc_types.h |  10 +++
-> > >   drivers/gpu/drm/xe/xe_gt.c        |   3 +-
-> > >   4 files changed, 132 insertions(+), 14 deletions(-)
-> > > 
-> > > diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> > > index 8edb8cee3cbd..567a7fc94063 100644
-> > > --- a/drivers/gpu/drm/xe/xe_gsc.c
-> > > +++ b/drivers/gpu/drm/xe/xe_gsc.c
-> > > @@ -187,6 +187,14 @@ static int gsc_fw_is_loaded(struct xe_gt *gt)
-> > >   			      HECI1_FWSTS1_INIT_COMPLETE;
-> > >   }
-> > > +static bool gsc_fw_is_in_reset(struct xe_gt *gt)
-> > > +{
-> > > +	u32 fwsts1 = xe_mmio_read32(&gt->mmio, HECI_FWSTS1(MTL_GSC_HECI1_BASE));
-> > > +
-> > > +	return REG_FIELD_GET(HECI1_FWSTS1_CURRENT_STATE, fwsts1) ==
-> > > +	       HECI1_FWSTS1_CURRENT_STATE_RESET;
-> > > +}
-> > > +
-> > >   static int gsc_fw_wait(struct xe_gt *gt)
-> > >   {
-> > >   	/*
-> > > @@ -265,8 +273,13 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
-> > >   	struct xe_gt *gt = gsc_to_gt(gsc);
-> > >   	struct xe_tile *tile = gt_to_tile(gt);
-> > >   	unsigned int fw_ref;
-> > > +	bool proxy_failed;
-> > >   	int ret;
-> > > +	spin_lock_irq(&gsc->lock);
-> > > +	proxy_failed = gsc->proxy.init_failed;
-> > > +	spin_unlock_irq(&gsc->lock);
+> > Track proxy initialization failure separately in gsc->proxy.init_failed
+> > (protected by gt->irq_lock). When gsc->fw is in error solely due to a
+> > prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware is
+> > back in reset, allow intel_gsc_uc_load_start() to reload GSC firmware
+> > while keeping &gsc->fw in INTEL_UC_FIRMWARE_LOAD_FAIL and skipping
+> > proxy initialization on subsequent reloads. Clear gsc->proxy.init_failed
+> > if a subsequent firmware upload fails so upload failures are not retried
+> > repeatedly.
 > > 
-> > Why do we need locking around gsc->proxy.init_failed?
-> > gsc_upload_and_init is called from a work queued by xe_gsc_load_start,
-> > so those can't race. The only other user I see is xe_gsc_reinit, which
-> > is only running post-flr, and we should already be making sure that the
-> > worker is not running at that point (xe_device_suspend calls gt_suspend
-> > prepare which eventually reaches xe_gsc_wait_for_worker_completion).
-> > If there really is a risk of parallel execution that I am not seeing,
-> > then just reading the value under lock will not work because the value
-> > might change right after we release the lock.
-> > 
-> > > +
-> > >   	if (tile->primary_gt && XE_GT_WA(tile->primary_gt, 14018094691)) {
-> > >   		fw_ref = xe_force_wake_get(gt_to_fw(tile->primary_gt), XE_FORCEWAKE_ALL);
-> > > @@ -285,10 +298,20 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
-> > >   	if (tile->primary_gt && XE_GT_WA(tile->primary_gt, 14018094691))
-> > >   		xe_force_wake_put(gt_to_fw(tile->primary_gt), fw_ref);
-> > > -	if (ret)
-> > > +	if (ret) {
-> > > +		if (ret == -EEXIST)
-> > > +			return proxy_failed ? -ENODEV : -EEXIST;
-> > > +
-> > > +		if (proxy_failed) {
-> > 
-> > This could use a comment to explain why we clear the proxy.init_failed
-> > in this case
-> > 
-> > > +			spin_lock_irq(&gsc->lock);
-> > > +			gsc->proxy.init_failed = false;
-> > > +			spin_unlock_irq(&gsc->lock);
-> > > +		}
-> > >   		return ret;
-> > > +	}
-> > > -	xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_TRANSFERRED);
-> > > +	if (!proxy_failed)
-> > > +		xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_TRANSFERRED);
-> > >   	/* GSC load is done, restore expected GT frequencies */
-> > >   	xe_gt_sanitize_freq(gt);
-> > > @@ -299,9 +322,19 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
-> > >   	if (xe_huc_is_authenticated(&gt->uc.huc, XE_HUC_AUTH_VIA_GUC))
-> > >   		xe_huc_auth(&gt->uc.huc, XE_HUC_AUTH_VIA_GSC);
-> > > +	if (proxy_failed) {
-> > > +		xe_gt_info(gt,
-> > > +			   "GSC FW reloaded without proxy (previous proxy init failed)\n");
-> > > +		return -ENODEV;
-> > > +	}
-> > > +
-> > >   	ret = xe_gsc_proxy_start(gsc);
-> > > -	if (ret)
-> > > +	if (ret) {
-> > > +		spin_lock_irq(&gsc->lock);
-> > > +		gsc->proxy.init_failed = true;
-> > > +		spin_unlock_irq(&gsc->lock);
-> > >   		return ret;
-> > > +	}
-> > >   	xe_gt_dbg(gt, "GSC proxy init completed\n");
-> > > @@ -372,10 +405,27 @@ static void gsc_work(struct work_struct *work)
-> > >   	if (actions & GSC_ACTION_FW_LOAD) {
-> > >   		ret = gsc_upload_and_init(gsc);
-> > > -		if (ret && ret != -EEXIST)
-> > > -			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
-> > > -		else
-> > > +		if (ret && ret != -EEXIST) {
-> > > +			if (!xe_uc_fw_is_in_error_state(&gsc->fw))
-> > > +				xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
-> > > +		} else {
-> > >   			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_RUNNING);
-> > > +		}
-> > > +
-> > > +		spin_lock_irq(&gsc->lock);
-> > > +		if (gsc->proxy.reload_in_progress) {
-> > > +			gsc->proxy.reload_in_progress = false;
-> > > +			complete_all(&gsc->proxy.reload_done);
-> > > +			spin_unlock_irq(&gsc->lock);
-> > > +
-> > > +			/*
-> > > +			 * Restore WA_22019338487 freq cap once the post-S3
-> > > +			 * reload has finished (whether it succeeded or failed).
-> > > +			 */
-> > > +			xe_gt_sanitize_freq(gt);
-> > > +		} else {
-> > > +			spin_unlock_irq(&gsc->lock);
-> > > +		}
-> > >   	}
-> > >   	if (actions & GSC_ACTION_SW_PROXY)
-> > > @@ -408,6 +458,7 @@ int xe_gsc_init(struct xe_gsc *gsc)
-> > >   	gsc->fw.type = XE_UC_FW_TYPE_GSC;
-> > >   	INIT_WORK(&gsc->work, gsc_work);
-> > >   	spin_lock_init(&gsc->lock);
-> > > +	init_completion(&gsc->proxy.reload_done);
-> > >   	/* The GSC uC is only available on the media GT */
-> > >   	if (tile->media_gt && (gt != tile->media_gt)) {
-> > > @@ -509,6 +560,17 @@ int xe_gsc_init_post_hwconfig(struct xe_gsc *gsc)
-> > >   	return err;
-> > >   }
-> > > +bool xe_gsc_reload_in_progress(struct xe_gsc *gsc)
-> > > +{
-> > > +	bool reloading;
-> > > +
-> > > +	spin_lock_irq(&gsc->lock);
-> > > +	reloading = gsc->proxy.reload_in_progress;
-> > > +	spin_unlock_irq(&gsc->lock);
-> > 
-> > Same issue with locking here, if there is an actual risk of racing here
-> > then we can't just lock read and unlock as the value might change after
-> > unlock.
-> > 
-> > > +
-> > > +	return reloading;
-> > > +}
-> > > +
-> > >   void xe_gsc_load_start(struct xe_gsc *gsc)
-> > >   {
-> > >   	struct xe_gt *gt = gsc_to_gt(gsc);
-> > > @@ -518,15 +580,37 @@ void xe_gsc_load_start(struct xe_gsc *gsc)
-> > >   		return;
-> > >   	/*
-> > > -	 * The GSC HW is only reset by driver FLR or D3cold entry. We don't
-> > > -	 * support the former at runtime, while the latter is only supported on
-> > > -	 * DGFX, for which we don't support GSC. Therefore, if GSC failed to
-> > > -	 * load previously there is no need to try again because the HW is
-> > > -	 * stuck in the error state.
-> > > +	 * On iGPUs, the GSC HW survives GT resets and D3hot, and at runtime is
-> > > +	 * only reset by driver FLR or ACPI S3 (D3cold is only supported on DGFX,
-> > > +	 * for which we don't support GSC). If GSC failed to load previously,
-> > > +	 * only retry when it failed solely at proxy init and the HW is back in
-> > > +	 * reset (e.g., after S3 resume) so media GT can re-enter MC6.
-> > >   	 */
-> > >   	xe_assert(xe, !IS_DGFX(xe));
-> > > -	if (xe_uc_fw_is_in_error_state(&gsc->fw))
-> > > +	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-> > > +		bool proxy_failed;
-> > > +
-> > > +		spin_lock_irq(&gsc->lock);
-> > > +		proxy_failed = gsc->proxy.init_failed &&
-> > > +			       !gsc->proxy.reload_in_progress;
-> > 
-> > It shouldn't be possible to be here while the worker is still running,
-> > so reload_in_progress should be guaranteed to be false at this point
-> > (and below).
-> > Also, same question about locking for gsc->proxy.reload_in_progress as
-> > for gsc->proxy.init_failed.
-> > 
-> > > +		spin_unlock_irq(&gsc->lock);
-> > > +
-> > > +		if (!proxy_failed || !gsc_fw_is_in_reset(gt))
-> > > +			return;
-> > > +
-> > > +		spin_lock_irq(&gsc->lock);
-> > > +		if (!gsc->proxy.init_failed || gsc->proxy.reload_in_progress) {
-> > > +			spin_unlock_irq(&gsc->lock);
-> > > +			return;
-> > > +		}
-> > > +		gsc->proxy.reload_in_progress = true;
-> > > +		reinit_completion(&gsc->proxy.reload_done);
-> > > +		gsc->work_actions |= GSC_ACTION_FW_LOAD;
-> > > +		spin_unlock_irq(&gsc->lock);
-> > > +
-> > > +		queue_work(gsc->wq, &gsc->work);
-> > >   		return;
-> > > +	}
-> > >   	/* GSC FW survives GT reset and D3Hot */
-> > >   	if (gsc_fw_is_loaded(gt)) {
-> > > @@ -561,6 +645,12 @@ int xe_gsc_reinit(struct xe_gsc *gsc)
-> > >   	if (!xe_uc_fw_is_loadable(&gsc->fw))
-> > >   		return 0;
-> > > +	spin_lock_irq(&gsc->lock);
-> > > +	gsc->proxy.init_failed = false;
-> > > +	gsc->proxy.reload_in_progress = false;
-> > > +	complete_all(&gsc->proxy.reload_done);
-> > > +	spin_unlock_irq(&gsc->lock);
-> > > +
-> > >   	return xe_uc_fw_reinit(&gsc->fw);
-> > >   }
-> > > @@ -569,8 +659,24 @@ void xe_gsc_stop_prepare(struct xe_gsc *gsc)
-> > >   	struct xe_gt *gt = gsc_to_gt(gsc);
-> > >   	int ret;
-> > > -	if (!xe_uc_fw_is_loadable(&gsc->fw) || xe_uc_fw_is_in_error_state(&gsc->fw))
-> > > +	if (!xe_uc_fw_is_loadable(&gsc->fw))
-> > > +		return;
-> > > +
-> > > +	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-> > > +		if (!xe_gsc_reload_in_progress(gsc))
-> > > +			return;
-> > > +
-> > > +		/*
-> > > +		 * Wait for an in-flight proxy-failed post-S3 reload (FW upload
-> > > +		 * and HuC auth) before stopping the GT so we neither reset
-> > > +		 * mid-load nor stall waiting for proxy init that is skipped.
-> > > +		 */
-> > > +		if (!wait_for_completion_timeout(&gsc->proxy.reload_done,
-> > > +						 msecs_to_jiffies(1000)))
-> > > +			xe_gt_err(gt,
-> > > +				  "failed to wait for GSC FW reload before uc stop\n");
-> > >   		return;
-> > > +	}
-> > >   	xe_force_wake_assert_held(gt_to_fw(gt), XE_FW_GSC);
-> > 
-> > Right below here there is a call to xe_gsc_wait_for_proxy_init_done(),
-> > which won't work if proxy init failed. I think it might be easier to
-> > just replace both the completion wait above and the proxy_wait below
-> > with a call to xe_gsc_wait_for_worker_completion(), which should ensure
-> > that all GSC operations have completed, no matter what they were. This
-> > would have the negative effect of waiting for in-progress non-init
-> > operations to complete before allowing a GT reset to go through, but IMO
-> > that is an acceptable tradeoff considering that we're already in a GT
-> > reset situation (unless I'm missing some other dependency)
-> > 
-> > > diff --git a/drivers/gpu/drm/xe/xe_gsc.h b/drivers/gpu/drm/xe/xe_gsc.h
-> > > index ce390bffb163..52eab401f673 100644
-> > > --- a/drivers/gpu/drm/xe/xe_gsc.h
-> > > +++ b/drivers/gpu/drm/xe/xe_gsc.h
-> > > @@ -17,6 +17,7 @@ int xe_gsc_init(struct xe_gsc *gsc);
-> > >   int xe_gsc_init_post_hwconfig(struct xe_gsc *gsc);
-> > >   int xe_gsc_reinit(struct xe_gsc *gsc);
-> > >   void xe_gsc_wait_for_worker_completion(struct xe_gsc *gsc);
-> > > +bool xe_gsc_reload_in_progress(struct xe_gsc *gsc);
-> > >   void xe_gsc_stop_prepare(struct xe_gsc *gsc);
-> > >   void xe_gsc_load_start(struct xe_gsc *gsc);
-> > >   void xe_gsc_hwe_irq_handler(struct xe_hw_engine *hwe, u16 intr_vec);
-> > > diff --git a/drivers/gpu/drm/xe/xe_gsc_types.h b/drivers/gpu/drm/xe/xe_gsc_types.h
-> > > index 5aaa2a75861f..b7fb6cd1c123 100644
-> > > --- a/drivers/gpu/drm/xe/xe_gsc_types.h
-> > > +++ b/drivers/gpu/drm/xe/xe_gsc_types.h
-> > > @@ -6,6 +6,7 @@
-> > >   #ifndef _XE_GSC_TYPES_H_
-> > >   #define _XE_GSC_TYPES_H_
-> > > +#include <linux/completion.h>
-> > >   #include <linux/iosys-map.h>
-> > >   #include <linux/mutex.h>
-> > >   #include <linux/spinlock.h>
-> > > @@ -60,6 +61,15 @@ struct xe_gsc {
-> > >   		bool component_added;
-> > >   		/** @proxy.started: whether the proxy has been started */
-> > >   		bool started;
-> > > +		/** @proxy.init_failed: whether proxy init previously failed (protected by @lock) */
-> > > +		bool init_failed;
-> > > +		/**
-> > > +		 * @proxy.reload_in_progress: whether a proxy-failed post-S3
-> > > +		 * reload is active (protected by @lock)
-> > > +		 */
-> > > +		bool reload_in_progress;
-> > 
-> > This variable is actually unrelated to proxy functionality, so IMO it
-> > could be moved outside of the proxy substructure and renamed to
-> > no_proxy_reload_in_progress. However, see comment below about
-> > potentially dropping it.
-> > 
-> > > +		/** @proxy.reload_done: signaled when a proxy-failed post-S3 reload completes */
-> > > +		struct completion reload_done;
-> > >   		/** @proxy.bo: object to store message to and from the GSC */
-> > >   		struct xe_bo *bo;
-> > >   		/** @proxy.to_gsc: map of the memory used to send messages to the GSC */
-> > > diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-> > > index d52a4a330661..6e8ea8b5a333 100644
-> > > --- a/drivers/gpu/drm/xe/xe_gt.c
-> > > +++ b/drivers/gpu/drm/xe/xe_gt.c
-> > > @@ -1101,7 +1101,8 @@ int xe_gt_sanitize_freq(struct xe_gt *gt)
-> > >   	if ((!xe_uc_fw_is_available(&gt->uc.gsc.fw) ||
-> > >   	     xe_uc_fw_is_loaded(&gt->uc.gsc.fw) ||
-> > > -	     xe_uc_fw_is_in_error_state(&gt->uc.gsc.fw)) &&
-> > > +	     (xe_uc_fw_is_in_error_state(&gt->uc.gsc.fw) &&
-> > > +	      !xe_gsc_reload_in_progress(&gt->uc.gsc))) &&
-> > 
-> > AFAIU this extra check is needed because we keep the GSC in error state
-> > when we reload, right? Any reason not to just move the GSC back to
-> > LOADABLE state when we decide to attempt a reload of the FW on resume?
-> > We can then move it back to either transferred or error state in
-> > gsc_upload_and_init, thus unblocking this function. This approach should
-> > also allow a simplification of the error handling in gsc_work since it
-> > won't be possible for the GSC to already be in error state.
+> > Fixes: 59d3cfdd7f96 ("drm/i915: Do not attempt to load the GSC multiple times")
+> > Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18084
+> > Signed-off-by: Ward Vandewege <ward@jhvc.com>
+> > ---
+> > v2:
+> > - Drop intel_gsc_proxy_component_bound() and never re-attempt proxy init
+> >    after a prior proxy init failure (following Daniele's xe review and
+> >    Sashiko's MEI async rebind race report).
+> > - Clear gsc->proxy.init_failed when a subsequent firmware upload fails so
+> >    upload failures are not retried repeatedly (Sashiko).
+> > - Keep &gsc->fw in INTEL_UC_FIRMWARE_LOAD_FAIL across proxy-failed
+> >    reloads and protect gsc->proxy.init_failed under gt->irq_lock.
 > 
-> just realized that this was answered in the changelog and it was to keep the
-> pxp queries working fine. I think it might still just be easier to sanitize
-> the state on reload and then just expand xe_pxp_get_readiness_status to
-> return -EIO if gsc->proxy.init_failed is true. Maybe have an helper in the
-> GSC file that we call from the PXP function.
+> Regarding the keeping of &gsc->fw in INTEL_UC_FIRMWARE_LOAD_FAIL, I think a
+> better approach would be to change the callers outside of the GSC file to
+> check intel_gsc_uc_fw_proxy_get_status instead, updating it to also check
+> proxy.init_failed. That way we don't have to handle the case where we reload
+> the firmware while intel_uc_fw_is_in_error is still true.
+> 
+> > 
+> > Tested v2 on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
+> > NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles: GT1
+> > RC6 ~100% and CPU PC8 ~73-77% after both resumes, with clean HuC
+> > re-authentication and GSC reload without proxy.
+> > 
+> > Note: My address is not yet on the CI allowlist, so Patchwork will not
+> > auto-trigger CI; a manual retest from a Patchwork project owner would be
+> > appreciated once v2 looks good.
+> > 
+> > Note: An AI coding assistant was used to assist with source analysis and
+> > drafting; all drm-tip builds, S3 cycles, and hardware measurements were
+> > run and verified on physical hardware by the author.
+> > 
+> > Dependency note: On MTL i915, full post-S3 HuC re-authentication and GT1
+> > RC6 recovery also depend on two companion i915 patches submitted
+> > separately ("drm/i915/gsc: re-enable GSCCS idle messaging on reset and
+> > S3 resume" and "drm/i915/gsc: zero MTL HECI header before emitting
+> > command", which has Reviewed-by and passed i915.CI.BAT / i915.CI.Full).
+> > 
+> >   drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c | 22 ++++++++++--
+> >   drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h |  1 +
+> >   drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c | 41 +++++++++++++++++++----
+> >   drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h |  1 +
+> >   4 files changed, 57 insertions(+), 8 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+> > index d550eb6edfb8..1dcd76d24e80 100644
+> > --- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+> > +++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+> > @@ -65,6 +65,11 @@ bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc)
+> >   	       HECI1_FWSTS1_INIT_COMPLETE;
+> >   }
+> > +bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc)
+> > +{
+> > +	return gsc_is_in_reset(gsc_uc_to_gt(gsc)->uncore);
+> > +}
+> > +
+> >   static inline u32 cpd_entry_offset(const struct intel_gsc_cpd_entry *entry)
+> >   {
+> >   	return entry->offset & INTEL_GSC_CPD_ENTRY_OFFSET_MASK;
+> > @@ -445,11 +450,17 @@ int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc)
+> >   {
+> >   	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+> >   	struct intel_uc_fw *gsc_fw = &gsc->fw;
+> > +	bool proxy_failed;
+> >   	int err;
+> > +	spin_lock_irq(gt->irq_lock);
+> > +	proxy_failed = gsc->proxy.init_failed;
+> > +	spin_unlock_irq(gt->irq_lock);
+> 
+> Same as with the Xe patch, I can't see a use-case where we need the locking
+> around gsc->proxy.init_failed, but if there is one then this code won't work
+> since the state can change after unlock.
+> 
+> > +
+> >   	/* check current fw status */
+> >   	if (intel_gsc_uc_fw_init_done(gsc)) {
+> > -		if (GEM_WARN_ON(!intel_uc_fw_is_loaded(gsc_fw)))
+> > +		if (!proxy_failed &&
+> > +		    GEM_WARN_ON(!intel_uc_fw_is_loaded(gsc_fw)))
+> >   			intel_uc_fw_change_status(gsc_fw, INTEL_UC_FIRMWARE_TRANSFERRED);
+> >   		return -EEXIST;
+> >   	}
+> > @@ -508,7 +519,8 @@ int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc)
+> >   		goto fail;
+> >   	/* FW is not fully operational until we enable SW proxy */
+> > -	intel_uc_fw_change_status(gsc_fw, INTEL_UC_FIRMWARE_TRANSFERRED);
+> > +	if (!proxy_failed)
+> > +		intel_uc_fw_change_status(gsc_fw, INTEL_UC_FIRMWARE_TRANSFERRED);
+> >   	gt_info(gt, "Loaded GSC firmware %s (cv%u.%u, r%u.%u.%u.%u, svn %u)\n",
+> >   		gsc_fw->file_selected.path,
+> > @@ -520,5 +532,11 @@ int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc)
+> >   	return 0;
+> >   fail:
+> > +	if (proxy_failed) {
+> > +		gt_err(gt, "Failed to reload GSC firmware %s %pe\n",
+> > +		       gsc_fw->file_selected.path, ERR_PTR(err));
+> > +		return err;
+> > +	}
+> > +
+> >   	return intel_uc_fw_mark_load_failed(gsc_fw, err);
+> >   }
+> > diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+> > index bc9dd0de8aaf..fd6125c47285 100644
+> > --- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+> > +++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+> > @@ -15,6 +15,7 @@ struct intel_uncore;
+> >   int intel_gsc_fw_get_binary_info(struct intel_uc_fw *gsc_fw, const void *data, size_t size);
+> >   int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc);
+> >   bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc);
+> > +bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc);
+> >   bool intel_gsc_uc_fw_proxy_init_done(struct intel_gsc_uc *gsc, bool needs_wakeref);
+> >   int intel_gsc_uc_fw_proxy_get_status(struct intel_gsc_uc *gsc);
+> > diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+> > index 3d3191deb0ab..716d1a0c38ac 100644
+> > --- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+> > +++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+> > @@ -18,6 +18,7 @@ static void gsc_work(struct work_struct *work)
+> >   	struct intel_gsc_uc *gsc = container_of(work, typeof(*gsc), work);
+> >   	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+> >   	intel_wakeref_t wakeref;
+> > +	bool proxy_failed;
+> >   	u32 actions;
+> >   	int ret;
+> > @@ -26,15 +27,23 @@ static void gsc_work(struct work_struct *work)
+> >   	spin_lock_irq(gt->irq_lock);
+> >   	actions = gsc->gsc_work_actions;
+> >   	gsc->gsc_work_actions = 0;
+> > +	proxy_failed = gsc->proxy.init_failed;
+> >   	spin_unlock_irq(gt->irq_lock);
+> >   	if (actions & GSC_ACTION_FW_LOAD) {
+> >   		ret = intel_gsc_uc_fw_upload(gsc);
+> > -		if (!ret)
+> > -			/* setup proxy on a new load */
+> > -			actions |= GSC_ACTION_SW_PROXY;
+> > -		else if (ret != -EEXIST)
+> > +		if (!ret) {
+> > +			/* setup proxy on a new load unless proxy init previously failed */
+> > +			if (!proxy_failed)
+> > +				actions |= GSC_ACTION_SW_PROXY;
+> > +		} else if (ret != -EEXIST) {
+> > +			if (proxy_failed) {
+> > +				spin_lock_irq(gt->irq_lock);
+> > +				gsc->proxy.init_failed = false;
+> 
+> Please add a comment to explain why we clear this variable here since it is
+> not intuitive.
 
-Thanks for the review! I just sent v4 adopting your simplifications. I also
-checked the gt_reset_worker() path for xe_gsc_stop_prepare() ->
-xe_gsc_wait_for_worker_completion(): it runs before xe_uc_stop() and
-gsc_work() doesn't wait on reset, so there's no deadlock dependency. 
+Thanks for the review! I just sent v3 updating
+intel_gsc_uc_fw_proxy_get_status() and pxp_required_fw_failed(), dropping the
+spinlock, and adding the comment on upload failure.
 
 Thanks,
 Ward.
 
+> > +				spin_unlock_irq(gt->irq_lock);
+> > +			}
+> >   			goto out_put;
+> > +		}
+> >   		/*
+> >   		 * The HuC auth can be done both before or after the proxy init;
+> > @@ -53,6 +62,10 @@ static void gsc_work(struct work_struct *work)
+> >   		if (intel_uc_uses_huc(&gt->uc) &&
+> >   		    intel_huc_is_authenticated(&gt->uc.huc, INTEL_HUC_AUTH_BY_GUC))
+> >   			intel_huc_auth(&gt->uc.huc, INTEL_HUC_AUTH_BY_GSC);
+> > +
+> > +		if (!ret && proxy_failed)
+> > +			gt_info(gt,
+> > +				"GSC FW reloaded without proxy (previous proxy init failed)\n");
+> >   	}
+> >   	if (actions & GSC_ACTION_SW_PROXY) {
+> > @@ -69,6 +82,9 @@ static void gsc_work(struct work_struct *work)
+> >   				 * step has failed so mark GSC as not usable after this
+> >   				 */
+> >   				gt_err(gt, "GSC proxy handler failed to init\n");
+> > +				spin_lock_irq(gt->irq_lock);
+> > +				gsc->proxy.init_failed = true;
+> > +				spin_unlock_irq(gt->irq_lock);
+> >   				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+> >   			}
+> >   			goto out_put;
+> > @@ -86,6 +102,9 @@ static void gsc_work(struct work_struct *work)
+> >   				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_RUNNING);
+> >   			} else {
+> >   				gt_err(gt, "GSC status reports proxy init not complete\n");
+> > +				spin_lock_irq(gt->irq_lock);
+> > +				gsc->proxy.init_failed = true;
+> > +				spin_unlock_irq(gt->irq_lock);
+> >   				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+> >   			}
+> >   		}
+> > @@ -302,11 +321,21 @@ void intel_gsc_uc_load_start(struct intel_gsc_uc *gsc)
+> >   {
+> >   	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+> > -	if (!intel_uc_fw_is_loadable(&gsc->fw) || intel_uc_fw_is_in_error(&gsc->fw))
+> > +	if (!intel_uc_fw_is_loadable(&gsc->fw))
+> >   		return;
+> > -	if (intel_gsc_uc_fw_init_done(gsc))
+> > +	if (intel_uc_fw_is_in_error(&gsc->fw)) {
+> > +		bool proxy_failed;
+> > +
+> > +		spin_lock_irq(gt->irq_lock);
+> > +		proxy_failed = gsc->proxy.init_failed;
+> > +		spin_unlock_irq(gt->irq_lock);
+> > +
+> > +		if (!proxy_failed || !intel_gsc_uc_fw_is_in_reset(gsc))
+> > +			return;
+> > +	} else if (intel_gsc_uc_fw_init_done(gsc)) {
+> >   		return;
+> > +	}
+> >   	spin_lock_irq(gt->irq_lock);
+> >   	gsc->gsc_work_actions |= GSC_ACTION_FW_LOAD;
+> > diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+> > index c8082cf200fc..6a75ce119da4 100644
+> > --- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+> > +++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+> > @@ -50,6 +50,7 @@ struct intel_gsc_uc {
+> >   	struct {
+> >   		struct i915_gsc_proxy_component *component;
+> >   		bool component_added;
+> > +		bool init_failed; /* protected by gt->irq_lock */
+> >   		struct i915_vma *vma;
+> >   		void *to_gsc;
+> >   		void *to_csme;
 > 
-> Daniele
-> 
-> > 
-> > Daniele
-> > 
-> > >   	    XE_GT_WA(gt, 22019338487))
-> > >   		ret = xe_guc_pc_restore_stashed_freq(&gt->uc.guc.pc);
-> > 
