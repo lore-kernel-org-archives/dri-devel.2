@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38A3606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 06:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03564606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 07:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BId6hQX0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o145io/a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46D2210E010;
-	Sun, 27 Dec 2026 06:13:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 492C510E0AE;
+	Sun, 27 Dec 2026 07:00:32 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6B0110E010;
- Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8FCAA10E12F
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 07:00:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 717494352C;
- Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387441F000D9;
- Sun, 27 Dec 2026 06:13:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C6D8F4123D;
+ Sun, 27 Dec 2026 07:00:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943F51F000D9;
+ Sun, 27 Dec 2026 07:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798351983;
- bh=eP9djfvUaWSBFC8IQ+m5pG24Q8BP3/W1WPsNGKeTDW0=;
+ s=k20260515; t=1798354824;
+ bh=IA5/VT1cwD+Eyv6a7JBkWk3wtm5BaMyl70MnIrAD/5o=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BId6hQX0bigWF7DqPji8bdTVRDnEnqK9QavLY9R9Am+fMbP2zZ/75bt9Pu/FLbUc1
- 4n0+jWxwLowZRPP4N0TLSv2qSqoZdPVjQSvAEebQx5kaSsCnuoIbgRzFzISq+GnFaH
- pxbTYJZUhzslbkQDgBcRmn4uvpDCGS0QKc2dTSlBMXeKctYVdrtPfYp3+xG8YjCrhJ
- ZpcYMdUZbgLpsmu4Q1Df2o8d7EsIVzzjBtqKJAME5rsixGBjaBVYvQ4/ZvHW13NcDW
- gIIDZWtvvkv69T9jDHoAsZ6sKMgLzob799JzYU3zbMfpEUaFk0HuyTGV+dwrp8p/WJ
- nAAQfVPEuWNQA==
-Message-ID: <sashiko-outbox-289436@kernel.org>
+ b=o145io/aGkVlViPx9vUMtom8XbHLX8YQvn+oFSAy4/Aiib9fGALMTMQg/2wRv+q0G
+ ab+1KQHDeOYVt7Vl+T+aZHAC/azfGKioPp+17PRA7MNvljTk98pX6KZvbZ6AUGwbVk
+ fmGKt0XH08Gmnr7i20O1ka/J8YZxTIqM7x81HqUXP0gPYq1k8qqnk9uaJUcMAYOSTv
+ vKXHKLd4KSt3snzY2DNKDijl0skG+tnlJjraDQNzaHxrd4e8bbWcmZySzZr2qCdPu/
+ a6O52FysebTfrKDcrlkfHGaZ/F/8NxCQykxcMbGbSIJnGFw56DZseyFz8s0XgOGo1z
+ LciLv47am8oZw==
+Message-ID: <sashiko-outbox-289447@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] drm/amd/display: Restore flip throttling with
- VRR on DCN
-To: "Dmitry Bakhmatov" <desmitry@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227-amdgpu-vrr-flips-v2-1-973f2eac8335@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
- <20261227-amdgpu-vrr-flips-v2-1-973f2eac8335@gmail.com>
+Subject: Re: [PATCH] drm/rockchip: Only expose dirtyfb when self refresh is
+ used
+To: =?utf-8?b?WXVzdWYgTWlyYcOnIMOcesO8bWPDvGxlcg==?=
+ <ymiracuzumculer@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227064914.1999-1-ymiracuzumculer@gmail.com>
+References: <20261227064914.1999-1-ymiracuzumculer@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 06:13:02 +0000
+Date: Sun, 27 Dec 2026 07:00:24 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,90 +60,134 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/amd/display: racy read of DRM-internal vblank->last under
-  event_lock
-- [Medium] drm/amd/display: non-VUPDATE vblank->last updates stall VRR
-  flips
+- [High] drm/rockchip: omitting .dirty causes drm_fbdev_dma type
+  confusion on VOP2
+- [Medium] drm/rockchip: drm_WARN_ON() on vmalloc fbdev buffer in probe
+  tail
+- [Medium] drm/rockchip: non-zero offset /dev/fb0 mmap broken via
+  drm_fbdev_dma
+- [Low] drm/rockchip: rockchip_drm_needs_dirtyfb() reads private
+  self_refresh_data
+- [Low] drm/rockchip: rockchip_drm_needs_dirtyfb() leaves non-PSR VOP1
+  stalling
 --
 
-commit d063810df4ad79d2b5b4b27080fdb6cc0318e143
-Author: Dmitry Bakhmatov <desmitry@gmail.com>
+commit 95a8b2f2e66bc087588c31b206f6654d2c4868b9
+Author: Yusuf Mira=C3=A7 =C3=9Cz=C3=BCmc=C3=BCler <ymiracuzumculer@gmail.co=
+m>
 
-drm/amd/display: Restore flip throttling with VRR on DCN
+drm/rockchip: Only expose dirtyfb when self refresh is used
 
-This commit restores VRR flip throttling on DCN by reading
-drm_crtc_vblank_crtc(pcrtc)->last as last_flip_vblank in
-amdgpu_dm_commit_planes() instead of
-acrtc_attach->dm_irq_params.last_flip_vblank.
+This commit omits the .dirty framebuffer callback when no CRTC on the
+device has self_refresh_data set, so that DIRTYFB returns -ENOSYS on
+devices without self refresh instead of running a blocking atomic commit.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index ba140812fe7a4..e95cf70871ec2 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -4306,7 +4306,17 @@ static void amdgpu_dm_commit_planes(struct drm_ato=
-mic_commit *state,
->  			 * on late submission of flips.
->  			 */
->  			spin_lock_irqsave(&pcrtc->dev->event_lock, flags);
-> -			last_flip_vblank =3D acrtc_attach->dm_irq_params.last_flip_vblank;
-> +			/*
-> +			 * DCN doesn't use the pageflip irq, which records that
-> +			 * vblank. Take the last one that DRM has counted there,
-> +			 * at VUPDATE: a flip programmed after VUPDATE but in
-> +			 * the same vblank doesn't end the front porch of the
-> +			 * next frame early, even if no flip has latched in it.
-> +			 */
-> +			if (amdgpu_ip_version(dm->adev, DCE_HWIP, 0) !=3D 0)
-> +				last_flip_vblank =3D drm_crtc_vblank_crtc(pcrtc)->last;
-> +			else
-> +				last_flip_vblank =3D acrtc_attach->dm_irq_params.last_flip_vblank;
->  			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_fb.c b/drivers/gpu/drm=
+/rockchip/rockchip_drm_fb.c
+> index 45588b79b3d4d..028d6498ceacd 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_fb.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_fb.c
+> @@ -24,6 +24,29 @@ static const struct drm_framebuffer_funcs rockchip_drm=
+_fb_funcs =3D {
+
+[ ... ]
+
+> +static bool rockchip_drm_needs_dirtyfb(struct drm_device *dev)
+> +{
+> +	struct drm_crtc *crtc;
+> +
+> +	drm_for_each_crtc(crtc, dev)
+> +		if (crtc->self_refresh_data)
+> +			return true;
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Should rockchip_drm_needs_dirtyfb() inspect crtc->self_refresh_data
+directly?
+
+struct drm_self_refresh_data is private to drm_self_refresh_helper.c and
+no other driver reads this pointer.  Relying on public atomic state such
+as crtc_state->self_refresh_active, or Rockchip-owned state, avoids
+coupling rockchip_drm_fb.c to self-refresh helper internals.
+
+[Severity: Low]
+Does rockchip_drm_needs_dirtyfb() actually reflect whether self refresh is
+used on VOP1 devices?
+
+vop_create_crtc() calls drm_self_refresh_helper_init() unconditionally on
+every VOP1 CRTC regardless of whether an eDP panel with PSR is attached,
+so this check always returns true on VOP1 boards and leaves non-PSR VOP1
+outputs (such as HDMI on RK3399) hitting blocking DIRTYFB commits.
+
+Keeping .dirty and gating the commit on crtc_state->self_refresh_active
+(as msm_framebuffer_dirtyfb() does) would also cover non-PSR VOP1 outputs.
+
+[ ... ]
+
+> @@ -42,7 +65,9 @@ rockchip_fb_create(struct drm_device *dev, struct drm_f=
+ile *file,
+> =20
+>  	ret =3D drm_gem_fb_init_with_funcs(dev, &afbc_fb->base,
+>  					 file, info, mode_cmd,
+> -					 &rockchip_drm_fb_funcs);
+> +					 rockchip_drm_needs_dirtyfb(dev) ?
+> +					 &rockchip_drm_fb_funcs :
+> +					 &rockchip_drm_fb_funcs_no_dirty);
+
+[Severity: High]
+Will omitting .dirty cause GEM object type confusion in
+drm_fbdev_dma_driver_fbdev_probe_tail() on VOP2 devices?
+
+rockchip_drm_driver uses DRM_FBDEV_DMA_DRIVER_OPS while allocating struct
+rockchip_gem_object instead of struct drm_gem_dma_object.  Because .dirty
+was previously always set, drm_fbdev_dma_driver_fbdev_probe() always took
+the shadowed path; with .dirty now NULL on VOP2, it enters:
+
+drivers/gpu/drm/drm_fbdev_dma.c:drm_fbdev_dma_driver_fbdev_probe_tail() {
+    ...
+	struct drm_gem_dma_object *dma_obj =3D to_drm_gem_dma_obj(buffer->gem);
+    ...
+	if (dma_obj->map_noncoherent)
+		info->flags |=3D FBINFO_READS_FAST; /* signal caching */
+    ...
+}
+
+map_noncoherent aliases byte 0 of rk_obj->dma_attrs.  Without IOMMU,
+rockchip_gem_alloc_dma() sets dma_attrs to DMA_ATTR_WRITE_COMBINE (4),
+tripping CONFIG_UBSAN_BOOL and falsely setting FBINFO_READS_FAST so fbcon
+scrolls with uncached reads from write-combined memory (SCROLL_MOVE).
+
+Keeping .dirty populated with a Rockchip wrapper, or moving Rockchip off
+DRM_FBDEV_DMA_DRIVER_OPS, would avoid entering this incompatible probe
+tail.
 
 [Severity: Medium]
-Can reading drm_crtc_vblank_crtc(pcrtc)->last under event_lock race with
-DRM core updates to vblank->last?
+Can entering drm_fbdev_dma_driver_fbdev_probe_tail() trigger
+drm_WARN_ON(dev, is_vmalloc_addr(info->screen_buffer)) on IOMMU-enabled
+VOP2 boards?
 
-struct drm_vblank_crtc::last is an internal DRM wraparound field updated
-with a plain store under dev->vblank_time_lock in store_vblank(), not
-under dev->event_lock.  With CRC capture active, dm_crtc_high_irq_handler()
-calls amdgpu_dm_crtc_handle_crc_irq() without holding event_lock:
-
-CPU0                              CPU1
-amdgpu_dm_commit_planes()         dm_crtc_high_irq_handler()
-  lock(&dev->event_lock)            amdgpu_dm_crtc_handle_crc_irq()
-                                      drm_crtc_accurate_vblank_count()
-                                        lock(&dev->vblank_time_lock)
-                                        ... -> store_vblank()
-  read vblank->last                       vblank->last =3D last  <-- data r=
-ace
-
-This causes a data race (and KCSAN splat) with a potentially stale or torn
-read, and reaches directly into DRM core private state.  Recording a
-driver-owned counter under event_lock (or taking vblank_time_lock via a
-DRM core helper) would avoid both issues.
+On IOMMU-enabled systems, rockchip_gem_alloc_iommu() maps rk_obj->kvaddr
+with vmap(), making info->screen_buffer a vmalloc address.  When
+CONFIG_DRM_FBDEV_LEAK_PHYS_SMEM and drm_leak_fbdev_smem=3D1 leave
+FBINFO_HIDE_SMEM_START clear, fbdev probe warns and leaves smem_start 0.
 
 [Severity: Medium]
-Can non-VUPDATE updates to vblank->last stall VRR flips for the entire
-extended front porch?
+Is non-zero offset mmap() on /dev/fb0 regressed by switching VOP2 fbdev to
+drm_fbdev_dma_fb_mmap()?
 
-amdgpu_get_vblank_counter_kms() increments the hardware counter by 1 as
-soon as scanout enters the front porch (vpos >=3D 0), before VSYNC and
-VUPDATE.  Any drm_update_vblank_count() call during the front porch stores
-the next frame's counter N + 1 into vblank->last before VUPDATE fires.
+Previously fb_deferred_io_mmap() honored the caller's page offset.  With
+.dirty set to NULL, /dev/fb0 mmap goes through drm_fbdev_dma_fb_mmap() ->
+drm_gem_prime_mmap() -> rockchip_drm_gem_object_mmap().
 
-For example, an immediate flip with VRR active calls
-drm_crtc_accurate_vblank_count() in amdgpu_dm_commit_planes(), advancing
-vblank->last to N + 1.  On an overlay flip, commit_planes_for_stream()
-skips program_manual_trigger(), leaving scanout in the front porch.
-
-A subsequent synchronous flip then computes target_vblank =3D N + 2 and
-stalls in the usleep_range(1000, 1100) polling loop until hardware reaches
-the maximum vblank duration, delaying the commit by up to 25-33 ms on a
-30-120 Hz panel.
+drm_gem_prime_mmap() adds drm_vma_node_start(&obj->vma_node) to preserve
+the requested offset, but rockchip_drm_gem_object_mmap() unconditionally
+sets vma->vm_pgoff =3D 0 instead of subtracting the node start.  Any
+non-zero or out-of-range /dev/fb0 mmap offset silently maps from page 0.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-amdgpu-vrr=
--flips-v2-0-973f2eac8335@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227064914.1999=
+-1-ymiracuzumculer@gmail.com?part=3D1
