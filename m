@@ -2,95 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A2DF606A31F
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 20:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B974606A32E
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 22:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTzrXJyO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEYt/kcZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78F1910E09C;
-	Sun, 27 Dec 2026 20:53:17 +0000 (UTC)
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
- [209.85.221.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BBA8710E1D8
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 20:53:11 +0000 (UTC)
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-4eff2ca98bdso2772776f8f.2
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 12:53:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798404790; cv=none;
- d=google.com; s=arc-20260327;
- b=pswoQpPfJRaA2Ar6zyLkPkU2cL+1KkWGRXX/H/xL4SeUd4HM8W3SBoy/dEzmpfeOlc
- Z7ZYoesmVMR0hkXDoiQ75OwoEEs94i1B1P2z4mLXNvNFVXm2pei/qS2djpYgnWokSKNz
- WW5OT0KHABQHalaSfrE52re4lJlTycacScm9Wevpg1Bf5bOQ4+0ndQo6xz44WJh19XXL
- TxSptU5VCDajYlZ2mXlBd6+7k4tCto5nUNA+qOTNaiChPO5YAQJkDrp31jY7L83Hnggw
- PdSiR71Zn19yxToqiibSaAwn90z6vEPt4PV3vc7FHUge4aUzbkN2qCHKhjqjdHoDja3H
- NjmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
- fh=b2ug8u4ei5rONi3WLkTVywomAETV2htaMjsSmvqOqRI=;
- b=H4sFIwakWD8mimlfMoM7WoRapT0KBY89/yUnmUD+qkdzX9OpTSvNnpulZt6XGEW+xB
- XY0Gm/lMjtjOgd5Wxb0SbsZX1PLTSFmwQJWMsih6vddTqa3mDGEzvYJxW54sG3GLSqwn
- JFJOtqbKidH6++qLbue1T2MZRE/gp8nj8V2ym4MzVKomEFr6nssbIhg8F7i2vhkRheWB
- dzWuUQGREFI1ii2sXi8EoxVY0tpZBeSHTxgHx8EiUzYSHDDo+HOZb2oWJ5LOE/P0RR/s
- Ez2NECqlQoQgv3UUnr60bAmFomFCT3ricQeB65ipEGJe/QdYM//28Gyn/6iD5SbVMbBy
- hyww==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798404790; x=1799009590; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
- b=FTzrXJyOGlH6uYUfzTfLkTdPzvietRRR13z8AG+7+8/N/iZ8TuinfuzI8wX2BjYJPy
- 7FSHKopoJFo7WAx7CZ22HftNRjPWZ9vfKA6b+2S0DqQfji0TAZcGs8umYmfh6da4+ygY
- 2qXWSU5DD8SfkCHbjFOEsnV3wRda086yxtredKZU13imHt5G+q7wyON0mSY1kU1ElW0N
- 4+tgqVI9bL4i0GE/6YU0eMrYOPrRzNTy/YrYY8lZB9qYN2IDVG3iQQF6y8MRy0m2hDVL
- Sd/74EXrF1vd82P/bpdqsgSZJ/3cS4DlMq2aBrqBVb9PaammiaSFamlDYZv9VLxZ4TNX
- r5kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798404790; x=1799009590;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
- b=MsoOG0nAYysz2WZQ7E2ecsan3On99/KHZ1CGsAA7e33S88MGbBW+lrzodvMiDmKsd2
- V8amiOrTSKMV3WfgNzXBTC2o5o3b1rfWcXdh9iaQMZr6miRY0Uln1saMYwyWebnyGK4g
- 5BagkLWtZQwzQSMCbAEnWi1vMbnKIN62MnWnIBUYVc6aztd4tgwV/ektEC5NbhI/rhOB
- oPQtPJe1ZU+O4TB5VizB3+3arvO7k9PePSqFkzhbiB/hyirtHrYTUmpdkEgkcZcmpStS
- mcWjyzxfQ6scyeHMssEroJXzAEFIdUE3bsfVY5tqsku9aYzUqkczHCpijxy7gJ5I1A9N
- Et5w==
-X-Forwarded-Encrypted: i=1;
- AL+hErGJlYthI92tw2W3MX3UMTt7nERRRyKfPaKVMXraNALD6r3MeMYNTz69W4feNqKiL4KJ4UZGZ32xhjg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGGFlCk7Fj6wko3wBXBPPGy0PO+xrQgjKywvIBn/6+3A7LW8osH
- z79FwTeRJRG+NzlBXYHnideoplFzJ/GnBZmgiKt2/XyPYujHhH1lUc4167R7QX6ufBdNROap1IJ
- XRv49I1icWz4OKbVXLcOv5Ay2rmImbus=
-X-Gm-Gg: AZFdTZd5uotzrgygEBRM4qLcTGZRPf6x45a7FJHsBjlWZnaQdMfeHLRPpZIChBGH3Q2
- TOjsVk6HHMj8fxAzuxJc+PMWt9ZLNRD+yfwdRKzasnAnkBGd6Z7hzCfWJWlYrIwtbnGcTxK0ykI
- YIkfPpqCnhTlfeB+wXQhapwBxTov9fyvi53hZjVIaGCkpW8DC871dP2CTHi2GGkbmmSCDbkbDbW
- aoi7xKoge7raOAeUOcBcHC74K/F+amTYpl6TWNxbXe0mHIk+yfwLul06B+aujEt5nRF302tf4US
- DAm/o2Z7pg74UlMwMiRRSZhtW27PAq1Xwvln5SmkVsv5sAsXhOpbyXMtIH5oAiN7ggM0AXC5G4m
- pYL0Fp1dMoi+fiO9rvVMPRw1NS0fkDRKoTpZ0RT79M834frYdwzJ7TanohzB63vsHNj65whO+F6
- NlQcjpDURPyzKZSF09hw4uPzv9LhlxsFqSuua4
-X-Received: by 2002:a05:6000:a92:b0:4ab:f0ca:853e with SMTP id
- ffacd0b85a97d-4f00af241damr21472643f8f.10.1798404789666; Sun, 27 Dec 2026
- 12:53:09 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 51F2A10E5C8;
+	Sun, 27 Dec 2026 22:24:44 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A133D10E5C8;
+ Sun, 27 Dec 2026 22:24:37 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F0CE543AF8;
+ Sun, 27 Dec 2026 22:24:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83E4E1F000D9;
+ Sun, 27 Dec 2026 22:24:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798410276;
+ bh=zDQBM3SXtGd5Qo8KrFtFEIhXdvZfShnQHeQwbxjlC4E=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=gEYt/kcZ5jEdNndWtakDYySM40yIcisqO+m38kALT1m/LrHvAl97dvXWnJeZcErnN
+ n/IOuN3EB1kBIDvpdujnzETUutbOwLOgnYnQolSEzPdGy1XYFnMNrY++iPEwUE3C9I
+ iDgCfGkmO+EUeypUYc2JRwfHGeGO0hQQWMT4m/VJii4DLYtRe06hkiHnLe1A+7Pi9C
+ 4yGxVNQpF8fRqDs+tTGlJCIoj3EFQE8d8QgAGlhM4er5P5rKy0mgG+dhliqt9fDu+b
+ xTYdjyW0T8fdCBJOuu5nZu/4SJznbtXVtnm1vg6XqlPfZpWNvJF2GN7tET+iJhhQ1A
+ R2hHT2cADwcxQ==
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 27 Dec 2026 23:24:32 +0100
+Message-Id: <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Cc: "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Silas_M=C3=BCller?=
+ <github@silasmueller.de>, "alex@shazbot.org" <alex@shazbot.org>,
+ "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com"
+ <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
+ "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch"
+ <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>,
+ "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
+ "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org"
+ <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev"
+ <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org"
+ <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org"
+ <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org"
+ <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "zhiw@nvidia.com" <zhiw@nvidia.com>
+To: "Arthur Rasmusson" <arthur@vgpu.io>
+From: "Danilo Krummrich" <dakr@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261227190710.877490-1-gyula.sbk@gmail.com>
- <20261227190710.877490-3-gyula.sbk@gmail.com>
- <sashiko-outbox-289771@kernel.org>
-In-Reply-To: <sashiko-outbox-289771@kernel.org>
-From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
-Date: Sun, 27 Dec 2026 21:52:58 +0100
-X-Gm-Features: Aa3M54pCW7ewCpldxNR4hUrvPScxizqC4XrVFnc3a17ecIRffwRNFIpeneSeR-w
-Message-ID: <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+ <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+ <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+ <1725902202.211188.1798014227305@webmail.strato.de>
+ <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
+ <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com>
+ <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
+In-Reply-To: <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,33 +69,82 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Should AMDGPU_PL_DOORBELL also be removed from the AMDGPU_PTE_SYSTEM check
-> immediately below?
->
-> With AMDGPU_PTE_VALID cleared and AMDGPU_PTE_SYSTEM still set, a 2 MiB
-> doorbell mapping passes AMDGPU_PTE_SYSTEM into amdgpu_gmc_get_vm_pde().
-> gmc_v12_1_get_vm_pde() expects invalid PDEs to leave AMDGPU_PTE_SYSTEM
-> clear and adds AMDGPU_PTE_SNOOPED, producing AMDGPU_VM_NORETRY_FLAGS_GFX12.
+On Thu Dec 24, 2026 at 7:09 AM CET, Arthur Rasmusson wrote:
+> Kernel governance calls for judging architecture on technical merit and
+> community benefit (Documentation/process/code-of-conduct.rst,
+> Documentation/process/3.Early-stage.rst), not vendor SKU boundaries.  A
+> blanket refusal from an employee of the vendor enforcing that restriction
+> warrants open technical review by the broader DRM, VFIO, and Nova
+> maintainership.
 
-The system bit does stay set, but without the valid bit an access
-through the entry still faults. On GFX12.1 the PDE then matches the
-no-retry encoding, which only picks the kind of fault, and GFX12.1
-always runs with noretry=1 anyway.
+I do not plan to engage with this any further. For the reasons below, I don=
+'t
+think this is a good use of time.
 
-> On pre-Vega10 GPUs, clearing AMDGPU_PTE_VALID also skips the huge-page
-> descent in amdgpu_vm_ptes_update(), writing AMDGPU_PTE_SYSTEM into a PDE
-> bit that must remain 0.
+However, since this is going in a questionable direction, I want to say a f=
+ew
+words from a broader kernel maintainer perspective that also goes beyond th=
+e
+Nova project.
 
-With the default module parameters those chips use a 10-bit block size
-and a 9-bit fragment size, so the doorbell PTE is still written at the
-PTB level and never into a PDE.
+There seems to be an expectation that maintainers, reviewers, contributors =
+and
+the broader community (have to) engage with, technically evaluate or even
+eventually accept proposals or code.
 
-If you'd rather have the entry look like a cleared one, I can drop
-AMDGPU_PL_DOORBELL from the system check as well in a v2.
+Maintainers have to consider many aspects beyond pure technical evaluation.=
+ For
+instance, it is important to consider whether a contribution fits the statu=
+s of
+a project, and whether the maintainers and core contributors find a contrib=
+ution
+valuable enough, have the capacity to guide it, and are willing to take
+responsibility for its integration and long-term maintenance.
+
+Especially when a contribution reaches a certain size and complexity, trust
+becomes increasingly important, as maintainers might not even have the capa=
+city
+to maintain the proposed code themselves.
+
+The obligation to convince maintainers, contributors and the community that
+something is worth spending their time on is on the contributor.
+
+It is their responsibility to prove that they can produce something that is
+considered valuable for the project and that they are capable and willing t=
+o do
+the necessary work to earn the trust of the maintainers and the community.
+
+In this case, we are talking about a proposal to consider inclusion of a pr=
+oject
+which is neither aligned with the Nova project nor _anywhere close_ to the
+standards the kernel and the Nova project expect. It is presented in what r=
+eads
+like an LLM-generated mail from an author who, AFAICT, has not previously
+participated in the kernel community.
+
+Considering the above, none of this is convincing in any way. And immediate=
+ly
+following up by questioning the integrity of maintainers and contributors -=
+ who
+have spent many years growing and improving the driver, the ecosystem and t=
+he
+kernel in general - after receiving pushback is a good way to burn trust fo=
+r
+good.
+
+One of the reasons I asked Alexandre to step up as co-maintainer back then =
+was
+that I trust him to help steer the project towards becoming a gold-standard
+upstream driver, with the upstream community's interests in mind. His NAK i=
+s
+entirely consistent with those goals.
+
+Thanks,
+Danilo
