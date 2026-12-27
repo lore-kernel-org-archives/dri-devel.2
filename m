@@ -2,45 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C8A606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 07:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D78606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 07:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdoJnhwX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZ1z+e4G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7022010E4F7;
-	Sun, 27 Dec 2026 07:42:36 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3ED6610E4F7;
- Sun, 27 Dec 2026 07:42:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E315D433C1;
- Sun, 27 Dec 2026 07:42:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63A81F000D9;
- Sun, 27 Dec 2026 07:42:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798357349;
- bh=CnVxr53KBmXLPJVeXK7amvrVqlNpreMf3JxpA0fLCqQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QdoJnhwX+gGCboEh9ipIctdVDKcWKzT/caWX+7aHt7a2HiJw6KxO3jDaK76q36oxY
- UcD+3mT2A4moEiOxj8/zB2YdiRHZwZ0SBwzap6XJCmWS4Nrx44cXQR3ai3SvHVawYD
- MmpVfphBi8XAbbRQ08rpSWnwrwy6BMPH0EDhTX/clYeFd+XzlZMLUJk0bjNg+v4YBb
- OqbF29M2ilnYlW555gB6tuu95riGAjXXrSsAdUfDCTlTnVF5UKG7X28D3D5PBnPhW+
- HcxZat6byPkAarywad9M2AWv3Qai7P0fYzqzJGRwfubNjPmbSA0EoXhrz0ZwEXSY6y
- 5BW/4YD3N3F9g==
-Message-ID: <sashiko-outbox-289465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] drm/amd/display: Restore flip throttling with
- VRR on DCN
-To: "Dmitry Bakhmatov" <desmitry@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227-amdgpu-vrr-flips-v3-1-84bec8993cd8@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com>
- <20261227-amdgpu-vrr-flips-v3-1-84bec8993cd8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 048D410E559;
+	Sun, 27 Dec 2026 07:43:46 +0000 (UTC)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6111310E547
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 07:43:39 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso27502485e9.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 23:43:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798357418; x=1798962218; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=R5nMuWxRdVGkJoe5YoMT16MIP9BJXx6W92sNlw+cJKM=;
+ b=DZ1z+e4Gh4cU/QtkTG4kPKCsgEw7SSMy54kwH+Wsg9u2A2VF14+o8I8JlTZcX17nYS
+ HRK9f1d/21tpGSHGYMWgznYwbxWk9aOwvgiB7zmSPsDJpzzz1RsEvTPIBQHm0DjRwKc5
+ EIbmzqe9NB2YT3zGiVKdU+VpMVKx+MpgcNp4/MWhucChDyjyWh2nbd/Uj20p806m7QgZ
+ e+wmRCJcnl72NiRvl2/SpY1menrJTO9I4wXCepxf5FAe9BM1UgXSlYxn0RPFWG2o3+Qr
+ syIV1bFbDgKjRWInwt0pbyS5Q4ntZS51C1VEHcYGk5z9AfepWOEUgfwQzjm5qyFUGweC
+ mDqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798357418; x=1798962218;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=R5nMuWxRdVGkJoe5YoMT16MIP9BJXx6W92sNlw+cJKM=;
+ b=xjI3lLakKSiZy/a7tSu6bzWS9wIkBABdsX6uerUFzoV65SFu01I+DlkPyXtUPSghX8
+ Ha2BhZ8nIGNgPRMk3/MgfMp9j7V812zHjGYsNfdrZxOeUtBcwkMsCfE+zCX5EwhG3EVr
+ A7rafpSWhYr9A+9VO9367A4lue4CNCXzbZK1HgwjK8FucZFagTFuTp0xF2eTjESTHO0F
+ b9iUPXZDk2oqSWk58i3s1K0a0vj5oNxijpGc8Fx9PaIuIRLvGOtuPICZBnSpjuAA/pvd
+ fjtrwMrAnOHfZvuWUXhIpZGdWpYMU4JiQgdwJHPswZEsLNwI0mz6qivN8oJ36R+PXCFo
+ RE/w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEktH0XBw16971PFbHLumMzEs3XV6Lym8NqlNOIG+uFlVYorL5JudczjZoDzg75Rmt5noV47PUXD/Y=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH7ZUHqSJ2nvEZqM/IsxHpIpWo+oGWhKABWwkRWKsw2C3f8bJvq
+ C3BGGszLiUO+m2paB/UWGWDftUyB9P+Eeo+72KwidRIVSWIb1yLT1hIQ
+X-Gm-Gg: AZFdTZdo+B34FjQ/mi4VGAJgseQECX56ae5OXzzotjMpE4zQ/wT4VTsetKsSNVLWWT3
+ fWhysPKWIN7hrcOaTBMTgXOPLQYbjhbPIv/kJzuvHFjRY4eg0M6LiCPeSGPU7f8Udd+6kwcaVsX
+ d/eTIfW6XUquqR7DnFTVQQza1cTRUbLzmGo/jwSNMs01qD7ZAATMwKKa8qLrq5GiSfk3NWI36/t
+ Dia1pDdvHmvB066isoq7hPOXXmJ/29LaF0lVeAr8FiJ5qp/mCu0WFaEiuGeIH0MKeVsLDpzmORm
+ M79dfKcRzsGAqj6Nmn0Trbz86AFnH8P/H2/Yk3KOJrmLDbiYFlOBIBwtO+sVTwaaED5t/IbSbVR
+ IU6diuU5ZMW2B+EtwbryFhz+db0EQT6QvQ5fzsH+WRJYLPo2+koyfodB0O+aM0IHuBRxJE+I/Js
+ qZEPQhnGA+2vcsCL+kXS+/vuhH7A/1BtBjk9WF8q7t7/+9o/a6j+FJ4jcUqzXcgrnVU0b9YY4rB
+ yUdRBMnpX+vyOvSeq7Y7L6Lbw5T/I/tnF+JM00HhP6qkCr85gsEbOwO1j95LBTMjqGblprZANlW
+ BD47z5Nl+93+tj3BQt0eCwXraThygqpfJskl9aBUD7tlWRigPbN+
+X-Received: by 2002:a05:600c:470a:b0:4bc:23a9:d35e with SMTP id
+ 5b1f17b1804b1-4bdcf8beb35mr263931105e9.10.1798357417501; 
+ Sat, 26 Dec 2026 23:43:37 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb5d788e9sm445690775e9.5.2026.12.26.23.43.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 26 Dec 2026 23:43:36 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: ssaha2000@gmail.com
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] drm/vkms: Add KUnit tests for packed RGB format
+ conversions
+Date: Sun, 27 Dec 2026 08:43:28 +0100
+Message-ID: <azDAbCahl-kdjLlL@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
+References: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 07:42:29 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,166 +92,75 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amd/display: UPDATE_TYPE_FULL flips skip last_flip_vblank
-  update
-- [Medium] drm/amd/display: amdgpu_dm_commit_planes() can write N+1 in
-  front porch
-- [Low] drm/amd/display: overlay legacy cursor skips last_flip_vblank
-  update
-- [Low] drm/amd/display: redundant event_lock and MMIO read on DCN
-  vblank IRQs
---
+On Fri, Dec 25, 2026 at 04:16:29PM -0700, Sidharth Saha via B4 Relay wrote:
+> This series adds KUnit tests for the packed RGB pixel format conversions
+> touched by Matheus's series "drm/vkms: support more formats and fix
+> RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
+> 
+> The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
+> argb_u16_to_RGB565 round resulting values") was lost once before in a
+> refactor. These tests are meant to keep it, and the new RGB332, BGR233
+> and BGR565 conversions, from regressing.
+> 
+> There is one table-driven test per converter signature: packed write,
+> u8 read and __le16 read. Each row names its converter, so a new format
+> only needs new rows. Expected values are computed by hand. All cases
+> pass on drm-misc-next, and the suite builds and passes after each patch.
+> 
+> An AI assistant (Claude Code) helped prepare v3: converting the v2 test
+> values into the new tables, splitting and rebasing the series, fixing
+> whitespace, and drafting the commit messages and this cover letter. I
+> wrote the test structures and functions.
+> 
+> Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
+> ---
+> Changes in v3:
+> - Restructure the tests as suggested by Oarora: one table-driven test
+>   per converter signature, with the converter in each row and the
+>   format in the case name (e.g. "RGB565/red-only").
+> - Use KUNIT_ARRAY_PARAM_DESC() instead of per-table description
+>   functions.
+> - Fold the five patches into three, one per signature.
+> - Rebase onto current drm-misc-next.
+> - Link to v2: https://patch.msgid.link/20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com
+> 
+> Changes in v2:
+> - Rebase onto drm-misc-next now that Matheus's series is merged, and
+>   drop the dependency on it.
+> - Fix the Signed-off-by address, which was a GitHub noreply address.
+> - Patch 1: keep the {} terminator in vkms_format_test_cases[], so
+>   patches 1-4 no longer read past the end of the array (Sashiko).
+> - Patch 3: drop the duplicate argb_u16_to_RGB565() and
+>   argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
+> 
+> ---
+> Sidharth Saha (3):
+>       drm/vkms: Add KUnit tests for packed RGB writeback conversions
+>       drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversions
+>       drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversions
+> 
+>  drivers/gpu/drm/vkms/tests/vkms_format_test.c | 170 ++++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++--
+>  drivers/gpu/drm/vkms/vkms_formats.h           |   8 ++
+>  3 files changed, 194 insertions(+), 8 deletions(-)
+> ---
+> base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+> change-id: 20261116-rgb565-test-3d8f9c3c9b3e
+> 
+> Best regards,
+> --  
+> Sidharth Saha <ssaha2000@gmail.com>
+> 
+>
 
-commit 0b369aa5bf1a4eaea19d619f2f05acd4fceec722
-Author: Dmitry Bakhmatov <desmitry@gmail.com>
-
-drm/amd/display: Restore flip throttling with VRR on DCN
-
-This commit restores recording last_flip_vblank on DCN by updating it in
-dm_crtc_high_irq_handler() on VUPDATE_NO_LOCK and in
-amdgpu_dm_commit_planes() when a fast flip completes or latches before the
-IRQ handler runs.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index ba140812fe7a4..eda476de66b8a 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -4565,6 +4565,19 @@ static void amdgpu_dm_commit_planes(struct drm_ato=
-mic_commit *state,
->  		if ((immediate_flip || flip_latched_during_prog) &&
->  		    acrtc_attach->pflip_status =3D=3D AMDGPU_FLIP_SUBMITTED &&
->  		    acrtc_attach->event) {
-> +			/*
-> +			 * The next flip can come as soon as the event is sent,
-> +			 * and the VUPDATE handler may not have run yet. An
-> +			 * immediate flip ends the front porch, too, and the
-> +			 * next one has to wait until that vblank is over. A
-> +			 * full update can end in the front porch of a later
-> +			 * frame, but by then the handler has run.
-> +			 */
-> +			if (vrr_active &&
-> +			    acrtc_state->update_type =3D=3D UPDATE_TYPE_FAST)
-> +				acrtc_attach->dm_irq_params.last_flip_vblank =3D
-> +					amdgpu_get_vblank_counter_kms(pcrtc);
-> +
->  			drm_crtc_accurate_vblank_count(&acrtc_attach->base);
->  			drm_crtc_send_vblank_event(&acrtc_attach->base,
->  						   acrtc_attach->event);
-
-[Severity: Medium]
-Does restricting this update to UPDATE_TYPE_FAST miss UPDATE_TYPE_FULL
-commits that latch before dm_crtc_high_irq_handler() runs?
-
-amdgpu_dm_atomic_check() sets dm_new_crtc_state->update_type for every
-CRTC from the commit-wide needs_dc_state_realloc flag.  A multi-CRTC
-atomic commit where another CRTC triggers reallocation marks a VRR CRTC
-doing a fast flip as UPDATE_TYPE_FULL, and commit_planes_for_stream()
-returns without waiting a frame when the pipe is already enabled.
-
-CPU0 (commit thread)              CPU1 (<hardirq>)
-amdgpu_dm_commit_planes()
-  update_planes_and_stream_adapter()
-                                  [HW latches at VUPDATE]
-  spin_lock_irqsave(&event_lock)
-  dc_get_flip_pending_on_otg() =3D=3D 0
-  /* UPDATE_TYPE_FULL: skip update */
-  drm_crtc_send_vblank_event()
-  spin_unlock_irqrestore(&event_lock)
-                                  dm_crtc_high_irq_handler()
-                                    spin_lock_irqsave(&event_lock)
-                                    /* too late for next flip */
-
-If userspace queues the next flip on receiving that event before CPU1
-updates last_flip_vblank, amdgpu_dm_commit_planes() reads the stale
-value, skips the vblank wait loop, and stalls until V_TOTAL_MAX.
-
-[Severity: Medium]
-Can this write N+1 into last_flip_vblank during the next frame's front
-porch and cause a regression?
-
-Between update_planes_and_stream_adapter() and acquiring event_lock,
-amdgpu_dm_commit_planes() is preemptible.  If a flip latches at VUPDATE
-of frame N and this thread is preempted across active scanout into frame
-N+1's VRR front porch, dc_get_flip_pending_on_otg() is still false.
-
-In that front porch (vpos >=3D 0), amdgpu_get_vblank_counter_kms() bumps
-the count to N+1 and overwrites the N recorded by the IRQ handler before
-VUPDATE of frame N+1 occurs.
-
-When the next synchronous flip arrives in that front porch,
-amdgpu_dm_commit_planes() computes target_vblank =3D N+2, sees
-DRM_SCANOUTPOS_IN_VBLANK with target_vblank - (N+1) > 0, and sleeps
-until V_TOTAL_MAX instead of ending the front porch early.
-
-[Severity: Low]
-Will nesting the last_flip_vblank update inside the acrtc_attach->event
-check skip it for legacy cursor updates in DM_CURSOR_OVERLAY_MODE?
-
-In DM_CURSOR_OVERLAY_MODE, amdgpu_dm_plane_atomic_async_check() rejects
-the async path and drm_atomic_helper_setup_commit() completes flip_done
-without creating commit->event, leaving new_crtc_state->event NULL.
-
-amdgpu_dm_commit_planes() still performs a fast plane flip, but
-dm_arm_vblank_event() returns early on the NULL event so last_flip_vblank
-is not updated.  If VUPDATE latches before dm_crtc_high_irq_handler()
-runs, a follow-up flip reads a stale value and stalls until V_TOTAL_MAX.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> index 58470dd5a074b..4d43f6c308370 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> @@ -2030,6 +2030,22 @@ static void dm_crtc_high_irq_handler(struct amdgpu=
-_device *adev,
->  		    "crtc:%d, vupdate-vrr:%d, planes:%d\n", acrtc->crtc_id,
->  		    vrr_active, acrtc->dm_irq_params.active_planes);
-> =20
-> +	/*
-> +	 * With VRR, a flip that is programmed after VUPDATE but in the same
-> +	 * vblank does not end the front porch of the next frame early, and is
-> +	 * shown only after the longest frame of the display. Let
-> +	 * amdgpu_dm_commit_planes() wait for the end of this vblank, also when
-> +	 * no flip has latched in it. Record it before anyone who waits for the
-> +	 * vblank is woken up.
-> +	 */
-> +	if (is_dcn) {
-> +		spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
-> +		if (acrtc->dm_irq_params.vrr_params.supported)
-> +			acrtc->dm_irq_params.last_flip_vblank =3D
-> +				amdgpu_get_vblank_counter_kms(&acrtc->base);
-> +		spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
-> +	}
-
-[Severity: Low]
-Is it necessary to take event_lock on every DCN vblank IRQ and call
-amdgpu_get_vblank_counter_kms() under it when VRR is inactive?
-
-dm_crtc_high_irq_handler() runs in hardirq context under
-irq_handler_list_table_lock.  This block adds an extra device-wide
-event_lock on non-VRR monitors, and VRR-capable displays in
-VRR_STATE_INACTIVE still have vrr_params.supported set.
-
-Each amdgpu_get_vblank_counter_kms() call runs at least three
-timing-generator MMIO reads under both spinlocks right before
-amdgpu_dm_crtc_handle_vblank() queries the counter again, even though
-amdgpu_dm_commit_planes() only reads last_flip_vblank when vrr_active.
-
-Gating this on vrr_active (with initialization on VRR enable) and
-reading the counter outside event_lock would avoid the extra lock
-contention and MMIO reads.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-amdgpu-vrr=
--flips-v3-0-84bec8993cd8@gmail.com?part=3D1
+Acked-by: Oarora Etimis <oaroraetimis@gmail.com>
