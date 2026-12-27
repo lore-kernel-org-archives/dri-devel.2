@@ -2,83 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717EA606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD0E606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4opkw07
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oj+MB9AS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2C84910EA43;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57F8C10EA47;
 	Sun, 27 Dec 2026 17:19:53 +0000 (UTC)
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com
- [209.85.215.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E4DA10E076
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 17:04:51 +0000 (UTC)
-Received: by mail-pg1-f178.google.com with SMTP id
- 41be03b00d2f7-ce14e1622d4so1492174a12.1
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:04:51 -0800 (PST)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B87B810E7B8
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 10:28:22 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4f16b07fb09so16387f8f.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 02:28:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798218290; x=1798823090; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798367301; x=1798972101; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
- b=Y4opkw07ZUvXRZ97QYMqDyBKL5YA0Nqv8TYtRCK3U9h2ZOisRU9hI/MG4Pn8JI1KIc
- Gf2+p5JBeP4QP+Nk+ArZ5tAQaG8TRyh+A+pCx0CFH7/0A/vwBBa0eKsDSsy5Unf2fiAR
- gQ+O6iGdR0wyCiGclHdu0CSaxEfTiZe/XyFJKy1esDxisyhFSj8JuxPGnjMeXg2aXJV/
- Owt+cO0NWKkR9JUKApofe5xDuuEPvWz3fD1r1aZNACrM6PvIoECEHadn3pVMS/CBf8e7
- 3WprkQi+6yxb4ppf8sPlDQ0AyMoxh9xgx2dbV2ixbaMNLteA3a3IDhAmPsNprGBJ6LLW
- n9ZA==
+ bh=ltU3xWVfw/bu9TflfjIwX1uKMXtmDnEbYB6UItBikYI=;
+ b=Oj+MB9ASA1pv20+y07GVIUsRVifcIctWQO0vrJFhAAwBJ96oz9zMczjibl6D7+KRz/
+ lPgne9bTHXp9Vc4rPo/hfWjbNrs/Wc7wSj1GZFLfJnFEWi9Lczun/bVuXtHNXDf/Dt6G
+ +nFPQYBkcxp9XdzSpExXgsulS0O7+VUmi+30uw48y4prxoA8oOQnZak3dHsREEjNEfhG
+ Hl7O75vSmZ3dHBuILRrbi79y9g5kSOMmMR5Ni+F9t+Wr1DeHqBP9bu91uJXVu1gptwaC
+ AmJUuBNBRgnRvJDPdTYJZzZP6HElRdDsDmRpowLvwO+NobHII69R/HAjGiFtNE4I9T9D
+ THkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798218290; x=1798823090;
+ d=1e100.net; s=20260707; t=1798367301; x=1798972101;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
- b=c4ZfAAx8CykgBYZ7jJlSZpvKDxAMRh2/fQCN7yEz/8OoH2X37Jm+EXQT2B/bOCmyCU
- 2XoYIHNp8nDc1LEwdQlJhLCTaN7VhImwzsgLofK0Cmoh4LK7zDLzyGL1AYHI8YwI51yL
- nFUFX/H580+LQKhxzM2FA5jbUTxksGni95DMp5E1/qI1z7VqyUiP6qPj/gy+ZKhmU+oF
- NjtYQkwFcMyc+vt/ghdw9FSCrjQqNPkRZfmcvIgt1T2NoKI9sIp/UkYKiMbvaS+H3GqT
- zxMNPnuxEuWfRbvVX5qXrqdm2M3nKAYaP6HPBIVL+PBoNHGgErb76pD7McPVayweI1nS
- 0fkw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHYpAlGVjI0nGkRCvvlE6aTuTGwdQFDXK4PRtvf3cucQaK/jjOVY2WljcKK/wnt2S71P4zzqiAZ4sk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHJENwbQjGT/m1XXzpVpYsmFZ6uqIbP6SN+NF4u+tQ3OCi2EAO5
- 8AJCh2JNeM1VSEDpKWpxeeUVoxP5cYt0akUlyk/J6pR2rRmReUWmZFvB
-X-Gm-Gg: AZFdTZdHuIE20oL5y95xwvZ9xXOZaWeh4dxYhYjzkIkbjjyamzWQummMHkScV0SlGzr
- hyqN45/jj36IIdvOzLqKqQEB2T3c4IDtVpX/TGJ2dB3x84rgV0dBK88ddeYd51yP1l/rrcb2p1l
- dEsnQj3e2v6dkwN000mEwY+8c4QaBcWfk/zn0hXp7TzcdQqiJmfnmLTfp6oiOG5WdXAe+U84Mk9
- srsWGzIMC63nIwXI7XK0TpZf5KJWeeCLPA0Mr9hPmU0luGgbslLxRProH991xBgR0Kn85WqAiaz
- l6HXU+ENJL76CGyIt9LCeIV7+UQ5DVfdG+Y0+sEXeUDuu5GyaOyMHiePmCO39SmS6a4zQTfyK2f
- l3tS84UuQupbvfSNp+5y+VIZcyM2kiJRfYJiK0ZrBwY7MGOA7yTcv/fy3jStMdFtgvVRtcABRqO
- UrbcoG4jy6WnCP4t0EAzbuRWE79flaCxDTTLCsG6ePwOnrCNhKyFuDuM1k3QGU2QYBCZceKrHG7
- CaAHieKoDzlL0ls4cPhqxoIOZ6FwRKkHuZDlG0k4CFzoAzhAL5642lkmUV0fZlVdh81aQpv2JLY
- 3yx+cTowhoPPbeq6b2/rtYYAEm0BMaX1nJdxjlR+ExqhmBMLdEHi/jITeNOAdmADoSGeyC9SyD/
- VLk0v
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id
- 98e67ed59e1d1-3bbbbbd0e86mr10148435a91.67.1798218290591; 
- Fri, 25 Dec 2026 09:04:50 -0800 (PST)
-Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
+ bh=ltU3xWVfw/bu9TflfjIwX1uKMXtmDnEbYB6UItBikYI=;
+ b=H3USSKdPh/aGORfR5aWf0mZ+FvEc6IGdaN8dHhyLuP5hyDBR3XDv+PYJvBaOXiZna9
+ axjM8Numg0uHkRGMO8kJgeQ1FUI1/Fz5eV++dhyn2BnsePerc5H8KCU5cuFzPR+Svm1B
+ 2q9/hvQMSocVcyvLElWb63oCQN1lbd2soASD6Wkiznm21oPHniW0wVDUrm3BthXAkXaZ
+ N+3m3u0t9FP/DIv1pl1yCy/aCkazOtKEgbHvmGIgqku1DPqUKKJQcnwMbOW474kXmEyH
+ jxDiHzbeoB1n/89evsdmDMgd8VtN9xL38x2EZLLEEeKxUhUFn6dr8aNpgG6qtx75RSSc
+ Dn/A==
+X-Gm-Message-State: AB4q+uHQFPhtB/h/6sNy+Da0cwWEbcrb3rGgaBim6Hg5p0rOe/fELIUC
+ Z+/99QEQ03s74ljFsrWYRMshyxeF+lVPUfXSJZ5/GGXf4+kFIv2wGfck2j+KNA==
+X-Gm-Gg: AZFdTZdMbgkKRa83FNQMOXZJ1r3kpl3GH1mfA71I/x8Rtb+IQv0Q8n/DrzQPM1fcWfT
+ w9wl680hROJn0iv2xsd8Cn4LIvHT8Dbr0O5tgXiSDMOIFSvnxu4ObtCm2gGwmXTNsWgDFoDd2HZ
+ DtF5rnk3kaPogVhbDbr/2CeUkTcfqNxKOIglDV7bwVi2VUvLDINH9cRgr2hM4WhAokED3xDtAkQ
+ m7VGcKV/YKMc/lVIXJqqAoZIja493zX/JIsqau0kWhvndE28wQ08+jsk3H5Jm2pIvNbrifRwH0E
+ puQ+X7pfDch+n1MFaq66NVk4dMi9dwqdobnfCdM0s3uxzhO+fcA27FT0kH4fvXLt7F88i8bnBKh
+ f+qzQHHx9D/YAphf2DCWmm7iypFmMZ+8b6keDad3akmBCib3wcAtcKYrNEPYePJ7stGw/bk0gBA
+ FmB+pbidk4sPDs8uzz1zMqBt2LwAoZ4F2E79vl+2EElKPkUfFwL5Ld3UQSAv+AZSG90Xn/GgPo2
+ Vu4zfEPel1YwK5gmJxT0JpDYlXS+qGDORAVOFjNfGO3j9RtAWslR0zzj1cL6MxTtR80NlVAyMcE
+ p5KfZjsSrqCXK7olIsB/cy6KHEn4fwyyMr6Tpw==
+X-Received: by 2002:a05:6000:24ca:b0:4a8:647c:f965 with SMTP id
+ ffacd0b85a97d-4effe7bd1edmr25283252f8f.41.1798367301100; 
+ Sun, 27 Dec 2026 02:28:21 -0800 (PST)
+Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626cbb5sm15394068b3a.38.2026.12.25.09.04.30
+ ffacd0b85a97d-4ef09175d3asm54379273f8f.40.2026.12.27.02.28.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:04:50 -0800 (PST)
-From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
- boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- lyude.paul@maintainer.cc, gregkh@linuxfoundation.org,
- abdiel.janulgue@gmail.com, christian.koenig@amd.com,
- igor.korotin@linux.dev, johan@kernel.org, liam@infradead.org,
- phasta@kernel.org, rafael@kernel.org, robin.murphy@arm.com,
- sumits@kernel.org, dri-devel@lists.freedesktop.org,
- driver-core@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH v2 1/2] rust: docs: remove consecutive empty rustdoc lines
-Date: Fri, 25 Dec 2026 22:04:24 +0500
-Message-ID: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+ Sun, 27 Dec 2026 02:28:20 -0800 (PST)
+From: George Karagounis <taterraster@gmail.com>
+X-Google-Original-From: George Karagounis <mail@taterr.org>
+To: dri-devel@lists.freedesktop.org, Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>, Inki Dae <inki.dae@samsung.com>
+Cc: nouveau@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ mail@taterr.org
+Subject: [PATCH v2 0/2] drm: Replace deprecated create_singlethread_workqueue
+Date: Sun, 27 Dec 2026 12:28:05 +0200
+Message-ID: <20261227102805.8134-1-mail@taterr.org>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -95,87 +84,34 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove duplicate empty `///` lines in Rust kernel documentation.
+v2:
+- Preserve WQ_MEM_RECLAIM in both drivers. create_singlethread_workqueue()
+  passes it, so dropping it was a behavioural change, not a conversion.
+  Sashiko review flagged the nouveau case: disp->super.wq is on the modeset
+  fence path and removing the rescuer risks deadlock under memory pressure.
+- Correct the nouveau commit message: disp->super.wq runs modeset supervisor
+  handlers, not hotplug (hotplug uses drm->hpd_work).
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1109
-Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
----
- rust/kernel/block/mq/request.rs  | 1 -
- rust/kernel/debugfs.rs           | 1 -
- rust/kernel/dma.rs               | 1 -
- rust/kernel/dma_buf/dma_fence.rs | 1 -
- rust/kernel/rbtree.rs            | 1 -
- 5 files changed, 5 deletions(-)
+No functional change intended in either patch.
 
-diff --git a/rust/kernel/block/mq/request.rs b/rust/kernel/block/mq/request.rs
-index 6115f9a..3d5c528 100644
---- a/rust/kernel/block/mq/request.rs
-+++ b/rust/kernel/block/mq/request.rs
-@@ -37,7 +37,6 @@ use core::{
- /// 4. Request is owned by driver with more than one [`ARef`] in existence
- ///    (refcount > 2).
- ///
--///
- /// We need to track 1 and 2 to ensure we fail tag to request conversions for
- /// requests that are not owned by the driver.
- ///
-diff --git a/rust/kernel/debugfs.rs b/rust/kernel/debugfs.rs
-index 2beb55d..8cf4833 100644
---- a/rust/kernel/debugfs.rs
-+++ b/rust/kernel/debugfs.rs
-@@ -568,7 +568,6 @@ impl<'data, 'dir> ScopedDir<'data, 'dir> {
-     ///
-     /// The file contents are generated by calling `f` with `data`.
-     ///
--    ///
-     /// `f` must be a function item or a non-capturing closure.
-     /// This is statically asserted and not a safety requirement.
-     ///
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3..3cd8982 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -398,7 +398,6 @@ impl From<DataDirection> for bindings::dma_data_direction {
- ///
- /// `CoherentBox<[T]>`:
- ///
--///
- /// ```
- /// # use kernel::device::{
- /// #     Bound,
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index 40be89d..d396355 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -683,7 +683,6 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
- ///
- /// let fctx_data = FenceContextData::new();
- ///
--///
- /// let mut fctx = KBox::pin_init(
- ///     FenceContext::new(0, c"dummy_driver", c"dummy_timeline", fctx_data),
- ///     GFP_KERNEL
-diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
-index 938c1ae..75f1fc5 100644
---- a/rust/kernel/rbtree.rs
-+++ b/rust/kernel/rbtree.rs
-@@ -1176,7 +1176,6 @@ impl<K, V> Iterator for IterRaw<K, V> {
- 
- /// A memory reservation for a red-black tree node.
- ///
--///
- /// It contains the memory needed to hold a node that can be inserted into a red-black tree. One
- /// can be obtained by directly allocating it ([`RBTreeNodeReservation::new`]).
- pub struct RBTreeNodeReservation<K, V> {
+George Karagounis (2):
+  drm/nouveau: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
+  drm/exynos: g2d: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
+
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c         | 2 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 -- 
 2.98.0
 
