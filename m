@@ -2,59 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E603606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988E0606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=qddtyPKU
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=ironmail.dev header.i=@ironmail.dev header.a=rsa-sha256 header.s=s978436 header.b=V7V0GXjk;
+	dkim=pass (2048-bit key, unprotected) header.d=ironmail.dev header.i=@ironmail.dev header.a=rsa-sha256 header.s=dkim header.b=jYp6K7ku
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AED3110ED5C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02D2A10ED58;
 	Mon, 28 Dec 2026 08:26:33 +0000 (UTC)
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com
- [203.205.221.149])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1768910E259
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:03:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798441387; bh=qqwvETUZUEjl5ydf+OyRVlQkB5IknBfrCkM/1IYobqo=;
- h=From:To:Cc:Subject:Date;
- b=qddtyPKUjU7oz6YlUiScdBUc6cUH7QHjXqO7ahUuOhzY9kunouHLdk3ff4etlebRE
- uhsL8/ASYoJXQbpubwc/ho68N42/mUts+wDLFzynTRFhRPrBs9tN3kdFzuS6e9Ooj6
- 7peLo4XipJMlUk/4ArrV9CA3ZGKwBaw9jsvxmZ2I=
-Received: from LAPTOP-CMUBEGLT ([121.249.15.193])
- by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
- id C4BE6D6; Mon, 28 Dec 2026 15:03:04 +0800
-X-QQ-mid: xmsmtpt1798441384te75bam4g
-Message-ID: <tencent_54D4F4595477BE2EDB02853412F780F86A0A@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQaGdnOJJpc3v5OeRvUVUWXx/UGuxcz2et6goOz1Dp
- AUV8s0kxoLSFw+VlGL4Y9kKg7nnVt8203Z4Xpwx+eIh+/mwxr9AV9uFPu9rT7s5fCV6GDQ25YDlr
- 13QxQl52TVP+3VvoGz9cb0773RktP4YZ/H7e+87xlSRiY36yQ/bCYvRAFLRig6AM9a+f4k+849W6
- DoTuXP+AVW0Tk6I+j7ibF79ZyQ6J4bLjYnt+wuZ96UacpXUKisiM4EpPAceEGYrEDW9/d2pDrWwd
- gPiRIsTzM+jiGxIF3g7DpdCTdMrDLsSK88K4Wp/hn1Qkn7ZUy67TOODlRrY2mf2zdefkc7jd2LKy
- nyF2fYPdpw9k/lZHkkTZCbbe2hehiquD++HDBrfTNvrEghq5FLSGWtqFV56fIRscLG7OMaw6cv28
- w8az9QbTIE5QLmn8JQUWE+XL6hEnCowBfe9dRy8dCY0OSpgFWAnHr4n/PGVJ3MkjiNRZeqjGatRz
- wIxxZHb39wRAbo8IXzkoV1T96NrF8P+OJ/75MI2sgekwXBgx8EcVFu5BToVyI91DYEXR7vtPPmlU
- 7nzZxSVB+Q1bggAJJz4aijXfosjMU81a7x1F2/2APV/JwtDHhjLKczMGrRlotvn3j4kcAuPWll8J
- 0CWJDuum0y/y6ngL2EsS3vVJn1iQmRurEFgtk3yhgcxjhk/o5MjGm+YBc0/q8tB93FC+Po40OokI
- AtizXO08v4BvPSzHPm3hXv0dEEf2fvuQCd0i4mc+gk4OrsPCW1c/O7aYQhj2kkmUyqxExgGi2+is
- BdXIV/Fu+nKkeja+GJPo4lzSJbEpy/trS09LnWwvbhvt9lPzLXp6Hy3OpZyut3pDOs5qwtvJhloV
- NNYbfijKesX61xESsLTq+V4xj6dI5tr8bPJQzVlylNhKVCaCuyZ6adGKfkQvfA8xF9Uc3oRAQvwQ
- 2hTDkhca4pAk/yzjUcZnXouIXaN9YCpFYs3SmLkJnTpVdVQ0SlN11J4pBm5fyALZ1P4tIRP3uNa7
- KUrZXSl+O07epolF5sNY9cDit22AoyxdFfFflc+wzJ4ypBg0TibLucwmwqBzMpED56OOLzJo+c1h
- XTJJbx
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Xiang Wang <2502644103@qq.com>
-To: Rob Herring <robh@kernel.org>,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Xiang Wang <2502644103@qq.com>,
- stable@vger.kernel.org
-Subject: [PATCH] accel/ethosu: Do not call drm_sched_fini() on
- drm_sched_init() failure
-Date: Mon, 28 Dec 2026 15:03:03 +0800
-X-OQ-MSGID: <20261228070303.1382-1-2502644103@qq.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+X-Greylist: delayed 86425 seconds by postgrey-1.36 at gabe;
+ Mon, 28 Dec 2026 00:47:29 UTC
+Received: from a3i392.smtp2go.com (a3i392.smtp2go.com [203.31.37.136])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 663B110EACE
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 00:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ironmail.dev;
+ i=@ironmail.dev; q=dns/txt; s=s978436; t=1798332437; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=0PnQDxYmwwGfQeFzgeM6YXTfzn6k/4Ea5x3VrbzIOBs=;
+ b=V7V0GXjk+6QPxG0FqEJQLXURSZNQ6XzR83sOtbq8eJwxHgcxq9gRCY2+9yz+6KO11Kpoe
+ vRIWewIDfs2Y2k2jW7/qnG5+W9Qe37XyRCh2pe+9oeXJwx0wVwo0HPIvvAoXBhGzGFTvkv5
+ EOdpZJffUVzbIK3WYk2D0CLZTuuHRRSO5+9TGhj3f2yVyehmRyYOqwz71e0oxBtsh7El9/O
+ kVWY7di8b36Ocgi6NnPas7OouifYnOFBDlX40m2EhfJNmW6peeyM4QqEw8L7JZEW2A0TzOW
+ T19mKPRUSv2Zo/YW12WRaIy2dXEGiqcQdQ83b1C4kNM/hbaYRQwcy7L6cZ5w==
+Received: from [10.76.246.148] (helo=mail.ironmail.dev)
+ by smtpcorp.com with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+ (Exim 4.100.3) (envelope-from <matt@ironmail.dev>)
+ id 1xhcPZ-FnQW0hPp4mX-Ly62; Sun, 27 Dec 2026 00:46:57 +0000
+Received: by mail.ironmail.dev (Postcow, from userid 0)
+ id 4037F1A3304; Sat, 26 Dec 2026 19:46:53 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ironmail.dev;
+ s=dkim; t=1798332413; h=from:subject:date:message-id:to:cc:mime-version:
+ content-transfer-encoding; bh=0PnQDxYmwwGfQeFzgeM6YXTfzn6k/4Ea5x3VrbzIOBs=;
+ b=jYp6K7kuoSxdgs06C+Pcj+zSLN0i2OCfu51ygMf9iiR9rGF7wPGt1e5SFAGFGn5x9ju+58
+ vGX8HklVHFLpoudQW139Wce7tieHDZIIweuKd3DpjQpypSxs0wytvNqNbJas7QOBdUyqSm
+ RuxFSJ8utKnZwEqygnZyCDy5/e86qTInrLLatkK3OJnhJaJBfU20seWpUTZk4tfiXbC25t
+ qOHkMkqvG42Ru4Fun+QXNqy3+NTcJ6n7aXsA9m3dz56rDqw3JRc7WFekmRatx/wK077Mvj
+ icmK2ExZNB29ZXC1iBsXHzgNJ5UWJEqD1W4ehyUlj89JIjnfmAoLa44UvDtMHQ==
+Authentication-Results: mail.ironmail.dev;
+	none
+X-Mailer: git-send-email 2.56.1
+X-Last-TLS-Session-Version: None
+X-Spamd-Result: default: False [1.40 / 15.00]; MID_CONTAINS_FROM(1.00)[];
+ R_MISSING_CHARSET(0.50)[]; MIME_GOOD(-0.10)[text/plain];
+ FREEMAIL_TO(0.00)[linux.intel.com,intel.com,ursulin.net,gmail.com,ffwll.ch]; 
+ RCPT_COUNT_SEVEN(0.00)[8]; RCVD_COUNT_ZERO(0.00)[0];
+ RCPT_MAILCOW_DOMAIN(0.00)[ironmail.dev]; MIME_TRACE(0.00)[0:+]; 
+ ARC_NA(0.00)[]; DKIM_SIGNED(0.00)[ironmail.dev:s=dkim];
+ MAILCOW_DOMAIN_HEADER_FROM(0.00)[ironmail.dev]; =?utf-8?q?DBL?=
+ =?utf-8?q?=5FBLOCKED=5FOPENRESOLVER=280=2E00=29=5Blocalhost=3Ahelo=2Clocalhost=3Ardns=2Cironmail=2Edev=3Aemail=2Ciron?=
+ =?utf-8?q?mail=2Edev=3Afrom=5Fmime=2Cironmail=2Edev=3Afrom=5Fsmtp=2Cironmail=2Edev=3Amid=5D=3B?=
+ FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[]; TO_DN_SOME(0.00)[];
+ LOCAL_OUTBOUND(0.00)[]; =?utf-8?q?URIBL=5FBLOCKED?=
+ =?utf-8?q?=280=2E00=29=5Blocalhost=3Ahelo=2Clocalhost=3Ardns=2Cironmail=2Edev=3Aemail=2Cironmail=2Edev=3Afrom=5Fmime?=
+ =?utf-8?q?=2Cironmail=2Edev=3Afrom=5Fsmtp=2Cironmail=2Edev=3Amid=5D=3B?=	TO_MATCH_ENVRCPT_ALL(0.00)[];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Rspamd-Queue-Id: 4037F1A3304
+X-Report-Abuse: Please forward a copy of this message, including all headers,
+ to <abuse-report@smtp2go.com>
+Feedback-ID: 978436m:978436aARQoHY:978436so5iYL1Oa_
+From: Matt Deiter <matt@ironmail.dev>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, Uma Shankar <uma.shankar@intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: intel-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/i915/gem: Revoke mmaps when converting an object to phys
+Date: Sat, 26 Dec 2026 19:46:53 -0500
+Message-ID: <20261226194653.2432316-1-matt@ironmail.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-smtpcorp-track: EfJYjuc9aWBt.K-uCJCZozPUc.lcULGQbV6Q8
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,61 +87,78 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When drm_sched_init() fails, it already unwinds any resources it
-allocated (freeing sched_rq, clearing sched->sched_rq to NULL, and
-destroying its own submit workqueue) while leaving scheduler fields such
-as waitqueues and delayed work uninitialized.
+i915_gem_object_attach_phys() releases an object's shmem pages but leaves
+userspace CPU mappings of them in place. vm_fault_cpu() doesn't take a
+reference on the pages it maps. It relies on the PTEs being revoked when
+the pages are released, and only __i915_gem_object_put_pages() does that.
 
-Calling drm_sched_fini() after a failed drm_sched_init() operates on
-scheduler state that was never initialized (such as work items and
-waitqueues). It may also destroy an already released submit workqueue
-and dereference the NULL sched_rq pointer.
+The released pages can be migrated and reused while userspace is still
+able to write to the old ones.
 
-All other resources acquired earlier in ethosu_job_init() are devm-
-managed (sched_lock, threaded IRQ) or require no teardown
-(dma_fence_context_alloc()), so return the error directly without
-calling drm_sched_fini().
+The modesetting X driver runs into this on hardware that needs a physical
+address for the cursor, up to 945GM. It maps a dumb buffer for the cursor
+once and draws every new cursor image through that mapping. On a
+MacBook2,1 (945GM, 1 GB of memory) the cursor image ended up on top of
+dentries and the machine froze:
 
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiang Wang <2502644103@qq.com>
+  BUG: unable to handle page fault for address: ffffffff1afffffc
+  RIP: 0010:__d_lookup_rcu+0x4c/0xe0
+
+Revoke the mappings before releasing the pages. The next access then
+faults in the phys pages.
+
+Tested with a mock selftest that maps 512 objects, attaches them and
+compacts memory. Before, all 512 mappings survived and 24 of them pointed
+at free pages. After, none survive and the next write lands in the phys
+pages for all 512.
+
+Also tested on the MacBook2,1 with the modesetting driver and the
+hardware cursor: 4,695 cursor changes in 3 minutes while memory was being
+compacted and reused. X's cursor mapping stayed on the phys pages and
+dmesg stayed clean.
+
+Claude (Anthropic) was used to find the bug from the crash, write the fix
+and test it.
+
+Fixes: cc662126b413 ("drm/i915: Introduce DRM_I915_GEM_MMAP_OFFSET")
+Cc: stable@vger.kernel.org # v5.6+
+Signed-off-by: Matt Deiter <matt@ironmail.dev>
 ---
-Testing notes:
-- Build-tested only on arm64 (W=1, zero warnings); verified against
-  drm_sched_init() / drm_sched_fini() in drivers/gpu/drm/scheduler/sched_main.c.
-- No Ethos-U hardware available locally.
+ drivers/gpu/drm/i915/gem/i915_gem_phys.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- drivers/accel/ethosu/ethosu_job.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
-index d4fc714..10f1fb0 100644
---- a/drivers/accel/ethosu/ethosu_job.c
-+++ b/drivers/accel/ethosu/ethosu_job.c
-@@ -353,14 +353,10 @@ int ethosu_job_init(struct ethosu_device *edev)
- 	ret = drm_sched_init(&edev->sched, &args);
- 	if (ret) {
- 		dev_err(dev, "Failed to create scheduler: %d\n", ret);
--		goto err_sched;
-+		return ret;
- 	}
+diff --git a/drivers/gpu/drm/i915/gem/i915_gem_phys.c b/drivers/gpu/drm/i915/gem/i915_gem_phys.c
+index d53129eb5..7612ff0fc 100644
+--- a/drivers/gpu/drm/i915/gem/i915_gem_phys.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_phys.c
+@@ -12,6 +12,7 @@
  
- 	return 0;
--
--err_sched:
--	drm_sched_fini(&edev->sched);
--	return ret;
- }
+ #include "gt/intel_gt.h"
+ #include "i915_drv.h"
++#include "i915_gem_mman.h"
+ #include "i915_gem_object.h"
+ #include "i915_gem_object_frontbuffer.h"
+ #include "i915_gem_region.h"
+@@ -203,6 +204,12 @@ static int i915_gem_object_shmem_to_phys(struct drm_i915_gem_object *obj)
+ 	struct sg_table *pages;
+ 	int err;
  
- void ethosu_job_fini(struct ethosu_device *dev)
++	/*
++	 * The shmem pages are released below, so revoke any userspace mmaps
++	 * of them first. The next access faults in the phys pages instead.
++	 */
++	i915_gem_object_release_mmap_offset(obj);
++
+ 	pages = __i915_gem_object_unset_pages(obj);
+ 
+ 	err = i915_gem_object_get_pages_phys(obj);
 -- 
-2.43.0
+2.56.1
 
