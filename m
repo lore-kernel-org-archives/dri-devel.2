@@ -2,76 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A24606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D2D606A31A
 	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AF7991gf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dU0uv74d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 938A010E59A;
-	Sun, 27 Dec 2026 17:52:28 +0000 (UTC)
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8BEAE10E02A
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 17:30:36 +0000 (UTC)
-Received: by mail-dy2-f6.google.com with SMTP id
- 5a478bee46e88-38d397221d8so46201eec.1
- for <dri-devel@lists.freedesktop.org>; Fri, 25 Dec 2026 09:30:36 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67DAD8984C;
+	Sun, 27 Dec 2026 17:52:33 +0000 (UTC)
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com
+ [209.85.167.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22C3410E183
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:21:04 +0000 (UTC)
+Received: by mail-lf1-f42.google.com with SMTP id
+ 2adb3069b0e04-5c5c708750fso2293003e87.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:21:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798381262; cv=none;
+ d=google.com; s=arc-20260327;
+ b=nD7Lq3oKp0h2UUPcTHnsN1QDbkoBlksWwFM+rsoJhfX6qDJXu4MWzmQYiahywQzulC
+ R4DcLwBSiOSXH673GKje+to5KcIWB7mjiD58ff3Azelm9GO5AQVCjE98biqDPVg69t/v
+ anVETt8fthx+CSrwxCsKBTz8GJk5sjU0mYzywsc/2lGGEo9G/0klqDMh4QsBgxXBPnFz
+ GxtGqW+atIZwffLj/pRnUAXtjpOmVSYA+fFrHlKyg6b57wccGfLR/CuV4/yivHFL1bmO
+ zhGk5fpm74n5k8NEXj+dGQNPP7ZzaLY4VPuKsKfiOPQuSO/qcvbGm5NixF76Is4Ya8K7
+ EVDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=F5j3/Dhht/vPzgGxX57U5+NrUTVnESpGE8FQSN+6YUI=;
+ fh=QvIKtvC95qpE6dwRcHnnpC4UTJcGu6x24Mut1jQXNso=;
+ b=WPDirE45NkqyhTCW1GaDTPYuqQqV05bgCQ2FDxTcbitbL8mLJV98gZUBfvRBTcWKba
+ n62s9+FFt8q+gxVFr3hOXaI743bLCGUSDVu4zAdi30Bp3HW7Ilh+jJLxN7bufqIoY+S1
+ YLC5ir7fASy++3hnB07jo2MlIj4uU1hqXXfd94at++AZcmNqmqIrT76mIAwyrv/P8MPb
+ lL4LVke6K1VO1BNAZfEdUHgNTApcNCWzWLr3KKjZL1u7BW1sUtG5AfRnuRdOR6BAJxhH
+ SzdPKPBA5DPBq1Leuh+d5G80tlzW17Cq00hT2MUiKN0jAYFnGfvtaGGYutcTN+nqV+ZZ
+ 6Waw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798219836; x=1798824636; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=eCCFFYhRAb1QZSdX8qUNes16sFM0EINi9Djk0FZB660=;
- b=AF7991gfAgvfbdbBj6wS/rJ5gxoxIC5tCAKfBBE5AIYo+I3JM/atDejlhwIoCTnvY1
- q/tffp6SpgwssEWhUUc30HDoBE1NCf8rP6pII4weGXznP4Cvi8PrlqWppAMhIg4O4hGl
- MdLLAApZzlwAwNvOXO5pEs4Zfz6lw6zYe1ocOBPVhVIqQZj5xEybpGZhp9QKBvsw1E9b
- mMVsWAC/cg3lNcFfpKb8rzwnZxmEj0Bn5CYDCsyU8FDJZC3vxYVSAz9o9LnoxtOnZUOG
- 96OmSYnvS7TWALRqvVfz0X8PQobRdjgzurm8RZxhdtHj1kNChW3vN+hww6SJnAmpQbdz
- 3Znw==
+ d=gmail.com; s=20260707; t=1798381262; x=1798986062; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=F5j3/Dhht/vPzgGxX57U5+NrUTVnESpGE8FQSN+6YUI=;
+ b=dU0uv74d4KNIIcfWD7N8P2q/JK4PN4wV69ojTCQwa0fPr7UqqcD0Q0DfafkGkBejkQ
+ EYsi+NLnWxu3y6cShuV4SEbABwhLrhBDC+YKYQQ+HybhgxTXBLrgH9jNoq2+AHu9N2vg
+ 6tEvCOSGuCexTnqyolBBWBKxxczDEkY228iad8o3txCkBI6QBf7OhEIaeY1ioYJtLMqR
+ eu+62zOvYumj8jVXJHya0MvE3tMfB0i5j5EFnO4C2XnfYyNl/PN2qbHCut2TJhXhJ9FB
+ vJnikIJOofq2BaMazP65vtbU2bHVIGxYiR/UP5ffDTw35yzIvnoqES6gTP69yEkCtNFa
+ XWBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798219836; x=1798824636;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=eCCFFYhRAb1QZSdX8qUNes16sFM0EINi9Djk0FZB660=;
- b=xUeOSk4+31qpA1PGpS6T7xFAIo1JCVf2lUOdqXCkSghh/z+0L2Uc1g1OmzSTraVunD
- HjGkl5ys6oYwu6gkQK7gNxr22eDQO1dJvX2/EcpM9lc3oGjynFIMYK8vRQTOiThlVe2E
- bE3XyZIIYgivJj06u8iQoGokRAHhw9mlCJZbXIMdAEO3aaoRtnGC+2sZ0NG5ACC0xKW/
- zfWC7A1MPl3z3/8iGMRWgCzJRJxVXLr/U4UbwnygtqsbFfuyxAijHqJtBhjAyK578ndg
- CZeASWY8wFvNEquPg0YeFxIwv2aln72XDap6Ctj+ijPOqsWBlkvyBYpfgG2Wp+ZjD+dy
- /zlg==
+ d=1e100.net; s=20260707; t=1798381262; x=1798986062;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=F5j3/Dhht/vPzgGxX57U5+NrUTVnESpGE8FQSN+6YUI=;
+ b=GHk1gJBfI8lzBc1KoT+O3TWgR9sibDefkPBR/10RIWmXUxAa5BGb0RGsl99N+9zNAn
+ wcKw5p6CCjxPXG21us4AYA5updwennKMSvbFeyOYvHSmGw+DPXUmcCsZk9ZWi+Q/StZb
+ w/YXt+aY6Qqk7nw+Qe0+l2dboN+EyAqFFvMp31sopUDPOfFEmiZNpBqsxT3aVccY5jOh
+ dPsjy2lB1DGLNXGY96UW+Cy6BZCyPWowbXONHY83JAXUtJLaY0GOy4N6sZyQgv4lVpDi
+ YzGbSAN+cs7bGNXpHyOoJZl2Lo4sz7xL7zBpvKusMMFjfn/aKzIz1GBKLqM0O+siGSKP
+ gfPQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHyRj3tBnneuGrrKmIi1Lz2CuYE/YMvhumh3dtjeRy+jQpFXqy5AQhanYe6IEDgIWDUORl50g+Tsgc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFe6k6REtbYT1kLsZQoj4D2KYx5O+MQD0tYTvO6VDqX6MDtMwpd
- uHD4i9/m3Pi32LMjKg3h/BZvApeVXMyF2dYRm1I3KlLDlk0e3Ba+3TzN
-X-Gm-Gg: AZFdTZd1tp91GUei+CafmFVRax2Ar+6Z7Ls+mkKhbJKtGx9TAGtv8QT3vvv7dYPb5Od
- 1BnrjIzhF+s/3EQZLYTVWMuCAr+4jsluWqWWVwKAU+J33civWFBlpKvJQbwdafbN+udLp9nQS+x
- tELjB0p2yUpek2Tw2wNEZOlR4+rgl3GtxNEI/TStOEIe0YL747U5chSFY8kOu+74KL3kgIlKAzV
- oyIrGHJPxjjsoYARVei/kS5WGMOqB0nEzE/hfZodM6f/D+MjGaczU0Gfmbrsz5i1JzsZZ7dOPjI
- XaTxz+Il6AXNJ2VAGq91bvkQS0VwVhf7ElRclazttHtAVwaKpUGE8gDnN6Aq9ZBRZ1TbUaQcdX7
- l1p+AF0Yx6icO4REHe9iw8OwaOmqJqVQWCB0fawYLhX+sovJd5ccG+5UNDWHfhS8+6Y8DLEZxli
- utKN/3Bvc2BZYjMj7yuiaTn1I4LaghbFxR3tqppuuEqNx6yN7VbEN4Pq+a47ZI3OezQcrIBXWEU
- Rk/6hyk8ca99ieB9vlHO3y4xmZB5MobJMWDzuEiE1I2Cv8EszULWPkBbD0g8ck1RcYuIF6N8UnL
- TfJew+oCyUjGKk1CjdWKJXEfVF68qKl+4/WTp8hzYFu8GXDuWTBM
-X-Received: by 2002:a05:7300:3b1a:b0:38d:8e2:1cae with SMTP id
- 5a478bee46e88-38d08e2207fmr12864390eec.26.1798219835701; 
- Fri, 25 Dec 2026 09:30:35 -0800 (PST)
-Received: from linux-x0rzavi ([2407:cb00:200:a800:ccd5:d0d1:aa32:5b35])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d243a58afsm16692345eec.27.2026.12.25.09.30.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:30:35 -0800 (PST)
-From: Avishek Sen <x0rzavi@gmail.com>
-To: amd-gfx@lists.freedesktop.org, harry.wentland@amd.com, sunpeng.li@amd.com
-Cc: siqueira@igalia.com, alexander.deucher@amd.com, christian.koenig@amd.com,
- airlied@gmail.com, simona@ffwll.ch, mwen@igalia.com,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH 0/4] drm/amd/display: Fix dropped frames during color fades on
- DCN1
-Date: Fri, 25 Dec 2026 23:00:09 +0530
-Message-ID: <20261225173013.11377-1-x0rzavi@gmail.com>
-X-Mailer: git-send-email 2.98.0
+ AL+hErEn+a1ZfSWBYPLkpLmjgT1cPq9bNiRJl3MYcltzyijj2l7u6zsuvAR9TAXxleGli+NT8f54eTe6L/A=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGhLsw71J5OeD7nmSYc44js5DsynHJ2SQeu43Hsd9RL4bJSlM5B
+ lrXP3CDIGNgk7NY4WPJmBN5isdBAJb0+i4O32ATnTxF1BwnL3fL/DBZRAg6TAxilTJjYn8S+kcR
+ x7pCauixSqd02kc2+5rG4Ew6xjbU9yr4=
+X-Gm-Gg: AZFdTZcBVUkhkaMMESoodWEL5nDWbDAJ/nTvR2hsBk+i2/ytT7fxepzoLUH6SFMWCkc
+ Ah0/Nf7+pDa29ZdhC/mUbpj66pBS8XV1TaG9XJK4z/mFEQnAA8m+PU9rEIVwIAVWVU4ZZABhiQB
+ mYRn1+ZQ6Mc+3YwUyJAPpXAwSosvvPN4RkhfcLrqucjbaeH5kj742PhmiZ+mneBNY2qm1R6AL0/
+ 2rzBX12wnNyCRboiMTItp8OZmL2anfPDhrcRr9eG0d7RYSVOLnn8AdP16qIlWGPiHGXPnKT9h2l
+ 31EQvnuSiKJqBdmSyysvjz4iyoxDqUejEyuYYLkKI0YrZ01bbn7RsHVm0wD9wnNE95be/vwd5Je
+ OmWWdEdqA1tgWeBEH57WpjftnHvpRwBUoywMOAXJU7ce9CLH0tTjCTvmzOuaZ8hZ9wBx1Dg==
+X-Received: by 2002:a05:6512:1323:b0:5c5:e858:6bb4 with SMTP id
+ 2adb3069b0e04-5c5e8586d5amr1123925e87.35.1798381262017; Sun, 27 Dec 2026
+ 06:21:02 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 27 Dec 2026 08:21:01 -0600
+From: Yash Dodia <yashdodia.work@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 08:21:01 -0600
+X-Gm-Features: Aa3M54qME0dibFoHdNh2GsnptV2NuqM78Wh2q_rDiGayRrnXYm2T0R1zra2BXHI
+Message-ID: <CAMB3tS=uT3ySqHFkJkLOY7YygScDthkJ5TQ=HwGst1PuObHQ2Q@mail.gmail.com>
+Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+To: andy@kernel.org, gregkh@linuxfoundation.org
+Cc: linux-staging@lists.linux.dev, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="0000000000004b17bd06639e4414"
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:52:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,69 +98,96 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Compositors that fade the color temperature, like KWin's night light,
-change the CTM and GAMMA_LUT many times per second. On a Raven APU
-(DCN 1.0), each of these changes recreates all planes and is a full
-update. During a fade on a 7.3 based kernel, KWin's main thread was
-blocked for 15-22 ms per change. With only patch 1 on a 7.4 based kernel,
-a 60 Hz display still dropped to about 30 fps.
+--0000000000004b17bd06639e4414
+Content-Type: text/plain; charset="UTF-8"
 
-Patches 1 and 2 stop amdgpu_dm from resetting the planes and sending
-plane color state when only the CTM or regamma changes. They affect all
-chips that use DC. Patches 3 and 4 let DCN1 handle these changes without
-a full update.
+Resending as plain text. The first attempt was rejected by linux-staging
+and linux-fbdev for containing HTML.
 
-The series depends on commit 88f8113ab118 ("drm/amd/display: use plane
-color_mgmt_changed to track colorop changes"), which is in Linus's tree
-but not in amd-staging-drm-next yet. I applied it below this series.
+fbtft_init_display_from_property() allocates count + 1 elements so
+that the pre-increment reads at the end of the init sequence stay in
+bounds. Only count elements are filled from the device property, so
+the extra sentinel element is uninitialized when it is read into val
+after the last command or delay entry.
 
-Tested on an HP 15s-gr0009au (Ryzen 5 3500U, 1920x1080 eDP at 60 Hz),
-on amd-staging-drm-next and on a 7.4 based kernel. With the series, the
-driver finishes most color changes about 2-4 ms after the commit, and
-the colors are correct. I haven't measured amd-staging-drm-next without
-the series.
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+zero, which is neither a command nor a delay marker, and the loops
+terminate on the index check without consuming uninitialized memory.
 
-KWin had local patches that submit color changes earlier. With an
-unpatched KWin, the fade still improves, but some changes miss their
-vblank.
+Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
 
-The KUnit tests added in patch 1 pass in QEMU, on Linus's tree.
+Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property
+algorithm")
+Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
+---
+ drivers/staging/fbtft/fbtft-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-AI assistance: I used Claude Code over several days to find out why the
-fade drops frames and how to fix it. I ran measurements suggested by Claude
-and tested the builds on my laptop.
+diff --git a/drivers/staging/fbtft/fbtft-core.c
+b/drivers/staging/fbtft/fbtft-core.c
+index c69ba12d4..d0281168f 100644
+--- a/drivers/staging/fbtft/fbtft-core.c
++++ b/drivers/staging/fbtft/fbtft-core.c
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct
+fbtft_par *par)
+     if (count == 0)
+         return -EINVAL;
 
-Not tested: other GPUs, multiple displays, VRR, and refresh rates above
-60 Hz. Testing patches 1 and 2 on newer chips would help, because CTM
-and regamma changes can now be fast updates there too.
+-    values = kmalloc_objs(*values, count + 1);
++    values = kzalloc_objs(*values, count + 1);
+     if (!values)
+         return -ENOMEM;
 
-I don't know why enable_legacy_fast_update was still set for DCN1. If
-there is a reason other than what patch 3 changes, please let me know.
+--0000000000004b17bd06639e4414
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Avishek Sen (4):
-  drm/amd/display: Don't reset planes for CRTC CTM and regamma changes
-  drm/amd/display: Don't send plane color state for CRTC color changes
-  drm/amd/display: Program changed color state on DCN1 without a full
-    update
-  drm/amd/display: Set enable_legacy_fast_update to false for DCN1
+<div dir=3D"auto">Resending as plain text. The first attempt was rejected b=
+y linux-staging and linux-fbdev for containing HTML.<br>
+<br>
+fbtft_init_display_from_property() allocates count + 1 elements so<br>
+that the pre-increment reads at the end of the init sequence stay in<br>
+bounds. Only count elements are filled from the device property, so<br>
+the extra sentinel element is uninitialized when it is read into val<br>
+after the last command or delay entry.<br>
+<br>
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as<br>
+zero, which is neither a command nor a delay marker, and the loops<br>
+terminate on the index check without consuming uninitialized memory.<br>
+<br>
+Build tested with CONFIG_FB_TFT=3Dm on x86_64 defconfig; no hardware test.<=
+br>
+<br>
+Fixes: 4bcd9eae7310 (&quot;fbtft: Fix the initialization from property algo=
+rithm&quot;)<br>
+Signed-off-by: Yash Dodia &lt;<a href=3D"mailto:yashdodia.work@gmail.com">y=
+ashdodia.work@gmail.com</a>&gt;<br>
+---<br>
+=C2=A0drivers/staging/fbtft/fbtft-core.c | 2 +-<br>
+=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
+<br>
+diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbt=
+ft-core.c<br>
+index c69ba12d4..d0281168f 100644<br>
+--- a/drivers/staging/fbtft/fbtft-core.c<br>
++++ b/drivers/staging/fbtft/fbtft-core.c<br>
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtf=
+t_par *par)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (count =3D=3D 0)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -EINVAL;<br>
+=C2=A0<br>
+-=C2=A0=C2=A0=C2=A0=C2=A0values =3D kmalloc_objs(*values, count + 1);<br>
++=C2=A0=C2=A0=C2=A0=C2=A0values =3D kzalloc_objs(*values, count + 1);<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (!values)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -ENOMEM;<br>
+=C2=A0</div>
 
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++-
- .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 70 +++++++++++++++++++
- .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   | 12 ++--
- .../dc/resource/dcn10/dcn10_resource.c        |  2 +-
- 4 files changed, 98 insertions(+), 8 deletions(-)
-
-
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-prerequisite-patch-id: a9b1c6931719c2c889951b6e4678b162efe0eff5
--- 
-2.98.0
-
+--0000000000004b17bd06639e4414--
