@@ -2,90 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA61E606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88881606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcIu93rY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxyQJ2JJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C75D910E5B6;
-	Sun, 27 Dec 2026 17:52:33 +0000 (UTC)
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
- [74.125.82.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC94C10E00E
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 12:55:06 +0000 (UTC)
-Received: by mail-dy1-f175.google.com with SMTP id
- 5a478bee46e88-38abd922fc3so6998944eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 04:55:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A465710E992;
+	Sun, 27 Dec 2026 17:53:29 +0000 (UTC)
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com
+ [209.85.167.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0121910E183
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 14:15:10 +0000 (UTC)
+Received: by mail-lf1-f47.google.com with SMTP id
+ 2adb3069b0e04-5c568ad69ddso3233813e87.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 06:15:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798380909; cv=none;
+ d=google.com; s=arc-20260327;
+ b=WoicNd68TkWi5rhw7VDbgYnkJz5TFE5BzPMPhOFq3Lm+Ipf7ZHMmNKHaiuRMnhUsLo
+ O147zoWBZga0IgET5VxcBIT3GUTNyEG6Zh74ZAipXet9NrhlK2GC8v+Vcp2bnNLcckkm
+ aOgaYkAOfM3no4G4XLj7TGO2yVxv5HYj0j1FZpBBhvmyEuCFSMMRfaJB/kPa21SEpZ6Y
+ EwpgqxLxB1H6z0jEU4vug5BqZEccxegtuvYpAMIEeISAI1x4E8eQSEVihX1AKCCupTAy
+ Bt68SsZvVn6lMYYM+wR72Zr2+yz7LlK1gGX7rvZprvv7ZwfgQOgtdp5dI/2FBqvSRx2R
+ 0z2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
+ fh=VzNj7Y5CYkvYIGV5wTWg45nSy7+2iauaKHRgdoWSAy4=;
+ b=bbCIxFQV5nIF6MjOmKCntkJ2y+efLEr6AnF5DVt/4T9VznTePhxuKIbvXeVoqNDo8F
+ H9Xe+5NT5Qm4L+tTiJ6bPNir3ftvJ4BA0+IUXc1byMNwgieqv/Pzcm0xxdSXqegY7iun
+ il8Tm+moOXItuWqrTpdGNZ4yST8goarS4XvR0An1LTH0irrg1uAcA+QV4CJX+7CE3IKD
+ L6AvcW1YpvimExQb16MdHtvRyIChFJy4wAq10uanv2X9GXjM4/edO2YOq3x7gCXy4bYA
+ XlWYtW4X/pxGZe9zxajr2mYt120Wlqn/XjR06w5qY9A5cWHdFrmeixnj2ZGRm5sPkZGp
+ CHiA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798376106; x=1798980906; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TIqCT5nWqeexRztNe9dE6MvoV5CAfnY1MufZIPOZPAg=;
- b=xcIu93rYRK8usZXwyyVOkT1NXsDcNLgWsQYnyxCR8vd4SqtCq1tp8/QwQoQhhd1nFb
- 8HZxNc9N7EVxAuPWAhWHPXTNdbjnKPTdlGyzygrgxylWooDlsXPpIa86Hk2XrGynJSud
- a88R2Ee697d6pyJ9OHxW9Pkb9japEx7wuooAjNODlpFe+qU27kYI0BcyRAMdbfQW6szu
- FxeaAQ6d/wJVyZIT61kRoDRPUEsd+hVm5SCBelj6cW/PHz2dVjBk6bFpjDa2IUN/7MZ7
- C+24MJcv2xu3jXga59lBugCaYGyPC49200YOzUSjjpztQsuL6wX30KS8/TJ6Ex3RrSsW
- jOQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798376106; x=1798980906;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ d=gmail.com; s=20260707; t=1798380909; x=1798985709; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TIqCT5nWqeexRztNe9dE6MvoV5CAfnY1MufZIPOZPAg=;
- b=0uItpikhsAKUSsRYy42oDD2FHzkTDiw7daJJvCPX4ayfOXzYPlqWu2U1/jRVGCcF3k
- XhwoiMGosqU4E59f5aYbHthLH9CCFwRxrd3P6KLGUHoGrbl+pmjO98pTB+iL7gt0EcNy
- 2T91AkSP5FVNEn9rMRsaCO6t80atJO+5yIXbNtaFyzG4J9E3n8gT4xrhKvgyN0n0GSVV
- kQu0vIoxRltBi2H8XQUBvtQiA/mUZIaLSlyyzc3V6nSijL6HrhGi87uRQAVvyQfawNbI
- jbYFFzlNRFTZKx4w+65/E+HmRgE+ezJbvUU98X3IYx0i+a+Y/fHsR0hH+2h/P2MFef5K
- 4U7A==
+ bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
+ b=RxyQJ2JJ743KuJxL277eYYDuiOBUENbg3fMs7FfE3KRmICEKkkiUFMC4gqucPBHmc/
+ WlcXtdWq56HvH3y+mrtouQHBmXqPmB1Y5EQhEn29At3EwbGHtawCNjfVLvqhel4UmElO
+ ocUYnqzJ0tkpi3URnTho+Ulm9c+74zn1kCH5Z64MFRBgcFZ3lZ5qsCxCcg9cbBwTeHKG
+ am6Ay7joeiwWDYqXF7fw3W8+6UCXB7//nxF6d/oWSKxPn3WTVSAut2KtAAv5gR9sx8jS
+ XPCoAkhsL2Kq8CQX90h7ROu3BuPKg+fbkMtgzO7jP/fG5YprKpJH/gAdHkvh4D5h+dJ9
+ oleg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798380909; x=1798985709;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=4gBYDXiFh82/2Rj/Q/pR6RVT0JqDRAbiyr9E/VjLJcA=;
+ b=nyAAESjKDcGLs4mCtUsVzmyAJVfc0QQ64QImq/pU5yw1NkfAknanyABDiict15jRD8
+ VzYvh2fJVxFy0GM2e+cTvxWrUx0Wr/fLjjYJ2+AC1yJmUFqY8avPKmmBZLJ57WGQVPbS
+ a0amPlxSyQx9PfD+2nFDi258M/2pNjrEQCcUkdHcB1/2xOKv84dNReec1BiuUhEDFscA
+ 53KE3WhjecBo6WMWMIGpWOB6NjSEtASiBQWfluNxeN2tVakBHlnnLQ/N3NrXmtUXPngJ
+ X3KdZe2edMKR5xRpnX38pyEzix5zruTYcIRhKOlDQQerxVzlexTn/6HLlBRAHLMHuvx+
+ Xwmg==
 X-Forwarded-Encrypted: i=1;
- AL+hErENfzOUmLGl+H2eqo9B+BoFrw7MUdqKUKie0ab741be647QcTrPVGSzRkz0hy8beuGFI97gqBCSb+g=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHwkMI+VMSb6eiylEq3J8Hx2C89y0wGGB+se0QcNgXIHf1DAkhn
- LgdeTT4gj6S57Z8WWJ+hdb7BexR+flOueTtCYTC7rmnrz9dVQAB0rPsa
-X-Gm-Gg: AZFdTZf0kNKtR3WutfIwwG/uOcyesY80syLLHaS2WOyOEFiQ+vGwoldUVbBiBrBJGhp
- W3tADADkxQmNtrVUxZUQEBFaPT6aoXSuzqtvZkKW+TgDlgFhglIKlv7N6ePfLuYbMxOF1OA6+qw
- ZbbZn7chyvEbuMK+yGY83qRH76FfjyjgJ2rh4wLsjIk87S48zkP0fO2fzsVdCS7HgGUrDBPkMYK
- 3IwEn9XuolZKazOyZ0f0v8oAlgqv41GsTmeBL0y0wAjB/VCkbtSjuOq2H4TT/Gdt73AQaGn9hX8
- scVQvlrKb+pADYJNTieHcwFdDK+PQFj2g32yI8vs07x8W3Iaj+jaRgXpNTSau/GwMia2iUQ/qIs
- 4zG7uBj+gYp+HXqfX8yYgNE24IocWgZO9s+lZoCNTS9FskEEAMZPo+v4TyL8pUBeb4ZrS4QSbO0
- u/tYIiFA4xN68dBNUOgi90acHrbdrF90rYhr5ByQmX3Io0Xka36ZvGMbkIk35I3WRTTAPkTrfd5
- mh/UVJG63HQKvSH/mk+kY+ij5ajSHMjfdyXsHrcSutLHECS1kjWN1YuS78pDC2jbF2ndytdKx9C
- djF+ypGvFY54Air7172lYPdNPaykrYZXwHVLKVEcxEQBsxjGGoSLZH0MQsRHBH3T+zLiMjRFVHu
- kkbDrKo/b5/0bvFYQBJ9i6s3vw2713zAQUmng71Yvodn1yVTfloc4qgYqJTBGyuFCUa8WizX1dB
- 1rqMqGSF1jFbY=
-X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id
- 5a478bee46e88-38d0074dde9mr24889099eec.14.1798376105870; 
- Sun, 27 Dec 2026 04:55:05 -0800 (PST)
-Received: from rahuls-x2elite ([117.250.205.36])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.59
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 04:55:05 -0800 (PST)
-From: Rahul Pon <theflyingrahul@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Douglas Anderson <dianders@chromium.org>,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] arm64: dts: qcom: Add HP OmniBook 5 16
-Date: Sun, 27 Dec 2026 18:24:32 +0530
-Message-ID: <20261227125433.396-5-theflyingrahul@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261227125433.396-1-theflyingrahul@gmail.com>
-References: <20261227125433.396-1-theflyingrahul@gmail.com>
+ AL+hErGQQz8EZF7POkqHAteICELIUV3ny7T4Hyic8+ln4gACqbFuZtYs458uZp0ztV8W/KC76GQ/MZdCzI8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFKbfFzEVkZtKz1NAMwuDGRV8EQfmAUgGfqajpZK6tilq6lqGDo
+ zUdhbZCXpu8kOuKlPoyqqT1xAwAHQOquuUEtM+792KWsyKsquNEDkgZiCW0da6N6vEpKKZFNsu1
+ Ptf/wZEkCrX5rACka4IwJjTjGWkInkpA=
+X-Gm-Gg: AZFdTZdqdC96JF05amUiStHvkSdU+evChkqPqxkQzediqqCQvK8znnJjIxs7r/HJ4l5
+ JodVpZMrrr1PjN/xR1Q/DHDWpm+FsdjlXICFHKvHftJEO1zoH9AXgFv5mX9nSC/SB1xmHVc38Ie
+ NkqsbesoAEpuwQ5BFECBSVIdYGmFPVcLNiTkKxjkCd5gmH11RKtag2+p/Fhp9U5ey9HXqp/oh5Z
+ qKbP+DuOQdGEjTGNL9C8vKLJaqUioZ8xXSATMh6Y7DYyyovqjR1amaPrxynI100PU1m2sxDsGU5
+ evYleh0KwHGEYrK9nCWgbwhNC7sz+X5XJnw/BXCyrLCfFTn7JPiY7+pqGSUOH/Hz47Tx8vFXqsZ
+ qMuRXGGtVQSrD5HeuRANYvuRfqY5mEt1k6xUbSCFPvzfjAhWG1k+FNIkdUEykORSGUGVY44cM
+X-Received: by 2002:ac2:51c5:0:b0:5c5:cc52:c4b6 with SMTP id
+ 2adb3069b0e04-5c5cc52c5e0mr2515034e87.46.1798380908678; Sun, 27 Dec 2026
+ 06:15:08 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 27 Dec 2026 08:15:07 -0600
+From: yashdodia.work@gmail.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 08:15:07 -0600
+X-Gm-Features: Aa3M54o9nzMruPvSLRvttIXNGG-w74ft3pkle1RvqiJXtZCE1_gT8849aKgNvFE
+Message-ID: <CAMB3tSm2hG5t0Jk+ZJjOoBV0Eb8bALbgA8y7MkAVRO1+V5iAkA@mail.gmail.com>
+Subject: [PATCH] staging: fbtft: zero-init init sequence sentinel
+To: andy@kernel.org, gregkh@linuxfoundation.org
+Cc: linux-staging@lists.linux.dev, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="0000000000003b902c06639e2f37"
 X-Mailman-Approved-At: Sun, 27 Dec 2026 17:52:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,671 +98,91 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the Snapdragon
-X2 Elite X2E84100 (Mahua) SoC.
+--0000000000003b902c06639e2f37
+Content-Type: text/plain; charset="UTF-8"
 
-Supported:
-- keyboard, touchpad and touchscreen (I2C HID) and the lid switch
-- the eDP OLED panel with DP AUX backlight
-- the Adreno GPU
-- the ADSP and CDSP, battery, AC and USB-C charging over PMIC GLink
-- both USB-C ports, the USB-A port and the camera
-- NVMe and Wi-Fi on PCIe
-- the speakers and the two microphones
+fbtft_init_display_from_property() allocates count + 1 elements so
+that the pre-increment reads at the end of the init sequence stay in
+bounds. Only count elements are filled from the device property, so
+the extra sentinel element is uninitialized when it is read into val
+after the last command or delay entry.
 
-DisplayPort over USB-C is described, but needs the Glymur DP PHY series
-at runtime. This device tree builds without it.
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+zero, which is neither a command nor a delay marker, and the loops
+terminate on the index check without consuming uninitialized memory.
 
-The lid switch has no wakeup-event-action, unlike on other laptops: with
-it, this one woke itself from s2idle after one or two seconds with the
-lid open. HP's ACPI tables also declare both edges.
+Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
 
-The board values come from the laptop's ACPI tables and Windows drivers.
-LDO2_F is set to the 0.936 V that the ACPI power tables vote for all of
-its consumers.
-
-Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property
+algorithm")
+Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts   | 609 ++++++++++++++++++
- 2 files changed, 610 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
+ drivers/staging/fbtft/fbtft-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615..f63ca565101 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -87,6 +87,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-ifp-mezzanine.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-sa8255p-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-vicharak-axon-pro.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= mahua-hp-omnibook-5-bf1xxx.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= maili-mtp.dtb
-diff --git a/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
-new file mode 100644
-index 00000000000..cd178bdd918
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
-@@ -0,0 +1,609 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Rahul Pon <theflyingrahul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+
-+#include "mahua.dtsi"
-+
-+/ {
-+	model = "HP OmniBook 5 Laptop 16-bf1xxx";
-+	compatible = "hp,omnibook-5-16-bf1xxx", "qcom,mahua";
-+
-+	chassis-type = "laptop";
-+
-+	aliases {
-+		i2c0 = &i2c0;
-+		i2c4 = &i2c4;
-+		i2c8 = &i2c8;
-+	};
-+
-+	clocks {
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&hall_int_n_default>;
-+		pinctrl-names = "default";
-+
-+		switch-lid {
-+			label = "lid";
-+			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			wakeup-source;
-+		};
-+	};
-+
-+	pmic-glink {
-+		compatible = "qcom,glymur-pmic-glink",
-+			     "qcom,pmic-glink";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* Left side, next to the hinge */
-+		connector@0 {
-+			compatible = "usb-c-connector";
-+			reg = <0>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in: endpoint {
-+						remote-endpoint = <&usb_0_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in: endpoint {
-+						remote-endpoint = <&usb_0_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+
-+		/* Left side, away from the hinge */
-+		connector@1 {
-+			compatible = "usb-c-connector";
-+			reg = <1>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in1: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in1: endpoint {
-+						remote-endpoint = <&usb_1_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	vreg_edp: regulator-edp {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_EDP_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&edp_pwr_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
-+
-+	sound: sound {
-+		compatible = "qcom,glymur-sndcard";
-+		model = "MAHUA-HP-OmniBook-5-16-bf1xxx";
-+		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-+				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-+				"VA DMIC0", "vdd-micb",
-+				"VA DMIC1", "vdd-micb";
-+
-+		wsa-dai-link {
-+			link-name = "WSA Playback";
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
-+			};
-+
-+			codec {
-+				sound-dai = <&spkr_left>, <&spkr_right>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		va-dai-link {
-+			link-name = "VA Capture";
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
-+			};
-+
-+			codec {
-+				sound-dai = <&lpass_vamacro 0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+	};
-+};
-+
-+&{/firmware/scmi} {
-+	/* The CPUCP firmware does not raise the completion interrupt */
-+	arm,no-completion-irq;
-+};
-+
-+&i2c0 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	keyboard@3a {
-+		compatible = "hid-over-i2c";
-+		reg = <0x3a>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&kybd_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c4 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchpad@15 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x15>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&tpad_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c8 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchscreen@10 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x10>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&ts_default>;
-+		pinctrl-names = "default";
-+	};
-+};
-+
-+&lpass_vamacro {
-+	pinctrl-0 = <&dmic01_default>;
-+	pinctrl-names = "default";
-+	qcom,dmic-sample-rate = <4800000>;
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dp0 {
-+	status = "okay";
-+};
-+
-+&mdss_dp0_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp1 {
-+	status = "okay";
-+};
-+
-+&mdss_dp1_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp3 {
-+	/delete-property/ #sound-dai-cells;
-+
-+	pinctrl-0 = <&edp0_hpd_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	aux-bus {
-+		panel {
-+			compatible = "samsung,atna60kj02", "samsung,atna33xc20";
-+			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
-+			power-supply = <&vreg_edp>;
-+
-+			pinctrl-0 = <&edp_bl_en>;
-+			pinctrl-names = "default";
-+
-+			port {
-+				edp_panel_in: endpoint {
-+					remote-endpoint = <&mdss_dp3_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dp3_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+
-+	remote-endpoint = <&edp_panel_in>;
-+};
-+
-+&mdss_dp3_phy {
-+	status = "okay";
-+};
-+
-+/* Wi-Fi */
-+&pcie4 {
-+	pinctrl-0 = <&pcie4_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie4_phy {
-+	status = "okay";
-+};
-+
-+&pcie4_port0 {
-+	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
-+};
-+
-+/* NVMe */
-+&pcie5 {
-+	pinctrl-0 = <&pcie5_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie5_phy {
-+	status = "okay";
-+};
-+
-+&pcie5_port0 {
-+	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pmk8850_rtc {
-+	qcom,no-alarm;
-+};
-+
-+/* HP drives the touchscreen bus at 4 mA (PEP, \_SB.I2C9) */
-+&qup_i2c8_data_clk {
-+	drive-strength = <4>;
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-5-16-bf1xxx/qcadsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-5-16-bf1xxx/adsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-5-16-bf1xxx/qccdsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-5-16-bf1xxx/cdsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&swr0 {
-+	status = "okay";
-+
-+	/* WSA8845 */
-+	spkr_left: speaker@0,0 {
-+		compatible = "sdw20217020400";
-+		reg = <0 0>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrLeft";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <1 2 3 7 12 14>;
-+	};
-+
-+	/* WSA8845 */
-+	spkr_right: speaker@0,1 {
-+		compatible = "sdw20217020400";
-+		reg = <0 1>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrRight";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <4 5 6 7 13 15>;
-+	};
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <4 4>,	/* EC, secure I3C */
-+			       <10 2>,	/* OOB UART */
-+			       <27 1>,	/* TZ trigger on the ThinkPad T14s */
-+			       <44 4>,	/* TPM, security SPI */
-+			       <65 1>,	/* EC reset */
-+			       <90 2>,	/* TPM on the Zenbooks */
-+			       <139 1>;	/* TZ trigger on the ThinkPad T14s */
-+
-+	tpad_default: tpad-default-state {
-+		pins = "gpio3";
-+		function = "gpio";
-+		bias-pull-up;
-+	};
-+
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio18";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	ts_default: ts-default-state {
-+		pins = "gpio51";
-+		function = "gpio";
-+		bias-pull-up;
-+	};
-+
-+	kybd_default: kybd-default-state {
-+		pins = "gpio67";
-+		function = "gpio";
-+		bias-pull-up;
-+	};
-+
-+	edp_pwr_en: edp-pwr-en-state {
-+		pins = "gpio70";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	hall_int_n_default: hall-int-n-state {
-+		pins = "gpio92";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	edp0_hpd_default: edp0-hpd-default-state {
-+		pins = "gpio119";
-+		function = "edp0_hot";
-+		bias-disable;
-+	};
-+
-+	pcie4_default: pcie4-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio147";
-+			function = "pcie4_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio146";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio148";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie5_default: pcie5-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio153";
-+			function = "pcie5_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio152";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio154";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+};
-+
-+&uart21 {
-+	status = "disabled";
-+};
-+
-+&usb_0 {
-+	status = "okay";
-+};
-+
-+&usb_0_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
-+&usb_0_hsphy {
-+	phys = <&smb2370_j_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in>;
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in1>;
-+};
-+
-+&usb_1_hsphy {
-+	phys = <&smb2370_k_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in1>;
-+};
-+
-+/* USB-A, right side */
-+&usb_2 {
-+	dr_mode = "host";
-+	/delete-property/ usb-role-switch;
-+
-+	status = "okay";
-+};
-+
-+&usb_2_hsphy {
-+	status = "okay";
-+};
-+
-+&usb_2_qmpphy {
-+	status = "okay";
-+};
-+
-+/* Camera */
-+&usb_hs {
-+	dr_mode = "host";
-+	/delete-property/ usb-role-switch;
-+
-+	status = "okay";
-+};
-+
-+&usb_hs_phy {
-+	status = "okay";
-+};
-+
-+/*
-+ * PMIC rails. glymur-cob.dtsi (through mahua.dtsi) declares them and gives
-+ * each only the consumers Linux describes, so a rail goes off when those
-+ * idle. HP's ACPI power tables vote these for devices whose nodes do not
-+ * claim them: the display (LDO1_C, LDO4_C, LDO2_F_E0, LDO3_F), NVMe
-+ * (LDO3_F) and the USB-A port, whose repeater is not described (LDO7_B).
-+ * They stay on while the laptop runs, as HP's firmware keeps them, and
-+ * LDO2_F runs at the 0.936 V HP votes, not the common grid's 0.944 V.
-+ */
-+&vreg_l1c1 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l1f1 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l2f0 {
-+	regulator-min-microvolt = <936000>;
-+	regulator-max-microvolt = <936000>;
-+	regulator-always-on;
-+};
-+
-+&vreg_l2f1 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l3f0 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l4c1 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l4f1 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l4h0 {
-+	regulator-always-on;
-+};
-+
-+&vreg_l7b0 {
-+	regulator-always-on;
-+};
--- 
-2.53.0
+diff --git a/drivers/staging/fbtft/fbtft-core.c
+b/drivers/staging/fbtft/fbtft-core.c
+index c69ba12d4..d0281168f 100644
+--- a/drivers/staging/fbtft/fbtft-core.c
++++ b/drivers/staging/fbtft/fbtft-core.c
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct
+fbtft_par *par)
+     if (count == 0)
+         return -EINVAL;
 
+-    values = kmalloc_objs(*values, count + 1);
++    values = kzalloc_objs(*values, count + 1);
+     if (!values)
+         return -ENOMEM;
+
+--0000000000003b902c06639e2f37
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">fbtft_init_display_from_property() allocates count + 1 el=
+ements so<br>
+that the pre-increment reads at the end of the init sequence stay in<br>
+bounds. Only count elements are filled from the device property, so<br>
+the extra sentinel element is uninitialized when it is read into val<br>
+after the last command or delay entry.<br>
+<br>
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as<br>
+zero, which is neither a command nor a delay marker, and the loops<br>
+terminate on the index check without consuming uninitialized memory.<br>
+<br>
+Build tested with CONFIG_FB_TFT=3Dm on x86_64 defconfig; no hardware test.<=
+br>
+<br>
+Fixes: 4bcd9eae7310 (&quot;fbtft: Fix the initialization from property algo=
+rithm&quot;)<br>
+Signed-off-by: Yash Dodia &lt;<a href=3D"mailto:yashdodia.work@gmail.com">y=
+ashdodia.work@gmail.com</a>&gt;<br>
+---<br>
+=C2=A0drivers/staging/fbtft/fbtft-core.c | 2 +-<br>
+=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
+<br>
+diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbt=
+ft-core.c<br>
+index c69ba12d4..d0281168f 100644<br>
+--- a/drivers/staging/fbtft/fbtft-core.c<br>
++++ b/drivers/staging/fbtft/fbtft-core.c<br>
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtf=
+t_par *par)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (count =3D=3D 0)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -EINVAL;<br>
+=C2=A0<br>
+-=C2=A0=C2=A0=C2=A0=C2=A0values =3D kmalloc_objs(*values, count + 1);<br>
++=C2=A0=C2=A0=C2=A0=C2=A0values =3D kzalloc_objs(*values, count + 1);<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (!values)<br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return -ENOMEM;<br>
+=C2=A0</div>
+
+--0000000000003b902c06639e2f37--
