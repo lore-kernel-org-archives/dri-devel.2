@@ -2,142 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E140606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 00:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DDA606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 00:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hAeI8o0O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Grp1Pj82
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy2wmDEY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 80E3110E418;
-	Sun, 27 Dec 2026 00:35:39 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 289B510E680
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 00:35:28 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BQNj5ZN538611
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 00:35:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=; b=hAeI8o0OIh8Ne+DI
- Rt6XxLaJqn2AvIX+4AYiANxjd4Xzgon89A7gDA4xhCnYESClLvKv+buGIrBTDacx
- DBSaPO8zKw61atehYYmb+hIX2Hz75DbV9iKOf9Zh2XpCdnGhVUxxWesxs0FvL/8Z
- SfTjhHTyt16HPmZ5UrypOsQlIrR7uJsK0j3WmcMP8u0NX/izr+4JOQkcFioNIG6O
- VEs9hW8UsmOb8dxb6eONqqKs5UE6J8b7POGSuLa721fB75FHBDri+IW+m/gmyd9L
- YrNRfaf9XDVAldwraN2npfK8IF96CGpfhOEZDfX1krbs2CXQz8G7QKxLfYxy862p
- 0s/Vqw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns1krm-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 00:35:26 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-95302c86b9aso788113285a.1
- for <dri-devel@lists.freedesktop.org>; Sat, 26 Dec 2026 16:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798331726; x=1798936526;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=;
- b=Grp1Pj82olK5AbnO1qQPgxU7a/syBP72Qo6tcwvNnJlraDexUWYgcutw37X0ZGN9Jg
- MaxoZhb/L1sJlp6gcjs4+n7Q6TTE+1BM0Ef5tjjrJFcUN6Iw5B6AnMg7mw8d73LIeR3d
- 1xsKp+ri+BPduRocPnrNl13/kNpYUtIgPmQhWJtAz3bqOF/hlGrcIPWeVyKgtdUaZ0QC
- bcQ8R79gG7qIX3HimX2LtkHw5AxDEXMHmJja7LC8JFGJUPa0XYkQM/AOHOyCeury7WBg
- gRP6zTMrLKFnMJFIe5y5D9PgV0xrreif1tnNOKKJnwYiZqAXEz2G+7kC9tQYtEbvxfcm
- o+cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798331726; x=1798936526;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=;
- b=QqoXtZNtuAfiYZCuP9kxVE9Gc2gUKoaSq1pcCzs4Ttwj399kgqL1k1S1vex+/chFHF
- 3B2zlairtWBntv3QouXPZQLKF43UHG/1u+ZOOZGfS11E6/YgFQioj94xqDpD2yZt5NhQ
- 51mlzcy1tRg8pxdSRqL8btLSWO+D5uM3cgmFSfmuEDQxLATaE9lh+DtFag95qTsV2FeP
- 2FRHLpr/JwvXPKs3kxPrkztikWdW7IaDm29YBOy4ntOVfFxdnTKjaX6MrzHGtRrvcr0P
- vacoYk5EQB3MOO/Ggf3yO6IroWh34AfCqBkwg5/t8+NGQ30MCTDBMn9BY8IX4Fqv32vP
- Ih/Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErFO+YfI4QmU4BTVd+YngIhqVLSkq7I+CQVbNAMA8crRJcjVe/x6jVxtuXpfKNEZ9zyc3ASD36K6uug=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH/alqXfMcx9T6iJLm+FbpigzZbfFEGZoxvYXhuR7wvnfkh9ug1
- RqnA4M9mXGL73hug6i2GbwG5wfIHtJyRqCkwnWa/vk4OcnHUVYVMhk21i2M4UGFqK9xM0vVz/x/
- +N6amw1ne7t16jrCtZ5eJalQaJQE+0NetXvEJ8jEWK1+OuFkPpL0zkLyA09Qqa71aCN7QPzo=
-X-Gm-Gg: AZFdTZditcRZQe/FfmS3HXAFwBmuWYtGguUia3ztH+kSVQfdJzmMLUF1EuwcF1p7LDq
- HCPwVy6eQTlIlLnrUZYNsTQPjoQtpaQOgVTgDZZAtIBbxW1QqLVgEYES0O9hrPTloJpxIUCzUCd
- 5GP6J57dg4gv8WdBDHGgFnVInJ5h/Y5S8ejrszpbQCHzwa1KvfKU1hYppvKsnrE8dVi4O32rMH/
- yNEIcKpGAOnoMK9dQObIQshzyoq4cH2h8fXX/VimQEayCFagT8bDkNZDz8JG1SuJzE1lkusWvcP
- QvWk0FqNsEI1ub3aT3mJ3zbaQVJY39dsbkjyJLcLNS+/04TgpgGNt2O4agHGsHMxl8ZacEokTK0
- q3pSCVZlF/ZQeBNyurTKfBQt7WtIeHAsCkSZBOYDa5CRCm1Q0ss2vlQAJsFn+zA7CbHjnr29yGA
- 6ruCClxYL9ekSjKxpfhiUGv6dudih0MNXX1kQtg2WRksU+peh4WD5hPZZYznfiZR8PCwmooRtk
-X-Received: by 2002:a05:620a:2848:b0:949:733e:ddd8 with SMTP id
- af79cd13be357-9562c0028cdmr2867885085a.54.1798331726109; 
- Sat, 26 Dec 2026 16:35:26 -0800 (PST)
-X-Received: by 2002:a05:620a:2848:b0:949:733e:ddd8 with SMTP id
- af79cd13be357-9562c0028cdmr2867883085a.54.1798331725669; 
- Sat, 26 Dec 2026 16:35:25 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3c954300282sm444541fa.21.2026.12.26.16.35.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 16:35:23 -0800 (PST)
-Date: Sun, 27 Dec 2026 02:35:20 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
- =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>,
- Andrey Derkach <gabin278@gmail.com>, Gray David <3059305632@qq.com>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] misc: fastrpc: Keep compute-cb devices across
- channel removal
-Message-ID: <a7v3n6acfbn5naj53tvg7ktfaqiwgvyg6xsmu3uh2foxfqjtbi@xlthwfvbnccr>
-References: <20261213144138.99522-1-shengchao.guo@oss.qualcomm.com>
- <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 108E610E204;
+	Sun, 27 Dec 2026 00:58:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 99C3910E204
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 00:58:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 738EA60008;
+ Sun, 27 Dec 2026 00:58:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E191F000DA;
+ Sun, 27 Dec 2026 00:58:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798333098;
+ bh=HEsm2tSXvjUy4iGGPiNr7vrbaXYXbN2/JFUDV9p7wvQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Xy2wmDEYCS64M7oUYO2jrw+ZUcq0uAw8XgPphR/NYr6F5d83IS8sdmmga2gYKkmhn
+ RBjYaTP4cEJdpPxqIUXDCeO9AvvBaeuMGWl8dneDyKhGfDucC5/At/HyLry/gpEe33
+ 8CXxPH0DlLs5MyYix9E/g/6MdCzmt6neoOg5M2hAfvZQ1vcvkvW9a83Zby9SoXMUxV
+ 1+zhf02vr9X+WUclz5BLnk/wqGrQ2qPRII1mPX16L92iWBt6T6nkRSv8KRzHHrZefT
+ BrsDIkAGD1H27MVnoaQyZrcsZGLsWEKRXFPfsF6IR2KH/q195oqobjWQPb6G4fbvtD
+ bxtNUJpSrGSUw==
+Message-ID: <sashiko-outbox-289303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/msm/gem: Don't unmap shared buffers from a shared
+ GPU VM on close
+To: "Olivier Pinard" <olivierpinard92@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <cf4cb481-f091-4696-b265-9fe3c63f799b@gmail.com>
+References: <cf4cb481-f091-4696-b265-9fe3c63f799b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAwMSBTYWx0ZWRfX5U9ZDxyPAbIb
- XljGRbCVOYTCsrmHmFYxrN6HUxrnQK/Cjj8HQHxCZQVSbdBAEY+d6dNT3Hc0MMq8F6M4Vc/SkaH
- Ke1d90ZSkYj5Ya698b3cmhB3vvDIJoc=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b305d4e cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=lmccq1kd3XM3FzZCTEUA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-GUID: xMazjRyUKHU5W3zF4sRoMUglV9GWKanm
-X-Proofpoint-ORIG-GUID: xMazjRyUKHU5W3zF4sRoMUglV9GWKanm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAwMSBTYWx0ZWRfX6O1mcc+KP3M6
- OO5os8w9hftc7DlZKs49oad/tbU8LGrKNYxuzxDYINEvoDODuc5gKuE0SK8udpP0CqJGGILM5x6
- Zo7U2jni1dvLMydy07AQqdY5Fh32olzRh1rrL3MMpyNYYShkh/fogMw6YMe6VBT7fxbPGMJX07k
- f22Jm49OJiUwI12zXbqhinAPAEwKgHo9lPxD1SZa7ZxTahPZXSVSMYJRb4qFxaYO21N4MGLv3xo
- tlkCd/5STktlFlKrIshWUfF+34cSh731jdQHb9cZDOxs2k3sWQxf3SoNhNGDqHedR3hrx5zfPT8
- 4rId9IGG+LEnniF78cWBswGAtCbq6n4SrC4tZPvxcb9JwYJteVB2/bnMZjDGa3vermMnzvUNJsb
- PGbhT/T1p5oHdaRUmxsvwdVhIHR7fD6YyyyPweMzSiLlFJGcrdLgzJmJgDO7bxyL5urJAK4ZOGj
- XUx06vB34Ww30I+sbGQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-26_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270001
+Date: Sun, 27 Dec 2026 00:58:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -148,79 +50,207 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 10:41:38PM +0800, Shawn Guo wrote:
-> The memory of an exported dma-buf, of an invoke context and of the init,
-> map and mmap buffers of a fastrpc_user is allocated against a compute-cb
-> device. Userspace may release it only after the channel has been removed,
-> e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
-> processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
-> devices right away. Once a device is deleted, iommu_deinit_device()
-> frees its IOMMU domain and clears its dma_iommu flag, so the later
-> dma_free_coherent() is handed a freed device:
-> 
->   Unable to handle kernel paging request at virtual address 0000d4d5dddf6748
->   ...
->   CPU: 7 UID: 0 PID: 735 Comm: cdsprpcd ...
->   pc : dma_free_attrs+0xbc/0xfc
->   lr : dma_free_attrs+0x50/0xfc
->   Call trace:
->    dma_free_attrs+0xbc/0xfc (P)
->    fastrpc_release+0x28/0x40 [fastrpc]
->    dma_buf_release+0x40/0xa0
->    dentry_kill+0xec/0x2d4
->    finish_dput+0x1c/0x90
->    dput+0x3c/0x40
->    __fput+0x110/0x2f0
->    fput_close_sync+0x40/0x100
->    __arm64_sys_close+0x38/0x7c
-> 
-> A reference on the device would not help, as the IOMMU domain goes away
-> at device_del() regardless, and the buffers can't be freed at channel
-> removal either, as userspace may still have them mapped.
-> 
-> Keep the compute-cb devices for as long as the module is loaded instead.
-> Create them without a parent, so that they don't hang off the rpmsg
-> device, reuse them on a later probe of the channel, and only invalidate
-> the sessions on removal. Destroy them at module exit, by which time the
-> exported dma-bufs and open fastrpc files, which pin the module, are all
-> gone. A device that failed DMA/IOMMU configuration is still destroyed
-> straight away, as nothing can have used it.
-> 
-> The issue is seen on Nord Ride by crashing a CDSP while cdsprpcd holds
-> a fastrpc dma-buf.
-> 
-> Loïc Minier found that it also fixes SoC resets on ADSP recovery on the
-> Glymur CRD with v7.4-rc6. fastrpc_rpmsg_remove() runs before the remote
-> processor is stopped, so destroying the compute-cb devices tears down
-> their IOMMU domains while the DSP may still be accessing them.
-> 
-> The change builds on the driver creating the compute-cb devices itself,
-> so it depends on "misc: fastrpc: iterate CB nodes manually instead of
-> of_platform_populate" and "misc: fastrpc: move ADSP duplicate session
-> creation to the driver", both queued for v7.5.
-> 
-> Fixes: f6f9279f2bf0 ("misc: fastrpc: Add Qualcomm fastrpc basic driver model")
-> Cc: stable@vger.kernel.org
-> Tested-by: Loïc Minier <loic.minier@oss.qualcomm.com> # Glymur CRD, v7.4-rc6, mainline and next-20261210
-> Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712), backport to 7.3.7
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
->  drivers/misc/fastrpc.c | 77 ++++++++++++++++++++++++++++--------------
->  1 file changed, 52 insertions(+), 25 deletions(-)
-> 
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/msm: TOCTOU race in msm_gem_vma_put() unmaps active GPU/KMS
+  VMAs
+- [High] drm/msm: unbounded wait in msm_gem_vma_put() blocks KMS and
+  delayed_fput
+- [Medium] drm/msm: msm_gem_shared_gpu_vm() misses a6xx+ fallback to
+  shared gpu->vm
+- [Medium] drm/msm: msm_gem_vma_put() ignores msm_gem_lock_vm_and_obj()
+  error
+- [Medium] drm/msm: UAF and NULL deref of priv->gpu in
+  msm_gem_shared_gpu_vm()
+- [Medium] drm/msm: msm_gem_vma_put() locks gpu->vm and waits on
+  unmapped buffers
+- [Low] drm/msm: stale kms->vm-only comments on vma_ref and
+  msm_gem_vma_get()
+--
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 92592d0602a575de2078ac94ceb0a7c079a43c58
+Author: Olivier Pinard <olivierpinard92@gmail.com>
 
-Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> # SM8150 HDK
+drm/msm/gem: Don't unmap shared buffers from a shared GPU VM on close
 
--- 
-With best wishes
-Dmitry
+On GPUs that share gpu->vm across all contexts, this patch skips VMA
+teardown in msm_gem_close() and instead unmaps the shared GPU VM when
+vma_ref drops to zero in msm_gem_vma_put().
+
+> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+> index 6ee0e7d146157..a91b9853097d3 100644
+> --- a/drivers/gpu/drm/msm/msm_gem.c
+> +++ b/drivers/gpu/drm/msm/msm_gem.c
+
+[ ... ]
+
+> @@ -98,13 +105,41 @@ void msm_gem_vma_get(struct drm_gem_object *obj)
+>  	atomic_inc(&to_msm_bo(obj)->vma_ref);
+>  }
+
+[Severity: Low]
+The comment above msm_gem_vma_get() still says "Get/put for kms->vm VMA",
+and the kernel-doc for struct msm_gem_object::vma_ref in
+drivers/gpu/drm/msm/msm_gem.h also mentions only kms->vm.  Should both be
+updated now that vma_ref also governs teardown of shared gpu->vm VMAs?
+
+> +/*
+> + * Without per-process address spaces (a2xx..a5xx) all contexts use gpu-=
+>vm, and
+> + * userspace of any of them may have cached the iova of a shared buffer.=
+  So one
+> + * context closing its handle must not unmap the buffer for the others.
+> + */
+> +static struct drm_gpuvm *msm_gem_shared_gpu_vm(struct msm_drm_private *p=
+riv)
+> +{
+> +	struct msm_gpu *gpu =3D priv->gpu;
+> +
+> +	if (!gpu || gpu->funcs->create_private_vm)
+> +		return NULL;
+> +
+> +	return gpu->vm;
+> +}
+
+[Severity: Medium]
+Can msm_gem_shared_gpu_vm() miss a6xx and newer GPUs that fall back to
+sharing gpu->vm?
+
+In msm_gpu_create_private_vm(), when gpu->funcs->create_private_vm()
+fails (for example, msm_iommu_pagetable_create() returning -ENODEV when
+ttbr1_cfg is absent), kernel-managed contexts fall back to
+drm_gpuvm_get(gpu->vm).  Because create_private_vm is non-NULL,
+msm_gem_shared_gpu_vm() returns NULL, so msm_gem_close() still unmaps
+shared buffers out from under other contexts and triggers the same GPU
+faults and lockups.
+
+Existing helpers such as valid_per_process_vm() check vm !=3D gpu->vm
+instead.  Recording shared-VM fallback usage on struct msm_gpu would let
+both msm_gem_close() and msm_gem_vma_put() handle this case consistently
+without leaking the gpu->vm VMA.
+
+[Severity: Medium]
+Can msm_gem_shared_gpu_vm() hit a use-after-free on priv->gpu or a NULL
+pointer dereference on priv during device unbind?
+
+Open GEM handles and exported dma-bufs can outlive drm_dev_unregister().
+During msm_drm_uninit(), adreno_unbind() destroys and frees priv->gpu
+without clearing priv->gpu, and msm_drm_uninit() then clears
+ddev->dev_private:
+
+CPU0                              CPU1
+msm_drm_uninit()
+  component_unbind_all()
+    adreno_unbind()
+      gpu->funcs->destroy(gpu)
+      kfree(a3xx_gpu)
+                                  msm_gem_close() / msm_gem_dmabuf_release()
+                                    msm_gem_vma_put()
+                                      msm_gem_shared_gpu_vm(priv)
+                                        gpu->funcs->create_private_vm
+                                          <-- use-after-free
+  ddev->dev_private =3D NULL
+
+Once ddev->dev_private is cleared, any later msm_gem_close() or
+msm_gem_vma_put() also dereferences a NULL priv pointer in
+msm_gem_shared_gpu_vm().
+
+>  void msm_gem_vma_put(struct drm_gem_object *obj)
+>  {
+>  	struct msm_drm_private *priv =3D obj->dev->dev_private;
+> +	struct drm_gpuvm *vm;
+> =20
+>  	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
+>  		return;
+> =20
+> +	vm =3D msm_gem_shared_gpu_vm(priv);
+> +	if (vm) {
+> +		struct drm_exec exec;
+> +
+> +		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
+> +				      MAX_SCHEDULE_TIMEOUT);
+
+[Severity: High]
+Can this uninterruptible wait block KMS modeset locks or stall
+delayed_fput_work?
+
+Previously, dma_resv_wait_timeout() ran only in msm_gem_close(), but
+msm_gem_vma_put() is also called from msm_framebuffer_cleanup() and
+msm_gem_dmabuf_release().  On async updates, synchronous atomic commits,
+or when drm_atomic_helper_wait_for_fences() is interrupted by a signal,
+drm_atomic_helper_commit() invokes cleanup_fb synchronously while holding
+DRM modeset locks, turning an interrupted wait into an uninterruptible
+infinite wait under those locks.
+
+When the last reference is dropped via msm_gem_dmabuf_release() from a
+kthread or exiting task, the same infinite wait runs on the single global
+delayed_fput_work worker, stalling deferred file closes system-wide.
+
+[Severity: Medium]
+Does this unnecessarily wait on obj->resv and contend on gpu->vm's
+reservation lock for buffers that were never mapped into the GPU?
+
+msm_open() loads priv->gpu unconditionally, and msm_gem_close() calls
+msm_gem_vma_put() before checking ctx->vm, so dumb buffers and KMS-only
+buffers still enter this path on a2xx..a5xx.  Because every GPU submit
+locks drm_gpuvm_resv_obj(gpu->vm) in submit_lock_objects(), acquiring it
+here without checking whether obj has any gpu->vm mapping serializes
+non-GPU buffer teardown against active GPU submissions.
+
+> +		msm_gem_lock_vm_and_obj(&exec, obj, vm);
+> +		put_iova_spaces(obj, vm, true, "vma_put");
+> +		drm_exec_fini(&exec);     /* drop locks */
+> +	}
+
+[Severity: Medium]
+Does this ignore an -ENOMEM return from msm_gem_lock_vm_and_obj()?
+
+If drm_exec_lock_obj() fails to grow exec->objects in
+drm_exec_obj_locked(), msm_gem_lock_vm_and_obj() unlocks and returns
+-ENOMEM.  Proceeding to put_iova_spaces() then mutates obj->gpuva.list
+and the shared gpu->vm without holding either reservation lock.
+
+[Severity: High]
+Can a concurrent open, scanout prepare, or GPU submit race with
+msm_gem_vma_put() and have its live VMA torn down?
+
+vma_ref is decremented outside any lock, followed by an unlocked
+dma_resv_wait_timeout(), and neither vma_ref nor obj->resv is re-checked
+once msm_gem_lock_vm_and_obj() is acquired:
+
+CPU0                              CPU1
+drm_gem_object_release_handle()
+  msm_gem_close()
+    msm_gem_vma_put()
+      vma_ref: 1 -> 0
+      dma_resv_wait_timeout()
+                                  drm_gem_open_ioctl()
+                                    msm_gem_open()
+                                      vma_ref: 0 -> 1
+                                    MSM_INFO_GET_IOVA (caches iova)
+      msm_gem_lock_vm_and_obj()
+      put_iova_spaces(obj, vm, ...) <-- unmaps live gpu->vm VMA
+
+The same window affects msm_framebuffer_prepare() (tearing down a pinned
+kms->vm scanout VMA and leaking msm_obj->pin_count), and a concurrent
+DRM_IOCTL_MSM_GEM_SUBMIT that pins obj and attaches a new fence between
+dma_resv_wait_timeout() and msm_gem_lock_vm_and_obj() can have its IOMMU
+mapping and IOVA node freed while GPU DMA is in flight.
+
+Re-checking vma_ref =3D=3D 0 under the lock for both gpu->vm and kms->vm, a=
+nd
+verifying dma_resv_test_signaled() under the lock for gpu->vm (retrying
+the wait if unsignaled fences appeared), would close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cf4cb481-f091-4696-=
+b265-9fe3c63f799b@gmail.com?part=3D1
