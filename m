@@ -2,45 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F18606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 15:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79400606A31F
+	for <dri-devel@archiver.kernel.org>; Sun, 27 Dec 2026 16:08:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ3T33Qo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DiwtARkg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9033E10E528;
-	Sun, 27 Dec 2026 15:38:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 639AC10E528
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 15:38:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8D9DB600F8;
- Sun, 27 Dec 2026 15:38:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FBD1F000D9;
- Sun, 27 Dec 2026 15:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798385924;
- bh=953JlF506NC94X0c3JK9t+Xt0pcKXbXt/6gbqfEH1dI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fJ3T33Qoc5Gmi8wbVOEIN1nVlgUGtAHGkuYqVM+JD0M6pXSV9ZYASBpEHKcBRxh65
- X/lnXHhkhUZa0ULEgVJJyWskpNsnWnuzSKynocER3ixdQByVGQadIfQvgrIw0vqNBI
- 2krwvaEQy2a0vDcHvLmLtVFHCPQp7rPXClTGcZeOMLfwSx1V9GbcU+VELZ1KR6uj+t
- iEN8PCSwKHDswid42+ab41yrXt/mnKggjWdONsPEBwNCAQgb7bwXjN1DEc9x28MnQ0
- UQjDS1DNF0JE4SdKzgR10Z61oxiccivE1sU+x+6Ps0q7KF2bnmdVlVxY/bIwi1ZpE0
- quEm82tYQH7iQ==
-Message-ID: <sashiko-outbox-289653@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: "Brad Fitzpatrick" <brad@danga.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227-bradfitz-vop2-endpoint-interface-id-v1-1-e8f250e11f17@danga.com>
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v1-1-e8f250e11f17@danga.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id D246310E9AB;
+	Sun, 27 Dec 2026 16:08:53 +0000 (UTC)
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com
+ [209.85.160.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4733110E8F4
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 16:08:47 +0000 (UTC)
+Received: by mail-qt1-f182.google.com with SMTP id
+ d75a77b69052e-56081eabd66so63663871cf.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 08:08:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798387726; x=1798992526; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
+ b=DiwtARkgXJ054CTxXDP1IiVfz/noBR+i2moGAscgJ9TocJUshzoytJmmTAWFC2Tmk9
+ ed3y8uxaHX/1ahB/Tan9FiXveSnoZiCkXDQJqT2mKHt629GxfXWVk24zRriYZCe2wGPJ
+ qQonA/7/ZzH+88OloMhtmH9Kdcdaqtzqo+Tde4uAhEsOGITvN2yxwc91qZrDusetlMvX
+ 5YSq58WBMGp8UDfghYiVUEJq4uTrr+YNBlsaJB9eYACBkbwy5sweNNE+k5Q9mQsFU8CE
+ 2taSdjIEvwvc+mh0jE0ut1dZQBGskrE8m64XPOQOS+T1JdSWiLD2AuhBc88SYWtH0q8N
+ b6+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798387726; x=1798992526;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
+ b=HV9aJv9QD4Ft36i9sRI2lebENKqEGqO98UyKvpfgQ4gz9NBfWYSaAXtHHl/9VGaCD/
+ xj4YWpuq02QRkm/zQNWc/HtZXzGarVTWZN495Yy4TboLpIHPlzlGdS/hKTVLoNPysSKr
+ thIRXNFh/4G7lQDTBraLfDQYcRU2X5gdZAy9xsSTaoNZZnHMRD5yTJ5JqxTaHvJjjcf0
+ nk8fOaukQiHSmDyVWpcDLGz8MjULhKXJP06Xn/q91PXediivpDCvD22k7ycvgpTLFtpD
+ 1nM6O7vsUICbMSegS+JVWOwVSLJTyG2ej6Apnjew8YmAqcefcj6/yfV1ta3nGJt1YYfP
+ l1zw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFUPLDpakL3GCtBqNLDXAKcKdaIXAWprTPVOL24bOJVN3y+IIiML+iJK0xX84O2ZcJGlV4dlEUhC8k=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEp3rBWeuH9MXQp1R6YAxrJ4HY6zd6cIPiHvAFQtkw/f/L6NanM
+ KjnUgSNqfzP1f6imM1Vs97DWs47jtjtWkHwUuo2RT+WTuEC7uTCCaP0=
+X-Gm-Gg: AZFdTZcNczlAFW4OPRFsKjS/EiWYOxuG9awHLDbcFOBTAcuj0cVW7lQ1wFG2SJzO/Xe
+ LOvMvGYw9ZDftxgREsps5ii5DvacgUuOYU/kkxc7N4R0epwJxfaFgK25ELAskEfk8XwogRt1BdK
+ /9oHYjH9C0kGxbrrWfghwRsdaP8pS7YeiMDhjtqK4aovR5qw0yS9LGQFtFvbh1mz+EtdVtCDWGA
+ 8ezfzSQoScgJy6+T/JfiS50rjMjrxzdTgdByNg184X3PlE5stACrM5inZ043KzvzBIVHhrfPrRx
+ HWpzzEs6D5DeFo/f4c7CRvTeGKFinZwCuwXBBsjJ8gUINtqIwtytZFd0QrYjCLWgpXhCfXeW9mA
+ itrh0bqiLHkv09T8tJftBETA7Rpr8CxL6UVrGhBbrbSSysydw7fBUQCzLgUOTrni85IenhPBePg
+ O69s1YYHaGUppskI1Kxpb4mUdkWhsFzH5dDGyCJ5CqUecOEhkwtGSfBmOQUe+LGP/IAPVMI9YZf
+ b/JYE3aKWshbj5KDM0LDOg5EjzCNCbojduxrlDo5kBngduZg+ahW03WI9j2dXreHsoo0ewceAuA
+ 5L2FBChVuKCB67IWyyLt3+LGuxkf8YfTtjR5M9boQMz1WOiSZdnWQesxRC8pKtoOu1/At7VmFXN
+ mc7w=
+X-Received: by 2002:a05:622a:2b4b:b0:560:86b6:9794 with SMTP id
+ d75a77b69052e-5608f4a1b1dmr291568851cf.62.1798387726118; 
+ Sun, 27 Dec 2026 08:08:46 -0800 (PST)
+Received: from earl.lan ([2601:46:900:b332:36fd:66bd:67fb:f1d3])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-5621f45ad18sm69138041cf.1.2026.12.27.08.08.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 08:08:45 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: regressions@leemhuis.info
+Cc: Liviu Nicoara <lnicoara@thinkoid.org>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Sun, 27 Dec 2026 11:08:40 -0500
+Message-ID: <20261227160840.260172-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+ <20261224232857.5670-1-lnicoara@thinkoid.org>
+ <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:38:43 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,77 +96,31 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: display: vop2: endpoint reg lacks upper bound and
-  per-SoC IDs
---
+On 12/25/26 10:19, Thorsten Leemhuis wrote:
+> Sadly this missed 7.4 final. Wondering how many people will be affected
+> by this -- and if the answer is "likely quite a few or many" I wonder if
+> we should we ask the stable team to pick this up rather sooner that later.
+> 
+> Burke, Liviu, what do you think?
 
-commit 048a517c82d7c66cf2d2cc9179f9a4461cfc026f
-Author: Brad Fitzpatrick <brad@danga.com>
+Yes, please. It's in mainline as 190629f1cdcd and fixes 1bda647ce61b,
+which first shipped in v7.4, so only 7.4.y needs it. It cherry-picks
+cleanly onto v7.4.
 
-dt-bindings: display: vop2: require the output interface id in port endpoin=
-ts
+It hits any msm DP/eDP output on 7.4 where link training fails. I hit
+it first on a Glymur laptop's built-in panel, and Liviu hit it on an
+X1E with ordinary USB-C monitor hotplug. The result is an abort or a
+silent SoC reset instead of a recoverable error.
 
-This commit updates the Rockchip VOP2 DT binding schema to require a reg
-property with minimum 1 on port endpoints and documents that reg holds the
-output interface id.
+AI coding assistants helped check the trees and draft this reply.
 
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-=
-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop=
-2.yaml
-> index 93da1fb9adc47..4805b4a49e7f7 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
-ml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
-ml
-> @@ -112,6 +112,24 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
-> =20
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              Connection to one of the VOP2 output interfaces. The reg
-> +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
-> +              endpoint index: the rockchip DRM code parses it to decide
-> +              which interface mux to program. Interface id 0 is not
-> +              valid, and a missing reg parses as 0, so both leave the
-> +              interface never enabled behind a misleading port mux
-> +              timeout.
-> +            properties:
-> +              reg:
-> +                minimum: 1
-> +            required:
-> +              - reg
-
-[Severity: Low]
-Should reg also have an upper bound, and be constrained per SoC in the
-existing allOf blocks?
-
-include/dt-bindings/soc/rockchip,vop2.h defines interface IDs 1 through 11,
-so without maximum: 11 any larger value still passes dtbs_check.
-
-Each SoC in drivers/gpu/drm/rockchip/rockchip_vop2_reg.c also accepts only
-a subset: rk3566/rk3568 accept 1..7, rk3576 accepts 2, 3, 4, 10, 11, and
-rk3588 accepts 2, 3, 4, 6, 8, 9, 10, 11.
-
-On rk3576 or rk3588, reg =3D <1> (ROCKCHIP_VOP2_EP_RGB0) passes minimum: 1
-but hits the default error path in rk3576_set_intf_mux() or
-rk3588_set_intf_mux(), leaving the interface disabled behind a port mux
-timeout.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-bradfitz-v=
-op2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com?part=3D1
+Thanks,
+Burke
