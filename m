@@ -2,69 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D365F606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B534606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2qa5HOH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKINBemT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0340710F093;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 941F710F097;
 	Mon, 28 Dec 2026 17:30:29 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC0E210F075
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:29:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 211A710F06F
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:29:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4821F416CA;
- Mon, 28 Dec 2026 17:29:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DB76A42E91;
+ Mon, 28 Dec 2026 17:29:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798478980;
- b=ndzoVkDKsewIvsMus0MkzzahHeDjHKNtb+vCtSXRNNpNp5r3haNLcIPeYAcTExOV3fwW
- GQ8aMqx7e+EcnzlAxAlOca+mcvdVQ9znam/ti5NzSiZI1raj7Bbh2goqqproZePwC0hXy
- XhjGBt4XJSHQJnZw7c56I1pZ8kEvMD/JcIkWgsFFMdItKwk1xO8CM/X68n7vuVCPYqQdd
- CdR/62elBcocitkkSbDZl3FzyDu9txNJc3oa8rg635x+LUNyZhZeJWkx3Mq53JsnvC9uA
- 8WFaMjeEY6Jey9zsQ90dNYUj38On/MW0kjfMGRj2+ANcVAFd8BX/9LhxTFmI4O5iwrg==
+ t=1798478982;
+ b=JH1c+0TMyJsOJw0TyO3TCnoakGewhKTxSjoOjW1JtXV0cF0TMeillTfqKgDr89U8AopB
+ XfgM8m0SNYLqjbU0/CWbaEF0QeUTQOhio+ny3w2AYet155be1RWSzQnRzbwfd7fsjQQHF
+ bk71f6awMPZ7M/IuqoiLPvJzy5g4NxQMEBpm4ChkTsnwuvjYX2895EkYmwuzaa0dQt3bo
+ nKNwUcbhKJDc9nAcb8EpL5SJVXE3nWLZP1clnrwPvhwrfJ7FIyHgutK/3R5WBWCR3ylOR
+ aWwVGAyTJeMejCyaYKR2alemoTzdJ1SbGtu1/sfF2JhvgVVYc5yJsTG4TYDJ3YPoJ9w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798478980;
+ c=relaxed/relaxed; t=1798478982;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=ykXo7GkwbVXmf4bk8qZ1aXt67XeuDRfp51rEBdD4D54=;
- b=AJJhOJ6JhE4/40j+YdhaiXyGZZb+uaiDLCK6U3j1oeIajDe8FFyFjlq7PTZuv7E4SxEP
- B96XlpGSe2yZ9uqGjBx3tvG2WkvphIH5G5MaeIEhZH4BBLck3OF9WVsAwQhhonplhTNFa
- 0n6n3npeo1ut7nx0gE8PVUNPenbLB91M/c12sVaQYt1sG8F+nbG09xTn5ldqFK7LdpLXI
- OA7jCmnkgFI3wZqlh+m8Gcdc+zGI7rE708HxMZ9GSECd0vYrWL0qwBSwmZ1yYEMTatRpj
- I+30e8xeRdHYgxFHPabbb4FCQ8NgAK8iv9cvyJzM4LPCEZbgRNzgWknvbZcF2rOyecg==
+ bh=m3KN2gYczL8irLiCMh6vJsjTjWmr+nTb0Wgr/D32biY=;
+ b=RUf/E/iBvLD0GTjp9k6V0SmXggJl0MCYrKgMngCiGc2owCNJksq77Q7rYGi7R7ReIQxm
+ LCUEyQjH9Aj6vN7O+ga/JUgHBJELWcf0652LMfOfRSd/KFgjkjSvNyzFVoYVDnPd/tiuP
+ YsxYl4nQYj79vRj2bk8Tf36mYN+j1/Y2Nlm2/UAbRVruh4rC3NHPwklp3vERDLl+2GSrT
+ ioyCOZQ/SYPfFTbVgC8N26fHTHvtFKsXnxU+T7ruJcU5matTDDPwO0U/bgRBwAWnOHtLi
+ UTwqwX34wfEL1k6ryYolK4ggvEPxd+3GKfRhVNTDsIq4/84wfA26JICAIz3NKd8Cf5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 829C51F000DA;
- Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 43CE31F000E8;
+ Mon, 28 Dec 2026 17:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478980;
- bh=ykXo7GkwbVXmf4bk8qZ1aXt67XeuDRfp51rEBdD4D54=;
+ s=k20260515; t=1798478982;
+ bh=m3KN2gYczL8irLiCMh6vJsjTjWmr+nTb0Wgr/D32biY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=E2qa5HOHtEJZI82VoFFG0tXXXC80mcfdWsARFELuoB5ltP0wPDO+2/cy7VDxE086h
- ofmzhDw6IImFwihdR1vvMr4S5O1xPgyNtTAhvJ/IAHIvyuIJYo1E/6zs3vMjqg3nSQ
- 3eBMTtJGytsdyNwvXxk4t8lYK139FNtt4Irp7t5QFidfeMX0p3F7CiHkOnX8UjBWVl
- cx2kbKlaG0iEM3DWjEtsOI79IyzqVWpBilLsloh8o4QlVhm+bBQGb7Nl9vE6HH9W1C
- 3KrvoJG8fQMV94xmv5ZpiPAQu26Wi7yLh7U1F+zup57gy2tV7X6BI4G+geaZN6bmYt
- i4g29G/FTg/Zg==
+ b=DKINBemTK02nl7mAXA2vnnaLSyEwRF15XqHQOrFisoEOqoKPRw+iWctAGIFbnnSim
+ wF3ZIzzspOoER9+uII719y21kiOdFUswmy4ECO5+jbEq81s4K0+VC1DbARcy9lJAfH
+ UPnGCIaWRhUCbKvKF2qVxM/DCq41xuAAbmba8r4cltUQJVTMWN0C1x+28F0ZCLCvbT
+ GpOs8eN/nqQVTUKrZUifKljsJujoZgr36fI/MBHwyU/+wvKPsHNyHrrxJVh1icq0ip
+ 2qAKJjxxQT0pHy68Wgl8zwcK0zajQQCyWi3thNRdbS4Qc1T9Izsztowsn5QJjaauVP
+ kej9vlkj6MgLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E5D8458426;
- Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id C76085843A;
+ Mon, 28 Dec 2026 17:29:38 +0000 (UTC)
 From: Ronald Claveau via B4 Relay
  <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Mon, 28 Dec 2026 18:28:42 +0100
-Subject: [PATCH v7 05/11] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
- and G12A support
+Date: Mon, 28 Dec 2026 18:28:48 +0100
+Subject: [PATCH v7 11/11] arm64: dts: amlogic: Add HDMI TX PHY node for GXL
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
+Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-11-69cab331c28c@aliel.fr>
 References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
 In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -81,13 +80,13 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16181;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1255;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=k56MKA62yKH+ZiAg+GVE6oMKkvc8BfJxbipTH/DLCOY=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnMrD8ybEr2i+07nzk+kG6QPN/y92ZnUs3axpn5qRc
- sn31bedHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBENrYxMhzw0s7zXf8/2e/4
- z+Sn4Qe4rrH5xb/n8Ivben8d88yS+kCGf8a5Iumt/Cxs570/ZXJcSTyxSZd9t8FewYUnYv9Y8RY
- asAIA
+ bh=Pc6fMck9yDqNMxgtKul9pGc+vBRYKQLUppdHyaBjVFA=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnFrPaOGs9cef+3goeE2Pvpb5YW2BWrdyxda0vIVz/
+ rCu5wrpKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACaypJ3hn1XrR5HYtYxmO79O
+ MLJ3KGn4W7uIufGsjUBQvNYCAcNYCUaG4/PUPPrvPxB59SOkly08r/+aVXqmypU/x4W8xNfM2r+
+ fGQA=
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -115,499 +114,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Extend the Meson8 HDMI TX PHY driver  for the HDMI TX PHY found on
-Amlogic GXBB, GXL, GXM and G12A SoCs. The PHY is controlled through
-the HHI_HDMI_PHY_CNTL0..5 registers of the same HHI system controller,
-but differ in the analog settings, in the CNTL1 enable bits
-(FIFO enable and FIFO write enable on GXBB and newer) and in the
-presence of CNTL3 to CNTL5. The PHY node is a child of the HHI syscon,
-so the regmap is still obtained from the parent syscon.
+Describe the HDMI TX PHY as a child of the HHI system controller, with
+the amlogic,meson-gxl-hdmi-tx-phy compatible and reference
+it from the HDMI TX node through "phys".
 
-To support this, move the Meson8 hardcoded values into per-SoC match
-data (register init values, rate table and maximum TMDS character
-rate). The TMDS clock is now only requested on Meson8, the only SoC
-where it is needed.
-
-The driver now implements the generic PHY HDMI configuration options:
-.validate() accepts only 8 bpc and a TMDS character rate covered by
-the per-SoC table, .configure() programs the analog settings matching
-that rate, and .power_on()/.power_off() handle the reset sequence and
-the return to the initial state. The Meson8 behaviour is preserved,
-except that the analog settings are now programmed from .configure()
-instead of .power_on(), and that the reset sequence uses
-read-modify-write updates of the CNTL1 enable bits.
-
-The per-SoC register values and rate thresholds for GXBB and newer are
-taken from the existing HDMI TX code in meson_dw_hdmi.c, so that the
-PHY handling can be moved out of the display driver.
-
-For DTs that do not provide a "phys" property on the HDMI TX node,
-export meson_hdmi_phy_create_legacy() so that the display driver can
-still create the PHY itself. It is marked as deprecated and will be
-removed together with the fallback in meson_dw_hdmi.c.
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/phy/amlogic/phy-meson-hdmi-tx.c | 341 ++++++++++++++++++++++++++------
- include/linux/phy/phy-meson-hdmi-tx.h   |  19 ++
- 2 files changed, 305 insertions(+), 55 deletions(-)
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/phy/amlogic/phy-meson-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-index e4e606ab4eef..158b13e26a55 100644
---- a/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-+++ b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-@@ -1,18 +1,27 @@
- // SPDX-License-Identifier: GPL-2.0+
- /*
-  * Amlogic Meson HDMI TX PHY driver
-- * (Meson8/8b/8m2)
-+ * (Meson8/8b/8m2, GXBB / GXL / GXM / G12A)
-  *
-  * Copyright (C) 2021 Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-+ * Copyright (C) 2026 Ronald Claveau <linux-kernel-dev@aliel.fr>
-+ *
-+ * GXBB+ support Based on meson_dw_hdmi.c:
-+ * Copyright (C) 2016 BayLibre, SAS
-+ * Author: Neil Armstrong <narmstrong@baylibre.com>
-+ * Copyright (C) 2015 Amlogic, Inc. All rights reserved.
-  */
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+index 59e7c6bb31e5..d3009e0bb84e 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+@@ -328,6 +328,7 @@ &hdmi_tx {
+ 		 <&clkc CLKID_GCLK_VENCI_INT0>;
+ 	clock-names = "isfr", "iahb", "venci";
+ 	power-domains = <&pwrc PWRC_GXBB_VPU_ID>;
++	phys = <&hdmi_tx_phy>;
  
- #include <linux/bitfield.h>
- #include <linux/bits.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/phy/phy.h>
-+#include <linux/phy/phy-hdmi.h>
-+#include <linux/phy/phy-meson-hdmi-tx.h>
- #include <linux/platform_device.h>
- #include <linux/regmap.h>
- 
-@@ -22,26 +31,167 @@
-  * Magic register values in the driver below are taken from the vendor
-  * BSP / kernel.
-  */
--#define HHI_HDMI_PHY_CNTL0				0x3a0
--	#define HHI_HDMI_PHY_CNTL0_HDMI_CTL1		GENMASK(31, 16)
--	#define HHI_HDMI_PHY_CNTL0_HDMI_CTL0		GENMASK(15, 0)
--
--#define HHI_HDMI_PHY_CNTL1				0x3a4
--	#define HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE		BIT(1)
--	#define HHI_HDMI_PHY_CNTL1_SOFT_RESET		BIT(0)
-+#define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 */
-+#define HHI_HDMI_PHY_CNTL1	0x3a4 /* 0xe9 */
-+#define  PHY_CNTL1_INIT		0x03900000
-+#define  PHY_INVERT		BIT(17)
-+#define  PHY_CNTL1_SOFT_RESET	BIT(0)
-+#define  PHY_CNTL1_CLOCK_EN	BIT(1)
-+#define  PHY_CNTL1_FIFO_EN	BIT(2)	/* GXBB and newer */
-+#define  PHY_CNTL1_FIFO_WR_EN	BIT(3)	/* GXBB and newer */
-+
-+#define HHI_HDMI_PHY_CNTL2	0x3a8 /* 0xea */
-+#define HHI_HDMI_PHY_CNTL3	0x3ac /* 0xeb, GXBB and newer */
-+#define HHI_HDMI_PHY_CNTL4	0x3b0 /* 0xec */
-+#define HHI_HDMI_PHY_CNTL5	0x3b4 /* 0xed, G12A */
-+
-+/* The code resets the PHY 3 times in a row */
-+#define PHY_RESET_COUNT		3
-+
-+struct meson_hdmi_phy_rate {
-+	unsigned int min_rate;	/* TMDS character rate, in Hz */
-+	u32 cntl0;
-+	u32 cntl3;		/* only used if has_cntl3 */
-+	u32 cntl5;		/* only used if has_cntl5 */
-+};
- 
--#define HHI_HDMI_PHY_CNTL2				0x3a8
-+struct meson_hdmi_phy_data {
-+	const struct meson_hdmi_phy_rate *rates;
-+	unsigned int num_rates;
-+	unsigned int max_rate;	/* Hz, TMDS character rate maximum */
-+	bool has_tmds_clk;	/* Meson8 only */
-+	bool has_cntl3;
-+	bool has_cntl5;
-+	u32 cntl0_init;
-+	u32 cntl1_init;
-+	u32 cntl1_en;		/* CNTL1 enable bits (clock, fifo, ...) */
-+};
- 
- struct meson_hdmi_phy {
--	struct regmap		*hhi;
--	struct clk		*tmds_clk;
-+	struct regmap *hhi;
-+	struct clk *tmds_clk;	/* optional, Meson8 only */
-+	const struct meson_hdmi_phy_data *data;
-+};
-+
-+/* Meson8, Meson8b, Meson8m2 */
-+static const struct meson_hdmi_phy_rate meson8_rates[] = {
-+	/* 2.97Gbps */
-+	{ 297000000, 0x08c31e8b },
-+	/* below 2.97Gbps, down to 250Mbps */
-+	{ 25000000,  0x08c34d0b },
-+};
-+
-+/* GXBB */
-+static const struct meson_hdmi_phy_rate gxbb_rates[] = {
-+	/* 5.94Gbps, 3.7125Gbps */
-+	{ 371250000, 0x33353245, 0x2100115b },
-+	/* 2.97Gbps */
-+	{ 297000000, 0x33634283, 0xb000115b },
-+	/* 1.485Gbps, down to 159Mbps */
-+	{ 15900000,  0x33632122, 0x2000115b },
-+};
-+
-+/* GXL / GXM */
-+static const struct meson_hdmi_phy_rate gxl_rates[] = {
-+	/* 5.94Gbps, 3.7125Gbps */
-+	{ 371250000, 0x333d3282, 0x2136315b },
-+	/* 2.97Gbps */
-+	{ 297000000, 0x33303382, 0x2036315b },
-+	/* 1.485Gbps */
-+	{ 148500000, 0x33303362, 0x2016315b },
-+	/* 742.5Mbps, down to 159Mbps */
-+	{ 15900000,  0x33604142, 0x0016315b },
-+};
-+
-+/* G12A */
-+static const struct meson_hdmi_phy_rate g12a_rates[] = {
-+	/* 5.94Gbps, 3.7125Gbps */
-+	{ 371250000, 0x37eb65c4, 0x2ab0ff3b, 0x0000080b },
-+	/* 2.97Gbps */
-+	{ 297000000, 0x33eb6262, 0x2ab0ff3b, 0x00000003 },
-+	/* 1.485Gbps, down to 159Mbps */
-+	{ 15900000,  0x33eb4242, 0x2ab0ff3b, 0x00000003 },
-+};
-+
-+static const struct meson_hdmi_phy_data meson8_data = {
-+	.rates = meson8_rates,
-+	.num_rates = ARRAY_SIZE(meson8_rates),
-+	.max_rate = 297000000, /* HDMI 1.4b limited to 4k@30 */
-+	.has_tmds_clk = true,
-+	.cntl0_init = 0x08418d00,
-+	.cntl1_init = 0x0,
-+	.cntl1_en = PHY_CNTL1_CLOCK_EN,
-+};
-+
-+static const struct meson_hdmi_phy_data gxbb_data = {
-+	.rates = gxbb_rates,
-+	.num_rates = ARRAY_SIZE(gxbb_rates),
-+	.max_rate  = 600000000, /* HDMI 2.0 */
-+	.has_cntl3 = true,
-+	.cntl0_init = 0x0,
-+	.cntl1_init = PHY_CNTL1_INIT | PHY_INVERT,
-+	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
-+		    PHY_CNTL1_FIFO_WR_EN,
-+};
-+
-+static const struct meson_hdmi_phy_data gxl_data = {
-+	.rates = gxl_rates,
-+	.num_rates = ARRAY_SIZE(gxl_rates),
-+	.max_rate  = 600000000, /* HDMI 2.0 */
-+	.has_cntl3 = true,
-+	.cntl0_init = 0x0,
-+	.cntl1_init = PHY_CNTL1_INIT,
-+	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
-+		    PHY_CNTL1_FIFO_WR_EN,
-+};
-+
-+static const struct meson_hdmi_phy_data g12a_data = {
-+	.rates = g12a_rates,
-+	.num_rates = ARRAY_SIZE(g12a_rates),
-+	.max_rate  = 600000000, /* HDMI 2.0 */
-+	.has_cntl3 = true,
-+	.has_cntl5 = true,
-+	.cntl0_init = 0x000b4242, /* Bandgap */
-+	.cntl1_init = PHY_CNTL1_INIT,
-+	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
-+		    PHY_CNTL1_FIFO_WR_EN,
+ 	assigned-clocks = <&clkc CLKID_HDMI_SEL>,
+ 			  <&clkc CLKID_HDMI>;
+@@ -336,12 +337,21 @@ &hdmi_tx {
  };
  
-+static const struct meson_hdmi_phy_rate *
-+meson_hdmi_phy_find_rate(const struct meson_hdmi_phy_data *data, u64 rate)
-+{
-+	unsigned int i;
+ &sysctrl {
++	#address-cells = <1>;
++	#size-cells = <1>;
 +
-+	if (rate > data->max_rate)
-+		return NULL;
+ 	clkc: clock-controller {
+ 		compatible = "amlogic,gxl-clkc";
+ 		#clock-cells = <1>;
+ 		clocks = <&xtal>;
+ 		clock-names = "xtal";
+ 	};
 +
-+	for (i = 0; i < data->num_rates; i++)
-+		if (rate >= data->rates[i].min_rate)
-+			return &data->rates[i];
-+
-+	return NULL;
-+}
-+
-+/* Fallback to init mode: CNTL1 first, then CNTL0 (order matters) */
-+static void meson_hdmi_phy_set_init_state(struct meson_hdmi_phy *priv)
-+{
-+	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1, priv->data->cntl1_init);
-+	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0, priv->data->cntl0_init);
-+}
-+
- static int meson_hdmi_phy_init(struct phy *phy)
- {
- 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
-+	int ret;
- 
--	return clk_prepare_enable(priv->tmds_clk);
-+	/* No-op if there is no clock (GXBB and newer) */
-+	ret = clk_prepare_enable(priv->tmds_clk);
-+	if (ret)
-+		return ret;
-+
-+	meson_hdmi_phy_set_init_state(priv);
-+
-+	return 0;
- }
- 
- static int meson_hdmi_phy_exit(struct phy *phy)
-@@ -53,33 +203,64 @@ static int meson_hdmi_phy_exit(struct phy *phy)
- 	return 0;
- }
- 
--static int meson_hdmi_phy_power_on(struct phy *phy)
-+static int meson_hdmi_phy_configure(struct phy *phy,
-+				    union phy_configure_opts *opts)
- {
- 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
--	unsigned int i;
--	u16 hdmi_ctl0;
-+	const struct meson_hdmi_phy_rate *r;
-+
-+	r = meson_hdmi_phy_find_rate(priv->data, opts->hdmi.tmds_char_rate);
-+	if (!r)
-+		return -EINVAL;
-+
-+	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0, r->cntl0);
-+	if (priv->data->has_cntl3)
-+		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL3, r->cntl3);
-+	if (priv->data->has_cntl5)
-+		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL5, r->cntl5);
-+
-+	/* Disable clock, (and fifo, fifo_wr where present), release reset */
-+	regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
-+			   priv->data->cntl1_en | PHY_CNTL1_SOFT_RESET, 0);
- 
--	if (clk_get_rate(priv->tmds_clk) >= 2970UL * 1000 * 1000)
--		hdmi_ctl0 = 0x1e8b;
--	else
--		hdmi_ctl0 = 0x4d0b;
-+	return 0;
-+}
-+
-+static int meson_hdmi_phy_validate(struct phy *phy, enum phy_mode mode,
-+				   int submode, union phy_configure_opts *opts)
-+{
-+	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
- 
--	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0,
--		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL1, 0x08c3) |
--		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL0, hdmi_ctl0));
-+	if (mode != PHY_MODE_HDMI || submode != PHY_HDMI_MODE_TMDS)
-+		return -EINVAL;
- 
--	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1, 0x0);
-+	if (opts->hdmi.bpc != 8)
-+		return -EINVAL;
- 
--	/* Reset three times, just like the vendor driver does */
--	for (i = 0; i < 3; i++) {
--		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1,
--			     HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE |
--			     HHI_HDMI_PHY_CNTL1_SOFT_RESET);
--		usleep_range(1000, 2000);
-+	if (!meson_hdmi_phy_find_rate(priv->data, opts->hdmi.tmds_char_rate))
-+		return -EINVAL;
-+
-+	return 0;
-+}
- 
--		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1,
--			     HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE);
--		usleep_range(1000, 2000);
-+static int meson_hdmi_phy_power_on(struct phy *phy)
-+{
-+	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
-+	u32 en = priv->data->cntl1_en;
-+	u32 mask = en | PHY_CNTL1_SOFT_RESET;
-+	int i;
-+
-+	/* Reset PHY 3 times in a row */
-+	for (i = 0; i < PHY_RESET_COUNT; i++) {
-+		/* Enable and software reset */
-+		regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
-+				   mask, mask);
-+		fsleep(2000);
-+
-+		/* Enable and unreset */
-+		regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
-+				   mask, en);
-+		fsleep(2000);
- 	}
- 
- 	return 0;
-@@ -89,9 +270,7 @@ static int meson_hdmi_phy_power_off(struct phy *phy)
- {
- 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
- 
--	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0,
--		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL1, 0x0841) |
--		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL0, 0x8d00));
-+	meson_hdmi_phy_set_init_state(priv);
- 
- 	return 0;
- }
-@@ -99,41 +278,90 @@ static int meson_hdmi_phy_power_off(struct phy *phy)
- static const struct phy_ops meson_hdmi_phy_ops = {
- 	.init		= meson_hdmi_phy_init,
- 	.exit		= meson_hdmi_phy_exit,
-+	.configure	= meson_hdmi_phy_configure,
-+	.validate	= meson_hdmi_phy_validate,
- 	.power_on	= meson_hdmi_phy_power_on,
- 	.power_off	= meson_hdmi_phy_power_off,
- 	.owner		= THIS_MODULE,
- };
- 
--static int meson_hdmi_phy_probe(struct platform_device *pdev)
-+static struct phy *meson_hdmi_phy_alloc(struct device *dev,
-+					struct regmap *hhi,
-+					struct clk *tmds_clk,
-+					const struct meson_hdmi_phy_data *data)
- {
--	struct device_node *np = pdev->dev.of_node;
- 	struct meson_hdmi_phy *priv;
--	struct phy_provider *phy_provider;
--	struct resource *res;
- 	struct phy *phy;
- 
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res)
--		return -EINVAL;
--
--	priv = devm_kzalloc_obj(&pdev->dev, *priv);
-+	priv = devm_kzalloc_obj(dev, *priv);
- 	if (!priv)
--		return -ENOMEM;
-+		return ERR_PTR(-ENOMEM);
- 
--	priv->hhi = syscon_node_to_regmap(np->parent);
--	if (IS_ERR(priv->hhi))
--		return PTR_ERR(priv->hhi);
-+	priv->hhi = hhi;
-+	priv->tmds_clk = tmds_clk;
-+	priv->data = data;
- 
--	priv->tmds_clk = devm_clk_get(&pdev->dev, NULL);
--	if (IS_ERR(priv->tmds_clk))
--		return PTR_ERR(priv->tmds_clk);
--
--	phy = devm_phy_create(&pdev->dev, np, &meson_hdmi_phy_ops);
-+	phy = devm_phy_create(dev, NULL, &meson_hdmi_phy_ops);
- 	if (IS_ERR(phy))
--		return PTR_ERR(phy);
-+		return phy;
- 
- 	phy_set_drvdata(phy, priv);
- 
-+	return phy;
-+}
-+
-+/*
-+ * DEPRECATED: only for DTs without a "phys" property on the HDMI TX node.
-+ * Remove together with the fallback in meson_dw_hdmi.c.
-+ */
-+struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
-+					 struct regmap *hhi,
-+					 enum meson_hdmi_phy_soc soc)
-+{
-+	static const struct meson_hdmi_phy_data *const soc_data[] = {
-+		[MESON_HDMI_PHY_GXBB] = &gxbb_data,
-+		[MESON_HDMI_PHY_GXL]  = &gxl_data,
-+		[MESON_HDMI_PHY_G12A] = &g12a_data,
++	hdmi_tx_phy: hdmi-phy@3a0 {
++		compatible = "amlogic,meson-gxl-hdmi-tx-phy";
++		reg = <0x3a0 0x18>;
++		#phy-cells = <0>;
 +	};
-+
-+	if (soc >= ARRAY_SIZE(soc_data))
-+		return ERR_PTR(-EINVAL);
-+
-+	return meson_hdmi_phy_alloc(dev, hhi, NULL, soc_data[soc]);
-+}
-+EXPORT_SYMBOL_GPL(meson_hdmi_phy_create_legacy);
-+
-+static int meson_hdmi_phy_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct meson_hdmi_phy_data *data;
-+	struct phy_provider *phy_provider;
-+	struct clk *tmds_clk = NULL;
-+	struct regmap *hhi;
-+	struct phy *phy;
-+
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
-+	/* The PHY node is a child of the HHI syscon */
-+	hhi = syscon_node_to_regmap(dev->of_node->parent);
-+	if (IS_ERR(hhi))
-+		return dev_err_probe(dev, PTR_ERR(hhi),
-+				     "failed to get HHI regmap\n");
-+
-+	if (data->has_tmds_clk) {
-+		tmds_clk = devm_clk_get(dev, NULL);
-+		if (IS_ERR(tmds_clk))
-+			return dev_err_probe(dev, PTR_ERR(tmds_clk),
-+					     "failed to get TMDS clock\n");
-+	}
-+
-+	phy = meson_hdmi_phy_alloc(dev, hhi, tmds_clk, data);
-+	if (IS_ERR(phy))
-+		return dev_err_probe(dev, PTR_ERR(phy),
-+				     "failed to create PHY\n");
-+
- 	phy_provider = devm_of_phy_provider_register(&pdev->dev,
- 						     of_phy_simple_xlate);
- 
-@@ -141,7 +369,10 @@ static int meson_hdmi_phy_probe(struct platform_device *pdev)
- }
- 
- static const struct of_device_id meson_hdmi_phy_of_match[] = {
--	{ .compatible = "amlogic,meson8-hdmi-tx-phy" },
-+	{ .compatible = "amlogic,meson8-hdmi-tx-phy",     .data = &meson8_data },
-+	{ .compatible = "amlogic,meson-gxbb-hdmi-tx-phy", .data = &gxbb_data },
-+	{ .compatible = "amlogic,meson-gxl-hdmi-tx-phy",  .data = &gxl_data },
-+	{ .compatible = "amlogic,meson-g12a-hdmi-tx-phy", .data = &g12a_data },
- 	{ /* sentinel */ }
  };
- MODULE_DEVICE_TABLE(of, meson_hdmi_phy_of_match);
-diff --git a/include/linux/phy/phy-meson-hdmi-tx.h b/include/linux/phy/phy-meson-hdmi-tx.h
-new file mode 100644
-index 000000000000..fe76a5f7efdb
---- /dev/null
-+++ b/include/linux/phy/phy-meson-hdmi-tx.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef __PHY_MESON_HDMI_TX_H
-+#define __PHY_MESON_HDMI_TX_H
-+
-+struct device;
-+struct regmap;
-+
-+enum meson_hdmi_phy_soc {
-+	MESON_HDMI_PHY_GXBB,
-+	MESON_HDMI_PHY_GXL,	/* GXL and GXM */
-+	MESON_HDMI_PHY_G12A,
-+};
-+
-+/* DEPRECATED: compat for DTs without "phys" on the HDMI TX node */
-+struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
-+					 struct regmap *hhi,
-+					 enum meson_hdmi_phy_soc soc);
-+
-+#endif /* __PHY_MESON_HDMI_TX_H */
+ 
+ &hwrng {
 
 -- 
 2.56.1
