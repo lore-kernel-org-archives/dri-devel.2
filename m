@@ -2,59 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F48606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102A8606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:06:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWp0//Fq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpJux3wx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 02BEA10F3CB;
-	Mon, 28 Dec 2026 23:01:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79CAD10EB5C;
+	Mon, 28 Dec 2026 23:06:45 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DC4510F3CB
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:01:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 135D910EB5C
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:06:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E6F9561388;
- Mon, 28 Dec 2026 23:01:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F4C1F000D9;
- Mon, 28 Dec 2026 23:01:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2A4D860575;
+ Mon, 28 Dec 2026 23:06:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7541F000DA;
+ Mon, 28 Dec 2026 23:06:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798498868;
- bh=DV7BMOcG34GyrxJZRSoGBlFcEQskSXwD21ieZJi6PQI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=GWp0//FqSpiJx6l/A5OUJhzLvZA/mm978NC19hUB9JRRluJbJEWBYLoBfC9ac3Xdq
- AwG69+sHgoNNuWMJzGnrh74gv9SAGnwA/tGmIebmPNPeTJiD89/T8zzvf4ywIQojNa
- //Icw7951F1+H4AGB4R5Qv/+u+yz7biNpLCkG5gCOULNpcAxNHc0UTKjvOGBX2S8PL
- gz+GQHnPabByDuHiCYq5EE06nVu4aRN3VP7tdg+Ix7ue5qM8CF3pOL/IOj8XbDJSsL
- i2ou7j4Ik/KYrmU9fgp467cI+NqO8xmw2pCi+NbPKeyTZS4qPm6oX0CNJ5iq1g+gSE
- Q4taX4RK03qkg==
-Message-ID: <sashiko-outbox-290974@kernel.org>
+ s=k20260515; t=1798499198;
+ bh=DIWHmqsW/4cOr6yBO2ngIMqdBEPz9SGVY+yb8bILclk=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=HpJux3wxpQjLww+FGrkWxAJHjihu9+gmShCx8r7Ql0NsXjv4avmyPUvyJl4Uc2ySg
+ 9Al/YpPD4DTE9rDU/UGOFjSLuEXafUYcZ3cmqMmP/Z8Mlk0VaLlksXi40PkiUkezdu
+ v4fGI8GNZ+stZ1ycGm4j37Lew75esuSiau1vBq45ymDJ0L3KwAM+L1xpuj0bsHa+WO
+ VqSdOyxvzITHL6nwF9a50raIgYxQxennncEdLjVRfV3HPVgyYuk6M3weYja+wz5ccY
+ T8+UXgJac5CYZAzn85w6syiEcike9ktqwXsuf3RLBMxF3cE07lHkbIe2N92uERCa0d
+ USh3dSrkF8eTg==
+Message-ID: <sashiko-outbox-290977@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/7] rust: pci: rework device enabling API
-To: "Maurice Hieronymus" <mhi@mailbox.org>,
- "Danilo Krummrich" <dakr@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>,
- =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- "Gary Guo" <gary@garyguo.net>, 
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Lyude Paul" <lyude.paul@maintainer.cc>
-Cc: "John Hubbard" <jhubbard@nvidia.com>,
- "Lucas Costa" <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
-References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
- <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
+Subject: Re: [PATCH 3/3] drm/vmwgfx: Stop the device before a kexec
+To: "Zack Rusin" <zack.rusin@broadcom.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261228224747.1196706-4-zack.rusin@broadcom.com>
+References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
+ <20261228224747.1196706-4-zack.rusin@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:01:07 +0000
+Date: Mon, 28 Dec 2026 23:06:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,171 +51,215 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] rust: pci: replacing enable_device_mem() breaks unassigned
-  I/O BAR devices
-- [Medium] rust: pci: DeviceEnableGuard allows unlocked
-  pci_disable_device() drop
-- [Low] rust: pci: missing Fixes trailer for enable_device_mem()
-  enable-count leak
+- [High] drm/vmwgfx: hardirq deadlock from spin_lock() in fence abort
+  and IRQ quiesce
+- [Medium] drm/vmwgfx: 3s stall per legacy FIFO reserve after
+  vmw_shutdown()
+- [Medium] drm/vmwgfx: direct SVGA register and FIFO writes remain
+  ungated at shutdown
+- [Low] drm/vmwgfx: missing WRITE_ONCE() on irq_mask in
+  vmw_irq_quiesce()
 --
 
-commit b58895a4aecf0870b6224c8fab96531aaa0d7c9e
-Author: Maurice Hieronymus <mhi@mailbox.org>
+commit a539d71c5865e06b9c7825e940da40d2adda8ada
+Author: Zack Rusin <zack.rusin@broadcom.com>
 
-> rust: pci: rework device enabling API
->
-> `enable_device_mem()` wraps the unmanaged `pci_enable_device_mem()` and
-> has no disable counterpart, so the enable count is leaked on driver
-> unbind and the device does not come back up on a subsequent probe.
->
-> Replace it with `enable_device()`, which wraps `pci_enable_device()`
-> and returns a `DeviceEnableGuard<'a>`: dropping the guard runs
-> `pci_disable_device()`. The guard borrows the device's bound scope
-> (`&'a Device<Bound>`), so it cannot outlive the driver binding, and
-> since it is the only way to enable the device from safe code, the
-> enable count always stays balanced.
->
-> Obtaining the guard still requires a `&Device<Core>`, i.e. a bus
-> callback. Unlike `pci_enable_device_mem()`, `pci_enable_device()`
-> enables I/O and memory resources.
->
-> Convert nova-core and the SR-IOV samples, storing the guard as the last
-> field of the driver data so the device is disabled only after everything
-> else is torn down.
->
-> Link: https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@k=
-ernel.org
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+drm/vmwgfx: Stop the device before a kexec
 
-[Severity: Low]
-This fixes a pre-existing enable-count leak on driver unbind.  Should it
-include a Fixes tag pointing to the commit that introduced
-enable_device_mem()?
-
-  Fixes: 1bd8b6b2c5d3 ("rust: pci: add basic PCI device / driver abstractio=
-ns")
+This commit adds a PCI shutdown callback to stop the SVGA device during
+kexec by clearing SVGA_REG_CONFIG_DONE, abandoning queued command buffers,
+aborting pending fences, and quiescing device interrupts.
 
 [ ... ]
 
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 88f4e1cd5a9aa..6ba92609a88ec 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -827,6 +827,26 @@ pub fn driver_has_sriov_configure(&self) -> bool {
->      }
->  }
-> =20
-> +/// A guard that keeps the device's I/O and memory resources enabled.
-> +///
-> +/// # Invariants
-> +///
-> +/// The device's enable count was incremented once for this guard; dropp=
-ing the guard decrements
-> +/// it again.
-> +#[must_use =3D "if unused, the device will be immediately disabled"]
-> +pub struct DeviceEnableGuard<'a> {
-> +    dev: &'a Device<device::Bound>,
-> +}
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx=
+/vmwgfx_drv.c
+> index 78fa6a59a24da..e48fce53eb945 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+
+[ ... ]
+
+> +static void vmw_shutdown(struct pci_dev *pdev)
+> +{
+> +	struct drm_device *dev =3D pci_get_drvdata(pdev);
+> +	struct vmw_private *vmw =3D vmw_priv(dev);
 > +
-> +impl Drop for DeviceEnableGuard<'_> {
-> +    #[inline]
-> +    fn drop(&mut self) {
-> +        // SAFETY: `self.dev.as_raw()` is a valid pointer to a `struct p=
-ci_dev`, and by the type
-> +        // invariant this guard holds one increment of the device's enab=
-le count.
-> +        unsafe { bindings::pci_disable_device(self.dev.as_raw()) };
-> +    }
-> +}
+> +	if (!kexec_is_in_progress())
+> +		return;
 > +
->  impl<'a> Device<device::Core<'a>> {
+> +	vmw_fence_fifo_stop(vmw->fman);
+> +	if (vmw->cman)
+> +		vmw_cmdbuf_man_stop(vmw->cman);
+> +
+> +	/*
+> +	 * Turning command processing off makes the device drop its object
+> +	 * tables, guest-backed objects and queued command buffers before the
+> +	 * write returns. The FIFO isn't processed until a driver sets it up
+> +	 * again. Then restore the saved enable and trace settings, as unload
+> +	 * does, so the next kernel can use the firmware framebuffer, and read a
+> +	 * register back so that the writes are done before anything the device
+> +	 * used is freed.
+> +	 */
+> +	vmw_write(vmw, SVGA_REG_CONFIG_DONE, 0);
+> +	vmw_write(vmw, SVGA_REG_ENABLE, vmw->enable_state);
+> +	vmw_write(vmw, SVGA_REG_TRACES, vmw->traces_state);
+> +	(void)vmw_read(vmw, SVGA_REG_CONFIG_DONE);
 
 [Severity: Medium]
-Can safe Rust code drop DeviceEnableGuard without holding device_lock?
+Can userspace or fbdev still issue direct SVGA register and legacy FIFO
+writes after vmw_shutdown() stops the device?
 
-DeviceEnableGuard holds &'a Device<device::Bound>, which is Sync, so safe
-code can move the guard out of driver data (e.g. into a Mutex<Option<...>>)
-and drop it while bound without holding device_lock.  Once enable_cnt hits
-zero, pci_disable_device() mutates device state without locking:
+The DRM device stays registered until kexec, and only command buffer
+submission and IRQ unmasking are gated.  Paths such as
+vmw_cursor_update_mob() and vmw_kms_write_svga() still write directly to
+SVGA_REG_CURSOR_MOBID and display geometry registers.
 
-CPU0 (driver thread, unlocked)    CPU1 (Core callback, device_lock)
-drop(DeviceEnableGuard)
-  pci_disable_device()
-    enable_cnt: 1 -> 0
-                                  enable_device()
-                                    pci_enable_device()
-                                      enable_cnt: 0 -> 1
-                                      do_pci_enable_device()
-    do_pci_disable_device()       set_master()
-      PCI_COMMAND RMW               dev->is_busmaster =3D 1
-    dev->is_busmaster =3D 0         <-- data race on pci_dev bitfield
+Legacy FIFO commits also keep writing fifo_mem and SVGA_REG_SYNC.  These
+writes can program dropped MOB IDs or overwrite the display state restored
+for the next kernel's firmware framebuffer.
 
-Because is_busmaster shares a 32-bit C bitfield word in struct pci_dev with
-fields such as msi_enabled, msix_enabled, and state_saved, an unlocked drop
-is a C bitfield data race and can corrupt PCI_COMMAND or bus-mastering
-state against concurrent Core callbacks or PCI PM.
-
-Following VfRegistration::new() in rust/kernel/pci/iov.rs, could
-enable_device() require an unsafe contract that the guard stays in driver
-private data (so Drop only runs under device_lock), or use devres?
-
-> @@ -840,10 +860,18 @@ pub fn sriov_get_totalvfs(&self) -> Option<NonZero<=
-u16>> {
->          NonZero::new(total_vfs as u16)
->      }
-> =20
-> -    /// Enable memory resources for this device.
-> -    pub fn enable_device_mem(&self) -> Result {
-> +    /// Enable I/O and memory resources for this device.
-> +    ///
-> +    /// The device stays enabled for the lifetime of the returned guard;=
- dropping the guard
-> +    /// disables the device again. The guard borrows the device's bound =
-scope, so it cannot
-> +    /// outlive the driver binding.
-> +    #[inline]
-> +    pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
->          // SAFETY: `self.as_raw` is guaranteed to be a pointer to a vali=
-d `struct pci_dev`.
-> -        to_result(unsafe { bindings::pci_enable_device_mem(self.as_raw()=
-) })
-> +        to_result(unsafe { bindings::pci_enable_device(self.as_raw()) })=
-?;
 > +
-> +        // INVARIANT: `pci_enable_device()` succeeded, so the enable cou=
-nt was incremented once.
-> +        Ok(DeviceEnableGuard { dev: self })
->      }
-> =20
->      /// Enable bus-mastering for this device.
+> +	if (vmw->cman)
+> +		vmw_cmdbuf_man_abandon(vmw->cman);
+> +	vmw_fence_fifo_abort(vmw->fman);
+> +	vmw_irq_quiesce(vmw);
+> +}
 
 [Severity: Medium]
-Does removing enable_device_mem() and switching callers to enable_device()
-regress probe on systems where a device's legacy I/O BAR is unassigned?
+On legacy FIFO devices without a command buffer manager, will
+vmw_local_fifo_reserve() stall for 3 seconds per reservation once the
+undrained FIFO fills up?
 
-pci_enable_device() enables both IORESOURCE_MEM and IORESOURCE_IO, so
-pci_enable_resources() returns -EINVAL if any standard I/O BAR is
-unassigned or unclaimed.
+Clearing SVGA_REG_CONFIG_DONE halts host FIFO consumption and
+vmw_irq_quiesce() masks interrupts, so SVGA_FIFO_STOP never advances.
+Because dev_priv->fifo is not marked stopped and dev_priv->fifo_queue is
+never woken, vmw_fifo_wait() only checks !vmw_fifo_is_full().
 
-On platforms without PCI I/O port windows (such as ARM64 or RISC-V hosts),
-memory-only drivers like nova-core and the Intel 82576 SR-IOV PF sample
-(whose C igb_probe() explicitly uses pci_enable_device_mem()) will fail to
-probe.
+Any caller hitting a full FIFO then sleeps uninterruptibly for the full
+3 * HZ timeout while holding fifo_mutex, serializing subsequent fbdev or
+userspace reservations and delaying kexec.
 
-Since pci_disable_device() pairs with both pci_enable_device() and
-pci_enable_device_mem(), could enable_device_mem() be kept returning
-DeviceEnableGuard so memory-only drivers do not require I/O BARs?
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c b/drivers/gpu/drm/vmwg=
+fx/vmwgfx_fence.c
+> index 15f355dc68810..7f32d29700d1f 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
+
+[ ... ]
+
+> +void vmw_fence_fifo_stop(struct vmw_fence_manager *fman)
+> +{
+> +	spin_lock(&fman->lock);
+> +	fman->hw_stopped =3D true;
+> +	spin_unlock(&fman->lock);
+> +}
+> +
+> +/*
+> + * vmw_fence_fifo_abort - signal all unsignaled fence objects with an er=
+ror
+> + * after the device has been stopped, since it won't signal them. Fences
+> + * created after this are signaled with an error right away, and waits f=
+or
+> + * sequence numbers end.
+> + */
+> +void vmw_fence_fifo_abort(struct vmw_fence_manager *fman)
+> +{
+> +	struct vmw_private *dev_priv =3D fman->dev_priv;
+> +	struct vmw_fence_obj *fence, *next_fence;
+> +	bool cookie =3D dma_fence_begin_signalling();
+> +
+> +	spin_lock(&fman->lock);
+> +	WRITE_ONCE(fman->aborted, true);
+> +	list_for_each_entry_safe(fence, next_fence, &fman->fence_list, head) {
+> +		/* Leave a fence without references to its destructor. */
+> +		if (!dma_fence_get_rcu(&fence->base))
+> +			continue;
+> +		list_del_init(&fence->head);
+> +		if (fence->waiter_added) {
+> +			vmw_seqno_waiter_remove(dev_priv);
+> +			fence->waiter_added =3D false;
+> +		}
+> +		/* vmw_fence_enable_signaling() may have signaled it. */
+> +		if (!dma_fence_test_signaled_flag(&fence->base)) {
+> +			dma_fence_set_error(&fence->base, -ENODEV);
+> +			dma_fence_signal_locked(&fence->base);
+> +		}
+> +		dma_fence_put(&fence->base);
+> +	}
+> +	spin_unlock(&fman->lock);
+> +	dma_fence_end_signalling(cookie);
+> +	wake_up_all(&dev_priv->fence_queue);
+> +}
+
+[Severity: High]
+Can spin_lock(&fman->lock) in vmw_fence_fifo_abort() deadlock with hardirq
+dma_fence callbacks?
+
+vmw_fence_obj uses &fman->lock as its dma_fence lock, and exported fences
+from sync_file_create() can be composed into a dma_fence_chain or
+dma_fence_array.  Signaling such a fence with IRQs enabled can trigger an
+immediate same-CPU irq_work hardirq that re-acquires fman->lock:
+
+vmw_fence_fifo_abort()
+  spin_lock(&fman->lock)              (IRQs enabled)
+  dma_fence_signal_locked(&fence->base)
+    dma_fence_chain_cb()
+      irq_work_queue(&chain->work)
+  <hardirq>
+    dma_fence_chain_irq_work()
+      dma_fence_add_callback()
+        dma_fence_lock_irqsave(&fman->lock)  <-- spins forever
+
+vmw_fence_fifo_stop() (fman->lock) and vmw_irq_quiesce() (waiter_lock, and
+hw_lock via vmw_write() on SVGA2) have the same IRQ-unsafe spin_lock()
+issue, since vmw_fence_enable_signaling() takes them from hardirq irq_work
+context.
+
+Using spin_lock_irqsave() and spin_unlock_irqrestore() avoids the hardirq
+deadlock and lockdep violation.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c b/drivers/gpu/drm/vmwgfx=
+/vmwgfx_irq.c
+> index 05773eb394d3a..231d3830ab4b2 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c
+
+[ ... ]
+
+> +void vmw_irq_quiesce(struct vmw_private *dev_priv)
+> +{
+> +	u32 i;
+> +
+> +	if (!(dev_priv->capabilities & SVGA_CAP_IRQMASK))
+> +		return;
+> +
+> +	spin_lock(&dev_priv->waiter_lock);
+> +	dev_priv->irq_quiesced =3D true;
+> +	dev_priv->irq_mask =3D 0;
+> +	vmw_write(dev_priv, SVGA_REG_IRQMASK, 0);
+> +	spin_unlock(&dev_priv->waiter_lock);
+
+[Severity: Low]
+Should this use WRITE_ONCE(dev_priv->irq_mask, 0)?
+
+vmw_irq_handler() reads dev_priv->irq_mask locklessly via READ_ONCE() in
+hardirq context before synchronize_irq() runs, so a plain store here is a
+KCSAN data race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b4-rust-pc=
-i-edu-driver-v6-0-b865661fb8b2@mailbox.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228224747.1196=
+706-1-zack.rusin@broadcom.com?part=3D3
