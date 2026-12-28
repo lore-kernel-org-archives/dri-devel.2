@@ -2,34 +2,34 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D2F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD70B606A31F
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=pj3JeXVF
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DVIN8lFM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9668910E355;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 97D3C10E3EE;
 	Mon, 28 Dec 2026 11:12:04 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB7C510EDD4
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:11:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DED9F10EDDA
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
  Reply-To:Content-ID:Content-Description;
- bh=Dwxy1y1pdufBsQmQihJpOxrE2Ae4QrMdnaR3wIconbg=; t=1798456311; x=1799665911; 
- b=pj3JeXVFtfpne2RqB7mUoOf68a5Zou2bgqpAEcdf99Iv+gSwiI/hA66PkwfAAQLooCXRYOHd3ri
- rzCH+FUG31ufJBWugZ955QFD/KAUc0mnZbUuRD+iqdgIpT+FtgVD6Lj5YzLh7y4foP3xJCSZJ6s7K
- 1lGKBaJ1HuapjD00xUhdlOjXS/ajaoNFsHFZhCewhzfWc+yDwuzavJsY2rAF4fNvxLPNJGNS7p0tg
- XY1rqB5dLJAOoWAzldqVy/LrPyxUi1Eirz5E+at5VW1rhQW1Nrd0kXDHdaVuB7sVeaqzG7qfTgTXj
- axMGdh9KOGJ+izsev6ZM7Z94A6MhJUqYuBew==;
+ bh=NERoXMchpKeoyfmJ5mScbKaltYz87jKcGKI31g7dgj4=; t=1798456314; x=1799665914; 
+ b=DVIN8lFMvuL2MIK5cJBTZEnMfVEJNIgr2/MdQH5P8QzUvo4ViBxGjUHyacxtkXqVLRGqNGkn85i
+ DGlknXYytkCl7/NkEPO4cWNC+mPz5OJjGZJYLFvPD+rRF8JUpLRCBlHLMrkkfbSlMOA8PhlhgukHB
+ 5w2MG51iOrtIU7z+owwmjkuhoj2UNAyb/YQQ6PAOmo+J4CZOAV3DR9bBeWYD7INXXAQLqJ7D92jSk
+ NmPKWGVSIVD31aiKw8TMiQ35gtTYl4FO38hEPCqSIH/cmyzBypClof8gIZmeUmagQt3EDNG6rW2/x
+ mlLA1o/pzBZv01W3dnG2bsBd7JRwOjedQClg==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:09:56 +0100
-Subject: [PATCH v2 03/11] dt-bindings: display: bridge: tc358762: Add some
- missing properties
+Date: Mon, 28 Dec 2026 12:09:54 +0100
+Subject: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for Epson
+ Moverio BT-200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-3-d33db8c0c0b5@kemnade.info>
+Message-Id: <20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
 References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -51,21 +51,21 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1421; i=andreas@kemnade.info; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1789; i=andreas@kemnade.info; 
  h=from:subject:message-id;
- bh=mm6WGzBpPoCq7wnyizhPhjOayg3LIjayUUIewPLW5nc=; 
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOYU9vzakc0ATxodmoKqYyspSSXzRmviPdot
- LuPgYWzz8eJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDmAAKCRCEYUX6QCjc
- 8WlSD/900IzWyuP+d1A55CxxhJRFE9WhGrmp1bnBEHpd7EZ6VUf6d8W3MYdcfYMmj5V03Ch6010
- Fl2+ScA4WhC/Cjf/FpwTqny8ZeJ0FKnELim/xzfKFX25S+uTchJbBLRbN1/3ahvk/iiVCxMm3qs
- nadK/8xEzWpqqsMX1xhRm4QTzinaOGrGGmSkYfmU/WzI9f2hPkSZeNC6nWHUFrBBayjyQwnfk5d
- 3CUNJk01eVOOvPBde7TJx2AqWdqaTQjTne/VU5stkwUkvLPTol/6Z0fSc8BdyVvYt1rLafD2YDM
- LEOHe2O5mLnoun6aUyNziNBDFwR/VK+lz8O94TcjTyPamSR7FD4mvN+aOvurGU6iG44Vk32cyHr
- dZc6V8JTYPhAK6lGJKz6N2UzwCxr1x5S6cZQHG0ByCVfAA5eWRZPe9Jop9VL27KVt1/YIK51b1m
- ZQR5CByROw+3WTlUqbJP38M8QSyOgnZ8znQigRZeT+IG0N3cMsNEglI5FBXFO5ribq9AcuG9jAK
- HckKW5Ro1BfYjMrUqy6X3vkJgUShJM2NHU1Ge1vT61zhT4qWNG+qxMujYXsc0PufXcQm/YhGJ2v
- P1ccQW4dKc9fc4eMEjrIQWZevSNAUlIssRXgqb7pxhaqh/eFnDeeaqy+UnrRh+XHB/a/vl+1UUi
- X729yjNBwLqx85g==
+ bh=s4GmiYw1CIBjYPKbhAiBryIM3tRNuADZgfsCtB2wvyw=; 
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkORvlAx2Ql4rAPPHfB7Py0/t9lkScNMLAql6
+ Si+nZ/t9a6JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDkQAKCRCEYUX6QCjc
+ 8SwMD/0Ro1dz/OlUOWP4684CjEry0yjI5sa8B0PPKIu9W+rC9KUAcIachMk6kbkVqFUam/UDo3J
+ 5d8qWVf9YzUoO780V4PasM3tFi9Hn6A4B2qiqXvFoiQ6FP8jzALYAGIzkuyoqpBUQlKt5GPJ8oa
+ rg1K/UMq+uAp/AmErdeNAkouRmSS+akCQhVLkjbLzlE6Coe+LHmUeqRgeYFK0qL3TYHxeWbLFhH
+ O1O4K5ZBbPXvouDrRq8bGkM9M03uue04WoPXlXPDvrRSWBCBgRS1AKQkzntHnys71/qob5CaHuQ
+ 1fdmGrpCqT7RBpClBr++HPLnVN/lkpUKF9Lr9oxlGdXkCMZx9OCJxAjzU5HwtKN4Ozkx257XBw0
+ rBJpixcdSP6wFC+7h/I30Bl+SkgPdZb22VPRTyYnUE4KIY4cKZgPaj+raqNK/WmatPt4WDsfhni
+ gYWTLn+Y7GRvJRisdgq+AFLNJJUF2yC0Bu3n2T7gdU4atqeTri3xzO2JswthicXU3onuMoE1i33
+ D2Yo0YPXU55oxIShepuNlMUlKzfGA512a2NMW1K4VUUHDwqGwepXcEl2WzjqevaTR0uWoa6C5w4
+ t1xWyJRYn/QPThZ5QxvkHFF6aLsEfaiGxpUN+cs+BTH4Y5WVvENFMmI1U5ATF6bJBnrhgl2IG5S
+ 0igJBxQJtrIyg6A==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -87,47 +87,74 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TC358762 can act as an SPI master with two CS for controlling DPI
-slave devices. Add a spi subnode for that.
-Add a property to describe number of DSI data lanes. If two lanes
-are used, an external clock is required.
-
-There is the LPTXTIMECNT register which needs to be set to a non-standard
-value on Epson Moverio BT-200, add a property for it. I know nothing about
-it besides the required value.
+The Epson Moverio BT200 has two DPI panels with SPI control
+input in its glasses. The chip is unknown and not feasible to
+non-destructively find out more, so just add a more generic
+compatible.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../bindings/display/bridge/toshiba,tc358762.yaml        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/toshiba,tc358762.yaml b/Documentation/devicetree/bindings/display/bridge/toshiba,tc358762.yaml
-index 6c1de0b217228..56a54aca00f42 100644
---- a/Documentation/devicetree/bindings/display/bridge/toshiba,tc358762.yaml
-+++ b/Documentation/devicetree/bindings/display/bridge/toshiba,tc358762.yaml
-@@ -44,6 +44,22 @@ properties:
-     required:
-       - port@1
- 
-+  spi:
-+    $ref: /schemas/spi/spi-controller.yaml#
-+    unevaluatedProperties: false
+diff --git a/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml b/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml
+new file mode 100644
+index 0000000000000..18d85001f8d55
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/epson,panel-bt200.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+  dsi-lanes:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [1, 2]
++title: Panels of the Epson Moverio BT-200 head unit
 +
-+  toshiba,lptxtimecnt:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Register value for LPTXTIMECNT
++maintainers:
++  - Andreas Kemnade <andreas@kemnade.info>
 +
-+  clocks:
-+    maxItems: 1
++allOf:
++  - $ref: panel-common.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
 +
- required:
-   - compatible
-   - reg
++properties:
++  compatible:
++    const: epson,panel-bt200
++
++  reg:
++    const: 0
++
++  nvmem-cells:
++    items:
++      - description: calibrated display init data
++
++required:
++  - compatible
++  - port
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel: panel@0 {
++            compatible = "epson,panel-bt200";
++            reg = <0>;
++
++            port {
++                lcd_in: endpoint {
++                    remote-endpoint = <&dpi_out>;
++                };
++            };
++        };
++    };
++
++...
 
 -- 
 2.47.3
