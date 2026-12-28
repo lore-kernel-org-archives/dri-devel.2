@@ -2,62 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0974606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPYOs+1r
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA85606A686
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:34 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19CBC10F4F0;
-	Tue, 29 Dec 2026 10:25:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0D7D10F4D1
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:23:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539826; x=1830075826;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=SXkoS2AUjPrHW36yVa0Gf1iVXb6+vIVRnjaf26Pct3E=;
- b=nPYOs+1rChDip0/daP5c4chu1Z2Dai5Y7RQXH13q4S5KCZ7XNJbf8zoW
- nRHvWpt42oogV9P7GOBQ568y6OkjKpY6aXSkDP/dbi8xE9EQGw/Saw1g1
- RkO0cfz2GjxIFTWn2718uTSJ6q4gvclFAPCPcV5bEXHUdmUbHGZNoe5HS
- kB9+RjIpob7udKVkr7oS7YQpKd9nAkUgUGoekYWQZpH+I96wxUKiQ/lyT
- pfTBsk7yRFsPjkrBLB4YDDMQ8VcZD65Brtw1GFcdkYwWWXMDRuKNA6Kqg
- /8rdG5u+H/xkMRgSqbVsaNpM6VpsB2+u+8UWui7VzMeTG1iauU/uau/7/ A==;
-X-CSE-ConnectionGUID: nvQz8qHqTFKcP/udPFQmwA==
-X-CSE-MsgGUID: sFYtsxEiQZObiJhQTCZrtw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7430788"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7430788"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:23:46 -0800
-X-CSE-ConnectionGUID: UuuclP2UTRuk62o2X2h+ig==
-X-CSE-MsgGUID: CdK9Z565SsC5kwyUuhrLQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="17092596"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.230])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:23:43 -0800
-Date: Tue, 29 Dec 2026 12:23:41 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nikita Rusakov <nrusakov079@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: drop unused argument from
- FBTFT_SPI_DRIVER()
-Message-ID: <azOKLU4mbMNXglNx@ashevche-desk.local>
-References: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82A9A10F4EA;
+	Tue, 29 Dec 2026 10:25:28 +0000 (UTC)
+Received: from avoton.xop.fr (avoton.xop.fr [51.159.23.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEDC10E5A4;
+ Mon, 28 Dec 2026 13:34:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=benjamin.gaillard.name; s=2017-08-15; t=1798464391;
+ bh=0DRU8rVewY45YDaT26a8zvZoVv6MmAUyUtnDIkHzAj0=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=QctU4vciaw/BupszfiKr9pto3gYA1z21Vq03oC/Rnc8h5YTJIaXD2knJUnAXqBizp
+ /Mh22JoxF1Vf7VN5XC4NB3/SFACRMedstLCiUY2Gbp6BGuIeLRo0zi+140Oxyf9969
+ hy3C9tcTeYj3233VOXXh+xpuVFPN1AGMVbP6XvGg+s3aYqYJ5AJw/f5bvpA6rx4g0i
+ vat+rvQ7JtGyqWA3+HQLhwjS/qhhWxvG18KmhKIToPNPkHoWAjt9vfSq29zwgprjpI
+ hQrHKE6a4XNBelA9sQZ0x3SHyMsMe/UiHbMxhdVNkrbWf49CV4QJacLWfnDHtV7G64
+ XVITBU5uOzefQ==
+Received: by avoton.xop.fr (Postfix) id AA0B18D84C;
+ Mon, 28 Dec 2026 14:26:31 +0100 (CET)
+From: Benjamin Gaillard <git@benjamin.gaillard.name>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Cc: dparravicini@gmail.com, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
+ Benjamin Gaillard <git@benjamin.gaillard.name>
+Subject: [PATCH v2 2/2] drm/nouveau: probe the DP output first on DisplayPort
+ connectors
+Date: Mon, 28 Dec 2026 14:25:42 +0100
+Message-ID: <20261228132542.13871-3-git@benjamin.gaillard.name>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261228132542.13871-1-git@benjamin.gaillard.name>
+References: <20261228132542.13871-1-git@benjamin.gaillard.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: clamav-milter 1.4.6 at avoton
+X-Virus-Status: Clean
+X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,27 +52,80 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 27, 2026 at 07:02:06PM +0500, Nikita Rusakov wrote:
-> The _compatible argument of the FBTFT_SPI_DRIVER() macro is never
-> referenced in its body, because the OF device ID table is defined
-> separately by FBTFT_DT_TABLE() in both callers.
-> 
-> Remove the unused parameter from the macro definition and its two
-> call sites (FBTFT_REGISTER_DRIVER() and FBTFT_REGISTER_SPI_DRIVER())
-> to simplify the interface and resolve the checkpatch.pl warning about
-> an unused macro argument.
+From: Daniele Parravicini <dparravicini@gmail.com>
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+nouveau_connector_ddc_detect() walks the encoders attached to a connector
+in list order. Dual-mode DisplayPort connectors have both a TMDS and a DP
+output, which share the same HPD line, and the TMDS one can come first.
 
+Since commit a69eeb37f90d ("drm/nouveau/disp: add output detect method"),
+an asserted HPD is enough for the TMDS output to be selected. A native
+DisplayPort sink is then taken for a DVI/HDMI one, its EDID can't be read
+over DDC, and the connector is reported as disconnected.
+
+Only the DP output can tell whether the sink really speaks DisplayPort, so
+ask it first, and fall back to the other outputs if there's no response
+over AUX, eg. with a passive DVI or HDMI adapter.
+
+Fixes: a69eeb37f90d ("drm/nouveau/disp: add output detect method")
+Cc: stable@vger.kernel.org
+Link: https://lore.freedesktop.org/CA+eWHqcvKvBoW=piGbbRLOMQi99Hsd_Qo3Ge+BGAMQ1ucOg03w@mail.gmail.com/
+Signed-off-by: Daniele Parravicini <dparravicini@gmail.com>
+[Benjamin Gaillard: probe the DP output only once, drop the connector type
+ checks, reword comment and commit message]
+Signed-off-by: Benjamin Gaillard <git@benjamin.gaillard.name>
+---
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 22 ++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29f..b85238b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -418,6 +418,19 @@ nouveau_connector_ddc_detect(struct drm_connector *connector)
+ 	int ret;
+ 	bool switcheroo_ddc = false;
+ 
++	/* Dual-mode DP connectors share HPD between their TMDS and DP outputs,
++	 * so HPD alone can't tell them apart.  Try DP first, and fall back to
++	 * the others if there's no response over AUX.
++	 */
++	nv_encoder = find_encoder(connector, DCB_OUTPUT_DP);
++	if (nv_encoder && nvif_object_constructed(&nv_encoder->outp.object)) {
++		ret = nouveau_dp_detect(conn, nv_encoder);
++		if (ret == NOUVEAU_DP_MST)
++			return NULL;
++		if (ret == NOUVEAU_DP_SST)
++			return nv_encoder;
++	}
++
+ 	drm_connector_for_each_possible_encoder(connector, encoder) {
+ 		nv_encoder = nouveau_encoder(encoder);
+ 
+@@ -425,13 +438,8 @@ nouveau_connector_ddc_detect(struct drm_connector *connector)
+ 			enum nvif_outp_detect_status status;
+ 
+ 			if (nv_encoder->dcb->type == DCB_OUTPUT_DP) {
+-				ret = nouveau_dp_detect(conn, nv_encoder);
+-				if (ret == NOUVEAU_DP_MST)
+-					return NULL;
+-				if (ret != NOUVEAU_DP_SST)
+-					continue;
+-
+-				return nv_encoder;
++				/* Already handled above. */
++				continue;
+ 			} else {
+ 				status = nvif_outp_detect(&nv_encoder->outp);
+ 				switch (status) {
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.47.3
 
