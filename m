@@ -2,93 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DD0606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CAC606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j5m2Bm7k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SISk2ITZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1536310F02B;
-	Mon, 28 Dec 2026 17:34:08 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E401510F02B
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:34:01 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bc2a925194so44906575e9.3
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 09:34:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798479240; x=1799084040; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=fK41tN3PDNzwT5DXPd43LC8J/F9QKOvgqF2OSGE1yfY=;
- b=j5m2Bm7kWKGrNfPPC/yGE7T20cuVC8d/tcIKBdeseTW8f+zqirkp9HfgHnJDyTQSTy
- iN9QOiDRoPxADaSjLidrCwnksJXrw1+Nyq03DiLukoMENaXMG74zNX7OARpqdUw4ioz0
- eBPm9BZFuvp6ZsOx5OJ8i1czZqxkJWmSIqWLFg43sWgTZ6wjtMrutg5vsfEM0Hx6Nj2z
- q+o9lpjaZJbLLlD8n8WOtPHDw4C9kQIG51oOINhI1NC/+0oNm3CAnYCryuErSVwf4A2z
- WIqB716EddHiBwgw8ocAbq+PKbjPeo23N4zcsjrKUAoAeOVp3293GUOvmF++tUS1mSIj
- 939w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798479240; x=1799084040;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=fK41tN3PDNzwT5DXPd43LC8J/F9QKOvgqF2OSGE1yfY=;
- b=wjFeHrok0eEoZWQxlputB+Edjh78k4Kj6T2bNs6tP4oJcFOPAGtAzxke8reYiZpiZG
- DOr07oC1SkAIUXkibviP2kkzh9a7G14l2ulFxSudjPIBguqgrUNqvQSwkln8DcidSE3A
- WfF15xtCV/92WerCuOvgvCMbvyvbvhHAuifLkqG9b/QDNVivxAd3FI5PFWZpJrUAYvXz
- 56qofIzevCIKpIhDWFQUuNOu+DYqIsc7gRYiy/1Ols2LCo/KKIoq0uis72O7yXE+y0DZ
- 6Ei+VtDZyEO5vl0A74NVzhzVLiX171+TRrD8HFJfwBOCehkML8yULOlbteqNKYKdd1yB
- 73fw==
-X-Forwarded-Encrypted: i=1;
- AL+hErG7tPD8I1MpzFWNziZYnOXy50mWXzKHF09hP64vjEJZego5RAY8ioxE98AelKTSYIHzjyuvD32kQuQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHmmNoDQQC5C4/0F7uF5bdKmsbRDCxXFx9iDdvwSR4/FZViiSfo
- V6dyvQ7RAvonxotlM4qy0KovHdC0TWtkK2ebVmHef71vCiGg6oRfgcou
-X-Gm-Gg: AZFdTZeyn8B8PRSniIktFthefyBk81scOVg9FGmBg7ftdcmcu+FtpJyMkasnnOMt2Q1
- MeEiNaPHwhdJ5UeeBNYwvJTEdEjRpVbgOuoq547dXA/uHk2Zr+rJlrY6cOU/6pYGYBBaoT/Wiz9
- zeBooUwwS/lHiP7eBTs9pX4z+B2xW5dlaVHGKkE2PzCDdACMmdJ4psjcwP7LbGN+YpT1YcOictJ
- IHR6Md0MaSRHVG6yivcw6reVhueq6hE8I+t4Go82Iv1WF/rrKeHsasKocXlYYaZ0mQjQYNU2aYl
- iC1FnnBOUuM6tlL+gd3vW8wPrrP53HNqBQ1AjZ4bwGWMNVFx02D0CqAlQwiX71FeTtD+/r2IXoK
- 7QUR2epJRh8SdaLxO/JBCXzLbQtQQ8foA58zevzJAv8qhg45Vg+gshDhEX/WsGFs5/mjPUICSRg
- F9rmX+IS7qPXGtjWAQm9j4eRfJTSh21qBzqk3SecDCojzJ1PhS4ZakTVEIeDINUjkfQaC9c2Ato
- PkSFSib8mYFmxQ/0DWWBCf6F1XJY8m5Lv85+pne/aqiwH41PBVo0/72/3WqKEN6Izzn7rvy6805
- vNkuVVEj5On3qhbpdFqOOxQnRA4MQVjxnoV8N1g8OCjmIomumye03F2uPYyyGBe3WA+8BOvl1o4
- VLOSn0DAJJG5ijGzO5DxSsMrsgrT0xf7efLj6H4oyDzGAkK/bkcn5gnd9Uf5rm/Ct63AgmGmrvE
- eGUzULvq5IUJS7xIdwoHx0mNpR
-X-Received: by 2002:a05:600c:6287:b0:4bd:9759:e14 with SMTP id
- 5b1f17b1804b1-4bdcf85c5cdmr328887835e9.4.1798479239928; 
- Mon, 28 Dec 2026 09:33:59 -0800 (PST)
-Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::1031])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb95c42e5sm524457655e9.10.2026.12.28.09.33.58
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 09:33:59 -0800 (PST)
-From: Luka Panio <lukapanio@gmail.com>
-To: andreas@kemnade.info,
-	Lee Jones <lee@kernel.org>
-Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
- junjie.cao@linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Date: Mon, 28 Dec 2026 18:33:55 +0100
-Message-ID: <20261228173355.56119-1-lukapanio@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216153239.4107a2ef@kemnade.info>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
- <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
- <179681574315.43862.5332645907446183833@kernel.org>
- <20261216153239.4107a2ef@kemnade.info>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2033810F043;
+	Mon, 28 Dec 2026 17:37:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61F6410E444;
+ Mon, 28 Dec 2026 17:37:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 7CF80601CF;
+ Mon, 28 Dec 2026 17:37:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047DF1F000D9;
+ Mon, 28 Dec 2026 17:37:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798479421;
+ bh=XlZ6ozygeOTomCCNJLMCBhA7BCfHAgO0DyAf7tNHVA0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=SISk2ITZcf5ZHhM+FT2t2XcoMp3cuq/vGqveQDObrKnmNehEJmoyWUVkw3qN9z3Yf
+ eETp0FJ7ZZ+Efwdzn9uJX9iuLQ7B4TaJoH41hP0+egzSETTdU3jP+r3bFZ+ajEj03/
+ 4Ib/NHW5vmau1g1G6qGsZurgiqutk9lhUVUK+0RgP63xWlOoean7fqIu5qxOBgSkGu
+ ky3VPF/7FAGZf6wUy/y70QjRY/9yJqSeJbGSR0WCKI/04L4lAQ3GQtDBfWZ4+BkgmM
+ 5ggOjx+jXCflaZv++LuOnuoaCLp1sPvXhklF1IQcOhWSNZN/VD1Vjgft9S4FQ2HkKh
+ pwWUpWgYjd3PA==
+Message-ID: <sashiko-outbox-290675@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 12/13] drm/bridge: add PS8622 connector luminance
+ support
+To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261228-superm1-backlight-property-v13-12-ad85c77ae277@kernel.org>
+References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
+ <20261228-superm1-backlight-property-v13-12-ad85c77ae277@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 17:37:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,41 +52,170 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 15:32:39 +0100, Andreas Kemnade wrote:
-> hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
-> end mess up with the parallel submission of two drivers for the same chip?
->
-> In general before doing anything else, do your review comments indicate that
-> you are fine with having two separate drivers for AW99703/6? Looking at the
-> diffstat for adding AW99703 support to the AW99706 deos not look like much
-> similarity.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/bridge: ps8622_probe() drops backlight on
+  non-bridge-connector pipelines
+- [Medium] drm/bridge: ps8622_pre_enable() truncates foreign
+  conn_state->luminance
+- [Medium] drm/bridge: UAF of ps8622->client in ps8622_set_luminance()
+  after remove
+--
 
-Some context for Lee, since the two series were never linked on this
-thread: I posted a separate AW99703 driver in October [1], and Daniel
-asked for it to be folded into aw99706 instead [2]. The result is v2 of
-"backlight: aw99706: Add Awinic AW99703 support" [3], which Andreas
-tested on the Kobo Clara 2e and gave his Tested-by for. Both series add
-the same compatible and the same awinic,aw99703.yaml.
+commit ed204b2eced5fff720fd8916185d5f5adcca3619
+Author: Mario Limonciello <mario.limonciello@amd.com>
 
-Andreas is right that the register maps indeed have little in common, which is
-why most of the AW99703 part is per-chip data. What the two chips share
-is the rest: probe, HWEN and supply handling, DT parsing, the brightness
-write and the enable logic, and the fixes that go with them (the chip ID
-read before HWEN, the initial state fix Andreas sent).
+drm/bridge: add PS8622 connector luminance support
 
-Lee, Daniel: please tell which way  you want it, and Andreas and I will settle on one series.
+This commit exposes PS8622 internal PWM brightness through bridge luminance
+operations when CONFIG_DRM_LUMINANCE is enabled, falling back to the
+backlight class device otherwise.
 
-[1] https://lore.kernel.org/all/20261016162912.64581-1-lukapanio@gmail.com/
-[2] https://lore.kernel.org/all/atX2Sf4GJNFYq2ZY@aspen.lan/
-[3] https://lore.kernel.org/all/20261205005118.884885-1-lukapanio@gmail.com/
+> diff --git a/drivers/gpu/drm/bridge/parade-ps8622.c b/drivers/gpu/drm/bri=
+dge/parade-ps8622.c
+> index 3a2ec482037df..02ef66c9044f6 100644
+> --- a/drivers/gpu/drm/bridge/parade-ps8622.c
+> +++ b/drivers/gpu/drm/bridge/parade-ps8622.c
 
-Thanks,
-Luka
+[ ... ]
+
+> @@ -332,6 +336,20 @@ static int ps8622_backlight_update(struct backlight_=
+device *bl)
+>  	return ret;
+>  }
+> =20
+> +static void ps8622_set_luminance(struct drm_bridge *bridge,
+> +				 unsigned int luminance)
+> +{
+> +	struct ps8622_bridge *ps8622 =3D bridge_to_ps8622(bridge);
+> +
+> +	ps8622->brightness =3D luminance;
+> +
+> +	/* Applied by ps8622_send_config() on the next pre_enable */
+> +	if (!ps8622->enabled)
+> +		return;
+> +
+> +	ps8622_set(ps8622->client, 0x01, 0xa7, luminance);
+> +}
+
+[Severity: Medium]
+Can ps8622_set_luminance() dereference a freed ps8622->client after
+ps8622_remove()?
+
+With CONFIG_DRM_LUMINANCE enabled, ps8622->bl is NULL so ps8622_remove() no
+longer stops brightness callbacks via backlight_device_unregister().
+Instead, drm_bridge_connector_init() holds a reference to ps8622->bridge in
+bridge_connector->bridge_luminance.
+
+Because ps8622_remove() only calls drm_bridge_remove() without
+drm_bridge_unplug(), ps8622->bridge lingers after i2c_client_dev_release()
+frees ps8622->client.  A later drm_bridge_connector_set_luminance() call
+then passes the dangling pointer to ps8622_set(), causing a use-after-free.
+
+Guarding ps8622_set_luminance() with drm_bridge_enter()/drm_bridge_exit()
+and calling drm_bridge_unplug() in ps8622_remove() would fence off I2C
+access after removal.
+
+[ ... ]
+
+> @@ -340,11 +358,22 @@ static void ps8622_pre_enable(struct drm_bridge *br=
+idge,
+>  			      struct drm_atomic_commit *commit)
+>  {
+>  	struct ps8622_bridge *ps8622 =3D bridge_to_ps8622(bridge);
+> +	struct drm_connector *connector;
+>  	int ret;
+> =20
+>  	if (ps8622->enabled)
+>  		return;
+> =20
+> +	/* Program the committed luminance from ps8622_send_config() */
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(commit, bridge->=
+encoder);
+> +	if (connector && connector->luminance_property) {
+> +		const struct drm_connector_state *conn_state =3D
+> +			drm_atomic_get_new_connector_state(commit, connector);
+> +
+> +		if (conn_state)
+> +			ps8622->brightness =3D conn_state->luminance;
+> +	}
+
+[Severity: Medium]
+Can this truncate a foreign conn_state->luminance value into
+ps8622->brightness?
+
+This copies unsigned int conn_state->luminance into u8 ps8622->brightness
+without checking whether PS8622 owns connector->luminance_property or
+clamping to PS8622_MAX_BRIGHTNESS.
+
+If a downstream panel or bridge owns the property with a range above 255
+(such as via drm_panel_attach_luminance_property()), values like 256 or
+1024 wrap to 0 and cause ps8622_send_config() to program 0% PWM
+brightness.
+
+[ ... ]
+
+> @@ -502,18 +532,28 @@ static int ps8622_probe(struct i2c_client *client)
+>  		ps8622->lane_count =3D ps8622->max_lane_count;
+>  	}
+> =20
+> -	if (!of_property_read_bool(dev->of_node, "use-external-pwm")) {
+> -		ps8622->bl =3D backlight_device_register("ps8622-backlight",
+> -				dev, ps8622, &ps8622_backlight_ops,
+> -				NULL);
+> -		if (IS_ERR(ps8622->bl)) {
+> -			DRM_ERROR("failed to register backlight\n");
+> -			ret =3D PTR_ERR(ps8622->bl);
+> -			ps8622->bl =3D NULL;
+> -			return ret;
+> +	ps8622->brightness =3D PS8622_MAX_BRIGHTNESS;
+> +	ps8622->internal_pwm =3D !of_property_read_bool(dev->of_node,
+> +						      "use-external-pwm");
+> +	if (ps8622->internal_pwm) {
+> +		if (IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
+> +			ps8622->bridge.ops |=3D DRM_BRIDGE_OP_LUMINANCE;
+> +			ps8622->bridge.luminance_max =3D PS8622_MAX_BRIGHTNESS;
+> +			ps8622->bridge.luminance =3D ps8622->brightness;
+> +		} else {
+> +			ps8622->bl =3D backlight_device_register("ps8622-backlight",
+> +							       dev, ps8622,
+> +							       &ps8622_backlight_ops,
+> +							       NULL);
+> +			if (IS_ERR(ps8622->bl)) {
+> +				DRM_ERROR("failed to register backlight\n");
+> +				ret =3D PTR_ERR(ps8622->bl);
+> +				ps8622->bl =3D NULL;
+> +				return ret;
+> +			}
+> +			ps8622->bl->props.max_brightness =3D PS8622_MAX_BRIGHTNESS;
+> +			ps8622->bl->props.brightness =3D ps8622->brightness;
+>  		}
+> -		ps8622->bl->props.max_brightness =3D PS8622_MAX_BRIGHTNESS;
+> -		ps8622->bl->props.brightness =3D PS8622_MAX_BRIGHTNESS;
+>  	}
+
+[Severity: Medium]
+Does skipping backlight_device_register() at probe time drop brightness
+control on pipelines that do not use drm_bridge_connector_init()?
+
+drm_bridge_connector_init() is the only consumer of DRM_BRIDGE_OP_LUMINANCE,
+but ps8622_attach() still accepts attachment without
+DRM_BRIDGE_ATTACH_NO_CONNECTOR and delegates connector creation to
+panel_bridge_attach(), which ignores upstream bridge luminance ops.
+
+On such pipelines with CONFIG_DRM_LUMINANCE enabled and internal PWM,
+neither a luminance connector property nor a ps8622-backlight device is
+registered, leaving brightness stuck at PS8622_MAX_BRIGHTNESS.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
+cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D12
