@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3994606A6A0
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B76606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMPOCUQH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAni5QH1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 345E010EF15;
-	Mon, 28 Dec 2026 17:04:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A1DB610E757;
+	Mon, 28 Dec 2026 17:06:49 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E9C410EF15
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:04:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E014310E757
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:06:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2ABB742F78;
- Mon, 28 Dec 2026 17:04:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFA301F000D9;
- Mon, 28 Dec 2026 17:04:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9CBC942A55;
+ Mon, 28 Dec 2026 17:06:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9121F000D9;
+ Mon, 28 Dec 2026 17:06:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798477448;
- bh=Bj+MT8BbtKsfFDnaD7gPtzZbuT6nPASaB48aYWHpMiU=;
+ s=k20260515; t=1798477602;
+ bh=zqRO6WDkeVFdE7dbfPzowVm15b42baE4yh5lgraIvPU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BMPOCUQH65UkBm9HE019W/3z/j2nRSoXtyBpHHdZbc3cYwUVh1pQZedGx4jA5LUOu
- SwJMKn+ZeuoKxbT9uEMRmX1tmdt1BaYl8VHfVZMAbDB+Z2D13BPWtLSHMoWw+zpnP5
- OkUSW6dy4cpg/KktNe47y8cDCgYlfTPbvig/PlglXiW8abWKYiZfMZ2tR3apHiLBdB
- YPTbM5gJ27mQHUU67+LNs6fP2DFm8TSP85IQO5MwS4WgJ39X+J4/QRG94/c7SURLz2
- S4hcJ2rWpkJekqi2RW/tJ++lT5MJEyoemuqDUfbSPtfjbH3WtQPcj4LWtu1QA7pjKD
- CajI+2yRKODPg==
-Message-ID: <sashiko-outbox-290647@kernel.org>
+ b=bAni5QH1HL9SwkKg5Bp8+wclFJcUyX8yKQBVrxwj20MmMALlYQG1Oj2z+fCidbrhe
+ AIjY+7FQ+Xm04/WMg2YYorVj5prhuJBqc3D9IJ61dZHMYPftgaaNn+kTD/wl5BE9GV
+ IgIhPIOfoMpVsI90Z24EtmNGNwA1Ge9v/ZiqUCGiJD1TGiHFLN4I6D8Xaq1z0xSDhD
+ 3myanHTpgrjo9ldz5Ojak6DQaPnvamu3gx7TPM2fJNgr2gQ3YpRRAk17DL5V7QZ40B
+ acSLsaqObkipJ8yOZO+Mu0fPhiuU+6Uma7OpQ5+P/xnYrdDv5aY+MMwNxqi+wiVFwp
+ TF7DUJ7UGlfGQ==
+Message-ID: <sashiko-outbox-290649@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] drm/fl2000: Add ITE IT66121 HDMI transmitter
- support
+Subject: Re: [PATCH v4 4/4] drm/fl2000: Add KMS display pipeline
 To: "Angel Gabriel Crispin Valdivia" <angelcrispinvaldivia@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-fl2000-upstream-v4-2-57ea7be1f93f@gmail.com>
+In-Reply-To: <20261228-fl2000-upstream-v4-4-57ea7be1f93f@gmail.com>
 References: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
- <20261228-fl2000-upstream-v4-2-57ea7be1f93f@gmail.com>
+ <20261228-fl2000-upstream-v4-4-57ea7be1f93f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:04:07 +0000
+Date: Mon, 28 Dec 2026 17:06:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,147 +59,263 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] drm/fl2000: NULL regmap_bus bypasses IT66121 bank paging
-- [Medium] drm/fl2000: priv->client UAF via regmap debugfs on teardown
-- [Low] drm/fl2000: duplicate IT66121 bridge driver instead of reusing
-  ite-it66121
-- [Low] drm/fl2000: stale devres comment in it66121_i2c_init()
+- [High] drm/fl2000: fl2000_drm_destroy() poll teardown races with
+  connector probes
+- [High] drm/fl2000: unaligned fb->offsets[0] causes WC OOB read on
+  plane update
+- [Medium] drm/fl2000: fl2000_drm_create() ignores initial state
+  allocation failure
+- [Medium] drm/fl2000: fl2000_drm_reset_crtc() skips mode reprogramming
+  on resume
+- [Medium] drm/fl2000: fl2000_mode_check() accepts unsupported interlace
+  and 3D modes
+- [Medium] drm/fl2000: unclamped loop in fl2000_pll_get_divisor() stalls
+  on low clocks
+- [Medium] drm/fl2000: ABA race with force_connect in
+  fl2000_intr_monitor_connected()
 --
 
-commit 1016c9594c51a2500376137894eba506586112f7
+commit 29d8e0e3727068a0f001cd31dd4f2eddad1290d1
 Author: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 
-drm/fl2000: Add ITE IT66121 HDMI transmitter support
+drm/fl2000: Add KMS display pipeline
 
-This commit probes the ITE IT66121 HDMI transmitter on the FL2000 I2C bus
-and registers it as a DRM bridge with detect, EDID read, and atomic mode
-programming support.
+This commit adds the DRM/KMS display pipeline for the Fresco Logic FL2000
+USB display driver, including the primary plane, CRTC, HDMI bridge and VGA
+outputs, interrupt handling, and suspend/resume support.
 
-> diff --git a/drivers/gpu/drm/fl2000/fl2000_it66121.c b/drivers/gpu/drm/fl=
-2000/fl2000_it66121.c
+> diff --git a/drivers/gpu/drm/fl2000/fl2000_drm.c b/drivers/gpu/drm/fl2000=
+/fl2000_drm.c
 > new file mode 100644
-> index 0000000000000..e6ba4934125a5
+> index 0000000000000..4830406d21786
 > --- /dev/null
-> +++ b/drivers/gpu/drm/fl2000/fl2000_it66121.c
+> +++ b/drivers/gpu/drm/fl2000/fl2000_drm.c
 
 [ ... ]
 
-> +static int it66121_regs_init(struct it66121_priv *priv, struct device *d=
-ev)
+> +static u32 fl2000_pll_get_divisor(u64 clock_mil, u32 clock_hz, u32 vco_c=
+lk, u64 *min_ppm_err)
 > +{
-> +	priv->regmap =3D devm_regmap_init(dev, NULL, priv, &it66121_regmap_conf=
-ig);
-> +	if (IS_ERR(priv->regmap))
-> +		return PTR_ERR(priv->regmap);
+> +	u32 ideal =3D vco_clk / clock_hz;
+> +	u32 below =3D ideal, above =3D ideal + 1;
+> +	u32 best_divisor =3D 0;
+> +
+> +	while (below >=3D 2 && !fl2000_pll_divisor_valid(below))
+> +		below--;
+
+[Severity: Medium]
+Can this loop stall the CPU when userspace passes a very low pixel clock?
+
+fl2000_mode_check() enforces no lower clock bound, so a 1 kHz mode from
+userspace (the minimum drm_mode_validate_basic() allows) drives ideal up to
+1,000,000 across all 210 VCO frequencies in fl2000_pll_calc().  Because
+below is not clamped to 128, a single mode validation call executes ~91
+million loop iterations while holding DRM modeset locks.  Clamping below to
+min(ideal, 128U) (or rejecting clocks below the PLL minimum in
+fl2000_mode_check()) avoids the stall.
+
+[ ... ]
+
+> +static enum drm_mode_status fl2000_mode_check(const struct drm_display_m=
+ode *mode,
+> +					      struct fl2000_pll *pll, u32 *clock, u64 max_ppm)
+> +{
+> +	/*
+> +	 * The core checks only the modes it probes against mode_config's limit=
+s. A mode set by
+> +	 * userspace gets here as it is, and the stream sizes its buffers from =
+it: a mode the
+> +	 * primary plane does not even cover could make that size overflow.
+> +	 */
+> +	if (mode->hdisplay > FL2000_MAX_WIDTH || mode->htotal > FL2000_MAX_HTOT=
+AL)
+> +		return MODE_BAD_HVALUE;
+
+[Severity: Medium]
+Should fl2000_mode_check() reject interlaced, doublescan, and 3D stereo
+modes?
+
+Connector flags only filter probed modes, not custom modes supplied by
+userspace.  fl2000_set_timings() only handles progressive timings, and for a
+3D stereo mode such as DRM_MODE_FLAG_3D_FRAME_PACKING,
+drm_atomic_helper_check_plane_state() requires a doubled plane height while
+fl2000_crtc_mode_set_nofb() sizes the stream from undoubled mode->vdisplay,
+causing fl2000_stream_compress() to silently drop every frame update.
+
+[ ... ]
+
+> +		drm_atomic_for_each_plane_damage(&iter, &damage) {
+> +			fl2000_stream_compress(fdev->stream, &shadow_plane_state->data[0],
+> +					       drm_gem_is_imported(fb->obj[0]), fb->pitches[0],
+> +					       &src, &damage);
+> +			damage_px +=3D drm_rect_width(&damage) * drm_rect_height(&damage);
+> +		}
 
 [Severity: High]
-Does passing a NULL regmap_bus here bypass bank paging in
-it66121_regmap_banks?
+Can an unaligned fb->offsets[0] on an imported dma-buf trigger an
+out-of-bounds read in fl2000_read_span()?
 
-When bus is NULL and config->read/write are unset, __regmap_init() installs
-config->reg_read and config->reg_write directly:
+drm_gem_fb_vmap() advances shadow_plane_state->data[0] by fb->offsets[0],
+which is not required to be 16-byte or page aligned:
 
-drivers/base/regmap/regmap.c:__regmap_init() {
-    ...
-	} else if (!bus) {
-		map->reg_read  =3D config->reg_read;
-		map->reg_write =3D config->reg_write;
-		map->reg_update_bits =3D config->reg_update_bits;
+drivers/gpu/drm/fl2000/fl2000_streaming.c:fl2000_read_span() {
+	...
+	addr =3D src.is_iomem ? (__force uintptr_t)src.vaddr_iomem : (uintptr_t)sr=
+c.vaddr;
+	skew =3D (addr + offset) & 15;
+	if (skew > offset)
+		skew =3D 0;
 
-		map->defer_caching =3D false;
-		goto skip_format_initialization;
-    ...
+	iosys_map_incr(&src, offset - skew);
+	drm_memcpy_from_wc(&dst, &src, ALIGN(len + skew, 16));
+	...
 }
 
-Because _regmap_select_page() only runs in bus-backed helpers,
-it66121_write_avi_infoframe() never selects Bank 1 for 0x158-0x165.
-i2c_smbus_write_byte_data() truncates them to 0x58-0x65, overwriting
-Bank 0 clock, PLL, and AFE registers and leaving Bank 1 unprogrammed.
-
-Passing a static const struct regmap_bus with .reg_read and .reg_write
-to devm_regmap_init() routes accesses through the paged bus helpers.
-
-[ ... ]
-
-> +static struct i2c_client *it66121_i2c_init(struct i2c_adapter *adapter)
-> +{
-> +	/*
-> +	 * Not "it66121": that name would make the ite-it66121 driver, if built,
-> +	 * try to bind this client and release our devres when its probe fails.
-> +	 */
-> +	struct i2c_board_info board_info =3D { I2C_BOARD_INFO("fl2000-it66121",=
- 0) };
-
-[Severity: Low]
-Is this comment still accurate about releasing fl2000's devres?  In
-it66121_create(), all devm allocations are attached to adapter->dev.parent
-(the USB interface), not to client->dev, so a failed ite-it66121 probe on
-this client would not release them.
+For a 1-page imported BO with a 1x1 XRGB8888 framebuffer at offsets[0] =3D
+4092, offset is 0 so skew > offset clamps skew to 0 while ALIGN(4, 16)
+still reads 16 bytes from bo_vaddr + 4092, faulting past the end of the BO
+into the guard page while holding stream->shadow_lock and modeset locks.
+Passing &shadow_plane_state->map[0] with fb->offsets[0] folded into the
+offset (or not rounding len up when skew is clamped) avoids the overrun.
 
 [ ... ]
 
-> +void it66121_destroy(struct drm_bridge *bridge)
+> +void fl2000_drm_destroy(struct fl2000_device *fdev)
 > +{
-> +	struct it66121_priv *priv =3D container_of(bridge, struct it66121_priv,=
- bridge);
+> +	struct drm_device *drm =3D &fdev->drm;
 > +
-> +	drm_bridge_unplug(bridge);
+> +	/* No hotplug events for a node that is about to disappear */
+> +	fl2000_intr_quiesce(fdev->intr);
+> +	drm_kms_helper_poll_fini(drm);
 > +
-> +	/*
-> +	 * The regmap and the devm reference to the bridge go with the USB inte=
-rface, once it is
-> +	 * unbound: nothing reaches the chip after drm_bridge_unplug().
-> +	 */
-> +	i2c_unregister_device(priv->client);
+> +	/* Block userspace access and shut down the display pipeline */
+> +	drm_dev_unplug(drm);
+
+[Severity: High]
+Can a concurrent connector probe re-arm output_poll_work after
+drm_kms_helper_poll_fini() cancels it, leading to a use-after-free?
+
+drm_kms_helper_poll_fini() runs before drm_dev_unplug() without holding
+mode_config.mutex, and clears poll_running before poll_enabled:
+
+CPU0                              CPU1
+fl2000_drm_destroy()              drm_mode_getconnector()
+  drm_kms_helper_poll_fini()        drm_helper_probe_single_connector_modes=
+()
+    drm_kms_helper_poll_disable()
+      cancel_delayed_work_sync()
+      poll_running =3D false
+                                      if (poll_enabled)
+                                        drm_kms_helper_poll_enable()
+                                          mod_delayed_work(output_poll_work)
+    poll_enabled =3D false
+  drm_dev_unplug()
+... last DRM fd closes ...
+  drm_dev_release() -> kfree(fdev)
+                                  output_poll_work fires  <-- use-after-free
+
+Because fl2000_drm_create() uses unmanaged drm_kms_helper_poll_init(),
+nothing cancels output_poll_work again on final release.  Using
+drmm_kms_helper_poll_init() and calling only drm_kms_helper_poll_disable()
+on unplug guarantees output_poll_work is torn down once drm->ref hits zero.
+
+[ ... ]
+
+> +/* The outputs are on, but the chips lost the mode: set it again */
+> +static int fl2000_drm_reset_crtc(struct fl2000_device *fdev)
+> +{
+> +	struct drm_device *drm =3D &fdev->drm;
+> +	struct drm_modeset_acquire_ctx ctx;
+> +	int ret;
+> +
+> +	DRM_MODESET_LOCK_ALL_BEGIN(drm, ctx, 0, ret);
+> +	ret =3D drm_atomic_helper_reset_crtc(&fdev->crtc, &ctx);
+> +	DRM_MODESET_LOCK_ALL_END(drm, ctx, ret);
+> +
+> +	return ret;
 > +}
 
 [Severity: Medium]
-Can unregistering priv->client here cause a use-after-free if regmap
-debugfs is read concurrently during USB disconnect?
+Will drm_atomic_helper_reset_crtc() actually reprogram the FL2000 mode on
+the fallback resume path?
 
-CPU0                              CPU1
-fl2000_disconnect()               regmap_read_debugfs()
-  it66121_destroy()                 regmap_read()
-    drm_bridge_unplug()               it66121_reg_read()
-    i2c_unregister_device(client)
-      kfree(client)
-                                        i2c_smbus_read_byte_data(
-                                            priv->client, ...)
-                                            <-- use-after-free
-devres_release_all()
-  regmap_exit()
-    regmap_debugfs_exit()
-
-it66121_reg_read() does not call drm_bridge_enter(), so drm_bridge_unplug()
-does not block debugfs reads, and devres only tears down priv->regmap after
-fl2000_disconnect() returns.  The same window exists in it66121_create() if
-devm_regmap_field_alloc() fails after devm_regmap_init().
-
-Registering i2c_unregister_device() with devm_add_action_or_reset() before
-it66121_regs_init() would ensure regmap_exit() runs before client is freed.
+drm_atomic_helper_reset_crtc() sets only crtc_state->connectors_changed =3D
+true and leaves mode_changed false, so
+drm_atomic_helper_commit_crtc_set_mode() skips fl2000_crtc_mode_set_nofb().
+After fl2000_chip_setup() resets the chip in fl2000_drm_resume(),
+fl2000_program_mode() never runs before the CRTC and HDMI bridge are
+re-enabled, leaving the display without a programmed clock or timings until
+userspace triggers a new modeset.
 
 [ ... ]
 
-> +	priv->bridge.type =3D DRM_MODE_CONNECTOR_HDMIA;
-> +	priv->bridge.ops =3D DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID;
+> +	drm_mode_config_reset(drm);
+
+[Severity: Medium]
+Should this call drm_mode_config_create_initial_state(drm) and check its
+return value?
+
+drm_mode_config_reset() ignores -ENOMEM from the atomic_create_state
+callbacks, which would leave plane->state, crtc->state, or
+connector->state NULL while fl2000_drm_create() continues to register the
+device and run drm_client_setup().
+
+> diff --git a/drivers/gpu/drm/fl2000/fl2000_interrupt.c b/drivers/gpu/drm/=
+fl2000/fl2000_interrupt.c
+> new file mode 100644
+> index 0000000000000..bb4fe8f8a40c7
+> --- /dev/null
+> +++ b/drivers/gpu/drm/fl2000/fl2000_interrupt.c
+
+[ ... ]
+
+> +	forced =3D fl2000_force_connect_active(intr->regmap);
 > +
-> +	drm_bridge_add(&priv->bridge);
+> +	ret =3D fl2000_intr_read_status(intr, &status);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The read took the events with it: have them reported, and the IT6612=
+1 acknowledged,
+> +	 * which the interrupt endpoint may never ask for now. Before fl2000_in=
+tr_start() the work
+> +	 * is disabled and this does nothing; the events wait for it.
+> +	 */
+> +	if (status & FL2000_SINK_EVENTS)
+> +		queue_work(intr->work_queue, &intr->work);
+> +
+> +	if (forced || fl2000_force_connect_active(intr->regmap))
+> +		return 0;
+> +
+> +	return !!(status & FL2000_VGA_STATUS_MONITOR_STATUS);
 
-[Severity: Low]
-As reported by Jie Feng on v3 [1], could this reuse or extend
-drivers/gpu/drm/bridge/ite-it66121.c instead of adding a separate IT66121
-bridge driver?
+[Severity: Medium]
+Can an ABA transition on force_connect slip past this double check and
+report a phantom VGA monitor?
 
-Mainline ite-it66121.c already supports the same chip using
-DRM_BRIDGE_OP_HDMI helpers rather than hand-rolled AVI InfoFrame packing.
-Extending it via platform_data for non-DT probing, bridge unplug guards,
-single-byte regmap I/O, and external DDC reads would avoid this duplication.
+fl2000_hdmi_encoder_force_connect() toggles FORCE_VGA_CONNECT from atomic
+commits without sharing a lock with fl2000_intr_monitor_connected():
 
-[1] https://lore.kernel.org/r/CABOQOSXsGJk8eu3J-P3wiKDrPQtVqyiMhNEq=3Ddup7h=
-jXhtB3=3Dw@mail.gmail.com
+CPU0                              CPU1
+fl2000_intr_monitor_connected()
+  forced =3D false
+                                  fl2000_hdmi_encoder_atomic_enable()
+                                    fl2000_force_connect(..., true)
+  fl2000_intr_read_status()
+    /* reads forced MONITOR_STATUS */
+                                  fl2000_hdmi_encoder_atomic_disable()
+                                    fl2000_force_connect(..., false)
+  fl2000_force_connect_active()
+    /* false again; returns 1 */  <-- false VGA connect
+
+In addition, fl2000_force_connect_active() collapses negative regmap errors
+into false, which can likewise misreport a forced read as a connected VGA
+monitor.  Serializing force_connect with fl2000_intr_monitor_connected()
+(or using a generation counter) and propagating read errors avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-fl2000-ups=
-tream-v4-0-57ea7be1f93f@gmail.com?part=3D2
+tream-v4-0-57ea7be1f93f@gmail.com?part=3D4
