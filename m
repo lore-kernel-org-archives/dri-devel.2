@@ -2,46 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D427606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D365F606A335
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx/VJgFs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2qa5HOH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D30FA10F08D;
-	Mon, 28 Dec 2026 17:30:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0340710F093;
+	Mon, 28 Dec 2026 17:30:29 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BBB1310F078;
- Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC0E210F075
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:29:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 772AC4363B;
- Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228971F000D9;
- Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4821F416CA;
+ Mon, 28 Dec 2026 17:29:40 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798478980;
+ b=ndzoVkDKsewIvsMus0MkzzahHeDjHKNtb+vCtSXRNNpNp5r3haNLcIPeYAcTExOV3fwW
+ GQ8aMqx7e+EcnzlAxAlOca+mcvdVQ9znam/ti5NzSiZI1raj7Bbh2goqqproZePwC0hXy
+ XhjGBt4XJSHQJnZw7c56I1pZ8kEvMD/JcIkWgsFFMdItKwk1xO8CM/X68n7vuVCPYqQdd
+ CdR/62elBcocitkkSbDZl3FzyDu9txNJc3oa8rg635x+LUNyZhZeJWkx3Mq53JsnvC9uA
+ 8WFaMjeEY6Jey9zsQ90dNYUj38On/MW0kjfMGRj2+ANcVAFd8BX/9LhxTFmI4O5iwrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798478980;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=ykXo7GkwbVXmf4bk8qZ1aXt67XeuDRfp51rEBdD4D54=;
+ b=AJJhOJ6JhE4/40j+YdhaiXyGZZb+uaiDLCK6U3j1oeIajDe8FFyFjlq7PTZuv7E4SxEP
+ B96XlpGSe2yZ9uqGjBx3tvG2WkvphIH5G5MaeIEhZH4BBLck3OF9WVsAwQhhonplhTNFa
+ 0n6n3npeo1ut7nx0gE8PVUNPenbLB91M/c12sVaQYt1sG8F+nbG09xTn5ldqFK7LdpLXI
+ OA7jCmnkgFI3wZqlh+m8Gcdc+zGI7rE708HxMZ9GSECd0vYrWL0qwBSwmZ1yYEMTatRpj
+ I+30e8xeRdHYgxFHPabbb4FCQ8NgAK8iv9cvyJzM4LPCEZbgRNzgWknvbZcF2rOyecg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 829C51F000DA;
+ Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798479017;
- bh=Q/AduhG5xLeayWfH8zN+5VNjVk265HRUkfofNCj8Ycw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Vx/VJgFsjGZ9JVVWNQgDeYmZvIqEvbAg+V8jUd4vKhxz3Um0C+ArfmUeHVdqgtETT
- uIahAwgowaTcYQ2Wrcj7zrYZ9Askk5YULagr/Q/SBa/5ktyHmEBtwcZ4gCu7FR+Nwx
- DjiX5qhXf24rfFhDnC0xWdF6X+kYkmF9YPER9EK2RqUgsTfdH2yuuGb3oMb6Uvi3JR
- Ll4awHhygFcSXYbL1B+/kSAbUqQz0b5TuVru6ZzMImvxiE9rI4PxwX4QXB1U4F6Gb/
- 7ZFjdSBbEmRZ/EWg7QwONZpeNn19jzBKbKPfRv5mNF2HFyORMpLZM1mAOC5sS65G8a
- 4+p7ZhjL0dVkg==
-Message-ID: <sashiko-outbox-290670@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 02/13] drm: add backlight class compatibility for
- connector LUMINANCE
-To: "Mario Limonciello" <superm1@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261228-superm1-backlight-property-v13-2-ad85c77ae277@kernel.org>
-References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
- <20261228-superm1-backlight-property-v13-2-ad85c77ae277@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798478980;
+ bh=ykXo7GkwbVXmf4bk8qZ1aXt67XeuDRfp51rEBdD4D54=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=E2qa5HOHtEJZI82VoFFG0tXXXC80mcfdWsARFELuoB5ltP0wPDO+2/cy7VDxE086h
+ ofmzhDw6IImFwihdR1vvMr4S5O1xPgyNtTAhvJ/IAHIvyuIJYo1E/6zs3vMjqg3nSQ
+ 3eBMTtJGytsdyNwvXxk4t8lYK139FNtt4Irp7t5QFidfeMX0p3F7CiHkOnX8UjBWVl
+ cx2kbKlaG0iEM3DWjEtsOI79IyzqVWpBilLsloh8o4QlVhm+bBQGb7Nl9vE6HH9W1C
+ 3KrvoJG8fQMV94xmv5ZpiPAQu26Wi7yLh7U1F+zup57gy2tV7X6BI4G+geaZN6bmYt
+ i4g29G/FTg/Zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id E5D8458426;
+ Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
+From: Ronald Claveau via B4 Relay
+ <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Mon, 28 Dec 2026 18:28:42 +0100
+Subject: [PATCH v7 05/11] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
+ and G12A support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:30:16 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
+References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=16181;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=k56MKA62yKH+ZiAg+GVE6oMKkvc8BfJxbipTH/DLCOY=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnMrD8ybEr2i+07nzk+kG6QPN/y92ZnUs3axpn5qRc
+ sn31bedHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBENrYxMhzw0s7zXf8/2e/4
+ z+Sn4Qe4rrH5xb/n8Ivben8d88yS+kCGf8a5Iumt/Cxs570/ZXJcSTyxSZd9t8FewYUnYv9Y8RY
+ asAIA
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,363 +104,512 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: linux-kernel-dev@aliel.fr
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] drm: direct bd->ops_lock use and TOCTOU in
-  luminance_bl_notify_work()
-- [Medium] drm: unhandled bl_power and fbdev blanking in
-  luminance_bl_update_status()
-- [Medium] drm: stale pending_val reverts atomic luminance in
-  backlight_register()
-- [Medium] drm: notify_work and bl_work error path race with sysfs
-  brightness writes
-- [Medium] drm: blocking atomic commit under modeset locks in
-  luminance_bl_work()
-- [Medium] drm: unconditional notify_work causes extra wakeups and
-  uevents
-- [Medium] drm: luminance backlight work runs on non-freezable wq across
-  suspend/resume
-- [Low] drm: mix of goto unwinding and guard helpers in
-  luminance_bl_work()
-- [Low] drm/tests: missing KUnit cleanup on assert failures in luminance
-  backlight test
---
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-commit 58b7692a5c9a8c25e94a0dd10f6410787cdb11dd
-Author: Mario Limonciello <superm1@kernel.org>
+Extend the Meson8 HDMI TX PHY driver  for the HDMI TX PHY found on
+Amlogic GXBB, GXL, GXM and G12A SoCs. The PHY is controlled through
+the HHI_HDMI_PHY_CNTL0..5 registers of the same HHI system controller,
+but differ in the analog settings, in the CNTL1 enable bits
+(FIFO enable and FIFO write enable on GXBB and newer) and in the
+presence of CNTL3 to CNTL5. The PHY node is a child of the HHI syscon,
+so the regmap is still obtained from the parent syscon.
 
-drm: add backlight class compatibility for connector LUMINANCE
+To support this, move the Meson8 hardcoded values into per-SoC match
+data (register init values, rate table and maximum TMDS character
+rate). The TMDS clock is now only requested on Meson8, the only SoC
+where it is needed.
 
-This commit adds a generic /sys/class/backlight compatibility layer backed =
-by
-the DRM connector LUMINANCE property, along with KUnit tests for registrati=
-on,
-sync, suppression, and unregistration.
+The driver now implements the generic PHY HDMI configuration options:
+.validate() accepts only 8 bpc and a TMDS character rate covered by
+the per-SoC table, .configure() programs the analog settings matching
+that rate, and .power_on()/.power_off() handle the reset sequence and
+the return to the initial state. The Meson8 behaviour is preserved,
+except that the analog settings are now programmed from .configure()
+instead of .power_on(), and that the reset sequence uses
+read-modify-write updates of the CNTL1 enable bits.
 
-> diff --git a/drivers/gpu/drm/drm_luminance_backlight.c b/drivers/gpu/drm/=
-drm_luminance_backlight.c
-> new file mode 100644
-> index 0000000000000..410aad6f61365
-> --- /dev/null
-> +++ b/drivers/gpu/drm/drm_luminance_backlight.c
+The per-SoC register values and rate thresholds for GXBB and newer are
+taken from the existing HDMI TX code in meson_dw_hdmi.c, so that the
+PHY handling can be moved out of the display driver.
 
-[ ... ]
+For DTs that do not provide a "phys" property on the HDMI TX node,
+export meson_hdmi_phy_create_legacy() so that the display driver can
+still create the PHY itself. It is marked as deprecated and will be
+removed together with the fallback in meson_dw_hdmi.c.
 
-> +retry:
-> +	conn_state =3D drm_atomic_get_connector_state(state, connector);
-> +	if (IS_ERR(conn_state)) {
-> +		ret =3D PTR_ERR(conn_state);
-> +		goto out;
-> +	}
-> +
-> +	scoped_guard(spinlock, &bl->lock) {
-> +		target =3D bl->pending_val;
-> +		have_target =3D true;
-> +	}
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ drivers/phy/amlogic/phy-meson-hdmi-tx.c | 341 ++++++++++++++++++++++++++------
+ include/linux/phy/phy-meson-hdmi-tx.h   |  19 ++
+ 2 files changed, 305 insertions(+), 55 deletions(-)
 
-[Severity: Low]
-This isn't a bug, but drm_connector_luminance_bl_work() mixes goto-based
-unwinding (out, out_exit, retry) with scoped_guard() here and guard() in the
-error path below.  Using plain spin_lock()/spin_unlock() would follow the
-cleanup.h convention of not mixing goto and scope-based guards in a new
-function.
+diff --git a/drivers/phy/amlogic/phy-meson-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
+index e4e606ab4eef..158b13e26a55 100644
+--- a/drivers/phy/amlogic/phy-meson-hdmi-tx.c
++++ b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
+@@ -1,18 +1,27 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ /*
+  * Amlogic Meson HDMI TX PHY driver
+- * (Meson8/8b/8m2)
++ * (Meson8/8b/8m2, GXBB / GXL / GXM / G12A)
+  *
+  * Copyright (C) 2021 Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++ * Copyright (C) 2026 Ronald Claveau <linux-kernel-dev@aliel.fr>
++ *
++ * GXBB+ support Based on meson_dw_hdmi.c:
++ * Copyright (C) 2016 BayLibre, SAS
++ * Author: Neil Armstrong <narmstrong@baylibre.com>
++ * Copyright (C) 2015 Amlogic, Inc. All rights reserved.
+  */
+ 
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
++#include <linux/phy/phy-hdmi.h>
++#include <linux/phy/phy-meson-hdmi-tx.h>
+ #include <linux/platform_device.h>
+ #include <linux/regmap.h>
+ 
+@@ -22,26 +31,167 @@
+  * Magic register values in the driver below are taken from the vendor
+  * BSP / kernel.
+  */
+-#define HHI_HDMI_PHY_CNTL0				0x3a0
+-	#define HHI_HDMI_PHY_CNTL0_HDMI_CTL1		GENMASK(31, 16)
+-	#define HHI_HDMI_PHY_CNTL0_HDMI_CTL0		GENMASK(15, 0)
+-
+-#define HHI_HDMI_PHY_CNTL1				0x3a4
+-	#define HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE		BIT(1)
+-	#define HHI_HDMI_PHY_CNTL1_SOFT_RESET		BIT(0)
++#define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 */
++#define HHI_HDMI_PHY_CNTL1	0x3a4 /* 0xe9 */
++#define  PHY_CNTL1_INIT		0x03900000
++#define  PHY_INVERT		BIT(17)
++#define  PHY_CNTL1_SOFT_RESET	BIT(0)
++#define  PHY_CNTL1_CLOCK_EN	BIT(1)
++#define  PHY_CNTL1_FIFO_EN	BIT(2)	/* GXBB and newer */
++#define  PHY_CNTL1_FIFO_WR_EN	BIT(3)	/* GXBB and newer */
++
++#define HHI_HDMI_PHY_CNTL2	0x3a8 /* 0xea */
++#define HHI_HDMI_PHY_CNTL3	0x3ac /* 0xeb, GXBB and newer */
++#define HHI_HDMI_PHY_CNTL4	0x3b0 /* 0xec */
++#define HHI_HDMI_PHY_CNTL5	0x3b4 /* 0xed, G12A */
++
++/* The code resets the PHY 3 times in a row */
++#define PHY_RESET_COUNT		3
++
++struct meson_hdmi_phy_rate {
++	unsigned int min_rate;	/* TMDS character rate, in Hz */
++	u32 cntl0;
++	u32 cntl3;		/* only used if has_cntl3 */
++	u32 cntl5;		/* only used if has_cntl5 */
++};
+ 
+-#define HHI_HDMI_PHY_CNTL2				0x3a8
++struct meson_hdmi_phy_data {
++	const struct meson_hdmi_phy_rate *rates;
++	unsigned int num_rates;
++	unsigned int max_rate;	/* Hz, TMDS character rate maximum */
++	bool has_tmds_clk;	/* Meson8 only */
++	bool has_cntl3;
++	bool has_cntl5;
++	u32 cntl0_init;
++	u32 cntl1_init;
++	u32 cntl1_en;		/* CNTL1 enable bits (clock, fifo, ...) */
++};
+ 
+ struct meson_hdmi_phy {
+-	struct regmap		*hhi;
+-	struct clk		*tmds_clk;
++	struct regmap *hhi;
++	struct clk *tmds_clk;	/* optional, Meson8 only */
++	const struct meson_hdmi_phy_data *data;
++};
++
++/* Meson8, Meson8b, Meson8m2 */
++static const struct meson_hdmi_phy_rate meson8_rates[] = {
++	/* 2.97Gbps */
++	{ 297000000, 0x08c31e8b },
++	/* below 2.97Gbps, down to 250Mbps */
++	{ 25000000,  0x08c34d0b },
++};
++
++/* GXBB */
++static const struct meson_hdmi_phy_rate gxbb_rates[] = {
++	/* 5.94Gbps, 3.7125Gbps */
++	{ 371250000, 0x33353245, 0x2100115b },
++	/* 2.97Gbps */
++	{ 297000000, 0x33634283, 0xb000115b },
++	/* 1.485Gbps, down to 159Mbps */
++	{ 15900000,  0x33632122, 0x2000115b },
++};
++
++/* GXL / GXM */
++static const struct meson_hdmi_phy_rate gxl_rates[] = {
++	/* 5.94Gbps, 3.7125Gbps */
++	{ 371250000, 0x333d3282, 0x2136315b },
++	/* 2.97Gbps */
++	{ 297000000, 0x33303382, 0x2036315b },
++	/* 1.485Gbps */
++	{ 148500000, 0x33303362, 0x2016315b },
++	/* 742.5Mbps, down to 159Mbps */
++	{ 15900000,  0x33604142, 0x0016315b },
++};
++
++/* G12A */
++static const struct meson_hdmi_phy_rate g12a_rates[] = {
++	/* 5.94Gbps, 3.7125Gbps */
++	{ 371250000, 0x37eb65c4, 0x2ab0ff3b, 0x0000080b },
++	/* 2.97Gbps */
++	{ 297000000, 0x33eb6262, 0x2ab0ff3b, 0x00000003 },
++	/* 1.485Gbps, down to 159Mbps */
++	{ 15900000,  0x33eb4242, 0x2ab0ff3b, 0x00000003 },
++};
++
++static const struct meson_hdmi_phy_data meson8_data = {
++	.rates = meson8_rates,
++	.num_rates = ARRAY_SIZE(meson8_rates),
++	.max_rate = 297000000, /* HDMI 1.4b limited to 4k@30 */
++	.has_tmds_clk = true,
++	.cntl0_init = 0x08418d00,
++	.cntl1_init = 0x0,
++	.cntl1_en = PHY_CNTL1_CLOCK_EN,
++};
++
++static const struct meson_hdmi_phy_data gxbb_data = {
++	.rates = gxbb_rates,
++	.num_rates = ARRAY_SIZE(gxbb_rates),
++	.max_rate  = 600000000, /* HDMI 2.0 */
++	.has_cntl3 = true,
++	.cntl0_init = 0x0,
++	.cntl1_init = PHY_CNTL1_INIT | PHY_INVERT,
++	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
++		    PHY_CNTL1_FIFO_WR_EN,
++};
++
++static const struct meson_hdmi_phy_data gxl_data = {
++	.rates = gxl_rates,
++	.num_rates = ARRAY_SIZE(gxl_rates),
++	.max_rate  = 600000000, /* HDMI 2.0 */
++	.has_cntl3 = true,
++	.cntl0_init = 0x0,
++	.cntl1_init = PHY_CNTL1_INIT,
++	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
++		    PHY_CNTL1_FIFO_WR_EN,
++};
++
++static const struct meson_hdmi_phy_data g12a_data = {
++	.rates = g12a_rates,
++	.num_rates = ARRAY_SIZE(g12a_rates),
++	.max_rate  = 600000000, /* HDMI 2.0 */
++	.has_cntl3 = true,
++	.has_cntl5 = true,
++	.cntl0_init = 0x000b4242, /* Bandgap */
++	.cntl1_init = PHY_CNTL1_INIT,
++	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
++		    PHY_CNTL1_FIFO_WR_EN,
+ };
+ 
++static const struct meson_hdmi_phy_rate *
++meson_hdmi_phy_find_rate(const struct meson_hdmi_phy_data *data, u64 rate)
++{
++	unsigned int i;
++
++	if (rate > data->max_rate)
++		return NULL;
++
++	for (i = 0; i < data->num_rates; i++)
++		if (rate >= data->rates[i].min_rate)
++			return &data->rates[i];
++
++	return NULL;
++}
++
++/* Fallback to init mode: CNTL1 first, then CNTL0 (order matters) */
++static void meson_hdmi_phy_set_init_state(struct meson_hdmi_phy *priv)
++{
++	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1, priv->data->cntl1_init);
++	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0, priv->data->cntl0_init);
++}
++
+ static int meson_hdmi_phy_init(struct phy *phy)
+ {
+ 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
++	int ret;
+ 
+-	return clk_prepare_enable(priv->tmds_clk);
++	/* No-op if there is no clock (GXBB and newer) */
++	ret = clk_prepare_enable(priv->tmds_clk);
++	if (ret)
++		return ret;
++
++	meson_hdmi_phy_set_init_state(priv);
++
++	return 0;
+ }
+ 
+ static int meson_hdmi_phy_exit(struct phy *phy)
+@@ -53,33 +203,64 @@ static int meson_hdmi_phy_exit(struct phy *phy)
+ 	return 0;
+ }
+ 
+-static int meson_hdmi_phy_power_on(struct phy *phy)
++static int meson_hdmi_phy_configure(struct phy *phy,
++				    union phy_configure_opts *opts)
+ {
+ 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
+-	unsigned int i;
+-	u16 hdmi_ctl0;
++	const struct meson_hdmi_phy_rate *r;
++
++	r = meson_hdmi_phy_find_rate(priv->data, opts->hdmi.tmds_char_rate);
++	if (!r)
++		return -EINVAL;
++
++	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0, r->cntl0);
++	if (priv->data->has_cntl3)
++		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL3, r->cntl3);
++	if (priv->data->has_cntl5)
++		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL5, r->cntl5);
++
++	/* Disable clock, (and fifo, fifo_wr where present), release reset */
++	regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
++			   priv->data->cntl1_en | PHY_CNTL1_SOFT_RESET, 0);
+ 
+-	if (clk_get_rate(priv->tmds_clk) >= 2970UL * 1000 * 1000)
+-		hdmi_ctl0 = 0x1e8b;
+-	else
+-		hdmi_ctl0 = 0x4d0b;
++	return 0;
++}
++
++static int meson_hdmi_phy_validate(struct phy *phy, enum phy_mode mode,
++				   int submode, union phy_configure_opts *opts)
++{
++	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
+ 
+-	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0,
+-		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL1, 0x08c3) |
+-		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL0, hdmi_ctl0));
++	if (mode != PHY_MODE_HDMI || submode != PHY_HDMI_MODE_TMDS)
++		return -EINVAL;
+ 
+-	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1, 0x0);
++	if (opts->hdmi.bpc != 8)
++		return -EINVAL;
+ 
+-	/* Reset three times, just like the vendor driver does */
+-	for (i = 0; i < 3; i++) {
+-		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1,
+-			     HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE |
+-			     HHI_HDMI_PHY_CNTL1_SOFT_RESET);
+-		usleep_range(1000, 2000);
++	if (!meson_hdmi_phy_find_rate(priv->data, opts->hdmi.tmds_char_rate))
++		return -EINVAL;
++
++	return 0;
++}
+ 
+-		regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL1,
+-			     HHI_HDMI_PHY_CNTL1_CLOCK_ENABLE);
+-		usleep_range(1000, 2000);
++static int meson_hdmi_phy_power_on(struct phy *phy)
++{
++	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
++	u32 en = priv->data->cntl1_en;
++	u32 mask = en | PHY_CNTL1_SOFT_RESET;
++	int i;
++
++	/* Reset PHY 3 times in a row */
++	for (i = 0; i < PHY_RESET_COUNT; i++) {
++		/* Enable and software reset */
++		regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
++				   mask, mask);
++		fsleep(2000);
++
++		/* Enable and unreset */
++		regmap_update_bits(priv->hhi, HHI_HDMI_PHY_CNTL1,
++				   mask, en);
++		fsleep(2000);
+ 	}
+ 
+ 	return 0;
+@@ -89,9 +270,7 @@ static int meson_hdmi_phy_power_off(struct phy *phy)
+ {
+ 	struct meson_hdmi_phy *priv = phy_get_drvdata(phy);
+ 
+-	regmap_write(priv->hhi, HHI_HDMI_PHY_CNTL0,
+-		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL1, 0x0841) |
+-		     FIELD_PREP(HHI_HDMI_PHY_CNTL0_HDMI_CTL0, 0x8d00));
++	meson_hdmi_phy_set_init_state(priv);
+ 
+ 	return 0;
+ }
+@@ -99,41 +278,90 @@ static int meson_hdmi_phy_power_off(struct phy *phy)
+ static const struct phy_ops meson_hdmi_phy_ops = {
+ 	.init		= meson_hdmi_phy_init,
+ 	.exit		= meson_hdmi_phy_exit,
++	.configure	= meson_hdmi_phy_configure,
++	.validate	= meson_hdmi_phy_validate,
+ 	.power_on	= meson_hdmi_phy_power_on,
+ 	.power_off	= meson_hdmi_phy_power_off,
+ 	.owner		= THIS_MODULE,
+ };
+ 
+-static int meson_hdmi_phy_probe(struct platform_device *pdev)
++static struct phy *meson_hdmi_phy_alloc(struct device *dev,
++					struct regmap *hhi,
++					struct clk *tmds_clk,
++					const struct meson_hdmi_phy_data *data)
+ {
+-	struct device_node *np = pdev->dev.of_node;
+ 	struct meson_hdmi_phy *priv;
+-	struct phy_provider *phy_provider;
+-	struct resource *res;
+ 	struct phy *phy;
+ 
+-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+-	if (!res)
+-		return -EINVAL;
+-
+-	priv = devm_kzalloc_obj(&pdev->dev, *priv);
++	priv = devm_kzalloc_obj(dev, *priv);
+ 	if (!priv)
+-		return -ENOMEM;
++		return ERR_PTR(-ENOMEM);
+ 
+-	priv->hhi = syscon_node_to_regmap(np->parent);
+-	if (IS_ERR(priv->hhi))
+-		return PTR_ERR(priv->hhi);
++	priv->hhi = hhi;
++	priv->tmds_clk = tmds_clk;
++	priv->data = data;
+ 
+-	priv->tmds_clk = devm_clk_get(&pdev->dev, NULL);
+-	if (IS_ERR(priv->tmds_clk))
+-		return PTR_ERR(priv->tmds_clk);
+-
+-	phy = devm_phy_create(&pdev->dev, np, &meson_hdmi_phy_ops);
++	phy = devm_phy_create(dev, NULL, &meson_hdmi_phy_ops);
+ 	if (IS_ERR(phy))
+-		return PTR_ERR(phy);
++		return phy;
+ 
+ 	phy_set_drvdata(phy, priv);
+ 
++	return phy;
++}
++
++/*
++ * DEPRECATED: only for DTs without a "phys" property on the HDMI TX node.
++ * Remove together with the fallback in meson_dw_hdmi.c.
++ */
++struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
++					 struct regmap *hhi,
++					 enum meson_hdmi_phy_soc soc)
++{
++	static const struct meson_hdmi_phy_data *const soc_data[] = {
++		[MESON_HDMI_PHY_GXBB] = &gxbb_data,
++		[MESON_HDMI_PHY_GXL]  = &gxl_data,
++		[MESON_HDMI_PHY_G12A] = &g12a_data,
++	};
++
++	if (soc >= ARRAY_SIZE(soc_data))
++		return ERR_PTR(-EINVAL);
++
++	return meson_hdmi_phy_alloc(dev, hhi, NULL, soc_data[soc]);
++}
++EXPORT_SYMBOL_GPL(meson_hdmi_phy_create_legacy);
++
++static int meson_hdmi_phy_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const struct meson_hdmi_phy_data *data;
++	struct phy_provider *phy_provider;
++	struct clk *tmds_clk = NULL;
++	struct regmap *hhi;
++	struct phy *phy;
++
++	data = of_device_get_match_data(dev);
++	if (!data)
++		return -EINVAL;
++
++	/* The PHY node is a child of the HHI syscon */
++	hhi = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(hhi))
++		return dev_err_probe(dev, PTR_ERR(hhi),
++				     "failed to get HHI regmap\n");
++
++	if (data->has_tmds_clk) {
++		tmds_clk = devm_clk_get(dev, NULL);
++		if (IS_ERR(tmds_clk))
++			return dev_err_probe(dev, PTR_ERR(tmds_clk),
++					     "failed to get TMDS clock\n");
++	}
++
++	phy = meson_hdmi_phy_alloc(dev, hhi, tmds_clk, data);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy),
++				     "failed to create PHY\n");
++
+ 	phy_provider = devm_of_phy_provider_register(&pdev->dev,
+ 						     of_phy_simple_xlate);
+ 
+@@ -141,7 +369,10 @@ static int meson_hdmi_phy_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id meson_hdmi_phy_of_match[] = {
+-	{ .compatible = "amlogic,meson8-hdmi-tx-phy" },
++	{ .compatible = "amlogic,meson8-hdmi-tx-phy",     .data = &meson8_data },
++	{ .compatible = "amlogic,meson-gxbb-hdmi-tx-phy", .data = &gxbb_data },
++	{ .compatible = "amlogic,meson-gxl-hdmi-tx-phy",  .data = &gxl_data },
++	{ .compatible = "amlogic,meson-g12a-hdmi-tx-phy", .data = &g12a_data },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, meson_hdmi_phy_of_match);
+diff --git a/include/linux/phy/phy-meson-hdmi-tx.h b/include/linux/phy/phy-meson-hdmi-tx.h
+new file mode 100644
+index 000000000000..fe76a5f7efdb
+--- /dev/null
++++ b/include/linux/phy/phy-meson-hdmi-tx.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef __PHY_MESON_HDMI_TX_H
++#define __PHY_MESON_HDMI_TX_H
++
++struct device;
++struct regmap;
++
++enum meson_hdmi_phy_soc {
++	MESON_HDMI_PHY_GXBB,
++	MESON_HDMI_PHY_GXL,	/* GXL and GXM */
++	MESON_HDMI_PHY_G12A,
++};
++
++/* DEPRECATED: compat for DTs without "phys" on the HDMI TX node */
++struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
++					 struct regmap *hhi,
++					 enum meson_hdmi_phy_soc soc);
++
++#endif /* __PHY_MESON_HDMI_TX_H */
 
-> +
-> +	if (conn_state->luminance =3D=3D target) {
-> +		ret =3D 0;
-> +		goto out;
-> +	}
-> +
-> +	conn_state->luminance =3D target;
-> +	ret =3D drm_atomic_commit(state);
-> +out:
-> +	if (ret =3D=3D -EDEADLK) {
-> +		drm_atomic_commit_clear(state);
-> +		drm_modeset_backoff(&ctx);
-> +		goto retry;
-> +	}
-> +
-> +	drm_atomic_commit_put(state);
-> +	drm_modeset_drop_locks(&ctx);
-> +	drm_modeset_acquire_fini(&ctx);
+-- 
+2.56.1
 
-[Severity: Medium]
-Will calling blocking drm_atomic_commit() while holding connection_mutex and
-crtc->mutex stall concurrent compositor page flips during brightness change=
-s?
 
-drm_atomic_get_connector_state() locks connection_mutex and, when the
-connector is bound to a CRTC, locks crtc->mutex and adds that CRTC to the
-commit.  Because drm_atomic_commit() runs synchronously, commit_tail() waits
-on prior flip dependencies, hardware luminance I/O, and the next vblank
-before drm_modeset_drop_locks() runs, blocking compositor flips and dropping
-frames during slider drags or fades.
-
-Using drm_atomic_nonblocking_commit() would drop the modeset locks right
-after state swap.  Also, scheduling this blocking commit via schedule_work()
-places long-running work on system_percpu_wq instead of system_long_wq or
-system_dfl_long_wq.
-
-> +out_exit:
-> +	drm_dev_exit(idx);
-> +
-> +	if (ret) {
-> +		drm_dbg_kms(drm, "[CONNECTOR:%d:%s] failed to commit luminance: %d\n",
-> +			    connector->base.id, connector->name, ret);
-> +		guard(spinlock)(&bl->lock);
-> +		if (have_target && bl->pending_val =3D=3D target)
-> +			bl->pending_val =3D READ_ONCE(bl->current_val);
-> +		if (bl->dev)
-> +			schedule_work(&bl->notify_work);
-> +	}
-> +}
-
-[Severity: Medium]
-Can notify_work clobber a newer sysfs brightness write back to a stale valu=
-e?
-
-Neither this error path nor drm_connector_luminance_bl_notify_work() checks
-whether bl->pending_val holds a newer uncommitted request:
-
-CPU0                              CPU1
-brightness_store(80)
-  bd->props.brightness =3D 80
-  bl->pending_val =3D 80
-  schedule_work(&bl->work)
-                                  bl_work(50) fails
-                                    pending_val !=3D 50 (kept at 80)
-                                    schedule_work(&bl->notify_work)
-                                  notify_work()
-                                    backlight_force_update()
-                                      bd->props.brightness =3D 50  <-- stale
-
-The same overwrite happens on a successful commit of 50 if notify_work runs
-after CPU0 writes 80 but before the second bl_work commits 80.  If
-update_status() then runs before that second bl_work, it reads the clobbered
-bd->props.brightness and permanently loses the 80 request.
-
-> +
-> +static void drm_connector_luminance_bl_notify_work(struct work_struct *w=
-ork)
-> +{
-> +	struct drm_connector_luminance_backlight *bl =3D
-> +		container_of(work, struct drm_connector_luminance_backlight, notify_wo=
-rk);
-> +	struct backlight_device *bd;
-> +	unsigned int brightness;
-> +
-> +	scoped_guard(spinlock, &bl->lock)
-> +		bd =3D bl->dev;
-> +	if (!bd)
-> +		return;
-> +
-> +	/*
-> +	 * bd stays registered until drm_connector_luminance_backlight_unregist=
-er()
-> +	 * completes cancel_work_sync(&bl->notify_work).
-> +	 */
-> +	scoped_guard(mutex, &bd->ops_lock) {
-> +		brightness =3D drm_connector_luminance_bl_get_brightness(bd);
-> +		if (bd->props.brightness =3D=3D brightness)
-> +			return;
-> +	}
-> +
-> +	backlight_force_update(bd, BACKLIGHT_UPDATE_SYSFS);
-> +}
-
-[Severity: Medium]
-Should drm_connector_luminance_bl_notify_work() be locking bd->ops_lock
-directly?
-
-include/linux/backlight.h documents ops_lock as an internal backlight core
-lock that drivers must not use.  Dropping ops_lock before calling
-backlight_force_update() also leaves a race where a concurrent
-backlight_device_set_brightness() updates bd->props.brightness in between,
-and backlight_force_update() then overwrites it with the stale value from
-get_brightness() and emits a spurious uevent.
-
-Passing BACKLIGHT_UPDATE_SYSFS also reports atomic KMS luminance changes as
-SOURCE=3Dsysfs in the uevent rather than a non-sysfs update.
-
-> +
-> +static int drm_connector_luminance_bl_update_status(struct backlight_dev=
-ice *bd)
-> +{
-> +	struct drm_connector *connector =3D bl_get_data(bd);
-> +	struct drm_connector_luminance_backlight *bl =3D
-> +		&connector->luminance_backlight;
-> +	unsigned int target;
-> +
-> +	target =3D bl->min + min_t(unsigned int, bd->props.brightness,
-> +				 bl->max - bl->min);
-> +
-> +	guard(spinlock)(&bl->lock);
-> +	if (target =3D=3D bl->pending_val && target =3D=3D READ_ONCE(bl->curren=
-t_val))
-> +		return 0;
-> +	bl->pending_val =3D target;
-> +	if (bl->dev)
-> +		schedule_work(&bl->work);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can bl->work run while the DRM device is suspended or resuming?
-
-schedule_work() queues bl->work on the non-freezable system_percpu_wq, and
-neither backlight_suspend() nor drm_atomic_helper_suspend() flushes it.
-drm_dev_enter() inside bl->work only checks drm->unplugged, so a queued
-brightness write can commit across suspend/resume:
-
-CPU0                              CPU1
-drm_atomic_helper_resume()
-  drm_mode_config_reset()
-    atomic_destroy_state(conn)
-    connector->state =3D NULL
-                                  bl_work()
-                                    drm_atomic_get_connector_state()
-                                      atomic_duplicate_state()
-                                        <-- use-after-free / NULL deref
-
-Running bl->work while suspended can also touch powered-off hardware or
-trigger runtime PM warnings in drivers whose atomic_commit_tail() acquires
-runtime PM unconditionally (such as tidss or nouveau).  Queueing bl->work on
-system_freezable_wq (or flushing it before suspend) would prevent commits
-during suspend/resume.
-
-> +
-> +static const struct backlight_ops drm_connector_luminance_bl_ops =3D {
-> +	.update_status =3D drm_connector_luminance_bl_update_status,
-> +	.get_brightness =3D drm_connector_luminance_bl_get_brightness,
-> +};
-
-[Severity: Medium]
-Can bl_power writes or unrelated fbdev blanking notifications revert a newly
-committed atomic LUMINANCE value?
-
-Because drm_connector_luminance_bl_ops omits controls_device,
-backlight_notify_blank_all() calls update_status() on any fbdev blank or
-unblank, and bl_power_store() also calls update_status().  If either runs
-after an atomic commit updates bl->current_val but before notify_work updat=
-es
-bd->props.brightness, update_status() queues bl->work with the stale
-bd->props.brightness and reverts the compositor's LUMINANCE value.
-
-In addition, update_status() ignores bd->props.power and returns 0, so
-writing BACKLIGHT_POWER_OFF to sysfs bl_power succeeds and stores 4 in
-bd->props.power without affecting panel luminance.
-
-[ ... ]
-
-> +	guard(spinlock)(&bl->lock);
-> +	bl->dev =3D bd;
-> +	if (bl->pending_val !=3D READ_ONCE(bl->current_val))
-> +		schedule_work(&bl->work);
-> +	else if (READ_ONCE(bl->current_val) !=3D current_val)
-> +		schedule_work(&bl->notify_work);
-> +}
-
-[Severity: Medium]
-Will this revert any atomic LUMINANCE commit that ran before bl->dev was
-assigned?
-
-drm_connector_luminance_backlight_set_range() initializes both pending_val
-and current_val to the default value, while
-drm_connector_luminance_backlight_notify() only updates current_val.  If an
-atomic commit changes LUMINANCE before registration reaches this point,
-pending_val still holds the initial value, so pending_val !=3D current_val
-triggers bl->work and commits the old default back over the atomic update.
-
-For the same reason, the else-if notify_work branch is unreachable for pure
-atomic commits racing with backlight_device_register().  Tracking pending s=
-ysfs
-writes with a separate flag would distinguish them from atomic updates.
-
-[ ... ]
-
-> +void drm_connector_luminance_backlight_notify(struct drm_connector *conn=
-ector,
-> +					      unsigned int luminance)
-> +{
-> +	struct drm_connector_luminance_backlight *bl =3D
-> +		&connector->luminance_backlight;
-> +
-> +	WRITE_ONCE(bl->current_val, luminance);
-> +
-> +	guard(spinlock)(&bl->lock);
-> +	if (bl->dev)
-> +		schedule_work(&bl->notify_work);
-> +}
-> +EXPORT_SYMBOL(drm_connector_luminance_backlight_notify);
-
-[Severity: Medium]
-Does scheduling notify_work unconditionally here defeat the goal of avoiding
-duplicate uevents and add unnecessary wakeups?
-
-drm_atomic_helper_swap_state() calls this function even for commits started
-by bl->work.  Because luminance is not compared against bl->pending_val,
-every sysfs brightness write wakes a second kworker that takes bl->lock and
-bd->ops_lock only to exit early.
-
-When a second sysfs write B arrives while commit A is still waiting on
-vblank, notify_work sees bd->props.brightness (B) !=3D current_val (A), cal=
-ls
-backlight_force_update() to revert to A with a spurious uevent, and then
-calls backlight_force_update() again after commit B, producing 3 uevents per
-overlapping write.
-
-> diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm=
-/tests/drm_connector_test.c
-> index 21a37ad1dbd3d..f1f13f476a787 100644
-> --- a/drivers/gpu/drm/tests/drm_connector_test.c
-> +++ b/drivers/gpu/drm/tests/drm_connector_test.c
-
-[ ... ]
-
-> +	ret =3D drm_dev_register(&priv->drm, 0);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	bd =3D connector->luminance_backlight.dev;
-> +	KUNIT_ASSERT_NOT_NULL(test, bd);
-
-[ ... ]
-
-> +	state =3D drm_atomic_commit_alloc(&priv->drm);
-> +	KUNIT_ASSERT_NOT_NULL(test, state);
-> +	drm_modeset_acquire_init(&ctx, 0);
-> +	state->acquire_ctx =3D &ctx;
-> +
-> +	conn_state =3D drm_atomic_get_connector_state(state, connector);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, conn_state);
-> +	conn_state->luminance =3D 35;
-> +
-> +	ret =3D drm_atomic_commit(state);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +	drm_atomic_commit_put(state);
-> +	drm_modeset_drop_locks(&ctx);
-> +	drm_modeset_acquire_fini(&ctx);
-
-[Severity: Low]
-Will a KUNIT_ASSERT failure here skip drm_dev_unregister() and leave
-connection_mutex held?
-
-drm_dev_register() has no kunit_add_action_or_reset() cleanup, so an early
-abort tears down priv->drm while the DRM device and connector are still
-registered.  Likewise, if the assertions after
-drm_atomic_get_connector_state() or drm_atomic_commit() fail, the test exits
-without dropping connection_mutex, finalizing the stack-allocated ctx, or
-putting state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
-cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D2
