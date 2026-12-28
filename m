@@ -2,48 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E458C606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CF9606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mntccYPj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apD3DMu+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3816D10F0FA;
-	Mon, 28 Dec 2026 17:44:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1A2C10F0FA
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:44:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABD6C10EADC;
+	Mon, 28 Dec 2026 17:46:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F38FD10EADC
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:45:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 159F760EFE;
- Mon, 28 Dec 2026 17:44:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 541731F008B4;
- Mon, 28 Dec 2026 17:44:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9973D43B1B;
+ Mon, 28 Dec 2026 17:45:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1981B1F000DA;
+ Mon, 28 Dec 2026 17:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798479850;
- bh=Yvyxl5AFmsl9GAMVqnWWKKSdO3qbC5Qr4+trhYcxmkM=;
+ s=k20260515; t=1798479959;
+ bh=Bi/glxaP8fgsGtwSa9UZ6lXIG32gx5MQkwN7bW1B+7Q=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mntccYPjcLCbdTy//5faxOqGzpDl0677KpoUkRGW4NVDiQiUUNjd6UklUO4gL2rxv
- ytVQwb7ft3NSOyQAs8IVdUXDahpx1Mxv3xBgvdoRYGGNUp/l0sidDEk8J3oiQuBzWz
- iSpsSd12tZU5Kaf9pay8Yx2NML9t+4ssokFgIhCWMff+QK5EO1vBAG5xW1E35kW4WR
- iND58sJyI1Zq4ZHgG1krNHQ5ceYH7IgVohrrk2I7Ww5M4knmeDHKwmgMZE/p3D3sua
- ETMFTDpBfQgomxKNd5BBT+xREtlX35aqDGGgf+G7myXdb+/SDMPgIRi8QcZyEbSQFh
- 4ghdX0tr0Sstg==
-Message-ID: <sashiko-outbox-290688@kernel.org>
+ b=apD3DMu+qM0NGvOk1A0pe6ngwW/AIBc1ukPxJHcLvou6gKFbEuHvycXZ5CJWLewvv
+ Qzj4vB80Zldn0K8816aibfDFp7QuHbw/1Q7SYOphE21hnw/vAHNqHcUPjfSRekV2/P
+ Ii0CyFULCGrX9Vis3ZRgvTF0Uyr6IWnu9fBiENbhE+sI/E4MkW7qnKHO8Ft8slHyav
+ JW+L+VHEIG1DtyIzKZa1FP92omAYn59rESXv8S5W+Bz0hTyK3j24iCdLrZaQOhee+1
+ Zmyg2Elnm6XiD7Rl4uBoY/pfU8IjjuYD3R5NHIAkB5LJgTLiwATzJ6dxeu9ysFqUOd
+ MnX/0OKmRSRZQ==
+Message-ID: <sashiko-outbox-290691@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/11] drm/meson: dw-hdmi: Drop manual HHI clock and
- memory PD setup
+Subject: Re: [PATCH v7 05/11] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL,
+ GXM and G12A support
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org,
  linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
  robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
  vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-7-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
 References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-7-69cab331c28c@aliel.fr>
+ <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:44:09 +0000
+Date: Mon, 28 Dec 2026 17:45:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,111 +63,147 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/meson: dropped HHI setup breaks HDMI state restore on
-  system resume
-- [Medium] drm/meson: dw-hdmi: meson_dw_hdmi_init() HHI removal breaks
-  pre-v6.11 DTBs
-- [Medium] drm/meson: Kconfig PM dependency breaks !PM bind without
-  ensuring genpd
+- [High] phy: amlogic: meson_hdmi_phy_probe() requires removed clocks
+  property on Meson8
+- [Medium] phy: amlogic: meson8_data.max_rate caps TMDS rate at 297 MHz,
+  breaking higher modes
+- [Low] phy: amlogic: commit message omits additional Meson8 behavior
+  changes
+- [Low] phy: amlogic: meson_hdmi_phy_create_legacy() lacks devm_ prefix
+  and API docs
 --
 
-commit 112fc58ba8b376a6580ce37750b2fea0f8938413
+commit 5516221a248e25040efb4bd97bca84bc2132f1dc
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-drm/meson: dw-hdmi: Drop manual HHI clock and memory PD setup
+phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM and G12A support
 
-This commit removes the open-coded HHI_HDMI_CLK_CNTL and HHI_MEM_PD_REG0
-writes from meson_dw_hdmi_init(), takes a runtime PM reference in
-meson_dw_hdmi_probe(), and makes DRM_MESON_DW_HDMI depend on PM.
+This commit extends the Amlogic Meson HDMI TX PHY driver to support GXBB,
+GXL, GXM, and G12A SoCs using per-SoC match data and generic PHY HDMI
+configuration callbacks, and exports a legacy PHY creation helper for DTs
+lacking a phys property.
 
-> diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-> index 417f79829cf8f..6645665f60380 100644
-> --- a/drivers/gpu/drm/meson/Kconfig
-> +++ b/drivers/gpu/drm/meson/Kconfig
-> @@ -17,6 +17,7 @@ config DRM_MESON
->  config DRM_MESON_DW_HDMI
->  	tristate "HDMI Synopsys Controller support for Amlogic Meson Display"
->  	depends on DRM_MESON
-> +	depends on PM
->  	default y if DRM_MESON
->  	select DRM_DW_HDMI
->  	imply DRM_DW_HDMI_I2S_AUDIO
+> The Meson8 behaviour is preserved,
+> except that the analog settings are now programmed from .configure()
+> instead of .power_on(), and that the reset sequence uses
+> read-modify-write updates of the CNTL1 enable bits.
 
-[Severity: Medium]
-Can adding depends on PM only to DRM_MESON_DW_HDMI prevent meson-drm from
-binding on !PM builds, while still allowing builds without a power domain
-provider?
+[Severity: Low]
+Does this commit message accurately describe all Meson8 behaviour changes?
 
-When CONFIG_PM=3Dn and CONFIG_DRM_MESON=3Dy, DRM_MESON_DW_HDMI is silently
-disabled, but meson_drv_probe() still adds any enabled dw-hdmi DT node to
-the component match list.  As a result, meson_drv_bind() never runs and no
-display outputs (including CVBS or MIPI-DSI) bind.
+The diff also changes meson_hdmi_phy_init() to write HHI_HDMI_PHY_CNTL1 and
+HHI_HDMI_PHY_CNTL0 via meson_hdmi_phy_set_init_state(), changes
+meson_hdmi_phy_power_off() to clear HHI_HDMI_PHY_CNTL1 before writing
+HHI_HDMI_PHY_CNTL0, drops the mandatory IORESOURCE_MEM check in
+meson_hdmi_phy_probe(), and restricts accepted TMDS rates to 25..297 MHz.
 
-Conversely, when CONFIG_PM=3Dy, MESON_EE_PM_DOMAINS is still an optional
-tristate, so disabling it leaves pm_runtime_resume_and_get() as a no-op
-without the removed HHI_MEM_PD_REG0 write.
-
-> diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meso=
-n/meson_dw_hdmi.c
-> index 24889ff917c8c..d2b897504e7ff 100644
-> --- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-> +++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> diff --git a/drivers/phy/amlogic/phy-meson-hdmi-tx.c b/drivers/phy/amlogi=
+c/phy-meson-hdmi-tx.c
+> index e4e606ab4eefa..158b13e26a551 100644
+> --- a/drivers/phy/amlogic/phy-meson-hdmi-tx.c
+> +++ b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
 
 [ ... ]
 
-> @@ -601,12 +600,6 @@ static void meson_dw_hdmi_init(struct meson_dw_hdmi =
-*meson_dw_hdmi)
->  {
->  	struct meson_drm *priv =3D meson_dw_hdmi->priv;
-> =20
-> -	/* Enable clocks */
-> -	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL, 0xffff, 0x100);
-> -
-> -	/* Bring HDMITX MEM output of power down */
-> -	regmap_update_bits(priv->hhi, HHI_MEM_PD_REG0, 0xff << 8, 0);
-> -
->  	/* Reset HDMITX APB & TX & PHY */
->  	reset_control_reset(meson_dw_hdmi->hdmitx_apb);
->  	reset_control_reset(meson_dw_hdmi->hdmitx_ctrl);
+> +/* Meson8, Meson8b, Meson8m2 */
+> +static const struct meson_hdmi_phy_rate meson8_rates[] =3D {
+> +	/* 2.97Gbps */
+> +	{ 297000000, 0x08c31e8b },
+> +	/* below 2.97Gbps, down to 250Mbps */
+> +	{ 25000000,  0x08c34d0b },
+> +};
 
-[Severity: High]
-Does dropping these writes break HDMI restore on system resume?
+[ ... ]
 
-meson_dw_hdmi_init() is called from meson_dw_hdmi_pm_resume() right before
-dw_hdmi_resume().  DT assigned-clocks are only applied once in
-platform_probe() via of_clk_set_defaults(), the isfr clock is not
-re-enabled on resume, and the Meson clock drivers do not restore
-HHI_HDMI_CLK_CNTL after suspend.
-
-For HHI_MEM_PD_REG0, when U-Boot leaves the VPU on at boot,
-meson_ee_pwrc_init_domain() marks the domain GENPD_FLAG_ALWAYS_ON and
-meson_ee_pwrc_driver has no system PM callbacks.  genpd_sync_power_off()
-skips always-on domains and leaves genpd->status as GENPD_STATE_ON, so
-genpd_sync_power_on() returns early on resume without calling
-meson_ee_pwrc_on() to power up HDMITX memory.
-
-After suspend-to-RAM, meson_dw_hdmi_pm_resume() and dw_hdmi_resume() then
-access HDMITX_TOP and DW-HDMI registers with the HDMI system clock
-unconfigured or gated off and HDMITX memory potentially still powered
-down, breaking HDMI reinitialization, HPD, and DDC recovery.
+> +static const struct meson_hdmi_phy_data meson8_data =3D {
+> +	.rates =3D meson8_rates,
+> +	.num_rates =3D ARRAY_SIZE(meson8_rates),
+> +	.max_rate =3D 297000000, /* HDMI 1.4b limited to 4k@30 */
+> +	.has_tmds_clk =3D true,
 
 [Severity: Medium]
-Does unconditionally dropping these writes regress pre-v6.11 DTBs?
+Does setting meson8_data.max_rate equal to meson8_rates[0].min_rate
+unintentionally reject valid Meson8 HDMI modes above 297 MHz?
 
-power-domains and assigned-clocks are both optional in
-amlogic,meson-dw-hdmi.yaml and were only added to in-tree DTBs in v6.11
-(along with mapping isfr to CLKID_HDMI instead of CLKID_HDMI_PCLK on
-GXBB/GXL/GXM).  Without them, meson_enable_clk(dev, "isfr") and
-pm_runtime_resume_and_get() leave HHI_HDMI_CLK_CNTL unconfigured (or gated
-off on GX) and HHI_MEM_PD_REG0 unchanged before dw_hdmi_probe().
+Because meson_hdmi_phy_find_rate() rejects any rate above data->max_rate,
+the 297000000 Hz entry in meson8_rates[] only matches that single exact
+integer rate.  Previously, meson_hdmi_phy_power_on() applied 0x08c31e8b for
+all rates >=3D 297 MHz with no 297 MHz ceiling, and drivers/clk/meson/meson=
+8b.c
+documents Meson8/8b/8m2 HDMI PLL support for 2975 MHz (297.5 MHz TMDS
+character rate), while HDMI 1.4b allows up to 340 MHz.  Any such mode now
+fails meson_hdmi_phy_validate() and meson_hdmi_phy_configure() with -EINVAL.
 
-Assuming U-Boot already programmed both registers does not hold for U-Boot
-builds without CONFIG_VIDEO, headless boots where HDMI is hotplugged later
-under Linux, or vendor bootloaders.  HDMI controller initialization, HPD,
-and DDC setup will fail on those systems.
+[ ... ]
+
+> +static int meson_hdmi_phy_probe(struct platform_device *pdev)
+> +{
+
+[ ... ]
+
+> +	if (data->has_tmds_clk) {
+> +		tmds_clk =3D devm_clk_get(dev, NULL);
+> +		if (IS_ERR(tmds_clk))
+> +			return dev_err_probe(dev, PTR_ERR(tmds_clk),
+> +					     "failed to get TMDS clock\n");
+> +	}
+
+[Severity: High]
+Will meson_hdmi_phy_probe() fail with -ENOENT on any Meson8/8b/8m2 DT that
+conforms to the updated binding?
+
+Earlier in this series, commit "dt-bindings: phy: amlogic: add GXBB, GXL and
+G12A HDMI TX PHY" removed the clocks property from
+amlogic,meson-hdmi-tx-phy.yaml (which has additionalProperties: false) and
+from both Meson8 examples because the clock is managed by the VPU.  With
+has_tmds_clk set on meson8_data and a mandatory devm_clk_get() here, any
+binding-compliant Meson8 DT fails to probe.  Either drop tmds_clk and
+has_tmds_clk, or switch to devm_clk_get_optional() if older DTs carrying
+clocks still need to be tolerated.
+
+> diff --git a/include/linux/phy/phy-meson-hdmi-tx.h b/include/linux/phy/ph=
+y-meson-hdmi-tx.h
+> new file mode 100644
+> index 0000000000000..fe76a5f7efdb2
+> --- /dev/null
+> +++ b/include/linux/phy/phy-meson-hdmi-tx.h
+> @@ -0,0 +1,19 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef __PHY_MESON_HDMI_TX_H
+> +#define __PHY_MESON_HDMI_TX_H
+> +
+> +struct device;
+> +struct regmap;
+> +
+> +enum meson_hdmi_phy_soc {
+> +	MESON_HDMI_PHY_GXBB,
+> +	MESON_HDMI_PHY_GXL,	/* GXL and GXM */
+> +	MESON_HDMI_PHY_G12A,
+> +};
+> +
+> +/* DEPRECATED: compat for DTs without "phys" on the HDMI TX node */
+> +struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
+> +					 struct regmap *hhi,
+> +					 enum meson_hdmi_phy_soc soc);
+> +
+> +#endif /* __PHY_MESON_HDMI_TX_H */
+
+[Severity: Low]
+Should meson_hdmi_phy_create_legacy() have a devm_ prefix and document its
+ownership contract?
+
+It allocates priv and the struct phy with devm_kzalloc_obj() and
+devm_phy_create(), so the returned handle is devres-managed and does not
+hold the consumer module and device references taken by phy_get().  If a
+caller releases it with phy_put() or of_phy_put() instead of
+devm_phy_destroy(), of_phy_put() underflows module_put() and drops the
+device reference early, leading to a use-after-free on devres teardown.
+
+The header also omits a forward declaration of struct phy and a stub for
+when CONFIG_PHY_MESON_HDMI_TX is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-meson-drm-=
-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr?part=3D7
+create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr?part=3D5
