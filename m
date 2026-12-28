@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37EA606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46277606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bZGpJn1+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hP3FRcf+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49F5010ED4F;
-	Mon, 28 Dec 2026 08:26:12 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1128C10ED0E;
- Mon, 28 Dec 2026 06:29:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7215810ED42;
+	Mon, 28 Dec 2026 08:26:16 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4F7B510ED0C;
+ Mon, 28 Dec 2026 06:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KU
- ftWlV79dMBqXnAob2g/ziC4WjxscRz3+ny3+Q2TOw=; b=bZGpJn1+xr91cBlNPo
- byLwY9ZGv/sFIT29xv85J/u8DIoMhXTIs5vXdbGQmFRvetHbvT46nz92u0SJFIP4
- S7cH4pQQXVNmGEFQGzIO2KP4mW2UL4O/HInQqhIUBjOkcEiVbquDr7s4/mN2KsbT
- aHOyrANPrVQH4v8ArLadln8ls=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=fP
+ JVnPAAff1czta+4QROqk0bW7VEL8oWCLRBseO5Jis=; b=hP3FRcf+IBehIme0r9
+ ICzXEvqnckOxFG1sTiPEOgPuHflVbFUcqCSjJfjpikWOdd3bum4pjWwSxTfPVhR3
+ 8ZrFg9mPruLxlUYDG6B3+of+YAl0Ac/UZzqkZdH7jbHcCv5BDSJ4X7CJvIImKmo4
+ 6sx7ya22x6qMW0OFNmFYylGqo=
 Received: from localhost.localdomain (unknown [])
- by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S6;
- Mon, 28 Dec 2026 14:28:33 +0800 (CST)
+ by gzsmtp3 (Coremail) with SMTP id PigvCgAn6Si+ATJr1t5FOg--.7597S2;
+ Mon, 28 Dec 2026 14:29:19 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
@@ -32,22 +32,22 @@ Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
  arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 4/13] drm/msm/dsi: start video mode after the panel has been
- initialised
-Date: Mon, 28 Dec 2026 14:28:16 +0800
-Message-ID: <20261228062827.1604-4-riverzhou2000@163.com>
+Subject: [PATCH 12/13] drm/msm/dsi: fix AHB clock staying enabled across
+ suspend
+Date: Mon, 28 Dec 2026 14:29:15 +0800
+Message-ID: <20261228062915.1664-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWF4fuF17ZF1rJr4xWF47twb_yoW5tFWxpr
- WYg34YyrWkZFy2va9rAa1UAr15AFZagayrG3ykKw1fZw12va4UWrn7uFy3Kr90yFy8JF1Y
- qan2yF1UurW8AFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jv5l8UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xLLz2syAZLgIgAA31
+X-CM-TRANSID: PigvCgAn6Si+ATJr1t5FOg--.7597S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtF15tw1UtryxCFyrJr1xAFb_yoW3Jr48pF
+ WUt3yYyrWkJas2gws3AwnrC3WYkw4ftay3tr9xG3Zava47Jr1jyFsavr1j9Fn8tr92kFy7
+ XFs7JFyDuF40vFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wHX22syAcHnxgAA3e
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,104 +68,236 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: ShioUmiusi <i@seaslug.moe>
+From: Arpit Saini <arpit.saini@oss.qualcomm.com>
 
-The DSI bridge starts video mode in atomic_pre_enable(), which runs before
-drm_panel_prepare(). Panels that ask for qcom,mdss-dsi-lp11-init - and the
-Novatek NT36523 in the Lenovo Y700 does - need the data lanes to stay in
-LP-11 while they are reset and while their init sequence is clocked out in
-LP mode. Starting the video stream first puts the lanes in high speed before
-the panel is ready, and the panel never answers.
+pm_clk_suspend()/resume() only call clk_disable()/clk_enable() for the
+AHB ("iface") clock, never clk_unprepare(), so prepare_count never
+reaches 0. The clock (and its source) stays reported as enabled
+through s2idle suspend even though the display stack is fully
+suspended:
 
-Move the host enable into atomic_enable(), which runs after the panel's
-prepare(). pre_enable keeps doing the power-on and PHY setup only.
+  disp_cc_mdss_ahb_clk [19200000] ->
+    disp_cc_mdss_ahb_clk_src [19200000] ->
+    bi_tcxo [19200000] -> xo-board [76800000]
+  disp_cc_mdss_ahb_clk_src [19200000] ->
+    bi_tcxo [19200000] -> xo-board [76800000]
 
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+Calling clk_prepare_enable()/clk_disable_unprepare() directly from the
+PHY's runtime_suspend/runtime_resume is not safe either, since it can
+deadlock against the PHY's own PLL clocks taking the global CCF
+prepare_lock during clk_prepare()/clk_unprepare().
+
+Fix this by moving clk_prepare()/clk_unprepare() out of the runtime PM
+path. clk_enable()/clk_disable() (spinlock only) stay in
+runtime_suspend/runtime_resume. clk_prepare()/clk_unprepare() move to
+suspend_late/resume_early, avoiding the prepare_lock collision and
+actually dropping prepare_count to 0. DPM_FLAG_NO_DIRECT_COMPLETE
+ensures these hooks always run on sleep.
+
+Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
+Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/758449/
+Link: https://lore.kernel.org/r/20261006-dsi-ahb-clk-suspend-fix-v1-1-67da848e1b0a@oss.qualcomm.com
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi_manager.c | 47 +++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 132 ++++++++++++++++++++++++--
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h |   4 +
+ 2 files changed, 127 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 199cbfb67..1e59c6b32 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -280,8 +280,6 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- {
- 	int id = dsi_mgr_bridge_get_id(bridge);
- 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
--	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
--	struct mipi_dsi_host *host = msm_dsi->host;
- 	bool is_bonded_dsi = IS_BONDED_DSI();
- 	int ret;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index e7815d69a..ffa9c3101 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -3,9 +3,9 @@
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
  
-@@ -297,26 +295,48 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- 		return;
- 	}
++#include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/platform_device.h>
+-#include <linux/pm_clock.h>
+ #include <linux/pm_runtime.h>
+ #include <dt-bindings/phy/phy.h>
  
-+	/*
-+	 * Video mode is deliberately not started here.
-+	 *
-+	 * pre_enable runs before drm_panel_prepare(), which is where the panel
-+	 * is reset and where its init sequence is sent. The vendor DT declares
-+	 * qcom,mdss-dsi-lp11-init and
-+	 * qcom,mdss-dsi-on-command-state = "dsi_lp_mode": the data lanes have
-+	 * to stay idle in LP-11 while that happens.
-+	 *
-+	 * There is no per-phase LP-11 hold in this driver, and the only way to
-+	 * keep the lanes out of high speed is to leave DSI_CTRL_VID_MODE_EN
-+	 * clear. Video mode is therefore started in atomic_enable(), after the
-+	 * panel is ready.
-+	 */
-+}
-+
-+static void dsi_mgr_bridge_enable(struct drm_bridge *bridge,
-+				  struct drm_atomic_commit *commit)
-+{
-+	int id = dsi_mgr_bridge_get_id(bridge);
-+	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
-+	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
-+	struct mipi_dsi_host *host = msm_dsi->host;
-+	bool is_bonded_dsi = IS_BONDED_DSI();
-+	int ret;
-+
-+	DBG("id=%d", id);
-+
-+	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
-+		return;
-+
- 	ret = msm_dsi_host_enable(host);
- 	if (ret) {
- 		pr_err("%s: enable host %d failed, %d\n", __func__, id, ret);
--		goto host_en_fail;
-+		return;
- 	}
- 
- 	if (is_bonded_dsi && msm_dsi1) {
- 		ret = msm_dsi_host_enable(msm_dsi1->host);
--		if (ret) {
-+		if (ret)
- 			pr_err("%s: enable host1 failed, %d\n", __func__, ret);
--			goto host1_en_fail;
--		}
- 	}
--
--	return;
--
--host1_en_fail:
--	msm_dsi_host_disable(host);
--host_en_fail:
--	dsi_mgr_bridge_power_off(bridge);
+@@ -610,6 +610,105 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
+ 	return -EINVAL;
  }
  
- void msm_dsi_manager_tpg_enable(void)
-@@ -452,6 +472,7 @@ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.attach = dsi_mgr_bridge_attach,
- 	.atomic_pre_enable = dsi_mgr_bridge_pre_enable,
-+	.atomic_enable = dsi_mgr_bridge_enable,
- 	.atomic_post_disable = dsi_mgr_bridge_post_disable,
- 	.mode_set = dsi_mgr_bridge_mode_set,
- 	.mode_valid = dsi_mgr_bridge_mode_valid,
++static int dsi_phy_prepare_ahb_clk(struct msm_dsi_phy *phy)
++{
++	int ret;
++
++	if (clk_is_enabled_when_prepared(phy->ahb_clk) || phy->ahb_clk_prepared)
++		return 0;
++
++	ret = clk_prepare(phy->ahb_clk);
++	if (!ret)
++		phy->ahb_clk_prepared = true;
++
++	return ret;
++}
++
++static void dsi_phy_unprepare_ahb_clk(struct msm_dsi_phy *phy)
++{
++	if (phy->ahb_clk_prepared) {
++		clk_unprepare(phy->ahb_clk);
++		phy->ahb_clk_prepared = false;
++	}
++}
++
++static int dsi_phy_runtime_suspend(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++
++	if (phy->ahb_clk_enabled) {
++		clk_disable(phy->ahb_clk);
++		phy->ahb_clk_enabled = false;
++	}
++
++	if (clk_is_enabled_when_prepared(phy->ahb_clk))
++		dsi_phy_unprepare_ahb_clk(phy);
++
++	return 0;
++}
++
++static int dsi_phy_runtime_resume(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++	int ret;
++
++	if (clk_is_enabled_when_prepared(phy->ahb_clk)) {
++		ret = clk_prepare_enable(phy->ahb_clk);
++		if (ret)
++			return ret;
++
++		phy->ahb_clk_prepared = true;
++	} else {
++		/* Do not enable an unprepared clock after a failed system resume. */
++		if (!phy->ahb_clk_prepared)
++			return -EIO;
++
++		ret = clk_enable(phy->ahb_clk);
++		if (ret)
++			return ret;
++	}
++
++	phy->ahb_clk_enabled = true;
++
++	return 0;
++}
++
++static int dsi_phy_suspend_late(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++	int ret;
++
++	ret = pm_runtime_force_suspend(dev);
++	if (ret)
++		return ret;
++
++	/* Runtime PM is quiesced, so it is safe to release preparation now. */
++	dsi_phy_unprepare_ahb_clk(phy);
++
++	return 0;
++}
++
++static int dsi_phy_resume_early(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++	int ret, resume_ret;
++
++	ret = dsi_phy_prepare_ahb_clk(phy);
++	/* Balance force_suspend even if restoring preparation failed. */
++	resume_ret = pm_runtime_force_resume(dev);
++
++	return ret ?: resume_ret;
++}
++
++static void dsi_phy_release_ahb_clk(void *data)
++{
++	struct msm_dsi_phy *phy = data;
++
++	/* Runtime PM is either not enabled yet or has already been quiesced. */
++	dsi_phy_runtime_suspend(&phy->pdev->dev);
++	dsi_phy_unprepare_ahb_clk(phy);
++}
++
+ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ {
+ 	struct msm_dsi_phy *phy;
+@@ -683,17 +782,31 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, phy);
+ 
+-	ret = devm_pm_runtime_enable(dev);
++	phy->ahb_clk = msm_clk_get(pdev, "iface");
++	if (IS_ERR(phy->ahb_clk))
++		return dev_err_probe(dev, PTR_ERR(phy->ahb_clk),
++				     "Unable to get iface clk\n");
++
++	/*
++	 * As a clock provider, the PHY can be runtime-resumed with the CCF
++	 * prepare_lock held. Keep clocks with separate enable operations
++	 * prepared across runtime PM, and only unprepare them during system
++	 * sleep (dsi_phy_suspend_late()/dsi_phy_resume_early()).
++	 */
++	ret = dsi_phy_prepare_ahb_clk(phy);
+ 	if (ret)
+-		return ret;
++		return dev_err_probe(dev, ret, "Unable to prepare iface clk\n");
+ 
+-	ret = devm_pm_clk_create(dev);
++	ret = devm_add_action_or_reset(dev, dsi_phy_release_ahb_clk, phy);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = pm_clk_add(dev, "iface");
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
++	/* Even a runtime-suspended PHY must release preparation for sleep. */
++	dev_pm_set_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
+ 
+ 	if (phy->cfg->ops.pll_init) {
+ 		ret = phy->cfg->ops.pll_init(phy);
+@@ -712,7 +825,8 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct dev_pm_ops dsi_phy_pm_ops = {
+-	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
++	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend_late, dsi_phy_resume_early)
+ };
+ 
+ static struct platform_driver dsi_phy_platform_driver = {
+@@ -720,7 +834,7 @@ static struct platform_driver dsi_phy_platform_driver = {
+ 	.driver     = {
+ 		.name   = "msm_dsi_phy",
+ 		.of_match_table = dsi_phy_dt_match,
+-		.pm = &dsi_phy_pm_ops,
++		.pm = pm_ptr(&dsi_phy_pm_ops),
+ 	},
+ };
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index d2277a976..63d30a257 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -107,6 +107,10 @@ struct msm_dsi_phy {
+ 	phys_addr_t lane_size;
+ 	int id;
+ 
++	struct clk *ahb_clk;
++	bool ahb_clk_prepared;
++	bool ahb_clk_enabled;
++
+ 	struct regulator_bulk_data *supplies;
+ 
+ 	struct msm_dsi_dphy_timing timing;
 -- 
 2.43.0
 
