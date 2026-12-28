@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C1A606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 06:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5943D606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 07:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0GoSF7h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqKVULri
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E7D910ED05;
-	Mon, 28 Dec 2026 06:59:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D08F10ED05
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:59:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF7D810ED1E;
+	Mon, 28 Dec 2026 07:01:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8A7610ED1E
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:01:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8639940027;
- Mon, 28 Dec 2026 06:59:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55B731F000D9;
- Mon, 28 Dec 2026 06:59:46 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CF1C560DED;
+ Mon, 28 Dec 2026 07:01:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740661F000D9;
+ Mon, 28 Dec 2026 07:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798441186;
- bh=ray18Eg+XOo6qNMbL74WPDZ6+SlREjF0uSOQ/4ZX54Y=;
+ s=k20260515; t=1798441269;
+ bh=cBr8MPbxrz/3yE5+Z2/bIFcc0q/8MqUz5SHtKDz4JhA=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=V0GoSF7hwAeapYbSbk7+Io6SSmwKJ8iw4KdUZgX4c/ZOlApx89rIdqGenhoOiGVGc
- erZND73q749Dkxk2U4b0ZAAchUWeg7a4Bx+JyZKq2foaKMt86qcV4nx3adebH09MIf
- 0PY7GTBm6JmZSIEEJBA35Hjr8+RWuxUtUKlpKSae8Qnnwk8BboYsE51HQ6keuQmIbj
- 0pqi/C860DyAUg7gNbpemTQpa+y9vHJSr6AFqS2nO1gPIK+lHaw7TD6E2/mrIhCViZ
- XZco60TlgtKGFd4f9UAdXBLwRx4wdjZgMd+1825L+4Xka8LSY2JVPAzk1YOdlyu20Z
- Ak9porYi7dzVw==
-Message-ID: <sashiko-outbox-290088@kernel.org>
+ b=jqKVULriVNZ4oRGDyy/nrtyFvyv4DCZ8V2m/MDmbyxm1mlr9Gacd+oK5RvTOdtpSX
+ pjXxaw6YyOfracUMkeIvp0oQWvUFsuqsTbP3I27nNJ/Pvc8HjBI+vw4UbjfJ8zW06m
+ Y62PzWkYiRW8ykdywqT3+SKN0fJhB+e5nqJqDitk5ktSPZ26K48F1h2EZZHXRizbxE
+ n+b/z4wFv4olguYwFGuV31ajA5o5WagIlVos9ghEN5sMhEtW9IZT9pZF/3woQOeJlB
+ 6JeYEG6FTZlKmDz/mieiL89zYKvDbZ5qGTNjrNnS8WWv90tX6XVsAmcAuD9r5H0WEC
+ ocRpjjZHw3EUg==
+Message-ID: <sashiko-outbox-290090@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] drm/bridge: analogix-anx6345: check link status and
- retry on failure
+Subject: Re: [PATCH 3/5] drm/bridge: analogix-anx6345: enable the panel
+ after link training
 To: "Vasily Khoruzhick" <anarsoul@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228064814.2216800-3-anarsoul@gmail.com>
+In-Reply-To: <20261228064814.2216800-4-anarsoul@gmail.com>
 References: <20261228064814.2216800-1-anarsoul@gmail.com>
- <20261228064814.2216800-3-anarsoul@gmail.com>
+ <20261228064814.2216800-4-anarsoul@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:59:45 +0000
+Date: Mon, 28 Dec 2026 07:01:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,83 +59,110 @@ X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/bridge: analogix-anx6345: unbounded lane_count causes
-  stack OOB read
-- [Low] drm/bridge: analogix-anx6345: missing Fixes trailer for commit
-  6aa192698089
+- [Low] drm/bridge: analogix-anx6345: missing Fixes trailer for bug fix
+- [Low] drm/bridge: anx6345_dp_link_training() lacks upper bound check
+  on lane_count
+- [Low] drm/bridge: missing poweroff/return on
+  anx6345_config_dp_output() failure
 --
 
-commit bc5b4543e0a21ecf13fb9d371c8a2358649ab9a1
+commit 61ad515eb6fb5a4937b50bce71fcb32931eb13cf
 Author: Vasily Khoruzhick <anarsoul@gmail.com>
 
-> drm/bridge: analogix-anx6345: check link status and retry on failure
+> drm/bridge: analogix-anx6345: enable the panel after link training
 >
-> If channel equalization fails, the bridge doesn't report any error in
-> SP_DP_LT_CTRL_REG. The driver enables video output on a link that is not
-> trained, and the display stays black without any message in the log.
+> anx6345_bridge_enable() calls drm_panel_enable() before the panel is even
+> powered up, so the backlight is turned on long before there is any video.
+> If link training has to be retried, it is visible as an extra blink.
 >
-> Check link status on the sink after training, and power cycle the bridge
-> and the panel and try again if the link is not trained. Check the lanes
-> that the bridge reports in SP_DP_LANE_COUNT_SET_REG after training, not
-> the maximum that the sink supports, in case the lane count was reduced.
+> It also means that the backlight is off only for tens of milliseconds if
+> the display is disabled and then enabled again right away, while the
+> datasheet of the panel used in Pinebook requires at least 100 ms.
 >
-> While at it, fix waiting for the end of training. SP_DP_LT_INPROGRESS is
-> not set when the register is read for the first time, so the driver
-> doesn't wait at all. SP_LT_EN is cleared by the chip once training is
-> done, which takes about 3 ms, so wait for it as well and poll more often.
-> Lower the timeout to 500 ms, since the driver now retries and waiting for
-> 5 seconds on every attempt would stall the modeset for too long.
+> Enable the panel once the link is trained and video output is enabled.
+> Disable it first in anx6345_bridge_disable(), before video is turned off.
+>
+> The panel is not enabled now if the bridge fails to start, so don't try to
+> disable it in this case.
 >
 > Signed-off-by: Vasily Khoruzhick <anarsoul@gmail.com>
 
 [Severity: Low]
-This fixes the link training wait and missing status checks.  Should this
-include:
+This fixes the panel enable/disable ordering introduced in the initial
+driver.  Should this include:
 
   Fixes: 6aa192698089 ("drm/bridge: Add Analogix anx6345 support")
 
 > diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c b/drivers=
 /gpu/drm/bridge/analogix/analogix-anx6345.c
-> index a5bf5853c645d..06c759407920f 100644
+> index 06c759407920f..14ff88c6137e9 100644
 > --- a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
 > +++ b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
 
 [ ... ]
 
-> @@ -268,10 +271,42 @@ static int anx6345_dp_link_training(struct anx6345 =
-*anx6345)
+> @@ -700,9 +704,6 @@ static void anx6345_bridge_enable(struct drm_bridge *=
+bridge,
+>  	struct anx6345 *anx6345 =3D bridge_to_anx6345(bridge);
+>  	int err;
+> =20
+> -	if (anx6345->panel)
+> -		drm_panel_enable(anx6345->panel);
+> -
+>  	err =3D anx6345_start(anx6345);
+
+[Severity: Low]
+Can anx6345_dp_link_training() (reached via anx6345_start() ->
+anx6345_start_once(), updated in commit "drm/bridge: analogix-anx6345:
+check link status and retry on failure") read past link_status[]?
+
+drivers/gpu/drm/bridge/analogix/analogix-anx6345.c:anx6345_dp_link_training=
+() {
+	...
+	lane_count &=3D DP_LANE_COUNT_MASK;
+
+	if ((value & SP_LT_ERROR_TYPE_MASK) || !lane_count ||
+	    !drm_dp_channel_eq_ok(link_status, lane_count)) {
+	...
+}
+
+lane_count is masked with DP_LANE_COUNT_MASK (up to 15) and only checked
+for zero, while drm_dp_channel_eq_ok() indexes the 6-byte stack array
+link_status[lane >> 1] without bounds checking.  A non-conforming sink or
+faulting I2C read reporting 13..15 lanes causes a 2-byte stack over-read.
+
+Checking !drm_dp_lane_count_is_valid(lane_count) (or rejecting values
+above 4) prevents both the stack over-read and misreading unrelated
+status bytes for lane counts 5..12.
 
 [ ... ]
 
-> +	/* The chip may have reduced the lane count during training */
-> +	err =3D regmap_read(anx6345->map[I2C_IDX_DPTX], SP_DP_LANE_COUNT_SET_RE=
-G,
-> +			  &lane_count);
-> +	if (err)
-> +		return err;
+> @@ -712,6 +713,10 @@ static void anx6345_bridge_enable(struct drm_bridge =
+*bridge,
+>  	err =3D anx6345_config_dp_output(anx6345);
+>  	if (err)
+>  		DRM_ERROR("Failed to enable DP output: %d\n", err);
 > +
-> +	lane_count &=3D DP_LANE_COUNT_MASK;
-> +
-> +	if ((value & SP_LT_ERROR_TYPE_MASK) || !lane_count ||
-> +	    !drm_dp_channel_eq_ok(link_status, lane_count)) {
+> +	/* Turn on the backlight only when there is something to show */
+> +	if (anx6345->panel)
+> +		drm_panel_enable(anx6345->panel);
+>  }
 
-[Severity: Medium]
-Can this read past the end of link_status[] on the stack?
+[Severity: Low]
+Should this skip drm_panel_enable() when anx6345_config_dp_output()
+fails?
 
-DP_LANE_COUNT_MASK allows lane_count up to 15, and earlier in
-anx6345_dp_link_training() the sink's DP_MAX_LANE_COUNT is written to
-SP_DP_LANE_COUNT_SET_REG without validation.
+Video output stays muted and disabled (SP_VIDEO_MUTE set, SP_VIDEO_EN
+cleared in anx6345_dp_link_training()) until anx6345_config_dp_output()
+succeeds.  Falling through on an I2C error turns on the panel and
+backlight with a blank display, contradicting the comment above.
 
-If SP_DP_LANE_COUNT_SET_REG reads back a value above 4,
-drm_dp_channel_eq_ok() indexes link_status[lane >> 1] into non-lane
-status bytes for 5..12 lanes and past the 6-byte stack array for 13..15
-lanes.
-
-Checking !drm_dp_lane_count_is_valid(lane_count) instead of !lane_count
-would restrict it to 1, 2, or 4 lanes.
+To avoid a panel enable/disable imbalance in anx6345_bridge_disable(),
+the error path would need to power down the bridge modules and call
+anx6345_poweroff(anx6345) before returning.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228064814.2216=
-800-1-anarsoul@gmail.com?part=3D2
+800-1-anarsoul@gmail.com?part=3D3
