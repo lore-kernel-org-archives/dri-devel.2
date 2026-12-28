@@ -2,41 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B077A606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9134D606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jcL6Nnwk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B45B710ED49;
-	Mon, 28 Dec 2026 08:26:11 +0000 (UTC)
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0481F10E3EA
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:11:38 +0000 (UTC)
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
- 2026 21:11:33 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <khilman@baylibre.com>, <jbrunet@baylibre.com>,
- <martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
- <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
- <simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson
- CVBS DAC
-Date: Mon, 28 Dec 2026 05:11:10 +0000
-Message-ID: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2E8310ED41;
+	Mon, 28 Dec 2026 08:26:10 +0000 (UTC)
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com
+ [209.85.215.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D034010E6AC
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 02:44:56 +0000 (UTC)
+Received: by mail-pg1-f182.google.com with SMTP id
+ 41be03b00d2f7-ce41378f809so3768017a12.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 18:44:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798425896; x=1799030696; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
+ b=jcL6NnwkIwEiENFQwnUm3gOuCDRFicknYMDNTS+xNpnXo3foNTxR2lktSyQsdKepGr
+ vnoEX3o2Z33uDWm6d3IaNtj9fzTbtKeTNeh2vizIFprNm/2UkO+J6khZrMMYSfjr4z3Y
+ WTTSX8rLGyjBvbbBBFd2l7S/Y4fyNLXy+5Hq74rjF527VVSH0Ib00KOZNgeIR4tXL0p9
+ lKL1mORAlPUADbUhQcCN/5bcxcpQo4/e+aPPFATGc8exRNAjK6xQY0do4o9KLlfDqgZo
+ RtQGG0lefeHttNhT09Igum2FDiFSfusgVtegeNqNo86Lk4NJKQpVPoeHy/U1v1de8pZl
+ pn2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798425896; x=1799030696;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
+ b=mjRv44MSlBDL7l95BS6SkdD0u6vbhFzBahkSnbd6k1l3hWiv9mPB2oJUyWuUKIDaLt
+ qjYb4mV96YxXlQFJ02bydig8Y1mG+4kX7LYrxE3g4WNabFlvjNAt8SH3coFkiz1jpM9l
+ wtbzzCsCIibosk1+8ZNHf5SL6HfjsJXMikFbGHbu7Scoep351u5synPylJmJhAkp/puJ
+ T8dZyn5IKJEgaH+176pGw7mz24ZjUvHPs35qbY/Xyoo/1lyW1Dpb8TggFwJ+OfUeQtzC
+ RV+Sf9VZhy6S+6aMBJqu8lxfGfr5k+Yh7tSmvI5pCH0zaC8Tu8LNGGC8WXWuNuLY+D6w
+ OmaA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFOjm+Nh1XO51RHMZStDh7PnDaBEuoraOw+jR2BYtf1wqHYjWCnDqZx7j37NTBjBfo/h76LdxSYNeA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGakuVPzW9Q8kIZbDfKgCzQRBelw1ltgUVvTCslthZL7wONbB/A
+ QkfSXztVGIru9PE7wRmDSceldjbmIQDE94NQQAGCvNPKlUfEE1wa9+TG
+X-Gm-Gg: AZFdTZd09vGUEi6O3HySIplRDr60VHto69hO9P5cgsQYt/9RcDLtSgTPQkmgaNOUwUx
+ CB9KmKUWZuhq4QfADLLJwDmSVgjhusHiOwzvIdnwoQHfN959YPNbD7QsBPqWyU3HdoeUgCBplpj
+ TqiFEXhUjl6cx81ikMsaI/BJ5sv+o3UyMIDYXKqpG7msuSayyZzVOK84RSdEdYWHlqyQ8bITFGU
+ XMjVMwcQZlotHseH0lYpYfh0Ljn8IZMnCfWHooLV4sH+g0hboCcI3PLjrANDpunjt1fguAkYRja
+ 1inDr3WYc1MA1eJgIXJW9tEyYsecdJCjkENNKsgkalCjvlc0PYrR2WeZErEFW2pC8BxUr3iSpQY
+ 7WAdGPGl5AuhNcD9CX5SjIn9HDhkcLq7U6da7AZx17VtTCQNsn34UOXSZEUzvsg64U7CKLOy1Tk
+ 1yUEAWkzljAkcsu5T3R9XL/gZYx3O6c5IyUipm6+BgzjAPFurhEdrKLD98P3+6ZHdiMcQm/Bnhw
+ XJIwYUUnUOUYjkWYFOKaimNSfMCn6thkBCmCXM9CEenXcWzm2DTYAVf0eHwFLKyRBYVV4/Fq/p8
+ DAojTWCtzK27ecSnetceSjW697g1HarIAv7bNvUwSzle8b1zfFK1NYf7kKJySlp1s1qyArSOIrS
+ MSfASgkkG69n+ZFCvC2yYBQ7OKKgge7agf4b04CKkDgKSSGG4tbT8rOZlVA==
+X-Received: by 2002:a17:90b:3c08:b0:3bb:c133:3f48 with SMTP id
+ 98e67ed59e1d1-3bbc1333ff9mr15857045a91.50.1798425896184; 
+ Sun, 27 Dec 2026 18:44:56 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24623b244sm18915732b3a.12.2026.12.27.18.44.54
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sun, 27 Dec 2026 18:44:55 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>,
+ Jesse Barnes <jbarnes@virtuousgeek.org>, Yinghai Lu <yinghai@kernel.org>,
+ Alex Chiang <achiang@hp.com>, linux-kernel@vger.kernel.org,
+ Yifan Feng <yifan.feng@bytedance.com>
+Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a
+ resource tree
+Date: Sun, 27 Dec 2026 18:44:53 -0800
+Message-Id: <20261228024453.89861-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+ <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -49,151 +110,84 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+On Mon, 14 Dec 2026, Ilpo Järvinen wrote:
 
-Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
-bindings for this IP.
+> pci_bridge_release_resources() and the BAR resize rollback release
+> everything underneath a bridge window using release_child_resources().
+> Releasing children does not differentiate between PCI resources and
+> other resources, such as regions requested by a driver, so resources
+> that are in use can be ripped out.
 
-The VDAC clock is part of the VPU clock tree and is currently managed
-by the DRM CVBS encoder through the VPU node, so this binding does not
-describe a clock for the PHY.
+I ran into this with a failed SHPC hot-add in QEMU and tested the
+series on that case.
 
-Also declare the compatible for the S4 SoC, which shares the same
-programming interface.
+Setup: QEMU 7.2, q35, x86-64 with KVM. pcie-root-port ->
+pcie-pci-bridge -> pci-bridge with shpc=on (02:01.0) -> bus 03 with one
+edu device at boot (BAR 0 is 1 MiB, no driver). The memory window of
+02:01.0 is [mem 0xfe200000-0xfe3fffff] and has no room to grow, because
+BAR 0 of 02:01.0 itself is at 0xfe400000. Then two hot-adds on bus 03:
+an e1000e (fits, the driver binds, link up) and a second edu device
+(does not fit).
 
-Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
----
- .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
- .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
- 2 files changed, 99 insertions(+)
+On pci/next (82b2a2eebcde) the second hot-add gives:
 
-diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
-new file mode 100644
-index 0000000000000..e759890563f0c
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
-@@ -0,0 +1,90 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+# Copyright (C) 2026 Amlogic, Inc. All rights reserved
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Amlogic Meson Composite Video Baseband Signal DAC
-+
-+maintainers:
-+  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-+
-+description: |+
-+  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
-+  syscon node with the required property:
-+
-+  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
-+
-+  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
-+  syscon node with the required property:
-+
-+  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
-+
-+  Refer to the bindings described in
-+  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-+
-+  On S4 the CVBS DAC registers are located in the ANACTRL register area
-+  which is not modeled as a syscon. The CVBS DAC node is then a standalone
-+  node with its own reg property describing the VDAC registers.
-+
-+properties:
-+  $nodename:
-+    pattern: "^video-dac@[0-9a-f]+$"
-+
-+  compatible:
-+    items:
-+      - enum:
-+          - amlogic,meson8-cvbs-dac
-+          - amlogic,meson8b-cvbs-dac
-+          - amlogic,meson-gxbb-cvbs-dac
-+          - amlogic,meson-gxl-cvbs-dac
-+          - amlogic,meson-g12a-cvbs-dac
-+          - amlogic,meson-s4-cvbs-dac
-+      - const: amlogic,meson-cvbs-dac
-+
-+  reg:
-+    maxItems: 1
-+
-+  nvmem-cells:
-+    maxItems: 1
-+
-+  nvmem-cell-names:
-+    items:
-+      - const: cvbs_trimming
-+
-+  "#phy-cells":
-+    const: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#phy-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    video-dac@2f4 {
-+      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
-+      reg = <0x2f4 0x8>;
-+
-+      #phy-cells = <0>;
-+
-+      nvmem-cells = <&cvbs_trimming>;
-+      nvmem-cell-names = "cvbs_trimming";
-+    };
-+  - |
-+    video-dac@2ec {
-+      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
-+      reg = <0x2ec 0x8>;
-+
-+      #phy-cells = <0>;
-+    };
-+  - |
-+    video-dac@82c0 {
-+      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
-+      reg = <0x82c0 0x8>;
-+
-+      #phy-cells = <0>;
-+    };
-diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-index f3a85c67ce8a8..0285ac1dad891 100644
---- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-+++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-@@ -24,9 +24,18 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-   clock-controller:
-     type: object
- 
-+  video-dac:
-+    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
-+
-   power-controller:
-     $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
- 
+  release child resource [mem 0xfe200000-0xfe2fffff]
+  release child resource [mem 0xfe300000-0xfe31ffff]
+  release child resource [mem 0xfe300000-0xfe31ffff]
+  release child resource [mem 0xfe320000-0xfe33ffff]
+  release child resource [mem 0xfe320000-0xfe33ffff]
+  release child resource [mem 0xfe340000-0xfe343fff]
+  release child resource [mem 0xfe340000-0xfe343fff]
+  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: releasing
+  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
+  e1000e 0000:03:02.0: BAR 0 [mem size 0x00020000]: can't assign; no space
 
--- 
-2.49.0
+The BARs of the e1000e and the regions of its driver are gone from
+/proc/iomem and 02:01.0 is left without a memory window. Setting eth0
+down and up after that gives "eth0: Hardware Error" and no carrier.
+
+With v3 of this series (applied on ad6a20c6f7bd and merged into the
+same pci/next, with one conflict in the #include lines of
+drivers/pci/pci.h):
+
+  e1000e 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe31ffff]: can't release; contains resources in use
+
+The window and the BARs under it stay as they were, and eth0 still
+comes up with carrier. Only the new edu device is left without BAR 0.
+
+A second topology where the window can grow (one more pci-bridge with
+mem-reserve=8M above the SHPC bridge, three edu devices) behaves as
+before: the window grows from 2 to 3 MiB and all three BARs are
+assigned.
+
+Each case ran twice with the same result. A build of the series with
+KASAN and lockdep reported nothing in these cases. The BAR resize
+paths were not tested.
+
+Tested-by: Yifan Feng <yifan.feng@bytedance.com>
+
+One case is the same with and without the series, in case it is of
+interest. With a second edu device in place of the e1000e, so that no
+driver is bound on bus 03, the hot-add that does not fit still releases
+the window and both assigned BARs, and nothing is assigned afterwards:
+
+  pci 0000:03:01.0: BAR 0 [mem 0xfe200000-0xfe2fffff]: released
+  pci 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe3fffff]: released
+  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: released
+  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
+
+Is that covered by your pending changes? I can test them with this
+setup too.
+
+The test scripts were written with the help of an AI coding assistant.
+
+Thanks,
+Yifan
