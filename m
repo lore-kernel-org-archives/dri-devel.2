@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4333606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3994606A6A0
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl6mJQvY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMPOCUQH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2128A10EF5F;
-	Mon, 28 Dec 2026 17:04:10 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9571210E76C
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:04:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 345E010EF15;
+	Mon, 28 Dec 2026 17:04:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6E9C410EF15
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:04:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C419060EF2;
- Mon, 28 Dec 2026 17:04:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69BEB1F000D9;
- Mon, 28 Dec 2026 17:04:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2ABB742F78;
+ Mon, 28 Dec 2026 17:04:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFA301F000D9;
+ Mon, 28 Dec 2026 17:04:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798477442;
- bh=4r0HtE7PB2lFB9oFAALJ7fJc9qUm6b8t51lfS0GezXE=;
+ s=k20260515; t=1798477448;
+ bh=Bj+MT8BbtKsfFDnaD7gPtzZbuT6nPASaB48aYWHpMiU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Dl6mJQvYI1XdoDd0LCVnDZNKpwRrYbm+eD3WVbs7EUgVj77YIsVeJIMAig/rxMyR2
- +jL0W4ZzueAfbLzbJp9SiMOHgkGv4TA8bPLtD2GAgvDDXJh38jHVPYLHP8R2kFVPK7
- wobGxIHHT4d4pysq59ygBOyc5XrbuVIPn5/q7oA4OGhuSDYu4zV/uK+WIHJ6wdGX4C
- qfS10UxA+NXVxQUdrYH8nBmyktCWDR683vZpp21FQdRtOvRrGA+QE5QLU9xVriow7l
- ACuXeTWKOxwuWVGwkJxgZtD6Bic2GxfatqAnfLmne0B1wpeho6cJKyAImN2skweoQE
- TbB3CIwW7OHnw==
-Message-ID: <sashiko-outbox-290646@kernel.org>
+ b=BMPOCUQH65UkBm9HE019W/3z/j2nRSoXtyBpHHdZbc3cYwUVh1pQZedGx4jA5LUOu
+ SwJMKn+ZeuoKxbT9uEMRmX1tmdt1BaYl8VHfVZMAbDB+Z2D13BPWtLSHMoWw+zpnP5
+ OkUSW6dy4cpg/KktNe47y8cDCgYlfTPbvig/PlglXiW8abWKYiZfMZ2tR3apHiLBdB
+ YPTbM5gJ27mQHUU67+LNs6fP2DFm8TSP85IQO5MwS4WgJ39X+J4/QRG94/c7SURLz2
+ S4hcJ2rWpkJekqi2RW/tJ++lT5MJEyoemuqDUfbSPtfjbH3WtQPcj4LWtu1QA7pjKD
+ CajI+2yRKODPg==
+Message-ID: <sashiko-outbox-290647@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] drm/fl2000: Add frame streaming
+Subject: Re: [PATCH v4 2/4] drm/fl2000: Add ITE IT66121 HDMI transmitter
+ support
 To: "Angel Gabriel Crispin Valdivia" <angelcrispinvaldivia@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-fl2000-upstream-v4-3-57ea7be1f93f@gmail.com>
+In-Reply-To: <20261228-fl2000-upstream-v4-2-57ea7be1f93f@gmail.com>
 References: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
- <20261228-fl2000-upstream-v4-3-57ea7be1f93f@gmail.com>
+ <20261228-fl2000-upstream-v4-2-57ea7be1f93f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:04:01 +0000
+Date: Mon, 28 Dec 2026 17:04:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,222 +60,147 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/fl2000: out-of-bounds read in fl2000_read_span() when skew
-  > offset
-- [Medium] drm/fl2000: zero stream->max_segment on non-DMA HCDs in
-  fl2000_stream_create()
-- [Medium] drm/fl2000: unaligned source reads via fl2000_read_span()
-  skew
-- [Medium] drm/fl2000: fl2000_stream_data_completion() ignores
-  urb->status
-- [Medium] drm/fl2000: missing flush_kernel_vmap_range() after buffer
-  zeroing
-- [Medium] drm/fl2000: unused spare buffers in FL2000_SB_NUM double
-  memory and copy work
-- [Low] drm/fl2000: order-0 page loop in fl2000_alloc_sb() fragments SG
-  and xHCI TRBs
+- [High] drm/fl2000: NULL regmap_bus bypasses IT66121 bank paging
+- [Medium] drm/fl2000: priv->client UAF via regmap debugfs on teardown
+- [Low] drm/fl2000: duplicate IT66121 bridge driver instead of reusing
+  ite-it66121
+- [Low] drm/fl2000: stale devres comment in it66121_i2c_init()
 --
 
-commit 104f0d055db32e7384c4edae87e62b4c46922be8
+commit 1016c9594c51a2500376137894eba506586112f7
 Author: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 
-drm/fl2000: Add frame streaming
+drm/fl2000: Add ITE IT66121 HDMI transmitter support
 
-This commit adds USB bulk frame streaming for the FL2000 driver, using a
-shadow framebuffer, incremental damage replay, and a pool of scatter-gather
-URB buffers.
+This commit probes the ITE IT66121 HDMI transmitter on the FL2000 I2C bus
+and registers it as a DRM bridge with detect, EDID read, and atomic mode
+programming support.
 
-> diff --git a/drivers/gpu/drm/fl2000/fl2000_streaming.c b/drivers/gpu/drm/=
-fl2000/fl2000_streaming.c
+> diff --git a/drivers/gpu/drm/fl2000/fl2000_it66121.c b/drivers/gpu/drm/fl=
+2000/fl2000_it66121.c
 > new file mode 100644
-> index 0000000000000..72e932baaced8
+> index 0000000000000..e6ba4934125a5
 > --- /dev/null
-> +++ b/drivers/gpu/drm/fl2000/fl2000_streaming.c
-> @@ -0,0 +1,901 @@
+> +++ b/drivers/gpu/drm/fl2000/fl2000_it66121.c
 
 [ ... ]
 
-> +#define FL2000_SB_MIN 3
-> +#define FL2000_SB_NUM (FL2000_SB_MIN * 2)
-
-[Severity: Medium]
-Can the extra buffers in FL2000_SB_NUM ever be used, or do they just double
-memory and copy overhead?
-
-fl2000_stream_enable() sets stream->credits to FL2000_SB_MIN, and
-fl2000_stream_data_completion() returns the buffer to render_list before
-incrementing stream->credits, so at most three buffers can ever be off
-render_list at once.  Because buffers rotate through render_list in FIFO
-order, all six are still kept up to date, doubling pinned page and vmalloc
-usage (about 71 MiB wasted at 4K 24bpp) as well as shadow-to-URB copy work.
-
-[ ... ]
-
-> +	for (int i =3D 0; i < nr_pages; i++) {
-> +		sb->pages[i] =3D alloc_page(GFP_KERNEL);
-> +		if (!sb->pages[i])
-> +			goto error;
-> +	}
-> +
-> +	ret =3D sg_alloc_table_from_pages_segment(&sb->sgt, sb->pages, nr_pages=
-, 0, size,
-> +						stream->max_segment, GFP_KERNEL);
-
-[Severity: Low]
-Could fl2000_alloc_sb() try higher-order allocations with fallback instead =
-of
-only order-0 pages?
-
-On fragmented memory without IOMMU coalescing, individual 4 KiB pages yield
-up to 1,519 (1080p) or 6,075 (4K) scatterlist entries per URB, which
-xhci_queue_bulk_tx() must enqueue and expand the transfer ring for using
-GFP_ATOMIC under xhci->lock with interrupts disabled.  It can also trip the
-sb->sgt.orig_nents > sg_tablesize check below unnecessarily on controllers
-with a bounded sg_tablesize.
-
-[ ... ]
-
-> +	INIT_LIST_HEAD(&sb->list);
-> +	memset(sb->vaddr, 0, nr_pages << PAGE_SHIFT);
-
-[Severity: Medium]
-Is flush_kernel_vmap_range() missing after zeroing sb->vaddr here and in
-fl2000_stream_mode_set()?
-
-Right after fl2000_stream_enable(), stream->newest_sb is NULL.  If
-fl2000_stream_build() fails mutex_trylock(&stream->shadow_lock) during an
-active plane update, it returns written =3D false and fl2000_stream_work()
-skips flush_kernel_vmap_range().  On aliasing-cache architectures, USB DMA
-can then transmit uninitialized pages or stale previous-mode pixels from RAM
-instead of the zero-fill.
-
-[ ... ]
-
-> +static void fl2000_stream_data_completion(struct urb *urb)
+> +static int it66121_regs_init(struct it66121_priv *priv, struct device *d=
+ev)
 > +{
-> +	struct fl2000_stream_buf *cur_sb =3D urb->context;
-> +	struct fl2000_stream *stream =3D cur_sb->stream;
-> +
-> +	scoped_guard(spinlock_irqsave, &stream->list_lock)
-> +		list_move_tail(&cur_sb->list, &stream->render_list);
-> +
-> +	atomic_inc(&stream->frames);
-> +
-> +	/* Return the credit and kick the transmit work */
-> +	atomic_inc(&stream->credits);
-> +	wake_up(&stream->credits_wq);
-> +
-> +	fl2000_urb_status(urb->dev, urb->status);
-> +
-> +	usb_free_urb(urb);
-> +}
-
-[Severity: Medium]
-Should fl2000_stream_data_completion() check the return value of
-fl2000_urb_status() before returning a credit and counting the frame?
-
-If bulk OUT endpoint 1 halts (-EPIPE), nothing calls usb_clear_halt(), so
-every URB completes immediately with -EPIPE and replenishes stream->credits,
-driving fl2000_stream_work() into a tight loop of URB allocations and
-multi-megabyte DMA mappings.  Unconditionally incrementing stream->frames
-also counts failed and unlinked URBs as sent frames in
-fl2000_stream_report().
-
-[ ... ]
-
-> +static void fl2000_xrgb8888_to_rgb888_line(u8 *frame, size_t line, const=
- __le32 *sbuf,
-> +					   u32 x_start, u32 x_end)
-> +{
-> +	size_t xx =3D line + (size_t)x_start * 3;
-> +
-> +	for (unsigned int x =3D x_start; x < x_end; x++) {
-> +		u32 pix =3D le32_to_cpu(*sbuf++);
-> +
-> +		frame[xx++ ^ 4] =3D (pix & 0x000000FF) >> 0;
-> +		frame[xx++ ^ 4] =3D (pix & 0x0000FF00) >> 8;
-> +		frame[xx++ ^ 4] =3D (pix & 0x00FF0000) >> 16;
-> +	}
-> +}
-> +
-> +static void fl2000_rgb565_to_frame_line(u16 *frame, size_t line, const u=
-16 *sbuf, u32 x_start,
-> +					u32 x_end)
-> +{
-> +	for (unsigned int x =3D x_start; x < x_end; x++)
-> +		frame[(line + x) ^ 2] =3D *sbuf++;
-> +}
-
-[Severity: Medium]
-Can *sbuf++ here perform unaligned 32-bit or 16-bit loads?
-
-When fl2000_read_span() takes the write-combining path, it returns
-stream->line_buf + skew where skew =3D (addr + offset) & 15.  DRM core acce=
-pts
-byte-aligned linear pitches[0] and offsets[0] from userspace, so sbuf can be
-misaligned, triggering hardware alignment faults on strict-alignment
-architectures or UBSAN warnings.  Using get_unaligned_le32() /
-get_unaligned() (or rejecting unaligned pitches and offsets) would avoid
-this.
-
-[ ... ]
-
-> +	addr =3D src.is_iomem ? (__force uintptr_t)src.vaddr_iomem : (uintptr_t=
-)src.vaddr;
-> +	skew =3D (addr + offset) & 15;
-> +	if (skew > offset)
-> +		skew =3D 0;
-> +
-> +	iosys_map_incr(&src, offset - skew);
-> +	drm_memcpy_from_wc(&dst, &src, ALIGN(len + skew, 16));
-> +
-> +	return stream->line_buf + skew;
+> +	priv->regmap =3D devm_regmap_init(dev, NULL, priv, &it66121_regmap_conf=
+ig);
+> +	if (IS_ERR(priv->regmap))
+> +		return PTR_ERR(priv->regmap);
 
 [Severity: High]
-Can this read past the end of the source mapping when skew > offset?
+Does passing a NULL regmap_bus here bypass bank paging in
+it66121_regmap_banks?
 
-drm_gem_fb_vmap() advances the iosys_map by userspace fb->offsets[0], so
-addr is not guaranteed to be 16-byte aligned.  For example, on a 4096-byte
-imported XRGB8888 dma-buf with offsets[0] =3D 4, width =3D 1023, height =3D=
- 1, and
-pitch =3D 4092, row 0 has offset =3D 0 and skew =3D 4 > offset, which reset=
-s skew
-to 0 while ALIGN(len + skew, 16) still reads 4096 bytes from base + 4,
-faulting 4 bytes past the end of the vmap into the guard page.
+When bus is NULL and config->read/write are unset, __regmap_init() installs
+config->reg_read and config->reg_write directly:
 
-Since src is already unaligned when skew > offset, falling back to
-iosys_map_memcpy_from() there avoids the out-of-bounds read.
+drivers/base/regmap/regmap.c:__regmap_init() {
+    ...
+	} else if (!bus) {
+		map->reg_read  =3D config->reg_read;
+		map->reg_write =3D config->reg_write;
+		map->reg_update_bits =3D config->reg_update_bits;
+
+		map->defer_caching =3D false;
+		goto skip_format_initialization;
+    ...
+}
+
+Because _regmap_select_page() only runs in bus-backed helpers,
+it66121_write_avi_infoframe() never selects Bank 1 for 0x158-0x165.
+i2c_smbus_write_byte_data() truncates them to 0x58-0x65, overwriting
+Bank 0 clock, PLL, and AFE registers and leaving Bank 1 unprogrammed.
+
+Passing a static const struct regmap_bus with .reg_read and .reg_write
+to devm_regmap_init() routes accesses through the paged bus helpers.
 
 [ ... ]
 
-> +	if (!usb_dev->bus->sg_tablesize || !usb_dev->bus->sysdev) {
-> +		dev_err(&usb_dev->dev, "The USB host controller does not support scatt=
-er-gather\n");
-> +		return ERR_PTR(-EOPNOTSUPP);
-> +	}
+> +static struct i2c_client *it66121_i2c_init(struct i2c_adapter *adapter)
+> +{
+> +	/*
+> +	 * Not "it66121": that name would make the ite-it66121 driver, if built,
+> +	 * try to bind this client and release our devres when its probe fails.
+> +	 */
+> +	struct i2c_board_info board_info =3D { I2C_BOARD_INFO("fl2000-it66121",=
+ 0) };
+
+[Severity: Low]
+Is this comment still accurate about releasing fl2000's devres?  In
+it66121_create(), all devm allocations are attached to adapter->dev.parent
+(the USB interface), not to client->dev, so a failed ite-it66121 probe on
+this client would not release them.
+
+[ ... ]
+
+> +void it66121_destroy(struct drm_bridge *bridge)
+> +{
+> +	struct it66121_priv *priv =3D container_of(bridge, struct it66121_priv,=
+ bridge);
 > +
-> +	stream =3D kzalloc_obj(*stream);
-> +	if (!stream)
-> +		return ERR_PTR(-ENOMEM);
+> +	drm_bridge_unplug(bridge);
 > +
-> +	stream->max_segment =3D min_t(size_t, UINT_MAX,
-> +				    min_t(size_t, dma_get_max_seg_size(usb_dev->bus->sysdev),
-> +					  dma_max_mapping_size(usb_dev->bus->sysdev)));
+> +	/*
+> +	 * The regmap and the devm reference to the bridge go with the USB inte=
+rface, once it is
+> +	 * unbound: nothing reaches the chip after drm_bridge_unplug().
+> +	 */
+> +	i2c_unregister_device(priv->client);
+> +}
 
 [Severity: Medium]
-Can dma_max_mapping_size() return 0 here and leave stream->max_segment as 0?
+Can unregistering priv->client here cause a use-after-free if regmap
+debugfs is read concurrently during USB disconnect?
 
-dma_max_mapping_size() returns 0 whenever dev->dma_mask is NULL, which is
-the case for scatter-gather-capable virtual HCDs like vhci_hcd and
-dummy_hcd.  fl2000_alloc_sb() then passes max_segment =3D 0 to
-sg_alloc_table_from_pages_segment(), hitting WARN_ON(max_segment < PAGE_SIZ=
-E)
-in sg_alloc_append_table_from_pages() and failing every modeset with
--ENOMEM.  Treating a 0 return from dma_max_mapping_size() as UINT_MAX, as
-drm_prime_pages_to_sg() does, avoids this.
+CPU0                              CPU1
+fl2000_disconnect()               regmap_read_debugfs()
+  it66121_destroy()                 regmap_read()
+    drm_bridge_unplug()               it66121_reg_read()
+    i2c_unregister_device(client)
+      kfree(client)
+                                        i2c_smbus_read_byte_data(
+                                            priv->client, ...)
+                                            <-- use-after-free
+devres_release_all()
+  regmap_exit()
+    regmap_debugfs_exit()
+
+it66121_reg_read() does not call drm_bridge_enter(), so drm_bridge_unplug()
+does not block debugfs reads, and devres only tears down priv->regmap after
+fl2000_disconnect() returns.  The same window exists in it66121_create() if
+devm_regmap_field_alloc() fails after devm_regmap_init().
+
+Registering i2c_unregister_device() with devm_add_action_or_reset() before
+it66121_regs_init() would ensure regmap_exit() runs before client is freed.
+
+[ ... ]
+
+> +	priv->bridge.type =3D DRM_MODE_CONNECTOR_HDMIA;
+> +	priv->bridge.ops =3D DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID;
+> +
+> +	drm_bridge_add(&priv->bridge);
+
+[Severity: Low]
+As reported by Jie Feng on v3 [1], could this reuse or extend
+drivers/gpu/drm/bridge/ite-it66121.c instead of adding a separate IT66121
+bridge driver?
+
+Mainline ite-it66121.c already supports the same chip using
+DRM_BRIDGE_OP_HDMI helpers rather than hand-rolled AVI InfoFrame packing.
+Extending it via platform_data for non-DT probing, bridge unplug guards,
+single-byte regmap I/O, and external DDC reads would avoid this duplication.
+
+[1] https://lore.kernel.org/r/CABOQOSXsGJk8eu3J-P3wiKDrPQtVqyiMhNEq=3Ddup7h=
+jXhtB3=3Dw@mail.gmail.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-fl2000-ups=
-tream-v4-0-57ea7be1f93f@gmail.com?part=3D3
+tream-v4-0-57ea7be1f93f@gmail.com?part=3D2
