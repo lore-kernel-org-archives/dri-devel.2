@@ -2,36 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93604606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C47606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6uh9gNt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fa9KUk5b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04D8A10E6F3;
-	Mon, 28 Dec 2026 17:13:59 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAACB10E6F3
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:13:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17A5F10EFF9;
+	Mon, 28 Dec 2026 17:14:08 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 419A210EFF6
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:14:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 54407409D4;
+ by tor.source.kernel.org (Postfix) with ESMTP id B47D1609F5;
+ Mon, 28 Dec 2026 17:14:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66501F000DA;
  Mon, 28 Dec 2026 17:13:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3101F000DB;
- Mon, 28 Dec 2026 17:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478032;
- bh=PjYEm1zuZMV44rN1stsWGhXFfOcrYJwxQUu4N2e0XSU=;
+ s=k20260515; t=1798478041;
+ bh=cAmDwS1xFbjfbh0Uy1KYDL8Noznqipn1DG1OdChe37g=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=A6uh9gNtZ+SgQz5oYFvt0oQgIwVRjeWVrWlWYB2u+5bZ0B3lxFJEKMik0/mgt+piV
- yo/QDWPk2tuaiLbAO0BwUutJv/6KLmy7jgeWEvdFngQ+kQAlOKBljjTz9+lBenr05/
- wNDzHEzCnA3cpNzi5HcM+VZggLE/HxgTlpdkJkY1BEWTKAKCTMy8VxpocPhxCoti0B
- Rzr6BayMfDDCXtJU2S2RjllYHPwhl3u13RYZ8oeOW2sM8Lkg9hkSWCUk7RWXRYRb8A
- x79LJI9foqrtswqcIYg6rEZYjnJZUb0vBJOsmN3hVyKdcD1M24xX7hp5VLnmXCzw3B
- Fful2jt5UaUtg==
+ b=fa9KUk5bhTc5Y0mUGteP1/tuBydGYRpqIQv2Ab67QdaBgifminVGtqYLfm6gS8Ptb
+ IRBCx8/7K7VpsDlzUIh8iIE+ObHp6Vi/gbZneP/oAis+kSgsktJ7Os+42lDJPZIBO3
+ 8SzORi4B0Kdcrvy+l5fNWuWA2jPoXuvYpEIeArJWsTF0Uco6YYvxYZLw10+xOKfSc4
+ UTkIbap5wjZqmKH8GFXhVkvMu/DmcaufZ/XeH/8/Lv4ffQ7amOYAgAH5ZaLZLrV0q7
+ k2zSLHVanUluxJrj3oKaY0M3ddZjb0N74T8wXvnWcQ092GVXHLffpv9uffNXZKUCqs
+ WrJW+wBnfk+wg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 1/9] rust: rcu: Add RcuState
+Subject: Re: [PATCH v4 2/9] rust: DmaFence: Implement Deref for
+ FenceContext
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Philipp Stanner <phasta@kernel.org>
 Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -60,11 +61,11 @@ Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Boris Brezillon <boris.brezillon@collabora.com>, 
  rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-In-Reply-To: <20261222101534.620641-3-phasta@kernel.org>
+In-Reply-To: <20261222101534.620641-4-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
- <20261222101534.620641-3-phasta@kernel.org>
+ <20261222101534.620641-4-phasta@kernel.org>
 Date: Mon, 28 Dec 2026 14:12:47 -0300
-Message-Id: <179847796783.342738.3959101718667351475.b4-review@b4>
+Message-Id: <179847796784.342738.14758976722833113629.b4-review@b4>
 X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,15 +85,10 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 11:15:27 +0100, Philipp Stanner <phasta@kernel.org> wrote:
-> Currently, Rust's RCU abstractions only provide a full
-> synchronize_rcu(). Many users, however, only want to wait for one grace
-> period if a specific grace period has not already passed.
+On Tue, 22 Dec 2026 11:15:28 +0100, Philipp Stanner <phasta@kernel.org> wrote:
+> A FenceContext carries data, which the user should be able to access.
 > 
-> Add RcuState, an object identifying a grace period, and implement a
-> method to conditionally synchronize for that grace period.
-> 
-> [...]
+> Implement Deref for FenceContext.
 
 Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
 
