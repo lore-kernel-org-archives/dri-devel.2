@@ -2,65 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6F3606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB304606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:25:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qRkIq/YK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWA+lHwt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BDF0310F24B;
-	Mon, 28 Dec 2026 22:25:18 +0000 (UTC)
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
- [209.85.128.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAF7410F24B
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:25:04 +0000 (UTC)
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bdb38d83adso40756765e9.3
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:25:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4BCBE10F25A;
+	Mon, 28 Dec 2026 22:25:26 +0000 (UTC)
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
+ [209.85.221.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 76A0010F286
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:25:00 +0000 (UTC)
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-4f15bc78ad7so1429061f8f.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:25:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798496703; x=1799101503; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798496699; x=1799101499; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BABChLbp8MHKfDG5wYx4OhlLNgMpRwmSdJ+9cmg0X+Y=;
- b=qRkIq/YKT8otP9NC195tPjzhT3qXoVxGO+BzadmRp2fQA1noe8sv35P2e1EuGheIZv
- qzl37cqY18eq7fKu0iW2JWPiyLhum/T1kmmPxznHrZKCjy2Ds6ZKq5W6jreGRXRqsWrp
- i8G/8JEwhc/POC34Y4DF/3TOySSl3C+cHphLkcAtCNSVEPRRnJb0AQCk8RRCYcLcG0ER
- d6J9oHYgsVlgsgRcDF3iIgtOCg/5QHL0diW/FPI/rzQBPiRe23ieYI9eUzmhNdr/y1qo
- N5dYv5OB0IuED2Q6bja8aHsANsD4dpjBgILtAGlsCs+ddbX0LPwdFYnCuo9Rbac5itnJ
- cOew==
+ bh=4OmYNwUV3uSAuD0wDpDhF12hsv2yoVBE6Ay585c/Vik=;
+ b=IWA+lHwtAkzg6rhnTs7yVudaSAiNsaEaaWytDLeiaXE/HUeTV+55M9OLXC7vpBrjr9
+ zIWl77j/fx4JAuJo750w5fBYEr81KwsjGw1UY+m1DZ8pz2ltCFTJZTOHNgor2P8ssNOt
+ jzAtfbK5ZnZ2AOH2ieDwynrQmn1HhrMh/SaTK4gdMiAkZDIUAk/4Sr565C0ygFib62UW
+ Pqdw9J3Sp25JvaGaiL9QHF9fZ+LZMTo54R5Pl0/PMnD5XdzcJkKKnWTLxUX3s/EcP/FP
+ HZsqyX8qbOuLW3NZqF56N776MJ7eLbjcNvicZCsFRVssuZTWSho7y1yXeTyNK/4rKe1z
+ skDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798496703; x=1799101503;
+ d=1e100.net; s=20260707; t=1798496699; x=1799101499;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=BABChLbp8MHKfDG5wYx4OhlLNgMpRwmSdJ+9cmg0X+Y=;
- b=xpefdzEEO6mz8pgZ+ddRbF1sm780UMD8kE4aV0Z3hsklJzcHiiRElz1nTyyBTjFGk/
- Uxyrwk4Mh1p9BW9JnbFN8Vb/XgWtJ0PNTpeeIHohAurnnPlAv6ePoQS4IeJisXFOJwKZ
- KB2ebbO/kiuKEhagAxUjCNPbghKk81JPNAKkkGzIL1UBzDUqJ+Bru8CwY29urfngIqyM
- Izm7upoMKdY3ZRcFJ5wX5jsylaDDMmoGoyCnwFIDMWqnJ+w+NqTvWbdEhmHumfgWRWk+
- XMtpLouGuY8sdvRHk032/CBvMSdqKG4KtxwrwKf81o5gxWsAUXjDHQfOh04WuZcUJHG7
- +w5A==
+ bh=4OmYNwUV3uSAuD0wDpDhF12hsv2yoVBE6Ay585c/Vik=;
+ b=ZBfc3jod4758CRKJhuWg1IokXZSRRi9fMi6rZCj2Rc/Rh+yr1841DICJuIRbcQvQXQ
+ 7yCRyVAwqYUPWghyySNjjJZdwTuN9HSKpDn+wDqTDb7oVqBTswY9NKirgpMzVdBQuKCo
+ Zw8s0sILN/DH7y8NSGPNTH6JiJxK2NkN1PY4YtWao4i4U6KLuweABI7l1S3Hpaf2mKrN
+ WTnoWkej0aVZUlT4Se7It/EAT+ltdL5jjNpL53VVaGd1nZFnCZcdiLyZ+MSkgWS6DStv
+ bGxfKaw3sfDUuERAZY4mfRh4pkEJwoYkT7V+Px8Iv4TF5HTl6qrGVXEcot0QgOw86HvN
+ de5w==
 X-Forwarded-Encrypted: i=1;
- AL+hErEA1Ry9Wgn9rGP21pUHkvvdP3eMdJkCWonOgiF9226sLVUEMDB6zXklu3px1jlYleOzEkST5IpKSZA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHDk7B3dCht+Y2SYf2QCM/3h3Dg80pzYqm+oFQy0wEsNTK2tqGI
- eQWdrA/x5cadG5Q4sCAAD5QzXEGurOBz0gB6tylsOjH43MLPsCfi/doB
-X-Gm-Gg: AZFdTZciaiI2efWFO6g8K0QjguvESObiPvaNfkNXASvGJ1e5nNNshbA4yfPVlIKQtmM
- V6zalACggCCIzKcD5MINi8tim/Z/hajfM0N82oc7KXBKmao92RPkeNrcO9syj8pRldgGwiajSNe
- mM6nRXzLATaVkW0UAV/bSkAwnS5P7EBJ5FJ7UiiJ3gQQsynPmdpGu3XBfdf1iRAWEIqGc7Yuyf2
- WQgKpBOepGaJkutD9CPP79FfYIbHVR90D83jLVsUODzl2q+5aohHO7UKj+TR7LDIy6RSzMhCwUy
- nGc1XXpW7SctyL8gKOfWNxysP1udneFFKUEn8UD8zW9NbsOxXglAFu0viEs5fGzA7zYAd8Rv/Oz
- PKCBL1LIpA7KYQ+gsKfWt3F+n+lsVQQnwkn+EDTstHceXSmhjoeqvpGkIzvTE0WcFeNBD+cc3PI
- m7dNN+1Ltvp2kY46Y9DuPU4O1VaeALW27isEb8kWQeY6cAQ2PEv/ltLccJq+DEk6ednt5tSchUD
- F/1ZPzC8Z3GxpG6XTedS8g3pxmPUTX2SicBfIKT9wdSwtQaA1p2CVQbzU48zxKbhT/eg3G4ta0P
- mB/PLuzEjtMy7c9QIK6WZ/vpclIE4Wp5DSLcF6Bil7rf1ceBSyZIMMv3aOEPo9tKb1wgKjYj
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id
- 5b1f17b1804b1-4bdcf8d6febmr344968245e9.24.1798496702942; 
- Mon, 28 Dec 2026 14:25:02 -0800 (PST)
+ AL+hErGMeRZ744f9KqAvNv3PJOEy9ILg+hKOTVwEmAoMoS/GfdU3hLDkRLAw26Hka33gJCBSsDA6KzXZckQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG7AvOSzDagOBzdk3Zvf9pzPZrD2XJfczdX8EK1pPOHloxUWmqE
+ XpMa96onX1gkSQNvP4A3T/aKR2/otE1/saeIJbh4cKG+Pj1zih5K0iGA
+X-Gm-Gg: AZFdTZeMB22VFIH9skwQQ/olgB4UKstVTn9g8Bn0lSm7PmDLhpMfquP7lMQ1avEJBww
+ SACkol7F9MLmNSBNUJX2UxoHeEoHfWve2HfEouO6fRFN5Km9on+KYTnmqNgsR3UyUPN2bBTD2T6
+ 2q3/0BI/if4a3xrzUcvN/Gq8n98ywHxckS+TYp5hjTvCbOTcODq4ixuq/FIYbUVB7xN5pNFxVpP
+ fXd/g2qiObK8JgBxfARuoUjJjDR17vqM6t5SmI4VOMxD8RE0N4svo0ibi81AgM43cdM7eRWpz5d
+ KayHeqZQxsv8lt8cWceOa/KpioZD3YI1OCBgOKzUTmwYS1PFVyBHXIHd/G/YN9DtjNN7k/6NX6B
+ FPOTazWtkGkSjCEHIBPHwSnLs2/9TwsJWsJD4c1M5337FHE1rhOXLIjuGvC+U3leFlbIBNuZhOe
+ BGmjDzhUJPUkWxWl0n3S9kUeESeGvfFAoYq52Voi3+6wEKMBZDDgphK41jQyZ0aiqezXHrWGhAM
+ /48WTiDEhsua/CwUV7qlaGp0egI2sypt7n98ND5LPEcJzOP4QIObxLuHzzvHESeGHUqZKrSB+vE
+ bi03DQzAkL0UAJ7o3splNZcrgXa02p/fJqsAirkZ7lDj3I0r0GetLF0ylM1fptU/0RK6EZmn
+X-Received: by 2002:a05:6000:25c3:b0:4f1:6db0:fc29 with SMTP id
+ ffacd0b85a97d-4f16db0fdebmr4325381f8f.26.1798496698812; 
+ Mon, 28 Dec 2026 14:24:58 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef7e07b22fsm62304755f8f.44.2026.12.28.14.25.01
+ ffacd0b85a97d-4ef7e07b22fsm62304755f8f.44.2026.12.28.14.24.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 14:25:01 -0800 (PST)
+ Mon, 28 Dec 2026 14:24:58 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Thomas Zimmermann <tzimmermann@suse.de>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -69,11 +69,10 @@ Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>,
  David Lechner <david@lechnology.com>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 3/4] drm/mipi-dbi: Move the CPU access out of
- mipi_dbi_buf_copy()
-Date: Mon, 28 Dec 2026 23:24:52 +0100
-Message-ID: <20261228222453.624081-4-angelo.compagnucci@gmail.com>
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH v3 1/4] drm/ili9486: Don't widen small pixel writes
+Date: Mon, 28 Dec 2026 23:24:50 +0100
+Message-ID: <20261228222453.624081-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
 References: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
@@ -99,112 +98,33 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_gem_fb_begin_cpu_access() syncs the whole framebuffer when its
-buffer is imported. mipi_dbi_buf_copy() calls it for each copy, which
-is too much for an update with several copies.
+The Waveshare displays need 16 bits for each configuration byte, so
+waveshare_command() widens the data of up to 32 bytes. It does this for
+the pixel data too. When an update has 16 pixels or less, the display
+gets twice as many bytes, with wrong colors.
 
-Call it in the plane update, as other drivers do, so that the next
-patch can copy several areas with one sync. This also covers the path
-that sends the framebuffer without a copy.
+Never widen the data of MIPI_DCS_WRITE_MEMORY_START.
 
-ili9225 is the only other user of mipi_dbi_buf_copy(). It keeps one
-sync for each copy.
-
+Fixes: cdb702a65558 ("drm/tiny: add support for tft displays based on ilitek,ili9486")
+Cc: stable@vger.kernel.org
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- drivers/gpu/drm/drm_mipi_dbi.c | 36 ++++++++++++++++++++++------------
- drivers/gpu/drm/tiny/ili9225.c |  4 ++++
- 2 files changed, 27 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/tiny/ili9486.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 463dd72f35dd2..0aa1a53f9ba37 100644
---- a/drivers/gpu/drm/drm_mipi_dbi.c
-+++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -174,6 +174,9 @@ EXPORT_SYMBOL(mipi_dbi_command_stackbuf);
-  * @swap: When true, swap MSB/LSB of 16-bit values
-  * @fmtcnv_state: Format-conversion state
-  *
-+ * The caller has to call drm_gem_fb_begin_cpu_access() before, and
-+ * drm_gem_fb_end_cpu_access() after.
-+ *
-  * Returns:
-  * Zero on success, negative error code on failure.
-  */
-@@ -184,11 +187,7 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- 	struct mipi_dbi_dev *dbidev = drm_to_mipi_dbi_dev(fb->dev);
- 	struct drm_gem_object *gem = drm_gem_fb_get_obj(fb, 0);
- 	struct iosys_map dst_map = IOSYS_MAP_INIT_VADDR(dst);
--	int ret;
--
--	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
--	if (ret)
--		return ret;
-+	int ret = 0;
+diff --git a/drivers/gpu/drm/tiny/ili9486.c b/drivers/gpu/drm/tiny/ili9486.c
+index 755aac1f749bb..7167f164c32a5 100644
+--- a/drivers/gpu/drm/tiny/ili9486.c
++++ b/drivers/gpu/drm/tiny/ili9486.c
+@@ -84,7 +84,7 @@ static int waveshare_command(struct mipi_dbi *mipi, u8 *cmd, u8 *par,
+ 		goto free;
  
- 	switch (fb->format->format) {
- 	case DRM_FORMAT_RGB565:
-@@ -223,8 +222,6 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- 		ret = -EINVAL;
- 	}
- 
--	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
--
- 	return ret;
- }
- EXPORT_SYMBOL(mipi_dbi_buf_copy);
-@@ -358,17 +355,30 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 	struct drm_framebuffer *fb = plane_state->fb;
- 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
- 	struct drm_rect rect;
--	int idx;
-+	int idx, ret;
- 
- 	if (!fb)
- 		return;
- 
--	if (drm_dev_enter(plane->dev, &idx)) {
--		if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
--			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
--					  &shadow_plane_state->fmtcnv_state);
--		drm_dev_exit(idx);
-+	if (!drm_dev_enter(plane->dev, &idx))
-+		return;
-+
-+	if (!drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
-+		goto out_drm_dev_exit;
-+
-+	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-+	if (ret) {
-+		drm_err_once(fb->dev, "Failed to update display %d\n", ret);
-+		goto out_drm_dev_exit;
- 	}
-+
-+	mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
-+			  &shadow_plane_state->fmtcnv_state);
-+
-+	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-+
-+out_drm_dev_exit:
-+	drm_dev_exit(idx);
- }
- EXPORT_SYMBOL(drm_mipi_dbi_plane_helper_atomic_update);
- 
-diff --git a/drivers/gpu/drm/tiny/ili9225.c b/drivers/gpu/drm/tiny/ili9225.c
-index 3b1f3b9a0abe9..4a66bf00c5e11 100644
---- a/drivers/gpu/drm/tiny/ili9225.c
-+++ b/drivers/gpu/drm/tiny/ili9225.c
-@@ -113,7 +113,11 @@ static void ili9225_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
- 	if (!dbi->dc || !full || swap ||
- 	    fb->format->format == DRM_FORMAT_XRGB8888) {
- 		tr = dbidev->tx_buf;
-+		ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-+		if (ret)
-+			goto err_msg;
- 		ret = mipi_dbi_buf_copy(tr, src, fb, rect, swap, fmtcnv_state);
-+		drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
- 		if (ret)
- 			goto err_msg;
- 	} else {
+ 	/* 8-bit configuration data, not 16-bit pixel data */
+-	if (num <= 32) {
++	if (*cmd != MIPI_DCS_WRITE_MEMORY_START && num <= 32) {
+ 		for (i = 0; i < num; i++)
+ 			buf[i] = cpu_to_be16(par[i]);
+ 		num *= 2;
 -- 
 2.53.0
 
