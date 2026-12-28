@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB36606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB840606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7GQIwtH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDtkn0f3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F0F410EAB0;
-	Mon, 28 Dec 2026 05:58:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EEA510EAB0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:58:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3367610E10E;
+	Mon, 28 Dec 2026 05:59:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6CA2C10E10E
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:58:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D5F18401A0;
- Mon, 28 Dec 2026 05:58:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D341F000D9;
- Mon, 28 Dec 2026 05:58:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AC4C260F1B;
+ Mon, 28 Dec 2026 05:58:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C2B1F000D9;
+ Mon, 28 Dec 2026 05:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798437513;
- bh=H/4b1LibkrmU6YUjCfCrnOhH+SpLeTJrkzc6Owhzcow=;
+ s=k20260515; t=1798437535;
+ bh=TLNHP/r8yQ7zHsymFqWc4Zvzo2rhg5VbkHOBnWmLUOs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=X7GQIwtHZKpiKXnuwoFFcK/mj16CuRrKPofI/O0Vb6M76XIf2Dc6TOsgJwIGhI5uc
- 1h5pPzDp9yvG2RzugvrtLbr5XcyeFDS8C7NKr38fv5QuUXpTamom5DN0X7WqwOeLxW
- gZTLZhGn/wLDo0yR5hLWvEjqoKZNTIYbOpQxTYpGXY4fw7iQbzHU7ntpKMMqtrtZfV
- PiM2canJ8N9RQFS771ivD/g/HebQUquH2g3zoQhSI+48WNfUmFQEhZr0BjJgTZdWhL
- mw1zRF6wEdNk3FmsK9zTePcPj4/bApSf0zNBjN69wu8frIXg6LkKqmnRakYn/ZJkMA
- kwcaW6IQl7I1g==
-Message-ID: <sashiko-outbox-290028@kernel.org>
+ b=BDtkn0f3WRkjCMJvMTCKHSR2E5C+epScDWff4+KMWLn4hY8oMYPieCk8RoxmevIvR
+ OYDUcDyaxjDU6mikQJdUT6TKIf7pmQYD0Yex75Lj7QR4eDLxVMhwCLB+P/BSGsDIH3
+ rir+6a9V8mQMNPcRXe9pHA1PEs1zJswK8a7leodW/AbjtgFqJ9e6mWpPw9OXwwnrCB
+ qqBYCSo2v4gz6/ctEn5tTNn4y3c4BW08F34KRBnrbnEv+wbK4m9LoyBMhH1RmkHotE
+ DRgJi6gf2ZLNxc15A/EBpTnC1qtGlXV4qAQAQj5lTLn8ZBwgWGkWvBjCz89d8DBwD7
+ ncHgM7A3+icsA==
+Message-ID: <sashiko-outbox-290029@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 13/26] accel/qda: Add the invocation ioctl and
- teardown on unplug
+Subject: Re: [PATCH v5 11/26] accel/qda: Add RPMsg send and response dispatch
 To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
  media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-13-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-11-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-13-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-11-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:58:33 +0000
+Date: Mon, 28 Dec 2026 05:58:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,405 +60,362 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 14 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] accel/qda: -ERESTARTSYS from qda_fastrpc_invoke_common()
-  duplicates RPCs
-- [High] accel/qda: qda_fastrpc_cleanup_handlelist() deletes userspace
-  GEM handles
-- [High] accel/qda: qda_fastrpc_invoke_common() returns raw DSP retval
-  from ioctl
-- [High] accel/qda: hardirq deadlock on qdev->ctx_xa.xa_lock
-- [High] accel/qda: use-after-free of iommu_mgr and ctx_xa on unplug
-  during invoke
-- [High] accel/qda: unflushed ctx put_work and missing drm_dev ref cause
-  qdev UAF
-- [High] accel/qda: qda_cb_unpopulate() tears down IOMMU domains before
-  DMA frees
-- [Medium] accel/qda: qda_create_cb_device() leaves coherent_dma_mask at
-  32 bits
-- [Medium] accel/qda: unconditional schedule_work() in qda_rpmsg_cb()
-  hurts RPC pooling
-- [Medium] accel/qda: qda_gem_dsp_addr() truncates stream ID on 32-bit
-  dma_addr_t
-- [Medium] accel/qda: DRM_IOCTL_QDA_REMOTE_INVOKE uses DRM_IOWR instead
-  of DRM_IOW
-- [Medium] accel/qda: unvalidated attr and unused args fields in remote
-  invoke ioctl
-- [Low] accel/qda: data race on ctx->ctxid between alloc and
-  claim_response
-- [Low] accel/qda: O(N^2) XArray rescan from 0 in
-  qda_fastrpc_flush_pending()
+- [High] accel/qda: hardirq lock inversion on ctx_xa.xa_lock in
+  qda_fastrpc
+- [High] accel/qda: negative returns in qda_rpmsg_cb() stall qcom_smd RX
+  FIFO
+- [High] accel/qda: unawaited put_work in qda_rpmsg_cb() causes UAF on
+  remove
+- [High] accel/qda: drm_dev_enter() across blocking rpmsg_send()
+  deadlocks unplug
+- [Medium] accel/qda: missing 0xABCDABCD PD exit filter in
+  qda_rpmsg_cb()
+- [Medium] accel/qda: signed-to-unsigned len check bypass in
+  qda_rpmsg_cb()
+- [Medium] accel/qda: unconditional put_work in qda_rpmsg_cb() delays
+  ctx_xa reuse
+- [Low] accel/qda: data race on ctx->ctxid in
+  qda_fastrpc_context_alloc()
+- [Low] accel/qda: unordered dev_set_drvdata() races with qda_rpmsg_cb()
+- [Low] accel/qda: qda_rpmsg_send_msg() mixes scoped_guard() with goto
+  unwinding
+- [Low] accel/qda: unused and missing header includes in qda_rpmsg.c
 --
 
-commit 399a5d53d5c46e57e5786cc7fbdf66ed94f047d8
+commit 282fbdbb4d729963bf8aa008eb3486d31a57b228
 Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-accel/qda: Add the invocation ioctl and teardown on unplug
+accel/qda: Add RPMsg send and response dispatch
 
-This commit exposes DRM_IOCTL_QDA_REMOTE_INVOKE to run FastRPC methods on
-the DSP and adds qda_fastrpc_flush_pending() to fail in-flight invocations
-when the RPMsg device is removed.
+This commit adds the FastRPC wire message definitions, RPMsg send and
+wait helpers, and response dispatch in qda_rpmsg_cb(), deferring the
+response handler's kref_put() to a workqueue.
 
 > diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fast=
 rpc.c
-> index 8badcfe513f5e..b460aa5c79852 100644
+> index 5b1bf6a226fac..cc8f4c374e8cf 100644
 > --- a/drivers/accel/qda/qda_fastrpc.c
 > +++ b/drivers/accel/qda/qda_fastrpc.c
 
 [ ... ]
 
-> +	do {
-> +		ctx =3D NULL;
-> +
-> +		scoped_guard(spinlock_irqsave, &qdev->ctx_xa.xa_lock) {
-> +			struct qda_fastrpc_invoke_ctx *entry;
-> +
-> +			xa_for_each(&qdev->ctx_xa, idx, entry) {
-> +				if (!entry->send_ref_held)
-> +					continue;
-> +
-> +				/*
-> +				 * Claim it here, under the same lock the lookup
-> +				 * ran under, so the invocation cannot be freed
-> +				 * between being found and being completed.
-> +				 */
-> +				entry->send_ref_held =3D false;
-> +				ctx =3D entry;
-> +				break;
-> +			}
-> +		}
-> +
-> +		if (!ctx)
-> +			break;
-> +
-> +		ctx->retval =3D -EPIPE;
-> +		complete(&ctx->work);
-> +		kref_put(&ctx->refcount, qda_fastrpc_context_free);
-> +	} while (true);
-
-[Severity: Low]
-Can this loop use xa_for_each_start() with an advancing index instead of
-restarting from 0 on every iteration?
-
-When a waiter is still sleeping in qda_rpmsg_wait_for_rsp(), kref_put()
-only drops ctx->refcount from 2 to 1 and leaves the entry in ctx_xa, so
-restarting from 0 rescans all already-handled entries under the
-IRQ-disabled xarray lock in O(N^2) time.  Because drm_dev_unplug() has
-already prevented new sends, resuming from idx + 1 visits each entry at
-most once.
-
-[ ... ]
-
-> +int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_i=
-nvoke_ctx *ctx)
+> +struct qda_fastrpc_invoke_ctx *qda_fastrpc_claim_response(struct qda_dev=
+ *qdev, u64 wire_ctx)
 > +{
-> +	struct qda_msg msg =3D {};
-> +	int err;
-> +
-> +	err =3D qda_fastrpc_invoke_pack(ctx, &msg);
-> +	if (err)
-> +		return err;
-
-[Severity: Medium]
-Does qda_create_cb_device() leave dev->coherent_dma_mask at 32 bits for the
-buffers allocated here?
-
-qda_create_cb_device() calls dma_set_mask(&pdev->dev, DMA_BIT_MASK(dma_bits=
-))
-instead of dma_set_mask_and_coherent().  Because platform_device_alloc()
-points dev->dma_mask at pdev->platform_dma_mask separately from
-dev->coherent_dma_mask, coherent allocations through qda_dma_alloc() ->
-dma_alloc_coherent() stay capped at 32-bit IOVAs instead of the 34-bit
-space configured on Kaanapali CDSP.
-
-[Severity: Medium]
-Can qda_gem_dsp_addr(), called via qda_fastrpc_invoke_pack() ->
-qda_fastrpc_get_args(), truncate the stream ID on 32-bit kernels?
-
-qda_soc_sid_offset() places the stream ID at bit 32 or bit 56, but
-qda_gem_dsp_addr() returns dma_addr_t rather than u64.  When
-CONFIG_ARCH_DMA_ADDR_T_64BIT is disabled (allowed by DRM_ACCEL_QDA's
-dependency on ARCH_QCOM || COMPILE_TEST), the upper 32 bits are dropped
-before populating the 64-bit wire fields.
-
-> +	err =3D qda_rpmsg_send_msg(qdev, &msg);
-> +	if (err)
-> +		return err;
-> +
-> +	err =3D qda_rpmsg_wait_for_rsp(ctx);
-> +	if (err)
-> +		return err;
-
-[Severity: High]
-Will returning -ERESTARTSYS from qda_rpmsg_wait_for_rsp() cause the kernel
-to re-run the ioctl and send a duplicate RPC?
-
-qda_rpmsg_wait_for_rsp() calls wait_for_completion_interruptible(), and
-qda_fastrpc_invoke() drops the caller reference and propagates -ERESTARTSYS
-out of drm_ioctl() without saving the in-flight context.  On a restartable
-signal (or SIGSTOP/SIGCONT, ptrace, or suspend freezer), the syscall exit
-path restarts the ioctl from scratch and transmits a second RPC while the
-first is still running and DMA-writing the same output buffers.
-
-If the goal is only to keep callers killable, wait_for_completion_killable()
-avoids spurious restarts; otherwise -ERESTARTSYS should be translated to
--EINTR or the in-flight context saved and resumed on re-entry.
-
-> +	/* Ensure the results written by the DSP are visible before reading */
-> +	dma_rmb();
-> +
-> +	err =3D ctx->retval;
-> +	if (err) {
-> +		drm_dbg_driver(&qdev->drm_dev, "DSP returned status %d\n", ctx->retval=
-);
-> +		return err;
-> +	}
-
-[Severity: High]
-Should ctx->retval be translated to a standard negative errno instead of
-being returned raw from the ioctl?
-
-qda_rpmsg_cb() copies the 32-bit resp_msg->retval straight into
-ctx->retval, which contradicts Documentation/accel/qda/qda.rst and the
-kernel-doc here.  Positive FastRPC AEE error codes return positive from
-ioctl() so userspace treats failures as success, and a value in [-516, -512]
-injects kernel-internal error codes such as -ERESTARTSYS or -ENOIOCTLCMD
-into vfs_ioctl() and syscall exit.
-
-> +	qda_fastrpc_cleanup_handlelist(ctx);
-
-[Severity: High]
-Should qda_fastrpc_cleanup_handlelist() be deleting userspace GEM handles
-from ctx->session->file?
-
-GEM handles are owned by userspace and closed via DRM_IOCTL_GEM_CLOSE or fd
-close, and neither qda_accel.h nor qda.rst documents that
-DRM_IOCTL_QDA_REMOTE_INVOKE deletes them.  Silently removing handles lets a
-misbehaving DSP close arbitrary GEM handles on the session and creates a
-handle-recycling hazard in multithreaded clients when another thread's new
-handle reuses the deleted ID.
-
-In addition, qda_fastrpc_cleanup_handlelist() reads DMA-coherent
-handlelist[i] twice without READ_ONCE() while truncating the upper 32 bits,
-and the early return on non-zero ctx->retval above skips cleanup entirely.
-
-[ ... ]
-
-> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-> index 3f1415177ce22..e7993c3ae7c5b 100644
-> --- a/drivers/accel/qda/qda_ioctl.c
-> +++ b/drivers/accel/qda/qda_ioctl.c
-
-[ ... ]
-
-> +static int qda_fastrpc_invoke(void *data, struct qda_session *session)
-> +{
-> +	struct qda_dev *qdev =3D session->qda_dev;
 > +	struct qda_fastrpc_invoke_ctx *ctx;
-> +	int err;
 > +
-> +	ctx =3D qda_fastrpc_context_alloc(qdev);
-> +	if (IS_ERR(ctx))
-> +		return PTR_ERR(ctx);
+> +	guard(spinlock_irqsave)(&qdev->ctx_xa.xa_lock);
 
 [Severity: High]
-Can calling qda_fastrpc_context_alloc() and qda_fastrpc_context_free() from
-process context deadlock against qda_rpmsg_cb() in hardirq context?
+Can this deadlock on ctx_xa.xa_lock when an RPMsg RX interrupt preempts
+process-context XArray updates?
 
-On Qualcomm transports such as qcom_glink_smem, the RPMsg callback runs in
-hardirq context and qda_fastrpc_claim_response() acquires
-qdev->ctx_xa.xa_lock with spinlock_irqsave.  However, qda_alloc_device()
-initializes ctx_xa without XA_FLAGS_LOCK_IRQ, and qda_fastrpc_context_alloc=
-()
-and qda_fastrpc_context_free() call xa_alloc_cyclic() and xa_erase() with
-IRQs enabled:
+On Qualcomm RPMsg transports (both qcom_glink_smem and qcom_smd), the
+endpoint callback runs in hardirq context.  Meanwhile,
+qda_fastrpc_context_alloc() calls xa_alloc_cyclic() and
+qda_fastrpc_context_free() calls xa_erase(), both of which take
+ctx_xa.xa_lock via plain xa_lock() with interrupts enabled:
 
 qda_fastrpc_context_alloc()
-  xa_alloc_cyclic(&qdev->ctx_xa, ...)   /* locks xa_lock, IRQs enabled */
-  <hardirq>
-    qcom_glink_smem_intr()
-      ...
-        qda_rpmsg_cb()
-          qda_fastrpc_claim_response()
-            spin_lock_irqsave(&qdev->ctx_xa.xa_lock)  <-- spins forever
+  xa_alloc_cyclic(&qdev->ctx_xa, ...)
+    xa_lock(&qdev->ctx_xa)
+    <hardirq>
+      qcom_glink_smem_intr() -> ... -> qda_rpmsg_cb()
+        qda_fastrpc_claim_response()
+          spin_lock_irqsave(&qdev->ctx_xa.xa_lock)  <-- spins forever
 
-Initializing ctx_xa with XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ and using
-xa_alloc_cyclic_irq() and xa_erase_irq() avoids the hardirq lock inversion.
+In addition, qda_alloc_device() initializes ctx_xa with only
+XA_FLAGS_ALLOC1, omitting XA_FLAGS_LOCK_IRQ which __xas_nomem() requires
+for IRQ-safe locking with GFP_KERNEL.  Initializing ctx_xa with
+XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ and using IRQ-safe XArray helpers
+(such as xa_alloc_cyclic_irq() and xa_erase_irq()) would avoid this.
+
+> +
+> +	ctx =3D xa_load(&qdev->ctx_xa, FIELD_GET(QDA_FASTRPC_CTXID_MASK, wire_c=
+tx));
+> +	if (!ctx)
+> +		return NULL;
+> +
+> +	/*
+> +	 * Context IDs are only 8 bits wide and are recycled once an invocation
+> +	 * is freed, so a late or duplicate response may name an ID that now
+> +	 * belongs to a newer one. The sequence number tells the two apart.
+> +	 */
+> +	if (FIELD_GET(QDA_FASTRPC_CTXID_SEQ_MASK, wire_ctx) !=3D
+> +	    FIELD_GET(QDA_FASTRPC_CTXID_SEQ_MASK, ctx->ctxid))
+> +		return NULL;
 
 [Severity: Low]
-Is there a data race on ctx->ctxid between qda_fastrpc_context_alloc() and
-qda_fastrpc_claim_response()?
+Does reading ctx->ctxid here race with qda_fastrpc_context_alloc()?
 
-qda_fastrpc_context_alloc() inserts ctx into qdev->ctx_xa via
-xa_alloc_cyclic() and then writes ctx->ctxid after releasing ctx_xa.xa_lock:
-
-CPU0                              CPU1 (<hardirq>)
-qda_fastrpc_context_alloc()
-  xa_alloc_cyclic(&qdev->ctx_xa)
-                                  qda_fastrpc_claim_response()
-                                    lock(&qdev->ctx_xa.xa_lock)
-                                    xa_load(&qdev->ctx_xa, id)
-  ctx->ctxid =3D ...                  read ctx->ctxid  <-- data race
-
-If a stale or spurious response arrives for a recycled context ID in that
+qda_fastrpc_context_alloc() publishes ctx into ctx_xa via
+xa_alloc_cyclic() and only assigns ctx->ctxid afterward without holding
+ctx_xa.xa_lock.  If a stale response for that recycled ID arrives in that
 window, qda_fastrpc_claim_response() reads ctx->ctxid before checking
-ctx->send_ref_held.  Checking ctx->send_ref_held first or assigning
-ctx->ctxid under ctx_xa.xa_lock eliminates the race.
+ctx->send_ref_held, causing a data race.
 
-> +	err =3D qda_fastrpc_prepare_args(ctx, session, data);
-> +	if (err)
-> +		goto out_put;
-
-[Severity: Medium]
-Should qda_fastrpc_prepare_args_invoke() reject non-zero args[i].attr and
-non-zero invoke_args->args when nscalars is 0?
-
-Documentation/accel/qda/qda.rst states that unused UAPI fields must be
-zero and rejected with -EINVAL, and no attr flags are currently defined in
-struct drm_qda_fastrpc_invoke_args.  Silently ignoring non-zero values
-prevents future kernels from assigning meaning to attr bits without
-breaking existing userspace.
-
-> +	err =3D qda_fastrpc_invoke_common(qdev, ctx);
-> +
-> +out_put:
-> +	kref_put(&ctx->refcount, qda_fastrpc_context_free);
-
-[Severity: Medium]
-Does unconditionally scheduling ctx->put_work in qda_rpmsg_cb() defeat
-session->msg_buf_pool reuse on back-to-back invocations?
-
-qda_rpmsg_cb() calls complete(&ctx->work) and then unconditionally queues
-ctx->put_work on system_wq even when ctx->refcount is 2.  When the woken
-caller runs kref_put() here before the kworker runs, refcount only drops
-from 2 to 1, so qda_fastrpc_context_free() does not return ctx->msg_gem_obj
-to session->msg_buf_pool before returning to userspace and the next invoke
-falls back to qda_gem_create_object() and dma_alloc_coherent().
-
-Calling refcount_dec_not_one(&ctx->refcount.refcount) after complete() in
-qda_rpmsg_cb() and scheduling put_work only when it returns false avoids
-the per-RPC workqueue wakeup and lets the caller return the buffer inline.
-
-[Severity: High]
-Can qda_fastrpc_invoke() race with qda_rpmsg_remove() and use qdev->ctx_xa
-and qdev->iommu_mgr after they are destroyed?
-
-drm_ioctl_kernel() only checks drm_dev_is_unplugged() without holding
-drm_dev_enter(), and qda_fastrpc_invoke() only enters drm_dev_enter()
-inside qda_rpmsg_send_msg().  Because qdev->iommu_mgr is devm-allocated and
-qda_rpmsg_remove() calls qda_deinit_device() immediately after
-qda_fastrpc_flush_pending(), an ioctl thread outside drm_dev_enter() can
-touch destroyed state:
-
-CPU0                              CPU1
-qda_ioctl_invoke()
-  qda_fastrpc_prepare_args()
-    copy_from_user()              qda_rpmsg_remove()
-                                    drm_dev_unplug(&qdev->drm_dev)
-                                    qda_fastrpc_flush_pending(qdev)
-                                    qda_deinit_device(qdev)
-                                      qda_memory_manager_exit(iommu_mgr)
-                                      xa_destroy(&qdev->ctx_xa)
-  qda_fastrpc_invoke_pack()
-    qda_gem_create_object()
-      mutex_lock(&assignment_lock)  <-- use-after-free
-
-A waiter woken by qda_fastrpc_flush_pending() has the same race when
-qda_fastrpc_context_free() calls xa_erase() after xa_destroy(&qdev->ctx_xa).
+Setting ctx->ctxid under ctx_xa.xa_lock (using __xa_alloc_cyclic()) or
+checking !ctx->send_ref_held before reading ctx->ctxid would close the
+race.
 
 [ ... ]
 
 > diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-> index a99ca8fc28e79..7cf522b42afb0 100644
+> index 7f08da391742c..a99ca8fc28e79 100644
 > --- a/drivers/accel/qda/qda_rpmsg.c
 > +++ b/drivers/accel/qda/qda_rpmsg.c
-> @@ -189,6 +189,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpd=
-ev)
->  	 */
->  	drm_dev_unplug(&qdev->drm_dev);
->  	qdev->rpdev =3D NULL;
-> +	qda_fastrpc_flush_pending(qdev);
->  	qda_cb_unpopulate(qdev);
->  	qda_deinit_device(qdev);
->  }
+> @@ -1,14 +1,18 @@
+>  // SPDX-License-Identifier: GPL-2.0-only
+>  // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>  #include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/completion.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/rpmsg.h>
+> -#include <linux/string.h>
+> +#include <linux/wait.h>
+
+[Severity: Low]
+This removes <linux/string.h> even though qda_rpmsg_resolve_domain()
+still calls strncmp(), while adding unused <linux/bitfield.h> and
+<linux/wait.h> (and relying on transitive includes for cleanup.h,
+spinlock.h, and workqueue.h).  A later patch in the series, commit
+"accel/qda: Add Audio protection domain attach and its remote heap",
+restores <linux/string.h>.
+
+[ ... ]
+
+> +int qda_rpmsg_send_msg(struct qda_dev *qdev, struct qda_msg *msg)
+> +{
+> +	struct qda_fastrpc_invoke_ctx *ctx =3D msg->fastrpc_ctx;
+> +	int ret, idx;
+> +
+> +	if (!drm_dev_enter(&qdev->drm_dev, &idx))
+> +		return -ENODEV;
+> +
+> +	if (!qdev->rpdev) {
+> +		ret =3D -ENODEV;
+> +		goto out_exit;
+> +	}
+> +
+> +	kref_get(&ctx->refcount);
+> +	scoped_guard(spinlock_irqsave, &qdev->ctx_xa.xa_lock)
+> +		ctx->send_ref_held =3D true;
+
+[Severity: Low]
+qda_rpmsg_send_msg() mixes goto-based unwinding (goto out_exit) with
+scoped_guard() in a newly added function.  Returning -ENODEV after
+drm_dev_exit(idx) inline (or using explicit spin_lock_irqsave/unlock)
+would follow the cleanup.h convention.
+
+> +
+> +	ret =3D rpmsg_send(qdev->rpdev->ept, &msg->fastrpc, sizeof(msg->fastrpc=
+));
 
 [Severity: High]
-Can a queued ctx->put_work run after qda_rpmsg_remove() returns and free
-qdev out from under it?
+Can holding drm_dev_enter() across a blocking rpmsg_send() deadlock
+device unplug and DSP subsystem restart?
 
-qda_rpmsg_cb() clears send_ref_held, schedules ctx->put_work on system_wq,
-and immediately exits drm_dev_enter().  Neither qda_fastrpc_context_alloc()
-nor drm_gem_object_init() holds a drm_dev reference, and qda_rpmsg_remove()
-never flushes pending put_work items:
+When a DSP hangs or crashes, it stops draining the TX FIFO, leaving
+callers blocked in rpmsg_send() while holding the drm_unplug_srcu read
+lock.  During teardown, rpmsg_dev_remove() calls qda_rpmsg_remove()
+before rpmsg_destroy_ept().
 
-CPU0                              kworker
-qda_ioctl_invoke() returns
-close(accel_fd) -> drm_dev_put()
-qda_rpmsg_remove()
-  drm_dev_unplug(&qdev->drm_dev)
-  qda_fastrpc_flush_pending(qdev) /* skips entry: send_ref_held =3D=3D fals=
-e */
-  qda_deinit_device(qdev)
-    xa_destroy(&qdev->ctx_xa)
-devres_release_all()
-  drm_dev_put() -> frees qdev
-                                  qda_fastrpc_context_put_wq()
-                                    qda_fastrpc_context_free()
-                                      xa_erase(&qdev->ctx_xa, ...)
-                                        <-- use-after-free
+On qcom_smd, __qcom_smd_send() waits without a timeout until
+channel->state leaves SMD_CHANNEL_OPENED, which only happens in
+qcom_smd_destroy_ept() after qda_rpmsg_remove() returns:
 
-The subsequent drm_gem_object_put() in qda_fastrpc_context_free() also
-dereferences the freed drm_device->vma_offset_manager.
+CPU0                                 CPU1
+qda_rpmsg_send_msg()
+  drm_dev_enter(&qdev->drm_dev, ...)
+  rpmsg_send()
+    __qcom_smd_send()
+      wait_event_interruptible(...)
+                                     qcom_smd_unregister_edge()
+                                       rpmsg_dev_remove()
+                                         qda_rpmsg_remove()
+                                           drm_dev_unplug()
+                                             synchronize_srcu()  <-- waits
+                                         rpmsg_destroy_ept()     <-- blocked
 
-[Severity: High]
-Does qda_cb_unpopulate() tear down the context bank IOMMU domains while
-DMA buffers allocated on those devices are still alive?
+On qcom_glink, a remote close runs qcom_glink_rx_close() ->
+qda_rpmsg_remove() -> drm_dev_unplug() on glink->rx_work before
+abort_tx is set; if SSR then calls qcom_glink_native_remove(), it waits
+in cancel_work_sync(&glink->rx_work) before setting glink->abort_tx,
+forming an uninterruptible deadlock against a sender in qcom_glink_tx().
 
-qda_rpmsg_remove() calls qda_cb_unpopulate() right after waking pending
-waiters, before those callers, queued put_work items, or open sessions have
-freed their qda_gem_obj buffers.  Although qda_cb_setup_device() takes a
-get_device() reference, of_platform_device_destroy() runs device_del() ->
-iommu_deinit_device(), which frees group->default_domain and clears
-dev->dma_iommu.
+Using rpmsg_trysend() or not holding drm_dev_enter() across the blocking
+send would break this circular dependency.
 
-When qda_dma_free() later calls dma_free_coherent() on that device,
-dma_free_attrs() sees use_dma_iommu(dev) =3D=3D false and routes the IOMMU =
-IOVA
-into dma_direct_free(), passing a bogus struct page to
-dma_free_contiguous() and corrupting memory.
+[ ... ]
 
-> diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-> index 8149886cb56b9..13a702a28afe2 100644
-> --- a/include/uapi/drm/qda_accel.h
-> +++ b/include/uapi/drm/qda_accel.h
-> @@ -15,6 +15,7 @@ extern "C" {
->  #define DRM_QDA_QUERY			0x00
->  #define DRM_QDA_GEM_CREATE		0x01
->  #define DRM_QDA_GEM_MMAP_OFFSET		0x02
-> +#define DRM_QDA_REMOTE_INVOKE		0x03
-> =20
->  #define DRM_IOCTL_QDA_QUERY		DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_QUERY, \
->  					 struct drm_qda_query)
-> @@ -22,6 +23,8 @@ extern "C" {
->  					 struct drm_qda_gem_create)
->  #define DRM_IOCTL_QDA_GEM_MMAP_OFFSET	DRM_IOWR(DRM_COMMAND_BASE + DRM_QD=
-A_GEM_MMAP_OFFSET, \
->  					 struct drm_qda_gem_mmap_offset)
-> +#define DRM_IOCTL_QDA_REMOTE_INVOKE	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_=
-REMOTE_INVOKE, \
-> +					 struct drm_qda_invoke_args)
+>  static int qda_rpmsg_cb(struct rpmsg_device *rpdev, void *data, int len,
+>  			void *priv, u32 src)
+>  {
+> -	return 0;
+> +	struct qda_dev *qdev =3D dev_get_drvdata(&rpdev->dev);
+
+[Severity: Low]
+Can qda_rpmsg_cb() observe a non-NULL qdev before its fields are
+initialized on weakly-ordered architectures?
+
+rpmsg_dev_probe() creates and opens the endpoint before qda_rpmsg_probe()
+runs, and qda_rpmsg_alloc_and_init_qdev() publishes qdev via a plain
+dev_set_drvdata() immediately after devm_drm_dev_alloc() and
+xa_init_flags().  On arm64, an early DSP message on another CPU can read
+the non-NULL pointer before those initialization stores (including
+ctx_xa.xa_lock) are visible.
+
+Pairing smp_store_release() (or smp_wmb() before dev_set_drvdata()) with
+smp_load_acquire() in qda_rpmsg_cb() would order publication properly.
+
+> +	struct qda_invoke_rsp *resp_msg =3D data;
+> +	struct qda_fastrpc_invoke_ctx *ctx;
+> +	int ret =3D 0, idx;
+> +
+> +	if (!qdev)
+> +		return -ENODEV;
+> +
+> +	if (!drm_dev_enter(&qdev->drm_dev, &idx))
+> +		return -ENODEV;
+> +
+> +	if (len < sizeof(*resp_msg)) {
+> +		ret =3D -EINVAL;
+> +		goto out_exit;
+> +	}
 
 [Severity: Medium]
-Should DRM_IOCTL_QDA_REMOTE_INVOKE use DRM_IOW instead of DRM_IOWR?
+Can a negative len bypass this length check and cause an out-of-bounds
+read?
 
-struct drm_qda_invoke_args is documented as input-only and qda_ioctl_invoke=
-()
-never writes to it.  Encoding IOC_OUT in the permanent ioctl number causes
-drm_ioctl() to run an unnecessary copy_to_user() on every call and return
--EFAULT after the DSP method has already run if userspace passes a read-only
-struct.
+len is a signed int, so comparing it with sizeof(*resp_msg) (size_t)
+converts negative values to large unsigned ones.  On qcom_smd,
+qcom_smd_channel_intr() stores the remote 32-bit pktlen into signed int
+channel->pkt_size and can pass a negative len with a pointer near the
+end of channel->rx_fifo, causing resp_msg->ctx and resp_msg->retval to
+read past rx_fifo.
+
+Checking len < 0 || (size_t)len < sizeof(*resp_msg) (or casting
+sizeof(*resp_msg) to int) avoids the conversion.
+
+[ ... ]
+
+> +	ctx =3D qda_fastrpc_claim_response(qdev, resp_msg->ctx);
+
+[Severity: Medium]
+Does qda_rpmsg_cb() need to filter out the 0xABCDABCD DSP PD exit
+notification sentinel before looking up the context?
+
+Newer Qualcomm DSP firmware sends PD exit notifications with
+resp_msg->ctx set to 0xABCDABCD (handled by FASTRPC_DSP_PD_NOTIFY_CTX in
+drivers/misc/fastrpc.c).  Because qda_fastrpc_claim_response() ignores
+bits [7:0], 0xABCDABCD matches ID 0xAB (171) and sequence 0xABCD
+(43,981), so a PD exit arriving while that invocation is in flight would
+prematurely complete it and release its DMA buffers while the DSP is
+still using them.
+
+Dropping resp_msg->ctx =3D=3D 0xABCDABCD with return 0 before
+qda_fastrpc_claim_response() avoids both the collision and spurious
+-ENOENT returns on PD exits.
+
+> +	if (!ctx) {
+> +		drm_dbg_driver(&qdev->drm_dev, "Nothing to complete for response 0x%ll=
+x\n",
+> +			       resp_msg->ctx);
+> +		ret =3D -ENOENT;
+> +		goto out_exit;
+> +	}
+
+[Severity: High]
+Does returning a negative error from qda_rpmsg_cb() permanently wedge
+the RX FIFO on qcom_smd?
+
+qda_rpmsg_of_match binds compatible "qcom,fastrpc", which SoCs like
+msm8916 and msm8996 instantiate over qcom_smd.  In qcom_smd, any
+negative return from the endpoint callback prevents the transport from
+advancing past the packet:
+
+drivers/rpmsg/qcom_smd.c:qcom_smd_channel_recv_single() {
+    ...
+	ret =3D ept->cb(ept->rpdev, ptr, len, ept->priv, RPMSG_ADDR_ANY);
+	if (ret < 0)
+		return ret;
+
+	/* Only forward the tail if the client consumed the data */
+	qcom_smd_channel_advance(channel, len);
+    ...
+}
+
+When qda_rpmsg_cb() returns -ENOENT for a stale or duplicate response
+(or -EINVAL for a short packet, or -ENODEV during teardown), that packet
+stays at the head of the RX FIFO and is re-delivered on every subsequent
+interrupt, stalling all later DSP responses.  Returning 0 after logging
+for intentionally dropped packets would let the transport advance.
+
+> +
+> +	ctx->retval =3D resp_msg->retval;
+> +	complete(&ctx->work);
+> +
+> +	/*
+> +	 * Release the reference just claimed. This callback runs in atomic
+> +	 * context, and if it drops the last reference the context's DMA
+> +	 * buffers are freed, which must not happen here.
+> +	 */
+> +	schedule_work(&ctx->put_work);
+
+[Severity: Medium]
+Does scheduling put_work unconditionally on every response add
+unnecessary kworker wakeups and delay ctx_xa slot reuse?
+
+On the normal synchronous path, the waiting caller still holds its own
+reference on ctx when complete(&ctx->work) runs, so the reference
+dropped here is not the final one.  Deferring it to system_percpu_wq
+wakes a kworker on every invocation and keeps the slot in the 255-entry
+ctx_xa pinned until the worker runs, risking spurious -EBUSY failures
+under high-rate workloads.
+
+Using refcount_dec_not_one(&ctx->refcount.refcount) and scheduling
+put_work only when it returns false avoids the workqueue hop on the
+common path.
+
+> +
+> +out_exit:
+> +	drm_dev_exit(idx);
+
+[Severity: High]
+Can ctx->put_work run after qda_rpmsg_remove() destroys ctx_xa or frees
+qdev, causing a use-after-free?
+
+qda_rpmsg_cb() queues ctx->put_work on system_percpu_wq and immediately
+calls drm_dev_exit(idx) without pinning qdev or tracking the pending
+work.  drm_dev_unplug() in qda_rpmsg_remove() only waits for active
+drm_dev_enter() readers, not for queued work items:
+
+CPU0                              kworker
+qda_rpmsg_cb()
+  drm_dev_enter(&qdev->drm_dev)
+  schedule_work(&ctx->put_work)
+  drm_dev_exit(idx)
+
+qda_rpmsg_remove()
+  drm_dev_unplug(&qdev->drm_dev)
+  qda_deinit_device(qdev)
+    xa_destroy(&qdev->ctx_xa)
+  (qdev freed on last drm_dev put)
+                                  qda_fastrpc_context_put_wq()
+                                    kref_put(&ctx->refcount, ...)
+                                      qda_fastrpc_context_free()
+                                        xa_erase(&ctx->qdev->ctx_xa, ...)
+                                          <-- use-after-free
+
+On module unload, qda_fastrpc_context_put_wq() can also run after module
+text is unmapped.  Queuing put_work on a per-device workqueue that
+qda_rpmsg_remove() flushes and destroys after drm_dev_unplug() and
+before qda_deinit_device() would ensure all pending puts complete first.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D13
+0-dedb074068b7@oss.qualcomm.com?part=3D11
