@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19817606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED672606A31F
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TMC7DAzL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D61A910ED38;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B473410ED32;
 	Mon, 28 Dec 2026 08:25:50 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB5A310ED0C;
- Mon, 28 Dec 2026 06:29:23 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BADE10EA6F;
+ Mon, 28 Dec 2026 06:33:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ux
- v6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=; b=Pzcx+TiXMdmRdIi+xW
- 89wKY6hlDlAJXp59AicSdQHlk402JIAVpaxbv4vs62Vt46w/w25ZGER+rOUkDCkH
- yWxmArhcyeYe6nxmnSApnpYsxK2QR8mDA1aGMkhfUQJe4SFGuxEMYczOF3YorneM
- 4WBQ3GOZzVTkkspfqZM9Sorvc=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QB
+ A/SMLn3rdm9A35/GPDyUnceacjgeC9YEqTB21rYf0=; b=TMC7DAzLkH0YQlKLMA
+ jqDNiwbHAWNUMC/AxV85gFKe/ljFoJLQDuFw4lbqeepX2N9vpForHOiWrLAUAhov
+ gfis6Qjw2ZuoVfDhjSya46U/+yjo0lUB0QOVu+3PIugklfnEYU0kMMMOng1l6bR2
+ O8Q40Cp8NoeDD3CLIKGjKHGrE=
 Received: from localhost.localdomain (unknown [])
- by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S5;
- Mon, 28 Dec 2026 14:28:32 +0800 (CST)
+ by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S9;
+ Mon, 28 Dec 2026 14:28:37 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
@@ -32,22 +32,22 @@ Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
  arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 3/13] drm/msm/dsi: trigger read commands on the link that
- issued them
-Date: Mon, 28 Dec 2026 14:28:15 +0800
-Message-ID: <20261228062827.1604-3-riverzhou2000@163.com>
+Subject: [PATCH 7/13] drm/msm/dsi/phy: 7nm: configure slave PHY clock dividers
+ before PLL start
+Date: Mon, 28 Dec 2026 14:28:19 +0800
+Message-ID: <20261228062827.1604-7-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXr13Ww1kGF18KFyxAr4kCrg_yoWrtrWrpF
- W2qw4Ykr40y3WavwnFya1UAa43A3WSqayxGa45K343A3Waqw1UWF4qqa47KFy5ta48WF4j
- qanFyFyUWr1SyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jRVb9UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BHLz2syAZEU-wAA3b
+X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S9
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1xAFy7GFy7XFyUur4xCrg_yoW5tr4DpF
+ W8tw1jk3yqyF97WrsrXF4DZrZ5CF1SqFWxtF17Kw13Can3t345GrW5C3s5GFy3Cr97uFsr
+ X3sFkayDXF1FvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jctxDUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BXM0GsyAZUVsAAA3N
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,114 +68,75 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: ShioUmiusi <i@seaslug.moe>
+From: Jiekai He <i@seaslug.moe>
 
-msm_dsi_manager_cmd_xfer_trigger() refuses to start a transfer on DSI_0
-whenever the two links are bonded, so that the slave link's write is started
-by the master's trigger. cmd_xfer() already exempts reads from that rule -
-it returns the expected length instead of silently dropping them - but the
-trigger path did not, so a read issued on DSI_0 was accepted and then never
-started, and the caller waited for a completion that could not arrive.
+In bonded dual-DSI mode, msm_dsi_phy_enable() resets both PHYs and then
+explicitly skips msm_dsi_phy_pll_restore_state() for MSM_DSI_PHY_SLAVE.
+In dsi_pll_7nm_vco_prepare(), the driver enables PLL bias, digital reset,
+global clock, and RBUF_CTRL on the slave PHY, but never reprograms the
+slave PHY's CMN_CLK_CFG0 divider or CMN_CLK_CFG1 DSICLK_SEL fields.
 
-Pass the direction down and apply the skip to writes only.
+As a result, after PHY reset on a 7nm bonded C-PHY link (SM8250 / Lenovo
+TB-9707F), the slave PHY remains at its reset defaults for these fields
+(CMN_CLK_CFG0 = 0xf1, DSICLK_SEL = 0) while the master PHY runs with
+CMN_CLK_CFG0 = 0x11 and DSICLK_SEL = 3.
 
-While here, stop committing the same host twice: for a write on DSI_0 the
-master and slave pointers are the same host, and the old code called
-msm_dsi_host_cmd_xfer_commit() twice on it, the second time while the DMA was
-already running. Writes on the slave link still commit both hosts, reads
-commit only the link that issued them.
+Match the hardware programming sequence in dsi_pll_7nm_vco_prepare()
+before asserting CMN_PLL_CNTRL: mirror the master PHY's pix_clk_div
+(DIV_CTRL_7_4) with bit_clk_div = 1 (DIV_CTRL_3_0) to the slave PHY's
+CMN_CLK_CFG0, and mirror the master PHY's DSICLK_SEL to the slave PHY's
+CMN_CLK_CFG1. Mirroring the master's current DSICLK_SEL rather than
+hardcoding a value keeps the sequence valid for both D-PHY and C-PHY
+configurations.
 
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+After this change, both cold boot and suspend/resume converge cleanly to:
+  dsi0_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x33
+  dsi1_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x37
+
+Fixes: 1ef7c99d145c ("drm/msm/dsi: add support for 7nm DSI PHY/PLL")
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi.h         |  3 ++-
- drivers/gpu/drm/msm/dsi/dsi_host.c    |  7 ++++---
- drivers/gpu/drm/msm/dsi/dsi_manager.c | 21 ++++++++++++++++-----
- 3 files changed, 22 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..06401fc00 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -51,7 +51,8 @@ struct msm_dsi {
- int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
- 				   struct drm_encoder *encoder);
- int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg);
--bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len);
-+bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
-+				      bool is_read);
- int msm_dsi_manager_register(struct msm_dsi *msm_dsi);
- void msm_dsi_manager_unregister(struct msm_dsi *msm_dsi);
- void msm_dsi_manager_tpg_enable(void);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index d21438a5b..0245843c2 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -1448,7 +1448,7 @@ int dsi_dma_base_get_v2(struct msm_dsi_host *msm_host, uint64_t *dma_base)
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 43f9182a3..59a740303 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -500,6 +500,20 @@ static int dsi_pll_7nm_vco_prepare(struct clk_hw *hw)
+ 	if (pll_7nm->slave)
+ 		dsi_pll_enable_pll_bias(pll_7nm->slave);
  
--static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
-+static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len, bool is_read)
- {
- 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
- 	int ret;
-@@ -1466,7 +1466,8 @@ static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
- 	dsi_wait4video_eng_busy(msm_host);
- 
- 	triggered = msm_dsi_manager_cmd_xfer_trigger(
--						msm_host->id, dma_base, len);
-+						msm_host->id, dma_base, len,
-+						is_read);
- 	if (triggered) {
- 		ret = wait_for_completion_timeout(&msm_host->dma_comp,
- 					msecs_to_jiffies(200));
-@@ -1561,7 +1562,7 @@ static int dsi_cmds2buf_tx(struct msm_dsi_host *msm_host,
- 		return -EINVAL;
- 	}
- 
--	ret = dsi_cmd_dma_tx(msm_host, len);
-+	ret = dsi_cmd_dma_tx(msm_host, len, msg->rx_buf && msg->rx_len);
- 	if (ret < 0) {
- 		pr_err("%s: cmd dma tx failed, type=0x%x, data0=0x%x, len=%d, ret=%d\n",
- 			__func__, msg->type, (*(u8 *)(msg->tx_buf)), len, ret);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 959daa88b..199cbfb67 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -539,17 +539,28 @@ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg)
- 	return ret;
- }
- 
--bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len)
-+bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
-+				      bool is_read)
- {
- 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
- 	struct msm_dsi *msm_dsi0 = dsi_mgr_get_dsi(DSI_0);
- 	struct mipi_dsi_host *host = msm_dsi->host;
- 
--	if (IS_SYNC_NEEDED() && (id == DSI_0))
--		return false;
-+	/*
-+	 * The bonded-sync skip applies to writes only: cmd_xfer() already
-+	 * exempts reads, and a read has to be triggered on whichever link
-+	 * issued it. A write on the slave link is also started by the
-+	 * master's trigger, so commit both; on DSI_0 the two pointers are
-+	 * the same host and committing twice would restart the transfer.
-+	 */
-+	if (!is_read && IS_SYNC_NEEDED()) {
-+		if (id == DSI_0)
-+			return false;
- 
--	if (IS_SYNC_NEEDED() && msm_dsi0)
--		msm_dsi_host_cmd_xfer_commit(msm_dsi0->host, dma_base, len);
-+		if (msm_dsi0)
-+			msm_dsi_host_cmd_xfer_commit(msm_dsi0->host,
-+						     dma_base, len);
++	if (pll_7nm->slave) {
++		u32 cfg0 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG0);
++		u32 cfg1 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG1);
++
++		/* Mirror pix_clk_div (DIV_CTRL_7_4) and force slave bit_clk_div = 1 */
++		dsi_pll_cmn_clk_cfg0_write(pll_7nm->slave,
++					   (cfg0 & DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4__MASK) |
++					   DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(1));
++		dsi_pll_cmn_clk_cfg1_update(pll_7nm->slave,
++					    DSI_7nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK,
++					    cfg1);
++		wmb(); /* ensure slave clock divider/mux config lands before PLL start */
 +	}
++
+ 	/* Start PLL */
+ 	writel(BIT(0), pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
  
- 	msm_dsi_host_cmd_xfer_commit(host, dma_base, len);
+@@ -721,9 +735,9 @@ static int dsi_7nm_set_usecase(struct msm_dsi_phy *phy)
  
+ /*
+  * The post dividers and mux clocks are created using the standard divider and
+- * mux API. Unlike the 14nm PHY, the slave PLL doesn't need its dividers/mux
+- * state to follow the master PLL's divider/mux state. Therefore, we don't
+- * require special clock ops that also configure the slave PLL registers
++ * mux API. In bonded mode, dsi_pll_7nm_vco_prepare() mirrors the master PHY's
++ * pixel divider and DSICLK_SEL (with bit_clk_div = 1) to the slave PHY before
++ * starting the PLL, so special slave-aware clock ops are not required here.
+  */
+ static int pll_7nm_register(struct dsi_pll_7nm *pll_7nm, struct clk_hw **provided_clocks)
+ {
 -- 
 2.43.0
 
