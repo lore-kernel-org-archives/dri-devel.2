@@ -2,71 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3FF606A682
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D5606A68F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=eisYlsWD
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JSvXjKO9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49BC210E562;
-	Mon, 28 Dec 2026 11:24:19 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8ABD410E4B8
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
- Reply-To:Content-ID:Content-Description;
- bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=; t=1798457053; x=1799666653; 
- b=eisYlsWDgrAOfKoTxoNd5fAYdiVNdqQTv+msN/FJYC/9mAE6mV6/4YYa7FIvZEhRu5J+FVHI2kL
- /DcuA1RcgiPuE/+T7skFjdSqOz9EYd7iZ6twi+HsVKVzg09eArQfjvt2KIJhkmTe8jOWGTZ5VX4yK
- gTtKLZg7JP9Ss6j02uu/YnSShsQb8QTGYeY2R6wO5RZGo57IC1dzWMAZzX2rSL9B294W/pDWFZvge
- /0Zl8ixt/IWmHulzCIkf89Li2QsTSaKbSoAVj0KfaqmMTMqC914RpFS90/fKZeSL0BRUn51EfoQpC
- F04TWJl8Oy7UxRG8Ejpl1TAQVV8U8fgEAlmg==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:04 +0100
-Subject: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+	by gabe.freedesktop.org (Postfix) with ESMTP id F342010EDE9;
+	Mon, 28 Dec 2026 11:30:33 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011070.outbound.protection.outlook.com [52.101.52.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 368C610EDE9
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:30:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQ20h+BpWR8LtA6RS1qv8TSrHW6sRsIjNwK2anUuCn4EJS3DxJUq2CwzB8W3zIyzoNUR6B8oLb+8s/vRv9SXckY7sy9dk4+EBAmQC39SPoueFRLe6y65yCWs27f8GHR444fDjR9X1IgLnn7luy91pQzAv+dzds7Ww9XKkuA3qzOwIIXhPlhflYN5TuS5KrnQ7lP5IDWuiE6c8rTvrLUpo/GnB2vvFsJ/HRCFtx9tjE8pzOhH0L/7y2xg7/sSBhOtZ+vABdyiU+yOX/g4SWBGYCiEdQsYcGONNOvUuYZeY8q30Qe5eZA7iklmgkZQwvyBpN/bJawoqvHptu43I1/Pvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3J8A7fxfTiQVu9ibWNmCN6cWZwvV5L0wkPnqj8BfMlA=;
+ b=FjZVv+sFinjugrx4s83KkSmaQtEhAtRe2g96383wwSZnWtJKtWTEfO4ft6qD8yWHwPCUJHJhjF/ePvcaAAID57fN80aI65PwG8GojNi5vFJef6otnP+A/L1rcJ4Uzj0ax1UkRWoa7IE9n/Jd/fB5h1ppXgTJyrIx0rrfrdg3nxFdhu8jrbKrI38XyML1S9LoNq7SeB9f3kw9ew56vXM94dVhhFiAs34TJ/JJaruBA6lbAxGTqrA+dlway1iTiZL4wmtxWtIRX099J3/U3T28oIwu8uvKvHY0IbDhHUBb6cT3y9IJ/Dr9cswWNEzbDhKYqqVqvFICRltsf65gmvAT9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3J8A7fxfTiQVu9ibWNmCN6cWZwvV5L0wkPnqj8BfMlA=;
+ b=JSvXjKO9TlQhkcVQwHwiIBR3P46oGGchrw1bJkDTPCri2aLVNCi40Y2bWVFWM+cLwloxJt+agF0/BOWtd5ZDTWJ1N1qm0bK61qyKoZv8vPHPh+q8oka4tUWjiIyTJubE9UD9q8YTwEn6v5mvUsKg5HqUQ8kSCCQtz1scePHyJpYsYI6G1EY4KiFQxcrBkNTl0AwsRPeo8CK2JyjMyoAR6+n7DCberCKHLMeVKCWhv1hM8rQvp5sEOIyp4c/XLtFKjjf9ol8EEDr1QkLynuR+EzKJHUEEtSVHmasK3bghUobxmSDi5vbmsTKyJuM/JSeiB5ncRqrRjsLiVm2C9bukIg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS0PR12MB6487.namprd12.prod.outlook.com (2603:10b6:8:c4::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 11:30:20 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 11:30:19 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 28 Dec 2026 20:30:16 +0900
+Message-Id: <DNWBY38SXMDD.VGUQMA9USM2U@nvidia.com>
+Cc: <dakr@kernel.org>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: Re: [PATCH v8 01/32] gpu: nova-core: gsp: pass boot context through
+ setup helpers
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
+ <030bd79bd013505057c3a4a4cec27c8ebcb04af5.1797530386.git.alkumar@nvidia.com>
+In-Reply-To: <030bd79bd013505057c3a4a4cec27c8ebcb04af5.1797530386.git.alkumar@nvidia.com>
+X-ClientProxiedBy: TY4P286CA0085.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:369::7) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- hns@goldelico.com
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4488; i=andreas@kemnade.info; 
- h=from:subject:message-id;
- bh=237RuaqeyCY8qTRikZ7xoROzOdIhaz9THb+dUQWRLW0=; 
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOzVoQ1G6hyU5cVCNfH3hrFQyKoPVnNh+Yyn
- 042UnAym52JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDswAKCRCEYUX6QCjc
- 8YxMD/9UL5n+fu6OHJlrVmUL8J4QMJ2elHBSOQqJDnojs4Irt01klRp+dPcf0Fc3gtbGiaRdG+K
- RX3VAkIE0O4r7jXZ6Ijo4u3MfWnbU8qxGx0GvpzGaA8+JLpplAViQS20QlAdq4ww9phC+45/Asw
- 1UtQaMisUDiBRhaC9rcHYDaGc2OSoXecQ1Jf7FQz/knj5r7GWU9k+jy9tkKFZUoKlNsoh6aJWXZ
- Jr45RUQ9fdfH+x1nz/xsNoebKmSm3ruhIn4BVCNSx2yvRoTJnsslKG1AkEcZyKmWKisdW+L40zY
- 6tmN93qbw/OKOp9feFD58c8CnjsDw3mqPFXa3HyfGx1Yc/xfNUElttPb+NGkTv8ttCKwuvM6M1y
- UAUWII0FgbESI5S1CiEto08bYhts3L+1YMIqelmHZuAzfMLYoNe27rJIoYajGYJ1grStAy9+dTo
- 7kWaYZtM+baz9b5Wn2WK1dLm40BgzRC3H95k1zDDZsorrAEMRG2SLdG/MWbCVGGYbKYaPD7f6SL
- BBZpSHJoOQhdNb8332hx24CBNEVk564OuWgiPHmEvOQgY08Smuosz5JjRoai34IepShRjLHrdBK
- k1Mhk4RNWFaipoU9sav8C8gPChit0YcbSW+qU4PE9gg1VEUIbMwVimMvuATtJR+qaudB6qbuXSj
- pq3d1+lO27rjnLQ==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS0PR12MB6487:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3e9845bb-57b3-485c-cfbf-08df64d5f3e1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|10070799003|261223233116899003|23010399003|366016|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: O8a4zN+vz6WbsWahEr78QcA1JgstV6gx7Zetb7HEUHrLQgPY+5hBpJMRHwEiLLBAenIDg++p8ldPU+Jpfz+GJphA3LJ+zZFA9lEheCxqmUscnIxV/wBBphaxR+Ia8PZLAS7bFZputa+I9arP+3PyQKi8dBxZybYhB2SYMeb0N9SMMAFBsYBSfVrUh+ZC16XxbYeibFBTxRoyoiKet901uDf54PkQyWoNsM+oC3kMa0/6a2SNFZ+86vBJJrEgogBFojdbiLjPLv9zTwpBb3sqracsts6ySpBFimx1tSNhnrj5xMEr3t7e1ixE/yfTKp79pwSrJBB186fr2lrs2Rqm0d32VFNBhpcrhrR5DHNLj2GUW4dOY8RwRWkbvnaPwoqx8ofhIYFySVD2+2K1LQP3P7ga1nVvQI9ko/ac5orGxgLYsxYBnv7M3P35xMsVgddbVDIjJTAU4MSJYWP9kw+duItFUKAYUKL3v5fC/cEC6lK1ax5WbMYATf+0Z7IzeImcInVZNWGNU+pn1XaWILkIg7UHrA/MR5VQfkTYWPWfXaCDdEtVhroMu3QoNxSP9JuvQ3qIeBGEKL9RhrOsrHpmS/xs2EV7CIf062twqr5UU/3cr1rmlIidZaEIFE23VMuHajASE7DoyiuwmzyLbGvV44dyLNdMdZ3hB05vb0ZBKnk=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(10070799003)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c1EyeWEvdWkvNEt2dmgyQ1l2RHVGbnpGM0ZQcGpPbG5yUnQzYTdoSlloaEg1?=
+ =?utf-8?B?NUIwbUdBUWVaT01ESWNncmhaR0l6d1BaMjlvTnNQbUNjVHd4emFvcVJzeWh4?=
+ =?utf-8?B?b00vRlhHbnJweFdaT1dDQnIvdmVwK2RLN0hBRVROZ3NMY09nQ1h2MFZLUGJ0?=
+ =?utf-8?B?NDhFZHYrUnNrUGFzZG9jWW1KVFpobzRSOVlnS2tBY1VBZGoxYXVjK2FyS1A5?=
+ =?utf-8?B?bHM0TG1aOUhUY0hlZ3hNb2p3ZjhUMURTVm9xSVdUcG1vbFBPa0EzV1MxbjRE?=
+ =?utf-8?B?TVMxcXVKSlpjWFIvZ3JScTFxWkhmdlY0bWtZYU0rMmpZRTZPcnNVY1kzeG8w?=
+ =?utf-8?B?a3VKT2xXU1p0aTNsWG81cnM1eWVXQnRhZ3diYUlMVHArZ05DaDNwYW1sbmtF?=
+ =?utf-8?B?ZGU2N1ZGV3JEWHhmWVpGdjlJb3BRS1h6Vys0dThoRVhCd2hxWkhLbmorbUNQ?=
+ =?utf-8?B?SVMvUFYxeXRtRzdsUWc4bXNxcTlqUkdSaVZqOWtjaUtUcDF4bkY4M3FKb0lB?=
+ =?utf-8?B?OGc3ZDJMcUdzRWFPRzdzdXY1ZGs1STZMRUNHY3g3c1hvQjI5em5MVFYrMDhx?=
+ =?utf-8?B?MFNuNWZaSXFvdEFIRE1adHNqWmZrZDk2bHI3ZE5XZjU0NlBicnN2YnpMVWww?=
+ =?utf-8?B?YnlPN1ZUb2dMTnRLbXVLcjRvaGk3Wis3N0s4U3F3M0p1b3dwMnE3VURTSStt?=
+ =?utf-8?B?TDFDczFsZFFZb1BCUS9CNEEraldnNklFY2pSS2RxNjZDVG8wc1lvRXZuKzNw?=
+ =?utf-8?B?R214eEZCRjBFZmNISXFpQWI4TzZ1eFJyc0VsN3ExTTRrMlVNbmkvdU1JM1Ju?=
+ =?utf-8?B?YkpQREZERUR6YURYUjBWSWVIOHVCdis3YUl5Zm1tbGcwMjZaRnBxQVJlaW9J?=
+ =?utf-8?B?UVB1QmNIMmJzd0NSS1VGOWlYaHVlRC8xVDdDL0ZrM3NWUzh6NHdWdnNMbWJY?=
+ =?utf-8?B?UXJCaVc0bHZZb2htR21nc2pBbE5kc0Y5VENqN0YwSkx2ZEIrWE1GRjZQdnVD?=
+ =?utf-8?B?V25PRlVVN3FLb3dRU2dJbmNwRFFRbWZMeGJyUmNEb1RSRmNIRjlXMDhKVkVj?=
+ =?utf-8?B?aHBmSHY0YnpUZyswTHA0OHdYUWpKOE4yYnYraTRNMUlsazlSNUhFWGxkbzA4?=
+ =?utf-8?B?TklXbk1XRmpJN3lXbXZ2UytmVENrUlBjNGhzVm9EUjNHaWdDSWJrSE9vZmw5?=
+ =?utf-8?B?RVhhZ2VPaFZIcDRpdllkQjBiY2lOOG1GS3I5UDRxbWdTanNiTHhBNFZLV2N0?=
+ =?utf-8?B?dkhRODFib2gyTEFUd09FdXlVcmQ2aGdnRHNxMTFmbzZjM3A5UzNQdDh2Z0NK?=
+ =?utf-8?B?MmY0emlDTjZLeHd4MWRZL2ZaWk9jdHcvVmUwd3A5YW1MVTVYWCtQbjZoKzNq?=
+ =?utf-8?B?azU5RUMvakJxYmJBc3ZRdTBpWkNvblN5VDZOaGFoc3U3SXBIWENTWCtlNi9i?=
+ =?utf-8?B?dGxUMEpUb3NQbEZhQnR2TS9yVndmVmhEbzZ3cE91M21BNXdTby9qanRmdjNu?=
+ =?utf-8?B?TWlnajE1bXdURHhvc0FGOVdTc3N2OEhYZ09lekYvWEJ5aWxxWm1HbnlraWN2?=
+ =?utf-8?B?M2ZYQndCR3E4LytpTlM4WW5seTFYQ1lDSW1MZGU4QUx4UisrclpLNmVSZGZK?=
+ =?utf-8?B?NG9FbVJEQ0k2RGRrdlcvR05rQU52SG82bElsMThEOTA5RmNCeUJBQ1dLYWhi?=
+ =?utf-8?B?V1dHd3pwT09lNFRkcDVoS2drdTk5TC9IaG5icU5tRTZpR2FuL1F5OU54YjhD?=
+ =?utf-8?B?R3RsYW1DZnFnaC9FUitITk4va1FwdVpBbzduTUdGcnNVZjd6ay83dDlPczFh?=
+ =?utf-8?B?ZzhvZnh5UlpsYzhNVkNmc3ZkOENpcU5uKzNBMWZJMTdTcytnSFFjVVplZVQv?=
+ =?utf-8?B?eE9DaHlqblVwaXNVbzdjb2JYNEk2ZWU4OVhpQ1YzR1VhKzVEdEhyeGtkaU5p?=
+ =?utf-8?B?QTd4ZFVvL2cwU21YU2wwcmpySkxwV2lLTDNNWS96UVVFekdXTEpQMnpGck9G?=
+ =?utf-8?B?VXB3dFh4dGNRKzZpVEdjcEgyeEJjUlRvdjNtbVpNRFlCalhQMmU3Y2ZkTTVR?=
+ =?utf-8?B?OTA1dXZoUzNrVTZ1QjJRbnhlZWFOT2xVeldrZ1FjMjk1UitrcFlVZ25KUXc5?=
+ =?utf-8?B?Z0xtNlUvNEF2U0FSRmpmQW1vQ1Q4bHdrRGVaWWx4ZFJCc3Vkb1kzdTY3OHYz?=
+ =?utf-8?B?SjhZVkk2V0llcUk5RitLWE9yVGVtak5CVlJBNDM4Vy9rUC81MnVVZFNnNnpT?=
+ =?utf-8?B?dkdPRW9JbGpCZGV2eHA0MGJvMDhvMzcyK3JYYndxN0ZsL1FtMDNKWnFlZEFx?=
+ =?utf-8?B?UDUrS0ZuamFMbkhsbzJMVWxFWnVmTUJxajQzUE55VVZVV3A5OFUvU0JFbWo2?=
+ =?utf-8?Q?namz4LtOlBLkAhR6iyV3hV49lNyckQIwz4RBA8iUvL9WV?=
+X-MS-Exchange-AntiSpam-MessageData-1: VWYqo/d+PW6xag==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e9845bb-57b3-485c-cfbf-08df64d5f3e1
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:30:19.4367 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ya6T/KeSWJtb9gv/Yt6p5z9PhQTqmox7bDOdo2TkNj6VIzCPyqXTHF95LuqAYFw+5/tT1gk0RA46qSAiFqKoAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6487
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,208 +147,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the displays. They are behind a DSI to DPI bridge. Specifying the
-required clock needs some more thought to find a sane rate, so leave it
-out for now. Also do not enable the shared reset line yet, to have some
-more recovery chances in case of possible display initialisation problems.
-There were situations in development where displays suddenly work in a
-sane way after several resets.
+On Fri Dec 18, 2026 at 3:44 AM JST, Alok Kumar wrote:
+> From: Zhi Wang <zhiw@nvidia.com>
+>
+> The GSP boot paths pass the device, chipset, BAR and vGPU state to the
+> VRAM layout and GSP_INIT helpers as separate arguments. These values
+> are already available in GspBootContext, and some are forwarded again
+> to the WPR2 heap and VF topology helpers.
+>
+> Pass the boot context through these helpers so each can read the fields
+> it needs. This simplifies the helper signatures and their call sites.
+>
+> No functional change is intended.
+>
+> Cc: Alexandre Courbot <acourbot@nvidia.com>
+> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 144 +++++++++++++++++++++-
- 1 file changed, 140 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-index 8137792dfdf41..ca9cf716be761 100644
---- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-@@ -35,13 +35,13 @@ battery: battery {
- 		charge-term-current-microamp = <200000>;
- 	};
- 
--	backlight-left {
-+	bl_left: backlight-left {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 1 7812500>;
- 		power-supply = <&lb_v50>;
- 	};
- 
--	backlight-right {
-+	bl_right: backlight-right {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 0 7812500>;
- 		power-supply = <&lb_v50>;
-@@ -120,6 +120,23 @@ lb_v50: regulator-lb-v50 {
- 		enable-active-high;
- 	};
- 
-+	tc358762_refclk: clock-tc358762ref {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/*
-+		 * No documentation for this value but it seems to fit the
-+		 * maths.
-+		 */
-+		clock-frequency = <19200000>;
-+		clock-output-names = "tc358762_refclk";
-+	};
-+
-+	unknown_reg: regulator-unknown {
-+		compatible = "regulator-fixed";
-+		regulator-name = "unknown";
-+		regulator-always-on;
-+	};
-+
- 	wl12xx_pwrseq: wl12xx-pwrseq {
- 		compatible = "mmc-pwrseq-simple";
- 		clocks = <&twl 1>;
-@@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
- 	};
- };
- 
-+&dss {
-+	status = "okay";
-+};
-+
-+&dsi1 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_right: endpoint {
-+					remote-endpoint = <&dsi_out_right>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_right: endpoint {
-+					remote-endpoint = <&panel_in_right>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_right>;
-+				nvmem-cells = <&panel_right_config>;
-+
-+				port {
-+					panel_in_right: endpoint {
-+						remote-endpoint = <&bridge_out_right>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_right: endpoint {
-+			remote-endpoint = <&bridge_in_right>;
-+			lanes = <2 3 4 5 0 1>;
-+		};
-+	};
-+};
-+
-+&dsi2 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_left: endpoint {
-+					remote-endpoint = <&dsi_out_left>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_left: endpoint {
-+					remote-endpoint = <&panel_in_left>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_left>;
-+				nvmem-cells = <&panel_left_config>;
-+
-+				port {
-+					panel_in_left: endpoint {
-+						remote-endpoint = <&bridge_out_left>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_left: endpoint {
-+			remote-endpoint = <&bridge_in_left>;
-+			lanes = <2 3 0 1 4 5>;
-+		};
-+	};
-+};
-+
- &gpio1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&gpio1_hog_pins &gpio1wk_hog_pins>;
-@@ -189,8 +326,7 @@ blc-l-hog {
- 
- 	high-hog {
- 		gpio-hog;
--		gpios = <15 GPIO_ACTIVE_HIGH /* maybe dsi to dpi chip reset? */
--			 21 GPIO_ACTIVE_HIGH
-+		gpios = <21 GPIO_ACTIVE_HIGH
- 			 26 GPIO_ACTIVE_HIGH>;
- 		output-high;
- 		line-name = "unknown-high";
-
--- 
-2.47.3
-
+Pushed into drm-rust-next, thanks!
