@@ -2,44 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5943D606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 07:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46485606A69A
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 07:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqKVULri
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk7eGlac
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF7D810ED1E;
-	Mon, 28 Dec 2026 07:01:17 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8A7610ED1E
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:01:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CF1C560DED;
- Mon, 28 Dec 2026 07:01:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740661F000D9;
- Mon, 28 Dec 2026 07:01:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798441269;
- bh=cBr8MPbxrz/3yE5+Z2/bIFcc0q/8MqUz5SHtKDz4JhA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=jqKVULriVNZ4oRGDyy/nrtyFvyv4DCZ8V2m/MDmbyxm1mlr9Gacd+oK5RvTOdtpSX
- pjXxaw6YyOfracUMkeIvp0oQWvUFsuqsTbP3I27nNJ/Pvc8HjBI+vw4UbjfJ8zW06m
- Y62PzWkYiRW8ykdywqT3+SKN0fJhB+e5nqJqDitk5ktSPZ26K48F1h2EZZHXRizbxE
- n+b/z4wFv4olguYwFGuV31ajA5o5WagIlVos9ghEN5sMhEtW9IZT9pZF/3woQOeJlB
- 6JeYEG6FTZlKmDz/mieiL89zYKvDbZ5qGTNjrNnS8WWv90tX6XVsAmcAuD9r5H0WEC
- ocRpjjZHw3EUg==
-Message-ID: <sashiko-outbox-290090@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] drm/bridge: analogix-anx6345: enable the panel
- after link training
-To: "Vasily Khoruzhick" <anarsoul@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228064814.2216800-4-anarsoul@gmail.com>
-References: <20261228064814.2216800-1-anarsoul@gmail.com>
- <20261228064814.2216800-4-anarsoul@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id ADB8110E4A1;
+	Mon, 28 Dec 2026 07:17:33 +0000 (UTC)
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com
+ [209.85.210.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 646CC10E4A1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:17:22 +0000 (UTC)
+Received: by mail-ot1-f45.google.com with SMTP id
+ 46e09a7af769-86869a01f0dso26065a34.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 23:17:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798442241; cv=none;
+ d=google.com; s=arc-20260327;
+ b=PS7ZNfgK5azY3hFB86ld/4JE+quVn9BdeVexoX4zGFCgu6kwWOKahYJXSxpYy9fu0J
+ l7dlS1PCbsbycM+ZQlB5XXHiycea9tEa2oXxDTq/TVKBax9iSx0itSPzoCr3/j0eko21
+ TFN0+fSukaBCp8k0loxG0UcyXqN2uS1fxakAW6fAPT/9iI/9mcta8vrMs9kFf7XlfK+/
+ cD5Z5y26nF9/x6nhJ/5BJ1ntSyBEnO6ka90xeDSgG0chs4qPIabTfgU0485yjOGmpVCE
+ YL/Y/etfxfNc8G6kVp4O1MJYz95Zxr/KTGnvPhCu1q0/h61a/XWxT52E+Qm0IdvIRBi4
+ esPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
+ fh=xdMbWDYqPYKwnb3fHfeaJDAU1uKEoBisM8lh86LccTU=;
+ b=NZvB6sAJPd6s8/JSZ+4sw3AM2ak6wbubNaTnQ4BfMgQGRKih/odV810nZtjLptblZM
+ hNTZ/lyIxRy1OVnhdtHsQde2+oDzE8WqR7piOPvyI43yBCamsvNkXoe2YV6xZ2XeiZDb
+ sV+fkDFAtX6HENo/KEHIQ4HBx5/aKaM/9o9DaKPJ5ct9bkzNaJJhX7LcjJCNZ7BLfxS+
+ dfbsNLfHQgEiQyo8cdoSMgDlUruBGvb7sObCxz6Tpvb8jWnf0EMxlgKnXf9QGm+zyNFR
+ ZqdihwyLWUAxKKSt+6CRO2kQdeKPieNStBduLypRyBAusV5iMOwmpGM2/8x9p4nQxX3k
+ ib/A==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798442241; x=1799047041; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
+ b=Yk7eGlac8bUmiRt9+CJhro0zbLtXVVI4+T8xprPHUf/fKkbhx4fPUopJUe4aFsKRAd
+ F7rS+IE1OY8lUT9mJqUPGUhd8Q+wouhEuquP9wwNj7t3vwAsMkJSzNclP8XnnrmCxlir
+ gZl6+lyR1wvRBZ+oABsiDWdMEdSQTocH+TKpXJn5t6PzJJyShbaCvxR6RML5fCp7g2yd
+ 1INIasrGFq6H4/0VsbhS4W/n5RsuV70duzElVGEK1oH09ug5nGXTpULn83Rx8ywHrBPX
+ CznJBmQ4M0zyepjbLbHVN0lrgoJLNOdxEXbMjxnPCWHlakgT6yoOQqAC7oUM8lZDR2Xe
+ 2Www==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798442241; x=1799047041;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
+ b=uEyvBFCi2i0thD3195LSD36sFX89Ot8jUibAoJ9pFVr4pgb55YSduDyEcppObLk+zI
+ p0ZZOIFYJmhk3K0qO/VzwzFtQl+P3W8rALvXwULa6iQ3wZCNWu9ZKT2V1vIkSG4Nhb5R
+ 5c8pjWsdKIzpotJEHFcUN59XkZ9mJvWkgksSFlIlzQwwmoDJl8Suc9TCxE5om+Nq7az0
+ anc91hYwZK6qpEIlow7Hm6Z6NUPH0wpTyjBCpHZsSvwV0jfP2hU9oSRh+gTmycphp7oY
+ Yccy/y01SNA0JQV5mTGVIs8CErEezsFJPTDjGdckY5wjtkyuQI499U9P+hugSlEb01wc
+ kBTQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFAQWXsVsF6vsHJij7FFLIEdxpgZo77sIoox3fe0PAcrA/+utWAE5HmhPSRPFAhrhIG2Nm/JRxcATI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGZUnYsw9dBWVEDjG/DYCF5VZzgAUkOailAzHd61ZF7iT2y/nzN
+ JIX2GPHWx8WEiTHt0jumep8jNqcotVn4XzWA0IzNzcsw2EIMdiMKvA/Z4lYnVAFrOIMR1HuZeoO
+ DbrwgIKonpOY9lNGBjCzFSr67jD5Hw5Q=
+X-Gm-Gg: AZFdTZdJ4ZRVe9Z3JJw0cgDfHWosR74RxO8nRY+Ibfen/fyRuxnxVr7DgpHC4BCfory
+ sgktS+6RUq2Y4kLdPD+aVd6xGzw1OgaHpRMnZVLzFiZZPqGqYPkc1uTvKHxC5pe1CJ8ewQ7gd0k
+ 2n6ypKCri1XvWpQg87bC8YMAstDHF8r7rbQfTqJE64uRTk+YbUaB1TmMPxV2YCe5yzxeKfj0MuM
+ LXFg+qjS9GdYqfHUacuXlCrXjHqHuTq81Bjy2xl/GK+KM8NVkbkvlfIbeGgB1DkWGf2lfTgAW20
+ RMrecH0BHELl3t5IHqqmiTk3v2t4gjfMDCRjusk1eHHmUqeIF+RnQfvsudSQCF7SiNtAptr4Vdu
+ mOQ+As4NBq/AEtSHyTKZg64sy/GIshtXVj97/z/ZRYx+w54WJGAq4yacMj2I5Xdk+a3XQ8h+AJn
+ Mc7CVID0XDr/sZhdKMxEqv
+X-Received: by 2002:a05:6830:441e:b0:866:70d1:b92b with SMTP id
+ 46e09a7af769-866840931c5mr16568004a34.26.1798442241172; Sun, 27 Dec 2026
+ 23:17:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 07:01:09 +0000
+References: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
+In-Reply-To: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
+From: Qiang Yu <yuq825@gmail.com>
+Date: Mon, 28 Dec 2026 15:17:08 +0800
+X-Gm-Features: Aa3M54rlezkNRWvYyhBiZd4R-sZhXUVwJGs8SZgvnbpPRZ56tcaa1h_mdfuaPX0
+Message-ID: <CAKGbVbuEqSL3jV4y2Xa3BKhPtQ7niwVtmYSJ3MjT8Ozr2E2dQA@mail.gmail.com>
+Subject: Re: [PATCH] drm/lima: tear down the PP entity before the GP entity
+To: =?UTF-8?Q?=C5=81ukasz_Michalski?= <lukasz.michalski@onet.pl>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,119 +105,93 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] drm/bridge: analogix-anx6345: missing Fixes trailer for bug fix
-- [Low] drm/bridge: anx6345_dp_link_training() lacks upper bound check
-  on lane_count
-- [Low] drm/bridge: missing poweroff/return on
-  anx6345_config_dp_output() failure
---
+Reviewed-by: Qiang Yu <yuq825@gmail.com>
 
-commit 61ad515eb6fb5a4937b50bce71fcb32931eb13cf
-Author: Vasily Khoruzhick <anarsoul@gmail.com>
-
-> drm/bridge: analogix-anx6345: enable the panel after link training
+On Wed, Dec 23, 2026 at 8:36=E2=80=AFPM =C5=81ukasz Michalski
+<lukasz.michalski@onet.pl> wrote:
 >
-> anx6345_bridge_enable() calls drm_panel_enable() before the panel is even
-> powered up, so the backlight is turned on long before there is any video.
-> If link training has to be retried, it is visible as an extra blink.
+> From: Lukasz Michalski <lukasz.michalski@onet.pl>
 >
-> It also means that the backlight is off only for tens of milliseconds if
-> the display is disabled and then enabled again right away, while the
-> datasheet of the panel used in Pinebook requires at least 100 ms.
+> When a client goes away with work still queued, its contexts are
+> released with the GP entity first and the PP entity second.
 >
-> Enable the panel once the link is trained and video output is enabled.
-> Disable it first in anx6345_bridge_disable(), before video is turned off.
+> When the process is exiting, drm_sched_entity_destroy() gives the GP
+> entity up to one second to drain and then kills it. That signals the
+> finished fences of all GP jobs that are still queued, with an error but
+> without running them. The PP entity is still alive at this point, so
+> the PP jobs that depend on those fences become ready and get scheduled.
+> They read tile lists that were never written, and each of them ends in
+> an MMU page fault:
 >
-> The panel is not enabled now if the bridge fails to start, so don't try to
-> disable it in this case.
+>   lima f9200000.gpu: ppmmu0 page fault at 0x302b800 from bus id 0 of type=
+ read
+>   lima f9200000.gpu: ppmmu1 page fault at 0x302b800 from bus id 0 of type=
+ read
+>   lima f9200000.gpu: pp0 task error 0 int_state=3D0 status=3D1
 >
-> Signed-off-by: Vasily Khoruzhick <anarsoul@gmail.com>
-
-[Severity: Low]
-This fixes the panel enable/disable ordering introduced in the initial
-driver.  Should this include:
-
-  Fixes: 6aa192698089 ("drm/bridge: Add Analogix anx6345 support")
-
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c b/drivers=
-/gpu/drm/bridge/analogix/analogix-anx6345.c
-> index 06c759407920f..14ff88c6137e9 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-
-[ ... ]
-
-> @@ -700,9 +704,6 @@ static void anx6345_bridge_enable(struct drm_bridge *=
-bridge,
->  	struct anx6345 *anx6345 =3D bridge_to_anx6345(bridge);
->  	int err;
-> =20
-> -	if (anx6345->panel)
-> -		drm_panel_enable(anx6345->panel);
-> -
->  	err =3D anx6345_start(anx6345);
-
-[Severity: Low]
-Can anx6345_dp_link_training() (reached via anx6345_start() ->
-anx6345_start_once(), updated in commit "drm/bridge: analogix-anx6345:
-check link status and retry on failure") read past link_status[]?
-
-drivers/gpu/drm/bridge/analogix/analogix-anx6345.c:anx6345_dp_link_training=
-() {
-	...
-	lane_count &=3D DP_LANE_COUNT_MASK;
-
-	if ((value & SP_LT_ERROR_TYPE_MASK) || !lane_count ||
-	    !drm_dp_channel_eq_ok(link_status, lane_count)) {
-	...
-}
-
-lane_count is masked with DP_LANE_COUNT_MASK (up to 15) and only checked
-for zero, while drm_dp_channel_eq_ok() indexes the 6-byte stack array
-link_status[lane >> 1] without bounds checking.  A non-conforming sink or
-faulting I2C read reporting 13..15 lanes causes a 2-byte stack over-read.
-
-Checking !drm_dp_lane_count_is_valid(lane_count) (or rejecting values
-above 4) prevents both the stack over-read and misreading unrelated
-status bytes for lane counts 5..12.
-
-[ ... ]
-
-> @@ -712,6 +713,10 @@ static void anx6345_bridge_enable(struct drm_bridge =
-*bridge,
->  	err =3D anx6345_config_dp_output(anx6345);
->  	if (err)
->  		DRM_ERROR("Failed to enable DP output: %d\n", err);
-> +
-> +	/* Turn on the backlight only when there is something to show */
-> +	if (anx6345->panel)
-> +		drm_panel_enable(anx6345->panel);
+> It takes a second client that keeps the GPU busy, otherwise the queue
+> usually drains in time. It first showed up on Android, when a client was
+> killed while the launcher was drawing.
+>
+> Release the entities in the opposite order. The PP jobs are then
+> cancelled while their GP jobs are still pending, and nothing is left
+> that depends on a GP job when the GP entity is killed.
+>
+> With five clients killed while another one was rendering, the
+> gpu_scheduler trace events show 50 PP jobs that ran although their GP
+> job never did, matching the 50 page faults in the log. With this change
+> both numbers are zero.
+>
+> The bug was found, analysed and fixed with the help of an AI assistant,
+> which also wrote the reproducer and this changelog.
+>
+> Fixes: a1d2a6339961 ("drm/lima: driver for ARM Mali4xx GPUs")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Lukasz Michalski <lukasz.michalski@onet.pl>
+> ---
+> Tested on real hardware (Mali-450 MP2) on v6.18.39. Not tested
+> on mainline, where the code involved is the same. The reproducer needs
+> nothing but EGL and GLES2, I can send it if it is useful.
+>
+>  drivers/gpu/drm/lima/lima_ctx.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_=
+ctx.c
+> index 68ede7a..ac4bc86 100644
+> --- a/drivers/gpu/drm/lima/lima_ctx.c
+> +++ b/drivers/gpu/drm/lima/lima_ctx.c
+> @@ -45,7 +45,12 @@ static void lima_ctx_do_release(struct kref *ref)
+>         struct lima_ctx *ctx =3D container_of(ref, struct lima_ctx, refcn=
+t);
+>         int i;
+>
+> -       for (i =3D 0; i < lima_pipe_num; i++)
+> +       /*
+> +        * Tear down PP before GP: killing the GP entity signals the fenc=
+es
+> +        * of jobs that never ran, and a PP job waiting for one of them w=
+ould
+> +        * then run without its tile lists.
+> +        */
+> +       for (i =3D lima_pipe_num - 1; i >=3D 0; i--)
+>                 lima_sched_context_fini(ctx->dev->pipe + i, ctx->context =
++ i);
+>         kfree(ctx);
 >  }
-
-[Severity: Low]
-Should this skip drm_panel_enable() when anx6345_config_dp_output()
-fails?
-
-Video output stays muted and disabled (SP_VIDEO_MUTE set, SP_VIDEO_EN
-cleared in anx6345_dp_link_training()) until anx6345_config_dp_output()
-succeeds.  Falling through on an I2C error turns on the panel and
-backlight with a blank display, contradicting the comment above.
-
-To avoid a panel enable/disable imbalance in anx6345_bridge_disable(),
-the error path would need to power down the bridge modules and call
-anx6345_poweroff(anx6345) before returning.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228064814.2216=
-800-1-anarsoul@gmail.com?part=3D3
+>
+> base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
+> --
+> 2.53.0
+>
+>
