@@ -2,39 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E7A606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF044606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuYZ7Nqk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDG0fM5j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A491510F041;
-	Mon, 28 Dec 2026 17:16:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 83BB410F05E;
+	Mon, 28 Dec 2026 17:16:32 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C199310F012;
- Mon, 28 Dec 2026 17:16:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 718A010F012;
+ Mon, 28 Dec 2026 17:16:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3308961366;
- Mon, 28 Dec 2026 17:16:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534201F000DC;
- Mon, 28 Dec 2026 17:16:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E5DF66133E;
+ Mon, 28 Dec 2026 17:16:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C28C1F00936;
+ Mon, 28 Dec 2026 17:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478180;
- bh=uJXAC6K/1DR4Gj7KNPQwUqXjZ3UqjY2Kc1EJynPt488=;
+ s=k20260515; t=1798478175;
+ bh=evSD232445caqK0z2OF+87LEPxNfiU5kU9vWkApVajs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=HuYZ7NqkjCfSFj+LY89sgKcsWOViJxWQMYcUHS2fadkvM5FiHZrdIA1ZqdVE99Wk2
- Frl0rWMKjKXRlcAx4rL92sE0T06+olT4YGJE6YPdfLP4SLf2Y3BF+TpQz5oFOu+9TH
- vuo9e7/tCjhlKCOxSmoRH2qgdaIBaGY22K3Fc6sKWJiXo1kyNAh/CSTSv9OFWa41LK
- NUve5YVXazUnpiq7Q6m4J7KKRrvTW1ygydcjdQ8dtC7UnVFyQ+mKdugRWBaKNk/AA1
- vs2qwGbi2RelAqz0HkgS47Z7TYHAgqM7ETG5pT3E91tD09Ohv4bNAdCu1nQdJikUMu
- W2UT8IOwHbnkA==
+ b=MDG0fM5jzpJyfKPSuFepGXW/673H9d7iDWM6qQ8FQ4Kr0OcwQzohyBI7XHUvoGCaH
+ 9KKc0voClN/Wgf5YWMdzQ4uBm0KbSpsRLBbbzb4ZMOOkz5Gq9pQCCdGLviwZD8Tqa5
+ kROzOOyRev+0yiqrmBh9aTfSlaFN6j5UNNPnOggLKulw/AkzqT1csPXsweWUVaJLSB
+ 8OhH3VDxxmHxqb+G9RmD1bqRhaHBIBs6u4YkV2/arwgsa65EbQgvTba3QhfKDdtjk8
+ r5VLpqIt7jdYdcYz+qCpndeVapul3e6DwqUNFY/MjH2u7bCCD92GfPlH1C00Wvyu1o
+ bMQJTrxrkSMUQ==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:01 -0600
-Subject: [PATCH v13 06/13] drm/i915/display: add luminance property support
+Date: Mon, 28 Dec 2026 11:15:58 -0600
+Subject: [PATCH v13 03/13] drm/amd/display: Pass up errors reading actual
+ brightness
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-6-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-3-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -73,254 +74,101 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Expose the DRM LUMINANCE connector property for eDP, LVDS, and DSI panels
-when CONFIG_DRM_LUMINANCE is enabled. Keep registering the existing
-backlight class device otherwise, preserving its userspace ABI.
+[Why]
+If the DC API fails to return actual brightness when backlight control
+API requests it, then the wrong value may be returned.
 
-Use the existing Intel brightness scaling and programming path from
-connector helper callbacks. Apply atomic luminance after modeset enables
-so updates made while a panel is inactive take effect when it is enabled
-again. The shared display code provides the same behavior to i915 and Xe.
+[How]
+Change return type of amdgpu_dm_backlight_get_level() to an integer
+and pass an error code up to the caller.
 
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 ---
-v11:
- * Call acpi_video_backlight_use_native() before attaching LUMINANCE and
-   leave the panel to acpi_video otherwise (Sashiko)
- * Enable the backlight at the committed LUMINANCE level (Sashiko)
- * Fix build with CONFIG_BACKLIGHT_CLASS_DEVICE=n (Sashiko)
- * Keep selecting BACKLIGHT_CLASS_DEVICE if ACPI (Sashiko)
- * Fall back to the backlight class device if attaching LUMINANCE fails
----
- drivers/gpu/drm/i915/display/icl_dsi.c         |  1 +
- drivers/gpu/drm/i915/display/intel_backlight.c | 74 ++++++++++++++++++++++----
- drivers/gpu/drm/i915/display/intel_backlight.h |  1 +
- drivers/gpu/drm/i915/display/intel_display.c   |  2 +
- drivers/gpu/drm/i915/display/intel_dp.c        |  1 +
- drivers/gpu/drm/i915/display/intel_lvds.c      |  1 +
- drivers/gpu/drm/i915/display/intel_panel.c     |  8 +--
- drivers/gpu/drm/i915/display/vlv_dsi.c         |  1 +
- 8 files changed, 76 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c | 13 +++++++++----
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h |  2 +-
+ .../amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c  |  4 ++--
+ 3 files changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/icl_dsi.c b/drivers/gpu/drm/i915/display/icl_dsi.c
-index ea0cdb7822f39..37ff84c03ce05 100644
---- a/drivers/gpu/drm/i915/display/icl_dsi.c
-+++ b/drivers/gpu/drm/i915/display/icl_dsi.c
-@@ -1801,6 +1801,7 @@ static const struct drm_connector_helper_funcs gen11_dsi_connector_helper_funcs
- 	.get_modes = intel_dsi_get_modes,
- 	.mode_valid = gen11_dsi_mode_valid,
- 	.atomic_check = intel_digital_connector_atomic_check,
-+	.set_luminance = intel_backlight_set_luminance,
- };
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+index cb74b00723fda..0f664c658a127 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+@@ -438,7 +438,7 @@ int amdgpu_dm_backlight_update_status(struct backlight_device *bd)
+ EXPORT_IF_KUNIT(amdgpu_dm_backlight_update_status);
  
- static int gen11_dsi_host_attach(struct mipi_dsi_host *host,
-diff --git a/drivers/gpu/drm/i915/display/intel_backlight.c b/drivers/gpu/drm/i915/display/intel_backlight.c
-index b128896cb1c2d..f9e84d17d3fb0 100644
---- a/drivers/gpu/drm/i915/display/intel_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_backlight.c
-@@ -9,6 +9,7 @@
- #include <linux/string_helpers.h>
- #include <acpi/video.h>
- 
-+#include <drm/drm_connector.h>
- #include <drm/drm_file.h>
- #include <drm/drm_print.h>
- #include <drm/intel/pci_config.h>
-@@ -76,6 +77,16 @@ static u32 clamp_user_to_hw(struct intel_connector *connector,
- 	return hw_level;
- }
- 
-+/* Scale user_level in range [0..user_max] to [hw_min..hw_max]. */
-+static u32 scale_user_to_hw(struct intel_connector *connector,
-+			    u32 user_level, u32 user_max)
-+{
-+	struct intel_panel *panel = &connector->panel;
-+
-+	return scale(user_level, 0, user_max,
-+		     panel->backlight.min, panel->backlight.max);
-+}
-+
- /* Scale hw_level in range [hw_min..hw_max] to [0..user_max]. */
- static u32 scale_hw_to_user(struct intel_connector *connector,
- 			    u32 hw_level, u32 user_max)
-@@ -778,6 +789,16 @@ static void __intel_backlight_enable(const struct intel_crtc_state *crtc_state,
- 
- 	WARN_ON(panel->backlight.max == 0);
- 
-+	/*
-+	 * Enable at the luminance committed in this atomic state, rather than
-+	 * at a stale level which would only be corrected afterwards by
-+	 * drm_atomic_helper_commit_luminance_enables().
-+	 */
-+	if (connector->base.luminance_property)
-+		panel->backlight.level =
-+			scale_user_to_hw(connector, conn_state->luminance,
-+					 panel->backlight.max);
-+
- 	if (panel->backlight.level < panel->backlight.min) {
- 		panel->backlight.level = panel->backlight.min;
- 		if (panel->backlight.device)
-@@ -831,16 +852,6 @@ static u32 intel_panel_get_backlight(struct intel_connector *connector)
- 	return val;
- }
- 
--/* Scale user_level in range [0..user_max] to [hw_min..hw_max]. */
--static u32 scale_user_to_hw(struct intel_connector *connector,
--			    u32 user_level, u32 user_max)
--{
--	struct intel_panel *panel = &connector->panel;
--
--	return scale(user_level, 0, user_max,
--		     panel->backlight.min, panel->backlight.max);
--}
--
- /* set backlight brightness to level in range [0..max], scaling wrt hw min */
- static void intel_panel_set_backlight(const struct drm_connector_state *conn_state,
- 				      u32 user_level, u32 user_max)
-@@ -1670,6 +1681,9 @@ int intel_backlight_setup(struct intel_connector *connector, enum pipe pipe)
+ STATIC_IFN_KUNIT
+-u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
++int amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
  {
- 	struct intel_display *display = to_intel_display(connector);
- 	struct intel_panel *panel = &connector->panel;
-+	struct drm_connector *base = &connector->base;
-+	u32 brightness;
-+	u32 max;
  	int ret;
+ 	struct amdgpu_dm_backlight_caps caps;
+@@ -451,14 +451,14 @@ u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
+ 		u32 avg, peak;
  
- 	if (!connector->panel.vbt.backlight.present) {
-@@ -1703,6 +1717,19 @@ int intel_backlight_setup(struct intel_connector *connector, enum pipe pipe)
+ 		if (!dc_link_get_backlight_level_nits(link, &avg, &peak))
+-			return dm->brightness[bl_idx];
++			return -EINVAL;
+ 		return convert_brightness_to_user(&caps, avg);
+ 	}
  
- 	panel->backlight.present = true;
+ 	ret = dc_link_get_backlight_level(link);
  
-+	/*
-+	 * acpi_video_backlight_use_native() also tells the ACPI video code that
-+	 * a native backlight is available. If native control should not be
-+	 * used, leave the backlight to acpi_video, which is registered later
-+	 * from intel_acpi_video_register().
-+	 */
-+	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) && acpi_video_backlight_use_native()) {
-+		max = panel->backlight.max;
-+		brightness = scale_hw_to_user(connector, panel->backlight.level, max);
-+		ret = drm_connector_attach_luminance_property(base, 0, max, brightness);
-+		drm_WARN_ON(display->drm, ret);
-+	}
+ 	if (ret == DC_ERROR_UNEXPECTED)
+-		return dm->brightness[bl_idx];
++		return -EINVAL;
+ 
+ 	return convert_brightness_to_user(&caps, ret);
+ }
+@@ -469,8 +469,13 @@ int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd)
+ {
+ 	struct amdgpu_display_manager *dm = bl_get_data(bd);
+ 	int i = amdgpu_dm_backlight_get_device_index(dm, bd);
++	int ret;
 +
- 	drm_dbg_kms(display->drm,
- 		    "[CONNECTOR:%d:%s] backlight initialized, %s, brightness %u/%u\n",
- 		    connector->base.base.id, connector->base.name,
-@@ -1712,6 +1739,33 @@ int intel_backlight_setup(struct intel_connector *connector, enum pipe pipe)
- 	return 0;
++	ret = amdgpu_dm_backlight_get_level(dm, i);
++	if (ret < 0)
++		return dm->brightness[i];
+ 
+-	return amdgpu_dm_backlight_get_level(dm, i);
++	return ret;
+ }
+ EXPORT_IF_KUNIT(amdgpu_dm_backlight_get_brightness);
+ 
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
+index 9ad888d3ae7b2..891749322191c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
+@@ -57,7 +57,7 @@ void amdgpu_dm_validate_backlight_caps(struct amdgpu_display_manager *dm, int bl
+ struct dc_stream_state *dm_find_stream_with_link(struct amdgpu_display_manager *dm,
+ 						 struct dc_link *link);
+ int amdgpu_dm_backlight_update_status(struct backlight_device *bd);
+-u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx);
++int amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx);
+ int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd);
+ ssize_t panel_power_savings_show(struct device *device,
+ 				 struct device_attribute *attr,
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+index 6e9ee3c939438..913e4ec1ca972 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+@@ -382,7 +382,7 @@ static void dm_test_backlight_get_level_pwm_error(struct kunit *test)
+ 	dm->brightness[0] = 4321;
+ 	dm->backlight_link[0] = link;
+ 
+-	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), 4321U);
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), -EINVAL);
  }
  
-+void intel_backlight_set_luminance(const struct drm_connector_state *conn_state)
-+{
-+	struct intel_connector *connector =
-+		to_intel_connector(conn_state->connector);
-+	struct intel_display *display = to_intel_display(connector);
-+	struct intel_panel *panel = &connector->panel;
-+	u32 hw_level;
-+
-+	if (!panel->backlight.present)
-+		return;
-+
-+	guard(mutex)(&display->backlight.lock);
-+
-+	/*
-+	 * Nothing to do if __intel_backlight_enable() already programmed this
-+	 * level as part of a modeset enable.
-+	 */
-+	hw_level = scale_user_to_hw(connector, conn_state->luminance,
-+				    panel->backlight.max);
-+	if (hw_level == panel->backlight.level)
-+		return;
-+
-+	panel->backlight.level = hw_level;
-+	if (panel->backlight.enabled)
-+		intel_panel_actually_set_backlight(conn_state, hw_level);
-+}
-+
- void intel_backlight_destroy(struct intel_panel *panel)
- {
- 	/* dispose of the pwm */
-diff --git a/drivers/gpu/drm/i915/display/intel_backlight.h b/drivers/gpu/drm/i915/display/intel_backlight.h
-index 339643f638978..1634ce414695a 100644
---- a/drivers/gpu/drm/i915/display/intel_backlight.h
-+++ b/drivers/gpu/drm/i915/display/intel_backlight.h
-@@ -32,6 +32,7 @@ void intel_backlight_set_acpi(const struct drm_connector_state *conn_state,
- 			      u32 level, u32 max);
- void intel_backlight_set_pwm_level(const struct drm_connector_state *conn_state,
- 				   u32 level);
-+void intel_backlight_set_luminance(const struct drm_connector_state *conn_state);
- u32 intel_backlight_invert_pwm_level(struct intel_connector *connector, u32 level);
- u32 intel_backlight_level_to_pwm(struct intel_connector *connector, u32 level);
- u32 intel_backlight_level_from_pwm(struct intel_connector *connector, u32 val);
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index f79caeb5a82ec..bf2968c161fad 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -7703,6 +7703,8 @@ static void intel_atomic_commit_tail(struct intel_atomic_state *state)
- 	/* Now enable the clocks, plane, pipe, and connectors that we set up. */
- 	display->modeset.funcs->commit_modeset_enables(state);
+ /**
+@@ -424,7 +424,7 @@ static void dm_test_backlight_get_level_aux_error(struct kunit *test)
+ 	caps->caps_valid = true;
+ 	caps->aux_support = true;
  
-+	drm_atomic_helper_commit_luminance_enables(&state->base);
-+
- 	intel_display_power_dc3co_compute(state);
+-	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), 6789U);
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), -EINVAL);
+ }
  
- 	/* FIXME probably need to sequence this properly */
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 47741957935ae..c52a8041bb1d2 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -6883,6 +6883,7 @@ static const struct drm_connector_helper_funcs intel_dp_connector_helper_funcs =
- 	.get_modes = intel_dp_get_modes,
- 	.mode_valid = intel_dp_mode_valid,
- 	.atomic_check = intel_dp_connector_atomic_check,
-+	.set_luminance = intel_backlight_set_luminance,
- };
- 
- enum irqreturn
-diff --git a/drivers/gpu/drm/i915/display/intel_lvds.c b/drivers/gpu/drm/i915/display/intel_lvds.c
-index 872753478cf21..fa668b1debb21 100644
---- a/drivers/gpu/drm/i915/display/intel_lvds.c
-+++ b/drivers/gpu/drm/i915/display/intel_lvds.c
-@@ -502,6 +502,7 @@ static const struct drm_connector_helper_funcs intel_lvds_connector_helper_funcs
- 	.get_modes = intel_lvds_get_modes,
- 	.mode_valid = intel_lvds_mode_valid,
- 	.atomic_check = intel_digital_connector_atomic_check,
-+	.set_luminance = intel_backlight_set_luminance,
- };
- 
- static const struct drm_connector_funcs intel_lvds_connector_funcs = {
-diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm/i915/display/intel_panel.c
-index 81e638d0c7b33..9e2a53f300d39 100644
---- a/drivers/gpu/drm/i915/display/intel_panel.c
-+++ b/drivers/gpu/drm/i915/display/intel_panel.c
-@@ -610,9 +610,11 @@ int intel_panel_register(struct intel_connector *connector)
- 	struct intel_panel *panel = &connector->panel;
- 	int ret;
- 
--	ret = intel_backlight_device_register(connector);
--	if (ret)
--		return ret;
-+	if (!connector->base.luminance_property) {
-+		ret = intel_backlight_device_register(connector);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	if (connector->base.connector_type == DRM_MODE_CONNECTOR_DSI ||
- 	    connector->base.connector_type == DRM_MODE_CONNECTOR_eDP) {
-diff --git a/drivers/gpu/drm/i915/display/vlv_dsi.c b/drivers/gpu/drm/i915/display/vlv_dsi.c
-index 8829f365592ef..7e60407e0af4a 100644
---- a/drivers/gpu/drm/i915/display/vlv_dsi.c
-+++ b/drivers/gpu/drm/i915/display/vlv_dsi.c
-@@ -1555,6 +1555,7 @@ static const struct drm_connector_helper_funcs intel_dsi_connector_helper_funcs
- 	.get_modes = intel_dsi_get_modes,
- 	.mode_valid = vlv_dsi_mode_valid,
- 	.atomic_check = intel_digital_connector_atomic_check,
-+	.set_luminance = intel_backlight_set_luminance,
- };
- 
- static const struct drm_connector_funcs intel_dsi_connector_funcs = {
+ /**
 
 -- 
 2.53.0
