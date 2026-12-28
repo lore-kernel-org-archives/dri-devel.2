@@ -2,90 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67140606A6AE
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57113606A68F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Sd8J3YIk
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=V99Qy2fp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C29A510F37A;
-	Mon, 28 Dec 2026 22:49:05 +0000 (UTC)
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com
- [209.85.216.100])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EA67310F37A
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:48:54 +0000 (UTC)
-Received: by mail-pj1-f100.google.com with SMTP id
- 98e67ed59e1d1-3bb81a06d39so2658552a91.2
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:48:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BEE5910F3B3;
+	Mon, 28 Dec 2026 22:49:06 +0000 (UTC)
+Received: from mail-vs1-f100.google.com (mail-vs1-f100.google.com
+ [209.85.217.100])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D928510F3B3
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:48:56 +0000 (UTC)
+Received: by mail-vs1-f100.google.com with SMTP id
+ ada2fe7eead31-7dd7673d449so2487126137.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:48:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798498134; x=1799102934;
+ d=1e100.net; s=20260707; t=1798498136; x=1799102936;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=SH1DdH1425CEGbWz9PYukj2mgNJmPu93sRZNMjJEOIc=;
- b=BeKnn+EeWHDCZbsoCfhI6cM0HRGFzdrA+Ygc/HI74AHNGaBHmjpIEv9k+eFSWo6dyP
- F8IolI4zBNNz0/xXa8fm+GmHeO+KitOqQEtBKR/36/9WXBn5P1uQYzeIwzAwKFXU/JsP
- 8PSH2X3mGUwnqriaAqARtiPAV1lYnpiuOWE2RweExKq73mNLZcbcfh7Dd/A7hBtfuIU7
- g5ZmEUSW0b6ZnC8TFJ0ybr1q4ng2QnVzw6HwBa0nIBUxGnGWWah6zFvq0Cz9MhLSeZx+
- ALxA+lWRGuohIla0JcOE5qhUfiAM38uOlSms8hlOsN8yoK/GHE11R8G35u6pK7i27Hwt
- /jSg==
-X-Gm-Message-State: AB4q+uEdZrfABbVwzLQPfML2zcptIWBHPzrvDzUvIRZlEidGAFv7MPnr
- X9g8rGpxhnnQuV1Inhr6PI8EHtXBT8gpcX+KNv0B4fuUOB3M6Dv33jOpA+8HPU/EnrC45V+vKtB
- IeUlAkTnTDoQX2J55P5n0lcJFFSN6JPCm9iv3fSSaTeOhMg0PRCncsGPJ4Cfacpkq8mt8kht+6A
- W1XMHWJ/ugLLMs/gbjfBjckFk92B7jgqJD4ZbNf7rN0Ipo+CPXB0HDOUG0Bq8W2hqeLecCC6c1e
- 8gqrTsTnUnMtSVcDcAF
-X-Gm-Gg: AZFdTZfz6rpL4JHW54o/bNkIPflQF+Xg1gPQFR4YAdN+lnCAoZCHJEpSE2IgfR9FuDm
- K4qpTkFSaUVnM1d3Ia8TxdtjJob+ts4BzoqAnwCATjchfpFYwHj44v3LqVHuJdOT2pHEAsPER23
- EtuaUawhSe/BH6DQYGOcVodDIJvWeHPhRyHsAEa28ZTn7nmlCOf1tqsmzRNJOnYK5Zix8jZ9tH3
- 5CEwJVvuC0amCj7pS3NI6obHqs1o/a6C/+YD2C9NHODQoihL36ydMjEJq6AhU1wHrcgvT8Yd4w6
- +bDX11W8EJ8Q2MyCEkTEme8eDXPcCbZueKGbKGe1Tl0I3auhjm+X2H0ub95WM4MVRas6+64XYbg
- xvzL1t0WknKOAeoSxYvpyeOwq+GNnxcgoR9dd2WxavpUJUHGtV5vpxKEjEDcTLyOhSCRCimHnOl
- Nw50bAydXmZOl688cFDEzoaBbpGWWDdRY9sRX/YIQUdICbuA==
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id
- 98e67ed59e1d1-3bbbbbd0e86mr17028028a91.67.1798498134378; 
- Mon, 28 Dec 2026 14:48:54 -0800 (PST)
+ bh=77xJ9yTJT3zglBr6zGSZSHM359RS7x39g8cNMOkx6gQ=;
+ b=KwcHKM0cY8ZLqBCAbRQ+2MW8MHkh3OPE42qzFuLHeL2GukvwI49fdcMv9RO0VOD/F7
+ Q8XMk5rkcO4b8+CmdRKneYaRX9P07sTLzl0KiVZQDPw+ZqqsCQFhxxGq8EmRixC/UA7n
+ 5SEMs+2Rd5cZTUq8SDvlW3N34gK750FP/W9LRpaccTzZ6zv42iB77HBeB9G5c4M3uH/y
+ W2T2G+mfwhHo0s5PBrhjfiSo9k3ocJIquYocwC2tjrtAJhliB7nVgw6o7TYwJLsdNMfZ
+ BgT+HR+0kcH8uU9xBbFnOw/Mc7Az2fv3Iam7Odg+rDVgNXFzg/pdovZrUojL/5GEtKAx
+ VplQ==
+X-Gm-Message-State: AB4q+uFDiHhVOWJ0dTUv6Bbml+G9kgqB3X0eOYstGRhQm50VGk8DcYNI
+ /fcgBSl/tVsQKp2OpdnXDx8mA78iSCNh1cfPsYz2iEG3cjym3Sb/Mel/86s/ydc0e2f9zJXv0QM
+ D4f4kLJlMpyV4Le4rccVMse1JjDmnKqyXdltyPUcExCNwD9stDQOYsCO2nUrXH1aWZ1LY3/yfJ7
+ K1kOQNPmY4smyBOyKun5KYKDhkxKrL/LtR38ej084aoH65EzKipfj1gWc6iYtqTZLyO5ptWJpMi
+ XRtvTd8IHlZYrOulgBn
+X-Gm-Gg: AZFdTZcZPvsUyW0/kEiKPA2mj3LnBZ+SWJT1ijNc47bxex3X8s+Yge9rpy6hmtsGQz8
+ cUwJ/lgAT0IViifxUVH1tCEMa1Z3Re4cXnSepOQbF8zvz2mFQ0nrIi9pqoDOXn8FsLqGk8KN7KG
+ nN9x3tuEsKzSxwowvLIZ8CPX7i+ig2Z6KErwWvBnBbcqGLRv1ZXeCIiKgR9278K45JwTpOpYzm9
+ CUN1BsbD3oi38cyqwMx48W1T5LfWXpTBRTVQu5Xl3F8+Jjd+uWYFrft5Y0moj+WNOQTgZihtIxv
+ rFFgGCeVW/qqIK5X9Lf7Hl9/i/oDhCwS1AI7U4Ows29jc8PpmrCYhk/hHRYpDEYFq1ZGtZr0WE5
+ ydFhCPPUIgFKSO1hIgWpZDzvQZ0LBqd42gyghwOwpZMYc3ZgDOqT4E7XCZ3Babk/AhGetmvulnH
+ vhVNpZhvtnnCqb3J3F9FZir7a2eL2as3xFzO+teL9WnH6arw==
+X-Received: by 2002:a05:6102:e09:b0:7db:1890:ba70 with SMTP id
+ ada2fe7eead31-7ddc00363b8mr7057697137.9.1798498135514; 
+ Mon, 28 Dec 2026 14:48:55 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
  (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
  by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3bc2b8f716fsm10027206a91.8.2026.12.28.14.48.52
+ a1e0cc1a2514c-9a3592404fesm1578337241.5.2026.12.28.14.48.55
  for <dri-devel@lists.freedesktop.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Mon, 28 Dec 2026 14:48:54 -0800 (PST)
+ Mon, 28 Dec 2026 14:48:55 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
 Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-9210ad74fdeso86681436d6.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:48:52 -0800 (PST)
+ 6a1803df08f44-9249c29e094so97721006d6.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:48:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1798498131; x=1799102931;
+ d=broadcom.com; s=google; t=1798498135; x=1799102935;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SH1DdH1425CEGbWz9PYukj2mgNJmPu93sRZNMjJEOIc=;
- b=Sd8J3YIkos4ii7coXP5/A4MIVONMH3ixKJS41lAr1/YMg6reLB278+eA3tDMJCaxy9
- 59g86vPcVpkcAYsd2mnPD7FSNqIEzeATLaQ7XnZrDRLqE7KO9UoqNkaBF5wPlQPwX1GZ
- 16wpZw/wFAKfM+u/ki88J1qslcM+0FZ8Xh8Rc=
-X-Received: by 2002:ad4:5ae2:0:b0:926:4d4f:d754 with SMTP id
- 6a1803df08f44-9264d4fd930mr350954246d6.58.1798498131603; 
- Mon, 28 Dec 2026 14:48:51 -0800 (PST)
-X-Received: by 2002:ad4:5ae2:0:b0:926:4d4f:d754 with SMTP id
- 6a1803df08f44-9264d4fd930mr350953986d6.58.1798498131056; 
- Mon, 28 Dec 2026 14:48:51 -0800 (PST)
+ bh=77xJ9yTJT3zglBr6zGSZSHM359RS7x39g8cNMOkx6gQ=;
+ b=V99Qy2fpIIBmAYoKtwPDVMKf1XUJDrUEh903wXJS2g6IKV01eJoyFM8pYfVe+wLuiX
+ TGJrlYY0W91l9FSy3UunWpxkbuuync7gGgn/ECR/6x0ZaHMBo8whZ+nKUp+dGk4tiG2E
+ 1PQvf73cfWS3nmiORCBwJOW/UJF0aF89B/L4w=
+X-Received: by 2002:a05:6214:5544:b0:924:90bd:9d with SMTP id
+ 6a1803df08f44-9249fccef6cmr351537156d6.32.1798498134755; 
+ Mon, 28 Dec 2026 14:48:54 -0800 (PST)
+X-Received: by 2002:a05:6214:5544:b0:924:90bd:9d with SMTP id
+ 6a1803df08f44-9249fccef6cmr351536866d6.32.1798498134256; 
+ Mon, 28 Dec 2026 14:48:54 -0800 (PST)
 Received: from vertex.localdomain
  (pool-173-49-113-140.phlapa.fios.verizon.net. [173.49.113.140])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92660890250sm106961516d6.7.2026.12.28.14.48.49
+ 6a1803df08f44-92660890250sm106961516d6.7.2026.12.28.14.48.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 14:48:49 -0800 (PST)
+ Mon, 28 Dec 2026 14:48:51 -0800 (PST)
 From: Zack Rusin <zack.rusin@broadcom.com>
 To: dri-devel@lists.freedesktop.org
 Cc: bcm-kernel-feedback-list@broadcom.com, linux-kernel@vger.kernel.org,
  Zack Rusin <zack.rusin@broadcom.com>, stable@vger.kernel.org
-Subject: [PATCH 1/2] drm/vmwgfx: Fix a NULL dereference when disabling legacy
- display units
-Date: Mon, 28 Dec 2026 17:48:45 -0500
-Message-ID: <20261228224846.1197321-2-zack.rusin@broadcom.com>
+Subject: [PATCH 2/2] drm/vmwgfx: Check the new plane states for the implicit
+ framebuffer
+Date: Mon, 28 Dec 2026 17:48:46 -0500
+Message-ID: <20261228224846.1197321-3-zack.rusin@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228224846.1197321-1-zack.rusin@broadcom.com>
 References: <20261228224846.1197321-1-zack.rusin@broadcom.com>
@@ -112,82 +112,56 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The atomic helpers install all the new plane states before they update
-the planes, so when a commit disables several legacy display units, the
-ones updated after the first are still on the active list but no longer
-have a framebuffer, which vmw_ldu_commit_list() dereferences:
+Legacy display units all scan out of one framebuffer, so
+vmw_kms_check_implicit() has to reject states in which two units have
+different framebuffers. It checks the current plane states instead of
+the new ones, though, and skips units whose CRTC is disabled, even
+though their primary plane can still have a framebuffer.
 
-  Oops: general protection fault, kernel NULL pointer dereference 0x48
-  Workqueue: events drm_mode_rmfb_work_fn
-  RIP: 0010:vmw_ldu_commit_list.isra.0+0xf9/0x3d0 [vmwgfx]
-  Call Trace:
-   drm_atomic_helper_commit_planes+0x28e/0x310
-   ...
-   atomic_remove_fb+0x321/0x380
-   drm_framebuffer_remove+0x6c/0x240
-   drm_mode_rmfb_work_fn+0x77/0x90
+So it accepts a commit that gives two units different framebuffers and
+then rejects every later commit that keeps both enabled, including the
+fbdev damage updates. lds->fb, which holds no reference, can also be
+left pointing to a freed framebuffer, which vmw_ldu_fb_unpin() uses.
 
-That happens when a client whose framebuffer is shown on several units
-exits, on unload and suspend, and when user space turns off several
-outputs at once.
+Check the new plane states, and every unit with an attached primary
+plane.
 
-Skip the units without a framebuffer. Their own plane update takes them
-off the list later in the same commit.
-
-Fixes: e9cebe837be7 ("drm/vmwgfx: Fix LDU X blank screen until mode change issue")
+Fixes: 9d9486e43728 ("drm/vmwgfx: Fix up the implicit display unit handling")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_kms.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c
-index a7828b8ed68e..814f1ddf1ad6 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c
-@@ -92,25 +92,35 @@ static int vmw_ldu_commit_list(struct vmw_private *dev_priv)
- 		int w = 0, h = 0;
- 		list_for_each_entry(entry, &lds->active, active) {
- 			crtc = &entry->base.crtc;
-+			/*
-+			 * A commit that disables several units takes them off
-+			 * the list one at a time, after all of them already
-+			 * have their new plane state, which has no framebuffer.
-+			 */
-+			if (!crtc->primary->state->fb)
-+				continue;
-+			fb = crtc->primary->state->fb;
- 			w = max(w, crtc->x + crtc->mode.hdisplay);
- 			h = max(h, crtc->y + crtc->mode.vdisplay);
- 		}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+index fed844ccd789..0a93897ee20e 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+@@ -909,14 +909,18 @@ static int vmw_kms_check_implicit(struct drm_device *dev,
+ 		if (IS_ERR(crtc_state))
+ 			return PTR_ERR(crtc_state);
  
--		if (crtc == NULL)
-+		if (!fb)
- 			return 0;
--		fb = crtc->primary->state->fb;
- 
- 		return vmw_kms_write_svga(dev_priv, w, h, fb->pitches[0],
- 					  fb->format->cpp[0] * 8,
- 					  fb->format->depth);
- 	}
- 
--	if (!list_empty(&lds->active)) {
--		entry = list_entry(lds->active.next, typeof(*entry), active);
-+	/* Skip the units that are being disabled, as above. */
-+	list_for_each_entry(entry, &lds->active, active) {
- 		fb = entry->base.crtc.primary->state->fb;
+-		if (!crtc_state || !crtc_state->enable)
+-			continue;
 -
--		vmw_kms_write_svga(dev_priv, fb->width, fb->height, fb->pitches[0],
--				   fb->format->cpp[0] * 8, fb->format->depth);
-+		if (fb) {
-+			vmw_kms_write_svga(dev_priv, fb->width, fb->height,
-+					   fb->pitches[0], fb->format->cpp[0] * 8,
-+					   fb->format->depth);
-+			break;
-+		}
- 	}
+ 		/*
+-		 * Can't move primary planes across crtcs, so this is OK.
+-		 * It also means we don't need to take the plane mutex.
++		 * Check the new plane state if the commit changes the plane.
++		 * Otherwise use the current one, without taking the plane
++		 * mutex: every commit takes the locks of all the implicit crtcs
++		 * here, and a primary plane can only be on its own crtc.
++		 *
++		 * Don't skip disabled crtcs. A primary plane can keep its
++		 * framebuffer on one, and its unit is then still active.
+ 		 */
+-		plane_state = du->primary.state;
++		plane_state = drm_atomic_get_new_plane_state(state, &du->primary);
++		if (!plane_state)
++			plane_state = du->primary.state;
+ 		if (plane_state->crtc != crtc)
+ 			continue;
  
- 	/* Make sure we always show something. */
 -- 
 2.53.0
 
