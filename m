@@ -2,56 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC50606A336
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 01:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B871606A32A
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 01:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NEhkik8u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPpZzR/A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5041510EC69;
-	Mon, 28 Dec 2026 01:19:40 +0000 (UTC)
-Received: from mail-m128252.netease.com (mail-m128252.netease.com
- [103.209.128.252])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D94C110EC69
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 01:19:33 +0000 (UTC)
-Received: from [172.16.12.90] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 7263de813;
- Mon, 28 Dec 2026 09:19:29 +0800 (GMT+08:00)
-Message-ID: <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-Date: Mon, 28 Dec 2026 09:19:28 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E52810EC9E;
+	Mon, 28 Dec 2026 01:26:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BD1B10EC99;
+ Mon, 28 Dec 2026 01:26:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 62F4D60E6D;
+ Mon, 28 Dec 2026 01:26:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F281F000E8;
+ Mon, 28 Dec 2026 01:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798421186;
+ bh=gupVrizVEA91PvkNqq40kMkFNCYriUwb9mP/AvFbWus=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=RPpZzR/Ai4JTpu6Z5LVH2ldQ3cDV3aaLXu26BRGhuB5lK0VsFy8oko7ota3LSggHp
+ fT/kl4JhETp1tz9bd+e5egFXr8m4Q3sG3KzDCpa/cgOggqgc/rjoDDg0pRzpAQ+y4n
+ ohJWZopVVmJsKIEYHXk1CiA/wU+vrVqgPA4iSyIvfG2wT33UXubJW1UwcsijU5dwe4
+ gZDkOj4gyl+7XHlIfpVGTcO6V7CFh9VnjUtbY7ZOYNf8COLnr1DI3AsZY3G8ReMN1X
+ lpSANhkjmbweThkK7Ua+7GE5oR0UHBpRJZN76xchq+CBJMHyWipIzWJrMyIHdy4/5n
+ f6MQt/WaKhMEg==
+Message-ID: <sashiko-outbox-289910@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] drm/amdgpu: wait for a PT move if SDMA dependency
+ insertion fails
+To: =?utf-8?b?TXUsIFppaGFv?= <Zihao.Mu@amd.com>, =?utf-8?b?YW1kLWdmeEBs?=
+ =?utf-8?b?aXN0cy5mcmVlZGVza3RvcC5vcmc=?= <amd-gfx@lists.freedesktop.org>
+Cc: =?utf-8?b?ZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZw==?=
+ <dri-devel@lists.freedesktop.org>
+In-Reply-To: <MW3PR12MB457258F29777F4C23E7555CD9E22A@MW3PR12MB4572.namprd12.prod.outlook.com>
+References: <MW3PR12MB457258F29777F4C23E7555CD9E22A@MW3PR12MB4572.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: brad@danga.com
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Shawn Lin <shawn.lin@rock-chips.com>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2ba3b2a9903a7kunm3f46647fbeebdf
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTx5DVkNDQxkYHh1JS00fQlYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=NEhkik8uvBC5vWVJrfjyiMiBg/GdyLYeX0aHWu7+2GDamT+aRAwRcDf49rRrfAxcpqX3LR5iDiE1GWrg0sGuIxi+GpfgSp33a+jeeYVj+FJnuDW74K0MDtzgyiOP9tOwI19tTgyz5H95t3T9olujbMHFdwX4j+5xsC77AIsp46M=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=wXw1+Job1lU7cm/ksNIPlK1tVsHoQkpNaRU8wmbziEc=;
- h=date:mime-version:subject:message-id:from;
+Date: Mon, 28 Dec 2026 01:26:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,79 +52,149 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Brad,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/amdgpu: synchronous dma_fence_wait() deadlocks retry fault
+  handler
+- [High] drm/amdgpu: dma_fence_wait() in amdgpu_vm_sdma_update() can
+  deadlock
+- [Medium] drm/amdgpu: dma_fence_wait() in drm_dev_enter() deadlocks
+  device unplug
+- [Medium] drm/amdgpu: dead wait error check leaves void PTE walker
+  discarding errors
+--
 
-On 12/28/2026 12:14 AM, Brad Fitzpatrick via B4 Relay wrote:
-> From: Brad Fitzpatrick <brad@danga.com>
-> 
-> The reg of an endpoint under a VOP2 video port is the output interface
-> id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> parses it to decide which interface mux to program, and id 0 is not a
-> valid interface.
-> 
-> The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> reg = <0> instead of the interface id. It passes dtbs_check, but at
-> runtime the interface mux is never programmed and the real cause hides
-> behind "Invalid interface id 0 on vp0" followed by port mux done
-> timeouts and flip_done warnings that look like a VOP2 timing bug.
-> 
-> I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> a vop2.
-> 
-> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> ---
->  .../bindings/display/rockchip/rockchip-vop2.yaml       | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> index 93da1fb9adc47..4805b4a49e7f7 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> @@ -112,6 +112,24 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
->  
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              Connection to one of the VOP2 output interfaces. The reg
-> +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
+commit dec901ca31470f7e25cd426bb8ce241a5456e0e2
+Author: Zihao Mu <zmu@amd.com>
 
-> +              endpoint index: the rockchip DRM code parses it to decide
-> +              which interface mux to program. Interface id 0 is not
-> +              valid, and a missing reg parses as 0, so both leave the
-> +              interface never enabled behind a misleading port mux
-> +              timeout.
+drm/amdgpu: wait for a PT move if SDMA dependency insertion fails
 
-Please drop these comment.
+This commit falls back to waiting synchronously on a page table
+reservation fence in amdgpu_vm_sdma_update() when adding it as an SDMA
+job dependency fails.
 
-You don't need to explain what happens if an incorrect value is entered.
-
-> +            properties:
-> +              reg:
-> +                minimum: 1
-> +            required:
-> +              - reg
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/dr=
+m/amd/amdgpu/amdgpu_vm_sdma.c
+> index a5ed501753311..ffd0688cfd897 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> @@ -225,8 +225,13 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_up=
+date_params *p,
+>  	/* Wait for PD/PT moves to be completed */
+>  	dma_resv_iter_begin(&cursor, bo->tbo.base.resv, DMA_RESV_USAGE_KERNEL);
+>  	dma_resv_for_each_fence_unlocked(&cursor, fence) {
+> -		dma_fence_get(fence);
+> -		r =3D drm_sched_job_add_dependency(&p->job->base, fence);
+> +		r =3D drm_sched_job_add_dependency(&p->job->base,
+> +						 dma_fence_get(fence));
+> +		if (!r)
+> +			continue;
 > +
->      required:
->        - port@0
->  
-> 
+> +		/* Wait on the iterator's reference before encoding PTEs. */
+> +		r =3D dma_fence_wait(fence, false);
 
--- 
-Best, 
-Chaoyi
+[Severity: High]
+Can this synchronous wait deadlock the retry page-fault worker?
 
+All PD/PT BOs and AMDGPU_GEM_CREATE_VM_ALWAYS_VALID user BOs share
+vm->root.bo->tbo.base.resv.  A VRAM clear or move submitted via
+amdgpu_ttm_prepare_job() depends on all DMA_RESV_USAGE_BOOKKEEP fences in
+that reservation (including active faulting CS jobs) and installs its
+fence as DMA_RESV_USAGE_KERNEL.
+
+When ih1_work or ih_soft_work runs amdgpu_gmc_handle_retry_fault() ->
+amdgpu_vm_handle_fault() -> amdgpu_vm_update_range(..., immediate=3Dtrue),
+hitting xa_alloc() failure under memalloc_noreclaim_save() blocks the
+single per-device retry fault worker on a fence that cannot signal until
+amdgpu_vm_handle_fault() updates the PTE and rings the retry CAM doorbell.
+That stalls retry fault handling for all VMs on the GPU until TDR triggers
+a GPU reset, or permanently when GPU recovery is disabled.
+
+On non-immediate userspace VM update ioctl paths, passing false instead of
+an interruptible wait (unlike amdgpu_vm_cpu_update()) also leaves user
+threads unkillable in TASK_UNINTERRUPTIBLE while holding
+vm->eviction_lock.
+
+[Severity: High]
+Does waiting here while holding vm->eviction_lock introduce an ABBA
+deadlock?
+
+CPU0                              CPU1 (ih1_work)
+----                              ---------------
+lock(&vm->eviction_lock)
+dma_fence_wait(fence, false)
+  (waits on faulting job)
+                                  amdgpu_vm_handle_fault()
+                                    lock(&vm->eviction_lock)
+
+ *** DEADLOCK ***
+
+CPU0: svm_range_unmap_from_gpu() -> amdgpu_vm_update_range() ->
+      amdgpu_vm_sdma_update()
+CPU1: amdgpu_gmc_handle_retry_fault() -> amdgpu_vm_handle_fault() ->
+      amdgpu_vm_update_range() -> amdgpu_vm_begin_critical()
+
+amdgpu_vm_begin_critical() holds vm->eviction_lock across
+amdgpu_vm_sdma_update(), including unlocked MMU-notifier invalidations
+that do not hold vm->root.bo->tbo.base.resv.  If CPU0 blocks in
+dma_fence_wait() on a DMA_RESV_USAGE_KERNEL fence that depends on a
+faulting GPU job, ih1_work blocks on vm->eviction_lock and cannot resolve
+the fault until a GPU reset (or permanently if GPU recovery is disabled).
+
+[Severity: Medium]
+Will sleeping uninterruptibly inside drm_dev_enter() deadlock device
+unplug?
+
+CPU0                            CPU1
+amdgpu_vm_update_range()
+  drm_dev_enter()
+  amdgpu_vm_sdma_update()
+    dma_fence_wait(...)
+                                amdgpu_pci_remove()
+                                  drm_dev_unplug()
+                                    synchronize_srcu()  <-- waits on CPU0
+                                  amdgpu_driver_unload_kms()
+                                    (never reached to signal fence)
+
+All callers of amdgpu_vm_sdma_update() hold the drm_unplug_srcu read lock
+via drm_dev_enter().  During PCI hot-unplug or amdgpu_device_halt(),
+drm_dev_unplug() blocks in synchronize_srcu() before
+amdgpu_fence_driver_hw_fini() can force-signal hardware fences.
+
+Once dev->unplugged is set, amdgpu_job_timedout() returns
+DRM_GPU_SCHED_STAT_ENODEV without signaling the fence, leaving both
+threads wedged forever.
+
+>  		if (r) {
+>  			dma_resv_iter_end(&cursor);
+>  			return r;
+
+[Severity: Medium]
+Can this error check trigger for native fences, and does returning an
+error here prevent silent partial updates?
+
+Neither amdgpu nor drm_sched defines a custom dma_fence_ops.wait callback,
+so dma_fence_wait(fence, false) runs dma_fence_default_wait() with
+intr=3Dfalse and MAX_SCHEDULE_TIMEOUT, which ignores fence->error and never
+returns a negative value.  Even if a foreign fence returned an error,
+amdgpu_vm_pte_update_flags() is void and discards the return value of
+update_funcs->update(), so amdgpu_vm_ptes_update() advances to the next
+batch and still returns 0 with missing PTEs.
+
+Propagating errors through amdgpu_vm_pte_update_flags() and
+amdgpu_vm_ptes_update() instead would also address the same silent partial
+PTE updates on IB rollover allocation failure in
+amdgpu_vm_sdma_alloc_job() and -ERESTARTSYS in amdgpu_vm_cpu_update().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MW3PR12MB457258F297=
+77F4C23E7555CD9E22A@MW3PR12MB4572.namprd12.prod.outlook.com?part=3D1
