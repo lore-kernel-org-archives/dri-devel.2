@@ -2,102 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9134D606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13011606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jcL6Nnwk
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TKZKMgbn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2E8310ED41;
-	Mon, 28 Dec 2026 08:26:10 +0000 (UTC)
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com
- [209.85.215.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D034010E6AC
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 02:44:56 +0000 (UTC)
-Received: by mail-pg1-f182.google.com with SMTP id
- 41be03b00d2f7-ce41378f809so3768017a12.1
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 18:44:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798425896; x=1799030696; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
- b=jcL6NnwkIwEiENFQwnUm3gOuCDRFicknYMDNTS+xNpnXo3foNTxR2lktSyQsdKepGr
- vnoEX3o2Z33uDWm6d3IaNtj9fzTbtKeTNeh2vizIFprNm/2UkO+J6khZrMMYSfjr4z3Y
- WTTSX8rLGyjBvbbBBFd2l7S/Y4fyNLXy+5Hq74rjF527VVSH0Ib00KOZNgeIR4tXL0p9
- lKL1mORAlPUADbUhQcCN/5bcxcpQo4/e+aPPFATGc8exRNAjK6xQY0do4o9KLlfDqgZo
- RtQGG0lefeHttNhT09Igum2FDiFSfusgVtegeNqNo86Lk4NJKQpVPoeHy/U1v1de8pZl
- pn2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798425896; x=1799030696;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
- b=mjRv44MSlBDL7l95BS6SkdD0u6vbhFzBahkSnbd6k1l3hWiv9mPB2oJUyWuUKIDaLt
- qjYb4mV96YxXlQFJ02bydig8Y1mG+4kX7LYrxE3g4WNabFlvjNAt8SH3coFkiz1jpM9l
- wtbzzCsCIibosk1+8ZNHf5SL6HfjsJXMikFbGHbu7Scoep351u5synPylJmJhAkp/puJ
- T8dZyn5IKJEgaH+176pGw7mz24ZjUvHPs35qbY/Xyoo/1lyW1Dpb8TggFwJ+OfUeQtzC
- RV+Sf9VZhy6S+6aMBJqu8lxfGfr5k+Yh7tSmvI5pCH0zaC8Tu8LNGGC8WXWuNuLY+D6w
- OmaA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFOjm+Nh1XO51RHMZStDh7PnDaBEuoraOw+jR2BYtf1wqHYjWCnDqZx7j37NTBjBfo/h76LdxSYNeA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGakuVPzW9Q8kIZbDfKgCzQRBelw1ltgUVvTCslthZL7wONbB/A
- QkfSXztVGIru9PE7wRmDSceldjbmIQDE94NQQAGCvNPKlUfEE1wa9+TG
-X-Gm-Gg: AZFdTZd09vGUEi6O3HySIplRDr60VHto69hO9P5cgsQYt/9RcDLtSgTPQkmgaNOUwUx
- CB9KmKUWZuhq4QfADLLJwDmSVgjhusHiOwzvIdnwoQHfN959YPNbD7QsBPqWyU3HdoeUgCBplpj
- TqiFEXhUjl6cx81ikMsaI/BJ5sv+o3UyMIDYXKqpG7msuSayyZzVOK84RSdEdYWHlqyQ8bITFGU
- XMjVMwcQZlotHseH0lYpYfh0Ljn8IZMnCfWHooLV4sH+g0hboCcI3PLjrANDpunjt1fguAkYRja
- 1inDr3WYc1MA1eJgIXJW9tEyYsecdJCjkENNKsgkalCjvlc0PYrR2WeZErEFW2pC8BxUr3iSpQY
- 7WAdGPGl5AuhNcD9CX5SjIn9HDhkcLq7U6da7AZx17VtTCQNsn34UOXSZEUzvsg64U7CKLOy1Tk
- 1yUEAWkzljAkcsu5T3R9XL/gZYx3O6c5IyUipm6+BgzjAPFurhEdrKLD98P3+6ZHdiMcQm/Bnhw
- XJIwYUUnUOUYjkWYFOKaimNSfMCn6thkBCmCXM9CEenXcWzm2DTYAVf0eHwFLKyRBYVV4/Fq/p8
- DAojTWCtzK27ecSnetceSjW697g1HarIAv7bNvUwSzle8b1zfFK1NYf7kKJySlp1s1qyArSOIrS
- MSfASgkkG69n+ZFCvC2yYBQ7OKKgge7agf4b04CKkDgKSSGG4tbT8rOZlVA==
-X-Received: by 2002:a17:90b:3c08:b0:3bb:c133:3f48 with SMTP id
- 98e67ed59e1d1-3bbc1333ff9mr15857045a91.50.1798425896184; 
- Sun, 27 Dec 2026 18:44:56 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24623b244sm18915732b3a.12.2026.12.27.18.44.54
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 27 Dec 2026 18:44:55 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>,
- Jesse Barnes <jbarnes@virtuousgeek.org>, Yinghai Lu <yinghai@kernel.org>,
- Alex Chiang <achiang@hp.com>, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a
- resource tree
-Date: Sun, 27 Dec 2026 18:44:53 -0800
-Message-Id: <20261228024453.89861-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
- <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD70E10ED4E;
+	Mon, 28 Dec 2026 08:26:11 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB62610E476
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:32:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ti
+ 5Ge1lfkUlDDo48QYf6c6Sb3vpPC/st2Ny++xg4Mo8=; b=TKZKMgbns+B9b1up50
+ L0KLTKsCpqkjvjyGeWR2eACI71BEhXV2m2d65SEAt5Ot6SkwtMtFwUCpWOkl58y6
+ uel0xS1/edkIusYHlzHABxRHkOwYFm8XIEv3QmNqQoR+6gLrFppMHfVNJEeTYcap
+ rZUzPFriISj5TxKF1wD90INS4=
+Received: from localhost.localdomain (unknown [])
+ by gzsmtp1 (Coremail) with SMTP id PCgvCgCXZ3vTATJrFleRMw--.11934S2;
+ Mon, 28 Dec 2026 14:29:40 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: lujianhua000@gmail.com
+Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 4/4] drm: panel-novatek-nt36523: keep initialized power rails
+ across unprepare
+Date: Mon, 28 Dec 2026 14:29:37 +0800
+Message-ID: <20261228062937.1746-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <02-drm-panel-cover-20261228@163.com>
+References: <02-drm-panel-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: PCgvCgCXZ3vTATJrFleRMw--.11934S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr1DWFW5WF43ZF1fWFy5CFg_yoWrCw48pF
+ 1xGr9IyrZ7XFyFkrZrCFsFv3W5ZF4xtFy3KFs3G3yrA3WavFWUXw1kJF45ZF4Fyr4kJFs8
+ tF4xtF18Aa1qvFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxl19UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BTc4GsyAdQgBQAA3t
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -112,82 +57,150 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026, Ilpo Järvinen wrote:
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c | 89 +++++++++++++------
+ 1 file changed, 60 insertions(+), 29 deletions(-)
 
-> pci_bridge_release_resources() and the BAR resize rollback release
-> everything underneath a bridge window using release_child_resources().
-> Releasing children does not differentiate between PCI resources and
-> other resources, such as regions requested by a driver, so resources
-> that are in use can be ripped out.
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 01e7bd278..4037b8f11 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -36,6 +36,8 @@ struct panel_info {
+ 	struct regulator *vdd;
+ 	struct regulator *lab;
+ 	struct regulator *ibb;
++	/* Set after the first successful panel init. */
++	bool rails_kept;
+ };
+ 
+ struct panel_desc {
+@@ -1007,44 +1009,66 @@ static void nt36523_reset(struct panel_info *pinfo)
+ static int nt36523_prepare(struct drm_panel *panel)
+ {
+ 	struct panel_info *pinfo = to_panel_info(panel);
++	bool keep_rails = pinfo->rails_kept;
+ 	int ret;
+ 
+ 	/*
+-	 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
+-	 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
+-	 * DCS if the order is wrong; the symptom is the init sequence timing
+-	 * out with -110.
++	 * s2idle resume bug on Y700 (2026-12-24): the vendor power-up order
++	 * enables lab/ibb successfully at boot, but after nt36523_unprepare()
++	 * disables them, regulator_enable(ibb) times out on resume
++	 * ("ibb: Enabled check timed out") because PM8150L's IBB never
++	 * reports VREG_OK again through this driver.  The panel then never
++	 * gets its reset/init sequence and the screen stays black (backlight
++	 * is independent).  Disabling the rails (r4) instead garbles the
++	 * display, so LAB/IBB are definitely required.
++	 *
++	 * Keep the exact boot configuration: once the panel has initialized
++	 * once with all rails at their original (unchanged) voltages, retain
++	 * those rails across unprepare and do not re-enable them on resume.
++	 * This changes no voltage/current setting and no register sequence.
++	 * Only the first successful prepare ever touches the regulators.
+ 	 */
+-	ret = regulator_enable(pinfo->vddio);
+-	if (ret) {
+-		dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
+-		return ret;
+-	}
+-	msleep(20);
+-
+-	if (pinfo->vdd) {
+-		ret = regulator_enable(pinfo->vdd);
++	if (keep_rails) {
++		dev_info(panel->dev,
++			 "reusing retained panel power rails across unprepare\n");
++	} else {
++		/*
++		 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
++		 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
++		 * DCS if the order is wrong; the symptom is the init sequence timing
++		 * out with -110.
++		 */
++		ret = regulator_enable(pinfo->vddio);
+ 		if (ret) {
+-			dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
+-			goto err_vddio;
++			dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
++			return ret;
+ 		}
+-	}
++		msleep(20);
+ 
+-	if (pinfo->lab) {
+-		ret = regulator_enable(pinfo->lab);
+-		if (ret) {
+-			dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
+-			goto err_vdd;
++		if (pinfo->vdd) {
++			ret = regulator_enable(pinfo->vdd);
++			if (ret) {
++				dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
++				goto err_vddio;
++			}
+ 		}
+-	}
+ 
+-	if (pinfo->ibb) {
+-		ret = regulator_enable(pinfo->ibb);
+-		if (ret) {
+-			dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
+-			goto err_lab;
++		if (pinfo->lab) {
++			ret = regulator_enable(pinfo->lab);
++			if (ret) {
++				dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
++				goto err_vdd;
++			}
++		}
++
++		if (pinfo->ibb) {
++			ret = regulator_enable(pinfo->ibb);
++			if (ret) {
++				dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
++				goto err_lab;
++			}
++			msleep(20);
+ 		}
+-		msleep(20);
+ 	}
+ 
+ 	nt36523_reset(pinfo);
+@@ -1052,9 +1076,14 @@ static int nt36523_prepare(struct drm_panel *panel)
+ 	ret = pinfo->desc->init_sequence(pinfo);
+ 	if (ret < 0) {
+ 		dev_err(panel->dev, "failed to initialize panel: %d\n", ret);
++		if (keep_rails)
++			return ret;
+ 		goto err_ibb;
+ 	}
+ 
++	if (!keep_rails)
++		pinfo->rails_kept = true;
++
+ 	return 0;
+ 
+ err_ibb:
+@@ -1099,7 +1128,9 @@ static int nt36523_unprepare(struct drm_panel *panel)
+ 
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
+ 
+-	/* Tear down in reverse order */
++	/* Tear down in reverse order only before the first successful init. */
++	if (pinfo->rails_kept)
++		return 0;
+ 	if (pinfo->ibb)
+ 		regulator_disable(pinfo->ibb);
+ 	if (pinfo->lab)
+-- 
+2.43.0
 
-I ran into this with a failed SHPC hot-add in QEMU and tested the
-series on that case.
-
-Setup: QEMU 7.2, q35, x86-64 with KVM. pcie-root-port ->
-pcie-pci-bridge -> pci-bridge with shpc=on (02:01.0) -> bus 03 with one
-edu device at boot (BAR 0 is 1 MiB, no driver). The memory window of
-02:01.0 is [mem 0xfe200000-0xfe3fffff] and has no room to grow, because
-BAR 0 of 02:01.0 itself is at 0xfe400000. Then two hot-adds on bus 03:
-an e1000e (fits, the driver binds, link up) and a second edu device
-(does not fit).
-
-On pci/next (82b2a2eebcde) the second hot-add gives:
-
-  release child resource [mem 0xfe200000-0xfe2fffff]
-  release child resource [mem 0xfe300000-0xfe31ffff]
-  release child resource [mem 0xfe300000-0xfe31ffff]
-  release child resource [mem 0xfe320000-0xfe33ffff]
-  release child resource [mem 0xfe320000-0xfe33ffff]
-  release child resource [mem 0xfe340000-0xfe343fff]
-  release child resource [mem 0xfe340000-0xfe343fff]
-  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: releasing
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
-  e1000e 0000:03:02.0: BAR 0 [mem size 0x00020000]: can't assign; no space
-
-The BARs of the e1000e and the regions of its driver are gone from
-/proc/iomem and 02:01.0 is left without a memory window. Setting eth0
-down and up after that gives "eth0: Hardware Error" and no carrier.
-
-With v3 of this series (applied on ad6a20c6f7bd and merged into the
-same pci/next, with one conflict in the #include lines of
-drivers/pci/pci.h):
-
-  e1000e 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe31ffff]: can't release; contains resources in use
-
-The window and the BARs under it stay as they were, and eth0 still
-comes up with carrier. Only the new edu device is left without BAR 0.
-
-A second topology where the window can grow (one more pci-bridge with
-mem-reserve=8M above the SHPC bridge, three edu devices) behaves as
-before: the window grows from 2 to 3 MiB and all three BARs are
-assigned.
-
-Each case ran twice with the same result. A build of the series with
-KASAN and lockdep reported nothing in these cases. The BAR resize
-paths were not tested.
-
-Tested-by: Yifan Feng <yifan.feng@bytedance.com>
-
-One case is the same with and without the series, in case it is of
-interest. With a second edu device in place of the e1000e, so that no
-driver is bound on bus 03, the hot-add that does not fit still releases
-the window and both assigned BARs, and nothing is assigned afterwards:
-
-  pci 0000:03:01.0: BAR 0 [mem 0xfe200000-0xfe2fffff]: released
-  pci 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe3fffff]: released
-  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: released
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
-
-Is that covered by your pending changes? I can test them with this
-setup too.
-
-The test scripts were written with the help of an AI coding assistant.
-
-Thanks,
-Yifan
