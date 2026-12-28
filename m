@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6076B606A682
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530F2606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgHuoP3e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW4ymZQG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58CF210F02D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 99CC310F056;
 	Mon, 28 Dec 2026 17:16:44 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A777E10F065;
- Mon, 28 Dec 2026 17:16:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D920C10F027;
+ Mon, 28 Dec 2026 17:16:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 82BF8613AA;
- Mon, 28 Dec 2026 17:16:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F8D1F00936;
- Mon, 28 Dec 2026 17:16:31 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4C1F261382;
+ Mon, 28 Dec 2026 17:16:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710F31F000DE;
+ Mon, 28 Dec 2026 17:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478193;
- bh=GYO0ynbGmtOB6dYHQY2pXmi1QUuoycRsVETXjngnPHQ=;
+ s=k20260515; t=1798478188;
+ bh=5LsLGKpO/rrrivOUEk1Y3X+VVKCFaYFrRFhgf55z1zU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=lgHuoP3ehn2cg4f64if1jbeKJ9ESZtr1FTdflxBv/iyTnSvAo9YuEURdC8qQBdZSP
- kIjpRnibLalFjCTsLya2Frwa9dsIEcEDcS8QefLwECDOLFisoVsyGg9C2cQFPz3T2q
- gXTUeWBIZdGDqnvb4Stx0dBbGyomrJa8hT32uooqyxLa+LFIfzsLpeSVHqLrNgvTz5
- me6XaERfzq/iSigvBBvWoiJfyalrRy9jZXMG2+QuPEhberS54aBbuRAtpGl3986AS/
- z9Jbri1CGs0fFE8YShhOI88v1z5GmETDUE73FOVoy8aKkVNU4fj1mS2ynnYen084Za
- mYVw/TpoK2m7w==
+ b=JW4ymZQGqAS1GoxbcII68dy2PU1BIbMxaubvAOGBIBYzmO+jNYNSmLnSPzvyCE6cm
+ RhuvmBJ/Bso+SeO3f5u8wd7oZ+FjRPf9PmFNBIGxc6YmMbJqU424pdEZp+oVXiq5Tn
+ UjzMeCzBlzGq6IwcWOjMsyeU9dhbCiawGj2n5qUkc3vFoG6YyZldlPjhqW7iVwZZw/
+ DZeTVa2latJW9eJExWDnqQg8RKhjyKR/NfZQyV+RJVJcqPcKxygDt3xK92goKbvRWg
+ zB09tolLQbXJQXdkae1qEtpcItjhXkVLHt/rAidkG0meoDBuvUnnqnu3rUZ9vyQtB0
+ cTnNK2psS4ybA==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:08 -0600
-Subject: [PATCH v13 13/13] drm/solomon: add SSD130x connector luminance support
+Date: Mon, 28 Dec 2026 11:16:05 -0600
+Subject: [PATCH v13 10/13] drm/nouveau: add connector luminance support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-13-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-10-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -66,167 +66,409 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Expose SSD130x contrast through the connector LUMINANCE property when
-DRM_LUMINANCE is enabled. Program contrast directly and register the
-backlight class device only when DRM_LUMINANCE is disabled, so contrast
-has a single owner.
+Expose Nouveau panel brightness through the connector LUMINANCE property
+when DRM_LUMINANCE is enabled and atomic modesetting is exposed. Reuse
+the existing NV50 and DPCD hardware paths while preserving the backlight
+class interface otherwise, including for pre-NV50 displays.
 
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+The panel backlight is probed and the property attached before the DRM
+device is registered. The luminance helpers are called from the NV50
+atomic commit tail.
+
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
 ---
-v13:
- * Rebase onto drm-misc-next device_info->init() and
-   device_info->set_contrast() callbacks (including SSD1322 support)
 v12:
- * Drop the enabled flag, the atomic helpers only call the luminance
-   callbacks while the display pipeline is active (Javier)
- * Add tag
+ * Clamp the initial brightness to the maximum before attaching the
+   property, an out of range hardware level failed the device probe
+   (Sashiko)
 v11:
- * Keep selecting BACKLIGHT_CLASS_DEVICE and drop the guards (Sashiko)
- * Register the backlight device only without DRM_LUMINANCE (Sashiko)
- * Initialise the controller with the committed luminance and don't
-   clobber the saved contrast on disable (Sashiko)
- * Skip contrast writes while the controller is powered down (Sashiko)
- * Unify contrast dispatch and backlight ops (Sashiko)
- * Drop Reviewed-by due to the rework
-v10:
- * Guard the backlight operations and registration with
-   BACKLIGHT_CLASS_DEVICE
- * Fix Kconfig recursive issue
- * Add the Reviewed-by tag
+ * Call the luminance commit helpers from nv50_disp_atomic_commit_tail()
+   (Sashiko)
+ * Attach the property before drm_dev_register() (Sashiko)
+ * Keep the class device for non-atomic NV04 and nouveau.atomic=0
+   (Sashiko)
+ * Fix stale brightness on eDP enable for the class device path (Sashiko)
+ * Keep selecting BACKLIGHT_CLASS_DEVICE (Sashiko)
 ---
- drivers/gpu/drm/solomon/ssd130x.c | 74 +++++++++++++++++++++++++++++++++------
- 1 file changed, 64 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/nouveau/dispnv50/disp.c     |  13 ++-
+ drivers/gpu/drm/nouveau/nouveau_backlight.c | 154 ++++++++++++++++++++++++----
+ drivers/gpu/drm/nouveau/nouveau_connector.c |   3 +
+ drivers/gpu/drm/nouveau/nouveau_connector.h |  23 +++++
+ drivers/gpu/drm/nouveau/nouveau_drm.c       |   6 ++
+ 5 files changed, 176 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/solomon/ssd130x.c b/drivers/gpu/drm/solomon/ssd130x.c
-index 8043cf03ba9c6..472045e97b7b6 100644
---- a/drivers/gpu/drm/solomon/ssd130x.c
-+++ b/drivers/gpu/drm/solomon/ssd130x.c
-@@ -576,7 +576,7 @@ static int ssd132x_init(struct ssd130x_device *ssd130x)
- 	unsigned int columns = DIV_ROUND_UP(ssd130x->width,
- 					    ssd130x->device_info->segment_width);
- 	const u8 cmds[] = {
--		2, SSD13XX_CONTRAST, 0x80,
-+		2, SSD13XX_CONTRAST, ssd130x->contrast,
- 		3, SSD132X_SET_COL_RANGE, ssd130x->col_offset,
- 		   ssd130x->col_offset + columns - 1,
- 		3, SSD132X_SET_ROW_RANGE, 0x00, ssd130x->height - 1,
-@@ -1973,6 +1973,23 @@ static const struct drm_crtc_funcs ssd130x_crtc_funcs = {
- 	.atomic_destroy_state = ssd130x_crtc_destroy_state,
- };
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index 98a5188f65234..54d03d684e4a5 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -1766,6 +1766,7 @@ nv50_sor_atomic_enable(struct drm_encoder *encoder, struct drm_atomic_commit *st
+ 	struct nouveau_connector *nv_connector;
+ #ifdef CONFIG_DRM_NOUVEAU_BACKLIGHT
+ 	struct nouveau_backlight *backlight;
++	u16 level;
+ #endif
+ 	struct nvbios *bios = &drm->vbios;
+ 	bool lvds_dual = false, lvds_8bpc = false, hda = false;
+@@ -1847,9 +1848,14 @@ nv50_sor_atomic_enable(struct drm_encoder *encoder, struct drm_atomic_commit *st
  
-+/*
-+ * With DRM_LUMINANCE, initialize the controller with the committed connector
-+ * luminance, which may have changed while the display was disabled.
-+ */
-+static void ssd130x_load_luminance(struct ssd130x_device *ssd130x,
-+				   struct drm_atomic_commit *state)
-+{
-+	struct drm_connector_state *conn_state;
+ #ifdef CONFIG_DRM_NOUVEAU_BACKLIGHT
+ 		backlight = nv_connector->backlight;
+-		if (backlight && backlight->uses_dpcd)
++		if (backlight && backlight->uses_dpcd) {
++			if (backlight->dev)
++				level = backlight->dev->props.brightness;
++			else
++				level = nv_connector->base.state->luminance;
+ 			drm_edp_backlight_enable(&nv_connector->aux, &backlight->edp_info,
+-						 backlight->dev->props.brightness);
++						 level);
++		}
+ #endif
+ 
+ 		break;
+@@ -2199,6 +2205,7 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_commit *state)
+ 	drm_dp_mst_atomic_wait_for_dependencies(state);
+ 	drm_atomic_helper_update_legacy_modeset_state(dev, state);
+ 	drm_atomic_helper_calc_timestamping_constants(state);
++	drm_atomic_helper_commit_luminance_disables(state);
+ 
+ 	if (atom->lock_core)
+ 		mutex_lock(&disp->mutex);
+@@ -2381,6 +2388,8 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_commit *state)
+ 	if (atom->lock_core)
+ 		mutex_unlock(&disp->mutex);
+ 
++	drm_atomic_helper_commit_luminance_enables(state);
 +
-+	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE))
-+		return;
-+
-+	conn_state = drm_atomic_get_new_connector_state(state, &ssd130x->connector);
-+	if (conn_state)
-+		ssd130x->contrast = conn_state->luminance;
-+}
-+
- static void ssd130x_encoder_atomic_enable(struct drm_encoder *encoder,
- 					  struct drm_atomic_commit *state)
+ 	list_for_each_entry_safe(outp, outt, &atom->outp, head) {
+ 		list_del(&outp->head);
+ 		kfree(outp);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_backlight.c b/drivers/gpu/drm/nouveau/nouveau_backlight.c
+index da1ee24a2531d..b3d5289b2abe8 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_backlight.c
++++ b/drivers/gpu/drm/nouveau/nouveau_backlight.c
+@@ -234,12 +234,15 @@ nv50_backlight_init(struct nouveau_backlight *bl,
+ 		    const struct backlight_ops **ops)
  {
-@@ -1984,6 +2001,8 @@ static void ssd130x_encoder_atomic_enable(struct drm_encoder *encoder,
- 	if (ret)
- 		return;
- 
-+	ssd130x_load_luminance(ssd130x, state);
+ 	struct nouveau_drm *drm = nouveau_drm(nv_encoder->base.base.dev);
++	int brightness;
 +
- 	ret = ssd130x->device_info->init(ssd130x);
- 	if (ret)
- 		goto power_off;
-@@ -2027,8 +2046,33 @@ static int ssd130x_connector_get_modes(struct drm_connector *connector)
- 	return drm_connector_helper_get_modes_fixed(connector, &ssd130x->mode);
++	brightness = nvif_outp_bl_get(&nv_encoder->outp);
+ 
+ 	/*
+ 	 * Note when this runs the connectors have not been probed yet,
+ 	 * so nv_conn->base.status is not set yet.
+ 	 */
+-	if (nvif_outp_bl_get(&nv_encoder->outp) < 0 ||
++	if (brightness < 0 ||
+ 	    drm_helper_probe_detect(&nv_conn->base, NULL, false) != connector_status_connected)
+ 		return -ENODEV;
+ 
+@@ -284,11 +287,25 @@ nv50_backlight_init(struct nouveau_backlight *bl,
+ 
+ 	*ops = &nv50_bl_ops;
+ 	props->max_brightness = 100;
++	props->brightness = brightness;
+ 	return 0;
  }
  
-+static void ssd130x_connector_set_luminance(const struct drm_connector_state *conn_state)
+-int
+-nouveau_backlight_init(struct drm_connector *connector)
++/*
++ * LUMINANCE is an atomic connector property. Pre-NV50 hardware and
++ * nouveau.atomic=0 don't expose atomic modesetting to userspace (even though
++ * NV50+ still commits atomically internally), so keep the backlight class
++ * device there.
++ */
++static bool
++nouveau_backlight_use_luminance(struct drm_device *dev)
 +{
-+	struct ssd130x_device *ssd130x = drm_to_ssd130x(conn_state->connector->dev);
-+
-+	/*
-+	 * The encoder enable already initialized the controller with the
-+	 * committed luminance.
-+	 */
-+	if (ssd130x->contrast == conn_state->luminance)
-+		return;
-+
-+	ssd130x->contrast = conn_state->luminance;
-+	ssd130x->device_info->set_contrast(ssd130x, ssd130x->contrast);
++	return IS_ENABLED(CONFIG_DRM_LUMINANCE) &&
++	       drm_core_check_feature(dev, DRIVER_ATOMIC);
 +}
 +
-+static void ssd130x_connector_disable_luminance(const struct drm_connector_state *conn_state)
-+{
-+	struct ssd130x_device *ssd130x = drm_to_ssd130x(conn_state->connector->dev);
-+
-+	/* Keep ssd130x->contrast, it is restored when the encoder is enabled */
-+	ssd130x->device_info->set_contrast(ssd130x, 0);
-+}
-+
- static const struct drm_connector_helper_funcs ssd130x_connector_helper_funcs = {
- 	.get_modes = ssd130x_connector_get_modes,
-+	.set_luminance = ssd130x_connector_set_luminance,
-+	.disable_luminance = ssd130x_connector_disable_luminance,
- };
++static int
++nouveau_backlight_create(struct drm_connector *connector)
+ {
+ 	struct nouveau_drm *drm = nouveau_drm(connector->dev);
+ 	struct nouveau_backlight *bl;
+@@ -317,6 +334,8 @@ nouveau_backlight_init(struct drm_connector *connector)
+ 	bl = kzalloc_obj(*bl);
+ 	if (!bl)
+ 		return -ENOMEM;
++	bl->id = -1;
++	bl->encoder = nv_encoder;
  
- static const struct drm_connector_funcs ssd130x_connector_funcs = {
-@@ -2212,6 +2256,13 @@ static int ssd130x_init_modeset(struct ssd130x_device *ssd130x)
+ 	switch (device->info.family) {
+ 	case NV_DEVICE_INFO_V0_CURIE:
+@@ -349,26 +368,38 @@ nouveau_backlight_init(struct drm_connector *connector)
+ 		goto fail_alloc;
  	}
  
- 	drm_connector_helper_add(connector, &ssd130x_connector_helper_funcs);
-+	if (IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
-+		ret = drm_connector_attach_luminance_property(connector, 0,
-+							      MAX_CONTRAST,
-+							      ssd130x->contrast);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ret = drm_connector_attach_encoder(connector, encoder);
- 	if (ret) {
-@@ -2267,15 +2318,18 @@ struct ssd130x_device *ssd130x_probe(struct device *dev, struct regmap *regmap)
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	bl = devm_backlight_device_register(dev, dev_name(dev), dev, ssd130x,
--					    &ssd130xfb_bl_ops, NULL);
--	if (IS_ERR(bl))
--		return ERR_PTR(dev_err_probe(dev, PTR_ERR(bl),
--					     "Unable to register backlight device\n"));
+-	if (!nouveau_get_backlight_name(backlight_name, bl)) {
+-		NV_ERROR(drm, "Failed to retrieve a unique name for the backlight interface\n");
+-		goto fail_alloc;
+-	}
 -
--	bl->props.brightness = ssd130x->contrast;
--	bl->props.max_brightness = MAX_CONTRAST;
--	ssd130x->bl_dev = bl;
-+	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
-+		bl = devm_backlight_device_register(dev, dev_name(dev), dev,
-+						    ssd130x, &ssd130xfb_bl_ops,
-+						    NULL);
-+		if (IS_ERR(bl))
-+			return ERR_PTR(dev_err_probe(dev, PTR_ERR(bl),
-+						     "Unable to register backlight device\n"));
+ 	props.type = BACKLIGHT_RAW;
+-	bl->dev = backlight_device_register(backlight_name, connector->kdev,
+-					    nv_encoder, ops, &props);
+-	if (IS_ERR(bl->dev)) {
+-		if (bl->id >= 0)
+-			ida_free(&bl_ida, bl->id);
+-		ret = PTR_ERR(bl->dev);
+-		goto fail_alloc;
++	if (nouveau_backlight_use_luminance(connector->dev)) {
++		/* The hardware level isn't clamped, but the property requires it */
++		props.brightness = min(props.brightness, props.max_brightness);
++		ret = drm_connector_attach_luminance_property(connector, 0, props.max_brightness,
++							      props.brightness);
++		if (ret)
++			goto fail_alloc;
++	} else {
++		if (!nouveau_get_backlight_name(backlight_name, bl)) {
++			NV_ERROR(drm,
++				 "Failed to retrieve a unique name for the backlight interface\n");
++			goto fail_alloc;
++		}
 +
-+		bl->props.brightness = ssd130x->contrast;
-+		bl->props.max_brightness = MAX_CONTRAST;
-+		ssd130x->bl_dev = bl;
++		bl->dev = backlight_device_register(backlight_name, connector->kdev,
++						    nv_encoder, ops, &props);
++		if (IS_ERR(bl->dev)) {
++			if (bl->id >= 0)
++				ida_free(&bl_ida, bl->id);
++			ret = PTR_ERR(bl->dev);
++			goto fail_alloc;
++		}
+ 	}
+ 
+ 	nouveau_connector(connector)->backlight = bl;
+-	if (!bl->dev->props.brightness)
+-		bl->dev->props.brightness =
+-			bl->dev->ops->get_brightness(bl->dev);
+-	backlight_update_status(bl->dev);
++	if (bl->dev) {
++		if (!bl->dev->props.brightness)
++			bl->dev->props.brightness =
++				bl->dev->ops->get_brightness(bl->dev);
++		backlight_update_status(bl->dev);
 +	}
  
- 	ret = ssd130x_init_modeset(ssd130x);
- 	if (ret)
+ 	return 0;
+ 
+@@ -384,8 +415,40 @@ nouveau_backlight_init(struct drm_connector *connector)
+ 	return ret;
+ }
+ 
+-void
+-nouveau_backlight_fini(struct drm_connector *connector)
++/* Called from .late_register, the backlight class device needs connector->kdev */
++int
++nouveau_backlight_init(struct drm_connector *connector)
++{
++	if (nouveau_backlight_use_luminance(connector->dev))
++		return 0;
++
++	return nouveau_backlight_create(connector);
++}
++
++/* Called before drm_dev_register(), the LUMINANCE property must exist by then */
++int
++nouveau_backlight_luminance_init(struct drm_device *dev)
++{
++	struct drm_connector_list_iter conn_iter;
++	struct drm_connector *connector;
++	int ret = 0;
++
++	if (!nouveau_backlight_use_luminance(dev))
++		return 0;
++
++	drm_connector_list_iter_begin(dev, &conn_iter);
++	nouveau_for_each_non_mst_connector_iter(connector, &conn_iter) {
++		ret = nouveau_backlight_create(connector);
++		if (ret)
++			break;
++	}
++	drm_connector_list_iter_end(&conn_iter);
++
++	return ret;
++}
++
++static void
++nouveau_backlight_free(struct drm_connector *connector)
+ {
+ 	struct nouveau_connector *nv_conn = nouveau_connector(connector);
+ 	struct nouveau_backlight *bl = nv_conn->backlight;
+@@ -401,6 +464,23 @@ nouveau_backlight_fini(struct drm_connector *connector)
+ 	kfree(bl);
+ }
+ 
++/* Called from .early_unregister */
++void
++nouveau_backlight_fini(struct drm_connector *connector)
++{
++	/* LUMINANCE state is needed by commits until the connector is destroyed */
++	if (nouveau_backlight_use_luminance(connector->dev))
++		return;
++
++	nouveau_backlight_free(connector);
++}
++
++void
++nouveau_backlight_destroy(struct drm_connector *connector)
++{
++	nouveau_backlight_free(connector);
++}
++
+ void
+ nouveau_backlight_ctor(void)
+ {
+@@ -412,3 +492,35 @@ nouveau_backlight_dtor(void)
+ {
+ 	ida_destroy(&bl_ida);
+ }
++
++void
++nouveau_backlight_set_luminance(const struct drm_connector_state *conn_state)
++{
++	struct nouveau_connector *nv_connector = nouveau_connector(conn_state->connector);
++	struct nouveau_backlight *bl = nv_connector->backlight;
++	unsigned int luminance = conn_state->luminance;
++
++	if (!bl)
++		return;
++
++	if (bl->uses_dpcd)
++		drm_edp_backlight_set_level(&nv_connector->aux, &bl->edp_info,
++					    luminance);
++	else
++		nvif_outp_bl_set(&bl->encoder->outp, luminance);
++}
++
++void
++nouveau_backlight_disable_luminance(const struct drm_connector_state *conn_state)
++{
++	struct nouveau_connector *nv_connector = nouveau_connector(conn_state->connector);
++	struct nouveau_backlight *bl = nv_connector->backlight;
++
++	if (!bl)
++		return;
++
++	if (bl->uses_dpcd)
++		drm_edp_backlight_disable(&nv_connector->aux, &bl->edp_info);
++	else
++		nvif_outp_bl_set(&bl->encoder->outp, 0);
++}
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29fcdc9d1..2c45aa9df336b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -400,6 +400,7 @@ nouveau_connector_destroy(struct drm_connector *connector)
+ 	cancel_work_sync(&nv_connector->irq_work);
+ 	drm_edid_free(nv_connector->drm_edid);
+ 	drm_connector_unregister(connector);
++	nouveau_backlight_destroy(connector);
+ 	drm_connector_cleanup(connector);
+ 	if (nv_connector->aux.transfer)
+ 		drm_dp_cec_unregister_connector(&nv_connector->aux);
+@@ -1225,6 +1226,8 @@ nouveau_connector_helper_funcs = {
+ 	.mode_valid = nouveau_connector_mode_valid,
+ 	.best_encoder = nouveau_connector_best_encoder,
+ 	.atomic_check = nouveau_connector_atomic_check,
++	.set_luminance = nouveau_backlight_set_luminance,
++	.disable_luminance = nouveau_backlight_disable_luminance,
+ };
+ 
+ static const struct drm_connector_funcs
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.h b/drivers/gpu/drm/nouveau/nouveau_connector.h
+index 02f843648eb83..0986bfe0b9167 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.h
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.h
+@@ -50,6 +50,7 @@ struct nouveau_backlight {
+ 	struct backlight_device *dev;
+ 
+ 	struct drm_edp_backlight_info edp_info;
++	struct nouveau_encoder *encoder;
+ 	bool uses_dpcd : 1;
+ 
+ 	int id;
+@@ -238,8 +239,12 @@ nouveau_conn_mode_clock_valid(const struct drm_display_mode *,
+ #ifdef CONFIG_DRM_NOUVEAU_BACKLIGHT
+ extern int nouveau_backlight_init(struct drm_connector *);
+ extern void nouveau_backlight_fini(struct drm_connector *);
++int nouveau_backlight_luminance_init(struct drm_device *dev);
++void nouveau_backlight_destroy(struct drm_connector *connector);
+ extern void nouveau_backlight_ctor(void);
+ extern void nouveau_backlight_dtor(void);
++void nouveau_backlight_set_luminance(const struct drm_connector_state *conn_state);
++void nouveau_backlight_disable_luminance(const struct drm_connector_state *conn_state);
+ #else
+ static inline int
+ nouveau_backlight_init(struct drm_connector *connector)
+@@ -251,6 +256,16 @@ static inline void
+ nouveau_backlight_fini(struct drm_connector *connector) {
+ }
+ 
++static inline int
++nouveau_backlight_luminance_init(struct drm_device *dev)
++{
++	return 0;
++}
++
++static inline void
++nouveau_backlight_destroy(struct drm_connector *connector) {
++}
++
+ static inline void
+ nouveau_backlight_ctor(void) {
+ }
+@@ -258,6 +273,14 @@ nouveau_backlight_ctor(void) {
+ static inline void
+ nouveau_backlight_dtor(void) {
+ }
++
++static inline void
++nouveau_backlight_set_luminance(const struct drm_connector_state *conn_state) {
++}
++
++static inline void
++nouveau_backlight_disable_luminance(const struct drm_connector_state *conn_state) {
++}
+ #endif
+ 
+ #endif /* __NOUVEAU_CONNECTOR_H__ */
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 30311688618cc..234bd4f539c62 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -678,6 +678,10 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+ 		ret = nouveau_display_init(dev, false, false);
+ 		if (ret)
+ 			goto fail_dispinit;
++
++		ret = nouveau_backlight_luminance_init(dev);
++		if (ret)
++			goto fail_backlight;
+ 	}
+ 
+ 	nouveau_debugfs_init(drm);
+@@ -702,6 +706,8 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+ 	}
+ 
+ 	return 0;
++fail_backlight:
++	nouveau_display_fini(dev, false, false);
+ fail_dispinit:
+ 	nouveau_display_destroy(dev);
+ fail_dispctor:
 
 -- 
 2.53.0
