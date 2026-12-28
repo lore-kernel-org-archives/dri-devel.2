@@ -2,100 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59164606A691
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8457C606A68E
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8cXnwEd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jT3R5Wvm
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N/vgQ4Nj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JeHHzEAu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD40410E5F8;
-	Mon, 28 Dec 2026 05:35:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DC86410E61A;
+	Mon, 28 Dec 2026 05:35:48 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C1C010E5F8
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:26 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E607510E61A
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:37 +0000 (UTC)
 Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS3p4AF106395
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:26 GMT
+ 6BS3oxYa106261
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=C4opZyDgwTuhicSzWS/ctG
- dkDJBV0RQR3wlmFnyJu7g=; b=T8cXnwEdS2LADolSaQYmAD0OrT7vQdJKq5UAOe
- cumWjRMWf3i9+GL0sAfUT+jt4HbZmHOFXUTuJrMT/qLHgBdllcdioqm+9dFDdKBG
- oqA/5nZ5D4pj0ex3knUZlHntr2qSVARIMrDRxsIEE9HXnUY4oP3B5t3VM/JDVw8/
- eRo4jJNvBBMtLdveJxDKqs3Xv+wkyWlGEcHXyyiwhtXcEuNJWbnC+tZlde2l/gRL
- fYIelMZinK8zMZJkRNHPrIlvS81doVn3wsqBV/GR75DLxRX6KHhlbNKxZW8HGG5g
- z/zMZ+spK2/43zPHa2OFjTpCKVXLoanjr2y0PU6lZw32VKSg==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt2xp48wy-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ Emq1y4lGeGKAb28INQfAUIislwIi2pAG2f/b0t/jB44=; b=N/vgQ4NjfCn7ZSX8
+ lGl9uJn4iHQ7gqv+6MOfX/jTGBVYDkNjLk56wlPxU0/f0E2ASYx6pkAOOue3NQKn
+ UG1FmZ86ph2hWFB8Y6m1Azgmd9lAkD5AmHhVWpZJjNlLP/CfRRGWNXZf0Au5k/L1
+ JOzwnfymABmpUSttJPKMUedhv8CSStinBGT9LQfg3M1PpxqQxiCgIFdrChB8U/HX
+ EHiDfBYv0HJEumfP0Yp0kUJz8CSccAovy7Mdl1ndvXIMI7J3AmiPQA88KTIHif25
+ kC5UWZDIW6MhcBkf7lyyhaKynCBn1hun6vybCu6r+Z79PnMsMtDdyGoUVvetoXXa
+ UfG/jA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
+ [209.85.216.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt2xp48xk-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:25 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id
- d9443c01a7336-2f82fc81085so1927035ad.0
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 21:35:25 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:36 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id
+ 98e67ed59e1d1-3bbcb19c339so4842200a91.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 21:35:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798436124; x=1799040924;
+ d=oss.qualcomm.com; s=google; t=1798436136; x=1799040936;
  darn=lists.freedesktop.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
- b=jT3R5Wvm8LKQNQJoCQc3+6mfbKrhNATv/WWOfP1Ic6kdGb6vai0GaL0vuH4ElwGjqJ
- KyX8hU2CHvlVkEM6bNkfLvi4OXxjLI64aRp2YjSD1W4m0J++Bcydw4LYUsiKTkBi8qQL
- +uajMkDDORqYYnzzw+qwrvun0/e9X7+6qwdp39od+Hb/ulsr/+0Nn+EikDf8aYTzK7Xz
- 5s03qKDjbmdaewOkt/vhXVvOn/G0ndDpPeI8lQkdYuD5y0OuoYeJbphlY6xSWA61w8G+
- 6CAi+gu+AJ7GlvtFZNjXFooU4pzG3UqQestko89l9PDDDKlSRoBVbDbr/n1kbnGwp1DF
- soAA==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Emq1y4lGeGKAb28INQfAUIislwIi2pAG2f/b0t/jB44=;
+ b=JeHHzEAur9/8bKVn98drOpJm5D+aYN0IeHfBxTDMeNHcINVMa35YxHGJnwVtkeTaxF
+ OlAwRkVby87tTa2g6FDZRjoULW1te6VzTed0WmwqiHC5ZI1USGNl2/L8kewP/Tq0Uzhz
+ 4x9uFcC0HKeA2T/vPf3Oyl9PQmbYDbeK4ETOg4/CL8EaPgIq4T5HE6CGnhU4KzB6HrIx
+ n2BCUYISlU0fVaK4r8AcG8B9TA9uer4rlKehinBvZ+0vK+k6iwZ+4+/mBiP0zyRVj+tH
+ xD2P2n2rEa7gq0RToGlPv476nRovMBY+uDhWWI05MQrL8dR4VXPmsoymwWwP5PwuhH+8
+ rhUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798436124; x=1799040924;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
- b=oPQv66179iHs7iKeJnokYSxkm8kn1tWLqSaPUJtB9g24W/U94pIbWjgs/vXZ+aArJ4
- Hpk0jvXQmw/jvRZpaKIdZe0gOziYZrRYN5QoEEkwAPyjw9TPTsUpt7RECHz6mmUqVZ6U
- nQNd9fwyFI6tmcydQyXuLjTWOgNKyBZsd9tV+mf6g4lj5Kr15rCo31zwn/pZZ2gf1Tvu
- fieLFqT3/Zm3xSqaQj3SqtQFSRqLZH5UtIQIPR7xIdVmJNN/tRRZM0HmrlTPxiSlCuGu
- +fhnsGMmvpkD9FdIlkJ0cM8eeM69gu6d2u4+wzJNYBkjSKsIcJIrX4tLLLh/o2nTXqF+
- /b0g==
+ d=1e100.net; s=20260707; t=1798436136; x=1799040936;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Emq1y4lGeGKAb28INQfAUIislwIi2pAG2f/b0t/jB44=;
+ b=CvtPhJao3DLdYxgbr9Fqd1gv3QJ7/3hhwR766j5Kltr8raybgJ/QtKFK/5ikvdDAyP
+ UEj9Ys6Ms20fZ8ZHSTEMEOUCCt7n8w4XzNDbHUP3BYKAxaeOP/TwM7+lyekrsMDpvlL2
+ wwkkuK3x0hFt8z2NuUKZIGUHiLdGD+M5nvdINDTJZoEwbKCbqTa44wjFoWU57lfTrY+6
+ HRbUJgCQ0cGHUg3h4I/hE/appinzU6rYYukugYtQL+reyaU+BfgBPOKJAS8FHfVpEyav
+ IYRxkRoVy2t07I5oE0m+ZrB2z56FsFb6VPZoFYKNsWEyNBRPmzhehqf3FPmUpMtkXweu
+ GAmA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHpsAYcx5Krkxsrqiycd6FaLpgz26VMAyBNBf3Kpj5OU/BiNu+hJbecbpo6U9RddcfjjnhTofePJLI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF8QL73zw8NX6o8YkbxQmS82zPWMF7SOVc37tbEWP+AVVcpI8Zk
- /HLJ1fnyxG6bpMCZKVb1QZkXhITwnHQH+eXEHtjvNrMyArGx5vS3oP/799Vs/Fb7J0j4Ki9y7af
- QQKao65HrbOjVR+eaNb4atb9tbmw18AQR+zRFmSp000jSCgNbvoYv5JvopFmhqOMuGNEH79A=
-X-Gm-Gg: AZFdTZfW+w5YFm+TGIie2aN7hXcygb1SzceksQCA+zvX5kfcCvr/K6wBzjj+08L07lg
- 1nH/qUEqiAmnvnwTalyb0WcGuzxMiVweW9K1pfUbPizKZ4wES5aSxFcda7iBPddSRgc6fuyh4DN
- nW2Ftzdzpn/nhZPGPfWSvRHzJzjqYdTAK71dYCgnWCpC1kIR1sT7wWO1wwt1YQGm1hNdfHj0nL+
- KVnSUErBpWUeeUJmY3IO4z/617+zmncKBSqbpnB8Sh89phIZoHaLSp4bpUd9p/fMNrIFBcIGt2Q
- M0zX/XMbSWdEQuS0zZHBXxLY5dlLZ/aaAlB09QkVEXKqdASzLOZ4Szq9lNkuMixMPhVFX6DxGax
- mkLjSqAjqeFhVC6DMWERhsCx/T4kEa4Ip1TdBrr9ARZAgzoeFPjwii56qSnPCaNIrECVNYqJWed
- I/+uFwhvEaqOuKdAs=
-X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id
- 98e67ed59e1d1-3bc0a2cc9ecmr5871457a91.33.1798436124054; 
- Sun, 27 Dec 2026 21:35:24 -0800 (PST)
-X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id
- 98e67ed59e1d1-3bc0a2cc9ecmr5871425a91.33.1798436123423; 
- Sun, 27 Dec 2026 21:35:23 -0800 (PST)
+ AL+hErEtJg5agGCeKjaXNNUvVzlYf9uSHW+mDGSwRQv3zCGf2Vb6KF/bgTGA5s5uZvPGI8UB4mmJsb7AnW4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEFPPqvcpu2OozSyWj0L2v+ueAzxthKGwF3CHFGcO0W03d0OkMM
+ EAqgjUXnvFkjKky7AzUQUvXumZYmHbfH6aY4q5l4nnvePyoOCRz522bjbuAU1+JCp7EShwi4CNo
+ nsXd6MPOXoWGlqgHN0QomxsObQv9bTONYtbbcZsWQWSjLB7IWQYg+znlufX3dbUllSUVhVn0=
+X-Gm-Gg: AZFdTZeb37E52NCSApO3H3DyWbIcpO3g5n8XmfUdrboeRmILi9TNgJE5Kxfz+5cNBY/
+ 6ZpNJeJFMf1I5G+LNVV+K61lSCX9iWzXWzQxqgfoAvcVSkYMal//iuSy94iBxYh6yVSeoKO7rzO
+ RVGKDb3vVgCzC1awdKsdBC3wbuiR4INgHv2PVCKDQdSYaQ1dkwKG6a4p80xReNMZMZnXyOzPmbE
+ PSNDDmpHHORnJ2BCI6TSbOqB9Xz0tzkOQvjybEt/ArIIBDmuY+Svum555QFrS/i6fu/X2xbKfgy
+ fYbM+tPbrfOwY1o51ogUqOaSQ3tqiSQQ6yPFwRkyQ7XGvcJEbep+naPumzkocHjv/QvFH1Nnnf1
+ 2mkv3y8qrD4owxEbZAYNmj3Tr1emjTXDjZ0rhQfCUuRb17G5DQ+pnMpcJqthSWTRaJQ6qdMm1wx
+ PMIj7eC+Vsd+GmEVQ=
+X-Received: by 2002:a17:90b:478f:b0:3bb:7487:6390 with SMTP id
+ 98e67ed59e1d1-3bbbb48b57fmr11118785a91.17.1798436134764; 
+ Sun, 27 Dec 2026 21:35:34 -0800 (PST)
+X-Received: by 2002:a17:90b:478f:b0:3bb:7487:6390 with SMTP id
+ 98e67ed59e1d1-3bbbb48b57fmr11118751a91.17.1798436133843; 
+ Sun, 27 Dec 2026 21:35:33 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.13
+ 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 21:35:22 -0800 (PST)
+ Sun, 27 Dec 2026 21:35:33 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Subject: [PATCH v5 00/26] accel/qda: Qualcomm DSP Accelerator driver
-Date: Mon, 28 Dec 2026 11:04:31 +0530
-Message-Id: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 11:04:32 +0530
+Subject: [PATCH v5 01/26] accel/qda: Add QDA driver documentation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOf0MWsC/2WNywqDMBBFf0WybmQyxFdX/kfpIuqkptSmJiot4
- r83sdBFC5eBC+fcWZknZ8izY7IyR4vxxt5DyQ4Ja3t1vxA3XegMAXMoRcHHTvEFeVESdkILyLB
- iAX440ua5D53On+7n5krtFO1I9MZP1r32TwtG7m80BHheKUCqoIJO1tb7dJzVrbXDkIbD4vYiv
- 7YQEDQZA7wsNWqUKtPQ1ONkfsxt2966T/P47wAAAA==
-X-Change-ID: 20260817-qda-v2-78e2d1f10529
+Message-Id: <20261228-qda-v2-v5-1-dedb074068b7@oss.qualcomm.com>
+References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>,
@@ -123,32 +122,33 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
  Bharath Kumar <quic_bkumar@quicinc.com>,
  Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=16643;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=24342;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=MDK5nOH87b5GRRPjiCAaEArKGNacLH6fBqx4zRCoimo=;
- b=BezjC7XXkyTIga4icaEJC1GC/2zYCC6SjvbmXbo/5sF6CLfgVm+9BBp9wWKH5Glt5wWfjy8yp
- 03v+B0JzT93B4HDyxL/SUMRk6IrVQDjYlG6Uxo5OB7Gb0gDFSWf+PFt
+ bh=9tNelPx2komrj/6xfQuVKW4T8vOEojYdCiy3jJxEbqo=;
+ b=PZne4K6mJrXIHu2O/3HjjWrKFnznhX+esy+7QhdaRPCp4q+tI0M7Dj9OUCIRa/f9Z8NUEJDCO
+ qjZMwHjFe3xBOV5PHYIkRQQdTNE4bnXRV7VO6AFVQrXy+WjOAqjpoPO
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-ORIG-GUID: c-WehcK3wmjGpJkG2tdQCcB2eHPu_Fcf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX4E1dgnKrwaEn
- V7U11e4nmI5qTkA5h8Ux8oECfOpui0SohNNEj1MYZNNQ0zjfHDchlSS+z41mLXHs3eFrR84TRiA
- lYP8UB8HCsVgVaq8pRRxEG5RVE3rILVsm8xB2j8qIoj+CGWxNqvq6CtENtdH74tMz0FQqyODVDJ
- 3IB8XWjskwi+RlnGvr9NlrCnEb6S7M8ufRBYqFYUZTfVKslwKmQORUJGFPRMr3JJUBOtyg3uw3I
- Q2k8XnRof5X7QxZRDwvtfVZ4QOQBMYX90qtmSS/lQrfuGNHYZveAhGDUK3isGHgoufEvVHvep8g
- Gp67YzhKhftnFGE9abxzwFs7j4BDAddvTWOnjysyXvQcszm9b7azCy0P06DFWx1G+Dj6Rx/vUZa
- WqmDYpzorvKaixfvA5vm0U4dwvPaI4imNU6r9Ttb1p+FcXLreffwmLtFIJxLt00Z+T4kgaxVt+r
- o16QqySSq9YZo8KerKA==
-X-Proofpoint-GUID: c-WehcK3wmjGpJkG2tdQCcB2eHPu_Fcf
-X-Authority-Analysis: v=2.4 cv=CrEq4X4D c=1 sm=1 tr=0 ts=6b31f51d cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: p2Ltd3clMXy5wcqF3pijsPQYV-O8RdG0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfXyXEXrM+4jCVD
+ +4O4BIXQAiAuZ7NlkEW+8VTq8SBPawrGY6VBVG0GVvFCJHQl/lYOOAMhQJoToBfQ+HrNTXMJH6t
+ zqJaEUGwr7yPD1/EPGxPSuRiKcQE/5U/ebBXHADCU+NIVF5PRLzeL0BPNVbFhF26HpBsSkWcdJo
+ +y42iCGzlMSpPlVvSr+uxStg+2aG9+Fsb3yRrrr3FMmxL4AAnY0/hLxa2SpauV3yxAl+v2j6/7k
+ qYfXrUFJKMxmede2Bpihm1/k1tju2I3nFURygdfgskX0D3nZl8dZnwbXSmx6I9bX/7Aqi15UrK0
+ tYVFP8+DPZuQqyuX92YQ6QgfxI/nkMxSt5wP8oAcGnq7xfVJgCNXJO3N0pCMP8GlI66Zr1uCL11
+ p5xa+htpZLGjEy2QgPa6DHprcYz5WlejOcDK0WTjLIBYvgun/BwPHDO0hm0dhINq+PoqMWzHL0t
+ DLuv6CPrA5ZqXVGlLCQ==
+X-Proofpoint-GUID: p2Ltd3clMXy5wcqF3pijsPQYV-O8RdG0
+X-Authority-Analysis: v=2.4 cv=CrEq4X4D c=1 sm=1 tr=0 ts=6b31f528 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=o1evDD71sZsmUWqdlQwA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX081hbRHR4sOl
- 8hF1AQr4+Sd44cyvlM4iK1k2sdG6uW4gMBNRfj22/YzA6kF0ImpTqKkBbJQvRXV3qd9zgbwfDxg
- Q7AbLi4DJ29feninNut6Eg8GJLKeBXg=
+ a=NEAV23lmAAAA:8 a=e5mUnYsNAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=MZK1fEMpLwOpNhetWh8A:9 a=5JuQs1wouyp1-KTG:21 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX/kr4TzbIA6ee
+ jeO4QUoZhZ49PYWBG4R/xB7S3fehI0MTZ27g1CfDKtZF+gA8fJkk2MnYA4KRqOP/yGRS2a79gSC
+ 8nD+esP76l7D5WP5paNw4BU3tFI1e3s=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
@@ -176,346 +176,496 @@ X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds QDA, a DRM accel driver for the Hexagon DSPs on
-Qualcomm SoCs. It is meant to replace drivers/misc/fastrpc.c. It speaks
-the same FastRPC protocol to the same DSP firmware over the same RPMsg
-channel, and it binds the same devicetree nodes. It adds no new DT
-binding or compatible.
+The QDA driver is intended to replace drivers/misc/fastrpc.c with a DRM
+accel driver. Its design differs from the existing driver in ways that
+reviewers need to see before reading the code: buffers are only ever
+passed as GEM handles, each open file owns an IOMMU context bank, and
+the legacy /dev/fastrpc-* interface is provided by a separate
+compatibility module instead of by the core driver.
 
-Existing user space keeps working. The series also adds a separate
-module, qda_fastrpc_shim, which serves the /dev/fastrpc-* ioctl
-interface on top of QDA. A distribution can therefore switch from
-CONFIG_QCOM_FASTRPC to CONFIG_DRM_ACCEL_QDA without breaking FastRPC
-users.
+Add the documentation at the start of the series so that the rest of the
+series can be reviewed against it. It describes the interface and the
+behaviour of the completed driver, including the ioctls and the
+compatibility module, rather than the state of the driver at this point
+in the series.
 
-Why a new driver
-================
+Beyond the interface, the document states the rules that the
+implementation has to follow and that are not visible from any single
+file: what a buffer pins, when a context bank is returned to the free
+pool, which sections run under drm_dev_enter(), which requests may not
+give up on the DSP because the memory behind them is released as soon
+as they return, and the order in which the driver tears down when the
+DSP channel goes away. It also states where the privilege boundaries
+are, so that the node permissions needed to create a signed DSP
+process, and the capability needed to attach to a DSP-resident
+protection domain, are documented rather than implied by the code.
 
-drivers/misc/fastrpc.c predates the accel subsystem. As a miscdevice it
-implements its own buffer tracking, buffer sharing and per-process
-state, all of which DRM already provides as common, well-reviewed code.
-It keeps buffers in driver-private per-file lists, accepts raw DMA-BUF
-fds, user pointers and inline data as invocation arguments, and keys
-state on the calling process. Each of these has needed driver-specific
-fixes over time, and none of that code is shared with any other driver.
-
-Converting fastrpc.c in place was discussed on v3. The conclusion was
-to build the core cleanly on accel, and to keep the historical
-interface in a separate shim module that can later be deprecated and
-dropped.
-
-What moving to accel gives us
------------------------------
-
-- GEM provides buffer lifetime, reference counting and per-file handle
-  tables; DMA-BUF import goes through PRIME; device registration, file
-  handling and unplug follow the accel/DRM model.
-- Every buffer argument is a (GEM handle, offset, length) triplet,
-  checked against the buffer size. The accel UAPI accepts no user
-  pointers, raw fds or inline payloads.
-- Each session gets an IOMMU context bank of its own. A buffer that
-  belongs to another session's context bank is rejected. The one
-  exception is the ADSP, which has too few banks (see patch 26).
-- No state is keyed on PID or TGID; isolation follows the open file.
-- Context IDs carry a sequence number, waits are interruptible, and a
-  DSP crash fails pending invocations with -EPIPE and later ioctls with
-  -ENODEV instead of hanging or touching freed state.
-- Both interfaces share one implementation of the protocol, buffer and
-  session logic, so a fix lands once and applies to both.
-
-Backwards compatibility and the path to removing fastrpc.c
-==========================================================
-
-qda_fastrpc_shim (CONFIG_DRM_ACCEL_QDA_FASTRPC_SHIM) binds to an
-auxiliary device the core creates for each DSP domain, registers the
-same /dev/fastrpc-<dsp> and /dev/fastrpc-<dsp>-secure nodes as
-fastrpc.c, with the same secure/non-secure rules, and translates the
-legacy ioctls onto QDA sessions. The core is keyed on struct
-qda_session rather than struct drm_file, so a session can exist with no
-DRM file behind it.
-
-QDA and fastrpc bind the same compatibles and create the same device
-nodes, so they are mutually exclusive: QCOM_FASTRPC now depends on
-DRM_ACCEL_QDA=n (rather than !DRM_ACCEL_QDA, which would still allow
-both as modules).
-
-Shim coverage, against include/uapi/misc/fastrpc.h:
-
-  FASTRPC_IOCTL_ALLOC_DMA_BUFF       supported
-  FASTRPC_IOCTL_FREE_DMA_BUFF        -ENOTTY, as in fastrpc.c
-  FASTRPC_IOCTL_INVOKE               supported
-  FASTRPC_IOCTL_INIT_CREATE          supported
-  FASTRPC_IOCTL_INIT_ATTACH          supported
-  FASTRPC_IOCTL_INIT_ATTACH_SNS      supported
-  FASTRPC_IOCTL_INIT_CREATE_STATIC   supported (Audio PD)
-  FASTRPC_IOCTL_MMAP / MUNMAP        supported
-  FASTRPC_IOCTL_MEM_MAP / MEM_UNMAP  supported
-  FASTRPC_IOCTL_GET_DSP_INFO         supported
-  FASTRPC_IOCTL_SET_OPTION           supported (poll mode)
-
-Known behavioural differences from fastrpc.c:
-- INIT_CREATE with the ELF image as a bare user pointer instead of an
-  GEM handle fails with -EOPNOTSUPP.
-- INIT_CREATE_STATIC ignores memlen; the Audio PD remote heap size
-  always comes from the devicetree.
-- Mappings are tracked per open file. MUNMAP with a length other than
-  the mapped one is refused, and so is mapping the same fd twice with
-  MEM_MAP.
-- An invocation on the reserved init handle (1) is refused with -EPERM,
-  as in fastrpc.c.
-
-Proposed plan: merge QDA together with the shim, then remove
-drivers/misc/fastrpc.c, then deprecate the shim and eventually drop it
-once user space has moved to the accel interface.
-
-How a client runs code on the DSP
-=================================
-
-Tomeu asked on v4 for every ioctl a client issues. The driver never
-takes machine code: a compute kernel is a function in a Hexagon shared
-object that the DSP loads itself. QDA carries the request to load it and
-the calls into it. In the style of the Thames example:
-
-  /* pick the node */
-  fd = open("/dev/accel/accelN");
-  QUERY(QDA_QUERY_DSP_NAME)                -> "cdsp"
-
-  /* create the DSP process from the DSP's process loader image */
-  elf = GEM_CREATE(size); mmap via GEM_MMAP_OFFSET; write image
-  REMOTE_SESSION_CREATE(elf)               /* DSP checks signature */
-
-  /* load the shared object: an ordinary invoke on remote handle 0 */
-  name = GEM_CREATE(); h = GEM_CREATE();   /* name in, handle out */
-  REMOTE_INVOKE(handle = 0, sc = OPEN(1 in, 1 out), { name, h })
-  example = *h;                            /* DSP resolved and loaded it */
-
-  /* call the function */
-  in = GEM_CREATE(); out = GEM_CREATE();   /* or PRIME_FD_TO_HANDLE */
-  write values -> in
-  REMOTE_INVOKE(handle = example, sc = SUM(1 in, 1 out), { in, out })
-  /* synchronous: returns once the DSP has replied */
-  read results from out
-
-  close(fd);                               /* releases the DSP process */
-
-There is no bind step and no job/fence: the invocation carries the SMMU
-address of each buffer it names, and the call is a synchronous remote
-procedure call. REMOTE_MMAP keeps a buffer mapped across calls when the
-DSP needs it longer than one invocation. Documentation/accel/qda/qda.rst
-has the same flow with the full argument structures.
-
-Changes in v5
-=============
-
-Process
-- Keep the change-id of v3 (20260817-qda-v2-78e2d1f10529) so that b4
-  diff and trailer tracking work from here on. v4 was posted with a new
-  one by mistake (Krzysztof).
-- Add code in its final form in the patch that introduces it, instead
-  of adding it and rewriting it a few patches later. Match data is
-  added together with its users, and comments that refer to later
-  patches are gone (Krzysztof, on 02, 03 and 16).
-- Use for_each_available_child_of_node() where the scoped variant was
-  not needed (Krzysztof).
-- QCOM_FASTRPC depends on DRM_ACCEL_QDA=n so that the two cannot both
-  be built as modules.
-
-UAPI
-- Define struct drm_qda_remote_attach with its final layout in the
-  patch that adds it, instead of growing it mid-series (Arnd).
-- DRM_IOCTL_QDA_QUERY: each query type's payload is a member of a
-  fixed-size union documented in the header, bytes the type does not
-  use must be zero, and a reserved member fixes the struct size. See
-  "Open items" for the single-ioctl question (Arnd).
-- DRM_IOCTL_QDA_REMOTE_MMAP returns a mapping handle and
-  DRM_IOCTL_QDA_REMOTE_MUNMAP takes it, so the driver does not trust
-  user space to describe a mapping it already knows. A mapping holds a
-  reference on the buffer it maps.
-- An invocation on the reserved init handle is rejected with -EPERM, on
-  both the accel UAPI and the shim. Without that, an unprivileged
-  client could send a root PD attach without going through
-  REMOTE_SESSION_ATTACH and its CAP_SYS_ADMIN check.
-- REMOTE_SESSION_CREATE rejects process attributes outside the
-  unprivileged set unless the caller has CAP_SYS_ADMIN, instead of
-  forwarding them to the DSP.
-
-Lifetime and robustness, from an internal security review reported on
-the v4 thread:
-- The DSP-crash flush no longer drops a reference it does not own: it
-  and the response handler each claim the response reference, and only
-  the winner completes the waiter (13).
-- A GEM object holds a reference on its context bank and that bank's
-  device, so freeing a buffer after the channel or the session is gone
-  no longer uses freed memory (04, 06).
-- Context banks get of_dma_configure() so that a missing SMMU defers
-  the probe instead of leaving a bank without its IOMMU domain; a bank
-  that fails otherwise is dropped and the channel comes up with the
-  rest (03).
-- DMA-handle arguments are bounds-checked like buffer arguments, and an
-  argument without a buffer no longer carries an address to the DSP
-  (12).
-- Shim MEM_MAP no longer publishes a mapping before the DSP has made
-  it, which closed a use-after-free against a concurrent MEM_UNMAP (19).
-- Teardown waits for releasing a process and removing a mapping
-  uninterruptibly, bounded by a timeout, since the memory behind them is
-  released as soon as the request returns.
-
-New
-- 26: let the ADSP share its last context bank between up to five
-  sessions. It has too few banks for the FastRPC daemons plus
-  applications; every other domain and bank stays exclusive.
-
-Documentation
-- "devicetree" spelling and an ambiguous "they" (Daniel).
-- New "Lifetime and Teardown" section stating what a buffer pins, when
-  a context bank is freed, what runs under drm_dev_enter() and the
-  unplug order.
-- The usage example now lists every ioctl a client issues, including
-  how the shared object is loaded (Tomeu).
-
-Open items
-==========
-
-- "label" (Krzysztof, on v4 21/25). QDA still reads the DSP domain from
-  "label", like fastrpc.c. "label" is a required property of
-  qcom,fastrpc.yaml and is restricted to an enum there (adsp, adsp1,
-  mdsp, sdsp, cdsp, cdsp1, ...), so the values are documented binding
-  ABI rather than free-form names, and they are also what existing user
-  space relies on to find /dev/fastrpc-<label>. The value is
-  interpreted in exactly one place, qda_rpmsg_resolve_domain() in patch
-  02, and per-domain behaviour hangs off the resulting enum. If you
-  would still rather have the domain come from somewhere else (for
-  example the compatible), please say what you would accept there; I
-  did not want to invent a new property without agreement.
-
-- One query ioctl vs. one ioctl per property (Arnd, on v4 23/25). I
-  kept a single selector-based DRM_IOCTL_QDA_QUERY and SET_OPTION, as
-  in DRM_IOCTL_AMDGPU_INFO, DRM_IOCTL_AMDXDNA_GET_INFO and
-  DRM_IOCTL_IVPU_GET_PARAM, with the payload of each selector documented
-  and a fixed struct size. Happy to split them if you still prefer that.
-
-- 64-bit offset/length in the MEM_MAP request (Konrad, on v4 17/25).
-  The UAPI offset and size are 64-bit. The wire message to the DSP keeps
-  32-bit offset and data_len because that layout is defined by the DSP
-  firmware and shared with fastrpc.c; an offset above S32_MAX is
-  rejected before the message is built, and data_len is set by the
-  driver, not by user space.
-
-Testing
-=======
-
-Tested on platforms with fastrpc_test from the open-source FastRPC
-user-space library, built with the open-source QAIC IDL compiler, both
-through the accel UAPI and, unmodified, through qda_fastrpc_shim:
-
-  fastrpc_test -d 3 -U 1 -t linux -a v68
-
-User space
-==========
-
-- FastRPC library: https://github.com/qualcomm/fastrpc
-  (accel support: https://github.com/qualcomm/fastrpc/tree/accel/staging)
-- QAIC compiler:   https://github.com/qualcomm/QAIC
-
-Patch organisation
-==================
-
-01      Documentation and MAINTAINERS
-02      Driver skeleton and RPMsg binding; QCOM_FASTRPC depends on QDA=n
-03-04   Context-bank devices and per-session assignment
-05      UAPI header and DSP name query
-06-07   GEM buffer allocation and DMA-BUF import
-08-09   Legacy ops table, auxiliary device and shim skeleton
-10-14   Invocation: contexts, RPMsg send and receive, argument packing,
-        invoke ioctl, invoke through the shim
-15-16   DSP process creation and release, and through the shim
-17-19   Remote mmap and munmap, and map/unmap through the shim
-20-22   Root/Sensors PD attach, Audio PD attach with remote heap, and
-        attach through the shim
-23-24   DSP capability query, and through the shim
-25      Poll mode for invocation completion (accel UAPI and shim)
-26      ADSP context-bank sharing
-
-Previous versions
-=================
-
-v4: https://lore.kernel.org/all/20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com/
-v3 (posted as "v2"): https://lore.kernel.org/all/20260817-qda-v2-v2-0-69a02e9090d4@oss.qualcomm.com/
-v2 (posted as "v1"): https://lore.kernel.org/all/20260519-qda-series-v1-0-b2d984c297f8@oss.qualcomm.com/
-v1 (RFC):            https://lore.kernel.org/dri-devel/20260224-qda-firstpost-v1-0-fe46a9c1a046@oss.qualcomm.com/
-
-v4 used a different change-id, so b4 diff against v4 needs the v4
-message-id given explicitly; from v5 on the change-id is stable.
+The document also points to the open source user space, the FastRPC
+library and the QAIC compiler, used to exercise the driver.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
-Ekansh Gupta (26):
-      accel/qda: Add QDA driver documentation
-      accel/qda: Add initial QDA DRM accelerator driver
-      accel/qda: Add compute context bank devices
-      accel/qda: Assign a context bank to each session
-      accel/qda: Add UAPI header and DSP query ioctl
-      accel/qda: Add buffer allocation for the DSP
-      accel/qda: Add DMA-BUF import
-      accel/qda: Add legacy ops base and auxiliary device
-      accel/qda: Add legacy FastRPC shim skeleton
-      accel/qda: Add FastRPC invocation contexts
-      accel/qda: Add RPMsg send and response dispatch
-      accel/qda: Add invocation argument validation and packing
-      accel/qda: Add the invocation ioctl and teardown on unplug
-      accel/qda: Add invocation through the legacy FastRPC shim
-      accel/qda: Add DSP process creation and release
-      accel/qda: Add DSP process creation and release to the legacy shim
-      accel/qda: Add remote memory mapping to the DSP address space
-      accel/qda: Add remote memory unmapping from the DSP address space
-      accel/qda: Add remote memory map and unmap to the legacy shim
-      accel/qda: Add remote attach to root and sensors protection domains
-      accel/qda: Add Audio protection domain attach and its remote heap
-      accel/qda: Add remote session attach to the legacy shim
-      accel/qda: Add DSP capability query
-      accel/qda: Add legacy shim support for DSP capability query
-      accel/qda: Add poll mode for invocation completion
-      accel/qda: Let the ADSP share a context bank between sessions
+ Documentation/accel/index.rst     |   1 +
+ Documentation/accel/qda/index.rst |  13 ++
+ Documentation/accel/qda/qda.rst   | 399 ++++++++++++++++++++++++++++++++++++++
+ MAINTAINERS                       |   9 +
+ 4 files changed, 422 insertions(+)
 
- Documentation/accel/index.rst          |    1 +
- Documentation/accel/qda/index.rst      |   13 +
- Documentation/accel/qda/qda.rst        |  399 ++++++++
- MAINTAINERS                            |   11 +
- drivers/accel/Kconfig                  |    1 +
- drivers/accel/Makefile                 |    3 +-
- drivers/accel/qda/Kconfig              |   45 +
- drivers/accel/qda/Makefile             |   21 +
- drivers/accel/qda/qda_cb.c             |  206 ++++
- drivers/accel/qda/qda_cb.h             |   29 +
- drivers/accel/qda/qda_drv.c            |  345 +++++++
- drivers/accel/qda/qda_drv.h            |  261 +++++
- drivers/accel/qda/qda_fastrpc.c        | 1646 ++++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_fastrpc.h        |  487 ++++++++++
- drivers/accel/qda/qda_fastrpc_shim.c   |  804 ++++++++++++++++
- drivers/accel/qda/qda_gem.c            |  173 ++++
- drivers/accel/qda/qda_gem.h            |   61 ++
- drivers/accel/qda/qda_ioctl.c          |  664 +++++++++++++
- drivers/accel/qda/qda_ioctl.h          |   33 +
- drivers/accel/qda/qda_legacy_ops.c     |  216 +++++
- drivers/accel/qda/qda_legacy_ops.h     |   84 ++
- drivers/accel/qda/qda_memory_dma.c     |  109 +++
- drivers/accel/qda/qda_memory_dma.h     |   24 +
- drivers/accel/qda/qda_memory_manager.c |  309 ++++++
- drivers/accel/qda/qda_memory_manager.h |  107 +++
- drivers/accel/qda/qda_prime.c          |  222 +++++
- drivers/accel/qda/qda_prime.h          |   29 +
- drivers/accel/qda/qda_rpmsg.c          |  374 ++++++++
- drivers/accel/qda/qda_rpmsg.h          |   26 +
- drivers/accel/qda/qda_soc.c            |   63 ++
- drivers/accel/qda/qda_soc.h            |   49 +
- drivers/misc/Kconfig                   |    1 +
- include/uapi/drm/qda_accel.h           |  343 +++++++
- 33 files changed, 7158 insertions(+), 1 deletion(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20260817-qda-v2-78e2d1f10529
+diff --git a/Documentation/accel/index.rst b/Documentation/accel/index.rst
+index cbc7d4c3876a..5901ea7f784c 100644
+--- a/Documentation/accel/index.rst
++++ b/Documentation/accel/index.rst
+@@ -10,4 +10,5 @@ Compute Accelerators
+    introduction
+    amdxdna/index
+    qaic/index
++   qda/index
+    rocket/index
+diff --git a/Documentation/accel/qda/index.rst b/Documentation/accel/qda/index.rst
+new file mode 100644
+index 000000000000..013400cf9c25
+--- /dev/null
++++ b/Documentation/accel/qda/index.rst
+@@ -0,0 +1,13 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++==================================
++accel/qda Qualcomm DSP Accelerator
++==================================
++
++The QDA driver provides a DRM accel based interface for Qualcomm DSP offload.
++It uses the FastRPC protocol and integrates with DRM and GEM infrastructure
++for device and buffer management.
++
++.. toctree::
++
++   qda
+diff --git a/Documentation/accel/qda/qda.rst b/Documentation/accel/qda/qda.rst
+new file mode 100644
+index 000000000000..649115442bcd
+--- /dev/null
++++ b/Documentation/accel/qda/qda.rst
+@@ -0,0 +1,399 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++=====================================
++Qualcomm DSP Accelerator (QDA) Driver
++=====================================
++
++Introduction
++============
++
++The QDA driver is a DRM accel driver for Qualcomm's Hexagon DSPs. It provides
++an interface for offloading workloads such as AI inference, computer vision,
++audio processing and sensor processing to the DSPs on Qualcomm SoCs. It
++speaks the FastRPC protocol to the DSP over RPMsg and uses the DRM GEM and
++PRIME infrastructure for buffer management.
++
++The driver binds to the devicetree nodes described by
++``Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml``.
++
++Relationship to the FastRPC Driver
++==================================
++
++Qualcomm SoCs currently offload DSP work through ``drivers/misc/fastrpc.c``,
++a misc character device driver that predates the DRM accel subsystem. QDA is
++intended to replace it.
++
++To keep existing user space working, the ``qda_fastrpc_shim`` module
++(``CONFIG_DRM_ACCEL_QDA_FASTRPC_SHIM``) registers the same
++``/dev/fastrpc-<dsp>`` (and, where applicable, ``/dev/fastrpc-<dsp>-secure``)
++device nodes and translates the legacy ioctls onto QDA sessions. The shim
++holds only the legacy ABI handling; the protocol, buffer and session logic
++all live in the QDA core.
++
++QDA and ``CONFIG_QCOM_FASTRPC`` bind the same devicetree nodes and create the
++same device nodes, so the two drivers are mutually exclusive: ``QCOM_FASTRPC``
++depends on ``DRM_ACCEL_QDA=n``. This Kconfig dependency is between the two
++*drivers*; it does not apply to the shim.
++
++With QDA and the shim built, a DSP domain therefore has both interfaces at
++once: one ``/dev/accel/accelN`` node and the legacy ``/dev/fastrpc-*``
++node or nodes. Both are backed by the same QDA core and the same DSP channel.
++A session is one open file. Sessions are never shared between the two
++interfaces, and a buffer or a DSP process created on one file is not
++reachable from another, whichever node it was opened from. Once the shim has
++reached parity with the legacy ABI, ``drivers/misc/fastrpc.c`` is to be
++removed.
++
++The shim keeps the legacy secure and non-secure node model. A DSP domain is
++secure unless its devicetree node has ``qcom,non-secure-domain``. ADSP, MDSP
++and SDSP get a single node, ``/dev/fastrpc-<dsp>`` or
++``/dev/fastrpc-<dsp>-secure`` according to the domain. CDSP and GDSP, which
++support unsigned protection domains, always get both nodes. On a secure
++domain, a client that opened the non-secure node may only create an unsigned
++protection domain, and only on a DSP that supports them. As in the legacy
++driver, access to either node is controlled by the node's file permissions.
++
++Architecture
++============
++
++The QDA driver consists of the following blocks:
++
++1.  **Core driver** (``qda_drv``): device registration, per-open session
++    state and DRM accel integration.
++2.  **Transport** (``qda_rpmsg``): binds to the DSP's RPMsg channel and sends
++    and receives FastRPC messages.
++3.  **SoC data** (``qda_soc``): per-SoC parameters such as the position of
++    the stream ID in a DSP address and the supported DMA address width.
++4.  **Context banks** (``qda_cb``): a platform device for each
++    ``qcom,fastrpc-compute-cb`` child node of the DSP's devicetree node.
++    Each such device owns one SMMU context bank and is the device that
++    buffers are allocated from. No driver binds to it: the driver sets its
++    DMA configuration up itself, which is what gives it its IOMMU domain. A
++    context bank whose SMMU has not probed yet defers the channel probe; one
++    that cannot be configured at all is dropped, and the channel comes up
++    with the remaining banks. The context bank devices are created before
++    the accel device is registered and destroyed after it is unplugged, so
++    user space can never reach a context bank that does not exist.
++5.  **Memory manager** (``qda_memory_manager``, ``qda_memory_dma``): tracks
++    the context banks and allocates DMA-coherent memory from the one
++    assigned to a session.
++6.  **GEM** (``qda_gem``, ``qda_prime``): GEM buffer objects, mmap and PRIME
++    import.
++7.  **FastRPC core** (``qda_fastrpc``): argument marshalling, invocation
++    contexts and the DSP process management calls.
++8.  **Legacy interface** (``qda_legacy_ops``, ``qda_fastrpc_shim``): the
++    compatibility layer described above. The shim is a separate module, so
++    the entry points it may call are collected in one exported table rather
++    than reached individually; that way the driver does not depend on the
++    shim, and neither has to reimplement what the other does.
++
++Memory Management
++=================
++
++Buffers are GEM objects backed by DMA-coherent memory allocated through the
++session's context bank device, so their DMA address is an address in that
++context bank's SMMU address space.
++
++A session is one open file: either an ``/dev/accel/accel*`` file or, with
++the shim, a ``/dev/fastrpc-*`` one. It is assigned one context bank on its
++first buffer allocation or import. If no context bank can take it, the
++operation fails with ``-EBUSY``.
++
++A context bank is exclusive to one session, so one session cannot reach
++another's buffers through an address the DSP accepts. The ADSP is the one
++exception: it has too few context banks to give every process one, and the
++FastRPC daemons hold a session each, so its last context bank serves up to
++five sessions rather than refuse them. Those sessions share that bank's SMMU
++address space, and the DSP sees them under the same stream ID, so they are
++not isolated from each other. A bank that may be shared is only used once
++every exclusive bank is taken, so sessions are kept apart for as long as
++there is a bank to keep them apart in.
++
++Buffer arguments to every ioctl are identified by a GEM handle together with
++an offset and a length within that buffer. No ioctl takes a user pointer to
++buffer contents or a DMA-BUF file descriptor. To use a buffer from another
++driver, user space imports its DMA-BUF with ``DRM_IOCTL_PRIME_FD_TO_HANDLE``
++first. Imported buffers must be contiguous in the context bank's address
++space, because the DSP is given a single base address per buffer; other
++imports are rejected.
++
++Every offset and length is checked against the size of the named buffer, and
++an argument that has no buffer never carries an address to the DSP.
++
++The DSP manages its own virtual address space. The AP side only maps buffers
++into the SMMU context bank through the DMA API, so QDA does not use
++``drm_gpuvm``.
++
++Lifetime and Teardown
++=====================
++
++The DSP channel can disappear at any time, and buffers can outlive the file
++they were allocated from, so the driver follows one set of rules:
++
++* A GEM object holds a reference on the context bank it was allocated from,
++  and on that context bank's device. A context bank is returned to the free
++  pool only once the last buffer allocated or imported from it is gone, even
++  if the session that owned it has already been closed. This is the normal
++  case on process exit, where file descriptors are closed in ascending order
++  and the device node is closed before the DMA-BUFs taken from it.
++* A DSP mapping made with ``DRM_IOCTL_QDA_REMOTE_MMAP`` holds a reference on
++  the buffer it maps, so the buffer cannot be freed while the DSP still has
++  it mapped. Closing the GEM handle while a mapping exists is allowed; the
++  memory is released when the mapping is removed, at the latest when the
++  file is closed.
++* Closing the file releases the DSP process, and the DSP drops every mapping
++  it held for that process, so the mappings a session still has are not
++  taken down one by one first: the DSP refuses an unmap issued for a process
++  that is going away, and releasing the buffer after such a refusal would
++  leave the DSP using memory that has been freed. The buffers are released
++  once the process has gone.
++* A request that takes DSP-side state down - releasing a process, removing a
++  mapping - is waited for uninterruptibly, because the memory behind it is
++  released as soon as the request returns and the close of a killed client
++  runs with a fatal signal already pending. That wait is bounded by a
++  timeout, so a DSP that never answers cannot hang the exiting task.
++* Everything the driver needs for the lifetime of the accel device, the
++  memory manager and its locks included, shares the ``drm_device``
++  lifetime rather than the lifetime of the RPMsg binding.
++* An ioctl runs inside a ``drm_dev_enter()`` section while it touches device
++  resources, but not while it waits for the DSP, so an unplug is never
++  stalled behind a DSP round trip. A wait that is interrupted by an unplug
++  fails with ``-EPIPE``.
++* On RPMsg removal the driver unplugs the accel device first, so no new
++  ioctl can start, then fails the invocations that are still outstanding,
++  then flushes the work that completes them, then releases the context banks
++  and finally the memory manager. Nothing is freed while an ioctl can still
++  reach it.
++
++User-Space API
++==============
++
++The driver exposes the following ioctls, defined in
++``include/uapi/drm/qda_accel.h``. Every argument structure has a fixed size,
++and fields that the selected operation does not use must be zero. The driver
++rejects a non-zero value in an unused field, and an unknown selector, with
++``-EINVAL``, so user space can rely on an error rather than on silently
++ignored input when it runs on an older kernel.
++
++``DRM_IOCTL_QDA_QUERY``
++    Query a property of the DSP selected by ``query_type``. The payload of
++    each query type is a member of a fixed-size union, documented in the
++    UAPI header together with the fields that type uses, so adding a query
++    type never changes the size or layout of the structure.
++
++    ``QDA_QUERY_DSP_NAME`` returns the domain name (for example ``cdsp``),
++    which is how user space picks the right ``/dev/accel/accel*`` node.
++    ``QDA_QUERY_DSP_CAPABILITIES`` returns the value of the DSP capability
++    selected by ``attribute_id``. Capabilities are cached per device after
++    the first successful query and the cache is dropped when the DSP
++    restarts.
++
++``DRM_IOCTL_QDA_GEM_CREATE``
++    Allocate a GEM buffer object and return its handle.
++
++``DRM_IOCTL_QDA_GEM_MMAP_OFFSET``
++    Return the offset to pass to ``mmap()`` on the accel file descriptor to
++    map a GEM buffer object. Imported buffers cannot be mapped this way.
++
++``DRM_IOCTL_QDA_REMOTE_SESSION_CREATE``
++    Create a user process on the DSP from an ELF image given as a GEM handle.
++    The kernel does not parse, relocate or execute the image; it hands it to
++    the DSP, which enforces its own signing policy.
++
++    As in the legacy driver, the right to create a signed process comes from
++    the permissions of the device node that was opened, not from a
++    capability. The accel node corresponds to the legacy secure node: a
++    client that can open ``/dev/accel/accel*`` may create a signed or an
++    unsigned process, so distributions should give it the same permissions
++    they give ``/dev/fastrpc-<dsp>-secure``. Clients that should be limited
++    to unsigned processes use the shim's non-secure node.
++
++``DRM_IOCTL_QDA_REMOTE_MMAP`` / ``DRM_IOCTL_QDA_REMOTE_MUNMAP``
++    Create or remove a persistent mapping of a buffer in the DSP's address
++    space. ``request`` selects between mapping a whole buffer, optionally at
++    a hinted address (``QDA_REQUEST_MMAP``), and mapping a region with SMMU
++    attributes (``QDA_REQUEST_MEM_MAP``).
++
++    ``DRM_IOCTL_QDA_REMOTE_MMAP`` returns a mapping handle. The unmap takes
++    that handle, not an address and a length, so the driver does not have to
++    trust user space to describe a mapping it already knows about.
++
++    A mapping holds a reference on the buffer it maps, so the GEM handle may
++    be closed while the mapping exists. Mappings that are still present when
++    the file is closed are dropped by the DSP when it releases the session's
++    process, and their buffers are released after that.
++
++``DRM_IOCTL_QDA_REMOTE_INVOKE``
++    Call a method on the DSP. This is the main execution primitive.
++
++    The scalars value ``sc`` selects the method and describes the arguments:
++    bits 28..24 are the method index, bits 23..16 the number of input
++    buffers, bits 15..8 the number of output buffers, bits 7..4 the number
++    of input handles and bits 3..0 the number of output handles. ``args``
++    points to an array with one entry per argument, in that order, each
++    naming a buffer by GEM handle together with an offset and a length
++    within it.
++
++    The handles must stay open for the duration of the call. Buffers are
++    given to the DSP by their SMMU addresses, so they do not need a prior
++    ``REMOTE_MMAP``; use ``REMOTE_MMAP`` for buffers the DSP keeps using
++    across calls.
++
++    The call is synchronous. The ioctl returns once the DSP has replied,
++    with the DSP's own status translated to an errno, so there is no
++    submit-and-fence step: unlike the other accel drivers this UAPI has no
++    job, queue or syncobj objects.
++
++    Remote handle 1 is reserved for the process and protection domain
++    management calls the kernel issues itself. An invocation on it from user
++    space is rejected with ``-EPERM``.
++
++``DRM_IOCTL_QDA_REMOTE_SESSION_ATTACH``
++    Attach the session to an existing protection domain instead of creating
++    a user process: ``QDA_ATTACH_ROOT_PD``, ``QDA_ATTACH_AUDIO_PD`` or
++    ``QDA_ATTACH_SENSORS_PD``. These domains have no node-permission
++    equivalent on a single accel node, so an attach requires
++    ``CAP_SYS_ADMIN``. It fails with ``-EBUSY`` if a process has already been
++    created on the session, and a create on a session that has attached
++    fails the same way. The first Audio PD attach on a device additionally
++    hands the DSP the remote heap reserved for it in the devicetree; later
++    attaches reuse it.
++
++``DRM_IOCTL_QDA_SET_OPTION``
++    Set a session option. ``QDA_SET_OPTION_POLL_MODE`` switches a dynamic
++    invocation in a user PD between waiting for an interrupt-based reply and
++    polling shared memory for completion, trading CPU cycles for lower
++    round-trip latency. Rejected with ``-EOPNOTSUPP`` on DSPs that do not
++    support polling, and silently falls back to waiting for an invocation
++    whose payload the DSP cannot write the completion flag into.
++
++Usage Example
++=============
++
++The kernel never takes machine code. A compute kernel is a function in a
++shared object built for the DSP and loaded *by the DSP*; QDA carries only the
++request to load it and the requests to call into it. Every step below is a
++call the client makes itself - the driver issues nothing on a client's behalf
++except the process create and release.
++
++Assume a compiled ``libexample_skel.so`` providing ``example_sum(in, out)``,
++which reads one buffer and writes another.
++
++1.  **Pick the node.** Open each ``/dev/accel/accel*`` in turn and issue
++    ``DRM_IOCTL_QDA_QUERY`` with ``QDA_QUERY_DSP_NAME``; keep the one whose
++    name is the wanted domain, for example ``cdsp``::
++
++        fd = open("/dev/accel/accel0", O_RDWR);
++        q = { .query_type = QDA_QUERY_DSP_NAME };
++        ioctl(fd, DRM_IOCTL_QDA_QUERY, &q);     /* q.dsp_name == "cdsp" */
++
++2.  **Create the DSP process.** The DSP's process loader needs its own ELF
++    image, a separate artefact from the compute kernel. Put it in a buffer
++    and hand the handle over::
++
++        c = { .size = elf_size };
++        ioctl(fd, DRM_IOCTL_QDA_GEM_CREATE, &c);
++        o = { .handle = c.handle };
++        ioctl(fd, DRM_IOCTL_QDA_GEM_MMAP_OFFSET, &o);
++        p = mmap(NULL, elf_size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, o.offset);
++        memcpy(p, elf_image, elf_size);
++
++        init = { .filehandle = c.handle, .filelen = elf_size };
++        ioctl(fd, DRM_IOCTL_QDA_REMOTE_SESSION_CREATE, &init);
++
++    The kernel does not parse, relocate or execute the image; the DSP does,
++    and applies its own signing policy to it.
++
++3.  **Load the shared object.** This is where the compute kernel arrives on
++    the DSP, and it happens through ``DRM_IOCTL_QDA_REMOTE_INVOKE`` like any
++    other call - there is no dedicated ioctl for it. Remote handle 0 is the
++    DSP's loader interface; invoking its open method with the name of the
++    shared object returns a remote handle for that object, which later
++    invocations use::
++
++        /* name in an input buffer, returned handle in an output buffer */
++        args[0] = { .handle = name_bo,   .offset = 0, .length = strlen(name) + 1 };
++        args[1] = { .handle = handle_bo, .offset = 0, .length = sizeof(__u32) };
++        inv = { .handle = 0, .sc = SC(OPEN, 1, 1, 0, 0), .args = args };
++        ioctl(fd, DRM_IOCTL_QDA_REMOTE_INVOKE, &inv);
++        example_handle = *(__u32 *)handle_bo_map;
++
++    The DSP resolves and loads ``libexample_skel.so`` itself, from its own
++    search path or from a file the client has mapped for it with
++    ``DRM_IOCTL_QDA_REMOTE_MMAP``. The kernel sees only the name.
++
++4.  **Allocate the argument buffers.** Each is a GEM object, created as in
++    step 2 or imported from another driver with
++    ``DRM_IOCTL_PRIME_FD_TO_HANDLE``. There is no bind step: a buffer is
++    reachable by the DSP for the duration of an invocation that names it,
++    because the invocation carries its SMMU address.
++
++5.  **Call the compute kernel.** One ``args`` entry per argument, in the
++    order the scalars word describes, each naming a buffer by handle with an
++    offset and a length inside it::
++
++        args[0] = { .handle = in_bo,  .offset = 0, .length = n * sizeof(int) };
++        args[1] = { .handle = out_bo, .offset = 0, .length = n * sizeof(int) };
++        inv = { .handle = example_handle,
++                .sc = SC(SUM, 1, 1, 0, 0),      /* 1 input, 1 output buffer */
++                .args = args };
++        ioctl(fd, DRM_IOCTL_QDA_REMOTE_INVOKE, &inv);
++
++    The ioctl returns when the DSP has replied, so there is nothing to wait
++    on afterwards: on return the output buffer holds the result and a client
++    that mapped it simply reads it. A DSP-side failure is returned as an
++    errno.
++
++6.  **Keep a buffer mapped, if it is reused.** A buffer the DSP uses across
++    many calls - a weight blob, or the shared object file itself - is mapped
++    once with ``DRM_IOCTL_QDA_REMOTE_MMAP`` and removed with
++    ``DRM_IOCTL_QDA_REMOTE_MUNMAP`` and the handle that returned.
++
++7.  **Clean up.** Closing ``fd`` releases the DSP process, which makes the DSP
++    drop any mapping still present, and frees the session's buffers and its
++    context bank. ``DRM_IOCTL_QDA_REMOTE_SESSION_RELEASE`` does the process
++    part on its own.
++
++Steps 3 and 5 are the same ioctl with a different remote handle, which is the
++whole of the execution model: an invocation is a synchronous remote procedure
++call rather than a submission.
++
++DSP Restart
++===========
++
++When the DSP's RPMsg channel goes away, for example because the remote
++processor is stopped or crashes, invocations still waiting for a reply fail
++with ``-EPIPE`` and later ioctls fail with ``-ENODEV``. The DSP comes back
++as a new accel device, possibly with a different minor number, so user space
++has to close the file descriptor and repeat discovery. Cached DSP
++capabilities are dropped with the device, so a query on the new device
++reaches the DSP again.
++
++Debugging
++=========
++
++The driver's debug messages use the DRM driver debug category. Enable them
++with:
++
++.. code-block:: bash
++
++    echo 0x2 > /sys/module/drm/parameters/debug
++
++or, where ``drm`` is built in, with ``drm.debug=0x2`` on the kernel command
++line.
++
++Testing
++=======
++
++The driver is exercised with the ``fastrpc_test`` utility from the
++open-source FastRPC user-space library, built with the open-source QAIC IDL
++compiler:
++
++* FastRPC library: https://github.com/qualcomm/fastrpc
++* QAIC compiler: https://github.com/qualcomm/QAIC
++
++For example, to run the tests on the CDSP with an unsigned process domain:
++
++.. code-block:: bash
++
++    fastrpc_test -d 3 -U 1 -t linux -a v68
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..16b8b12ba3f4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23502,6 +23502,15 @@ S:	Supported
+ F:	Documentation/devicetree/bindings/crypto/qcom-qce.yaml
+ F:	drivers/crypto/qce/
+ 
++QUALCOMM DSP ACCELERATOR (QDA) DRIVER
++M:	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
++M:	Srinivas Kandagatla <srini@kernel.org>
++L:	linux-arm-msm@vger.kernel.org
++L:	dri-devel@lists.freedesktop.org
++S:	Supported
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	Documentation/accel/qda/
++
+ QUALCOMM EMAC GIGABIT ETHERNET DRIVER
+ M:	Timur Tabi <timur@kernel.org>
+ L:	netdev@vger.kernel.org
 
-Best regards,
---  
-Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+-- 
+2.34.1
 
