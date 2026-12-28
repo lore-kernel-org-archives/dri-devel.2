@@ -2,45 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5556606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F53606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 12:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTUxVjo4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=shM5YryQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B6E910E509;
-	Mon, 28 Dec 2026 11:45:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6FE0710E509
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:45:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 41B7D43B70;
- Mon, 28 Dec 2026 11:45:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E45691F000D9;
- Mon, 28 Dec 2026 11:45:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798458333;
- bh=AEn3SNfqSdmo7AM5YsYFhz+46O/9Z1n/VxUkyp9Pbqg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZTUxVjo4QKJ8EykAkSkDrjju5LXBdyr7wtKvA8yvTeTiOI6axI5C5Lb+bkPbdsyQr
- cnyL9wIswvTkL2rxfmWz3LJe6N6IMBNBh13nmNXAUge7IyA65F6k2pvAxh+wEO1BVl
- fWiq94R70l0qRGiQxo5AthpmUNc6m9a7HRf+DG/Uu4w25dkb6j1UwFQHLGWCDQid5W
- rGofsv/cbDJvlm71aPeFwvSqh1wOsnTq50udv7G6BmsGIOEhGV4pugbs5DdWl3vs2n
- OyKoynlnl6xR+dZpxRLyny3fXuEN+1pMzPwuQpP1siOl4i1DrWpmTulz/iIF6ZmN7S
- bIhM8ZsXFNBjA==
-Message-ID: <sashiko-outbox-290331@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
-To: "Andreas Kemnade" <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
- <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6A0EC10E1FD;
+	Mon, 28 Dec 2026 12:36:34 +0000 (UTC)
+Received: from mail-lr2-f11.google.com (mail-lr2-f11.google.com
+ [74.125.230.75])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FDC610E339
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 12:36:28 +0000 (UTC)
+Received: by mail-lr2-f11.google.com with SMTP id
+ 38308e7fff4ca-3bd32b6aee5so37060891fa.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 04:36:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798461386; cv=none;
+ d=google.com; s=arc-20260327;
+ b=bL5x0d5S3mwFF9AvKSJRKGEEpvL8kHc9iCUOHQRr9MNGwJrG7f8p8YZyx6fi3n8lvq
+ rdC/D0X2HV93XgF/E/aAnOIj6MZEU0cGPu4yT0rP34j9WbOH64R7nTiYIQ8IGhyw8smp
+ 1P0tB2GVXvLWko50s6WI3Y9VeU/2dRE1+6p4g3+hIi9y3nmgFkUp8Lm/pB1TxqWnd/Qn
+ Q30MQoaqbTffayvouZPnd6R6v3mdjZql61VOiDpDXHuBqwElR/H5q8hzvrEQUPDUdRwO
+ urPqm374xXzDcti1tvUAKcU9+WfPMucW3BdUJUJLToa9Ue92XNz0oPA5LU1WfSgVs62C
+ H9og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=NzaWvFtW6N5/8Hq2VQnFPlkpjGX62K8Fq35/jjGFapc=;
+ fh=Yke8PsTJww0oGCwTfhtypefL8I5IBh/3bXslIAYNzg8=;
+ b=kmxMdVsTzAcPfCHZ0C7CORX7sRjRT/LLQV1O4oVGeyzKR3W6PGiHfr1gLgrUJJDsOl
+ bE3k2XV5R0j/eMF91RxD4MmMH6SBcTNXieuCKKLtEpvTpzFdYEUV/GFynaS7gKCluxEi
+ +3I9f81+T9XHquekdhLl+5Y3gzUqW9glg6y6g6nd0V+l/MhpqUaZPRP/Xz3jTFudEW6D
+ rkvedXgOQF4s3pqYYp26bUFxE41ee+1UDHzt63stMCsVai8INYG6x4YBt7TM1hglXBCP
+ HhBUe06b9R37+2fKaK1IXLomf6YIKkbZJ8HWS62Zux91IhUYinaUasyteSbFrDvdyVcW
+ G/Sg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798461386; x=1799066186; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=NzaWvFtW6N5/8Hq2VQnFPlkpjGX62K8Fq35/jjGFapc=;
+ b=shM5YryQKN5HeTTOi83Bi94DCyy6L/unSaw+c+utEEs1KsYmGDnv8NxImv7aMkgWKs
+ 5+Vl1/wfUD9/P95j5l6VEg52wjxrOy48irz1BgEuam/jIO/QZEtfucFpt6XemHo32qMt
+ +6ZYtNEiKNSUKGzSSQXfwfF8NnEhn13Qr4R+dscUwtbs5vQpXXjxyhqfe8WeUIxiUXV5
+ 7IGKZJ5o3gKE4etXRGPg+KoBTPGDuOdohMzEOIe1Nap5KYRCSp+NV9Komi3e3k/CZ0gM
+ u3d+p8nIm3eZPjfmPI7GcKoB+6+tEcOvfUjs/NUQpo6x/HzuFZhIlGuNbyZJRv7fmxHJ
+ bMCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798461386; x=1799066186;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=NzaWvFtW6N5/8Hq2VQnFPlkpjGX62K8Fq35/jjGFapc=;
+ b=rXZ708ffs8fMI1D+pd+RZRTSujUORZ6JNmt+7pG/hW0Ak9K/xwuSVj5E6qLLUxNaS4
+ wOun5KJywbgUTJLXAwkm2csTaACgV4XxjgbwvuIFHt1Ew0haTpEGAvZYIfg2VI9gEhMz
+ 5foOqReJS+US7PGQiPZFGb5V2zEMPujKzh7MfO9RvJAN/p/ZElg9TKCF6fG8Nzin8WTL
+ 9fM4sdJ5+zvK2CJJLh6poH/vYA810PfWu0RtqcwT4xVFxErmWo4D7hdTOxcXDiMxTnyQ
+ zmluQZSSTvFIC37gfg1E29ENkvuctPHo7b3LynpkL86k6qBsb//BI3uOlOOA/8SeZ5X+
+ lwxQ==
+X-Gm-Message-State: AB4q+uHU/M5gRtgHm1ZesI11bmzdbaVCwuUjLNk6vbFe8W5kbTZE31d5
+ SObCMFLGgFU5OgtCHcY95NDQ0NLT6NexDM+QlnTYmrylzYY0UPsmNGNvOwlkFGYiyXZ+JGyMMyH
+ XbONoIUxoKTNzspCbTFYHSpmDaHhAwx0=
+X-Gm-Gg: AZFdTZdA8P4fP//9aGZhhslZxa/xbu7XfdsLb8iRLdNejMG3t9E2Kkth0Q4F0R64bPs
+ Hd6Am/Un4CpAI0N7dkyPgQlvgAtda6GvUV/xlXQXWVS++iTgVJj4AOvfg7k7euGP4y79c3/H2Zp
+ 3G8AKD/f9ZYQvtEs5vvHgeIUeKsS5BowxPSZxRc7ZjiO/UzCvR2mZ68kspR/+mB8SK/Q0xafQOP
+ mh/WA1r48O4YNICklQXjBSZQWSo7nSbl1rriC9S8ogFSpPrYv/Xqr4RLA80yrPvYPXo+sFjjAyN
+ 3qdRVSZng707ykTyVz2x5kaPkZFC/l9BA92TPjDWKZP0pSd9UFOBK6i21FH+iJKZCIDDKcNF902
+ Z/mC/40Jkz9Pu1OhgsitXEUnWbglv1i1CCC4SB4fDFjPLEq3uw12kyGSM/X8p1tQCi+TzFRXMCI
+ yyVnnToZQAl3ECMQ==
+X-Received: by 2002:a05:6512:1387:b0:5c3:17b2:e3a2 with SMTP id
+ 2adb3069b0e04-5c5a3d09715mr4347349e87.29.1798461385779; Mon, 28 Dec 2026
+ 04:36:25 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 28 Dec 2026 04:36:25 -0800
+From: Bingxian Yan <yanbingxian86@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:45:32 +0000
+Date: Mon, 28 Dec 2026 04:36:25 -0800
+X-Gm-Features: Aa3M54otuTMoj5HJyEH75IXuCUsrEoKzJiLWglf1tKRQqsQKbwabfa1rPz1ZTKg
+Message-ID: <CAKoTxXNSm6+SwgwocqY_sjKvHz_ygx2M0gaGtz=pOgX6Dw3uDw@mail.gmail.com>
+Subject: [PATCH] drm/hdlcd: use clipped framebuffer address
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,209 +95,42 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] ARM: dts: omap4-embt2ws: inverted GPIO_ACTIVE_LOW on tc358762
-  reset-gpios
-- [High] drm/bridge: tc358762: devm SPI teardown breaks modular panel
-  autoload
-- [Medium] ARM: dts: omap4-embt2ws: commit message contradicts clock and
-  reset-gpios diff
-- [Medium] ARM: dts: omap4-embt2ws: missing required vdd-supply on dsi1
-  and dsi2
-- [Medium] drm/bridge: tc358762: leak regulator/GPIO on error in
-  tc358762_pre_enable()
-- [Medium] drm/bridge: tc358762: bad SYSPLL3 read checks in
-  tc358762_pre_enable()
-- [Medium] drm/bridge: tc358762: NULL deref on devm_spi_alloc_host() in
-  tc358762_probe()
-- [Medium] drm/bridge: tc358762: OF node refcount leak of spi_node in
-  tc358762_probe()
-- [Medium] drm/bridge: tc358762: leaked spi_node OF reference in
-  tc358762_probe()
-- [Medium] drm/panel: bt200: uninitialized found_data in
-  get_nvmem_data()
-- [Medium] drm/panel: bt200: ignored devm_add_action_or_reset() UAF in
-  get_nvmem_data()
---
+drm_atomic_helper_check_plane_state() clips a plane that extends past the
+CRTC edge and stores the visible rectangle in state->src and state->dst.
+The driver uses the clipped destination height for the line count, but
+still computes the framebuffer base address from the unclipped source
+coordinates, so scanout starts at the wrong pixels when the plane is
+clipped.
 
-commit 02dc66873452ec2119c40dd1c7cabc4022948f2a
-Author: Andreas Kemnade <andreas@kemnade.info>
+Use drm_fb_dma_get_gem_clipped_addr() for the scanout address.
 
-ARM: dts: ti/omap: omap4-embt2ws: Add displays
+Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
+---
+ drivers/gpu/drm/arm/hdlcd_crtc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This commit enables the OMAP4 DSS and both DSI interfaces on the Epson
-Moverio BT-200, adding the two TC358762 DSI-to-DPI bridges, their
-reference clock, shared reset GPIO, and SPI-attached BT-200 display panels.
+diff --git a/drivers/gpu/drm/arm/hdlcd_crtc.c b/drivers/gpu/drm/arm/hdlcd_crtc.c
+index f288a9c7775d..dc380d00e40a 100644
+--- a/drivers/gpu/drm/arm/hdlcd_crtc.c
++++ b/drivers/gpu/drm/arm/hdlcd_crtc.c
+@@ -280,7 +280,7 @@ static void hdlcd_plane_atomic_update(struct
+drm_plane *plane,
+ 		return;
 
-> Specifying the
-> required clock needs some more thought to find a sane rate, so leave it
-> out for now. Also do not enable the shared reset line yet, to have some
-> more recovery chances in case of possible display initialisation problems.
+ 	dest_h = drm_rect_height(&new_plane_state->dst);
+-	scanout_start = drm_fb_dma_get_gem_addr(fb, new_plane_state, 0);
++	scanout_start = drm_fb_dma_get_gem_clipped_addr(fb, new_plane_state, 0);
 
-[Severity: Medium]
-Does the commit message still match the diff?
-
-The diff defines tc358762_refclk at 19.2 MHz, wires both clocks and
-reset-gpios =3D <&gpio1 15 GPIO_ACTIVE_LOW> into &dsi1/bridge@0 and
-&dsi2/bridge@0, and removes pin 15 from &gpio1/high-hog.
-
-> diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm=
-/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-> index 8137792dfdf41..ca9cf716be761 100644
-> --- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-> +++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-
-[ ... ]
-
-> @@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
->  	};
->  };
-> =20
-> +&dss {
-> +	status =3D "okay";
-> +};
-> +
-> +&dsi1 {
-> +	status =3D "okay";
-
-[Severity: Medium]
-Should &dsi1 and &dsi2 specify vdd-supply?
-
-Documentation/devicetree/bindings/display/ti/ti,omap4-dss.txt lists
-vdd-supply as required for ti,omap4-dsi, and neither omap4.dtsi nor
-omap4460.dtsi sets it.  Without it, omap_dsi_probe() falls back to a dummy
-regulator instead of managing the physical PMIC supply rail.
-
-> +	bridge@0 {
-> +		compatible =3D "toshiba,tc358762";
-> +		reg =3D <0>;
-> +		vddc-supply =3D <&unknown_reg>;
-> +		reset-gpios =3D <&gpio1 15 GPIO_ACTIVE_LOW>;
-
-[Severity: High]
-Is GPIO_ACTIVE_LOW inverted for reset-gpios on both &dsi1/bridge@0 and
-&dsi2/bridge@0?
-
-gpio1 pin 15 was previously hogged output-high to keep the bridges out of
-reset.  In drivers/gpu/drm/bridge/tc358762.c, tc358762_parse_dt() requests
-reset-gpios with GPIOD_OUT_LOW, tc358762_pre_enable() drives logical 1
-while the bridge is active, and tc358762_post_disable() drives logical 0.
-
-With GPIO_ACTIVE_LOW, tc358762_pre_enable() drives gpio1 pin 15 physically
-low, holding both TC358762 bridges in hardware reset whenever either
-display is enabled.  The other in-tree toshiba,tc358762 user specifies
-GPIO_ACTIVE_HIGH.
-
-> +		clocks =3D <&tc358762_refclk>;
-> +		dsi-lanes =3D <2>;
-
-[Severity: Medium]
-Can the 2-lane PLL error path in tc358762_pre_enable() leak ctx->regulator
-and leave ctx->reset_gpio asserted?
-
-Setting dsi-lanes =3D <2> exercises the 2-lane path added in commit
-"drm/bridge: tc358762: Basic support for 2 lanes".  tc358762_pre_enable()
-enables ctx->regulator and drives ctx->reset_gpio high before the
-dsi->lanes =3D=3D 2 block, whose early error returns skip setting
-ctx->pre_enabled =3D true.
-
-When the pipeline is later disabled, tc358762_post_disable() returns early
-on !ctx->pre_enabled without disabling the regulator or deasserting the
-shared reset GPIO.
-
-[Severity: Medium]
-Are the SYSPLL3 readback checks in tc358762_pre_enable() broken for 2-lane
-bridges?
-
-The first tc358762_read(ctx, SYSPLL3, &syspll) call ignores ret < 0,
-leaving the uninitialized stack variable syspll to be logged and compared
-against syspll_wanted on a read error.
-
-The verification read then checks if (ret || (syspll !=3D syspll_wanted)),
-but tc358762_read() returns mipi_dsi_generic_read()'s positive byte count
-on success, which treats any normal 4-byte read as a fatal PLL failure on
-DSI hosts that follow the mipi_dsi_generic_read() contract.
-
-[ ... ]
-
-> +		spi {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-
-[Severity: Medium]
-Can adding the spi child node trigger a NULL pointer dereference in
-tc358762_probe()?
-
-In the SPI host setup added by commit "drm/bridge: tc358762: add SPI master
-support to control panels", tc358762_probe() calls
-devm_spi_alloc_host(dev, 0) and passes ctx->spi directly to
-spi_controller_set_devdata() without checking for NULL, which also leaks
-the spi_node reference on failure.
-
-[Severity: Medium]
-Does tc358762_probe() leak the spi_node OF reference once
-devm_spi_register_controller() succeeds?
-
-of_get_child_by_name(dev->of_node, "spi") takes a reference on spi_node
-and assigns it to ctx->spi->dev.of_node, but of_node_put(spi_node) is only
-called if devm_spi_register_controller() fails.  Neither
-spi_unregister_controller(), spi_controller_release(), nor device_release()
-puts dev->of_node, so the reference leaks on driver unbind and on every
-later deferred probe.
-
-> +
-> +			display@0 {
-> +				compatible =3D "epson,panel-bt200";
-> +				reg =3D <0>;
-
-[Severity: High]
-Does placing display@0 under bridge@0/spi while bridge@0 port@1 depends on
-it break modular panel autoloading?
-
-tc358762_probe() registers the SPI controller with
-devm_spi_register_controller() (creating child display@0) and immediately
-calls tc358762_parse_dt() -> devm_drm_of_get_bridge().  If
-panel-epson-bt200.ko is not yet loaded, devm_drm_of_get_bridge() returns
--EPROBE_DEFER.
-
-That triggers devres cleanup -> spi_unregister_controller(), which
-immediately unregisters and deletes display@0 before udev can read its
-modalias to autoload panel-epson-bt200.ko, leaving both displays unprobed.
-
-> +				backlight =3D <&bl_right>;
-> +				nvmem-cells =3D <&panel_right_config>;
-
-[Severity: Medium]
-Is found_data uninitialized in get_nvmem_data() when an EEPROM cell is
-blank?
-
-Wiring up nvmem-cells exercises get_nvmem_data() in
-drivers/gpu/drm/panel/panel-epson-bt200.c (added in commit "drm: panel:
-Add panel for Epson Moverio BT200"), which declares bool found_data
-without initializing it to false.  If every byte in the cell is 0xff,
-if (!found_data) reads an uninitialized stack variable and can return the
-all-0xff buffer instead of NULL, causing init_lcd() to skip all panel
-initialization writes instead of using the hardcoded defaults.
-
-[Severity: Medium]
-Can get_nvmem_data() return a freed pointer to init_lcd()?
-
-get_nvmem_data() ignores the return value of
-devm_add_action_or_reset(dev, bt200_free_nvmem, data) and returns data
-unconditionally.  If devres registration fails, devm_add_action_or_reset()
-immediately frees data via bt200_free_nvmem(), causing a use-after-free
-when init_lcd() later reads ctx->nvmem_display_init.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
-ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D11
+ 	hdlcd = drm_to_hdlcd_priv(plane->dev);
+ 	hdlcd_write(hdlcd, HDLCD_REG_FB_LINE_LENGTH, fb->pitches[0]);
+-- 
+2.98.0
