@@ -2,26 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A644606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E2E606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K5FInBSb
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gUEc7Csy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48B8D10EB32;
-	Mon, 28 Dec 2026 08:25:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0126310E878;
+	Mon, 28 Dec 2026 08:25:46 +0000 (UTC)
+X-Greylist: delayed 443 seconds by postgrey-1.36 at gabe;
+ Mon, 28 Dec 2026 06:36:44 UTC
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8F2010ED0C;
- Mon, 28 Dec 2026 06:36:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D2E8910EA6F;
+ Mon, 28 Dec 2026 06:36:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sK
- BjMGCN81eI6meDikNp7TgttoHPZH0qoAC/UAzsHvc=; b=K5FInBSbVqhn9DFX5B
- jZuHWOPSpV62x0xSyENM3f90ige/01zxjqbOow49wu4JDtMpqkebLWEMUDtREWHN
- R3M0KlxPcpprUCJlYlPfrOtjkRvoYP+Zwm+ZIrRBVcdk+3z+sb4ZXVf5tNhtkXVV
- nm8ZPyijrO0PJ9ZApbjycM3No=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Y9
+ 3hbsjOoDN+M10I2ZHxJfYf/criJrKqpYNNTYEbcYE=; b=gUEc7CsyvvoCMOU2gZ
+ 4DIM3yYTAIwQohHJgalL2PjxC1jCrJt998WmeWSFDBsjbdaSlB+h16aNRnzfxc3r
+ gZ2cD5cnO4hapHLN2BukUhbpKuYV01PJFNn3MurXEx9yLcTyl42mG4r/5Zn+G/nO
+ BNFInJR/ZjyVR0PKWviebeHNc=
 Received: from localhost.localdomain (unknown [])
- by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id
- _____wDnP_6iATJrO1ogTA--.62501S2; 
- Mon, 28 Dec 2026 14:28:51 +0800 (CST)
+ by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id
+ _____wB3ZTfCATJr+GCASA--.45200S2; 
+ Mon, 28 Dec 2026 14:29:23 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
@@ -33,20 +35,22 @@ Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
  arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 11/13] drm/msm/dpu: count the pending frame before kicking it
- off
-Date: Mon, 28 Dec 2026 14:28:48 +0800
-Message-ID: <20261228062848.1644-1-riverzhou2000@163.com>
+Subject: [PATCH 13/13] drm/atomic-helper: hold modeset locks while resetting
+ modes during resume
+Date: Mon, 28 Dec 2026 14:29:19 +0800
+Message-ID: <20261228062919.1678-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <01-drm-msm-cover-20261228@163.com>
+References: <01-drm-msm-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnP_6iATJrO1ogTA--.62501S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DGw47ZFWkZw1UGr17KFg_yoW8Cr45pF
- W2qFn8JryUXr1SyasxJFn5AF45GwsYgFZrKrZ0k345Za4xZw4jkrsayF9xWryUZry7Aw43
- Wan7Crn09Fy0va7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wTQ1GsyAaTi4wAA3W
+X-CM-TRANSID: _____wB3ZTfCATJr+GCASA--.45200S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKrWUCF4fCrWUCF4UXr15twb_yoWDZwb_CF
+ 1UXrn2gr9xC3409a1FkF4SvrySkFnrur4rG3yDKaySyrykXF13Z3s0kry8uryUXF1rtFWD
+ XanFqw13Ar17AjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+ 9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnksqJUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wPX22syAcPoLAAA37
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,53 +71,32 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the frame-done event is handled before frame_pending is incremented,
-dpu_crtc_frame_event_work() sees frame_pending==0 and ignores it.  The
-following increment is never matched, leaving frame_pending stuck at 1 and
-dpu_crtc_disable() timing out after 60ms.  Increment before the kickoff
-and undo it if the clone-mode kickoff fails.
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+drm_mode_config_reset() destroys and reallocates the CRTC/plane state.
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 42d0a529b..8bf11fb09 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1105,9 +1105,19 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
- 		}
- 	}
+drm_atomic_helper_resume() calls it before acquiring the modeset locks, so
+a concurrent atomic commit can observe or use state that resume is
+replacing. Move the reset inside the DRM_MODESET_LOCK_ALL_BEGIN() block to
+serialize it with atomic commits.
+---
+ drivers/gpu/drm/drm_atomic_helper.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index 285aac355..d251f749e 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -3920,10 +3920,9 @@ int drm_atomic_helper_resume(struct drm_device *dev,
+ 	struct drm_modeset_acquire_ctx ctx;
+ 	int err;
  
-+	/* The frame-done event may be handled before the kickoff below returns. */
-+	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
-+		/* acquire bandwidth and other resources */
-+		DRM_DEBUG_ATOMIC("crtc%d first commit", crtc->base.id);
-+	} else {
-+		DRM_DEBUG_ATOMIC("crtc%d commit", crtc->base.id);
-+	}
-+
- 	if (drm_crtc_in_clone_mode(crtc->state)) {
--		if (dpu_crtc_kickoff_clone_mode(crtc))
-+		if (dpu_crtc_kickoff_clone_mode(crtc)) {
-+			atomic_dec(&dpu_crtc->frame_pending);
- 			goto end;
-+		}
- 	} else {
- 		/*
- 		 * Encoder will flush/start now, unless it has a tx pending.
-@@ -1126,12 +1136,6 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
- 		}
- 	}
- 
--	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
--		/* acquire bandwidth and other resources */
--		DRM_DEBUG_ATOMIC("crtc%d first commit\n", crtc->base.id);
--	} else
--		DRM_DEBUG_ATOMIC("crtc%d commit\n", crtc->base.id);
+-	drm_mode_config_reset(dev);
 -
- 	dpu_crtc->play_count++;
+ 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx, 0, err);
  
- 	reinit_completion(&dpu_crtc->frame_done_comp);
++	drm_mode_config_reset(dev);
+ 	err = drm_atomic_helper_commit_duplicated_state(state, &ctx);
+ 
+ 	DRM_MODESET_LOCK_ALL_END(dev, ctx, err);
 -- 
 2.43.0
 
