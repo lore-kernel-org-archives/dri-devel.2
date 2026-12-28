@@ -2,103 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED08B606A684
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 19:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4E606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 19:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jsgoYxgw
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Sj9YfkRx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56DDB10E6BB;
-	Mon, 28 Dec 2026 19:33:03 +0000 (UTC)
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com
- [209.85.128.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 11FB710E6BB
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 19:32:57 +0000 (UTC)
-Received: by mail-yw1-f178.google.com with SMTP id
- 00721157ae682-8b8e3244f6cso51065697b3.1
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:32:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798486376; cv=none;
- d=google.com; s=arc-20260327;
- b=qxYIhPpa1feWZFgefJq4VfJR2LO+uDokGxlYJmJ6Jz6+15l0NHQqw/gLxe1n3wTLcf
- xKFjGSpRNSS4gd1c17Fx8FeBuzWCT2XfM1GSj9uFotkI7mBr6pRf+iBCqjcvM+3WAoUB
- HPhuxLNJ5/iZWDs4PNbTK3z2BXie7moeLLQaLgfyx6ezfrXnuLaqJTgZlv1gwMYaJ5DM
- bPm8VUA2Dsd2QrRisG3p2UTiA9e0iyQIvlXBPVAmEfRyNhsWHkJCq3/EH9gqtb2RfIzo
- Fce6KF5OTeRM57oHQzXqA0EJy6raOWRcUZF7dfYYfxg19t9sCRj1CEd9VzFlXsKom3BD
- QtpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
- fh=RIrj5TSvSuqk66DwtLtCcH9O2pYSaZE4p45ZvsYHYXY=;
- b=Dnt0bkT1Yc/a1zXPxcWE3wWAiJtsFa3z8Gc6VXowKzgPBUXESdXXLshkaY5/S5+Wye
- llnjzsO0S4cL8ICAAziphBeyRxg3YCRQUavqCFr+9iDYWgCxbnY+62KRJYdnvcldwKVt
- T2XE9+iuf1hgtzL+qIgVjTVHjlCOw/VhtKqBAwRKB2zNC81bLSJgJg6/X0ar/kUfDbnA
- QN2ulaUl3Ey9c7vYzerNaX0086TqH0786HKMLJK6gWgAFLS8LMEYYxVOYYPtaqSdyknm
- FhroKv97Budr5PgNPvrMCXjoqcWgAHgAowD2VxGNw6blhfv0xVS2s38+y4X+tOpHXQ0z
- wLAQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1798486376; x=1799091176;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
- b=jsgoYxgwsWHQOYVZMYCzhjJaQGOemOUta+R99FzgbaA5tMPsEO71qJKqmr4sibpGx6
- GSCxdGoJ7Vavrl2osFKc8G7V55BOCPye7pnxAXStlOpk/pUs8PII9m36p5IjyA/+ElqO
- JYSDzF2r6aETRyEdw1tXKo5PbjiEHYxA62nhuTAsnL7pB0bYR9Ld+DcKYmhLJPtkpLL7
- lhCfVH9dToigCsL/Q1GlG+n1TFOnl0mem+mKVmV4NURnmeVkaxybyUcCpbZGvfuyT6jp
- TKybw1ZFEkM8hatyq2j7g8vD3cGHpcXg8T0WrhMaIwX0NzSjWH3MBuPN4J6bQp8BvEUm
- TZWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798486376; x=1799091176;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
- b=v/vS2qSLpC3iVHbPAFdk33RvANczbrKuOk8fN5oijH+Qiit+G0bTQ40wI02dVLNQNt
- QOtlKBvY3VUqCkWtgSp/9gB7SuufORi1DNwXx+hD6xLxaDvtEEoRPLJdsXa+zLuxWoFZ
- Z8QqBPwBjFnazwttqJ5Fn/Ssw8RA51oiS2nRg4KlpOL6feE/mNfhDqQVaTHxIf6k25Gw
- ZMAtXNSwICbWxgBagHtqdRz9OGEVG2eZuVcBYaszfscK6rMF0IVSdaQdErl5uTpjbwij
- zdtIclgmrW3j4n74cUkUg+9t6Eti5fWg1Qn8xKGB0a6SkZvguef9mAHgA7UWzJeaoilF
- TG4g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHN7+oTZkm9chHY3BKV8fAd2vpDG0+QmyXA6/yJa7Xvkv2XrnXHHoUa5vpsDb+Lvq2Ly/LjPmLAA0Y=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGiV9ZS+x8oPMKCDe6401IvhW6z76WV4gBTw7IFGg7JOUBcg5cg
- ueOCJ3myUF38TBlx1SH5GgnC5fudVRLR7Ras3lT6A5I+JdaO05pEy2Qo2PgJpSRR/OZHnjvS2jG
- tBU8Dt31hijxPqCAmJ0DWTx+5Fg7x+6UGERKSPB6D+Q==
-X-Gm-Gg: AZFdTZcJLAJe9Ek9nqsjOapMTgT3GDk+abp6w6jMBf18e45XLWPxpOYQ7106nmJ9cOC
- wZh/7z9EK0RE+l/RHUEFzuejMQDHBIyRcGCAezPmP2y9V3VZVl6HO16p8Q0TLjhTh3s3gFn3Kyf
- rM1TRNABYGyZLjDJ3ecV0lNEsWLhq1cRFx69P67gHAeuX8aWgzw7c2bE9aon+X7wucTcxcXM1Zp
- 1tQElD7T0Z6pYfx+KgdJNvENdx+0w+et6o8iMw40ci/BgGHm2ovVAKNOAE0wjxZZzX1eUhVoLcg
- EGlFk+v2PASWs8uQwb1bhMskGt1FrO2VxM88DeBqh9HMInyAtAlL86qrOLgk3G6JXnTkwHTNOQS
- TcqVnmCZoHrX4VX5wO3gw4lTY7AoWkWjOKsdVhiBKzn+EHiSo5dBxONqKW+wdQBfMHU4SM0Htfd
- VjxYLpdUkhOmjZhvg=
-X-Received: by 2002:a05:690c:e147:10b0:8b9:2e8a:dca with SMTP id
- 00721157ae682-8b92e8a12a6mr34154877b3.32.1798486376119; Mon, 28 Dec 2026
- 11:32:56 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE1D810E49A;
+	Mon, 28 Dec 2026 19:38:02 +0000 (UTC)
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9BE410ECF7
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 19:37:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+ Reply-To:Content-ID:Content-Description;
+ bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=; t=1798486676; x=1799696276; 
+ b=Sj9YfkRxpXVb0dJJlQJ3QaZ3PPJU/0R5Cc7OTeQvm7DJ0p5TDFYGDmgBg0eOnXHg0PX6uAv+sFL
+ M5e4ntuPaDUhE/i+nkYPdaU4LZdCbacuJSR9ry8D3Udgd6jJWP3Cc4Y0XAV/PGGpyRy69xZstCgjw
+ 6u2HafjZFFUXlpROBgg9wXrZbODpVn0LI2XjYABRzS2Mic6K1WgXYRreucr03B1n/WHN64QifI5uY
+ LtcrYkBOWAI0sVfPDANWo6n8AKRSiuOhNvCO3HsFz6iIbanO+/QG64pRqUgqIynYSUiYzQYlfGESc
+ Yx7jbh6BUzb9lWapw5RIX4aO9Tlu8bbfNP+g==;
+Date: Mon, 28 Dec 2026 20:36:29 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, Jingoo
+ Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge
+ Deller <deller@gmx.de>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
+ <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
+ junjie.cao@linux.dev, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261228203629.32880cc8@kemnade.info>
+In-Reply-To: <20261228173355.56119-1-lukapanio@gmail.com>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+ <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+ <179681574315.43862.5332645907446183833@kernel.org>
+ <20261216153239.4107a2ef@kemnade.info>
+ <20261228173355.56119-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1797916149.git.gahing@gahingwoo.com>
-In-Reply-To: <cover.1797916149.git.gahing@gahingwoo.com>
-From: Daniel Drake <ddrake@baylibre.com>
-Date: Mon, 28 Dec 2026 15:32:20 -0400
-X-Gm-Features: Aa3M54oCvsp565dsw2Z4UqhMOSzKiN83hyKZH5YOy5c_69Vb7HO_oKLR2nPHa_4
-Message-ID: <CAPGwodo1_VH4ttKz01kQwXF1sA_NeTJu6tp2ybsd+DiJzA0mnQ@mail.gmail.com>
-Subject: Re: [PATCH v19 0/7] accel/rocket: RK3576 NPU (RKNN) enablement
-To: Jiaxing Hu <gahing@gahingwoo.com>
-Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, 
- robin.murphy@arm.com, p.zabel@pengutronix.de, ogabbay@kernel.org, 
- zhangqing@rock-chips.com, royalnet026@gmail.com, sidong.yang@furiosa.ai, 
- ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com, 
- sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com, 
- shawn.lin@rock-chips.com, finley.xiao@rock-chips.com, diederik@cknow-tech.com, 
- alchark@flipper.net, leonard@lausen.nl, vlwwwwww@gmail.com, 
- jeff.hugo@oss.qualcomm.com, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, iommu@lists.linux.dev, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,18 +59,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 at 01:30, Jiaxing Hu <gahing@gahingwoo.com> wrote:
->
-> This series adds RK3576 NPU (RKNN) support to the mainline rocket
-> driver.
+On Mon, 28 Dec 2026 18:33:55 +0100
+Luka Panio <lukapanio@gmail.com> wrote:
 
-Tomeu, pending any final comments from your side, I think this series is ready.
+> On Wed, 16 Dec 2026 15:32:39 +0100, Andreas Kemnade wrote:
+> > hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
+> > end mess up with the parallel submission of two drivers for the same chip?
+> >
+> > In general before doing anything else, do your review comments indicate that
+> > you are fine with having two separate drivers for AW99703/6? Looking at the
+> > diffstat for adding AW99703 support to the AW99706 deos not look like much
+> > similarity.  
+> 
+> Some context for Lee, since the two series were never linked on this
+> thread: I posted a separate AW99703 driver in October [1], and Daniel
 
-Thanks Jiaxing!
+And you are replying on a separate AW99703 driver, I wrote in parallel.
+
+I have put /* backlight aw99703 at 0x36 */
+in the dts hoping that that will help me get notified if someone submits
+a driver. But no tool picks up that.
+
+> asked for it to be folded into aw99706 instead [2]. The result is v2 of
+> "backlight: aw99706: Add Awinic AW99703 support" [3], which Andreas
+> tested on the Kobo Clara 2e and gave his Tested-by for. Both series add
+> the same compatible and the same awinic,aw99703.yaml.
+> 
+> Andreas is right that the register maps indeed have little in common, which is
+> why most of the AW99703 part is per-chip data. What the two chips share
+> is the rest: probe, HWEN and supply handling, DT parsing, the brightness
+> write and the enable logic, and the fixes that go with them (the chip ID
+> read before HWEN, the initial state fix Andreas sent).
+> 
+One bit to enable, two brightness registers (with a different bit count on both
+chips), one gpio to enable, probably a lot of chips share that.
+
+> Lee, Daniel: please tell which way  you want it, and Andreas and I will settle on one series.
+> 
+Yes, in the end it is you doing big part of the maintenance work there... 
+
+Regards,
+Andreas
