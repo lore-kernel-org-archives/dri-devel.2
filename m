@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3589606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C589606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsfJDDPK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf/dFTMv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53E8010E9E7;
-	Mon, 28 Dec 2026 05:52:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDCD910E9E7
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:52:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E464C10EA2E;
+	Mon, 28 Dec 2026 05:52:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD76B10EA09
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:52:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9993443DFA;
- Mon, 28 Dec 2026 05:52:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5190B1F000D9;
+ by tor.source.kernel.org (Postfix) with ESMTP id 721C06061F;
+ Mon, 28 Dec 2026 05:52:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37D01F000DA;
  Mon, 28 Dec 2026 05:52:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798437163;
- bh=5ixrel1dPBu/Y0AI5q8Nc023ODzqTBXVaj8WT3wZeWo=;
+ s=k20260515; t=1798437164;
+ bh=QzIixcGaolu1CXw3jWhhHUauKyeyj4HxfAAN7qQhEvw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nsfJDDPKRA+1KQ49pq4s8PQjcqFnYcR/cHbVX12HAnq1DM+siqQ7gfcQuiKcS/rI3
- Eie8op0BM/gandPtNUa15Q9pGAhW9T37mRg3p0uOVwzteMADDone2A1xpL7uLnDdBK
- Iy20S8gdaJOnaaiVWoI/FG1TnjMx/UnVihGDi6euUB7sYD+TiWuMQH2poP1cSYxKNo
- AwidCik9ON1KPXBxxCK0ZS3NDL8dY/rcXtbnOLsKgj1HDEq5ohwkV/ghEpDi+/4gF0
- yDO3iTJtIXU/B6ye55SDkPbRNS2/aDg5Su/ksmLJfY7yZrEB7X3JxL0Iik1ZgPWuXG
- 4O1Zx2ZzACsaw==
-Message-ID: <sashiko-outbox-290014@kernel.org>
+ b=bf/dFTMv+wtP0yOt/tY3WxzHVnIHSB1jYmyfFF0EV62yhOq5Hkp5JY1af1r9eEDNe
+ TkxiVUJsn71lz7t2zOrGoby2xUYvpUiLuIzUjIs8p8ycu+HR/SDLHMbLMaNPKOMnNa
+ fcduAg/0rRTUnmWCQKKsB+8G6qOy2yFWKS3n62aftIze5xnSuHntTV/Km66t8+AvuU
+ LPPK6trS0vmeKzWdOnZ/QoK243qhuCY9qFXAQE6bh+Zhu4HyIYZ0ggdaqN0MaJWTny
+ QGI8jCtgFExozrUksCIxRrOWgSJRpNOC/mVuGcuxXRV5iIsaGdpT/QH6PzzSLSFkOD
+ AjwK3U9mb7nDA==
+Message-ID: <sashiko-outbox-290015@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/26] accel/qda: Add FastRPC invocation contexts
+Subject: Re: [PATCH v5 01/26] accel/qda: Add QDA driver documentation
 To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
  media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-10-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-1-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-10-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-1-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:52:42 +0000
+Date: Mon, 28 Dec 2026 05:52:43 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,193 +60,132 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] accel/qda: hardirq deadlock on ctx_xa due to non-IRQ-safe
-  xarray locking
-- [High] accel/qda: UAF on qdev->ctx_xa from uncounted qdev ref and
-  early xa_destroy()
-- [High] accel/qda: UAF on iommu_mgr and locks in qda_deinit_device()
-  during remove
-- [Low] accel/qda: data race publishing ctx in ctx_xa before
-  initializing ctx->ctxid
+- [Low] accel/qda: document nonexistent ioctl and wrong query field in
+  qda.rst
+- [Low] accel/qda: Lifetime and Teardown contradicts memory manager
+  lifetime
+- [Low] accel/qda: DRM_ACCEL_QDA=3Dn drops fastrpc COMPILE_TEST and doc
+  misstates nodes
 --
 
-commit 2fac3026c85d03dea7111380fb497ca1d4905058
+commit dbfc914711bb809b4e67fdc480df96383b1b4df4
 Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-accel/qda: Add FastRPC invocation contexts
+accel/qda: Add QDA driver documentation
 
-This commit adds per-device FastRPC invocation context tracking using an
-xarray keyed by an 8-bit context ID combined with a 48-bit sequence number,
-along with allocation and kref-based release helpers.
+This commit adds documentation for the Qualcomm DSP Accelerator (QDA)
+driver under Documentation/accel/qda/, links it from
+Documentation/accel/index.rst, and adds a MAINTAINERS entry for it.
 
-[ ... ]
-
-> diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-> index 21113deceaadb..6955b98e18b0e 100644
-> --- a/drivers/accel/qda/qda_drv.c
-> +++ b/drivers/accel/qda/qda_drv.c
-> @@ -100,6 +100,9 @@ struct qda_dev *qda_alloc_device(struct device *dev)
-> =20
->  	INIT_LIST_HEAD(&qdev->cb_devs);
->  	mutex_init(&qdev->import_lock);
-> +	xa_init_flags(&qdev->ctx_xa, XA_FLAGS_ALLOC1);
-> +	qdev->ctx_next =3D 1;
-> +	atomic64_set(&qdev->ctx_seq, 0);
-> =20
->  	return qdev;
->  }
-
-[Severity: High]
-Can qdev->ctx_xa deadlock against an incoming rpmsg interrupt?
-
-qda_alloc_device() initializes qdev->ctx_xa without XA_FLAGS_LOCK_IRQ, and
-qda_fastrpc_context_alloc() and qda_fastrpc_context_free() call
-xa_alloc_cyclic() and xa_erase(), which take ctx_xa.xa_lock with IRQs
-enabled.
-
-On Qualcomm GLINK SMEM (qcom_glink_smem_intr()) and SMD
-(qcom_smd_edge_intr()), the rpmsg callback runs in hardirq context.  Once
-the response handler acquires ctx_xa.xa_lock as documented in struct
-qda_fastrpc_invoke_ctx, an RX interrupt on the same CPU will spin forever:
-
-qda_fastrpc_context_alloc()
-  xa_alloc_cyclic(&qdev->ctx_xa, ...)
-    xa_lock(&qdev->ctx_xa)
-    <hardirq>
-      qcom_glink_smem_intr()
-        ...
-          qda_rpmsg_cb()
-            spin_lock_irqsave(&qdev->ctx_xa.xa_lock)  <-- spins forever
-
-In addition, __xas_nomem() checks xa_lock_type() to unlock and relock around
-blocking GFP_KERNEL allocations, so ctx_xa needs XA_FLAGS_ALLOC1 |
-XA_FLAGS_LOCK_IRQ together with xa_alloc_cyclic_irq() and IRQ-saving erase
-locking.
-
-> @@ -122,6 +125,7 @@ int qda_init_device(struct qda_dev *qdev, int num_cbs)
->  void qda_deinit_device(struct qda_dev *qdev)
->  {
->  	qda_memory_manager_exit(qdev->iommu_mgr);
-> +	xa_destroy(&qdev->ctx_xa);
->  	mutex_destroy(&qdev->import_lock);
->  }
-
-[Severity: High]
-Can qda_deinit_device() free mem_mgr->devices and destroy locks while an
-ioctl is still using them?
-
-qda_rpmsg_remove() calls drm_dev_unplug(&qdev->drm_dev) before
-qda_deinit_device(), but drm_dev_unplug() only waits for active
-drm_dev_enter() / drm_dev_exit() sections.  Neither drm_ioctl() nor QDA's
-GEM and PRIME handlers such as qda_prime_fd_to_handle() call
-drm_dev_enter():
-
-CPU0                              CPU1
-qda_prime_fd_to_handle()
-  (no drm_dev_enter())
-                                  qda_rpmsg_remove()
-                                    drm_dev_unplug(&qdev->drm_dev)
-                                    qda_deinit_device(qdev)
-                                      kfree(mem_mgr->devices)
-                                      mutex_destroy(&qdev->import_lock)
-  qda_memory_manager_assign_device()
-    mem_mgr->devices[i]  <-- use-after-free
-
-A thread that passes drm_dev_is_unplugged() just before drm_dev_unplug()
-during DSP restart or unbind can hit a use-after-free or NULL pointer
-dereference on mem_mgr->devices, or lock destroyed assignment_lock and
-import_lock mutexes.
-
-[ ... ]
-
-> diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fast=
-rpc.c
+> diff --git a/Documentation/accel/qda/qda.rst b/Documentation/accel/qda/qd=
+a.rst
 > new file mode 100644
-> index 0000000000000..5b1bf6a226fac
+> index 0000000000000..649115442bcd9
 > --- /dev/null
-> +++ b/drivers/accel/qda/qda_fastrpc.c
+> +++ b/Documentation/accel/qda/qda.rst
+> @@ -0,0 +1,399 @@
 
 [ ... ]
 
-> +void qda_fastrpc_context_free(struct kref *ref)
-> +{
-> +	struct qda_fastrpc_invoke_ctx *ctx =3D
-> +		container_of(ref, struct qda_fastrpc_invoke_ctx, refcount);
-> +
-> +	xa_erase(&ctx->qdev->ctx_xa, FIELD_GET(QDA_FASTRPC_CTXID_MASK, ctx->ctx=
-id));
-> +	kfree(ctx);
-> +}
-
-[Severity: High]
-Can qda_fastrpc_context_free() hit a use-after-free on ctx->qdev->ctx_xa if
-an invocation outlives the device?
-
-qda_fastrpc_context_alloc() stores a raw ctx->qdev pointer without taking a
-drm_dev_get(&qdev->drm_dev) reference.  Because an invocation context stays
-alive after an interrupted caller closes its file until the response handler
-drops its reference, device removal or DSP restart can free qdev before
-qda_fastrpc_context_free() runs:
-
-CPU0                              CPU1
-qda_rpmsg_remove()
-  drm_dev_unplug(&qdev->drm_dev)
-  qda_deinit_device(qdev)
-    xa_destroy(&qdev->ctx_xa)
-  devres releases qdev
-                                  qda_fastrpc_context_free()
-                                    xa_erase(&ctx->qdev->ctx_xa, ...)
-                                      <-- use-after-free
-
-Separately, qda_deinit_device() destroys ctx_xa during qda_rpmsg_remove(),
-before rpmsg_destroy_ept() runs and while in-flight ioctls without
-drm_dev_enter() can still allocate or free contexts.
-
-Taking drm_dev_get(&qdev->drm_dev) in qda_fastrpc_context_alloc(), dropping
-it after xa_erase(), and moving xa_destroy(&qdev->ctx_xa) to a drmm release
-action would keep qdev and ctx_xa alive until the last context is freed.
-
-[ ... ]
-
-> +	ret =3D xa_alloc_cyclic(&qdev->ctx_xa, &id, ctx, XA_LIMIT(1, QDA_FASTRP=
-C_CTXID_MAX),
-> +			      &qdev->ctx_next, GFP_KERNEL);
-> +	if (ret < 0) {
-> +		kfree(ctx);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	ctx->ctxid =3D FIELD_PREP(QDA_FASTRPC_CTXID_MASK, id) |
-> +		     FIELD_PREP(QDA_FASTRPC_CTXID_SEQ_MASK,
-> +				(u64)atomic64_inc_return(&qdev->ctx_seq));
+> +QDA and ``CONFIG_QCOM_FASTRPC`` bind the same devicetree nodes and creat=
+e the
+> +same device nodes, so the two drivers are mutually exclusive: ``QCOM_FAS=
+TRPC``
+> +depends on ``DRM_ACCEL_QDA=3Dn``. This Kconfig dependency is between the=
+ two
+> +*drivers*; it does not apply to the shim.
 
 [Severity: Low]
-Is there a data race on ctx->ctxid when publishing ctx into qdev->ctx_xa?
+Should this Kconfig dependency allow COMPILE_TEST, i.e.
+DRM_ACCEL_QDA=3Dn || COMPILE_TEST?
 
-xa_alloc_cyclic() inserts ctx into qdev->ctx_xa and drops ctx_xa.xa_lock
-while ctx->ctxid is still zero, and ctx->ctxid is then written without
-holding the lock:
+With an unconditional DRM_ACCEL_QDA=3Dn (as implemented in drivers/misc/Kco=
+nfig
+by commit "accel/qda: Add initial QDA DRM accelerator driver"), allmodconfig
+and allyesconfig enable DRM_ACCEL_QDA and force QCOM_FASTRPC=3Dn, silently
+dropping drivers/misc/fastrpc.c from automated compile-test coverage.
 
-CPU0                              CPU1
-qda_fastrpc_context_alloc()
-  xa_alloc_cyclic(&qdev->ctx_xa, ...)
-  /* xa_lock released; ctxid =3D=3D 0 */
-                                  response handler
-                                    xa_lock(&qdev->ctx_xa)
-                                    ctx =3D xa_load(&qdev->ctx_xa, id)
-  ctx->ctxid =3D ...                  read ctx->ctxid  <-- data race
+Also, QDA itself only creates /dev/accel/accelN nodes; the /dev/fastrpc-*
+device nodes are created only when the optional qda_fastrpc_shim module is
+enabled.
 
-A concurrent response handler looking up a reused slot ID under
-ctx_xa.xa_lock can read ctx->ctxid concurrently with the unlocked 64-bit
-store, causing a KCSAN data race and potential store tearing on 32-bit
-architectures.
+[ ... ]
 
-Reserving the slot with NULL and storing ctx after initializing ctx->ctxid
-(or setting ctx->ctxid before releasing ctx_xa.xa_lock) would prevent
-readers from seeing an uninitialized ctx->ctxid.
+> +* Everything the driver needs for the lifetime of the accel device, the
+> +  memory manager and its locks included, shares the ``drm_device``
+> +  lifetime rather than the lifetime of the RPMsg binding.
+> +* An ioctl runs inside a ``drm_dev_enter()`` section while it touches de=
+vice
+> +  resources, but not while it waits for the DSP, so an unplug is never
+> +  stalled behind a DSP round trip. A wait that is interrupted by an unpl=
+ug
+> +  fails with ``-EPIPE``.
+> +* On RPMsg removal the driver unplugs the accel device first, so no new
+> +  ioctl can start, then fails the invocations that are still outstanding,
+> +  then flushes the work that completes them, then releases the context b=
+anks
+> +  and finally the memory manager. Nothing is freed while an ioctl can st=
+ill
+> +  reach it.
+
+[Severity: Low]
+Do these two bullets contradict each other on the lifetime of the memory
+manager?
+
+The first states that the memory manager and its locks share the drm_device
+lifetime rather than the RPMsg binding lifetime, while the last states that
+RPMsg removal releases the context banks and the memory manager (considering
+only active ioctls and not post-unplug file close or GEM release paths).
+
+In the implementation, qda_init_device() allocates qdev->iommu_mgr on the
+RPMsg device with devm_kzalloc(), and qda_rpmsg_remove() tears down context
+banks, qdev->iommu_mgr, and qdev's locks via qda_deinit_device().  The text
+should reflect the actual lifetime split.
+
+[ ... ]
+
+> +1.  **Pick the node.** Open each ``/dev/accel/accel*`` in turn and issue
+> +    ``DRM_IOCTL_QDA_QUERY`` with ``QDA_QUERY_DSP_NAME``; keep the one wh=
+ose
+> +    name is the wanted domain, for example ``cdsp``::
+> +
+> +        fd =3D open("/dev/accel/accel0", O_RDWR);
+> +        q =3D { .query_type =3D QDA_QUERY_DSP_NAME };
+> +        ioctl(fd, DRM_IOCTL_QDA_QUERY, &q);     /* q.dsp_name =3D=3D "cd=
+sp" */
+
+[ ... ]
+
+> +7.  **Clean up.** Closing ``fd`` releases the DSP process, which makes t=
+he DSP
+> +    drop any mapping still present, and frees the session's buffers and =
+its
+> +    context bank. ``DRM_IOCTL_QDA_REMOTE_SESSION_RELEASE`` does the proc=
+ess
+> +    part on its own.
+
+[Severity: Low]
+As reported by Dmitry Baryshkov on v1 [1], does this Usage Example still
+omit concrete build and execution instructions using the open-source
+toolchain (LLVM, QAIC, and FastRPC) as expected by
+Documentation/gpu/drm-uapi.rst?
+
+The example assumes pre-compiled libexample_skel.so and elf_image artifacts,
+and the Testing section only points to fastrpc_test.
+
+There are also two UAPI mismatches in the example.  Step 7 references
+DRM_IOCTL_QDA_REMOTE_SESSION_RELEASE, which does not exist in
+include/uapi/drm/qda_accel.h or qda_ioctls in drivers/accel/qda/qda_drv.c;
+DSP process release only happens on file close in qda_postclose().
+
+In step 1, q.dsp_name should be q.payload.dsp_name to match the payload
+union in struct drm_qda_query.
+
+[1] https://lore.kernel.org/r/paiohsil5pmvm7cf6jxrhaj2225bgvlt3scrag4x6gbky=
+osow5@l4tbakbnxcvo
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D10
+0-dedb074068b7@oss.qualcomm.com?part=3D1
