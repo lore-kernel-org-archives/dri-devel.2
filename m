@@ -2,59 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8F3606A31F
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FHIeevIs
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D10P/87s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7714510ED53;
-	Mon, 28 Dec 2026 08:26:32 +0000 (UTC)
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com
- [162.62.58.211])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B9CD10E16E
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:03:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798441394; bh=SiGZqqQ0PnECZuV02sp3rxFGtXdRSUYE7vBZS1u9KyY=;
- h=From:To:Cc:Subject:Date;
- b=FHIeevIsTCqr9xx4ttG4bWEieGLcYc1ZKVk4Mm2u5tjlqCc9RcLpeDvm4qouo1SqE
- OXIMOlRFAkO+tMi78JgW3Yi0SNKoN7Y5bU92SKfAijQaxjihCJ+G5Ww+acIrTbj9kX
- CTMT2wTx8FIUP/ui9grahBoz/zGIJljiRu9HcaTk=
-Received: from LAPTOP-CMUBEGLT ([121.249.15.193])
- by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
- id CC38AE3; Mon, 28 Dec 2026 15:03:12 +0800
-X-QQ-mid: xmsmtpt1798441392txnl8jwsd
-Message-ID: <tencent_1B2F027D3732F58CF8C6D4145AF075A22C0A@qq.com>
-X-QQ-XMAILINFO: OKm+IaUOOLVaneE4Uv6IJjYpyvM7c6WiXrdGGspQ8qZYM4ILsQ/aqfXdpo6ev4
- faCaE8LvP1YP/nPS64rnNcNWRJ+1/aNvRFYypVjg2ZncU3t1W2FC2bT35INSNh0TWyRGppNlRqqo
- Dp5b7uLh4Lrnwt32ubfgLx7jCTOimbwccB2Z1v8R80Ip5fNqlr3LzekAgpcLw8FGmYufmEWM8fTi
- F/AOJMw5Zf9imvdYEjfex/tVsxNfaKcFdvjUBFxu9Gh1XJ2amO7XyUJMYw+myUQk5FpK2aLK6kKc
- tG2B23JOQ4LMZq1pJmdZCE4xMDlkh5YyiqvD8y4/JeXsHHCkjUrSwS//KFFx62e1PDzBLtBe6yzL
- UqzjOJszGumu75qsVoURg4XwFWUWpWHyemjRWIzthRJZHKQyTSgntgHizOdPcUvXOQYT9jWM9hrS
- 99E6bxiObErv7mekbVPqknW/QoWvY4nMWXDJZVw8Qw4v9lxX4dJbMCN8xQ5AI6MgDtVQ2VnRpv/l
- r6m/H6Xkg0vU1u+yEgvW4XxG2qfJ0UMsaS2uf7v3UXncpADVArdng49c/BIcL+nwxiJmQ6gAWymF
- lvj/lvkn9JRITTbEZsBmQsjLir9urbf1gUvZziZ3mGZGLoEFqMkvh8onuck/B7W1SrAy5lps55k2
- CuSRnJbY3yABGRMvuZP8zwF20MCeev0REPDYuatAgrqqMpA/XAl1NHQDHORM0ofdBg3+0HV3vST7
- l8YL+tcwdr+z3eBgQVKHN6e+jOuaI+a7grHSqgavLiVM/14637P5ZWMkjeemOeWJuU9ZIewU+iUw
- XORSy5IM6OkN75ccWmp1qYhFw0s2P2qkd7f4dliC4QxbGZngyXGPI2CzpVkCg2G+OmiO0mC3UWK4
- 032cHIQ6Ql9+BnO51L/G3U5TA4KJZLiCrzmcj4bey75Ui5L7DVxZgc8k+Ly40ufLpGdoOqGelbzz
- R097voGuA8puDSYhRN73Cplskf8h50aXcL08841VovI4N2pyY/42YO2hlk3gF3sAqfMfWVgc6azf
- affWsjmh/drm/72dyPMfqqkH7VQj2XnaB3cGbGCsldd9S/ETGJLmMMQUnr30YA43Mbkp0eovvwhS
- 6iqsOLNX0Ga5e6NCz06l2YPdMsKfSwqIgPDuva
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Xiang Wang <2502644103@qq.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Xiang Wang <2502644103@qq.com>,
- stable@vger.kernel.org
-Subject: [PATCH] accel/rocket: Fix iommu_map_sgtable() return handling and
- leak on short map
-Date: Mon, 28 Dec 2026 15:03:11 +0800
-X-OQ-MSGID: <20261228070311.1284-1-2502644103@qq.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FA1410ED5B;
+	Mon, 28 Dec 2026 08:26:33 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4DF110E476;
+ Mon, 28 Dec 2026 06:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/l
+ wILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=; b=D10P/87sAiFw9weaAC
+ hhNHrKzB6uKTzVsTaePEULCCYauPGWMERkONFMzEsYN+vpobT/CQ41QUZdpUs8Jk
+ Kd6jqXe/n3g7KukJOUDhTFDrudf5JI6Jm8CzsXNfC5cEdTzHsParKsXhtbxVi1JF
+ fSthAaoWCEWaz+oRBJPsBE2/4=
+Received: from localhost.localdomain (unknown [])
+ by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S11;
+ Mon, 28 Dec 2026 14:28:39 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
+ simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, arpith99@gmail.com,
+ hverkuil+cisco@kernel.org, gregkh@linuxfoundation.org,
+ sakari.ailus@linux.intel.com, j@metarealtyinc.ca, i@seaslug.moe,
+ arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 9/13] drm/msm/dsi: toggle 7nm PHY resync FIFO before panel init
+Date: Mon, 28 Dec 2026 14:28:21 +0800
+Message-ID: <20261228062827.1604-9-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <01-drm-msm-cover-20261228@163.com>
+References: <01-drm-msm-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8Cr4kKr1fAw4fKF4Uurg_yoW7Kw4kpF
+ WUt34jyrWjyFZaqwsrC3W7C3W5C3WSqayxK3W7K343Z3Zrt34UWFs8AryYgFy5tas7tr17
+ t3Z7AFZxWF1xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcEfOUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BfM0GsyAZcWDQAA3z
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,86 +62,149 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-iommu_map_sgtable() returns ssize_t, but rocket_ioctl_create_bo() stores
-the return value in a 32-bit int. Because args->size is __u32, mapping a
-buffer of 2 GiB or larger succeeds in iommu_map_sgtable() and returns a
-positive ssize_t that truncates to a negative int, causing the driver to
-treat a successful mapping as an error and jump to err_remove_node
-without calling iommu_unmap(). This leaks the IOMMU page-table mappings
-while releasing the IOVA range back to vm->mm.
+From: Jiekai He <i@seaslug.moe>
 
-Similarly, if iommu_map_sgtable() returns a positive mapped size smaller
-than args->size, iommu_map_sg() does not unmap it on return, so jumping
-to err_remove_node also leaks those mappings.
+Add toggle_resync_fifo() PHY op for 7nm DSI PHYs and invoke it in
+dsi_mgr_bridge_power_on() once both bonded link HS clocks are running,
+before panel prepare/enable and video-engine start. Keep CLK_EN_SEL set
+in C-PHY mode.
 
-Store the return value in a ssize_t variable, compare using (size_t)
-after checking mapped < 0 to avoid signed/unsigned comparison issues on
-32-bit COMPILE_TEST builds, unmap any positive partial mapping before
-removing the drm_mm node, and propagate negative error codes from
-iommu_map_sgtable().
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250) in #19/#20/#21
+(records/display/2026-12-10-cphy-sync-k19-verify.md).
 
-Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiang Wang <2502644103@qq.com>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
-Testing notes:
-- Build-tested on arm64 (W=1, zero warnings) and 32-bit arm
-  (COMPILE_TEST, W=1 with -Wsign-compare, zero warnings in rocket_gem.c).
-- Verified boundary cases (mapped == size, 0 < mapped < size,
-  mapped < 0, and >= 2 GiB sizes) with a host-side ASan/UBSan model.
-- No Rocket hardware available locally for runtime testing.
+ drivers/gpu/drm/msm/dsi/dsi.h             |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_manager.c     | 15 ++++++++++++---
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  8 ++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  1 +
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 17 ++++++++++++++++-
+ 5 files changed, 38 insertions(+), 4 deletions(-)
 
- drivers/accel/rocket/rocket_gem.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 8f802df..2e3a305 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -66,6 +66,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	struct drm_gem_object *gem_obj;
- 	struct rocket_vm *vm;
- 	struct sg_table *sgt;
-+	ssize_t mapped;
- 	int ret;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 06401fc00..d63a7bede 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -141,6 +141,7 @@ struct msm_dsi_phy_clk_request {
  
- 	shmem_obj = drm_gem_shmem_create(dev, args->size);
-@@ -94,19 +95,21 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	if (ret)
- 		goto err;
- 
--	ret = iommu_map_sgtable(vm->domain,
--				rkt_obj->mm.start,
--				shmem_obj->sgt,
--				IOMMU_READ | IOMMU_WRITE);
--	if (ret < 0 || ret < args->size) {
--		drm_err(dev, "failed to map buffer: size=%d request_size=%u\n",
--			ret, args->size);
--		ret = -ENOMEM;
-+	mapped = iommu_map_sgtable(vm->domain,
-+				   rkt_obj->mm.start,
-+				   shmem_obj->sgt,
-+				   IOMMU_READ | IOMMU_WRITE);
-+	if (mapped < 0 || (size_t)mapped < args->size) {
-+		drm_err(dev, "failed to map buffer: size=%zd request_size=%u\n",
-+			mapped, args->size);
-+		if (mapped > 0)
-+			iommu_unmap(vm->domain, rkt_obj->mm.start, mapped);
-+		ret = mapped < 0 ? mapped : -ENOMEM;
- 		goto err_remove_node;
+ void msm_dsi_phy_driver_register(void);
+ void msm_dsi_phy_driver_unregister(void);
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy);
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index 1e59c6b32..082b1cf83 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -240,6 +240,15 @@ static int dsi_mgr_bridge_power_on(struct drm_bridge *bridge)
+ 		}
  	}
  
- 	/* iommu_map_sgtable might have aligned the size */
--	rkt_obj->size = ret;
-+	rkt_obj->size = mapped;
- 	args->offset = drm_vma_node_offset_addr(&gem_obj->vma_node);
- 	args->dma_address = rkt_obj->mm.start;
++	/*
++	 * Both link HS clocks (byte0/byte1) are now running with CLK_EN_SEL
++	 * set; toggle PHY resync FIFO before panel init and video-engine start
++	 * instead of after VID_MODE_EN is already running.
++	 */
++	msm_dsi_phy_toggle_resync_fifo(msm_dsi->phy);
++	if (is_bonded_dsi && msm_dsi1)
++		msm_dsi_phy_toggle_resync_fifo(msm_dsi1->phy);
++
+ 	/*
+ 	 * Enable before preparing the panel, disable after unpreparing, so
+ 	 * that the panel can communicate over the DSI link.
+@@ -570,9 +579,9 @@ bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
+ 	/*
+ 	 * The bonded-sync skip applies to writes only: cmd_xfer() already
+ 	 * exempts reads, and a read has to be triggered on whichever link
+-	 * issued it. A write on the slave link is also started by the
+-	 * master's trigger, so commit both; on DSI_0 the two pointers are
+-	 * the same host and committing twice would restart the transfer.
++	 * issued it. A write on the slave link is started by the master's
++	 * trigger as well, so commit both; on DSI_0 the two pointers are the
++	 * same host and committing twice would restart the transfer.
+ 	 */
+ 	if (!is_read && IS_SYNC_NEEDED()) {
+ 		if (id == DSI_0)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 1fb3899b8..e7815d69a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -734,6 +734,14 @@ void __exit msm_dsi_phy_driver_unregister(void)
+ 	platform_driver_unregister(&dsi_phy_platform_driver);
+ }
  
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	if (!phy)
++		return;
++	if (phy->cfg->ops.toggle_resync_fifo)
++		phy->cfg->ops.toggle_resync_fifo(phy);
++}
++
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index f5d3e806f..d2277a976 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -21,6 +21,7 @@ struct msm_dsi_phy_ops {
+ 	void (*save_pll_state)(struct msm_dsi_phy *phy);
+ 	int (*restore_pll_state)(struct msm_dsi_phy *phy);
+ 	bool (*set_continuous_clock)(struct msm_dsi_phy *phy, bool enable);
++	void (*toggle_resync_fifo)(struct msm_dsi_phy *phy);
+ 	int (*parse_dt_properties)(struct msm_dsi_phy *phy);
+ };
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 59a740303..319e4e94f 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -472,8 +472,13 @@ static void dsi_pll_disable_global_clk(struct dsi_pll_7nm *pll)
+ 
+ static void dsi_pll_enable_global_clk(struct dsi_pll_7nm *pll)
+ {
+-	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN | DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
++	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN |
++		    DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
+ 
++	/*
++	 * Vendor sets CLK_EN | CLK_EN_SEL prior to resync FIFO toggle on both
++	 * master and slave PHYs, and keeps CLK_EN_SEL set in C-PHY mode.
++	 */
+ 	writel(0x04, pll->phy->base + REG_DSI_7nm_PHY_CMN_CTRL_3);
+ 	dsi_pll_cmn_clk_cfg1_update(pll, cfg_1, cfg_1);
+ }
+@@ -1298,6 +1303,15 @@ static const struct regulator_bulk_data dsi_phy_7nm_98400uA_regulators[] = {
+ 	{ .supply = "vdds", .init_load_uA = 98400 },
+ };
+ 
++static void dsi_phy_7nm_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	/* Toggle RBUF 0->1; mirrors vendor dsi_phy_hw_v4_0_toggle_resync_fifo. C-PHY: no clk_en_sel clear. */
++	writel(0x0, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++	writel(0x1, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++}
++
+ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 	.has_phy_lane = true,
+ 	.regulator_data = dsi_phy_7nm_36mA_regulators,
+@@ -1309,6 +1323,7 @@ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 		.save_pll_state = dsi_7nm_pll_save_state,
+ 		.restore_pll_state = dsi_7nm_pll_restore_state,
+ 		.set_continuous_clock = dsi_7nm_set_continuous_clock,
++		.toggle_resync_fifo = dsi_phy_7nm_toggle_resync_fifo,
+ 	},
+ 	.min_pll_rate = 600000000UL,
+ #ifdef CONFIG_64BIT
 -- 
 2.43.0
 
