@@ -2,40 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F01606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A226606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cPJIdl5q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7BFA610ECF6;
-	Mon, 28 Dec 2026 08:25:47 +0000 (UTC)
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DAA410E3EA
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:11:48 +0000 (UTC)
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
- 2026 21:11:29 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <khilman@baylibre.com>, <jbrunet@baylibre.com>,
- <martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
- <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
- <simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v2 0/6] drm/meson: add CVBS DAC PHY support for Amlogic Meson
- SoCs
-Date: Mon, 28 Dec 2026 05:11:09 +0000
-Message-ID: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id D197A10E612;
+	Mon, 28 Dec 2026 08:25:44 +0000 (UTC)
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
+ [209.85.210.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72C9710E104
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 08:17:01 +0000 (UTC)
+Received: by mail-pf1-f180.google.com with SMTP id
+ d2e1a72fcca58-8b2f59de176so3560105b3a.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 00:17:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798445821; x=1799050621; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=587ahsgUWTMxU/K4B/GHxP8oUbOXdRxwr856pBTE65E=;
+ b=cPJIdl5qn4JEP7FLjYia1L/oorssGpDgOyXxALtwrrxljqCQbgZ3d9bUZJvOzfbSCB
+ O9E8M91qFX1rZh+iOQG+S8FCMF3ZQDKB87CTITM+eQLfE03L8eh3Wkoaoj2S95Se6wxv
+ gbF2e5AKfpvhkdnoRoaeTM7OczaUYr1pjzdtvgPDfYyeNLU9TkwAdxX8fI2t8CZ7rIxc
+ g0zM6qETkJLkuxravrcS5Sjy9Kn1IEg5qFyzRdZckUx03LGSXHWJlBs4iuzPuIiLLOJ4
+ lDAqjr3OAbVhK3noRUY8wxDjhZOHp60Q2vKcmYqFXViTckEb2NC0IsseOpCCvTbUmAIJ
+ 2tUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798445821; x=1799050621;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=587ahsgUWTMxU/K4B/GHxP8oUbOXdRxwr856pBTE65E=;
+ b=CSFQWi6uH+liYqVW4uVnUaYqjuNNjLQi3zMJQkHtWo8Thcg+syogFkkUOsUAMeg/1/
+ aJWorrjqxkXD7I9JrG960YCTBwNPIgn+dgEP0eUGacCx8nzqTNexs5KNNbTLVOG02qgR
+ vPKQMV9ug/u2D9KyRsbV6KXqrQfyd0Uz5QYAWQ5TQxILx8SoXJyuqNb5RKjPzvtoRaFx
+ 2vlNAvULPYbCBwufhKYmvMb2vFT2VzvavDFAHQgzgStcjz/7ymK9OlTuvTf6aGXa9n6P
+ InRPLZt7Z7dC2I0gnW2oHTs3tRkPH0Hp8mcAvNRbMCsrS+yXtYJLDdIzXrukzfCZoFnZ
+ x88g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHay1mwG2M7KoHhPCyR4POzq5MO+ySUUhlMsPsuQLLV2lWvTHazz5yZbpXGQEslutt2/a+rgRn0l18=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH2M3s5m6QgJV8b4LMAeB/b/34uUSr2uMpU60EIzaCG5JZQycoL
+ wVioBDKvMzc1N0xsPGZ5h7bLmtSM5qqwrocXMfWq3tjP0ScwEBJHV7XM
+X-Gm-Gg: AZFdTZeQxydapIVUrq1YITXY1HNkkkZLYC1TDX3JDsgMpUxbu8FYf7z1XbY2QoLrd51
+ 67NY5LHWA0jqWeiSa85sXQwPI9QXmU1L+erBtrNPH+LSfqEEJZC+i19P5GJ1+3NJ2XqHu7WdmCz
+ ucxKIMkNbJAevO/xZwZQ5EmopvpldO6ca8hO+/N1uBxr13tmqL2uxr/LctQ3n5S0nu2rlO8FtSe
+ 6B9iQrge2hZCHDXUOB17KokphRQ6aesVxxOB4MOovJQ/TxYvdtSmIGzVhg8ZPXPJ1v8J04RZx7h
+ 32ZaXcrKTjclyX5rHYMDC0aK7a/oJRwABrHRrjg4dDeuAq0BxFDbjamDLiht97BrdDDpIDfG2Ja
+ hw5nZzZP6LEHdh4ecBoq5kN3OUnrjKQnWGny+rQi8sNcVz9ERCrCHhwUxCQnfsWYuczi8UjvWOG
+ Iiht3tDHi1/QQXKgkXgmosnLxSFy9rFZQgAVBZyVPqY2GiTvFNWtwUXkN0pO/eQ3X7CbmCI3A2P
+ RDRpt/lzbujoWHf5ab8aE3mTJeSDvrJSU0NYzWL8Tpeoce984Ob4EdRVkkNMQWqxJz6tCXJBwaP
+ FC4SDIO5lpYoX5NuJDJ3MOEK5i0RTlHr8T5J/dfgPO5byMCQ1raaHZQXviI6j6p024R4DweP2wz
+ miYXjGjipt0QC/cWPTlJtGkQMIFOnBtREJag+U3wTEg06PxvMlehklr1v5Cd0XN5F5Mecr87ZPV
+ xoywWG1mUt3a3yndkqPWkdAA==
+X-Received: by 2002:a05:6a00:2190:b0:89e:37b0:d1bc with SMTP id
+ d2e1a72fcca58-8f274e02541mr14747651b3a.28.1798445820861; 
+ Mon, 28 Dec 2026 00:17:00 -0800 (PST)
+Received: from james-kubuntu.localdomain
+ (n58-110-95-24.mas4.nsw.optusnet.com.au. [58.110.95.24])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24626d04dsm20096019b3a.37.2026.12.28.00.16.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 00:17:00 -0800 (PST)
+From: James Poulos <supernitsuasnowpee@gmail.com>
+To: deller@gmx.de
+Cc: tzimmermann@suse.de, linux-fbdev@vger.kernel.org,
+ linux-omap@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ James Poulos <supernitsuasnowpee@gmail.com>
+Subject: [PATCH] fbdev: omapfb: Request memory regions for DISPC, DSS and VENC
+Date: Mon, 28 Dec 2026 19:16:52 +1100
+Message-ID: <20261228081652.222726-1-supernitsuasnowpee@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261225-cvbs-community-2f2a4b89f5cf
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -48,77 +87,147 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Amlogic Meson SoCs embed a CVBS DAC which converts the digital video
-signal from the VPU into the analog composite video baseband signal.
+The DISPC, DSS and VENC drivers map their registers with devm_ioremap()
+without requesting the memory regions first. The ranges are therefore
+not marked as busy in /proc/iomem, and a conflicting driver that maps
+the same registers is not detected.
 
-This series models the CVBS DAC as a generic PHY:
-patches 1/2 add the dt-bindings and the phy driver for the CVBS DAC,
-covering Meson8, Meson8b, GXBB, GXL, GXM, G12A/G12B/SM1 and S4.
-patch 3 adds the phy and phy-names properties to the meson-vpu
-binding, and patch 4 switches the DRM CVBS encoder to the generic
-PHY consumer API, moving all SoC-specific VDAC register handling
-into the dedicated PHY driver.
-patches 5/6 add the CVBS DAC nodes for the G12A and GXBB/GXL SoCs.
+Use devm_platform_ioremap_resource(), which requests the region before
+mapping it. The mappings were already device-managed, so their lifetime
+does not change. The component framework releases them on unbind, which
+allows the regions to be requested again on a later bind.
 
-The PHY driver keeps backwards compatibility with old .dtbs through
-a platform_device_id table, so boards with old device trees keep
-working CVBS output.
+The register ranges of these blocks do not overlap in the omap3, omap4,
+omap5, dra7 and am437x device trees. The omapdrm driver already uses the
+same helper for the same blocks.
 
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+Remove the DSSERR() messages, as the helper reports errors itself.
+
+This addresses part of the "Request memory regions in all fbdev drivers"
+item in Documentation/gpu/todo.rst.
+
+The code and this changelog were generated with Claude Code (Claude Opus
+5.6), which was prompted with the text of that TODO item. Compile-tested
+only, on x86 with COMPILE_TEST. Not tested on OMAP hardware.
+
+Signed-off-by: James Poulos <supernitsuasnowpee@gmail.com>
 ---
-Changes in v2:
-- Fix the build error in the DRM CVBS encoder patch.
-- dt-bindings: rename the CVBS DAC binding, fix the sysctrl compatible
-  description and nvmem-cells maxItems, correct the S4 example
-  indentation, and add video-dac and address/size cells to the GX HHI
-  sysctrl binding.
-- phy: select GENERIC_PHY, set reg_stride, clear the reserved bits on
-  power-off, propagate regmap write errors, fall back to the default
-  trimming value for invalid nvmem data, and document that S4 CTRL1
-  bits 8..31 are left untouched.
-- drm/meson: fix the PHY reference lifetime and clean up the DRM bridge
-  on probe failure.
-- arm64: dts: add address/size cells and two-cell reg entries for the
-  G12A and GX CVBS DAC nodes, and drop the redundant U200 status
-  override; update the commit messages accordingly.
-- Link to v1: https://patch.msgid.link/20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com
+ drivers/video/fbdev/omap2/omapfb/dss/dispc.c | 16 +++-------------
+ drivers/video/fbdev/omap2/omapfb/dss/dss.c   | 16 +++-------------
+ drivers/video/fbdev/omap2/omapfb/dss/venc.c  | 16 +++-------------
+ 3 files changed, 9 insertions(+), 39 deletions(-)
 
----
-Cheng Li (3):
-      drm/meson: cvbs: switch to PHY consumer API
-      arm64: dts: amlogic: g12a: add CVBS DAC PHY support
-      arm64: dts: amlogic: gx: add CVBS DAC PHY support
+diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
+index cbe3cc545131..3c2c0c3423f3 100644
+--- a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
++++ b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
+@@ -3902,7 +3902,6 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	u32 rev;
+ 	int r = 0;
+-	struct resource *dispc_mem;
+ 	struct device_node *np = pdev->dev.of_node;
+ 
+ 	dispc.pdev = pdev;
+@@ -3913,18 +3912,9 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
+ 	if (!dispc.feat)
+ 		return -ENODEV;
+ 
+-	dispc_mem = platform_get_resource(dispc.pdev, IORESOURCE_MEM, 0);
+-	if (!dispc_mem) {
+-		DSSERR("can't get IORESOURCE_MEM DISPC\n");
+-		return -EINVAL;
+-	}
+-
+-	dispc.base = devm_ioremap(&pdev->dev, dispc_mem->start,
+-				  resource_size(dispc_mem));
+-	if (!dispc.base) {
+-		DSSERR("can't ioremap DISPC\n");
+-		return -ENOMEM;
+-	}
++	dispc.base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(dispc.base))
++		return PTR_ERR(dispc.base);
+ 
+ 	dispc.irq = platform_get_irq(dispc.pdev, 0);
+ 	if (dispc.irq < 0) {
+diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dss.c b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
+index 3624a7fbdca8..172298a3cff2 100644
+--- a/drivers/video/fbdev/omap2/omapfb/dss/dss.c
++++ b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
+@@ -1066,7 +1066,6 @@ static int dss_video_pll_probe(struct platform_device *pdev)
+ static int dss_bind(struct device *dev)
+ {
+ 	struct platform_device *pdev = to_platform_device(dev);
+-	struct resource *dss_mem;
+ 	u32 rev;
+ 	int r;
+ 
+@@ -1076,18 +1075,9 @@ static int dss_bind(struct device *dev)
+ 	if (!dss.feat)
+ 		return -ENODEV;
+ 
+-	dss_mem = platform_get_resource(dss.pdev, IORESOURCE_MEM, 0);
+-	if (!dss_mem) {
+-		DSSERR("can't get IORESOURCE_MEM DSS\n");
+-		return -EINVAL;
+-	}
+-
+-	dss.base = devm_ioremap(&pdev->dev, dss_mem->start,
+-				resource_size(dss_mem));
+-	if (!dss.base) {
+-		DSSERR("can't ioremap DSS\n");
+-		return -ENOMEM;
+-	}
++	dss.base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(dss.base))
++		return PTR_ERR(dss.base);
+ 
+ 	r = dss_get_clocks();
+ 	if (r)
+diff --git a/drivers/video/fbdev/omap2/omapfb/dss/venc.c b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
+index ed283029ad95..c9082689cd44 100644
+--- a/drivers/video/fbdev/omap2/omapfb/dss/venc.c
++++ b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
+@@ -806,7 +806,6 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
+ {
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	u8 rev_id;
+-	struct resource *venc_mem;
+ 	int r;
+ 
+ 	venc.pdev = pdev;
+@@ -815,18 +814,9 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
+ 
+ 	venc.wss_data = 0;
+ 
+-	venc_mem = platform_get_resource(venc.pdev, IORESOURCE_MEM, 0);
+-	if (!venc_mem) {
+-		DSSERR("can't get IORESOURCE_MEM VENC\n");
+-		return -EINVAL;
+-	}
+-
+-	venc.base = devm_ioremap(&pdev->dev, venc_mem->start,
+-				 resource_size(venc_mem));
+-	if (!venc.base) {
+-		DSSERR("can't ioremap VENC\n");
+-		return -ENOMEM;
+-	}
++	venc.base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(venc.base))
++		return PTR_ERR(venc.base);
+ 
+ 	r = venc_get_clocks(pdev);
+ 	if (r)
+-- 
+2.53.0
 
-Martin Blumenstingl (3):
-      dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
-      phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
-      dt-bindings: display: meson-vpu: Add the CVBS DAC properties
-
- .../bindings/display/amlogic,meson-vpu.yaml        |  12 +
- .../bindings/phy/amlogic,meson-cvbs-dac.yaml       |  90 ++++
- .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |   9 +
- arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |  11 +
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   9 +
- arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   4 +
- arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   4 +
- drivers/gpu/drm/meson/Kconfig                      |   1 +
- drivers/gpu/drm/meson/meson_encoder_cvbs.c         | 210 +++++++--
- drivers/gpu/drm/meson/meson_venc.c                 |  13 -
- drivers/phy/amlogic/Kconfig                        |  17 +
- drivers/phy/amlogic/Makefile                       |   1 +
- drivers/phy/amlogic/phy-meson-cvbs-dac.c           | 514 +++++++++++++++++++++
- 13 files changed, 845 insertions(+), 50 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261225-cvbs-community-2f2a4b89f5cf
-
-Best regards,
---  
-Cheng Li <cheng.li@amlogic.com>
