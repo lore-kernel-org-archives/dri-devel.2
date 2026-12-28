@@ -2,48 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E5C606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19817606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=asaFXA7f
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FCEF10EA9A;
-	Mon, 28 Dec 2026 08:25:47 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 033CB10ED0C
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:36:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D61A910ED38;
+	Mon, 28 Dec 2026 08:25:50 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB5A310ED0C;
+ Mon, 28 Dec 2026 06:29:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Kz
- NTIY1RjuDwj9jxu8bxmZKYgVn19pjNB+Q3ej2trTo=; b=asaFXA7fxUEhlfYzjc
- pO40Zq4ezqpoTCBLMpS7PFIX6zXC4tBRfBEXN1azuhU3vEkltDIRwKD8HY6TZ72t
- UT/0jjqDv0FoXdPNbb78dz1O0+rxx/QfZb8lk0AwbP2g8fJ21p9lv+6C3qc5wad/
- 4139j6bc69iIsSLMfm6/75a/w=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ux
+ v6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=; b=Pzcx+TiXMdmRdIi+xW
+ 89wKY6hlDlAJXp59AicSdQHlk402JIAVpaxbv4vs62Vt46w/w25ZGER+rOUkDCkH
+ yWxmArhcyeYe6nxmnSApnpYsxK2QR8mDA1aGMkhfUQJe4SFGuxEMYczOF3YorneM
+ 4WBQ3GOZzVTkkspfqZM9Sorvc=
 Received: from localhost.localdomain (unknown [])
- by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
- _____wA3FRHQATJrxSJlRw--.7318S2; 
- Mon, 28 Dec 2026 14:29:36 +0800 (CST)
+ by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S5;
+ Mon, 28 Dec 2026 14:28:32 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: lujianhua000@gmail.com
-Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] drm/panel: novatek-nt36523: support the additional supply
- rails
-Date: Mon, 28 Dec 2026 14:29:33 +0800
-Message-ID: <20261228062933.1718-1-riverzhou2000@163.com>
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
+ simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, arpith99@gmail.com,
+ hverkuil+cisco@kernel.org, gregkh@linuxfoundation.org,
+ sakari.ailus@linux.intel.com, j@metarealtyinc.ca, i@seaslug.moe,
+ arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 3/13] drm/msm/dsi: trigger read commands on the link that
+ issued them
+Date: Mon, 28 Dec 2026 14:28:15 +0800
+Message-ID: <20261228062827.1604-3-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <02-drm-panel-cover-20261228@163.com>
-References: <02-drm-panel-cover-20261228@163.com>
+In-Reply-To: <01-drm-msm-cover-20261228@163.com>
+References: <01-drm-msm-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wA3FRHQATJrxSJlRw--.7318S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw48GF1fCF1UWr4fGw4kWFg_yoWrtw15pF
- 4xXF9IyrZ5JFyIkrZrCFWIy3W5XF4xKa4fKrs7G3yrA3W5tFWUWr1kJFWrZF1Fyrn5JF1a
- yFWIyF18CF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2mhwUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xHb32syAdHqLAAA3x
+X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXr13Ww1kGF18KFyxAr4kCrg_yoWrtrWrpF
+ W2qw4Ykr40y3WavwnFya1UAa43A3WSqayxGa45K343A3Waqw1UWF4qqa47KFy5ta48WF4j
+ qanFyFyUWr1SyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jRVb9UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BHLz2syAZEU-wAA3b
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,151 +70,112 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: ShioUmiusi <i@seaslug.moe>
 
-Panels in this family are not all powered from vddio alone. The vendor
-dsi_panel_pwr_supply entries for the NT36523 describe four rails - vddio,
-vdd, lab and ibb - enabled in that order, with a 20 ms settle after vddio
-and after ibb. Enabling them in the wrong order, or leaving lab and ibb
-unpowered, makes the panel stop answering DCS and the init sequence times
-out with -110.
+msm_dsi_manager_cmd_xfer_trigger() refuses to start a transfer on DSI_0
+whenever the two links are bonded, so that the slave link's write is started
+by the master's trigger. cmd_xfer() already exempts reads from that rule -
+it returns the expected length instead of silently dropping them - but the
+trigger path did not, so a read issued on DSI_0 was accepted and then never
+started, and the caller waited for a completion that could not arrive.
 
-Add the three optional rails, enable them in the documented order, and tear
-them down in reverse on disable and on a failed prepare. Existing DTs that
-only describe vddio keep working: the new rails are optional.
+Pass the direction down and apply the skip to writes only.
+
+While here, stop committing the same host twice: for a write on DSI_0 the
+master and slave pointers are the same host, and the old code called
+msm_dsi_host_cmd_xfer_commit() twice on it, the second time while the DMA was
+already running. Writes on the slave link still commit both hosts, reads
+commit only the link that issued them.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36523.c | 83 ++++++++++++++++++-
- 1 file changed, 81 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h         |  3 ++-
+ drivers/gpu/drm/msm/dsi/dsi_host.c    |  7 ++++---
+ drivers/gpu/drm/msm/dsi/dsi_manager.c | 21 ++++++++++++++++-----
+ 3 files changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-index 23a2ae0f1..4a168dd35 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-@@ -33,6 +33,9 @@ struct panel_info {
- 	struct gpio_desc *reset_gpio;
- 	struct backlight_device *backlight;
- 	struct regulator *vddio;
-+	struct regulator *vdd;
-+	struct regulator *lab;
-+	struct regulator *ibb;
- };
- 
- struct panel_desc {
-@@ -1006,22 +1009,66 @@ static int nt36523_prepare(struct drm_panel *panel)
- 	struct panel_info *pinfo = to_panel_info(panel);
- 	int ret;
- 
-+	/*
-+	 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
-+	 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
-+	 * DCS if the order is wrong; the symptom is the init sequence timing
-+	 * out with -110.
-+	 */
- 	ret = regulator_enable(pinfo->vddio);
- 	if (ret) {
- 		dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
- 		return ret;
- 	}
-+	msleep(20);
-+
-+	if (pinfo->vdd) {
-+		ret = regulator_enable(pinfo->vdd);
-+		if (ret) {
-+			dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
-+			goto err_vddio;
-+		}
-+	}
-+
-+	if (pinfo->lab) {
-+		ret = regulator_enable(pinfo->lab);
-+		if (ret) {
-+			dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
-+			goto err_vdd;
-+		}
-+	}
-+
-+	if (pinfo->ibb) {
-+		ret = regulator_enable(pinfo->ibb);
-+		if (ret) {
-+			dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
-+			goto err_lab;
-+		}
-+		msleep(20);
-+	}
- 
- 	nt36523_reset(pinfo);
- 
- 	ret = pinfo->desc->init_sequence(pinfo);
- 	if (ret < 0) {
--		regulator_disable(pinfo->vddio);
- 		dev_err(panel->dev, "failed to initialize panel: %d\n", ret);
--		return ret;
-+		goto err_ibb;
- 	}
- 
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..06401fc00 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -51,7 +51,8 @@ struct msm_dsi {
+ int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
+ 				   struct drm_encoder *encoder);
+ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg);
+-bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len);
++bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
++				      bool is_read);
+ int msm_dsi_manager_register(struct msm_dsi *msm_dsi);
+ void msm_dsi_manager_unregister(struct msm_dsi *msm_dsi);
+ void msm_dsi_manager_tpg_enable(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d21438a5b..0245843c2 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1448,7 +1448,7 @@ int dsi_dma_base_get_v2(struct msm_dsi_host *msm_host, uint64_t *dma_base)
  	return 0;
-+
-+err_ibb:
-+	if (pinfo->ibb)
-+		regulator_disable(pinfo->ibb);
-+err_lab:
-+	if (pinfo->lab)
-+		regulator_disable(pinfo->lab);
-+err_vdd:
-+	if (pinfo->vdd)
-+		regulator_disable(pinfo->vdd);
-+err_vddio:
-+	regulator_disable(pinfo->vddio);
-+	return ret;
  }
  
- static int nt36523_disable(struct drm_panel *panel)
-@@ -1051,6 +1098,14 @@ static int nt36523_unprepare(struct drm_panel *panel)
- 	struct panel_info *pinfo = to_panel_info(panel);
+-static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
++static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len, bool is_read)
+ {
+ 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
+ 	int ret;
+@@ -1466,7 +1466,8 @@ static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
+ 	dsi_wait4video_eng_busy(msm_host);
  
- 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
-+
-+	/* Tear down in reverse order */
-+	if (pinfo->ibb)
-+		regulator_disable(pinfo->ibb);
-+	if (pinfo->lab)
-+		regulator_disable(pinfo->lab);
-+	if (pinfo->vdd)
-+		regulator_disable(pinfo->vdd);
- 	regulator_disable(pinfo->vddio);
+ 	triggered = msm_dsi_manager_cmd_xfer_trigger(
+-						msm_host->id, dma_base, len);
++						msm_host->id, dma_base, len,
++						is_read);
+ 	if (triggered) {
+ 		ret = wait_for_completion_timeout(&msm_host->dma_comp,
+ 					msecs_to_jiffies(200));
+@@ -1561,7 +1562,7 @@ static int dsi_cmds2buf_tx(struct msm_dsi_host *msm_host,
+ 		return -EINVAL;
+ 	}
  
- 	return 0;
-@@ -1182,6 +1237,30 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(pinfo->vddio))
- 		return dev_err_probe(dev, PTR_ERR(pinfo->vddio), "failed to get vddio regulator\n");
+-	ret = dsi_cmd_dma_tx(msm_host, len);
++	ret = dsi_cmd_dma_tx(msm_host, len, msg->rx_buf && msg->rx_len);
+ 	if (ret < 0) {
+ 		pr_err("%s: cmd dma tx failed, type=0x%x, data0=0x%x, len=%d, ret=%d\n",
+ 			__func__, msg->type, (*(u8 *)(msg->tx_buf)), len, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index 959daa88b..199cbfb67 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -539,17 +539,28 @@ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg)
+ 	return ret;
+ }
  
+-bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len)
++bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
++				      bool is_read)
+ {
+ 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
+ 	struct msm_dsi *msm_dsi0 = dsi_mgr_get_dsi(DSI_0);
+ 	struct mipi_dsi_host *host = msm_dsi->host;
+ 
+-	if (IS_SYNC_NEEDED() && (id == DSI_0))
+-		return false;
 +	/*
-+	 * vdd / lab / ibb are entries 1..3 of the vendor dsi_panel_pwr_supply.
-+	 * They are optional so that a DT which only describes vddio still
-+	 * probes instead of failing outright.
++	 * The bonded-sync skip applies to writes only: cmd_xfer() already
++	 * exempts reads, and a read has to be triggered on whichever link
++	 * issued it. A write on the slave link is also started by the
++	 * master's trigger, so commit both; on DSI_0 the two pointers are
++	 * the same host and committing twice would restart the transfer.
 +	 */
-+	pinfo->vdd = devm_regulator_get_optional(dev, "vdd");
-+	if (IS_ERR(pinfo->vdd)) {
-+		if (PTR_ERR(pinfo->vdd) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(pinfo->vdd), "failed to get vdd regulator\n");
-+		pinfo->vdd = NULL;
++	if (!is_read && IS_SYNC_NEEDED()) {
++		if (id == DSI_0)
++			return false;
+ 
+-	if (IS_SYNC_NEEDED() && msm_dsi0)
+-		msm_dsi_host_cmd_xfer_commit(msm_dsi0->host, dma_base, len);
++		if (msm_dsi0)
++			msm_dsi_host_cmd_xfer_commit(msm_dsi0->host,
++						     dma_base, len);
 +	}
-+	pinfo->lab = devm_regulator_get_optional(dev, "lab");
-+	if (IS_ERR(pinfo->lab)) {
-+		if (PTR_ERR(pinfo->lab) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(pinfo->lab), "failed to get lab regulator\n");
-+		pinfo->lab = NULL;
-+	}
-+	pinfo->ibb = devm_regulator_get_optional(dev, "ibb");
-+	if (IS_ERR(pinfo->ibb)) {
-+		if (PTR_ERR(pinfo->ibb) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(pinfo->ibb), "failed to get ibb regulator\n");
-+		pinfo->ibb = NULL;
-+	}
-+
- 	pinfo->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(pinfo->reset_gpio))
- 		return dev_err_probe(dev, PTR_ERR(pinfo->reset_gpio), "failed to get reset gpio\n");
+ 
+ 	msm_dsi_host_cmd_xfer_commit(host, dma_base, len);
+ 
 -- 
 2.43.0
 
