@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99513606A682
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:43:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC19D606A682
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=kTZjFtGi
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KK6/SOPH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 391E410F0F3;
-	Mon, 28 Dec 2026 17:43:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C871A10F0F8;
+	Mon, 28 Dec 2026 17:43:18 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A10C010F0D2;
- Mon, 28 Dec 2026 17:42:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5963A10F0D5;
+ Mon, 28 Dec 2026 17:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=fsT40UB22s8X22MxE4p6QhuH/kABI3GMMLwJm3OmopQ=; t=1798479762; x=2113839762; 
- b=kTZjFtGiOSJlq+T28Cf6cuOniwteSXdrGBazVswSKs1iA2Gw709iyDrAKj8v75foU9Gt7ImTGHI
- 8XqJdBuLw0kWQo3crvVCaI0yVKkHSrAqEQdqfv/cmhr/jKd8z7TJA8Kaq8eYtjD7MX5Ja6+FAAWUc
- WlFJS25sipH2ITSqYvzfZQ4wHs50nG49YOQhQlTbqwVonOgoEP5rDPDRjfb+qjWlVA51EjYyF/Ji2
- DRokoTEARlkMH0vJpdkI0BFt98fnGv/fd6y/rvSxO1LuyIhcc5vGAswkZGT1XjXclV3eoJCB0Nc+c
- Yks48a7iXpbQupFpDIDq0ZqTYXXqPshqg9dw==;
+ bh=ZwOa3L2697PmQ52WirBwIash9pJxtJIhjPlXkJ35RNw=; t=1798479763; x=2113839763; 
+ b=KK6/SOPHDmanGTA95hp764Eipo/wnEpdXuz0QMNtM5r4vdvGXd2enHz1y477OHcRjOevGqU+OQJ
+ cnVy9bis1ZGDURkfkRWMYiUdGl1xnGgFeF5FxZbx2XOEn3noNNffY495xX9C86cEserYf4r82J56l
+ uYkPnbeiFfIELkicwrFvpEyLiTOpoOm18ykdu7Z55Hi1NO0GGt+oNVWSRIUOaGvwDXncrVAUYnKrk
+ fTY0RFWGD29P9fKnIXoDl374TWVxYQEmF3vXXTOHBbry658g7EtQuxHiUoMTtKFnTk2405Fx0n7WV
+ kjND+Ib3dOgEfIxg+/ayphWAVZy089jPEF8w==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xiEk5-0000000AnWR-0PJF; Mon, 28 Dec 2026 18:42:41 +0100
+ id 1xiEk5-0000000AnWZ-34Dl; Mon, 28 Dec 2026 18:42:41 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -35,10 +35,10 @@ Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Danilo Krummrich <dakr@kernel.org>,
  Matthew Brost <matthew.brost@intel.com>,
  Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH v2 04/10] drm/sched: Clamp priority againsts all provided
- schedulers
-Date: Mon, 28 Dec 2026 17:42:27 +0000
-Message-ID: <20261228174233.90250-5-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v2 05/10] drm/sched: Ignore stopped entity attempt to change
+ its run-queue
+Date: Mon, 28 Dec 2026 17:42:28 +0000
+Message-ID: <20261228174233.90250-6-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228174233.90250-1-tvrtko.ursulin@igalia.com>
 References: <20261228174233.90250-1-tvrtko.ursulin@igalia.com>
@@ -65,10 +65,13 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the priority is only clamped against the first scheduler in the
-provided list at drm_sched_entity_init() time. Now that we are ensuring
-all schedulers have been initialized lets expand the clamp against all and
-by doing so make this check more robust.
+Jobs submitted to a stopped entity do not go anywhere due how they are
+handled in drm_sched_rq_add_entity() so there is no point to allow them
+to change their run-queue. We can simply bail out early which makes
+entity->stopped a clearer boundary than it currently is.
+
+This is completely safe because it is always guaranteed entity->rq is
+valid if drm_sched_entity_init() succeeded.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Cc: Christian König <christian.koenig@amd.com>
@@ -76,46 +79,41 @@ Cc: Danilo Krummrich <dakr@kernel.org>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Philipp Stanner <phasta@kernel.org>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/scheduler/sched_entity.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index fe8cadce5362..c3c51bc11d19 100644
+index c3c51bc11d19..b5b975d698ee 100644
 --- a/drivers/gpu/drm/scheduler/sched_entity.c
 +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -132,6 +132,8 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 			  unsigned int num_sched_list,
- 			  atomic_t *guilty)
- {
-+	unsigned int i;
-+
- 	if (!entity || !sched_list || !num_sched_list)
- 		return -EINVAL;
+@@ -605,13 +605,16 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 		return;
  
-@@ -151,17 +153,20 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 	entity->sched_list = num_sched_list > 1 ? sched_list : NULL;
- 	RB_CLEAR_NODE(&entity->rb_tree_node);
- 
--	if (priority >= sched_list[0]->num_user_rqs) {
-+	for (i = 0; i < num_sched_list; i++) {
-+		if (priority < sched_list[i]->num_user_rqs)
-+			continue;
+ 	spin_lock(&entity->lock);
 +
- 		/*
- 		 * The "priority" of an entity cannot exceed the number of
- 		 * run-queues of a scheduler. Protect against num_rqs being 0,
- 		 * by converting to signed. Choose the lowest priority
- 		 * available.
- 		 */
--		dev_err(sched_list[0]->dev, "entity with out-of-bounds priority:%u num_user_rqs:%u\n",
--			priority, sched_list[0]->num_user_rqs);
-+		dev_err(sched_list[i]->dev, "entity with out-of-bounds priority:%u num_user_rqs:%u\n",
-+			priority, sched_list[i]->num_user_rqs);
- 		priority = max_t(s32,
--				 (s32)sched_list[0]->num_user_rqs - 1,
-+				 (s32)sched_list[i]->num_user_rqs - 1,
- 				 (s32)DRM_SCHED_PRIORITY_KERNEL);
++	/* Cannot submit to stopped entity anyway so bail out early. */
++	if (entity->stopped)
++		goto out;
++
+ 	fence = entity->last_scheduled;
+ 
+ 	/* stay on the same engine if the previous job hasn't finished */
+-	if (fence && !dma_fence_is_signaled(fence)) {
+-		spin_unlock(&entity->lock);
+-		return;
+-	}
++	if (fence && !dma_fence_is_signaled(fence))
++		goto out;
+ 
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+ 	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+@@ -625,6 +628,7 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 			entity->sched_list = NULL;
  	}
+ 
++out:
+ 	spin_unlock(&entity->lock);
+ }
  
 -- 
 2.56.1
