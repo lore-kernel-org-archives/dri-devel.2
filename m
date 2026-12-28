@@ -2,26 +2,26 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390C3606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC20D606A684
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 06:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yk6mxtz8
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mK8BZvRV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B91510ED06;
-	Mon, 28 Dec 2026 06:11:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1FE3C10ED07;
+	Mon, 28 Dec 2026 06:11:31 +0000 (UTC)
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3518E10ED07
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C993B10ED06
  for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sL
- zFZ1ojWWxZ3KHifSXEcAOyr6sqON4mgeODSuEn9jM=; b=Yk6mxtz8CnaaWNhwZX
- YGDUJ0LtS36dLZz8bcQIYRwP+O9lrbk834uyr1DUIzZ71Si6kDLi+VdmcuZCMNS7
- lzbBtpmpUOhwywjAPoar+RX6oBnRR/1DpiV7tFnPGrW2luWycFhpUDm0nYdPw1xM
- SCSLTanSy1PMuU5D+T9fMBj54=
+ s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fB
+ K8JsGsJEotO3gtdtnJurc+zVeyxrei/qrDGtAAPSQ=; b=mK8BZvRV0eNKhZ6S01
+ 8gQILQCB3j6tJzVsT5cs2tnYNJKkJ2JTIF+dV6mNyJyQi29RylypvPihTdJvVgF5
+ 4qBsENyCG70S5x0gLvZF3UbD3g0Pta6oOudPz2M3C2GA2gyCC2eLzSAOqdZdCoQF
+ Y4+h9Q6oKj/YscfGYJN2PQTDQ=
 Received: from localhost.localdomain (unknown [])
  by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id
- _____wDnj69u_TFrTSkORQ--.16938S3; 
- Mon, 28 Dec 2026 14:10:57 +0800 (CST)
+ _____wDnj69u_TFrTSkORQ--.16938S2; 
+ Mon, 28 Dec 2026 14:10:55 +0800 (CST)
 From: oushixiong1025@163.com
 To: Thomas Zimmermann <tzimmermann@suse.de>
 Cc: Dave Airlie <airlied@redhat.com>, Sean Paul <sean@poorly.run>,
@@ -29,22 +29,20 @@ Cc: Dave Airlie <airlied@redhat.com>, Sean Paul <sean@poorly.run>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Shixiong Ou <oushixiong@kylinos.cn>
-Subject: [PATCH 2/2] [RFC] drm/udl: Defer damage upload to a plane damage
- worker
-Date: Mon, 28 Dec 2026 14:10:40 +0800
-Message-Id: <20261228061040.414278-2-oushixiong1025@163.com>
+Subject: [PATCH 1/2] [RFC] drm/plane-damage-worker: Add helper for deferred
+ plane damage
+Date: Mon, 28 Dec 2026 14:10:39 +0800
+Message-Id: <20261228061040.414278-1-oushixiong1025@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261228061040.414278-1-oushixiong1025@163.com>
-References: <20261228061040.414278-1-oushixiong1025@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnj69u_TFrTSkORQ--.16938S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtrykWF13AF1ktr4xGFWxZwb_yoWxZry3pF
- 45AF98trW5tFs8Wa47Cw42yrW3Ca1xKa48KrW8G39a9F15Kry7Cas5AF93uF45JrWDW3W3
- Xr9FyryDC3Wjkr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jI1v3UUUUU=
-X-CM-SenderInfo: xrxvxxx0lr0wirqskqqrwthudrp/xtbC4RHC0Wsx-XHM7gAA3X
+X-CM-TRANSID: _____wDnj69u_TFrTSkORQ--.16938S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWfGFWxAF47KF18Aw4xtF13Arb_yoW8WF45Ao
+ WfXa1avw10kwn5XFZ8uF48G3WrZFWkCF45Aw43Wr4v93WkXw1YyFWYgr1YkFWxAr1Fkr1D
+ Ja4aqF4Sy3WYya93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+ AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU2ku4UUUUU
+X-CM-SenderInfo: xrxvxxx0lr0wirqskqqrwthudrp/xtbC4g-B0Gsx-W+XrAAA3P
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,195 +64,454 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Shixiong Ou <oushixiong@kylinos.cn>
 
-Convert udl to drm_plane_damage_worker. The USB transfer no longer runs
-from atomic_update(), but from a workqueue at a rate limited by the
-display refresh. Drop the shadow-plane state, which is no longer needed
-now that the worker maps the framebuffer itself.
+Drivers for displays on slow serial buses cannot upload framebuffer
+damage synchronously from their plane's atomic_update(): the transfer
+may block for milliseconds and stall the atomic commit of the whole
+display pipeline.
 
-Cancel pending damage flushes on suspend and before tearing down the
-URB list.
+Add a plane damage worker that accumulates damage rectangles of a
+plane, merges them into a single bounding box and uploads the result
+from a workqueue at most once per display refresh cycle. The worker
+holds a reference on the framebuffer, enters the DRM device, acquires
+CPU access and maps the framebuffer for the flush callback, so drivers
+do not have to track the lifetime of the framebuffer or of plane-state
+mappings.
 
 Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
 ---
- drivers/gpu/drm/udl/udl_drv.c     |  3 ++
- drivers/gpu/drm/udl/udl_drv.h     |  3 ++
- drivers/gpu/drm/udl/udl_main.c    |  3 ++
- drivers/gpu/drm/udl/udl_modeset.c | 62 +++++++++++++++----------------
- 4 files changed, 39 insertions(+), 32 deletions(-)
+ Documentation/gpu/drm-kms.rst             |   9 +
+ drivers/gpu/drm/Makefile                  |   1 +
+ drivers/gpu/drm/drm_plane_damage_worker.c | 267 ++++++++++++++++++++++
+ include/drm/drm_plane_damage_worker.h     | 114 +++++++++
+ 4 files changed, 391 insertions(+)
+ create mode 100644 drivers/gpu/drm/drm_plane_damage_worker.c
+ create mode 100644 include/drm/drm_plane_damage_worker.h
 
-diff --git a/drivers/gpu/drm/udl/udl_drv.c b/drivers/gpu/drm/udl/udl_drv.c
-index 1922988625eb..11f202a6c5bb 100644
---- a/drivers/gpu/drm/udl/udl_drv.c
-+++ b/drivers/gpu/drm/udl/udl_drv.c
-@@ -29,6 +29,9 @@ static int udl_usb_suspend(struct usb_interface *interface,
- 	if (ret)
- 		return ret;
+diff --git a/Documentation/gpu/drm-kms.rst b/Documentation/gpu/drm-kms.rst
+index 8988fd64369b..f4dade4a9212 100644
+--- a/Documentation/gpu/drm-kms.rst
++++ b/Documentation/gpu/drm-kms.rst
+@@ -409,6 +409,15 @@ Plane Damage Tracking Functions Reference
+ .. kernel-doc:: include/drm/drm_damage_helper.h
+    :internal:
  
-+	/* Stop damage flushing before the USB device goes to sleep */
-+	drm_plane_damage_worker_cleanup(&udl->damage_worker);
++Plane Damage Worker
++-------------------
 +
- 	udl_sync_pending_urbs(udl);
- 	return 0;
- }
-diff --git a/drivers/gpu/drm/udl/udl_drv.h b/drivers/gpu/drm/udl/udl_drv.h
-index 145bb95ccc48..6e8c94ec2eea 100644
---- a/drivers/gpu/drm/udl/udl_drv.h
-+++ b/drivers/gpu/drm/udl/udl_drv.h
-@@ -16,6 +16,7 @@
- 
- #include <drm/drm_connector.h>
- #include <drm/drm_crtc.h>
-+#include <drm/drm_plane_damage_worker.h>
- #include <drm/drm_device.h>
- #include <drm/drm_encoder.h>
- #include <drm/drm_framebuffer.h>
-@@ -59,6 +60,8 @@ struct udl_device {
- 	struct drm_connector connector;
- 
- 	struct urb_list urbs;
++.. kernel-doc:: drivers/gpu/drm/drm_plane_damage_worker.c
++   :export:
 +
-+	struct drm_plane_damage_worker damage_worker;
- };
- 
- #define to_udl(x) container_of(x, struct udl_device, drm)
-diff --git a/drivers/gpu/drm/udl/udl_main.c b/drivers/gpu/drm/udl/udl_main.c
-index 17950fe3a0ec..9e6aaf1a7b95 100644
---- a/drivers/gpu/drm/udl/udl_main.c
-+++ b/drivers/gpu/drm/udl/udl_main.c
-@@ -380,6 +380,9 @@ int udl_init(struct udl_device *udl)
- 
- int udl_drop_usb(struct udl_device *udl)
- {
-+	/* No more damage flushes once the URB list is gone */
-+	drm_plane_damage_worker_cleanup(&udl->damage_worker);
++.. kernel-doc:: include/drm/drm_plane_damage_worker.h
++   :internal:
 +
- 	udl_free_urb_list(udl);
+ Plane Panic Feature
+ -------------------
  
- 	return 0;
-diff --git a/drivers/gpu/drm/udl/udl_modeset.c b/drivers/gpu/drm/udl/udl_modeset.c
-index 02138457a97b..3196ab5a7a0d 100644
---- a/drivers/gpu/drm/udl/udl_modeset.c
-+++ b/drivers/gpu/drm/udl/udl_modeset.c
-@@ -9,15 +9,15 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/iosys-map.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_crtc_helper.h>
--#include <drm/drm_damage_helper.h>
-+#include <drm/drm_plane_damage_worker.h>
- #include <drm/drm_drv.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_fourcc.h>
--#include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_gem_shmem_helper.h>
- #include <drm/drm_modeset_helper_vtables.h>
-@@ -202,12 +202,12 @@ static long udl_log_cpp(unsigned int cpp)
- }
- 
- static int udl_handle_damage(struct drm_framebuffer *fb,
--			     const struct iosys_map *map,
-+			     const struct iosys_map *data,
- 			     const struct drm_rect *clip)
- {
- 	struct drm_device *dev = fb->dev;
- 	struct udl_device *udl = to_udl(dev);
--	void *vaddr = map->vaddr; /* TODO: Use mapping abstraction properly */
-+	void *vaddr = data->vaddr; /* TODO: Use mapping abstraction properly */
- 	int i, ret;
- 	char *cmd;
- 	struct urb *urb;
-@@ -249,6 +249,22 @@ static int udl_handle_damage(struct drm_framebuffer *fb,
- 	return 0;
- }
- 
+diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
+index 2c6bc093a923..6e227493abc5 100644
+--- a/drivers/gpu/drm/Makefile
++++ b/drivers/gpu/drm/Makefile
+@@ -151,6 +151,7 @@ drm_kms_helper-y := \
+ 	drm_gem_framebuffer_helper.o \
+ 	drm_kms_helper_common.o \
+ 	drm_modeset_helper.o \
++	drm_plane_damage_worker.o \
+ 	drm_plane_helper.o \
+ 	drm_probe_helper.o \
+ 	drm_self_refresh_helper.o \
+diff --git a/drivers/gpu/drm/drm_plane_damage_worker.c b/drivers/gpu/drm/drm_plane_damage_worker.c
+new file mode 100644
+index 000000000000..3079c64695fb
+--- /dev/null
++++ b/drivers/gpu/drm/drm_plane_damage_worker.c
+@@ -0,0 +1,267 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
-+ * Flush callback of the damage worker. Uploads the accumulated damage
-+ * area from the framebuffer's current content to the device.
++ * Copyright (c) 2026 KylinSoft Co., Ltd.
 + */
-+static void udl_damage_flush(struct drm_plane_damage_worker *worker,
-+			     struct drm_framebuffer *fb,
-+			     struct iosys_map *data,
-+			     const struct drm_rect *clip)
-+{
-+	int ret;
 +
-+	ret = udl_handle_damage(fb, data, clip);
-+	if (ret)
-+		drm_warn(fb->dev, "Failed to flush plane damage: %d\n", ret);
++#include <linux/container_of.h>
++#include <linux/dma-direction.h>
++#include <linux/iosys-map.h>
++#include <linux/jiffies.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/spinlock.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_damage_helper.h>
++#include <drm/drm_device.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_fourcc.h>
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_plane.h>
++#include <drm/drm_plane_damage_worker.h>
++
++/* Fallback pacing interval for display modes without a pixel clock */
++#define DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD	msecs_to_jiffies(16)
++
++static void drm_plane_damage_worker_accumulate(struct drm_plane_damage_worker *worker,
++					       const struct drm_rect *clip)
++{
++	worker->clip.x1 = min(worker->clip.x1, clip->x1);
++	worker->clip.y1 = min(worker->clip.y1, clip->y1);
++	worker->clip.x2 = max(worker->clip.x2, clip->x2);
++	worker->clip.y2 = max(worker->clip.y2, clip->y2);
 +}
 +
- /*
-  * Primary plane
-  */
-@@ -282,38 +298,15 @@ static int udl_primary_plane_helper_atomic_check(struct drm_plane *plane,
- static void udl_primary_plane_helper_atomic_update(struct drm_plane *plane,
- 						   struct drm_atomic_commit *state)
- {
--	struct drm_device *dev = plane->dev;
--	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
--	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
--	struct drm_framebuffer *fb = plane_state->fb;
-+	struct udl_device *udl = to_udl(plane->dev);
- 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
--	struct drm_atomic_helper_damage_iter iter;
--	struct drm_rect damage;
--	int ret, idx;
--
--	if (!fb)
--		return; /* no framebuffer; plane is disabled */
--
--	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
--	if (ret)
--		return;
--
--	if (!drm_dev_enter(dev, &idx))
--		goto out_drm_gem_fb_end_cpu_access;
--
--	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
--	drm_atomic_for_each_plane_damage(&iter, &damage) {
--		udl_handle_damage(fb, &shadow_plane_state->data[0], &damage);
--	}
--
--	drm_dev_exit(idx);
-+	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
- 
--out_drm_gem_fb_end_cpu_access:
--	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-+	drm_plane_damage_worker_update(&udl->damage_worker, old_plane_state,
-+				       plane_state);
- }
- 
- static const struct drm_plane_helper_funcs udl_primary_plane_helper_funcs = {
--	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
- 	.atomic_check = udl_primary_plane_helper_atomic_check,
- 	.atomic_update = udl_primary_plane_helper_atomic_update,
- };
-@@ -322,7 +315,9 @@ static const struct drm_plane_funcs udl_primary_plane_funcs = {
- 	.update_plane = drm_atomic_helper_update_plane,
- 	.disable_plane = drm_atomic_helper_disable_plane,
- 	.destroy = drm_plane_cleanup,
--	DRM_GEM_SHADOW_PLANE_FUNCS,
-+	.atomic_create_state = drm_atomic_helper_plane_create_state,
-+	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
- };
- 
- /*
-@@ -543,6 +538,9 @@ int udl_modeset_init(struct udl_device *udl)
- 	ret = drm_mode_config_create_initial_state(dev);
- 	if (ret)
- 		return ret;
++/*
++ * The worker never flushes more often than about once per display refresh
++ * cycle. Track the refresh period from the CRTC's adjusted mode and use it
++ * as the delay for the delayed work.
++ */
++static void drm_plane_damage_worker_update_period(struct drm_plane_damage_worker *worker,
++						  const struct drm_plane_state *plane_state)
++{
++	const struct drm_display_mode *mode;
++	u64 period_us;
 +
-+	drm_plane_damage_worker_init(&udl->damage_worker, dev, udl_damage_flush);
++	if (!plane_state->crtc || !plane_state->crtc->state)
++		return;
 +
- 	drmm_kms_helper_poll_init(dev);
- 
- 	return 0;
++	mode = &plane_state->crtc->state->adjusted_mode;
++	if (!mode->clock || !mode->htotal || !mode->vtotal)
++		return;
++
++	/* period = htotal * vtotal / pixel-clock, in microseconds */
++	period_us = (u64)mode->htotal * mode->vtotal * 1000;
++	do_div(period_us, mode->clock);
++
++	WRITE_ONCE(worker->period,
++		   max_t(unsigned long, usecs_to_jiffies(period_us), 1));
++}
++
++/*
++ * Determine the visible area of the plane in framebuffer coordinates. This
++ * mirrors the geometry that drm_atomic_helper_damage_iter_init() reports
++ * for full-plane updates, so the two never disagree on what a full update
++ * covers.
++ */
++static void drm_plane_damage_worker_full_clip(const struct drm_plane_state *plane_state,
++					      struct drm_rect *clip)
++{
++	struct drm_rect src = drm_plane_state_src(plane_state);
++
++	clip->x1 = src.x1 >> 16;
++	clip->y1 = src.y1 >> 16;
++	clip->x2 = (src.x2 >> 16) + !!(src.x2 & 0xFFFF);
++	clip->y2 = (src.y2 >> 16) + !!(src.y2 & 0xFFFF);
++}
++
++static void drm_plane_damage_worker_flush_work(struct work_struct *work)
++{
++	struct drm_plane_damage_worker *worker =
++		container_of(work, struct drm_plane_damage_worker, work.work);
++	struct iosys_map map[DRM_FORMAT_MAX_PLANES];
++	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
++	struct drm_framebuffer *fb;
++	struct drm_rect clip;
++	unsigned long flags;
++	int idx, ret;
++
++	spin_lock_irqsave(&worker->lock, flags);
++	worker->scheduled = false;
++	if (!worker->pending) {
++		spin_unlock_irqrestore(&worker->lock, flags);
++		return;
++	}
++	fb = worker->fb;
++	clip = worker->clip;
++	worker->pending = false;
++	worker->fb = NULL;
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (!drm_dev_enter(worker->dev, &idx))
++		goto out_put_fb;
++
++	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
++	if (ret)
++		goto out_dev_exit;
++
++	ret = drm_gem_fb_vmap(fb, map, data);
++	if (ret)
++		goto out_end_cpu_access;
++
++	worker->flush(worker, fb, data, &clip);
++
++	drm_gem_fb_vunmap(fb, map);
++out_end_cpu_access:
++	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
++out_dev_exit:
++	drm_dev_exit(idx);
++out_put_fb:
++	drm_framebuffer_put(fb);
++}
++
++/**
++ * drm_plane_damage_worker_init - Initialize a plane damage worker
++ * @worker: The worker to initialize
++ * @dev: The DRM device that the worker flushes to
++ * @flush: Callback that uploads the given damage area of a framebuffer
++ *
++ * Initializes @worker for use with the plane's atomic_update()
++ * implementation. The pacing interval is set to a default that is updated
++ * from the current display mode by drm_plane_damage_worker_update().
++ */
++void drm_plane_damage_worker_init(struct drm_plane_damage_worker *worker,
++				  struct drm_device *dev,
++				  drm_plane_damage_worker_flush_t flush)
++{
++	spin_lock_init(&worker->lock);
++	INIT_DELAYED_WORK(&worker->work, drm_plane_damage_worker_flush_work);
++	worker->dev = dev;
++	worker->flush = flush;
++	worker->period = DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD;
++	worker->fb = NULL;
++	worker->pending = false;
++	worker->scheduled = false;
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_init);
++
++/**
++ * drm_plane_damage_worker_cleanup - Stop a plane damage worker
++ * @worker: The worker to clean up
++ *
++ * Cancels a pending flush and waits for an ongoing flush to finish. Any
++ * damage that has not been flushed yet is dropped and the worker's
++ * reference on the framebuffer is released.
++ *
++ * Call this function from the driver's suspend and teardown paths. After
++ * cleanup, the worker can be used again; drm_plane_damage_worker_update()
++ * re-activates it on the next plane update.
++ */
++void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *worker)
++{
++	struct drm_framebuffer *fb = NULL;
++	unsigned long flags;
++
++	cancel_delayed_work_sync(&worker->work);
++
++	spin_lock_irqsave(&worker->lock, flags);
++	if (worker->pending) {
++		fb = worker->fb;
++		worker->pending = false;
++		worker->fb = NULL;
++	}
++	worker->scheduled = false;
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (fb)
++		drm_framebuffer_put(fb);
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_cleanup);
++
++/**
++ * drm_plane_damage_worker_update - Record plane damage for asynchronous flushing
++ * @worker: The plane damage worker
++ * @old_plane_state: Old plane state of the atomic update
++ * @plane_state: New plane state of the atomic update
++ *
++ * Call this function from the plane's atomic_update() implementation
++ * instead of uploading the damaged area synchronously. The worker
++ * accumulates the damage of the plane's current framebuffer and uploads it
++ * asynchronously, at most once per display refresh cycle.
++ *
++ * If the atomic update switches to a new framebuffer, the whole visible
++ * area is marked as damaged and any damage pending for the old framebuffer
++ * is dropped.
++ *
++ * This function must be called in a context that can schedule a worker.
++ * The refresh period for pacing the flushes is taken from the adjusted mode
++ * of the new CRTC state (plane_state->crtc->state), so callers must pass
++ * plane state whose CRTC state has already been updated. With
++ * drm_atomic_helper_commit(), this is the case inside atomic_update().
++ */
++void drm_plane_damage_worker_update(struct drm_plane_damage_worker *worker,
++				    const struct drm_plane_state *old_plane_state,
++				    const struct drm_plane_state *plane_state)
++{
++	struct drm_framebuffer *fb = plane_state->fb;
++	struct drm_framebuffer *old_fb = NULL;
++	struct drm_rect clip;
++	bool full_update = false;
++	bool schedule = false;
++	unsigned long period = 0;
++	unsigned long flags;
++
++	if (!fb || !plane_state->visible) {
++		spin_lock_irqsave(&worker->lock, flags);
++		if (worker->pending) {
++			old_fb = worker->fb;
++			worker->pending = false;
++			worker->fb = NULL;
++		}
++		worker->scheduled = false;
++		spin_unlock_irqrestore(&worker->lock, flags);
++		cancel_delayed_work(&worker->work);
++		if (old_fb)
++			drm_framebuffer_put(old_fb);
++		return;
++	}
++
++	drm_plane_damage_worker_update_period(worker, plane_state);
++
++	if (!old_plane_state || old_plane_state->fb != fb) {
++		full_update = true;
++		drm_plane_damage_worker_full_clip(plane_state, &clip);
++	} else if (!drm_atomic_helper_damage_merged(old_plane_state,
++						    plane_state, &clip)) {
++		return;
++	}
++
++	spin_lock_irqsave(&worker->lock, flags);
++	if (worker->pending && worker->fb == fb && !full_update) {
++		drm_plane_damage_worker_accumulate(worker, &clip);
++	} else {
++		if (worker->pending) {
++			old_fb = worker->fb;
++			worker->pending = false;
++			worker->fb = NULL;
++		}
++		drm_framebuffer_get(fb);
++		worker->fb = fb;
++		worker->clip = clip;
++		worker->pending = true;
++	}
++	if (!worker->scheduled) {
++		worker->scheduled = true;
++		schedule = true;
++		period = READ_ONCE(worker->period);
++	}
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (schedule)
++		queue_delayed_work(system_long_wq, &worker->work, period);
++	if (old_fb)
++		drm_framebuffer_put(old_fb);
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_update);
+diff --git a/include/drm/drm_plane_damage_worker.h b/include/drm/drm_plane_damage_worker.h
+new file mode 100644
+index 000000000000..ba37b559ba02
+--- /dev/null
++++ b/include/drm/drm_plane_damage_worker.h
+@@ -0,0 +1,114 @@
++/* SPDX-License-Identifier: GPL-2.0 OR MIT */
++/*
++ * Copyright (c) 2026 KylinSoft Co., Ltd.
++ */
++
++#ifndef DRM_PLANE_DAMAGE_WORKER_H_
++#define DRM_PLANE_DAMAGE_WORKER_H_
++
++#include <linux/spinlock_types.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_rect.h>
++
++struct drm_device;
++struct drm_framebuffer;
++struct drm_plane_state;
++struct iosys_map;
++
++struct drm_plane_damage_worker;
++
++/**
++ * typedef drm_plane_damage_worker_flush_t - flushes a damage rectangle to
++ * the device
++ * @worker: the plane damage worker
++ * @fb: the framebuffer that contains the damage
++ * @data: the framebuffer's kernel mapping, one entry per plane; each entry
++ *        points at the plane's pixel data with the plane's offset within its
++ *        buffer object already applied
++ * @clip: the damage rectangle in framebuffer coordinates
++ *
++ * The callback uploads the given rectangle of @fb to the display device. It
++ * runs in the context of %system_long_wq and may block, for example on USB or
++ * SPI transfers. The callback must not retain @fb or @data after returning;
++ * the worker releases the mapping and the reference on @fb.
++ */
++typedef void (*drm_plane_damage_worker_flush_t)(struct drm_plane_damage_worker *worker,
++						struct drm_framebuffer *fb,
++						struct iosys_map *data,
++						const struct drm_rect *clip);
++
++/**
++ * struct drm_plane_damage_worker - deferred flushing of plane damage
++ *
++ * A plane damage worker collects the damage of a display plane from atomic
++ * plane updates and uploads the damaged area to the display device
++ * asynchronously. It is meant for drivers that update the device over
++ * slow, serial interfaces (such as USB or SPI), where uploading the damage
++ * synchronously from the plane's atomic_update() would stall the commit
++ * for a long time.
++ *
++ * The worker keeps at most one pending flush per display refresh cycle:
++ * damage that is recorded while a flush is pending or in progress is
++ * accumulated into the pending flush instead of scheduling more work. The
++ * pending rectangle is merged with the newly recorded damage, so the device
++ * always receives the area that changed, but never more often than about
++ * once per refresh cycle. Uploading is bounded in this way even if the
++ * user space submits damage at a higher rate than the driver can keep up
++ * with; the flush always picks up the most recent damage.
++ *
++ * The worker holds a reference on the framebuffer while damage is pending.
++ * During a flush it enters the DRM device, acquires CPU access to the
++ * framebuffer and maps it into kernel address space. Drivers therefore
++ * neither have to keep a mapping of the plane state around nor track the
++ * lifetime of the framebuffer themselves.
++ *
++ * The worker operates on GEM framebuffers only; during a flush it maps the
++ * framebuffer with drm_gem_fb_vmap(). It is intended for single-plane
++ * framebuffers, because the flush callback receives one mapping per plane
++ * but not the number of planes. Drivers obtain their private state from
++ * the flush callback via container_of() on the embedded worker.
++ *
++ * Drivers embed an instance of this structure into their device structure
++ * and initialize it by calling drm_plane_damage_worker_init(). From the
++ * plane's atomic_update() implementation, call
++ * drm_plane_damage_worker_update() with the old and new plane state instead
++ * of flushing synchronously.
++ *
++ * Call drm_plane_damage_worker_cleanup() before suspending or when tearing
++ * down the device. It synchronizes with a running flush and releases the
++ * worker's reference on the framebuffer. After cleanup, the worker can be
++ * used again; new calls to drm_plane_damage_worker_update() will re-activate
++ * it.
++ */
++struct drm_plane_damage_worker {
++	/**
++	 * @dev: the DRM device that the worker flushes to
++	 */
++	struct drm_device *dev;
++
++	/**
++	 * @flush: driver callback that uploads a damage rectangle
++	 */
++	drm_plane_damage_worker_flush_t flush;
++
++	/* private: */
++	spinlock_t lock;
++	struct delayed_work work;
++	unsigned long period; /* minimum interval between flushes, in jiffies */
++	struct drm_framebuffer *fb; /* current framebuffer; referenced while damage is pending */
++	struct drm_rect clip; /* accumulated damage */
++	bool pending;
++	bool scheduled;
++};
++
++void drm_plane_damage_worker_init(struct drm_plane_damage_worker *worker,
++				  struct drm_device *dev,
++				  drm_plane_damage_worker_flush_t flush);
++void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *worker);
++void drm_plane_damage_worker_update(struct drm_plane_damage_worker *worker,
++				    const struct drm_plane_state *old_plane_state,
++				    const struct drm_plane_state *plane_state);
++
++#endif
 -- 
 2.25.1
 
