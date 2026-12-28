@@ -2,45 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9A0606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358EC606A69C
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pk2oqwcu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKUM4AIf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E5B8110F052;
-	Mon, 28 Dec 2026 17:29:21 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B35C10F043;
- Mon, 28 Dec 2026 17:29:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9188310F07A;
+	Mon, 28 Dec 2026 17:29:43 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D0A1010F078
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D28954428B;
- Mon, 28 Dec 2026 17:29:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C891F000D9;
- Mon, 28 Dec 2026 17:29:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 378336021E;
+ Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798478976;
+ b=nPzqAK7MmPlQxahtO5QlEut9EYNH86gU1SMrILPavYQ8TD9Jv8TA8jluOocfUNZ/tXOy
+ hXcXirb2wFzrJCtz5cSkoVYdjRHPEwLmiINAXSRcgoI9SyM6tamHIyrAh5bZdXv4aoZf9
+ az9FxCOc6PYlBzv4eWy1/4yHp4Ltwhgkhuaki45voBV3zqWA9u52ds9CvhyZJvG4TEvFK
+ by35pAi3HemR9TX6OJ4B+aIQ5p4mot6CprZF6JArauCciBRrE5vhqU/kYnFXxpnG7vHt4
+ 00+a/Nbjl76mO7vwLTr4mhzHlSFLUJ/xByHYWNOjDcmWQVHlGhZtzLhpQSZo7xUd76w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798478976;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=o/hvgD/Yu4OUdOLPJ/PUiFTtm+hI9tMKaphmwbLoFJA=;
+ b=YL/lJ9sSJtv2bzA5Zsf9COmG+MBNDgWOTED17Tk/i3xWyL4c6yDPdQn7DYegOScLDzci
+ 1RT0Cic4uw+wNEM1x0nUF0NhKkPBd26Bde7Csx53aKnr18L8nnmzyRmWcPKaGa9Cypf8S
+ 2DTxYXtFzzfMedP9WZqFBjjyM0WzVBt9kjBNsGf9wwGYOFvx6/7yNKJh0GP+uawiigkME
+ B6/4c7XbFCvhpPtFXZk9Eekhjdi9hAPuJ/lnQfZ+yqMC6M84TQCuz+KINSuPp0T956iYW
+ zXe2LKS1ZXtHYUZT1pgzvP+8Ckkx33kl/Hvbkce4fVMVGW/8j5haUeoNMX572VOyK5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 4A5941F000DA;
+ Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478955;
- bh=fdLK66BBgj847jjlS9tx0s3pWhLrzaRv1A1ELsqSeZI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Pk2oqwcuBGVCWaq+KzG+YPY9pdYQxn0G7SGpFc3yQ13ngmX8RF0cU2htXUeDja4oS
- EHpQhtx21dvLZZ4iv6+HOCanw8zB99dVB8N9UumJ0wKLNIsYvJdSRKy/OH4xAZ23GE
- Pf6UpsMVmtkO3DARjHVeojQI14yxrXsR5t+agpulP8ildIAtxwHcrFrwIvnAXIPy2H
- GcZ0Xd9GyBfP+HiN0iGJpKDsRCVtzr5icPw7SEHVppyh+8TThzHTUWOCut6aI4OxU6
- odYLxzx3ZGDgciIA6/qMPhAcLL0pvxKlhdlm+Mk9IttHkFE78nwfZFn7RT85p2tZKn
- KiZm44+qkml3A==
-Message-ID: <sashiko-outbox-290668@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 08/13] drm/panel: add connector luminance forwarding
-To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
-References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
- <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798478976;
+ bh=o/hvgD/Yu4OUdOLPJ/PUiFTtm+hI9tMKaphmwbLoFJA=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=AKUM4AIffI56Rfr8qIay/82VnsJvMH6Fjt3tZSL0lM9cAIelhAForOGMPDCbX3fwo
+ MXkEg3ewGfpiNevsls3qWqasHBAAP/N+aMo2hj/IecbST+AeJfGi5PZVo3NXeWYZ/V
+ LQMzuh2B2AF2XT+lX4CcIhuyuZV9A93ApZsCWfXScKkDUOYFT6L3edx5iIjatxhI6M
+ JPKhz6kGhMcWWpU1CzMIQUFmVRsWsdAe4iR5YZYKWETLoyYjr5VymqaaHp4P//kdtL
+ i9/RSXmJ9WyhkYq3GBHEnFBACPkmcq/AW5mJdZT41fEnpXSfX5Qo1BuhgamCF+2mbT
+ vzmEPtkM/+OPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id C94FC58412;
+ Mon, 28 Dec 2026 17:29:35 +0000 (UTC)
+From: Ronald Claveau via B4 Relay
+ <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Mon, 28 Dec 2026 18:28:38 +0100
+Subject: [PATCH v7 01/11] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
+ Fix compatible matching in conditionals
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:29:15 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-1-69cab331c28c@aliel.fr>
+References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3578;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=zB7yeRWuO0tchvsy8bkqE1Sj20Tb20F0pOuCZUIdO/E=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnLK2nh3tuTlVh7NF/k261/L3/b9AjedRfHsUe53e5
+ Vx5eDaio5SFQYyLQVZMkaV/ruWJd5ePnvm6Rz0FZg4rE8gQBi5OAZgIizIjw73/v5MieMtL29yL
+ 5M7tOf7q7t3ln+58VGjevyl3S/phEVlGhuPfKwTjC3+zzc8TjU8ymlPsI/8hUHA3b8UOvqz7+fp
+ 23AA=
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,232 +105,121 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: linux-kernel-dev@aliel.fr
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] drm/panel: unsynchronized sysfs backlight and DRM LUMINANCE
-  state
-- [Medium] drm/panel: missing backlight event notification in
-  drm_panel_set_luminance()
-- [Medium] drm/panel: UAF of panel->backlight in
-  drm_panel_set_luminance() on unbind
-- [Medium] drm/panel: race between drm_panel_set_luminance() and panel
-  enable/disable
-- [Low] drm/panel: drm_panel_set_luminance() uses internal backlight
-  ops_lock
-- [Low] drm/panel: unlocked backlight reads in
-  drm_panel_attach_luminance_property()
-- [Low] drm/panel: negative backlight values wrap in luminance helpers
---
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-commit 8f68d2177a27139217552e30ef79240ee1fadbea
-Author: Mario Limonciello <mario.limonciello@amd.com>
+The conditional schemas select on "compatible" with a bare enum. On a
+list such as:
 
-drm/panel: add connector luminance forwarding
+  compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
 
-This commit adds drm_panel_attach_luminance_property() and
-drm_panel_set_luminance() to expose a panel's backlight through the DRM
-connector LUMINANCE property and hooks them into panel bridges that
-create their own connector.
+an enum applied to the whole array only matches single-entry lists, so
+the if: blocks never match as intended and the per-variant constraints
+are not applied reliably.
 
-> diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-> index 26d9378563f5c..2f0079e9080e5 100644
-> --- a/drivers/gpu/drm/drm_panel.c
-> +++ b/drivers/gpu/drm/drm_panel.c
+Wrap the enums in "contains" so that the conditions match on any entry
+of the compatible list.
 
-[ ... ]
+Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
+it was forbidden (phy: false), but some DT legitimately describe an
+"amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
+which resulted in dtbs_check warnings such as:
 
-> @@ -776,6 +804,82 @@ void drm_panel_disable(struct drm_panel *panel)
->  }
->  EXPORT_SYMBOL(drm_panel_disable);
-> =20
-> +/**
-> + * drm_panel_attach_luminance_property - expose a panel backlight throug=
-h DRM
-> + * @panel: panel whose backlight is controlled
-> + * @connector: connector on which to expose the property
-> + *
-> + * The backlight class device remains the internal hardware backend. Whe=
-n the
-> + * luminance UAPI is enabled, userspace controls that backend through th=
-e DRM
-> + * connector property instead.
-> + *
-> + * Return: 0 on success or a negative error code
-> + */
-> +int drm_panel_attach_luminance_property(struct drm_panel *panel,
-> +					struct drm_connector *connector)
-> +{
+  system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
+  not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
+  '#phy-cells': 0, ...}
 
-[ ... ]
+Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
+the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
 
-> +	/* The backlight core doesn't clamp a driver seeded brightness */
-> +	ret =3D drm_connector_attach_luminance_property(connector, 0,
-> +					backlight->props.max_brightness,
-> +					min(backlight->props.brightness,
-> +					    backlight->props.max_brightness));
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
+Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-[Severity: Low]
-Can this read of backlight->props.brightness race with concurrent
-updates to the backlight device?
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a..285edac4c082 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -40,8 +40,9 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-hhi-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -53,9 +54,10 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-hhi-sysctrl
+-            - amlogic,meson-axg-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-hhi-sysctrl
++              - amlogic,meson-axg-hhi-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -67,9 +69,10 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-ao-sysctrl
+-            - amlogic,meson-axg-ao-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-ao-sysctrl
++              - amlogic,meson-axg-ao-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -81,17 +84,20 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-hhi-sysctrl
+     then:
+       properties:
+-        phy: false
++        phy:
++          $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
+ 
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-axg-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-axg-hhi-sysctrl
+     then:
+       properties:
+         phy:
 
-By the time panel_bridge_attach() runs, panel->backlight is already
-registered with the backlight class, so backlight_device_set_brightness()
-and backlight_device_unregister() can mutate props.brightness or clear
-ops under backlight->ops_lock.  Unlike drm_panel_set_luminance(), this
-function reads brightness unlocked and never checks backlight->ops,
-which can expose a non-functional LUMINANCE property if the backlight
-driver already unbound.
+-- 
+2.56.1
 
-[Severity: Low]
-Can a negative backlight->props.brightness or max_brightness wrap to a
-large unsigned int here?
 
-struct backlight_properties stores both fields as signed int, and
-backlight_device_register() copies them without rejecting negative
-values (for example, aw99706_dt_parse() reads u32 Device Tree properties
-straight into them).  A negative brightness wraps above max_brightness
-and makes drm_connector_attach_luminance_property() warn and fail
-panel_bridge_attach() with -EINVAL.
-
-If max_brightness itself is negative, the unsigned comparison in
-drm_panel_set_luminance() also promotes it above INT_MAX, letting
-out-of-range luminance values be written back as negative ints.
-Rejecting max_brightness < 0 and using clamp(brightness, 0,
-max_brightness) would avoid both cases.
-
-> +	if (!ret)
-> +		connector->luminance_backlight.suppress =3D true;
-
-[Severity: High]
-Does suppressing the compat backlight device while leaving the hardware
-/sys/class/backlight device writable desynchronize DRM LUMINANCE from
-sysfs?
-
-drm_panel_attach_luminance_property() seeds LUMINANCE once and sets
-luminance_backlight.suppress =3D true, so writes to
-/sys/class/backlight/<name>/brightness update backlight->props.brightness
-directly without updating connector->state->luminance.  On the next DPMS
-cycle, suspend/resume, or modeset, panel_bridge_atomic_enable() and
-drm_atomic_helper_commit_luminance_enables() reapply the stale
-conn_state->luminance and silently overwrite the sysfs brightness.
-
-In the other direction, DRM keeps reporting the stale cached value, and
-an atomic commit requesting that same value is skipped by
-drm_atomic_helper_commit_luminance_enables() because old and new
-conn_state->luminance match.  The kernel-doc comment on
-drm_panel_attach_luminance_property() also states that userspace
-controls the backend through the DRM property instead, which contradicts
-the live /sys/class/backlight interface.
-
-[ ... ]
-
-> +void drm_panel_set_luminance(struct drm_panel *panel, unsigned int lumin=
-ance)
-> +{
-> +	struct backlight_device *backlight;
-> +
-> +	if (!panel || !panel->backlight)
-> +		return;
-> +
-> +	backlight =3D panel->backlight;
-> +	guard(mutex)(&backlight->ops_lock);
-
-[Severity: Medium]
-Can panel->backlight become a dangling pointer here if panel->dev
-unbinds while the DRM device still holds a reference to panel->bridge?
-
-drm_panel_remove() moves panel->bridge to the lingering list without
-unregistering panel->connector or clearing panel->backlight, while
-devm-managed backlights (such as drm_panel_dp_aux_backlight()) drop
-their device reference during panel->dev devres release:
-
-CPU0                              CPU1
-panel->dev unbind
-  drm_panel_remove()
-    drm_bridge_remove()
-  devm_backlight_device_release()
-    backlight_device_unregister()
-      kfree(bd)
-                                  drm_panel_set_luminance()
-                                    guard(mutex)(&backlight->ops_lock)
-                                      <-- use-after-free
-
-The !backlight->ops check only handles a separate backlight driver
-unbinding while panel->dev still holds a devm_of_find_backlight()
-reference, not panel->dev unbinding itself.
-
-[Severity: Low]
-Should drm_panel_set_luminance() be acquiring backlight->ops_lock and
-inspecting backlight->ops directly?
-
-include/linux/backlight.h documents ops_lock as an internal backlight
-core lock that callers outside the backlight core shall not use.
-Open-coding the body of backlight_device_set_brightness() here
-duplicates max_brightness validation and couples drm_panel to internal
-backlight locking; a helper in drivers/video/backlight/backlight.c could
-encapsulate the locking and deferred-update behavior instead.
-
-> +	if (!backlight->ops || luminance > backlight->props.max_brightness ||
-> +	    backlight->props.brightness =3D=3D luminance)
-> +		return;
-> +
-> +	backlight->props.brightness =3D luminance;
-> +	if (panel->enabled)
-> +		backlight_update_status(backlight);
-> +}
-
-[Severity: Medium]
-Can drm_panel_set_luminance() race with drm_panel_disable() or
-drm_panel_enable() on panel->enabled and backlight->props?
-
-drm_panel_set_luminance() holds only backlight->ops_lock, while
-drm_panel_disable() and drm_panel_enable() hold only
-panel->follower_lock.  Callers outside DRM modeset locks, such as
-panel_edp_remove() -> panel_edp_shutdown() or the st7703 debugfs
-allpixelson_set(), can run concurrently with an atomic luminance commit:
-
-CPU0                              CPU1
-drm_panel_disable()
-  mutex_lock(&panel->follower_lock)
-  backlight_disable(backlight)
-  panel->funcs->disable(panel)
-                                  drm_panel_set_luminance()
-                                    guard(mutex)(&backlight->ops_lock)
-                                    backlight->props.brightness =3D lum
-                                    if (panel->enabled)  /* still true */
-                                      backlight_update_status(backlight)
-                                        <-- hardware access mid-disable
-  panel->enabled =3D false
-  mutex_unlock(&panel->follower_lock)
-
-Because panel->enabled stays true until after panel->funcs->disable(),
-backlight_update_status() can issue DP AUX or DSI transfers while the
-panel is tearing down.  Similarly, in panel_bridge_atomic_enable(),
-releasing backlight->ops_lock before drm_panel_enable() leaves a window
-where a concurrent sysfs brightness write overwrites props.brightness
-before backlight_enable() turns the panel on.
-
-[Severity: Medium]
-Should drm_panel_set_luminance() emit a backlight event notification
-when it updates the brightness?
-
-Because luminance_backlight.suppress =3D true leaves
-connector->luminance_backlight.dev NULL, the compat notifier in
-drm_connector_luminance_backlight_notify() is a no-op.  Updating
-backlight->props.brightness and calling backlight_update_status()
-directly skips backlight_generate_event(), so userspace polling
-/sys/class/backlight/<name>/actual_brightness or listening for
-KOBJ_CHANGE uevents is never notified of DRM LUMINANCE changes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
-cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D8
