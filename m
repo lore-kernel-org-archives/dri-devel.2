@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEACF606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 06:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81093606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 06:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odA8w5i/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8zHvVsU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 61D2510ECF9;
-	Mon, 28 Dec 2026 06:06:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3D2610ECFB;
+	Mon, 28 Dec 2026 06:06:41 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1401C10ECF9
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:06:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C35EA10ECFB
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:06:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D7F3D43D52;
- Mon, 28 Dec 2026 06:05:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286651F000D9;
- Mon, 28 Dec 2026 06:05:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A5F8C4052E;
+ Mon, 28 Dec 2026 06:06:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AE1B1F000D9;
+ Mon, 28 Dec 2026 06:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798437959;
- bh=EEaNXHkjUIOB0Vwm+XC+FfZRk5faJh9dVLOzfj4da0Y=;
+ s=k20260515; t=1798437995;
+ bh=Hb7I9+xYgoCVlsyBXz5ySsFUlRuoAjsnKyq6gh7U//s=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=odA8w5i/LUQFOLaOqkXRFlD5sdbwfiG1CLpjP+b6kA4xNPnBdppRC5XeYZ88aZKz9
- HQAy7VKFl0pQMyMvJkvrQVkl1difZhaF8taZKoSEAqdMvKrNjiqmMjGtT2TJUnkewj
- 7ofGYgJNowc5aJm+3kwEDobJzcaI0HNlJbRSNNKp5zCwT+TkxDnTOOCpdF6X8aFMyu
- BK1kgV7u+9iVhs4DqwKSjJ9sUHd0G/PcadClsvPg83teg0WA8PPfM8DVbDnUqOG1cU
- yS+76g/xDK1UcOAV7JRAM8PUhkiQ80R8ZWkEJ7EstBjqEAguYKoC6VPVY/2Y0B3Urd
- HECzXwV1BfSZw==
-Message-ID: <sashiko-outbox-290038@kernel.org>
+ b=S8zHvVsU9OCC9xn2M/3nmNrYDTRLFH97TMm9HMxZqM1T/k4iN29XBYx7fv7UeeHSF
+ luznr6ymzM3WVaaESw3PhYUTZRppWju/6/HQg2EMGJ1yesfbz7iD8gLrtvN0DH75Kp
+ 7000tpbYldDXjdKru7SeBFYEpi8kzbUJ78ntZemOW8MdI8mwUa7R2SqcichXM9w8xi
+ cuBrROafVahkGWP+u2GBQF/qJUAFdbVWrQmQbjW/MEdmMBsNlnEV7WOxzrMNidSTUU
+ KcdFnwTwpGMFFIPiObHL4MpIjXsYIvo1oswXXTwzAdDhyI22ZhSSMClDw24ND3JZuo
+ rWw4BMXqkyxuA==
+Message-ID: <sashiko-outbox-290039@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 17/26] accel/qda: Add remote memory mapping to the
- DSP address space
+Subject: Re: [PATCH v5 19/26] accel/qda: Add remote memory map and unmap to
+ the legacy shim
 To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
  media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-17-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-19-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-17-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-19-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:05:57 +0000
+Date: Mon, 28 Dec 2026 06:06:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,359 +61,771 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 20 potential
 issues to consider:
-- [High] accel/qda: qda_postclose() skips DSP release for unattached
-  mapped sessions
-- [High] accel/qda: qda_session_mapping_add() publishes mapping before
-  setting obj
-- [High] accel/qda: setup_mmap_pages() omits offset and offset+size
-  bounds check
-- [High] accel/qda: signal during map RPC drops map_obj without
-  unmapping on DSP
-- [High] accel/qda: hardirq deadlock on ctx_xa in
-  qda_fastrpc_context_alloc/free()
-- [High] accel/qda: unprivileged qda_ioctl_mmap() targets QDA_ROOT_PD
-  before init
-- [Medium] accel/qda: qda_session_mapping_take(0) lets xa_alloc() issue
-  handle 0
-- [Medium] accel/qda: unvalidated flags and vaddrin forwarded to DSP in
-  map requests
-- [Medium] accel/qda: IN and OUT map args share a cache line in
-  kernel_gem
-- [Medium] accel/qda: qda_ioctl_mmap() ignores attrs and skips
-  flags/vaddrout checks
-- [Medium] accel/qda: qda_gem_dsp_addr() truncates stream ID bits on
-  32-bit kernels
+- [Critical] accel/qda: UAF write in qda_session_mapping_add() before
+  setting mapping->obj
+- [High] accel/qda: size 0 map records length 0 for DSP unmap and shim
+  munmap
+- [High] accel/qda: missing offset bounds check in setup_mmap_pages()
+  for MEM_MAP
+- [High] accel/qda: interruptible map wait can free ctx->map_obj while
+  mapped on DSP
+- [High] accel/qda: duplicate-key rollback in shim map paths unmaps live
+  DSP mapping
+- [High] accel/qda: qda_shim_mmap() treats fd 0 as DMA-BUF instead of
+  heap alloc
+- [High] accel/qda: map ioctls target root PD before INIT_CREATE and
+  skip release
+- [High] accel/qda: qda_shim_ioctl() races qda_rpmsg_remove() causing
+  UAF
+- [High] accel/qda: XArray handle reuse overwrite in
+  qda_session_mem_unmap()
+- [Medium] accel/qda: unmap error unwind drops GEM ref while DSP still
+  holds mapping
+- [Medium] accel/qda: unvalidated flags and vaddrin forwarded to DSP
+  INIT handle
+- [Medium] accel/qda: fd-only keying in qda_shim_mem_map() breaks fd
+  reuse after close
+- [Medium] accel/qda: qda_shim_mem_unmap() rejects legacy negative fd
+  wildcard
+- [Medium] accel/qda: copy_to_user() rollback in shim map detaches wrong
+  mapping
+- [Medium] accel/qda: qda_shim_mem_map() sends duplicate fd map to DSP
+  before check
+- [Medium] accel/qda: shim unmap detaches early and re-attaches
+  duplicate keys
+- [Medium] accel/qda: DMA UAF when orphan unmap fails in
+  qda_session_mem_map()
+- [Medium] accel/qda: DMA UAF on xa_store() failure in
+  qda_session_mem_unmap()
+- [Medium] accel/qda: attrs parameter silently ignored in MEM_MAP paths
+- [Medium] accel/qda: qda_gem_dsp_addr() truncates stream ID on 32-bit
+  dma_addr_t
 --
 
-commit 5580c6217b2d9af469154c9851f8b6560ff72866
+commit 5b91301f9823c465cdd07410e46dbd183b03a5ac
 Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-accel/qda: Add remote memory mapping to the DSP address space
+accel/qda: Add remote memory map and unmap to the legacy shim
 
-This commit adds the DRM_IOCTL_QDA_REMOTE_MMAP ioctl and per-session
-mapping tracking so userspace can map GEM buffers into the DSP address
-space via INIT_MMAP and INIT_MEM_MAP requests.
+This commit adds support for the legacy FastRPC memory map and unmap ioctls
+(MMAP, MUNMAP, MEM_MAP, and MEM_UNMAP) to the qda compatibility shim, shari=
+ng
+the core session mapping path with the native accel UAPI.
 
-> diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-> index c747774fdc5c2..f6be74323206f 100644
-> --- a/drivers/accel/qda/qda_drv.c
-> +++ b/drivers/accel/qda/qda_drv.c
+> diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fast=
+rpc.c
+> index 636448d9cee66..2c83904ed29ad 100644
+> --- a/drivers/accel/qda/qda_fastrpc.c
+> +++ b/drivers/accel/qda/qda_fastrpc.c
+[ ... ]
+> @@ -1126,19 +1126,33 @@ static int qda_fastrpc_prepare_args_init_create(s=
+truct qda_fastrpc_invoke_ctx *c
+>   * buffer is held by the context until the request is done, so that clos=
+ing its
+>   * handle meanwhile cannot free memory the DSP is being told to map. The
+>   * region must fit in the buffer, as the DSP would otherwise map past it=
+s end.
+> + *
+> + * A caller with no handle table supplies the buffer already imported. I=
+t is
+> + * checked as a buffer named by handle would be: an fd can name a buffer=
+ that
+> + * another session exported, which resolves to the original object, still
+> + * mapped in that session's context bank.
+>   */
+> -static int setup_mmap_pages(struct qda_fastrpc_invoke_ctx *ctx, struct d=
+rm_qda_mem_map *margs,
+> +static int setup_mmap_pages(struct qda_fastrpc_invoke_ctx *ctx, struct q=
+da_mem_map_args *args,
+>  			    struct qda_phy_page *pages)
+>  {
+> +	struct drm_qda_mem_map *margs =3D &args->map;
+>  	struct qda_gem_obj *qda_gem_obj;
+>  	int err;
+> =20
+> -	if (!margs->handle)
+> -		return -EINVAL;
+> +	if (args->obj) {
+> +		if (to_qda_gem_obj(args->obj)->iommu_dev !=3D ctx->session->assigned_i=
+ommu_dev)
+> +			return -EACCES;
+> =20
+> -	err =3D get_gem_obj_from_handle(ctx, margs->handle, &ctx->map_obj);
+> -	if (err)
+> -		return err;
+> +		drm_gem_object_get(args->obj);
+> +		ctx->map_obj =3D args->obj;
+> +	} else {
+> +		if (!margs->handle)
+> +			return -EINVAL;
+> +
+> +		err =3D get_gem_obj_from_handle(ctx, margs->handle, &ctx->map_obj);
+> +		if (err)
+> +			return err;
+> +	}
+> =20
+>  	qda_gem_obj =3D to_qda_gem_obj(ctx->map_obj);
+>  	if (margs->size > qda_gem_obj->size)
+
+[Severity: High]
+Does setup_mmap_pages() validate margs->offset against qda_gem_obj->size?
+
+qda_fastrpc_prepare_args_mem_map() only checks margs->offset > S32_MAX and
+relies on setup_mmap_pages() to bound the offset against the buffer size,
+while qda_shim_mem_map() only rejects negative offsets.  setup_mmap_pages()
+only checks margs->size > qda_gem_obj->size, so a caller can pass an offset=
+ up
+to S32_MAX on a small buffer (or an offset plus mapped size that exceeds
+qda_gem_obj->size) and ask the DSP to map past the end of the buffer.
+
+[Severity: Medium]
+Can qda_gem_dsp_addr() truncate the SMMU stream ID when setup_mmap_pages()
+populates pages->addr on 32-bit dma_addr_t kernels?
+
+DRM_ACCEL_QDA depends on ARCH_QCOM || COMPILE_TEST without requiring 64-bit
+dma_addr_t, and default_soc_data places the stream ID at bit 32 (56 on
+kaanapali_soc_data).  qda_gem_dsp_addr() returns dma_addr_t instead of u64,
+which drops the upper stream ID bits before assigning to pages->addr and
+causes DSP SMMU translation faults.
+
+> @@ -1159,7 +1173,8 @@ static int setup_mmap_pages(struct qda_fastrpc_invo=
+ke_ctx *ctx, struct drm_qda_m
+>   */
+>  static int qda_fastrpc_prepare_args_map(struct qda_fastrpc_invoke_ctx *c=
+tx, void *argp)
+>  {
+> -	struct drm_qda_mem_map *margs =3D argp;
+> +	struct qda_mem_map_args *map_args =3D argp;
+> +	struct drm_qda_mem_map *margs =3D &map_args->map;
+>  	struct qda_fastrpc_map_req_msg *req;
+>  	struct qda_gem_obj *kernel_gem;
+>  	u8 *gv;
+> @@ -1188,7 +1203,7 @@ static int qda_fastrpc_prepare_args_map(struct qda_=
+fastrpc_invoke_ctx *ctx, void
+>  	req->vaddr =3D margs->vaddrin;
+>  	req->num =3D sizeof(struct qda_phy_page);
+> =20
+> -	err =3D setup_mmap_pages(ctx, margs, (struct qda_phy_page *)(gv + off_p=
+ages));
+> +	err =3D setup_mmap_pages(ctx, map_args, (struct qda_phy_page *)(gv + of=
+f_pages));
+>  	if (err)
+>  		goto out_put;
+
+[Severity: Medium]
+Should req->flags and req->vaddr be validated before forwarding them to
+QDA_FASTRPC_INIT_HANDLE?
+
+Legacy drivers/misc/fastrpc.c:fastrpc_req_mmap() rejects any flags other th=
+an
+ADSP_MMAP_ADD_PAGES and any non-zero vaddrin with -EINVAL.  Both
+qda_fastrpc_prepare_args_map() and qda_fastrpc_prepare_args_mem_map() copy
+unvalidated userspace flags and vaddrin directly into the request sent to
+QDA_FASTRPC_INIT_HANDLE, exposing internal DSP mapping modes such as
+ADSP_MMAP_HEAP_ADDR to unprivileged callers.
 
 [ ... ]
 
-> @@ -103,6 +106,104 @@ void qda_session_put(struct qda_session *session)
-
+> diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda=
+_fastrpc_shim.c
+> index 18f2c63437ae1..8323843250617 100644
+> --- a/drivers/accel/qda/qda_fastrpc_shim.c
+> +++ b/drivers/accel/qda/qda_fastrpc_shim.c
 [ ... ]
+> @@ -114,8 +228,10 @@ static int qda_shim_release(struct inode *inode, str=
+uct file *file)
+>  {
+>  	struct qda_shim_file *sf =3D file->private_data;
+> =20
+> +	shim_mappings_release(sf);
+>  	qda_legacy_ops_table.release(sf->session);
+>  	qda_legacy_ops_table.session_destroy(sf->session);
+> +	mutex_destroy(&sf->maps_lock);
+>  	kfree(sf);
+> =20
+>  	return 0;
 
-> +int qda_session_mapping_add(struct qda_session *session, struct drm_gem_=
-object *obj,
-> +			    u32 request, s32 dsp_handle, u64 vaddr, u64 size, u32 *handle)
+[Severity: High]
+What happens if userspace calls FASTRPC_IOCTL_MMAP or FASTRPC_IOCTL_MEM_MAP
+(or the native DRM_IOCTL_QDA_REMOTE_MMAP) on a newly opened file before
+calling INIT_CREATE, and then closes the file?
+
+A new session starts with session->pd set to QDA_ROOT_PD and
+session->init_mem_gem_obj NULL, and none of the map paths require an
+initialized session or CAP_SYS_ADMIN.  On close, legacy_release() (and nati=
+ve
+qda_postclose()) skips qda_release_dsp_process() when init_mem_gem_obj is
+NULL, and qda_session_mappings_destroy() then drops every mapping's GEM
+reference and releases the context bank without unmapping the buffers on the
+DSP.
+
+> @@ -198,6 +314,175 @@ static long qda_shim_init_create(struct qda_shim_fi=
+le *sf, void __user *argp)
+>  	return err;
+>  }
+> =20
+> +static long qda_shim_mmap(struct qda_shim_file *sf, void __user *argp)
 > +{
+> +	struct fastrpc_req_mmap args;
+> +	struct drm_gem_object *obj;
+> +	u32 map_handle;
+> +	int err;
+> +
+> +	if (copy_from_user(&args, argp, sizeof(args)))
+> +		return -EFAULT;
+> +
+> +	/*
+> +	 * A request that names no file descriptor asks for memory to be added
+> +	 * to the DSP's heap, so the buffer is allocated here rather than
+> +	 * supplied by the caller. The mapping keeps it alive afterwards.
+> +	 */
+> +	obj =3D shim_import_fd(sf->session, args.fd);
+> +	if (IS_ERR(obj))
+> +		return PTR_ERR(obj);
+> +	if (!obj) {
+> +		obj =3D qda_legacy_ops_table.alloc_obj(sf->session, args.size);
+> +		if (IS_ERR(obj))
+> +			return PTR_ERR(obj);
+> +	}
 
-[ ... ]
+[Severity: High]
+Does qda_shim_mmap() break legacy callers that zero-initialize struct
+fastrpc_req_mmap and leave args.fd as 0?
 
-> +	ret =3D xa_alloc(&session->mappings, &id, mapping, xa_limit_32b, GFP_KE=
-RNEL);
-> +	if (ret) {
-> +		kfree(mapping);
-> +		return ret;
+shim_import_fd() only treats fd < 0 as absent, so args.fd =3D=3D 0 calls
+dma_buf_get(0) on stdin and fails with -EINVAL/-EBADF instead of falling ba=
+ck
+to alloc_obj().  In drivers/misc/fastrpc.c, fastrpc_req_mmap() ignores req.=
+fd
+and always allocates a buffer.
+
+> +
+> +	/* The mapping takes its own reference on the buffer */
+> +	err =3D qda_legacy_ops_table.mmap(sf->session, obj, args.vaddrin, args.=
+size, args.flags,
+> +					&args.vaddrout, &map_handle);
+> +	drm_gem_object_put(obj);
+> +	if (err)
+> +		return err;
+
+[Severity: Medium]
+Can this drm_gem_object_put(obj) free a buffer still mapped on the DSP when
+qda_session_mem_map() hits its orphan unmap error path?
+
+If qda_session_mapping_add() fails (for example with -ENOMEM),
+qda_session_mem_map() calls qda_session_unmap(session, &orphan) without
+checking its return value and unconditionally puts map_obj.  For an
+internally allocated alloc_obj() buffer, this drm_gem_object_put(obj) then
+drops the final reference and frees the DMA buffer even if the orphan unmap
+failed and the DSP still maps it.
+
+> +
+> +	err =3D shim_mapping_add(sf, &sf->mmap_list, args.vaddrout, args.vaddro=
+ut, args.size,
+> +			       map_handle);
+> +	if (err)
+> +		goto err_unmap;
+> +
+> +	if (copy_to_user(argp, &args, sizeof(args))) {
+> +		struct qda_shim_mapping *m;
+> +
+> +		/*
+> +		 * The caller never learns the address, so the mapping would
+> +		 * be unreachable through the legacy ABI: take it down rather
+> +		 * than leave it until close.
+> +		 */
+> +		m =3D shim_mapping_detach(sf, &sf->mmap_list, args.vaddrout, args.vadd=
+rout);
+> +		if (m) {
+> +			qda_legacy_ops_table.unmap(sf->session, m->map_handle);
+> +			kfree(m);
+> +		}
+> +		return -EFAULT;
+> +	}
+
+[Severity: Medium]
+Can the copy_to_user() failure rollback in qda_shim_mmap() (and
+qda_shim_mem_map()) detach and unmap a different thread's active mapping?
+
+Because shim_mapping_detach() matches only (key, vaddr) without checking
+map_handle, a concurrent unmap and remap reusing the same address hits an A=
+BA
+race:
+
+CPU0                              CPU1
+qda_shim_mmap()
+  shim_mapping_add(..., H1)
+  copy_to_user() -> -EFAULT
+                                  qda_shim_munmap() -> unmaps H1
+                                  qda_shim_mmap() -> adds H2 (same vaddr)
+  shim_mapping_detach(vaddr)      <-- detaches H2 instead of H1
+  unmap(H2)                       <-- tears down CPU1's active mapping
+
+Additionally, if qda_legacy_ops_table.unmap() fails here, m is freed anyway
+even though qda_session_mem_unmap() restored the mapping in session->mappin=
+gs,
+leaving the shim list out of sync.
+
+> +
+> +	return 0;
+> +
+> +err_unmap:
+> +	qda_legacy_ops_table.unmap(sf->session, map_handle);
+> +
+> +	return err;
+> +}
+
+[Severity: High]
+When shim_mapping_add() returns -EEXIST, does err_unmap tear down the
+already-live DSP mapping that caused the collision?
+
+Both qda_shim_mmap() and qda_shim_mem_map() issue the DSP map RPC before
+checking key uniqueness in sf->mmap_list / sf->mem_map_list.  On -EEXIST,
+err_unmap sends INIT_MUNMAP for the colliding vaddrout (or INIT_MEM_UNMAP f=
+or
+the colliding fd), tearing down the pre-existing active DSP mapping while
+leaving the original entry recorded in the shim list and session->mappings.
+
+> +
+> +static long qda_shim_munmap(struct qda_shim_file *sf, void __user *argp)
+> +{
+> +	struct fastrpc_req_munmap args;
+> +	struct qda_shim_mapping *m;
+> +	int err;
+> +
+> +	if (copy_from_user(&args, argp, sizeof(args)))
+> +		return -EFAULT;
+> +
+> +	m =3D shim_mapping_detach(sf, &sf->mmap_list, args.vaddrout, args.vaddr=
+out);
+> +	if (!m)
+> +		return -ENOENT;
+> +
+> +	/* The recorded length is what the DSP is told, so it has to agree */
+> +	if (m->size !=3D args.size) {
+> +		shim_mapping_attach(sf, &sf->mmap_list, m);
+> +		return -EINVAL;
 > +	}
 > +
-> +	drm_gem_object_get(obj);
-> +	mapping->obj =3D obj;
-> +	*handle =3D id;
+> +	err =3D qda_legacy_ops_table.unmap(sf->session, m->map_handle);
+> +	if (err) {
+> +		shim_mapping_attach(sf, &sf->mmap_list, m);
+> +		return err;
+> +	}
+> +
+> +	kfree(m);
 > +
 > +	return 0;
 > +}
 
-[Severity: High]
-Can a concurrent unmap free mapping before mapping->obj is initialized?
+[Severity: Medium]
+Can detaching m before the size check and blocking unmap cause spurious
+-ENOENT errors and duplicate keys on sf->mmap_list and sf->mem_map_list?
 
-Because DRM ioctls on the same file run concurrently without a per-session
-lock, another thread can erase and free the newly inserted mapping as soon
-as xa_alloc() drops xa_lock:
+Checking m->size !=3D args.size after releasing sf->maps_lock lets a concur=
+rent
+valid qda_shim_munmap() fail with -ENOENT.  In both qda_shim_munmap() and
+qda_shim_mem_unmap(), detaching before the DSP unmap also lets a concurrent
+map insert a new entry with the same key before shim_mapping_attach()
+unconditionally re-adds the old one:
+
+CPU0                              CPU1
+qda_shim_mem_unmap(fd)
+  shim_mapping_detach(M1)
+  unmap(M1) -> blocks on DSP
+                                  qda_shim_mem_map(fd)
+                                    shim_mapping_add(M2) -> succeeds
+  unmap(M1) fails
+  shim_mapping_attach(M1)         <-- duplicate key on mem_map_list
+
+> +
+> +static long qda_shim_mem_map(struct qda_shim_file *sf, void __user *argp)
+> +{
+> +	struct fastrpc_mem_map args;
+> +	struct drm_gem_object *obj;
+> +	u32 map_handle;
+> +	int err;
+> +
+> +	if (copy_from_user(&args, argp, sizeof(args)))
+> +		return -EFAULT;
+> +
+> +	if (args.offset < 0)
+> +		return -EINVAL;
+> +
+> +	obj =3D shim_import_fd(sf->session, args.fd);
+> +	if (IS_ERR(obj))
+> +		return PTR_ERR(obj);
+> +	if (!obj)
+> +		return -EINVAL;
+> +
+> +	err =3D qda_legacy_ops_table.mem_map(sf->session, obj, args.flags, args=
+.attrs, args.offset,
+> +					   args.vaddrin, args.length, args.fd, &args.vaddrout,
+> +					   &map_handle);
+> +	drm_gem_object_put(obj);
+> +	if (err)
+> +		return err;
+> +
+> +	/*
+> +	 * Keyed by fd, which is the identifier the DSP tracks the buffer by,
+> +	 * so the same fd cannot be mapped twice: the DSP could not tell the
+> +	 * two apart on unmap.
+> +	 */
+> +	err =3D shim_mapping_add(sf, &sf->mem_map_list, args.fd, args.vaddrout,=
+ args.length,
+> +			       map_handle);
+> +	if (err)
+> +		goto err_unmap;
+
+[Severity: Medium]
+Does keying sf->mem_map_list solely by args.fd break fd number reuse after
+userspace closes a mapped DMA-BUF fd?
+
+A mapping keeps its own GEM reference so userspace may close the DMA-BUF fd
+while keeping the DSP mapping active.  When Linux reuses that fd number for=
+ a
+newly allocated DMA-BUF (for example via qda_shim_alloc_dma_buf()),
+shim_mapping_add() rejects it with -EEXIST, unlike drivers/misc/fastrpc.c
+which distinguishes mappings by (fd, dma_buf) and matches unmaps by (fd,
+raddr).
+
+> +
+> +	if (copy_to_user(argp, &args, sizeof(args))) {
+> +		struct qda_shim_mapping *m;
+> +
+> +		m =3D shim_mapping_detach(sf, &sf->mem_map_list, args.fd, args.vaddrou=
+t);
+> +		if (m) {
+> +			qda_legacy_ops_table.unmap(sf->session, m->map_handle);
+> +			kfree(m);
+> +		}
+> +		return -EFAULT;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_unmap:
+> +	qda_legacy_ops_table.unmap(sf->session, map_handle);
+> +
+> +	return err;
+> +}
+
+[Severity: Medium]
+Should qda_shim_mem_map() check sf->mem_map_list for a duplicate args.fd
+before sending QDA_FASTRPC_RMID_INIT_MEM_MAP to the DSP?
+
+Calling qda_legacy_ops_table.mem_map() first sends a duplicate map RPC with
+dsp_handle =3D args.fd to the DSP, and err_unmap then sends INIT_MEM_UNMAP =
+with
+that same fd, which can tear down or corrupt the existing live DSP mapping
+for that fd.
+
+> +
+> +static long qda_shim_mem_unmap(struct qda_shim_file *sf, void __user *ar=
+gp)
+> +{
+> +	struct fastrpc_mem_unmap args;
+> +	struct qda_shim_mapping *m;
+> +	int err;
+> +
+> +	if (copy_from_user(&args, argp, sizeof(args)))
+> +		return -EFAULT;
+> +
+> +	m =3D shim_mapping_detach(sf, &sf->mem_map_list, args.fd, args.vaddr);
+> +	if (!m)
+> +		return -ENOENT;
+
+[Severity: Medium]
+Does qda_shim_mem_unmap() break legacy callers that pass a negative fd
+wildcard to unmap by DSP virtual address?
+
+In drivers/misc/fastrpc.c, fastrpc_req_mem_unmap_impl() matches
+(req->fd < 0 || iter->fd =3D=3D req->fd) && iter->raddr =3D=3D req->vaddr. =
+ Here,
+negative args.fd sign-extends to u64 and never matches any non-negative
+m->key, so wildcard unmaps always fail with -ENOENT.
+
+[ ... ]
+
+> @@ -269,6 +554,14 @@ static long qda_shim_dispatch(struct qda_shim_file *=
+sf, unsigned int cmd, void _
+>  		return qda_shim_alloc_dma_buf(sf, argp);
+>  	case FASTRPC_IOCTL_INIT_CREATE:
+>  		return qda_shim_init_create(sf, argp);
+> +	case FASTRPC_IOCTL_MMAP:
+> +		return qda_shim_mmap(sf, argp);
+> +	case FASTRPC_IOCTL_MUNMAP:
+> +		return qda_shim_munmap(sf, argp);
+> +	case FASTRPC_IOCTL_MEM_MAP:
+> +		return qda_shim_mem_map(sf, argp);
+> +	case FASTRPC_IOCTL_MEM_UNMAP:
+> +		return qda_shim_mem_unmap(sf, argp);
+>  	case FASTRPC_IOCTL_INVOKE:
+>  		return qda_shim_invoke(sf, argp);
+>  	default:
+
+[Severity: High]
+Can the new shim map/unmap ioctls race with qda_rpmsg_remove() and trigger a
+use-after-free on qdev->iommu_mgr?
+
+qda_shim_ioctl() only performs a lockless drm_dev_is_unplugged() check
+without calling drm_dev_enter(), so drm_dev_unplug() in qda_rpmsg_remove()
+does not drain in-flight shim ioctls before qda_deinit_device() tears down
+iommu_mgr, ctx_xa, and import_lock and devres frees devm_kzalloc-allocated
+qdev->iommu_mgr:
+
+CPU0                              CPU1
+qda_shim_ioctl()
+  drm_dev_is_unplugged() -> false
+                                  qda_rpmsg_remove()
+                                    drm_dev_unplug()
+                                    qda_deinit_device()
+                                      qda_memory_manager_exit(iommu_mgr)
+                                    devres_release_all() -> frees iommu_mgr
+  qda_shim_mmap()
+    alloc_obj()
+      qda_memory_manager_alloc(iommu_mgr)  <-- use-after-free
+
+> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
+> index db646c2ebad87..4dbc05fbe9809 100644
+> --- a/drivers/accel/qda/qda_ioctl.c
+> +++ b/drivers/accel/qda/qda_ioctl.c
+[ ... ]
+> @@ -252,7 +283,7 @@ int qda_ioctl_mmap(struct drm_device *dev, void *data=
+, struct drm_file *file_pri
+>  		return -EINVAL;
+>  	}
+> =20
+> -	err =3D qda_fastrpc_invoke_obj(type, data, session, &map_obj);
+> +	err =3D qda_fastrpc_invoke_obj(type, args, session, &map_obj);
+>  	if (err)
+>  		return err;
+
+[Severity: High]
+Can a signal during the map RPC free the DMA buffer while the DSP has it
+mapped?
+
+qda_fastrpc_prepare_args() leaves ctx->is_teardown false for INIT_MMAP and
+INIT_MEM_MAP, so qda_rpmsg_wait_for_rsp() uses
+wait_for_completion_interruptible().  If a signal interrupts the wait after
+the RPC is sent, qda_fastrpc_invoke_obj() returns -ERESTARTSYS without
+returning map_obj, so the mapping is never recorded:
+
+CPU0                              kworker
+qda_session_mem_map()
+  qda_fastrpc_invoke_obj()
+    qda_rpmsg_send_msg()
+    wait_for_completion_interruptible()
+      -> -ERESTARTSYS (signal)
+  return -ERESTARTSYS
+qda_shim_mmap()
+  drm_gem_object_put(obj)
+                                  qda_fastrpc_context_free()
+                                    drm_gem_object_put(ctx->map_obj)
+                                      <-- frees DMA buffer mapped on DSP
+
+Once the DSP replies and put_work frees ctx, the buffer is freed and
+IOMMU-unmapped while the DSP holds an active mapping to it.
+
+> @@ -260,13 +291,12 @@ int qda_ioctl_mmap(struct drm_device *dev, void *da=
+ta, struct drm_file *file_pri
+>  		return -EINVAL;
+> =20
+>  	/*
+> -	 * Record the mapping now that the DSP has made it, so that the unmap
+> -	 * can name it by handle and the buffer it maps stays referenced for as
+> -	 * long as the DSP has it. qda_fastrpc_invoke() resolved the buffer and
+> -	 * left it in @map_obj for exactly this.
+> +	 * The request resolved the buffer and left it in @map_obj for exactly
+> +	 * this: the mapping takes its own reference, so the buffer outlives
+> +	 * the handle or fd it was named by.
+>  	 */
+> -	err =3D qda_session_mapping_add(session, map_obj, map_req->request, map=
+_req->dsp_handle,
+> -				      map_req->vaddrout, map_req->size, &map_req->map_handle);
+> +	err =3D qda_session_mapping_add(session, map_obj, args->map.request, ar=
+gs->map.dsp_handle,
+> +				      args->map.vaddrout, args->map.size, &args->map.map_handle);
+
+[Severity: Critical]
+Can qda_session_mapping_add() suffer a use-after-free write to mapping->obj
+and leak a GEM reference if a concurrent unmap races with xa_alloc()?
+
+In drivers/accel/qda/qda_drv.c:qda_session_mapping_add(), mapping is
+published in session->mappings before taking the GEM reference and setting
+mapping->obj:
+
+drivers/accel/qda/qda_drv.c:qda_session_mapping_add() {
+    ...
+	ret =3D xa_alloc(&session->mappings, &id, mapping, xa_limit_32b, GFP_KERNE=
+L);
+	if (ret) {
+		kfree(mapping);
+		return ret;
+	}
+
+	drm_gem_object_get(obj);
+	mapping->obj =3D obj;
+    ...
+}
+
+Because handles are allocated sequentially from 1 via XA_FLAGS_ALLOC1, a
+concurrent thread can guess the handle and unmap it before mapping->obj is
+initialized:
 
 CPU0                              CPU1
 qda_session_mapping_add()
-  xa_alloc(&session->mappings, ...)
-  /* mapping->obj is still NULL */
-                                  qda_session_mapping_take(..., id)
+  mapping =3D kzalloc_obj(*mapping)
+  xa_alloc(&session->mappings, &id, mapping, ...)
+                                  qda_session_mem_unmap(session, id)
                                     xa_erase(&session->mappings, id)
-                                  qda_session_mapping_free(mapping)
-                                    drm_gem_object_put(NULL)
-                                    kfree(mapping)
-  drm_gem_object_get(obj)         <-- GEM reference leaked
-  mapping->obj =3D obj              <-- use-after-free write
+                                    qda_session_unmap(session, mapping)
+                                    qda_session_mapping_free(mapping)
+                                      drm_gem_object_put(NULL)
+                                      kfree(mapping)
+  drm_gem_object_get(obj)         <-- leaked reference
+  mapping->obj =3D obj;             <-- use-after-free write
 
-Taking the GEM reference and assigning mapping->obj before xa_alloc(), and
-dropping the reference on xa_alloc() failure, closes this window.
-
-[ ... ]
-
-> +struct qda_mapping *qda_session_mapping_take(struct qda_session *session=
-, u32 handle)
-> +{
-> +	return xa_erase(&session->mappings, handle);
-> +}
-
-[Severity: Medium]
-Does passing handle 0 here break the invariant that handle 0 is never
-allocated?
-
-Once any mapping has been inserted into session->mappings (initialized with
-XA_FLAGS_ALLOC1), slot 0 holds XA_ZERO_ENTRY.  Calling xa_erase() on index
-0 replaces XA_ZERO_ENTRY with NULL and sets XA_FREE_MARK on slot 0, after
-which xa_alloc() with xa_limit_32b (min =3D 0) will hand out handle 0 on the
-next map.
-
-Returning NULL when !handle and passing XA_LIMIT(1, UINT_MAX) to
-xa_alloc() would preserve the handle-0 invariant.
-
-[ ... ]
-
-> +void qda_session_mappings_destroy(struct qda_session *session)
-> +{
-> +	struct qda_mapping *mapping;
-> +	unsigned long id;
-> +
-> +	xa_for_each(&session->mappings, id, mapping) {
-> +		xa_erase(&session->mappings, id);
-> +		qda_session_mapping_free(mapping);
-> +	}
-> +
-> +	xa_destroy(&session->mappings);
-> +}
+Taking the GEM reference and setting mapping->obj before xa_alloc() (and
+putting obj if xa_alloc() fails) avoids this race.
 
 [Severity: High]
-Does qda_postclose() actually ensure the DSP has dropped every mapping
-before qda_session_mappings_destroy() frees the backing GEM objects?
+When userspace requests a whole-buffer mapping with size 0, does recording
+args->map.size break later unmaps?
 
-qda_ioctl_mmap() allows creating mappings on a session that has never
-called DRM_IOCTL_QDA_REMOTE_SESSION_CREATE, so session->init_mem_gem_obj
-is still NULL.  On close, qda_postclose() only calls
-qda_release_dsp_process() when session->init_mem_gem_obj is non-NULL, so
-INIT_RELEASE is skipped and the GEM buffers and IOMMU context bank are
-released while the DSP still holds live mappings to them.
+setup_mmap_pages() substitutes qda_gem_obj->size in pages->size when
+margs->size is 0, without updating args->map.size.  qda_session_mapping_add=
+()
+and the orphan rollback path then record size 0, so
+qda_fastrpc_prepare_args_munmap() and qda_fastrpc_prepare_args_mem_unmap()
+send length 0 to the DSP (either failing the unmap or freeing the buffer
+after a no-op unmap).  In the legacy shim, qda_shim_mmap() also records
+args.size (0) on sf->mmap_list, causing a subsequent FASTRPC_IOCTL_MUNMAP
+passing the actual buffer size to fail with -EINVAL.
 
-Even if a user PD process is created later, session->pd switches from
-QDA_ROOT_PD to QDA_USER_PD, so qda_release_dsp_process() only releases
-QDA_USER_PD and leaves earlier QDA_ROOT_PD mappings active.
-
-> diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fast=
-rpc.c
-> index 390a40dd33f34..a7fd7acf14c78 100644
-> --- a/drivers/accel/qda/qda_fastrpc.c
-> +++ b/drivers/accel/qda/qda_fastrpc.c
-> @@ -259,6 +259,9 @@ void qda_fastrpc_context_free(struct kref *ref)
->  	if (ctx->init_mem_gem_obj)
->  		drm_gem_object_put(&ctx->init_mem_gem_obj->base);
+>  	if (err) {
+>  		/*
+>  		 * The mapping cannot be named, so it would be unreachable:
+>  		 * take it down again rather than leave the DSP holding a
+>  		 * mapping nothing can remove.
+>  		 */
+>  		struct qda_mapping orphan =3D {
+> -			.request =3D map_req->request,
+> -			.dsp_handle =3D map_req->dsp_handle,
+> -			.vaddr =3D map_req->vaddrout,
+> -			.size =3D map_req->size,
+> +			.request =3D args->map.request,
+> +			.dsp_handle =3D args->map.dsp_handle,
+> +			.vaddr =3D args->map.vaddrout,
+> +			.size =3D args->map.size,
+>  		};
 > =20
-> +	if (ctx->map_obj)
-> +		drm_gem_object_put(ctx->map_obj);
-> +
->  	if (ctx->session)
->  		qda_session_put(ctx->session);
-
-[Severity: High]
-Can xa_erase() in qda_fastrpc_context_free() and xa_alloc_cyclic() in
-qda_fastrpc_context_alloc() deadlock with the RPMsg RX interrupt?
-
-On Qualcomm GLINK SMEM, qcom_glink_smem_intr() runs in hardirq context and
-calls qda_rpmsg_cb() -> qda_fastrpc_claim_response(), which takes
-qdev->ctx_xa.xa_lock with spin_lock_irqsave().  Both xa_erase() and
-xa_alloc_cyclic() acquire xa_lock with IRQs enabled:
-
-qda_fastrpc_context_free()
-  xa_erase(&ctx->qdev->ctx_xa, ...)
-    xa_lock() /* IRQs enabled */
-    <hardirq>
-      qcom_glink_smem_intr()
-        ...
-          qda_rpmsg_cb()
-            qda_fastrpc_claim_response()
-              spin_lock_irqsave(&qdev->ctx_xa.xa_lock)  <-- spins forever
-
-Initializing qdev->ctx_xa with XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ in
-qda_alloc_device() and using xa_alloc_cyclic_irq() and xa_erase_irq()
-avoids this hardirq lock inversion.
-
-[ ... ]
-
-> @@ -1078,6 +1121,153 @@ static int qda_fastrpc_prepare_args_init_create(s=
-truct qda_fastrpc_invoke_ctx *c
-
-[ ... ]
-
-> +static int setup_mmap_pages(struct qda_fastrpc_invoke_ctx *ctx, struct d=
-rm_qda_mem_map *margs,
-> +			    struct qda_phy_page *pages)
-> +{
-
-[ ... ]
-
-> +	qda_gem_obj =3D to_qda_gem_obj(ctx->map_obj);
-> +	if (margs->size > qda_gem_obj->size)
-> +		return -EINVAL;
-> +
-> +	/* The DSP needs the stream ID folded in; see qda_gem_dsp_addr() */
-> +	pages->addr =3D qda_gem_dsp_addr(qda_gem_obj);
-
-[Severity: Medium]
-Does qda_gem_dsp_addr() truncate the stream ID bits on 32-bit non-LPAE
-ARCH_QCOM kernels?
-
-qda_gem_dsp_addr() returns dma_addr_t rather than u64, while
-qda_soc_sid_offset() shifts the stream ID into bits 63:32 (or 63:56).  When
-sizeof(dma_addr_t) =3D=3D 4, those upper bits are dropped before assignment=
- to
-u64 pages->addr, causing the DSP to translate against the wrong SMMU
-context bank.  Returning u64 from qda_gem_dsp_addr() preserves the stream
-ID on all architectures.
-
-> +	pages->size =3D margs->size ? margs->size : qda_gem_obj->size;
-
-[Severity: High]
-Does setup_mmap_pages() ever validate margs->offset or margs->offset +
-pages->size against qda_gem_obj->size?
-
-qda_fastrpc_prepare_args_mem_map() only checks margs->offset > S32_MAX and
-comments that setup_mmap_pages() checks it against the buffer's size, but
-setup_mmap_pages() never inspects margs->offset.  An unprivileged caller
-can pass an offset past the end of the buffer, or a non-zero offset with
-size =3D=3D 0 (or offset + size > qda_gem_obj->size), describing an
-out-of-bounds region in the session's IOMMU context bank to the DSP.
-
-[ ... ]
-
-> +static int qda_fastrpc_prepare_args_map(struct qda_fastrpc_invoke_ctx *c=
-tx, void *argp)
-> +{
-
-[ ... ]
-
-> +	const size_t off_req =3D 0;
-> +	const size_t off_pages =3D off_req + sizeof(*req);
-> +	const size_t off_rsp =3D off_pages + sizeof(struct qda_phy_page);
-> +	const size_t total_size =3D off_rsp + sizeof(struct qda_fastrpc_map_rsp=
-_msg);
-
-[Severity: Medium]
-Is it safe on non-dma-coherent SoCs to pack the IN buffers (req, pages)
-and the OUT buffer (rsp) into the same cache line?
-
-Both qda_fastrpc_prepare_args_map() and qda_fastrpc_prepare_args_mem_map()
-place req, pages, and rsp within the first 56 bytes of kernel_gem.  On
-non-coherent context banks matched by qcom,fastrpc (such as sdm845 or
-sm8250), DSP cache invalidation on an IN buffer sharing a cache line with
-rsp could corrupt rsp->vaddrout.
-
-drivers/misc/fastrpc.c aligns each non-overlapping inline argument to
-FASTRPC_ALIGN (128 bytes); aligning off_pages and off_rsp to
-QDA_FASTRPC_ALIGN keeps IN and OUT arguments on separate cache lines at no
-extra memory cost since alloc_kernel_gem() allocates at least a page.
-
-[ ... ]
-
-> +	req =3D (struct qda_fastrpc_map_req_msg *)(gv + off_req);
-> +	req->remote_session_id =3D ctx->session->remote_session_id;
-> +	req->flags =3D margs->flags;
-> +	req->vaddr =3D margs->vaddrin;
-> +	req->num =3D sizeof(struct qda_phy_page);
-
-[Severity: Medium]
-Should margs->flags and margs->vaddrin be validated against an allowlist
-before forwarding them to QDA_FASTRPC_INIT_HANDLE?
-
-Here and in qda_fastrpc_prepare_args_mem_map(), unprivileged callers can
-pass arbitrary DSP firmware flags (such as ADSP_MMAP_HEAP_ADDR or
-FASTRPC_MAP_RESERVED) and non-zero vaddrin directly to the DSP.  By
-comparison, drivers/misc/fastrpc.c restricts INIT_MMAP to
-ADSP_MMAP_ADD_PAGES with vaddrin =3D=3D 0, and qda_fastrpc_prepare_args_ini=
-t_create()
-rejects unknown firmware bits for the same reason.
-
-> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-> index a6dfacb6e588a..701456518e317 100644
-> --- a/drivers/accel/qda/qda_ioctl.c
-> +++ b/drivers/accel/qda/qda_ioctl.c
-> @@ -114,6 +114,8 @@ static int qda_fastrpc_invoke(u32 type, void *data, s=
-truct qda_session *session)
->  		goto out_put;
+>  		qda_session_unmap(session, &orphan);
+>  	}
 > =20
->  	err =3D qda_fastrpc_invoke_common(qdev, ctx);
-> +	if (!err)
-> +		qda_fastrpc_return_result(ctx, data);
-
-[Severity: High]
-What happens if a signal interrupts qda_rpmsg_wait_for_rsp() while an
-INIT_MMAP or INIT_MEM_MAP request is in flight?
-
-Because ctx->is_teardown is false for map requests,
-qda_rpmsg_wait_for_rsp() sleeps interruptibly and returns -ERESTARTSYS on
-a signal.  The ioctl then returns an error without recording the mapping,
-and when the DSP finishes mapping the buffer and replies,
-qda_fastrpc_context_free() drops ctx->map_obj.
-
-Userspace can then close the GEM handle and free the backing DMA buffer
-while the DSP still has a live mapping to it (DSP DMA use-after-free).
-
-[ ... ]
-
-> @@ -191,3 +193,41 @@ int qda_release_dsp_process(struct qda_session *sess=
-ion)
-
-[ ... ]
-
-> +int qda_ioctl_mmap(struct drm_device *dev, void *data, struct drm_file *=
-file_priv)
-> +{
-> +	struct drm_qda_mem_map *map_req =3D data;
-> +
-> +	/* Output only; the unmap ioctl takes the handle this returns */
-> +	if (map_req->map_handle)
-> +		return -EINVAL;
-
-[Severity: High]
-Can an unprivileged caller use qda_ioctl_mmap() to send INIT_MMAP or
-INIT_MEM_MAP to QDA_ROOT_PD before creating a user PD process?
-
-qda_session_alloc() zero-initializes session->pd to QDA_ROOT_PD, and
-qda_ioctl_mmap() does not verify that a process has been created or a
-privileged attach has succeeded.  Because DRM_IOCTL_QDA_REMOTE_MMAP
-requires no capabilities, an unprivileged user can map buffers into
-QDA_ROOT_PD directly, bypassing the CAP_SYS_ADMIN boundary enforced for
-non-user-PD access in qda_fastrpc_prepare_args_init_create().
-
-> +	switch (map_req->request) {
-> +	case QDA_REQUEST_MMAP:
-> +		/*
-> +		 * A plain mapping has no region attributes, offset or
-> +		 * DSP-side identifier, so a caller that set them asked for
-> +		 * something this request does not do.
-> +		 */
-> +		if (map_req->attrs || map_req->offset || map_req->dsp_handle)
-> +			return -EINVAL;
-> +
-> +		return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_MMAP, data, file_priv-=
->driver_priv);
-> +	case QDA_REQUEST_MEM_MAP:
-> +		return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_MEM_MAP, data,
-> +					  file_priv->driver_priv);
+>  	drm_gem_object_put(map_obj);
 
 [Severity: Medium]
-Is map_req->attrs supposed to be used or rejected for QDA_REQUEST_MEM_MAP?
+Can the error-unwind paths in qda_session_mem_map() and
+qda_session_mem_unmap() drop the GEM buffer reference while the DSP still
+holds the mapping?
 
-struct drm_qda_mem_map documents attrs as caller-chosen mapping attributes
-for QDA_REQUEST_MEM_MAP, but qda_fastrpc_prepare_args_mem_map() never
-reads, validates, or forwards margs->attrs, silently dropping whatever
-userspace passed.
+Here, qda_session_mem_map() ignores the return value of
+qda_session_unmap(session, &orphan) and unconditionally drops map_obj.
+Similarly, in qda_session_mem_unmap(), if qda_session_unmap() fails and the
+recovery xa_store() fails with -ENOMEM, qda_session_mapping_free() drops
+mapping->obj even though the DSP still has the buffer mapped.
 
-In addition, output-only map_req->vaddrout is not checked for zero on
-input (unlike map_req->map_handle), and include/uapi/drm/qda_accel.h
-defines no constants for drm_qda_mem_map.flags.
+[ ... ]
+
+> @@ -340,8 +387,7 @@ int qda_ioctl_munmap(struct drm_device *dev, void *da=
+ta, struct drm_file *file_p
+>  		 * The DSP still has the mapping, so put it back for the unmap
+>  		 * to be retried, rather than dropping the buffer it holds.
+>  		 */
+> -		if (xa_err(xa_store(&session->mappings, unmap_req->map_handle,
+> -				    mapping, GFP_KERNEL)))
+> +		if (xa_err(xa_store(&session->mappings, map_handle, mapping, GFP_KERNE=
+L)))
+>  			qda_session_mapping_free(mapping);
+> =20
+>  		return err;
+
+[Severity: Medium]
+If xa_store() fails with -ENOMEM after qda_session_unmap() failed, does
+calling qda_session_mapping_free(mapping) cause a DMA use-after-free?
+
+Because qda_session_unmap() returned an error, the DSP still holds the
+mapping, so dropping mapping->obj in qda_session_mapping_free() violates the
+buffer-lifetime invariant and allows dma_free_coherent() to free memory the
+DSP is still accessing.
+
+[Severity: High]
+Can this recovery xa_store() overwrite and leak a newly allocated mapping
+that reused map_handle while qda_session_unmap() was in flight?
+
+session->mappings uses XA_FLAGS_ALLOC1, so xa_erase() in
+qda_session_mapping_take() immediately makes map_handle available for reuse
+by xa_alloc().  On unmap failure, xa_store() unconditionally overwrites any
+new entry and returns the old pointer, for which xa_err() is 0:
+
+CPU0                              CPU1
+qda_session_mem_unmap(H)
+  xa_erase(&session->mappings, H)
+  qda_session_unmap(mapping1)
+    (blocks on DSP)
+                                  qda_session_mem_map()
+                                    xa_alloc() -> reuses handle H
+                                    stores mapping2 at H
+  qda_session_unmap() fails
+  xa_store(&session->mappings, H, mapping1)
+                                  <-- overwrites and leaks mapping2
+
+mapping2, its GEM object, and its context-bank buffer_count reference are
+permanently leaked, and a later unmap of handle H tears down mapping1 inste=
+ad
+of mapping2.
+
+[ ... ]
+
+> diff --git a/drivers/accel/qda/qda_legacy_ops.h b/drivers/accel/qda/qda_l=
+egacy_ops.h
+> index 05bd1f806c9a6..288623b21ad7f 100644
+> --- a/drivers/accel/qda/qda_legacy_ops.h
+> +++ b/drivers/accel/qda/qda_legacy_ops.h
+> @@ -35,6 +35,29 @@ struct qda_legacy_ops {
+>  			   u32 filelen, u32 attrs, u32 siglen);
+>  	/** @release: Release the session's DSP process, if it has one */
+>  	int (*release)(struct qda_session *session);
+> +	/**
+> +	 * @mmap: Map a buffer into the DSP's address space. Returns the
+> +	 * address the DSP mapped it at and the handle naming the mapping,
+> +	 * which @unmap takes.
+> +	 */
+> +	int (*mmap)(struct qda_session *session, struct drm_gem_object *obj, u6=
+4 vaddrin,
+> +		    u64 size, u32 flags, u64 *vaddrout, u32 *map_handle);
+> +	/** @mem_map: As @mmap, for a region of a buffer with explicit SMMU att=
+ributes */
+> +	int (*mem_map)(struct qda_session *session, struct drm_gem_object *obj,=
+ u32 flags,
+> +		       u32 attrs, u64 offset, u64 vaddrin, u64 size, s32 dsp_handle,
+> +		       u64 *vaddrout, u32 *map_handle);
+
+[Severity: Medium]
+Is the attrs parameter ever read, validated, or applied in the MEM_MAP path?
+
+qda_legacy_ops.mem_map and struct drm_qda_mem_map both document attrs as
+caller-chosen SMMU/mapping attributes, and legacy_mem_map() copies it into
+args.map.attrs, but nothing in qda_fastrpc_prepare_args_mem_map() or the re=
+st
+of drivers/accel/qda/ ever uses it.  On the native DRM_IOCTL_QDA_REMOTE_MMAP
+UAPI, accepting arbitrary non-zero values in an unused attrs field also ris=
+ks
+ABI lock-in if meaning is assigned to it later.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D17
+0-dedb074068b7@oss.qualcomm.com?part=3D19
