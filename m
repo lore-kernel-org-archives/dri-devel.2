@@ -2,115 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4216606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58E7606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:22:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zBAlV0os
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8347C10F4BD;
-	Tue, 29 Dec 2026 10:22:13 +0000 (UTC)
-X-Greylist: delayed 939 seconds by postgrey-1.36 at gabe;
- Mon, 28 Dec 2026 10:16:35 UTC
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn
- (mail-bjschn02on2127.outbound.protection.partner.outlook.cn [139.219.17.127])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 962C310E36F
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 10:16:35 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=GO359LuiBuajpFajug78oWhBxJOAUz9vpuqnSp1j9f/B6BAVjtFxwUOCS4AlVM4KPwyerjJkLtoUhvGNuOP6eQ+cDAKOusgrtID/4lsY9eRh4KswB+GfoySw5jsakVNra4GIImb5sCLJuPVkeT8cELAvjw0/PhO5LAGbKDm8+UOGkigsqdxBqOqmcDjW8/kPWxk3liDwwxofasPBjYh7GE/bxBEfpjBXO7OAbk2NqCwjKM5LTrEXcwlgo+T7wAGkaIRWlhUUdrn09pYu5gchlk9yF4gTY2KXhj99Esbf9Pm9Yilg/EXnQEFdRWIwi+sbcDBst7vChaIU8TgV1VhtTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OwkYnKj13oCYoaCnU5rUlym2Ul9KFNzCM7UXbQZEt/Y=;
- b=DFf2K6gfbH9EhtlJrgMSavBx2BY3ubUWCMRPNpdLDztpP1Jnf8qnOZj18IR/Zh4lbbll9WH2FxFVjlDQUtF6I8wB6ymZfg1ej3xTcc2+HyCgalEVs2DW6fauXgz5waPMFoCksnPLUJ+pBGJ5J3DfbX8WedRnfjzF3pqZVahPSKah3wOnPZR48EbgvWWLkQaGmR1efcv/h6pBlFvNI1f6SVdOwXcfbk8TGm/AYQPrJkyvoqHiwTM/riCsQXedeTgZdKeDK67EPLTy+8tDvNVZdB2K0cgaXznxdYBiLxPx0xYipKiwLgRB0HXn87nLTHGVRL0fZTB+zfAkiNnwmdR5VQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:11::9) by ZQ2PR01MB1145.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:6::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Mon, 28 Dec
- 2026 10:00:49 +0000
-Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- ([fe80::d3f5:bd3b:8597:2049]) by
- ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn ([fe80::d3f5:bd3b:8597:2049%3])
- with mapi id 15.21.0731.010; Mon, 28 Dec 2026 10:00:49 +0000
-From: Liqiang Zhang <liqiang.zhang@starfivetech.com>
-To: Andy Yan <andy.yan@rock-chips.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Keith Zhao <keith.zhao@starfivetech.com>,
- Jack Zhu <jack.zhu@starfivetech.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: RFC: drm/starfive: upstreaming plan for JHB100 DW DPTX (BMC-side DP
- engine shared by hosts)
-Date: Mon, 28 Dec 2026 18:00:40 +0800
-Message-ID: <20261228100042.60048-1-liqiang.zhang@starfivetech.com>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJSPR01CA0009.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:c::21) To ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:11::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2999E10F4B2;
+	Tue, 29 Dec 2026 10:22:12 +0000 (UTC)
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com
+ [209.85.217.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 82DF010EAA0
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:25:25 +0000 (UTC)
+Received: by mail-vs1-f45.google.com with SMTP id
+ ada2fe7eead31-7db7f87b82aso1520052137.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 15:25:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798500324; cv=none;
+ d=google.com; s=arc-20260327;
+ b=AZWlbmJWW3RX3IciGorabvTr678fs0YdG0SVDS6XkWoc/9rC53rUn1NxhLVUwsyyL8
+ Powa/MdzZpyg+Cvj9gxXljUVVEGgv/m5uzjzUYMKOmP/8H++6V0TNyLy6ctk/QGfev0F
+ V8rUoK1RltYjcCZNnMGnLOAU6Rt3P7QVHSqECCHL7PQ3IjBZXtJX4F8YTiI2sYYtQpma
+ gc8L4nSwVlo4wRfe6DMIrRcKPkbJr8FttVx7tVTCn33H/OxRgzHg0mOsX7rPlDkChufF
+ tMyTGEV8YG8G7EsvmtrFwiwABKsJHLcGsA2lWZchFX4QShqA8urKgFoZbruOnxZh7o08
+ yOyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=mVmeb3N4P9wzt7Q6fo7Wtmpaj/CtZFBn8JZW7/Cfz4w=;
+ fh=Ohiy+tBLom4rplGOqtYtxbE1rkFONjsGZqNlbkXRwX8=;
+ b=Wz/mZbas289GG1DdtPJV4SbJ2kVWQeYltHqr65BbicQ4ftoJJBQPme/wxX7DKB4Q73
+ 0/DLqbqk//B/thAckM1d2iXXBsIndDBcbpycmcz68FUMbFYktnnCvseuG74guSf4z9kv
+ Pg085bTPEDat52PghtAXAhVM6ciQVVOc6Iix1SKxV9UE5IA8tPlPIDUjAIuBsSbSGCxT
+ kGITIs6FwK87wlYc4Ggwhc0/CTXnDsDK/50Kmeuhk9nbkL7WZfz5W/OmjQi63vVpVSdr
+ YI1AgD5Pg9CNsG9WcHBChWaROZEL6X5UBejz3GLtyBFvQzDqj6mzWKCKq57NbNvPRfcN
+ qFWg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798500324; x=1799105124; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=mVmeb3N4P9wzt7Q6fo7Wtmpaj/CtZFBn8JZW7/Cfz4w=;
+ b=zBAlV0osME42R8kcJn/keZU+qLhTXWWuThXqXsw5CNgVXL3D3XUgZVj4zw/T4Yc3dS
+ lPMEt8nG6Whue7W6VcLCYi+aKGi6z+/tjzCV3AUS7cWNwEiP+NRo3ulBBYGV3e8/h25g
+ MlOcfhEMv1qAHIJ1VGqZmoCqS4GiiVMaBWvhNb/4ajHVtCx+NvhzjZkJWXDrsmW701nX
+ qXZ6iNrs9cTd3m7mRfBVGtq6t8FoNo4H0k9h2zb8ucgy02Tv4TwuHhKm43q/Mi7NOxB/
+ kLM5L8A4vvp+6kaZOmlQUtMDkAw0VUnnPBXm3/Nf/3J6v0jQVuCAjWz+wgN69hfk6uDC
+ mg4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798500324; x=1799105124;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=mVmeb3N4P9wzt7Q6fo7Wtmpaj/CtZFBn8JZW7/Cfz4w=;
+ b=aSci6ChmbUblWwjytbCcgz7baXDZmG54DhhZ1VfSPwmjCmYL0PIwvwp6+irW/CplaR
+ YR1hI08XjrNcgd9t8e5DUFsjyIDNwQMHSBpMGaYexYlng8m7Akq4uCWiZhzYlodDBa8l
+ nm9YTva3bSDlO1M1GLw3eK8JzLnqGc3rK1pjFGrm21SPuLYUti2RFbta3Vcp6GTqiINm
+ x5hTvB+Q3V92xSMIMCOFqQUXD4BEtsH8Z0gTXygg1brJDRpI2Yg65gNzbSONsaM8eVyR
+ WnYz+rLg8GGLzNtMcdxfxBk3BWrRsu4EaHAz3ZF+bzS7hTHeG+ulQtgI2qmpLRjIKpO/
+ 7PbA==
+X-Gm-Message-State: AB4q+uHX2uVhXp7rHWnwqN4hrtcAxtusPMNkmWufgP8AXAxuIPvAnyZ7
+ SgsdvZKK90awOO4sqZQ5eW0H0a/Hp5WT8OjfGQR/WghUrSIerDXVFcM2dujLxFEHTRGu2gqkWGx
+ e5cGi6jKPJy1H3PMUvB513vvWOi9QQzw=
+X-Gm-Gg: AZFdTZcETDltIcYShSM0sjw4e5e1W9nzNKtaPvD5eSL7q6vh+s/imJE9Zf1z2kAlZfD
+ RSQTmmORBJObfnCbU6bzhvT9R05uLUc2OJze9NXyjuFXeaeZSOOHDCeScdaJYsi+qJeIzAUcE6k
+ 9McPrS/gHtFxQHVWIvUZJsufZI1k0a7TqlScWEV52b5Zg2q5E8s+Sd7CJKn+ItVS9qGplUiV9EM
+ 1lawH71qW1tRDQmJiACVQtxaDmbA+owCiYMFPClIXsHYCpjaa9oSsaTyHmP5GDFyay7b0I76wrl
+ EJUzs8Sp3VfzMJgMMreap4yY3JCI9HiFy96VM5FNSgVd9ABdo8UmPx/MNRrv2Vs1I5PUG2oDm1a
+ zaC1thsZaJjEv6IFY/tB/MTJD/H/2ByMnZjvCaG4H/s8h1q/gdzv9zWZV/OF7wFyYk6VI+pkfZi
+ mkYMUFiZmH6xvsd2xLROYnKLXbR4zbhN659sW4En6T1l/9KJxhOb+L3Q==
+X-Received: by 2002:a05:6102:370a:b0:7db:b809:81f4 with SMTP id
+ ada2fe7eead31-7ddc003e9a6mr4912108137.25.1798500324097; Mon, 28 Dec 2026
+ 15:25:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ2PR01MB1322:EE_|ZQ2PR01MB1145:EE_
-X-MS-Office365-Filtering-Correlation-Id: a9721259-3985-4da2-9c95-08df64c97346
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|52116014|7416014|376014|261223233116899003|23010399003|366016|1800799024|56012099006|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|6133799003|3023799007|18002099003|261009221227099003|261009223027099003|261102123227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: 0tTH+ob+FHhwoxkwf1MxBsAfCCdUXFQK0XHUFgUz+uyLNzlXS1num/YgQ6dCP1CX3psL5YVkCXmmNnRpSi5zYagNKlGQS19UT2ed5pBVcWRCXTy9fsryMU/GFEihd4iGkfMx1g8S3NZhYjZQLTelGmPalvocuB1YvmNGdog++h9LUQ5w2b/Iyxw2xtHdNgroCNe2pxt1L0SB6n5/WF2XnTXyYWkhRZzM3kbHBIZDGGjUWsLUO1DxReZGqpqVAoAnTOYodZddpoEN+wgyZTJZF0aPU2lFdF4Oo0Jm39mbCSDy+2lIMsCiw7yPyNxHZ9/iP76zNM8I3TpwekHmsZJj+2s0gzZ35r66cCmmJ9Ndbvs6PeCjG89euJBx8w2PEnWj5CO8TB+9dDOzW1bv/hJDVYAygdsNiHBgFwxCEY53gDeRbFJAHnhehtAULsLQkSr+U1AZAcXhSfNzCMBKC/2DB3VyB0cA+yfQUeVhgu4mEXhDCcPmI3W2XMSV7Ag3ukOdNe2ci4hQFTYUaTc2mHoRB0a4Bb5xteX0JquD0M7euxlkLnSvvBqEMxyVP2VlGeG9
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn; PTR:;
- CAT:NONE;
- SFS:(13230040)(52116014)(7416014)(376014)(261223233116899003)(23010399003)(366016)(1800799024)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(6133799003)(3023799007)(18002099003)(261009221227099003)(261009223027099003)(261102123227099003)(38350700014)(10067099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NJ/3H21pgkrilz6mNOeFHwt9yR7MO4NdNYh/wbOpK6Gi39soPyIjA9Mn4Lr1?=
- =?us-ascii?Q?QxIPjamJt/u0V5jCOIpjtZi/WpWDHhT7ekdjs6smS51YR4i3PKEEY/WtCLB3?=
- =?us-ascii?Q?TvHw/vpqX1fFtZuiq3904LOyPQxgP8bBIQ/cIB9zambcGYOiRbLRfznXfAvu?=
- =?us-ascii?Q?uUYFCdgsVk4Ze5IhEGNZVbo8+BbW99p5SzIb8cYo/lTu39/9cKcHasd7udyw?=
- =?us-ascii?Q?06OK/PAgtZ9taHyzeL3QgFsvEuOU5U+cSI4w8sW9qOG/Zo85aUho8N16gDhE?=
- =?us-ascii?Q?REwv5qVibhpeh8x3jP3yvaQiJU6lbqt7WD3li11xQWbAPOz94P3q9UMZjNkJ?=
- =?us-ascii?Q?rvCewyRp7/MdkFrKTX7JjSLLtAkeEMN0EDcN3xnq7v51gdqCbuwgatj4LIGO?=
- =?us-ascii?Q?Zjue75hR6trBiYCqWn15q6OJWXwCjU6zAEqzC1ZB8kYoCXlc2MoQgLHWGPoS?=
- =?us-ascii?Q?1OlcjB7MOzSQoNOO1PoL4HdU161zbWEvVXlnXjtwtHWNdLr9/6BO6TS4vr0R?=
- =?us-ascii?Q?rB6Lh/d6A9iYl+E0DAv8//PzMA2kclFQy+U4kCc+Fspf0vo6cvzDDBoACFD0?=
- =?us-ascii?Q?SnBBpk4oDf/XkeXu1xPOLOQ9Ux+GqhMfhv0Ibyuedd+s75T5AIn8B9H8kl+v?=
- =?us-ascii?Q?V7u3+x05B3XhoVcYtR29mMglDhULjys1dynCzaq6A2df2LpOx6np4HkBnSXv?=
- =?us-ascii?Q?YSrGKTRSMsY/wYVkLU8qoLgaQ2fDgzv2kZwxMr3W40oPbFgrXMVICd1Mp3t9?=
- =?us-ascii?Q?c6kJp66aVyLFRZ+c3QdSasGm5/H2JaeS1urDC93TBi9cIFim+BGoC/ez+Qkq?=
- =?us-ascii?Q?6oGWlUdjIHaFXrvXsAbFNlJ4eTQ2QUWZzSrW2AyxQgn+k6/vXORBeCLRLxjK?=
- =?us-ascii?Q?mAIFd4TeSOxRJqRWsC/7ZJKuVB9fk2gYU8oY7nDemqLmi71/w1UO8eBUZwQU?=
- =?us-ascii?Q?xfvqX3jBYexLtEP1CupFRuXkjGhHNnITZy3dZooQI2c31WfMWqg7ZTT44xY0?=
- =?us-ascii?Q?b2Yv+9XHsOvFmDU8cUfuyl5pgYh7Enh4E3RoPkC3o4RoiSIihJlGbH8vjDtT?=
- =?us-ascii?Q?GD599rCU8ZIfD3EffRawIxudObnwHwYLLx8cO659CkKCop8UoKYLPNEvylBD?=
- =?us-ascii?Q?uNqJXNgvz9zVotmNdqrRMoEgkiMB/5vM3qygx1YVQYSr4jN+1+kxku0RNTcs?=
- =?us-ascii?Q?/xQD3Zj/sCsZIvJtX9VORDxwUJOgm2LGUAx4k1PWxX8VIbimPdLwDbt9AmFL?=
- =?us-ascii?Q?81xJ0uvdzrZl7+bi9G1Nj2hJqRYG+xPKyzxqVBj3GG2ygPVqBAzdvwI3BrIA?=
- =?us-ascii?Q?UNhPDFT4jDllpmx8o7xzDIj+WZzCXkNlrTylXLnM1AWgNQNlKP0z1aYZfHus?=
- =?us-ascii?Q?jh14UH7LaVWYYZFFcd8vbTSSmABfeimslRzd5NfWnHWzC/7txu3qIZUTaMwE?=
- =?us-ascii?Q?M4Ysri14s7AWy66tEuUKTqFPw9gnARI2bPitHu5iOKzlzQaj28jLRVIwkKtF?=
- =?us-ascii?Q?G+XOi0G7JyVaRa8/BXdlCVdbuorcTQBvBxRrDT0ViCYa0PZCCZmrYxnyFiFc?=
- =?us-ascii?Q?oC1uOtFUiolyjyQ1TV+jj+AbY/iSi2C8zgLob5CfIOJhMXPdYAdvUohKSAaf?=
- =?us-ascii?Q?rrbuoc3FTmeW2QYChwdrin/8CAS+M8M86Vkm6k4BODKnISxueObL4oUi52yz?=
- =?us-ascii?Q?sul2aN7/h5jv8GQ9td2JKDHWPiYLs1Bari5PhN8WWjGKwW0F/Io5CRFrrEdY?=
- =?us-ascii?Q?Fh8U4OxjwNI25MXUaS7xFXcCfFemels=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a9721259-3985-4da2-9c95-08df64c97346
-X-MS-Exchange-CrossTenant-AuthSource: ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:00:49.6201 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BKmua7lD5K3rnx0JLWZJie8siwpmmS0YRfTLixjrxVqLAI/kC0Ap5/Sa+RdLWDhUgewgVvMUlPSPTbbw8yRC2C7JFCtrpHvIxWQBdye4Ak0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ2PR01MB1145
+References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
+ <20261228224747.1196706-4-zack.rusin@broadcom.com>
+In-Reply-To: <20261228224747.1196706-4-zack.rusin@broadcom.com>
+From: Martin Minkus <martin.minkus@gmail.com>
+Date: Mon, 28 Dec 2026 15:24:48 -0800
+X-Gm-Features: Aa3M54qltRkebt5MMeFWwro11BgZm3ekP18796_qkPxNLmtgFPBs0k_BCTR7A44
+Message-ID: <CAE4EYqP_5aoy79RJay1Y6f8N-R7-ZP592QZFuWBP-Odm-QUPKQ@mail.gmail.com>
+Subject: Re: [PATCH 3/3] drm/vmwgfx: Stop the device before a kexec
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: dri-devel@lists.freedesktop.org, bcm-kernel-feedback-list@broadcom.com, 
+ linux-kernel@vger.kernel.org, Martin Minkus <martin.minkus@sonic.com>, 
+ stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -123,113 +100,506 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi DRM maintainers,
+Hi Zack,
 
-We are working on DisplayPort support for the StarFive JHB100 SoC (Synopsys
-DesignWare DPTX). Before preparing upstream patches, I would like to ask for
-guidance on the expected upstream model and subsystem placement.
+Thanks for the quick fix. I tested the series on the setup from my
+report: ESXi 9.1.2 build 25946735, SVGA version 2 with command buffers
+and guest-backed objects, headless, fbdev console only. The mainline
+base is 204d9a62039b (7.4.0). EL10 is AlmaLinux 10.3 with its stock
+6.12.0-264.28.1.el10_3 kernel.
 
-System context and position of this driver
-------------------------------------------
-On JHB100, the DP TX controller, its PHY and a video-output dynamic switch
-("dynsw") are BMC-side hardware shared by up to two external host processors
-(Host0 and Host1; single-node systems only have Host0). This Linux driver runs
-on the BMC side and owns the DPTX/PHY/dynsw. It is not a normal KMS output
-attached to a local CRTC: the display timing/CRTC comes from the selected
-external host, while this driver acts as the DP output engine and proxy
-between the external DP sink and that host.
+Each run finds the old kernel's screen target table page, reserves it
+for the next kernel with memmap=, and does the kexec. The page is then
+filled with 0xa5 before vmwgfx is loaded, and checked afterwards.
 
-System block diagram (host side / BMC side / sink side):
+  old kernel          next kernel         page
+  EL10                EL10                overwritten
+  EL10                7.4.0               overwritten
+  7.4.0               EL10                overwritten
+  EL10                7.4.0 + patch 1     intact
+  7.4.0 + patch 1     7.4.0 + series      intact
+  EL10                7.4.0 + series      intact (2 runs)
+  7.4.0 + series      EL10                intact (2 runs, 1 with load)
+  7.4.0 + series      7.4.0 + series      intact (1 run, with load)
 
-  +---------------+     +----------------------+     +------------+
-  | Host0/1 DC    | --> | BMC DP (DPTX+PHY)    | --> | DP sink    |
-  +---------------+     +----------------------+     +------------+
+"With load" means kexec -e while three loops were writing to /dev/tty1.
 
-  --> pixel/DP video path (dynsw, DPTX and PHY are BMC-side hardware).
-  Control: H2B/B2H between Host DC and driver, AUX/HPD to DP sink.
+vmware.log agrees. With patch 3 in the old kernel, the 1280x800 screen
+is destroyed about 0.6 s before the CPU reset. Without it, that happens
+6.6 to 8.3 s after the reset, when the next kernel's vmwgfx loads. A
+normal reboot with the series applied also works.
 
-Host cooperation flow (current out-of-tree implementation):
+Not covered: 3D clients, SVGA3, kdump, and the FIFO path in patch 2,
+because this VM uses command buffers. I only checked the screen target
+table page, not surface or context data.
 
-  External DP sink <--> BMC-side jhb100-dw-dp driver (AUX/HPD/EDID)
-  BMC-side driver --> DPTX + PHY + dynsw (link/video config)
-  Host0/1 DC --> dynsw --> DPTX + PHY --> sink (pixel stream)
-  Host0/1 DC --> BMC-side driver (H2B: mode/CRTC/dynsw messages)
-  BMC-side driver --> Host0/1 DC (B2H: EDID/connect status/IRQ)
+One question: without the fix, can the surface and context write-back
+also happen on a headless guest like this one, or does it need 3D
+clients? That decides how we treat guests that already went through a
+kexec.
 
-1. Sink -> driver -> host (EDID/HPD emulation):
-   The driver registers drm_dp_aux plus an I2C/DDC adapter, reads EDID and
-   HPD/DPCD from the external DP sink, writes the EDID (up to 384 bytes) and
-   connection status into the B2H shared area for the currently bound host
-   (HOST_BIND_STATUS.HOST_MAP), and rings the BMC_TO_HOSTx_IRQ doorbell. The
-   bound host therefore sees a virtual DP display attached to its own display
-   controller. The B2H mailbox is shared with the VGA bridge driver and
-   protected by vs_dc_b2h_lock() from the dc8000 clock driver.
+The tests were scripted and run with an AI assistant (Claude Code).
 
-2. Host -> driver (mode/CRTC/dynsw control):
-   Host display messages arrive over H2B shared registers. The dc8000 clock
-   driver on the BMC side owns the H2B interrupt lines and dispatches H2B_TYPE
-   events through vs_dc_register_link_notifier(). This driver subscribes to
-   that notifier and handles:
-     - SET_MODE: read a struct drm_display_mode from
-       HOST0/HOST1_DISPLAY_MODE_DATA0 in shared H2B memory;
-     - DC_CRTC_ENABLE / DC_CRTC_DISABLE: start/stop the DP video stream and
-       wait for CRTC-disable handling before the host switches modes;
-     - DYNSW_ON / DYNSW_OFF: configure dynsw pixel source (Host0/Host1),
-       sync polarity, and output routing;
-     - CONNECT_POWER_OFF.
-
-3. Driver -> DPTX/PHY/dynsw:
-   The driver converts the host display mode into DPTX timing and link
-   parameters, performs DPCD capability reads, link training (CR/EQ, rate/lane
-   fallback), PHY power/reset/SSC configuration, MSA/VIDEO register setup, and
-   starts/stops the video stream. A GPIO switch IRQ handles host binding
-   changes: disable dynsw, update HOST_MAP and B2H EDID/connect status, re-
-   enable dynsw for the new host, then re-read EDID and trigger retraining.
-
-Current local implementation (out-of-tree, JHB100 6.18-based kernel) is under
-drivers/gpu/drm/starfive/:
-  - jhb100-dw-dp.c / jhb100-dw-dp.h
-  - jhb100-dw-dp-aux.c
-with DT binding Documentation/devicetree/bindings/display/starfive,jhb100-dp.yaml.
-It depends on StarFive-specific interfaces: b100,h2b-syscon, b100,b2h-syscon,
-dc-syscon, starfive,syscon, vout-syscon, vs_clk_drv.c notifier/lock helpers,
-starfive-dc-notifier.h, starfive-espi.h and JHB100 clock/reset topology.
-
-Questions for upstream
-----------------------
-1. Where should this BMC-side, mailbox-controlled DP output engine live?
-   Specifically, is drivers/gpu/drm/starfive/ appropriate even though there
-   is no local KMS CRTC/connector/bridge pipeline and modeset is driven by
-   external host mailboxes, or would upstream prefer drivers/soc/starfive/
-   (or another non-DRM location) for a platform driver that only reuses DP
-   helpers such as drm_dp_aux, drm_edid and drm_display_mode?
-   Our uncertainty is about that subsystem boundary: the driver is clearly
-   DP-specific, but it is controlled by vendor h2b/b2h syscon interfaces and
-   acts as an EDID/HPD proxy for external hosts rather than as a KMS output.
-
-2. If it should be modeled inside DRM, what abstraction does upstream expect?
-   Should it be a drm_bridge glue driver, and if so how should a BMC-side
-   bridge be tied to the external host's KMS pipeline? Or should we reuse the
-   existing drivers/gpu/drm/bridge/synopsys/dw-dp.c (dw_dp_ops) for the
-   low-level DPTX/PHY part and keep the mailbox/switch/EDID-proxy logic in a
-   StarFive-specific driver?
-
-3. How should host-emulated HPD/EDID and host-driven mode/CRTC/dynsw messages
-   map to standard DRM semantics (bridge enable/disable, connector detect/HPD,
-   modeset notifications) in a way that upstream considers acceptable?
-
-4. For upstreaming, how would you suggest splitting the StarFive-specific
-   dependencies (h2b/b2h syscon protocol, dc notifier/lock helpers, DT
-   schema) relative to the DRM-facing code?
-
-If helpful, I can prepare an RFC patch series (or a small RFC patch + DT
-binding draft) on top of drm-misc-next to make the discussion concrete.
+Tested-by: Martin Minkus <martin.minkus@sonic.com>
 
 Thanks,
-Liqiang Zhang
+Martin
+
+
+On Mon, 28 Dec 2026 at 14:48, Zack Rusin <zack.rusin@broadcom.com> wrote:
+>
+> kexec doesn't reset the SVGA device, so it keeps the previous kernel's
+> object tables, guest-backed objects and command buffers, in memory that
+> the next kernel owns, and can write to that memory when the next
+> kernel's vmwgfx sets up new object tables or unhides the display.
+> Resetting the device on probe only helps if the next kernel has that
+> fix.
+>
+> Add a shutdown callback that, on kexec, writes 0 to
+> SVGA_REG_CONFIG_DONE, which makes the device drop all of that, then
+> frees the dropped command buffers, signals the outstanding fences with
+> an error and masks the device interrupts. The DRM device stays
+> registered, so user space and fbdev can still call into the driver
+> until the kexec. vmw_pm_freeze() can't be used here, because it frees
+> the command buffer manager and expects user space to be frozen.
+>
+> Fixes: 3530bdc35e99 ("drm/vmwgfx: Add MOB management")
+> Reported-by: Martin Minkus <martin.minkus@sonic.com>
+> Closes: https://lore.kernel.org/r/20261222222511.3490860-1-martin.minkus@gmail.com
+> Cc: stable@vger.kernel.org # 14c73a2b061e: kexec: Add helper to report an active kexec reboot
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+> ---
+>  drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c | 75 ++++++++++++++++++++++++++
+>  drivers/gpu/drm/vmwgfx/vmwgfx_drv.c    | 44 +++++++++++++++
+>  drivers/gpu/drm/vmwgfx/vmwgfx_drv.h    |  4 ++
+>  drivers/gpu/drm/vmwgfx/vmwgfx_fence.c  | 70 +++++++++++++++++++++++-
+>  drivers/gpu/drm/vmwgfx/vmwgfx_fence.h  |  6 +++
+>  drivers/gpu/drm/vmwgfx/vmwgfx_irq.c    | 41 +++++++++++++-
+>  6 files changed, 238 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
+> index f45d93e8c1c8..65beef88d956 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
+> @@ -107,6 +107,8 @@ struct vmw_cmdbuf_context {
+>   * @size: The size of the command buffer space. Immutable.
+>   * @id: Monotonically increasing ID of the last cmdbuf submitted.
+>   * @num_contexts: Number of contexts actually enabled.
+> + * @stopped: Command buffers are no longer submitted to the device.
+> + * Protected by @lock.
+>   */
+>  struct vmw_cmdbuf_man {
+>         struct mutex cur_mutex;
+> @@ -135,6 +137,7 @@ struct vmw_cmdbuf_man {
+>         size_t size;
+>         u64 id;
+>         u32 num_contexts;
+> +       bool stopped;
+>  };
+>
+>  /**
+> @@ -299,12 +302,21 @@ void vmw_cmdbuf_header_free(struct vmw_cmdbuf_header *header)
+>   * vmw_cmdbuf_header_submit: Submit a command buffer to hardware.
+>   *
+>   * @header: The header of the buffer to submit.
+> + *
+> + * Must be called with @man->lock held. Once the manager has been stopped,
+> + * completes the buffer without submitting it, so that nothing reaches the
+> + * device after vmw_cmdbuf_man_stop().
+>   */
+>  static int vmw_cmdbuf_header_submit(struct vmw_cmdbuf_header *header)
+>  {
+>         struct vmw_cmdbuf_man *man = header->man;
+>         u32 val;
+>
+> +       if (unlikely(man->stopped)) {
+> +               header->cb_header->status = SVGA_CB_STATUS_COMPLETED;
+> +               return SVGA_CB_STATUS_COMPLETED;
+> +       }
+> +
+>         header->cb_header->id = man->id++;
+>
+>         val = upper_32_bits(header->handle);
+> @@ -339,10 +351,24 @@ static void vmw_cmdbuf_ctx_init(struct vmw_cmdbuf_context *ctx)
+>   *
+>   * Submits command buffers to hardware until there are no more command
+>   * buffers to submit or the hardware can't handle more command buffers.
+> + * Once the manager has been stopped, frees them instead.
+>   */
+>  static void vmw_cmdbuf_ctx_submit(struct vmw_cmdbuf_man *man,
+>                                   struct vmw_cmdbuf_context *ctx)
+>  {
+> +       if (unlikely(man->stopped)) {
+> +               struct vmw_cmdbuf_header *entry, *next;
+> +
+> +               if (list_empty(&ctx->submitted))
+> +                       return;
+> +               list_for_each_entry_safe(entry, next, &ctx->submitted, list) {
+> +                       list_del(&entry->list);
+> +                       __vmw_cmdbuf_header_free(entry);
+> +               }
+> +               wake_up_all(&man->idle_queue);
+> +               return;
+> +       }
+> +
+>         while (ctx->num_hw_submitted < man->max_hw_submitted &&
+>                !list_empty(&ctx->submitted) &&
+>                !ctx->block_submission) {
+> @@ -1383,6 +1409,55 @@ void vmw_cmdbuf_remove_pool(struct vmw_cmdbuf_man *man)
+>                                   man->size, man->map, man->handle);
+>  }
+>
+> +/**
+> + * vmw_cmdbuf_man_stop - Stop submitting command buffers to the device.
+> + *
+> + * @man: Pointer to a command buffer manager.
+> + *
+> + * Command buffers queued or flushed after this are freed instead of being
+> + * submitted. Doesn't wait for the ones the device already has.
+> + */
+> +void vmw_cmdbuf_man_stop(struct vmw_cmdbuf_man *man)
+> +{
+> +       spin_lock(&man->lock);
+> +       man->stopped = true;
+> +       spin_unlock(&man->lock);
+> +}
+> +
+> +/**
+> + * vmw_cmdbuf_man_abandon - Free the command buffers the device dropped.
+> + *
+> + * @man: Pointer to a stopped command buffer manager.
+> + *
+> + * Turning command processing off makes the device drop the command buffers
+> + * it has queued without completing them. Free them, and wake up anyone
+> + * waiting for space or for the manager to go idle.
+> + */
+> +void vmw_cmdbuf_man_abandon(struct vmw_cmdbuf_man *man)
+> +{
+> +       struct vmw_cmdbuf_header *entry, *next;
+> +       struct vmw_cmdbuf_context *ctx;
+> +       int i;
+> +
+> +       spin_lock(&man->lock);
+> +       for_each_cmdbuf_ctx(man, i, ctx) {
+> +               list_splice_init(&ctx->preempted, &ctx->hw_submitted);
+> +               list_for_each_entry_safe(entry, next, &ctx->hw_submitted, list) {
+> +                       list_del(&entry->list);
+> +                       __vmw_cmdbuf_header_free(entry);
+> +               }
+> +               ctx->num_hw_submitted = 0;
+> +       }
+> +       list_for_each_entry_safe(entry, next, &man->error, list) {
+> +               list_del(&entry->list);
+> +               __vmw_cmdbuf_header_free(entry);
+> +       }
+> +       vmw_cmdbuf_man_process(man);
+> +       spin_unlock(&man->lock);
+> +
+> +       wake_up_all(&man->idle_queue);
+> +}
+> +
+>  /**
+>   * vmw_cmdbuf_man_destroy - Take down a command buffer manager.
+>   *
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> index 78fa6a59a24d..e48fce53eb94 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+> @@ -33,6 +33,7 @@
+>  #include <linux/aperture.h>
+>  #include <linux/cc_platform.h>
+>  #include <linux/dma-mapping.h>
+> +#include <linux/kexec.h>
+>  #include <linux/module.h>
+>  #include <linux/pci.h>
+>  #include <linux/version.h>
+> @@ -1411,6 +1412,48 @@ static void vmw_remove(struct pci_dev *pdev)
+>         vmw_driver_unload(dev);
+>  }
+>
+> +/*
+> + * A reboot or power off resets the device, but a kexec doesn't. The device
+> + * would keep the object tables, guest-backed objects and command buffers it
+> + * was given, all in memory that the next kernel owns, and can write to it,
+> + * e.g. when the next kernel unhides the display.
+> + *
+> + * Only stop the device. User space and the fbdev console can keep calling
+> + * into the driver until the kexec; their command buffers aren't submitted
+> + * and their fences are signaled with an error.
+> + */
+> +static void vmw_shutdown(struct pci_dev *pdev)
+> +{
+> +       struct drm_device *dev = pci_get_drvdata(pdev);
+> +       struct vmw_private *vmw = vmw_priv(dev);
+> +
+> +       if (!kexec_is_in_progress())
+> +               return;
+> +
+> +       vmw_fence_fifo_stop(vmw->fman);
+> +       if (vmw->cman)
+> +               vmw_cmdbuf_man_stop(vmw->cman);
+> +
+> +       /*
+> +        * Turning command processing off makes the device drop its object
+> +        * tables, guest-backed objects and queued command buffers before the
+> +        * write returns. The FIFO isn't processed until a driver sets it up
+> +        * again. Then restore the saved enable and trace settings, as unload
+> +        * does, so the next kernel can use the firmware framebuffer, and read a
+> +        * register back so that the writes are done before anything the device
+> +        * used is freed.
+> +        */
+> +       vmw_write(vmw, SVGA_REG_CONFIG_DONE, 0);
+> +       vmw_write(vmw, SVGA_REG_ENABLE, vmw->enable_state);
+> +       vmw_write(vmw, SVGA_REG_TRACES, vmw->traces_state);
+> +       (void)vmw_read(vmw, SVGA_REG_CONFIG_DONE);
+> +
+> +       if (vmw->cman)
+> +               vmw_cmdbuf_man_abandon(vmw->cman);
+> +       vmw_fence_fifo_abort(vmw->fman);
+> +       vmw_irq_quiesce(vmw);
+> +}
+> +
+>  static void vmw_debugfs_resource_managers_init(struct vmw_private *vmw)
+>  {
+>         struct drm_minor *minor = vmw->drm.primary;
+> @@ -1621,6 +1664,7 @@ static struct pci_driver vmw_pci_driver = {
+>         .id_table = vmw_pci_id_list,
+>         .probe = vmw_probe,
+>         .remove = vmw_remove,
+> +       .shutdown = vmw_shutdown,
+>         .driver = {
+>                 .pm = &vmw_pm_ops
+>         }
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.h b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.h
+> index 38bea8abab84..d334254b587d 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.h
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.h
+> @@ -539,6 +539,7 @@ struct vmw_private {
+>         atomic_t last_read_seqno;
+>         struct vmw_fence_manager *fman;
+>         uint32_t irq_mask; /* Updates protected by waiter_lock */
+> +       bool irq_quiesced; /* Protected by waiter_lock */
+>
+>         /*
+>          * Device state
+> @@ -1016,6 +1017,7 @@ bool vmw_cmd_describe(const void *buf, u32 *size, char const **cmd);
+>
+>  extern int vmw_irq_install(struct vmw_private *dev_priv);
+>  extern void vmw_irq_uninstall(struct drm_device *dev);
+> +void vmw_irq_quiesce(struct vmw_private *dev_priv);
+>  extern bool vmw_seqno_passed(struct vmw_private *dev_priv,
+>                                 uint32_t seqno);
+>  extern int vmw_fallback_wait(struct vmw_private *dev_priv,
+> @@ -1284,6 +1286,8 @@ vmw_cmdbuf_man_create(struct vmw_private *dev_priv);
+>  extern int vmw_cmdbuf_set_pool_size(struct vmw_cmdbuf_man *man, size_t size);
+>  extern void vmw_cmdbuf_remove_pool(struct vmw_cmdbuf_man *man);
+>  extern void vmw_cmdbuf_man_destroy(struct vmw_cmdbuf_man *man);
+> +void vmw_cmdbuf_man_stop(struct vmw_cmdbuf_man *man);
+> +void vmw_cmdbuf_man_abandon(struct vmw_cmdbuf_man *man);
+>  extern int vmw_cmdbuf_idle(struct vmw_cmdbuf_man *man, bool interruptible,
+>                            unsigned long timeout);
+>  extern void *vmw_cmdbuf_reserve(struct vmw_cmdbuf_man *man, size_t size,
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
+> index 384c6736cf6b..7ffcffcd7495 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
+> @@ -15,6 +15,8 @@ struct vmw_fence_manager {
+>         spinlock_t lock;
+>         struct list_head fence_list;
+>         bool fifo_down;
+> +       bool hw_stopped;
+> +       bool aborted;
+>         u64 ctx;
+>  };
+>
+> @@ -103,6 +105,10 @@ static bool vmw_fence_enable_signaling(struct dma_fence *f)
+>
+>         struct vmw_fence_manager *fman = fman_from_fence(fence);
+>         struct vmw_private *dev_priv = fman->dev_priv;
+> +
+> +       /* vmw_fence_fifo_abort() signals it once the device is stopped. */
+> +       if (unlikely(fman->hw_stopped))
+> +               return true;
+>  check_for_race:
+>         seqno = vmw_fence_read(dev_priv);
+>         if (seqno - fence->base.seqno < VMW_FENCE_WRAP) {
+> @@ -171,6 +177,12 @@ static int vmw_fence_obj_init(struct vmw_fence_manager *fman,
+>                 ret = -EBUSY;
+>                 goto out_unlock;
+>         }
+> +       if (unlikely(fman->aborted)) {
+> +               INIT_LIST_HEAD(&fence->head);
+> +               dma_fence_set_error(&fence->base, -ENODEV);
+> +               dma_fence_signal_locked(&fence->base);
+> +               goto out_unlock;
+> +       }
+>         /* This creates an implicit reference to the fence from the fence
+>          * manager. It will be dropped when the fence is signaled which is
+>          * expected to happen before deletion. The dtor has code to catch
+> @@ -210,7 +222,10 @@ u32 vmw_fences_update(struct vmw_fence_manager *fman)
+>  {
+>         u32 seqno;
+>         spin_lock(&fman->lock);
+> -       seqno = __vmw_fences_update(fman);
+> +       if (unlikely(fman->hw_stopped))
+> +               seqno = atomic_read(&fman->dev_priv->last_read_seqno);
+> +       else
+> +               seqno = __vmw_fences_update(fman);
+>         spin_unlock(&fman->lock);
+>         return seqno;
+>  }
+> @@ -390,6 +405,59 @@ void vmw_fence_fifo_down(struct vmw_fence_manager *fman)
+>         spin_unlock(&fman->lock);
+>  }
+>
+> +/*
+> + * vmw_fence_fifo_stop - stop signaling fence objects from the device's fence
+> + * register. Stopping the device clears the register before the device is
+> + * done with the work the outstanding fences cover, so it can't be trusted
+> + * any more. Call vmw_fence_fifo_abort() once the device is stopped.
+> + */
+> +void vmw_fence_fifo_stop(struct vmw_fence_manager *fman)
+> +{
+> +       spin_lock(&fman->lock);
+> +       fman->hw_stopped = true;
+> +       spin_unlock(&fman->lock);
+> +}
+> +
+> +/*
+> + * vmw_fence_fifo_abort - signal all unsignaled fence objects with an error
+> + * after the device has been stopped, since it won't signal them. Fences
+> + * created after this are signaled with an error right away, and waits for
+> + * sequence numbers end.
+> + */
+> +void vmw_fence_fifo_abort(struct vmw_fence_manager *fman)
+> +{
+> +       struct vmw_private *dev_priv = fman->dev_priv;
+> +       struct vmw_fence_obj *fence, *next_fence;
+> +       bool cookie = dma_fence_begin_signalling();
+> +
+> +       spin_lock(&fman->lock);
+> +       WRITE_ONCE(fman->aborted, true);
+> +       list_for_each_entry_safe(fence, next_fence, &fman->fence_list, head) {
+> +               /* Leave a fence without references to its destructor. */
+> +               if (!dma_fence_get_rcu(&fence->base))
+> +                       continue;
+> +               list_del_init(&fence->head);
+> +               if (fence->waiter_added) {
+> +                       vmw_seqno_waiter_remove(dev_priv);
+> +                       fence->waiter_added = false;
+> +               }
+> +               /* vmw_fence_enable_signaling() may have signaled it. */
+> +               if (!dma_fence_test_signaled_flag(&fence->base)) {
+> +                       dma_fence_set_error(&fence->base, -ENODEV);
+> +                       dma_fence_signal_locked(&fence->base);
+> +               }
+> +               dma_fence_put(&fence->base);
+> +       }
+> +       spin_unlock(&fman->lock);
+> +       dma_fence_end_signalling(cookie);
+> +       wake_up_all(&dev_priv->fence_queue);
+> +}
+> +
+> +bool vmw_fence_fifo_aborted(struct vmw_fence_manager *fman)
+> +{
+> +       return READ_ONCE(fman->aborted);
+> +}
+> +
+>  void vmw_fence_fifo_up(struct vmw_fence_manager *fman)
+>  {
+>         spin_lock(&fman->lock);
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.h b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.h
+> index e897cccae1ae..917f2a859f0a 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.h
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.h
+> @@ -91,6 +91,12 @@ extern void vmw_fence_fifo_up(struct vmw_fence_manager *fman);
+>
+>  extern void vmw_fence_fifo_down(struct vmw_fence_manager *fman);
+>
+> +void vmw_fence_fifo_stop(struct vmw_fence_manager *fman);
+> +
+> +void vmw_fence_fifo_abort(struct vmw_fence_manager *fman);
+> +
+> +bool vmw_fence_fifo_aborted(struct vmw_fence_manager *fman);
+> +
+>  extern int vmw_fence_obj_wait_ioctl(struct drm_device *dev, void *data,
+>                                     struct drm_file *file_priv);
+>
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c b/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c
+> index 05773eb394d3..231d3830ab4b 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c
+> @@ -129,6 +129,10 @@ bool vmw_seqno_passed(struct vmw_private *dev_priv,
+>         bool ret;
+>         u32 last_read_seqno = atomic_read_acquire(&dev_priv->last_read_seqno);
+>
+> +       /* The device was stopped and won't process anything any more. */
+> +       if (vmw_fence_fifo_aborted(dev_priv->fman))
+> +               return true;
+> +
+>         if (last_read_seqno - seqno < VMW_FENCE_WRAP)
+>                 return true;
+>
+> @@ -236,7 +240,7 @@ bool vmw_generic_waiter_add(struct vmw_private *dev_priv,
+>         bool hw_programmed = false;
+>
+>         spin_lock(&dev_priv->waiter_lock);
+> -       if ((*waiter_count)++ == 0) {
+> +       if ((*waiter_count)++ == 0 && !dev_priv->irq_quiesced) {
+>                 vmw_irq_status_write(dev_priv, flag);
+>                 dev_priv->irq_mask |= flag;
+>                 vmw_write(dev_priv, SVGA_REG_IRQMASK, dev_priv->irq_mask);
+> @@ -294,6 +298,41 @@ static void vmw_irq_preinstall(struct drm_device *dev)
+>         vmw_irq_status_write(dev_priv, status);
+>  }
+>
+> +/**
+> + * vmw_irq_quiesce - Mask all device interrupts and clear the latched ones.
+> + *
+> + * @dev_priv: Pointer to the device private structure.
+> + *
+> + * Leaves the device interrupts masked, so that the device doesn't raise one
+> + * for whoever uses it next, and waits for running handlers to finish. Waiters
+> + * added later don't unmask them. Unlike vmw_irq_uninstall(), the handlers
+> + * stay installed.
+> + */
+> +void vmw_irq_quiesce(struct vmw_private *dev_priv)
+> +{
+> +       u32 i;
+> +
+> +       if (!(dev_priv->capabilities & SVGA_CAP_IRQMASK))
+> +               return;
+> +
+> +       spin_lock(&dev_priv->waiter_lock);
+> +       dev_priv->irq_quiesced = true;
+> +       dev_priv->irq_mask = 0;
+> +       vmw_write(dev_priv, SVGA_REG_IRQMASK, 0);
+> +       spin_unlock(&dev_priv->waiter_lock);
+> +
+> +       /*
+> +        * Clear the status the device latched. The status bits are write 1 to
+> +        * clear and reading the SVGA2 status port only returns unmasked ones.
+> +        */
+> +       vmw_irq_status_write(dev_priv, ~0U);
+> +       /* Make sure the writes are done before waiting for the handlers. */
+> +       (void)vmw_irq_status_read(dev_priv);
+> +
+> +       for (i = 0; i < dev_priv->num_irq_vectors; ++i)
+> +               synchronize_irq(dev_priv->irqs[i]);
+> +}
+> +
+>  void vmw_irq_uninstall(struct drm_device *dev)
+>  {
+>         struct vmw_private *dev_priv = vmw_priv(dev);
+> --
+> 2.53.0
+>
