@@ -2,41 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB992606A682
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 12:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4C8606A682
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 12:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FroH4Zvy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG9dkXQS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E68EF10E637;
-	Mon, 28 Dec 2026 12:54:54 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C43510E637
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 12:54:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
- Reply-To:Content-ID:Content-Description;
- bh=Ph0hD1rwzNfzVy/6zZvLoha58LMNOMqTvPQ6n53fB24=; t=1798462488; x=1799672088; 
- b=FroH4ZvypP+l2pjyFRXgP4w3min/DsTb+ui9dWNvnwhTY23SR5r63VYo5WyuZCmF95XPgmSTgtm
- zweBP3JpJXg4V2hWpiIlhvADomzQT+ha0y65hNZ+AbDIf7B68s/Y37b7OOOk7NQq0rfgjlTuvhCv4
- yooEVwbBzzKrnD5e9spcs9pQeL6qPJgsoDffc1P8yMVeU8TNCmf4tqrIrYi5jP+Z7repVz1W+L8yr
- VRe/Y1rnNIZxCcMrtZf371YjNpTM8UcmKEdzMxtZvjdYCQV5JhonkB9PL7bNlYbWthb1H61k+vIdx
- TYzCEam2g03eZehAupRLcTfLWjbEE1tQ4Dog==;
-Date: Mon, 28 Dec 2026 13:54:37 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
-Message-ID: <20261228135437.4c17b08f@kemnade.info>
-In-Reply-To: <sashiko-outbox-290331@kernel.org>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
- <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
- <sashiko-outbox-290331@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D77F410EDF7;
+	Mon, 28 Dec 2026 12:55:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E0FEF10EE78
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 12:55:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9AF6343843;
+ Mon, 28 Dec 2026 12:55:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0C61F000DA;
+ Mon, 28 Dec 2026 12:55:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798462507;
+ bh=ffi965sPsB4EKcRp4W+cMV873m/zWweU0N/6AosB44E=;
+ h=Subject:From:To:Cc:In-Reply-To:References:Date;
+ b=NG9dkXQSRZgUVeUBEh1EXXdMkZ/gJOYw2RZ1ud/lEBmeaETQV8bPUCKXA40VrUKiJ
+ 6NyH4cfGu4hiamTRrJLRDFXEbt+M5fTuv1EAOc+T8x4m08v3bmLy9m/bwXmQBf4EiU
+ 3BmayKtDYuK/6Hjlq6h83g1im+4Q8Xgr0cnuk2fJMfMR4wdNsiXiJsvzQ4BowuDaJ/
+ fJbB3HQGCbwyD+WCDwTK9ZYn5+bTfObShHQjeTaSsq6xZRNNzm2+Bvkc7rb4ehTolI
+ lDxiOGKXxgkYWMVTwvAQTDCtDDklaIkEY8icwTQGHgLKhH2awmoTEQyvM/cW0noj77
+ HhkyDyp34CfGg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ khilman@baylibre.com, jbrunet@baylibre.com, 
+ martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+Date: Mon, 28 Dec 2026 13:55:03 +0100
+Message-Id: <179846250314.103090.3795572184682660547.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,78 +61,100 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 11:45:32 +0000
-sashiko-bot@kernel.org wrote:
+On 2026-12-28 05:11 +0000, Cheng Li wrote:
+> From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> 
+> Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+> bindings for this IP.
+> 
+> The VDAC clock is part of the VPU clock tree and is currently managed
+> by the DRM CVBS encoder through the VPU node, so this binding does not
+> describe a clock for the PHY.
+> 
+> Also declare the compatible for the S4 SoC, which shares the same
+> programming interface.
+> 
+> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+> ---
+>  .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
+>  2 files changed, 99 insertions(+)
 
-[...]
-> [Severity: High]
-> Is GPIO_ACTIVE_LOW inverted for reset-gpios on both &dsi1/bridge@0 and
-> &dsi2/bridge@0?
-> 
-> gpio1 pin 15 was previously hogged output-high to keep the bridges out of
-> reset.  In drivers/gpu/drm/bridge/tc358762.c, tc358762_parse_dt() requests
-> reset-gpios with GPIOD_OUT_LOW, tc358762_pre_enable() drives logical 1
-> while the bridge is active, and tc358762_post_disable() drives logical 0.
-> 
-> With GPIO_ACTIVE_LOW, tc358762_pre_enable() drives gpio1 pin 15 physically
-> low, holding both TC358762 bridges in hardware reset whenever either
-> display is enabled.  The other in-tree toshiba,tc358762 user specifies
-> GPIO_ACTIVE_HIGH.
-> 
-There is a fix in drm-misc-fixes but not in drm-misc-next. So this issue will
-go away by itself in the next version.
+This needs a lot of fixes...
 
-> > +		clocks = <&tc358762_refclk>;
-> > +		dsi-lanes = <2>;  
 > 
-> [Severity: Medium]
-> Can the 2-lane PLL error path in tc358762_pre_enable() leak ctx->regulator
-> and leave ctx->reset_gpio asserted?
-> 
-> Setting dsi-lanes = <2> exercises the 2-lane path added in commit
-> "drm/bridge: tc358762: Basic support for 2 lanes".  tc358762_pre_enable()
-> enables ctx->regulator and drives ctx->reset_gpio high before the
-> dsi->lanes == 2 block, whose early error returns skip setting
-> ctx->pre_enabled = true.
-> 
-> When the pipeline is later disabled, tc358762_post_disable() returns early
-> on !ctx->pre_enabled without disabling the regulator or deasserting the
-> shared reset GPIO.
-> 
-I had the impression that these problems already exist. But maybe I
-misread tc358762_post_disable()
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> new file mode 100644
+> index 0000000000000..e759890563f0c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> @@ -0,0 +1,90 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +# Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic Meson Composite Video Baseband Signal DAC
+> +
+> +maintainers:
+> +  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> +
+> +description: |+
+> +  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
+> +  syscon node with the required property:
+> +
+> +  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
 
-[...]
-> > +
-> > +			display@0 {
-> > +				compatible = "epson,panel-bt200";
-> > +				reg = <0>;  
-> 
-> [Severity: High]
-> Does placing display@0 under bridge@0/spi while bridge@0 port@1 depends on
-> it break modular panel autoloading?
->
-> tc358762_probe() registers the SPI controller with
-> devm_spi_register_controller() (creating child display@0) and immediately
-> calls tc358762_parse_dt() -> devm_drm_of_get_bridge().  If
-> panel-epson-bt200.ko is not yet loaded, devm_drm_of_get_bridge() returns
-> -EPROBE_DEFER.
-> 
-> That triggers devres cleanup -> spi_unregister_controller(), which
-> immediately unregisters and deletes display@0 before udev can read its
-> modalias to autoload panel-epson-bt200.ko, leaving both displays unprobed.
-> 
-hmm, shouldn't udev get an event about the new device, autoload the module.
-Ok, then, something must trigger the deferred probe again. Maybe do
-the two displays help each other here? That seems to be itchy.
-Never seen this issue in practice.
+Not relevant
 
-Regards,
-Andreas
+> +
+> +  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
+> +  syscon node with the required property:
+> +
+> +  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
+
+Not relevant
+
+> +
+> +  Refer to the bindings described in
+> +  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> +
+> +  On S4 the CVBS DAC registers are located in the ANACTRL register area
+> +  which is not modeled as a syscon. The CVBS DAC node is then a standalone
+> +  node with its own reg property describing the VDAC registers.
+> +
+> +properties:
+> +  $nodename:
+> +    pattern: "^video-dac@[0-9a-f]+$"
+
+Drop
+
+> +
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - amlogic,meson8-cvbs-dac
+> +          - amlogic,meson8b-cvbs-dac
+> +          - amlogic,meson-gxbb-cvbs-dac
+> +          - amlogic,meson-gxl-cvbs-dac
+> +          - amlogic,meson-g12a-cvbs-dac
+> +          - amlogic,meson-s4-cvbs-dac
+> +      - const: amlogic,meson-cvbs-dac
+
+You should use proper SoC-specific compatibles.
+
+Best regards,
+Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
