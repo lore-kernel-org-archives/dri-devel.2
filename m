@@ -2,80 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A23A606A330
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0787D606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:40:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UK6lmD60
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPqnkXog
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7944910E4D0;
-	Mon, 28 Dec 2026 23:27:34 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4CC0E10E7D1
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:27:28 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4ef523ef9aeso5278777f8f.1
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 15:27:28 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5138910F0A3;
+	Mon, 28 Dec 2026 23:40:41 +0000 (UTC)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6BB610F0A3
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:40:34 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bdb7bf1054so37795815e9.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 15:40:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798500446; x=1799105246; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798501233; x=1799106033; darn=lists.freedesktop.org;
  h=mime-version:user-agent:content-transfer-encoding:content-type
  :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
- b=UK6lmD60SYrN302VvASgxsQJYxGNbxcyFEY9X6qLCW43pDrnUy7MwmNqSM5aohcHKw
- 7KgCKJMPpzBc0v9BELZRuyEEzqkZ1ftM7HawcFoRNhPjKlcZ97JMW3nTdeiYsTRuBw2M
- dxjcfGIaNRP3fltlMeFRcmKxDowIyELOVonxE+ogpvh+FiGY5vBHTUyX4W+vo2SF/tRE
- HlJKZC1Flbltk6VW8qzyNaaPJ4m9p6q64kwEftSMrRD0W/suLOEHQJszCuEJkpJbpbcD
- JYbGNi3Oq0lhSfEfnI9Sqe/I64Vt4FZKpAiTPia+nUo5dfxU13F4JURTuQX15xLKWkmC
- kWjw==
+ bh=mnNJuJ7Xt99gQlN+O2NzoXKujBn17Ho/hpAdKlkGmeM=;
+ b=HPqnkXogLWRFR5gsh/WymZkUEqlFr2eDAtf0yG/bG8yVEwnf3JB4lkxtFj2mENUmM2
+ /Sh0Nc9faJQk/F5rwPVOLDphgUf/CLtiqhTJYwIa804FsNOibAhRipFT/R0YHzun63ps
+ 9lNwWgwbH2H/+pLVZi7kt/cclo8OYiGYOtMAXxFlBZYdeHOaqc7DnPg6wfChCW8VvY1G
+ ugWfMUzo1vlpdU0dKbKhU6Zmz1TXsS8iJhIf7FPESS+52jqDFAlQDpgSRde0An4fAmDS
+ nYbR1mcTqaRwIpAFl2xQviQOsOsuLFyMzODecaChLRjcUGgSWGpwuHtPHe+TFQfaBkre
+ ckCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798500446; x=1799105246;
+ d=1e100.net; s=20260707; t=1798501233; x=1799106033;
  h=mime-version:user-agent:content-transfer-encoding:content-type
  :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
- b=DZPmufM3ityCCcMqJRHJh1pgt0wvXk4hKwjy84yDpNy0x/8rVucnsJyJeT01hlJfNi
- 84oGUadx++cErxT9fmjl1iSSf9KgH+bDJZUkkredesJpAL+Bn/Q4CYECPTUgx8CIGeIR
- V/0SfkDf6RQGSp6NcFgwz+k5ZRxE8K8sqHrAZjfD0n8Z4YpZfoGZjwhaoOtrzZXPWY6I
- qxUgdc/U7HOLTihMUVJ52QCUZUKJ/yNlq0KNjnjAC4oEW1mFJcstW/1wBJjnKUdg++Zv
- ipB71qrc1YJjgiCw4YVf3lIzRbOTX4i+Gfh57Fcn3nns1+OfpiSrL2luO3P9dgcagyFd
- 2g3w==
+ bh=mnNJuJ7Xt99gQlN+O2NzoXKujBn17Ho/hpAdKlkGmeM=;
+ b=ZO39tFMl3iByEX9tWitXGNXZhFhf/nK/Sxf4mdYvpMBbcEABIstX17mxxNQ2N9c1aW
+ 1uGl5zKfFFqDYzckFgDNI8ehbuZYAYMKlowGenUuwh2KhmZkltWQIYHW02FuNANCfdK4
+ RJPkbdSyXFE93XQRlSoI9sVsXiVv+isfDGVKxw0YdLFBnE2dXIVAIVbIEam72jX6b55T
+ 6/ATD7g7MCv1CYEaBg5zxgqVr8evYhaCBsU1vbnUQD7u3aXaQy4WX+8Y28qi1XRpa23A
+ MpesYufZmAtjW+lo4OGnJeRyWuepqfB7V82k1kkwH3+8kG2Mas8pEIFAhQ0IsaVqD8wv
+ tb8w==
 X-Forwarded-Encrypted: i=1;
- AL+hErGrkjQ7qeh5j6K4rgq36rG5Iq1ENCG4oiUVcVIVXbypSDpcxlpVzx2GjyH83CbVZ9mguWOvIMjq7sU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEJ/CVW9k5E9tix36UrtHeTWI4yKMtljE37P2SiaFQ4CkcC1Gko
- OlZ5O/+MbOb1MlFYHMmgwXVQ7zCLZXpfvoWXv63yCpstmetciU6dTclQ
-X-Gm-Gg: AZFdTZeXWLSJTfy53olcbVSoWZAMDkE0xb1AeKuu3t4aqogWS9D0tHiskYlW/RQMzQ1
- BcJbIK9bTDd87NZTpenurwuN9h3Q6PszPHbCo7X4ZzD2ouDFH9w8pwqLskzbU+yffFPcMWwZxVU
- hfZ39SvR0V551Dql8Smp7iYAGYSkYchNKUs91o0SRQfmmi9/12euswpR48hM4diPwaCBMdyqBdz
- Ih4N33D9GhylHNNaccbfKrLs7RJnhscVOMQ1zk85QozlhNw40Y1EJvQXXvcJoOmxKzPo2CDM/yM
- KSYspM2esEGAauW2MHcL135wbf4p5BEzkWzlAbp3V6oo8jX7Ru+z/gQmKxjP5BPNrTLXsEsNWGp
- CuApMz71Za3vO60Z/u8FhgBSIuGLt972AbZslxl5WpEGZYb4st+a5rO6q8kduP63x1qq8+f6GjB
- nbk54tKHtjGPo14nVxrJyB07E/dMz/rCLQJf8d090qxQUFtj+fCjQs0MMjv/GH6jfhVN+0y+fMu
- PN3u9LFu1L4dZWQiik5xccw+joYqlDf2QUk/NjvPOLKX/irrybw2yFIc6AT1ioQ32Ld2qZtjUXM
- cCZ7D6Ssvf1SIr8ckMyw9ABV4H8jeIMS3dpjY1+vfEwq9oc4EpMYjkRCiPbtGQ==
-X-Received: by 2002:a05:6000:144f:b0:4f1:4fab:1c62 with SMTP id
- ffacd0b85a97d-4f14fab1eedmr19394451f8f.21.1798500446205; 
- Mon, 28 Dec 2026 15:27:26 -0800 (PST)
+ AL+hErGfMMzQ0HvxJd++NBkRwGpBACvxX/EI8IpZIDAeVUYIZ9ZjntOf+KY/3wxvnzn8PpiuRTLsUS9ea1g=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGoSBjzTjMg9PJ4AIJuhkab2X1Z/W9vrCFkclVSqgxccsRCXBul
+ Ag67Z9ujQqsD0Ne7L+sLpzTFKvrgSxjYFJhQiKrl8KChwyInq9wkxO/U
+X-Gm-Gg: AZFdTZecqD+PSAFLQxTtzJ7Gpwo+oC8Zt+eGpqx3pBvVL8DXtyGRhmggHsT/EpaXGlp
+ 2rZXo2JHd2kysasgqODBAjvVUgzxCMiism7FI4j2jfhX2S9UTVjY7bUsOapGsRCBhz2hnGDHto5
+ DK0lRtisnsDSIZ2x71g2tuLypWrm5SuRAQG7PZlBqdmvS3YEMgFIe1nI6U/AMNYwpUxPxM7G+wo
+ jgt9VyT6vwWcr/mQhU16pwviGsb16Icm4Vd+dUl3aNraCKi+7WufxNFZejxfn+rxWxtw8gQ0/UJ
+ PL6pphBV1DqshS9a9g18ugsTk47HBl5YmK3zJr2P9TYqy+PSZX+4HzmIFeC6IHdq7Ag+G8elzNW
+ VHiTyfwasm/sxa9pyTsAt7AVEk+35Sbhu+3h8mHkwWmQlBLBmREY/Ucs0sf3n01ZN4ZGUIy5rsr
+ gisk2EpjewTasMnA5iNMuy+LP4WAq7zCqYjRyA5T51KnZolYMvW0freD1q3LDUOeAXsrSIwQ6/I
+ tRmC/5AtJ28UtdbXBdCSPCsHuc2yvr4oRGyq9RM4lxQIbrznrTYa6ksz5KxfLSGH6iRmQzSxtoa
+ bMhXjtm5UQpyuTkcUarcOQIHgu+mW6ZyiwXqBYWVmCswpQ5Fz0YCdjOQTniy
+X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id
+ 5b1f17b1804b1-4bdcf85be56mr340335925e9.3.1798501232828; 
+ Mon, 28 Dec 2026 15:40:32 -0800 (PST)
 Received: from [192.168.1.131] ([79.117.174.140])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff6109d84sm45625154f8f.48.2026.12.28.15.27.23
+ 5b1f17b1804b1-4bda4ad9a82sm499735415e9.3.2026.12.28.15.40.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 15:27:24 -0800 (PST)
-Message-ID: <a6315c6f3d306731f64393526805851cb92be0f1.camel@gmail.com>
-Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
+ Mon, 28 Dec 2026 15:40:31 -0800 (PST)
+Message-ID: <62affdcfcae94a183072e54ea63438acad7390e8.camel@gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: allow VCE suspend during GPU reset
 From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: Gyula =?UTF-8?Q?Seb=C5=91k?= <gyula.sbk@gmail.com>, 
- sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, Alex
+To: Jiajun Li <fuwaki.me@outlook.com>, amd-gfx@lists.freedesktop.org, Alex
  Deucher <alexander.deucher@amd.com>, Christian =?ISO-8859-1?Q?K=F6nig?=
  <christian.koenig@amd.com>
-Date: Tue, 29 Dec 2026 00:27:22 +0100
-In-Reply-To: <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
-References: <20261227190710.877490-1-gyula.sbk@gmail.com>
- <20261227190710.877490-3-gyula.sbk@gmail.com>
- <sashiko-outbox-289771@kernel.org>
- <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>, 
+ dri-devel@lists.freedesktop.org
+Date: Tue, 29 Dec 2026 00:40:30 +0100
+In-Reply-To: <TY3PR01MB112119E102EA64E364B481D18FD26A@TY3PR01MB11211.jpnprd01.prod.outlook.com>
+References: <TY3PR01MB112119E102EA64E364B481D18FD26A@TY3PR01MB11211.jpnprd01.prod.outlook.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -92,52 +89,132 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 2026-12-27 at 21:52 +0100, Gyula Seb=C5=91k wrote:
-> > Should AMDGPU_PL_DOORBELL also be removed from the
-> > AMDGPU_PTE_SYSTEM check
-> > immediately below?
-> >=20
-> > With AMDGPU_PTE_VALID cleared and AMDGPU_PTE_SYSTEM still set, a 2
-> > MiB
-> > doorbell mapping passes AMDGPU_PTE_SYSTEM into
-> > amdgpu_gmc_get_vm_pde().
-> > gmc_v12_1_get_vm_pde() expects invalid PDEs to leave
-> > AMDGPU_PTE_SYSTEM
-> > clear and adds AMDGPU_PTE_SNOOPED, producing
-> > AMDGPU_VM_NORETRY_FLAGS_GFX12.
+On Thu, 2026-12-24 at 16:44 +0800, Jiajun Li wrote:
+> amdgpu_vce_suspend() returns -EINVAL when a VCE session handle is
+> open
+> because the driver cannot suspend a running encoding session.
 >=20
-> The system bit does stay set, but without the valid bit an access
-> through the entry still faults. On GFX12.1 the PDE then matches the
-> no-retry encoding, which only picks the kind of fault, and GFX12.1
-> always runs with noretry=3D1 anyway.
-
-Can you give more details why? As far as I remember, retry faults used
-to be enabled by default on GFX12.1 a while ago. They seem to be
-working fine on GFX12.0 at least, so I'm very surprised to hear they
-are broken on 12.1.
-
+> The same callback runs during a GPU reset. Since commit 173360fe49c2
+> ("drm/amd: Pass IP suspend errors up to callers"),
+> amdgpu_device_ip_suspend_phase2() stops at the first error instead of
+> ignoring it.
 >=20
-> > On pre-Vega10 GPUs, clearing AMDGPU_PTE_VALID also skips the huge-
-> > page
-> > descent in amdgpu_vm_ptes_update(), writing AMDGPU_PTE_SYSTEM into
-> > a PDE
-> > bit that must remain 0.
+> On Vega 10, phase 2 tries to suspend VCE first. The error prevents it
+> from suspending PSP, SMU, GFX and SDMA, leaving their status.hw flags
+> set. The ASIC reset still runs. The driver then skips PSP resume
+> because
+> status.hw is still set, and SMU firmware loading fails:
 >=20
-> With the default module parameters those chips use a 10-bit block
-> size
-> and a 9-bit fragment size, so the doorbell PTE is still written at
-> the
-> PTB level and never into a PDE.
+> =C2=A0 amdgpu: suspend of IP block <vce_v4_0> failed -22
+> =C2=A0 amdgpu: GPU pre asic reset failed with err, -22 for drm dev,
+> 0000:0a:00.0
+> =C2=A0 amdgpu: BACO reset
+> =C2=A0 amdgpu: GPU reset succeeded, trying to resume
+> =C2=A0 amdgpu: VRAM is lost due to GPU reset!
+> =C2=A0 amdgpu: fw load failed
+> =C2=A0 amdgpu: smu firmware loading failed
+> =C2=A0 amdgpu: GPU reset end with ret =3D -22
 >=20
-> If you'd rather have the entry look like a cleared one, I can drop
-> AMDGPU_PL_DOORBELL from the system check as well in a v2.
+> The GPU remains unusable after the reset. An open session is enough
+> to
+> trigger this; the encoder does not have to be submitting work.
+>=20
+> An encoding session cannot survive a GPU reset that loses VRAM, so
+> there is no point in refusing suspend here. Return 0 during reset,
+> but
+> keep returning -EINVAL on system suspend if a VCE session is open.
+>=20
+> Tested on a Radeon RX Vega 56 (VCE 4.0) running amd-staging-drm-next
+> at
+> e7b61e848adb, using ffmpeg with h264_vaapi and full GPU resets
+> triggered
+> via the amdgpu_gpu_recover debugfs file. Without this patch, recovery
+> failed with -EINVAL in both runs: once while ffmpeg was encoding and
+> once with ffmpeg paused by SIGSTOP and the VCE session still open.
+> With
+> this patch, four consecutive resets succeeded in a single boot (three
+> while encoding and one with ffmpeg stopped), and a new h264_vaapi
+> encode
+> succeeded after each reset.
+>=20
+> On the patched kernel, S3 suspend and resume worked when idle. With a
+> VCE session open, amdgpu still refused suspend with -EINVAL.
+>=20
+> Fixes: 173360fe49c2 ("drm/amd: Pass IP suspend errors up to callers")
+> Cc: stable@vger.kernel.org=C2=A0# 6.19+
+> Signed-off-by: Jiajun Li <fuwaki.me@outlook.com>
+> ---
+> Only VCE 4.0 was tested. amdgpu_vce_suspend() is shared by all VCE
+> generations.
+>=20
+> I chose 6.19+ for stable based on a comparison of the v6.18 and v6.19
+> sources. I did not test a reset on either release.
+>=20
+> This patch does not preserve the original encoding session. In all
+> four
+> debugfs resets with the patch, the original ffmpeg process terminated
+> with SIGABRT (in the SIGSTOP case, after I sent SIGCONT). The driver
+> logged no errors when destroying VCE handles in any of these runs.
+>=20
+> After amdgpu refused S3 suspend, a vce0 ring timeout triggered
+> another
+> GPU reset. That reset also succeeded.
+>=20
+> I also tested Aaron Dyck's RFC v2 [1] on the same base without this
+> patch. Recovery still failed with -EINVAL both while ffmpeg was
+> encoding
+> and with ffmpeg stopped. The RFC handles the state left behind by a
+> failed recovery. This patch fixes one cause of that failure and does
+> not depend on the RFC.
+>=20
+> [1]
+> https://lore.kernel.org/all/20261218202232.1584120-1-aaron.p.dyck@gmail.c=
+om/
+>=20
+> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c | 7 +++++++
+> =C2=A01 file changed, 7 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> index e2cdd5a46..b918bdab8 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> @@ -308,6 +308,13 @@ int amdgpu_vce_suspend(struct amdgpu_device
+> *adev)
+> =C2=A0	if (adev->vce.vcpu_bo =3D=3D NULL)
+> =C2=A0		return 0;
+> =C2=A0
+> +	/*
+> +	 * Active VCE encoding sessions cannot survive a GPU reset,
+> so do not
+> +	 * block IP suspend during recovery.
+> +	 */
+> +	if (amdgpu_in_reset(adev))
+> +		return 0;
+> +
 
-Unfortunately the bot can't reply to your response.
+The problem is definitely valid, and doesn't only apply to reset. A
+normal suspend / resume would also trigger the same issue.
+I think the solution should be to simply cancel all encoding sessions,
+as follows:
 
+for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i) {
+	atomic_set(&adev->vce.handles[i], 0);
+
+There is no need to send anything to the FW since it is going to be
+completely reinitialized after reset (or suspend/resume) anyway.
+
+
+> =C2=A0	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i)
+> =C2=A0		if (atomic_read(&adev->vce.handles[i]))
+> =C2=A0			break;
+>=20
+> base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
