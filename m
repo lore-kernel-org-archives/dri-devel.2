@@ -2,33 +2,33 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF76C606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3FF606A682
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uM5UYOlI
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=eisYlsWD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 425CD10E0D4;
-	Mon, 28 Dec 2026 11:24:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49BC210E562;
+	Mon, 28 Dec 2026 11:24:19 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5F0210E0D4
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:24:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8ABD410E4B8
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
  Reply-To:Content-ID:Content-Description;
- bh=3DMCNGi85GfC6m8hSkK/F3Qt+DNiJocemIhN+XRWY/k=; t=1798457042; x=1799666642; 
- b=uM5UYOlIp2O9j+7t6i69gQtp1S4iuLu2e01d3/D/xhmuV9DLjfVxYm6bzLQOBCFTcXEsElMni7e
- BHyuTDZTu27PGV599DfQz4ab08lMmJNRa3DwFXMtTWpxxImMYQ9+Lx+L+UnJKw5h/hiBxIfQ3k/C8
- R5bRfr9Hd7BDkjgm/OI/TWmVrXOi75ZfO1HJRMmbLZ5k8KliTUg9jklTTKnd4NtKxwAOJBAcuW52T
- PT16wzOhe8ryD/R9CE6ZdfF2iMsjUBVjaak2q2+oGNmKqPfEWX2KWJ+8NE3v1ipaTnjWZOK1kL7HT
- emdR9NiZX1uxEajYKVf7XyDJ/3fmFBgPBUfA==;
+ bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=; t=1798457053; x=1799666653; 
+ b=eisYlsWDgrAOfKoTxoNd5fAYdiVNdqQTv+msN/FJYC/9mAE6mV6/4YYa7FIvZEhRu5J+FVHI2kL
+ /DcuA1RcgiPuE/+T7skFjdSqOz9EYd7iZ6twi+HsVKVzg09eArQfjvt2KIJhkmTe8jOWGTZ5VX4yK
+ gTtKLZg7JP9Ss6j02uu/YnSShsQb8QTGYeY2R6wO5RZGo57IC1dzWMAZzX2rSL9B294W/pDWFZvge
+ /0Zl8ixt/IWmHulzCIkf89Li2QsTSaKbSoAVj0KfaqmMTMqC914RpFS90/fKZeSL0BRUn51EfoQpC
+ F04TWJl8Oy7UxRG8Ejpl1TAQVV8U8fgEAlmg==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:03 +0100
-Subject: [PATCH v2 10/11] ARM: dts: ti/omap: embt2: add eeprom
+Date: Mon, 28 Dec 2026 12:10:04 +0100
+Subject: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-10-d33db8c0c0b5@kemnade.info>
+Message-Id: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
 References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -50,21 +50,21 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1587; i=andreas@kemnade.info; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4488; i=andreas@kemnade.info; 
  h=from:subject:message-id;
- bh=OFlXUWqyl8HmlJey5TRT9+HLZu48PAZ4eVLwJrX3Hi8=; 
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOwFSftUxGjlRlESJ/WnZwwLP9jz+vcuf7tW
- b3QwA9/MWeJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDsAAKCRCEYUX6QCjc
- 8V+zD/9ENL7x/rj7PsMbaDAUuaVf29nKgj3NpUh0a0DP6nGm93vWa0vE/W1MhxRVwA1xxqd8VDj
- 7tZgnGXrbFPN/NKp+zzt17cbqzQFLQkZXAIdtTLGvqjHcqV774GafUuZ9M3Wik1YcZTr/3PDL51
- EBOQK0KWK9NxvYeRKG2458mike6AHgD5AjH+/FxhGeLM8f5ZwxizlrDHnqdRneN4nxUPBDDcQts
- OyHlXv0AQ1wontxuha12WG/q5iHb+FUJThnQYOz+t2/CXGECg6DEmvwY9WMDoz4EuxKvAkgZ2+Q
- VRuR26LzlRPumUjyhbzKKCBbvKnIbAx6P9X67jQnM4u1VLN5r6Nh+uuvO54NEzZmgEHikXGmY/B
- LSr6D92Ud9GUGfz0U716OXYsjDx0ygxA0zbd9M2wjT2s9OHPZMxEv5JCHqHZFF6BMyuOxxfYDUC
- LABu7vRiExbGX6tTqz+jvyZmy3KF+f0Y0CLdES1xtdTDzC+1V9FYIe/tUVBD2s8RUK/8R3Fjj7M
- WEICa7JCDKZYqhJXur+YqglOZhl7hNBAqaGcz+mjgJl6tSiuQBpsIv9WCsHE5yKWArTyAFLS52P
- OikEhO+xAvMlZVlEvVSnZZ7dizasptshGB1GZYPEW8YG02AuZAWCLH5c+TBW8g3IcSKB4qHvugZ
- QzKsvZe3eo/8rFg==
+ bh=237RuaqeyCY8qTRikZ7xoROzOdIhaz9THb+dUQWRLW0=; 
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOzVoQ1G6hyU5cVCNfH3hrFQyKoPVnNh+Yyn
+ 042UnAym52JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDswAKCRCEYUX6QCjc
+ 8YxMD/9UL5n+fu6OHJlrVmUL8J4QMJ2elHBSOQqJDnojs4Irt01klRp+dPcf0Fc3gtbGiaRdG+K
+ RX3VAkIE0O4r7jXZ6Ijo4u3MfWnbU8qxGx0GvpzGaA8+JLpplAViQS20QlAdq4ww9phC+45/Asw
+ 1UtQaMisUDiBRhaC9rcHYDaGc2OSoXecQ1Jf7FQz/knj5r7GWU9k+jy9tkKFZUoKlNsoh6aJWXZ
+ Jr45RUQ9fdfH+x1nz/xsNoebKmSm3ruhIn4BVCNSx2yvRoTJnsslKG1AkEcZyKmWKisdW+L40zY
+ 6tmN93qbw/OKOp9feFD58c8CnjsDw3mqPFXa3HyfGx1Yc/xfNUElttPb+NGkTv8ttCKwuvM6M1y
+ UAUWII0FgbESI5S1CiEto08bYhts3L+1YMIqelmHZuAzfMLYoNe27rJIoYajGYJ1grStAy9+dTo
+ 7kWaYZtM+baz9b5Wn2WK1dLm40BgzRC3H95k1zDDZsorrAEMRG2SLdG/MWbCVGGYbKYaPD7f6SL
+ BBZpSHJoOQhdNb8332hx24CBNEVk564OuWgiPHmEvOQgY08Smuosz5JjRoai34IepShRjLHrdBK
+ k1Mhk4RNWFaipoU9sav8C8gPChit0YcbSW+qU4PE9gg1VEUIbMwVimMvuATtJR+qaudB6qbuXSj
+ pq3d1+lO27rjnLQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -86,65 +86,199 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The head unit has an EEPROM with serial and display init values. So add it.
+Add the displays. They are behind a DSI to DPI bridge. Specifying the
+required clock needs some more thought to find a sane rate, so leave it
+out for now. Also do not enable the shared reset line yet, to have some
+more recovery chances in case of possible display initialisation problems.
+There were situations in development where displays suddenly work in a
+sane way after several resets.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 34 ++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 144 +++++++++++++++++++++-
+ 1 file changed, 140 insertions(+), 4 deletions(-)
 
 diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-index d51913620f06b..8137792dfdf41 100644
+index 8137792dfdf41..ca9cf716be761 100644
 --- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
 +++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-@@ -330,7 +330,6 @@ &twl_usb_comparator {
- 	usb-supply = <&ldousb>;
+@@ -35,13 +35,13 @@ battery: battery {
+ 		charge-term-current-microamp = <200000>;
+ 	};
+ 
+-	backlight-left {
++	bl_left: backlight-left {
+ 		compatible = "pwm-backlight";
+ 		pwms = <&twl_pwm 1 7812500>;
+ 		power-supply = <&lb_v50>;
+ 	};
+ 
+-	backlight-right {
++	bl_right: backlight-right {
+ 		compatible = "pwm-backlight";
+ 		pwms = <&twl_pwm 0 7812500>;
+ 		power-supply = <&lb_v50>;
+@@ -120,6 +120,23 @@ lb_v50: regulator-lb-v50 {
+ 		enable-active-high;
+ 	};
+ 
++	tc358762_refclk: clock-tc358762ref {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		/*
++		 * No documentation for this value but it seems to fit the
++		 * maths.
++		 */
++		clock-frequency = <19200000>;
++		clock-output-names = "tc358762_refclk";
++	};
++
++	unknown_reg: regulator-unknown {
++		compatible = "regulator-fixed";
++		regulator-name = "unknown";
++		regulator-always-on;
++	};
++
+ 	wl12xx_pwrseq: wl12xx-pwrseq {
+ 		compatible = "mmc-pwrseq-simple";
+ 		clocks = <&twl 1>;
+@@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
+ 	};
  };
  
--
- &i2c2 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&i2c2_pins>;
-@@ -350,6 +349,39 @@ gpio_head: gpio@20 {
- 	 * and <&gpio_head 5> low
- 	 */
- 
-+	eeprom@50 {
-+		/*
-+		 * According to vendor sources, it seems to be a br24t08,
-+		 * but according to address usage there is something more
-+		 * or bigger, so there is some incertainity here, just
-+		 * stick to the nearest defined compatible.
-+		 */
-+		compatible = "atmel,24c08";
-+		reg = <0x50>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		read-only;
++&dss {
++	status = "okay";
++};
 +
-+		nvmem-layout {
-+			compatible = "fixed-layout";
++&dsi1 {
++	status = "okay";
++
++	bridge@0 {
++		compatible = "toshiba,tc358762";
++		reg = <0>;
++		vddc-supply = <&unknown_reg>;
++		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
++		clocks = <&tc358762_refclk>;
++		dsi-lanes = <2>;
++		toshiba,lptxtimecnt = <7>;
++
++		ports {
 +			#address-cells = <1>;
-+			#size-cells = <1>;
++			#size-cells = <0>;
 +
-+			panel_left_config: config@0 {
-+				reg = <0x0 0x100>;
++			port@0 {
++				reg = <0>;
++				bridge_in_right: endpoint {
++					remote-endpoint = <&dsi_out_right>;
++				};
 +			};
 +
-+			panel_right_config: config@100 {
-+				reg = <0x100 0x100>;
-+			};
-+
-+			serial-number@204 {
-+				reg = <0x203 0xb>;
++			port@1 {
++				reg = <1>;
++				bridge_out_right: endpoint {
++					remote-endpoint = <&panel_in_right>;
++				};
 +			};
 +		};
 +
++		spi {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			display@0 {
++				compatible = "epson,panel-bt200";
++				reg = <0>;
++				backlight = <&bl_right>;
++				nvmem-cells = <&panel_right_config>;
++
++				port {
++					panel_in_right: endpoint {
++						remote-endpoint = <&bridge_out_right>;
++					};
++				};
++			};
++		};
 +	};
 +
- 	/* at head/glasses */
- 	mpu9150h: imu@68 {
- 		compatible = "invensense,mpu9150";
++	port {
++		dsi_out_right: endpoint {
++			remote-endpoint = <&bridge_in_right>;
++			lanes = <2 3 4 5 0 1>;
++		};
++	};
++};
++
++&dsi2 {
++	status = "okay";
++
++	bridge@0 {
++		compatible = "toshiba,tc358762";
++		reg = <0>;
++		vddc-supply = <&unknown_reg>;
++		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
++		clocks = <&tc358762_refclk>;
++		dsi-lanes = <2>;
++		toshiba,lptxtimecnt = <7>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++				bridge_in_left: endpoint {
++					remote-endpoint = <&dsi_out_left>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++				bridge_out_left: endpoint {
++					remote-endpoint = <&panel_in_left>;
++				};
++			};
++		};
++
++		spi {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			display@0 {
++				compatible = "epson,panel-bt200";
++				reg = <0>;
++				backlight = <&bl_left>;
++				nvmem-cells = <&panel_left_config>;
++
++				port {
++					panel_in_left: endpoint {
++						remote-endpoint = <&bridge_out_left>;
++					};
++				};
++			};
++		};
++	};
++
++	port {
++		dsi_out_left: endpoint {
++			remote-endpoint = <&bridge_in_left>;
++			lanes = <2 3 0 1 4 5>;
++		};
++	};
++};
++
+ &gpio1 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&gpio1_hog_pins &gpio1wk_hog_pins>;
+@@ -189,8 +326,7 @@ blc-l-hog {
+ 
+ 	high-hog {
+ 		gpio-hog;
+-		gpios = <15 GPIO_ACTIVE_HIGH /* maybe dsi to dpi chip reset? */
+-			 21 GPIO_ACTIVE_HIGH
++		gpios = <21 GPIO_ACTIVE_HIGH
+ 			 26 GPIO_ACTIVE_HIGH>;
+ 		output-high;
+ 		line-name = "unknown-high";
 
 -- 
 2.47.3
