@@ -2,45 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E36606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:39:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED37B606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4YDltST
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmgrAoqR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 795CF10F0CA;
-	Mon, 28 Dec 2026 17:39:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EC1710F0B8;
+	Mon, 28 Dec 2026 17:39:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29A8B10F0C1;
- Mon, 28 Dec 2026 17:38:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7FD9110F0C4
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:39:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C3E2443AE3;
- Mon, 28 Dec 2026 17:38:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721DB1F000DA;
- Mon, 28 Dec 2026 17:38:55 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 69936418C3;
+ Mon, 28 Dec 2026 17:39:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65021F000D9;
+ Mon, 28 Dec 2026 17:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798479535;
- bh=rjgFAEpdVZL+cOZA/c60PxV76mz4wJ8LjByTuQDONGc=;
+ s=k20260515; t=1798479552;
+ bh=7lyLUd9g3Gy/iE3JvnPk3//rUkL0UxA/qLa3AyXCsbY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=L4YDltSTCoa4qaZNhfRUpVt2VhAWwqtCSBhVYm/tGV9WrVYXn4Hsj548mxzsudYJw
- sNYpyfIfFszFaLuk0gz0gVBqTu9mfcFod5fVGQUhG62JrbXddsH5/n1hlubunpum/S
- emL+T6UX+MXmsKYSbWC2wKoU46btGNrG9/OiLnoXXzZYeSCd6USsUDfekdgRXbOHHT
- ruBXv9mCBAOEKBZU9qb3ylP1Jp0KFs8ndwrvn1mwD6yZS4L8hqDflUnJG1uz1pm1+B
- W6ZjD9MFCwL+/N70eMZCBSE3FssNduMkX9Vl1zeg3bLNP5w2IgyFe8hQzg45cKTBEj
- T4jKGjIhIK26A==
-Message-ID: <sashiko-outbox-290679@kernel.org>
+ b=GmgrAoqRVzAI5X8CndLWBf9iSWo3+famtCwN8MWtN/uzIaUWiNrYewM+akXZcrkjS
+ ENkJCIaSlQKWuYjTyB4B3s1Ef+iHYxR6LpXCW0oM/XgiUCVvm6O/ZtkFody4CKFH/2
+ upQ+5jDoLQXvCBnKU7+vYX2Bf3cnUc6GO+ZsvLVY0JyVYUuqoKKrVpBR9VLxTv6lEu
+ i4RawZg9Zq9o5Brrc04xRxdZFTM1rJYuAHy/rjo+w4wNcA1I6qG2KFjWwPO49zm9pB
+ 0EM3wpuPEokT+BudevxmwZZo4/v06tVmrLXPl1ARPofqjcBuXtvlzovVJjgzNLC+xg
+ RnyWVfI25kpFg==
+Message-ID: <sashiko-outbox-290681@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 10/13] drm/nouveau: add connector luminance support
-To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261228-superm1-backlight-property-v13-10-ad85c77ae277@kernel.org>
-References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
- <20261228-superm1-backlight-property-v13-10-ad85c77ae277@kernel.org>
+Subject: Re: [PATCH v7 03/11] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Add hdmi-phy child node
+To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
+Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
+ vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-3-69cab331c28c@aliel.fr>
+References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+ <20261228-meson-drm-create-hdmitx-phy-v7-3-69cab331c28c@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:38:55 +0000
+Date: Mon, 28 Dec 2026 17:39:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,158 +58,88 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/nouveau: nouveau_backlight_disable_luminance() zeroes PWM
-  brightness
-- [Medium] drm/nouveau: missing mode_config.mutex in
-  nouveau_backlight_luminance_init()
-- [Low] drm/nouveau: duplicate DPCD backlight AUX writes on eDP modesets
+- [Low] dt-bindings: soc: amlogic: allow addr/size-cells on variants
+  forbidding hdmi-phy
+- [Low] dt-bindings: soc: amlogic: GXBB example mixes G12A hdmi-phy
+  compatible and size
 --
 
-commit 70b90c56b1ac6a72f39775b708e125298aebcfb0
-Author: Mario Limonciello <mario.limonciello@amd.com>
+commit c24206658768db5f6673ab978694bcd78b192d7a
+Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-drm/nouveau: add connector luminance support
+dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl: Add hdmi-phy child node
 
-This commit exposes Nouveau panel brightness through the connector
-LUMINANCE property when DRM_LUMINANCE and atomic modesetting are enabled,
-probing the backlight before drm_dev_register() and invoking the luminance
-helpers from nv50_disp_atomic_commit_tail().
+This commit adds an optional hdmi-phy child node along with #address-cells
+and #size-cells to the Amlogic Meson HHI system controller binding, while
+forbidding hdmi-phy on the AO and AXG variants.
 
-> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
-uveau/dispnv50/disp.c
-> index 98a5188f65234..54d03d684e4a5 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
+gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
+,meson-gx-hhi-sysctrl.yaml
+> index 285edac4c0821..137d3b6aad9f8 100644
+> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-=
+sysctrl.yaml
+> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-=
+sysctrl.yaml
 
 [ ... ]
 
-> @@ -2199,6 +2205,7 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_comm=
-it *state)
->  	drm_dp_mst_atomic_wait_for_dependencies(state);
->  	drm_atomic_helper_update_legacy_modeset_state(dev, state);
->  	drm_atomic_helper_calc_timestamping_constants(state);
-> +	drm_atomic_helper_commit_luminance_disables(state);
-> =20
->  	if (atom->lock_core)
->  		mutex_lock(&disp->mutex);
-> @@ -2381,6 +2388,8 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_comm=
-it *state)
->  	if (atom->lock_core)
->  		mutex_unlock(&disp->mutex);
-> =20
-> +	drm_atomic_helper_commit_luminance_enables(state);
-> +
->  	list_for_each_entry_safe(outp, outt, &atom->outp, head) {
->  		list_del(&outp->head);
->  		kfree(outp);
+> @@ -80,6 +91,8 @@ allOf:
+>
+>          power-controller: false
+>          phy: false
+> +      patternProperties:
+> +        "^hdmi-phy@[0-9a-f]+$": false
+>
+>    - if:
+>        properties:
+> @@ -104,6 +117,8 @@ allOf:
+>            oneOf:
+>              - $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
+>              - $ref: /schemas/phy/amlogic,meson-axg-mipi-pcie-analog.yaml
+> +      patternProperties:
+> +        "^hdmi-phy@[0-9a-f]+$": false
 
 [Severity: Low]
-Do these calls duplicate DPCD backlight AUX transactions on eDP modesets?
+Should these two blocks also set "#address-cells": false and
+"#size-cells": false?
 
-On disable, drm_atomic_helper_commit_luminance_disables() calls
-drm_edp_backlight_disable() via nouveau_backlight_disable_luminance(),
-and nv50_sor_atomic_disable() then calls drm_edp_backlight_disable() a
-second time whenever backlight->uses_dpcd is set.
-
-On enable, nv50_sor_atomic_enable() calls drm_edp_backlight_enable()
-(which already writes the brightness level via
-drm_edp_backlight_set_level()), and
-drm_atomic_helper_commit_luminance_enables() then calls
-drm_edp_backlight_set_level() again because
-drm_atomic_crtc_needs_modeset() is true.
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_backlight.c b/drivers/gpu/dr=
-m/nouveau/nouveau_backlight.c
-> index da1ee24a2531d..b3d5289b2abe8 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_backlight.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_backlight.c
+None of the remaining allowed children on the AO or AXG variants have a
+reg property, so a DTS specifying #address-cells and #size-cells on those
+nodes triggers a dtc warning (check_avoid_unnecessary_addr_size()).
+Forbidding both properties here would keep the schema from accepting
+invalid nodes.
 
 [ ... ]
 
-> +void
-> +nouveau_backlight_disable_luminance(const struct drm_connector_state *co=
-nn_state)
-> +{
-> +	struct nouveau_connector *nv_connector =3D nouveau_connector(conn_state=
-->connector);
-> +	struct nouveau_backlight *bl =3D nv_connector->backlight;
+> @@ -155,6 +172,12 @@ examples:
+>                  clocks =3D <&clk_vpu>, <&clk_vapb>;
+>                  clock-names =3D "vpu", "vapb";
+>              };
 > +
-> +	if (!bl)
-> +		return;
-> +
-> +	if (bl->uses_dpcd)
-> +		drm_edp_backlight_disable(&nv_connector->aux, &bl->edp_info);
-> +	else
-> +		nvif_outp_bl_set(&bl->encoder->outp, 0);
-> +}
+> +            hdmi-phy@3a0 {
+> +                compatible =3D "amlogic,meson-g12a-hdmi-tx-phy";
+> +                reg =3D <0x3a0 0x1c>;
+> +                #phy-cells =3D <0>;
+> +            };
+>          };
+>      };
 
-[Severity: Medium]
-Does zeroing the hardware PWM register here leave the panel dark after a
-driver reload?
+[Severity: Low]
+Should this example node use compatible =3D "amlogic,meson-gxbb-hdmi-tx-phy"
+and reg =3D <0x3a0 0x10> instead?
 
-During module unload, nouveau_backlight_fini() keeps nv_conn->backlight
-alive across nouveau_display_fini() -> drm_atomic_helper_shutdown(), so
-this writes 0 into the hardware PWM register via nvif_outp_bl_set().
-
-When nouveau loads again without firmware reinitializing the register,
-nv50_backlight_init() reads 0 from nvif_outp_bl_get() and seeds the
-LUMINANCE property at 0, leaving the internal panel dark until userspace
-raises brightness.
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouv=
-eau/nouveau_drm.c
-> index 30311688618cc..234bd4f539c62 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> @@ -678,6 +678,10 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
->  		ret =3D nouveau_display_init(dev, false, false);
->  		if (ret)
->  			goto fail_dispinit;
-> +
-> +		ret =3D nouveau_backlight_luminance_init(dev);
-> +		if (ret)
-> +			goto fail_backlight;
->  	}
-
-[Severity: Medium]
-Can nouveau_backlight_luminance_init() race with HPD work on
-connector->base.properties and connector->status?
-
-nouveau_display_init() enables HPD/IRQ events and connector polling before
-nouveau_backlight_luminance_init() runs, and
-nouveau_backlight_luminance_init() does not hold dev->mode_config.mutex:
-
-CPU0 (probe)                        CPU1 (hpd_work)
-nouveau_display_init()
-  nvif_event_allow(&conn->hpd)
-nouveau_backlight_luminance_init()
-  nouveau_backlight_create()
-    nv50_backlight_init()
-      drm_helper_probe_detect()
-                                    nouveau_display_hpd_work()
-                                      mutex_lock(&mode_config.mutex)
-                                      drm_helper_probe_detect()
-                                        ...
-                                        drm_object_property_set_value()
-    drm_object_attach_property()          reads obj->properties->count
-      obj->properties->count++          <-- data race
-
-drm_helper_probe_detect() also reads connector->status and updates
-connector->epoch_counter under connection_mutex alone, racing with
-nouveau_display_hpd_work() reading and writing those fields under
-dev->mode_config.mutex.
-
-Holding dev->mode_config.mutex around nouveau_backlight_luminance_init()
-would serialize both property attachment and connector probing with the
-HPD and poll workers.
+The enclosing system-controller example models a GXBB SoC (using
+amlogic,gxbb-clkc and amlogic,meson-gxbb-pwrc), where the HDMI PHY
+register block spans 0x10 bytes rather than G12A's 0x1c.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
-cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-meson-drm-=
+create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr?part=3D3
