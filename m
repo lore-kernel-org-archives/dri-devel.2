@@ -2,51 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8F3606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E603606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D10P/87s
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=qddtyPKU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FA1410ED5B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AED3110ED5C;
 	Mon, 28 Dec 2026 08:26:33 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4DF110E476;
- Mon, 28 Dec 2026 06:32:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/l
- wILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=; b=D10P/87sAiFw9weaAC
- hhNHrKzB6uKTzVsTaePEULCCYauPGWMERkONFMzEsYN+vpobT/CQ41QUZdpUs8Jk
- Kd6jqXe/n3g7KukJOUDhTFDrudf5JI6Jm8CzsXNfC5cEdTzHsParKsXhtbxVi1JF
- fSthAaoWCEWaz+oRBJPsBE2/4=
-Received: from localhost.localdomain (unknown [])
- by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S11;
- Mon, 28 Dec 2026 14:28:39 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
- simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
- abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, arpith99@gmail.com,
- hverkuil+cisco@kernel.org, gregkh@linuxfoundation.org,
- sakari.ailus@linux.intel.com, j@metarealtyinc.ca, i@seaslug.moe,
- arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 9/13] drm/msm/dsi: toggle 7nm PHY resync FIFO before panel init
-Date: Mon, 28 Dec 2026 14:28:21 +0800
-Message-ID: <20261228062827.1604-9-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
+Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com
+ [203.205.221.149])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1768910E259
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 07:03:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1798441387; bh=qqwvETUZUEjl5ydf+OyRVlQkB5IknBfrCkM/1IYobqo=;
+ h=From:To:Cc:Subject:Date;
+ b=qddtyPKUjU7oz6YlUiScdBUc6cUH7QHjXqO7ahUuOhzY9kunouHLdk3ff4etlebRE
+ uhsL8/ASYoJXQbpubwc/ho68N42/mUts+wDLFzynTRFhRPrBs9tN3kdFzuS6e9Ooj6
+ 7peLo4XipJMlUk/4ArrV9CA3ZGKwBaw9jsvxmZ2I=
+Received: from LAPTOP-CMUBEGLT ([121.249.15.193])
+ by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+ id C4BE6D6; Mon, 28 Dec 2026 15:03:04 +0800
+X-QQ-mid: xmsmtpt1798441384te75bam4g
+Message-ID: <tencent_54D4F4595477BE2EDB02853412F780F86A0A@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQaGdnOJJpc3v5OeRvUVUWXx/UGuxcz2et6goOz1Dp
+ AUV8s0kxoLSFw+VlGL4Y9kKg7nnVt8203Z4Xpwx+eIh+/mwxr9AV9uFPu9rT7s5fCV6GDQ25YDlr
+ 13QxQl52TVP+3VvoGz9cb0773RktP4YZ/H7e+87xlSRiY36yQ/bCYvRAFLRig6AM9a+f4k+849W6
+ DoTuXP+AVW0Tk6I+j7ibF79ZyQ6J4bLjYnt+wuZ96UacpXUKisiM4EpPAceEGYrEDW9/d2pDrWwd
+ gPiRIsTzM+jiGxIF3g7DpdCTdMrDLsSK88K4Wp/hn1Qkn7ZUy67TOODlRrY2mf2zdefkc7jd2LKy
+ nyF2fYPdpw9k/lZHkkTZCbbe2hehiquD++HDBrfTNvrEghq5FLSGWtqFV56fIRscLG7OMaw6cv28
+ w8az9QbTIE5QLmn8JQUWE+XL6hEnCowBfe9dRy8dCY0OSpgFWAnHr4n/PGVJ3MkjiNRZeqjGatRz
+ wIxxZHb39wRAbo8IXzkoV1T96NrF8P+OJ/75MI2sgekwXBgx8EcVFu5BToVyI91DYEXR7vtPPmlU
+ 7nzZxSVB+Q1bggAJJz4aijXfosjMU81a7x1F2/2APV/JwtDHhjLKczMGrRlotvn3j4kcAuPWll8J
+ 0CWJDuum0y/y6ngL2EsS3vVJn1iQmRurEFgtk3yhgcxjhk/o5MjGm+YBc0/q8tB93FC+Po40OokI
+ AtizXO08v4BvPSzHPm3hXv0dEEf2fvuQCd0i4mc+gk4OrsPCW1c/O7aYQhj2kkmUyqxExgGi2+is
+ BdXIV/Fu+nKkeja+GJPo4lzSJbEpy/trS09LnWwvbhvt9lPzLXp6Hy3OpZyut3pDOs5qwtvJhloV
+ NNYbfijKesX61xESsLTq+V4xj6dI5tr8bPJQzVlylNhKVCaCuyZ6adGKfkQvfA8xF9Uc3oRAQvwQ
+ 2hTDkhca4pAk/yzjUcZnXouIXaN9YCpFYs3SmLkJnTpVdVQ0SlN11J4pBm5fyALZ1P4tIRP3uNa7
+ KUrZXSl+O07epolF5sNY9cDit22AoyxdFfFflc+wzJ4ypBg0TibLucwmwqBzMpED56OOLzJo+c1h
+ XTJJbx
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Xiang Wang <2502644103@qq.com>
+To: Rob Herring <robh@kernel.org>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Xiang Wang <2502644103@qq.com>,
+ stable@vger.kernel.org
+Subject: [PATCH] accel/ethosu: Do not call drm_sched_fini() on
+ drm_sched_init() failure
+Date: Mon, 28 Dec 2026 15:03:03 +0800
+X-OQ-MSGID: <20261228070303.1382-1-2502644103@qq.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: QCgvCgAniaCMATJrY0hnOQ--.52210S11
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8Cr4kKr1fAw4fKF4Uurg_yoW7Kw4kpF
- WUt34jyrWjyFZaqwsrC3W7C3W5C3WSqayxK3W7K343Z3Zrt34UWFs8AryYgFy5tas7tr17
- t3Z7AFZxWF1xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcEfOUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BfM0GsyAZcWDQAA3z
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,149 +70,58 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiekai He <i@seaslug.moe>
+When drm_sched_init() fails, it already unwinds any resources it
+allocated (freeing sched_rq, clearing sched->sched_rq to NULL, and
+destroying its own submit workqueue) while leaving scheduler fields such
+as waitqueues and delayed work uninitialized.
 
-Add toggle_resync_fifo() PHY op for 7nm DSI PHYs and invoke it in
-dsi_mgr_bridge_power_on() once both bonded link HS clocks are running,
-before panel prepare/enable and video-engine start. Keep CLK_EN_SEL set
-in C-PHY mode.
+Calling drm_sched_fini() after a failed drm_sched_init() operates on
+scheduler state that was never initialized (such as work items and
+waitqueues). It may also destroy an already released submit workqueue
+and dereference the NULL sched_rq pointer.
 
-Verified on Lenovo Legion Y700 (TB-9707F, SM8250) in #19/#20/#21
-(records/display/2026-12-10-cphy-sync-k19-verify.md).
+All other resources acquired earlier in ethosu_job_init() are devm-
+managed (sched_lock, threaded IRQ) or require no teardown
+(dma_fence_context_alloc()), so return the error directly without
+calling drm_sched_fini().
 
-Signed-off-by: Jiekai He <i@seaslug.moe>
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiang Wang <2502644103@qq.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi.h             |  1 +
- drivers/gpu/drm/msm/dsi/dsi_manager.c     | 15 ++++++++++++---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  8 ++++++++
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  1 +
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 17 ++++++++++++++++-
- 5 files changed, 38 insertions(+), 4 deletions(-)
+Testing notes:
+- Build-tested only on arm64 (W=1, zero warnings); verified against
+  drm_sched_init() / drm_sched_fini() in drivers/gpu/drm/scheduler/sched_main.c.
+- No Ethos-U hardware available locally.
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 06401fc00..d63a7bede 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -141,6 +141,7 @@ struct msm_dsi_phy_clk_request {
- 
- void msm_dsi_phy_driver_register(void);
- void msm_dsi_phy_driver_unregister(void);
-+void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy);
- int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
- 			struct msm_dsi_phy_clk_request *clk_req,
- 			struct msm_dsi_phy_shared_timings *shared_timings);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 1e59c6b32..082b1cf83 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -240,6 +240,15 @@ static int dsi_mgr_bridge_power_on(struct drm_bridge *bridge)
- 		}
+ drivers/accel/ethosu/ethosu_job.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
+index d4fc714..10f1fb0 100644
+--- a/drivers/accel/ethosu/ethosu_job.c
++++ b/drivers/accel/ethosu/ethosu_job.c
+@@ -353,14 +353,10 @@ int ethosu_job_init(struct ethosu_device *edev)
+ 	ret = drm_sched_init(&edev->sched, &args);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to create scheduler: %d\n", ret);
+-		goto err_sched;
++		return ret;
  	}
  
-+	/*
-+	 * Both link HS clocks (byte0/byte1) are now running with CLK_EN_SEL
-+	 * set; toggle PHY resync FIFO before panel init and video-engine start
-+	 * instead of after VID_MODE_EN is already running.
-+	 */
-+	msm_dsi_phy_toggle_resync_fifo(msm_dsi->phy);
-+	if (is_bonded_dsi && msm_dsi1)
-+		msm_dsi_phy_toggle_resync_fifo(msm_dsi1->phy);
-+
- 	/*
- 	 * Enable before preparing the panel, disable after unpreparing, so
- 	 * that the panel can communicate over the DSI link.
-@@ -570,9 +579,9 @@ bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
- 	/*
- 	 * The bonded-sync skip applies to writes only: cmd_xfer() already
- 	 * exempts reads, and a read has to be triggered on whichever link
--	 * issued it. A write on the slave link is also started by the
--	 * master's trigger, so commit both; on DSI_0 the two pointers are
--	 * the same host and committing twice would restart the transfer.
-+	 * issued it. A write on the slave link is started by the master's
-+	 * trigger as well, so commit both; on DSI_0 the two pointers are the
-+	 * same host and committing twice would restart the transfer.
- 	 */
- 	if (!is_read && IS_SYNC_NEEDED()) {
- 		if (id == DSI_0)
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-index 1fb3899b8..e7815d69a 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-@@ -734,6 +734,14 @@ void __exit msm_dsi_phy_driver_unregister(void)
- 	platform_driver_unregister(&dsi_phy_platform_driver);
+ 	return 0;
+-
+-err_sched:
+-	drm_sched_fini(&edev->sched);
+-	return ret;
  }
  
-+void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy)
-+{
-+	if (!phy)
-+		return;
-+	if (phy->cfg->ops.toggle_resync_fifo)
-+		phy->cfg->ops.toggle_resync_fifo(phy);
-+}
-+
- int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
- 			struct msm_dsi_phy_clk_request *clk_req,
- 			struct msm_dsi_phy_shared_timings *shared_timings)
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-index f5d3e806f..d2277a976 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-@@ -21,6 +21,7 @@ struct msm_dsi_phy_ops {
- 	void (*save_pll_state)(struct msm_dsi_phy *phy);
- 	int (*restore_pll_state)(struct msm_dsi_phy *phy);
- 	bool (*set_continuous_clock)(struct msm_dsi_phy *phy, bool enable);
-+	void (*toggle_resync_fifo)(struct msm_dsi_phy *phy);
- 	int (*parse_dt_properties)(struct msm_dsi_phy *phy);
- };
- 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 59a740303..319e4e94f 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -472,8 +472,13 @@ static void dsi_pll_disable_global_clk(struct dsi_pll_7nm *pll)
- 
- static void dsi_pll_enable_global_clk(struct dsi_pll_7nm *pll)
- {
--	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN | DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
-+	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN |
-+		    DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
- 
-+	/*
-+	 * Vendor sets CLK_EN | CLK_EN_SEL prior to resync FIFO toggle on both
-+	 * master and slave PHYs, and keeps CLK_EN_SEL set in C-PHY mode.
-+	 */
- 	writel(0x04, pll->phy->base + REG_DSI_7nm_PHY_CMN_CTRL_3);
- 	dsi_pll_cmn_clk_cfg1_update(pll, cfg_1, cfg_1);
- }
-@@ -1298,6 +1303,15 @@ static const struct regulator_bulk_data dsi_phy_7nm_98400uA_regulators[] = {
- 	{ .supply = "vdds", .init_load_uA = 98400 },
- };
- 
-+static void dsi_phy_7nm_toggle_resync_fifo(struct msm_dsi_phy *phy)
-+{
-+	/* Toggle RBUF 0->1; mirrors vendor dsi_phy_hw_v4_0_toggle_resync_fifo. C-PHY: no clk_en_sel clear. */
-+	writel(0x0, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
-+	wmb();
-+	writel(0x1, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
-+	wmb();
-+}
-+
- const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
- 	.has_phy_lane = true,
- 	.regulator_data = dsi_phy_7nm_36mA_regulators,
-@@ -1309,6 +1323,7 @@ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
- 		.save_pll_state = dsi_7nm_pll_save_state,
- 		.restore_pll_state = dsi_7nm_pll_restore_state,
- 		.set_continuous_clock = dsi_7nm_set_continuous_clock,
-+		.toggle_resync_fifo = dsi_phy_7nm_toggle_resync_fifo,
- 	},
- 	.min_pll_rate = 600000000UL,
- #ifdef CONFIG_64BIT
+ void ethosu_job_fini(struct ethosu_device *dev)
 -- 
 2.43.0
 
