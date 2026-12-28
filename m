@@ -2,68 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6DA606A335
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 16:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D7606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 16:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAiejxY+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPsaYmcW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E12F910EFD7;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F0D1510EFD9;
 	Mon, 28 Dec 2026 16:47:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9555D10EFCF
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:47:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6CD9110EFC8
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:47:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EA7BA61105;
- Mon, 28 Dec 2026 16:47:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4953C43B97;
+ Mon, 28 Dec 2026 16:47:33 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798476455;
- b=qNpFsMfzmqccD/J8n/8jWZ/rW8+69F4JEnmmP8R5FAAGJgbpvjrZnP+QoYMVVNfrmebP
- shDjtCtQcD0+MsSSXv6CXdY5zRM1dBnZQQtpSY5RfncVO/aWgLf+tNwe1SFxxFqSurWfC
- F25EqiK3rlCyHJGcldL5bYJIr92prMJI31vIspOV5/M/M7yhnsn6hZHtfMLw9amAfP4D3
- FRorYdHc6RTvrfgdLGFc9x10uvNPVk6vdfbc5u8P04rLG4mV9tD/Hd90isLJv4EYJNawy
- q3AFc38E1BeK6+s6ER7vxzdpjHfPYnldaxAac2IVrb+8TL8PsgJlH93yWthBBy8l4aA==
+ t=1798476453;
+ b=CNiU4oYKAA2RywsRrRVdMdwE60Q7GUqRcag65EopMG1InACVjtQb4gyNzchXx33omuAT
+ +Ci6rGVTXQdJ4X1lH9wScJNu3CrKBvfhnEou3C39EJGgOliMJJh+9FVgk8QtgBq88Dqcv
+ xxe+jhThR96lMhtktgT0SO8W6gWBgohDs1ltYpEnEUeEgq2zGxiAC6TBT8bnjkgaPA2sm
+ ULX/Mx3YqnFB+gZE6jexnjN8WKvQqDbU4p5O5XOKb52BpXc5EXz2LQxi+4BMn72vunG6j
+ PUggU5T3J9W455WMDXho7pYKnQftKwUb5TLDfMKWo+agZG+kF8UefkKPsoncmDmgV5A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798476455;
+ c=relaxed/relaxed; t=1798476453;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=0mvyX/LUJKeAW2p8CicEGv4h/WG3eM5k/kwSqBCIQ90=;
- b=j5A3vq0OcGke3YXkBxSwDGHPuC6GCUiXfcRcIly4fyTQc0qlnrEBPoINfRsa3ty98SMO
- fiY/E/te+02HdySRcB41imzgnUclsRWo5TX64bJhKncDkaxxRvB81PunClGMGzOyWshqz
- b+DRBR/N50nYDFO7f5DmJdm8aD7WBE4dqhkHA1YGGjlbmwr9/ACwJdbvZePZe3KJJe400
- UL2XAul03dISxPxbA43pY5qfULAK0wYVgeawEprQqKp2laGOzB4EAKa9vOtD2kC+xCp4K
- ORK4QoQR3Gf0F1N6mAmeGigAY30rHu45vPcwiIhI+pY4Kqk6Ab2dk4X9yMymaxjUxTw==
+ bh=J0BP8qz26RExqxb9GzhHRlz8jkuJ7RJH152ARrTTlFU=;
+ b=UBAsi+R1JiElEQuvWQhRLlAvrM1gnQoM2WNQJQMM2tPxcsuseRwK2HInUnahhPUuBVA4
+ dms4AE73casJ+jy18LxZ9o/wA+ie0Q/04XR+8d6fXARdKPyf5jHxD+3a0IgEwtta1p9uQ
+ aAyZW+uEmV2iq4s3AXp8yywEf9vCaEaewpPgNNcDyVfHX+OWsnTyAleFhwaRo7/M7Vf83
+ 2AHz/Jjf+sbrk0SlWLorVo1s1MglwjUyMGVw+1rdAv05w++V2xxbSv/bO/FNmxY96WBlJ
+ 62ECeWt5c75idxhgJnaDJVgbPtlXOAvX682/BSS4hG7gIYf7zUM5E9xgtU+Zu9M3Sqg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id E51821F000DE;
+ by smtp.kernel.org (Postfix) with ESMTPS id 5C8001F000DC;
  Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798476455;
- bh=0mvyX/LUJKeAW2p8CicEGv4h/WG3eM5k/kwSqBCIQ90=;
+ s=k20260515; t=1798476453;
+ bh=J0BP8qz26RExqxb9GzhHRlz8jkuJ7RJH152ARrTTlFU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=MAiejxY+ukaLzZMsCFe52FAnk+1ybl3DyDaehcxhzAa+MP9W5yOT6xQhlBW1c10zy
- thHBE5UZakPSbypvxJinewgKNK1L6Vw536prUdnAUdgjIbrk4PvZnC46b8jA592cZA
- ZoGpPNWNcZOzlB093ddvujXO4Esx/ZWVfExoEjOoub28z0yKe4jwD8PWsalrTp9scI
- I+AlPODQAz0802ji1wsWZ7rSvYd75wjNzUnUNAx/U0dpf9TpM/44ftratWT20NJIB/
- py6PFx/llGqvCF/R9vtTWq2cUpCHkDm8m59ImxjHSVmURUH4pPMsG4u8Il3PPY0G3t
- 8KpxuqT5iwDgw==
+ b=DPsaYmcWMU4DVrhmOGp53XtLa1XRok/6QjUVe5y/V9btm5UcDV0ailwCWO74DOIV0
+ VrBRfnc/lhOhFwpCjbGaSLCAvKsGDHKQCRh9XY9n5j29bRhe2/pNnn2tZU1r/cuKST
+ RwfwFV07O8K60w1FU72E6/hTUNEP+Ll3Z4c9vews/PYCBz5DM/kIdNGnHbzyvxt0JO
+ RgjlooXjGKxrAub/OcJyzsQwLvtxsiMQ0oNqjRU6O171fn2fEruwj3NOpxILpKWpaJ
+ RUTlKMFc1J86pmMt6Vd9LvoF0Pw5yV8f9KbGBXVyGo8digRK9HDiKMeM0VXiKBn68z
+ wCjKDaaV1rxZw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 6EB42583F9;
- Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id DDE5C583F1;
+ Mon, 28 Dec 2026 16:47:28 +0000 (UTC)
 From: Angel Gabriel Crispin Valdivia via B4 Relay
  <devnull+angelcrispinvaldivia.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 11:46:51 -0500
-Subject: [PATCH v4 4/4] drm/fl2000: Add KMS display pipeline
+Date: Mon, 28 Dec 2026 11:46:49 -0500
+Subject: [PATCH v4 2/4] drm/fl2000: Add ITE IT66121 HDMI transmitter
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-fl2000-upstream-v4-4-57ea7be1f93f@gmail.com>
+Message-Id: <20261228-fl2000-upstream-v4-2-57ea7be1f93f@gmail.com>
 References: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
 In-Reply-To: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -72,11 +73,11 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798476447; l=60429;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798476447; l=46391;
  i=angelcrispinvaldivia@gmail.com; s=20261106; h=from:subject:message-id;
- bh=PmzLcIpeaYUaK0OmaaMVeSmZ/NRxviY/YYoOqrPvaMQ=;
- b=hlSt16jl9hMrnqjO2TvQUkC7Q1g89ZPm1W/QsTR/5WWUsMIlQ6QoQT6N6Q5CimtN1o/oILz9q
- QBKoWTuWxU+DpuDrplOXCX8Nt4ZUMmSYOIW5cO1gLyt+ELA6wdx+qxm
+ bh=+n5g/ipI/GLCdsAB0hnnd/3DctHepnCRzdN5H6Q81TY=;
+ b=UqMbf7j9zJBaZwGVY6wPzKUOjxVSalMwV0DcNZ19DBbYkhRd2/wcy9p3lSNxadIniI4bAiQQV
+ 4RAcjrfiZlIDGRofI1ViI327eIFAa621rIwhf9vwnwvYBE7L2XHf7Ir
 X-Developer-Key: i=angelcrispinvaldivia@gmail.com; a=ed25519;
  pk=80bQU/p2R0pLIfdfJaB5I/2obI+RxQHondq5DEM0tbg=
 X-Endpoint-Received: by B4 Relay for
@@ -105,1753 +106,1451 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 
-Register the DRM device from the probe, and connect the pieces:
+Probe the IT66121 on the FL2000 I2C bus and expose it as a DRM bridge.
+It attaches with DRM_BRIDGE_ATTACH_NO_CONNECTOR and reports the hot plug
+line and the EDID (DRM_BRIDGE_OP_DETECT and DRM_BRIDGE_OP_EDID), so the
+connector is the display driver's. The transmitter (input bus, AFE, AVI
+infoframe, HDMI/DVI mode) is programmed in atomic_enable, where the
+connector that tells HDMI from DVI is known. The EDID is read from the
+monitor whenever the connector is probed.
 
-- a primary plane, a CRTC and an encoder, with GEM SHMEM framebuffers
-  accessed through the shadow-plane helpers. The device takes RGB888 or
-  RGB565: XRGB8888 is converted to the former and RGB565 goes as it is,
-  and the plane rejects what the USB link cannot carry at the mode. The
-  framebuffer is only read by the CPU, so it does not need to be
-  physically contiguous. The primary plane converts each damaged
-  rectangle into the stream's shadow frame
-- mode validation and PLL search in mode_valid and mode_fixup (which
-  adjusts the clock), and FL2000 programming in mode_set_nofb, before the
-  bridge is enabled. The PLL cannot make most pixel clocks exactly:
-  digital sinks are only offered modes it hits within 500 ppm, while the
-  VGA output accepts 5000 ppm, since an analog monitor does not notice
-  that but does notice a changed htotal
-- the HDMI connector from drm_bridge_connector_init() on the encoder the
-  IT66121 bridge is attached to. It is polled, as the bridge has no hot
-  plug interrupt of its own
-- the analog VGA output of the chip, which adapters with a VGA
-  connector expose next to the HDMI one: a DAC encoder and a VGA
-  connector on the same CRTC (the two encoders are clones of each
-  other). The chip has one monitor sense input, which follows
-  whichever monitor is plugged in, so the VGA connector reports a
-  monitor when the chip senses one and the IT66121 does not; the EDID
-  is read with the FL2000 I2C engine, and without one the standard
-  timings are offered
-- fbdev emulation
-- the FL2000 interrupt endpoint, which reports monitor and IT66121
-  events and triggers a hotplug event
-- system sleep, which stops the display and starts it again. The chips
-  may have lost power, so they are set up from scratch. A USB reset
-  unbinds and binds the driver again, as for the other USB display
-  drivers: the suspend helpers expect userspace to be frozen
+The EDID is read at address 0x50 with the FL2000 I2C engine. On the
+tested adapter, as on the Fresco Logic reference design, the monitor's
+DDC lines are wired to the FL2000 I2C bus, and the IT66121 DDC engine
+never completes. It could not work behind this I2C engine anyway, which
+transfers aligned dwords: every read of the DDC status register also
+pops a byte from the DDC FIFO, which is in the same dword. The HDCP
+engine holds that bus after a chip reset, so the driver releases it
+once before reading.
 
-Tested on x86_64 with a UGREEN USB 3.0 adapter with HDMI and VGA
-connectors (FL2000DX + IT66121FN): a 1920x1080 monitor on HDMI and an
-old 1366x768 monitor without a usable EDID on VGA. EDID, mode setting
-in XRGB8888 and RGB565, plugging and unplugging monitors, system sleep,
-USB resets and a GNOME Wayland desktop work, with one frame per refresh
-on the link. Adapters with a VGA connector only (no IT66121) are not
-supported.
+The bridge is created and destroyed with the binding of the USB device.
+It is guarded with drm_bridge_enter(), since a DRM device that userspace
+keeps open after an unplug still has it in its encoder's chain.
 
 Signed-off-by: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 ---
- drivers/gpu/drm/fl2000/Makefile           |    5 +-
- drivers/gpu/drm/fl2000/fl2000.h           |   33 +
- drivers/gpu/drm/fl2000/fl2000_drm.c       | 1031 +++++++++++++++++++++++++++++
- drivers/gpu/drm/fl2000/fl2000_drv.c       |   48 +-
- drivers/gpu/drm/fl2000/fl2000_interrupt.c |  249 +++++++
- drivers/gpu/drm/fl2000/fl2000_vga.c       |  231 +++++++
- 6 files changed, 1588 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/fl2000/Makefile              |    1 +
+ drivers/gpu/drm/fl2000/fl2000_drv.c          |   26 +-
+ drivers/gpu/drm/fl2000/fl2000_it66121.c      | 1010 ++++++++++++++++++++++++++
+ drivers/gpu/drm/fl2000/fl2000_it66121.h      |   19 +
+ drivers/gpu/drm/fl2000/fl2000_it66121_regs.h |  284 ++++++++
+ 5 files changed, 1339 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/fl2000/Makefile b/drivers/gpu/drm/fl2000/Makefile
-index 0671c867e5be..e3e9cb72b69c 100644
+index 2b3a2f151ddb..f64057634092 100644
 --- a/drivers/gpu/drm/fl2000/Makefile
 +++ b/drivers/gpu/drm/fl2000/Makefile
-@@ -1,10 +1,13 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
+@@ -3,6 +3,7 @@
  fl2000-y := \
-+	fl2000_drm.o \
  	fl2000_drv.o \
  	fl2000_i2c.o \
-+	fl2000_interrupt.o \
- 	fl2000_it66121.o \
- 	fl2000_registers.o \
--	fl2000_streaming.o
-+	fl2000_streaming.o \
-+	fl2000_vga.o
++	fl2000_it66121.o \
+ 	fl2000_registers.o
  
  obj-$(CONFIG_DRM_FL2000) += fl2000.o
-diff --git a/drivers/gpu/drm/fl2000/fl2000.h b/drivers/gpu/drm/fl2000/fl2000.h
-index 222f80f5f5c8..3d8dc5cec422 100644
---- a/drivers/gpu/drm/fl2000/fl2000.h
-+++ b/drivers/gpu/drm/fl2000/fl2000.h
-@@ -88,6 +88,30 @@ void fl2000_stream_note_render(struct fl2000_stream *stream, unsigned int conv_u
- int fl2000_stream_enable(struct fl2000_stream *stream);
- void fl2000_stream_disable(struct fl2000_stream *stream);
- 
-+/* Interrupt polling task */
-+struct fl2000_intr;
-+struct fl2000_intr *fl2000_intr_create(struct usb_device *usb_dev, struct regmap *regmap,
-+				       struct drm_device *drm);
-+void fl2000_intr_quiesce(struct fl2000_intr *intr);
-+void fl2000_intr_suspend(struct fl2000_intr *intr);
-+int fl2000_intr_start(struct fl2000_intr *intr);
-+int fl2000_intr_monitor_connected(struct fl2000_intr *intr);
-+void fl2000_intr_destroy(struct fl2000_intr *intr);
-+
-+/* VGA output: a DAC encoder and connector next to the HDMI ones, on the same CRTC */
-+struct fl2000_vga {
-+	struct drm_encoder encoder;
-+	struct drm_connector connector;
-+	struct i2c_adapter *adapter;
-+	struct fl2000_intr *intr;
-+	/* The HDMI transmitter shares the chip's monitor sense with this output */
-+	struct drm_bridge *hdmi_bridge;
-+};
-+
-+int fl2000_vga_init(struct drm_device *drm, struct fl2000_vga *vga, struct drm_crtc *crtc,
-+		    struct drm_encoder *hdmi_encoder, struct i2c_adapter *adapter,
-+		    struct fl2000_intr *intr);
-+
- /* I2C adapter interface creation */
- struct i2c_adapter *fl2000_i2c_init(struct usb_interface *interface, struct regmap *regmap);
- int fl2000_ddc_read_block(struct i2c_adapter *adapter, u8 *buf, unsigned int block, size_t len);
-@@ -111,4 +135,13 @@ int fl2000_stream_interrupts(struct regmap *regmap, bool enable);
- int fl2000_read_status(struct regmap *regmap, u32 *status);
- int fl2000_i2c_dword(struct regmap *regmap, bool read, u16 addr, u8 offset, u32 *data);
- 
-+/* DRM device creation */
-+struct fl2000_device;
-+struct fl2000_device *fl2000_drm_create(struct usb_interface *interface, struct regmap *regmap,
-+					struct i2c_adapter *adapter, struct drm_bridge *bridge);
-+void fl2000_drm_destroy(struct fl2000_device *fdev);
-+void fl2000_drm_hotplug(struct drm_device *drm, u32 events);
-+int fl2000_drm_suspend(struct fl2000_device *fdev);
-+int fl2000_drm_resume(struct fl2000_device *fdev);
-+
- #endif /* FL2000_H */
-diff --git a/drivers/gpu/drm/fl2000/fl2000_drm.c b/drivers/gpu/drm/fl2000/fl2000_drm.c
-new file mode 100644
-index 000000000000..4830406d2178
---- /dev/null
-+++ b/drivers/gpu/drm/fl2000/fl2000_drm.c
-@@ -0,0 +1,1031 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * (C) Copyright 2012, Red Hat
-+ * (C) Copyright 2018-2020, Artem Mygaiev
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/math64.h>
-+
-+#include <drm/clients/drm_client_setup.h>
-+#include <drm/drm_atomic.h>
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_bridge_connector.h>
-+#include <drm/drm_connector.h>
-+#include <drm/drm_crtc.h>
-+#include <drm/drm_crtc_helper.h>
-+#include <drm/drm_damage_helper.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_fbdev_shmem.h>
-+#include <drm/drm_fourcc.h>
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_framebuffer_helper.h>
-+#include <drm/drm_gem_shmem_helper.h>
-+#include <drm/drm_managed.h>
-+#include <drm/drm_modeset_helper.h>
-+#include <drm/drm_modeset_helper_vtables.h>
-+#include <drm/drm_plane.h>
-+#include <drm/drm_print.h>
-+#include <drm/drm_probe_helper.h>
-+
-+#include "fl2000.h"
-+#include "fl2000_it66121.h"
-+
-+#define DRM_DRIVER_NAME "fl2000"
-+#define DRM_DRIVER_DESC "Fresco Logic FL2000 USB display"
-+
-+#define DRM_DRIVER_MAJOR      0
-+#define DRM_DRIVER_MINOR      0
-+#define DRM_DRIVER_PATCHLEVEL 1
-+
-+/* What the timing registers can hold */
-+#define FL2000_MAX_WIDTH  FIELD_MAX(FL2000_VGA_HSYNC1_HACTIVE)
-+#define FL2000_MAX_HEIGHT FIELD_MAX(FL2000_VGA_VSYNC1_VACTIVE)
-+#define FL2000_MAX_HTOTAL FIELD_MAX(FL2000_VGA_HSYNC1_HTOTAL)
-+#define FL2000_MAX_VTOTAL FIELD_MAX(FL2000_VGA_VSYNC1_VTOTAL)
-+
-+/*
-+ * RGB565 goes to the device as it is. RGB888 is what it takes otherwise, and XRGB8888, which all of
-+ * userspace expects, is converted to it.
-+ */
-+static const u32 fl2000_pixel_formats[] = {
-+	DRM_FORMAT_XRGB8888,
-+	DRM_FORMAT_RGB565,
-+};
-+
-+/*
-+ * Maximum pixel clock set to 500MHz. It is hard to get more or less precise PLL configuration for
-+ * higher clock.
-+ */
-+#define FL2000_MAX_PIXCLOCK 500000000
-+
-+/* PLL computing precision is 6 digits after the decimal point */
-+#define FL2000_PLL_PRECISION 1000000
-+
-+/* Input xtal clock, Hz */
-+#define FL2000_XTAL 10000000 /* 10 MHz */
-+
-+/* Internal vco clock min/max, Hz */
-+#define FL2000_VCOCLOCK_MIN 62500000 /* 62.5 MHz */
-+#define FL2000_VCOCLOCK_MAX 1000000000 /* 1 GHz */
-+
-+/*
-+ * Maximum acceptable ppm error of the pixel clock. Digital sinks get the exact clock or nothing;
-+ * an analog monitor locks to the line rate of whatever it is sent, so a clock off by half a
-+ * percent goes unnoticed, while changing the length of a line (htotal) throws its sampling off.
-+ */
-+#define FL2000_PPM_ERR_MAX	500
-+#define FL2000_PPM_ERR_MAX_VGA	5000
-+
-+/*
-+ * Bulk payload the link sustains, bytes per second. High speed carries at most 13 packets of 512
-+ * bytes per 125 us microframe (53 MB/s); SuperSpeed 500 MB/s after its 8b/10b encoding. Packet and
-+ * link overhead are taken as 10 %. On SuperSpeed 1920x1080 at 60 Hz in RGB888 (373 MB/s) streams
-+ * fine, and the vendor driver offers 1920x1200 at 60 Hz in RGB888 (415 MB/s). The FL2000 is a
-+ * 5 Gb/s device: it never runs at SuperSpeed Plus.
-+ */
-+#define FL2000_BULK_BW_HIGH_SPEED  (53248000ull * 90 / 100)
-+#define FL2000_BULK_BW_SUPER_SPEED (500000000ull * 90 / 100)
-+
-+/* Bytes per pixel that the device is sent for a framebuffer */
-+static unsigned int fl2000_fb_bytes_pix(const struct drm_framebuffer *fb)
-+{
-+	return fb->format->format == DRM_FORMAT_RGB565 ? 2 : 3;
-+}
-+
-+/*
-+ * Can the USB link carry @mode at @bytes_pix bytes per pixel? The FL2000 has a line buffer and no
-+ * frame buffer: it takes the active pixels of exactly one frame per refresh, so the stream needs
-+ * the rate of the active area, not the pixel clock.
-+ */
-+static bool fl2000_link_fits(enum usb_device_speed speed, const struct drm_display_mode *mode,
-+			     unsigned int bytes_pix)
-+{
-+	u32 total = (u32)mode->htotal * mode->vtotal;
-+	u64 max_bw, rate;
-+
-+	switch (speed) {
-+	case USB_SPEED_HIGH:
-+		max_bw = FL2000_BULK_BW_HIGH_SPEED;
-+		break;
-+	case USB_SPEED_SUPER:
-+	case USB_SPEED_SUPER_PLUS:
-+		max_bw = FL2000_BULK_BW_SUPER_SPEED;
-+		break;
-+	default:
-+		return false;
-+	}
-+
-+	if (!total)
-+		return false;
-+
-+	/* Active pixels per second; at most 500 MHz x 4095 x 4095 (see fl2000_mode_check()) */
-+	rate = div_u64((u64)mode->clock * 1000 * mode->hdisplay * mode->vdisplay, total);
-+
-+	return rate * bytes_pix <= max_bw;
-+}
-+
-+struct fl2000_device {
-+	struct usb_device *usb_dev;
-+	struct drm_device drm;
-+	struct drm_plane plane;
-+	struct drm_crtc crtc;
-+	struct drm_encoder encoder;
-+	struct fl2000_vga vga;
-+	/*
-+	 * Lives as long as the DRM device, not the USB one: a commit that was on its way when the
-+	 * adapter was unplugged can still reach it, with userspace holding the device open.
-+	 */
-+	struct fl2000_stream *stream;
-+	struct fl2000_intr *intr;
-+	struct regmap *regmap;
-+	struct i2c_adapter *adapter;
-+	struct drm_bridge *bridge;
-+};
-+
-+static inline struct fl2000_device *to_fl2000_device(struct drm_device *drm)
-+{
-+	return container_of(drm, struct fl2000_device, drm);
-+}
-+
-+DEFINE_DRM_GEM_FOPS(fl2000_drm_driver_fops);
-+
-+/*
-+ * Mode config cleanup is managed by drmm_mode_config_init(), and the display
-+ * pipeline is shut down on unbind, so no .release callback is needed.
-+ */
-+static struct drm_driver fl2000_drm_driver = {
-+	.driver_features = DRIVER_ATOMIC | DRIVER_GEM | DRIVER_MODESET,
-+	.fops = &fl2000_drm_driver_fops,
-+
-+	.dumb_create = drm_gem_shmem_dumb_create,
-+	.gem_prime_import = drm_gem_prime_import,
-+	.gem_prime_import_sg_table = drm_gem_shmem_prime_import_sg_table,
-+	DRM_FBDEV_SHMEM_DRIVER_OPS,
-+
-+	.name = DRM_DRIVER_NAME,
-+	.desc = DRM_DRIVER_DESC,
-+	.major = DRM_DRIVER_MAJOR,
-+	.minor = DRM_DRIVER_MINOR,
-+	.patchlevel = DRM_DRIVER_PATCHLEVEL,
-+};
-+
-+/*
-+ * What the device is sent is set up along with the mode, and the stream sizes its buffers from it:
-+ * a framebuffer that changes it takes a full mode set.
-+ */
-+static int fl2000_atomic_check(struct drm_device *drm, struct drm_atomic_commit *state)
-+{
-+	struct drm_plane *plane = &to_fl2000_device(drm)->plane;
-+	const struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state, plane);
-+	const struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
-+
-+	if (new_state && new_state->crtc && new_state->fb &&
-+	    (!old_state->fb ||
-+	     fl2000_fb_bytes_pix(old_state->fb) != fl2000_fb_bytes_pix(new_state->fb))) {
-+		struct drm_crtc_state *crtc_state = drm_atomic_get_crtc_state(state,
-+									      new_state->crtc);
-+
-+		if (IS_ERR(crtc_state))
-+			return PTR_ERR(crtc_state);
-+
-+		crtc_state->mode_changed = true;
-+	}
-+
-+	return drm_atomic_helper_check(drm, state);
-+}
-+
-+static const struct drm_mode_config_funcs fl2000_mode_config_funcs = {
-+	.fb_create = drm_gem_fb_create_with_dirty,
-+	.atomic_check = fl2000_atomic_check,
-+	.atomic_commit = drm_atomic_helper_commit,
-+};
-+
-+/* Integer division compute of ppm error */
-+static u64 fl2000_pll_ppm_err(u64 clock_mil, u32 clock_hz, u32 vco_clk, u32 divisor)
-+{
-+	u64 pll_clk_mil = div_u64((u64)vco_clk * FL2000_PLL_PRECISION, divisor);
-+	u64 pll_clk_err;
-+
-+	/* Not using abs() here to avoid a possible overflow */
-+	if (pll_clk_mil > clock_mil)
-+		pll_clk_err = pll_clk_mil - clock_mil;
-+	else
-+		pll_clk_err = clock_mil - pll_clk_mil;
-+
-+	return div64_u64(pll_clk_err, clock_hz);
-+}
-+
-+/* The divisors the PLL has: 2, 4, and 6 to 128 */
-+static bool fl2000_pll_divisor_valid(u32 divisor)
-+{
-+	return divisor == 2 || divisor == 4 || (divisor >= 6 && divisor <= 128);
-+}
-+
-+/*
-+ * The error only grows away from vco_clk / clock: the best divisor is the nearest valid one below
-+ * or above it.
-+ */
-+static u32 fl2000_pll_get_divisor(u64 clock_mil, u32 clock_hz, u32 vco_clk, u64 *min_ppm_err)
-+{
-+	u32 ideal = vco_clk / clock_hz;
-+	u32 below = ideal, above = ideal + 1;
-+	u32 best_divisor = 0;
-+
-+	while (below >= 2 && !fl2000_pll_divisor_valid(below))
-+		below--;
-+	while (above <= 128 && !fl2000_pll_divisor_valid(above))
-+		above++;
-+
-+	for (int i = 0; i < 2; i++) {
-+		u32 divisor = i ? above : below;
-+		u64 ppm_err;
-+
-+		if (!fl2000_pll_divisor_valid(divisor))
-+			continue;
-+
-+		ppm_err = fl2000_pll_ppm_err(clock_mil, clock_hz, vco_clk, divisor);
-+		if (ppm_err < *min_ppm_err) {
-+			*min_ppm_err = ppm_err;
-+			best_divisor = divisor;
-+		}
-+	}
-+
-+	return best_divisor;
-+}
-+
-+/* Try to match pixel clock - find parameters with minimal PLL error */
-+static u64 fl2000_pll_calc(u64 clock_mil, struct fl2000_pll *pll, u32 *clock_calculated)
-+{
-+	static const u32 prescaler_max = 2;
-+	static const u32 multiplier_max = 128;
-+	u32 clock_hz = div_u64(clock_mil, FL2000_PLL_PRECISION);
-+	u64 min_ppm_err = (u64)(-1);
-+
-+	if (!clock_hz)
-+		return min_ppm_err;
-+
-+	for (u32 prescaler = 1; prescaler <= prescaler_max; prescaler++)
-+		for (u32 multiplier = 1; multiplier <= multiplier_max; multiplier++) {
-+			/* Do not need precision here yet, no 10^6 multiply */
-+			u32 vco_clk = FL2000_XTAL / prescaler * multiplier;
-+			u32 divisor;
-+
-+			if (vco_clk < FL2000_VCOCLOCK_MIN || vco_clk > FL2000_VCOCLOCK_MAX)
-+				continue;
-+
-+			divisor = fl2000_pll_get_divisor(clock_mil, clock_hz, vco_clk,
-+							 &min_ppm_err);
-+			if (divisor == 0)
-+				continue;
-+
-+			pll->prescaler = prescaler;
-+			pll->multiplier = multiplier;
-+			pll->divisor = divisor;
-+			if (vco_clk < 125000000)
-+				pll->function = 0;
-+			else if (vco_clk < 250000000)
-+				pll->function = 1;
-+			else if (vco_clk < 500000000)
-+				pll->function = 2;
-+			else
-+				pll->function = 3;
-+			*clock_calculated = vco_clk / divisor;
-+
-+			/* Nothing beats an exact match */
-+			if (!min_ppm_err)
-+				return 0;
-+		}
-+
-+	return min_ppm_err;
-+}
-+
-+/*
-+ * Check a mode against the limits of the chip and find its PLL setting, accepting a pixel clock off
-+ * by up to @max_ppm parts per million. @clock is what the PLL really makes, in Hz. The timings of
-+ * the mode are never touched.
-+ */
-+static enum drm_mode_status fl2000_mode_check(const struct drm_display_mode *mode,
-+					      struct fl2000_pll *pll, u32 *clock, u64 max_ppm)
-+{
-+	/*
-+	 * The core checks only the modes it probes against mode_config's limits. A mode set by
-+	 * userspace gets here as it is, and the stream sizes its buffers from it: a mode the
-+	 * primary plane does not even cover could make that size overflow.
-+	 */
-+	if (mode->hdisplay > FL2000_MAX_WIDTH || mode->htotal > FL2000_MAX_HTOTAL)
-+		return MODE_BAD_HVALUE;
-+
-+	if (mode->vdisplay > FL2000_MAX_HEIGHT || mode->vtotal > FL2000_MAX_VTOTAL)
-+		return MODE_BAD_VVALUE;
-+
-+	if (mode->clock > FL2000_MAX_PIXCLOCK / 1000)
-+		return MODE_CLOCK_HIGH;
-+
-+	/* The sync fields are narrower than the others (see fl2000_set_timings()) */
-+	if (mode->hsync_end - mode->hsync_start > FIELD_MAX(FL2000_VGA_HSYNC2_HSYNC_WIDTH))
-+		return MODE_HSYNC_WIDE;
-+
-+	if (mode->vsync_end - mode->vsync_start > FIELD_MAX(FL2000_VGA_VSYNC2_VSYNC_WIDTH))
-+		return MODE_VSYNC_WIDE;
-+
-+	if (mode->vtotal - mode->vsync_start + 1 > FIELD_MAX(FL2000_VGA_VSYNC2_START_LATENCY))
-+		return MODE_BAD_VVALUE;
-+
-+	/* To keep precision use clock multiplied by 10^6 */
-+	if (fl2000_pll_calc((u64)mode->clock * 1000 * FL2000_PLL_PRECISION, pll, clock) >= max_ppm)
-+		return MODE_NOCLOCK;
-+
-+	return MODE_OK;
-+}
-+
-+static enum drm_mode_status fl2000_crtc_mode_valid(struct drm_crtc *crtc,
-+						   const struct drm_display_mode *mode)
-+{
-+	struct fl2000_pll pll;
-+	enum drm_mode_status status;
-+	u32 clock;
-+
-+	status = fl2000_mode_check(mode, &pll, &clock, FL2000_PPM_ERR_MAX_VGA);
-+	if (status != MODE_OK)
-+		return status;
-+
-+	/* Whatever the framebuffer: the plane checks the format it has */
-+	if (!fl2000_link_fits(to_fl2000_device(crtc->dev)->usb_dev->speed, mode, 2))
-+		return MODE_CLOCK_HIGH;
-+
-+	return MODE_OK;
-+}
-+
-+/* The clock of the mode becomes the one the PLL makes for it */
-+static bool fl2000_crtc_mode_fixup(struct drm_crtc *crtc, const struct drm_display_mode *mode,
-+				   struct drm_display_mode *adjusted_mode)
-+{
-+	struct fl2000_pll pll;
-+	u32 clock;
-+
-+	if (fl2000_mode_check(mode, &pll, &clock, FL2000_PPM_ERR_MAX_VGA) != MODE_OK)
-+		return false;
-+
-+	adjusted_mode->clock = clock / 1000;
-+
-+	return true;
-+}
-+
-+/*
-+ * Primary plane
-+ */
-+
-+static const u64 fl2000_plane_format_modifiers[] = {
-+	DRM_FORMAT_MOD_LINEAR,
-+	DRM_FORMAT_MOD_INVALID,
-+};
-+
-+static int fl2000_plane_atomic_check(struct drm_plane *plane, struct drm_atomic_commit *state)
-+{
-+	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state, plane);
-+	struct drm_crtc_state *new_crtc_state = NULL;
-+	int ret;
-+
-+	if (new_plane_state->crtc)
-+		new_crtc_state = drm_atomic_get_new_crtc_state(state, new_plane_state->crtc);
-+
-+	ret = drm_atomic_helper_check_plane_state(new_plane_state, new_crtc_state,
-+						  DRM_PLANE_NO_SCALING, DRM_PLANE_NO_SCALING,
-+						  false, false);
-+	if (ret)
-+		return ret;
-+
-+	/* Even off screen: the whole frame is streamed whenever the CRTC is on */
-+	if (new_plane_state->fb && new_crtc_state && new_crtc_state->enable &&
-+	    !fl2000_link_fits(to_fl2000_device(plane->dev)->usb_dev->speed,
-+			      &new_crtc_state->adjusted_mode,
-+			      fl2000_fb_bytes_pix(new_plane_state->fb)))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Only the damaged rectangles are converted, into the stream's shadow frame,
-+ * which is the one persistent copy every outgoing buffer is built from. One by
-+ * one rather than their bounding box: damage in two opposite corners would cost
-+ * a whole frame, and a compositor copying into a rotation of buffers (Mutter
-+ * 51.1) only keeps the damage current. The send path sees all of a commit's
-+ * damage or none of it.
-+ */
-+static void fl2000_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_commit *state)
-+{
-+	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
-+	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
-+	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
-+	struct fl2000_device *fdev = to_fl2000_device(plane->dev);
-+	struct drm_framebuffer *fb = plane_state->fb;
-+	struct drm_atomic_helper_damage_iter iter;
-+	struct drm_rect damage, src;
-+	unsigned int damage_px = 0;
-+	ktime_t start;
-+	int idx;
-+
-+	if (!fb)
-+		return; /* plane is disabled */
-+
-+	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
-+		return;
-+
-+	if (drm_dev_enter(plane->dev, &idx)) {
-+		start = ktime_get();
-+		drm_rect_fp_to_int(&src, &plane_state->src);
-+		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-+		fl2000_stream_begin_update(fdev->stream);
-+		drm_atomic_for_each_plane_damage(&iter, &damage) {
-+			fl2000_stream_compress(fdev->stream, &shadow_plane_state->data[0],
-+					       drm_gem_is_imported(fb->obj[0]), fb->pitches[0],
-+					       &src, &damage);
-+			damage_px += drm_rect_width(&damage) * drm_rect_height(&damage);
-+		}
-+		fl2000_stream_end_update(fdev->stream);
-+		if (damage_px)
-+			fl2000_stream_note_render(fdev->stream,
-+						  (unsigned int)ktime_us_delta(ktime_get(), start),
-+						  damage_px);
-+		drm_dev_exit(idx);
-+	}
-+
-+	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-+}
-+
-+static const struct drm_plane_helper_funcs fl2000_plane_helper_funcs = {
-+	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
-+	.atomic_check = fl2000_plane_atomic_check,
-+	.atomic_update = fl2000_plane_atomic_update,
-+};
-+
-+static const struct drm_plane_funcs fl2000_plane_funcs = {
-+	.update_plane = drm_atomic_helper_update_plane,
-+	.disable_plane = drm_atomic_helper_disable_plane,
-+	.destroy = drm_plane_cleanup,
-+	DRM_GEM_SHADOW_PLANE_FUNCS,
-+};
-+
-+/*
-+ * CRTC
-+ */
-+
-+/*
-+ * Reset the FL2000 with its I2C engine idle. An operation of the engine is a sequence of register
-+ * accesses, by the EDID read or the IT66121 regmap at any moment, and it would not survive a reset
-+ * or a write to its control register in the middle.
-+ */
-+static int fl2000_reset_locked(struct fl2000_device *fdev)
-+{
-+	int ret;
-+
-+	i2c_lock_bus(fdev->adapter, I2C_LOCK_SEGMENT);
-+	ret = fl2000_reset(fdev->regmap);
-+	i2c_unlock_bus(fdev->adapter, I2C_LOCK_SEGMENT);
-+
-+	return ret;
-+}
-+
-+/* Bring the chip to where it can be used, at bind time or when it may have lost power */
-+static int fl2000_chip_setup(struct fl2000_device *fdev)
-+{
-+	int ret;
-+
-+	i2c_lock_bus(fdev->adapter, I2C_LOCK_SEGMENT);
-+	ret = fl2000_reset(fdev->regmap);
-+	if (!ret)
-+		ret = fl2000_usb_magic(fdev->regmap);
-+	i2c_unlock_bus(fdev->adapter, I2C_LOCK_SEGMENT);
-+	if (ret)
-+		return ret;
-+
-+	return fl2000_enable_sink_interrupts(fdev->regmap);
-+}
-+
-+/* Program the FL2000 for a mode: each step is a USB control transfer, stop at the first failure */
-+static int fl2000_program_mode(struct fl2000_device *fdev, struct fl2000_pll *pll,
-+			       struct fl2000_timings *timings, unsigned int bytes_pix)
-+{
-+	struct regmap *regmap = fdev->regmap;
-+	int ret;
-+
-+	ret = fl2000_set_pll(regmap, pll);
-+	if (ret)
-+		return ret;
-+
-+	/* Reset FL2000 and confirm PLL settings */
-+	ret = fl2000_reset_locked(fdev);
-+	if (ret)
-+		return ret;
-+
-+	ret = fl2000_set_timings(regmap, timings);
-+	if (ret)
-+		return ret;
-+
-+	/* Pixel format according to number of bytes per pixel */
-+	ret = fl2000_set_pixfmt(regmap, bytes_pix);
-+	if (ret)
-+		return ret;
-+
-+	ret = fl2000_set_transfers(regmap);
-+	if (ret)
-+		return ret;
-+
-+	/* The reset may have cleared them, and monitors are to be heard of at all times */
-+	ret = fl2000_enable_sink_interrupts(regmap);
-+	if (ret)
-+		return ret;
-+
-+	return fl2000_afe_magic(regmap);
-+}
-+
-+/* Runs before the bridge is enabled: the IT66121 is programmed with the FL2000 clocking it */
-+static void fl2000_crtc_mode_set_nofb(struct drm_crtc *crtc)
-+{
-+	struct drm_device *drm = crtc->dev;
-+	struct fl2000_device *fdev = to_fl2000_device(drm);
-+	const struct drm_display_mode *mode = &crtc->state->mode;
-+	const struct drm_display_mode *adjusted_mode = &crtc->state->adjusted_mode;
-+	struct fl2000_timings timings;
-+	struct fl2000_pll pll;
-+	unsigned int bytes_pix;
-+	u32 clock;
-+	int idx, ret;
-+
-+	/* The same as in mode_fixup, which found one */
-+	if (WARN_ON(fl2000_mode_check(mode, &pll, &clock, FL2000_PPM_ERR_MAX_VGA) != MODE_OK))
-+		return;
-+	/* The CRTC needs a primary plane to be enabled, and this state is the one being applied */
-+	bytes_pix = fl2000_fb_bytes_pix(fdev->plane.state->fb);
-+
-+	/* The registers go with the USB device */
-+	if (!drm_dev_enter(drm, &idx))
-+		return;
-+
-+	drm_dbg(drm, "Mode requested:  " DRM_MODE_FMT "\n", DRM_MODE_ARG(mode));
-+	drm_dbg(drm, "Mode configured: " DRM_MODE_FMT "\n", DRM_MODE_ARG(adjusted_mode));
-+
-+	/* Prepare timing configuration */
-+	timings.hactive = adjusted_mode->hdisplay;
-+	timings.htotal = adjusted_mode->htotal;
-+	timings.hsync_width = adjusted_mode->hsync_end - adjusted_mode->hsync_start;
-+	timings.hstart = adjusted_mode->htotal - adjusted_mode->hsync_start + 1;
-+	timings.vactive = adjusted_mode->vdisplay;
-+	timings.vtotal = adjusted_mode->vtotal;
-+	timings.vsync_width = adjusted_mode->vsync_end - adjusted_mode->vsync_start;
-+	timings.vstart = adjusted_mode->vtotal - adjusted_mode->vsync_start + 1;
-+
-+	/* Too late to fail the commit: say so, the stream itself does not depend on it */
-+	ret = fl2000_program_mode(fdev, &pll, &timings, bytes_pix);
-+	if (ret)
-+		drm_err(drm, "Cannot program the mode (%d)\n", ret);
-+
-+	/* Without buffers the stream just does not start */
-+	ret = fl2000_stream_mode_set(fdev->stream, mode->hdisplay, mode->vdisplay, bytes_pix);
-+	if (ret)
-+		drm_err(drm, "Cannot allocate the stream buffers (%d)\n", ret);
-+
-+	drm_dev_exit(idx);
-+}
-+
-+static void fl2000_crtc_atomic_enable(struct drm_crtc *crtc, struct drm_atomic_commit *state)
-+{
-+	struct fl2000_device *fdev = to_fl2000_device(crtc->dev);
-+	int idx;
-+
-+	if (drm_dev_enter(crtc->dev, &idx)) {
-+		fl2000_stream_interrupts(fdev->regmap, true);
-+
-+		fl2000_stream_enable(fdev->stream);
-+
-+		drm_dev_exit(idx);
-+	}
-+}
-+
-+static void fl2000_crtc_atomic_disable(struct drm_crtc *crtc, struct drm_atomic_commit *state)
-+{
-+	struct fl2000_device *fdev = to_fl2000_device(crtc->dev);
-+	int idx;
-+
-+	fl2000_stream_disable(fdev->stream);
-+
-+	if (drm_dev_enter(crtc->dev, &idx)) {
-+		fl2000_stream_interrupts(fdev->regmap, false);
-+		drm_dev_exit(idx);
-+	}
-+}
-+
-+static const struct drm_crtc_helper_funcs fl2000_crtc_helper_funcs = {
-+	.mode_valid = fl2000_crtc_mode_valid,
-+	.mode_fixup = fl2000_crtc_mode_fixup,
-+	.atomic_check = drm_crtc_helper_atomic_check,
-+	.mode_set_nofb = fl2000_crtc_mode_set_nofb,
-+	.atomic_enable = fl2000_crtc_atomic_enable,
-+	.atomic_disable = fl2000_crtc_atomic_disable,
-+};
-+
-+static const struct drm_crtc_funcs fl2000_crtc_funcs = {
-+	.atomic_create_state = drm_atomic_helper_crtc_create_state,
-+	.set_config = drm_atomic_helper_set_config,
-+	.page_flip = drm_atomic_helper_page_flip,
-+	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
-+};
-+
-+/*
-+ * Digital sinks are only offered the modes whose pixel clock the PLL hits closely: they expect the
-+ * exact clock of the mode they advertised. The VGA output accepts a larger error.
-+ */
-+static enum drm_mode_status fl2000_hdmi_encoder_mode_valid(struct drm_encoder *encoder,
-+							   const struct drm_display_mode *mode)
-+{
-+	struct fl2000_pll pll;
-+	u32 clock;
-+
-+	return fl2000_mode_check(mode, &pll, &clock, FL2000_PPM_ERR_MAX);
-+}
-+
-+/*
-+ * HDMI has always run with the monitor sense forced, so it stays so whenever HDMI is driven.
-+ * Driving VGA alone leaves it to the chip, which then powers the DAC by itself and notices the
-+ * cable being unplugged.
-+ */
-+static void fl2000_hdmi_encoder_force_connect(struct drm_encoder *encoder, bool force)
-+{
-+	int idx;
-+
-+	if (drm_dev_enter(encoder->dev, &idx)) {
-+		fl2000_force_connect(to_fl2000_device(encoder->dev)->regmap, force);
-+		drm_dev_exit(idx);
-+	}
-+}
-+
-+static void fl2000_hdmi_encoder_atomic_enable(struct drm_encoder *encoder,
-+					      struct drm_atomic_commit *state)
-+{
-+	fl2000_hdmi_encoder_force_connect(encoder, true);
-+}
-+
-+static void fl2000_hdmi_encoder_atomic_disable(struct drm_encoder *encoder,
-+					       struct drm_atomic_commit *state)
-+{
-+	fl2000_hdmi_encoder_force_connect(encoder, false);
-+}
-+
-+static const struct drm_encoder_helper_funcs fl2000_hdmi_encoder_helper_funcs = {
-+	.mode_valid = fl2000_hdmi_encoder_mode_valid,
-+	.atomic_enable = fl2000_hdmi_encoder_atomic_enable,
-+	.atomic_disable = fl2000_hdmi_encoder_atomic_disable,
-+};
-+
-+/**
-+ * fl2000_drm_hotplug() - tell userspace that a monitor came, went or changed
-+ * @drm: DRM device
-+ * @events: the sink event bits of the status register that were seen
-+ *
-+ * Called from the interrupt work, which is stopped before the bridge goes away.
-+ */
-+void fl2000_drm_hotplug(struct drm_device *drm, u32 events)
-+{
-+	struct fl2000_device *fdev = to_fl2000_device(drm);
-+	int idx;
-+
-+	if (events & FL2000_VGA_STATUS_HDMI_EVENT) {
-+		int ret = it66121_ack_interrupts(fdev->bridge);
-+
-+		if (ret)
-+			drm_dbg(drm, "Cannot acknowledge IT66121 interrupts (%d)\n", ret);
-+	}
-+
-+	if (!drm_dev_enter(drm, &idx))
-+		return;
-+
-+	drm_kms_helper_hotplug_event(drm);
-+
-+	drm_dev_exit(idx);
-+}
-+
-+/**
-+ * fl2000_drm_destroy() - stop the display and take the DRM device away from userspace
-+ * @fdev: the DRM device
-+ *
-+ * Called when the USB interfaces are unbound.
-+ */
-+void fl2000_drm_destroy(struct fl2000_device *fdev)
-+{
-+	struct drm_device *drm = &fdev->drm;
-+
-+	/* No hotplug events for a node that is about to disappear */
-+	fl2000_intr_quiesce(fdev->intr);
-+	drm_kms_helper_poll_fini(drm);
-+
-+	/* Block userspace access and shut down the display pipeline */
-+	drm_dev_unplug(drm);
-+	drm_atomic_helper_shutdown(drm);
-+
-+	/* Unplugged while asleep: the state saved at suspend holds a reference to the device */
-+	if (drm->mode_config.suspend_state) {
-+		drm_atomic_commit_put(drm->mode_config.suspend_state);
-+		drm->mode_config.suspend_state = NULL;
-+	}
-+
-+	/* Already stopped, unless it was left running by a shutdown that failed */
-+	fl2000_stream_disable(fdev->stream);
-+
-+	fl2000_intr_destroy(fdev->intr);
-+}
-+
-+/**
-+ * fl2000_drm_suspend() - stop the display for system sleep
-+ * @fdev: the DRM device
-+ *
-+ * Called once for the device, before any of its interfaces is suspended. The USB core goes on with
-+ * the sleep even if this fails, so the stream is stopped anyway, and fl2000_drm_resume() sets the
-+ * chips up again in any case.
-+ *
-+ * Return: 0 on success, a negative error code otherwise
-+ */
-+int fl2000_drm_suspend(struct fl2000_device *fdev)
-+{
-+	int ret;
-+
-+	/* No hotplug events while going to sleep */
-+	fl2000_intr_suspend(fdev->intr);
-+
-+	/* Saves the state, turns the outputs off and stops the stream */
-+	ret = drm_mode_config_helper_suspend(&fdev->drm);
-+	if (ret) {
-+		drm_err(&fdev->drm, "Cannot save the display state (%d)\n", ret);
-+		/* The helper polls again, as if the sleep were called off: it is not */
-+		drm_kms_helper_poll_disable(&fdev->drm);
-+		fl2000_stream_disable(fdev->stream);
-+	}
-+
-+	return ret;
-+}
-+
-+/* The outputs are on, but the chips lost the mode: set it again */
-+static int fl2000_drm_reset_crtc(struct fl2000_device *fdev)
-+{
-+	struct drm_device *drm = &fdev->drm;
-+	struct drm_modeset_acquire_ctx ctx;
-+	int ret;
-+
-+	DRM_MODESET_LOCK_ALL_BEGIN(drm, ctx, 0, ret);
-+	ret = drm_atomic_helper_reset_crtc(&fdev->crtc, &ctx);
-+	DRM_MODESET_LOCK_ALL_END(drm, ctx, ret);
-+
-+	return ret;
-+}
-+
-+/**
-+ * fl2000_drm_resume() - bring the display back after system sleep
-+ * @fdev: the DRM device
-+ *
-+ * Called once for the device, when all of it is awake again, also after a reset-resume. The chips
-+ * may have lost power: they are set up as at bind time before the saved state is restored.
-+ *
-+ * Return: 0 on success, a negative error code otherwise
-+ */
-+int fl2000_drm_resume(struct fl2000_device *fdev)
-+{
-+	struct regmap *regmap = fdev->regmap;
-+	int ret, err;
-+
-+	/* First, as the IT66121 is reached through the FL2000 I2C engine */
-+	fl2000_regmap_drop_cache(regmap);
-+
-+	ret = it66121_resume(fdev->bridge);
-+	if (ret)
-+		drm_err(&fdev->drm, "Cannot set the HDMI transmitter up after sleep (%d)\n", ret);
-+
-+	/* The same order as in fl2000_drm_create() */
-+	err = fl2000_chip_setup(fdev);
-+	if (err) {
-+		drm_err(&fdev->drm, "Cannot set the chip up after sleep (%d)\n", err);
-+		ret = ret ?: err;
-+	}
-+
-+	/*
-+	 * Whatever failed above: the state saved at suspend is restored, and released with it, and
-+	 * the interrupts start again, or the next suspend would find both as they are now.
-+	 */
-+	if (fdev->drm.mode_config.suspend_state) {
-+		err = drm_mode_config_helper_resume(&fdev->drm);
-+		if (err)
-+			drm_err(&fdev->drm, "Cannot restore the display after sleep (%d)\n", err);
-+	} else {
-+		/* Saving it failed (see fl2000_drm_suspend()) */
-+		drm_kms_helper_poll_enable(&fdev->drm);
-+		err = fl2000_drm_reset_crtc(fdev);
-+		if (err)
-+			drm_err(&fdev->drm, "Cannot set the mode again after sleep (%d)\n", err);
-+	}
-+	ret = ret ?: err;
-+
-+	/* Without interrupts the connectors are still polled */
-+	fl2000_intr_start(fdev->intr);
-+
-+	drm_kms_helper_hotplug_event(&fdev->drm);
-+
-+	return ret;
-+}
-+
-+static void fl2000_stream_release(struct drm_device *drm, void *res)
-+{
-+	fl2000_stream_destroy(res);
-+}
-+
-+/**
-+ * fl2000_drm_create() - set up and register the DRM device
-+ * @interface: USB interface the device belongs to
-+ * @regmap: FL2000 registers
-+ * @adapter: FL2000 I2C adapter
-+ * @bridge: IT66121 bridge
-+ *
-+ * Return: the DRM device, or an ERR_PTR() on failure
-+ */
-+struct fl2000_device *fl2000_drm_create(struct usb_interface *interface, struct regmap *regmap,
-+					struct i2c_adapter *adapter, struct drm_bridge *bridge)
-+{
-+	int ret = 0;
-+	struct usb_device *usb_dev = interface_to_usbdev(interface);
-+	struct fl2000_device *fdev;
-+	struct drm_device *drm;
-+	struct device *dma_dev;
-+	struct drm_mode_config *mode_config;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_connector *connector;
-+
-+	dev_dbg(&interface->dev, "Creating the FL2000 DRM device\n");
-+
-+	fdev = devm_drm_dev_alloc(&interface->dev, &fl2000_drm_driver, struct fl2000_device, drm);
-+	if (IS_ERR(fdev)) {
-+		dev_err(&interface->dev, "Cannot allocate DRM structure (%pe)\n", fdev);
-+		return fdev;
-+	}
-+	drm = &fdev->drm;
-+	fdev->usb_dev = usb_dev;
-+	fdev->regmap = regmap;
-+	fdev->adapter = adapter;
-+	fdev->bridge = bridge;
-+
-+	/* A USB device cannot DMA by itself: dma-buf imports go through its host controller */
-+	dma_dev = usb_intf_get_dma_device(interface);
-+	if (dma_dev) {
-+		drm_dev_set_dma_dev(drm, dma_dev);
-+		put_device(dma_dev);
-+	} else {
-+		drm_warn(drm, "No DMA device: framebuffers from another GPU cannot be used\n");
-+	}
-+
-+	ret = drmm_mode_config_init(drm);
-+	if (ret) {
-+		drm_err(drm, "Cannot initialize DRM mode (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+
-+	mode_config = &drm->mode_config;
-+	mode_config->funcs = &fl2000_mode_config_funcs;
-+	mode_config->max_width = FL2000_MAX_WIDTH;
-+	mode_config->max_height = FL2000_MAX_HEIGHT;
-+
-+	ret = drm_universal_plane_init(drm, &fdev->plane, 0, &fl2000_plane_funcs,
-+				       fl2000_pixel_formats, ARRAY_SIZE(fl2000_pixel_formats),
-+				       fl2000_plane_format_modifiers, DRM_PLANE_TYPE_PRIMARY, NULL);
-+	if (ret) {
-+		drm_err(drm, "Cannot initialize plane (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+	drm_plane_helper_add(&fdev->plane, &fl2000_plane_helper_funcs);
-+
-+	/*
-+	 * Enable the damage-clips property the update path relies on
-+	 * (drm_atomic_helper_damage_merged()).
-+	 */
-+	drm_plane_enable_fb_damage_clips(&fdev->plane);
-+
-+	ret = drmm_crtc_init_with_planes(drm, &fdev->crtc, &fdev->plane, NULL,
-+					 &fl2000_crtc_funcs, NULL);
-+	if (ret) {
-+		drm_err(drm, "Cannot initialize CRTC (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+	drm_crtc_helper_add(&fdev->crtc, &fl2000_crtc_helper_funcs);
-+	fdev->plane.possible_crtcs = drm_crtc_mask(&fdev->crtc);
-+
-+	/* The FL2000 is programmed from the CRTC; the IT66121 bridge hangs off this encoder */
-+	ret = drmm_encoder_init(drm, &fdev->encoder, NULL, DRM_MODE_ENCODER_NONE, NULL);
-+	if (ret) {
-+		drm_err(drm, "Cannot initialize encoder (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+	fdev->encoder.possible_crtcs = drm_crtc_mask(&fdev->crtc);
-+	drm_encoder_helper_add(&fdev->encoder, &fl2000_hdmi_encoder_helper_funcs);
-+
-+	/* Start streaming interface */
-+	fdev->stream = fl2000_stream_create(usb_dev);
-+	if (IS_ERR(fdev->stream)) {
-+		ret = PTR_ERR(fdev->stream);
-+		drm_err(drm, "Cannot create stream (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+
-+	ret = drmm_add_action_or_reset(drm, fl2000_stream_release, fdev->stream);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	fdev->intr = fl2000_intr_create(usb_dev, regmap, drm);
-+	if (IS_ERR(fdev->intr)) {
-+		ret = PTR_ERR(fdev->intr);
-+		drm_err(drm, "Cannot set up interrupts (%d)\n", ret);
-+		return ERR_PTR(ret);
-+	}
-+
-+	/* The display driver makes the connector, from what the bridge reports */
-+	ret = drm_bridge_attach(&fdev->encoder, bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	if (ret) {
-+		drm_err(drm, "Cannot attach bridge (%d)\n", ret);
-+		goto err_destroy_intr;
-+	}
-+
-+	/*
-+	 * The HDMI connector is the generic one of the bridge chain: the IT66121 attached without
-+	 * a connector of its own and reports the hot plug line and the EDID.
-+	 */
-+	connector = drm_bridge_connector_init(drm, &fdev->encoder);
-+	if (IS_ERR(connector)) {
-+		ret = PTR_ERR(connector);
-+		drm_err(drm, "Cannot initialize HDMI connector (%d)\n", ret);
-+		goto err_destroy_intr;
-+	}
-+
-+	/* The VGA output looks at the bridge the HDMI encoder has by now */
-+	ret = fl2000_vga_init(drm, &fdev->vga, &fdev->crtc, &fdev->encoder, adapter,
-+			      fdev->intr);
-+	if (ret) {
-+		drm_err(drm, "Cannot initialize VGA output (%d)\n", ret);
-+		goto err_destroy_intr;
-+	}
-+
-+	drm_mode_config_reset(drm);
-+
-+	ret = fl2000_chip_setup(fdev);
-+	if (ret) {
-+		drm_err(drm, "Cannot set the chip up (%d)\n", ret);
-+		goto err_destroy_intr;
-+	}
-+
-+	/*
-+	 * Probe the connector before userspace can see the device. A compositor
-+	 * that finds a new GPU reads the cached connector state without probing
-+	 * it, and does not look again when the hotplug event follows; with an
-+	 * unprobed connector it never enables the output until something else
-+	 * makes it reload.
-+	 */
-+	mutex_lock(&drm->mode_config.mutex);
-+	drm_connector_list_iter_begin(drm, &conn_iter);
-+	drm_for_each_connector_iter(connector, &conn_iter)
-+		drm_helper_probe_single_connector_modes(connector, FL2000_MAX_WIDTH,
-+							FL2000_MAX_HEIGHT);
-+	drm_connector_list_iter_end(&conn_iter);
-+	mutex_unlock(&drm->mode_config.mutex);
-+
-+	/*
-+	 * Polls both connectors: events can be missed, and HDMI has no hot plug of its own. Before
-+	 * registering, as a connector probe from userspace may enable it too.
-+	 */
-+	drm_kms_helper_poll_init(drm);
-+
-+	ret = drm_dev_register(drm, 0);
-+	if (ret) {
-+		drm_err(drm, "Cannot register DRM device (%d)\n", ret);
-+		goto err_poll_fini;
-+	}
-+
-+	/* Without interrupts the connectors are still polled */
-+	fl2000_intr_start(fdev->intr);
-+
-+	/*
-+	 * fbdev emulation, so the console can use the display. Last, because it
-+	 * may set a mode right away and the reset above would undo it. RGB565 on
-+	 * high speed, where XRGB8888 does not fit even at 640x480.
-+	 */
-+	if (usb_dev->speed == USB_SPEED_HIGH)
-+		drm_client_setup_with_fourcc(drm, DRM_FORMAT_RGB565);
-+	else
-+		drm_client_setup(drm, NULL);
-+
-+	return fdev;
-+
-+err_poll_fini:
-+	drm_kms_helper_poll_fini(drm);
-+err_destroy_intr:
-+	fl2000_intr_destroy(fdev->intr);
-+
-+	return ERR_PTR(ret);
-+}
 diff --git a/drivers/gpu/drm/fl2000/fl2000_drv.c b/drivers/gpu/drm/fl2000/fl2000_drv.c
-index 4a798754c988..c7489ffb29d3 100644
+index 5e8e0eafbfac..4a798754c988 100644
 --- a/drivers/gpu/drm/fl2000/fl2000_drv.c
 +++ b/drivers/gpu/drm/fl2000/fl2000_drv.c
-@@ -35,6 +35,9 @@ struct fl2000_devs {
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "fl2000.h"
++#include "fl2000_it66121.h"
+ 
+ #define USB_VENDOR_FRESCO_LOGIC 0x1D5C
+ #define USB_PRODUCT_FL2000	0x2000
+@@ -33,6 +34,7 @@ MODULE_DEVICE_TABLE(usb, fl2000_id_table);
+ struct fl2000_devs {
  	struct regmap *regmap;
  	struct i2c_adapter *adapter;
- 	struct drm_bridge *bridge;
-+	struct fl2000_device *fdev;
-+	/* The display was stopped for system sleep and has not been restarted yet */
-+	bool suspended;
++	struct drm_bridge *bridge;
  };
  
  /* Interface 0 is what the driver is probing: claim the others */
-@@ -134,10 +137,20 @@ static int fl2000_probe(struct usb_interface *interface, const struct usb_device
- 	if (ret)
- 		goto err_destroy_bridge;
+@@ -103,6 +105,18 @@ static int fl2000_probe(struct usb_interface *interface, const struct usb_device
+ 		goto err_altsetting;
+ 	}
  
-+	devs->fdev = fl2000_drm_create(interface, devs->regmap, devs->adapter, devs->bridge);
-+	if (IS_ERR(devs->fdev)) {
-+		ret = PTR_ERR(devs->fdev);
-+		goto err_release_interfaces;
++	/*
++	 * Set the chip up before the I2C adapter exists, so that nothing uses the engine while it
++	 * is reset. The IT66121 is then looked for with it, ready as for reading the EDID.
++	 */
++	ret = fl2000_reset(devs->regmap);
++	if (!ret)
++		ret = fl2000_usb_magic(devs->regmap);
++	if (ret) {
++		dev_err(&interface->dev, "Cannot set the FL2000 up (%d)\n", ret);
++		goto err_altsetting;
 +	}
 +
+ 	devs->adapter = fl2000_i2c_init(interface, devs->regmap);
+ 	if (IS_ERR(devs->adapter)) {
+ 		ret = PTR_ERR(devs->adapter);
+@@ -110,14 +124,22 @@ static int fl2000_probe(struct usb_interface *interface, const struct usb_device
+ 		goto err_altsetting;
+ 	}
+ 
++	devs->bridge = it66121_create(devs->adapter);
++	if (IS_ERR(devs->bridge)) {
++		ret = PTR_ERR(devs->bridge);
++		goto err_altsetting;
++	}
++
+ 	ret = fl2000_claim_interfaces(usb_dev, devs);
+ 	if (ret)
+-		goto err_altsetting;
++		goto err_destroy_bridge;
+ 
  	usb_set_intfdata(interface, devs);
  
  	return 0;
  
-+err_release_interfaces:
-+	for (int i = FL2000_USBIF_AVCONTROL + 1; i < FL2000_USBIF_NUM; i++)
-+		usb_set_intfdata(usb_ifnum_to_if(usb_dev, i), NULL);
-+	fl2000_release_interfaces(usb_dev, interface);
- err_destroy_bridge:
- 	it66121_destroy(devs->bridge);
++err_destroy_bridge:
++	it66121_destroy(devs->bridge);
  err_altsetting:
-@@ -159,28 +172,46 @@ static void fl2000_disconnect(struct usb_interface *interface)
+ 	/* The USB core does not undo it when the probe fails */
+ 	usb_set_interface(usb_dev, FL2000_USBIF_AVCONTROL, 0);
+@@ -137,6 +159,8 @@ static void fl2000_disconnect(struct usb_interface *interface)
  	for (int i = 0; i < FL2000_USBIF_NUM; i++)
  		usb_set_intfdata(usb_ifnum_to_if(usb_dev, i), NULL);
  
-+	fl2000_drm_destroy(devs->fdev);
- 	it66121_destroy(devs->bridge);
- 
++	it66121_destroy(devs->bridge);
++
  	/* Last, as devs goes with interface 0, which may be one of these */
  	fl2000_release_interfaces(usb_dev, interface);
  }
- 
-+/*
-+ * System sleep. The USB core suspends the interfaces one by one, the last first, and resumes them
-+ * in order once the device is awake. The display is one thing for all three: stop it at the first
-+ * suspend, before any interface sleeps, and start it again at the first resume. The same callback
-+ * serves a reset-resume, after which the chips are set up from scratch.
-+ *
-+ * There are no .pre_reset and .post_reset: the suspend and resume helpers of DRM expect userspace
-+ * to be frozen, which it is not around a USB reset. Without them the USB core unbinds the driver
-+ * and binds it again, as for the other USB display drivers.
-+ */
- static int fl2000_suspend(struct usb_interface *interface, pm_message_t message)
- {
--	/*
--	 * Nothing to save yet. Providing the callback keeps the USB core from
--	 * unbinding the driver across system sleep.
--	 */
--	dev_dbg(&interface->dev, "suspend\n");
-+	struct fl2000_devs *devs = usb_get_intfdata(interface);
- 
--	return 0;
-+	if (!devs || devs->suspended)
-+		return 0;
-+
-+	/* Even if this fails: the USB core ignores the error during system sleep and goes on */
-+	devs->suspended = true;
-+
-+	return fl2000_drm_suspend(devs->fdev);
- }
- 
- static int fl2000_resume(struct usb_interface *interface)
- {
--	dev_dbg(&interface->dev, "resume\n");
-+	struct fl2000_devs *devs = usb_get_intfdata(interface);
- 
--	return 0;
-+	if (!devs || !devs->suspended)
-+		return 0;
-+
-+	devs->suspended = false;
-+
-+	return fl2000_drm_resume(devs->fdev);
- }
- 
- static struct usb_driver fl2000_driver = {
-@@ -189,6 +220,7 @@ static struct usb_driver fl2000_driver = {
- 	.disconnect = fl2000_disconnect,
- 	.suspend = fl2000_suspend,
- 	.resume = fl2000_resume,
-+	.reset_resume = fl2000_resume,
- 	.id_table = fl2000_id_table,
- 	.supports_autosuspend = false,
- 	.disable_hub_initiated_lpm = true,
-diff --git a/drivers/gpu/drm/fl2000/fl2000_interrupt.c b/drivers/gpu/drm/fl2000/fl2000_interrupt.c
+diff --git a/drivers/gpu/drm/fl2000/fl2000_it66121.c b/drivers/gpu/drm/fl2000/fl2000_it66121.c
 new file mode 100644
-index 000000000000..bb4fe8f8a40c
+index 000000000000..e6ba4934125a
 --- /dev/null
-+++ b/drivers/gpu/drm/fl2000/fl2000_interrupt.c
-@@ -0,0 +1,249 @@
++++ b/drivers/gpu/drm/fl2000/fl2000_it66121.c
+@@ -0,0 +1,1010 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * (C) Copyright 2017, Fresco Logic, Incorporated.
-+ * (C) Copyright 2018-2020, Artem Mygaiev
++ * (C) Copyright 2018-2019, Artem Mygaiev
 + */
++
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/hdmi.h>
++#include <linux/mutex.h>
++#include <linux/unaligned.h>
++
++#include <drm/drm_atomic.h>
++#include <drm/drm_atomic_state_helper.h>
++#include <drm/drm_bridge.h>
++#include <drm/drm_crtc.h>
++#include <drm/drm_edid.h>
++#include <drm/drm_print.h>
 +
 +#include "fl2000.h"
++#include "fl2000_it66121.h"
++#include "fl2000_it66121_regs.h"
 +
-+#define INTR_BUFSIZE 1
++#define VENDOR_ID      0x4954
++#define DEVICE_ID      0x0612
++#define REVISION_MASK  0xF000
++#define REVISION_SHIFT 12
 +
-+struct fl2000_intr {
-+	struct usb_device *usb_dev;
++/* TMDS clock range on a 24-bit input bus, as the ite-it66121 driver has it, kHz */
++#define IT66121_MIN_CLOCK 25000
++#define IT66121_MAX_CLOCK 148500
++
++/* How often, and how far apart, to look for the chip on the bus */
++#define IT66121_DETECT_TRIES	5
++#define IT66121_DETECT_DELAY_MS	50
++
++struct it66121_priv {
++	struct i2c_adapter *adapter;
++	struct i2c_client *client;
 +	struct regmap *regmap;
-+	struct drm_device *drm;
-+	struct urb *urb;
-+	u8 *buf;
-+	dma_addr_t transfer_dma;
-+	struct work_struct work;
-+	struct workqueue_struct *work_queue;
-+	/* Sink events read by anyone, not yet reported to userspace */
-+	atomic_t events;
++	struct drm_bridge bridge;
++
++	/*
++	 * Serialises the sequences of several registers (mode set, interrupt acknowledge, chip
++	 * set-up, DDC release) and ddc_held: they come from the commit worker, the connector probe
++	 * and the interrupt work, which share no DRM lock.
++	 */
++	struct mutex lock;
++
++	/* The chip was reset and its HDCP engine may be holding the DDC bus */
++	bool ddc_held;
++
++	struct regmap_field *irq_pending;
++	struct regmap_field *hpd;
++	struct regmap_field *clr_irq;
 +};
 +
-+#define FL2000_SINK_EVENTS (FL2000_VGA_STATUS_HDMI_EVENT | FL2000_VGA_STATUS_MONITOR_EVENT | \
-+			    FL2000_VGA_STATUS_EDID_EVENT)
++static const struct reg_field it66121_irq_pending_field = REG_FIELD(IT66121_SYS_STATUS, 7, 7);
++static const struct reg_field it66121_hpd_field = REG_FIELD(IT66121_SYS_STATUS, 6, 6);
++static const struct reg_field it66121_clr_irq_field = REG_FIELD(IT66121_SYS_STATUS, 0, 0);
++
++static const struct regmap_range_cfg it66121_regmap_banks[] = {
++	/*
++	 * Do not put common registers to any range, this will lead to skipping "bank" configuration
++	 * when accessing those at addresses 0x00-0x2F.
++	 */
++	{
++		.name = "Banks",
++		.range_min = IT66121_BANK_START,
++		.range_max = IT66121_BANK_END,
++		.selector_reg = IT66121_SYS_CONTROL,
++		.selector_mask = IT66121_SYS_BANK_MASK,
++		.selector_shift = 0,
++		.window_start = IT66121_BANK_START,
++		.window_len = IT66121_BANK_SIZE,
++	},
++};
++
++static bool it66121_reg_volatile(struct device *dev, unsigned int reg)
++{
++	return IT66121_REG_VOLATILE(reg);
++}
 +
 +/*
-+ * The event bits of the status register clear on read, and both the work below and the connector
-+ * detection read it: keep the events from every read until the work reports them.
++ * The banked window starts at 0x30, so 0x100-0x12F would land on bank 0 at addresses that do not
++ * fit in 8 bits: the common registers 0x00-0x2F are only reached at their own addresses.
 + */
-+static int fl2000_intr_read_status(struct fl2000_intr *intr, u32 *status)
++static bool it66121_reg_valid(struct device *dev, unsigned int reg)
++{
++	return reg < IT66121_BANK_SIZE || reg >= IT66121_BANK_SIZE + IT66121_BANK_START;
++}
++
++/*
++ * The transfers of regmap's I2C bus, which the adapter's quirks let through. Not that bus itself:
++ * it would put resources on the client, which no driver binds.
++ */
++static int it66121_reg_read(void *context, unsigned int reg, unsigned int *val)
++{
++	struct it66121_priv *priv = context;
++	int ret;
++
++	ret = i2c_smbus_read_byte_data(priv->client, reg);
++	if (ret < 0)
++		return ret;
++
++	*val = ret;
++
++	return 0;
++}
++
++static int it66121_reg_write(void *context, unsigned int reg, unsigned int val)
++{
++	struct it66121_priv *priv = context;
++
++	return i2c_smbus_write_byte_data(priv->client, reg, val);
++}
++
++static const struct regmap_config it66121_regmap_config = {
++	.name = "it66121",
++	.val_bits = 8, /* 8-bit register size */
++	.reg_bits = 8, /* 8-bit register address space */
++	.reg_stride = 1,
++	.max_register = 2 * IT66121_BANK_SIZE - 1, /* 2 banks of registers */
++
++	.cache_type = REGCACHE_MAPLE,
++
++	.readable_reg = it66121_reg_valid,
++	.writeable_reg = it66121_reg_valid,
++	.volatile_reg = it66121_reg_volatile,
++
++	.ranges = it66121_regmap_banks,
++	.num_ranges = ARRAY_SIZE(it66121_regmap_banks),
++
++	.reg_read = it66121_reg_read,
++	.reg_write = it66121_reg_write,
++};
++
++/*
++ * Poll sparsely: every status read is a transaction on the shared bus that
++ * competes with the DDC engine's own transfer.
++ */
++#define DDC_POLL_SLEEP_US   5000
++#define DDC_POLL_TIMEOUT_US 500000
++
++#define DDC_CMD_ABORT 0xF
++
++static int it66121_configure_input(struct it66121_priv *priv)
 +{
 +	int ret;
 +
-+	ret = fl2000_read_status(intr->regmap, status);
++	/*
++	 * This configures the bridge IC connection to the encoder IC, i.e. the
++	 * interface between IT66121 and FL2000. It is fixed by the board design,
++	 * so it is hardcoded:
++	 *   - input mode RGB
++	 *   - IO latch clock = TXCLK
++	 *   - CCIR656 disabled
++	 *   - embedded sync disabled
++	 *   - DDR mode disabled
++	 *   - 1 cycle input PCLK delay
++	 */
++	ret = regmap_write(priv->regmap, IT66121_INPUT_MODE,
++			   IT66121_INPUT_MODE_RGB | IT66121_INPUT_PCLKDELAY1);
 +	if (ret)
 +		return ret;
 +
-+	atomic_or(*status & FL2000_SINK_EVENTS, &intr->events);
++	/*
++	 * No color space conversion: the input is RGB and so is the output, so the
++	 * conversion matrix and blank levels are left untouched.
++	 */
++	ret = regmap_write(priv->regmap, IT66121_INPUT_COLOR_CONV, IT66121_INPUT_NO_CONV);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int it66121_configure_afe(struct it66121_priv *priv, int clock_khz)
++{
++	int ret;
++
++	ret = regmap_write(priv->regmap, IT66121_AFE_DRV_CONTROL, IT66121_AFE_RST);
++	if (ret)
++		return ret;
++
++	/* Values from the vendor reference driver, the bits are undocumented */
++	if (clock_khz > 80000) {
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_XP_CONTROL, 0x90, 0x80);
++		if (ret)
++			return ret;
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_IP_CONTROL_1, 0x89, 0x80);
++		if (ret)
++			return ret;
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_IP_CONTROL_3, 0x10, 0);
++		if (ret)
++			return ret;
++	} else {
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_XP_CONTROL, 0x90, 0x10);
++		if (ret)
++			return ret;
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_IP_CONTROL_1, 0x89, 0x09);
++		if (ret)
++			return ret;
++		ret = regmap_write_bits(priv->regmap, IT66121_AFE_IP_CONTROL_3, 0x10, 0x10);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++/* After the software resets are released, as the ITE reference driver does */
++static int it66121_fire_afe(struct it66121_priv *priv)
++{
++	return regmap_write(priv->regmap, IT66121_AFE_DRV_CONTROL, 0);
++}
++
++/* DDC status bits: done (7), active (6), noack/wait bus/arbitration lose (5:3) */
++#define DDC_STATUS_TX_DONE BIT(7)
++
++static int it66121_wait_ddc_ready(struct it66121_priv *priv)
++{
++	unsigned int val = 0;
++	int ret;
++
++	/*
++	 * Wait for completion only. On this hardware the FL2000 I2C master and
++	 * the IT66121 DDC master share the physical bus, so 'wait bus' and
++	 * 'arbitration lose' flags are live/latched transients of the engine
++	 * retrying on a contended bus, not terminal errors - the only reliable
++	 * terminal signal is TX_DONE (or the timeout).
++	 */
++	ret = regmap_read_poll_timeout(priv->regmap, IT66121_DDC_STATUS, val,
++				       val & DDC_STATUS_TX_DONE, DDC_POLL_SLEEP_US,
++				       DDC_POLL_TIMEOUT_US);
++	if (ret)
++		dev_dbg(&priv->client->dev, "DDC not done (%d), status 0x%02X\n", ret, val);
++
++	return ret;
++}
++
++/*
++ * The HDCP engine shares the DDC master and holds the bus after chip reset (DDC status reports
++ * 'wait bus' + 'arbitration lose', 0x1A), and that bus is the one the monitor's DDC is on. Follow
++ * the ITE reference sequence, as the ite-it66121 driver does: clear HDCP CP_DESIRE, reset the HDCP
++ * engine and re-select the host as DDC master before issuing the abort command.
++ */
++static int it66121_release_ddc(struct it66121_priv *priv)
++{
++	int ret;
++
++	ret = regmap_write_bits(priv->regmap, IT66121_HDCP_CONTROL, IT66121_HDCP_CP_DESIRE, 0);
++	if (ret)
++		return ret;
++
++	ret = regmap_write_bits(priv->regmap, IT66121_SW_RST, IT66121_SW_HDCP_RST,
++				IT66121_SW_HDCP_RST);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(priv->regmap, IT66121_DDC_CONTROL,
++			   IT66121_DDC_MASTER_DDC | IT66121_DDC_MASTER_HOST);
++	if (ret)
++		return ret;
++
++	/* The ITE reference driver issues the abort command twice */
++	for (int i = 0; i < 2; i++) {
++		ret = regmap_write(priv->regmap, IT66121_DDC_COMMAND, DDC_CMD_ABORT);
++		if (ret)
++			return ret;
++
++		ret = it66121_wait_ddc_ready(priv);
++		if (ret)
++			return ret;
++	}
 +
 +	return 0;
 +}
 +
 +/**
-+ * fl2000_intr_monitor_connected() - does the FL2000 sense a monitor on its monitor input
-+ * @intr: interrupt context
++ * it66121_hpd_connected() - live state of the HDMI hot plug detect line
++ * @bridge: the IT66121 bridge
 + *
-+ * The chip powers the DAC and the PLL only while this is the case. On the boards with both
-+ * outputs the input follows whichever monitor is connected, so it does not tell VGA from HDMI.
-+ * While HDMI is being driven the sense is forced on and tells nothing: that counts as not sensing,
-+ * or an HDMI monitor going away would look like a VGA one showing up, until the CRTC is disabled.
-+ *
-+ * Return: 1 if a monitor is sensed, 0 if not, a negative error code if the status cannot be read
++ * Return: 1 if an HDMI monitor is connected, 0 if not, a negative error code if the line cannot
++ * be read
 + */
-+int fl2000_intr_monitor_connected(struct fl2000_intr *intr)
++int it66121_hpd_connected(struct drm_bridge *bridge)
 +{
-+	bool forced;
-+	u32 status;
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++	unsigned int val;
++	int idx, ret;
++
++	if (!drm_bridge_enter(bridge, &idx))
++		return -ENODEV;
++
++	ret = regmap_field_read(priv->hpd, &val);
++	/*
++	 * Before leaving the guard: the client goes with the USB device. Not bridge->dev: the
++	 * chip, not the DRM device, failed to answer.
++	 */
++	if (ret)
++		dev_err_ratelimited(&priv->client->dev, "Cannot get monitor status (%d)\n", ret);
++	drm_bridge_exit(idx);
++	if (ret)
++		return ret;
++
++	return !!val;
++}
++
++static int it66121_ack_interrupts_locked(struct it66121_priv *priv)
++{
++	unsigned int val;
 +	int ret;
 +
-+	/*
-+	 * Before and after the read: the HDMI encoder may set or clear the force meanwhile, from a
-+	 * commit that takes no lock this path holds, and a forced sense read just before it is
-+	 * cleared would be a phantom VGA monitor.
-+	 */
-+	forced = fl2000_force_connect_active(intr->regmap);
++	ret = regmap_field_read(priv->irq_pending, &val);
++	if (ret || !val)
++		return ret;
 +
-+	ret = fl2000_intr_read_status(intr, &status);
++	ret = regmap_read(priv->regmap, IT66121_INT_STATUS_1, &val);
++	if (ret)
++		return ret;
++
++	/* The only two sources with the same bit in both registers, and the only ones handled */
++	val &= IT66121_INT_STATUS_1_HPD | IT66121_INT_STATUS_1_RX_SENSE;
++	if (val) {
++		ret = regmap_write(priv->regmap, IT66121_INT_CLEAR_1, val);
++		if (ret)
++			return ret;
++	}
++
++	/* Forced: when the bit happens to read as set, a plain update would not write it */
++	ret = regmap_field_force_write(priv->clr_irq, 1);
 +	if (ret)
 +		return ret;
 +
 +	/*
-+	 * The read took the events with it: have them reported, and the IT66121 acknowledged,
-+	 * which the interrupt endpoint may never ask for now. Before fl2000_intr_start() the work
-+	 * is disabled and this does nothing; the events wait for it.
++	 * Then back to 0, as the ITE reference driver does. A byte write on this bus writes the
++	 * whole dword back, and 0x0C (clear), 0x0E (clr_irq) and 0x0F (bank select) share one:
++	 * left set, every bank switch would clear interrupts again, and maybe new ones.
 +	 */
-+	if (status & FL2000_SINK_EVENTS)
-+		queue_work(intr->work_queue, &intr->work);
-+
-+	if (forced || fl2000_force_connect_active(intr->regmap))
-+		return 0;
-+
-+	return !!(status & FL2000_VGA_STATUS_MONITOR_STATUS);
-+}
-+
-+static void fl2000_intr_work(struct work_struct *work)
-+{
-+	u32 status, events;
-+	struct fl2000_intr *intr = container_of(work, struct fl2000_intr, work);
-+
-+	if (fl2000_intr_read_status(intr, &status))
-+		return;
-+
-+	events = atomic_xchg(&intr->events, 0);
-+	if (events)
-+		fl2000_drm_hotplug(intr->drm, events);
-+}
-+
-+static void fl2000_intr_completion(struct urb *urb)
-+{
-+	int ret;
-+	struct usb_device *usb_dev = urb->dev;
-+	struct fl2000_intr *intr = urb->context;
-+
-+	ret = fl2000_urb_status(usb_dev, urb->status);
-+	if (ret) {
-+		/* Killed on purpose (suspend, unplug) is no reason to complain */
-+		if (ret != -ENOENT && ret != -ECONNRESET && ret != -ESHUTDOWN)
-+			dev_err(&usb_dev->dev, "Stopping interrupts\n");
-+		return;
++	if (val) {
++		ret = regmap_write(priv->regmap, IT66121_INT_CLEAR_1, 0);
++		if (ret)
++			return ret;
 +	}
 +
-+	/* Processing reads registers over USB, which sleeps: defer it to a work item */
-+	queue_work(intr->work_queue, &intr->work);
-+
-+	/* Restart urb. It may be getting poisoned, or the device may have just gone. */
-+	ret = usb_submit_urb(urb, GFP_ATOMIC);
-+	if (ret && ret != -EPERM && ret != -ENODEV)
-+		dev_err(&usb_dev->dev, "URB submission failed (%d)\n", ret);
++	return regmap_field_force_write(priv->clr_irq, 0);
 +}
 +
 +/**
-+ * fl2000_intr_create() - interrupt processing context creation
-+ * @usb_dev: FL2000 USB device
-+ * @regmap: FL2000 registers
-+ * @drm: DRM device that receives the hotplug events
++ * it66121_ack_interrupts() - acknowledge what is pending in the IT66121
++ * @bridge: the IT66121 bridge
 + *
-+ * Called when the DRM device is set up. fl2000_intr_start() starts polling the interrupt endpoint.
++ * Its interrupt line is routed to the FL2000, which reports it on its own interrupt endpoint (see
++ * fl2000_interrupt.c): called from there, and hotplug is handled by probing the connector. The
++ * interrupt sources themselves are not decoded here. An interrupt left pending would keep the line
++ * from changing again.
 + *
-+ * Return: interrupt context, or an ERR_PTR() on failure
++ * Return: 0 on success, a negative error code otherwise
 + */
-+struct fl2000_intr *fl2000_intr_create(struct usb_device *usb_dev, struct regmap *regmap,
-+				       struct drm_device *drm)
++int it66121_ack_interrupts(struct drm_bridge *bridge)
 +{
-+	int ret;
-+	struct fl2000_intr *intr;
-+	struct usb_endpoint_descriptor *desc;
-+	struct usb_interface *interface = usb_ifnum_to_if(usb_dev, FL2000_USBIF_INTERRUPT);
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
 +
-+	/*
-+	 * There's only one altsetting (#0) and one endpoint (#3) in the interrupt interface (#2)
-+	 * but let's try and "find" it anyway.
-+	 */
-+	ret = usb_find_int_in_endpoint(interface->cur_altsetting, &desc);
-+	if (ret) {
-+		dev_err(&usb_dev->dev, "Cannot find interrupt endpoint\n");
-+		return ERR_PTR(ret);
-+	}
++	guard(mutex)(&priv->lock);
 +
-+	intr = kzalloc_obj(*intr);
-+	if (!intr)
-+		return ERR_PTR(-ENOMEM);
-+
-+	intr->usb_dev = usb_dev;
-+	intr->regmap = regmap;
-+	intr->drm = drm;
-+	INIT_WORK(&intr->work, &fl2000_intr_work);
-+	/* No hotplug event before the device is registered: fl2000_intr_start() enables it */
-+	disable_work(&intr->work);
-+	atomic_set(&intr->events, 0);
-+
-+	ret = -ENOMEM;
-+	intr->urb = usb_alloc_urb(0, GFP_KERNEL);
-+	if (!intr->urb)
-+		goto err_destroy;
-+
-+	intr->buf = usb_alloc_coherent(usb_dev, INTR_BUFSIZE, GFP_KERNEL, &intr->transfer_dma);
-+	if (!intr->buf)
-+		goto err_destroy;
-+
-+	intr->work_queue = alloc_ordered_workqueue("fl2000_interrupt", 0);
-+	if (!intr->work_queue)
-+		goto err_destroy;
-+
-+	/* Interrupt URB configuration is static, including allocated buffer */
-+	usb_fill_int_urb(intr->urb, usb_dev, usb_rcvintpipe(usb_dev, usb_endpoint_num(desc)),
-+			 intr->buf, INTR_BUFSIZE, fl2000_intr_completion, intr, desc->bInterval);
-+	intr->urb->transfer_dma = intr->transfer_dma;
-+	intr->urb->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
-+
-+	return intr;
-+
-+err_destroy:
-+	fl2000_intr_destroy(intr);
-+
-+	return ERR_PTR(ret);
++	return it66121_ack_interrupts_locked(priv);
 +}
 +
-+/**
-+ * fl2000_intr_quiesce() - stop reporting hotplug events
-+ * @intr: interrupt context
-+ *
-+ * Called before the DRM device is unplugged: an event raised after that would
-+ * announce a change on a node that was just removed, and probing the connector
-+ * would talk to hardware that is already gone.
++/*
++ * The EDID is read with the FL2000's own I2C engine. On the Fresco reference designs the monitor's
++ * DDC lines hang off the FL2000 I2C bus and the vendor driver reads the EDID at address 0x50 this
++ * way. The IT66121's own EDID command cannot be used: it never completes on these boards, and
++ * could not work behind this I2C engine anyway, which transfers aligned dwords: every read of the
++ * DDC status register (0x16) also reads, and so pops, the DDC FIFO (0x17).
 + */
-+void fl2000_intr_quiesce(struct fl2000_intr *intr)
++static int it66121_get_edid_block(void *context, u8 *buf, unsigned int block, size_t len)
 +{
-+	usb_poison_urb(intr->urb);
-+	disable_work_sync(&intr->work);
-+}
-+
-+/**
-+ * fl2000_intr_suspend() - stop polling the interrupt endpoint for system sleep
-+ * @intr: interrupt context
-+ *
-+ * Unlike fl2000_intr_quiesce(), the URB can be submitted again by fl2000_intr_start().
-+ */
-+void fl2000_intr_suspend(struct fl2000_intr *intr)
-+{
-+	usb_kill_urb(intr->urb);
-+	disable_work_sync(&intr->work);
-+}
-+
-+/**
-+ * fl2000_intr_start() - poll the interrupt endpoint
-+ * @intr: interrupt context
-+ *
-+ * When the display is ready to hear about monitors: its hotplug events must find the DRM device
-+ * registered, and after system sleep the pipeline restored.
-+ *
-+ * Return: 0 on success, the URB submission error otherwise
-+ */
-+int fl2000_intr_start(struct fl2000_intr *intr)
-+{
++	struct it66121_priv *priv = context;
 +	int ret;
 +
-+	enable_work(&intr->work);
-+
-+	ret = usb_submit_urb(intr->urb, GFP_KERNEL);
++	ret = fl2000_ddc_read_block(priv->adapter, buf, block, len);
 +	if (ret)
-+		dev_err(&intr->usb_dev->dev, "URB submission failed (%d)\n", ret);
-+
-+	/* Report what reads of the status took in the meantime */
-+	queue_work(intr->work_queue, &intr->work);
++		dev_dbg(&priv->client->dev, "EDID block %u read failed (%d)\n", block, ret);
 +
 +	return ret;
 +}
 +
-+void fl2000_intr_destroy(struct fl2000_intr *intr)
++static enum drm_connector_status it66121_bridge_detect(struct drm_bridge *bridge,
++						       struct drm_connector *connector)
 +{
-+	usb_poison_urb(intr->urb);
-+	cancel_work_sync(&intr->work);
-+	if (intr->work_queue)
-+		destroy_workqueue(intr->work_queue);
-+	usb_free_coherent(intr->usb_dev, INTR_BUFSIZE, intr->buf, intr->transfer_dma);
-+	usb_free_urb(intr->urb);
-+	kfree(intr);
-+}
-diff --git a/drivers/gpu/drm/fl2000/fl2000_vga.c b/drivers/gpu/drm/fl2000/fl2000_vga.c
-new file mode 100644
-index 000000000000..6f27972ea47f
---- /dev/null
-+++ b/drivers/gpu/drm/fl2000/fl2000_vga.c
-@@ -0,0 +1,231 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * VGA output of the FL2000: the analog DAC of the chip, on an encoder and a connector of its own
-+ * next to the HDMI ones. All of them share the one CRTC, so a compositor can use either output
-+ * alone, and a dual-output adapter can show the same frame on both ("clone mode").
-+ */
++	int ret = it66121_hpd_connected(bridge);
 +
-+#include <drm/drm_atomic_state_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_edid.h>
-+#include <drm/drm_managed.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_modeset_helper_vtables.h>
-+#include <drm/drm_print.h>
-+#include <drm/drm_probe_helper.h>
++	if (ret > 0)
++		return connector_status_connected;
 +
-+#include "fl2000.h"
-+#include "fl2000_it66121.h"
-+
-+/*
-+ * Highest pixel clock offered on VGA, kHz. The DAC has no documented limit; 1920x1080 at 60 Hz is
-+ * what the vendor advertises for it.
-+ */
-+#define FL2000_VGA_MAX_CLOCK 165000
-+
-+/* Offered as the preferred mode when there is no EDID: any VGA monitor takes it */
-+#define FL2000_VGA_FALLBACK_WIDTH  1024
-+#define FL2000_VGA_FALLBACK_HEIGHT 768
-+
-+/* Largest mode listed from the standard timings when there is no EDID */
-+#define FL2000_VGA_NOEDID_WIDTH	 1920
-+#define FL2000_VGA_NOEDID_HEIGHT 1200
-+
-+static inline struct fl2000_vga *to_fl2000_vga(struct drm_connector *connector)
-+{
-+	return container_of(connector, struct fl2000_vga, connector);
-+}
-+
-+static int fl2000_vga_read_block(void *context, u8 *buf, unsigned int block, size_t len)
-+{
-+	struct fl2000_vga *vga = context;
-+
-+	return fl2000_ddc_read_block(vga->adapter, buf, block, len);
-+}
-+
-+/*
-+ * The chip has one monitor sense input, and on the adapters with both outputs it follows whichever
-+ * monitor is plugged in. The HDMI transmitter has a hot plug line of its own, so a sensed monitor
-+ * with no HDMI sink behind it is a VGA one. With both connected the HDMI sink wins and the VGA
-+ * output reports nothing: it can still be forced on (video=VGA-1:e) to mirror the picture.
-+ */
-+static enum drm_connector_status fl2000_vga_sense(struct fl2000_vga *vga)
-+{
-+	int ret = fl2000_intr_monitor_connected(vga->intr);
++	/* Gone with the USB device */
++	if (ret == -ENODEV)
++		return connector_status_disconnected;
 +
 +	if (ret < 0)
 +		return connector_status_unknown;
-+	if (!ret)
-+		return connector_status_disconnected;
 +
-+	if (vga->hdmi_bridge) {
-+		/*
-+		 * Not knowing whether there is an HDMI sink is not the same as there being none:
-+		 * two connected outputs on the one CRTC can leave a compositor with neither.
-+		 */
-+		ret = it66121_hpd_connected(vga->hdmi_bridge);
-+		if (ret < 0)
-+			return connector_status_unknown;
-+		if (ret)
-+			return connector_status_disconnected;
-+	}
-+
-+	return connector_status_connected;
++	return connector_status_disconnected;
 +}
 +
-+static int fl2000_vga_detect_ctx(struct drm_connector *connector,
-+				 struct drm_modeset_acquire_ctx *ctx, bool force)
++/**
++ * it66121_free_ddc() - make the IT66121 let go of the DDC bus
++ * @bridge: the IT66121 bridge
++ *
++ * For an EDID read on the shared bus by another output. A no-op once it has been done since the
++ * last reset of the chip.
++ */
++void it66121_free_ddc(struct drm_bridge *bridge)
 +{
-+	struct fl2000_vga *vga = to_fl2000_vga(connector);
-+	enum drm_connector_status status;
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
 +	int idx;
 +
-+	if (!drm_dev_enter(connector->dev, &idx))
-+		return connector_status_disconnected;
++	if (!drm_bridge_enter(bridge, &idx))
++		return;
 +
-+	status = fl2000_vga_sense(vga);
-+	if (status == connector_status_unknown)
-+		/* An unreadable status says nothing: keep what userspace was told */
-+		status = connector->status;
-+
-+	drm_dev_exit(idx);
-+
-+	return status;
-+}
-+
-+/* The EDID is read through the FL2000 I2C engine */
-+static int fl2000_vga_get_modes(struct drm_connector *connector)
-+{
-+	struct fl2000_vga *vga = to_fl2000_vga(connector);
-+	const struct drm_edid *drm_edid;
-+	int count = 0, idx;
-+
-+	if (!drm_dev_enter(connector->dev, &idx))
-+		return 0;
-+
-+	/* The DDC bus is shared, and after a reset the IT66121 holds it */
-+	if (vga->hdmi_bridge)
-+		it66121_free_ddc(vga->hdmi_bridge);
-+
-+	drm_edid = drm_edid_read_custom(connector, fl2000_vga_read_block, vga);
-+	drm_edid_connector_update(connector, drm_edid);
-+	if (drm_edid)
-+		count = drm_edid_connector_add_modes(connector);
-+	drm_edid_free(drm_edid);
-+
-+	if (!count) {
-+		/*
-+		 * No EDID, or nothing usable in it: offer the standard timings and let 1024x768
-+		 * be the default. Another mode can be chosen from the desktop, or forced on the
-+		 * kernel command line (video=VGA-1:1366x768@60e), and an EDID file can replace
-+		 * the missing one (drm.edid_firmware=VGA-1:edid/monitor.bin).
-+		 */
-+		count = drm_add_modes_noedid(connector, FL2000_VGA_NOEDID_WIDTH,
-+					     FL2000_VGA_NOEDID_HEIGHT);
-+		drm_set_preferred_mode(connector, FL2000_VGA_FALLBACK_WIDTH,
-+				       FL2000_VGA_FALLBACK_HEIGHT);
++	scoped_guard(mutex, &priv->lock) {
++		if (priv->ddc_held && !it66121_release_ddc(priv))
++			priv->ddc_held = false;
 +	}
 +
-+	drm_dev_exit(idx);
-+
-+	return count;
++	drm_bridge_exit(idx);
 +}
 +
-+static const struct drm_connector_helper_funcs fl2000_vga_connector_helper_funcs = {
-+	.get_modes = fl2000_vga_get_modes,
-+	.detect_ctx = fl2000_vga_detect_ctx,
++static const struct drm_edid *it66121_bridge_edid_read(struct drm_bridge *bridge,
++						       struct drm_connector *connector)
++{
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++	const struct drm_edid *drm_edid;
++	int idx, ret = 0;
++
++	if (!drm_bridge_enter(bridge, &idx))
++		return NULL;
++
++	mutex_lock(&priv->lock);
++
++	if (priv->ddc_held) {
++		/* Not fatal: the read tells whether the bus is free */
++		ret = it66121_release_ddc(priv);
++		if (ret)
++			dev_dbg(&priv->client->dev, "Cannot release the DDC bus (%d)\n", ret);
++	}
++
++	drm_edid = drm_edid_read_custom(connector, it66121_get_edid_block, priv);
++	if (!drm_edid)
++		dev_warn(&priv->client->dev, "EDID read failed, using fallback modes\n");
++
++	/* Try again at the next probe if neither the release nor the read worked */
++	if (!ret || drm_edid)
++		priv->ddc_held = false;
++
++	mutex_unlock(&priv->lock);
++
++	drm_bridge_exit(idx);
++
++	return drm_edid;
++}
++
++struct it66121_bits {
++	u16 reg;
++	u8 mask;
++	u8 val;
 +};
 +
-+static const struct drm_connector_funcs fl2000_vga_connector_funcs = {
-+	.fill_modes = drm_helper_probe_single_connector_modes,
-+	.atomic_create_state = drm_atomic_helper_connector_create_state,
-+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
++/* Between the two resets of it66121_init_chip(), from the IT66121 manual and the vendor driver */
++static const struct it66121_bits it66121_init_seq[] = {
++	/* Power up GRCLK & power down IACLK, TxCLK, CRCLK */
++	{ IT66121_SYS_CONTROL, GENMASK(6, 3), GENMASK(5, 3) },
++	/* Continue according to IT66121 manual */
++	{ IT66121_INT_CONTROL, BIT(0), 0 },
++	{ IT66121_AFE_DRV_CONTROL, BIT(5), 0 },
++	{ IT66121_AFE_XP_CONTROL, BIT(2) | BIT(6), 0 },
++	{ IT66121_AFE_IP_CONTROL_1, BIT(6), 0 },
++	{ IT66121_AFE_DRV_CONTROL, BIT(4), 0 },
++	{ IT66121_AFE_XP_CONTROL, BIT(3), BIT(3) },
++	{ IT66121_AFE_IP_CONTROL_1, BIT(2), BIT(2) },
++	/* Extra AFE steps from the vendor driver. The register is XP_TEST, values undisclosed */
++	{ IT66121_AFE_XP_TEST, 0xFF, 0x70 },
++	/* Lower 5 bits are undisclosed in manual */
++	{ IT66121_AFE_DRV_HS, 0xFF, 0x1F },
++	/*
++	 * DRV_ISW[5:3] value '011' is a default output current level swing, with change to '111' we
++	 * set output current level swing to maximum.
++	 */
++	{ IT66121_AFE_IP_CONTROL_2, 0xFF, 0x38 },
++	/* Power up IACLK, TxCLK */
++	{ IT66121_SYS_CONTROL, GENMASK(5, 4), 0 },
 +};
++
++static int it66121_reset_hdmitx(struct it66121_priv *priv)
++{
++	int ret;
++
++	/* Reset according to IT66121 manual */
++	ret = regmap_write_bits(priv->regmap, IT66121_SW_RST, IT66121_SW_REF_RST_HDMITX,
++				IT66121_SW_REF_RST_HDMITX);
++	if (ret)
++		return ret;
++
++	msleep(50);
++
++	return 0;
++}
 +
 +/*
-+ * Applies to the VGA output only, both when probing and in atomic commits. The PLL limits are
-+ * checked by the CRTC.
++ * Bring the transmitter out of reset into a known state, as the IT66121 manual and the vendor
++ * driver do: at attach, and again after system sleep, which may have cut the power.
 + */
-+static enum drm_mode_status fl2000_vga_encoder_mode_valid(struct drm_encoder *encoder,
-+							  const struct drm_display_mode *mode)
++static int it66121_init_chip(struct it66121_priv *priv)
 +{
-+	if (mode->clock > FL2000_VGA_MAX_CLOCK)
++	int ret;
++
++	ret = it66121_reset_hdmitx(priv);
++	if (ret)
++		return ret;
++
++	for (int i = 0; i < ARRAY_SIZE(it66121_init_seq); i++) {
++		const struct it66121_bits *bits = &it66121_init_seq[i];
++
++		ret = regmap_write_bits(priv->regmap, bits->reg, bits->mask, bits->val);
++		if (ret)
++			return ret;
++	}
++
++	ret = it66121_reset_hdmitx(priv);
++	if (ret)
++		return ret;
++
++	/* We do not support HDCP so its ok to statically set host controls */
++	ret = regmap_write(priv->regmap, IT66121_DDC_CONTROL,
++			   IT66121_DDC_MASTER_DDC | IT66121_DDC_MASTER_HOST);
++	if (ret)
++		return ret;
++
++	priv->ddc_held = true;
++
++	return 0;
++}
++
++/* Clear what is pending in the first two interrupt registers: then back to 0, see above */
++static int it66121_clear_interrupts(struct it66121_priv *priv, u8 val)
++{
++	int ret;
++
++	ret = regmap_write(priv->regmap, IT66121_INT_CLEAR_1, val);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(priv->regmap, IT66121_INT_CLEAR_2, val);
++	if (ret)
++		return ret;
++
++	return regmap_field_force_write(priv->clr_irq, !!val);
++}
++
++/*
++ * Unmask the hot plug interrupt, the one that means something here, and mask everything else:
++ * it66121_ack_interrupts() only clears that and the RX sense, and an interrupt left pending would
++ * keep the line asserted. The chip has no reset line on this board, so nothing else may be assumed
++ * of the masks. Then clear whatever is already pending.
++ */
++static int it66121_start_interrupts(struct it66121_priv *priv)
++{
++	int ret;
++
++	ret = regmap_write(priv->regmap, IT66121_INT_MASK_1, 0xFF & ~IT66121_MASK_HPD);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(priv->regmap, IT66121_INT_MASK_2, 0xFF);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(priv->regmap, IT66121_INT_MASK_3, 0xFF);
++	if (ret)
++		return ret;
++
++	ret = it66121_clear_interrupts(priv, 0xFF);
++	if (ret)
++		return ret;
++
++	return it66121_clear_interrupts(priv, 0);
++}
++
++static int it66121_setup(struct it66121_priv *priv)
++{
++	int ret;
++
++	guard(mutex)(&priv->lock);
++
++	ret = it66121_init_chip(priv);
++	if (ret)
++		return ret;
++
++	return it66121_start_interrupts(priv);
++}
++
++static int it66121_bridge_attach(struct drm_bridge *bridge, struct drm_encoder *encoder,
++				 enum drm_bridge_attach_flags flags)
++{
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++	int ret;
++
++	/* The connector is the display driver's (drm_bridge_connector_init()) */
++	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
++		drm_err(bridge->dev, "The IT66121 bridge does not create a connector\n");
++		return -EINVAL;
++	}
++
++	if (!bridge->encoder) {
++		drm_err(bridge->dev, "Parent encoder object not found\n");
++		return -ENODEV;
++	}
++
++	ret = it66121_setup(priv);
++	if (ret) {
++		drm_err(bridge->dev, "Cannot set the IT66121 up (%d)\n", ret);
++		return ret;
++	}
++
++	drm_dbg(bridge->dev, "Bridge attached\n");
++
++	return 0;
++}
++
++/**
++ * it66121_resume() - set the IT66121 up again after system sleep
++ * @bridge: the IT66121 bridge
++ *
++ * The dongle is bus powered, and the test laptop resets its USB devices when it wakes from
++ * suspend to RAM: the chip may have lost every register. The register cache would then be wrong,
++ * and the read-modify-write updates of the initialisation would skip writes the chip still needs:
++ * drop it, so that values are read from the chip again. The mode is set again by the DRM core.
++ *
++ * Return: 0 on success, a negative error code otherwise
++ */
++int it66121_resume(struct drm_bridge *bridge)
++{
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++
++	regcache_drop_region(priv->regmap, 0, it66121_regmap_config.max_register);
++
++	return it66121_setup(priv);
++}
++
++static int it66121_write_avi_infoframe(struct it66121_priv *priv, const u8 *buf)
++{
++	static const u16 aviinfo_reg[HDMI_AVI_INFOFRAME_SIZE] = {
++		IT66121_HDMI_AVIINFO_DB1,  IT66121_HDMI_AVIINFO_DB2,  IT66121_HDMI_AVIINFO_DB3,
++		IT66121_HDMI_AVIINFO_DB4,  IT66121_HDMI_AVIINFO_DB5,  IT66121_HDMI_AVIINFO_DB6,
++		IT66121_HDMI_AVIINFO_DB7,  IT66121_HDMI_AVIINFO_DB8,  IT66121_HDMI_AVIINFO_DB9,
++		IT66121_HDMI_AVIINFO_DB10, IT66121_HDMI_AVIINFO_DB11, IT66121_HDMI_AVIINFO_DB12,
++		IT66121_HDMI_AVIINFO_DB13
++	};
++	int ret;
++
++	for (int i = 0; i < HDMI_AVI_INFOFRAME_SIZE; i++) {
++		ret = regmap_write(priv->regmap, aviinfo_reg[i],
++				   buf[i + HDMI_INFOFRAME_HEADER_SIZE]);
++		if (ret)
++			return ret;
++	}
++
++	ret = regmap_write(priv->regmap, IT66121_HDMI_AVIINFO_CSUM, buf[3]);
++	if (ret)
++		return ret;
++
++	return regmap_write(priv->regmap, IT66121_HDMI_AVI_INFO_PKT,
++			    IT66121_HDMI_AVI_INFO_PKT_ON | IT66121_HDMI_AVI_INFO_RPT);
++}
++
++/*
++ * Program the transmitter for @mode, as the monitor behind @connector wants it (HDMI, or DVI when
++ * its EDID says so or there is none). The FL2000 already clocks the input at this point.
++ */
++static int it66121_set_mode(struct it66121_priv *priv, struct drm_connector *connector,
++			    const struct drm_display_mode *mode)
++{
++	struct drm_bridge *bridge = &priv->bridge;
++	bool hdmi = connector->display_info.is_hdmi;
++	u8 buf[HDMI_INFOFRAME_SIZE(AVI)];
++	bool avi = false;
++	int ret;
++
++	drm_dbg(bridge->dev, "Setting %s mode " DRM_MODE_FMT "\n", hdmi ? "HDMI" : "DVI",
++		DRM_MODE_ARG(mode));
++
++	if (hdmi) {
++		struct hdmi_avi_infoframe frame;
++		ssize_t frame_size;
++
++		/* Not every mode has one (an aspect ratio wider than 16:9): HDMI works without */
++		ret = drm_hdmi_avi_infoframe_from_display_mode(&frame, connector, mode);
++		if (!ret) {
++			frame_size = hdmi_avi_infoframe_pack(&frame, buf, sizeof(buf));
++			avi = frame_size >= 0;
++		}
++		if (!avi)
++			drm_dbg(bridge->dev, "No AVI infoframe for this mode\n");
++	}
++
++	/* Set TX mode */
++	ret = regmap_write(priv->regmap, IT66121_HDMI_MODE,
++			   hdmi ? IT66121_HDMI_MODE_HDMI : IT66121_HDMI_MODE_DVI);
++	if (ret)
++		return ret;
++
++	/* HDMI packets, repeated for every data frame as recommended. A DVI sink takes none */
++	ret = regmap_write(priv->regmap, IT66121_HDMI_GEN_CTRL_PKT,
++			   hdmi ? IT66121_HDMI_GEN_CTRL_PKT_ON | IT66121_HDMI_GEN_CTRL_PKT_RPT : 0);
++	if (ret)
++		return ret;
++
++	/* Mute AV */
++	ret = regmap_write(priv->regmap, IT66121_HDMI_AV_MUTE,
++			   IT66121_HDMI_AV_MUTE_ON | IT66121_HDMI_AV_MUTE_BLUE);
++	if (ret)
++		return ret;
++
++	if (avi)
++		ret = it66121_write_avi_infoframe(priv, buf);
++	else
++		ret = regmap_write(priv->regmap, IT66121_HDMI_AVI_INFO_PKT, 0);
++	if (ret)
++		return ret;
++
++	/* Set reset flags */
++	ret = regmap_write_bits(priv->regmap, IT66121_SW_RST,
++				IT66121_SW_REF_RST_HDMITX | IT66121_SW_HDMI_VID_RST,
++				IT66121_SW_REF_RST_HDMITX | IT66121_SW_HDMI_VID_RST);
++	if (ret)
++		return ret;
++
++	/* Disable TXCLK prior to configuration */
++	ret = regmap_write_bits(priv->regmap, IT66121_SYS_CONTROL, IT66121_SYS_TXCLK_OFF,
++				IT66121_SYS_TXCLK_OFF);
++	if (ret)
++		return ret;
++
++	/* Configure connection, conversions, etc. */
++	ret = it66121_configure_input(priv);
++	if (ret)
++		return ret;
++
++	ret = it66121_configure_afe(priv, mode->clock);
++	if (ret)
++		return ret;
++
++	/* Clear reset flags */
++	ret = regmap_write_bits(priv->regmap, IT66121_SW_RST,
++				IT66121_SW_REF_RST_HDMITX | IT66121_SW_HDMI_VID_RST, 0);
++	if (ret)
++		return ret;
++
++	ret = it66121_fire_afe(priv);
++	if (ret)
++		return ret;
++
++	/* Enable TXCLK */
++	return regmap_write_bits(priv->regmap, IT66121_SYS_CONTROL, IT66121_SYS_TXCLK_OFF, 0);
++}
++
++/*
++ * The mode is programmed here rather than in .mode_set, which has no atomic state: the connector,
++ * which tells HDMI from DVI and goes into the AVI infoframe, is only known from the state.
++ */
++static void it66121_bridge_atomic_enable(struct drm_bridge *bridge,
++					 struct drm_atomic_commit *state)
++{
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++	const struct drm_connector_state *conn_state;
++	const struct drm_crtc_state *crtc_state;
++	struct drm_connector *connector;
++	int idx, ret;
++
++	connector = drm_atomic_get_new_connector_for_encoder(state, bridge->encoder);
++	if (WARN_ON(!connector))
++		return;
++
++	conn_state = drm_atomic_get_new_connector_state(state, connector);
++	if (WARN_ON(!conn_state || !conn_state->crtc))
++		return;
++
++	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
++	if (WARN_ON(!crtc_state))
++		return;
++
++	if (!drm_bridge_enter(bridge, &idx))
++		return;
++
++	scoped_guard(mutex, &priv->lock) {
++		ret = it66121_set_mode(priv, connector, &crtc_state->adjusted_mode);
++
++		/* Unmute AV */
++		if (!ret)
++			ret = regmap_write(priv->regmap, IT66121_HDMI_AV_MUTE, 0);
++	}
++
++	if (ret)
++		drm_err(bridge->dev, "Cannot set the mode (%d)\n", ret);
++
++	drm_bridge_exit(idx);
++}
++
++static enum drm_mode_status it66121_bridge_mode_valid(struct drm_bridge *bridge,
++						      const struct drm_display_info *info,
++						      const struct drm_display_mode *mode)
++{
++	if (mode->clock < IT66121_MIN_CLOCK)
++		return MODE_CLOCK_LOW;
++
++	if (mode->clock > IT66121_MAX_CLOCK)
 +		return MODE_CLOCK_HIGH;
 +
 +	return MODE_OK;
 +}
 +
-+static const struct drm_encoder_helper_funcs fl2000_vga_encoder_helper_funcs = {
-+	.mode_valid = fl2000_vga_encoder_mode_valid,
-+};
-+
-+static void fl2000_vga_release(struct drm_device *drm, void *res)
++static void it66121_bridge_atomic_disable(struct drm_bridge *bridge,
++					  struct drm_atomic_commit *state)
 +{
-+	struct fl2000_vga *vga = res;
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++	int idx;
 +
-+	drm_bridge_put(vga->hdmi_bridge);
++	if (!drm_bridge_enter(bridge, &idx))
++		return;
++
++	/* Mute AV */
++	scoped_guard(mutex, &priv->lock)
++		regmap_write_bits(priv->regmap, IT66121_HDMI_AV_MUTE, IT66121_HDMI_AV_MUTE_ON,
++				  IT66121_HDMI_AV_MUTE_ON);
++
++	drm_bridge_exit(idx);
 +}
 +
-+/**
-+ * fl2000_vga_init() - add the VGA encoder and connector
-+ * @drm: DRM device
-+ * @vga: VGA output to set up, part of the driver's device structure
-+ * @crtc: the CRTC, which every output shares
-+ * @hdmi_encoder: the encoder of the HDMI output, with its bridge already attached
-+ * @adapter: the FL2000 I2C adapter, which carries the monitor's DDC
-+ * @intr: interrupt context, to sense the monitor
-+ *
-+ * The HDMI bridge must be attached already, and nothing may be probed before this returns: the
-+ * two encoders are marked as clones of each other, in both directions as the core requires.
-+ *
-+ * Return: 0 on success, a negative error code otherwise
-+ */
-+int fl2000_vga_init(struct drm_device *drm, struct fl2000_vga *vga, struct drm_crtc *crtc,
-+		    struct drm_encoder *hdmi_encoder, struct i2c_adapter *adapter,
-+		    struct fl2000_intr *intr)
++static const struct drm_bridge_funcs it66121_bridge_funcs = {
++	.attach = it66121_bridge_attach,
++	.atomic_create_state = drm_atomic_helper_bridge_create_state,
++	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
++	.atomic_enable = it66121_bridge_atomic_enable,
++	.atomic_disable = it66121_bridge_atomic_disable,
++	.mode_valid = it66121_bridge_mode_valid,
++	.detect = it66121_bridge_detect,
++	.edid_read = it66121_bridge_edid_read,
++};
++
++static int it66121_regs_init(struct it66121_priv *priv, struct device *dev)
 +{
-+	u32 clones;
-+	int ret;
++	priv->regmap = devm_regmap_init(dev, NULL, priv, &it66121_regmap_config);
++	if (IS_ERR(priv->regmap))
++		return PTR_ERR(priv->regmap);
 +
-+	vga->adapter = adapter;
-+	vga->intr = intr;
-+	vga->hdmi_bridge = drm_bridge_chain_get_first_bridge(hdmi_encoder);
-+
-+	ret = drmm_add_action_or_reset(drm, fl2000_vga_release, vga);
-+	if (ret)
-+		return ret;
-+
-+	ret = drmm_encoder_init(drm, &vga->encoder, NULL, DRM_MODE_ENCODER_DAC, NULL);
-+	if (ret)
-+		return ret;
-+	vga->encoder.possible_crtcs = drm_crtc_mask(crtc);
-+	drm_encoder_helper_add(&vga->encoder, &fl2000_vga_encoder_helper_funcs);
-+
-+	/*
-+	 * No ddc adapter: its transfers carry a single byte, so the EDID is read with
-+	 * fl2000_ddc_read_block() instead of the DDC helpers.
-+	 */
-+	ret = drmm_connector_init(drm, &vga->connector, &fl2000_vga_connector_funcs,
-+				  DRM_MODE_CONNECTOR_VGA, NULL);
-+	if (ret)
-+		return ret;
-+	drm_connector_helper_add(&vga->connector, &fl2000_vga_connector_helper_funcs);
-+
-+	/*
-+	 * The chip raises an event when the monitor comes or goes (fl2000_interrupt.c), but polling
-+	 * recovers from one that was missed, and it costs a status read every few seconds.
-+	 */
-+	vga->connector.polled = DRM_CONNECTOR_POLL_CONNECT | DRM_CONNECTOR_POLL_DISCONNECT;
-+
-+	ret = drm_connector_attach_encoder(&vga->connector, &vga->encoder);
-+	if (ret)
-+		return ret;
-+
-+	clones = drm_encoder_mask(hdmi_encoder) | drm_encoder_mask(&vga->encoder);
-+	hdmi_encoder->possible_clones = clones;
-+	vga->encoder.possible_clones = clones;
++	priv->irq_pending = devm_regmap_field_alloc(dev, priv->regmap, it66121_irq_pending_field);
++	priv->hpd = devm_regmap_field_alloc(dev, priv->regmap, it66121_hpd_field);
++	priv->clr_irq = devm_regmap_field_alloc(dev, priv->regmap, it66121_clr_irq_field);
++	if (IS_ERR(priv->irq_pending) || IS_ERR(priv->hpd) || IS_ERR(priv->clr_irq))
++		return -ENOMEM;
 +
 +	return 0;
 +}
++
++/*
++ * The callback of i2c_new_scanned_device(): nonzero if the device is there. It reads the IDs with
++ * the same transfers as the regmap, which is all this adapter can do (see its quirks).
++ */
++static int it66121_i2c_probe(struct i2c_adapter *adapter, unsigned short address)
++{
++	int ret;
++	u8 id_regs[] = { IT66121_VENDOR_ID_1, IT66121_VENDOR_ID_2, IT66121_DEVICE_ID_1,
++			 IT66121_DEVICE_ID_2 };
++	u8 id[ARRAY_SIZE(id_regs)];
++	u16 vendor, device;
++
++	dev_dbg(&adapter->dev, "Detecting IT66121 at address 0x%X on %s\n", address,
++		adapter->name);
++
++	for (int i = 0; i < ARRAY_SIZE(id_regs); i++) {
++		struct i2c_msg msgs[] = {
++			{ .addr = address, .flags = 0, .len = 1, .buf = &id_regs[i] },
++			{ .addr = address, .flags = I2C_M_RD, .len = 1, .buf = &id[i] }
++		};
++
++		ret = i2c_transfer(adapter, msgs, ARRAY_SIZE(msgs));
++		if (ret != ARRAY_SIZE(msgs)) {
++			dev_dbg(&adapter->dev, "No answer at address 0x%X (%d)\n", address, ret);
++			return 0;
++		}
++	}
++
++	vendor = get_unaligned_le16(&id[0]);
++	device = get_unaligned_le16(&id[2]);
++	if (vendor != VENDOR_ID || (device & ~REVISION_MASK) != DEVICE_ID) {
++		dev_warn(&adapter->dev, "Not an IT66121 at address 0x%X (0x%04X-0x%04X)\n", address,
++			 vendor, device);
++		return 0;
++	}
++
++	dev_dbg(&adapter->dev, "IT66121 found, revision %d\n",
++		(device & REVISION_MASK) >> REVISION_SHIFT);
++
++	return 1;
++}
++
++static struct i2c_client *it66121_i2c_init(struct i2c_adapter *adapter)
++{
++	/*
++	 * Not "it66121": that name would make the ite-it66121 driver, if built,
++	 * try to bind this client and release our devres when its probe fails.
++	 */
++	struct i2c_board_info board_info = { I2C_BOARD_INFO("fl2000-it66121", 0) };
++
++	/* According to datasheet IT66121 addresses are 0x98 or 0x9A including cmd */
++	const unsigned short it66121_addr[] = { (0x98 >> 1), (0x9A >> 1), I2C_CLIENT_END };
++	struct i2c_client *client;
++
++	/* The chip may still be waking up when the USB device has just enumerated */
++	for (int i = 0; i < IT66121_DETECT_TRIES; i++) {
++		if (i)
++			msleep(IT66121_DETECT_DELAY_MS);
++
++		client = i2c_new_scanned_device(adapter, &board_info, it66121_addr,
++						it66121_i2c_probe);
++		if (!IS_ERR(client))
++			break;
++	}
++
++	return client;
++}
++
++/**
++ * it66121_destroy() - remove the bridge
++ * @bridge: the IT66121 bridge
++ *
++ * A DRM device that userspace keeps open still has the bridge in its encoder's chain, and frees it
++ * with the last reference, but nothing gets past drm_bridge_enter() any more.
++ */
++void it66121_destroy(struct drm_bridge *bridge)
++{
++	struct it66121_priv *priv = container_of(bridge, struct it66121_priv, bridge);
++
++	drm_bridge_unplug(bridge);
++
++	/*
++	 * The regmap and the devm reference to the bridge go with the USB interface, once it is
++	 * unbound: nothing reaches the chip after drm_bridge_unplug().
++	 */
++	i2c_unregister_device(priv->client);
++}
++
++/**
++ * it66121_create() - find the IT66121 on the FL2000 I2C bus and make a bridge of it
++ * @adapter: the FL2000 I2C adapter
++ *
++ * Return: the bridge, to attach to the encoder, or an ERR_PTR() on failure
++ */
++struct drm_bridge *it66121_create(struct i2c_adapter *adapter)
++{
++	/* The USB interface: the client has no driver to release what is managed on it */
++	struct device *dev = adapter->dev.parent;
++	int ret;
++	struct it66121_priv *priv;
++	struct i2c_client *client;
++
++	client = it66121_i2c_init(adapter);
++	if (IS_ERR(client)) {
++		dev_err(&adapter->dev, "No IT66121 found (%pe): adapters without one are not supported\n",
++			client);
++		return ERR_CAST(client);
++	}
++
++	/*
++	 * DRM core takes references on the bridge, so it must be allocated with
++	 * devm_drm_bridge_alloc(). Freeing happens automatically when the last
++	 * reference is dropped after the interface is unbound.
++	 */
++	priv = devm_drm_bridge_alloc(dev, struct it66121_priv, bridge, &it66121_bridge_funcs);
++	if (IS_ERR(priv)) {
++		i2c_unregister_device(client);
++		return ERR_CAST(priv);
++	}
++
++	priv->client = client;
++	priv->adapter = adapter;
++
++	ret = devm_mutex_init(dev, &priv->lock);
++	if (!ret)
++		ret = it66121_regs_init(priv, dev);
++	if (ret) {
++		dev_err(&client->dev, "Cannot initialize registers (%d)\n", ret);
++		i2c_unregister_device(client);
++		return ERR_PTR(ret);
++	}
++
++	/*
++	 * The chip's interrupt reaches the host only through the FL2000's, which sends a hotplug
++	 * event for the whole device (fl2000_drm_hotplug()). The bridge therefore reports no hot
++	 * plug of its own (DRM_BRIDGE_OP_HPD), and the connector also polls the line.
++	 */
++	priv->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
++	priv->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID;
++
++	drm_bridge_add(&priv->bridge);
++
++	return &priv->bridge;
++}
+diff --git a/drivers/gpu/drm/fl2000/fl2000_it66121.h b/drivers/gpu/drm/fl2000/fl2000_it66121.h
+new file mode 100644
+index 000000000000..e0e88e93f552
+--- /dev/null
++++ b/drivers/gpu/drm/fl2000/fl2000_it66121.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * (C) Copyright 2019, Artem Mygaiev
++ */
++
++#ifndef FL2000_IT66121_H
++#define FL2000_IT66121_H
++
++struct drm_bridge;
++struct i2c_adapter;
++
++struct drm_bridge *it66121_create(struct i2c_adapter *adapter);
++void it66121_destroy(struct drm_bridge *bridge);
++int it66121_hpd_connected(struct drm_bridge *bridge);
++int it66121_ack_interrupts(struct drm_bridge *bridge);
++int it66121_resume(struct drm_bridge *bridge);
++void it66121_free_ddc(struct drm_bridge *bridge);
++
++#endif /* FL2000_IT66121_H */
+diff --git a/drivers/gpu/drm/fl2000/fl2000_it66121_regs.h b/drivers/gpu/drm/fl2000/fl2000_it66121_regs.h
+new file mode 100644
+index 000000000000..dca484808635
+--- /dev/null
++++ b/drivers/gpu/drm/fl2000/fl2000_it66121_regs.h
+@@ -0,0 +1,284 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Based on the un-official documentation found on the net and registers
++ * description from source code:
++ *  - FL2000DX Linux driver on GitHub
++ *  - RK3188 Android driver on GitHub
++ *
++ * (C) Copyright 2019, Artem Mygaiev
++ */
++
++#ifndef FL2000_IT66121_REGS_H
++#define FL2000_IT66121_REGS_H
++
++#include <linux/bits.h>
++#include <linux/types.h>
++
++#define IT66121_BANK_SIZE 0x100
++
++/* 000 - 02F Common registers, same as 100 - 12F */
++#define IT66121_VENDOR_ID_1	  0x00
++#define IT66121_VENDOR_ID_2	  0x01
++#define IT66121_DEVICE_ID_1	  0x02
++#define IT66121_DEVICE_ID_2	  0x03
++#define IT66121_SW_RST		  0x04
++#define IT66121_SW_ENTEST	  BIT(7)
++#define IT66121_SW_REF_RST_HDMITX BIT(5)
++#define IT66121_SW_AREF_RST	  BIT(4)
++#define IT66121_SW_HDMI_VID_RST	  BIT(3)
++#define IT66121_SW_HDMI_AUD_RST	  BIT(2)
++#define IT66121_SW_HDMI_RST	  BIT(1)
++#define IT66121_SW_HDCP_RST	  BIT(0)
++
++#define IT66121_INT_CONTROL  0x05
++#define IT66121_INT_STATUS_1 0x06
++#define IT66121_INT_STATUS_1_HPD		BIT(0)
++#define IT66121_INT_STATUS_1_RX_SENSE		BIT(1)
++#define IT66121_INT_STATUS_1_DDC_BUS_HANG	BIT(2)
++#define IT66121_INT_STATUS_1_ROMACQ_BUS_HANG	BIT(3)
++#define IT66121_INT_STATUS_1_DDC_FIFO_ERR	BIT(4)
++#define IT66121_INT_STATUS_1_DDC_NOACK		BIT(5)
++#define IT66121_INT_STATUS_1_ROMACQ_NOACK	BIT(6)
++#define IT66121_INT_STATUS_1_AUD_OVERFLOW	BIT(7)
++
++#define IT66121_INT_STATUS_2	 0x07
++#define IT66121_INT_STATUS_3	 0x08
++#define IT66121_INT_MASK_1	 0x09
++#define IT66121_MASK_DDC_NOACK	 BIT(5)
++#define IT66121_MASK_DDC_FIFOERR BIT(4)
++#define IT66121_MASK_DDC_BUSHANG BIT(2)
++#define IT66121_MASK_DDC	 GENMASK(5, 2)
++#define IT66121_MASK_HPD	 BIT(0)
++
++#define IT66121_INT_MASK_2  0x0A
++#define IT66121_INT_MASK_3  0x0B
++#define IT66121_INT_CLEAR_1 0x0C
++#define IT66121_INT_CLEAR_2 0x0D
++#define IT66121_SYS_STATUS  0x0E
++
++#define IT66121_SYS_CONTROL   0x0F
++#define IT66121_SYS_RCLK_OFF  BIT(6)
++#define IT66121_SYS_IACLK_OFF BIT(5)
++#define IT66121_SYS_TXCLK_OFF BIT(4)
++#define IT66121_SYS_CRCLK_OFF BIT(3)
++#define IT66121_SYS_BANK_MASK 0x03
++
++#define IT66121_DDC_CONTROL	0x10
++#define IT66121_DDC_MASTER_ROM	BIT(1)
++#define IT66121_DDC_MASTER_DDC	0
++#define IT66121_DDC_MASTER_HOST BIT(0)
++#define IT66121_DDC_MASTER_HDCP 0
++
++#define IT66121_DDC_ADDRESS 0x11
++#define IT66121_DDC_OFFSET  0x12
++#define IT66121_DDC_SIZE    0x13
++#define IT66121_DDC_SEGMENT 0x14
++#define IT66121_DDC_COMMAND 0x15
++#define IT66121_DDC_STATUS  0x16
++
++#define IT66121_DDC_RD_FIFO 0x17
++/* reserved */
++#define IT66121_HDCP_ADDRESS 0x19
++
++#define IT66121_HDCP_CONTROL   0x20
++#define IT66121_HDCP_CP_DESIRE BIT(0)
++/* reserved */
++#define IT66121_DDC_BUS_HOLD_TIME 0x1B
++#define IT66121_ROM_STATUS	  0x1C
++/* reserved */
++/* reserved */
++/* 01F - 2F HDCP registers, ignored */
++
++#define IT66121_BANK_START 0x30
++
++/* 030 - 0FF Bank 0 */
++/* 030 - 057 HDCP registers, ignored */
++#define IT66121_MCLK_CONTROL	  0x058
++#define IT66121_PLL_CONTROL	  0x059
++#define IT66121_CLK_POWER_CONTROL 0x05A
++#define IT66121_OS_FREQ_NUM_2	  0x05B
++#define IT66121_OS_FREQ_NUM_1	  0x05C
++/* reserved */
++#define IT66121_TX_CLK_COUNT	 0x05E
++#define IT66121_PLL_LOCK_STATUS	 0x05F
++#define IT66121_AUDIO_FREQ_COUNT 0x060
++#define IT66121_AFE_DRV_CONTROL	 0x061
++#define IT66121_AFE_DRV_PWD	 BIT(5)
++#define IT66121_AFE_RST		 BIT(4)
++
++#define IT66121_AFE_XP_CONTROL	 0x062
++#define IT66121_AFE_IP_CONTROL_2 0x063
++#define IT66121_AFE_IP_CONTROL_1 0x064
++#define IT66121_AFE_RING_CONTROL 0x065
++#define IT66121_AFE_DRV_HS	 0x066
++/* reserved */
++#define IT66121_AFE_IP_CONTROL_3 0x068
++#define IT66121_AFE_PAT_RSTB	 0x069
++#define IT66121_AFE_XP_TEST	 0x06A
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++#define IT66121_INPUT_MODE	     0x070
++#define IT66121_INPUT_MODE_RGB	     0
++#define IT66121_INPUT_MODE_YUV444    BIT(7)
++#define IT66121_INPUT_MODE_YUV422    BIT(6)
++#define IT66121_INPUT_MODE_TXCLKDIV2 BIT(5)
++#define IT66121_INPUT_MODE_CCIR656   BIT(4)
++#define IT66121_INPUT_MODE_SYNCEMB   BIT(3)
++#define IT66121_INPUT_MODE_DDR	     BIT(2)
++#define IT66121_INPUT_PCLKDELAY1     1
++#define IT66121_INPUT_PCLKDELAY2     2
++#define IT66121_INPUT_PCLKDELAY3     3
++
++#define IT66121_INPUT_IO_CONTROL 0x071
++#define IT66121_INPUT_COLOR_CONV 0x072
++#define IT66121_INPUT_DITHER	 BIT(7)
++#define IT66121_INPUT_UDFILTER	 BIT(6)
++#define IT66121_INPUT_DNFREE_GO	 BIT(5)
++#define IT66121_INPUT_BTAT1004	 BIT(2)
++#define IT66121_INPUT_RGB_TO_YUV 0x2
++#define IT66121_INPUT_YUV_TO_RGB 0x3
++#define IT66121_INPUT_NO_CONV	 0x0
++
++#define IT66121_Y_BLANK_LEVEL	0x073
++#define IT66121_C_BLANK_LEVEL	0x074
++#define IT66121_RGB_BLANK_LEVEL 0x075
++#define IT66121_MATRIX_11V_1	0x076
++#define IT66121_MATRIX_11V_2	0x077
++#define IT66121_MATRIX_12V_1	0x078
++#define IT66121_MATRIX_12V_2	0x079
++#define IT66121_MATRIX_13V_1	0x07A
++#define IT66121_MATRIX_13V_2	0x07B
++#define IT66121_MATRIX_21V_1	0x07C
++#define IT66121_MATRIX_21V_2	0x07D
++#define IT66121_MATRIX_22V_1	0x07E
++#define IT66121_MATRIX_22V_2	0x07F
++#define IT66121_MATRIX_23V_1	0x080
++#define IT66121_MATRIX_23V_2	0x081
++#define IT66121_MATRIX_31V_1	0x082
++#define IT66121_MATRIX_31V_2	0x083
++#define IT66121_MATRIX_32V_1	0x084
++#define IT66121_MATRIX_32V_2	0x085
++#define IT66121_MATRIX_33V_1	0x086
++#define IT66121_MATRIX_33V_2	0x087
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++#define IT66121_PCI2C_CEC_ADDRESS 0x08D
++/* reserved */
++/* reserved */
++/* 090 - 0B2 Pattern generation registers, ignored */
++/* reserved */
++#define IT66121_HDMI_DATA_SWAP 0x0BF
++
++#define IT66121_HDMI_MODE      0x0C0
++#define IT66121_HDMI_MODE_HDMI BIT(0)
++#define IT66121_HDMI_MODE_DVI  0
++
++#define IT66121_HDMI_AV_MUTE	  0x0C1
++#define IT66121_HDMI_AV_MUTE_ON	  BIT(0)
++#define IT66121_HDMI_AV_MUTE_BLUE BIT(1)
++
++#define IT66121_HDMI_BLACK_SRC	 0x0C2
++#define IT66121_HDMI_OESS_PREIOD 0x0C3
++/* reserved */
++#define IT66121_HDMI_AUDIO_CTS	      0x0C5
++#define IT66121_HDMI_GEN_CTRL_PKT     0x0C6
++#define IT66121_HDMI_GEN_CTRL_PKT_ON  BIT(0)
++#define IT66121_HDMI_GEN_CTRL_PKT_RPT BIT(1)
++
++/* reserved */
++/* reserved */
++#define IT66121_HDMI_NULL_PKT 0x0C9
++#define IT66121_HDMI_ACP_PKT  0x0CA
++/* reserved */
++/* reserved */
++#define IT66121_HDMI_AVI_INFO_PKT    0x0CD
++#define IT66121_HDMI_AVI_INFO_PKT_ON BIT(0)
++#define IT66121_HDMI_AVI_INFO_RPT    BIT(1)
++
++#define IT66121_HDMI_AUD_INFO_PKT 0x0CE
++/* reserved */
++#define IT66121_HDMI_MPEG_INFO_PKT	0x0D0
++#define IT66121_HDMI_VIDEO_PARAM_STATUS 0x0D1
++#define IT66121_HDMI_3D_INFO_PKT	0x0D2
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++#define IT66121_HDMI_PCLK_CONTROL 0x0D7
++#define IT66121_HDMI_PCLK_COUNT	  0x0D8
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* reserved */
++/* E0 - E7 Audio channel registers, ignored */
++#define IT66121_EXT_INT_CONTROL 0x0E8
++/* reserved */
++/* reserved */
++/* reserved */
++#define IT66121_EXT_INT_MASK 0x0EC
++/* reserved */
++#define IT66121_EXT_INT_STATUS_1 0x0EE
++/* reserved */
++#define IT66121_EXT_INT_STATUS_2 0x0F0
++/* reserved */
++/* reserved */
++/* 0F3 - 0F8 Test registers, ignored */
++/* 0F9 - 0FF undefined*/
++
++/* 130 - 1BF Bank 1 */
++/* 130 - 18F HDMI packet content registers, ignored except AVI InfoFrame */
++#define IT66121_HDMI_AVIINFO_DB1  0x158
++#define IT66121_HDMI_AVIINFO_DB2  0x159
++#define IT66121_HDMI_AVIINFO_DB3  0x15A
++#define IT66121_HDMI_AVIINFO_DB4  0x15B
++#define IT66121_HDMI_AVIINFO_DB5  0x15C
++#define IT66121_HDMI_AVIINFO_CSUM 0x15D
++#define IT66121_HDMI_AVIINFO_DB6  0x15E
++#define IT66121_HDMI_AVIINFO_DB7  0x15F
++#define IT66121_HDMI_AVIINFO_DB8  0x160
++#define IT66121_HDMI_AVIINFO_DB9  0x161
++#define IT66121_HDMI_AVIINFO_DB10 0x162
++#define IT66121_HDMI_AVIINFO_DB11 0x163
++#define IT66121_HDMI_AVIINFO_DB12 0x164
++#define IT66121_HDMI_AVIINFO_DB13 0x165
++
++/* 190 - 1BF Audio channel status registers, ignored */
++
++#define IT66121_BANK_END 0x1FF
++
++/* CEC registers ignored (must be configured as a separate regmap / device) */
++
++/* List of volatile registers that shall not be cached */
++static inline bool IT66121_REG_VOLATILE(u32 reg)
++{
++	switch (reg) {
++	case IT66121_INT_STATUS_1:
++	case IT66121_INT_STATUS_2:
++	case IT66121_INT_STATUS_3:
++	case IT66121_SYS_STATUS:
++	case IT66121_DDC_STATUS:
++	case IT66121_DDC_RD_FIFO:
++	case IT66121_ROM_STATUS:
++	case IT66121_OS_FREQ_NUM_2:
++	case IT66121_OS_FREQ_NUM_1:
++	case IT66121_TX_CLK_COUNT:
++	case IT66121_PLL_LOCK_STATUS:
++	case IT66121_AUDIO_FREQ_COUNT:
++	case IT66121_HDMI_PCLK_CONTROL:
++	case IT66121_HDMI_PCLK_COUNT:
++		return true;
++	default:
++		return false;
++	}
++}
++
++#endif /* FL2000_IT66121_REGS_H */
 
 -- 
 2.98.0
