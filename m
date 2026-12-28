@@ -2,92 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3067A606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F70606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:25:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwUYN8CF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A87B10F226;
-	Mon, 28 Dec 2026 22:00:31 +0000 (UTC)
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com
- [74.125.224.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2833210F226
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:00:29 +0000 (UTC)
-Received: by mail-yx1-f54.google.com with SMTP id
- 956f58d0204a3-681ed1a6cf0so5120344d50.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:00:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798495229; cv=none;
- d=google.com; s=arc-20260327;
- b=fRCwge3C7ZhqE+7tWn/hFFMJ/p7fmqcFkKRXHlo91ItywNjATKc1YrGeOW/eJbzV5k
- CvS/PlJo1KGt4g1fRM2xOO3L11YNQMQPDOKRrAilW5sK4ADYATnslg1FuloD8J4m3yG5
- v4obuIpKeb9M0eyuIahVmqSctT1YFmlCCMEvEm5T48tECNYxehfSPunxDDJwho2Du62q
- Jd695sLsMAHfkliLZdDWkd+R5ucs213J18V9ahf2JjWCZhWetGfU4rjMJGL7gbVcZkpY
- 48bXl9hD+4AbYm+rqtUKV21apcgaWKPAOedIqX4qUOZte7G+kIY8uB8q/sN+fM7UQk1r
- jjeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :reply-to:in-reply-to:references:mime-version;
- bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
- fh=Me9cRwU6LHHUfzRe+HM153mcNJzShu9Od8xpLMoI3MY=;
- b=PF0ZXeEkGWzsmIzFfYljZCAOpqfGarNZxjmKR8NziPJC4GE627Hnog0slminKvvcLl
- xWyctU1rtT/KQ/YPcByfM7l1rVWol3R8EAldgX1+e6QmUGZbgxWqVedpTrsqTHA9hNwP
- ZRhZWxFFA46McnTwIOBDVFum6vioTEcdJA+ZxqpUIFvvH6bdE2w34woBgpAs1QUZjFRj
- WpqVM5wCbEKOllmQd4osgcX8aFAr/XmE7Mol5x4hNKSQi7uqTaEjqiXu5kUQatGc9pRw
- dsGlKcryom0BdEhx0LxeE6B/SoZ7O/wn6aBIm+sg/SVEg0+M1/ZCOFa/swQWn+ZWVAl7
- jGfw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 868DB10F272;
+	Mon, 28 Dec 2026 22:25:05 +0000 (UTC)
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
+ [209.85.221.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B72FD10F24B
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:24:58 +0000 (UTC)
+Received: by mail-wr1-f44.google.com with SMTP id
+ ffacd0b85a97d-4ef23c94113so3595006f8f.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:24:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798496697; x=1799101497; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0ARmUH1eQ6cCqVIJ74kclxsPi7CQXM2AYE3owpy86xo=;
+ b=hwUYN8CFn9nMqYbFPSuxAHin4KopT7uwA+vfkqYbWQONh6dofYAbzRYxTVWrENUKL0
+ k0BsLMBTOwNmXbC/J/ssmo95Zmqs8/AkrKFmoT28UlTgu2TmQKj3RO4nGMHljocWENat
+ LTKjRl+J4aOf7Otgkp09KkyYSG/qx9JwFIlfluncI/9BbJUbvX0hdZ8iDnLOi3hgmXcm
+ E0q8rPLDl7WkP6IDKoCPyO+ZELJM6+eYo1TQX/F3xhXreehNcEbAWlAxBNNRrcQEuZHg
+ c+FcHcshn3BjwEt6zd+DgQ/0XCGFn1g6QsRqUk3+7BW+BP/RcpszK6ZzS9/hnDKxgDyW
+ dDAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798495229; x=1799100029;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
- b=vIT++JN/yKTjMhj4OV1tT1UNusAuYC31U5gS3Kx+MJCTTGth31I2rXrS8Lzp8AhKIF
- Sumgmrr9GgWu6pVS1b1gNTdmlvS3TAO9aggzUOAMjW7Lur9oJDZJbqGtjRWNHRWN3q7i
- BuyFbLnTOJAB6yMfDosIW8mmzL4pIwBY7+wzcJZ3ZldgyY6a2QGx6IY3MGE1mgo9/vBr
- tOwj0DB6X96gc0YZj2HXART9PbWaIRIy6T1TpDVrOCDb37Ou4su2Zda99A9PJSX31voE
- zW45fht4SrN+UzoTbCEq+EG1f3zONd1q+kcMFKvhMfkA9nEjQzvF+nqaMWIFalKbgaqZ
- mNKg==
+ d=1e100.net; s=20260707; t=1798496697; x=1799101497;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0ARmUH1eQ6cCqVIJ74kclxsPi7CQXM2AYE3owpy86xo=;
+ b=Qlqw3Oj/2Re85gsh55NfxI0wcylA2yGxfHwqmS6QQ1U/WbaAIPOuq0QTHBFvVbLwYQ
+ tIN4RNB3g468I8WNClcKVBT+OKYU/iYlOlcBgoh7eWJuO8vFoCeD4F+XyFmw9sEJqfSZ
+ RYoYsaFIZ7gRjMcQGdu9iaNtUv7Vovjq45WIdcWP3Mc+1Th/u5SP1Ik8tYDHi4fi6K6w
+ Ykn6fohd88vc/r141m/V4AU7z9a2xJPReLiEtx5vTd8Ar7MkG8MsJYtXA+H8mCw81Hp5
+ ARqkd2xTQWVu+QKFAML60SwiV3ywktlJbUz/zQPQUT8kFJSgiIGFxj+C5U2IXXpC8Gcf
+ 6gJg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHNtVaWObryLKBs81lDkHN5gwgejcw8Kr/MD0yIwC65SlODNAKPCUx+mA4x3JK+s7FVd/23cIwPTLQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH427tFIbhxKTxDoGw2FVRU2A2Zo9OFzRW3eNU16zZWdy1z7yhN
- lCCwL/RXkpvwf4h8+bQjTHPONFsJI5fSb7wtLVaAB8GUWeaMo9ncHFTjaetY9daKOadGoEW1Crd
- SBnEc6v5m0FdFCeTePpeW93b/O5dz3YQ=
-X-Gm-Gg: AZFdTZcqwIICWmYHkJ58PNEY7D3/fD/Tu271ktiN5IzcZlAuuB/ZvOzSAlPFRsNsL6l
- uYH8kFkZDJ5cQ4lfDIAffyOFmyx1Wo4SAkOH9Nq3AiaFvTECkSWuKJ2Mu73N00Qporp2yeefXU+
- 6AZbOu4bnFIkR86HCLlEq8UfNu0Mqkc/fVxBDh6tBbISbAsg/que8B6/Bpo/qlqV41U9hd2u3N5
- 9crQiGhwdD0pj+xMKG/PKcsi3+n832di//ko6p34QHQyWgohmKqvBd8EC3d2+wqfh3G1sqoRwCN
- v5XRlea9xY7bPAbYnxhcUHLF0eh5ex6BGSEJqqsKGPx2Cc70j7fn6VkWK/LsXHnAjpXIWi6Yytx
- PYqcm1XmdJs7rzd9Oxc2w3nKP+2Ajc8RtfGHQ0YDi0JCFR61JkM5dnE+HaO5eNvUYvJllh3xq51
- xFxrfJ9jxluBh4CzpGceuNOclNWOn8BpMHWSSy0LDyqhjY4z22RmKdqKpa6O4wYhQmhqk=
-X-Received: by 2002:a05:690e:128b:b0:682:1040:ea69 with SMTP id
- 956f58d0204a3-6821040f627mr4874632d50.139.1798495228573; Mon, 28 Dec 2026
- 14:00:28 -0800 (PST)
+ AL+hErEP/ospktG5EcsC1PFvjIXwfKe65yHiVEoGVA28fYHhA0a2cDccP9hBvOzY31dl70gV6oi4j2Vvstw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGopj32EGak7PN1oUKyY5gyPFwL7L31HQ4N8p0UCTpuwN2lUqfC
+ DHzU9qhONhspzutIg4IafL3BgUtLuq7Q3+yqqA40t5tYQtuw1/+I53N2
+X-Gm-Gg: AZFdTZdZp/Qh2V0ZDPqXugJNICxcZabT07ghMXsK/7Skk6evVJoM6pPia5vMqc2q6T1
+ /DvsRzUxY0cCBxWgtxlbni3FPs9bBkf4R0JYGjwbaM8TwhbDxkujFYcvig8P4J04cpX4+rD8t7X
+ IIpXgKz3HAlzgcEWCOOJ5cW4NR4A3IrXRp37UoleVZRIc7F9QwHVjnT2kVQ8OZox2OL5lst+oMc
+ krp9YW+CP8YD3cgVCuowYnB0fp8AEVc5mC0wd382TEWfTAJN5wSUOVep+KVIYqoSxXuQSnRkOMC
+ CWSsZKoed0wKFfj+IGSXvVE1GetbN1RBEKfNJ12qXxZXIVmhZloqi7ws8G6qiS5JoacUUYtK8bV
+ lnwFYgMY3Q5ba7kLj/Ngdt+R7AFgq9vlewLDzvCEItXxXQPnUuQ9zV5DTpvMJxB8/mp/jBBaAiY
+ btHoVYlGkMVrPrkyO3q6wKTGMo4WxsczDmFsKN5D9aLE6sB82Nv1XBmwwNEFigD2laeWAXYPZ29
+ UmPvXxT2Wlv6fRLOGmMmCDV277gG0emkRYqwIGKt2ZLFfvhwbW1uIQNRc06obYLCHDyQIJAkrWp
+ YhInMdZuzSeRyIUOOhLlXBrsdn/WV/PMZrL4wijAJ1KLk0cDJ/ehS/E3fXPo6BmbCD2WRK1N
+X-Received: by 2002:a05:6000:200c:b0:4ef:ecf4:f6d4 with SMTP id
+ ffacd0b85a97d-4effe8b98camr41402024f8f.7.1798496696753; 
+ Mon, 28 Dec 2026 14:24:56 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ef7e07b22fsm62304755f8f.44.2026.12.28.14.24.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 14:24:55 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>,
+ David Lechner <david@lechnology.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 0/4] drm/mipi-dbi: Send the damaged areas separately
+Date: Mon, 28 Dec 2026 23:24:49 +0100
+Message-ID: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com>
- <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-In-Reply-To: <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-From: Brad Fitzpatrick <brad@danga.com>
-Date: Mon, 28 Dec 2026 14:00:15 -0800
-X-Gm-Features: Aa3M54pieVlu4RcTgm85otEe9cpue1I0jfdJYnsgwBeYzoqMl9WtOdUfzZs1Z0k
-Message-ID: <CAKPOmqNFA12TXr_KGP4eG5y8WoMbtRFwgM5NRJctxbT_EAQOew@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
- Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,74 +86,61 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: brad@danga.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 27, 2026 at 5:19=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock-chips=
-.com> wrote:
->
-> Hi Brad,
->
-> On 12/28/2026 12:14 AM, Brad Fitzpatrick via B4 Relay wrote:
-> > From: Brad Fitzpatrick <brad@danga.com>
-> >
-> > The reg of an endpoint under a VOP2 video port is the output interface
-> > id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> > not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> > parses it to decide which interface mux to program, and id 0 is not a
-> > valid interface.
-> >
-> > The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> > endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> > reg =3D <0> instead of the interface id. It passes dtbs_check, but at
-> > runtime the interface mux is never programmed and the real cause hides
-> > behind "Invalid interface id 0 on vp0" followed by port mux done
-> > timeouts and flip_done warnings that look like a VOP2 timing bug.
-> >
-> > I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> > a vop2.
-> >
-> > Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> > ---
-> >  .../bindings/display/rockchip/rockchip-vop2.yaml       | 18 ++++++++++=
-++++++++
-> >  1 file changed, 18 insertions(+)
-> >
-> > diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchi=
-p-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-v=
-op2.yaml
-> > index 93da1fb9adc47..4805b4a49e7f7 100644
-> > --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > @@ -112,6 +112,24 @@ properties:
-> >          $ref: /schemas/graph.yaml#/properties/port
-> >          description: Output endpoint of VP0/1/2/3.
-> >
-> > +        patternProperties:
-> > +          "^endpoint(@[0-9a-f]+)?$":
-> > +            $ref: /schemas/graph.yaml#/properties/endpoint
-> > +            description: |
-> > +              Connection to one of the VOP2 output interfaces. The reg
-> > +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> > +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
->
-> > +              endpoint index: the rockchip DRM code parses it to decid=
-e
-> > +              which interface mux to program. Interface id 0 is not
-> > +              valid, and a missing reg parses as 0, so both leave the
-> > +              interface never enabled behind a misleading port mux
-> > +              timeout.
->
-> Please drop these comment.
->
-> You don't need to explain what happens if an incorrect value is entered.
+The MIPI DBI helpers send one rectangle around all the damage clips. On
+a slow SPI bus this is expensive: two small changes at two corners send
+the whole screen. Patch 4 sends the clips separately when this is
+cheaper.
 
-Will do.
+Patches 1 and 2 fix old bugs:
+- patch 1: wrong colors on ili9486 with updates of 16 pixels or less,
+  which are more frequent with patch 4;
+- patch 2: a buffer overflow on displays without a D/C gpio.
+
+Patch 3 moves the CPU access out of the copy, so that several clips need
+only one.
+
+Tested on 7.4-rc7 with an ILI9486 display on an Allwinner T113-S3 board.
+Compile-tested on drm-misc-next. The ili9225 change is only
+compile-tested. I have no display without a D/C gpio: I tested the loop
+of patch 2 in a user space program, with the address sanitizer.
+
+Changes in v3:
+- New patch 2, for the buffer overflow [Sashiko]
+- Patch 3 (was 2): don't start the CPU access when there is no damage
+  [Sashiko]
+- Patch 3 (was 2): log when the CPU access fails, as before
+- Patch 4 (was 3): calculate the cost of a clip from the bus speed and the
+  pixel size. The fixed cost of v2 was too low on a fast bus. Without a
+  known bus speed, or not on SPI, send one rectangle
+
+Changes in v2:
+- New patch, for the small pixel writes [Sashiko]
+- New patch, for one CPU access per update [Sashiko]
+- Send one rectangle when the clips cost more. This also limits the work
+  for many clips [Sashiko]
+
+Angelo Compagnucci (4):
+  drm/ili9486: Don't widen small pixel writes
+  drm/mipi-dbi: Fix buffer overflow in 9-bit SPI writes
+  drm/mipi-dbi: Move the CPU access out of mipi_dbi_buf_copy()
+  drm/mipi-dbi: Send the damaged areas separately
+
+ drivers/gpu/drm/drm_mipi_dbi.c | 79 ++++++++++++++++++++++++++++------
+ drivers/gpu/drm/tiny/ili9225.c |  4 ++
+ drivers/gpu/drm/tiny/ili9486.c |  2 +-
+ 3 files changed, 72 insertions(+), 13 deletions(-)
+
+
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+-- 
+2.53.0
+
