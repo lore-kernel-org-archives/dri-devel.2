@@ -2,83 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642F0606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B92606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUdQXIaq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQbebyFL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D157210F270;
-	Mon, 28 Dec 2026 22:25:33 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B49B10F25A
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:25:06 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4f10ba7c9beso4205265f8f.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:25:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798496705; x=1799101505; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cXZpzv7m6qRBoX5au3o/GF9ug/LdKRz9ggUcKv4UarA=;
- b=sUdQXIaqPUo22K8/seFmC3ozmdLwhNrkEVwYmQVBry7PKTq6R8eGDVJYVe5pEL6in7
- MwGenqVhArP5FlD5v4JZhWPT14zeDy5prVUam6W+6Pehipcp5+O6nF+1F2K79JXySQHV
- /zwDQiozCL6SVRMQ7+/0CdCOpIgFnAxQGKCCG0Q2JCF0rEr+jCaCBNf/mhDrcr1Q/ono
- c9N2bvtDuuIObTUbgXwRZ8KueNYNGJR5PGTYPunCeQgK2r0FEWZIfe0NCgOTGB91yPVn
- nq/l88GL+A3ei+4RixMyB3ocvTjtHUjRhaPPAjreAMwWwrzcECsgS0Xz9xL2Ytx6c27u
- /57g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798496705; x=1799101505;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cXZpzv7m6qRBoX5au3o/GF9ug/LdKRz9ggUcKv4UarA=;
- b=Ro4tJXmSMrXmy9mKDqX2GuFlmh+YV9L9oczVYyoZ2KI0+Eeeokl9Rl0joESdlzK5YA
- tC1mqzTj3VAW+ScOUFwYriDQnKLrQKQuRH7d/bX7tYbAcLti+KS1sOHs9NFN7lXJW3Nb
- x7j11CPgYKOuGC+vYG5qLPXq+/KLObVb0z/mad9DDujPVJ0gFkNATjk5f+hcikT9YBd+
- XV2IBVWuGsHd0Co0h38ClqVBXWUqyfMfNKnKmnI9/8rIn2ijz6gUD7a/+EjdKICtR5ne
- CNlB4zXTo/Q2hKDw3yeHSucKEu3C9h3rC79n9F2/9dRjGu/xuyrh84kUjttd+frzPxQ7
- jf6Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErGoHaXYWQd0uWFUbluvl9z2JI0uwBZEKcyGrz2QMeQDTfmbiCQvuH5YItYYt8CIelLGLTkan7vyv2M=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGRI2zp4kVMuZPKswqx6z1KwjCgffpRz4iaPJAzj99W+rM2281o
- CIk+8k52ArUZG5rxtL8pvU7DwXh5b+lopq/k96WTj7lgQV2vywJO/Fzp
-X-Gm-Gg: AZFdTZd531EZ7Nsnwrypo+o7/Kz1KUgZxATasFTyYnfowXP4YEicj8eUvDp5N6bWNQk
- oOKpGcgIwjhi1BkG+My+HDHQZPUrSue5B6crObXhwaHnywF2QvemifgMkniFiph3Yqr71r5GC0S
- m2PD1u4hW/ALB4XieQ6stdIADEHasj6GaE2t5nBsvhzOviHf5zMowUNQtMdkVV2P7ByYrgNcKEc
- AwYcTjsgqGT4hpaaY/M9Um3noOW9ZtGmTu8xD7c8rDOWIgMLbcIvQA/V8OCcs/rL4aEWvNnWw3u
- wjn/dzIncJ6t+uMGyqpJhNr2xghQSf93tyBCHvXhSYIT3EqCeuqgxV8OVZLFmeH+cQHFafpTCe7
- r6b2rXg8Q6SyQcH46sUtOhpor3Ksu0fN+EoaxPKPW5JD5w72K4QRjFsxKK1sqjuwkeg1z/ruEuH
- wQ79T90W5cS5QUN4zdnOCf2jBrXGzODhsO91HsfxteTJlUTJwTUNMzPrAdOamWbDOXP2tsjzDno
- McobaX8RinwKpcFLGnRvC7Cu3zc6ZsRSPqHxToPXmShKY8fK8Jv5VvvVIr/XesPWvBR0R4Ie7H9
- cfe7/pdlN48T8Xd5z8vuSP1WJCnP4tp8a8pWnKVvDF5ZtYjHS3Jx/HY8NNw6p3KVcLdXLLem
-X-Received: by 2002:a05:6000:29db:b0:4ec:fa6:2944 with SMTP id
- ffacd0b85a97d-4f00def08femr23622068f8f.42.1798496704949; 
- Mon, 28 Dec 2026 14:25:04 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef7e07b22fsm62304755f8f.44.2026.12.28.14.25.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 14:25:03 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>,
- David Lechner <david@lechnology.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 4/4] drm/mipi-dbi: Send the damaged areas separately
-Date: Mon, 28 Dec 2026 23:24:53 +0100
-Message-ID: <20261228222453.624081-5-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
-References: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33B1C10F275;
+	Mon, 28 Dec 2026 22:25:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5667810F275
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:25:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E8AD642A01;
+ Mon, 28 Dec 2026 22:25:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798496750;
+ b=ij9sH/q7SWFKSJAY2ZU5x9tvP1hUJ6NrYJJMqTlrqJZUyA8DfCUsPLLMrM2mjM1R/lWe
+ xK2kmMJiBGjBh5P/DqrJ+X3L0fq1ojiKvrVfIaHoQNNShbPr9YDmO0DBCVgVUBT9YJt2m
+ 7Cgon+PLQex7rRVVd3lVhTCXqZQnd/sR7ZbzqGoBfNWI+YdvSjAR9X1xcgPVfOrq2lcZY
+ bN7rgRtbFPuHKgIMdx9Fhu5HD9NUNET4Y1K6FIDS5Q/QQxChHtwv+vBg1slpqpZXwVx6n
+ b2crTFBmT0WdXK4ZaCaeDCVqZzMaVmE1wjs80Mi+/PmpQpDoAn2H3i9YicUN/aAj6mA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798496750;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=S9tBS3Cy6EN4kAMv3Gc4EGRv2Um4RqCR6QMkMqHmra0=;
+ b=eu0dCJLKiMSfiwHk5ooCfJD6VELiTrnQYoJxNdOxJV535sFtQQR4H7QIl5AMYJD+OnxU
+ rveNLnlbsI8yKTGZNcm4Y3EODEmMSyYX9Q8S40upof9Vk4dC8KAVcVakf3edz48Nwc13z
+ AkB8/e5/1rCRV3FSWNyTp/F3T4UXlJedS94nIeMhtFZCxNgiqhKixAb7Y9BX48uuP4TXs
+ ixoEdrgOffvam95A5yRNeYvbbFaaK0tUtVjccE1y/u5FNEU5F3C0HvoijvTmjBMpg/Agh
+ Mf570rm+jl861gyc1N2AS+nTmvrMB2NIal0Jkd2qxJIjrNsxKTJYU7eLtp5WCnsTUjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 315CC1F000D9;
+ Mon, 28 Dec 2026 22:25:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798496750;
+ bh=S9tBS3Cy6EN4kAMv3Gc4EGRv2Um4RqCR6QMkMqHmra0=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=YQbebyFLSI+nRB4cWsBLHinkuCsc/Dpni4iMESYCv10sMbqKsbpvdZBzH/VBQFiJQ
+ NQxCfSj5ZVBYr+RZkUdTuVOCWdxEt3xdSl1MyY55GslJAI3KdLCcsgXfich8Orc6PJ
+ ELZYfWIuDcmkGQsx3muJD0XvarBPjK7WMJ6KZMT1H81hmA3rcpgDmIbwDT/29gB4W2
+ Qxy4fcktl4vAnkpz6nV58WtnkZpIdSA4wwkCk4GoRBadWQW1Wa4hM2XySMbiDg+Pzm
+ KXQ7j1NBdVbQS1QKVJyzeOegtHxrB0ikQs5rIj/gFiX9Xm8XMmZz9l0UVvFjVXUSQK
+ xGj37IwGV2ebg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 7D495584B4;
+ Mon, 28 Dec 2026 22:25:49 +0000 (UTC)
+From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
+Subject: [PATCH v3 0/3] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
+Date: Mon, 28 Dec 2026 22:25:47 +0000
+Message-Id: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOzhMmsC/52OOw7CMBBEr4JcY+RdCI6ouAei8GdNjEQc2cECo
+ twdOzS0UEzxpNGbmVii6Cmxw2pikbJPPvQFtusVM53qL8S9LcxQ4B4QJddRWefHF89hQE69HYL
+ vR15C0SlT+1xAu7OoW9lIyYppiOT8Y1k5nT+c7vpKZqzq2uh8GkN8Ljcy1N5vixm44NQ6bAQBO
+ JBHW86rjQk3Vhcz/uHE4my0oFY7JQ3At3Oe5zf1cEj1PAEAAA==
+X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Brad Fitzpatrick <brad@danga.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798496748; l=2800;
+ i=brad@danga.com; s=20261011; h=from:subject:message-id;
+ bh=08Dc3P/21YKUJE5l7fstt8bqz1unqfQpfqsvjpSLCMc=;
+ b=Xuaw4BM4qm0XcAwVhB9j678SMzPt8lc3dVgZfkWMrm6YN5f6Mh0V3KQeoM5q1fhlQ6rJQDEYL
+ tE/uvNXAY/aBMch6dn85EV+6qpWQkBEqwOJU6+awZXlWQspvsti+rB2
+X-Developer-Key: i=brad@danga.com; a=ed25519;
+ pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
+X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with auth_id=2018
+X-Original-From: Brad Fitzpatrick <brad@danga.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,132 +101,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: brad@danga.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The plane update merges all the damage clips into one rectangle, and
-sends all of it. When something changes at two corners of the screen,
-the whole screen goes over SPI.
+Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
+whose board dts ships the port disabled with no endpoints.
 
-Send each damage clip separately when this is cheaper. The X server
-(modesetting driver), Weston and wlroots already pass separate clips, so
-they can benefit without changes.
+Patch 1 makes the vop2 binding require the output interface id on
+video port endpoints, so an accidentally miswritten zero reg fails
+dtbs_check at build time. (Which is what bit me while trying to write
+an overlay until I wrote patch 2 in the series, leading to mysterious
+port mux timeouts that look like a VOP2 timing bug.)
 
-Setting the window of a clip takes about 0.2 ms on the board below, with
-the bus at 10, 20 or 60 MHz. Count this time as pixels, and send one
-rectangle as before if the clips look more expensive. Count only 0.15 ms,
-because the CPU needs some time for each pixel too. This also limits the
-work when there are many clips, or when they overlap.
+Patch 2 adds a new NanoPi R3S-LTS board dts, because the
+original R3S has no HDMI port at all: only the LTS revision does,
+per FriendlyELEC's own revision comparison. The shared dts is left
+untouched. HDMI video and audio from the LTS wiring are verified on
+hardware.
 
-It is an estimate, so close to the limit an update can take a bit longer
-than before.
+To: devicetree@vger.kernel.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+To: Sandy Huang <hjc@rock-chips.com>
+To: Heiko Stübner <heiko@sntech.de>
+To: Andy Yan <andyshrk@163.com>
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+To: Damon Ding <damon.ding@rock-chips.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+Changes in v2:
+- Reworked the NanoPi R3S HDMI patch into a new NanoPi R3S-LTS board
+  dts, after review pointed out that the original R3S has no HDMI
+  port: only the LTS revision does, per FriendlyELEC's own revision
+  comparison. The shared rk3566-nanopi-r3s dts is now untouched.
+- Added a rockchip.yaml compatible entry for the LTS board.
 
-Time for one update on a 480x320 ILI9486 display, RGB565, with the SPI
-clock at 20 MHz, best of 20:
+Changes in v3:
+- Dropped the verbose explanation of incorrect endpoint reg values
+  from the vop2 binding description, per review.
 
-                                   before      after
-  2 small areas, far corners       144 ms     2.4 ms
-  32 areas on the whole screen     114 ms      36 ms
-  7 areas of a user interface       64 ms      43 ms
-  1 small area                     2.1 ms     2.1 ms
-  whole screen                     144 ms     144 ms
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Signed-off-by: Brad Fitzpatrick <brad@danga.com>
 ---
- drivers/gpu/drm/drm_mipi_dbi.c | 49 ++++++++++++++++++++++++++++++++--
- 1 file changed, 47 insertions(+), 2 deletions(-)
+Brad Fitzpatrick (3):
+      dt-bindings: display: vop2: require the output interface id in port endpoints
+      dt-bindings: arm: rockchip: add NanoPi R3S-LTS board
+      arm64: dts: rockchip: add NanoPi R3S-LTS board
 
-diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 0aa1a53f9ba37..9ddf3db0130f1 100644
---- a/drivers/gpu/drm/drm_mipi_dbi.c
-+++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -29,6 +29,7 @@
- #include <video/mipi_display.h>
- 
- #define MIPI_DBI_MAX_SPI_READ_SPEED 2000000 /* 2MHz */
-+#define MIPI_DBI_CLIP_SETUP_US 150
- 
- #define DCS_POWER_MODE_DISPLAY			BIT(2)
- #define DCS_POWER_MODE_DISPLAY_NORMAL_MODE	BIT(3)
-@@ -339,6 +340,41 @@ int drm_mipi_dbi_plane_helper_atomic_check(struct drm_plane *plane,
- }
- EXPORT_SYMBOL(drm_mipi_dbi_plane_helper_atomic_check);
- 
-+/*
-+ * Most of the time to set the window of a clip doesn't depend on the bus
-+ * speed. Count it as the pixels that the bus can send in this time, and send
-+ * the clips separately only if this looks cheaper than sending one rectangle
-+ * around all of them. This is an estimate: MIPI_DBI_CLIP_SETUP_US is a bit less
-+ * than the measured time, because the CPU needs some time for each pixel too.
-+ */
-+static bool mipi_dbi_send_clips(struct mipi_dbi_dev *dbidev,
-+				const struct drm_plane_state *old_plane_state,
-+				const struct drm_plane_state *plane_state,
-+				const struct drm_rect *merged)
-+{
-+	unsigned int bpp = drm_format_info(dbidev->pixel_format)->cpp[0] * 8;
-+	unsigned int speed_hz = dbidev->dbi.spi ? dbidev->dbi.spi->max_speed_hz : 0;
-+	unsigned int setup_bits = speed_hz / 1000 * MIPI_DBI_CLIP_SETUP_US / 1000;
-+	int max_cost = drm_rect_width(merged) * drm_rect_height(merged);
-+	struct drm_atomic_helper_damage_iter iter;
-+	int setup_cost = setup_bits / bpp;
-+	struct drm_rect clip;
-+	int cost = 0;
-+
-+	/* Unknown bus speed, or not on SPI */
-+	if (!setup_bits)
-+		return false;
-+
-+	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-+	drm_atomic_for_each_plane_damage(&iter, &clip) {
-+		cost += setup_cost + drm_rect_width(&clip) * drm_rect_height(&clip);
-+		if (cost >= max_cost)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- /**
-  * drm_mipi_dbi_plane_helper_atomic_update - Display update helper
-  * @plane: Plane
-@@ -350,10 +386,12 @@ EXPORT_SYMBOL(drm_mipi_dbi_plane_helper_atomic_check);
- void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 					     struct drm_atomic_commit *state)
- {
-+	struct mipi_dbi_dev *dbidev = drm_to_mipi_dbi_dev(plane->dev);
- 	struct drm_plane_state *plane_state = plane->state;
- 	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
- 	struct drm_framebuffer *fb = plane_state->fb;
- 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
-+	struct drm_atomic_helper_damage_iter iter;
- 	struct drm_rect rect;
- 	int idx, ret;
- 
-@@ -372,8 +410,15 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 		goto out_drm_dev_exit;
- 	}
- 
--	mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
--			  &shadow_plane_state->fmtcnv_state);
-+	if (mipi_dbi_send_clips(dbidev, old_plane_state, plane_state, &rect)) {
-+		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-+		drm_atomic_for_each_plane_damage(&iter, &rect)
-+			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
-+					  &shadow_plane_state->fmtcnv_state);
-+	} else {
-+		mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
-+				  &shadow_plane_state->fmtcnv_state);
-+	}
- 
- 	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
- 
--- 
-2.53.0
+ .../devicetree/bindings/arm/rockchip.yaml          |  5 ++
+ .../bindings/display/rockchip/rockchip-vop2.yaml   | 13 +++++
+ arch/arm64/boot/dts/rockchip/Makefile              |  1 +
+ .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
+ 4 files changed, 85 insertions(+)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+
+Best regards,
+--  
+Brad Fitzpatrick <brad@danga.com>
+
 
