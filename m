@@ -2,97 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47F3606A69C
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC9606A690
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 05:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LI/U3Gbm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D5K24aWe
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DJeP6/Wt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jh9vwb+N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 300F810E6F1;
-	Mon, 28 Dec 2026 05:36:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24C6D10E676;
+	Mon, 28 Dec 2026 05:36:19 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC64D10E6B8
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:57 +0000 (UTC)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F08910E676
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:36:08 +0000 (UTC)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS3p7SA3223475
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:56 GMT
+ 6BS3pLVu3817582
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:36:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=; b=LI/U3Gbm451w1Vek
- TcYUpVaXKpfzX6hsDYBh5nNGD2WbI8F1YFuMqx+nv+Uq/wP4ZVXv2koayRV1/BnY
- G+tRkTkE2x0n+4Yl0yu4SK7ocm+7L3FrdlKYd/elBq1QqK1pTKsUUq3MzvUgf01j
- BN7YuIzQ5FMSkYqHTZ18KK17T99+dSY6jfRRCXKHO6MjHCRG5MHlaGwmSjxVDRXu
- 67Ll2MF5NqoLZzhD6cAyJIlAN3hBUYRFkt3vLJnlJdAHJ/R+SW0AN/6U1M/jOQZP
- cBGSjVg5jpbgjDnCUkP5coVo+4Mp7w0YiD0p1ZAJIUP9jvQcR1eErZXoPYsVyRuQ
- ZtT9Uw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4wh41x8-1
+ wapRibxKblYrdiLBmDAViV7w4jULffXXTjq823PYIdI=; b=DJeP6/Wt5JMQantE
+ Yf74vhPK3Nn+zX6zhjdIedfctbgkpQKnfUzbWVpItKUx6zaxD9AO5svKggeKp7Pb
+ QjO2CO1mxr3w95K7df+uOUwyJQ+fDn10SmLonGus8PzA+VMGcIQaTCCeSc3rwcpW
+ TBRsO1r2R8yfaGjJJSqult9TCpwR1Dy2R3MsD4wHKfYdFRp97JjaHs8Yw9Yh6pD4
+ UgC5OCbl1i4zHzHBmLKDSu4M9zLGWoQZtMAxd7/I9+id4hjFD1VpphEZP651NGDX
+ 7VYTjgQA6uOJ+g4xodcgdlVTHqfjLZ3O4Fb2o5BDtTiQx7Lv591/7smvpihQwrw2
+ IdYUXg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
+ [209.85.216.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt55ym1g0-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:35:56 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id
- 98e67ed59e1d1-3b9b995a7dbso4389088a91.0
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 21:35:56 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:36:06 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id
+ 98e67ed59e1d1-3b9b995a7dbso4389166a91.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 21:36:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798436156; x=1799040956;
+ d=oss.qualcomm.com; s=google; t=1798436166; x=1799040966;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=;
- b=D5K24aWecoC0rRidPQZEWLaLDTDRtqP5xAw/H1IXhZQV0Og6mpoSghALhn0E4asdrC
- sG3LxG7K8zqJfGjRZpL4mhcfTf61LRmZQdqqyOmkIdfQ3nvkdfqibGICgLShxKbWhp7N
- jg6vSXFpOYLheR5PYoYI6j7IU8mkWDNgyagZQnCgxMbnSxhEkPqsyyQ5lPtCG/qy2iFY
- gypbcke6p+v0Yg7TOv95dbgXtXc8Yrrmn1G1fxSc6jfNpsCp5p9xPU5xaXTqRWjEBaza
- CNhbQeTiDFn2WQkZZhKlMz5jUYapc39/1C8qIDOyamXwAdToWlkWH/U28SKPKXFoch/2
- Ox5w==
+ bh=wapRibxKblYrdiLBmDAViV7w4jULffXXTjq823PYIdI=;
+ b=Jh9vwb+N317NWN67g8GwsWodpK3Jp7G4ZszhJqKMqSug3TXpB/tO8LWfsewy15z49I
+ Ghk65IWDJTuD328wJuNkao7pPj1RQo9HLQJpv0Ekw5PcM+EYyIYXe+A0gf8lPBKHogOO
+ RLaBE+3g0FCCJNk90U1erXzAG0vha8pX2yJgAKdhKNfO151KPTON6uCrRiy3qARQ4Erq
+ +cu9KfFjhGUL2wdgsIZiqmjTZZSLteBdMQhkrRNxXdWITJ9cIAamo2OPBRLZNjpz0lHI
+ tCR9Ua8OXPhk6I5NBiL+kpgPbx/pWsXOjVZE5tS1WaDoi/8qMiirOLcI95C+5gQibW8X
+ AfqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798436156; x=1799040956;
+ d=1e100.net; s=20260707; t=1798436166; x=1799040966;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=;
- b=OzycMdCe36lrlnZogzq60b1GhlYTQ8m2H8dHgUwZvCc8mRu1Cb4xQLofeYeuvnAXGu
- +67ZQjv/DR3r1TR/vmoSjsJFqGftspPqjj2/WhW2jIQtwqICta6XMMy4NANmqW/pEIaW
- VLMnhh4vZFf46lZD7xGjkDYxbkR/b2dfyg+fknDS+WSbFxPL9mOQ5h2xT53FX+c7OB60
- 5tc6Gn37GtyUUlOEZEBXWLKhUm8N4EuhIEG1mUirPpalgijQKNyUpPlvKi+Q2K17xuEV
- tROa1a5cWURQrx0w2XLZR/CQHLJ1OR5EUGpqXfaW9DDrznViX2QEu7uaZxv2BIlXW/2n
- 1hfQ==
+ bh=wapRibxKblYrdiLBmDAViV7w4jULffXXTjq823PYIdI=;
+ b=RfAlBqByeK4MwlaoNF7ifqDlHVPz8OQ0xLnrMk0Ll3oFbaJvzVxU3lMAgpN2KOWU52
+ YKhp2ku/2tTCchAjTGGQGkeMUhoMSA9bKeOuElrC1IKnyX6a+zfz/x78dAIFkFpENn7/
+ +lNSpWGMccyX1hV61nx4VbJEafeiYbvnYDwO6mbwqoCy+wI9ol0m01Aqd6zdCqSj70Fb
+ VQOglC39948hhnn7hvGV2aW5Fve9nRBGKBiq4deP/WDXMa5J0uL8IeXJb5/58w5BJRcv
+ xvVkYdZEycgLagJtBDeRHB3YTo+Y6rV0AyhJlwkgTpQg4XXLMMhIUUFX37El3fCsXUMH
+ uG/w==
 X-Forwarded-Encrypted: i=1;
- AL+hErFGKTyf1f/d22IIy0LtKXq5mj/4gSpRzDtKir8g0cA5Qto3dxEwSGyG0a1k35UnX1fowlFmNRDPyvA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHvRGYwfAuSDo9lRXndhDYb+rixjnLTDLJRrebH8m78a6FUkkUj
- SNGk04bF7PvacEDzdVRKCTKShNSDxBwZKTKubWOyTG772zuhS+FmKpqe6mzySjudri43ZKztxXe
- EagMYoqV1V/S/h8PGeoQIpw5WKC/25gJVgTh4tsli4i4RhNGgAN9x4/I4opmonjJRPnO8cPE=
-X-Gm-Gg: AZFdTZcfGguM8sMVAH5DpGGaXm3eQo/MoQB5IG4eX8DEC3jX9s8CNDpf+ZoXtjIRhsA
- 3FYYxapyDtHy8DjUl1XYcGo62CuDCP9A04jb2bJ6OcVLCS0rSMCP3XUTY6vBwTJ1sfmxN0oBUOy
- bLeoBLQPuH4aprh0gYgMoPdf7Wu/37/fBW9MrC4z15W8qU8JTzygCV5MEt0yawhYBGESYg//kSa
- yxsix1SOLXxvzt9MJ8uyb735SCea/TplGHI516Rg4nSHqFYFb9l66c9ktnK2dEQD6xjaTC8yd7z
- 22mN4Fkf6ilW+Aaw0idFl8j9UvNFyNPTaFNxu2h4eQUK7gF1Wz1RhHmP6XJ2vUmxVcs2h2ayvRM
- 4rHYm2GAgU+SkvskaFgUn8N5hR2rZohbIj4j5FzFXFR7CutMekWCUcLBhnROPAgJVrUu8gcqt85
- D5NxXLIJInvyTAlqY=
-X-Received: by 2002:a17:90b:2244:b0:3bb:6705:2651 with SMTP id
- 98e67ed59e1d1-3bbbb482bdamr10473493a91.16.1798436155211; 
- Sun, 27 Dec 2026 21:35:55 -0800 (PST)
-X-Received: by 2002:a17:90b:2244:b0:3bb:6705:2651 with SMTP id
- 98e67ed59e1d1-3bbbb482bdamr10473445a91.16.1798436154583; 
- Sun, 27 Dec 2026 21:35:54 -0800 (PST)
+ AL+hErFK9rDKgh79d40mda8RyBVRWg0+780BRBMPDH6csL7ANNZStX8pNwC+8f60GSDJ9R1wKunOjtv9/Zo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGoSBI5dQ5nmp5Gp3i/KvdMgCSy5B8Gg9IiUIC4R3Svu3K9KRJk
+ tpkNNUC40MSlt9F2c7kJvR3toHq4VsYCT8EnqS0eygmnpLKuLOsfM2D1qyAV8x9PPCoIugv6XQr
+ DcB5LvuXbvoOqkqqlFwZRKoEC+0bZUoNR26CH2AGc36syIM898VSFmbiwXsJ9uMKjQLDVJXU=
+X-Gm-Gg: AZFdTZdFEPiHGP8lHHmGvgJRprfHVAnq0aNsomdPz/ODcll1wL6NHvD24rx69vyb4qt
+ MRCl8TaYh8GKgkEIt/0Ip7XPKZqGcFIpZi4C/uepFina4I5RH6X3YdUSo5qUmOqADQ2UX5lp7d4
+ Wu9hyS++4LihvQYNWBNYGVkPx6iCRomrWCzuSr1495yPdQ0iWwibkdVZZq/phle/hhAUU1Vd7Jw
+ d0+Ww/0Z590uP89G7wkbpC02A/B5eiP+McQ+QXwuI7h50YTvTaOG29jhGw5ZpfwalKGWQ8MY3JH
+ qJXIufQ0rOo+0cnzx7l7G9Cf/EKQSiWBowcDgqLXVb+/U0X4xuZLbh7/FyVBXkzDRz8Xe1iek2I
+ gZMN+jitRRikcxo2+g4GRk3TEMyamU6bPXWZhK802ygPCt4Pz/4iasfTrIjRawqqT9qMNv/dsXX
+ JPgAk/Arf3huX6XQQ=
+X-Received: by 2002:a17:90b:2885:b0:3bb:7e99:a198 with SMTP id
+ 98e67ed59e1d1-3bbbb7c1bbcmr12548182a91.32.1798436165508; 
+ Sun, 27 Dec 2026 21:36:05 -0800 (PST)
+X-Received: by 2002:a17:90b:2885:b0:3bb:7e99:a198 with SMTP id
+ 98e67ed59e1d1-3bbbb7c1bbcmr12548135a91.32.1798436164910; 
+ Sun, 27 Dec 2026 21:36:04 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.44
+ 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 21:35:54 -0800 (PST)
+ Sun, 27 Dec 2026 21:36:04 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:34 +0530
-Subject: [PATCH v5 03/26] accel/qda: Add compute context bank devices
+Date: Mon, 28 Dec 2026 11:04:35 +0530
+Subject: [PATCH v5 04/26] accel/qda: Assign a context bank to each session
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-3-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-4-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -122,38 +122,38 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
  Bharath Kumar <quic_bkumar@quicinc.com>,
  Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=12799;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=17453;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=ODAWb3nYK43UueF0hzZDZwFDHs11oKm6fpEpXFJwvuk=;
- b=X6sJpcGx2jEo6o/+1ZUdXx2V1wYASkBrTM86HkEGNoHpnyUGSKIEgpENzlhsds2UPHJZ49v1X
- KySXxCt88GNCVZ4pALZa5cyuxaCbA6lLy4xy+bXcbiM8zT+Km82SH/6
+ bh=d9Vh+FMedn0t9qVf+4MgwGhE20mbd8cdQXmDL6APwRw=;
+ b=z5qTnDGOuwsjPCoZq/jLGtkBZyV0Hb39PgdL8Th3PVRxWvERvSD7kYzojdwfWaz6FpxvQ444v
+ vyvWv0kWjQ8BijlQDoEg7QGyOHEtZ7ZhdwOqwYuBX57jatyR+rVlL1C
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXypl9yP1HLK4Y
- UTowRRkypUyry1g9N+lhTavlUqoU0w0eMttDPTYGfvUVG1Ax7cMpDw78u4gyourZ8sv7yLlz+Oa
- wu5JxL6bbLQJrovvU1HsmOi5tFbBrvzl73kEyXDkX15Y2fQ78O1d+Xow01tY86z5c+96pzj2/0/
- RfRXFE9k1TSdPycI2bpQA2uAMAnkXhusm56rzYKm3AXR94vJ3oTUoz1QEWjODxPrqyoOtm9NNGA
- VYhVk3wMSuI/XmQqa0DZdLtYsD2b/crAqrwprGHo4TAL/tIQ0SGs0oP7eHR/yJQvqN407YtzVL5
- s9U0pcRLTpj/aYsn5vZXOc3BAl1CeUxMk4galJ+4FGGPYare4lvQBB2W108JgQ06Og4itFPJFvx
- hDVzMqv4nit8W4J+vOjVwwj0nRpA06z796bDoE2z0GQ8LJlxPaFmOgU3vJAOzFkUlD/a/9w+F1V
- PIfeN7TtoWXtVOkwKXA==
-X-Proofpoint-ORIG-GUID: OMXfrF71R1_pQ5aPkytsFnhOC2CijCQn
-X-Authority-Analysis: v=2.4 cv=dJkzC+Zb c=1 sm=1 tr=0 ts=6b31f53c cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX+zTEnx3C7qRF
+ YVcVUxc/ir4YqK/j5ppd0RAdkXydg8rqsOgboTtGpmYNuGBU0xVdS84dZB9XYBxDlnk1wv+DRZ3
+ KiZmzo2ibegh29VIEF4gQAjnyxvhs1E=
+X-Proofpoint-ORIG-GUID: fMSczoQOEfU7SC6r5pFF8OeW_zH3yhMq
+X-Proofpoint-GUID: fMSczoQOEfU7SC6r5pFF8OeW_zH3yhMq
+X-Authority-Analysis: v=2.4 cv=c/Q+0h9l c=1 sm=1 tr=0 ts=6b31f547 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=btDW3Q5ibDwUYb-Te6sA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX1Vv/b8h0SC2a
- JPZlDHhRQhGYfCwNPK73HwdtZ9himXrBuBojxbT3xqo6Y8bZ+UtJsCpbaAlCiel+fQ+09qk9VK1
- 64m/2onhAyZ8njTfD5F+MFb0xaSEM1A=
-X-Proofpoint-GUID: OMXfrF71R1_pQ5aPkytsFnhOC2CijCQn
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=vbzk6Z98Z6Qeo9ramqoA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX8tn/05QWkuqB
+ tq3j+gCpQSWOXH8rYPnLewPIwybvffkp3jxdnCagmbCRPhdKY5SlfJu0iZBapOqN/MMR3qzquig
+ qthX+yfNc/Im6thwcYL86SCWxaftoTgEcdo6Ohz2uvp8/k2Q3EFEnPJxYQ3X5Ja/mYe3ecz9p95
+ QmrGxkcPaFujw+ziJDljX+B2Rwwz9Jw3RRbSregaED5sNEWAA6jas5/shX0zuJftwPCLHk7KLjY
+ WFK3gKUCzKMt/1EW+5H75ZSNMp2Ectie84fxm6fE3Mw67yY9Ar590hF3slnL+2tvv6RY3K7R+cz
+ a9jhnAOxbBNSv2cZg2wpyHyeQMmDiDbYyfp3VoJghdc9lW0y5z1dt2Z6/YgzBrckhYBjVdIr+d2
+ 7WKGeVE8LpDQQBSJY1cw0M3/zp5TZv2qjvt3EQ6RyumDQIsrI2q8oUFiIvdTDZUtWVPvpBxaBBg
+ bcS2jYLvJY8qv4xyzkA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0 bulkscore=0
+ priorityscore=1501 bulkscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ spamscore=0 phishscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -175,392 +175,547 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DSP does not access memory through a single IOMMU domain. Its
-device tree node describes a set of context banks, one
-"qcom,fastrpc-compute-cb" child node each, and every context bank has
-its own SMMU address space. Later patches give each session a context
-bank of its own so that sessions cannot reach each other's buffers, but
-that needs a struct device per context bank to allocate from.
+Buffers a session gives to the DSP have to be mapped into one of the
+DSP's context banks, and the DSP identifies them by an address in that
+context bank's address space. If two sessions allocated from the same
+context bank, each would be able to reach the other's buffers through
+addresses the DSP accepts, so a context bank must not be shared.
 
-Create a platform device for each context bank node when the rpmsg
-channel probes, and destroy them again when the channel goes away or
-probe fails. No driver binds to these devices, so the driver core never
-runs dma_configure() for them; call of_dma_configure() per context bank
-instead, so that dma-coherent, dma-ranges and the IOMMU link are in
-place before any buffer is allocated from the bank.
+Keep the context banks of a device in a registry sized to the number of
+nodes found in the device tree, and hand each session one of them,
+exclusively, until the session is released. A session that asks when
+none is free gets -EBUSY rather than sharing. Nothing allocates from a
+context bank yet; that comes with the DMA backend.
 
-The IOMMU core does run dma_configure() from the platform bus notifier
-when the device is added, but it has nowhere to report a deferral to and
-discards it, which is what happens when the SMMU has not probed yet. As
-nothing ever binds to the device, nothing retries it either. Calling it
-here is what lets -EPROBE_DEFER be acted on, and a bank that claims
-"iommus" but ended up without a group is rejected rather than left to
-allocate from an address space the DSP cannot resolve.
+A context bank is reference counted and held both by the registry and
+by the session that owns it. The rpmsg channel can go away while a file
+is still open, which destroys the context bank devices, so the session
+keeps the object alive until it closes rather than leaving a dangling
+pointer behind.
 
--EPROBE_DEFER fails the channel probe, so it is retried once the SMMU is
-up. Any other failure is confined to the one bank: it is destroyed and
-the channel comes up with the banks that did work, because failing the
-probe only makes the DSP reopen the channel again.
+qda_cb.c's cb_devs list and the new qda_memory_manager registry track
+the same set of context banks but for different reasons, and keeping
+them separate is deliberate. cb_devs exists to run the platform_device
+create/destroy dance against the device tree; nothing there knows about
+sessions. qda_memory_manager exists to answer a different question -
+which context bank, if any, is free right now - and is the only place
+that needs the per-session exclusivity rule from the second paragraph
+above. It is deliberately kept independent of GEM: the context bank
+registry has to be consulted (and a bank assigned) before any buffer
+exists to attach a GEM helper to, and the same registry will grow to
+hold each bank's IOMMU/DMA state once the DMA backend lands, which has
+no natural home on a GEM object either. Folding the two together would
+make qda_cb.c respond to session lifetime, or qda_memory_manager drive
+of_platform_device_create()/destroy(), neither of which is its job.
 
-The devices are created before the DRM device is registered, so user
-space can never reach a context bank that does not exist yet. They are
-destroyed after drm_dev_unplug(), which makes sure no ioctl is still
-running against them.
-
-The width of the address space the DSP can reach differs between SoCs
-and DSPs: the CDSP on Kaanapali and the platforms that use it as their
-fallback compatible can address 34 bits, everything else 32. Carry this
-in struct qda_soc_data, selected through the OF match data of the two
-compatibles the binding defines, and apply it to each context bank with
-dma_set_mask(). All CDSP instances share the CDSP width, which the
-domain enum resolved during probe already captures. The remaining
-per-SoC parameters are added together with the code that uses them.
+Note that this inherits a property of the existing fastrpc driver: a
+DSP has only a handful of context banks, so a process that opens the
+device repeatedly can take all of them and keep others off the DSP.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/Makefile    |   4 +-
- drivers/accel/qda/qda_cb.c    | 111 ++++++++++++++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_cb.h    |  29 +++++++++++
- drivers/accel/qda/qda_drv.c   |   2 +
- drivers/accel/qda/qda_drv.h   |   6 +++
- drivers/accel/qda/qda_rpmsg.c |  21 ++++++--
- drivers/accel/qda/qda_soc.c   |  28 +++++++++++
- drivers/accel/qda/qda_soc.h   |  30 ++++++++++++
- 8 files changed, 227 insertions(+), 4 deletions(-)
+ drivers/accel/qda/Makefile             |   1 +
+ drivers/accel/qda/qda_cb.c             |  45 ++++++++-
+ drivers/accel/qda/qda_drv.c            |  30 +++++-
+ drivers/accel/qda/qda_drv.h            |   7 ++
+ drivers/accel/qda/qda_memory_manager.c | 176 +++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_memory_manager.h |  69 +++++++++++++
+ drivers/accel/qda/qda_rpmsg.c          |  27 ++++-
+ 7 files changed, 350 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/accel/qda/Makefile b/drivers/accel/qda/Makefile
-index dbe809067a8b..4f2f236086a4 100644
+index 4f2f236086a4..1ca991e198ed 100644
 --- a/drivers/accel/qda/Makefile
 +++ b/drivers/accel/qda/Makefile
-@@ -6,5 +6,7 @@
- obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
- 
+@@ -8,5 +8,6 @@ obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
  qda-y := \
-+	qda_cb.o \
+ 	qda_cb.o \
  	qda_drv.o \
--	qda_rpmsg.o
-+	qda_rpmsg.o \
-+	qda_soc.o
++	qda_memory_manager.o \
+ 	qda_rpmsg.o \
+ 	qda_soc.o
 diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
-new file mode 100644
-index 000000000000..892d63676c98
---- /dev/null
+index 892d63676c98..ec1e891cbda8 100644
+--- a/drivers/accel/qda/qda_cb.c
 +++ b/drivers/accel/qda/qda_cb.c
-@@ -0,0 +1,111 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+#include <linux/dma-mapping.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_platform.h>
-+#include <linux/slab.h>
-+#include <drm/drm_print.h>
-+#include "qda_cb.h"
-+#include "qda_drv.h"
-+#include "qda_soc.h"
-+
-+static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_node)
+@@ -8,8 +8,44 @@
+ #include <drm/drm_print.h>
+ #include "qda_cb.h"
+ #include "qda_drv.h"
++#include "qda_memory_manager.h"
+ #include "qda_soc.h"
+ 
++static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev)
 +{
-+	struct qda_cb_dev *entry;
-+	struct platform_device *pdev;
-+	u32 dma_bits;
++	struct qda_iommu_device *iommu_dev;
 +	int ret;
 +
-+	pdev = of_platform_device_create(cb_node, NULL, qdev->dev);
-+	if (!pdev) {
-+		drm_err(&qdev->drm_dev, "Failed to create CB device for %pOFn\n", cb_node);
-+		return -ENODEV;
-+	}
++	iommu_dev = kzalloc_obj(*iommu_dev);
++	if (!iommu_dev)
++		return -ENOMEM;
 +
-+	/*
-+	 * No driver binds to a context bank device, so nothing retries its DMA
-+	 * setup: the IOMMU core does run dma_configure() for the device from
-+	 * the platform bus notifier when it is added, but it discards a
-+	 * deferral, which is what happens when the SMMU has not probed yet.
-+	 * Run it here, where -EPROBE_DEFER can be reported to the caller, so
-+	 * that dma-coherent, dma-ranges and the IOMMU link are in place before
-+	 * any buffer is allocated from the bank. A bank that claims an IOMMU
-+	 * but did not get a group would otherwise allocate from an address
-+	 * space the DSP cannot resolve.
-+	 */
-+	ret = of_dma_configure(&pdev->dev, cb_node, true);
-+	if (!ret && of_property_present(cb_node, "iommus") &&
-+	    !device_iommu_mapped(&pdev->dev))
-+		ret = -ENODEV;
++	iommu_dev->dev = cb_dev;
++	iommu_dev->qdev = qdev;
++
++	ret = qda_memory_manager_register_device(qdev->iommu_mgr, iommu_dev);
 +	if (ret) {
-+		if (ret != -EPROBE_DEFER)
-+			drm_err(&qdev->drm_dev, "DMA/IOMMU setup failed for %pOFn: %d\n",
-+				cb_node, ret);
-+		goto err_destroy;
++		drm_err(&qdev->drm_dev, "Failed to register context bank: %d\n", ret);
++		kfree(iommu_dev);
++		return ret;
 +	}
 +
-+	dma_bits = qda_soc_dma_addr_bits(qdev);
-+	ret = dma_set_mask(&pdev->dev, DMA_BIT_MASK(dma_bits));
-+	if (ret) {
-+		drm_err(&qdev->drm_dev, "%u-bit DMA enable failed for %pOFn: %d\n",
-+			dma_bits, cb_node, ret);
-+		goto err_destroy;
-+	}
-+
-+	entry = kzalloc_obj(*entry);
-+	if (!entry) {
-+		ret = -ENOMEM;
-+		goto err_destroy;
-+	}
-+
-+	entry->pdev = pdev;
-+	list_add_tail(&entry->node, &qdev->cb_devs);
-+
-+	return 0;
-+
-+err_destroy:
-+	of_platform_device_destroy(&pdev->dev, NULL);
-+	return ret;
-+}
-+
-+int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
-+{
-+	struct device_node *child;
-+	int ret;
-+
-+	for_each_available_child_of_node(parent_node, child) {
-+		if (!of_device_is_compatible(child, "qcom,fastrpc-compute-cb"))
-+			continue;
-+
-+		ret = qda_create_cb_device(qdev, child);
-+		/*
-+		 * A bank that is only waiting for its SMMU is worth retrying
-+		 * the whole probe for. Any other failure is confined to that
-+		 * one bank: the channel comes up with the banks that did
-+		 * work, because failing the probe only makes the DSP reopen
-+		 * the channel again.
-+		 */
-+		if (ret == -EPROBE_DEFER) {
-+			of_node_put(child);
-+			qda_cb_unpopulate(qdev);
-+			return ret;
-+		}
-+		if (ret)
-+			drm_warn(&qdev->drm_dev, "Skipping context bank %pOFn: %d\n",
-+				 child, ret);
-+	}
++	dev_set_drvdata(cb_dev, iommu_dev);
 +
 +	return 0;
 +}
 +
-+void qda_cb_unpopulate(struct qda_dev *qdev)
++static void qda_cb_teardown_device(struct device *cb_dev)
 +{
-+	struct qda_cb_dev *entry, *tmp;
++	struct qda_iommu_device *iommu_dev = dev_get_drvdata(cb_dev);
 +
-+	list_for_each_entry_safe(entry, tmp, &qdev->cb_devs, node) {
-+		list_del(&entry->node);
-+		of_platform_device_destroy(&entry->pdev->dev, NULL);
-+		kfree(entry);
-+	}
++	if (!iommu_dev)
++		return;
++
++	qda_memory_manager_unregister_device(iommu_dev->qdev->iommu_mgr, iommu_dev);
++	dev_set_drvdata(cb_dev, NULL);
 +}
-diff --git a/drivers/accel/qda/qda_cb.h b/drivers/accel/qda/qda_cb.h
-new file mode 100644
-index 000000000000..070dc1de67a0
---- /dev/null
-+++ b/drivers/accel/qda/qda_cb.h
-@@ -0,0 +1,29 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
 +
-+#ifndef __QDA_CB_H__
-+#define __QDA_CB_H__
+ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_node)
+ {
+ 	struct qda_cb_dev *entry;
+@@ -53,10 +89,14 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
+ 		goto err_destroy;
+ 	}
+ 
++	ret = qda_cb_setup_device(qdev, &pdev->dev);
++	if (ret)
++		goto err_destroy;
 +
-+#include <linux/list.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include "qda_drv.h"
-+
-+/**
-+ * struct qda_cb_dev - Bookkeeping for one compute context bank device
-+ */
-+struct qda_cb_dev {
-+	/** @node: Entry in &qda_dev.cb_devs */
-+	struct list_head node;
-+	/** @pdev: Platform device created for the context bank node */
-+	struct platform_device *pdev;
-+};
-+
-+/* Create a device for each context bank child node of @parent_node */
-+int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node);
-+/* Destroy every context bank device created by qda_cb_populate() */
-+void qda_cb_unpopulate(struct qda_dev *qdev);
-+
-+#endif /* __QDA_CB_H__ */
+ 	entry = kzalloc_obj(*entry);
+ 	if (!entry) {
+ 		ret = -ENOMEM;
+-		goto err_destroy;
++		goto err_teardown;
+ 	}
+ 
+ 	entry->pdev = pdev;
+@@ -64,6 +104,8 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
+ 
+ 	return 0;
+ 
++err_teardown:
++	qda_cb_teardown_device(&pdev->dev);
+ err_destroy:
+ 	of_platform_device_destroy(&pdev->dev, NULL);
+ 	return ret;
+@@ -105,6 +147,7 @@ void qda_cb_unpopulate(struct qda_dev *qdev)
+ 
+ 	list_for_each_entry_safe(entry, tmp, &qdev->cb_devs, node) {
+ 		list_del(&entry->node);
++		qda_cb_teardown_device(&entry->pdev->dev);
+ 		of_platform_device_destroy(&entry->pdev->dev, NULL);
+ 		kfree(entry);
+ 	}
 diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-index f4430332ff6e..6ecb6a966f68 100644
+index 6ecb6a966f68..a99e23933f6b 100644
 --- a/drivers/accel/qda/qda_drv.c
 +++ b/drivers/accel/qda/qda_drv.c
-@@ -65,6 +65,8 @@ struct qda_dev *qda_alloc_device(struct device *dev)
- 	if (IS_ERR(qdev))
- 		return ERR_CAST(qdev);
+@@ -39,13 +39,19 @@ static int qda_open(struct drm_device *dev, struct drm_file *file)
+ 	return 0;
+ }
  
-+	INIT_LIST_HEAD(&qdev->cb_devs);
+-static void qda_postclose(struct drm_device *dev, struct drm_file *file)
++static void qda_session_free(struct qda_session *session)
+ {
+-	struct qda_session *session = file->driver_priv;
++	if (session->assigned_iommu_dev)
++		qda_memory_manager_release_device(session->assigned_iommu_dev);
+ 
+ 	kfree(session);
+ }
+ 
++static void qda_postclose(struct drm_device *dev, struct drm_file *file)
++{
++	qda_session_free(file->driver_priv);
++}
 +
+ DEFINE_DRM_ACCEL_FOPS(qda_accel_fops);
+ 
+ static const struct drm_driver qda_drm_driver = {
+@@ -70,6 +76,26 @@ struct qda_dev *qda_alloc_device(struct device *dev)
  	return qdev;
  }
  
++int qda_init_device(struct qda_dev *qdev, int num_cbs)
++{
++	int ret;
++
++	qdev->iommu_mgr = devm_kzalloc(qdev->dev, sizeof(*qdev->iommu_mgr), GFP_KERNEL);
++	if (!qdev->iommu_mgr)
++		return -ENOMEM;
++
++	ret = qda_memory_manager_init(qdev->iommu_mgr, num_cbs);
++	if (ret)
++		drm_err(&qdev->drm_dev, "Failed to initialize memory manager: %d\n", ret);
++
++	return ret;
++}
++
++void qda_deinit_device(struct qda_dev *qdev)
++{
++	qda_memory_manager_exit(qdev->iommu_mgr);
++}
++
+ int qda_register_device(struct qda_dev *qdev)
+ {
+ 	int ret;
 diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
-index c38d9849bb2f..54096799e01b 100644
+index 54096799e01b..8a5ccf8496af 100644
 --- a/drivers/accel/qda/qda_drv.h
 +++ b/drivers/accel/qda/qda_drv.h
-@@ -7,11 +7,13 @@
- #define __QDA_DRV_H__
- 
- #include <linux/device.h>
-+#include <linux/list.h>
- #include <linux/rpmsg.h>
- #include <linux/types.h>
+@@ -13,6 +13,7 @@
  #include <drm/drm_device.h>
  #include <drm/drm_drv.h>
  #include <drm/drm_file.h>
-+#include "qda_soc.h"
++#include "qda_memory_manager.h"
+ #include "qda_soc.h"
  
  /* Driver identification */
- #define QDA_DRIVER_NAME "qda"
-@@ -63,6 +65,10 @@ struct qda_dev {
- 	struct rpmsg_device *rpdev;
- 	/** @dev: Underlying Linux device */
- 	struct device *dev;
-+	/** @cb_devs: Compute context-bank (CB) child devices */
-+	struct list_head cb_devs;
-+	/** @soc_data: Per-SoC DSP integration parameters */
-+	const struct qda_soc_data *soc_data;
- 	/**
- 	 * @dsp_name: Name of the DSP domain, as given by @label
- 	 *
-diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-index 5407f9954e16..ab815d13e4ae 100644
---- a/drivers/accel/qda/qda_rpmsg.c
-+++ b/drivers/accel/qda/qda_rpmsg.c
-@@ -7,11 +7,13 @@
- #include <linux/string.h>
- #include <drm/drm_print.h>
- 
-+#include "qda_cb.h"
- #include "qda_drv.h"
-+#include "qda_soc.h"
- 
- static const struct of_device_id qda_rpmsg_of_match[] = {
--	{ .compatible = "qcom,kaanapali-fastrpc" },
--	{ .compatible = "qcom,fastrpc" },
-+	{ .compatible = "qcom,kaanapali-fastrpc", .data = &kaanapali_soc_data },
-+	{ .compatible = "qcom,fastrpc", .data = &default_soc_data },
- 	{ }
+@@ -50,6 +51,8 @@ struct qda_session {
+ 	struct qda_dev *qda_dev;
+ 	/** @file: The drm_file this session belongs to */
+ 	struct drm_file *file;
++	/** @assigned_iommu_dev: Context bank owned by this session, or NULL */
++	struct qda_iommu_device *assigned_iommu_dev;
  };
- MODULE_DEVICE_TABLE(of, qda_rpmsg_of_match);
-@@ -83,6 +85,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
- 	 */
- 	drm_dev_unplug(&qdev->drm_dev);
- 	qdev->rpdev = NULL;
-+	qda_cb_unpopulate(qdev);
- }
  
- static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
-@@ -94,6 +97,10 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (IS_ERR(qdev))
- 		return PTR_ERR(qdev);
+ /**
+@@ -67,6 +70,8 @@ struct qda_dev {
+ 	struct device *dev;
+ 	/** @cb_devs: Compute context-bank (CB) child devices */
+ 	struct list_head cb_devs;
++	/** @iommu_mgr: Registry of this device's context banks */
++	struct qda_memory_manager *iommu_mgr;
+ 	/** @soc_data: Per-SoC DSP integration parameters */
+ 	const struct qda_soc_data *soc_data;
+ 	/**
+@@ -97,6 +102,8 @@ static inline struct qda_dev *qda_dev_from_drm(struct drm_device *dev)
+ struct qda_dev *qda_alloc_device(struct device *dev);
  
-+	qdev->soc_data = of_device_get_match_data(&rpdev->dev);
-+	if (!qdev->soc_data)
-+		return -ENODEV;
-+
- 	ret = of_property_read_string(rpdev->dev.of_node, "label", &qdev->dsp_name);
- 	if (ret) {
- 		dev_err(&rpdev->dev, "Missing 'label' property in DT node: %d\n", ret);
-@@ -106,7 +113,15 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return ret;
- 	}
+ /* Core device lifecycle */
++int qda_init_device(struct qda_dev *qdev, int num_cbs);
++void qda_deinit_device(struct qda_dev *qdev);
+ int qda_register_device(struct qda_dev *qdev);
  
--	return qda_register_device(qdev);
-+	ret = qda_cb_populate(qdev, rpdev->dev.of_node);
-+	if (ret)
-+		return ret;
-+
-+	ret = qda_register_device(qdev);
-+	if (ret)
-+		qda_cb_unpopulate(qdev);
-+
-+	return ret;
- }
- 
- static struct rpmsg_driver qda_rpmsg_driver = {
-diff --git a/drivers/accel/qda/qda_soc.c b/drivers/accel/qda/qda_soc.c
+ #endif /* __QDA_DRV_H__ */
+diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/qda_memory_manager.c
 new file mode 100644
-index 000000000000..ffe0bb7a23cb
+index 000000000000..87e8d3485e81
 --- /dev/null
-+++ b/drivers/accel/qda/qda_soc.c
-@@ -0,0 +1,28 @@
++++ b/drivers/accel/qda/qda_memory_manager.c
+@@ -0,0 +1,176 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <drm/drm_print.h>
 +#include "qda_drv.h"
-+#include "qda_soc.h"
++#include "qda_memory_manager.h"
 +
-+const struct qda_soc_data kaanapali_soc_data = {
-+	.dma_addr_bits_cdsp = 34,
-+	.dma_addr_bits_default = 32,
-+};
++static void iommu_device_free(struct kref *ref)
++{
++	kfree(container_of(ref, struct qda_iommu_device, ref));
++}
 +
-+const struct qda_soc_data default_soc_data = {
-+	.dma_addr_bits_cdsp = 32,
-+	.dma_addr_bits_default = 32,
-+};
++static struct qda_iommu_device *assign_available_device(struct qda_memory_manager *mem_mgr,
++							struct qda_session *session)
++{
++	struct qda_iommu_device *selected_dev = NULL;
++	int i;
++
++	for (i = 0; i < mem_mgr->max_devices; i++) {
++		struct qda_iommu_device *iommu_dev = mem_mgr->devices[i];
++
++		if (!iommu_dev)
++			continue;
++
++		guard(spinlock_irqsave)(&iommu_dev->lock);
++		if (!iommu_dev->assigned_session) {
++			iommu_dev->assigned_session = session;
++			selected_dev = iommu_dev;
++			kref_get(&selected_dev->ref);
++			break;
++		}
++	}
++
++	return selected_dev;
++}
 +
 +/**
-+ * qda_soc_dma_addr_bits() - DMA address width of a device's context banks
-+ * @qdev: QDA device
++ * qda_memory_manager_assign_device() - Give a session a context bank
++ * @mem_mgr: Memory manager of the device
++ * @session: Session to assign a context bank to
 + *
-+ * Return: Number of DMA address bits the DSP can address on @qdev
++ * Assigns a free context bank to @session, which then owns it exclusively
++ * until the session is released. Does nothing if the session already has
++ * one.
++ *
++ * On success the session owns a reference on the context bank and must
++ * release it with qda_memory_manager_release_device().
++ *
++ * Return: 0 on success, -EBUSY if every context bank is already taken
 + */
-+u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev)
++int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
++				     struct qda_session *session)
 +{
-+	if (qdev->domain == QDA_DOMAIN_CDSP)
-+		return qdev->soc_data->dma_addr_bits_cdsp;
++	struct qda_iommu_device *selected_dev;
 +
-+	return qdev->soc_data->dma_addr_bits_default;
++	guard(mutex)(&mem_mgr->assignment_lock);
++
++	if (session->assigned_iommu_dev)
++		return 0;
++
++	selected_dev = assign_available_device(mem_mgr, session);
++	if (!selected_dev) {
++		drm_dbg_driver(&session->qda_dev->drm_dev, "No context bank available\n");
++		return -EBUSY;
++	}
++
++	session->assigned_iommu_dev = selected_dev;
++
++	return 0;
 +}
-diff --git a/drivers/accel/qda/qda_soc.h b/drivers/accel/qda/qda_soc.h
++
++/**
++ * qda_memory_manager_release_device() - Release a session's context bank
++ * @iommu_dev: Device previously obtained from qda_memory_manager_assign_device()
++ *
++ * Drops the session's reference and frees the context bank up for the next
++ * session.
++ */
++void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev)
++{
++	scoped_guard(spinlock_irqsave, &iommu_dev->lock)
++		iommu_dev->assigned_session = NULL;
++
++	kref_put(&iommu_dev->ref, iommu_device_free);
++}
++
++/**
++ * qda_memory_manager_register_device() - Add a context bank to the registry
++ * @mem_mgr: Memory manager of the device
++ * @iommu_dev: Context bank to register
++ *
++ * Return: 0 on success, -ENOSPC if the registry is full
++ */
++int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
++				       struct qda_iommu_device *iommu_dev)
++{
++	int i;
++
++	spin_lock_init(&iommu_dev->lock);
++	kref_init(&iommu_dev->ref);
++	iommu_dev->assigned_session = NULL;
++
++	guard(mutex)(&mem_mgr->assignment_lock);
++	for (i = 0; i < mem_mgr->max_devices; i++) {
++		if (!mem_mgr->devices[i]) {
++			mem_mgr->devices[i] = iommu_dev;
++			return 0;
++		}
++	}
++
++	return -ENOSPC;
++}
++
++/**
++ * qda_memory_manager_unregister_device() - Remove a context bank
++ * @mem_mgr: Memory manager of the device
++ * @iommu_dev: Context bank to unregister
++ *
++ * Takes the registry's reference away. The object itself stays alive until
++ * any session still holding it is released.
++ */
++void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
++					  struct qda_iommu_device *iommu_dev)
++{
++	int i;
++
++	scoped_guard(mutex, &mem_mgr->assignment_lock) {
++		for (i = 0; i < mem_mgr->max_devices; i++) {
++			if (mem_mgr->devices[i] == iommu_dev) {
++				mem_mgr->devices[i] = NULL;
++				break;
++			}
++		}
++	}
++
++	kref_put(&iommu_dev->ref, iommu_device_free);
++}
++
++/**
++ * qda_memory_manager_init() - Initialise the context bank registry
++ * @mem_mgr: Memory manager to initialise
++ * @max_devices: Number of context banks to make room for
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++int qda_memory_manager_init(struct qda_memory_manager *mem_mgr, int max_devices)
++{
++	if (max_devices <= 0)
++		return -EINVAL;
++
++	mem_mgr->devices = kcalloc(max_devices, sizeof(*mem_mgr->devices), GFP_KERNEL);
++	if (!mem_mgr->devices)
++		return -ENOMEM;
++
++	mem_mgr->max_devices = max_devices;
++	mutex_init(&mem_mgr->assignment_lock);
++
++	return 0;
++}
++
++/**
++ * qda_memory_manager_exit() - Tear down the context bank registry
++ * @mem_mgr: Memory manager to tear down
++ *
++ * Context banks are unregistered as their devices are destroyed, so the
++ * registry is expected to be empty by the time this runs.
++ */
++void qda_memory_manager_exit(struct qda_memory_manager *mem_mgr)
++{
++	kfree(mem_mgr->devices);
++	mem_mgr->devices = NULL;
++	mem_mgr->max_devices = 0;
++	mutex_destroy(&mem_mgr->assignment_lock);
++}
+diff --git a/drivers/accel/qda/qda_memory_manager.h b/drivers/accel/qda/qda_memory_manager.h
 new file mode 100644
-index 000000000000..b052964f11ae
+index 000000000000..13354158674b
 --- /dev/null
-+++ b/drivers/accel/qda/qda_soc.h
-@@ -0,0 +1,30 @@
++++ b/drivers/accel/qda/qda_memory_manager.h
+@@ -0,0 +1,69 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __QDA_SOC_H__
-+#define __QDA_SOC_H__
++#ifndef __QDA_MEMORY_MANAGER_H__
++#define __QDA_MEMORY_MANAGER_H__
 +
++#include <linux/device.h>
++#include <linux/kref.h>
++#include <linux/mutex.h>
++#include <linux/spinlock.h>
 +#include <linux/types.h>
 +
 +struct qda_dev;
++struct qda_session;
 +
 +/**
-+ * struct qda_soc_data - Per-SoC DSP integration parameters
++ * struct qda_iommu_device - A context bank available for memory allocation
 + *
-+ * Selected by OF match on the fastrpc node; see qda_rpmsg.c.
++ * Wraps one compute context bank device. Each one is exclusively owned by at
++ * most one session at a time, which is what keeps the buffers of one session
++ * out of the address space of another.
++ *
++ * The object outlives its registration: a session keeps a reference through
++ * @ref, so the context bank can be unregistered while a session still holds
++ * it.
 + */
-+struct qda_soc_data {
-+	/** @dma_addr_bits_cdsp: DMA address width of CDSP context banks */
-+	u32 dma_addr_bits_cdsp;
-+	/** @dma_addr_bits_default: DMA address width of all other context banks */
-+	u32 dma_addr_bits_default;
++struct qda_iommu_device {
++	/** @dev: The context bank device to allocate from */
++	struct device *dev;
++	/** @qdev: Back-pointer to the parent QDA device */
++	struct qda_dev *qdev;
++	/** @assigned_session: Session owning this device, or NULL if free */
++	struct qda_session *assigned_session;
++	/** @ref: Reference count controlling when the object is freed */
++	struct kref ref;
++	/** @lock: Protects @assigned_session */
++	spinlock_t lock;
 +};
 +
-+extern const struct qda_soc_data kaanapali_soc_data;
-+extern const struct qda_soc_data default_soc_data;
++/**
++ * struct qda_memory_manager - Registry of the device's context banks
++ *
++ * Holds every context bank of one QDA device and hands them out to sessions,
++ * one each.
++ */
++struct qda_memory_manager {
++	/** @devices: Array of registered context banks, sized to @max_devices */
++	struct qda_iommu_device **devices;
++	/** @max_devices: Capacity of the @devices array */
++	int max_devices;
++	/** @assignment_lock: Protects registration and assignment */
++	struct mutex assignment_lock;
++};
 +
-+u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev);
++int qda_memory_manager_init(struct qda_memory_manager *mem_mgr, int max_devices);
++void qda_memory_manager_exit(struct qda_memory_manager *mem_mgr);
 +
-+#endif /* __QDA_SOC_H__ */
++int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
++				       struct qda_iommu_device *iommu_dev);
++void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
++					  struct qda_iommu_device *iommu_dev);
++
++int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
++				     struct qda_session *session);
++void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev);
++
++#endif /* __QDA_MEMORY_MANAGER_H__ */
+diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
+index ab815d13e4ae..cecb3753a992 100644
+--- a/drivers/accel/qda/qda_rpmsg.c
++++ b/drivers/accel/qda/qda_rpmsg.c
+@@ -86,6 +86,19 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	drm_dev_unplug(&qdev->drm_dev);
+ 	qdev->rpdev = NULL;
+ 	qda_cb_unpopulate(qdev);
++	qda_deinit_device(qdev);
++}
++
++static int qda_count_cb_nodes(struct device_node *parent_node)
++{
++	struct device_node *child;
++	int count = 0;
++
++	for_each_available_child_of_node(parent_node, child)
++		if (of_device_is_compatible(child, "qcom,fastrpc-compute-cb"))
++			count++;
++
++	return count;
+ }
+ 
+ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
+@@ -113,14 +126,24 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		return ret;
+ 	}
+ 
+-	ret = qda_cb_populate(qdev, rpdev->dev.of_node);
++	ret = qda_init_device(qdev, qda_count_cb_nodes(rpdev->dev.of_node));
+ 	if (ret)
+ 		return ret;
+ 
++	ret = qda_cb_populate(qdev, rpdev->dev.of_node);
++	if (ret)
++		goto err_deinit;
++
+ 	ret = qda_register_device(qdev);
+ 	if (ret)
+-		qda_cb_unpopulate(qdev);
++		goto err_unpopulate;
+ 
++	return 0;
++
++err_unpopulate:
++	qda_cb_unpopulate(qdev);
++err_deinit:
++	qda_deinit_device(qdev);
+ 	return ret;
+ }
+ 
 
 -- 
 2.34.1
