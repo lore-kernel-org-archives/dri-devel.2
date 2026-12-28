@@ -2,91 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A98606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 13:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F31606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 13:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r79MOvGo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NQgylE3d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C12010E402;
-	Mon, 28 Dec 2026 13:13:47 +0000 (UTC)
-Received: from mail-lr2-f5.google.com (mail-lr2-f5.google.com [74.125.230.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D5EA10E545
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 13:13:40 +0000 (UTC)
-Received: by mail-lr2-f5.google.com with SMTP id
- 38308e7fff4ca-3c81b62f0e4so10018651fa.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:13:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798463619; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0162010EEAF;
+	Mon, 28 Dec 2026 13:17:05 +0000 (UTC)
+Received: from mail-lr2-f6.google.com (mail-lr2-f6.google.com [74.125.230.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5121C10EEAF
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 13:16:52 +0000 (UTC)
+Received: by mail-lr2-f6.google.com with SMTP id
+ 38308e7fff4ca-3c2b628d437so32527111fa.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 05:16:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798463810; cv=none;
  d=google.com; s=arc-20260327;
- b=T1tT4hVMWde3w71mLSw1i18SwBgf87Q+tp70csT8Ef6Q08ufN1f6EMFTx109r6E+RV
- xJnTo9RXPiU5jhhU1CPRwNO2paArBI8hThDz7RZmWiMtJF1vwPDKg/QMmHlhDZc2XAQo
- ye9QRVzQRHrWSAEYAtF7CD6bMw7GjxhoFTERDF7YEhYuVBv7BC73cB1DjENgR6tpBS9q
- rVJtGgkUkiVxpUHhdwXSIHGkquqAsQKAmGXhzJ+Je9J1uznS6GKFAddhKNJeGlc1nfmT
- IWXW9LEYHnKzRQ+g2+nkmMZlW7+an3tRD/+Wjn9fTVRkIXbG7qbyJwNrqQsLSQFPgTe1
- S5rQ==
+ b=LwZIsC+qWzphMuHAa5yTf4as/kCW9UEsWay9KWUfSK9yKo8cblWr5/cNxf3ge0Rbq3
+ 96iNi7lBt/Ge6z+US2gVF8hrCmTH/klaTHGuBzUqXQbT5nawxVx5Pqn85iYyue7jlbyL
+ NWrXhAMKWJr0Xq0tG0VNU3U+oxDY3XqvHfCuQzfwSjd9TGFiwjl1G5Qa2HIZCH1g485U
+ CCuCePsW94B0hgsiiiNvP8Bj68qkhg1s0HijQSZZnivZZr8bTNfKkPFzsw1vpqWYTnS6
+ kzSiOXnN2pooCid3ffoprbQEETp4MZ7+/GLGW7mUoMXi7a2zqDCohSMNHL+IqT3uUPOy
+ GWXA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
- bh=4gqhXsdYrgLOHT3GPcTe3fXz/iiXZ11T2VzRs2ldoWY=;
- fh=q/DKs9kiMc7lMutgUPvJaDwclHNLlz0UDjl/j16IVQI=;
- b=fTw5Y1NB6zrj/V+Hcw5RXUA4k4ekKoehS/TQbwMB59EhQexuCnzu3DNCuBMML5uZL/
- gW9uhk9aztjj1DQo2UsRUxrqbR8BcvXlQkfb2j5IbatpcQq24TWVmvoA2Y7qyq3DleBp
- AbLRTIDN3xkfGYleefzgSoA2gFYbstuLNLkPW9rlgGc8z/lZuFG5tUyqFPYmmgbwB729
- H5HvCoN0+w7bCBAygKT2hqvN1ezSY+DJAsz2ykhTahzHZMzoJ5tAVRRaltlkuPz/cKI+
- 4FhrAjzqVAg9+b9EDoGJ4w2SE8h5L3wdUpF/dZzUv3h4FAGftA3fkz/1N7bYhpQVfiJC
- ThQQ==; darn=lists.freedesktop.org
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ fh=wqEdyjC7/ostWGI1VkUiU+qSE/Q+m0L1qCdNPI+Nn4E=;
+ b=ipRD/DT2CHfZg/OQ31UdSp7umaQRYUMmtiOG1pFgKtH5AmGaqSjYpBmMG8auM6tGVo
+ HuutdEn5C/FS+5qGPDp+SXjzXtLN0GbCmSuOhyd7P25OFBkU4nXR6cFm7LnjWDFixvas
+ WvllVU9Iyi+tFsZVrXF3jxcVEITifaMFrslHuxqhLijc6zHXQUF8RIeL77j1vJj51+bH
+ 5PcD7ifG5gq9660fx8wXFjBhJm3xSoCJzsTwbMUvZBjKEt5BlpS0nFrapEr7EhHC+wmL
+ KQCLZd61I5wWU2AseRA4GPu5svwizgGK3YhbaMox6piMIJQ2YfA6YJqJY8wwX+hjpPUQ
+ 4yhg==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798463619; x=1799068419; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798463810; x=1799068610; darn=lists.freedesktop.org;
  h=content-type:cc:to:subject:message-id:date:mime-version:from:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=4gqhXsdYrgLOHT3GPcTe3fXz/iiXZ11T2VzRs2ldoWY=;
- b=r79MOvGosCjUs7j8tcjtBLL2yBWF30CHxZIIAY+Lefpd0FHE1iqOsIAdR2uMCRND/b
- rKcHw3xza5BWmMMEh6xLS3/ss0L9fhqwimCk+i8j/IMDSdle1KXEfuR6+8kla0DF+dpA
- pMeALYsfBjUI3DYk5QO89oJ6YgG1z0bUbb9G4/tft7PBJkTJPLHob1nutiv+uWXAcjt1
- G0R/c8ywLZ92qBzhQgyvpXGeQxXf5m43dY/5RgWmo+dmQxaJhHpImLlMhhWbpGV9UU7N
- XmPOoBNpMs8fHrPCkNMtIWjm2g/uBGMIRMb0S7Xdh99rvq3AJruiojsmdnoPAN5Vpbc6
- t+tQ==
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ b=NQgylE3d/xfzBlaoyAGLcWVQbY7r9Jz2mAYUJpweTgKWjN0HRTzvV4Qh4/piV/N3r3
+ 35H+37ezjoL9wSlhzcKz6M6XujEvX1NXQPNp9WIpI/awbHVywZcnFuadE/yoqRNEgazH
+ k/JPo7bF4OeoDUGt3YParZ45+14DRrhyYQFGDqsj99NaedN/h+DI5ZOfZGYVdwFEOPvI
+ +2WBq2ieHKBat8pYq/i0kO6RceClnxztLoBNNDf192SYU5mqIWEOOlbdJ+s4GFqbnOpo
+ IpLRROG51VbitwzNzo72sQMk2paBF6FkBSRyRPq4iITm/IXEIMbAkY1WO0m4llNBPJBq
+ YoIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798463619; x=1799068419;
+ d=1e100.net; s=20260707; t=1798463810; x=1799068610;
  h=content-type:cc:to:subject:message-id:date:mime-version:from
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=4gqhXsdYrgLOHT3GPcTe3fXz/iiXZ11T2VzRs2ldoWY=;
- b=NqfNPXN/ly7ddnZjH334+1dw5nqVt7/vrrEPIuz25z3x/tYS4pqpqZmePNHEPotadn
- mX1fRexhNbhUfgHXww9Q5Pc9VjGM7MWNj40snahA4gAYN+X/jE1UFjXHqeoQsTYpIYRz
- VCtLmUUHCaq/Mx60HYNpawdmTxklpowCtj6d8ZPwIwvvtCgVy3HYU5g6IxPJigDcqJN3
- xFOA3i3gn/tYB7A6HzYsP+H82GiCiOFj11MWbCUm0KZfToC0SeN/aChSm18/D7s8XX/V
- dGOsbkOYh2atK8ZD9amiohVZl3jGB0b4SsLDBIOTd8szLROyk4JDVXAB/BE0NDxOyc2O
- SpHg==
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ b=gBaoC2laytKVKKZ/ZlPylVkctzwESZYKwK0hADkRseELLiZs57c/W90xoZbNQn14S8
+ lBmvOw5nf1XL7Yo5g1l6qzU/TV9kIOtAAQn77cgvDNHCI3s3U3OAIEiQUkXYqODpnqPA
+ kIIjjOuV9iYk3knwk7OROoRxz6UwxIPWQVlgPsYMPBWtjro4LGj80tBEwCN0nKGTEGEI
+ StVSAN8iQItDj97J3ovxn9VzZIiuVD1ry0nr7D9yjD/K0m5beCFhGTz/QxdZUH5rYRtQ
+ EAMgVw1/zA5Xzf/2/Quux7ZNJun7roIFos1tsvFsMGosJl3A974nUsrT4RQ1qXIvj/pp
+ W+ZA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHIu0+OSlH2wwfLIVf3TI0dNbkiQxXFBICssHXIHBnDgIE0vJcCLnFaMBXUNVY3gs8A+bODypQjZuw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG+ZkyaBdARO1FOXocBvohu/zMJvHD1EzCw9i/qCmfr85eg54oH
- 0JE2IOyRumyR5Dr2L6ZKQ2L+a39gX21sN9tvbmtNeOwc6/MbFo31LakCukgo9+qzyFD7txVmE0X
- Di3jWBP0uRc6MK5p/NhcRJS1LzWmFkfo=
-X-Gm-Gg: AZFdTZeuw7tOFLLGFsSgA2d1O0iGHe7N87cSnBivPhNWO2TwMwEdgR8CYpeBI/aukqV
- ajHkLstx2Zy3HjTEllaB2X/Dqax0Oy3PdeVQ18GQVw9EXYjDTTGsLHOUUxIPF3TJnr5wjiribMs
- zyrur7l0OoSnd7Mo4bPvohXm0tYseZ33md5f59XTT3WTfh1Bn2wbnluX+rXxjU7st54+TVHlztG
- yh9QiY9gS2SdlDzFEeyMlN+014Xhw1gYoaHSk65vRb6Lg5G0oeg/GFqOT123A07+zpDkcvdC656
- hSoMSwfRH8Z98SLEHGKLgNAG2I6Bjnqbp9jdJYvCKAd05RkmkPe/vPQhvAZlnOsDUVCZubmpBSl
- 1hUr4liaKqJx2Wh0Uqk9lpG89JouRUIiXRoEpFTQdHLHWGfy7zVhKSbEFZ8hcqQnlZdaH8/iRNJ
- cIDwqZmwFie5m/sg==
-X-Received: by 2002:a05:6512:2513:b0:5c5:c52c:de32 with SMTP id
- 2adb3069b0e04-5c5c52cdf95mr3898061e87.7.1798463618537; Mon, 28 Dec 2026
- 05:13:38 -0800 (PST)
+ AL+hErF9IMgxpMnkRfDNj1PKMLbj4fr4MdAhY8Tr1FpcWOxN2eRgXdrOUEaW9OZjLyfJhfnDa4bgaK93Yzw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uErceN5EGeuM6sftA+fmZM2iSCIU2spLW7zOWxrPYtpz3mDtaLs
+ pwQwCvW7OwHOaTvIX90SkQMz5xVLrcdAXOtQV+gv7vxom3ujYxkjYd75CxuPvyAwAyGLy1CaMuq
+ 9r0C+uMaqboIkCVhFdpiG78wUfw1Nz2ZinaSOrQ+kuaXM6Bc=
+X-Gm-Gg: AZFdTZeGshKPSQEgwQYLjJ8HQeD0CNzAaH7lnguSOnkPYD9heg6S/hQQraBwbeeQWpR
+ PQJ1Jjv2t28K815s393A3BbvVuTumwUSwyxAwcRIkn4q3OK2HZVC2Au1E0Awj5iW3XDDJf8iaxT
+ lRtA+hVW+9gPWXt5cOrFLoq4tdhlowXmoWglMngptQSzDVkapm9lXLIVeJznpIN8Kqp8gB3HauZ
+ qRy8t0ixWKSpukSMMw+De+uYK2tRPC9Q6MB5+s59K0koLy1HMsnfwZYRoC8jAxWhWA5SRnM6L9M
+ vCSC7ipgUgho4O0FmjUngf42r3ySibU8n/RUrCCfz3dwAMX8Xop7QWQSGXsJsOfzS37Qg0Ynboh
+ 5QWEqrASmN25yf85nCHFL8fjB/kb7nXPKjo4qcBq7TDPP1TiHfx5sJKALixSZwdqE2QNIl95wlH
+ ppD/G9MEVDZHmx
+X-Received: by 2002:a05:651c:1508:b0:3c5:2a2a:125b with SMTP id
+ 38308e7fff4ca-3c52a2a1bfcmr28890441fa.13.1798463810332; Mon, 28 Dec 2026
+ 05:16:50 -0800 (PST)
 Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 05:13:37 -0800
+ HTTPREST; Mon, 28 Dec 2026 05:16:47 -0800
 From: Bingxian Yan <yanbingxian86@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:13:37 -0800
-X-Gm-Features: Aa3M54pvqZ62FFveBRptqIDG_sf9f6mvNzbEzmZ902z68ij7v2fhxCbKE6rPuD4
-Message-ID: <CAKoTxXPtHG3ch7qytx-D_fdKm=aZesh+-BL8qC7=YzGoUx-6VA@mail.gmail.com>
-Subject: [PATCH] drm/xlnx: zynqmp_disp: use clipped plane coordinates
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Michal Simek <michal.simek@amd.com>, dri-devel@lists.freedesktop.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 05:16:47 -0800
+X-Gm-Features: Aa3M54oZs3vumAQpoecCVDtZSLFnA3dTqtJXBOWU0LwSCrg6Ja-VFkK4LvzD3tY
+Message-ID: <CAKoTxXMPe0trm=0esM5dgoZ+F1vG6+7tbeejX7zk7bQfbygTdw@mail.gmail.com>
+Subject: [PATCH] drm/radeon: use TTM helper for dumb map offset
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -107,39 +107,39 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-zynqmp_disp_layer_update() computes the DMA dimensions from the raw CRTC
-width and height and starts from the unclipped framebuffer address.
-Plane clipping from drm_atomic_helper_check_plane_state() is stored in
-state->dst and state->src, so a plane larger than the CRTC still fetches
-the full requested rectangle.
+radeon_mode_dumb_mmap() duplicates drm_gem_ttm_dumb_map_offset() for the
+dumb_map_offset callback.  Use the TTM helper and include
+drm_gem_ttm_helper.h.
 
-Use the clipped destination dimensions and
-drm_fb_dma_get_gem_clipped_addr() for the DMA descriptors.
+Keep radeon_mode_dumb_mmap() for the GEM mmap ioctl, where userptr
+mappings are still rejected.
 
 Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
 ---
- drivers/gpu/drm/xlnx/zynqmp_disp.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/radeon/radeon_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xlnx/zynqmp_disp.c
-b/drivers/gpu/drm/xlnx/zynqmp_disp.c
-index 0753236b9546..70621e62fce5 100644
---- a/drivers/gpu/drm/xlnx/zynqmp_disp.c
-+++ b/drivers/gpu/drm/xlnx/zynqmp_disp.c
-@@ -1165,10 +1165,10 @@ int zynqmp_disp_layer_update(struct
-zynqmp_disp_layer *layer,
- 		unsigned int width;
- 		unsigned int height;
+diff --git a/drivers/gpu/drm/radeon/radeon_drv.c
+b/drivers/gpu/drm/radeon/radeon_drv.c
+index ad5dc88fd9bb..bc310b225054 100644
+--- a/drivers/gpu/drm/radeon/radeon_drv.c
++++ b/drivers/gpu/drm/radeon/radeon_drv.c
+@@ -42,6 +42,7 @@
+ #include <drm/drm_file.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_gem.h>
++#include <drm/drm_gem_ttm_helper.h>
+ #include <drm/drm_ioctl.h>
+ #include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
+@@ -1300,7 +1301,7 @@ static const struct drm_driver kms_driver = {
+ 	.ioctls = radeon_ioctls_kms,
+ 	.num_ioctls = ARRAY_SIZE(radeon_ioctls_kms),
+ 	.dumb_create = radeon_mode_dumb_create,
+-	.dumb_map_offset = radeon_mode_dumb_mmap,
++	.dumb_map_offset = drm_gem_ttm_dumb_map_offset,
+ 	.fops = &radeon_driver_kms_fops,
 
--		width = drm_format_info_plane_width(info, state->crtc_w, i);
--		height = drm_format_info_plane_height(info, state->crtc_h, i);
-+		width = drm_format_info_plane_width(info, drm_rect_width(&state->dst), i);
-+		height = drm_format_info_plane_height(info, drm_rect_height(&state->dst), i);
-
--		dma_addr = drm_fb_dma_get_gem_addr(state->fb, state, i);
-+		dma_addr = drm_fb_dma_get_gem_clipped_addr(state->fb, state, i);
-
- 		dma->xt.numf = height;
- 		dma->sgl.size = drm_format_info_min_pitch(info, i, width);
+ 	.gem_prime_import_sg_table = radeon_gem_prime_import_sg_table,
 -- 
 2.98.0
