@@ -2,59 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F49606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:59:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A07606A683
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZr0O/rd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEgQ1RKW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E35C10F3C7;
-	Mon, 28 Dec 2026 22:59:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A38D10F3C7
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:59:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 974F610F3C9;
+	Mon, 28 Dec 2026 23:00:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6572F10F3C9
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:00:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 258364348F;
- Mon, 28 Dec 2026 22:59:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136D11F000D9;
- Mon, 28 Dec 2026 22:59:35 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 597A861359;
+ Mon, 28 Dec 2026 23:00:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F114C1F000D9;
+ Mon, 28 Dec 2026 23:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798498776;
- bh=Jwk/2v1Yjnd9rzJyaZrGDwmHzwqwEzzTgGot0NDARCo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nZr0O/rdCg03n8hhT9Q+YajWZDxQf79njHqExKwdQd5+4xP2asevU/lbGOsKnpeye
- 8+kaFaT2+W/l4xvg7JZsND88JblLtpWSmPTOq3D4Anx9aHW96O1BuIffrDKa0zB8p8
- +Yn3JO6bWoXw/THhje2mQoEqViDsIwSr2beyjiVqdtu7Tb61OnHuwgyLz8LSleDsqU
- iWQzqRY+ByWtNWwciVTGskcZ07ufzR6lnRua6Q9ePkD8Um0eiBZkSMlmogHpcVqV2P
- JOCmxSZfhrtX/VpIU2f5ObDVQ86ga7MJfGpdb2B9MOlV8D085BiOPhUm4YRLNYAtxE
- yEPbt0gRN4t+A==
-Message-ID: <sashiko-outbox-290972@kernel.org>
+ s=k20260515; t=1798498827;
+ bh=v3NBy4E9KA9pFLf2iLvJr6aldN3+3YzC3PDZXqXwpdc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=HEgQ1RKWsngZgiCXu8NKcECYx81ZRG2Uqf5BkJwrVuzJEJSeOv9IFSPZrP8xfaklV
+ 5pcDgdOTwKCv210SEPo+y/z/jLXUpLJjNRhwLMdKI3vaSw1Ok9U9I2x6LlnyvIDjmL
+ /nu5Ug9B0cAUGZH3hNgIfMpKQiSP7OKdbZ9Gq/fIU249WHDBrBKW5V0qcftJJSosQE
+ bwC+BcuqJCBGwnU8afLXlLhANpavpfxjyYwXK4LGhTIqIqslzudh5xvMzaShAddqLu
+ ymj1dgzGQUaCRIBma6DsxGgKtWOWDLgItKGRB+jmobGmFX+u77QgwicTrnJD9Dvzhb
+ xcX59PwibiDJA==
+Message-ID: <sashiko-outbox-290973@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/7] samples: rust: add EDU PCI driver sample
-To: "Maurice Hieronymus" <mhi@mailbox.org>,
- "Danilo Krummrich" <dakr@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>,
- =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- "Gary Guo" <gary@garyguo.net>, 
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Lyude Paul" <lyude.paul@maintainer.cc>
-Cc: "John Hubbard" <jhubbard@nvidia.com>,
- "Lucas Costa" <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-7-b865661fb8b2@mailbox.org>
-References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
- <20261228-b4-rust-pci-edu-driver-v6-7-b865661fb8b2@mailbox.org>
+Subject: Re: [PATCH 1/2] drm/vmwgfx: Fix a NULL dereference when disabling
+ legacy display units
+To: "Zack Rusin" <zack.rusin@broadcom.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261228224846.1197321-2-zack.rusin@broadcom.com>
+References: <20261228224846.1197321-1-zack.rusin@broadcom.com>
+ <20261228224846.1197321-2-zack.rusin@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:59:34 +0000
+Date: Mon, 28 Dec 2026 23:00:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,215 +59,118 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] samples: rust: probe() and IrqHandler::handle() hang
-  test_irq() on rebind
-- [Medium] samples: rust: unbounded wait_for_completion() in test_irq()
-  and test_dma()
-- [Medium] samples: rust: Coherent DMA freed before bus mastering
-  disabled in probe()
-- [Medium] samples: rust: missing DMA start_transfer quiescing in
-  probe() and test_dma()
-- [Low] samples: rust: SAMPLE_RUST_DRIVER_EDU missing PCI_MSI Kconfig
-  dependency
+- [Medium] drm/vmwgfx: vmw_ldu_commit_list() writes 0x0 topology for
+  disabled CRTCs
+- [Low] drm/vmwgfx: double read of plane fb drops SVGA write in
+  vmw_ldu_commit_list()
 --
 
-commit 292c44b088e21c3a36f998df5136b1310b04b28f
-Author: Maurice Hieronymus <mhi@mailbox.org>
+commit 23d82a2c7c6a8ca7db9c414ac8ecfa77bb838be5
+Author: Zack Rusin <zack.rusin@broadcom.com>
 
-samples: rust: add EDU PCI driver sample
+drm/vmwgfx: Fix a NULL dereference when disabling legacy display units
 
-This commit adds a Rust PCI driver sample for QEMU's EDU device, with a
-probe-time selftest that exercises PCI config space reads, BAR MMIO,
-factorial computation, MSI delivery, and a coherent DMA roundtrip.
+This commit skips active legacy display units whose primary plane state has
+no framebuffer in vmw_ldu_commit_list(), avoiding a NULL pointer dereference
+when an atomic commit disables multiple outputs.
 
-> diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
-> index 095aa243206ff..3236680cfbb34 100644
-> --- a/samples/rust/Kconfig
-> +++ b/samples/rust/Kconfig
-> @@ -107,6 +107,21 @@ config SAMPLE_RUST_I2C_CLIENT
+> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c b/drivers/gpu/drm/vmwgfx=
+/vmwgfx_ldu.c
+> index e8c7100a3dc89..bcd467c808bf8 100644
+> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c
+> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c
+> @@ -92,25 +92,35 @@ static int vmw_ldu_commit_list(struct vmw_private *de=
+v_priv)
+>  		int w =3D 0, h =3D 0;
+>  		list_for_each_entry(entry, &lds->active, active) {
+>  			crtc =3D &entry->base.crtc;
+> +			/*
+> +			 * A commit that disables several units takes them off
+> +			 * the list one at a time, after all of them already
+> +			 * have their new plane state, which has no framebuffer.
+> +			 */
+> +			if (!crtc->primary->state->fb)
+> +				continue;
+> +			fb =3D crtc->primary->state->fb;
+>  			w =3D max(w, crtc->x + crtc->mode.hdisplay);
+>  			h =3D max(h, crtc->y + crtc->mode.vdisplay);
+>  		}
 > =20
->  	  If unsure, say N.
+> -		if (crtc =3D=3D NULL)
+> +		if (!fb)
+>  			return 0;
+> -		fb =3D crtc->primary->state->fb;
 > =20
-> +config SAMPLE_RUST_DRIVER_EDU
-> +	tristate "EDU Driver"
-> +	depends on PCI && 64BIT
+>  		return vmw_kms_write_svga(dev_priv, w, h, fb->pitches[0],
+>  					  fb->format->cpp[0] * 8,
+>  					  fb->format->depth);
+>  	}
 
 [Severity: Low]
-Should SAMPLE_RUST_DRIVER_EDU also depend on PCI_MSI?
+Can reading crtc->primary->state->fb twice overwrite a valid fb with NULL
+and skip vmw_kms_write_svga()?
 
-EduDriver::probe() requests MSI-only vectors via
-pdev.alloc_irq_vectors(1, 1, pci::IrqType::Msi.into()) with no INTx
-fallback.  When CONFIG_PCI_MSI is disabled, the inline stub
-pci_alloc_irq_vectors_affinity() returns -ENOSPC unconditionally, so
-probe() always fails.
+Non-blocking commits run commit_tail in a workqueue after modeset locks are
+dropped, so a concurrent commit disabling the last active CRTC can swap its
+plane state between the check and the assignment:
 
-> diff --git a/samples/rust/rust_driver_edu.rs b/samples/rust/rust_driver_e=
-du.rs
-> new file mode 100644
-> index 0000000000000..e22ae178610bb
-> --- /dev/null
-> +++ b/samples/rust/rust_driver_edu.rs
+CPU0 (commit_work, CRTC 0)        CPU1 (commit disabling CRTC 1)
+vmw_ldu_commit_list()
+  entry =3D CRTC 0: fb =3D fb0
+  entry =3D CRTC 1:
+    if (!crtc->primary->state->fb)
+                                  drm_atomic_helper_swap_state()
+                                    crtc1->primary->state->fb =3D NULL
+    fb =3D crtc->primary->state->fb <-- overwrites fb0 with NULL
+  if (!fb)
+    return 0;                     <-- skips vmw_kms_write_svga()
 
-[ ... ]
+That leaves the host display dimensions stale even though CRTC 0 is still
+active.  Caching crtc->primary->state->fb in a local variable before testing
+it avoids clobbering fb.
 
-> +#[pin_data(PinnedDrop)]
-> +struct EduDriverData<'bound> {
-> +    pdev: &'bound pci::Device<Bound>,
-> +    #[pin]
-> +    irq_handler: irq::Registration<'vectors, IrqHandler<'vectors>>,
-> +    vectors: pci::IrqVectorRegistration<'bound>,
-> +    // Declared last so the device stays enabled until the IRQ handler i=
-s freed.
-> +    _enable: pci::DeviceEnableGuard<'bound>,
-> +}
-> +
-> +#[pin_data]
-> +struct IrqHandler<'a> {
-> +    pdev: &'a pci::Device,
-> +    bar: Bar0<'a>,
-> +    #[pin]
-> +    irq_test_completion: Completion,
-> +    #[pin]
-> +    irq_dma_completion: Completion,
-> +    dma: Coherent<'a, u64>,
-> +}
-
-[Severity: Medium]
-Can EduDriverData drop the coherent DMA buffer while the device is still
-performing DMA?
-
-Rust drops fields in declaration order, so irq_handler (owning dma) calls
-dma_free_attrs() before _enable clears PCI_COMMAND_MASTER.  Because
-handle() completes irq_dma_completion on any DMA IRQ, a stale IRQ can
-unwind test_dma() while transfer 2 is still writing to dma.dma_address():
-
-CPU0                                <hardirq> / EDU device
-                                    stale DMA IRQ -> handle()
-                                      irq_dma_completion.complete()
-test_dma()
-  start transfer 1 (RAM -> EDU)
-  wait_for_completion()
-  dma.write_val(0)
-  start transfer 2 (EDU -> RAM)
-                                    transfer 1 IRQ -> handle()
-                                      irq_dma_completion.complete()
-  wait_for_completion()
-  dma.read_val() -> 0 !=3D 42
-  return Err(ENODEV)
-drop(irq_handler)
-  dma_free_attrs()                  <-- use-after-free (DMA active)
-drop(_enable)
-  pci_disable_device()
-
-This causes a DMA use-after-free (memory corruption or IOMMU faults) and
-violates Coherent::drop()'s contract that DMA be halted before dropping.
-Since IrqHandler::handle() never accesses self.dma, keeping dma outside
-IrqHandler and halting DMA before freeing it would avoid this.
-
-[ ... ]
-
-> +    fn test_irq(&self) -> Result {
-> +        let pdev =3D self.pdev;
-> +        let handler =3D self.irq_handler().handler();
-> +
-> +        dev_dbg!(pdev, "raising irq\n");
-> +
-> +        handler.bar.write(
-> +            regs::IRQ_RAISE,
-> +            regs::IRQ_RAISE::zeroed().with_test(IRQ_MAGIC_VALUE),
-> +        );
-> +
-> +        handler.irq_test_completion.wait_for_completion();
+> =20
+> -	if (!list_empty(&lds->active)) {
+> -		entry =3D list_entry(lds->active.next, typeof(*entry), active);
+> +	/* Skip the units that are being disabled, as above. */
+> +	list_for_each_entry(entry, &lds->active, active) {
+>  		fb =3D entry->base.crtc.primary->state->fb;
+> -
+> -		vmw_kms_write_svga(dev_priv, fb->width, fb->height, fb->pitches[0],
+> -				   fb->format->cpp[0] * 8, fb->format->depth);
+> +		if (fb) {
+> +			vmw_kms_write_svga(dev_priv, fb->width, fb->height,
+> +					   fb->pitches[0], fb->format->cpp[0] * 8,
+> +					   fb->format->depth);
+> +			break;
+> +		}
+>  	}
+> =20
+>  	/* Make sure we always show something. */
 
 [Severity: Medium]
-Can wait_for_completion() hang probe() permanently here and in
-test_dma()?
+Does falling through to the display topology loop below program host display
+0 with 0x0 dimensions when disabling all active units?
 
-EduDriver::probe() runs selftest() synchronously under the PCI device
-lock, and Completion::wait_for_completion() sleeps uninterruptibly with
-no timeout.  If an expected MSI is dropped or not matched by
-IrqHandler::handle(), probe() wedges in D-state and blocks module unload,
-device unbind, and shutdown.
+When drm_atomic_helper_disable_all() disables multiple units on suspend or
+unload, drm_atomic_helper_commit_modeset_disables() copies the zeroed
+new_crtc_state->mode into crtc->mode for every disabled CRTC before
+drm_atomic_helper_commit_planes() runs.
 
-Using a timed wait such as wait_for_completion_timeout() in test_irq()
-and test_dma(), matching read_poll_timeout() in
-wait_until_compute_has_finished(), would let probe() fail cleanly.
+After the first unit is removed from lds->active, this loop skips the
+remaining being-disabled units because their fb is NULL, but the register
+loop below iterates all entries in lds->active without checking fb and
+programs SVGA_REG_DISPLAY_ID 0 with 0x0 width and height.  When the final
+unit is removed, lds->num_active becomes 0, SVGA_REG_NUM_GUEST_DISPLAYS is
+written as 1, and the loop runs zero times, leaving host display 0 stuck at
+0x0.
 
-[ ... ]
-
-> +        let dma_regs =3D io_project!(handler.bar, try: regs::DMA);
-> +
-> +        io_write!(dma_regs, .src, dma.dma_address());
-> +        io_write!(dma_regs, .dst, QEMU_DMA_BASE);
-> +        io_write!(dma_regs, .count, dma.size().into_safe_cast());
-> +        io_write!(
-> +            dma_regs,
-> +            .command,
-> +            regs::DmaCommand::zeroed()
-> +                .with_start_transfer(true)
-> +                .with_direction(false)
-> +                .with_raise_irq(true)
-> +        );
-> +
-> +        handler.irq_dma_completion.wait_for_completion();
-
-[Severity: Medium]
-Does test_dma() silently drop these DMA register writes if a previous
-binding left a DMA transfer in flight?
-
-QEMU's EDU device ignores writes to DMA.src, DMA.dst, DMA.count, and
-DMA.command while DMA.command.start_transfer is set.  Neither probe()
-(before acknowledging IRQ_STATUS) nor test_dma() polls start_transfer to
-0.
-
-If a prior binding left a transfer running without raise_irq, test_dma()'s
-writes are ignored and wait_for_completion() hangs forever.  Polling
-DMA.command.start_transfer =3D=3D 0 before acking IRQ_STATUS in probe() and
-before programming DMA in test_dma() would quiesce any in-flight transfer.
-
-[ ... ]
-
-> +                        // Ack interrupts left pending by a previous bin=
-ding.
-> +                        _: {
-> +                            let status =3D bar.read(regs::IRQ_STATUS);
-> +                            bar.write(regs::IRQ_ACK, regs::IRQ_ACK::from=
-_raw(status.into_raw()));
-> +                        },
-
-[ ... ]
-
-> +        if u8::from(status.test()) =3D=3D IRQ_MAGIC_VALUE {
-> +            dev_dbg!(self.pdev, "handling test completion in irq\n");
-> +            self.bar.write(
-> +                regs::IRQ_ACK,
-> +                regs::IRQ_ACK::zeroed().with_test(IRQ_MAGIC_VALUE),
-> +            );
-> +            self.irq_test_completion.complete();
-> +            ret =3D irq::IrqReturn::Handled;
-> +        }
-
-[Severity: Medium]
-Can a prior binding with STATUS.raise_interrupt enabled hang test_irq()
-on rebind?
-
-probe() acknowledges pending IRQ_STATUS bits, but never clears
-STATUS.raise_interrupt or waits for STATUS.computing =3D=3D 0 first.  When
-factorial() runs before test_irq(), completing the factorial latches bit
-0 (FACT_IRQ) into IRQ_STATUS.  IrqHandler::handle() ignores it because
-status.test() is 0x01 !=3D IRQ_MAGIC_VALUE (0x2a), leaving bit 0 latched.
-
-test_irq() then writes 0x2a to IRQ_RAISE, which EDU ORs into IRQ_STATUS
-to produce 0x2b (43).  The exact check against IRQ_MAGIC_VALUE fails
-again, so irq_test_completion is never signalled and test_irq() blocks
-forever under the PCI device lock.
-
-Clearing STATUS.raise_interrupt and waiting for STATUS.computing =3D=3D 0
-before acknowledging IRQ_STATUS in probe(), and handling unexpected
-IRQ_STATUS bits in IrqHandler::handle(), would prevent this hang.
+Should the topology loop also skip entries without a framebuffer (or return
+early when no entry has an fb), updating SVGA_REG_NUM_GUEST_DISPLAYS and the
+BUG_ON check accordingly?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b4-rust-pc=
-i-edu-driver-v6-0-b865661fb8b2@mailbox.org?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228224846.1197=
+321-1-zack.rusin@broadcom.com?part=3D1
