@@ -2,33 +2,33 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507E0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4AA606A682
 	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=CXmrMGIH
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=SwhfrGJC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0CED10E45C;
-	Mon, 28 Dec 2026 11:12:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 04D3610EDD5;
+	Mon, 28 Dec 2026 11:12:18 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BBEB010EDD5
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:11:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B8BE10EDD8
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:11:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
  Reply-To:Content-ID:Content-Description;
- bh=e4a1znRIJHgplyS9vg5DHmENVNeVLrdenvRvjpRsBmQ=; t=1798456311; x=1799665911; 
- b=CXmrMGIHGaBhh+N2bbaJbrnV7qebMWb2fKKCZrqseXXv07FYjD68oUeRR/KBV1zqhz+i70JkYj1
- us9YykRQwReNS0LdXyNZhfKU8LdaiTdzfXfPbSQDgZhCB5tjwfu+g8jJhrMctzdEACHvNUTxzsz9Y
- bjeni7J7F4GW+PnxMd0vhIkvM7fiM5zsQ1m9xgslhC7+OCJXtDRhVScq0xYloJDTeg9ppit+a+1/s
- SenYFVHkcDYgNDAqZgc0f7HREdkMycf1y0lqRTZ1Ikqjz245hD6AzDmLbHgjR5/Oq7oLaVoFWcbAu
- cJ0rbfGhdiIknnOaHuZRjGWoLslOiFwQrKcA==;
+ bh=6r2VyUCNmWEsS3jt58ZI737c5Tz/oKlb0VbJP9iNC4s=; t=1798456312; x=1799665912; 
+ b=SwhfrGJC4poJb54du+w/TkdsDTqJbYdEzJhoO/Efb/34m/LbmBzkORCB/qQRGaGYidaTBnNF7F8
+ pZcIBhkJ5z+rYwHfTBl09Lk6xlUZ+OU5SM5A6kldoXxgCXfbMC5U19urNnFp2JbYiLMdhUvn0u+uM
+ +GIMNWT0/Klo0pOawzN9CGDEwlin+qjxN9nLpfZSrXrUoveLvr0oi+iEApNvPP0b7Fq2r58Ser6os
+ pqd9RWSIydvbG6a8aGeZLQUSf9A+dgS6xgW0/GJROEXQx9Bp9DBuFSyiQly1dxoDrH5fFJkCinHJD
+ adfgKJBzjORS9mallt81U/pvX5DlSHxtBPfA==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:00 +0100
-Subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+Date: Mon, 28 Dec 2026 12:10:02 +0100
+Subject: [PATCH v2 09/11] ARM: OMAP2+: enable shared gpios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
+Message-Id: <20261228-b2-panel-via-bridge-v2-9-d33db8c0c0b5@kemnade.info>
 References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -50,21 +50,20 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3144; i=andreas@kemnade.info; 
- h=from:subject:message-id;
- bh=OCHUoG5s8JHeQJqVIBnxjz5RnKpHNpyw/iNeHG/EUUY=; 
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOmlhRPrIdncXl2YIfyN5iqOZ7DhFDlEjjY0
- P4S2oaCO5KJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDpgAKCRCEYUX6QCjc
- 8et5D/9C8NRK6dnP3g2bJ1swAvy93fWR++5C+LMjXclKhKd0W+xD9vZ6UN1qv8GPOYK5u2Krgl3
- +3pP3AKbSfQh0G01RKRRatQ1TQ+TL6gKaCkfT+wCmLTy0JR6LJtHIzzu6sBskzRnPRntMHyk57x
- mRYavu5wY+WmkNLweAZtsct8g5+3iovFxYAKFz8dSR1ZbRd1uOWPGq5daAwqCkkYZyK8ntBbbI7
- nB97AIA9luZG9qYCHvTGfFs9/DeUm3TzUoj3bfXsc3seQXOC3LyyuNcyEyUgcjxQQ31+qKfR40y
- JeezyaywsdpJq+7oWi7kUYq7BBZPxgR1DOmGpkuVbxgQh64eR+vEmLcXpGkcJpZU025++e1qNnN
- GXiX52OfapfKr994c6mS/aG/APduDWYAlm2HEdXMBNqUi4nXqBTBGop0LSu40T7RUM/ztU6Va3M
- SegvfZcslSZlm17RS+r3VFoR1mo87mq4wLktZfYCZ2uQckMg2myTWN2YvhW39/PYxSid/nJPoKc
- Voc39nXU28ppjAWQNxQK8ZyhvEv6ktuVXeAFmKAyM3BgSjhe0DG8Y61dDqwbz1BTI8iZFT6fuAl
- /yYbizaC6ja47+oFILPIMncMfKBFiYFZw/MJS/0idC9Q5OR0WjzCK89M6q5lvejnUtfZeSAqOS6
- yHyiwjW1GjQ8yuA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=757; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=B+HNWGxoSQI7ehKxFRPKXbGvEJ7gRA/r6xyjrXu3hVc=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOtc+Zw2rab04NPQA0Yf3mqlGiyuVQvREa2E
+ Li1Q2pTObKJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDrQAKCRCEYUX6QCjc
+ 8Yc0D/9T3tGBBVeh6TcUQsx+FfTtj2RdUuahaU4SRMQYDwxcrf3FEb5WSriVOYeHAiUuLyEJaBV
+ DAqewa9Hs7P43F9gXrJ2EyAGcKmlQYOdbqpW43qzmCNSPYJXabAQxZN9Ecr+JMcLI5aYtK8WI8I
+ 9+/aZkYB1nnz5Ke5aTuF21tK/PENhj0bm0vD5WORFxK8sla8aSfnu1wfiZv0yxPtd8x/A7gXUnI
+ gg6rtDlkayvRGZfkH7XSBCwsVJNWOegxNAuUluO2rxltkraTzh2Q2r3X/gr474y+//6y7yijxWa
+ UVYHXZsz4L7gC0cqNijmRavpaoiP56onx4Vb5MoyH/mPlTpgkkxwy/0SK9JbYqQ/XAM7oUTTE93
+ kE88qr1jErWyVMf4Y3GXSquhWcWJzzJjzKxcdi0EtvtLBoEsG87wcjB/WrpJm91I15bD0QGnBmb
+ 8a4KgjrYE/EsHSad3Tj+gM+gyRhW79D6686tMj+GcUpCFaFdIRFpyux7oqganXgB8T5mU9AQi6l
+ 9LaurYU70Bdh16PxlFuhofGN0flyjgUKOgcpdGCT8y5UQ8HfuYdu9R0RyE1m9eY8nEGf1Qnyclz
+ 6sC3kL/gKY/kWJa2C4pAVPCNJi+KjVmsYlJ/Ucq7WJld9elO/0vVZo9O5LnTJ4BZ3YKv4tvBEig
+ rh0NlZIGr/q5PWQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -86,102 +85,27 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-to check if reading works and in preparation for the PLL setup, read back
-the ID register value. Also this produces better errors if chip is not
-connected. In the Epson Moverio BT200, the DSI busses are on a (probably
-not hot-) detachable cable.
+There is a shared reset pin on the Epson, CONFIG_RESET_GPIO in combination
+with reset controller does not help due to not parsing of gpio quirks, so
+enable shared gpios.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/gpu/drm/bridge/tc358762.c | 40 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ arch/arm/mach-omap2/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
-index 929d330a86188..26278729a4823 100644
---- a/drivers/gpu/drm/bridge/tc358762.c
-+++ b/drivers/gpu/drm/bridge/tc358762.c
-@@ -52,6 +52,8 @@
- #define DSI_LANEENABLE_L0EN	BIT(1)
- #define DSI_LANEENABLE_L1EN	BIT(2)
- 
-+#define RDPKTLN			0x0410 /* Packet length */
-+
- /* LCDC/DPI Registers */
- #define LCDCTRL			0x0420 /* Video Path Control */
- #define LCDCTRL_MSF		BIT(0) /* Magic square in RGB666 */
-@@ -99,6 +101,8 @@
- #define SYSCTRL_PCLKDIV_DIV_2	2
- #define SYSCTRL_PCLKDIV_DIV_3	4
- 
-+#define IDREG			0x04A0 /* Chip and Revision ID */
-+
- struct tc358762 {
- 	struct device *dev;
- 	struct drm_bridge bridge;
-@@ -122,6 +126,27 @@ static int tc358762_clear_error(struct tc358762 *ctx)
- 	return ret;
- }
- 
-+static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
-+{
-+	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-+	ssize_t ret;
-+	u8 addr_buf[2];
-+	u8 buf[4];
-+
-+	put_unaligned_le16(addr, addr_buf);
-+
-+	ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
-+	if (ret < 0) {
-+		dev_err(ctx->dev, "gen read failed: %d\n", ret);
-+		return ret;
-+	}
-+	dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
-+		buf[0], buf[1], buf[2], buf[3]);
-+
-+	*val = get_unaligned_le32(buf);
-+	return ret;
-+}
-+
- static void tc358762_write(struct tc358762 *ctx, u16 addr, u32 val)
- {
- 	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-@@ -189,6 +214,7 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	struct drm_connector *connector;
- 	struct drm_display_mode *mode;
- 	int ret;
-+	u32 id;
- 
- 	ret = regulator_enable(ctx->regulator);
- 	if (ret < 0)
-@@ -212,6 +238,8 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	 */
- 	tc358762_write(ctx, LCDCTRL, 0);
- 
-+	tc358762_write(ctx, RDPKTLN, 3);
-+
- 	tc358762_write(ctx, SYSCTRL,
- 		       FIELD_PREP(SYSCTRL_DPIDATA_IO_MASK, SYSCTRL_DPIDATA_IO_4MA) |
- 		       FIELD_PREP(SYSCTRL_DPISTB_IO_MASK, SYSCTRL_DPISTB_IO_4MA) |
-@@ -287,6 +315,18 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	if (ret < 0)
- 		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
- 
-+	/*
-+	 * This generates an ack with error if the device is reinitialized
-+	 * without reset, ignore the error here, the second read should be
-+	 * successful.
-+	 */
-+	tc358762_read(ctx, IDREG, &id);
-+	ret = tc358762_read(ctx, IDREG, &id);
-+	if (ret < 0)
-+		dev_err(ctx->dev, "read id  failed (%d)\n", ret);
-+	else if (id != 0x6200)
-+		dev_info(ctx->dev, "unknown chip with id %x\n", id);
-+
- 	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = true;
- }
+diff --git a/arch/arm/mach-omap2/Kconfig b/arch/arm/mach-omap2/Kconfig
+index 79f8afe3a6bfa..c137e5e8f9caf 100644
+--- a/arch/arm/mach-omap2/Kconfig
++++ b/arch/arm/mach-omap2/Kconfig
+@@ -35,6 +35,7 @@ config ARCH_OMAP4
+ 	select ARM_GIC
+ 	select HAVE_ARM_SCU if SMP
+ 	select HAVE_ARM_TWD if SMP
++	select HAVE_SHARED_GPIOS
+ 	select OMAP_INTERCONNECT
+ 	select OMAP_INTERCONNECT_BARRIER
+ 	select PL310_ERRATA_588369 if CACHE_L2X0
 
 -- 
 2.47.3
