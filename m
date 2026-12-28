@@ -2,143 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A2B606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 16:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62D3606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 17:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ez4ffxwr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CW0HxqbI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc2h3o+0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A549510E4B0;
-	Mon, 28 Dec 2026 16:53:18 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5298210E76B
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:53:07 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BSFkah51676704
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:53:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=; b=Ez4ffxwr/mGoi7bV
- Da8BtotFZtPinqRXuBhB2q/j7wma137ZNJ75Asw93QcVm2Rj829mZgEvWHI3pHUz
- XuHBYQfrYr2X+1Ji4m+pVr6Lo7h6kw2ti2GumVTOr5VFYTJiiri6bBVNTTowA+a/
- FvpYz1kKpdyF6wDCPEiN/eMOzN6v9xI0DZ2OoGlzJID/zW6dc3cdc4mcIDZfR4Pd
- 0L68yCLFqHTxvUKs6mnSdGiJW6YYrfhriFatyXvjX0lZcEYcJZaNiSyiQHl9aPTe
- /ByWPDzp1Omsoe5x9N8tpHmOrnHRbuLpJhtgoyoV9r4yZQ2I9i4gkUnrnWjZ0RTP
- rv8H3g==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn0ync-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:53:06 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-949b0d322fbso853895885a.3
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 08:53:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798476785; x=1799081585;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=;
- b=CW0HxqbIOIwqzMMdIB6Gjd2Qnphr6WgDYmIx0ez5bvmB0uJVldx5f9k6OFA74Pq+7V
- QY10v8uwfQTGmnbkuxDwwcR6e4Tp8UXCtu7J9VtwPQIiuyYN+CfhFVjQE8oXhrQ08Npe
- HB+cQ6ae0T3TgqwpK25xZ7CuST998TZzpqyQfwPDrB6bEgWCdyHguah1P49emWwcwro3
- RgRoM0ySFxNdpCkSDrrx3Qlhy+iHgrQwENSgnwlGNLwOwB+U/+ny3FU/BN1KVB94GN+4
- uYQ5coiDYrLulWxHQ1kIeN4qdx7HDtyN4bWkOdsvp9dmDUABYNdoZU7Jhke0LGfOyWly
- ATIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798476785; x=1799081585;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=;
- b=fqVCUCfr6Vq9CShHtcBTJLO9yBtcW7zDTWke6pep7q17VkxYWq8WNIns9OkP4uGX1h
- 844/j00Zzif5eiaFQXuMlF1XZYrDtAxqKNwDKK2oqKND+7/M1llqTzc/QO+2o5HGudML
- bLDGemTxHr8me8n38OT3eFIUpN83aevBSPuzm9NTiW1ZwyipzOEMt6KX3vhtRw+foClo
- YyNqUFBDjjlZv7tDkzglRZefiZYIHX9FxDDFRHR47ax4Flmiqnezgkvuq2ywfi4cTEtQ
- SdYCTNL4bhuTIlaAWDvfr0tQeaqr9I7ZdKbP3HOS6J5mTdhuspcn08qpLI4e5gkrRuD4
- 20Cg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEZwvGjyYy1uczVYt5kYX+SxeHIbdEV7ptkODXQcF6qhIr2xzYifxCUSVXNwzOWm1EcfvYeK7sAy/g=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHeLFsYf9/KANB7qmrxy6z7XGh940zXHh/8G6mKsIMOaVkfOojC
- pt/tgs1ggpPC87YaY7K1l4rSpURInGB/Bd9uUQLLHXkSNd0OYTAZcr1Au0F9vfBqUyyU9th4orw
- 3p0K4CWWMeW2arwzHMb8DDD1tluwLBZa4qmh1Z8QJy2UoAgY8pukVGvpc8CUjWCO2sWnzDMQ=
-X-Gm-Gg: AZFdTZcsgrn96h5MFzEUdS2mzrtGaxtI9NPhQ275qChPpYJY4XPWzjajJDDuHDHCPS7
- W8A8mk4ZCvtiKkJsvVBgPVZ47ogdinNMNiNZKuFpIXITwVPqEJn0RvvMAVtNQbG4AsZphGU3y8c
- FBdnkVlpavpkA0ABjnOT9Qa7CvrGPqnBlJJ+9V1hEXnNHa+n9Khg2bEynH3c9pDl93tDOLWNjmw
- v2KsbLu1IJSTE0rqtPduvrjDw5jfIok8C/IqeYKnDOsGMdrVN1dVQY0ymd+6BsjifUICvp0iiIZ
- jOg0rYD319Y2wrw/fUhFjpNh56wsKPMnRsarYc99PnJNmkgZo7+2qhTvIhbbT0eEeFmZFPi9Y7t
- /LrpTs8hcnrpzKst7aezymumthEPP8EL8J2x6CiZef2tzsAWBhEfIo8Xz3Az4clyoKhGKYxzQTs
- CLerhZm4qH6HQn5vDKlp0doMzBW7wjz1ZbhHfxhOrm8lPdQwaJm5WOxC8NfTjwdkawban21ywUM
- FXjwV8=
-X-Received: by 2002:a05:620a:a705:b0:949:73f3:843 with SMTP id
- af79cd13be357-9562c4db86cmr2770766185a.74.1798476785428; 
- Mon, 28 Dec 2026 08:53:05 -0800 (PST)
-X-Received: by 2002:a05:620a:a705:b0:949:73f3:843 with SMTP id
- af79cd13be357-9562c4db86cmr2770762685a.74.1798476784927; 
- Mon, 28 Dec 2026 08:53:04 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr.
- [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f1413a3713sm35413626f8f.11.2026.12.28.08.53.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 08:53:04 -0800 (PST)
-Date: Mon, 28 Dec 2026 17:53:02 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Jianping Li <jianping.li@oss.qualcomm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bharath Kumar <bkumar@qti.qualcomm.com>,
- Chenna Kesava Raju <chennak@qti.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] misc: fastrpc: add UAPI flags for extended IOVA
- mapping
-Message-ID: <azKT7rGR28l-BUPo@tern>
-References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
- <20261007-extended-mapping-v2-4-5dca3aa2c2d3@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F1B310E38A;
+	Mon, 28 Dec 2026 17:02:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C6BA10E38A
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 17:02:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 954B760EF2;
+ Mon, 28 Dec 2026 17:02:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378E41F000DA;
+ Mon, 28 Dec 2026 17:02:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798477351;
+ bh=IAlo0WKDocp3nbAF9oTXyTr6D92CUEBwjUsOtK2k8g0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=nc2h3o+0vt2bV3rCvPddJFgZun96pHx3V4RdYxWZ0f2H+68kwblQgkfQSgPEP7X9e
+ SgNtYQwmnfXAwJS6t0EnrMWBED7Ot9TRStBvW/eRcF2Zr0gLyiVIWZzZdv0UwkCzwn
+ OEavUB0M/6Lvg6VUklVr8uT+xd+5l3LGYLSDYZyDCw18U9DTIDyvKdmC81DayYoLYP
+ IMhva+bhKxs6nuRLI+odFnYEwjjhQZJmFlhYoH9DxXS/qQ3XzJpKv5rIOohyziV+j+
+ 3NMbO+dqVq9WWdneByx5Kt/M1IPxbjc/mwqgmCLqJUTyelLMrJ9XiBAscRlpnm5j2F
+ uOd10bV7hlEQg==
+Message-ID: <sashiko-outbox-290644@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/4] drm/fl2000: Add USB driver with register and I2C
+ access
+To: "Angel Gabriel Crispin Valdivia" <angelcrispinvaldivia@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261228-fl2000-upstream-v4-1-57ea7be1f93f@gmail.com>
+References: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
+ <20261228-fl2000-upstream-v4-1-57ea7be1f93f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261007-extended-mapping-v2-4-5dca3aa2c2d3@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA2NiBTYWx0ZWRfX1KYqtXsth8/k
- ifiaOKvKEVHEqfK+TpysVpJaRECxcrKWurYbA8aMyzQK4OaYM67TTRZA/cBDbQpn0OwhKIHziZV
- UXC1GAJpVobI2ZDct9l3NbAfOHgDuJWDYnIBOseDjrUt92y8Nu63eJRVPR+4gu8K4bXGcu1TLI6
- qdVvubP6ZeyH0uTfJhjzWq7xMOJiNSwAgr9ChO07cKMCpcoEBjaPfVcstVPzBA32XgVEtlz+0A2
- CpMqAA2XjBfiO747X2LL8quJK5xBGt3YDc8J/kWjZkzpVxahSSDw1p+pT6nm3t/ow4Tj7fk4WNW
- mwc1hzHr0poPXWZULU/+XpL5jnLiFELK9tsCpjqGlfNS0H/9IaXfM4yET9SWOPjwfpSeJUUxbwb
- tOkHisS4eQK/6LsycxI8nzUsqnOxZKm4pir8zuojbKIqbGWrzq6MnRHyt8QNd018YNi0+q7UJz6
- HgGrdMxDjE8a9LRo5Cw==
-X-Proofpoint-GUID: wxBig0vP5fxVqsM64mQzRphPv7WpLPbh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA2NiBTYWx0ZWRfX5P972DemPNbd
- LNEWxuBEXAsKrkx5vLzLm5xLZwgjd4d5fqXT03ZOfCw1L4ZwbaYnGeX3556fOa46CikK6GTupjP
- jdPr/4a4/QE2FaRlDVRciG6q1xT4Mg8=
-X-Proofpoint-ORIG-GUID: wxBig0vP5fxVqsM64mQzRphPv7WpLPbh
-X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b3293f2 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=G1Z-9kc-5AjfLdkYsBkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
- clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280066
+Date: Mon, 28 Dec 2026 17:02:30 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -149,43 +51,199 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vinayak,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/fl2000: zero-filled EDID blocks > 1 in
+  fl2000_ddc_read_block() stay valid
+- [Low] drm/fl2000: missing I2C_M_TEN check on msgs[1] in
+  fl2000_i2c_xfer()
+- [Low] drm/fl2000: zero-margin timeout and missing DONE check in
+  fl2000_i2c_dword()
+- [Low] drm/fl2000: fl2000_reg_valid() exposes undefined offsets to
+  regmap
+--
 
-On Wed, Oct 07, 2026 at 05:07:51PM +0530, Vinayak Katoch wrote:
-[...]
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-[...]
-> @@ -252,6 +257,7 @@ struct fastrpc_map {
->  	u64 len;
->  	u64 raddr;
->  	u32 attr;
-> +	u32 flags;
-[...]
+commit 8be9a4ff5cdbb5965f38c56077f9aa1276804289
+Author: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
 
-While rebasing this series on v7.4, I hit a conflict between this patch
-and f116b7202308 ("misc: fastrpc: avoid duplicate DMA mappings in
-fastrpc_create_maps()"), which was merged after you posted v2.
+drm/fl2000: Add USB driver with register and I2C access
 
-Both add a "flags" field to struct fastrpc_map, but with different
-meanings: v7.4 uses it for the internal FASTRPC_MAP_DMA_HANDLE flag,
-while this patch stores the flags from userspace in it and compares
-them when looking up an existing map. The two uses need to be kept
-apart, otherwise the comparison defeats the fix in f116b7202308, and
-userspace could set the internal flag.
+This commit adds the USB driver, regmap-based register access, and I2C
+adapter support for Fresco Logic FL2000 USB display adapters.
 
-For my rebase, I made the lookup only compare whether the maps are
-regular or extended, and only stored the two new extended flags from
-userspace. This is only build-tested, but I can share the patch if it
-helps for v3.
+> diff --git a/drivers/gpu/drm/fl2000/fl2000_i2c.c b/drivers/gpu/drm/fl2000=
+/fl2000_i2c.c
+> new file mode 100644
+> index 0000000000000..f50efcb738f11
+> --- /dev/null
+> +++ b/drivers/gpu/drm/fl2000/fl2000_i2c.c
 
-Best,
-- Loïc
+[ ... ]
+
+> +static int fl2000_i2c_xfer(struct i2c_adapter *adapter, struct i2c_msg *=
+msgs, int num)
+> +{
+
+[ ... ]
+
+> +	if (num =3D=3D 2)
+> +		read =3D true;
+> +	else if (msgs[0].len =3D=3D 2 && !(msgs[0].flags & I2C_M_RD))
+> +		read =3D false;
+> +	else
+> +		return -EOPNOTSUPP;
+> +
+> +	/* The engine has a 7-bit address field: nothing else may be truncated =
+into it */
+> +	if ((msgs[0].flags & I2C_M_TEN) || msgs[0].addr > 0x7f)
+> +		return -EINVAL;
+
+[Severity: Low]
+Should this also reject I2C_M_TEN on msgs[1] when num =3D=3D 2?
+
+i2c_check_for_quirks() enforces msgs[0].addr =3D=3D msgs[1].addr for combin=
+ed
+transfers, but does not check msgs[1].flags for I2C_M_TEN.  A userspace
+I2C_RDWR transfer with I2C_M_TEN set only on msgs[1] will therefore run as
+a 7-bit read instead of returning -EINVAL.
+
+[ ... ]
+
+> +int fl2000_ddc_read_block(struct i2c_adapter *adapter, u8 *buf, unsigned=
+ int block, size_t len)
+> +{
+> +	struct regmap *regmap =3D adapter->algo_data;
+> +	unsigned int start =3D block * EDID_LENGTH;
+> +	int ret =3D 0;
+> +
+> +	if (len > EDID_LENGTH)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (block > 1) {
+> +		memset(buf, 0, len);
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Will DRM core actually drop these all-zero extension blocks?
+
+For non-base blocks, edid_block_check() only calls edid_block_is_zero()
+when the checksum does not match, and an all-zero block has a valid
+checksum of 0:
+
+drivers/gpu/drm/drm_edid.c:edid_block_check() {
+	...
+	if (edid_block_compute_checksum(block) !=3D edid_block_get_checksum(block)=
+) {
+		if (edid_block_is_zero(block))
+			return EDID_BLOCK_ZERO;
+		else
+			return EDID_BLOCK_CHECKSUM;
+	}
+
+	if (is_base_block) {
+		if (block->version !=3D 1)
+			return EDID_BLOCK_VERSION;
+	}
+
+	return EDID_BLOCK_OK;
+}
+
+As a result, _drm_do_get_edid() treats the fabricated zero blocks as valid
+and skips edid_filter_invalid_blocks(), leaving invalid tag-0x00 extension
+blocks in the EDID on any monitor with more than two EDID blocks.
+
+Filling unreadable blocks with a non-CEA_EXT byte that fails the checksum
+(such as memset(buf, 0xff, len)) lets edid_filter_invalid_blocks() strip
+them and update edid->extensions and the base checksum.
+
+> diff --git a/drivers/gpu/drm/fl2000/fl2000_registers.c b/drivers/gpu/drm/=
+fl2000/fl2000_registers.c
+> new file mode 100644
+> index 0000000000000..2edb2f7a5a484
+> --- /dev/null
+> +++ b/drivers/gpu/drm/fl2000/fl2000_registers.c
+
+[ ... ]
+
+> +/* The USB control block and the VGA control block are all the driver to=
+uches */
+> +static bool fl2000_reg_valid(struct device *dev, unsigned int reg)
+> +{
+> +	return reg =3D=3D FL2000_USB_LPM_REG || reg =3D=3D FL2000_USB_CTRL_REG =
+||
+> +	       (reg >=3D FL2000_VGA_STATUS_REG && reg <=3D FL2000_VGA_CTRL_REG_=
+3);
+> +}
+
+[Severity: Low]
+Does fl2000_reg_valid() expose undefined register offsets to regmap?
+
+fl2000_registers.h marks offsets 0x8058, 0x8068, and 0x806C as undefined,
+but because fl2000_reg_valid() accepts the entire VGA range, reading the
+regmap debugfs registers file will issue vendor USB control reads to those
+offsets.
+
+Also, FL2000_REG_VOLATILE() in fl2000_registers.h omits
+FL2000_TEST_CNTL_REG3 even though it lists FL2000_TEST_CNTL_REG1,
+FL2000_TEST_CNTL_REG2, and FL2000_TEST_STAT1..3.
+
+[ ... ]
+
+> +int fl2000_i2c_dword(struct regmap *regmap, bool read, u16 addr, u8 offs=
+et, u32 *data)
+> +{
+> +	int ret;
+> +	unsigned int val;
+> +	u32 mask;
+> +
+> +	if (!read) {
+> +		ret =3D regmap_write(regmap, FL2000_VGA_I2C_WR_REG, *data);
+> +		if (ret)
+> +			return -EIO;
+> +	}
+
+[ ... ]
+
+> +	ret =3D regmap_write_bits(regmap, FL2000_VGA_I2C_SC_REG, mask, val);
+> +	if (ret)
+> +		return -EIO;
+> +
+> +	ret =3D regmap_read_poll_timeout(regmap, FL2000_VGA_I2C_SC_REG, val,
+> +				       val & FL2000_VGA_I2C_SC_DONE, I2C_RDWR_INTERVAL,
+> +				       I2C_RDWR_TIMEOUT);
+> +	/*
+> +	 * This shouldn't normally happen: there's internal 256ms HW timeout on=
+ I2C operations and
+> +	 * USB must be always available so no I/O errors. But if it happens we =
+are probably facing
+> +	 * an irreversible HW issue.
+> +	 */
+> +	if (ret || FIELD_GET(FL2000_VGA_I2C_SC_STATUS, val))
+> +		return -EIO;
+
+[Severity: Low]
+Can a stalled I2C transfer race with the next fl2000_i2c_dword() call?
+
+I2C_RDWR_TIMEOUT is 256 ms, leaving no margin above the documented 256 ms
+hardware timeout.  If the hardware timer expires slightly after the host
+poll deadline, regmap_read_poll_timeout() returns -ETIMEDOUT while
+FL2000_VGA_I2C_SC_DONE is still clear.
+
+Because fl2000_i2c_dword() never checks DONE before writing
+FL2000_VGA_I2C_WR_REG and FL2000_VGA_I2C_SC_REG, the next transfer (such
+as an EDID retry) can collide with the in-flight operation.  Adding
+headroom to I2C_RDWR_TIMEOUT or checking DONE first would avoid that.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-fl2000-ups=
+tream-v4-0-57ea7be1f93f@gmail.com?part=3D1
