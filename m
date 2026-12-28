@@ -2,39 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59867606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF76C606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=emiGBOn/
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uM5UYOlI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5378610EDF6;
-	Mon, 28 Dec 2026 11:12:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 425CD10E0D4;
+	Mon, 28 Dec 2026 11:24:09 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88D6E10EDDB
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:11:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C5F0210E0D4
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 11:24:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
- Content-Description:In-Reply-To:References;
- bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=; t=1798456316; x=1799665916; 
- b=emiGBOn/Hcg4z/TgBJn3qcMBC7LNEpOTlsIDgSGbverltSMVC0jSGDmPASRLFhPn1+GoWnLB+L+
- r7/k0nIPMFcPftJpbbu1E6NLD2z9Fzo3ajqsw1M8pkUQvolMrr1VTufyqsDfopDBU7Iwa5FTwI2Qo
- j14Bim0186x0la7e8mvJUV4QEdhA/L1VSWnUTSjgF4nDjxeKgdHbiVKWlQs1Sh0EEnYgbS5IW6jHR
- M1GhfHxxKVOvmb/ADwpZbANep2lI8MO2gmnu3wQwxpNl37Q6GSEzcxlIG0KeySBFc22QyY52YKk6C
- uSyJIk0rTMl8mpRPhIKIbnXI0y0HENkfZBag==;
+ d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+ Reply-To:Content-ID:Content-Description;
+ bh=3DMCNGi85GfC6m8hSkK/F3Qt+DNiJocemIhN+XRWY/k=; t=1798457042; x=1799666642; 
+ b=uM5UYOlIp2O9j+7t6i69gQtp1S4iuLu2e01d3/D/xhmuV9DLjfVxYm6bzLQOBCFTcXEsElMni7e
+ BHyuTDZTu27PGV599DfQz4ab08lMmJNRa3DwFXMtTWpxxImMYQ9+Lx+L+UnJKw5h/hiBxIfQ3k/C8
+ R5bRfr9Hd7BDkjgm/OI/TWmVrXOi75ZfO1HJRMmbLZ5k8KliTUg9jklTTKnd4NtKxwAOJBAcuW52T
+ PT16wzOhe8ryD/R9CE6ZdfF2iMsjUBVjaak2q2+oGNmKqPfEWX2KWJ+8NE3v1ipaTnjWZOK1kL7HT
+ emdR9NiZX1uxEajYKVf7XyDJ/3fmFBgPBUfA==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH v2 00/11] drm: panel: Add support for Epson Moverio BT 200
- display
-Date: Mon, 28 Dec 2026 12:09:53 +0100
-Message-Id: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+Date: Mon, 28 Dec 2026 12:10:03 +0100
+Subject: [PATCH v2 10/11] ARM: dts: ti/omap: embt2: add eeprom
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIJDMmsC/22Oyw6CMBBFf4V0bQ0dag2u/A/DooWpjo+CLTQaw
- r9bUOPG5Z2ce8+MLKAnDGyXjcxjpECtSwFWGatP2h2RU5MygxxUXoLgBninHV55JM2NpyYhRks
- ot9IoAZalZufR0mNZPVTvHAZzxrqfpz6Ex/uQdP0PO1HoW/9cfolivn618FcbBc+53FhbKFMoW
- dv9BW9ON7gmZ1tWTdP0AnyusFbgAAAA
-X-Change-ID: 20260921-b2-panel-via-bridge-ba42974b612f
+Message-Id: <20261228-b2-panel-via-bridge-v2-10-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, 
@@ -54,21 +50,21 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3229; i=andreas@kemnade.info; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1587; i=andreas@kemnade.info; 
  h=from:subject:message-id;
- bh=YB4TFXWuASELPqV6OfnM6S8dMdnWcS/Pcb4p+qPCl/Y=; 
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOOCI5uetLaEVEb5yicIM81VpM3XtHOTOwYC
- vxLtbnfQXCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDjgAKCRCEYUX6QCjc
- 8eHcD/9dzHLymu5VZ73Mzd8WudcVT70IytHwUk+C8xyOVL4sa+SFpdYvAV2lSn17LVv5OWfipqI
- CuD2wfMfw5Tv3EOYayHlvUpKf2PmOMe3WMavba4HlHEpnPkZ9BwBu7IfQLXHQmmSWYQe7NqqvxQ
- JU748eUu4eTMw5q4+lzOWVBu9N8/zLIxMXlRsa0/zTapCSfr+bpnUFJzCRZlVO2SavB5J7KA7fK
- u2FtvV9TtPReQlSXcpPThm3DQK7lFOkbmVe1y9zp4AvvccqO+9ORsjJ9N8lw9TdSe1FFiDha49O
- hgrhkVH5H428WlKUD9lbPnJ2X2vXoGBV+ARlfgm3FdlTmFpCYng4K7fUmGaL4ZVpp3IG4Bj7da3
- ncNfr0Er07KltsDpoouheGEbKfsl8G3ge6P4LmJHgQCrEfy2Quaj456NDnmfz8ZFwOohfz8Rsfy
- B9NTD8cKJXuNOs5nzNNsSHksREliTvI+WVxy19EgU9N1Xx9B8QciyLXSWPZpdgQOrnVbdPcF1rw
- hyH2yahfi3bbIk+cpTVoZbFrRrtBOEB2t1V0oy75BnwSkC5lUgWfaJpMuEOcVhTszFgTo/cYmBF
- J7c7c2GAReDc+Fj7jvpiIv+nSaT/NNePkWFeHSEfRQ7861ZTR8hNTPVhvjqSnb17fOkEovAhhU3
- BDHxAnu6hEBTZpA==
+ bh=OFlXUWqyl8HmlJey5TRT9+HLZu48PAZ4eVLwJrX3Hi8=; 
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOwFSftUxGjlRlESJ/WnZwwLP9jz+vcuf7tW
+ b3QwA9/MWeJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDsAAKCRCEYUX6QCjc
+ 8V+zD/9ENL7x/rj7PsMbaDAUuaVf29nKgj3NpUh0a0DP6nGm93vWa0vE/W1MhxRVwA1xxqd8VDj
+ 7tZgnGXrbFPN/NKp+zzt17cbqzQFLQkZXAIdtTLGvqjHcqV774GafUuZ9M3Wik1YcZTr/3PDL51
+ EBOQK0KWK9NxvYeRKG2458mike6AHgD5AjH+/FxhGeLM8f5ZwxizlrDHnqdRneN4nxUPBDDcQts
+ OyHlXv0AQ1wontxuha12WG/q5iHb+FUJThnQYOz+t2/CXGECg6DEmvwY9WMDoz4EuxKvAkgZ2+Q
+ VRuR26LzlRPumUjyhbzKKCBbvKnIbAx6P9X67jQnM4u1VLN5r6Nh+uuvO54NEzZmgEHikXGmY/B
+ LSr6D92Ud9GUGfz0U716OXYsjDx0ygxA0zbd9M2wjT2s9OHPZMxEv5JCHqHZFF6BMyuOxxfYDUC
+ LABu7vRiExbGX6tTqz+jvyZmy3KF+f0Y0CLdES1xtdTDzC+1V9FYIe/tUVBD2s8RUK/8R3Fjj7M
+ WEICa7JCDKZYqhJXur+YqglOZhl7hNBAqaGcz+mjgJl6tSiuQBpsIv9WCsHE5yKWArTyAFLS52P
+ OikEhO+xAvMlZVlEvVSnZZ7dizasptshGB1GZYPEW8YG02AuZAWCLH5c+TBW8g3IcSKB4qHvugZ
+ QzKsvZe3eo/8rFg==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -90,71 +86,66 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Epson Moverio BT200 AR glasses have two displays. Each is behind a
-TC358762. As disassembly of that unit is not feasible, not much can be
-found out about the display chip itself, so no good compatible name for
-the panel can be found. Also I do not have access to a full datasheet
-for the bridge, so my knowledge there is limited
-As the panel needs to be configured via SPI, add support in the bridge
-for that, also the initialisation needs to be moved to pre_enable()
-to be able to use SPI in the panel driver alse in prepare(). To be able
-to properly narrow down any issues, add some read checks. Since two
-lanes are in use, the intenal PLL needs to be configured to derive
-proper clocks. Check for success there.
-Input clock is set to a plausible value derived from vendor
-PLL configuration.
-
-Issues / Limitations:
-- SPI only works if bridge is pre-enabled, probably does not matter
-  as the main use case is to control the display behind it and
-  SPI transactions are properly rejected if the bridge is not ready.
-- error messages on first read in reinitialisation without reset,
-  no practical problems seem to be connected to this.
-  As in most cases, a reset will be there, it matters even less.
+The head unit has an EEPROM with serial and display init values. So add it.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
-Changes in v2:
-- proper PLL configuration with input clock
-- NVMEM usage for intialisation if available
-- display initialisation split up 
-- style cleanup
-- error message on backlight init failure (Uwe)
-- description for lptxtimecnt
-- do not move LCDCTRL setup
-- wire up backlight
-- no mod_devicetable.h include (Uwe)
-- Link to v1: https://patch.msgid.link/20260922-b2-panel-via-bridge-v1-0-45ff36b364cf@kemnade.info
+ arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 34 ++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
----
-Andreas Kemnade (11):
-      dt-bindings: display: panel: Add panel for Epson Moverio BT-200
-      drm: panel: Add panel for Epson Moverio BT200
-      dt-bindings: display: bridge: tc358762: Add some missing properties
-      drm/bridge: tc358762: Move initialisation to pre_enable
-      drm/bridge: tc358762: add SPI master support to control panels
-      drm/bridge: tc358762: make LPTXTIMECNT configurable
-      drm/bridge: tc358762: read back ID register
-      drm/bridge: tc358762: Basic support for 2 lanes
-      ARM: OMAP2+: enable shared gpios
-      ARM: dts: ti/omap: embt2: add eeprom
-      ARM: dts: ti/omap: omap4-embt2ws: Add displays
+diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+index d51913620f06b..8137792dfdf41 100644
+--- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
++++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+@@ -330,7 +330,6 @@ &twl_usb_comparator {
+ 	usb-supply = <&ldousb>;
+ };
+ 
+-
+ &i2c2 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c2_pins>;
+@@ -350,6 +349,39 @@ gpio_head: gpio@20 {
+ 	 * and <&gpio_head 5> low
+ 	 */
+ 
++	eeprom@50 {
++		/*
++		 * According to vendor sources, it seems to be a br24t08,
++		 * but according to address usage there is something more
++		 * or bigger, so there is some incertainity here, just
++		 * stick to the nearest defined compatible.
++		 */
++		compatible = "atmel,24c08";
++		reg = <0x50>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		read-only;
++
++		nvmem-layout {
++			compatible = "fixed-layout";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			panel_left_config: config@0 {
++				reg = <0x0 0x100>;
++			};
++
++			panel_right_config: config@100 {
++				reg = <0x100 0x100>;
++			};
++
++			serial-number@204 {
++				reg = <0x203 0xb>;
++			};
++		};
++
++	};
++
+ 	/* at head/glasses */
+ 	mpu9150h: imu@68 {
+ 		compatible = "invensense,mpu9150";
 
- .../bindings/display/bridge/toshiba,tc358762.yaml  |  16 +
- .../bindings/display/panel/epson,panel-bt200.yaml  |  52 +++
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts  | 178 +++++++++-
- arch/arm/mach-omap2/Kconfig                        |   1 +
- drivers/gpu/drm/bridge/tc358762.c                  | 333 +++++++++++++++++--
- drivers/gpu/drm/panel/Kconfig                      |  10 +
- drivers/gpu/drm/panel/Makefile                     |   1 +
- drivers/gpu/drm/panel/panel-epson-bt200.c          | 367 +++++++++++++++++++++
- 8 files changed, 918 insertions(+), 40 deletions(-)
----
-base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
-base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-change-id: 20260921-b2-panel-via-bridge-ba42974b612f
-
-Best regards,
---  
-Andreas Kemnade <andreas@kemnade.info>
+-- 
+2.47.3
 
