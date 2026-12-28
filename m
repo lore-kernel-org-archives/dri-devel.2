@@ -2,99 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0252D606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 03:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A63606A31F
+	for <dri-devel@archiver.kernel.org>; Mon, 28 Dec 2026 03:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm0Sfch3
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=mo61LqF6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 60F7410E2FB;
-	Mon, 28 Dec 2026 03:23:12 +0000 (UTC)
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com
- [209.85.210.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 57E2710E331
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 03:23:06 +0000 (UTC)
-Received: by mail-ot1-f50.google.com with SMTP id
- 46e09a7af769-86667bee4d4so2810607a34.2
- for <dri-devel@lists.freedesktop.org>; Sun, 27 Dec 2026 19:23:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798428185; cv=none;
- d=google.com; s=arc-20260327;
- b=PWflK/I9K6tbKGrlMNp77soA1FiHxIhrxHDgRrE4+dPbsDy3K2xfMVNmUpQiGsF+iU
- 0yxEIG8sCIezaXdN13/4ciFGuF5UvqfIZQpCSbIUz/xQ5EDPneXogOzp9mq9N6xjdO+9
- PuCpWtbQ2+LrJY5bQWRpZ37b2WB1HXKvbuOP8rCzK5UTrt7oR4zg1PlVxRP0EKXZ9jAt
- 93dbXpXI0iEafRkLoQp6iuCTCV986koJ5VDRmQZUf5qFXKNzt2vb5UPwFBrYZf23q7nT
- OPzYrYB7J0OxQHGJyyE3JGTLkxgtpDmSkBB59OnvLNGRrvPiRVtOssFbvCINOp0vB+kW
- LlhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=EtdT6P+Dt7Bj9iojz07yXeAQ0kOaYbweXQ2X7qzrne0=;
- fh=mcjSpV0RQZs8ag8xQtyEGJiVuHEXU97FlfVFmHqzmPw=;
- b=MJfaS0YTsDRnDTiTEHom3pojnyIyuoT+Q8UT5+710j8c9kekHuI/CMPkYCGSrA/cEx
- t1ru0G/xJUNL2TN4TS0UTG7aBQGNCmkBUc14cEONKW8HKJUK/Zvx8zLNBCY/mtvV7LsL
- eiR8HZG1HRcdDNCav0fYWLNUhwFwpHRUYKBNPyKrhAeH/uYMK2iE6HoIf8gRVbsmVFin
- FKsCJSmAt7nHnO1YGs5DqWuGkwirQBeqnUTLKubsN62CNXzvEyjekzl+ciKemcbfl2vp
- 0cer+wVHGUjCzPXBhMFK7M6cVF9Eaxj/W0aOjsX2GylTFeTsq9iFA5O7/yI8KjIHHtyU
- sgxQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798428185; x=1799032985; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=EtdT6P+Dt7Bj9iojz07yXeAQ0kOaYbweXQ2X7qzrne0=;
- b=Cm0Sfch30V+Z6HDYUfSG+WC3aqZjpT8POyXMux9P1/k4Ygf5xbtGLjt8Ptp7/6al1m
- SryIprjqQCp5I6r/VPi2YtfqAiX+W1rLS9Q4Zc7Y0/cTI3y5TzkJ44/YkHV11fKmpOgg
- SQcGXdgEwytct/qAbXUiGrNVtaUz/p01MQ81PnTyrKG4+cVQ0sNGyGKDX3V8BND8JoVg
- 94tbBlxo0xzvMjgWJsV0GJ+dW1UquWev7zpiClV+S/zi4CpqPwkfESg6xHW6nCMU7q5/
- EDDrscmdz547OvBJ5wf62fqkL1flfoHJfVa7n8rN6ZQNtknOx4YBQX+68OlLzwvZ/VMx
- UJNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798428185; x=1799032985;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=EtdT6P+Dt7Bj9iojz07yXeAQ0kOaYbweXQ2X7qzrne0=;
- b=wvkZWy/MjKpuPUgP3U1ltaurySmt8C1zLk8shZhEBtW/L+m/9tTWytzqxz5nwWRf0Q
- 7aOagj7Sj4rNGDWw/WNGKH8J05UJV6jrmBVuDFz9N8f7s5ZPIXAevqqqbJytv0C9H+wk
- GbifNIx5VIgJfUYM0aD4cT8PTpxep8udNDmCtxVHpt9dfBjkYelkMVGuK4QcNOoUVqfX
- y4b5E8c3+l+/qlDTuYalCrokI0idcU1UVYyaFHJSEyKJanUPxBPZvK+DyR0SUGb3MwNS
- r9KDqICqybHoLY1RXV1BJkSroCi2uyjsvHFCdX5EAIyssZexra7csRyclXHGH5M2GYbH
- FJLg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFhhsYmCdP+HBCNFsLKADOm3UcDxgWjQHgTqUL8/8eoE3VigWibVRk3BdUkWZEFOPE/u3dS+qz1eZM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHALX+zo7ozHiOOZswvLsHbMEshkExANNLwK72haX20N6hY+Gu4
- P3CEcNuqaZUy3eV/Mz60GX5YvtQ0QjcNEBkVFUJgbqQWPS/d5B5KmKnn7K6pOml29oMBXRUIpYf
- A4a5A1Sjzj2RedB+kxPgGiEeRMq1daHRFIH0SsOLjvA==
-X-Gm-Gg: AZFdTZdKS63NJULpzNQ6DWQicuyd/RBRIrwCgaDCWNygFm1g8QnHBCQVy5EPPv/6O+S
- pStMSdMlNKAp8gm5gEHRfVqvJApaO40SveDf5LwFPElfdNUSND5cGsh3LdzZR9pEuNowQ62BWAk
- UaADG3tpCy7AFetFYW6Or+kW6Uf4YDmFoaKuqDg6oht/GgzfU4yspUIpw9J+3P5sBsq3+X4Rs3n
- /YFz4luUo5rc14PaztLZCWZ6GymksAHt24YEb5KS1cRMMQe0J7wrOamgEBDx1FuRtRvsXFtWsJV
- nYI3+kLs4xqjQSTRIoJSJax8xhFRo8/dQ0HaPq8EGOmlndW6m6xWH4LZE+RGgXNdluaDvHvq9vR
- cEYV4hNAwsfGHdkIl4vzsc/prXWtpXZR8o4Spnh1V5JXwPKoSMzMamOEpUWV8kMVt7mMAUBAeXv
- kRxVgOCc+XwkVhFx43aCI=
-X-Received: by 2002:a05:6830:4120:b0:866:bd9c:b73d with SMTP id
- 46e09a7af769-866bd9cb9b6mr9626693a34.25.1798428185105; Sun, 27 Dec 2026
- 19:23:05 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 863B610E3C4;
+	Mon, 28 Dec 2026 03:23:27 +0000 (UTC)
+Received: from MRWPR03CU001.outbound.protection.outlook.com
+ (mail-francesouthazon11011052.outbound.protection.outlook.com
+ [40.107.130.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02CA310E3D5
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 03:23:21 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C+LfY4jfnS/Zhwa6D+1K4pWNo055QjGRT9ucl3RaZcTnNhJ+xrZuCA01bCXTXB8msCfDdovFdlAofHW+gH+uDy1SjliBn4udf9blUItTvAy4cyrfee3BT8KKtMRoC9bbGyoMNdiDVNZ501mP6jOAlnb3eE61PrE5JkgH860yAFasHnxxqgmT2XnIK3jun7mbcnzFr9Z2BTXP6gYglLwwniGdqka6CN5sk+bCfAmRLN18Yboupvro89fwO1Lv13HCfTKd1Q3d0KcLk03g59ZyFy3L/YxAJ5hjvE8BTrUf/dtEmITowp4TjGzNNryyK6em08ygRUBcTry56mqynAO5Vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dEF+YsrnOvV3d9GTNuBvevEazxfa4Q635hkaZ/SNGKc=;
+ b=O1WerAYFbm+YgbfCBj1QR1i4mkWJBa1+BCZqXzOEg0o9tqNctp3jdPzq0/omZLLwUg82KKkUzmj3fe9wGbIVIkglGprEgPAgodQ+tg9wIfbnL2KvUgU9bDzzWCeHqXM3MUkmJkL9lfSY6A5G3PdTJA7NMRG5fMsUNQwC+6+3zMTMO4gFndpKWGEQjYT4ppcBbICDWPr14grFf6bxn1qxizDjwR/owK3L2PkNjVixOBk70ddEmlFRn2KVNRYXl0THsXJNzjSI+qrNi6+reuxvLb8uJIQ14jSUNZWezKjfQTwE7Q9z0SEM8kCwFZgt5ELXT3oRxGR2dQVnEpwXurk5Pw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dEF+YsrnOvV3d9GTNuBvevEazxfa4Q635hkaZ/SNGKc=;
+ b=mo61LqF6XQ7pkYWXixDaXQ8K69f1+0oot0U8mE8AlwMQ/LMMkmWkihWfEqRVBOA+EuiaVrOc+0NfvpNz1+audpmHY0S/70cYMNlWy/pqJQ3fVGE9iE8bzoiiPh59lqq8lm1upe+ZRkYY8fRgZ5r1v5dJp/It4H68wfzeYJ6/rcYNB+5E2cfdt8xUO0oIm7rPT5q3YTDaXK5v9qULlXcJzMpuZurkmDllgOxaNSbtSneLgnMQV04d9//CIBOZx/DYOF6OlJtewd5Zx3KwaceAG9XLuqN+H1RtIPUJ6o9Q3HojqZW4HZC+yWqBptjq0LQnsmt2p6MmVTZbuvNtB2fjOA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+ by GVXPR04MB10047.eurprd04.prod.outlook.com with HTTP via P2P;
+ Mon, 28 Dec 2026 03:23:15 +0000
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 03:23:15 +0000
+Date: Mon, 28 Dec 2026 11:25:03 +0800
+From: Liu Ying <victor.liu@nxp.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
+ Jagan Teki <jagan@amarulasolutions.com>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Manikandan Muralidharan <manikandan.m@microchip.com>,
+ Dharma Balasubiramani <dharma.b@microchip.com>,
+ Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Douglas Anderson <dianders@chromium.org>, Hui Pu <Hui.Pu@gehealthcare.com>,
+ Ian Ray <ian.ray@gehealthcare.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 08/23] drm/bridge: imx93-pdfc: stop using
+ devm_drm_of_get_bridge(), handle bridge refcounting
+Message-ID: <azHWj-PLSIbKBlLG@raspi>
+References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+ <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-8-ef065e26b301@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-8-ef065e26b301@bootlin.com>
+X-ClientProxiedBy: SG2PR01CA0197.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::8) To MI9PR04MB350878.eurprd04.prod.outlook.com
+ (2603:10a6:290:c0::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221101642.2175315-1-wirsbf@gmail.com>
-In-Reply-To: <20261221101642.2175315-1-wirsbf@gmail.com>
-From: Qiang Yu <yuq825@gmail.com>
-Date: Mon, 28 Dec 2026 11:22:53 +0800
-X-Gm-Features: Aa3M54qTLIX1QAg0l-HZXzCqnvODLNCU2C6o0fbs3hAtQsxYH9SOPwtn0jFe8qU
-Message-ID: <CAKGbVbsUpCsScWiEeyG=uzPFyH+p8tXtCtMo8TC2afppRbTdgA@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/lima: disallow sharing heap buffers across VMs
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|GVXPR04MB10047:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a4db497e-b441-4450-bd63-e54db9261cd1
+request-id: 297eb36b-7ac5-4bd6-f4de-08df6491e8cf
+X-MS-Office365-Filtering-Correlation-Id: 297eb36b-7ac5-4bd6-f4de-08df6491e8cf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|19092799006|7416014|376014|261223233116899003|23010399003|366016|1800799024|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: K90IrSbnUUCDRNVbHpkv5SHsf4av2173hXgfQc+lFcfSV8lq11wcEmIgj+dwI6kMZGaeMj1djngNWY2XUQFamsaZeTzKBoth0ojvZvAuxOVi84QZMZrOaPE1p2z65RGF6w8VrQq56GQ8pbnjTbGwVRbVpuIRLXuoAeF4PpwONuWFMxPROaSpkv/Osj7o419LL0nQaMArAFJdJX19O0ZtGVZ87R+JYi2yFVxGGlNCRzTqqt6+TtQujJ35RucuVe7/efk/FV3r5L7tDA2ncIk/EvIt3Qnu6Xuve1dKmNIkx/ViO+G+uSXM+VIN48WvAW1HzD3rw+VLlJ96ATLp4k7yaNv2elZkaIzpGWOlgylafOFQnjBRlgQMxBs9+au9lMLEol3lPuSIhvn0bNNmGBQJ1D7JnGcKFqEnTP0UGuZD1E8ms8xszxESIeIJtcJUM47WIxH+xFtR8IvGWc4sC2r0cet03EYhNESx98WCM4GHVy+eMEWjCwvmneQIOP6A1lxH/X25Fs3NIzxDQAbNmpXxWioUH/kH+hSRFxpplTq4QRzRTAx8kvNXAUdBiRl4XpBvMYAoEZ73hYG54ATHNXVqqQie76aZ9UcK00+6IzDCsqPwCS2UEXN1ces82w0GFd7HLbymIlgAx94pEpLCTR4iE47meFYzs9UMYufw1ULckCM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(19092799006)(7416014)(376014)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XHkX4muU+rehhe2i7w6RUIAUmOL4iApR8Q8FOeLygU+JW1a94RWKZxomyXcU?=
+ =?us-ascii?Q?ty5Twpuc0xYgg0NEUC2vqGSIOW3n56Z5kCowMS+R5EomuRGMz6DeQh3Te1U2?=
+ =?us-ascii?Q?/yUQzOtBv+2h7hNnVXPeWkjb8bCF3O2F2eH9BDo56OORTd1CqJblLCrzCwQT?=
+ =?us-ascii?Q?N5zDNgZMHD4OvjvXJDIntiujLna9UbvH48kDUhg3YokJ3H2UXTW/v+jkz0xT?=
+ =?us-ascii?Q?NO57mVqbCygZ1HV+bnXGM2f3RcOaQUq8VHWFJ2aoBRbvjVP0/C1V6Prxtnk7?=
+ =?us-ascii?Q?/XhtYHhXvBGvwWyDqSDxXXVjGYPF1x9F0vva7FxsIsrA0B8qT7ufWJYNYo8y?=
+ =?us-ascii?Q?4KbL9bRs5aD04t5AAMws+Kbyroc4RZ3vrmtseCCdOfhmGa78lt3tEnk9J4+w?=
+ =?us-ascii?Q?ApFXQqRWaXGCFKcP8SfYf0PYo8kQGOlnCD9RYY+9tg3qvAIxZUo/rLjDpUeu?=
+ =?us-ascii?Q?Z8A7xnG03ndNquoVOr4viVDVI5PduITfpGzbrs84yGPhWH5BCsdUgpmo1qD0?=
+ =?us-ascii?Q?AVXeBz1GzAY5rFZXxhSfON3qHdW8GrxuqsYdtlkrdyaIOmP5hgV11z1o66DT?=
+ =?us-ascii?Q?dLqr0E4McHV1AjSN/DV/0uy/UatHqcRFwJfit28Vi3JAtzf4YTb7Nm0Mx6vE?=
+ =?us-ascii?Q?pWXhLC0Y688Es1sEGyTtLJJZ7DHK3vLk+zlBPkGeu8aLORVS3y2P8COtAN+M?=
+ =?us-ascii?Q?dZumCqVRVyOI7mUnImNjACSXWuciCW74CJC/eXRYjNzP2C7E7Ez2PmxQSHXk?=
+ =?us-ascii?Q?CQJbFGVjCf8l0RMfHNUcNPETAgwPXiW1wpAWEV92JTyqHHmFU7asgGTVe3Yd?=
+ =?us-ascii?Q?ThriBJJvXC9bFdWlJqKqJ1WseHBi+uFR5ZvatZxi76yGRRHFfHZLPAyXP1HO?=
+ =?us-ascii?Q?OyKde4v92PgjTU0Zr/SOwh3mtqCTNhf1LnVf4XlgcSsC+SifEiqvrBj1Hw6K?=
+ =?us-ascii?Q?37HFV3KtTMjtW9ELdSi6/+eImw3Vl9qPvFZzZJ9z1zzxb/A4pFt8Dp8AIdEW?=
+ =?us-ascii?Q?1v+DKUDaVtAj5liWg5mKhXKKdUj/d6MRcUDXByHW09gC/GxiKF7QajCaTPI3?=
+ =?us-ascii?Q?2qFqKtHJzLAI4bl4goqdCXGKomlEgWWGuCG6rYhYUXYFTmpK/BQ1ufE1m0ny?=
+ =?us-ascii?Q?WJ4yxg/UDJFsQudqchZTkfEl5RO/ubzpk+6BD9DndHmPvmRWK6WdNpy7JUUK?=
+ =?us-ascii?Q?+wTYDnFi4IrHBWcXszqV3Ossyl1doyBbu4u6a6Or3ui+0TNmr/xObCXvQTRm?=
+ =?us-ascii?Q?BDsSlngqCBf5LGhPb+YgsSmjJ98xYS7tNoGwZr9WIBlcY0EHsnkhziCmQdfH?=
+ =?us-ascii?Q?qls1oSWZfNwWPgMtIbeRLA1dmiIhR5zrDD9DwxZZY4JK2wrMCpPQTRvlmty4?=
+ =?us-ascii?Q?uB3mxN0z3bUMAtkithX9J0SksBMk2+IuSoB7LU3moc3L91bvMQRfSBlMzXWD?=
+ =?us-ascii?Q?AeqxNGg2ZBIhmUEWXymPf10VYmyB6aaNxlN6PIkFq4aIF8RoBLUhQ5wQ6Ucu?=
+ =?us-ascii?Q?u9jHwEpdrgGnlrW+u6/a+k0RLBVASIOxHfJcCHaFcpfVtneHCv00ClzAeH1X?=
+ =?us-ascii?Q?ahvt6cBRNEKkRMK0yt/rXhEFfXNqzbUI4PZRBHyM+fzxYWVxmj3vK04OpWT6?=
+ =?us-ascii?Q?v73eUB7w42BbWGWwfZcPnPb9O8lytMOGDCTAHYGijkIcCLrQE4+VL0Uqq5aL?=
+ =?us-ascii?Q?HFWYRF8SKJQWFg48NHgoR7KStNThrq9yIPHbeyNovFNwyepcwIG41JHt3OIB?=
+ =?us-ascii?Q?68pBkR2Z2Q=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 297eb36b-7ac5-4bd6-f4de-08df6491e8cf
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 03:23:15.1011 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UuZ1lYqWx/k5euO5bH5tOIZPPB8LDG+qukXyJpH1NgT8OkjqH53GO/IWV1aX/nRyrjHSR2qDgg0E2GEoWLlkhw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10047
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,114 +141,25 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reviewed-by: Qiang Yu <yuq825@gmail.com>
-
-On Mon, Dec 21, 2026 at 6:17=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
->
-> Heap buffers are intended to be used by a single VM and task stream,
-> and lima already rejects pinning, vmapping and mmapping them. However,
-> they can still be shared with another VM through PRIME export (including
-> importing it back into lima on the same device, which bypasses .pin())
-> or legacy GEM flink/open. When a shared heap buffer grows, another VM
-> can hit a scatterlist use-after-free in bo->base.sgt or a NULL pointer
-> dereference on vm->bts[pbe].cpu.
->
-> Reject exporting heap buffers in .export and reject adding a heap buffer
-> to a second VM in lima_vm_bo_add() while keeping same-VM refcount
-> increments working.
->
-> Fixes: 6aebc51d7aef ("drm/lima: support heap buffer creation")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Qiang Yu <yuq825@gmail.com>
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+On Thu, Dec 17, 2026 at 03:21:27PM +0100, Luca Ceresoli wrote:
+> devm_drm_of_get_bridge() is deprecated and does not get a reference to the
+> returned bridge. Switch to of_drm_get_bridge_by_endpoint(), which allows
+> avoiding the short window where the returned bridge is not refcounted.
+> 
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 > ---
-> v3:
-> - Instead of serializing cross-VM heap expansion with bo->lock, disallow
->   sharing heap buffers across VMs via PRIME export or GEM flink/open, as
->   heap buffers are only intended for a single VM/task stream (Qiang Yu).
->   This also closes the cross-VM vm->bts[pbe].cpu NULL dereference noted
->   in v2.
-> - Link to v2: https://lore.kernel.org/dri-devel/20261220105010.1509884-1-=
-wirsbf@gmail.com/
->
-> v2:
-> - Resend after v1 was not received by the maintainer.
-> - Keep lima_vm_map_bo() name instead of renaming to lima_vm_map_bo_locked=
-(),
->   since it has a single caller and asserts bo->lock via lockdep.
->
->  drivers/gpu/drm/lima/lima_gem.c | 13 +++++++++++++
->  drivers/gpu/drm/lima/lima_vm.c  |  5 +++++
->  2 files changed, 18 insertions(+)
->
-> diff --git a/drivers/gpu/drm/lima/lima_gem.c b/drivers/gpu/drm/lima/lima_=
-gem.c
-> index 97e1dc541..2a245adb4 100644
-> --- a/drivers/gpu/drm/lima/lima_gem.c
-> +++ b/drivers/gpu/drm/lima/lima_gem.c
-> @@ -9,6 +9,7 @@
->  #include <linux/dma-mapping.h>
->
->  #include <drm/drm_file.h>
-> +#include <drm/drm_prime.h>
->  #include <drm/drm_syncobj.h>
->  #include <drm/drm_timeout.h>
->
-> @@ -178,6 +179,17 @@ static void lima_gem_object_close(struct drm_gem_obj=
-ect *obj, struct drm_file *f
->         lima_vm_bo_del(vm, bo);
->  }
->
-> +static struct dma_buf *lima_gem_prime_export(struct drm_gem_object *obj,
-> +                                            int flags)
-> +{
-> +       struct lima_bo *bo =3D to_lima_bo(obj);
-> +
-> +       if (bo->heap_size)
-> +               return ERR_PTR(-EINVAL);
-> +
-> +       return drm_gem_prime_export(obj, flags);
-> +}
-> +
->  static int lima_gem_pin(struct drm_gem_object *obj)
->  {
->         struct lima_bo *bo =3D to_lima_bo(obj);
-> @@ -213,6 +225,7 @@ static const struct drm_gem_object_funcs lima_gem_fun=
-cs =3D {
->         .open =3D lima_gem_object_open,
->         .close =3D lima_gem_object_close,
->         .print_info =3D drm_gem_shmem_object_print_info,
-> +       .export =3D lima_gem_prime_export,
->         .pin =3D lima_gem_pin,
->         .unpin =3D drm_gem_shmem_object_unpin,
->         .get_sg_table =3D drm_gem_shmem_object_get_sg_table,
-> diff --git a/drivers/gpu/drm/lima/lima_vm.c b/drivers/gpu/drm/lima/lima_v=
-m.c
-> index c1b75b15c..3ec9135ba 100644
-> --- a/drivers/gpu/drm/lima/lima_vm.c
-> +++ b/drivers/gpu/drm/lima/lima_vm.c
-> @@ -109,6 +109,11 @@ int lima_vm_bo_add(struct lima_vm *vm, struct lima_b=
-o *bo, bool create)
->                 return -ENOENT;
->         }
->
-> +       if (bo->heap_size && !list_empty(&bo->va)) {
-> +               err =3D -EINVAL;
-> +               goto err_out0;
-> +       }
-> +
->         bo_va =3D kzalloc_obj(*bo_va);
->         if (!bo_va) {
->                 err =3D -ENOMEM;
->
-> base-commit: 55a36ac33a2cf0f64477c5d51d10a70b7a7e39df
-> --
-> 2.56.1
+>  drivers/gpu/drm/bridge/imx/imx93-pdfc.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
+
+Reviewed-by: Liu Ying <victor.liu@nxp.com>
+
+-- 
+Regards,
+Liu Ying
