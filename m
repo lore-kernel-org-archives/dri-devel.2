@@ -2,45 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0731606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 23:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D06C606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 23:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrlPsiUX
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y+1VabfY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FAC910EC75;
-	Tue, 29 Dec 2026 23:02:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DAF0B10EC75
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 23:02:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6FBF84395C;
- Tue, 29 Dec 2026 23:02:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 232D61F000D9;
- Tue, 29 Dec 2026 23:02:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798585364;
- bh=wv5/SAQKtlPU61ihj5iRXd/omPlGfG4JykTx6rYfeiY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HrlPsiUXCOdeunjdVisoI1pDV5sePIqVp/CWnGqYbysmQexVqrqW3IGQNekbxDldx
- ronCcPwYsyn+5Z2v/u3qD11EoWVYg2WtUNNURB0hrKWrv7k4ZHFDVqYRdnezxBWxbV
- 4dHcRZ7J4Tx5Pj7YXoCqbUtR0Ilj/zY2ADnbFEM3nR1EXHOIvMn6gW6MlHZ1UydGzh
- Shs+k1DNsVi90DkHMNHNdMgW/gF5Ko+w1TTRWgGNmPj+bj/3nKHsA+LtLIonJxlhc0
- noykjP2pqvN9Uah6LNRtNqZyGDm5IRv8nq0rkYbHIEljIjQMHMqacQjkBN8XQQ5XzF
- kVvF9vR5uEf7w==
-Message-ID: <sashiko-outbox-292154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 3/4] drm/virtio: release the suspended state on unbind
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229225139.3461470-4-wahidzk0091@gmail.com>
-References: <20261229225139.3461470-1-wahidzk0091@gmail.com>
- <20261229225139.3461470-4-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 687A010E186;
+	Tue, 29 Dec 2026 23:58:33 +0000 (UTC)
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com
+ [165.173.182.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 607CB10E186
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 23:58:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1798588705; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=Yt09HZj/McCgsc4irL/aHOGBtO4tCSFmYz6/jYyWKCkQMT4Zaj/VTxULm/OpcwgQFf4bMk4Cd6k6NMt1vWPFKFrO2YsReSWyW/cUyPjf1zA16EGhsiLe/aZmp7CzE0/9WMwgwnum1KY+OLuQT3gW2MotzXeu2GPg3fkJIZWph3s=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1798588705;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=n3DuWFBT/b09Z2R2ExKpF4LF+lH3668zQRzt1wG9DtA=; 
+ b=fYoBOr0XGnDGylSe63AhKsPhEgDOHQ6PYwpaxIXyToCNACehPKAx4Q4Cr2zBWxH8MF5qQRagqODJxIkhSxVuXNiTkaInZegRoHSO9I89PJhl+aiNxG7auk7WsR88CdzlQ24e91shR3QFpHfQUkzMIPKutDd+ymMGfel2RIqTNT4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+ dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=Y+1VabfYPA/+tMgc/eywpGHpIyWer5rz7LLU0BkhjjRr36682019LzcV2Z3oWtAPDGeUpYNfGVQYXCiAft6/VvGtxq8oRKpkMVY5ThvUrCw6wtKf1TmY5qlXD7hgFVv+RvR2cCrp3CRGM4MW0fgxxQq6eR7MU2855fVkDj4N1Kk=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=n3DuWFBT/b09Z2R2ExKpF4LF+lH3668zQRzt1wG9DtA=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798588703342182.3978803125999;
+ Tue, 29 Dec 2026 15:58:23 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:58:22 -0700
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>,
+ Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>,
+ Daniel Almeida <daniel.almeida@kernel.org>
+Subject: Re: [PATCH v2 1/3] rust: drm: gem: add mmap() to DriverObject
+Message-ID: <azRJHo9dTfQKCBdb@um790>
+References: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
+ <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 23:02:43 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.585.1
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,67 +71,55 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/virtio: virtio_gpu_remove() accesses internal
-  mode_config.suspend_state
---
+On Tue, Dec 29, 2026 at 02:39:27PM -0700, Deborah Brouwer wrote:
+> Currently Rust DRM drivers have no GEM object mmap() hook.
+> 
+> Provide an associated function mmap() with a default implementation in the
+> DriverObject trait to allow drivers to create an mmap() hook.
+> 
+> Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+> ---
+>  rust/kernel/drm/gem/mod.rs | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
+> index 00e38e10e58d..9c799482c4bf 100644
+> --- a/rust/kernel/drm/gem/mod.rs
+> +++ b/rust/kernel/drm/gem/mod.rs
+> @@ -114,6 +114,13 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
+>  
+>      /// Close a handle to an existing object, associated with a File.
+>      fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
+> +
+> +    /// Called before a GEM object is mapped into userspace.
+> +    ///
+> +    /// If this returns an error, the `mmap` system call fails with that error.
 
-commit 79b1914fb1f94ac1af0cf1ffc6a44490f73ee357
-Author: Wahid Khan <wahidzk0091@gmail.com>
+By the way, I don’t think sashiko is correct that we should add the inline attribute here. 
+Since the default implementation is generic over the Self that implements DriverObject,
+there is already an opportunity to optimize the code without the #[inline] hint.
+I checked the assembly for KunitObject’s mmap_callback and the default mmap() was totally
+optimized away. I also checked the assembly to see how Tyr’s mmap_callback would look if
+Tyr didn’t implement its own mmap() and I found the same result even though Tyr is not
+inside the kernel crate. The compiler is already optimizing this default mmap() even across
+crate boundaries, so the inline attribute would be redundant.
 
-drm/virtio: release the suspended state on unbind
-
-This commit drops dev->mode_config.suspend_state in virtio_gpu_remove()
-so that unbinding a suspended virtio-gpu device does not leak a reference
-to the drm_device.
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virti=
-o/virtgpu_drv.c
-> index 196003a57a973..1eb8154be0bec 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-> @@ -142,6 +142,15 @@ static void virtio_gpu_remove(struct virtio_device *=
-vdev)
->  	if (drm_core_check_feature(dev, DRIVER_ATOMIC))
->  		drm_atomic_helper_shutdown(dev);
-> =20
-> +	/*
-> +	 * A failed resume leaves the state saved by suspend behind, which
-> +	 * holds a reference on the device.
-> +	 */
-> +	if (dev->mode_config.suspend_state) {
-> +		drm_atomic_commit_put(dev->mode_config.suspend_state);
-> +		dev->mode_config.suspend_state =3D NULL;
-> +	}
-
-[Severity: Low]
-Should virtio_gpu_remove() reach directly into dev->mode_config.suspend_sta=
-te
-instead of handling this in DRM core?
-
-struct drm_mode_config::suspend_state is internal to drm_modeset_helper.c,
-and no other driver accesses it directly.  Handling the cleanup only in
-virtio_gpu_remove() leaves the same drm_device reference leak in other
-unbindable DRM drivers that use drm_mode_config_helper_suspend().
-
-Moving this teardown into drm_atomic_helper_shutdown() or a dedicated
-drm_mode_config_helper_* helper would keep suspend_state private and cover
-all drivers.
-
-Also, when virtgpu_restore() fails in virtio_gpu_find_vqs(), the device
-cannot resume afterward, so deferring cleanup to virtio_gpu_remove() keeps
-suspend_state and its framebuffers and GEM objects pinned until unbind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229225139.3461=
-470-1-wahidzk0091@gmail.com?part=3D3
+> +    fn mmap(_obj: &DriverAllocImpl<Self>) -> Result {
+> +        Ok(())
+> +    }
+>  }
+>  
+>  /// Trait that represents a GEM object subtype
+> 
+> -- 
+> 2.98.0
+> 
