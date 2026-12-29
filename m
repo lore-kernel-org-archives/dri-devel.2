@@ -2,44 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C8F606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C62606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JllhnVQM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u0AE94k+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5536610F4C4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7BFB210F4C7;
 	Tue, 29 Dec 2026 10:22:19 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B31C010EB0D
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
- Content-Type; bh=bZEN//FG6w5vdLwH9kPOtd/GEFKuF+QNVoFeBTUDnpM=;
- b=JllhnVQMqKoCXLR8hkM2GDPTXiJBxgEyj4kF3m+CyhqOwl500CZyS8FavaknTO
- Mxv9ob8SXahy38LaQvMy8fGRcPmKE9rT03Hv89kSG9EmrbMiNXri+DJPoGtp8+lC
- c5DysT0WjAHFbcWEa/1CzP9E+OEAFS7dyJjGyKhkuM5s8=
-Received: from localhost.localdomain (unknown [])
- by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id
- _____wDn77t2ijJrTfO7Rg--.61159S2; 
- Tue, 29 Dec 2026 00:12:39 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: lujianhua000@gmail.com
-Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2 0/1] drm/panel: Novatek NT36523 support for Lenovo Y700
-Date: Tue, 29 Dec 2026 00:12:37 +0800
-Message-ID: <river-v2-02-drm-panel-cover-20261228@163.com>
-X-Mailer: git-send-email 2.43.0
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com
+ [209.85.167.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1DCB10E2C2
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 06:12:32 +0000 (UTC)
+Received: by mail-oi1-f176.google.com with SMTP id
+ 5614622812f47-588b90147f1so3245949b6e.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:12:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798524752; x=1799129552; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=tiw9+IT7zRKYcHPLQFCJ8AABHJevurQmSdvqephov7Q=;
+ b=u0AE94k+2uxGNlikOGp9ZJzou66xRKrpbZLIF6XXmHM1U4OQQayDQsD57DsMjRmD99
+ ENPNknyMTUMBlMWVmiOMBB9Jm/23Uqlgs4c+aKDVyYOrt2fpw7LXVK3bhm9Cv9/l+QkR
+ TGD+NIyUkhP9WcC5PGyskPBiCBWTb1/zLbI972T8KVRBSwna/PfXkL6PpqseXVM5Mol7
+ BIJF60IHv7Gt1Kd0CRriJ5O43cB0fnvSeW4xt7fKTdkf78xXlOoKNsIqQeCCzkWmbVxu
+ 53hz83iu1A7qhIh8eb5VJ7KYzc/aRA0eAWn7M3cyqdZuGXGMpmdfXaAr9kDb/b3By1WH
+ H6yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798524752; x=1799129552;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tiw9+IT7zRKYcHPLQFCJ8AABHJevurQmSdvqephov7Q=;
+ b=zpNVQUPdMSlhBwT/6RJFCfXEN5FhKyfHYQ8yaKogBy5p1Jhy2d/079QM7OMfxltI7m
+ 1TZ+KcoAVjMGQy+KUcnCIaWgzgPCf5Jn9g7y3ZFMAVXtokzcsiDdJXfsG78uGc7Gw7+p
+ 4xZl+zWqJ7iCIUgSC/DLiOZCkNv/Ffyork9OVMNWRrnpYidgO8SPL7GcHLZw7F1lgHl7
+ Nx4EG2UdX8/Wdnh7gcWvc4O9n6zR4Y54p1gT4xO5DMczgOdljNO2BrUe4yP22kovR4UF
+ h4GqMH+1qVuBY1PdnsBUKN7p5OgkFJdCKka4aW2Jz66sSHXPNn/TaruCIBHvlimuY41t
+ Bb8w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHGgrX/x2omDvg6vzP2GLCgBAeXFhKptlt3lhOhqgYWRSJ22ZR4qk6h04lPeidr0d1tpu2OgZ394MM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF7VRCXcSX4aB3+xiEbG5tIXzPu9wosjm3PLRLXML6aCSfkqX/Q
+ yMWlBTNh79GXchLtIoVT5om7FOO/uaTpX9bSvLIwzi51M9ifaVvSrGZG
+X-Gm-Gg: AZFdTZdp+PQoIv4A4O/N6rFwUcqmtmae/Z9gnl+lRvXj3w+P8HSwE+oktRqSJktSCCn
+ 64Vxlys2mxWOwxCk3rqxMR+W5VUSzt8oqKaiRS1S059GWi5sIEOFMQLjjrNuNdLR5RQxgFWZcww
+ Z1MDfiJQxg2SAQYqW72k3hK3hq7iptQQoYB4OBL+3ChDq2XO8plnH3arVe3CCv2FlmMfg/YjiqW
+ HZHN/3lOv5NHOAfMlp4jX2B8f80mP05QLaT/ze+9RNv8cdaV2atCK3zlA1fdgqaXVhl0N5p3wYX
+ Ac5QAZIplhQJgEWTKqg45LOHDNluZ6W4eKML+hlkGubXn1zyZJBSCmO5agsF7cGOz0NIeaOrPdl
+ +TRaFmHbBkRvxrzUUXqhPe0x21GTehIfsVBGjZTSJ5lSuSqCOHlSnfNfI39CRy43VVKBxqogWgE
+ SxIDTl/4b9e03QIp7BnEURvQYG5UISI73etze212AiI5L+cnTzRsffNKMDKVPNdZMCJ0iJS2E17
+ hc9/+WmrUPj/m+k8tWA1/cObKUfZxhyCWzdPYAWIHs97QveaMy42C4agnC9kzwgqtycrd6jPbuz
+ og2wDKXNVcd9Xs5fNpvuBiDVI8dV2RXVVsWD/UVyscCv9jC+oxGa7iaJUEqufKkAnc/d9CqvALR
+ aA879iLy11vxGyQJ7PIj7bysq0EJa99sU2SCRV1vP9A5jE8gCBXg/CjEAPf1ZW6qzfhBM/Q0qwN
+ p420HZDnXQjQSW
+X-Received: by 2002:a05:6808:23c8:b0:586:59a8:f46b with SMTP id
+ 5614622812f47-589a4a6b938mr19052931b6e.42.1798524751933; 
+ Mon, 28 Dec 2026 22:12:31 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818
+ (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+ by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-58565cad355sm20861218b6e.5.2026.12.28.22.12.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 22:12:31 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>, Le Ma <le.ma@amd.com>,
+ Tim Huang <tim.huang@amd.com>, "Jesse.zhang@amd.com" <Jesse.zhang@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, Mangesh Gadre <Mangesh.Gadre@amd.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 1/4] drm/amdgpu: Remove the gfx sysfs files on init errors
+Date: Tue, 29 Dec 2026 06:11:47 +0000
+Message-ID: <20261229061219.3917775-7-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229061219.3917775-6-oss.patchbox@gmail.com>
+References: <20261229061219.3917775-6-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDn77t2ijJrTfO7Rg--.61159S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
- VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU29NVUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BcnK2syindJtgAA3s
 X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -52,26 +97,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is v2 of the River-authored series. v1 was missing
-Signed-off-by and had checkpatch issues; v2 adds the
-Signed-off-by, commit descriptions and checkpatch style fixes.
-checkpatch --strict reports no errors, warnings or checks.
-Please disregard v1.
+When amdgpu_gfx_sysfs_init() fails, the sw_init of the gfx block fails as
+well. Its sw_fini is then skipped, so the files that were already created
+stay on the PCI device after the failed probe.
 
-This is a corrected series containing only patches authored by River Zhou.
-The earlier mixed-author series was withdrawn.
+Remove all of them on error. Removing a file that does not exist is
+harmless.
 
-drm/panel: Novatek NT36523 support for Lenovo Y700
-
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
+Fixes: 98a54e88e87f ("drm/amdgpu: add sysfs node for compute partition mode")
+Fixes: 6c8d1f4b042e ("drm/amdgpu: Add sysfs interface for gc reset mask")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index 0ae6e990c310..035982c7ed98 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -2336,7 +2336,7 @@ int amdgpu_gfx_sysfs_init(struct amdgpu_device *adev)
+ 	r = amdgpu_gfx_sysfs_xcp_init(adev);
+ 	if (r) {
+ 		dev_err(adev->dev, "failed to create xcp sysfs files");
+-		return r;
++		goto err;
+ 	}
+ 
+ 	r = amdgpu_gfx_sysfs_isolation_shader_init(adev);
+@@ -2344,9 +2344,15 @@ int amdgpu_gfx_sysfs_init(struct amdgpu_device *adev)
+ 		dev_err(adev->dev, "failed to create isolation sysfs files");
+ 
+ 	r = amdgpu_gfx_sysfs_reset_mask_init(adev);
+-	if (r)
++	if (r) {
+ 		dev_err(adev->dev, "failed to create reset mask sysfs files");
++		goto err;
++	}
++
++	return 0;
+ 
++err:
++	amdgpu_gfx_sysfs_fini(adev);
+ 	return r;
+ }
+ 
+-- 
+2.56.1
 
