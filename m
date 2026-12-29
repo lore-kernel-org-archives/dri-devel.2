@@ -2,108 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE328606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7273C606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gaarai-com.20260707.gappssmtp.com header.i=@gaarai-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mcBm1+K3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFyA7npc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 835DB10EA11;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8341A10E9BC;
 	Wed, 30 Dec 2026 10:09:06 +0000 (UTC)
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com
- [209.85.222.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A91510F812
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:34:41 +0000 (UTC)
-Received: by mail-qk1-f176.google.com with SMTP id
- af79cd13be357-953020da262so952380385a.2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:34:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798562080; cv=none;
- d=google.com; s=arc-20260327;
- b=neNSuUJz4cdnJO40ZfVZf9gaJmcHTkUaavhVQt6t8gsVIs1ApU7ldmOei6jAXiKSml
- eSXvzSoKcmmn76Jy92T9j7NmF1nUC22WGf+V2R77Sy1LsC2azLkQkMPOZmlmS0Fvt4h+
- 4ZVuz78Apa6zQEd+RG/9xp/HGY8ZZDJwbjr0Jpnek+9wAy933FHh3DCWFoo4PuEk2VoW
- RKyfqmQX/DdtuVo25Oamk8zyOyEmQQ8cXVC4zGckm0r3Z2Nk6hlpcmGHAe5yEbwjBopH
- thId7q5lHfhvJwD71z4R4meAcA6wQPdVlmjKGnhS7euzEEWY+sIdisDyT9sKK/wJ9mv5
- gbhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
- fh=fS8P1Vl3teRgeQtAzujv2TbLffvaRJLkWV+kE8dZDR8=;
- b=sI9NU7mHRyo3XXGlN5JD9B9C/aIzw3DBGYlhWNzDJT+4UhBsqwmzXqYmY2vhUzhsWh
- uAQ/LKirrxmLSJCpa9gh/omxJxdPJ8aPeoTH0agvjBqkfANxRa8jdIyv0nNMcSM5lbdx
- DnZC2Uky9UwFMVMEadXkhCzvPPq/At2i4as7xojPJ2CGYONj9rtBy1M37PfyNB+PPD/h
- 2K97cuVvF0KShZVqyLjZkqQmxZ2TEkLvEypo2ajDGMSbXMMYx/dZhTJSX5jk1YyJeG3p
- tIA8n/EhMIc6xy0MXWanbzzv9fSNRA5wDSrsTx/iO4gtserjxlLSG0CiyQYlyZxRTKD8
- dG3w==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
+ [209.85.214.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9EC7C10E6EB
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 15:24:09 +0000 (UTC)
+Received: by mail-pl1-f178.google.com with SMTP id
+ d9443c01a7336-2f7c08fa3bdso19253695ad.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 07:24:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gaarai-com.20260707.gappssmtp.com; s=20260707; t=1798562080; x=1799166880;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
- b=mcBm1+K3O3gZa34CMJdDuix01C9psCvlCnKc7iZ3LTbxWdFsI7ngGUWQkCCMGrJKfU
- qqB79NOd+6GiXRKyCPyVpAIEeXV4068D0SoMQ1u6Hx7sgGNmr8fFgorBnhf6Nl7YEKOQ
- I0Ut2GCS9TiOJQ+LKm467rfFAndWlRI9BnQ509rwFLQL+RLqm03qBr10wjvlaqmwdhhI
- aQjaSbWbXKsTIdvaI7RVXuHuNk61CIP6u6SU0gp2t/APbEp7DHBuBIt9QhNF/thqhY4o
- WI8yLz+143LXObXC1SsGmsFxRJgdma918HIuRughfSpw3VP1yx2WQOntnYcnBAHMIg96
- Gcyg==
+ d=gmail.com; s=20260707; t=1798557849; x=1799162649; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sZ6vzZrLz2OUwdVRD7he4O7gbtye41L+BhOVNFT0vGg=;
+ b=DFyA7npcpGUCDGWzLCfTtt8ZvUOLJ6TLZjavj7h5SwGdvlD2RevX8uv0Oji+jti0Tv
+ ugwoi6k0ybS1FRd++7MuH6BeIN44Ol2cL9q237ZfJ+yiGk2949Ag4UM1JNHYt1uq71yg
+ Ya4DfUDXqEheopm7pbYbejN5FCBiPn3UzAfcgcqykCEfEfXN6EIHoU3+pux6rK4N8slq
+ negVgW0dNNiBYbfh2Y/877lllX5hylScMDqjkQStjjPGPJ4W+qPpRwyzQ5d6ih3jouWn
+ A8lK3AhXoLPbc/xHTbW1XFlVAU3Hhdg+QuZ+iwZKKRYuy3jR+a7wxZWS3UCzCtM2p7H/
+ 9lpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798562080; x=1799166880;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
- b=BMlvq1L48FKh/E12043KP4p+jFLrXPPxFEsISDONskKL/VJ703fddKGJfwxMXKhs49
- a0IXNyPUO6hS/2M8yewRsX99uMNKxT1V3MDvEgxfp8m75KaNbu9nKn1JciCjK85y17ec
- OHE50RSRVOP2fa7lzhfKM98AaMYTxiUBwRWqA7eWw+XZv+uxEGIMDcx1JQYMxblvTpaK
- WVU5sM6xGI+zHF4lEwINYGugManWRROlUjmntM1vbuZHFXVmpVaz2+kQ09sS9jKOGC/V
- 8mJ7v90daQU+FkgzOIhh8Sezy/pzaBhgp4K1U+UKQlc8cJ0SWBH0OY+CIaJ8O36R3YtI
- Db4w==
+ d=1e100.net; s=20260707; t=1798557849; x=1799162649;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=sZ6vzZrLz2OUwdVRD7he4O7gbtye41L+BhOVNFT0vGg=;
+ b=w3NpDzE467xPWbDsr9NbX/JMLzzd1OYRUfKe+a+lgTHOWXln3GfEZKpZKs430RWdvF
+ ZO11Wom4AZc3mYv4G3IfUKtyRtRGpM/yrfHdVZ6YWM0KrF5b0t19rtjV+pBL9jQ0EFVG
+ 2In0mKGAx/DbUpyBbOlRmOhzmZIx4tgw6APvd+pJPb9gtbgms3yBcvyW8M6XS8C6StD7
+ QuxXRwx/KG97Wek2gnBYY30ZqZptUyt5YT/OqPdX6T4gE90WWSYm6m+FOkdq3xdQ3Hyc
+ BEmFna+vs69ceBphzj9Mi8NjAl5snfORmezjvqeZ9iGMshfqR39s7bBMyACAAjxCdqFk
+ WJOQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEVtmjs4DGP8h4cBblCneGiVDbCb/Ajujili9S8W1dz1aFZEIDhlGTSNv/cszFGeSsiHYWqUP8BcmM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGlB2sDTaix0AsFV51BkVVCOI8kmjtj/JIpdjClushklI87tkc/
- PweN4sJDLXGIWmEdUiU87L7oJirTO0s2JfyDABDHHQKNjBPIz/O2kHyecMuV/8yDxooAJ22Kj6e
- h5vZ1+UEK1ThMsrtSkIaiQnpwMNUO5iXG2+D2dCLL
-X-Gm-Gg: AZFdTZc2j6s4z0s0oowIOqARvFowE5dhlljg/m79N/S6BadOqa2qXSCNp0WbGGaq7c9
- dqSeEddyFcYglSsIQxSbVjjl/ZiQt1h6/lse/mBDyGs4LylnCGGK5lPMQJTxq/9DE0Tt5Av3LpW
- P7G/l5n5hMa5ZUTJK3jA+PtTOoPBjPygOJm+6lt94tSTMtgLXlZTftWFPlGJHsfX5SHwuyuYPLi
- cKiqtr9P3ke/zohYhV4pay85s+XX0OWNh5yBU4TvkWLOvDD2Hks0/QqCnntr2dt+hW48XTpPu3d
- RbkuCS/MJtcUVHQL9Be0s2smSTpKse+nyP+tzPP+g6tKB3rQcoMfWH5icyJ1GE9EqvwlROA8U00
- XSkForvZLmhu1Xl+K7bbLVnTd/sisMHjx9bZXBcEep4FdkpgRfBPappxTo4/kOqNy97YO6JHcaJ
- QjGqKKk0y2u75yDr19
-X-Received: by 2002:a05:620a:4409:b0:949:70ec:7e98 with SMTP id
- af79cd13be357-9562ad92145mr4149950985a.40.1798562080518; Tue, 29 Dec 2026
- 08:34:40 -0800 (PST)
+ AL+hErGiIGLoWrSUFYRvmFgXuIS1QhCBLNNPDHIgOMwk4uuFv8Vl+Z0yjNXVAhy3tZOGLhq3R0t6XZNoeoc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFhAT/XclbSSL9oXeFfALSsrfBWRWA0942JHEMlrSLxLVwkeUlq
+ DB7Pq49AnC0LvyeTRWlG+NHTgY8VLYug4yAbdmXfVzmlDv7ExdHfnOJI
+X-Gm-Gg: AZFdTZcMjD1LOS8YEqsYLVX4CAlhzoKgJ3JRmlT/Ynl77vTwVTTah2KqELXwm12bRAC
+ rOXGqv6qBmFJQWfAt2oEqLq4hY/qwl0V9eBOQvRLm0c6I3aUm8/6UbBerbtX1e1gYWZZPmzQDGW
+ gGhH5nK3/0G/n2ehAfqpaK/8h9dvO71+O/RYCkA0/gxzoCWH+5gAgAIyGlCNfDgzHtulOC4BB+K
+ 2cyoVSCtq4PMLhnIvtSAF+tgDvcb12tIqocttmJOXLbVVsVEZEbQ7AkZkEsio1JVSI8kj7tC9FR
+ yGdd23hA8uExMqcGRdEkFuMQcg+mTZlk2rXg5E5y+6BlEXsnsKLZ12lUrO3+47aUDKrwFycCetO
+ CXdMFBk4rLXuFIoQQsL39ff5n/hODJLuJH3lZ6v0kfqjuFc7kyGM/0OVgpKhs6dlgZpjyuSSAbg
+ nKwd2GwfKZVFiMCSZwkaDDQAIXYhIy7TRP6+xQl2tuZF1I8JWrNVmI+JpeDspMjFMagC95selZa
+ 4uJhKzs+hSV4P3gAm8Ad37uLo5Q3MoAithrmnHhGEO2BzTpUVhnAbV3hHgQ2lI1tJ/KFncyPsJI
+ S+4ZInfxaAhM7YHm02VnuvFCh15I4rYuBxTLf0UHyB1ucA==
+X-Received: by 2002:a17:902:cec3:b0:2f5:3a4b:e059 with SMTP id
+ d9443c01a7336-2f7722e8adamr197962045ad.19.1798557849003; 
+ Tue, 29 Dec 2026 07:24:09 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f58a19dcd3sm208660235ad.11.2026.12.29.07.24.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 07:24:08 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Inki Dae <inki.dae@samsung.com>, Jagan Teki <jagan@amarulasolutions.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] drm/bridge: release leaked OF endpoint nodes
+Date: Tue, 29 Dec 2026 22:23:57 +0700
+Message-Id: <20261229152359.1561993-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
- <20261226-r36max-st7703-v1-1-cf923fe4b369@gaarai.com>
- <179846220666.103090.17846600133109144060.b4-reply@b4>
-In-Reply-To: <179846220666.103090.17846600133109144060.b4-reply@b4>
-From: Chris Jean <gaarai@gaarai.com>
-Date: Tue, 29 Dec 2026 10:34:29 -0600
-X-Gm-Features: Aa3M54q_XD-8LagyzlVVSebD7voANP2RbTLzttNM-awNrUNgd1P0C_U9MN482s0
-Message-ID: <CALNFm-ACK3HwygiO4Q_9nFTZ9tFQbWUUo8ydYdwNDX-MLVuF7A@mail.gmail.com>
-Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Aislpc
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>,
- =?UTF-8?Q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>,
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 30 Dec 2026 10:08:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -116,16 +91,34 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 6:50=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
-> This does not belong to commit msg, but changelog.
+Two small fixes for OF endpoint device-node reference leaks in DRM bridge
+drivers (both from of_graph_get_endpoint_by_regs() lookups):
 
-Thanks, will move it below the --- line in v2.
+- Patch 1 releases the port@0 endpoint node in sii902x_probe() before
+  reusing the endpoint pointer for port@1.
+- Patch 2 releases the port@1 endpoint node before returning from
+  samsung_dsim_parse_dt().
 
-Chris
+Both patches were found by code inspection and compile-tested with W=1
+against drm-misc-next.
+
+Cong Nguyen (2):
+  drm/bridge: sii902x: release endpoint node in sii902x_probe()
+  drm/bridge: samsung-dsim: release endpoint node in
+    samsung_dsim_parse_dt()
+
+ drivers/gpu/drm/bridge/samsung-dsim.c | 1 +
+ drivers/gpu/drm/bridge/sii902x.c      | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+-- 
+2.25.1
+
