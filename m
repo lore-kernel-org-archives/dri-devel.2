@@ -2,59 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F0D606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1442606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JAv8cBD8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f/cbQki5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0653E10F4F9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6DCC110F503;
 	Tue, 29 Dec 2026 10:25:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87B6910F4D9;
- Tue, 29 Dec 2026 10:24:42 +0000 (UTC)
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D0C3F10E4C1
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:45:18 +0000 (UTC)
+Received: by mail-dl1-f53.google.com with SMTP id
+ a92af1059eb24-1bd2ee5cfbdso8622980c88.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 00:45:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539883; x=1830075883;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=sT8cBicrC7n8YxN72j1FfmAULMWUUcGg6VL4FWFYsFs=;
- b=JAv8cBD8vTBkDbEO62Qd+DY92hE+XNyP+APHaHXlsUci0sBzYhNR+uV/
- AGaHREbr4TeSHe5N1NLN3PbEc7q80dzPt+48yg1Iw6x+En93Oi9/mSxTV
- MZKYo27DYOwOxnnZgo1rBiN1cs6HI3OHqyECHY1vbTlGOh6ZyAxDycloC
- +qFl3c37AIVcni2ZgdZxIngT9gD5w18+yzo4MmxKoywL0uUddAHJzOe9R
- 3I4Fw7ms8fxKRs+8pxpFKAQdXbkLjEioCgVJ3P1AmZP1nFZks8Sd8VqsC
- 61ZtzCh4FjUY0P7V2Uo3ANsXU6jQCgUR4KOQ+vpXT6Ld53pE8YEQ+MuE9 Q==;
-X-CSE-ConnectionGUID: prfwtEprRHu2/Qj21l8+/w==
-X-CSE-MsgGUID: C3qCzNhlS+WruJ23BwyYFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366939"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366939"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:24:43 -0800
-X-CSE-ConnectionGUID: eGqmrT37QcGK3zJEKgdzzg==
-X-CSE-MsgGUID: iIx8XIj4T/mL1Ym2PzSGhA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488509"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:40 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:31 +0530
-Subject: [PATCH v9 06/19] drm/i915/dp: Pass the stream timings to the BW
- calculations
+ d=gmail.com; s=20260707; t=1798533918; x=1799138718; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
+ b=f/cbQki5sjooePNoU3jUTgb3ikyEwhUkAU7g9QoJxpveIqZaILFYaePbjuevBIOsdM
+ rWotPHRvwc7kzuVimw2Q6GHViW5ijvj5IBpDYkdRGONYYtYdby9LA69ePql1shUE35xH
+ q9/rDaPCIe559hN0KVRU7r4cliZiu1zHVcFKgD+itaK0/eLiqrOhKk/AxbI2SVg1lAsV
+ aRNekeVjxZGpZR5dEB6XqKnnCrdEVhcZtZgwDmiIn67ZoRAkg4iDqSKoXyJBGIh070ML
+ fk+h203PU2me4cwZPbHyJoKENO94OXeY4Ol7psnxX1W6HBJEZXArqM3O3mcmrQd9Fa6j
+ nNRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798533918; x=1799138718;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
+ b=Gqj8CHeTBqmCjYNZUD2I0+FSI1Oph+FU9YUjjTtXcE1oSuErrgypNP6XTMMDyvmXGZ
+ 0Yun/clz3HAdhZIduGMuxUpl4lP6W/ouOmDVKFfvWYNZVc6FyrZk9CVy+UMG+Y7Uqe+R
+ IRbQS103C5RgS1xPNbD3U0IAKFfCjyfNK/GeMH+v/1Lpy9/zkwW2cUMqpaxawvcFMXzN
+ 54kj0vNWBJ+AhM+cY1hxBEeiu2HRCnb64ZNvVI/mNdbnFyMmiaswHlWPO3KLM+m1DJrK
+ /S0TjHXQrqabTKjcsXiz6Ml1fTY995Nodq/YZlYrgMcnpOcsYNeYBL9DrsdPyP/7coii
+ YyoA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH6mpoaXUAca+Z85VPBTjgIKHX4wcLKa2heLXiSRJ8UjwEB2SnZnTZdEmsQ/zu/elfqSMc/JtdOFI8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE34g/VIqQFpHL5p2pCsEblAOUXHA6gqpcGlIznuQcKGVP1Skbu
+ 4PMepeHOChKafyFLBmg15a8Sosj4Kz07ZXgjNl2pH/qlBLVFgH8mV72d
+X-Gm-Gg: AZFdTZcWtQUy7dR/e+W8zRoM6bjgtGovAYjV7NZ9DweX9AMvIP1VuTV6IQqyQjJj1Dz
+ Fz/SCDzuvb9njghSF53BEpg0jiXtWC2E+WcizkA6E2WZAiNQRSP2X3LH2wfyRIV0bFpNDEeu0AL
+ s1xMgy9FOe0/U/5RenKDew6CJeRM5DMd+n6tBINbuW+8C1Cww0u/hcZMdk2OJy+1P1rbpmRNXLT
+ 9E/tFPxmWWDruz4koKz8F+GAXkcJATN4k2Nj8/22XNvkbwR+Yxs5Wqy08RKrEePzFKJT7yZmvpy
+ 8Yy90JE3IYwZi91pxcNZCnhq+SHS8RUpYk/TNOKAGDPvfBI8seH1AR+O/Ww9K2+WNT29KjuD0gJ
+ i11n+Eo1idmgRwCfW+MeZsF/fgL4Yx29CTV9SOBPYe3u0vKR2FlBsKtAMmqUUOpD6RTtsFtECKM
+ 7jm8TlnSB81OEy92OrIjlPamAsM5cyUxvkz2RBfNce7gHwctd3TSmBsVMaaMAoVaeQuRKA6Oc/+
+ kH5RmTnQdK1H/NMuu2ax59DXSQfSe5xZpS/eaA1PfAmUq58sDajVBj1VSM5/5Md4RII8eQWebWg
+ vyo+pqxv0PfySxAlcZIL1bRQSZUbyv/TdcRzU1kbQiS1rY/ipr2L1xR4D07juntOoQLx4nT2HPG
+ 20UIsMgoCQZW/7dZWINQIt7ZicfqvLP9DyA==
+X-Received: by 2002:a05:701a:8152:10b0:1b7:7bb5:2d6 with SMTP id
+ a92af1059eb24-1c9b373473emr24973587c88.3.1798533917775; 
+ Tue, 29 Dec 2026 00:45:17 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c15eb451f9sm89018870c88.7.2026.12.29.00.45.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 00:45:17 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org, olvaffe@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Wahid Khan <wahidzk0091@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH v2] drm/virtio: don't use freed virtqueues after a failed
+ resume
+Date: Tue, 29 Dec 2026 14:15:09 +0530
+Message-ID: <20261229084509.2891465-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229080949.2868013-1-wahidzk0091@gmail.com>
+References: <20261229080949.2868013-1-wahidzk0091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-6-b7226080d648@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+X-Mailman-Approved-At: Tue, 29 Dec 2026 10:21:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,461 +92,206 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BW required by a stream can depend on more than the pixel clock and
-the bpp: with the DP symbol based timing generator it depends also on
-the Htotal, the output format, the DSC slice count and on whether the
-stream is MST.
+virtgpu_freeze() deletes the virtqueues but keeps ctrlq.vq and cursorq.vq,
+and virtgpu_restore() replaces them only when virtio_gpu_find_vqs()
+succeeds. If it fails, or if the virtio core fails the resume before
+calling it, the driver stays bound and the render node stays usable, so
+the next command is added to a freed virtqueue. An ioctl from an
+unprivileged client of the render node does that:
 
-Add intel_dp_stream_link_required() taking these along with the
-connector, and use it instead of intel_dp_link_required() in the mode
-validation, the link config search, the DSC BW check, the eDP link
-training fallback check and the DP tunnel BW computation. Pass the
-Htotal and is_mst also to intel_dp_mode_valid_with_dsc().
+  BUG: KASAN: slab-use-after-free in virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+  Call Trace:
+   virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+   virtio_gpu_cmd_create_resource+0x326/0x420
+   virtio_gpu_object_create+0x883/0xa10
+   virtio_gpu_resource_create_ioctl+0x431/0x9e0
+   drm_ioctl_kernel+0x1e8/0x3d0
+   drm_ioctl+0x5f7/0xbc0
 
-No functional change, the new function still returns the same BW as
-intel_dp_link_required(), taking into account the symbol based timing
-generator is added by the following patches.
+Unbinding the driver afterwards hits a BUG_ON() in
+virtqueue_detach_unused_buf().
 
-v8: Split from the symbol TG BW calculation patch (Chaitanya)
-v9: Calculate the MST mode validation BW for each joiner candidate with
-    its own DSC slice count instead of a single pipe estimate (Sashiko)
-    Use the connector driving the stream, not the root one, for the
-    initial DP tunnel BW of active MST streams, and get the intel_dp via
-    intel_attached_dp() (Sashiko)
+Clear the pointers when the virtqueues are deleted. Commands are then
+dropped as they are once the device is unplugged, a second suspend returns
+early, and deinit leaves the virtqueues alone. A later resume which
+succeeds sets the pointers again. virtio_gpu_resource_create_ioctl() queues
+without notifying, so the notify functions check the pointer too.
 
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+A dropped command never released the objects it carried. That happens on
+unplug too, but now userspace can reach it, so release them. Without this,
+unbinding after such a later resume warns "Memory manager not clean during
+takedown".
+
+Reproduced with KASAN in QEMU: suspend with pm_test=devices and use
+failslab to fail the allocations under virtio_gpu_find_vqs(). With this
+patch there are no reports after the failed resume, on unbind, or when a
+second suspend and resume brings the device back. Suspend without the
+fault still works, on virtio-gpu and virtio-gpu-gl.
+
+Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c            | 75 ++++++++++++++++------
- drivers/gpu/drm/i915/display/intel_dp.h            | 13 +++-
- .../gpu/drm/i915/display/intel_dp_link_training.c  |  9 ++-
- drivers/gpu/drm/i915/display/intel_dp_mst.c        | 38 ++++++++---
- drivers/gpu/drm/i915/display/intel_dp_tunnel.c     | 39 ++++++++++-
- drivers/gpu/drm/i915/display/intel_dp_tunnel.h     |  4 +-
- 6 files changed, 137 insertions(+), 41 deletions(-)
+v2, all from the Sashiko review:
+- Release the objects of a dropped command directly. v1 scheduled
+  obj_free_work, which on unplug could be after virtio_gpu_deinit() had
+  flushed it, and then run on a freed vgdev.
+- Check the pointer in virtio_gpu_notify() and virtio_gpu_panic_notify().
+- Clear the pointers before del_vqs(). This narrows, but does not close,
+  the window against a reader which does not hold the queue lock. That
+  window was there before this patch.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 92e3c3c12b91b9bbd2d6f58b4f72296ea9761828..9b3e35777f9b93a8759deaa5ef018c7d26da509b 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1482,9 +1482,11 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+Also tested with a client which keeps its fd and a buffer open across the
+failed resume, closing before or after unbind. Closing after unbind warns
+on the destroyed obj_restore_lock, with or without this patch.
+
+Not covered: after a failed resume the ioctls still run and their commands
+are dropped, so a client waiting on a fence or a blob map from a dropped
+command can hang. This patch only closes the use after free. Should
+restore() also stop userspace, for example with drm_dev_unplug()? That would
+not help when the virtio core fails the resume before calling restore().
+
+ drivers/gpu/drm/virtio/virtgpu_drv.c |  7 ++++++
+ drivers/gpu/drm/virtio/virtgpu_kms.c |  7 ++++--
+ drivers/gpu/drm/virtio/virtgpu_vq.c  | 32 +++++++++++++++++++---------
+ 3 files changed, 34 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff..5a1d7dcde76 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 	int error;
  
- 	link_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode,
- 						      output_format);
--	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
--					   target_clock, mode->hdisplay,
--					   link_bpp_x16, 0);
-+	mode_rate = intel_dp_stream_link_required(connector, false,
-+						  max_link_clock, max_lanes,
-+						  target_clock, mode->hdisplay,
-+						  mode->htotal, 0, output_format,
-+						  link_bpp_x16, 0);
- 
- 	/*
- 	 * We cannot determine the required pipe‑join count before knowing whether
-@@ -1530,9 +1532,10 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 				if (!drm_dp_is_uhbr_rate(max_link_clock))
- 					bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
- 
--				dsc = intel_dp_mode_valid_with_dsc(connector,
-+				dsc = intel_dp_mode_valid_with_dsc(connector, false,
- 								   max_link_clock, max_lanes,
- 								   target_clock, mode->hdisplay,
-+								   mode->htotal,
- 								   num_joined_pipes,
- 								   output_format, pipe_bpp,
- 								   bw_overhead_flags);
-@@ -1878,10 +1881,14 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
- 					&pipe_config->hw.adjusted_mode;
- 			int mode_rate;
- 
--			mode_rate = intel_dp_link_required(link_config.rate,
--							   link_config.lane_count,
--							   clock, adjusted_mode->hdisplay,
--							   link_bpp_x16, 0);
-+			mode_rate = intel_dp_stream_link_required(connector, false,
-+								  link_config.rate,
-+								  link_config.lane_count,
-+								  clock,
-+								  adjusted_mode->hdisplay,
-+								  adjusted_mode->htotal, 0,
-+								  pipe_config->output_format,
-+								  link_bpp_x16, 0);
- 
- 			link_avail = intel_dp_max_link_data_rate(intel_dp,
- 								 link_config.rate,
-@@ -2074,19 +2081,25 @@ static bool intel_dp_dsc_supports_format(const struct intel_connector *connector
- 	return drm_dp_dsc_sink_supports_format(connector->dp.dsc_dpcd, sink_dsc_format);
- }
- 
--static bool is_bw_sufficient_for_dsc_config(struct intel_dp *intel_dp,
-+static bool is_bw_sufficient_for_dsc_config(struct intel_connector *connector, bool is_mst,
- 					    int link_clock, int lane_count,
- 					    int mode_clock, int mode_hdisplay,
--					    int dsc_slice_count, int link_bpp_x16,
-+					    int mode_htotal, int dsc_slice_count,
-+					    enum intel_output_format output_format,
-+					    int link_bpp_x16,
- 					    unsigned long bw_overhead_flags)
- {
-+	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	int available_bw;
- 	int required_bw;
- 
- 	available_bw = intel_dp_max_link_data_rate(intel_dp, link_clock, lane_count);
--	required_bw = intel_dp_link_required(link_clock, lane_count,
--					     mode_clock, mode_hdisplay,
--					     link_bpp_x16, bw_overhead_flags);
-+	required_bw = intel_dp_stream_link_required(connector, is_mst,
-+						    link_clock, lane_count,
-+						    mode_clock, mode_hdisplay,
-+						    mode_htotal, dsc_slice_count,
-+						    output_format, link_bpp_x16,
-+						    bw_overhead_flags);
- 
- 	return available_bw >= required_bw;
- }
-@@ -2138,12 +2151,14 @@ static int dsc_compute_link_config(struct intel_atomic_state *state,
- 			int line_slice_count =
- 				intel_dsc_line_slice_count(&pipe_config->dsc.slice_config);
- 
--			if (!is_bw_sufficient_for_dsc_config(intel_dp,
-+			if (!is_bw_sufficient_for_dsc_config(connector, false,
- 							     link_config.rate,
- 							     link_config.lane_count,
- 							     adjusted_mode->crtc_clock,
- 							     adjusted_mode->hdisplay,
-+							     adjusted_mode->htotal,
- 							     line_slice_count,
-+							     pipe_config->output_format,
- 							     dsc_bpp_x16,
- 							     bw_overhead_flags))
- 				continue;
-@@ -2670,14 +2685,13 @@ static int compute_max_compressed_bpp_x16(struct intel_connector *connector,
- 	return max_link_bpp_x16;
- }
- 
--bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
-+bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
- 				  int link_clock, int lane_count,
--				  int mode_clock, int mode_hdisplay,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
- 				  int num_joined_pipes,
- 				  enum intel_output_format output_format,
- 				  int pipe_bpp, unsigned long bw_overhead_flags)
- {
--	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	int min_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
- 								  output_format);
- 	int max_bpp_x16 = compute_max_compressed_bpp_x16(connector,
-@@ -2696,10 +2710,11 @@ bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
- 	if (dsc_slice_count == 0)
- 		return false;
- 
--	return is_bw_sufficient_for_dsc_config(intel_dp,
-+	return is_bw_sufficient_for_dsc_config(connector, is_mst,
- 					       link_clock, lane_count,
- 					       mode_clock, mode_hdisplay,
--					       dsc_slice_count, min_bpp_x16,
-+					       mode_htotal, dsc_slice_count,
-+					       output_format, min_bpp_x16,
- 					       bw_overhead_flags);
- }
- 
-@@ -2988,7 +3003,8 @@ intel_dp_compute_config_limits(struct intel_atomic_state *state,
- 						       limits);
- }
- 
--int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state)
-+int intel_dp_config_required_rate(struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state)
- {
- 	const struct drm_display_mode *adjusted_mode =
- 		&crtc_state->hw.adjusted_mode;
-@@ -3106,7 +3122,7 @@ intel_dp_compute_link_for_joined_pipes(struct intel_atomic_state *state,
- 		    pipe_config->pipe_bpp,
- 		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
- 		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
--		    intel_dp_config_required_rate(pipe_config),
-+		    intel_dp_config_required_rate(connector, pipe_config),
- 		    intel_dp_max_link_data_rate(intel_dp,
- 						pipe_config->port_clock,
- 						pipe_config->lane_count));
-@@ -3770,6 +3786,23 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
- 	crtc_state->min_hblank = min_hblank;
- }
- 
-+/*
-+ * The required data bandwidth of a stream. The timings, the output format and
-+ * the DSC slice count are needed for taking the symbol based timing generator
-+ * into account.
-+ */
-+int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
-+				  int link_clock, int lane_count,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
-+				  int dsc_slice_count,
-+				  enum intel_output_format output_format,
-+				  int link_bpp_x16, unsigned long bw_overhead_flags)
-+{
-+	return intel_dp_link_required(link_clock, lane_count,
-+				      mode_clock, mode_hdisplay,
-+				      link_bpp_x16, bw_overhead_flags);
-+}
++	/* A failed resume left nothing to suspend and no virtqueues. */
++	if (!vgdev->ctrlq.vq)
++		return 0;
 +
- int
- intel_dp_compute_config(struct intel_atomic_state *state,
- 			struct intel_encoder *encoder,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-index 20b4217460a18cc42894aba580154643cc3f7f3b..b244134ec4e401faf533ee3b07fafff495a44ed5 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp.h
-@@ -108,7 +108,8 @@ void intel_dp_mst_suspend(struct intel_display *display);
- void intel_dp_mst_resume(struct intel_display *display);
- int intel_dp_rate_limit_len(const int *rates, int len, int max_rate);
- int intel_dp_max_source_lane_count(struct intel_digital_port *dig_port);
--int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state);
-+int intel_dp_config_required_rate(struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state);
- int intel_dp_rate_select(struct intel_dp *intel_dp, int rate);
- int intel_dp_rate_index(const int *rates, int len, int rate);
- void intel_dp_update_sink_caps(struct intel_dp *intel_dp);
-@@ -150,9 +151,9 @@ int intel_dp_compute_min_compressed_bpp_x16(struct intel_connector *connector,
- bool intel_dp_get_connector_max_link_config(struct intel_connector *connector,
- 					    const struct link_config_limits *limits,
- 					    struct intel_dp_link_config *max_link_config);
--bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
-+bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
- 				  int link_clock, int lane_count,
--				  int mode_clock, int mode_hdisplay,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
- 				  int num_joined_pipes,
- 				  enum intel_output_format output_format,
- 				  int pipe_bpp, unsigned long bw_overhead_flags);
-@@ -217,6 +218,12 @@ int intel_dp_dsc_max_src_input_bpc(struct intel_display *display);
- int intel_dp_dsc_min_src_input_bpc(void);
- int intel_dp_dsc_min_src_compressed_bpp(void);
- void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state);
-+int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
-+				  int link_clock, int lane_count,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
-+				  int dsc_slice_count,
-+				  enum intel_output_format output_format,
-+				  int link_bpp_x16, unsigned long bw_overhead_flags);
- 
- int intel_dp_dsc_bpp_step_x16(const struct intel_connector *connector);
- void intel_dp_dpcd_set_probe(struct intel_dp *intel_dp, bool force_on_external);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 094aeec4328f0eb118793935b598cda7df18840c..e4a4a9d4b958bacd3fbc6003c72b4460ae555ca4 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -1849,9 +1849,12 @@ static bool intel_dp_can_link_train_fallback_for_edp(struct intel_dp *intel_dp,
- 		intel_panel_preferred_fixed_mode(intel_dp->attached_connector);
- 	int mode_rate, max_rate;
- 
--	mode_rate = intel_dp_link_required(link_rate, lane_count,
--					   fixed_mode->clock, fixed_mode->hdisplay,
--					   fxp_q4_from_int(18), 0);
-+	mode_rate = intel_dp_stream_link_required(intel_dp->attached_connector, false,
-+						  link_rate, lane_count,
-+						  fixed_mode->clock, fixed_mode->hdisplay,
-+						  fixed_mode->htotal, 0,
-+						  INTEL_OUTPUT_FORMAT_RGB,
-+						  fxp_q4_from_int(18), 0);
- 	max_rate = intel_dp_max_link_data_rate(intel_dp, link_rate, lane_count);
- 	if (mode_rate > max_rate)
- 		return false;
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-index d9e2de24907e3f5aa208716466f90139f075a315..f7151120ac7cfe08bdea38788a1a0fb21456aeae 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-@@ -1531,6 +1531,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	int min_link_bpp_x16 = fxp_q4_from_int(18);
- 	struct intel_dp_link_config max_bw_config;
- 	static bool supports_dsc;
-+	bool min_link_bpp_is_compressed;
- 	int ret;
- 	bool dsc = false;
- 	int target_clock = mode->clock;
-@@ -1558,7 +1559,8 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	supports_dsc = intel_dp_has_dsc(connector) &&
- 		       drm_dp_sink_supports_fec(connector->dp.fec_capability);
- 
--	if (supports_dsc && connector->mst.port->passthrough_aux)
-+	min_link_bpp_is_compressed = supports_dsc && connector->mst.port->passthrough_aux;
-+	if (min_link_bpp_is_compressed)
- 		min_link_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
- 									   INTEL_OUTPUT_FORMAT_RGB);
- 
-@@ -1568,10 +1570,6 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 
- 	max_rate = intel_dp_max_link_data_rate(intel_dp,
- 					       max_link_clock, max_lanes);
--	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
--					   mode->clock, mode->hdisplay,
--					   min_link_bpp_x16,
--					   bw_overhead_flags);
- 
- 	if (!intel_dp_can_support_m_n(display, NULL, mode->clock, max_link_clock)) {
- 		*status = MODE_CLOCK_HIGH;
-@@ -1601,8 +1599,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	if (ret)
- 		return ret;
- 
--	if (mode_rate > max_rate ||
--	    drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
-+	if (drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
- 		*status = MODE_CLOCK_HIGH;
- 		return 0;
+ 	error = drm_mode_config_helper_suspend(dev);
+ 	if (error) {
+ 		DRM_ERROR("suspend error: %d\n", error);
+@@ -226,6 +230,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
  	}
-@@ -1610,6 +1607,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	*status = MODE_CLOCK_HIGH;
- 	for_each_joiner_candidate(connector, mode, num_joined_pipes) {
- 		int dsc_slice_count = 0;
-+		int rate_slice_count, rate_bpp_x16;
  
- 		if (supports_dsc) {
- 			/*
-@@ -1626,9 +1624,10 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 			if (!drm_dp_is_uhbr_rate(max_link_clock))
- 				bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
+ 	virtio_reset_device(vdev);
++	/* Commands must fail until virtgpu_restore() finds new ones. */
++	vgdev->ctrlq.vq = NULL;
++	vgdev->cursorq.vq = NULL;
+ 	vdev->config->del_vqs(vdev);
  
--			dsc = intel_dp_mode_valid_with_dsc(connector,
-+			dsc = intel_dp_mode_valid_with_dsc(connector, true,
- 							   max_link_clock, max_lanes,
- 							   target_clock, mode->hdisplay,
-+							   mode->htotal,
- 							   num_joined_pipes,
- 							   INTEL_OUTPUT_FORMAT_RGB, pipe_bpp,
- 							   bw_overhead_flags);
-@@ -1639,7 +1638,28 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 			continue;
- 		}
- 
--		if (mode_rate > max_rate && !dsc) {
-+		/*
-+		 * The compressed stream's slice count depends on the joiner
-+		 * candidate, so calculate the required BW for each of them.
-+		 * Without a usable slice count the stream can't be compressed.
-+		 */
-+		if (min_link_bpp_is_compressed && dsc_slice_count) {
-+			rate_slice_count = dsc_slice_count;
-+			rate_bpp_x16 = min_link_bpp_x16;
-+		} else {
-+			rate_slice_count = 0;
-+			rate_bpp_x16 = fxp_q4_from_int(18);
-+		}
-+
-+		mode_rate = intel_dp_stream_link_required(connector, true,
-+							  max_link_clock, max_lanes,
-+							  mode->clock, mode->hdisplay,
-+							  mode->htotal,
-+							  rate_slice_count,
-+							  INTEL_OUTPUT_FORMAT_RGB,
-+							  rate_bpp_x16,
-+							  bw_overhead_flags);
-+		if (mode_rate < 0 || mode_rate > max_rate) {
- 			*status = MODE_CLOCK_HIGH;
- 			continue;
- 		}
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-index 2199396345646a0c2cd7c8ec7ed07a38688ec94e..48a79766580d4200fc07e6a47831b319d80560ad 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-@@ -135,6 +135,39 @@ static int update_tunnel_state(struct intel_dp *intel_dp)
- 	return has_tunnel_bw_changed(intel_dp, old_bw) ? 1 : 0;
+ 	return 0;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
+index 1d4d3bf46a2..368b45779d0 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_kms.c
++++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+@@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
+ 	flush_work(&vgdev->cursorq.dequeue_work);
+ 	flush_work(&vgdev->config_changed_work);
+ 	virtio_reset_device(vgdev->vdev);
+-	virtio_gpu_reclaim_vbufs(vgdev);
+-	vgdev->vdev->config->del_vqs(vgdev->vdev);
++	/* There are no virtqueues left after a failed resume. */
++	if (vgdev->ctrlq.vq) {
++		virtio_gpu_reclaim_vbufs(vgdev);
++		vgdev->vdev->config->del_vqs(vgdev->vdev);
++	}
+ 	mutex_destroy(&vgdev->obj_restore_lock);
  }
  
-+/*
-+ * Get the BW required by an already active stream. The stream may be an MST
-+ * one, in which case the BW depends on the MST connector driving the stream,
-+ * not the root connector of @intel_dp.
-+ */
-+static int get_initial_stream_bw(struct intel_dp *intel_dp,
-+				 const struct intel_crtc_state *crtc_state)
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index d99fb9e326e..1f43358f4a6 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	if (vgdev->has_indirect)
+ 		elemcnt = 1;
+ 
++	if (!vq)
++		return -ENODEV;
++
+ 	if (vq->num_free < elemcnt)
+ 		return -ENOMEM;
+ 
+@@ -425,6 +428,19 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *vgvq, unsigned int num_elem)
+ 	return 0;
+ }
+ 
++/* A command which cannot be queued still has to give up its objects. */
++static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
++				 struct virtio_gpu_vbuffer *vbuf,
++				 struct virtio_gpu_fence *fence)
 +{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+	struct drm_connector_list_iter connector_list_iter;
-+	struct intel_connector *connector;
-+	int stream_bw = -ENOENT;
-+
-+	drm_connector_list_iter_begin(display->drm, &connector_list_iter);
-+	for_each_intel_connector_iter(connector, &connector_list_iter) {
-+		if (!(crtc_state->uapi.connector_mask & drm_connector_mask(&connector->base)))
-+			continue;
-+
-+		if (intel_attached_dp(connector) != intel_dp)
-+			continue;
-+
-+		stream_bw = intel_dp_config_required_rate(connector, crtc_state);
-+		break;
++	if (vbuf->objs) {
++		if (fence)
++			virtio_gpu_array_unlock_resv(vbuf->objs);
++		virtio_gpu_array_put_free(vbuf->objs);
 +	}
-+	drm_connector_list_iter_end(&connector_list_iter);
-+
-+	if (stream_bw < 0)
-+		stream_bw = intel_dp_config_required_rate(intel_dp->attached_connector,
-+							  crtc_state);
-+
-+	return stream_bw;
++	free_vbuf(vgdev, vbuf);
 +}
 +
- /*
-  * Allocate the BW for a tunnel on a DP connector/port if the connector/port
-  * was already active when detecting the tunnel. The allocated BW must be
-@@ -153,7 +186,7 @@ static int allocate_initial_tunnel_bw_for_pipes(struct intel_dp *intel_dp, u8 pi
- 	for_each_intel_crtc_in_pipe_mask(display, crtc, pipe_mask) {
- 		const struct intel_crtc_state *crtc_state =
- 			to_intel_crtc_state(crtc->base.state);
--		int stream_bw = intel_dp_config_required_rate(crtc_state);
-+		int stream_bw = get_initial_stream_bw(intel_dp, crtc_state);
+ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 				     struct virtio_gpu_vbuffer *vbuf,
+ 				     struct virtio_gpu_fence *fence,
+@@ -436,10 +452,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	struct virtqueue *vq = vgdev->ctrlq.vq;
+ 	int ret, idx;
  
- 		tunnel_bw += stream_bw;
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
+-		if (fence && vbuf->objs)
+-			virtio_gpu_array_unlock_resv(vbuf->objs);
+-		free_vbuf(vgdev, vbuf);
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
++		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 		return -ENODEV;
+ 	}
  
-@@ -642,13 +675,13 @@ int intel_dp_tunnel_atomic_check_state(struct intel_atomic_state *state,
-  */
- int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					     struct intel_dp *intel_dp,
--					     const struct intel_connector *connector,
-+					     struct intel_connector *connector,
- 					     struct intel_crtc_state *crtc_state)
+@@ -459,9 +473,7 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 		 * synchronize_srcu() wait in drm_dev_unplug().
+ 		 */
+ 		if (vgdev->vqs_released) {
+-			if (fence && vbuf->objs)
+-				virtio_gpu_array_unlock_resv(vbuf->objs);
+-			free_vbuf(vgdev, vbuf);
++			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 			drm_dev_exit(idx);
+ 			return -ENODEV;
+ 		}
+@@ -580,7 +592,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
  {
- 	struct intel_display *display = to_intel_display(state);
- 	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
- 	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
--	int required_rate = intel_dp_config_required_rate(crtc_state);
-+	int required_rate = intel_dp_config_required_rate(connector, crtc_state);
- 	int ret;
+ 	bool notify;
  
- 	if (!intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-index 13fc8fbb6e30646c6fdc54c5a714a4799ac2683b..f687457e17e68d52518820b726bb2842da54a162 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-@@ -39,7 +39,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
  
- int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					     struct intel_dp *intel_dp,
--					     const struct intel_connector *connector,
-+					     struct intel_connector *connector,
- 					     struct intel_crtc_state *crtc_state);
- int intel_dp_tunnel_atomic_clear_stream_bw(struct intel_atomic_state *state,
- 					   struct intel_crtc_state *crtc_state);
-@@ -92,7 +92,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
- static inline int
- intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					 struct intel_dp *intel_dp,
--					 const struct intel_connector *connector,
-+					 struct intel_connector *connector,
- 					 struct intel_crtc_state *crtc_state)
+ 	atomic_set(&vgdev->pending_commands, 0);
+@@ -594,7 +606,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
  {
- 	return 0;
-
+ 	bool notify;
+ 
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
+ 	spin_lock(&vgdev->ctrlq.qlock);
+@@ -620,7 +632,7 @@ static void virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
+ 	int idx, ret, outcnt;
+ 	bool notify;
+ 
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
+ 		free_vbuf(vgdev, vbuf);
+ 		return;
+ 	}
 -- 
-2.25.1
+2.56.1
 
