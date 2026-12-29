@@ -2,51 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243EF606A682
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 17:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD46A606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 17:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=courrier-s1 header.b=Vj1kjyB+
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MYYClgur
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A26310E8A9;
-	Tue, 29 Dec 2026 17:50:24 +0000 (UTC)
-Received: from courrier.aliel.fr (courrier.aliel.fr [65.21.61.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D45C10E8A9
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 17:50:18 +0000 (UTC)
-Message-ID: <4bce4604-f614-4c78-8b36-eaeb04512102@aliel.fr>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aliel.fr;
- s=courrier-s1; t=1798566615;
- bh=tD59vTMrDIOkhdeGPUpwj0EK/fuwm4XxMnnmL9DFztY=;
- h=Date:From:Subject:To:Cc:References:In-Reply-To;
- b=Vj1kjyB+TtKLemO7XR+D8gYgztz/yQtCpF4eFCTovuX7doGiNMQP16/T4Wwhf8qMK
- +qr8L7j0/NreF2S2vN68sk59fLVzlsP3jya/adzmp6JB6iG2P/XsAFp6QQVRuM8j75
- 9vSsW97tzEetsPwBgTaVviH9pqbOEoXoOrhcue3U=
-Date: Tue, 29 Dec 2026 18:50:14 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4321B10E596;
+	Tue, 29 Dec 2026 17:57:57 +0000 (UTC)
+Received: from out-226.mta1.migadu.com (out-226.mta1.migadu.com
+ [95.215.58.226])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10D8110E596
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 17:57:50 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=chmj6S1aEny3QqsiuWcyEiq4TrMbjGSeZdsf3RNcXRc=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567068; v=1; x=1799171868;
+ b=MYYClgurGLSeHn7DrciuC1unSn6IxtuZQ+wEFZ8z+Tw77QjnweXuc5YbsV0cA9ZDKoIsq7Eg
+ renYf56B9rnGN+DP/Lb0lsJ/CDHeojeN2PAE+bbCsKUwIXY8Y+HOyMSEBBiNWOZJZaHLb9gYcos
+ TkI2dlvrBAkS3yKYzZJK546w=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id c7d9f1d950c09c18;
+ Tue, 29 Dec 2026 17:57:48 +0000
+X-Mizu-Trace-ID: c7d9f1d950c09c18
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <bd836e2d33acd3c329e26c4cc489d1558403592a.camel@linux.dev>
+Subject: Re: GUD: introduction and an idea for used Android smart devices
+From: Ruben Wauters <ruben.wauters@linux.dev>
+To: Helmut Gruber <hgruber@gmx.net>
+Cc: dri-devel@lists.freedesktop.org
+Date: Tue, 29 Dec 2026 17:57:37 +0000
+In-Reply-To: <ema6cf7e89-a497-4f4c-9742-c2558f2237fc@gmx.net>
+References: <ema6cf7e89-a497-4f4c-9742-c2558f2237fc@gmx.net>
+Autocrypt: addr=ruben.wauters@linux.dev; prefer-encrypt=mutual;
+ keydata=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
+Content-Type: multipart/signed; micalg="pgp-sha512";
+ protocol="application/pgp-signature"; boundary="=-UyjpqpzkUeiIx/ra4ubG"
+User-Agent: Evolution 3.60.2 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [PATCH v7 02/11] dt-bindings: phy: amlogic: add GXBB, GXL and
- G12A HDMI TX PHY
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
- <20261229-jade-curassow-of-development-bb9ae6@quoll>
-Content-Language: en-US
-In-Reply-To: <20261229-jade-curassow-of-development-bb9ae6@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,55 +94,108 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/26 09:12, Krzysztof Kozlowski wrote:
-> On Mon, Dec 28, 2026 at 06:28:39PM +0100, Ronald Claveau wrote:
->> Extend the existing Meson8 HDMI TX PHY binding to also cover the PHY
->> found on the GXBB, GXL and G12A SoCs, using the following compatible
->> strings:
->>
->>   - amlogic,meson-gxbb-hdmi-tx-phy
->>   - amlogic,meson-gxl-hdmi-tx-phy
->>   - amlogic,meson-g12a-hdmi-tx-phy
->>
->> The PHY is a child of the HHI system controller.
->>
->> Since the binding is no longer specific to the Meson8 family, rename it
->> to amlogic,meson-hdmi-tx-phy.yaml and update its title accordingly.
-> 
-> Filename must match compatible.
-> 
 
-Ok, I will revert to the original name if renaming is discouraged. To
-better understand, does the rule for generic names only apply to newly
-created files?
+--=-UyjpqpzkUeiIx/ra4ubG
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-According to the bindings guidelines [1] "In case of multiple
-compatibles in the binding, use one of the fallbacks or a more generic
-name, yet still matching compatible style."
+On Mon, 2026-12-28 at 12:35 +0000, Helmut Gruber wrote:
+> Hi Ruben,
+> my name is Helmut, I'm a software developer from Germany, and I have=20
+> become quite a fan of GUD. Thank you for keeping the driver alive.
+> It started with GUD firmware for the Thumby, a keychain-sized game=20
+> console with an RP2040 and a 72x40 OLED:
+> https://github.com/1linux/thumby-usb-display
+>=20
+> Plugging it into Ubuntu and simply getting another (very tiny) screen=20
+> was great to see. A GUD driver for Windows followed. It behaves like the=
+=20
+> Linux driver, so the same device works on both systems.
+>=20
+> To be open about it: the code for both was written by Claude AI. The=20
+> ideas, the direction and the testing on real hardware are mine.
+> I would like to stay involved and help where I can, for example with=20
+> testing.
+>=20
+> I also have an idea I would like your opinion on. Many used Android=20
+> tablets get thrown away although their screens are still perfectly good.=
+=20
+> I would like to give them a second life as a fast second screen for=20
+> Linux or Windows: plug in the USB cable, start an app, have a second=20
+> display :-)
+>=20
+> It would probably need some changes to the Linux driver, so I would=20
+> rather ask you early than turn up with a big patch series. I would also=
+=20
+> like to know how you feel about AI-assisted patches for GUD.
+>=20
+> Does that sound interesting to you? If so, I'm happy to send more=20
+> details.
+>=20
+> Best regards,
+> Helmut Gruber
 
+Hi Helmut,
 
->>
->> Also remove the "clocks" property and drop it from the examples as it is
->> managed by the VPU.
-> 
-> I don't understand how this is relevant and related. You add new device,
-> so old/existing device loses clocks? Really, how?
+It's great to hear people are interested in GUD, I love hearing about
+things you came up with for it.
 
-You're right. Actually the HDMI PHY takes its clock somewhere between
-the HDMI PLL dividers OD2 and OD3. As it is not exposed as a standalone
-clock in the clock controller bindings yet, I will keep this property
-optional in the schema.
+I believe the original creator (Noralf Tronnes) had the idea of
+potentially using android devices as a second screen with the GUD
+driver (potentially over USB-C), however I don't believe the gadget
+driver ever supported this properly. While some host driver changes may
+be needed, I believe the majority of changes will need to be in the
+gadget driver, which is not currenly upstreamed (though I do intendo to
+work on that as my next task).
 
-[1]
-https://docs.kernel.org/devicetree/bindings/writing-bindings.html#typical-cases-and-caveats
+Regarding AI assisted contributions. The Linux kernel as a whole has a
+policy for AI assistence which I suggest you read (found in
+Documentation/process/coding-assistants.rst)
 
--- 
-Best regards,
-Ronald
+I will of course highlight that AI-assisted patches are subject to the
+same scrutiny as fully human created patches. Please do ensure that you
+thoroughly review any output of AI tools to ensure that it both makes
+sense, and conforms with the standards of the kernel. Ultimatiely any
+work submitted is your responsibility, whether it is human made or AI
+assisted.
+
+This being said, I definitely do welcome contributions to the driver,
+as improvements always could be made, and getting it working on an
+android device would be a really cool addition
+
+Thank you
+
+Ruben Wauters
+
+--=-UyjpqpzkUeiIx/ra4ubG
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQLIBAABCgCyFiEE3obNNdPQ9V5CQi2Y0n5QwFCuDOEFAmsz9JEbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25z
+Lm9wZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRERTg2Q0QzNUQzRDBGNTVFNDI0MjJE
+OThEMjdFNTBDMDUwQUUwQ0UxGBxydWJlbi53YXV0ZXJzQGxpbnV4LmRldgAKCRDS
+flDAUK4M4dDdD/9ty9E09gpB9+Kwwk1YTcEzV/KiVZDOOCE8n4VpeCID9G2lTKw9
+iWL9HPy5fEnXWEsn0YjOUlTh90+1n14Cqm0AWZsgucNPyfl7JRuN2Dqw86H7ttrm
+xuabg175mec7BkXyYJtV3eoGgCF+UdGF1A1fXYYZsWrKUkX2xQMbPv0NJD/13v7U
+idmTbAO8BrsgdP4qLkINPEgFy6F9HYL3Nc5tW9s/DomU48BZCVVIoO7ilmwKrouQ
+93SaPxVTTIcgNpqNOGV97PO/cmmwySTnyKzgu92WlaA+kX2Oou3RSqLaEFv8PPIH
+PFf0EyagbLTcvmgEEaINF4fH4uH/WSiuO8TXGIG7YpEjnafUNMJK9nCn/Zbf3nYj
+4icZ6yp6fjy0zw/t2BlxiF60mX6zudi92x2tBU8xY4UtcQQIQceiAoHT8hWaO1f0
+hF1JXBOiYDQOr42kLrQ+HxhUBAy5I07lDN+TwHXtS2hQXNYWRjfSXwhnHfI8C/vo
+HeDLgKVe9n2d7YK0prWBkz4zX4tZZaulmxuHdveWfnEXaPB0M4ztqyzpBMUGE+9z
+Ae7YdFgD6+CY5v1o/67yCPsWfJB4u8gzO+N6dKLfI2Pjx8J48STIOyHU/1cIN7Bm
+j6SJkPXb0AWO9OYmZfGDUqV+v7EvZ+jBdTzF6TAXIPE2sX759Mavsto4tg==
+=RdoR
+-----END PGP SIGNATURE-----
+
+--=-UyjpqpzkUeiIx/ra4ubG--
