@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2AB606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E02606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0M5uUvL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jQq7pL2G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5B5C10F51E;
-	Tue, 29 Dec 2026 10:25:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7AACC10F512;
+	Tue, 29 Dec 2026 10:25:55 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD7BB10F4E2;
- Tue, 29 Dec 2026 10:24:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9BF6D10E96F;
+ Tue, 29 Dec 2026 10:24:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539897; x=1830075897;
+ t=1798539876; x=1830075876;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=h/uk7TCKCYlZSXBpCTZBWDMRAnOqKmP97GL0t1BN7QY=;
- b=n0M5uUvLx//AP1CkIg7MXg+SoLPCgkPt0pnFeB3oPCDTurrMZvSB/z0F
- 5fKqvfhDJEuyoVPKROgUBXxiHGWxcw+Nwcn5UfuNfjmM+3l/U4IFH8nL+
- SaMtzJ17fFMHp906Rff7i5qK/F17rwAejwRYLEH4wLI2fWmf0R+EHVJr3
- TZcw3GBqN8BiMpLMCuCtwouWsXywu2Hnb+32KGFlAa0QZ3nixiB8sIoHt
- YmpKZ1H6NDQ2Qcr8LXsjBrqbtTwVwYmp+yMEVT7vlLqa3boy3KbQ6GMQF
- QvQ55XUqUUeCd0s6FnLKPI4nqsi/RjxYF3Bm1DpC/BSap36jY/zXBbv6K A==;
-X-CSE-ConnectionGUID: qqecTvjTSGGUNHWGIGIbnA==
-X-CSE-MsgGUID: O6bKWTN2RImTEudZeSjiNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366990"
+ bh=OJo9c7ba0ShQTsy4c8J+ZeP1fmAWhE4So7OQML9z6lk=;
+ b=jQq7pL2G2ycekVa6P790wMtzaSGFEnOHuEHCJKM6oSvgNm7MlOPoOIIu
+ mKCum14xtqBLn8yDsOtQM97+FFOF61KB+sdfb5AO9f6EgF3vHYgdn+4kI
+ qxsWGU55zBMf6DgOBhJgIOGBdxCw+y1+jhXL+nzuo7/RSid8tdDgMwQ1d
+ wlRSkYnPDiRxtSUPyZfjKgaYYtCvtJmI+1FimIm1i33+afG82nLWQhY0Q
+ bldSKD+bpzqzk5t7Ll/bsg2jfCJrZc77OITCJh4gBaE8uz9Nzi4G+1vdf
+ qEGvwc4f6kU/+f1ufe9n5YPUadnJBZs7UfQK1T/pwI/ILUbWpzuEw5A+q Q==;
+X-CSE-ConnectionGUID: I5UM2KdGSfWQ2kAEW9melQ==
+X-CSE-MsgGUID: MofzIXMdQtOB0ZAZ/KNImg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366922"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366990"
+   d="scan'208";a="7366922"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:24:57 -0800
-X-CSE-ConnectionGUID: PYlbKCdZRAqi5iEpqdiFzQ==
-X-CSE-MsgGUID: AMHaB4FwQb2U4G8rMSFDvw==
+ 29 Dec 2026 02:24:36 -0800
+X-CSE-ConnectionGUID: aLUykyk2TLijrV38JdqWIw==
+X-CSE-MsgGUID: tdk1QQZHS0WsTiC+U4w/9A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488544"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488496"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:54 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:33 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:37 +0530
-Subject: [PATCH v9 12/19] drm/i915/dpll: Add a hook to query if a DPLL
- state has SSC enabled
+Date: Tue, 29 Dec 2026 15:48:28 +0530
+Subject: [PATCH v9 03/19] drm/i915/display: Add the DP symbol timing
+ generator crtc state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-12-b7226080d648@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-3-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,97 +74,127 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an is_ssc_enabled() DPLL manager hook and
-intel_dpll_hw_state_ssc_enabled() to query if a DPLL state has SSC
-enabled, implemented for the xe3plpd DPLLs. This is needed to select the
-Data M/N of the DP symbol based timing generator matching the PLL used.
+Add the DP link layer (LL) symbol based timing generator parameters to
+the crtc state. Dump them in the crtc state dump and compare them in
+the pipe config checker.
 
-v8: Split from the Data M/N selection patch (Chaitanya)
-v9: Document that the SSC state query is valid only on platforms whose
-    DPLL manager tracks it, and warns otherwise (Sashiko)
+v8: Check the 128-bit Data M/N limbs with an unsigned hex macro to
+    match the state dump format (Sashiko)
+v9: Undefine PIPE_CONF_CHECK_LLX at the end of the checker
+    Compare the symbol TG parameters only if it is enabled in both the
+    current and the new state (Sashiko)
 
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dpll_mgr.c | 31 +++++++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_dpll_mgr.h |  2 ++
- 2 files changed, 33 insertions(+)
+ .../gpu/drm/i915/display/intel_crtc_state_dump.c   | 11 +++++++++++
+ drivers/gpu/drm/i915/display/intel_display.c       | 22 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_display_types.h | 22 ++++++++++++++++++++++
+ 3 files changed, 55 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-index b28fa4785c60a7b0edc38a2fce54653ee92080bd..2601c3b903984995d28ba37d84457ced49eba938 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-+++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-@@ -120,6 +120,7 @@ struct intel_dpll_mgr {
- 			      const struct intel_dpll_hw_state *dpll_hw_state);
- 	bool (*compare_hw_state)(const struct intel_dpll_hw_state *a,
- 				 const struct intel_dpll_hw_state *b);
-+	bool (*is_ssc_enabled)(const struct intel_dpll_hw_state *dpll_hw_state);
- };
- 
- static void
-@@ -4726,6 +4727,11 @@ static bool xe3plpd_compare_hw_state(const struct intel_dpll_hw_state *_a,
- 	return intel_lt_phy_pll_compare_hw_state(a, b);
- }
- 
-+static bool xe3plpd_is_ssc_enabled(const struct intel_dpll_hw_state *dpll_hw_state)
-+{
-+	return dpll_hw_state->ltpll.ssc_enabled;
-+}
+diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+index 70613e8ae28c83f7b41bc5f3a4b3cb8146baf5af..75594554df8d0abc27b8ca1e2a71aaac4f3ba819 100644
+--- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
++++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+@@ -268,6 +268,17 @@ void intel_crtc_state_dump(const struct intel_crtc_state *pipe_config,
+ 			   pipe_config->dip.pps_sdp_tl,
+ 			   pipe_config->dip.vsc_sdp_tl,
+ 			   pipe_config->dip.vsc_ext_sdp_tl);
 +
- static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
- 	.dpll_info = xe3plpd_plls,
- 	.compute_dplls = xe3plpd_compute_dplls,
-@@ -4735,6 +4741,7 @@ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
- 	.update_ref_clks = icl_update_dpll_ref_clks,
- 	.dump_hw_state = xe3plpd_dump_hw_state,
- 	.compare_hw_state = xe3plpd_compare_hw_state,
-+	.is_ssc_enabled = xe3plpd_is_ssc_enabled,
- };
++		drm_printf(&p,
++			   "dp symbol tg: %s, hactive: %d, htotal: %d, chunk size: %d, data m: 0x%016llx%016llx, data n: 0x%016llx%016llx\n",
++			   str_enabled_disabled(pipe_config->dp_symbol_tg.enable),
++			   pipe_config->dp_symbol_tg.hactive,
++			   pipe_config->dp_symbol_tg.htotal,
++			   pipe_config->dp_symbol_tg.chunk_size,
++			   pipe_config->dp_symbol_tg.data_m[1],
++			   pipe_config->dp_symbol_tg.data_m[0],
++			   pipe_config->dp_symbol_tg.data_n[1],
++			   pipe_config->dp_symbol_tg.data_n[0]);
+ 	}
  
- enum intel_dpll_id dg2_port_to_pll_id(enum port port)
-@@ -5107,6 +5114,30 @@ void intel_dpll_release(struct intel_atomic_state *state,
- 	dpll_mgr->put_dplls(state, crtc);
- }
+ 	drm_printf(&p, "audio: %i, infoframes: %i, infoframes enabled: 0x%x\n",
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 2c61f42771bf9859c5935a35477409f06a8a2688..e6d9f3645ad9f14098995a64790c2eee6e3ec579 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -5314,6 +5314,16 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ 	} \
+ } while (0)
  
-+/**
-+ * intel_dpll_hw_state_ssc_enabled - check if a DPLL state has SSC enabled
-+ * @display: intel_display device
-+ * @dpll_hw_state: the DPLL state to check
-+ *
-+ * This must be called only on platforms whose DPLL manager tracks the SSC
-+ * state, calling it on other platforms is a bug and triggers a warning.
-+ *
-+ * Returns:
-+ * True if the DPLL state is for a DPLL with spread spectrum clocking enabled,
-+ * false otherwise (also if the platform's DPLL manager doesn't track the SSC
-+ * state, after warning about that).
-+ */
-+bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
-+				     const struct intel_dpll_hw_state *dpll_hw_state)
-+{
-+	const struct intel_dpll_mgr *dpll_mgr = display->dpll.mgr;
++#define PIPE_CONF_CHECK_LLX(name) do { \
++	if (current_config->name != pipe_config->name) { \
++		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
++				     "(expected 0x%016llx, found 0x%016llx)", \
++				     current_config->name, \
++				     pipe_config->name); \
++		ret = false; \
++	} \
++} while (0)
 +
-+	if (drm_WARN_ON_ONCE(display->drm, !dpll_mgr || !dpll_mgr->is_ssc_enabled))
-+		return false;
-+
-+	return dpll_mgr->is_ssc_enabled(dpll_hw_state);
-+}
-+
- /**
-  * intel_dpll_update_active - update the active DPLL for a CRTC/encoder
-  * @state: atomic state
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-index f4b84733a58c420491e29313cc1265a9ceaea2f8..6a1d7786f07ef41bdd9bd70f554632e6ceafb7ec 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-+++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-@@ -463,6 +463,8 @@ void intel_dpll_update_ref_clks(struct intel_display *display);
- void intel_dpll_readout_hw_state(struct intel_display *display);
- void intel_dpll_sanitize_state(struct intel_display *display);
+ #define PIPE_CONF_CHECK_BOOL(name) do { \
+ 	if (current_config->name != pipe_config->name) { \
+ 		BUILD_BUG_ON_MSG(!__same_type(current_config->name, bool), \
+@@ -5491,6 +5501,17 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
  
-+bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
-+				     const struct intel_dpll_hw_state *dpll_hw_state);
- void intel_dpll_dump_hw_state(struct intel_display *display,
- 			      struct drm_printer *p,
- 			      const struct intel_dpll_hw_state *dpll_hw_state);
+ 	PIPE_CONF_CHECK_I(min_hblank);
+ 
++	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
++	if (current_config->dp_symbol_tg.enable && pipe_config->dp_symbol_tg.enable) {
++		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
++		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
++		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[0]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[1]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[0]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[1]);
++	}
++
+ 	if (HAS_DOUBLE_BUFFERED_M_N(display)) {
+ 		if (!fastset || !pipe_config->update_m_n)
+ 			PIPE_CONF_CHECK_M_N(dp_m_n);
+@@ -5708,6 +5729,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ #undef PIPE_CONF_CHECK_X
+ #undef PIPE_CONF_CHECK_I
+ #undef PIPE_CONF_CHECK_LLI
++#undef PIPE_CONF_CHECK_LLX
+ #undef PIPE_CONF_CHECK_BOOL
+ #undef PIPE_CONF_CHECK_P
+ #undef PIPE_CONF_CHECK_FLAGS
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index fbc8e80c76593226ae6822eebde313fa378b6e29..7dddff9d73837f43681409f3ef8a858e35d12f6a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1186,6 +1186,28 @@ struct intel_crtc_state {
+ 	int max_pipe_bpp;	/* in 1 bpp units */
+ 	int pipe_bpp;		/* in 1 bpp units */
+ 	int min_hblank;
++
++	/* DP link layer (LL) symbol based timing generator, 8b/10b MST and 128b/132b SST/MST */
++	struct intel_dp_symbol_tg {
++		bool enable;
++		/* in LL symbol cycles, as opposed to the zero based register values */
++		u16 hactive;
++		u16 htotal;
++		u16 chunk_size;
++		/* 128 bit Data M/N as {low 64 bits, high 64 bits}, the one for the active PLL */
++		u64 data_m[2];
++		u64 data_n[2];
++		/*
++		 * The Data M/N depends on if the PLL uses SSC, which is known only
++		 * once the active PLL is selected. These are the computed values,
++		 * for the SSC disabled (0) and SSC enabled (1) case.
++		 */
++		struct intel_dp_symbol_tg_mn {
++			u64 data_m[2];
++			u64 data_n[2];
++		} mn[2];
++	} dp_symbol_tg;
++
+ 	struct intel_link_m_n dp_m_n;
+ 
+ 	/* m2_n2 for eDP downclock */
 
 -- 
 2.25.1
