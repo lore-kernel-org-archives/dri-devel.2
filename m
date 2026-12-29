@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7847F606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE19606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzjOGXas
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoO00GVd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C69A310F54D;
-	Tue, 29 Dec 2026 10:42:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E707910EBBF;
- Tue, 29 Dec 2026 10:42:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EA82110F559;
+	Tue, 29 Dec 2026 10:43:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B6C5C10F556;
+ Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 32AC260D9E;
- Tue, 29 Dec 2026 10:42:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A401F000DA;
- Tue, 29 Dec 2026 10:42:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 69C2240661;
+ Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CFF1F000D9;
+ Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798540950;
- bh=Top8nJ5Wo7WlYLkaLHSsV2wSm6YKhhs4IXVYVup2Fhk=;
+ s=k20260515; t=1798540992;
+ bh=7o39R5FnEnpVy7Go0VjveA12BT5ZxXR593yPoF2OR+M=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=SzjOGXas6WhyhE70BtX5jPKB6Qi9+AotMpbNLhNFyoMQYY4lYFcANEDb6oOCCYPQJ
- QPCjSm8aSuahGclKCePeQwqMyOF5am12FRI5IB7OsNUCILl8r5g6W+MTKP8EAPT6Q/
- raUKwdJLmnVF7b7S8MKjiYZfXCw0U6JXgALyqafGb06B0rBZOq4e+rOBO0tz1v3eLL
- wbSlLj2gizEy7O6/DXtCE3pVgFXxotsNFJdF1w5rRctOY5NTj6tl2TqfacvyM8VNb7
- 3K23umGmtfWznaJBTvTtfoF9391Fs7vrbSdp1tVz6qB8nKsyic4jI233l5chuPkYeF
- zwNePn+wZP9GA==
-Message-ID: <sashiko-outbox-291376@kernel.org>
+ b=CoO00GVdnPaYh2KajLxtUXvh6FFuqMEOjxCt9I2nJKl6LOshwv4QyBxmzeI6nTdUR
+ apSA4acPv90M+fNZoySKBNT56lTEUe5Uz8O5aHCDQGDedD8HgTbNBPE1LncvO1YvZE
+ bcVHDmGYnzhUgT/94vA4jmUR7hDrsrcS2CORbRmYnmlu8o0qotZCvPWH/qCKzfDMxp
+ C1l75ipTCBy5gJBe/4Ise7gK+lIQAdado2G6HI9lAe2MjNOgDi6I3lJn7h76Lxrcjw
+ /Eks3rTbirTOwBXQCU/htdyvoJc0ZfyXU24kwa2mOm5bxv57VjbvZTU7OtXxXWHdwY
+ ywM4gcaClK1Tg==
+Message-ID: <sashiko-outbox-291379@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 19/19] drm/i915/dp: Add a connector debugfs knob to
- disable the DP symbol TG
+Subject: Re: [PATCH v9 16/19] drm/i915/audio: Program the Hblank Early count
+ for the symbol TG
 To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-19-b7226080d648@intel.com>
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-16-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v9-19-b7226080d648@intel.com>
+ <20261229-vlk-64036-dp-symbol-tg-v9-16-b7226080d648@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:42:30 +0000
+Date: Tue, 29 Dec 2026 10:43:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,158 +60,176 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] drm/i915/dp: intel_dp_config_required_rate() runs before
-  dp_symbol_tg.enable
-- [Low] drm/i915/dp: data race on connector->dp.disable_symbol_tg in
-  debugfs handlers
+- [Medium] drm/i915/display: fastboot audio enable skips symbol TG pixel
+  scaling
+- [Medium] drm/i915/audio: calc_samples_room() returning 0 disables
+  sample throttling
+- [Medium] drm/i915/audio: calc_samples_room() miscomputes room for UHBR
+  and MST
+- [Medium] drm/i915/audio: unit mismatch in
+  symbol_tg_hblank_start_count()
 --
 
-commit a4b7c0ce48cf1ab819b6b6aa852f30b194a6179e
+commit f953f0bdce72d11dda803e73d0c16895c111cff7
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+drm/i915/audio: Program the Hblank Early count for the symbol TG
 
-This commit adds the i915_dp_disable_symbol_tg connector debugfs file to
-force the pixel-based DP timing generator instead of the symbol-based one,
-and updates intel_dp_config_required_rate() to follow
-crtc_state->dp_symbol_tg.enable.
+This commit programs the audio Hblank Early count, samples-per-line limit,
+and paired x1 transcoder pixel count scaling for streams using the DP
+symbol timing generator, and clears per-transcoder AUD_CONFIG_BE state on
+audio disable.  It also converts calc_samples_room() to 64-bit arithmetic.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drive=
-rs/gpu/drm/i915/display/intel_display_debugfs.c
-> index 3289535650aa2..470906cc69312 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> @@ -1307,6 +1307,44 @@ static const struct file_operations i915_joiner_fo=
-ps =3D {
->  	.write =3D i915_joiner_write
->  };
+> diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm=
+/i915/display/intel_audio.c
+> index 32f8c5e55319f..26c4e042d8655 100644
+> --- a/drivers/gpu/drm/i915/display/intel_audio.c
+> +++ b/drivers/gpu/drm/i915/display/intel_audio.c
+
+[ ... ]
+
+> @@ -502,8 +523,27 @@ static unsigned int calc_samples_room(const struct i=
+ntel_crtc_state *crtc_state)
+>  	link_clk =3D crtc_state->port_clock;
+>  	lanes =3D crtc_state->lane_count;
 > =20
-> +static int i915_dp_disable_symbol_tg_show(struct seq_file *m, void *data)
-> +{
-> +	struct intel_connector *connector =3D m->private;
+> -	return ((h_total - h_active) * link_clk - 12 * pixel_clk) /
+> -		(pixel_clk * (48 / lanes + 2));
+> +	/* Do the math in 64 bit, the hblank * link_clk product can overflow 32=
+ bit */
+> +	hblank_room =3D (u64)(h_total - h_active) * link_clk;
+> +	if (hblank_room <=3D 12ULL * pixel_clk)
+> +		return 0;
 > +
-> +	seq_printf(m, "%d\n", connector->dp.disable_symbol_tg);
-> +
-> +	return 0;
+> +	return div64_u64(hblank_room - 12ULL * pixel_clk,
+> +			 (u64)pixel_clk * (48 / lanes + 2));
 > +}
+
+[Severity: Medium]
+Does returning 0 here disable sample throttling on narrow-Hblank modes?
+
+In enable_audio_dsc_wa(), any samples_room < 3 is written directly into
+NUMBER_SAMPLES_PER_LINE(), where 0x0 means "All Samples available in
+buffer" rather than a tighter limit.
+
+Both the hblank_room <=3D 12ULL * pixel_clk guard and div64_u64()
+truncating values below 1 produce 0, leaving throttling off and risking DP
+audio underruns or corruption.  Clamping narrow-Hblank results to 1
+would keep throttling active.
+
 > +
-> +static ssize_t i915_dp_disable_symbol_tg_write(struct file *file,
-> +					       const char __user *ubuf,
-> +					       size_t len, loff_t *offp)
+> +static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg =
+*tg)
 > +{
-> +	struct seq_file *m =3D file->private_data;
-> +	struct intel_connector *connector =3D m->private;
-> +	struct intel_display *display =3D to_intel_display(connector);
-> +	bool disable;
-> +	int ret;
-> +
-> +	ret =3D kstrtobool_from_user(ubuf, len, &disable);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* Serialize against the atomic checks, which read the flag in several =
-steps. */
-> +	ret =3D drm_modeset_lock_single_interruptible(&display->drm->mode_confi=
-g.connection_mutex);
-> +	if (ret)
-> +		return ret;
-> +
-> +	connector->dp.disable_symbol_tg =3D disable;
-> +
-> +	drm_modeset_unlock(&display->drm->mode_config.connection_mutex);
-> +
-> +	*offp +=3D len;
-> +
-> +	return len;
-> +}
-> +DEFINE_SHOW_STORE_ATTRIBUTE(i915_dp_disable_symbol_tg);
+> +	if (tg->hactive >=3D 96)
+> +		return HBLANK_START_COUNT_96;
+> +	else if (tg->hactive >=3D 64)
+> +		return HBLANK_START_COUNT_64;
+> +	else if (tg->hactive >=3D 32)
+> +		return HBLANK_START_COUNT_32;
+> +	else if (tg->hactive >=3D 16)
+> +		return HBLANK_START_COUNT_16;
+> +	else
+> +		return HBLANK_START_COUNT_8;
+>  }
 
-[Severity: Low]
-Can updating connector->dp.disable_symbol_tg here race with an in-flight
-nonblocking atomic commit?
+[Severity: Medium]
+Is there a unit mismatch between tg->hactive and the HBLANK_START_COUNT
+thresholds here?
 
-Nonblocking commits release connection_mutex before
-intel_atomic_commit_tail() runs, where eDP link training fallback reads
-connector->dp.disable_symbol_tg without holding connection_mutex:
+struct intel_dp_symbol_tg stores hactive in link-layer symbol cycles
+(4 symbols per cycle per LL_SYMBOLS_PER_CYCLE), while the commit message
+and intel_enable_transcoder() state that Hblank Early counts symbols
+with x1 scaling.
 
-CPU0                          kworker
-i915_dp_disable_symbol_tg_write()
-  lock(connection_mutex)      intel_atomic_commit_tail()
-                                intel_dp_start_link_train()
-                                  ...
-  disable_symbol_tg =3D disable     intel_dp_can_link_train_fallback_for_ed=
-p()
-                                    intel_dp_use_symbol_tg() <-- data race
+If hardware counts individual symbols, comparing tg->hactive directly
+against 96/64/32/16 rolls the count down 4x too early for modes with 24
+to 95 cycles (such as 1280x720 DSC UHBR at 82 cycles), reducing audio
+margin and risking DP audio underruns.
 
-Calling intel_dp_flush_connector_commits(connector) under connection_mutex,
-as i915_dp_force_link_rate_write() does, would drain pending commit tails
-before mutating the flag.
-
-Separately, i915_dp_disable_symbol_tg_show() reads
-connector->dp.disable_symbol_tg without connection_mutex or READ_ONCE(),
-which also races with concurrent writes here.
+If hardware counts LL symbol cycles instead, the commit message and
+comment have the wrong unit, and the HBLANK_START_COUNT_8 fallback can
+exceed tg->hactive on valid narrow modes down to hdisplay =3D=3D 64.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 9fd54f0618ce2..e3389f568ef2c 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -524,9 +565,18 @@ static void enable_audio_dsc_wa(struct intel_encoder=
+ *encoder,
+>  	else if (DISPLAY_VER(display) >=3D 12)
+>  		val |=3D HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
+> =20
+> -	if (crtc_state->dsc.compression_enable &&
+> -	    crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> -	    crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+> +	if (crtc_state->dp_symbol_tg.enable) {
+> +		/*
+> +		 * The Hblank Early count and the Early Count Scaling (x1,
+> +		 * programmed in intel_enable_transcoder()) are a pair.
+> +		 */
+> +		val &=3D ~HBLANK_START_COUNT_MASK(cpu_transcoder);
+> +		val |=3D HBLANK_START_COUNT(cpu_transcoder,
+> +					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
+> +		set_samples_per_line =3D true;
+> +	} else if (crtc_state->dsc.compression_enable &&
+> +		   crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> +		   crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+
+[Severity: Medium]
+Does calc_samples_room() overestimate Hblank sample capacity for 128b/132b
+UHBR and DP MST streams now routed here via dp_symbol_tg.enable?
+
+calc_samples_room() plugs raw port_clock (10 kbps units) into an 8b/10b
+SST formula, even though the 128b/132b symbol clock is 3.2x lower per
+intel_dp_link_symbol_clock().  This can program NUMBER_SAMPLES_PER_LINE
+to 0x0 (unlimited) when throttling is needed, risking DP audio dropouts.
+
+For DP MST streams, it also uses full physical port_clock and lane_count
+without accounting for the stream's allocated MTP time slots.  In
+addition, it reads adjusted_mode.hdisplay/htotal/clock rather than the
+crtc_* timings used by calc_hblank_early_prog().
 
 [ ... ]
 
-> @@ -3191,17 +3191,22 @@ int intel_dp_config_required_rate(struct intel_co=
-nnector *connector,
->  						       vdsc_cfg->slice_width);
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index cc0573c72b2fb..35f29d1b3aa2b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -521,9 +521,18 @@ void intel_enable_transcoder(const struct intel_crtc=
+_state *new_crtc_state)
+>  		return;
 >  	}
 > =20
-> -	required_rate =3D intel_dp_stream_link_required(connector, is_mst,
-> -						      crtc_state->port_clock,
-> -						      crtc_state->lane_count,
-> -						      adjusted_mode->crtc_clock,
-> -						      adjusted_mode->hdisplay,
-> -						      adjusted_mode->htotal,
-> -						      dsc_slice_count,
-> -						      crtc_state->output_format,
-> -						      link_bpp_x16, 0);
-> -	if (required_rate >=3D 0)
-> -		return required_rate;
+> -	/* Wa_1409098942:adlp+ */
+> -	if (DISPLAY_VER(display) >=3D 13 &&
+> -	    new_crtc_state->dsc.compression_enable) {
 > +	/*
-> +	 * Use the timing generator the stream is computed/read out with, not
-> +	 * the current state of the debugfs knob.
+> +	 * The Hblank Early count is in symbols with the DP symbol TG, no scali=
+ng.
+> +	 * The matching count is programmed by the audio code, see
+> +	 * enable_audio_dsc_wa().
 > +	 */
-> +	if (crtc_state->dp_symbol_tg.enable) {
-> +		required_rate =3D intel_dp_symbol_tg_link_required(intel_attached_dp(c=
-onnector),
-> +								 crtc_state->port_clock,
-> +								 adjusted_mode->crtc_clock,
-> +								 adjusted_mode->hdisplay,
-> +								 adjusted_mode->htotal,
-> +								 dsc_slice_count,
-> +								 crtc_state->output_format,
-> +								 link_bpp_x16, 0);
-> +		if (required_rate >=3D 0)
-> +			return required_rate;
-> +	}
-> =20
->  	return intel_dp_link_required(crtc_state->port_clock, crtc_state->lane_=
-count,
->  				      adjusted_mode->crtc_clock, adjusted_mode->hdisplay,
+> +	if (new_crtc_state->dp_symbol_tg.enable) {
+> +		val &=3D ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
+> +		val |=3D REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
+> +				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
 
-[Severity: Low]
-Is crtc_state->dp_symbol_tg.enable always initialized before
-intel_dp_config_required_rate() is called?
+[Severity: Medium]
+Can fastboot followed by a fastset audio enable leave
+TRANSCONF_PIXEL_COUNT_SCALING_X1 unprogrammed?
 
-During intel_dp_compute_config(), intel_dp_compute_formats() ->
-intel_dp_compute_link_config() -> intel_dp_compute_link_for_joined_pipes()
-calls intel_dp_config_required_rate() for its drm_dbg_kms() message before
-intel_dp_compute_symbol_tg() runs.  Because pipe_config->dp_symbol_tg.enable
-is still false at that point, the debug log prints the pixel-TG rate instead
-of the symbol-TG rate for UHBR SST streams.
+intel_get_transcoder_timings() inherits dp_symbol_tg.enable from
+TRANSCONF without checking TRANSCONF_PIXEL_COUNT_SCALING_MASK, and
+intel_dp_initial_fastset_check() does not force a full modeset for
+dp_symbol_tg.enable as it does for DSC.
+
+Because intel_pipe_config_compare() allows enabling has_audio via
+fastset, intel_post_plane_update() -> enable_audio_dsc_wa() can program
+AUD_CONFIG_BE for x1 scaling while intel_enable_transcoder() is skipped,
+leaving firmware scaling bits in place and risking broken DP audio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
-dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D19
+dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D16
