@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EF2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F97606A31F
 	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=filmB/BS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VGjCi9bv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 932A510F692;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBF4E10F69F;
 	Tue, 29 Dec 2026 14:54:49 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C077D10F68D;
- Tue, 29 Dec 2026 14:54:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6BB110F692;
+ Tue, 29 Dec 2026 14:54:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798556081; x=1830092081;
+ t=1798556083; x=1830092083;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=Jo5lp2gIIUxpQ7+i6EyqyAGdhfgjzF0Qfon+QJpWqyg=;
- b=filmB/BSLQ3Ez++T/JSZaBKnILgulpAoR/XZ8CeaCZjr0+GyDS5tMNFT
- T3DP9Wstk35uOZJY63+DJxLoyo0L6HP9Cs88xbM2IBLxRCQLsFLxqIbfj
- +TfFS25vpToWRxWQT8hmbD30UoExi4lWVE+UGagLpknI2dcn324pAeRG6
- gMEAR993jlir3ie+yhpcXGYEJhxVC/6fvpHIEv02WophKxM03ca1YYIMT
- Q6doc0wCdlmZOCsNWNRg2FHgwrzrv2bseRwAUGUJSFqGiGH02pw7XFfSj
- hPWepjBi0KV6VYGyaVOtn7GEc5J6Pg6yQTce4xS/n3f1qxJHZa2giG2Et g==;
-X-CSE-ConnectionGUID: mN+l/6hnSS2Wps9mEq2l8g==
-X-CSE-MsgGUID: e6d8P2mOQ+uRx/tppL/LOw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359352"
+ bh=RWnXx6ta4w+T7DnRIbTfOUj4lN9QBA2KJKWYH/lBRjg=;
+ b=VGjCi9bvJd1P9U5pjCscBRb8X7jg4ouKTyt8qyAW4/eLL9U0ialVK4un
+ axHoAhqgHS8kj7wKkyiY9LoCGz+3AxhB9fYC7xfErS3TgGEjY3dY6yLfl
+ tdVyGPDe1bnBbtq+OBNlnLcdKxtircIc8XqazuTSkbAaM2jhqInl95ZUV
+ wYv4gwBbbwtBZQLtdBesp+6Q85URmOYdztGGG+2qBfW8Jr3+QaSWUIV2C
+ ZRnoWpRavmOzAEF9+itFouh+BwEbwCBVeFBni1yVZHU0QzxNMrPpmByvl
+ pwtE7lExDNxlIRaCQwU35JOAtwCGEVuQDxfCoOOt6i8aYyGJFFcEVwnF2 Q==;
+X-CSE-ConnectionGUID: hP7aHTmlQlOqa6B/grck8g==
+X-CSE-MsgGUID: 9oiJvnnLSEmeEBnObwfm4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359354"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7359352"
+   d="scan'208";a="7359354"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 06:54:40 -0800
-X-CSE-ConnectionGUID: /9zcJmXQTnu7daPRv87GPA==
-X-CSE-MsgGUID: zLmUbDFWRBeICqPHs91gLg==
+ 29 Dec 2026 06:54:42 -0800
+X-CSE-ConnectionGUID: gV1A9DF6QGGayIVHFgMcZg==
+X-CSE-MsgGUID: 65Ev4F4tS7yzGpGxGL55yg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528505"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528513"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:39 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:41 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 20:18:16 +0530
-Subject: [PATCH v10 18/19] drm/i915/dp: Enable the DP symbol TG
+Date: Tue, 29 Dec 2026 20:18:17 +0530
+Subject: [PATCH v10 19/19] drm/i915/dp: Add a connector debugfs knob to
+ disable the DP symbol TG
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-18-cdaa1f51f953@intel.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-19-cdaa1f51f953@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -68,150 +69,297 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable symbol TG for 8b/10b MST and 128b/132b SST/MST on the platforms
-supporting it.
+Add the i915_dp_disable_symbol_tg debugfs file to the DP connectors, to
+use the pixel based timing generator instead of the symbol based one for
+the stream of that connector. This allows testing and falling back per
+connector, for instance for a single MST stream or sink.
 
-v6: dropped debugfs knob (Jani N)
-v8: Split the pixel TG fallback removal to the compute patch and the
-    debugfs knob to a separate patch (Chaitanya)
-v9: Don't use the symbol TG with eDP MSO, which is only supported with
-    8b/10b SST, instead of hitting the MSO warning in the compute
-    function with a UHBR link rate (Chaitanya, Sashiko)
-    Validate the modes with the max 8b/10b config, if they don't fit the
-    UHBR one with the symbol TG, as the BW can be limited, e.g. by a DP
-    tunnel (Sashiko)
-v10: Also validate DSC modes with the max 8b/10b config when the UHBR
-    symbol TG DSC stream does not fit, e.g. with a DP tunnel (Sashiko)
+v6: The global knob was dropped (Jani N), see the enable patch
+v8: Add the knob back as a per connector one, as it allows testing and
+    falling back per connector (Chaitanya)
+v9: Create the knob only on platforms with the symbol TG
+    Write the knob under the connection mutex, to serialize it against
+    the atomic checks
+    Calculate the initial DP tunnel BW of an active stream with the timing
+    generator the stream uses, not with the current knob state (Sashiko)
+v10: Log the required link rate after the symbol TG is computed, so that it
+    matches the timing generator in use (Sashiko)
 
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 83 +++++++++++++++++++++++++++++++--
- 1 file changed, 79 insertions(+), 4 deletions(-)
+ .../gpu/drm/i915/display/intel_display_debugfs.c   |  42 +++++++++
+ drivers/gpu/drm/i915/display/intel_display_types.h |   3 +
+ drivers/gpu/drm/i915/display/intel_dp.c            | 102 ++++++++++++---------
+ drivers/gpu/drm/i915/display/intel_dp.h            |   5 +
+ 4 files changed, 111 insertions(+), 41 deletions(-)
 
+diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+index de9291a900d02bf0b4e0fb333eada84fdcfa0be2..5146e273935ac12a08f11dc7c3508f25a401ea15 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
++++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+@@ -1329,6 +1329,44 @@ static const struct file_operations i915_joiner_fops = {
+ 	.write = i915_joiner_write
+ };
+ 
++static int i915_dp_disable_symbol_tg_show(struct seq_file *m, void *data)
++{
++	struct intel_connector *connector = m->private;
++
++	seq_printf(m, "%d\n", connector->dp.disable_symbol_tg);
++
++	return 0;
++}
++
++static ssize_t i915_dp_disable_symbol_tg_write(struct file *file,
++					       const char __user *ubuf,
++					       size_t len, loff_t *offp)
++{
++	struct seq_file *m = file->private_data;
++	struct intel_connector *connector = m->private;
++	struct intel_display *display = to_intel_display(connector);
++	bool disable;
++	int ret;
++
++	ret = kstrtobool_from_user(ubuf, len, &disable);
++	if (ret < 0)
++		return ret;
++
++	/* Serialize against the atomic checks, which read the flag in several steps. */
++	ret = drm_modeset_lock_single_interruptible(&display->drm->mode_config.connection_mutex);
++	if (ret)
++		return ret;
++
++	connector->dp.disable_symbol_tg = disable;
++
++	drm_modeset_unlock(&display->drm->mode_config.connection_mutex);
++
++	*offp += len;
++
++	return len;
++}
++DEFINE_SHOW_STORE_ATTRIBUTE(i915_dp_disable_symbol_tg);
++
+ /**
+  * intel_connector_debugfs_add - add i915 specific connector debugfs files
+  * @connector: pointer to a registered intel_connector
+@@ -1376,6 +1414,10 @@ void intel_connector_debugfs_add(struct intel_connector *connector)
+ 	    connector_type == DRM_MODE_CONNECTOR_eDP) {
+ 		debugfs_create_file("i915_joiner_force_enable", 0644, root,
+ 				    connector, &i915_joiner_fops);
++
++		if (HAS_DP_SYMBOL_TG(display))
++			debugfs_create_file("i915_dp_disable_symbol_tg", 0644, root,
++					    connector, &i915_dp_disable_symbol_tg_fops);
+ 	}
+ 
+ 	if (connector_type == DRM_MODE_CONNECTOR_DSI ||
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 7dddff9d73837f43681409f3ef8a858e35d12f6a..9e3354bb56cb20744b75abed9babdca322c431e4 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -556,6 +556,9 @@ struct intel_connector {
+ 		u8 dsc_throughput_quirk:1;
+ 		u8 dsc_decompression_enabled:1;
+ 
++		/* Debugfs knob: use the pixel based DP timing generator instead */
++		bool disable_symbol_tg;
++
+ 		struct {
+ 			struct {
+ 				int rgb_yuv444;
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 868631bccaf8e1a8c3972592104475af324c4071..9187f378477ed137e8bb7366a39adb45c7224d76 100644
+index 9187f378477ed137e8bb7366a39adb45c7224d76..b89afc1f7922079a8d7ea9712687e56a28ff59a5 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1304,14 +1304,25 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
- }
+@@ -1305,14 +1305,15 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
  
  /*
-- * The symbol based timing generator is to be used for 8b/10b MST and 128b/132b
-- * SST/MST, but only once all the pieces needed for that are in place, which is
-- * done by a later patch.
-+ * The symbol based timing generator is used for 8b/10b MST and 128b/132b
-+ * SST/MST, but not with eDP MSO, which is only supported with 8b/10b SST.
+  * The symbol based timing generator is used for 8b/10b MST and 128b/132b
+- * SST/MST, but not with eDP MSO, which is only supported with 8b/10b SST.
++ * SST/MST, unless disabled by the i915_dp_disable_symbol_tg connector debugfs
++ * knob. It is not used with eDP MSO, which is only supported with 8b/10b SST.
   */
  bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
  			    bool is_mst, bool is_uhbr)
  {
--	return false;
-+	struct intel_display *display = to_intel_display(connector);
-+
-+	if (!HAS_DP_SYMBOL_TG(display))
-+		return false;
-+
+ 	struct intel_display *display = to_intel_display(connector);
+ 
+-	if (!HAS_DP_SYMBOL_TG(display))
++	if (!HAS_DP_SYMBOL_TG(display) || connector->dp.disable_symbol_tg)
+ 		return false;
+ 
+ 	/*
+@@ -3196,7 +3197,6 @@ int intel_dp_config_required_rate(struct intel_connector *connector,
+ 		intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
+ 						    crtc_state->pipe_bpp);
+ 	int dsc_slice_count = 0;
+-	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
+ 	int required_rate;
+ 
+ 	if (crtc_state->dsc.compression_enable) {
+@@ -3212,17 +3212,22 @@ int intel_dp_config_required_rate(struct intel_connector *connector,
+ 						       vdsc_cfg->slice_width);
+ 	}
+ 
+-	required_rate = intel_dp_stream_link_required(connector, is_mst,
+-						      crtc_state->port_clock,
+-						      crtc_state->lane_count,
+-						      adjusted_mode->crtc_clock,
+-						      adjusted_mode->hdisplay,
+-						      adjusted_mode->htotal,
+-						      dsc_slice_count,
+-						      crtc_state->output_format,
+-						      link_bpp_x16, 0);
+-	if (required_rate >= 0)
+-		return required_rate;
 +	/*
-+	 * TODO: Revisit the MSO exclusion: either cap the eDP MSO link rates to
-+	 * 8b/10b, or add MSO support to the symbol TG.
++	 * Use the timing generator the stream is computed/read out with, not
++	 * the current state of the debugfs knob.
 +	 */
-+	if (!connector->mst.dp && enc_to_intel_dp(connector->encoder)->mso_link_count)
-+		return false;
-+
-+	return is_mst || is_uhbr;
++	if (crtc_state->dp_symbol_tg.enable) {
++		required_rate = intel_dp_symbol_tg_link_required(intel_attached_dp(connector),
++								 crtc_state->port_clock,
++								 adjusted_mode->crtc_clock,
++								 adjusted_mode->hdisplay,
++								 adjusted_mode->htotal,
++								 dsc_slice_count,
++								 crtc_state->output_format,
++								 link_bpp_x16, 0);
++		if (required_rate >= 0)
++			return required_rate;
++	}
+ 
+ 	return intel_dp_link_required(crtc_state->port_clock, crtc_state->lane_count,
+ 				      adjusted_mode->crtc_clock, adjusted_mode->hdisplay,
+@@ -3328,17 +3333,6 @@ intel_dp_compute_link_for_joined_pipes(struct intel_atomic_state *state,
+ 			return -EINVAL;
+ 	}
+ 
+-	drm_dbg_kms(display->drm,
+-		    "DP lane count %d clock %d bpp input %d compressed " FXP_Q4_FMT " HDR %s link rate required %d available %d\n",
+-		    pipe_config->lane_count, pipe_config->port_clock,
+-		    pipe_config->pipe_bpp,
+-		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
+-		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
+-		    intel_dp_config_required_rate(connector, pipe_config),
+-		    intel_dp_max_link_data_rate(intel_dp,
+-						pipe_config->port_clock,
+-						pipe_config->lane_count));
+-
+ 	return 0;
  }
  
- /* The max Link M/N ratio with the pixel based timing generator */
-@@ -1520,6 +1531,7 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	enum intel_output_format output_format;
- 	int max_rate, mode_rate, max_lanes, max_link_clock;
-+	int fallback_link_clock = 0, fallback_lanes = 0;
- 	struct intel_dp_link_config max_bw_config;
- 	u16 dsc_max_compressed_bpp = 0;
- 	enum drm_mode_status status;
-@@ -1547,6 +1559,53 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 						  mode->htotal, 0, output_format,
- 						  link_bpp_x16, 0);
+@@ -4120,22 +4114,15 @@ int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
+  * based timing generator, if that is used. Returns -EINVAL if the stream
+  * doesn't fit the symbol based timing generator.
+  */
+-int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+-				  int link_clock, int lane_count,
+-				  int mode_clock, int mode_hdisplay, int mode_htotal,
+-				  int dsc_slice_count,
+-				  enum intel_output_format output_format,
+-				  int link_bpp_x16, unsigned long bw_overhead_flags)
++int intel_dp_symbol_tg_link_required(struct intel_dp *intel_dp, int link_clock,
++				     int mode_clock, int mode_hdisplay, int mode_htotal,
++				     int dsc_slice_count,
++				     enum intel_output_format output_format,
++				     int link_bpp_x16, unsigned long bw_overhead_flags)
+ {
+-	struct intel_dp *intel_dp = intel_attached_dp(connector);
+ 	bool is_uhbr = drm_dp_is_uhbr_rate(link_clock);
+ 	int bw_bpp_x16, bw_overhead, ret;
  
+-	if (!intel_dp_use_symbol_tg(connector, is_mst, is_uhbr))
+-		return intel_dp_link_required(link_clock, lane_count,
+-					      mode_clock, mode_hdisplay,
+-					      link_bpp_x16, bw_overhead_flags);
+-
+ 	ret = intel_dp_symbol_tg_bw_params(intel_dp, mode_hdisplay, mode_htotal,
+ 					   link_bpp_x16, dsc_slice_count,
+ 					   output_format, is_uhbr, bw_overhead_flags,
+@@ -4146,6 +4133,24 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
+ 	return intel_dp_effective_data_rate(mode_clock, bw_bpp_x16, bw_overhead);
+ }
+ 
++int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
++				  int link_clock, int lane_count,
++				  int mode_clock, int mode_hdisplay, int mode_htotal,
++				  int dsc_slice_count,
++				  enum intel_output_format output_format,
++				  int link_bpp_x16, unsigned long bw_overhead_flags)
++{
++	if (!intel_dp_use_symbol_tg(connector, is_mst, drm_dp_is_uhbr_rate(link_clock)))
++		return intel_dp_link_required(link_clock, lane_count,
++					      mode_clock, mode_hdisplay,
++					      link_bpp_x16, bw_overhead_flags);
++
++	return intel_dp_symbol_tg_link_required(intel_attached_dp(connector), link_clock,
++						mode_clock, mode_hdisplay, mode_htotal,
++						dsc_slice_count, output_format,
++						link_bpp_x16, bw_overhead_flags);
++}
++
+ /* 64 x 64 -> 128 bit multiplication, result as {lo, hi} */
+ static void intel_dp_mul_u64_u64(u64 a, u64 b, u64 res[2])
+ {
+@@ -4376,6 +4381,25 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		link_bpp_x16 = intel_dp_output_format_link_bpp_x16(pipe_config->output_format,
+ 								   pipe_config->pipe_bpp);
+ 
++	ret = intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
++	if (ret)
++		return ret;
++
 +	/*
-+	 * A UHBR config with the symbol TG can require more BW than an 8b/10b
-+	 * config with the pixel TG for the same mode. If the available BW is
-+	 * limited (e.g. by a DP tunnel) so that the mode only fits with 8b/10b,
-+	 * validate the mode with the max 8b/10b config, both without and with
-+	 * DSC.
++	 * Log the link rate only after the symbol TG is computed, so that the
++	 * required rate matches the timing generator in use.
 +	 */
-+	if (drm_dp_is_uhbr_rate(max_link_clock)) {
-+		struct intel_dp_link_caps_iter iter;
-+		struct intel_dp_link_config config;
-+		struct intel_dp_link_caps_order order = {
-+			.key = INTEL_DP_LINK_CAPS_ORDER_KEY_BW,
-+			.dir = INTEL_DP_LINK_CAPS_ORDER_DIR_DESC,
-+		};
++	drm_dbg_kms(display->drm,
++		    "DP lane count %d clock %d bpp input %d compressed " FXP_Q4_FMT " HDR %s link rate required %d available %d\n",
++		    pipe_config->lane_count, pipe_config->port_clock,
++		    pipe_config->pipe_bpp,
++		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
++		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
++		    intel_dp_config_required_rate(connector, pipe_config),
++		    intel_dp_max_link_data_rate(intel_dp,
++						pipe_config->port_clock,
++						pipe_config->lane_count));
 +
-+		intel_dp_link_caps_iter_start(&iter, intel_dp->link.caps, order,
-+					      INTEL_DP_LINK_CAPS_FILTER_ALL);
-+		for_each_dp_link_config(&iter, &config) {
-+			int rate, req;
-+
-+			if (drm_dp_is_uhbr_rate(config.rate))
-+				continue;
-+
-+			rate = intel_dp_max_link_data_rate(intel_dp, config.rate,
-+							   config.lane_count);
-+
-+			fallback_link_clock = config.rate;
-+			fallback_lanes = config.lane_count;
-+
-+			req = intel_dp_stream_link_required(connector, false,
-+							    config.rate, config.lane_count,
-+							    target_clock, mode->hdisplay,
-+							    mode->htotal, 0, output_format,
-+							    link_bpp_x16, 0);
-+			if ((mode_rate < 0 || mode_rate > max_rate) &&
-+			    req >= 0 && req <= rate) {
-+				max_link_clock = config.rate;
-+				max_lanes = config.lane_count;
-+				max_rate = rate;
-+				mode_rate = req;
-+			}
-+
-+			break;
-+		}
-+		intel_dp_link_caps_iter_end(&iter);
-+	}
-+
- 	/*
- 	 * We cannot determine the required pipe‑join count before knowing whether
- 	 * DSC is needed, nor can we determine DSC need without knowing the pipe
-@@ -1609,6 +1668,22 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 								   output_format, pipe_bpp,
- 								   bw_overhead_flags);
- 			}
-+
-+			/*
-+			 * The symbol TG DSC stream can need more BW than the
-+			 * pixel TG one, retry with the max 8b/10b config.
-+			 */
-+			if (!dsc && !intel_dp_is_edp(intel_dp) && fallback_link_clock &&
-+			    drm_dp_is_uhbr_rate(max_link_clock) &&
-+			    drm_dp_sink_supports_fec(connector->dp.fec_capability))
-+				dsc = intel_dp_mode_valid_with_dsc(connector, false,
-+								   fallback_link_clock,
-+								   fallback_lanes,
-+								   target_clock, mode->hdisplay,
-+								   mode->htotal,
-+								   num_joined_pipes,
-+								   output_format, pipe_bpp,
-+								   DRM_DP_BW_OVERHEAD_FEC);
- 		}
+ 	if (intel_dp->mso_link_count) {
+ 		int n = intel_dp->mso_link_count;
+ 		int overlap = intel_dp->mso_pixel_overlap;
+@@ -4410,10 +4434,6 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		intel_dp_check_m_n_ratio(connector, pipe_config, &pipe_config->dp_m_n);
+ 	}
  
- 		if (intel_dp_joiner_needs_dsc(display, num_joined_pipes) && !dsc) {
+-	ret = intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
+-	if (ret)
+-		return ret;
+-
+ 	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	/* FIXME: abstract this better */
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index 8975d2379ad2acc72bf3822731c6c06bf00485c7..0dfbe5f7a195ede71a4a7dac6d2e0995fb7e0b61 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -230,6 +230,11 @@ int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
+ 				 enum intel_output_format output_format,
+ 				 bool is_uhbr, unsigned long bw_overhead_flags,
+ 				 int *bw_bpp_x16, int *bw_overhead);
++int intel_dp_symbol_tg_link_required(struct intel_dp *intel_dp, int link_clock,
++				     int mode_clock, int mode_hdisplay, int mode_htotal,
++				     int dsc_slice_count,
++				     enum intel_output_format output_format,
++				     int link_bpp_x16, unsigned long bw_overhead_flags);
+ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+ 				  int link_clock, int lane_count,
+ 				  int mode_clock, int mode_hdisplay, int mode_htotal,
 
 -- 
 2.25.1
