@@ -2,86 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A500606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D87606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzMAd7SM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxtNzsxs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DEED10F23E;
-	Tue, 29 Dec 2026 12:57:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4289A10E689;
+	Tue, 29 Dec 2026 12:59:00 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87C2E10F23D
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 12:57:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F39B10E743
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 12:58:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0C0EA600FF;
- Tue, 29 Dec 2026 12:57:08 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 6FC3D61120;
+ Tue, 29 Dec 2026 12:58:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798549027;
- b=zmigApevAh4xBWhoH+k+i2Bl0weM2iDFvdhMVyCw3sWKxhnIBkIjO5sljUFuZdyx42UU
- bUOHVXZ6tcC3ZSQbLjqOJM5Uw9jKd3saR8aADkzL8NF6gWZkJeFjZR7Ss9tlaGKNNl+QP
- KDlM7ZQmWkz9qrlkio9t3gsceO1lsZzmaZq0MPZcxLKXQ/72pbYEZPmVKWrggTtig7F9Q
- 8jSteqjRMevhdnMHkDlyhDXbN+kTFmLF7rC3yDGBYfCs43XUSgYq2RjyKcuURUWJ9NO2z
- 99L/lsSnnwieeeKqJUk9PNUZbQ2sSWSx/TfSJZ7ODhzTqxHXgVW++yd2ff9FXRS6C4g==
+ t=1798549133;
+ b=yHyb0sCXC/DXOYD/ynKfGuq2aW/Rl73BLWD6VVxXx5ZhR5o3+NOhLha/CEsVWuYzwjc+
+ FGtGjOxHvlYF5iFc+T7iaM0luXQpJEaVAXtd8RgHErVYJjPsh9Tmsdmtit4ML+h6+JYo+
+ MPo3o4GLH5/IECD0yFBFdo0pYMdtO9NeiI+x0Q+IA1HH32eLhYY1LhYSpve/ZCSs20ClK
+ c4H4a9aq5Ovbzel8PBhd2MRxAI+hbuclvVfLhjWd7T3L36N0ody66K2noBXR5uZxlVN5x
+ QlWKt/YyIP4yj24Tlb9AUIyy+Cm+jQIfzndt0yMLFJafc3sRt9V4EFD9RhIFXyvNlWA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798549027;
+ c=relaxed/relaxed; t=1798549133;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=dPnrZ8pNEOpcv8K8jlKHHd79aGCX2/ajRWm8PPK0B0Q=;
- b=mDUKoD+kUfQoCbJUuVX7gLi93QGs2FFSRmg2edV2iXCsx7+DuwEYqKz+2UwdTddmzcwC
- 0lkRe7GrUoTd1j9z+SOpjr6puUvuP1iK66NMrEnbqOx8+QFFE5JeRoVsMoJxhX3a72Iza
- D+fav3ZVL2+wyT7P67bZLubE4xNX2QU13zidXhNuAw/1ieH+25XYOQan+xMFQIRlY4vhh
- qaUfJhZfIzPia3YuNHKTzpY+UM8if6EE9pDnDKgbT3jr2844q669SJgVQpBvz/1SKPC/j
- PMDgvQwX517tuFe9kVsxCHOas+km7V9bWT4GfY8Jpl6POnlOBZaCR2AghQCfXkSmIPg==
+ bh=FtEhOmynf+4m/MGR3793R4gZEWmroVaJKeUKjqT6VXc=;
+ b=RYUbl+8bmI308UItPhWHUTpD2LbSscnDucOCRSnGP9SsKmF/+fBlmTQanWt5FDao/0iF
+ EvWBsXCeoUb1RrquUfj+pWHKLfZKF8X5OwYjj8fzlN/kpa/ZpoWS3+loFhvz+6NHMo2CW
+ lNch3owFS7sopSlX6Ma9rKHwC/H5RyD/z841XhgqEhi7UZbIvXjh78jv2iDyk/sX7Qkbl
+ /XAT+9lPbloKLx5oeXgAAHMhrN8osI1EnQeefm4vmG8vBERi4kWMZhWqjb4yfYJlX9efW
+ 99bEJa8jVQB/OgCOuTu4SSOugn6yMwN4oqf6QM5Ne/AtjH+OxwsUiK+DYL1WSt0/YVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 4D2301F000D9;
- Tue, 29 Dec 2026 12:57:07 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id AE1271F000D9;
+ Tue, 29 Dec 2026 12:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798549027;
- bh=dPnrZ8pNEOpcv8K8jlKHHd79aGCX2/ajRWm8PPK0B0Q=;
+ s=k20260515; t=1798549133;
+ bh=FtEhOmynf+4m/MGR3793R4gZEWmroVaJKeUKjqT6VXc=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=LzMAd7SMK1D1JRHy91JvZwtUOeojhao/D2Sb7O85vvfUMwQSRcx2oqmzaZ7g4ZLtw
- w/Ez4b8+EKSfZnwBcleZpoyy+VBO7MxllrQYG44SiIdzZ1KIeGEpAwPTptyE+xIkvM
- A3yEMO1CYxVf2VUlLcHvjDht4A/pWGJEn+vNHHrazuGpFkI01t1BIq/P8f187uD+Yi
- Kv21slelpB85zEMpu3lXz88vvNICsfxUPpQh45cgBAWCyUfUOVVtiCEomYeo0h5RS7
- OmmUQQfuv/WuCc4JvaMnXRSctNT1xeV8NH17LGaN8Qh1qFyzGr6LivyVT/YvsLwYTA
- pTImzTqcUaWPA==
+ b=OxtNzsxs2nTqgwe4kGxuMw9LvnwqK+uH1dhP27ojZk6FerQotWFdcti0FMOibVnSz
+ TjHxn9Bm1kjv0ZxPUULdzOGjieBXZkXFZnIXovH6MthHgJQyF9yvA7LD5i5NtiCyUx
+ upxroJxms70KabeWPenQMWmbg7I8TjhdvVVU48A6l4sa82YAX5v//5Ss6uoIQoBoTj
+ qEnBKWo0ILc5jVy5AmFd2c8pbWDiMPfnTTepIL4IhWJ3zckXrgg0i8QQ0simfNgQ2n
+ O6JRdyhysloskNPOBhAOWsk4qH/jPIg23HdxX/YkUCeB3NSdX7bt45G33CVcAy1YUI
+ xjN/XhqdyZweg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D0D3C5865C;
- Tue, 29 Dec 2026 12:57:06 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 3E79B5863F;
+ Tue, 29 Dec 2026 12:58:52 +0000 (UTC)
 From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:57:07 +0200
-Subject: [PATCH] misc: fastrpc: don't leave a freed buffer on fl->mmaps in
- fastrpc_req_mmap()
+Date: Tue, 29 Dec 2026 14:58:52 +0200
+Subject: [PATCH] fbdev: omap2: take the mmap length from the pinned region
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-18-v1-1-563cee266da7@akamai.com>
-X-B4-Tracking: v=1; b=H4sIACKuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdQwtdw5TkpCQzi8RkUzMzJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAG4fFcZoAAAA
-X-Change-ID: 20261228-p-18-1dcbb68ac566
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jianping Li <jianping.li@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
- Shahak Morag <smorag@akamai.com>
+Message-Id: <20261229-p-21-v1-1-1ae98ce64fea@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAIuuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdI0PdJAtDSyMj42QLY4sUJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAIG0QuJoAAAA
+X-Change-ID: 20261228-p-21-b819223c838d
+To: Helge Deller <deller@gmx.de>, Hongling Zeng <zenghongling@kylinos.cn>
+Cc: linux-omap@vger.kernel.org, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549026; l=2739;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549131; l=2892;
  i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=6E6Uv8pLofqXhmPQJJ/qq3XYzBJTXJT9CnwetpabC4s=;
- b=AHIVPwTF1Cs7OSHyXSVVxVKfvCRJL0P0vFvvBneWKPGkB6Fm4bmYppRKtdRRGa3Q5JwdfVPul
- erpiMzbINfXCRM9J6Wdah0K6ZjF2mJ+8AWh+Weu4ry5DiZeqweNS58r
+ bh=jRfsvhoI3+BIrFWfZUXw6V/vdMibMWX67k1htjJsC6k=;
+ b=9kaUEHQV7ue2UuZaU/FnzbHdIAtYlkhFEtl2mGUtlWzQl7rsbCi7MGmO5KxEXGJxrJswh9e99
+ OCGj9/f3QOVC1ja2I6dutQLT/zbRNkucl4ZgsMIjxFvWhwAJWWwaX4C
 X-Developer-Key: i=smorag@akamai.com; a=ed25519;
  pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
 X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
@@ -109,76 +104,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Shahak Morag <smorag@akamai.com>
 
-fastrpc_req_mmap() adds the new buffer to fl->mmaps before it copies the
-result back to user space. If copy_to_user() fails, the err_assign path
-calls fastrpc_req_munmap_impl(), which unmaps and frees the buffer.
+Commit 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
+made omapfb_mmap() take the start address from the region it pins (rg)
+instead of from ofbi->region, but the length is still taken from
+fbi->fix.smem_len. OMAPFB_SETUP_PLANE does not serialize against
+fb_mmap(): it can switch ofbi->region and update fix.smem_len in
+set_fb_fix() after omapfb_mmap() has pinned the old region. The mapping
+then starts at the old region but has the length of the new one, and
+vm_iomap_memory() maps whatever memory follows the old region into user
+space.
 
-Commit 6102ceb4eab8 ("misc: fastrpc: Remove buffer from list prior to
-unmap operation") moved the list_del() out of fastrpc_req_munmap_impl()
-and into fastrpc_req_munmap(), but did not update this second caller.
-Since then the error path frees the buffer while it is still on
-fl->mmaps, so a later FASTRPC_IOCTL_MUNMAP walks freed memory and
-fastrpc_user_free() frees the buffer a second time on release.
-
-Only add the buffer to fl->mmaps once copy_to_user() has succeeded, so
-no other thread can find it before it is fully set up, and do the debug
-print before that. If the unmap in the error path fails, the buffer is
-still mapped on the DSP, so put it on fl->mmaps to be freed on release,
-as fastrpc_req_munmap() does.
+Take the length from rg too: rg->size, as set_fb_fix() uses, or in the
+VRFB case the size of the 0 angle view that omap_vrfb_map_angle()
+mapped, and 0 if that view is not set up (e.g. after the region was
+freed), so that mmap() fails then.
 
 Found with an AI-assisted code review (Claude Code).
-Compile-tested only (x86_64, COMPILE_TEST); not tested on hardware with
-a FastRPC DSP.
+Not tested on OMAP hardware.
 
-Fixes: 6102ceb4eab8 ("misc: fastrpc: Remove buffer from list prior to unmap operation")
+Fixes: 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
 Cc: stable@vger.kernel.org
 Co-developed-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
- drivers/misc/fastrpc.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Compile-tested on linux-next 20261221 (x86_64, COMPILE_TEST, W=1).
+---
+ drivers/video/fbdev/omap2/omapfb/omapfb-main.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 717856b602e2..1ed841b03850 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2245,10 +2245,6 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 	/* let the client know the address to use */
- 	req.vaddrout = rsp_msg.vaddr;
+diff --git a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
+index b58ef8ed9113..32d51b092640 100644
+--- a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
++++ b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
+@@ -1089,7 +1089,6 @@ static const struct vm_operations_struct mmap_user_ops = {
+ static int omapfb_mmap(struct fb_info *fbi, struct vm_area_struct *vma)
+ {
+ 	struct omapfb_info *ofbi = FB2OFB(fbi);
+-	struct fb_fix_screeninfo *fix = &fbi->fix;
+ 	struct omapfb2_mem_region *rg;
+ 	unsigned long start;
+ 	u32 len;
+@@ -1099,12 +1098,21 @@ static int omapfb_mmap(struct fb_info *fbi, struct vm_area_struct *vma)
  
--	spin_lock(&fl->lock);
--	list_add_tail(&buf->node, &fl->mmaps);
--	spin_unlock(&fl->lock);
+ 	rg = omapfb_get_mem_region(ofbi->region);
+ 
+-	if (ofbi->rotation_type == OMAP_DSS_ROT_VRFB)
++	/*
++	 * Take the length from rg as well: fix->smem_len can already
++	 * describe a different region if OMAPFB_SETUP_PLANE has run.
++	 */
++	if (ofbi->rotation_type == OMAP_DSS_ROT_VRFB) {
+ 		start = rg->vrfb.paddr[0];
+-	else
++		/* the 0 angle view, as mapped by omap_vrfb_map_angle() */
++		len = 0;
++		if (rg->vrfb.vaddr[0])
++			len = rg->vrfb.yres * OMAP_VRFB_LINE_LEN *
++			      rg->vrfb.bytespp;
++	} else {
+ 		start = rg->paddr;
 -
- 	if (copy_to_user((void __user *)argp, &req, sizeof(req))) {
- 		err = -EFAULT;
- 		goto err_assign;
-@@ -2257,10 +2253,19 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 	dev_dbg(dev, "mmap\t\tpt 0x%09lx OK [len 0x%08llx]\n",
- 		buf->raddr, buf->size);
- 
-+	spin_lock(&fl->lock);
-+	list_add_tail(&buf->node, &fl->mmaps);
-+	spin_unlock(&fl->lock);
-+
- 	return 0;
- 
- err_assign:
--	fastrpc_req_munmap_impl(fl, buf);
-+	if (fastrpc_req_munmap_impl(fl, buf)) {
-+		/* still mapped on the DSP: free it on release */
-+		spin_lock(&fl->lock);
-+		list_add_tail(&buf->node, &fl->mmaps);
-+		spin_unlock(&fl->lock);
+-	len = fix->smem_len;
++		len = rg->size;
 +	}
  
- 	return err;
- }
+ 	DBG("user mmap region start %lx, len %d, off %lx\n", start, len,
+ 			vma->vm_pgoff << PAGE_SHIFT);
 
 ---
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-18-1dcbb68ac566
+change-id: 20261228-p-21-b819223c838d
 
 Best regards,
 --  
