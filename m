@@ -2,81 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D22606A682
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D26606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=OXDDKYNT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KgRY42VO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0349810F821;
-	Tue, 29 Dec 2026 16:35:26 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 35C8010F816
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:34:46 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-4f16b711e33so1383657f8f.2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:34:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C71710EBBB;
+	Tue, 29 Dec 2026 16:37:08 +0000 (UTC)
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com
+ [209.85.214.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0982710EBBB
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:37:02 +0000 (UTC)
+Received: by mail-pl1-f173.google.com with SMTP id
+ d9443c01a7336-2f7656669f6so36925135ad.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:37:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798562085; x=1799166885;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZvrcrhdJr2NijpN5gr+dzZQcq8Ha9FL5ia/AoSoROLI=;
- b=OXDDKYNT5eiXBYhz7NsUL11+oUdSmzo92ggfDj5pcsHnsg+FA3XrxQazNzhjL0Zs4u
- or+t80yVvEp36q82d0HppTYuE15euZg36U7Gu8ojSF9gzdmpWXInjQQ4iZPBwKhIe0Hc
- ia8nbziUsAEBR4paWpuaNKwuZDPF3cBTf1km0=
+ d=gmail.com; s=20260707; t=1798562221; x=1799167021; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=MMMdgqkFzyeHrDOu0zxH6Qptvtd5S1EYDhGi4ByUQoo=;
+ b=KgRY42VO43e3dC/XFar5xGil3mNLhDIBxWKkX98J3qzUu0sy+BEnEsTQzUkKZolNF8
+ b2snwDZs0JdVLaZWYEzzj0I4glG33BPJUCBMIf2lu8zvZburdg4r6oYASD2HOwfd60uV
+ V6VQPVQpttfhUTcBEaOEPJwmWKkB0D12wNVfMcMFPTEmabbxMdUP6RFNRQjLXTVQQ/bf
+ tiZ5oDtf9/pddh9dN6mstEAoNysLLHoehvhtj8nMfK4PX82DfPh232WsVObkqUV6Zwd3
+ hUq3Jg2gt7ydXNrdrqwuv38rSvjsfHmU9WZ2DN5ukvghvdBZaWiHeOpepLF/wFs2y0mu
+ Z2Iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798562085; x=1799166885;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZvrcrhdJr2NijpN5gr+dzZQcq8Ha9FL5ia/AoSoROLI=;
- b=zzwiGndYYDjMSGWjXGj/6gDhBVz1MBcuFhT9ZnubBNgyoyQXhcGCg/22O++qOR3e5A
- PjnWbObcV1vJqqwWOBwq7krVjjoN67RxVTXFE/4gg8g7t5iuvGoBQEeb3Xm28ccTKO7M
- MU6PEPf1d5yQGBIN0aIawb/txJ+4Kfj7ieotr3jzXgcAq5ul2VuwJt+kZ0BKtRqAIZ2x
- +8JPL+JeCOQo0RqrtNCNzVkkxAJ7QDuKZSO/IRRL0g72iV2LuNwjGLvUzBi5wWtbgv95
- KI0aqpJwOR2Dzij3Ggb1tg7GbbSo39qUcvA3Vrk4xpda8kR4QH8oIVypLsgtKH/vfH75
- 5rHA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHO3XEV5fqbWec4u6Od46y8JgL4v8HPFtl+TXjJodGD2JYP9rFszMqhoNvahWij7ghLPdlMCJ1tmiI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHe0o0evA94+WPNTYNtu4Rt+F0wqCDk+QcM16Um6Ph3urnk1A4r
- m6ykgZa0ZmqczYQE1CN08tceWgKH6gZMyu23mqTVQuZhPFCaYGShsD5xOld0Yl1HyEY=
-X-Gm-Gg: AZFdTZcuGYys7jrgS2gbrBB/Z80x7oIfdpVuZBZR/MIpoZgwZo910NKHEJSxQUvAu+e
- hSv+N4MM1jVg/uMw+oUOxTooDpILho+/S41ui4ETaukelJ1E5i1Fma+kVGmmBeQOwzucEsaJFKy
- oDpHgMUo7neLec1sQwfVUiFHgL1mxW4hsJjbMz15EujLqHk/vnzcwMCSf/B2Yhq0+sO8EMuvgzC
- wSP+yM3R2DVQGThci3OFNgSSHEB18Gx+EqQ3nUXhyn3hmf68yo6zywLShgKWvrzeDZjs2llUpeE
- eQmWg1dN/QuSuwhC9jikWkqEb3B/cVBlD3gqIbyGGFBuZakQNgcxahwmxxHlBKkCqdpFDkXnBJt
- fxM/KlkwgcvQ/TCwC1nY1hLvC2cmpbfAA/5aSuMj/oyaR+jvMx4dxDu0UxtYeuPzzSwxrKAocbt
- vDJ0Fm3wFmStA+2tEXCMIiL5Hgdr76d4hs2fNk4BVxC/rLibdlnm2UxssOHybK2axhtbtIKhgU6
- H0i6+9+QWHp+k50JN9fhtlJZOxDukPg5Qw6q5EZFaRwCKEkFhUF8wXyOTf6OV/w1ObTm/Bn9x+I
- +B2SPCWH2qewOlJHGIUmaWHSjUBGcmG2JTHQTzfRQ1eoD8of3rHHOXJeaeHztvrFvP/pCSwHUkL
- FGy05YOXDxxITv8DhUA8LBK7M6LuU8hWlhi0X6NOtZjQAmncMDTXyej6DjI1OEqzZ5WKbRTtjcr
- 96q8Rcj0CnCTA06rPc8ZXeH+n2ao0m1S3HB63g6e6qJ65ma7uJvoISluPSyJn7HYjKvA==
-X-Received: by 2002:a05:600c:3e11:b0:4bd:c5d1:e11f with SMTP id
- 5b1f17b1804b1-4bdcf8ed148mr373988975e9.34.1798562084720; 
- Tue, 29 Dec 2026 08:34:44 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
- (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
+ d=1e100.net; s=20260707; t=1798562221; x=1799167021;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=MMMdgqkFzyeHrDOu0zxH6Qptvtd5S1EYDhGi4ByUQoo=;
+ b=hy26ZhgALj8cFyWvwJKpkDzfe76F5UiUZ3To3VdqZO6W6Kud7PWHxKPfzlPGHNE6h3
+ O0PGdnzJuSm8yQJuACk/Dg2Y3m62gsQIGTROruIffqZR4PnsZwmLTSAp/E5aXuqnI8YT
+ Me96yMTHKCipuxy6+57gyM+9DLwAiforabTW9Q60B+06CY+0EnEVpdoAPzr6vY82AjnS
+ VEng78Dd+axBxfXMiCq7UET0WjEEy+G9PnvFIZUfvdmxhvfpY5cjyMvdT0fhKn/2Rk8Z
+ ObCZkXRrTcsDL6SE8jr2B3mFxL+jpm8DckLxVAcdghaAd1cDzKegS4TNHd08CTXzd0MX
+ ygaQ==
+X-Gm-Message-State: AB4q+uEZPrYIOQegT8G6wA0BOFpDqtv6W535Qi6zDmx+7L7qqWklpt5m
+ HSDL2uYoLpcBfmWk+y+H0t33GJzrJqzWp0+UPOFHn9oAsTe0u0P7aS7C
+X-Gm-Gg: AZFdTZfuGSUAnKtqO5Fl3hJinqpuWwDa2DirIvs55NCxkJejOZybJdz6Fm12Qi+LxQr
+ 7ZcNhsnGd7Xb8FquWcN0wKLpd76JMMJapXFm6m4SWDkC+ArcD23eEXTSHGMJjIZX7/R48/ZATZF
+ 8RdFzKA5Nxg/2XYhQPMGkYMTtz7+c6iwEtKeB3Aq6fKeJqhOGoiDBQfHMHps/TGV6prvjUD/nj9
+ 9Kj4J88ZyqcZRHkhU2MlRCJvg44qhHGl0mFiVTpUP+UWZ4yv8jsFODln2T/Nks9+cllA3UUAnlp
+ a+mQbuz8lN+4iC2mhj64m/0v4XEVhopmuUJ7G0Tt10MJI68nxgFoMSxC0lglEod2MdW3v30Gi5o
+ 8PYEe9tUhbeBIBLePbZqe4afvDGFmgC8wfRWCn/1gZISgrvDCvCQaH4qRhzWxMckInWy0BvJCfi
+ XDWVwGJyxqe/cGxwMMOt4JmNVd36TXrXCDez2cISfNm3lCnYPNW0i3IQWDabVtuFp1vZOuLADMj
+ oxp5IpeTEUhZBX183aATwo/uow4oBUZl8NoWP/ByOWK610OH1zDp4tsJJvjGg9r32+3i8Q93vSX
+ 1DaBulILRiWgsNpfF0OYM85XAt9pWDvcgu8T+Uwplw1et3Z2W+aYraBKHIMvVisqJyAVAjlZWlG
+ u0DT4rTgKqwtx9u4DLR8YmmjKb7F0f9RDSqu4cXIqzmaJDK6truWZWMoGbLv7MjwD8hTPd28YCC
+ 8+dJmBHPPztwFnlmUuUAs=
+X-Received: by 2002:a17:903:9cc:b0:2f7:3e9b:c618 with SMTP id
+ d9443c01a7336-2f77237aea9mr228605675ad.14.1798562221197; 
+ Tue, 29 Dec 2026 08:37:01 -0800 (PST)
+Received: from prim-reaper ([2405:201:4014:50a5:7421:b53f:4be7:fcb6])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.43
+ d9443c01a7336-2f58a52c7ebsm212571785ad.73.2026.12.29.08.36.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 08:34:44 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/6] drm/panel: simple: Support hw state readout
-Date: Tue, 29 Dec 2026 17:34:12 +0100
-Message-ID: <20261229163429.400131-6-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
-References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
+ Tue, 29 Dec 2026 08:37:00 -0800 (PST)
+From: Tegan Jain <teganjain527@gmail.com>
+To: andy@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: dri-devel@lists.freedesktop.org, linux-staging@lists.linux.dev,
+ linux-fbdev@vger.kernel.org, Tegan Jain <teganjain527@gmail.com>
+Subject: [PATCH v2] staging: fbtft: fb_ra8875: fix newlines in dev_err()
+ messages
+Date: Tue, 29 Dec 2026 22:06:30 +0530
+Message-ID: <20261229163630.17610-1-teganjain527@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -91,46 +84,61 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Take over a panel left enabled by the bootloader without turning it
-off. Take the runtime PM reference that prepare would have taken, so
-that the supply of the panel stays on until it is unprepared.
+Fix two missing backslashes and one missing newline in dev_err() messages.
+Reduce an extra exclamation point in one of the messages.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Signed-off-by: Tegan Jain <teganjain527@gmail.com>
 ---
+Changes in v2:
+ - End sentences with a full stop.
+ - Drop one of two exclamation marks in an error message.
 
- drivers/gpu/drm/panel/panel-simple.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+v1: https://lore.kernel.org/linux-staging/20261223195533.698589-1-teganjain527@gmail.com/
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 4455de340c34..368d8c30360b 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -406,11 +406,17 @@ static enum drm_panel_orientation panel_simple_get_orientation(struct drm_panel
- 	return p->orientation;
- }
+ drivers/staging/fbtft/fb_ra8875.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
+index 0ab1de6647d0..341d7a164ae5 100644
+--- a/drivers/staging/fbtft/fb_ra8875.c
++++ b/drivers/staging/fbtft/fb_ra8875.c
+@@ -143,7 +143,7 @@ static int init_display(struct fbtft_par *par)
+ 		write_reg(par, 0x1E, 0x00);
+ 		write_reg(par, 0x1F, 0x01);
+ 	} else {
+-		dev_err(par->info->device, "display size is not supported!!");
++		dev_err(par->info->device, "display size is not supported!\n");
+ 		return -1;
+ 	}
  
-+static int panel_simple_atomic_sro_enable_resources(struct drm_panel *panel)
-+{
-+	return pm_runtime_resume_and_get(panel->dev);
-+}
-+
- static const struct drm_panel_funcs panel_simple_funcs = {
- 	.disable = panel_simple_disable,
- 	.unprepare = panel_simple_unprepare,
- 	.prepare = panel_simple_prepare,
- 	.enable = panel_simple_enable,
-+	.atomic_sro_enable_resources = panel_simple_atomic_sro_enable_resources,
- 	.get_modes = panel_simple_get_modes,
- 	.get_orientation = panel_simple_get_orientation,
- };
+@@ -204,7 +204,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 	ret = par->fbtftops.write(par, par->buf, 2);
+ 	if (ret < 0) {
+ 		va_end(args);
+-		dev_err(par->info->device, "write() failed and returned %dn",
++		dev_err(par->info->device, "write() failed and returned %d\n",
+ 			ret);
+ 		return;
+ 	}
+@@ -223,7 +223,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 		if (ret < 0) {
+ 			va_end(args);
+ 			dev_err(par->info->device,
+-				"write() failed and returned %dn", ret);
++				"write() failed and returned %d\n", ret);
+ 			return;
+ 		}
+ 	}
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.43.0
+2.98.0
 
