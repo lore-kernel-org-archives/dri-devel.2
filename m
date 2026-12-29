@@ -2,94 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB83606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:11:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903CA606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=acc5N9Vm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKoFV+C0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 217E810E93C;
-	Tue, 29 Dec 2026 11:11:41 +0000 (UTC)
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com
- [209.85.167.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CFECF10E93C
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 11:11:34 +0000 (UTC)
-Received: by mail-lf1-f54.google.com with SMTP id
- 2adb3069b0e04-5c5ad0c9ce1so4466688e87.2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 03:11:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798542693; cv=none;
- d=google.com; s=arc-20260327;
- b=GEwxnZckwfeo7hKyPTtDbfXkspMGRy0bE1R+NQhsEF+nrBMDiqOxrhnDo3BCJjxdzG
- M3c9WIR0/X2bQyvqCKkNiZqye/Vj4u2TLXbkQffGA0AxQhUk8pe9Qff9Kl5BVs3RXJFh
- SyJxN/L0pe30zEE9vcj4OtJAlilm3JhnHTpI44k6cnALvBvDsHbFEhIGWL9Dz80kPope
- 9VNVGxAKWMY+swv7rMXPRe5zq1mOEgf8LJcwPbThT5eXGf8z1XJROkqg4FI+1cSs0mQy
- bSdPOEUJuv+t41RfmYY1A0Vv6zCA1MyB+b7VZGdWL2uVuk1QTUhsI3EYtEhlIfux9qEK
- zckw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=hsWQiwTAnc+aMtES17Buw048zd18uvX8QiqSNjNyyAU=;
- fh=bWzrIqHGk28JpB5w/CCkMyEQXUBkJ+vFTNO6iS3ouDM=;
- b=gQt6GdSDtDVFmWEZoY4O8i8LrsOz0YZ3D1xkRXyX7huJh3eRHWwSychFXaTJn6se8B
- EBde3F7dTsT3o+Se1u6RJDsSDl9+ZPdJ57Fqyr4W+rlyN0znZEKsdLXqFP6by/sy2bff
- W9bjF7E2+hEiy+FsSZ5KsxUkrjeA0e70YscgMR4IInxM48DxTrouGrePu0aHWsafEQXy
- 0vRmkYtKerJrk6WkdTatLtxUptBFrXI2il1FE2/5aTLtQvh3B55/wZhXDhsvizYQ+KhE
- hP/8C3VjZFVLSbifQlYWYGIR89e9pZGORQovtey4/w7d4MYji+3iBLRyVdk/o3KY5U0n
- hqzw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798542693; x=1799147493; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=hsWQiwTAnc+aMtES17Buw048zd18uvX8QiqSNjNyyAU=;
- b=acc5N9Vmf0kBSJKr4cqDgkRkmWxkEle6Y8bMtsyCzfz1N/i17OLhQd7OanWEN4CQga
- dHyyuOyblw0owtIlzJt/r1Q6PpxjJdR30ANbrHzwWDCwzftRlCpUJ6Ns8V2mJTBwK26E
- mm1h35rlZ8VJlV3/sfe7+RtuZiniYNGjOdJXz0NM60jmFdy7+v133qGPlSfd8+fy7oQW
- BL4dGIsmen9VVtJL1cU1wm7SYznCBmx6vHhjX89s6B4oqG+FWsgejRYtl8Y8iiitkGQV
- xas5s0WxwLfCos0TQDTBXQuT06EPiATPD58Wnep5aEgpOahX1+I3ffcthKIVr+KX79UL
- o7lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798542693; x=1799147493;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=hsWQiwTAnc+aMtES17Buw048zd18uvX8QiqSNjNyyAU=;
- b=TOm/iq3pU/04JG5HAH1+UFx9JXYjIEq/0lpwMUkJQtAIKNpxwOMF/BoeXdGPLoDSSn
- rOwhd+qICLhCRrhsR/e0hrQ1UPcWA5Xg2XejpmyCM5p3Njx1cwdomwi+gI99BGeoSXGh
- pe/Wa4LFdwUgcxjCFkgj4mZiBmz9SpFDkJ1LEw0HT1CCDY2Z7nFm/L6vW4GuzNmuN/lz
- UJy2oZL15vqCSLAzXaPAQhRMlgsSmLTDtMVGglfkV9QQ7jsRwsbxY141mGC0GYe4OBNW
- F1nRagQfMpB3BNxZG1UicTr4V1VAPU2wWDkHy/b1TtygdwpFKYv30hndYbv/yzMFaEcQ
- KfJQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErH7qWQQgE8g/FvdwcFe1+LEY3kKi+ojoA9b6oeMmH1I8IBkhncdtKKlnZ/Kx59bxgAGzXwRZquTK7o=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHx7ZPvt3MxKcphQxLCwfsM6Df9fcEbLeVUPYhjJrKdcKXlJqPH
- Ect3RQiVbkKULDwohU+6WaiYuRdFOfKAvEwKDbL4eQcmDWrQP+GLZAN89NmLk+9ahQBaFmlnvgQ
- Bu1/w4RfZQ0UzzFNrjjOsjAFjuul736c=
-X-Gm-Gg: AZFdTZdcI8ySAu+4EKJl0bbV2X8EczqrqhsnrDXgZDzBRvC2FTiRnxJbGJRM68HdC8D
- s7wawXPtE5O5WNWpK2L45vvYGL01LmQjwb8XdgcH50pZUI/E/1sJyfZFAtJjbiDUjpg0NhDDLed
- zN5gtN6/1hkAt7seE+juiaqCSV8ayQi27+avEWulMds1JXoVba79PENlKi9ADI3s2cLdH70HNkX
- e/j5l9TTakIwHgrUwAZWL+IPDIO2xXLmULKrG4B39kkcN7pkxHoR4yzhELKQSLJ1QBYeg7tWENz
- XiuYVwGDGJe9bC2U5qBvdsTTssz78+nY4bUO6DzlgkhtQHxipMQdeUbe67qUw0CyXQgKLPrCTrK
- 0yHW4OqS2bzshVESUPAXZ5KmBHCEQOkVLEFDZLAt3wGy39tUlpiQ8/c0cNwGTUuscno759xPGiN
- WXC5O48v6mxzbSYH9ga9RNjEIDUJ6V9hID78numKTG+E2EnHcl7rGyAHMWS4wv9blQSpkihol+0
- 1lH2CyMMq9sCQY0YZi4TcQ=
-X-Received: by 2002:a05:6512:2356:b0:5c5:c370:a456 with SMTP id
- 2adb3069b0e04-5c5c370a4e8mr4367093e87.46.1798542692659; Tue, 29 Dec 2026
- 03:11:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0048610E423;
+	Tue, 29 Dec 2026 11:37:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE38F10EE20
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 11:37:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id D63D1600F7;
+ Tue, 29 Dec 2026 11:37:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298701F000D9;
+ Tue, 29 Dec 2026 11:37:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798544257;
+ bh=cxTGGq4Ul2cJArAV9jZYApqr2824v46b0lSxv69zD0w=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=kKoFV+C0/S48NcX9lWsURuISN95x8UhMVjNjWL8qijq1IAFn6ximSrcah/9zclTU5
+ oMM3tSTklI6Y8MT/zBZIvGKxCOtBDlOm0XBaNx1qy9mPSIZgtbK9qWv5dpdw4qpemy
+ Atx7JJ10GDVueG72ri4AYTZjL2kd/6d/87J2SZbplUcLVERUopg/NjObybtcO/nxFj
+ 3L+i7mXNSz9HYWr5g7CqSEDzpH6lA14LyVV7a7IvLWmHWHomIMQAA2369uzyyKNV3E
+ BbAxYU+gcHoexIRKUUGtdcwxjaW599QLktZ3K0c24KiyJj4z/rnRIP1zCUuZN8wRjQ
+ 7+YN5FtFwMIxA==
+Date: Tue, 29 Dec 2026 11:37:35 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Matt Fleming <matt@readmodwrite.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Marco Elver <elver@google.com>, Alexander Potapenko <glider@google.com>, 
+ Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+ Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>,
+ Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
+ Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
+ Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>,
+ linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
+ dri-devel@lists.freedesktop.org, kernel-team@cloudflare.com
+Subject: Re: [PATCH v5 05/10] mm/slub: use stack_depot_fetch_into() for owner
+ tracking
+Message-ID: <azObWr8sUOGGmieJ@kernel.org>
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
+ <20261207133807.3175503-6-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
- <2026122914-styling-yelp-798d@gregkh>
-In-Reply-To: <2026122914-styling-yelp-798d@gregkh>
-From: Yash Dodia <yashdodia.work@gmail.com>
-Date: Tue, 29 Dec 2026 16:41:21 +0530
-X-Gm-Features: Aa3M54oWM1vQaH_IaDkuXWGlf08P4C8MDY5Mv7RKLsOE225pljRPIJKw3AlotWA
-Message-ID: <CAMB3tSn5J_7PAS+59S6aJiyb_Tt3FJ9ik4oNGFdTuAT6kGJxTg@mail.gmail.com>
-Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: andy@kernel.org, linux-fbdev@vger.kernel.org, 
- linux-staging@lists.linux.dev, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207133807.3175503-6-matt@readmodwrite.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,19 +68,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andy and Greg,
+On Mon, Dec 07, 2026 at 01:38:02PM +0000, Matt Fleming wrote:
+> From: Caleb Kan <ckan@cloudflare.com>
+> 
+> SLUB owner tracking stores allocation and free stacks as persistent stack
+> depot handles. Compressed frames must be decompressed before use, so
+> __kmem_obj_info() and the alloc_traces and free_traces debugfs files
+> cannot use stack_depot_fetch().
+> 
+> Use stack_depot_fetch_into() with TRACK_ADDRS_COUNT-sized local arrays.
+> This matches the save-side limit. Keep the existing KS_ADDRS_COUNT copy
+> limit and debugfs formatting unchanged. Continue
+> to copy or print no frames when the fetch returns zero.
+> 
+> Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+> [mfleming: reworded for compressed frames]
+> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+> ---
 
-Thanks for review. I found this while reading the code, there was no
-hardware failure. I rechecked the loop. The extra value is read into
-val, but it is not used because the loop ends on index check. So this
-change is not needed. Please drop the patch. Sorry for the noise.
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Thanks,
-Yash
+-- 
+Cheers,
+Harry / Hyeonggon
