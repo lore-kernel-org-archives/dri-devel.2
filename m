@@ -2,93 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2FF606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8FE606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qHrDcrVi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxYMvWc+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44D0110F4C9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98F2B10F4C8;
 	Tue, 29 Dec 2026 10:23:30 +0000 (UTC)
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com
- [209.85.217.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 08BF710EAA0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 23:24:54 +0000 (UTC)
-Received: by mail-vs1-f50.google.com with SMTP id
- ada2fe7eead31-7df93b15ae4so307784137.2
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 15:24:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798500293; cv=none;
- d=google.com; s=arc-20260327;
- b=nxH00K/3gCrcgWoWMC6nk0gd2k4ji4o3BSFMwfyAJN7dw8d0MhRheJXJhp2yde61nN
- 1KaPeaY4ihfyjZXhKAWIOfMNvvPcdpXZ6YDAXgnFM77W8tx/pLUxGtJttoz7KevsEW3C
- JptxR97unwwN8eKJ9RxMjh0J8m8sKTmm1NDmSnzAwcRXNJpMBjBKaNuLbbRyT2rduwP4
- Gp7pRIJyeJsYfScLt67MhT/Qvh//YCq4WfVG8sjX3G4hb4xCM4RIxRW7VD2kbEndZa0x
- 04MC+nM+XvPWX7IHibRmpE3G6R89ov98dYNBy3JHSaO6fYMvojVVEtc+ggIToVyMisv8
- pQBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=q+4Xo8+uhU7IY+IzyyIcnHs38kYkT2rTg8V5HckJYZk=;
- fh=Ohiy+tBLom4rplGOqtYtxbE1rkFONjsGZqNlbkXRwX8=;
- b=buv3+aLxkGiVv7cKcpOc6Kff5AcickryrViMo1fnP84/cxvNt8wUObscNhQR35Fgw3
- FSA0sq8jtAGLyD0LBftnFzLjgjPA4R+r+BsLlQ0W6Ju9GhcXW2QxTVCGomxlFqDCsp2S
- HOA2HUpcg/uDTz+KmcgGxYxULwhaQSRx5VbCmD4tDrG8sBxg/u9LVHDFcX6OuPGjcBzH
- YsP+xYbFcioBFg9rm8EvDXySzsDGNjpVDqJYp7gBfCkfahOFHZUX1GUPsnoX3R2bFHHJ
- YJRx2WDs1FzlzyPZDZMxOIxMXDBg72JkS2+YDXBmd7eAxtw/9jLMTOvuLRfoi7v9dmh3
- Xicg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com
+ [209.85.167.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2169210E4C4
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 06:12:34 +0000 (UTC)
+Received: by mail-oi1-f170.google.com with SMTP id
+ 5614622812f47-585e6c7357fso2406417b6e.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:12:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798500293; x=1799105093; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=q+4Xo8+uhU7IY+IzyyIcnHs38kYkT2rTg8V5HckJYZk=;
- b=qHrDcrVimU13YqyZ2lzwKGPgHuXoBNnG5ZRrwv7+B8zqLjWMNlA1E6rWnw0Cb33NmG
- rqAdjXw3mty41LiJcOwzk50g5Zr0umbQ8mKRdXnkSnaIVI/AKdLRXzP/w2G+IPsWyX/L
- bRWFba6/ihR1OXqymkEdq0eLs8MKPOxgV4nVAGCQgLaW7Wsddo8SWYj5w5LtOnxGvux4
- ZsgoHQ60xFAyepkho6IbSJn8hRSz1SGIjl9fUujhiRIYZ+gYSU4bK9DVuisewhsnlu6C
- uP+Vmb/W61K1uKmMKUzJ2CIoQfUpAV7lv/DYseDLKwiQZgU38f//I4KIJOPdGE4AMrgo
- uO+Q==
+ d=gmail.com; s=20260707; t=1798524753; x=1799129553; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=zo8BQ1LnXNA7gr/a8NkGQmQAhLKcnN6qtJk+HFTVf9E=;
+ b=jxYMvWc+Q9Jfb0pWV7Tj/kS6ghSNMXRR8kc8KWpEgIfiVkWrCvSX5RpOk0lwCk1DyO
+ h6gbmudQk94LR9iRcd2Ut6VccNYQDwL2zjd3udCSu8yZQE20yXOdfqm1XLFPTBbnk0tC
+ Ta5kyWVs36bez7bDniysx1/AA107rF8C/No9Rct4RWLIK74PM8AdZxVkv2iM/PFd3Ml1
+ UnC3FGlbRMoUDWcuKW0L5v9a9WF4452gMpQRmasLoUkg7uOzqnProMtv6ZTOhgMEzace
+ 8ApmTn5qzrzaXAVNjr2W2OutFidGNQYFpPwrC0M7q2qDpw0gkZfcyNBwrcdhcu/nD7Wq
+ WGlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798500293; x=1799105093;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=q+4Xo8+uhU7IY+IzyyIcnHs38kYkT2rTg8V5HckJYZk=;
- b=q8K9L+wW+UN5lBblT/C5fu3401MDhn4ueZ58rU3EgLuXsl5sZZ8PesGdekqrKrYAFS
- ITctnY2NNTKHo5oJvrIHd9+VTVWc4t+6BMU1TRYjbbTVlb0jC4C9Ga+xx6pLqyfh8bZ7
- BhrTiNqkOWOPip8tU/IZ95pKw7mz4NBZ5nOj4NSpXBcym107r/Yyf9581Bj5ipZE/0oa
- RrG3uaSxV9WvIyuKQYEBR21hBS60D/N6OFj66fZahV9J66Zv6s+WgA9HqlzrfHEjBGaM
- EOBMn7lEtkTDTANqtRMAj1ho7g3GjdcbsIKBmYCJCyNNx3oJFhqwJxysxu9ANsvtBGUA
- OdqA==
-X-Gm-Message-State: AB4q+uGy+4QP+ZGu1QCTouv+sSaOXC+PnNrKxDPPTWMGTFv+bfW2JZYe
- FS8GTkq1aZrXx8TKMrKqjRGeAe3rlmMR+833CUw9sfYROvwoulCthAFGmI3LMasdh0es7opvVB4
- LBay/olpDsvAhePIOSTtJa/HlohDELPo=
-X-Gm-Gg: AZFdTZelQUwyPjidUe0aixiAKizHymelDeJK3F1yJrnqsWsS+AplTw+2kbzBkgcx3mZ
- 6vKguo2MPt0Q4xW8vdhPq8T1lHXhQB2wSJ3vX9vBt9F0MKOQVXE7AsxNeKNRikM6AB9zDKfSGiW
- apDvatRSsjJb95QNNFAr9OVThrSfmv3UzEUf9Ea9unhAyn/FVtWLYiB7Xcdzsf3zE5W6v7By5Dc
- zfACxn5+/VFs50lBbqFM+lyYxfdte6oCJWo5PnbzA9tfCqzUzi1cJcNaz2WioBKWlALxb/vMIY4
- yPwg/EJqorMfesAXEtHpAQCL210xh06RwEROFlzqZV+vw8otyq1rtffVjTaMcajeoTm0BOCUIjA
- NmVXjlZJx3io08Z7LgK07jz0g9dkaDt50HQKRY7DujGqoeqK/Z7oUvjFX7ouFmvLj1kCB7ElEQL
- DXk/3rsWLQSkBhMaOGa6ZX3NEdDPv6UVQlV+hxemMx/nU7rgCT7li9LA==
-X-Received: by 2002:a05:6102:3f0c:b0:7cc:a3a4:2a04 with SMTP id
- ada2fe7eead31-7ddbfe5c9f8mr5096041137.3.1798500292585; Mon, 28 Dec 2026
- 15:24:52 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798524753; x=1799129553;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=zo8BQ1LnXNA7gr/a8NkGQmQAhLKcnN6qtJk+HFTVf9E=;
+ b=zZfsXrjn9ZvYqqKDdO3bnaSupba7DA+exHzyhm0O+c9HtkCUiU9X5g2fQT1OG/og7P
+ xEFEp7/MlhCMZS9QqUnDq1dsYggx/1FBZaGx1dmkUQQq8bJGW+TlTtFf2TScQnIPtucA
+ VY635Ph2P4V8U45N8HcjbCVf+LJIwZ9DUYBy3Vrh4zvPND5KhvOlFa19odLPEtFEtF5t
+ rsq/NfgRhsHm8Bb5Q+me8aipVWfxdQq3x6fBnngKNaUvcLJXgnDbiJpyx6wEz/eWGcJ0
+ ONbC7dq/oOUD4KSyRqoid1EOAs/Do1ltjaNLgJqVyPxLOSOq9raP4BnBcpWBasuSfIRE
+ GTNA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH0hTIs9iqIVM0lCqWc+c+UNdn12psUx0giamRSwQ4uw/VAxrgDYj1yR/aqdmFUEHzG/nDe1qWxyn4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFidAbn1f5iBwJAHXbU2Ft7GEwFT+sUbMtUe/sZGg1PExI3YSX1
+ c6bAAEEX5o/wsp0PYgvSHPVHBJ7njVaqqcuGGjxnrTjeQmNUrin13Hfs
+X-Gm-Gg: AZFdTZc+TRXlB+TQ1LlFgHi4cKxVXvuhMj5Y6imrSn11s5vVTEntZ9fQRmNIy46CdLb
+ CmlJsuEZYtJwOz5zJJAtYAK8lYXA3nV1mE+EmEtiTx6KTkau5MVSDv+OWTzZMm/NqirmVJXyI9R
+ cZ+5jZ54+OPkLLFLvkUQ88KavMne/k5PkoG15+x4wHr6RS97PAsGMYrE7kktaktOFuwQhSHzb5e
+ Dj6uwpjsplDaQ78iVffv1LXQ/R6YTYumBkERml6pkGWuAa3lvLd/mA9yT2PSuuYvZ+9gFteMeXr
+ Q6xOOgrVNAjgI6Ub73fZ5I54iKLmvYRtgRIQXKtHzaqTEXjuz1bZnEOS1WfF/2QZQrDuMQ1Br6S
+ ushTH1271oZQrxyLBjdlzngTvI4NYv2apdX8eve1Q0b0E77xjExieF6yWpZSVcCJMqnhm82OKAm
+ fl9FbJPkmFbn5j4ugcJtuWFBNwgS2HFtncAc4onaM1gaC7PQXyv36AAKJvS9gi/5rHggE99D/Fb
+ Pco+lWMV+yjbOCOw9UPfAE4ZM6O12zZRnPzCuTEUP8iOQo0wBj3IaUsbtTnYlK0alSryVpAYDDT
+ fv0AwZtAJYCvqnFfrl1EeXaJOaM77vaIAp6qAZ1EJWyS8nkrw9kAgzLdf2rdFJzaASZQlU66ema
+ T2rL6tfPr8IL9T1l/VAypO0Cl6TjyuOOfpgcugB7cMkc1F1GNsGKxb21r1YaezUhxM9drOJbTfl
+ G8rQcYeUvCI3fI
+X-Received: by 2002:a05:6808:4705:b0:57d:108f:2461 with SMTP id
+ 5614622812f47-5899ddc554bmr19790744b6e.30.1798524753331; 
+ Mon, 28 Dec 2026 22:12:33 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818
+ (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+ by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-58565cad355sm20861218b6e.5.2026.12.28.22.12.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 22:12:32 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>, Le Ma <le.ma@amd.com>,
+ Tim Huang <tim.huang@amd.com>, "Jesse.zhang@amd.com" <Jesse.zhang@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, Mangesh Gadre <Mangesh.Gadre@amd.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 2/4] drm/amdgpu: Fix the cleanup of the XGMI sysfs files on
+ errors
+Date: Tue, 29 Dec 2026 06:11:48 +0000
+Message-ID: <20261229061219.3917775-8-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229061219.3917775-6-oss.patchbox@gmail.com>
+References: <20261229061219.3917775-6-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
- <20261228224747.1196706-2-zack.rusin@broadcom.com>
-In-Reply-To: <20261228224747.1196706-2-zack.rusin@broadcom.com>
-From: Martin Minkus <martin.minkus@gmail.com>
-Date: Mon, 28 Dec 2026 15:24:16 -0800
-X-Gm-Features: Aa3M54r6yzQj5AbLBwcWm7ha5REAh63Qss8fidsItM_THubOvJnUhZjNHFWlmVM
-Message-ID: <CAE4EYqPkRpjei0XBQcBdRnevFBpUKOwcDTNXuZKveNq2wVu1ZA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] drm/vmwgfx: Reset the device on probe if it is still
- configured
-To: Zack Rusin <zack.rusin@broadcom.com>
-Cc: dri-devel@lists.freedesktop.org, bcm-kernel-feedback-list@broadcom.com, 
- linux-kernel@vger.kernel.org, Martin Minkus <martin.minkus@sonic.com>, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -101,73 +98,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Zack,
+amdgpu_xgmi_sysfs_add_dev_info() does not remove xgmi_device_id when
+creating xgmi_physical_id fails. When the last link fails, it removes a
+link with the PCI name of the device instead of "xgmi_hive_info". The
+probe ignores the error and nothing cleans up, so these entries stay even
+after the driver is unbound.
 
-Tested with an unpatched old kernel (AlmaLinux 10.3, 6.12) and this
-patch only in the next kernel (7.4.0). The old screen target table page
-stays intact. Without the patch it is overwritten. Details are in my
-reply to patch 3.
+Remove the right entries.
 
-The page was filled with the test pattern before vmwgfx was loaded, so
-for that page the result also covers the time between pci_set_master()
-and the reset, which the review bot asked about.
+Fixes: b1fa8c89556e ("drm/amdgpu: Add sysfs entries  for xgmi hive v2.")
+Fixes: cd956e753128 ("drm/amdgpu:Expose physical id of device in XGMI hive")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Tested-by: Martin Minkus <martin.minkus@sonic.com>
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
+index 45e31b3daf06..a8cec5a22fb6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
+@@ -540,6 +540,7 @@ static int amdgpu_xgmi_sysfs_add_dev_info(struct amdgpu_device *adev,
+ 	ret = device_create_file(adev->dev, &dev_attr_xgmi_physical_id);
+ 	if (ret) {
+ 		dev_err(adev->dev, "XGMI: Failed to create device file xgmi_physical_id\n");
++		device_remove_file(adev->dev, &dev_attr_xgmi_device_id);
+ 		return ret;
+ 	}
+ 
+@@ -587,7 +588,8 @@ static int amdgpu_xgmi_sysfs_add_dev_info(struct amdgpu_device *adev,
+ 
+ 
+ remove_link:
+-	sysfs_remove_link(&adev->dev->kobj, adev_to_drm(adev)->unique);
++	if (hive->kobj.parent != &adev->dev->kobj)
++		sysfs_remove_link(&adev->dev->kobj, "xgmi_hive_info");
+ 
+ remove_file:
+ 	device_remove_file(adev->dev, &dev_attr_xgmi_device_id);
+-- 
+2.56.1
 
-Thanks,
-Martin
-
-
-On Mon, 28 Dec 2026 at 14:47, Zack Rusin <zack.rusin@broadcom.com> wrote:
->
-> kexec doesn't reset the SVGA device, so the next kernel's vmwgfx finds
-> it still using the previous kernel's object tables, in memory that the
-> new kernel now owns. Setting up new object tables can make the device
-> write cached resources back through the old ones, and unhiding the
-> display while the old screen target table is still defined makes it
-> reset that table, which overwrites a page of the new kernel's memory.
->
-> If the device is still configured at probe, write 0 to
-> SVGA_REG_CONFIG_DONE first, which makes it drop its object tables and
-> guest-backed objects.
->
-> Fixes: 3530bdc35e99 ("drm/vmwgfx: Add MOB management")
-> Reported-by: Martin Minkus <martin.minkus@sonic.com>
-> Closes: https://lore.kernel.org/r/20261222222511.3490860-1-martin.minkus@gmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-> ---
->  drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-> index 0f101aedb49a..78fa6a59a24d 100644
-> --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-> +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-> @@ -995,6 +995,15 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
->                 goto out_err0;
->         }
->
-> +       /*
-> +        * After a kexec the device can still use the previous kernel's object
-> +        * tables, which are in memory that now belongs to this kernel. Clear
-> +        * CONFIG_DONE before changing display visibility so the device drops
-> +        * them.
-> +        */
-> +       if (vmw_read(dev_priv, SVGA_REG_CONFIG_DONE))
-> +               vmw_write(dev_priv, SVGA_REG_CONFIG_DONE, 0);
-> +
->         dev_priv->tdev = ttm_object_device_init(&vmw_prime_dmabuf_ops);
->
->         if (unlikely(dev_priv->tdev == NULL)) {
-> --
-> 2.53.0
->
