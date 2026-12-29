@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2985E606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F7B606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUOoxEsZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT+r+FHP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8657110F906;
-	Tue, 29 Dec 2026 20:52:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4B9C10F91F;
+	Tue, 29 Dec 2026 20:59:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C739410F8FD
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 25E1410F91B
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 20:59:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 97C8440968;
- Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68F031F000DA;
- Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D08A4401C1;
+ Tue, 29 Dec 2026 20:59:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19DD1F000D9;
+ Tue, 29 Dec 2026 20:59:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798577510;
- bh=b+6HsjfdPar+T+/nTtzYPczvtPIpxhjiOgMORwlmFPs=;
+ s=k20260515; t=1798577959;
+ bh=0BGbBUL7vewzVuk8JQleuWiK3ecANpKIDf02+HemYJw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=lUOoxEsZY++oo19TbuMfMJHrInnD0T5FiqHPzbSbiFY4NxObN096QsdwQ3UhQhemq
- oRBOiuai1AtocUkfMleyesxRAhsgro/Ei6wdLGxYp185AzCnZmfqQtflY9nY21iPWK
- cQWfNRU9kj3a133ZN+iKcAiJDYzBsZBHLFoYNPZV0P3dUva7MF/NMHzwdfnKT3S+Ku
- rHIuESmR8lYKzcfowtXOah4JJJ77/+Oxw3hUbZ5hxgEkqcfOnxhy9qmAd2WJdcZ2lm
- KPPJ86p4sxW5MGvxzry1Q56sRW/D5Hi8ESzQRen/ix38SLm8RToEMbsya0BQRvFkdG
- 3poZ0zeFwTZbA==
-Message-ID: <sashiko-outbox-292083@kernel.org>
+ b=NT+r+FHPbuOezabDONs9acd6BbgxOWwJilHGAxM1awSJp0iq3SB85GYdusR++NpHC
+ Y7eh+93UCpgUXAKeXBrVVqvA4PApN4OZZaY8biwAy+Q4O0Q7l42KgAZOOe4MXDYBCD
+ TjY52XbHQfyN+2wjXExoGP54D1G5dYVe68ExwCzwp4qAquVSGjkyBGGvAkG44ijYAc
+ FtpCdP7g7x0EgZeREQ2RtDAZRPeCsPa3/uEp8VxLxeZyenlEuHQzi7Z9cKFzsa378U
+ hwcyYOyXMHxLecb3uJMBSOUAVGfjbgSjP6AzEUnDlOK3TBnOW9vcgiGUE9q2sSuhDI
+ meovJii7o2SYw==
+Message-ID: <sashiko-outbox-292086@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/6] drm/nouveau/kms: cache the DP encoder after it
- has been attached
+Subject: Re: [PATCH v2 6/6] drm/nouveau/dp: restart an active link when the
+ sink reasserts HPD
 To: "David R. Hedges" <linuxdev844@thelittleman.net>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-nouveau-dp-relink-v2-5-7dd29fe01bb8@thelittleman.net>
+In-Reply-To: <20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net>
 References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
- <20261229-nouveau-dp-relink-v2-5-7dd29fe01bb8@thelittleman.net>
+ <20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 20:51:49 +0000
+Date: Tue, 29 Dec 2026 20:59:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,70 +60,175 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/nouveau: nv50_sor_create() caches dp_encoder before error
-  returns
-- [Medium] drm/nouveau: GSP-RM DP MST link loss is never restarted by
-  relink path
+- [Medium] drm/nouveau: spurious eDP link restarts on HPD plug/unplug
+  events
+- [Medium] drm/nouveau: relink resets inherited CRTC state without
+  mode_blob
+- [Medium] drm/nouveau: nouveau_display_fini() leaves stale hpd_pending
+  bits on suspend
+- [Low] drm/nouveau: relink throttle jiffies wrap, S3 pause, and counter
 --
 
-commit a83981fa56a9a400bb0617d6e38c366156d7cd76
+commit 4e999857d0e7fd92673679e105e3c98bb14cdcbb
 Author: David R. Hedges <linuxdev844@thelittleman.net>
 
-drm/nouveau/kms: cache the DP encoder after it has been attached
+drm/nouveau/dp: restart an active link when the sink reasserts HPD
 
-This commit moves the caching of nv_connector->dp_encoder out of
-nouveau_connector_create() and into nv50_sor_create() and
-nv50_pior_create() so that it is set after the encoder is attached to
-the connector.
+When a plug or unplug HPD event leaves a DisplayPort connector connected
+while driving an active CRTC, this commit restarts the link with a full
+modeset and rate-limits repeated restarts per connector.
 
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
-
-> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
-uveau/dispnv50/disp.c
-> index 1983cc922fb1e..a957d8fdc5d28 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-> @@ -1980,6 +1980,7 @@ nv50_sor_create(struct nouveau_encoder *nv_encoder)
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/=
+nouveau/nouveau_display.c
+> index ae4f1dfe6380b..0b99c8b4de19f 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_display.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+> @@ -418,16 +418,44 @@ nouveau_display_hpd_resume(struct nouveau_drm *drm)
+>  	schedule_work(&drm->hpd_work);
+>  }
 > =20
->  	if (dcbe->type =3D=3D DCB_OUTPUT_DP) {
->  		mutex_init(&nv_encoder->dp.hpd_irq_lock);
-> +		nv_connector->dp_encoder =3D nv_encoder;
+> +/* A sink that responds to link training by dropping HPD would otherwise=
+ have
+> + * its link restarted for ever.  Stop after a few restarts that each cam=
+e soon
+> + * after the one before, until things have been quiet for a while.
+> + */
+> +#define NOUVEAU_RELINK_MAX	5
+> +#define NOUVEAU_RELINK_QUIET	(10 * HZ)
+> +
+> +static bool
+> +nouveau_display_relink_allowed(struct drm_connector *connector)
+> +{
+> +	struct nouveau_connector *nv_connector =3D nouveau_connector(connector);
+> +	unsigned long now =3D jiffies;
+> +
+> +	if (time_after(now, nv_connector->relink.last + NOUVEAU_RELINK_QUIET))
+> +		nv_connector->relink.count =3D 0;
+> +	nv_connector->relink.last =3D now;
+> +
+> +	if (nv_connector->relink.count++ < NOUVEAU_RELINK_MAX)
+> +		return true;
+> +
+> +	if (nv_connector->relink.count =3D=3D NOUVEAU_RELINK_MAX + 1)
+> +		NV_WARN(nouveau_drm(connector->dev),
+> +			"%s: link restarted %d times in quick succession, giving up\n",
+> +			connector->name, NOUVEAU_RELINK_MAX);
+> +	return false;
+> +}
+
+[Severity: Low]
+Can jiffies keep relink suppressed after an S3 suspend?
+
+jiffies stops while the system is suspended, so if a connector hit
+NOUVEAU_RELINK_MAX shortly before S3, time_after() stays false even after
+hours asleep.  Each suppressed attempt also overwrites relink.last with
+now, leaving the sink dark until another 10-second awake quiet window
+elapses.
+
+On 32-bit kernels, unsigned long jiffies also wraps after LONG_MAX ticks
+(~24.85 days at HZ=3D1000), so a quiet period in the 25-49 day window
+silently suppresses the next restart too.  In addition, relink.count++
+increments without saturating on suppressed calls.  Using a 64-bit
+boottime timestamp such as ktime_get_coarse_boottime() and saturating
+relink.count would avoid all three issues.
+
+[ ... ]
+
+> @@ -436,28 +464,37 @@ nouveau_display_relink(struct drm_connector *connec=
+tor)
+[ ... ]
+> -	if (crtc->state->active) {
+> -		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
+> -			    connector->base.id, connector->name);
+> -		ret =3D drm_atomic_helper_reset_crtc(crtc, &ctx);
+> +	if (!crtc->state->active)
+> +		goto out;
 > =20
->  		if (disp->disp->object.oclass < GF110_DISP) {
->  			/* HW has no support for address-only
+> -		/* The sink may now advertise less than the mode needs.  Mark
+> -		 * the link bad while holding the connection mutex, as
+> -		 * drm_connector_set_link_status_property() would, so that it's
+> -		 * done before any hotplug event goes out.
+> -		 */
+> -		if (ret =3D=3D -EINVAL) {
+> -			connector->state->link_status =3D DRM_LINK_STATUS_BAD;
+> -			link_bad =3D true;
+> -		}
+> +	if (!counted) {
+> +		if (!nouveau_display_relink_allowed(connector))
+> +			goto out;
+> +		counted =3D true;
+> +	}
+> +
+> +	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
+> +		    connector->base.id, connector->name);
+> +	ret =3D drm_atomic_helper_reset_crtc(crtc, &ctx);
 
 [Severity: Medium]
-Can setting nv_connector->dp_encoder before the error returns in
-nv50_sor_create() expose a partially initialized encoder?
+Can drm_atomic_helper_reset_crtc() be called on an inherited firmware CRTC
+state with mode_blob NULL and mode zeroed?
 
-If nv50_mstm_new() fails, nv_encoder->dp.mstm stays non-NULL with an
-uninitialized mgr.base, and nv50_display_create() logs a warning and
-continues.  On the first modeset, nouveau_connector_atomic_check() then
-reaches drm_atomic_get_private_obj_state() and dereferences NULL obj->funcs.
+nv50_display_read_hw_or_state() marks firmware-active DP outputs with
+active and enable set and conn->state->{crtc,best_encoder} populated, but
+leaves mode_blob NULL and mode all-zero.  Before this patch,
+nouveau_display_relink() was only reached through nouveau_dp_link_check(),
+which requires outp->dp.lt.nr !=3D 0 from a real modeset; now a DP plug or
+unplug before the first driver modeset reaches it directly.
 
-On pre-GF110, returning -EINVAL when nvkm_i2c_aux_find() fails also leaves
-nv_connector->dp_encoder pointing at a failed encoder with a NULL i2c
-adapter.  Assigning nv_connector->dp_encoder after all error checks in
-nv50_sor_create() succeed would avoid both cases.
+Under default atomic KMS, drm_atomic_crtc_check() then hits
+WARN_ON(new_crtc_state->enable && !new_crtc_state->mode_blob) and returns
+-EINVAL, causing nouveau_display_relink() to set DRM_LINK_STATUS_BAD.
+With nouveau.atomic=3D0 on NV50+, drm_atomic_crtc_check() skips that check
+and nv50_head_atomic_check_mode() divides by zero at
+blankus /=3D mode->crtc_clock.
+
+Checking !crtc->state->mode_blob (or !crtc->state->mode.clock) alongside
+!crtc->state->active would avoid resetting uninitialized firmware state.
+
+[ ... ]
+
+> @@ -523,6 +560,14 @@ nouveau_display_hpd_work(struct work_struct *work)
+>  			    !!(bits & NVIF_CONN_EVENT_V0_UNPLUG),
+>  			    !!(bits & NVIF_CONN_EVENT_V0_IRQ));
+> =20
+> +		/* If a DP sink dropped HPD while we were driving it, it may have
+> +		 * reset its end of the link whatever its link status says, and
+> +		 * userspace won't modeset again if nothing else has changed.
+> +		 */
+> +		if (nv_connector->dp_encoder &&
+> +		    (bits & (NVIF_CONN_EVENT_V0_PLUG | NVIF_CONN_EVENT_V0_UNPLUG)))
+> +			modeset =3D true;
 
 [Severity: Medium]
-Can a lost DP MST link on GSP-RM ever be restarted once dp_encoder is set?
+Should DRM_MODE_CONNECTOR_eDP be excluded from setting modeset here?
 
-When an active MST link reports link loss via IRQ_HPD on GSP-RM,
-nouveau_dp_link_check_locked() skips in-place retraining and sets
-*modeset =3D true, expecting nouveau_display_hpd_work() to relink it.
-However, relink is only scheduled when status is connector_status_connected.
+nv50_sor_create() sets dp_encoder on eDP connectors, and
+nouveau_connector_create() subscribes them to PLUG and UNPLUG events.
+Because eDP panels toggle HPD during normal panel power sequencing and
+nouveau_dp_detect() unconditionally returns NOUVEAU_DP_SST once an eDP
+panel is connected, any power-sequencing HPD pulse while the CRTC is
+active triggers a spurious CRTC, eDP link, and backlight reset,
+potentially feeding back up to NOUVEAU_RELINK_MAX times before giving up.
 
-For an active MST topology, nouveau_connector_ddc_detect() returns NULL for
-NOUVEAU_DP_MST, so the root connector always probes as disconnected.  Even
-if nouveau_display_relink() were called on it, connector->state->crtc is
-NULL because active CRTCs are attached to the child nv50_mstc connectors.
+[Severity: Medium]
+Can stale pre-suspend PLUG/UNPLUG bits in nv_connector->hpd_pending
+trigger an extra link restart on resume?
 
-As a result, DP MST link loss on GSP-RM leaves downstream displays blank
-until a manual replug or user-triggered modeset.
+During system suspend, nouveau_display_suspend() runs
+drm_atomic_helper_suspend() while conn->hpd and conn->irq are still
+enabled, and nouveau_display_fini() then cancels drm->hpd_work without
+clearing nv_connector->hpd_pending.  When nouveau_display_hpd_resume()
+later sets drm->hpd_pending =3D ~0 after drm_atomic_helper_resume() has
+already trained the link, nouveau_display_hpd_work() reads any latched
+pre-suspend bits and runs an unnecessary second CRTC reset, causing an
+extra flicker and consuming a NOUVEAU_RELINK_MAX slot.
+
+Clearing drm->hpd_pending and each connector's nv_connector->hpd_pending
+under drm->hpd_lock in nouveau_display_fini() after
+cancel_work_sync(&drm->hpd_work) would prevent pre-suspend events from
+leaking into resume.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-nouveau-dp=
--relink-v2-0-7dd29fe01bb8@thelittleman.net?part=3D5
+-relink-v2-0-7dd29fe01bb8@thelittleman.net?part=3D6
