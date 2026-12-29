@@ -2,161 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADE4606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9A5606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BC0C4sgT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bckQXHAE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A383A10E6C4;
-	Tue, 29 Dec 2026 09:01:34 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 311C910E4B4;
- Tue, 29 Dec 2026 09:01:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798534888; x=1830070888;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=js5U7MCtZttj3PImE4davg0HIyJ1uXyA6CV/ngJAcHw=;
- b=BC0C4sgTkTD9Pk8Caf/p1R8sglUYEhx+nkuh/26Cqb5fL23C8+SvZQkb
- oHn5PHsyRKkvFCQQL/02ibu6SZamUX/9SLzIcTpmMaLWC0IhPHQjwREge
- 5+oCXOyVcgiFBqTaG0jwhiZ3Wzvjpbnz6bmCEVgc+FxPsSbsmXZgNhoXI
- Q8h3fns93m01TjDsOlKMi2RUpM7vOhocQPOgJQa43PiX1Rx4YHW//byRc
- 16Te8eYby2TDbKY7u1E585ABrKKcXxV8d7F92T9Njxv3bzFD/fW0HMT0g
- 0AffUe+8LZz94Igd86wLbimL7TxxF2BGwe4JnimSMGn4JGRwYX4SOzNh0 A==;
-X-CSE-ConnectionGUID: zPyh3U/IQNSg9/9t1KlYHA==
-X-CSE-MsgGUID: mCIQDyR6SxufPHb2JEfuLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7603974"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7603974"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 01:01:20 -0800
-X-CSE-ConnectionGUID: LPP0+o6nTvClU0rKlDldGw==
-X-CSE-MsgGUID: jd2+RolpS9mr+b4mAyKBnQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20710361"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 01:01:21 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 01:01:20 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 29 Dec 2026 01:01:20 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.19)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 01:01:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BHS5kJZz847zI8eFUy3V49VoeG2GQeezkdLRhwXsqDyApdUy0PsoBceNo/i2YsRj0ANl2ViiEBB5Bv6mPEKpaL2ubWbWAn2YaJEoswtssG/CxTTmS3zhr9JSYwojcDkjGPUVgaOpMyBfpJh2FydLRwVO3/ildPbfUgiKjndccNmYLiQ0AC49XsCYGKR4gXriGxoVQHmxetaYI8f29sDevUJw2AUpcZoefixrtWfXtSZoReo3gY+wKKbELucs2jRV9hvj31Kxo431CBgo6yUSvy275DrYLQ9GFbzrS0oxzCkGLYiavVViRLmtKn1BC6rmWO6Ta+57kduB7Sc9qH9m4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=js5U7MCtZttj3PImE4davg0HIyJ1uXyA6CV/ngJAcHw=;
- b=O75t2DTGSGcvNuLnN2uC8g0dBdoMM/JadZvnbRmITdW8N9cJFICZzBCYOPlelyubvgMb6WwSMWcCPg1w8vpicNE2eaJiSSxZKemJNUI0YTsR5XS+C9XRGp+vFfJGBev4oaSGp6PPYiaDf5FerN8uA+MqLCU8/GUy6Kt7g/8we3qvTQq+t7CS7wLb6BcqiQqCPzNXoobfHWQ89hKt8wMkN+LbMpzZf9xeiTNmKcUndxxL9JKO4DcCq1TopjTyW7YhLADzh8qS5Z8vd1AZI0BxtRf/yHBiDv0BTVY6eNn05qFcZ6F0HXRKAfwWECXAD5QlhYiGGUfC4mCV/R6xjUbzLQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from SA2PR11MB5036.namprd11.prod.outlook.com (2603:10b6:806:114::24)
- by PH8PR11MB6973.namprd11.prod.outlook.com (2603:10b6:510:226::21)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Tue, 29 Dec
- 2026 09:01:10 +0000
-Received: from SA2PR11MB5036.namprd11.prod.outlook.com
- ([fe80::1597:1a41:96a5:2b93]) by SA2PR11MB5036.namprd11.prod.outlook.com
- ([fe80::1597:1a41:96a5:2b93%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 09:01:10 +0000
-From: "Murthy, Arun R" <arun.r.murthy@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
- "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Subject: RE: [PATCH v8 18/19] drm/i915/dp: Enable the DP symbol TG
-Thread-Topic: [PATCH v8 18/19] drm/i915/dp: Enable the DP symbol TG
-Thread-Index: AQHdk4WPiMaPj9b+50G1StWWqqJJwrdr8k2AgAfMHyA=
-Date: Tue, 29 Dec 2026 09:01:10 +0000
-Message-ID: <SA2PR11MB50360048D1C73B73F1B76400BA21A@SA2PR11MB5036.namprd11.prod.outlook.com>
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
- <20261224-vlk-64036-dp-symbol-tg-v8-18-c193173c6215@intel.com>
- <sashiko-outbox-287165@kernel.org>
-In-Reply-To: <sashiko-outbox-287165@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA2PR11MB5036:EE_|PH8PR11MB6973:EE_
-x-ms-office365-filtering-correlation-id: 98a597fd-4c16-4fdf-7913-08df658a4876
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|4143699003|6133799003|38070700021|22082099003|18002099003|261022105027099003|261021121427099003|261022075727099003|261028144727099003|261102123227099003|261009223027099003|261009221227099003|261026121527099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info: ZIfoKPpRgrHH4fYYWbYNaYdKo2ohO+7V6S4P4iX+4nPZO2e+CUlFWp5reI/awCzK360sEKSCpdTwTYy2n62ViqgyKU8png68eYr3bZBWm0rvaET7vKNqC4lt83sk16U4I2t8b4CqvdyDnOmZruPouvHdNVzzeWiab6zDthQRgZOah82BIusVb4GCAmVX/DaSQhAghNqb5czw6IHM4lqaqGgkmYm51Mhcw2kcUKxHFDrkPGTt7iiqKElIdev7R8phfFTjVDBMA0l9aTb4rYaQEbGbqKS0Z2PAYiJqxR9f6kZQ7DUbEtjyij4XhJGIL36jrf/3Ifdvlar98UmfdxuXMEVliIWuFU5RXEczXxC42rKxwilvDMKqL3kR1r37jvsHjbdjD8ThudQgFihNylQmeb5xQwfrKgn5WZcxcNtU5SN4V6qDFYwbKScLtTHx1ae9qqIxyZOAhlPeJqcu3PurCzuQw6i0c1R5/NYcB2uF0kAN18lupe8fqxC/XGnpvkSqvISpSfbBToMxOQlWPdxLL1G9ZK3MLDMDrloftG0ZtIgtxXsQQJAHC6QkDQorji4uOOO9dL0X7msbStKWpwdGcgffisixAWeq66eQWP/hB8WL8waW1nsfp6+Uct6QDE2Sh808o07HQMGLSsHRmvyU1ldfLSOLtiqTk4/0tw84BCc=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA2PR11MB5036.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(6133799003)(38070700021)(22082099003)(18002099003)(261022105027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009221227099003)(261026121527099003)(261026140227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UjdORDdVZXNKQ0lZRVBaeGwvUXRzNXFoUmYzNXpFemlWM1A1c3ZaTUtGNkMw?=
- =?utf-8?B?MUpxSWxIODV4TnErZDBEc2pQUFNpcndqaUVXVmdrZFg3eW9xSUJlRFVCRVNU?=
- =?utf-8?B?aVQwaTVzUTdKR2tzMHN3YnZ3ZFZrTExCOTlOS1BPWEc0YmJxTzlMSGhqR0Vl?=
- =?utf-8?B?dWhuWWFpTW8vanlWY0dnK25xOVA1VmtYQ2E2SWIwMVFab1BYUVR4ZWRGZjhX?=
- =?utf-8?B?cDdPTmExYU9FV2lqaGxaT1hCZkpwT3o5SmVZRjhzVzlsY2RQTFUwdnkvVE8y?=
- =?utf-8?B?c2NydHNvcFhHWWR0d3FBNUdxeXB6YXBOR0FyQit4NVFXUG9TaU1KYWdvSm1C?=
- =?utf-8?B?QTdpZGVmZFhyUjRPWFZkOXVHeUFvbFBpVTJSN1BObi9LeUpUc21YV0ZvelAr?=
- =?utf-8?B?Rll4Y2JGYXJpZ3Nhdm5ZeUlBQ0cyZ21xOTRualR4WU1yMzJCTGNVKzFuSGlL?=
- =?utf-8?B?L2drYy9FdlF6SjlrOFlyeHNscGdKMHI3c1h2TGZyUFZpS3BwUWZDdEd2MjBN?=
- =?utf-8?B?cVZmYkVPZHY0VHZuWTU5cXprbVJROE41N0VnU09haXdiQlhvc0piR1l2cGx3?=
- =?utf-8?B?eEZaMXhhblg2VG5UZW40eDdaanBpc1QveHFSV0F3YUNLVUNQYTlySWtmR2R3?=
- =?utf-8?B?VTBzUk45b1ZHUzZ4K0lDSm1vbWFqMTdiWG0vUGMyQ05pMnN2Y3FJeTZ5QmMw?=
- =?utf-8?B?NmIwbFFHZUR1ckphUXBMTjBDZ0NiZ0ZYcFpNZkw3OHV5ZnpVd2Z6NExtcTZ0?=
- =?utf-8?B?N0dRdjlkVHlLaTErOS9lM0dXZCs0aDV0QTJIRENNdHc2WWJsV1hIUDZiK2ZV?=
- =?utf-8?B?aXdURlJFQ2FOc0M0Nm0vZzJZbHoydWF2WnVSdW5ycUFrcXJIRXZZT2xmbnRO?=
- =?utf-8?B?R3JHZGY3OWxMbEJ3ME4wTFJjMEZBNTQ2RHRkNCt1Qk9OaDA2UGtDcStKVGNB?=
- =?utf-8?B?emhXUys3UWxrUlo5elJxMDRyeWxLN1NMUk93ckJxQkROL29vSHZrMi9hYTFR?=
- =?utf-8?B?UU55VFZUMkhic2dmZE5DVmo2VFd0YTMvcFdPaENxbHFaVXRSV2ZyNkl5RGM4?=
- =?utf-8?B?WG9jSUZZVFNqTWl6MjlsNHpXWHFSUjBxb1JqcXN6Q1A1OUwwTEpwbVJJcDdv?=
- =?utf-8?B?NHZ3N3VhMmJreHJaOU5pRGExT1FnaDR0dlF5bk45eGh3ZmRib2l6UEdTU0Ny?=
- =?utf-8?B?UnF4Q1BITVBDUDRnNGRlOXIxQ0lMYVp0TFc0cEZFaUcyWU9kWGpUNG1aYjlk?=
- =?utf-8?B?YlhmSUswb3d6WGprMXloVkREY3l3bDk2UVEzTjFCandJVEhaeUE3U2dUeGpk?=
- =?utf-8?B?SnVsSDl5UUVySlNGQjRNc2hpL09CdmFyOUhNQ00wVXN5U2IrbHN3VXUrblFu?=
- =?utf-8?B?bWZ4Wk5LM2RnL0xFc3V0TkFKd1lOMjBWVExxbkJwekZiZXRoQWY0aGZDK0NV?=
- =?utf-8?B?MTZka0QybTdKcGNDU1NsYVdmSURaTEFHTFdPS09XTUIvRkZNOVZNNUVjdWNa?=
- =?utf-8?B?WjdVc3Z1ZFRQVC9SR0hodzJ1V1J2ZUYyWWRTUmNwRHYvcGRQR0NFbmdkZENn?=
- =?utf-8?B?T1hFVjRtdFgzOHd1MGtmQVBBUStGejd3bnJkUmE2NEVYVG1oNW01eStaZVlH?=
- =?utf-8?B?RGtPbnlObUhBTlp3MndzWCtIaGRCWDRWWmdPRUowOE9pYkcvdDFPQW1kNHNp?=
- =?utf-8?B?QVdLdXlEM1k1eFlCMmJudzZwQnA2aVoxSEJmaVpRbEtmM2ZLbyt1M0xXbjNs?=
- =?utf-8?B?Tm1zVFA2UENkUVlMV2VyOHVTcnNmQXU5cnF3dU1jZWxxMGJ3RkJhTkh4SFYw?=
- =?utf-8?B?eGZTYkhwQnd1RWkwVEhnK0xYRmE1Y1FTOGw3aHYxYzI5eUtJYTBFVnkwSkcv?=
- =?utf-8?B?U3A3Vk4rWXNZMW5wTFlOdGNydFJKdFVoQ0Vob0dmTm9WaWoyMUozeTNLR3cr?=
- =?utf-8?B?SndoSnpObEJWcVhpTmVlV20zUGhCZHBYNWtDZmNjQmJUaHc5YkpPa3pnQy9M?=
- =?utf-8?B?RlJXUXFnaXlrN1Y1ejBpa0lBYTdvdjdRWFdzc1pJQ2Q0YnVLWmh6eFBpRXJQ?=
- =?utf-8?B?KzFDRmNPUFllK05rVGJOWkd2a0JoeEFyNW9yd213bXVvTFRRU1J0VnVtQ01V?=
- =?utf-8?B?RWE3cTU5ejFxSVAxSTRqTTRQSGorcUoxUFowU0JQN3AzN1piaFlqNG5jOElG?=
- =?utf-8?B?eFl0QlN4cDJ6UmFlZnc5NzR2aTlkRnFqWFZTamdtRFVZNU8rMGgvZmUrRkUz?=
- =?utf-8?B?V0JiMXp3dnNmSTZlNFdpZ0d1cmxOTDVNNWtCVjdwTXJqK0NzdHM5MUFnUUdO?=
- =?utf-8?B?K0txaGliekVRNmtQQnB4SVo5aDBHb3RRTk9vbHNRUHBkbWhhTTBzUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4ABB010E0AB;
+	Tue, 29 Dec 2026 09:02:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEB2310E0AB
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:02:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1DB24605D9;
+ Tue, 29 Dec 2026 09:02:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900A31F000D9;
+ Tue, 29 Dec 2026 09:02:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798534931;
+ bh=X++zcUsucR8DRsUliwIoiMI9DDijxE8E4k/a+yiSrBc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=bckQXHAEa5WQ7dkvRFuuMloPjUo/fQeL/2ihc4gA/6ioemKtQwoEWkzLOEL56rkoB
+ 7312+c1gDHofHO8bz0ewcANs3jrSz0NrobxsPf92dsjGSrKjUAhlU0tPvmVQmNXl8Z
+ 5dRM07cscbhuuogqwp2/nI77jXzvbfBFzfRzZh5dvba5yFfZvNXNgdkyrn+Z1SWt8t
+ 92VVQhc40QR/qCP6TOqnA8Hx4H2uEUbCEcHCRbd6iMOf0aztKsLBzUQc0zI88BNfds
+ G0aN5zKDu04Tl+8dwI6b+36+fzNA1rOdanZWAJLhFCsjlqhIm15nUDEoxnYJa02Vqw
+ ITOvrc+gyx1IA==
+Message-ID: <sashiko-outbox-291303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/virtio: don't use freed virtqueues after a
+ failed resume
+To: "Wahid Khan" <wahidzk0091@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261229084509.2891465-1-wahidzk0091@gmail.com>
+References: <20261229080949.2868013-1-wahidzk0091@gmail.com>
+ <20261229084509.2891465-1-wahidzk0091@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: GGNFr1Pfp+CofFJtXgUKq6uijiKeaPfMtcVqr83x23NWHGX1XUtKkqgwTYeHif8mQlJ8pnymAafsyl8lqMzSBSFeMOo+mxmL1/nQ9EzCX1ABeXnMH/gKf9RLqI+s95aZ0Kp6mBoxaJIwRYPK/9ojocJEDhdPLf9jKvVa4M/USxIR1yoC6n5HdNzWjsrtB/D8ZAgU2WSVlcdp45UHftOC1HE4fLWSaEL15ZZABhwj+qkiWMHk3PwrNtnhn6GAl3t5V53v5w5Zijx2x6VJsJN+w2FTaCvCq1Erv1dXG4D2t0Co6Qc8g7G1okXBghy0Fd6oJfqhBC441ajAKj3Mr18VGg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA2PR11MB5036.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 98a597fd-4c16-4fdf-7913-08df658a4876
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 09:01:10.5265 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Q877jcCkBZLE8w33VBCUdsWoJfK7pKR8QPR6c2VK+/4A/TvCclB9lmo/klqRFDUJrxd7B4hTZXU3oOQ0HzAJtg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6973
-X-OriginatorOrg: intel.com
+Date: Tue, 29 Dec 2026 09:02:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,138 +52,412 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IHNhc2hpa28tYm90QGtlcm5l
-bC5vcmcgPHNhc2hpa28tYm90QGtlcm5lbC5vcmc+DQo+IFNlbnQ6IFRodXJzZGF5LCBEZWNlbWJl
-ciAyNCwgMjAyNiAzOjI0IFBNDQo+IFRvOiBNdXJ0aHksIEFydW4gUiA8YXJ1bi5yLm11cnRoeUBp
-bnRlbC5jb20+OyBpbnRlbC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOw0KPiBpbnRlbC14ZUBs
-aXN0cy5mcmVlZGVza3RvcC5vcmc7IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmcNCj4g
-U3ViamVjdDogUmU6IFtQQVRDSCB2OCAxOC8xOV0gZHJtL2k5MTUvZHA6IEVuYWJsZSB0aGUgRFAg
-c3ltYm9sIFRHDQo+IA0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtv
-IEFJIHJldmlldyBmb3VuZCA1IHBvdGVudGlhbCBpc3N1ZXMgdG8NCj4gY29uc2lkZXI6DQo+IC0g
-W0hpZ2hdIGRybS9pOTE1L2RwOiBOVUxMIGRlcmVmIGluIGludGVsX2RwX3N0cmVhbV9saW5rX3Jl
-cXVpcmVkKCkgb24NCj4gICBNU1QgdHVubmVsDQo+IC0gW01lZGl1bV0gZHJtL2k5MTUvZHA6IGRh
-dGEgcmFjZSBvbiBkcF9zeW1ib2xfdGcgZGF0YV9tL24gaW4NCj4gICBjb21taXRfdGFpbCB2cyBj
-aGVjaw0KPiAtIFtNZWRpdW1dIGRybS9pOTE1L2RwOiBpbnRlbF9kcF9tb2RlX3ZhbGlkX2Zvcm1h
-dCgpIG9ubHkgY2hlY2tzIFVIQlINCj4gICBzeW1ib2wgVEcgcmF0ZQ0KPiAtIFtMb3ddIGRybS9p
-OTE1L2RwOiBtaXNzaW5nIEJQUCBzdGVwLWRvd24gZm9yIFVIQlIgZURQIERTQyBpbiBzeW1ib2wg
-VEcNCj4gICBjaGVjaw0KPiAtIFtMb3ddIGRybS9pOTE1L2RwOiBtaXNzaW5nIFVIQlIgcmF0ZSBm
-aWx0ZXIgZm9yIGVEUCBNU08gdHJpZ2dlcnMNCj4gICBzeW1ib2wgVEcgV0FSTg0KPiAtLQ0KPiAN
-Cj4gY29tbWl0IDMzYWM1ZmEzZjU3OWExY2I3OGU3ZWYwYWQxOWUzMzgzYTAyNWFmNjkNCj4gQXV0
-aG9yOiBBcnVuIFIgTXVydGh5IDxhcnVuLnIubXVydGh5QGludGVsLmNvbT4NCj4gDQo+IGRybS9p
-OTE1L2RwOiBFbmFibGUgdGhlIERQIHN5bWJvbCBURw0KPiANCj4gVGhpcyBjb21taXQgZW5hYmxl
-cyB0aGUgRGlzcGxheVBvcnQgc3ltYm9sLWJhc2VkIHRpbWluZyBnZW5lcmF0b3IgZm9yIDhiLzEw
-Yg0KPiBNU1QgYW5kIDEyOGIvMTMyYiBTU1QvTVNUIHN0cmVhbXMgb24gcGxhdGZvcm1zIHRoYXQg
-c3VwcG9ydCBpdA0KPiAoRElTUExBWV9WRVIgPj0gMzUpLg0KPiANCj4gPiBkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9kcC5jDQo+ID4gYi9kcml2ZXJzL2dw
-dS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwLmMNCj4gPiBpbmRleCA3YWZkMzMwM2I5OTIyLi4w
-ZWFhMTAyNjdlYzNhIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3Bs
-YXkvaW50ZWxfZHAuYw0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50
-ZWxfZHAuYw0KPiA+IEBAIC0xMzA3LDE1ICsxMzA3LDEzIEBAIGJvb2wgaW50ZWxfZHBfaGFzX2Rz
-Yyhjb25zdCBzdHJ1Y3QNCj4gaW50ZWxfY29ubmVjdG9yICpjb25uZWN0b3IpDQo+ID4gIAlyZXR1
-cm4gdHJ1ZTsNCj4gPiAgfQ0KPiA+DQo+ID4gLS8qDQo+ID4gLSAqIFRoZSBzeW1ib2wgYmFzZWQg
-dGltaW5nIGdlbmVyYXRvciBpcyB0byBiZSB1c2VkIGZvciA4Yi8xMGIgTVNUIGFuZA0KPiA+IDEy
-OGIvMTMyYg0KPiA+IC0gKiBTU1QvTVNULCBidXQgb25seSBvbmNlIGFsbCB0aGUgcGllY2VzIG5l
-ZWRlZCBmb3IgdGhhdCBhcmUgaW4NCj4gPiBwbGFjZSwgd2hpY2ggaXMNCj4gPiAtICogZG9uZSBi
-eSBhIGxhdGVyIHBhdGNoLg0KPiA+IC0gKi8NCj4gPiArLyogVGhlIHN5bWJvbCBiYXNlZCB0aW1p
-bmcgZ2VuZXJhdG9yIGlzIHVzZWQgZm9yIDhiLzEwYiBNU1QgYW5kDQo+ID4gKzEyOGIvMTMyYiBT
-U1QvTVNUICovDQo+ID4gIGJvb2wgaW50ZWxfZHBfdXNlX3N5bWJvbF90Zyhjb25zdCBzdHJ1Y3Qg
-aW50ZWxfY29ubmVjdG9yICpjb25uZWN0b3IsDQo+ID4gIAkJCSAgICBib29sIGlzX21zdCwgYm9v
-bCBpc191aGJyKQ0KPiA+ICB7DQo+ID4gLQlyZXR1cm4gZmFsc2U7DQo+ID4gKwlzdHJ1Y3QgaW50
-ZWxfZGlzcGxheSAqZGlzcGxheSA9IHRvX2ludGVsX2Rpc3BsYXkoY29ubmVjdG9yKTsNCj4gPiAr
-DQo+ID4gKwlyZXR1cm4gSEFTX0RQX1NZTUJPTF9URyhkaXNwbGF5KSAmJiAoaXNfbXN0IHx8IGlz
-X3VoYnIpOw0KPiA+ICB9DQo+IA0KPiBbU2V2ZXJpdHk6IEhpZ2hdDQo+IENhbiBlbmFibGluZyBp
-bnRlbF9kcF91c2Vfc3ltYm9sX3RnKCkgZm9yIE1TVCB0cmlnZ2VyIGEgTlVMTCBwb2ludGVyDQo+
-IGRlcmVmZXJlbmNlIGluIGludGVsX2RwX3N0cmVhbV9saW5rX3JlcXVpcmVkKCkgZHVyaW5nIERQ
-IHR1bm5lbCBkZXRlY3Rpb24/DQo+IA0KPiBXaGVuIGFuIE1TVCBwaXBlIGlzIGFjdGl2ZSwgYWxs
-b2NhdGVfaW5pdGlhbF90dW5uZWxfYndfZm9yX3BpcGVzKCkgY2FsbHMNCj4gaW50ZWxfZHBfY29u
-ZmlnX3JlcXVpcmVkX3JhdGUoKSB3aXRoIHRoZSByb290IFNTVCBjb25uZWN0b3IgKGludGVsX2Rw
-LQ0KPiA+YXR0YWNoZWRfY29ubmVjdG9yKSwgd2hvc2UgY29ubmVjdG9yLT5tc3QuZHAgaXMgTlVM
-TC4NCj4gaW50ZWxfZHBfY29uZmlnX3JlcXVpcmVkX3JhdGUoKSB0aGVuIHBhc3NlcyBpc19tc3Qg
-PSB0cnVlIHdpdGggdGhhdCBjb25uZWN0b3INCj4gdG8gaW50ZWxfZHBfc3RyZWFtX2xpbmtfcmVx
-dWlyZWQoKToNCj4gDQo+IGRyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYzpp
-bnRlbF9kcF9zdHJlYW1fbGlua19yZXF1aXJlZCgpIHsNCj4gICAgIC4uLg0KPiAJc3RydWN0IGlu
-dGVsX2RwICppbnRlbF9kcCA9IGlzX21zdCA/IGNvbm5lY3Rvci0+bXN0LmRwIDoNCj4gCQkJCQkg
-ICAgIGludGVsX2F0dGFjaGVkX2RwKGNvbm5lY3Rvcik7DQo+ICAgICAuLi4NCj4gfQ0KPiANCj4g
-Tm93IHRoYXQgaW50ZWxfZHBfdXNlX3N5bWJvbF90ZygpIHJldHVybnMgdHJ1ZSBmb3IgTVNULA0K
-PiBpbnRlbF9kcF9zdHJlYW1fbGlua19yZXF1aXJlZCgpIHBhc3NlcyBOVUxMIHRvDQo+IGludGVs
-X2RwX3N5bWJvbF90Z19id19wYXJhbXMoKSAtPiBpbnRlbF9kcF9zeW1ib2xfdGdfc3NjX2FsbG93
-ZWQoKSwNCj4gY3Jhc2hpbmcgb24gdGhlIE5VTEwgZGVyZWZlcmVuY2UuDQo+IA0KPiBVc2luZyBp
-bnRlbF9hdHRhY2hlZF9kcChjb25uZWN0b3IpIGRpcmVjdGx5IGluDQo+IGludGVsX2RwX3N0cmVh
-bV9saW5rX3JlcXVpcmVkKCkgd291bGQgaGFuZGxlIGJvdGggU1NUIGFuZCBNU1QgY29ubmVjdG9y
-cy4NCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBJcyB0aGVyZSBhIGRhdGEgcmFjZSBvbiBk
-cF9zeW1ib2xfdGcuZGF0YV9tIGFuZCBkYXRhX24gYmV0d2Vlbg0KPiBpbnRlbF9hdG9taWNfY29t
-bWl0X3RhaWwoKSBhbmQgYSBjb25jdXJyZW50IGludGVsX2F0b21pY19jaGVjaygpPw0KPiANCj4g
-T24gYSBub24tYmxvY2tpbmcgVHlwZS1DIG1vZGVzZXQsIGNvbW1pdCAxIHB1Ymxpc2hlcyBjcnRj
-LT5zdGF0ZSBhbmQgZHJvcHMNCj4gY3J0Yy0+bXV0ZXggYmVmb3JlIGludGVsX2F0b21pY19jb21t
-aXRfdGFpbCgpIHJ1bnMuICBDb21taXQgMSB0aGVuIHVwZGF0ZXMNCj4gaW50ZWxfZHBsbCBhbmQg
-ZHBfc3ltYm9sX3RnLmRhdGFfbS9uIGluIHBsYWNlIHdpdGhvdXQgbG9ja2luZyB3aGlsZSBjb21t
-aXQgMg0KPiBpcyBjaGVja2luZyBhZ2FpbnN0IHRoZSBzYW1lIHN0YXRlIGFzIG9sZF9jcnRjX3N0
-YXRlOg0KPiANCj4gQ1BVMCAoY29tbWl0IDEpICAgICAgICAgICAgICAgICAgICBDUFUxIChjb21t
-aXQgMikNCj4gaW50ZWxfYXRvbWljX3N3YXBfc3RhdGUoKQ0KPiAgIHB1Ymxpc2ggY3J0Yy0+c3Rh
-dGUNCj4gICB1bmxvY2sgY3J0Yy0+bXV0ZXgNCj4gaW50ZWxfYXRvbWljX2NvbW1pdF90YWlsKCkN
-Cj4gICAuLi4NCj4gICBpY2xfc2V0X2FjdGl2ZV9wb3J0X2RwbGwoKQ0KPiAgICAgY3J0Y19zdGF0
-ZS0+aW50ZWxfZHBsbCA9IC4uLg0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IGludGVsX2F0b21pY19jaGVjaygpDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICBpbnRlbF9jcnRjX2R1cGxpY2F0ZV9zdGF0ZSgpDQo+ICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICB4ZTNwbHBkX2NvbXB1dGVfdGNfcGh5X2RwbGxzKCkNCj4gICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVhZHMgb2xkX2NydGNfc3RhdGUtPmlu
-dGVsX2RwbGwNCj4gICAgIGludGVsX2RwX3N5bWJvbF90Z19zZWxlY3RfbW4oKQ0KPiAgICAgICB0
-Zy0+ZGF0YV9tWzAuLjFdID0gLi4uDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICBpbnRlbF9waXBlX2NvbmZpZ19jb21wYXJlKCkNCj4gICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgcmVhZHMgZHBfc3ltYm9sX3RnLmRhdGFfbS9uIDwtLSByYWNlDQo+
-ICAgICAgIHRnLT5kYXRhX25bMC4uMV0gPSAuLi4NCj4gDQo+IEZvciBub24tbW9kZXNldCBDUlRD
-cywgaW50ZWxfZW5jb2RlcnNfdXBkYXRlX3ByZXBhcmUoKSBzaW1pbGFybHkgY29waWVzIGludG8N
-Cj4gbmV3X2NydGNfc3RhdGUtPmRwX3N5bWJvbF90Zy5kYXRhX20vbiBpbiBpbnRlbF9hdG9taWNf
-Y29tbWl0X3RhaWwoKQ0KPiB3aXRob3V0IGNydGMtPm11dGV4Lg0KPiANCk5vdCBpbnRyb2R1Y2Vk
-IHdpdGggdGhpcyBjaGFuZ2UsIHByZS1leGlzdGluZyBhbmQgdG8gYmUgdGFrZW4gb3V0IG9mIHRo
-ZSBzZXJpZXMuDQoNCj4gQ29tbWl0IDIgY2FuIGNvcHkgdG9ybiB2YWx1ZXMgaW4gaW50ZWxfY3J0
-Y19kdXBsaWNhdGVfc3RhdGUoKSBvciBzZWUgdGhlIG5ldw0KPiBpbnRlbF9kcGxsIHdpdGggc3Rh
-bGUgZGF0YV9tL24gaW4gaW50ZWxfcGlwZV9jb25maWdfY29tcGFyZSgpLCBjYXVzaW5nIGENCj4g
-c3B1cmlvdXMgZmFzdHNldCBtaXNtYXRjaCB0aGF0IGZhaWxzIGEgbm9uLW1vZGVzZXQgY29tbWl0
-IHdpdGggLUVJTlZBTCBvcg0KPiBmb3JjZXMgYW4gdW5uZWNlc3NhcnkgZnVsbCBtb2Rlc2V0Lg0K
-PiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENvdWxkIGludGVsX2RwX21vZGVfdmFsaWRfZm9y
-bWF0KCkgc3B1cmlvdXNseSBwcnVuZSB2YWxpZCB1bmNvbXByZXNzZWQgU1NUDQo+IG1vZGVzIG92
-ZXIgYSBEUCB0dW5uZWwgd2hlbiBhIHNpbmsgc3VwcG9ydHMgVUhCUj8NCj4gDQo+IFdpdGggc3lt
-Ym9sIFRHIGVuYWJsZWQgZm9yIFVIQlIgU1NULCBpbnRlbF9kcF9zeW1ib2xfdGdfYndfcGFyYW1z
-KCkgYWRkcw0KPiBzeW1ib2wtY3ljbGUgcGFkZGluZyBhbmQgdGhlIDAuNiUgU1NDIG1hcmdpbiwg
-c28gYSBVSEJSIGNvbmZpZyByZXF1aXJlcyBtb3JlDQo+IGJhbmR3aWR0aCB0aGFuIGFuIDhiLzEw
-YiBwaXhlbCBURyBjb25maWcgZm9yIHRoZSBzYW1lIG1vZGUuDQo+IA0KPiBPdmVyIGEgYmFuZHdp
-ZHRoLWFsbG9jYXRlZCBEUCB0dW5uZWwsIGludGVsX2RwX21heF9saW5rX2RhdGFfcmF0ZSgpIGNs
-YW1wcw0KPiBtYXhfcmF0ZSB0byBkcm1fZHBfdHVubmVsX2F2YWlsYWJsZV9idygpLCBnaXZpbmcg
-VUhCUiBhbmQgOGIvMTBiIHRoZSBzYW1lDQo+IGNlaWxpbmcgd2hlbiB0dW5uZWwgYmFuZHdpZHRo
-IGlzIGJlbG93IHRoZSA4Yi8xMGIgbGluayByYXRlLg0KPiANCj4gQmVjYXVzZSBpbnRlbF9kcF9t
-b2RlX3ZhbGlkX2Zvcm1hdCgpIG9ubHkgY2hlY2tzIG1heF9id19jb25maWcgKFVIQlIpLCBpdA0K
-PiByZWplY3RzIGEgbW9kZSB3aXRoIE1PREVfQ0xPQ0tfSElHSCB3aGVuZXZlciB0dW5uZWwgYmFu
-ZHdpZHRoIGZhbGxzDQo+IGJldHdlZW4gdGhlIDhiLzEwYiBhbmQgVUhCUiByYXRlcyAoZS5nLiAz
-ODQweDIxNjBANjBIeiBhdCAxOCBicHAgbmVlZHMNCj4gMSwzMzYsNTAwIGtCL3Mgb24gSEJSMyB2
-cyAxLDM0OSwxODgga0IvcyBvbiBVSEJSMTApLg0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IFdp
-bGwgZHNjX2NvbXB1dGVfY29tcHJlc3NlZF9icHAoKSByZWplY3QgdmFsaWQgVUhCUiBlRFAgRFND
-IG1vZGVzIHdoZW4NCj4gbWF4X2JwcF94MTYgZXhjZWVkcyBzeW1ib2wgVEcgYmFuZHdpZHRoPw0K
-PiANCj4gV2l0aCBpbnRlbF9kcF91c2Vfc3ltYm9sX3RnKCkgZW5hYmxlZCBmb3IgVUhCUiwgdGhl
-IGVEUCBwYXRoIGluDQo+IGRzY19jb21wdXRlX2NvbXByZXNzZWRfYnBwKCkgY2hlY2tzIGlzX2J3
-X3N1ZmZpY2llbnRfZm9yX2RzY19jb25maWcoKSBvbmx5DQo+IGF0IG1heF9icHBfeDE2IGFuZCBy
-ZXR1cm5zIC1FSU5WQUwgaWYgaXQgZG9lcyBub3QgZml0LCByYXRoZXIgdGhhbiBzdGVwcGluZw0K
-PiBkb3duIHRvd2FyZCBtaW5fYnBwX3gxNiBieSBicHBfc3RlcF94MTYgbGlrZSB0aGUgbm9uLWVE
-UCBsb29wLg0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IFNob3VsZCBVSEJSIGxpbmsgcmF0ZXMg
-YmUgZmlsdGVyZWQgb3V0IGZvciBlRFAgTVNPIHBhbmVscyBub3cgdGhhdA0KPiBpbnRlbF9kcF91
-c2Vfc3ltYm9sX3RnKCkgZW5hYmxlcyB0aGUgc3ltYm9sIFRHIGZvciBhbGwgVUhCUiBzdHJlYW1z
-Pw0KPiANCj4gT24gRElTUExBWV9WRVIgPj0gMzUsIFVIQlIgcmF0ZXMgYXJlIGluY2x1ZGVkIGlu
-IGludGVsX2RwLT5zb3VyY2VfcmF0ZXMgZm9yDQo+IGVEUCwgYW5kIG5laXRoZXIgaW50ZWxfZWRw
-X21zb19pbml0KCkgbm9yIGxpbmsgY29uZmlnIHNlbGVjdGlvbiBleGNsdWRlcyB0aGVtDQo+IHdo
-ZW4gaW50ZWxfZHAtPm1zb19saW5rX2NvdW50IGlzIG5vbi16ZXJvLg0KPiANCj4gSWYgYW4gZURQ
-IE1TTyBwYW5lbCBhZHZlcnRpc2VzIFVIQlIsIGludGVsX2RwX2NvbXB1dGVfY29uZmlnKCkgY2Fu
-IHBpY2sgYQ0KPiBVSEJSIHJhdGUgYW5kIHRoZW4gaGl0IGRybV9XQVJOX09OKGRpc3BsYXktPmRy
-bSwNCj4gY3J0Y19zdGF0ZS0+c3BsaXR0ZXIuZW5hYmxlKSBhbmQgcmV0dXJuIC1FSU5WQUwgaW4N
-Cj4gaW50ZWxfZHBfY29tcHV0ZV9zeW1ib2xfdGcoKSBpbnN0ZWFkIG9mIGZhbGxpbmcgYmFjayB0
-byBhbiA4Yi8xMGIgcmF0ZS4NCj4gDQpUaGlzIGlzIHNhbWUgY29tbWVudCBhcyBlYXJsaWVyIQ0K
-DQo+IC0tDQo+IFNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRj
-aHNldC8yMDI2MTIyNC12bGstNjQwMzYtZHAtDQo+IHN5bWJvbC10Zy12OC0wLWMxOTMxNzNjNjIx
-NUBpbnRlbC5jb20/cGFydD0xOA0K
+Thank you for your contribution! Sashiko AI review found 14 potential
+issues to consider:
+- [High] drm/virtio: virtio_gpu_drop_vbuf() before drm_dev_exit()
+  deadlocks unplug
+- [High] drm/virtio: permanent D-state hang in
+  virtio_gpu_detach_object_fenced()
+- [High] drm/virtio: execbuffer leaks fence event and exports unemitted
+  fence
+- [High] drm/virtio: unemitted fence wait hangs
+  virtio_gpu_cursor_plane_update()
+- [High] drm/virtio: permanent D-state hang in virtio_gpu_vram_mmap() on
+  NULL vq
+- [High] drm/virtio: permanent D-state hang in virtgpu_virtio_get_uuid()
+  on NULL vq
+- [Medium] drm/virtio: hibernation objects not restored on later S3
+  recovery
+- [Medium] drm/virtio: NULL deref in virtio_gpu_notify() racing
+  virtgpu_freeze()
+- [Medium] drm/virtio: leak of mode_config.suspend_state on unbind after
+  failed resume
+- [Medium] drm/virtio: guest/host state desync after dropping commands
+  on NULL vq
+- [Medium] drm/virtio: virtio_gpu_cmd_get_capset() poisons cap_cache on
+  NULL vq
+- [Medium] drm/virtio: virtio_gpu_cmd_get_capset() poisons cap_cache on
+  NULL ctrlq
+- [Medium] drm/virtio: missing DMA CPU sync and flag reset in
+  virtio_gpu_drop_vbuf()
+- [Low] drm/virtio: leak of vbuf and objs in
+  virtio_gpu_panic_queue_ctrl_sgs()
+--
+
+commit 1c7ffbef776042da21b8aa386d7978a1e522575d
+Author: Wahid Khan <wahidzk0091@gmail.com>
+
+drm/virtio: don't use freed virtqueues after a failed resume
+
+This commit clears ctrlq.vq and cursorq.vq when virtgpu_freeze() deletes the
+virtqueues and checks for NULL virtqueue pointers in the command queuing,
+notification, freeze, and deinit paths.  It also adds virtio_gpu_drop_vbuf()
+to release objects carried by dropped commands.
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virti=
+o/virtgpu_drv.c
+> index 52c174f9bff7f..5a1d7dcde76a5 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+> @@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+>  	struct virtio_gpu_device *vgdev =3D dev->dev_private;
+>  	int error;
+> =20
+> +	/* A failed resume left nothing to suspend and no virtqueues. */
+> +	if (!vgdev->ctrlq.vq)
+> +		return 0;
+> +
+>  	error =3D drm_mode_config_helper_suspend(dev);
+>  	if (error) {
+>  		DRM_ERROR("suspend error: %d\n", error);
+
+[Severity: Medium]
+Can a later S3 suspend/resume after a failed hibernation resume skip restor=
+ing
+host objects?
+
+On PM_HIBERNATION_PREPARE, virtio_gpu_pm_notifier() sets vgdev->hibernated =
+=3D
+true, and virtgpu_freeze() calls virtio_gpu_object_unref_all() to unref
+objects on the host.  If hibernation resume fails before
+virtgpu_hibernation_restore() runs, PM_POST_HIBERNATION still clears
+vgdev->hibernated =3D false.  When a later S3 suspend/resume recovers the d=
+evice
+via this early return, virtgpu_hibernation_restore() sees vgdev->hibernated=
+ =3D=3D
+false and skips virtio_gpu_object_restore_all(), leaving active scanout
+framebuffers and other non-virgl resources missing on the host.
+
+[Severity: Medium]
+Does allowing a later suspend/resume to recover after commands were dropped=
+ on
+a NULL ctrlq.vq leave guest and host protocol state out of sync?
+
+Because dev->unplugged remains false while ctrlq.vq is NULL, userspace ioct=
+ls
+continue mutating guest state even though commands are dropped with -ENODEV:
+virtio_gpu_cmd_unref_resource() calls virtio_gpu_cleanup_object() and recyc=
+les
+hw_res_handle and host_visible_mm nodes while the host still holds them,
+virtio_gpu_driver_postclose() recycles ctx_id after CTX_DESTROY is dropped,
+and resource/context creation helpers still set bo->created and
+vfpriv->context_created for ghost objects.  In addition,
+virtio_device_restore_priv() sets VIRTIO_CONFIG_S_FAILED on the failed resu=
+me
+and preserves it across the subsequent suspend/resume cycle.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virti=
+o/virtgpu_kms.c
+> index 1d4d3bf46a202..368b45779d0af 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+> @@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
+>  	flush_work(&vgdev->cursorq.dequeue_work);
+>  	flush_work(&vgdev->config_changed_work);
+>  	virtio_reset_device(vgdev->vdev);
+> -	virtio_gpu_reclaim_vbufs(vgdev);
+> -	vgdev->vdev->config->del_vqs(vgdev->vdev);
+> +	/* There are no virtqueues left after a failed resume. */
+> +	if (vgdev->ctrlq.vq) {
+> +		virtio_gpu_reclaim_vbufs(vgdev);
+> +		vgdev->vdev->config->del_vqs(vgdev->vdev);
+> +	}
+>  	mutex_destroy(&vgdev->obj_restore_lock);
+>  }
+> =20
+
+[Severity: Medium]
+Does unbinding after a failed resume leak dev->mode_config.suspend_state?
+
+virtgpu_freeze() saves the duplicated drm_atomic_commit (holding references=
+ to
+every connector and active pre-suspend framebuffer) in
+dev->mode_config.suspend_state via drm_mode_config_helper_suspend().  When
+resume fails, drm_mode_config_helper_resume() never runs, and neither
+virtio_gpu_remove(), virtio_gpu_deinit(), nor drm_mode_config_cleanup()
+releases suspend_state.  Allowing unbind to proceed past virtio_gpu_deinit()
+then hits WARN_ON(!list_empty(&dev->mode_config.connector_list)) and
+WARN_ON(!list_empty(&dev->mode_config.fb_list)) in drm_mode_config_cleanup(=
+).
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio=
+/virtgpu_vq.c
+> index d99fb9e326e81..1f43358f4a635 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_vq.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+> @@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct vir=
+tio_gpu_device *vgdev,
+>  	if (vgdev->has_indirect)
+>  		elemcnt =3D 1;
+> =20
+> +	if (!vq)
+> +		return -ENODEV;
+> +
+>  	if (vq->num_free < elemcnt)
+>  		return -ENOMEM;
+> =20
+
+[Severity: Low]
+Does returning -ENODEV here leak vbuf and vbuf->objs?
+
+virtio_gpu_panic_update_dumb_bo() -> virtio_gpu_panic_cmd_transfer_to_host_=
+2d()
+allocates objs (taking a GEM reference) and vbuf from vgdev->vbufs, expecti=
+ng
+the panic queue path to own them, and virtio_gpu_panic_cmd_resource_flush()
+also allocates vbuf and ignores the return value.  On a live kernel with
+CONFIG_DRM_PANIC_DEBUG, triggering a panic screen through debugfs while
+ctrlq.vq is NULL leaks those allocations until unbind warns.  Checking
+!vgdev->ctrlq.vq before allocating in virtio_panic_flush() avoids the leak.
+
+> @@ -425,6 +428,19 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *v=
+gvq, unsigned int num_elem)
+>  	return 0;
+>  }
+> =20
+> +/* A command which cannot be queued still has to give up its objects. */
+> +static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
+> +				 struct virtio_gpu_vbuffer *vbuf,
+> +				 struct virtio_gpu_fence *fence)
+> +{
+> +	if (vbuf->objs) {
+> +		if (fence)
+> +			virtio_gpu_array_unlock_resv(vbuf->objs);
+> +		virtio_gpu_array_put_free(vbuf->objs);
+> +	}
+> +	free_vbuf(vgdev, vbuf);
+> +}
+> +
+
+[Severity: Medium]
+Should virtio_gpu_drop_vbuf() also sync the sgtable back for the CPU and cl=
+ear
+bo->from_host_pending when vbuf->sync_for_cpu is set?
+
+Before queuing, virtio_gpu_cmd_transfer_from_host_3d() calls
+dma_sync_sgtable_for_device(), sets vbuf->sync_for_cpu =3D true, and sets
+bo->from_host_pending =3D true.  When the command is dropped instead of
+completing through virtio_gpu_dequeue_ctrl_func(), bo->base.sgt stays synced
+for the device while userspace accesses the pages (triggering
+CONFIG_DMA_API_DEBUG warnings), and bo->from_host_pending stays true so lat=
+er
+virtio_gpu_transfer_to_host_ioctl() calls stall in dma_resv_wait_timeout().
+Since the BO reservation is still held before virtio_gpu_array_unlock_resv(=
+),
+virtio_gpu_drop_vbuf() can call dma_sync_sgtable_for_cpu() and
+smp_store_release(&bo->from_host_pending, false) there.
+
+>  static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+>  				     struct virtio_gpu_vbuffer *vbuf,
+>  				     struct virtio_gpu_fence *fence,
+> @@ -436,10 +452,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_g=
+pu_device *vgdev,
+>  	struct virtqueue *vq =3D vgdev->ctrlq.vq;
+>  	int ret, idx;
+> =20
+> -	if (!drm_dev_enter(vgdev->ddev, &idx)) {
+> -		if (fence && vbuf->objs)
+> -			virtio_gpu_array_unlock_resv(vbuf->objs);
+> -		free_vbuf(vgdev, vbuf);
+> +	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
+> +		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+>  		return -ENODEV;
+>  	}
+> =20
+
+[Severity: High]
+Can dropping a fenced detach command on a NULL vq permanently wedge
+virtio_gpu_detach_object_fenced() in uninterruptible sleep?
+
+When an imported dma-buf is closed while ctrlq.vq is NULL,
+virtgpu_dma_buf_free_obj() locks dmabuf->resv and calls
+virtio_gpu_detach_object_fenced() -> virtio_gpu_cmd_resource_detach_backing=
+().
+The -ENODEV return is discarded without emitting the fence, so
+dma_fence_wait(&fence->f, false) hits WARN_ON_ONCE(f->seqno =3D=3D 0) in
+virtio_gpu_fence_signaled() and sleeps forever in D-state while holding
+dmabuf->resv, deadlocking other users of the dma-buf and blocking suspend.
+
+[Severity: High]
+Does dropping an execbuffer command on a NULL vq leak
+struct virtio_gpu_fence_event and export an unemitted fence?
+
+virtio_gpu_cmd_submit() discards the -ENODEV return value, so
+virtio_gpu_execbuffer_ioctl() finishes with ret =3D=3D 0.  It then exports =
+the
+unemitted fence (seqno =3D=3D 0, triggering WARN_ON_ONCE and hanging waiter=
+s) and
+skips drm_event_cancel_free().  Because drm_events_release() on fd close on=
+ly
+unlinks pending events without freeing them, repeated execbuffer ioctls from
+an unprivileged render-node client leak unbounded kernel slab memory.
+
+[Severity: High]
+Can dropping a cursor transfer command on a NULL vq permanently wedge a
+system_dfl_wq atomic commit worker?
+
+virtio_gpu_cursor_plane_update() calls virtio_gpu_cmd_transfer_to_host_2d()
+(which discards -ENODEV) and then waits without a timeout in
+dma_fence_wait(&vgplane_st->fence->f, true) on the unemitted fence.  For
+nonblocking atomic commits running on a system_dfl_wq kworker, userspace
+signals cannot interrupt the wait, permanently wedging the commit worker and
+blocking subsequent commits, resume, and shutdown.  virtio_gpu_resource_flu=
+sh()
+similarly hits WARN_ON_ONCE(f->seqno =3D=3D 0) and stalls 50 ms per flush.
+
+[Severity: High]
+Can dropping VIRTIO_GPU_CMD_RESOURCE_MAP_BLOB on a NULL vq cause a permanent
+D-state hang in virtio_gpu_vram_mmap()?
+
+virtio_gpu_cmd_map() ignores -ENODEV and returns 0 while vram->map_state
+remains STATE_INITIALIZING.  When userspace then calls mmap() on the blob,
+virtio_gpu_vram_mmap() blocks forever in uninterruptible
+wait_event(vgdev->resp_wq, vram->map_state !=3D STATE_INITIALIZING) while
+holding mm->mmap_lock, preventing process freezing on a later suspend attem=
+pt.
+
+[Severity: High]
+Can dropping VIRTIO_GPU_CMD_RESOURCE_ASSIGN_UUID on a NULL vq cause a
+permanent D-state hang in virtgpu_virtio_get_uuid()?
+
+virtio_gpu_cmd_resource_assign_uuid() discards -ENODEV and returns 0 while
+bo->uuid_state remains STATE_INITIALIZING.  When a dma-buf consumer later
+calls virtio_dma_buf_get_uuid() -> virtgpu_virtio_get_uuid(), it sleeps
+forever in uninterruptible wait_event() because
+virtio_gpu_cmd_resource_uuid_cb() will never run, even after a later resume.
+
+[Severity: Medium]
+Does dropping VIRTIO_GPU_CMD_GET_CAPSET on a NULL vq permanently poison
+vgdev->cap_cache?
+
+virtio_gpu_cmd_get_capset() links cache_ent with is_valid =3D=3D 0 onto
+vgdev->cap_cache before calling virtio_gpu_queue_ctrl_buffer() and ignores
+-ENODEV.  Because virtio_gpu_cmd_capset_cb() never runs, future
+DRM_IOCTL_VIRTGPU_GET_CAPS calls for that capset find the invalid entry, sk=
+ip
+re-querying the host, sleep 5 seconds, and fail with -EBUSY even after a
+subsequent resume restores the virtqueues.
+
+[Severity: Medium]
+Can an unprivileged render-node client querying an uncached capset while
+ctrlq.vq is NULL permanently break DRM_IOCTL_VIRTGPU_GET_CAPS for all users
+across recovery?
+
+Because virtio_gpu_cmd_get_capset() leaves the unvalidated entry on the
+device-global vgdev->cap_cache when -ENODEV is discarded, any compositor or
+other client requesting that (cap_set_id, cap_set_ver) after a later
+successful resume hits the poisoned entry in virtio_gpu_get_caps_ioctl() and
+stalls for 5 seconds before failing with -EBUSY until the driver is unbound.
+
+> @@ -459,9 +473,7 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gp=
+u_device *vgdev,
+>  		 * synchronize_srcu() wait in drm_dev_unplug().
+>  		 */
+>  		if (vgdev->vqs_released) {
+> -			if (fence && vbuf->objs)
+> -				virtio_gpu_array_unlock_resv(vbuf->objs);
+> -			free_vbuf(vgdev, vbuf);
+> +			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+>  			drm_dev_exit(idx);
+>  			return -ENODEV;
+>  		}
+
+[Severity: High]
+Can calling virtio_gpu_drop_vbuf() before drm_dev_exit(idx) deadlock
+drm_dev_unplug() in synchronize_srcu()?
+
+If a command waiting on a full ctrlq holds the last reference to an imported
+dma-buf, virtio_gpu_drop_vbuf() synchronously invokes
+virtgpu_dma_buf_free_obj() while still inside the drm_dev_enter() SRCU read
+section:
+
+CPU0                               CPU1
+virtio_gpu_queue_ctrl_sgs()        virtio_gpu_remove()
+  drm_dev_enter(..., &idx)
+  wait_event(..., vqs_released)
+                                     virtio_gpu_release_vqs()
+                                       vgdev->vqs_released =3D true
+                                       wake_up_all(...)
+                                     drm_dev_unplug()
+                                       dev->unplugged =3D true
+                                       synchronize_srcu() <-- blocks
+  if (vgdev->vqs_released)
+    virtio_gpu_drop_vbuf()
+      drm_gem_object_put()
+        virtgpu_dma_buf_free_obj()
+          virtio_gpu_detach_object_fenced()
+            dma_fence_wait() <-- sleeps forever
+
+Because the detach command is dropped once dev->unplugged is true,
+dma_fence_wait() never returns, drm_dev_exit(idx) is never reached, and
+drm_dev_unplug() deadlocks permanently while CPU0 holds dmabuf->resv.  In t=
+he
+window before dev->unplugged is set, the destructor can also re-enter
+virtio_gpu_queue_ctrl_sgs() and queue new commands after vqs_released was s=
+et.
+Calling drm_dev_exit(idx) before virtio_gpu_drop_vbuf() avoids holding the
+SRCU read lock across GEM teardown.
+
+> @@ -580,7 +592,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device=
+ *vgdev)
+>  {
+>  	bool notify;
+> =20
+> -	if (!atomic_read(&vgdev->pending_commands))
+> +	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+>  		return;
+> =20
+>  	atomic_set(&vgdev->pending_commands, 0);
+> @@ -594,7 +606,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgde=
+v)
+>  {
+>  	bool notify;
+> =20
+> -	if (!atomic_read(&vgdev->pending_commands))
+> +	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+>  		return;
+> =20
+>  	spin_lock(&vgdev->ctrlq.qlock);
+
+[Severity: Medium]
+Can virtio_gpu_notify() dereference a NULL vgdev->ctrlq.vq when racing with
+virtgpu_freeze()?
+
+virtgpu_freeze() clears vgdev->ctrlq.vq =3D NULL without holding ctrlq.qloc=
+k and
+without flushing obj_free_work after virtio_gpu_wait_queue().  Completed ct=
+rlq
+responses during virtio_gpu_wait_queue() can schedule obj_free_work, which
+runs virtio_gpu_notify() concurrently:
+
+CPU0 (kworker: obj_free_work)      CPU1 (suspend)
+                                   virtgpu_freeze()
+                                     flush_work(&vgdev->obj_free_work)
+                                     virtio_gpu_wait_queue()
+virtio_gpu_free_object()
+  virtio_gpu_notify()
+    if (!vgdev->ctrlq.vq || ...)
+                                     vgdev->ctrlq.vq =3D NULL
+    spin_lock(&vgdev->ctrlq.qlock)
+    virtqueue_kick_prepare(
+      vgdev->ctrlq.vq) <-- NULL dereference
+
+virtio_gpu_notify() re-reads vgdev->ctrlq.vq unchecked for both
+virtqueue_kick_prepare() and virtqueue_notify(), and virtio_gpu_panic_notif=
+y()
+similarly re-reads vgdev->ctrlq.vq unchecked after the initial test.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229084509.2891=
+465-1-wahidzk0091@gmail.com?part=3D1
