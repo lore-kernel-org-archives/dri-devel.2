@@ -2,117 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B00A606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:15:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70DB606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAduT3e1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e389DyiP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF39B10F7CA;
-	Tue, 29 Dec 2026 16:15:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2044010E673;
- Tue, 29 Dec 2026 16:15:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C97210EAD9;
+	Tue, 29 Dec 2026 16:17:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 377A710EAD9;
+ Tue, 29 Dec 2026 16:17:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C574F445AA;
- Tue, 29 Dec 2026 16:14:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 960E560E01;
+ Tue, 29 Dec 2026 16:17:28 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798560896;
- b=TVpZjUWON/0tg+CvGrIG1WRk1KoJnFiosJmikPfb75cGUxNoqLm9w2LUaod6t5FE8Owm
- hDQlRaOfD/CA7OB2fehhCZx5DWWdnOou0qr5YtGb0XY0KxJCCG29RMswnVjQko/cUIF//
- jS3RNGHZQyswW3jwBAFUFOXmO5mg0W1KZ++gTmOGBVAziNjDp8yEX6lMY+VJSZc03RuR0
- dNlZjeqYFZ5aRsa0V+mbkVckcMJcJmbMH1187ZpxYcqOqaBFzZVwNHe2AenZCikCQz0R8
- 2Yjq1Fgjb2fi0l2xBQp6fvUbya2HCFaKVbP+WztvEQMpAdRnd++T29LVLxDjnlUOplA==
+ t=1798561048;
+ b=XDse2vDbki324ap6nyt/iVem7VdD4uAt4FgaZK7hiziTQhOnxGw18hYxTnsD5sFyHHlO
+ UU6yK/NpHhLo/JSpEJ7ajBGVF887s414KtSV0+QZSFemGd1eLs9Ea5fcHkR5wOWxK1E0l
+ AC7P/t1pFAc6YyJsIARRQTC1sHlMpm5vRExs/dL81KYfipOjreEW4HuP/4FzWw5shKNvT
+ 30MMafTKizII8b2CUN7A52YE4pGuIKPHTdrnkRpOLMd9g8mggwUfbU5RVR9tMm0dK+0b1
+ RSp1B6axvEQ9iyFTg+79zlmLjF6o10FE39rAyV3mg6kxmGUHR56UGEZ9mPe0uXiVyiw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798560896;
+ c=relaxed/relaxed; t=1798561048;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=eNmQvDq4vq89osDc9vCxXGdqzDiju+FhKedjaQyDL+U=;
- b=Fp3VnJ7PHuE3eO32NlZdT/yGKEZL6EofvkswW6Emk2FAkZJ+OCAqiYpt3GGJ1eta+0U+
- r+iw9wRqdMCL7KZpLRNXYyLaemBkUHpdImFHap8bLItr0Bz8zL7wc8g50NJ97Ku4YhDGP
- /Tgy/WatHkeBUV2M6FPJPKq6gW8Tv/RyTg1s0KJnF+lqjtR5oP14akRjjDJ22ePCLgNX4
- CTQOtfokUortMv/ylV7DKVSH93Aw49nbrI3XyK3OWy//7sQqo/s3ObsNciNAGdAe+8kLU
- ueE1JPv+nz+K9hiOppM29XJGnlhL2xeODB+iwMxZc+5seD2q7afmvwioWXobZT5NPRw==
+ bh=4Rv/PL8Nfd6pAiWa70F97uFywAK7vfw5uk1Tk+Y4cDA=;
+ b=uenoc/+8hmCRQGFWXP2/XGekeHGcB2ZHYWkysi+p9eOLApr4U3hRjETbY4lsiFSQPwuO
+ l//x3GOT1FBHWGV9EgKdOV7uvGt7EcwYa5q3Qkc9yFtqIRsE/vV/EfOjAZuWT2ZhKACqC
+ 0Ey7UGlr5f6xzVCbDLkB+FxKogkhpKaQ9w/poVpKBTOg/lTh/LM+gIaG3usvaZmQ0PwXS
+ 3XwI4xwSforoVYOXDXI5MXsL6kVigPKFbCpP2cJCVIOZcf7KCuSkEZ1YqX9fiJbc3+b7D
+ mcLEBH8/jCep88UifGrxagNxOPta7qwwfEKsQUj5VHi03az6Ykc4e/1jYEbAZcTmpVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id D06901F000DD;
- Tue, 29 Dec 2026 16:14:53 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id CBEF01F000D9;
+ Tue, 29 Dec 2026 16:17:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798560896;
- bh=eNmQvDq4vq89osDc9vCxXGdqzDiju+FhKedjaQyDL+U=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=hAduT3e1110Bg8RQOt6Ci68gr8SBmA4saO+q2Qs/fuVGeS3TkK4Cr8eMG36+TKFwm
- nsucQRyvQ4BYu/SSJe0T3DuRBZP6Q9agb3mO3tx+jR0QvHdzBauhvSyA7B1hYtehbu
- oTeEPj//WVkYpbuRhgXyO61wcoA4yeUWMXQk0CVO3ayjdBvisxPafh0JynKT6eBMxW
- wwwL51iKzRAKKiri3f94UEB/T56WVbGvGb0PV1aj9oZKyhIkl5uZLHTsYs/Zf4k+WS
- iakM9TP6oCAYQvOqqsi/UDmoDBM1KHa4HrCaqDYv+gnGCstSYie00+nw1PnHkBstc0
- W2fTq6HO2bIfw==
+ s=k20260515; t=1798561048;
+ bh=4Rv/PL8Nfd6pAiWa70F97uFywAK7vfw5uk1Tk+Y4cDA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=e389DyiPkKfpjBF+79Pz0YpD7Mp7RrkrJPklu+k7Iz9twkXxrmQCtrArKcBeiUj0H
+ U7PEZxmybe92mrzuYFYYsgpiTZzCTNoXCm4xutR6SmQx4nArmbCdbmJr0a3VIUmaCt
+ 01lI0pSyehZNYCyH788aXKZbFk0xjf3R+b49j/HAqVJimWJbSTR50g5cfKXayj2O4g
+ Hve+WTB/QTOD8yTsvFMGv90gMQ6jXzObsuXfDqlPdovXOxmVkcpZZZS+hX6olzEQRr
+ /g62EinqeViyyU8XIHuESpgpN29nAHgNUsWClH5dwxHkCXiWE1mt1DgaFL5qx8td9e
+ 6SFj57vjxQrHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 59FA55873D;
- Tue, 29 Dec 2026 16:14:53 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:14:29 +0200
-Subject: [PATCH v2 04/10] drm/msm: create the display connectors from
- common code
+ by lkml.kernel.org (Postfix) with ESMTP id 4BB785871B;
+ Tue, 29 Dec 2026 16:17:27 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 00:17:16 +0800
+Subject: [PATCH] drm/amdgpu: Accept the BACO reset method at device
+ initialization
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-drm-msm-bridge-connectors-v2-4-24c961ad07cc@oss.qualcomm.com>
-References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
-In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Phong LE <ple@baylibre.com>, Francesco Dolcini <francesco@dolcini.it>, 
- Russell King <linux@armlinux.org.uk>, 
- Douglas Anderson <dianders@chromium.org>, 
- Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, platform-driver-x86@vger.kernel.org, 
- linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8705;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=1BlMVBB4hv1cGcLhsmU4dYv91mufvMSKJJfkC0mf6Uo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9xxVhV5rb0ywEQ5WtpR30zWN2dIeGvUIEyc7
- se/LeCypWKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPccQAKCRCLPIo+Aiko
- 1YysB/4r2OBU+6oVqab5y5fdqhbtM69N21aCq4drgJdKTouWUqO7atbkfnRQ6wGtBI8dKVRr1mo
- EI66yqfKzyqOqwR29dpr+p9Aev0YKnOaKBOEbN4uf3mB7+36DzZkaq6hajLQIkcBOxzCLxvJHQa
- Ok9CMRis4bXGreVBDlygoLe6Nf1UXsq0BX7RKDzF/qTuoN08H6od+UkexnqZW087YO8VsqJ+GXi
- Cyo90UJjPyz2t/eEynzhdTMQQZgSjRi54igVUnURyEFWtjIeELPlJZhyHdd6cOxRdC+Tj2apGUp
- M4SKaM+DjeK3OV98/CcCgeLksFu+eowBiobkCsSB1oeon6LY
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Message-Id: <20261230-baco-v1-1-9ba232608c89@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAAvdM2sC/yWMywqDMBBFf0VmbSCPVsRfERcz6bROwSgZWwriv
+ zdpl+dyzj1AOQsrDM0Bmd+isqYCrm0gzpgebORWGLz1nfPBGsK4GuqvF+wc22B7KOqW+S6f380
+ 4/Vlf9OS417YahMqGMqY412lBSXCeX1soaDh/AAAA
+X-Change-ID: 20261230-baco-b854a61e0308
+To: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561046; l=3491;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=yw/YNcVGYssjw4h7xIbLY2aJF0vFSWgkE+hQLFzjAbs=;
+ b=cS0wZcSycHDOS1XlL7bYQlLWLQnpdCeu+S+7N8Lg6erVfnkXKUTF0E+o0paKnWenDIJuvY7Dw
+ bChbMkJWza2Ad3c0Gvgudj6tWcdrK5icgqpLm+ByN/COoyaELg0wG/R
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -124,7 +92,7 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Reply-To: zengwenzheng@ncti-gba.cn
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -133,268 +101,84 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-Each KMS backend (mdp4, mdp5, dpu1) open-codes the loop over the DSI, DP
-and HDMI sub-blocks and the calls to msm_dsi_modeset_init(),
-msm_dp_modeset_init() and msm_hdmi_modeset_init() that build the bridges
-and connectors. The dispatch, including the bonded-DSI handling, is
-duplicated three times with subtle variations.
+Adding AMD_RESET_METHOD_LINK before AMD_RESET_METHOD_BACO moved BACO
+from 4 to 5. The module parameter description still advertises 4,
+and amdgpu_device_check_arguments() resets 5 to the default before
+the ASIC-specific code can select BACO.
 
-The encoder each sub-block is attached to is genuinely backend-specific
-(the DPU builds a display-info descriptor, MDP5 requests a CTL, MDP4 uses
-fixed CRTC masks), but the connector setup that follows is not. Have each
-backend only create the encoder and record it in struct msm_kms, and move
-the msm_*_modeset_init() dispatch into a common msm_kms_init_connectors()
-called from msm_drm_kms_init() after the backend's ->hw_init(), where the
-encoders and, on DPU, the GEM address space (kms->vm) that
-msm_dsi_host_modeset_init() allocates the DSI TX buffer from are set up.
+ExtraQube reports that this prevents selecting BACO at boot for an
+RX 6700 XT passed through to a VM, where the default mode1 reset
+fails.
 
-The encoder passed to msm_*_modeset_init() is never NULL for a sub-block
-in use: every backend creates one for each sub-block it handles or fails,
-MDP5 has an HDMI interface on exactly the SoCs with an HDMI block, and a
-NULL encoder is only passed for the second link of a bonded DSI pair on
-DPU, for which msm_dsi_modeset_init() creates no bridge.
+Use the enum constants for the validation bounds and fallback, and
+update the parameter documentation to match the BACO value. Keep
+the existing handling of 4 without advertising link reset as a user
+override. The ASIC reset hooks do not select it from reset_method.
 
-No functional change intended.
+Developed with assistance from OpenAI Codex.
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Fixes: 8ba904f54148 ("drm/amdgpu: Multi-GPU DPC recovery support")
+Reported-by: ExtraQube <contact@extraqube.com>
+Closes: https://lore.kernel.org/r/010601a27a3e8a1d-fe06305b-82fb-4091-8586-067891a3cc2b-000000@ap-northeast-1.amazonses.com/
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c  | 34 ++++----------------
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c | 17 ++--------
- drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c |  9 +++---
- drivers/gpu/drm/msm/msm_kms.c            | 55 ++++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/msm_kms.h            |  3 ++
- 5 files changed, 72 insertions(+), 46 deletions(-)
+Resending to the lists only after a temporary delivery failure.
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index 20679c7fde97..99907d452384 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -628,21 +628,11 @@ static int _dpu_kms_initialize_dsi(struct drm_device *dev,
- 			return PTR_ERR(encoder);
- 		}
- 
--		rc = msm_dsi_modeset_init(priv->kms->dsi[i], dev, encoder);
--		if (rc) {
--			DPU_ERROR("modeset_init failed for dsi[%d], rc = %d\n",
--				i, rc);
--			break;
--		}
--
--		if (msm_dsi_is_bonded_dsi(priv->kms->dsi[i]) && priv->kms->dsi[other]) {
--			rc = msm_dsi_modeset_init(priv->kms->dsi[other], dev, encoder);
--			if (rc) {
--				DPU_ERROR("modeset_init failed for dsi[%d], rc = %d\n",
--					other, rc);
--				break;
--			}
--		}
-+		/*
-+		 * A bonded pair is driven by a single encoder; the connector
-+		 * setup for both hosts is handled from common code later.
-+		 */
-+		priv->kms->dsi_encoder[i] = encoder;
- 	}
- 
- 	return rc;
-@@ -654,7 +644,6 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
- {
- 	struct drm_encoder *encoder = NULL;
- 	struct msm_display_info info;
--	int rc;
- 	int i;
- 
- 	for (i = 0; i < ARRAY_SIZE(priv->kms->dp); i++) {
-@@ -672,11 +661,7 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
- 			return PTR_ERR(encoder);
- 		}
- 
--		rc = msm_dp_modeset_init(priv->kms->dp[i], dev, encoder);
--		if (rc) {
--			DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
--			return rc;
--		}
-+		priv->kms->dp_encoder[i] = encoder;
- 	}
- 
- 	return 0;
-@@ -688,7 +673,6 @@ static int _dpu_kms_initialize_hdmi(struct drm_device *dev,
- {
- 	struct drm_encoder *encoder = NULL;
- 	struct msm_display_info info;
--	int rc;
- 
- 	if (!priv->kms->hdmi)
- 		return 0;
-@@ -704,11 +688,7 @@ static int _dpu_kms_initialize_hdmi(struct drm_device *dev,
- 		return PTR_ERR(encoder);
- 	}
- 
--	rc = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
--	if (rc) {
--		DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
--		return rc;
--	}
-+	priv->kms->hdmi_encoder = encoder;
- 
- 	return 0;
- }
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-index 0df0ca6252b9..e0608cca3126 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-@@ -258,14 +258,8 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
- 		/* DTV can be hooked to DMA_E: */
- 		encoder->possible_crtcs = 1 << 1;
- 
--		if (priv->kms->hdmi) {
--			/* Construct bridge/connector for HDMI: */
--			ret = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
--			if (ret) {
--				DRM_DEV_ERROR(dev->dev, "failed to initialize HDMI: %d\n", ret);
--				return ret;
--			}
--		}
-+		if (priv->kms->hdmi)
-+			priv->kms->hdmi_encoder = encoder;
- 
- 		break;
- 	case DRM_MODE_ENCODER_DSI:
-@@ -286,12 +280,7 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
- 		/* TODO: Add DMA_S later? */
- 		encoder->possible_crtcs = 1 << DMA_P;
- 
--		ret = msm_dsi_modeset_init(priv->kms->dsi[dsi_id], dev, encoder);
--		if (ret) {
--			DRM_DEV_ERROR(dev->dev, "failed to initialize DSI: %d\n",
--				ret);
--			return ret;
--		}
-+		priv->kms->dsi_encoder[dsi_id] = encoder;
- 
- 		break;
- 	default:
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-index 0bd3b387959f..71412837d0d1 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-@@ -329,7 +329,7 @@ static int modeset_init_intf(struct mdp5_kms *mdp5_kms,
- 			break;
- 		}
- 
--		ret = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
-+		priv->kms->hdmi_encoder = encoder;
- 		break;
- 	case INTF_DSI:
- 	{
-@@ -359,10 +359,9 @@ static int modeset_init_intf(struct mdp5_kms *mdp5_kms,
- 			break;
- 		}
- 
--		ret = msm_dsi_modeset_init(priv->kms->dsi[dsi_id], dev, encoder);
--		if (!ret)
--			mdp5_encoder_set_intf_mode(encoder,
--						   msm_dsi_is_cmd_mode(priv->kms->dsi[dsi_id]));
-+		priv->kms->dsi_encoder[dsi_id] = encoder;
-+		mdp5_encoder_set_intf_mode(encoder,
-+					   msm_dsi_is_cmd_mode(priv->kms->dsi[dsi_id]));
- 
- 		break;
- 	}
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index d0e7e7f0b298..99d8eed4bd6e 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -262,6 +262,57 @@ void msm_drm_kms_uninit(struct device *dev)
- 		kms->funcs->destroy(kms);
- }
- 
-+/*
-+ * Set up the bridges and connectors for the display sub-blocks, using the
-+ * encoders the backend created in ->kms_init().
-+ */
-+static int msm_kms_init_connectors(struct drm_device *ddev)
-+{
-+	struct msm_drm_private *priv = ddev->dev_private;
-+	struct msm_kms *kms = priv->kms;
-+	int i, ret;
-+
-+	/*
-+	 * The second link of a bonded DSI pair shares the first link's encoder
-+	 * and creates no connector of its own; msm_dsi_modeset_init() handles
-+	 * that internally, so it needs no special-casing here.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(kms->dsi); i++) {
-+		if (!kms->dsi[i])
-+			continue;
-+
-+		ret = msm_dsi_modeset_init(kms->dsi[i], ddev, kms->dsi_encoder[i]);
-+		if (ret) {
-+			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for dsi[%d]: %d\n", i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(kms->dp); i++) {
-+		if (!kms->dp[i])
-+			continue;
-+
-+		ret = msm_dp_modeset_init(kms->dp[i], ddev, kms->dp_encoder[i]);
-+		if (ret) {
-+			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for dp[%d]: %d\n", i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	if (kms->hdmi) {
-+		ret = msm_hdmi_modeset_init(kms->hdmi, ddev, kms->hdmi_encoder);
-+		if (ret) {
-+			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for HDMI: %d\n", ret);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
- {
- 	struct msm_drm_private *priv = msm_drm_get_priv(dev);
-@@ -294,6 +345,10 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
- 		goto err_destroy_snapshot;
- 	}
- 
-+	ret = msm_kms_init_connectors(ddev);
-+	if (ret)
-+		goto err_destroy_event_threads;
-+
- 	drm_helper_move_panel_connectors_to_head(ddev);
- 
- 	drm_for_each_crtc(crtc, ddev) {
-diff --git a/drivers/gpu/drm/msm/msm_kms.h b/drivers/gpu/drm/msm/msm_kms.h
-index b5e1cd38cd8a..24a3333868f1 100644
---- a/drivers/gpu/drm/msm/msm_kms.h
-+++ b/drivers/gpu/drm/msm/msm_kms.h
-@@ -138,10 +138,13 @@ struct msm_kms {
- 	struct drm_device *dev;
- 
- 	struct hdmi *hdmi;
-+	struct drm_encoder *hdmi_encoder;
- 
- 	struct msm_dsi *dsi[MSM_DSI_CONTROLLER_COUNT];
-+	struct drm_encoder *dsi_encoder[MSM_DSI_CONTROLLER_COUNT];
- 
- 	struct msm_dp *dp[MSM_DP_CONTROLLER_COUNT];
-+	struct drm_encoder *dp_encoder[MSM_DP_CONTROLLER_COUNT];
- 
- 	/* irq number to be passed on to msm_irq_install */
- 	int irq;
+I built the affected objects on x86_64 and tested the argument check
+and Navi selection logic in isolation. I did not test a physical GPU reset.
 
--- 
-2.47.3
+ExtraQube, could you test this with amdgpu.reset_method=5 at boot
+in your passthrough VM and confirm whether BACO recovery works
+without the sysfs workaround?
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 5 +++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c    | 6 ++++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index f6a1c1ed61f0..c937b8ea6ccc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -1620,9 +1620,10 @@ static int amdgpu_device_check_arguments(struct amdgpu_device *adev)
+ 		amdgpu_sched_hw_submission = roundup_pow_of_two(amdgpu_sched_hw_submission);
+ 	}
+ 
+-	if (amdgpu_reset_method < -1 || amdgpu_reset_method > 4) {
++	if (amdgpu_reset_method < AMD_RESET_METHOD_NONE ||
++	    amdgpu_reset_method > AMD_RESET_METHOD_BACO) {
+ 		dev_warn(adev->dev, "invalid option for reset method, reverting to default\n");
+-		amdgpu_reset_method = -1;
++		amdgpu_reset_method = AMD_RESET_METHOD_NONE;
+ 	}
+ 
+ 	amdgpu_device_check_smu_prv_buffer_size(adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb698..fb373178866d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -959,9 +959,11 @@ module_param_named(freesync_video, amdgpu_freesync_vid_mode, uint, 0444);
+ 
+ /**
+  * DOC: reset_method (int)
+- * GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 4 = baco)
++ * GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0,
++ * 2 = mode1, 3 = mode2, 5 = baco/bamaco).
+  */
+-MODULE_PARM_DESC(reset_method, "GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 4 = baco/bamaco)");
++MODULE_PARM_DESC(reset_method,
++		 "GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 5 = baco/bamaco)");
+ module_param_named_unsafe(reset_method, amdgpu_reset_method, int, 0644);
+ 
+ /**
+
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-baco-b854a61e0308
+
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
 
 
