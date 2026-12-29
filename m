@@ -2,44 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2394606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 05:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3A9606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 05:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdBHlc0v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ksyxl9pL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0741C10E037;
-	Tue, 29 Dec 2026 05:00:49 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C96110E037
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 05:00:42 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2A1A4601E3;
- Tue, 29 Dec 2026 05:00:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C397A1F000D9;
- Tue, 29 Dec 2026 05:00:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798520440;
- bh=UqeJIEtnVW+FiLZSJmKS+oFi1aBF6H/5YITnHAyODJQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FdBHlc0vfn5sxXWpDWU/YjjUM/a8lPCvSDngXSnNDP4mH11BK5xUVNxye5YgPOCyD
- M5F5Y/jPojt35E+Q9qUEGo4+ELWS63kZKVhal/iGEJzFuOQEiDGNhghcDzG3rVYsAT
- zvBj+MRtYcRQlgNzDDExbBXXttj/Em/vM0NYXsuo7dFbIzHEnn+FBxwj4uuighqGTg
- UtM55RjTorDdjcDsnl2XqRQh8vBlteJ2BTIURiX4SJm+86kg1RBCJTnHVx0ictwMMP
- 0/Lnf+2k4ZnOdgmOnQW/6Z665YTIQpWOg7Rw1lvwiCTyoirCZ6X0rUbhIohBcSuBTt
- YlldEx1USlUuQ==
-Message-ID: <sashiko-outbox-291166@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/etnaviv: disable IRQ before destroying workqueue in
- etnaviv_gpu_unbind()
-To: "Yuansheng Yang" <0xbeac@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229044906.2618216-1-0xbeac@gmail.com>
-References: <20261229044906.2618216-1-0xbeac@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE8A910E0D6;
+	Tue, 29 Dec 2026 05:14:17 +0000 (UTC)
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
+ [74.125.82.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5507B10E0D6
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 05:14:11 +0000 (UTC)
+Received: by mail-dy1-f182.google.com with SMTP id
+ 5a478bee46e88-3875618ad88so558779eec.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 21:14:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798521250; x=1799126050; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gN3DfWVT8adCYT/VcTjnqJ1VD4ZgxlH+ulO2kC9u/rw=;
+ b=ksyxl9pLq8gPigWkSN9Zg2OWXR1L10S72tFpjLKf1TiSISdCJwvqSKBUiDKcYOeeYJ
+ Jtr66P4Pij1wkjL8eMjRp9b35A29qYLOZYbDScyivuKns3r8SUO59J36eWBvGVEqktQE
+ aeusLRYr5UxZS8M20z4jxFi/WrnIodpxwHfBo6OA4lBTmdhangv8d4If4+wwlpDT3cUo
+ K8rj7kBPv5FKKty6g6jk6QNwXrdGcS/RKKi9XYjKWmPyoYjjw58wPil56tfNk2WC4ERi
+ hQI8fqLNVJ0qWSTiazn2nDsaoJTh8OzOunk5+rIymU7Fk5+tO9b36BPQa0+trWaxrgY7
+ yOPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798521250; x=1799126050;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=gN3DfWVT8adCYT/VcTjnqJ1VD4ZgxlH+ulO2kC9u/rw=;
+ b=oAEBcND2pG+UH/HYw47Kk1RE36OZy7oBrBHQtGJMQKLTmdFNynZUd3HyXhno+Oahvr
+ gEnCwSNKBtmACERt+LQTQrV9KHCerarprPuPjg4BdnCq/lkD3w/1gj44i7cSKbVsv0Jp
+ uFxBdmI1vToET65VWG6DrbDU0n0A7pPUdOde6GXp7Q7CqFS0YGsSeJTXOuFK7f+V3UK1
+ aHT3CZu/D8pFPsPpfZY7/Q1twLWCsqNeK0yT2fm4SshV5M4v6wqlm3x7Tc5fWdmoqHi+
+ gUjCxwPVHj1A1xcfFSxwaHhfrd4ghX+d7heO/fmid9fEAvO+wGMk1WxRFYklt/UBKaGW
+ PVMg==
+X-Gm-Message-State: AB4q+uG+/Ugesnv9+irFXsS2jm3L1zWlf8xnNkuNQqmUOVZhc7/o1miR
+ 3B/MPb9VYVfkcUzZqK81TEdYYjps0sbir4SAx8qrCvpXGe7UrWg2Gd9X
+X-Gm-Gg: AZFdTZcx4s7DwJNUXYA33jL/OT1GVAbb1Tfkbkz1gtA3B3rRCxISviofVy7JRIdjsBg
+ wu3UwaSpeXJhm3Xf3lScQDCknAQ1AWXOCac96icqxetn3iD/yG0BVkTl8QCCR1lGH/IRt7Nf8II
+ VR2FnjgVgdHiVv3HMwxMLw0gr0P37H5PZtnjn8fwo+DuErIg5a+4dPMEsL6bfnlKYAOzSmVAw73
+ XEXt8EI0qP6w29HNyDzzO90XWqk3Gor5vNjPmWQy+D0dAxqeC7570LrHoJ70JdB432uCU/5YlDC
+ Zmz1NxA3CcRqfHgQuCULR/Ifmjdp5s86q5U7pcNXWtLsMrZUzLsJQTf1wKtsUj/evTQDwFURG7B
+ AHT0yPD2uK5ABLwuuqEhqFbWBBZz1zMLDRnQg3nng0xeaulfSY8sxGgBgqAn6hF4cdjHRWdlEco
+ uJJT0ooGp7AgGDcGdz6D7EwbL0mMGWp6jVR5MZb9/sOWr4T01XwxxLD//wSU/LRRNHbjD+2fDDs
+ 0m4D2+nP9gzIB3E+YVXIEd/YlgurckdmbMRrBNelyUFPeKJU6cSNgc5hdFiRet8K1kAh3qQf935
+ T3vS91SzAhZgc6TlYn7dJ7x0w/XP/EJN50NkiPj2H/1SNRXyqmblH/AAYjuKZA1v3xzkiGbuO/k
+ Y6UGMs1nwic/Pbsop/KJQjI7SgCCusCurxygut/5ETLzxztWDklsTKqug
+X-Received: by 2002:a05:693c:87c2:10b0:38d:33a3:754b with SMTP id
+ 5a478bee46e88-38d33a383edmr16673692eec.2.1798521250445; 
+ Mon, 28 Dec 2026 21:14:10 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d11f40658sm59257793eec.28.2026.12.28.21.14.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 21:14:09 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Sumit Semwal <sumits@kernel.org>, Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH v6] dma-buf/sync_file: don't truncate the size of the
+ fence info array
+Date: Tue, 29 Dec 2026 14:13:54 +0900
+Message-ID: <20261229051355.2083-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261210221918.58930-1-z2ad0nam@gmail.com>
+References: <20261210221918.58930-1-z2ad0nam@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 05:00:40 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,79 +85,23 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/etnaviv: disable_irq() before suspend prevents GPU halt
-  during unbind
---
+Hi Christian,
 
-commit 42e0a5ef7af3e3ed9695b5684223b5b798fb3384
-Author: Yuansheng Yang <0xbeac@gmail.com>
+Could you take another look at v6 when you have time? The only code
+change from v5 is that I dropped the comment you pointed out.
 
-drm/etnaviv: disable IRQ before destroying workqueue in etnaviv_gpu_unbind()
+It applies to drm-misc-fixes as is. It no longer applies to
+drm-misc-next after bc1673beace7 ("dma-buf: improve robustness of
+dma_fence_unwrap_for_each v2"), so I can send a rebased version if you
+would rather take it there.
 
-This commit requests the GPU IRQ with IRQF_NO_AUTOEN, enables it in
-etnaviv_gpu_bind(), and reorders etnaviv_gpu_unbind() to stop the
-scheduler, disable the IRQ, and destroy the workqueue before suspending
-the hardware.
-
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 9faf528899225..9182ffc89575f 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-
-[ ... ]
-
-> @@ -1857,10 +1858,11 @@ static void etnaviv_gpu_unbind(struct device *dev=
-, struct device *master,
-> =20
->  	DBG("%s", dev_name(gpu->dev));
-> =20
-> -	destroy_workqueue(gpu->wq);
-> -
->  	etnaviv_sched_fini(gpu);
-> =20
-> +	disable_irq(gpu->irq);
-> +	destroy_workqueue(gpu->wq);
-> +
->  	if (IS_ENABLED(CONFIG_PM)) {
->  		pm_runtime_get_sync(gpu->dev);
->  		pm_runtime_put_sync_suspend(gpu->dev);
-
-[Severity: High]
-Does calling disable_irq() here prevent in-flight GPU jobs from retiring,
-stopping pm_runtime_put_sync_suspend() from halting the hardware before
-gpu->buffer and gpu->mmu_context are torn down?
-
-Because etnaviv_sched_ops has no .cancel_job callback, in-flight jobs keep
-running after etnaviv_sched_fini().  Each job holds runtime PM references
-from event_alloc() and credits in gpu->sched.credit_count that are only
-released when irq_handler() runs event_free() and signals the job fence.
-
-Disabling gpu->irq while jobs are active leaks those references and keeps
-credit_count non-zero.  Worse, destroy_workqueue() drains any pending
-sync_point_worker(), which calls etnaviv_gpu_start_fe() and restarts the
-GPU front-end after interrupts are already masked.
-
-Because the runtime PM usage count stays above zero (and
-etnaviv_gpu_rpm_suspend() returns -EBUSY while credit_count is non-zero),
-pm_runtime_put_sync_suspend() skips etnaviv_gpu_hw_suspend() and
-etnaviv_gpu_clk_disable().
-
-etnaviv_gpu_unbind() ignores that failure and immediately frees
-gpu->buffer and tears down gpu->mmu_context and the global IOMMU state
-while the GPU is still clocked and performing DMA against them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229044906.2618=
-216-1-0xbeac@gmail.com?part=3D1
+Thanks,
+Sanghyun
