@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25A6606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59971606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joB8NUKT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TI6t4Pi7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E71610F52D;
-	Tue, 29 Dec 2026 10:37:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8ECF910E11F;
+	Tue, 29 Dec 2026 10:38:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF86610E11F;
- Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36D6910E11F
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:38:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9333341111;
- Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E771F000DA;
- Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 08BE040B79;
+ Tue, 29 Dec 2026 10:38:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2451F000D9;
+ Tue, 29 Dec 2026 10:38:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798540624;
- bh=iRrzILRs1V9pN6ZK7QXi6H//up7mwEO2caewjhTtK0s=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=joB8NUKTY0Qm/M37dkzXdaG3K9Sx/c+nwJNUVW3oq6xAtArA4KzOYqMrfJGtjDyR9
- rYiar2yl83qt6WCv24pS/xbvSRheGIgWIqwGNpv9mEzrNLp5yE7lJqqNnaAlV40Ot2
- OOR5lZB0EhFgBi6bteachMDuqJOOz25c0F+6byfNJpwg9NdJDJH0MVvojVTfC+QYFa
- pjKNhu/O1upcWzdj4pDy75SDyApLzeRy/W/C/L4v7LX6ogjhXrInyhpsvbiBh9LSiI
- Z1h7EOHXIDbCwZ0NZCwE5UXikCXgwoe86xwecH3p+Ca9irCT99C8MmXurhZHui98ap
- HMdj9yRDFInZw==
-Message-ID: <sashiko-outbox-291364@kernel.org>
+ s=k20260515; t=1798540685;
+ bh=StjDOgUQGQGf/kJKpj76t8PQsnXWSW8A3P+i9bfiniQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=TI6t4Pi77fTtxdtovmxpG8DORte/SF88aDTNLLbptCkfi+sZ00zw+PYZZOExVqF6o
+ P44LjFKdUKMhobsG6M/kTfRVjgiw+hj7oierIXZGO7wxevSD3j1w/5CEh5fDKls0jw
+ P3ICqJU+Jx1VGFL1bMHgxscPrhNkPnVp9AQxSA7OqxBnLn/DO71Vv+4H8Ah3NRpuCu
+ LZPK+cNK5CSnr35UYGljN4mO7iXhbUgVSu71IuxJQB6+sLPBQi92MzhJyLlHyT+i8Z
+ rZk6ZD6YmuvqDGtpBpv+q7zTagleNzRYtKbTpC1Qtft5+7jZn3khtqlA/4Lb1NmaqL
+ Hu4pCohscOiyw==
+Message-ID: <sashiko-outbox-291368@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 06/19] drm/i915/dp: Pass the stream timings to the BW
- calculations
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-6-b7226080d648@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v9-6-b7226080d648@intel.com>
+Subject: Re: [PATCH] drm/imagination: Avoid deadlocks between GPU reset and
+ the watchdog
+To: "Pei Wang" <wang-p23@mails.tsinghua.edu.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261228210402.70242-1-wang-p23@mails.tsinghua.edu.cn>
+References: <20261228210402.70242-1-wang-p23@mails.tsinghua.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:37:03 +0000
+Date: Tue, 29 Dec 2026 10:38:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,101 +54,152 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/dp: FEC overhead leaks into uncompressed MST
-  mode_rate check
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/imagination: disable_irq() before reset_sem starves KCCB
+  waiters
+- [Medium] drm/imagination: TOCTOU in pvr_watchdog_worker() triggers
+  redundant hard reset
 --
 
-commit f57d7b1f25af91d2d8efa4b82bbec270cd517777
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+commit 99f88f74c7b8c8ae8af307944a008996876e0735
+Author: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 
-drm/i915/dp: Pass the stream timings to the BW calculations
+drm/imagination: Avoid deadlocks between GPU reset and the watchdog
 
-This patch adds intel_dp_stream_link_required() taking stream timings,
-output format, DSC slice count, and MST status, and switches DP mode
-validation, link configuration, and tunnel bandwidth callers to use it.
+This commit changes pvr_power_fw_disable() to use non-blocking
+cancel_delayed_work() during resets, guards watchdog KCCB stall polling
+with down_read_trylock(&pvr_dev->reset_sem), and moves disable_irq()
+before down_write(&pvr_dev->reset_sem) for hard resets.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/dr=
-m/i915/display/intel_dp_mst.c
-> index d9e2de24907e3..f7151120ac7cf 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/im=
+agination/pvr_power.c
+> index c7c160913d7cc..62ddbee42653d 100644
+> --- a/drivers/gpu/drm/imagination/pvr_power.c
+> +++ b/drivers/gpu/drm/imagination/pvr_power.c
+> @@ -96,7 +96,10 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool =
+hard_reset, bool rpm_suspe
+>  	int err;
+> =20
+>  	if (!hard_reset) {
+> -		cancel_delayed_work_sync(&pvr_dev->watchdog.work);
+> +		if (rpm_suspend)
+> +			cancel_delayed_work_sync(&pvr_dev->watchdog.work);
+> +		else
+> +			cancel_delayed_work(&pvr_dev->watchdog.work);
+> =20
+>  		err =3D pvr_power_request_idle(pvr_dev);
+>  		if (err)
 
 [ ... ]
 
-> @@ -1626,9 +1624,10 @@ mst_connector_mode_valid_ctx(struct drm_connector =
-*_connector,
->  			if (!drm_dp_is_uhbr_rate(max_link_clock))
->  				bw_overhead_flags |=3D DRM_DP_BW_OVERHEAD_FEC;
+> @@ -217,10 +220,13 @@ pvr_watchdog_worker(struct work_struct *work)
+>  	if (pm_runtime_get_if_in_use(from_pvr_device(pvr_dev)->dev) <=3D 0)
+>  		goto out_requeue;
 > =20
-> -			dsc =3D intel_dp_mode_valid_with_dsc(connector,
-> +			dsc =3D intel_dp_mode_valid_with_dsc(connector, true,
->  							   max_link_clock, max_lanes,
->  							   target_clock, mode->hdisplay,
-> +							   mode->htotal,
->  							   num_joined_pipes,
->  							   INTEL_OUTPUT_FORMAT_RGB, pipe_bpp,
->  							   bw_overhead_flags);
-> @@ -1639,7 +1638,28 @@ mst_connector_mode_valid_ctx(struct drm_connector =
-*_connector,
->  			continue;
->  		}
+> -	if (!READ_ONCE(pvr_dev->fw_dev.initialised))
+> +	if (!down_read_trylock(&pvr_dev->reset_sem))
+>  		goto out_pm_runtime_put;
 > =20
-> -		if (mode_rate > max_rate && !dsc) {
-> +		/*
-> +		 * The compressed stream's slice count depends on the joiner
-> +		 * candidate, so calculate the required BW for each of them.
-> +		 * Without a usable slice count the stream can't be compressed.
-> +		 */
-> +		if (min_link_bpp_is_compressed && dsc_slice_count) {
-> +			rate_slice_count =3D dsc_slice_count;
-> +			rate_bpp_x16 =3D min_link_bpp_x16;
-> +		} else {
-> +			rate_slice_count =3D 0;
-> +			rate_bpp_x16 =3D fxp_q4_from_int(18);
-> +		}
-> +
-> +		mode_rate =3D intel_dp_stream_link_required(connector, true,
-> +							  max_link_clock, max_lanes,
-> +							  mode->clock, mode->hdisplay,
-> +							  mode->htotal,
-> +							  rate_slice_count,
-> +							  INTEL_OUTPUT_FORMAT_RGB,
-> +							  rate_bpp_x16,
-> +							  bw_overhead_flags);
-> +		if (mode_rate < 0 || mode_rate > max_rate) {
->  			*status =3D MODE_CLOCK_HIGH;
->  			continue;
->  		}
+> -	stalled =3D pvr_watchdog_kccb_stalled(pvr_dev);
+> +	stalled =3D !pvr_dev->lost &&
+> +		  READ_ONCE(pvr_dev->fw_dev.initialised) &&
+> +		  pvr_watchdog_kccb_stalled(pvr_dev);
+> +	up_read(&pvr_dev->reset_sem);
+> =20
+>  	if (stalled) {
+>  		drm_err(from_pvr_device(pvr_dev), "FW stalled, trying hard reset");
 
 [Severity: Medium]
-Does moving mode_rate into the loop leak DRM_DP_BW_OVERHEAD_FEC into the
-uncompressed stream check?
+Can releasing reset_sem before calling pvr_power_reset() trigger a
+redundant hard reset after a soft reset has already recovered the GPU?
 
-On an 8b/10b MST link with a DSC- and FEC-capable hub that lacks
-passthrough_aux, the supports_dsc block sets DRM_DP_BW_OVERHEAD_FEC in the
-function-scoped bw_overhead_flags before the else branch computes mode_rate
-for an uncompressed 18 bpp stream (rate_slice_count =3D=3D 0).
+Because pvr_power_fw_disable() now uses non-blocking cancel_delayed_work()
+during a soft reset, an in-flight watchdog worker can race with a
+firmware-requested soft reset:
 
-intel_dp_link_bw_overhead() then applies the FEC overhead floor (~2.85%)
-even though intel_dp_needs_8b10b_fec() does not enable FEC for uncompressed
-8b/10b streams without DSC.
+kworker (watchdog)                IRQ thread (soft reset)
+pvr_watchdog_worker()
+  down_read_trylock(&reset_sem)
+  stalled =3D true
+  up_read(&reset_sem)
+                                  pvr_power_reset(pvr_dev, false)
+                                    down_write(&reset_sem)
+                                    cancel_delayed_work(&watchdog.work)
+                                    /* soft reset recovers GPU */
+                                    up_write(&reset_sem)
+  pvr_power_reset(pvr_dev, true)
+    down_write(&reset_sem)        <-- redundant hard reset
 
-Since the old !dsc guard on mode_rate > max_rate is also gone, valid
-uncompressed modes near the link bandwidth ceiling can be rejected with
-MODE_CLOCK_HIGH, contradicting the no-functional-change claim in the commit
-message.
+The unnecessary hard reset runs pvr_queue_device_post_reset() ->
+pvr_queue_start(), marking contexts with unfinished jobs as permanently
+faulty and defeating the soft reset.  A reset generation counter or a
+stall re-check under reset_sem would avoid acting on a stale observation.
 
-Keeping DRM_DP_BW_OVERHEAD_FEC in a local flags variable for compressed
-calculations, as intel_dp_mode_valid_format() does, would avoid tainting the
-uncompressed check.
+[ ... ]
+
+> @@ -521,17 +527,20 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool ha=
+rd_reset)
+>  	 */
+>  	WARN_ON(pvr_power_get_clear(pvr_dev));
+> =20
+> +	if (hard_reset)
+> +		disable_irq(pvr_dev->irq);
+> +
+>  	down_write(&pvr_dev->reset_sem);
+> =20
+>  	if (pvr_dev->lost) {
+> +		if (hard_reset)
+> +			enable_irq(pvr_dev->irq);
+>  		err =3D -EIO;
+>  		goto err_up_write;
+>  	}
+> =20
+>  	/* Disable IRQs for the duration of the reset. */
+> -	if (hard_reset) {
+> -		disable_irq(pvr_dev->irq);
+> -	} else {
+> +	if (!hard_reset) {
+>  		/*
+>  		 * Soft reset is triggered as a response to a FW command to the Host a=
+nd is
+>  		 * processed from the threaded IRQ handler. This code cannot (nor need=
+s to)
+
+[Severity: Medium]
+Can calling disable_irq() before down_write(&pvr_dev->reset_sem) starve
+active reset_sem readers waiting for KCCB completions?
+
+pvr_fw_structure_cleanup() holds down_read(&pvr_dev->reset_sem) across
+pvr_kccb_wait_for_completion(..., HZ, ...), which sleeps on kccb.rtn_q
+until pvr_kccb_wake_up_waiters() runs in the threaded IRQ handler:
+
+CPU0 (hard reset)                 CPU1 (object teardown)
+                                  pvr_fw_structure_cleanup()
+                                    down_read(&reset_sem)
+                                    pvr_kccb_send_cmd(...)
+                                    pvr_kccb_wait_for_completion(..., HZ)
+pvr_power_reset(pvr_dev, true)
+  disable_irq(pvr_dev->irq)       <-- blocks kccb.rtn_q wakeup IRQ
+  down_write(&reset_sem)          <-- waits up to HZ for CPU1
+
+Even when firmware is responsive, this stalls both the reader and the hard
+reset for the full HZ timeout while keeping an IRQF_SHARED line masked.
+Callers like pvr_free_list_release() then hit WARN_ON() on -ETIMEDOUT and
+free firmware objects without cleanup acknowledgment.
+
+Calling disable_irq() and enable_irq() before checking pvr_dev->lost also
+touches the IRQ line on an already-lost device, including after free_irq()
+if racing with pvr_remove().
+
+Deferring firmware-requested soft resets in process_fwccb_command() to a
+work item would avoid needing to invert disable_irq() and reset_sem.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
-dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228210402.7024=
+2-1-wang-p23@mails.tsinghua.edu.cn?part=3D1
