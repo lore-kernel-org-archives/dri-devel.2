@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F53606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 13:11:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E89F606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 13:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8fAmPQL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNoN4TXw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4C0B210F5B4;
-	Tue, 29 Dec 2026 13:11:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C314010F5BB;
+	Tue, 29 Dec 2026 13:12:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F92410F5B4
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 13:11:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3FE0C10F5BB;
+ Tue, 29 Dec 2026 13:12:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 86A2E41472;
- Tue, 29 Dec 2026 13:11:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577BB1F000D9;
- Tue, 29 Dec 2026 13:11:34 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 147C543421;
+ Tue, 29 Dec 2026 13:12:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD7F1F000D9;
+ Tue, 29 Dec 2026 13:12:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798549894;
- bh=5swJUN/EKRVnpIpct1TCIHIBwsBfAcpAMzVmeE/2onc=;
+ s=k20260515; t=1798549939;
+ bh=woYfNYhbAD4mwGpWnZTKF9jC27ACw+by9UK5lOKTqHA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N8fAmPQLaXQAUHnx4VlG7fYR+KSnbeiegGQXZsWu9Onu6WU2c0EzE2/G8J//azSip
- LyU4fbjiySYG7bGWV/bEXgK22dxv26Sj2LmAsJyk7BjgFAjcMAwq6fwoGCQVVcCIkv
- iCfH1GTI2Ivzbuljs4L969Uku5erGQ6t6Epxh269Gp29mxmLcQAt2hgm4XuLOgDqsa
- TlKdEfTlM9b5AYtVzR+qSfph2fEGFcFGDl/NUMXa5+R1q9L3Vuluf1FMBsVLEAZk9M
- VWfwZQMyGcZLSzQMappX0WlkjUQM48FG98T7Q6rv3flmNEjBr+MT4kVWEBY1ePXJD/
- 6aR/9D01aBzAg==
-Message-ID: <sashiko-outbox-291576@kernel.org>
+ b=UNoN4TXwOgi6doCS4W01Fa7Ji6fLlryWff77TVr6fBZKbn17ARv/u/8pDZA3vQ0ZF
+ ujg43NrG94N2oKxuzmcyVtZ+/vsZI0KOC9voiS4wFsEjtz3twL8X/OwS9VUkGvW9hD
+ BdfTLwI1+SVBLA0jhx1kjmjmaSUeE/GcEceh390wkpeBnP0qtshhKK6Mo2sUMNWzSy
+ 2pElhh6tt1pfTYU52P4IN4b+RexeohzxuwmdXq3BjczbLPRpF2usDU9cBFT0CmfwfR
+ ModI+lyIuJ1SLgmp1lv4wEgkWjDsrFHyUhMVAabcNMnQ7XDPhxHhu17rHS2a3DO+4H
+ +QEKYy573fFsA==
+Message-ID: <sashiko-outbox-291581@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] fbdev: omap2: take the mmap length from the pinned region
+Subject: Re: [PATCH] drm/radeon: fix UVD decode target min size calculation
 To: "Shahak Morag" <smorag@akamai.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-p-21-v1-1-1ae98ce64fea@akamai.com>
-References: <20261229-p-21-v1-1-1ae98ce64fea@akamai.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-p-11-v1-1-4ef91dc872b5@akamai.com>
+References: <20261229-p-11-v1-1-4ef91dc872b5@akamai.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:11:33 +0000
+Date: Tue, 29 Dec 2026 13:12:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,90 +60,67 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] fbdev: omap2: omapfb_mmap() races with setup_vrfb_rotation() on
-  rg->vrfb
+- [Medium] drm/radeon: missing width/height < 16 check in
+  radeon_uvd_cs_msg_decode()
 --
 
-commit 8a176f88052f70b6b7fb7c1cb8459f2d1045777e
+commit 825ad3c7abb0b36cfdc9951cb239e4bcd9d39741
 Author: Shahak Morag <smorag@akamai.com>
 
-fbdev: omap2: take the mmap length from the pinned region
+drm/radeon: fix UVD decode target min size calculation
 
-This commit changes omapfb_mmap() to derive the mapping length from the
-pinned region rg instead of fbi->fix.smem_len, using rg->size for normal
-regions and computing the 0-angle view size from rg->vrfb when VRFB
-rotation is enabled.
+This commit bounds width, height, and pitch to 4096 in
+radeon_uvd_cs_msg_decode() and computes the minimum decode target buffer
+size from pitch instead of width.
 
-> diff --git a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c b/drivers/vid=
-eo/fbdev/omap2/omapfb/omapfb-main.c
-> index b58ef8ed91135..32d51b0926401 100644
-> --- a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-> +++ b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-[ ... ]
-> @@ -1099,12 +1098,21 @@ static int omapfb_mmap(struct fb_info *fbi, struc=
-t vm_area_struct *vma)
+> diff --git a/drivers/gpu/drm/radeon/radeon_uvd.c b/drivers/gpu/drm/radeon=
+/radeon_uvd.c
+> index ded5747a58d13..b353782cbb0dd 100644
+> --- a/drivers/gpu/drm/radeon/radeon_uvd.c
+> +++ b/drivers/gpu/drm/radeon/radeon_uvd.c
+> @@ -365,6 +365,13 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, u=
+nsigned buf_sizes[])
 > =20
->  	rg =3D omapfb_get_mem_region(ofbi->region);
+>  	unsigned image_size, tmp, min_dpb_size;
 > =20
-> -	if (ofbi->rotation_type =3D=3D OMAP_DSS_ROT_VRFB)
-> +	/*
-> +	 * Take the length from rg as well: fix->smem_len can already
-> +	 * describe a different region if OMAPFB_SETUP_PLANE has run.
-> +	 */
-> +	if (ofbi->rotation_type =3D=3D OMAP_DSS_ROT_VRFB) {
->  		start =3D rg->vrfb.paddr[0];
-> -	else
-> +		/* the 0 angle view, as mapped by omap_vrfb_map_angle() */
-> +		len =3D 0;
-> +		if (rg->vrfb.vaddr[0])
-> +			len =3D rg->vrfb.yres * OMAP_VRFB_LINE_LEN *
-> +			      rg->vrfb.bytespp;
-> +	} else {
->  		start =3D rg->paddr;
-> -
-> -	len =3D fix->smem_len;
-> +		len =3D rg->size;
+> +	/* Reject dimensions that could overflow the size calculations */
+> +	if (width > 4096 || height > 4096) {
+> +		DRM_ERROR("Invalid UVD decoding dimensions (%ux%u)!\n",
+> +			  width, height);
+> +		return -EINVAL;
 > +	}
+> +
+>  	image_size =3D width * height;
+>  	image_size +=3D image_size / 2;
+>  	image_size =3D ALIGN(image_size, 1024);
 
-[Severity: High]
-Can reading rg->vrfb.vaddr[0], rg->vrfb.yres, and rg->vrfb.bytespp here
-race with setup_vrfb_rotation()?
+[ ... ]
 
-fb_mmap() holds fbi->mm_lock and omapfb_mmap() takes a shared read lock
-on rg->lock via omapfb_get_mem_region().  Meanwhile, FBIOPUT_VSCREENINFO
-holds fbi->lock instead of fbi->mm_lock, and omapfb_set_par() also takes
-only a shared read lock on rg->lock before calling setup_vrfb_rotation().
+> @@ -436,7 +443,8 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, un=
+signed buf_sizes[])
+>  	}
+> =20
+>  	buf_sizes[0x1] =3D dpb_size;
+> -	buf_sizes[0x2] =3D image_size;
+> +	/* the decoder writes the target with the pitch, not the width */
+> +	buf_sizes[0x2] =3D (pitch * height) * 3 / 2;
+>  	return 0;
+>  }
 
-CPU0                                   CPU1
-fb_mmap() [fbi->mm_lock]               do_fb_ioctl(FBIOPUT_VSCREENINFO)
-  omapfb_mmap()                          [fbi->lock]
-    omapfb_get_mem_region()              ...
-      down_read(&rg->lock)               omapfb_set_par()
-    if (rg->vrfb.vaddr[0])                 omapfb_get_mem_region()
-    load rg->vrfb.yres (old)                 down_read(&rg->lock)
-                                           setup_vrfb_rotation()
-                                             iounmap(vrfb->vaddr[0])
-                                             vrfb->vaddr[0] =3D NULL
-                                             omap_vrfb_setup()
-                                               vrfb->yres =3D new_yres
-                                               vrfb->bytespp =3D new_bpp
-    load rg->vrfb.bytespp (new)
-      <-- torn len passed to vm_iomap_memory()
+[Severity: Medium]
+Should the dimension check also reject width < 16 || height < 16, as
+amdgpu_uvd_cs_msg_decode() does?
 
-When a mode change lowers yres while raising bytespp, the torn length can
-exceed either configured VRFB view and cause vm_iomap_memory() to map
-out-of-range VRFB rows into userspace.  Any local user with access to
-/dev/fbN can trigger this with concurrent mmap() and FBIOPUT_VSCREENINFO.
+Replacing the 1024-byte aligned image_size with (pitch * height) * 3 / 2
+without a lower bound shrinks buf_sizes[0x2] for 1..15 sub-macroblock
+dimensions from 1024 bytes down to as little as 1 byte (for 1x1, pitch 1),
+below a single 16x16 NV12 macroblock.
 
-CPU0 can also pass the rg->vrfb.vaddr[0] check right before
-setup_vrfb_rotation() unmaps it, letting mmap() succeed even if
-omap_vrfb_map_angle() later fails.  On ARM, missing release/acquire
-ordering can also expose a non-NULL vaddr[0] with stale yres or bytespp.
-
-Holding fbi->mm_lock or an exclusive write lock on rg->lock around VRFB
-reconfiguration in setup_vrfb_rotation() would serialize this against
-omapfb_mmap().
+Sub-macroblock dimensions also truncate width_in_mb or height_in_mb to 0
+(and 0 yields 0-byte min_dpb_size and buf_sizes), letting
+radeon_uvd_cs_reloc() accept a 1-byte BO remainder.  On the non-VM UVD
+ring, firmware rounding up to 16x16 macroblocks could write past the BO.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-p-21-v1-1-=
-1ae98ce64fea@akamai.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-p-11-v1-1-=
+4ef91dc872b5@akamai.com?part=3D1
