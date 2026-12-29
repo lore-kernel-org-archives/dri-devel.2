@@ -2,71 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8555606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:42:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A4A606A683
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZGhe3TiE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lX3u2iho
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF5B210E23E;
-	Tue, 29 Dec 2026 18:42:07 +0000 (UTC)
-X-Greylist: delayed 366 seconds by postgrey-1.36 at gabe;
- Tue, 29 Dec 2026 18:42:01 UTC
-Received: from out-186.mta1.migadu.com (out-186.mta1.migadu.com
- [95.215.58.186])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98A8310E23E
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 18:42:01 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798569718; v=1; x=1799174518;
- b=ZGhe3TiEhTdQVTvdKymZIjT3F7H3MaQyEosPuFQM/Db0nzPneO642bJoLNs5bhQQ2IfpR+fN
- Mi/3G4duJcbWdOVEdxUsuhcKe01W7b/607DJc87CRpkm2A82T5MhR1ev6pNerGGimtBg+7naF/z
- OWUMhSIM2nUcgepkDvMI7PPA=
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
- Tue, 29 Dec 2026 18:35:53 +0000
-X-Mizu-Trace-ID: 626fb8cbd591fee9
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 10:35:45 -0800
-Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
-References: 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42F6610EBFF;
+	Tue, 29 Dec 2026 18:42:54 +0000 (UTC)
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com
+ [74.125.82.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B70910E983
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 18:42:48 +0000 (UTC)
+Received: by mail-dy1-f174.google.com with SMTP id
+ 5a478bee46e88-38a3a7cb097so12210762eec.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:42:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798569767; x=1799174567; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=c9yRGLGp7d5tzozr5I6+AmXKrh2Z0U/0vIZsqE6q8EQ=;
+ b=lX3u2ihoN+yvBxtMG6zUgXp2nR06Lys77VK3+l44SLxKUWTh/05ODVs0BwpJ8QHvAl
+ aOaZXg+XiDSjv2NSm4rWUV9ckrXVTso+8ZVLLB+GhzyRlkFiSxyA0vmR08V2PHyLNgsc
+ D2R3/4+4eC9o6++QLIoX1g4Q+KulSHPY2NCrbJEcqBBghSGTKhwxHeEbceE4HtVyw8Ci
+ 9/mfWtKo362vVN0hyTJkPrxpoxxi6Lo07wt29bWghviZSEPXY8STpWHG32woU5RgUCHf
+ kdfo8zjB/tLsnKikvJKLD0b82E7IXwd9Fw0AQP0szgvThdEn4GSQX3lLPFalonNXP6Kf
+ gZWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798569767; x=1799174567;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=c9yRGLGp7d5tzozr5I6+AmXKrh2Z0U/0vIZsqE6q8EQ=;
+ b=gvvBF+mo89tHxoyOi9ncDk4Hv0j2TCHXXcnulFSiRqQMVVSYtB0nh80yl2WuesXSUI
+ RVL0FtNwdj3R+YlOGT2yojtZgMMnvEd+BZjagXHjiL30DYcazSsRppgHvYAUp0g/DMeI
+ sY3WWq0pG9/PH+7JUpls8wPNRy+k2tDr2u5oXoP4/VhWMO+q3N+LYj1XboipMOFMFym5
+ v+Sb9d1aIfDeC9sP96QSOflOe0pBvuMjjxifi2IVO0WGPma5i4RJ7NRyQj9QAltZn1zI
+ 2mDkR2IZAiA4s8k0iZbIqZE/qrTJ2Cy7f8QDeSxsiV6yEXiFMRDIoDcaJ4gIHhCghgBI
+ rfKg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHCO9xxRKFYfWo3ZMPsSPvoGuoqgIZ+dp8rdo7iAHQjix1wfgpbNoSv9XzGhQhSSdSKSjl/BhpotQE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFL3u6tTvrDhxbBtw1DiOEHIzIzSIQSH+ENukpTxt0gIEWRbLsf
+ 3OdXv+xwhk0PzWwisoxQgCYRuOYhJmizGeJbcAmZ5yeoCNqlPv7wFqt9
+X-Gm-Gg: AZFdTZcWei5UG18kKt0HywuP17jDilL0LjCcc+kc3X5kBNF9fGg5dPT33IlmTUqcGEm
+ NGERu+UXVMMpiQeqseM7bjtOHXFVmZ5i8ghZnOsYlloni6dY75OJ1v9ayvBWXI/noZf2oJkzXfR
+ CwdUhMwDm51NZoQjo26qwLHIn31jpTSHM353uI6X6J+m/TKGsLblLu5mEkd/BLuPhRrerUnx5pe
+ 8bK5O321jPbm9rLAiUEyk4IDy6l5LNGEQeUGd4GI+KwRuzE7Zn9akZRYeVMqmp5PSgtXzYziAGh
+ iY1xaFn0+c/7Aoq8VRN0GEM/8ojM6OXlI9e9p7K4VM0NVbqkRQOh8DvphB8OjbkxZMttpOZZ8lZ
+ OxNlcq0nLzd2ahwPYD4AZsmrgDo/SPrZHZmatnZ/pFpAOqiSPYtUHtD7Yo3cxxZjZsQLVtOhh5U
+ Wsp+iQl7EaOry2EE1k8VbGAGXRFBLMGApV5Nj7O/pUCVzu8IB74q/h3gel3Pc0Rc2IqzXrYY5B8
+ NNXbfLnXvwOD832UnpbRm+vMtODA+ggc43n6bDWy14mCF6ZJwOcmGRVaiki406r4w0f37IynPN9
+ zzupfVPB9CL41WSPhxpnRjHOh2ifocdcol9/rkb2fbShpFYMhHugJj/wjEjqvvSkQHmlt/jJUT/
+ AAuxp9AGW7qOC
+X-Received: by 2002:a05:7300:1825:b0:38d:d54:5cea with SMTP id
+ 5a478bee46e88-38d0d545ebfmr27684145eec.29.1798569767184; 
+ Tue, 29 Dec 2026 10:42:47 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d4f4535c9sm22381291eec.5.2026.12.29.10.42.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 10:42:45 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org, olvaffe@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Wahid Khan <wahidzk0091@gmail.com>
+Subject: [PATCH v5 0/4] drm/virtio: fix failed resume and suspend races
+Date: Wed, 30 Dec 2026 00:12:33 +0530
+Message-ID: <20261229184237.3310076-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -81,128 +88,61 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
+Patch 1 is the v3 patch, extended. A resume which fails leaves the driver
+bound with pointers to freed virtqueues, which an unprivileged client of
+the render node can then use. Patches 2 and 3 fix older problems on the same
+path which the reviews of v3 pointed out. Patch 4 makes the ioctls fail on a
+device which did not come back.
 
-> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-> or driver-allocated pages mapped into userspace) no longer maintain a
-> mapcount or contribute to NR_FILE_MAPPED.
-> 
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Jonathan Corbet <corbet@lwn.net>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: linux-mm@kvack.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-fsdevel@vger.kernel.org
-> ---
->  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->  2 files changed, 20 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-> index f000296e5ab37..b48960de5d272 100644
-> --- a/Documentation/admin-guide/mm/pagemap.rst
-> +++ b/Documentation/admin-guide/mm/pagemap.rst
-> @@ -50,7 +50,9 @@ There are four components to pagemap:
->     process. Bit 56 is clear when any page page of the larger allocation
->     is *maybe* mapped in a different process. In some cases, a large allocation
->     might be treated as "maybe mapped by multiple processes" even though this
-> -   is no longer the case.
-> +   is no longer the case. For pages that are not tracked by reverse mapping
-> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-> +   is always clear.
->  
->     Efficient users of this interface will use ``/proc/pid/maps`` to
->     determine which areas of memory are actually mapped and llseek to
-> @@ -62,7 +64,9 @@ There are four components to pagemap:
->     (e.g., THP) is mapped. In these configurations, the average number of
->     mappings per page in this larger allocation is returned instead. However,
->     if any page of the large allocation is mapped, the returned value will
-> -   be at least 1.
-> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-> +   certain driver-allocated pages mapped into userspace) report 0 even when
-> +   mapped.
->  
->  The page-types tool in the tools/mm directory can be used to query the
->  number of times a page is mapped.
-> @@ -183,7 +187,9 @@ LRU related page flags
->  9 - RECLAIM
->     The page will be reclaimed soon after its pageout IO completed.
->  11 - MMAP
-> -   A memory mapped page.
-> +   A memory mapped page. Not set for pages that are not tracked by reverse
-> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +   userspace).
->  12 - ANON
->     A memory mapped page that is not part of a file.
->  13 - SWAPCACHE
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index 8696359b06498..5c7c4c3337fd0 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
->  as an approximation for the number of mappings of a page. The PSS calculation
->  will be imprecise in this case.
->  
-> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
-> +Such pages are accounted as "private" and contribute their full size to PSS
-> +even when mapped multiple times.
-> +
+v4: https://lore.kernel.org/r/20261229170049.3268035-1-wahidzk0091@gmail.com
+v3: https://lore.kernel.org/r/20261229092616.2927058-1-wahidzk0091@gmail.com
 
-This makes the vDSO show up as Private_Clean in every process, so it looks
-like memory that only that process uses. Could we account these pages as
-shared instead, like smaps_account() already does for non-present entries
-("maybe shared, but not sure how often")? That would also match pagemap,
-which never reports them as exclusively mapped.
+Changes since v4:
 
->  "Referenced" indicates the amount of memory currently marked as referenced or
->  accessed.
->  
-> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->  Note that some kernel configurations do not track the precise number of times
->  a page part of a larger allocation (e.g., THP) is mapped. In these
->  configurations, "mapmax" might correspond to the average number of mappings
-> -per page in such a larger allocation instead.
-> +per page in such a larger allocation instead. Pages that are not tracked by
-> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
->  
->  1.2 Kernel data
->  ---------------
-> @@ -1191,7 +1198,9 @@ Mapped
->                files which have been mmapped, such as libraries. Note that some
->                kernel configurations might consider all pages part of a larger
->                allocation (e.g., THP) as "mapped", as soon as a single page is
-> -              mapped.
-> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
-> +              vDSO or certain driver-allocated pages mapped into userspace)
-> +              are not included.
+ - 1/4: sync a dropped transfer through the drm_device's parent, as
+   vgdev->vdev may be gone after unbind.
+ - 2/4: wait for the workers before a queue is stopped. v4 could lose the
+   release of a resource on a normal suspend.
+ - 2/4: wait for running kicks before the device reset, not after it.
+ - 2/4: drop the unlocked looks at the virtqueue pointers which a stopped
+   queue covers, and make virtio_gpu_wait_queue() static.
+ - 4/4: fail opening a buffer handle too.
 
-Does Mlocked need the same note? mlock_pte_range() now skips these pages,
-so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
-longer in Mlocked.
+Changes since v3:
 
->  Shmem
->                Total memory used by shared memory (shmem) and tmpfs
->  KReclaimable
-> 
-> -- 
-> 2.53.0
-> 
-> 
+ - 1/4: a resume which failed now stays failed. v3 let a later suspend and
+   resume bring the device back, although the guest and the host no longer
+   agreed about which resources and contexts existed.
+ - 1/4: end the waits of dropped commands. mmap() of a blob slept forever
+   and blocked the next suspend. A UUID request would do the same.
+ - 1/4: do not cache a capset which can never become valid, give the pages
+   of a dropped transfer back to the CPU, keep the panic handler out of the
+   missing virtqueues.
+ - 2/4, 3/4, 4/4: new.
+
+Not handled here:
+
+ - KMS updates still report success on a device which failed to resume, as
+   their commands are dropped.
+ - obj_restore_lock can be used after mutex_destroy() when an object is
+   freed after unbind. That is older than this series and is already
+   addressed by other patches on the list.
+ - 3/4 could instead be done in the DRM core for every user of the suspend
+   helper. I kept it in the driver.
+ - Bin Luo's "fix teardown workqueue UAF and unplug BO leak" also releases
+   the objects of dropped commands. I will rebase on it if it goes in first.
+
+Tested with KASAN and lockdep in QEMU on virtio-gpu and virtio-gpu-gl, with
+failslab failing virtio_gpu_find_vqs() during resume, and with hibernation
+without the fault. The lost release was reproduced with a debug patch which
+holds back a completion: v4 dropped RESOURCE_UNREF in 3 of 3 runs, this
+series in none of 5. The other races closed by 2/4 were not reproduced, and
+the UUID, panic, PRIME import and dropped transfer paths are checked by
+reading the code only.
