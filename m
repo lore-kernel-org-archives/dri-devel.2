@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F6A606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD06A606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RAJ+8+GS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jkLXwlL7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A27410F524;
-	Tue, 29 Dec 2026 10:25:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5680110F52B;
+	Tue, 29 Dec 2026 10:26:01 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B544B10F4CE;
- Tue, 29 Dec 2026 10:25:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAC3E10F4D3;
+ Tue, 29 Dec 2026 10:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539904; x=1830075904;
+ t=1798539878; x=1830075878;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=eH7on/qVi4e1mrVzDz7SQ65mw4IRY3CW4yd8zEcl+M4=;
- b=RAJ+8+GSZSRb4w8qgVG73JXL2O1o4xcy+V7HMZvEvPo+fPSuvVyb5r9u
- s/zZSL/AFXW4pqe0jls8DmqvqEM5P5GfCNEU5fK1xUsyL0t/39OEdjw8W
- KCBB7jzuyu/Hpb5517u4OiHFborEAwTkUF0K+OTTn9QErLTPKtgKDsiJC
- lrTrnc/fcCo3yF/U+mxSEpwdgK4hMccAU382N5wCXn+ZcoJdzPCY5xbq/
- Hw1Q74owqaGIIxw/Z0ePDo52QZ1cDPsD2UmXsQzezIVSf4C3dnNrcsAgx
- 90+RQISV960bsYq0/gZZcIX5J0AsQDBqqMhouq/oLITDhi+qLs3tyaeOH w==;
-X-CSE-ConnectionGUID: CePWwBBDSqK/FdBBGgg9/A==
-X-CSE-MsgGUID: vE2JvNANSbGe428yHSLlQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366999"
+ bh=IJyoUMSjXjqrLZX/4feb+IQZ1ggMFssDRa0KIQdJ6Sc=;
+ b=jkLXwlL7KU/UNRswgOh9XY1v2bhkjm7x0A/6nu4+ve34cFbuthDOJR5U
+ F7UcNZTW0gYOVN1xx56cdFGfIj/E3BXEjLqiPdamKqwJJA8IjjZ65X7Np
+ tF4S8yJE7VBKlpTgvu2b6XL9D8phny3LZG7X++55sabuiLiS7V+xAzgMM
+ lRVn8Q1LsPJojndeyhKOXajgVKZ/AdHMtYP5Tgb9PI0GGecbwgPJkr1Az
+ WEwPWG5TI41GzWOACIX2WwlNL2pu/ZJ9UN3nPeAfeq+RCd1mfAlC7ZEzo
+ vcJc3LvezttVDE9tGCSB3sBDGQFHKQUFHXm+bQ6YJTWJnE4vYmPCoWP3+ w==;
+X-CSE-ConnectionGUID: +42l0pR5TAWPxkwxyuE7Xg==
+X-CSE-MsgGUID: 3T/Qmvy0TjWBbUSdxQsPbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366925"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366999"
+   d="scan'208";a="7366925"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:25:04 -0800
-X-CSE-ConnectionGUID: WPoMhu4kTQaQtbqqMbnFeA==
-X-CSE-MsgGUID: nHfyFqdnQRmP27COxGYbnA==
+ 29 Dec 2026 02:24:38 -0800
+X-CSE-ConnectionGUID: zBNnDRfSSPu3IYmHG3nJBA==
+X-CSE-MsgGUID: v0KIo4sMSfyncwo+K1GVDA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488569"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488500"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:25:01 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:35 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:40 +0530
-Subject: [PATCH v9 15/19] drm/i915/display: Program the DP symbol based
- timing generator
+Date: Tue, 29 Dec 2026 15:48:29 +0530
+Subject: [PATCH v9 04/19] drm/i915/display: Add HAS_DP_SYMBOL_TG()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-15-b7226080d648@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-4-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,198 +73,28 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Program the 128 bit LL symbol Data M/N before the LINK_N write which
-arms the double buffered update, the LL symbol HACT/HTOTAL/CHUNK_SIZE
-along with the other transcoder timings, and enable the timing
-generator via TRANSCONF.DP_Symbol_TG_Enable before the transcoder is
-enabled. Read out the state, and disable the timing generator when
-disabling the transcoder.
+Add a macro for the display versions with the DP link layer (LL) symbol
+based timing generator.
 
-v3: Remove redundant HAS_DP_SYMBOL_TG (Jani)
-    Use intel_de_read64_2x32()
-v8: Split the audio Hblank Early handling to a separate patch (Chaitanya)
-v9: Clear also TRANS_LLSYM_CHUNK_SIZE when disabling the symbol TG
-    (Sashiko)
-
-Bspec: 68849, 68922, 68943, 69961
+Bspec: 68849, 69961
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_ddi.c     |  2 +
- drivers/gpu/drm/i915/display/intel_display.c | 93 ++++++++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_display.h |  1 +
- 3 files changed, 96 insertions(+)
+ drivers/gpu/drm/i915/display/intel_display_device.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-index 983c9758706b7945993134a677a295197a5dd09f..497db4a660078d8e9ac79a13eb7b7f74ceb6f91d 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -4134,6 +4134,7 @@ static void intel_ddi_read_func_ctl_dp_sst(struct intel_encoder *encoder,
- 			REG_FIELD_GET(TRANS_DDI_MST_TRANSPORT_SELECT_MASK, ddi_func_ctl);
- 
- 	intel_cpu_transcoder_get_m1_n1(crtc, cpu_transcoder, &crtc_state->dp_m_n);
-+	intel_cpu_transcoder_get_llsym_m_n(crtc_state);
- 	intel_cpu_transcoder_get_m2_n2(crtc, cpu_transcoder, &crtc_state->dp_m2_n2);
- 
- 	crtc_state->enhanced_framing =
-@@ -4170,6 +4171,7 @@ static void intel_ddi_read_func_ctl_dp_mst(struct intel_encoder *encoder,
- 			REG_FIELD_GET(TRANS_DDI_MST_TRANSPORT_SELECT_MASK, ddi_func_ctl);
- 
- 	intel_cpu_transcoder_get_m1_n1(crtc, cpu_transcoder, &crtc_state->dp_m_n);
-+	intel_cpu_transcoder_get_llsym_m_n(crtc_state);
- 
- 	if (DISPLAY_VER(display) >= 11)
- 		crtc_state->fec_enable =
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 2919e04d9ae89b21f22ddaaf7afe4e3d97416c6a..a08a448c8945e3d4aa9da690aa576de3f7c86506 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -596,6 +596,15 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
- 
- 	if ((val & TRANSCONF_ENABLE) == 0)
- 		intel_wait_for_pipe_off(old_crtc_state);
-+
-+	/* Disable the DP symbol based timing generator */
-+	if (old_crtc_state->dp_symbol_tg.enable) {
-+		intel_de_rmw(display, TRANSCONF(display, cpu_transcoder),
-+			     TRANSCONF_DP_SYMBOL_TG_ENABLE, 0);
-+		intel_de_write(display, TRANS_LLSYM_HACT(display, cpu_transcoder), 0);
-+		intel_de_write(display, TRANS_LLSYM_HTOTAL(display, cpu_transcoder), 0);
-+		intel_de_write(display, TRANS_LLSYM_CHUNK_SIZE(display, cpu_transcoder), 0);
-+	}
- }
- 
- void intel_set_plane_visible(struct intel_crtc_state *crtc_state,
-@@ -1670,6 +1679,52 @@ static void hsw_set_frame_start_delay(const struct intel_crtc_state *crtc_state)
- 		     HSW_FRAME_START_DELAY(crtc_state->framestart_delay - 1));
- }
- 
-+static void intel_cpu_transcoder_set_llsym_m_n(const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+	enum transcoder transcoder = crtc_state->cpu_transcoder;
-+	const struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
-+
-+	if (!tg->enable)
-+		return;
-+
-+	/*
-+	 * These are double buffered, updated by the LINK_N write in
-+	 * intel_set_m_n(), so must be written before that.
-+	 */
-+	intel_de_write(display, DP_LLSYM_DATAM(display, transcoder, 0),
-+		       lower_32_bits(tg->data_m[0]));
-+	intel_de_write(display, DP_LLSYM_DATAM(display, transcoder, 1),
-+		       upper_32_bits(tg->data_m[0]));
-+	intel_de_write(display, DP_LLSYM_DATAM_EXT(display, transcoder, 0),
-+		       lower_32_bits(tg->data_m[1]));
-+	intel_de_write(display, DP_LLSYM_DATAM_EXT(display, transcoder, 1),
-+		       upper_32_bits(tg->data_m[1]));
-+	intel_de_write(display, DP_LLSYM_DATAN(display, transcoder, 0),
-+		       lower_32_bits(tg->data_n[0]));
-+	intel_de_write(display, DP_LLSYM_DATAN(display, transcoder, 1),
-+		       upper_32_bits(tg->data_n[0]));
-+	intel_de_write(display, DP_LLSYM_DATAN_EXT(display, transcoder, 0),
-+		       lower_32_bits(tg->data_n[1]));
-+	intel_de_write(display, DP_LLSYM_DATAN_EXT(display, transcoder, 1),
-+		       upper_32_bits(tg->data_n[1]));
-+}
-+
-+void intel_cpu_transcoder_get_llsym_m_n(struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+	enum transcoder transcoder = crtc_state->cpu_transcoder;
-+	struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
-+
-+	if (!tg->enable)
-+		return;
-+
-+	tg->data_m[0] = intel_de_read64_2x32(display, DP_LLSYM_DATAM(display, transcoder, 0));
-+	tg->data_m[1] = intel_de_read64_2x32(display, DP_LLSYM_DATAM_EXT(display, transcoder, 0));
-+	tg->data_n[0] = intel_de_read64_2x32(display, DP_LLSYM_DATAN(display, transcoder, 0));
-+	tg->data_n[1] = intel_de_read64_2x32(display, DP_LLSYM_DATAN_EXT(display, transcoder, 0));
-+}
-+
- static void hsw_configure_cpu_transcoder(const struct intel_crtc_state *crtc_state)
- {
- 	struct intel_display *display = to_intel_display(crtc_state);
-@@ -1680,6 +1735,7 @@ static void hsw_configure_cpu_transcoder(const struct intel_crtc_state *crtc_sta
- 		intel_cpu_transcoder_set_m1_n1(crtc, cpu_transcoder,
- 					       &crtc_state->fdi_m_n);
- 	} else if (intel_crtc_has_dp_encoder(crtc_state)) {
-+		intel_cpu_transcoder_set_llsym_m_n(crtc_state);
- 		intel_cpu_transcoder_set_m1_n1(crtc, cpu_transcoder,
- 					       &crtc_state->dp_m_n);
- 		intel_cpu_transcoder_set_m2_n2(crtc, cpu_transcoder,
-@@ -2927,6 +2983,19 @@ void intel_set_transcoder_timings(const struct intel_crtc_state *crtc_state,
- 		intel_de_write(display, DP_MIN_HBLANK_CTL(transcoder),
- 			       crtc_state->min_hblank);
- 	}
-+
-+	if (crtc_state->dp_symbol_tg.enable &&
-+	    transcoder != TRANSCODER_CMTG0 &&
-+	    transcoder != TRANSCODER_CMTG1) {
-+		const struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
-+
-+		intel_de_write(display, TRANS_LLSYM_HACT(display, transcoder),
-+			       TRANS_LLSYM_HACT_VAL(tg->hactive - 1));
-+		intel_de_write(display, TRANS_LLSYM_HTOTAL(display, transcoder),
-+			       TRANS_LLSYM_HTOTAL_VAL(tg->htotal - 1));
-+		intel_de_write(display, TRANS_LLSYM_CHUNK_SIZE(display, transcoder),
-+			       TRANS_LLSYM_CHUNK_SIZE_VAL(tg->chunk_size));
-+	}
- }
- 
- void intel_set_transcoder_timings_lrr(const struct intel_crtc_state *crtc_state,
-@@ -3093,6 +3162,26 @@ static void intel_get_transcoder_timings(struct intel_crtc *crtc,
- 	if (DISPLAY_VER(display) >= 30)
- 		pipe_config->min_hblank = intel_de_read(display,
- 							DP_MIN_HBLANK_CTL(cpu_transcoder));
-+
-+	if (HAS_DP_SYMBOL_TG(display)) {
-+		tmp = intel_de_read(display, TRANSCONF(display, cpu_transcoder));
-+
-+		if (tmp & TRANSCONF_DP_SYMBOL_TG_ENABLE) {
-+			struct intel_dp_symbol_tg *tg = &pipe_config->dp_symbol_tg;
-+			u32 hact, htotal, chunk_size;
-+
-+			hact = intel_de_read(display, TRANS_LLSYM_HACT(display, cpu_transcoder));
-+			htotal = intel_de_read(display,
-+					       TRANS_LLSYM_HTOTAL(display, cpu_transcoder));
-+			chunk_size = intel_de_read(display,
-+						   TRANS_LLSYM_CHUNK_SIZE(display, cpu_transcoder));
-+
-+			tg->enable = true;
-+			tg->hactive = REG_FIELD_GET(TRANS_LLSYM_HACT_MASK, hact) + 1;
-+			tg->htotal = REG_FIELD_GET(TRANS_LLSYM_HTOTAL_MASK, htotal) + 1;
-+			tg->chunk_size = REG_FIELD_GET(TRANS_LLSYM_CHUNK_SIZE_MASK, chunk_size);
-+		}
-+	}
- }
- 
- static void intel_joiner_adjust_pipe_src(struct intel_crtc_state *crtc_state)
-@@ -3417,6 +3506,10 @@ static void hsw_set_transconf(const struct intel_crtc_state *crtc_state)
- 	    crtc_state->output_format != INTEL_OUTPUT_FORMAT_RGB)
- 		val |= TRANSCONF_OUTPUT_COLORSPACE_YUV_HSW;
- 
-+	/* Must be set before the transcoder is enabled, so only on modeset */
-+	if (crtc_state->dp_symbol_tg.enable)
-+		val |= TRANSCONF_DP_SYMBOL_TG_ENABLE;
-+
- 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
- 	intel_de_posting_read(display, TRANSCONF(display, cpu_transcoder));
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
-index fbba7b9b4181ee9f3d42e5b18927af8f303dea44..60f4dfcfd44b3cce18d1c9ad8fdeb87663656d12 100644
---- a/drivers/gpu/drm/i915/display/intel_display.h
-+++ b/drivers/gpu/drm/i915/display/intel_display.h
-@@ -440,6 +440,7 @@ void intel_cpu_transcoder_get_m2_n2(struct intel_crtc *crtc,
- 				    enum transcoder cpu_transcoder,
- 				    struct intel_link_m_n *m_n);
- int intel_dotclock_calculate(int link_freq, const struct intel_link_m_n *m_n);
-+void intel_cpu_transcoder_get_llsym_m_n(struct intel_crtc_state *crtc_state);
- int intel_crtc_dotclock(const struct intel_crtc_state *pipe_config);
- int intel_max_uncompressed_dotclock(struct intel_display *display);
- enum intel_display_power_domain intel_port_to_power_domain(struct intel_digital_port *dig_port);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
+index 769a634f5a7e46d6f8485ac3247e2c3138705910..a57494ce41cf58613c4ad135cfc22cbf22d6b63c 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_device.h
++++ b/drivers/gpu/drm/i915/display/intel_display_device.h
+@@ -169,6 +169,7 @@ struct intel_display_platforms {
+ #define HAS_DP20(__display)		((__display)->platform.dg2 || DISPLAY_VER(__display) >= 14)
+ #define HAS_DPT(__display)		(DISPLAY_VER(__display) >= 13)
+ #define HAS_DP_MST(__display)		(DISPLAY_INFO(__display)->has_dp_mst)
++#define HAS_DP_SYMBOL_TG(__display)	(DISPLAY_VER(__display) >= 35)
+ #define HAS_DSB(__display)		(DISPLAY_INFO(__display)->has_dsb)
+ #define HAS_DSC(__display)		(DISPLAY_RUNTIME_INFO(__display)->has_dsc)
+ #define HAS_DSC_3ENGINES(__display)	(DISPLAY_VERx100(__display) == 1401 && HAS_DSC(__display))
 
 -- 
 2.25.1
