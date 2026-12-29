@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17943606A330
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABC5606A682
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:45:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgFZXiOZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2t97GmP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 951A410F58F;
-	Tue, 29 Dec 2026 11:44:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B8AF10F577;
+	Tue, 29 Dec 2026 11:44:54 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9395B10F572;
- Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F048710F57C;
+ Tue, 29 Dec 2026 11:44:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 45ED1444A7;
- Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5124F44583;
+ Tue, 29 Dec 2026 11:44:36 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798544673;
- b=MHuEpcsP1fmd59f50vUcNi5wC1/BHBXL01D+hIQkDoQ1hHmoCySMp2ZsQbIdaB4VrOdV
- jqJmbdlqBy4m5hyOUlPajDPhIdTy7/10cdlhpXpwT7cNhVLlC/QFnjKDX+9kJUWs9+mDt
- 7ACVh3IhhLVy7C5U1D0JksGrt5+TKAn/dTCY+OKcENbsJJzcQqWj0KpyRTsdnARABDrpI
- 6YEd68jQB280uHvFG+TSitk4xtM/LKNDUWM6x7gGl2/lKcX1t1c8+WQa+nhmpwM84jxvp
- L+2vS5c9WtAEkkITDbXK3tLqASoCAM0F4zys14pQTFzF3knpIOxpItKM4eQ0EGl6Z5A==
+ t=1798544676;
+ b=t9Cw4xK35UmX/spDqRPvboVL2yUhOtbhwpUUshdm6koCZk0DreLpH/uClyfkBDdE4u/L
+ dHtDIEXJpHAw0Xn3Vo/j/3o/zTfUAAqyV9NuMSlQ5TwW/EQ86jJtJbULnWSLlUnZNRFGU
+ tuOUq9UenP5kAAw06x47coEAIu5RGpY1PIEsBYiA0aJm3RrfKFQ4Ueyhd0Kut0hQR9dLN
+ jnBBG6XnZyFMwljVOhEXNwYNAuwu+SSPlfQlJiYiGnESfQ6LT+FG72YYlCvn9q5H4Blf5
+ jkLv8Lz9UUiDez/9k+W8+ncf8OXZP4k2Y3bYeXVWmtumVfWfAmOfm1RPsxnpAfkzchQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798544673;
+ c=relaxed/relaxed; t=1798544676;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=JtPFOBD5Lb/N1dMktos6mxyEg1itByyhAS7QjlbHrDU=;
- b=P76Ouza0jZNYOOtY82GAYN3N8l8IgjMwmF7Y3w8ctDrWVk0GrVH+wCz0FGxsbDVpm/3E
- S32rLbSHhG3hEOL12MGi4EnWBd8EBFtGn27OFYD+9/9KLYblWk2smAWaIDi3od6CP7mOB
- gEJPBwNwIMmgTsmTZhB3Bi8tdMB5RmkCNp6TBmtBFEFloTgcjQoBByCu0Iw2CqSViEH4i
- yuASBVoneXOMbg3l2M3Y501F0lTCgykVTYApF0PUzguozpqilEWLQuKaLXNaSoMsTQ7Nj
- vHllWDW7J7oJBT8CvTYMcbtD2ysSzV+t0xzuDROH5kVH9YIXxfwhn8O4Kp01qWpfbfw==
+ bh=Hx3fUHfi3W76K347IoXCTYeNQS0N2lhNeBCwboJ5xO8=;
+ b=reICwyfL2HvipXi8AVqLFv3T/s7lrKTazRXX2AAcD0zYmUGwPUmytefGfFiF3sOhID9b
+ M6DlaOLfAkFEEQ7aO+T7KXHLgBd4IeJ3hHlhRDLjJ1AS7fG/SJNDkcO9uGVpUWCVAC7rk
+ B/tJsxOVyybi2jJ0hoTTMZDTRUjyR/G/2co9qMsIbr4wpS4ZrBeUmRlLcLcl5PEliIstV
+ b/kmWENcJnDT5Kkd5Z8iewWW+U1gmizycFCa7GjKL+woO01hKwbzQ8YgmjQqwo/vUe0fW
+ PdinkDi6WT/APgrat06o86/uLMwkCKV8KQMy6+5t+wDav8cm7+UnK7SfO+v9+uIhzAg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 74B651F000DC;
- Tue, 29 Dec 2026 11:44:31 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 30D141F00AC4;
+ Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798544673;
- bh=JtPFOBD5Lb/N1dMktos6mxyEg1itByyhAS7QjlbHrDU=;
+ s=k20260515; t=1798544676;
+ bh=Hx3fUHfi3W76K347IoXCTYeNQS0N2lhNeBCwboJ5xO8=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=OgFZXiOZX74jrfN7kX4Kfw1z8g+/bM7RRMFpr+1eNGFZqaMsFVdgh4qURYY19JP24
- SNS9gUV4l5GN9/DibjFb8EX5GrOa4JHRlaIjJQD/p8bLZv8l26gNYSvJ+U5/bMAhQe
- A4C0yWm4B8hdPKc/FJB8dGIydQQ9tmITqiqoAMQlWzEDnNA0S/CX4V1NcZf9QBOnE8
- PrG6Pr5Qn3xjPgIrtlp5N1de5dFlT8tBLRsNlBgGMNQUoPc6+dZJW/1v1IzPDdlLPr
- R9B7UhqUSyA6NkgW1hqHVD1ekV8nkOlWUvtAihemhWEXGqDPuXVWVBW2ehSf5zfATm
- qdyZhFT3o9FIQ==
+ b=n2t97GmPgrJFSjW7j4xoaYVv+Ont6LaoeKOAeHQ9dw2AjuBncqVlA4RNy5Sy4+Joo
+ khyCVTifKXVUubKKJnjqlc80cbf6NN4GSbeK+4sY/CjX5DqZpKcMkCWeFywlWgefOq
+ hz7ehZqT9y9Mhnu172yDLAUq6jEFE3KInsiTyviRVJO1G1QcBz8HQnHo9DN95gkatm
+ JoqOsrFxhaXPkOflekIfW0BqLcvjmJY6bY/K207BaZZ1UAWsXDuSTyZP6ZtyHcuHPS
+ 1l2lFQGkuCL0SJLTZlBt7Th+2MuHrXjkEI71ItMoEs6OpX/fnSgFVzThFWS2yCp5PN
+ 60zOcnBELfM4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id F202758624;
- Tue, 29 Dec 2026 11:44:30 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 1648358637;
+ Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:25 +0800
-Subject: [PATCH 01/12] clk: actions: Handle divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:29 +0800
+Subject: [PATCH 05/12] clk: lpc32xx: Handle divider_get_val() errors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-1-7a2384e5ab56@amlogic.com>
+Message-Id: <20261229-clk-divider-get-val-checks-v1-5-7a2384e5ab56@amlogic.com>
 References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -103,11 +103,11 @@ Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1459;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1455;
  i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=30BlRuzClKIAaiwnGai+iADKjSA/yZ6oZnTDxSwvuok=;
- b=mL+EDFmTWu8GvmXy9/iE1xrWcLazIL9oDCtt5O8IMqbLEbswlQyh0/d5hleJt8cTzyVLH883X
- PvzAHEr111wB4D3qwG6utTCZzJz09qRVnIfvbLXnyYG7lPd2pu1jZCx
+ bh=3BYr2SmwjLJ/t7+YQXV+4uOaPergXe1COf5oA5VZ1tU=;
+ b=vLbhYw13k1cwpyLmaUitHYiJkeUvo0etwurzjWFUA3k7A/Zv4RmbMCMulu1QrSTJaJLZ/XdeR
+ TgVPiNYk/iIAtXSHTsco/hlq4xS0cmr70HmDiQEtiXylPCmxTLE6mwd
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
@@ -136,46 +136,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Jian Hu <jian.hu@amlogic.com>
 
 divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. owl_divider_helper_set_rate()
-stores the result in an unsigned long and writes it shifted into the
-divider register without checking for an error, so an invalid rate
-corrupts the register instead of failing.
+represented by the divider table or flags. clk_divider_set_rate() stores
+the result in an unsigned int and writes it shifted through
+regmap_update_bits() without checking for an error, so an invalid rate
+corrupts the divider field instead of failing.
 
 Store the result in an int and return the error before updating the
 register.
 
-Fixes: e10e29183302 ("clk: actions: Add divider clock support")
+Fixes: f7c82a60ba26 ("clk: lpc32xx: add common clock framework driver")
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/actions/owl-divider.c | 6 ++++--
+ drivers/clk/nxp/clk-lpc32xx.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/actions/owl-divider.c b/drivers/clk/actions/owl-divider.c
-index 316ace80e87e..5c449950fa75 100644
---- a/drivers/clk/actions/owl-divider.c
-+++ b/drivers/clk/actions/owl-divider.c
-@@ -53,17 +53,19 @@ int owl_divider_helper_set_rate(const struct owl_clk_common *common,
- 				unsigned long rate,
+diff --git a/drivers/clk/nxp/clk-lpc32xx.c b/drivers/clk/nxp/clk-lpc32xx.c
+index ae2fa5341a2e..961985e27bec 100644
+--- a/drivers/clk/nxp/clk-lpc32xx.c
++++ b/drivers/clk/nxp/clk-lpc32xx.c
+@@ -983,14 +983,16 @@ static int clk_divider_set_rate(struct clk_hw *hw, unsigned long rate,
  				unsigned long parent_rate)
  {
--	unsigned long val;
-+	int val;
- 	unsigned int reg;
+ 	struct lpc32xx_clk_div *divider = to_lpc32xx_div(hw);
+-	unsigned int value;
++	int value;
  
- 	val = divider_get_val(rate, parent_rate, div_hw->table,
- 			      div_hw->width, 0);
-+	if (val < 0)
-+		return val;
+ 	value = divider_get_val(rate, parent_rate, divider->table,
+ 				divider->width, divider->flags);
++	if (value < 0)
++		return value;
  
- 	regmap_read(common->regmap, div_hw->reg, &reg);
- 	reg &= ~GENMASK(div_hw->width + div_hw->shift - 1, div_hw->shift);
- 
- 	regmap_write(common->regmap, div_hw->reg,
--			  reg | (val << div_hw->shift));
-+			  reg | ((unsigned int)val << div_hw->shift));
- 
- 	return 0;
+ 	return regmap_update_bits(clk_regmap, divider->reg,
+ 				  div_mask(divider->width) << divider->shift,
+-				  value << divider->shift);
++				  (unsigned int)value << divider->shift);
  }
+ 
+ static const struct clk_ops lpc32xx_clk_divider_ops = {
 
 -- 
 2.53.0
