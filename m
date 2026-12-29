@@ -2,57 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539BE606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AA2606A682
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nx1L1Dc0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x3OUliMh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B023010E70B;
-	Tue, 29 Dec 2026 09:47:39 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 265B110E70B
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:47:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD30010F47E;
+	Tue, 29 Dec 2026 09:53:07 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ADEA210E891
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:53:01 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id A8B471A1C90;
- Tue, 29 Dec 2026 09:47:31 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 5AAA84E41B1D;
+ Tue, 29 Dec 2026 09:53:00 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 73EFE60772;
- Tue, 29 Dec 2026 09:47:31 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 1F23760772;
+ Tue, 29 Dec 2026 09:53:00 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 31ECF11550051; Tue, 29 Dec 2026 10:47:21 +0100 (CET)
+ with ESMTPSA id 1E39D11550051; Tue, 29 Dec 2026 10:52:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1798537649; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1798537978; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=diXIxdeCDb3HU5kuzrS5y9wp8Lx5gfc74dzV9cZTJWE=;
- b=nx1L1Dc0ZrpEbQTS/HLySLb+3RgEh+xE46s0ioMksK8LaecXpWD4nppn0T5oc11DPvaTAo
- 1ISvlfL2bMPNb5H+ZQH0oS6EyscAD3Dr8ug0j+mZXD4YgXHE8LuBh34XR0xosxd5ADgrJe
- nXrBjibXSKn6+F+6G5n8Jb4nAg+/GvPwRl1+IIB9KTwRWjCB5qooDbsfuQOnMt32bsUOKz
- /i91gGovv8+d6G+2bMInokmloPvIVPHBBgAayk0T86dHttna53b9c0kQqG0zJSRIkSrJAH
- cxm1HtKmmNjo7b5y+VB0P0dxe7JCuFIRE5/NV5Dvb+nZC4Ow9p4Fb8baEscJAQ==
+ bh=ctQ8wrBOqcpNw3S2u3DSFqKzJtPWYFGv3ZQT1rJ5tBo=;
+ b=x3OUliMhtAz4Dy2LRynKOj45vX65j91/cNM+U2uQxWpifFKWpnZ8P2tZ5eDg33x2BDmJZM
+ IvJY8cgPQOAoHJeDYXwbg4mbyhCI+TpEve0NLz14MLokHzM3ejzWtmaqMdmNJD3VeADztP
+ Z/XJdep+ziPCV0zS2MyfY+GWZm4Urz6SdiAkni/fdHTWKgC+rbnBn9fXF1dT1BOWNvvNiE
+ sCjsG+2JMxHd0RNlcND5sbfcT2YAI05U3z6q1L5b4Teuss1RC7EW5hF/HoOBnncxwjF0Np
+ Zwm6Kcd/c8hmWMG4TKMY6xnk+rqXnxvWqAnszgJt5crVth/T7UTaTBYjGA3RiQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] drm/bridge: dw-mipi-dsi: fix cmd mode transition when
- disabling
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Ondrej Jirman <megi@xff.cz>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <74dd76a7dd4fb3e627b22833b19fad70e52bf3e1.camel@iscas.ac.cn>
-References: <20261030055806.4102994-1-zhengxingda@iscas.ac.cn>
- <74dd76a7dd4fb3e627b22833b19fad70e52bf3e1.camel@iscas.ac.cn>
-Date: Tue, 29 Dec 2026 10:47:19 +0100
-Message-Id: <179853763997.14885.7674216375363950372.b4-reply@b4>
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 10:52:52 +0100
+Message-Id: <DNX4I2G0CH0S.306U92TPTH7CD@bootlin.com>
+Subject: Re: [PATCH] drm/bridge: tda998x: Fix CEC calibration with lazy IRQ
+ disable
+Cc: "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
+ <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Hans Verkuil"
+ <hverkuil@kernel.org>, "Linus Walleij" <linusw@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-gpio@vger.kernel.org>,
+ <linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+To: "Nhat Tran" <nhat.tranminhk2@gmail.com>, "Russell King"
+ <linux@armlinux.org.uk>, "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
+In-Reply-To: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,91 +63,49 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
-
-On 2026-11-19 22:37:27+08:00, Icenowy Zheng wrote:
-> 在 2026-10-30五的 13:58 +0800，Icenowy Zheng写道：
+On Fri Nov 20, 2026 at 4:00 PM CET, Nhat Tran wrote:
+> The CEC oscillator calibration pulses the TDA998x interrupt line low for
+> 10ms through the "nxp,calib" GPIO. Before driving the line,
+> tda998x_cec_calibration() calls disable_irq() so that gpiolib allows the
+> GPIO, which is also used as an interrupt, to be switched to an output.
 >
-> > With pre_enable_prev_first flag set, the atomic_post_disable hook of the
-> > next bridge (which should be the DSI panel bridge and calls panel
-> > unprepare hook) is called before the hook of the DSI controller bridge,
-> > which leads to the switch to command mode happening after the panel
-> > unprepare. In this case some panels' unprepare hooks sliently fails
-> > because they expect the DSI controller to be in command mode.
-> >
-> > As the DSI controller atomic_disable hook happens after panel bridge
-> > atomic_disable but before panel bridge atomic_post_disable, it seems to
-> > be a good position for the transition to the command mode.
-> >
-> > Move the mode transition from the atomic_post_disable hook to a newly
-> > created atomic_disable hook.
-> >
-> > Fixes: 05aa61334592 ("drm: bridge: dw-mipi-dsi: Fix enable/disable of DSI controller")
-> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> gpiolib only allows that once the interrupt is actually disabled at the
+> GPIO controller. Since commit a8173820f441 ("gpio: gpiolib: Allow GPIO
+> IRQs to lazy disable"), disable_irq() is lazy on GPIO controllers that
+> do not implement .irq_disable, such as gpio-omap: the line is not masked
+> and gpiolib still considers the interrupt enabled. The direction change
+> is refused and the calibration pulse is never generated. On a
+> BeagleBone Black this happens on every boot:
 >
-> Ping, would anyone take a look at this patch?
+>   tda998x 0-0070: found TDA19988
+>   gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a G=
+PIO tied to an IRQ as output
+>   tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
 >
-> > ---
-> > Tested on Lichee Console 4A with a pending glue driver for T-Head TH1520
-> > DW MIPI DSI. This device has a always-powered panel (no switchable
-> > supply and no reset pin), so correct execution of unprepare commands is
-> > critical.
-> >
-> >  drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c | 23 ++++++++++++-------
-> >  1 file changed, 15 insertions(+), 8 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c
-> > index 5dd475fcaacf8..49b6228ca69e5 100644
-> > --- a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c
-> > +++ b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c
-> > @@ -944,14 +944,6 @@ static void dw_mipi_dsi_bridge_post_atomic_disable(struct drm_bridge *bridge,
-> >  	struct dw_mipi_dsi *dsi = bridge_to_dsi(bridge);
-> >  	const struct dw_mipi_dsi_phy_ops *phy_ops = dsi->plat_data->phy_ops;
-> >
-> > -	/*
-> > -	 * Switch to command mode before panel-bridge post_disable &
-> > -	 * panel unprepare.
-> > -	 * Note: panel-bridge disable & panel disable has been called
-> > -	 * before by the drm framework.
-> > -	 */
-> > -	dw_mipi_dsi_set_mode(dsi, 0);
-> > -
-> >  	if (phy_ops->power_off)
-> >  		phy_ops->power_off(dsi->plat_data->priv_data);
-> >
-> > @@ -1058,6 +1050,20 @@ static void dw_mipi_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
-> >  		dw_mipi_dsi_set_mode(dsi->slave, MIPI_DSI_MODE_VIDEO);
-> >  }
-> >
-> > +static void dw_mipi_dsi_bridge_atomic_disable(struct drm_bridge *bridge,
-> > +					      struct drm_atomic_commit *state)
-> > +{
-> > +	struct dw_mipi_dsi *dsi = bridge_to_dsi(bridge);
-> > +
-> > +	/*
-> > +	 * Switch to command mode before panel-bridge post_disable &
-> > +	 * panel unprepare.
-> > +	 * Note: panel-bridge disable & panel disable has been called
-> > +	 * before by the drm framework.
-> > +	 */
-> > +	dw_mipi_dsi_set_mode(dsi, 0);
+> Set IRQ_DISABLE_UNLAZY for the duration of the calibration so that
+> disable_irq() masks the line immediately, and clear it again once the
+> interrupt has been re-enabled.
 >
-> Sashiko says that the secondary controller needs to be put into command
-> mode too, is it the case?
-
-I don't know. But you are just moving one action to an earlier moment, so I
-think the remark by sashiko, if applicable, should is an unrelated issue
-and does not need to be changed by this patch.
+> Tested on a BeagleBone Black without an HDMI sink connected: the error
+> is gone, the GPIO is back to an input used as an interrupt afterwards,
+> no spurious interrupts are raised, and rebinding tda9950 repeatedly
+> reruns the calibration cleanly. CEC communication with a sink was not
+> tested.
+>
+> Fixes: a8173820f441 ("gpio: gpiolib: Allow GPIO IRQs to lazy disable")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
 
 Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Luca
-
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
