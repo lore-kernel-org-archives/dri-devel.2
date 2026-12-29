@@ -2,44 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B39B606A683
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492D5606A335
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 17:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUgvIl2D
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WEs5Ttde
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04CE310EBEE;
-	Tue, 29 Dec 2026 16:56:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDDD510EBFC
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 889F940055;
- Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445871F000D9;
- Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798563382;
- bh=3t2d0OnQgj4Gt7mBJIf2IfKzJRc+g1Ze5obKkv+f4/k=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CUgvIl2Dw1s/PzlDwrR7fVLEAYJsqbXkltsVKrBqHE9dwJZfgAu55P7f1z8r3FWLq
- re3qy62zAFhSd3VjzC7XKCjyz/CcVDsqw6wNcFvebZlreoC7CV0EwwAWpqUNrD3C2a
- 4O4IpMlQ1VuqyXHzS1w2VHD7/meHbtAjg1ubY87rEgkTdp0xN1U3piy6f3tRU/RyQo
- sNYPfZiwjLvk1oJNQ3O9yyP7VXhz66aqVcIjZdXuQvD92Yq+U5z8gX9oB0nNP+zqUb
- tj+h0rsOSqBleydzQRjy3GVhIBuIB0kP0t92E+uvbYmThXFkj1hmK+Yz5MsYmVgARh
- t3yrxDSyV008g==
-Message-ID: <sashiko-outbox-291859@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 6/6] drm/lcdif: Skip the modeset for an equivalent mode
-To: "Dario Binacchi" <dario.binacchi@amarulasolutions.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
-References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
- <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4A2710F31C;
+	Tue, 29 Dec 2026 17:01:05 +0000 (UTC)
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com
+ [209.85.215.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65CA810E117
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 17:00:59 +0000 (UTC)
+Received: by mail-pg1-f180.google.com with SMTP id
+ 41be03b00d2f7-ce1b324c772so3597403a12.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:00:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798563659; x=1799168459; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=nMgLUlopu5QiZvMWZ4dRk9Y0Q4x6Ozz/DXo/Sh6RsTQ=;
+ b=WEs5TtdeCuF9pYGmbTfm0VZ5ft0ebSE8/0wO9wsT5qSGps25eZyA7hcJpn6nG1BOBW
+ vfnjm7SjVCnLddd7RjURMxUWOW6opQ+TZpUKVU8m+Euen79pFBBnaUsL7uF4oJ2Cp4jP
+ SfPRkZthYIBuA8lE3a5pZaDG6e+edzhYN/A2D5eptr+PqXe3e/MXcUC/la/+XePCm24V
+ A/mYnVLyoISxZAaWfCNpSMwrKcb+jWtUd4g8fEvaWSJIA8e9NYGl9DRIqpKcRJD8zO+r
+ dxEq10cw23V6zt+LG4YMggPewP/nqYxDKC7iO/PFQalByPUfoY3vMiaejn2zYJ76TKsJ
+ WjnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798563659; x=1799168459;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=nMgLUlopu5QiZvMWZ4dRk9Y0Q4x6Ozz/DXo/Sh6RsTQ=;
+ b=ItgGY2wgVuNzFFP3cxtatOhAIDtz/9AIA0iNBzOq6xsK6eq9PVB79U/K/xRUQEx+ja
+ WW59Jd5VD9N6mzzBlW6o19gx5IxnAeU8BMiJV7vY3G1OzZOc6vK5BfbAEL05ZbohLYOB
+ pczTuvo212VqjV3al5ujAd+Wo77VPCYd1P+JiWpgggR+bseQJrc5BUHI1Tvjzkb+YDxD
+ iHhg9g8dXBNhkiphcWFBi7PRey0cGz0ICyMeqQop7M0Fap3m7+Pe98rkremuU+MKkUJ8
+ r8bZmdeP783QWiO03cMAZ2AkailLF2YApkx6PTVNB5rVA6xAD8lpbzZUkyAm8zA8w2yi
+ OQtQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG6aJi4lYMyHGwGc3ZbRror12wwl0C6oid8+Mk+XvuR3R4jbS6t2g5ePFBCBrn/C3aQHxXY5Al6sG0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFkDXyGMj9ByrNEoTqtiE/UI00kuITlcDWQxxffG/ifI2wLpI/Q
+ 0VDT+HKtWCTHuN8wNfjCcOgtpZRe/52BxYKclT4Uoto3Zx+0EkG9ylFf
+X-Gm-Gg: AZFdTZcdIK2LeiNKPmbYEQNKFdmEdx7UWJOCz6mqt/9sjEsfrNxKnpeZPvgecgrU5u6
+ etUhDBp2L1R2qddp96mEmqUhUua5eTaJtwyCRPvrnTjVUWzl/ltWyjeN/CsHrp9zlW5lGtoXmLr
+ yOBnqNb1CdHHhW7fprk+S0N+/3lKMXHmLqZ17MaaeEse+hRPaG00lNnYqXhZQ1m2otZ0pwP/ir3
+ GB+6vtPbGDyegAAsy89Ploz2DIBuvNZOS83x2hiYg0G4vsHjoWVEIquKY+5IQk6HCxAOCzM0cTL
+ JDxKTu2W6U3CnoogeS7MupABvX6SjKBrolC/sc34JMHDxCXvXaIWQqhqq0CTSE29GveFL4UxNxB
+ gW6BkxLBSr+blUnt75NvumJCxHxFPr8tw2oiX0Cld4mR3Hwd+hj3WT7HHj46t3s8R0oC1/QmM0t
+ m0wltf4tqgYgqkceW9EQQEnSG7tDuuNNtFrZAFC+/7CFFyniLMHysZYhWuYQU5ZWpZnFsKhba+k
+ DfoLs3V3nNPivHAMUHzl6TBOyocD/R8cjTiEiPjHrKE8xxEZdUpQVbl3cF1rb/hfvjvmimEhImb
+ dDdrPavplLmaPfJ0JU5XtQ2eUgn3bOa5d24d3ulRdi5YTonH1cU7QED/L3ipUzqI4EYvU7dqJjL
+ W4R9vJKEbUxrs
+X-Received: by 2002:a05:6a20:7344:b0:42f:eb44:8795 with SMTP id
+ adf61e73a8af0-430dd03601emr21967590637.14.1798563658671; 
+ Tue, 29 Dec 2026 09:00:58 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce41d34fc6csm22173201a12.23.2026.12.29.09.00.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 09:00:58 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org, olvaffe@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Wahid Khan <wahidzk0091@gmail.com>
+Subject: [PATCH v4 0/4] drm/virtio: fix failed resume and suspend races
+Date: Tue, 29 Dec 2026 22:30:45 +0530
+Message-ID: <20261229170049.3268035-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:56:21 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,218 +87,46 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/lcdif: clearing mode_changed skips bus and plane
-  format/pitch/CSC setup
-- [Medium] drm/lcdif: clearing mode_changed cancels connector and bridge
-  modesets
-- [Medium] drm/lcdif: lcdif_mode_equal() live clk_get_rate() races
-  nonblocking commits
-- [Medium] drm/lcdif: int overflow and unchecked zero rates in
-  lcdif_mode_equal()
-- [Medium] drm/lcdif: clearing mode_changed skips downstream bridge
-  clock/mode updates
-- [Low] drm/lcdif: lcdif_mode_equal() compares unadjusted mode.clock
-  against lcdif->clk
---
+Patch 1 is the v3 patch, extended. A resume which fails leaves the driver
+bound with pointers to freed virtqueues, which an unprivileged client of
+the render node can then use. Patches 2 and 3 fix older problems on the same
+path which the reviews of v3 pointed out. Patch 4 makes the ioctls fail on a
+device which did not come back.
 
-commit eb31f4eda53ac16f68e1c847f106101dcd347251
-Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+v3: https://lore.kernel.org/r/20261229092616.2927058-1-wahidzk0091@gmail.com
 
-drm/lcdif: Skip the modeset for an equivalent mode
+Changes since v3:
 
-This commit adds lcdif_mode_equal() to treat modes with matching timings
-and the same rounded pixel clock rate as equivalent.  It clears
-crtc_state->mode_changed in lcdif_crtc_atomic_check() when an active CRTC
-stays on an equivalent mode and ignores the clock difference in
-lcdif_crtc_compare_state().
+ - 1/4: a resume which failed now stays failed. v3 let a later suspend and
+   resume bring the device back, although the guest and the host no longer
+   agreed about which resources and contexts existed.
+ - 1/4: end the waits of dropped commands. mmap() of a blob slept forever
+   and blocked the next suspend. A UUID request would do the same.
+ - 1/4: do not cache a capset which can never become valid, give the pages
+   of a dropped transfer back to the CPU, keep the panic handler out of the
+   missing virtqueues.
+ - 2/4, 3/4, 4/4: new.
 
-> diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lc=
-dif_kms.c
-> index d784486848da0..ce60c463f51a6 100644
-> --- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
-> +++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-> @@ -444,12 +444,35 @@ static void lcdif_crtc_mode_set_nofb(struct drm_crt=
-c_state *crtc_state,
->  	lcdif_set_mode(lcdif, lcdif_crtc_state->bus_flags);
->  }
-> =20
-> +/*
-> + * The clock of a mode read out is the one of a standard refresh rate, so
-> + * compare the rates the controller runs at.
-> + */
-> +static bool lcdif_mode_equal(struct lcdif_drm_private *lcdif,
-> +			     const struct drm_display_mode *cur_mode,
-> +			     const struct drm_display_mode *new_mode)
-> +{
-> +	if (!drm_mode_match(cur_mode, new_mode,
-> +			    DRM_MODE_MATCH_TIMINGS |
-> +			    DRM_MODE_MATCH_FLAGS |
-> +			    DRM_MODE_MATCH_3D_FLAGS |
-> +			    DRM_MODE_MATCH_ASPECT_RATIO))
-> +		return false;
-> +
-> +	return cur_mode->clock =3D=3D new_mode->clock ||
-> +	       clk_round_rate(lcdif->clk, new_mode->clock * 1000) =3D=3D
-> +	       clk_get_rate(lcdif->clk);
-> +}
+Not handled here:
 
-[Severity: Medium]
-Can consulting live clk_get_rate() here race with a pending nonblocking
-commit?
+ - KMS updates still report success on a device which failed to resume, as
+   their commands are dropped.
+ - obj_restore_lock can be used after mutex_destroy() when an object is
+   freed after unbind. That is older than this series and is already
+   addressed by other patches on the list.
+ - Bin Luo's "fix teardown workqueue UAF and unplug BO leak" also releases
+   the objects of dropped commands. I will rebase on it if it goes in first.
 
-lcdif uses drm_atomic_helper_commit(), so a nonblocking modeset C1 swaps
-its state into crtc->state and drops modeset locks before commit_work runs
-clk_set_rate() in lcdif_crtc_atomic_enable().  A second commit C2 enters
-lcdif_crtc_atomic_check() before drm_atomic_helper_swap_state() stalls on
-C1's hw_done:
-
-Userspace / commit C2              kworker (commit C1)
-drm_atomic_commit(C1: M0 -> M1)
-  drm_atomic_helper_swap_state()
-  queue_work(C1->commit_work)
-drm_atomic_commit(C2: M1 -> M0)
-  lcdif_crtc_atomic_check()
-    lcdif_mode_equal()
-      clk_get_rate() -> R0
-    mode_changed =3D false           <-- still reads pre-C1 rate
-  drm_atomic_helper_swap_state()
-    wait_for_completion(hw_done)
-                                   lcdif_crtc_atomic_enable()
-                                     clk_set_rate(R1)
-                                   hw_done
-  commit_tail()
-    (skips atomic_enable)          <-- hardware stuck at R1
-
-Hardware then stays permanently at R1 while crtc->state holds M0 (R0).
-Conversely, if C2 requests a mode equivalent to M1 while C1 is still in
-flight, live clk_get_rate() returns stale R0 and triggers a spurious
-modeset or -EINVAL when allow_modeset is false.  Comparing the rounded
-rates of cur_mode->clock and new_mode->clock avoids reading live hardware
-state during atomic_check.
-
-[Severity: Medium]
-Can new_mode->clock * 1000 overflow 32-bit signed int, and can zero clock
-rates match falsely?
-
-struct drm_display_mode.clock is a signed int, and drm_mode_convert_umode()
-accepts values up to INT_MAX kHz.  On pipelines without a .mode_valid clock
-cap such as samsung-dsim, a userspace mode with clock above INT_MAX / 1000
-overflows signed 32-bit arithmetic, triggering UBSAN and wrapping modulo
-2^32 to match the live clock rate and bypass mode_changed and
-DRM_MODE_ATOMIC_ALLOW_MODESET.
-
-In addition, clk_round_rate() returns a signed long (0 or negative errno on
-failure) while clk_get_rate() returns unsigned long (0 on error), so two
-modes with matching timings compare equal whenever both calls return 0.
-Multiplying in unsigned long and requiring both rates to be positive avoids
-both issues.
-
-[ ... ]
-
-> @@ -461,6 +484,14 @@ static int lcdif_crtc_atomic_check(struct drm_crtc *=
-crtc,
->  	bool format_set =3D false, flags_set =3D false;
->  	int ret, i;
-> =20
-> +	/* The new mode programs the running controller as the old one. */
-> +	if (crtc_state->mode_changed && crtc_state->active &&
-> +	    !crtc_state->active_changed && !crtc_state->connectors_changed &&
-> +	    lcdif_mode_equal(lcdif, &old_crtc_state->mode, &crtc_state->mode) &&
-> +	    lcdif_mode_equal(lcdif, &old_crtc_state->adjusted_mode,
-> +			     &crtc_state->adjusted_mode))
-> +		crtc_state->mode_changed =3D false;
-
-[Severity: High]
-Does clearing mode_changed here skip reprogramming bus format, bus flags,
-and primary plane format, pitch, or CSC?
-
-lcdif_crtc_state->bus_format and bus_flags are computed later in
-lcdif_crtc_atomic_check() and never compared against old_crtc_state.
-Moreover, lcdif_plane_primary_atomic_update() only updates the DMA base
-address, while lcdif_set_formats() and lcdif_set_mode() (called only from
-lcdif_crtc_atomic_enable()) program bus format, bus flags, pixel format and
-BPP, YUV CSC, and scanout pitch in LCDC_V8_CTRLDESCL0_3.
-
-When an equivalent-mode commit (including the first client commit after
-bootloader state readout) changes bus configuration or switches framebuffer
-format or stride (for example from XRGB8888 to RGB565), skipping the
-modeset leaves hardware scanning out with stale format and pitch,
-corrupting the image, failing state readout comparison, and causing DMA
-reads past the end of a smaller replacement framebuffer.
-
-[Severity: Medium]
-Can clearing mode_changed cancel a modeset explicitly requested by a
-downstream connector or bridge?
-
-drm_atomic_helper_check() runs drm_atomic_helper_check_modeset() before
-lcdif_crtc_atomic_check().  For HDMI bridges attached through
-drm_bridge_connector, drm_atomic_helper_connector_hdmi_check() sets
-crtc_state->mode_changed =3D true when properties such as hdmi.broadcast_rg=
-b,
-hdmi.output_bpc, or hdmi.output_format change without altering the display
-mode or setting connectors_changed.
-
-Because lcdif_mode_equal() returns true when cur_mode->clock equals
-new_mode->clock, lcdif_crtc_atomic_check() clears mode_changed, silently
-skipping CRTC and bridge reconfiguration and bypassing
-DRM_MODE_ATOMIC_ALLOW_MODESET.
-
-[Severity: Medium]
-Does clearing mode_changed based only on lcdif->clk skip required clock or
-mode updates in downstream bridges?
-
-When mode_changed is cleared, drm_atomic_crtc_needs_modeset() returns false
-and atomic helpers skip disable, mode_set, and enable callbacks for every
-downstream bridge.  Bridges wired to LCDIF configure clocks independently of
-lcdif->clk, such as fsl_ldb_atomic_enable() setting its separate media_ldb
-clock to 3.5x or 7x mode->clock, or samsung_dsim_enable_clock() programming
-its D-PHY PLL from dsi->mode.clock.
-
-Switching between two same-timing modes whose pixel clocks round to the
-same lcdif->clk rate leaves those downstream bridge clocks stale.
-
-[ ... ]
-
-> @@ -761,9 +792,17 @@ static bool lcdif_crtc_compare_state(struct drm_crtc=
- *crtc,
->  {
->  	struct lcdif_crtc_state *l_expected =3D to_lcdif_crtc_state(expected);
->  	struct lcdif_crtc_state *l_actual =3D to_lcdif_crtc_state(actual);
-> -	bool ret =3D drm_atomic_helper_crtc_compare_state(crtc, p, expected,
-> -							actual);
-> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(crtc->dev);
->  	u32 bus_flags =3D l_expected->bus_flags & LCDIF_BUS_FLAGS_MASK;
-> +	bool ret;
-> +
-> +	if (lcdif_mode_equal(lcdif, &actual->mode, &expected->mode))
-> +		actual->mode.clock =3D expected->mode.clock;
-> +	if (lcdif_mode_equal(lcdif, &actual->adjusted_mode,
-> +			     &expected->adjusted_mode))
-> +		actual->adjusted_mode.clock =3D expected->adjusted_mode.clock;
-
-[Severity: Low]
-Should lcdif_mode_equal() be called on the unadjusted mode when lcdif->clk
-is driven by adjusted_mode?
-
-lcdif_crtc_atomic_enable() programs lcdif->clk from adjusted_mode.clock,
-not mode.clock.  When a downstream bridge such as tc358767
-(tc_dpi_atomic_check()) adjusts adjusted_mode.clock away from mode.clock,
-comparing expected->mode.clock against clk_get_rate(lcdif->clk) fails,
-leaving actual->mode.clock unpatched and causing a false hardware state
-mismatch here (and likewise preventing lcdif_crtc_atomic_check() from
-matching equivalent modes).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229163429.4001=
-31-1-dario.binacchi@amarulasolutions.com?part=3D6
+Tested with KASAN and lockdep in QEMU on virtio-gpu and virtio-gpu-gl, with
+failslab failing virtio_gpu_find_vqs() during resume, and with hibernation
+without the fault. The races closed by patch 2 were not reproduced, and the
+UUID, panic, PRIME import and dropped transfer paths are checked by reading
+the code only.
