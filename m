@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7313606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD94606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:07:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BswkbtfS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2thApa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 125AF10E228;
-	Tue, 29 Dec 2026 21:03:01 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D40810E228
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 21:02:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96CE910E73B;
+	Tue, 29 Dec 2026 21:07:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CAA0E10F8DB
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 21:07:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E456D404C1;
- Tue, 29 Dec 2026 21:02:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6201F000D9;
- Tue, 29 Dec 2026 21:02:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 02F1D6014D;
+ Tue, 29 Dec 2026 21:07:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102EF1F000D9;
+ Tue, 29 Dec 2026 21:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798578174;
- bh=COr1BUsJYawphiHHYjnAkNA5lVp6PXYBiFmeMq9Y+fc=;
+ s=k20260515; t=1798578440;
+ bh=Kra2cgHDI9kCn7MvoJEhGXr1Ub0jhKYRxG6rcTqR2ZA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BswkbtfS5Yg6R68L4ryoCjfkGUDE80xj4UxEX0nOo8rbDIdSyjJ47VSrJkbM8/H09
- MwePoD0utkSxTn+2JwsrrbfitCM7Q+4nMY77rJM0t4pj94kWKnYPfpBnM9cG2iEHVT
- +0ipUC8cmOoyVKYhIAZTQm8L0G0iD3+0J41YMnZ0OSSmM0XML+uQakxwZ61KxVuKFo
- 2/LqrbtNcPgPQSPVtRGE4MBTwoQvY5ghmPka4KaUA0lj/glyb45+U4NyuqjIsGyzS6
- 9oaydCv9wGUT71JG3UQ947kwDQPeuqAxa6YYLcs/+9fTR5v4HvkYT/P/CD8JkA/dy6
- zFqkYAv317tcg==
-Message-ID: <sashiko-outbox-292090@kernel.org>
+ b=Ay2thAparjKLW5w8gRKJFfLHpjj2bxQ963DNrfSCK6BvbGBN1S91wGjWwtXXR8sUm
+ l38KTesXeQbQQbQOyLAiBJHXsGNKpXPxp+8GbN048I4kDfrgzzWCXMetKRu16P/QyT
+ toW6BpkFmO7MdFLDVJzHmTqon2Spddah7n3EZUmBOO8MmJ4jv5a/mo8TUhWlmqZMAv
+ s7eMRx086UZ/rGQh/mgLDoO9UwL3a6Vpre4qEj2RkLESV6yB2rONDc3LsIoSbZbxq1
+ i4bIAf+X4hPy+dKoMqO6Mv0PLHC91KjEtZHPvV5Lh1OJ0JOumkXibo+eiX6E4rE0f8
+ k+L5NRQ1e0HHw==
+Message-ID: <sashiko-outbox-292092@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/4] drm: release the suspended state when the device
- is unregistered
+Subject: Re: [PATCH v7 1/4] drm/virtio: don't use freed virtqueues after a
+ failed resume
 To: "Wahid Khan" <wahidzk0091@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229205106.3376485-4-wahidzk0091@gmail.com>
+In-Reply-To: <20261229205106.3376485-2-wahidzk0091@gmail.com>
 References: <20261229205106.3376485-1-wahidzk0091@gmail.com>
- <20261229205106.3376485-4-wahidzk0091@gmail.com>
+ <20261229205106.3376485-2-wahidzk0091@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 21:02:54 +0000
+Date: Tue, 29 Dec 2026 21:07:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,77 +63,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm: unlocked suspend_state teardown in
-  drm_modeset_unregister_all() races
+- [Medium] drm/virtio: drm_dev_exit() before virtio_gpu_drop_vbuf()
+  races with deinit
 --
 
-commit 198a67117fc71c9d23b71245c5e2abbd1a1d94da
+commit 6b6a11d53d17a5a5b9e287735ff91fbfa675e317
 Author: Wahid Khan <wahidzk0091@gmail.com>
 
-drm: release the suspended state when the device is unregistered
+drm/virtio: don't use freed virtqueues after a failed resume
 
-This commit drops dev->mode_config.suspend_state in
-drm_modeset_unregister_all() so that a device removed while suspended or
-failing to resume releases its saved atomic state and drm_device reference.
+This commit clears ctrlq.vq and cursorq.vq when virtgpu_freeze() deletes
+them, drops commands queued while the virtqueues are gone, and completes
+their fences, object references, and response waiters with errors.
 
-> diff --git a/drivers/gpu/drm/drm_mode_config.c b/drivers/gpu/drm/drm_mode=
-_config.c
-> index 0d814424c6987..c7680061ffd70 100644
-> --- a/drivers/gpu/drm/drm_mode_config.c
-> +++ b/drivers/gpu/drm/drm_mode_config.c
-> @@ -76,6 +76,15 @@ void drm_modeset_unregister_all(struct drm_device *dev)
->  	drm_encoder_unregister_all(dev);
->  	drm_crtc_unregister_all(dev);
->  	drm_plane_unregister_all(dev);
-> +
-> +	/*
-> +	 * A device which goes away while suspended is not resumed, and the
-> +	 * saved state holds a reference on it.
-> +	 */
-> +	if (dev->mode_config.suspend_state) {
-> +		drm_atomic_commit_put(dev->mode_config.suspend_state);
-> +		dev->mode_config.suspend_state =3D NULL;
-> +	}
->  }
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio=
+/virtgpu_vq.c
+> index d99fb9e326e81..5e260a24c7d51 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_vq.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+
+[ ... ]
+
+> @@ -459,10 +494,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_g=
+pu_device *vgdev,
+>  		 * synchronize_srcu() wait in drm_dev_unplug().
+>  		 */
+>  		if (vgdev->vqs_released) {
+> -			if (fence && vbuf->objs)
+> -				virtio_gpu_array_unlock_resv(vbuf->objs);
+> -			free_vbuf(vgdev, vbuf);
+>  			drm_dev_exit(idx);
+> +			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+>  			return -ENODEV;
+>  		}
+>  		goto again;
 
 [Severity: Medium]
-Can this race with drm_mode_config_helper_resume() and double-put
-dev->mode_config.suspend_state?
+Can calling drm_dev_exit() before virtio_gpu_drop_vbuf() race with
+virtio_gpu_deinit() and cause a use-after-free on vgdev->ctrlq.vq?
 
-drm_mode_config_helper_resume() passes dev->mode_config.suspend_state to
-drm_atomic_helper_resume(), which calls drm_atomic_commit_put() before
-drm_mode_config_helper_resume() clears the pointer to NULL.  Not all
-drivers serialize device unregistration against the suspend/resume helpers.
+If another thread closes the GEM handle while CPU0 sleeps in wait_event(),
+vbuf->objs holds the last reference on the object.  Once CPU0 calls
+drm_dev_exit(), virtio_gpu_deinit() frees the virtqueues without clearing
+vgdev->ctrlq.vq or vgdev->pending_commands and destroys
+vgdev->obj_restore_lock:
 
-For example, in amdgpu with vga_switcheroo and virtual display enabled,
-amdgpu_switcheroo_set_state() invokes drm_mode_config_helper_resume()
-under vgasr_mutex without holding device_lock, while amdgpu_pci_remove()
-holds device_lock and calls drm_dev_unplug() before
-amdgpu_device_fini_sw() unregisters the switcheroo client:
+CPU0 (ioctl on full ctrlq)        CPU1 (unbind / hot-unplug)
+virtio_gpu_queue_ctrl_sgs()
+  drm_dev_enter()
+  wait_event(ack_queue, ...)
+                                  virtio_gpu_remove()
+                                    virtio_gpu_release_vqs()
+                                      vgdev->vqs_released =3D true
+                                      wake_up_all(ack_queue)
+                                    drm_dev_unplug()
+                                      synchronize_srcu()
+  drm_dev_exit(idx)
+                                    virtio_gpu_deinit()
+                                      del_vqs()  /* ctrlq.vq freed */
+                                      mutex_destroy(&obj_restore_lock)
+  virtio_gpu_drop_vbuf()
+    virtio_gpu_array_put_free()
+      drm_gem_object_put()
+        virtio_gpu_free_object()
+          mutex_lock(&obj_restore_lock)  <-- destroyed mutex
+          virtio_gpu_notify()
+            virtqueue_kick_prepare(ctrlq.vq)  <-- use-after-free
 
-CPU0                              CPU1
-amdgpu_switcheroo_set_state()     amdgpu_pci_remove()
-  ...                               drm_dev_unplug()
-  drm_mode_config_helper_resume()     drm_modeset_unregister_all()
-    drm_atomic_helper_resume()
-      ...
-      drm_atomic_commit_put(s)
-                                        if (suspend_state)
-                                          drm_atomic_commit_put(s)
-                                            <-- use-after-free
-    suspend_state =3D NULL
+When vgdev->pending_commands is non-zero (for example from an earlier
+virtio_gpu_resource_create_ioctl(), which queues without notifying),
+virtio_gpu_notify() sees the dangling ctrlq.vq and passes it to
+virtqueue_kick_prepare() and virtqueue_notify().
 
-If drm_modeset_unregister_all() reads the pointer before CPU0 clears it,
-the second drm_atomic_commit_put() causes a use-after-free and kref
-underflow, or frees the state while CPU0 is still committing it.  In the
-opposite ordering, a concurrent drm_mode_config_helper_suspend() can store
-a new suspend_state after unregister sees NULL, leaking the state and its
-drm_device reference.
-
-Clearing dev->mode_config.suspend_state before handing it to
-drm_atomic_helper_resume() and serializing suspend_state updates against
-unregistration would close this race.
+Calling virtio_gpu_drop_vbuf() before drm_dev_exit(idx) would keep
+virtio_gpu_deinit() from tearing down the virtqueues and obj_restore_lock
+until the drop finishes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229205106.3376=
-485-1-wahidzk0091@gmail.com?part=3D3
+485-1-wahidzk0091@gmail.com?part=3D1
