@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641D7606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465E8606A69C
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+8yCa6G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOoPBkuN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B28A910F8EC;
-	Tue, 29 Dec 2026 20:36:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F3E110E7AA;
+	Tue, 29 Dec 2026 20:38:21 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C08D510F8D7;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A32B010F8D6;
  Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8F1F944627;
+ by sea.source.kernel.org (Postfix) with ESMTP id 85DE34446B;
  Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1798576592;
- b=GiAEcQDgnqoc/oeymxmFLOBRxRZq0Qx76ybWGUdtqEpY8aJw81Afp9qvoN4hnJRHAppk
- bTfw1RsI5VvqVaC3AYRLHpXZg7dYUiJqxQaqXA9c8IqjVKs7ng1XgUmUv9ngWA7U/ZlmU
- OHho0bBC3uhjpgqTQIJ9BrD7y1+fE6i/RJtVbHXqCqqNrSIG00U2lzxVSrlYU5bAbcxRR
- oqcvPhNV8p1AXPZ3J/ycWzmTf0QHbrxVU5AqGum08UBx2kzmAZGWKHqD9SvkmsrXVS31y
- LIez2o0gTE+mVQaHwvUpbsnc4HiobxUu/mIDFKsBR7LUxNNLzbXOfuGsjgQrw09zbVA==
+ b=XiC2TXYN7ep3sIE4MJcNkFMEhsq8a5OfdMUZHImYrI6cSov4w4pK5VZNgRRDubCEhWEe
+ OXCNIMUdC90ssCUB6INtaqGTWq4xTcDaOkeBj5MBtysFBf8wge7Wh/M1B0CCR9RC/I+N6
+ bQ5sadMKYS0FkWi86d7hKkAFhi0Hq6aqYJOPwJlqhjMgDkmFshrKj/0SPgrGemkg00YIv
+ 0L6sKoFG/Ux8LnlXQp4j8lb9G9burxJ5RV2iIXmUSvEMEzB2DI8WvlA3Y+VyrRtN6hbjq
+ avTcEUDCHcv5L0Wl0vFM0hs9ylEJUYPDqDfdvFCu0rFITCCwOLkGrftMfHMysHGKgMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1798576592;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=N+DDkFSNqunWNYPMc/t172bULQkRnjUnGe4K07PeFas=;
- b=NniVyRPZHxQ0dKR5vNGRWdxeuChVZyHbQP4LjEvgzKIcl5ZNdhgUnz6kPn3fqA3QeHvs
- yosfaCDuLk+tACs1AszZKGD69pXqLHrvLS65EvWsOTy7F7AeM4jxlEwOWgXuxA5WyWnnC
- vE3nJaU2t8ywTnoAZiBTOMH+0Lt0r8FyGX9cvZu+rbjgSdYXfQ8X6xVVSVWNFvMViG68D
- EQIBwMFv3SUnAewRjU0Ju7oUlPDPajG0oUfVEsjyPCYLJvMjGHUqE4KaGm3w+EdBOQ2Kz
- xS5jXnAnUcKpACtwglafWqYUXCXHAizCvTU/J0UtWaAj1xKLrVLXPDG518OWEJ352xA==
+ bh=QtVi+cDbqlIu40KtoAwWOE5BsItMYxNyCkdZIv16IUo=;
+ b=g6j3nEuz5GmoYhg+oBDXoGGSa37wJBjgOpHY4rcFZUlmwIUbAS8+Wd8dUgGVzPiQLlxu
+ EqBviKUYTOnxop5Vf3tij7xzGYNruDsENE7HzcBg7qGX2dW4W2lH6W1iRuE1+K+TZFfKa
+ VzlGD1lP0v87iJOUyhbmzvZbCqMiFYZe7qkc7J7zRgJrNSZ4vKLE/a2DYZtz9EwekewTW
+ ojQB8hFiMFmNEsPKZF3FNP5IytY80bveWxJJ5zSAH3keJgPxKx6zHoBqC4c7bMj/DUFXL
+ 9aVKzYk7RnHKDpxdv82ZYpS9k9s9k2VBUBd74tidtc6QFD8zBGDlQhb7AtTejDmyYng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 1A3F71F000E4;
- Tue, 29 Dec 2026 20:36:31 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 48F8D1F000DD;
+ Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1798576592;
- bh=N+DDkFSNqunWNYPMc/t172bULQkRnjUnGe4K07PeFas=;
+ bh=QtVi+cDbqlIu40KtoAwWOE5BsItMYxNyCkdZIv16IUo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=e+8yCa6GQmTc2bQFBEbMIAJ2p+WIIDFC69QBfynOvaEHl11FkNRScFHQ2AIRhJFFy
- BnXUIVoZ9ZYd+8wRgMzCIvrCuSxiNAavIx3pcKMEaFkmrVBfoxKnrkMmj1VcheEjJw
- AZgnEGrL7WgBStuER6Jvs3FFwTCKR8SM96CeqJaD5yy70d7G05y7tKfhBD5AvOiXpO
- +1Py9CVmSjpQEXedGyBZM66tjnvYpRG1XT0QQKGi+57VKhdQOoL+bY0kFw8B6k15v0
- l92qgFwE1t2D0HnYVPk5MffAn/QxyjHV2XudXHJh/pCZKHlhnvQ8VhbDegoHt8Z4AK
- wKUaiFAZfskCA==
+ b=cOoPBkuN+xNhLsTbQ1H9XQXBmck4LGll9nioaEXQCATD/O1WVtQYk7BkzDcKTrVlc
+ dDYkbROj2NE3kQ7nZxRmL9Z41C+JIxQwyVCeX6udOb3G/2kvl8uUcTIGefdo11vPV8
+ x5+aK2TdKCgysW8978OVWQhUb/BPYmrHdTtPDc9EO51sL16W8UjT/7AhsKXzoeodYr
+ DMaTi1lQzdeVcr6rV44JOkZjifeKbBoJsXbThFqGC5CSVH7lpCo1wdnes53xlqOXPn
+ +AApryHl1OmBK5qMrzJHqotnU/pVbuG6fMb4QZzpSEM9qD9zWTsVbzIQHfq9LXEDLH
+ 4IPRFT2bP1ajA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 95776588C6;
- Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id C60C3588BA;
+ Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
 From: "David R. Hedges via B4 Relay"
  <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:36:31 -0600
-Subject: [PATCH v2 6/6] drm/nouveau/dp: restart an active link when the
- sink reasserts HPD
+Date: Tue, 29 Dec 2026 14:36:28 -0600
+Subject: [PATCH v2 3/6] drm/nouveau/kms/nv50-: don't enable a DP output
+ with no trained link
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net>
+Message-Id: <20261229-nouveau-dp-relink-v2-3-7dd29fe01bb8@thelittleman.net>
 References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 In-Reply-To: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -77,11 +77,11 @@ Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
  =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
  "David R. Hedges" <linuxdev844@thelittleman.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=8816;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=9340;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=Se6ay7nPspO316WjIn+AtGlwkHTS+M4fNwSqIvDDjH0=;
- b=c0ZC7x4VYtAxKdBWwBloRR2Wp+Iwg0q//pI6Z9+5H6GaDbSqHSoL6X9HzbHngHOYRoYUutxrw
- e6rbeStJVC1AXLJfs4quOd0W4Zzf+t1rPnEKmj4c28FiHA/I1YTWHic
+ bh=dGKO5tJ9/y+SxSoaugZMZrtxX8ykcSBEvG+8DSlYVho=;
+ b=QYVxriOn+IB1hP1Az+I4TLBG4dWpU8jaWijgMVQz6EJxkkrsYQy74S1yN6qrTsUgYkHR4BTXh
+ STguzW3TtINDxlb52Untq479PvFQjSjonbRXhvboSrx+OYwL0ErWcgY
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
@@ -109,212 +109,220 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-When a DP sink drops HPD for longer than an IRQ_HPD pulse, it may have
-reset its end of the link.  nouveau handles the unplug and plug by
-re-running connector detection and sending hotplug events, but if the
-same display comes back, userspace sees nothing that needs a modeset
-and leaves the CRTC as it was.  Nothing trains the link again, and the
-sink is left without a picture.
+A commit that only turns a CRTC back on mustn't fail atomic check, so
+it still reaches nv50_sor_atomic_enable() when the sink's link
+capabilities have dropped below what the mode needs, or are unknown
+because the sink stopped answering AUX.  nouveau_dp_train() then has
+nothing to train, and the SOR is attached to the head regardless.  On
+a GA102 with GSP-RM 570.144, mutter turning the screen back on while
+the monitor was switched off (HPD still asserted, AUX not answering)
+did exactly that, and the display engine hung: "core notifier
+timeout", after which GSP stopped answering RPCs.
 
-That's what happens with an IGM L28TN4K on a GA102 (GSP-RM 570.144)
-after waking it from DPMS off.  If the link is trained before the
-monitor has finished waking up, training succeeds at 4 x HBR2, but
-about two seconds later the monitor raises IRQ_HPD and shows "No input
-signal", and two seconds after that it drops HPD briefly and reasserts
-it.  The link status read on the IRQ_HPD is 77 77 01 03 (DPCD
-0x202-0x205: all lanes locked, interlane-aligned, sink in sync), and
-DP_SET_POWER still reads D0 once HPD is back, so there's nothing to
-check that would show the problem.  Whenever the IRQ_HPD came before
-link training instead, the picture came up normally.  The same happens
-after replugging the cable and after resuming from S3, and the screen
-stays dark until the cable is replugged, often several times.
+Have nouveau_dp_train() say why it failed.  When no lane count and
+link rate can carry the mode, leave the SOR detached, set the
+connector's link-status to BAD and send a hotplug event, as the
+link-status property's documentation describes.  Userspace that
+handles link-status can pick a new mode; userspace that doesn't still
+gets the hotplug event and reprobes.  When training is attempted and
+fails, the output is enabled as before; only the case where there was
+nothing to train changes.
 
-When a plug or unplug event leaves a DP connector connected while it
-still drives an active CRTC, restart the link with a modeset, using
-the restart added for lost links on GSP-RM, on any GPU.  NVIDIA's own
-DisplayPort library does the equivalent:
-ConnectorImpl::notifyLongPulseInternal() calls assessLink(), which
-retrains the link, for an SST sink that's still connected.  i915, by
-contrast, only retrains on hotplug if the link status says the link is
-bad.  With this applied, the monitor above comes back four to five
-seconds after being woken, replugged or resumed.  On resume,
-nouveau_display_hpd_resume() schedules the HPD worker without any
-events, so this doesn't add a restart to the resume modeset.
+The commit path can't take the connection mutex that setting
+link-status needs, so that's done from a work item.  A later enable
+that trains the link cancels it if it hasn't run yet, and
+nouveau_display_fini() cancels it on suspend and unload.
+nouveau_dp_train() now clears dp.lt.nr before it starts, so that a
+detached output has no trained link, and nv50_audio_enable() doesn't
+enable audio on such an output.
 
-Switched on with its power button, which it reports only as a plug
-event, the same monitor first advertises DPCD 1.1 and HBR, which can't
-carry the 3840x2160@60 mode its CRTC still has.  The restart then fails
-atomic check, link-status is set to BAD, and userspace, which gets a
-hotplug event, picks a mode that fits.  About a second later the
-monitor drops and reasserts HPD with its full capabilities, and
-userspace goes back to 3840x2160@60.
+The head produces no vblanks while the SOR is detached, so until the
+sink is back and a modeset restarts the link, each commit to it waits
+out the window channel's 2s timeout ("wndw-0: timeout").  On the
+GA102 above that was the only side effect, with and without GSP-RM.
 
-Only restart a link that the connector's DP encoder is driving, to a
-sink that is still detected as DP.  On a DP++ connector, a sink behind
-a passive HDMI or DVI adapter is driven through the TMDS encoder, and
-when one kind of sink replaces the other, the CRTC's state still routes
-it through the old encoder: drm_atomic_helper_reset_crtc() doesn't
-update connector routing.  Both are left to userspace and the hotplug
-event.
-
-A sink that dropped HPD every time its link was trained would have the
-link restarted for ever, so stop after five restarts that each came
-within ten seconds of the one before, until ten seconds have passed
-without one.  If userspace has already responded to a hotplug event
-with a modeset of its own by the time the HPD worker runs, the link is
-restarted a second time, which costs another brief blank but is
-otherwise harmless.
-
-Closes: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
+Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
 Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
 ---
- drivers/gpu/drm/nouveau/nouveau_connector.h |  5 ++
- drivers/gpu/drm/nouveau/nouveau_display.c   | 78 +++++++++++++++++++++++------
- 2 files changed, 67 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/nouveau/dispnv50/disp.c     | 18 +++++++++++++++++-
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 18 ++++++++++++++++++
+ drivers/gpu/drm/nouveau/nouveau_connector.h |  1 +
+ drivers/gpu/drm/nouveau/nouveau_display.c   |  6 ++++++
+ drivers/gpu/drm/nouveau/nouveau_dp.c        | 14 ++++++++++----
+ drivers/gpu/drm/nouveau/nouveau_encoder.h   |  2 +-
+ 6 files changed, 53 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index cfccb80bc2e5..1983cc922fb1 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -797,6 +797,12 @@ nv50_audio_enable(struct drm_encoder *encoder, struct nouveau_crtc *nv_crtc,
+ 	if (!nv50_audio_supported(encoder) || !nv_connector->base.display_info.has_audio)
+ 		return;
+ 
++	/* nv50_sor_atomic_enable() leaves a DP output detached if there was
++	 * no link to train.
++	 */
++	if (nv_encoder->dcb->type == DCB_OUTPUT_DP && !nv_encoder->dp.lt.nr)
++		return;
++
+ 	mutex_lock(&drm->audio.lock);
+ 
+ 	nvif_outp_hda_eld(&nv_encoder->outp, nv_crtc->index, nv_connector->base.eld,
+@@ -1874,7 +1880,17 @@ nv50_sor_atomic_enable(struct drm_encoder *encoder, struct drm_atomic_commit *st
+ 		nvif_outp_lvds(&nv_encoder->outp, lvds_dual, lvds_8bpc);
+ 		break;
+ 	case DCB_OUTPUT_DP:
+-		nouveau_dp_train(nv_encoder, false, mode->clock, asyh->or.bpc);
++		/* Attaching the SOR to a link that hasn't been trained can hang
++		 * the display engine.  If the link can't carry the mode at all,
++		 * which atomic check doesn't rule out for a DPMS on or a resume,
++		 * leave the output detached and tell userspace the link is bad.
++		 */
++		if (nouveau_dp_train(nv_encoder, false, mode->clock, asyh->or.bpc) == -EINVAL) {
++			schedule_work(&nv_connector->link_bad_work);
++			return;
++		}
++		/* Don't mark a link bad that has since been trained. */
++		cancel_work(&nv_connector->link_bad_work);
+ 		nv50_sor_dp_watermark_sst(nv_encoder, head, asyh);
+ 		depth = nv50_dp_bpc_to_depth(asyh->or.bpc);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index 1b3a9935d2ef..86122d9c7930 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -398,6 +398,7 @@ nouveau_connector_destroy(struct drm_connector *connector)
+ 	nvif_event_dtor(&nv_connector->irq);
+ 	nvif_event_dtor(&nv_connector->hpd);
+ 	cancel_work_sync(&nv_connector->irq_work);
++	cancel_work_sync(&nv_connector->link_bad_work);
+ 	drm_edid_free(nv_connector->drm_edid);
+ 	drm_connector_unregister(connector);
+ 	drm_connector_cleanup(connector);
+@@ -1302,6 +1303,22 @@ nouveau_connector_funcs_lvds_legacy = {
+ 	.early_unregister = nouveau_connector_early_unregister,
+ };
+ 
++/* The sink isn't getting a picture with the current mode, and userspace may
++ * need to pick another one to get it back.
++ */
++static void
++nouveau_connector_link_bad(struct work_struct *work)
++{
++	struct nouveau_connector *nv_connector =
++		container_of(work, typeof(*nv_connector), link_bad_work);
++	struct drm_connector *connector = &nv_connector->base;
++
++	drm_dbg_kms(connector->dev, "[CONNECTOR:%d:%s] link-status bad\n",
++		    connector->base.id, connector->name);
++	drm_connector_set_link_status_property(connector, DRM_MODE_LINK_STATUS_BAD);
++	drm_kms_helper_connector_hotplug_event(connector);
++}
++
+ void
+ nouveau_connector_hpd(struct nouveau_connector *nv_connector, u64 bits)
+ {
+@@ -1426,6 +1443,7 @@ nouveau_connector_create(struct drm_device *dev, int index)
+ 	connector = &nv_connector->base;
+ 	nv_connector->index = index;
+ 	INIT_WORK(&nv_connector->irq_work, nouveau_dp_irq);
++	INIT_WORK(&nv_connector->link_bad_work, nouveau_connector_link_bad);
+ 
+ 	if (disp->disp.conn_mask & BIT(nv_connector->index)) {
+ 		ret = nvif_conn_ctor(&disp->disp, nv_connector->base.name, nv_connector->index,
 diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.h b/drivers/gpu/drm/nouveau/nouveau_connector.h
-index 74ed76a40555..d76d96fc4543 100644
+index 02f843648eb8..74ed76a40555 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_connector.h
 +++ b/drivers/gpu/drm/nouveau/nouveau_connector.h
-@@ -135,6 +135,11 @@ struct nouveau_connector {
+@@ -134,6 +134,7 @@ struct nouveau_connector {
+ 	struct nvif_event hpd;
  	struct nvif_event irq;
  	struct work_struct irq_work;
- 	struct work_struct link_bad_work;
-+	/* Recent link restarts, see nouveau_display_relink() */
-+	struct {
-+		unsigned long last;
-+		unsigned int count;
-+	} relink;
++	struct work_struct link_bad_work;
  
  	struct drm_dp_aux aux;
  
 diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-index ae4f1dfe6380..0b99c8b4de19 100644
+index c1e36a004a8c..bcafecbe4e3c 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_display.c
 +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -418,16 +418,44 @@ nouveau_display_hpd_resume(struct nouveau_drm *drm)
- 	schedule_work(&drm->hpd_work);
+@@ -603,6 +603,12 @@ nouveau_display_fini(struct drm_device *dev, bool suspend, bool runtime)
+ 		 * runtime PM.
+ 		 */
+ 		cancel_work_sync(&conn->irq_work);
++
++		/* nouveau_connector_link_bad()'s hotplug event can probe the
++		 * connector, which waits for runtime PM, like hpd_work.
++		 */
++		if (!runtime)
++			cancel_work_sync(&conn->link_bad_work);
+ 	}
+ 	drm_connector_list_iter_end(&conn_iter);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_dp.c b/drivers/gpu/drm/nouveau/nouveau_dp.c
+index 019af307c669..96a3ef5c82b5 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_dp.c
++++ b/drivers/gpu/drm/nouveau/nouveau_dp.c
+@@ -401,14 +401,17 @@ nouveau_dp_train_link(struct nouveau_encoder *outp, bool retrain)
+ 	return ret == 0;
  }
  
-+/* A sink that responds to link training by dropping HPD would otherwise have
-+ * its link restarted for ever.  Stop after a few restarts that each came soon
-+ * after the one before, until things have been quiet for a while.
+-bool
++/* Returns -EINVAL if no lane count and link rate can carry the mode, in which
++ * case nothing has been trained and dp.lt.nr is 0, or -EIO if training failed.
 + */
-+#define NOUVEAU_RELINK_MAX	5
-+#define NOUVEAU_RELINK_QUIET	(10 * HZ)
-+
-+static bool
-+nouveau_display_relink_allowed(struct drm_connector *connector)
-+{
-+	struct nouveau_connector *nv_connector = nouveau_connector(connector);
-+	unsigned long now = jiffies;
-+
-+	if (time_after(now, nv_connector->relink.last + NOUVEAU_RELINK_QUIET))
-+		nv_connector->relink.count = 0;
-+	nv_connector->relink.last = now;
-+
-+	if (nv_connector->relink.count++ < NOUVEAU_RELINK_MAX)
-+		return true;
-+
-+	if (nv_connector->relink.count == NOUVEAU_RELINK_MAX + 1)
-+		NV_WARN(nouveau_drm(connector->dev),
-+			"%s: link restarted %d times in quick succession, giving up\n",
-+			connector->name, NOUVEAU_RELINK_MAX);
-+	return false;
-+}
-+
- /* Restart the pipe driving @connector with a full modeset, so that its link is
-  * trained again along with everything else.
-  */
- static void
- nouveau_display_relink(struct drm_connector *connector)
++int
+ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
  {
-+	struct nouveau_connector *nv_connector = nouveau_connector(connector);
- 	struct drm_device *dev = connector->dev;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_crtc *crtc;
--	bool link_bad = false;
-+	bool counted = false, link_bad = false;
- 	int ret;
+ 	struct nouveau_drm *drm = nouveau_drm(outp->base.base.dev);
+ 	struct drm_dp_aux *aux = &outp->conn->aux;
+ 	u32 min_rate;
+ 	u8 pwr;
+-	bool ret = true;
++	int ret = -EINVAL;
  
- 	drm_modeset_acquire_init(&ctx, 0);
-@@ -436,28 +464,37 @@ nouveau_display_relink(struct drm_connector *connector)
- 	if (ret)
- 		goto out;
+ 	if (mst)
+ 		min_rate = outp->dp.link_nr * outp->dp.rate[0].rate;
+@@ -419,6 +422,7 @@ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
+ 		 outp->base.base.name, mst, min_rate);
  
-+	/* Only restart a link that the connector's DP encoder is driving. */
- 	crtc = connector->state->crtc;
--	if (!crtc)
-+	if (!crtc ||
-+	    connector->state->best_encoder != to_drm_encoder(nv_connector->dp_encoder))
- 		goto out;
+ 	mutex_lock(&outp->dp.hpd_irq_lock);
++	outp->dp.lt.nr = 0;
  
- 	ret = drm_modeset_lock(&crtc->mutex, &ctx);
- 	if (ret)
- 		goto out;
- 
--	if (crtc->state->active) {
--		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
--			    connector->base.id, connector->name);
--		ret = drm_atomic_helper_reset_crtc(crtc, &ctx);
-+	if (!crtc->state->active)
-+		goto out;
- 
--		/* The sink may now advertise less than the mode needs.  Mark
--		 * the link bad while holding the connection mutex, as
--		 * drm_connector_set_link_status_property() would, so that it's
--		 * done before any hotplug event goes out.
--		 */
--		if (ret == -EINVAL) {
--			connector->state->link_status = DRM_LINK_STATUS_BAD;
--			link_bad = true;
--		}
-+	if (!counted) {
-+		if (!nouveau_display_relink_allowed(connector))
-+			goto out;
-+		counted = true;
-+	}
-+
-+	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
-+		    connector->base.id, connector->name);
-+	ret = drm_atomic_helper_reset_crtc(crtc, &ctx);
-+
-+	/* The sink may now advertise less than the mode needs.  Mark the link
-+	 * bad while holding the connection mutex, as
-+	 * drm_connector_set_link_status_property() would, so that it's done
-+	 * before any hotplug event goes out.
-+	 */
-+	if (ret == -EINVAL) {
-+		connector->state->link_status = DRM_LINK_STATUS_BAD;
-+		link_bad = true;
- 	}
- out:
- 	if (ret == -EDEADLK) {
-@@ -523,6 +560,14 @@ nouveau_display_hpd_work(struct work_struct *work)
- 			    !!(bits & NVIF_CONN_EVENT_V0_UNPLUG),
- 			    !!(bits & NVIF_CONN_EVENT_V0_IRQ));
- 
-+		/* If a DP sink dropped HPD while we were driving it, it may have
-+		 * reset its end of the link whatever its link status says, and
-+		 * userspace won't modeset again if nothing else has changed.
-+		 */
-+		if (nv_connector->dp_encoder &&
-+		    (bits & (NVIF_CONN_EVENT_V0_PLUG | NVIF_CONN_EVENT_V0_UNPLUG)))
-+			modeset = true;
-+
- 		/* A plug or unplug event pending alongside the IRQ, such as a
- 		 * sink count change reported by nouveau_dp_irq(), still needs
- 		 * connector detection.
-@@ -534,7 +579,8 @@ nouveau_display_hpd_work(struct work_struct *work)
+ 	if (drm_dp_dpcd_readb(aux, DP_SET_POWER, &pwr) == 1) {
+ 		if ((pwr & DP_SET_POWER_MASK) != DP_SET_POWER_D0) {
+@@ -434,13 +438,15 @@ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
+ 				outp->dp.lt.nr = nr;
+ 				outp->dp.lt.bw = outp->dp.rate[rate].rate;
+ 				outp->dp.lt.mst = mst;
+-				if (nouveau_dp_train_link(outp, false))
++				if (nouveau_dp_train_link(outp, false)) {
++					ret = 0;
+ 					goto done;
++				}
++				ret = -EIO;
+ 			}
  		}
+ 	}
  
- 		connector->status = drm_helper_probe_detect(connector, NULL, false);
--		if (modeset && connector->status == connector_status_connected)
-+		if (modeset && connector->status == connector_status_connected &&
-+		    nv_connector->detected_encoder == nv_connector->dp_encoder)
- 			relink |= drm_connector_mask(connector);
+-	ret = false;
+ done:
+ 	mutex_unlock(&outp->dp.hpd_irq_lock);
+ 	return ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_encoder.h b/drivers/gpu/drm/nouveau/nouveau_encoder.h
+index 4422c6185d49..9366678e7d05 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_encoder.h
++++ b/drivers/gpu/drm/nouveau/nouveau_encoder.h
+@@ -156,7 +156,7 @@ enum nouveau_dp_status {
+ };
  
- 		if (old_epoch_counter == connector->epoch_counter)
+ int nouveau_dp_detect(struct nouveau_connector *, struct nouveau_encoder *);
+-bool nouveau_dp_train(struct nouveau_encoder *, bool mst, u32 khz, u8 bpc);
++int nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc);
+ void nouveau_dp_power_down(struct nouveau_encoder *);
+ bool nouveau_dp_link_check(struct nouveau_connector *);
+ void nouveau_dp_irq(struct work_struct *);
 
 -- 
 2.55.0
