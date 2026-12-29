@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AE0606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B39B606A683
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxBECa15
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUgvIl2D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0443310EBDC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 04CE310EBEE;
 	Tue, 29 Dec 2026 16:56:29 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F293210F2D4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDDD510EBFC
  for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1AB3A6183C;
+ by sea.source.kernel.org (Postfix) with ESMTP id 889F940055;
  Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952BF1F000E7;
- Tue, 29 Dec 2026 16:56:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445871F000D9;
+ Tue, 29 Dec 2026 16:56:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798563381;
- bh=FrYBQl5egzMbKKDdo0ZJVy6O8q2T5Hi+kbN0PEGVPQ8=;
+ s=k20260515; t=1798563382;
+ bh=3t2d0OnQgj4Gt7mBJIf2IfKzJRc+g1Ze5obKkv+f4/k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mxBECa15vAk9hzT9beyhCvqqcxTQeFVMVyp0N3Ef/tXfkRSgRcsk/B9Cs40lx3x7v
- AqQ0JeYv40GXybBom2sxVVHUXdEMp0CgtJHQwVVkjCHyZSqeEldDI7FuYHnrGYKXHJ
- CyxrVazRHkOfmxn/Eonh2EEgBKSBbIJXDEOZ5akl0xK8umOqJjD0aT922NmYh24rRY
- 4Tqzc2LQ+Fj7QjCqEdJg2STqu7IisUjV4BVpE1MIcCrbV3Nwd28EsVybSXmdwTKik6
- 4YtcKcKDT6rzsbmL3XwQVEcvpPZmyfMWB78A6DH167KI6uafVbKrSWCNHrPQhWxl4f
- GJ0RP4woqoAdg==
-Message-ID: <sashiko-outbox-291858@kernel.org>
+ b=CUgvIl2Dw1s/PzlDwrR7fVLEAYJsqbXkltsVKrBqHE9dwJZfgAu55P7f1z8r3FWLq
+ re3qy62zAFhSd3VjzC7XKCjyz/CcVDsqw6wNcFvebZlreoC7CV0EwwAWpqUNrD3C2a
+ 4O4IpMlQ1VuqyXHzS1w2VHD7/meHbtAjg1ubY87rEgkTdp0xN1U3piy6f3tRU/RyQo
+ sNYPfZiwjLvk1oJNQ3O9yyP7VXhz66aqVcIjZdXuQvD92Yq+U5z8gX9oB0nNP+zqUb
+ tj+h0rsOSqBleydzQRjy3GVhIBuIB0kP0t92E+uvbYmThXFkj1hmK+Yz5MsYmVgARh
+ t3yrxDSyV008g==
+Message-ID: <sashiko-outbox-291859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/6] drm/lcdif: Implement hw state readout
+Subject: Re: [RFC PATCH 6/6] drm/lcdif: Skip the modeset for an equivalent mode
 To: "Dario Binacchi" <dario.binacchi@amarulasolutions.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261229163429.400131-4-dario.binacchi@amarulasolutions.com>
+In-Reply-To: <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
 References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
- <20261229163429.400131-4-dario.binacchi@amarulasolutions.com>
+ <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -59,309 +59,209 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/lcdif: build failure from missing DRM state readout headers
-  and APIs
-- [High] drm/lcdif: skipped first modeset leaves bootloader format and
-  pitch active
-- [High] drm/lcdif: premature pm_runtime_put_sync() resets LCDIF
-  mid-readout
-- [Medium] drm/lcdif: lcdif_readout_mode() omits PHSYNC and PVSYNC flags
-  on readout
-- [Medium] drm/lcdif: lcdif_encoder_get_current_crtc() ignores activity
-  and multi-endpoint topology
-- [Medium] drm/lcdif: probe error paths leak RPM ref, clocks, and vblank
-  state
-- [Medium] drm/lcdif: ignored pm_runtime_get_sync() errors in readout
-  and install hooks
-- [Medium] drm/lcdif: skipped modeset leaves FIFO panic and AXI burst
-  unconfigured
-- [Medium] drm/lcdif: stale D0 IRQs and vblank enabled before
-  devm_request_irq()
-- [Low] drm/lcdif: lcdif_plane_primary_readout_state() rejects
-  advertised YCbCr422 formats
-- [Low] drm/lcdif: lcdif_is_running() misses partial enable, skips
-  hw_reset
-- [Low] drm/lcdif: missing create_handle in lcdif_readout_fb_funcs
-  breaks GETFB
+- [High] drm/lcdif: clearing mode_changed skips bus and plane
+  format/pitch/CSC setup
+- [Medium] drm/lcdif: clearing mode_changed cancels connector and bridge
+  modesets
+- [Medium] drm/lcdif: lcdif_mode_equal() live clk_get_rate() races
+  nonblocking commits
+- [Medium] drm/lcdif: int overflow and unchecked zero rates in
+  lcdif_mode_equal()
+- [Medium] drm/lcdif: clearing mode_changed skips downstream bridge
+  clock/mode updates
+- [Low] drm/lcdif: lcdif_mode_equal() compares unadjusted mode.clock
+  against lcdif->clk
 --
 
-commit 8ae9c567182b6abc4a0791058dd051ebb6eb9bbe
+commit eb31f4eda53ac16f68e1c847f106101dcd347251
 Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-drm/lcdif: Implement hw state readout
+drm/lcdif: Skip the modeset for an equivalent mode
 
-This commit implements hardware state readout callbacks for the LCDIF CRTC,
-encoder, and primary plane so that the initial modeset can be skipped when
-the bootloader has already configured the display.
-
-> diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lc=
-dif_drv.c
-> index 4849326eea61e..3b3276b013643 100644
-> --- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-> +++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-> @@ -17,6 +17,7 @@
-> =20
->  #include <drm/clients/drm_client_setup.h>
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_bridge_connector.h>
->  #include <drm/drm_drv.h>
-
-[Severity: High]
-Does this depend on an unmerged DRM atomic state readout series?  Neither
-drm/drm_atomic_state_readout.h nor drm/drm_atomic_state_readout_helper.h
-exists in this tree, nor do the atomic_sro_* vtable fields, struct
-drm_atomic_sro_state, or the drm_atomic_helper_sro_* /
-drm_atomic_helper_*_compare_state() helpers, so building
-CONFIG_DRM_IMX_LCDIF fails unconditionally.
-
-> @@ -40,10 +41,25 @@ static const struct drm_mode_config_funcs lcdif_mode_=
-config_funcs =3D {
->  	.atomic_check		=3D drm_atomic_helper_check,
->  	.atomic_commit		=3D drm_atomic_helper_commit,
->  	.hw_reset		=3D drm_mode_config_helper_hw_reset,
-> +	.atomic_sro_readout_state =3D drm_atomic_helper_sro_readout_state,
->  };
-> =20
->  static const struct drm_mode_config_helper_funcs lcdif_mode_config_helpe=
-rs =3D {
->  	.atomic_commit_tail =3D drm_atomic_helper_commit_tail_rpm,
-> +	.atomic_sro_build_state =3D drm_atomic_helper_sro_build_state,
-> +	.atomic_sro_install_state =3D drm_atomic_helper_sro_install_state,
-> +};
-> +
-> +static struct drm_crtc *
-> +lcdif_encoder_get_current_crtc(struct drm_encoder *encoder)
-> +{
-> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(encoder->dev);
-> +
-> +	return &lcdif->crtc;
-> +}
-
-[Severity: Medium]
-Can lcdif_encoder_get_current_crtc() return &lcdif->crtc for inactive
-encoders when multiple endpoints are present?
-
-lcdif_attach_bridge() allocates a separate encoder using
-lcdif_encoder_funcs for each available endpoint, and on i.MX93 the lcdif
-node has three output endpoints (DPI, LDB, and MIPI DSI).  Returning
-&lcdif->crtc unconditionally associates inactive encoders and their bridge
-chains with the CRTC, which can cause downstream bridge readout callbacks
-(such as fsl_ldb_readout_state()) to fail with -EINVAL, and also reports
-encoders as bound when LCDIF is not running.
+This commit adds lcdif_mode_equal() to treat modes with matching timings
+and the same rounded pixel clock rate as equivalent.  It clears
+crtc_state->mode_changed in lcdif_crtc_atomic_check() when an active CRTC
+stays on an equivalent mode and ignores the clock difference in
+lcdif_crtc_compare_state().
 
 > diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lc=
 dif_kms.c
-> index f9f72b9cbd8ac..d784486848da0 100644
+> index d784486848da0..ce60c463f51a6 100644
 > --- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
 > +++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-
-[ ... ]
-
-> @@ -44,6 +49,14 @@ to_lcdif_crtc_state(struct drm_crtc_state *s)
->  	return container_of(s, struct lcdif_crtc_state, base);
+> @@ -444,12 +444,35 @@ static void lcdif_crtc_mode_set_nofb(struct drm_crt=
+c_state *crtc_state,
+>  	lcdif_set_mode(lcdif, lcdif_crtc_state->bus_flags);
 >  }
 > =20
-> +/* The bus flags that can be read out from the hardware */
-> +#define LCDIF_BUS_FLAGS_MASK	(DRM_BUS_FLAG_DE_LOW | \
-> +				 DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE)
+> +/*
+> + * The clock of a mode read out is the one of a standard refresh rate, so
+> + * compare the rates the controller runs at.
+> + */
+> +static bool lcdif_mode_equal(struct lcdif_drm_private *lcdif,
+> +			     const struct drm_display_mode *cur_mode,
+> +			     const struct drm_display_mode *new_mode)
+> +{
+> +	if (!drm_mode_match(cur_mode, new_mode,
+> +			    DRM_MODE_MATCH_TIMINGS |
+> +			    DRM_MODE_MATCH_FLAGS |
+> +			    DRM_MODE_MATCH_3D_FLAGS |
+> +			    DRM_MODE_MATCH_ASPECT_RATIO))
+> +		return false;
 > +
-> +static const struct drm_framebuffer_funcs lcdif_readout_fb_funcs =3D {
-> +	.destroy =3D drm_gem_fb_destroy,
-> +};
+> +	return cur_mode->clock =3D=3D new_mode->clock ||
+> +	       clk_round_rate(lcdif->clk, new_mode->clock * 1000) =3D=3D
+> +	       clk_get_rate(lcdif->clk);
+> +}
 
-[Severity: Low]
-Should lcdif_readout_fb_funcs also set .create_handle =3D
-drm_gem_fb_create_handle?
+[Severity: Medium]
+Can consulting live clk_get_rate() here race with a pending nonblocking
+commit?
 
-Because .create_handle is NULL, drm_mode_getfb() immediately returns
--ENODEV for the readout framebuffer even on unprivileged metadata queries,
-whereas drm_mode_getfb2_ioctl() succeeds because fb->obj[0] is populated.
+lcdif uses drm_atomic_helper_commit(), so a nonblocking modeset C1 swaps
+its state into crtc->state and drops modeset locks before commit_work runs
+clk_set_rate() in lcdif_crtc_atomic_enable().  A second commit C2 enters
+lcdif_crtc_atomic_check() before drm_atomic_helper_swap_state() stalls on
+C1's hw_done:
 
-> @@ -603,6 +616,173 @@ static void lcdif_crtc_hw_reset(struct drm_crtc *cr=
-tc)
->  	pm_runtime_put_sync(drm->dev);
->  }
+Userspace / commit C2              kworker (commit C1)
+drm_atomic_commit(C1: M0 -> M1)
+  drm_atomic_helper_swap_state()
+  queue_work(C1->commit_work)
+drm_atomic_commit(C2: M1 -> M0)
+  lcdif_crtc_atomic_check()
+    lcdif_mode_equal()
+      clk_get_rate() -> R0
+    mode_changed =3D false           <-- still reads pre-C1 rate
+  drm_atomic_helper_swap_state()
+    wait_for_completion(hw_done)
+                                   lcdif_crtc_atomic_enable()
+                                     clk_set_rate(R1)
+                                   hw_done
+  commit_tail()
+    (skips atomic_enable)          <-- hardware stuck at R1
+
+Hardware then stays permanently at R1 while crtc->state holds M0 (R0).
+Conversely, if C2 requests a mode equivalent to M1 while C1 is still in
+flight, live clk_get_rate() returns stale R0 and triggers a spurious
+modeset or -EINVAL when allow_modeset is false.  Comparing the rounded
+rates of cur_mode->clock and new_mode->clock avoids reading live hardware
+state during atomic_check.
+
+[Severity: Medium]
+Can new_mode->clock * 1000 overflow 32-bit signed int, and can zero clock
+rates match falsely?
+
+struct drm_display_mode.clock is a signed int, and drm_mode_convert_umode()
+accepts values up to INT_MAX kHz.  On pipelines without a .mode_valid clock
+cap such as samsung-dsim, a userspace mode with clock above INT_MAX / 1000
+overflows signed 32-bit arithmetic, triggering UBSAN and wrapping modulo
+2^32 to match the live clock rate and bypass mode_changed and
+DRM_MODE_ATOMIC_ALLOW_MODESET.
+
+In addition, clk_round_rate() returns a signed long (0 or negative errno on
+failure) while clk_get_rate() returns unsigned long (0 on error), so two
+modes with matching timings compare equal whenever both calls return 0.
+Multiplying in unsigned long and requiring both rates to be positive avoids
+both issues.
+
+[ ... ]
+
+> @@ -461,6 +484,14 @@ static int lcdif_crtc_atomic_check(struct drm_crtc *=
+crtc,
+>  	bool format_set =3D false, flags_set =3D false;
+>  	int ret, i;
 > =20
-> +static bool lcdif_is_running(struct lcdif_drm_private *lcdif)
-> +{
-> +	return (readl(lcdif->base + LCDC_V8_DISP_PARA) & DISP_PARA_DISP_ON) &&
-> +	       (readl(lcdif->base + LCDC_V8_CTRLDESCL0_5) & CTRLDESCL0_5_EN);
-> +}
-
-[Severity: Low]
-Does lcdif_is_running() miss a partially enabled controller where only one
-of DISP_PARA_DISP_ON or CTRLDESCL0_5_EN is set?
-
-lcdif_crtc_hw_reset() treats DISP_PARA_DISP_ON alone as a running
-controller that requires lcdif_disable_controller().  If the bootloader
-leaves only one of the two bits set, readout returns 0 with an inactive
-state instead of an error, bypassing hw_reset and leaving the hardware
-partially enabled until the first atomic enable.
-
-[ ... ]
-
-> +	/* An active high sync signal can't be told from an unspecified one */
-> +	ctrl =3D readl(lcdif->base + LCDC_V8_CTRL);
-> +	if (ctrl & CTRL_INV_HS)
-> +		mode->flags |=3D DRM_MODE_FLAG_NHSYNC;
-> +	if (ctrl & CTRL_INV_VS)
-> +		mode->flags |=3D DRM_MODE_FLAG_NVSYNC;
-
-[Severity: Medium]
-Doesn't leaving DRM_MODE_FLAG_PHSYNC and DRM_MODE_FLAG_PVSYNC unset here
-prevent skipping the first modeset for active-high sync modes?
-
-drm_atomic_helper_check_modeset() compares modes with drm_mode_equal(),
-which checks exact flag equality in drm_mode_match_flags().  For standard
-EDID or panel modes that explicitly set DRM_MODE_FLAG_PHSYNC or
-DRM_MODE_FLAG_PVSYNC, reading back 0 leaves mode_changed set, forcing a
-full modeset on boot and causing post-commit state comparison mismatches.
-
-[ ... ]
-
-> +static int lcdif_crtc_readout_state(struct drm_crtc *crtc,
-> +				    struct drm_atomic_sro_state *state,
-> +				    struct drm_crtc_state *crtc_state)
-> +{
-> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(crtc->dev);
-> +	struct drm_device *drm =3D lcdif->drm;
-> +	struct drm_display_mode mode =3D {};
-> +	int ret =3D 0;
-> +
-> +	pm_runtime_get_sync(drm->dev);
-
-[Severity: Medium]
-Should lcdif_crtc_readout_state(), lcdif_plane_primary_readout_state(), and
-lcdif_crtc_install_state() check the return value of pm_runtime_get_sync()?
-
-On i.MX8MP and i.MX93, runtime resume powers on the blk-ctrl power domain
-and clocks, which can fail with a negative errno.  Proceeding without
-checking the return value issues immediate MMIO readl()/writel() accesses
-against an unpowered LCDIF block, which can trigger a bus hang or SError.
-Using pm_runtime_resume_and_get() in the readout hooks would also avoid an
-unbalanced put on failure.
-
-[ ... ]
-
-> +out:
-> +	pm_runtime_put_sync(drm->dev);
-> +	return ret;
-> +}
+> +	/* The new mode programs the running controller as the old one. */
+> +	if (crtc_state->mode_changed && crtc_state->active &&
+> +	    !crtc_state->active_changed && !crtc_state->connectors_changed &&
+> +	    lcdif_mode_equal(lcdif, &old_crtc_state->mode, &crtc_state->mode) &&
+> +	    lcdif_mode_equal(lcdif, &old_crtc_state->adjusted_mode,
+> +			     &crtc_state->adjusted_mode))
+> +		crtc_state->mode_changed =3D false;
 
 [Severity: High]
-Doesn't pm_runtime_put_sync() here gate clocks and reset LCDIF before plane
-readout and lcdif_crtc_install_state() run?
+Does clearing mode_changed here skip reprogramming bus format, bus flags,
+and primary plane format, pitch, or CSC?
 
-lcdif_load() calls pm_runtime_enable() with usage_count at 0 and no
-autosuspend delay.  Dropping usage_count back to 0 synchronously runs
-lcdif_rpm_suspend(), disabling all three LCDIF clocks while the controller
-is scanning out, and powers off the blk-ctrl power domain (which has
-stay_on =3D false on i.MX93 and i.MX8MP, asserting software reset on LCDIF).
-When lcdif_plane_primary_readout_state() runs next, it reads reset
-registers, sees !lcdif_is_running(), and installs an active CRTC with no
-primary plane.  The same premature pm_runtime_put_sync() also occurs at the
-end of lcdif_plane_primary_readout_state() before lcdif_crtc_install_state()
-takes the persistent runtime PM reference.
+lcdif_crtc_state->bus_format and bus_flags are computed later in
+lcdif_crtc_atomic_check() and never compared against old_crtc_state.
+Moreover, lcdif_plane_primary_atomic_update() only updates the DMA base
+address, while lcdif_set_formats() and lcdif_set_mode() (called only from
+lcdif_crtc_atomic_enable()) program bus format, bus flags, pixel format and
+BPP, YUV CSC, and scanout pitch in LCDC_V8_CTRLDESCL0_3.
 
-> +static void lcdif_crtc_install_state(struct drm_crtc *crtc,
-> +				     struct drm_crtc_state *crtc_state)
-> +{
-> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(crtc->dev);
-> +
-> +	if (!crtc_state->active)
-> +		return;
-> +
-> +	/* Take the reference lcdif_crtc_atomic_enable() would have taken */
-> +	pm_runtime_get_sync(lcdif->drm->dev);
+When an equivalent-mode commit (including the first client commit after
+bootloader state readout) changes bus configuration or switches framebuffer
+format or stride (for example from XRGB8888 to RGB565), skipping the
+modeset leaves hardware scanning out with stale format and pitch,
+corrupting the image, failing state readout comparison, and causing DMA
+reads past the end of a smaller replacement framebuffer.
 
 [Severity: Medium]
-Does a probe failure after drm_mode_config_create_initial_state() leak this
-runtime PM reference, the LCDIF clock enables, and the vblank state?
+Can clearing mode_changed cancel a modeset explicitly requested by a
+downstream connector or bridge?
 
-If platform_get_irq() or devm_request_irq() fails in lcdif_load(), the
-err_pm_disable path only calls pm_runtime_disable(), which does not drop
-usage_count or disable the clocks, and never calls drm_crtc_vblank_off()
-(triggering drm_WARN_ON(vblank->enabled) in drm_vblank_init_release() when
-drm_vblank_offdelay is 0).  Similarly, if drm_dev_register() fails in
-lcdif_probe(), err_unload calls lcdif_unload() without
-drm_atomic_helper_shutdown(), leaking the runtime PM reference and clock
-enables.
+drm_atomic_helper_check() runs drm_atomic_helper_check_modeset() before
+lcdif_crtc_atomic_check().  For HDMI bridges attached through
+drm_bridge_connector, drm_atomic_helper_connector_hdmi_check() sets
+crtc_state->mode_changed =3D true when properties such as hdmi.broadcast_rg=
+b,
+hdmi.output_bpc, or hdmi.output_format change without altering the display
+mode or setting connectors_changed.
 
-> +	drm_crtc_vblank_on(crtc);
-> +}
+Because lcdif_mode_equal() returns true when cur_mode->clock equals
+new_mode->clock, lcdif_crtc_atomic_check() clears mode_changed, silently
+skipping CRTC and bridge reconfiguration and bypassing
+DRM_MODE_ATOMIC_ALLOW_MODESET.
 
 [Severity: Medium]
-Can bootloader-enabled D0 interrupts fire continuously after handover, and
-isn't drm_crtc_vblank_on() called too early here?
+Does clearing mode_changed based only on lcdif->clk skip required clock or
+mode updates in downstream bridges?
 
-Because lcdif_reset_block() is skipped on handover, any interrupt left
-enabled by the bootloader in LCDC_V8_INT_ENABLE_D0 (or pending in
-LCDC_V8_INT_STATUS_D0) is never masked or cleared and will fire every frame
-once devm_request_irq() runs.  In addition, lcdif_load() calls
-drm_mode_config_create_initial_state() before platform_get_irq() and
-devm_request_irq(), so when drm_vblank_offdelay is 0, drm_crtc_vblank_on()
-immediately unmasks hardware VBLANK interrupts before the IRQ handler is
-registered.
+When mode_changed is cleared, drm_atomic_crtc_needs_modeset() returns false
+and atomic helpers skip disable, mode_set, and enable callbacks for every
+downstream bridge.  Bridges wired to LCDIF configure clocks independently of
+lcdif->clk, such as fsl_ldb_atomic_enable() setting its separate media_ldb
+clock to 3.5x or 7x mode->clock, or samsung_dsim_enable_clock() programming
+its D-PHY PLL from dsi->mode.clock.
+
+Switching between two same-timing modes whose pixel clocks round to the
+same lcdif->clk rate leaves those downstream bridge clocks stale.
 
 [ ... ]
 
-> +	default:
-> +		/* The YCbCr formats are not supported */
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
+> @@ -761,9 +792,17 @@ static bool lcdif_crtc_compare_state(struct drm_crtc=
+ *crtc,
+>  {
+>  	struct lcdif_crtc_state *l_expected =3D to_lcdif_crtc_state(expected);
+>  	struct lcdif_crtc_state *l_actual =3D to_lcdif_crtc_state(actual);
+> -	bool ret =3D drm_atomic_helper_crtc_compare_state(crtc, p, expected,
+> -							actual);
+> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(crtc->dev);
+>  	u32 bus_flags =3D l_expected->bus_flags & LCDIF_BUS_FLAGS_MASK;
+> +	bool ret;
+> +
+> +	if (lcdif_mode_equal(lcdif, &actual->mode, &expected->mode))
+> +		actual->mode.clock =3D expected->mode.clock;
+> +	if (lcdif_mode_equal(lcdif, &actual->adjusted_mode,
+> +			     &expected->adjusted_mode))
+> +		actual->adjusted_mode.clock =3D expected->adjusted_mode.clock;
 
 [Severity: Low]
-Should lcdif_plane_primary_readout_state() handle
-CTRLDESCL0_5_BPP_YCbCr422?
+Should lcdif_mode_equal() be called on the unadjusted mode when lcdif->clk
+is driven by adjusted_mode?
 
-lcdif_primary_plane_formats[] advertises YUYV, YVYU, UYVY, and VYUY, and
-lcdif_plane_funcs registers atomic_sro_compare_state.  Returning -EINVAL
-here causes post-commit state readout and comparison to fail whenever a
-client commits one of those formats, and prevents handover if a bootloader
-scans out YCbCr422.
-
-[ ... ]
-
-> +	reg =3D readl(lcdif->base + LCDC_V8_CTRLDESCL0_3);
-> +	fb->pitches[0] =3D FIELD_GET(CTRLDESCL0_3_PITCH_MASK, reg);
-
-[Severity: Medium]
-When the first modeset is skipped, what programs the 256-byte AXI burst
-settings in LCDC_V8_CTRLDESCL0_3 and the FIFO panic registers?
-
-Normally lcdif_set_mode() configures CTRLDESCL0_3_STATE_CLEAR_VSYNC and
-P_SIZE(2) | T_SIZE(2), and lcdif_enable_controller() programs
-LCDC_V8_PANIC0_THRES and INT_ENABLE_D1_PLANE_PANIC_EN to boost NoC priority.
-Neither readout nor lcdif_crtc_install_state() checks or configures these
-registers, so if the bootloader did not set them, LCDIF can suffer FIFO
-underruns and flicker under competing GPU or AXI memory traffic.
-
-[ ... ]
-
-> +	plane_state->fb =3D fb;
-> +	plane_state->crtc =3D crtc;
-> +	plane_state->visible =3D true;
-
-[Severity: High]
-If the first Linux framebuffer has a different pixel format or pitch than
-the bootloader framebuffer, can skipping the first modeset leave LCDIF
-scanning out with the bootloader's BPP and stride?
-
-lcdif_plane_primary_atomic_update() only writes the DMA base address
-registers (LCDC_V8_CTRLDESCL_LOW0_4 and LCDC_V8_CTRLDESCL_HIGH0_4), and
-neither lcdif_plane_atomic_check() nor lcdif_crtc_atomic_check() sets
-crtc_state->mode_changed when fb->format, fb->pitches[0], or YUV color
-properties change.  When Linux hands over from, for example, a 32bpp
-bootloader framebuffer to a 16bpp framebuffer with the same mode, LCDIF
-continues scanning out with the bootloader's format and pitch, corrupting
-the display and reading past the end of the smaller GEM DMA buffer into
-adjacent physical memory.
+lcdif_crtc_atomic_enable() programs lcdif->clk from adjusted_mode.clock,
+not mode.clock.  When a downstream bridge such as tc358767
+(tc_dpi_atomic_check()) adjusts adjusted_mode.clock away from mode.clock,
+comparing expected->mode.clock against clk_get_rate(lcdif->clk) fails,
+leaving actual->mode.clock unpatched and causing a false hardware state
+mismatch here (and likewise preventing lcdif_crtc_atomic_check() from
+matching equivalent modes).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229163429.4001=
-31-1-dario.binacchi@amarulasolutions.com?part=3D3
+31-1-dario.binacchi@amarulasolutions.com?part=3D6
