@@ -2,79 +2,109 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E979606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C5E606A330
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxYclFtp
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=7qvI5Xfm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7856910EBB3;
-	Tue, 29 Dec 2026 09:53:48 +0000 (UTC)
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
- [209.85.216.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1885010EBB3
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:53:42 +0000 (UTC)
-Received: by mail-pj1-f49.google.com with SMTP id
- 98e67ed59e1d1-3b413d04c93so3649443a91.1
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 01:53:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6462210F46F;
+	Tue, 29 Dec 2026 09:54:20 +0000 (UTC)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com
+ [209.85.218.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68F1310F2F9
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:54:14 +0000 (UTC)
+Received: by mail-ej1-f50.google.com with SMTP id
+ a640c23a62f3a-c59fa9b695aso839065866b.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 01:54:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798538053; cv=none;
+ d=google.com; s=arc-20260327;
+ b=edDZltI7AaIzjk53VfaSfaoHvoTHuSYUxcQy1KYUz4eocqh8kzCuC++1LmbCtTl+83
+ sGCnSzNJnoHMMf2wOoH1+9ilJ2AsucVls/jRzu0IoIbXxBqC7ALPph+lX8TZHju8IrMs
+ g6jFBjeBFLfw4+KFAhqyzRj5s0bSXQwWIFHsmXD5MGurM55kFL+TQ4EVH/jSNOLO3Z4L
+ KybLXL6feMTL0E4y+zIzlAxOnuBIhc/OZBWsUeG3PUpX7V2sDmnRWNU/CDIvdnx9kOU2
+ wiA8FTNsrkpCJ3uyJnyRTWqixMzkVI9tjBV2rVn2Zpn0oItMoaCT1culhGQVYnojHuoc
+ OEVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=Sz0wAG5v+q2qoAZB8717D2qU1kyBCFGj5dBGBXnPKFw=;
+ fh=kUvlU1YBCcaTIPXlqp4mP1O69S39cJXNRVYRVr+oAuI=;
+ b=ieUJLa9L7UrZ0iQVMaU90u1X3qzHJf7VC/JKroteup92gwPjX0t2+8ptwoqToFkVYy
+ sSRbzAxTByw62FUscDo3+FvUfgj2XUFc9LRqP4S+Hxi0jRyT4enJ9lMb00CpdkKRQPG+
+ 6Vyv2uH+prWYb9BUOqZrdr+PH1hg7xu6eym8hdy4jViFP1Wx/g8JkYHTsuwwxTfIAiKU
+ 8Yq6a/nUcUB+CVL1blqdt+wGzx3N3RoXUwjn6jdr/CzLRWk6ss+e2cBCy91YqR/hJJat
+ 6qlLnD3InPY0XJnY9/7ZXbyK3TDvU6X4xZ57AnVjNzm1wd5eRVjJjr0Ctd2aYDir6CM9
+ prdg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798538021; x=1799142821; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=MHNqRJYM8Em3kXng9EyZ5fSP4jyMb7R9nzWko4WghQk=;
- b=RxYclFtpurTXIJM7J+mqea9leDkAlHmM6MKAob9EInPgJLaNZmSBkSgxiAsyJRIZBA
- cbdZSTa8d0li4L9oex74UCObdSVNx9z+cBiQi8bcAcDv/+7OgIAzkcLIIR/5OqIWNGd5
- h5hBgvOj2HO+xgtOtFCJd4hWKjLI17taRRMUTTCst3g3WKn931j6AT1F4Vz8yeBjUzCg
- tHgoF+DSVBdKZUqZzD4x2sT67CRiXuI04kCQzb1U9U/ZeuYpJLWfooduHTzBkXov0va9
- QjCdUM1ZMjSWYgfVnVJdJZeIcWKw4E4XK23y/gO/VDLRqdJ//giI+GaAP7t/6v02b26V
- AZiA==
+ d=flipper.net; s=google; t=1798538053; x=1799142853; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Sz0wAG5v+q2qoAZB8717D2qU1kyBCFGj5dBGBXnPKFw=;
+ b=7qvI5XfmxgvkkBz4V14tm55WYU1qwJ+S4/YRzZi8MDWd1j5JIGXGA1kgNJfEOBb5mh
+ rPb/+EYWJXr+8zKfknbQwlHj4T917aAceZ4gB5DerETHlNeQKQyxKtroBW3gkf9KKY/g
+ LC4GJiSm7mvUQl2FtC+/2sZ0pAHTB/wj5Ghvn8gFPmjghsvlTZRP7l8r8yWb+iK4ERMU
+ 36g087hKfHUG5YOBspG2GpXF2sTGL3yOErB9+PPk3GwZ6qjmEJ/LJthnnnKny8nYrLv+
+ X9z25iHLI9MS88qDTncoFlqZuXSjtfjGmLAGwvRz9IiWeO6/dIZ4W7/o2DO8xuBf1taP
+ h/ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798538021; x=1799142821;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=MHNqRJYM8Em3kXng9EyZ5fSP4jyMb7R9nzWko4WghQk=;
- b=kPo401/wOpSkPYC+8qhqZBWgQq3RJ/cFk/hwywlFBtPcpVbw7lH6GtnpVBucSicyXS
- UhPeJ0Qug6sf4lpx19XPWRgfFgSXxSmjPgXoUD+Pkl5+G8HZktju8Rk4/5dGalyrvRLq
- ATGuz7BimQK+Pla96NuZWBRboW9+Df+GYukALrn06deq1XkcUZL9bRm2tKTfWLl3Fk/+
- X5DdbsZSrJtSactWZLwQ/v8Nv7SssPCxMXGf21iBsE6OHTigeBGvRx3/s/C+BWRPtSFg
- mtRND5m6SvBXZpTGgnl9KjQNheMB3OBSsNM9InDJ4L7UlP3Cfuy3WyalmZtxgnSbQcqo
- IBuA==
+ d=1e100.net; s=20260707; t=1798538053; x=1799142853;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Sz0wAG5v+q2qoAZB8717D2qU1kyBCFGj5dBGBXnPKFw=;
+ b=kb2UNVCLJFnzTx7o4HpSVgb2QHt63PfqiciQ9Zmfiry9l3/NtZfnxP/8+Xdy9Ubxw5
+ taY6ymEkoEHZf0TwrhnsKYm3UMj44o+7+8FEZuC21VUIcKtkH2O2CMCpuifqQ2Tcb7wC
+ ioHuaaXNFAAbgn1ktNd8cbYqT0TkuGgTgQSvgO7WVbvaGJ7hryJL74PEKfYf4Wi7rDHi
+ M/xeA6adIZGMKB/rUI92dn8eCYB1HJx063vQxAs/ruso6U6WQB2EbPpeZBsRp5dOaqbA
+ PeDbzecnou2E+s4tIidkcHx0CPHr4xachmzeGm7dEC/0tynGCEtipniKu+GizdoQ9e+n
+ 8bmA==
 X-Forwarded-Encrypted: i=1;
- AL+hErF3ICaF+b0LXXhFIE+y05XywcLE84Q4eLnQ+IuYUFnkW1n3cv/L7fJwGkwD0bvx0fGTgihx/3vsLkQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFgc4NKz4bOgohXc4zH6szqrVJvyp4T4pZWdgS8LPR7ixA3z7kf
- Q7ibtFGaKExvKg72ghrHJWjZGjorwwsg3DC0ZnzYLg9ExIxSDKrBtqCq
-X-Gm-Gg: AZFdTZfwi4JVF8Nhys4kW61NNKDohBXRWqe+21Vw4L7OYFF2PAdJLxT+RSURjTCs79T
- nePFwDkK8z7I2XfqRAsb0WltaTrMX6QOqTAXWKYniFDvk1IDxNkR9mdS7upjesQs0yAy6Jn9EU/
- foJ09AFlWLePb4kQ4ykbiLN+ReV6/QvfayBKscZ/6yydZm/0CCzIC+h2TlyIQByNc00maeACBWU
- 3XjVvcpFoYNMFEjerz/FRo/6c6svQvGmrof0CWWWx6+7gYnoShPtJF3WfYtFbYdYsxQZAojwE6z
- sNoFxriHuJMSwvMUO4U59f096pytkGtHf+0AqWHA5AFllANB2bXJ3aPHmDHKP56ELJbs2Z2ZRSj
- p/ttx6LhDBooIBC6BjuP/PwLwjiFWdq2swxNIj+UHH1jPQtGs0l/R6Xdi+FO+GIBiTK3e2igOZQ
- FrmSLc6Q6QPsTenpKxtiH0lir58jHKCS7brz9+YMmgqrt0xUHCSQ3T0PM/2eI3kRLJL4Y57mgz8
- Q1SLZ5UO9nv2xA9qF7ii3Icr4C9dbBYOLixvgjpAa4X1wfh5zsyO3KuysiWnStHzP3+kWZv9F8X
- k/eKSwDx9/64C7ryLE9WRcu3tUimPxZTPHT7XgyJ+kEVlP5Y9RojX1ahtKt2iTFz
-X-Received: by 2002:a17:90b:2547:b0:3bb:8582:d37 with SMTP id
- 98e67ed59e1d1-3bbbb44de22mr16770897a91.19.1798538021296; 
- Tue, 29 Dec 2026 01:53:41 -0800 (PST)
-Received: from dell (n220246052102.netvigator.com. [220.246.52.102])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb7c841951sm46583345a91.14.2026.12.29.01.53.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 01:53:40 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Lucas Stach <l.stach@pengutronix.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2] drm/etnaviv: quiesce GPU and disable IRQ before destroying
- workqueue
-Date: Tue, 29 Dec 2026 17:53:35 +0800
-Message-ID: <20261229095335.2923222-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ AL+hErETXZHVToVtCPXRc93BE7UpuUMUfvPZY5eKihJbgsIvzZjk1aNBlIRY8/VrCmAJWUVhvlfky0fODg4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH3JjeAlrlputx3xBIovXBlUXuGrM8nFhynvE1o6KHl3Uk+V2yQ
+ 9pbIkClVzRyhnZROSjfwJVpYpLfDIdwsDfeLuruYTE12HqjkEJmXN5KX3gN9lRUgkOg4DZEdRfu
+ ci0123KiUl3yHHQ/HDe/7C/2PiFnG1i5cWFfc7L915A==
+X-Gm-Gg: AZFdTZcA19+f+dss7l3TfhDJrnQPE7CGUPFFhy8hvVKzXZ49naNtzbj01Iod1SML4No
+ 6CzRZK2KzcodqZ8jNWH8YzImfATFtYVrSeyi969/bIvhK2kxLKfYU10Q0OYVII52HQOpwYDnNoV
+ xJ7LiGFHrzpbxD+JbJgYZkIxqNGQk5JdTOQOfGZ35BFX3zzcgWyJR9hnF3P4FeJ5VCqmYhXO/A6
+ qF+40D0TBAhPYQpkJBCp2c4XU3hlIQyZoxen1p/RCVEkop9wGOJSur6io/j1JtTxVM5iVkEA5Tk
+ VgcpywENCAjSXY509IF6saF2xv2wq4K5MenUFh4WreVlA/K/RtsfFBTJC5Uo3TvjwVp8bg6IeUA
+ 2dB43yjqcMmi+UxsdeLxFqOZcdrTq61spFqCGEWUnNEb/74255U+rnaDyqELf5wxaAIldkiO0+l
+ i3wPKKWqlbV76IaxWll+rRlDyUSF+lAqJ4HVNE
+X-Received: by 2002:a17:907:1611:b0:c56:cc8e:ea51 with SMTP id
+ a640c23a62f3a-c59ea5d8a99mr1204203366b.6.1798538052684; Tue, 29 Dec 2026
+ 01:54:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+ <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
+ <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
+In-Reply-To: <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 29 Dec 2026 13:54:01 +0400
+X-Gm-Features: Aa3M54rqg0OtCKQHW6Kkp0KeRQnQY-fGogPCw8X_cOBEgNCzpyStZkXKQZnbaU4
+Message-ID: <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
+Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,223 +117,174 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-etnaviv_gpu_platform_probe() registers irq_handler() via
-devm_request_irq() with the interrupt enabled by default, while gpu->wq
-is only allocated in etnaviv_gpu_bind() and is destroyed as the very
-first step of etnaviv_gpu_unbind() before stopping the scheduler,
-draining in-flight jobs, suspending the hardware, or disabling the IRQ.
+Hi Damon,
 
-If a sync-point interrupt fires during unbind after gpu->wq has been
-destroyed, irq_handler() calls queue_work(gpu->wq, &gpu->sync_point_work)
-and triggers a workqueue slab-use-after-free:
+On Tue, Dec 29, 2026 at 1:36=E2=80=AFPM Damon Ding <damon.ding@rock-chips.c=
+om> wrote:
+>
+> Hi Alexey,
+>
+> On 12/24/2026 9:06 PM, Alexey Charkov wrote:
+> > The PHY supplies have so far only stayed on because boards mark them as
+> > always-on or boot-on, or because the regulator driver failed to report
+> > them as enabled. Once a supply rail is reported correctly and nothing
+> > holds it, the unused regulator cleanup switches it off, even while the
+> > PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
+> > under an active HDMI link: the display loses its signal for good, and
+> > the system locks up once the display gets switched off.
+> >
+> > Get the supplies at probe, and keep them enabled while the PHY is in
+> > use, i.e. runtime resumed along with its clocks. Besides the PHY core,
+> > the clock framework resumes the PHY around its callbacks, so this also
+> > covers the PLL being used as a clock regardless of the PHY ops,
+> > including rate changes on an unprepared clock.
+> >
+> > Additionally keep the supplies enabled while the PHY is initialized, fo=
+r
+> > consumers which depend on them even while the PHY sits idle, such as th=
+e
+> > HDMI controller, without keeping the PHY clocks running for them.
+> >
+> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> > ---
+> >   drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++++++=
+++++++++-
+> >   1 file changed, 46 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/driver=
+s/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> > index 515646f9cb64..dbfa7e8e53c9 100644
+> > --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> > +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> > @@ -20,6 +20,7 @@
+> >   #include <linux/pm_runtime.h>
+> >   #include <linux/rational.h>
+> >   #include <linux/regmap.h>
+> > +#include <linux/regulator/consumer.h>
+> >   #include <linux/reset.h>
+> >
+> >   #define GRF_HDPTX_CON0                      0x00
+> > @@ -418,6 +419,7 @@ struct rk_hdptx_phy {
+> >       struct clk_bulk_data *clks;
+> >       int nr_clks;
+> >       struct reset_control_bulk_data rsts[RST_MAX];
+> > +     struct regulator_bulk_data *supplies;
+> >
+> >       /* clk provider */
+> >       struct clk_hw hw;
+> > @@ -430,6 +432,11 @@ struct rk_hdptx_phy {
+> >       unsigned int lanes;
+> >   };
+> >
+> > +static const struct regulator_bulk_data rk_hdptx_phy_supplies[] =3D {
+> > +     { .supply =3D "avdd-0v75" },
+> > +     { .supply =3D "vddio-1v8" },
+> > +};
+> > +
+> >   static const struct lcpll_config rk_hdptx_frl_lcpll_cfg[] =3D {
+> >       /*                                |              pms             =
+|      sdm       |      */
+> >       /*         rate, lcen, pien, cken, mdiv, mdafc, pdiv, rdiv, sdiv,=
+ deno, nsig, num, sdcn, */
+> > @@ -2200,7 +2207,29 @@ static int rk_hdptx_phy_validate(struct phy *phy=
+, enum phy_mode mode,
+> >       return rk_hdptx_phy_verify_dp_config(hdptx, &opts->dp);
+> >   }
+> >
+> > +/*
+> > + * Consumers may depend on the PHY supplies beyond the PHY being in us=
+e, so
+> > + * keep the supplies enabled while the PHY is initialized as well.
+> > + */
+> > +static int rk_hdptx_phy_init(struct phy *phy)
+> > +{
+> > +     struct rk_hdptx_phy *hdptx =3D phy_get_drvdata(phy);
+> > +
+> > +     return regulator_bulk_enable(ARRAY_SIZE(rk_hdptx_phy_supplies),
+> > +                                  hdptx->supplies);
+> > +}
+> > +
+> > +static int rk_hdptx_phy_exit(struct phy *phy)
+> > +{
+> > +     struct rk_hdptx_phy *hdptx =3D phy_get_drvdata(phy);
+> > +
+> > +     return regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies),
+> > +                                   hdptx->supplies);
+> > +}
+> > +
+> >   static const struct phy_ops rk_hdptx_phy_ops =3D {
+> > +     .init      =3D rk_hdptx_phy_init,
+> > +     .exit      =3D rk_hdptx_phy_exit,
+> >       .power_on  =3D rk_hdptx_phy_power_on,
+> >       .power_off =3D rk_hdptx_phy_power_off,
+> >       .set_mode =3D rk_hdptx_phy_set_mode,
+> > @@ -2480,6 +2509,7 @@ static int rk_hdptx_phy_runtime_suspend(struct de=
+vice *dev)
+> >       struct rk_hdptx_phy *hdptx =3D dev_get_drvdata(dev);
+> >
+> >       clk_bulk_disable_unprepare(hdptx->nr_clks, hdptx->clks);
+> > +     regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies), hdptx->=
+supplies);
+> >
+> >       return 0;
+> >   }
+> > @@ -2489,9 +2519,19 @@ static int rk_hdptx_phy_runtime_resume(struct de=
+vice *dev)
+> >       struct rk_hdptx_phy *hdptx =3D dev_get_drvdata(dev);
+> >       int ret;
+> >
+> > +     ret =3D regulator_bulk_enable(ARRAY_SIZE(rk_hdptx_phy_supplies),
+> > +                                 hdptx->supplies);
+> > +     if (ret) {
+> > +             dev_err(hdptx->dev, "Failed to enable supplies: %d\n", re=
+t);
+> > +             return ret;
+> > +     }
+> > +
+> >       ret =3D clk_bulk_prepare_enable(hdptx->nr_clks, hdptx->clks);
+> > -     if (ret)
+> > +     if (ret) {
+> >               dev_err(hdptx->dev, "Failed to enable clocks: %d\n", ret)=
+;
+> > +             regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies),
+> > +                                    hdptx->supplies);
+> > +     }
+> >
+> >       return ret;
+> >   }
+> > @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct platform_de=
+vice *pdev)
+> >       if (ret)
+> >               return dev_err_probe(dev, ret, "Failed to get resets\n");
+> >
+> > +     ret =3D devm_regulator_bulk_get_const(dev, ARRAY_SIZE(rk_hdptx_ph=
+y_supplies),
+> > +                                         rk_hdptx_phy_supplies, &hdptx=
+->supplies);
+> > +     if (ret)
+> > +             return dev_err_probe(dev, ret, "Failed to get supplies\n"=
+);
+> > +
+>
+> I'd prefer to enable the supplies at probe time, not in runtime ops or
+> phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
+> when HDMI is not enabled.
 
-  BUG: KASAN: slab-use-after-free in __queue_work
-  Call Trace:
-   __queue_work
-   queue_work_on
-   irq_handler
-   ...
-   etnaviv_gpu_unbind
+That's interesting. I presumed the HDMI PHY PLL is tightly coupled to
+the rest of the HDMI pipeline. Would it also work for driving the VOP
+pixel clock while outputting via DP, with HDMI either disabled or
+driving a TMDS display with a system PLL as its dclk source?
 
-Request gpu->irq with IRQF_NO_AUTOEN in etnaviv_gpu_platform_probe()
-and enable it at the end of etnaviv_gpu_bind() once gpu->wq is ready.
-In etnaviv_gpu_unbind(), stop irq_handler() from re-arming scheduler
-timeout work via drm_sched_fault() and call etnaviv_sched_fini(), then
-wait (bounded by a timeout) with gpu->irq still enabled for active
-events in gpu->event_bitmap to complete so completion interrupts can
-release event_alloc() runtime PM references and scheduler credits.
-Disable the IRQ and flush gpu->wq before halting the GPU with
-etnaviv_gpu_hw_suspend() (also covering power/control=on where runtime
-suspend does not run) in both CONFIG_PM and !CONFIG_PM builds,
-resetting the GPU and aborting any remaining events if the wait times
-out or the GPU faulted so suspend can halt the GPU and disable clocks,
-and destroy gpu->wq only afterward.
+None of the existing boards enable this scenario. If it's potentially
+workable I'd love to give it a try, as that would open up some much
+needed flexibility for DP (especially once we get to the MST support
+enablement).
 
-The issue was found with an experimental static analysis tool we are
-developing, confirmed by manual code review, and reproduced under KASAN
-in QEMU with mocked hardware registers.
-
-Fixes: a7790d78092e ("drm/etnaviv: move workqueue to be per GPU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Changes in v2:
-- Guard drm_sched_fault() with gpu->unbinding and synchronize_irq()
-  before etnaviv_sched_fini() so an MMU fault cannot re-arm scheduler
-  timeout work after the scheduler is torn down.
-- Wait up to 1s with gpu->irq enabled for active events in
-  gpu->event_bitmap to complete so in-flight jobs can release
-  event_alloc() runtime PM references and scheduler credits before
-  suspend.
-- Disable gpu->irq, flush gpu->wq, and call etnaviv_gpu_hw_suspend()
-  explicitly (also halting the FE when power/control=on pins runtime PM
-  active) before suspend/clock disable in both CONFIG_PM and !CONFIG_PM
-  builds, resetting the GPU and aborting remaining events (signaling
-  fences with -ECANCELED and dropping submit/PM references) on timeout
-  or fault, and destroy gpu->wq only afterward.
-- Describe how the issue was found and verified.
-
-v1: https://lore.kernel.org/r/20261229044906.2618216-1-0xbeac@gmail.com
-
-This conflicts textually with patch 4/9 of Christian Gmeiner's
-"Report GPU clock changes to userspace" v3 series. I can rebase on top
-of it if preferred.
-
-Notes:
-  Compile-tested with `make W=1 drivers/gpu/drm/etnaviv/etnaviv_gpu.o`
-  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN
-  QEMU guest using an out-of-tree test module with mocked GPU
-  registers, and verified 10/10 iterations pass cleanly across idle
-  unbind, in-flight job completion, hung-job timeout recovery, and
-  power/control=on (pm_runtime_forbid) scenarios. Not tested on
-  physical Vivante GPU hardware.
-
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 74 ++++++++++++++++++++++++---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.h |  1 +
- 2 files changed, 69 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 9faf528..18c12f6 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1597,7 +1597,8 @@ static irqreturn_t irq_handler(int irq, void *data)
- 		if (intr & VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION) {
- 			dump_mmu_fault(gpu);
- 			gpu->state = ETNA_GPU_STATE_FAULT;
--			drm_sched_fault(&gpu->sched);
-+			if (!READ_ONCE(gpu->unbinding))
-+				drm_sched_fault(&gpu->sched);
- 			intr &= ~VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION;
- 		}
- 
-@@ -1834,6 +1835,8 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
- 	init_waitqueue_head(&gpu->fence_event);
- 
- 	priv->gpu[priv->num_gpus++] = gpu;
-+	WRITE_ONCE(gpu->unbinding, false);
-+	enable_irq(gpu->irq);
- 
- 	return 0;
- 
-@@ -1850,6 +1853,55 @@ out_thermal:
- 	return ret;
- }
- 
-+static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
-+{
-+	unsigned int i;
-+
-+	for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
-+		struct dma_fence *fence = gpu->event[i].fence;
-+
-+		gpu->event[i].fence = NULL;
-+		if (fence) {
-+			dma_fence_set_error(fence, -ECANCELED);
-+			dma_fence_signal(fence);
-+		}
-+		if (gpu->event[i].submit) {
-+			etnaviv_submit_put(gpu->event[i].submit);
-+			gpu->event[i].submit = NULL;
-+		}
-+		gpu->event[i].sync_point = NULL;
-+		event_free(gpu, i);
-+	}
-+}
-+
-+static void etnaviv_gpu_quiesce(struct etnaviv_gpu *gpu)
-+{
-+	unsigned long timeout = jiffies + msecs_to_jiffies(1000);
-+
-+	/*
-+	 * Wait for already-submitted jobs to complete while gpu->irq is
-+	 * still enabled, so completion IRQs can release event_alloc()
-+	 * runtime PM references and scheduler credits.
-+	 */
-+	while (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) &&
-+	       time_is_after_jiffies(timeout))
-+		usleep_range(1000, 2000);
-+
-+	disable_irq(gpu->irq);
-+	flush_workqueue(gpu->wq);
-+
-+	if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) ||
-+	    gpu->state == ETNA_GPU_STATE_FAULT) {
-+		if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS))
-+			dev_warn(gpu->dev,
-+				 "timed out waiting for GPU events during unbind, resetting\n");
-+		mutex_lock(&gpu->lock);
-+		etnaviv_hw_reset(gpu);
-+		mutex_unlock(&gpu->lock);
-+		etnaviv_gpu_abort_events(gpu);
-+	}
-+}
-+
- static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 	void *data)
- {
-@@ -1857,18 +1909,28 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 
- 	DBG("%s", dev_name(gpu->dev));
- 
--	destroy_workqueue(gpu->wq);
--
-+	WRITE_ONCE(gpu->unbinding, true);
-+	synchronize_irq(gpu->irq);
- 	etnaviv_sched_fini(gpu);
- 
- 	if (IS_ENABLED(CONFIG_PM)) {
--		pm_runtime_get_sync(gpu->dev);
--		pm_runtime_put_sync_suspend(gpu->dev);
-+		if (!pm_runtime_resume_and_get(gpu->dev)) {
-+			etnaviv_gpu_quiesce(gpu);
-+			etnaviv_gpu_hw_suspend(gpu);
-+			pm_runtime_put_sync_suspend(gpu->dev);
-+		} else {
-+			disable_irq(gpu->irq);
-+			cancel_work_sync(&gpu->sync_point_work);
-+			etnaviv_gpu_abort_events(gpu);
-+		}
- 	} else {
-+		etnaviv_gpu_quiesce(gpu);
- 		etnaviv_gpu_hw_suspend(gpu);
- 		etnaviv_gpu_clk_disable(gpu);
- 	}
- 
-+	destroy_workqueue(gpu->wq);
-+
- 	if (gpu->mmu_context)
- 		etnaviv_iommu_context_put(gpu->mmu_context);
- 
-@@ -1931,7 +1993,7 @@ static int etnaviv_gpu_platform_probe(struct platform_device *pdev)
- 	if (gpu->irq < 0)
- 		return gpu->irq;
- 
--	err = devm_request_irq(dev, gpu->irq, irq_handler, 0,
-+	err = devm_request_irq(dev, gpu->irq, irq_handler, IRQF_NO_AUTOEN,
- 			       dev_name(dev), gpu);
- 	if (err) {
- 		dev_err(dev, "failed to request IRQ%u: %d\n", gpu->irq, err);
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-index e89d591..f8242ba 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-@@ -150,6 +150,7 @@ struct etnaviv_gpu {
- 
- 	void __iomem *mmio;
- 	int irq;
-+	bool unbinding;
- 
- 	struct etnaviv_iommu_context *mmu_context;
- 	unsigned int flush_seq;
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
-
+Best regards,
+Alexey
