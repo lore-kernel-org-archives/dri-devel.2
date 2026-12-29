@@ -2,77 +2,108 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64365606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE328606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w48yG4ti
+	dkim=pass (2048-bit key, unprotected) header.d=gaarai-com.20260707.gappssmtp.com header.i=@gaarai-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mcBm1+K3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B0F810E724;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 835DB10EA11;
 	Wed, 30 Dec 2026 10:09:06 +0000 (UTC)
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
- [209.85.214.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED6E210EB18
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 13:57:29 +0000 (UTC)
-Received: by mail-pl1-f171.google.com with SMTP id
- d9443c01a7336-2f7c08fa3bdso18890625ad.0
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 05:57:29 -0800 (PST)
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com
+ [209.85.222.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A91510F812
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:34:41 +0000 (UTC)
+Received: by mail-qk1-f176.google.com with SMTP id
+ af79cd13be357-953020da262so952380385a.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:34:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798562080; cv=none;
+ d=google.com; s=arc-20260327;
+ b=neNSuUJz4cdnJO40ZfVZf9gaJmcHTkUaavhVQt6t8gsVIs1ApU7ldmOei6jAXiKSml
+ eSXvzSoKcmmn76Jy92T9j7NmF1nUC22WGf+V2R77Sy1LsC2azLkQkMPOZmlmS0Fvt4h+
+ 4ZVuz78Apa6zQEd+RG/9xp/HGY8ZZDJwbjr0Jpnek+9wAy933FHh3DCWFoo4PuEk2VoW
+ RKyfqmQX/DdtuVo25Oamk8zyOyEmQQ8cXVC4zGckm0r3Z2Nk6hlpcmGHAe5yEbwjBopH
+ thId7q5lHfhvJwD71z4R4meAcA6wQPdVlmjKGnhS7euzEEWY+sIdisDyT9sKK/wJ9mv5
+ gbhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+ fh=fS8P1Vl3teRgeQtAzujv2TbLffvaRJLkWV+kE8dZDR8=;
+ b=sI9NU7mHRyo3XXGlN5JD9B9C/aIzw3DBGYlhWNzDJT+4UhBsqwmzXqYmY2vhUzhsWh
+ uAQ/LKirrxmLSJCpa9gh/omxJxdPJ8aPeoTH0agvjBqkfANxRa8jdIyv0nNMcSM5lbdx
+ DnZC2Uky9UwFMVMEadXkhCzvPPq/At2i4as7xojPJ2CGYONj9rtBy1M37PfyNB+PPD/h
+ 2K97cuVvF0KShZVqyLjZkqQmxZ2TEkLvEypo2ajDGMSbXMMYx/dZhTJSX5jk1YyJeG3p
+ tIA8n/EhMIc6xy0MXWanbzzv9fSNRA5wDSrsTx/iO4gtserjxlLSG0CiyQYlyZxRTKD8
+ dG3w==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798552649; x=1799157449; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=1JL4L1rc6DVmhl33mUnMlqFiXe7e/numHfl/HA68u0A=;
- b=w48yG4tiUJa1GHmOxnt7HYSlAcqT6BZweFSGTNHmg6ZHHjtcAG7T2Qek3IIxqyZIlD
- 7j09jyAekIDQDRDZ/rD+h2MZzJrbBkI0Kn5qFLsQkpHJYudRNX7X/I1pVEeTcgb5c/BY
- T5AUdJVB/7SeJHNIfCJ0MRREk/DRy4iFbonXCda0WLAeswAl/Cun4OqH51x5oagPYk4+
- 1pUOzQQOyWTwzfS0W1uBdsu6j96XcZiiIWso1ovepZHnz4jPLLnyvj0fojCbuZKZQ0cb
- LxRDZxg+tcTt1Nij4it2+6VZUiVJbJ22cXAJ3fIhr89++QhjDp0LhlqNDq0KdX1fcjml
- FqvQ==
+ d=gaarai-com.20260707.gappssmtp.com; s=20260707; t=1798562080; x=1799166880;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+ b=mcBm1+K3O3gZa34CMJdDuix01C9psCvlCnKc7iZ3LTbxWdFsI7ngGUWQkCCMGrJKfU
+ qqB79NOd+6GiXRKyCPyVpAIEeXV4068D0SoMQ1u6Hx7sgGNmr8fFgorBnhf6Nl7YEKOQ
+ I0Ut2GCS9TiOJQ+LKm467rfFAndWlRI9BnQ509rwFLQL+RLqm03qBr10wjvlaqmwdhhI
+ aQjaSbWbXKsTIdvaI7RVXuHuNk61CIP6u6SU0gp2t/APbEp7DHBuBIt9QhNF/thqhY4o
+ WI8yLz+143LXObXC1SsGmsFxRJgdma918HIuRughfSpw3VP1yx2WQOntnYcnBAHMIg96
+ Gcyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798552649; x=1799157449;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1JL4L1rc6DVmhl33mUnMlqFiXe7e/numHfl/HA68u0A=;
- b=sjl01Y3hdFIs9Lt37DDuTdLqWmmRLr6rHpxSsfvFhRCRzdVWhXjxoJxTD7+c8LNS43
- tcHgX+RseszE9EJ6I8bxnIjBo7a5TVF+m97/uV/yrtMgH7QAcwfemMvuaM1E6eufAd8p
- 6GFx/35olpLymPHN0zIwYkFkScorLVSWFjW00fDvmmmMo9p0YrTzZ6ojRX2t8t1bUJYU
- vdD5bgqbgMSrWO7OnMKbASqDw0sjxTsUKEG34r38IPSQKWoQJ1tXWSZ2UJPbmF7azwBk
- K9TAiqedK2HrjdwbBH30yQwmgBj7kTQRb9BPYA9WO8uvka2EllB0QxHWQaZy/NM3mAk0
- ka9Q==
+ d=1e100.net; s=20260707; t=1798562080; x=1799166880;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+ b=BMlvq1L48FKh/E12043KP4p+jFLrXPPxFEsISDONskKL/VJ703fddKGJfwxMXKhs49
+ a0IXNyPUO6hS/2M8yewRsX99uMNKxT1V3MDvEgxfp8m75KaNbu9nKn1JciCjK85y17ec
+ OHE50RSRVOP2fa7lzhfKM98AaMYTxiUBwRWqA7eWw+XZv+uxEGIMDcx1JQYMxblvTpaK
+ WVU5sM6xGI+zHF4lEwINYGugManWRROlUjmntM1vbuZHFXVmpVaz2+kQ09sS9jKOGC/V
+ 8mJ7v90daQU+FkgzOIhh8Sezy/pzaBhgp4K1U+UKQlc8cJ0SWBH0OY+CIaJ8O36R3YtI
+ Db4w==
 X-Forwarded-Encrypted: i=1;
- AL+hErGucwvTo4MUmB8sSdqmOAsJrq3LgaOzevJJxdTR0tdylHhIgX7qLrE/1gOL+Ao6f2MkGY8q4XKh/yA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFern9F/PRGm7Q0ned0JiyY2jeIQvqjEQGCokPY6ja0bSGMbt0X
- jkjMOFWhemiVoKGfKSSBUXyFfOZnsT6xxgzv5bxYB1/NM3J519a8JlN0
-X-Gm-Gg: AZFdTZe1OYEu+IScLTGvqqpUvEd0bS8qfTepVXi8EQYVT75seiH+lF9WlZDkApvgE3B
- vpajIummyrvSrv5SeDHR2D0pEKykTDZQMxJ8tnLH39FZRzPww23sKWgPNufE+jVGZt8l87y4ICf
- bcrJsir4DpjbdXO6s5tVtf4BH6JYoQcMCLsy186jim9LzY6BCmFnD2kbpqRQwhG7ngaYK11dtZa
- fcmr0EvZB1O6cfZ9FhzhgaKXg53dTO0R6xeeMxcNAiFIbcwRZ3wfZBo9HrPna1wsmlkw32fdE/T
- uW+jZz6WzHrognbokz7YF+jt7et4Pcmjz+nmdEHKlqDgYwN9yNOFNaB1KKgCOMGUSUwY/YS27Kf
- uz9+C5r+I6QoDO/vttImDj3KL9DGubg6fcFWh6o4zt3LPetcPyaY/SqPPS9kr04NapO8gQ180sw
- FoSWd8t5zGt52Oo1Uz3uz5qzQ0/BkoE+h0NOd4ofb1jyUluSa3fHR4WIrPOpM1q+rHRhjjWRdZT
- C7UjsdQPunHl3RVJV8yLX8fu7wSqqOfO+nJsiT3d0NsFgnfXHVQWhDX9jmoryP47D0GmJ9f+HI7
- 1epXPlh8JAtWt9qaGb7NxjWSBDUzwMbQEXHOntHa9MOrldd4HM3GMIUrbIolRxOn45uwOAwu0gR
- pWBSNGac=
-X-Received: by 2002:a17:903:ac7:b0:2f5:7bd4:c728 with SMTP id
- d9443c01a7336-2f772387711mr176811235ad.61.1798552649330; 
- Tue, 29 Dec 2026 05:57:29 -0800 (PST)
-Received: from localhost.localdomain ([175.159.215.58])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7ee188cafsm74754695ad.23.2026.12.29.05.57.27
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 29 Dec 2026 05:57:28 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: srini@kernel.org,
-	ekansh.gupta@oss.qualcomm.com
-Cc: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] misc: fastrpc: Protect cctx->rpdev with a rwsem to avoid races
-Date: Tue, 29 Dec 2026 21:57:24 +0800
-Message-ID: <20261229135724.24220-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.46.0
+ AL+hErEVtmjs4DGP8h4cBblCneGiVDbCb/Ajujili9S8W1dz1aFZEIDhlGTSNv/cszFGeSsiHYWqUP8BcmM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGlB2sDTaix0AsFV51BkVVCOI8kmjtj/JIpdjClushklI87tkc/
+ PweN4sJDLXGIWmEdUiU87L7oJirTO0s2JfyDABDHHQKNjBPIz/O2kHyecMuV/8yDxooAJ22Kj6e
+ h5vZ1+UEK1ThMsrtSkIaiQnpwMNUO5iXG2+D2dCLL
+X-Gm-Gg: AZFdTZc2j6s4z0s0oowIOqARvFowE5dhlljg/m79N/S6BadOqa2qXSCNp0WbGGaq7c9
+ dqSeEddyFcYglSsIQxSbVjjl/ZiQt1h6/lse/mBDyGs4LylnCGGK5lPMQJTxq/9DE0Tt5Av3LpW
+ P7G/l5n5hMa5ZUTJK3jA+PtTOoPBjPygOJm+6lt94tSTMtgLXlZTftWFPlGJHsfX5SHwuyuYPLi
+ cKiqtr9P3ke/zohYhV4pay85s+XX0OWNh5yBU4TvkWLOvDD2Hks0/QqCnntr2dt+hW48XTpPu3d
+ RbkuCS/MJtcUVHQL9Be0s2smSTpKse+nyP+tzPP+g6tKB3rQcoMfWH5icyJ1GE9EqvwlROA8U00
+ XSkForvZLmhu1Xl+K7bbLVnTd/sisMHjx9bZXBcEep4FdkpgRfBPappxTo4/kOqNy97YO6JHcaJ
+ QjGqKKk0y2u75yDr19
+X-Received: by 2002:a05:620a:4409:b0:949:70ec:7e98 with SMTP id
+ af79cd13be357-9562ad92145mr4149950985a.40.1798562080518; Tue, 29 Dec 2026
+ 08:34:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
+ <20261226-r36max-st7703-v1-1-cf923fe4b369@gaarai.com>
+ <179846220666.103090.17846600133109144060.b4-reply@b4>
+In-Reply-To: <179846220666.103090.17846600133109144060.b4-reply@b4>
+From: Chris Jean <gaarai@gaarai.com>
+Date: Tue, 29 Dec 2026 10:34:29 -0600
+X-Gm-Features: Aa3M54q_XD-8LagyzlVVSebD7voANP2RbTLzttNM-awNrUNgd1P0C_U9MN482s0
+Message-ID: <CALNFm-ACK3HwygiO4Q_9nFTZ9tFQbWUUo8ydYdwNDX-MLVuF7A@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Aislpc
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>,
+ =?UTF-8?Q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>,
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Wed, 30 Dec 2026 10:08:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -85,101 +116,16 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fastrpc_internal_invoke() checks cctx->rpdev without a lock and sends 
-the message if the non-null check passes. However, the removal side
-can concurrently clear the cctx->rpdev field:
+On Mon, Dec 28, 2026 at 6:50=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+> This does not belong to commit msg, but changelog.
 
-  CPU0 						   	CPU1
-  fastrpc_internal_invoke()    	fastrpc_rpmsg_remove()
-  if (!fl->cctx->rpdev)			    spin_lock_irqsave(&cctx->lock);
-  	return -EPIPE;
-                                    cctx->rpdev = NULL
-									spin_unlock_irqrestore(&cctx->lock);
+Thanks, will move it below the --- line in v2.
 
-  fastrpc_invoke_send()
-    rpmsg_send(cctx->rpdev->ept)    -> NULL pointer dereference
-
-This can happen whenever the DSP stops or restarts during an ioctl. Even
-if rpdev is still set, the rpmsg core destroys the endpoint as soon as the
-remove callback returns.
-
-This patches adds an small rwsem to protect the concurrent access to 
-cctx->rpdev. The cctx->lock is not used to protect the read side in
-fastrpc_internal_invoke() because rpmsg_send() may sleep.
-
-Found by an experimental static analyzer for concurrency bugs. The patch
-is manually written, with partial textual assistance from Claude. The 
-bug was examined through source-code inspection.
-
-Fixes: 2e369878bd43 ("misc: fastrpc: Don't reference rpmsg_device after remove")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/misc/fastrpc.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -17,6 +17,7 @@
- #include <linux/sort.h>
- #include <linux/of_platform.h>
- #include <linux/rpmsg.h>
-+#include <linux/rwsem.h>
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
- #include <linux/firmware/qcom/qcom_scm.h>
-@@ -304,6 +305,8 @@ struct fastrpc_channel_ctx {
- 	int sesscount;
- 	int vmcount;
- 	struct qcom_scm_vmperm vmperms[FASTRPC_MAX_VMIDS];
-+	/* held for reading and clearing the rpdev field. */
-+	struct rw_semaphore rpdev_sem;
- 	struct rpmsg_device *rpdev;
- 	struct fastrpc_session_ctx session[FASTRPC_MAX_SESSIONS];
- 	spinlock_t lock;
-@@ -1276,7 +1279,12 @@ static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
- 	msg->size = roundup(ctx->msg_sz, PAGE_SIZE);
- 	fastrpc_context_get(ctx);
- 
--	ret = rpmsg_send(cctx->rpdev->ept, (void *)msg, sizeof(*msg));
-+	down_read(&cctx->rpdev_sem);
-+	if (cctx->rpdev)
-+		ret = rpmsg_send(cctx->rpdev->ept, (void *)msg, sizeof(*msg));
-+	else
-+		ret = -EPIPE;
-+	up_read(&cctx->rpdev_sem);
- 
- 	if (ret)
- 		fastrpc_context_put(ctx);
-@@ -2634,6 +2642,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	INIT_LIST_HEAD(&data->users);
- 	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
- 	spin_lock_init(&data->lock);
-+	init_rwsem(&data->rpdev_sem);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2676,11 +2685,13 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 	unsigned long flags;
- 
- 	/* No invocations past this point */
-+	down_write(&cctx->rpdev_sem);
- 	spin_lock_irqsave(&cctx->lock, flags);
- 	cctx->rpdev = NULL;
- 	list_for_each_entry(user, &cctx->users, user)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
-+	up_write(&cctx->rpdev_sem);
- 
- 	if (cctx->fdevice)
- 		misc_deregister(&cctx->fdevice->miscdev);
--- 
-2.46.0
+Chris
