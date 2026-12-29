@@ -2,45 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D27606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C6B3606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iu6w7jPs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NRxo57xG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9DCFA10F52A;
-	Tue, 29 Dec 2026 10:36:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D661810F52A
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:36:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 935424063F;
- Tue, 29 Dec 2026 10:36:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6260C1F000D9;
- Tue, 29 Dec 2026 10:36:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798540581;
- bh=bbTxdUE9a+PcUHEN9Gp56mROp0s5663dpFvAR3oqMcI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iu6w7jPskNnKGrXsfO9OTDW2C1DrjYmY8Clta2eCiPW9myyMbuRE1bBJ/888+WlSl
- Db1FyNll+vKe6kbE5FEnpCk+W6ekH5bsdyWl9gIBMLE/Z1658X8eeHjjR1rpqKJRsT
- Q6MESW9CCl256AvwHZHvMF3HIdiX2bSj0ETchsQrlMMXCBYbdg9T450gyBDrsOyceY
- 0kDk/stQ2Ku3f5js7QNs7aQwnkOeh8MK3MzGO3bY1FDjkcUS7V0V4F3etVoznxo18T
- HubVDfuBMH5pq+GtknSZxYe5NBKU6qYKcZ+kU+JkgvA7EN2OvdTl8+VYj6UZDy2hbV
- fXT8vzot7osBA==
-Message-ID: <sashiko-outbox-291363@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/nouveau: probe the DP output first on
- DisplayPort connectors
-To: "Benjamin Gaillard" <git@benjamin.gaillard.name>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228132542.13871-3-git@benjamin.gaillard.name>
-References: <20261228132542.13871-1-git@benjamin.gaillard.name>
- <20261228132542.13871-3-git@benjamin.gaillard.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id CDB0910E0DE;
+	Tue, 29 Dec 2026 10:37:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7923310E0DE
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798540622; x=1830076622;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=VBPkaM6/ITspruEcCdV4LwHWhF9KZMz442lrtbnmekI=;
+ b=NRxo57xG7YHOOe4fVTMQQFZG9NXisBI9/7GATilT8X4xsOPVylxDhJgQ
+ rKsiX5aq9ibU9GheWhYLPvyPM+dUZETiatwEIapJmKCflxVBToAy+IzeO
+ q3mw3nzK8H8lJnm3z6QRdyFYBzU8aDiNZu6ZIxZNSc4K6vKILLLybpqEf
+ 5J0XCvivJsTjc1eHwV3XibySoWNjSe/hxk9ImIwxYztCVeBm/hpejZ2in
+ 7Kq5FKhkfPKhyvWK57awZ9N0B0APvM9qfkmHE2qevBVHzfCvKzIkJkRce
+ lPz/vopMy7KnciuqHEo4cUPSWbvwdJb0xi6Bq4Sl1X1Ov00GapW7CYDnx Q==;
+X-CSE-ConnectionGUID: ywMI4WoVTe+eVW/8VIPP+Q==
+X-CSE-MsgGUID: ismppduuRxuqQXyev2O6YQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7479108"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7479108"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 02:37:01 -0800
+X-CSE-ConnectionGUID: xts8L4yuSJWrEv3QqLdDug==
+X-CSE-MsgGUID: cbjLGL33Q1iAGdHIV91FMw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20736594"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.230])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 02:36:59 -0800
+Date: Tue, 29 Dec 2026 12:36:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: yashdodia.work@gmail.com
+Cc: andy@kernel.org, gregkh@linuxfoundation.org,
+ linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
+ dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+Message-ID: <azONSat6n3o-mita@ashevche-desk.local>
+References: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:36:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,102 +66,52 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/nouveau: mstm->suspended shortcut misselects DP over TMDS
-  on resume
---
+On Tue, Dec 29, 2026 at 03:48:30PM +0530, Yash Dodia via B4 Relay wrote:
+> 
+> fbtft_init_display_from_property() allocates count + 1 elements so
+> that the pre-increment reads at the end of the init sequence stay in
+> bounds. Only count elements are filled from the device property, so
+> the extra sentinel element is uninitialized when it is read into val
+> after the last command or delay entry.
+> 
+> Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+> zero, which is neither a command nor a delay marker, and the loops
+> terminate on the index check without consuming uninitialized memory.
 
-commit 08c577d78f5a2a69d774041a67de54451327692e
-Author: Daniele Parravicini <dparravicini@gmail.com>
+> Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
 
-drm/nouveau: probe the DP output first on DisplayPort connectors
+This should go after the '---' line below.
 
-This commit probes the DP encoder before iterating over other encoders in
-nouveau_connector_ddc_detect() so native DisplayPort sinks on dual-mode DP
-connectors are not misdetected as TMDS.
+> Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
+> Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
+> ---
+> Resend with no code change. Previous mail was mangled by Gmail.
+> Sending via b4 relay as Andy suggested.
 
-Link: https://lore.freedesktop.org/CA+eWHqcvKvBoW=3DpiGbbRLOMQi99Hsd_Qo3Ge+=
-BGAMQ1ucOg03w@mail.gmail.com/
+...
 
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/dr=
-m/nouveau/nouveau_connector.c
-> index ebaa29fcdc9d1..b85238b18b068 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-> @@ -418,6 +418,19 @@ nouveau_connector_ddc_detect(struct drm_connector *c=
-onnector)
->  	int ret;
->  	bool switcheroo_ddc =3D false;
-> =20
-> +	/* Dual-mode DP connectors share HPD between their TMDS and DP outputs,
-> +	 * so HPD alone can't tell them apart.  Try DP first, and fall back to
-> +	 * the others if there's no response over AUX.
-> +	 */
-> +	nv_encoder =3D find_encoder(connector, DCB_OUTPUT_DP);
-> +	if (nv_encoder && nvif_object_constructed(&nv_encoder->outp.object)) {
-> +		ret =3D nouveau_dp_detect(conn, nv_encoder);
-> +		if (ret =3D=3D NOUVEAU_DP_MST)
-> +			return NULL;
-> +		if (ret =3D=3D NOUVEAU_DP_SST)
-> +			return nv_encoder;
-> +	}
+> -	values = kmalloc_objs(*values, count + 1);
+> +	values = kzalloc_objs(*values, count + 1);
 
-[Severity: Medium]
-Can probing the DP encoder first misselect DP over TMDS during resume when
-a passive DVI/HDMI sink is connected?
+Nice, but have you read the code?
 
-On MST-capable GPUs, nouveau_dp_detect() shortcuts while mstm->suspended is
-true and returns NOUVEAU_DP_SST whenever connector->status is connected,
-without checking whether nv_connector->detected_encoder is the DP encoder:
+>  	if (!values)
+>  		return -ENOMEM;
 
-drivers/gpu/drm/nouveau/nouveau_dp.c:nouveau_dp_detect() {
-	...
-		if (mstm->suspended) {
-			if (mstm->is_mst)
-				ret =3D NOUVEAU_DP_MST;
-			else if (connector->status =3D=3D
-				 connector_status_connected)
-				ret =3D NOUVEAU_DP_SST;
+...
 
-			goto out;
-		}
-	...
-}
+NAK. Please, try to understand what code does before modifying it.
 
-During hibernation thaw or system resume, nouveau_display_init() enables
-HPD events before nv50_mstm_init() clears mstm->suspended:
+-- 
+With Best Regards,
+Andy Shevchenko
 
-CPU0                            kworker
-nouveau_display_init()
-  nvif_event_allow(&conn->hpd)
-  disp->init()
-    ...                         nouveau_display_hpd_work()
-                                  nouveau_connector_detect()
-                                    nouveau_connector_ddc_detect()
-                                      nouveau_dp_detect()
-                                        mstm->suspended =3D=3D true
-                                        return NOUVEAU_DP_SST  <-- DP chosen
-    nv50_mstm_init()
-      mstm->suspended =3D false
 
-Because the DP encoder reads EDID over DP AUX rather than TMDS DDC,
-nouveau_connector_detect() then fails to read the EDID from the passive
-DVI/HDMI monitor, clears it, and reports the display as disconnected.  On
-nouveau_pmops_thaw(), that false disconnect persists until the next hotplug.
-
-Should nouveau_dp_detect() also check nv_connector->detected_encoder =3D=3D
-nv_encoder before returning NOUVEAU_DP_SST in the mstm->suspended path?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228132542.1387=
-1-1-git@benjamin.gaillard.name?part=3D2
