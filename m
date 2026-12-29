@@ -2,95 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C187606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99E5606A31F
 	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QzyNl5Hz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NOmH9/hT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C26210F507;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E2A5810F506;
 	Tue, 29 Dec 2026 10:25:44 +0000 (UTC)
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com
- [209.85.208.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1F8F410E17A
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 22:53:02 +0000 (UTC)
-Received: by mail-lj1-f176.google.com with SMTP id
- 38308e7fff4ca-3c344338b16so51427511fa.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:53:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798498380; cv=none;
- d=google.com; s=arc-20260327;
- b=PO0vKLqvEnxdq6DgeRceDhg+fbrJytV6YdiAfw4EZb9cu8puhvMe2Ov2P9DJcrSz/1
- V8sg8vtlfiHcI9NNrZbJiXoUkL21+TxlUdQbiXfaAJiA2thYQJv3eIbIzhaE9Ay5kYcz
- VK6rhdVUxpfX9eA4qXCmqmxuwPA7znrFPpxpsIyPxSeu4Sjp3sWridh/TXPo4AaYt64p
- xCbE8bgOUKECA8X0ZNKKdUfCFnzZL9O+tukGHQhhFU2mGXBAVu6PoMpcJX8DvJkqthG4
- bKeATZYv7sr1Yiz0+68qw5OtK4fVpHe8jG3m+EF2bepu22b0bCIt4w7xVxVWCNICT4WX
- tD9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=70Lp/8n3+YS3CEsRkV5gz2CzCV4Yc4/xALzoXu9kghE=;
- fh=dk1Nx39M/p6ikS+0rq5GzLKtpq0XDtxpoeVClKIKmec=;
- b=hekZxNG/N3RF3S73Q1DJ+7KtDvN+cM3YMgsgO2ldp6V44Pj7/XMJ5SRHDCIDMmHabM
- hafPIouBQvMp1ZU1XV8sukz5TyKtAeeR1bef6XOZTYMQK/INZaTy+An7tk3wSA8ZU2j4
- 5nYM1p0sefDF8WUofHSrerSdMKlJv/TUWnTVhacDkaxWgqRZ2mGgIY3DJueHrGGiZziY
- sWY2FtP3FYUIwnZD3G8pyuxLwyzpme/JoLTpjgWdXtib9/Z2soYsDmNhyRaUXUXRTLoB
- YDi2caFvIwnQKfmDF6Oc7zp4ue163KAY/2wqVVjyw/rzX8yPTmDrMyp17ljsuVBzgf9D
- WbSg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22C9F10F4CD;
+ Tue, 29 Dec 2026 10:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798498380; x=1799103180; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=70Lp/8n3+YS3CEsRkV5gz2CzCV4Yc4/xALzoXu9kghE=;
- b=QzyNl5Hznpb2Ht43GCKjefiEajlpNp84wacNm5qIhbxpRycOgoI32+MJUzY4YRpPWz
- 6RwpWZXysvURVjBIYtdKxqiWhyfeTzV8JTgYsVRkG7d9Xnw4XnkIsyvl4IW+UrDctW/z
- wpcZsylFO6H4vooPAoioEpYF+WCr9uEW26NATEfNsqigHqpuPm3s0LylUp9pBgoIg86i
- AJQaSAZjOCdbEX5+VNBhvvCrRnrlSzeCtoxjsCT9BpyUn/8+HejhSvAhXmwvrLV3iV+W
- dxNjsYdk3Ph+S+Rgg7tjMGA9Q0OONxMmo0zu83MvC585ESqpJBBX9A+onBQFadSjsNel
- yW/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798498380; x=1799103180;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=70Lp/8n3+YS3CEsRkV5gz2CzCV4Yc4/xALzoXu9kghE=;
- b=xsjpapnMwUrrrecNlDGic/eAQ0WTdjNP/Z+3bJUISBwbD/PMhX5m3IMzAjVJs878Pq
- CFqYFYYXyy/cpqDmgFRZo/Rhhn4rUmou/Ha5+JMoZDy8/slcBTkgPVJdBrdQMBPnH75u
- mugPbuEgxav6HnLardpi8xxITu1Rb3GOxv8Q7eD/kPwocpE07FRXhGW++U8pJKKDMHUT
- 4DW3ElX0WIjcbppGI5PzpldTccT38esX0GXSEG8/OpXEx3KOBU/E6L0nV2VdKn+WiFS1
- IJoZqGnT1uyCig/bhAxZvWWaMBXD/u5cwy2L5MsTYhy4cKeQJG5PHqyFoKieqvHZ41+V
- XC4g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHLObGI2Gn1B5Xip2HnDvhkiIbOqrSbda3YqmC0bytPvHISuDgseF8AgG8i0YfMIU9+k6zvUatvulA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHrgC7Fv6619rp8J+0gDT9UiwZ1PP3CgbtfADmBQLAsMJ6IW9Mp
- aXSpz3EWEWICcQXYTKBbClT8cKXWrJH+DbHSmTFysQ8NHuW+xkkeS6Am9xNC+5nBAj9GhfuFDPq
- Jb6F9OPceydwZWTb2VJEiP6yxEM8eFgQ=
-X-Gm-Gg: AZFdTZdUHhWhoHpjsopIkFHKHIjDlhNTU8aPD8mdjLk5oLFkURNAnAzmexwrO6PJL+2
- qLiZVsFx9TSmn11Xnm8+cyomMMzkzV8JBfCA+DJpSDQe4n8XycMtiDyUR5rKE6HXENbnFgmL9KJ
- 4lLdOQlrHvJRivyQUWqvPYReO+b547pzShGIODo9FSTwvcWqdZXOCQ0Yyb1xxZOCPolzcPsY8vO
- heaVAokD8S8ph+pApolhi1BIWW0p9ztlVlv3KbTMXW1Tcu3bAP4jm3zp94jg6sl80ZIQrAvQsOk
- U1U14sCiVNZgJANYzPR2FmoSu12LqMixOy2Tmh5Tc1CuQ0AtEvzfHCRxk/hVsFEiew1jWiDpZPI
- sEj8mE8FTz4Oer4mTLRrMgFCfMZb6CNXUlVVQv7GbrO6ASimjvWcyEuEje+800Yhm4rikOFBzwi
- 4aZEsvasV/bzQ1zQ==
-X-Received: by 2002:a2e:a98d:0:b0:3b8:71a0:72d8 with SMTP id
- 38308e7fff4ca-3c1efa31233mr45197451fa.11.1798498379916; Mon, 28 Dec 2026
- 14:52:59 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798539872; x=1830075872;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=rSd1GRbrm0VSyoQ9x2ldXzKZJysb5JE61A9WFr+0O6U=;
+ b=NOmH9/hT2OpvoiQ9nqUoGsgvI5GyabFGrvauvUZlpo9+LfNxXC/trDeY
+ npcYEnkouSbvc1rEwXsXm7F9bCpd65MZGqLdKGMkertEW44T4AmGF7J1e
+ ixj+3Zfk8vfPtyOYwbaXGX1tf2hulit8Fcb4F5NLKsMRb0krfX7czF5y3
+ U7JgFxfH+TP7bAaYS/KnOrtJU/q7Tfjfkh1s0KwLM53eDtgRB7otFXQpM
+ YnCDjdeH2k6uYSANwzhK6lFeM0gJASdJ8N20yGALwmVdLD6yRunUVmwSS
+ VKCc+721Gx5uvVyeXaEeGqrZJxMYhKzV1xx3Tm1MNFjPvlTiinWMCK+NB g==;
+X-CSE-ConnectionGUID: dsUJ93pCSk+akUkRlh5RoA==
+X-CSE-MsgGUID: Jy0XYVDRSKaRRuPg1Vy+Dw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366911"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7366911"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 02:24:31 -0800
+X-CSE-ConnectionGUID: trfDMijbSQmKsC4mE+FYtg==
+X-CSE-MsgGUID: YI0BsWhqSKqfMnrUQi5Qcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488485"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:28 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Date: Tue, 29 Dec 2026 15:48:26 +0530
+Subject: [PATCH v9 01/19] drm/i915/dp: Factor out the DSC slice count and
+ link bpp lookup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261228081652.222726-1-supernitsuasnowpee@gmail.com>
- <721399ae-9673-4e93-bb53-68430cefde3d@gmx.de>
-In-Reply-To: <721399ae-9673-4e93-bb53-68430cefde3d@gmx.de>
-From: James Poulos <jamespoulos113@gmail.com>
-Date: Tue, 29 Dec 2026 09:52:47 +1100
-X-Gm-Features: Aa3M54pFksa9GZ9Qd5jS6Axx5Pr5dE6K89GsTgbRp5wsF3wXFnLiS6tMEslYtkc
-Message-ID: <CAL=YPnUJVaMH23dNdbd+WXk3waKwqAqos_Y+YhBOLpjssQzSaw@mail.gmail.com>
-Subject: Re: [PATCH] fbdev: omapfb: Request memory regions for DISPC,
- DSS and VENC
-To: Helge Deller <deller@gmx.de>
-Cc: tzimmermann@suse.de, linux-fbdev@vger.kernel.org, 
- linux-omap@vger.kernel.org, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-1-b7226080d648@intel.com>
+References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
+ chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
+ suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
+X-Mailer: b4 0.15-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,190 +66,159 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/28/26 11:24, Helge Deller wrote:
-> I really appreciate your work, but I want to have such code tested on
-> real hardware. Too often I had to revert similar patches.
+Move the DSC slice count and link bpp determination out of
+intel_dp_compute_min_hblank() into a helper, so that it can be shared
+with the upcoming DP symbol based timing generator computation.
+No functional change.
 
-Hi Helge,
+v3: change intel_dp_get_sclice_and_link_bpp -> intel_dp_compute_ (Suraj)
 
-Thanks for taking a look. That makes sense, and I'm happy for this to
-wait until someone has tested it.
+v8: Use the slice count already in the slice config instead of
+    recomputing it, drop the connector argument and the error path
+    (Sashiko)
+v9: Return void from intel_dp_compute_min_hblank() and drop its unused
+    conn_state argument, drop the redundant dsc_slices initialization
+    (Sashiko)
 
-> Isn't OMAP an embedded device? If so, then there are usually no possibly
-> conflicting other graphic cards, so there isn't a real problem either....
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_dp.c     | 47 ++++++++++++-----------------
+ drivers/gpu/drm/i915/display/intel_dp.h     |  3 +-
+ drivers/gpu/drm/i915/display/intel_dp_mst.c |  4 +--
+ 3 files changed, 21 insertions(+), 33 deletions(-)
 
-Agreed, I'm not aware of any real conflict. This is only a cleanup for
-the TODO item, not a bug fix.
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index b643d9d9a663f0a01cb06eb63b5f8989c154de32..92e3c3c12b91b9bbd2d6f58b4f72296ea9761828 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -3688,13 +3688,24 @@ intel_dp_queue_modeset_retry_for_link(struct intel_atomic_state *state,
+ 	}
+ }
+ 
+-int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+-				const struct drm_connector_state *conn_state)
++static void intel_dp_compute_dsc_slices_and_link_bpp(const struct intel_crtc_state *crtc_state,
++						     int *dsc_slices, int *link_bpp_x16)
++{
++	if (crtc_state->dsc.compression_enable) {
++		*dsc_slices = intel_dsc_line_slice_count(&crtc_state->dsc.slice_config);
++		*link_bpp_x16 = crtc_state->dsc.compressed_bpp_x16;
++	} else {
++		*dsc_slices = 0;
++		*link_bpp_x16 = intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
++								    crtc_state->pipe_bpp);
++	}
++}
++
++void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
+ {
+ 	struct intel_display *display = to_intel_display(crtc_state);
+ 	const struct drm_display_mode *adjusted_mode =
+ 					&crtc_state->hw.adjusted_mode;
+-	struct intel_connector *connector = to_intel_connector(conn_state->connector);
+ 	int symbol_size = intel_dp_is_uhbr(crtc_state) ? 32 : 8;
+ 	/*
+ 	 * min symbol cycles is 3(BS,VBID, BE) for 128b/132b and
+@@ -3702,36 +3713,20 @@ int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+ 	 */
+ 	int min_sym_cycles = intel_dp_is_uhbr(crtc_state) ? 3 : 5;
+ 	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
+-	int num_joined_pipes = intel_crtc_num_joined_pipes(crtc_state);
+ 	int min_hblank;
+ 	int max_lane_count = 4;
+ 	int hactive_sym_cycles, htotal_sym_cycles;
+-	int dsc_slices = 0;
++	int dsc_slices;
+ 	int link_bpp_x16;
+ 
+ 	if (DISPLAY_VER(display) < 30)
+-		return 0;
++		return;
+ 
+ 	/* MIN_HBLANK should be set only for 8b/10b MST or for 128b/132b SST/MST */
+ 	if (!is_mst && !intel_dp_is_uhbr(crtc_state))
+-		return 0;
+-
+-	if (crtc_state->dsc.compression_enable) {
+-		dsc_slices = intel_dp_dsc_get_slice_count(connector,
+-							  adjusted_mode->crtc_clock,
+-							  adjusted_mode->crtc_hdisplay,
+-							  num_joined_pipes);
+-		if (!dsc_slices) {
+-			drm_dbg(display->drm, "failed to calculate dsc slice count\n");
+-			return -EINVAL;
+-		}
+-	}
++		return;
+ 
+-	if (crtc_state->dsc.compression_enable)
+-		link_bpp_x16 = crtc_state->dsc.compressed_bpp_x16;
+-	else
+-		link_bpp_x16 = intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
+-								   crtc_state->pipe_bpp);
++	intel_dp_compute_dsc_slices_and_link_bpp(crtc_state, &dsc_slices, &link_bpp_x16);
+ 
+ 	/* Calculate min Hblank Link Layer Symbol Cycle Count for 8b/10b MST & 128b/132b */
+ 	hactive_sym_cycles = drm_dp_link_symbol_cycles(max_lane_count,
+@@ -3773,8 +3768,6 @@ int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+ 	}
+ 
+ 	crtc_state->min_hblank = min_hblank;
+-
+-	return 0;
+ }
+ 
+ int
+@@ -3875,9 +3868,7 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
+ 	}
+ 
+-	ret = intel_dp_compute_min_hblank(pipe_config, conn_state);
+-	if (ret)
+-		return ret;
++	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	/* FIXME: abstract this better */
+ 	if (pipe_config->splitter.enable)
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index 98185459dc3324980e5fb6d5d399d1333291de8e..20b4217460a18cc42894aba580154643cc3f7f3b 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -216,8 +216,7 @@ bool intel_dp_has_connector(struct intel_dp *intel_dp,
+ int intel_dp_dsc_max_src_input_bpc(struct intel_display *display);
+ int intel_dp_dsc_min_src_input_bpc(void);
+ int intel_dp_dsc_min_src_compressed_bpp(void);
+-int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+-				const struct drm_connector_state *conn_state);
++void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state);
+ 
+ int intel_dp_dsc_bpp_step_x16(const struct intel_connector *connector);
+ void intel_dp_dpcd_set_probe(struct intel_dp *intel_dp, bool force_on_external);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+index 0d9f0b653fba792d7e03009fa8abc402315abf6a..d9e2de24907e3f5aa208716466f90139f075a315 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+@@ -739,9 +739,7 @@ static int mst_stream_compute_link_for_joined_pipes(struct intel_atomic_state *s
+ 			return -EINVAL;
+ 	}
+ 
+-	ret = intel_dp_compute_min_hblank(pipe_config, conn_state);
+-	if (ret)
+-		return ret;
++	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	return 0;
+ }
 
-> Maybe someone with such hardware can test it?
+-- 
+2.25.1
 
-I don't have any OMAP hardware myself. If anyone on linux-omap has a
-board running omapfb (CONFIG_FB_OMAP2), a test would be very welcome:
-
- - the display still comes up as before
- - there are no new "can't request region" errors in dmesg
- - the DISPC, DSS and (if enabled) VENC ranges show up in /proc/iomem
-   (read as root)
-
-If nobody can test it, I'm fine with dropping the patch.
-
-For other drivers on that TODO item, would testing in QEMU be enough
-for you, or do you only want these changes with real hardware testing?
-
-Thanks,
-James
-
-On Mon, 28 Dec 2026 at 21:24, Helge Deller <deller@gmx.de> wrote:
->
-> On 12/28/26 09:16, James Poulos wrote:
-> > The DISPC, DSS and VENC drivers map their registers with devm_ioremap()
-> > without requesting the memory regions first. The ranges are therefore
-> > not marked as busy in /proc/iomem, and a conflicting driver that maps
-> > the same registers is not detected.
-> >
-> > Use devm_platform_ioremap_resource(), which requests the region before
-> > mapping it. The mappings were already device-managed, so their lifetime
-> > does not change. The component framework releases them on unbind, which
-> > allows the regions to be requested again on a later bind.
-> >
-> > The register ranges of these blocks do not overlap in the omap3, omap4,
-> > omap5, dra7 and am437x device trees. The omapdrm driver already uses the
-> > same helper for the same blocks.
-> >
-> > Remove the DSSERR() messages, as the helper reports errors itself.
-> >
-> > This addresses part of the "Request memory regions in all fbdev drivers"
-> > item in Documentation/gpu/todo.rst.
-> >
-> > The code and this changelog were generated with Claude Code (Claude Opus
-> > 5.6), which was prompted with the text of that TODO item. Compile-tested
-> > only, on x86 with COMPILE_TEST. Not tested on OMAP hardware.
->
-> I really appreciate your work, but I want to have such code tested on
-> real hardware. Too often I had to revert similiar patches.
-> Isn't OMAP an embedded device? If so, then there are usually no possibly
-> conflicting other graphic cards, so there isn't a real problem either....
->
-> Maybe someone with such hardware can test it?
->
-> Helge
->
->
-> > Signed-off-by: James Poulos <supernitsuasnowpee@gmail.com>
-> > ---
-> >   drivers/video/fbdev/omap2/omapfb/dss/dispc.c | 16 +++-------------
-> >   drivers/video/fbdev/omap2/omapfb/dss/dss.c   | 16 +++-------------
-> >   drivers/video/fbdev/omap2/omapfb/dss/venc.c  | 16 +++-------------
-> >   3 files changed, 9 insertions(+), 39 deletions(-)
-> >
-> > diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-> > index cbe3cc545131..3c2c0c3423f3 100644
-> > --- a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-> > +++ b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-> > @@ -3902,7 +3902,6 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
-> >       struct platform_device *pdev = to_platform_device(dev);
-> >       u32 rev;
-> >       int r = 0;
-> > -     struct resource *dispc_mem;
-> >       struct device_node *np = pdev->dev.of_node;
-> >
-> >       dispc.pdev = pdev;
-> > @@ -3913,18 +3912,9 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
-> >       if (!dispc.feat)
-> >               return -ENODEV;
-> >
-> > -     dispc_mem = platform_get_resource(dispc.pdev, IORESOURCE_MEM, 0);
-> > -     if (!dispc_mem) {
-> > -             DSSERR("can't get IORESOURCE_MEM DISPC\n");
-> > -             return -EINVAL;
-> > -     }
-> > -
-> > -     dispc.base = devm_ioremap(&pdev->dev, dispc_mem->start,
-> > -                               resource_size(dispc_mem));
-> > -     if (!dispc.base) {
-> > -             DSSERR("can't ioremap DISPC\n");
-> > -             return -ENOMEM;
-> > -     }
-> > +     dispc.base = devm_platform_ioremap_resource(pdev, 0);
-> > +     if (IS_ERR(dispc.base))
-> > +             return PTR_ERR(dispc.base);
-> >
-> >       dispc.irq = platform_get_irq(dispc.pdev, 0);
-> >       if (dispc.irq < 0) {
-> > diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dss.c b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-> > index 3624a7fbdca8..172298a3cff2 100644
-> > --- a/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-> > +++ b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-> > @@ -1066,7 +1066,6 @@ static int dss_video_pll_probe(struct platform_device *pdev)
-> >   static int dss_bind(struct device *dev)
-> >   {
-> >       struct platform_device *pdev = to_platform_device(dev);
-> > -     struct resource *dss_mem;
-> >       u32 rev;
-> >       int r;
-> >
-> > @@ -1076,18 +1075,9 @@ static int dss_bind(struct device *dev)
-> >       if (!dss.feat)
-> >               return -ENODEV;
-> >
-> > -     dss_mem = platform_get_resource(dss.pdev, IORESOURCE_MEM, 0);
-> > -     if (!dss_mem) {
-> > -             DSSERR("can't get IORESOURCE_MEM DSS\n");
-> > -             return -EINVAL;
-> > -     }
-> > -
-> > -     dss.base = devm_ioremap(&pdev->dev, dss_mem->start,
-> > -                             resource_size(dss_mem));
-> > -     if (!dss.base) {
-> > -             DSSERR("can't ioremap DSS\n");
-> > -             return -ENOMEM;
-> > -     }
-> > +     dss.base = devm_platform_ioremap_resource(pdev, 0);
-> > +     if (IS_ERR(dss.base))
-> > +             return PTR_ERR(dss.base);
-> >
-> >       r = dss_get_clocks();
-> >       if (r)
-> > diff --git a/drivers/video/fbdev/omap2/omapfb/dss/venc.c b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-> > index ed283029ad95..c9082689cd44 100644
-> > --- a/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-> > +++ b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-> > @@ -806,7 +806,6 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
-> >   {
-> >       struct platform_device *pdev = to_platform_device(dev);
-> >       u8 rev_id;
-> > -     struct resource *venc_mem;
-> >       int r;
-> >
-> >       venc.pdev = pdev;
-> > @@ -815,18 +814,9 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
-> >
-> >       venc.wss_data = 0;
-> >
-> > -     venc_mem = platform_get_resource(venc.pdev, IORESOURCE_MEM, 0);
-> > -     if (!venc_mem) {
-> > -             DSSERR("can't get IORESOURCE_MEM VENC\n");
-> > -             return -EINVAL;
-> > -     }
-> > -
-> > -     venc.base = devm_ioremap(&pdev->dev, venc_mem->start,
-> > -                              resource_size(venc_mem));
-> > -     if (!venc.base) {
-> > -             DSSERR("can't ioremap VENC\n");
-> > -             return -ENOMEM;
-> > -     }
-> > +     venc.base = devm_platform_ioremap_resource(pdev, 0);
-> > +     if (IS_ERR(venc.base))
-> > +             return PTR_ERR(venc.base);
-> >
-> >       r = venc_get_clocks(pdev);
-> >       if (r)
->
