@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78761606A682
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59738606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SE7waatd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fvix8wev
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA29610F67C;
-	Tue, 29 Dec 2026 15:43:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C13AD10F719;
+	Tue, 29 Dec 2026 15:43:56 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 293F210F6A4;
- Tue, 29 Dec 2026 15:43:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A39A210F6F4;
+ Tue, 29 Dec 2026 15:43:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798559024; x=1830095024;
+ t=1798559030; x=1830095030;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=MMsyEhKaKvoCCW7UsrUnupOh3LEBUGFPFUtPBm8WboI=;
- b=SE7waatd0ocxVxq5x5DHfba3EJKgDKjd/1EuaWAWfelS6pQj9DCEP2Z3
- p6e/ONB41yaOE7WCMOG+9NXuaxGXLpEtgnryLodnIMbeQQp010Zz2lWKh
- l8+LuGYaqZRUcRvVLeQF6SRni09KybQVjCaE1mfBpfdcQvx9z5UdJM6x/
- ADQsL986pB4LDqTMfHNl+XpaQNos0iTlU6VCY0lPNj7MlkMDZTKexsT2Q
- N1FMTG6oTbXhf6b8WxLEsH4ukLwVVROd6l/JGnLQ7DQuQ7F8b5aMlanoS
- 8SUVML5Wv4tNK6eQ8ZkIbSgAWpT5728GERvJKpDSOcFywmRxHDHyEYzqX g==;
-X-CSE-ConnectionGUID: Q9XTNElYRnWKTmJujPyuHg==
-X-CSE-MsgGUID: zpwC44auSM2vTWRHtHwaCQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429173"
+ bh=wX0FrRlscuMqF94LVvdQRVoTlcDBJ9Y5SNew6+OZDzA=;
+ b=Fvix8wevOptZqZEEttQXf6ZTBCtAiSaQwR00iOasspQluSEo+DV1SCkk
+ oQu0JsbrXjHCBY4niuC952+P/cXX4aXV7E4jTzzS3JJoLVtdOm3kPL0vX
+ UvVK6EWsdJ+FMB5Uz/LvaoXNY8oHXFuKaBpQmC+JKsRWhJwupCcbtnceY
+ mveQB1rNlr4BB8UssLntFZAyFSh8C3YdA93YcoGKjQWjaMN9VyUrTNl2y
+ rV+07xZTQX1sflrqyblh7JwYkuiWBglEqKKE5qI1CtKylMjos6IY1lsOP
+ NIiPGz8ObZNxHk/BjWKcD8dAwvA3xplLQ3Ae4bViE5MLzXDMjPAiWOj9A A==;
+X-CSE-ConnectionGUID: xEd8P10AQMCVBOm3XEvvTQ==
+X-CSE-MsgGUID: UmwlesD3S8aJnLLH+H4aqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429179"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7429173"
+   d="scan'208";a="7429179"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:43:44 -0800
-X-CSE-ConnectionGUID: awjCAx1iQ/eL3VV0enPRXQ==
-X-CSE-MsgGUID: pYSDf3wwTaGWcqALJSNBqg==
+ 29 Dec 2026 07:43:50 -0800
+X-CSE-ConnectionGUID: bxO9mdkHQoKNGGUAp/OFjg==
+X-CSE-MsgGUID: fXq1C6RhTr2yqxqcMnoeQw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249413"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249461"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:42 -0800
+ by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:48 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 21:07:36 +0530
-Subject: [PATCH v11 02/19] drm/i915/display: Add the DP link layer symbol
- timing generator registers
+Date: Tue, 29 Dec 2026 21:07:39 +0530
+Subject: [PATCH v11 05/19] drm/dp: Add a helper for the DP BW margin overhead
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-2-e306d093b529@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-5-e306d093b529@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -69,87 +68,153 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the definitions of the registers of the DP link layer (LL) symbol
-based timing generator.
+Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
+drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
+This allows calculating the BW of a stream whose symbol alignment padding
+is accounted for by other means, for instance by an effective bpp.
 
-v3: change MMIO -> MMIO_TRANS2 (Suraj)
-v5: Update bspec references (Chaitanya)
+v8: Fix the flag names in the kernel-doc, DRM_DP_OVERHEAD_x ->
+    DRM_DP_BW_OVERHEAD_x (Sashiko)
 
-Bspec: 74606, 74607, 74609, 74747, 74748, 76160, 76161, 69961
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display_regs.h | 38 +++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ drivers/gpu/drm/display/drm_dp_helper.c | 94 +++++++++++++++++++++------------
+ include/drm/display/drm_dp_helper.h     |  1 +
+ 2 files changed, 61 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
-index 679ec7bb595a465a89ca3fd1354a4cd8e36deaea..d402dd411f61ac5e6800a273f6df653a722d85a3 100644
---- a/drivers/gpu/drm/i915/display/intel_display_regs.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
-@@ -879,6 +879,7 @@
- #define   TRANSCONF_DSI_PLL_LOCKED		REG_BIT(29) /* vlv & pipe A only */
- #define   TRANSCONF_FRAME_START_DELAY_MASK	REG_GENMASK(28, 27) /* pre-hsw */
- #define   TRANSCONF_FRAME_START_DELAY(x)		REG_FIELD_PREP(TRANSCONF_FRAME_START_DELAY_MASK, (x)) /* pre-hsw: 0-3 */
-+#define   TRANSCONF_DP_SYMBOL_TG_ENABLE		REG_BIT(28) /* xe3p+ */
- #define   TRANSCONF_PIPE_LOCKED			REG_BIT(25)
- #define   TRANSCONF_FORCE_BORDER			REG_BIT(25)
- #define   TRANSCONF_GAMMA_MODE_MASK_I9XX		REG_BIT(24) /* gmch */
-@@ -930,6 +931,7 @@
- #define   TRANSCONF_DITHER_TYPE_TEMP		REG_FIELD_PREP(TRANSCONF_DITHER_TYPE_MASK, 3)
- #define   TRANSCONF_PIXEL_COUNT_SCALING_MASK	REG_GENMASK(1, 0)
- #define   TRANSCONF_PIXEL_COUNT_SCALING_X4	1
-+#define   TRANSCONF_PIXEL_COUNT_SCALING_X1	3 /* xe3p+ */
+diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
+index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..102af93402d3292ee70a13d34191c66d977600b3 100644
+--- a/drivers/gpu/drm/display/drm_dp_helper.c
++++ b/drivers/gpu/drm/display/drm_dp_helper.c
+@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
+ EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
  
- #define _PIPEASTAT		0x70024
- #define PIPESTAT(dev_priv, pipe)		_MMIO_PIPE2(dev_priv, pipe, _PIPEASTAT)
-@@ -2332,6 +2334,42 @@
- #define _DP_MIN_HBLANK_CTL_B			0x610ac
- #define DP_MIN_HBLANK_CTL(trans)		_MMIO_TRANS(trans, _DP_MIN_HBLANK_CTL_A, _DP_MIN_HBLANK_CTL_B)
+ /**
+- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
+- * @lane_count: DP link lane count
+- * @hactive: pixel count of the active period in one scanline of the stream
+- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
+- * @bpp_x16: bits per pixel in .4 binary fixed point
+- * @flags: DRM_DP_OVERHEAD_x flags
+- *
+- * Calculate the BW allocation overhead of a DP link stream, depending
+- * on the link's
+- * - @lane_count
+- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
+- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
+- * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
+- * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
+- * as well as the stream's
+- * - @hactive timing
+- * - @bpp_x16 color depth
+- * - compression mode (@dsc_slice_count != 0)
+- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
+- * channel coding efficiency, for that see
+- * @drm_dp_link_bw_channel_coding_efficiency().
++ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
++ * @flags: DRM_DP_BW_OVERHEAD_x flags
++ *
++ * Calculate the part of the BW allocation overhead of a DP link stream which
++ * only depends on the link's
++ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
++ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
++ * and not on the stream's timings, that is the overhead excluding the one
++ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
++ * is useful if the symbol alignment is accounted for in another way, for
++ * instance by the stream's effective bpp.
+  *
+  * Returns the overhead as 100% + overhead% in 1ppm units.
+  */
+-int drm_dp_bw_overhead(int lane_count, int hactive,
+-		       int dsc_slice_count,
+-		       int bpp_x16, unsigned long flags)
++int drm_dp_bw_margin_overhead(unsigned long flags)
+ {
+-	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
+-	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
+ 	u32 overhead = 1000000;
+-	int symbol_cycles;
+-
+-	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
+-		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
+-			      lane_count, hactive,
+-			      FXP_Q4_ARGS(bpp_x16));
+-		return 0;
+-	}
  
-+/* DP link layer (LL) symbol based timing generator, display version 35+ */
-+#define _TRANS_LLSYM_HACT_A			0x600dc
-+#define TRANS_LLSYM_HACT(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HACT_A)
-+#define   TRANS_LLSYM_HACT_MASK			REG_GENMASK(14, 0)
-+#define   TRANS_LLSYM_HACT_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HACT_MASK, (x))
+ 	/*
+ 	 * DP Standard v2.1 2.6.4.1
+@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
+ 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
+ 		(flags & DRM_DP_BW_OVERHEAD_FEC));
+ 
++	return overhead;
++}
++EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
 +
-+#define _TRANS_LLSYM_HTOTAL_A			0x600e0
-+#define TRANS_LLSYM_HTOTAL(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HTOTAL_A)
-+#define   TRANS_LLSYM_HTOTAL_MASK		REG_GENMASK(14, 0)
-+#define   TRANS_LLSYM_HTOTAL_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HTOTAL_MASK, (x))
++/**
++ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
++ * @lane_count: DP link lane count
++ * @hactive: pixel count of the active period in one scanline of the stream
++ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
++ * @bpp_x16: bits per pixel in .4 binary fixed point
++ * @flags: DRM_DP_BW_OVERHEAD_x flags
++ *
++ * Calculate the BW allocation overhead of a DP link stream, depending
++ * on the link's
++ * - @lane_count
++ * - SST/MST mode (@flags / %DRM_DP_BW_OVERHEAD_MST)
++ * - symbol size (@flags / %DRM_DP_BW_OVERHEAD_UHBR)
++ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
++ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
++ * as well as the stream's
++ * - @hactive timing
++ * - @bpp_x16 color depth
++ * - compression mode (@dsc_slice_count != 0)
++ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
++ * channel coding efficiency, for that see
++ * @drm_dp_link_bw_channel_coding_efficiency().
++ *
++ * Returns the overhead as 100% + overhead% in 1ppm units.
++ */
++int drm_dp_bw_overhead(int lane_count, int hactive,
++		       int dsc_slice_count,
++		       int bpp_x16, unsigned long flags)
++{
++	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
++	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
++	u32 overhead;
++	int symbol_cycles;
 +
-+#define _TRANS_LLSYM_CHUNK_SIZE_A		0x600e4
-+#define TRANS_LLSYM_CHUNK_SIZE(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_CHUNK_SIZE_A)
-+#define   TRANS_LLSYM_CHUNK_SIZE_MASK		REG_GENMASK(11, 0)
-+#define   TRANS_LLSYM_CHUNK_SIZE_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_CHUNK_SIZE_MASK, (x))
++	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
++		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
++			      FXP_Q4_FMT "\n",
++			      lane_count, hactive,
++			      FXP_Q4_ARGS(bpp_x16));
++		return 0;
++	}
 +
-+/* Data M/N value DW0/DW1 at the base offset, DW2/DW3 in the _EXT register */
-+#define _DP_LLSYM_DATAM_A			0x60024
-+#define DP_LLSYM_DATAM(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_A + (dw) * 4)
++	overhead = drm_dp_bw_margin_overhead(flags);
 +
-+#define _DP_LLSYM_DATAN_A			0x60038
-+#define DP_LLSYM_DATAN(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_A + (dw) * 4)
-+
-+#define _DP_LLSYM_DATAM_EXT_A			0x60470
-+#define DP_LLSYM_DATAM_EXT(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_EXT_A + (dw) * 4)
-+
-+#define _DP_LLSYM_DATAN_EXT_A			0x60478
-+#define DP_LLSYM_DATAN_EXT(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_EXT_A + (dw) * 4)
-+
- /* SNB eDP training params */
- /* SNB A-stepping */
- #define  EDP_LINK_TRAIN_400MV_0DB_SNB_A		(0x38 << 22)
+ 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
+ 						  dsc_slice_count,
+ 						  bpp_x16, symbol_size,
+diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
+index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
+--- a/include/drm/display/drm_dp_helper.h
++++ b/include/drm/display/drm_dp_helper.h
+@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
+ #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
+ #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
+ 
++int drm_dp_bw_margin_overhead(unsigned long flags);
+ int drm_dp_bw_overhead(int lane_count, int hactive,
+ 		       int dsc_slice_count,
+ 		       int bpp_x16, unsigned long flags);
 
 -- 
 2.25.1
