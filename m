@@ -2,118 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E304606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB505606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=HKS8GWjc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqNvsv1m
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C877610F64E;
-	Tue, 29 Dec 2026 14:48:31 +0000 (UTC)
-Received: from TY3P286CU002.outbound.protection.outlook.com
- (mail-japaneastazon11010042.outbound.protection.outlook.com [52.101.229.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 83B3F10E768
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 14:48:25 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=peXI0yvhDT87/fdq+tXUIelf/hoF+/2Hcs11zxQ4B3xv+FGyzJM9K8VCqCPsir04NgyjMU9GH+/gbVuRpcs1IWQEp5UetuWtArGR20l5wCabWTkLKspfzL0qMKLTmp++iTbgfoGD+4KMJO96ypHH9M6FchCS6Tod03IfXGNlB/sg2ru5FHo3SSQ95d7ro+P+NxtfOGN1umbUUwVhZxPyphbZ+dhcOpQqDY/uXRAW42LZl4aKYoXbXVH2JNbyjY5tM5zWNftn90CytKAftAFtFodZBIonVSopfe1+lm8XJz5RjdbpwFioOIXz+44RZ7RD/qCkCyvIA8UIJ7TH7UcACQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4o6eIhRP9YiRuyYMHgDTIMdHwoXrIMd5d3P6UB9bIpU=;
- b=d/FqZDQr4TdQXcEC+5/wBmKSVtbV1djyeBh/SElT5BAO+AUhsu5RsGPMlUWjdLpl3sBYSMaYxazNY94hrWOmoI9/FG6RLuOXqjWdUe/ZHJDOHxJibnZGJuAhz51XmAbZNhUxQq5IwHvh92n40t+Jql1OYmPyXtBSDatQm3lmv2H29RAY63MN+Zyu4l4asb5E/WIZK0RuB6qzT9dV6IE951OAGEJb2xaYy0j3oHnKJB51Zgj64uMA/h19lPCvA+Nd5XWd1ju2wAm5mpJy8GLPXjlnzxTtST/lA7wp9lykJKQeKo0tZ/RtBmWOY9JjMCO8ZsK5CDIrMxLtCS4mt2z4Rg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4o6eIhRP9YiRuyYMHgDTIMdHwoXrIMd5d3P6UB9bIpU=;
- b=HKS8GWjc2kSrusoNMaeyGZIr/oSAJcfZcX9I8BwQG8o39qWhF7AKYvvOACK9MD8TMmzb8DQTbmlSy33tt2HJQeg7PAGU+66qWrVdiPBPytyyQTGSg0rpI5gce6pGNo5fV3PqcnJPNGUbS1c8rgjb0/b6XzwVEi/P3ezf0UiOzmw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TYRPR01MB16155.jpnprd01.prod.outlook.com
- (2603:1096:405:2e3::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 14:48:22 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0779.007; Tue, 29 Dec 2026
- 14:48:22 +0000
-Date: Tue, 29 Dec 2026 15:48:11 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v12 07/13] drm: renesas: rz-du: Make the CRTC index
- relative to the DRM device
-Message-ID: <azPIKyHxeoZ5ZUI9@tom-desktop>
-References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <d0f321752f97437d9ed06c1cee93b0afc2d80f27.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <sashiko-outbox-286068@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286068@kernel.org>
-X-ClientProxiedBy: LO6P123CA0048.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:310::15) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 60BA110E1F5;
+	Tue, 29 Dec 2026 14:49:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EAF1110E11B
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 14:49:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B60E5445F9
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 14:49:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3DE1F00AE8
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 14:49:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798555753;
+ bh=THM2luUXbVZXxgLuuNABpDHR4hmbK1SZpejWAHYfs7A=;
+ h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+ b=SqNvsv1mqhz8p3NrI3uWKd+uw88ZX31RABgMTwkxwAjAujsf56s72zGSCXyWS0tp2
+ aRCgmyzsPQwKyxsaCcq6JfTTmgBtSvEuFMKoScJbkVEK89yNfd7eMrwYzqqfbNuAEY
+ qDkHguOQHsIj/sEAvc6Lb95N35Y9L0wjR9W4eXE0ni79L0MQLe019e2FSjJ6DmHcNm
+ Qh3hvLfKYDpcZYml2xyMg5j2VJPPlGTZvHikMlVJIMqotI9iTsr3VUpxxG+ex9y99Y
+ sKXulXYsmh7lmBbRk7bFK+FU+9ShgU61doXlXMP5FrLDOMxibdEdxoOfymuyOjYvUv
+ z4gOLoLIzZWsQ==
+Received: by mail-ua1-f46.google.com with SMTP id
+ a1e0cc1a2514c-9a0f2916d29so1307581241.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 06:49:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErFmgMlXIJQO6+hO+Wm3VbJKZQLxmcbHjvLAtNt2vXAIpB2ptn7c+mxBptg7eWTHKv3knXP2+WiTVXQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFW2bUuE3nnKHGjOhx5Sg01/vmudtrYwec8SqIkVg7X7h6qyyFH
+ aq5BuUCfiscFVV3FqxRGmsf/K0dlI2W3s47Pqv2tgQF1Y513k5bBL9lfZxqwMhusyxAzDb3F03R
+ lgAWOO1tWOhA3mWHzz3r39kIV+t1Of+U=
+X-Received: by 2002:a05:6102:5345:b0:7db:2cf2:cf04 with SMTP id
+ ada2fe7eead31-7ddc00495d0mr4943116137.12.1798555752071; Tue, 29 Dec 2026
+ 06:49:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB16155:EE_
-X-MS-Office365-Filtering-Correlation-Id: 244f82a9-48be-4c78-fce8-08df65bac8bd
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|52116014|376014|261223233116899003|18002099003|22082099003|38350700014|10067099003|261022105027099003|260925021911599003|260925021311599003|260925022911599003|261022075727099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003|5023799004|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: nnG7iwoWGsNPn/mviAzjMn3jYxVLv2WeL+W79blXXkh+X2kdhx6Lf0PNLqocl40ZyrAhZhrE3WX31NAgcMhx1mp6uGM9CpWotFm9apwdAewgikZWr2r1pB8pvqSXnqTbSe2ssTKj5GXDBhZQYi+lWKdlYO11hHpQd8Tkp9lve0Hzop/NPazjPwaTyyYGc+AB3+48CPxU8bnmZER4Rhb4JxALC3xjzycF7K/YLFDs4xZbZ7bZ3A6GUJcrMuybp3LtqQgSHuCLonupQ7aXUdDVPXtx+yEGgg+DR0cW2SkAIXFrVuCPwX7H5IMB4y1p1Cf3WmhoNa40AKkUrRdnWOyW5Tb96nLWIJtwknfoJEPfLfRDYtGE2eCjBf89m4dNZIchlN2hugMkBcrTwQ/iwwKsLdFropeUQUNZran8kgkH7kGYIVz1ywUOn2HIbXk27oUeqekVmKGbtv5PKRycHHE0Ii1iGfTCMSqOl7XIT7H9VDMJZBQJ/KBGLvYeOUoqilIIKMylaIDedhmb0WLL+Ps2a3veZXjXfT7LfDyy2AlFyEYRxpkuKCEclqF3bOm6RW8MyDpe5Xh05zCb540lA55vywdc/sC6j0hpxClOiz1Zm9ZXE7tt59rLWe3b85BWcPOzd8hTy4Dbifs2fJC1xauzqlmxRZ9uwFWSyptClAM1UTs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:OSOPR01MB295138.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(52116014)(376014)(261223233116899003)(18002099003)(22082099003)(38350700014)(10067099003)(261022105027099003)(260925021911599003)(260925021311599003)(260925022911599003)(261022075727099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(56012099006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?R+wfBmGN57Hg3Fzv/O7ZGL+o1B94kOxhoPGIS7RZrvwIDuWjS6W/aIxvjp?=
- =?iso-8859-1?Q?iSVoQSLs4JpAHHmZTK2ARrgWYqhYHuCdHYP9q9MaJN2B8CluozwRR0Ixm4?=
- =?iso-8859-1?Q?z/t7V0Dwn6wCIizHQy0HIjxFnXQcsl3Puw3mjJcJ/JsaaQW4OjAkqXD7TV?=
- =?iso-8859-1?Q?re9HQ3k+6Q3mQ9K1PSfZAzzn4J0ouGbrOGnhZpkqLABL89slm0ZXSQ+9ae?=
- =?iso-8859-1?Q?mz9AjP631ulW7INRKDaH754WXsksSLbYty23LLklyQzm61QD/LMcM3tI2b?=
- =?iso-8859-1?Q?gGyofdUiy/UMVBQ1R28RmLYTr8PCzhmeSEuniGDXz8twxeFJH64oz+vYBZ?=
- =?iso-8859-1?Q?i0XlwiCGOV+ZWvTYd4+IYY6n0RoUhOi9GWU84MDQL7Y47wAc2GxRVGynH8?=
- =?iso-8859-1?Q?nIFR7TJ7PezUX3xNJTcriU6kB1ur97TZ/MwbcJsgzpj5fHly8TMvKWKsYn?=
- =?iso-8859-1?Q?2q9Yru+2EOB/waxoAeVc6wGhuu9eu+CbcyBHUbxEuL2M2jdLsMRBwXLDqy?=
- =?iso-8859-1?Q?dHFfvA+0JBNuOnOGramjmWiIaIJgZIBgHqbWuueqvJINTi2YQJJ0vDbxz7?=
- =?iso-8859-1?Q?vUtmh88MURD+5aw605ouDEdLp2sfvDpGQaIxx6cspeVjowykt790JrnoLs?=
- =?iso-8859-1?Q?Niz0YFivrruR+M4WxbJJUX4vFEX1vq/XqP1LkdMs2uaoBlpI9Yj+x21moy?=
- =?iso-8859-1?Q?LgGYqCN4aaHHIQt6iik605wnltU/BJbdlUTmH6z/cJ1Y0UC6AAWo8uydnF?=
- =?iso-8859-1?Q?tevTY0XdI2Qz3oezFNL0sJxsYVKCcfFRgdy7O4pfkZdl+k5rAqZsV9a6Fa?=
- =?iso-8859-1?Q?2apHjf1F/mw2JiIeRq2Pw2epzpDZHVZJArFgaZib7F5Lj2vQ9v1A0omA4K?=
- =?iso-8859-1?Q?uJdmJgLPwVxyuJNX+DfkTuwPUohd0bKQTWkecRlZbN7wO915FLcX6jP0oJ?=
- =?iso-8859-1?Q?p71K3/6uLx36iFOTS3ZJv9/6iCNOJN7GknY08c/9/YtfvV1vC01D4/vDRN?=
- =?iso-8859-1?Q?oqvVIjvHS8GiYm/yJCgoWE6IR3dzlnxfodw8R8nIcsltFxIoO3GyMfJSYA?=
- =?iso-8859-1?Q?7SsP91E+6n4VyDVLbE8jqkGCnpRznsfxMiBRG2Bgw9WRJ+ouxkdMF+yNmz?=
- =?iso-8859-1?Q?cIVU27kOJByv/aCotT76FawMqRYEr2woZkyylKMPMTlCG02BFVoAKMW1y/?=
- =?iso-8859-1?Q?o/Cwem5xPBWxQ/gTMUP3ywMW1Bibd5nDXMgjXw+5QqWfYxps2MNDn/rqFm?=
- =?iso-8859-1?Q?y/IQ8mGRdi1k/jr/knVmJ2wkJCAWU3Z+xbgr8gEqmCaPgaWGRISsP2w4LZ?=
- =?iso-8859-1?Q?p6hM2g+MqVfLDMLvnRHTGH5Bskivgd50SSv8tyg06Mq89FBbpP/vkRD/7w?=
- =?iso-8859-1?Q?633aVJ1KURZsgeTZuJihz0zAVoyk/UzJ64P+lgUAhAiTWZwDiOcpCwNjh8?=
- =?iso-8859-1?Q?IJ+1baXzvaYhRtLHAz/49r6+spYANkyu4zcadFW4AakuKh2etzWa5Jyfha?=
- =?iso-8859-1?Q?HIeWyDNka6cRQStsDxqSyFDeEkFCBCqh6iyE3YsZgpMwaFuvMDEswBjz3h?=
- =?iso-8859-1?Q?+p0uBDGtaVznGS9KeQfPr3RONcpOm0h1KpZM0INqH4jaWpisK92tDudcbw?=
- =?iso-8859-1?Q?0p9i6iUMVoLGnXf8RneNZffqhSvNUni1IW0A85gclc9y6x+8e5Wj3DMALj?=
- =?iso-8859-1?Q?oL4dJAXm42DaAQJd5n37EIGjA/nu+dVWMeyDhOPzo71fXAAr5Ge3U/ONL5?=
- =?iso-8859-1?Q?hS/rcLYB/NxVOFdlOLY1a2ZIya30vQjPRZPe7N/sx1tujzOGJwxhs6xfOj?=
- =?iso-8859-1?Q?IOYv7Q2f+eMZva2jwKS1V3V8pa4gX3Gi17gYVQ170nSQaNPXJ4fb?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 244f82a9-48be-4c78-fce8-08df65bac8bd
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 14:48:21.9284 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jLz+Xr/nkauy2C+jvTM4U0j46hsZ6b2e9ViLHVI/OpaIct9OTL9TZInAsIJ1Zv7B4y/E2A7/xvDPbVP14oOATL/8zq7KOanPBY9vyyArSHh5BZg/lcJ4yTCkopTQl0L7
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB16155
+References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
+ <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
+In-Reply-To: <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Tue, 29 Dec 2026 22:48:59 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67R7LDV7uv83VQrn+xTfHpTZSuBLqxqwuN1fVnujpi7ng@mail.gmail.com>
+X-Gm-Features: Aa3M54oziBiTWlsOfvQ8QqfhhMpkrMiySbCq8ihHTFPPUM3lcW-jzel_od2l_dg
+Message-ID: <CAGb2v67R7LDV7uv83VQrn+xTfHpTZSuBLqxqwuN1fVnujpi7ng@mail.gmail.com>
+Subject: Re: [PATCH 11/12] clk: sunxi-ng: Handle divider_get_val() errors
+To: jian.hu@amlogic.com
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ =?UTF-8?Q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Biju Das <biju.das.jz@bp.renesas.com>,
+ Zhangfei Gao <zhangfei.gao@linaro.org>,
+ Haojian Zhuang <haojian.zhuang@linaro.org>, 
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+ Bintian Wang <bintian.wang@huawei.com>, 
+ Michael Turquette <mturquette@linaro.org>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Vladimir Zapolskiy <vz@mleia.com>,
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Michael Turquette <mturquette@baylibre.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+ Chen Wang <chen.wang@linux.dev>, 
+ Inochi Amaoto <inochiama@gmail.com>, Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ Maxime Ripard <mripard@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Archit Taneja <architt@codeaurora.org>,
+ linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-actions@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ Inochi Amaoto <inochiama@outlook.com>, sophgo@lists.linux.dev, 
+ Chen Wang <unicorn_wang@outlook.com>, Stephen Boyd <sboyd@codeaurora.org>, 
+ linux-sunxi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -124,68 +95,30 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 29, 2026 at 7:44=E2=80=AFPM Jian Hu via B4 Relay
+<devnull+jian.hu.amlogic.com@kernel.org> wrote:
+>
+> From: Jian Hu <jian.hu@amlogic.com>
+>
+> divider_get_val() returns -EINVAL when the requested rate cannot be
+> represented by the divider table or flags. ccu_div_set_rate() stores the
+> result in an unsigned long and writes it shifted into the register
+> without checking for an error, so an invalid rate corrupts the divider
+> field instead of failing.
+>
+> Store the result in an int and return the error before updating the
+> register.
+>
+> Fixes: e9b93213103f ("clk: sunxi-ng: Add divider")
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 
-On Wed, Dec 23, 2026 at 12:13:58PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm: renesas: rz-du: possible_clones includes cross-DU encoders
-> --
-> 
-> commit a8bac43a653e5818c09845450083f41671cf9e7c
-> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> 
-> drm: renesas: rz-du: Make the CRTC index relative to the DRM device
-> 
-> This commit adds an index field to struct rzg2l_du_device and uses it to
-> offset CRTC bitmasks in rzg2l_du_vsps_init() and
-> rzg2l_du_modeset_init_finish() for multi-DU DRM devices.
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > index 67690a5926d81..ab99c17edf58c 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> 
-> [ ... ]
-> 
-> > @@ -481,7 +481,7 @@ int rzg2l_du_modeset_init_finish(struct drm_device *dev)
-> >  		const struct rzg2l_du_output_routing *route =
-> >  			&rcdu->info->routes[renc->output];
-> >  
-> > -		encoder->possible_crtcs = route->possible_outputs;
-> > +		encoder->possible_crtcs = route->possible_outputs << rcdu->index;
-> >  		encoder->possible_clones = (1 << num_encoders) - 1;
-> >  	}
-> 
-> [Severity: Low]
-> Should encoder->possible_clones also be restricted to encoders that share a
-> CRTC?
-> 
-> Once multiple DU instances share one DRM device (such as RZ/G3E later in
-> this series, where LVDS0 uses CRTC 0 and DPAD0 uses CRTC 1), setting
-> possible_clones to (1 << num_encoders) - 1 advertises encoders with
-> disjoint possible_crtcs masks as possible clones via drm_mode_getencoder().
-> Atomic modeset still rejects invalid cross-CRTC bindings with -EINVAL, but
-> the reported bitmask violates the struct drm_encoder.possible_clones
-> contract and makes the adjacent comment inaccurate.
-> 
-> Computing possible_clones in a second pass, setting bits only for encoders
-> whose possible_crtcs intersects the encoder's own, would keep the mask
-> accurate for multi-DU devices while leaving single-DU behavior unchanged.
-
-Same here. Already discussed in v11 please check [1]
-
-[1] https://lore.kernel.org/all/ayVdvlp-fup6_v1L@tom-desktop/
-
-Thanks, Tommaso
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com?part=7
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
