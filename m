@@ -2,99 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173DC606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 07:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E22606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 07:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfU+TL/K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzy3bhjH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F85910EFD3;
-	Tue, 29 Dec 2026 07:20:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 62E8F10F053;
+	Tue, 29 Dec 2026 07:25:31 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DDAEA10F049
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 07:19:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10B7410F05B
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 07:25:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D9513600FE;
- Tue, 29 Dec 2026 07:19:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EA41F000D9;
- Tue, 29 Dec 2026 07:19:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0CB9360F4E;
+ Tue, 29 Dec 2026 07:25:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60721F000D9;
+ Tue, 29 Dec 2026 07:25:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798528793;
- bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=kfU+TL/KSUeyMEqnhEo/S8y3Osd02cDzVZDYCU93dPgZpXabQWConEelFcg4cWcDx
- IDyaWdUwnk5fx4szaMJNagxPY08ZIPUlblPURKmcj/FzYH1dSssE7gjFbVF8cxtSkN
- UM6MAJ3Q+FZjJEOW7bvyBNicXa/NAAKhhkEyEVt+zKgds4DzLT1ATeMCGdODZT2Sr1
- +Win9pz8qkc2T6U9t9uNTx7OeK0a98JkZIhOqXlQ8zk8CIpZ2fKB3dC5Y5r5nm7Dbe
- FyfN7PZHDZstbeK1zJXxrvePop9HFYpEI2GggiQQ3DbU+dI2VOdghhBNNwbYMkDVG5
- G+2D5hJpLnSpw==
-Message-ID: <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
-Date: Tue, 29 Dec 2026 08:19:40 +0100
+ s=k20260515; t=1798529123;
+ bh=rry6uNhiQ09xpMqQtSvoCpc2Sl5o6pLBsTyU1TmGz5o=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=lzy3bhjH3/L1xK6DInGmDgdumqUVwc2qV+rmZIkkWhxZIlohO+QClIXAfgijRUXzY
+ CsR1eI8b3SK//+ry3lKokYqhsK20iXaBOJtFI86iPlV7piPbRoQ6rvWLgWnOjXKvi6
+ NRUsQbt2bJa8bL5vLw4Z8+7tIw+OBAd2556OMMLCQnZFtroPzywe6ROazaBRR44msX
+ JvhN3HyS7t0yl1yiDNiPR0P4rAVgrmrfcd1/o7U2n91v1VZ4j3yHJahSq4DX+ppGqQ
+ 3ocCgqh9gr9CAIevIh69U2tH5yD8ZrSO6/Lq/rQHwe2KA2WVR8nXNtGvJbclknHUWJ
+ ngba1mLtV8X4w==
+Message-ID: <sashiko-outbox-291247@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/rockchip: vop2: Add support for RFBC on RK3576
+To: "Chaoyi Chen" <kernel@airkyi.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-vop-rfbc-v1-2-ac9acbfbecc5@rock-chips.com>
+References: <20261229-vop-rfbc-v1-0-ac9acbfbecc5@rock-chips.com>
+ <20261229-vop-rfbc-v1-2-ac9acbfbecc5@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
- Meson CVBS DAC
-To: Cheng Li <cheng.li@amlogic.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- khilman@baylibre.com, jbrunet@baylibre.com,
- martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
- <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
- <179846259035.103090.4654263661909754400.b4-reply@b4>
- <20261229023921.3722146-1-cheng.li@amlogic.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261229023921.3722146-1-cheng.li@amlogic.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 07:25:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,32 +50,210 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 03:39, Cheng Li wrote:
-> Hello Krzysztof,
-> 
-> Thanks for the review. I have addressed all of the comments in v3:
-> 
-> - dropped the $nodename property from the CVBS DAC binding
-> - removed the parent syscon compatible snippets from the description
-> - removed the generic fallback compatible; only SoC-specific compatibles
->   are used now (DTS files updated accordingly)
-> - reduced the binding examples to one
-> - added the video-dac child node to the amlogic,meson-gx-hhi-sysctrl example
-> 
-> I also ran dt_binding_check and CHECK_DTBS=y on the affected DTBs this time;
-> sorry for not having done that before sending v2.
-> 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/rockchip: vop2 rejects linear YUYV on RK3576 Esmart planes
+- [High] drm/rockchip: missing RFBC pitch and BO size checks in
+  rockchip_fb_create()
+- [Medium] drm/rockchip: missing RFBC 64-pixel stride check in
+  vop2_plane_atomic_check()
+- [Medium] drm/rockchip: wrong UV swap and format for RK3576 RFBC YUYV
+- [Medium] drm/rockchip: RFBC ymirror offset mismatch on fractional
+  src->y1
+- [Low] drm/rockchip: vop2_plane_state_dump() omits RFBC label in
+  debugfs
+--
 
-Heh? You cut entire context. What is this about? Also are you just
-confirming here with output of LLM? What's with such practice...
+commit 2633b250fa5de8ec641c002b568ae44e901709dc
+Author: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Best regards,
-Krzysztof
+drm/rockchip: vop2: Add support for RFBC on RK3576
+
+This commit adds support for Rockchip Frame Buffer Compression (RFBC) on
+RK3576 VOP2 Cluster windows for 8-bit and 10-bit single-plane YCbCr
+formats.
+
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/d=
+rm/rockchip/rockchip_drm_vop2.c
+> index 76d151b8bc52b..82205f630b348 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+
+[ ... ]
+
+> @@ -396,13 +426,21 @@ static bool rockchip_vop2_mod_supported(struct drm_=
+plane *plane, u32 format,
+>  		return false;
+>  	}
+> =20
+> +	if (vop2->version =3D=3D VOP_VERSION_RK3576 && vop2_is_rfbc_format(form=
+at) &&
+> +	    modifier !=3D DRM_FORMAT_MOD_ROCKCHIP_RFBC)
+> +		return false;
+> +
+>  	/* Linear is otherwise supported everywhere */
+>  	if (modifier =3D=3D DRM_FORMAT_MOD_LINEAR)
+>  		return true;
+
+[Severity: High]
+Does this break linear DRM_FORMAT_YUYV on RK3576 Esmart planes?
+
+vop2_is_rfbc_format() returns true for DRM_FORMAT_YUYV, and this check
+does not gate on vop2_cluster_window(win).  All four RK3576 Esmart
+windows list DRM_FORMAT_YUYV in formats_rk3576_esmart with linear-only
+format_modifiers, so this regression leaves DRM_FORMAT_YUYV with no
+valid modifier on those planes and breaks direct overlay scanout.
+
+[ ... ]
+
+> @@ -1401,7 +1462,7 @@ static void vop2_plane_atomic_update(struct drm_pla=
+ne *plane,
+>  		vp->id, win->data->name, src_w, src_h, dsp_w, dsp_h,
+>  		dest->x1, dest->y1,
+>  		&fb->format->format,
+> -		afbc_en ? "AFBC" : "", &yrgb_mst);
+> +		afbc_en ? "AFBC" : rfbc_en ? "RFBC" : "", &yrgb_mst);
+
+[Severity: Low]
+Should vop2_plane_state_dump() also be updated to report "[RFBC]" in
+debugfs?  It currently only checks drm_is_afbc(fb->modifier), so active
+RFBC planes are reported as linear in the debugfs summary.
+
+[ ... ]
+
+> @@ -1415,11 +1476,14 @@ static void vop2_plane_atomic_update(struct drm_p=
+lane *plane,
+>  	if (vop2_cluster_window(win))
+>  		vop2_win_write(win, VOP2_WIN_AFBC_HALF_BLOCK_EN, half_block_en);
+> =20
+> -	if (afbc_en) {
+> +	if (afbc_en || rfbc_en) {
+>  		u32 stride, block_w;
+> =20
+> -		/* the afbc superblock is 16 x 16 or 32 x 8 */
+> -		block_w =3D fb->modifier & AFBC_FORMAT_MOD_BLOCK_SIZE_32x8 ? 32 : 16;
+> +		/* the afbc superblock is 16 x 16 or 32 x 8, rfbc is 64 x 4 */
+> +		if (rfbc_en)
+> +			block_w =3D 64;
+> +		else
+> +			block_w =3D fb->modifier & AFBC_FORMAT_MOD_BLOCK_SIZE_32x8 ? 32 : 16;
+
+[Severity: Medium]
+Does vop2_plane_atomic_check() also need to enforce 64-pixel stride
+alignment for RFBC buffers with DRM_MODE_REFLECT_X?
+
+RK3576 Cluster planes advertise DRM_MODE_REFLECT_X, and this path uses
+64-pixel superblocks to compute VOP2_WIN_AFBC_PIC_VIR_WIDTH and the
+horizontal mirror transform offset.  However, the alignment check in
+vop2_plane_atomic_check() only tests drm_is_afbc(fb->modifier), so an
+unaligned RFBC pitch with horizontal mirroring bypasses validation and
+can corrupt mirrored output.
+
+[ ... ]
+
+> @@ -1454,6 +1518,8 @@ static void vop2_plane_atomic_update(struct drm_pla=
+ne *plane,
+>  		if (vop2_cluster_window(win))
+>  			vop2_win_write(win, VOP2_WIN_AFBC_ENABLE, 1);
+>  		vop2_win_write(win, VOP2_WIN_AFBC_FORMAT, afbc_format);
+> +		rb_swap =3D vop2_afbc_rb_swap(fb->format->format);
+> +		vop2_win_write(win, VOP2_WIN_AFBC_RB_SWAP, rb_swap);
+>  		vop2_win_write(win, VOP2_WIN_AFBC_UV_SWAP, uv_swap);
+
+[Severity: Medium]
+Will RFBC DRM_FORMAT_YUYV on RK3576 Cluster windows end up with UV swap
+enabled twice and the wrong VOP2_WIN_FORMAT?
+
+For DRM_FORMAT_YUYV, vop2_afbc_uv_swap() returns true here, and later in
+vop2_plane_atomic_update() vop2_win_uv_swap() also returns true and
+writes VOP2_WIN_UV_SWAP.  Unlike RK3568 and RK3588 where that field is a
+no-op on Cluster windows, rk3576_vop_cluster_regs maps VOP2_WIN_UV_SWAP
+to a live bit in RK3568_CLUSTER_WIN_CTRL0, risking swapped chroma.
+
+In addition, vop2_convert_format() maps DRM_FORMAT_YUYV to packed linear
+VOP2_FMT_VYUY422 for VOP2_WIN_FORMAT, whereas the other five RFBC
+formats all map to semi-planar YUV format codes.
+
+[ ... ]
+
+> @@ -1482,7 +1548,15 @@ static void vop2_plane_atomic_update(struct drm_pl=
+ane *plane,
+>  		vop2_win_write(win, VOP2_WIN_AFBC_HDR_PTR, yrgb_mst);
+>  		vop2_win_write(win, VOP2_WIN_AFBC_PIC_SIZE, act_info);
+>  		vop2_win_write(win, VOP2_WIN_TRANSFORM_OFFSET, transform_offset);
+> -		vop2_win_write(win, VOP2_WIN_AFBC_PIC_OFFSET, ((src->x1 >> 16) | src->=
+y1));
+> +		if (rfbc_en) {
+> +			u32 yoffset =3D ymirror ? (src->y2 >> 16) - 1 : src->y1 >> 16;
+> +
+> +			vop2_win_write(win, VOP2_WIN_AFBC_PIC_OFFSET,
+> +				       (src->x1 >> 16) | (yoffset << 16));
+> +		} else {
+> +			vop2_win_write(win, VOP2_WIN_AFBC_PIC_OFFSET,
+> +				       ((src->x1 >> 16) | src->y1));
+> +		}
+
+[Severity: Medium]
+Can yoffset disagree with vop2_afbc_transform_offset() when ymirror is
+set and src->y1 has a fractional part?
+
+When drm_rect_clip_scaled() clips a vertically scaled plane at the top
+edge, src->y1 can be fractional while src->y2 is an integer (for example
+src->y1 =3D 0x8000 and src->y2 =3D 0x50000, giving src_h =3D 4).  Here yoff=
+set
+becomes (src->y2 >> 16) - 1 =3D 4, whereas vop2_afbc_transform_offset()
+computes ty from act_yoffset =3D src->y1 >> 16 and height =3D src_h, which
+assumes bottom line 3 and shifts scanout into the next 4-line
+superblock.
+
+Using (src->y1 >> 16) + src_h - 1 keeps VOP2_WIN_AFBC_PIC_OFFSET
+consistent with act_info and VOP2_WIN_TRANSFORM_OFFSET.
+
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
+rm/rockchip/rockchip_vop2_reg.c
+> index c44648e1bc0d6..a50a9df0707a3 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+
+[ ... ]
+
+> @@ -274,6 +280,7 @@ static const uint64_t format_modifiers_rk3576_afbc[] =
+=3D {
+>  				AFBC_FORMAT_MOD_YTR |
+>  				AFBC_FORMAT_MOD_SPARSE |
+>  				AFBC_FORMAT_MOD_SPLIT),
+> +	DRM_FORMAT_MOD_ROCKCHIP_RFBC,
+>  	DRM_FORMAT_MOD_LINEAR,
+>  	DRM_FORMAT_MOD_INVALID,
+>  };
+
+[Severity: High]
+Does exposing DRM_FORMAT_MOD_ROCKCHIP_RFBC without validation in
+rockchip_fb_create() allow out-of-bounds VOP2 DMA reads?
+
+rockchip_fb_create() only calls drm_gem_fb_afbc_init() when
+drm_is_afbc() is true, leaving RFBC framebuffers unvalidated.  For
+zero-cpp RFBC formats (DRM_FORMAT_YUV420_8BIT, DRM_FORMAT_YUV420_10BIT,
+and DRM_FORMAT_VUY101010), framebuffer_check() skips the min_pitch check
+and drm_gem_fb_prepare() evaluates min_size to just offsets[0], so
+ADDFB2 accepts pitches[0] =3D=3D 0 or a 4 KiB GEM object for a large
+framebuffer.  Even for the non-zero-cpp RFBC formats, 64x4 superblock
+alignment and 16-byte header overhead are not checked.
+
+When such a framebuffer is committed, vop2_plane_atomic_update() sets
+VOP2_WIN_AFBC_PIC_VIR_WIDTH to 0 and programs VOP2_WIN_AFBC_HDR_PTR for
+DMA scanout past the end of the GEM object, risking reads from adjacent
+buffers in the shared IOMMU domain or CMA memory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vop-rfbc-v=
+1-0-ac9acbfbecc5@rock-chips.com?part=3D2
