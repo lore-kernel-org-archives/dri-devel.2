@@ -2,26 +2,27 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44899606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD18606A684
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bnLFUY4p
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WkY41wsT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A6E1610E189;
-	Tue, 29 Dec 2026 09:36:06 +0000 (UTC)
-Received: from mail-m60231.netease.com (mail-m60231.netease.com
- [210.79.60.231])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0765310E189
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:35:59 +0000 (UTC)
-Received: from [172.16.12.74] (unknown [58.22.7.114])
- by smtp.qiye.163.com (Hmail) with ESMTP id 7299a9b31;
- Tue, 29 Dec 2026 17:35:56 +0800 (GMT+08:00)
-Message-ID: <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
-Date: Tue, 29 Dec 2026 17:35:55 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F98B10E1E5;
+	Tue, 29 Dec 2026 09:39:32 +0000 (UTC)
+Received: from mail-m93216.xmail.ntesmail.com (mail-m93216.xmail.ntesmail.com
+ [103.126.93.216])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCE8F10E1E5
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 09:39:25 +0000 (UTC)
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 7299c8088;
+ Tue, 29 Dec 2026 17:39:22 +0800 (GMT+08:00)
+Message-ID: <2689ebca-36ca-4a96-a159-802b73c90bad@rock-chips.com>
+Date: Tue, 29 Dec 2026 17:39:22 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
+Subject: Re: [PATCH 3/6] drm/rockchip: dw_hdmi_qp: Keep the PHY initialized
+ while bound
 To: Alexey Charkov <alchark@flipper.net>, Vinod Koul <vkoul@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>,
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -37,22 +38,22 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
  dri-devel@lists.freedesktop.org
 References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
- <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
+ <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
 Content-Language: en-US
 From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2c128080d03a8kunm9ef8ca4967d59d
+X-HM-Tid: 0aa2c12b2ef203a8kunmc74372bd67dc56
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGRlNH1ZKSUwZQkoeHh
- pNSBpWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
- tIVUpLSEtNT01VSktLVUpCWQY+
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGh5MVkkZSh1KThkdGEofSVYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ tNT01VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=bnLFUY4p4ah1H5kmIN14ABee9Fp2xNJucLoNHY0SeC9JA1iRLdPaCRURJicx+BmBnRV9WbqHIjJ1iZXUhp/5rTD6rm+SgxsJZSzo2RhQ7xKuKIUgMZjJwq9+svzJ7iQ+txTzBnDkfGpdt3c4j6w7ZOkapSy9h10nwyVPjjNIo7c=;
+ b=WkY41wsTLR6JsplPYmBC6O3NfQ8J9jbeQh5WUVX+0JZUnvy9zfskpA9ra+jftLVL+a6Ir9h7tCU3U+9vZBL1KQPzqV9AuWK3yYVKAMkvRn6gwbSpZIvhMZ+TZ9O2M/78ql72aY/TWsKq6m/kFkb2aKXiIZrd7bcjHPcM7uLkRRQ=;
  c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=cF5ltIdq+wmhVisAmOp6Gdk2PHr1nda2V9EwC0ilayA=;
+ bh=RMeNx/Y1z9WJsNEBiU23MInL6AagMLyb3thB5t1Mu78=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -76,138 +77,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi Alexey,
 
 On 12/24/2026 9:06 PM, Alexey Charkov wrote:
-> The PHY supplies have so far only stayed on because boards mark them as
-> always-on or boot-on, or because the regulator driver failed to report
-> them as enabled. Once a supply rail is reported correctly and nothing
-> holds it, the unused regulator cleanup switches it off, even while the
-> PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
-> under an active HDMI link: the display loses its signal for good, and
-> the system locks up once the display gets switched off.
+> The controller depends on the supplies of its PHY for more than driving
+> the link: with the PHY's 0.75V rail off, EDID reads over the controller's
+> DDC fail, and its register accesses lock up the system, even while the
+> PHY itself is powered off. That is the case on hotplug, on CEC traffic
+> and right after a display gets disabled, as the PHY only gets powered
+> while a display is enabled.
 > 
-> Get the supplies at probe, and keep them enabled while the PHY is in
-> use, i.e. runtime resumed along with its clocks. Besides the PHY core,
-> the clock framework resumes the PHY around its callbacks, so this also
-> covers the PLL being used as a clock regardless of the PHY ops,
-> including rate changes on an unprepared clock.
+> Initialize the PHY for as long as the controller is bound, which keeps
+> the PHY supplies enabled without powering the PHY itself. Keeping the
+> 0.75V rail on with HDMI idle costs about 4mW, as measured on an RK3576
+> board with a power monitor on this rail.
 > 
-> Additionally keep the supplies enabled while the PHY is initialized, for
-> consumers which depend on them even while the PHY sits idle, such as the
-> HDMI controller, without keeping the PHY clocks running for them.
+> Release the PHY through devres rather than in unbind, so that its
+> supplies outlast the controller's interrupts, whose handlers access the
+> controller registers.
 > 
 > Signed-off-by: Alexey Charkov <alchark@flipper.net>
 > ---
->   drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++++++++++++++-
->   1 file changed, 46 insertions(+), 1 deletion(-)
+>   drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 21 +++++++++++++++++++++
+>   1 file changed, 21 insertions(+)
 > 
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> index 515646f9cb64..dbfa7e8e53c9 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> @@ -20,6 +20,7 @@
->   #include <linux/pm_runtime.h>
->   #include <linux/rational.h>
->   #include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
->   #include <linux/reset.h>
->   
->   #define GRF_HDPTX_CON0			0x00
-> @@ -418,6 +419,7 @@ struct rk_hdptx_phy {
->   	struct clk_bulk_data *clks;
->   	int nr_clks;
->   	struct reset_control_bulk_data rsts[RST_MAX];
-> +	struct regulator_bulk_data *supplies;
->   
->   	/* clk provider */
->   	struct clk_hw hw;
-> @@ -430,6 +432,11 @@ struct rk_hdptx_phy {
->   	unsigned int lanes;
+> diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> index 8ce991a5275c..033072b20438 100644
+> --- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> @@ -605,6 +605,13 @@ static const struct of_device_id dw_hdmi_qp_rockchip_dt_ids[] = {
 >   };
+>   MODULE_DEVICE_TABLE(of, dw_hdmi_qp_rockchip_dt_ids);
 >   
-> +static const struct regulator_bulk_data rk_hdptx_phy_supplies[] = {
-> +	{ .supply = "avdd-0v75" },
-> +	{ .supply = "vddio-1v8" },
-> +};
-> +
->   static const struct lcpll_config rk_hdptx_frl_lcpll_cfg[] = {
->   	/*                                |              pms             |      sdm       |      */
->   	/*         rate, lcen, pien, cken, mdiv, mdafc, pdiv, rdiv, sdiv, deno, nsig, num, sdcn, */
-> @@ -2200,7 +2207,29 @@ static int rk_hdptx_phy_validate(struct phy *phy, enum phy_mode mode,
->   	return rk_hdptx_phy_verify_dp_config(hdptx, &opts->dp);
->   }
->   
-> +/*
-> + * Consumers may depend on the PHY supplies beyond the PHY being in use, so
-> + * keep the supplies enabled while the PHY is initialized as well.
-> + */
-> +static int rk_hdptx_phy_init(struct phy *phy)
+> +static void dw_hdmi_qp_rockchip_phy_exit(void *data)
 > +{
-> +	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
+> +	struct rockchip_hdmi_qp *hdmi = data;
 > +
-> +	return regulator_bulk_enable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				     hdptx->supplies);
+> +	phy_exit(hdmi->phy);
 > +}
 > +
-> +static int rk_hdptx_phy_exit(struct phy *phy)
-> +{
-> +	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
-> +
-> +	return regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				      hdptx->supplies);
-> +}
-> +
->   static const struct phy_ops rk_hdptx_phy_ops = {
-> +	.init      = rk_hdptx_phy_init,
-> +	.exit      = rk_hdptx_phy_exit,
->   	.power_on  = rk_hdptx_phy_power_on,
->   	.power_off = rk_hdptx_phy_power_off,
->   	.set_mode = rk_hdptx_phy_set_mode,
-> @@ -2480,6 +2509,7 @@ static int rk_hdptx_phy_runtime_suspend(struct device *dev)
->   	struct rk_hdptx_phy *hdptx = dev_get_drvdata(dev);
->   
->   	clk_bulk_disable_unprepare(hdptx->nr_clks, hdptx->clks);
-> +	regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies), hdptx->supplies);
->   
->   	return 0;
->   }
-> @@ -2489,9 +2519,19 @@ static int rk_hdptx_phy_runtime_resume(struct device *dev)
->   	struct rk_hdptx_phy *hdptx = dev_get_drvdata(dev);
->   	int ret;
->   
-> +	ret = regulator_bulk_enable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				    hdptx->supplies);
-> +	if (ret) {
-> +		dev_err(hdptx->dev, "Failed to enable supplies: %d\n", ret);
-> +		return ret;
-> +	}
-> +
->   	ret = clk_bulk_prepare_enable(hdptx->nr_clks, hdptx->clks);
-> -	if (ret)
-> +	if (ret) {
->   		dev_err(hdptx->dev, "Failed to enable clocks: %d\n", ret);
-> +		regulator_bulk_disable(ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +				       hdptx->supplies);
-> +	}
->   
->   	return ret;
->   }
-> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct platform_device *pdev)
+>   static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+>   				    void *data)
+>   {
+> @@ -740,6 +747,20 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
 >   	if (ret)
->   		return dev_err_probe(dev, ret, "Failed to get resets\n");
+>   		return dev_err_probe(dev, ret, "Failed to init encoder\n");
 >   
-> +	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(rk_hdptx_phy_supplies),
-> +					    rk_hdptx_phy_supplies, &hdptx->supplies);
+> +	/*
+> +	 * The controller relies on supplies of the PHY for more than the
+> +	 * link itself: without them, its DDC and register accesses fail even
+> +	 * while the PHY is powered off. Keep the PHY initialized until the
+> +	 * interrupts requested by dw_hdmi_qp_bind() are freed.
+> +	 */
+> +	ret = phy_init(hdmi->phy);
 > +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to get supplies\n");
+> +		return dev_err_probe(dev, ret, "Failed to init phy\n");
 > +
-
-I'd prefer to enable the supplies at probe time, not in runtime ops or
-phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
-when HDMI is not enabled.
-
->   	hdptx->grf = syscon_regmap_lookup_by_phandle(dev->of_node,
->   						     "rockchip,grf");
->   	if (IS_ERR(hdptx->grf))
+> +	ret = devm_add_action_or_reset(dev, dw_hdmi_qp_rockchip_phy_exit, hdmi);
+> +	if (ret)
+> +		return ret;
+> +
+>   	hdmi->hdmi = dw_hdmi_qp_bind(pdev, encoder, &plat_data);
+>   	if (IS_ERR(hdmi->hdmi))
+>   		return dev_err_probe(dev, PTR_ERR(hdmi->hdmi),
 > 
+
+I'd nack this approach. The HDPTX PHY driver should keep its supplies
+available on its own, to support the scenario where the PHY is active as
+a VOP clock source while HDMI is disabled.
 
 Best regards,
 Damon
