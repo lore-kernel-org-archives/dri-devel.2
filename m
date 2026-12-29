@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A43A606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 13:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FAD606A330
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 13:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYQDZrZM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgOzS1ST
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECE4F10F267;
-	Tue, 29 Dec 2026 13:05:47 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F48D10F254;
- Tue, 29 Dec 2026 13:05:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9FE0110E611;
+	Tue, 29 Dec 2026 13:06:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC01810F5B2
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 13:06:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 64EB660F04;
- Tue, 29 Dec 2026 13:05:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015B71F000D9;
- Tue, 29 Dec 2026 13:05:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 722DA437A3;
+ Tue, 29 Dec 2026 13:06:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415CA1F000D9;
+ Tue, 29 Dec 2026 13:06:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798549541;
- bh=7oZdEL80bm8p6Q96jrJLmnv2Y2PXu3M+TmfU9SA0o4k=;
+ s=k20260515; t=1798549608;
+ bh=OJyWfQgcFcJ+QWObN7qmWqalGRs6OeJNFQLlpbtJaIY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XYQDZrZMEl+3Y5cY4oq71BxX/n41JwEjDEKBzpy5ZCcO6siuCvdAQrFazYfWOutbG
- LG0EEG5KAeq2S9T+1WKuVUj14Qky+S8zWE/+mKndlo+9IGxz2ixmiu562hOEnxnZHe
- cogmj+L/QSfVnja9h553eOEEH6dzTrFrY4gZGnJnPHI9oxmUEDabrmvP0480FOxDTB
- 3f0FbYZkDWrNNUk0YHwQ22ocvEQfXK5ASdGip94iytkhX5jlcN7zWiGooYGYbefROT
- /j3Zb/Bq4i5gkk2/raA3ncLlysx45T2SU7gKub8iX//qL0E9ziBS1m2tHyoiK/eqKS
- qrDGSHsyom3vA==
-Message-ID: <sashiko-outbox-291560@kernel.org>
+ b=LgOzS1ST6YaxG+nbUtQ3E82OF4aq9UnpinWLNdx6SUVgVPis/zoKVfQwzQTMqv+Tx
+ /P1BymQnVqaZYZQQXvqLM4KYQ5H1Zd517yy39JoD47DX6hqb+OVMSBdC1n9lTAhbD/
+ Fz8UHluYO1hy0vCKMrCa1YvCR4rP++7FUfISRXiYUbQV9YhuoGfAzHXJ806YMoL5cL
+ WaGJtMUFzHLGtnpG0NjPIjwR+Ppw9HW12dbvNVBjOHclZpI3JmuycGff+OA3BmZwDE
+ 2LfRr7pMF2eJXVc1Zmk+K8qIjhxcAab+x6AFTxi56bj8a/0DlPLOBZg4pLr8Syr/cD
+ PdDX9jPWgT57w==
+Message-ID: <sashiko-outbox-291565@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/radeon: check VCE image size in create and encode
- commands
+Subject: Re: [PATCH] fbcon: do not grow the text grid beyond the active
+ video mode
 To: "Shahak Morag" <smorag@akamai.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-p-10-v1-1-7e1cc1ebd3e6@akamai.com>
-References: <20261229-p-10-v1-1-7e1cc1ebd3e6@akamai.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-p-25-v1-1-9be547153b10@akamai.com>
+References: <20261229-p-25-v1-1-9be547153b10@akamai.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:05:40 +0000
+Date: Tue, 29 Dec 2026 13:06:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,115 +54,94 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/radeon: out-of-bounds IB reads in radeon_vce_cs_parse()
-- [Medium] drm/radeon: chroma size truncation in radeon_vce_cs_parse()
-- [Low] drm/radeon: 32-bit overflow in height * 8 error log in
-  radeon_vce_cs_parse()
+- [High] fbcon: VT_RESIZE and VT_RESIZEX fail to grow mode when
+  fg_console > 0
+- [High] fbcon: fbcon_resize() uses foreground par->rotate instead of
+  console rotation
+- [Medium] fbcon: fbcon_resize() returns -EINVAL after fb_set_var()
+  commits clamped mode
 --
 
-commit d94e9641f19de9bf1545297c63ca3418fd142637
+commit 6de77f3c2d13bad84bd8f73f815bd68401e124c5
 Author: Shahak Morag <smorag@akamai.com>
 
-drm/radeon: check VCE image size in create and encode commands
+fbcon: do not grow the text grid beyond the active video mode
 
-This commit bounds-checks the image dimensions in VCE create and encode
-commands in radeon_vce_cs_parse() and checks encode input surface
-relocations against the encode command's own pitch and height.
+This commit adds a bounds check in fbcon_resize() after the optional
+fb_set_var() call so that a console resize is rejected with -EINVAL if
+the requested grid does not fit in the active video mode.
 
-> diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon=
-/radeon_vce.c
-> index ed631c0e5e280..ea956320003da 100644
-> --- a/drivers/gpu/drm/radeon/radeon_vce.c
-> +++ b/drivers/gpu/drm/radeon/radeon_vce.c
-
-[ ... ]
-
-> @@ -599,9 +600,19 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
->  				goto out;
->  			}
-> =20
-> -			*size =3D radeon_get_ib_value(p, p->idx + 8) *
-> -				radeon_get_ib_value(p, p->idx + 10) *
-> -				8 * 3 / 2;
-> +			luma_pitch =3D radeon_get_ib_value(p, p->idx + 8);
-> +			chroma_pitch =3D radeon_get_ib_value(p, p->idx + 9);
-> +			height =3D radeon_get_ib_value(p, p->idx + 10); /* encRefYHeightInQw =
-*/
-> +
-> +			if (luma_pitch =3D=3D 0 || chroma_pitch =3D=3D 0 || height =3D=3D 0 ||
-> +			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304 / 8) {
-> +				DRM_ERROR("invalid VCE ref image size: (%u %u)x%u\n",
-> +					  luma_pitch, chroma_pitch, height * 8);
-
-[Severity: Low]
-Can height * 8 overflow 32-bit unsigned arithmetic in this error log?
-When userspace passes a height of 0x20000000 or larger, height * 8 wraps
-and prints a misleading height such as x0.  Casting to (u64)height * 8
-with %llu or logging height in quadwords would avoid the wrap.
-
-[ ... ]
-
-> @@ -613,13 +624,25 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
->  			break;
-> =20
->  		case 0x03000001: // encode
-> +			height =3D radeon_get_ib_value(p, p->idx + 13);
-> +			luma_pitch =3D radeon_get_ib_value(p, p->idx + 14);
-> +			chroma_pitch =3D radeon_get_ib_value(p, p->idx + 15);
+> diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/=
+fbcon.c
+> index 2cc199343b84b..1597394af5c8a 100644
+> --- a/drivers/video/fbdev/core/fbcon.c
+> +++ b/drivers/video/fbdev/core/fbcon.c
+> @@ -2157,6 +2157,15 @@ static int fbcon_resize(struct vc_data *vc, unsign=
+ed int width,
+>  				FB_ACTIVATE_FORCE;
+>  			fb_set_var(info, &var);
+>  		}
+> +		/*
+> +		 * The mode is only changed for a visible text console, and
+> +		 * fb_set_var() may fail. Never let the text grid outgrow the
+> +		 * mode that is actually set: the putcs/clear/bmove helpers
+> +		 * (in particular the rotated ones) do not clip to it.
+> +		 */
+> +		if (virt_w > info->var.xres / virt_fw ||
+> +		    virt_h > info->var.yres / virt_fh)
+> +			return -EINVAL;
+>  		var_to_display(p, &info->var, info);
+>  		par->var =3D info->var;
+>  	}
 
 [Severity: High]
-Could these reads go past the end of the IB when userspace submits a short
-encode command?
+Does this regress VT_RESIZE and VT_RESIZEX when growing the video mode
+from any console other than tty1?
 
-The loop in radeon_vce_cs_parse() only checks p->idx < p->chunk_ib->length_=
-dw
-and len >=3D 8, not that the IB or command length covers the offsets read.
-These new reads extend the unchecked offsets to p->idx + 15 here and
-p->idx + 9 in the create command above.
+Both vt_ioctl() and vt_resizex() loop over vc_cons[] from index 0 and
+abort on the first error from __vc_resize().  When fg_console > 0,
+fbcon_resize() runs on hidden vc_cons[0].d first, skips fb_set_var(),
+and returns -EINVAL before the loop reaches fg_console to switch modes.
 
-Since radeon_ib_get() suballocates the exact IB size from the vmap-mapped
-rdev->ring_tmp_bo pool, an unprivileged user submitting a 13 to 15 dword
-encode IB can read adjacent suballocations or fault on the unmapped guard
-page at the end of ring_tmp_bo while holding rdev->exclusive_lock.
+[Severity: High]
+Should virt_w, virt_h, virt_fw, and virt_fh use
+fbcon_display_rotation(info, p) instead of the foreground console's
+par->rotate?
 
-> +
-> +			if (luma_pitch =3D=3D 0 || chroma_pitch =3D=3D 0 || height =3D=3D 0 ||
-> +			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304) {
-> +				DRM_ERROR("invalid VCE image size: (%u %u)x%u\n",
-> +					  luma_pitch, chroma_pitch, height);
-> +				r =3D -EINVAL;
-> +				goto out;
-> +			}
-> +
->  			r =3D radeon_vce_cs_reloc(p, p->idx + 10, p->idx + 9,
-> -						*size);
-> +						luma_pitch * height);
->  			if (r)
->  				goto out;
-> =20
->  			r =3D radeon_vce_cs_reloc(p, p->idx + 12, p->idx + 11,
-> -						*size / 3);
-> +						chroma_pitch * height / 2);
+If an unrotated console is visible on a landscape framebuffer, resizing
+a hidden 90-degree rotated console via TIOCSWINSZ passes this check
+under par->rotate with a grid too large for its rotated axes.  Switching
+to that console then lets cw_putcs() or ccw_putcs() write out of bounds.
+
+Conversely, when the visible console is rotated and the hidden console
+is unrotated, this check now rejects valid resizes from
+fbcon_init(vc, false), which uses fbcon_display_rotation(info, p).
 
 [Severity: Medium]
-Does chroma_pitch * height / 2 under-check the chroma surface buffer for
-odd heights?
+Can this leave display hardware and info->var desynchronized from fbcon
+and vc state when a driver clamps the requested mode?
 
-The bounds check above allows odd heights, so integer division by 2
-underestimates the required NV12 chroma size by up to half a row.  With
-chroma_pitch =3D=3D 1 and height =3D=3D 1, the size truncates to 0 and
-radeon_vce_cs_reloc() accepts a 1-byte relocation range.
+Under the fbdev contract, fb_check_var() may clamp var->xres or
+var->yres downward and return 0 (for example in cyber2000fb_check_var()
+and ep93xxfb_check_var()).  fb_set_var() then commits the smaller mode
+to info->var and reprograms hardware via fb_set_par().
 
-Using chroma_pitch * DIV_ROUND_UP(height, 2) or rejecting odd heights
-would prevent the truncation.
+Returning -EINVAL here skips var_to_display(), par->var, and
+updatescrollmode() without reverting the hardware, while vc_do_resize()
+keeps the old vc_cols and vc_rows; if clamped below the previous mode,
+the retained grid can exceed the active framebuffer.
+
+Testing the mode with FB_ACTIVATE_TEST before committing with
+FB_ACTIVATE_NOW would avoid changing hardware state on a rejected
+resize.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-p-10-v1-1-=
-7e1cc1ebd3e6@akamai.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-p-25-v1-1-=
+9be547153b10@akamai.com?part=3D1
