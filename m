@@ -2,46 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4995606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7907606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqlE0YNi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDlfdvBM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C03310EA2A;
-	Tue, 29 Dec 2026 22:10:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1DB4910EA4A;
+	Tue, 29 Dec 2026 22:13:36 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7046F10EA2A
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:09:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D677B10EA4A
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:13:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8B021605EB;
- Tue, 29 Dec 2026 22:09:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145E81F000DA;
- Tue, 29 Dec 2026 22:09:57 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 22A8460114;
+ Tue, 29 Dec 2026 22:13:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC18D1F000D9;
+ Tue, 29 Dec 2026 22:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798582197;
- bh=npLFcUbGgYcGVylLU+RdRFD8g9gYXrOwRNLqS+vWTRs=;
+ s=k20260515; t=1798582408;
+ bh=ZxX6p/Nzz+NSehDsdjLZPWxKGOc4YMNDv7tjWBPJ9Mc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=GqlE0YNi8jnVzj765VLB+csre2DlBZzryp8pZJEDixcXxWybQB6uKgFmM7F+VFc1N
- S2TbiS5ly2dDr28Zzgs0lfBiDZa5yM7ihTG7XRcKUUsSpr4sDRAMUsgZv5QCPpuGtF
- PJgFN44LMzcvfI0Dh6Yrp6sXCIsmTvMk4eOc+4sQ5mN8zroVCQdutfbp4xUyTXF9/i
- Lc1wkhBesRZLMauvf0bLQQRQgTld79EjHNnomKX4d8ZES5290KTKIBqIKB1ddZfcbP
- v1LMcafRAmIk4drQ7Yx+FoCjScDcz4mzVZEVmatM6VEnYGQFmKGPrdexkqm5Y7PjmV
- TX8hWgPIyEotA==
-Message-ID: <sashiko-outbox-292122@kernel.org>
+ b=hDlfdvBM5T98eommpvFPqyKqFkMTSNO7HjdsNWMtaZkLlrdy+lrlXKSSj9Aw/ZwlE
+ ZDF0SFJKnEjAzTEHq+u7O9DG0Km6DDJ/uEQne5JcawIfTrDooV2JCTwQwMdxnmA8+J
+ C+39D521VZx8jD3AYBvQLubrCFUu5RExIvJxzoMiYeM1Ms89amNDIAJfVTQF+3PNow
+ MYhikZMSfbaOgBHDI31F84ANywyweSeFttDuXJELpZ6P+3w8/pxdUWwDRr1RyQ1nJs
+ qpR0gBmiZgiKHg2OeP6otebJyt+hRPiAoti83q6vhi7IU9BFHCjEIxQh+MDc3Wubh9
+ t4FipORGPB9iQ==
+Message-ID: <sashiko-outbox-292129@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/4] drm/virtio: fail ioctls with -ENODEV after a
- failed resume
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229215320.3412961-5-wahidzk0091@gmail.com>
-References: <20261229215320.3412961-1-wahidzk0091@gmail.com>
- <20261229215320.3412961-5-wahidzk0091@gmail.com>
+Subject: Re: [PATCH v2] drm/v3d: Throttle clients with too many pending jobs
+ per queue
+To: =?utf-8?b?TWHDrXJhIENhbmFs?= <mcanal@igalia.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229220142.953011-1-mcanal@igalia.com>
+References: <20261229220142.953011-1-mcanal@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:09:56 +0000
+Date: Tue, 29 Dec 2026 22:13:28 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,115 +61,131 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/virtio: missing ctrlq.vq check in virtio_gpu_vram_mmap()
-- [Low] drm/virtio: plain ctrlq.vq checks race with virtgpu_freeze() and
-  restore
+- [Low] drm/v3d: v3d_job_free() can prematurely clear throttled without
+  lock recheck
+- [Low] drm/v3d: v3d_submit_add_job() TOCTOU and wakeup race bypass
+  pending job limit
 --
 
-commit 62365646ed6438061a56749e1e5c07e9eb1e6271
-Author: Wahid Khan <wahidzk0091@gmail.com>
+commit ba046667f24dd911667787de73c0b2129c170a8d
+Author: Ma=C3=ADra Canal <mcanal@igalia.com>
 
-drm/virtio: fail ioctls with -ENODEV after a failed resume
+drm/v3d: Throttle clients with too many pending jobs per queue
 
-This commit adds checks for a missing ctrlq.vq across ioctls, GEM/PRIME
-hooks, and atomic check callbacks so that userspace requests fail with
--ENODEV after a failed resume instead of silently dropping commands.
+This commit limits each DRM fd to 256 pending jobs per queue, marking the
+queue throttled and sleeping new submissions until the pending count drains
+to 128.
 
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/v=
-irtio/virtgpu_display.c
-> index dfc3aed03b8e0..8f94ef92e376a 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_display.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_display.c
+> diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_s=
+ubmit.c
+> index e45f781a6c858..b7d485f0f67de 100644
+> --- a/drivers/gpu/drm/v3d/v3d_submit.c
+> +++ b/drivers/gpu/drm/v3d/v3d_submit.c
 
 [ ... ]
 
-> @@ -122,6 +123,15 @@ static void virtio_gpu_crtc_atomic_disable(struct dr=
-m_crtc *crtc,
->  static int virtio_gpu_crtc_atomic_check(struct drm_crtc *crtc,
->  					struct drm_atomic_commit *state)
->  {
-> +	struct virtio_gpu_device *vgdev =3D crtc->dev->dev_private;
-> +	struct drm_crtc_state *crtc_state =3D
-> +		drm_atomic_get_new_crtc_state(state, crtc);
+> @@ -144,6 +145,16 @@ v3d_job_free(struct kref *ref)
+>  	if (job->perfmon)
+>  		v3d_perfmon_put(job->perfmon);
+> =20
+> +	/*
+> +	 * Release throttled submissions once the pending jobs have drained to
+> +	 * V3D_RESUME_PENDING_JOBS.
+> +	 */
+> +	if (atomic_dec_return(&stats->pending_jobs) =3D=3D V3D_RESUME_PENDING_J=
+OBS) {
+> +		guard(spinlock)(&stats->pending_wq.lock);
+> +		stats->throttled =3D false;
+> +		wake_up_all_locked(&stats->pending_wq);
+> +	}
 > +
-> +	/* The modeset would be dropped. Turning the CRTC off has to work. */
-> +	if (!vgdev->ctrlq.vq && crtc_state->enable &&
-> +	    drm_atomic_crtc_needs_modeset(crtc_state))
-> +		return -ENODEV;
-> +
->  	return 0;
->  }
+>  	v3d_stats_put(job->client_stats);
+>  	v3d_stats_put(job->global_stats);
 
 [Severity: Low]
-Can this unlocked read of vgdev->ctrlq.vq race with virtgpu_freeze() and
-virtgpu_restore()?
+Can a delayed v3d_job_free() clear stats->throttled while pending_jobs is
+already back at V3D_MAX_PENDING_JOBS?
 
-Even with CONFIG_SUSPEND_FREEZER enabled, non-freezable system_wq work
-such as drm_client_sysrq_restore_work_fn() -> drm_client_dev_restore()
-can reach virtio_gpu_crtc_atomic_check() and
-virtio_gpu_plane_atomic_check() concurrently with queue teardown and
-recreation:
+CPU0 (v3d_job_free)               CPU1 (v3d_submit_add_job)
+atomic_dec_return() -> 128
+  (preempted)
+                                  128 submits -> pending_jobs =3D=3D 256
+                                  lock(&stats->pending_wq.lock)
+                                  stats->throttled =3D true
+                                  wait_event_interruptible_locked(...)
+lock(&stats->pending_wq.lock)
+stats->throttled =3D false
+wake_up_all_locked(...)           <-- wakes waiters at 256
+                                  !stats->throttled is true, proceeds
 
-CPU0 (suspend)                    CPU1 (system_wq)
-virtgpu_freeze()
-  drm_mode_config_helper_suspend()
-  virtio_gpu_stop_queue(&ctrlq)
-    WRITE_ONCE(ctrlq.stopped, true)
-                                  drm_client_sysrq_restore_work_fn()
-                                    drm_client_dev_restore()
-                                      ...
-                                        virtio_gpu_crtc_atomic_check()
-                                          !vgdev->ctrlq.vq  <-- data race
-  vgdev->ctrlq.vq =3D NULL
+Because atomic_dec_return() runs outside stats->pending_wq.lock and the
+locked section does not re-check stats->pending_jobs, the stale unthrottle
+breaks the drain-to-128 hysteresis and lets waiting submitters queue jobs
+past 256.
 
-The same plain store happens on restore in virtio_gpu_find_vqs() before
-virtio_gpu_start_queue() clears ctrlq.stopped, and when
-CONFIG_SUSPEND_FREEZER is disabled all twelve new ctrlq.vq checks are
-exposed.  This causes a plain-access data race on vgdev->ctrlq.vq and
-lets an atomic check accept a commit while ctrlq.stopped is already true
-so its host commands are dropped.
+Re-checking atomic_read(&stats->pending_jobs) <=3D V3D_RESUME_PENDING_JOBS
+under stats->pending_wq.lock before clearing stats->throttled avoids this.
 
-Checking READ_ONCE(vgdev->ctrlq.stopped) instead would avoid both the
-data race and the stopped-vs-vq window across these checks.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/vir=
-tio/virtgpu_ioctl.c
-> index 81e70a12b3569..11887c766b1d2 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-
-[ ... ]
-
-> @@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(stru=
-ct drm_device *dev,
->  	struct virtio_gpu_fpriv *vfpriv =3D file->driver_priv;
->  	struct drm_virtgpu_resource_create_blob *rc_blob =3D data;
+> @@ -258,12 +269,27 @@ v3d_submit_add_job(struct v3d_submit *submit, enum =
+v3d_queue queue)
+>  {
+>  	struct v3d_file_priv *v3d_priv =3D submit->file_priv->driver_priv;
+>  	struct v3d_dev *v3d =3D submit->v3d;
+> +	struct v3d_stats *stats;
+>  	struct v3d_job *job;
+>  	int ret;
 > =20
-> +	if (!vgdev->ctrlq.vq)
-> +		return -ENODEV;
+>  	if (queue >=3D V3D_MAX_QUEUES)
+>  		return ERR_PTR(-EINVAL);
+> =20
+> +	/*
+> +	 * Once the client has V3D_MAX_PENDING_JOBS unfinished jobs on this
+> +	 * queue, wait until it is drained to V3D_RESUME_PENDING_JOBS.
+> +	 */
+> +	stats =3D v3d_priv->stats[queue];
+> +	scoped_guard(spinlock, &stats->pending_wq.lock) {
+> +		if (atomic_read(&stats->pending_jobs) >=3D V3D_MAX_PENDING_JOBS)
+> +			stats->throttled =3D true;
+> +		ret =3D wait_event_interruptible_locked(stats->pending_wq,
+> +						      !stats->throttled);
+> +		if (ret)
+> +			return ERR_PTR(ret);
+> +	}
 > +
->  	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
->  			&guest_blob, &host3d_blob))
->  		return -EINVAL;
+>  	job =3D kzalloc(v3d_job_types[queue].size, GFP_KERNEL);
+>  	if (!job)
+>  		return ERR_PTR(-ENOMEM);
+> @@ -289,8 +315,9 @@ v3d_submit_add_job(struct v3d_submit *submit, enum v3=
+d_queue queue)
+> =20
+>  	kref_init(&job->refcount);
+> =20
+> -	job->client_stats =3D v3d_stats_get(v3d_priv->stats[queue]);
+> +	job->client_stats =3D v3d_stats_get(stats);
+>  	job->global_stats =3D v3d_stats_get(v3d->queue[queue].stats);
+> +	atomic_inc(&job->client_stats->pending_jobs);
+> =20
+>  	submit->jobs[submit->job_count++] =3D job;
 
-[Severity: Medium]
-Should virtio_gpu_vram_mmap() also check for missing virtqueues and
-return -ENODEV?
+[Severity: Low]
+Could concurrent threads sharing a DRM fd overshoot V3D_MAX_PENDING_JOBS
+here?
 
-For a pre-suspend deferred-mapping VRAM blob, virtio_gpu_vram_mmap()
-calls virtio_gpu_vram_map_deferred() -> virtio_gpu_vram_map(), which
-inserts vram->vram_node into vgdev->host_visible_mm and queues
-VIRTIO_GPU_CMD_RESOURCE_MAP_BLOB.  Because virtio_gpu_cmd_map() catches
-the dropped-command error, sets STATE_ERR, and returns 0, vram->vram_node
-remains allocated until object destruction and mmap() returns -EINVAL
-instead of -ENODEV.
+v3d_submit_add_job() checks stats->pending_jobs under stats->pending_wq.lock
+and drops the lock without reserving a slot, incrementing pending_jobs only
+after kzalloc(), drm_sched_job_init(), and v3d_pm_runtime_get().  Multiple
+threads arriving at 255 can all pass the check before any increments it.
 
-For a pre-suspend VRAM blob already in STATE_OK, virtio_gpu_vram_mmap()
-calls io_remap_pfn_range() on the reset device's host-visible PCI BAR
-and reports success to userspace instead of -ENODEV.
+The same applies on wakeup: wake_up_all_locked() at 128 wakes every sleeping
+thread, and wait_event_interruptible_locked() only re-checks
+!stats->throttled without re-checking pending_jobs >=3D V3D_MAX_PENDING_JOB=
+S,
+so N waiting threads can push pending_jobs to 128 + N.
+
+Reserving the pending_jobs slot under stats->pending_wq.lock, re-checking
+pending_jobs after wakeup, and rolling back the increment on later errors
+would enforce the cap across concurrent submitters.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229215320.3412=
-961-1-wahidzk0091@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229220142.9530=
+11-1-mcanal@igalia.com?part=3D1
