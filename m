@@ -2,69 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24B560A2614
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1FF606A69D
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+8t0vle
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3Ym8hvr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 93E2F10F8BD;
-	Tue, 29 Dec 2026 20:21:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1E16D10F8A0;
+	Tue, 29 Dec 2026 20:21:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 535FC10F8A0;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D191110F8AB;
  Tue, 29 Dec 2026 20:21:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3C9BF442E6;
+ by sea.source.kernel.org (Postfix) with ESMTP id B56E344684;
  Tue, 29 Dec 2026 20:21:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1798575666;
- b=I3xXt8Uq+ZEW0AvnleUqXubR8Jn3MNcEKT+qM4CYDD1wvdBtItuyAHfNbiI0yaDcWj6t
- OAcAogfxeCsTnXgIp/IMoZEIqsGVlC+VJAO7xE5cEiP2Sd2r5PN9eEpNNiSm/CajR3OUN
- 14JzZD/0xkFtVQD3MPALcrBFiodKTVxywxjGQw4rlOlZXFMfGeu0cHiOTwsq/ToOUc2PB
- eFo2AB5ufbXtCc5V1zS6whMdaPbg0GyVLMOYbWlQdWmXyYh6yS1ek07225tZiJXJf8Y4i
- QAN+HKxTl+UJqGo0GFEdQEVaKwXWkU6SzfYhRqnM6yipmY7SJh0rkxA1j7ONQtf2B3w==
+ b=fvsgFfHSTZpFnnrLtNgTR+W/Ummjz7IL3xowy3l9saMKjuLW+98Mu/nBZ2NQyW9HMcQE
+ WFyLCpSR9De8rYaooiUNZHlQlu4wb+kyh0H78UXEYqLfuTBrO+Ws+zTqiitgr+Y0t/etC
+ MF5KHPtrKZYZUFZAHqmjQbFwJqp0HQKIdXUuVmXwrj7Y+P2yu4JocETFumkyixQucDA7e
+ 9bzgVUOXwXGeaXfEfr7TnD+jS9t4zed4Nk8pq50InBTSBYHVMRJuZrcOnb/tIrrulN8MN
+ 3zBSbLkOwlLXLuzrSg35ojkVLbjMijViUGV9p3v991Vmx5/RNp3VuD5yWKR7TobM6Qw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1798575666;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=PHSZjVMYt+hTODoGn23i0CH/oPUQ8fERrM2ROMt2QxQ=;
- b=0xC2O1LN9ITyUtAuaS/PniJT7hiNvvgzVl5QYS7nNI339FgZcwrU2f1Lrb1x0NfRJxHF
- JgFjoFi+/8txkN80GH7rQECoWijgrofp6UftnpQb9yN93iX9pifzTCPwvySg1SuWBJ/BP
- 0/DBkGmdr1qLEeqoa48VfF2h4vuxpi4w4kSPMzg183qkpbqqX3G/R32wAxk8dCcTSePWt
- 4CewbxcPOlakLe1gMjRpg5hVEBZ8nCR/P1kzhcPHsHmJO7TZSt0FbJh4JWs6WA3NxvYb0
- 3Sk+Z6/d77irM+/62Cx1xyrlVERMr4Mo9TB5TnIhsuVOUmVzIctLie9ryF2DEpCYZVg==
+ bh=H5XqMe4DE8NW/45O22BuOD+Xd4KVo9it6FezUS2tzSM=;
+ b=ErhnRLT7L46PDIKVvANaloVevrsp+goUZ+Nt8BORhi6DCFxGzFCOMOYQaTtYpf+ge/3S
+ UOI5dRtq94RIkTwko6wMiD32IhZFLO18T+82GapLqKPg3KcUTBIw6q7DSj06UJIRCyzoW
+ jP/3BIy54pEA3PT4/5t61+KesvxFURwXHvcZQTGSkfVrDYxkIOIVhZek3ZbDCJ9IeOVtl
+ 8sXJk3Y9oLuUkUfOrsU6fwmL1bAbk38b3m40mXuGYXGZMGIpVJYUv+0tFeYCho4mhZYGr
+ ZP81J2OrUKcy64CivV9Hw2XTeEpaZ8iWbUvEfk7vTD12QKlWZTRxbl8ahnxAeXYy+Eg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 757051F000DD;
+ by smtp.kernel.org (Postfix) with ESMTPS id BBEEE1F000DE;
  Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1798575666;
- bh=PHSZjVMYt+hTODoGn23i0CH/oPUQ8fERrM2ROMt2QxQ=;
+ bh=H5XqMe4DE8NW/45O22BuOD+Xd4KVo9it6FezUS2tzSM=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=P+8t0vle0rxGUdQ1qK+QIbd26ktZCuGshnhK3h4o4yqddg3SlVE4X8B6bEVdAZDB/
- 6kyjCx2P0ZBHpgT2P3wt35mAke6njk8MTWFaJtIbYzLuEZ+UN3MiG7BhDA4D1sUuw0
- 6gl7yQEYG9d5y7u7qn4dJNujNUdi7hY6mOVsXpdkoDruhw1YC5LlxASGxB8hlxK9Q3
- LombMOTTehtP+O5QkC0WO90zX8Oe9Ze5Ttxt2pITyuCpgweCycizjoHgEeAj4JOyNA
- i/DNTwgKxdbMX/J0x5IsgejmBYyNGqxwMIhi4tKxLyDzxalHtNRv6OFcPFYJpDvEEh
- 3FHJt/8hoUOZQ==
+ b=m3Ym8hvrQm792607NBgeJ7Q9sUsPS7lmrkrRg1QivXw3K07qF1va2M5UkzLZAJd14
+ kBWZ4m3csaJ/Alak8iGKq4yEj37FzYPEmNEn8Kn4z5YXD2ErSNMbdNg0RG/D+tX54I
+ Uv/ER4DGOwHzPNdp3ZGZXVJtyZrbnjvqY56lrvFVwEVUPW0JCrgASijimZUOYKGK8B
+ +fOrDQL8BmXz5EG/3ePYRpebO7YzKvvWR5ZmO5i5h5vi1qrE6GW8ZZegVPiIHLE8pd
+ 7hOPu4i5vpBfrJNYMSKwAPzBB5mug4dmGm3LJQQmZQt6YCmrjavk62lTMrl2P2Wnpm
+ DjwNEjvDsNqig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id F019D5889C;
- Tue, 29 Dec 2026 20:21:04 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 3CE39588A0;
+ Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
 From: "David R. Hedges via B4 Relay"
  <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:20:12 -0600
-Subject: [PATCH v2 3/6] drm/nouveau/gsp: don't dereference a failed DP_CTRL
- reply
+Date: Tue, 29 Dec 2026 14:20:13 -0600
+Subject: [PATCH v2 4/6] drm/nouveau/kms/nv50-: don't drive outputs at 0 bpc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-fixes-v2-3-bd8c7074ad9e@thelittleman.net>
+Message-Id: <20261229-nouveau-dp-fixes-v2-4-bd8c7074ad9e@thelittleman.net>
 References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 In-Reply-To: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -77,11 +76,11 @@ Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  "David R. Hedges" <linuxdev844@thelittleman.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=2102;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=3520;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=76YjLe0j9LfmeP/bsRhAYiwgHd2u7UQHWHR0dyrZOS8=;
- b=m8Fcu/OqBkLNrddX1FqXLSj6dG/+p6S1eFLwFNcxro5NYqwZ/ImqQgx2eDrEZuTFU795jHY0m
- nyY+NFO2TyzBMQwDhqofTQbEaaI57TJo8bcKc2vGv2GTqh0/WvZ+aSB
+ bh=PRKZnnDeDSN5+8wRGRnsFHHifgTOcsiSHgH1e/zeIRU=;
+ b=jYngnOvzHdkopa0Ng3uP0tRAKwVdK1X4H8W/HHKcNczZWJ2nA9CdagIYRHsE6MNpP1xFO5/hv
+ ToqSnum408xD5liBToau66sZNItTXj8upGIDY9VnKFIaHXkvFOh9zkR
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
@@ -109,52 +108,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-Commit eb284f4b3781 ("drm/nouveau/dp: Honor GSP link training retry
-timeouts") put the NV0073_CTRL_CMD_DP_CTRL call in
-r535_dp_train_target() in a retry loop and dropped the check for the
-call failing.  The reply's err field is now read whatever
-nvkm_gsp_rm_ctrl_push() returned, but when the GSP RPC itself fails,
-a timeout for instance, the reply is NULL.
+->detect() replaces the connector's EDID on every probe, which resets
+display_info.bpc, and leaves it at 0 if the EDID doesn't give a colour
+depth or couldn't be read.  A default is only filled back in by
+nouveau_connector_detect_depth(), from ->get_modes(), so if userspace
+commits a modeset after a probe from the HPD worker and before it next
+fetches the mode list, nv50_outp_atomic_check() sets or.bpc to 0.
 
-On a GA102 with GSP-RM 570.144 this turned a display hang into an
-oops.  A modeset hit "core notifier timeout", and releasing the output
-afterwards timed out waiting for GSP:
+For DP, nouveau_dp_train() then computes a minimum link rate of 0, and
+nv50_sor_dp_watermark_sst() computes 0 symbols per line and fires
 
-  WARNING: nvkm/subdev/gsp/rm/r535/rpc.c:164 at r535_gsp_msgq_wait+0xb1/0xc0 [nouveau]
-  ...
-  BUG: kernel NULL pointer dereference, address: 0000000000000010
-  RIP: 0010:r535_dp_train_target+0x1db/0x220 [nouveau]
-  Call Trace:
-   r535_dp_release+0x73/0xe0 [nouveau]
-   nvkm_uoutp_mthd+0xaf0/0xc70 [nouveau]
-   ...
-   nvif_outp_release+0x1b/0xb0 [nouveau]
-   nv50_disp_atomic_commit_core+0x5ba/0x6b0 [nouveau]
+  WARNING: drivers/gpu/drm/nouveau/dispnv50/disp.c:1678 at nv50_sor_dp_watermark_sst.isra.0+0x2ab/0x2c0 [nouveau]
 
-0x10 is the offset of err in NV0073_CTRL_DP_CTRL_PARAMS.  Only look at
-err if the control call succeeded.
+This was seen on a GA102 right after "DDC responded, but no EDID for
+DP-3" from the HPD worker, while replugging a DP monitor.
 
-Fixes: eb284f4b3781 ("drm/nouveau/dp: Honor GSP link training retry timeouts")
+Fall back to the defaults nouveau_connector_detect_depth() starts from
+when the connector doesn't provide a value: 6 bpc for eDP and LVDS
+panels and 8 bpc for everything else.  On LVDS, 6 bpc leaves the choice
+between 18 and 24 bits to the VBIOS straps, as 0 did.  Do the same in
+nv50_msto_atomic_check(), which takes or.bpc from the MST connector the
+same way.  Calling nouveau_connector_detect_depth() from ->detect()
+instead isn't an option, as for LVDS it depends on the native mode that
+->get_modes() sets up.
+
+Fixes: ac2d9275f371 ("drm/nouveau/kms/nv50-: Store the bpc we're using in nv50_head_atom")
 Cc: stable@vger.kernel.org
 Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
 Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-index 953392504413..028f342e020b 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-@@ -1006,7 +1006,7 @@ r535_dp_train_target(struct nvkm_outp *outp, u8 target, bool mst, u8 link_nr, u8
- 			nvkm_gsp_rm_ctrl_done(&disp->rm.objcom, ctrl);
- 		} else {
- 			/* GSP didn't say to retry, or we were successful */
--			if (ctrl->err)
-+			if (ret == 0 && ctrl->err)
- 				ret = -EIO;
- 			nvkm_gsp_rm_ctrl_done(&disp->rm.objcom, ctrl);
- 			break;
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index 7634147c01ac..7d592f2b1886 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -402,6 +402,27 @@ nv50_outp_atomic_fix_depth(struct drm_encoder *encoder, struct drm_crtc_state *c
+ 	}
+ }
+ 
++/* ->detect() replaces the EDID on every probe, which leaves display_info.bpc
++ * at 0 if the EDID doesn't give a colour depth, until ->get_modes() has
++ * nouveau_connector_detect_depth() fill in a default.  Fall back to the
++ * defaults it starts from.  On LVDS, 6 bpc leaves the choice between 18 and
++ * 24 bits to the VBIOS straps.
++ */
++static u8
++nv50_outp_bpc(struct drm_connector *connector)
++{
++	if (connector->display_info.bpc)
++		return connector->display_info.bpc;
++
++	switch (connector->connector_type) {
++	case DRM_MODE_CONNECTOR_eDP:
++	case DRM_MODE_CONNECTOR_LVDS:
++		return 6;
++	default:
++		return 8;
++	}
++}
++
+ static int
+ nv50_outp_atomic_check(struct drm_encoder *encoder,
+ 		       struct drm_crtc_state *crtc_state,
+@@ -418,7 +439,7 @@ nv50_outp_atomic_check(struct drm_encoder *encoder,
+ 		return ret;
+ 
+ 	if (crtc_state->mode_changed || crtc_state->connectors_changed)
+-		asyh->or.bpc = connector->display_info.bpc;
++		asyh->or.bpc = nv50_outp_bpc(connector);
+ 
+ 	/* We might have to reduce the bpc */
+ 	nv50_outp_atomic_fix_depth(encoder, crtc_state);
+@@ -988,7 +1009,7 @@ nv50_msto_atomic_check(struct drm_encoder *encoder,
+ 	if (!state->duplicated) {
+ 		const int clock = crtc_state->adjusted_mode.clock;
+ 
+-		asyh->or.bpc = connector->display_info.bpc;
++		asyh->or.bpc = nv50_outp_bpc(connector);
+ 		asyh->dp.pbn = drm_dp_calc_pbn_mode(clock, asyh->or.bpc * 3 << 4);
+ 	}
+ 
 
 -- 
 2.55.0
