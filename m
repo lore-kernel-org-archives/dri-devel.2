@@ -2,86 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B17F606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:18:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/EkP6Kw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43269606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:20:12 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 84C1110EBBC;
-	Tue, 29 Dec 2026 10:18:45 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3A4FC10EBBC
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 10:18:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B433941477;
- Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798539518;
- b=HXrOQ2SN9Zv5WAJAPOX2bCBu1y6EU+6aSvZJ/kiw6TvNxpVVvzOlenZa29Jkrop6sU+4
- 1ASzaUNOOQPAvNKxU9JonG4mlOlQPwFtEE31eXVJDB/2w49+pv4Z54rJ2kxcImdsAGuef
- oTHKQ+Wkvjm5Ep9sKA4tNK/KUvBZvE6YuP+hwXIH7UX4tJR8X85YKFJwp4wcdAVW6z/I1
- Is5OsXHlotxxqY/tjjAg7YG6Ne9PUoWyZLL2Y91EPjnz141H+tqKJn27Kl+Rl5/qK7T6E
- Hm0N7+tVzIbe54jPpwu31AYYgXAm643mZeFCbwmvmwNAyeVIC6AMdr3nVu6p8yhb+1Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798539518;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
- b=G8oTQUkWNYEctlFkehosngb1cj7Yr1Hh/vrsMEvXQpX1IvPIXjMJSYaEc9662Nx6IhE9
- Y4SwzZFcuWdBoWRVXExF90KDDwM46l7psA0UU84mK8UnO6PFSV0LURCFpuZAHxX5dnWjd
- QzO5vC/Jqaz6UgfN7jPshTLoM7WSYvyzlg0m9T0EUxt6hlavE1ReSCXw8NMOYU+QF1+10
- drecqt4gTAfKoeiav2D30Vqdj5aBMYWctRBL5Ydk8yfyoqBqGqL//Yg1LkFTKfXgfge0z
- jUE+LOsnqOsOQYRZgq+9oaSUW1qL/+rNdHDpRhDyFnB3d5iu+KsleIuyt1BYEWW2FOg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 284D61F000D9;
- Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798539518;
- bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=a/EkP6KwfaMw5NBYKTauO8+tusyJWEbXIM3RC3wD7xDtzD0/M7yCMAwGG2dFgn/FI
- VroLjkmVmYwxy/1K69jf1iMO0giAI8K56MzTeiUGI71mt7r63uTO7tLLpbEb/RP5P5
- eoTEV+36e2z+yFi134MqcY++VBrITOajOW65DLEaFviUCq7yz1d5x1N82KPJmwOYk+
- Mqz0iGWox45JyheALYUV7W2o9F232ig9wGrhC4q1bVVgvoPwOcBTVo/CASHsIc0b1+
- OzjTeDYUyHh6nqKCzxSUWORIP3WbBC8G/ai6EB8vGfgGipvKApQrObL2MfmJzHDtsr
- 9CxBjpthxBRAQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 7C19F585F6;
- Tue, 29 Dec 2026 10:18:37 +0000 (UTC)
-From: Yash Dodia via B4 Relay <devnull+yashdodia.work.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 15:48:30 +0530
-Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5838910ED7C;
+	Tue, 29 Dec 2026 10:20:11 +0000 (UTC)
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AFA2110EB85
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 02:39:55 +0000 (UTC)
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 28 Dec
+ 2026 18:39:34 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <khilman@baylibre.com>, <jbrunet@baylibre.com>,
+ <martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+ <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+Date: Tue, 29 Dec 2026 02:39:21 +0000
+Message-ID: <20261229023921.3722146-1-cheng.li@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179846259035.103090.4654263661909754400.b4-reply@b4>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+ <179846259035.103090.4654263661909754400.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPaIM2sC/yXMsQoCMQyA4Vc5MhuwFZRz9lYHHcWhvaY1IlGaK
- MJx727V8f+HbwKlyqSw7Sao9GLlu7Rwiw7GS5BCyKk1+KVfO+97VAuFpWCOlg1Z2FBJjIVu6Fx
- OIaxy7DcJmvColPn9009wGI7Dfgfn/9dnvNJoXxrm+QNKTEI2hwAAAA==
-X-Change-ID: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
-To: andy@kernel.org, gregkh@linuxfoundation.org
-Cc: linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
- dri-devel@lists.freedesktop.org, Yash Dodia <yashdodia.work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798539516; l=1800;
- i=yashdodia.work@gmail.com; s=20261229; h=from:subject:message-id;
- bh=jQ2UazSh5o+xxVaUX/vgYJFyvter1cXJN5o9zg7+C/0=;
- b=/6v1WyJGoZLzCFSXj/dpqSHTKwM33cLhhbKIcUVQFz/a39GjpGAmQwlGJeRK7HAovyXTp5pkI
- TgHer9OH2GaAO8VJEcflO+GcBK0DKxs/QIYkkNkrv60iozD6GzDQPfd
-X-Developer-Key: i=yashdodia.work@gmail.com; a=ed25519;
- pk=vnRHepKlVkbf85YE5Ezl7sOt3v1G+La7pLheK41pop8=
-X-Endpoint-Received: by B4 Relay for yashdodia.work@gmail.com/20261229 with
- auth_id=2037
-X-Original-From: Yash Dodia <yashdodia.work@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
+X-Mailman-Approved-At: Tue, 29 Dec 2026 10:20:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,64 +51,26 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: yashdodia.work@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Yash Dodia <yashdodia.work@gmail.com>
+Hello Krzysztof,
 
-fbtft_init_display_from_property() allocates count + 1 elements so
-that the pre-increment reads at the end of the init sequence stay in
-bounds. Only count elements are filled from the device property, so
-the extra sentinel element is uninitialized when it is read into val
-after the last command or delay entry.
+Thanks for the review. I have addressed all of the comments in v3:
 
-Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
-zero, which is neither a command nor a delay marker, and the loops
-terminate on the index check without consuming uninitialized memory.
+- dropped the $nodename property from the CVBS DAC binding
+- removed the parent syscon compatible snippets from the description
+- removed the generic fallback compatible; only SoC-specific compatibles
+  are used now (DTS files updated accordingly)
+- reduced the binding examples to one
+- added the video-dac child node to the amlogic,meson-gx-hhi-sysctrl example
 
-Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
-
-Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
-Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
----
-Resend with no code change. Previous mail was mangled by Gmail.
-Sending via b4 relay as Andy suggested.
-
-To: Andy Shevchenko <andy@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-staging@lists.linux.dev
-Cc: linux-fbdev@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
----
- drivers/staging/fbtft/fbtft-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-core.c
-index c69ba12d4..d0281168f 100644
---- a/drivers/staging/fbtft/fbtft-core.c
-+++ b/drivers/staging/fbtft/fbtft-core.c
-@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtft_par *par)
- 	if (count == 0)
- 		return -EINVAL;
- 
--	values = kmalloc_objs(*values, count + 1);
-+	values = kzalloc_objs(*values, count + 1);
- 	if (!values)
- 		return -ENOMEM;
- 
-
----
-base-commit: 56a798102047d888d67c291556c659daff140593
-change-id: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
+I also ran dt_binding_check and CHECK_DTBS=y on the affected DTBs this time;
+sorry for not having done that before sending v2.
 
 Best regards,
---  
-Yash Dodia <yashdodia.work@gmail.com>
-
-
+Cheng Li
