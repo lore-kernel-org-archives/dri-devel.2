@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC42606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6E9606A335
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:06:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WC9w2DCY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/ePBxGz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 576AF10F39C;
-	Tue, 29 Dec 2026 22:02:00 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E38B610F39C
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:01:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:From:Reply-To;
- bh=9hGgRN0ZPM08ZXibfl6w62zRQ6yKiBkxpvG47kyFDyY=; t=1798581713; x=2113941713; 
- b=WC9w2DCYayYGPF8fxwisyUSL4b3SEERzh+hh/UNh4EM65Uz8NBJ/uuYO9ZdeQ4h8qidv4KLojtk
- T99qY9esKjR32hj2rGlGaLTCaciD4ga0JqmI5R0M3o0Sypp0VYNsUH+bDyww/qqmJv7+4KgegBagy
- yMoohzbbBiT6kgHMn7ZMnTQJuOWZWMqWyIJRjQMtyqykib71u+iq9O/Yb0NVPZxvMA6yWGG9SgPD3
- C0ePVe/ZAUC2v2wfy6guTQBxgxjQks1QwHJHMx6EQH6Zp56vlqnxmiw2D6ovBZUdTBn9axyqIY4ll
- Z2A4OcUP0Mpx2HwEuMR19cRb1P34A5zUm6rw==;
-Received: from [179.105.94.163] (helo=prince)
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <mcanal@igalia.com>) id 1xifGS-0000000BAKT-0AQ0;
- Tue, 29 Dec 2026 23:01:52 +0100
-From: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-To: Iago Toral <itoral@igalia.com>,
-	Melissa Wen <mwen@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
- =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH v2] drm/v3d: Throttle clients with too many pending jobs per
- queue
-Date: Tue, 29 Dec 2026 18:59:34 -0300
-Message-ID: <20261229220142.953011-1-mcanal@igalia.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0CE1C10F44F;
+	Tue, 29 Dec 2026 22:06:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3FEC410F44F
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:06:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 5C25D605EB;
+ Tue, 29 Dec 2026 22:06:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5AE1F000DA;
+ Tue, 29 Dec 2026 22:06:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798581962;
+ bh=qrJ0Gg2VhUMRj8L8mZch1Ck2dbufNYTI3uK/7GXLN8c=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=k/ePBxGzb5lokXxfSUABZqmiPLPsV0QgRzmPNtNHtVrbaAiP3zdzj2HDuoEjZG8K1
+ 8tFTFNfZKUGxSVLw5Hvz0Qm372RBxcppmJtYTPFcbt0GK4AjBeZSFXv9YCzP/bQoSQ
+ EZIEYYRbf7yhrccYgoOyp+EKwjmg2GN9kLBSZpqBqpBYkpE5wnPRvzE1Q+SAdxgvdw
+ /ncN5avTDrSyX8StoQGwOcc84161eNZclz6TTSaj7fmAr/B9av5384EI/qNDDSx0LI
+ 1OVj1Z/wN9q9MTo2tsyyv5LUfUJKNdgF0nCOdezWj0Hh56rGMibVieoYTkWtVP6uXN
+ oFBobAWlKxnVw==
+Message-ID: <sashiko-outbox-292120@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 3/4] drm: release the suspended state when the device
+ is unregistered
+To: "Wahid Khan" <wahidzk0091@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261229215320.3412961-4-wahidzk0091@gmail.com>
+References: <20261229215320.3412961-1-wahidzk0091@gmail.com>
+ <20261229215320.3412961-4-wahidzk0091@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 22:06:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,182 +52,139 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v3d doesn't limit how many jobs a client can have pending. A client that
-never waits for the GPU, such as one rendering offscreen, can queue jobs
-much faster than the GPU runs them. Each pending job keeps its BOs busy,
-so the client keeps allocating new ones until the GPU address space,
-which every client shares, runs out. On Raspberry Pi 5, GFXBench GL Aztec
-Ruins High Offscreen queues more than 6,000 jobs, and its BO allocations
-fail with -ENOSPC, which crashes the application and the compositor.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm: spurious WARN_ON in drm_mode_config_helper_resume()
+  after unregister
+- [Medium] drm: -EINVAL in drm_mode_config_helper_resume() breaks
+  post-unplug resume
+- [Medium] drm: unmarked suspend_state store races with
+  drm_modeset_unregister_all()
+--
 
-Until commit 226666556a9b ("drm/v3d: Use drm_timeout_rel_to_jiffies()"),
-this was hidden: a zero-timeout DRM_IOCTL_V3D_WAIT_BO slept for a jiffy,
-and Mesa's BO cache polls busy BOs that way, so such a client slept 4 ms
-(at HZ=250) per poll. A zero timeout no longer sleeps, which exposes the
-issue.
+commit 741f8b62db3c32f970501b597ff495574c1db881
+Author: Wahid Khan <wahidzk0091@gmail.com>
 
-This commit throttles submissions per fd and per queue. Once a client has
-256 pending jobs on a queue, the queue is marked throttled and its
-submissions wait until the pending jobs drain to 128. Resuming at half the
-limit, rather than as soon as one job finishes, makes a throttled client
-sleep once per 128 jobs instead of before every submission, and keeps work
-queued on the GPU when it resumes.
+drm: release the suspended state when the device is unregistered
 
-The limit of 256 is mostly arbitrary, but it was chosen from the pending
-job counts seen in several applications. Most applications never reach it
-and aren't affected by this change.
+This commit releases dev->mode_config.suspend_state in
+drm_modeset_unregister_all() using xchg(), and updates
+drm_mode_config_helper_resume() to also take suspend_state with xchg()
+while suppressing the missing-state warning when the device is unplugged.
 
-Fixes: 226666556a9b ("drm/v3d: Use drm_timeout_rel_to_jiffies()")
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+> diff --git a/drivers/gpu/drm/drm_mode_config.c b/drivers/gpu/drm/drm_mode=
+_config.c
+> index 0d814424c6987..ec786ff6a9b02 100644
+> --- a/drivers/gpu/drm/drm_mode_config.c
+> +++ b/drivers/gpu/drm/drm_mode_config.c
+> @@ -72,10 +72,20 @@ int drm_modeset_register_all(struct drm_device *dev)
+> =20
+>  void drm_modeset_unregister_all(struct drm_device *dev)
+>  {
+> +	struct drm_atomic_commit *state;
+> +
+>  	drm_connector_unregister_all(dev);
+>  	drm_encoder_unregister_all(dev);
+>  	drm_crtc_unregister_all(dev);
+>  	drm_plane_unregister_all(dev);
+> +
+> +	/*
+> +	 * A device which goes away while suspended is not resumed, and the
+> +	 * saved state holds a reference on it.
+> +	 */
+> +	state =3D xchg(&dev->mode_config.suspend_state, NULL);
+> +	if (state)
+> +		drm_atomic_commit_put(state);
+>  }
 
----
+[Severity: Medium]
+Can the plain store to dev->mode_config.suspend_state in
+drm_mode_config_helper_suspend() race with this xchg()?
 
-v1 -> v2: https://lore.kernel.org/dri-devel/20261217004553.3028638-1-mcanal@igalia.com/T/
+amdgpu_pci_remove() calls drm_dev_unplug() before stopping runtime
+suspend, so amdgpu_pmops_runtime_suspend() can run concurrently with
+drm_modeset_unregister_all():
 
-- Addressed waiter starvation in v3d_submit_add_job() by introducing the
-  flag `throttled`. Waiters resume on the flag, not on the count, as the
-  first one to resume pushes the count above 128 again, so rechecking it
-  would leave the others asleep (Sashiko).
-- Dropped Iago's R-b due to the addition of the `throttled` variable.
----
- drivers/gpu/drm/v3d/v3d_drv.h    | 20 ++++++++++++++++++++
- drivers/gpu/drm/v3d/v3d_sched.c  |  1 +
- drivers/gpu/drm/v3d/v3d_submit.c | 29 ++++++++++++++++++++++++++++-
- 3 files changed, 49 insertions(+), 1 deletion(-)
+CPU0                                  CPU1
+amdgpu_pmops_runtime_suspend()        amdgpu_pci_remove()
+  drm_mode_config_helper_suspend()      drm_dev_unplug()
+    drm_atomic_helper_suspend()           drm_modeset_unregister_all()
+                                            xchg(&...suspend_state, NULL)
+    suspend_state =3D state;  <-- data race / leaked state
 
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
-index 522b43caef72..f7ff4a9fd1d4 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.h
-+++ b/drivers/gpu/drm/v3d/v3d_drv.h
-@@ -5,6 +5,7 @@
- #include <linux/mutex.h>
- #include <linux/pm_runtime.h>
- #include <linux/spinlock_types.h>
-+#include <linux/wait.h>
- #include <linux/workqueue.h>
- 
- #include <drm/drm_device.h>
-@@ -39,6 +40,14 @@ static inline char *v3d_queue_to_string(enum v3d_queue queue)
- 	return "UNKNOWN";
- }
- 
-+/*
-+ * Limits on the unfinished jobs a DRM fd can have on one queue. A client
-+ * that reaches V3D_MAX_PENDING_JOBS waits until its jobs drain to
-+ * V3D_RESUME_PENDING_JOBS.
-+ */
-+#define V3D_MAX_PENDING_JOBS    256
-+#define V3D_RESUME_PENDING_JOBS (V3D_MAX_PENDING_JOBS / 2)
-+
- struct v3d_stats {
- 	struct kref refcount;
- 
-@@ -59,6 +68,17 @@ struct v3d_stats {
- 	seqcount_t lock;
- 
- 	atomic_t reset_counter;
-+
-+	/*
-+	 * Jobs created on this queue that haven't been freed yet. For a per-fd
-+	 * instance, once this reaches V3D_MAX_PENDING_JOBS, @throttled is set
-+	 * and submissions wait on @pending_wq until the number of pending jobs
-+	 * drops to V3D_RESUME_PENDING_JOBS. @throttled is protected by
-+	 * @pending_wq.lock.
-+	 */
-+	bool throttled;
-+	atomic_t pending_jobs;
-+	wait_queue_head_t pending_wq;
- };
- 
- struct v3d_queue_state {
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index f915052c63d8..6498583aaae3 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -82,6 +82,7 @@ struct v3d_stats *v3d_stats_alloc(void)
- 
- 	kref_init(&stats->refcount);
- 	seqcount_init(&stats->lock);
-+	init_waitqueue_head(&stats->pending_wq);
- 
- 	return stats;
- }
-diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
-index 101bd2880fcb..26c2ba74309f 100644
---- a/drivers/gpu/drm/v3d/v3d_submit.c
-+++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -130,6 +130,7 @@ static void
- v3d_job_free(struct kref *ref)
- {
- 	struct v3d_job *job = container_of(ref, struct v3d_job, refcount);
-+	struct v3d_stats *stats = job->client_stats;
- 	int i;
- 
- 	if (job->bo) {
-@@ -144,6 +145,16 @@ v3d_job_free(struct kref *ref)
- 	if (job->perfmon)
- 		v3d_perfmon_put(job->perfmon);
- 
-+	/*
-+	 * Release throttled submissions once the pending jobs have drained to
-+	 * V3D_RESUME_PENDING_JOBS.
-+	 */
-+	if (atomic_dec_return(&stats->pending_jobs) == V3D_RESUME_PENDING_JOBS) {
-+		guard(spinlock)(&stats->pending_wq.lock);
-+		stats->throttled = false;
-+		wake_up_all_locked(&stats->pending_wq);
-+	}
-+
- 	v3d_stats_put(job->client_stats);
- 	v3d_stats_put(job->global_stats);
- 
-@@ -260,12 +271,27 @@ v3d_submit_add_job(struct v3d_submit *submit, enum v3d_queue queue)
- {
- 	struct v3d_file_priv *v3d_priv = submit->file_priv->driver_priv;
- 	struct v3d_dev *v3d = submit->v3d;
-+	struct v3d_stats *stats;
- 	struct v3d_job *job;
- 	int ret;
- 
- 	if (queue >= V3D_MAX_QUEUES)
- 		return ERR_PTR(-EINVAL);
- 
-+	/*
-+	 * Once the client has V3D_MAX_PENDING_JOBS unfinished jobs on this
-+	 * queue, wait until it is drained to V3D_RESUME_PENDING_JOBS.
-+	 */
-+	stats = v3d_priv->stats[queue];
-+	scoped_guard(spinlock, &stats->pending_wq.lock) {
-+		if (atomic_read(&stats->pending_jobs) >= V3D_MAX_PENDING_JOBS)
-+			stats->throttled = true;
-+		ret = wait_event_interruptible_locked(stats->pending_wq,
-+						      !stats->throttled);
-+		if (ret)
-+			return ERR_PTR(ret);
-+	}
-+
- 	job = kzalloc(v3d_job_types[queue].size, GFP_KERNEL);
- 	if (!job)
- 		return ERR_PTR(-ENOMEM);
-@@ -291,8 +317,9 @@ v3d_submit_add_job(struct v3d_submit *submit, enum v3d_queue queue)
- 
- 	kref_init(&job->refcount);
- 
--	job->client_stats = v3d_stats_get(v3d_priv->stats[queue]);
-+	job->client_stats = v3d_stats_get(stats);
- 	job->global_stats = v3d_stats_get(v3d->queue[queue].stats);
-+	atomic_inc(&job->client_stats->pending_jobs);
- 
- 	submit->jobs[submit->job_count++] = job;
- 
--- 
-2.56.1
+The unmarked assignment racing with xchg() is a data race without release
+ordering for the new state.  If xchg() runs first and sees NULL, the store
+afterwards leaves suspend_state populated and permanently leaks the
+drm_atomic_commit and its drm_device reference.
 
+> diff --git a/drivers/gpu/drm/drm_modeset_helper.c b/drivers/gpu/drm/drm_m=
+odeset_helper.c
+> index cca623eb23e53..bf28cad7ea0a9 100644
+> --- a/drivers/gpu/drm/drm_modeset_helper.c
+> +++ b/drivers/gpu/drm/drm_modeset_helper.c
+
+[ ... ]
+
+> @@ -238,18 +239,22 @@ EXPORT_SYMBOL(drm_mode_config_helper_suspend);
+>   */
+>  int drm_mode_config_helper_resume(struct drm_device *dev)
+>  {
+> +	struct drm_atomic_commit *state;
+>  	int ret;
+> =20
+>  	if (!dev)
+>  		return 0;
+> =20
+> -	if (WARN_ON(!dev->mode_config.suspend_state))
+> +	/* drm_modeset_unregister_all() takes it too, when the device goes. */
+> +	state =3D xchg(&dev->mode_config.suspend_state, NULL);
+> +	if (!state) {
+> +		WARN_ON(!drm_dev_is_unplugged(dev));
+
+[Severity: Medium]
+Will this WARN_ON() fire spuriously when suspend_state was cleared by
+drm_dev_unregister() rather than drm_dev_unplug()?
+
+drm_dev_unregister() clears dev->registered before calling
+drm_modeset_unregister_all(), without setting dev->unplugged.
+
+In component-based drivers such as rockchip, component_del() invokes
+rockchip_drm_unbind() -> drm_dev_unregister() under component_mutex
+without device_lock, so it can clear suspend_state before
+rockchip_drm_sys_resume() calls drm_mode_config_helper_resume().
+
+Checking the unregistered state (for example READ_ONCE(dev->registered)
+paired with WRITE_ONCE(dev->registered, false) ordered with xchg())
+alongside drm_dev_is_unplugged(dev) would avoid the spurious warning.
+
+>  		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Should this return -EINVAL when drm_dev_is_unplugged(dev) is true and
+drm_modeset_unregister_all() legitimately consumed suspend_state?
+
+amdgpu_pci_remove() calls drm_dev_unplug(dev) before
+pm_runtime_get_sync(dev->dev), which on a runtime-suspended device with
+amdgpu_device_has_vkms_modeset(adev) invokes amdgpu_pmops_runtime_resume()
+-> amdgpu_device_resume() -> drm_mode_config_helper_resume().
+
+This is a regression: -EINVAL makes amdgpu_device_resume() abort early
+with adev->in_suspend and adev->in_runpm still set.
+
+On AMDGPU_RUNPM_PX, amdgpu_pmops_runtime_resume() then calls
+pci_disable_device(pdev) before amdgpu_driver_unload_kms() and before a
+second unbalanced pci_disable_device(pdev) in amdgpu_pci_remove().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229215320.3412=
+961-1-wahidzk0091@gmail.com?part=3D3
