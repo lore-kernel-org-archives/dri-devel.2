@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE19606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517B8606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoO00GVd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCXwxLRu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA82110F559;
-	Tue, 29 Dec 2026 10:43:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6C5C10F556;
- Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B3D2110F55A;
+	Tue, 29 Dec 2026 10:44:11 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 64F5C10F55A;
+ Tue, 29 Dec 2026 10:44:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 69C2240661;
- Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CFF1F000D9;
- Tue, 29 Dec 2026 10:43:12 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8EA1A600DC;
+ Tue, 29 Dec 2026 10:44:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D84F1F000DA;
+ Tue, 29 Dec 2026 10:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798540992;
- bh=7o39R5FnEnpVy7Go0VjveA12BT5ZxXR593yPoF2OR+M=;
+ s=k20260515; t=1798541045;
+ bh=e8svHKEkI9NKgzmK8kWWCGkvnmeOCoXCXXqY2zgtpnc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=CoO00GVdnPaYh2KajLxtUXvh6FFuqMEOjxCt9I2nJKl6LOshwv4QyBxmzeI6nTdUR
- apSA4acPv90M+fNZoySKBNT56lTEUe5Uz8O5aHCDQGDedD8HgTbNBPE1LncvO1YvZE
- bcVHDmGYnzhUgT/94vA4jmUR7hDrsrcS2CORbRmYnmlu8o0qotZCvPWH/qCKzfDMxp
- C1l75ipTCBy5gJBe/4Ise7gK+lIQAdado2G6HI9lAe2MjNOgDi6I3lJn7h76Lxrcjw
- /Eks3rTbirTOwBXQCU/htdyvoJc0ZfyXU24kwa2mOm5bxv57VjbvZTU7OtXxXWHdwY
- ywM4gcaClK1Tg==
-Message-ID: <sashiko-outbox-291379@kernel.org>
+ b=nCXwxLRu/deV6LrcUbVnJF8jQlq4uIps3iDBLDDBsYFsht9QTvFM3y+eowVY7APCz
+ +DpY4RpcMnozrS5ByRiFzxWxAiFQa023CHiQhnbr2YXBJz0hkcy/y2MkGWUWX//LN2
+ Ft9HTSSuk3Vyo/r53NIw5zj7OAxGocFHAGfRYG0zvSLwa0tAtxqtJxXbubXBIdAtbu
+ XfewINZehNCvz7WD4tMJKQ8SwDnS7OCr4Czq0gY3YZfpsV0nWah3dx4PFIxKaHFSsE
+ jYpbBQ0sr5j6vHrykMCGl+zCrOVberuxhVjlntFIX/YjofKFIpQuLu6hrlrV9emMoZ
+ rxsgd/u+D1uZA==
+Message-ID: <sashiko-outbox-291380@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 16/19] drm/i915/audio: Program the Hblank Early count
- for the symbol TG
+Subject: Re: [PATCH v9 13/19] drm/i915/dp: Select the symbol TG Data M/N
+ matching the active PLL
 To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-16-b7226080d648@intel.com>
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-13-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v9-16-b7226080d648@intel.com>
+ <20261229-vlk-64036-dp-symbol-tg-v9-13-b7226080d648@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:43:11 +0000
+Date: Tue, 29 Dec 2026 10:44:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,181 +55,82 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/i915/display: fastboot audio enable skips symbol TG pixel
-  scaling
-- [Medium] drm/i915/audio: calc_samples_room() returning 0 disables
-  sample throttling
-- [Medium] drm/i915/audio: calc_samples_room() miscomputes room for UHBR
-  and MST
-- [Medium] drm/i915/audio: unit mismatch in
-  symbol_tg_hblank_start_count()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/dp: unlocked dp_symbol_tg M/N mutation in
+  icl_set_active_port_dpll()
 --
 
-commit f953f0bdce72d11dda803e73d0c16895c111cff7
+commit 037796463e5f3933840db94249780f698826d288
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-drm/i915/audio: Program the Hblank Early count for the symbol TG
+drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
 
-This commit programs the audio Hblank Early count, samples-per-line limit,
-and paired x1 transcoder pixel count scaling for streams using the DP
-symbol timing generator, and clears per-transcoder AUD_CONFIG_BE state on
-audio disable.  It also converts calc_samples_room() to 64-bit arithmetic.
+This commit adds intel_dp_symbol_tg_select_mn() and calls it from
+icl_set_active_port_dpll() so that the DP symbol timing generator's
+Data M/N values match whether the active port DPLL has SSC enabled.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm=
-/i915/display/intel_audio.c
-> index 32f8c5e55319f..26c4e042d8655 100644
-> --- a/drivers/gpu/drm/i915/display/intel_audio.c
-> +++ b/drivers/gpu/drm/i915/display/intel_audio.c
+> diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/=
+drm/i915/display/intel_dpll_mgr.c
+> index 2601c3b903984..eca0189843e14 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
 
 [ ... ]
 
-> @@ -502,8 +523,27 @@ static unsigned int calc_samples_room(const struct i=
-ntel_crtc_state *crtc_state)
->  	link_clk =3D crtc_state->port_clock;
->  	lanes =3D crtc_state->lane_count;
+> @@ -3314,6 +3315,9 @@ void icl_set_active_port_dpll(struct intel_crtc_sta=
+te *crtc_state,
 > =20
-> -	return ((h_total - h_active) * link_clk - 12 * pixel_clk) /
-> -		(pixel_clk * (48 / lanes + 2));
-> +	/* Do the math in 64 bit, the hblank * link_clk product can overflow 32=
- bit */
-> +	hblank_room =3D (u64)(h_total - h_active) * link_clk;
-> +	if (hblank_room <=3D 12ULL * pixel_clk)
-> +		return 0;
+>  	crtc_state->intel_dpll =3D port_dpll->pll;
+>  	crtc_state->dpll_hw_state =3D port_dpll->hw_state;
 > +
-> +	return div64_u64(hblank_room - 12ULL * pixel_clk,
-> +			 (u64)pixel_clk * (48 / lanes + 2));
-> +}
-
-[Severity: Medium]
-Does returning 0 here disable sample throttling on narrow-Hblank modes?
-
-In enable_audio_dsc_wa(), any samples_room < 3 is written directly into
-NUMBER_SAMPLES_PER_LINE(), where 0x0 means "All Samples available in
-buffer" rather than a tighter limit.
-
-Both the hblank_room <=3D 12ULL * pixel_clk guard and div64_u64()
-truncating values below 1 produce 0, leaving throttling off and risking DP
-audio underruns or corruption.  Clamping narrow-Hblank results to 1
-would keep throttling active.
-
-> +
-> +static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg =
-*tg)
-> +{
-> +	if (tg->hactive >=3D 96)
-> +		return HBLANK_START_COUNT_96;
-> +	else if (tg->hactive >=3D 64)
-> +		return HBLANK_START_COUNT_64;
-> +	else if (tg->hactive >=3D 32)
-> +		return HBLANK_START_COUNT_32;
-> +	else if (tg->hactive >=3D 16)
-> +		return HBLANK_START_COUNT_16;
-> +	else
-> +		return HBLANK_START_COUNT_8;
+> +	/* The DP symbol TG Data M/N depends on if the active PLL uses SSC */
+> +	intel_dp_symbol_tg_select_mn(crtc_state);
 >  }
-
-[Severity: Medium]
-Is there a unit mismatch between tg->hactive and the HBLANK_START_COUNT
-thresholds here?
-
-struct intel_dp_symbol_tg stores hactive in link-layer symbol cycles
-(4 symbols per cycle per LL_SYMBOLS_PER_CYCLE), while the commit message
-and intel_enable_transcoder() state that Hblank Early counts symbols
-with x1 scaling.
-
-If hardware counts individual symbols, comparing tg->hactive directly
-against 96/64/32/16 rolls the count down 4x too early for modes with 24
-to 95 cycles (such as 1280x720 DSC UHBR at 82 cycles), reducing audio
-margin and risking DP audio underruns.
-
-If hardware counts LL symbol cycles instead, the commit message and
-comment have the wrong unit, and the HBLANK_START_COUNT_8 fallback can
-exceed tg->hactive on valid narrow modes down to hdisplay =3D=3D 64.
-
-[ ... ]
-
-> @@ -524,9 +565,18 @@ static void enable_audio_dsc_wa(struct intel_encoder=
- *encoder,
->  	else if (DISPLAY_VER(display) >=3D 12)
->  		val |=3D HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
 > =20
-> -	if (crtc_state->dsc.compression_enable &&
-> -	    crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
-> -	    crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
-> +	if (crtc_state->dp_symbol_tg.enable) {
-> +		/*
-> +		 * The Hblank Early count and the Early Count Scaling (x1,
-> +		 * programmed in intel_enable_transcoder()) are a pair.
-> +		 */
-> +		val &=3D ~HBLANK_START_COUNT_MASK(cpu_transcoder);
-> +		val |=3D HBLANK_START_COUNT(cpu_transcoder,
-> +					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
-> +		set_samples_per_line =3D true;
-> +	} else if (crtc_state->dsc.compression_enable &&
-> +		   crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
-> +		   crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+>  static void icl_update_active_dpll(struct intel_atomic_state *state,
 
 [Severity: Medium]
-Does calc_samples_room() overestimate Hblank sample capacity for 128b/132b
-UHBR and DP MST streams now routed here via dp_symbol_tg.enable?
+Can intel_dp_symbol_tg_select_mn() race with concurrent readers of
+crtc->base.state->dp_symbol_tg?
 
-calc_samples_room() plugs raw port_clock (10 kbps units) into an 8b/10b
-SST formula, even though the 128b/132b symbol clock is 3.2x lower per
-intel_dp_link_symbol_clock().  This can program NUMBER_SAMPLES_PER_LINE
-to 0x0 (unlimited) when throttling is needed, risking DP audio dropouts.
+During a non-blocking Type-C modeset, intel_atomic_commit() swaps
+crtc->base.state and drops crtc->base.mutex before queuing
+intel_atomic_commit_tail().  When icl_set_active_port_dpll() runs
+unlocked, intel_dp_symbol_tg_set_mn() writes four plain 64-bit words:
 
-For DP MST streams, it also uses full physical port_clock and lane_count
-without accounting for the stream's allocated MTP time slots.  In
-addition, it reads adjusted_mode.hdisplay/htotal/clock rather than the
-crtc_* timings used by calc_hblank_early_prog().
+kworker                           CPU1
+/* after swap_state & unlock */
+intel_atomic_commit_tail()
+  ...
+  intel_ddi_pre_pll_enable()
+    ...
+    icl_set_active_port_dpll()
+      intel_dp_symbol_tg_set_mn()
+        tg->data_m[0..1] =3D ...
+                                  drm_atomic_get_crtc_state()
+                                    lock(crtc->base.mutex)
+                                    intel_crtc_duplicate_state()
+                                      kmemdup(old_crtc_state, ...)
+                                        <-- data race / torn read
+        tg->data_n[0..1] =3D ...
+                                    intel_pipe_config_compare()
+                                      reads dp_symbol_tg.data_m/n
 
-[ ... ]
+A concurrent DRM_MODE_ATOMIC_TEST_ONLY or fastset ioctl runs
+intel_crtc_duplicate_state() and intel_pipe_config_compare() before
+hw_done, so it can read a torn mix of SSC-enabled and SSC-disabled
+halves, causing spurious fastset mismatches or failed test-only checks.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
-rm/i915/display/intel_display.c
-> index cc0573c72b2fb..35f29d1b3aa2b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -521,9 +521,18 @@ void intel_enable_transcoder(const struct intel_crtc=
-_state *new_crtc_state)
->  		return;
->  	}
-> =20
-> -	/* Wa_1409098942:adlp+ */
-> -	if (DISPLAY_VER(display) >=3D 13 &&
-> -	    new_crtc_state->dsc.compression_enable) {
-> +	/*
-> +	 * The Hblank Early count is in symbols with the DP symbol TG, no scali=
-ng.
-> +	 * The matching count is programmed by the audio code, see
-> +	 * enable_audio_dsc_wa().
-> +	 */
-> +	if (new_crtc_state->dp_symbol_tg.enable) {
-> +		val &=3D ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
-> +		val |=3D REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
-> +				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
-
-[Severity: Medium]
-Can fastboot followed by a fastset audio enable leave
-TRANSCONF_PIXEL_COUNT_SCALING_X1 unprogrammed?
-
-intel_get_transcoder_timings() inherits dp_symbol_tg.enable from
-TRANSCONF without checking TRANSCONF_PIXEL_COUNT_SCALING_MASK, and
-intel_dp_initial_fastset_check() does not force a full modeset for
-dp_symbol_tg.enable as it does for DSC.
-
-Because intel_pipe_config_compare() allows enabling has_audio via
-fastset, intel_post_plane_update() -> enable_audio_dsc_wa() can program
-AUD_CONFIG_BE for x1 scaling while intel_enable_transcoder() is skipped,
-leaving firmware scaling bits in place and risking broken DP audio.
+The later commit "drm/i915/display: Keep the symbol TG Data M/N across
+fastsets" copies these fields after hw_done for committed non-modeset
+updates, but does not prevent this unlocked post-swap data race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
-dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D16
+dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D13
