@@ -2,46 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D90E606A687
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00981606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvkW6GzX
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZKWjXBth
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F9F210E404;
-	Tue, 29 Dec 2026 21:33:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EA0710E404
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 21:33:06 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 36300601CC;
- Tue, 29 Dec 2026 21:33:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BDC1F000D9;
- Tue, 29 Dec 2026 21:33:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798579984;
- bh=OiSnXwzeroLpk1c4UMiQqEq5fmb4vvqrjs4OcI6oTmk=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=gvkW6GzX4XykEeQsOiB/Lh8sAHyvHtiCcLQqVHY4oIteZDLd1mhecfv9b0RZhkGo3
- s44k+x7F62q7PARFsZ6/MaSlNEPaRTlF9cS8vEZECN8mjgqKAjs7wOvZXWzsLh1Ppx
- B+yJZmEDtnbXk8bOGYI+S6bxplDIlLcLg5Tum9cS28HAM3ouic/+u4NHzQdzVaIq2i
- qVhSx2p6kLabLoENobViJWKp6n8tgWDetampT61IyLc9rrlEkxObFnkZrgA3riD3ek
- CSo50IgB/RGRvB2ysepx6rO6Ktshr0r88MgliamcJfLLvuScDA4C32r83brQwJbkkY
- WHnLL8vAfvyKQ==
-From: Konstantin Sinyuk <ksinyuk@kernel.org>
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Koby Elbaz <elbaz.koby@gmail.com>, Oded Gabbay <ogabbay@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/habanalabs: reject oversized VMA in
- hl_hw_block_mmap()
-In-Reply-To: <179790636614.778303.15463189621623802180@gmail.com>
-References: <20261211152921.3704854-1-wirsbf@gmail.com>
- <179790636614.778303.15463189621623802180@gmail.com>
-Date: Tue, 29 Dec 2026 23:33:00 +0200
-Message-ID: <179857998076.1500166.8182460778093451444@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 492C710EBA8;
+	Tue, 29 Dec 2026 21:39:48 +0000 (UTC)
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com
+ [165.173.182.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC56A10EC55
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 21:39:41 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1798580379; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=oK7DjKCj2B56EOKRd0U0tj5OPadRv4bIwT0LLpllWxkkNOheLUW8wl2XgKhXvGC7JtMr/AtMfEt6umrQ1FrMQqJLo09I5Rx4Mo/jKhVxXMQZr8HOBsksyFAzCwou3i7bJtUF/gEQRO+EsI5Erx/oqyh8t4l8EZNF2rtQ0hKHX1s=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1798580379;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=+2Q3fbfLQXn6c4fkanqQVh0Ln5/Cm8kzECWSVaEgrVw=; 
+ b=ZvCMafCzluyserQ5muI+/NLyiw77QvPyhfnKO/PxsJEbxwWgdsPwp5iLWjJEoz/mC8ylLtTHmCLvtygjXMqbxyGbDZcQiT3U+BiA1OnNwkKPyXC5AK+d/MdPKS6w+iQbeFCW/imQ6IICunC7RRkCYEDVun8ZKno7B5Rsi+PoZ0c=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+ dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=ZKWjXBthOXBv8NVDFBpNDJjcAin+56V0V0BWK7ZZ5hRKHv3+16K5B8tyAdkoIXl/Ci5N5PG3FQKjuYCckA2NkTCIsdQpjCmmGRT390i4Q/iX1I2U808v6SW+enFtgges4BymEUmmtWp1ITILyWeMTIdrqhv/bc0uxmwgEsUOSAA=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=+2Q3fbfLQXn6c4fkanqQVh0Ln5/Cm8kzECWSVaEgrVw=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798580376370478.5593957852509;
+ Tue, 29 Dec 2026 13:39:36 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Tue, 29 Dec 2026 14:39:27 -0700
+Subject: [PATCH v2 1/3] rust: drm: gem: add mmap() to DriverObject
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
+References: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
+In-Reply-To: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
+ Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, 
+ Daniel Almeida <daniel.almeida@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1142;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=GQZuAeZDRM181Zae/HKfVWclCajrirUcl9NoLhue9BE=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNkmGlNVVVREneUcjsql+b9scDMLvpjfXnH85OL3327fd
+ pLX95LtKGVhEONikBVTZDlrb9QjXvXeSHf+/2aYOaxMIEMYuDgFYCLTlzH8r5775eTZGwtb0vbe
+ fFFWN9nY6XH/x+SZLg+4W+e1lDjX3mFk2LmyJEqcVU+0Y+XGz8ca/q9smzvn2SsGvuqTs85K8S4
+ u4AUA
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,44 +79,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Li,
+Currently Rust DRM drivers have no GEM object mmap() hook.
 
-Thanks for the ping.
+Provide an associated function mmap() with a default implementation in the
+DriverObject trait to allow drivers to create an mmap() hook.
 
-> Gentle ping on this patch. Happy to send a v2 if any adjustments
-> are needed (including tightening the HL_MMAP_OFFSET_VALUE_MASK
-> wording in the commit message).
+Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+ rust/kernel/drm/gem/mod.rs | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I checked drm-next (d38fec6627e2). With 4K pages,
-HL_MMAP_OFFSET_VALUE_MASK leaves 33 bits, so the commit
-message is correct.
+diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
+index 00e38e10e58d..9c799482c4bf 100644
+--- a/rust/kernel/drm/gem/mod.rs
++++ b/rust/kernel/drm/gem/mod.rs
+@@ -114,6 +114,13 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
+ 
+     /// Close a handle to an existing object, associated with a File.
+     fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
++
++    /// Called before a GEM object is mapped into userspace.
++    ///
++    /// If this returns an error, the `mmap` system call fails with that error.
++    fn mmap(_obj: &DriverAllocImpl<Self>) -> Result {
++        Ok(())
++    }
+ }
+ 
+ /// Trait that represents a GEM object subtype
 
-The mask in habanalabs-next (770ad12e9ec0) leaves only
-32 bits, which explains the discrepancy.
+-- 
+2.98.0
 
-No need for a v2.
-
-Checking both values before truncating them to u32 looks
-right to me.
-
-I also exercised hl_hw_block_mmap() under QEMU with
-KASAN enabled, using a stub for the ASIC-specific
-hw_block_mmap callback. Both bounds checks behaved
-as expected.
-
-No new warnings from sparse or smatch.
-
-I haven't tested this on physical hardware, but given
-the scope of the change, I don't see that as a blocker.
-
-Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
-
-Thanks,
-Konstantin
