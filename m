@@ -2,88 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD569606A335
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AF0606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fefwvRcx
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RbIhsecX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4965110F79F;
-	Tue, 29 Dec 2026 16:18:49 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3759210F79F
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:18:25 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bd92ae9808so46162095e9.0
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:18:25 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6A2810E344;
+	Tue, 29 Dec 2026 16:18:55 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8126C10F7CB
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:18:23 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bcb9d0f8c0so45998635e9.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:18:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798561104; x=1799165904;
+ d=amarulasolutions.com; s=google; t=1798561102; x=1799165902;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=3UpdOLg2TQI4th3bBo1Ug7PRW6dGuiF+UbyOuImk87c=;
- b=fefwvRcxjIti1LVuuHICO1s9REb7+sWFzclxSjMUMIT6/+q6TP1SOk7HuFJh50Eseh
- s9NEyBG5ZjADwpRbDvkHy0HjDuZWoPoryuBozkeDiEugxwMg5+SlhhIIVy6TVAWWVFMY
- TFURX7CAmEs8sXUnzzSfUJZ25bR6fUGir2KhA=
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Yh7n6wdFgE3qbWhf26ruUowfGdJT5jhCZcbo/W4bYBQ=;
+ b=RbIhsecX7/+6LMuBvUOFstp38Dt2+eRi9vpfHm8MwMU1NJxLVE6KhgC0B0dQARb4Tm
+ 8pg3vJ/Vbi8NbA3HwYhuiJB9NQukeQ9DwqlqKi1dkHo6nKpj43eObtag9ZVzijeY48kr
+ 2CbWumijPKiTnFjj8M8Q2DON0NBDjev2vF7ow=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798561104; x=1799165904;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=3UpdOLg2TQI4th3bBo1Ug7PRW6dGuiF+UbyOuImk87c=;
- b=R5TGwKeER2F10VFBWdQSAnOy6I3lIptsbBvy9P+VshiDUOrjMXTOzNzp3utKYNzuwx
- WHAf5LxB3uy+yY/DP6Jp8IwLApn35X4+Eye2gffCiGBMAovR31CYyVLlDhSIBDFUm78p
- Sg7V1OXnAvDK+VNG1e0N4MYQbmepfHmOr35FCHJPo1hTeGRVqb2SAXq//Jf1K1v2KUIh
- 7ik8ON7J/xDr7PUBQXpFH30ntreWyw5eAN0FY9HYeiqGrnjQc7WoBxv8BDEkb16gSxpq
- QIxEO4Z0hpNbbUtgAm5T64Z8yBATGQNw27Mv0uj/3pUj8F9yoFZzVRPB23UdNuymFLL0
- wUhQ==
+ d=1e100.net; s=20260707; t=1798561102; x=1799165902;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Yh7n6wdFgE3qbWhf26ruUowfGdJT5jhCZcbo/W4bYBQ=;
+ b=Pf0MJxOm/TklE4O2RPuWMpZkkbhhDEpnto1jAWfHQNMQ5MC6Ozu+hpdIWPU5RotUeL
+ Ao1HM22j9VhbLoB4diVsCVQVPx3bjkH+yMx7nIabKM1zuG0+IDKMcgJyBr/QJrFwsEK6
+ uhj0BLfao+GbrqHqthwTG7NrgmgpezYtqHoIw4i8T0mgb8851MvFyPK+yiPrsTiHqfMO
+ 8qIvp0n2fvJKugoPW/90OCzjx5PCV2FQMUxADTXeaHdTmuHY4PL27Ig81UNYEfRFaXVc
+ F57HNtuEzdrV2nMyJfbzbUq19jLnuZKcsuI6fboyCLt0ZhgI59LGCgnNbY+s3xcEMVnZ
+ 5PcQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHwAr4eG6yRAWcACJA98vYARuwnIyVGfuDXh02HLT0MTskUpGAz5rA+svVk7nAujRlNAn4mPnC40/k=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGJgxWco4SA455AJhIXhPNeAqHPtqY8HhfpCA9k6vVn1RYBckp8
- e6skL3foaeqrtf9yIOK4hdQqFbsicEWodZz3eXGCo0/mv8nzNhCh6UBa2XShTZRhaOc=
-X-Gm-Gg: AZFdTZd7FYgL9mkLuH8WXjXbBpPdBJKI7UDP2bDvMkSX2FTwgzMIb0NLb7DWyt550rX
- TPn79xH3Ek2wZpMj+IYWojPY2gnIYrOAATLxc4ubkxU2+RrhY8fKXzbtAt+5pBkEGZP/vUu0SWj
- cHuxx+G8fiGr1k674ooszr5zYxEuA2DGc0PQ6fouSwHDacUMT4fjINduY9a2Y8t009/GbCjTa8U
- gr8oR2AgaGbaHpsCXGfGGyBTQQiapMvLelsvD44lkEBwcjHan/rwysi11D5XsIRQtl102vqThXQ
- xvlKDhOSNXBD2kUQv1iLr2LGm/fhhAbMdRrdIxW8fTSndzG2wXrO3fIWBlZcaE4MBZfYR3Dw4rI
- 7ZepoDOceIihp5cklK6iAwCn1gQUPKyeYuoGq1btbdFIym6GvwwKYvvlNemez0N5oUDNXDMTqfO
- 60/dbxO56h+pyULseDe2AT2uHpXXxOlkn0XkHq0x+GY+X09djMEswaCTOyOXY//Ic3MtqKgjlvW
- NNaDd7hBkYm4D/UCdJzKGjL2O5LbcETx289ZjKanqd2bPyF76C8bKWZdA1IJqCDAqLXJJPg4fFg
- vAHXbXzDGD4ddDnRJ5+s/QHwFve7ENd2PT57Df7zqAOO+vg4nfzTMJ250ZwAIsREBFKI16JWpfu
- zQ/O9XS973soQjn6FRpLpwR6d2yI5pYhgXW4rSAwDJAOSQpB8lLMvidcUSqSiIpbY7VhoIN1WQU
- 7lRSj8kWDUooNgpADuuf+h9pOF+vQpCQBbbRgG+LlE7bRA
-X-Received: by 2002:a05:600c:3150:b0:4bd:93dc:56cd with SMTP id
- 5b1f17b1804b1-4bdcf8cb7demr391508205e9.13.1798561103550; 
- Tue, 29 Dec 2026 08:18:23 -0800 (PST)
+ AL+hErEAHjaa5GFjZK9DX3n6ye+0R2x7E+OWh8MCFlrrzFMFhOzjOKAyhje+sBwHk3Lnbd56JdWy5gkebXI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGX0h0rN+MuzlLy9vdE3qgXEZ5WVJ/718+zoKGSEok+D76xQ8oK
+ LMUo4wdFS7P852AUAAM74Ghh+lvb5IaopNCX+m7vU1p8kAcbFqGhl+zTYJfvzhEDYDA=
+X-Gm-Gg: AZFdTZerhfJt3Ktckcw7+pfVQpUI/7Oot20u5aDLsfc32na+9IPZAHA8qL5tACSfqFL
+ UCa0MJDqbslWPamYnlaDSPkct3ac1vcKbBrHpASZfjRHsEkrxZz9Zy4yF3IyAoPSlYbL4Bm7eeh
+ GY3yxhOLrN4yuKkGR5wuEl3CdXkFtRWf04HEG9dczW2Ebxn4xDbohvCko/aTV3kJR+L1iGc+DES
+ 6acue4iTmG7ANLTDgZFPUzMseFZVMQg3LWNFKF0mAvrom8rtrUQHE5pl1q6ZY9oz/YNU42m3Fcv
+ 9jePpY25Rda4c/wUqY/MytAE59V278ogMRRgTc0ldSfNTuZdzPB1y3eWHU6lbmHGY5NpNRwcXwd
+ 9zOtUA3BdEZoyjgQa9DEzSjC172dx4Wu93t1q7Vb8iv08mFRlS6osST1RhWNO8Ht5QgG1wLpznI
+ i8Bo4pV4XQzEmGDmRK9Hws7+ij/iQjyNYbDpoR+kEF7M+egFweTwFRoRiECJSRRd6UPcQ6DlJqO
+ e87RiJW5F6Q+bbukCPPq+FQgbBjrr5HyU9ZxAWzqVTPLkklBaTbbpyscCv7JtrNb0mWiOPXtEUV
+ G7eLrpr5jroZEvz7lUNKts/sACPcuKTteDt6rjRsK4UZCavoYFHPtbaCCCpg+sl0khqVeUlmecy
+ FAGSBSQ0udf6vyFZoO/vHTPGk9y3aX5QQCPiL+76fI6KSuFecb7T5ugPZ1G/wLeeo/B7xgiwgO1
+ +ziuJJ+1ZbSSj4GIpAG9GTOQVsmBRbF7QNY0lgSTeZpg++
+X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id
+ 5b1f17b1804b1-4bdcf88f629mr368674325e9.5.1798561101905; 
+ Tue, 29 Dec 2026 08:18:21 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.22
+ 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 08:18:23 -0800 (PST)
+ Tue, 29 Dec 2026 08:18:21 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>
 Cc: michael@amarulasolutions.com, linux-amarula@amarulasolutions.com,
  =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
  simon.holesch@bshg.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Inki Dae <inki.dae@samsung.com>, Jagan Teki <jagan@amarulasolutions.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v4 6/6] drm/panel: synaptics-r63353: Support hw state
+Subject: [RFC PATCH v4 5/6] drm/bridge: samsung-dsim: Implement hw state
  readout
-Date: Tue, 29 Dec 2026 17:18:02 +0100
-Message-ID: <20261229161806.384921-7-dario.binacchi@amarulasolutions.com>
+Date: Tue, 29 Dec 2026 17:18:01 +0100
+Message-ID: <20261229161806.384921-6-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
 References: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -104,83 +107,213 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Take over a panel left enabled by the bootloader without turning it
-off. The reset line is no longer asserted at probe, since that would
-turn the panel off, but when the panel is powered on.
+Read out the state of the bridge from the hardware, so that a video
+stream left running by the bootloader is taken over without
+initializing the bridge again.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
 ---
 
-(no changes since v3)
-
-Changes in v3:
-- Rename the hook to atomic_sro_enable_resources
-- Rebase on the fix of the reset GPIO polarity
-- Request the reset GPIO deasserted at probe instead of as is
-- Drop the check of the reset line from the hook
+(no changes since v2)
 
 Changes in v2:
-- Rename the hook to sro_enable_resources
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
 
- .../gpu/drm/panel/panel-synaptics-r63353.c    | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/samsung-dsim.c | 130 +++++++++++++++++++++++---
+ 1 file changed, 117 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-synaptics-r63353.c b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-index 4992bffb923c..2f5f0355053e 100644
---- a/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-+++ b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-@@ -72,6 +72,8 @@ static int r63353_panel_power_on(struct r63353_panel *rpanel)
- 	struct device *dev = &dsi->dev;
- 	int ret;
+diff --git a/drivers/gpu/drm/bridge/samsung-dsim.c b/drivers/gpu/drm/bridge/samsung-dsim.c
+index 480e568dd2c9..9b950e2e779d 100644
+--- a/drivers/gpu/drm/bridge/samsung-dsim.c
++++ b/drivers/gpu/drm/bridge/samsung-dsim.c
+@@ -20,11 +20,15 @@
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ #include <linux/units.h>
  
-+	gpiod_set_value(rpanel->reset_gpio, 1);
-+
- 	ret = regulator_enable(rpanel->avdd);
- 	if (ret) {
- 		dev_err(dev, "Failed to enable avdd regulator (%d)\n", ret);
-@@ -188,6 +190,24 @@ static int r63353_panel_unprepare(struct drm_panel *panel)
- 	return 0;
+ #include <video/mipi_display.h>
+ 
+ #include <drm/bridge/samsung-dsim.h>
++#include <drm/drm_atomic_state_readout.h>
++#include <drm/drm_atomic_state_readout_helper.h>
++#include <drm/drm_connector.h>
+ #include <drm/drm_print.h>
+ 
+ /* returns true iff both arguments logically differs */
+@@ -1562,6 +1566,17 @@ static int samsung_dsim_transfer(struct samsung_dsim *dsi,
+ 	return xfer->result;
  }
  
-+static int r63353_panel_atomic_sro_enable_resources(struct drm_panel *panel)
++static void samsung_dsim_unmask_irqs(struct samsung_dsim *dsi)
 +{
-+	struct r63353_panel *rpanel = to_r63353_panel(panel);
++	unsigned long mask = ~(DSIM_INT_RX_DONE |
++			       DSIM_INT_SFR_FIFO_EMPTY |
++			       DSIM_INT_SFR_HDR_FIFO_EMPTY |
++			       DSIM_INT_RX_ECC_ERR |
++			       DSIM_INT_SW_RST_RELEASE);
++
++	samsung_dsim_write(dsi, DSIM_INTMSK_REG, mask);
++}
++
+ static irqreturn_t samsung_dsim_irq(int irq, void *dev_id)
+ {
+ 	struct samsung_dsim *dsi = dev_id;
+@@ -1578,12 +1593,7 @@ static irqreturn_t samsung_dsim_irq(int irq, void *dev_id)
+ 	samsung_dsim_write(dsi, DSIM_INTSRC_REG, status);
+ 
+ 	if (status & DSIM_INT_SW_RST_RELEASE) {
+-		unsigned long mask = ~(DSIM_INT_RX_DONE |
+-				       DSIM_INT_SFR_FIFO_EMPTY |
+-				       DSIM_INT_SFR_HDR_FIFO_EMPTY |
+-				       DSIM_INT_RX_ECC_ERR |
+-				       DSIM_INT_SW_RST_RELEASE);
+-		samsung_dsim_write(dsi, DSIM_INTMSK_REG, mask);
++		samsung_dsim_unmask_irqs(dsi);
+ 		complete(&dsi->completed);
+ 		return IRQ_HANDLED;
+ 	}
+@@ -1758,14 +1768,9 @@ samsung_dsim_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+ 	return input_fmts;
+ }
+ 
+-static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
+-				     struct drm_bridge_state *bridge_state,
+-				     struct drm_crtc_state *crtc_state,
+-				     struct drm_connector_state *conn_state)
++static void samsung_dsim_fixup_mode(struct samsung_dsim *dsi,
++				    struct drm_display_mode *adjusted_mode)
+ {
+-	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
+-	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+-
+ 	/*
+ 	 * The i.MX8M Mini/Nano glue logic between LCDIF and DSIM
+ 	 * inverts HS/VS/DE sync signals polarity, therefore, while
+@@ -1808,6 +1813,16 @@ static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
+ 			adjusted_mode->htotal      += remainder;
+ 		}
+ 	}
++}
++
++static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
++				     struct drm_bridge_state *bridge_state,
++				     struct drm_crtc_state *crtc_state,
++				     struct drm_connector_state *conn_state)
++{
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
++
++	samsung_dsim_fixup_mode(dsi, &crtc_state->adjusted_mode);
+ 
+ 	return 0;
+ }
+@@ -1831,6 +1846,92 @@ static int samsung_dsim_attach(struct drm_bridge *bridge,
+ 				 flags);
+ }
+ 
++static bool samsung_dsim_hw_is_running(struct samsung_dsim *dsi)
++{
++	const struct samsung_dsim_driver_data *driver_data = dsi->driver_data;
++	u32 reg;
++
++	if (!(samsung_dsim_read(dsi, DSIM_PLLCTRL_REG) & DSIM_PLL_EN))
++		return false;
++
++	if (driver_data->has_legacy_status_reg)
++		reg = samsung_dsim_read(dsi, DSIM_STATUS_REG);
++	else
++		reg = samsung_dsim_read(dsi, DSIM_LINK_STATUS_REG);
++
++	if (!(reg & BIT(driver_data->pll_stable_bit)))
++		return false;
++
++	return samsung_dsim_read(dsi, DSIM_MDRESOL_REG) & DSIM_MAIN_STAND_BY;
++}
++
++static int samsung_dsim_readout_state(struct drm_bridge *bridge,
++				      struct drm_atomic_sro_state *state,
++				      struct drm_bridge_state *bridge_state,
++				      struct drm_crtc_state *crtc_state,
++				      struct drm_connector_state *conn_state)
++{
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
++	struct drm_display_info *info = &conn_state->connector->display_info;
++	u32 format = MEDIA_BUS_FMT_FIXED;
++	bool running;
 +	int ret;
 +
-+	ret = regulator_enable(rpanel->avdd);
-+	if (ret)
++	ret = pm_runtime_resume_and_get(dsi->dev);
++	if (ret < 0)
 +		return ret;
 +
-+	ret = regulator_enable(rpanel->dvdd);
-+	if (ret) {
-+		regulator_disable(rpanel->avdd);
-+		return ret;
-+	}
++	running = samsung_dsim_hw_is_running(dsi);
++	pm_runtime_put(dsi->dev);
++
++	/* The pipeline is active but the video stream is not */
++	if (!running)
++		return -EINVAL;
++
++	/* Rebuild the bus configuration the atomic helpers negotiate */
++	if (info->num_bus_formats)
++		format = info->bus_formats[0];
++
++	bridge_state->output_bus_cfg.format = format;
++	bridge_state->output_bus_cfg.flags = info->bus_flags;
++
++	if (!samsung_dsim_pixel_output_fmt_supported(format))
++		format = MEDIA_BUS_FMT_RGB888_1X24;
++
++	bridge_state->input_bus_cfg.format = format;
++	bridge_state->input_bus_cfg.flags = info->bus_flags;
++
++	/* The mode fixups done in atomic_check can't be read back */
++	samsung_dsim_fixup_mode(dsi, &crtc_state->adjusted_mode);
 +
 +	return 0;
 +}
 +
- static const struct drm_display_mode sharp_ls068b3sx02_timing = {
- 	.clock = 63861,
- 	.hdisplay = 640,
-@@ -228,6 +248,7 @@ static const struct drm_panel_funcs r63353_panel_funcs = {
- 	.prepare = r63353_panel_prepare,
- 	.unprepare = r63353_panel_unprepare,
- 	.get_modes = r63353_panel_get_modes,
-+	.atomic_sro_enable_resources = r63353_panel_atomic_sro_enable_resources,
++static void samsung_dsim_install_state(struct drm_bridge *bridge,
++				       struct drm_bridge_state *bridge_state,
++				       struct drm_crtc_state *crtc_state,
++				       struct drm_connector_state *conn_state)
++{
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
++
++	/* No mode_set is run for a state read out from the hardware */
++	drm_mode_copy(&dsi->mode, &crtc_state->adjusted_mode);
++
++	/* Take the reference samsung_dsim_atomic_pre_enable() would have */
++	if (pm_runtime_resume_and_get(dsi->dev) < 0) {
++		dev_err(dsi->dev, "failed to enable DSI device.\n");
++		return;
++	}
++
++	samsung_dsim_write(dsi, DSIM_INTSRC_REG,
++			   samsung_dsim_read(dsi, DSIM_INTSRC_REG));
++	samsung_dsim_unmask_irqs(dsi);
++	samsung_dsim_enable_irq(dsi);
++
++	dsi->state |= DSIM_STATE_ENABLED | DSIM_STATE_INITIALIZED |
++		      DSIM_STATE_VIDOUT_AVAILABLE;
++}
++
+ static const struct drm_bridge_funcs samsung_dsim_bridge_funcs = {
+ 	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
+ 	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
+@@ -1843,6 +1944,9 @@ static const struct drm_bridge_funcs samsung_dsim_bridge_funcs = {
+ 	.atomic_post_disable		= samsung_dsim_atomic_post_disable,
+ 	.mode_set			= samsung_dsim_mode_set,
+ 	.attach				= samsung_dsim_attach,
++	.atomic_sro_readout_state	= samsung_dsim_readout_state,
++	.atomic_sro_install_state	= samsung_dsim_install_state,
++	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
  };
  
- static int r63353_panel_probe(struct mipi_dsi_device *dsi)
-@@ -261,7 +282,7 @@ static int r63353_panel_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(panel->avdd))
- 		return PTR_ERR(panel->avdd);
- 
--	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
- 	if (IS_ERR(panel->reset_gpio)) {
- 		dev_err(dev, "failed to get RESET GPIO\n");
- 		return PTR_ERR(panel->reset_gpio);
+ static irqreturn_t samsung_dsim_te_irq_handler(int irq, void *dev_id)
 -- 
 2.43.0
 
