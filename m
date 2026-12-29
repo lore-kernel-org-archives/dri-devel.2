@@ -2,100 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD26606A68D
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 00:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB3E606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 00:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=B8zXNtug
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZTbMQj4J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6358710E0F9;
-	Tue, 29 Dec 2026 00:26:43 +0000 (UTC)
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com
- [209.85.216.97])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B575610E0F9
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 00:26:37 +0000 (UTC)
-Received: by mail-pj1-f97.google.com with SMTP id
- 98e67ed59e1d1-3bbdb234b1fso2277054a91.3
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:26:37 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 28B6910EF32;
+	Tue, 29 Dec 2026 00:34:46 +0000 (UTC)
+Received: from mail-ot1-f99.google.com (mail-ot1-f99.google.com
+ [209.85.210.99])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 03F2610E462
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 00:34:39 +0000 (UTC)
+Received: by mail-ot1-f99.google.com with SMTP id
+ 46e09a7af769-8665dbe1d36so3743150a34.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:34:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798503997; x=1799108797;
+ d=1e100.net; s=20260707; t=1798504479; x=1799109279;
  h=in-reply-to:references:to:from:subject:cc:message-id:date
  :content-type:content-transfer-encoding:mime-version:dkim-signature
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=Ui5r6nfbJDr8Vvbhak1aTeKnN0E6cY8o8i2CeTSwjrg=;
- b=iJVa0rob9F/TVRbWdwWIcc1SaFXzfi0fNIw+GZ29ikJavXkQkKQZ303Vxov224qK9w
- HIB+4KCHCu1PuPSaHVza238vgi3ipnrvRxe8GJ6/Ycdi9JiszEQBS+EO5s3ZcwIQXkOH
- 6NZIdGI6eZSkowcZeEURadFdUE0SDN0nOT6dwGiY1cbFTWA9dLyXGl+sCh/U6Axl+qIH
- 723Y3Eu9wLV4IVVh5d7AwqOXZE/omSTHAlpoqWPvm5gEUm0EYrzvBSMHotsk5SaEbLAC
- bfW8nIe8oHwue2ferXliDHOl4GwAr26G5kq+hWofH7qrXnvSUyYaYgW8Zh0ULNfFXWzF
- 4vVA==
+ bh=uObl1jeKKc3b6W5tDZlNoX8WqPPXMEFj/amk6QaFDrE=;
+ b=SqynNdD/L2ujhd9NdHKldO9mInc8w0qmD/ij+JmErsKP33BcKETBRwVge7LWBrFUFQ
+ jJWLy86ZnMWfuTh1fNjg6sTxM8O6n4wq8pLss1DRD2XKfJR+T5D8yrRB+2/UGhY4XCup
+ sSL/chh2Q7ZG4yMnf0/hCDkWNskj9fY3kRfIm9AAOPon0hO0IlgkGrbBAj9xoOffcFQr
+ qEpWXR2rJB6NuVoM2RRAI9GOwr885FJU8cNaLfWJCnFc/mbb+Boh2oojhCjf7w/lbHZL
+ ZsZtq6+twcKo3zB/9h1CpivT2kmk1WMfj5DPJ9NGvSL1xIX0TzSDpNBBTw+ziIlTYjP5
+ of7g==
 X-Forwarded-Encrypted: i=1;
- AL+hErE49Q/2JSDsGReu0g4/ODmU4u32tJFy9uvuZM2vakFljIcRB0DUUrLurTb/GTxJDdd+udA+5ch6mMg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHfvxZUKOdLaSqJOdOlklXK8jP2AMMw83kDtbhkPKkQs8Sn9Z2Q
- V+VGuVzEnN/PebbTsxgyc0f5AyJwuSRUKpPXMS5/rpJ5j+bvUlgBhsJhsSx+BPwVgClmeUMQ81K
- qhy85K3ce+UXeuCuUoqMhUdrCrMVNxsQY+K4rHIKrAQX9CNM68iktQsYdAliZf1IBCJ6fYGSI28
- Lun6B77JLUw/eAfyDLhHUFelj8a7RSsK/TovVyvuM5RJbwot6DIXpnLzrpTCjcbFnAf5H+w6zkC
- Dma6UGV1zCIFdB7n83JgdJv+ehx
-X-Gm-Gg: AZFdTZezuo6H4/XdUhrtBBt891VYW+SpW7nSwGeZwZk3KdA5oSYBwxS9CeEJvoeFa/n
- Rp0iDvmaBibi5i45ko1zptBh0uxEQRp4wH9OBoznIUoiEts/fuSX8GAfFi2y5mKUp33Q/FUBXf8
- EpJEtldiZ4osEjCXKgg7gVpxJsUwtVoKWP/7n8hEIVFyh16E4CROSmTzoNSt8fsTjWp1+ktR0YS
- avWwM/Bjfh6Jilz8VUJ3nKhH1QYoyea2T8nauuIT7Dw2FUuEZjJo0gv+XG1HnpBD2FnK/qRDQFw
- E5yKQjHEOPb9vFt1vc/j7O2BOQ1cxsfKAz4sEwLEsQHr6StdHToWih6BWN1YK/ufYvKPxeJymTK
- qGzr6WQH/1BzwGPou07W/1/htGFHw/5NhAgKo9u7Y9NjvpCVY7igwbdRP9a5w64ik+PuY4/9JZz
- pEiCcVM7i/L1V+gOy6hONF0tc7D39m9v4sOnkvt7SDmfPlRjMV
-X-Received: by 2002:a17:90b:1fc7:b0:3bb:8c11:c7ad with SMTP id
- 98e67ed59e1d1-3bbbbbcb534mr16387164a91.63.1798503996892; 
- Mon, 28 Dec 2026 16:26:36 -0800 (PST)
+ AL+hErGINsiHEWJFl0j5wyFbl3iSKvazMDA44/cyY/IttIaVffYKAmDPsM4UIELvlupHgnwTdiNUMf+MwIE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHham/dPt/lm2APPBsS4eh+Z18Gy3zogwMENffpHSmDxtRPiAUI
+ sH0w1KDYjxI4p7V3log3fmKFo9Kto/n9rPNzeho6kpVfyWMz4wrtqV+kmdC4M3MaMVAknBq7YPW
+ ZKYiEdoOIFekR2CUYTjJVT8Ck+9b1LNa87/bqmxEo1QKNJm2R5dRzyqYdzgSvgX8CRbzZUJyBGA
+ +DAMe1GiLKOhfVp/DmdQ4kfUf5ofHTTuq+zou/rDJzQWB0EXv/1fSjW09L9NiEdnop7rSTPk0s7
+ ZfLZrM5b1i0taDWpMI0YbW606pK
+X-Gm-Gg: AZFdTZcFLxr8qCJl1AXcYobISKUeu9OeFCfY0B8WrNpzLILjxUAEYXHS7KQuZpObJS4
+ jsctqA+z0YyptHau9rupTtvHKx37hzqudGixN0R69Uz3aKUzo6M69+vDGbiSAjvM9MoI8jq1sG6
+ V7gV0KLMwNJih1BWzBl1AfsKQT4iEz7QfkI8B1nDYB8fbR5Tij414ru43bUWgPDKZ5gCRjt+O7g
+ YBt63kgb7g6gIUK8ankTa/7mi/V/5kDK5YpTMODJFnaygkZ/I+dbzwfYwjCgT3Php+eQL2RMSVq
+ BnbUBY9WzxRed7aPa77CjtexSDms6hTRKGEKvctzRgovFFVI05ILIirg7F8HHSBpE1TpEzm3+zV
+ flhqh2YkHIg8pwVarBBNrmQ8OgFRffqE1hbjDIkcOY3ie0pCGoQsV2+jYD0Xf2xr377OoIxFRbN
+ 6U9Q/Zo0lbJQNTzKTw4vNiIXzN/wwT/MF8Sz0qst64RaZEj1qp
+X-Received: by 2002:a05:6830:25c4:b0:862:a48e:24c5 with SMTP id
+ 46e09a7af769-86683fd95a4mr18348715a34.7.1798504479014; 
+ Mon, 28 Dec 2026 16:34:39 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
  (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
  by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3bc7a442e6asm1987273a91.4.2026.12.28.16.26.36
+ 46e09a7af769-8664d1bfea6sm1077453a34.12.2026.12.28.16.34.38
  for <dri-devel@lists.freedesktop.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Mon, 28 Dec 2026 16:26:36 -0800 (PST)
+ Mon, 28 Dec 2026 16:34:39 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-5608cd83ba6so67392431cf.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:26:36 -0800 (PST)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-9247a9ee905so95690276d6.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 16:34:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1798503996; x=1799108796;
+ d=broadcom.com; s=google; t=1798504478; x=1799109278;
  darn=lists.freedesktop.org; 
  h=in-reply-to:references:to:from:subject:cc:message-id:date
  :content-type:content-transfer-encoding:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=Ui5r6nfbJDr8Vvbhak1aTeKnN0E6cY8o8i2CeTSwjrg=;
- b=B8zXNtugSJHnI7p1MN7Ls31ZrPQ+97Z/dyzWVhEGjlvE7m/aWCKzu+g329q+rTZ0RJ
- BzCE9w/jvZfGXJ4R93ysT1ic2da9SETcNfIHt0q5u77cnPE6y9N0F3m67CVdJgSF9TDC
- JfipAbY3Ea1zP3AV4VSpCoLpldVdEaCo1/P7o=
+ bh=uObl1jeKKc3b6W5tDZlNoX8WqPPXMEFj/amk6QaFDrE=;
+ b=ZTbMQj4J9aZ8S/7yONx5/lgYmZ/voJBgbp7NBgcEzv94hAEDQ5QPvUfBWthTZHaKVx
+ CPHny7psxiq+UmE3AX9bBGIX5SFrP+IH2CubCLmtS+E27d8dJOykAp6eWeef5yeXXFMD
+ 08Hf5INAm2tcxwz95JY8PiC6jORau+jY0AB40=
 X-Forwarded-Encrypted: i=1;
- AL+hErHokDMxKA5uhTOfrBnIiao9rBrrxjPHGkpCkDYfAdRMQFy/e2oZRTfZnlVBF24lmbInbsoRYLuKpMs=@lists.freedesktop.org
-X-Received: by 2002:a05:622a:1b87:b0:560:30d5:737f with SMTP id
- d75a77b69052e-5608f48bd8amr372896801cf.53.1798503995814; 
- Mon, 28 Dec 2026 16:26:35 -0800 (PST)
-X-Received: by 2002:a05:622a:1b87:b0:560:30d5:737f with SMTP id
- d75a77b69052e-5608f48bd8amr372896651cf.53.1798503995461; 
- Mon, 28 Dec 2026 16:26:35 -0800 (PST)
+ AL+hErGhnMqSIbUIAV7geF2DgN1CaPhO+0gZjR9c7HtX1+xIbaWiV2mnD1Tspq0QlYSXtqICOqh/bi91wJc=@lists.freedesktop.org
+X-Received: by 2002:ad4:5763:0:b0:91e:b505:c2b7 with SMTP id
+ 6a1803df08f44-9249fd1fc29mr413066136d6.53.1798504478262; 
+ Mon, 28 Dec 2026 16:34:38 -0800 (PST)
+X-Received: by 2002:ad4:5763:0:b0:91e:b505:c2b7 with SMTP id
+ 6a1803df08f44-9249fd1fc29mr413065826d6.53.1798504477876; 
+ Mon, 28 Dec 2026 16:34:37 -0800 (PST)
 Received: from localhost ([192.19.50.250]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-560971e9d30sm151229811cf.16.2026.12.28.16.26.34
+ 6a1803df08f44-9249e3907aesm183526976d6.45.2026.12.28.16.34.36
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 28 Dec 2026 16:26:34 -0800 (PST)
+ Mon, 28 Dec 2026 16:34:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 16:29:02 -0800
-Message-Id: <DNWSID0MKFTO.3I2DDC58XVJ44@broadcom.com>
-Cc: <bcm-kernel-feedback-list@broadcom.com>, <linux-kernel@vger.kernel.org>,
- "Martin Minkus" <martin.minkus@gmail.com>
-Subject: Re: [PATCH 0/3] drm/vmwgfx: Don't let the device write into the
- next kernel after a kexec
+Date: Mon, 28 Dec 2026 16:37:05 -0800
+Message-Id: <DNWSOIRE35HJ.10YLITR5UP30A@broadcom.com>
+Cc: <bcm-kernel-feedback-list@broadcom.com>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/2] drm/vmwgfx: Fix disabling several legacy display
+ units at once
 From: "Maaz Mombasawala <maaz.mombasawala@broadcom.com>"
  <maaz.mombasawala@broadcom.com>
 To: "Zack Rusin" <zack.rusin@broadcom.com>, <dri-devel@lists.freedesktop.org>
 X-Mailer: aerc 0.17.0
-References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
-In-Reply-To: <20261228224747.1196706-1-zack.rusin@broadcom.com>
+References: <20261228224846.1197321-1-zack.rusin@broadcom.com>
+In-Reply-To: <20261228224846.1197321-1-zack.rusin@broadcom.com>
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -115,10 +114,7 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LGTM!
-
-Sashiko bot brings up some good points, but they can be addressed in follow=
- up patches.
+LGTM for the series.
 
 Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
 
