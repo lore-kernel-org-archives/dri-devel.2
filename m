@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83286606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999D0606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kkFvkwp3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vL3C6i+B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D62BB10F27D;
-	Tue, 29 Dec 2026 12:42:37 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 870B110F1BB
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 12:42:31 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bf379eea15so11326395e9.2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 04:42:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F31D310F2B6;
+	Tue, 29 Dec 2026 12:42:44 +0000 (UTC)
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
+ [209.85.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A1D610F2B6
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 12:42:39 +0000 (UTC)
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4a1fbd52ab6so42315475e9.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 04:42:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798548150; x=1799152950; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798548157; x=1799152957; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
- b=kkFvkwp3kEOg4Fv4g4vq+U4pcD219HAqYxOSZMLqAzjnA4QUxvKkQ4WB4+d+9rOi7P
- B0jv/DkhfxX3MVyFhYEheyH0bVO8f4TDN/RjqCMLMIXfsg/VhOmsD680h2T22hllpCmn
- oYuk2FZS3yYUMqM4fmPbOZF8/CbtYS9jiq30iBWf4re4OYDQN+jr8r37tVrInhI3ok5J
- qOQhLJl7VCkM0QccxCUdkx7BnARKk76IdF2crx5FS+MqN+oRHclbzsK5cHPobdwgHyEn
- 0nlCiAtKEHMW1jI8GMwoyeM8Jwyb1dfOcOUmIQpuQT39VE8d3Lqwfn9z+lkSIUkl38fy
- 2scw==
+ bh=XI7TKpp9UXdgPpJBJixOPdbCYt4L8PHJtBUdux4IcQQ=;
+ b=vL3C6i+BaV1DoRCwaG2mTfQe1ZiRAocFxZgQJJtEMGGmVFKICI2ZBjVka9aHBl8h1A
+ LhcBqsY/qcT5kF9259BGAUfnwEBav7VRETcnAIk8DKheoakC8rTYZeCUPeMBQqE6q+6A
+ UvM2Qmzy0BLOHwf7CsLfQkdmUWIis5YpK1/L6brj43llz9Ka8qjxu4+T+wcZ7hmyYjgR
+ lFvSoo2g/6GM82gT1e7bDTqF58mzXU6xGHj1lBznvUOv2yoykq4g6wmPrifJ23TFqBDO
+ Lm72Z0lfxSwJch469OiPZLNrWB5nBYLWFJmUYdRs3FUka9kKWK6bKlue1QHCKTzeuItb
+ Yygg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798548150; x=1799152950;
+ d=1e100.net; s=20260707; t=1798548157; x=1799152957;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
- b=Ydg8H9wOeGGN/D14QOD2t86Ks0NCik8zsY6gyuo4kXgfi4xsz6dK0rwwIMoN9c0fpO
- Jo4++B1W8CHuZw5Mc1Pua3eLv6MDU1/SmbiWXtodk+/kO8e6oBuTwS9TmYUYA+yw3L4+
- u/BYTa6x98MWPThK3zn9qi9KoY2SwgcHT/tM2n5p3BCHDXkgwP0HmC18T5mN46pc4j1M
- bJb1C8/l+msZ2kX66pdb+x7wQ35sKR8+y/2am3W0+zVEsB8hYEl2r/2ZtR4yZZkYD5/y
- 4aZe72gjnuMfTMY/9K2L6G5zoOO+KQxMKCfYhL6zyw68ZZelYcXb5Ucf8L8w5VOgJ7Co
- vP6Q==
+ bh=XI7TKpp9UXdgPpJBJixOPdbCYt4L8PHJtBUdux4IcQQ=;
+ b=aaAR8tXUgK1q2vnb5n745ak6tSYXfeicI/v9G/wl1VQC78BuOQk9UJMmauS//wDgfD
+ k3SwSvapza9geplzmu+imouwG3SIFRK5/y0bWpUw3dCEi/ATXAv8Q4D1868I4PwRICUJ
+ wJxLqDoPz1s+N/0r8kDHIefb41VSAH/GX3+gaiZxPY2RXBc+HOrNj/HUfmsDech4eip1
+ TlBlueN7FIkoaEr/U0ON7MbWd2DWaj45a4I9+x/EiI6txVZu0QSD40qO5Kysmr29LKaT
+ flrTFQrWHv28uMpMSus9M20w6+oHBJdfYUhs6myzTwLTSOicw2tK9eq0tsM/dPa+l+lN
+ +Z8w==
 X-Forwarded-Encrypted: i=1;
- AL+hErFEfLe7ZBwPV3zl77zFaPlANTt0SejXfOyuITWIik6RlOKodel1+OUYvkr95SEoCoTJVECL5rnH+dU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE0hPiWgyXCB+oVpnoV2uTKRtxUW3hH5K4l2rKx3Zle3ocLoecz
- 855doMqCFTjZA5sdLw8L952iQvCdKVCDJxqMwC/aTViXQAjR05RN8wk7
-X-Gm-Gg: AZFdTZcQA2mrmBs4XKsBxhtYI1EM4leU3ZFVkpvSVwBKoPMlfE6HdaU0C6mEIRzV3IR
- 2/xaV/xDgsKXliIJiCIdkmMqXFfUjGUGeh4M/ejKtv4mbr0DBQLjRMv77q3d6AVSBbo/YHtxMKD
- pb8M8zvSROwdDqX2vrzjY4BvNbGQKPgxI6jYQXvWoR/7Rmcnp3lednCMfK+wKNTGswfljv22s4Q
- LXG0Bj8aHzXyywj2OGacJLFuA3aM1hdONc++0+huT3HLwnaNYnJ/HRAhu5dlWatnechg+1bUvUk
- AgNAvYgX3CXO71B6sxC09fegUwKt2UKNv2EE8JAPu4mvlx2GpB+I1nJnzWDTYmYkoDcgWNkCW7O
- Rm0pYixg9WIH4rJa12krBpagOyT+PR6vrFk8RzoKmsVcWGeJmhSEOIrNDkSL6a2o70S7yap/XeD
- /n/FvAfDIBN+kN/1h2I/mASPgISwrm4RGg5vA8CpIioCpndKyYxvl6s/sQ/NntjPFEXSZsfkDdI
- scx5HFIEgR+qv5Fn4GbV/E11cFt7rDkcB7PDDR5brkUDOQTQFABvkgVX6TGK+T8Aqn2IYH9x9OF
- dred5WFG8kPRhu2equ51EjQuZrzICX0TLHqn9ven7qQkDF7922oYs+6GqI/zkqFZdyPqbzanR+O
- jWCWOIfAN5a5sq1QB+MYljhNSSaH07N3lJg==
-X-Received: by 2002:a05:600c:a00e:b0:4bc:1aec:987e with SMTP id
- 5b1f17b1804b1-4bdcf8b5779mr369496775e9.20.1798548149782; 
- Tue, 29 Dec 2026 04:42:29 -0800 (PST)
+ AL+hErE1zk3gugvdUM79iEB0XVMC7HGGB1+p3aNhFgJU7lsFJwJPilAFAWD2PuRHfQlaM7MdKkOmAVbk7Xg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF3JZiEXoBvqBLazr24YqFsWzBU+7IIz1UF12n1+YO3ZoodcN+0
+ fqhJBCMbxHma1pjvDtQ+WBhjHmB4we9C04IqWAodbrBqWdsxiYFD5K99
+X-Gm-Gg: AZFdTZeE0AA6D9JKZKQmBEtYGxip5uItLbrLc8wpc1yZtAIgrTiigk2d/siArAg9KUc
+ SLq2EQNb/xsqoce62syokbevG+m4QC1o8dG4bm0ukktEak8tJ/UFXhhHnheL/P8DnvhMpLS6xdu
+ kGnDuug7FUxMQb3/Z5YBkNWloU+gCJE9UNi+sfEvoF2RmKIx3rLTi9eYHXcaGTn2sJWNKTKBNjq
+ Azgk/kuUH8o06CK9CL4XyRlstFVeeTs9BpJ7Xh2cIh7aDEursB4QpXtihTL3PK84nekIkixToYR
+ t3i7t/hkjmwr8lQqG6tA5I3yOA38CKvnnwjcRGYTlmotGEPZw83cZOmV8F7zXEhBnKjrWNv09yk
+ BqOQlhIo4CuGmFSDlnLhtzzmhsUSXDnUnTysk/OaM/q0vpbui9ynHvzlDczFXAwTovrNDu4dSvA
+ LDebFzwRigFRgas8UPrIpKvKpjwrxQ9IOKiMu8pFJQMjiMkc20Cw7u0QM7PYn/E+xjVrpB+/MTG
+ GZxqz578zMGwIfwRoNve9Jgg50wenIISp66u/lhq6B89LMkMCrNnS0u9g4kXTX5TCyZjycoV7+k
+ IzTmYtZgBbfIJZbIdAO+ifxB9wFF3ruiFaE28y8bA2DXSkoYr37dJLhsGNN9/gr/fJ8ucVHa4d4
+ kDqFswaJFLTPXILr2ePrkwvG0DJr7RkL9qg==
+X-Received: by 2002:a05:600c:3e0e:b0:4bd:d23e:5aa3 with SMTP id
+ 5b1f17b1804b1-4bdd23e5ed3mr348574605e9.15.1798548157471; 
+ Tue, 29 Dec 2026 04:42:37 -0800 (PST)
 Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
  [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcebd9c2csm466849505e9.2.2026.12.29.04.42.29
+ 5b1f17b1804b1-4bdcebd9c2csm466849505e9.2.2026.12.29.04.42.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 04:42:29 -0800 (PST)
+ Tue, 29 Dec 2026 04:42:37 -0800 (PST)
 From: Gyula Sebok <gyula.sbk@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
@@ -70,9 +70,9 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
  stable@vger.kernel.org
-Subject: [PATCH v2 1/2] drm/amdgpu: don't set the valid bit for GDS/GWS/OA PTEs
-Date: Tue, 29 Dec 2026 13:40:41 +0100
-Message-ID: <20261229124042.63203-2-gyula.sbk@gmail.com>
+Subject: [PATCH v2 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
+Date: Tue, 29 Dec 2026 13:40:42 +0100
+Message-ID: <20261229124042.63203-3-gyula.sbk@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229124042.63203-1-gyula.sbk@gmail.com>
 References: <20261229124042.63203-1-gyula.sbk@gmail.com>
@@ -98,38 +98,52 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When userspace maps a GDS, GWS or OA BO into its VM we write a valid
-PTE for it. GDS, GWS and OA are on-chip memory and not VRAM, but the
-PTE still gets a VRAM address and ends up pointing at the start of
-VRAM, at memory owned by other BOs.
+A doorbell BO mapped into the VM gets a valid system PTE, but the
+address in the PTE is the BO's offset in the doorbell BAR and not a bus
+address, so the GPU accesses low system memory instead of the doorbell.
 
-radv maps every BO it creates, GDS and OA included, so we can't just
-refuse the mapping. Leave the valid bit off instead.
+Nothing can depend on doorbell BO mappings since the address was never
+right. Leave the valid bit off like for GDS/GWS/OA. Don't set the system
+bit either, otherwise a 2 MiB doorbell mapping on GFX12.1 gets a PDE
+with the no-retry encoding.
 
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Fixes: 5f2f78314c5c ("Revert "drm/amdgpu: don't allow userspace to create a doorbell BO"")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+
+Notes:
+    v2: also drop AMDGPU_PL_DOORBELL from the system check.
+    
+    I tested v1 on an RX 6900 XT in a VM. The change in v2 is only build
+    tested.
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 9ad3b6fa6853..91b43c3a8815 100644
+index 91b43c3a8815..e1f52609ac04 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -1451,7 +1451,11 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
+@@ -1451,15 +1451,15 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
  {
  	uint64_t flags = 0;
  
--	if (mem && mem->mem_type != TTM_PL_SYSTEM)
-+	/* GDS, GWS and OA offsets are not memory addresses */
-+	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
-+	    mem->mem_type != AMDGPU_PL_GDS &&
-+	    mem->mem_type != AMDGPU_PL_GWS &&
-+	    mem->mem_type != AMDGPU_PL_OA)
+-	/* GDS, GWS and OA offsets are not memory addresses */
++	/* GDS, GWS, OA and doorbell offsets are not memory addresses */
+ 	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
+ 	    mem->mem_type != AMDGPU_PL_GDS &&
+ 	    mem->mem_type != AMDGPU_PL_GWS &&
+-	    mem->mem_type != AMDGPU_PL_OA)
++	    mem->mem_type != AMDGPU_PL_OA &&
++	    mem->mem_type != AMDGPU_PL_DOORBELL)
  		flags |= AMDGPU_PTE_VALID;
  
  	if (mem && (mem->mem_type == TTM_PL_TT ||
+-		    mem->mem_type == AMDGPU_PL_DOORBELL ||
+ 		    mem->mem_type == AMDGPU_PL_PREEMPT ||
+ 		    mem->mem_type == AMDGPU_PL_MMIO_REMAP)) {
+ 		flags |= AMDGPU_PTE_SYSTEM;
 -- 
 2.56.1
 
