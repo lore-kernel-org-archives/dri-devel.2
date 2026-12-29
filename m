@@ -2,46 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE210606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 19:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7129E606A68E
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 19:43:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efAZ+HYj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9ZzmBVa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C76110E873;
-	Tue, 29 Dec 2026 19:02:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9F2F10E873
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 19:01:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E81D0602BE;
- Tue, 29 Dec 2026 19:01:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6F51F000D9;
- Tue, 29 Dec 2026 19:01:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798570918;
- bh=q8RAmdO62gX4FWOG75BltTKtrsodQw+GC8SFFd0JKwo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=efAZ+HYjm082Tar8u97pjxJFNKlMk+LRQ+WNR1nMtW+RrwMU08LXsY21aJOggZuOc
- iWGwV8/hCdS1/3qGmLjKsVpFXSxI76c+Jz0feoPT6G+3epIYnZIur4OZuB4ix6RSJo
- bqJLHwkm1/HPAbcr1BCTpiuUJXDSuPJLmRpyod8oCdjFEqjpVcItzees50ZPPkNw8C
- k/0okhuDxyHwZPDqcJfbJf8LFndWrRnKWBow+Zfmct5dS/rQyEcBQwgt3eewTtkCb+
- BiMcOxB8wCGySrE33tX6HtgMjt3LjTBrBor3YV1ZvKoFmUwAB1pLUbTrUvcvi/Mg6B
- 9uMGTJMtRmk2Q==
-Message-ID: <sashiko-outbox-291958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/4] drm/virtio: stop the queues before deleting them
- on suspend
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229184237.3310076-3-wahidzk0091@gmail.com>
-References: <20261229184237.3310076-1-wahidzk0091@gmail.com>
- <20261229184237.3310076-3-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDB4010EC10;
+	Tue, 29 Dec 2026 19:43:14 +0000 (UTC)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
+ [74.125.82.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B83A910E88F
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 19:43:08 +0000 (UTC)
+Received: by mail-dy1-f179.google.com with SMTP id
+ 5a478bee46e88-38abd922fc3so10254390eec.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 11:43:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798573388; x=1799178188; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ecyXZ97jvExbAnyJkLJE1IeCqLvCmNGqJwosf7s+Coo=;
+ b=Y9ZzmBVaxkt+90ayDQfeY4bA2qK1ycpQZOOin82B1cQDmG9bsJmn8tL/36e3Z4woDV
+ DPs3ftTski4saH+WkQBV5hj1KvoAwE9aoxRuW0TVNA/UIb4sXESWkr2jGQIxEXcWVH8+
+ CuHSFENWWITWFD7M+sPU2F6WcybKUY5WsCOV4DfLA+nQ8yyrNLX9SnbaR86F6l8adhwA
+ bOiIa9gp3boyiSaV2DE2zIVeSrgMdDPa9YlfwwChoP8Q9PugewntTs1FmwmWaTdn7jru
+ oHGiUtNRmyPoWr/Blv8XpbKPo8wzUY2CaHjpJwRIGoAD7ICNOa7/SjkyLZ/0GtLufbBV
+ C9xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798573388; x=1799178188;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ecyXZ97jvExbAnyJkLJE1IeCqLvCmNGqJwosf7s+Coo=;
+ b=eSlnGprE5g9YNlZAAwmsIgsKPW3VshQuagaytbgN4FduRtTU1T5vTCB8Wkqec/TLOO
+ jMJ5ow7S93JtkfWDsSwiQL2oyrR8JPifutJq1idvfzGL67o/Z26H/BuNEw63zxh8Tvmr
+ rWWkQew/3iTq96cVaeexWpxdMvrf0VwxxYijDpS7hqKOB00+Ts3LE0NvY7AL98Eh/JYi
+ r+8H96iq9xU7x3hsRg30y+vdj93Elnzla+Jh3o8qMzk9w8yHQK25RmiZmHAAm+oBtQzS
+ muyDt3cUIk6UPYVbrNqDByW4luFxlYfUU/9LtGrmSfQJbEg0w1A1scB9YS2DaPs4U9ah
+ 0byA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEmr1Jp80ZiRVUjPpvbFQWdT5xOV6RTenT+wE+5ZFJCpKhy1cChfGEW49cfwQw+lUTEyojXWhH9XEk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEPSrFGaEnO2vrLAmn/5Tp1RSqERuuJY+TNYaiiPJfRZag7l5Gv
+ koWW9nePfJgGUHYoHx//Yk49c+H6vr1o/G5Il65Sro1zgL62nEEse1si
+X-Gm-Gg: AZFdTZeHnUgguPrjC7afIJMARz9il6Gxdp6NOq9zQFldTidUM1OxgAtXFyqeX9oJ/JN
+ d2/lC0iLUh0vrGWTe2pQ1IkV4xKKO4yq6sdFueMSm/crE79OPY4RBWIEUzHWxRTzT2MqY3C9xT9
+ r5ppnZ1FMZ5iwTgYO9OgL3AFEj0g4sMxbkXL862ekVDkMhZGEVkXaSmZIosKokWcUtm2qK4ZsS9
+ +udoLCUp2C5zqahossGd3ZdJ9JsGQrzrSyUR7NAPAbpzak/4ePCpVW5Kj92WVlP+6u20ZVKe+O6
+ 0ULO3uV2mBQtJLwMbRgJ6LamFRuT9Rt4yrxMov5+O6DCT2iOtj7aVKWlu6JvrIkBK96pnfVFRPV
+ NUO6XDB8iy16G0gTdqWjUEJhsxSHCR8EnzUz51blJJVuMyOSDVqD8A2LRGeolbBOHr1iXd9qB57
+ i4Xe1WROCbyS2efOqHodsce5l59+f54e9ym8PndzkytAxvVXM+wfVX7Ok0oKW/Du+V1+QNskoln
+ Cn1azSnRgujRLhAuIMwgJ1tvQR/aEMF45WxB4StOrLy3uQV1kxnspNhxDTfXrNfw0KdOWfo4C7t
+ wbcpRPs7310wAGQ+Y5ryLCcW89zFMYzmtkfDCizocaIiSNB7tty8QCebiWdB0pJTh06QIivPa9r
+ agA6/AL4YXhj+Sw==
+X-Received: by 2002:a05:7300:7312:b0:386:bc19:6a30 with SMTP id
+ 5a478bee46e88-38b278b98b8mr36037400eec.20.1798573387711; 
+ Tue, 29 Dec 2026 11:43:07 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d38c24c0asm38169039eec.18.2026.12.29.11.43.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 11:43:07 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org, olvaffe@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Wahid Khan <wahidzk0091@gmail.com>
+Subject: [PATCH v6 0/4] drm/virtio: fix failed resume and suspend races
+Date: Wed, 30 Dec 2026 01:12:55 +0530
+Message-ID: <20261229194259.3341229-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:01:58 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,93 +87,66 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/virtio: extra qlock contention in
-  virtio_gpu_queue_has_room() wait loop
---
+Patch 1 is the v3 patch, extended. A resume which fails leaves the driver
+bound with pointers to freed virtqueues, which an unprivileged client of
+the render node can then use. Patches 2 and 3 fix older problems on the same
+path which the reviews of v3 pointed out. Patch 4 makes the ioctls fail on a
+device which did not come back. Patch 3 is now in the DRM core.
 
-commit 9cd0a161ca386e5212ec2b558f84c109bca1f14c
-Author: Wahid Khan <wahidzk0091@gmail.com>
+v5: https://lore.kernel.org/r/20261229184237.3310076-1-wahidzk0091@gmail.com
+v4: https://lore.kernel.org/r/20261229170049.3268035-1-wahidzk0091@gmail.com
+v3: https://lore.kernel.org/r/20261229092616.2927058-1-wahidzk0091@gmail.com
 
-drm/virtio: stop the queues before deleting them on suspend
+Changes since v5:
 
-This commit stops the cursor and control virtqueues under their locks during
-suspend so workers cannot enqueue commands while the queues are being reset
-or deleted, and reopens them on resume.  It also protects lockless virtqueue
-kicks with RCU and checks for free queue space under qlock while waiting.
+ - 2/4: check for free space under RCU, not under the queue lock.
+ - 3/4: release the suspended state in drm_atomic_helper_shutdown(), so
+   that it is not left to each driver.
+ - 4/4: fail display updates and dma-buf exports too.
 
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio=
-/virtgpu_vq.c
-> index 9899b91db3af0..81d60cb18eed3 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+Changes since v4:
 
-[ ... ]
+ - 1/4: sync a dropped transfer through the drm_device's parent, as
+   vgdev->vdev may be gone after unbind.
+ - 2/4: wait for the workers before a queue is stopped. v4 could lose the
+   release of a resource on a normal suspend.
+ - 2/4: wait for running kicks before the device reset, not after it.
+ - 2/4: drop the unlocked looks at the virtqueue pointers which a stopped
+   queue covers, and make virtio_gpu_wait_queue() static.
+ - 4/4: fail opening a buffer handle too.
 
-> +/* The virtqueue can be deleted and replaced while a caller sleeps. */
-> +static bool virtio_gpu_queue_has_room(struct virtio_gpu_queue *vgvq,
-> +				      unsigned int num_elem)
-> +{
-> +	bool ret;
-> +
-> +	spin_lock(&vgvq->qlock);
-> +	ret =3D vgvq->stopped || vgvq->vq->num_free >=3D num_elem;
-> +	spin_unlock(&vgvq->qlock);
-> +
-> +	return ret;
-> +}
+Changes since v3:
 
-[ ... ]
+ - 1/4: a resume which failed now stays failed. v3 let a later suspend and
+   resume bring the device back, although the guest and the host no longer
+   agreed about which resources and contexts existed.
+ - 1/4: end the waits of dropped commands. mmap() of a blob slept forever
+   and blocked the next suspend. A UUID request would do the same.
+ - 1/4: do not cache a capset which can never become valid, give the pages
+   of a dropped transfer back to the CPU, keep the panic handler out of the
+   missing virtqueues.
+ - 2/4, 3/4, 4/4: new.
 
-> @@ -484,11 +546,20 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_=
-gpu_device *vgdev,
->  again:
->  	spin_lock(&vgdev->ctrlq.qlock);
-> =20
-> +	if (vgdev->ctrlq.stopped) {
-> +		spin_unlock(&vgdev->ctrlq.qlock);
-> +		drm_dev_exit(idx);
-> +		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
-> +		return -ENODEV;
-> +	}
-> +
-> +	vq =3D vgdev->ctrlq.vq;
->  	if (vq->num_free < elemcnt) {
->  		spin_unlock(&vgdev->ctrlq.qlock);
->  		virtio_gpu_notify(vgdev);
->  		wait_event(vgdev->ctrlq.ack_queue,
-> -			   vq->num_free >=3D elemcnt || vgdev->vqs_released);
-> +			   virtio_gpu_queue_has_room(&vgdev->ctrlq, elemcnt) ||
-> +			   vgdev->vqs_released);
+Not handled here:
 
-[Severity: Medium]
-Can taking vgvq->qlock inside virtio_gpu_queue_has_room() introduce extra
-qlock contention when the virtqueues saturate?
+ - obj_restore_lock can be used after mutex_destroy() when an object is
+   freed after unbind. That is older than this series and is already
+   addressed by other patches on the list.
+ - Bin Luo's "fix teardown workqueue UAF and unplug BO leak" also releases
+   the objects of dropped commands. I will rebase on it if it goes in first.
 
-wait_event() evaluates its condition before sleeping, after
-prepare_to_wait_event(), and again on wakeup, adding at least three extra
-qlock round-trips per sleep/wake cycle before virtio_gpu_queue_ctrl_sgs()
-and virtio_gpu_queue_cursor() immediately re-acquire qlock.
-
-Because wait_event() uses non-exclusive waiters, wake_up() in
-virtio_gpu_dequeue_ctrl_func() wakes all blocked submitters at once.  Under
-saturated multi-threaded workloads, woken threads contend on ctrlq.qlock
-with dequeue reclamation and virtio_gpu_notify().
-
-Since virtgpu_freeze() already calls synchronize_rcu() before clearing vq
-and deleting the virtqueues, could virtio_gpu_queue_has_room() check
-stopped and vq->num_free under rcu_read_lock() instead of taking qlock?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229184237.3310=
-076-1-wahidzk0091@gmail.com?part=3D2
+Tested with KASAN and lockdep in QEMU on virtio-gpu and virtio-gpu-gl, with
+failslab failing virtio_gpu_find_vqs() during resume, and with hibernation
+without the fault. The lost release was reproduced with a debug patch which
+holds back a completion: v4 dropped RESOURCE_UNREF in 3 of 3 runs, this
+series in none of 3. The other races closed by 2/4 were not reproduced, and
+the UUID, panic, PRIME import and dropped transfer paths are checked by
+reading the code only.
