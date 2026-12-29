@@ -2,90 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1010606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F63B606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5lSY5OX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a31yzjzj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD65310F514;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87EB610F513;
 	Tue, 29 Dec 2026 10:25:49 +0000 (UTC)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 18AB510E230
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 14:11:31 +0000 (UTC)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2f71330bc20so45553545ad.0
- for <dri-devel@lists.freedesktop.org>; Mon, 28 Dec 2026 06:11:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798467090; cv=none;
- d=google.com; s=arc-20260327;
- b=AODJAgx6vCD5disUqIjV18pwUD+IPLj803SBziMkdQNCEH0f8i1FeNhguF2Tf42T7E
- EeLiUr0A6smokpkomnWF+1oiB5bJI2w55BSI+W95TuyMYSZaftmSnBaUxeNX9wIa+xM7
- Yy0UW2FEDj3KFyy9rJdZZUrgsT4unnfIJmkXMYD66ICR7et1Fi0fIRcX0noEy+pHTu+O
- XEG2SfCeqHlqJhKK/280UQdGazQSjCY3RHo9E8Mhvuc8Z/DDfgCHtmfMqQA8vMHY3Fht
- 5hhxkBuYtzq+mH7GQosjr1l9ooX4Qk0IcS1wPAAQOdhvc8w1u5pYiqJhJirQIwdp36zI
- 9/YA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
- fh=M9GupUmkQPrmVm5j1BrJi/ACaYKp5TbVoQrtTAsAFGE=;
- b=PvOu1zFdWiRdoEllluLF9zol0VAlJByBO9BHUI+pPoxvuNsQmh1Smq13L6/fWtHdKG
- wGuulQ6qY5trHxBvkIOAHFraELE/N8zXcMwa+npI0tN2ajXkC8IKQwthSq1ONndPrLGs
- tN7yvIbOv1DkEtBTQvc7x7Mo6UvgwIwfOppTotXyST0n3EHkzvU1z5Ky+8hn/WciU4ZR
- oecB9r8TrSilyQ0IlrJSaEODkn/k/OGZyhnY+ROozX3pwqcUGiHnISBWxYiLVXX85Aql
- BgIe9FcMwI/pnPOcBjxOc6sziMPVHe3qyDN0lXs+KmSQ1vauM8EYkwAdN1RDWwyXnN9R
- 53vw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7479510F4CE;
+ Tue, 29 Dec 2026 10:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798467090; x=1799071890; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
- b=p5lSY5OXFNXiBn35hHC3a4C04HTl5VhD2uyd4rdWrt0w009NLKBfRWCMs3y6iPzR5S
- Tf0iKAltAfPnmtEIwi/LREIQnELtzXET07LtQJxxOUbKTBGDz8vg3nXL92q1vn3OvIML
- cI/h8UAWIH9co+ZH3h9gQ5HTYtX851B1/GbZ5jp4wAjno9I/aiHpE+TTwSu9GGlfjmr4
- QreWg8Tf2Yhf2ueHhprLG8xhqAz6/edTfBa37R/CBmiaANdMB5bAmu4WHVTa8uxnblTQ
- XqA6UZXE5sWnE1tiTEmqM9tg7kAlS29XaRyUW4P8pBEezX36V0cAYpdIhFUyFemnosIB
- 7zzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798467090; x=1799071890;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
- b=gDTYXiUPI4bqeW7ha3GgNrZziTkuUGSB3wxvT3O+qY7ZrOPnzDcBVTacdjKPN5/grJ
- grdXNOzQLlApvdhjfJUN4REOruai6gfN2ZrZlKHS+ZkNU+hkrWCimhk2jYZDrvyPF3KO
- U0sC63xTRg1OLcl555Vh4bC35i00pdEFPBcYcmpopPJasV/CeRIGL3zkrtSEsspeP2A/
- Cp9vPFB7dOjXD9KkqM/4klhdQU/by5Q7T2BK7y2C8UHKo2JIgphFN+B/ie48O0CNi1EN
- PM8ZvxaXz5QprgjqBL4j4nmh3ttfrMX4TVtqVi20bn7gv6opuM7lAKsjF66hZMzQ1/Oz
- PBgA==
-X-Gm-Message-State: AB4q+uGmSQm3i6vq2mZS8Yf1Uq/3zEEOvzclNu0R5ZjAJSo1M7br3h3t
- IUuQV5+WSxv8TtOT1LF6/NmFlh1DmG5jASTeBUKIxQI6gYISz9AKjNcDRgsxSBOiLhpuTuNh729
- ZGqFjXMcGWTR5GOebNS6Vxd8bDmGJd40=
-X-Gm-Gg: AZFdTZdUxiStmd51ZXNp7n27LRsYJMTqPNun9eVnZLDRF311CKHAIo3UnYlX+/xnxKh
- Q5cCW/HhpxGGMrAcY227nKilU+5xvZclX73L/JvTZPdRMrSN/omslEotBFkAcAbci1KJHxeHsmy
- cs5NvqiCU/SXLNYprVappzG2KjGzsQONaLeMDR//9tpGYfhfQKCDBC9CWgzEFDYhq4uYAJW/Dq9
- IlTlIrRdLX+q+TFqVUDppMxBONhgZBeg8ra6FojQRIKIISVR7G97wtiQrEINq/t1XlPu/DTMv6f
- 8bSbG0oLpveZ5UWMwY94SNcQCNGgZfAlVtrK3NhLLFxe2pXyfvnbFKLQ7wqhal+N4kBLgrNYgOU
- bdZ/2zfptnR6kyGRWUOiO/DRhW6UsXZE+Bog587cSKr1jf72vfnHiPx0e7TA=
-X-Received: by 2002:a17:90b:56c4:b0:3bb:f927:d8a5 with SMTP id
- 98e67ed59e1d1-3bbf927da8dmr12305446a91.3.1798467090478; Mon, 28 Dec 2026
- 06:11:30 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798539874; x=1830075874;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=MMsyEhKaKvoCCW7UsrUnupOh3LEBUGFPFUtPBm8WboI=;
+ b=a31yzjzjAftDm8ThLwx01Z4J5okcDohoiMHL72q2nSsxPhbIfL8cicJG
+ f+WZfdXDwmmVzzGLkK4SUsjtQ8/NW/XaNCqFmTNofyYLPmMTozeRpiH+U
+ 9sooJyG86Vd/1jgKjUlYUF1jjr6kR/k2mTHwXTqM98lw0bxyuauJQKwVS
+ 9IdXi8wLxTHQc/yWURW79Y71o70Y/tEnXEPwbFrnE7XX9Wn/80yZSTD6q
+ 6T6gPqBaiv8mLTGJyJ2IKY8JBkzFeYsT6et/1+/GaRm/C7n0CpziIKiTX
+ WZSFt3f/RGXpY1+cmdBRjn8n8sOyMvlnI5ryPzOtM1b5IknsBEMAkQ2Oi w==;
+X-CSE-ConnectionGUID: qXliW17sQS+4oJVHRPCKTA==
+X-CSE-MsgGUID: bpS0eJBJSZq2eBsSvN2Nog==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366914"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7366914"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 02:24:33 -0800
+X-CSE-ConnectionGUID: 6skORAwKTbmM/c1tglQyaA==
+X-CSE-MsgGUID: N6EAY90DRuaee7DQXH5dmQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488491"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:31 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Date: Tue, 29 Dec 2026 15:48:27 +0530
+Subject: [PATCH v9 02/19] drm/i915/display: Add the DP link layer symbol
+ timing generator registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: =?UTF-8?B?0JLQu9Cw0LTQuNC80LjRgCDQkNCx0YPQsdCw0LrQuNGA0L7Qsg==?=
- <vladimirkrylov800@gmail.com>
-Date: Mon, 28 Dec 2026 17:11:19 +0300
-X-Gm-Features: Aa3M54rhxNnC-DBk-D7pv_r-SiJ9SHsyen8iRcrU6N2tUrcjJR00trShnyRvjDE
-Message-ID: <CAFM6pFWS=bQnFj-FbzU-+RvKkg73n1tz4ns81D2pXJgfCSqggA@mail.gmail.com>
-Subject: [RFC] drm/virtio: Suggest design for recovery from GPU backend
- restarts
-To: virtualization@lists.linux.dev, dmitry.osipenko@collabora.com
-Cc: dri-devel@lists.freedesktop.org, kraxel@redhat.com, airlied@redhat.com, 
- abubakirov.vladimir@h-partners.com, skorodumov.dmitry@huawei.com, 
- "matvejzenkov354@gmail.com" <matvejzenkov354@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailman-Approved-At: Tue, 29 Dec 2026 10:21:16 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-2-b7226080d648@intel.com>
+References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
+ chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
+ suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
+X-Mailer: b4 0.15-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,71 +66,91 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Add the definitions of the registers of the DP link layer (LL) symbol
+based timing generator.
 
-I am working on the following feature:
+v3: change MMIO -> MMIO_TRANS2 (Suraj)
+v5: Update bspec references (Chaitanya)
 
-When a vhost-user-gpu backend crashes, the guest virtio-gpu driver is
-left with in-flight commands, fences, and host-side resources that no
-longer exist. This mechanism lets the guest survive without rebooting
-or losing DRM file descriptors: if the application supports
-`GL_ARB_robustness` it can recover its context and re-render; if not,
-the application is aborted and the compositor is effectively
-restarted.
+Bspec: 74606, 74607, 74609, 74747, 74748, 76160, 76161, 69961
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_display_regs.h | 38 +++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-We have a working prototype with KDE plasma and kwin_wayland. The
-current implementation consists of approximately 1,300 insertions and
-450 deletions.
+diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
+index 679ec7bb595a465a89ca3fd1354a4cd8e36deaea..d402dd411f61ac5e6800a273f6df653a722d85a3 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
+@@ -879,6 +879,7 @@
+ #define   TRANSCONF_DSI_PLL_LOCKED		REG_BIT(29) /* vlv & pipe A only */
+ #define   TRANSCONF_FRAME_START_DELAY_MASK	REG_GENMASK(28, 27) /* pre-hsw */
+ #define   TRANSCONF_FRAME_START_DELAY(x)		REG_FIELD_PREP(TRANSCONF_FRAME_START_DELAY_MASK, (x)) /* pre-hsw: 0-3 */
++#define   TRANSCONF_DP_SYMBOL_TG_ENABLE		REG_BIT(28) /* xe3p+ */
+ #define   TRANSCONF_PIPE_LOCKED			REG_BIT(25)
+ #define   TRANSCONF_FORCE_BORDER			REG_BIT(25)
+ #define   TRANSCONF_GAMMA_MODE_MASK_I9XX		REG_BIT(24) /* gmch */
+@@ -930,6 +931,7 @@
+ #define   TRANSCONF_DITHER_TYPE_TEMP		REG_FIELD_PREP(TRANSCONF_DITHER_TYPE_MASK, 3)
+ #define   TRANSCONF_PIXEL_COUNT_SCALING_MASK	REG_GENMASK(1, 0)
+ #define   TRANSCONF_PIXEL_COUNT_SCALING_X4	1
++#define   TRANSCONF_PIXEL_COUNT_SCALING_X1	3 /* xe3p+ */
+ 
+ #define _PIPEASTAT		0x70024
+ #define PIPESTAT(dev_priv, pipe)		_MMIO_PIPE2(dev_priv, pipe, _PIPEASTAT)
+@@ -2332,6 +2334,42 @@
+ #define _DP_MIN_HBLANK_CTL_B			0x610ac
+ #define DP_MIN_HBLANK_CTL(trans)		_MMIO_TRANS(trans, _DP_MIN_HBLANK_CTL_A, _DP_MIN_HBLANK_CTL_B)
+ 
++/* DP link layer (LL) symbol based timing generator, display version 35+ */
++#define _TRANS_LLSYM_HACT_A			0x600dc
++#define TRANS_LLSYM_HACT(display, trans) \
++	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HACT_A)
++#define   TRANS_LLSYM_HACT_MASK			REG_GENMASK(14, 0)
++#define   TRANS_LLSYM_HACT_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HACT_MASK, (x))
++
++#define _TRANS_LLSYM_HTOTAL_A			0x600e0
++#define TRANS_LLSYM_HTOTAL(display, trans) \
++	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HTOTAL_A)
++#define   TRANS_LLSYM_HTOTAL_MASK		REG_GENMASK(14, 0)
++#define   TRANS_LLSYM_HTOTAL_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HTOTAL_MASK, (x))
++
++#define _TRANS_LLSYM_CHUNK_SIZE_A		0x600e4
++#define TRANS_LLSYM_CHUNK_SIZE(display, trans) \
++	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_CHUNK_SIZE_A)
++#define   TRANS_LLSYM_CHUNK_SIZE_MASK		REG_GENMASK(11, 0)
++#define   TRANS_LLSYM_CHUNK_SIZE_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_CHUNK_SIZE_MASK, (x))
++
++/* Data M/N value DW0/DW1 at the base offset, DW2/DW3 in the _EXT register */
++#define _DP_LLSYM_DATAM_A			0x60024
++#define DP_LLSYM_DATAM(display, trans, dw) \
++	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_A + (dw) * 4)
++
++#define _DP_LLSYM_DATAN_A			0x60038
++#define DP_LLSYM_DATAN(display, trans, dw) \
++	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_A + (dw) * 4)
++
++#define _DP_LLSYM_DATAM_EXT_A			0x60470
++#define DP_LLSYM_DATAM_EXT(display, trans, dw) \
++	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_EXT_A + (dw) * 4)
++
++#define _DP_LLSYM_DATAN_EXT_A			0x60478
++#define DP_LLSYM_DATAN_EXT(display, trans, dw) \
++	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_EXT_A + (dw) * 4)
++
+ /* SNB eDP training params */
+ /* SNB A-stepping */
+ #define  EDP_LINK_TRAIN_400MV_0DB_SNB_A		(0x38 << 22)
 
-Design
-The mechanism is split across three layers: virtio-gpu driver, QEMU
-vhost-user-gpu frontend and Mesa (virgl) + application. Currently only
-OpenGL via virgl is supported.
+-- 
+2.25.1
 
-QEMU frontend
-QEMU detects socket disconnect/reconnect, reinitializes and validates
-the backend, and raises the config interrupt with RESET_START or
-RESET_FINISH.
-
-Virtio-gpu driver
-Reset is generation-based and driven by config interrupts: RESET_START
-and RESET_FINISH.
-At RESET_START  the driver bumps internal generation counter, fails
-pending fences, and rejects stale work with -EIO error code.
-At RESET_FINISH the driver resets the device and queues (with
-SET_STATUS=0), revalidates capsets/display info. Also (for some
-reasons, not explained here) reissues create commands for both
-guest-backed and host-backed resources with stable IDs and reattached
-contexts; host memory contents are lost.
-
-UAPI changes:
-1. New DRM_IOCTL_VIRTGPU_RESET_INFO ioctl that returns the current
-driver-local generation counter and a reset-in-progress flag.
-2. New DRM_IOCTL_VIRTGPU_WAIT_RESET_COMPLETE ioctl that waits for
-reset completion.
-3. New generation field in DRM_IOCTL_VIRTGPU_EXECBUFFER.
-
-Userspace supplies the generation obtained from the new
-DRM_IOCTL_VIRTGPU_RESET_INFO ioctl, and the driver rejects submissions
-whose generation does not match the current driver-local generation
-counter with -EIO.
-
-Mesa and application
-Mesa detects the reset through a failed submission (-EIO) or
-reset-info, marks the virgl context lost, and reports the loss to the
-application through GL_ARB_Robustness extension.
-While reset is in progress Mesa rejects old-context work and the
-application issues no rendering.
-After reset completes the application destroys/recreates its context
-and re-renders host-backed contents. Non-robust contexts wait for
-reset completion and abort.
-
-Best regards.
-Vladimir Abubakirov
