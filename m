@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C77F606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6600A606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+4uOTUK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JnjJndRc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 82A4310F505;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 684A810F502;
 	Tue, 29 Dec 2026 10:25:44 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E73D10F4CE;
- Tue, 29 Dec 2026 10:24:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E05FA10F4CE;
+ Tue, 29 Dec 2026 10:24:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539881; x=1830075881;
+ t=1798539892; x=1830075892;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=wX0FrRlscuMqF94LVvdQRVoTlcDBJ9Y5SNew6+OZDzA=;
- b=A+4uOTUKVRyoglwPT5aziY4qW9Ii+u61uyRiCFLSUCrRciup7WL/crd9
- Sr7ici3QcB/tB+tCCqqv6jNMS21YYaFClqi3TphdoY6DOlN7aO50NugNO
- T8uCdfisni49V4ZGhJi1VFprmimudvV5q2/34aWpyKduYLIkougYQg2MG
- XYWNZ4i3WCYdiTYG/+sjC2RSapryPlMxikubdDBb4vQUjMoH09doIbe0X
- /cezo/WerqVX+5BkjnRmYar5zAquJSQhWy7sqYNVIpcidGDDqR9xjK5vf
- HTdQ/mwEz/rPvFOLZLLBAXpgWLEJ8/xtxf5ApySb98W4T6hI8e9dgIl99 w==;
-X-CSE-ConnectionGUID: oDi+3ybcSnOE0WGybPE6aA==
-X-CSE-MsgGUID: KQvYalKHTtqFnfsiupABbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366930"
+ bh=ztunhg+wC9jUJl8nWEATZyoxqelqJ1UBL2Jf/GyDzhg=;
+ b=JnjJndRcpHtMDh4WXUjTuo/nu2FVgyUe4n7p5XVIDlZYOZncMbxPMwEW
+ f5CmE2Rf/VpM6gExNP8YYfVK1vV+qy5WQgwW+Len4qw08vRdiw/2A9eXu
+ 0SNC717UeUVvbj6LAP26hpqoCckfYX9DiIrZ3ss1sfhnHzOHUgZtvZ9IS
+ 82BXqUI9PmPK1KP8QNta+CgCocalHkqwuxLHqvmqYwBLUUmE7r3RUJ2xw
+ pHDTSgU2v7NRIkM+/sB7K3+vdxi+xtEln0u+n53mx2EEhnu9tvXqjpxV1
+ 5O0gH/lsNJQ/kljvfQvoUMaH5wxYx/tV/BAUKGSjzPo4Vr93EoAOEzGv9 g==;
+X-CSE-ConnectionGUID: flVlFmkfQvmMh3Twfeh1eA==
+X-CSE-MsgGUID: YGX7XsUoTNixo6ZW87T+cw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366970"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366930"
+   d="scan'208";a="7366970"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:24:40 -0800
-X-CSE-ConnectionGUID: JEFtOoJAQKO6KXDEcE1oDA==
-X-CSE-MsgGUID: raFpIq/rRy6pFJurssV8GQ==
+ 29 Dec 2026 02:24:52 -0800
+X-CSE-ConnectionGUID: ehJ7DdwBS1Gc7pNl8RbzzA==
+X-CSE-MsgGUID: c4lrXT3VSTKIbwRHqlqGrg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488503"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488532"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:37 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:49 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:30 +0530
-Subject: [PATCH v9 05/19] drm/dp: Add a helper for the DP BW margin
- overhead
+Date: Tue, 29 Dec 2026 15:48:35 +0530
+Subject: [PATCH v9 10/19] drm/i915/dp: Compute the DP symbol based timing
+ generator parameters
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-5-b7226080d648@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-10-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,149 +74,246 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
-drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
-This allows calculating the BW of a stream whose symbol alignment padding
-is accounted for by other means, for instance by an effective bpp.
+Xe3p has a DP link layer (LL) symbol based timing generator, which
+makes the per-line symbol insertion for 8b/10b MST and 128b/132b
+SST/MST compliant with the DP 2.1 hblank symbol cycle count, reducing
+the line-to-line hblank jitter that some sinks can't handle.
 
-v8: Fix the flag names in the kernel-doc, DRM_DP_OVERHEAD_x ->
-    DRM_DP_BW_OVERHEAD_x (Sashiko)
+Compute the LL symbol HACT/HTOTAL/CHUNK_SIZE of a stream and its Data
+M/N for the SST, eDP and MST streams using the timing generator. The
+Data M/N registers are 128 bits wide, so the Data M/N is computed as 128
+bit values, without reducing them apart from the GCDs of the pixel
+clock/link rate and of the SSC efficiency, to keep the full precision.
 
+The PLL used, and with that if SSC is enabled, is only known later, so
+compute the Data M/N for both the SSC disabled and enabled case.
+
+The link config search already made sure the stream fits the timing
+generator, so a stream not fitting here is a bug, which is warned about.
+
+The timing generator is not used yet, intel_dp_use_symbol_tg() still
+returns false.
+
+v3: Move crtc parameters, checker and dump to new patch (Suraj)
+v4: dpcd caps bases ssc capability => intel_panel_use_ssc (Suraj)
+    Use gcd() from linux/gcd.h
+v5: Replace the MSO/eDP splitter check with a drm_WARN_ON(), MSO is
+    only used with 8b/10b SST.
+    Use crtc_hdisplay/crtc_htotal to match crtc_clock
+    Compute the Data M/N for both the SSC disabled and enabled case, as
+    the PLL used (TBT PLL: no SSC) is only known later
+v8: Don't fill in a default Data M/N, the PLL selection does it
+    (Chaitanya)
+    Split the BW model, the Min Hblank skip and the PLL handling to
+    separate patches (Chaitanya)
+
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/display/drm_dp_helper.c | 94 +++++++++++++++++++++------------
- include/drm/display/drm_dp_helper.h     |  1 +
- 2 files changed, 61 insertions(+), 34 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c     | 144 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_dp.h     |   3 +
+ drivers/gpu/drm/i915/display/intel_dp_mst.c |   5 +
+ 3 files changed, 152 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..102af93402d3292ee70a13d34191c66d977600b3 100644
---- a/drivers/gpu/drm/display/drm_dp_helper.c
-+++ b/drivers/gpu/drm/display/drm_dp_helper.c
-@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
- EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
- 
- /**
-- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-- * @lane_count: DP link lane count
-- * @hactive: pixel count of the active period in one scanline of the stream
-- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-- * @bpp_x16: bits per pixel in .4 binary fixed point
-- * @flags: DRM_DP_OVERHEAD_x flags
-- *
-- * Calculate the BW allocation overhead of a DP link stream, depending
-- * on the link's
-- * - @lane_count
-- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-- * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
-- * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
-- * as well as the stream's
-- * - @hactive timing
-- * - @bpp_x16 color depth
-- * - compression mode (@dsc_slice_count != 0)
-- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-- * channel coding efficiency, for that see
-- * @drm_dp_link_bw_channel_coding_efficiency().
-+ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the part of the BW allocation overhead of a DP link stream which
-+ * only depends on the link's
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * and not on the stream's timings, that is the overhead excluding the one
-+ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
-+ * is useful if the symbol alignment is accounted for in another way, for
-+ * instance by the stream's effective bpp.
-  *
-  * Returns the overhead as 100% + overhead% in 1ppm units.
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 95b1b615e88d02014c80aeb3a357721f28e31d0e..1c2774bb1826b6706e8eac5d5ef1d3b52bdbae60 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -26,6 +26,7 @@
   */
--int drm_dp_bw_overhead(int lane_count, int hactive,
--		       int dsc_slice_count,
--		       int bpp_x16, unsigned long flags)
-+int drm_dp_bw_margin_overhead(unsigned long flags)
- {
--	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
--	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
- 	u32 overhead = 1000000;
--	int symbol_cycles;
--
--	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
--		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
--			      lane_count, hactive,
--			      FXP_Q4_ARGS(bpp_x16));
--		return 0;
--	}
  
- 	/*
- 	 * DP Standard v2.1 2.6.4.1
-@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
- 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
- 		(flags & DRM_DP_BW_OVERHEAD_FEC));
+ #include <linux/export.h>
++#include <linux/gcd.h>
+ #include <linux/i2c.h>
+ #include <linux/iopoll.h>
+ #include <linux/log2.h>
+@@ -4047,6 +4048,145 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
+ 	return intel_dp_effective_data_rate(mode_clock, bw_bpp_x16, bw_overhead);
+ }
  
-+	return overhead;
-+}
-+EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
-+
-+/**
-+ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-+ * @lane_count: DP link lane count
-+ * @hactive: pixel count of the active period in one scanline of the stream
-+ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-+ * @bpp_x16: bits per pixel in .4 binary fixed point
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the BW allocation overhead of a DP link stream, depending
-+ * on the link's
-+ * - @lane_count
-+ * - SST/MST mode (@flags / %DRM_DP_BW_OVERHEAD_MST)
-+ * - symbol size (@flags / %DRM_DP_BW_OVERHEAD_UHBR)
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * as well as the stream's
-+ * - @hactive timing
-+ * - @bpp_x16 color depth
-+ * - compression mode (@dsc_slice_count != 0)
-+ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-+ * channel coding efficiency, for that see
-+ * @drm_dp_link_bw_channel_coding_efficiency().
-+ *
-+ * Returns the overhead as 100% + overhead% in 1ppm units.
-+ */
-+int drm_dp_bw_overhead(int lane_count, int hactive,
-+		       int dsc_slice_count,
-+		       int bpp_x16, unsigned long flags)
++/* 64 x 64 -> 128 bit multiplication, result as {lo, hi} */
++static void intel_dp_mul_u64_u64(u64 a, u64 b, u64 res[2])
 +{
-+	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
-+	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
-+	u32 overhead;
-+	int symbol_cycles;
++	res[0] = a * b;
++	res[1] = mul_u64_u64_shr(a, b, 64);
++}
 +
-+	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
-+		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
-+			      FXP_Q4_FMT "\n",
-+			      lane_count, hactive,
-+			      FXP_Q4_ARGS(bpp_x16));
++/* Compare two {lo, hi} 128 bit values */
++static int intel_dp_cmp_u128(const u64 a[2], const u64 b[2])
++{
++	if (a[1] != b[1])
++		return a[1] > b[1] ? 1 : -1;
++
++	if (a[0] != b[0])
++		return a[0] > b[0] ? 1 : -1;
++
++	return 0;
++}
++
++/* Compute the DP link layer (LL) symbol based timing generator parameters */
++int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
++			       struct intel_crtc_state *crtc_state,
++			       const struct drm_connector_state *conn_state)
++{
++	struct intel_display *display = to_intel_display(crtc_state);
++	const struct drm_display_mode *adjusted_mode =
++					&crtc_state->hw.adjusted_mode;
++	struct intel_connector *connector = to_intel_connector(conn_state->connector);
++	struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
++	bool is_uhbr = intel_dp_is_uhbr(crtc_state);
++	int symbol_size = is_uhbr ? 32 : 8;
++	struct intel_dp_symbol_tg_cycles cycles;
++	int hactive_cycles, hblank_cycles, chunk_cycles;
++	int dsc_slices, link_bpp_x16;
++	u32 ch_num, ch_den, ssc_num, ssc_den, spread_x1000, link_rate_mbps;
++	u32 rate_gcd, ssc_gcd;
++	u64 data_m[2][2], data_n[2][2];
++	bool ssc_allowed;
++	int ssc;
++
++	memset(tg, 0, sizeof(*tg));
++
++	/* The symbol based timing generator is used for 8b/10b MST and 128b/132b SST/MST */
++	if (!intel_dp_use_symbol_tg(connector,
++				    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST),
++				    is_uhbr))
 +		return 0;
++
++	/* MSO is only used with 8b/10b SST, where the symbol TG isn't used */
++	if (drm_WARN_ON(display->drm, crtc_state->splitter.enable))
++		return -EINVAL;
++
++	intel_dp_compute_dsc_slices_and_link_bpp(crtc_state, &dsc_slices, &link_bpp_x16);
++
++	intel_dp_symbol_tg_calc_cycles(adjusted_mode->crtc_hdisplay,
++				       adjusted_mode->crtc_htotal, link_bpp_x16,
++				       dsc_slices, crtc_state->output_format,
++				       is_uhbr, &cycles);
++	hactive_cycles = cycles.hactive;
++	hblank_cycles = cycles.hblank;
++	chunk_cycles = cycles.chunk;
++
++	/* The link config search already checked that the timings fit. */
++	if (drm_WARN(display->drm, !intel_dp_symbol_tg_cycles_in_range(&cycles),
++		     "LL symbol timings out of range (hactive %d, hblank %d, chunk %d)\n",
++		     hactive_cycles, hblank_cycles, chunk_cycles))
++		return -EINVAL;
++
++	if (is_uhbr) {
++		ch_num = 1568768;
++		ch_den = 1622115;
++	} else if (crtc_state->fec_enable) {
++		ch_num = 51200;
++		ch_den = 65537;
++	} else {
++		ch_num = 8;
++		ch_den = 10;
 +	}
 +
-+	overhead = drm_dp_bw_margin_overhead(flags);
++	/*
++	 * spread_x1000 is the spread in % multiplied by 1000, so 500 means 0.5%.
++	 * ssc_den * spread_x1000 / (200 * 1000) is ssc_den * (Spread_Amount / 200).
++	 *
++	 * With 0.5% spread: 100000 * 500 / 200000 = 250, so ssc_num = 99750.
++	 * The efficiency is 99750 / 100000 = 0.9975, which equals 1 - 0.5 / 200.
++	 * With no SSC the spread is 0, so ssc_num = ssc_den and the efficiency
++	 * is 1.
++	 *
++	 * SSC is used only if both the panel/VBT policy and the sink allow it,
++	 * same as for the PHY PLL programming. The PLL that will be used, and
++	 * with that if SSC is enabled, is only known when the PLLs are computed,
++	 * and for Type-C ports at the time of enabling the port, as the TBT PLL
++	 * is used without SSC. So compute the Data M/N for both the SSC enabled
++	 * and the SSC disabled case, intel_dp_symbol_tg_select_mn() selects the
++	 * one matching the PLL.
++	 */
++	ssc_den = 100000;
++	ssc_allowed = intel_dp_symbol_tg_ssc_allowed(intel_dp);
 +
- 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
- 						  dsc_slice_count,
- 						  bpp_x16, symbol_size,
-diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
-index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
---- a/include/drm/display/drm_dp_helper.h
-+++ b/include/drm/display/drm_dp_helper.h
-@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
- #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
- #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
++	/* The link rate in Mbps, port_clock is in 10 kbps units */
++	link_rate_mbps = crtc_state->port_clock / 100;
++
++	rate_gcd = gcd(adjusted_mode->crtc_clock, link_rate_mbps);
++
++	for (ssc = 0; ssc < 2; ssc++) {
++		spread_x1000 = ssc && ssc_allowed ? 500 : 0;
++		ssc_num = ssc_den - DIV_ROUND_CLOSEST(ssc_den * spread_x1000, 200 * 1000);
++		ssc_gcd = gcd(ssc_num, ssc_den);
++
++		intel_dp_mul_u64_u64((u64)(adjusted_mode->crtc_clock / rate_gcd) *
++				     LL_SYMBOLS_PER_CYCLE * symbol_size * ch_den,
++				     (u64)(hactive_cycles + hblank_cycles) * (ssc_den / ssc_gcd),
++				     data_m[ssc]);
++		intel_dp_mul_u64_u64((u64)(link_rate_mbps / rate_gcd) * crtc_state->lane_count *
++				     adjusted_mode->crtc_htotal * 1000,
++				     (u64)ch_num * (ssc_num / ssc_gcd),
++				     data_n[ssc]);
++
++		/* The link config search already checked that the stream fits. */
++		if (drm_WARN(display->drm, intel_dp_cmp_u128(data_m[ssc], data_n[ssc]) > 0,
++			     "LL symbol data M/N ratio exceeds 1.0 (SSC %s)\n",
++			     str_enabled_disabled(ssc)))
++			return -EINVAL;
++	}
++
++	tg->enable = true;
++	tg->hactive = hactive_cycles;
++	tg->htotal = hactive_cycles + hblank_cycles;
++	tg->chunk_size = chunk_cycles;
++	for (ssc = 0; ssc < 2; ssc++) {
++		tg->mn[ssc].data_m[0] = data_m[ssc][0];
++		tg->mn[ssc].data_m[1] = data_m[ssc][1];
++		tg->mn[ssc].data_n[0] = data_n[ssc][0];
++		tg->mn[ssc].data_n[1] = data_n[ssc][1];
++	}
++
++	return 0;
++}
++
+ int
+ intel_dp_compute_config(struct intel_atomic_state *state,
+ 			struct intel_encoder *encoder,
+@@ -4145,6 +4285,10 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
+ 	}
  
-+int drm_dp_bw_margin_overhead(unsigned long flags);
- int drm_dp_bw_overhead(int lane_count, int hactive,
- 		       int dsc_slice_count,
- 		       int bpp_x16, unsigned long flags);
++	ret = intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
++	if (ret)
++		return ret;
++
+ 	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	/* FIXME: abstract this better */
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index bd508393886906567e9605e87007aff0941635cf..27e9bd7c40da12b811ec7a1902efb13f34969e25 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -232,6 +232,9 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
+ 				  int dsc_slice_count,
+ 				  enum intel_output_format output_format,
+ 				  int link_bpp_x16, unsigned long bw_overhead_flags);
++int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
++			       struct intel_crtc_state *crtc_state,
++			       const struct drm_connector_state *conn_state);
+ 
+ int intel_dp_dsc_bpp_step_x16(const struct intel_connector *connector);
+ void intel_dp_dpcd_set_probe(struct intel_dp *intel_dp, bool force_on_external);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+index c3d6798b6bba35f9a0f80865528405559fc0f81a..be40579657de2a5a97b330d45c297808f4b67993 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+@@ -811,6 +811,11 @@ static int mst_stream_compute_link_for_joined_pipes(struct intel_atomic_state *s
+ 			return -EINVAL;
+ 	}
+ 
++	ret = intel_dp_compute_symbol_tg(connector->mst.dp,
++					 pipe_config, conn_state);
++	if (ret)
++		return ret;
++
+ 	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	return 0;
 
 -- 
 2.25.1
