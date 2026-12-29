@@ -2,82 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5861606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6043F606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PAw62dEi
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=mGiuMEU2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 51EAE10F80F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C2FF910F81E;
 	Tue, 29 Dec 2026 16:35:11 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13CF510F80F
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:34:48 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bd85564de9so44538915e9.2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:34:47 -0800 (PST)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E3E5910F811
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:34:44 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bd84544573so42588385e9.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 08:34:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798562086; x=1799166886;
+ d=amarulasolutions.com; s=google; t=1798562083; x=1799166883;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=rDCd0S8GCaCGAr27bUUj/EHkYcrrgUxfLH1v742ACcE=;
- b=PAw62dEi92R86pRiZJBqOHTNFds9YSRFebsu684ZUYW8LlUZH/W4Jdnx4ZI8gKSij0
- +oOjoD42iKeHDkAswyB+iCqJrXFYJNgoTbHnlInt+NINA8pnS5aVSOKnWF86NXsgLwp2
- zL7mwnUlm/hrtRgc+W8G9X36Ur7Qa9agC20Y0=
+ bh=0Fu4N4Z3B41M+9fUXOR67+m0+zTyUA8PhGkDDjR7ooY=;
+ b=mGiuMEU2h2HHhSp4Jzk+quiMsp3Ne2qPs8RoVKcJXY6mnkvp8F6dlZVM3YsIJKTiDb
+ Y8datZe+EaE7g82PCMgtAzoUh3CCSQApZi/iPPQKg1uEAmAzNcmbAlmA264J9Dt2PYg4
+ /6WHM8NpLZHzT2RnBr/5pYun04xNtvXjpAgz8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798562086; x=1799166886;
+ d=1e100.net; s=20260707; t=1798562083; x=1799166883;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=rDCd0S8GCaCGAr27bUUj/EHkYcrrgUxfLH1v742ACcE=;
- b=LpBOXDG2FQYhJEzx/hTXF5fnr6f8PKryZvPaxuASgt66tFgFpSt7I418gExWVSFVD/
- +JOfX1T4Y8iSjS2ysxco6dWQot9/yu8C7AZmJw5UIlriDxBrw2M/HfGY6sp3Thg9V/Kq
- TVhA+xtNjoWerJJ5ncOzZSZTFr1bvfrChwHTYYwsZIv5AIj62K7bDdUR5wJhLqMEdAUV
- zciqCqBCRRHW/thPBFFVzqU8O3JDGY4PzbiXB1KHE5wGBEuxqSURdNiXrYiDOu9Q1zdN
- YQzTpINSc99c8Ql6pBi7PryHdilaR2g0FDlVIwRbzOhu4F8KZs+KfT3e/m7oVAeaTtal
- UdxA==
+ bh=0Fu4N4Z3B41M+9fUXOR67+m0+zTyUA8PhGkDDjR7ooY=;
+ b=vbYKKW1/K2FAGb9OEk2H/r/FInDdNp+bXMCmvf47peoQ15qytWVxKdIB6Dz4dYP15T
+ 8axPsOc6A73hHlg9TdPUNVmPsvP6MkPa+XY/Gqii7dPRdiEwakWly1/wNpSN66k+8qCp
+ OxG9xx4rjUbkEJabspyPe0/nWFRnwAaQulHN3TagqMN176KxbehVuzr90mC/R4Bgwzdj
+ f5T8NK8XO+uJErpQyTRrgtCNtETHRey7IF+//ULclh/7bqJsBY5YH4bktbJWa1SWnECI
+ 2RPIeo48R2E+Ta7MFcQwaYkuw16jGR/ga20Mjykhxe7/+eO3ItIZaywVwIJWZCnmYwrP
+ LwMQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFU6ofI8hzpYPYGmSL8oxB0ykn3ZA5KuHNxXUorRWMtfrNbNwEtWIGo1Hf47XfgIGLgTMFQ5iIpQoY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHwbr8uIqf7FybRtjF7OOmA5gfjNh2djkQfYDCC/qEwMGL8epdn
- WEm1b+bTLU721HKlz8M0K5hYLhAt861F56ZYL6odvbqqqJghYpIm1O3NTeVLJKxBlX0=
-X-Gm-Gg: AZFdTZcV2GrBI/FN1mkapIRdQFIqw2EKfjQK1w1eWfBeTNGSygk8Gk2vPXfFPHNLbij
- cdvIVEutaUbeGknABBWgJ4+RyGCvgepjDmafdcD/xQ/wIy3Yu79NRpH5rFLNecGvYbFB3rH+S4a
- Jn+xc/EgTUjKFI8y5wnCkOY3dtUkrnbgwRMa9uUV0CPyrxTT914007Dkk58h5PlYkQV8lvHqF6W
- PBRbiqfHu+AsrX9H4m/5fQE8ZSHmllWqJRxnmJweZ6ZcjmPd/9Tc3b5cD8fKXfgNwcydt6layxJ
- CY8FHLU9cbWY+V1v2pJdLjmnNxcgAucDKKjbws/qIwJl1zpk6uzhwH9uX+vNL+ayehHce9z37YU
- TcEOtUO0oLaT3w1kY51OYvpYlieKhby73kI+AvC2VxsZAaE1cCH7qBvzPuQgCO/GYsPk9v6B4gD
- mgbEyxfqoijxdL7KRbtA3m748fMjvgo+QfwIqEd2QJp4YB5gW+uETPN/L/4KaFkYFWxDM7ZSRNP
- r6vaYZqHCettGj1bbfPCIKgdvYaa3H4eCAqdSYoyVqQJheSnRTSrg0sU81qz1zXk+pJlBasyC/A
- hj4FA0oXqA5st9GF9mvRsUYpCUzFXbKbPVqMh/I+B+3RMNm+D2Af22u5UO48O8lXHzVmdXe6tlT
- BD6Vgl5/pO/wB9XHSTjh66V6uCPMOm7H5+OThjwPWAxkQZSp+cWXJ2DvOYTIhpeJezFlVny9ejB
- fW8xg27j3Xehdp++k+JB4er+NXmaqJZ4KWCUADEfbmyHsA
-X-Received: by 2002:a05:600c:8b74:b0:4bc:2528:e971 with SMTP id
- 5b1f17b1804b1-4bdcf89135amr345888625e9.11.1798562086535; 
- Tue, 29 Dec 2026 08:34:46 -0800 (PST)
+ AL+hErEQ5I0qTdw19GcDNMDdI9Y/uAE+pdvJWtp02FQji6ctJT3aHHjUEzdAOQ89zb+wzlkwOys//r7hCM8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uESW274VUomjfwWlibtSWGvpqP3dqDPEyuXqjPrKMhxPvF9NBYX
+ aYh0q33xggo0FZHs7zSQu5vO2lcohyKARhYbzZ2J6zJ8/7Gb0HHM912W468a9QWYaKk=
+X-Gm-Gg: AZFdTZfGMOpVuFSRkEmy4d4fKfQG4EVF+egFodQwm8TboY44ALUb3vKtHO6UuzQIsuO
+ f/NQUHWic0CENyU/NgWJ9gafALiUuVntKyF1Npo/7KfBcGV2dWcgbqTTmogotLmwGS1Ql4RpRPh
+ 45xAv7iO8A4P0P5cMF3hGcGcbCHN459Ag+A0o5i244gc9puORxxJI+iSFwA/066iuUl14Vr/mhC
+ JXCgu2JcwsKZDyjU8NogkKYSZsSXhnYlcY0H3SpkYt5SRd4XXgIVlmStoXR+9/ZqCRcwQdvsngD
+ fSrCnK7bnE4lP6bc+jpXRFtuQH01kQ6gqVN5uHOfvrYhkzJ7VJEgxTMKTaeexGxafQCCIF3zgD1
+ 1iFqbhCbIXPxOg0h0yuqEJ449VDSTgP7Epzj90ZpauhuQDSLir5OxSRnw1A35lRJoQfm0vXsTA8
+ D0lnortdO5/MZzWlv9RiGBvMqztyOy596CFE+aSgkdVHnHL0Ye2BiRrTUAwBsJ/TyPwGBtfa00p
+ 2/Yo/nyXT0zwxrvX19BU6rqW4Hg9wjvUTbYYTDB6mkpEQqYuEMG7USzNhG/LnKcQfrfA3dYBB8D
+ /fLo29ej+TQBewkQW7RU7npAKcZNpayCFrtd58QNL1CbC5zD7DBckWW22GpXrOUTar8O0wVOLHm
+ W5zJf0z3GAnf8JDGlzCMM/NlkoQKyG6IphW3p05x7vvUzzHAN5YaNXYAxCNVzubvFzy+TYJ7FAA
+ f9z7lzHg9moqA9hRh2Sz/tnTdJH+vFJOxgJEB0ePnD1tVm
+X-Received: by 2002:a05:600c:1390:b0:4bd:d632:42bc with SMTP id
+ 5b1f17b1804b1-4bdd63245cemr339016035e9.17.1798562083339; 
+ Tue, 29 Dec 2026 08:34:43 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.45
+ 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 08:34:46 -0800 (PST)
+ Tue, 29 Dec 2026 08:34:42 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>
 Cc: linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>,
- Frank Li <Frank.Li@nxp.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marek Vasut <marex@denx.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Sascha Hauer <s.hauer@pengutronix.de>, Simona Vetter <simona@ffwll.ch>,
- Stefan Agner <stefan@agner.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 6/6] drm/lcdif: Skip the modeset for an equivalent mode
-Date: Tue, 29 Dec 2026 17:34:13 +0100
-Message-ID: <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 4/6] drm/bridge: fsl-ldb: Implement hw state readout
+Date: Tue, 29 Dec 2026 17:34:11 +0100
+Message-ID: <20261229163429.400131-5-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
 References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
@@ -103,99 +102,110 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The clock of a mode read out from the hardware is the one of the
-closest standard refresh rate, which may differ by a few kHz from the
-one of the panel mode. The first commit of a client is then a full
-modeset, although the pixel clock already runs at the rate the panel
-mode asks for, and the state read back after it does not match.
-
-Consider two modes equivalent when they have the same timings and the
-rate of the pixel clock does not change. Clear mode_changed for such
-a mode when the CRTC stays active, and ignore the clock difference in
-the state comparison.
+Read out the state of the bridge from the hardware, so that the first
+modeset can be skipped when the bootloader has already set up the
+display.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-
 ---
 
- drivers/gpu/drm/mxsfb/lcdif_kms.c | 43 +++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/bridge/fsl-ldb.c | 69 ++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-index d784486848da..ce60c463f51a 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-@@ -444,12 +444,35 @@ static void lcdif_crtc_mode_set_nofb(struct drm_crtc_state *crtc_state,
- 	lcdif_set_mode(lcdif, lcdif_crtc_state->bus_flags);
+diff --git a/drivers/gpu/drm/bridge/fsl-ldb.c b/drivers/gpu/drm/bridge/fsl-ldb.c
+index 3ac9fbc46343..5e37586de988 100644
+--- a/drivers/gpu/drm/bridge/fsl-ldb.c
++++ b/drivers/gpu/drm/bridge/fsl-ldb.c
+@@ -13,6 +13,8 @@
+ #include <linux/regmap.h>
+ 
+ #include <drm/drm_atomic_helper.h>
++#include <drm/drm_atomic_state_readout.h>
++#include <drm/drm_atomic_state_readout_helper.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_of.h>
+ 
+@@ -254,6 +256,70 @@ static void fsl_ldb_atomic_disable(struct drm_bridge *bridge,
+ 	clk_disable_unprepare(fsl_ldb->clk);
  }
  
-+/*
-+ * The clock of a mode read out is the one of a standard refresh rate, so
-+ * compare the rates the controller runs at.
-+ */
-+static bool lcdif_mode_equal(struct lcdif_drm_private *lcdif,
-+			     const struct drm_display_mode *cur_mode,
-+			     const struct drm_display_mode *new_mode)
++static int fsl_ldb_readout_state(struct drm_bridge *bridge,
++				 struct drm_atomic_sro_state *state,
++				 struct drm_bridge_state *bridge_state,
++				 struct drm_crtc_state *crtc_state,
++				 struct drm_connector_state *conn_state)
 +{
-+	if (!drm_mode_match(cur_mode, new_mode,
-+			    DRM_MODE_MATCH_TIMINGS |
-+			    DRM_MODE_MATCH_FLAGS |
-+			    DRM_MODE_MATCH_3D_FLAGS |
-+			    DRM_MODE_MATCH_ASPECT_RATIO))
-+		return false;
++	struct fsl_ldb *fsl_ldb = to_fsl_ldb(bridge);
++	struct drm_display_info *info = &conn_state->connector->display_info;
++	bool lvds_format_24bpp, lvds_format_jeida;
++	u32 mask, enabled, reg;
++	int ret;
 +
-+	return cur_mode->clock == new_mode->clock ||
-+	       clk_round_rate(lcdif->clk, new_mode->clock * 1000) ==
-+	       clk_get_rate(lcdif->clk);
++	ret = regmap_read(fsl_ldb->regmap, fsl_ldb->devdata->ldb_ctrl, &reg);
++	if (ret)
++		return ret;
++
++	mask = LDB_CTRL_CH0_ENABLE | LDB_CTRL_CH1_ENABLE | LDB_CTRL_SPLIT_MODE;
++	enabled = (fsl_ldb->ch0_enabled ? LDB_CTRL_CH0_ENABLE : 0) |
++		  (fsl_ldb->ch1_enabled ? LDB_CTRL_CH1_ENABLE : 0) |
++		  (fsl_ldb_is_dual(fsl_ldb) ? LDB_CTRL_SPLIT_MODE : 0);
++
++	/* The pipeline is active but the LVDS channels are not */
++	if ((reg & mask) != enabled)
++		return -EINVAL;
++
++	if (fsl_ldb->ch0_enabled) {
++		lvds_format_24bpp = reg & LDB_CTRL_CH0_DATA_WIDTH;
++		lvds_format_jeida = reg & LDB_CTRL_CH0_BIT_MAPPING;
++	} else {
++		lvds_format_24bpp = reg & LDB_CTRL_CH1_DATA_WIDTH;
++		lvds_format_jeida = reg & LDB_CTRL_CH1_BIT_MAPPING;
++	}
++
++	if (lvds_format_24bpp && lvds_format_jeida)
++		bridge_state->output_bus_cfg.format =
++			MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA;
++	else if (lvds_format_24bpp)
++		bridge_state->output_bus_cfg.format =
++			MEDIA_BUS_FMT_RGB888_1X7X4_SPWG;
++	else if (lvds_format_jeida)
++		bridge_state->output_bus_cfg.format =
++			MEDIA_BUS_FMT_RGB666_1X7X3_SPWG;
++	else
++		return -EINVAL;
++
++	/* Rebuild the rest of the configuration the atomic helpers negotiate */
++	bridge_state->output_bus_cfg.flags = info->bus_flags;
++	bridge_state->input_bus_cfg.format = MEDIA_BUS_FMT_RGB888_1X24;
++	bridge_state->input_bus_cfg.flags = info->bus_flags;
++
++	return 0;
 +}
 +
- static int lcdif_crtc_atomic_check(struct drm_crtc *crtc,
- 				   struct drm_atomic_commit *state)
- {
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
- 	struct drm_device *drm = crtc->dev;
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state,
- 									  crtc);
-+	struct drm_crtc_state *old_crtc_state = drm_atomic_get_old_crtc_state(state,
-+									      crtc);
- 	struct lcdif_crtc_state *lcdif_crtc_state = to_lcdif_crtc_state(crtc_state);
- 	bool has_primary = crtc_state->plane_mask &
- 			   drm_plane_mask(crtc->primary);
-@@ -461,6 +484,14 @@ static int lcdif_crtc_atomic_check(struct drm_crtc *crtc,
- 	bool format_set = false, flags_set = false;
- 	int ret, i;
++static void fsl_ldb_install_state(struct drm_bridge *bridge,
++				  struct drm_bridge_state *bridge_state,
++				  struct drm_crtc_state *crtc_state,
++				  struct drm_connector_state *conn_state)
++{
++	struct fsl_ldb *fsl_ldb = to_fsl_ldb(bridge);
++
++	/* Take the reference fsl_ldb_atomic_enable() would have taken */
++	clk_prepare_enable(fsl_ldb->clk);
++}
++
+ #define MAX_INPUT_SEL_FORMATS 1
+ static u32 *
+ fsl_ldb_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+@@ -299,6 +365,9 @@ static const struct drm_bridge_funcs funcs = {
+ 	.atomic_get_input_bus_fmts = fsl_ldb_atomic_get_input_bus_fmts,
+ 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+ 	.mode_valid = fsl_ldb_mode_valid,
++	.atomic_sro_readout_state = fsl_ldb_readout_state,
++	.atomic_sro_install_state = fsl_ldb_install_state,
++	.atomic_sro_compare_state = drm_atomic_helper_bridge_compare_state,
+ };
  
-+	/* The new mode programs the running controller as the old one. */
-+	if (crtc_state->mode_changed && crtc_state->active &&
-+	    !crtc_state->active_changed && !crtc_state->connectors_changed &&
-+	    lcdif_mode_equal(lcdif, &old_crtc_state->mode, &crtc_state->mode) &&
-+	    lcdif_mode_equal(lcdif, &old_crtc_state->adjusted_mode,
-+			     &crtc_state->adjusted_mode))
-+		crtc_state->mode_changed = false;
-+
- 	/* The primary plane has to be enabled when the CRTC is active. */
- 	if (crtc_state->active && !has_primary)
- 		return -EINVAL;
-@@ -761,9 +792,17 @@ static bool lcdif_crtc_compare_state(struct drm_crtc *crtc,
- {
- 	struct lcdif_crtc_state *l_expected = to_lcdif_crtc_state(expected);
- 	struct lcdif_crtc_state *l_actual = to_lcdif_crtc_state(actual);
--	bool ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected,
--							actual);
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
- 	u32 bus_flags = l_expected->bus_flags & LCDIF_BUS_FLAGS_MASK;
-+	bool ret;
-+
-+	if (lcdif_mode_equal(lcdif, &actual->mode, &expected->mode))
-+		actual->mode.clock = expected->mode.clock;
-+	if (lcdif_mode_equal(lcdif, &actual->adjusted_mode,
-+			     &expected->adjusted_mode))
-+		actual->adjusted_mode.clock = expected->adjusted_mode.clock;
-+
-+	ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected, actual);
- 
- 	/* The bus configuration of a disabled CRTC is not read out */
- 	if (!expected->active && !actual->active)
+ static int fsl_ldb_probe(struct platform_device *pdev)
 -- 
 2.43.0
 
