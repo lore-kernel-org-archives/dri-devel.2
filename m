@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBE8606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D18606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ShAooRaT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcsrEOG5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EA0B10F7E2;
-	Tue, 29 Dec 2026 16:44:02 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD3D710F7E2
- for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:43:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0639110F7E3;
+	Tue, 29 Dec 2026 16:45:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C77EA10F7E3
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 16:45:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 987D3418BF;
- Tue, 29 Dec 2026 16:43:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A67D1F000D9;
- Tue, 29 Dec 2026 16:43:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id EAA82609E1;
+ Tue, 29 Dec 2026 16:45:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7829C1F000D9;
+ Tue, 29 Dec 2026 16:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798562635;
- bh=6A//s6HM01mWqrUVnSQiBj5F32HadtpmPV+ZWyblGLE=;
+ s=k20260515; t=1798562731;
+ bh=8kXlvxq/1PfukAFlqq3eyjSI6NVbId3OUGEm/+AKfPs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ShAooRaTJJu3+oG7Dxm6eWozwBqmcvRpNnAq8thb67gN5TlnetpBImxtXCzqAAMB9
- neIqFa7Orvr4dJNZlvNO1ERPvvBmQqglXubNOwL9yywtwxLCnZF6SZAvWz1H95FQeu
- YSUaPnh5V1b0yMQj/3QlrZDr6yLBqXHh/aH4SMs3PGRgeDZBNXWpYeV35+tEA4Jkkz
- xB9gGsn1ZHyOTTziipaWTmB3mpzpvRyKobUfCigp04SGj9tJOk0jmvsWmin8sGMmsN
- 6aTbIo8L7Nzivwb5ZhW8g0PF9iNaoWvPnXGU4i5aSIbDQHBW17zyo3HocP+/b7uSR0
- vvN3/hNfuz/Gw==
-Message-ID: <sashiko-outbox-291844@kernel.org>
+ b=DcsrEOG5MTN6EjGPtfB4cX8jIpq2Ga+q3v0VmDmCaGv1nKkehKFDGu/922kQGR+Pm
+ lQH/8LkbYEGeTmgqrKX/eQULEelgyAQ3JHyYY4bdx3XDdhEuf3NaJfXdTbAcf2Jtx2
+ jhdNhOwUBgMa4MF7eyfXFShDcE2tSNZ446RBwO4dx4LhjqGi81f+lgVeosDvuGaXAQ
+ Yz71hAk6wjonR6Fw2qceg+t1RZ38UWgTOxaLGmfpo18MUpMY37HHUkr8ZyvG5T9aCd
+ fr6r+lQbrBCX4oFs7zAAqdsqtkmBnKbAL3Engxg1r1HPSSRm3WgdxV+lmcILImsQbf
+ 9L+OIQdDnZBdA==
+Message-ID: <sashiko-outbox-291847@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 5/6] drm/panel: simple: Support hw state readout
+Subject: Re: [RFC PATCH 2/6] drm/lcdif: Stop the controller in hw_reset
 To: "Dario Binacchi" <dario.binacchi@amarulasolutions.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229163429.400131-6-dario.binacchi@amarulasolutions.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261229163429.400131-3-dario.binacchi@amarulasolutions.com>
 References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
- <20261229163429.400131-6-dario.binacchi@amarulasolutions.com>
+ <20261229163429.400131-3-dario.binacchi@amarulasolutions.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:43:55 +0000
+Date: Tue, 29 Dec 2026 16:45:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,79 +61,105 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/panel: simple: nonexistent atomic_sro_enable_resources
-  breaks build
-- [Medium] drm/panel: simple: probe deasserts enable_gpio before hw
-  state readout
-- [Low] drm/panel: simple: sro takeover stalls boot via
-  panel_simple_resume() delays
+- [High] drm/lcdif: nonexistent hw_reset field and symbol in
+  lcdif_mode_config_funcs
+- [Medium] drm/lcdif: unchecked pm_runtime_get_sync() in
+  lcdif_crtc_hw_reset()
+- [Medium] drm/lcdif: lcdif_crtc_hw_reset() is never called during probe
 --
 
-commit c213f6b234e5a6b3a1039fb0f000ca68b05b8b67
+commit 56efff4647387cef79e60a219264dac5d9d88076
 Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-drm/panel: simple: Support hw state readout
+drm/lcdif: Stop the controller in hw_reset
 
-This commit adds an atomic_sro_enable_resources callback to panel-simple
-so that hardware state readout can take the panel's runtime PM reference
-and keep its supply enabled.
+This commit wires up a hw_reset callback for the LCDIF CRTC to disable a
+display controller left running by the bootloader, and assigns
+drm_mode_config_helper_hw_reset to lcdif_mode_config_funcs.
 
-> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
-/panel-simple.c
-> index 4455de340c346..368d8c30360b5 100644
-> --- a/drivers/gpu/drm/panel/panel-simple.c
-> +++ b/drivers/gpu/drm/panel/panel-simple.c
-> @@ -406,11 +406,17 @@ static enum drm_panel_orientation panel_simple_get_=
-orientation(struct drm_panel
->  	return p->orientation;
+> diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lc=
+dif_drv.c
+> index 8e263e6589e65..4849326eea61e 100644
+> --- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
+> +++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
+
+[ ... ]
+
+> @@ -38,6 +39,7 @@ static const struct drm_mode_config_funcs lcdif_mode_co=
+nfig_funcs =3D {
+>  	.fb_create		=3D drm_gem_fb_create,
+>  	.atomic_check		=3D drm_atomic_helper_check,
+>  	.atomic_commit		=3D drm_atomic_helper_commit,
+> +	.hw_reset		=3D drm_mode_config_helper_hw_reset,
+>  };
+
+[Severity: High]
+Does this fail to build because struct drm_mode_config_funcs has no
+hw_reset field and drm_mode_config_helper_hw_reset is undefined?
+
+Neither the struct member in include/drm/drm_mode_config.h nor the helper
+in include/drm/drm_modeset_helper.h exists in the tree, so compiling
+lcdif_drv.c fails unconditionally whenever CONFIG_DRM_IMX_LCDIF is enabled.
+Is a prerequisite DRM core patch missing?
+
+> diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lc=
+dif_kms.c
+> index c67f58a408d0d..f9f72b9cbd8ac 100644
+> --- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
+> +++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
+> @@ -589,6 +589,20 @@ static void lcdif_crtc_atomic_disable(struct drm_crt=
+c *crtc,
+>  	pm_runtime_put_sync(drm->dev);
 >  }
 > =20
-> +static int panel_simple_atomic_sro_enable_resources(struct drm_panel *pa=
-nel)
+> +static void lcdif_crtc_hw_reset(struct drm_crtc *crtc)
 > +{
-> +	return pm_runtime_resume_and_get(panel->dev);
+> +	struct lcdif_drm_private *lcdif =3D to_lcdif_drm_private(crtc->dev);
+> +	struct drm_device *drm =3D lcdif->drm;
+> +
+> +	pm_runtime_get_sync(drm->dev);
+> +
+> +	/* The bootloader may have left the controller running */
+> +	if (readl(lcdif->base + LCDC_V8_DISP_PARA) & DISP_PARA_DISP_ON)
+> +		lcdif_disable_controller(lcdif);
+> +
+> +	pm_runtime_put_sync(drm->dev);
 > +}
 
 [Severity: Medium]
-Does panel_simple_probe() still turn off a bootloader-enabled panel before
-this callback runs?
+Should the return value of pm_runtime_get_sync() be checked before
+accessing LCDIF registers?
 
-panel_simple_probe() requests enable_gpio with GPIOD_OUT_LOW before
-drm_panel_add(), which unconditionally drives the enable pin inactive.
-Because panel->unprepared_time is still zero, the later
-pm_runtime_resume_and_get() -> panel_simple_resume() path also reasserts
-enable_gpio without waiting for p->desc->delay.unprepare.
+If runtime PM resume fails (for instance, imx8m_blk_ctrl_power_on() fails
+to power up the domain), the power domain and clocks stay off.  Reading
+LCDC_V8_DISP_PARA or disabling the controller can then trigger a bus hang
+or SError on i.MX8MP/i.MX93.
 
-Should panel_simple_probe() acquire enable_gpio with GPIOD_ASIS to preserve
-the bootloader state?
+Using pm_runtime_resume_and_get() and returning early on error avoids
+unpowered MMIO accesses and keeps the runtime PM usage count balanced.
 
-[Severity: Low]
-Will pm_runtime_resume_and_get() stall boot with unnecessary power-on
-delays on a panel that is already enabled?
+[ ... ]
 
-panel_simple_probe() leaves the device in RPM_SUSPENDED, so the first
-pm_runtime_resume_and_get() runs panel_simple_resume() and sleeps for
-p->desc->delay.prepare (up to 1000 ms on panels such as
-koe_tx26d202vm0bwa), plus delay.unprepare during early boot.
+> @@ -655,6 +669,7 @@ static const struct drm_crtc_helper_funcs lcdif_crtc_=
+helper_funcs =3D {
+>  	.atomic_flush =3D lcdif_crtc_atomic_flush,
+>  	.atomic_enable =3D lcdif_crtc_atomic_enable,
+>  	.atomic_disable =3D lcdif_crtc_atomic_disable,
+> +	.hw_reset =3D lcdif_crtc_hw_reset,
+>  };
 
-> +
->  static const struct drm_panel_funcs panel_simple_funcs =3D {
->  	.disable =3D panel_simple_disable,
->  	.unprepare =3D panel_simple_unprepare,
->  	.prepare =3D panel_simple_prepare,
->  	.enable =3D panel_simple_enable,
-> +	.atomic_sro_enable_resources =3D panel_simple_atomic_sro_enable_resourc=
-es,
+[Severity: Medium]
+Is lcdif_crtc_hw_reset() ever called during probe?
 
-[Severity: High]
-Does this fail to build because struct drm_panel_funcs has no
-atomic_sro_enable_resources field?
+drm_crtc_helper_funcs.hw_reset is only invoked by drm_mode_config_reset()
+(via drm_mode_config_crtc_reset_with_create_state()), while lcdif_load()
+calls drm_mode_config_create_initial_state(), which skips hw_reset.
 
-include/drm/drm_panel.h does not declare atomic_sro_enable_resources in
-struct drm_panel_funcs, and drivers/gpu/drm/drm_panel.c has no state
-readout hook wired to call it.  This causes a compilation failure whenever
-CONFIG_DRM_PANEL_SIMPLE is enabled.
+As a result, lcdif_crtc_hw_reset() only runs on system resume
+(lcdif_resume() -> drm_mode_config_helper_resume() ->
+drm_atomic_helper_resume() -> drm_mode_config_reset()), leaving a
+bootloader-enabled controller running until lcdif_crtc_atomic_enable().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229163429.4001=
-31-1-dario.binacchi@amarulasolutions.com?part=3D5
+31-1-dario.binacchi@amarulasolutions.com?part=3D2
