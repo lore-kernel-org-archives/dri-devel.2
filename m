@@ -2,44 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFD7606A335
-	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F985606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYBLz8Wp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cc2Fc1lt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58BD710E686;
-	Tue, 29 Dec 2026 15:22:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1CEC10F716;
+	Tue, 29 Dec 2026 15:31:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E57A810E108;
- Tue, 29 Dec 2026 15:21:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16EE410F716;
+ Tue, 29 Dec 2026 15:31:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F349460E90;
- Tue, 29 Dec 2026 15:21:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824161F000D9;
- Tue, 29 Dec 2026 15:21:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 56E6361753;
+ Tue, 29 Dec 2026 15:31:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CB01F000D9;
+ Tue, 29 Dec 2026 15:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798557714;
- bh=tWPDa7kGRBcL+lFFTeoMtpNdoJywlCFZlTglcdHgdDc=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=TYBLz8Wpo6Zkn5evGvSChexki3zDhWMt0OZj7tCgqzkiLrza5kWdn0RJyYnjZMjlO
- RBLAEk8DDfjymWrjww4gGOW4mIR3fruVCNc3LFGImm2/GMR7GNvFpNQYVZGNKiMQua
- VEjb7MLPkI49bLhufAT7Uv5IRGaxcsy9rEZMirYNNIazzqqg4n0asXLSfXiYrT4R1c
- DVdH5potEhMcAG/MujSL0Q0dOdKA2FUYbEIeXNd8eeECdNXfANrX5oijkIQYUO1xFc
- QIzevbV7RhgnJfoGDR9z85Vn0FDsc/GWAT29KAer3/QG4keI93WKodOyLLkjncTSjN
- 6P1Qnzo4Qg+sQ==
-Message-ID: <sashiko-outbox-291715@kernel.org>
+ s=k20260515; t=1798558287;
+ bh=xvqmkItNabz++U0U6hT5xkBF1w78c0DRrlREddgBVHk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Cc2Fc1lt1z0L3U3suKiNloS1LVIJ6ENuhcMoRrLo5+RJQkvLbKWp5Hs6SuvVohPe3
+ QJIF7HHAH4/SeRsRhcnw/7voaPnCQrsBa3+4ReorP2hWzUM75bwCSqB8SZNc61UEOp
+ Hq+ovi4ryi4sSwdBv8Tr6vHSSLm+JSxr26817eLaD7CNIQsX1LaSdzpvP7c3uw7hGw
+ cJqFwhPk5z4I+dD1jeq/KBf9x7+DBSSmysIq6nF8UbbtldgUONIK4Kl9tEASzkH3pz
+ 1iWGt7SBvDzE4+moDcaluy5lpnFeg7CJ/oAP+rUjrUTDrz94FAv0xSkUxvSHI5q3oU
+ PsLU56bOFvARg==
+Message-ID: <sashiko-outbox-291738@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 18/19] drm/i915/dp: Enable the DP symbol TG
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-18-cdaa1f51f953@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v10-18-cdaa1f51f953@intel.com>
+Subject: Re: [PATCH v2] drm/amdgpu: cancel VCE encoding sessions on suspend
+To: =?utf-8?b?4oCMIEZ1d2FraQ==?= <fuwaki.me@outlook.com>, =?utf-8?b?YW1k?=
+ =?utf-8?b?LWdmeEBsaXN0cy5mcmVlZGVza3RvcC5vcmc=?=
+ <amd-gfx@lists.freedesktop.org>
+Cc: =?utf-8?b?ZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZw==?=
+ <dri-devel@lists.freedesktop.org>
+In-Reply-To: <20261229111317.49518-1-fuwaki.me@outlook.com>
+References: <20261229111317.49518-1-fuwaki.me@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:21:54 +0000
+Date: Tue, 29 Dec 2026 15:31:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,164 +61,153 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/i915/dp: unlocked dp_symbol_tg data_m/n writes race with
-  atomic check
-- [Low] drm/i915/dp: 8b/10b mode_valid fallback ignores use_max_params
+- [High] drm/amdgpu: amdgpu_vce_suspend() races with CS/postclose
+  clearing handles
+- [High] drm/amdgpu: amdgpu_vce_suspend() img_size race bypasses VCE BO
+  bounds check
+- [Medium] drm/amdgpu: runtime PM autosuspend cancels live VCE sessions
+- [Medium] drm/amdgpu: VCE 4.0 PSP saved_bo conflicts with handle
+  clearing on suspend
+- [Medium] drm/amdgpu: queued VCE jobs can run after reset despite
+  cleared handles
 --
 
-commit 348001a5938799c4d275a51167af16147515d7ea
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+commit 631bac92b0d6526c912fa6a45986469c169f7b8a
+Author: =E2=80=8C Fuwaki <fuwaki.me@outlook.com>
 
-drm/i915/dp: Enable the DP symbol TG
+drm/amdgpu: cancel VCE encoding sessions on suspend
 
-This commit enables the symbol-based timing generator for 8b/10b MST and
-128b/132b SST/MST on platforms that support it, excluding eDP MSO, and
-adds an 8b/10b mode validation fallback when a UHBR symbol TG config does
-not fit.
+This commit changes amdgpu_vce_suspend() to clear all tracked VCE session
+handles, file pointers, and image sizes and return 0 instead of returning
+-EINVAL when handles are open.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index ae9131fb875ff..c1199038b73fb 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -1308,14 +1308,25 @@ bool intel_dp_has_dsc(const struct intel_connecto=
-r *connector)
->  }
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_vce.c
+> index e2cdd5a46aa24..f217c02dc16d5 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+> @@ -308,15 +308,18 @@ int amdgpu_vce_suspend(struct amdgpu_device *adev)
+>  	if (adev->vce.vcpu_bo =3D=3D NULL)
+>  		return 0;
 > =20
->  /*
-> - * The symbol based timing generator is to be used for 8b/10b MST and 12=
-8b/132b
-> - * SST/MST, but only once all the pieces needed for that are in place, w=
-hich is
-> - * done by a later patch.
-> + * The symbol based timing generator is used for 8b/10b MST and 128b/132b
-> + * SST/MST, but not with eDP MSO, which is only supported with 8b/10b SS=
-T.
->   */
->  bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
->  			    bool is_mst, bool is_uhbr)
->  {
-> -	return false;
-> +	struct intel_display *display =3D to_intel_display(connector);
-> +
-> +	if (!HAS_DP_SYMBOL_TG(display))
-> +		return false;
-> +
+> -	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i)
+> -		if (atomic_read(&adev->vce.handles[i]))
+> -			break;
+> -
+> -	if (i =3D=3D AMDGPU_MAX_VCE_HANDLES)
+> -		return 0;
 > +	/*
-> +	 * TODO: Revisit the MSO exclusion: either cap the eDP MSO link rates to
-> +	 * 8b/10b, or add MSO support to the symbol TG.
+> +	 * Running VCE encoding sessions cannot be preserved across suspend or
+> +	 * GPU reset, so cancel all tracked handles instead of failing suspend
+> +	 * after the VCE hardware has already been stopped.
 > +	 */
-> +	if (!connector->mst.dp && enc_to_intel_dp(connector->encoder)->mso_link=
-_count)
-> +		return false;
-> +
-> +	return is_mst || is_uhbr;
+> +	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i) {
+> +		atomic_set(&adev->vce.handles[i], 0);
+> +		adev->vce.filp[i] =3D NULL;
+
+[Severity: High]
+Can clearing handles[i] before filp[i] without a lock race with concurrent
+CS submission or fd close during a GPU reset?
+
+Userspace is not frozen during GPU reset, and neither amdgpu_cs_ioctl() nor
+amdgpu_driver_postclose_kms() takes adev->reset_domain->sem or checks
+amdgpu_in_reset().
+
+CPU0 (GPU reset)                  CPU1 (amdgpu_cs_ioctl)
+amdgpu_vce_suspend()
+  atomic_set(&handles[i], 0)
+                                  amdgpu_vce_validate_handle()
+                                    atomic_cmpxchg(&handles[i], 0, h)
+                                    filp[i] =3D p->filp
+  filp[i] =3D NULL                  <-- orphans handles[i]
+
+This leaves a non-zero handles[i] with filp[i] =3D=3D NULL, so later lookups
+fail with -EINVAL and amdgpu_vce_free_handles() skips the slot on close,
+leaking it until the next suspend or reset.
+
+Even if filp[i] were cleared before handles[i], an in-flight
+amdgpu_vce_free_handles() or amdgpu_vce_ring_parse_cs{,_vm}() cleanup can
+finish after amdgpu_vce_suspend() and clear a slot that another client has
+already reallocated.  Serializing VCE handle table updates with a lock
+would close both races.
+
+> +		adev->vce.img_size[i] =3D 0;
+> +	}
+
+[Severity: High]
+Can the unlocked write to adev->vce.img_size[i] race with
+amdgpu_vce_ring_parse_cs() and bypass the VCE BO bounds check on
+physical-mode GPUs?
+
+CPU0 (GPU reset)                  CPU1 (amdgpu_cs_ioctl)
+amdgpu_vce_suspend()
+  atomic_set(&handles[i], 0)
+  filp[i] =3D NULL
+                                  amdgpu_vce_ring_parse_cs()
+                                    amdgpu_vce_validate_handle() -> slot i
+                                    vce.img_size[i] =3D img_size[i]
+  vce.img_size[i] =3D 0             <-- leaves handle live with img_size 0
+
+After the reset, a subsequent submission on the same filp matches slot i
+with allocated =3D=3D 0, loads *size =3D 0, and passes size =3D=3D 0 to
+amdgpu_vce_cs_reloc() for context (0x05000001) and MV (0x0500000d) buffers.
+
+On physical-mode VCE (VCE 1.0, VCE 2.0, and VCE 3.0 before Stoney, where
+job->vm is NULL), amdgpu_vce_cs_reloc() is the sole bounds check for those
+buffers, so a 4KB BO passes validation and VCE can DMA out of bounds into
+adjacent VRAM or GTT.
+
+[Severity: Medium]
+Does clearing handles[] here desynchronize kernel handle tracking from VCE
+4.0 PSP saved_bo?
+
+On VCE 4.0 with AMDGPU_FW_LOAD_PSP, vce_v4_0_suspend() copies vcpu_bo
+(stack and per-session VCE_V4_0_DATA_SIZE area) into adev->vce.saved_bo
+before vce_v4_0_hw_fini() stops the ECPU and before handles[] is wiped.
+vce_v4_0_resume() then restores saved_bo instead of zeroing vcpu_bo.
+
+Snapshotting vcpu_bo while the ECPU is active during a GPU reset can save
+and restore corrupted state.  Restoring pre-suspend session memory after
+handles[] is wiped also desynchronizes firmware state from the driver,
+since amdgpu_vce_free_handles() will never send destroy messages for them.
+
+[Severity: Medium]
+Will already-parsed VCE jobs queued in drm_sched entities still execute
+after handles[] has been cleared?
+
+During a GPU reset with AMD_RESET_METHOD_MODE2 or AMD_RESET_METHOD_PCI when
+amdgpu_device_check_vram_lost() returns false, or during S3 suspend,
+vram_lost_counter is not incremented and amdgpu_device_halt_activities()
+leaves queued jobs in their entities.
+
+When the scheduler resumes, amdgpu_job_run() sees matching VM generations
+on non-guilty entities and dispatches those VCE IBs.  A queued create IB
+leaks an untracked firmware session, while a queued encode IB runs against
+a wiped session and can hang VCE.
+
+> =20
+> -	/* TODO: suspending running encoding sessions isn't supported */
+> -	return -EINVAL;
+> +	return 0;
 >  }
 
 [Severity: Medium]
-Can enabling dp_symbol_tg introduce a data race on
-crtc_state->dp_symbol_tg.data_m and data_n during non-blocking Type-C
-modesets?
+Does unconditionally clearing handles[] and returning 0 here let runtime PM
+autosuspend cancel live VCE sessions between frames?
 
-After intel_atomic_swap_state() publishes new_crtc_state and drops
-crtc->mutex, intel_atomic_commit_tail() updates the published state
-without locking.  icl_set_active_port_dpll() writes intel_dpll and then
-calls intel_dp_symbol_tg_set_mn() to store data_m[0..1] and data_n[0..1].
+On displayless or render-offload dGPUs with runtime PM enabled, nothing
+holds a runtime PM reference between frames, and
+amdgpu_pmops_runtime_checks() checks only displays and user queues.
 
-On non-modeset CRTCs, intel_encoders_update_prepare() similarly writes
-data_m and data_n with memcpy() without crtc->mutex.
+After a 5-second idle gap, amdgpu_pmops_runtime_suspend() invokes
+amdgpu_vce_suspend() and wipes the active handles, causing the next frame
+after runtime resume to fail with -ENOENT.
 
-kworker (commit 1)                  CPU1 (commit 2)
-intel_atomic_commit_tail()
-  commit_modeset_enables()
-    ...
-      icl_set_active_port_dpll()
-        crtc_state->intel_dpll =3D ...
-                                    intel_atomic_check()
-                                      intel_crtc_duplicate_state()
-                                      xe3plpd_compute_tc_phy_dplls()
-                                        /* reads new intel_dpll */
-                                      intel_pipe_config_compare()
-                                        /* reads stale/torn data_m/n */
-                                        <-- spurious fastset mismatch
-        intel_dp_symbol_tg_set_mn()
-          tg->data_m[0..1] =3D ...
-          tg->data_n[0..1] =3D ...
-
-If commit 2 sees the updated old_crtc_state->intel_dpll paired with stale
-or torn data_m/data_n words, intel_pipe_config_compare() can fail the
-fastset check, rejecting a non-modeset atomic commit with -EINVAL or
-forcing an unnecessary full modeset.
-
-[ ... ]
-
-> @@ -1551,6 +1563,53 @@ intel_dp_mode_valid_format(struct intel_connector =
-*connector,
->  						  mode->htotal, 0, output_format,
->  						  link_bpp_x16, 0);
-> =20
-> +	/*
-> +	 * A UHBR config with the symbol TG can require more BW than an 8b/10b
-> +	 * config with the pixel TG for the same mode. If the available BW is
-> +	 * limited (e.g. by a DP tunnel) so that the mode only fits with 8b/10b,
-> +	 * validate the mode with the max 8b/10b config, both without and with
-> +	 * DSC.
-> +	 */
-> +	if (drm_dp_is_uhbr_rate(max_link_clock)) {
-> +		struct intel_dp_link_caps_iter iter;
-> +		struct intel_dp_link_config config;
-> +		struct intel_dp_link_caps_order order =3D {
-> +			.key =3D INTEL_DP_LINK_CAPS_ORDER_KEY_BW,
-> +			.dir =3D INTEL_DP_LINK_CAPS_ORDER_DIR_DESC,
-> +		};
-> +
-> +		intel_dp_link_caps_iter_start(&iter, intel_dp->link.caps, order,
-> +					      INTEL_DP_LINK_CAPS_FILTER_ALL);
-> +		for_each_dp_link_config(&iter, &config) {
-> +			int rate, req;
-> +
-> +			if (drm_dp_is_uhbr_rate(config.rate))
-> +				continue;
-> +
-> +			rate =3D intel_dp_max_link_data_rate(intel_dp, config.rate,
-> +							   config.lane_count);
-> +
-> +			fallback_link_clock =3D config.rate;
-> +			fallback_lanes =3D config.lane_count;
-> +
-> +			req =3D intel_dp_stream_link_required(connector, false,
-> +							    config.rate, config.lane_count,
-> +							    target_clock, mode->hdisplay,
-> +							    mode->htotal, 0, output_format,
-> +							    link_bpp_x16, 0);
-> +			if ((mode_rate < 0 || mode_rate > max_rate) &&
-> +			    req >=3D 0 && req <=3D rate) {
-> +				max_link_clock =3D config.rate;
-> +				max_lanes =3D config.lane_count;
-> +				max_rate =3D rate;
-> +				mode_rate =3D req;
-> +			}
-> +
-> +			break;
-> +		}
-> +		intel_dp_link_caps_iter_end(&iter);
-> +	}
-
-[Severity: Low]
-Should this 8b/10b fallback be skipped when intel_dp->use_max_params is
-set?
-
-On a UHBR eDP panel, intel_dp_get_link_train_fallback_values() sets
-intel_dp->use_max_params after a link training failure, causing
-intel_dp_compute_config_limits() to restrict link selection to the single
-max UHBR config.
-
-Without a !intel_dp->use_max_params guard here, a mode that only fits an
-uncompressed 8b/10b config can pass mode validation as MODE_OK and then
-fail atomic modeset with -EINVAL.
+Should amdgpu_pmops_runtime_checks() return -EBUSY while any VCE handle is
+active, or should active handles hold a runtime PM reference?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111317.4951=
+8-1-fuwaki.me@outlook.com?part=3D1
