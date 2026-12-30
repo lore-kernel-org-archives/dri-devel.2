@@ -2,84 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81A8606A684
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 22:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B68606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 23:45:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kssGI8Xs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 16FBB10E1CC;
-	Wed, 30 Dec 2026 22:36:44 +0000 (UTC)
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com
- [74.125.224.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B741310E1CC
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 22:36:42 +0000 (UTC)
-Received: by mail-yx1-f48.google.com with SMTP id
- 956f58d0204a3-683842e70adso845771d50.1
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 14:36:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798670201; cv=none;
- d=google.com; s=arc-20260327;
- b=j5fbZwNcVwMt4CWgg3PMcAlpK92zyEMS+Sta67FQ0qHqceCi6KFm/j6UP50RGaJR/J
- +ib6DL3/NIteJ2VrA33VsrHYV1qhJuipzPK2EhyJd+f6wF0W9NECM7j68Ub4OXLxHh5G
- jTXYjYkoNPKiCa+NMcwSiiQe0OA7RVSyFCGC+tfJByzkYKm4IqNG9QjWZ5eQ6lt2Ophk
- 6sBQRDTS4K+UYgX99fZgJIN6DFEXX2kxC0zl/nl/2eU6blsdq2MFwaUINML+RU+6rqBA
- shfxlSl2Zfz5za9hW5lk4qA0EossFSPGf8J6BwWrXiFTAOYAtPhmxUGqXar/kOGF3ePA
- agKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :reply-to:in-reply-to:references:mime-version;
- bh=jE6HV3oozC/+oUPj5N7YIuD7mUUpBPNjgG6HAywxvJc=;
- fh=jaye88s5jtQ8nvqnyL/q81cMS+iJdYCw2SCD7UYb+NU=;
- b=LLxmk/mgd/I9EEZdOv3bQrLMeHS65GxZ9ZvPkMKvMd+8nVQPeowXQ+SuzNKHx2qby1
- tG21RRhA6iZypFI/lOibPz2ssJBuUtoTPj2b/Q9ygPZS8otqXXSJeoKjUgkxoUODQ+eE
- 7Nx5NwnWYdbjG8R/B2rhJBYDpUpz7nvY2mkKeVi9S7Pou3UCrexkkUdbcHNCsOHc0gH9
- iFtBOO/wIeoy8r84SBiISui+/nw3kCbrHVzGQZJV7OILTziJC3vsX8PfyJgHq4bu34gG
- N5kaxvADU94hlFGPYF/ekxpK8UfQuELoltJDjsTsxIiIbmMa91C5fZcPUSvseofOMmWy
- j0+Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798670201; x=1799275001;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jE6HV3oozC/+oUPj5N7YIuD7mUUpBPNjgG6HAywxvJc=;
- b=AKqKvpdPKjbF6wN1vMxmkoO5Q1gRELtaJdoogHP8WlhwnK0ngVDAvtN3W32SXqVK7g
- +i26Sd6fdQAIB7yMYLagBeoHyN33DoyPUYW3mykxtWwh0FOyNoG8PnbUFfgUt0mzma8G
- MFyz/h5qw0xDWl4oLLQbvzJsufF3T+5tv5iKruFxA92rmE28SQ3Hx1EeovzXVdU3paIX
- 0ahVCetfsx6PLRwqMxsuxHmb9OY8cdL3tqWhCV8PaTZ+m0TbnD66kb4nCAdk7PkpK2Rl
- qd5CEpbUHWZfECPU2+V9a2jlHvSOIkTu0zobVL689afRZor0GnP8JS50bLqReA9ft03Q
- cm7g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHDU0yF61OvE1H/1GDrQ2uuiRxPnbWmjxMgXfIyb/eJyBmX7chYKT/mFlu+u51N4kqvYKu93LEiSc8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG0w9Z9I/w8HXThpojWksrG+pLqw3YtF1wNaKrKnQI61Zv6Gdrn
- 1ifV6oNkkKWJnERquxZJ016ZVuvGTKHHUKz5t96L/fXUiaH1ie0gV56TIWgCsQ4S0mTerYU0nKl
- RXDvINJq/AQlvwPMZjSZdbaayJyK574o=
-X-Gm-Gg: AZFdTZeBc9iwwk+K5SL2e89/OE/wqCepMIsZhlm2ACjwgQlqMkf9QTGWpWFrPsaS+D9
- 9i1Jgx7hP91vMikVIv91i6AGoNWOuUy8127A69yYamLTem7VDoNj+STOUYwoXwJNKoBMYrdGpRz
- 50BiY/3/W/0GFfse+3RJG6HQGQ5YTAQWg3lbUrt1HOZklCxDrV/E7wikEMeBWLUad8q/WLL1FhN
- mOFvMgiP8uvbH+jCaugKqVkbkLYvMEXzeVonIuA9JgXE3ODn1AEUO0jVd1uJutaoAfIn0sjh+m+
- L249BihzdVP7C1x9nFvE91dUbNQus3/gTaqVXxOLjZZ92qBwhpdGkgc3vF0iMSanLkGeYMpItK/
- 640TUJQ6Un9UfIxUaGW+i/KMV5TjLSt6AWZUhIVR8ta2FOs/MT49WCW6KoURn6HaZ2+tl7D00r2
- VyOzmurcAFPaMVFqoFjh8qutn2EnTurnd5rYvo980q2y79zQ==
-X-Received: by 2002:a05:690e:4411:b0:67c:1e37:2a8a with SMTP id
- 956f58d0204a3-6820eb7e213mr5449200d50.41.1798670201557; Wed, 30 Dec 2026
- 14:36:41 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2605410E021;
+	Wed, 30 Dec 2026 23:45:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 142E610E021;
+ Wed, 30 Dec 2026 23:45:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B36DB42E49;
+ Wed, 30 Dec 2026 23:45:01 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798674301;
+ b=FYCi6wiKIHILZgkmY6gnTfNQLJ0FCeRppPdWDByfupsvJIbZlclJEHP6/TpbnN4xc16l
+ w6v9sbS8BRuDtVeOdICXd+ZbKtbOH0+Gu7kDjf03PA3uNw4dKcVLbzOTtivTPVVeoUliD
+ sx2kzGJ5SJTYS2BNrCaOQcaka1FZ9k3qP/0tMr5v+lvgSuWjQ+rxL/isJqXabv10aZOzQ
+ OO0LqdR5bqT1ttj7aQjKl3kEbfMXL0yOZGUQ0jRQleb8FvRjEdq25tVIVmZXTKfA5A6yt
+ poMZQcwKD4SIQjHpoRZlM2/Otv5aaCyl3z9GE+339hvThXfaiYFaKTd1LpEmSGAsKWg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798674301;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=5wPcyaQm52eMr61s9o660OxrHwrSKQXgYxWFdB5YaCw=;
+ b=zrFNuQxYwinNdco3DVgF/E4Fyo9FcStQGXvLTmHwXNaAwYcsjgGrxAABatTTILNs78ku
+ oIFz69zTic3M5TiHD3XJsXvdOeMzIXhVr067uQIkMbpwNInSGKgutPzorbs21auVTcoPx
+ 5yENPMcynAsrw+2cNEm/5SbsmV5lt21Z18A0cdO6EpO0wEVe2zNkMOdyKUqxmkMcXIHXU
+ nq2LwTYLM9wkYobNL5doHH6lztDvvnQDUQFe5c86Qu9gjAJy9nPnaELbxqpDNQfa+FaQN
+ ufmfIH8ScbzYdo2nNyIIOSn/TH1jBkLHs+S6S9O+Gxqa+5NPwDb6jpKGjsB/VvSLCkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2DFC21F000DA;
+ Wed, 30 Dec 2026 23:45:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798674301;
+ bh=5wPcyaQm52eMr61s9o660OxrHwrSKQXgYxWFdB5YaCw=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=kssGI8XskodxXbFPphhDCAzgZRp/DWNbCqizvFFi0W0S3BdS0pWRDshA2xbGWEZYC
+ ffmegO535Y8/+VFOUt5sfAE7/mzeAbU9Bxhk+HY2jh4/d6CzxB0ulcPXRBMvyhiJLy
+ cNAiHXVxB6v+mTd3TJbtiXEwy+sxA1CSp0GaqHqdDsEMgryZfRowRfnAJhwOkADq22
+ aUt9vkSrhATc+Lcv7UmfFDysFFnolthamWe/qDRMUZBm1ouk8H8h1fsHihugnWyGqZ
+ 3hfXGKGgPwqm9Um6Qs6/S+f1q+OdJ/I5SL4OYvCsxS94LjH6kV6VChrnBub/dronWl
+ sMwMTLIQa1qyg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 9457F58CC7;
+ Wed, 30 Dec 2026 23:45:00 +0000 (UTC)
+From: Zakaria Mahsin via B4 Relay <devnull+zakariamahsin.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 18:44:36 -0500
+Subject: [PATCH] drm/nouveau/kms: fix dithering_depth property comparison
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261230-bradfitz-vop2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com>
- <20261230-bradfitz-vop2-endpoint-interface-id-v5-1-b5e00755bbb9@danga.com>
- <sashiko-outbox-293063@kernel.org>
-In-Reply-To: <sashiko-outbox-293063@kernel.org>
-From: Brad Fitzpatrick <brad@danga.com>
-Date: Wed, 30 Dec 2026 14:36:30 -0800
-X-Gm-Features: Aa3M54p648qsSLTyKJhS5lvqScD_kne1JYTNgdeXW_q2md_ExpV0C0g3RWL-23A
-Message-ID: <CAKPOmqNea1V0y+ZeKArxK7moRJ9aHb7e9vNzOBn13qyVAbLirg@mail.gmail.com>
-Subject: Re: [PATCH v5 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-nouveau-dithering-depth-v1-1-c44bbd060d74@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBswpaKuEi1KZ3I2GloRRHdPW
+ v7F+w9kSkIZxuqBRJdkiaFEU1dg/RI2QnGlQSvdNdooDPG8aDnRyeELDRs62g+P7cpDy2x7xwa
+ K3hOx3P95mt/3A8fdoxZpAAAA
+X-Change-ID: 20261230-nouveau-dithering-depth-5bf95ffc7df3
+To: Lyude Paul <lyude.paul@maintainer.cc>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ Zakaria Mahsin <zakariamahsin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798674300; l=1152;
+ i=zakariamahsin@gmail.com; s=20261230; h=from:subject:message-id;
+ bh=qcmHg8HarC19Hy5NplCdKMvDRsKzRNCMUjfaDcYkuJM=;
+ b=/dTTtXwktuWcJCUmh7sLahw2m15TkKpUI9+8zMX1dW24CcfLCjT7jIfCXTIn+uaF0q//1859y
+ ZqVV3v/wpQIDpZfluSFOgRqBbN3LpGgS72+35Sc4o1oT3A+XAL0pUWN
+X-Developer-Key: i=zakariamahsin@gmail.com; a=ed25519;
+ pk=WukH/6OoGhMOIA/gLTqU78a8g33CbROoxyCWwJGYQuc=
+X-Endpoint-Received: by B4 Relay for zakariamahsin@gmail.com/20261230 with
+ auth_id=2057
+X-Original-From: Zakaria Mahsin <zakariamahsin@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,70 +96,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: brad@danga.com
+Reply-To: zakariamahsin@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 8:25=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: display: vop2: missing upper bound on endpoint reg
-> --
->
-> commit 26a315a6ca99c8ee4441526c9c70b36a3805a1f9
-> Author: Brad Fitzpatrick <brad@danga.com>
->
-> dt-bindings: display: vop2: require the output interface id in port endpo=
-ints
->
-> This patch adds an endpoint subschema under VOP2 video ports requiring a =
-reg
-> property with a minimum value of 1 to match the ROCKCHIP_VOP2_EP_* output
-> interface IDs.
->
-> > diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchi=
-p-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-v=
-op2.yaml
-> > index 93da1fb9adc47..0ad3a7ba79425 100644
-> > --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > @@ -112,6 +112,19 @@ properties:
-> >          $ref: /schemas/graph.yaml#/properties/port
-> >          description: Output endpoint of VP0/1/2/3.
-> >
-> > +        patternProperties:
-> > +          "^endpoint(@[0-9a-f]+)?$":
-> > +            $ref: /schemas/graph.yaml#/properties/endpoint
-> > +            description: |
-> > +              The reg value is the VOP2 output interface id, one of th=
-e
-> > +              ROCKCHIP_VOP2_EP_* defines from
-> > +              dt-bindings/soc/rockchip,vop2.h.
-> > +            properties:
-> > +              reg:
-> > +                minimum: 1
-> > +            required:
-> > +              - reg
->
-> [Severity: Low]
-> Should reg also have an upper bound such as maximum: 11?
->
-> include/dt-bindings/soc/rockchip,vop2.h only defines interface IDs 1 thro=
-ugh
-> 11.  Without a maximum (or per-SoC constraints in allOf), an out-of-range
-> endpoint reg still passes dtbs_check and hits the default branch in
-> rk3568_set_intf_mux(), leaving the interface mux unprogrammed at runtime.
+From: Zakaria Mahsin <zakariamahsin@gmail.com>
 
-I answered this question already on a previous patchset version.
+In nouveau_conn_atomic_set_property(), handling of the dithering_depth
+property erroneously compares val against asyc->dither.mode instead of
+asyc->dither.depth. Fix the comparison so updating dithering_depth works
+properly when val matches the current dithering_mode.
 
-It'd be nice if the bot remembered context.
+Signed-off-by: Zakaria Mahsin <zakariamahsin@gmail.com>
+---
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(I tried it but it wasn't worth the maintenance cost. Protecting
-against zero is the best bang for the maintenance buck.)
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29fcd..435cda0ef 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -195,7 +195,7 @@ nouveau_conn_atomic_set_property(struct drm_connector *connector,
+ 		}
+ 	} else
+ 	if (property == disp->dithering_depth) {
+-		if (asyc->dither.mode != val) {
++		if (asyc->dither.depth != val) {
+ 			asyc->dither.depth = val;
+ 			asyc->set.dither = true;
+ 		}
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-nouveau-dithering-depth-5bf95ffc7df3
+
+Best regards,
+-- 
+Zakaria Mahsin <zakariamahsin@gmail.com>
+
+
