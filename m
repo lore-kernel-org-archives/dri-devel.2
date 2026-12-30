@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A12606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F143606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nR10ZBCs
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bYLgtntu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2668610E165;
-	Wed, 30 Dec 2026 06:53:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 49A0210E165
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:53:05 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 71D9C61302;
- Wed, 30 Dec 2026 06:53:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF2E1F000D9;
- Wed, 30 Dec 2026 06:53:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798613584;
- bh=Vtu5Tuv6MYigYDPaC/CFsd3tGdbdVro6dCBu7t9yryU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nR10ZBCs9ywOaopFaZFtPJpvRLAT9DthBYGDjCAG1xMB7G9SIrBZvw1yF4o0BneRP
- Iz+3Zh+YaDz3qcqrkiu7oIqbDbC3/vio0SJcUI6YTJc2WTSh9W0BT0OI7sbAU/kONh
- R5ss5+HtsT5Tfhalqy65ASZk+VqqH5jVtNPzHjLNkk5TAFXbB2HISPV42fmECa5mNL
- 8FT7jqXDbagROrZqx9FEfs08Az6XMeKiK1ODPPibHlXPlji6HZQ8fTID5TQpVQaoRb
- 2saAJAG2kYJybMAvRSI5O4v479BBfErIXakHrOhQ8WOa0BiEbRVhJLPwiJaL383rNB
- Xa3I2LV81GUhw==
-Message-ID: <sashiko-outbox-292389@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: display: panel: Add Novatek NT37802
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-jshekhar-nt37802-v3-1-4dd8e67520a8@oss.qualcomm.com>
-References: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
- <20261230-jshekhar-nt37802-v3-1-4dd8e67520a8@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79B4810E1EB;
+	Wed, 30 Dec 2026 06:53:50 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5629410E1EB;
+ Wed, 30 Dec 2026 06:53:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vv
+ vb0SoWwvGQPglMhbO9/FrPmRrPeW0p9CM7IM6S/D4=; b=bYLgtntuh7MB9oMYmW
+ YkONc9n3IRzsjDGn4cNWinSnOLUWPmlmA4jQzkvog/cA/rYVKytej0P72+w4fqq8
+ qh5vtWXDJbgpgBQiFuEgyVnRqzfryZg8dGUiK9v54UX5r1OMSjvgU963LULEXl6/
+ e49L517TlggMZLOF1M5w/5M1w=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id
+ _____wD3P0VqqjRrWjInTg--.51784S2; 
+ Wed, 30 Dec 2026 14:53:30 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drm/amdkfd: fix race freeing process_info on VM destroy
+Date: Wed, 30 Dec 2026 14:53:29 +0800
+Message-ID: <20261230065329.2567307-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:53:03 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3P0VqqjRrWjInTg--.51784S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxArWfAr17ZF15Jw4kJF4kXrb_yoW5GF1kpF
+ 1fZr1jyr48ua18Kr9rAa18XFy0yan7ua1fGr12g343uw15Ar9Yq343GFyj93s5Cr4Ska1a
+ yrsrJ3yUJF42v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbwIDUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qus-Gs0qmtI2wAA37
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,85 +52,74 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: nt37802: models EXT_DVDD select pin as required
-  exvdd-supply
---
+amdgpu_amdkfd_gpuvm_destroy_cb() decrements process_info->n_vms under
+process_info->lock. It then drops the lock and reads
+process_info->n_vms again to decide whether to free process_info.
 
-commit 6774e3f4ec80da92a7d3490273d5bad9700e2afc
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+On multi-GPU systems, two compute VMs sharing one amdkfd_process_info
+can be destroyed at the same time (from amdgpu_vm_fini() on separate
+render fds, or against the kfd_process_device_init_vm() error path).
+Both threads decrement n_vms (2 -> 1 -> 0), drop the lock, and see
+n_vms == 0. Both then tear down and free process_info, its eviction
+fence, pid, and mutexes (double-free and use-after-free). One thread
+can also read process_info->n_vms after the other frees process_info.
 
-dt-bindings: display: panel: Add Novatek NT37802
+Capture (--process_info->n_vms == 0) in a local bool while holding
+process_info->lock. Check that local variable after unlocking.
 
-This commit extends the Novatek NT37801 panel binding to also document the
-Novatek NT37802 panel, adding a required exvdd-supply property and an examp=
-le
-for novatek,nt37802.
+This bug started in amdgpu_amdkfd_gpuvm_destroy_process_vm(). Commit
+ede0dd86f45a ("drm/amdgpu: Add kfd2kgd interface to acquire an existing
+VM") moved it into amdgpu_amdkfd_gpuvm_destroy_cb().
 
-> diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt37=
-801.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.=
-yaml
-> index ff7afe5467b67..571bc5887877a 100644
-> --- a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
-> +++ b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-[ ... ]
+Fixes: a46a2cd103a8 ("drm/amdgpu: Add GPUVM memory management functions for KFD")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-> +  exvdd-supply: true
->    vci-supply: true
->    vdd-supply: true
->    vddio-supply: true
-> @@ -40,6 +44,18 @@ required:
-> =20
->  additionalProperties: false
-> =20
-> +if:
-> +  properties:
-> +    compatible:
-> +      contains:
-> +        const: novatek,nt37802
-> +then:
-> +  required:
-> +    - exvdd-supply
-> +else:
-> +  properties:
-> +    exvdd-supply: false
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index 694ef0722ae6..ac5e8f026336 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1619,20 +1619,21 @@ void amdgpu_amdkfd_gpuvm_destroy_cb(struct amdgpu_device *adev,
+ 				    struct amdgpu_vm *vm)
+ {
+ 	struct amdkfd_process_info *process_info = vm->process_info;
++	bool last_vm;
+ 
+ 	if (!process_info)
+ 		return;
+ 
+ 	/* Update process info */
+ 	mutex_lock(&process_info->lock);
+-	process_info->n_vms--;
++	last_vm = (--process_info->n_vms == 0);
+ 	list_del(&vm->vm_list_node);
+ 	mutex_unlock(&process_info->lock);
+ 
+ 	vm->process_info = NULL;
+ 
+ 	/* Release per-process resources when last compute VM is destroyed */
+-	if (!process_info->n_vms) {
++	if (last_vm) {
+ 		WARN_ON(!list_empty(&process_info->kfd_bo_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_valid_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_inval_list));
+-- 
+2.54.0
 
-[ ... ]
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
 
-> +            vci-supply =3D <&vreg_l13b_3p0>;
-> +            vdd-supply =3D <&vreg_l11b_1p2>;
-> +            vddio-supply =3D <&vreg_l12b_1p8>;
-> +            exvdd-supply =3D <&display_panel_vdd>;
-
-[Severity: Medium]
-As reported by Krzysztof Kozlowski on v2 [1], should the EXT_DVDD pin be
-modeled as a required exvdd-supply regulator alongside vdd-supply?
-
-On the NT37802, EXT_DVDD is a digital select pin that chooses between the
-internal DVDD LDO and an external DVDD supply, not a separate voltage rail.
-In commit "drm/panel: Add driver for Novatek NT37802", exvdd is requested
-without any voltage or load configuration, unlike vdd, vddio, and vci.
-
-Making exvdd-supply unconditionally required locks this wrapper regulator i=
-nto
-the Devicetree ABI and forces every novatek,nt37802 DTS to provide one even
-when EXT_DVDD selects the internal LDO.  Could this instead model the actual
-hardware pin and match the EXT_DVDD pin name?
-
-[1] https://lore.kernel.org/r/9b05fd08-7bfc-462b-81b8-a560350f4235@kernel.o=
-rg
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-n=
-t37802-v3-0-4dd8e67520a8@oss.qualcomm.com?part=3D1
