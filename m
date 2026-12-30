@@ -2,45 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE5D606A689
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 20:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C77B60A2601
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWC30+uq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfTs+U1S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9FC7B10EE76;
-	Wed, 30 Dec 2026 20:03:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D92C10EE76
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 20:03:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5BFAD10EFC9;
+	Wed, 30 Dec 2026 21:26:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0AF6E10E185
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:26:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DD4E260CA9;
- Wed, 30 Dec 2026 20:02:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583D01F000DA;
- Wed, 30 Dec 2026 20:02:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BBD4643C01;
+ Wed, 30 Dec 2026 21:26:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7791F000DB;
+ Wed, 30 Dec 2026 21:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798660979;
- bh=pbU+Ui8I1UPnfMmc5CIL6zA92tV32QfxDxuk5N/sCqM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=WWC30+uqxL0otjgvbtGrGngg50t4gC1Lfcy2DrWHBeOg5f1aZWLr/wF7BygMKnDGV
- qVror+eI+WDjskIKe2bDjxFS4OgwoJUY92g09fG3DP3Q0UvkhCVBmGDHQhHCbXbEhI
- iDY4Z9llKsi1esLsHVYog6dk5a6pbq66e0AFiuFdTKgiiD0R1nFUzmT+dBVag6IpWO
- SaCYAHtYZs1Wp9n8dYmOojFCyiX5kM+EfF7qQfb40Rqm56FoIANFauVgIBGdAReloG
- JE+u/PCwa45EsYnpc9H5HbbXwBddejI2ckKKLscfYXCTfv4HwRK7OKjWmNS8fX7CeM
- IUHQVl0OzUakg==
-Message-ID: <sashiko-outbox-293264@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] drm/panel: Add Samsung S6E3FA3/S6E3FA5 panel driver
-To: "Vladlen Grachev" <webholt@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-op3t-panel-v1-2-86800fa5ea80@gmail.com>
-References: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
- <20261230-op3t-panel-v1-2-86800fa5ea80@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798666004;
+ bh=ZpOMEjMWHrU8m6+6IE3cK/Do7lJTW/ND9uJZXX+mcq0=;
+ h=From:Subject:Date:To:Cc;
+ b=GfTs+U1SMDohnU6UruEddG2Bm6VcIKjP5RCa2db3WIK0xlve72Z0Nx7maELDI/qDc
+ hb3T2f2rz6IgxKvBpqS1OVL+V7t+HI0ka+GdL+4iJmg6Kb23YoNV2Ajj7qd39eJfRr
+ x/8NUZpGcU1Xrvj9GulVmqZPtyspMQ+RQRcjdZ+eDNLRcopMgrlOG/SI+rLY8hRl3M
+ nkn0XJJ4M601EFjyI5XrJVQOG+3QJ1IjJ8DJ8o5hc6xRyjWKo/YAtm2jkkn6QGVP7j
+ KNKouoz0m7bYGuZDgLv2jamhsBgf/THivJqTGb2Qc3c+B1lQ1tLMPcdtNsJ6vyqOtU
+ EzHGWJYtsjbWw==
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Subject: [PATCH v6 00/20] accel: ethosu: Cmd stream validation fixes
+Date: Wed, 30 Dec 2026 15:26:11 -0600
+Message-Id: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:02:58 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOTU7DMBAF4KtUXmM0Hv+z4h6IhZtMGrcoQXYag
+ arcHbtIlCbq8mnmezMXlilFyuxld2GJ5pjjOJRgnnas6cNwIB7bkhkCGnBoOU39mM+8i1+UOZF
+ 20hnyAMAK+Ux0HRTx9v6b83l/pGaqHXWjj3ka0/f13izq3oPqWXDgUpnOU3DWi+b1RGmgj+cxH
+ VjtnvGmPaiVxqqtsVY6q01QGy3/a7fSsmjloSMUGp3pNlr9aQHoV1pVHQJqQtTW0UbrmxYIK62
+ L1tgq7UPT7t3958uy/ADJ65sLswEAAA==
+X-Change-ID: 20260827-ethosu-fixes-ee58386e9000
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,246 +56,113 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/panel: s6e3fa5_bl_update_status() misuses
-  backlight_is_blank()
-- [Medium] drm/panel: s6e3fa5_probe() backlight sysfs races with DSI
-  attach/detach
-- [Medium] drm/panel: s6e3fa5_probe() drives enable_gpio high before
-  power-on
-- [Medium] drm/panel: unsynchronized dsi->mode_flags and transfers in
-  s6e3fa5
-- [Low] drm/panel: s6e3fa5_bl_update_status() skips LPM restore on error
-- [Low] drm/panel: s6e3fa5_probe() sets video-mode DSI flags in command
-  mode
---
+The series was getting a bit long, so I split out the cmd stream 
+validation fixes from the error path, close/unbind, lifetime, etc. 
+fixes. It's a mixture of AI reported issues, different solutions to 
+other posted issues and fixes[1] and my own fixes. It also adds U85 OFM 
+transpose, resize and IFM upscaling support.
 
-commit c5bdb22ce29f8910e9a2ddb1833d549de7755171
-Author: Vladlen Grachev <webholt@gmail.com>
+The series adds rejecting OFM transpose in cmd stream, but then a later
+patch adds support for it. I did this so the rejection can be
+backported, but maybe supporting OFM transpose is small enough that it
+should just be backported too?
 
-drm/panel: Add Samsung S6E3FA3/S6E3FA5 panel driver
+Rob
 
-This commit adds a MIPI DSI panel driver for the Samsung S6E3FA3 and
-S6E3FA5 1080x1920 AMOLED command-mode panels used in the OnePlus 3 and
-OnePlus 3T, along with its Kconfig, Makefile, and MAINTAINERS entries.
+[1] https://lore.kernel.org/all/20260717061145.1478139-1-zhaoguohan@kylinos.cn
 
-Link: https://github.com/msm8916-mainline/linux-mdss-dsi-panel-driver-gener=
-ator
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_msm8996/blob/3a7=
-c7509843471485bb2585d7bc555cec5bf9770/arch/arm64/boot/dts/15811_PVT2/dsi-pa=
-nel-samsung_s6e3fa3_1080p_cmd.dtsi
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_msm8996/blob/3a7=
-c7509843471485bb2585d7bc555cec5bf9770/arch/arm64/boot/dts/15811_PVT2/dsi-pa=
-nel-samsung_s6e3fa5_1080p_cmd.dtsi
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+---
+Changes in v6:
+- New patch for handling U85 OFM storage mode none
+- Require IFM upscaling mode to be none for elementwise operations on 
+  U65 and U85, including operations that skip the IFM read.
+- For resize, use OFM_DEPTH_M1 for input channel bounds and allow resize
+  commands to omit IFM_DEPTH_M1.
+- Require IFM_DEPTH_M1 only for regular convolution and REDUCE_SUM 
+  pooling. Use OFM_DEPTH_M1 for depthwise convolution and other
+  pooling modes that read IFM. Elementwise bounds already use the
+  output depth and broadcast flags.
+- Link to v5: https://patch.msgid.link/20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org
 
-> diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c b/drivers/gpu/=
-drm/panel/panel-samsung-s6e3fa5.c
-> new file mode 100644
-> index 0000000000000..6f0029bb94d5a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c
-> @@ -0,0 +1,325 @@
+Changes in v5:
+- Drop all but cmd stream validation patches
+- IFM upscaling also supported on U65
+- Fix U85 shared DMA stride mode and mixed contiguous/strided U65 DMA.
+  Ignore stale bounds for inactive weight and scale streams.
+- Correct resize bounds for signed offsets and programmed input sizes.
+- New patch to reject U85 IFM broadcasting on U65
+- Fixes for handling multiple weight streams and U85 fast weights mode
+- Handle accumulator size mismatch with IFM2 size and ensure ACC_FORMAT 
+  is set.
+- Drop "accel: ethosu: Account for kernel dilation in IFM size" which 
+  wasn't correct.
+- Link to v4: https://patch.msgid.link/20261029-ethosu-fixes-v4-0-4aa25e22578e@kernel.org
 
-[ ... ]
+Changes in v4:
+- More patches added for existing issues raised by Sashiko in v3 and
+  local runs
+- Combined the 2 patches for unknown cmds and unhandled parameters into
+  one patch
+- Link to v3: https://patch.msgid.link/20260908-ethosu-fixes-v3-0-490fe215286f@kernel.org
 
-> +static int s6e3fa5_on(struct s6e3fa5 *ctx)
-> +{
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	ctx->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> +
-> +	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 20);
-> +	ctx->desc->init(&dsi_ctx);
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 96);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
-> +static int s6e3fa5_off(struct s6e3fa5 *ctx)
-> +{
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 40);
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 160);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
+Changes in v3:
+- Address Sashiko comments
+- Another runtime-PM fix for driver remove()
+- Add a fix for NHCWB16 bounds calculation
+- Link to v2: https://patch.msgid.link/20260904-ethosu-fixes-v2-0-3767738756a4@kernel.org
 
-[Severity: Medium]
-Can concurrent backlight updates race with s6e3fa5_on() and s6e3fa5_off()
-on dsi->mode_flags and DSI transfers?
+Changes in v2:
+- Dropped first 5 patches which are already applied
+- Patches 11-17 and 19 are new patches with more cmd stream validation
+- Add fix to diable clocks on PM setup failure
+- Rework the runtime-PM to suspend after initialization and before
+  drm_dev_register(). This simplifies the error clean-up in probe.
+- Handle quiescing jobs before scheduler teardown
+- Rework the cmd stream register initialization tracking to use a bitmap
+  of registers instead of relying on initial state values.
+- Handle U85 DMA 2D/3D modes correctly
+- Link to v1: https://patch.msgid.link/20260827-ethosu-fixes-v1-0-346f9ea8791c@kernel.org
 
-drm_panel_prepare() and drm_panel_unprepare() hold panel->follower_lock,
-whereas sysfs brightness writes enter s6e3fa5_bl_update_status() under
-bd->ops_lock and bd->update_lock.  Because s6e3fa5_create_backlight()
-leaves props.power at BACKLIGHT_POWER_ON, backlight_is_blank() is false
-during the initial prepare:
+---
+Rob Herring (Arm) (20):
+      accel: ethosu: Prevent command stream export
+      accel: ethosu: Move DMA mode to src/dst struct
+      accel: ethosu: Track command stream register setup
+      accel: ethosu: Factor buffer bounds checks
+      accel: ethosu: Fix NHCWB16 bounds calculation
+      accel: ethosu: Validate secondary streams
+      accel: ethosu: Reject unsupported commands and params
+      accel: ethosu: Validate all feature map tiles
+      accel: ethosu: Account for feature map element size
+      accel: ethosu: Validate convolution parameter
+      accel: ethosu: Validate accumulator input
+      accel: ethosu: Restrict dynamic IFM2 weights
+      accel: ethosu: Split U65 and U85 DMA length validation
+      accel: ethosu: Validate OFM transpose
+      accel: ethosu: Validate resize operations
+      accel: ethosu: Ensure cmd stream is multiple of 4 bytes
+      accel: ethosu: Require active weight streams setup
+      accel: ethosu: Support IFM upscaling
+      accel: ethosu: Reject IFM broadcast on U65
+      accel: ethosu: Support U85 OFM storage mode none
 
-CPU0                             CPU1
-drm_panel_prepare()
-  s6e3fa5_on()
-    dsi->mode_flags |=3D LPM
-    mipi_dsi_msleep(..., 20)
-                                 brightness_store()
-                                   s6e3fa5_bl_update_status()
-                                     dsi->mode_flags &=3D ~LPM  <-- data ra=
-ce
-                                     mipi_dsi_dcs_set_display_brightness()
-    ctx->desc->init()  <-- sent in HS mode, interleaved with brightness
+ drivers/accel/ethosu/ethosu_device.h |   32 ++
+ drivers/accel/ethosu/ethosu_gem.c    | 1046 +++++++++++++++++++++++++++++++---
+ 2 files changed, 993 insertions(+), 85 deletions(-)
+---
+base-commit: 6e8dbddc4acb64890f71dc7db75e7c9dfa597b0b
+change-id: 20260827-ethosu-fixes-ee58386e9000
 
-mipi_dsi_device_transfer() reads dsi->mode_flags locklessly on every
-transfer, so this can send init or shutdown commands in the wrong LP/HS
-mode or interleave brightness writes with test-key sequences and power-off.
-Serializing prepare, unprepare, and backlight updates with a shared mutex
-(and checking panel prepared state) would prevent the race.
+Best regards,
+--  
+Rob Herring (Arm) <robh@kernel.org>
 
-[ ... ]
-
-> +static int s6e3fa5_bl_update_status(struct backlight_device *bl)
-> +{
-> +	struct mipi_dsi_device *dsi =3D bl_get_data(bl);
-> +	u16 brightness =3D backlight_get_brightness(bl);
-> +	int ret;
-> +
-> +	/*
-> +	 * The DSI link may be off while the backlight is blanked. The
-> +	 * brightness is sent again when the panel is enabled.
-> +	 */
-> +	if (backlight_is_blank(bl))
-> +		return 0;
-
-[Severity: Medium]
-Is backlight_is_blank() the right check here?
-
-When userspace blanks the backlight via sysfs bl_power or
-drm_panel_disable() calls backlight_disable(), returning early drops the
-brightness 0 write; because s6e3fa5_panel_funcs has no .disable callback,
-drm_panel_disable() leaves the panel lit.
-
-Conversely, s6e3fa5_create_backlight() leaves props.power at
-BACKLIGHT_POWER_ON (0) and props.state at 0, so backlight_is_blank() is
-false before the first enable (or after a failed prepare when
-drm_panel_enable() still runs), allowing brightness writes to send DSI
-transfers to a powered-off panel.  Checking !ctx->panel.prepared instead
-(as sofef00_panel_bl_update_status() does in panel-samsung-sofef00.c)
-handles both cases.
-
-> +	dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +
-> +	ret =3D mipi_dsi_dcs_set_display_brightness(dsi, brightness);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should MIPI_DSI_MODE_LPM still be restored in dsi->mode_flags when
-mipi_dsi_dcs_set_display_brightness() fails?  Also,
-mipi_dsi_dcs_set_display_brightness() is deprecated in favor of
-mipi_dsi_dcs_set_display_brightness_multi().
-
-[ ... ]
-
-> +	ctx->enable_gpio =3D devm_gpiod_get(dev, "enable", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(ctx->enable_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->enable_gpio),
-> +				     "Failed to get enable-gpios\n");
-> +
-> +	ctx->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(ctx->reset_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-> +				     "Failed to get reset-gpios\n");
-
-[Severity: Medium]
-Should enable_gpio be requested with GPIOD_OUT_LOW instead of
-GPIOD_OUT_HIGH?
-
-The binding defines enable-gpios as active-high, and probe asserts
-reset_gpio right below while vddio and vdda are still off.  Requesting
-enable_gpio high drives it before regulators are enabled and leaves it
-asserted if probe defers or fails, or while the panel sits unprepared.
-
-Also, s6e3fa5_power_off() calls regulator_bulk_disable() before
-deasserting enable_gpio instead of reversing s6e3fa5_prepare()'s power-on
-order.
-
-[ ... ]
-
-> +	dsi->lanes =3D 4;
-> +	dsi->format =3D MIPI_DSI_FMT_RGB888;
-> +	dsi->mode_flags =3D MIPI_DSI_MODE_VIDEO_BURST | MIPI_DSI_MODE_VIDEO_HSE=
- |
-> +			  MIPI_DSI_MODE_NO_EOT_PACKET |
-> +			  MIPI_DSI_CLOCK_NON_CONTINUOUS;
-
-[Severity: Low]
-Should MIPI_DSI_MODE_VIDEO_BURST and MIPI_DSI_MODE_VIDEO_HSE be dropped
-here?  This is a command-mode panel with MIPI_DSI_MODE_VIDEO unset, and
-DSI host drivers that check MIPI_DSI_MODE_VIDEO_BURST without gating on
-MIPI_DSI_MODE_VIDEO (such as dsi_phy_init() in
-drivers/gpu/drm/stm/dw_mipi_dsi-stm.c) will miscalculate the lane PLL
-clock.
-
-[ ... ]
-
-> +	ctx->panel.backlight =3D s6e3fa5_create_backlight(dsi);
-> +	if (IS_ERR(ctx->panel.backlight))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
-> +				     "Failed to create backlight\n");
-> +
-> +	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_mipi_dsi_attach(dev, dsi);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to attach to DSI host\n");
-
-[Severity: Medium]
-Can backlight sysfs writes race with devm_mipi_dsi_attach() during probe
-and devm_mipi_dsi_detach() during teardown?
-
-s6e3fa5_create_backlight() publishes the backlight sysfs attributes with
-props.power set to BACKLIGHT_POWER_ON before devm_mipi_dsi_attach() runs,
-and mipi_dsi_device_transfer() does not check dsi->attached:
-
-CPU0                             CPU1
-s6e3fa5_probe()
-  s6e3fa5_create_backlight()
-                                 brightness_store()
-                                   s6e3fa5_bl_update_status()
-                                     dsi->mode_flags &=3D ~LPM  <-- data ra=
-ce
-                                     ops->transfer()  <-- before attach
-  devm_mipi_dsi_attach()
-    dsi_host_attach()
-      ... =3D dsi->mode_flags
-
-On unbind or probe failure, devres also runs devm_mipi_dsi_detach() before
-unregistering the backlight, allowing sysfs writes to call ops->transfer()
-on an already-detached DSI device.  Guarding s6e3fa5_bl_update_status() on
-!ctx->panel.prepared avoids both windows while keeping backlight
-registration before devm_drm_panel_add().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-op3t-panel=
--v1-0-86800fa5ea80@gmail.com?part=3D2
