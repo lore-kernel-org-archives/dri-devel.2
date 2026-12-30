@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE50606A683
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A13606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAG+9Qyu
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jefan19N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13B2110E580;
-	Wed, 30 Dec 2026 18:13:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ADE6510E0BE;
+	Wed, 30 Dec 2026 18:18:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F248910E580;
- Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B94D710E581
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:18:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AB73840509;
- Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701C01F000CE;
- Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9830D43E43;
+ Wed, 30 Dec 2026 18:18:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0711F1F000C2;
+ Wed, 30 Dec 2026 18:18:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798654429;
- bh=HkkGP2jgXkk1CvrNTXDwetLo8iodP9frtXET3egQURI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LAG+9Qyu91FvscBJBOXESNgF+EfmJqfMSrZNQrGh4HLZ60fvQThCMcG7yJeFKa+rG
- f3x67RMDgwLy5qxFPkSV//3FAupmvIykuq8xEYfjgjixHZrDzqaaWKBsxdQw69e+8M
- MKr2tDSUNtuMfPsNmsvCTG04HhvawL5pfIfGEMhddNe9/omv2769m/k6oLDUMmc2gd
- kEs1ZV7v3mvhz54+/ywsl0XLXvRV2cKRyszr5Y3CAOz2Ma7Ab4XW4nxAK4wo9LGELg
- aHYfEKuwS/ESZ8irh1NNm/d0xFprLIAvHvBfZAJu5UsykQ5yGs3smnnTgiFYIeCxnI
- y8ynMFvIoEyGA==
-Message-ID: <sashiko-outbox-293178@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] drm/amdgpu: invalidate stale userptr mappings
- when a CS fails
-To: "Gyula Sebok" <gyula.sbk@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261230175738.261074-4-gyula.sbk@gmail.com>
-References: <20261230175738.261074-1-gyula.sbk@gmail.com>
- <20261230175738.261074-4-gyula.sbk@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798654690;
+ bh=tBcnx84jIXf4sImc/cbd9pv5sMsxNoylQJFqbrT8NNY=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=jefan19NL9jyD/PUAmCnDBDyY6y3Y4LMNp5ornB+bKdpSPdx+8kxjaKbWw3ynRdWr
+ 6wyc6NcUP2QYtdxjGSNzfWGWbUSAqnGXPYT3OIfvilMharI6WwFnQt0peO5o02oO3L
+ RjzP6rMFY8IEfz2opYe4tzoU19s8Ix/Idwa2sB2wg9/7S+xqMsLI1ip1ZBx9ewBNjU
+ AaooNZ063mdLdzAvUr5CdVmIHI9lfScolYwk4dVIjEU+B2llwPD2aQIx5wRSZF8IM8
+ lMjE+Gg6hYjDJdYyynq/Nzort6orOaLJ35xyRFzFSvJNRUieUdNWEJUfs331NCpnki
+ SLCHkap9vlZlw==
+Date: Wed, 30 Dec 2026 20:18:06 +0200
+Message-ID: <4356b212cba146af922151ce0c48288f@kernel.org>
+From: Konstantin Sinyuk <ksinyuk@kernel.org>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Koby Elbaz <elbaz.koby@gmail.com>, Oded Gabbay <ogabbay@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/habanalabs/gaudi2: free the event queue IRQ with
+ the right dev_id
+In-Reply-To: <20261126141100.44391-2-fourier.thomas@gmail.com>
+References: <20261126141100.44391-2-fourier.thomas@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:13:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,110 +51,29 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdgpu: redundant notifier_lock and scan on
-  amdgpu_cs_submit() -EAGAIN
---
+Hi Thomas,
 
-commit 06e3d85e5f1fd335b469491ae6799c970ea64d33
-Author: Gyula Sebok <gyula.sbk@gmail.com>
+On Thu, Nov 26, 2026 at 15:10:53 +0100, Thomas Fourier wrote:
+> +	free_irq(irq, &hdev->event_queue);
 
-drm/amdgpu: invalidate stale userptr mappings when a CS fails
+This looks good to me. The error path now uses the same
+dev_id as request_irq() and the normal teardown path.
 
-This commit adds amdgpu_cs_invalidate_userptrs() to mark invalidated userptr
-BOs for VM update when a command submission fails after
-amdgpu_cs_vm_handling(), amdgpu_cs_sync_rings(), or amdgpu_cs_submit().
+I also checked the error paths under QEMU/KASAN with
+mocked PCI and IRQ operations. All tests passed.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd=
-/amdgpu/amdgpu_cs.c
-> index 71cd630998a43..e8752eeb44d26 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> @@ -1466,6 +1466,23 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs=
-_parser *parser)
->  	amdgpu_bo_unref(&parser->uf_bo);
->  }
-> =20
-> +/* Mark userptr BOs invalidated during the CS again, their PTEs can be s=
-tale */
-> +static void amdgpu_cs_invalidate_userptrs(struct amdgpu_cs_parser *p)
-> +{
-> +	struct amdgpu_bo_list_entry *e;
-> +	unsigned int i =3D 0;
-> +
-> +	if (!p->num_ranges)
-> +		return;
-> +
-> +	mutex_lock(&p->adev->notifier_lock);
-> +	amdgpu_bo_list_for_each_userptr_entry(e, p->bo_list) {
-> +		if (!amdgpu_hmm_range_valid(p->ranges[i++]))
-> +			amdgpu_vm_bo_invalidate(e->bo, false);
-> +	}
-> +	mutex_unlock(&p->adev->notifier_lock);
-> +}
-> +
->  int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file =
-*filp)
->  {
->  	struct amdgpu_device *adev =3D drm_to_adev(dev);
-> @@ -1513,21 +1530,23 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void =
-*data, struct drm_file *filp)
-> =20
->  	r =3D amdgpu_cs_vm_handling(&parser);
->  	if (r)
-> -		goto error_fini;
-> +		goto error_invalidate;
-> =20
->  	r =3D amdgpu_cs_sync_rings(&parser);
->  	if (r)
-> -		goto error_fini;
-> +		goto error_invalidate;
-> =20
->  	trace_amdgpu_cs_ibs(&parser);
-> =20
->  	r =3D amdgpu_cs_submit(&parser, data);
->  	if (r)
-> -		goto error_fini;
-> +		goto error_invalidate;
-> =20
->  	amdgpu_cs_parser_fini(&parser);
->  	return 0;
-> =20
-> +error_invalidate:
-> +	amdgpu_cs_invalidate_userptrs(&parser);
->  error_fini:
->  	amdgpu_cs_parser_fini(&parser);
->  	return r;
+I haven't tested this on physical hardware, but given
+the scope of the change, I don't see that as a blocker.
 
-[Severity: Medium]
-When amdgpu_cs_submit() returns -EAGAIN, does routing through
-error_invalidate re-acquire adev->notifier_lock and re-scan the userptr
-ranges unnecessarily?
+Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
 
-amdgpu_cs_submit() already holds the device-wide adev->notifier_lock and
-checks amdgpu_hmm_range_valid() across p->ranges before unlocking.  Jumping
-to error_invalidate drops and re-acquires that lock and scans the userptr
-entries a second time while p->exec still holds the VM and BO locks.
-
-Because amdgpu_hmm_invalidate_gfx() holds adev->notifier_lock across
-dma_resv_wait_timeout(), releasing and re-acquiring it can stall the
-retrying CS thread behind an unrelated MMU invalidation with those
-reservation locks still held.
-
-Invalidating stale userptr BOs inline inside amdgpu_cs_submit() before
-unlocking adev->notifier_lock would avoid the extra lock acquisition,
-duplicate scan, and lock-drop stall window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230175738.2610=
-74-1-gyula.sbk@gmail.com?part=3D3
+Thanks,
+Konstantin
