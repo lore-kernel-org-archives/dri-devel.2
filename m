@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B532F606A683
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B3A606A683
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2/r8ViU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLnkfM5m
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BF2A10EF55;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 72DB810EF92;
 	Wed, 30 Dec 2026 21:27:45 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E101210EF92
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:26:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 552FE10E5F2
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:26:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 662A160A9C;
- Wed, 30 Dec 2026 21:26:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD251F000DA;
- Wed, 30 Dec 2026 21:26:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CE71560603;
+ Wed, 30 Dec 2026 21:26:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DB1F000DC;
+ Wed, 30 Dec 2026 21:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798666009;
- bh=Pr1WtMPYbJva/hZrRXheA1lv8FlhIQFRrXoqaipeTwk=;
+ s=k20260515; t=1798666012;
+ bh=WVn/4OBpiuwPuLJ1cbf+xz3jT7/lXKzCfJvdGaPL6rs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=b2/r8ViURlfEsvqXohUD7E0S2UUMofs7J7R5J374ECGJr5iU5V7sTG2utTaEwZ+i5
- riKSYrPRE5T79v3yrJrhlumD5AJENZ7SBYQwPdmTSLgyhscx6DTm2JKV0CgboCRf7j
- z8ZlXs7OlQJVl9OneNBbmjnUdz8U8S6ZEtyeRJpPuoNMgOomKwBZ1ZEYINW4bnocL0
- 6vBL8v6q0bdv0V+celf9wLW2gtDzx5oHIfe2NFR8sleg5U4kBYV4EFtNIWzuw9tvri
- Es6fk43j+YRlscrPgN44wr99DzMJKXbg3gHhRS8NpE2auya4dUzof9L+VLoSFHs24H
- raq99+aDA/0Yw==
+ b=SLnkfM5mEdgrMJICj9n0yy7CiUtQxTAjnoI7U8luMZlLpNM+1VVnpzFykAm74bRx5
+ TPbj8wUvJY4xMJZCrXmw6B98lzt84ecYxtfa1bJIKiS7hEXVZo9GqX3ZUVBNRM5JZj
+ zk78rDgIzOAYuamPc6qF9rMYUZBf6x+pjOko3MyhImWm1CVdnUiY5Q5UuFW/J8SZQ/
+ giw6W2NdeKWfB4nGMDogg6SgklGVyKZ+UhfxU/RyIUNUjgswwd+Wg65Z0EyDEUpp1p
+ eUuzHBZxA5MyE57WIHVhyDAWYqywczyTEOw84v+M2lxibcDmUFYmig5G6sloopc4ue
+ naqnGCSJIZgzw==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:13 -0600
-Subject: [PATCH v6 02/20] accel: ethosu: Move DMA mode to src/dst struct
+Date: Wed, 30 Dec 2026 15:26:15 -0600
+Subject: [PATCH v6 04/20] accel: ethosu: Factor buffer bounds checks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-2-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-4-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -59,67 +59,83 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-U65 DMA mode is programmed independently for source and destination.
-Keep it in each endpoint rather than the global DMA state, in preparation
-for separating U65 and U85 transfer-length calculations.
+Move the repeated command-stream buffer range validation into a
+helper in preparation for validating all weight and scale streams.
 
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - Clarify that independent source/destination mode is specific to U65;
-   no code changes.
+ - No changes.
 
 v2:
- - new patch
+ - Adjust due to previous patch
 ---
- drivers/accel/ethosu/ethosu_gem.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/accel/ethosu/ethosu_gem.c | 37 +++++++++++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index c046aee42687..2b9c98251c94 100644
+index c6350128d151..cea79ca50383 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -110,6 +110,7 @@ int ethosu_gem_create_with_handle(struct drm_file *file,
+@@ -432,6 +432,25 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
+ 	return addr;
+ }
  
- struct dma {
- 	s8 region;
-+	s8 mode;
- 	u64 len;
- 	u64 offset;
- 	s64 stride[2];
-@@ -118,7 +119,6 @@ struct dma {
- struct dma_state {
- 	u16 size0;
- 	u16 size1;
--	s8 mode;
- 	struct dma src;
- 	struct dma dst;
- };
-@@ -171,7 +171,7 @@ static u64 cmd_to_addr(u32 *cmd)
- static u64 dma_length(struct ethosu_validated_cmdstream_info *info,
- 		      struct dma_state *dma_st, struct dma *dma)
- {
--	s8 mode = dma_st->mode;
-+	s8 mode = dma->mode;
- 	u64 len = dma->len;
++static int buffer_size(struct ethosu_validated_cmdstream_info *info,
++		       struct cmd_state *st, struct buffer *buf, s8 region,
++		       u16 region_cmd, u16 base_cmd, u16 length_cmd)
++{
++	u64 end;
++
++	if (region < 0 || !cmd_state_reg_is_set(st, region_cmd) ||
++	    !cmd_state_reg_is_set(st, base_cmd) ||
++	    !cmd_state_reg_is_set(st, length_cmd))
++		return -EINVAL;
++
++	if (check_add_overflow(buf->base, (u64)buf->length, &end))
++		return -EINVAL;
++
++	info->region_size[region] = max(info->region_size[region], end);
++
++	return 0;
++}
++
+ static int calc_sizes(struct drm_device *ddev,
+ 		      struct ethosu_validated_cmdstream_info *info,
+ 			      u16 op, u16 param, struct cmd_state *st,
+@@ -491,26 +510,20 @@ static int calc_sizes(struct drm_device *ddev,
+ 		dev_dbg(ddev->dev, "op %d: W:%d:0x%llx-0x%llx\n",
+ 			op, st->weight[0].region, st->weight[0].base,
+ 			st->weight[0].base + st->weight[0].length - 1);
+-		if (!cmd_state_reg_is_set(st, NPU_SET_WEIGHT_REGION) ||
+-		    !cmd_state_reg_is_set(st, NPU_SET_WEIGHT_BASE) ||
+-		    !cmd_state_reg_is_set(st, NPU_SET_WEIGHT_LENGTH))
++		if (buffer_size(info, st, &st->weight[0], st->weight[0].region,
++				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT_BASE,
++				NPU_SET_WEIGHT_LENGTH))
+ 			return -EINVAL;
+-		info->region_size[st->weight[0].region] =
+-			max(info->region_size[st->weight[0].region],
+-			    st->weight[0].base + st->weight[0].length);
+ 	}
  
- 	if (len == U64_MAX)
-@@ -664,13 +664,14 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				st.dma.src.region = -1;
- 			else
- 				st.dma.src.region = param & 0x7;
--			st.dma.mode = (param >> 9) & 0x3;
-+			st.dma.src.mode = (param >> 9) & 0x3;
- 			break;
- 		case NPU_SET_DMA0_DST_REGION:
- 			if (param & 0x100)
- 				st.dma.dst.region = -1;
- 			else
- 				st.dma.dst.region = param & 0x7;
-+			st.dma.dst.mode = (param >> 9) & 0x3;
- 			break;
- 		case NPU_SET_DMA0_SIZE0:
- 			st.dma.size0 = param;
+ 	if (scale) {
+ 		dev_dbg(ddev->dev, "op %d: S:%d:0x%llx-0x%llx\n",
+ 			op, st->scale[0].region, st->scale[0].base,
+ 			st->scale[0].base + st->scale[0].length - 1);
+-		if (!cmd_state_reg_is_set(st, NPU_SET_SCALE_REGION) ||
+-		    !cmd_state_reg_is_set(st, NPU_SET_SCALE_BASE) ||
+-		    !cmd_state_reg_is_set(st, NPU_SET_SCALE_LENGTH))
++		if (buffer_size(info, st, &st->scale[0], st->scale[0].region,
++				NPU_SET_SCALE_REGION, NPU_SET_SCALE_BASE,
++				NPU_SET_SCALE_LENGTH))
+ 			return -EINVAL;
+-		info->region_size[st->scale[0].region] =
+-			max(info->region_size[st->scale[0].region],
+-			    st->scale[0].base + st->scale[0].length);
+ 	}
+ 
+ 	len = feat_matrix_length(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
 
 -- 
 2.53.0
