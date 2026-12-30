@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08130606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9DB60A3836
 	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTtZqmwd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oH7R2rM0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C07410EFEE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C15710EFF1;
 	Wed, 30 Dec 2026 21:27:12 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8905B10EF55
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:26:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B361A10E5F2
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:27:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 726F743306;
- Wed, 30 Dec 2026 21:26:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFFC31F000DB;
- Wed, 30 Dec 2026 21:26:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3581560CA4;
+ Wed, 30 Dec 2026 21:27:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FC751F000E4;
+ Wed, 30 Dec 2026 21:27:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798666014;
- bh=2qKp0pw9B9o+iporrV91Z5XJu9JFS2Mjs1GgRxQwQ10=;
+ s=k20260515; t=1798666024;
+ bh=K5Zn1W56YIw71sWc+ippuX+NrFMKGmuZstedIwe3CfI=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=YTtZqmwd4N4Sp8CUYH3Bj2BsYcIZQneIlD2GdStKyN7w704AI/CEgPRn15COv8SLN
- 8dJ/M0Dc6EV4I0gzVH+nI2biqn0eksSuL/EguMjuyFUG9BZCukJUVdrRS6NctIeX8r
- HorYOSCwpfuW4u3SKc8xGpVP85UHY6Y7wmHydQIGtJlGCyG5uUysPuQcU7uImXF6i+
- P1gD99ltxSk8Y9hrDcmSlVfOqcM0YC/9ie+qyGLZhY+al0odU2z6y8uX5LP/cE4j1X
- KugY18eOqGFfrh0ij3JNEmljV0n6/nw8hHhSv8jDvLChN0TCOeuGbl9NcX89Ssc3R9
- cthhgJBWQruHw==
+ b=oH7R2rM0Kcdw1wBAknIdpBJhA8xhwDtC/A3PlnZCZwX3ZulqxxTXq7gBfhOX/QdAf
+ 3EQ0o2a8aioJgvhzZfA4BxRiu04FS4sYHQFP/LxM9EaTCRqaNfdqdxP84abtOzXQWX
+ tYM2FYBo0TqpxvM7CywwCtEKA4/YzNFvm/06oEpL7zSFOqgyKUWu+PnpVVBmjNz7oM
+ 26Gp9nbGrprEHQEmGF1haQwqGnKYjAADcDcBEzoKhrAEiAiPcEJIt3dP7DyvNolEtM
+ OeOG1tdf+zdV2nk6vhMOqGWMhFn+b5FxhC6S9/2KcYs8zu4VZSsFZ2QBrLtY3cqr68
+ ICtNfk4CFM08Q==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:16 -0600
-Subject: [PATCH v6 05/20] accel: ethosu: Fix NHCWB16 bounds calculation
+Date: Wed, 30 Dec 2026 15:26:22 -0600
+Subject: [PATCH v6 11/20] accel: ethosu: Validate accumulator input
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-5-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-11-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
  Frank Li <Frank.Li@nxp.com>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- sashiko-bot@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,41 +59,135 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Ethos-U NPU inherently processes NHCWB16 data in 16-channel bricks.
-The NHCWB16 address calculation uses the final channel of the last
-accessed brick. If the channel depth modulo 16 is less than 15, the
-hardware will still read or write the full 16-element brick.
+The U85 ACC_FORMAT command can select IFM2 as the accumulator
+input. This is used by null-pool operations and can also be used
+by convolution. Track this selection and validate the IFM2 feature
+map against the OFM extent before submitting the operation.
+
+U85 accumulator restore reads 32 or 64 bits according to ACC_FORMAT,
+regardless of the programmed IFM2 precision. Require IFM2 precision to
+match that width before using it to calculate the input bounds.
+Otherwise a stream can advertise a smaller element size and pass
+validation with a buffer smaller than the hardware reads. Also reject
+reserved accumulator formats whose read width is not modeled.
 
 Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Reported-by: sashiko-bot@kernel.org
-Closes: https://lore.kernel.org/all/20260905010523.866411F00A3D@smtp.kernel.org/
+Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - No changes.
+ - Ensure ACC_FORMAT has been set when accumulator input is used
+ - Handle accumulator size mismatch with IFM2 size
 
-v3:
+v4:
+ - Accumulator input should not be checked for elementwise ops
+
+v2:
  - new patch
 ---
- drivers/accel/ethosu/ethosu_gem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/accel/ethosu/ethosu_device.h |  4 ++++
+ drivers/accel/ethosu/ethosu_gem.c    | 45 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
 
+diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
+index c1cae47ab0e2..716c648c2dfd 100644
+--- a/drivers/accel/ethosu/ethosu_device.h
++++ b/drivers/accel/ethosu/ethosu_device.h
+@@ -123,6 +123,7 @@ enum ethosu_cmds {
+ 	NPU_SET_KERNEL_WIDTH_M1 = 0x120,
+ 	NPU_SET_KERNEL_HEIGHT_M1 = 0x121,
+ 	NPU_SET_KERNEL_STRIDE = 0x122,
++	NPU_SET_ACC_FORMAT = 0x124,
+ 	NPU_SET_WEIGHT_REGION = 0x128,
+ 	NPU_SET_SCALE_REGION = 0x129,
+ 	NPU_SET_DMA0_SRC_REGION = 0x130,
+@@ -177,6 +178,9 @@ enum ethosu_cmds {
+ 	NPU_SET_WEIGHT3_LENGTH = 0x4095,
+ };
+ 
++#define NPU_ACC_FORMAT_INPUT_MASK	GENMASK(5, 4)
++#define NPU_ACC_INPUT_IFM2		2
++
+ #define ETHOSU_SRAM_REGION	2	/* Matching Vela compiler */
+ 
+ struct ethosu_perfmon;
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index cea79ca50383..9fd19138b3a6 100644
+index a874b89c6f5b..307b6e0d264f 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -414,9 +414,10 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
- 	case 1: //nhcwb16:
- 		element_size = BIT((fm->precision >> (ofm ? 1 : 2)) & 0x3);
+@@ -155,6 +155,7 @@ struct feat_matrix {
+ struct cmd_state {
+ 	DECLARE_BITMAP(cmd0, NPU_CMD0_REGS);
+ 	DECLARE_BITMAP(cmd1, NPU_CMD1_REGS);
++	u8 acc_input_precision;
+ 	struct dma_state dma;
+ 	struct buffer scale[2];
+ 	struct buffer weight[4];
+@@ -533,6 +534,36 @@ static int feat_matrix_size(struct ethosu_device *edev,
+ 					  max_len);
+ }
  
-+		/* NHCWB16 accesses the complete final channel brick. */
- 		if (check_mul_overflow(c / 16, (u64)fm->stride_c, &offset) ||
- 		    check_add_overflow(addr, offset, &addr) ||
--		    check_mul_overflow(16 * x + (c & 0xf), element_size, &offset) ||
-+		    check_mul_overflow(16 * x + 15, element_size, &offset) ||
- 		    check_add_overflow(addr, offset, &addr))
- 			return U64_MAX;
- 		break;
++static int
++calc_acc_input_size(struct drm_device *ddev,
++		    struct ethosu_validated_cmdstream_info *info,
++		    struct cmd_state *st)
++{
++	struct ethosu_device *edev = to_ethosu_device(ddev);
++	u64 len;
++	int ret;
++
++	if (!ethosu_is_u65(edev) &&
++	    !cmd_state_reg_is_set(st, NPU_SET_ACC_FORMAT))
++		return -EINVAL;
++
++	if (!st->acc_input_precision)
++		return 0;
++
++	/* ACC_FORMAT selects the read width, not IFM2_PRECISION. */
++	if (((st->ifm2.precision >> 2) & 0x3) != st->acc_input_precision)
++		return -EINVAL;
++
++	/* The accumulator has one input value for each OFM element. */
++	ret = feat_matrix_size(edev, info, st, &st->ifm2,
++			       FEAT_MATRIX_IFM2, st->ofm.width,
++			       st->ofm.height[2], st->ofm.depth, false, &len);
++	dev_dbg(ddev->dev, "ACC IFM2:%d:0x%llx-0x%llx\n",
++		st->ifm2.region, st->ifm2.base[0], len);
++
++	return ret;
++}
++
+ static int buffer_size(struct ethosu_validated_cmdstream_info *info,
+ 		       struct cmd_state *st, struct buffer *buf, s8 region,
+ 		       u16 region_cmd, u16 base_cmd, u16 length_cmd, bool optional)
+@@ -655,6 +686,9 @@ static int calc_sizes(struct drm_device *ddev,
+ 			       true, &len);
+ 	dev_dbg(ddev->dev, "op %d: OFM:%d:0x%llx-0x%llx\n",
+ 		op, st->ofm.region, st->ofm.base[0], len);
++	if (ret)
++		return ret;
++	ret = calc_acc_input_size(ddev, info, st);
+ 	if (ret)
+ 		return ret;
+ 	if (!feat_matrix_chained(edev, &st->ofm))
+@@ -857,6 +891,17 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 		case NPU_SET_KERNEL_STRIDE:
+ 			st.ifm.stride_kernel = param;
+ 			break;
++		case NPU_SET_ACC_FORMAT:
++			if (!ethosu_is_u65(edev)) {
++				u32 acc_input = FIELD_GET(NPU_ACC_FORMAT_INPUT_MASK, param);
++
++				if (acc_input > NPU_ACC_INPUT_IFM2 || (param & 0x3) > 1)
++					return -EINVAL;
++				/* i32 and i48 require b32 and b64 IFM2, respectively. */
++				st.acc_input_precision = acc_input == NPU_ACC_INPUT_IFM2 ?
++					(param & 0x3) + 2 : 0;
++			}
++			break;
+ 		case NPU_SET_IFM_PAD_TOP:
+ 			st.ifm.pad_top = param & 0x7f;
+ 			break;
 
 -- 
 2.53.0
