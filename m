@@ -2,97 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587AA606A68D
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8A1606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EyNEStdh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q0qRJcn6
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pFFg20tq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d24ENfOj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE44E10ECA8;
-	Wed, 30 Dec 2026 18:34:35 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4BD410E8FC
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:03 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7A25A10EC8F;
+	Wed, 30 Dec 2026 18:34:43 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CBDB110EBE5
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:18 +0000 (UTC)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BUIQ3Nn2759924
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:03 GMT
+ 6BUIQlhY2883505
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:18 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- F/YHgLgNj3ENT8HV7cG4U3H0KNf+4LbJCdwqlxMy+mE=; b=EyNEStdhjBO+xoCb
- 548JFkw1pWbix7lcU8AN9GmA3S37kHhEPrRQeHukr5cmC2arMzKyRckqVLGNhObC
- JpNAEhNbA41ZhtPTvIQdMFNx8sFXbuxh4PdKENEW8HHrHiXbUwX3+JxednGq15+G
- VYAoXpjQmYJ0CerIZ+cDmLkrDPQGassUVoyvySE7/AOMebU680U4W+uVVisckGD3
- cVQ4mOV2Y0IBg4xEOm/IDKMQC8A7LCDc0zoK5Q4dwpQGW/U8P1H8DIhT2CUmA18g
- tQcENyCPt0jwxdQmYK4tqMfAm+xd9N57QypGqU9ljWbqG4u3J5ARww+UpVYzhRbp
- u9F83A==
+ It7dcMGrOUK9oKm0Ra37nFZYrXnhWi5yaych/iQrjXs=; b=pFFg20tqaq1okzvV
+ pDcsvEae1TnoibLbWUVPR/sqmxnWiP5zB86rlpA6x5fvtMJylHd7SYVafxxBt4Gx
+ JOabSKYURxCi0BiXIpnJrjk3W3Qf9e85fDsx05/6k2Mav1b7LWQL0JT5qN+kBnDc
+ wcH4D3yvBTq4UYV/dKZ9TgWHt1F8/QLYFCe3uxJn4XHOe3eZFgtff09W9XkHulVP
+ pivf2TzBOOMXQtVhFSz76Q7Wv/tUmXiZ3zh2eCC+mn28stwKq4+zDuol3yY5Ct9X
+ d6cvs5iqBXmvkuJlNR3Vkb6Fc8sXXEaBm++lJM3YNngjI+3DLCsvchpvjv3e1baA
+ 3A23HA==
 Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
  [209.85.214.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8bq0q-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnm3q0a-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:03 +0000 (GMT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:17 +0000 (GMT)
 Received: by mail-pl1-f200.google.com with SMTP id
- d9443c01a7336-2f59742e5d1so69246685ad.0
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:34:03 -0800 (PST)
+ d9443c01a7336-2f7779e3249so69466005ad.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798655642; x=1799260442;
+ d=oss.qualcomm.com; s=google; t=1798655657; x=1799260457;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F/YHgLgNj3ENT8HV7cG4U3H0KNf+4LbJCdwqlxMy+mE=;
- b=Q0qRJcn6MbPUud70dGmd5zj8+iKauDld50ExAdpHFnvYT42nPNh8zIhlbNGaZSKf2x
- BGcBHmXiwHxv4kMxfTmPcCoGOBZO/pDmlIRx6xQVc7Nb7KY6GSHhMH9OIp0B5d3V5avG
- GdAqGsKGsLmImBptjmx0mp1miaF3s+5pxQICHWKKS7Z1kgaaBPT9TiXvs3zdp3H5v+F/
- KnLlHhai6DVJZRw+RxItRrdvaVRR1lMh1XYKKNZdLYtx5+8A6XR7r6yxB05ZnE23KOk+
- nR0cszVdu19zzC+2yeRwH0rqXmvqeLTM1QeK+EV9pWfcq6EGOPLTZVx7rallk1/O2Lf/
- nHMw==
+ bh=It7dcMGrOUK9oKm0Ra37nFZYrXnhWi5yaych/iQrjXs=;
+ b=d24ENfOjULWgKRd5kFGFDOJZOTKZ7ZwzRXA4M4gsDYYt/u3GXDW2FDw4yc3m3STvDq
+ 6Zu2509AcqVejqiDVFFzmwfGmEJFKy5QHxNTXiiKeNq0obKCKZTUta8at8wHGY9q6js7
+ dGWsggEIRn2xIGXoP589GgjD4eNi+X8r8Py/Igma0a8wFmF8LmpSIe8TJvzGhEM44DNj
+ EBqsK8SwpCiJZeo2rd5LkcsEv3l3k99SUZUF7bRjUfSclxv0SB8dh+TEc5KQwVDmw7Dk
+ GDrMfVrhNMayT0YLIaSRBVD3i3BPTAf+aV+myoIF/gXWzTse2gR9aStg8xKQvafOHNEM
+ Sw4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798655642; x=1799260442;
+ d=1e100.net; s=20260707; t=1798655657; x=1799260457;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=F/YHgLgNj3ENT8HV7cG4U3H0KNf+4LbJCdwqlxMy+mE=;
- b=KXw78Vgd87437cKY00K+1PFjk1d8BthVogfbfZlnkvqq1BTnbUpFkLdhjx6Q8moSM4
- sD7aW7gNQsEMeje6vimjs5fQ5fRr5O8oIo+UR6h9TSjcnwvv/EK5oEk4CHM6GwlxzOsZ
- 5CpYosHa5fGAVYJqwqGZhGoZRlfExMKGxzV+vLxIY85R5j9BrE5JheprSHRoLZ7h0fuU
- dhshtkmvupFU3t6D2Sld2nhy3aivNMrahC7+OqOjncq0J2GI2xBJCJGAs90uLyCkJinL
- S3vrG6z81F3fnSPsDXUcMWny3HxoDEK0lauA+rtweVAdtCKT1D8NMav3Oqo0IotD1snR
- aIaA==
+ bh=It7dcMGrOUK9oKm0Ra37nFZYrXnhWi5yaych/iQrjXs=;
+ b=ncDIWdTAHkeQrGBh0oJv67w7FdDBtzCR12pWU6ajIi6qVQouxv7NbYAA5AFIHTcmG3
+ AtwMrYeqUAcI4lInxc4K8oIxwySjKnmFktqfAt8VwOG6kGtXrpOYRXmHbf6H/X3lZ5aZ
+ VutCfIW46FE3wUO/8lc2fRjxuiJ6tuACyH3WwPNNdWGZpswg7f/sIN+YB562ljy2DxNm
+ pcNzzK9MbYppCTCzNY8QmQrBwcP8NtK6ekgbPxFJ92pFEhbfT3F5gC8r19MlTrfjc31F
+ aQA2qcHcK0GZDm+/EdheN37Je10nLrVtFsQR1mkS1qtitEI63DhwCrMKNKqXLtA+bSc5
+ skgQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEyhWlwcDsy61s0ESO80WMCvp9WR8KAWy3RsBfg2YaW1WQYg8azGTMA3PKiki77N9Ws6bme1nH2/GI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFoBpogxhV1LG04iJteLulQZRvJqaEkz/F/zPD2590HhajXgToH
- JwdWarDcEwwfNsO/IsiNIVbUyasDggLhNoJIF9cZkauO/krhQmABl3sDXP6mflZ8rHsPaoKZ5DA
- jb9dCJ3hVDP9hjdBF635HBgsA3gB5il+LCuAuLSO9gX11DH4StE57RP0z5SbZfsQ6VRUq83U=
-X-Gm-Gg: AZFdTZdk/Jc1tvoy3SNZZuBhb4NPo2fDjITlG/zt50eewSQwi4o4vTRuN7GDgiqup/r
- HDRrJbNHjlEzxmwhQXkgXmsl1Fa42MPsUBYgzYpWMIZwPmQLkqGVCsBBJuMRyburZ2yiezuo4Yc
- t1oHTeZUohN5Y7FBU/wBL1s324bNME//wbBhfuDYtUQ45gL6GVhBeEbQpVM4PyuyL6dQQ/NmcnK
- mnlHfsoFHfK6xrR/5rmns8n63I4oKsGUfD1S95ynuJ4mQha61vqyWumINfxrwNNJifUGewry3vy
- lYAoU1ODN1aHP9xd/fXMQQJCCA8l17HkKioDfTZR5M7smh0V2V0BlzmhBexGVGE2CXrbzFlSZEE
- sQrYHi1s2IQIOAIhFIPBaWSL1gEtCJHO46UxfkgHQnBAC5YHc4UXPvcJ4RpxtL11dTUAF2mPoVd
- J0xI9wk457mQnPfz7S5NZH
-X-Received: by 2002:a17:902:e5c3:b0:2f7:3c06:465e with SMTP id
- d9443c01a7336-2f7722eac7amr216216625ad.44.1798655642461; 
- Wed, 30 Dec 2026 10:34:02 -0800 (PST)
-X-Received: by 2002:a17:902:e5c3:b0:2f7:3c06:465e with SMTP id
- d9443c01a7336-2f7722eac7amr216216395ad.44.1798655641987; 
- Wed, 30 Dec 2026 10:34:01 -0800 (PST)
+ AL+hErErifm7osiN7/Wiajnp375rPift6Rq50lr5kNfM/kmTzPwjv/BbOd0d+2pUx/sJzL9U3tVNIb6r2nc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEddTHnAngIn4F9tgkfuYnbRkkgu5pXauHZnK5bbzbSLg7WfmGl
+ xTJg2AGIsNI4s7qQ5sGBS2qSNSgHSBkdL6E53evx8nGXfK3vccYGSUpDZ2cWV5bsOTd4sUg+uh3
+ BCaDF2jbzSqCTfGkYRTtVRYKyL6gFCWOePabG1kpIj4VySW1YMvYaYpCvzdS2Bl6bIUbW9nQ=
+X-Gm-Gg: AZFdTZcsCNSbDSnFnH3y4mgd9xyMzsoCN+Skoi1JsVDHXdfuM0CTw/xKTGGpwC9T2Y/
+ dRaZPt1DMrNvdBOPOKq5CHbAn8teSlRO+IzrhueoBGIpmDFHE3azpoc+iqtwS9bsTZSAAUIBim+
+ lXT1qcxcqbwrFDjrOZbiE1KgKjTCkVtuivBEmoMlicznH3qZRuYtm9ZgYOR09aO446UVrglaPf9
+ CzuxXLt7yf1YF1C/t+oXpgaviHXPvdSHVHcNkuYbh/08dQ0jpPA4chgUnHmXkUlVwgHYzv2SG2m
+ ejFIf2kWK9EmSDkUVX86z1Tqf8oxbTWz475HKjbbEqrU199ZeyA5a0MIuq08onm9AlgKkDq3e/P
+ TfUweO2iErkVwVIbTTqeFExykFD3ILmZ03tCDgHl75uyO0NNohwb4eNqwzSnfIHW3sQDOARecRS
+ zuJNojA+5dF87TsXPhUZn1
+X-Received: by 2002:a17:902:fc86:b0:2f7:4ed9:3bbb with SMTP id
+ d9443c01a7336-2f772110a99mr168086475ad.4.1798655656571; 
+ Wed, 30 Dec 2026 10:34:16 -0800 (PST)
+X-Received: by 2002:a17:902:fc86:b0:2f7:4ed9:3bbb with SMTP id
+ d9443c01a7336-2f772110a99mr168086305ad.4.1798655656032; 
+ Wed, 30 Dec 2026 10:34:16 -0800 (PST)
 Received: from hu-bkalkond-hyd.qualcomm.com ([202.46.22.19])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.33.57
+ d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 10:34:01 -0800 (PST)
+ Wed, 30 Dec 2026 10:34:15 -0800 (PST)
 From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 00:03:39 +0530
-Subject: [PATCH v3 03/15] drm/msm/dp: cache the sink DSC capability block
+Date: Thu, 31 Dec 2026 00:03:42 +0530
+Subject: [PATCH v3 06/15] drm/msm/dp: use DSC transport bytes in the TU
+ calculation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-3-3fb43c2cd6d8@oss.qualcomm.com>
+Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-6-3fb43c2cd6d8@oss.qualcomm.com>
 References: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -107,38 +108,38 @@ Cc: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=1894;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=3414;
  i=balaji.kalkonda@oss.qualcomm.com; s=20261001; h=from:subject:message-id;
- bh=0jEEJyHTa49q1062jNx2fV2S3RnWOpm56pOQAeb7aUY=;
- b=dg6slSp/P+RbZg0VgDpmdgsXqdef4MgvwdD3P21soU0QHjzkBdSkbcXo5pxuPlVc7nKDHGPws
- yEU9FuyC3S8DvCjPQolt7oomx0HBGSFLCMiHAyt30YXfKs9M1euqBzG
+ bh=wPIPRTndoeixPk73HOj5qDj/yY/it0DCjIJ3IRcbZOk=;
+ b=1SJGNazJVoku32RptPhus1eSHn7fBM2NV14VigbGF5iPpEFla+ybOkN7wLAAbu2vGdKcmcgK3
+ lTMyLyOqLKkDrxG5BHiuVBStC2kuXT24kqp7SFBZeKfmFnpkQGjFwWX
 X-Developer-Key: i=balaji.kalkonda@oss.qualcomm.com; a=ed25519;
  pk=U+unGox551qPLS2mzIlN+b5cHksxTMGPnDwePd6KEnI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX9f5bdi6xHkHT
- nrhajqX8FpKGjLGarWglODfEWuIa08wH6bYdGCY/GueGK2zw5S/0GepqKV6PwNABciZf7ZsdMq6
- Ikw3zF8ORTbEx808II3mYzyyvKhn/p6roxg21eNuHGd8PvP0Z7s5UFdeCNMOJIIweGuPthMU5bn
- J8aRMGfjBnQBmC48VC4DLHrl00sOhbDFnN/063CotYPOQgdp0ywZeRT58HPEzVzl2BRN6AQhsBU
- aGAUw1KLwv61t5L10Z8JQYXojetASWb2Vfghi6ITIg42TU4BCqRdQjusVY3y79cnyKVo2FrNQCr
- jGd58ibKOAmNO847v1gpYsG7AFkUSXImycGyQvxbqJfLc9szo24Fu1/lna2UggjjRpcpgP/ht0m
- 8cnSVzUTL/monb5W4V+c9CracHfAKnZHqFEN5r5GQrWGqzHgqfU7L9dN0ujMWDBVTMA8OlHd3v3
- NL0Fcvcu/qdU5genI/w==
-X-Proofpoint-ORIG-GUID: zLzjY17GLJeoiKmzBe0S1VheKg_Qmy_s
-X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b354e9b cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfXxPD2QmqydoLD
+ CRh6Eba//TaPXHFHvW84LK2jg9kh0PdnW6aWWJa0oBFTY6v/Skj0GlzYa7XRcz/LSUi7QuSDvZ8
+ rfrULVEAfoxOrjZz66YkmIqDbxwmcLM=
+X-Proofpoint-ORIG-GUID: PH707LWsT62rZ8Z1H5Y2JKhfLyfxZx3M
+X-Authority-Analysis: v=2.4 cv=WNDqzXsR c=1 sm=1 tr=0 ts=6b354ea9 cx=c_pps
  a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=Eivfrg3jw7WDYLyS7HMA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-GUID: zLzjY17GLJeoiKmzBe0S1VheKg_Qmy_s
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfXzfvmNHBZGi8Z
- gcECOcsg3j2jt7VFs5RdVFafSWZ7V17Gj4w8I7Pn0QtJE1HsKzzynjuit+VMWQdGjIdgGfxvgOi
- D+jTPH7+QYHn5ZbUnaFmCfDWI2Msq+0=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=e4A-YHOuI4y2uksrtMAA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-GUID: PH707LWsT62rZ8Z1H5Y2JKhfLyfxZx3M
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX1N+kvXRW4MKR
+ wWaoPeVlfyT2SACf39UPhDZUhKWCYNR/C6L0x6JBxngpDBC0k7aEIst/d9C5Fdnhtz4V3x3+zGm
+ yn2Fd4M9xXsUA82MbuThaU5Igx48cUivGOyfGdPX1pBNzWKokVq5ME85WwF+bj9JvNFsK2KIFnD
+ k1oGeKlitnlx/4ZcaMVmlp9OjK71on8smWaUuacHqHMrTDaKPi2o/YlvG4jHK62hduFVofbfrGH
+ j4iew7RCnhb6RisecoqFyWToCElbqxArqOz7fGoKGnZiXfmKz/3zsk+XpvcC0cKmtUTvr8OWxrC
+ vTCLFvz0VJLFffxC+1fSZWBuaALG8rulNtbGpYIDkejYMWE2wn1ELFvxUmIn1uOiy4o+m0o7rsn
+ afoyWDoq2RUo5Wnej+cgtOibCBQVVvESZcDBs1/W/EOWHWUQzKBsoIxafSH7r0uBvMEsHJdjuUo
+ 6/nRYFA6+1OnkloNQ6w==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_04,2026-12-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
+ malwarescore=0 spamscore=0 priorityscore=1501 suspectscore=0 impostorscore=0
+ phishscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300071
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -160,54 +161,97 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kuogee Hsieh <quic_khsieh@quicinc.com>
+The TU calculation has to account for the actual compressed bytes sent on
+the DP link when DSC is enabled. The transport length includes the slice
+payload, end-of-chunk symbols and lane padding.
 
-DSC mode validation needs the sink's DSC receiver capability block.
+Feed the byte-accurate DSC transport length from the checked mode into
+the existing TU algorithm. Represent every three compressed transport
+bytes as one synthetic RGB888 unit, preserving the exact byte demand
+while reusing the established fixed-point calculations. The uncompressed
+TU path is unchanged.
 
-Read the sink's DSC capability DPCD and cache the raw block in the DP
-panel state so later mode validation can use the standard DSC DPCD
-layout directly.
-
-Signed-off-by: Kuogee Hsieh <quic_khsieh@quicinc.com>
 Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dp/dp_panel.c | 10 ++++++++++
- drivers/gpu/drm/msm/dp/dp_panel.h |  1 +
- 2 files changed, 11 insertions(+)
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
-index 9205a5a59ee9..dde2b0a2fe72 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.c
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.c
-@@ -195,6 +195,16 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_panel *msm_dp_panel)
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index 8a5fc035dec6..d69bb59fe6ae 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -23,6 +23,7 @@
  
- 	link = panel->link;
- 	link->vsc_sdp_supported = drm_dp_vsc_sdp_supported(panel->aux, dpcd);
-+	memset(msm_dp_panel->dsc_dpcd, 0, sizeof(msm_dp_panel->dsc_dpcd));
-+	if (dpcd[DP_DPCD_REV] >= DP_DPCD_REV_14) {
-+		u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
-+
-+		if (!drm_dp_dpcd_read_data(panel->aux, DP_DSC_SUPPORT, dsc_dpcd,
-+					   sizeof(dsc_dpcd)))
-+			memcpy(msm_dp_panel->dsc_dpcd, dsc_dpcd, sizeof(dsc_dpcd));
-+		else
-+			drm_dbg_dp(panel->drm_dev, "Failed to read DSC capabilities\n");
+ #include "dp_reg.h"
+ #include "dp_ctrl.h"
++#include "dp_dsc.h"
+ #include "dp_link.h"
+ 
+ #define POLLING_SLEEP_US			1000
+@@ -103,6 +104,7 @@ struct msm_dp_tu_calc_input {
+ 	int fec_en;     /* fec */
+ 	int compress_ratio; /* 2:1 = 200, 3:1 = 300, 3.75:1 = 375 */
+ 	int num_of_dsc_slices; /* number of slices per line */
++	u32 dsc_transport_bytes; /* Per line, including EOC and lane padding. */
+ };
+ 
+ struct msm_dp_vc_tu_mapping_table {
+@@ -900,6 +902,17 @@ static void msm_dp_panel_update_tu_timings(struct msm_dp_tu_calc_input *in,
+ 	if (!in->dsc_en)
+ 		goto fec_check;
+ 
++	if (in->dsc_transport_bytes) {
++		/*
++		 * Treat every three compressed transport bytes as one synthetic
++		 * RGB888 pixel while reusing the established TU calculation.
++		 */
++		tu->bpp = 24;
++		tu->bpc = 8;
++		dwidth_dsc_fp = drm_fixp_from_fraction(in->dsc_transport_bytes, 3);
++		goto dsc_timing;
 +	}
- 	msm_dp_panel->fec_capability = 0;
- 	if (dpcd[DP_DPCD_REV] >= DP_DPCD_REV_14) {
- 		u8 fec_capability;
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.h b/drivers/gpu/drm/msm/dp/dp_panel.h
-index 365159feb3af..38b08a157565 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.h
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.h
-@@ -47,6 +47,7 @@ struct msm_dp_panel {
- 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
- 	u8 downstream_ports[DP_MAX_DOWNSTREAM_PORTS];
- 	u8 fec_capability;
-+	u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
++
+ 	temp1_fp = drm_fixp_from_fraction(in->compress_ratio, 100);
+ 	temp2_fp = drm_fixp_from_fraction(in->bpp, 1);
+ 	temp3_fp = drm_fixp_div(temp2_fp, temp1_fp);
+@@ -925,6 +938,7 @@ static void msm_dp_panel_update_tu_timings(struct msm_dp_tu_calc_input *in,
  
- 	struct drm_connector *connector;
- 	struct msm_dp_display_mode msm_dp_mode;
+ 	dwidth_dsc_fp = drm_fixp_from_fraction(dwidth_dsc_bytes, 3);
+ 
++dsc_timing:
+ 	temp2_fp = drm_fixp_mul(tu->pclk_fp, dwidth_dsc_fp);
+ 	temp1_fp = drm_fixp_div(temp2_fp, tu->lwidth_fp);
+ 	pclk_dsc_fp = temp1_fp;
+@@ -1189,6 +1203,14 @@ static void _dp_ctrl_calc_tu(struct msm_dp_ctrl_private *ctrl,
+ 	temp2_fp = drm_fixp_div(temp2_fp, temp1_fp);
+ 	tu->ratio_fp = drm_fixp_div(temp2_fp, tu->lclk_fp);
+ 
++	/*
++	 * FEC's lclk_fp derating can round ratio_fp fractionally above 1.0 for
++	 * DSC streams that just barely fit the link, which would otherwise
++	 * make valid_boundary_link exceed tu_size.
++	 */
++	if (tu->dsc_en && tu->ratio_fp > drm_fixp_from_fraction(1, 1))
++		tu->ratio_fp = drm_fixp_from_fraction(1, 1);
++
+ 	tu->original_ratio_fp = tu->ratio_fp;
+ 	tu->boundary_moderation_en = false;
+ 	tu->upper_boundary_count = 0;
+@@ -1506,6 +1528,14 @@ static void msm_dp_ctrl_calc_tu_parameters(struct msm_dp_ctrl_private *ctrl,
+ 	in.fec_en = 0;
+ 	in.num_of_dsc_slices = 0;
+ 	in.compress_ratio = 100;
++	in.dsc_transport_bytes = 0;
++	if (panel->msm_dp_mode.dsc_enabled) {
++		in.dsc_en = 1;
++		in.fec_en = 1;
++		in.dsc_transport_bytes =
++			msm_dp_dsc_line_bytes(&panel->msm_dp_mode.dsc, in.nlanes,
++					      ctrl->mst_mode);
++	}
+ 
+ 	_dp_ctrl_calc_tu(ctrl, &in, tu_table);
+ }
 
 -- 
 2.34.1
