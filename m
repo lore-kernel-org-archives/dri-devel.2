@@ -2,97 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C56B606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E201606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XckUN7yn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cJaNxYNP
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FEf1W/9M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KCoqFzcK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C4A710EDA6;
-	Wed, 30 Dec 2026 18:34:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5CB7010EDB8;
+	Wed, 30 Dec 2026 18:35:02 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7F56010EC5D
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98AB710EC8F
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:32 +0000 (UTC)
 Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BUIQ3O02759924
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:27 GMT
+ 6BUIPw9e2759822
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- jo8nLTwY98DeuPR2Ki7M7n/cG605I/znou2D40Nh058=; b=XckUN7ynkiXGF0SP
- ID+YIWt7m0TVu637D01sbubb39m4pNx3DbfYb2J5ey7+3/X1nhr2W3WvFYKEzAiL
- vGfTsj9tpnwjje0QEQ0vBWXPR2nH/9zTiA6o5+D8Eb1nxgZhWP0F9KlqqNNcS+2D
- j6rAeXoL0l2N0TENvj1Jowup7s3RW82qyp1xIx+5FOiHdEWxW+xVuBWPGTce+LTf
- ysrO/ZFFJiGiWFdiIu99NKYuqZ+EitQ2LwjAnBaB/GhF/QgcsQz1srNgsQehC2hc
- kD0zuk56s/SZDPLQK1qMYti+gJcKx+3ADjCvxHAhi/AV1gPfJ2717gcq3bXZcNTX
- dRGpNw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8bq38-1
+ IzynNJgOz6UYktazTcwiq2aqKDy+sGFrcmN4L9bSoHE=; b=FEf1W/9M1/KOXj7k
+ KTegMvgVC+vv9prCBKY4EQm72xyViD0/aHQjmgY3AimL1F7eZ3GHTZqkhwX68R/y
+ LT9sxoW6pHTWIV01mhgV6fVlyt075Ohvi7CJ1kbqXJwXo5ervA5TWrMfPW7/RJbQ
+ EV6VH8H5Kzx1J5ZWE7ZVtyZe1aujt4NU/9R3TD5KMu9Wt6pIutM5RwQPne5frO3q
+ bEQ+YSPJxILEghRPgpUkKi2DBjTxStDnAdl4d+CrkfQ3oFled+Ualk8zi6NDJLsB
+ +QWnkdflde6WnYj0bl8HQIYLifE9fMux35H7FirIY0rekhDQ9UU28mUK1bqSxTNp
+ lR03tw==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
+ [209.85.214.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8bq3s-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:26 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f72c98ec39so71575635ad.1
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:34:26 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:34:31 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id
+ d9443c01a7336-2f747a69ac6so55855395ad.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798655666; x=1799260466;
+ d=oss.qualcomm.com; s=google; t=1798655671; x=1799260471;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jo8nLTwY98DeuPR2Ki7M7n/cG605I/znou2D40Nh058=;
- b=cJaNxYNPAZ7RsNsFOnv2R0oxaboDpys5ywgsyDOUhAyPTaXkmJzuuNX4q2PHhIIZQ8
- XC2kS/LtV9XdyGNhcT6xuwqK+cCS3fPVC9o8YPyGrabEKTXk7jurWrAMTFPl7huDa7JE
- /LlhvNNpvz9rsDXVDgcqeU+NQ027yQxEQJ02SoaQrSqUJ5V7DLRXvzdyEotu6mZjFqzY
- Q9niqhXYyFFz23oI+TCsqqK6RS5yJ7D/dJLNMswJvcdHHKa7Nt0OMz2cejRKwv0+EXTe
- rU4I2Z8Zt0mTcHzYPD+tRDQsW35Si006lpncD1oJD3VALaHgYgDo883VdVb6OrpzJegX
- DHsg==
+ bh=IzynNJgOz6UYktazTcwiq2aqKDy+sGFrcmN4L9bSoHE=;
+ b=KCoqFzcKD1Y8PNbfNq9m2OgLvKjyO2UIbgq53DXvg/3eeMGkCvjGhKA5rwOMfPCyLw
+ 64tE2vSe+Owv2yW9pdMzJlZmGuUZ51JkxxVav4Uff4iPSal8x5LcRS1t0HrwebRDSsxD
+ 3cQ7kM9JxZKJLZHYLy1f+CxytPAAX4zRdCv2vqI5CTJ8qv2vNhejpwDFrWoGGcRxG+z6
+ Dsp6JYsBH/Zn4YdREe9J33M0s44REeQM3KZL8bXz7gjV1X9x1tAJnKIo6PMl6dAWzbo4
+ 2k0j9g+51MsFUW9Ucz3shaw+NZ/0SG8mTJpzDL1S4aDpueHRp6gtUu+ifEcsQgkEkZlS
+ M5eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798655666; x=1799260466;
+ d=1e100.net; s=20260707; t=1798655671; x=1799260471;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=jo8nLTwY98DeuPR2Ki7M7n/cG605I/znou2D40Nh058=;
- b=iSuusE7KqYD2GAGmpB/AhZWBQzZyelkDOQuGI5N8CS0cKIjVP0kMvhWsAwpQVvLjCR
- Hm4B68aTYq7BuPtFlioqKOAuKc8xbQa0yuKPFjYNDLfghm3A9Tuy++fyIYRQ3hMLNoE8
- 6QZrceWCOYJzo/gF4micNyGGpLKMKdmToW1gIXYSE9YuCj7xZT+QiMMxpuLoBZBIytMC
- tTBjSTrSKLfe6wzsp6ncKrWF/F88GWCHO82HkkCa53XEYI0gO9Qr71RhTIfZjx/KbIcR
- h2xJGfy4yj3TXfVVFiFgzPm0n/KNmivYbDtYK0gKoEJg0OaucH+C+qEz56dYWXSIZV8+
- bNmA==
+ bh=IzynNJgOz6UYktazTcwiq2aqKDy+sGFrcmN4L9bSoHE=;
+ b=UdM9mnvtQAyO/pSlvF8zT9yjBJ653ed+2fe2qOyedh5n0uQ17vht17LBlh+qpRErte
+ 3/1fwiCNYkEE77EUtDP6kSNTWOwsuQo0THlEkahS7sf9BmKef4ZOvFJclCiz7/jSOOc4
+ NpPlnvkwj8csgBFfWl20URJkdwFHXpB54+y5UBfgrXj3TXyNnGUyYfbg3Z6OXismr23l
+ 0EsY2jRj00c3YunHHnrg2jnKPDhEmVpVCmjho9Lp5ZpXJ1BoAp1EeoriTCWk8Dnbu9PF
+ 5AHxIaTUkrgEOT1+qNgE3WCHj5KRfbM77A37RlRB+vYJZbl4cuRsQCXitFo4aJxmggJy
+ pbcA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHWRxMujnL9TeLUNkwCwbOiMSMG+0k0ytWvF2hEZFJk4cpBpCR+M8dnWKZeKnVcIBRaC+oTRhFnwxs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFg5uUBUL5FFxd8LwL7n6E7gwjzCXbozse77mVvt8zd+vIe3khh
- yOlzYvRYkeADhFNeH3J0FU8t9KmHqM7IQlgUv0oYsTD/e0lP+R058ZvM3ZBRA1ybDCe5T25L/v1
- N0D0dy52+StGXVWnxoMj0cYgKEp2lz8IXwBMrgY0Uy4N2Z610pMFdP6A/CRQ7sOWkYJnGBL4=
-X-Gm-Gg: AZFdTZdmkPcaYsVQiV4taM8Ik/E7Ta9ZKIrUc/OOT8sZb5h3lm1RL1BvIW/aP2OgYeN
- Ino2bG7Z7tMMcTE3jUcavZoA5wA9tZbwkvCwmigVAGVn5v2butuIaaZSYO4FzmPh+mrPjT/WQMj
- W3hFlRX8XAEx5qZ6jtvMwlB+MXpZxOon70SVDqctt4WypCbl/xiHvVx/8sadIBuZ0ZHO+OXsTeM
- Y3ay21pZMv75/Z2mm+uzCvxyBhjGmw/XGDiUIq/NfcG1Q4E6VTuNrTyuLC0mUr71Hci9eF30Cpd
- fcwW/8E4eDnXDVXP+X1ztIbF4b7jX9qKbcTylhtdl6k1OPy4X+095CVpnadAg/b44R5rnwAhxHc
- tuVLQpJxYAJliuGmFNt9asjMGtbJiGiHQA6/+SnvQiOfRETWmnRjtbDiNUWk7M3zaq6kWobCviu
- o5do9yMU/eBIKEtSmmTv/f
-X-Received: by 2002:a17:903:26cd:b0:2f8:8b37:5198 with SMTP id
- d9443c01a7336-2f88b375202mr11196465ad.58.1798655666057; 
- Wed, 30 Dec 2026 10:34:26 -0800 (PST)
-X-Received: by 2002:a17:903:26cd:b0:2f8:8b37:5198 with SMTP id
- d9443c01a7336-2f88b375202mr11196175ad.58.1798655665518; 
- Wed, 30 Dec 2026 10:34:25 -0800 (PST)
+ AL+hErF6A8p3YyBXnOt7xAJGiJ+ntXrrWGiF1UlFEahd9q6Qop4ZjGRWtw4oqe2tZ+FlSl0ZjEfXKuYZwLA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGCWl1W1xEZoKolrwE+TOiZ1UY4eGoRJeIkzQg5udJAZQMcHtKZ
+ HLJ1nA0FjB3Ofmc0zM2yDV2TH1KHL+GkvC84gBfNrD3NEvjvii3AohllK2gobmDZvBKqFk3+h2K
+ orPcbB6/PgYXgVLZLylTdshZGd8/+B1ybHAP0XbJnqpQap9SyvrnTd6mU5SSD/pskHn21DDA=
+X-Gm-Gg: AZFdTZfbeoUPT/t8s0RgjAY/gHAJ/uHolPAb6ho8gEbYSPXqtykQbXdtCKNTDwAjVpC
+ jWn2dRAn0i/eIFltpbMghJN2QSI8Csm1t2J0nopGPWP5k++1C9TgR/ftmMGgVsNC7swYHAzP7Ch
+ jDiztIgOZ4Kq84xTlalSTwqavxkh+vvEgoX7DTN0BI/tlqvoMmdLPSSXSxNW94ZV45y0yY0SWpg
+ 4eGOcwMVbqlOfxfhWSuWVHWWGoFFh/JbQwqBewGDuExwqsaCS/gV9R9RmSPdEOMS56HRKI1GUz4
+ cr5uK/sz2udZNikw8CV0TgLiuO7aHlVS9Lt0R8FhiAORC0KzoQecgj3+5LL2FAHy6aQgFnmBv8l
+ dVyHDAHaOtXVCXuQ0hkVCTwmnGeh0GG+nXYaWik72UgKK+4dcuMrXT86lNNgJ6T9wJvYJUilmpi
+ QDz4JP0Oxtc7xadUs62LZ/
+X-Received: by 2002:a17:902:d987:b0:2f5:4aae:126e with SMTP id
+ d9443c01a7336-2f7e33c77efmr124410435ad.32.1798655671152; 
+ Wed, 30 Dec 2026 10:34:31 -0800 (PST)
+X-Received: by 2002:a17:902:d987:b0:2f5:4aae:126e with SMTP id
+ d9443c01a7336-2f7e33c77efmr124410255ad.32.1798655670633; 
+ Wed, 30 Dec 2026 10:34:30 -0800 (PST)
 Received: from hu-bkalkond-hyd.qualcomm.com ([202.46.22.19])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.20
+ d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 10:34:24 -0800 (PST)
+ Wed, 30 Dec 2026 10:34:29 -0800 (PST)
 From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 00:03:44 +0530
-Subject: [PATCH v3 08/15] drm/msm/dp: build DSC mode candidates
+Date: Thu, 31 Dec 2026 00:03:45 +0530
+Subject: [PATCH v3 09/15] drm/msm/dpu: derive DP DSC state from the atomic
+ commit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-8-3fb43c2cd6d8@oss.qualcomm.com>
+Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-9-3fb43c2cd6d8@oss.qualcomm.com>
 References: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -107,32 +108,32 @@ Cc: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=11365;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=15208;
  i=balaji.kalkonda@oss.qualcomm.com; s=20261001; h=from:subject:message-id;
- bh=R7+AXHDW7UMcyV6D2KZ4KKB2fX8aHuirKkYF8qYXGmw=;
- b=cIAH48o2tB0WxY9MsagiEYI6cB2dgQ/Yxn0gsbIFoxpJRSheV/v2pQD4Xz0Zc8cPN4XmZY6Ux
- m2bAqXyjBN2AfWBkbOXvbG84EeUwuvOesg9KBVfFbXubSCrHnCk9PuQ
+ bh=UJ/Fa1dsVyAZXmylAdYqAVxGExTwn5OilZbSmyzcLPQ=;
+ b=69P5rFkTcSCd1/H8LRCoQBsDTOJn6U1pkYbb+p5n1o5/uSh4CxtdxSMkV/mznJmolbPN38L5P
+ qeNQfqrER8JCdDYIdrJBvSK0GeI2XMvuGPUOFy2f3WXIIt7nDMtvtXm
 X-Developer-Key: i=balaji.kalkonda@oss.qualcomm.com; a=ed25519;
  pk=U+unGox551qPLS2mzIlN+b5cHksxTMGPnDwePd6KEnI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX7+z7kKgiDUHc
- JHAgTRFCPRvdHJQdkz3H1llO27rDbOt8mZ9TNmp3f05RbKDdAwZsU7iWaxwUfm65qHO1IqwS/ke
- bt3X3ozjyc5TPyM1+x0nLnEdDW6wlQ1iD9GsBPeSlonidbjxh2hOnM3b8xAycXjVaeZaSW8uBVa
- hLx302OnVX/8nMqXb44h3H/LdEyn4jcmKFbQ7QgVjiS1IOP4yY0f81IkXdeuipBAK6FX5zXbqRZ
- IoT34FF4qVTaWHmUzzu2qiNjmSYDxWcT4yX4VzPUOnXxTvJIHi7S+fkB8IqRZ9JIPs2SQxvxAUU
- A647p5rOjbOZE8z+Mgq4j/mOd1yzho7npyOKUTa/VzBd5y4Udd1QfkHCGHStyiEfWQENrzMjGEZ
- 35VLw4PHlTrzxY0CyauL3uB/uqo5sSp7MzWQIdtFtomShvYrLTAYm4OAgjdqbbP+rproxgKRS0g
- khLyufTrWD9xIv4UpGw==
-X-Proofpoint-ORIG-GUID: 7mTQJq4XJGi1nLvvb11jQev9NcEWp0g5
-X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b354eb2 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX0cuGzBcIDeyD
+ B+knHrJlH9WZyt1JUExFbzqDNj5v2xVjQZSrFjD6b9vP9NKCnySA0GU9Qt8cnFZINFqgKUiyPLB
+ SGvuyfVyyKfUUl1ScIPqM3fbBooWzwriM6AGkqOdC4ySjogT05XjNqdoJf7OrnmWGcggz+K4+Xf
+ 9ILYsL31XZHNrmcMsHuAcS6fSeegAsPHx//mKqtLwF6fdiFUSzKvzrDnw6BOWO/naE9StRS5utW
+ 6Yv/F3TtTSb8SzykGPMUx/mgp4KkeRUyJ7H4uJU4dsRhZSZJi01N2YsPeW6Q5NnzshndBRp2u0g
+ cn+SwBegxoxzCd0Oh6hEAMKZvOoPYq8lEl/6CHnc1UJB7Uzn+Y27dK8N27+7mYZUOHsh2SkqmdM
+ BHrOZe6e92YQtWsabv7UQEqPr/S5PrnsjmD99Ag+i3o0qSMMITg9RQIAB3IginuLFdNQNyBGiJI
+ H7DVd2usjrg0/2MVJxQ==
+X-Proofpoint-ORIG-GUID: iapeRDDiYDpf1r9ATiSjAfaLZwsdej_T
+X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b354eb8 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=QOfZdDVtDeTJ12WNd9UA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: 7mTQJq4XJGi1nLvvb11jQev9NcEWp0g5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfXzD9FsLQztVyA
- 3YFdYgbcM9bCBSIGAkDCgmnyPg4/ydDogt0YKi9eF5VnHYqtOLXULAwCV/snDDPNhs7aYGsibBl
- wYcYmQu6Zif39kfXxtMOvFYUfN7jTXs=
+ a=EUspDBNiAAAA:8 a=i3xthbJW6dC6ebtApCUA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-GUID: iapeRDDiYDpf1r9ATiSjAfaLZwsdej_T
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX5M9zgn4Xxp4z
+ z32OJ690lL8MuZgp8Kvv+PpmXg7zMv2lt/I0DCUbr8XgkS5sFjdnejhkuuZCzHuXyav+9UQ4f1X
+ 3ap1Au7rux6ArAhhy9kjjRU9vDitPzs=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_04,2026-12-30_01,2025-10-01_01
@@ -160,305 +161,402 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mode validation currently determines only whether the uncompressed stream
-fits the link. Selecting DSC also requires choosing the source depth, slice
-geometry, compressed rate and transport parameters.
+DPU topology reservation and encoder enable must use the same DP DSC
+selection. Derive a caller-owned DP mode from the connector and CRTC state
+in the atomic commit.
 
-Add caller-owned mode builders that separate source-format initialization
-from physical-link budgeting. Account for YUV420 and wide-bus clock rules,
-prefer an uncompressed mode when it fits, otherwise select a DSC
-configuration within the cached source and sink limits, and retain the
-existing lower-bpc fallback.
+For the SST path, cache that derived mode in bridge state so that
+atomic_pre_enable()/atomic_enable() reuse the exact decision made during
+atomic_check(), rather than re-deriving it against dp->link->link_params.
+Link training run from msm_dp_display_prepare_link() between check and
+enable can change those link params, so re-deriving risks an enable-time
+DSC/bpp decision that differs from the one topology reservation already
+committed to. Bridge state is the standard DRM mechanism for this: the SST
+connector is created by the generic drm_bridge_connector helper, so this
+driver cannot subclass its connector state the way the MST path already
+does (struct msm_dp_mst_connector_state caches its derived mode the same
+way).
 
-Use a temporary candidate when mode validation needs DSC. Keeping the
-candidate caller-owned avoids changing the active panel while an atomic
-transaction can still fail.
+Use the derived mode when reserving DSC blocks and when publishing the mode
+to the active DP panel. At atomic enable, copy the DSC configuration into
+encoder-owned storage because the transaction and the enabled encoder have
+different lifetimes.
+
+Keep the existing panel-owned DSC pointer for DSI.
 
 Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dp/dp_display.c | 206 ++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/dp/dp_display.h |   9 ++
- drivers/gpu/drm/msm/dp/dp_drm.c     |   2 +-
- 3 files changed, 216 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c |  39 +++++++++--
+ drivers/gpu/drm/msm/dp/dp_display.c         |  66 ++++++++++++++++++
+ drivers/gpu/drm/msm/dp/dp_display.h         |   4 ++
+ drivers/gpu/drm/msm/dp/dp_drm.c             | 100 +++++++++++++++++++++++++++-
+ drivers/gpu/drm/msm/dp/dp_drm.h             |   4 ++
+ drivers/gpu/drm/msm/msm_drv.h               |  14 ++++
+ 6 files changed, 221 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 37a9859c98f7..6b78f9e9763e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -170,6 +170,8 @@ enum dpu_enc_rc_states {
+  * @idle_timeout:		idle timeout duration in milliseconds
+  * @wide_bus_en:		wide bus is enabled on this interface
+  * @dsc:			drm_dsc_config pointer, for DSC-enabled encoders
++ * @dp_dsc:			Committed DP configuration owned by this encoder
++ * @dp_dsc_extra_pclk:		DP DTO tail in source wide-bus pixel clocks
+  */
+ struct dpu_encoder_virt {
+ 	struct drm_encoder base;
+@@ -215,6 +217,8 @@ struct dpu_encoder_virt {
+ 
+ 	/* DSC configuration */
+ 	struct drm_dsc_config *dsc;
++	struct drm_dsc_config dp_dsc;
++	u32 dp_dsc_extra_pclk;
+ };
+ 
+ #define to_dpu_encoder_virt(x) container_of(x, struct dpu_encoder_virt, base)
+@@ -649,6 +653,8 @@ struct drm_dsc_config *dpu_encoder_get_dsc_config(struct drm_encoder *drm_enc)
+ 
+ 	if (dpu_enc->disp_info.intf_type == INTF_DSI)
+ 		return msm_dsi_get_dsc_config(priv->kms->dsi[index]);
++	if (dpu_enc->disp_info.intf_type == INTF_DP)
++		return dpu_enc->dsc;
+ 
+ 	return NULL;
+ }
+@@ -673,7 +679,15 @@ void dpu_encoder_update_topology(struct drm_encoder *drm_enc,
+ 		if (dpu_enc->phys_encs[i])
+ 			topology->num_intf++;
+ 
+-	dsc = dpu_encoder_get_dsc_config(drm_enc);
++	if (disp_info->intf_type == INTF_DP) {
++		unsigned int index = disp_info->h_tile_instance[0];
++
++		msm_dp_get_dsc_config(priv->kms->dp[index], drm_enc, state, NULL,
++				      &topology->num_dsc, NULL);
++		dsc = NULL;
++	} else {
++		dsc = dpu_encoder_get_dsc_config(drm_enc);
++	}
+ 
+ 	/* We only support 2 DSC mode (with 2 LM and 1 INTF) */
+ 	if (dsc) {
+@@ -1223,9 +1237,10 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 	num_dsc = dpu_rm_get_assigned_resources(&dpu_kms->rm, global_state,
+ 						drm_enc->crtc, DPU_HW_BLK_DSC,
+ 						hw_dsc, ARRAY_SIZE(hw_dsc));
+-	for (i = 0; i < num_dsc; i++) {
+-		dpu_enc->hw_dsc[i] = to_dpu_hw_dsc(hw_dsc[i]);
+-		dsc_mask |= BIT(dpu_enc->hw_dsc[i]->idx - DSC_0);
++	for (i = 0; i < MAX_CHANNELS_PER_ENC; i++) {
++		dpu_enc->hw_dsc[i] = i < num_dsc ? to_dpu_hw_dsc(hw_dsc[i]) : NULL;
++		if (dpu_enc->hw_dsc[i])
++			dsc_mask |= BIT(dpu_enc->hw_dsc[i]->idx - DSC_0);
+ 	}
+ 
+ 	dpu_enc->dsc_mask = dsc_mask;
+@@ -1342,12 +1357,26 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
+ 	struct drm_display_mode *cur_mode = NULL;
+ 
+ 	dpu_enc = to_dpu_encoder_virt(drm_enc);
+-	dpu_enc->dsc = dpu_encoder_get_dsc_config(drm_enc);
+ 
+ 	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+ 
+ 	mutex_lock(&dpu_enc->enc_lock);
+ 
++	if (dpu_enc->disp_info.intf_type == INTF_DP) {
++		struct msm_drm_private *priv = drm_enc->dev->dev_private;
++		unsigned int index = dpu_enc->disp_info.h_tile_instance[0];
++
++		if (msm_dp_get_dsc_config(priv->kms->dp[index],
++					  drm_enc, state, &dpu_enc->dp_dsc,
++					  NULL, &dpu_enc->dp_dsc_extra_pclk)) {
++			dpu_enc->dsc = &dpu_enc->dp_dsc;
++		} else {
++			dpu_enc->dsc = NULL;
++		}
++	} else {
++		dpu_enc->dsc = dpu_encoder_get_dsc_config(drm_enc);
++	}
++
+ 	dpu_enc->commit_done_timedout = false;
+ 
+ 	dpu_enc->connector = drm_atomic_get_new_connector_for_encoder(state, drm_enc);
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 95b00d416733..ed2a4ac16146 100644
+index ed2a4ac16146..d5b35d7c99e9 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -634,6 +634,20 @@ struct msm_dp_panel *msm_dp_display_get_panel(struct msm_dp *msm_dp_display,
- 	return dp_panel;
- }
- 
-+void msm_dp_display_get_link_info(struct msm_dp *msm_dp_display,
-+				  struct msm_dp_link_info *link_info)
-+{
-+	struct msm_dp_display_private *dp =
-+		container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
-+	const struct msm_dp_link_info *trained = &dp->link->link_params;
-+
-+	*link_info = dp->panel->link_info;
-+	if (trained->num_lanes && trained->num_lanes < link_info->num_lanes)
-+		link_info->num_lanes = trained->num_lanes;
-+	if (trained->rate && trained->rate < link_info->rate)
-+		link_info->rate = trained->rate;
-+}
-+
- static void msm_dp_display_deinit_sub_modules(struct msm_dp_display_private *dp)
- {
- 	msm_dp_audio_put(dp->audio);
-@@ -865,6 +879,194 @@ static int msm_dp_display_disable(struct msm_dp_display_private *dp,
+@@ -1918,6 +1918,57 @@ int msm_dp_modeset_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
  	return 0;
  }
  
-+static u32 msm_dp_display_link_rate_khz(const struct msm_dp_link_info *link)
-+{
-+	return link->num_lanes * link->rate * 8;
-+}
-+
-+static u32 msm_dp_display_ctrl_pclk(const struct msm_dp_display_private *dp,
-+				    const struct msm_dp_display_mode *mode)
-+{
-+	u32 pclk = mode->drm_mode.clock;
-+
-+	if (mode->out_fmt_is_yuv_420 || dp->wide_bus_supported)
-+		pclk /= 2;
-+
-+	return pclk;
-+}
-+
-+static u32 msm_dp_display_link_pclk(const struct msm_dp_display_mode *mode)
-+{
-+	if (mode->out_fmt_is_yuv_420)
-+		return mode->drm_mode.clock / 2;
-+
-+	return mode->drm_mode.clock;
-+}
-+
-+static u32 msm_dp_display_choose_bpp(const struct msm_dp_link_info *link,
-+				     u32 bpp, u32 pclk)
-+{
-+	u64 capacity = msm_dp_display_link_rate_khz(link);
-+
-+	bpp = min_t(u32, bpp, 30);
-+
-+	do {
-+		if ((u64)pclk * bpp <= capacity)
-+			return bpp;
-+		bpp -= 6;
-+	} while (bpp >= 18);
-+
-+	return 0;
-+}
-+
-+static bool msm_dp_display_can_use_dsc(struct msm_dp *dp,
-+				       const struct msm_dp_display_private *display)
-+{
-+	return !dp->is_edp && !dp->mst_active && display->wide_bus_supported &&
-+	       !msm_dp_display_check_video_test(dp) &&
-+	       !drm_dp_is_branch(display->panel->dpcd);
-+}
-+
-+static int msm_dp_display_try_dsc(struct msm_dp *dp,
-+				  const struct msm_dp_display_private *display,
-+				  const struct msm_dp_link_info *link,
-+				  struct msm_dp_display_mode *mode)
-+{
-+	u32 source_bpp = mode->bpp;
-+	int ret;
-+
-+	for (; mode->bpp >= 24; mode->bpp -= 6) {
-+		ret = msm_dp_dsc_prepare(display->panel, &dp->dsc_caps, mode, false);
-+		if (!ret && msm_dp_dsc_fits_link(mode, link->rate, link->num_lanes, false))
-+			return 0;
-+
-+		mode->dsc_enabled = false;
-+	}
-+
-+	mode->bpp = source_bpp;
-+	return -ENOSPC;
-+}
-+
-+/**
-+ * msm_dp_display_init_mode - initialize a mode without link budgeting
-+ * @dp: Pointer to DP display structure
-+ * @info: Display information
-+ * @mode: Requested DRM mode
-+ * @max_bpc: Maximum requested component depth, or zero for the sink limit
-+ * @dp_mode: Candidate mode owned by the caller
-+ *
-+ * Returns: Zero on success, or a negative errno for invalid source parameters
-+ */
-+int msm_dp_display_init_mode(struct msm_dp *dp, const struct drm_display_info *info,
-+			     const struct drm_display_mode *mode, unsigned int max_bpc,
-+			     struct msm_dp_display_mode *dp_mode)
++int msm_dp_display_get_atomic_mode(struct msm_dp *dp,
++				   struct drm_atomic_commit *state,
++				   struct drm_encoder *encoder,
++				   struct msm_dp_display_mode *dp_mode)
 +{
 +	struct msm_dp_display_private *display;
-+	unsigned int bpc;
-+	u32 pclk;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *connector;
++	struct drm_crtc_state *crtc_state;
++	struct drm_crtc *crtc;
 +
-+	if (!dp || !info || !mode || !dp_mode || !mode->clock ||
-+	    mode->hdisplay <= 0 || mode->vdisplay <= 0)
++	if (!dp || !state || !encoder || !dp_mode)
 +		return -EINVAL;
 +
 +	display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
-+	memset(dp_mode, 0, sizeof(*dp_mode));
-+	bpc = min(info->bpc ?: 8, 10U);
-+	if (max_bpc)
-+		bpc = min(bpc, max_bpc);
 +
-+	/* The controller accepts 6, 8 or 10 bpc, not intermediate depths. */
-+	bpc = bpc >= 10 ? 10 : bpc >= 8 ? 8 : 6;
-+	drm_mode_init(&dp_mode->drm_mode, mode);
-+	dp_mode->bpp = bpc * 3;
-+	dp_mode->h_active_low = !!(mode->flags & DRM_MODE_FLAG_NHSYNC);
-+	dp_mode->v_active_low = !!(mode->flags & DRM_MODE_FLAG_NVSYNC);
-+	dp_mode->out_fmt_is_yuv_420 = drm_mode_is_420_only(info, mode);
-+	if (dp_mode->out_fmt_is_yuv_420 && !display->link->vsc_sdp_supported)
-+		return -EOPNOTSUPP;
++	/*
++	 * atomic_check (msm_dp_bridge_atomic_check()) already computed and
++	 * cached this commit's mode. Reuse it so pre_enable/enable agree with
++	 * what check decided instead of each re-deriving it against
++	 * dp->link->link_params, which msm_dp_display_prepare_link() may have
++	 * changed via link training in between those two callbacks.
++	 */
++	if (dp->bridge && dp->bridge->encoder == encoder &&
++	    msm_dp_bridge_get_cached_mode(dp->bridge, state, dp_mode))
++		return 0;
 +
-+	pclk = msm_dp_display_ctrl_pclk(display, dp_mode);
-+	if (pclk > DP_MAX_PIXEL_CLK_KHZ)
-+		return -ERANGE;
-+
-+	if (msm_dp_display_check_video_test(dp)) {
-+		dp_mode->bpp = msm_dp_display_get_test_bpp(dp);
-+		if (!dp_mode->bpp)
-+			dp_mode->bpp = 24;
++	connector = drm_atomic_get_new_connector_for_encoder(state, encoder);
++	crtc = connector ? drm_atomic_get_new_crtc_for_encoder(state, encoder) : NULL;
++	if (!connector || !crtc) {
++		/*
++		 * This encoder isn't part of the current atomic state (e.g. a
++		 * color-mgmt-only commit that never touched the connector), so
++		 * its mode isn't changing. Report the already-applied mode
++		 * instead of forcing callers to treat DSC as disabled, which
++		 * would otherwise drop an active DSC reservation.
++		 */
++		*dp_mode = display->panel->msm_dp_mode;
++		return 0;
 +	}
 +
-+	return 0;
++	conn_state = drm_atomic_get_new_connector_state(state, connector);
++	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
++	if (!conn_state || !crtc_state)
++		return -EINVAL;
++
++	return msm_dp_display_build_mode(dp, &connector->display_info,
++					 &crtc_state->adjusted_mode,
++					 conn_state->max_bpc, dp_mode);
 +}
 +
-+/**
-+ * msm_dp_display_build_mode - calculate a candidate without changing live state
-+ * @dp: Pointer to DP display structure
-+ * @info: Display information
-+ * @mode: Requested DRM mode
-+ * @max_bpc: Maximum requested component depth, or zero for the sink limit
-+ * @dp_mode: Candidate mode owned by the caller
-+ *
-+ * Returns: Zero on success, or a negative errno if no configuration fits
-+ */
-+int msm_dp_display_build_mode(struct msm_dp *dp, const struct drm_display_info *info,
-+			      const struct drm_display_mode *mode, unsigned int max_bpc,
-+			      struct msm_dp_display_mode *dp_mode)
-+{
-+	struct msm_dp_display_private *display;
-+	struct msm_dp_link_info link;
-+	u32 pclk;
-+	u64 capacity, needed;
+ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
+ 				   struct drm_atomic_commit *state,
+ 				   struct drm_encoder *drm_encoder,
+@@ -1926,7 +1977,9 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
+ {
+ 	struct drm_crtc *crtc;
+ 	struct drm_crtc_state *crtc_state;
++	struct msm_dp_display_mode mode;
+ 	struct msm_dp_display_private *dp;
 +	int ret;
-+
-+	ret = msm_dp_display_init_mode(dp, info, mode, max_bpc, dp_mode);
-+	if (ret)
-+		return ret;
-+
-+	display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
-+
-+	/*
-+	 * dp->link->link_params and panel->dpcd/dsc_dpcd are rewritten by the
-+	 * HPD thread (msm_dp_hpd_plug_handle()/msm_dp_hpd_unplug_handle()),
-+	 * which isn't serialized against this function by the modeset locks.
-+	 * Snapshot them under plugged_lock, the same lock the HPD thread
-+	 * holds while updating them, so a concurrent replug can't be observed
-+	 * half-applied (e.g. a reset link_params paired with the new sink's
-+	 * dpcd, or vice versa).
-+	 */
-+	scoped_guard(mutex, &display->plugged_lock) {
-+		msm_dp_display_get_link_info(dp, &link);
-+		if (!link.num_lanes || !link.rate)
-+			return -EINVAL;
-+
-+		pclk = msm_dp_display_link_pclk(dp_mode);
-+		capacity = msm_dp_display_link_rate_khz(&link);
-+		needed = (u64)pclk * dp_mode->bpp;
-+		if (needed <= capacity)
-+			return 0;
-+
-+		if (msm_dp_display_can_use_dsc(dp, display) &&
-+		    !msm_dp_display_try_dsc(dp, display, &link, dp_mode))
-+			return 0;
-+	}
-+
-+	/*
-+	 * The video_test bpp is mandated by the compliance test request, not
-+	 * negotiable like the uncompressed lower-bpc fallback below.
-+	 */
-+	if (!msm_dp_display_check_video_test(dp)) {
-+		dp_mode->bpp = msm_dp_display_choose_bpp(&link, dp_mode->bpp, pclk);
-+		if (dp_mode->bpp)
-+			return 0;
-+	}
-+
-+	drm_dbg_dp(dp->drm_dev,
-+		   "mode %s rejected: needs %llu kHz, link carries %llu kHz (%u lanes @ %u)\n",
-+		   mode->name, (unsigned long long)needed,
-+		   (unsigned long long)capacity,
-+		   link.num_lanes, link.rate);
-+	return -ENOSPC;
-+}
-+
- /**
-  * msm_dp_display_mode_valid - callback to determine if specified mode is valid
-  * @dp: Pointer to dp display structure
-@@ -880,6 +1082,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 	struct msm_dp_display_private *msm_dp_display;
- 	const struct msm_dp_link_info *trained;
- 	struct msm_dp_link_info *link_info;
-+	struct msm_dp_display_mode dp_mode;
- 	u32 mode_rate_khz = 0, supported_rate_khz = 0, mode_bpp = 0;
- 	unsigned int num_lanes, rate;
- 	int mode_pclk_khz = mode->clock;
-@@ -951,6 +1154,9 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 	supported_rate_khz = num_lanes * rate * 8;
  
- 	if (mode_rate_khz > supported_rate_khz) {
-+		if (!msm_dp_display_build_mode(dp, info, mode, 0, &dp_mode))
-+			return MODE_OK;
+ 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
+ 
+@@ -1940,6 +1993,19 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
+ 	if (msm_dp_display->is_edp)
+ 		msm_dp_hpd_plug_handle(dp);
+ 
++	if (!msm_dp_display->is_edp &&
++	    drm_encoder == msm_dp_display->bridge->encoder) {
++		ret = msm_dp_display_get_atomic_mode(msm_dp_display,
++						     state, drm_encoder, &mode);
++		if (ret)
++			return ret;
 +
- 		drm_dbg_dp(dp->drm_dev,
- 			   "mode %s rejected: needs %u kHz, link carries %u kHz (%u lanes @ %u)\n",
- 			   mode->name, mode_rate_khz, supported_rate_khz,
++		msm_dp_panel->msm_dp_mode = mode;
++		dp->ctrl->wide_bus_en = dp->wide_bus_supported &&
++			!mode.out_fmt_is_yuv_420;
++		return 0;
++	}
++
+ 	crtc = drm_atomic_get_new_crtc_for_encoder(state, drm_encoder);
+ 	if (!crtc)
+ 		return 0;
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.h b/drivers/gpu/drm/msm/dp/dp_display.h
-index 8a7c60b3d8c6..89a52b3f0897 100644
+index 89a52b3f0897..d086a0010e06 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.h
 +++ b/drivers/gpu/drm/msm/dp/dp_display.h
-@@ -32,6 +32,13 @@ struct msm_dp {
- 	struct msm_dp_dsc_caps dsc_caps;
- };
+@@ -38,6 +38,10 @@ int msm_dp_display_init_mode(struct msm_dp *dp, const struct drm_display_info *i
+ int msm_dp_display_build_mode(struct msm_dp *dp, const struct drm_display_info *info,
+ 			      const struct drm_display_mode *mode, unsigned int max_bpc,
+ 			      struct msm_dp_display_mode *dp_mode);
++int msm_dp_display_get_atomic_mode(struct msm_dp *dp,
++				   struct drm_atomic_commit *state,
++				   struct drm_encoder *encoder,
++				   struct msm_dp_display_mode *dp_mode);
  
-+int msm_dp_display_init_mode(struct msm_dp *dp, const struct drm_display_info *info,
-+			     const struct drm_display_mode *mode, unsigned int max_bpc,
-+			     struct msm_dp_display_mode *dp_mode);
-+int msm_dp_display_build_mode(struct msm_dp *dp, const struct drm_display_info *info,
-+			      const struct drm_display_mode *mode, unsigned int max_bpc,
-+			      struct msm_dp_display_mode *dp_mode);
-+
  int msm_dp_display_get_modes(struct msm_dp *msm_dp_display);
  bool msm_dp_display_check_video_test(struct msm_dp *msm_dp_display);
- int msm_dp_display_get_test_bpp(struct msm_dp *msm_dp_display);
-@@ -63,6 +70,8 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
- 				   u32 bpp);
- int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display);
- void msm_dp_display_unprepare(struct msm_dp *dp);
-+void msm_dp_display_get_link_info(struct msm_dp *msm_dp_display,
-+				  struct msm_dp_link_info *link_info);
- 
- int msm_dp_get_dt_stream_cnt(struct msm_dp *msm_dp_display);
- int msm_dp_mst_register(struct msm_dp *msm_dp_display, unsigned int max_streams);
 diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_drm.c
-index 030a210a3393..65bc1b5cd5bc 100644
+index 65bc1b5cd5bc..2c7453a87431 100644
 --- a/drivers/gpu/drm/msm/dp/dp_drm.c
 +++ b/drivers/gpu/drm/msm/dp/dp_drm.c
-@@ -106,7 +106,7 @@ void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_encoders, u16 max_input_width
+@@ -95,6 +95,75 @@ static enum drm_mode_status msm_dp_bridge_mode_valid(struct drm_bridge *drm_brid
+ 	return msm_dp_display_mode_valid(dp, info, mode);
+ }
+ 
++/*
++ * Subclassing drm_bridge_state lets atomic_check() compute this commit's
++ * mode (DSC decision included) exactly once and have atomic_pre_enable()
++ * and atomic_enable() reuse that same result, instead of each independently
++ * re-deriving it against dp->link->link_params -- which link training run
++ * from msm_dp_display_prepare_link() in between those two callbacks can
++ * change. It also means a mode that doesn't fit the link is rejected here,
++ * during check, rather than discovered later in atomic_pre_enable().
++ */
++struct msm_dp_bridge_state {
++	struct drm_bridge_state base;
++	struct msm_dp_display_mode dp_mode;
++};
++
++#define to_msm_dp_bridge_state(x) container_of((x), struct msm_dp_bridge_state, base)
++
++static struct drm_bridge_state *
++msm_dp_bridge_atomic_duplicate_state(struct drm_bridge *bridge)
++{
++	struct msm_dp_bridge_state *state;
++
++	state = kzalloc(sizeof(*state), GFP_KERNEL);
++	if (!state)
++		return NULL;
++
++	__drm_atomic_helper_bridge_duplicate_state(bridge, &state->base);
++
++	return &state->base;
++}
++
++static int msm_dp_bridge_atomic_check(struct drm_bridge *drm_bridge,
++				      struct drm_bridge_state *bridge_state,
++				      struct drm_crtc_state *crtc_state,
++				      struct drm_connector_state *conn_state)
++{
++	struct msm_dp_bridge *dp_bridge = to_dp_bridge(drm_bridge);
++	struct msm_dp *dp = dp_bridge->msm_dp_display;
++	struct msm_dp_bridge_state *dp_bridge_state = to_msm_dp_bridge_state(bridge_state);
++
++	if (WARN_ON(!conn_state))
++		return -ENODEV;
++
++	if (!conn_state->crtc || !crtc_state)
++		return 0;
++
++	return msm_dp_display_build_mode(dp, &conn_state->connector->display_info,
++					 &crtc_state->adjusted_mode,
++					 conn_state->max_bpc,
++					 &dp_bridge_state->dp_mode);
++}
++
++bool msm_dp_bridge_get_cached_mode(struct drm_bridge *bridge,
++				   struct drm_atomic_commit *state,
++				   struct msm_dp_display_mode *dp_mode)
++{
++	struct drm_bridge_state *bridge_state;
++
++	if (!bridge || !state)
++		return false;
++
++	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
++	if (!bridge_state)
++		return false;
++
++	*dp_mode = to_msm_dp_bridge_state(bridge_state)->dp_mode;
++
++	return true;
++}
++
+ void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_encoders, u16 max_input_width,
+ 			 u8 max_dsc_minor)
+ {
+@@ -103,10 +172,39 @@ void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_encoders, u16 max_input_width
+ 	dp->dsc_caps.max_dsc_minor = max_dsc_minor;
+ }
+ 
++bool
++msm_dp_get_dsc_config(struct msm_dp *dp, struct drm_encoder *encoder,
++		      struct drm_atomic_commit *state,
++		      struct drm_dsc_config *dsc, u32 *num_encoders,
++		      u32 *extra_pclk)
++{
++	struct msm_dp_display_mode mode;
++
++	if (num_encoders)
++		*num_encoders = 0;
++	if (extra_pclk)
++		*extra_pclk = 0;
++	if (!dp || dp->is_edp || !dp->bridge || dp->bridge->encoder != encoder)
++		return false;
++	if (msm_dp_display_get_atomic_mode(dp, state, encoder, &mode) ||
++	    !mode.dsc_enabled)
++		return false;
++
++	if (dsc)
++		*dsc = mode.dsc;
++	if (num_encoders)
++		*num_encoders = mode.dsc_num_encoders;
++	if (extra_pclk)
++		*extra_pclk = mode.dsc_extra_pclk;
++
++	return true;
++}
++
  static const struct drm_bridge_funcs msm_dp_bridge_ops = {
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+-	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
++	.atomic_duplicate_state = msm_dp_bridge_atomic_duplicate_state,
  	.atomic_destroy_state   = drm_atomic_helper_bridge_destroy_state,
--	.atomic_create_state           = drm_atomic_helper_bridge_create_state,
-+	.atomic_create_state    = drm_atomic_helper_bridge_create_state,
+ 	.atomic_create_state    = drm_atomic_helper_bridge_create_state,
++	.atomic_check           = msm_dp_bridge_atomic_check,
  	.atomic_pre_enable      = msm_dp_bridge_atomic_pre_enable,
  	.atomic_enable          = msm_dp_bridge_atomic_enable,
  	.atomic_disable         = msm_dp_bridge_atomic_disable,
+diff --git a/drivers/gpu/drm/msm/dp/dp_drm.h b/drivers/gpu/drm/msm/dp/dp_drm.h
+index 8f2f4201da60..ce802c2ed3e3 100644
+--- a/drivers/gpu/drm/msm/dp/dp_drm.h
++++ b/drivers/gpu/drm/msm/dp/dp_drm.h
+@@ -34,4 +34,8 @@ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
+ 			      enum drm_connector_status status,
+ 			      enum drm_connector_dp_event event);
+ 
++bool msm_dp_bridge_get_cached_mode(struct drm_bridge *bridge,
++				   struct drm_atomic_commit *state,
++				   struct msm_dp_display_mode *dp_mode);
++
+ #endif /* _DP_DRM_H_ */
+diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
+index 0676822691a0..d0e09fad36ef 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -355,6 +355,11 @@ struct msm_dp;
+ #ifdef CONFIG_DRM_MSM_DP
+ void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_encoders, u16 max_input_width,
+ 			 u8 max_dsc_minor);
++bool
++msm_dp_get_dsc_config(struct msm_dp *dp, struct drm_encoder *encoder,
++		      struct drm_atomic_commit *state,
++		      struct drm_dsc_config *dsc, u32 *num_encoders,
++		      u32 *extra_pclk);
+ int __init msm_dp_register(void);
+ void __exit msm_dp_unregister(void);
+ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
+@@ -384,6 +389,15 @@ static inline void msm_dp_set_dsc_caps(struct msm_dp *dp, u8 num_encoders,
+ {
+ }
+ 
++static inline bool
++msm_dp_get_dsc_config(struct msm_dp *dp, struct drm_encoder *encoder,
++		      struct drm_atomic_commit *state,
++		      struct drm_dsc_config *dsc, u32 *num_encoders,
++		      u32 *extra_pclk)
++{
++	return false;
++}
++
+ static inline int __init msm_dp_register(void)
+ {
+ 	return -EINVAL;
 
 -- 
 2.34.1
