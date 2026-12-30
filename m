@@ -2,88 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32891606A682
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 09:24:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCFB606A689
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 09:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1AywjSm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TyjmV9eh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9859D10E17C;
-	Wed, 30 Dec 2026 09:24:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 384B610E0BC
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 09:24:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E264440DEE;
- Wed, 30 Dec 2026 09:24:15 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798622655;
- b=xSbnq3tqC+RXfZyIwrDrhMtCom2ThVsOCC7NWyJMdqyEm1GiyWhkdY8+dE61jOudjcZJ
- XVQWbURHw+aV/QkTZ/IIaUXh1iTiOd6FPioNLf9D/ajHcbrM+W684l9DUBREeRR8MdJ/4
- rMnSgBkSih/AIJevP5yuarjgrYgeu4c3nvl6Q9qQOyqmiEjPS6IvtRiaJnXj2PFEZwHxC
- 5+EVjDSixZW4xG9lU09vkVUjLdUddw493g9o55F+P3NOE2xBQb8eFkRac8HE1WDxieQtQ
- y4tIdYvnu7yLr3Vsn9Tz6IMU8bWT6KiqIIIAu0D5MWlMXOA5kV0Ktq+1XO+Psb2sPRA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798622655;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=4vUrhScmwun/Lf6lD0yhcJmlLpH9mIMX/r/PWCrdywI=;
- b=xkUZdjxfAdhWEGF6jX+pLmMztNd9xetQLwWB7HhSm9HarRGs2sl+ONhmmv07ikBSt120
- f7KqD162Di7hznzOZIcFcGvu6Lot7BZ4yb9WfpsO8PiHch7m/1QHH5KvUDHYeLzanGLof
- 7vZZK668vre9KlfWRcPMSV7Qvfx6d39YVFQ6YYwN/5eNDzoYtwGfDgQQRTTzHFaLHMieC
- dh+iECxrmegwfRYqb03prerUZnnq1RocjHkTWYx+KEZWRBRmbd9becarZuDybv9kNCW+K
- fDxUJhBz3tBmTpp5w0GbYEE5uWtEmcYlvJCEQahsXkvAjFEZYTPCQNUWa2Ie35rkeCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3687B1F000DA;
- Wed, 30 Dec 2026 09:24:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798622655;
- bh=4vUrhScmwun/Lf6lD0yhcJmlLpH9mIMX/r/PWCrdywI=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=D1AywjSmEB89GT1i4BUmGZeS1lAcPq4Kqdow3V5fpcTnUDFqwyieeGqGZ8s0e6If6
- txEdvE5OXtABXlMM5akPwbsvImTXKb9fPvxx9MZ6RVTcnOmNQC4Dtj8lDZqf7AB1oc
- y2J80B38ZrHAvkYwNzzbp6LE3HCUVTC/dDjAH7Q9AFLt3cDphLJoKWhTyZxOGliWfz
- qLsm2JS/ONH/h9Epvflvg8ajlbasf2K8rlyGnb6FUGMZNu8fq/zB4H9/xL/HRIu+5v
- LgtogBW7mwBYUrPMQwxcIZQWEd0rg52y+521betOisimrjgFFRsXMQG0pKt7F7Ky5f
- EIvbweGclincw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 902ED58A7B;
- Wed, 30 Dec 2026 09:24:14 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 11:24:13 +0200
-Subject: [PATCH] fbcon: fix growing the consoles from another console than
- the first
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7DDF710E44F;
+	Wed, 30 Dec 2026 09:29:33 +0000 (UTC)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
+ [209.85.214.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1709610E735
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 09:29:28 +0000 (UTC)
+Received: by mail-pl1-f180.google.com with SMTP id
+ d9443c01a7336-2f76f7542edso49748555ad.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 01:29:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798622967; x=1799227767; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=684ppsE9/ZplH72GPY8BICceJbhbmKdfDPWV7Iw+SDo=;
+ b=TyjmV9ehMEGbHNJgvC3sxOs5tY9wssGDRMn2AtiUL9ngNoaFOFilAN6bCCFtJBWBCU
+ g42GZa7VENQURMxeGgIeQn8CNVR72wdCo5ewUJP6ar2H/7K6I7yBQHOb+nkZ7Dfup+Zi
+ GqIyzxImZkIHvpSKoyj53+8h/nvlQFV2mGroT4CB0p5COpOl+Y/E5ON3Lc5gwqOXP6WI
+ cx/PXYg5l42ihNUiKt9bUkKMdsLqV5emmTjHNKj/EeSDSQ1b5sZzCHUyHE33n3wySZpX
+ CwXnCVnqE/YbThQM/ycp3aanfUPCHQdIdgyOkes5UfdWFOkxc1pGVwpII+zDsZzfXxTq
+ vq4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798622967; x=1799227767;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=684ppsE9/ZplH72GPY8BICceJbhbmKdfDPWV7Iw+SDo=;
+ b=Zrz2Hkg9av0LNZHDVuMxyU6yWqTsEuP7h7xf5VcBb+0tp76DPfcdRYwVuzVj4K1SEn
+ Y7zki9rax8cIHNjCMgOtfihxOGGU2ckAnoAngZ7kEsJJ5Jt6gVTA4KWwRN4KIM/d6ywh
+ wPvczqFlHe+gjwOgtU0pUc+JGnW/4zv4kDU7nWz60q/nbIeKMk6prqK9AzO14oytiFBW
+ 9SVXZMErttqGv6sm4yN+bUER8b7qE9awk8Q9YjlTBxeHtu2r/5f6IrkgVR6ki5zNqG7G
+ MH5hfcMc5Enz5u8sKp6MRaoC/k32Qfa58vfcAxOKvpMJ06MV/P+z1E8j4wN04zKKQvjW
+ LRLg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFQuNVCMYet5J/FMSCek+jcIzxC9Ky/dnKdpg2REnzeH0lWOSpUPfMu0GdY2rSwwjlqfMcyn9LoE2Y=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEyB2/RyoVnjCYbXIuyS0t1LILSWBFX/WzLAppDQxsjJecICjOT
+ QKEC+Y7mzHZ6Un2EZt/U/gc6I1pp9PTNdsN4pwLyidsdA/9yOn36b5UT
+X-Gm-Gg: AZFdTZdURdIq67SYmgLX4VFWG1/CkrR8Q48fJONS0CbGUURPo30PA8S05lzsv7gOOtq
+ 5T7iZfOWKeBRN8EKvAuxjmlqNK7IFYOB2uQn6JoTUmOUjXqCbd5D4VMXDKpqDjlK+qzrNHCZMJp
+ Bs+SJxtextsCnXB79PSIy2yL+C7Z43bEaoo50Q5YKrssnSbdnldFME1AyxngwuCEe53ypXHLDrz
+ uptahCnsJXu/9SiHBUCObJdx1jynMLZW/YUOsqVW+nvgqZLD9V+WG4YKUW0/LYuqQFBcytrK29C
+ XyQVWy7wuajfqreKs+qQTXDRR2mWyiA7koPhKKJ1ZFHOnHIG31pIdvGD2Wi3HOd/QKsukwVNd6X
+ idwKxQ+McHLXHeZKr0FnaODpGEEu3sd0z6Ph63/ztcjwDnvhlpbKVpXLBfBOOEBg3dzpOk0QY2g
+ 3bH2/wlHitHI/RP22VXR6d1+tBet18W6s7ViYhtA5qvr7szaIueP1aGyhb931jXqwWgqYQA3qPR
+ aHc33GBcDAkOMvVbChpyd4RfpA8R1MoVGy3KUzoDvWIo62A4J4FKIlW0N5rzGRcYs9HDCdBVR7q
+ fZhC0IjZQEzjnb9cFdHfVgHKj8UcAiJQTkO7t4hQzhm8NUBohBUBD9XL
+X-Received: by 2002:a17:903:1670:b0:2f7:12b2:5a11 with SMTP id
+ d9443c01a7336-2f7722f9702mr218829625ad.15.1798622967429; 
+ Wed, 30 Dec 2026 01:29:27 -0800 (PST)
+Received: from dell ([82.117.226.23]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f7b3cb9493sm123382715ad.27.2026.12.30.01.29.23
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 01:29:27 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Lucas Stach <l.stach@pengutronix.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Russell King <linux+etnaviv@armlinux.org.uk>,
+ Christian Gmeiner <christian.gmeiner@gmail.com>,
+ etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] drm/etnaviv: quiesce GPU and disable IRQ before
+ destroying workqueue
+Date: Wed, 30 Dec 2026 17:29:21 +0800
+Message-ID: <20261230092921.1506308-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-292404@kernel.org>
+References: <20261230064426.1395786-1-0xbeac@gmail.com>
+ <sashiko-outbox-292404@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-32-v1-1-64799f558a57@akamai.com>
-X-B4-Tracking: v=1; b=H4sIALzNNGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI2MD3QJdYyNdQ0MDEzMLi2RL8zRzJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAAdGBRRoAAAA
-X-Change-ID: 20261230-p-32-1104688c97f7
-To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, Arad Cohen <arcohen@akamai.com>
-Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798622652; l=5127;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=EW+pgaKC3OrzlQBh7al+h3L+TxWaUKFCmdcP5G1TU3w=;
- b=ds0/NRN9jVLaKRnDJJAeHv63cKq4BEh90fyZ4nwLeYCk6KLN66PRRQ0x1I0nRcX4MOn5Ftonn
- bBoDbbkUhwsA+EeEj6RLqtp3Xb4ovJj8WcQ08UpjD7xZkBXnVPtQVgq
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,135 +89,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: smorag@akamai.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shahak Morag <smorag@akamai.com>
+Hi,
 
-Commit 325077081703 ("fbcon: do not grow the text grid beyond the active
-video mode") rejects a grid that does not fit in the active mode.
-VT_RESIZE and VT_RESIZEX resize all consoles and stop at the first
-error. If another console than the first one is visible, a hidden
-console comes first. Its new grid does not fit in the old mode, so the
-ioctl now fails with -EINVAL before the mode is changed.
+Thanks for the review. All five findings are valid and will be
+addressed in v4:
 
-Before that commit the ioctl worked, but the hidden console remembered
-the old mode, and switching to it set the old mode again with a grid
-that was too large for it.
+1. [High] irq_handler() racing etnaviv_gpu_recover_hang() on
+   gpu->event[i].fence:
+   Valid. Adding dma_fence_get()/dma_fence_put() on gpu->event[].fence
+   introduced a double-put / UAF race with irq_handler() during hang
+   recovery because etnaviv_gpu_recover_hang() does not disable gpu->irq
+   and irq_handler() does not take event_spinlock. In v4, I drop the
+   extra event fence refcounting and leave etnaviv_gpu_submit(),
+   irq_handler()'s fence path, and etnaviv_gpu_recover_hang() untouched;
+   with the scheduler workqueues stopped before quiesce/abort, pending
+   fences stay pinned by s_fence->parent and are signaled/freed by
+   etnaviv_sched_cancel_job() during drm_sched_fini().
 
-Ask the driver for the new mode with FB_ACTIVATE_TEST before anything is
-changed, and reject the resize if the driver refuses the mode or if the
-grid does not fit in what the driver makes of it. Let a hidden console
-remember the new mode, which fbcon_switch() then sets when the console
-gets visible. For a hidden console also use its own rotation and not the
-one of the visible console. A visible console is still checked against
-the mode that is really set.
+2. [Medium] etnaviv_gpu_bind() runtime PM cycle corrupting gpu->state:
+   Valid. Re-introducing pm_runtime_resume_and_get()/put_autosuspend()
+   in etnaviv_gpu_bind() regressed commit 448406eaf6c2 ("drm/etnaviv:
+   avoid runtime PM usage in etnaviv_gpu_bind") and could advance
+   gpu->state to ETNA_GPU_STATE_IDENTIFIED before etnaviv_gpu_init().
+   In v4, I remove runtime PM usage from etnaviv_gpu_bind(), move
+   enable_irq(gpu->irq) to the end of etnaviv_gpu_init() (tracked via
+   gpu->irq_enabled) where the GPU is already clocked and initialized,
+   and reset gpu->state to ETNA_GPU_STATE_UNKNOWN on unbind so rebind
+   starts cleanly.
 
-The regression was found by the Sashiko review of that commit. This fix
-was written with AI assistance.
+3. [Medium] etnaviv_gpu_unbind() racing event_alloc() before sched fini:
+   Valid. An in-flight work_run_job could still be inside
+   etnaviv_gpu_submit() -> event_alloc() while etnaviv_gpu_quiesce()
+   and etnaviv_gpu_abort_events() ran, causing PM refcount underflow
+   and leaks. In v4, etnaviv_gpu_unbind() stops the scheduler first
+   (drm_sched_wqueue_stop(), synchronize_irq(),
+   cancel_delayed_work_sync(&gpu->sched.work_tdr), and a second
+   drm_sched_wqueue_stop() in case an in-flight timeout recovery called
+   drm_sched_start()) before quiescing or aborting events. I also keep
+   etnaviv_gpu_rpm_suspend()'s idle checks active until gpu->irq_enabled
+   is cleared in etnaviv_gpu_quiesce(), and use cancel_work_sync() in
+   the suspended fallback path so sync_point_worker() cannot run with
+   clocks off.
 
-Fixes: 325077081703 ("fbcon: do not grow the text grid beyond the active video mode")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) with vfb, not
-rotated and rotated by 90 degrees: VT_RESIZE from tty2 to a larger mode
-works again, tty1 and tty2 both get the new mode, a grid that is too
-large is refused, and the out-of-bounds write that the first commit
-fixes does not come back. Not tested on real hardware.
+4. [Medium] etnaviv_gpu_isolate() breaking ETNA_SEC_KERNEL reset and
+   rebind:
+   Valid. Writing ISOLATE_GPU | SOFT_RESET unconditionally skipped
+   VIVS_MMUv2_AHB_CONTROL_RESET on ETNA_SEC_KERNEL cores and left the
+   bits latched on platforms without an external reset or power domain,
+   breaking rebind. In v4, I drop etnaviv_gpu_isolate() and rely on
+   etnaviv_hw_reset() and etnaviv_gpu_hw_suspend().
 
-Helge, this is on top of your for-next branch. If you prefer to drop
-325077081703, I can send both as one patch.
----
- drivers/video/fbdev/core/fbcon.c | 41 +++++++++++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+5. [Low] Unmarked gpu->state write in irq_handler():
+   Valid. In v4, irq_handler() uses WRITE_ONCE(gpu->state,
+   ETNA_GPU_STATE_FAULT) to pair with READ_ONCE(gpu->state) in
+   etnaviv_gpu_quiesce().
 
-diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 1597394af5c8..fa4c49a680ec 100644
---- a/drivers/video/fbdev/core/fbcon.c
-+++ b/drivers/video/fbdev/core/fbcon.c
-@@ -2114,6 +2114,8 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 	struct fbcon_display *p = &fb_display[vc->vc_num];
- 	struct fb_var_screeninfo var = info->var;
- 	int x_diff, y_diff, virt_w, virt_h, virt_fw, virt_fh;
-+	bool visible = con_is_visible(vc);
-+	int rotate = visible ? par->rotate : fbcon_display_rotation(info, p);
- 
- 	if (font_data_size(p->fontdata)) {
- 		unsigned int size = vc_font_size(&vc->vc_font);
-@@ -2129,10 +2131,10 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 			return -EINVAL;
- 	}
- 
--	virt_w = FBCON_SWAP(par->rotate, width, height);
--	virt_h = FBCON_SWAP(par->rotate, height, width);
--	virt_fw = FBCON_SWAP(par->rotate, vc->vc_font.width, vc->vc_font.height);
--	virt_fh = FBCON_SWAP(par->rotate, vc->vc_font.height, vc->vc_font.width);
-+	virt_w = FBCON_SWAP(rotate, width, height);
-+	virt_h = FBCON_SWAP(rotate, height, width);
-+	virt_fw = FBCON_SWAP(rotate, vc->vc_font.width, vc->vc_font.height);
-+	virt_fh = FBCON_SWAP(rotate, vc->vc_font.height, vc->vc_font.width);
- 	var.xres = virt_w * virt_fw;
- 	var.yres = virt_h * virt_fh;
- 	x_diff = info->var.xres - var.xres;
-@@ -2151,22 +2153,31 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 		if (virt_w > var.xres/virt_fw || virt_h > var.yres/virt_fh)
- 			return -EINVAL;
- 
-+		/*
-+		 * The drawing helpers do not clip, so the text grid must never
-+		 * outgrow the mode it is shown in. Ask the driver for the mode
-+		 * before anything is changed; it can refuse or shrink it.
-+		 */
-+		var.activate = FB_ACTIVATE_TEST;
-+		if (fb_set_var(info, &var) ||
-+		    virt_w > var.xres / virt_fw || virt_h > var.yres / virt_fh)
-+			return -EINVAL;
-+
- 		pr_debug("resize now %ix%i\n", var.xres, var.yres);
--		if (con_is_visible(vc) && vc->vc_mode == KD_TEXT) {
-+		if (visible && vc->vc_mode == KD_TEXT) {
- 			var.activate = FB_ACTIVATE_NOW |
- 				FB_ACTIVATE_FORCE;
- 			fb_set_var(info, &var);
- 		}
--		/*
--		 * The mode is only changed for a visible text console, and
--		 * fb_set_var() may fail. Never let the text grid outgrow the
--		 * mode that is actually set: the putcs/clear/bmove helpers
--		 * (in particular the rotated ones) do not clip to it.
--		 */
--		if (virt_w > info->var.xres / virt_fw ||
--		    virt_h > info->var.yres / virt_fh)
--			return -EINVAL;
--		var_to_display(p, &info->var, info);
-+		if (visible) {
-+			if (virt_w > info->var.xres / virt_fw ||
-+			    virt_h > info->var.yres / virt_fh)
-+				return -EINVAL;
-+			var_to_display(p, &info->var, info);
-+		} else {
-+			/* fbcon_switch() sets this mode when vc gets visible */
-+			var_to_display(p, &var, info);
-+		}
- 		par->var = info->var;
- 	}
- 	updatescrollmode(p, info, vc);
-
----
-base-commit: 128c08f95455e47b13e11a5535530b3fd99339d2
-change-id: 20261230-p-32-1104688c97f7
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
-
+Thanks,
+Yuansheng
