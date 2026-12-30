@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0E260A262A
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B532F606A683
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC3AsYzO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2/r8ViU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AEA2A10EFF7;
-	Wed, 30 Dec 2026 21:27:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1BF2A10EF55;
+	Wed, 30 Dec 2026 21:27:45 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A880110EF92
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:27:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E101210EF92
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:26:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 818C861A02;
- Wed, 30 Dec 2026 21:27:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0D51F000DA;
- Wed, 30 Dec 2026 21:27:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 662A160A9C;
+ Wed, 30 Dec 2026 21:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD251F000DA;
+ Wed, 30 Dec 2026 21:26:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798666023;
- bh=oT5xu3QiCA3GxEhtyjTgcyy5p8dEIkuA5GQO2vDStBI=;
+ s=k20260515; t=1798666009;
+ bh=Pr1WtMPYbJva/hZrRXheA1lv8FlhIQFRrXoqaipeTwk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=QC3AsYzOWB4ONk4qBvjtubbt+zVluWPAGZGEgl47icN/Ozs0fAeuf/m9QptnxHWW/
- nb6UWWzLapRyvp5yc0gY/I1fP5zn/4iBKXaUkjphOWsyVzh4RvcEMrMifFj4hOOpWC
- FjNH2fY0u5t/T5WNz32T1lZcg3ensvhjjz3DiYmVRnHLVoKDSIryfrffPLw0bPoAwj
- F1MTlvPbdUltLqCaNDZCP3y4ndSADPCtvAeU8R2j7RRnfuiIYOumizQoNyqSGOIlCn
- uUqq3tyCu3PfzZboX35Mz2moJ2T86SxhTy49aRNSjeXy08FLotp5PuumHAmwKFU2eO
- g5sNVfT+MxDZg==
+ b=b2/r8ViURlfEsvqXohUD7E0S2UUMofs7J7R5J374ECGJr5iU5V7sTG2utTaEwZ+i5
+ riKSYrPRE5T79v3yrJrhlumD5AJENZ7SBYQwPdmTSLgyhscx6DTm2JKV0CgboCRf7j
+ z8ZlXs7OlQJVl9OneNBbmjnUdz8U8S6ZEtyeRJpPuoNMgOomKwBZ1ZEYINW4bnocL0
+ 6vBL8v6q0bdv0V+celf9wLW2gtDzx5oHIfe2NFR8sleg5U4kBYV4EFtNIWzuw9tvri
+ Es6fk43j+YRlscrPgN44wr99DzMJKXbg3gHhRS8NpE2auya4dUzof9L+VLoSFHs24H
+ raq99+aDA/0Yw==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:21 -0600
-Subject: [PATCH v6 10/20] accel: ethosu: Validate convolution parameter
+Date: Wed, 30 Dec 2026 15:26:13 -0600
+Subject: [PATCH v6 02/20] accel: ethosu: Move DMA mode to src/dst struct
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-10-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-2-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -59,56 +59,67 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The U65 NPU_OP_CONV command has no parameter fields, but the
-validator interpreted bit zero as the U85 weights_ifm2 field. A crafted
-U65 stream could consequently make validation skip the weight buffer
-that hardware accesses.
+U65 DMA mode is programmed independently for source and destination.
+Keep it in each endpoint rather than the global DMA state, in preparation
+for separating U65 and U85 transfer-length calculations.
 
-Require a zero parameter on U65 and reject the reserved U85 parameter
-bits.
-
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - No changes.
+ - Clarify that independent source/destination mode is specific to U65;
+   no code changes.
 
 v2:
  - new patch
 ---
- drivers/accel/ethosu/ethosu_device.h | 1 +
- drivers/accel/ethosu/ethosu_gem.c    | 5 ++++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ drivers/accel/ethosu/ethosu_gem.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
-index 1ea7638287f0..c1cae47ab0e2 100644
---- a/drivers/accel/ethosu/ethosu_device.h
-+++ b/drivers/accel/ethosu/ethosu_device.h
-@@ -87,6 +87,7 @@ struct gen_pool;
- #define PMU_EV_TYPE_IDLE	0x20
- 
- #define NPU_DMA_REGION_INDEX_MODE	BIT(11)
-+#define NPU_OP_CONV_WEIGHTS_IFM2	BIT(0)
- 
- #define NPU_CMD_CTRL_CMD1		BIT(14)
- 
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index ee1e5eb0e755..a874b89c6f5b 100644
+index c046aee42687..2b9c98251c94 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -782,7 +782,10 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				st.dma.dst.region, st.dma.dst.offset, dstlen);
+@@ -110,6 +110,7 @@ int ethosu_gem_create_with_handle(struct drm_file *file,
+ 
+ struct dma {
+ 	s8 region;
++	s8 mode;
+ 	u64 len;
+ 	u64 offset;
+ 	s64 stride[2];
+@@ -118,7 +119,6 @@ struct dma {
+ struct dma_state {
+ 	u16 size0;
+ 	u16 size1;
+-	s8 mode;
+ 	struct dma src;
+ 	struct dma dst;
+ };
+@@ -171,7 +171,7 @@ static u64 cmd_to_addr(u32 *cmd)
+ static u64 dma_length(struct ethosu_validated_cmdstream_info *info,
+ 		      struct dma_state *dma_st, struct dma *dma)
+ {
+-	s8 mode = dma_st->mode;
++	s8 mode = dma->mode;
+ 	u64 len = dma->len;
+ 
+ 	if (len == U64_MAX)
+@@ -664,13 +664,14 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 				st.dma.src.region = -1;
+ 			else
+ 				st.dma.src.region = param & 0x7;
+-			st.dma.mode = (param >> 9) & 0x3;
++			st.dma.src.mode = (param >> 9) & 0x3;
  			break;
- 		case NPU_OP_CONV:
--			use_ifm2 = param & 0x1;  // weights_ifm2
-+			if ((ethosu_is_u65(edev) && param) || (param & ~NPU_OP_CONV_WEIGHTS_IFM2))
-+				return -EINVAL;
-+
-+			use_ifm2 = param & NPU_OP_CONV_WEIGHTS_IFM2;
- 			if (!cmd_state_reg_is_set(&st, NPU_SET_OFM_PRECISION))
- 				return -EINVAL;
- 			use_scale = !(st.ofm.precision & 0x100);
+ 		case NPU_SET_DMA0_DST_REGION:
+ 			if (param & 0x100)
+ 				st.dma.dst.region = -1;
+ 			else
+ 				st.dma.dst.region = param & 0x7;
++			st.dma.dst.mode = (param >> 9) & 0x3;
+ 			break;
+ 		case NPU_SET_DMA0_SIZE0:
+ 			st.dma.size0 = param;
 
 -- 
 2.53.0
