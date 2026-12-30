@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1182D606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5C4606A69F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaiDkw42
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnDse1dO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 755E010E4E5;
-	Wed, 30 Dec 2026 21:50:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BC5EF10F06A;
+	Wed, 30 Dec 2026 21:51:44 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDFD610E4E5
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:50:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A665F10F06A
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:51:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 53A42609CC
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:50:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1FE1F000DA;
- Wed, 30 Dec 2026 21:50:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2AE37600EA
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:51:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5E2C1F000DA;
+ Wed, 30 Dec 2026 21:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798667446;
- bh=dcb2fRsj0JHaMAcNT7DDgJnsoqXQ1AZdo1Wl9zXaNvY=;
+ s=k20260515; t=1798667496;
+ bh=9uJuVqB80uUcNkXmiAtqGNp5JRGaWuh/uao/Xxsu6fo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HaiDkw42e/QzUFr5q/hC1lMf8efNxWdO7DfR4j3t3JWULfXFsOd9WoiM3+DMhWrKT
- KeiLEKu8Y0TZDjJDU7ldOckIedQUWrUwUxXYyrun2fqteMhIogbNfnV+Xe4+zfGanb
- vFpvpJqStw4eY/Yj5KXEhL7j6eWA72jlVooj3sCHGqeJHHwhNyIPFtoYaoILUvKImc
- D4hd5kq8He7u+bizNGK29x9j/Rhu6jcFC/PHltBoZlBgIlOajVpNdTeiUanboUnnKO
- y/SBipNnX6SssYQ4ggxbc17fmQidjpJyZ2qVaE90LhDauZwQQX7STLF6VRjqWlPrfQ
- X6SPnL0Q34upw==
-Message-ID: <sashiko-outbox-293347@kernel.org>
+ b=ZnDse1dOPhoJ45U2M3sP9yR6g6CJ5w44q2seiPvE66qLXeAg+UoHu0WDkNK5XMzHW
+ qbKdAEaAQQHytRxwCK9neeqqsVA21NKsk+J3AV2ubLGKxuGEuOZMl7c7McubSPO7bQ
+ dB5JJ/+6+5LsjlkR66m0BIpudVNjzVDOpPpHasblZ17qpCYq35xxuuG1EbWWyovVyl
+ UBakv7fzTLC1L+18pG1UOgJTYv/YnNEc+Fcvv1ya8R/EgFmmw9h84VtHgvuZP9lqoq
+ 8N5BiN65q4RmV0IS4oX0aurKWlhKkokDceVDcx2cuZg3zk/aRYbm0g0TfR//Xc+whI
+ 4GOCDiHc9wq/A==
+Message-ID: <sashiko-outbox-293348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 18/20] accel: ethosu: Support IFM upscaling
+Subject: Re: [PATCH v6 15/20] accel: ethosu: Validate resize operations
 To: =?utf-8?b?Um9iIEhlcnJpbmcgKEFybSk=?= <robh@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261230-ethosu-fixes-v6-18-3251e7b58fc2@kernel.org>
+In-Reply-To: <20261230-ethosu-fixes-v6-15-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
- <20261230-ethosu-fixes-v6-18-3251e7b58fc2@kernel.org>
+ <20261230-ethosu-fixes-v6-15-3251e7b58fc2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 21:50:45 +0000
+Date: Wed, 30 Dec 2026 21:51:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,168 +59,70 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] accel: ethosu: NPU_SET_IFM_UPSCALE state persists across jobs
-- [High] accel: ethosu: incomplete kernel stride mask in
-  feat_matrix_validate()
-- [Medium] accel: ethosu: reserved U85 NPU_OP_POOL mode 3 allowed with
-  IFM upscaling
-- [Low] accel: ethosu: undisclosed resize OFM checks leave dead guard
-- [Low] accel: ethosu: dead ifm_upscale_coord() calls in
-  calc_sizes_elemwise()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/ethosu: off-by-one M1 block size in resize_axis_size()
+  blk_step check
 --
 
-commit bfa0580849056742d181843cff078047e4d2f0bb
+commit 7b47bb24d8f0a828d6ffaf3c92fa16c1a1a99e03
 Author: Rob Herring (Arm) <robh@kernel.org>
 
-accel: ethosu: Support IFM upscaling
+accel: ethosu: Validate resize operations
 
-This patch adds command-stream validation for NPU_SET_IFM_UPSCALE, halves
-IFM bounds for 2x upscaling modes, and rejects unsupported upscaling
-combinations across resize, elementwise, pooling, and feature-matrix setup.
+This commit adds command-stream validation for Ethos-U85 NPU_OP_RESIZE
+operations, requiring the resize scale, offset, step, and block-dimension
+registers to be programmed and checking input and output feature-map bounds.
 
 > diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/eth=
 osu_gem.c
-> index 720517aade32a..a09480214b7ba 100644
+> index a1d75a8366ed8..7b9eee4de6cff 100644
 > --- a/drivers/accel/ethosu/ethosu_gem.c
 > +++ b/drivers/accel/ethosu/ethosu_gem.c
 
 [ ... ]
 
-> @@ -401,6 +402,11 @@ static int feat_matrix_validate(struct ethosu_device=
- *edev,
->  		if (!cmd_state_reg_is_set(st, NPU_SET_IFM_REGION) ||
->  		    !cmd_state_reg_is_set(st, NPU_SET_IFM_PRECISION))
->  			return -EINVAL;
-> +		if (st->ifm_upscale &&
-> +		    (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_STRIDE) ||
-> +		     feat_matrix_chained(edev, fm) ||
-> +		     (st->ifm.stride_kernel & (BIT(0) | BIT(1) | BIT(6) | BIT(9)))))
-> +			return -EINVAL;
->  		if (feat_matrix_chained(edev, fm))
->  			return 0;
->  		if (!cmd_state_reg_is_set(st, NPU_SET_IFM_WIDTH0_M1) ||
-
-[Severity: High]
-Does this bitmask miss the upper stride MSB and reserved bits in
-NPU_SET_KERNEL_STRIDE?
-
-NPU_SET_KERNEL_STRIDE encodes stride_x_msb in bits 8:6, stride_y_msb in
-bits 11:9, and reserves bits 15:12.  Because case NPU_SET_KERNEL_STRIDE
-stores the raw 16-bit parameter without validation and calc_sizes() only
-decodes bits 0, 1, 6, and 9, a command stream with bits 7-8, 10-11, or
-12-15 set passes the unit-stride check and is bounds-checked with stride 1
-while the hardware receives non-unit or reserved stride bits.
-
-> @@ -744,6 +750,11 @@ static int calc_sizes_resize(struct drm_device *ddev,
->  	u64 len;
->  	int ret;
+> @@ -680,6 +692,100 @@ calc_acc_input_size(struct drm_device *ddev,
+>  	return ret;
+>  }
 > =20
-> +	if (st->ifm_upscale !=3D NPU_IFM_UPSCALE_NONE ||
-> +	    feat_matrix_chained(edev, &st->ofm) ||
-> +	    FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st->ofm.precision))
+> +static int resize_axis_size(struct cmd_state *st, int axis, u16 ofm_size,
+> +			    u16 ofm_blk_size, u16 ifm_size, u16 mode, u32 *size)
+> +{
+> +	struct resize_axis *resize =3D &st->resize[axis];
+> +	u64 one_step, blk_step, coord;
+> +	s64 position;
+> +	u32 remainder;
+> +
+> +	if (resize->offset < -(s16)resize->scale_n ||
+> +	    resize->offset >=3D resize->scale_n ||
+> +	    resize->one_step_mod >=3D resize->scale_n ||
+> +	    resize->blk_step_mod >=3D resize->scale_n)
 > +		return -EINVAL;
 > +
->  	if (!cmd_state_reg_is_set(st, NPU_SET_OFM_DEPTH_M1) ||
->  	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
->  	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
-
-[Severity: Low]
-Are the chained-OFM and transposed-OFM rejections in calc_sizes_resize()
-meant to be part of this IFM upscaling patch?
-
-They apply even when st->ifm_upscale is NPU_IFM_UPSCALE_NONE and are not
-mentioned in the commit message.  Rejecting feat_matrix_chained(edev,
-&st->ofm) here also leaves the existing if (!feat_matrix_chained(edev,
-&st->ofm)) guard later in calc_sizes_resize() as dead code.
-
-[ ... ]
-
-> @@ -980,6 +1006,8 @@ static int calc_sizes_elemwise(struct drm_device *dd=
-ev,
->  		height =3D st->ifm.broadcast & 0x1 ? 0 : st->ofm.height[2];
->  		width =3D st->ifm.broadcast & 0x2 ? 0 : st->ofm.width;
->  		depth =3D st->ifm.broadcast & 0x4 ? 0 : st->ofm.depth;
-> +		height =3D ifm_upscale_coord(height, st->ifm_upscale);
-> +		width =3D ifm_upscale_coord(width, st->ifm_upscale);
-> =20
->  		ret =3D feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
->  				       width, height, depth, false, &len);
-
-[Severity: Low]
-Are these ifm_upscale_coord() calls in calc_sizes_elemwise() dead code?
-
-The sole caller, case NPU_OP_ELEMENTWISE, now returns -EINVAL whenever
-st.ifm_upscale !=3D NPU_IFM_UPSCALE_NONE, so st->ifm_upscale is always
-NPU_IFM_UPSCALE_NONE here and both calls are no-ops.
-
-> @@ -1110,6 +1138,19 @@ static int ethosu_gem_cmdstream_copy_and_validate(=
-struct drm_device *ddev,
->  		case NPU_OP_POOL:
->  			if (param > (ethosu_is_u65(edev) ? 2 : 7))
->  				return -EINVAL;
-> +			if (st.ifm_upscale) {
-> +				switch (param) {
-> +				case 0: /* max */
-> +				case 5: /* min */
-> +					if (st.ifm_upscale =3D=3D NPU_IFM_UPSCALE_ZEROS)
-> +						return -EINVAL;
-> +					break;
-> +				case 2: /* reduce_sum */
-> +				case 6: /* argmax_x */
-> +				case 7: /* argmax_y */
-> +					return -EINVAL;
-> +				}
-> +			}
->  			use_ifm =3D param !=3D 0x4;  // pooling mode
->  			if (!cmd_state_reg_is_set(&st, NPU_SET_OFM_PRECISION))
->  				return -EINVAL;
+> +	one_step =3D resize->one_step_int * resize->scale_n +
+> +		resize->one_step_mod;
+> +	blk_step =3D resize->blk_step_int * resize->scale_n +
+> +		resize->blk_step_mod;
+> +	if (check_mul_overflow((u64)ofm_blk_size, one_step, &coord) ||
+> +	    blk_step !=3D coord)
+> +		return -EINVAL;
 
 [Severity: Medium]
-Can reserved Ethos-U85 pooling mode 3 bypass the IFM upscaling checks?
+Should this check multiply one_step by (ofm_blk_size + 1) instead of
+ofm_blk_size?
 
-The range check above accepts param <=3D 7 on Ethos-U85, and the switch has
-no case 3 or default rejection.  A command stream with param =3D=3D 3 and I=
-FM
-upscaling enabled therefore reaches calc_sizes() and applies
-ifm_upscale_coord() halving to an undefined pooling mode.
+NPU_SET_OFM_BLK_WIDTH_M1 and NPU_SET_OFM_BLK_HEIGHT_M1 store the raw
+minus-one values in st.ofm_blk_width and st.ofm_blk_height, which
+calc_sizes_resize() passes directly as ofm_blk_size.  For a 1-element
+block (ofm_blk_size =3D=3D 0), this forces blk_step =3D=3D 0 for any one_st=
+ep.
 
-[ ... ]
-
-> @@ -1216,6 +1260,11 @@ static int ethosu_gem_cmdstream_copy_and_validate(=
-struct drm_device *ddev,
->  				return -EINVAL;
->  			st.ifm.precision =3D param;
->  			break;
-> +		case NPU_SET_IFM_UPSCALE:
-> +			if (param > NPU_IFM_UPSCALE_ZEROS)
-> +				return -EINVAL;
-> +			st.ifm_upscale =3D param;
-> +			break;
->  		case NPU_SET_IFM_BROADCAST:
->  			st.ifm.broadcast =3D param;
->  			break;
-
-[Severity: High]
-Can NPU_SET_IFM_UPSCALE state from one job leak into the next and bypass
-all upscaling validation?
-
-ethosu_job_hw_submit() does not reset the NPU between consecutive jobs
-(ethosu_reset() only runs on resume or timeout), so hardware retains the
-previous job's upscaling mode.  Unlike other persistent registers such as
-NPU_SET_WEIGHT_FORMAT in calc_sizes(), none of the upscaling checks verify
-cmd_state_reg_is_set(..., NPU_SET_IFM_UPSCALE), nor does NPU_OP_STOP
-require resetting it to NPU_IFM_UPSCALE_NONE.
-
-Submitting a job that enables IFM upscaling followed by a second job that
-omits NPU_SET_IFM_UPSCALE leaves st.ifm_upscale at 0 during validation
-while hardware still runs with upscaling enabled, bypassing the resize,
-elementwise, chained-IFM, stride, and pooling restrictions and corrupting
-subsequent non-upscaled jobs.  Requiring NPU_SET_IFM_UPSCALE to be
-explicitly set before operations (or reset to NPU_IFM_UPSCALE_NONE before
-NPU_OP_STOP) would close this gap.
+Stepping across (ofm_blk_size + 1) output elements requires blk_step =3D=3D
+(ofm_blk_size + 1) * one_step, matching the 11-bit blk_step_int field
+(2047 max).  Unless the hardware adds one_step per block transition,
+valid NPU_OP_RESIZE streams with one_step > 0 fail with -EINVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ethosu-fix=
-es-v6-0-3251e7b58fc2@kernel.org?part=3D18
+es-v6-0-3251e7b58fc2@kernel.org?part=3D15
