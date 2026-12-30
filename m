@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70893606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 07:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC59606A335
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 07:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UErcbmUA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqKyDeqf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD9A610E158;
-	Wed, 30 Dec 2026 07:01:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 10CF210E214;
+	Wed, 30 Dec 2026 07:01:21 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D5D1D10E214
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 07:01:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 110D310E214
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 07:01:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 04A7061369;
- Wed, 30 Dec 2026 07:01:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0BC1F000DA;
- Wed, 30 Dec 2026 07:01:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8A09961364;
+ Wed, 30 Dec 2026 07:01:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30B201F000DA;
+ Wed, 30 Dec 2026 07:01:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798614062;
- bh=lHfiZ+3wgMFddOhcQ4DMMwof6hc9zIvbWonaff+gyx4=;
+ s=k20260515; t=1798614073;
+ bh=XAc6ON0DrXpQkQXmHaNhQ536OeXpDO9jAgiwJanPKGQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UErcbmUAt3EwWrtKsJI9w3XRAzEah50g+/jUX6W5S3ZLmcFiP4xAQMg+dkOmDC4Uz
- cE4HBOSP0Jh7arJ0SjCSiJxNMUU0G/gXr3maEL+uIKptFTlY5/o6K3QiEWaEsJ3IkL
- ASMPwHiwcSeIcMl2kRTi0r7O51ptbj1chYX759CBYk7L5ig/92ZdLxdu4kkMLbxBLw
- 2iquAJ0D4O7mHieavmwDWzLj4EzQ7I+CPMOh9gs/DUYciO57FhEGeTYGeuAmD075U9
- XuxpxprfAtuT3vXNz0SoI/0C/or+JRCyKDgmbZkBDDI0M1kOlfWE3cGyrtuwgSdN22
- 7L4MgcE0quD8w==
-Message-ID: <sashiko-outbox-292403@kernel.org>
+ b=kqKyDeqfJrUr34HzP7zR6n7UTuQDXa8APn+mUu5KNpyWpMwnALahIMOmMzaDUBCwD
+ ZW2p3wDwNYSFq5mmicomGjPMdo9lNIYuNK/3thqppks4lyjKqxQPdgdL8Oh31jK0yF
+ 0WnVZt3I0oA9OXLlUlcf04QrXsp9L5vhmAS/ALgXVovgQ5bsG/M1k2F9wR30anSl3d
+ zh8oni94n10WviyfsoMLIk2NdjmFVd2ByL04l17ZqageYNZI2g4C2qDVQ6P9WD0m+o
+ exPNF6twi+J+/Us59Bf7h0qW7m0S4o3o8YySjCii2sll04hVq8kJtWaUrGG3PyC0wY
+ cI9PzlIMfqM7Q==
+Message-ID: <sashiko-outbox-292404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] drm/panel: Add driver for Novatek NT37802
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-jshekhar-nt37802-v3-2-4dd8e67520a8@oss.qualcomm.com>
-References: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
- <20261230-jshekhar-nt37802-v3-2-4dd8e67520a8@oss.qualcomm.com>
+Subject: Re: [PATCH v3] drm/etnaviv: quiesce GPU and disable IRQ before
+ destroying workqueue
+To: "Yuansheng Yang" <0xbeac@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261230064426.1395786-1-0xbeac@gmail.com>
+References: <20261230064426.1395786-1-0xbeac@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:01:02 +0000
+Date: Wed, 30 Dec 2026 07:01:12 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,289 +59,271 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/panel: nt37802: DSC bpc mismatch between init cmd 0x91
-  and init_dsc()
-- [Medium] drm/panel: nt37802: NULL ctx->supplies deref when
-  CONFIG_REGULATOR=3Dn
-- [Medium] drm/panel: nt37802: asymmetric display-on/off in prepare()
-  and disable()
-- [Medium] drm/panel: nt37802: state desync on DSI errors in disable()
-  and unprepare()
-- [Medium] drm/panel: nt37802: unsynchronized mode_flags and DSI xfer in
-  backlight ops
-- [Medium] drm/panel: nt37802: request reset GPIO with GPIOD_OUT_HIGH in
-  probe
-- [Medium] drm/panel: nt37802: clear MIPI_DSI_MODE_LPM after
-  novatek_nt37802_prepare()
-- [Low] drm/panel: nt37802: use mipi_dsi_dcs_write_seq_multi() for init
-  commands
+- [High] drm/etnaviv: irq_handler() races etnaviv_gpu_recover_hang() on
+  event fence
+- [Medium] drm/etnaviv: etnaviv_gpu_bind() runtime PM cycle corrupts
+  gpu->state
+- [Medium] drm/etnaviv: etnaviv_gpu_unbind() races event_alloc() before
+  sched fini
+- [Medium] drm/etnaviv: etnaviv_gpu_isolate() breaks SEC_KERNEL reset
+  and rebind
+- [Low] drm/etnaviv: unmarked gpu->state write in irq_handler() races
+  with quiesce
 --
 
-commit c48a5052c257ed9e61fe468dbf23f3c7de4b80d7
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+commit 2ce73c889a1ff365317cac58d1c2a67b767fb42d
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-drm/panel: Add driver for Novatek NT37802
+drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
 
-This commit adds a DRM panel driver for the Novatek NT37802 1440x3200@120Hz
-AMOLED DSI command-mode panel with DSC 1.2 compression, reset GPIO handling,
-and DCS brightness control.
+This patch requests gpu->irq with IRQF_NO_AUTOEN, enables it during
+etnaviv_gpu_bind() under runtime PM, holds a dma_fence reference in
+gpu->event[].fence, and quiesces the GPU and disables gpu->irq during
+etnaviv_gpu_unbind() before tearing down the scheduler and destroying
+gpu->wq.
 
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 40d186d41eae7..c140cbf3fc5b2 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -826,6 +826,21 @@ config DRM_PANEL_NOVATEK_NT37801
->  	  NT37810) AMOLED DSI Video Mode LCD panel module with 1440x3200
->  	  resolution.
-> =20
-> +config DRM_PANEL_NOVATEK_NT37802
-> +	tristate "Novatek NT37802 AMOLED DSI command-mode panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on GPIOLIB
-> +	depends on BACKLIGHT_CLASS_DEVICE
-
-[Severity: Medium]
-Can this trigger a NULL pointer dereference when CONFIG_REGULATOR is
-disabled?
-
-Without depends on REGULATOR here, devm_regulator_bulk_get_const() in
-novatek_nt37802_probe() compiles to a stub that returns 0 without setting
-ctx->supplies, leaving it NULL.  novatek_nt37802_set_supply_voltages()
-then immediately indexes ctx->supplies[NT37802_SUPPLY_VDDIO].consumer, and
-novatek_nt37802_enable_supplies() and novatek_nt37802_disable_supplies()
-do the same.  Adding depends on REGULATOR (or embedding the
-regulator_bulk_data array inline) avoids this.
-
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37802.c b/drivers/gpu/=
-drm/panel/panel-novatek-nt37802.c
-> new file mode 100644
-> index 0000000000000..632520f04ffad
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt37802.c
-> @@ -0,0 +1,544 @@
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.c
+> index 9faf528899225..288a513a96b8d 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 
 [ ... ]
 
-> +struct nt37802_cmd {
-> +	u8 len;
-> +	u8 data[32];
-> +};
+> @@ -1517,8 +1527,13 @@ void etnaviv_gpu_recover_hang(struct etnaviv_gem_s=
+ubmit *submit)
+> =20
+>  	/* complete all events, the GPU won't do it after the reset */
+>  	spin_lock(&gpu->event_spinlock);
+> -	for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS)
+> +	for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
+> +		struct dma_fence *fence =3D gpu->event[i].fence;
 > +
-> +#define NT37802_CMD(...) \
-> +	{ .len =3D sizeof((u8[]){ __VA_ARGS__ }), .data =3D { __VA_ARGS__ } }
+> +		gpu->event[i].fence =3D NULL;
+> +		dma_fence_put(fence);
+>  		event_free(gpu, i);
+> +	}
+>  	spin_unlock(&gpu->event_spinlock);
+> =20
+>  	etnaviv_gpu_hw_init(gpu);
+
+[Severity: High]
+Can irq_handler() race with etnaviv_gpu_recover_hang() on
+gpu->event[i].fence and double-put the fence?
+
+Before etnaviv_gpu_recover_hang() runs, drm_sched_stop() has already
+dropped s_fence->parent, leaving gpu->event[i].fence with the sole
+remaining reference.  etnaviv_gpu_recover_hang() does not disable or
+synchronize gpu->irq across etnaviv_hw_reset() (whose error return is
+also ignored), and spin_lock(&gpu->event_spinlock) neither masks local
+IRQs nor is taken by irq_handler().
+
+CPU0 (work_tdr)                    CPU1 (<hardirq>)
+etnaviv_gpu_recover_hang()
+  etnaviv_hw_reset(gpu)
+  spin_lock(&gpu->event_spinlock)
+  fence =3D gpu->event[i].fence
+                                   irq_handler()
+                                     fence =3D gpu->event[i].fence
+                                     gpu->event[i].fence =3D NULL
+  gpu->event[i].fence =3D NULL
+  dma_fence_put(fence)  [ref 1->0]
+    dma_fence_release()
+      call_rcu(&fence->rcu, ...)
+                                     dma_fence_signal_timestamp(fence, now)
+                                       <-- corrupts rcu_head / use-after-fr=
+ee
+                                     dma_fence_put(fence)
+                                       <-- refcount underflow
+
+Because fence->rcu shares a union with fence->cb_list and
+fence->timestamp, signaling the fence after dma_fence_release() corrupts
+the active rcu_head and causes a refcount underflow.  In the same window,
+concurrent event_free() calls can both pass test_bit() before clear_bit()
+and double-complete gpu->event_free above ETNA_NR_EVENTS, causing a later
+event_alloc() to write past gpu->event[].  Disabling gpu->irq across the
+reset and event cleanup would close this race.
+
+> @@ -1597,7 +1612,8 @@ static irqreturn_t irq_handler(int irq, void *data)
+>  		if (intr & VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION) {
+>  			dump_mmu_fault(gpu);
+>  			gpu->state =3D ETNA_GPU_STATE_FAULT;
+> -			drm_sched_fault(&gpu->sched);
+> +			if (!READ_ONCE(gpu->unbinding))
+> +				drm_sched_fault(&gpu->sched);
+>  			intr &=3D ~VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION;
+>  		}
 
 [Severity: Low]
-Can nt37802_init_cmds[] and novatek_nt37802_write_init() use
-mipi_dsi_dcs_write_seq_multi() instead of a custom fixed-width command
-table?
-
-Padding every entry of struct nt37802_cmd to 33 bytes uses over 4 KB of
-.rodata for mostly short commands, and novatek_nt37802_write_init() sets
-up a separate mipi_dsi_multi_context instead of sharing the caller's
-dsi_ctx in novatek_nt37802_prepare().  Standard helpers such as
-mipi_dsi_dcs_set_column_address_multi(),
-mipi_dsi_dcs_set_page_address_multi(), and
-mipi_dsi_dcs_set_tear_on_multi() can also replace the raw 0x2a, 0x2b, and
-0x35 commands, matching panel-novatek-nt37801.c.
+Should this store to gpu->state use WRITE_ONCE()?  etnaviv_gpu_quiesce()
+now polls READ_ONCE(gpu->state) !=3D ETNA_GPU_STATE_FAULT locklessly while
+gpu->irq is still enabled, so this unmarked write creates a data race
+under KCSAN.
 
 [ ... ]
 
-> +	NT37802_CMD(0x90, 0x03, 0x43),
-> +	NT37802_CMD(0x91, 0xab, 0xa8, 0x00, 0x14, 0xc2, 0x00, 0x02,
-> +		    0x68, 0x02, 0x2e, 0x00, 0x0a, 0x05, 0x0e, 0x03, 0xd1, 0x10, 0xf0),
+> @@ -1833,11 +1844,34 @@ static int etnaviv_gpu_bind(struct device *dev, s=
+truct device *master,
+>  	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
+>  	init_waitqueue_head(&gpu->fence_event);
+> =20
+> +	mutex_lock(&gpu->sched_lock);
+> +	WRITE_ONCE(gpu->unbinding, false);
+> +	mutex_unlock(&gpu->sched_lock);
+> +	WRITE_ONCE(gpu->irq_stopped, false);
+> +
+> +	if (IS_ENABLED(CONFIG_PM)) {
+> +		ret =3D pm_runtime_resume_and_get(gpu->dev);
+> +		if (ret < 0)
+> +			goto out_xa;
+> +	} else {
+> +		ret =3D etnaviv_gpu_clk_enable(gpu);
+> +		if (ret < 0)
+> +			goto out_xa;
+> +	}
+> +
+>  	priv->gpu[priv->num_gpus++] =3D gpu;
+> +	enable_irq(gpu->irq);
+> +
+> +	if (IS_ENABLED(CONFIG_PM)) {
+> +		pm_runtime_mark_last_busy(gpu->dev);
+> +		pm_runtime_put_autosuspend(gpu->dev);
+> +	}
 
 [Severity: Medium]
-Does command 0x91 mismatch dsc->bits_per_component =3D 8 in
-novatek_nt37802_init_dsc()?
+Can this runtime PM resume/autosuspend cycle in etnaviv_gpu_bind()
+prematurely advance gpu->state to ETNA_GPU_STATE_IDENTIFIED?
 
-In sibling Novatek DSC drivers, the first byte of 0x91 encodes
-(bits_per_component << 4) | line_buf_depth: 8-bpc panels such as
-panel-novatek-nt37801.c write 0x89, 0x28, while 10-bpc DSC 1.2
-panel-novatek-nt36536.c writes 0xab, 0xa8 with bits_per_component =3D 10.
-Here 0x91 programs 10 bpc and line_buf_depth 11, while the DSI host
-derives line_buf_depth 9 and 8-bpc RC/QP tables from
-dsc->bits_per_component =3D 8 when packing the PPS packet, which can cause
-DSC decode corruption or garbled output.
+etnaviv_gpu_bind() runs from component_bind_all() before load_gpu() calls
+etnaviv_gpu_init(), when gpu->state is still ETNA_GPU_STATE_UNKNOWN and
+gpu->identity and gpu->sec_mode are zeroed (which is why commit
+448406eaf6c2 ("drm/etnaviv: avoid runtime PM usage in etnaviv_gpu_bind")
+removed runtime PM usage here).  Because etnaviv_gpu_rpm_suspend()
+unconditionally sets gpu->state =3D ETNA_GPU_STATE_IDENTIFIED, an
+autosuspend before etnaviv_gpu_init() completes (or an early -ENXIO
+rejection of a VG+FE2.0 core) leaves gpu->state at
+ETNA_GPU_STATE_IDENTIFIED.
 
-[ ... ]
-
-> +static int novatek_nt37802_prepare(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +	struct drm_dsc_picture_parameter_set pps;
-> +	int ret;
-> +
-> +	if (ctx->prepared)
-> +		return 0;
-> +
-> +	ret =3D novatek_nt37802_enable_supplies(ctx);
-> +	if (ret)
-> +		return ret;
-> +
-> +	novatek_nt37802_reset(ctx);
-> +	ctx->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-
-[Severity: Medium]
-Should MIPI_DSI_MODE_LPM be cleared before novatek_nt37802_prepare()
-returns?
-
-Neither novatek_nt37802_prepare() nor novatek_nt37802_bl_update_status()
-clears MIPI_DSI_MODE_LPM, so mipi_dsi_device_transfer() keeps tagging
-runtime DCS brightness updates with MIPI_DSI_MSG_USE_LPM while the panel
-is active.  Other Novatek command-mode panel drivers (such as
-panel-novatek-nt37801.c) send DCS brightness updates in HS mode; sending
-them in LP mode can fail or stall backlight updates.
+On the next pm_runtime_resume_and_get(), etnaviv_gpu_rpm_resume() calls
+etnaviv_gpu_hw_resume() -> etnaviv_gpu_hw_init() with zeroed
+gpu->identity and gpu->sec_mode, writing wrong model-dependent MMIO
+offsets (such as missing the +0x100 offset in gpu_fix_power_address() on
+GC300 < 2.0) and unmasking VIVS_HI_INTR_ENBL =3D ~0U while gpu->irq is
+enabled.  Even on a normal unbind followed by rebind, gpu->state remains
+ETNA_GPU_STATE_IDENTIFIED so etnaviv_gpu_bind() runs etnaviv_gpu_hw_init()
+and unmasks interrupts before load_gpu() resets the hardware.
 
 [ ... ]
 
-> +	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-
-[ ... ]
-
-> +static int novatek_nt37802_enable(struct drm_panel *panel)
+> +static void etnaviv_gpu_isolate(struct etnaviv_gpu *gpu)
 > +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
+> +	u32 control =3D gpu_read(gpu, VIVS_HI_CLOCK_CONTROL);
 > +
-> +	if (!ctx->prepared)
-> +		return -EPERM;
-> +
-> +	if (ctx->enabled)
-> +		return 0;
-> +
-> +	ctx->enabled =3D true;
-> +	return 0;
-> +}
-> +
-> +static int novatek_nt37802_disable(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	if (!ctx->enabled)
-> +		return 0;
-> +
-> +	/* The off sequence sends display-off in HS mode, then waits 10 ms. */
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 10);
-> +
-> +	ctx->enabled =3D false;
-> +	return dsi_ctx.accum_err;
+> +	control |=3D VIVS_HI_CLOCK_CONTROL_ISOLATE_GPU |
+> +		   VIVS_HI_CLOCK_CONTROL_SOFT_RESET;
+> +	gpu_write(gpu, VIVS_HI_CLOCK_CONTROL, control);
+> +	gpu->state =3D ETNA_GPU_STATE_RESET;
+> +	gpu->exec_state =3D -1;
+> +	if (gpu->mmu_context) {
+> +		etnaviv_iommu_context_put(gpu->mmu_context);
+> +		gpu->mmu_context =3D NULL;
+> +	}
 > +}
 
 [Severity: Medium]
-What happens if drm_panel_disable() is followed by drm_panel_enable()
-without an intervening unprepare()/prepare() cycle?
+Does etnaviv_gpu_isolate() break reset on ETNA_SEC_KERNEL cores and leave
+the GPU unable to rebind on SoCs without an external reset or power
+domain?
 
-novatek_nt37802_prepare() sends MIPI_DCS_SET_DISPLAY_ON, while
-novatek_nt37802_disable() sends MIPI_DCS_SET_DISPLAY_OFF and
-novatek_nt37802_enable() sends no DSI commands at all, leaving the panel
-blank on re-enable.  Conversely, calling unprepare() directly after
-prepare() enters sleep mode without sending SET_DISPLAY_OFF.  Either pair
-SET_DISPLAY_ON with SET_DISPLAY_OFF in enable()/disable(), or omit
-enable()/disable() and send both SET_DISPLAY_OFF and ENTER_SLEEP_MODE in
-unprepare().
-
-> +
-> +static int novatek_nt37802_unprepare(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	if (!ctx->prepared)
-> +		return 0;
-> +
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-> +
-> +	/* Assert the active-low reset after the downstream sleep delay. */
-> +	novatek_nt37802_set_reset(ctx, 1);
-> +	ctx->prepared =3D false;
-> +	novatek_nt37802_disable_supplies(ctx);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-
-[Severity: Medium]
-Can returning dsi_ctx.accum_err after tearing down the panel permanently
-wedge the display?
-
-If mipi_dsi_dcs_enter_sleep_mode_multi() fails, novatek_nt37802_unprepare()
-still asserts reset, disables all supplies, and clears ctx->prepared, but
-returning a negative error causes drm_panel_unprepare() to leave
-panel->prepared true.  The next drm_panel_prepare() then returns early
-without re-enabling the panel, and novatek_nt37802_enable() fails with
--EPERM.
-
-novatek_nt37802_disable() has the same mismatch when it clears
-ctx->enabled and returns a negative error after drm_panel_disable() has
-already disabled the backlight, leaving panel->enabled true so later
-drm_panel_enable() calls are skipped.  Since drm_panel already tracks
-prepared and enabled state, ctx->prepared and ctx->enabled can be removed
-and unprepare()/disable() can return 0 after teardown.
+Unlike etnaviv_hw_reset(), this writes ISOLATE_GPU and SOFT_RESET together
+regardless of gpu->sec_mode, skipping VIVS_MMUv2_AHB_CONTROL_RESET on
+ETNA_SEC_KERNEL cores.  It also leaves ISOLATE_GPU and SOFT_RESET latched;
+on platforms without a reset controller or power domain (such as
+fsl-ls1028a.dtsi, or with CONFIG_PM=3Dn), those bits persist across unbind,
+so on rebind etnaviv_gpu_init() -> etnaviv_hw_identify() runs before
+etnaviv_hw_reset() can clear them and fails with -ENXIO.
 
 [ ... ]
 
-> +static int novatek_nt37802_bl_update_status(struct backlight_device *bl)
-> +{
-> +	struct mipi_dsi_device *dsi =3D bl_get_data(bl);
+>  static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+>  	void *data)
+>  {
+>  	struct etnaviv_gpu *gpu =3D dev_get_drvdata(dev);
+> +	int pm_ret =3D -ENODEV;
+> =20
+>  	DBG("%s", dev_name(gpu->dev));
+> =20
+> -	destroy_workqueue(gpu->wq);
+> +	mutex_lock(&gpu->sched_lock);
+> +	WRITE_ONCE(gpu->unbinding, true);
+> +	mutex_unlock(&gpu->sched_lock);
 > +
-> +	return mipi_dsi_dcs_set_display_brightness_large(dsi,
-> +							backlight_get_brightness(bl));
-> +}
+> +	synchronize_irq(gpu->irq);
+> +	cancel_delayed_work_sync(&gpu->sched.work_tdr);
+> +
+> +	if (IS_ENABLED(CONFIG_PM)) {
+> +		pm_ret =3D pm_runtime_resume_and_get(gpu->dev);
+> +		if (!pm_ret || !pm_runtime_status_suspended(gpu->dev)) {
+> +			etnaviv_gpu_quiesce(gpu);
+> +		} else {
+> +			WRITE_ONCE(gpu->irq_stopped, true);
+> +			disable_irq(gpu->irq);
+> +			flush_workqueue(gpu->wq);
+> +			mutex_lock(&gpu->lock);
+> +			etnaviv_gpu_abort_events(gpu);
+> +			mutex_unlock(&gpu->lock);
+> +		}
+> +	} else {
+> +		etnaviv_gpu_quiesce(gpu);
+> +	}
+> =20
+>  	etnaviv_sched_fini(gpu);
 
 [Severity: Medium]
-Can sysfs brightness writes race with panel lifecycle callbacks and send
-DSI transfers while the panel is unprepared or initializing?
+Can etnaviv_gpu_quiesce() and etnaviv_gpu_abort_events() race with an
+in-flight event_alloc() because etnaviv_sched_fini() has not stopped
+sched.work_run_job yet?
 
-backlight_device_set_brightness() holds bd->ops_lock rather than
-panel->follower_lock, while prepare(), disable(), and unprepare() modify
-ctx->dsi->mode_flags and run multi-command sequences under
-panel->follower_lock:
+A work_run_job worker that saw gpu->unbinding =3D=3D false in
+etnaviv_sched_run_job() can enter etnaviv_gpu_submit() -> event_alloc()
+concurrently with unbind.  The gpu->lock barrier in etnaviv_gpu_quiesce()
+does not serialize against event_alloc(), which runs before
+mutex_lock(&gpu->lock) and sets gpu->event_bitmap bits before acquiring
+runtime PM references:
 
-CPU0 (modeset)                    CPU1 (sysfs backlight)
-novatek_nt37802_prepare()         backlight_device_set_brightness()
-  dsi->mode_flags |=3D LPM            novatek_nt37802_bl_update_status()
-  novatek_nt37802_write_init()        ...
-    send 0x6f, 0x20                     mipi_dsi_device_transfer()
-                                          read dsi->mode_flags  <-- data ra=
-ce
-                                          send 0x51  <-- splits 0x6f prefix
-    send 0xc1, 0x3f, 0xfd, 0xff
+CPU0 (unbind)                       CPU1 (work_run_job)
+                                    etnaviv_sched_run_job()
+                                      READ_ONCE(gpu->unbinding) =3D=3D false
+WRITE_ONCE(gpu->unbinding, true)
+pm_runtime_resume_and_get() [ref 1]
+                                    etnaviv_gpu_submit()
+                                      event_alloc()
+                                        set_bit(event[i], event_bitmap)
+etnaviv_gpu_quiesce()
+  ...
+  etnaviv_gpu_abort_events()
+    event_free(gpu, event[i])
+      clear_bit(event[i], ...)
+      pm_runtime_put_autosuspend()
+        <-- PM ref underflow / early suspend
+                                        pm_runtime_resume_and_get()
+                                      mutex_lock(&gpu->lock)
+                                      if (READ_ONCE(gpu->unbinding))
+                                        test_bit(event[i], ...) =3D=3D 0
+                                        <-- skips event_free(), leaks PM ref
 
-Because prepare_prev_first is true, the DSI host is already powered during
-prepare() and unprepare(), so a concurrent brightness write can race on
-dsi->mode_flags and inject a 0x51 command between a 0x6f offset prefix and
-its target register write.
-
-In addition, novatek_nt37802_bl_update_status() does not check whether the
-panel is prepared/enabled before transferring, so sysfs writes while the
-panel is unprepared (or between devm_backlight_device_register() and
-mipi_dsi_attach(), or after mipi_dsi_detach()) can fail with -EINVAL or
-access an unpowered DSI host.
-
-[ ... ]
-
-> +	ctx->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-
-[Severity: Medium]
-Should the reset GPIO be requested with GPIOD_OUT_HIGH instead of
-GPIOD_OUT_LOW?
-
-The reset line is active-low (asserted with logical 1 in
-novatek_nt37802_unprepare() and on prepare() errors), so GPIOD_OUT_LOW
-deasserts reset (physically HIGH) while all four supplies are still off
-and throughout the initial supply ramp, risking back-powering the IO ring
-through ESD diodes.
+This can drop the runtime PM usage count to 0 while etnaviv_gpu_quiesce()
+is still performing MMIO (or underflow it for 3-event PMR submits) and
+then leak the PM references acquired by event_alloc().
+etnaviv_gpu_abort_events() also mutates gpu->event[] and
+gpu->event_bitmap without gpu->event_spinlock while event_alloc() uses it,
+and on the pm_ret < 0 fallback path a concurrent event_alloc() can still
+resume and re-enable the GPU during teardown.  Stopping the scheduler
+workqueue (e.g. via drm_sched_wqueue_stop()) before quiescing and
+aborting events would prevent this race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-n=
-t37802-v3-0-4dd8e67520a8@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230064426.1395=
+786-1-0xbeac@gmail.com?part=3D1
