@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD42606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01683606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjzLUFq7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmieisA3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD70D10EFF6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C942C10F00B;
 	Wed, 30 Dec 2026 21:27:45 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E929710F00B
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:27:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A306E10EFDE
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:27:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CFA0940861;
- Wed, 30 Dec 2026 21:27:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AFF1F000DB;
- Wed, 30 Dec 2026 21:27:13 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8D0EC44710;
+ Wed, 30 Dec 2026 21:27:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06D901F000E8;
+ Wed, 30 Dec 2026 21:27:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798666033;
- bh=PjnApLxzCVezrc0VuBF9L7QJsHtt1/RyvJVugdlJQyI=;
+ s=k20260515; t=1798666028;
+ bh=JEUGjDzrnU0SgHbhS7+NDhnJmw+ptLDPw3UFmDnFJ1c=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=hjzLUFq7Kg+UBzsXy/zWpWDF52tf6lTzhTiO+wU0AZeP0fcoovH+xlqSF2DrJKLbe
- ch07d2dhgHk6gW4qt+beFuC+KKMO8t+8KXixBVwR2jzp3FYVUtIKBtVyDUopJofVga
- UYDsjHrwjuy/RKfVYJ0MeREifucIjzVmHno6iMxyytJeJYKuBI0c4u+bSaXDp1ZQR7
- qkjWCWUoX4T2YKHinr++i8MCZb8fYvIu3exDrx+YiBigQFkJdRlWqcI+yCYXFPHNLC
- MuTuIxOVtbH0U3zR8YaonhhGVLZfhGmBbVHb08LydFhY3RJwUUiCI5DLiPO7R+2juE
- Vxd437Z0IN0JQ==
+ b=gmieisA38ufD9SwU2yTzz3Zco2OuX8ud1HQima4ZnPafquuK/BUSJouJzwvY4ANaP
+ lXPhCysL9bWhu8JWDv0EArAf4u0jOSIe9r+eLh1+7u1fS+PvH2Wgs/PccC7S8gG5cH
+ wTPOdyuwMTUyAx0PNpZ5M289PkppQN1FUykiJ3VV+602OM5I1NUImfc8fNl0MQdZJD
+ kE3h+MQbaRFaXlbbm/L24ZLczVUBVR5rf4eWL/8Xzqp2Xv7eXmfqgH4vn8Jof6jFIk
+ nWxLQ6ObmBcg1XaBrEhlhfO+VgTy4jmRSvx/eggYtq8jF0reSmSBLq81l+ZLDXIt5b
+ iSg47G/e4+MAw==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:27 -0600
-Subject: [PATCH v6 16/20] accel: ethosu: Ensure cmd stream is multiple of 4
- bytes
+Date: Wed, 30 Dec 2026 15:26:24 -0600
+Subject: [PATCH v6 13/20] accel: ethosu: Split U65 and U85 DMA length
+ validation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-16-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-13-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -60,57 +60,219 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The command-stream validator consumes 32-bit words, so reject empty or
-unaligned streams at that boundary. This also prevents QSIZE from
-receiving an unvalidated trailing byte.
+Ethos-U65 and Ethos-U85 have slightly different DMA programming models.
+The U65 has skip values added on to the size whereas U85 has signed
+stride values. The U65 shares the skip values for source and destination
+whereas the U85 has independent settings for source and destination.
 
-Check that the second word of a CMD1 command is within the declared
-stream before reading it from userspace. A word-aligned stream can still
-end with the first word of a two-word command. The old ordering read
-beyond the supplied size and could return -EFAULT instead of rejecting
-the truncated command with -EINVAL.
+The current validation only correctly handles U65 constraints and only
+for source 2D/3D mode. Split the shared DMA length calculation into U65
+and U85 specific versions adding U65 destination 2D/3D mode and U85
+constraints.
 
 Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - Also check length before get_user() access
+ - Handle U85 shared stride mode
+ - Fix U65 case with mixed contiguous buffer and strided buffer
 
 v4:
- - New patch
+ - Only account for a skip/stride between transfers and not at the end of
+   last transfer
+
+v3:
+ - Fix U65 destination stride/skip handling
+
+v2:
+ - new patch
 ---
- drivers/accel/ethosu/ethosu_gem.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/accel/ethosu/ethosu_gem.c | 131 +++++++++++++++++++++++++++++++-------
+ 1 file changed, 107 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index 7b9eee4de6cf..1946c9724457 100644
+index c32468b1760a..ea59326c4e65 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -985,6 +985,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+@@ -212,12 +212,18 @@ static bool dma_use_src_stride(struct ethosu_device *edev,
+ 	return ethosu_is_u65(edev) || dma == &dma_st->src;
+ }
  
- 	if (!info)
- 		return -ENOMEM;
-+	if (!size || size & 3)
-+		return -EINVAL;
- 	info->cmd_size = size;
++static s8 dma_mode(struct ethosu_device *edev,
++		   const struct dma_state *dma_st, const struct dma *dma)
++{
++	return ethosu_is_u65(edev) ? dma->mode : dma_st->src.mode;
++}
++
+ static bool dma_params_valid(struct ethosu_device *edev, struct cmd_state *st,
+ 			     const struct dma_state *dma_st,
+ 			     const struct dma *dma,
+ 			     u16 region_cmd, u16 addr_cmd)
+ {
+-	s8 mode = dma->mode;
++	s8 mode = dma_mode(edev, dma_st, dma);
  
- 	cmd_state_init(&st);
-@@ -1005,12 +1007,11 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 		param = cmds[0] >> 16;
+ 	if (!cmd_state_reg_is_set(st, region_cmd) ||
+ 	    !cmd_state_reg_is_set(st, addr_cmd) ||
+@@ -245,40 +251,101 @@ static bool dma_params_valid(struct ethosu_device *edev, struct cmd_state *st,
+ 	return true;
+ }
  
- 		if (cmd & NPU_CMD_CTRL_CMD1) {
-+			if (++i >= size / 4)
+-static u64 dma_length(struct ethosu_device *edev,
+-		      struct ethosu_validated_cmdstream_info *info,
+-		      struct cmd_state *st, struct dma_state *dma_st,
+-		      struct dma *dma, u16 region_cmd, u16 addr_cmd)
++static u64 dma_length_finish(struct ethosu_validated_cmdstream_info *info,
++			     const struct dma *dma, u64 len)
+ {
+-	s8 mode = dma->mode;
+-	u64 len = dma->len;
++	if (dma->region >= 0) {
++		u64 end;
+ 
+-	if (!dma_params_valid(edev, st, dma_st, dma, region_cmd, addr_cmd))
+-		return U64_MAX;
++		if (check_add_overflow(len, dma->offset, &end))
++			return U64_MAX;
++		info->region_size[dma->region] =
++			max(info->region_size[dma->region], end);
++	}
++
++	return len;
++}
++
++static u64 dma_length_u65(struct ethosu_validated_cmdstream_info *info,
++			  struct dma_state *dma_st,
++			  struct dma *dma)
++{
++	s8 mode = max(dma_st->src.mode, dma_st->dst.mode);
++	u64 len = dma->len;
++	u64 stride;
+ 
+ 	if (mode >= 1) {
+-		if (dma->stride[0] < 0 && (u64)(-dma->stride[0]) > len)
+-			return U64_MAX;
+-		len += dma->stride[0];
+ 		if (check_mul_overflow(len, (u64)dma_st->size0, &len))
+ 			return U64_MAX;
++		if (dma->mode >= 1 &&
++		    (check_mul_overflow((u64)dma->stride[0],
++				       (u64)dma_st->size0 - 1, &stride) ||
++		     check_add_overflow(len, stride, &len)))
++			return U64_MAX;
+ 	}
+ 	if (mode == 2) {
+-		if (dma->stride[1] < 0 && (u64)(-dma->stride[1]) > len)
+-			return U64_MAX;
+-		len += dma->stride[1];
+ 		if (check_mul_overflow(len, (u64)dma_st->size1, &len))
+ 			return U64_MAX;
++		if (dma->mode == 2 &&
++		    (check_mul_overflow((u64)dma->stride[1],
++				       (u64)dma_st->size1 - 1, &stride) ||
++		     check_add_overflow(len, stride, &len)))
++			return U64_MAX;
+ 	}
+-	if (dma->region >= 0) {
+-		u64 end;
+ 
+-		if (check_add_overflow(len, dma->offset, &end))
++	return dma_length_finish(info, dma, len);
++}
++
++static u64 dma_length_u85(struct ethosu_validated_cmdstream_info *info,
++			  struct dma_state *dma_st,
++			  struct dma *dma)
++{
++	s8 mode = dma_st->src.mode;
++	s64 min = 0;
++	u64 max = dma->len;
++	s64 stride;
++
++	if (mode >= 1) {
++		if (check_mul_overflow(dma->stride[0],
++				       (s64)dma_st->size0 - 1, &stride))
++			return U64_MAX;
++		if (stride < 0) {
++			if (check_add_overflow(min, stride, &min))
++				return U64_MAX;
++		} else if (check_add_overflow(max, (u64)stride, &max)) {
+ 			return U64_MAX;
+-		info->region_size[dma->region] = max(info->region_size[dma->region], end);
++		}
++	}
++	if (mode == 2) {
++		if (check_mul_overflow(dma->stride[1],
++				       (s64)dma_st->size1 - 1, &stride))
++			return U64_MAX;
++		if (stride < 0) {
++			if (check_add_overflow(min, stride, &min))
++				return U64_MAX;
++		} else if (check_add_overflow(max, (u64)stride, &max)) {
++			return U64_MAX;
++		}
+ 	}
+ 
+-	return len;
++	if (min < 0 && -(u64)min > dma->offset)
++		return U64_MAX;
++
++	return dma_length_finish(info, dma, max);
++}
++
++static u64 dma_length(struct ethosu_device *edev,
++		      struct ethosu_validated_cmdstream_info *info,
++		      struct cmd_state *st, struct dma_state *dma_st,
++		      struct dma *dma, u16 region_cmd, u16 addr_cmd)
++{
++	if (!dma_params_valid(edev, st, dma_st, dma, region_cmd, addr_cmd))
++		return U64_MAX;
++
++	if (ethosu_is_u65(edev))
++		return dma_length_u65(info, dma_st, dma);
++
++	return dma_length_u85(info, dma_st, dma);
+ }
+ 
+ static bool feat_matrix_chained(struct ethosu_device *edev, struct feat_matrix *fm)
+@@ -1108,16 +1175,32 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.dma.size1 = param;
+ 			break;
+ 		case NPU_SET_DMA0_SRC_STRIDE0:
+-			st.dma.src.stride[0] = ((s64)addr << 24) >> 24;
++			if (ethosu_is_u65(edev)) {
++				st.dma.src.stride[0] = addr;
++				st.dma.dst.stride[0] = addr;
++			} else {
++				st.dma.src.stride[0] = sign_extend64(addr, 39);
++			}
+ 			break;
+ 		case NPU_SET_DMA0_SRC_STRIDE1:
+-			st.dma.src.stride[1] = ((s64)addr << 24) >> 24;
++			if (ethosu_is_u65(edev)) {
++				st.dma.src.stride[1] = addr;
++				st.dma.dst.stride[1] = addr;
++			} else {
++				st.dma.src.stride[1] = sign_extend64(addr, 39);
++			}
+ 			break;
+ 		case NPU_SET_DMA0_DST_STRIDE0:
+-			st.dma.dst.stride[0] = ((s64)addr << 24) >> 24;
++			if (!ethosu_is_u65(edev))
++				st.dma.dst.stride[0] = sign_extend64(addr, 39);
++			else
 +				return -EINVAL;
- 			if (get_user(cmds[1], ucmds++))
- 				return -EFAULT;
- 
--			i++;
--			if (i >= size / 4)
--				return -EINVAL;
- 			bocmds[i] = cmds[1];
- 			addr = cmd_to_addr(cmds);
- 		}
+ 			break;
+ 		case NPU_SET_DMA0_DST_STRIDE1:
+-			st.dma.dst.stride[1] = ((s64)addr << 24) >> 24;
++			if (!ethosu_is_u65(edev))
++				st.dma.dst.stride[1] = sign_extend64(addr, 39);
++			else
++				return -EINVAL;
+ 			break;
+ 		case NPU_SET_DMA0_SRC:
+ 			st.dma.src.offset = addr;
 
 -- 
 2.53.0
