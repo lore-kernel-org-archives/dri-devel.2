@@ -2,47 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C849B606A335
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C21606A684
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo8ASQNJ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iWkulUup;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fPndVAcI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 36AE410E746;
-	Wed, 30 Dec 2026 06:45:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D46610E746
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:45:00 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4D36361369;
- Wed, 30 Dec 2026 06:44:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8338C1F000DC;
- Wed, 30 Dec 2026 06:44:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798613099;
- bh=IX4yhN72TMVOkxIRSuaQxt4hxIRfbKoqFRuJqT11j5Q=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fo8ASQNJV7qBdBOo3ZifceNx99+c2rtdsGU82E0Di93r8IKUGg4ldwMbcjguNz6GT
- YWTZRnXB99GZJGbl/FCdhOKnfeimBeouVkpmhEmzhPwjus/jTLWI/+BT5BAM5npp0E
- QipbWyrNWmTnWWTNG4ACwqWDYbF/Dqbtw9bEXvshS2FFkClG+JGo8Fx3FcGITGvRCp
- qSevQpCvNRiZVVTdz8J7LF5ZbSu8vUyeOmA+FOBEJsomO4RmH5OYxNzLhVpaKPxLUT
- ilv0IXu7osYZBHQsNHw6tK3yeZs9cCV8m3nBSp5IgXr1iUmiMWaeIQgnSh3u0grNks
- sL/V7rXMHPxgw==
-Message-ID: <sashiko-outbox-292380@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 22/25] drm/msm/dcp: Add DCP VirtIO driver
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-22-a036104d5bbf@oss.qualcomm.com>
-References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-22-a036104d5bbf@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4BFED10E780;
+	Wed, 30 Dec 2026 06:45:51 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABD8B10E750
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:45:39 +0000 (UTC)
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BU6aOGn2294971
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:45:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=b9/WBOsVGJEPEFAWSC5hhd
+ B+0y3TeO2zqUYU4M3KC40=; b=iWkulUupsJkB/R2aF14M3ylyGHUsJQx5kz7Xft
+ DDGSN/3Q+YeB216GCRb4pkDJeul6iyV5iDUGNcEMqvmq6y6FbsTHde44O+MkLTtk
+ SBOgiQvtmpmjp3mYQ8rfQi7OtIa3XQCLbawtZrc6ZKMYnA3tFLfppERV7Sd5De2p
+ oZaqOawG870VZSXW4qgPy1Xvv3vSPq7J9grYyA7qXt5OP5wF3ZW9IcCROA5BiCMB
+ YwFhwl2bYNSj8vlNzGN6Bym1IfZaFlpIk4xhZHktUIp5AAGPcFt1VZc4yIs7N45E
+ Kk7/4u+8af6kM+GOo1MINNCWqIJtrE8AxuR3oa7S2HXRU6hg==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
+ [209.85.214.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvf89jcs1-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:45:38 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id
+ d9443c01a7336-2f716ab12f6so84630045ad.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:45:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1798613138; x=1799217938;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=b9/WBOsVGJEPEFAWSC5hhdB+0y3TeO2zqUYU4M3KC40=;
+ b=fPndVAcIND++FPNrQcAAUgM+D1s/lLYRqdJt2Kkrr8Xpa89FT2fytje9hOjwkRBqom
+ JUnNTFyE4Og22N7mHxzcpHglNIENItySoyBMl2nfwbZ70f0v4AzWlBLpwMOCb98Mjxr8
+ Y12bqTx+5mBMlDqFC3zoSIymX59q7qtrUp4uQAHcKM5FUB+7eu771EDAcEUaesuj0W8F
+ alrCckFSER6nZRr+w6xdsduhaI29IDl0la3Qwz60nOClNFdlIIVZ2PBQjOkNdseA81Aj
+ 4BCakTtwK+MM9BGwUCxbgJZk1RMO8+76gkjdDaphcwgofRuWVsrxD1T+rhaBTMzdo+LP
+ 00Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798613138; x=1799217938;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=b9/WBOsVGJEPEFAWSC5hhdB+0y3TeO2zqUYU4M3KC40=;
+ b=yNqMnCAB/W0/XroL/gCmEH9J37+P1QaAfBMER9/ItZZc/O3JyHGpZfSb7pcawGoAiu
+ 0LliWfRJx+mSOqv0jckY3Q0jc7USrD0Kx5eExol/Z+etfclXltC8IghoHkmxfwASgNt2
+ dCAPKlR0x++c3SrV81mkbXzia0iDzYNocryH/el1UK1Bt2y+G6RgRKWWmhSikZQNMKNN
+ mRlzuKxfocrrIU2bGnzanHlmi7wOWkzjWiUYa8Kv149HUDfpr4BY7ccWe3uVQuHucNoh
+ IpImNiMfI+5a6Ki3s6QB5PksdyIEizudkDnvhstj0ciDZM6l80WpasTGcbOpWoLyai3M
+ zRqA==
+X-Gm-Message-State: AB4q+uFGZrjjKi2fRDMjMTJoh+QbJ1upP1KfxHMRw45iCjP82ytJ/Y3D
+ MqGlTnu/vZhM86T+nSyQUsMPAtgAPZGR5hRbYivzSXgnvAKO9fI5tJcDTu16Ds9pBE96nHr95Ow
+ 3iH9zehYVn61ogkZYk6MzwWU8Xs7apVM/Jx7MmLf5nYP7fcrf4ia8F0IX1cSgnWg8P6KRFdY=
+X-Gm-Gg: AZFdTZdvTjZuXkN91SPsbg1wfVFdnq5sKfEJYlQPcOCr2SjRi7xKSde8ujYY5EfLece
+ ZEJoAeF/kRuP9Zgfw3siTbW2G1zYhZhtAH93spcMmEM7N323+78SRYTci8i4WCt9XSPk/vyCRKF
+ eBOV3V3ry5WvS8u5UhEWdC8wamLndBe5nyZI5GGFV91OB9f66O+0wjbfvReznKtyHt9UDWM1BWD
+ H6qgYmS8S9KKvyKD6FHVEEw8r+mVl/AbeDE+50OBIWmFgFZsScwrTXUSRAA4KQO0lIk3zemjZCF
+ oA9Wct6I17fAkU6a3e+UGdRw3v0dEAPWy1wRrc8ieH0wueLiERIgPwPBAKeBSjf8bmFSGLqzgFO
+ aZNOMHc502nEh93ODdJPd8KjbIBmoR5SkcWgD4W1cZsDN0+eXIVpd+dwG2mfdXNHFBsWI/gEjBd
+ welNIrXBe9B5IkjZWoJec=
+X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id
+ d9443c01a7336-2f7721473a7mr209391455ad.36.1798613137780; 
+ Tue, 29 Dec 2026 22:45:37 -0800 (PST)
+X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id
+ d9443c01a7336-2f7721473a7mr209391215ad.36.1798613137293; 
+ Tue, 29 Dec 2026 22:45:37 -0800 (PST)
+Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f776db4c6bsm168282515ad.44.2026.12.29.22.45.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 22:45:37 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Subject: [PATCH v3 0/2] drm/panel: Add support for Novatek NT37802
+Date: Wed, 30 Dec 2026 12:15:29 +0530
+Message-Id: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:44:58 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIqoNGsC/33NTQ6CMBAF4KuQri0phfLjynsYF6UMUhSqHWg0h
+ Lvb4sYFcTPJS958byEIVgOSY7QQC06jNqMP6SEiqpPjFahufCac8TxJWEZ77ODWSUvHKS1Kxqk
+ UkhWVylSjgPi3h4VWvzbyfPlmnOse1BSc0Og0Tsa+t02XhN4f3iWUUVGCgKKtuRD5ySDGz1nel
+ RmG2B8SVhz/daodh3tHllBB2yhZN8WOs67rB4jKANwRAQAA
+X-Change-ID: 20261104-jshekhar-nt37802-a5a079c4cdce
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Jayant Shekhar <jshekhar@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613132; l=1806;
+ i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
+ bh=L9PVY0MLwegL3uiaZP45HTBFbbgqvo5KqJVqb1hF9JI=;
+ b=wP8k0VAhrI/MppQEeWom5nVIqjGzVzX1JHVfrBIqVszowPg8pa2ATd0ImigbNCbHkIjxcCu74
+ vPplYYy+6CqAAzfoo1Dt4ykKiMTXA3Rhcg24HFirJYGTEF3tySWShjt
+X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
+ pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX0HiYJ9HyN4KB
+ IyPXGzuAuBgBpdwLt23QkVQeMuedrApOQlmHUhM7fpvM8kexCgR8T/rA7YTHjq/vwijPxouoG63
+ MhC8wcskFmZ+4t3JLjdNJI2PRZciHb/MHErXYBC+T2N8pJNXuwUVviJ5F2Orvhl09SF8svoCgrV
+ TN5XjNZwyfvBKL2GkclIgwdPumZxVg4ab3zCAgKQO+aPjiB/BywZMg3zRgN8kN5B8rRECi4BqsU
+ 5vZFJovzcP8QudTihl1J1Wf2eDdn88i+8y030yq6b9XMKCUdb9dz/2Rm+P1Ht2yZBF8fNo61vxy
+ 0FZiYztalZajw+0B+xhZYMHwuQ8wosz2bVUblG+LHVyFAiRus7akFB8Rh1/Orf07njzO1FOuzyU
+ l7SHoDHLrLPiTIRMZFA6NEaHQGoHfmVMQqLPr6d51RP9CyjSQeC8E7GTHJgP9+AnFgRVc1Qe9Lh
+ YmMLjRyurAIe7/oD86A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfXyqBFGWbL0cHd
+ wEVUUW5oZ96zn9HHJRSh5jpBhEkr5z8LOCZ0Z2XoIpstgKfK5Wtl8sSnwYaRWntHej7c956yzpU
+ Zwp2hOCI/UGPA81DuVBPbeBq1EysYIg=
+X-Proofpoint-GUID: eMI8Ddnq_vNVr36jNNOReAUNY3NCn47I
+X-Proofpoint-ORIG-GUID: eMI8Ddnq_vNVr36jNNOReAUNY3NCn47I
+X-Authority-Analysis: v=2.4 cv=LPzz05W9 c=1 sm=1 tr=0 ts=6b34a892 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
+ a=pGLkceISAAAA:8 a=QyXUC8HyAAAA:8 a=e5mUnYsNAAAA:8 a=s5QlRKdHGtd43VHWYBMA:9
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=cvBusfyB2V15izCimMoJ:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 bulkscore=0 adultscore=0
+ malwarescore=0 lowpriorityscore=0 spamscore=0 impostorscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300026
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,563 +155,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 22 potential
-issues to consider:
-- [High] drm/msm/dcp: missing hfi_cb_lock sync on component
-  unbind/rebind causes UAF
-- [High] drm/msm/dcp: unconditional GPU component matching in
-  dcp_component_register()
-- [High] drm/msm/dcp: missing 64-bit DMA mask setup in
-  dcp_subsystem_dev_init()
-- [High] drm/msm/dcp: inherited dma-coherent skips msm_gem cache sync
-- [High] drm/msm/dcp: duplicate msm_kms_init() in dcp_virtio_probe()
-  leaks kthreads
-- [High] drm/msm/dcp: devm-freed dcp_kms UAF in
-  dcp_pipe_alloc_obj_fini()
-- [High] drm/msm/dcp: detach power->resp_vq before
-  dcp_hfi_quiesce_queues()
-- [High] drm/msm/dcp: broad VIRTIO_ID_VENDOR match causes drvdata type
-  confusion
-- [Medium] drm/msm/dcp: dcp_dpu_kms_destroy() detaches IOMMU before
-  unmapping DCS buffers
-- [Medium] drm/msm/dcp: unchecked match pointer in
-  dcp_component_register()
-- [Medium] drm/msm/dcp: dangling dev->dma_parms after
-  dcp_virtio_remove()
-- [Medium] drm/msm/dcp: OF node refcount leak in dcp_dsi_bridge_init()
-- [Medium] drm/msm/dcp: hfi_cb_enabled cleared before DRM shutdown in
-  remove
-- [Medium] drm/msm/dcp: hfi_cb_enabled set after DRM bringup in probe
-- [Medium] drm/msm/dcp: missing HFI stop and VirtIO reset in
-  dcp_virtio_shutdown()
-- [Medium] drm/msm/dcp: early resp_vq publication in
-  dcp_virtio_find_vqs()
-- [Medium] drm/msm/dcp: unlocked virtqueue_kick() on resp_vq in probe
-  and restore
-- [Medium] drm/msm/dcp: premature shutdown_in_progress clear in
-  dcp_virtio_restore()
-- [Medium] drm/msm/dcp: VirtIO driver hard-coupled to host IPCC via
-  dcp_power
-- [Low] drm/msm/dcp: busid[32] truncates platform device name in
-  dcp_subsystem_dev_init()
-- [Low] drm/msm/dcp: use pm_sleep_ptr()/pm_ptr() for VirtIO PM ops
-- [Low] drm/msm/dcp: duplicated HFI queue teardown in dcp_virtio.c
---
+Add support for the Novatek NT37802 AMOLED DSI command-mode panel.
+
+This series first documents the panel's Devicetree binding, then adds a
+DRM panel driver. The driver provides
+the 1440x3200@120Hz mode with DSC 1.2 over four DSI lanes, sequences
+the panel supplies and reset GPIO, and exposes DCS brightness control.
+
+Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+---
+Changes in v3:
+- Rebased on tip.
+
+- Link to v2: https://patch.msgid.link/20261109-jshekhar-nt37802-v2-0-a8e9efdcabd7@oss.qualcomm.com
+- Link to v1: https://patch.msgid.link/20261104-jshekhar-nt37802-v1-0-58e5e7fb2556@oss.qualcomm.com
+
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Jayant Shekhar (2):
+      dt-bindings: display: panel: Add Novatek NT37802
+      drm/panel: Add driver for Novatek NT37802
+
+ .../bindings/display/panel/novatek,nt37801.yaml    |  49 +-
+ drivers/gpu/drm/panel/Kconfig                      |  15 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-novatek-nt37802.c      | 544 +++++++++++++++++++++
+ 4 files changed, 605 insertions(+), 4 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261104-jshekhar-nt37802-a5a079c4cdce
+
+Best regards,
+--  
+Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-commit 7562feb766446c7890cd1d14596700a3edd877af
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-
-drm/msm/dcp: Add DCP VirtIO driver
-
-This commit adds the DCP VirtIO function driver that sets up the
-display-subsystem platform device and IOMMU identity, initializes the
-VirtIO queues and HFI transport, registers the MSM DRM component master,
-and wires up suspend, resume, remove, and shutdown callbacks.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/=
-dcp/dcp_dpu_kms.c
-> index c589de1f9beb4..7c40066dfe646 100644
-> --- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-> @@ -766,7 +766,9 @@ int dcp_kms_init(struct drm_device *ddev)
-> =20
->  	dcp_kms->dev =3D ddev;
->  	if (drv) {
-> +		down_write(&drv->hfi_cb_lock);
->  		drv->kms =3D dcp_kms;
-> +		up_write(&drv->hfi_cb_lock);
->  		dcp_kms->pm_dev =3D &drv->dcp_subsystem_dev->dev;
->  	}
-
-[Severity: High]
-Does tying drv->hfi_cb_enabled and drv->kms teardown to VirtIO probe/remove
-instead of component bind/unbind leave a use-after-free when a sub-component
-unbinds independently?
-
-If a DSI panel detaches via dcp_dsi_host_detach() -> component_del(),
-msm_drm_unbind() runs dcp_dpu_kms_destroy() and drm_dev_put(), freeing
-drm_device and all drmm-allocated dcp_crtc objects.  dcp_dpu_kms_destroy()
-never takes drv->hfi_cb_lock or clears drv->hfi_cb_enabled, drv->kms, or
-dcp_kms->crtcs[], so active HFI callbacks can still reach freed memory:
-
-CPU0                         CPU1
-dcp_dsi_host_detach()
-  component_del()
-    msm_drm_unbind()
-      dcp_dpu_kms_destroy()
-      drm_dev_put()  /* frees dcp_crtc */
-                             dcp_hfi_resp_work()
-                               dcp_crtc_hfi_kms_lock()
-                                 /* hfi_cb_enabled still true */
-                               dcp_crtc_find_by_session_id()
-                                 spin_lock_irqsave(&dcp_crtc->spin_lock)
-                                   <-- use-after-free
-
-On deferred bind or rebind while hfi_cb_enabled is already true,
-dcp_kms_init() also updates dcp_kms->dev outside drv->hfi_cb_lock and
-publishes drv->kms before dcp_dpu_setup_pipeline() resets and repopulates
-dcp_kms->crtcs[] without locking.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_drv.c b/drivers/gpu/drm/msm/dcp/=
-dcp_drv.c
-> new file mode 100644
-> index 0000000000000..febc1cce73eb0
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_drv.c
-> @@ -0,0 +1,216 @@
-
-[ ... ]
-
-> +	char busid[32];
-> +	bool iommu_mapped;
-> +	int ret;
-> +
-> +	dcp_subsystem_node =3D of_node_get(vdev->dev.of_node);
-> +	if (!dcp_subsystem_node) {
-> +		dev_err(&vdev->dev, "no DCP subsystem DT node\n");
-> +		return -ENODEV;
-> +	}
-> +
-> +	snprintf(busid, sizeof(busid), "display-subsystem.%s",
-> +		 dev_name(vdev->dev.parent));
-
-[Severity: Low]
-Is busid[32] large enough for the formatted platform device name?  The
-"display-subsystem." prefix takes 18 bytes, leaving only 13 characters plus
-NUL, so a parent name like 9be8000.virtio (14 characters) is truncated to
-display-subsystem.9be8000.virti and could collide across instances.  Using
-kasprintf() or a larger buffer would avoid truncation.
-
-[ ... ]
-
-> +	dev->dma_parms =3D &drv->dcp_subsystem_dma_parms;
-> +	dma_set_max_seg_size(dev, UINT_MAX);
-
-[Severity: Medium]
-Can pointing dev->dma_parms into devm-allocated struct dcp_drv leave a
-dangling pointer after dcp_virtio_remove()?
-
-When a userspace client still holds an open DRM fd or dma-buf during
-dcp_virtio_remove(), drm_device keeps a get_device() reference on
-&dcp_subsystem_dev->dev while devres_release_all(&vdev->dev) frees drv.
-Subsequent DMA calls on drm_dev_dma_dev() then read freed
-drv->dcp_subsystem_dma_parms.  of_platform_device_create() already sets
-pdev->dev.dma_parms =3D &pdev->dma_parms with a matching device lifetime, so
-using the embedded dma_parms avoids this.
-
-> +	ret =3D of_dma_configure_id(dev, dcp_subsystem_node, true, NULL);
-> +	if (ret) {
-> +		dev_err(dev, "of_dma_configure_id failed: %d\n", ret);
-> +		goto err_destroy;
-> +	}
-
-[Severity: High]
-Should dcp_subsystem_dev_init() widen the DMA mask with
-dma_set_mask_and_coherent(dev, ~0) like msm_drv_probe() does?
-
-of_platform_device_create() initializes a 32-bit DMA mask and
-of_dma_configure_id() does not widen it when no dma-ranges property is
-present.  Once msm_kms_init_vm() attaches an unmanaged display IOMMU domain,
-dma_map_sgtable() in msm_gem.c falls back to dma-direct and forces GEM
-scanout buffers above 4 GiB through SWIOTLB or fails with -EIO.
-
-[Severity: High]
-Does calling of_dma_configure_id() on dcp_subsystem_node inherit dma-cohere=
-nt
-from the parent virtio-mmio node and break MSM_BO_WC cache maintenance?
-
-of_dma_is_coherent() walks up to the parent virtio node, which sets
-dma-coherent in the binding, so dev_is_dma_coherent(dev) becomes true.
-msm_gem maps MSM_BO_WC scanout buffers without IOMMU_CACHE and relies on
-dma_map_sgtable() to clean dirty CPU cache lines, which
-iommu_dma_sync_sg_for_device() skips when the device is marked coherent,
-leading to framebuffer corruption.
-
-[ ... ]
-
-> +int dcp_component_register(struct dcp_drv *drv)
-> +{
-> +	struct device *dev =3D &drv->dcp_subsystem_dev->dev;
-> +	struct component_match *match =3D NULL;
-> +	int ret;
-> +
-> +	ret =3D dcp_dpu_kms_init_dsi_bridges(drv->kms, &match);
-> +	if (ret) {
-> +		dev_err(dev, "DSI host initialization failed: %d\n", ret);
-> +		dcp_dpu_kms_cleanup_bridges(drv->kms);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Does dcp_dsi_bridge_init() leak its OF node reference on dsi_bridge->dcp_np
-if initialization fails?
-
-dcp_dsi_bridge_init() takes of_node_get(dcp_np), but its err_unwind_dma err=
-or
-path does not call of_node_put(dsi_bridge->dcp_np) when dma_alloc_coherent(=
-),
-device_add(), or mipi_dsi_host_register() fails, and the failed bridge is
-never stored in dcp_kms->dsi_bridge[] for dcp_dpu_kms_cleanup_bridges() to
-release.
-
-> +	/* A GPU is optional for the DCP display-only DRM device. */
-> +	ret =3D msm_add_gpu_components(dev, NULL, &match);
-> +	if (ret)
-> +		dev_err(dev, "failed to add GPU components: %d\n", ret);
-
-[Severity: High]
-Does unconditionally calling msm_add_gpu_components() here conflict with the
-standalone Adreno GPU master when msm_separate_gpu_kms_components() is true?
-
-msm_separate_gpu_kms_auto() only counts MDSS and MDP4 display subsystems, so
-on a DCP platform with an Adreno GPU it returns true by default and
-adreno_probe() registers its own GPU component master.  Because a component
-can only bind to one aggregate device, whichever master binds second stays
-permanently unbound, and if DCP claims the GPU first, msm_drm_bind() still
-selects display-only msm_kms_driver.  Gating this on
-!msm_separate_gpu_kms_components() like msm_drv_probe() avoids the conflict.
-
-> +	ret =3D component_master_add_with_match(dev, &msm_drm_ops, match);
-
-[Severity: Medium]
-Can match be NULL or an ERR_PTR here, causing a dereference crash in
-component_master_add_with_match()?
-
-__component_match_add() stores ERR_PTR(-ENOMEM) in *matchptr on allocation
-failure, and match stays NULL if the DT node has no valid graph endpoints a=
-nd
-no GPU is present.  component_master_add_with_match() dereferences match->n=
-um
-unconditionally, so IS_ERR_OR_NULL(match) needs to be checked (cleaning up
-bridges on error) before calling it.
-
-[ ... ]
-
-> +void dcp_component_unregister(struct dcp_drv *drv)
-> +{
-> +	struct device *dev =3D &drv->dcp_subsystem_dev->dev;
-> +
-> +	component_master_del(dev, &msm_drm_ops);
-> +	/* Host unregister calls component_del(); do it after master unbind. */
-> +	dcp_dpu_kms_cleanup_bridges(drv->kms);
-> +}
-
-[Severity: Medium]
-Does component_master_del() detach the display IOMMU domain before the DSI
-DCS buffers are unmapped?
-
-dcp_dpu_kms_destroy() detaches and drops kms->vm without calling
-dcp_dsi_bridge_unmap_buffers(), leaving dsi_bridge->dcs_mapped set.  When
-dcp_dpu_kms_cleanup_bridges() runs afterward, dcp_dsi_dual_unmap_buf() calls
-iommu_unmap() with display-domain IOVAs against the restored default DMA
-domain; on component unbind and rebind, dcp_dsi_bridge_map_buffers() sees
-dcs_mapped still true and skips mapping the DCS buffers into the new domain.
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_virtio.c b/drivers/gpu/drm/msm/d=
-cp/dcp_virtio.c
-> new file mode 100644
-> index 0000000000000..2c36b8ab0bac7
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_virtio.c
-> @@ -0,0 +1,339 @@
-
-[ ... ]
-
-> +	ret =3D dcp_power_set_resp_vq(&vdev->dev, vqs[DCP_VQ_RESP]);
-> +	if (ret)
-> +		vdev->config->del_vqs(vdev);
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v2 [1], does calling
-dcp_power_set_resp_vq() from dcp_virtio_find_vqs() and dcp_virtio_del_vqs()
-still break the VirtIO transport abstraction by coupling the function driver
-directly to the host IPCC power provider?  If DCP is exported to a VM or ru=
-ns
-over a standard VirtIO transport without a qcom,dcp-power grandparent, probe
-and restore will fail here.
-
-[Severity: Medium]
-Does publishing vqs[DCP_VQ_RESP] to dcp_power here race with HFI queue
-initialization and error unwind?
-
-power->power_notify_irq is already active, so an IPCC interrupt can invoke
-dcp_power_handle_rx() -> vring_interrupt() while dcp_hfi_init() or
-dcp_hfi_restore_queues() is pre-posting response buffers without locking, or
-detaching unused buffers on error unwind, and before virtio_device_ready()
-sets DRIVER_OK.  Deferring dcp_power_set_resp_vq() until after HFI queue
-pre-posting and virtio_device_ready() would close this window.
-
-[ ... ]
-
-> +	/* The VirtIO function node identifies DCP on the generic MMIO host. */
-> +	if (!vdev->dev.of_node ||
-> +	    !of_device_is_compatible(vdev->dev.of_node, "virtio,device34"))
-> +		return -ENODEV;
-
-[Severity: High]
-Can this match any non-DCP Qualcomm VIRTIO_ID_VENDOR device and cause drvda=
-ta
-type confusion in dcp_power_get_from_vdev()?
-
-dcp_virtio_id_table matches { VIRTIO_ID_VENDOR, PCI_VENDOR_ID_QCOM }, and
-virtio_device_of_init() requires compatible "virtio,device34" on every
-OF-backed device with ID 0x34.  Without verifying that
-vdev->dev.parent->parent is actually a qcom,dcp-power device,
-dcp_power_get_from_vdev() blindly casts an unrelated grandparent's drvdata =
-to
-struct dcp_power *, and dcp_power_set_resp_vq() then locks and writes
-power->resp_vq into foreign memory.
-
-[ ... ]
-
-> +	virtio_device_ready(vdev);
-> +	virtqueue_kick(drv->hfi->resp_vq);
-
-[Severity: Medium]
-Can this unlocked virtqueue_kick() on resp_vq (and the matching call in
-dcp_virtio_restore()) race with dcp_hfi_resp_work()?
-
-Once virtio_device_ready() runs, an interrupt can schedule
-dcp_hfi_resp_work(), which serializes resp_vq access under
-hfi->resp_drain_lock.  Calling virtqueue_kick() without that lock violates
-virtqueue single-caller exclusivity and can corrupt vq->num_added in
-virtqueue_kick_prepare_split().
-
-[ ... ]
-
-> +	dcp_kms =3D devm_kzalloc(&drv->dcp_subsystem_dev->dev, sizeof(*dcp_kms)=
-, GFP_KERNEL);
-
-[Severity: High]
-Does allocating dcp_kms with devm_kzalloc() on dcp_subsystem_dev cause a
-use-after-free in dcp_pipe_alloc_obj_fini() when a DRM fd outlives driver
-removal?
-
-dcp_pipe_alloc_obj_init() registers dcp_pipe_alloc_obj_fini() as a drmm
-action on drm_device, which runs only when the last open DRM fd closes.
-During dcp_virtio_remove(), dcp_subsystem_dev_deinit() calls
-of_platform_device_destroy() -> device_del() -> devres_release_all(), freei=
-ng
-dcp_kms immediately even though drm_device still holds a get_device()
-reference, so dcp_pipe_alloc_obj_fini() later tears down freed
-dcp_kms->pipe_alloc_obj.
-
-[ ... ]
-
-> +	ret =3D msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs);
-> +	if (ret) {
-> +		dev_err(&vdev->dev, "msm_kms_init failed: %d\n", ret);
-> +		goto err_hfi_deinit;
-> +	}
-
-[Severity: High]
-Does calling msm_kms_init() here leak a workqueue and MAX_CRTCS kthread
-workers on every component bind?
-
-dcp_kms_init() calls msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs) a
-second time during component bind without destroying the first instance,
-overwriting and leaking kms->wq and kms->pending_timers[] kthreads.  If pro=
-be
-fails after this point or dcp_virtio_remove() runs before component bind,
-msm_kms_destroy() is also never called before devres frees dcp_kms.
-
-[ ... ]
-
-> +	/* Component binding now sees initialized HFI, capabilities, and IOMMU =
-state. */
-> +	ret =3D dcp_component_register(drv);
-> +	if (ret) {
-> +		dev_err_probe(&vdev->dev, ret, "component register failed\n");
-> +		goto err_hfi_deinit;
-> +	}
-> +
-> +	down_write(&drv->hfi_cb_lock);
-> +	drv->hfi_cb_enabled =3D true;
-> +	up_write(&drv->hfi_cb_lock);
-
-[Severity: Medium]
-Does setting drv->hfi_cb_enabled after dcp_component_register() drop HFI
-events during synchronous DRM bringup?
-
-When all sub-components are already present,
-component_master_add_with_match() synchronously runs msm_drm_init() ->
-drm_client_setup(), kicking off an initial modeset while drv->hfi_cb_enabled
-is still false.  dcp_crtc_hfi_kms_lock() drops the resulting VSYNC and
-FRAME_SCAN_START events, causing dcp_crtc_wait_for_commit_done() to hit its
-500 ms timeout.
-
-[ ... ]
-
-> +	dcp_hfi_stop(drv->hfi);
-> +	virtio_reset_device(vdev);
-> +	virtio_synchronize_cbs(vdev);
-> +	if (drv->vqs_allocated) {
-> +		dcp_hfi_quiesce_queues(drv->hfi);
-> +		dcp_virtio_del_vqs(vdev);
-> +		drv->vqs_allocated =3D false;
-> +	}
-
-[Severity: High]
-Does detaching power->resp_vq inside dcp_virtio_del_vqs() after
-dcp_hfi_quiesce_queues() race with dcp_power_irq() and risk a use-after-free
-of struct dcp_hfi?
-
-virtio_synchronize_cbs() only synchronizes the virtio-mmio IRQ, not
-dcp_power's separate IPCC IRQ, so dcp_power_handle_rx() can still call
-vring_interrupt() on resp_vq during virtio_reset_device() and
-dcp_hfi_quiesce_queues().  During dcp_virtio_remove(), it can also re-queue
-hfi->resp_work after the final cancel_work_sync():
-
-CPU0                              CPU1
-dcp_virtio_remove()               dcp_power_handle_rx()
-                                    vring_interrupt(..., power->resp_vq)
-                                      dcp_hfi_resp_callback()
-                                        /* shutdown_in_progress =3D=3D 0 */
-  dcp_hfi_stop()
-  virtio_reset_device()
-  virtio_synchronize_cbs()
-  dcp_hfi_quiesce_queues()
-    cancel_work_sync(&resp_work)
-  dcp_virtio_del_vqs()
-    dcp_power_set_resp_vq(NULL)
-      /* waits on power->irq_lock */
-                                        schedule_work(&hfi->resp_work)
-                                      /* unlocks power->irq_lock */
-/* remove returns, devres frees hfi */
-                                  dcp_hfi_resp_work()  <-- use-after-free
-
-The same ordering issue is present in dcp_virtio_freeze() and the error path
-of dcp_virtio_restore().  Detaching power->resp_vq before
-dcp_hfi_quiesce_queues() avoids both the vring race and the workqueue UAF.
-
-[ ... ]
-
-> +#ifdef CONFIG_PM_SLEEP
-> +static int dcp_virtio_freeze(struct virtio_device *vdev)
-> +{
-> +	struct dcp_drv *drv =3D vdev->priv;
-> +
-> +	dcp_hfi_stop(drv->hfi);
-> +	virtio_reset_device(vdev);
-> +	virtio_synchronize_cbs(vdev);
-> +	if (drv->vqs_allocated) {
-> +		dcp_hfi_quiesce_queues(drv->hfi);
-> +		dcp_virtio_del_vqs(vdev);
-> +		drv->vqs_allocated =3D false;
-> +	}
-> +	drv->hfi->cmd_vq =3D NULL;
-> +	drv->hfi->resp_vq =3D NULL;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-dcp_virtio_freeze() duplicates the 10-line HFI stop and VirtIO queue teardo=
-wn
-sequence from dcp_virtio_hfi_cleanup().  Extracting a shared helper would
-keep the remove, probe-error, and freeze paths in sync.
-
-> +	ret =3D dcp_hfi_restore_queues(drv->hfi, vqs[DCP_VQ_CMD],
-> +				     vqs[DCP_VQ_RESP]);
-> +	if (ret) {
-> +		virtio_reset_device(vdev);
-> +		virtio_synchronize_cbs(vdev);
-> +		dcp_hfi_quiesce_queues(drv->hfi);
-> +		drv->vqs_allocated =3D false;
-> +		dcp_virtio_del_vqs(vdev);
-> +		drv->hfi->cmd_vq =3D NULL;
-> +		drv->hfi->resp_vq =3D NULL;
-> +		return ret;
-> +	}
-> +
-> +	virtio_device_ready(vdev);
-> +	virtqueue_kick(vqs[DCP_VQ_RESP]);
-
-[Severity: Medium]
-Does dcp_hfi_restore_queues() clear hfi->shutdown_in_progress too early and
-without locking?
-
-Because dcp_hfi_restore_queues() runs before virtio_device_ready() and sets
-cmd_vq, resp_vq, and shutdown_in_progress without holding cmd_lock or
-resp_drain_lock, concurrent HFI senders can submit and kick virtqueues befo=
-re
-DRIVER_OK is set, or observe shutdown_in_progress =3D=3D 0 while still read=
-ing a
-stale NULL cmd_vq on weakly ordered ARM64.
-
-[ ... ]
-
-> +	/* Drain current callbacks and block HFI access before DRM teardown. */
-> +	down_write(&drv->hfi_cb_lock);
-> +	drv->hfi_cb_enabled =3D false;
-> +	up_write(&drv->hfi_cb_lock);
-> +
-> +	dcp_component_unregister(drv);
-
-[Severity: Medium]
-Does clearing drv->hfi_cb_enabled before dcp_component_unregister() stall
-in-flight atomic commits during DRM shutdown?
-
-dcp_component_unregister() invokes drm_atomic_helper_shutdown(), and any
-in-flight commit waiting in dcp_crtc_wait_for_commit_done() relies on
-dcp_crtc_hfi_frame_scan_start_cb(), which dcp_crtc_hfi_kms_lock() drops once
-hfi_cb_enabled is false, forcing a 500 ms timeout.
-
-[ ... ]
-
-> +/* KMS shutdown must complete while the firmware transport is available.=
- */
-> +static void dcp_virtio_shutdown(struct virtio_device *vdev)
-> +{
-> +	struct dcp_drv *drv =3D vdev->priv;
-> +
-> +	pm_runtime_get_sync(&drv->dcp_subsystem_dev->dev);
-> +	msm_kms_shutdown(drv->dcp_subsystem_dev);
-> +	pm_runtime_put_noidle(&drv->dcp_subsystem_dev->dev);
-> +}
-
-[Severity: Medium]
-Should dcp_virtio_shutdown() stop HFI, detach power->resp_vq, and call
-virtio_device_shutdown(vdev) after msm_kms_shutdown()?
-
-When a VirtIO driver provides a custom .shutdown callback,
-virtio_dev_shutdown() skips the default virtio_device_shutdown().  Returning
-without quiescing HFI and resetting the VirtIO device leaves workqueues, IP=
-CC
-IRQ forwarding, and pre-posted DMA rings active during IOMMU teardown on
-shutdown or kexec.
-
-[ ... ]
-
-> +static const struct dev_pm_ops dcp_virtio_pm_ops =3D {
-> +	.prepare =3D dcp_pm_prepare,
-> +	.complete =3D dcp_pm_complete,
-> +};
-> +
-> +static struct virtio_driver dcp_virtio_driver =3D {
-> +	.driver =3D {
-> +		.name  =3D "qcom-dcp-hfi",
-> +		.owner =3D THIS_MODULE,
-> +		.pm    =3D &dcp_virtio_pm_ops,
-> +	},
-
-[Severity: Low]
-Should .prepare and .complete be wrapped with pm_sleep_ptr() and .driver.pm
-with pm_ptr() (or pm_sleep_ptr(), as in dcp_power_driver) so the sleep
-callbacks can be dropped when CONFIG_PM_SLEEP or CONFIG_PM is disabled?
-
-[1] https://lore.kernel.org/r/ib5ts37i4f7qx4wqoscawrwnpeld3pcnarb4w7y3z4b3k=
-olgkf@5avoy2fyp22l
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
-cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D22
