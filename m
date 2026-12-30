@@ -2,41 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F8606A335
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B99606A682
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=ryYel6bS
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=CxhP1pAF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B32410E044;
-	Wed, 30 Dec 2026 02:08:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4A4110E18A;
+	Wed, 30 Dec 2026 02:13:52 +0000 (UTC)
 Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB05D10E044
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 02:08:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F258C10E18A
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 02:13:45 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id CC5971780A7; Wed, 30 Dec 2026 03:08:17 +0100 (CET)
+ with ESMTPSA id BD629179D4D; Wed, 30 Dec 2026 03:13:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
- s=dkim; t=1798596498; h=from:subject:date:message-id:to:cc:mime-version:
+ s=dkim; t=1798596824; h=from:subject:date:message-id:to:cc:mime-version:
  content-transfer-encoding:in-reply-to:references;
- bh=Aql6PXONPe9Em04To5tAy3dfhR7rqrlfuY++36EXJDQ=;
- b=ryYel6bSLfZjgHZ9XnhM+CognnzTEkvQS4V/lXcPAUeszOola5KlJ2J2eTBDV6zFFnHrWY
- S1r796cjkJgTLMn8L0XCmHWgksS/eGE7QHum95PShDx599n1sc778MERrVjL2kKtDxsKTm
- 6lGUbvcqP/cqcoX0F8+ehnS0AJbHG6QNdictSXUPMGw86CDHLnYy3lZ8LiflqN6QnTDpXU
- E7e8INjazef9TyIHisqBLV3bIPKqG0ZFt4htplETyeY4WaV6+YVJuTqMsC6yvBIOnwz+H5
- Mrr2r7lE+zba+h38DOvZjLNFaz+tb4LV1ZLJTQy+fIn+qEUl6l2Y4NVrLVgujQ==
+ bh=UVHDRUV0f8JdcMmOfUHAqjW0OuCwchZr9F8XJ9z4Clo=;
+ b=CxhP1pAFxD8JwWpqDaKJByxd3ABqTrJdB3FPorSSkCz/xjcdYwyydyCc5HgUkxzwxjOv9f
+ 7EdbTZNlGMB1dbF0uS+MgYZk8+WNCA51wxh1GLZg3QsabSpqkV4cszl282bXPtF4afunFt
+ yDXpZNVniRhQTehZmYH4vFyN2h3EbZrftdWNs52kbCAdZ50plAcRjsf9q6F3AH8yxzUyOE
+ LC5bP5OBQnBxxIgpdIXATeVwnLZtwehj7o2Tj0DDuK3TjM4uIajVSsT5TXS7fLLC7fLMUD
+ J3HLrjPpEFMAQ5t8rA0+8+vyynII+lXeOAR+mwOTB4dilL8PvfrXBpqiW136NQ==
 From: Leonard Widler <leow149@lucidmail.xyz>
-To: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Cc: sashiko-bot@kernel.org, Yao Yiqi <yyaqia@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fbcon: Keep the cursor blinking when the console lock is
- busy
-Date: Wed, 30 Dec 2026 03:08:17 +0100
-Message-ID: <20261230020817.2113068-1-leow149@lucidmail.xyz>
+To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: sashiko-bot@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Samuel Holland <samuel@sholland.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
+Date: Wed, 30 Dec 2026 03:13:42 +0100
+Message-ID: <20261230021342.2115302-1-leow149@lucidmail.xyz>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-292247@kernel.org>
-References: <20261230015453.2106011-1-leow149@lucidmail.xyz>
- <sashiko-outbox-292247@kernel.org>
+In-Reply-To: <sashiko-outbox-292226@kernel.org>
+References: <20261230011043.2073398-1-leow149@lucidmail.xyz>
+ <sashiko-outbox-292226@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -61,20 +63,16 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Wed, 30 Dec 2026, sashiko-bot@kernel.org wrote:
-> Can this unlocked queue_delayed_work() race with fbcon_del_cursor_work()
-> and leave par->cursor_work pending after blinking is stopped?
+> - [Medium] drm/sun4i: unverified RX_FLAG check in sun6i_dsi_dcs_read()
+>   risks regression
+> - [Low] drm/sun4i: dead multi-byte loops and CRC bound in
+>   sun6i_dsi_dcs_read()
+> - [Low] drm/sun4i: missing 0x3f Data Type mask in sun6i_dsi_dcs_read()
 
-The race is there, but it doesn't bring the blinking back.
-fbcon_del_cursor_work() has already cleared cursor_blink_on, so the extra
-run sees that and stops. Until then, cursor_blink still reads as 1 in
-sysfs, normally for 200 ms.
+All three are valid. In v2, I'll drop the RX flag check, since I can't
+test the A31 or the A64. I'll also copy only one byte and mask out the
+virtual channel.
 
-> Is this plain read of par->cur_blink_jiffies a data race?
-
-The unlocked read of cur_blink_jiffies can at worst use the old interval
-for one blink.
-
-I can send a v2 with READ_ONCE()/WRITE_ONCE() and a check of
-cursor_blink_on before queueing, if you prefer that.
+I'll wait for other comments before sending it.
 
 Leonard
