@@ -2,45 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F965606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7C3606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:55:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSsWI9Ta
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gnTgErlF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B31AE10E210;
-	Wed, 30 Dec 2026 15:39:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB22E10E0A6;
- Wed, 30 Dec 2026 15:39:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EB10D6198C;
- Wed, 30 Dec 2026 15:39:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87F021F000DA;
- Wed, 30 Dec 2026 15:39:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798645185;
- bh=/VfW2tqBhke9rglyL1JrwV/z2ApORmRajldydq3yURY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HSsWI9Taw0n/FUiPcIoPKaaOkSpO/ZXrrgsPB7eG2NNyWXVN84G5Nps2xOo9iAVR0
- dGzGjLQZu6mfLNDZOe6dYmr60RyAYAqWduufigygtIOb61kqIBFoFfKE/jbnfdaCGP
- qTqRSX5vSsOuU6oMM48bsJnwVeK+rFlSqnVbKv7u1HyMO2IVvxJeFsSWzLyIuspN86
- ZTyhzkz2DTxKLpxEvynYtlkoWopaTRj+OdXiltYk1ErRPzYcrmBEp3FJmARtgTB2P/
- vJoqcDDr8R7/dxBXy0ZBOQg0gPAdBkJqYUmI3N9D/4OfBsNwAn3ssv3nqJ9OXOd8IN
- RGQFScsnPNq9g==
-Message-ID: <sashiko-outbox-292991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/amdgpu: compare the userptr pages with the
- BO locked
-To: "Gyula Sebok" <gyula.sbk@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261230152754.8294-3-gyula.sbk@gmail.com>
-References: <20261230152754.8294-1-gyula.sbk@gmail.com>
- <20261230152754.8294-3-gyula.sbk@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98E8010E00C;
+	Wed, 30 Dec 2026 15:55:41 +0000 (UTC)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8122D10E00C
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 15:55:35 +0000 (UTC)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2f7eac4cf53so5398915ad.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 07:55:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798646135; x=1799250935; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=jWvHMhQ6aaRPHgXyrXQj7GbGtWMu/TiCFK/53bkKSKk=;
+ b=gnTgErlFKrl3R45NqT1z1CjDD5/JX4CTup9ZPIIsYtZMQAH70flMF5bR9//vyOQLSA
+ gcDuVuWw535QO+hbhLkERb3E/crLmtAJBjs8yRH5jg8NCzxtsphqQiiX7eYSAPlGihkm
+ n3dXsR/mrZuNL9GIyFnBmdxV8yy3LulDyd+JPAvuMy8nskuqyL/kuWgHaWP/WjXuF0mA
+ DEc/yA+jRc78b0J+s7efwK2XCdpgkOzUtAc7Sdw2iBf3kG/GoyXAXIQbUCbBLU+OSWhB
+ fHzNboNXzaA88oM3/dWikgCvkR5RBt2QvNnnatXlxMuL1j+4BuHHKaIVwRkXNeVzlIQt
+ RhiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798646135; x=1799250935;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jWvHMhQ6aaRPHgXyrXQj7GbGtWMu/TiCFK/53bkKSKk=;
+ b=GC26q69rxp3FCt3Z/3gnPDmAwTflUzptscOVhToZN4CjG7cPoZvAhsixQzlirqTi0b
+ 5f8NVywOGOj+hMRkKaCV6L67RSOYiprK+J+FZzDrYLl0nk7GawmKEN0rB4ecaHZ7ky3V
+ A6UCrjUXQcHYzOuEBEjM1P4iFVYWKLFAvTJvu0euNuuybgsodJGd66RGpTt0C7IUPdm2
+ 9aEktcJxRKojWv/74TQCIuVpDOJ+CEwTs0TX2W8Ojxask88eCUEk0Xfm40ZLjPOKBeXN
+ 3CFijjDbxGjvULe8YYnrLjgOFypreCb2kqNbvgDhXD2cCKwzGLHmy6rT+6VENAb3JC3/
+ /gBA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF4C24SBMjIpdd3MO27TI/75Hf6E/6zeG8uP/nEPEc8wYI0E6LJeYWRPYjy3WR+GiRH7FJPQYgR/ko=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEfjec6d/DI+3muFpMO+4qI8oz5oO5ElBPLOoRbFnE/3yZBKgK3
+ lVfgCDH81BxrinK5kVe+UO/nwFwd78ojAUplei1NQJR98BvufkWbNt4r/XwVMCoT
+X-Gm-Gg: AZFdTZcFcgnzvbyap6P6BSl+pCqd0xMtRRytJmEgXZUhP2CGyKvrsgwqJFANHlwvZ6p
+ Ccp2ZVXZ+0DqCkY/J5A8fw4ke6eVoD9DZeegCqVDTrM1LVLkZbT5QlG75lqHPZASfnLW/tsChSV
+ T8F8LudakdVKpClsF/U9811JmqeKtucYiff7/0x7vwceMGuO+SbSKspqGdNv12mS293fV0TSQbx
+ 9HpoYz+18HIrIewc8qOZylwUDSSkLcMeHizFIROqrqjAwCmSlHe9W04Le/UbVn+Fr01r/dBYc6c
+ YK7TrjDLsZ3RGPB6l3ipqQPsYk40JnPX9jZjcnh/Ah07dIH+YjpNJ4T7xxS9qZnZ8KPOsNT7ntY
+ 2l2+Sjv7U1DgCDdhX/vCSkm3D9g5lkMnU+WoJb5kP0y46/XD3PW4dx/Gojuqbc+/JKHHm30BC61
+ 8Ji5XKfFq2DwYkXjG5YFFg2qcDSxxFSSIzyO3+NOrYaUu//K+OAzgeXDSWCxZlY8RB1qqvPXBw1
+ oE5s3sfFwxdJVn8jTfqf7ucMM79N5WAoRzBcIhTlWw33/fIlpeQTFFPppX+e3yw67RhJ2Eg3sYh
+ QSja9OVzulAAQ4CdVieX5AZbBKW+V2RRYGxD/LUX6sfWaf0=
+X-Received: by 2002:a17:903:32cc:b0:2f7:2bb0:95e7 with SMTP id
+ d9443c01a7336-2f771b01ebamr365133735ad.0.1798646134947; 
+ Wed, 30 Dec 2026 07:55:34 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f84fadcdeesm42862665ad.71.2026.12.30.07.55.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 07:55:34 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/habanalabs: Fix pointer wraparound in CQ and TS
+ offset validation
+Date: Wed, 30 Dec 2026 23:55:30 +0800
+Message-ID: <20261230155530.2082714-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 15:39:45 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,130 +81,105 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] drm/amdgpu: unvalidated HMM range overwrites valid userptr
-  pages
-- [Low] drm/amdgpu: Fixes tag cites wrong introducing commit
---
+validate_and_get_ts_record(), _hl_interrupt_ts_reg_ioctl(), and
+_hl_interrupt_wait_ioctl() add user-supplied 64-bit offsets (ts_offset
+and cq_offset) directly to kernel pointers before comparing against the
+end of the buffer. A large u64 offset wraps around the 64-bit address
+space and bypasses the bounds check, allowing out-of-bounds kernel memory
+reads and writes via DRM_IOCTL_HL_WAIT_CS. In addition,
+set_record_cq_info() silently truncates the u64 cq_offset to u32.
 
-commit 5fd9b28249f2cfb9897f5d13a622d990647885b3
-Author: Gyula Sebok <gyula.sbk@gmail.com>
+Fix this by comparing the u64 offsets directly against the maximum
+element counts before any pointer arithmetic, widening
+set_record_cq_info() to take u64 cq_offset, and logging the record
+count instead of the raw kernel end pointer ts_cb_last.
 
-> drm/amdgpu: compare the userptr pages with the BO locked
->
-> We compare the userptr pages with ttm->pages before the BO is locked, so
-> another submission can still change ttm->pages after the comparison. We
-> then don't update ttm->pages and the job runs with stale pages.
->
-> Suggested-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> Fixes: fec8fdb54e8f ("drm/amdgpu: fix userptr HMM range handling v2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: d64a29af120e ("habanalabs: add validity check for cq counter offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+Changes in v2:
+- Rename max_ts_offset to num_ts_records (Konstantin Sinyuk).
+- Reword the dev_err() message to report the out-of-range TS index and
+  record count, and drop the redundant comment above the check
+  (Konstantin Sinyuk).
+- Link to v1: https://lore.kernel.org/dri-devel/20261211154449.3721432-1-wirsbf@gmail.com/
 
-[Severity: Low]
-Does this Fixes tag point to the right commit?  fec8fdb54e8f ("drm/amdgpu:
-fix userptr HMM range handling v2") only moved the HMM range pointer into
-struct amdgpu_bo_list_entry; the unlocked ttm->pages comparison and
-e->user_invalidated were introduced by:
+ .../habanalabs/common/command_submission.c    | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-  Fixes: 899fbde14646 ("drm/amdgpu: replace get_user_pages with HMM mirror =
-helpers")
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index ba4257bda..bff4d728b 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -3212,7 +3212,7 @@ static int hl_cs_wait_ioctl(struct hl_fpriv *hpriv, void *data)
+ }
+ 
+ static inline void set_record_cq_info(struct hl_user_pending_interrupt *record,
+-					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
++					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
+ {
+ 	record->ts_reg_info.cq_cb = cq_cb;
+ 	record->cq_kernel_addr = (u64 *) cq_cb->kernel_address + cq_offset;
+@@ -3223,20 +3223,18 @@ static int validate_and_get_ts_record(struct device *dev,
+ 					struct hl_ts_buff *ts_buff, u64 ts_offset,
+ 					struct hl_user_pending_interrupt **req_event_record)
+ {
+-	struct hl_user_pending_interrupt *ts_cb_last;
++	u64 num_ts_records = ts_buff->kernel_buff_size /
++				sizeof(struct hl_user_pending_interrupt);
+ 
+-	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-						ts_offset;
+-	ts_cb_last = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-			(ts_buff->kernel_buff_size / sizeof(struct hl_user_pending_interrupt));
+-
+-	/* Validate ts_offset not exceeding last max */
+-	if (*req_event_record >= ts_cb_last) {
+-		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(0x%llx)\n",
+-				ts_offset, (u64)(uintptr_t)ts_cb_last);
++	if (ts_offset >= num_ts_records) {
++		dev_err(dev, "TS index %llu out of range for %llu records\n",
++			ts_offset, num_ts_records);
+ 		return -EINVAL;
+ 	}
+ 
++	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
++						ts_offset;
++
+ 	return 0;
+ }
+ 
+@@ -3331,8 +3329,7 @@ static int _hl_interrupt_ts_reg_ioctl(struct hl_device *hdev, struct hl_ctx *ctx
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+@@ -3404,8 +3401,7 @@ static int _hl_interrupt_wait_ioctl(struct hl_device *hdev, struct hl_ctx *ctx,
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+-- 
+2.98.0
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd=
-/amdgpu/amdgpu_cs.c
-> index 97914919b2948..9a1785c41f2ae 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-
-[ ... ]
-
-> @@ -971,14 +961,25 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_pa=
-rser *p,
->  	j =3D 0;
->  	amdgpu_bo_list_for_each_userptr_entry(e, list) {
->  		struct amdgpu_hmm_range *range =3D p->ranges[j++];
-> +		bool userpage_invalidated =3D false;
-> +		struct amdgpu_bo *bo =3D e->bo;
->  		struct mm_struct *usermm;
-> =20
->  		usermm =3D amdgpu_ttm_tt_get_usermm(e->bo->tbo.ttm);
->  		if (usermm && usermm !=3D current->mm)
->  			return -EPERM;
-> =20
-> +		/* ttm->pages is only stable while the BO is locked */
-> +		for (i =3D 0; i < bo->tbo.ttm->num_pages; i++) {
-> +			if (bo->tbo.ttm->pages[i] !=3D
-> +			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
-> +				userpage_invalidated =3D true;
-> +				break;
-> +			}
-> +		}
-> +
->  		if (amdgpu_ttm_tt_is_userptr(e->bo->tbo.ttm) &&
-> -		    e->user_invalidated) {
-> +		    userpage_invalidated) {
->  			amdgpu_bo_placement_from_domain(e->bo,
->  							AMDGPU_GEM_DOMAIN_CPU);
->  			r =3D ttm_bo_validate(&e->bo->tbo, &e->bo->placement,
-
-[Severity: Critical]
-Can this comparison overwrite valid ttm->pages with an already-invalidated
-HMM range, leaving freed pages DMA-mapped and installed in GPU PTEs?
-
-This is a regression from moving the comparison under the BO lock without
-checking amdgpu_hmm_range_valid(range) first.  Before this patch, a stale
-submission saw ttm->pages =3D=3D P1 before locking, left e->user_invalidated
-false, and aborted cleanly in amdgpu_cs_submit().
-
-With the comparison done after locking, an invalidated range can roll
-ttm->pages backwards after a concurrent submission has already updated the
-BO to new pages:
-
-CPU0 (CS #1)                        CPU1 (remap + CS #2)
-amdgpu_ttm_tt_get_user_pages()
-  range1 =3D P1 (seq S1)
-                                    remap VA from P1 to P2
-                                      mmu notifier: seq S2, free P1
-                                    CS #2 completes with range2 =3D P2
-                                      ttm->pages =3D P2, GPU PTEs =3D P2
-drm_exec_until_all_locked()
-compare ttm->pages (P2) !=3D P1
-amdgpu_ttm_tt_set_user_pages(range1)
-  ttm->pages =3D P1  <-- stale freed page
-amdgpu_cs_bo_validate()
-  dma_map_sgtable(P1)  <-- use-after-free
-amdgpu_cs_vm_handling()
-  amdgpu_vm_bo_update()
-    GPU PTEs =3D P1, bo_va -> idle
-amdgpu_cs_submit()
-  !amdgpu_hmm_range_valid(range1)
-  return -EAGAIN  <-- P1 PTEs stay live
-
-amdgpu_cs_submit() returns -EAGAIN without rolling back ttm->pages,
-unmapping the DMA sgtable, or invalidating the VM mapping.  Since P1 is
-already unmapped from CPU page tables, no further MMU notifier fires for
-it.
-
-A later CS on the same VM that omits this BO from its BO list then sees
-vm->individual.needs_update empty and can read and write the freed (and
-possibly reallocated) physical page P1 via the GPU.
-
-Checking amdgpu_hmm_range_valid(range) under the BO lock before comparing
-or updating ttm->pages (and invalidating on -EAGAIN if invalidated after
-that check) would prevent overwriting valid pages with a stale range.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230152754.8294=
--1-gyula.sbk@gmail.com?part=3D2
