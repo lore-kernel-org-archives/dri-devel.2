@@ -2,85 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE3E606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F239606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6l6iD68
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEHD4jr+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8197B10E803;
-	Wed, 30 Dec 2026 17:58:31 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A44D10E7F5
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 17:58:18 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-4f16f23042fso1619384f8f.0
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798653497; x=1799258297; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=p2+u8tlgcKVtOOOI3QfGNTSzezBCHWfKuhHFtZoZDQE=;
- b=g6l6iD68enJZRkrf9RRu3PL5rgoa4tVd/3G8f/QAy99ufido+EEDdsS0ep9bXcXD7o
- aqKaW3xMbpxp0616j53hezwQJrTEtlhT/ZXKuxbs9OUJixuBlSMZbj62pp3/OR8vMNgC
- QKbtgqaNZQxmJdZZBDC9vIp6YhH5IVaUT3mulOlQTyHSMpG91dTiOm3KmqYCvHLl8m/S
- TkMDIAfYUtxcZPNHWC3zVWCQamiG79zLkOL+AAjMRC0ZsWxW+mKW5jaLw/nPDi6DlMK7
- h/ORxnsWkchQ4v48k0ElbjP5B+IFMo6p1ypavBxLBCZjiLgiqfvhh52UEjwLJkiugWZL
- DTaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798653497; x=1799258297;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=p2+u8tlgcKVtOOOI3QfGNTSzezBCHWfKuhHFtZoZDQE=;
- b=WglOZ8YGCHSvH8BPpAgJrqS9SiSDTUEONGA8nskpp6R1t0dcVDG0nwLLdHQGZV3zMW
- qlRjljwNC5qJbTBuVM2qKCEGQ+vpM8Ad8km/mQ+slBh28TtqQnmUxHY+/iUKSTbJxCJ9
- OGqiAyL3inb8K1hCTUdtmIZ4helXBYbc0ITOzqGlrjVIIo1ocIs6/1Bp9TKsXn+qcOVM
- jo3rAFfib76trZlWF+YFfMcGujRwwJfhMh7RqpBrZj79fdCJ2P5BCtbqzNhNv1MUKf2X
- kWA2Kgm+zn0w3noYax7gUh1JCczitpa7OCNoruHsg8tstSMBBk2NUNg3ntJM/0M+YiZc
- H+Sw==
-X-Forwarded-Encrypted: i=1;
- AL+hErE1xUEL3R/EzKyGF23v8G4arRxwDDgzF6mcEpr3WNjozzIOkPCDUETQnrJkfZc7iMZPNoudoIdDhdE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEDwIrEEPWaTKs+jW7T23BfkMjnGpJNshSR+IFICzjcKOG4OIVX
- eY7alcXwwBKba5NSeCYxZWdovMgHmyrvwIQT6JgYX9aqJ2wlUPdIaHTs
-X-Gm-Gg: AZFdTZeXLK7D5VW87mgzrdsfLtAKXfbEF3EPaNARS5sZJN0DDeayT/mY5i0trU/rnNg
- MxmTrD93ga56J6QgRXLf/T519yd7CXS6q6HUO5aD7WX6L5EGrPd+vTnymx+XdYIFCVcMJWmhOuR
- PqPB2X81V1AscZnVnaiSCO4TanXAuXC4hXAgAMUsBPAzkRYjgM56SWsmzSLyiAuGti5zPeqZtJ+
- 0gF+1tMtWgrFCHGWH68bF7/fftEiDYzqyQ3cVeUqiJsY+dJMyRkIj5yp11EGTcr9eXn0z2GHOLy
- /CUot+ES1txmFScRO/2daAc0/Om1hBajoEMeevvRysfy+YCD+nPP/lzBxT7a/K1g7e4hVSOhOAC
- 2R9/U2yu4V0PKj5gUth5pwIMSqySAUZNEh5pp9U7ucFCrzjC3R9JGQobJs+NlHza5f8+g/VU4On
- PeMD9Xg5je6ZUQ2eKRB4PmVSXRE6k0+vhY2ZxZaUA0NJqdWQagC25XOwh7rv9vJBRwmNDUoJcyI
- CLzlCy93ea4+wKVF+8T9FI+uguplZQ3JYsOSzBWu5LLykI+/OmhQbDpv68jq1a3RrCK9ALsotS6
- 7RK2XqWBkpQR+mzCjrSwG79liC4+g40TpxILNv0e91qHlDWsmjJGivP9XIy2e62RMCzZ4ZGtce4
- H6U41duMAvu7qMvt71vunpI2tPBb9gX1RVQ==
-X-Received: by 2002:a05:600c:4ecd:b0:4bd:bb06:c608 with SMTP id
- 5b1f17b1804b1-4bdcf8b8dfemr450313005e9.27.1798653496846; 
- Wed, 30 Dec 2026 09:58:16 -0800 (PST)
-Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
- [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm500428795e9.0.2026.12.30.09.58.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 09:58:16 -0800 (PST)
-From: Gyula Sebok <gyula.sbk@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Felix Kuehling <felix.kuehling@amd.com>, Philip Yang <Philip.Yang@amd.com>,
- Vitaly Prosyak <vitaly.prosyak@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Subject: [PATCH v3 3/3] drm/amdgpu: invalidate stale userptr mappings when a
- CS fails
-Date: Wed, 30 Dec 2026 18:57:38 +0100
-Message-ID: <20261230175738.261074-4-gyula.sbk@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230175738.261074-1-gyula.sbk@gmail.com>
-References: <20261230175738.261074-1-gyula.sbk@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A321A10E2A5;
+	Wed, 30 Dec 2026 18:02:25 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7760F10E2A5
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:02:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 48A6A41A3B;
+ Wed, 30 Dec 2026 18:02:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431CD1F000C2;
+ Wed, 30 Dec 2026 18:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798653739;
+ bh=1Bs3P4NSsQeJuM6FeqgYDT2pqCHtVTGcew4CSEbBtHY=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=jEHD4jr+Kh3v6Z5DvDALoW79OUOaj11pQTP60uPCOH267LRpu8kmuV4Y0Bv0xye5y
+ Xq8BAv4wU6XiA+Tp0KtoJyFHkV1IcxVhJxSZ6Mpuzse05SwVCOhYsOi8YRe7OTE+5X
+ w+X8AmHPTY855Fpk+bwMp7PSEZkvNN/rZkt1uWArVHsX0XBMxuZW0DnsvyCMJko/5j
+ mPqdF4bGZavvOd1jU0/uenk6eyvEZRof8D6XM3/BO3b1c0y7yOg7ceBfIm1CFevWk3
+ KaizoRji6XI6JpNbftocJDXaIvAyc+mDEYbe8FjDYqbZo8uiQcEqOlVLD8K0LTqluw
+ UHsi2xWAopJpQ==
+From: Konstantin Sinyuk <ksinyuk@kernel.org>
+To: Zijie Zhao <zzjas98@gmail.com>
+Cc: Koby Elbaz <elbaz.koby@gmail.com>, Oded Gabbay <ogabbay@kernel.org>,
+ Ofir Bitton <obitton@habana.ai>, Dan Carpenter <error27@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/habanalabs/gaudi: fix ECC indication register
+ offsets
+In-Reply-To: <20261216-kbug-l3165-v1-1-dc6d3506ed93@gmail.com>
+References: <20261216-kbug-l3165-v1-1-dc6d3506ed93@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 20:02:16 +0200
+Message-ID: <179865373684.73936.3358905406540650750@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,91 +53,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a userptr is invalidated while a CS updates its PTEs,
-amdgpu_vm_bo_update() still clears the moved flag at the end. The CS then
-fails with -EAGAIN, but the PTEs keep pointing to the old pages. The next
-CS that doesn't have the BO in its list runs with those PTEs.
+Hi Zijie,
 
-Invalidate these BOs again before we drop the locks.
+Thanks for the fix.
 
-Fixes: b6444d1bcbc3 ("drm/amdgpu: fix calling VM invalidation in amdgpu_hmm_invalidate_gfx")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
----
+> +		err_word = RREG32(err_addr + i * 4);
 
-Notes:
-    v3: new patch. Sashiko mentioned the stale PTEs in the v2 review.
-    
-    Tested on top of v2. The next job read stale pages in 212 of 212 measured
-    rounds without this patch and in none of 20 with it. I only tested the
-    -EAGAIN from amdgpu_cs_submit().
+This matches the offsets used by gaudi_print_ecc_info_generic()
+before fcc6a4e60678.
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+I checked both SERR and DERR in QEMU with mocked MMIO. The driver
+now selects the right memory wrapper when the error bit is in
+the third or fourth register.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index fd59c326c5b3..84638916f250 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -1467,6 +1467,23 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
- 	amdgpu_bo_unref(&parser->uf_bo);
- }
- 
-+/* Mark userptr BOs invalidated during the CS again, their PTEs can be stale */
-+static void amdgpu_cs_invalidate_userptrs(struct amdgpu_cs_parser *p)
-+{
-+	struct amdgpu_bo_list_entry *e;
-+	unsigned int i = 0;
-+
-+	if (!p->num_ranges)
-+		return;
-+
-+	mutex_lock(&p->adev->notifier_lock);
-+	amdgpu_bo_list_for_each_userptr_entry(e, p->bo_list) {
-+		if (!amdgpu_hmm_range_valid(p->ranges[i++]))
-+			amdgpu_vm_bo_invalidate(e->bo, false);
-+	}
-+	mutex_unlock(&p->adev->notifier_lock);
-+}
-+
- int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- {
- 	struct amdgpu_device *adev = drm_to_adev(dev);
-@@ -1514,21 +1531,23 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- 
- 	r = amdgpu_cs_vm_handling(&parser);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
- 
- 	r = amdgpu_cs_sync_rings(&parser);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
- 
- 	trace_amdgpu_cs_ibs(&parser);
- 
- 	r = amdgpu_cs_submit(&parser, data);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
- 
- 	amdgpu_cs_parser_fini(&parser);
- 	return 0;
- 
-+error_invalidate:
-+	amdgpu_cs_invalidate_userptrs(&parser);
- error_fini:
- 	amdgpu_cs_parser_fini(&parser);
- 	return r;
--- 
-2.56.1
+I haven't tested this on Gaudi hardware, but given the scope of
+the change, I don't see that as a blocker.
 
+Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
+
+Thanks,
+Konstantin
