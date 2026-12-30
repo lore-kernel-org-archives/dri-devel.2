@@ -2,82 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE02606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90ECB606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wz6dCtf/
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=OAIr6wdz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF3BC10EB1C;
-	Sat,  2 Jan 2027 10:50:36 +0000 (UTC)
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
- [209.85.128.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA37D10E121
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 02:19:43 +0000 (UTC)
-Received: by mail-wm1-f45.google.com with SMTP id
- 5b1f17b1804b1-4bf3f0d44e6so12862435e9.1
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 18:19:43 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A458610EB0B;
+	Sat,  2 Jan 2027 10:50:55 +0000 (UTC)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3395910E00F
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 12:50:29 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4f16c8604f0so1494897f8f.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 04:50:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798683582; x=1799288382; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=GIRYjjj1CnQ93m37fnGFrTi0MCPXOVfRLtqAb0kOnyg=;
- b=wz6dCtf/87gUGdu9XWn2KHlEZjvR1LvLiwuIpK8M25P4Lv5WPaYNdiElDXIVCCdvEq
- qLG5np2JeZium80GF0c+5u/AvdqsIumx7FK4JH1AkEEH5EgW3GQ3JDxUd8lCN+RGXmGd
- 88dNg7guj35lJQ1nK56Wx4kBtOIfJRRyLihWx0nG/6RakRCA2dWzufCGQ5kaIO0oIfTZ
- sZ4vb48JAI3RqEN5P5x6hxWq9xn1o8Np1T9I29aGchevCL565XUzRXgL6DEpavm4FAFn
- w5df0UX8Xj7Ixk1vU8MGEd5OWJqI0nHzaVHAzwsNvNe3xSwi0W/GrP2IHCTtzvCdmts1
- 6qGA==
+ d=pereq.eu; s=google; t=1798635027; x=1799239827; darn=lists.freedesktop.org; 
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=5ON0T8NfGZoeu1Tb6fw49K8o2WbRLbhCtNLB+g9CpZc=;
+ b=OAIr6wdzdbvaYf3ZAiPbYpLppLUKFNak2yF3RmQb1vN7AFazoohKJZAK6ZdMEf3B5T
+ o+mzj0ZI3DYND9lzfptjfYC0Bt45nCrtmNmlErrI9Dkn9iMDrtqMrDmTAbIMv3pcjsC1
+ VqJSoqYdH5W/iXRhfyW/2hrYK8om6Y0BLJu/ZByhS2e3zNZpb1baL8grOc2+aPTzYko2
+ IOgV8D5kVBTQer0nMjgX2ay6UA+euwoJ9IJpKwUOBgAHrtlpkcYKv8hzRVJ/unwziPe/
+ 6htiqHwy3B5KOZKEcgE1fkfVXVx0KB4g4mRytThILHvq4aIywBZLn3eKxoT7QFvhBToW
+ p7MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798683582; x=1799288382;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=GIRYjjj1CnQ93m37fnGFrTi0MCPXOVfRLtqAb0kOnyg=;
- b=gf44K6ntJ4jgP7R815PnAJ+wtIY/7qLZHDCNA+10gE/FABlv7EVVEn6Uu/C8IUmQ9M
- WlK17mqSdl6ZoqMSK38kzkbBUsmD7dKNzyDokG4vXgakYq11QGcbF//VQDKAy/1FxRhX
- 3COk+EjVEOcdbJu27hcLjDhVILdII0TCdBkMLWEYepjGtHzbGL11fPA7dK2RJllLwL6Z
- vrXfwsPeZxwD9IaENS8hlP3zqdV3y+IbRy9kILyhXiG4vUmmc0IdP2bSSWDmlqZd4cfO
- YRSPKDCGx9HfSN6mRMULJPJabz1H4gM3K4qC1CNETMR5Dr2N+NGbLpJ6VvKOTCRTuwi1
- lvxg==
+ d=1e100.net; s=20260707; t=1798635027; x=1799239827;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5ON0T8NfGZoeu1Tb6fw49K8o2WbRLbhCtNLB+g9CpZc=;
+ b=idWNvPN3GQh6EmiviN1DGmjiBXv2ZEnt+8x3+y3t7IVakw/bpG9NZgjnC1+kx5AwRt
+ cRld8Vj/zeiB7gUBYAG4w02qsM97JNNIrpF6CzIjTa1+UcNTdb54GSZvdW8gbEyLwH5/
+ HZ5GAETE+TwML4N1AjE/xT8d5hZ7p7G+ZEsN4thPRjLFcBLhl2OnInf/v/6P8YGU/4hv
+ TIi3UNIhtiuDP1wlJLwezLAFTvzCjguBO5QFI9sGzj+W/oW0bC5znXjZBpnVbCUFBH12
+ asGn9/ar3kOTjl90b+tv6PKya1sehEjFKv5D8VbFtoXlckso3vOS+8zH6cs0SmUkJx8e
+ 12yg==
 X-Forwarded-Encrypted: i=1;
- AL+hErG72P/xqYVsAMkHHNAPxXE4pCs8RECqzHXBZdIdWimvj5ahIyve8NEynjHLRcGdqHckiqeDjPPWqQQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFaKppi6Qfh449+Vffm/HjECvrKfH7Eao95jDdfojI7Gn8aa4Ex
- UitqbWYvBP7WqroBCcy7yEUxXg28H1FevR2X9MdIemAZBohQwBxGeZeP
-X-Gm-Gg: AZFdTZc9ji0UCNgGiG1E0Qhy5NiGhOXTN5CqR2Rkunw3+fnJvkncuHkQRXzoTGtOd6X
- PS8q+u7Jjs82UhQdFro34ZOnnPLuXGfGQ7UURVofC49D+cQAeL3vFgT8xvX3OSZGbM+TI55PyzM
- poXx858SKNa1/seYq1E83+yFKT6y6RMSDgkJKM5FNzX68zEiJh2IitGnnUERfqTCV0DVIQ9ZXE9
- Do6A1T+lhXPBOBz8Ig/FSjMjUMHT0sPi1vOxa+o59aVJTeAnula1ojswqZtuu8jMncG7nsV7diB
- Hgd7pkFcMMHpVlSsPEeGuWNrHOqzrvWLIvCyd3MdkP2tX28krdv2wc9WUDqFgngFn05L4yIvvmM
- KVQgBn6o1WYK1bDseJyRzUqobPuvgDWCkJBIMAuJIbAlSFhqFEY3exZniBDSLjbUMpaZ8c9Y/Ta
- 9sE5l872xeb2eYovCUPmHK8VuysTm7q9X9cZsQbw563BJiVWciy8Xie191eeVhBjbSVGMlh2ZwD
- ZAxwmt5YOAdY61udamwAQdRZo26hZwCoi/ztGoosnC+LhVR3alLWGz7D9hKluTh/YCY6dg5MvpI
- GuOqvubAb7VAxfP/+SD3+o1j8RFHXXCnb5LtAQ3Mn8Nkj1iC3Ip0Uc2HkaiCtf+AI3xMG5yl9at
- t37cW0k1RzufBC1WkQo6JM2vZ8tNbiuPBR4gw8sN7ai+e8c9hpU5AZtA7c3ZFX6EMtwRbAA2Rhd
- b6
-X-Received: by 2002:a05:600c:4e49:b0:4bd:c0f3:c07d with SMTP id
- 5b1f17b1804b1-4bdcf88fbaamr452407835e9.6.1798683581528; 
- Wed, 30 Dec 2026 18:19:41 -0800 (PST)
-Received: from kube-dc-bastion.. (static.47.218.99.88.clients.your-server.de.
- [88.99.218.47]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf43731596sm59832995e9.3.2026.12.30.18.19.39
+ AL+hErFeujkV5bbERzEy36w0jZ5zYXaFtEMWZ8aXXFGDft6reuTiBzZNmpCUPiOIyt+RX0/S4DF1lk1Va8Q=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFXeGsnh91d+winWD3F1d6hOCDxN7L5VzBJmZ9Qx36Ou2d9NuJe
+ qZ0bohS9mVSDadelRWNuUKrUiiDuHI4Qcp0qswkxTkHRNHSZ85zGHF8s98PiHaF0gYB/bSG7DWU
+ OqP/NxwE=
+X-Gm-Gg: AZFdTZcVkAtGS01vT+Snw6Y1lQvGZ16kArJVLZjaAdFWOzTBce8t2LL++6okq/A38qK
+ sUel1zhCOVjItQfpy0wD4tVNbFS4bTVxgFhkWZw43DYFdGFR2rQMCbUm7Ruzpdk3Vjne1zDlFiv
+ 0rFZxXQbjiyHqNNodWrAxJv6uD4aDn5BzIuJf8ae3oC0I+Kx8lf4bF2Y3QqaK5oeiOS2OyBquHr
+ p8zDdK7hUPKgj9kGqMidbn2pZ8MLDd1FBcHNe6ZbZq8SHonpLnvhpdFirzu3lPymovNYm2BV1lV
+ G15IZv9EGdGZn1Jjr5CFyWCtyagApongebDnzjn4afmZJzBfbrMI+qxBEZB0i6QnFhIWf+XDUmo
+ x23dzPUT6xtpuVOIclli73U326pBxqIY0cIjarJ5XlKrwZTO98Tt/YhCq819+XZ2+14yLgMdlIr
+ aXgDp7tuUMy5TnVtsIYaAozZ4G3i40z6QVt6xR6lnIXLrQVDtsTk48jvDNLHD9fyY2SRLrMZ9TV
+ qPo/Sr8FHWPH/1HGhoRtdKOceZXq2CdIGZBpM6LCS5CG9HUz9DqieUUzPLTBRl8MtUwXnF4B9nJ
+ UAhyGfAkpP6o7jTujJhlO3hffj39n8ex171PoGUn
+X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id
+ 5b1f17b1804b1-4bdcf8a0addmr382386185e9.18.1798635027357; 
+ Wed, 30 Dec 2026 04:50:27 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdccbcc642sm541830495e9.0.2026.12.30.04.50.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 18:19:40 -0800 (PST)
-From: Bohdan Tsap <bohdaq@gmail.com>
-To: deborah.brouwer@collabora.com
-Cc: daniel.almeida@collabora.com, aliceryhl@google.com, dakr@kernel.org,
- airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH] drm/tyr: add missing newlines to log messages
-Date: Thu, 31 Dec 2026 03:19:37 +0100
-Message-ID: <20261231021937.1075676-1-bohdaq@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <azV8XFvlW4uI4ULd@um790>
-References: <azV8XFvlW4uI4ULd@um790>
+ Wed, 30 Dec 2026 04:50:26 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:50:23 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Dmitry Baryshkov <lumag@kernel.org>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?iso-8859-1?Q?C=E9dric?= Bellegarde <cedric.bellegarde@adishatz.org>,
+ Stephen Boyd <swboyd@chromium.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+Subject: [PATCH] drm/msm/dpu: don't dereference a NULL hw_intf in an error
+ message
+Message-ID: <azT-Dx4hLWl0yBEA@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,36 +91,39 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026, Deborah Brouwer wrote:
-> I'm not sure this is correct. For example take the dev_err macro in
-> device.rs. It calls:
-[...]
-> And in vprintk_store(), the dev_info argument is always non-null along
-> this path, so that the LOG_NEWLINE flag is added automatically. And once
-> LOG_NEWLINE is set, prb_final_commit() runs.
-[...]
-> So I don't think these changes are necessary? Or perhaps you have
-> observed some different behaviour?
+The DPU_ERROR_CMDENC() macro prints phys_enc->hw_intf->idx, but this
+error path is for when ->hw_intf is NULL.  Use DPU_ERROR() instead.
 
-You're right, thanks for tracing it. I checked vprintk_store() and the
-dev_printk path ends the record on its own, so the commit message is
-wrong: nothing is merged or delayed, and I haven't seen any such
-behaviour.
+dpu_encoder_setup_display() never creates a command mode encoder
+without an INTF, so this can't happen at the moment, but if it did, the
+error message would crash.
 
-The only remaining reason is consistency with the C dev_*() calls and
-the rest of the Rust code, which is the same reason nova-core gave in
-commit 654826aa4a8f ("gpu: nova-core: add missing newlines to several
-print strings").
+Fixes: edc8230af666 ("drm/msm/dpu: move INTF tearing checks to dpu_encoder_phys_cmd_init")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-If that's worth having for Tyr, I'll send a v2 with the commit message
-fixed. If not, please drop it.
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
+index 45079ee59cf67..e5735c6298868 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
+@@ -762,7 +762,7 @@ struct dpu_encoder_phys *dpu_encoder_phys_cmd_init(struct drm_device *dev,
+ 	cmd_enc->stream_sel = 0;
+ 
+ 	if (!phys_enc->hw_intf) {
+-		DPU_ERROR_CMDENC(cmd_enc, "no INTF provided\n");
++		DPU_ERROR("no INTF provided\n");
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-- 
+2.55.0
 
-Thanks,
-Bohdan
