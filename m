@@ -2,44 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289F7606A695
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:25:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T46oRHDK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E38C606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:29:21 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 82B8210E69C;
-	Wed, 30 Dec 2026 10:25:38 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC79910E69C
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:25:31 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A5ADA42A19;
- Wed, 30 Dec 2026 10:25:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8101F000DA;
- Wed, 30 Dec 2026 10:25:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798626331;
- bh=5khfb1Rf9uuEWTc5nLYg7dPeKC6FD9WQMZxqriBbriQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=T46oRHDKjcbPzlTW0ISAZhKV8CCNeno32tzP3nHFDO1hI6fbrrokMHl/h4EIiMlCB
- raEm2VSsI8ccnAo4+wk2Nl0JfqBk3QdHTsijGSn3DGWP3zh9YaRVHROMNM6ceSZ+3N
- TQPWPJK9Y8//53BF7NRm1hKgkq3lE/k6JCVOxwSuLKmYn20qXFCSyJyRHWHl4SlBFi
- Ic1/vMZ3aU+BvzEKl06d+Hcj06I4sF8tqPtRn+jGWbI3Y1IcaJhTZ7mleC26CXjKND
- g84MlpGF9D+U2GHW9mfGIUwJOf6PrpKSZiSbzfm/VyowJ5LAJ5TDvqg8a35iElIHR2
- 7/gPJ2hXRju+w==
-Message-ID: <sashiko-outbox-292689@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm: Honor the caller's time namespace for absolute
- timeouts
-To: "Zhenghong Liu" <2393963330@qq.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <tencent_05D26A6B6EA666C612E56CD92A024ABCFD05@qq.com>
-References: <tencent_05D26A6B6EA666C612E56CD92A024ABCFD05@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id BCA5410E827;
+	Wed, 30 Dec 2026 10:29:20 +0000 (UTC)
+X-Greylist: delayed 329 seconds by postgrey-1.36 at gabe;
+ Wed, 30 Dec 2026 10:29:18 UTC
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0184610E827
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 10:29:18 +0000 (UTC)
+X-QQ-mid: zesmtpip3t1798626186td39aec00
+X-QQ-Originating-IP: 2MTSkyP0f8hh72PwTlXSiZKKrEqNeAb/YAzK7Ta0NY0=
+Received: from [192.168.30.32] ( [localhost]) by bizesmtp.qq.com (ESMTP) with 
+ id ; Wed, 30 Dec 2026 18:22:58 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2635535058650642086
+EX-QQ-RecipientCnt: 25
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH 0/5] arm64: dts: qcom: Add support for Radxa DragonStation
+ 6
+Date: Wed, 30 Dec 2026 18:22:53 +0800
+Message-Id: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:25:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOy07DMBBFfyXymkG24/gRIcR/oC7s8ZgakUfjJ
+ ESq+u+kLWLBBrE80p1z5swKTZkKa6szm2jNJQ/9DuKhYnj0/RtBjjszyaUWsuYQFIzFWA1xLqB
+ IKsWTJZ0C20/GiVLebrrXw53LEt4J56vjezHRadk7833GOirF3zpt9fSTKWil5dsII2aC0+6FV
+ QAHK5MPOrgkrX6ZfNz8Iw7d81X9hyh9+HmmHuIn1rBKECBdUugsJRTqfy6/xDyMEY7kx+tfAry
+ WHFNoDJr0yxV8Idihy3NbmRQMF6StRi9r12AQTntlai2Mcq5pTOTUaGSHy+ULtgrd2p0BAAA=
+X-Change-ID: 20261230-b4-ps786-dts-4e2440f8e6fb
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3039; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=vF6OQOBoNwIm7cNGwLTQ6m+5eNnnYc5ZkxJwEAFIXs8=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmt5seXDwudXnZ6cXcscc5DavnTrt3ZrnMT/ZEc9m67
+ dP4LZtrOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEzkiAQjw+c0Aa+5q6SN3unw
+ ZRrKvkxdqJz54/7E24kHLAQ57d+XMDL8T5RZIHWpa1bXd/efmybmOwSVid3xyspdv/aTnZxS0xk
+ vPgA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OTk+5xpf9e9vWUbFSXSU3my6c8d/wiAPkP09A6RB9lB0dkwMldL2uz7/
+ eH7ZQxDFr6oiJKQuT1fCYphrkbvNi6Z2+h19Fb8xFvd/rz4JSavIxQZcRTNc9tSaRtoUqQr
+ W97BwtRzjEvk+p0TtSGA4eGunEO0JWxE0FzQ1fO3xCLz2WFMADxNIsPihrLwyqEPr2AcCN1
+ jiLtoxocqRwoLTUWFlcORUJAr0+s/Zw4hJ+zUX++RR9m7Gx1VaL6UtnXOE339Zbqyo+BGme
+ tvUcQ14EGxIaKK2TK356qS3FqVncEjsuDFCkBZ8zeBnKqO2JUe6YyjfTCFdthpxN9Ff7riE
+ T0g4Btnlu0yg13IgAj/I//12pZDwtzdXSlpGlHO/QYEWCOTvEM5BcYr5PEyig8Un4aXgMq1
+ 9ltz62ReTFSnEIVrgpJcep6GJQKEJ6lEk8nUBvDtf8Eux/UtcpvLFEiFdqT1aRQZ05HuA7t
+ oKNCJV3BfrGmN4h1Ix9wC0+Y9pI2EdBqlzI9Ht29Gsn0U96UeHZIxQHHudMauMll2PbGMtn
+ X7Ocd+lJIDcIbV2V72wJs6LbGP7ju/f4/wgsvtfG6DP2h/a82ZGBMFybR8B5hKZO2TJAUkM
+ 3x28nPgFXnf3VfTdhzB/8wxWRh19l0xdm2I/bE9deCfRD1lpWAEkp3mDaOPcot9LU+lepJu
+ GmKs7X72HnJ5FfyvXyPBMLqYweHfEmSV4oiKFuFQhQH+KLBe3/TMtFg6JaV5+BD+XpelD8O
+ x4sbgdsEJMfoVwDe29i/7CsDV6SUe96RpPFkpmlZIixv1PGaE+JTYmQ+f53aboCHvPNqs4q
+ S1Z4caQ/MCbudkccdagYht/ticD4fCLvB6CfBRaJR1lBhjqyzmdAITsL5yiD7KO2FtfR0MO
+ /5oR/qbh+XQQuHbFER9d+ml2B43fwzLYH0cr2xZolgkIY5cY4c6qH3bby6Sznqgx2Jf8Ga5
+ 7TpV6TeD3/kM6rzXTrlKO5EHb4hgaDpAZpg62A53HynqtiRVtPYojtGpSX5hH9cEfSmu0Ji
+ WUC59uRGOFsMZGWoclu6/mG8NmruTdrPMGXLrc6jen88FbWHtYoxcFvBeQx3l3FKlEHhBEh
+ MrnKo5jucuY
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,76 +91,73 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm: to_ktime() overflows large deadlines under negative
-  timens offset
---
+The Radxa DragonStation 6 (PS786) [1] is an all-flash NAS designed
+for network storage and local AI workloads. It has six M.2 slots for
+NVMe SSDs and two 10GbE ports.
 
-commit 07c463bd0008eb338826350f626cd4cbb9d75b21
-Author: Zhenghong Liu <2393963330@qq.com>
+The system combines an SC8280XP-based rCore-Q8280 module (RM782) [2]
+with the RC786 carrier. This series describes them separately so other
+carriers can reuse the module description.
 
-drm/msm: Honor the caller's time namespace for absolute timeouts
+Two TC9563 PCIe switches provide four of the six M.2 slots. This
+series uses the existing PCIe switch support. The integrated dual 10GbE
+Ethernet controllers are outside its scope.
 
-This patch converts absolute CLOCK_MONOTONIC deadlines in to_ktime() to host
-time with timens_ktime_to_host() for MSM_WAIT_FENCE and MSM_GEM_CPU_PREP.
+The CH7218A on the HDMI path needs power for HPD before the first
+modeset. The bridge change can go through the DRM tree independently.
+The QSEECOM entry enables EFI variable access on the module.
 
-> diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-> index 42cf102e9fd5b..1f0db9ac2b730 100644
-> --- a/drivers/gpu/drm/msm/msm_drv.c
-> +++ b/drivers/gpu/drm/msm/msm_drv.c
+The DTS patches depend on the SC8280XP PCIe QREF series [3], the USB
+controller conversion [4] and the Audio PD remote heap reservation [5].
 
-[ ... ]
+With a monitor connected at boot, next-20261229 also needs the MSM
+DisplayPort fix [6] to read the EDID. With that fix, HDMI ran at
+3840x2160 at 60 Hz and recovered across DPMS off/on cycles.
 
-> @@ -468,7 +469,9 @@ static int msm_ioctl_gem_new(struct drm_device *dev, =
-void *data,
-> =20
->  static inline ktime_t to_ktime(struct drm_msm_timespec timeout)
->  {
-> -	return ktime_set(timeout.tv_sec, timeout.tv_nsec);
-> +	ktime_t deadline =3D ktime_set(timeout.tv_sec, timeout.tv_nsec);
-> +
-> +	return timens_ktime_to_host(CLOCK_MONOTONIC, deadline);
->  }
-> =20
->  static int msm_ioctl_gem_cpu_prep(struct drm_device *dev, void *data,
+[1] https://radxa.com/blog/DragonStation-and-DragonBay-AI-NAS-Systems/
+[2] https://radxa.com/products/rcore/rcore-q8280
+[3] https://lore.kernel.org/r/20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com
+[4] https://lore.kernel.org/r/20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com
+[5] https://lore.kernel.org/r/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
+[6] https://lore.kernel.org/r/20261210-msm-dp-prebootfix-v1-1-e41513b19782@oss.qualcomm.com
 
-[Severity: Medium]
-Can this wrap deadline to a negative ktime_t when the caller is in a time
-namespace with a negative CLOCK_MONOTONIC offset?
+---
+Songjun Li (2):
+      arm64: dts: qcom: add the Radxa rCore-Q8280 module
+      arm64: dts: qcom: add Radxa DragonStation 6
 
-When userspace passes a large or effectively infinite timeout (tv_sec >=3D
-KTIME_SEC_MAX), ktime_set() clamps deadline to KTIME_MAX.  With a negative
-offset, do_timens_ktime_to_host() subtracts that offset from KTIME_MAX:
+Xilin Wu (3):
+      dt-bindings: arm: qcom: add Radxa DragonStation 6
+      drm/bridge: simple-bridge: keep CH7218A powered for HPD
+      firmware: qcom: scm: Allow QSEECOM on Radxa rCore-Q8280
 
-kernel/time/namespace.c:do_timens_ktime_to_host() {
-    ...
-	} else {
-		tim =3D ktime_sub(tim, offset);
-		if (unlikely(tim > KTIME_MAX))
-			tim =3D KTIME_MAX;
-	}
-    ...
-}
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    2 +
+ .../dts/qcom/sc8280xp-radxa-dragonstation-6.dts    | 1454 ++++++++++++++++++++
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  |  725 ++++++++++
+ drivers/firmware/qcom/qcom_scm.c                   |    1 +
+ drivers/gpu/drm/bridge/simple-bridge.c             |  114 +-
+ 6 files changed, 2298 insertions(+), 3 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-b4-ps786-dts-4e2440f8e6fb
+prerequisite-message-id: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+prerequisite-patch-id: 693302682a8f23631b9f2af8a7ee96a66b141be7
+prerequisite-patch-id: bfa91a2e53da909cb51a49757b6cc756417b449d
+prerequisite-message-id: <20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com>
+prerequisite-patch-id: c9ec5852c9d63a3187b800bc2ecf18b3bb60990c
+prerequisite-message-id: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
+prerequisite-patch-id: 16194a569ad62ac5645b29a64087cc4e46e1dc93
 
-Because ktime_t is a signed s64 and KTIME_MAX is S64_MAX, ktime_sub() wraps
-negative and the tim > KTIME_MAX check never triggers.  timeout_to_jiffies()
-then returns 0, so MSM_WAIT_FENCE fails immediately with -ETIMEDOUT instead
-of waiting (and MSM_GEM_CPU_PREP with -EBUSY).
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
-Clamping to KTIME_MAX before subtracting when offset < 0 and
-tim > KTIME_MAX + offset in do_timens_ktime_to_host() would fix this for
-drm/msm and other callers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_05D26A6B6EA=
-666C612E56CD92A024ABCFD05@qq.com?part=3D1
