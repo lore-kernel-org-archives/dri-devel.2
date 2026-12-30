@@ -2,45 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CEF606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159DD606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=i5nUU5f6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scmAQt9r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06B4310E171;
-	Wed, 30 Dec 2026 15:27:54 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2ECF10E171
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 15:27:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
- Reply-To:Content-ID:Content-Description;
- bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=; t=1798644467; x=1799854067; 
- b=i5nUU5f6OTQSzS9ABtgb+HoNF0oRHga7ZxsnEM+I/gcTD22Is9AwNzQpLREA447ozdl7EwIPb4Y
- DDC60jgFpZiv12bERAFKkZoWfvDDDiwwj4xVsAJOz6G5favTSmmwLCCdkfHTRI8J9VVC9eOsPkoLD
- J+eEggn8OUWDBVeBXPSeteqyhC9X8ulLOdueD6Eb2k+aoMieNA83BQ3FIULC8xq6FRn21MeZbAUfY
- AU29sIpNj78ftc3yFOZQmkWInIgI5/NCJOfUXZTHcLMrJj/xxq+MKSe/Hc46hrbglD4Pb5m7KlTOe
- jUhIY/iZ8h4YdqKOzKJsEq5UfEmOWdMy6nrQ==;
-Date: Wed, 30 Dec 2026 16:27:35 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Message-ID: <20261230162735.60e64877@kemnade.info>
-In-Reply-To: <20261228173021.55758-1-lukapanio@gmail.com>
-References: <20261205105528.33771db4@kemnade.info>
- <20261228173021.55758-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7696D10E23D;
+	Wed, 30 Dec 2026 15:28:23 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1AF910E1C2
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 15:28:11 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4f157907a7dso2588375f8f.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 07:28:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798644490; x=1799249290; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yiRqFJLKWSXXGTgfFwTWdUhiUXb/hWzd5fzTUYkdTjs=;
+ b=scmAQt9rcsHFNfNO/aDcJdSIN6fNabhFH2zMCjbGUcuuzfA3Hje2yWBXIZ9zYaLEG6
+ DCPb7VgmrKya5/c89WRMNWbIJ+r7cw88hjjVhkCQJfxCAGOSmKkIDyG4NnZ5MP41RFz8
+ gYRuIHV7IMj0FbCV+7YlmhErs8AImx/+5HqQ1GX9L2D5LCOim42dsC3xu0jaDwAr03XY
+ WUkQh/S5DU1xXtUTeYxyJI8386Tt7seKSvH9bFp9fry5dIVpDNmK9ARCIXNMBR+XNf9D
+ z+awED6JM05PXp7z6NFd8C+XgZFmnfJJVpmQKSgJxo/fSo9sJcFRah03QSccsi0atCbr
+ vnlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798644490; x=1799249290;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yiRqFJLKWSXXGTgfFwTWdUhiUXb/hWzd5fzTUYkdTjs=;
+ b=Im4J3jX+jmdZizModBHAi88bOrqXQidLXt64Js37TIFoOIYZvcIUf4HhdoSb2BeJ1y
+ gsxDkuXbvvOHMCXQv4dI5sUVrEJgYUZ1gqdczGpJtLsGqy9DG3ic6NvQK2iNlqo+B73c
+ QH4Z7Ohsy15atQd9JrmU0iJmZS6AKYpKaNjQzLB6GV/dBfOLchPyhZmL7V5h6bLEA4hl
+ wG/9e5VbIhEvvXX2rUjo9zcdrDjMXhIc8jcZykdUkie51CtegNazCT+nNIdoUuBwDyXQ
+ EFGMnt6V1ZT8DczXN0ihqmcy0NH544etTYqa12lki8fCdTEhd9CkMWJZahj17uFr3rnt
+ uoPQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGbghjWv3f3kP+P/32ibQgcUNPKgdsIvDibYP7WjJzNmcmiiKgbLjtIbGxxg2EtHlo1B0tLZtaWLFY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFxxLt7I8bNEU4fIirLY/FjJ/DmnkwyDOptkcZ1oNmeRR61Fjim
+ 7rp+V3Xuc2IxYKYx8oP/Ginn8uktxM2rxiFrtIAjIrK/5JxfwFuFN4PX
+X-Gm-Gg: AZFdTZcpYAxW5DkjexUOLlBzzHMDE2I9njL72m0Of+f96vThzQA7oMEv5XmgZ7kTiS5
+ rcBo2C8yxgNlKWjJE5v4ulg8jk2GanT9wGlxDuNnPyA/aeulwwTLrTb/Fh1MkeX1wVStoJ3UL7P
+ PKKpsNspJ6Gmm6Ya2cuWjSzeaLhjh2rMwO1EItOxbZFt7A54EyukA8JP+66Rr4Scr5/U/HFy0dF
+ Nzm58gS92J6XkfeURLwBZFHkCexf+L3wxYg2pxZm7yWFeVqfPwEAM1i3N34Dy4qlxBjXNsxFQ+i
+ 3ESceC5x73KlJLKiF87AHU3ivmyAk1Rq1SrczJSt/RiAc3RWqgSoGQ8fmxseoHIYxoLkY9d7UB0
+ T70fE7jz6OBlTHlQ7cHkHCmNSa6+MTs7vlRB/DqhiOmhSNbKq2c27bov4pn23rkYYjbhtsyjVfO
+ 6OX4bI1WqPnsXBIy8p+lrMyrQ4Wmg47iZKGMXVITF728x1xicqE3H4/nDkmK4i76z5yilnBjPQ3
+ VAbsdCMBhBnDHINIjlL0xttTli+WBXw1DmrsXh//nafQ9x+z/bRNntskHBMpnXOwnBcUt6P4m5M
+ O4QoRSrE56mIgVztlGE1uNaeQx+KEvzrJVv8XRJk0GFH8C9AV5RxNplQtC0h62O0nePzZqgdybq
+ hmrDMPmXsAfro95vPgnbZ0AwMzcX/RkjVaA==
+X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id
+ ffacd0b85a97d-4f00e1d50f6mr38155431f8f.41.1798644489935; 
+ Wed, 30 Dec 2026 07:28:09 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
+ [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f15dfa20e7sm31192220f8f.4.2026.12.30.07.28.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 07:28:09 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Felix Kuehling <felix.kuehling@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/amdgpu: fix two userptr races in amdgpu_cs
+Date: Wed, 30 Dec 2026 16:27:52 +0100
+Message-ID: <20261230152754.8294-1-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,42 +87,42 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 18:30:21 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+v1 brought back the bo list mutex. The mutex doesn't help when the same
+userptr BO is on two bo lists, so v2 fixes that race separately and the
+mutex doesn't come back.
 
-> On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
-> >> +  awinic,pwm-input:
-> >> +    description:
-> >> +      The PWM input pin is connected and its duty cycle is combined with the
-> >> +      brightness set over I2C.
-> >> +    type: boolean
-> >> +  
-> > Hmm, shouln't this be a type object and a phandle for a pwm intput.
-> > But no idea what is a sane way to translate brightness input into pwm
-> > duty cycle and brightness register setting.
-> > The driver can just ignore that for now.  
-> 
-> Neither the Nexphone nor the Kobo uses the PWM input, so
-> for v3 I can drop the property and the driver will keep the PWM input
-> disabled, if you prefer that? If a board needs it later, it can be added as a proper
-> "pwms" phandle together with a way to split the brightness between the
-> two.
-> 
-Quoting writing-bindings.rst:
-- DO attempt to make bindings complete even if a driver doesn't support some
-  features. For example, if a device has an interrupt, then include the
-  'interrupts' property even if the driver is only polled mode.
+1/2 keeps the hmm ranges in the parser instead of the bo list.
+2/2 compares the userptr pages after the BOs are locked.
 
-so as long as we know how to describe it, then add it. So I would
-say a pwms phandle now in the bindings, but the code does not need to do
-anything now. We cannot test it now anyways.
+Trees which still have the bo list mutex should only need 2/2, backported
+by hand. Without the mutex 2/2 needs 1/2 first, otherwise another
+submission can free the range before 2/2 compares the pages.
 
-Regards,
-Andreas
+I ran both patches together on an RX 6900 XT in a VM, with KASAN and
+lockdep enabled. Four threads sharing one bo list did about 150k
+submissions without a kernel report. Without the patches the same kernel
+oopses almost right away. The job in my test for 2/2 read stale pages in
+416 of 1000 rounds without the patches and in none of 1000 with them.
+
+v1: https://lore.kernel.org/r/20261225032700.373286-1-gyula.sbk@gmail.com
+
+Gyula Sebok (2):
+  drm/amdgpu: keep the hmm ranges in the CS parser
+  drm/amdgpu: compare the userptr pages with the BO locked
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h |   2 -
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 102 +++++++++-----------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h      |   4 +
+ 3 files changed, 51 insertions(+), 57 deletions(-)
+
+-- 
+2.56.1
+
