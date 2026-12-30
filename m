@@ -2,134 +2,170 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDEA606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 05:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF81606A692
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=OfunhvwD
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FS4sU/uA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TGQHTKm3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DC1F10E071;
-	Wed, 30 Dec 2026 05:34:16 +0000 (UTC)
-Received: from DUZPR83CU001.outbound.protection.outlook.com
- (mail-northeuropeazon11012001.outbound.protection.outlook.com [52.101.66.1])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B0FA510E040
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 05:34:09 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dGfxA90LXzF7ogxQ6uemsg2Z93jJtGxptnc+V5ID4pVne43ZmdGraPgiibANlOioT6GsCIFzvhnFZWC0Q670seXlQUmnOs3q3SxW5fJ68xgJc6j9lZKPbIJ/uilagO8nbn6rs1bnif2pTqjsscOO2n5cZRvg83H5Os+S+xwzBUlje84hxSqU2pA80H2ld5M+WL0wgxf+pr5oA8MHLM2LJy9W4X4iM/QWgFAWsZMqD7s+Dn2biN7HH5MauNQ9q/WFia0Bwdr3v100yLT1sfJRS075wu6If3OGeCr0CqJK+8Kegm+3YwhZU9kPaV5KSQ6SLoab88YWZX1jwEOlmZbpNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MNQbE7CkzfD4RoUcIccTpRB+sZU8cE1oYNFASBtyRXU=;
- b=SMfwdUPISvMC3wi+1FMvnBYo8Ch+2iZftWNv0n4LHnDdi8B7DEhTdo0Xe7yZ++BrgvT48rB2Gqlpx/LPAhEyHOeDsdTEFdrPJ/2LFED7c/JVfY1pNWqwrJxXByiE0IDCpJc5v5pVw6Ec3KOq72GaV1+sfyj2LapT4aiQ78N1K0lykVB+/fcUGUVNG2MUYMv+muaNuvy+XBskFUXCLhwBNxYDX6uFBETK+TPxCO0ocPlX9vYkeZ/C6BrqDZrOHUELtx/b/+2Zc1Xja7v+EI/Hgt5T062IHSu5pmGhRVdsMtEAwkDCdRI/f+njWaNP1QcHxQobHsKFu8Zp5qw5da+kRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MNQbE7CkzfD4RoUcIccTpRB+sZU8cE1oYNFASBtyRXU=;
- b=OfunhvwDkXUbEUGTs8xa02gjNUDNiOGIPNOzixd0Jnvcnf3f3dUqfPxlRmVNXKY6bO2lSdsPa2h1G1TZfNrfbdqXSDb2t0Xoe1/D3OEaVmR98P3VRP0AR4kSGvYLJ87qRpA7IZv7aTx/Kw5k/1iF6vkRcg431mpVsPkd5750VsiPfk90iKdjuQogSfk9W9mcvohqyxdrCJvr0e7VfzhioTNHrhPvzdvbJX02YzcSncBOp0CtHTBPoyNsClNB64r1X+LvRow/FzGqf31xo7xIgR8XO8lj6/gUuMMr9HVSeYkntcCpqLflb4GyXDTtBremlb+RQtVyVYsLCbC/6vDFFw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
- by AS8PR04MB9080.eurprd04.prod.outlook.com with HTTP via P2P;
- Wed, 30 Dec 2026 05:34:06 +0000
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
- 05:34:06 +0000
-From: Liu Ying <victor.liu@nxp.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,
- Liu Ying <victor.liu@nxp.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Marek Vasut <marek.vasut@mailbox.org>,
- Alexander Stein <alexander.stein@ew.tq-group.com>,
- Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>, Frank Li <Frank.Li@nxp.com>
-Subject: Re: (subset) [PATCH v9 00/16] drm/imx: dc: Use prefetch engine
-Date: Wed, 30 Dec 2026 13:35:49 +0800
-Message-ID: <179860875084.2412315.5249078401628768474.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com>
-References: <20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SG2PR01CA0195.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::17) To MI9PR04MB350878.eurprd04.prod.outlook.com
- (2603:10a6:290:c0::7)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D02DF10E0CF;
+	Wed, 30 Dec 2026 06:13:06 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A244910E0CF
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:12:55 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BU2Z4O2925878
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:12:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=Kms+bAI8koXsmOz3G2vkPF
+ 0Lkn5LJBgScDToK9BVsHI=; b=FS4sU/uAD4rDAaLd5DqgwSodhZSjQxSM2VjNVV
+ MaUs7Jl8XQ0ZI/JmVix179EvgW5XIYYb91P50nJqY8Pwqxe1h5ogPonqSvrffivQ
+ ryXvnLLLjGPg72Lj2Sqypu+nmm0kuzIaJMSQAZVdWZhMw3yzVRfeS8dYQMCnMhw0
+ zOKCdAqG5f7HPYukyKRb5CHhwg6SVhljdRRSbRk0GF9N2XJvsIYCoLXWMn8yXMsd
+ lHW74fYoVaaaxlLAWJXv7f2nq7pZjebNCHO7ApGYYmFIlivfiP4fIiCBLPxAhe39
+ YNvJln6QemM8Wvm/qaFTP/xzNZQt96Enb2r/+hEh0wxGdXZg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa40kbp-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:12:54 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id
+ 98e67ed59e1d1-3bc7656575bso3250263a91.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 29 Dec 2026 22:12:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1798611173; x=1799215973;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Kms+bAI8koXsmOz3G2vkPF0Lkn5LJBgScDToK9BVsHI=;
+ b=TGQHTKm31K/Sxans9swSe+GNAO4xDGDyE3BQjrb5QQu8UfanaRmtFuAwddyACffhTo
+ gBD18pVjQcIGjSL8XHxeDW+Y9QCgakmGG/ymUFruecW6M2o/rLGcsCs01YbHGVt11aIn
+ T5DBZ3ho0+QRYIHUKlCwztF7kNpxO+X/fVpjFltzKoH3THkkDG46xMsb2wgd6Q4Xgksj
+ +8h4fciaeu7mbAdN0jPILEy54dTaV50+2mu/ASM0R8Q2GjwOm4bEZj/3AW2AKaeF7QuX
+ 0Zmz0uN8eep2YEem7OLJj5SIFKZNRHZVaLwDR1ybiA4k8cf+H9UJVVxii6L56VxssqOE
+ ei0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798611173; x=1799215973;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Kms+bAI8koXsmOz3G2vkPF0Lkn5LJBgScDToK9BVsHI=;
+ b=Pw+qR65hq9pibk+j7V78HJCdRcyL5Q5iML4evAh53ZiKjlwTgRCf7AWmg2AWHL0Tr2
+ 9tmDGdiYuKdRqnvJn5GlavJA2FLp/R8w9co+mEGBdBtnid/WYBqd84f4yRwJpPbsr3HB
+ iNbYClgV4FZ8Pg3smwrH80HNFLpxEXYH7zdNlI2utnu41jiTG2jXisR00GoXe0Zq7PCu
+ EbwLb1jqAgVnTu77yPTAspHhYC3auqsuaXBiR2SDDkO3289o2iAGTocPGFH3/C/67scz
+ FjCC7lNDzCdQp19m5S90JbMPNqwXrLtLwkJcTD1bWan38O1qejVNfPec1vm4s6uGMqe6
+ FjGg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFwPu9DX94MDdoAKCVo3v7leRfoEDzpMi02AIoBWaHpL0jj4CEHLJXNd8CgGzTgd1T/Du3cUUo67yk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH5jxLqSCZ95h0l4TVqJ3SA9QoQkkFZgOGxaNds9XA5TEZnLkaV
+ VdKe+kYqvVDzllJJJ29pO0YL5jAZaRVw4g54FueZMJEA+UOyv03Gv1WMD71vv1WzZD3Y9g+6VsE
+ NoKUjm2kv1rjL2IlXz8iIhjRd0+bSmda+Y5papz8CUGK9vkMxwFy8nH48395WsaCeFUvXT3A=
+X-Gm-Gg: AZFdTZc9o3TwXKpUnhnPhJLgOd+QGmDizQk17xhRqhYFHWVBl9CKqvro78Q94QUwSLl
+ ozr5hgjPqrC2Dh03tXmaou4FZNownQIG1IMfCnpWLZFvJYKMIK32fwB2tsB4eNUsvjV0GDkuimD
+ SFcnyyyUQLuUFbg8ri8gmfoPsc1VZppI9y4/3gory1/WIt4UBFA/8FoJ6q+XoQrhC0aAIDYwY1o
+ 3LWlnHtZvNsqmQRvzK3/opClH0fI6GTSy8STXlHrq6ix/tQRSXUPVXHek9jJjri6JUwSc/AAV44
+ hvk2p9c6C0N3wcig4h0kOc8dbV/iYuMBKBukLXfAMa2e6n1x3IroxqQH6JHtqz5UhtX0rrHT1eJ
+ PlvsvSt8XVntb+0VC2ga622uMrs3wzdda2jM2RipwWFKpLlANbWI6QICxo5dxxBnaZ8mYRxlx8z
+ rswty2D0ebJIADQZa1nWc=
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id
+ 98e67ed59e1d1-3bcce5b2106mr2305326a91.0.1798611172883; 
+ Tue, 29 Dec 2026 22:12:52 -0800 (PST)
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id
+ 98e67ed59e1d1-3bcce5b2106mr2305270a91.0.1798611172252; 
+ Tue, 29 Dec 2026 22:12:52 -0800 (PST)
+Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.12.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 22:12:51 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Subject: [PATCH v5 00/25] drm/msm/dcp: Add Qualcomm DCP display support
+Date: Wed, 30 Dec 2026 11:42:34 +0530
+Message-Id: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|AS8PR04MB9080:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 53f25259-ea98-47f4-b01d-ddfb76bda7f7
-request-id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Office365-Filtering-Correlation-Id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|19092799006|7416014|376014|261223233116899003|22082099003|18002099003|921020|10067099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|11063799006|5023799004|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: buxsIOQ/RinsCcwX/Dt9DEpj9b7HkGRwoobB7VdpG3a7QGbTY6sCHzsHFNsNilCqdpLq+PEBheJTMzDF9plo7Nuz93ZlJ4lECgQT4lrqDJ2C3dYQJsOnfnS27e8l95TyXVxAhEmgySv4iI2n3++Dze6lpmwF4PaH3JQZoDO1C4wyYPQVzI8kr03fQshNmX0ZHc4bDbTlWvm9W5MxD1WBuL+fVVMj7Ju3+tYQzckINxzmk2TjM2FG+3X8Yx3WbDKUrSvhC3ITL6nRJSvEmBv2RkLoqgQSDUPMx8hXfnTjxlPcaQuwYQz8B3sfAeHakOfrMlwB5GMM7EbjulnWR1Tx+HeiTTTinaLIwt8EWivxodDqMEJarP1nyRh0awb/LSVOIhBiLRlavnLCKE48wdXfLxyybxdzaNfBWqfyMy7IrBhZTsafjYkLrQsuW13fEHDe/24bAQQorb535VYEIP0Sv40RDPKz8KT8+OucAxG2oaKR88nMnmRLdlISEM0x1r3Tq3K8y43EWXoEwRpSV6Z5zPW+PrFK2bTauM0rQF+XWmjSeZQPp89ulV2XN7ffYVtec1hHWtC3bhkn41pTJWiJ099UP6+4KR6VBc6b4VyPkMetSbX4JfIpsiHSxhHmQ5tsOJ/cJj8IQBpi059d8FM4mRZour6UAEwoy+yam2PuQc3R5qQ38onw3AUM52k6FKP5xIU/7gH4NXNjNqGmYyWqCg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(921020)(10067099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006)(5023799004)(56012099006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dGgveTRxTVI5TzFqcDdaY29DT043RzNtRTdLamFSSmMxZDljVER3VFlPNEtQ?=
- =?utf-8?B?SVFTUTI4VWZQRTFvQVlXaCs4ZUUwd2V5K1l6ZVZrcGJzVE92elIyVDNtUnVs?=
- =?utf-8?B?NmZDQzVxd2hmL0lyazVaWjZIUEZvbzd3eVo2a2VZRzk2dEFxYThQejRTbSth?=
- =?utf-8?B?T21selZ0ZVZrTUozQjB2d2lCR0ZoeWUyVU9sVTZQL1cyNzBYRzRONEFUZExS?=
- =?utf-8?B?MDdjMXdLMHdmSGRTeEZnOW4xWEM2YThmV0h4bWh6VURCTGg4bm1LeDh0ZWpa?=
- =?utf-8?B?TFpjQTRLWmljbUVjcHU4aHpIUjBiaUVTRERZZDg1WDgxcHVuQXB4dy9TWHlj?=
- =?utf-8?B?U2FSSysvd2dJTFRKOEhrbFB5Mk5YeFZFbjZTeHg1YnJxTDBZQ2tyTVEwMFZq?=
- =?utf-8?B?TW40VUdDSFpCcUQ5bk1WeDYrS1RRbU1hTDhaTE9YYWFDNXh6R2pITGVxSndx?=
- =?utf-8?B?WFlvRFBRSXFSYXhoNFhiSnNOdU4vczhnVXllNTg4c3VMMnpEeURteS9YTm1h?=
- =?utf-8?B?M2lBZXZ3UnF0aEhhMkNVcmpIVjI4ZTFjWUtkTmtkTVlwOGtqZkFvZFNqRVY4?=
- =?utf-8?B?ZnVxMTVqK1Fzd2RONmg1czR5M2pqZHhrczBGbFFiZ3lCeHJrdzhZanluYTJM?=
- =?utf-8?B?Y2JMaFV6RXhWWEE4aHlzNU5PTFZYa3JNYWxpN2NEUmZFOFh6T2xTWTVLQ1NB?=
- =?utf-8?B?WmoyRTNLUFJNUHgvSnRWRkRHWS9Lam03OFJ0U1VneTYrdjRjbU1UaUtFUTJY?=
- =?utf-8?B?dU84VlpESmg3WmQxRmF3R2N2ODNKckw5MkN1TTV5UG45M2twMzZxSUVEZVFU?=
- =?utf-8?B?YlJKbkpwNWVwYSt2WXRTYTNhdFZpeEh0UVJPcC9ySTF6QktSeDdOK01TNXNS?=
- =?utf-8?B?bmozMDJ0Zm11Mkp0WUVScm9WY0ZESEUwZ1NUbXJvSFd2TzJMOS9oOUxTeXk5?=
- =?utf-8?B?UWlpYTlIQ0xRRmpuaEtwM2t6M3NkaUxNMERKdzNHSlNwQjczZ3I4RUNHVXIv?=
- =?utf-8?B?VWhrVUdkMm43aDAxZVB3Q3B6cUFFNGhTY0RCS2hhQWRRb0JvQ3VJV01hTVhs?=
- =?utf-8?B?KzJEZFRFYWJsb3pncm12VkY5TXZHaFM4ZmFvSGt2Q29jREk0c0NHd0huOXpK?=
- =?utf-8?B?M3VYSWFqcmgyQlJZamlWN1EzTzdKeG1iR2xiM3NzbS9aRFJQRWtSNjg0SjVB?=
- =?utf-8?B?eUR3VjQvMDRGcXhtcmVuZ05ENitHK0lvWXhzeUNnM0hxRVJLWmI3YjE0YkI5?=
- =?utf-8?B?QXhNUDN3dlJ1WFJ0WjdVQ0ZqVlc2WXFNUGVwY0c3M0U2Nis1cG5CWXJTNHc0?=
- =?utf-8?B?NzRXaVVCZDlsMTBZSmdnZDZFckZMTE5iNC8xSTBKcTBUT3FiR1BjWGtYZ1pi?=
- =?utf-8?B?cStuMUEwWnNZbVp2NzdGZWluQWxWSkI4NlY4Um1GdVlwbEorSHBqUmlZSHMy?=
- =?utf-8?B?WGdGZDdiZFRvUXJvRUdJcnNSVXVpNjVCNzdMSXhCTURlSDhrWHhWbVI1d1RQ?=
- =?utf-8?B?TmdCRDFjNkQ3bUpXYXQwR3h6akxoNzdjd1RDemw3N2VZakJiSEpLSHBTRGlB?=
- =?utf-8?B?R05icGNMTkU3eVczQTNvNEJrNjQ2OCtWNnBiRXMvMUxuYnFKTTRWZXBYeXdr?=
- =?utf-8?B?aTJXNHJSTWYzamhLdkdqdEJYbHFMTjJORlM4dTB6ZGNkc2R2RXRNNlhvWWJL?=
- =?utf-8?B?aVk1cGc0NGJ0NnZMeHpKeG41VEVKSHRqOG9XTG1zd202QmhtMjE4L1R4aWtO?=
- =?utf-8?B?bCtrdXljYmkycXBWeUErZ0ZHRkVvZXdSSU1VNmxxaTYyeWlXVk9kREdXQWFr?=
- =?utf-8?B?WHJjRjQ0di8wNm9yRkdRSXFLT3NnQjN1UTBPSFUzc20vSU54NHkvZUx6dDVI?=
- =?utf-8?B?WUs2QjN2M09tUEZOdzZ3bTlIbVc1V3p4OWM2UnlmeEJITnJobTdicmpTdVoz?=
- =?utf-8?B?LzAwZmt2V29GbXhsRFJPa3RJTWJxUG91cmJpVHN0bzhJQ1ZDcGNSV1pBbGFY?=
- =?utf-8?B?VHpQcjhkOTlzeUtDOTVyWmpsY1g0OFlLQW95dHM5elVXMVYzRzdKNkJzWE55?=
- =?utf-8?B?Qm9UMmZDSWU3YUZFT3hwdTdVYk9xODl3ankrYlBqL1N5MTRKWEsyNklhM3hM?=
- =?utf-8?B?QTZnUnVFQU9hN1V2eHFQTTZ4Mk85c1pOTk15SGhPcnNJYll1MnhrTGtlY1Qz?=
- =?utf-8?B?Mk8wYUJTdDBic1A3RjkxNGxGNkxuS0htbFNhbThrTUt0Z0FDb0RGa2ViOVk4?=
- =?utf-8?B?cmNXVFF2bHBjb1hmL1UrTWxLV01meWxiQVBsazlLV2htNWdoRTNGbkhFY1U5?=
- =?utf-8?B?cVJTWXRVWGlUY2NaZUFoTExpcU1aZEhjSUZvU3pMd2FDTkxPbTRvZz09?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:34:05.9064 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JwN/F8xlLtN8mHtNZLxtiupqI5FXtNMc3IULj3Uqx145zzo+weW8tO8ItRda0XXNyQxlIAZCIN5Pw+LvsdQAzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9080
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANKgNGsC/2WPzW6DMBCEXwX5XEe28Q9wyntUOazX6+K0CcQG1
+ Cri3Qukt15WGml2Zr4nK5QTFdZVT5ZpSSUN902Yt4phD/cP4ilsmimhrFRS82vp6bOHzAOOfNF
+ cBDIArnbCItu+xkwxfR+J75eXLrO/Ek57zJ8j02PeqqaXjY0wYb8VdRURxmAtGOObqLzzKqILz
+ oZGmgiIIHTTBiH2HA+FOA63W5q6yrdkyShtDbbWSR+FsLXUQktoYxODUc7F1ku2b+pTmYb8c0A
+ v+pjw4lP/+XZEjmhVHWUgAHEeSjk9Zvjaq0/bYZd1XX8BP/OHHkkBAAA=
+X-Change-ID: 20261214-jshekhar-dcp-v4-0de5aa73706c
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jean-Philippe Brucker <jpb@kernel.org>,
+ Sumit Semwal <sumits@kernel.org>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ Saravana Kannan <saravanak@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+ virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=12102;
+ i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
+ bh=TkQ/lKIpylYwURY4JJKN38dOAieT5HXAukMTrCsXdOc=;
+ b=byV6fyYWG5m3KduBjXSZAzB0xzmY1JasneD3UimY9moVmqWPRFbtlMx//5gYrTqRGD+Q2vfHz
+ al+nFkUgkgpCB0e8B6Nhg9RNS4haPS91GtEU+v9dcAt5wCUMfzEE/sl
+X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
+ pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX3bjhMVCVQsoL
+ CiKdvxDI5ik0PIZyAHflt57NW+m/4EkzyAii3gGp8mfPScl1C87rNkGjRA/rG7+UYsMpFVgPQ8X
+ mekUgsaZXdiFxJi1Zx3hOSZiSpvS/nxBWpUG/DUgtgwqBubhvgZP/1AAfuiAqPNbeWUHYtLM2NO
+ gp7AMJ1HiaMC+wZ234piyozdM61rbg6HM4/3YqMlGZqKFc/O/BBmPB1qZyp1NgmSHlsvKkYEcf5
+ De4+QHHU0ZPLaQnxZpjUPbpuZNPOSsWB4qyiO3CwwS7ANGdsCGrh7c922kcbQBN8DAwwxNrqi12
+ rPvjUbkjyAPIXLGz7rJTfoqEKv/TqTLHrcy1D/UONuOQxsS50qBf2WChb/8yzdrYG8dEbq0MBSr
+ Z8jabEF5iGqeC6Go3OrGN7nOPlDykHrtRNygMmzyxlxPb7VGj8cMDi8Vgg9to8So2NuVMEMUZnQ
+ euT6hN5tbUsRImcApOA==
+X-Proofpoint-ORIG-GUID: iPbtEYHuicJxZ1sr11leZ6Gq_YFJN_5S
+X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b34a0e6 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=20KFwNOVAAAA:8
+ a=pGLkceISAAAA:8 a=SRrdq9N9AAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8
+ a=zd2uoN0lAAAA:8 a=tA7aZXjiAAAA:8 a=7CQSdrXTAAAA:8 a=hD80L64hAAAA:8
+ a=e5mUnYsNAAAA:8 a=KKAkSRfTAAAA:8 a=MkOu3c_ptsTcjno7gIIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=kIIFJ0VLUOy1gFZzwZHL:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+ a=Vxmtnl_E_bksehYqCbjh:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX4SJ0NLxnPOky
+ rsXfJp9rlHEeJrbGHCEdIG5AtcSLakgqizTmL6fgH9Pegr9uNgBMIBhiUO1mHbPxT1e5o7d0tyE
+ SPLh8HH3HLOSI0OVlfxIA7tKHFS6zxA=
+X-Proofpoint-GUID: iPbtEYHuicJxZ1sr11leZ6Gq_YFJN_5S
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300024
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,31 +177,275 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 03 Nov 2026 14:21:56 +0800, Liu Ying wrote:
-> This patch series aims to use prefetch engine in imx8-dc KMS driver.
-> 
-> One prefetch engine consists of one DPR Channel(DPRC) and one or two
-> Display Prefetch Resolve Gaskets(PRGs).  It prefetches data from
-> DDR, resolves data in tile formats if needed and outputs the result
-> data to FetchUnit(s).  When one PRG is used, a prefetch engine supports
-> processing pixel formats with one planar, e.g., RGB formats.  When two
-> are used, pixel formats with two planars are supported, e.g., NV12.
-> 
-> [...]
+On Qualcomm platforms using the Display Co-Processor (DCP), firmware owns
+and programs the display hardware. Linux cannot directly access the display
+controller, DSI controller or PHY, display clocks, or pipeline registers.
 
-Applied to misc/kernel.git (drm-misc-fixes), thanks!
+This series adds a DCP display-function driver as an MSM DRM/KMS backend.
+It discovers display capabilities through HFI over VirtIO and translates
+DRM atomic operations into firmware commands, while preserving the existing
+MSM DRM device and userspace interfaces.
 
-[03/16] drm/imx: dc-plane: Disable plane when it is invisible
-        commit: dcdf2b4908be4273457fc5f9ea67e69c239dfabd
+The series adds:
 
--- 
-Regards,
-Liu Ying
+- HFI protocol definitions, packet helpers, command and response handling,
+  capability discovery, and asynchronous display-event processing.
+- DRM planes, CRTCs, an encoder, a DSI host and bridge, and KMS integration
+  for firmware-owned display resources.
+- HFI-based DSI mode validation, display power and session management,
+  bridge configuration, and DCS transfers.
+- A DCP VirtIO function driver that carries HFI traffic over VirtIO queues
+  and handles the display function's DMA and IOMMU requirements.
+- A DCP IPCC notification driver that wakes firmware before registering
+  the VirtIO-MMIO child and coordinates notifications across suspend and
+  resume.
+- Device-tree bindings and Hawi device-tree support for the DCP display
+  function, framebuffer IOMMU context, and DSI connections.
+
+The series uses generic virtio-mmio instead of a separate
+Qualcomm-specific host-transport series. The DCP platform driver initializes
+IPCC, sends the wake notification before registering the VirtIO-MMIO child,
+and coordinates notifications across suspend and resume. The DCP function
+driver initializes HFI, discovers firmware resources, and registers the
+display backend with MSM DRM.
+
+DCP is integrated as an MSM KMS backend rather than a separate DRM device.
+Firmware reports the available display resources and owns the display
+pipeline. Linux retains standard DRM/KMS atomic, framebuffer, bridge, and
+event handling. Firmware delivers display events over HFI, so the display
+backend does not require a host-visible display IRQ.
+
+The initial implementation supports the DSI output described below.
+Split-pipe, multirect, cursor-pipe, partial-update, DisplayPort, and
+writeback support are deferred.
+
+Testing/Validation:
+ - Platform: Qualcomm Hawi MTP with an NT37801 DSC command-mode panel:
+ - Display console screen comes up after kernel boots.
+ - Panel initialization and DCS transfers complete successfully.
+ - Suspend/resume works.
+ - modetest -M msm-kms -s 36:#0 -v runs at 120 fps.
+
+Device-tree topology
+====================
+
+qcom,dcp-power (IPCC mailbox and notification IRQ)
+  └── virtio@N (virtio,mmio)
+        └── display-subsystem (virtio,device34)
+              ├── framebuffer IOMMU context
+              ├── port@N ──────────────────> downstream display endpoint
+              └── dsi@N ───────────────────> DSI peripheral
+
+The INTF graph endpoint connects directly to the downstream display
+endpoint. Firmware-internal paths, including the INTF-to-DSI connection,
+are discovered and managed by firmware rather than described in DT.
+
+Runtime architecture
+====================
+
+Linux DRM/KMS
+  └── MSM DCP KMS backend
+        ├── planes, CRTCs, encoder, and DSI bridge
+        └── HFI command and event handling
+              │
+              │ VirtIO queues
+              ▼
+        VirtIO core / DCP function driver
+              │
+              ▼
+        generic virtio-mmio device
+              │
+              ▼
+        DCP firmware
+          ├── display pipeline and resources
+          ├── DSI controller and PHY
+          └── display clocks
+
+Probe and initialization
+========================
+
+DCP IPCC driver initializes the mailbox and notification IRQ
+  │
+  ▼
+Send the wake notification and wait for its acknowledgment
+  │
+  ▼
+Register the VirtIO-MMIO child
+  │
+  ▼
+VirtIO core binds the DCP function driver
+  │
+  ▼
+Initialize HFI queues, send DEVICE_INIT, and query capabilities
+  │
+  ▼
+Register the MSM DRM/KMS backend
+
+The VPU IOMMU series provides IOVA handling required for firmware-visible
+DMA mappings:
+https://lore.kernel.org/all/20260926-vpu_iommu_iova_handling-v5-4-0322ca5dc10c@oss.qualcomm.com/
+
+Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+---
+Changes in v5:
+- Removed the DCP genpd provider. (Krzysztof)
+- Updated DCP mailbox/IRQ routing and drop interrupt-names. (Krzysztof)
+- Described iommu-ranges as a uint32-matrix in the VirtIO-MMIO binding. (Krzysztof)
+- Fix Sashiko comments
+
+Link to v4:
+https://patch.msgid.link/20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com/
+
+Link to v3:
+https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com/
+
+Link to v2:
+https://lore.kernel.org/dri-devel/20261026-jshekhar-dcp-hlos-v2-0-7cf014efdee1@oss.qualcomm.com/
+
+Link to v1:
+https://patch.msgid.link/20261015-jshekhar-drm-msm-dcp-v1-v1-0-48aad0fe4f72@oss.qualcomm.com/
+
+To: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jason Wang <jasowangio@gmail.com>
+To: Eugenio Pérez <eperezma@redhat.com>
+To: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+To: Jean-Philippe Brucker <jpb@kernel.org>
+To: Sumit Semwal <sumits@kernel.org>
+To: Christian König <christian.koenig@amd.com>
+To: Philipp Stanner <phasta@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: Saravana Kannan <saravanak@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: virtualization@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: iommu@lists.linux.dev
+
+---
+Jayant Shekhar (25):
+      virtio: Add vendor-specific device ID
+      dt-bindings: virtio: mmio: add iommu-ranges
+      dt-bindings: display: msm: Add Qualcomm DCP
+      drm/msm/dcp: Add HFI packet helpers
+      drm/msm/dcp: Add HFI device definitions
+      drm/msm/dcp: Add HFI display definitions
+      drm/msm/dcp: Add HFI panel definitions
+      drm/msm/dcp: Add HFI VirtIO transport
+      drm/msm/dcp: Handle asynchronous HFI responses
+      drm/msm/dcp: Add generic HFI display commands
+      drm/msm/dcp: Add HFI DSI and panel commands
+      drm/msm/dcp: Add DCP CRTCs
+      drm/msm/dcp: Add DCP planes
+      drm/msm/dcp: Route HFI display events
+      drm/msm/dcp: Add DCP encoder
+      drm/msm/dcp: Add DCP DSI host and panel support
+      drm/msm/dcp: Integrate the DSI bridge with KMS
+      drm/msm/dcp: Register DCP display pipeline
+      drm/msm: Export GPU component matching helper
+      drm/msm: Factor DRM private data devres registration
+      drm/msm/dcp: Add DCP IPCC power notification driver
+      drm/msm/dcp: Add DCP VirtIO driver
+      drm/msm: Support KMS backends without a display IRQ
+      drm/msm: Register the DCP backend
+      arm64: dts: qcom: hawi: Add DCP support
+
+ .../bindings/display/msm/qcom,dcp-power.yaml       |   96 ++
+ .../devicetree/bindings/display/msm/qcom,dcp.yaml  |  177 +++
+ Documentation/devicetree/bindings/virtio/mmio.yaml |    8 +
+ arch/arm64/boot/dts/qcom/hawi-mtp.dts              |  108 ++
+ arch/arm64/boot/dts/qcom/hawi.dtsi                 |   52 +
+ drivers/gpu/drm/msm/Kconfig                        |   25 +
+ drivers/gpu/drm/msm/Makefile                       |   21 +
+ drivers/gpu/drm/msm/dcp/dcp_crtc.c                 |  818 +++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_crtc.h                 |   87 ++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c              |  791 +++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h              |   62 +
+ drivers/gpu/drm/msm/dcp/dcp_drv.c                  |  216 ++++
+ drivers/gpu/drm/msm/dcp/dcp_drv.h                  |   46 +
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c           | 1042 +++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h           |   75 ++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_config.h           |   72 ++
+ drivers/gpu/drm/msm/dcp/dcp_encoder.c              |   29 +
+ drivers/gpu/drm/msm/dcp/dcp_encoder.h              |   16 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi.h                  |  264 +++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_core.c             | 1231 ++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c             |  178 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi.c              |  166 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c       |  629 ++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c          |   60 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c              |  348 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c            |   44 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi_priv.h             |   47 +
+ drivers/gpu/drm/msm/dcp/dcp_plane.c                | 1125 ++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_plane.h                |   36 +
+ drivers/gpu/drm/msm/dcp/dcp_plane_state.h          |   37 +
+ drivers/gpu/drm/msm/dcp/dcp_power.c                |  300 +++++
+ drivers/gpu/drm/msm/dcp/dcp_power.h                |   16 +
+ drivers/gpu/drm/msm/dcp/dcp_virtio.c               |  339 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_virtio.h               |   12 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h  |   78 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h |  105 ++
+ .../drm/msm/dcp/hfi/hfi_commands_display_events.h  |   90 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_panel.h   |   27 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h      |  182 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h      |   61 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h     |  464 ++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h   |  247 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h       |  287 +++++
+ .../gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h   |   79 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c           |  106 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h           |   65 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h           |   76 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_device.h    |  102 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_display.h   |  480 ++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_properties_panel.h |  198 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c         |  157 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h         |   77 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c            |   62 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h            |   56 +
+ drivers/gpu/drm/msm/msm_drv.c                      |   28 +-
+ drivers/gpu/drm/msm/msm_drv.h                      |   12 +
+ drivers/gpu/drm/msm/msm_kms.c                      |    2 +-
+ include/uapi/linux/virtio_ids.h                    |    1 +
+ 58 files changed, 11607 insertions(+), 8 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261214-jshekhar-dcp-v4-0de5aa73706c
+prerequisite-patch-id: eecfd66a55b8f2b7b2fc7d76d815facca0489d00
+
+Best regards,
+--  
+Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
