@@ -2,38 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2317606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HuYjXza2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D4A606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:09 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9072310EAA6;
-	Sat,  2 Jan 2027 10:48:22 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDE1710E049
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 14:56:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
- MIME-Version; bh=pGOF8EZLIlJZn3MT3mkLYjjvdGV72g0tx2V7o2ohI5c=;
- b=HuYjXza22WpFisdRTUWTsYFJPRrE8yKRhGQnEsqDYHi9YycBRx3tXCjf2YYRnG
- 87OiRDOJviDrSjiz+kEh5xQFNwQXlOjHDjJ9T+YRhYTUuHuAKdwVbfPx8fTkiPkD
- DbUqupna34UYqzCjQpwymeb6QVEy2N2IyQ7qVrNrFB+44=
-From: Hao Liu <15515732093@163.com>
-To: jeff.hugo@oss.qualcomm.com, carl.vanderlip@oss.qualcomm.com
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-Subject: [PATCH v3] accel/qaic: bound attach-slice entry processing
-Date: Thu, 31 Dec 2026 14:56:05 +0000
-Message-ID: <bd80e7737647444c9dec5bbfb4636b0f.v3.15515732093@163.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EB2310EAB1;
+	Sat,  2 Jan 2027 10:50:08 +0000 (UTC)
+X-Greylist: delayed 83083 seconds by postgrey-1.36 at gabe;
+ Wed, 30 Dec 2026 11:12:33 UTC
+Received: from fraori-sdnproxy-3.icoremail.net
+ (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 4C99410E5B9;
+ Wed, 30 Dec 2026 11:12:32 +0000 (UTC)
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+ by ud-1 (Coremail) with UTF8SMTPA id MgGowEBmyG0L5zRr98ICAA--.5328S2;
+ Wed, 30 Dec 2026 19:12:28 +0800 (CST)
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+To: alexander.deucher@amd.com,
+	Christian Koenig <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ cesun102@amd.com, hawking.zhang@amd.com, contact@extraqube.com
+Subject: Re: [PATCH] drm/amdgpu: Accept the BACO reset method at device
+ initialization
+Date: Wed, 30 Dec 2026 19:12:05 +0800
+Message-Id: <20261230111205.2199059-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230-baco-v1-1-9ba232608c89@ncti-gba.cn>
+References: <20261230-baco-v1-1-9ba232608c89@ncti-gba.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: QCgvCgDHM6MGbTZrkhoCPA--.1681S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF1UZryrZw1fCryUWFW8Xrb_yoW3ur45pF
- WrAas0qr45trWIgrWjq39rA3WYkwn293y8Kry8G3sayw1YywnYga4YyFyYkF1rJ34kCF13
- tFnFq3WY9r4UAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6wZxUUUUU=
-X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbDAQrFvWs2bQrfTgAA3Y
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: MgGowEBmyG0L5zRr98ICAA--.5328S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrCFy5ZF1fZw4ktw45XF47urg_yoWxXrcEkr
+ W5Ga4UXwn8XF1Sg342yr12qrsrJFZrCryfZw18WF13K3yxKw1IvF97J39avryxKr45Z3yU
+ GF4Yg34a9w109jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+ 9fnUUIcSsGvfJTRUUUbxkYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+ 6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+ 8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
+ cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
+ 80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+ zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
+ 8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1DMxkI
+ ecxEwVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+ 02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_
+ Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+ CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+ 6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+ pT5tUUUUU==
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwATAms0s+wEzAACsY
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -46,289 +62,27 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
- drivers/accel/qaic/qaic_data.c |  155 ++++++++++++++++++++++++----------------
- 1 file changed, 92 insertions(+), 63 deletions(-)
+Hi Alex and Christian,
 
-v3: Narrow the patch to attach-slice bounds after Sashiko review. Share
-SG range traversal between precheck and cloning, add overflow-safe range
-validation and capacity early-stop, and document the 4096-entry budget as
-an intentional per-ioctl processing limit rather than a hardware bound.
-The clone change is limited to using the shared locator and skipping
-zero-length SG entries while copying the selected range.
-v2 to v3: The SG locator skips zero-length SG entries consistently in
-precheck and cloning, with capacity early-stop at remaining DBC entries.
+> The ASIC reset hooks do not select it from reset_method.
 
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index 9ae0a82..f3aadef 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -53,6 +53,7 @@
- 		})
- #define NUM_EVENTS	128
- #define NUM_DELAYS	10
-+#define QAIC_MAX_ATTACH_SLICE_ENTRIES	4096
- #define fifo_at(base, offset) ((base) + (offset) * get_dbc_req_elem_size())
- 
- static unsigned int wait_exec_default_timeout_ms = 5000; /* 5 sec default */
-@@ -171,48 +172,71 @@ static void free_slice(struct kref *kref)
- 	kfree(slice);
- }
- 
--static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_table **sgt_out,
--					struct sg_table *sgt_in, u64 size, u64 offset)
-+struct qaic_sg_range {
-+	struct scatterlist *first;
-+	struct scatterlist *last;
-+	unsigned int first_offset;
-+	unsigned int last_offset;
-+	unsigned int nents;
-+};
-+
-+/* Locate the non-empty SG entries covering the half-open range [offset, end). */
-+static int qaic_walk_sg_range(struct sg_table *sgt_in, u64 size, u64 offset,
-+			      unsigned int limit, struct qaic_sg_range *range)
- {
--	struct scatterlist *sg, *sgn, *sgf, *sgl;
--	unsigned int len, nents, offf, offl;
--	struct sg_table *sgt;
-+	struct scatterlist *sg;
-+	u64 end;
-+	size_t next_len;
- 	size_t total_len;
--	int ret, j;
--
--	/* find out number of relevant nents needed for this mem */
--	total_len = 0;
--	sgf = NULL;
--	sgl = NULL;
--	nents = 0;
--	offf = 0;
--	offl = 0;
-+	unsigned int len;
-+	int j;
- 
- 	size = size ? size : PAGE_SIZE;
-+	if (check_add_overflow(offset, size, &end) || end > SIZE_MAX)
-+		return -EINVAL;
-+
-+	memset(range, 0, sizeof(*range));
-+	total_len = 0;
- 	for_each_sgtable_dma_sg(sgt_in, sg, j) {
- 		len = sg_dma_len(sg);
--
- 		if (!len)
- 			continue;
--		if (offset >= total_len && offset < total_len + len) {
--			sgf = sg;
--			offf = offset - total_len;
-+		if (check_add_overflow(total_len, (size_t)len, &next_len))
-+			return -EINVAL;
-+		if (!range->first && offset >= total_len && offset < next_len) {
-+			range->first = sg;
-+			range->first_offset = offset - total_len;
- 		}
--		if (sgf)
--			nents++;
--		if (offset + size >= total_len &&
--		    offset + size <= total_len + len) {
--			sgl = sg;
--			offl = offset + size - total_len;
-+		if (range->first && end > total_len && end <= next_len) {
-+			range->last = sg;
-+			range->last_offset = end - total_len;
-+			range->nents++;
-+			if (range->nents > limit)
-+				return -ENOSPC;
- 			break;
- 		}
--		total_len += len;
-+		if (range->first)
-+			range->nents++;
-+		if (range->first && range->nents > limit)
-+			return -ENOSPC;
-+		total_len = next_len;
- 	}
- 
--	if (!sgf || !sgl) {
--		ret = -EINVAL;
-+	return range->first && range->last ? 0 : -EINVAL;
-+}
-+
-+static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_table **sgt_out,
-+					struct sg_table *sgt_in, u64 size, u64 offset)
-+{
-+	struct scatterlist *sg, *sgn;
-+	struct qaic_sg_range range;
-+	struct sg_table *sgt;
-+	unsigned int offf;
-+	int ret, j;
-+
-+	ret = qaic_walk_sg_range(sgt_in, size, offset, UINT_MAX, &range);
-+	if (ret)
- 		goto out;
--	}
- 
- 	sgt = kzalloc_obj(*sgt);
- 	if (!sgt) {
-@@ -220,24 +244,27 @@ static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_tabl
- 		goto out;
- 	}
- 
--	ret = sg_alloc_table(sgt, nents, GFP_KERNEL);
-+	ret = sg_alloc_table(sgt, range.nents, GFP_KERNEL);
- 	if (ret)
- 		goto free_sgt;
- 
- 	/* copy relevant sg node and fix page and length */
--	sgn = sgf;
-+	sgn = range.first;
- 	for_each_sgtable_dma_sg(sgt, sg, j) {
-+		while (!sg_dma_len(sgn))
-+			sgn = sg_next(sgn);
- 		memcpy(sg, sgn, sizeof(*sg));
--		if (sgn == sgf) {
-+		if (sgn == range.first) {
-+			offf = range.first_offset;
- 			sg_dma_address(sg) += offf;
- 			sg_dma_len(sg) -= offf;
- 			sg_set_page(sg, sg_page(sgn), sg_dma_len(sg), offf);
- 		} else {
- 			offf = 0;
- 		}
--		if (sgn == sgl) {
--			sg_dma_len(sg) = offl - offf;
--			sg_set_page(sg, sg_page(sgn), offl - offf, offf);
-+		if (sgn == range.last) {
-+			sg_dma_len(sg) = range.last_offset - offf;
-+			sg_set_page(sg, sg_page(sgn), range.last_offset - offf, offf);
- 			sg_mark_end(sg);
- 			break;
- 		}
-@@ -972,22 +999,37 @@ static int qaic_attach_slicing_bo(struct qaic_device *qdev, struct qaic_bo *bo,
- 				  struct qaic_attach_slice_hdr *hdr,
- 				  struct qaic_attach_slice_entry *slice_ent)
- {
-+	struct qaic_sg_range range;
- 	int ret, i;
- 
- 	for (i = 0; i < hdr->count; i++) {
--		ret = qaic_map_one_slice(qdev, bo, &slice_ent[i]);
--		if (ret) {
--			qaic_free_slices_bo(bo);
--			return ret;
-+		if (bo->total_slice_nents > bo->dbc->nelem) {
-+			ret = -ENOSPC;
-+			goto free_slices;
- 		}
-+
-+		ret = qaic_walk_sg_range(bo->sgt, slice_ent[i].size,
-+					 slice_ent[i].offset,
-+					 bo->dbc->nelem - bo->total_slice_nents,
-+					 &range);
-+		if (ret)
-+			goto free_slices;
-+
-+		ret = qaic_map_one_slice(qdev, bo, &slice_ent[i]);
-+		if (ret)
-+			goto free_slices;
- 	}
- 
- 	if (bo->total_slice_nents > bo->dbc->nelem) {
--		qaic_free_slices_bo(bo);
--		return -ENOSPC;
-+		ret = -ENOSPC;
-+		goto free_slices;
- 	}
- 
- 	return 0;
-+
-+free_slices:
-+	qaic_free_slices_bo(bo);
-+	return ret;
- }
- 
- int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv)
-@@ -998,18 +1040,11 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 	struct dma_bridge_chan	*dbc;
- 	struct drm_gem_object *obj;
- 	struct qaic_device *qdev;
--	unsigned long arg_size;
- 	struct qaic_user *usr;
--	u8 __user *user_data;
- 	struct qaic_bo *bo;
- 	int ret;
- 
--	if (args->hdr.count == 0)
--		return -EINVAL;
--
--	if (check_mul_overflow((unsigned long)args->hdr.count,
--			       (unsigned long)sizeof(*slice_ent),
--			       &arg_size))
-+	if (args->hdr.count == 0 || args->hdr.count > QAIC_MAX_ATTACH_SLICE_ENTRIES)
- 		return -EINVAL;
- 
- 	if (!(args->hdr.dir == DMA_TO_DEVICE || args->hdr.dir == DMA_FROM_DEVICE))
-@@ -1018,6 +1053,11 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 	if (args->data == 0)
- 		return -EINVAL;
- 
-+	slice_ent = vmemdup_array_user(u64_to_user_ptr(args->data), args->hdr.count,
-+				       sizeof(*slice_ent));
-+	if (IS_ERR(slice_ent))
-+		return PTR_ERR(slice_ent);
-+
- 	usr = file_priv->driver_priv;
- 	usr_rcu_id = srcu_read_lock(&usr->qddev_lock);
- 	if (!usr->qddev) {
-@@ -1037,18 +1077,10 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 		goto unlock_dev_srcu;
- 	}
- 
--	user_data = u64_to_user_ptr(args->data);
--
--	slice_ent = memdup_user(user_data, arg_size);
--	if (IS_ERR(slice_ent)) {
--		ret = PTR_ERR(slice_ent);
--		goto unlock_dev_srcu;
--	}
--
- 	obj = drm_gem_object_lookup(file_priv, args->hdr.handle);
- 	if (!obj) {
- 		ret = -ENOENT;
--		goto free_slice_ent;
-+		goto unlock_dev_srcu;
- 	}
- 
- 	ret = qaic_validate_req(qdev, slice_ent, args->hdr.count, obj->size);
-@@ -1092,11 +1124,8 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
- 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
- 	mutex_unlock(&bo->lock);
--	kfree(slice_ent);
--	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
--	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
--
--	return 0;
-+	ret = 0;
-+	goto free_slice_ent;
- 
- unprepare_bo:
- 	qaic_unprepare_bo(qdev, bo);
-@@ -1107,7 +1136,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- put_bo:
- 	drm_gem_object_put(obj);
- free_slice_ent:
--	kfree(slice_ent);
-+	kvfree(slice_ent);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
+I missed the direct return of amdgpu_reset_method in
+soc_v1_0_asic_reset_method(). With v1, 4 can still be interpreted as
+AMD_RESET_METHOD_LINK, even though it was documented as BACO.
+
+Please hold off on applying v1. For v2, I propose keeping 4 as the
+documented BACO value and accepting 5 as an alias, since the reporter
+already uses 5 via sysfs. I'd normalize both at the module parameter
+boundary so the internal LINK value stays out of the user interface.
+
+Would you prefer to keep that alias or support only 4 for BACO?
+
+Thanks,
+zengwenzheng
 
