@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBBC3606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4A3606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eomaTJxv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnxP6ABa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A8C910E6E6;
-	Wed, 30 Dec 2026 17:58:23 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C34B610E7C4
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 17:58:16 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bdb10988eeso57516135e9.1
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 56A8310E7CE;
+	Wed, 30 Dec 2026 17:58:24 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E78610E555
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 17:58:15 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bdbc3dd062so51760185e9.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798653495; x=1799258295; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798653494; x=1799258294; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2zAVSVOlbR8wuUS8mA8/mYW1ts/1U9QMo1+71bDvoXw=;
- b=eomaTJxveHcTXn0aNGdyHwnYPyJ19LJwGm80VDYglQnTR1ZCaf+n5q48N06OngX3B2
- ueXOtajEMreOkZqxyMfusONqwM6xoEpjYRikOtF3UUPM7QtrrNA5Bs7KgTJMhsPHiKjx
- CkzkNptbpgWZy0gu8sRl25G/CkmYPddVtoWEFkWUoPJ/iliJQt3nlGM8dO9rmLRDxYDo
- Q3ynzsMuxDp2DijU8M95cICI3p3s7rLYPO49nEf+IBstaQQYfcIU5rUUu9l9vHV/m83U
- UQ72Oi/ZL5WFwmRD+KKguhFx15yOevFFJavWHelKg4r+ehfU/QSwC0/6XK44wzasix3G
- kn9w==
+ bh=4c9n+iKlgp9TVNUL68tr3tMNfoBxlNfLnf/rpRn/tDo=;
+ b=jnxP6ABaify0Iaj91uaDSFOWr2tu+glaI0JUseT92FGeOU6ulKSBPLmrrkbSLcLhxg
+ kVPJBsy3q+EpfqyiLzC3N58maVa7x96Zxe9lhkMVTYOdN/07bWegfyU9C7Uk7AaXTo9o
+ 7CmirTuFVuLNMsuZ99DdLofekgtBChqT1eDfqIZL5nhzbQrdxhdlvasz9V8VF7Gfo7Xd
+ iTa+Pmu+pANrQNJ22s94CE9W+SUMEGgTRlIBZkDoEF0PqSd6OuRw8cWUCTaaQydt7EAm
+ vj77ePYNdjczm7G77h+uD9aztOsAY7K5uBnZjVpNlgLi2VCUizActszpaQ2imRg2sWrP
+ Fhig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798653495; x=1799258295;
+ d=1e100.net; s=20260707; t=1798653494; x=1799258294;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=2zAVSVOlbR8wuUS8mA8/mYW1ts/1U9QMo1+71bDvoXw=;
- b=aZn0uE4GNnv28EPvADGXiP4EuUdvh00VRiw621UCW0COERYdcP18T1a0xvXljW2Hwe
- c70CB2x5O2qSEMKUDu/JToPQJdUrUomm1N1wq8mKVWLDGfm8s4Z5cMlsRcCxbru9yi5+
- upxOUayrzaYINO9lGd8b+BYMMP0Qe9W4d8iRanvBVIfWQYs0zKkZdw2bgZfhKipHn7gl
- Zim8hLn1zX2YN0C0h3vKd3VJm0THbNnV3EXCUrqapVTuMnQCvYieNAfvq49JMpn3qY6Z
- z3OveCSvO5OY4y+8lILTUujBqmO79SiuioaIcckxsq/rlLVNYS29ZwYwvhOCP/25CXsP
- xGvQ==
+ bh=4c9n+iKlgp9TVNUL68tr3tMNfoBxlNfLnf/rpRn/tDo=;
+ b=xVqBYdaEP8WLVg0f1mVBoW2rsnnuns+vG57EXTpIk3OTw9MtUWwvkxaGSdK2zdB6Xi
+ 6d+eNegeIyZ/+SRIDnXShaEieYUtkykwM15m83liQ2h6DwisxtsvtRfPN5dpkXteAP/h
+ BEgsCyzVq3Y9Y1nzzs6+a0UljlxmoHEHAWwCpV/OmYDtWSTNW32/x7KvNjyQzBswgaQa
+ jzeeOHDtUxCvYZWcBtIISX6PCteGONvNaRjz5dWvwi3NwmOoWsnTCpPhPGy+UTnUMN37
+ UKgOOBpj4BzFbnDF5x7ff0Wvb7z6LZK3V4p4zc7xQ1FcMKDcGqbGB831bWf5k1Roi/L3
+ AC5Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFKooF9EGsZjqxiWVH4rDVkAVVIANl2N9Na+9MzyMFA4rzjdRJCHJTZ3gkq41lL8MzXUzVewY2KWCQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEFMJUWGL8dINZceTtjF5A/mzSAgSLdPnv5x/79XfkTQ2M2uFPF
- wXU5OI4l8OXwiOW3d4TVsesORQbNVg5s+GMvx5PmNYmaipksKOyx62k5
-X-Gm-Gg: AZFdTZewM3gnavhSwL/n4Dxvz7kd7kWkjerQ2B5HHD+7RQyHWtMx5s6MUN0AGW7f4v9
- XLe17A/060DAPqAQx2ZJ8wuy4UOgTFm5/2FXulvxAYgNYupf/Uw5aHq19zeZNIyxG1f1iVrCCsN
- YYR5dPc95Zzlmc81RH23UfhwfNuNITBxqgab2S4v1uqmEtLpGR5ZX/vlR+CwiIcUIrswQU1QXXT
- b/LUWjeMsyq6n/xPVpUGQuzRCvvypPmJvH121mM7Dl1Zg1OA7jIQSRrRk52OQV+lUIIgCp3yTtY
- VRbQeGOOEHfPMwPlUjntxKONTEKmVNzGWyUzptXh9tAgFNNz6NH9fvMRVN0KVaDL4WjtjR40t+C
- WtjqfAdxfIFY6VE+dYQbRLdHkUZ8bPoTtr7dj9gSAZ00PbGkJaTfatjI6eo0ssJVEupzXiN5h0s
- b9NxMqXrni3TLhwvgYYmwJB7mOBe1TjqVWqF9jS8tZ/7uyJfyjAb9Wdz0NJ72biqm3bYt0tqRiu
- d9aNbLELs3OOZ7nNUsh9pVEYDKCXBYei2iI7vLPf29zz3DTnIo3AM4CmgYpmgZMkXoibHRFZlOU
- 0pdpWLaQHqNh7Y4XvLnLltchy1T38aiWTV4J1UrdcKBmBZNlTFA0TPxdq3a2XkUAd8A0lDbtkCp
- U1+okNoNgtWypfCRxVlxUSUQTNYe09gzIWg==
-X-Received: by 2002:a05:600c:4f49:b0:4bd:d20f:797c with SMTP id
- 5b1f17b1804b1-4bdd20f7be9mr392720635e9.3.1798653495078; 
- Wed, 30 Dec 2026 09:58:15 -0800 (PST)
+ AL+hErE6mfbNS7wS+qpsa2OiCXZJizINDZgCaekl7iNNx2vbpGzRFtryr9a1D3i31Axo4NGb+ImKHySbS10=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFcFUM3Fyjrnz+NnGKgPDjYf3Q2sUAkc86osgsg1mSckdEMHis+
+ ukzcZour8+HtSOto6BKXHFBKwranas820WEx8IHNQhgVsTaZWGPreGtH
+X-Gm-Gg: AZFdTZd8LT5WzmOoIH9xn6X1QzifVNOpkOnAddM8RG0VKgblbLhBaAm+CKVn50Vs7vV
+ 1pSU3iVUCdov6RJ/b8FjE5rqqjanfFicJjcD+ebbWJVgt5xIJD7Sd1w1pYD9549W2YcsIx4xmhs
+ LQAa2graDm330jiqc179EdjeqCDIDi/CI8nmB6b4MrUMvfrtFUEAleDI79WrmunFgz5EFtBZuEE
+ e20v+WkgUQWbB5sLnndGDv6rOTjLFQzPcDrrMkwhBQFiTpiAiVWEs3THYFP8Ncjtn4bSu66hvO6
+ QGgO3efs25pkZznQniUik1bfnmOCTWmkm06v19b1pqbit7HpejjmxF7dPuNgrRrt2oVwCxM6LSE
+ fjXPiweLHOSeAab81gt7gzNj3UCodRyj1uJqPK03q7K45yx4ggSKM8lgMvNDWc6GOlBR3DyC6bE
+ SJZGy555qaR83nRsbbizR/Jp4Ya4r0F0BqlMtYXlC/rJkI3Yw09baPXphasIjv/liOxEx0Ys08v
+ XtIsxIF8q6jCe1sy45eYwffMqM5yC81QuQUuBJhxscWoJS/QRbIG81646lxaiVf9jeTlANrrBhq
+ 47UJa18MfgXn9snCkC3uMqPZC4EVp74o5IgmYh8bHV2ZJpfKV9d//7fqJnGUV4lBVfSMB4oi0mG
+ owR4MutDXkmCxMIiwIc/tQouO8k8RRDxW3g==
+X-Received: by 2002:a05:600c:c107:b0:4bd:ceae:96c1 with SMTP id
+ 5b1f17b1804b1-4bdcf85bcfamr340277765e9.3.1798653493670; 
+ Wed, 30 Dec 2026 09:58:13 -0800 (PST)
 Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
  [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm500428795e9.0.2026.12.30.09.58.14
+ 5b1f17b1804b1-4bf2a0125d5sm500428795e9.0.2026.12.30.09.58.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 09:58:14 -0800 (PST)
+ Wed, 30 Dec 2026 09:58:13 -0800 (PST)
 From: Gyula Sebok <gyula.sbk@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
@@ -71,10 +71,9 @@ Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Vitaly Prosyak <vitaly.prosyak@amd.com>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Subject: [PATCH v3 2/3] drm/amdgpu: compare the userptr pages with the BO
- locked
-Date: Wed, 30 Dec 2026 18:57:37 +0100
-Message-ID: <20261230175738.261074-3-gyula.sbk@gmail.com>
+Subject: [PATCH v3 1/3] drm/amdgpu: keep the hmm ranges in the CS parser
+Date: Wed, 30 Dec 2026 18:57:36 +0100
+Message-ID: <20261230175738.261074-2-gyula.sbk@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230175738.261074-1-gyula.sbk@gmail.com>
 References: <20261230175738.261074-1-gyula.sbk@gmail.com>
@@ -100,116 +99,297 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We compare the userptr pages with ttm->pages before the BO is locked, so
-another submission can still change ttm->pages after the comparison. We
-then don't update ttm->pages and the job runs with stale pages.
+The hmm range of each userptr BO is stored in the bo list. When two
+threads submit with the same list they overwrite and free each other's
+range, and we end up with a use-after-free or a NULL pointer dereference.
 
-Compare the pages after the BO is locked. Our hmm range can be outdated by
-then, so check the ranges first or we would put the old pages back into
-ttm->pages.
+  BUG: KASAN: slab-use-after-free in hmm_vma_walk_pmd
+   hmm_range_fault_locked
+   amdgpu_hmm_range_get_pages
+   amdgpu_ttm_tt_get_user_pages
+   amdgpu_cs_ioctl
+   drm_ioctl_kernel
 
-Suggested-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: 899fbde14646 ("drm/amdgpu: replace get_user_pages with HMM mirror helpers")
+  Freed by:
+   kfree
+   amdgpu_hmm_range_free
+   amdgpu_cs_ioctl
+
+Fixes: a300c90f0090 ("drm/amdgpu: Remove the bo list mutex")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
 
 Notes:
-    v3: check the ranges before comparing the pages, v2 could put old pages
-    back into ttm->pages. Sashiko found this and the wrong Fixes tag, the
-    comparison without the lock came in with 899fbde14646.
-    v2: new patch, Tvrtko pointed out this race in the v1 thread.
+    v3: no changes.
+    v2: keep the ranges in the parser instead of bringing back the mutex.
+    user_invalidated stays in the bo list here, 2/3 removes it.
     
-    The test results are in the cover letter.
+    Tested together with the other two, the results are in the cover letter.
+    I also ran the -EFAULT and -EAGAIN paths with two threads on one bo list.
 
  drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h |  1 -
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 37 +++++++++++++++------
- 2 files changed, 26 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 83 +++++++++------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h      |  4 +
+ 3 files changed, 41 insertions(+), 47 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
-index dcb2510742a0..4390a9d600db 100644
+index bde912150824..dcb2510742a0 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
 @@ -38,7 +38,6 @@ struct amdgpu_bo_list_entry {
  	struct amdgpu_bo		*bo;
  	struct amdgpu_bo_va		*bo_va;
  	uint32_t			priority;
--	bool				user_invalidated;
+-	struct amdgpu_hmm_range		*range;
+ 	bool				user_invalidated;
  };
  
- struct amdgpu_bo_list {
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index cc32f32b31e9..fd59c326c5b3 100644
+index 71e2b83faa12..cc32f32b31e9 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -921,7 +921,6 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+@@ -890,7 +890,7 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 	struct amdgpu_vm *vm = &fpriv->vm;
+ 	struct amdgpu_bo_list_entry *e;
+ 	struct drm_gem_object *obj;
+-	unsigned int i;
++	unsigned int i, j;
+ 	int r;
+ 
+ 	/* p->bo_list could already be assigned if AMDGPU_CHUNK_ID_BO_HANDLES is present */
+@@ -911,27 +911,32 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 	else
+ 		list = p->bo_list;
+ 
++	p->ranges = kvmalloc_objs(*p->ranges,
++				  list->num_entries - list->first_userptr);
++	if (!p->ranges)
++		return -ENOMEM;
++
+ 	/* Get userptr backing pages. If pages are updated after registered
+ 	 * in amdgpu_gem_userptr_ioctl(), amdgpu_cs_list_validate() will do
  	 * amdgpu_ttm_backend_bind() to flush and invalidate new pages
  	 */
  	amdgpu_bo_list_for_each_userptr_entry(e, list) {
--		bool userpage_invalidated = false;
- 		struct amdgpu_hmm_range *range;
+ 		bool userpage_invalidated = false;
++		struct amdgpu_hmm_range *range;
  		struct amdgpu_bo *bo = e->bo;
  
-@@ -933,15 +932,6 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
- 		r = amdgpu_ttm_tt_get_user_pages(bo, range);
- 		if (r)
- 			return r;
--
--		for (i = 0; i < bo->tbo.ttm->num_pages; i++) {
--			if (bo->tbo.ttm->pages[i] !=
--			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
--				userpage_invalidated = true;
--				break;
--			}
+-		e->range = amdgpu_hmm_range_alloc(NULL);
+-		if (unlikely(!e->range)) {
+-			r = -ENOMEM;
+-			goto out_free_user_pages;
 -		}
--		e->user_invalidated = userpage_invalidated;
- 	}
++		range = amdgpu_hmm_range_alloc(NULL);
++		if (unlikely(!range))
++			return -ENOMEM;
++		p->ranges[p->num_ranges++] = range;
  
- 	drm_exec_until_all_locked(&p->exec) {
-@@ -969,17 +959,42 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+-		r = amdgpu_ttm_tt_get_user_pages(bo, e->range);
++		r = amdgpu_ttm_tt_get_user_pages(bo, range);
+ 		if (r)
+-			goto out_free_user_pages;
++			return r;
+ 
+ 		for (i = 0; i < bo->tbo.ttm->num_pages; i++) {
+ 			if (bo->tbo.ttm->pages[i] !=
+-				hmm_pfn_to_page(e->range->hmm_range.hmm_pfns[i])) {
++			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
+ 				userpage_invalidated = true;
+ 				break;
+ 			}
+@@ -943,14 +948,14 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		r = amdgpu_vm_lock_pd(&fpriv->vm, &p->exec, 1 + p->gang_size);
+ 		drm_exec_retry_on_contention(&p->exec);
+ 		if (unlikely(r))
+-			goto out_free_user_pages;
++			return r;
+ 
+ 		amdgpu_bo_list_for_each_entry(e, list) {
+ 			r = drm_exec_prepare_obj(&p->exec, &e->bo->tbo.base,
+ 						 TTM_NUM_MOVE_FENCES + p->gang_size);
+ 			drm_exec_retry_on_contention(&p->exec);
+ 			if (unlikely(r))
+-				goto out_free_user_pages;
++				return r;
+ 
+ 			e->bo_va = amdgpu_vm_bo_find(vm, e->bo);
+ 		}
+@@ -960,18 +965,18 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 						 TTM_NUM_MOVE_FENCES + p->gang_size);
+ 			drm_exec_retry_on_contention(&p->exec);
+ 			if (unlikely(r))
+-				goto out_free_user_pages;
++				return r;
  		}
  	}
  
-+	/* Another submission could have updated ttm->pages before we locked the
-+	 * BO. Check all the ranges before changing anything, otherwise we could
-+	 * replace the new pages with stale ones.
-+	 */
-+	if (p->num_ranges) {
-+		r = 0;
-+		mutex_lock(&p->adev->notifier_lock);
-+		for (i = 0; i < p->num_ranges; ++i)
-+			r |= !amdgpu_hmm_range_valid(p->ranges[i]);
-+		mutex_unlock(&p->adev->notifier_lock);
-+		if (r)
-+			return -EAGAIN;
-+	}
-+
- 	j = 0;
++	j = 0;
  	amdgpu_bo_list_for_each_userptr_entry(e, list) {
- 		struct amdgpu_hmm_range *range = p->ranges[j++];
-+		bool userpage_invalidated = false;
-+		struct amdgpu_bo *bo = e->bo;
++		struct amdgpu_hmm_range *range = p->ranges[j++];
  		struct mm_struct *usermm;
  
  		usermm = amdgpu_ttm_tt_get_usermm(e->bo->tbo.ttm);
- 		if (usermm && usermm != current->mm)
- 			return -EPERM;
+-		if (usermm && usermm != current->mm) {
+-			r = -EPERM;
+-			goto out_free_user_pages;
+-		}
++		if (usermm && usermm != current->mm)
++			return -EPERM;
  
-+		/* ttm->pages is only stable while the BO is locked */
-+		for (i = 0; i < bo->tbo.ttm->num_pages; i++) {
-+			if (bo->tbo.ttm->pages[i] !=
-+			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
-+				userpage_invalidated = true;
-+				break;
-+			}
-+		}
-+
  		if (amdgpu_ttm_tt_is_userptr(e->bo->tbo.ttm) &&
--		    e->user_invalidated) {
-+		    userpage_invalidated) {
- 			amdgpu_bo_placement_from_domain(e->bo,
- 							AMDGPU_GEM_DOMAIN_CPU);
+ 		    e->user_invalidated) {
+@@ -980,10 +985,9 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
  			r = ttm_bo_validate(&e->bo->tbo, &e->bo->placement,
+ 					    &ctx);
+ 			if (r)
+-				goto out_free_user_pages;
++				return r;
+ 
+-			amdgpu_ttm_tt_set_user_pages(e->bo->tbo.ttm,
+-						     e->range);
++			amdgpu_ttm_tt_set_user_pages(e->bo->tbo.ttm, range);
+ 		}
+ 	}
+ 
+@@ -996,19 +1000,19 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 			       amdgpu_cs_bo_validate, p);
+ 	if (r) {
+ 		drm_err(adev_to_drm(p->adev), "amdgpu_vm_validate() failed.\n");
+-		goto out_free_user_pages;
++		return r;
+ 	}
+ 
+ 	drm_exec_for_each_locked_object(&p->exec, obj) {
+ 		r = amdgpu_cs_bo_validate(p, gem_to_amdgpu_bo(obj));
+ 		if (unlikely(r))
+-			goto out_free_user_pages;
++			return r;
+ 	}
+ 
+ 	if (p->uf_bo) {
+ 		r = amdgpu_ttm_alloc_gart(&p->uf_bo->tbo);
+ 		if (unlikely(r))
+-			goto out_free_user_pages;
++			return r;
+ 
+ 		p->gang_leader->uf_addr += amdgpu_bo_gpu_offset(p->uf_bo);
+ 	}
+@@ -1020,13 +1024,6 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		amdgpu_job_set_resources(p->jobs[i], list->gds_obj,
+ 					 list->gws_obj, list->oa_obj);
+ 	return 0;
+-
+-out_free_user_pages:
+-	amdgpu_bo_list_for_each_userptr_entry(e, list) {
+-		amdgpu_hmm_range_free(e->range);
+-		e->range = NULL;
+-	}
+-	return r;
+ }
+ 
+ static void trace_amdgpu_cs_ibs(struct amdgpu_cs_parser *p)
+@@ -1313,7 +1310,6 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
+ 	struct amdgpu_fpriv *fpriv = p->filp->driver_priv;
+ 	struct amdgpu_job *leader = p->gang_leader;
+ 	struct amdgpu_vm *vm = &fpriv->vm;
+-	struct amdgpu_bo_list_entry *e;
+ 	struct drm_gem_object *gobj;
+ 	unsigned int i;
+ 	uint64_t seq;
+@@ -1350,11 +1346,8 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
+ 	 * -EAGAIN, drmIoctl in libdrm will restart the amdgpu_cs_ioctl.
+ 	 */
+ 	r = 0;
+-	amdgpu_bo_list_for_each_userptr_entry(e, p->bo_list) {
+-		r |= !amdgpu_hmm_range_valid(e->range);
+-		amdgpu_hmm_range_free(e->range);
+-		e->range = NULL;
+-	}
++	for (i = 0; i < p->num_ranges; ++i)
++		r |= !amdgpu_hmm_range_valid(p->ranges[i]);
+ 
+ 	if (r || !list_empty(&vm->individual.needs_update)) {
+ 		r = -EAGAIN;
+@@ -1428,6 +1421,11 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
+ 
+ 	if (parser->ctx)
+ 		amdgpu_ctx_put(parser->ctx);
++
++	for (i = 0; i < parser->num_ranges; ++i)
++		amdgpu_hmm_range_free(parser->ranges[i]);
++	kvfree(parser->ranges);
++
+ 	if (parser->bo_list) {
+ 		if (adev->debug_vm) {
+ 			/* Invalidate all BOs to test for userspace bugs */
+@@ -1457,7 +1455,6 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
+ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ {
+ 	struct amdgpu_device *adev = drm_to_adev(dev);
+-	struct amdgpu_bo_list_entry *e;
+ 	struct amdgpu_cs_parser parser;
+ 	int r;
+ 
+@@ -1498,31 +1495,25 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 
+ 	r = amdgpu_cs_patch_jobs(&parser);
+ 	if (r)
+-		goto error_free_user_pages;
++		goto error_fini;
+ 
+ 	r = amdgpu_cs_vm_handling(&parser);
+ 	if (r)
+-		goto error_free_user_pages;
++		goto error_fini;
+ 
+ 	r = amdgpu_cs_sync_rings(&parser);
+ 	if (r)
+-		goto error_free_user_pages;
++		goto error_fini;
+ 
+ 	trace_amdgpu_cs_ibs(&parser);
+ 
+ 	r = amdgpu_cs_submit(&parser, data);
+ 	if (r)
+-		goto error_free_user_pages;
++		goto error_fini;
+ 
+ 	amdgpu_cs_parser_fini(&parser);
+ 	return 0;
+ 
+-error_free_user_pages:
+-	/* amdgpu_cs_submit() only drops the ranges once it got that far. */
+-	amdgpu_bo_list_for_each_userptr_entry(e, parser.bo_list) {
+-		amdgpu_hmm_range_free(e->range);
+-		e->range = NULL;
+-	}
+ error_fini:
+ 	amdgpu_cs_parser_fini(&parser);
+ 	return r;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h
+index 39c33ad100cb..973552564006 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h
+@@ -33,6 +33,7 @@
+ #define AMDGPU_CS_GANG_SIZE	4
+ 
+ struct amdgpu_bo_va_mapping;
++struct amdgpu_hmm_range;
+ 
+ struct amdgpu_cs_chunk {
+ 	uint32_t		chunk_id;
+@@ -65,6 +66,9 @@ struct amdgpu_cs_parser {
+ 	/* buffer objects */
+ 	struct drm_exec			exec;
+ 	struct amdgpu_bo_list		*bo_list;
++	/* one for each userptr BO in bo_list, in the same order */
++	struct amdgpu_hmm_range		**ranges;
++	unsigned int			num_ranges;
+ 	struct amdgpu_mn		*mn;
+ 	struct dma_fence		*fence;
+ 	uint64_t			bytes_moved_threshold;
 -- 
 2.56.1
 
