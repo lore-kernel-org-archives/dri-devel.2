@@ -2,95 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568E3606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02A4606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:24:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrHfUr3t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMDwi6E6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97F9310E5A4;
-	Wed, 30 Dec 2026 06:23:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C04B10E576;
- Wed, 30 Dec 2026 06:23:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F52310E5D6;
+	Wed, 30 Dec 2026 06:23:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D41310E5D6
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:23:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CD47A60CF6;
- Wed, 30 Dec 2026 06:23:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798611788;
- b=TuVmEfaEFd85do5L7ZNK0dCnsVqSw+LSxgzWwwxx8RLiX7V4LohLUVJsWo71RDp2qaUk
- rubrHRS0hE/KCF3hhuhF0dxHAxHYcr6H960GcOK1F1xlGtV0naig8U1cxJbUFvL1s3mOS
- TI8IyXclCVLHojAaZnBkAF47DRFCHESAE+SqT7SwvC5cKFUBnm77GEsk1Eq347C9wKVtY
- E+ozpgK1WUpF6CiqzH9flHhocBXpbqmI/72s2gXqt4x23n4dau5q9XsWWQveMQZ7FccFt
- afDXcc9Bk2/kYuVbjVUh9Ayr3pCoE1FqrSbq3HhUX708mtB+D7SMu4rLgT7ki47fJEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798611788;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=UQz7jqDuqhAUsSJc4N/JDXLYtvBtwE7+Skg/feV9+dk=;
- b=YEzlzEupQFqqn/h36Cg5PelW95VlNQVvqIjNta3DqenXwkr+8m2t+DCqhMXtRrk4N8bd
- tAamfpfq/inIR5lEKTQu9FJzNe6kSiF/J5BnEq/L+nuEHK81IQ2WMh8mLi+WNLhrSEMHO
- QOxHoEDHazr/2Vpf3Dxe8vSzmSTTQkk7G8NWRiP9eRGwEUJTnusOrbfTvSFOhmfgcrzid
- 4Jaqs1g4FBT8CRuNe7Tb5Eexd7tO/WSFnBn59YtVgmXQRX1xy4xnAunwG1wTVum7A8JWQ
- x47DZ+rgZOArryywZPjWVF51xHMBt6181F6YkJ8ais2CGzEF2IIvD2RJX3HHf2tYrcg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 9648C1F000DA;
- Wed, 30 Dec 2026 06:23:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6756340F7F;
+ Wed, 30 Dec 2026 06:23:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81801F000DA;
+ Wed, 30 Dec 2026 06:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798611788;
- bh=UQz7jqDuqhAUsSJc4N/JDXLYtvBtwE7+Skg/feV9+dk=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=GrHfUr3t3aQzGBcwv9RghZ7Uu/Pb001l5hCM2KalIDEkmR54p84qcS2cpLjh3xie0
- Dpqz1c/Eghd5H/yjccGoqzDg8qnN9p0CNF2u04jD2smbhcsjNIQ3iQveDy1RXoHEq0
- K9i3PBBMRVwaVj49h23WL3VVaNPia2QLNkHVq+a5KlUZPYbQ5PALIYReP7IR4+cfgk
- Zd6wRogwWfKVccx2OkRYk9YCNS+No+Np73s6aoaAr6sUBVOk2rBQFvUAkex2qqsJpe
- EC5CLiPZy0ibFdqfRhtt9i7j9OxjRUBczJzDRcDPIZtTl3SLfa02qJGJGytSnvvXI1
- DMM6lo5PHSyVw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id EDBDC589F4;
- Wed, 30 Dec 2026 06:23:06 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Subject: [PATCH v7 0/3] drm/amd/display: Flips that wait for the longest
- frame with VRR
-Date: Wed, 30 Dec 2026 11:23:05 +0500
-Message-Id: <20261230-amdgpu-vrr-flips-v7-0-6fc6881b138c@gmail.com>
+ s=k20260515; t=1798611832;
+ bh=PgZ9lZT/7HGtsLwn1cRe7c9JXkz9QDVxXmMZpiMGtcI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=IMDwi6E6lJXcs2Zr2vDJ4qw8c3zujrs7QrTuKNoqY/UQ+ERbumwgVibUDPyrV5ESD
+ oJWRCzxyDcBjpt6uVFbC0fk5XEKIYSm/AAnNl5cU3gqB2fKfzOkhDvtp0kI0iw02xb
+ 9MY2kYe8HkjONtt1AUsGnOYsJI8fIYSgX3QDDy/Dr6RuMX6qARMJp+O0GwUb9TVx6X
+ yjhIjXfLYCf5herL7AGX9GZW4GdSylhuwEsuM20VZy+kDmKSKrWiQdc1IpPGW++AzE
+ cdSCH9bhFKK5MkBDB1SsJXcaQgogr1+C5tMoXVCy1A/eaIugicwBlg1IGeqhaN71Bp
+ 6fTI8Y2wYMZvA==
+Message-ID: <sashiko-outbox-292342@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 01/25] virtio: Add vendor-specific device ID
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-1-a036104d5bbf@oss.qualcomm.com>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-1-a036104d5bbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XPy07DMBAF0F+pvMbIHid+dMV/IBZ+jFOjponsN
- gJV+XfssoEIkeWV7pzRvZOCOWEhx8OdZFxSSdOlBvV0IP5kLwPSFGomwEByAEntGIb5RpecaTy
- nuVDUGri0LlofSD2bM8b08SBf375zubl39NfmtMYpleuUPx8/F956//ALp4wq1IxH45jm7GUYb
- To/+2kkjV/gJ6D+AKACRokIaL0Wot8CYg8QFdCdQ6+NET7oLdDtAV0FrDaWK1tHRNgC/R7Qtwm
- 9BKN6x6LDLSD3AFmBoFUEwznz6teEdV2/ALVgTcgHAgAA
-X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611785; l=8330;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=QuWPUsU0/5SIVVhI0UgCHaQOk/AhLFa/h6oI0tx/7FQ=;
- b=i08czA/PhF+w6pSHD0F1Z9QEOnCuUjphct3zO/MC91nWvL2U9g5atlEvxuhdha/mqlDyCwlzS
- 8pCK+OQcUsgBDxdsHkq4GyL+ydzSfHLaH0+05xXBGF4tmHwzGhHIf8D
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Date: Wed, 30 Dec 2026 06:23:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,174 +53,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: desmitry@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With adaptive sync, two things make a new frame wait on DCN for up to the
-longest refresh of the display, 33 ms on a 30-120 Hz panel:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] virtio: unallocated VIRTIO_ID_VENDOR (52) exposed in UAPI
+  before TC approval
+- [Medium] virtio: shared VIRTIO_ID_VENDOR breaks virtio_bus matching
+  and probe fallback
+--
 
-- since 7.2, a flip that is queued right after the one before it;
-- a flip that comes while BTR repeats a frame, for instance the first one
-  after a key press on an idle desktop.
+commit 4841b730c08c9c47f968e1a15f516b37348ea7ff
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-The first showed up as a stutter: a compositor that scans out the buffers
-of a fullscreen client directly commits right after the flip event.
+virtio: Add vendor-specific device ID
 
-The first patch is about frames with more than 8191 lines, the second needs
-it for the first point and the third is about the second one.
+This commit defines VIRTIO_ID_VENDOR as device ID 52 in the VirtIO UAPI
+header so vendor-specific VirtIO functions can share a single device ID.
 
-Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
-eDP 2880x1800, 30-120 Hz), some of it also with the sync near the end of
-the blanking, as in CVT-RB2. A small program is the DRM master, flips
-between black buffers at given moments and compares the timestamps of the
-flip events. It can be shared.
+> diff --git a/include/uapi/linux/virtio_ids.h b/include/uapi/linux/virtio_=
+ids.h
+> index f9056af0c6223..9a8b6a6a03a48 100644
+> --- a/include/uapi/linux/virtio_ids.h
+> +++ b/include/uapi/linux/virtio_ids.h
+> @@ -70,6 +70,7 @@
+>  #define VIRTIO_ID_GPIO			41 /* virtio gpio */
+>  #define VIRTIO_ID_SPI			45 /* virtio spi */
+>  #define VIRTIO_ID_MEDIA			48 /* virtio media */
+> +#define VIRTIO_ID_VENDOR		52 /* virtio vendor-specific device */
 
-Flips with adaptive sync that were shown only after the longest frame:
+[Severity: Medium]
+As reported by Michael S. Tsirkin on v4 [1], can VIRTIO_ID_VENDOR (52) be
+exposed in UAPI before formal OASIS VirtIO TC allocation?
 
-  0 to 4 ms after the event of the flip before             0 of 3640
-  after a pause, around the switch of VRR, and on the
-  event of a vblank                                        0 of 4500
-  0 to 1 ms after an immediate flip in the front porch     0 of 3600
-  0 to 12 ms after an immediate flip during the picture   10 of 1400
-  0 to 4 ms after a move of an overlay cursor             12 of 1500
+Once exported in include/uapi/linux/virtio_ids.h, device ID 52 becomes
+permanent ABI and maps directly to fixed transport IDs such as PCI device ID
+0x1074 in vp_modern_probe().  Merging it before TC allocation risks a
+permanent ABI and protocol collision if ID 52 is assigned elsewhere.
 
-Without the patches, 107 of 280 flips got stuck that came 0 and 50 us after
-the event of the flip before. The last two rows are what the second patch
-leaves open. That could be closed without any waiting: if a flip is still
-pending at VUPDATE, the interrupt handler could let the next frame end
-early, by v_total_max = v_total_min or by another manual trigger as soon as
-the picture has begun. I have not tried it, and can do so if you prefer
-that to the wait.
+[Severity: Medium]
+Does sharing VIRTIO_ID_VENDOR across multiple functions of the same vendor
+break virtio_bus driver matching and probe fallback?
 
-KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
-and without the patches alike. Built as modules, they link.
+virtio_dev_match() matches only on (id.device, id.vendor), so when two
+drivers claim { VIRTIO_ID_VENDOR, vendor_id }, virtio_dev_probe() runs on
+the wrong driver first.  Before drv->probe(), it sets VIRTIO_CONFIG_S_DRIVE=
+R,
+finalizes that driver's features, and latches VIRTIO_CONFIG_S_FEATURES_OK.
 
-Not tested: other generations of DCN, DCE, external displays, and the first
-patch on a display that needs it.
+When that driver returns -ENODEV, virtio_dev_probe() sets
+VIRTIO_CONFIG_S_FAILED without a reset.  Since __device_attach_driver()
+keeps probing and virtio_reset_device() only runs in register_virtio_device=
+(),
+the next driver probes a FAILED device with the wrong features latched.
 
-Investigated and written with the help of Claude Code (Claude Opus 5.6).
+virtio_uevent() also emits MODALIAS=3Dvirtio:d%08Xv%08X using only device a=
+nd
+vendor IDs, colliding across functions of the same vendor.  Likewise,
+virtio_device_of_init() and virtio-device.yaml only match virtio,device34
+with no vendor or sub-function discriminator.
 
----
-Changes in v7:
-- 2/3: Record when the VUPDATE interrupt is switched on, instead of asking
-  whether the commit switches VRR on or is a modeset. That missed the first
-  flip after a CRTC was enabled with VRR on, and after a GPU reset. Found
-  by sashiko.
-- Only the first vblank after the interrupt was switched on is affected.
-  Compiled and run through KUnit, not measured again: the numbers are those
-  of v6.
-- Link to v6: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v6-0-d87f29110c78@gmail.com
+Supporting multiple functions under VIRTIO_ID_VENDOR requires bus-level
+sub-identification, differentiated modaliases, and resetting the device
+between failed probe attempts.
 
-Changes in v6, all but the last two found by sashiko:
-- Order: the patch for the scanout position comes first now, as the
-  throttling relies on it.
-- 2/3: Record times instead of vblank counts, and compare them with the
-  start of the vblank. They can't become valid again after a modeset, a
-  reset or an overflow, so there is nothing to forget and no flag for it.
-  It also takes one read of the position instead of a loop with the counter.
-- 2/3: Leave the hardware alone during a GPU reset.
-- 2/3: Skip the old wait on DCN with VRR, which never waited.
-- 2/3: Record a flip after it is programmed.
-- 3/3: No change in the code. Measured again: 6 of 700 first flips after a
-  pause took more than 9.5 ms.
-- The two flips of v5 that I couldn't explain weren't stuck: the test
-  program itself had queued them 20 and 25 ms after the flip before. One of
-  them was without adaptive sync, and so was half of the 10920, so that row
-  only counts flips with it now.
-- Link to v5: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com
+[1] https://lore.kernel.org/r/20261224034535-mutt-send-email-mst@kernel.org
 
-Changes in v5, all found by sashiko:
-- 1/3: Read the vblank counter and the position in one loop. That takes
-  about a third of the register reads, also for immediate flips.
-- 1/3: Forget the recorded VUPDATE when VRR is switched on and at a
-  modeset, so that the first flip after a modeset isn't checked against an
-  old one.
-- 1/3: Don't wait in a front porch that is stretched already, which could
-  take the whole timeout when VRR was switched on.
-- 1/3: Take the front porch from the timing of the stream.
-- 2/3: No change in the code. Measured again: 8 of 700 first flips after a
-  pause took more than 9.5 ms.
-- 3/3: Add the Fixes tag.
-- Link to v4: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v4-0-a89a17af9bf2@gmail.com
-
-Changes in v4:
-- 1/3: Wait in one place, right before programming, with dc_lock held and
-  not longer than the shortest frame takes. The interrupt handler only
-  records the VUPDATE, without a lock and only while VRR is active.
-- 1/3: Record the vblank whose front porch a flip ends when the flip is
-  programmed, not when its event is sent. This covers what sashiko-bot
-  found in v3: full updates, a commit that is preempted, and updates of an
-  overlay cursor, which have no event.
-- 1/3: Do that for flips during the picture as well. v3 missed them: an
-  ordinary flip in the vblank after one got stuck.
-- 2/3: No change in the code, measured again.
-- 3/3: New, also found by sashiko.
-- Link to v3: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com
-
-Changes in v3:
-- 1/2: Record the vblank in the driver again, under event_lock, instead of
-  reading the private vblank->last of DRM, which is written under another
-  lock and can be ahead by one vblank (sashiko-bot). It is recorded at
-  VUPDATE before anyone is woken up, only for displays with VRR, and where
-  amdgpu_dm_commit_planes() sends the event itself.
-- 1/2: That includes immediate flips. sashiko-bot expected a stall after one
-  on an overlay, where the front porch might not end early. I could not
-  reproduce it: none of 1200 ordinary flips after immediate ones on an
-  overlay got stuck, and none of 1200 after those on the primary plane.
-- 2/2: No change in the code, measured again.
-- Link to v2: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com
-
-Changes in v2, all for defects that sashiko-bot found:
-- 1/2: Take the last vblank that DRM has counted instead of recording one
-  in the interrupt handler. It is known before anyone who waits for that
-  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
-  event itself, and it needs no additional register reads.
-- 1/2: Drop the KUnit test. It compared two error codes and did not link
-  as a module, and what it tested is gone.
-- 2/2: Keep v_total_max of an inserted frame from getting one line below
-  v_total_min by rounding, and test that.
-- 2/2: Export the functions that the KUnit test calls, so that it links
-  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
-- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
-
-To: Alex Deucher <alexander.deucher@amd.com>
-To: Christian König <christian.koenig@amd.com>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Harry Wentland <harry.wentland@amd.com>
-To: Leo Li <sunpeng.li@amd.com>
-To: Rodrigo Siqueira <siqueira@igalia.com>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>
-To: Matthew Schwartz <matthew.schwartz@linux.dev>
-Cc: amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-
----
-Dmitry Bakhmatov (3):
-      drm/amdgpu: Don't cut the scanout position to 13 bits
-      drm/amd/display: Restore flip throttling with VRR on DCN
-      drm/amd/display: Let a flip end a BTR frame early
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_display.c        |  8 +--
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 82 +++++++++++++++++++++-
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  4 ++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  |  8 +++
- .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  4 ++
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 +++++++++++++++
- .../drm/amd/display/modules/freesync/freesync.c    | 18 +++--
- 7 files changed, 171 insertions(+), 11 deletions(-)
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
-
-Best regards,
---  
-Dmitry Bakhmatov <desmitry@gmail.com>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D1
