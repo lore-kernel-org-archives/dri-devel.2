@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02A4606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1253B606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMDwi6E6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czw9LQqe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4F52310E5D6;
-	Wed, 30 Dec 2026 06:23:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7248A10E601;
+	Wed, 30 Dec 2026 06:24:05 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D41310E5D6
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:23:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67EF710E601
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:23:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6756340F7F;
+ by sea.source.kernel.org (Postfix) with ESMTP id 520024419B;
+ Wed, 30 Dec 2026 06:23:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B801F000D9;
  Wed, 30 Dec 2026 06:23:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81801F000DA;
- Wed, 30 Dec 2026 06:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798611832;
- bh=PgZ9lZT/7HGtsLwn1cRe7c9JXkz9QDVxXmMZpiMGtcI=;
+ s=k20260515; t=1798611833;
+ bh=aejd6b0Qr5Q5Wsn23WjtAGLWleE2aS3+9ZBOUQsHows=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=IMDwi6E6lJXcs2Zr2vDJ4qw8c3zujrs7QrTuKNoqY/UQ+ERbumwgVibUDPyrV5ESD
- oJWRCzxyDcBjpt6uVFbC0fk5XEKIYSm/AAnNl5cU3gqB2fKfzOkhDvtp0kI0iw02xb
- 9MY2kYe8HkjONtt1AUsGnOYsJI8fIYSgX3QDDy/Dr6RuMX6qARMJp+O0GwUb9TVx6X
- yjhIjXfLYCf5herL7AGX9GZW4GdSylhuwEsuM20VZy+kDmKSKrWiQdc1IpPGW++AzE
- cdSCH9bhFKK5MkBDB1SsJXcaQgogr1+C5tMoXVCy1A/eaIugicwBlg1IGeqhaN71Bp
- 6fTI8Y2wYMZvA==
-Message-ID: <sashiko-outbox-292342@kernel.org>
+ b=czw9LQqeWFyTYjz+yaJYts3tIq2IMd6b4XkFXoUn3uhwttpkyjXkWx6JuhzcMU7F0
+ SnJCibF4cyKC2kOalhP1ICaCutpLKGWmbu3yCEyWeafuWRKHOS5MG6ovEDXkye7VDq
+ DDPzcP8YM6Rlhz6J3Cn0pZBqB8OhRTGsfVZgcF3c10AUyANMsBRQE5yfZ5Vdw4m3sl
+ 6WsABZMHZ+YaEuA4nXURXNGtYZmoMxIdTa896HY+5YVm3FtIRDs9qC/nbgqkiBUY+L
+ O2ed3a+CDzAdX0HsdJB+/aa/lmNeZtPQyQ/k+uIzPgkf09WSJGOaugdVfolopUghoC
+ za1Eogcjgw1kw==
+Message-ID: <sashiko-outbox-292343@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 01/25] virtio: Add vendor-specific device ID
+Subject: Re: [PATCH v5 05/25] drm/msm/dcp: Add HFI device definitions
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-1-a036104d5bbf@oss.qualcomm.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-5-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-1-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-5-a036104d5bbf@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:23:51 +0000
+Date: Wed, 30 Dec 2026 06:23:52 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,70 +62,65 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] virtio: unallocated VIRTIO_ID_VENDOR (52) exposed in UAPI
-  before TC approval
-- [Medium] virtio: shared VIRTIO_ID_VENDOR breaks virtio_bus matching
-  and probe fallback
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm/dcp: Use fixed-width u32 instead of C enums in HFI wire
+  structs
 --
 
-commit 4841b730c08c9c47f968e1a15f516b37348ea7ff
+commit 5f5b981622be21e08173308c6575df2698d41009
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-virtio: Add vendor-specific device ID
+drm/msm/dcp: Add HFI device definitions
 
-This commit defines VIRTIO_ID_VENDOR as device ID 52 in the VirtIO UAPI
-header so vendor-specific VirtIO functions can share a single device ID.
+This commit adds the HFI device-level command IDs, property IDs, and
+payload structure definitions for the Qualcomm DCP driver.
 
-> diff --git a/include/uapi/linux/virtio_ids.h b/include/uapi/linux/virtio_=
-ids.h
-> index f9056af0c6223..9a8b6a6a03a48 100644
-> --- a/include/uapi/linux/virtio_ids.h
-> +++ b/include/uapi/linux/virtio_ids.h
-> @@ -70,6 +70,7 @@
->  #define VIRTIO_ID_GPIO			41 /* virtio gpio */
->  #define VIRTIO_ID_SPI			45 /* virtio spi */
->  #define VIRTIO_ID_MEDIA			48 /* virtio media */
-> +#define VIRTIO_ID_VENDOR		52 /* virtio vendor-specific device */
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h b/drivers/gpu/=
+drm/msm/dcp/hfi/hfi_defs_device.h
+> new file mode 100644
+> index 0000000000000..c6c8fb556c3ea
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h
+> @@ -0,0 +1,61 @@
 
-[Severity: Medium]
-As reported by Michael S. Tsirkin on v4 [1], can VIRTIO_ID_VENDOR (52) be
-exposed in UAPI before formal OASIS VirtIO TC allocation?
+[ ... ]
 
-Once exported in include/uapi/linux/virtio_ids.h, device ID 52 becomes
-permanent ABI and maps directly to fixed transport IDs such as PCI device ID
-0x1074 in vp_modern_probe().  Merging it before TC allocation risks a
-permanent ABI and protocol collision if ID 52 is assigned elsewhere.
+> +/* Virtualized display-resource configuration. */
+> +struct hfi_device_resource_config {
+> +	u32 disp_mask;
+> +	enum hfi_device_res_state vm_state;
+> +	u32 resource_type;
+> +	u32 reserved[2];
+> +};
+> +
+> +/* Subsystem-restart event. */
+> +enum hfi_device_ssr_event {
+> +	HFI_DEVICE_SSR_EVENT_START  =3D 0,
+> +	HFI_DEVICE_SSR_EVENT_END  =3D 1,
+> +};
+> +
+> +/* Subsystem-restart information. */
+> +struct hfi_device_ssr_info {
+> +	enum hfi_subsystem_type subsystem_type;
+> +	enum hfi_device_ssr_event ssr_event;
+> +	u32 reserved1;
+> +	u32 reserved2;
+> +};
 
-[Severity: Medium]
-Does sharing VIRTIO_ID_VENDOR across multiple functions of the same vendor
-break virtio_bus driver matching and probe fallback?
+[Severity: Low]
+Should vm_state in struct hfi_device_resource_config, and subsystem_type
+and ssr_event in struct hfi_device_ssr_info, use u32 instead of bare enum
+types?
 
-virtio_dev_match() matches only on (id.device, id.vendor), so when two
-drivers claim { VIRTIO_ID_VENDOR, vendor_id }, virtio_dev_probe() runs on
-the wrong driver first.  Before drv->probe(), it sets VIRTIO_CONFIG_S_DRIVE=
-R,
-finalizes that driver's features, and latches VIRTIO_CONFIG_S_FEATURES_OK.
+HFI payload structs are copied verbatim into firmware command buffers,
+where C enum width and signedness are implementation-defined.  Under a
+short-enum ABI, these fields shrink to 1 byte, shifting reserved1 and
+reserved2 in struct hfi_device_ssr_info and breaking the wire layout.
 
-When that driver returns -ENODEV, virtio_dev_probe() sets
-VIRTIO_CONFIG_S_FAILED without a reset.  Since __device_attach_driver()
-keeps probing and virtio_reset_device() only runs in register_virtio_device=
-(),
-the next driver probes a FAILED device with the wrong features latched.
-
-virtio_uevent() also emits MODALIAS=3Dvirtio:d%08Xv%08X using only device a=
-nd
-vendor IDs, colliding across functions of the same vendor.  Likewise,
-virtio_device_of_init() and virtio-device.yaml only match virtio,device34
-with no vendor or sub-function discriminator.
-
-Supporting multiple functions under VIRTIO_ID_VENDOR requires bus-level
-sub-identification, differentiated modaliases, and resetting the device
-between failed probe attempts.
-
-[1] https://lore.kernel.org/r/20261224034535-mutt-send-email-mst@kernel.org
+Using u32 keeps the binary ABI explicit and matches resource_type and the
+other HFI wire structs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
-cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D1
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D5
