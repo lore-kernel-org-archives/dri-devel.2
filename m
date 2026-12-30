@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F58606A684
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66911606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6v8ikKm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L217lFtP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1542010E58E;
-	Wed, 30 Dec 2026 06:33:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D03A010E58E
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:33:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD56810E626;
+	Wed, 30 Dec 2026 06:34:03 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1ECB210E626
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 06:33:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 23D8D612AD;
- Wed, 30 Dec 2026 06:33:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3E51F000DA;
- Wed, 30 Dec 2026 06:33:45 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E1C6244339;
+ Wed, 30 Dec 2026 06:33:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540191F000D9;
+ Wed, 30 Dec 2026 06:33:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798612425;
- bh=/K2malcq4Zp+vhY83ktJb5e9JyrLB/Qx08y9akbRhtQ=;
+ s=k20260515; t=1798612436;
+ bh=NaP+dbgFyTJsj51ztTILMO2BmgI1cBvZvloKWVy0ja8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=g6v8ikKm8w252HAdk5nXbtng9De+Ld/79QN1k001yrCLW2BB21lGRTe6aURQZkl+N
- 3RAqYOPXKaDIl5OVPxAAmc5Ps5ucJkgRWUbX0sPRZndXh3wbnVwOANgd1TDNCoYqjQ
- rfQMTIv/qv5Ay1S4XHIslFG+HitTeBkNjOf9RY0VpdEpD8zKBThcbnOXkWogKV3rVn
- JxtL8ZEYTgKLdVC8gE6E1FUVJgdtN/PLg+oDLvzULvJEeX/nthbatKdpgPL9K31fDo
- 5s5z7WGDdF7SuScbceRjyQICS7szvIfaW4SIYPVLi5TgmuDJYW14dKBDzC9Sxqf6GF
- 5Ku1dfYV5z0EQ==
-Message-ID: <sashiko-outbox-292365@kernel.org>
+ b=L217lFtPHfzim46XrznGtfXb3K8PpR5BxVqTGvU90/SECtWeT4hro4uex+qwlZ5Ut
+ vXRAh1oFNkI+5UIbemSxVS3NOyIks5ova0RTPc3edThKZrwX7GoXxVcb7daq9O8Gco
+ 6VVMMnaKfW4wiIe8NVmxMeczCzum+2k0prQZmCbd0MHuK8aECJi23l1rRSLAXknN8q
+ dYSvtgiJweuiNUDco4W/xyAp/p32pKzEJyGtpdooNm/lnXtC27jsCi6GYdLkKhQpx2
+ X4WCfuD1WbkhKmr7fCmGllT0qFg2fJKUuPM03sf4ay9T0iwmqX/ktF64d5SGyj82nG
+ x2lV0tx62reSQ==
+Message-ID: <sashiko-outbox-292366@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/25] drm/msm/dcp: Add HFI VirtIO transport
+Subject: Re: [PATCH v5 12/25] drm/msm/dcp: Add DCP CRTCs
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-8-a036104d5bbf@oss.qualcomm.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-12-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-8-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-12-a036104d5bbf@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:33:45 +0000
+Date: Wed, 30 Dec 2026 06:33:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,528 +62,509 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 17 potential
+Thank you for your contribution! Sashiko AI review found 15 potential
 issues to consider:
-- [Medium] drm/msm/dcp: dcp_hfi_prepost_resp_bufs() fails init on rings
-  under 64 entries
-- [Medium] drm/msm/dcp: UAF race between cmd buffer alloc and
-  dcp_hfi_stop()/deinit()
-- [Medium] drm/msm/dcp: dcp_hfi_resp_work() ignores shutdown_in_progress
-  in drain loop
-- [Medium] drm/msm/dcp: unordered vq and shutdown updates in
-  dcp_hfi_restore_queues()
-- [Medium] drm/msm/dcp: per-response kmemdup() churn and OOM drop in
-  dcp_hfi_resp_work()
-- [Medium] drm/msm/dcp: open-coded 30-40ms polling loop in
-  _dcp_hfi_buf_alloc()
-- [Medium] drm/msm/dcp: broken virtqueue interrupt suppression in HFI
-  callbacks/drain
-- [Medium] drm/msm/dcp: unbounded repost retry on broken resp_vq and
-  spurious notify
-- [Medium] drm/msm/dcp: completed TX descriptors only reclaimed in
-  dcp_hfi_cmd_callback()
-- [Low] drm/msm/dcp: dcp_hfi_send_sync_on_vq() ignores completion on
-  timeout race
-- [Low] drm/msm/dcp: triplicated packet packing, dead vq arg, and unused
-  buf->comp
-- [Low] drm/msm/dcp: TOCTOU shutdown_in_progress check in
-  dcp_hfi_cmd_callback()
-- [Low] drm/msm/dcp: dcp_hfi_pending_add() masks errno and
-  pending_find() erases
-- [Low] drm/msm/dcp: unratelimited hex dump and error logs in
-  dcp_hfi_resp_work()
-- [Low] drm/msm/dcp: O(N^2) packet unpacking in dcp_hfi_resp_work()
-- [Low] drm/msm/dcp: transport shutdown misreported as -ENOMEM in HFI
-  send paths
-- [Low] drm/msm/dcp: redundant xa_init() after xa_destroy() in
-  dcp_hfi_cancel_pending()
+- [High] drm/msm/dcp: component bind race and unbind UAF in
+  dcp_crtc_hfi_kms_lock()
+- [High] drm/msm/dcp: unsynchronized device-wide commit_pm_active races
+  across commits
+- [Medium] drm/msm/dcp: missing commit_pm_active checks in atomic
+  enable/disable
+- [Medium] drm/msm/dcp: vblank counter jump on first VSYNC after
+  drm_crtc_vblank_on()
+- [Medium] drm/msm/dcp: raw firmware timestamp in
+  dcp_crtc_get_vblank_timestamp()
+- [Medium] drm/msm/dcp: dcp_crtc_atomic_check() skips validation when
+  inactive
+- [Medium] drm/msm/dcp: inverted teardown order and missing PM check in
+  atomic_disable()
+- [Medium] drm/msm/dcp: dcp_crtc_atomic_disable() writes hfi_error to
+  new crtc->state
+- [Medium] drm/msm/dcp: dcp_crtc_atomic_enable() ignores
+  commit_pm_active and hfi_error
+- [Medium] drm/msm/dcp: vblank->enabled read and timestamp race in
+  vblank_callback()
+- [Medium] drm/msm/dcp: dcp_crtc_atomic_begin() skips zero bandwidth
+  vote updates
+- [Low] drm/msm/dcp: missing max_height checks in dcp_crtc_mode_valid()
+  and check
+- [Low] drm/msm/dcp: unvalidated u64 timestamp in
+  dcp_crtc_get_vblank_timestamp()
+- [Low] drm/msm/dcp: missing hfi_error and seq rollback in
+  dcp_crtc_commit_kickoff()
+- [Low] drm/msm/dcp: unratelimited drm_warn() in
+  dcp_crtc_hfi_frame_scan_start_cb()
 --
 
-commit 4ab404c4ef9d8422d40c12aa984e8d6d045d0f23
+commit e9f07aeea7dae122d2529a4a6d3e96d12db60208
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add HFI VirtIO transport
+drm/msm/dcp: Add DCP CRTCs
 
-This commit adds the HFI VirtIO transport layer for DCP, managing DMA
-command and response buffer pools, virtqueue callbacks, and synchronous
-and asynchronous command submission and teardown.
+This commit adds the DCP CRTC implementation and display lookup helpers
+to expose firmware-owned displays through the MSM DRM driver, including
+topology tracking, HFI session management, atomic commit hooks, and
+vblank handling.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c b/drivers/gpu/drm/msm=
-/dcp/dcp_hfi_core.c
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp=
+/dcp_crtc.c
 > new file mode 100644
-> index 0000000000000..5f5e7ef4ece36
+> index 0000000000000..05f699ae3beff
 > --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-> @@ -0,0 +1,899 @@
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
 
 [ ... ]
 
-> +	if (atomic_read(&hfi->shutdown_in_progress)) {
-> +		dev_dbg(hfi->dev,
-> +			"HFI shutdown in progress =E2=80=94 refusing %s buffer allocation\n",
-> +			pool_name);
-> +		return NULL;
+> +static enum drm_mode_status
+> +dcp_crtc_mode_valid(struct drm_crtc *crtc,
+> +		    const struct drm_display_mode *mode)
+> +{
+> +	struct dcp_dpu_kms *kms =3D dcp_crtc_get_kms(crtc);
+> +
+> +	if (mode->hdisplay > kms->caps->max_width)
+> +		return MODE_BAD_WIDTH;
+> +
+> +	if (mode->vtotal <=3D mode->vdisplay)
+> +		return MODE_BAD_VVALUE;
+> +
+> +	return MODE_OK;
+> +}
+
+[Severity: Low]
+Should dcp_crtc_mode_valid() also check mode->vdisplay against
+kms->caps->max_height (and dcp_crtc_atomic_check() likewise check
+adjusted_mode.vdisplay)?
+
+dcp_hfi_get_capabilities() parses and requires a non-zero
+caps->max_height alongside caps->max_width, and mode_config.max_height is
+set to max(caps->max_width, caps->max_height).  When caps->max_width >
+caps->max_height, modes with vdisplay above max_height are neither pruned
+here nor rejected locally in dcp_crtc_atomic_check().
+
+[ ... ]
+
+> +	if (cstate->core_clk > 0 || cstate->dram_ib > 0) {
+> +		ret =3D dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id,
+> +					  cstate->dram_ib,  cstate->dram_ab,
+> +					  cstate->llcc_ib,  cstate->llcc_ab,
+> +					  cstate->core_clk);
+> +		if (ret) {
+> +			cstate->hfi_error =3D ret;
+> +			return;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this guard leave stale non-zero bandwidth and clock votes pinned in
+firmware when all planes on an active CRTC are disabled?
+
+When an active CRTC receives a commit with no visible planes (all planes
+disabled or clipped off-screen), the aggregated bandwidth and clock
+values drop to zero.  Because the CRTC stays active,
+dcp_crtc_atomic_disable() does not run, and this check skips
+dcp_hfi_crtc_set_bw() until a visible plane is committed again or the
+CRTC is disabled.
+
+[ ... ]
+
+> +	ret =3D dcp_hfi_display_commit(dcp_kms->hfi, session_id);
+> +	if (ret) {
+> +		drm_err(crtc->dev,
+> +			"HFI commit failed for CRTC%u (session=3D%u): %d\n",
+> +			dcp_crtc->display_id, session_id, ret);
+> +		spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
+> +		if (dcp_crtc->pending_seq_id =3D=3D sequence_id &&
+> +		    atomic_read(&dcp_crtc->pending_kickoff_cnt) =3D=3D 1) {
+> +			atomic_set(&dcp_crtc->pending_kickoff_cnt, 0);
+> +			wake =3D true;
+> +		}
+> +		spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
+> +		if (wake)
+> +			wake_up(&dcp_crtc->frame_done_wq);
 > +	}
 
 [Severity: Low]
-Should _dcp_hfi_buf_alloc() and dcp_hfi_buf_alloc_atomic() distinguish
-transport shutdown from pool exhaustion?
+Should this error path also record cstate->hfi_error =3D ret and restore
+dcp_crtc->pending_seq_id?
 
-Because both return NULL in either case, dcp_hfi_send_sync_on_vq(),
-dcp_hfi_send_no_wait_flags(), and dcp_hfi_send_no_wait_atomic_flags()
-report -ENOMEM and log misleading TX pool exhaustion errors during
-teardown, whereas dcp_hfi_send_cmd_async() and dcp_hfi_stop() return
--ENODEV.  Returning ERR_PTR(-ENODEV) vs ERR_PTR(-ENOMEM) would keep
-error reporting consistent.
-
-> +
-> +	for (retry =3D 0; retry <=3D DCP_HFI_BUF_ALLOC_RETRIES; retry++) {
-> +		if (atomic_read(&hfi->shutdown_in_progress))
-> +			return NULL;
-> +
-> +		spin_lock_irqsave(lock, flags);
-> +		if (!list_empty(free_list)) {
-> +			buf =3D list_first_entry(free_list,
-> +					       struct dcp_hfi_buf, node);
-> +			list_del(&buf->node);
-> +		}
-> +		spin_unlock_irqrestore(lock, flags);
-
-[Severity: Medium]
-Can a sender holding a checked-out command buffer hit a use-after-free
-when dcp_hfi_stop() and dcp_hfi_deinit() tear down the pools?
-
-Both _dcp_hfi_buf_alloc() and dcp_hfi_buf_alloc_atomic() check
-shutdown_in_progress before taking cmd_lock, and neither records an
-active borrower count.  dcp_hfi_stop() sets shutdown_in_progress under
-cmd_lock and returns without waiting for checked-out buffers to come
-back before dcp_hfi_deinit() frees the DMA pools:
-
-CPU0                              CPU1
-dcp_hfi_send_sync()
-  _dcp_hfi_buf_alloc()
-    shutdown_in_progress =3D=3D 0
-                                  dcp_hfi_stop()
-                                    lock(&hfi->cmd_lock)
-                                    shutdown_in_progress =3D 1
-                                    unlock(&hfi->cmd_lock)
-    lock(&hfi->cmd_lock)
-    pop buf from cmd_free_list
-    unlock(&hfi->cmd_lock)
-                                  dcp_hfi_deinit()
-                                    dma_free_coherent(buf->data)
-  hfi_create_header(buf->data)    <-- use-after-free
-
-Even without the TOCTOU, a sender that pops a buffer just before
-dcp_hfi_stop() can still write into freed DMA memory during device
-unbind, or submit a stale pre-suspend packet after
-dcp_hfi_restore_queues() clears shutdown_in_progress.  Checking
-shutdown_in_progress under cmd_lock and draining checked-out command
-buffers in dcp_hfi_stop() would close this window.
-
-> +
-> +		if (buf)
-> +			return buf;
-> +
-> +		if (retry < DCP_HFI_BUF_ALLOC_RETRIES)
-> +			usleep_range(DCP_HFI_BUF_ALLOC_SLEEP_US_MIN,
-> +				     DCP_HFI_BUF_ALLOC_SLEEP_US_MAX);
-> +	}
-
-[Severity: Medium]
-Can this open-coded polling loop stall display threads for 30-40 ms per
-retry even when TX buffers are freed microseconds later?
-
-Neither dcp_hfi_cmd_callback(), dcp_hfi_buf_free(), nor dcp_hfi_stop()
-wakes threads sleeping in usleep_range(30000, 40000).  Transient
-exhaustion of the 64-entry TX pool therefore drops multiple frames on
-60-120 Hz displays and delays shutdown detection.  Replacing the polling
-loop with a wait_queue_head_t and wait_event_timeout() woken on buffer
-return and shutdown would avoid these stalls.
+Right now a failed dcp_hfi_display_commit() leaves cstate->hfi_error at 0
+and pending_seq_id equal to commit_seq_id, so dcp_crtc_complete_commit()
+reports hfi_error=3D0 and omits the MISMATCH-UNCONFIRMED-FRAME marker even
+though the commit failed.
 
 [ ... ]
 
-> +struct dcp_hfi_buf *dcp_hfi_buf_alloc_atomic(struct dcp_hfi *hfi)
+> +static void dcp_crtc_vblank_callback(struct drm_crtc *crtc, u64 timestam=
+p_ns)
 > +{
-> +	struct dcp_hfi_buf *buf =3D NULL;
+> +	struct dcp_crtc *dcp_crtc =3D to_dcp_crtc(crtc);
 > +	unsigned long flags;
 > +
-> +	if (atomic_read(&hfi->shutdown_in_progress))
-> +		return NULL;
-> +
-> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
-> +	if (!list_empty(&hfi->cmd_free_list)) {
-> +		buf =3D list_first_entry(&hfi->cmd_free_list,
-> +				       struct dcp_hfi_buf, node);
-> +		list_del(&buf->node);
+> +	/* Serialize the timestamp with disable and recheck after taking the lo=
+ck. */
+> +	spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
+> +	if (!READ_ONCE(drm_crtc_vblank_crtc(crtc)->enabled)) {
+> +		spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
+> +		return;
 > +	}
-> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
-> +
-> +	return buf;
-> +}
+> +	dcp_crtc->hw_vblank_timestamp_ns =3D timestamp_ns;
+> +	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
 
 [Severity: Medium]
-Can atomic callers fail with -ENOMEM or -ENOSPC even when completed TX
-buffers are already waiting in cmd_vq?
+Can async vblank disable work race with dcp_crtc_vblank_callback() on
+hw_vblank_timestamp_ns?
 
-virtqueue_get_buf() on cmd_vq is only called from dcp_hfi_cmd_callback()
-in IRQ context, never in dcp_hfi_buf_alloc_atomic(), _dcp_hfi_buf_alloc(),
-or dcp_hfi_send_cmd_async().  When an IRQ-disabled caller such as
-dcp_crtc_vblank() runs while cmd_free_list is empty, dcp_hfi_cmd_callback()
-cannot run on that CPU to reclaim completed descriptors, dropping the
-command.  Reclaiming used buffers from cmd_vq under cmd_lock when the
-free list is empty or on -ENOSPC would prevent these spurious failures.
+msm_crtc_disable_vblank() defers dcp_crtc_vblank(crtc, false) onto
+priv->kms->wq, while dcp_crtc_vblank_callback() runs on system_wq and
+releases dcp_crtc->spin_lock before drm_crtc_handle_vblank() reads the
+timestamp:
 
-> +
-> +/* Multi-packet headers register each response completion before submiss=
-ion. */
-> +int dcp_hfi_pending_add(struct dcp_hfi *hfi,
-> +			struct dcp_hfi_completion *comp)
+CPU0                   CPU1 (system_wq)         CPU2 (kms->wq)
+drm_vblank_disable_and_save()
+  queue W_off
+  vblank->enabled =3D 0
+drm_vblank_enable()
+  queue W_on
+  vblank->enabled =3D 1
+                       dcp_crtc_vblank_callback()
+                         lock(&spin_lock)
+                         vblank->enabled =3D=3D 1
+                         hw_vblank_ts =3D T1
+                         unlock(&spin_lock)
+                                                W_off: dcp_crtc_vblank(fals=
+e)
+                                                  clear_vblank_timestamp()
+                                                    hw_vblank_ts =3D 0
+                       drm_crtc_handle_vblank()
+                         get_vblank_timestamp()
+                           reads 0  <-- drops T1
+
+In the other direction, drm_vblank_disable_and_save() queues W_off before
+clearing vblank->enabled, so W_off can clear hw_vblank_timestamp_ns while
+vblank->enabled is still true and a concurrent callback can repopulate a
+stale timestamp.
+
+Reading drm_crtc_vblank_crtc(crtc)->enabled directly also reaches into
+private DRM core state outside vblank_time_lock and without the
+drm_dev_has_vblank() and pipe bounds checks that drm_handle_vblank()
+performs.
+
+[ ... ]
+
+> +static struct drm_crtc *dcp_crtc_find_by_session_id(struct dcp_dpu_kms *=
+dcp_kms,
+> +						    u32 session_id)
 > +{
-> +	unsigned long flags;
+> +	struct drm_crtc *crtc;
+> +	u32 active_session_id;
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < dcp_kms->num_crtcs; i++) {
+> +		crtc =3D dcp_kms->crtcs[i].crtc;
+> +		if (crtc && dcp_crtc_get_session(crtc, &active_session_id) &&
+> +		    active_session_id =3D=3D session_id)
+> +			return crtc;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +/* Returns KMS with drv->hfi_cb_lock held; callers must unlock it. */
+> +static struct dcp_dpu_kms *dcp_crtc_hfi_kms_lock(struct dcp_drv *drv)
+> +{
+> +	if (!drv)
+> +		return NULL;
+> +
+> +	down_read(&drv->hfi_cb_lock);
+> +	if (!drv->hfi_cb_enabled || !drv->kms) {
+> +		up_read(&drv->hfi_cb_lock);
+> +		return NULL;
+> +	}
+> +
+> +	return drv->kms;
+> +}
+
+[Severity: High]
+Can HFI callbacks use-after-free dcp_crtc and drm_device when a DRM
+subcomponent unbinds?
+
+drv->hfi_cb_enabled is controlled by virtio probe/remove rather than DRM
+component bind/unbind.  When a matched subcomponent detaches (for example
+a DSI panel driver unbind calling component_del()), msm_drm_unbind()
+tears down KMS and calls drm_dev_put(), freeing ddev and every
+drmm-allocated struct dcp_crtc while drv->hfi_cb_enabled stays true:
+
+CPU0 (subcomponent unbind)        CPU1 (HFI RX kworker)
+component_del()
+  msm_drm_unbind()
+    msm_drm_uninit()
+      dcp_dpu_kms_destroy()
+      drm_dev_put(ddev)
+        [frees ddev, dcp_crtc]
+                                  dcp_crtc_hfi_vblank_cb()
+                                    dcp_crtc_hfi_kms_lock()
+                                      hfi_cb_enabled =3D=3D true
+                                    dcp_crtc_find_by_session_id()
+                                      dcp_crtc_get_session(crtc)
+                                        spin_lock(&dcp_crtc->spin_lock)
+                                          <-- use-after-free
+
+During deferred component bind, dcp_kms->dev, crtcs[], and num_crtcs are
+also populated without taking hfi_cb_lock while hfi_cb_enabled is already
+true.  Gating hfi_cb_enabled and clearing dcp_kms->crtcs[]/num_crtcs/dev
+under down_write(&drv->hfi_cb_lock) in dcp_kms_init() and
+dcp_dpu_kms_destroy() would keep the callback lifetime tied to the DRM
+device.
+
+[ ... ]
+
+> +	if (stale) {
+> +		drm_warn(crtc->dev,
+> +			 "CRTC%u: ignoring stale FRAME_SCAN_START seq=3D%u expected=3D%u\n",
+> +			 dcp_crtc->display_id, sequence_id, expected_seq_id);
+> +		goto out;
+> +	}
+
+[Severity: Low]
+Should this use drm_warn_ratelimited()?
+
+The other HFI RX callbacks in this file use drm_err_ratelimited(), and
+repeated stale FRAME_SCAN_START packets from firmware can flood the
+kernel log.
+
+[ ... ]
+
+> +static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
+> +				 struct drm_atomic_commit *state)
+> +{
+> +	struct dcp_dpu_kms *dcp_kms =3D dcp_crtc_get_kms(crtc);
+> +	struct drm_crtc_state *crtc_state =3D
+> +		drm_atomic_get_new_crtc_state(state, crtc);
+> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc_state);
+> +	u32 mixer_count;
 > +	int ret;
 > +
-> +	spin_lock_irqsave(&hfi->pending_lock, flags);
-> +	ret =3D xa_insert(&hfi->pending_xa, comp->packet_id, comp, GFP_ATOMIC);
-> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
+> +	drm_dbg_atomic(crtc->dev, "CRTC%u: atomic_check enable=3D%d active=3D%d=
+ mode=3D%s\n",
+> +		       crtc->base.id, crtc_state->enable, crtc_state->active,
+> +		       crtc_state->mode.name[0] ? crtc_state->mode.name : "none");
 > +
-> +	if (ret < 0) {
-> +		dev_err_ratelimited(hfi->dev,
-> +				    "HFI pending XArray full or collision at pkt_id=3D%u: %d\n",
-> +			comp->packet_id, ret);
-> +		return -EBUSY;
-> +	}
-> +	return 0;
-> +}
-> +
-> +struct dcp_hfi_completion *dcp_hfi_pending_find(struct dcp_hfi *hfi,
-> +						u32 packet_id)
+> +	if (!crtc_state->enable || !crtc_state->active)
+> +		return 0;
+
+[Severity: Medium]
+Does returning early on !crtc_state->active violate the DRM atomic
+contract?
+
+Per struct drm_crtc_state documentation, drivers must not consult active
+in atomic_check to reject a commit, because userspace expects a later
+DPMS ON transition on an already-enabled CRTC to succeed.  Skipping
+topology_mixer_count, dcp_crtc_setup_mixer_rois(), and max_width
+validation when enable is true and active is false accepts invalid modes
+and leaves mixer_roi stale until DPMS ON fails with -EINVAL or -E2BIG;
+gating only on !crtc_state->enable avoids this.
+
+[ ... ]
+
+> +static bool dcp_crtc_get_vblank_timestamp(struct drm_crtc *crtc, int *ma=
+x_error,
+> +					  ktime_t *vblank_time, bool in_vblank_irq)
 > +{
+> +	struct dcp_crtc *dcp_crtc =3D to_dcp_crtc(crtc);
 > +	unsigned long flags;
-> +	struct dcp_hfi_completion *comp;
+> +	u64 timestamp_ns;
 > +
-> +	spin_lock_irqsave(&hfi->pending_lock, flags);
-> +	comp =3D xa_erase(&hfi->pending_xa, packet_id);
-> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
-> +	return comp;
-> +}
+> +	if (!in_vblank_irq)
+> +		return false;
 
-[Severity: Low]
-Should dcp_hfi_pending_add() return ret instead of overwriting -ENOMEM
-from xa_insert() with -EBUSY?
+[Severity: Medium]
+Does returning false when !in_vblank_irq cause a large vblank->count jump
+on the first HFI VSYNC after every drm_crtc_vblank_on()?
 
-Also, dcp_hfi_pending_find() destructively removes the entry with
-xa_erase(), and every caller uses it only for removal.  Naming it
-dcp_hfi_pending_remove() or dcp_hfi_pending_erase() would match what it
-actually does.
+With max_vblank_count =3D=3D 0 and framedur_ns populated,
+drm_crtc_vblank_on() -> drm_reset_vblank_timestamp() calls this hook with
+in_vblank_irq =3D=3D false, gets false, and stores vblank->time =3D 0.  On =
+the
+first HFI VSYNC, drm_update_vblank_count() computes
+DIV_ROUND_CLOSEST_ULL(timestamp_ns - 0, framedur_ns) and adds that to
+vblank->count, breaking vblank sequence continuity for userspace.
 
-[ ... ]
-
-> +	xa_destroy(&hfi->pending_xa);
-> +	xa_init(&hfi->pending_xa);
-> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
-
-[Severity: Low]
-Is the xa_init() call after xa_destroy() needed?
-
-xa_destroy() already resets the XArray to empty and leaves it reusable,
-while xa_init() re-initializes the embedded xa_lock spinlock in place
-from a second call site, assigning a duplicate lockdep class key across
-suspend/resume cycles.
-
-[ ... ]
-
-> +void dcp_hfi_cmd_callback(struct virtqueue *vq)
-> +{
-> +	struct dcp_drv *drv =3D vq->vdev->priv;
-> +	struct dcp_hfi *hfi =3D drv ? drv->hfi : NULL;
+> +	spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
+> +	timestamp_ns =3D dcp_crtc->hw_vblank_timestamp_ns;
+> +	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
+> +	if (!timestamp_ns)
+> +		return false;
 > +
-> +	struct dcp_hfi_buf *buf;
-> +	unsigned int len;
-> +	unsigned long flags;
-> +
-> +	if (!hfi)
-> +		return;
-> +
-> +	if (atomic_read(&hfi->shutdown_in_progress))
-> +		return;
-> +
-> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
-
-[Severity: Low]
-Should dcp_hfi_cmd_callback() re-check shutdown_in_progress after
-acquiring cmd_lock?
-
-Because the check happens before locking, a callback that reads 0 can
-block on cmd_lock while dcp_hfi_stop() sets shutdown_in_progress =3D 1
-and returns, then touch cmd_vq and re-enable callbacks concurrently with
-virtio_reset_device().
-
-> +	virtqueue_disable_cb(vq);
-> +	do {
-> +		while ((buf =3D virtqueue_get_buf(vq, &len)) !=3D NULL)
-> +			_dcp_hfi_buf_free_locked(buf, &hfi->cmd_free_list);
-> +	} while (!virtqueue_enable_cb(vq));
-> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
+> +	*vblank_time =3D ns_to_ktime(timestamp_ns);
+> +	return true;
 > +}
 
 [Severity: Medium]
-Does calling virtqueue_disable_cb() outside the drain loop defeat
-interrupt suppression on retry iterations?
+Does this return a raw firmware timestamp directly as a Linux
+CLOCK_MONOTONIC ktime_t?
 
-virtqueue_enable_cb() re-enables callbacks before polling, so when it
-returns false, interrupts remain enabled for every subsequent pass.  The
-same pattern appears in dcp_hfi_resp_work() (where the retry pass also
-drops resp_drain_lock with local IRQs enabled while unpacking packets),
-and dcp_hfi_resp_callback() schedules resp_work without disabling RX
-callbacks, allowing bursty responses to trigger spurious interrupts and
-redundant schedule_work() wakeups.
-
-[ ... ]
-
-> +			resp_data =3D kmemdup(buf->data, len, GFP_KERNEL);
-> +			if (!resp_data)
-> +				goto repost;
-
-[Severity: Medium]
-Can this per-response kmemdup() stall or silently drop HFI responses
-under memory pressure?
-
-Every firmware response and high-frequency display event allocates up to
-4 KiB with GFP_KERNEL and frees it before returning; under memory
-pressure, direct reclaim stalls the single response worker, and an OOM
-failure drops the response without logging or waking pending
-dcp_hfi_send_sync() waiters, leading to multi-second timeouts.  Because
-resp_work never runs concurrently with itself and resp_data does not
-escape the function, a single pre-allocated DCP_HFI_BUF_SIZE scratch
-buffer on struct dcp_hfi avoids both the allocator churn and OOM drops.
-
-[ ... ]
-
-> +			if (rc) {
-> +				dev_warn_ratelimited(hfi->dev,
-> +						     "HFI resp: invalid header (rc=3D%d) len=3D%u\n",
-> +					     rc, len);
-> +				print_hex_dump(KERN_WARNING, "HFI resp raw: ",
-> +					       DUMP_PREFIX_OFFSET, 16, 4,
-> +					       resp_data, min_t(u32, len, 64), false);
-> +				goto free_response;
-> +			}
+DRM core expects get_vblank_timestamp() to return CLOCK_MONOTONIC values
+matching ktime_get().  Returning the unconverted DCP hardware timer
+domain breaks compositor frame pacing and causes unsigned diff_ns
+wraparound in drm_update_vblank_count() if the firmware timestamp falls
+behind vblank->time (such as after suspend/resume or a ktime_get()
+fallback).
 
 [Severity: Low]
-Can repeated malformed responses or error packets flood the kernel log?
+Can an unvalidated u64 timestamp_ns from firmware produce a negative
+ktime_t or wrap vblank delta accounting?
 
-print_hex_dump() runs unconditionally on every invalid header, bypassing
-the preceding dev_warn_ratelimited().  Inside the per-packet loop below,
-HFI_RX_FLAGS_SYSTEM_ERROR and HFI_RX_FLAGS_DEVICE_ERROR also use
-unratelimited dev_err() (up to 127 messages per 4 KiB buffer), and the
-length check above logs "short buffer" even when len exceeds
-DCP_HFI_BUF_SIZE.
+ns_to_ktime() casts u64 timestamp_ns directly to signed s64 without
+checking timestamp_ns <=3D S64_MAX or monotonicity.  A malformed or
+backwards firmware timestamp exposes negative timestamps in DRM vblank
+events and wraps ktime_sub() into a huge u64 diff_ns in
+drm_update_vblank_count().
 
-> +
-> +			for (pkt_num =3D 1; pkt_num <=3D hdr_info.num_packets; pkt_num++) {
-> +				memset(&pkt_info, 0, sizeof(pkt_info));
-> +				rc =3D hfi_unpacker_get_packet_info(&hdl, pkt_num,
-> +								  &pkt_info);
-
-[Severity: Low]
-Is this packet loop O(N^2) on multi-packet HFI responses?
-
-Each call to hfi_unpacker_get_packet_info() re-runs
-hfi_sanitize_cmd_buff() over all packets and then walks from packet 1 to
-pkt_num via hfi_packet_at().  Sanitizing the buffer once before the loop
-and advancing a packet pointer sequentially would make unpacking linear.
-
-[ ... ]
-
-> +repost:
-> +			spin_lock_irqsave(&hfi->resp_drain_lock, drain_flags);
-> +			dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +			if (virtqueue_add_inbuf_premapped(vq, &buf->sg, 1, buf,
-> +							  NULL, GFP_ATOMIC)) {
-> +				list_add_tail(&buf->node, &hfi->resp_repost_list);
-> +				if (!atomic_read(&hfi->shutdown_in_progress))
-> +					schedule_delayed_work(&hfi->resp_repost_work,
-> +							      msecs_to_jiffies(20));
-> +			}
-> +		}
-> +
-> +		if (virtqueue_kick_prepare(vq))
-> +			virtqueue_notify(vq);
-> +		if (virtqueue_enable_cb(vq))
-> +			break;
-> +	}
-
-[Severity: Medium]
-Can dcp_hfi_resp_work() keep reposting buffers, ringing the doorbell,
-and looping after dcp_hfi_stop() sets shutdown_in_progress?
-
-shutdown_in_progress is only checked once at function entry, and the
-for (;;) loop has no per-invocation budget.  Because dcp_hfi_stop()
-blocks in cancel_work_sync(&hfi->resp_work) before virtio_reset_device()
-stops the firmware, continuous firmware events can keep
-virtqueue_enable_cb() returning false and stall teardown.  Re-checking
-shutdown_in_progress under resp_drain_lock before reposting or
-re-enabling callbacks, and bounding the number of buffers processed per
-invocation, would prevent this.
-
-[ ... ]
-
-> +static int dcp_hfi_send_sync_on_vq(struct dcp_hfi *hfi,
-> +				   struct virtqueue *vq __maybe_unused,
-> +				   u32 cmd,
-
-[Severity: Low]
-Can the dead vq parameter and the duplicated single-packet packing code
-be cleaned up?
-
-dcp_hfi_send_sync_on_vq() is always passed NULL for vq, and the same
-~30-line header and packet setup is repeated verbatim in
-dcp_hfi_send_sync_on_vq(), dcp_hfi_send_no_wait_flags(), and
-dcp_hfi_send_no_wait_atomic_flags().  Also, struct dcp_hfi_buf.comp in
-dcp_hfi.h is never read and holds a dangling pointer to a stack-local
-completion until TX reclamation.
-
-[ ... ]
-
-> +	if (!wait_for_completion_timeout(&comp.done, msecs_to_jiffies(timeout_m=
-s))) {
-> +		dev_err(hfi->dev,
-> +			"HFI cmd=3D0x%x buf_type=3D%s object_id=3D%u timed out after %ums (pk=
-t_id=3D%u)\n",
-> +			cmd, dcp_hfi_cmd_buff_type_name(cmd_type), object_id,
-> +			timeout_ms, packet_id);
-> +		dcp_hfi_pending_find(hfi, packet_id);
-> +		return -ETIMEDOUT;
-> +	}
-> +
-> +	return comp.status;
-
-[Severity: Low]
-Can dcp_hfi_send_sync_on_vq() return a false -ETIMEDOUT when the
-response arrives right as the timeout expires?
-
-Both dcp_hfi_complete_pending() and dcp_hfi_cancel_pending() erase
-packet_id and store comp.status under pending_lock.  If that runs
-between wait_for_completion_timeout() returning 0 and
-dcp_hfi_pending_find() locking pending_lock, dcp_hfi_pending_find()
-returns NULL, meaning comp.status is already valid; checking its return
-value before logging an error and returning -ETIMEDOUT avoids masking
-the real status.
-
-[ ... ]
-
-> +static int dcp_hfi_prepost_resp_bufs(struct dcp_hfi *hfi)
+> +static void dcp_crtc_atomic_enable(struct drm_crtc *crtc,
+> +				   struct drm_atomic_commit *state)
 > +{
-> +	int i, ret;
+> +	struct dcp_dpu_kms *dcp_kms =3D dcp_crtc_get_kms(crtc);
+> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc->state);
+> +	u32 session_id;
+> +	int ret;
 > +
-> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
-> +		struct dcp_hfi_buf *buf =3D &hfi->resp_pool[i];
-> +
-> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +
-> +		ret =3D virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
-> +						    buf, NULL, GFP_KERNEL);
+> +	if (dcp_crtc_get_session(crtc, &session_id)) {
+> +		ret =3D dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
+> +						  HFI_MODE_DPMS_ON);
 > +		if (ret) {
-> +			dev_warn(hfi->dev,
-> +				 "resp_vq full at buf %d/%d: %d\n",
-> +				 i, DCP_HFI_RESP_POOL_SIZE, ret);
-> +			break;
+> +			drm_err(crtc->dev, "CRTC%u: DPMS ON failed: %d\n",
+> +				to_dcp_crtc(crtc)->display_id, ret);
+> +			cstate->hfi_error =3D ret;
 > +		}
+> +	} else {
+> +		cstate->hfi_error =3D -ENODEV;
 > +	}
-> +	return ret;
+> +
+> +	/* Always balance vblank_off's modeset reference, even without a sessio=
+n. */
+> +	drm_crtc_vblank_on(crtc);
 > +}
 
 [Severity: Medium]
-Does dcp_hfi_prepost_resp_bufs() fail probe and resume whenever resp_vq
-has fewer than 64 descriptors?
+Should dcp_crtc_atomic_enable() skip HFI_MODE_DPMS_ON when
+cstate->hfi_error is already set or dcp_kms->commit_pm_active is false?
 
-Under virtio-mmio, the device can advertise a ring smaller than
-DCP_HFI_RESP_POOL_SIZE (64), or vring_create_virtqueue() can reduce it.
-When the ring fills, this loop breaks with ret =3D=3D -ENOSPC and propagates
-it, causing both dcp_hfi_init() and dcp_hfi_restore_queues() to abort.
-Bounding the loop with min_t(unsigned int, DCP_HFI_RESP_POOL_SIZE,
-virtqueue_get_vring_size(hfi->resp_vq)) would avoid failing on valid
-smaller rings.
+In msm_atomic_commit_tail(), drm_atomic_helper_commit_planes() runs
+dcp_crtc_atomic_begin() and dcp_crtc_atomic_flush() before
+drm_atomic_helper_commit_modeset_enables() runs dcp_crtc_atomic_enable().
+If an earlier HFI staging call failed after session setup, this still
+powers the display on while dcp_crtc_commit_kickoff() suppresses
+FRAME_TRIGGER.
 
-[ ... ]
-
-> +	list_for_each_entry_safe(buf, tmp, &hfi->resp_repost_list, node) {
-> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
-> +		if (virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
-> +						  buf, NULL, GFP_ATOMIC)) {
-> +			retry =3D true;
-> +			break;
-> +		}
-> +		list_del_init(&buf->node);
-> +	}
-> +	if (virtqueue_kick_prepare(hfi->resp_vq))
-> +		virtqueue_notify(hfi->resp_vq);
-> +	spin_unlock_irqrestore(&hfi->resp_drain_lock, flags);
-> +	if (retry && !atomic_read(&hfi->shutdown_in_progress))
-> +		schedule_delayed_work(&hfi->resp_repost_work, msecs_to_jiffies(20));
-
-[Severity: Medium]
-Will dcp_hfi_resp_repost_work() reschedule forever at 50 Hz if resp_vq
-becomes broken?
-
-virtqueue_add_inbuf_premapped() returns -EIO permanently once
-vq->broken is set, yet both dcp_hfi_resp_work() and
-dcp_hfi_resp_repost_work() treat -EIO like transient -ENOSPC and keep
-rescheduling every 20 ms until shutdown.  In addition, when the first
-repost fails and zero buffers are added, calling virtqueue_kick_prepare()
-and virtqueue_notify() unconditionally still rings the MMIO doorbell
-when VIRTIO_RING_F_EVENT_IDX is not negotiated.
-
-[ ... ]
-
-> +int dcp_hfi_restore_queues(struct dcp_hfi *hfi, struct virtqueue *cmd_vq,
-> +			   struct virtqueue *resp_vq)
+> +static void dcp_crtc_atomic_disable(struct drm_crtc *crtc,
+> +				    struct drm_atomic_commit *state)
 > +{
-> +	struct dcp_hfi_buf *buf;
-> +	int i, ret;
+> +	struct dcp_dpu_kms *dcp_kms =3D dcp_crtc_get_kms(crtc);
+> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc->state);
+> +	u32 session_id;
+> +	int ret;
 > +
-> +	hfi->cmd_vq =3D cmd_vq;
-> +	hfi->resp_vq =3D resp_vq;
+> +	if (dcp_crtc_get_session(crtc, &session_id)) {
+> +		ret =3D dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id, 0, 0, 0, 0, 0);
+> +		if (ret) {
+> +			drm_err(crtc->dev,
+> +				"CRTC%u: clearing bandwidth vote failed: %d\n",
+> +				to_dcp_crtc(crtc)->display_id, ret);
+> +			cstate->hfi_error =3D ret;
+> +		}
 > +
-> +	INIT_LIST_HEAD(&hfi->resp_repost_list);
-> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
-> +		buf =3D &hfi->resp_pool[i];
-> +		INIT_LIST_HEAD(&buf->node);
+> +		ret =3D dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
+> +						  HFI_MODE_DPMS_OFF);
+> +		if (ret) {
+> +			drm_err(crtc->dev, "CRTC%u: DPMS OFF failed: %d\n",
+> +				to_dcp_crtc(crtc)->display_id, ret);
+> +			cstate->hfi_error =3D ret;
+> +		}
 > +	}
 > +
-> +	ret =3D dcp_hfi_prepost_resp_bufs(hfi);
-> +	if (ret)
-> +		return ret;
-> +
-> +	atomic_set(&hfi->shutdown_in_progress, 0);
-> +
-> +	return 0;
+> +	drm_crtc_vblank_off(crtc);
 > +}
 
 [Severity: Medium]
-Can concurrent TX or RX paths observe shutdown_in_progress =3D=3D 0 with a
-stale or NULL virtqueue pointer during resume?
+Can an HFI teardown error here contaminate new_crtc_state->hfi_error
+during an active-to-active modeset?
 
-dcp_hfi_restore_queues() updates cmd_vq, resp_vq, and resp_repost_list
-without cmd_lock or resp_drain_lock, then clears shutdown_in_progress
-with a relaxed atomic_set().  On weakly-ordered ARM64, a concurrent
-dcp_hfi_send_cmd_async() or dcp_hfi_resp_work() (which also loads
-hfi->resp_vq before checking shutdown_in_progress or taking
-resp_drain_lock) can race with restore:
+drm_atomic_helper_swap_state() runs before msm_atomic_commit_tail(), so
+crtc->state already points to new_crtc_state here.  If set_bw(0) or
+HFI_MODE_DPMS_OFF fails while tearing down the old mode, storing the
+error in cstate->hfi_error causes dcp_crtc_atomic_flush() to skip setting
+the scan sequence ID and dcp_crtc_commit_kickoff() to suppress
+FRAME_TRIGGER for the newly enabled mode.
 
-CPU0                              CPU1
-dcp_hfi_restore_queues()          dcp_hfi_send_cmd_async()
-  hfi->cmd_vq =3D cmd_vq              lock(&hfi->cmd_lock)
-  ...                               shutdown_in_progress =3D=3D 0
-  atomic_set(..., 0)                virtqueue_add_outbuf(hfi->cmd_vq)
-                                      <-- sees stale NULL cmd_vq
+[Severity: Medium]
+Should dcp_crtc_atomic_disable() and dcp_crtc_atomic_enable() check
+dcp_kms->commit_pm_active before issuing HFI commands?
 
-Updating cmd_vq under cmd_lock, updating resp_vq and resp_repost_list
-under resp_drain_lock, clearing shutdown_in_progress under those locks,
-and loading hfi->resp_vq inside resp_drain_lock in dcp_hfi_resp_work()
-would order these updates safely.
+dcp_crtc_atomic_begin() skips HFI traffic when commit_pm_active is false
+after a failed pm_runtime_resume_and_get() in enable_commit().  Without
+that guard here, both callbacks still submit bandwidth and power-mode HFI
+commands while runtime PM is inactive.
+
+[Severity: Medium]
+Is the teardown order in dcp_crtc_atomic_disable() inverted?
+
+Zeroing bandwidth and clock votes (via discardable dcp_hfi_send_no_wait())
+happens before HFI_MODE_DPMS_OFF while the display is still active, and
+drm_crtc_vblank_off() is called only after HFI_MODE_DPMS_OFF, leaving
+vblank enabled across power-down and queuing async HFI_EVENT_VSYNC
+deregistration after DPMS OFF.  It also omits the commit_pm_active check
+before sending HFI teardown commands.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h b/drivers/gpu/drm/msm/=
+dcp/dcp_dpu_kms.h
+> new file mode 100644
+> index 0000000000000..82a356f6dedfc
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
+
+[ ... ]
+
+> +struct dcp_dpu_kms {
+> +	struct msm_kms		 base;
+> +	struct drm_device	*dev;
+> +	struct device		*pm_dev;
+> +	struct dcp_drv		*drv;
+> +	struct dcp_hfi		*hfi;
+> +	struct dcp_caps		*caps;
+> +	struct device_node	*dpus_np;
+> +	struct device		*iommu_dev;
+> +	bool			 commit_pm_active;
+
+[Severity: High]
+Can concurrent commits on different CRTCs race on the single device-wide
+commit_pm_active flag?
+
+dcp_dpu_kms supports up to DCP_DPU_MAX_CRTCS CRTCs, and
+msm_atomic_commit_tail() calls enable_commit() and disable_commit()
+outside the per-CRTC commit_lock:
+
+CPU0 (CRTC 0 commit)              CPU1 (CRTC 1 commit)
+msm_atomic_commit_tail()
+  enable_commit()
+    commit_pm_active =3D true
+  lock_crtcs(CRTC 0)
+                                  msm_atomic_commit_tail()
+                                    enable_commit()
+                                      commit_pm_active =3D true
+                                    lock_crtcs(CRTC 1)
+  unlock_crtcs(CRTC 0)
+  disable_commit()
+    commit_pm_active =3D false
+                                    dcp_crtc_atomic_begin()
+                                      if (!commit_pm_active)
+                                        hfi_error =3D -EIO  <-- spurious ab=
+ort
+
+When CPU0 clears commit_pm_active, CPU1 spuriously aborts its HFI commit
+with -EIO and later skips pm_runtime_put_autosuspend(), leaking a runtime
+PM reference (or racing into a double put).  Tracking commit PM state per
+commit or with a synchronized reference count would avoid this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
-cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D8
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D12
