@@ -2,61 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9289B606A335
-	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 03:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB16F606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 30 Dec 2026 04:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jCURPy0Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGYjpdja
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E3AE10E0A7;
-	Wed, 30 Dec 2026 03:46:27 +0000 (UTC)
-Received: from mail-m128192.netease.com (mail-m128192.netease.com
- [103.209.128.192])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A48E10E0A7
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 03:46:21 +0000 (UTC)
-Received: from [172.16.12.74] (unknown [58.22.7.114])
- by smtp.qiye.163.com (Hmail) with ESMTP id 72af2250c;
- Wed, 30 Dec 2026 11:46:17 +0800 (GMT+08:00)
-Message-ID: <0550ca11-6118-4ec4-b5b6-9cb7aecffa4a@rock-chips.com>
-Date: Wed, 30 Dec 2026 11:46:17 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A62710E0F1;
+	Wed, 30 Dec 2026 04:55:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4776410E0F1
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 04:54:57 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 42B456010A;
+ Wed, 30 Dec 2026 04:54:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30E21F000D9;
+ Wed, 30 Dec 2026 04:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798606496;
+ bh=IujhIbS3Xe8Cm2OoqfktQuyMB4J001nETnRPxc5CqQQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=VGYjpdjavtM4dliXMswdmit6oCC5P9S37wjsnL7CfIFrVms4bnsJfSG/+v90zZ6nV
+ FLPWXxYX3VYhbI/5fuuf5jcoGbMRDFU8lCnxKN3MdKptIXymOPHloPlxozfBW0U+dx
+ rOLKEeNCJkZjRGrFHTFDWqieCxfP53z5vP/yCV2LBFm2yxFz0hJuXUjQnZFYL/3lqy
+ gQs/bsmYSYsnHwtdyKzZurJ9+bPqqAHwOzPA03f9YblL7/PHDy/4ImWqLVRHtheyr5
+ NSCAg5BtwDIwld4H/cqFVPMYKOMz+UX0/OucT4kDmDQ4hzXexEGfFcb8D221st5t6c
+ yud52rrbe6JKw==
+Message-ID: <sashiko-outbox-292304@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] accel/qaic: Read usr->qddev inside the SRCU section
+To: "Ginger Li" <ginger.jzllee@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261230044045.444714-1-ginger.jzllee@gmail.com>
+References: <20261230044045.444714-1-ginger.jzllee@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- dri-devel@lists.freedesktop.org
-References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
- <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
- <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
- <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
- <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
-Content-Language: en-US
-In-Reply-To: <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c50e49d103a8kunm81c585d354aba
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQk1DQlZNTk0eTU1MGU
- xIT01WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
- tIVUpLSEtNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=jCURPy0QIFaMxiWUm0mXLipuuvqiMT52InaB7YsFOkpc6jpRHBrz+9Q2eUVcCqRxw+mk9e1TRQgwTSqH/BtyCE1MO0CXEGbjAL5VaF5KsJx2US3H9UGX7Dgi2cHXFOI0MxqR1DW+CB6ZuPA8fgT5cr6nZjMKBt8Pw/FO8DBa57I=;
- c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=VVZtTBN3xBNKg9P0B5uHRIDvCuagQNuFb+XvTqQcfNw=;
- h=date:mime-version:subject:message-id:from;
+Date: Wed, 30 Dec 2026 04:54:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,121 +49,92 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/2026 11:35 AM, Damon Ding wrote:
-> Hi Alexey,
-> 
-> On 12/29/2026 5:54 PM, Alexey Charkov wrote:
->> Hi Damon,
->>
->> On Tue, Dec 29, 2026 at 1:36 PM Damon Ding <damon.ding@rock-chips.com> 
->> wrote:
->>>
->>> Hi Alexey,
->>>
->>> On 12/24/2026 9:06 PM, Alexey Charkov wrote:
->>>> The PHY supplies have so far only stayed on because boards mark them as
->>>> always-on or boot-on, or because the regulator driver failed to report
->>>> them as enabled. Once a supply rail is reported correctly and nothing
->>>> holds it, the unused regulator cleanup switches it off, even while the
->>>> PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
->>>> under an active HDMI link: the display loses its signal for good, and
->>>> the system locks up once the display gets switched off.
->>>>
->>>> Get the supplies at probe, and keep them enabled while the PHY is in
->>>> use, i.e. runtime resumed along with its clocks. Besides the PHY core,
->>>> the clock framework resumes the PHY around its callbacks, so this also
->>>> covers the PLL being used as a clock regardless of the PHY ops,
->>>> including rate changes on an unprepared clock.
->>>>
->>>> Additionally keep the supplies enabled while the PHY is initialized, 
->>>> for
->>>> consumers which depend on them even while the PHY sits idle, such as 
->>>> the
->>>> HDMI controller, without keeping the PHY clocks running for them.
->>>>
->>>> Signed-off-by: Alexey Charkov <alchark@flipper.net>
->>>> ---
->>>>    drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++ 
->>>> ++++++++++++-
->>>>    1 file changed, 46 insertions(+), 1 deletion(-)
->>>>
->>>> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/ 
->>>> drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>>> index 515646f9cb64..dbfa7e8e53c9 100644
->>>> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>>> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> 
-> [skip]
-> 
->>>> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct 
->>>> platform_device *pdev)
->>>>        if (ret)
->>>>                return dev_err_probe(dev, ret, "Failed to get 
->>>> resets\n");
->>>>
->>>> +     ret = devm_regulator_bulk_get_const(dev, 
->>>> ARRAY_SIZE(rk_hdptx_phy_supplies),
->>>> +                                         rk_hdptx_phy_supplies, 
->>>> &hdptx->supplies);
->>>> +     if (ret)
->>>> +             return dev_err_probe(dev, ret, "Failed to get 
->>>> supplies\n");
->>>> +
->>>
->>> I'd prefer to enable the supplies at probe time, not in runtime ops or
->>> phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
->>> when HDMI is not enabled.
->>
->> That's interesting. I presumed the HDMI PHY PLL is tightly coupled to
->> the rest of the HDMI pipeline. Would it also work for driving the VOP
->> pixel clock while outputting via DP, with HDMI either disabled or
->> driving a TMDS display with a system PLL as its dclk source?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] accel/qaic: unmarked concurrent access to usr->qddev in
+  qaic_postclose()
+- [Low] accel/qaic: commit message misstates race failure mode and SRCU
+  guarantee
+--
 
-HDMI TMDS mode cannot use the system PLL as its dclk source by design.
+commit 92bf04305049b2208b41395bb32a21321c25ab14
+Author: Ginger Li <ginger.jzllee@gmail.com>
 
->>
->> None of the existing boards enable this scenario. If it's potentially
->> workable I'd love to give it a try, as that would open up some much
->> needed flexibility for DP (especially once we get to the MST support
->> enablement).
->>
-> 
-> Yes, it can work as VOP clock source for RK3576 and RK3588.
-> 
-> I have tested DP display on VP1 with my RK3576 board using the new
-> patch[0]. The DT config is as below:
-> 
-> &vop {
->      assigned-clocks = <&cru DCLK_VP1>;
->      assigned-clock-parents = <&hdptxphy>;
->      status = "okay";
-> };
-> 
-> &hdptxphy {
->      status = "okay";
-> };
-> 
-> And the clk tree topology:
-> 
-> xin24m
->    -> clk_phy_ref_src
->      -> clk_hdmiphy_pixel0
->        -> dclk_vp1
-> 
-> Best regards,
-> Damon
-> 
-> [0] https://lore.kernel.org/all/20261230032150.316565-1-damon.ding@rock- 
-> chips.com/
-> 
-> 
+accel/qaic: Read usr->qddev inside the SRCU section
 
+This commit moves the read of usr->qddev in qaic_postclose() inside the
+usr->qddev_lock SRCU read-side critical section.
+
+>   srcu_read_lock(&usr->qddev_lock)
+>   qdev =3D qddev->qdev
+>   <null pointer dereference>
+>
+> Enter the SRCU read section first so that the reads of usr->qddev are
+> consistent throughout the srcu read section.
+
+[Severity: Low]
+Is this description of the failure mode and SRCU guarantee accurate?
+
+In qaic_postclose(), qddev is a local copy guarded by if (qddev) and
+qddev->qdev is never cleared to NULL, so CPU1 cannot cause a NULL pointer
+dereference here.  Instead, synchronize_srcu() returns early and devres
+can free qdev, causing a use-after-free on qdev->dev_lock and dev_state.
+
+Also, qaic_postclose() reads usr->qddev only once, and srcu_read_lock()
+does not prevent qaic_destroy_drm_device() from clearing it concurrently.
+Moving the read inside the SRCU section instead ensures synchronize_srcu()
+waits for qaic_postclose() whenever it observes a non-NULL usr->qddev.
+
+> diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
+> index 6d185151a0a69..9d91bd6d8f84c 100644
+> --- a/drivers/accel/qaic/qaic_drv.c
+> +++ b/drivers/accel/qaic/qaic_drv.c
+> @@ -210,8 +210,8 @@ static void qaic_postclose(struct drm_device *dev, st=
+ruct drm_file *file)
+>  	int usr_rcu_id;
+>  	int i;
+> =20
+> -	qddev =3D usr->qddev;
+>  	usr_rcu_id =3D srcu_read_lock(&usr->qddev_lock);
+> +	qddev =3D usr->qddev;
+>  	if (qddev) {
+>  		qdev =3D qddev->qdev;
+>  		qdev_rcu_id =3D srcu_read_lock(&qdev->dev_lock);
+
+[Severity: Medium]
+Does this unmarked load of usr->qddev leave a data race and allow a
+compiler reload between the NULL check and qddev->qdev?
+
+qaic_destroy_drm_device() clears usr->qddev under qddev->users_mutex
+before calling synchronize_srcu(&usr->qddev_lock), while qaic_postclose()
+does not hold qddev->users_mutex:
+
+CPU0                              CPU1
+qaic_postclose()                  qaic_destroy_drm_device()
+  srcu_read_lock(&usr->qddev_lock)
+  qddev =3D usr->qddev
+  if (qddev)                        mutex_lock(&qddev->users_mutex)
+                                    usr->qddev =3D NULL
+                                    mutex_unlock(&qddev->users_mutex)
+    qdev =3D usr->qddev->qdev  <-- compiler reload, NULL pointer dereference
+
+Because both accesses are plain unmarked C accesses, KCSAN flags a data
+race.  Moving the load after srcu_read_lock() also removes the call that
+previously stopped the compiler from reloading usr->qddev across
+if (qddev).
+
+Using READ_ONCE()/WRITE_ONCE() or __rcu with
+srcu_dereference()/rcu_assign_pointer() would prevent both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230044045.4447=
+14-1-ginger.jzllee@gmail.com?part=3D1
