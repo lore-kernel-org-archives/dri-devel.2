@@ -2,52 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC01606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:58:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F66606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pyawhM0B
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ev5DzRYT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B53810E0DA;
-	Thu, 31 Dec 2026 08:58:24 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1BFE110E1C9;
- Thu, 31 Dec 2026 08:58:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
- Subject:Cc:To:From:Date:From:Reply-To;
- bh=dq2v9oe2mWuPAjKK/ZljUEwpNr7fEoFNFUwTHceO8TI=; t=1798707497; x=2114067497; 
- b=pyawhM0BLjQY/sMfMJyFQSngqHmk743E2z2+rjMmDLidDb+LyG7+MccEck5Xh1t/hFPzA4JbYT8
- G+SovslLuE5Iv0fOHhULxHDOYM71hJckjx/Y0Sl9ZVVPLJDZ7Wvg98/qjUFrSAq4i4QbPu/oETXPM
- LJ+fHw2iqmwFYPUIU8+gSA0ISJ86NAVKZ+/J9/DTWR8nZ+QKrvsBfj2rzGpKvq4xkLICVgBdm7GqH
- YVGXFv2zN1dQ2vgV4yqTKGoqULpyQYNGChwUHlNJz+ymm1quVDpofD3euxKtxjkEcf/891Yp2TiEL
- XIX77Ogyf+Hrz6KbRwcKGCVBcfFdwmPFrxhg==;
-Received: from [81.79.79.1] (helo=localhost)
- by fanzine2.igalia.com with utf8esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <tursulin@igalia.com>) id 1xjBzA-0000000Bf6X-41sY;
- Thu, 31 Dec 2026 09:58:13 +0100
-Date: Thu, 31 Dec 2026 08:58:11 +0000
-From: Tvrtko Ursulin <tursulin@igalia.com>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-intel-next-fixes
-Message-ID: <azYZI2qQyHUucAHY@localhost.localdomain>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 27E9610E24C;
+	Thu, 31 Dec 2026 08:59:02 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07FA510E24C;
+ Thu, 31 Dec 2026 08:58:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=NO
+ ULqic9ul9fGZjAUbrjh2PNiXCPJBpA8oWgPzBmkuE=; b=Ev5DzRYTFiJWj9PhUf
+ jeCWzr30MBCu3hVVSEKmBRSE6Ac9+DvSZE9zfR/ftAdPt1SZfGFD+H+ydkP2LGgY
+ Jjs8U1ejjY23/PPfWkMrjMfHhlZeZcRrxk+GOazy+2Ol1E26TGM+P7b5ICFaHi5u
+ cvpxY1W9oauzoBnceG+7ayH5I=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id
+ _____wDX3yRAGTZrnD0OSg--.24693S2; 
+ Thu, 31 Dec 2026 16:58:41 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] drm/amdkfd: fix race freeing process_info on VM destroy
+Date: Thu, 31 Dec 2026 16:58:40 +0800
+Message-ID: <20261231085840.2924636-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wDX3yRAGTZrnD0OSg--.24693S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFy8Kw45Kw4fCF18ZF45Awb_yoWrCFyDpF
+ sa9ryUJr4ruF40kr9rAay8ZFWSy3WxWa1fGr9FgryS9w13AryFq3sxJryj9343ArZakay2
+ qrsrX3yUAFsFvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjApnUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QG+D2s2GUFQJQAA3t
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,85 +54,111 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+amdgpu_amdkfd_gpuvm_destroy_cb() decrements process_info->n_vms under
+process_info->lock, unlocks, and re-reads n_vms without the lock.
 
-Hi Dave, Sima,
+On multi-GPU systems, two compute VMs sharing one amdkfd_process_info
+can be destroyed concurrently (from amdgpu_vm_fini() on separate render
+fds, or against kfd_process_device_init_vm() error cleanup). Both
+threads can drop n_vms to 0, unlock, and observe n_vms == 0, freeing
+process_info and its eviction fence, pid, and mutexes twice (or reading
+n_vms after free).
 
-Some more changes on top of drm-intel-next-fixes-2026-12-24 which hasn't
-been pulled yet.
+Even capturing (--n_vms == 0) in a local bool under process_info->lock
+is not enough. Once the first thread clears lock->owner inside
+__mutex_unlock_slowpath(), the second thread can acquire and release
+the lock, call mutex_destroy(), and free process_info while the first
+thread still touches lock->wait_lock.
 
-In this batch only some display fixes for things like VSC DSP when
-PSR/PR is enabled, fixing out of bound access in pmdemand port clock
-readout and fix for HDR panels using Intel AUX HDR.
+Convert process_info->n_vms to refcount_t. Initialize or increment it
+in init_kfd_vm() and call refcount_dec_and_test() after mutex_unlock()
+returns so process_info stays alive until every unlocker finishes.
 
-Tvrtko
+This bug started in amdgpu_amdkfd_gpuvm_destroy_process_vm() and was
+moved into amdgpu_amdkfd_gpuvm_destroy_cb() by commit ede0dd86f45a
+("drm/amdgpu: Add kfd2kgd interface to acquire an existing VM").
 
-drm-intel-next-fixes-2026-12-31:
-- Fix VSC DSP when PSR/PR is enabled [dp] (Ankit Nautiyal)
-- Avoid out of bounds access in pmdemand port clock readout [display] (Arun R Murthy)
-- Fix HDR or eDP panels which use Intel AUX HDR (Yitian Shao)
-The following changes since commit d38fec6627e2e412506457d1c17f38a68e9bce38:
+Found by LLM-assisted static analysis.
+Compile-tested on x86_64; not tested on real hardware.
 
-  Merge tag 'drm-xe-next-fixes-2026-12-17' of https://gitlab.freedesktop.org/drm/xe/kernel into drm-next (2026-12-21 07:14:39 +1000)
+Fixes: a46a2cd103a8 ("drm/amdgpu: Add GPUVM memory management functions for KFD")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- Convert process_info->n_vms to refcount_t and drop the reference after
+  mutex_unlock() returns, fixing the __mutex_unlock_slowpath() UAF
+  flagged by Sashiko AI review.
+- v1: https://lore.kernel.org/r/20261230065329.2567307-1-zihengw03@163.com
 
-are available in the Git repository at:
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       | 5 +++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 8 +++++---
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-next-fixes-2026-12-31
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+index 9890b64362e7..17cf8e4240b2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+@@ -32,6 +32,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memremap.h>
++#include <linux/refcount.h>
+ #include <kgd_kfd_interface.h>
+ #include <drm/drm_client.h>
+ #include "amdgpu_sync.h"
+@@ -152,8 +153,8 @@ struct amdkfd_process_info {
+ 	/* Lock to protect kfd_bo_list */
+ 	struct mutex lock;
+ 
+-	/* Number of VMs */
+-	unsigned int n_vms;
++	/* Reference count of attached VMs */
++	refcount_t n_vms;
+ 	/* Eviction Fence */
+ 	struct amdgpu_amdkfd_fence *eviction_fence;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index 694ef0722ae6..dbd7d7a62eee 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1495,7 +1495,10 @@ static int init_kfd_vm(struct amdgpu_vm *vm, void **process_info,
+ 	mutex_lock(&vm->process_info->lock);
+ 	list_add_tail(&vm->vm_list_node,
+ 			&(vm->process_info->vm_list_head));
+-	vm->process_info->n_vms++;
++	if (info)
++		refcount_set(&info->n_vms, 1);
++	else
++		refcount_inc(&vm->process_info->n_vms);
+ 	if (ef)
+ 		*ef = dma_fence_get(&vm->process_info->eviction_fence->base);
+ 	mutex_unlock(&vm->process_info->lock);
+@@ -1625,14 +1628,13 @@ void amdgpu_amdkfd_gpuvm_destroy_cb(struct amdgpu_device *adev,
+ 
+ 	/* Update process info */
+ 	mutex_lock(&process_info->lock);
+-	process_info->n_vms--;
+ 	list_del(&vm->vm_list_node);
+ 	mutex_unlock(&process_info->lock);
+ 
+ 	vm->process_info = NULL;
+ 
+ 	/* Release per-process resources when last compute VM is destroyed */
+-	if (!process_info->n_vms) {
++	if (refcount_dec_and_test(&process_info->n_vms)) {
+ 		WARN_ON(!list_empty(&process_info->kfd_bo_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_valid_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_inval_list));
 
-for you to fetch changes up to 7fb62c6b1121482d6ccbaac9e7209f16739bb14a:
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.43.0
 
-  drm/i915/dp: Compute VSC SDP late (2026-12-29 09:34:55 +0000)
-
-----------------------------------------------------------------
-- Fix VSC DSP when PSR/PR is enabled [dp] (Ankit Nautiyal)
-- Avoid out of bounds access in pmdemand port clock readout [display] (Arun R Murthy)
-- Fix HDR or eDP panels which use Intel AUX HDR (Yitian Shao)
-
-----------------------------------------------------------------
-Alan Previn (1):
-      drm/i915: Fix OOB access of reset_engine_count for compute class
-
-Ankit Nautiyal (1):
-      drm/i915/dp: Compute VSC SDP late
-
-Arun R Murthy (1):
-      drm/i915/display: Use crtc->pipe for pmdemand port clock readout
-
-Jesus Narvaez (2):
-      drm/i915/huc: Validate the CPD entry offset before manifest read
-      drm/i915/gsc: Validate the CPD entry offset before manifest read
-
-Umesh Nerlige Ramappa (1):
-      drm/i915/guc: Sanity check GuC-reported hwconfig table size
-
-Ville Syrjälä (3):
-      drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on SKL/derivatives
-      drm/i915: Bump surface alignment to 32k on MTL for async flips
-      drm/i915/fb: Fix error handling onion in intel_framebuffer_init()
-
-Yitian Shao (5):
-      drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
-      drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
-      drm/i915/display: Check gamut metadata DIP support in LSPCON HDR detection
-      drm/i915/dp: Always write the HDR content luminance
-      drm/i915/display: Force a full modeset on HDR metadata change
-
- drivers/gpu/drm/i915/display/intel_atomic.c        | 19 ++++++++-
- drivers/gpu/drm/i915/display/intel_cdclk.c         | 16 ++++++--
- drivers/gpu/drm/i915/display/intel_dp.c            | 48 ++++++++++++++++++----
- .../gpu/drm/i915/display/intel_dp_aux_backlight.c  |  9 ++--
- .../gpu/drm/i915/display/intel_dp_aux_backlight.h  |  3 ++
- drivers/gpu/drm/i915/display/intel_fb.c            |  2 +-
- drivers/gpu/drm/i915/display/intel_lspcon.c        |  5 +++
- drivers/gpu/drm/i915/display/intel_modeset_setup.c |  6 +--
- drivers/gpu/drm/i915/display/skl_universal_plane.c |  9 ++++
- drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c          | 27 +++++++++---
- drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.c    | 18 ++++++++
- drivers/gpu/drm/i915/gt/uc/intel_huc_fw.c          | 14 ++++++-
- drivers/gpu/drm/i915/i915_gpu_error.h              |  2 +-
- 13 files changed, 147 insertions(+), 31 deletions(-)
