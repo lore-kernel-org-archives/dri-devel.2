@@ -2,32 +2,32 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4FE606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758D0606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjR/fyMW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPtcTnd4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B451810E4A5;
-	Thu, 31 Dec 2026 19:03:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6B7710E19A;
+	Thu, 31 Dec 2026 19:08:38 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02C3610E4A5
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:03:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C24F410E19A
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:08:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 27E4560E3B;
- Thu, 31 Dec 2026 19:03:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4A91F000CA;
- Thu, 31 Dec 2026 19:02:59 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id BEEF460CBA;
+ Thu, 31 Dec 2026 19:08:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0AE1F000C4;
+ Thu, 31 Dec 2026 19:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798743790;
- bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
+ s=k20260515; t=1798744111;
+ bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=;
  h=Date:From:To:Cc:Subject:In-Reply-To:References;
- b=VjR/fyMWfMb1VibFKffZqSe4S4JcZJSWu6qI6hrnFh9nLcBoUjWxyE/IMaL7ddVYr
- QyBxR/p+aukhsg2JIyJVu43T12NJiTcLt++O030lz5lvn51p/uC3fQikNDkJlUTp6E
- VMBF/KsQs71av91ufyf8gVI4AACAT1kpYRUSmhDGNsKkYco1GTR3AbkQ5cnBoacs6u
- y8hHtT+rCg6lo2WbBoWGTHvDlhANxeasnBbWG3MpJKeQzr2N5BHHvmHb5+Jt8xNUQA
- V990AtaW0bnKTZOBGWfreLNu6OeFncxc9uo7AXsFYy+ezVO9cdOVEXDCPcS+NQKI5r
- UTS/bkhr2h+TA==
-Date: Thu, 31 Dec 2026 19:02:54 +0000
+ b=TPtcTnd4TcESv5YAIk07V2oL3BFwRxj5yUu/42loTqo310tOccsCsgb9kOSgSGHGI
+ zsQ09YE8DOs0RvAVGy+XOvIOZ6u2VG5KYibK81RYjGjfm2LRVF94h+GWjkDqneRAYR
+ IYZh9k7kAlqNgh8bY5mKCH3MzJU0qxV2cI5QB9A2RRvIT2HfAMgn9ibtTFcnlLECwN
+ UErxMquOZHukCZzGRy1Tz+M0nfNiSX5b11qCZsh2u0piCHAX40dPm5j+g/r/492+0T
+ OxgWFWygyle363qMxu2UBlEzAHyJvxAgln/2Ez3LaCZgksEnRfGmPwqd8RbVjHW3u9
+ junGPeCazJ4IA==
+Date: Thu, 31 Dec 2026 19:08:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Olivier Moysan <olivier.moysan@foss.st.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -47,11 +47,12 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
  <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
  <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
-Message-ID: <20261231190254.2d2ed62c@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+Subject: Re: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
+ support
+Message-ID: <20261231190815.29ae35f8@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -76,232 +77,200 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:08 +0100
+On Tue, 15 Dec 2026 18:38:09 +0100
 Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> MDF clock outputs can supply the serial interfaces and their external
-> converters. Register CCK0 and CCK1 with the common clock framework so that
-> consumers can configure and gate these outputs through the clock API.
+> The MDF serial interfaces receive the bitstreams from external sigma delta
+> modulators supporting SPI and Manchester protocols.
 > 
-> Implement rate selection using the processing and CCK dividers, checking
-> the hardware limits and clock accuracy.
-> 
-> Expose helpers for child drivers to retrieve the CCK rate and restore its
-> configuration.
+> Select an external serial clock or an MDF CCK output, validate the clock
+> requirements of each mode and program the serial interface.
+> Expose reference-counted start and stop helpers so that multiple filters
+> can share an interface.
 > 
 > Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-> ---
->  drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
->  drivers/iio/adc/stm32-mdf.h      |   5 +
->  2 files changed, 336 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
-> index 3a66a86f0aef..766ed5780c40 100644
-> --- a/drivers/iio/adc/stm32-mdf-core.c
-> +++ b/drivers/iio/adc/stm32-mdf-core.c
-> @@ -9,18 +9,25 @@
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
->  #include <linux/clk.h>
-> +#include <linux/clk-provider.h>
->  #include <linux/container_of.h>
->  #include <linux/delay.h>
->  #include <linux/device.h>
-> +#include <linux/device-id/of.h>
 
-Shouldn't need this as bus header should be enough.
+A few things inline.
 
->  #include <linux/err.h>
->  #include <linux/errno.h>
->  #include <linux/export.h>
-> +#include <linux/gfp_types.h>
->  #include <linux/io.h>
->  #include <linux/list.h>
-> -#include <linux/mod_devicetable.h>
+> diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-mdf-serial.c
+> new file mode 100644
+> index 000000000000..58a1c69169b0
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-serial.c
+> @@ -0,0 +1,240 @@
 
-How to get Uwe to be really grumpy with you ;)
-
-> +#include <linux/math.h>
-> +#include <linux/math64.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/mutex.h>
-
->  /**
->   * stm32_mdf_core_stop_mdf() - Stop an MDF channel
->   * @mdf: MDF instance
-> @@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
->  }
->  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
->  
-> +static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
-> +				       unsigned long parent_rate, unsigned long *procdiv,
-> +				       unsigned int *cckdiv)
+> +/**
+> + * stm32_mdf_sitf_start() - Enable an MDF serial interface
+> + * @sitf: Serial interface to enable
+> + *
+> + * Enable the serial interface and increment its active-user count on success. Each successful call
+> + * must be balanced by stm32_mdf_sitf_stop().
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf)
 > +{
-> +	unsigned long ratio, delta, delta_ppm;
+> +	int ret;
 > +
-> +	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
-> +		return -EINVAL;
+> +	guard(spinlock)(&sitf->lock);
 > +
-> +	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
-> +	if (!ratio) {
-> +		dev_err(dev, "CCK frequency above kernel frequency\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	delta = abs(parent_rate - (ratio * rate));
-> +
-> +	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
-> +	if (delta_ppm > 1000) {
-> +		/* If frequency deviation is higher than 1000 ppm return error */
-> +		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
-> +			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
-> +		return -EINVAL;
-> +	} else if (delta_ppm) {
-	if (delta_ppm)
+> +	ret = regmap_set_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
+> +	if (!ret)
+> +		sitf->refcnt++;
+I'd prefer
+	if (ret)
+		return ret;
 
-given returned.
+	sitf->refcnt++;
 
-> +		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
-> +	}
+	return 0;
+
+as then easier to spot good and bad paths.
+Generally errors out of line is where we expect to see them.
+
 > +
-> +	/*
-> +	 * The total divider ratio must be split between proc divider and cck divider. Try to
-> +	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
-> +	 * and fcck.
-> +	 */
-> +	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_start, "stm32-mdf-adc");
 
-min() doesn't work? 
+...
 
-> +	while (ratio % *cckdiv)
-> +		(*cckdiv)--;
-> +	*procdiv = ratio / *cckdiv;
+> +static const struct clk_ops stm32_mdf_sitf_clk_ops = {
+> +	.get_parent = stm32_mdf_sitf_clk_get_parent,
+> +	.set_parent = stm32_mdf_sitf_clk_set_parent,
+> +	.determine_rate = clk_hw_determine_rate_no_reparent,
+> +};
 > +
-> +	if (*procdiv > MDF_PROCDIV_MAX) {
-> +		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
-> +		return -EINVAL;
+> +static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_mdf_sitf *sitf)
+> +{
+> +	static const char *const parents[] = { STM32_MDF_CCK0, STM32_MDF_CCK1 };
+> +
+> +	char *name __free(kfree) = NULL;
+
+See below.
+
+> +	int ret;
+> +
+> +	name = kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
+> +	if (!name)
+> +		return -ENOMEM;
+> +
+> +	sitf->mux.init =
+> +		CLK_HW_INIT_PARENTS(name, parents, &stm32_mdf_sitf_clk_ops, CLK_SET_PARENT_GATE);
+> +	ret = devm_clk_hw_register(dev, &sitf->mux);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register %s\n", name);
+> +
+> +	sitf->sck = devm_clk_hw_get_clk(dev, &sitf->mux, NULL);
+> +
+> +	return PTR_ERR_OR_ZERO(sitf->sck);
+> +}
+
+
+> +int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_sitf *sitf;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	for_each_available_child_of_node_scoped(dev_of_node(dev), child) {
+> +		char *name __free(kfree) = NULL;
+
+See cleanup.h and follow all the comments in here on how to do this...
+
+> +
+> +		if (!of_node_name_eq(child, "sitf"))
+> +			continue;
+> +
+> +		name = kasprintf(GFP_KERNEL, "%pOFP", child);
+
+		char *name __free(kfree) = kasprintf();
+
+> +		if (!name)
+> +			return -ENOMEM;
+> +
+> +		sitf = devm_kzalloc(dev, sizeof(*sitf), GFP_KERNEL);
+
+devm_kzalloc_obj()
+
+> +		if (!sitf)
+> +			return -ENOMEM;
+> +		sitf->dev = dev;
+> +		sitf->mdf = mdf;
+> +
+> +		base = devm_of_iomap(dev, child, 0, NULL);
+> +		if (IS_ERR(base))
+> +			return PTR_ERR(base);
+> +
+> +		sitf->regmap = stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name);
+> +		if (IS_ERR(sitf->regmap))
+> +			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
+> +					     "Failed to init SITF regmap\n");
+> +
+> +		ret = stm32_mdf_sitf_parse(dev, child, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = stm32_mdf_sitf_register_clk(dev, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		list_add(&sitf->entry, &mdf->sitf_list);
 > +	}
 > +
 > +	return 0;
 > +}
+> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+> index f870d9c81169..7371e4227875 100644
+> --- a/drivers/iio/adc/stm32-mdf.h
+> +++ b/drivers/iio/adc/stm32-mdf.h
+> @@ -11,6 +11,7 @@
+>  
+>  #include <linux/bitfield.h>
+>  #include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+>  #include <linux/err.h>
+>  #include <linux/regmap.h>
+>  
+> @@ -22,6 +23,9 @@
+>  #define MDF_IPIDR_REG 0xff8
+>  #define MDF_SIDR_REG 0xffc
+>  
+> +/* Registers offsets relative to sitf base address */
+> +#define MDF_SITFCR_REG 0x00 /* 0x80 * x + offset */
 > +
-> +struct clk_cckx_gate {
-> +	struct clk_hw hw;
-> +	struct regmap	*map;
-> +	u32		map_offset;
-> +	u8		bit_idx;
-> +	u8		flags;
+>  /* Registers offsets relative to filter base address */
+>  #define MDF_BSMXCR_REG 0x00 /* 0x84 * x + offset */
+>  #define MDF_DFLTCR_REG 0x04
+> @@ -180,8 +184,45 @@
+>  #define STM32_MDF_CCK0 "clk_cck0"
+>  #define STM32_MDF_CCK1 "clk_cck1"
+>  
+> +enum stm32_sitf_mode {
+> +	STM32_MDF_MODE_LF_SPI,
+> +	STM32_MDF_MODE_SPI,
+> +	STM32_MDF_MODE_MANCHESTER_R,
+> +	STM32_MDF_MODE_MANCHESTER_F,
+> +	STM32_MDF_MODE_NB,
 > +};
 > +
-> +#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
+> +/*
+I'd make all these kernel doc just for the tools coverage.
 
-> +
-> +static struct clk_cckx_gate clk_cck0 = {
-> +	.map_offset = MDF_CKGCR_REG,
-> +	.bit_idx = 1,
-> +};
-> +
-> +static struct clk_cckx_gate clk_cck1 = {
-> +	.map_offset = MDF_CKGCR_REG,
-> +	.bit_idx = 2,
-> +};
-
-This is the non const static data I'm moaning about below
-
-> +
-> +static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
-> +						  struct stm32_mdf_priv *priv)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct device_node *node = dev_of_node(dev);
-> +	struct clk_hw_onecell_data *clk_data;
-> +	struct property *prop;
-> +	const char *clk_name;
-> +	u32 ckgcr = 0;
-> +	int index = 0, ret, clk_id;
-> +	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
-> +	struct clk_cckx_gate *gate;
-> +
-> +	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
-> +	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
-> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
-> +	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
-> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
-
-I'd rather we avoided the static data. Sure we may be guaranteed there is only one
-instance of this today, but maybe that'll change in future? It's too hard to reason
-about whether we are safe it that happens so best to avoid it.
-
-> +
-> +	clk_cck.priv = priv;
-> +
-> +	ret = devm_clk_hw_register(dev, &clk_cck.hw);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
-> +
-> +	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
-
-devm_kzalloc_flex() IIRC.
-
-> +	if (!clk_data)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * Set num to max number of clock. This allows any clocks indice below maximum in
-> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
-> +	 */
-> +	clk_data->num = STM32_MDF_MAX_CCK;
-> +
-> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
-> +		if (index >= STM32_MDF_MAX_CCK) {
-> +			dev_err(dev, "Too many cck providers defined\n");
-> +			return -EINVAL;
-
-I'd use dev_err_probe() even for fixed return values just because
-it saves needing {}
-
-
-> +		}
-> +
-> +		if (!strncmp(clk_name, "cck0", 4)) {
-> +			clk_id = 0;
-> +		} else if (!strncmp(clk_name, "cck1", 4)) {
-> +			clk_id = 1;
-> +		} else {
-> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
-> +			return -EINVAL;
-> +		}
-> +
-> +		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
-> +		gate->map = priv->regmap;
-> +
-> +		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
-> +					     clk_name);
-> +
-> +		clk_data->hws[clk_id] = mdf_hw[clk_id];
-> +
-> +		/* Configure the CCKx clock as output */
-> +		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
-> +
-> +		index++;
-> +	}
-> +
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
-> +			clk_name ? clk_name : "", ret);
-> +		return ret;
-> +	}
-> +
-> +	/* Configure CKGCR register */
-
-Seems like an overly obvious comment. I'd drop it.
-
-> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
-> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
-> +}
+> + * struct stm32_mdf_sitf - STM32 MDF serial interface data
+> + * @entry: serial interface list head
+> + * @dev: pointer to parent device
+> + * @regmap: regmap for register read/write
+> + * @mdf: mdf common data pointer
+> + * @node: serial interface node handle
+> + * @mux: serial clock mux hardware
+> + * @sck: sitf clock handle
+> + * @lock: sitf state manegement lock
+> + * @refcnt: sitf usage reference counter
+> + * @id: serial interface index
+> + * @mode: sitf mode
+> + */
+> +struct stm32_mdf_sitf {
+> +	struct list_head entry;
 
 
