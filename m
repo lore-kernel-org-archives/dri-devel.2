@@ -2,51 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C462606A696
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFCA606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:19:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldIgUNKI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70A2610E062;
-	Thu, 31 Dec 2026 03:08:22 +0000 (UTC)
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABEB110E062;
- Thu, 31 Dec 2026 03:08:20 +0000 (UTC)
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19, REQID:1ef116b2-4d99-4596-9213-6d0840de03da, IP:0,
- U
- RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
- N:release,TS:-25
-X-CID-META: VersionHash:7db8b62, CLOUDID:b270cf387fc55614809c292d13afe90a,
- BulkI
- D:nil,BulkQuantity:0,SF:102|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:ni
- l,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES
- :1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-User: liupeng01@kylinos.cn
-Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
- (envelope-from <liupeng01@kylinos.cn>)
- (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
- with ESMTP id 530893059; Thu, 31 Dec 2026 11:08:10 +0800
-From: liupeng <liupeng01@kylinos.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, liupeng <liupeng01@kylinos.cn>
-Subject: [PATCH] drm/nouveau/disp: use trained link config for DP SST
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8177510E11D;
+	Thu, 31 Dec 2026 03:19:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4F01D10E11D
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 03:19:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E964A43E6B;
+ Thu, 31 Dec 2026 03:19:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DA71F000DA;
+ Thu, 31 Dec 2026 03:19:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798687141;
+ bh=OOTpIj2LQjn+fy0dcb3UFSvdpG6YrK9Xh/ar+sjaTek=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ldIgUNKIcbPU4dog1MRl5z5PQYEexUVk0Gi0bmMoS5R77bayC3kVJ+D5yoMsUS9Aw
+ pygK8y2FJYCW1yMZwZ+B7x9jzdmyUfXhyBXedUUraHHt+omsyE12UJkcx0GhA+WMpp
+ YzzbbwfoyYJ2tKxkhm29+GIxWdmVTklln1/DO6dNFGxaYCHKGEo+ugP2r396DNaTdM
+ reCkXU5IHuhHnOIlTbB/MQctQSlH6Y9XQom/cubnL8YPDQ7vK8AYHXWWQnvnSOZrfx
+ S7x/3FEG8pYxj1aWyD+fFr/LAGxFosonC4U28WgmV/KA9M0j12BYuv59y7z9txpY8C
+ eECE8L0/8PNAQ==
+Message-ID: <sashiko-outbox-293523@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/nouveau/disp: use trained link config for DP SST
  watermarks
-Date: Thu, 31 Dec 2026 11:07:50 +0800
-Message-ID: <20261231030750.17890-1-liupeng01@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+To: liupeng <liupeng01@kylinos.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
+References: <20261231030750.17890-1-liupeng01@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 03:19:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,130 +50,93 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
-then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
-the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
-describe the link that carries the stream, so they must be derived from
-the configuration training selected in outp->dp.lt.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/nouveau: nv50_sor_dp_watermark_sst() zero check bypassed
+  on failed train
+--
 
-The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
-nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
-MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
-for example with a marginal cable or an adapter, dp.lt is lower than
-dp.link_* and the calculation is sized for a link that does not exist:
-for 1920x1080@60 10bpc the function produces hblanksym 1449 and
-vblanksym 10241 for 4x810000, but 960 and 6823 for 4x540000.
+commit 3cf3471a090b82acd3a732f026e1685590471d45
+Author: liupeng <liupeng01@kylinos.cn>
 
-The nvkm display supervisor already computes the same quantities from
-the trained ior->dp values copied by nvkm_dp_train(); the GSP-RM path
-added in commit 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-is the one that uses the advertised maximum.  Use dp.lt here as well,
-and return early when training left no configuration behind (lt.bw or
-lt.nr is zero), as commit 449c2357bad7 does in the supervisor.
+drm/nouveau/disp: use trained link config for DP SST watermarks
 
-Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
+This commit updates nv50_sor_dp_watermark_sst() to compute DP SST
+watermarks and blanking symbols from the trained link configuration in
+outp->dp.lt rather than the sink's advertised maximums, and adds an
+early return if link_bw or link_nr is zero.
 
-  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
-  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
-  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
+uveau/dispnv50/disp.c
+> index 9966c02ffeccb..c4f7d62869911 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+> @@ -1618,8 +1618,10 @@ static bool
+>  nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+>  			  struct nv50_head *head, struct nv50_head_atom *asyh)
+>  {
+> +	const u32 link_bw =3D outp->dp.lt.bw;
+> +	const u32 link_nr =3D outp->dp.lt.nr;
+>  	bool enhancedFraming =3D outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED=
+_FRAME_CAP;
+> -	u64 minRate =3D outp->dp.link_bw * 1000;
+> +	u64 minRate =3D (u64)link_bw * 1000;
 
-The fallback path was exercised with a test-only change (not part of this
-patch) that skips the highest rate when the next lower rate still
-satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained at
-4x540000 changed from 22/1449/10241 to 22/960/6823, and 1920x1080@120
-10bpc trained at 4x540000 changed from 24/715/5114 to 25/473/3405.
+[ ... ]
 
-An AI coding assistant (OpenAI Codex) was used for the code analysis
-and to draft this changelog.  The submitter reviewed the change, ran the
-builds and measurements described above, and is responsible for the
-submission.
+> @@ -1645,22 +1647,23 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder =
+*outp,
+>  	u64 NumBlankingLinkClocks;
+>  	u32 MinHBlank;
+> =20
+> +	if (!link_bw || !link_nr)
+> +		return false;
 
-Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-Cc: stable@vger.kernel.org
-Signed-off-by: liupeng <liupeng01@kylinos.cn>
+[Severity: Medium]
+Does this guard catch failed link training from nouveau_dp_train()?
 
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+nv50_sor_atomic_enable() ignores the return value of nouveau_dp_train()
+and calls nv50_sor_dp_watermark_sst() unconditionally.  In
+nouveau_dp_train(), outp->dp.lt.nr and outp->dp.lt.bw are written
+before each attempt and left set if all attempts fail:
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 9966c02ffecc..c4f7d6286991 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1618,8 +1618,10 @@ static bool
- nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 			  struct nv50_head *head, struct nv50_head_atom *asyh)
- {
-+	const u32 link_bw = outp->dp.lt.bw;
-+	const u32 link_nr = outp->dp.lt.nr;
- 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
--	u64 minRate = outp->dp.link_bw * 1000;
-+	u64 minRate = (u64)link_bw * 1000;
- 	unsigned tuSize = 64;
- 	unsigned waterMark;
- 	unsigned hBlankSym;
-@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
- 	u64 pixelClockHz = asyh->mode.clock * 1000;
- 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
--	u32 numLanesPerLink = outp->dp.link_nr;
-+	u32 numLanesPerLink = link_nr;
- 	u32 numSymbolsPerLine;
- 	u32 BlankingBits;
- 	u32 surfaceWidthPerLink;
-@@ -1645,22 +1647,23 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	u64 NumBlankingLinkClocks;
- 	u32 MinHBlank;
- 
-+	if (!link_bw || !link_nr)
-+		return false;
-+
- 	if (outp->outp.info.dp.increased_wm) {
- 		watermarkAdjust = DP_CONFIG_INCREASED_WATERMARK_ADJUST;
- 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
- 	}
- 
--	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
--	{
-+	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
- 		return false;
--	}
- 
- 	//
- 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
- 	// 0 active symbols. This may cause HW hang. Bug 200379426
- 	//
- 	if ((bEnableDsc) &&
--	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
-+	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
- 	{
- 		return false;
- 	}
-@@ -1672,7 +1675,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
- 
--	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
-+	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
- 
- 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
- 		return false;
-@@ -1683,7 +1686,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	//  Bounds check the watermark
- 	//
--	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
-+	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
- 
- 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
- 		return false;
--- 
-2.53.0
+drivers/gpu/drm/nouveau/nouveau_dp.c:nouveau_dp_train() {
+    ...
+	for (int nr =3D outp->dp.link_nr; nr; nr >>=3D 1) {
+		for (int rate =3D 0; rate < outp->dp.rate_nr; rate++) {
+			if (outp->dp.rate[rate].rate * nr >=3D min_rate) {
+				outp->dp.lt.nr =3D nr;
+				outp->dp.lt.bw =3D outp->dp.rate[rate].rate;
+				outp->dp.lt.mst =3D mst;
+				if (nouveau_dp_train_link(outp, false))
+					goto done;
+			}
+		}
+	}
+
+	ret =3D false;
+    ...
+}
+
+When training fails after trying at least one candidate (for example
+with an unplugged sink or a bad cable), both fields keep the last
+failed configuration.  This check is bypassed, so watermarks for that
+failed link are still submitted to GSP-RM via nvif_outp_dp_sst().
+
+Clearing outp->dp.lt.nr and outp->dp.lt.bw on failure in
+nouveau_dp_train(), or skipping nv50_sor_dp_watermark_sst() when
+nouveau_dp_train() returns false, would avoid configuring an untrained
+link.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231030750.1789=
+0-1-liupeng01@kylinos.cn?part=3D1
