@@ -2,52 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A4606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 23:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146DB606A6A3
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 23:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSy5xwIt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAzSNnKI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9223210E8CC;
-	Thu, 31 Dec 2026 23:41:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E31510E8D1
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:41:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6177E4431D;
- Thu, 31 Dec 2026 23:41:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DBA1F000C4;
- Thu, 31 Dec 2026 23:41:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798760460;
- bh=ZcOHWlXNi00LBfUXWoiNZey+JvUhTRLNSBMVqhnBIac=;
- h=Subject:From:In-Reply-To:References:Date:To:Cc;
- b=lSy5xwIt4podDpppi5eTRLuHMkd8KlumlxRXnro77xPEcQmxv1cgK+5+PHBu4c/Mf
- xOKBIRATVQesJDepOWoAxtH0sWxMtqlFI7xQixx4Y6vGQphelwMiTaui9yEk5H0AuU
- BX/sVuq18nkyeUKZPkzy/+p3++r1PkVp6bDyosfUOUz3U+LkuUrsJ+gm91ybM9xKFC
- HQsum9ZSQU+x05xBOhDIO4fduZJ4K4W4ZtTME5yuPPcorYQz40vH3lADl7twJZhDF9
- xuSnBDDLtSslJQQTkyWGMuRlrwJlGXU39GfbAnU7rm7GyfD6rgIfAgogt2na/YPvoe
- 7hN8+1ulviYaw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
- by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- 3CB82380820F; Thu, 31 Dec 2026 23:41:00 +0000 (UTC)
-Subject: Re: [git pull] drm fixes for 7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAPM=9tw16ka9eCQxqXx7_8ZFZJudd3DcBV18WHi=U91c6ka_Wg@mail.gmail.com>
-References: <CAPM=9tw16ka9eCQxqXx7_8ZFZJudd3DcBV18WHi=U91c6ka_Wg@mail.gmail.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <CAPM=9tw16ka9eCQxqXx7_8ZFZJudd3DcBV18WHi=U91c6ka_Wg@mail.gmail.com>
-X-PR-Tracked-Remote: https://gitlab.freedesktop.org/drm/kernel.git
- tags/drm-fixes-2027-01-01-1
-X-PR-Tracked-Commit-Id: 37f23d0c103e4c7baf8f1667e5e66150bbad4e5f
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-Message-Id: <179876045895.40458.347333417568085262.pr-tracker-bot@kernel.org>
-Date: Thu, 31 Dec 2026 23:40:58 +0000
-To: Dave Airlie <airlied@gmail.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>,
- dri-devel <dri-devel@lists.freedesktop.org>,
- LKML <linux-kernel@vger.kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B40610E36A;
+	Thu, 31 Dec 2026 23:59:43 +0000 (UTC)
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A65910E36A
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:59:37 +0000 (UTC)
+Received: by mail-dl1-f43.google.com with SMTP id
+ a92af1059eb24-1e1a25c75d3so1884813c88.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:59:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798761576; x=1799366376; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Lf9Wf9BEC3bnVV6R5JZJyWV5COxc9/+jlJyLMG6G3FI=;
+ b=sAzSNnKI8+FlS8b7ODdEGDYInM5EuZuYykHQ5Mq1dKQD7hGgJ8aCnSPcxvh9dcQk4Z
+ mNWSm+3/Zvc5vQDJrB0XH6LeBaP68x2YwD/1qQ6rbYdUrqXDTdmP3wXLMt+6kvQLnQGq
+ RNRlzSeoYSefqwZ6Sn7wtP7os5kVkL5dUooIoG2sm+JbNFISwSfPg+lDIEyJaSGKWKK+
+ 4HfLgm5JPjBSBfRq2/AOUJOigITHCd+n1VZaIoV5P06hndGD7zp2jHk4xcx2yPTNfsOL
+ fCSL5k9KcIw3+6sx0C3PM1Perd3lF/2PKDFFlGvqnokjTq4D40Ah/tjce+sXZ9XCaHc2
+ Yu+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798761576; x=1799366376;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Lf9Wf9BEC3bnVV6R5JZJyWV5COxc9/+jlJyLMG6G3FI=;
+ b=usrhXt6JOD0J556cDDqsIyaEe6cTSOZqDME0HZu/zP6f/BLPbpfKf5lRvXk8sWr9FD
+ +zFjIP/ji0RfAWflSYATfAbl/Ho+Tryn3Ssvfqav5nUzJ6E7W+CMuoD8yB8R2dFBUyRv
+ IdneNVeQnVi8OUi+l8XgMcmETbkJzU6akYAsCmdW4A81MXA8JFGMI1HALpivru/hXL3j
+ ZqpX9XMu3t21Q7WgSe7DSgGxxl6+zTy01uTE0ElyKDihFWXgrq1ObikaeuvWa8rIhMZs
+ PelMsPC775Phvcs1rp4K2r/Sd23Y0y7lc/8fJDdzzdXGXTWxhOVHiU9hmBZLQJmqxABW
+ TIgw==
+X-Gm-Message-State: AB4q+uHJhjVMjiz44juGC0+jq6073MUZRhV4zPiE34MVpBb3SEeDThI2
+ /gZoefUBfj3VtZehiOmSpjwIkSWrCAX5WS4zCnXANHpJHIxp33JAbg0ClvaAnnNz
+X-Gm-Gg: AZFdTZdEI87MfU1p6gTC0+hmldzggzqgzJFww1J+Qib6JrbbMpuWa24sSNw67B82df+
+ HLaHjQQa/SD7dD9di1kiBWqSQ3+WDP7CPhd0BFZFbj9CId3qGvpPRsyeqgTSgcv3uusDTfVaqeL
+ nQCdZqCg+iZ/EdsR3/1gejEzpE45l8FUDWTEgrLJcyxjX+BoJ3wR2SdFqPjdS24Lo/K9T57l5Zi
+ YwNBaoQkywIJka23JLve7qDC6m2xuBD/cV0/hhrhNlaO3M2wZa7LuEzMOVLFNyNjT2qTGL41VWM
+ Krcbsk4yYN5sDXW+okrLDJKackD3L9EFZztFS7ZWh/cIGM/62E6WZfDyaiXJkN3641aYkDH5NB+
+ pC+RWUDkErDevLrj6peDvgh5c61nU9QAep6Ob/nHkiN2Sj8lUxYxtASbCYhWRBHzkYU1MA4hVFl
+ gxlGxMwxBvMXm6pWW29u64peITU81jdFhzLCfCMY4F3Ad0/VPlnSp3DRba6MeINp+ag0+Iijmfk
+ 4D2+R5waCKCEdsQt6jXTTRcSbRRj2aaqnZ9QQ/SciXvgnZ5uOLrUSAW0YMgomkNkDjyuWmIV1rk
+ jtlJjguEXG0PqAulHbDcohBQU20vMxQw31klYc/OaMQn9yZ4CRFwJAl8PQaGCa6ysQkg5CFkcbd
+ eMT68Z3AQnpF1
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id
+ 5a478bee46e88-38b277f529amr43936648eec.32.1798761576179; 
+ Thu, 31 Dec 2026 15:59:36 -0800 (PST)
+Received: from localhost.localdomain
+ ([2804:1254:20a2:ce00:88cb:af9b:d45c:814b])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d3c078a3dsm68974685eec.26.2026.12.31.15.59.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 15:59:35 -0800 (PST)
+From: Gabriel Gama <operatingsystemsdepression@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Gabriel Gama <operatingsystemsdepression@gmail.com>
+Subject: [PATCH 0/2] drm/gma500: Identify the Poulsbo MSVDX decoder
+Date: Thu, 31 Dec 2026 20:59:21 -0300
+Message-ID: <20261231235923.18841-1-operatingsystemsdepression@gmail.com>
+X-Mailer: git-send-email 2.47.3
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,23 +80,27 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The pull request you sent on Fri, 1 Jan 2027 08:51:59 +1000:
+Hi,
 
-> https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2027-01-01-1
+I've been working on video decoding on my Dell Inspiron Mini 12.
+This series adds the MSVDX register aperture and a default-off auxiliary
+device for Poulsbo (8086:8108, revision 06).
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/4282ca8931bb8199f569bb2bb46752b22b6b31f4
+The series does not load firmware, touch decoder registers, enable DMA
+or expose a video node. The actual decoder will follow separately.
 
-Thank you!
+The original draft was built against Linux v7.4 on i386, including
+built-in and modular configurations (linked object only, not a .ko).
+This passive series has not been tested on hardware.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+
+Happy New Year!
+Gabriel
