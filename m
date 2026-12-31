@@ -2,32 +2,32 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758D0606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF22606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPtcTnd4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M//BvHfx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C6B7710E19A;
-	Thu, 31 Dec 2026 19:08:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C24F410E19A
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:08:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5389310E521;
+	Thu, 31 Dec 2026 19:13:21 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B9D4A10E521
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:13:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BEEF460CBA;
- Thu, 31 Dec 2026 19:08:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0AE1F000C4;
- Thu, 31 Dec 2026 19:08:20 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6DF1C40399;
+ Thu, 31 Dec 2026 19:13:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654441F000C4;
+ Thu, 31 Dec 2026 19:13:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798744111;
- bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=;
+ s=k20260515; t=1798744395;
+ bh=Swu5Bn8ZlWpvS+LdSVjmvxg8pvZ9oSRSh1Rn5QvfaOg=;
  h=Date:From:To:Cc:Subject:In-Reply-To:References;
- b=TPtcTnd4TcESv5YAIk07V2oL3BFwRxj5yUu/42loTqo310tOccsCsgb9kOSgSGHGI
- zsQ09YE8DOs0RvAVGy+XOvIOZ6u2VG5KYibK81RYjGjfm2LRVF94h+GWjkDqneRAYR
- IYZh9k7kAlqNgh8bY5mKCH3MzJU0qxV2cI5QB9A2RRvIT2HfAMgn9ibtTFcnlLECwN
- UErxMquOZHukCZzGRy1Tz+M0nfNiSX5b11qCZsh2u0piCHAX40dPm5j+g/r/492+0T
- OxgWFWygyle363qMxu2UBlEzAHyJvxAgln/2Ez3LaCZgksEnRfGmPwqd8RbVjHW3u9
- junGPeCazJ4IA==
-Date: Thu, 31 Dec 2026 19:08:15 +0000
+ b=M//BvHfxfhaZ1oX1nnesuU2dxgE3j/0vjXSHZLLevvAMUjs065FMH+u/NP/yBxe8N
+ Ro28jqxtYJaoozRP4cA/GHONRyROy1nIleD96uocuXQA8TfxZpbq+zw3ykaboF83We
+ 6o6JwAeZ9ef6ohIfI1Zt7XpdUy9Gxejk1QOUMqAuz1QLIPivd9tb2D89ihS1KJmy88
+ TF/A9s1Po7I91HjwtNEx3AGBKVWeQ0Nc7/ii9wHN3OVaiKeWLwigMsXWb5VenO2D2O
+ XcggLIMqiRwqeu9ZiF/GJKlUcqljz9ZTxt9XWLShAqabdQKMQmK0NjZZusIpomaGMV
+ u6ZmiwGaTRmaQ==
+Date: Thu, 31 Dec 2026 19:12:59 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Olivier Moysan <olivier.moysan@foss.st.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -47,12 +47,12 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
  <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
  <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
+Subject: Re: [PATCH v3 05/12] iio: adc: stm32-mdf: add digital filter device
  support
-Message-ID: <20261231190815.29ae35f8@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+Message-ID: <20261231191259.3f4af5bb@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-5-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-5-62589170d6fd@foss.st.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -77,200 +77,220 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:09 +0100
+On Tue, 15 Dec 2026 18:38:10 +0100
 Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> The MDF serial interfaces receive the bitstreams from external sigma delta
-> modulators supporting SPI and Manchester protocols.
+> The digital filters ensure the decimation of the bitstream signal
+> received from serial interfaces, through a bitstream matrix (BSMX).
 > 
-> Select an external serial clock or an MDF CCK output, validate the clock
-> requirements of each mode and program the serial interface.
-> Expose reference-counted start and stop helpers so that multiple filters
-> can share an interface.
+> Introduce the digital filter driver structures, register map and platform
+> driver as the foundation for analog conversion and digital microphone
+> support.
+> 
+> Manage configuration of digital filters such as the CIC mode, reshape
+> filter bypass, high-pass cutoff, synchronization, interleave and
+> acquisition delay.
+> 
+> Manage also connection beteween filters and serial interfaces through
+> BSMX.
 > 
 > Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+> ---
+Mostly repeats of comments on earlier patches. 
 
-A few things inline.
-
-> diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-mdf-serial.c
+> diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+> index 811ef85a88fb..028f33f3d15a 100644
+> --- a/drivers/iio/adc/Makefile
+> +++ b/drivers/iio/adc/Makefile
+> @@ -146,6 +146,7 @@ obj-$(CONFIG_STM32_ADC_CORE) += stm32-adc-core.o
+>  obj-$(CONFIG_STM32_ADC) += stm32-adc.o
+>  obj-$(CONFIG_STM32_DFSDM_ADC) += stm32-dfsdm-adc.o
+>  obj-$(CONFIG_STM32_DFSDM_CORE) += stm32-dfsdm-core.o
+> +obj-$(CONFIG_STM32_MDF_ADC) += stm32-mdf-adc.o
+>  obj-$(CONFIG_STM32_MDF_CORE) += stm32-mdf.o
+>  stm32-mdf-y := stm32-mdf-core.o stm32-mdf-serial.o
+>  obj-$(CONFIG_STMPE_ADC) += stmpe-adc.o
+> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
 > new file mode 100644
-> index 000000000000..58a1c69169b0
+> index 000000000000..e906bf727257
 > --- /dev/null
-> +++ b/drivers/iio/adc/stm32-mdf-serial.c
-> @@ -0,0 +1,240 @@
+> +++ b/drivers/iio/adc/stm32-mdf-adc.c
 
-> +/**
-> + * stm32_mdf_sitf_start() - Enable an MDF serial interface
-> + * @sitf: Serial interface to enable
-> + *
-> + * Enable the serial interface and increment its active-user count on success. Each successful call
-> + * must be balanced by stm32_mdf_sitf_stop().
-> + *
-> + * Return: 0 on success, or a negative error code on failure.
-> + */
-> +int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf)
+> +
+> +static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_adc *adc)
 > +{
-> +	int ret;
+> +	struct stm32_mdf_adc *adcm;
+> +	struct fwnode_handle *sitf_node;
+> +	struct fwnode_handle *filt_node;
+> +	struct fwnode_reference_args args;
+> +	int ret, stream, buf_size = 1;
+> +	u32 idx, bsmx, val;
 > +
-> +	guard(spinlock)(&sitf->lock);
+> +	ret = device_property_read_u32(dev, "reg", &idx);
+> +	if (ret) {
+> +		dev_err(dev, "Could not get filter index: %d\n", ret);
+> +		return ret;
+
+I guess only going to be called from probe? Use dev_err_probe() if so.
+
+> +	}
 > +
-> +	ret = regmap_set_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
-> +	if (!ret)
-> +		sitf->refcnt++;
-I'd prefer
-	if (ret)
-		return ret;
-
-	sitf->refcnt++;
-
-	return 0;
-
-as then easier to spot good and bad paths.
-Generally errors out of line is where we expect to see them.
-
+> +	if ((idx - 4) % 0x80) {
+> +		dev_err(dev, "Unexpected reg property value [%x]\n", idx);
+> +		return -EINVAL;
+> +	}
 > +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_start, "stm32-mdf-adc");
-
-...
-
-> +static const struct clk_ops stm32_mdf_sitf_clk_ops = {
-> +	.get_parent = stm32_mdf_sitf_clk_get_parent,
-> +	.set_parent = stm32_mdf_sitf_clk_set_parent,
-> +	.determine_rate = clk_hw_determine_rate_no_reparent,
-> +};
+> +	adc->fl_id = (idx >> 7) - 1;
+> +	if (adc->fl_id >= adc->mdf->nbf) {
+> +		dev_err(dev, "Wrong filter index [%d]\n", adc->fl_id);
+> +		return -EINVAL;
+> +	}
+> +	adc->node = dev_fwnode(dev);
 > +
-> +static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_mdf_sitf *sitf)
-> +{
-> +	static const char *const parents[] = { STM32_MDF_CCK0, STM32_MDF_CCK1 };
+> +	if (device_property_present(dev, "st,sync")) {
+> +		filt_node = fwnode_find_reference(dev_fwnode(dev), "st,sync", 0);
+> +		if (IS_ERR(filt_node)) {
+> +			dev_err(dev, "Failed to get filter sync handle %ld\n", PTR_ERR(filt_node));
+> +			return PTR_ERR(filt_node);
+> +		}
+> +		adc->synced = true;
 > +
-> +	char *name __free(kfree) = NULL;
-
-See below.
-
-> +	int ret;
+> +		adcm = stm32_mdf_get_filter_by_handle(adc->mdf, filt_node);
+> +		fwnode_handle_put(filt_node);
+> +		if (!adcm)
+> +			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to get filter synchro\n");
 > +
-> +	name = kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
-> +	if (!name)
+> +		/* The Synchronized master filter is the TRGO trigger source */
+> +		adcm->trgo = true;
+> +	}
+> +
+> +	if (device_property_present(dev, "st,delay")) {
+> +		ret = device_property_read_u32(dev, "st,delay", &val);
+> +		if (ret) {
+> +			dev_err(dev, "Could not get filter delay: %d\n", ret);
+> +			return ret;
+> +		}
+> +		adc->delay = val;
+> +	}
+> +
+> +	/*
+> +	 * In interleave mode, filters [1..n] reuse filter 0's configuration instead of parsing
+> +	 * their own filter properties.
+> +	 */
+> +	if (!MDF_IS_FILTER0(adc) && adc->fl_id < adc->mdf->nb_interleave) {
+> +		adc->interleaved = true;
+> +	} else {
+> +		ret = stm32_mdf_get_filters_config(dev, adc);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave) {
+> +			/* Filter 0 is the TRGO trigger source in interleave mode */
+> +			adc->trgo = true;
+> +			adc->interleaved = true;
+> +			buf_size = adc->mdf->nb_interleave;
+> +		}
+> +	}
+> +
+> +	adc->buffer = devm_kcalloc(dev, buf_size, sizeof(u32), GFP_KERNEL);
+
+dev_kzalloc_objs()
+
+> +	if (!adc->buffer)
 > +		return -ENOMEM;
 > +
-> +	sitf->mux.init =
-> +		CLK_HW_INIT_PARENTS(name, parents, &stm32_mdf_sitf_clk_ops, CLK_SET_PARENT_GATE);
-> +	ret = devm_clk_hw_register(dev, &sitf->mux);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to register %s\n", name);
-> +
-> +	sitf->sck = devm_clk_hw_get_clk(dev, &sitf->mux, NULL);
-> +
-> +	return PTR_ERR_OR_ZERO(sitf->sck);
-> +}
-
-
-> +int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf)
-> +{
-> +	struct stm32_mdf_sitf *sitf;
-> +	void __iomem *base;
-> +	int ret;
-> +
-> +	for_each_available_child_of_node_scoped(dev_of_node(dev), child) {
-> +		char *name __free(kfree) = NULL;
-
-See cleanup.h and follow all the comments in here on how to do this...
-
-> +
-> +		if (!of_node_name_eq(child, "sitf"))
-> +			continue;
-> +
-> +		name = kasprintf(GFP_KERNEL, "%pOFP", child);
-
-		char *name __free(kfree) = kasprintf();
-
-> +		if (!name)
-> +			return -ENOMEM;
-> +
-> +		sitf = devm_kzalloc(dev, sizeof(*sitf), GFP_KERNEL);
-
-devm_kzalloc_obj()
-
-> +		if (!sitf)
-> +			return -ENOMEM;
-> +		sitf->dev = dev;
-> +		sitf->mdf = mdf;
-> +
-> +		base = devm_of_iomap(dev, child, 0, NULL);
-> +		if (IS_ERR(base))
-> +			return PTR_ERR(base);
-> +
-> +		sitf->regmap = stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name);
-> +		if (IS_ERR(sitf->regmap))
-> +			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
-> +					     "Failed to init SITF regmap\n");
-> +
-> +		ret = stm32_mdf_sitf_parse(dev, child, sitf);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = stm32_mdf_sitf_register_clk(dev, sitf);
-> +		if (ret)
-> +			return ret;
-> +
-> +		list_add(&sitf->entry, &mdf->sitf_list);
+> +	/* Retrieve serial interface */
+> +	ret = fwnode_property_get_reference_args(dev_fwnode(dev), "st,sitf", NULL, 1, 0, &args);
+> +	if (ret) {
+> +		dev_err(dev, "Serial interface node not found: %d\n", ret);
+> +		return ret;
 > +	}
+> +	sitf_node = args.fwnode;
+> +
+> +	/* Get stream index */
+> +	if (args.nargs != 1) {
+> +		dev_err(dev, "Failed to get stream index in st,sitf property\n");
+> +		fwnode_handle_put(sitf_node);
+> +		return -EINVAL;
+> +	}
+> +	stream = args.args[0];
+> +
+> +	/* Retrieve SITF data from the firmware node. */
+> +	ret = stm32_mdf_get_sitf(dev, adc, sitf_node);
+> +	fwnode_handle_put(sitf_node);
+> +	if (ret)
+> +		return ret;
+> +
+> +	bsmx = adc->sitf->id * 2 + stream;
+> +
+> +	dev_dbg(dev, "Digital filter [%d] linked to sitf [%d]\n", adc->fl_id, adc->sitf->id);
+> +
+> +	/* Only support BSMX filter source right now */
+> +	adc->datsrc = STM32_MDF_DATSRC_BSMX;
+> +
+> +	/* Configure BSMXCR */
+> +	ret = regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
+> +				 FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+> +	if (ret)
+> +		return ret;
+> +
+> +	list_add(&adc->entry, &adc->mdf->filter_list);
 > +
 > +	return 0;
 > +}
-> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
-> index f870d9c81169..7371e4227875 100644
-> --- a/drivers/iio/adc/stm32-mdf.h
-> +++ b/drivers/iio/adc/stm32-mdf.h
-> @@ -11,6 +11,7 @@
->  
->  #include <linux/bitfield.h>
->  #include <linux/clk.h>
-> +#include <linux/clk-provider.h>
->  #include <linux/err.h>
->  #include <linux/regmap.h>
->  
-> @@ -22,6 +23,9 @@
->  #define MDF_IPIDR_REG 0xff8
->  #define MDF_SIDR_REG 0xffc
->  
-> +/* Registers offsets relative to sitf base address */
-> +#define MDF_SITFCR_REG 0x00 /* 0x80 * x + offset */
 > +
->  /* Registers offsets relative to filter base address */
->  #define MDF_BSMXCR_REG 0x00 /* 0x84 * x + offset */
->  #define MDF_DFLTCR_REG 0x04
-> @@ -180,8 +184,45 @@
->  #define STM32_MDF_CCK0 "clk_cck0"
->  #define STM32_MDF_CCK1 "clk_cck1"
->  
-> +enum stm32_sitf_mode {
-> +	STM32_MDF_MODE_LF_SPI,
-> +	STM32_MDF_MODE_SPI,
-> +	STM32_MDF_MODE_MANCHESTER_R,
-> +	STM32_MDF_MODE_MANCHESTER_F,
-> +	STM32_MDF_MODE_NB,
-> +};
+> +static int stm32_mdf_adc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct stm32_mdf_adc *adc;
+> +	struct iio_dev *iio;
+> +	struct resource *res;
+> +	void __iomem *base;
+> +	int ret;
 > +
-> +/*
-I'd make all these kernel doc just for the tools coverage.
+> +	iio = devm_iio_device_alloc(dev, sizeof(*adc));
+> +	if (!iio) {
+> +		dev_err(dev, "Failed to allocate IIO device\n");
 
-> + * struct stm32_mdf_sitf - STM32 MDF serial interface data
-> + * @entry: serial interface list head
-> + * @dev: pointer to parent device
-> + * @regmap: regmap for register read/write
-> + * @mdf: mdf common data pointer
-> + * @node: serial interface node handle
-> + * @mux: serial clock mux hardware
-> + * @sck: sitf clock handle
-> + * @lock: sitf state manegement lock
-> + * @refcnt: sitf usage reference counter
-> + * @id: serial interface index
-> + * @mode: sitf mode
-> + */
-> +struct stm32_mdf_sitf {
-> +	struct list_head entry;
+Hmm. Given this is basically a memory allocation + init that shouldn't
+fail we should be able to rely on usual case of don't print additional
+errors on -ENOMEM. So drop that. Or point out where we need more info
+to be printed in the core!
 
-
+> +		return -ENOMEM;
+> +	}
+> +	iio->modes = INDIO_DIRECT_MODE;
+> +
+> +	adc = iio_priv(iio);
+> +	adc->mdf = dev_get_drvdata(dev->parent);
+> +
+> +	platform_set_drvdata(pdev, iio);
+> +
+> +	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+> +	if (IS_ERR(base))
+> +		return dev_err_probe(dev, PTR_ERR(base), "Failed to get resource\n");
+> +	adc->phys_addr = res->start;
+> +
+> +	adc->regmap = stm32_mdf_regmap_init(dev, adc->mdf->kclk, base, &stm32_mdf_regmap_cfg);
+> +	if (IS_ERR(adc->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(adc->regmap), "Failed to init regmap\n");
+> +
+> +	ret = stm32_mdf_adc_parse_properties(dev, adc);
+> +	if (ret)
+> +		return ret;
+> +
+> +	adc->dev = dev;
+> +
+> +	return 0;
+> +}
+> +
+> +static void stm32_mdf_adc_remove(struct platform_device *pdev)
+> +{
+> +	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +
+> +	if (!MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
+> +		iio_device_unregister(indio_dev);
+> +
+> +	list_del(&adc->entry);
+> +}
