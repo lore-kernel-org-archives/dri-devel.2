@@ -2,82 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D802C606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 05:57:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlHJYNlr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BC6606A689
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 06:10:37 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 000DE10F200;
-	Thu, 31 Dec 2026 05:57:15 +0000 (UTC)
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
- [74.125.82.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 654E010F200
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 05:57:09 +0000 (UTC)
-Received: by mail-dy1-f179.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso14233943eec.0
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 21:57:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798696628; x=1799301428; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=uSWh/UPmUzsj0EPUGB3QhbmeFZU1tnxAmet928okpMI=;
- b=GlHJYNlrwPPgR01IvWtJJVF89YkW9uZr9gAFe3Si8/myXfQsqSyFQhEeELpbJmR5d2
- vWg0Pk0D1OBbKKNxW0e4lJrDm32KGcVeBby543V1Fi/fMm7r0sq27cklQsfQneIWF89G
- SusP9KyA4tuZPK+04obKYcwNjgRgvcOMvAosof1tyoQcHdYT8IqyHJf9vl1v0AHrk1E1
- Wy87t8+VWRZiOVvYjtD+ACedkXg3h08y3yKTUnHlZ3Eqr01gVYjt//ckhLnzSGynDOsb
- MnehiNzO9vg3GbFe0EHqxiNTTzw2hkfkCyJnO/zA7g/ivJvg2JnoYltX4azEeQn9SPVI
- H4MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798696628; x=1799301428;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=uSWh/UPmUzsj0EPUGB3QhbmeFZU1tnxAmet928okpMI=;
- b=CEKID4g24dx/w5dOWnm5qw1x6Hp5KVHx3HF+us3tkAqgA1D0WhWt75FOAFl+BPIb/F
- 2MtTtOYhypa6COMgnvCx3i8eV/wty5WyyDFF5CcKTOIHI4/5pcMYxjGvuskRJcozO5RH
- TvtU+hRdcoRY8vF2FNAIy9a7c7omph0XP+nLt5Pqsr1q1uo1m/e2FGo8YRpLfmLGtxQy
- yaYyl/aqgMYsxoZKjE0xFf518ue0g8jDYYeETIQ93cnldVt78yfjfPSWBCs4528kLGE6
- hfMANa6OSdop8C6IdxD+7H67GV9axX/4flJqjMl4ImO6DtLsAbBiqnJ75J79YXX8ZFpK
- UbUA==
-X-Gm-Message-State: AB4q+uGnUU41FT5rIKvwcfndqvuPaT4Enb8sGRzVU9BaX5WnnOfZzsVf
- ly8r6L3fkUTvgPqXWNE8mYFshP7l1St6pmFVXgFnLd0KZOzoBtJBRpfw
-X-Gm-Gg: AZFdTZcRhsehs8W/IpCQBHZGm2sRg4W9pwdZK0iL/53hRqONoJJOOQ4/GX3LPUQtTA7
- UKpXk0QqjR8jVOxLH3RBIFsoEobyOopl6lbkF8F8sUecPsASZ4cJm7PbiXoi8V//m0aXsO32Gkk
- yGDVENaDMvRqP4b7lqOVN9isDUftIwOZcozlJXF21xA2ma/iGPYklpdkLqnTxHmbBqRCXQFG2fJ
- rZgZFbgGz43aeigz4lge8A+VPwg52m8ps5n/UhhT81+Q5TIP40EGY8iB4ignRYdmg2kfe0qQeWu
- NjphS7yxfG+c0aFp7s90VRQgb5osGjdh4tsmgWmXCh2GN/8Watocwfq8g7YaJz0nJTRm4j3vdXh
- xrfmqKu/CgicKiK+TyMRQKdJVE0FGzzeJ7S/LWG+HEY+XLU4DDnAEy+gZzYR7ILRD3N8mRGjIHy
- x2UhAHqVEcHNFYPWjHh/JteNWmdywgKaxsjhnK1++OG6uGS8REHMo+WqAIudlAq8tUNfdARtuhY
- RKx94KOEHK1TxrElmw4NHsAu5SMZopKq78/Z21VWceGUxSC0ca+xCjFaxjihE0/zwCPjcx2uZ48
- +EX98lyItCaeCQO9GJ1e+30w6XKgYMwxT33D77eJPx2oK8u1wJiiatcHmtPezg0JqjXDQs5o5Sx
- z9mHbZiC5N491mmDq9MjyQTuPvh7/
-X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id
- 5a478bee46e88-38b2785b111mr44700467eec.11.1798696628531; 
- Wed, 30 Dec 2026 21:57:08 -0800 (PST)
-Received: from ?IPV6:2600:8800:1aa1:b100:4170:27d3:67b4:3067?
- ([2600:8800:1aa1:b100:4170:27d3:67b4:3067])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d047cd103sm89406646eec.0.2026.12.30.21.57.07
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 21:57:08 -0800 (PST)
-Message-ID: <44e09d15-935e-484d-a18b-75be549b0012@gmail.com>
-Date: Wed, 30 Dec 2026 22:57:07 -0700
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7513C10F216;
+	Thu, 31 Dec 2026 06:10:36 +0000 (UTC)
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A1C210F216;
+ Thu, 31 Dec 2026 06:10:34 +0000 (UTC)
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19, REQID:2a7c4017-8167-4bb7-8778-00ce542b5a8f, IP:0,
+ U
+ RL:25,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+ ION:release,TS:25
+X-CID-META: VersionHash:7db8b62, CLOUDID:e4b4168ef3c4029730250dc3e457381b,
+ BulkI
+ D:nil,BulkQuantity:0,SF:81|82|102|865|898,TC:nil,Content:0|15|50|99,EDM:5,
+ IP:nil,URL:99|85|11|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,
+ OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+ (envelope-from <liupeng01@kylinos.cn>)
+ (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+ with ESMTP id 1875389874; Thu, 31 Dec 2026 14:10:25 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, liupeng <liupeng01@kylinos.cn>
+Subject: [PATCH v2] drm/nouveau/disp: use trained link config for DP SST
+ watermarks
+Date: Thu, 31 Dec 2026 14:10:22 +0800
+Message-ID: <20261231061022.29343-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
+References: <20261231030750.17890-1-liupeng01@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] drm/vkms: Keep composition enabled for concurrent users
-To: Aditya Tipre <tipreaditya@gmail.com>, louis.chauvet@bootlin.com
-Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
- hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
- corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261229163921.55589-1-tipreaditya@gmail.com>
-Content-Language: en-US
-From: Sidharth Saha <ssaha2000@gmail.com>
-In-Reply-To: <20261229163921.55589-1-tipreaditya@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,31 +59,126 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/2026 9:39 AM, Aditya Tipre wrote: 
-> Writeback alone can trigger the same bug. DRM signals a job's fence
-> before scheduling cleanup. Even if userspace waits for that fence,
-> the next job can enable composition before the first job's cleanup
-> disables it. Userspace can then time out waiting for the second fence.
-Hi Aditya,
+nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
+then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
+the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
+describe the link that carries the stream, so they must be derived from
+the configuration training selected in outp->dp.lt.
 
-I tested v4 on drm-misc-next faad4f9ccddb with the same IGT runs as for
-v3, against an unpatched build from the same base:
+The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
+nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
+MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
+for example with a marginal cable or an adapter, the calculation is
+sized for a link that does not exist: for 1920x1080@60 10bpc the
+function produces hblanksym 1449 and vblanksym 10241 for 4x810000, but
+960 and 6823 for 4x540000.
 
-- writeback-fb-id,writeback-check-output on a fresh load: stock fails
-  3/3 and stays broken until reload; v4 passes 3/3.
-- full kms_writeback, 3 runs: stock fails writeback-check-output every
-  time; v4 passes all 4 subtests (the 2 XRGB2101010 ones skip).
-- CRC capture still works after writeback, and vkms unloads cleanly.
+The nvkm supervisor already computes the same quantities from the
+trained ior->dp values; the GSP-RM path added in commit 9e9944449023
+("drm/nouveau/disp/r535: initial support") is the one using the
+advertised maximum.  Use dp.lt here as well.  No extra zero check is
+needed: the mode-fits-link test below already returns false for a zero
+dp.lt, and a failed training leaves dp.lt at the last attempted
+combination, like ior->dp in the supervisor.
 
-Tested-by: Sidharth Saha <ssaha2000@gmail.com>
+Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
 
-Thanks,
-Sidharth
+  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
+  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
+  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+
+The fallback path was exercised with a test-only change (not part of
+this patch) that skips the highest rate when the next lower rate still
+satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained
+at 4x540000 changed from 22/1449/10241 to 22/960/6823, and
+1920x1080@120 10bpc trained at 4x540000 changed from 24/715/5114 to
+25/473/3405.
+
+An AI coding assistant (OpenAI Codex) was used for the code analysis
+and to draft this changelog.  The submitter reviewed the change, ran the
+builds and measurements above, and is responsible for the submission.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
+Cc: stable@vger.kernel.org
+Signed-off-by: liupeng <liupeng01@kylinos.cn>
+---
+v1 -> v2: drop the redundant zero check on dp.lt.bw/dp.lt.nr (the
+mode-fits-link test below already covers it, and a failed training
+leaves dp.lt set anyway).  Noted by Sashiko.
+---
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index 9966c02ffecc..c22422fdf75b 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -1618,8 +1618,10 @@ static bool
+ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 			  struct nv50_head *head, struct nv50_head_atom *asyh)
+ {
++	const u32 link_bw = outp->dp.lt.bw;
++	const u32 link_nr = outp->dp.lt.nr;
+ 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
+-	u64 minRate = outp->dp.link_bw * 1000;
++	u64 minRate = (u64)link_bw * 1000;
+ 	unsigned tuSize = 64;
+ 	unsigned waterMark;
+ 	unsigned hBlankSym;
+@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
+ 	u64 pixelClockHz = asyh->mode.clock * 1000;
+ 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
+-	u32 numLanesPerLink = outp->dp.link_nr;
++	u32 numLanesPerLink = link_nr;
+ 	u32 numSymbolsPerLine;
+ 	u32 BlankingBits;
+ 	u32 surfaceWidthPerLink;
+@@ -1650,17 +1652,15 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
+ 	}
+ 
+-	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
+-	{
++	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
+ 		return false;
+-	}
+ 
+ 	//
+ 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
+ 	// 0 active symbols. This may cause HW hang. Bug 200379426
+ 	//
+ 	if ((bEnableDsc) &&
+-	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
++	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
+ 	{
+ 		return false;
+ 	}
+@@ -1672,7 +1672,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
+ 
+-	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
++	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
+ 
+ 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
+ 		return false;
+@@ -1683,7 +1683,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	//  Bounds check the watermark
+ 	//
+-	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
++	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
+ 
+ 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
+ 		return false;
+-- 
+2.53.0
+
