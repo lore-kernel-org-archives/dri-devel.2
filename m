@@ -2,56 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD894606A685
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88ED606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mHJ2xdFt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnQuBr3d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 125EC10E8F5;
-	Thu, 31 Dec 2026 01:16:37 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 28AA410E12F
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798679720;
- bh=jPyWd0ha4CAHGoLDWsyrj3JdDkoHulOrVKp9HJccaY0=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=mHJ2xdFtMOSGDEuNkFcm8x8D2LYGLY96ekxC4U8XrIj5UAchWYX23xI5YqXA6oxj5
- t3P6AVkXNMdA9BhSlHl5jnjlhySD0WtOA5Jwj+tv+85OiZQ8x68hCyWIwfxfbJ4I+j
- BA37am3tEJ7HNspm1z2uKmaUJ+oAfYdXixkCqr84kXhyoBBbO/Hzo7dksDXgrV6JTP
- MV/deIj90G0AXyOUNivnXj90Pa6Bdf9pxNLfV+FDcIxKQ/30vaFpslQONUjFCYhMl8
- RW53hgkEqZsaK9FamvqL5ENsM+BXv15YV3P8QmRpaDI5GJhqP/gHLXx4Ffx2lkgwFj
- ZmFqU1wYOvbeA==
-Received: from localhost (unknown [100.64.0.241])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 1554B17E0FB8;
- Thu, 31 Dec 2026 02:15:20 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:18 +0200
-Subject: [PATCH 07/11] video/hdmi: Unpack HF-VSIF in
- hdmi_infoframe_unpack()
+	by gabe.freedesktop.org (Postfix) with ESMTP id 54AD710E12D;
+	Thu, 31 Dec 2026 01:22:07 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7199410EE83
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:22:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 219A94340C;
+ Thu, 31 Dec 2026 01:22:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60B81F000DA;
+ Thu, 31 Dec 2026 01:22:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798680121;
+ bh=NOIbnHDHNGpKdudqY3aW6KvzSWEDVCIFpL0JyXSoHCY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GnQuBr3d2qYiF9ALuSqOzGn+CUjbmrPVfVX0K+45xYbyptl0AFJecGj2SoEERdwML
+ cNVMTI5ex7hHhr1RPbd+YaAYvPYX+rrLfSNbhfCBg4TY8obG4MECCT2JXo1+BBq8vT
+ yhNXsIs1Qvpj5WqmT+xe3hpCUIi7Vzuh3tpUh+8B52ELpekZ4xwJsNeYXdmDweqeS1
+ jWi64Tp0wNKuItkVlFAT8ZcKkPeR6jCdFHec8F/ijOR1pz9jJM/s2ZH+n1yxAjkPdm
+ zALFhYMT8xKGA/l0JvltehuQhQiy+9ia20ZHI4XPRC20KijYzZ++8lzQUy/xg5eRg9
+ ZdaxFYaIngDdQ==
+Message-ID: <sashiko-outbox-293462@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/11] drm/tests: Add KUnit tests for HF-VSIF helpers
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261231-hdmi21-allm-v1-8-e7318ba37732@collabora.com>
+References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+ <20261231-hdmi21-allm-v1-8-e7318ba37732@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-7-e7318ba37732@collabora.com>
-References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
-In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
-To: Helge Deller <deller@gmx.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Daniel Stone <daniel.stone@collabora.com>, 
- Marius Vlad <marius.vlad@collabora.com>, kernel@collabora.com, 
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-X-Mailer: b4 0.15.2
+Date: Thu, 31 Dec 2026 01:22:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,255 +50,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend hdmi_vendor_any_infoframe_unpack() so it recognises the HDMI
-Forum OUI (0xc45dd8) in addition to the HDMI Licensing OUI (0x000c03),
-validates the HF-VSIF version, and decodes all HF-VSIF fields (CCBPC,
-ALLM, the variable-length 3D payload with its 3D_Ext_Data, 3D_AddInfo,
-disparity data and metadata sections).  Any trailing padding beyond the
-decoded HF-VSIF payload is ignored.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/tests: unsafe pointer cast in hdmi_infoframe_unpack() calls
+--
 
-To keep the dispatcher readable, factor the existing legacy HDMI VSIF
-decoding into hdmi_vendor_infoframe_unpack_payload() and add a parallel
-hdmi_forum_vendor_infoframe_unpack_payload() helper.  The top-level
-checksum/header validation is unchanged; only the maximum declared
-length is now bounded by HDMI_MAX_INFOFRAME_SIZE instead of the legacy
-4/5/6 byte values, so HF-VSIF lengths up to 27 are accepted.
+commit b78884e55cfc423bd8fc89cbdcf52b8e8b8a3313
+Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-Besides providing a complete round-trip for HF-VSIF together with the
-matching pack helper, this allows HDMI receiver drivers relying on
-hdmi_infoframe_unpack() to decode HF-VSIFs sent by sources, which were
-rejected so far.
+drm/tests: Add KUnit tests for HF-VSIF helpers
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
----
- drivers/video/hdmi.c | 194 +++++++++++++++++++++++++++++++++++++++------------
- 1 file changed, 149 insertions(+), 45 deletions(-)
+This commit adds a KUnit test suite under drivers/gpu/drm/tests/ covering
+initialization, validation, packing, and unpacking of HDMI Forum Vendor
+Specific InfoFrames (HF-VSIF).
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index 874ad6a045a0..1b0b31df6ec1 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -2006,54 +2006,12 @@ static int hdmi_audio_infoframe_unpack(struct hdmi_audio_infoframe *frame,
- 	return 0;
- }
- 
--/**
-- * hdmi_vendor_any_infoframe_unpack() - unpack binary buffer to a HDMI
-- * 	vendor infoframe
-- * @frame: HDMI Vendor infoframe
-- * @buffer: source buffer
-- * @size: size of buffer
-- *
-- * Unpacks the information contained in binary @buffer into a structured
-- * @frame of the HDMI Vendor information frame.
-- * Also verifies the checksum as required by section 5.3.5 of the HDMI 1.4
-- * specification.
-- *
-- * Returns 0 on success or a negative error code on failure.
-- */
- static int
--hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
--				 const void *buffer, size_t size)
-+hdmi_vendor_infoframe_unpack_payload(struct hdmi_vendor_infoframe *hvf,
-+				     const u8 *ptr, size_t length)
- {
--	const u8 *ptr = buffer;
--	size_t length;
--	int ret;
- 	u8 hdmi_video_format;
--	struct hdmi_vendor_infoframe *hvf = &frame->hdmi;
--
--	if (size < HDMI_INFOFRAME_HEADER_SIZE)
--		return -EINVAL;
--
--	if (ptr[0] != HDMI_INFOFRAME_TYPE_VENDOR ||
--	    ptr[1] != 1 ||
--	    (ptr[2] != 4 && ptr[2] != 5 && ptr[2] != 6))
--		return -EINVAL;
--
--	length = ptr[2];
--
--	if (size < HDMI_INFOFRAME_HEADER_SIZE + length)
--		return -EINVAL;
--
--	if (hdmi_infoframe_checksum(buffer,
--				    HDMI_INFOFRAME_HEADER_SIZE + length) != 0)
--		return -EINVAL;
--
--	ptr += HDMI_INFOFRAME_HEADER_SIZE;
--
--	/* HDMI OUI */
--	if ((ptr[0] != 0x03) ||
--	    (ptr[1] != 0x0c) ||
--	    (ptr[2] != 0x00))
--		return -EINVAL;
-+	int ret;
- 
- 	hdmi_video_format = ptr[3] >> 5;
- 
-@@ -2087,6 +2045,152 @@ hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
- 	return 0;
- }
- 
-+static int
-+hdmi_forum_vendor_infoframe_unpack_payload(struct hdmi_forum_vendor_infoframe *hfvf,
-+					   const u8 *ptr, size_t length)
-+{
-+	size_t consumed = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
-+	int ret;
-+
-+	/*
-+	 * Minimum HF-VSIF payload is 5 bytes: OUI (3) + HF_VSIF_Version (1)
-+	 * + PB5 carrying CCBPC, ALLM and 3D_Valid (1).
-+	 */
-+	if (length < consumed)
-+		return -EINVAL;
-+
-+	if (ptr[3] != 1)
-+		return -EINVAL;
-+
-+	ret = hdmi_forum_vendor_infoframe_init(hfvf);
-+	if (ret)
-+		return ret;
-+
-+	hfvf->ccbpc = (ptr[4] >> 4) & 0xf;
-+	hfvf->allm = !!(ptr[4] & BIT(1));
-+	hfvf->s3d_valid = !!(ptr[4] & BIT(0));
-+
-+	if (!hfvf->s3d_valid)
-+		return 0;
-+
-+	if (length < consumed + 1)
-+		return -EINVAL;
-+
-+	hfvf->s3d_f_struct = (ptr[5] >> 4) & 0xf;
-+	hfvf->s3d_addinfo_present = !!(ptr[5] & BIT(3));
-+	hfvf->s3d_dispdata_present = !!(ptr[5] & BIT(2));
-+	hfvf->s3d_metadata_present = !!(ptr[5] & BIT(1));
-+	consumed++;
-+
-+	if (hfvf->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF) {
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_f_ext_data = (ptr[consumed] >> 4) & 0xf;
-+		consumed++;
-+	}
-+
-+	if (hfvf->s3d_addinfo_present) {
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_dualview = !!(ptr[consumed] & BIT(4));
-+		hfvf->s3d_view_depend = (ptr[consumed] >> 2) & 0x3;
-+		hfvf->s3d_pref_2d_view = ptr[consumed] & 0x3;
-+		consumed++;
-+	}
-+
-+	if (hfvf->s3d_dispdata_present) {
-+		u8 dlen;
-+
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_dispdata_version = (ptr[consumed] >> 5) & 0x7;
-+		dlen = ptr[consumed] & 0x1f;
-+		hfvf->s3d_dispdata_length = dlen;
-+		consumed++;
-+		if (!dlen || length < consumed + dlen ||
-+		    dlen > sizeof(hfvf->s3d_data))
-+			return -EINVAL;
-+		memcpy(hfvf->s3d_data, ptr + consumed, dlen);
-+		consumed += dlen;
-+	}
-+
-+	if (hfvf->s3d_metadata_present) {
-+		u8 doff = hfvf->s3d_dispdata_length;
-+		u8 mlen;
-+
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_metadata_type = (ptr[consumed] >> 5) & 0x7;
-+		mlen = ptr[consumed] & 0x1f;
-+		hfvf->s3d_metadata_length = mlen;
-+		consumed++;
-+		if (!mlen || length < consumed + mlen ||
-+		    doff + mlen > sizeof(hfvf->s3d_data))
-+			return -EINVAL;
-+		memcpy(hfvf->s3d_data + doff, ptr + consumed, mlen);
-+		consumed += mlen;
-+	}
-+
-+	/* Ignore any trailing padding beyond the decoded payload */
-+	hfvf->length = consumed;
-+
-+	return 0;
-+}
-+
-+/**
-+ * hdmi_vendor_any_infoframe_unpack() - unpack binary buffer to a HDMI
-+ *                                      vendor infoframe
-+ * @frame: HDMI Vendor infoframe
-+ * @buffer: source buffer
-+ * @size: size of buffer
-+ *
-+ * Unpacks the information contained in binary @buffer into a structured
-+ * @frame of the HDMI Vendor information frame.
-+ * Also verifies the checksum as required by section 5.3.5 of the HDMI 1.4
-+ * specification.
-+ *
-+ * Returns 0 on success or a negative error code on failure.
-+ */
-+static int
-+hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
-+				 const void *buffer, size_t size)
-+{
-+	const u8 *ptr = buffer;
-+	size_t length;
-+	unsigned int oui;
-+
-+	if (size < HDMI_INFOFRAME_HEADER_SIZE)
-+		return -EINVAL;
-+
-+	if (ptr[0] != HDMI_INFOFRAME_TYPE_VENDOR ||
-+	    ptr[1] != 1 ||
-+	    ptr[2] < 4 || ptr[2] > HDMI_MAX_INFOFRAME_SIZE)
-+		return -EINVAL;
-+
-+	length = ptr[2];
-+
-+	if (size < HDMI_INFOFRAME_HEADER_SIZE + length)
-+		return -EINVAL;
-+
-+	if (hdmi_infoframe_checksum(buffer,
-+				    HDMI_INFOFRAME_HEADER_SIZE + length) != 0)
-+		return -EINVAL;
-+
-+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
-+
-+	oui = (u32)ptr[2] << 16 | (u32)ptr[1] << 8 | ptr[0];
-+
-+	if (oui == HDMI_IEEE_OUI)
-+		return hdmi_vendor_infoframe_unpack_payload(&frame->hdmi,
-+							    ptr, length);
-+
-+	if (oui == HDMI_FORUM_IEEE_OUI)
-+		return hdmi_forum_vendor_infoframe_unpack_payload(&frame->hdmi_forum,
-+								  ptr, length);
-+
-+	return -EINVAL;
-+}
-+
- /**
-  * hdmi_drm_infoframe_unpack_only() - unpack binary buffer of CTA-861-G DRM
-  *                                    infoframe DataBytes to a HDMI DRM
+> diff --git a/drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c b/drivers/gp=
+u/drm/tests/drm_hdmi_infoframe_test.c
+> new file mode 100644
+> index 0000000000000..be541507206c4
+> --- /dev/null
+> +++ b/drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c
+> @@ -0,0 +1,353 @@
 
--- 
-2.56.0
+[ ... ]
 
+> +static void drm_test_hdmi_forum_pack_3d_frame_packing(struct kunit *test)
+> +{
+> +	struct hdmi_forum_vendor_infoframe in, out;
+> +	union hdmi_vendor_any_infoframe any =3D { 0 };
+
+[ ... ]
+
+> +	/* Round-trip through any_infoframe_unpack via hdmi_infoframe_unpack().=
+ */
+> +	ret =3D hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof=
+(buf));
+
+[Severity: Low]
+Is it safe to cast &any from union hdmi_vendor_any_infoframe * to
+union hdmi_infoframe * here and in the other seven hdmi_infoframe_unpack()
+calls in this file?
+
+hdmi_infoframe_unpack() expects a union hdmi_infoframe * sized for any
+infoframe type.  This is harmless today only because the vendor sub-union
+is currently the largest member, but it would become a stack overflow if
+another member grows larger or if hdmi_infoframe_unpack() zeroes *frame.
+
+Declaring union hdmi_infoframe frame =3D { 0 }; and accessing frame.vendor
+avoids the cast and matches the API contract.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-hdmi21-all=
+m-v1-0-e7318ba37732@collabora.com?part=3D8
