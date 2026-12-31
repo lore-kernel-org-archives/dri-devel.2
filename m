@@ -2,139 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A111606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 15:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7011A606A688
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 15:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IEiy1Aeh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RnedxDyv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3gOiGAN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF5CC10E4CC;
-	Thu, 31 Dec 2026 15:31:27 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3A0F710E4CC
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:31:16 +0000 (UTC)
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BVCfnFr688993
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:31:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=wGAxoFkYkU9b3S5CodvXTRyI
- fKM0nOmT6nUlhrTeHe8=; b=IEiy1AehCFXtuyeyp1I9wfFI5eN+2zR35KaMDYDP
- PjsRpvA6jI7t011lUfuNQij1qJ6XMO1eYdvdMcIuWLBl4F8POecLJME5SaqczzsU
- 4czrqadUSxbqvcmIsHSq9wmRuTsdX6TF1Su69YCgtgKJpQawyvyr6wsj0x25frE7
- QU43vrl0mcy/UDNt9flZ8DjEx1h67BW66Qvjst+h1mvKI2gEe52QxkOW70nuHGf1
- PZabQ+cw1sg6+pMtw/hyXkPOux8ETvxsjyPOBx2Vvw06IyTKsHIE0RPtIB1ta0Eq
- Rnf3zqq5VLzo6gV0Ksi2KX3WFb4oP/FY/FGgYpSylU99sQ==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwp3y0j7w-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:31:15 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-9249c29e094so133022886d6.1
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 07:31:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798731075; x=1799335875;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=wGAxoFkYkU9b3S5CodvXTRyIfKM0nOmT6nUlhrTeHe8=;
- b=RnedxDyvJgaV73jFHOZ0cw+Ne0oVJMi6zpjl26OxShBHYQxEsZN84je0MQn7W/laIa
- rjuB0MwP+6ix0nNuXL6Wm2kg+s+97FemDNfpTS05F4TDYnzNqHE0Dr3StyrB16e6vrUT
- 9aXVvZrY0vVWiPiEmgwSPU3y8KwC7WPa7OxMAhNggpe3odYMr3oD+N6WTNHb7tVvS+RT
- Z5rpmw5o8Ph1P+uFleowJjj7AR6EN4Wj7v0zD788EomwtEkeoG/qtblRy9/MAP6iJOdf
- IPsDkAfNIsFpQQ/hPPxO56DJ1hgL7QeKSmZOnk5Mfrr10D0KuDKmPqFOE2cNXsGmlCtq
- KCaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798731075; x=1799335875;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=wGAxoFkYkU9b3S5CodvXTRyIfKM0nOmT6nUlhrTeHe8=;
- b=R/qVOyj0iRZkGX4zGm2tsF0ZKVRoAizgdcBOpo0i/bxFV55AbG+LItKqdDRikp4Szv
- S6ezlkiELDgIytni+wPyucv+Owiy3dCReAe4elJwgEvSPziSZyWMBuKPtoBIYU3bIl4B
- 8GUhAmJrbwR2TKGpeM/jskThiTLFxeUWpYVWUzmJsjzzD0clVPDDL3GxxX/D96ofYvIy
- S8hHc6Wr4JGkVvMmu2zcPs2Oqmd5HMLYTonPlP5l2XWMtHeZPJrWFqVDXWCNNeznlxHk
- KjikMnZ2zn+rhgx2bbKg4Z73aLfhcLl4+/T20OGqIVT1jtXG0hTblFnEmPdHsDDqNdNI
- s/8Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErH6JBOIpVmy7NENreuc5mmfRDLsozn1VBt/fcT++yxhT+xYeAiAiRkkAwXGcMVwH5D/3GOvtC9FxG4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGCihXHTanGTTrNEXW01X+5dW9AZw4aqFzCGdtFozQsz1iARHcm
- 1wD0542Z+Z0Jqc+/UEMJG8g8kK00xDqn28LHtXvONdZebGyCUQhgerlZb5y2BhycmqtOQvXfuQW
- HQGoPU28sKfYW8PQS8yvvua+tXYNfxW352wokQy/HPzJ2UXC1vxyvmymgut2ROgTH2b1l02kE00
- +Xu4OybA==
-X-Gm-Gg: AZFdTZeycI9VxLksdaXcakeo9m8PvrluLXQQF65wZ/zfsRBnkFQhEE0ljk/YbRZBS2/
- BZCUaR1Z+p2k6lhFXbc1rkQKMzD1haZuDRG9JDl36Z++p8mD2tNfPviP7v79pZxpPn+qB8LIJFN
- V4xYeuoWuJhIsHAe6p1vxS6j8XQijEHk8kZUPmiQ7m7YNvzB91RZdWG2hEmdAxNOm7dHMyogOCK
- /LY2ARCUJPzM6Wkt8QA24HrbekuvdquO6Cd9ekxHPZFsu8iSQMl2kj04/Wj1x91FOtwwHGAfKT8
- G5k0HD+ehjGIkvUHZ9YhPc4a+2uWVvr2Bcw1E9gcSUg8zoASorawS32HuCZcrBIhnB5ntW4hsqP
- nCQeadqfKzbbWg2cuMIVkYSFwkp8n9VOGc6eAG7PpQLN6BN7wvPdt1ve1Xb1FfZzzYW7qS/mMPa
- Hc3oTx/SBWAww8dQtNDALHMdb28nEGdDad3IDEmsRQ6gojM7/94yL8lgslAJHung7k7cRa4i8M
-X-Received: by 2002:a05:6214:c27:b0:924:81c2:45a7 with SMTP id
- 6a1803df08f44-9249fc724f2mr494971066d6.16.1798731074521; 
- Thu, 31 Dec 2026 07:31:14 -0800 (PST)
-X-Received: by 2002:a05:6214:c27:b0:924:81c2:45a7 with SMTP id
- 6a1803df08f44-9249fc724f2mr494969466d6.16.1798731073183; 
- Thu, 31 Dec 2026 07:31:13 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c57e8d6bb9sm6729181e87.2.2026.12.31.07.31.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 07:31:11 -0800 (PST)
-Date: Thu, 31 Dec 2026 17:31:10 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Jun Nie <jun.nie@linaro.org>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/8] drm/msm/dpu: do not use DSC merge_3d for writeback
-Message-ID: <cqqfxk5bu7v62wjrjobgzyg4bmmukslk5gsy63xjapxbzi23a7@blxede23fk2a>
-References: <20261112-cwb-upstream-v1-0-a6a88d928aa4@linaro.org>
- <20261112-cwb-upstream-v1-2-a6a88d928aa4@linaro.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB7D710F43D;
+	Thu, 31 Dec 2026 15:38:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5797810F230;
+ Thu, 31 Dec 2026 15:38:42 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 093E5432ED;
+ Thu, 31 Dec 2026 15:38:42 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798731521;
+ b=LupPRmbX9OCttfDDvvk2BKSOLpba0DPl6S7IapmhTnXljxUhjpPhQnaoumSGcs6uz7Fj
+ yauNk9DJGU4G9C0ksWPgWtmP/iz0Q9QkbEcfzQnF/K5ci/vx+94x4x4IaK8lbBIN+IcG5
+ w+5bS5KxBaWcqGJkMACq3028M3De0vNnJeBs00Um0mvlZtQLawJXfT8TvvrrxiTPrNTqU
+ 0BrlBxh2xj7u8f8A7LPjjjzRBp2/+LEWPthUE+gXbxDEZJjs12CAuOtPeoxOxoPaPhFXL
+ xE0GMzAlT1wjdbNfuYyaq+GDB75IUbirkVxcMCQxsKOlXV1uhhdga783pYwcAE0Nscg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798731521;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=csE9oZjThWvMUdmx5v96OhXARh0gFuxLGeXNfWjL9Mc=;
+ b=At9vOs4ESZ1bnnQKlNuEkwP4u5NiA2CcuYay16hbX6IE6ThGO9IkRzA5v2ZZVVtPU3Q8
+ dqc11ik52uplCr7mdMU04kLs2Pq32dn1/VEkWU0RQP+wZEMuIVmPbbIxtuJMYzsaBxiOR
+ w+s/ij3CcXcUACusH0hw0VfnsxmF3rNLk6zqf5qQvYzYRXuMObMipAr3qaGg/uEdLWj21
+ 0G1mlZvtfpIxcY9M/qq/gWJb2f4kCWsa5E5r/JidEY4yxLLYuJXSxS/1gt49MWUFdOU92
+ Ua29sc5WiP3Eqtd0p9eCmSDEIm1h+xq4RZ3y8+WHlvMjbd7m6yc9zBUJg8sNDW23QwQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 5435D1F000C4;
+ Thu, 31 Dec 2026 15:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798731521;
+ bh=csE9oZjThWvMUdmx5v96OhXARh0gFuxLGeXNfWjL9Mc=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=K3gOiGANce6b08PzLj7S2JQ9uHo9LWlOL8blIEWwIHBAeAm79R/k83apBfKmQPuKa
+ XcdJp8YTjPubamb/4A/4n7XUDIsUH/S9SRzaU7395xqn8DvCDbgLIjYHTDhqpAcyr9
+ XmaqkJB/rgUp/drL1L2Y6PzY9gUhIDAnWWBk5LG0pBV7la3U7d+Fb5BRTtiIzhgfnm
+ x0Rl+l6snME/W2i3oxEJpzrU55PANXr1yI4Ruucol/M7Zq8cEP6M5NoInML5ODBY3d
+ +iU2VdTlWIk9NBJbf7M19VrCYFspRV/2LqRJTBGGlmtm9sGk8UKaMCyvmBMhLSlCSN
+ m/qKs11jHKWSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id A5B1A58F21;
+ Thu, 31 Dec 2026 15:38:40 +0000 (UTC)
+From: Daroc Alden via B4 Relay <devnull+setupminimal.gmail.com@kernel.org>
+Date: Thu, 31 Dec 2026 10:38:16 -0500
+Subject: [PATCH] drm/amdgpu: fix incomplete access issue in
+ amdgpu_ttm_access_memory_sdma()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112-cwb-upstream-v1-2-a6a88d928aa4@linaro.org>
-X-Proofpoint-GUID: pyBKC82V_DNqMPkCPadwrWqxyvNRBZj3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2MSBTYWx0ZWRfX9OheAhe27JLL
- 8Q8w5h/ue9OdjTtQ6lKvfR/Pa+bIzAKb4oJgiDPeh/14cpVu6DJSEwEwPxcsvHEWmJ26qZr8KBR
- 4/Z4JovJ4BIfMhHGLlo5VHtcIQT1AXw=
-X-Proofpoint-ORIG-GUID: pyBKC82V_DNqMPkCPadwrWqxyvNRBZj3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2MSBTYWx0ZWRfX6G8Gxz5OJGCq
- xggRk29lNJJeHJHDR4QHiE4cjhe/Rz4pwEgCXEJDCbj9rEfYntYqPaEAGGi/4s+ukWLTJEvIu4Q
- BW05dBd4kybN5IAG89hRIAYUMQ5DazgsAJ/FoWRMFGyovf4hJ0zAPdg077fP5UmKWriRLHtKDUi
- y6oeFJT6lcJho8hQ1EFxx6Lu/eChsutZfKVIpYrSlqFKJaMsNnPSh7tL7cpLfEXU1Zq5hVo7FPc
- OAtDckMsq59+ikcJxk2kkRzcvvx/EvkGHjRE8+PA8UmKBJfITIzxCTylYAI8/NpOJJPDoy04yfV
- AsHxvrktwpIjekrcs4g5yCtnO2Gdt6yK5S1uUg9OJW7bBlP86kUUbv0/Of42V6EzlCBvBFkmIyw
- Hdv60YVf54tK0BLHUTvNEUmtOsVUDOezS3rKYwiHZ+P3v/6G6uZB4NesXU4WJcZGk2UhI+OYy7w
- fOO4yZYkSR6FsWpIdiw==
-X-Authority-Analysis: v=2.4 cv=IZISymqa c=1 sm=1 tr=0 ts=6b367543 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=KKAkSRfTAAAA:8
- a=EUspDBNiAAAA:8 a=Klgr90jeMJw8uo-bpkkA:9 a=CjuIK1q_8ugA:10
- a=1HOtulTD9v-eNWfpl4qZ:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_04,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310061
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-b4-amdgpu-vram-v1-1-6b8c3acebd0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOd2NmsC/yWM2w7CIBBEf6XZZzcK1gv+ivFhgZViAjZAmyZN/
+ 12wT5MzmTkrZE6eMzy6FRLPPvtvrCAOHZiBomP0tjLIk7wKeRaoe6Rg3TjhnCjgXRGZm5IX2Su
+ opzHx2y9/4fO1c570h01plrbQlBl1omiGVu2yYw3MhZyPDm0KGHkpsG0/TaN4AaAAAAA=
+X-Change-ID: 20261231-b4-amdgpu-vram-89aac7925249
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Kim <jonathan.kim@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Felix.Kuehling@amd.com, 
+ Samuel Zhang <guoqing.zhang@amd.com>, stable@vger.kernel.org, 
+ Daroc Alden <setupminimal@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3917;
+ i=setupminimal@gmail.com; h=from:subject:message-id;
+ bh=bm6mQykCzowtzxYwsT0to+vA9IjpQ6V1TJ/iEHeMEXs=;
+ b=owGbwMvMwCF4WebXKytRpjuMp9WSGLLNyn5emrJ84ot5s13LHppWv1Sa7h8sdjPNQZ2BY8Pxn
+ lmHQlNudExkYRDkYLAUU2Th+bBIwneHyH+57lYTmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMWLg4hSAqV65ipGh58zuLt/l6yNDeXxLbufW3w7w0s/RmvXROaKu//SrzvajjAytv/Nq7ed
+ uTHu/Zl6CvI7v90sP9d4lL163YrL7mQgLVeE5AA==
+X-Developer-Key: i=setupminimal@gmail.com; a=openpgp;
+ fpr=0CF0A2184DB814FF1E8B8534D31CFAEA3A1502DC
+X-Endpoint-Received: by B4 Relay for setupminimal@gmail.com/default with
+ auth_id=2065
+X-Original-From: Daroc Alden <setupminimal@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,27 +100,108 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: setupminimal@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 12, 2026 at 03:52:03PM +0800, Jun Nie wrote:
-> Writeback does not output DSC-compressed data as it is meaning less.
-> So reject to use DSC merge_3d for writeback encoder.
-> 
-> Signed-off-by: Jun Nie <jun.nie@linaro.org>
-> ---
->  drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
+From: Samuel Zhang <guoqing.zhang@amd.com>
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+A non-page-aligned, page-length access to video memory can return (or
+overwrite) unrelated pages. The existing code ignores the remaining size
+of the contiguous memory block on the VRAM side, and copies a whole page
+unconditionally.
+
+The fix is to copy in a loop, copying only up to the end of the current
+block on each pass. Samuel Zhang noticed this problem in 2024, and sent a
+patch [1], but it was never applied. This commit is almost the same,
+except that the addresses are separated out into their own variables and
+the non-VRAM address is advanced inside the loop, as reviewers at the
+time asked.
+
+[1]: https://lore.kernel.org/all/20240812065929.1842802-2-guoqing.zhang@amd.com/
+
+While working on an unrelated kernel project with me, Claude noticed
+that Zhang's patch had never been applied, and the bug was still
+reachable. On my Navi 14 card, with a 7.3.10-based kernel, 524 of 2,048
+unaligned reads triggered the bug. I didn't test the write path, but by
+inspection I would expect a similar rate. With this patch applied, the
+bug could not be reproduced on either path.
+
+Fixes: 590e86fe3462 ("drm/amdgpu: fix broken debug sdma vram access function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Samuel Zhang <guoqing.zhang@amd.com>
+[setupminimal@gmail.com: had Claude split variables and advance pointer]
+Assisted-by: Claude:claude-opus-5-6 sparse
+Signed-off-by: Daroc Alden <setupminimal@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 642150d60c4b..b6c6c929ecb4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -1609,7 +1609,7 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 	struct amdgpu_res_cursor src_mm;
+ 	struct amdgpu_job *job;
+ 	struct dma_fence *fence;
+-	uint64_t src_addr, dst_addr;
++	uint64_t vram_addr, gart_addr;
+ 	unsigned int num_dw;
+ 	int r, idx;
+ 
+@@ -1625,7 +1625,8 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 	if (write)
+ 		memcpy(adev->mman.sdma_access_ptr, buf, len);
+ 
+-	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw, 8);
++	/* A page can be in two blocks of VRAM, if offset is unaligned. */
++	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw * 2, 8);
+ 	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.default_entity.base,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     num_dw * 4, AMDGPU_IB_POOL_DELAYED,
+@@ -1635,15 +1636,20 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 		goto out;
+ 
+ 	mutex_lock(&adev->mman.default_entity.lock);
++	gart_addr = amdgpu_bo_gpu_offset(adev->mman.sdma_access_bo);
+ 	amdgpu_res_first(abo->tbo.resource, offset, len, &src_mm);
+-	src_addr = amdgpu_ttm_domain_start(adev, bo->resource->mem_type) +
+-		src_mm.start;
+-	dst_addr = amdgpu_bo_gpu_offset(adev->mman.sdma_access_bo);
+-	if (write)
+-		swap(src_addr, dst_addr);
+-
+-	amdgpu_emit_copy_buffer(adev, &job->ibs[0], src_addr, dst_addr,
+-				PAGE_SIZE, 0);
++	while (src_mm.remaining) {
++		vram_addr = amdgpu_ttm_domain_start(adev, bo->resource->mem_type) +
++			src_mm.start;
++		if (write)
++			amdgpu_emit_copy_buffer(adev, &job->ibs[0], gart_addr,
++						vram_addr, src_mm.size, 0);
++		else
++			amdgpu_emit_copy_buffer(adev, &job->ibs[0], vram_addr,
++						gart_addr, src_mm.size, 0);
++		gart_addr += src_mm.size;
++		amdgpu_res_next(&src_mm, src_mm.size);
++	}
+ 
+ 	fence = amdgpu_ttm_job_submit(adev, &adev->mman.default_entity, job, num_dw);
+ 	mutex_unlock(&adev->mman.default_entity.lock);
+
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261231-b4-amdgpu-vram-89aac7925249
+
+Best regards,
+--  
+Daroc Alden (they/them)
+Editor, LWN | https://lwn.net
 
 
--- 
-With best wishes
-Dmitry
