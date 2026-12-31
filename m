@@ -2,104 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B677606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF4F606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mT3az+PM
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I0u458rX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC44910E97C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9774E10E70E;
 	Sat,  2 Jan 2027 10:47:59 +0000 (UTC)
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
- [209.85.210.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E27B10E05A
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 03:48:59 +0000 (UTC)
-Received: by mail-pf1-f170.google.com with SMTP id
- d2e1a72fcca58-8f2e8c8eadaso1269806b3a.1
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 19:48:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798688938; x=1799293738; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=uSqOupwTzElZ3U1ICqC+2gk33aZKWm6brMrU2A6T9OU=;
- b=mT3az+PMokL5OrYiS+Celn8HcZvKNwjBWeRo4csP1RUMfkK2I3IHwP3I+RahMrdgRh
- YQiA5n2sPHJ75llh4MidcIfJFnxWqJsTL99qZjnD8aeHogh997kVmZpp9HRSMrE/gYLH
- A6v+8DdeQJTcF2TmF8FciSbJPQ/tVM9CMbYV1zuxpN2fHvvp1LIdqd2A/ElX+XJudtPe
- VR5nwqG5uPjBU4A8DUoBWSUYw5qxiAKFnd+4E6DkqeGnswiiN4h4YPuaQnSbYGkzbj/u
- Bpy262kECRrXll6ItacyUP1mtQJhPtahRLR+hnQxnHK3TYyqdrfAE24TlVRuqMr+1RIY
- kLTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798688938; x=1799293738;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=uSqOupwTzElZ3U1ICqC+2gk33aZKWm6brMrU2A6T9OU=;
- b=yr+FI6FCztGo+rNWqh/KlCEkgE7I0ab9sMWQJQn7BMBNQrH2vfU+rodLQuV20MMHIN
- OLiPtGbIdPr6AWoLqRL03tUFiRwKJwtUOALSTU4/JaDqSBaxMfPWd+JfGHKSo62gRPon
- 0w6SoYZbIN7o0aHNQEuUxHqJa+3E0ry3rj1tF3FIlHAaRcWsROBrgAJwwtr0Cd6WtL4f
- YdrnRc8PpAdmYJaX3h8Ow7sjfoUWCQC4BTgYFdgCSG8Lrs0dVF7s2O5BNxqv8EUJXD3y
- e0BeCq9T5axR3RlNIdsEfJ7OFv0sYlubgiMtVcR3+Es9fItihayVeY2OnQBQYYZFpL3A
- 1c+Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErEK+G92Sud2wnJ3BASo+nxFiPwBh1lBiUYS89oUttRWLkQQGXgm3AFbGVruc/+S33PSL7f3vtp7XL4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFEXZj+xLgqZt/wGxcqBdEWqGkhtfYBMQrj03G2bnEjy0g4jqG1
- mBydY3lbTBaMq6zJeXJ4Bz3/9TtEpYDOAqd7iayJLqhi1WtS2dZGNI00
-X-Gm-Gg: AZFdTZc/Cd3133Lp877r30Yb3ZG9ptsiaU7tj5OXlGSEeLBA/S8dULJ+TRUX7f7AYaH
- HrceYDMwSx6H5CJ1UrZWTz7eggFPjqzxZCqmtNWgj+1zy+jTDNh77qKjCoPIgsR8C7HcAyELAcs
- Fgb3dXRC4Gi6L4/BVc6hWWBRTfZJCa/78UBk39AyWLSr3e1pid8vkVDvNuZs2aB5q54so1EcjTt
- fLnxyaQLIPp+PQxQRQglBOnbcpyh7MorW6N3n36419juqQ9sJYFKF4TaKiLjCQOjn2vXv57PIrA
- 5dEQmItaJqmF0d3JNH7qm5zYjc0atHYoRpl9VFoEob5SZgppQiBDSu+g7ej+UQbSqUiTl38yvRN
- uUOJkyCE9du6AwyLXO/mUP1eohU2P+Sug96jcDOL/suoeECF3x/FNdDB8vMWvnfL2hB8ukPip9V
- kOsOwSXUNsiAyA+B9Pzp65nhq7vietRL0b+l1wnvFnVDlcWLkJ7ElybkrTuPijcuCV5W5tX1/7+
- kZchXTlafyOx9pC2YgKNXUSJXI9oWp48aXrKsyibQ6AbnKBXfFla30wy5AZCNtKZ2c8AJv7RW0t
- F86vSH/oW/J2P8bPRXz83toF4qoNuJxpHnsEXnAP74bgkW/wqblNWLft7Cga/9QF/9Mmx9QOhKP
- twT0Z11jcTqW3+dpsHvweSta6TnBaTh2CTcGKs636rEz92VfW55vf3v4y
-X-Received: by 2002:a05:6a00:3d44:b0:89a:8a44:5db5 with SMTP id
- d2e1a72fcca58-8f274e35a7emr22544570b3a.44.1798688938393; 
- Wed, 30 Dec 2026 19:48:58 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24628e3edsm26319209b3a.45.2026.12.30.19.48.55
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 30 Dec 2026 19:48:57 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>,
- Jesse Barnes <jbarnes@virtuousgeek.org>, Yinghai Lu <yinghai@kernel.org>,
- Alex Chiang <achiang@hp.com>, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a
- resource tree
-Date: Wed, 30 Dec 2026 19:48:53 -0800
-Message-Id: <20261231034853.69106-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <622e02fa-6cea-e0b7-282e-f1e922e4f0d1@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
- <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
- <20261228024453.89861-1-evanfengff@gmail.com>
- <622e02fa-6cea-e0b7-282e-f1e922e4f0d1@linux.intel.com>
+X-Greylist: delayed 395 seconds by postgrey-1.36 at gabe;
+ Thu, 31 Dec 2026 13:38:25 UTC
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7111410E03A
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 13:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:Date:Message-ID:To:Subject:MIME-Version:
+ Content-Type; bh=LjGTnU3XBiCY3F1S4EyBwccN5pRiiZhsMGDjEsW6A0s=;
+ b=I0u458rXlJyiwKZttx65Um2IB3TPe+SnfgG8AeUNoVFSPN073BpSWrUz5S6lz8
+ jVxvu4G+4ru03QYEJhKKrF8KMWpNbNM+HtMOKU7UB/if3bZU6TWHX/vy7FIC1HSe
+ Qcl/9CrX1o0FV7EtRWrAbj574rjj7TQId/rD0cpBhCn6g=
+From: Hao Liu <15515732093@163.com>
+Date: Thu, 31 Dec 2026 13:31:44 +0000
+Message-ID: <0ad7be56f14f4b89a66ca97327eb8ba4.v2.15515732093@163.com>
+To: Rob Herring <robh@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH v2] accel/ethosu: cap the number of jobs in a submit ioctl
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: QCgvCgDHDZpCWTZrI5b3Ow--.225S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyrAw13Ww4xtw43GryUWrg_yoW8Kr1fpa
+ 1qvFW3Wr45Ar4xKasrZwsFkFyrWa17Jr1UKrZ2g3yjvr1agFyak3ZYkFy5XF9FqFWxGF13
+ JFyj9as8Ga1jyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDOz3UUUUU=
+X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbC5QXPx2s2WUUGAgAA3t
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -112,147 +48,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 29 Dec 2026, Ilpo Järvinen wrote:
+ethosu_ioctl_submit() takes a user-controlled job_count and uses it,
+unbounded, to size a kvmalloc_objs() allocation, a copy_from_user()
+of job_count * sizeof(*jobs), and the loop that creates and submits
+one job per entry. kvmalloc() requests above INT_MAX bytes trigger
+the allocator's WARN, so a local user with access to the accel
+device can splat the kernel log at will (e.g. job_count =
+0xffffffff); below that, a merely huge count still forces a
+multi-hundred-MB allocation and copy before any job is validated.
 
-> I'm not sure, but maybe the pending parts of the PCI resource placement
-> generalization series would address it. It usually does for the cases
-> where something was first assigned and fails later (but it's not clear
-> if it helps when HP actually ends up consuming some space for real).
+Cap job_count at 1M, the same bound drm/syncobj applies to its user
+handle arrays. That keeps the copied array at 40 MB worst case and
+far above any real submission batch -- jobs run sequentially on one
+NPU, so batches anywhere near the cap are not useful. Counts above
+the cap are rejected with -EINVAL before any allocation.
 
-I tested them. Patches 09-14 of v5 ("PCI: Place resources to either
-edge of the window" to "PCI: Add debug printing to window sizing") are
-the ones not in pci/next (82b2a2eebcde) yet. They apply cleanly there,
-and also on top of the merge with v3 of this series that I tested
-before.
+Signed-off-by: Hao Liu <15515732093@163.com>
+---
+v2: split from series (the two patches are unrelated); resend with fixed mail formatting (v1 was corrupted by quoted-printable encoding)
 
-The case is still there with both kernels. The hot-add that does not
-fit releases the window of 02:01.0 and the two assigned BARs under it,
-and none of the three is assigned again.
+ drivers/accel/ethosu/ethosu_job.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-The other two cases are as before. With the e1000e and its driver in
-place of the second edu device, 09-14 alone still release the BARs of
-the e1000e, and with this series on top they stay. In the topology
-where the window can grow, all three BARs are assigned.
+diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
+index d4fc714..741077b 100644
+--- a/drivers/accel/ethosu/ethosu_job.c
++++ b/drivers/accel/ethosu/ethosu_job.c
+@@ -8,6 +8,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/sizes.h>
+ 
+ #include <drm/drm_file.h>
+ #include <drm/drm_gem.h>
+@@ -20,6 +21,13 @@
+ #include "ethosu_gem.h"
+ #include "ethosu_job.h"
+ 
++/*
++ * Upper bound on the number of jobs a single submit ioctl may carry.
++ * Matches the 1M cap drm/syncobj applies to its user handle arrays;
++ * keeps the copied job array allocation bounded.
++ */
++#define ETHOSU_MAX_JOBS_PER_SUBMIT	SZ_1M
++
+ #define JOB_TIMEOUT_MS 500
+ 
+ static struct ethosu_job *to_ethosu_job(struct drm_sched_job *sched_job)
+@@ -516,6 +524,9 @@ int ethosu_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+ 	int ret = 0;
+ 	unsigned int i = 0;
+ 
++	if (args->job_count > ETHOSU_MAX_JOBS_PER_SUBMIT)
++		return -EINVAL;
++
+ 	struct drm_ethosu_job __free(kvfree) *jobs =
+ 		kvmalloc_objs(*jobs, args->job_count);
+ 	if (!jobs)
 
-> If not, I can take a look if you have more complete information about the
-> setup and/or logs.
-
-Thanks. It needs only QEMU (7.2 here, x86-64 with KVM), a kernel with
-CONFIG_HOTPLUG_PCI_SHPC=y (and CONFIG_DYNAMIC_DEBUG=y for the debug
-lines) and any initramfs with a shell as /init:
-
-  qemu-system-x86_64 -M q35 -m 2G -smp 2 -accel kvm -cpu host \
-    -global ICH9-LPC.acpi-pci-hotplug-with-bridge-support=off \
-    -device pcie-root-port,id=rp1,chassis=1,slot=1,hotplug=off,mem-reserve=0,io-reserve=0,pref64-reserve=0 \
-    -device pcie-pci-bridge,id=pb1,bus=rp1 \
-    -device pci-bridge,id=c,bus=pb1,chassis_nr=2,shpc=on,addr=1,mem-reserve=0,io-reserve=0,pref64-reserve=0 \
-    -device edu,id=edu1,bus=c,addr=1 \
-    -kernel bzImage -initrd initrd.gz \
-    -append 'console=ttyS0 rdinit=/init panic=-1 pci=hpmmiosize=0,hpmmioprefsize=0,hpiosize=0 dyndbg="file drivers/pci/setup-bus.c +p; file drivers/pci/setup-res.c +p"' \
-    -display none -serial file:guest.log -monitor stdio -no-reboot -nic none -vga none
-
-Then in the monitor, the second command after 03:02.0 (edu2) has been
-configured (that takes about 6 s with SHPC):
-
-  device_add edu,id=edu2,bus=c,addr=2
-  device_add edu,id=edu3,bus=c,addr=3
-
-Before the second device_add:
-
-  00:01.0 (root port)   window [mem 0xfe200000-0xfe7fffff]
-  01:00.0 (PCIe-to-PCI) window [mem 0xfe200000-0xfe5fffff]
-                        BAR 0  [mem 0xfe600000-0xfe6000ff]
-  02:01.0 (SHPC bridge) window [mem 0xfe200000-0xfe3fffff]
-                        BAR 0  [mem 0xfe400000-0xfe4000ff]
-  03:01.0 (edu)         BAR 0  [mem 0xfe200000-0xfe2fffff]
-  03:02.0 (edu)         BAR 0  [mem 0xfe300000-0xfe3fffff]
-
-After it, 02:01.0 has no memory window (the prefetchable one stays)
-and BAR 0 of 03:01.0, 03:02.0 and 03:03.0 is unassigned. The window is
-sized for three BARs (3 MiB), neither free range under 01:00.0 has
-room for that, and the 2 MiB window with the two BARs is not put back.
-
-The kernel log of the second device_add, complete, from pci/next with
-09-14 and v3 of this series (timestamps removed):
-
-  shpchp 0000:02:01.0: Latch close on Slot(3-1)
-  shpchp 0000:02:01.0: Button pressed on Slot(3-1)
-  shpchp 0000:02:01.0: Card present on Slot(3-1)
-  shpchp 0000:02:01.0: PCI slot #3-1 - powering on due to button press
-  pci 0000:03:03.0: [1234:11e8] type 00 class 0x00ff00 conventional PCI endpoint
-  pci 0000:03:03.0: BAR 0 [mem 0x00000000-0x000fffff]
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:03.0: BAR 0 [mem 0x00000000-0x000fffff]: resource restored
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: resetting resource
-  shpchp 0000:02:01.0: PCI bridge to [bus 03]
-  shpchp 0000:02:01.0:   bridge window [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0:   bridge window [mem 0xfea00000-0xfebfffff 64bit pref]
-  PCI: No. 2 try to assign unassigned res
-  pci 0000:03:01.0: BAR 0 [mem 0xfe200000-0xfe2fffff]: released
-  pci 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe3fffff]: released
-  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: released
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: resource restored
-  shpchp 0000:02:01.0: bridge window [mem 0x00100000-0x003fffff]: non-aligning 0/3 gap 0 partials 0
-  shpchp 0000:02:01.0: bridge window [mem 0x00100000-0x003fffff]: non-aligning 0/3 gap 0 partials 0
-  shpchp 0000:02:01.0: [mem 0xfe200000-0xfe4fffff]: candidate 0 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe200000-0xfe4fffff]: candidate 1 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe100000-0xfe3fffff]: candidate 2 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe100000-0xfe3fffff]: candidate 3 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe500000-0xfe7fffff]: candidate 0 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe500000-0xfe7fffff]: candidate 1 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe300000-0xfe5fffff]: candidate 2 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe300000-0xfe5fffff]: candidate 3 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: failed to assign
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: resource restored
-  shpchp 0000:02:01.0: [mem 0xfe200000-0xfe4fffff]: candidate 0 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe200000-0xfe4fffff]: candidate 1 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe100000-0xfe3fffff]: candidate 2 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe100000-0xfe3fffff]: candidate 3 not within free space [mem 0xfe200000-0xfe3fffff]
-  shpchp 0000:02:01.0: [mem 0xfe500000-0xfe7fffff]: candidate 0 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe500000-0xfe7fffff]: candidate 1 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe300000-0xfe5fffff]: candidate 2 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: [mem 0xfe300000-0xfe5fffff]: candidate 3 not within free space [mem 0xfe400100-0xfe5fffff]
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
-  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: failed to assign
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: resource restored
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: resource restored
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: resource restored
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: can't assign; no space
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: failed to assign
-  pci 0000:03:01.0: BAR 0 [mem size 0x00100000]: resetting resource
-  pci 0000:03:02.0: BAR 0 [mem size 0x00100000]: resetting resource
-  pci 0000:03:03.0: BAR 0 [mem size 0x00100000]: resetting resource
-  shpchp 0000:02:01.0: PCI bridge to [bus 03]
-  shpchp 0000:02:01.0:   bridge window [mem 0xfea00000-0xfebfffff 64bit pref]
-
-With 09-14 alone the log differs in five lines (the three release
-lines and two "resource restored" lines) and the end state is the
-same. A build of 09-14 plus this series with KASAN and lockdep
-reported nothing in any of the cases. I can send the full boot logs
-or run other patches on this setup.
-
-The test scripts were written with the help of an AI coding assistant.
-
-Thanks,
-Yifan
