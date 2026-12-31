@@ -2,92 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D341606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CFA606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpkCMQx1
+	dkim=pass (1024-bit key) header.d=thelittleman.net header.i=@thelittleman.net header.a=rsa-sha256 header.s=20140415-thelittleman header.b=EuFsi8t4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37AE210EA7E;
-	Sat,  2 Jan 2027 10:48:11 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 68F8410E808
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 16:36:53 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-4f15e363f36so4793697f8f.2
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 08:36:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798821412; x=1799426212; darn=lists.freedesktop.org;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=QGM56Y/AuLWHwX258MAwzJr7P1ICrB2dlbqytIjkLh0=;
- b=lpkCMQx18MzYRJv+uTPOC0tu348+ZXyicUV3qARY87qflsZ9jsCmywIchsopXjXvkF
- eU33BCXWbQdSflAClOgSprNiL9XHGZ60RoOQVlj6k4tlE1eYXS1YZDC5HZF4qQiYiEqM
- rvQnuufuzMxHdVJpaM3TvBkiswXAolr1o7eE59wC5G1BzHdG5ztAKn8oLyzjx/WrK19l
- A41AoyQx02lmqC3Oz1xQegUzUhpBWaQQIyA7kRCX5W9OHv7mNBu+R/qMbjQGekARhdsX
- J5/adlnpDB0J2Bsfs4g8Qg/ug9Dugrn5geQwFDUAHLedkqPwkEJHJranUG6llYPNn/RH
- TcRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798821412; x=1799426212;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=QGM56Y/AuLWHwX258MAwzJr7P1ICrB2dlbqytIjkLh0=;
- b=NSBd6XNXD6CI36FBWtnooy1xhp0e0lFRCL+0MyDcd5OF8pLRBSeTiNhdsVdXEiH5J6
- accvrWd5/i04ccIf6MD0HPprCniPf7neRfS9bZT6FcQvov+jAlf0nUE4cu7Toe/WKYlm
- 1UFz4V913dQHeKFGUo2JLOx8yi9AZheY8kilbt2WNgpXjhtZCZVY/sYpu2M+bWirX1kD
- Zuncd1ZhTEdKySL0zNr9SsZmXMlqgunnTfGW+HrYwj2/MHWtWxAXi40a8THS3dM0uU0B
- X08SQWDReyRXn2IrFFC1P6cvT+0DBtdeppLhRIEwE+15hL8+tOLEtnePYV6/RGa1oB8K
- SfhQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEH2I1olOViKh7PDIOUm10FkEjSzVp56rFQgxK9/CiLDN9IUnswZHLA5/rZC2AhVJ9ErGUTwWriFJg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHJ9D9Q1bgqQRMJneV2fkpKKTKD2aIqEhsl5s3AfGCcAzT3e2VW
- qT+jZon6qlOAVpwjmlVkTlh2xkflU6qW6X22xi5EDosmSDnsYhr2rhpC
-X-Gm-Gg: AZFdTZe/TI+KLQdSoJYYEMO3KEMS78GRo8OZt/GQ1toCNWmx25DXqS/Xs3SRrvqibvL
- L0S5nWXNf4qotkqeJIeZ9O58UWMfh85pnclNbzHUcRTbRTS5ud6V352V1P6xB1IuNAER8AQs7oI
- evD99hfMRxzBwanEv0IIB/tC5fQSLPzCUHF+OZcq+Vxj7LmQEbk+us2lLgYkfeDp7mi1RABfCK/
- 4qgaLx6Cvk817sV0sZPYL4aSUGBI721aZGBEFJkvNjukMrb6PGt+cq79huQcn270tnWT2rOqs9q
- xuK45rpHO/5KPS+Srkio+qu2AYchLJHERRfmKCABFCiUKRNKstCahHEEjfhqa+WvHlAlvkR4wCF
- WRQMbQKkTHF5Gzt7ydboQFguw8ILajBuPQBTtYxMBrLqnk1Fa51CpDYZjf9aM7esfPOFD/eBPc6
- vaf5OVIDHo5+HzMjw7WcqhOE+akKdbdWyQrOq0+wNTwIATMgppDiLGtn3ap+VFD4SB0IxMUIdd5
- 7xMjyRAiatbT6Db2isYDE7uzmxR9eyitjYbnF1lGFeINWbQ2y+VE9Hn3ZEpa6a85yCtM3gsfq/v
- lpRd0UPicnblqcKhGuZDzn80Mec+p8rYcgydoPEVhTPrB15ffDgX2+4FpCZVUWC/7NgRiRq9rXz
- 4yfZdgr2ATPHYVR/jIGldXbvIlVjZwlqK6pGcbw==
-X-Received: by 2002:a5d:5887:0:b0:4f1:5df5:4fa9 with SMTP id
- ffacd0b85a97d-4f15df55293mr35922039f8f.13.1798821411392; 
- Fri, 01 Jan 2027 08:36:51 -0800 (PST)
-Received: from [192.168.1.11] (a109-51-194-97.cpe.netcabo.pt. [109.51.194.97])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13ddb8cb2sm58026461f8f.28.2027.01.01.08.36.49
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 08:36:50 -0800 (PST)
-Message-ID: <d20d46776a750eb0e5361a7d346bd8a9f9aa980b.camel@gmail.com>
-Subject: Re: [PATCH 1/4] dt-bindings: display: panel: Add Samsung S6E3FA3
- and S6E3FA5
-From: Vladlen Grachev <webholt@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang	
- <jesszhan0024@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>,  Conor Dooley <conor+dt@kernel.org>, Bjorn
- Andersson <andersson@kernel.org>, Konrad Dybcio	 <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, 	dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-Date: Fri, 01 Jan 2027 16:36:48 +0000
-In-Reply-To: <20261231-conscious-quail-of-artistry-44f82d@quoll>
-References: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
- <20261230-op3t-panel-v1-1-86800fa5ea80@gmail.com>
- <20261231-conscious-quail-of-artistry-44f82d@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C24E10EAAD;
+	Sat,  2 Jan 2027 10:48:16 +0000 (UTC)
+Received: from mail.thelittleman.net (mail.thelittleman.net [91.99.148.243])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D337310E5F1;
+ Thu, 31 Dec 2026 19:20:02 +0000 (UTC)
+Received: from mail.thelittleman.net (localhost [127.0.0.1])
+ by mail.thelittleman.net (Postfix) with ESMTPSA id 4F1AF60FC0;
+ Thu, 31 Dec 2026 19:20:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thelittleman.net;
+ s=20140415-thelittleman; t=1798744801;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=uMADACSJte7+GYHz/rtTlF9OSX1yGtZLeOLgWbjhP3Y=;
+ b=EuFsi8t4MreYe7xd6CTKRuvgw4jlGWdeCMMlqD4S6kgFnsx4mUCYPVxGtu+9zZwUNMlkli
+ ouhBwGbn73vvyc4sBoyqbY1dAkf0z67K7IqON3pFlh1Hw2hsaEwpcrRSx0xhPesdh8xxZQ
+ 61hVtQ+TUt+PoXyEDNXt0gxZ5m5Y5Po=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Thu, 31 Dec 2026 13:20:01 -0600
+From: "David R. Hedges" <linuxdev844@thelittleman.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, Lyude
+ Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Subject: Re: [PATCH v2 6/6] drm/nouveau/dp: restart an active link when the
+ sink reasserts HPD
+In-Reply-To: <sashiko-outbox-292086@kernel.org>
+References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
+ <20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net>
+ <sashiko-outbox-292086@kernel.org>
+Message-ID: <1fb998ad4ad3ac6873cc87c793b75106@thelittleman.net>
+X-Sender: linuxdev844@thelittleman.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -100,38 +55,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-31 at 11:36 +0100, Krzysztof Kozlowski wrote:
-> On Wed, Dec 30, 2026 at 07:50:17PM +0000, Vladlen Grachev wrote:
-> > +properties:
-> > +=C2=A0 compatible:
-> > +=C2=A0=C2=A0=C2=A0 enum:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - samsung,s6e3fa3
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - samsung,s6e3fa5
->=20
-> Missing actual panel compatible.
+On 2026-12-29 08:59 +0000, sashiko-bot@kernel.org wrote:
 
-The panel model names are not known. Would names based on the phones
-be fine, like samsung,s6e3fa3-oneplus3 and samsung,s6e3fa5-oneplus3t?
+> Can jiffies keep relink suppressed after an S3 suspend?
 
-> > +required:
-> > +=C2=A0 - compatible
-> > +=C2=A0 - reg
-> > +=C2=A0 - vddio-supply
-> > +=C2=A0 - vdda-supply
-> > +=C2=A0 - enable-gpios
-> > +=C2=A0 - reset-gpios
-> > +=C2=A0 - port
->=20
-> port should not be required, if this is DSI only.
+Fair. v3 uses ktime_get_boottime_ns(), so time spent suspended counts
+as quiet and nothing wraps, and stops counting once the limit has been
+reached.
 
-Will drop it in v2.
+> Can drm_atomic_helper_reset_crtc() be called on an inherited firmware 
+> CRTC
+> state with mode_blob NULL and mode zeroed?
 
-Thanks,
-Vladlen
+Yes, thanks. nv50_display_read_hw_or_state() leaves the CRTC active
+with no mode, and this patch reaches the restart on a plug or unplug
+before the first modeset. With nouveau's default atomic driver that
+trips the WARN in drm_atomic_crtc_check(), and with nouveau.atomic=0
+it divides by zero in nv50_head_atomic_check_mode(). v3 doesn't
+restart a CRTC that has no mode_blob.
+
+> Should DRM_MODE_CONNECTOR_eDP be excluded from setting modeset here?
+
+nouveau only switches an eDP panel's power along with AUX power, when
+detecting it, so I don't expect a loop, but an extra restart after
+resume is plausible, and I have no eDP panel to test with. v3 leaves
+eDP out of the restart on plug and unplug; the IRQ_HPD link check
+still covers it.
+
+> Can stale pre-suspend PLUG/UNPLUG bits in nv_connector->hpd_pending
+> trigger an extra link restart on resume?
+
+Yes. v3 clears the connectors' pending events in nouveau_display_fini()
+on system suspend. The resume reprobes every connector anyway, and v3
+of the fixes series makes sure an IRQ_HPD can't cut that reprobe short.
