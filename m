@@ -2,86 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C4F606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD87606A687
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5owjW7R
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=P1AlSp5A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B34E010E029;
-	Thu, 31 Dec 2026 07:30:32 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4452810E029
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 07:30:26 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bf4602d727so7721585e9.0
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 23:30:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798702223; x=1799307023; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Q5jPN8mBaw2dvf4EMtBHfIRaSL5aZEB/qDGMicDIiRs=;
- b=T5owjW7Rg78W+u/rlTrV6XT7gZx9e6RNFW0EST4p7sOa/9ffGPHqaCLqvzWt99WcVr
- Jc+xJYPQEMR7md6Y3lqRtAue6hn5wZLSSYZoKTTVofEhoUpX3IUZT75NqhFSrhVKKCQB
- ppUVGf/UcTeuumicqrbykaJoaCNuT1OkYE2gemkBWVVhRFFJgDJtxnpXn6v0rlnGJyQ8
- 0bIssNWCzpaMlEnSXw8ctojAt/B2e2lkagtbhYJykkKpEwjLdVlVrWzYypaK23LrKm/z
- kH80jM8TuC8lVFavSru9/ntnKxRv4gCMrnL6pqnU6BpRWCTLulfNougVxK9L9BwT7qal
- g4Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798702223; x=1799307023;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Q5jPN8mBaw2dvf4EMtBHfIRaSL5aZEB/qDGMicDIiRs=;
- b=SnnwWlQU+O9YDRX4vvR3t9J1pxCQa504ooNxXNS6bPxxDXu6tm+7hDr0NOTTKToWXJ
- lMxFq1MG6ktQ+b2zut/OGoWcbNotWHmc+38wx54WmTkg75jhnnpSmNigZWiPFL/sy9pd
- iRKSA7dlMI41BsVO3gx+S49R9KWnqZqA38zClLPLMpLq3dJjnK97/QMPbSSzqFzfNaKq
- /0kZb4HmZzQhnR/XU2FeP4sx9h7kxEOwGRwdhM7g+Cb3OeJ2mc9yOGqsFc/sTNCSI+Um
- WgJWQr6qNuyQPbpEGvW+UDXBul2TTQE5aI3jQ1TZXWPOCja6M5vC+BmDTlFnZoaFfCzO
- 826A==
-X-Forwarded-Encrypted: i=1;
- AL+hErFMabi0OBpQ3Qm4ubu7npqGQgcfocodxpHNIuHZFEeT9dHmrxU/4dGg3XN8/OYC2hEpYJicQXIEeu4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF18PhqVWEiLmOu6IpfsjNyJ/uZYYF0hoS1sq7pBimMSOc7KqLv
- 1ajKzghI1fgDmnK0XbieTTqXDQz0H5V56ioheJCWHiahi4yr3BQmV8q5
-X-Gm-Gg: AZFdTZdpB71EOSuRHNXeqlHHHHWd93sihASVSCCHL+8xgcazVcAEswXB+nbr3ju9NyW
- hmd0ksXmnhEhUzxkimcUmfHMCImrZR6jiJ6Zqfk9w6hL96SI/L3nk1SUGhMWV3tAWf0A/qjEqcr
- DW9Fq8XvEhyS6JoJulr51mA7QoniDrH0iy/ShUtD3dochC+sPax58I4DYnGmS4cXo2LlNnWWKpP
- HKcsO+FptIriowg6872q3TxWifbKQpEYH7LUkEBv/KYTp2tLt9nf7uYbN2vRcGjiFxUsNxqvZHf
- SXDFPS0vmBcQ4liy1tJW64dGLviqAvAL6vUmaP11ivia/c9YRzYnk60MhLXexuDovW9FMecJuFt
- fHNrbvGaUANxTtppKA+P4UnILthvEVRXg5sgozQC1x1NMCkIaglsKG2GlrBQzaf2Sy5ajxhswEA
- c4RcyIuMhBzOrvapnHfT7B4ARL5cqrcVMvdFKl5YAFLXML2j2Xa6AKSJXKISUeigEmC5C0RZoqW
- bYVUEo5ilU3omZWrvgVNqZ7FFDxS1lGfQWwiwpdY5ZroD+ZFpyg3JHMn7dLBR0F2+byWMZ/gpDr
- n9ZhJHN/cOuzPstVsfR0Rt7ck2o3/158F6nnqzb3RuInseGMQg9N
-X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id
- 5b1f17b1804b1-4bdd20f7cf6mr414974815e9.4.1798702221764; 
- Wed, 30 Dec 2026 23:30:21 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdc8598d1fsm467084765e9.4.2026.12.30.23.30.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 23:30:21 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Hwangyu Choi <asdsxc@nate.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- =?utf-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/vkms: Register configfs last in vkms_init()
-Date: Thu, 31 Dec 2026 08:30:12 +0100
-Message-ID: <azYDwt-f1JGYBsGr@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227115308.1432-1-asdsxc@nate.com>
-References: <20261227115308.1432-1-asdsxc@nate.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0836810F2E0;
+	Thu, 31 Dec 2026 07:38:13 +0000 (UTC)
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.155.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7A7210F2E0;
+ Thu, 31 Dec 2026 07:38:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+ s=mxsw2412; t=1798702641;
+ bh=1mbeg+dSlEGS6TRFczPcWEbfaGcim833m3juYz987kg=;
+ h=Mime-Version:Date:Message-Id:From:To:Subject;
+ b=P1AlSp5Al7i4yhkmhWSpMziCf191waUgmM6r/JXc7Adk+S5cRKEbXLKLqBL8ari+p
+ fCUK5hE/7+4TccsAqgY1gfia971oxfxtQXrKipc2vLYEXQrxZ3deLnf1aCpUJRoHy8
+ XJZjNA/pRfnV2SLcRc7J0EARCkdD7qggIGx0Up5Y=
+X-QQ-mid: zesmtpgz8t1798702639tfcdb10a8
+X-QQ-Originating-IP: 0/chxjOCf2QVb0H6PGqcCeQZQaEu4yIFQD8HCzblqiw=
+Received: from localhost ( [120.237.158.181]) by bizesmtp.qq.com (ESMTP) with 
+ id ; Thu, 31 Dec 2026 15:37:17 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 16835464174678263911
+EX-QQ-RecipientCnt: 13
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 31 Dec 2026 15:37:17 +0800
+Message-Id: <DNYQVCBJ633V.27Y7XDJ4OJX7Y@linux.spacemit.com>
+From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
+To: "Gyeyoung Baek" <gye976@gmail.com>
+Cc: "alessio.belle" <alessio.belle@imgtec.com>, "luigi.santivetti"
+ <luigi.santivetti@imgtec.com>, "maarten.lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "mripard" <mripard@kernel.org>,
+ "tzimmermann" <tzimmermann@suse.de>, "airlied" <airlied@gmail.com>,
+ "simona" <simona@ffwll.ch>, "imagination"
+ <imagination@lists.freedesktop.org>, "dri-devel"
+ <dri-devel@lists.freedesktop.org>, "linux-kernel"
+ <linux-kernel@vger.kernel.org>, "troy.mitchell"
+ <troy.mitchell@linux.spacemit.com>, "Brajesh.Gupta"
+ <Brajesh.Gupta@imgtec.com>
+Subject: Re: [PATCH v4] drm/imagination: re-check firmware idle state before
+ runtime suspend
+X-Mailer: aerc 0.17.0
+References: <20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com>
+ <CAKbEznvSGVet-2BCEsZXC_wKGbcJeNBQu0mmwLXfONzyVYDVTw@mail.gmail.com>
+ <DNW9GDTGF0SY.W15ZJPBALMR9@linux.spacemit.com>
+ <CAKbEznsWfxcOMNviAtrtGHNbXWXj0d3Yzm6bFu3EM7gViNGL9A@mail.gmail.com>
+In-Reply-To: <CAKbEznsWfxcOMNviAtrtGHNbXWXj0d3Yzm6bFu3EM7gViNGL9A@mail.gmail.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MG0eYPcxdOU4vjhWi1A4uZmjYHAZC10FhHSM2guM+G/1NFoLEIurh3n0
+ p2ohdhB+GU7hhCfojyxdJUfX0Se/AQ3f+sH9JMFujXPaGwBteUE3at2FPy/xFWqkIQ7WyYI
+ uquGPAl1v1f90jLR5G97AxF1AaLcZ5dG8SB/dX1LoiCpNNnNZdcm2xD76UM8hz8SUL6oKhJ
+ 745EuspHHJ5ShZYK73eNaGP7dRkNT9ccR0duFfrEEbA2Q7GRyubMxntYWz4226oERfD/0T8
+ XEaxNg0t3Cvw+pa3DHyLnx59KJrtv+7lPad1Fpw85IqMewJM9x3Z9ws1LDAHTHh/kt7v78a
+ /GEWO9RLXFf/Ny0FXtPbiBNpcXzcWIB/b5NI5XonToE2r+80adMfLf/dCCAa2lv2530UsSc
+ 5G3zF+8N59G9cAiBqjV9oCYngbS4uwYKHoPzeaw49lUIplCdDXiM53aSSYMN8r1leAt2QU1
+ GSsTFtQVfzyprW7gUhQVrUFj4ctQimkvucMAL/GFIquL4fzeS+0DPi7lLefpEZA6USqYb28
+ ZRXkRhkc7VqoiaD4lQBYqS9bE7MvA1wLay80XJionOqR/j5X2MJKqCdenTdPZQNbhuYjaFF
+ q+CKXCk3fpexMeIKTX1u4q0wQDIclIUXhDW8hkHm25kwbEwJJwa9aUsXgy1/4DyBX36fBo+
+ ZGuFaH8Xsvi9Gy/Gd3H4pmX3tK/atJiJ/bnRBegGPQR7k2i0EfwB2SF+M8g3NOOxR93Li5A
+ yo3MqblH3KVTt4t9goRLhBzSP0W7SGejhLtKRSUz1GJiWhNUHWULqiE6QGn0es3/z9rbmZB
+ rFwmJDvYllO54gv9FOqb2E9E/irdKBVDHirbKXj2asePOBixGVrnakHfk645ZgwSUk0lL4K
+ 43JFY93vezP4sU8jwBYs+9jX2azXdOcdhOqXLuN4B7Kx8Pasns2zWIGNp2veRf+j7ch4TOn
+ WEWUnSd0vMOGg1apKwlUlmAIvUnLUJDx5uy8/bZxdnZxxKpN1cXfDdyotgzR/47HW6Oi3S/
+ N3EPpO7iE0sRIIXOSl
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,171 +84,71 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 27, 2026 at 08:53:07PM +0900, Hwangyu Choi wrote:
-> vkms_init() registers the configfs subsystem first, and then creates
-> the default device. When vkms_config_default_create() or vkms_create()
-> fails, vkms_init() returns the error without unregistering configfs.
-> The failed load frees the module, but vkms_subsys in that freed memory
-> stays linked in the configfs subsystem list.
-> 
-> I hit this when I tested the error paths with fault injection (failslab
-> with the stack filter, to make vkms_create() fail with -ENOMEM). After
-> the failed load, there are two problems:
-> 
-> 1) Loading vkms again gives a list corruption warning, and the load
->    fails with -EBUSY:
-> 
->   list_add corruption. prev->next should be next (ffffffffb9f7a1d0), but was ffffffffc0a6e0c0. (prev=ffffffffc0a6e0c0).
->   WARNING: lib/list_debug.c:32 at __list_add_valid_or_report+0x14b/0x1d0, CPU#2: insmod/1112
->   Call Trace:
->    link_group+0xb3/0x2d0
->    configfs_register_subsystem+0xc8/0x530
->    vkms_configfs_register+0x39/0x50 [vkms]
->    vkms_init+0x16/0xff0 [vkms]
->    do_one_initcall+0xc6/0x560
->    do_init_module+0x30b/0x940
->    load_module+0x5e9f/0x7f90
-> 
-> 2) mkdir in the stale /sys/kernel/config/vkms accesses the freed module
->    memory and gives an oops (needs root):
-> 
->   BUG: unable to handle page fault for address: fffffbfff815ac17
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:kasan_check_range+0x194/0x200
->   Call Trace:
->    __kasan_check_write+0x14/0x30
->    config_item_get+0x26/0x70
->    configfs_mkdir+0x283/0xf30
->    vfs_mkdir+0x2ae/0x730
->    filename_mkdirat+0x3ee/0x5f0
->    __x64_sys_mkdir+0x6c/0xa0
-> 
-> Unregistering configfs on these error paths is not enough. Once configfs
-> is registered, userspace can create a device with mkdir while
-> vkms_init() is still running. configfs_mkdir() takes two references on
-> the module, and configfs_unregister_subsystem() does not remove the
-> device: it prints "Tried to unregister non-empty subsystem!" and
-> detaches the subsystem with the device still in it. The device can then
-> no longer be removed with rmdir. The failed load frees the module
-> anyway, so the device points into freed memory. With the pending module
-> patch that waits for these references [1], insmod never returns instead.
-> 
-> So register configfs after the default device is created, and destroy
-> the default device if the registration fails. With create_default_dev=0,
-> only configfs is registered, as before.
-> 
-> This can also happen without fault injection, when an LSM denies the
-> sysfs node of the default device in security_kernfs_init_security().
-> 
-> [1] https://lore.kernel.org/all/20261207114202.3068-1-mjambigi@linux.ibm.com/
-> 
-> Fixes: 13fc9b9745cc ("drm/vkms: Add and remove VKMS instances via configfs")
-> Cc: José Expósito <jose.exposito89@gmail.com>
-> Signed-off-by: Hwangyu Choi <asdsxc@nate.com>
-> ---
+Hi Gyeyoung,
 
-Could you trim the commit message down to the key change? Background like the fault injection and crash logs fits better in the cover letter — in the commit it's just noise. Short and sweet
+> > Agreed, and I reworked it to:
+> >
+> >         WRITE_ONCE(pvr_dev->removing, true);
+> >         pvr_watchdog_fini(pvr_dev);
+> >         drm_dev_unplug(drm_dev);
+> >         err =3D pm_runtime_suspend(drm_dev->dev);
+> >         if (err < 0)
+> >                 drm_err(drm_dev, "Failed to suspend device (%d)\n", err=
+);
+> >
+> >         pm_runtime_disable(drm_dev->dev);
+> >         pvr_device_fini(pvr_dev);
+> >         pvr_queue_device_fini(pvr_dev);
+> >         pvr_context_device_fini(pvr_dev);
+> >         pvr_power_domains_fini(pvr_dev);
+> >
+> >         xa_destroy(&pvr_dev->job_ids);
+> >         xa_destroy(&pvr_dev->free_list_ids);
+> >         pm_runtime_enable(drm_dev->dev);
+> >
+>
+> I've only looked at the suspend part so far.
+> My understanding of the planned v5 is:
+> 1. The suspend callback is guarded by drm_dev_enter/exit().
+> 2. pvr_remove() unplugs the device, then calls pm_runtime_suspend().
+>
+> These two seem to conflict. pm_runtime_suspend() ends up calling the
+> pvr suspend callback, which will have the enter/exit() pair. Once the
+> device is unplugged, drm_dev_enter() fails and the callback returns
+> early, so pvr_remove() would not power off the GPU.
 
+Thanks for pointing this out. My original idea was to use the
+removing flag to bypass the drm_dev_enter() check during removal.
+Sorry I didn't make that clear in my previous reply.
 
-> v2:
-> - Fail the load again, and register configfs last instead (Oarora)
-> - New subject, v1 was "Don't fail the module load if the default
->   device fails"
-> - v1: https://lore.kernel.org/all/20261227043219.1238-1-asdsxc@nate.com/
-> 
-> I found this with Claude Code (Claude Opus 5.5) while it ran fault
-> injection tests for me in a QEMU VM. It also wrote most of the patch,
-> the commit message and the tests. I picked the approach, checked the
-> code and the logs, and I am responsible for this patch.
-> 
-> Tested on x86_64 QEMU, drm-misc-next 5eb3613c6c87 (one build with
-> KASAN, UBSAN and kmemleak, one build with [1] and without KASAN):
-> - failslab in drm_sysfs_minor_alloc(), configfs_register_subsystem()
->   and drm_sysfs_connector_add(): the load fails, nothing is left in
->   configfs, sysfs or /dev/dri, and the next load works.
-> - mkdir loop on /sys/kernel/config/vkms during failed loads: only
->   -ENOENT, no oops. Unregistering configfs on the error paths fails
->   this test, details in my reply to v1.
-> - card held open during a failed load, with [1]: insmod waits until
->   it is closed, no oops.
-> - The WARNING in drm_mode_object_unregister() when drm_dev_register()
->   fails is old, it also happens without this patch. So does the UBSAN
->   invalid-load in drm_connector_cleanup() on a normal rmmod (the
->   hdmi/writeback union).
-> 
-> Louis: Sashiko said the vkms_init() error paths need rcu_barrier()
-> with your v8 15/42 [2]. In v1 I said only vkms_exit() needs it, but
-> with v2 the load fails again, so the error paths need it too. Sorry
-> for the confusion.
-> 
-> [1] https://lore.kernel.org/all/20261207114202.3068-1-mjambigi@linux.ibm.com/
-> [2] https://lore.kernel.org/all/20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com/
-> 
->  drivers/gpu/drm/vkms/vkms_drv.c | 27 ++++++++++++++++++---------
->  1 file changed, 18 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-> index f851cef..dcee3d4 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-> @@ -222,12 +222,8 @@ static int __init vkms_init(void)
->  	int ret;
->  	struct vkms_config *config;
->  
-> -	ret = vkms_configfs_register();
-> -	if (ret)
-> -		return ret;
-> -
->  	if (!create_default_dev)
-> -		return 0;
-> +		return vkms_configfs_register();
->  
->  	config = vkms_config_default_create(enable_cursor, enable_writeback,
->  					    enable_overlay, enable_plane_pipeline);
-> @@ -235,14 +231,27 @@ static int __init vkms_init(void)
->  		return PTR_ERR(config);
->  
->  	ret = vkms_create(config);
-> -	if (ret) {
-> -		vkms_config_destroy(config);
-> -		return ret;
-> -	}
-> +	if (ret)
-> +		goto out_config;
-> +
-> +	/*
-> +	 * Register configfs last. Once it is registered, userspace can create
-> +	 * devices that hold module references, and a failed init cannot
-> +	 * remove them.
-> +	 */
-> +	ret = vkms_configfs_register();
-> +	if (ret)
-> +		goto out_destroy;
->  
->  	default_config = config;
->  
->  	return 0;
-> +
-> +out_destroy:
-> +	vkms_destroy(config);
-> +out_config:
-> +	vkms_config_destroy(config);
-> +	return ret;
->  }
->  
->  void vkms_destroy(struct vkms_config *config)
-> 
-> 
+> I think 1 is right. pvr_remove() is the side that always unplugs the
+> device, while the suspend callback is the side that has to check
+> whether it has been unplugged, so it needs enter/exit().
+>
+> So 2 seems to be the one to change. I think having pvr_remove() call
+> pvr_power_device_off() directly, instead of going through the suspend
+> callback, might solve this. What do you think?
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+That would bypass the runtime PM usage-count check, though, which
+was one of Sashiko's concerns with v4.
+
+On second thought, I'd prefer to keep this patch focused on
+autosuspend and address the removal ordering separately.
+
+For v5, I've kept the original removal order, with
+pm_runtime_suspend() before drm_dev_unplug(). The removing flag
+now only skips the firmware idle check, leaving the DRM guard
+and runtime PM checks intact.
+
+Does that sound reasonable?
 
 Thanks,
-Oarora
+Baihui
+
