@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D41606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 15:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5A5606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 15:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNRu4NQS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hO3Xwz9J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 823FE10E40B;
-	Thu, 31 Dec 2026 15:05:29 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA8AF10E40B
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:05:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 526B710E48E;
+	Thu, 31 Dec 2026 15:06:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 78D9D10E48E
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:06:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B42CC60DDF;
- Thu, 31 Dec 2026 15:05:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D7FA1F000C4;
- Thu, 31 Dec 2026 15:05:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3A41043D4B;
+ Thu, 31 Dec 2026 15:06:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246221F000D0;
+ Thu, 31 Dec 2026 15:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798729521;
- bh=lGAXLBATqS/0U/MyjgqTMoPsyHdyJ4QAHKENCckLlcY=;
+ s=k20260515; t=1798729582;
+ bh=nTE5d6keCN9Y05O0YizQ/mHGZnuHO6zE+auFhIL8Xio=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UNRu4NQSotG9qWe0RakyNvIfLKRHBtGBmR8aU+nr1t4vUiJyGWmEKvEBEhWBhlNLC
- zOFiVvquTf8WciP+C64Vc+24qASBM0kDLDywb3p1HUnZ8VrqvD9WRKZmljUTHpnKLQ
- 1XhPAqAZfJYPTJxhre78dO/POTtuVUuX1+xwwxIPQAok1SJ676Z5PF8q4itcDNV6HP
- dN4NevuY3MuBX+bj1934FMpm5fU+1IXTuk8NLGFyPYaA+U7Zb3IT6gfds2++I8p7Ht
- ODm7FvidyDVxmCmcjhGW6tOlBWle+Z07VZxjulYPo6vCFvCoGngOPfEfm+kL9A3baP
- X1TGGym0gYuIQ==
-Message-ID: <sashiko-outbox-294045@kernel.org>
+ b=hO3Xwz9JrXBTvcoKNaCQ74G4eXwhTJzJqf3z85PLj5rDWrAnlVM2CjRTFtJIljp1n
+ BYS7E2f/oFB8XAIrK2Oj/dNsH7VmK1NLkmnZn934U1mI3KmMC5QsAULx2Fb1YHfVh6
+ BcnU6iiElobGVxNNsYnCr43krs91+iFTj6YAnDbh/IamWJBbcyjPdbFBmgbqyJQwsP
+ bYPTHA48Bl4EHHKsK29akqUsoWzs8riFmMAw7gpiAeJ4kd1hNmCdTgBTd8jRpYdhDl
+ kcphPnmrm85vcTLWRokkLUf/aCgk7Rwe2qp1pNCG6ILUuiZ4xnAEjQaBJUXQCCLlBo
+ Dcv74fDTjYOCg==
+Message-ID: <sashiko-outbox-294046@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [PATCH v3] accel/qaic: bound attach-slice entry processing
 To: "Hao Liu" <15515732093@163.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <590cb0382c2a4c2bbcab2c46f9c66b0a.v3.15515732093@163.com>
-References: <590cb0382c2a4c2bbcab2c46f9c66b0a.v3.15515732093@163.com>
+In-Reply-To: <bd80e7737647444c9dec5bbfb4636b0f.v3.15515732093@163.com>
+References: <bd80e7737647444c9dec5bbfb4636b0f.v3.15515732093@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 15:05:20 +0000
+Date: Thu, 31 Dec 2026 15:06:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,20 +60,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Critical] accel/qaic: leak slice_ent on early errors in
+- [Critical] accel/qaic: leak of slice_ent on early error paths in
   qaic_attach_slice_bo_ioctl()
-- [High] accel/qaic: hardcoded 4096 slice limit breaks large DBC queues
-- [High] accel/qaic: missing Signed-off-by trailer in commit message
-- [Medium] accel/qaic: redundant double SG walk per slice in
+- [High] accel/qaic: missing mandatory Signed-off-by trailer in commit
+  message
+- [High] accel/qaic: hardcoded 4096 slice limit breaks UAPI for large
+  DBC queues
+- [Medium] accel/qaic: redundant full SG table walk per slice in
   qaic_attach_slicing_bo()
-- [Low] accel/qaic: missing Fixes trailer for attach-slice bug fixes
-- [Low] accel/qaic: commit message has diffstat/changelog and
-  contradicts diff
-- [Low] accel/qaic: missing Fixes trailer for attach-slice datapath bug
-  fixes
+- [Low] accel/qaic: missing Fixes trailer in commit message
+- [Low] accel/qaic: commit message contradicts diff and embeds raw
+  diffstat/changelog
+- [Low] accel/qaic: missing Fixes trailer for commit ff13be830333
 --
 
-commit ccecfb87db8d9e939fa93137517d77a89ff380c6
+commit 168659988e5e0b4b469fa4be528619b035f97eaa
 Author: Hao Liu <15515732093@163.com>
 
 > accel/qaic: bound attach-slice entry processing
@@ -92,20 +93,22 @@ Author: Hao Liu <15515732093@163.com>
 > precheck and cloning, with capacity early-stop at remaining DBC entries.
 
 [Severity: High]
-This commit message is missing a Signed-off-by trailer, which is required
-for kernel patches.
+This commit is missing a Signed-off-by trailer.
 
 [Severity: Low]
-The commit message body contains only a diffstat and revision changelog
-notes, which belong below the --- separator instead of in the permanent
-commit log.  It also states that the patch documents the 4096-entry budget
-as a per-ioctl processing limit, but the diff adds
+The commit message claims to document the 4096-entry budget as an
+intentional per-ioctl processing limit, but the diff only adds
 QAIC_MAX_ATTACH_SLICE_ENTRIES with no comment or documentation.
 
+It also embeds a raw diffstat and v2/v3 changelog notes instead of a
+commit body explaining the problem and fix, and does not mention that
+args->hdr.count > 4096 is now rejected with -EINVAL or that
+vmemdup_array_user() moved ahead of device-state and dbc_id checks.
+
 [Severity: Low]
-This fixes attach-slice range overflow, zero-length SG handling, and
-deferred capacity checks introduced in the original datapath.  Should this
-include:
+This fixes pre-existing attach-slice bounds, overflow, and zero-length SG
+skipping bugs in clone_range_of_sgt_for_slice(), qaic_attach_slicing_bo(),
+and qaic_attach_slice_bo_ioctl().  Should this include:
 
   Fixes: ff13be830333 ("accel/qaic: Add datapath")
 
@@ -114,33 +117,6 @@ a.c
 > index 9ae0a822db3c0..f3aadefede4af 100644
 > --- a/drivers/accel/qaic/qaic_data.c
 > +++ b/drivers/accel/qaic/qaic_data.c
-
-[ ... ]
-
-> @@ -220,24 +244,27 @@ static int clone_range_of_sgt_for_slice(struct qaic=
-_device *qdev, struct sg_tabl
->  		goto out;
->  	}
-> =20
-> -	ret =3D sg_alloc_table(sgt, nents, GFP_KERNEL);
-> +	ret =3D sg_alloc_table(sgt, range.nents, GFP_KERNEL);
->  	if (ret)
->  		goto free_sgt;
-> =20
->  	/* copy relevant sg node and fix page and length */
-> -	sgn =3D sgf;
-> +	sgn =3D range.first;
->  	for_each_sgtable_dma_sg(sgt, sg, j) {
-> +		while (!sg_dma_len(sgn))
-> +			sgn =3D sg_next(sgn);
->  		memcpy(sg, sgn, sizeof(*sg));
-
-[Severity: Low]
-This fixes the zero-length DMA SG skipping mismatch in
-clone_range_of_sgt_for_slice() and the unbounded slice allocation before
-checking bo->dbc->nelem in qaic_attach_slicing_bo(), both introduced by
-commit ff13be830333 ("accel/qaic: Add datapath").  Should a Fixes tag for
-that commit be added?
 
 [ ... ]
 
@@ -175,18 +151,16 @@ e *qdev, struct qaic_bo *bo,
 >  	}
 
 [Severity: Medium]
-Does this walk bo->sgt twice from entry 0 for every slice?
+Does this walk bo->sgt twice for every slice?
 
-qaic_attach_slicing_bo() computes range via qaic_walk_sg_range(), discards
-it unused, and then calls qaic_map_one_slice() ->
-clone_range_of_sgt_for_slice(), which runs qaic_walk_sg_range() again on
-the same slice.  On fragmented large BOs with many SG entries, this
-doubles the linear traversal work while holding bo->lock and three SRCU
-read locks.
+qaic_attach_slicing_bo() calls qaic_walk_sg_range(), discards range, and
+then calls qaic_map_one_slice() -> clone_range_of_sgt_for_slice(), which
+walks bo->sgt again from entry 0.  On large fragmented BOs this doubles
+the scatterlist scan while holding bo->lock and three SRCU read locks.
 
-Passing the computed range (or the remaining nelem limit) into
+Passing the computed range (or the remaining nents limit) directly into
 qaic_map_one_slice() and clone_range_of_sgt_for_slice() would avoid the
-duplicate walk.
+second walk and make the post-loop capacity check unnecessary.
 
 [ ... ]
 
@@ -212,15 +186,18 @@ _ENTRIES)
 >  		return -EINVAL;
 
 [Severity: High]
-Does capping args->hdr.count at 4096 (QAIC_MAX_ATTACH_SLICE_ENTRIES) break
-UAPI backwards compatibility for workloads with large DBC queues?
+Does the hardcoded 4096 cap in QAIC_MAX_ATTACH_SLICE_ENTRIES break
+userspace on DBCs with larger queues?
 
-encode_activate() sets dbc->nelem directly from user-supplied queue_size
-without a 4096 limit, and DRM_IOCTL_QAIC_ATTACH_SLICE_BO previously
-accepted any count whose total SG entries fit within dbc->nelem.  Because
-each slice consumes at least one SG entry, validating args->hdr.count
-against dbc->nelem after locating the DBC and before vmemdup_array_user()
-would bound the allocation without rejecting valid large-queue requests.
+In drivers/accel/qaic/qaic_control.c:encode_activate(), dbc->nelem comes
+from in_trans->queue_size with no 4096 limit.  Since each slice consumes
+at least one SG entry, dbc->nelem is the real upper bound and previously
+valid workloads with more than 4096 slices would now fail with -EINVAL.
+
+Hoisting vmemdup_array_user() ahead of the device-state, dbc_id, and
+dbc->usr checks also allocates and copies user data on invalid or offline
+calls, changing error precedence.  Bounding args->hdr.count against
+dbc->nelem after those checks avoids both regressions.
 
 > @@ -1018,6 +1053,11 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *=
 dev, void *data, struct drm_fi
@@ -258,21 +235,6 @@ dev, void *data, struct drm_fi
 
 [ ... ]
 
-> @@ -1092,11 +1124,8 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *=
-dev, void *data, struct drm_fi
->  	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
->  	srcu_read_unlock(&dbc->ch_lock, rcu_id);
->  	mutex_unlock(&bo->lock);
-> -	kfree(slice_ent);
-> -	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
-> -	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
-> -
-> -	return 0;
-> +	ret =3D 0;
-> +	goto free_slice_ent;
-> =20
->  unprepare_bo:
->  	qaic_unprepare_bo(qdev, bo);
 > @@ -1107,7 +1136,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *d=
 ev, void *data, struct drm_fi
 >  put_bo:
@@ -285,19 +247,17 @@ ev, void *data, struct drm_fi
 >  unlock_usr_srcu:
 
 [Severity: Critical]
-Does moving vmemdup_array_user() above the SRCU locks leak slice_ent on
-early error paths?
+Does this leak slice_ent on the early error paths?
 
-The free_slice_ent label still sits above unlock_dev_srcu and
-unlock_usr_srcu, so every error exit between allocation and GEM lookup
-(such as an invalid GEM handle or dbc_id) jumps past kvfree(slice_ent).
-An unprivileged local user with access to the accel device can repeatedly
-call DRM_IOCTL_QAIC_ATTACH_SLICE_BO with an invalid GEM handle to leak up
-to ~288 KiB per ioctl until the system hits OOM.
+Because free_slice_ent remains above unlock_dev_srcu and unlock_usr_srcu,
+jumping to either label on !usr->qddev, qdev->dev_state !=3D QAIC_ONLINE,
+invalid args->hdr.dbc_id, or a missing GEM handle skips kvfree(slice_ent).
 
-Moving free_slice_ent after unlock_usr_srcu and jumping to unlock_dev_srcu
-on the success path would restore reverse-order cleanup.
+DRM_IOCTL_QAIC_ATTACH_SLICE_BO has flags 0, so an unprivileged user can
+pass an invalid dbc_id or handle in a loop to leak up to 288 KiB per call
+and exhaust kernel memory.  Moving free_slice_ent after unlock_usr_srcu
+and jumping the success path to unlock_dev_srcu fixes all four paths.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/590cb0382c2a4c2bbca=
-b2c46f9c66b0a.v3.15515732093@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/bd80e7737647444c9de=
+c5bbfb4636b0f.v3.15515732093@163.com?part=3D1
