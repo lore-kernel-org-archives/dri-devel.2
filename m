@@ -2,43 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFF4606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DC4606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4qcUrlX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QxxdiXxz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9200510E80D;
-	Thu, 31 Dec 2026 20:32:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66FF810E80D
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:31:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5C3F960616;
- Thu, 31 Dec 2026 20:31:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84541F000C4;
- Thu, 31 Dec 2026 20:31:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798749112;
- bh=DUCB+Sk9MmdOL7GKy0oDnJ11Uu+JhpOYgt1A6JlrKvE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=R4qcUrlXa2BdQonytr0p1rdS3ZI/JPCATGX43pKwHvBB3IaHsGmO7EbdNouMkLIsa
- F48G9fmcrg4m8QZsB56SLxp3F47ZnXCXyD3nABpQfJzprULctohIXAZ7G3Y4T/Ke7A
- Q85CDflXFVgNprvSBoxhqaLjJv8h/da1hNldWO0Z/fRhLr24S7TUzKjqby6WLSz+mB
- 3tWyARo7sWUKrgFA8Y9NuVJSMneEXOptPXj0vdbd4CfvouI2PXuxg9doN/nXutpT4n
- vq/lBn1oy2OYb618erZDBJsKBKz1BZxg98tehRioOGkF7IXezHTJYC4iG7dV+sSbl2
- iTRfgjhIACv8w==
-Message-ID: <sashiko-outbox-294243@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] accel/qaic: bound attach-slice entry processing
-To: "Hao Liu" <15515732093@163.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <d1f717f4337f41808bcfb22e82d99d05.v4.15515732093@163.com>
-References: <d1f717f4337f41808bcfb22e82d99d05.v4.15515732093@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1EECB10E834;
+	Thu, 31 Dec 2026 20:32:12 +0000 (UTC)
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
+ [74.125.82.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3861810E825
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:32:06 +0000 (UTC)
+Received: by mail-dy1-f172.google.com with SMTP id
+ 5a478bee46e88-38adaf3b69aso9154966eec.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 12:32:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798749125; x=1799353925; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+TVYrb8rZLznv0enV2Stypt0p0aOd5jO7/egDoYJ1kQ=;
+ b=QxxdiXxzwnDPsemqiw5O1pbp1euID2BIwyYRTWEjjRkFnAuynxuiC5xr3TIeBw9c21
+ 2ErpnBr/SLPfoyBZKLEWW+fZau51lrtlMiUVBG2hzpJUmVKLEExcmq76BWGY6wqzAdlk
+ YLnXAtjFEk3bKAL64dzpQ4EWmmQVg+avGjtnaPNn9GtVPeztUyMXc2l1VEMblc/oB0eN
+ abL4WQA6aMdLBFA3NLP/x98B8eQa6fbOMBktIGwYSOjB+arPlf/PHPlLh+Peg4KtGt4w
+ QH1Gv0Szry8RsEhJDmIU14yVmOSIIIfjnL/9qHit50394/90/mX7IYZ3jtt/z4kdAwsq
+ eGeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798749125; x=1799353925;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+TVYrb8rZLznv0enV2Stypt0p0aOd5jO7/egDoYJ1kQ=;
+ b=Yj84tU193qGghkveCtyOObSYU3dL4XFHa4RZ0RZCPQSQaDAyh97nePs6s/Vy5lJYZC
+ JA/vgfmwt+Z6mMDk1YKTVnaIFC9mOc2tF6bLgdE/uSSz3vTJeUesXqpwHJNyyLbDgzVQ
+ ZFCevLh+f1wk56o9lJ8bw2Y/4oukLneq8CC4Ah7d8SnNruhqUzacldtNCsgUuHzKlymU
+ Sk57AlFh8W4z5oDx//zGoOKaKXSrv+jL+7uxpMuU0lWxXOxx/MqaRjNtwJ7X7572owgE
+ qyy4jAjgJWWalWjiAmXZ47wHFTwT5sR/C0QJpB6EVzzSFUxv3aoplLVEGB0Ps2L3aT/b
+ 6Rzg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEqIBT6UBoVQx2ip6DQ5qgjMo7FDCAzm3gDLu56UeXukeE0FcoGgHb6nTYPjXrUrqSvSchyu2lYGkU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGZpyJO9t+gECkEq8RgBAPkw9Mn6R9sshbMM5I33KJ6k0ofXNuS
+ jH1G4lZ0qrxEG/WdUoaSkauysI+9i87mVZQ0BtJMrwkm4Ruyi3etPghV
+X-Gm-Gg: AZFdTZfbTKw2bimS3/eFPEClegtmz3GpVU7/nHFn6p6z4OLSHCqyUnyHH1+oHxzhqpG
+ UUeI48r2I13iXLen8xtfWlPSvL4hEtYKdKmFpCuu+CCi2++S3KFEn0NLSzV33h8RF1DoIJeixak
+ 8s6Ultt+bL0lk32TBE8caGgZvLuGduLMW9IFWo9SAhSXXG9Fy80WeSxLhYsqVF6rVYCd60LcgxW
+ ewm5yPy338D+dcFmZ3+SPZMezwZJ8vzZahbthZgkVYZKCk3ddEblGqidgkL3urYz+cnKS4PrD0h
+ NZXtiEpYQDjSX/vsy/HloLNLTeERorNRz8/E8J8Ufg/9xIuDDEmc6RXlzOKoBVbt7c4obC6PF6D
+ qgDkynjOL0I0vfvdV/bS8745vMGE9BnxzlMwe18g14LS0FY6HuHr6BN5rvORa9+5RQTUSkkCt+g
+ FJJqMS+i5Kom/o6JlNKs9cxBz+gg1wHKVA1+1XbDO/Djloz2nvBDX0dn7nQ2uyDIBykROOUc9HP
+ jvoTqKnYVZQJ5h2NQSJSVFWI3sgLRl8d00XdQs2pjhpf8selTstDgxiv4fXlr+reaF4jtdpLsup
+ aEUC8KYflnvS8Ne4eVziMMNrvJwG/SJDxMvi+EembWU0p4YeZGdPBZ1V
+X-Received: by 2002:a05:7300:7312:b0:385:fa10:ee3d with SMTP id
+ 5a478bee46e88-38b182e1c5fmr41968985eec.19.1798749125327; 
+ Thu, 31 Dec 2026 12:32:05 -0800 (PST)
+Received: from dell ([82.117.226.23]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d372e570esm60555160eec.21.2026.12.31.12.32.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 12:32:04 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
+ Kyungmin Park <kyungmin.park@samsung.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/exynos: clear runqueue_node after G2D wait timeout
+Date: Fri,  1 Jan 2027 04:31:58 +0800
+Message-ID: <20261231203158.3229135-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 20:31:51 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,121 +85,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] accel/qaic: unlocked dbc->nelem read and copy before ownership
-  check
-- [Medium] accel/qaic: -EINVAL instead of -ENOSPC for slice count
-  exceeding nelem
---
+When g2d_wait_finish() times out it resets the engine, completes the
+runqueue node and, for async jobs, frees it with g2d_free_runqueue_node().
+g2d->runqueue_node still points to the freed node, so a later
+g2d_runqueue_worker() completes and frees it again.
 
-commit 3f68d3c55fbd3cebbaf5ee1ea39620c245269e2c
-Author: Hao Liu <15515732093@163.com>
+Clear g2d->runqueue_node before completing/freeing the timed-out node.
 
-accel/qaic: bound attach-slice entry processing
+Fixes: 134a0fe98471 ("drm/exynos: g2d: wait for engine to finish")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit rejects attach-slice ioctl requests whose count exceeds
-dbc->nelem before copying the slice entries with vmemdup_array_user(),
-prechecks each slice's SG range against remaining DBC capacity before
-cloning, and frees the copied entries after releasing the SRCU read locks.
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+index 280c1a4..5dde591 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+@@ -1004,6 +1004,7 @@ static void g2d_wait_finish(struct g2d_data *g2d, struct drm_file *file)
+ 
+ 	dev_err(dev, "wait timed out, resetting engine...\n");
+ 	g2d_hw_reset(g2d);
++	g2d->runqueue_node = NULL;
+ 
+ 	/*
+ 	 * After the hardware reset of the engine we are going to loose
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.53.0
 
-> diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_dat=
-a.c
-> index 9ae0a822db3c0..cc1b5e91ecc5b 100644
-> --- a/drivers/accel/qaic/qaic_data.c
-> +++ b/drivers/accel/qaic/qaic_data.c
-
-[ ... ]
-
-> @@ -1037,18 +1073,23 @@ int qaic_attach_slice_bo_ioctl(struct drm_device =
-*dev, void *data, struct drm_fi
->  		goto unlock_dev_srcu;
->  	}
-> =20
-> -	user_data =3D u64_to_user_ptr(args->data);
-> -
-> -	slice_ent =3D memdup_user(user_data, arg_size);
-> -	if (IS_ERR(slice_ent)) {
-> -		ret =3D PTR_ERR(slice_ent);
-> -		goto unlock_dev_srcu;
-> -	}
-> -
->  	obj =3D drm_gem_object_lookup(file_priv, args->hdr.handle);
->  	if (!obj) {
->  		ret =3D -ENOENT;
-> -		goto free_slice_ent;
-> +		goto unlock_dev_srcu;
-> +	}
-> +
-> +	if (args->hdr.count > qdev->dbc[args->hdr.dbc_id].nelem) {
-> +		ret =3D -EINVAL;
-> +		goto put_bo;
-> +	}
-
-[Severity: Medium]
-Should this return -ENOSPC instead of -EINVAL?
-
-Previously, a request on an owned DBC with count > dbc->nelem failed with
--ENOSPC in qaic_attach_slicing_bo(), and exceeding dbc->nelem through
-multi-segment SG expansion still returns -ENOSPC.  Returning -ENOSPC here
-(after checking DBC ownership) preserves the existing UAPI behavior.
-
-> +
-> +	slice_ent =3D vmemdup_array_user(u64_to_user_ptr(args->data), args->hdr=
-.count,
-> +				       sizeof(*slice_ent));
-> +	if (IS_ERR(slice_ent)) {
-> +		ret =3D PTR_ERR(slice_ent);
-> +		slice_ent =3D NULL;
-> +		goto put_bo;
->  	}
-
-[Severity: High]
-Can reading dbc->nelem and calling vmemdup_array_user() before acquiring
-dbc->ch_lock race with DBC lifecycle changes and bypass ownership checks?
-
-dbc->nelem is read outside dbc->ch_lock, while release_dbc() synchronizes
-only on dbc->ch_lock before zeroing dbc->nelem and save_dbc_buf() writes
-it during activation.  Because count > dbc->nelem is not re-checked after
-taking dbc->ch_lock, a concurrent teardown and reactivation can slip by:
-
-CPU0                              CPU1
-qaic_attach_slice_bo_ioctl()
-  read dbc->nelem (large)
-                                  release_dbc()
-                                    wakeup_dbc()  /* sync ch_lock */
-                                    dbc->nelem =3D 0
-                                    dbc->usr =3D NULL
-                                  save_dbc_buf()
-                                    dbc->nelem =3D small
-                                    enable_dbc(..., usr)
-  srcu_read_lock(&dbc->ch_lock)
-  dbc->usr =3D=3D usr  /* passes */   <-- count > nelem not re-checked
-
-Because dbc->usr !=3D usr is checked only later, any unprivileged user with
-access to the accel device can probe another user's DBC with a bogus
-args->data pointer and distinguish -EINVAL (count > nelem) from -EFAULT
-(count <=3D nelem) to detect active DBCs and binary-search their nelem.
-
-Switching to vmemdup_array_user() also lets a non-owner targeting an
-active DBC trigger unaccounted vmalloc allocations and stall
-copy_from_user() while holding usr->qddev_lock and qdev->dev_lock SRCU
-read locks before being rejected by the ownership check.
-
-Taking dbc->ch_lock and checking dbc->usr =3D=3D usr and
-dbc->id !=3D qdev->ssr_dbc before reading dbc->nelem and copying slice_ent
-(or re-checking count > dbc->nelem under dbc->ch_lock) would address
-these issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/d1f717f4337f41808bc=
-fb22e82d99d05.v4.15515732093@163.com?part=3D1
