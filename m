@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B964606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D706606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=iWtL+C3I
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B19B10E8F0;
-	Thu, 31 Dec 2026 01:16:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E74D510E8FB;
+	Thu, 31 Dec 2026 01:16:23 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 642FF10E8D4
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FCE710E8D9
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798679717;
- bh=0vGtDuW1q64RVOXb2VVCzD1LJljj21mH3VJnwQJ6OVQ=;
+ s=mail; t=1798679723;
+ bh=buiYtF6ynypUKbyBmuiJVa4XhYMOprGEjCZ1bXnmLnM=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=iWtL+C3IDZwWUsFdbf1Oyu4gk2BURxFS7TrwnPd5Tir1W+zPK85Aino5k420t37bE
- RI5tc3wdAVd+jwxB8s/ifkuZ0k6IV51DCqMXmF9htyBafeEF1gq42UlhSJCqDmRwgY
- Hj3ZrPjD60+IVaHqh/F6SksweiOLqUhGJvuUrUYPinXt3c7crhDs/gmXpns0D4Hs3k
- XdQK/kuSzo3trHWDK72NaMo3SohWRQXQXGzENjkG54WE9A3q7zGjcaneS0UU3Almr6
- /jJO2mvadmZFrTs+IR+uYx94ALm8SDnGHoo2RLCeJIXl0ItkTeM9SWhcFRzIIr0G8F
- Yu/ht5u/nES5A==
+ b=l8JbeE7Mz1CH4rvD2QgZKm8NN4Brgn3+mzS5MaSgsaaEE7MSwhejy11sO5+BYscDI
+ x0YDjxJ0orOx5lkg0/f7U2f8mkN1z79WTwzdA073nQzhSGoMa2OrZpZ/0BknvwEgTl
+ rh/i7vf/S+Pldjdnuem3HFlCv6qZIMPU7F1vQpEFCsjHFTPkH3/U0eqWNTyyPTIC3B
+ x5z0Oid0RpGQCcch8wTJpEJSQ/+1t+C51zUyN2gmZ2E3hLnd9Hd3HMPBy58Q1Qx9bU
+ Q6kAhMCFZ7Mj8aUNeq2HpA5B60aeYXNegfSWzCUYWE29TAHfBBLblJ9j38QF75tq43
+ DInFGi5kH9qtA==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id ECD6E17E0F9F;
- Thu, 31 Dec 2026 02:15:16 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C17917E0FE4;
+ Thu, 31 Dec 2026 02:15:23 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:14 +0200
-Subject: [PATCH 03/11] drm/connector: Add allm_mode property for HDMI Auto
- Low-Latency Mode
+Date: Thu, 31 Dec 2026 03:14:22 +0200
+Subject: [PATCH 11/11] drm/tests: bridge: Check allm_mode property exposure
+ on HDMI bridges
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-3-e7318ba37732@collabora.com>
+Message-Id: <20261231-hdmi21-allm-v1-11-e7318ba37732@collabora.com>
 References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -71,320 +71,141 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an "allm_mode" enum connector property allowing userspace to control
-when the source signals Auto Low-Latency Mode (ALLM) to the sink:
+Verify that HDMI bridge connectors expose the "allm_mode" property,
+defaulting to "Auto", only when the bridge supports HDMI 2.0 or later.
 
-- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1
-  specification, section 7.6.6
-- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
-  enabled
-- "Enabled": always signal ALLM
-
-The property is attached automatically by drmm_connector_hdmi_init() for
-controllers supporting HDMI 2.0 or later.  Although the ALLM bit was
-only defined in HDMI 2.1, it is carried by the HF-VSIF, which was
-introduced in HDMI 2.0 and does not depend on FRL.
-
-Computing the effective ALLM state and emitting the HF-VSIF is handled
-by the HDMI state helper in a follow-up patch.
+To allow that, add drm_test_bridge_hdmi_init_ver(), a variant of
+drm_test_bridge_hdmi_init() taking the supported HDMI version, along
+with a set of bridge funcs providing the scrambler callbacks required by
+HDMI 2.0 bridges.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- Documentation/gpu/drm-kms.rst       |   6 ++
- drivers/gpu/drm/drm_atomic.c        |   3 +
- drivers/gpu/drm/drm_atomic_uapi.c   |   4 ++
- drivers/gpu/drm/drm_connector.c     | 115 ++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/drm_crtc_internal.h |   2 +
- include/drm/drm_connector.h         |  42 +++++++++++++
- 6 files changed, 172 insertions(+)
+ drivers/gpu/drm/tests/drm_bridge_test.c | 79 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 77 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/gpu/drm-kms.rst b/Documentation/gpu/drm-kms.rst
-index 8988fd64369b..82d02c977b7e 100644
---- a/Documentation/gpu/drm-kms.rst
-+++ b/Documentation/gpu/drm-kms.rst
-@@ -638,6 +638,12 @@ Variable Refresh Properties
- .. kernel-doc:: drivers/gpu/drm/drm_connector.c
-    :doc: Variable refresh properties
- 
-+Auto Low-Latency Mode Properties
-+--------------------------------
-+
-+.. kernel-doc:: drivers/gpu/drm/drm_connector.c
-+   :doc: Auto Low-Latency Mode
-+
- Cursor Hotspot Properties
- ---------------------------
- 
-diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-index 61381faf1186..ad7ffad2add1 100644
---- a/drivers/gpu/drm/drm_atomic.c
-+++ b/drivers/gpu/drm/drm_atomic.c
-@@ -1580,6 +1580,9 @@ void drm_atomic_connector_print_state(struct drm_printer *p,
- 	drm_printf_indent(p, 1, "ycbcr_420_allowed=%d\n", connector->ycbcr_420_allowed);
- 	drm_printf_indent(p, 1, "max_requested_bpc=%d\n", state->max_requested_bpc);
- 	drm_printf_indent(p, 1, "colorspace=%s\n", drm_get_colorspace_name(state->colorspace));
-+	if (connector->allm_mode_property)
-+		drm_printf_indent(p, 1, "allm_mode=%s\n",
-+				  drm_get_allm_mode_name(state->allm_mode));
- 
- 	if (connector->connector_type == DRM_MODE_CONNECTOR_HDMIA ||
- 	    connector->connector_type == DRM_MODE_CONNECTOR_HDMIB) {
-diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
-index 139210b093e8..d8530c31ab2a 100644
---- a/drivers/gpu/drm/drm_atomic_uapi.c
-+++ b/drivers/gpu/drm/drm_atomic_uapi.c
-@@ -963,6 +963,8 @@ static int drm_atomic_connector_set_property(struct drm_connector *connector,
- 						   fence_ptr);
- 	} else if (property == connector->max_bpc_property) {
- 		state->max_requested_bpc = val;
-+	} else if (property == connector->allm_mode_property) {
-+		state->allm_mode = val;
- 	} else if (property == connector->privacy_screen_sw_state_property) {
- 		state->privacy_screen_sw_state = val;
- 	} else if (property == connector->broadcast_rgb_property) {
-@@ -1050,6 +1052,8 @@ drm_atomic_connector_get_property(struct drm_connector *connector,
- 		*val = 0;
- 	} else if (property == connector->max_bpc_property) {
- 		*val = state->max_requested_bpc;
-+	} else if (property == connector->allm_mode_property) {
-+		*val = state->allm_mode;
- 	} else if (property == connector->privacy_screen_sw_state_property) {
- 		*val = state->privacy_screen_sw_state;
- 	} else if (property == connector->broadcast_rgb_property) {
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 1af1fbb816b3..2f15da1b67b5 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -662,6 +662,19 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
- 	if (hdmi_funcs->max_bpc > 8)
- 		drm_connector_attach_hdr_output_metadata_property(connector);
- 
-+	/*
-+	 * Although the ALLM bit was only defined in HDMI 2.1, it's carried by
-+	 * the HF-VSIF, which was introduced in HDMI 2.0 and doesn't depend on
-+	 * FRL. Hence expose ALLM on any HDMI 2.0+ controller. Whether it's
-+	 * actually signalled depends on the sink advertising support in its
-+	 * HF-SCDB.
-+	 */
-+	if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_2_0) {
-+		ret = drm_connector_attach_allm_mode_property(connector);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = drm_connector_attach_color_format_property(connector,
- 							 hdmi_funcs->supported_formats);
- 	if (ret)
-@@ -1284,6 +1297,27 @@ static const struct drm_prop_enum_list drm_content_type_enum_list[] = {
- 	{ DRM_MODE_CONTENT_TYPE_GAME, "Game" },
+diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
+index 92f8be8c65dc..e095c756b146 100644
+--- a/drivers/gpu/drm/tests/drm_bridge_test.c
++++ b/drivers/gpu/drm/tests/drm_bridge_test.c
+@@ -152,6 +152,24 @@ static const struct drm_bridge_funcs drm_test_bridge_bus_fmts_funcs = {
+ 	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
  };
  
-+static const struct drm_prop_enum_list drm_allm_mode_enum_list[] = {
-+	{ DRM_ALLM_MODE_AUTO, "Auto" },
-+	{ DRM_ALLM_MODE_DISABLED, "Disabled" },
-+	{ DRM_ALLM_MODE_ENABLED, "Enabled" },
-+};
-+
-+/**
-+ * drm_get_allm_mode_name - return a string for an ALLM mode
-+ * @allm_mode: ALLM mode to compute the name of
-+ *
-+ * Returns: the name of the ALLM mode, as exposed by the "allm_mode"
-+ * connector property, or "(null)" if the mode is not valid.
-+ */
-+const char *drm_get_allm_mode_name(enum drm_allm_mode allm_mode)
++static int dummy_scrambler(struct drm_bridge *bridge)
 +{
-+	if (allm_mode >= ARRAY_SIZE(drm_allm_mode_enum_list))
-+		return "(null)";
-+
-+	return drm_allm_mode_enum_list[allm_mode].name;
-+}
-+
- static const struct drm_prop_enum_list drm_panel_orientation_enum_list[] = {
- 	{ DRM_MODE_PANEL_ORIENTATION_NORMAL,	"Normal"	},
- 	{ DRM_MODE_PANEL_ORIENTATION_BOTTOM_UP,	"Upside Down"	},
-@@ -2477,6 +2511,87 @@ int drm_connector_attach_vrr_capable_property(
- }
- EXPORT_SYMBOL(drm_connector_attach_vrr_capable_property);
- 
-+/**
-+ * DOC: Auto Low-Latency Mode
-+ *
-+ * Auto Low-Latency Mode (ALLM) is an HDMI 2.1 feature that allows a source to
-+ * instruct an ALLM-capable sink to switch into its low-latency presentation
-+ * mode, commonly labelled "Game Mode" on TVs.
-+ *
-+ * This is useful, for example, when a source switches between movie content
-+ * and interactive (gaming) content on the same display. The low-latency mode
-+ * typically bypasses post-processing such as motion interpolation, which
-+ * reduces latency but may also degrade the image quality on some sinks, hence
-+ * users may prefer to keep it off.
-+ *
-+ * Userspace controls ALLM through a single connector property:
-+ *
-+ * "allm_mode":
-+ *	Optional &drm_connector enum property that drivers attach with
-+ *	drm_connector_attach_allm_mode_property(); called automatically from
-+ *	drmm_connector_hdmi_init() for HDMI 2.0 or later controllers. It selects
-+ *	when the source signals ALLM to the sink (see &enum drm_allm_mode):
-+ *
-+ *	"Auto":
-+ *		The default. ALLM is signalled while Gaming VRR is enabled on
-+ *		the sink, as required by the HDMI 2.1 specification, section
-+ *		7.6.6, and is not signalled otherwise.
-+ *	"Disabled":
-+ *		ALLM is never signalled. Since this conflicts with the above
-+ *		HDMI 2.1 requirement, combining this value with Gaming VRR may
-+ *		be rejected at atomic check time.
-+ *	"Enabled":
-+ *		ALLM is always signalled.
-+ *
-+ *	"Auto" doesn't take the "content type" property into account. Userspace
-+ *	implementing its own policy (e.g. signalling ALLM for fullscreen games)
-+ *	should switch between "Auto" and "Enabled", and reserve "Disabled" for
-+ *	honouring an explicit user preference.
-+ *
-+ *	ALLM is only signalled if the sink advertises support for it in its
-+ *	HDMI Forum VSDB or SCDB; otherwise the property has no effect.
-+ *	Userspace can detect sink support by parsing the EDID directly.
-+ */
-+
-+/**
-+ * drm_connector_attach_allm_mode_property - attach "allm_mode" property
-+ * @connector: connector to attach the property on.
-+ *
-+ * Creates and attaches the "allm_mode" connector property, used by userspace
-+ * to control Auto Low-Latency Mode on ALLM-capable HDMI sinks. The property
-+ * defaults to %DRM_ALLM_MODE_AUTO. See the "Auto Low-Latency Mode" section
-+ * above for the userspace contract.
-+ *
-+ * Drivers that create HDMI connectors via drmm_connector_hdmi_init() do not
-+ * need to call this helper directly; the property is attached automatically if
-+ * the controller supports HDMI 2.0 or later. Drivers attaching it manually
-+ * must also act upon its changes, e.g. by using
-+ * drm_atomic_helper_connector_hdmi_check().
-+ *
-+ * Returns:
-+ * Zero on success, negative errno on failure.
-+ */
-+int drm_connector_attach_allm_mode_property(struct drm_connector *connector)
-+{
-+	struct drm_device *dev = connector->dev;
-+	struct drm_property *prop;
-+
-+	if (connector->allm_mode_property)
-+		return 0;
-+
-+	prop = drm_property_create_enum(dev, 0, "allm_mode",
-+					drm_allm_mode_enum_list,
-+					ARRAY_SIZE(drm_allm_mode_enum_list));
-+	if (!prop)
-+		return -ENOMEM;
-+
-+	connector->allm_mode_property = prop;
-+	drm_object_attach_property(&connector->base, prop, DRM_ALLM_MODE_AUTO);
-+
 +	return 0;
 +}
-+EXPORT_SYMBOL(drm_connector_attach_allm_mode_property);
 +
- /**
-  * drm_connector_attach_scaling_mode_property - attach atomic scaling mode property
-  * @connector: connector to attach scaling mode property on.
-diff --git a/drivers/gpu/drm/drm_crtc_internal.h b/drivers/gpu/drm/drm_crtc_internal.h
-index f60216adcd31..dd530e654b32 100644
---- a/drivers/gpu/drm/drm_crtc_internal.h
-+++ b/drivers/gpu/drm/drm_crtc_internal.h
-@@ -38,6 +38,7 @@
- #include <linux/err.h>
- #include <linux/types.h>
- 
-+enum drm_allm_mode;
- enum drm_color_encoding;
- enum drm_color_range;
- enum drm_connector_force;
-@@ -195,6 +196,7 @@ int drm_connector_set_obj_prop(struct drm_mode_object *obj,
- 				    uint64_t value);
- int drm_connector_create_standard_properties(struct drm_device *dev);
- const char *drm_get_connector_force_name(enum drm_connector_force force);
-+const char *drm_get_allm_mode_name(enum drm_allm_mode allm_mode);
- void drm_connector_free_work_fn(struct work_struct *work);
- struct drm_connector *drm_connector_find_by_fwnode(struct fwnode_handle *fwnode);
- 
-diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index be7b4b4a12b6..b0524dd0ebc1 100644
---- a/include/drm/drm_connector.h
-+++ b/include/drm/drm_connector.h
-@@ -451,6 +451,31 @@ enum drm_hdmi_broadcast_rgb {
- const char *
- drm_hdmi_connector_get_broadcast_rgb_name(enum drm_hdmi_broadcast_rgb broadcast_rgb);
- 
-+/**
-+ * enum drm_allm_mode - Auto Low-Latency Mode selection for a &drm_connector
-+ *
-+ * Values of the "allm_mode" connector property. Any value other than
-+ * %DRM_ALLM_MODE_AUTO forces the ALLM state requested by userspace.
-+ */
-+enum drm_allm_mode {
-+	/**
-+	 * @DRM_ALLM_MODE_AUTO: ALLM is signalled to the sink while Gaming
-+	 * VRR is enabled on it, and is not signalled otherwise.
-+	 */
-+	DRM_ALLM_MODE_AUTO = 0,
-+
-+	/**
-+	 * @DRM_ALLM_MODE_DISABLED: ALLM is never signalled to the sink.
-+	 * May be rejected while Gaming VRR is enabled on ALLM capable sinks.
-+	 */
-+	DRM_ALLM_MODE_DISABLED,
-+
-+	/**
-+	 * @DRM_ALLM_MODE_ENABLED: ALLM is always signalled to the sink.
-+	 */
-+	DRM_ALLM_MODE_ENABLED,
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_2_0_funcs = {
++	.atomic_get_output_bus_fmts	= drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
++	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
++	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
++	.atomic_create_state		= drm_atomic_helper_bridge_create_state,
++	.hdmi_write_avi_infoframe	= dummy_write_infoframe,
++	.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,
++	.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,
++	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
++	.hdmi_scrambler_enable		= dummy_scrambler,
++	.hdmi_scrambler_disable		= dummy_scrambler,
 +};
 +
  /**
-  * struct drm_monitor_range_info - Panel's Monitor range in EDID for
-  * &drm_display_info
-@@ -1278,6 +1303,12 @@ struct drm_connector_state {
- 	 */
- 	bool self_refresh_aware;
+  * struct fmt_tuple - a tuple of input/output MEDIA_BUS_FMT_*
+  */
+@@ -578,8 +596,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
+ }
  
-+	/**
-+	 * @allm_mode: Auto Low-Latency Mode (ALLM) selection, controlled
-+	 * by the "allm_mode" connector property.
-+	 */
-+	enum drm_allm_mode allm_mode;
-+
- 	/**
- 	 * @picture_aspect_ratio: Connector property to control the
- 	 * HDMI infoframe aspect ratio setting.
-@@ -2481,6 +2512,16 @@ struct drm_connector {
- 	 */
- 	struct drm_property *vrr_capable_property;
+ static struct drm_bridge_init_priv *
+-drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
+-			  unsigned int supported_formats, int max_bpc)
++drm_test_bridge_hdmi_init_ver(struct kunit *test,
++			      const struct drm_bridge_funcs *funcs,
++			      unsigned int supported_formats, int max_bpc,
++			      enum hdmi_version supported_hdmi_ver)
+ {
+ 	struct drm_bridge_init_priv *priv;
+ 	struct drm_encoder *enc;
+@@ -629,6 +649,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
  
-+	/**
-+	 * @allm_mode_property: Optional connector property used to control
-+	 * Auto Low-Latency Mode (ALLM) on ALLM-capable HDMI sinks.
-+	 *
-+	 * Drivers attach it with drm_connector_attach_allm_mode_property().
-+	 * Note this is called automatically from drmm_connector_hdmi_init()
-+	 * for HDMI 2.0 or later controllers.
-+	 */
-+	struct drm_property *allm_mode_property;
+ 	bridge = &priv->test_bridge->bridge;
+ 	bridge->type = DRM_MODE_CONNECTOR_HDMIA;
++	bridge->supported_hdmi_ver = supported_hdmi_ver;
+ 	bridge->supported_formats = supported_formats;
+ 	bridge->max_bpc = max_bpc;
+ 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
+@@ -656,6 +677,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	return priv;
+ }
+ 
++static struct drm_bridge_init_priv *
++drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			  unsigned int supported_formats, int max_bpc)
++{
++	return drm_test_bridge_hdmi_init_ver(test, funcs, supported_formats,
++					     max_bpc, HDMI_VERSION_UNKNOWN);
++}
 +
- 	/**
- 	 * @colorspace_property: Connector property to set the suitable
- 	 * colorspace supported by the sink.
-@@ -2913,6 +2954,7 @@ int drm_connector_attach_scaling_mode_property(struct drm_connector *connector,
- 					       u32 scaling_mode_mask);
- int drm_connector_attach_vrr_capable_property(
- 		struct drm_connector *connector);
-+int drm_connector_attach_allm_mode_property(struct drm_connector *connector);
- void drm_connector_attach_panel_type_property(struct drm_connector *connector);
- int drm_connector_attach_broadcast_rgb_property(struct drm_connector *connector);
- int drm_connector_attach_colorspace_property(struct drm_connector *connector);
+ /*
+  * Test that drm_bridge_get_current_state() returns the last committed
+  * state for an atomic bridge.
+@@ -903,10 +932,56 @@ static void drm_test_drm_bridge_helper_hdmi_output_bus_fmts(struct kunit *test)
+ 	kfree(out_bus_fmts);
+ }
+ 
++/*
++ * Test that an HDMI 2.0 bridge connector, initialised through
++ * drmm_connector_hdmi_init(), exposes the "allm_mode" property, defaulting
++ * to "Auto".
++ */
++static void drm_test_drm_bridge_helper_hdmi_allm_property(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_property *prop;
++	u64 val;
++	int ret;
++
++	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_hdmi_2_0_funcs,
++					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					     HDMI_VERSION_2_0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	prop = priv->connector->allm_mode_property;
++	KUNIT_ASSERT_NOT_NULL(test, prop);
++
++	ret = drm_object_property_get_default_value(&priv->connector->base,
++						    prop, &val);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, val, DRM_ALLM_MODE_AUTO);
++	KUNIT_EXPECT_EQ(test, priv->connector->state->allm_mode,
++			DRM_ALLM_MODE_AUTO);
++}
++
++/*
++ * Test that an HDMI 1.4 bridge connector doesn't expose the "allm_mode"
++ * property.
++ */
++static void drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++
++	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_bus_fmts_funcs,
++					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					     HDMI_VERSION_1_4);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	KUNIT_EXPECT_NULL(test, priv->connector->allm_mode_property);
++}
++
+ static struct kunit_case drm_bridge_helper_reset_crtc_tests[] = {
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic),
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic_disabled),
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_output_bus_fmts),
++	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_allm_property),
++	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property),
+ 	{ }
+ };
+ 
 
 -- 
 2.56.0
