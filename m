@@ -2,76 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A52B606A686
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AE4606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:30:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9Wpwrox
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImyqCfkP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B491510E733;
-	Thu, 31 Dec 2026 20:30:28 +0000 (UTC)
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5BDC10E733
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:30:21 +0000 (UTC)
-Received: by mail-dl1-f42.google.com with SMTP id
- a92af1059eb24-1b546061d58so4172267c88.1
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 12:30:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E80A10E760;
+	Thu, 31 Dec 2026 20:30:47 +0000 (UTC)
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com
+ [209.85.215.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF2B110E760
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:30:40 +0000 (UTC)
+Received: by mail-pg1-f179.google.com with SMTP id
+ 41be03b00d2f7-ce1a6b24b52so4390774a12.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 12:30:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798749021; x=1799353821; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798749040; x=1799353840; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
- b=S9Wpwrox9a7dWlOi+HaHy6AaMt3zmCCkJelv6wGLK8s8u3RDzbLm+Udfgpph6kW79e
- bGWbWQvhgmIl3j9ThO5LH5VI9fgNG/GFft/wr/900BJLsRx61mDl9tCZpQqoYMl9003J
- Bo2AYzbpEJ46oB7Sv/bBRFggZrgJ0UI1KDvjhyNi7Fs1j8JZCc+bXdyJujH6jBRIuK4i
- Hd79/WL0cYo7bVZf5j8WlmGrWOnysilIb7uULWsXGR3EFyRqiL0aMXAthxKoOgA6e9I8
- krGY2/xEZMjy21o9T8MfMxiNEGuw/hwBLBViTaQEKwJ/SjfSfVVOKObk75NLQgiwzlDi
- BRLQ==
+ bh=HRy6iNuXz+Y/fx193LaFgQdFMJptpZLeXhhziJKvapE=;
+ b=ImyqCfkP5NgKrsXdH6EBOPUCbipqvtw46n5dpE0ASfOWPpFJXUU0dT95pWkIbQ+Xpz
+ qDklu/1re2b4jcgE+1YWNxZ21VYmbdaLqfRtlmiFTp03sRUr0maCrSk1oBDGUwEef431
+ w3RZ5HY4qgagwMmAbsZOz0AqTZOe5ocL69MRrKO11jV+JY7zVMSh0OWQH8B3+LRAXjEx
+ Cb6KnYbRG6hcXNPanG2O39ImbkvbgnjS9gdupb742Q9asw8JWv7/HOYSzyUWOKii/iNe
+ dgsLfp/ejULAjreEtTFDpKne/y7W5rlnjuwT77wFXyhOOqqjdAgrE8cxjxSpUGt2B+Y1
+ 8Wvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798749021; x=1799353821;
+ d=1e100.net; s=20260707; t=1798749040; x=1799353840;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
- b=KU/YEV38VxulO0d8cKzRtW0RUHHQBv+bzvl//AXQ6MOAf8sFL0c1r6M850MbA9Fw4b
- IVp2AGxcBtlGzNdc6YHQFvUSydeJsMlugupDbzgh9roV/7n45tJHehroHsYt17zfnEb4
- oZUKrHF4zfzFQZq2yoAp+EYl6+JTozRPAO3BnmnV586jd7GS/j2b8/+OGZb+RqAkJQt9
- pRqS4Ytl4RPADUYmWqN30V6flxusGQqO4ZHRTCwfqLzOQwKTcIC9PJaZtfo6VvkKxRA/
- LcJW6NwO+tjsYF3IEt1P2IqSQx53d5lw6806Zl/1QDCqF31LgT7KoUMr7EOMwgenHt5r
- CiAA==
+ bh=HRy6iNuXz+Y/fx193LaFgQdFMJptpZLeXhhziJKvapE=;
+ b=bUaUnFHqD/hhQqk5x7aRXSfpQM+YSwA7XctzrtvGttG0sxbr5hEJN6BXCvMBcYaXBQ
+ WXpe1lBYbT+zLFSPe0I71UDsGx3t9lFH6B2G+7DyFwqU75oGQWU0L8QVONT6Voy5j/kC
+ W+TnCmH//J1Gyk3LzEUl/LqYHubeoh8+wPbhLS8Qnl8ilkWcfb0TayNRlSKmzKvKzXgZ
+ g8kYa4CWyDoUUCiFeF2cOSQS8cDJltFGf3ItAYGkJDNUXfC4Lhi1OZbaf1Jsqlzb8rXM
+ OQBR/TfyNSvZtDNifXNIdEc0Nc6+WSlfh0ys0pdauSXcEnSYtdBYJ7/T45BNgl/I0geE
+ 2FTw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG8UVhVut+3cl0EoEKhG3ZsQ67SumykFkKVee+cPV4JznmJcU6dRf60T5tr3bSQp31ZFchVNXbACrk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGnCNGrMvXtajx7buFR8j5Gms5FwrGxHv9BJiPkuGOtWhcOVdog
- riiZnQiahOq7bkux/ERl2Nd5erXQbOvYQGp2FLdRnd1hsumL+f9PiL7e
-X-Gm-Gg: AZFdTZcv1fF0mghBFA722JqbeAtTzpkv5+89SioJnyp7ERe0lnouz4JKlIt05ESW+SH
- TOEZtDo3v7Dqf6Suhel2e20GfXiidMhebHuFs3BLtBkkI5o09MmAIiazfk6ZKNTr1tTFybjj4NJ
- DDFV1WGZ5O4HZwewd6nz0tO2wIpXsSdwD38Xesi7WTtc3oQHNAijPGcwXccXWvV3rCgW0V8PEpe
- K/b8awQ4cpqdl+svHBMAoy5lBpskUr6Xpi68r02WZfYcoKkuk8njfNPOZWKJfbV6PTGUKS/BXXT
- 8H7o12xNMhNkkonoBWrhWZjOvP2wmm9kTfzwHcYm6OEkKqLpMUin5qeia3LCNs7CsOkD84rc6qE
- vMx6wOa67W2fqxPtMC987RMDkQ4KGV2pJ5nooVK29wxF+/EJl8g7hQggbI/HN0G+zbqrEu486Ns
- X35s9ABXH45d2TAeC3RI00nKYj8wBWJ5/8ma2kjLW7cs5isbUDw+js+bwAgqEdKDCvYvWMHZ6Av
- l52VPjYw9OE62W90V/NYefyYXEHbeDaH4rUP0fwE4sfx87S+uz9C2a59A/zYwe/LrI+oNajf3ca
- Q+60sJHxdwOjafTy54v29uLLjhqOUUMLtjI=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id
- 5a478bee46e88-38b27906c26mr45630242eec.26.1798749020792; 
- Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+ AL+hErHFFWreBPwEBGinVnBapVm5fr76uH16FB0EQUCKiJC586agtjHiXcPTezIao0QvZb2Flj1mOsPbubg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF5x1sH8ZzNqWDuM7cmYf0B5/hOgw+gDTWS0yqpMsLAaXIeHTEr
+ ECyfMzLJWSaPRfhS3STF8DSItdwCUKe1xhPB6agiKXCrHAt9VuL0Y+9X
+X-Gm-Gg: AZFdTZf/2vgwuDo+qhkTll8CPd4XNeyNWy+Wy2xa7zNlULEmZsLbUJd+DMrscEBwmjQ
+ due5tt3+edI5GsDG1V8dQumkqnVzvMw+V3zGiEnSzxxwttcNJf1gVhL/fvNuBLWqvv50flm8BoC
+ vEkbZV/UeZ2Uf6ojxDgqSycJQ1+G7rAxmMTV3eEXdzXGN+zEjbHEeBebrSF+NQaDKG+lEPwB9cG
+ QhvVMv9bYluUfuYFcN2DEFKpdV96mzuKpVMiicz2C3utSfKrKTdtCPr2oonzmF5uDU228r/yTLL
+ hAOTZdCq5fBdL8uQvz/Wy3g9ZJFlZqh7BszIi6mTqW8LAfXJr5lnVUDL10B9ewxifiank0Uza4s
+ 3AYRXeLrdnsFMIIaR6zQKzG6K/g5SqpiOZhizHzbBCdlEKwzrjbyVLm1B3GBuDxAWYsOC1bPB1+
+ MwzfoWpHuqZ24VwR2eVWUt4z/srZTav6I+UA64/0tIDM85ae2i+bAI+qY84wIbIalArS2SnwXXG
+ Ezq9FXLOxBaFlOFZd38mpe38j0hLeHc6Kq6R5Xz86uZ/PTaoz8YCrx6ZeJpJfOoIEoyBqf8oenD
+ hdsl4ngBgvZxJH/KUk/ZlNlYBqfouUVTl8DoYTxVxEbe5EH+Ie39fWZF
+X-Received: by 2002:a17:90a:e50:b0:3bb:f56d:6d8d with SMTP id
+ 98e67ed59e1d1-3bbf56d749fmr15077787a91.56.1798749040317; 
+ Thu, 31 Dec 2026 12:30:40 -0800 (PST)
 Received: from dell ([82.117.226.23]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d047cd103sm95710841eec.0.2026.12.31.12.30.15
+ 98e67ed59e1d1-3bb6fb3441asm60745352a91.5.2026.12.31.12.30.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+ Thu, 31 Dec 2026 12:30:39 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>,
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, dri-devel@lists.freedesktop.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, dri-devel@lists.freedesktop.org,
  stable@vger.kernel.org
-Subject: [PATCH] drm/lcdif: free the IRQ before dropping the DRM device
-Date: Fri,  1 Jan 2027 04:30:13 +0800
-Message-ID: <20261231203013.3227143-1-0xbeac@gmail.com>
+Subject: [PATCH] drm/bridge: ti-sn65dsi83: cancel reset_work on remove
+Date: Fri,  1 Jan 2027 04:30:33 +0800
+Message-ID: <20261231203033.3227529-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -95,32 +96,31 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lcdif_load() registers its interrupt with devm_request_irq() on the DRM
-device, but lcdif_unload() only clears drm->dev_private and lcdif_remove()
-drops the last DRM device reference with drm_dev_put().  The IRQ handler
-therefore remains registered until devres teardown and can run with a
-freed drm_device after remove returns.
+sn65dsi83_remove() unplugs the bridge but never cancels the queued or
+running reset_work.  The bridge unplug synchronizes SRCU, which only
+covers callbacks that have already entered the bridge critical section;
+a pending reset_work can still run after the device is removed and the
+containing struct sn65dsi83 is freed.
 
-Release the IRQ explicitly in lcdif_unload() before clearing dev_private.
+Cancel reset_work before unplugging the bridge.
 
-Fixes: 9db35bb349a0 ("drm: lcdif: Add support for i.MX8MP LCDIF variant")
+Fixes: ad5c6ecef27e ("drm: bridge: ti-sn65dsi83: Add error recovery mechanism")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/gpu/drm/mxsfb/lcdif_drv.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/bridge/ti-sn65dsi83.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index 2be5a76..4457dbc 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -222,6 +222,8 @@ static void lcdif_unload(struct drm_device *drm)
+diff --git a/drivers/gpu/drm/bridge/ti-sn65dsi83.c b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
+index 77ef161..4beeff2 100644
+--- a/drivers/gpu/drm/bridge/ti-sn65dsi83.c
++++ b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
+@@ -1064,6 +1064,7 @@ static void sn65dsi83_remove(struct i2c_client *client)
+ {
+ 	struct sn65dsi83 *ctx = i2c_get_clientdata(client);
  
- 	drm_kms_helper_poll_fini(drm);
- 
-+	devm_free_irq(drm->dev, lcdif->irq, drm);
-+
- 	pm_runtime_put_sync(drm->dev);
- 	pm_runtime_disable(drm->dev);
++	cancel_work_sync(&ctx->reset_work);
+ 	drm_bridge_unplug(&ctx->bridge);
+ }
  
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
