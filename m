@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E2C606A683
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6460B606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MGEX8Qg8
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qqFmzsXE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 386AC10E8DF;
-	Thu, 31 Dec 2026 01:15:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6AF210E8E3;
+	Thu, 31 Dec 2026 01:16:08 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4FF9C10E8DF
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 28AF710E8D4
  for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798679722;
- bh=cI0Jrv4V+fArKi3y5lKavUeN+QwkPtAiH2n+46wagaY=;
+ s=mail; t=1798679721;
+ bh=CoU/CeN2ZqgoTqjVRAldBXHcofFfS+pq20u9Jjal/Eo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=MGEX8Qg85X3MXdV5az2yFpts0fIMdCjQVmr5Dv8sbNcCFs8O3FAIvN+M4I3JhGEfG
- YAUD99e6pbPYjPctcyVss4TZaNcw32szFF6Jmh7gqx4YDgonLvI9NqU9TPcfcaMSxe
- fYGBrJcEH6ySp5CW8dKJQI6RyuEhnNNxOkw+Qy0LdjwKIhSChb5SVzPgPMK6A2sjms
- b9w4k7IavGuck7ZRzsExpYmgiEfoY57EVpoRk+We6CxK8cfvFzF2rMgiFnAeQgDOgM
- N30iZg8QUPDyt/Hosv+zbdO7gpUVYWE9tQ4xAg6UCmrqiVwng/4wHmQ1KA98zvIwtX
- UGMvz6MzuNGPA==
+ b=qqFmzsXE7LYwp46h3IpcrVlptadW/s1eTfgAM8koBaI8RvraM+SLQGPZJayvLUHxq
+ PS5fovgs4KqIqLHDO3QgklvkxsNqenGbekSe/HUMDR2L01LMh9pYc3bjdBycDZ7iG7
+ G390adLnSPLkDq+/u1Lr666bxD4rv14QUG+oopcnfP+FDh0F1NywG5TQSCCpywKibK
+ ULO4HFrWHgvWN/8jIPl5OueY+1wZA18IhVmUGEijv01jHiDHyFEYErBl8obz9VUL0o
+ tpIl+mCePSNiOa/hQ04Akp9GHEHgbv8C2fdbLXP4PptN0dDcWox0PKYxtrQQrYSv+3
+ xHKZmEJRNJ8+Q==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 6F5BB17E0FD6;
- Thu, 31 Dec 2026 02:15:22 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id D6E7917E0FC6;
+ Thu, 31 Dec 2026 02:15:20 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:21 +0200
-Subject: [PATCH 10/11] drm/tests: hdmi: Add ALLM and AVI VIC override coverage
+Date: Thu, 31 Dec 2026 03:14:19 +0200
+Subject: [PATCH 08/11] drm/tests: Add KUnit tests for HF-VSIF helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-10-e7318ba37732@collabora.com>
+Message-Id: <20261231-hdmi21-allm-v1-8-e7318ba37732@collabora.com>
 References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -70,557 +70,402 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend the HDMI state helper tests to cover the recently added ALLM and
-HDMI 1.4b 4Kx2K AVI VIC override handling:
+Add KUnit coverage for the HDMI Forum Vendor Specific InfoFrame
+(HF-VSIF) helpers, checking:
 
-- "allm_mode" is exposed by HDMI 2.0 connectors and defaults to "Auto",
-  while HDMI 1.4 connectors don't expose it and never signal ALLM.
-- "allm_mode" is resolved against the sink ALLM support without
-  requiring a modeset, and an HF-VSIF replaces the legacy HDMI VSIF when
-  ALLM is signalled.
-- An HF-VSIF on any of the four HDMI 1.4b 4Kx2K modes forces the AVI VIC
-  to its CTA-861-G equivalent, while other modes keep their regular VIC.
+- the initialized frame and the packed minimal frame (header, OUI byte
+  order, checksum)
+- the ALLM and CCBPC fields in PB5
+- the 3D payloads (Frame Packing, Side-by-Side (Half) with 3D_Ext_Data,
+  3D_AddInfo, disparity data followed by metadata), each with a
+  pack/unpack round-trip
+- rejection of inconsistent frames or reserved CCBPC values by
+  hdmi_forum_vendor_infoframe_check()
+- rejection of truncated buffers, unknown OUIs or unsupported HF-VSIF
+  versions by hdmi_infoframe_unpack(), while ignoring trailing padding
+
+The HDMI infoframe library has no KUnit coverage of its own and DRM is
+its main user, hence place the suite under drivers/gpu/drm/tests/ and
+build it as part of CONFIG_DRM_KUNIT_TEST.  CONFIG_DRM already selects
+CONFIG_HDMI, so no further dependencies are needed.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++++
- 1 file changed, 482 insertions(+)
+ drivers/gpu/drm/tests/Makefile                  |   1 +
+ drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c | 353 ++++++++++++++++++++++++
+ 2 files changed, 354 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index 325ad781b531..458f6c0b7add 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -20,6 +20,8 @@
- #include <drm/display/drm_hdmi_helper.h>
- #include <drm/display/drm_hdmi_state_helper.h>
- 
+diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
+index 42207df1d1c8..80a7983645a6 100644
+--- a/drivers/gpu/drm/tests/Makefile
++++ b/drivers/gpu/drm/tests/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
+ 	drm_format_test.o \
+ 	drm_framebuffer_test.o \
+ 	drm_gem_shmem_test.o \
++	drm_hdmi_infoframe_test.o \
+ 	drm_hdmi_state_helper_test.o \
+ 	drm_managed_test.o \
+ 	drm_mm_test.o \
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c b/drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c
+new file mode 100644
+index 000000000000..be541507206c
+--- /dev/null
++++ b/drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c
+@@ -0,0 +1,353 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for the HDMI infoframe library
++ *
++ * Currently focused on the HDMI Forum Vendor Specific InfoFrame
++ * (HF-VSIF) helpers defined by the HDMI 2.1 specification.
++ */
++
++#include <kunit/test.h>
 +#include <linux/hdmi.h>
++#include <linux/string.h>
 +
- #include "../drm_crtc_internal.h"
- 
- #include <kunit/test.h>
-@@ -538,6 +540,139 @@ static void drm_test_check_broadcast_rgb_crtc_mode_not_changed(struct kunit *tes
- 	drm_modeset_acquire_fini(&ctx);
- }
- 
-+struct allm_mode_test_param {
-+	const char *desc;
-+	const unsigned char *edid;
-+	size_t edid_len;
-+	enum drm_allm_mode allm_mode;
-+	bool expected_allm;
++/* Recompute the checksum of a modified infoframe of @len bytes. */
++static void hdmi_test_fix_checksum(u8 *buf, size_t len)
++{
++	u8 csum = 0;
++	size_t i;
++
++	buf[3] = 0;
++	for (i = 0; i < len; i++)
++		csum += buf[i];
++	buf[3] = (u8)(0x100 - csum);
++}
++
++static void drm_test_hdmi_forum_init_minimal(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++
++	KUNIT_EXPECT_EQ(test, frame.type, HDMI_INFOFRAME_TYPE_VENDOR);
++	KUNIT_EXPECT_EQ(test, frame.version, 1);
++	KUNIT_EXPECT_EQ(test, frame.oui, HDMI_FORUM_IEEE_OUI);
++	KUNIT_EXPECT_EQ(test, frame.hf_vsif_ver, 1);
++	KUNIT_EXPECT_EQ(test, frame.length, HDMI_FORUM_VENDOR_INFOFRAME_SIZE);
++	KUNIT_EXPECT_EQ(test, frame.s3d_f_struct, HDMI_3D_STRUCTURE_INVALID);
++	KUNIT_EXPECT_FALSE(test, frame.s3d_valid);
++	KUNIT_EXPECT_FALSE(test, frame.allm);
++
++	KUNIT_EXPECT_EQ(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++}
++
++static void drm_test_hdmi_forum_pack_minimal(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++
++	ret = hdmi_forum_vendor_infoframe_pack(&frame, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, HDMI_INFOFRAME_HEADER_SIZE +
++				   HDMI_FORUM_VENDOR_INFOFRAME_SIZE);
++
++	/* Header. */
++	KUNIT_EXPECT_EQ(test, buf[0], HDMI_INFOFRAME_TYPE_VENDOR);
++	KUNIT_EXPECT_EQ(test, buf[1], 1);
++	KUNIT_EXPECT_EQ(test, buf[2], HDMI_FORUM_VENDOR_INFOFRAME_SIZE);
++	/* OUI: 0xc45dd8, transmitted little-endian. */
++	KUNIT_EXPECT_EQ(test, buf[4], 0xd8);
++	KUNIT_EXPECT_EQ(test, buf[5], 0x5d);
++	KUNIT_EXPECT_EQ(test, buf[6], 0xc4);
++	/* HF-VSIF version. */
++	KUNIT_EXPECT_EQ(test, buf[7], 1);
++	/* PB5: CCBPC=0, ALLM=0, 3D_Valid=0. */
++	KUNIT_EXPECT_EQ(test, buf[8], 0);
++
++	/* Checksum must validate (sum of all bytes is zero modulo 256). */
++	{
++		u8 sum = 0;
++		size_t i;
++
++		for (i = 0; i < (size_t)ret; i++)
++			sum += buf[i];
++		KUNIT_EXPECT_EQ(test, sum, 0);
++	}
++}
++
++static void drm_test_hdmi_forum_pack_allm_ccbpc(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++	frame.allm = true;
++	frame.ccbpc = 5; /* 12 bpc */
++
++	ret = hdmi_forum_vendor_infoframe_pack(&frame, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* PB5 layout: (ccbpc << 4) | (allm << 1) | 3d_valid */
++	KUNIT_EXPECT_EQ(test, buf[8], (5 << 4) | (1 << 1));
++}
++
++static void drm_test_hdmi_forum_pack_3d_frame_packing(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe in, out;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&in), 0);
++	in.s3d_valid = true;
++	in.s3d_f_struct = HDMI_3D_STRUCTURE_FRAME_PACKING;
++	in.allm = true;
++
++	ret = hdmi_forum_vendor_infoframe_pack(&in, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* Length grew by 1 (PB6) over the minimum. */
++	KUNIT_EXPECT_EQ(test, buf[2], HDMI_FORUM_VENDOR_INFOFRAME_SIZE + 1);
++
++	/* Round-trip through any_infoframe_unpack via hdmi_infoframe_unpack(). */
++	ret = hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, any.any.oui, HDMI_FORUM_IEEE_OUI);
++
++	out = any.hdmi_forum;
++	KUNIT_EXPECT_TRUE(test, out.allm);
++	KUNIT_EXPECT_TRUE(test, out.s3d_valid);
++	KUNIT_EXPECT_EQ(test, out.s3d_f_struct, HDMI_3D_STRUCTURE_FRAME_PACKING);
++	KUNIT_EXPECT_FALSE(test, out.s3d_addinfo_present);
++	KUNIT_EXPECT_FALSE(test, out.s3d_dispdata_present);
++	KUNIT_EXPECT_FALSE(test, out.s3d_metadata_present);
++}
++
++static void drm_test_hdmi_forum_pack_3d_side_by_side_half(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe in;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&in), 0);
++	in.s3d_valid = true;
++	in.s3d_f_struct = HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF;
++	in.s3d_f_ext_data = 5;
++
++	ret = hdmi_forum_vendor_infoframe_pack(&in, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* SbS(half) requires the 3D_Ext_Data byte. */
++	KUNIT_EXPECT_EQ(test, buf[2], HDMI_FORUM_VENDOR_INFOFRAME_SIZE + 2);
++
++	ret = hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_f_struct,
++			HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_f_ext_data, 5);
++}
++
++static void drm_test_hdmi_forum_pack_3d_addinfo(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe in;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&in), 0);
++	in.s3d_valid = true;
++	in.s3d_f_struct = HDMI_3D_STRUCTURE_FRAME_PACKING;
++	in.s3d_addinfo_present = true;
++	in.s3d_dualview = true;
++	in.s3d_view_depend = HDMI_3D_VIEW_DEPEND_RIGHT;
++	in.s3d_pref_2d_view = HDMI_3D_PREF_2D_VIEW_ANY;
++
++	ret = hdmi_forum_vendor_infoframe_pack(&in, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* PB7: DualView (4), ViewDependency (3:2), Preferred2DView (1:0) */
++	KUNIT_EXPECT_EQ(test, buf[10], BIT(4) | (1 << 2) | 3);
++
++	ret = hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, any.hdmi_forum.s3d_dualview);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_view_depend,
++			HDMI_3D_VIEW_DEPEND_RIGHT);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_pref_2d_view,
++			HDMI_3D_PREF_2D_VIEW_ANY);
++}
++
++static void drm_test_hdmi_forum_pack_3d_dispdata_metadata(struct kunit *test)
++{
++	static const u8 disp[] = { 0xd0, 0xd1, 0xd2 };
++	static const u8 meta[] = { 0xe0, 0xe1 };
++	struct hdmi_forum_vendor_infoframe in;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&in), 0);
++	in.s3d_valid = true;
++	in.s3d_f_struct = HDMI_3D_STRUCTURE_FRAME_PACKING;
++	in.s3d_dispdata_present = true;
++	in.s3d_dispdata_version = 1;
++	in.s3d_dispdata_length = sizeof(disp);
++	in.s3d_metadata_present = true;
++	in.s3d_metadata_type = 2;
++	in.s3d_metadata_length = sizeof(meta);
++	memcpy(in.s3d_data, disp, sizeof(disp));
++	memcpy(in.s3d_data + sizeof(disp), meta, sizeof(meta));
++
++	ret = hdmi_forum_vendor_infoframe_pack(&in, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* PB7: disparity header, PB8..: data, then metadata header and data. */
++	KUNIT_EXPECT_EQ(test, buf[10], (1 << 5) | sizeof(disp));
++	KUNIT_EXPECT_MEMEQ(test, &buf[11], disp, sizeof(disp));
++	KUNIT_EXPECT_EQ(test, buf[14], (2 << 5) | sizeof(meta));
++	KUNIT_EXPECT_MEMEQ(test, &buf[15], meta, sizeof(meta));
++
++	ret = hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_dispdata_length, sizeof(disp));
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.s3d_metadata_length, sizeof(meta));
++	KUNIT_EXPECT_MEMEQ(test, any.hdmi_forum.s3d_data, in.s3d_data,
++			   sizeof(disp) + sizeof(meta));
++}
++
++static void drm_test_hdmi_forum_check_invalid(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++
++	frame.version = 2; /* invalid */
++	KUNIT_EXPECT_LT(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++	frame.oui = HDMI_IEEE_OUI; /* wrong OUI */
++	KUNIT_EXPECT_LT(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++	/* s3d_valid asserted but f_struct is INVALID. */
++	frame.s3d_valid = true;
++	KUNIT_EXPECT_LT(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++	frame.ccbpc = 9; /* 16 bpc, highest valid value */
++	KUNIT_EXPECT_EQ(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++	frame.ccbpc = 10; /* reserved */
++	KUNIT_EXPECT_LT(test, hdmi_forum_vendor_infoframe_check(&frame), 0);
++}
++
++static void drm_test_hdmi_forum_unpack_rejects_short_buffer(struct kunit *test)
++{
++	union hdmi_vendor_any_infoframe any = { 0 };
++	/* Header + PB1-PB5 = 9 bytes, but claim length=20. */
++	u8 buf[HDMI_INFOFRAME_HEADER_SIZE + 5] = {
++		HDMI_INFOFRAME_TYPE_VENDOR, 1, 20,
++		0, 0xd8, 0x5d, 0xc4, 1,
++	};
++
++	KUNIT_EXPECT_LT(test,
++			hdmi_infoframe_unpack((union hdmi_infoframe *)&any,
++					      buf, sizeof(buf)),
++			0);
++}
++
++static void drm_test_hdmi_forum_unpack_rejects_bad_oui(struct kunit *test)
++{
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_HEADER_SIZE + 5] = {
++		HDMI_INFOFRAME_TYPE_VENDOR, 1, 5,
++		0,
++		0x11, 0x22, 0x33, /* unknown OUI */
++		1, 0,
++	};
++
++	hdmi_test_fix_checksum(buf, sizeof(buf));
++
++	KUNIT_EXPECT_LT(test,
++			hdmi_infoframe_unpack((union hdmi_infoframe *)&any,
++					      buf, sizeof(buf)),
++			0);
++}
++
++static void drm_test_hdmi_forum_unpack_rejects_bad_version(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++
++	ret = hdmi_forum_vendor_infoframe_pack(&frame, buf, sizeof(buf));
++	KUNIT_ASSERT_GT(test, ret, 0);
++
++	/* PB4: HF-VSIF version, only version 1 is defined. */
++	buf[7] = 2;
++	hdmi_test_fix_checksum(buf, ret);
++
++	KUNIT_EXPECT_LT(test,
++			hdmi_infoframe_unpack((union hdmi_infoframe *)&any,
++					      buf, sizeof(buf)),
++			0);
++}
++
++static void drm_test_hdmi_forum_unpack_ignores_padding(struct kunit *test)
++{
++	struct hdmi_forum_vendor_infoframe frame;
++	union hdmi_vendor_any_infoframe any = { 0 };
++	u8 buf[HDMI_INFOFRAME_SIZE(MAX)] = { 0 };
++	ssize_t ret;
++
++	KUNIT_ASSERT_EQ(test, hdmi_forum_vendor_infoframe_init(&frame), 0);
++	frame.allm = true;
++
++	ret = hdmi_forum_vendor_infoframe_pack(&frame, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, HDMI_INFOFRAME_HEADER_SIZE +
++				   HDMI_FORUM_VENDOR_INFOFRAME_SIZE);
++
++	/* Declare 3 extra (zero) padding bytes beyond the payload. */
++	buf[2] = HDMI_FORUM_VENDOR_INFOFRAME_SIZE + 3;
++	hdmi_test_fix_checksum(buf, HDMI_INFOFRAME_HEADER_SIZE + buf[2]);
++
++	ret = hdmi_infoframe_unpack((union hdmi_infoframe *)&any, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, any.any.oui, HDMI_FORUM_IEEE_OUI);
++	KUNIT_EXPECT_TRUE(test, any.hdmi_forum.allm);
++	KUNIT_EXPECT_EQ(test, any.hdmi_forum.length,
++			HDMI_FORUM_VENDOR_INFOFRAME_SIZE);
++	KUNIT_EXPECT_EQ(test, hdmi_forum_vendor_infoframe_check(&any.hdmi_forum), 0);
++}
++
++static struct kunit_case drm_hdmi_forum_infoframe_tests[] = {
++	KUNIT_CASE(drm_test_hdmi_forum_init_minimal),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_minimal),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_allm_ccbpc),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_3d_frame_packing),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_3d_side_by_side_half),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_3d_addinfo),
++	KUNIT_CASE(drm_test_hdmi_forum_pack_3d_dispdata_metadata),
++	KUNIT_CASE(drm_test_hdmi_forum_check_invalid),
++	KUNIT_CASE(drm_test_hdmi_forum_unpack_rejects_short_buffer),
++	KUNIT_CASE(drm_test_hdmi_forum_unpack_rejects_bad_oui),
++	KUNIT_CASE(drm_test_hdmi_forum_unpack_rejects_bad_version),
++	KUNIT_CASE(drm_test_hdmi_forum_unpack_ignores_padding),
++	{}
 +};
 +
-+#define ALLM_PARAM(_desc, _edid, _mode, _allm)			\
-+	{							\
-+		.desc = _desc,					\
-+		.edid = _edid,					\
-+		.edid_len = ARRAY_SIZE(_edid),			\
-+		.allm_mode = _mode,				\
-+		.expected_allm = _allm,				\
-+	}
-+
-+static const struct allm_mode_test_param allm_mode_params[] = {
-+	ALLM_PARAM("auto",
-+		   test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz,
-+		   DRM_ALLM_MODE_AUTO, false),
-+	ALLM_PARAM("auto, sink without ALLM",
-+		   test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz,
-+		   DRM_ALLM_MODE_AUTO, false),
-+	ALLM_PARAM("disabled",
-+		   test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz,
-+		   DRM_ALLM_MODE_DISABLED, false),
-+	ALLM_PARAM("disabled, sink without ALLM",
-+		   test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz,
-+		   DRM_ALLM_MODE_DISABLED, false),
-+	ALLM_PARAM("enabled",
-+		   test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz,
-+		   DRM_ALLM_MODE_ENABLED, true),
-+	ALLM_PARAM("enabled, sink without ALLM",
-+		   test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz,
-+		   DRM_ALLM_MODE_ENABLED, false),
++static struct kunit_suite drm_hdmi_forum_infoframe_test_suite = {
++	.name = "drm_hdmi_forum_infoframe",
++	.test_cases = drm_hdmi_forum_infoframe_tests,
 +};
 +
-+KUNIT_ARRAY_PARAM_DESC(allm_mode, allm_mode_params, desc);
-+
-+/*
-+ * Test the resolution of the "allm_mode" connector property against the sink
-+ * capabilities:
-+ *
-+ * - "Auto" doesn't signal ALLM, as Gaming VRR isn't supported by the HDMI
-+ *   state helper yet
-+ * - "Disabled" never signals ALLM
-+ * - "Enabled" signals ALLM to sinks advertising support for it
-+ *
-+ * When ALLM is signalled, an HF-VSIF with the ALLM bit set must replace the
-+ * legacy HDMI VSIF. Since userspace doesn't expect "allm_mode" changes to
-+ * require a modeset, the commit must pass the atomic check without allowing
-+ * modesets.
-+ */
-+static void drm_test_check_allm_mode(struct kunit *test)
-+{
-+	const struct allm_mode_test_param *params = test->param_value;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_connector_hdmi_infoframe *infoframe;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *new_conn_state;
-+	struct drm_atomic_commit *state;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	priv = __connector_hdmi_init(test,
-+				     &scrambler_connector_hdmi_funcs,
-+				     params->edid, params->edid_len);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_TRUE(test, conn->display_info.has_hdmi_infoframe);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_FALSE(test, conn->state->hdmi.allm);
-+
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+	state->allow_modeset = false;
-+
-+retry_conn_state:
-+	new_conn_state = drm_atomic_get_connector_state(state, conn);
-+	if (PTR_ERR(new_conn_state) == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_state;
-+	}
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	new_conn_state->allm_mode = params->allm_mode;
-+
-+	ret = drm_atomic_check_only(state);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_conn_state = drm_atomic_get_new_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	KUNIT_EXPECT_EQ(test, new_conn_state->hdmi.allm, params->expected_allm);
-+
-+	infoframe = &new_conn_state->hdmi.infoframes.hdmi;
-+	KUNIT_EXPECT_TRUE(test, infoframe->set);
-+	if (params->expected_allm) {
-+		KUNIT_EXPECT_EQ(test, infoframe->data.vendor.any.oui,
-+				HDMI_FORUM_IEEE_OUI);
-+		KUNIT_EXPECT_TRUE(test, infoframe->data.vendor.hdmi_forum.allm);
-+	} else {
-+		KUNIT_EXPECT_EQ(test, infoframe->data.vendor.any.oui,
-+				HDMI_IEEE_OUI);
-+	}
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- /*
-  * Test that for an HDMI connector, with an HDMI monitor, if the
-  * Broadcast RGB property is set to auto with a mode that isn't the
-@@ -2904,6 +3039,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
- 			 check_broadcast_rgb_cea_mode_yuv420_gen_params),
- 	KUNIT_CASE(drm_test_check_broadcast_rgb_crtc_mode_changed),
- 	KUNIT_CASE(drm_test_check_broadcast_rgb_crtc_mode_not_changed),
-+	KUNIT_CASE_PARAM(drm_test_check_allm_mode, allm_mode_gen_params),
- 	KUNIT_CASE(drm_test_check_disable_connector),
- 	KUNIT_CASE(drm_test_check_hdmi_funcs_reject_rate),
- 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_rgb),
-@@ -3089,6 +3225,38 @@ static void drm_test_check_tmds_char_value(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, conn_state->hdmi.tmds_char_rate, 0);
- }
- 
-+/*
-+ * Test that the "allm_mode" property is exposed by HDMI 2.0 connectors and
-+ * that its value out of reset is "Auto", i.e. ALLM is only signalled while
-+ * Gaming VRR is active, unless userspace explicitly forces it on or off.
-+ */
-+static void drm_test_check_allm_mode_value(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_connector_state *conn_state;
-+	struct drm_connector *conn;
-+	u64 val;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_1080p_rgb_max_200mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_NOT_NULL(test, conn->allm_mode_property);
-+
-+	ret = drm_object_property_get_default_value(&conn->base,
-+						    conn->allm_mode_property,
-+						    &val);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, val, DRM_ALLM_MODE_AUTO);
-+
-+	conn_state = conn->state;
-+	KUNIT_EXPECT_EQ(test, conn_state->allm_mode, DRM_ALLM_MODE_AUTO);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.allm);
-+}
-+
- static struct kunit_case drm_atomic_helper_connector_hdmi_reset_tests[] = {
- 	KUNIT_CASE(drm_test_check_broadcast_rgb_value),
- 	KUNIT_CASE(drm_test_check_bpc_8_value),
-@@ -3096,6 +3264,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_reset_tests[] = {
- 	KUNIT_CASE(drm_test_check_bpc_12_value),
- 	KUNIT_CASE(drm_test_check_format_value),
- 	KUNIT_CASE(drm_test_check_tmds_char_value),
-+	KUNIT_CASE(drm_test_check_allm_mode_value),
- 	{ }
- };
- 
-@@ -3637,6 +3806,315 @@ static void drm_test_check_spd_infoframe(struct kunit *test)
- 	drm_modeset_acquire_fini(&ctx);
- }
- 
-+struct h14b_4k_avi_vic_override_param {
-+	const char *desc;
-+	int hdisplay;
-+	int vdisplay;
-+	int vrefresh;
-+	u8 expected_cta_vic;
-+};
-+
-+static const struct h14b_4k_avi_vic_override_param h14b_4k_avi_vic_override_params[] = {
-+	{ "hdmi_vic_1_3840x2160_at_30", 3840, 2160, 30, 95 },
-+	{ "hdmi_vic_2_3840x2160_at_25", 3840, 2160, 25, 94 },
-+	{ "hdmi_vic_3_3840x2160_at_24", 3840, 2160, 24, 93 },
-+	{ "hdmi_vic_4_4096x2160_at_24", 4096, 2160, 24, 98 },
-+};
-+
-+KUNIT_ARRAY_PARAM_DESC(h14b_4k_avi_vic_override,
-+		       h14b_4k_avi_vic_override_params, desc);
-+
-+static struct drm_display_mode *
-+find_mode_by_size_rate(struct drm_connector *connector,
-+		       int hdisplay, int vdisplay, int vrefresh)
-+{
-+	struct drm_device *drm = connector->dev;
-+	struct drm_display_mode *mode, *match = NULL;
-+
-+	mutex_lock(&drm->mode_config.mutex);
-+	list_for_each_entry(mode, &connector->modes, head) {
-+		if (mode->hdisplay == hdisplay &&
-+		    mode->vdisplay == vdisplay &&
-+		    drm_mode_vrefresh(mode) == vrefresh) {
-+			match = mode;
-+			break;
-+		}
-+	}
-+	mutex_unlock(&drm->mode_config.mutex);
-+
-+	return match;
-+}
-+
-+/*
-+ * Test that when an HF-VSIF is emitted for any one of the four HDMI 1.4b 4Kx2K
-+ * modes (3840x2160@30, @25, @24 or 4096x2160@24), the AVI infoframe's
-+ * video_code is overridden to the equivalent CTA-861-G VIC (95, 94, 93 or 98
-+ * respectively), as required by the HDMI 2.1 specification.
-+ *
-+ * The h14b VICs test EDID carries an HDMI_VIC list (1..4) in its HDMI VSDB
-+ * Extended HDMI Video block, so all four modes appear in the connector's mode
-+ * list. Each parametrized run picks the mode corresponding to one HDMI VIC and
-+ * asserts the expected CTA VIC.
-+ */
-+static void drm_test_check_h14b_4k_avi_vic_override_with_hf_vsif(struct kunit *test)
-+{
-+	const struct h14b_4k_avi_vic_override_param *param = test->param_value;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *new_conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_atomic_commit *state;
-+	struct drm_display_mode *mode;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.allm);
-+
-+	mode = find_mode_by_size_rate(conn, param->hdisplay,
-+				      param->vdisplay, param->vrefresh);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     mode,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+retry_crtc_state:
-+	crtc_state = drm_atomic_get_crtc_state(state, crtc);
-+	if (PTR_ERR(crtc_state) == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_crtc_state;
-+	}
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
-+	crtc_state->mode_changed = true;
-+
-+	new_conn_state = drm_atomic_get_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	new_conn_state->allm_mode = DRM_ALLM_MODE_ENABLED;
-+
-+	ret = drm_atomic_check_only(state);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_conn_state = drm_atomic_get_new_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+
-+	/* HF-VSIF must be emitted with ALLM set. */
-+	KUNIT_EXPECT_TRUE(test, new_conn_state->hdmi.infoframes.hdmi.set);
-+	KUNIT_EXPECT_EQ(test,
-+			new_conn_state->hdmi.infoframes.hdmi.data.vendor.any.oui,
-+			HDMI_FORUM_IEEE_OUI);
-+	KUNIT_EXPECT_TRUE(test,
-+			  new_conn_state->hdmi.infoframes.hdmi.data.vendor.hdmi_forum.allm);
-+
-+	/* AVI VIC must carry the CTA-861-G equivalent. */
-+	KUNIT_EXPECT_TRUE(test, new_conn_state->hdmi.infoframes.avi.set);
-+	KUNIT_EXPECT_EQ(test,
-+			new_conn_state->hdmi.infoframes.avi.data.avi.video_code,
-+			param->expected_cta_vic);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that enabling ALLM on a mode that is NOT one of the four HDMI 1.4b 4Kx2K
-+ * modes must leave the AVI VIC untouched. The 640x480@60 mode advertised by the
-+ * ALLM-capable test EDID (CTA-861 VIC 1) is not in the HDMI 1.4b 4Kx2K set, so
-+ * drm_hdmi_cta_vic_from_h14b_4k_mode() returns 0 and no override is applied.
-+ */
-+static void drm_test_check_h14b_4k_avi_vic_unchanged_on_non_4k_mode(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *new_conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_atomic_commit *state;
-+	struct drm_display_mode *mode;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	u8 baseline_vic;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.allm);
-+
-+	mode = find_mode_by_size_rate(conn, 640, 480, 60);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     mode,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+retry_crtc_state:
-+	crtc_state = drm_atomic_get_crtc_state(state, crtc);
-+	if (PTR_ERR(crtc_state) == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_crtc_state;
-+	}
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
-+	crtc_state->mode_changed = true;
-+
-+	new_conn_state = drm_atomic_get_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	new_conn_state->allm_mode = DRM_ALLM_MODE_ENABLED;
-+
-+	ret = drm_atomic_check_only(state);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_conn_state = drm_atomic_get_new_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+
-+	/* HF-VSIF must still be emitted (ALLM is requested and supported). */
-+	KUNIT_EXPECT_TRUE(test, new_conn_state->hdmi.infoframes.hdmi.set);
-+	KUNIT_EXPECT_EQ(test,
-+			new_conn_state->hdmi.infoframes.hdmi.data.vendor.any.oui,
-+			HDMI_FORUM_IEEE_OUI);
-+
-+	/*
-+	 * The AVI VIC must equal whatever drm_match_cea_mode() returns for
-+	 * this mode, with no h14b-4k override layered on top, i.e. CTA VIC 1
-+	 * for 640x480@60.
-+	 */
-+	baseline_vic = drm_match_cea_mode(mode);
-+	KUNIT_ASSERT_EQ(test, baseline_vic, 1);
-+	KUNIT_EXPECT_TRUE(test, new_conn_state->hdmi.infoframes.avi.set);
-+	KUNIT_EXPECT_EQ(test,
-+			new_conn_state->hdmi.infoframes.avi.data.avi.video_code,
-+			baseline_vic);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that connectors of controllers supporting an HDMI version older than
-+ * 2.0 don't expose the "allm_mode" property, and that ALLM is never signalled
-+ * for them, even when requested through the connector state and supported by
-+ * the sink.
-+ */
-+static void drm_test_check_allm_mode_hdmi_1_4(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *new_conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_atomic_commit *state;
-+	struct drm_display_mode *mode;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&dummy_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_h14b_vics_allm_vrr_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.allm);
-+	KUNIT_EXPECT_NULL(test, conn->allm_mode_property);
-+
-+	mode = find_mode_by_size_rate(conn, 640, 480, 60);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     mode,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+retry_crtc_state:
-+	crtc_state = drm_atomic_get_crtc_state(state, crtc);
-+	if (PTR_ERR(crtc_state) == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_crtc_state;
-+	}
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
-+	crtc_state->mode_changed = true;
-+
-+	new_conn_state = drm_atomic_get_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	new_conn_state->allm_mode = DRM_ALLM_MODE_ENABLED;
-+
-+	ret = drm_atomic_check_only(state);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_conn_state = drm_atomic_get_new_connector_state(state, conn);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new_conn_state);
-+	KUNIT_EXPECT_FALSE(test, new_conn_state->hdmi.allm);
-+
-+	/* The legacy HDMI VSIF must still be used. */
-+	KUNIT_EXPECT_TRUE(test, new_conn_state->hdmi.infoframes.hdmi.set);
-+	KUNIT_EXPECT_EQ(test,
-+			new_conn_state->hdmi.infoframes.hdmi.data.vendor.any.oui,
-+			HDMI_IEEE_OUI);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- static int reject_infoframe_write_infoframe(struct drm_connector *connector,
- 					    const u8 *buffer, size_t len)
- {
-@@ -4118,6 +4596,10 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_infoframes_tests[] = {
- 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_8),
- 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_10),
- 	KUNIT_CASE(drm_test_check_reject_audio_infoframe),
-+	KUNIT_CASE_PARAM(drm_test_check_h14b_4k_avi_vic_override_with_hf_vsif,
-+			 h14b_4k_avi_vic_override_gen_params),
-+	KUNIT_CASE(drm_test_check_h14b_4k_avi_vic_unchanged_on_non_4k_mode),
-+	KUNIT_CASE(drm_test_check_allm_mode_hdmi_1_4),
- 	{ }
- };
- 
++kunit_test_suite(drm_hdmi_forum_infoframe_test_suite);
++
++MODULE_AUTHOR("Cristian Ciocaltea <cristian.ciocaltea@collabora.com>");
++MODULE_DESCRIPTION("KUnit test for the HDMI infoframe library");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
