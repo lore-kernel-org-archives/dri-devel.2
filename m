@@ -2,76 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF4E606A683
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 10:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C29606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 10:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmDgGltK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGW5WMoE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BCF4810E175;
-	Thu, 31 Dec 2026 10:41:32 +0000 (UTC)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
- [209.85.221.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACA7D10E175
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 10:41:26 +0000 (UTC)
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4f1416dd8a2so3683245f8f.3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 02:41:26 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C176B10E202;
+	Thu, 31 Dec 2026 10:41:40 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 535F210E202
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 10:41:34 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bcb9d0f8c0so57196165e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 02:41:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798713685; x=1799318485; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
- b=WmDgGltKDnNlD0pFsEWLZvaD77uxTLHpUhOrEgnJEcvYojd66mObzleB27vdXGtUbb
- 8P5IiZbcMWv5P5Kssdatx/EP4nSfGJhN254NILKbu2Hz4j6hdr9n0ID9MyRnlwYhOofb
- Mp+HGACVoB5AjtSshuPMLyMrZdLB3GqvxvhhyIZ7n1Iefke+d5zMZVSFOb8EmgZanBDJ
- ncjYZlYxC6mymCyk4OkO7QfMclkXx2HHqVEk/A9sEnURoFVvfK5raXqTbuNoe1FXoTDq
- JTipnp4IubFD0Ep35o9/E4BE0hD91Pk1MeBi6WRyTI+NmUrrnRD+pza0MW+kTSOmNUQJ
- 5y7g==
+ d=gmail.com; s=20260707; t=1798713693; x=1799318493; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=en5y3rx0/NzGluUz8dc+W9m0905nfxLMvd1Ok8yhCkw=;
+ b=TGW5WMoE84cGP99bfM3323+y78H6ySk37RBdSnzeBf9gYME6k7d+asjdyUCT01ElqH
+ vykTYQpv73mORppBhLD1PKrCB99I1izBkFCYBE+0Dj4/AFXGgZoCFOgO8Gv7NnwfUMuS
+ sADrz1yalOhK44lUsuYYhm31WlVtDBrELWK5zby1fNykvbTQpjcdqUaXGCvUFj7Qg0SF
+ Sr10buFraJazZE6yeEbRhM+BiwFybDipLuMTeFSdTaKomoerPV5kUzZyGlFRZTYONf+Z
+ 49aSa2b7GUPOD1RcjMUGl0G9EvK5FkTij4HNqsY0BtI7y6Fi9qj4NXa1c6DUK8IANMO9
+ tdpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798713685; x=1799318485;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
- b=nlGF4TbLdI7s3ikFwlARtUKtS+SWVdOS35ljZuVGvzdsf1tk9N7y0smnXa0pifAKZf
- v3gGTjhduTTVFjUTP3YBv7jWVsxy9caVu1yJAqTcgdCYA6YSPvbY5Nv7XtUpzC5Hlx23
- 1mju4RPlRMK/+CM+uEEvN/lDHmydeIKKA2poz+QPLoh8kJeEYvHCLhP4tEIOtGNcDcAA
- nlsWfqzawi2eFgCpy7yIIYZeInuLYebll/ta2sdnRyav80boKToHYgS1pK2HomUdrCDs
- h62dL+Aoa2U/iaXoq7/DF9HyQjGTaV27IEUu6ZiLSXV1SYtRyZglalaC3Dcwa1qXr0xL
- /1jA==
-X-Gm-Message-State: AB4q+uFf6TfPtey84RhFPi4ttrmS2BbUYFHx8IY6csXKvByHHcqOpFab
- q4nAS4qJ+u5p+7YVRqN5bDIwx/kVD1OZuOAmE72A9n3C8mN2NJHoK/36
-X-Gm-Gg: AZFdTZdhA1SZtcL41XKrJ6lYrlZJ84SCrOHz8AIiYsOAqPM3a5TjDpqcp+738OX6Hr8
- u6EtuJ27SHXuQ2v7jR32+S4ssbj/wtJPtoigSV0+vr4FonrItvROWE+DlkDw05FmKBdmjs7njXa
- uMTHtoB7uLMmn/1jRJY17zkHr87WFZu60Cwx0d+e3pc8LdWUt2JSINye1A7psRLWXsduzTXmGw+
- GdVWQqJKSz06sBzckkF3zVGhxR7G1oQi5dcc8VQzYHNrwz7YW3lnghzXBpYUyF8trMdp838coPS
- wm6InSpNYUwbY+O6v4gubci7DnOJ9dxbteePdwx1o4JZ8m4zBbeIDYXIE+jOjMF2bPbw3NbXjbR
- ffAMBMLhccNjX3VSudtacMvD2u6OsFzKyWe/YbLH1ol9YBSuzri/RWcxFzM0x4uLCt6rvh0m7AC
- 9RHv2X0MB3w07pwmodYdD/muirEZoX6MG4vatS8epqlTGEFFwni7gJ/jqFRnXftBb3NZ1i9trc9
- MqEWUwbZfMB83M5etsrs/J7IgtdBq6tcWkrVEFYdIw1I5axXymJkPCHlmKJuYIydjgzNcRfTcsu
- MREMnXpJlIKKJ9KiyNGPV0oSAUU2c2aGXwuTPIZ7E7RD6dbL9OjaB9xy
-X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id
- 5b1f17b1804b1-4bdcf85bb9bmr402127205e9.4.1798713684854; 
- Thu, 31 Dec 2026 02:41:24 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798713693; x=1799318493;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=en5y3rx0/NzGluUz8dc+W9m0905nfxLMvd1Ok8yhCkw=;
+ b=x9KAfqNj8luLDxjVaXR2sCwwmyC4LjepkR3sJOA9CQ8y2DddpZWN+bWrZRrUMQy1wu
+ /tWKpYsOxkfj9MpKxjUIIj5rw/nu8iNxp+Bxa/JYN3p6ARlBRuSE3EsL7S3C2t23mjz5
+ uCtn1txG1Noo6lMT+6pJeIwrHABEFmqL4IYCgz/0Y/LXvNbqzcpTHxY1NGUBZko5RbP2
+ 19SWGmZx261ZGqTBi7r7Flts2ry+Jgn6/c+sriR07eqSuzJ5fioxZd1bkiyF208ZLkPi
+ NyPvo7xCxoy+o1s0vQtQp1DMc89cQbPVKX3UsGQiiCz/PnYfdhyp2+8pzaOslZJrkKXs
+ 1Hug==
+X-Gm-Message-State: AB4q+uEe4cA6bmRIVW4yBV3hiSxAmgfSBpUxJ9tVBhEQRkeU2Q4vi4Y3
+ Res9dPVhEobn91oAUafGrCBqaCp7pZoeCycTh2Jydzck305fKv3xrzwZ
+X-Gm-Gg: AZFdTZelOgI0So4Kk1CRdIL3XOzS/wgXpeetUHl6IKbbYLhQwpzclWHoH4oFI7LBSZF
+ m1KH4OoeFyBw21PJndrcweO0p43rRsUeKFDoZ/frswZZcR3sQo+F8kaOT+Xzj4bxrh03uX+Td7j
+ S/ZdHu5JBZddz4ai+ev7byktr6+dstY0wULcCiymPEAAoZF9rpzx+05SZu4GbxLiHyhcE0/HAzr
+ 0pVOSpkySryccnle0poBS5oh3vGJLXdJc5Sdd22AsiLhl/Mw2TgfiVCAFWqvUROzFiuNMKYm3TQ
+ iQxLIxAug+BeWf0R7/qL50uf5zlFl7UfbuNhBqQhkKtWRAgkla1n2BUfyhB+0RXV2xJMH20dAMz
+ xRmnLK1X7WT6ufpsHcFb13ku3fJF+DiHrQv51fcFLHjZyUPZIegUKudVr0Wc74s6q9nsOSUUZX/
+ oLaT0luUw8qZmYbRGKIOhfqz5EYi8EmUJ63lPj248wFuGVyAkK4kFqbAEyqbVwWjYFFDfn6ap/S
+ X9EN2sZ3+WG5Llu+/XUaRBzdhfHbJYVxCmL9uCI0rGG+HuPGf+UDphrwtdH3z0n9S3GLTfplyaB
+ WW69bGdQd/2j6Lit3oewX8U6jZmUNuuDh/ZglJ5MSwHrDhZdCBYNeTb6
+X-Received: by 2002:a05:600c:4183:b0:4bd:912e:4f43 with SMTP id
+ 5b1f17b1804b1-4bdcce55da3mr310483585e9.4.1798713692519; 
+ Thu, 31 Dec 2026 02:41:32 -0800 (PST)
 Received: from [192.168.1.1] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.17
+ 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 02:41:24 -0800 (PST)
+ Thu, 31 Dec 2026 02:41:31 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Subject: [PATCH v2 0/5] drm/vc4: Fix async page flip lifetime and
- validation
-Date: Thu, 31 Dec 2026 11:41:04 +0100
-Message-Id: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
+Date: Thu, 31 Dec 2026 11:41:05 +0100
+Subject: [PATCH v2 1/5] drm/vc4: Create the async page flip workqueue on
+ first use
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAyF4atI1gY0WBdeRboYZ5I2IlOZWFHEu
- zuty4/H/w4wTsoGXXFA4lVNPzGDygL828UXo4ZsoIramohw9Q0626NHmXRG0Y0N2yCPIUjFTgh
- yOif+D7nsn7ftO4zsl98XnOcF82o9zHgAAAA=
-X-Change-ID: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
+Message-Id: <20261231-vc4-async-flip-fixes-v2-1-a1f55b96d443@gmail.com>
+References: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
+In-Reply-To: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
 To: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
  =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
  Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
@@ -104,45 +103,71 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I was planning to complete the vc4 async page flip support, but once I
-started, some existing issues surfaced. Fixing them turned up more:
-checks were not strict enough, some behavior did not match the
-contract, and there were other problems. I decided to fix these first
-and complete async page flips after that. :)
+The async flip workqueue is created before drm_vblank_init(), so drmm
+frees the vblank state before destroying the workqueue. A queued async
+flip can then call drm_crtc_vblank_put() on the freed state.
 
-This series:
-1. Creates the workqueue on first use so it is destroyed before the
-   vblank state.
-2. Validates that async flips match the current framebuffer layout and
-   keeps them from overtaking pending async/atomic commits.
-3. Fixes the GEN_6_D async pointer layout.
-4. Rejects atomic async page flips with -EINVAL, since an async request
-   must either complete asynchronously or be rejected.
-5. Rejects async page flips on inactive CRTCs.
+Create the workqueue on the first async page flip instead.
 
-The last patch was added later, after it came up in the review of the
-separate vblank failure fix:
-https://lore.kernel.org/all/sashiko-outbox-293754@kernel.org/
-
+Fixes: 12a321af56c4 ("drm/vc4: Complete async page flips from an ordered workqueue")
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
-Oarora Etimis (5):
-      drm/vc4: Create the async page flip workqueue on first use
-      drm/vc4: Validate framebuffer layout before async page flips
-      drm/vc4: Fix async page flip pointer update on GEN_6_D
-      drm/vc4: Reject atomic async page flips
-      drm/vc4: Reject async page flips on inactive CRTCs
+ drivers/gpu/drm/vc4/vc4_crtc.c | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
- drivers/gpu/drm/vc4/vc4_crtc.c  | 50 ++++++++++++++++++++++++++++++++++++-----
- drivers/gpu/drm/vc4/vc4_drv.h   |  7 ++++++
- drivers/gpu/drm/vc4/vc4_kms.c   | 10 ++++++++-
- drivers/gpu/drm/vc4/vc4_plane.c | 48 ++++++++++++++++++++++++++++++++++++++-
- 4 files changed, 108 insertions(+), 7 deletions(-)
----
-base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
-change-id: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
+diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
+index 4b6d4a5f7bc9..07a7438d7fa1 100644
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -966,6 +966,24 @@ static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
+ 	vc4_async_page_flip_work(&flip_state->work);
+ }
+ 
++static int vc4_crtc_ensure_async_flip_wq(struct drm_crtc *crtc)
++{
++	struct vc4_crtc *vc4_crtc = to_vc4_crtc(crtc);
++	struct workqueue_struct *wq;
++
++	if (vc4_crtc->async_flip_wq)
++		return 0;
++
++	wq = drmm_alloc_ordered_workqueue(crtc->dev, "%s-async-flip",
++					  0, crtc->name);
++	if (IS_ERR(wq))
++		return PTR_ERR(wq);
++
++	vc4_crtc->async_flip_wq = wq;
++
++	return 0;
++}
++
+ static int
+ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 			   struct drm_framebuffer *fb,
+@@ -977,6 +995,10 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 	struct vc4_async_flip_state *flip_state;
+ 	int ret;
+ 
++	ret = vc4_crtc_ensure_async_flip_wq(crtc);
++	if (ret)
++		return ret;
++
+ 	flip_state = kzalloc_obj(*flip_state);
+ 	if (!flip_state)
+ 		return -ENOMEM;
+@@ -1400,11 +1422,6 @@ int __vc4_crtc_init(struct drm_device *drm,
+ 
+ 	drm_crtc_helper_add(crtc, crtc_helper_funcs);
+ 
+-	vc4_crtc->async_flip_wq = drmm_alloc_ordered_workqueue(drm, "%s-async-flip",
+-							       0, crtc->name);
+-	if (IS_ERR(vc4_crtc->async_flip_wq))
+-		return PTR_ERR(vc4_crtc->async_flip_wq);
+-
+ 	if (vc4->gen == VC4_GEN_4) {
+ 		drm_mode_crtc_set_gamma_size(crtc, ARRAY_SIZE(vc4_crtc->lut_r));
+ 		drm_crtc_enable_color_mgmt(crtc, 0, false, crtc->gamma_size);
 
-Best regards,
---  
-Oarora Etimis <oaroraetimis@gmail.com>
+-- 
+2.56.1
 
