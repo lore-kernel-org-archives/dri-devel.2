@@ -2,90 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2152360A260B
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 00:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B32160A381F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/mvgeT0
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B3E610E8C9;
-	Thu, 31 Dec 2026 00:54:28 +0000 (UTC)
-Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com
- [209.85.167.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2874D10E8C9
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 00:54:22 +0000 (UTC)
-Received: by mail-oi1-f178.google.com with SMTP id
- 5614622812f47-4d198f1a591so3754772b6e.2
- for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 16:54:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798678461; x=1799283261; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WdsxxoJ3X56hojj92O2d1d2rvkCWGAVw0pQSLu0KIn8=;
- b=u/mvgeT0TR3n04isIIUy0/0XybX+/bAM7DRycr85/6agZBpJ5BqX7IlJTde6+unVMx
- pFK98Y9FTKONFLjgWTOlDQ2MAOQY+mCZSrZyXhdEbey6Bn65bHIRYWoxpdpfXAYPMeOY
- JsZKRNPPlmn9CUb1wMamofn5Wd4TOWG17fOzEJszYLfHXRUhmws2fdRMmE53igVBCilc
- bw7qehHQDkYxJkLKU020kWJ1QckPIbjoClaWl5BzHCHBOnfKvj5Z+CfTyF038kPIhjCB
- P6XdFnKD0MvM5VYTdJsEAwB9lad1oTgEvyPiUpfmvFVCJqgqJsCt2sAa8EL1aNUUK4ti
- v11A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798678461; x=1799283261;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=WdsxxoJ3X56hojj92O2d1d2rvkCWGAVw0pQSLu0KIn8=;
- b=s20uJSD8FORWUY3NdnSpHZ8XEkeLRoCM/CTxZSMBBqS7tjWBCkSNI+UQQlkLmEjAje
- EANeU26DDv8o691dE5ZTsVprhQ9qU0DZeSomBeF4uVqc9f63ZI0n8dtQr1MuAwBTULEP
- COrIQTe2jaI9sW0FBPCkWItiXHfXTpo/ve3PAEaCjmOcShXnKMZTeu3wcZX6Mxcm/YdP
- y9erlBtDERIH6zaeIRhM5ekpwbtVDHy7Czcv3Wbxg7wuMfwtJKr6fqW5oSYLpIa9uyeO
- 4DAiOtytXS7Z7djqDDbHNJiPd07aqi9rO7K6P1vtM3tuKIDt0IFLS3fdvSW/sZKrYKG4
- 0+3Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErFod2N8F5QnKBiGL1PgqxhMj/r3uG283ExFqVzz0+NtIR2jIhtJ7S1uoPYLVpHYZ9j0i79KwF/t0CU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFzptMSay9BPAI5BMt8vgP09qC1FSj9L3YgzdXtiAPNO5Ao8ctn
- KPzgXFyw8b3TPT04YzhsyYFj6pT+Rt4+dNaFj+6EGvTDgu4upX2CTy4oTATGWA==
-X-Gm-Gg: AZFdTZea/WRepoNTOTABaHA3GVmE+71q+CFW5UtaNVwdoLzX+3YBCGciucISbSkA+rL
- zT6wc+DtbzUkR7Hdw+qCc+9x/QhgrR0lpxrTyqUbMa58cRG8VR6eRTNry8II3/95EoyqMj8fb0U
- 2gkf1aItK0+cd+9D/rwOpPcvaY+hTOdGtxJfHRptuYg4SyBBhkLlNXK8Sm4CkGwh6RwEurnlexx
- RWF27nlgxHP4cWFIpKK+s+CeqVG8Tm25vDNRkEwA5eYmIV/zMe6SG7m9ksybqK3yf685DfAw20f
- 6hTliDH5Lkty7teliLNqFTBEtgt5f8woiVP2lZnd+69gfuorywAI+Yoe/LMxfL7bNAG/MKZ8l+E
- kqh5zipDkpgEb3r4xc+yUKrtlKBCLuauVCHBpdzB7hdbOJ1S6vgcneJoDkX4z2u6cyqMcK7Bpw7
- Nj/DbV+1mfW1XXH9mjB7gX1PHXE4kb8lQfg7JV+d+9p83j/ACehg7AxKZETYJW36VWZf/BbjV5y
- SVnX1dRERaGA1EZOV486hZ8jc4nFNXdJT2+72+wzBeftLA3wjFGizhOl+fmyzAEcSVwrKKKKc8+
- jAbG9DHgIOnGt+A2ZvDMA3g8uNOuDtJ8ZwId7V8fpLqjUCeFNa4YxK8m72BGDfUCTXNc2Y2TgA/
- oKQdi/2uL7jZ0kXhTAMSqFijXbO3dA5oAOQPNJeRcexuRq57HEWwXLil6YYiy2QljQJ59mOGuk4
- ZN5ZtFrNyVRiseiiKoO0M5axNUMsmWZ4/9rYS4djgNvEfkeB61BBMKQ6LgwQqy/fgnMormm+TiD
- A8=
-X-Received: by 2002:a05:6808:6401:b0:4d6:9113:25ad with SMTP id
- 5614622812f47-589a376b90bmr22165855b6e.48.1798678461390; 
- Wed, 30 Dec 2026 16:54:21 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
- by smtp.gmail.com with ESMTPSA id
- 5614622812f47-587d1da5a05sm22769339b6e.1.2026.12.30.16.54.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 16:54:21 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 30 Dec 2026 17:53:43 -0700
-Subject: [PATCH v7 16/25] drm/ingenic: Unlock the pixel clock mutex only
- after preparation
+	by gabe.freedesktop.org (Postfix) with ESMTP id 738EB10E0E1;
+	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 86EEE10E0E1
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1798679714;
+ bh=kzyoFCYUNwbsMcCq0OEJxdy13Qc1IHAPGfYavnf9AiE=;
+ h=From:Subject:Date:To:Cc:From;
+ b=eSMNTRBUjN0d+9Sm5kHlRq330ghqdj1lGYDOcdYcj3O229v32xBP8p94dJ6yqZWNu
+ SB67TQ5mrCnr3EgJLGkgwvYz5AKh9ApYC+S2Z9ihlDDuid4d8+znjA6OIqsotnuMAo
+ NPeFeuXy85Ftd7PlF20yubokxNWRKTnHbuZNZimqK9ezoRbEgx14aSMjmgVYeGWXTr
+ HhIO7X+rng5J4CbHJpTIPHY1bSajYvgmgT/UrcnsWljMLe+D78Uwhg83YhEd/zAJpK
+ iJZ6DvWDi7VjbCeZDYccBJ0v2kNg5RlCyS3Xz4luqVSbJW50UCHYZMPOZ7P5Kii/IZ
+ jfYYUXpuuDLpA==
+Received: from localhost (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 951C417E04D0;
+ Thu, 31 Dec 2026 02:15:14 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH 00/11] drm: Add HDMI Auto Low-Latency Mode (ALLM) support
+Date: Thu, 31 Dec 2026 03:14:11 +0200
+Message-Id: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-submit-clk-parent-abort-v1-v7-16-6d602ab83f8d@gmail.com>
-References: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
-In-Reply-To: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Paul Cercueil <paul@crapouillou.net>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWui4xV+RSxapox4pUUk4t8Vy
+ 7O49wJHlslBGVxg6WDHy+whwwCaXs0dCW69ASPMJGIh+nZilEKN4ySMLrRO4yQ3uQRfrJYMn9+
+ tqn+7XQ/UbO8C7vsBu9k1SW8AAAA=
+X-Change-ID: 20261229-hdmi21-allm-fb9bb5347f71
+To: Helge Deller <deller@gmx.de>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.17-dev
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Daniel Stone <daniel.stone@collabora.com>, 
+ Marius Vlad <marius.vlad@collabora.com>, kernel@collabora.com, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,74 +64,189 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If an earlier notifier vetoes a change to the pixel clock's parent,
-the Ingenic notifier can receive ABORT without receiving PRE. It then
-unlocks clk_mutex even though it never acquired it, possibly while
-an atomic commit holds it.
+This series adds support for the HDMI Auto Low-Latency Mode (ALLM) to
+the DRM HDMI connector framework, allowing the source to request the
+sink's low-latency presentation mode, commonly labelled "Game Mode" on
+TVs.
 
-Reserve the change before locking the mutex and waiting for vblank.
-Reject nested preparations and unlock only on a matching POST or
-ABORT.
+ALLM is signalled via the HDMI Forum Vendor Specific InfoFrame
+(HF-VSIF), introduced in HDMI 2.0 and extended by HDMI 2.1.  Since the
+HDMI infoframe library had no HF-VSIF support so far, the series starts
+by adding the related pack, unpack and logging helpers.
 
-Fixes: 33700f6f7d9f ("drm/ingenic: Reset pixclock rate when parent clock rate changes")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Userspace controls ALLM via a new "allm_mode" connector property,
+automatically attached by drmm_connector_hdmi_init() for controllers
+supporting HDMI 2.0 or later.  The supported values are:
+
+- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1 spec
+- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
+  enabled
+- "Enabled": always signal ALLM
+
+ALLM is only signalled to sinks advertising support for it in their
+EDID.  When enabled, the HF-VSIF replaces the legacy HDMI VSIF, hence
+the AVI InfoFrame carries the equivalent CTA-861-G VIC for the HDMI 1.4b
+4Kx2K modes, which cannot be identified via an HDMI VIC in that case.
+
+Relation to other work
+======================
+
+The uAPI is modelled on the "allm_mode" property proposed for amdgpu
+[1], but with different values and semantics: "Auto" follows the HDMI
+2.1 Gaming VRR requirement rather than the content type hint, and no
+separate "allm_capable" property is exposed, as sink support can be
+determined from the EDID.
+
+The "Auto" mode is meant to be coupled with HDMI Gaming VRR, i.e. the
+VRR_EN signalling via the VTEM, as being introduced for drivers using
+the HDMI state helper by the VRR target rate limiter series [2].  Until
+such support lands, "Auto" doesn't signal ALLM and "Disabled" is never
+rejected.
+
+Although the ALLM bit was only defined in HDMI 2.1, it is carried by the
+HF-VSIF introduced in HDMI 2.0.  Therefore, this series doesn't depend
+on any of the FRL support patches [3].
+
+Weston gained ALLM support via a dedicated merge request [4], which
+allows enabling ALLM when the client sets the content type to game, i.e.
+by configuring 'allm-mode=game-content-type'.  Additionally, it can be
+forced to 'enabled' or 'disabled'.
+
+Known limitations
+=================
+
+The HDMI state helper cannot update infoframes without a full modeset,
+as drivers only reprogram them from their enable path.  Since userspace
+doesn't expect "allm_mode" changes to require a modeset, the updated
+HF-VSIF only reaches the sink on the next modeset, as it is already the
+case for HDR output metadata changes.  The VTEM handling in [2] is
+subject to the same limitation.
+
+Patch series structure
+======================
+
+Patch 1 adds the HF-VSIF data structures and the init/check/pack helpers
+to the HDMI infoframe library, routing the HDMI Forum OUI through the
+generic vendor infoframe helpers.
+
+Patch 2 adds a DRM helper to build an HF-VSIF from a display mode.
+
+Patch 3 adds the "allm_mode" connector property, attached by
+drmm_connector_hdmi_init() for HDMI 2.0+ controllers.
+
+Patch 4 adds a helper to map the HDMI 1.4b 4Kx2K modes to their
+equivalent CTA-861-G VICs.
+
+Patch 5 resolves the ALLM state in the HDMI state helper and emits the
+HF-VSIF accordingly, including the AVI VIC override.
+
+Patches 6-7 extend the infoframe logging and unpacking helpers to handle
+HF-VSIF, allowing e.g. HDMI receiver drivers to decode them.
+
+Patches 8-11 add KUnit coverage for the HF-VSIF helpers, a 4K@60Hz EDID
+with HDMI 1.4b VICs, ALLM and VRR, and tests for the ALLM handling and
+AVI VIC override in the HDMI state helper and bridge connector.
+
+Testing
+=======
+
+The series provides DRM KUnit tests, which include coverage for the new
+HF-VSIF, ALLM and AVI VIC override.
+
+I also validated this on my Radxa ROCK 5B (RK3588) board with an
+ALLM-capable display, the Acer XV275K P3.  Unfortunately, the monitor
+cannot show the current ALLM status via its OSD, nor does it provide any
+sort of game mode indicator, so I resorted to edid-decode to check the
+generated infoframe.
+
+- Using modetest
+
+This is a quick method to set the allm_mode property.  In the example
+below, 86 is the connector ID and 2 is the 'Enabled' value of the DRM
+property:
+
+  $ modetest -M rockchip -w 86:allm_mode:2
+  $ edid-decode -c -I /sys/kernel/debug/dri/1/HDMI-A-1/infoframes/hdmi
+
+  edid-decode InfoFrame (hex):
+
+  81 01 05 7d d8 5d c4 01 02
+
+  ----------------
+
+  HDMI InfoFrame Checksum: 0x7d
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8
+    Version: 1
+    Length: 5
+    Color Content Bits Per Component: No Indication
+    Auto Low-Latency Mode: Yes
+
+  ----------------
+
+  edid-decode 1.33.0
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8 conformity: PASS
+
+- Using Weston
+
+As mentioned above, the MR [4] exposes an 'allm-mode' setting that
+allows controlling the related DRM property, e.g.:
+
+  [output]
+  allm-mode=enabled
+
+Those patches are a bit outdated, though, and require a fixup [5] to
+sync with the current allm_mode property values.
+
+[1] https://lore.kernel.org/all/20260216164516.36803-26-tomasz.pakula.oficjalny@gmail.com/
+[2] https://lore.kernel.org/all/20261105-vrr-limiter-uapi-v2-0-55f4215be2c2@collabora.com/
+[3] https://lore.kernel.org/all/20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com/
+[4] https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2189
+[5] https://gitlab.freedesktop.org/cristicc/weston/-/commits/allm
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Cc: Paul Cercueil <paul@crapouillou.net>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: linux-mips@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
+Cristian Ciocaltea (11):
+      video/hdmi: Add HDMI Forum Vendor Specific InfoFrame (HF-VSIF) support
+      drm/edid: Add helper to build HF-VSIF from display mode
+      drm/connector: Add allm_mode property for HDMI Auto Low-Latency Mode
+      drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to CTA-861-G VIC
+      drm/display/hdmi: Emit HF-VSIF when ALLM is enabled
+      video/hdmi: Decode HF-VSIF in hdmi_infoframe_log()
+      video/hdmi: Unpack HF-VSIF in hdmi_infoframe_unpack()
+      drm/tests: Add KUnit tests for HF-VSIF helpers
+      drm/tests: edid: Add 4K@60Hz EDID with HDMI 1.4b VICs, ALLM and VRR
+      drm/tests: hdmi: Add ALLM and AVI VIC override coverage
+      drm/tests: bridge: Check allm_mode property exposure on HDMI bridges
+
+ Documentation/gpu/drm-kms.rst                      |   6 +
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    | 104 ++++-
+ drivers/gpu/drm/drm_atomic.c                       |   3 +
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   4 +
+ drivers/gpu/drm/drm_connector.c                    | 117 +++++
+ drivers/gpu/drm/drm_crtc_internal.h                |   2 +
+ drivers/gpu/drm/drm_edid.c                         |  72 +++
+ drivers/gpu/drm/tests/Makefile                     |   1 +
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  79 +++-
+ drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c    | 353 ++++++++++++++
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 142 ++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ drivers/video/hdmi.c                               | 510 ++++++++++++++++++---
+ include/drm/drm_connector.h                        |  49 ++
+ include/drm/drm_edid.h                             |   6 +
+ include/linux/hdmi.h                               |  88 ++++
+ 17 files changed, 1959 insertions(+), 60 deletions(-)
 ---
- drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-index 625ec76cf04d..9eec6ad61d4c 100644
---- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-+++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-@@ -116,6 +116,7 @@ struct ingenic_drm {
- 	struct mutex clk_mutex;
- 	bool update_clk_rate;
- 	struct notifier_block clock_nb;
-+	struct clk_notifier_guard clk_guard;
- 
- 	struct drm_private_obj private_obj;
- };
-@@ -218,13 +219,20 @@ static int ingenic_drm_update_pixclk(struct notifier_block *nb,
- 
- 	switch (action) {
- 	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&priv->clk_guard, data))
-+			return NOTIFY_BAD;
-+
- 		mutex_lock(&priv->clk_mutex);
- 		priv->update_clk_rate = true;
- 		drm_crtc_wait_one_vblank(&priv->crtc);
- 		return NOTIFY_OK;
--	default:
--		mutex_unlock(&priv->clk_mutex);
-+	case POST_RATE_CHANGE:
-+	case ABORT_RATE_CHANGE:
-+		if (clk_notifier_complete(&priv->clk_guard, data))
-+			mutex_unlock(&priv->clk_mutex);
- 		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
- 	}
- }
- 
-
--- 
-2.53.0
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261229-hdmi21-allm-fb9bb5347f71
 
